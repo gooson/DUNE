@@ -1,0 +1,12 @@
+---
+name: review-ship
+description: DUNE 브랜치의 코드 리뷰부터 발견된 문제 수정, 검증, PR 출시까지 이어서 진행해 달라는 요청에 사용합니다.
+metadata:
+  short-description: DUNE 코드 리뷰와 PR 출시
+---
+
+# Review and ship
+
+1. 대상 브랜치와 PR을 확인하고 저장소의 [.claude/skills/review/SKILL.md](../../../.claude/skills/review/SKILL.md)에 따라 변경사항을 리뷰한다. 위임과 검증 범위는 [.codex/skill-compat.md](../../skill-compat.md)를 따른다.
+2. 요청 범위의 문제를 수정하고 변경한 동작을 검증한다. 현재 diff를 기준으로 P1·P2 지적 사항이 해소됐는지 확인한다.
+3. 사용자가 정한 검증·머지 조건이 충족되면 [.claude/skills/ship/SKILL.md](../../../.claude/skills/ship/SKILL.md)에 따라 기존 PR을 이어가거나 새 PR을 만든다. 작업 채팅에 PR을 연결하고 사용자가 요청한 단계까지 진행한 뒤 실제 결과를 보고한다.
