@@ -16,12 +16,14 @@ preflight = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(preflight)
 ID = 'AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE'
 DEST = 'platform=watchOS Simulator,id=' + ID
+LATEST_RUNTIME = 'com.apple.CoreSimulator.SimRuntime.watchOS-27-10'
 RUNTIME = 'com.apple.CoreSimulator.SimRuntime.watchOS-27-0'
 NEW_RUNTIME = 'com.apple.CoreSimulator.SimRuntime.watchOS-27-2'
 OLD_RUNTIME = 'com.apple.CoreSimulator.SimRuntime.watchOS-26-2'
 ARTIFACT_NAME = 'Apple Watch Series 12 (46mm)'
 ARTIFACT_OLD_ID = 'CD8A490F-5B2C-485E-8F11-CD8596FA4AAE'
 ARTIFACT_NEW_ID = 'BB504ECE-7BB3-43DB-A862-11699B1BC8B5'
+LATEST_DEST = f'platform=watchOS Simulator,name={ARTIFACT_NAME},OS=latest'
 
 
 class PreflightTests(unittest.TestCase):
@@ -91,8 +93,7 @@ class PreflightTests(unittest.TestCase):
         ]}
         return devices, runtimes
 
-    def run_select_cli(self, *arguments, devices=None, runtimes=None, devices_json=None,
-                       runtimes_json=None):
+    def simctl_env(self, devices, runtimes, devices_json=None, runtimes_json=None):
         bindir = Path(self.temp.name) / 'select-bin'
         bindir.mkdir(exist_ok=True)
         fake = bindir / 'xcrun'
@@ -101,18 +102,82 @@ import os, sys
 print(os.environ['DEVICES_JSON' if sys.argv[3] == 'devices' else 'RUNTIMES_JSON'])
 ''')
         fake.chmod(0o755)
+        return {**os.environ, 'PATH': str(bindir) + os.pathsep + str(Path(sys.executable).parent)
+                + os.pathsep + os.environ['PATH'],
+                'DEVICES_JSON': devices_json if devices_json is not None else json.dumps(devices),
+                'RUNTIMES_JSON': runtimes_json if runtimes_json is not None else json.dumps(runtimes)}
+
+    def run_preflight_cli(self, *arguments, devices=None, runtimes=None, devices_json=None,
+                          runtimes_json=None):
         return subprocess.run([sys.executable, str(HELPER), *arguments],
                               capture_output=True, text=True, timeout=10,
-                              env={**os.environ, 'PATH': str(bindir) + ':' + os.environ['PATH'],
-                                   'DEVICES_JSON': devices_json if devices_json is not None else json.dumps(devices),
-                                   'RUNTIMES_JSON': runtimes_json if runtimes_json is not None else json.dumps(runtimes)})
+                              env=self.simctl_env(devices, runtimes, devices_json, runtimes_json))
 
     def test_select_uses_available_27_2_when_same_name_27_0_is_unavailable(self):
         devices, runtimes = self.select_fixture()
-        result = self.run_select_cli('--select', ARTIFACT_NAME, 'latest',
+        result = self.run_preflight_cli('--select', ARTIFACT_NAME, 'latest',
                                      devices=devices, runtimes=runtimes)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout.strip(), 'platform=watchOS Simulator,id=' + ARTIFACT_NEW_ID)
+
+    def test_explicit_latest_prefers_highest_usable_numeric_version(self):
+        devices, runtimes = self.select_fixture()
+        devices['devices'][LATEST_RUNTIME] = [{'udid': ID, 'name': ARTIFACT_NAME, 'isAvailable': True}]
+        latest = {'identifier': LATEST_RUNTIME, 'version': '27.10', 'isAvailable': True,
+                  'bundlePath': self.temp.name}
+        runtimes['runtimes'].append(latest)
+
+        self.assertEqual(preflight.validate(LATEST_DEST, devices, runtimes), DEST)
+
+        latest['bundlePath'] = str(Path(self.temp.name) / 'missing')
+        self.assertEqual(preflight.validate(LATEST_DEST, devices, runtimes),
+                         f'platform=watchOS Simulator,id={ARTIFACT_NEW_ID}')
+
+    def test_explicit_latest_rejects_ambiguous_devices_on_the_latest_runtime(self):
+        devices, runtimes = self.select_fixture()
+        devices['devices'][NEW_RUNTIME].append({'udid': ID, 'name': ARTIFACT_NAME, 'isAvailable': True})
+        result = self.run_preflight_cli(LATEST_DEST, devices=devices, runtimes=runtimes)
+
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout, '')
+        self.assertIn('Specify a device ID', result.stderr)
+        self.assertEqual(preflight.validate(DEST, devices, runtimes), DEST)
+
+    def test_explicit_latest_requires_an_available_watch_with_the_requested_name(self):
+        devices, runtimes = self.select_fixture()
+        devices['devices'][NEW_RUNTIME][0]['name'] = 'Different Watch'
+        with self.assertRaisesRegex(ValueError, 'no available Watch simulator matches the requested name'):
+            preflight.validate(LATEST_DEST, devices, runtimes)
+        with self.assertRaisesRegex(ValueError, 'OS=latest requires a Watch simulator name'):
+            preflight.validate('platform=watchOS Simulator,OS=latest', devices, runtimes)
+
+    def test_watch_runner_resolves_explicit_latest_before_clone_and_validates_clone_id(self):
+        devices, runtimes = self.select_fixture()
+        devices['devices'][NEW_RUNTIME].append({'udid': ID, 'name': 'Watch-wt-fixture', 'isAvailable': True})
+        source = (ROOT / 'scripts/test-unit.sh').read_text()
+        block = source[source.rindex('if [[ "$RUN_WATCH" -eq 1 ]]'):]
+        shell = '''set -euo pipefail
+RUN_WATCH=1; DRY_RUN=0; ROOT_DIR="$ROOT"; ONLY_TESTING=(); WATCH_ONLY_TESTING=()
+WATCH_SIM_NAME=Watch; WATCH_SIM_OS=27.0; WATCH_SCHEME=Test; WATCH_LOG_FILE=log
+DAILVE_WATCH_DESTINATION="$1"; WATCH_DESTINATION="$1"; WATCH_BUILD_BEFORE_BOOT=0
+apply_worktree_destination() { echo "clone:$1" >&2; echo "$CLONE_DEST"; }
+preboot_from_destination() { echo "boot:$1" >&2; }
+run_suite() { echo "suite:$3" >&2; }
+''' + block
+        for clone_available in (True, False):
+            with self.subTest(clone_available=clone_available):
+                devices['devices'][NEW_RUNTIME][-1]['isAvailable'] = clone_available
+                env = {**self.simctl_env(devices, runtimes), 'ROOT': str(ROOT), 'CLONE_DEST': DEST}
+                result = subprocess.run(['bash', '-c', shell, 'test', LATEST_DEST],
+                                        capture_output=True, text=True, env=env, timeout=10)
+                self.assertEqual(result.returncode, 0 if clone_available else 1, result.stderr)
+                trace = result.stderr.splitlines()
+                self.assertEqual(trace[0], f'clone:platform=watchOS Simulator,id={ARTIFACT_NEW_ID}')
+                if clone_available:
+                    self.assertEqual(trace[1:], [f'boot:{DEST}', f'suite:{DEST}'])
+                else:
+                    self.assertEqual(len(trace), 2)
+                    self.assertIn('selected Watch simulator is unavailable', trace[1])
 
     def test_explicit_unavailable_27_0_never_falls_forward(self):
         devices, runtimes = self.select_fixture()
@@ -121,11 +186,11 @@ print(os.environ['DEVICES_JSON' if sys.argv[3] == 'devices' else 'RUNTIMES_JSON'
             ('platform=watchOS Simulator,name=' + ARTIFACT_NAME + ',OS=27.0',),
         ):
             with self.subTest(arguments=arguments):
-                result = self.run_select_cli(*arguments, devices=devices, runtimes=runtimes)
+                result = self.run_preflight_cli(*arguments, devices=devices, runtimes=runtimes)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertEqual(result.stdout.strip(), '')
 
-        default_select = self.run_select_cli('--select', ARTIFACT_NAME, '27.0',
+        default_select = self.run_preflight_cli('--select', ARTIFACT_NAME, '27.0',
                                              devices=devices, runtimes=runtimes)
         self.assertEqual(default_select.returncode, 0, default_select.stderr)
         self.assertEqual(default_select.stdout.strip(),
@@ -154,7 +219,7 @@ print(os.environ['DEVICES_JSON' if sys.argv[3] == 'devices' else 'RUNTIMES_JSON'
         ]
         for candidate_devices, candidate_runtimes in fixtures:
             with self.subTest(devices=candidate_devices, runtimes=candidate_runtimes):
-                result = self.run_select_cli('--select', ARTIFACT_NAME, 'latest',
+                result = self.run_preflight_cli('--select', ARTIFACT_NAME, 'latest',
                                              devices=candidate_devices, runtimes=candidate_runtimes)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertEqual(result.stdout.strip(), '')
@@ -164,7 +229,7 @@ print(os.environ['DEVICES_JSON' if sys.argv[3] == 'devices' else 'RUNTIMES_JSON'
         for bad_devices, bad_runtimes in (('{', json.dumps(runtimes)),
                                           (json.dumps(devices), '{')):
             with self.subTest(bad_devices=bad_devices, bad_runtimes=bad_runtimes):
-                result = self.run_select_cli('--select', ARTIFACT_NAME, 'latest',
+                result = self.run_preflight_cli('--select', ARTIFACT_NAME, 'latest',
                                              devices_json=bad_devices, runtimes_json=bad_runtimes)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertEqual(result.stdout.strip(), '')

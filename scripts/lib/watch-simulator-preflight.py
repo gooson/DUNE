@@ -26,6 +26,32 @@ def validated_id(runtime_id, device, installed):
     return udid
 
 
+def parse_version(version_text):
+    if re.fullmatch(r'\d+(?:\.\d+)*', version_text):
+        return tuple(map(int, version_text.split('.')))
+    return ()
+
+
+def latest_available_id(candidates, installed):
+    ids_by_version = {}
+    for runtime_id, device in candidates:
+        version = parse_version(installed.get(runtime_id, {}).get('version') or '')
+        if not version:
+            continue
+        try:
+            udid = validated_id(runtime_id, device, installed)
+        except ValueError:
+            continue
+        ids_by_version.setdefault(version, []).append(udid)
+
+    if not ids_by_version:
+        raise ValueError('no available Watch simulator matches the requested name')
+    latest_ids = ids_by_version[max(ids_by_version)]
+    if len(latest_ids) != 1:
+        raise ValueError('multiple Watch simulators on the latest available runtime. Specify a device ID')
+    return latest_ids[0]
+
+
 def validate(destination, devices, runtimes):
     fields = dict(part.strip().split('=', 1) for part in destination.split(',') if '=' in part)
     if fields.get('platform') != 'watchOS Simulator':
@@ -33,6 +59,10 @@ def validate(destination, devices, runtimes):
     identifier = fields.get('id')
     if identifier is not None and not re.fullmatch(UDID_PATTERN, identifier):
         raise ValueError('empty or invalid destination ID')
+    name = fields.get('name')
+    os_version = fields.get('OS')
+    if identifier is None and os_version == 'latest' and not name:
+        raise ValueError('OS=latest requires a Watch simulator name')
     installed = {r['identifier']: r for r in runtimes.get('runtimes', [])}
     candidates = []
     for runtime_id, entries in devices.get('devices', {}).items():
@@ -40,9 +70,13 @@ def validate(destination, devices, runtimes):
             if identifier is not None:
                 matches = device.get('udid', '').lower() == identifier.lower()
             else:
-                matches = device.get('name') == fields.get('name') and fields.get('OS') in (None, 'latest', installed.get(runtime_id, {}).get('version'))
+                runtime_version = installed.get(runtime_id, {}).get('version')
+                matches = device.get('name') == name and os_version in (None, 'latest', runtime_version)
             if matches:
                 candidates.append((runtime_id, device))
+    if identifier is None and os_version == 'latest':
+        udid = latest_available_id(candidates, installed)
+        return f'platform=watchOS Simulator,id={udid}'
     if len(candidates) != 1:
         raise ValueError('destination must identify exactly one existing Watch simulator')
     runtime_id, device = candidates[0]
@@ -59,10 +93,10 @@ def select(name, requested_os, devices, runtimes):
             continue
         runtime = installed.get(runtime_id, {})
         version_text = runtime.get('version') or ''
-        if not re.fullmatch(r'\d+(?:\.\d+)*', version_text):
+        version = parse_version(version_text)
+        if not version:
             rejected[runtime_id] = 'missing runtime or invalid version'
             continue
-        version = tuple(map(int, version_text.split('.')))
         if version[0] < 27:
             continue
         for device in entries:
