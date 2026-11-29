@@ -23,6 +23,39 @@ final class ActivityFlowUITests: SeededUITestBaseCase {
         assertActivityRootReadinessAndFlowOrder()
     }
 
+    func testA01ReadinessShowsThreeMeasurementDates() {
+        let anchor = Date()
+        var configuration = launchConfiguration
+        configuration.additionalArguments += [
+            "--ui-test-readiness-date-anchor", String(anchor.timeIntervalSince1970)
+        ]
+        launchApp(with: configuration)
+        navigateToActivity()
+        let hero = app.buttons["activity-hero-readiness"].firstMatch
+        XCTAssertTrue(hero.waitForExistence(timeout: 15))
+        XCTAssertTrue(hero.isEnabled && hero.isHittable, "Recent historical inputs should keep a usable score")
+        XCTAssertTrue(waitForElement("activity-hero-ring", timeout: 10).exists)
+
+        let dates = waitForElement("activity-readiness-measurement-dates", timeout: 15)
+        XCTAssertTrue(dates.exists, "The seeded readiness should show its measurement dates")
+        XCTAssertTrue(dates.staticTexts["사용한 기록의 날짜"].exists)
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: anchor)
+        let koreanDate = Date.FormatStyle.dateTime.month(.abbreviated).day()
+            .locale(Locale(identifier: "ko_KR"))
+        for (title, daysAgo) in [("HRV", 1), ("안정시 심박수", 2), ("수면", 3)] {
+            let entry = dates.descendants(matching: .any)
+                .matching(NSPredicate(format: "label BEGINSWITH %@", title))
+                .firstMatch
+            XCTAssertTrue(entry.exists, "\(title) should have a measurement date entry")
+            let day = calendar.date(byAdding: .day, value: -daysAgo, to: today)!
+            let expectedDate = day.formatted(koreanDate)
+            XCTAssertTrue(entry.label.contains(expectedDate),
+                          "\(title) should show \(expectedDate), got \(entry.label)")
+        }
+        capture("A01-Activity-readiness-measurement-dates")
+    }
+
     private func assertActivityRootReadinessAndFlowOrder() {
         XCTAssertTrue(waitForElement("activity-hero-readiness", timeout: 15).exists)
         XCTAssertTrue(waitForElement("activity-hero-components", timeout: 15).exists,

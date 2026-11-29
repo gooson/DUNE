@@ -871,19 +871,18 @@ final class ActivityViewModel {
         sleepDailyData = sleepDailyResult
 
         // Compute Training Readiness Score
+        let readinessSleep = sleepOutcome.readinessSummary
         let readinessInput = CalculateTrainingReadinessUseCase.Input(
             hrvSamples: readinessResult.hrvSamples,
-            todayRHR: readinessResult.todayRHR,
+            restingHeartRate: readinessResult.restingHeartRate,
             rhrBaseline: readinessResult.rhrBaseline,
-            sleepDurationMinutes: sleepResult?.totalSleepMinutes,
-            deepSleepRatio: sleepResult?.deepSleepRatio,
-            remSleepRatio: sleepResult?.remSleepRatio,
+            sleep: readinessSleep,
             fatigueStates: fatigueStates
         )
         trainingReadiness = readinessUseCase.execute(input: readinessInput)
         let hasValidHRV = readinessResult.hrvSamples.contains { $0.value > 0 && $0.value <= 500 && $0.value.isFinite }
-        let hasValidRHR = readinessResult.todayRHR.map { (20...300).contains($0) && $0.isFinite } ?? false
-        let hasValidSleep = sleepResult.map { (0...1440).contains($0.totalSleepMinutes) && $0.totalSleepMinutes.isFinite } ?? false
+        let hasValidRHR = readinessResult.restingHeartRate.map { (20...300).contains($0.value) && $0.value.isFinite } ?? false
+        let hasValidSleep = readinessSleep.map { $0.totalSleepMinutes > 0 && $0.totalSleepMinutes <= 1440 } ?? false
         let hasRecovery = fatigueStates.contains { $0.lastTrainedDate != nil }
         readinessAvailableSources = [
             hasValidHRV ? String(localized: "HRV") : nil,
@@ -896,10 +895,8 @@ final class ActivityViewModel {
         } else {
             readinessEvidenceState = readinessAvailableSources.isEmpty ? .none : .partial
         }
-        readinessSleepAvailable = sleepResult.map {
-            $0.totalSleepMinutes.isFinite && (0...1440).contains($0.totalSleepMinutes)
-        } ?? false
-        readinessRecoveryAvailable = fatigueStates.contains { $0.lastTrainedDate != nil }
+        readinessSleepAvailable = hasValidSleep
+        readinessRecoveryAvailable = hasRecovery
         WidgetDataWriter.writeReadinessScore(trainingReadiness)
 
         // Persist hourly score snapshot for sparkline tracking
@@ -1354,7 +1351,10 @@ final class ActivityViewModel {
 
     private struct SleepFetchOutcome {
         let summary: SleepSummary?
+        var recentSummary: SleepSummary? = nil
         let isConclusive: Bool
+
+        var readinessSummary: SleepSummary? { summary ?? recentSummary }
     }
 
     private func safeSleepFetch(
@@ -1362,15 +1362,27 @@ final class ActivityViewModel {
         canQueryHealthKit: Bool
     ) async -> SleepFetchOutcome {
         if let snapshot {
+            let today = snapshot.sleepSummaryForRecovery
             return SleepFetchOutcome(
-                summary: snapshot.sleepSummaryForRecovery,
+                summary: today,
+                recentSummary: snapshot.latestSleepStages.flatMap { SleepSummary(stages: $0.stages, date: $0.date) },
                 isConclusive: !snapshot.failedSources.contains(.todaySleepStages)
+                    && (today != nil || !snapshot.failedSources.contains(.latestSleepStages))
             )
         }
         guard canQueryHealthKit else { return SleepFetchOutcome(summary: nil, isConclusive: false) }
         do {
+            let now = Date()
+            let recent = try await sleepService.fetchLatestSleepStages(
+                withinDays: CalculateTrainingReadinessUseCase.maximumMeasurementAgeDays
+            )
+            let sleep = recent.flatMap { SleepSummary(stages: $0.stages, date: $0.date) }
+            if let sleep, Calendar.current.isDate(sleep.date, inSameDayAs: now) {
+                return SleepFetchOutcome(summary: sleep, isConclusive: true)
+            }
             return SleepFetchOutcome(
-                summary: try await sleepService.fetchLastNightSleepSummary(for: Date()),
+                summary: nil,
+                recentSummary: sleep,
                 isConclusive: true
             )
         } catch {
@@ -1426,7 +1438,7 @@ final class ActivityViewModel {
         let hrvZScore: Double?
         let rhrDelta: Double?
         let hrvSamples: [HRVSample]
-        let todayRHR: Double?
+        let restingHeartRate: (value: Double, date: Date)?
         let rhrBaseline: [Double]
         let rhrCollection: [(date: Date, average: Double)]
         let isConclusive: Bool
@@ -1455,48 +1467,66 @@ final class ActivityViewModel {
                 .filter { $0.average > 0 && $0.average.isFinite && $0.average >= 20 && $0.average <= 300 }
 
             let rhrBaseline = validRHRCollection.map(\.average)
+            let restingHeartRate = snapshot.effectiveRHR.map { (value: $0.value, date: $0.date) }
+            let isConclusive = snapshot.failedSources.isDisjoint(with: [.hrvSamples, .todayRHR, .rhrCollection])
+                && (todayRHR != nil || !snapshot.failedSources.contains(.latestRHR))
 
             return ReadinessResult(
                 hrvZScore: hrvZScore,
                 rhrDelta: rhrDelta,
                 hrvSamples: hrvSamples,
-                todayRHR: todayRHR,
+                restingHeartRate: restingHeartRate,
                 rhrBaseline: rhrBaseline,
                 rhrCollection: validRHRCollection,
-                isConclusive: snapshot.failedSources.isDisjoint(with: [.hrvSamples, .todayRHR, .rhrCollection])
+                isConclusive: isConclusive
             )
         }
 
         guard canQueryHealthKit else {
             return ReadinessResult(
-                hrvZScore: nil, rhrDelta: nil, hrvSamples: [], todayRHR: nil,
+                hrvZScore: nil, rhrDelta: nil, hrvSamples: [], restingHeartRate: nil,
                 rhrBaseline: [], rhrCollection: [], isConclusive: false
             )
         }
 
         do {
             let calendar = Calendar.current
-            let yesterday = calendar.date(byAdding: .day, value: -1, to: Date()) ?? Date()
-            let twoWeeksAgo = calendar.date(byAdding: .day, value: -14, to: Date()) ?? Date()
+            let now = Date()
+            let yesterday = calendar.date(byAdding: .day, value: -1, to: now) ?? now
+            let twoWeeksAgo = calendar.date(byAdding: .day, value: -14, to: now) ?? now
 
             // Fetch 14 days of HRV + today RHR + yesterday RHR + RHR collection in parallel
             async let hrvTask = hrvService.fetchHRVSamples(days: 14)
-            async let todayRHRTask = hrvService.fetchRestingHeartRate(for: Date())
-            async let yesterdayRHRTask = hrvService.fetchRestingHeartRate(for: yesterday)
+            async let todayRHRTask = fetchReadinessRHR { try await hrvService.fetchRestingHeartRate(for: now) }
+            async let yesterdayRHRTask = fetchReadinessRHR { try await hrvService.fetchRestingHeartRate(for: yesterday) }
             async let rhrCollectionTask = hrvService.fetchRHRCollection(
-                start: twoWeeksAgo, end: Date(), interval: DateComponents(day: 1)
+                start: twoWeeksAgo, end: now, interval: DateComponents(day: 1)
             )
 
-            let (hrvSamples, todayRHR, yesterdayRHR, rhrCollection) = try await (
+            let (hrvSamples, today, prior, rhrCollection) = try await (
                 hrvTask, todayRHRTask, yesterdayRHRTask, rhrCollectionTask
             )
+            let restingHeartRate: (value: Double, date: Date)?
+            let isConclusive: Bool
+            if let todayRHR = today.value {
+                restingHeartRate = (value: todayRHR, date: now)
+                isConclusive = true
+            } else {
+                let recent = await fetchReadinessRHR {
+                    try await hrvService.fetchLatestRestingHeartRate(
+                        withinCalendarDays: CalculateTrainingReadinessUseCase.maximumMeasurementAgeDays
+                    )
+                }
+                restingHeartRate = recent.value
+                isConclusive = !today.didFail && !recent.didFail
+            }
 
             // Compute HRV z-score from daily averages (ln-domain)
             let hrvZScore = computeHRVZScore(from: hrvSamples)
 
             // RHR delta: today - yesterday (positive = elevated = worse)
             let rhrDelta: Double?
-            if let today = todayRHR, let yesterday = yesterdayRHR,
+            if let today = today.value, let yesterday = prior.value,
                today > 0, today.isFinite, yesterday > 0, yesterday.isFinite {
                 rhrDelta = today - yesterday
             } else {
@@ -1516,17 +1546,28 @@ final class ActivityViewModel {
                 hrvZScore: hrvZScore,
                 rhrDelta: rhrDelta,
                 hrvSamples: hrvSamples,
-                todayRHR: todayRHR,
+                restingHeartRate: restingHeartRate,
                 rhrBaseline: rhrBaseline,
                 rhrCollection: validRHRCollection,
-                isConclusive: true
+                isConclusive: isConclusive
             )
         } catch {
             AppLogger.ui.error("Readiness fetch failed: \(error.localizedDescription)")
             return ReadinessResult(
-                hrvZScore: nil, rhrDelta: nil, hrvSamples: [], todayRHR: nil,
+                hrvZScore: nil, rhrDelta: nil, hrvSamples: [], restingHeartRate: nil,
                 rhrBaseline: [], rhrCollection: [], isConclusive: false
             )
+        }
+    }
+
+    private func fetchReadinessRHR<Value: Sendable>(
+        _ fetch: () async throws -> Value?
+    ) async -> (value: Value?, didFail: Bool) {
+        do {
+            return (try await fetch(), false)
+        } catch {
+            AppLogger.ui.error("Readiness RHR fetch failed: \(error.localizedDescription)")
+            return (nil, true)
         }
     }
 

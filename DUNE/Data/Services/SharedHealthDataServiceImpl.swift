@@ -113,7 +113,7 @@ actor SharedHealthDataServiceImpl: SharedHealthDataService {
             source: .latestRHR,
             defaultValue: Optional<(value: Double, date: Date)>.none
         ) {
-            try await hrvService.fetchLatestRestingHeartRate(withinDays: 7)
+            try await hrvService.fetchLatestRestingHeartRate(withinCalendarDays: 7)
         }
 
         async let rhrCollectionTask = fetch(

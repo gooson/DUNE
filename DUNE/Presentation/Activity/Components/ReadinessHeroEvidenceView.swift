@@ -5,6 +5,7 @@ struct ReadinessHeroEvidenceView: View {
     let hrv: Int?
     let sleep: Int?
     let recovery: Int?
+    var measurementDates: TrainingReadiness.MeasurementDates? = nil
 
     private enum Labels {
         static let noRecord = String(localized: "No record")
@@ -20,6 +21,9 @@ struct ReadinessHeroEvidenceView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: DS.Spacing.md) {
             Divider().overlay(ink.opacity(0.15))
+            if let measurementDates {
+                dates(measurementDates)
+            }
             Text("Component scores · out of 100")
                 .font(.caption)
                 .foregroundStyle(muted)
@@ -30,6 +34,41 @@ struct ReadinessHeroEvidenceView: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("activity-hero-components")
+    }
+
+    private func dates(_ measurements: TrainingReadiness.MeasurementDates) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+            Text("Measurement Dates")
+                .foregroundStyle(muted)
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .top, spacing: DS.Spacing.lg) {
+                    measurementDate("HRV", date: measurements.hrv)
+                    measurementDate("Resting Heart Rate", date: measurements.restingHeartRate)
+                    measurementDate("Sleep", date: measurements.sleep)
+                }
+                .fixedSize(horizontal: true, vertical: false)
+                VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                    measurementDate("HRV", date: measurements.hrv)
+                    measurementDate("Resting Heart Rate", date: measurements.restingHeartRate)
+                    measurementDate("Sleep", date: measurements.sleep)
+                }
+            }
+        }
+        .font(.caption)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("activity-readiness-measurement-dates")
+    }
+
+    private func measurementDate(_ label: LocalizedStringKey, date: Date) -> some View {
+        let monthAndDay = Date.FormatStyle.dateTime.month(.abbreviated).day()
+        let isThisYear = Calendar.current.isDate(date, equalTo: .now, toGranularity: .year)
+        return VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+            Text(label).foregroundStyle(muted)
+            Text(date, format: isThisYear ? monthAndDay : monthAndDay.year())
+                .fontWeight(.semibold)
+                .foregroundStyle(ink)
+        }
+        .accessibilityElement(children: .combine)
     }
 
     private func component(_ title: LocalizedStringKey, value: Int?) -> some View {

@@ -64,6 +64,23 @@ struct SleepSummary: Sendable {
     let date: Date
 }
 
+extension SleepSummary {
+    init?(stages: [SleepStage], date: Date) {
+        let asleep = stages.filter { $0.stage != .awake }
+        let totalSeconds = asleep.reduce(0.0) { $0 + $1.duration }
+        guard totalSeconds.isFinite, totalSeconds > 0, totalSeconds <= 86400 else { return nil }
+
+        let deepSeconds = asleep.filter { $0.stage == .deep }.reduce(0.0) { $0 + $1.duration }
+        let remSeconds = asleep.filter { $0.stage == .rem }.reduce(0.0) { $0 + $1.duration }
+        self.init(
+            totalSleepMinutes: totalSeconds / 60,
+            deepSleepRatio: min(1, deepSeconds / totalSeconds),
+            remSleepRatio: min(1, remSeconds / totalSeconds),
+            date: date
+        )
+    }
+}
+
 struct HRVSample: Sendable {
     let value: Double
     let date: Date

@@ -34,24 +34,37 @@ private struct MockStepsService: StepsQuerying {
 private actor MockHRVService: HRVQuerying {
     private(set) var latestRHRRequestDays: [Int] = []
     let latestRHRResult: (value: Double, date: Date)?
+    let recordedDays: [Date]
+    let failsDailyRHR: Bool
 
-    init(latestRHRResult: (value: Double, date: Date)? = nil) {
+    init(latestRHRResult: (value: Double, date: Date)? = nil, recordedDays: [Date] = [], failsDailyRHR: Bool = false) {
         self.latestRHRResult = latestRHRResult
+        self.recordedDays = recordedDays
+        self.failsDailyRHR = failsDailyRHR
     }
 
-    func fetchHRVSamples(days: Int) async throws -> [HRVSample] { [] }
-    func fetchRestingHeartRate(for date: Date) async throws -> Double? { nil }
+    func fetchHRVSamples(days: Int) async throws -> [HRVSample] {
+        recordedDays.map { HRVSample(value: 56, date: $0) }
+    }
+    func fetchRestingHeartRate(for date: Date) async throws -> Double? {
+        if failsDailyRHR { throw TestError.mockFailure }
+        return nil
+    }
     func fetchLatestRestingHeartRate(withinDays days: Int) async throws -> (value: Double, date: Date)? {
         latestRHRRequestDays.append(days)
         return latestRHRResult
     }
     func fetchHRVCollection(start: Date, end: Date, interval: DateComponents) async throws -> [(date: Date, average: Double)] { [] }
-    func fetchRHRCollection(start: Date, end: Date, interval: DateComponents) async throws -> [(date: Date, min: Double, max: Double, average: Double)] { [] }
+    func fetchRHRCollection(start: Date, end: Date, interval: DateComponents) async throws -> [(date: Date, min: Double, max: Double, average: Double)] {
+        recordedDays.map { (date: $0, min: 58, max: 62, average: 60) }
+    }
 }
 
 private struct MockSleepService: SleepQuerying {
+    var latestSleep: (stages: [SleepStage], date: Date)? = nil
+
     func fetchSleepStages(for date: Date) async throws -> [SleepStage] { [] }
-    func fetchLatestSleepStages(withinDays days: Int) async throws -> (stages: [SleepStage], date: Date)? { nil }
+    func fetchLatestSleepStages(withinDays days: Int) async throws -> (stages: [SleepStage], date: Date)? { latestSleep }
     func fetchDailySleepDurations(start: Date, end: Date) async throws -> [(date: Date, totalMinutes: Double, stageBreakdown: [SleepStage.Stage: Double])] { [] }
     func fetchLastNightSleepSummary(for date: Date) async throws -> SleepSummary? { nil }
 }
@@ -171,7 +184,7 @@ private func makeEmptyActivitySharedSnapshot(
         hrvSamples: hrvSamples,
         todayRHR: nil,
         yesterdayRHR: nil,
-        latestRHR: SharedHealthSnapshot.RHRSample(value: 56, date: fetchedAt),
+        latestRHR: nil,
         rhrCollection: [],
         todaySleepStages: [],
         yesterdaySleepStages: [],
@@ -602,6 +615,74 @@ struct ActivityViewModelTests {
         #expect(vm.trainingReadiness == nil)
         #expect(vm.readinessEvidenceState == .partial)
         #expect(vm.readinessAvailableSources.contains(String(localized: "HRV")))
+    }
+
+    @Test("Activity scores recent measured evidence and keeps each input's date")
+    func readinessUsesRecentHealthSnapshot() async throws {
+        let now = Date()
+        let today = calendar.startOfDay(for: now)
+        let yesterday = try #require(calendar.date(byAdding: .day, value: -1, to: today))
+        let twoDaysAgo = try #require(calendar.date(byAdding: .day, value: -2, to: today))
+        let recordedDays = (1...8).compactMap { calendar.date(byAdding: .day, value: -$0, to: today) }
+        let stages = [SleepStage(stage: .core, duration: 27000, startDate: yesterday.addingTimeInterval(-21600),
+                                 endDate: yesterday.addingTimeInterval(5400))]
+        let snapshot = SharedHealthSnapshot(
+            hrvSamples: recordedDays.map { HRVSample(value: 56, date: $0) },
+            todayRHR: nil,
+            yesterdayRHR: nil,
+            latestRHR: .init(value: 60, date: twoDaysAgo),
+            rhrCollection: recordedDays.map { (date: $0, min: 58.0, max: 62.0, average: 60.0) },
+            todaySleepStages: [],
+            yesterdaySleepStages: stages,
+            latestSleepStages: .init(stages: stages, date: yesterday),
+            sleepDailyDurations: [],
+            conditionScore: nil,
+            baselineStatus: nil,
+            recentConditionScores: [],
+            failedSources: [],
+            fetchedAt: now
+        )
+        let vm = makeViewModel(sharedHealthDataService: MockSharedHealthDataService(snapshot: snapshot))
+
+        await vm.loadActivityData(records: [makeStrengthRecord()])
+
+        #expect(vm.readinessEvidenceState == .sufficient)
+        #expect(vm.readinessSleepAvailable)
+        let dates = try #require(vm.trainingReadiness?.measurementDates)
+        #expect(dates == .init(hrv: yesterday, restingHeartRate: twoDaysAgo, sleep: yesterday))
+    }
+
+    @Test("Activity keeps recent evidence when daily resting heart rate reads fail")
+    func readinessUsesRecentRHRWhenDailyReadsFail() async throws {
+        let today = calendar.startOfDay(for: Date())
+        let recordedDays = (1...8).compactMap { calendar.date(byAdding: .day, value: -$0, to: today) }
+        let yesterday = try #require(recordedDays.first)
+        let rhrDay = recordedDays[6]
+        let sleepDay = recordedDays[2]
+        let stages = [SleepStage(stage: .core, duration: 27000, startDate: sleepDay,
+                                 endDate: sleepDay.addingTimeInterval(27000))]
+        let hrvService = MockHRVService(latestRHRResult: (value: 60, date: rhrDay),
+                                        recordedDays: recordedDays, failsDailyRHR: true)
+        let vm = ActivityViewModel(
+            workoutService: MockWorkoutService(),
+            stepsService: MockStepsService(),
+            hrvService: hrvService,
+            sleepService: MockSleepService(latestSleep: (stages: stages, date: sleepDay)),
+            personalRecordStore: makeIsolatedPRStore(),
+            recommendationSettingsStore: makeIsolatedRecommendationStore()
+        )
+
+        await vm.loadActivityData(records: [makeStrengthRecord()])
+
+        let dates = try #require(vm.trainingReadiness?.measurementDates)
+        #expect(dates == .init(hrv: yesterday, restingHeartRate: rhrDay, sleep: sleepDay))
+    }
+
+    @Test("Recent resting heart rate query includes the entire seventh prior calendar day")
+    func restingHeartRateLookbackStartsAtMidnight() throws {
+        let reference = try #require(calendar.date(bySettingHour: 16, minute: 30, second: 0, of: Date()))
+        let oldestDay = try #require(calendar.date(byAdding: .day, value: -7, to: calendar.startOfDay(for: reference)))
+        #expect(HRVQueryService.recentRestingHeartRateStart(days: 7, referenceDate: reference, calendar: calendar) == oldestDay)
     }
 
     @Test("Transient readiness query failure preserves the recorded current-hour score")

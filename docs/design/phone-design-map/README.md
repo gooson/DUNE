@@ -81,6 +81,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-11-29 A01 준비도 기록 날짜를 [iPhone 18 Pro](actual/activity-readiness-dates-2026-11-29/iphone-18-pro.png), [iPad Pro 13형](actual/activity-readiness-dates-2026-11-29/ipad-pro-13.png), [Duo 접힘](actual/activity-readiness-dates-2026-11-29/duo-folded.png), [Duo 펼침](actual/activity-readiness-dates-2026-11-29/duo-unfolded.png)에서 확인했다. iOS 27.2, 한국어, Desert Warm 라이트에서 `ActivityFlowUITests/testA01ReadinessShowsThreeMeasurementDates`가 각 구성에서 통과했다. iPhone 캡처는 당일 합성 기록을 사용한다. iPad 및 Duo 캡처는 당일 기록 없이 HRV 1일 전, 안정시 심박수 2일 전, 수면 3일 전의 합성 기록을 사용하며 점수와 각 날짜를 보여 준다. Duo는 테스트 전후 활성 디스플레이로 자세를 확인했다. 접힘에서는 외부 `LCD`, 펼침에서는 내부 `LCD-1`이 활성 상태였다.
+
 2026-11-29 운동 상세(W28)와 공용 모달의 테마 내비게이션을 정리했다. [새 실제 화면과 기기별 캡처 범위](actual/modal-navigation-2026-11-29/index.html)에 라이트·다크 원본 PNG와 XCTest 출처를 등록했다. [모달 레이아웃 기준](../layout-map/modal-navigation.md)을 따른다.
 
 2026-11-28 [암호화 백업 파일과 복구 키 보관 화면](actual/workout-restore-2026-11-28/index.html)을 전용 iPhone 18 Pro 시뮬레이터에서 확인했다. 전체 기록의 기기·외장 저장과 화면 설정·단위의 파일 내보내기를 구별하는 UI 검사 1건이 통과했다. 키는 캡처에서 가려져 있다.

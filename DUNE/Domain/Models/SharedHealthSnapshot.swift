@@ -138,24 +138,6 @@ struct SharedHealthSnapshot: Sendable {
     }
 
     var sleepSummaryForRecovery: SleepSummary? {
-        let sleepStages = todaySleepStages.filter { $0.stage != .awake }
-        guard !sleepStages.isEmpty else { return nil }
-
-        let totalSeconds = sleepStages.reduce(0.0) { $0 + $1.duration }
-        guard totalSeconds > 0 else { return nil }
-
-        let deepSeconds = sleepStages
-            .filter { $0.stage == .deep }
-            .reduce(0.0) { $0 + $1.duration }
-        let remSeconds = sleepStages
-            .filter { $0.stage == .rem }
-            .reduce(0.0) { $0 + $1.duration }
-
-        return SleepSummary(
-            totalSleepMinutes: totalSeconds / 60.0,
-            deepSleepRatio: min(1.0, deepSeconds / totalSeconds),
-            remSleepRatio: min(1.0, remSeconds / totalSeconds),
-            date: Calendar.current.startOfDay(for: fetchedAt)
-        )
+        SleepSummary(stages: todaySleepStages, date: Calendar.current.startOfDay(for: fetchedAt))
     }
 }

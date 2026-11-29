@@ -12,36 +12,15 @@ protocol TrainingReadinessCalculating: Sendable {
 struct CalculateTrainingReadinessUseCase: TrainingReadinessCalculating, Sendable {
 
     let minimumBaselineDays = 7
+    static let maximumMeasurementAgeDays = 7
 
     struct Input: Sendable {
         let hrvSamples: [HRVSample]
-        let todayRHR: Double?
+        let restingHeartRate: (value: Double, date: Date)?
         let rhrBaseline: [Double]
-        let sleepDurationMinutes: Double?
-        let deepSleepRatio: Double?
-        let remSleepRatio: Double?
+        let sleep: SleepSummary?
         let fatigueStates: [MuscleFatigueState]
-        let evaluationDate: Date
-
-        init(
-            hrvSamples: [HRVSample],
-            todayRHR: Double?,
-            rhrBaseline: [Double],
-            sleepDurationMinutes: Double?,
-            deepSleepRatio: Double?,
-            remSleepRatio: Double?,
-            fatigueStates: [MuscleFatigueState],
-            evaluationDate: Date = .now
-        ) {
-            self.hrvSamples = hrvSamples
-            self.todayRHR = todayRHR
-            self.rhrBaseline = rhrBaseline
-            self.sleepDurationMinutes = sleepDurationMinutes
-            self.deepSleepRatio = deepSleepRatio
-            self.remSleepRatio = remSleepRatio
-            self.fatigueStates = fatigueStates
-            self.evaluationDate = evaluationDate
-        }
+        var evaluationDate: Date = .now
     }
 
     // MARK: - Weights
@@ -59,31 +38,36 @@ struct CalculateTrainingReadinessUseCase: TrainingReadinessCalculating, Sendable
     private let minimumStdDev = 0.05
 
     func execute(input: Input) -> TrainingReadiness? {
-        let dailyAverages = computeDailyAverages(from: input.hrvSamples)
+        let calendar = Calendar.current
+        let evaluationDay = calendar.startOfDay(for: input.evaluationDate)
+        guard let oldestMeasurementDay = calendar.date(
+            byAdding: .day, value: -Self.maximumMeasurementAgeDays, to: evaluationDay
+        ) else { return nil }
+        let recentDays = oldestMeasurementDay...evaluationDay
+        let dailyAverages = computeDailyAverages(from: input.hrvSamples).filter { $0.date <= evaluationDay }
         // A published score needs measured recovery inputs for every weighted component.
         guard dailyAverages.count >= minimumBaselineDays,
               let latest = dailyAverages.first,
-              Calendar.current.isDate(latest.date, inSameDayAs: input.evaluationDate),
-              let todayRHR = input.todayRHR, todayRHR.isFinite,
-              (20...300).contains(todayRHR),
+              recentDays.contains(latest.date),
+              let rhr = input.restingHeartRate, rhr.value.isFinite,
+              (20...300).contains(rhr.value),
+              recentDays.contains(calendar.startOfDay(for: rhr.date)),
               input.rhrBaseline.filter({ $0.isFinite && (20...300).contains($0) }).count >= minimumBaselineDays,
-              let sleepMinutes = input.sleepDurationMinutes, sleepMinutes.isFinite,
-              sleepMinutes > 0, sleepMinutes <= 1440,
+              let sleep = input.sleep, sleep.totalSleepMinutes.isFinite,
+              sleep.totalSleepMinutes > 0, sleep.totalSleepMinutes <= 1440,
+              recentDays.contains(calendar.startOfDay(for: sleep.date)),
               input.fatigueStates.contains(where: { $0.lastTrainedDate != nil }) else {
             return nil
         }
         let hrvComponent = computeHRVScore(dailyAverages: dailyAverages)
-        let rhrComponent = computeRHRScore(today: input.todayRHR, baseline: input.rhrBaseline)
+        let rhrComponent = computeRHRScore(today: rhr.value, baseline: input.rhrBaseline)
         let sleepComponent = computeSleepScore(
-            durationMinutes: input.sleepDurationMinutes,
-            deepSleepRatio: input.deepSleepRatio,
-            remSleepRatio: input.remSleepRatio
+            durationMinutes: sleep.totalSleepMinutes,
+            deepSleepRatio: sleep.deepSleepRatio,
+            remSleepRatio: sleep.remSleepRatio
         )
         let fatigueComponent = computeFatigueScore(states: input.fatigueStates)
         let trendComponent = computeTrendBonus(dailyAverages: dailyAverages)
-
-        let isCalibrating = input.hrvSamples.isEmpty
-            || dailyAverages.count < minimumBaselineDays
 
         var rawScore = Double(hrvComponent) * hrvWeight
             + Double(rhrComponent) * rhrWeight
@@ -107,19 +91,19 @@ struct CalculateTrainingReadinessUseCase: TrainingReadinessCalculating, Sendable
         return TrainingReadiness(
             score: clamped,
             components: components,
-            isCalibrating: isCalibrating,
             timeOfDayAdjustment: timeAdjustment,
-            evaluationDate: input.evaluationDate
+            evaluationDate: input.evaluationDate,
+            measurementDates: .init(hrv: latest.date, restingHeartRate: rhr.date, sleep: sleep.date)
         )
     }
 
     // MARK: - HRV Score (30%)
 
-    /// Normalizes today's HRV against personal baseline using ln-domain z-score.
+    /// Normalizes the latest measured HRV day against the personal baseline.
     private func computeHRVScore(dailyAverages: [(date: Date, value: Double)]) -> Int {
         guard dailyAverages.count >= minimumBaselineDays,
-              let todayAvg = dailyAverages.first,
-              todayAvg.value > 0 else {
+              let latest = dailyAverages.first,
+              latest.value > 0 else {
             return 50  // Neutral fallback
         }
 
@@ -132,8 +116,7 @@ struct CalculateTrainingReadinessUseCase: TrainingReadinessCalculating, Sendable
 
         let stdDev = sqrt(variance)
         let normalRange = Swift.max(stdDev, minimumStdDev)
-        let todayLn = log(todayAvg.value)
-        let zScore = (todayLn - mean) / normalRange
+        let zScore = (log(latest.value) - mean) / normalRange
         guard zScore.isFinite, !zScore.isNaN else { return 50 }
 
         let raw = baselineCenter + zScore * zScaleMultiplier
