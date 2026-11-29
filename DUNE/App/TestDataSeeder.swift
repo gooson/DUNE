@@ -67,7 +67,8 @@ enum TestDataSeeder {
         let bundleID = Bundle.main.bundleIdentifier ?? "com.dailve"
         let keys = [
             "hasShownCloudSyncConsent",
-            "isCloudSyncEnabled",
+            CloudSyncPreferenceStore.storageKey,
+            NearbyWorkoutTransfer.preferenceKey,
             "hasRequestedHealthKitAuthorization",
             "hasRequestedNotificationAuthorization",
             AppTheme.storageKey,

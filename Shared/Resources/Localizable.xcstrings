@@ -26301,29 +26301,6 @@
         }
       }
     },
-    "Keep on This Device" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep on This Device"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "このデバイスにのみ保存"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이 기기에만 보관"
-          }
-        }
-      }
-    },
     "Keep the session moderate today and focus on consistency." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -53303,46 +53280,6 @@
         }
       }
     },
-    "Turn On iCloud Sync" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turn On iCloud Sync"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud同期をオンにする"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud 동기화 켜기"
-          }
-        }
-      }
-    },
-    "Turn this on in DUNE on both devices. Workouts, metrics and recorded locations transfer directly to a nearby Mac using the same Apple Account and iCloud Keychain." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "両方のデバイスのDUNEでオンにしてください。同じApple AccountとiCloudキーチェーンを使う近くのMacに、ワークアウト、測定値、記録した場所を直接送信します。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "두 기기의 DUNE에서 켜세요. 같은 Apple 계정과 iCloud 키체인을 사용하는 근처 Mac으로 운동 기록과 측정값, 기록된 위치를 직접 보냅니다."
-          }
-        }
-      }
-    },
     "Turn to show your side profile. Keep your arms relaxed and stand naturally." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -54213,6 +54150,29 @@
         }
       }
     },
+    "Use iCloud Sync" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use iCloud Sync"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud同期を使用"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud 동기화 사용"
+          }
+        }
+      }
+    },
     "Use section header arrows to open more details across Today, Activity, Wellness, and Life." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -54295,6 +54255,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iCloud 없이 사용"
+          }
+        }
+      }
+    },
+    "Use Without iCloud Sync" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use Without iCloud Sync"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud同期を使わずに続ける"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud 동기화 없이 사용"
           }
         }
       }
@@ -57108,6 +57091,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "휠체어 걷기"
+          }
+        }
+      }
+    },
+    "When enabled on both devices, workouts, metrics and recorded locations transfer directly to a nearby Mac using the same Apple Account and iCloud Keychain." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "両方のデバイスでオンの場合、同じApple AccountとiCloudキーチェーンを使う近くのMacに、ワークアウト、測定値、記録した場所を直接送信します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "두 기기에서 이 설정이 켜져 있으면 같은 Apple 계정과 iCloud 키체인을 사용하는 근처 Mac으로 운동 기록, 측정값, 기록된 위치를 직접 보냅니다."
           }
         }
       }

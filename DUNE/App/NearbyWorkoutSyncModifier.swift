@@ -9,7 +9,7 @@ struct NearbyWorkoutSyncModifier: ViewModifier {
 
     @Environment(\.scenePhase) private var phase
     @Environment(\.modelContext) private var modelContext
-    @AppStorage(NearbyWorkoutTransfer.preferenceKey) private var enabled = false
+    @AppStorage(NearbyWorkoutTransfer.preferenceKey) private var enabled = NearbyWorkoutTransfer.defaultEnabled
     @State private var transfer = NearbyWorkoutTransfer()
 
     func body(content: Content) -> some View {

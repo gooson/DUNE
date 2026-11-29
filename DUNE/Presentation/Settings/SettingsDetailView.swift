@@ -25,8 +25,8 @@ struct SettingsDetailView: View {
         self.onOpen = onOpen
     }
 
-    @AppStorage(CloudSyncPreferenceStore.storageKey) private var isCloudSyncEnabled = false
-    @AppStorage(NearbyWorkoutTransfer.preferenceKey) private var nearbyWorkoutTransferEnabled = false
+    @AppStorage(CloudSyncPreferenceStore.storageKey) private var storedCloudSyncEnabled: Bool?
+    @AppStorage(NearbyWorkoutTransfer.preferenceKey) private var nearbyWorkoutTransferEnabled = NearbyWorkoutTransfer.defaultEnabled
     @AppStorage(SimulatorAdvancedMockDataModeStore.storageKey) private var isSimulatorMockEnabled = false
     @Environment(\.modelContext) private var modelContext
     @Environment(\.openURL) private var openURL
@@ -393,7 +393,7 @@ struct SettingsDetailView: View {
             Toggle(isOn: $nearbyWorkoutTransferEnabled) {
                 VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
                     Text("Nearby Workout Sync")
-                    Text("Turn this on in DUNE on both devices. Workouts, metrics and recorded locations transfer directly to a nearby Mac using the same Apple Account and iCloud Keychain.")
+                    Text("When enabled on both devices, workouts, metrics and recorded locations transfer directly to a nearby Mac using the same Apple Account and iCloud Keychain.")
                         .font(.caption)
                         .foregroundStyle(DS.Color.textSecondary)
                 }
@@ -488,12 +488,13 @@ struct SettingsDetailView: View {
         }
     }
 
+    private var isCloudSyncEnabled: Bool { storedCloudSyncEnabled ?? CloudSyncPreferenceStore.defaultEnabled }
+
     private var cloudSyncBinding: Binding<Bool> {
         Binding(
             get: { isCloudSyncEnabled },
             set: { newValue in
                 CloudSyncPreferenceStore.setEnabled(newValue)
-                isCloudSyncEnabled = newValue
             }
         )
     }

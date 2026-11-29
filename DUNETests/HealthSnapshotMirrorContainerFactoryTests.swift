@@ -5,6 +5,26 @@ import Testing
 
 @Suite("HealthSnapshotMirrorContainerFactory")
 struct HealthSnapshotMirrorContainerFactoryTests {
+    @Test("A new device defaults to sync without publishing a choice ahead of iCloud")
+    func freshInstallAndStoredChoices() throws {
+        let suite = "CloudSyncPreferences." + UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let cloud = MemorySyncChoiceStore()
+        for _ in 0..<2 {
+            #expect(CloudSyncPreferenceStore.resolvedValue(userDefaults: defaults, ubiquitousStore: cloud))
+            #expect(CloudSyncPreferenceStore.isEnabled(in: defaults))
+            #expect(defaults.object(forKey: CloudSyncPreferenceStore.storageKey) == nil)
+            #expect(cloud.value == nil)
+        }
+        cloud.value = false
+        #expect(!CloudSyncPreferenceStore.resolvedValue(userDefaults: defaults, ubiquitousStore: cloud))
+        #expect(!CloudSyncPreferenceStore.isEnabled(in: defaults))
+        cloud.value = nil
+        #expect(!CloudSyncPreferenceStore.resolvedValue(userDefaults: defaults, ubiquitousStore: cloud))
+        #expect(cloud.value == nil)
+    }
+
     @Test("prefers cloud sync opt-in when cloud state exists")
     func prefersCloudValueWhenPresent() {
         let resolved = CloudSyncPreferenceStore.resolve(localValue: true, cloudValue: false)
@@ -235,6 +255,14 @@ struct HealthSnapshotMirrorContainerFactoryTests {
     }
 }
 
+
+private final class MemorySyncChoiceStore: NSUbiquitousKeyValueStore {
+    var value: Bool?
+
+    override func object(forKey key: String) -> Any? { value }
+    override func set(_ value: Bool, forKey key: String) { self.value = value }
+    override func synchronize() -> Bool { true }
+}
 
 private final class MemoryRoutinePlanCloud: RoutinePlanCloudStore {
     var dictionaryRepresentation: [String: Any] = [:]

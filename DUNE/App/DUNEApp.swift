@@ -10,7 +10,7 @@ struct DUNEApp: App {
     @AppStorage(AppTheme.storageKey) private var selectedTheme: AppTheme = .desertWarm
     @AppStorage(AppIconStyle.storageKey) private var selectedIconStyle: AppIconStyle = .defaultStyle
     @AppStorage("hasShownCloudSyncConsent") private var hasShownConsent = false
-    @AppStorage(CloudSyncPreferenceStore.storageKey) private var cloudSyncEnabled = false
+    @AppStorage(CloudSyncPreferenceStore.storageKey) private var storedCloudSyncEnabled: Bool?
     @AppStorage("hasRequestedHealthKitAuthorization") private var hasRequestedHealthKitAuthorization = false
     @AppStorage("hasRequestedNotificationAuthorization") private var hasRequestedNotificationAuthorization = false
     @State private var showConsentSheet = false
@@ -193,7 +193,7 @@ struct DUNEApp: App {
         useSeededMirror: Bool,
         liveService: @autoclosure () -> any SharedHealthDataService,
         isCloudSyncEnabled: @escaping @Sendable () -> Bool = {
-            UserDefaults.standard.bool(forKey: CloudSyncPreferenceStore.storageKey)
+            CloudSyncPreferenceStore.isEnabled()
         }
     ) -> any SharedHealthDataService {
         if useSeededMirror || !healthKitAvailable {
@@ -500,7 +500,7 @@ struct DUNEApp: App {
             guard oldValue, !newValue else { return }
             Task { await advanceLaunchExperienceFlowIfNeeded() }
         }
-        .onChange(of: cloudSyncEnabled) {
+        .onChange(of: storedCloudSyncEnabled) {
             Task { await refreshAppRuntimeIfNeeded() }
         }
         .onChange(of: scenePhase) { _, newPhase in

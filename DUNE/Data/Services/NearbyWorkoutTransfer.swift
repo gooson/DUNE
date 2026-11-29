@@ -8,6 +8,7 @@ import Security
 @MainActor
 final class NearbyWorkoutTransfer {
     nonisolated static let preferenceKey = "nearbyWorkoutTransferEnabled"
+    nonisolated static let defaultEnabled = true
     private static let serviceType = "_dune-workouts._tcp"
     private static let maximumBytes = 16 * 1024 * 1024
     private static let pskCipher = UInt16(TLS_PSK_WITH_AES_128_GCM_SHA256)
@@ -102,6 +103,12 @@ final class NearbyWorkoutTransfer {
     }
 
     private nonisolated static func verifiedAccountScope() async throws -> String {
+        #if targetEnvironment(simulator)
+        // CloudKit traps before it can return an error when the simulator build omits signing entitlements.
+        guard Bundle.main.object(forInfoDictionaryKey: "DUNECodeSigningAllowed") as? String != "NO" else {
+            throw TransferError.unavailable
+        }
+        #endif
         let record = try await CKContainer(identifier: "iCloud.com.raftel.dailve").userRecordID()
         return SHA256.hash(data: Data(record.recordName.utf8)).map { String(format: "%02x", $0) }.joined()
     }

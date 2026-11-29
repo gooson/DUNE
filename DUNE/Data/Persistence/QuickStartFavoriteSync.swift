@@ -35,7 +35,7 @@ enum QuickStartFavoriteSync {
     @discardableResult
     static func synchronize(in context: ModelContext) -> Bool {
         let defaults = UserDefaults.standard
-        guard defaults.bool(forKey: CloudSyncPreferenceStore.storageKey) else { return false }
+        guard CloudSyncPreferenceStore.isEnabled(in: defaults) else { return false }
         let cloud = NSUbiquitousKeyValueStore.default
         guard cloud.synchronize() else { return false }
 
