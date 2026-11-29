@@ -143,6 +143,16 @@ print(os.environ['DEVICES_JSON' if sys.argv[3] == 'devices' else 'RUNTIMES_JSON'
         self.assertIn('Specify a device ID', result.stderr)
         self.assertEqual(preflight.validate(DEST, devices, runtimes), DEST)
 
+    def test_explicit_latest_treats_equivalent_numeric_runtime_versions_as_ambiguous(self):
+        devices, runtimes = self.select_fixture()
+        equivalent_runtime = NEW_RUNTIME + '-0'
+        devices['devices'][equivalent_runtime] = [{'udid': ID, 'name': ARTIFACT_NAME, 'isAvailable': True}]
+        runtimes['runtimes'].append({'identifier': equivalent_runtime, 'version': '27.2.0', 'isAvailable': True,
+                                     'bundlePath': self.temp.name})
+
+        with self.assertRaisesRegex(ValueError, 'Specify a device ID'):
+            preflight.validate(LATEST_DEST, devices, runtimes)
+
     def test_explicit_latest_requires_an_available_watch_with_the_requested_name(self):
         devices, runtimes = self.select_fixture()
         devices['devices'][NEW_RUNTIME][0]['name'] = 'Different Watch'
@@ -151,33 +161,54 @@ print(os.environ['DEVICES_JSON' if sys.argv[3] == 'devices' else 'RUNTIMES_JSON'
         with self.assertRaisesRegex(ValueError, 'OS=latest requires a Watch simulator name'):
             preflight.validate('platform=watchOS Simulator,OS=latest', devices, runtimes)
 
-    def test_watch_runner_resolves_explicit_latest_before_clone_and_validates_clone_id(self):
-        devices, runtimes = self.select_fixture()
-        devices['devices'][NEW_RUNTIME].append({'udid': ID, 'name': 'Watch-wt-fixture', 'isAvailable': True})
+    def test_watch_runner_resolves_explicit_latest_and_checks_clone_compatibility(self):
         source = (ROOT / 'scripts/test-unit.sh').read_text()
         block = source[source.rindex('if [[ "$RUN_WATCH" -eq 1 ]]'):]
         shell = '''set -euo pipefail
-RUN_WATCH=1; DRY_RUN=0; ROOT_DIR="$ROOT"; ONLY_TESTING=(); WATCH_ONLY_TESTING=()
+RUN_WATCH=1; DRY_RUN=0; ROOT_DIR="$WATCH_TEST_ROOT"; ONLY_TESTING=(); WATCH_ONLY_TESTING=()
 WATCH_SIM_NAME=Watch; WATCH_SIM_OS=27.0; WATCH_SCHEME=Test; WATCH_LOG_FILE=log
 DAILVE_WATCH_DESTINATION="$1"; WATCH_DESTINATION="$1"; WATCH_BUILD_BEFORE_BOOT=0
-apply_worktree_destination() { echo "clone:$1" >&2; echo "$CLONE_DEST"; }
+apply_worktree_destination() { echo "clone:$1" >&2; echo "$WATCH_TEST_CLONE_DEST"; }
 preboot_from_destination() { echo "boot:$1" >&2; }
 run_suite() { echo "suite:$3" >&2; }
 ''' + block
-        for clone_available in (True, False):
-            with self.subTest(clone_available=clone_available):
-                devices['devices'][NEW_RUNTIME][-1]['isAvailable'] = clone_available
-                env = {**self.simctl_env(devices, runtimes), 'ROOT': str(ROOT), 'CLONE_DEST': DEST}
+        watch_type = 'com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-12-46mm'
+        incompatible = 'worktree Watch differs from the selected source runtime or device type'
+        cases = (
+            (NEW_RUNTIME, watch_type, True, None),
+            (NEW_RUNTIME, watch_type, False, 'selected Watch simulator is unavailable'),
+            (RUNTIME, watch_type, True, incompatible),
+            (NEW_RUNTIME, 'com.apple.CoreSimulator.SimDeviceType.Apple-Watch-SE-3-44mm', True, incompatible),
+        )
+        for clone_runtime, clone_type, clone_available, error in cases:
+            with self.subTest(runtime=clone_runtime, device_type=clone_type, available=clone_available):
+                devices, runtimes = self.select_fixture()
+                devices['devices'][NEW_RUNTIME][0]['deviceTypeIdentifier'] = watch_type
+                if clone_runtime == RUNTIME:
+                    runtimes['runtimes'][0]['isAvailable'] = True
+                devices['devices'][clone_runtime].append({
+                    'udid': ID, 'name': 'Watch-wt-fixture', 'isAvailable': clone_available,
+                    'deviceTypeIdentifier': clone_type,
+                })
+                env = {**self.simctl_env(devices, runtimes), 'WATCH_TEST_ROOT': str(ROOT),
+                       'WATCH_TEST_CLONE_DEST': DEST}
                 result = subprocess.run(['bash', '-c', shell, 'test', LATEST_DEST],
                                         capture_output=True, text=True, env=env, timeout=10)
-                self.assertEqual(result.returncode, 0 if clone_available else 1, result.stderr)
+                self.assertEqual(result.returncode, int(error is not None), result.stderr)
                 trace = result.stderr.splitlines()
                 self.assertEqual(trace[0], f'clone:platform=watchOS Simulator,id={ARTIFACT_NEW_ID}')
-                if clone_available:
+                if error is None:
                     self.assertEqual(trace[1:], [f'boot:{DEST}', f'suite:{DEST}'])
                 else:
                     self.assertEqual(len(trace), 2)
-                    self.assertIn('selected Watch simulator is unavailable', trace[1])
+                    self.assertIn(error, trace[1])
+
+    def test_matching_source_accepts_the_original_simulator_outside_a_worktree(self):
+        result = self.run_preflight_cli(DEST, '--match-source', ID.lower(),
+                                       devices=self.devices, runtimes=self.runtimes)
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.strip(), DEST)
 
     def test_explicit_unavailable_27_0_never_falls_forward(self):
         devices, runtimes = self.select_fixture()

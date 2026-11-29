@@ -421,9 +421,10 @@ if [[ "$RUN_WATCH" -eq 1 ]]; then
             # An explicit destination is strict: never substitute another Watch.
             WATCH_DESTINATION=$(python3 "$ROOT_DIR/scripts/lib/watch-simulator-preflight.py" "$WATCH_DESTINATION")
         fi
-        # The source has been validated; validate the owned clone separately before boot.
+        # A reused worktree clone must still match the selected source.
+        WATCH_SOURCE_ID="${WATCH_DESTINATION##*id=}"
         WATCH_DESTINATION=$(apply_worktree_destination "$WATCH_DESTINATION" "$WATCH_SIM_NAME" "watchOS")
-        WATCH_DESTINATION=$(python3 "$ROOT_DIR/scripts/lib/watch-simulator-preflight.py" "$WATCH_DESTINATION")
+        WATCH_DESTINATION=$(python3 "$ROOT_DIR/scripts/lib/watch-simulator-preflight.py" "$WATCH_DESTINATION" --match-source "$WATCH_SOURCE_ID")
         if [[ "$WATCH_BUILD_BEFORE_BOOT" -eq 0 ]]; then
             preboot_from_destination "$WATCH_DESTINATION" "watchOS"
         fi
