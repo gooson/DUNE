@@ -6,14 +6,11 @@ import Testing
 @MainActor
 struct HealthQueryViewModelTests {
     @Test("Loads the requested kind and preserves the verified result")
-    func loadsResult() async {
+    func loadsResult() async throws {
         let service = StubHealthQueryService()
         let model = HealthQueryViewModel(service: service)
         model.load(HealthQueryRequest(kind: .sleep))
-        for _ in 0..<20 {
-            if case .loaded = model.state { break }
-            await Task.yield()
-        }
+        try await waitFor("the query to finish") { model.state != .loading }
         guard case .loaded(let result) = model.state else {
             Issue.record("Expected a loaded result")
             return
@@ -33,13 +30,10 @@ struct HealthQueryViewModelTests {
     }
 
     @Test("Cancellation after a query completes keeps its verified answer")
-    func cancellationPreservesLoadedResult() async {
+    func cancellationPreservesLoadedResult() async throws {
         let model = HealthQueryViewModel(service: StubHealthQueryService())
         model.load(HealthQueryRequest(kind: .sleep))
-        for _ in 0..<20 {
-            if case .loaded = model.state { break }
-            await Task.yield()
-        }
+        try await waitFor("the query to finish") { model.state != .loading }
         guard case .loaded(let original) = model.state else {
             Issue.record("Expected a loaded result before cancellation")
             return
@@ -49,13 +43,10 @@ struct HealthQueryViewModelTests {
     }
 
     @Test("A failed query shows a recoverable state")
-    func failure() async {
+    func failure() async throws {
         let model = HealthQueryViewModel(service: FailingHealthQueryService())
         model.load(HealthQueryRequest(kind: .report))
-        for _ in 0..<20 {
-            if case .failed = model.state { break }
-            await Task.yield()
-        }
+        try await waitFor("the query to finish") { model.state != .loading }
         guard case .failed(let message) = model.state else {
             Issue.record("Expected a failure state")
             return
@@ -64,24 +55,36 @@ struct HealthQueryViewModelTests {
     }
 
     @Test("Explains a verified comparison without replacing its measurements")
-    func explainsComparison() async {
+    func explainsComparison() async throws {
         let model = HealthQueryViewModel(service: ComparisonHealthQueryService(), assistant: StubHealthQueryAssistant())
         model.load(HealthQueryRequest(kind: .metricComparison))
-        for _ in 0..<20 {
-            if case .loaded = model.state { break }
-            await Task.yield()
+        try await waitFor("the comparison to load") { model.state != .loading }
+        guard case .loaded = model.state else {
+            Issue.record("Expected a loaded comparison before requesting an explanation")
+            return
         }
+
         model.explainComparison()
-        for _ in 0..<20 {
-            if case .loaded(let result) = model.state, result.explanationStatus == .generated { break }
-            await Task.yield()
-        }
+        try #require(model.isExplaining)
+        try await waitFor("the comparison explanation to finish") { !model.isExplaining }
+
         guard case .loaded(let result) = model.state else {
             Issue.record("Expected a loaded comparison")
             return
         }
-        #expect(result.metrics.first?.value == 12)
         #expect(result.explanationStatus == .generated)
+        #expect(result.explanation == "Verified comparison")
+        #expect(result.metrics.first?.value == 12)
+        #expect(result.metrics.first?.comparisonValue == 10)
+    }
+
+    private func waitFor(_ operation: String, until condition: () -> Bool) async throws {
+        let clock = ContinuousClock()
+        let deadline = clock.now + .seconds(5)
+        while !condition() {
+            try #require(clock.now < deadline, "Timed out waiting for \(operation)")
+            try await clock.sleep(for: .milliseconds(10))
+        }
     }
 }
 
