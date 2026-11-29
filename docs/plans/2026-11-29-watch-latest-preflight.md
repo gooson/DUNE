@@ -3,7 +3,7 @@ topic: Watch unit runner의 OS=latest 사전 검증
 tags: [watchos, simulator, preflight, unit-runner]
 date: 2026-11-29
 category: plan
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - ../solutions/general/2026-11-14-watch-simulator-preflight.md
@@ -30,6 +30,7 @@ Watch 사전 검사는 기존 CI fixture에서 바로 재현되며, 준비도 �
   bundle을 확인하고, 사용 가능한 동일 이름 후보 중 가장 높은 버전을 숫자로 비교한다.
 - 가장 높은 버전에 후보가 여럿이거나 사용 가능한 동일 이름 후보가 없으면 오류를 반환한다.
 - ID와 고정 OS, OS 생략, 자동 선택, clone 전후 검증은 기존 계약을 유지한다.
+  원본과 복제본의 런타임 및 기기 유형을 부팅 전에 대조한다.
   기존 ID 검증과 숫자 버전 해석을 재사용한다. 자동 선택을 그대로 호출하면 다른
   모델로 넘어갈 수 있으므로 명시적 이름 경로에서 후보를 좁힌다.
 
@@ -37,7 +38,8 @@ Watch 사전 검사는 기존 CI fixture에서 바로 재현되며, 준비도 �
 
 | 파일 | 변경 |
 | --- | --- |
-| `scripts/lib/watch-simulator-preflight.py` | 명시적 최신 OS 해석 |
+| `scripts/lib/watch-simulator-preflight.py` | 명시적 최신 OS 해석 및 원본 대조 |
+| `scripts/test-unit.sh` | Watch 사전 검사에 선택한 원본 ID 전달 |
 | `scripts/tests/test_watch_simulator_preflight.py` | Watch preflight CLI와 실행 순서 회귀 검증 |
 | `docs/solutions/general/2026-11-14-watch-simulator-preflight.md` | 목적지 선택 계약 갱신 |
 | `docs/solutions/testing/2026-11-29-watch-latest-preflight.md` | 재현과 검증 결과 기록 |
@@ -46,7 +48,7 @@ Watch 사전 검사는 기존 CI fixture에서 바로 재현되며, 준비도 �
 
 1. 기존 CI fixture로 사전 검사 실패를 재현한다.
 2. 명시적 최신 OS 분기에서 후보 가용성과 버전을 검사하고 하나의 ID를 반환한다.
-3. stale runtime, 27.10 대 27.2, 최신 버전 중복, 타 모델 fallback 금지 및 기존 고정 목적지 계약을 검증한다.
+3. stale runtime, 27.10 대 27.2, 최신 버전 중복, 같은 이름 유지, 고정 목적지 및 복제본 호환성을 검증한다.
 4. 리뷰 결과와 같은 조건의 회귀 재현법을 기록하고 전용 브랜치에 로컬 커밋한다.
 
 ## 엣지 케이스와 검증 전략
