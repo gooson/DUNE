@@ -3,6 +3,7 @@ import SwiftData
 
 enum CloudSyncPreferenceStore {
     static let storageKey = "isCloudSyncEnabled"
+    static let defaultEnabled = true
 
     enum RuntimeRefreshAction: Equatable {
         case noChange(resolvedValue: Bool)
@@ -21,8 +22,9 @@ enum CloudSyncPreferenceStore {
         let resolution = makeResolution(localValue: localValue, cloudValue: cloudValue)
         let resolved = resolution.resolvedValue
 
-        if localValue != resolved {
-            userDefaults.set(resolved, forKey: storageKey)
+        // A missing preference can precede the first iCloud download. Only cache an actual choice.
+        if let cloudValue, localValue != cloudValue {
+            userDefaults.set(cloudValue, forKey: storageKey)
         }
 
         if let seedValue = resolution.seedValue {
@@ -43,8 +45,12 @@ enum CloudSyncPreferenceStore {
         ubiquitousStore.synchronize()
     }
 
+    static func isEnabled(in userDefaults: UserDefaults = .standard) -> Bool {
+        booleanValue(from: userDefaults.object(forKey: storageKey)) ?? defaultEnabled
+    }
+
     static func resolve(localValue: Bool?, cloudValue: Bool?) -> Bool {
-        cloudValue ?? localValue ?? false
+        cloudValue ?? localValue ?? defaultEnabled
     }
 
     static func cloudSeedValue(localValue: Bool?, cloudValue: Bool?) -> Bool? {

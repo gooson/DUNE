@@ -225,9 +225,26 @@ final class SettingsSmokeTests: UITestBaseCase {
             elementExists(AXID.settingsRowICloudSync, timeout: 5),
             "iCloud Sync row should exist"
         )
-        XCTAssertTrue(elementExists("settings-row-nearby-workouts", timeout: 3))
+        let cloud = app.switches[AXID.settingsRowICloudSync].firstMatch
+        let nearby = app.switches["settings-row-nearby-workouts"].firstMatch
+        XCTAssertEqual(cloud.value as? String, "1")
+        XCTAssertEqual(nearby.value as? String, "1")
         XCTAssertTrue(elementExists("settings-row-restore-legacy-workouts", timeout: 3))
         addScreenshotAttachment(named: "S01-workout-restore-privacy")
+        // The accessibility element spans the full row on iPad. Tap the switch at its trailing edge.
+        nearby.coordinate(withNormalizedOffset: CGVector(dx: 1, dy: 0.5))
+            .withOffset(CGVector(dx: -22, dy: 0)).tap()
+        expectation(for: NSPredicate(format: "value == %@", "0"), evaluatedWith: nearby)
+        waitForExpectations(timeout: 5)
+        XCTAssertEqual(cloud.value as? String, "1")
+
+        launchApp(with: LaunchConfiguration(resetState: false))
+        navigateToSettings()
+        openSettingsCategory(AXID.settingsHubPrivacy)
+        let restoredNearby = app.switches["settings-row-nearby-workouts"].firstMatch
+        XCTAssertTrue(restoredNearby.waitForExistence(timeout: 5))
+        XCTAssertEqual(restoredNearby.value as? String, "0")
+        XCTAssertEqual(app.switches[AXID.settingsRowICloudSync].firstMatch.value as? String, "1")
         _ = app.scrollToElementIfNeeded(AXID.settingsRowLocationAccess, maxSwipes: 8)
         XCTAssertTrue(
             elementExists(AXID.settingsRowLocationAccess, timeout: 5),

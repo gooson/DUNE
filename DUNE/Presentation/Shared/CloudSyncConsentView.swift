@@ -4,7 +4,7 @@ struct CloudSyncConsentView: View {
     @Environment(\.appTheme) private var theme
     @Environment(\.colorScheme) private var colorScheme
     @AppStorage("hasShownCloudSyncConsent") private var hasShownConsent = false
-    @AppStorage(CloudSyncPreferenceStore.storageKey) private var isCloudSyncEnabled = false
+    @AppStorage(CloudSyncPreferenceStore.storageKey) private var storedCloudSyncEnabled: Bool?
     @Binding var isPresented: Bool
     @ScaledMetric(relativeTo: .largeTitle) private var heroSymbolSize: CGFloat = 48
 
@@ -55,7 +55,7 @@ struct CloudSyncConsentView: View {
                 Button {
                     updateCloudSyncPreference(true)
                 } label: {
-                    Text("Turn On iCloud Sync")
+                    Text("Use iCloud Sync")
                         .font(.headline)
                         .foregroundStyle(theme.prominentButtonForegroundColor(for: colorScheme))
                         .frame(maxWidth: .infinity)
@@ -67,7 +67,7 @@ struct CloudSyncConsentView: View {
                 Button {
                     updateCloudSyncPreference(false)
                 } label: {
-                    Text("Keep on This Device")
+                    Text("Use Without iCloud Sync")
                         .font(.subheadline.weight(.semibold))
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, DS.Spacing.md)
@@ -129,7 +129,7 @@ struct CloudSyncConsentView: View {
         #else
         CloudSyncPreferenceStore.setEnabled(isEnabled)
         #endif
-        isCloudSyncEnabled = isEnabled
+        storedCloudSyncEnabled = isEnabled
         hasShownConsent = true
         isPresented = false
     }

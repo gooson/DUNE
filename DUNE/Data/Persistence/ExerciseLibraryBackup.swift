@@ -170,7 +170,7 @@ enum ExerciseLibraryBackup {
 
     @discardableResult
     static func synchronize(in context: ModelContext) -> Bool {
-        guard UserDefaults.standard.bool(forKey: CloudSyncPreferenceStore.storageKey) else { return false }
+        guard CloudSyncPreferenceStore.isEnabled() else { return false }
         let cloud = NSUbiquitousKeyValueStore.default
         guard cloud.synchronize() else { return false }
         do {
