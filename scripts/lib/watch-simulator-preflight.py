@@ -26,13 +26,62 @@ def validated_id(runtime_id, device, installed):
     return udid
 
 
-def validate(destination, devices, runtimes):
+def parse_version(version_text):
+    if not re.fullmatch(r'\d+(?:\.\d+)*', version_text):
+        return ()
+    version = tuple(map(int, version_text.split('.')))
+    while len(version) > 1 and version[-1] == 0:
+        version = version[:-1]
+    return version
+
+
+def latest_available_id(candidates, installed):
+    ids_by_version = {}
+    for runtime_id, device in candidates:
+        version = parse_version(installed.get(runtime_id, {}).get('version') or '')
+        if not version:
+            continue
+        try:
+            udid = validated_id(runtime_id, device, installed)
+        except ValueError:
+            continue
+        ids_by_version.setdefault(version, []).append(udid)
+
+    if not ids_by_version:
+        raise ValueError('no available Watch simulator matches the requested name')
+    latest_ids = ids_by_version[max(ids_by_version)]
+    if len(latest_ids) != 1:
+        raise ValueError('multiple Watch simulators on the latest available runtime. Specify a device ID')
+    return latest_ids[0]
+
+
+def require_matching_watch(source_id, runtime_id, device, devices):
+    if not re.fullmatch(UDID_PATTERN, source_id):
+        raise ValueError('invalid source Watch simulator ID')
+    if device['udid'].lower() == source_id.lower():
+        return
+
+    source = next((candidate for candidate in devices.get('devices', {}).get(runtime_id, [])
+                   if candidate.get('udid', '').lower() == source_id.lower()), None)
+    device_type = device.get('deviceTypeIdentifier')
+    if source is None or not device_type or source.get('deviceTypeIdentifier') != device_type:
+        raise ValueError('worktree Watch differs from the selected source runtime or device type. '
+                         'Review the existing worktree simulator before retrying')
+
+
+def validate(destination, devices, runtimes, source_id=None):
     fields = dict(part.strip().split('=', 1) for part in destination.split(',') if '=' in part)
     if fields.get('platform') != 'watchOS Simulator':
         raise ValueError('expected platform=watchOS Simulator')
     identifier = fields.get('id')
     if identifier is not None and not re.fullmatch(UDID_PATTERN, identifier):
         raise ValueError('empty or invalid destination ID')
+    if source_id is not None and identifier is None:
+        raise ValueError('source matching requires a destination ID')
+    name = fields.get('name')
+    os_version = fields.get('OS')
+    if identifier is None and os_version == 'latest' and not name:
+        raise ValueError('OS=latest requires a Watch simulator name')
     installed = {r['identifier']: r for r in runtimes.get('runtimes', [])}
     candidates = []
     for runtime_id, entries in devices.get('devices', {}).items():
@@ -40,13 +89,19 @@ def validate(destination, devices, runtimes):
             if identifier is not None:
                 matches = device.get('udid', '').lower() == identifier.lower()
             else:
-                matches = device.get('name') == fields.get('name') and fields.get('OS') in (None, 'latest', installed.get(runtime_id, {}).get('version'))
+                runtime_version = installed.get(runtime_id, {}).get('version')
+                matches = device.get('name') == name and os_version in (None, 'latest', runtime_version)
             if matches:
                 candidates.append((runtime_id, device))
+    if identifier is None and os_version == 'latest':
+        udid = latest_available_id(candidates, installed)
+        return f'platform=watchOS Simulator,id={udid}'
     if len(candidates) != 1:
         raise ValueError('destination must identify exactly one existing Watch simulator')
     runtime_id, device = candidates[0]
     udid = validated_id(runtime_id, device, installed)
+    if source_id is not None:
+        require_matching_watch(source_id, runtime_id, device, devices)
     return f'platform=watchOS Simulator,id={udid}'
 
 
@@ -59,10 +114,10 @@ def select(name, requested_os, devices, runtimes):
             continue
         runtime = installed.get(runtime_id, {})
         version_text = runtime.get('version') or ''
-        if not re.fullmatch(r'\d+(?:\.\d+)*', version_text):
+        version = parse_version(version_text)
+        if not version:
             rejected[runtime_id] = 'missing runtime or invalid version'
             continue
-        version = tuple(map(int, version_text.split('.')))
         if version[0] < 27:
             continue
         for device in entries:
@@ -95,14 +150,17 @@ def main():
             return json.loads(result.stdout)
         args = sys.argv[1:]
         automatic = len(args) == 3 and args[0] == '--select'
-        if not automatic and (len(args) != 1 or args[0] == '--select'):
-            raise ValueError('usage: watch-simulator-preflight.py <destination> | --select <name> <OS>')
+        match_source = len(args) == 3 and args[1] == '--match-source'
+        if not automatic and not match_source and (len(args) != 1 or args[0] == '--select'):
+            raise ValueError('usage: watch-simulator-preflight.py <destination> [--match-source <id>] '
+                             '| --select <name> <OS>')
         devices = query('devices')
         runtimes = query('runtimes')
         if automatic:
             print(select(args[1], args[2], devices, runtimes))
         else:
-            print(validate(args[0], devices, runtimes))
+            source_id = args[2] if match_source else None
+            print(validate(args[0], devices, runtimes, source_id))
     except (ValueError, KeyError, IndexError, OSError, subprocess.SubprocessError) as error:
         print(f'Watch simulator preflight failed: {error}. No boot/test retry attempted.', file=sys.stderr)
         return 1

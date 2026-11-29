@@ -32,6 +32,12 @@ iOS 실행 경로와 정상 boot retry 정책은 그대로 둔다.
 
 [실제 재검증](https://github.com/gooson/DUNE/actions/runs/44858729654/job/136706927174)에서 27.0은 검증을 통과한 직후 복제 단계에서 런타임을 잃었다. 수집한 런타임 JSON에는 27.2만 남았다. Watch CI는 러너에 설치된 Xcode 27.2와 watchOS 27.2를 함께 선택하고, clone 명령이 실패하면 비어 있는 ID를 다음 단계로 출력하지 않는다.
 
+2026-11-29에는 명시적 이름과 `OS=latest`의 선택을 보완했다. 사용할 수 있는
+동일 이름 후보를 숫자 버전으로 비교하고 최신 버전에 여러 대가 있으면 ID를
+지정하도록 안내한다. Watch unit runner는 선택한 원본의 런타임과 기기 유형을
+복제본과 비교한다. 재사용 복제본이 일치하지 않으면 부팅 전에 중단한다.
+[재현과 검증 결과](../testing/2026-11-29-watch-latest-preflight.md)
+
 ## Prevention
 
 기기 선택·clone·부팅 순서 변경 시 source 실패와 clone 후 실패에서 다음 단계가
