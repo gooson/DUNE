@@ -3,7 +3,7 @@ topic: Health Query unit test failure
 tags: [ci, swift-testing, concurrency, health-query]
 date: 2026-11-29
 category: plan
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - docs/solutions/testing/2026-11-15-ci-model-evaluations-and-watch-readiness.md
