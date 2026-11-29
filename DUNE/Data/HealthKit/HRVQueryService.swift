@@ -5,6 +5,7 @@ protocol HRVQuerying: Sendable {
     func fetchHRVSamples(start: Date, end: Date) async throws -> [HRVSample]
     func fetchRestingHeartRate(for date: Date) async throws -> Double?
     func fetchLatestRestingHeartRate(withinDays days: Int) async throws -> (value: Double, date: Date)?
+    func fetchLatestRestingHeartRate(withinCalendarDays days: Int) async throws -> (value: Double, date: Date)?
     func fetchHRVCollection(start: Date, end: Date, interval: DateComponents) async throws -> [(date: Date, average: Double)]
     func fetchRHRCollection(start: Date, end: Date, interval: DateComponents) async throws -> [(date: Date, min: Double, max: Double, average: Double)]
 }
@@ -13,6 +14,10 @@ extension HRVQuerying {
     func fetchHRVSamples(start: Date, end: Date) async throws -> [HRVSample] {
         let days = max(1, Int(ceil(Date().timeIntervalSince(start) / 86400)))
         return try await fetchHRVSamples(days: days).filter { $0.date >= start && $0.date < end }
+    }
+
+    func fetchLatestRestingHeartRate(withinCalendarDays days: Int) async throws -> (value: Double, date: Date)? {
+        try await fetchLatestRestingHeartRate(withinDays: days)
     }
 }
 
@@ -98,23 +103,30 @@ struct HRVQueryService: HRVQuerying, Sendable {
     }
 
     func fetchLatestRestingHeartRate(withinDays days: Int) async throws -> (value: Double, date: Date)? {
+        let end = Date()
+        let start = Calendar.current.date(byAdding: .day, value: -days, to: end)
+        return try await fetchLatestRestingHeartRate(days: days, start: start, end: end)
+    }
+
+    func fetchLatestRestingHeartRate(withinCalendarDays days: Int) async throws -> (value: Double, date: Date)? {
+        let end = Date()
+        let start = Self.recentRestingHeartRateStart(days: days, referenceDate: end)
+        return try await fetchLatestRestingHeartRate(days: days, start: start, end: end)
+    }
+
+    private func fetchLatestRestingHeartRate(days: Int, start: Date?, end: Date) async throws -> (value: Double, date: Date)? {
         if let mockData = SimulatorAdvancedMockDataProvider.current() {
             return mockData.latestRestingHeartRate(withinDays: days)
         }
-        guard manager.isAvailable else { return nil }
+        guard let start, manager.isAvailable else { return nil }
         let type = HKQuantityType(.restingHeartRate)
         try await manager.ensureNotDenied(for: type)
-        let calendar = Calendar.current
-        let endDate = Date()
-        guard let startDate = calendar.date(byAdding: .day, value: -days, to: endDate) else {
-            return nil
-        }
-        let queryStart = await manager.pointSampleQueryStart(for: type, intendedStart: startDate)
-        guard queryStart < endDate else { return nil }
+        let queryStart = await manager.pointSampleQueryStart(for: type, intendedStart: start)
+        guard queryStart < end else { return nil }
 
         let predicate = HKQuery.predicateForSamples(
             withStart: queryStart,
-            end: endDate,
+            end: end,
             options: .strictStartDate
         )
 
@@ -129,6 +141,10 @@ struct HRVQueryService: HRVQuerying, Sendable {
         let value = sample.quantity.doubleValue(for: HKUnit.count().unitDivided(by: .minute()))
         guard value >= 20, value <= 300 else { return nil }
         return (value: value, date: sample.startDate)
+    }
+
+    static func recentRestingHeartRateStart(days: Int, referenceDate: Date, calendar: Calendar = .current) -> Date? {
+        calendar.date(byAdding: .day, value: -days, to: calendar.startOfDay(for: referenceDate))
     }
 
     func fetchHRVCollection(

@@ -498,7 +498,8 @@ struct ActivityView: View {
                 ReadinessHeroEvidenceView(
                     hrv: readiness.isCalibrating ? nil : readiness.components.hrvScore,
                     sleep: viewModel.readinessSleepAvailable ? readiness.components.sleepScore : nil,
-                    recovery: viewModel.readinessRecoveryAvailable ? readiness.components.fatigueScore : nil
+                    recovery: viewModel.readinessRecoveryAvailable ? readiness.components.fatigueScore : nil,
+                    measurementDates: readiness.measurementDates
                 )
 
                 Button {

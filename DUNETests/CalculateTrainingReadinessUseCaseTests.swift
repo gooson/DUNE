@@ -55,17 +55,24 @@ struct CalculateTrainingReadinessUseCaseTests {
         deepSleepRatio: Double? = 0.22,
         remSleepRatio: Double? = 0.22,
         fatigueStates: [MuscleFatigueState]? = nil,
-        evaluationDate: Date? = nil
+        evaluationDate: Date? = nil,
+        hrvDaysAgo: Int = 0,
+        rhrDaysAgo: Int = 0,
+        sleepDaysAgo: Int = 0
     ) -> CalculateTrainingReadinessUseCase.Input {
-        .init(
-            hrvSamples: makeHRVSamples(values: hrvValues),
-            todayRHR: todayRHR,
+        let date = evaluationDate ?? referenceDate
+        let rhrDate = calendar.date(byAdding: .day, value: -rhrDaysAgo, to: date) ?? date
+        let sleepDate = calendar.date(byAdding: .day, value: -sleepDaysAgo, to: date) ?? date
+        return .init(
+            hrvSamples: makeHRVSamples(values: hrvValues, startingDaysAgo: hrvDaysAgo),
+            restingHeartRate: todayRHR.map { (value: $0, date: rhrDate) },
             rhrBaseline: rhrBaseline,
-            sleepDurationMinutes: sleepMinutes,
-            deepSleepRatio: deepSleepRatio,
-            remSleepRatio: remSleepRatio,
+            sleep: sleepMinutes.map {
+                SleepSummary(totalSleepMinutes: $0, deepSleepRatio: deepSleepRatio ?? .nan,
+                             remSleepRatio: remSleepRatio ?? .nan, date: sleepDate)
+            },
             fatigueStates: fatigueStates ?? [makeFatigueState(hoursAgo: 24)],
-            evaluationDate: evaluationDate ?? referenceDate
+            evaluationDate: date
         )
     }
 
@@ -76,6 +83,24 @@ struct CalculateTrainingReadinessUseCaseTests {
         let result = sut.execute(input: makeDefaultInput())
         #expect(result != nil)
         #expect(result!.score >= 0 && result!.score <= 100)
+    }
+
+    @Test("Uses the latest measured days independently when today's records are missing")
+    func usesRecentMeasurementDates() throws {
+        let result = try #require(sut.execute(input: makeDefaultInput(hrvDaysAgo: 1, rhrDaysAgo: 2, sleepDaysAgo: 7)))
+        let dates = try #require(result.measurementDates)
+        #expect(calendar.isDate(dates.hrv, inSameDayAs: calendar.date(byAdding: .day, value: -1, to: referenceDate)!))
+        #expect(calendar.isDate(dates.restingHeartRate, inSameDayAs: calendar.date(byAdding: .day, value: -2, to: referenceDate)!))
+        #expect(calendar.isDate(dates.sleep, inSameDayAs: calendar.date(byAdding: .day, value: -7, to: referenceDate)!))
+    }
+
+    @Test("Declines stale and future measurements even with a complete baseline")
+    func rejectsMeasurementsOutsideFreshnessWindow() {
+        #expect(sut.execute(input: makeDefaultInput(hrvDaysAgo: 8)) == nil)
+        #expect(sut.execute(input: makeDefaultInput(rhrDaysAgo: 8)) == nil)
+        #expect(sut.execute(input: makeDefaultInput(sleepDaysAgo: 8)) == nil)
+        #expect(sut.execute(input: makeDefaultInput(rhrDaysAgo: -1)) == nil)
+        #expect(sut.execute(input: makeDefaultInput(sleepDaysAgo: -1)) == nil)
     }
 
     @Test("Score is clamped to 0-100")
@@ -122,11 +147,9 @@ struct CalculateTrainingReadinessUseCaseTests {
         }
         let input = CalculateTrainingReadinessUseCase.Input(
             hrvSamples: samples,
-            todayRHR: 60,
+            restingHeartRate: (value: 60, date: referenceDate),
             rhrBaseline: Array(repeating: 60.0, count: 10),
-            sleepDurationMinutes: 450,
-            deepSleepRatio: 0.22,
-            remSleepRatio: 0.22,
+            sleep: SleepSummary(totalSleepMinutes: 450, deepSleepRatio: 0.22, remSleepRatio: 0.22, date: referenceDate),
             fatigueStates: [],
             evaluationDate: referenceDate
         )

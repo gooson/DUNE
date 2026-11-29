@@ -377,33 +377,11 @@ struct SleepQueryService: SleepQuerying, Sendable {
     func fetchLastNightSleepSummary(for date: Date) async throws -> SleepSummary? {
         if let mockData = SimulatorAdvancedMockDataProvider.current() {
             let stages = mockData.sleepStages(for: date)
-            return sleepSummary(from: stages, date: date)
+            return SleepSummary(stages: stages, date: date)
         }
         guard manager.isAvailable else { return nil }
         let stages = try await fetchSleepStages(for: date)
-        return sleepSummary(from: stages, date: date)
-    }
-
-    private func sleepSummary(from stages: [SleepStage], date: Date) -> SleepSummary? {
-        let sleepStages = stages.filter { $0.stage != .awake }
-        guard !sleepStages.isEmpty else { return nil }
-
-        let totalSeconds = sleepStages.reduce(0.0) { $0 + $1.duration }
-        guard totalSeconds > 0 else { return nil }
-
-        let totalMinutes = totalSeconds / 60.0
-        let deepSeconds = sleepStages.filter { $0.stage == .deep }.reduce(0.0) { $0 + $1.duration }
-        let remSeconds = sleepStages.filter { $0.stage == .rem }.reduce(0.0) { $0 + $1.duration }
-
-        let deepRatio = Swift.min(deepSeconds / totalSeconds, 1.0)
-        let remRatio = Swift.min(remSeconds / totalSeconds, 1.0)
-
-        return SleepSummary(
-            totalSleepMinutes: totalMinutes,
-            deepSleepRatio: deepRatio,
-            remSleepRatio: remRatio,
-            date: date
-        )
+        return SleepSummary(stages: stages, date: date)
     }
 
     private func isWatchSource(_ sample: HKSample) -> Bool {

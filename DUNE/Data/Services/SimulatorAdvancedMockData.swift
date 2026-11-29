@@ -374,6 +374,19 @@ struct SimulatorAdvancedMockDataSet: Sendable {
 }
 
 enum SimulatorAdvancedMockDataProvider {
+    private static func readinessDateFixtureAnchor() -> Date? {
+        #if DEBUG
+        let arguments = ProcessInfo.processInfo.arguments
+        guard arguments.contains("--uitesting"),
+              let index = arguments.firstIndex(of: "--ui-test-readiness-date-anchor"),
+              arguments.indices.contains(index + 1),
+              let interval = TimeInterval(arguments[index + 1]), interval.isFinite else { return nil }
+        return Date(timeIntervalSince1970: interval)
+        #else
+        return nil
+        #endif
+    }
+
     static func current(referenceDate: Date = Date()) -> SimulatorAdvancedMockDataSet? {
         guard SimulatorAdvancedMockDataModeStore.isEnabled else { return nil }
         return buildDataSet(
@@ -408,6 +421,7 @@ enum SimulatorAdvancedMockDataProvider {
     }
 
     private static func buildDataSet(referenceDate: Date) -> SimulatorAdvancedMockDataSet {
+        let referenceDate = readinessDateFixtureAnchor() ?? referenceDate
         if ProcessInfo.processInfo.arguments.contains("--uitesting") &&
             ProcessInfo.processInfo.arguments.contains("--ui-test-wellness-records-only") {
             return SimulatorAdvancedMockDataSet(
@@ -497,8 +511,10 @@ enum SimulatorAdvancedMockDataProvider {
     private static func buildSharedHealthSnapshot(referenceDate: Date) -> SharedHealthSnapshot {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: referenceDate)
+        let readinessDateFixture = readinessDateFixtureAnchor() != nil
 
         let hrvSamples: [HRVSample] = (0..<30).compactMap { offset in
+            if readinessDateFixture && offset == 0 { return nil }
             guard let date = calendar.date(byAdding: .day, value: -offset, to: today) else { return nil }
             let drift = Double((offset % 5) - 2) * 1.4
             let value = 78 - Double(offset) * 0.55 + drift
@@ -506,6 +522,7 @@ enum SimulatorAdvancedMockDataProvider {
         }
 
         let rhrCollection: [(date: Date, min: Double, max: Double, average: Double)] = (0..<30).compactMap { offset in
+            if readinessDateFixture && offset < 2 { return nil }
             guard let date = calendar.date(byAdding: .day, value: -offset, to: today) else { return nil }
             let average = 50 + Double(min(offset, 8)) * 0.6 + Double(offset % 3)
             return (date: date, min: average - 2, max: average + 3, average: average)
@@ -527,6 +544,7 @@ enum SimulatorAdvancedMockDataProvider {
             sleepOffsets = nil
         }
         let sleepDailyDurations: [SharedHealthSnapshot.SleepDailyDuration] = ProcessInfo.processInfo.arguments.contains("--ui-test-no-sleep-trend") ? [] : (0..<30).compactMap { offset in
+            if readinessDateFixture && offset < 3 { return nil }
             if let sleepOffsets, !sleepOffsets.contains(offset) { return nil }
             guard let date = calendar.date(byAdding: .day, value: -offset, to: today) else { return nil }
             let deep = max(74, 104 - Double(offset % 6) * 4)
@@ -566,16 +584,23 @@ enum SimulatorAdvancedMockDataProvider {
             coreMinutes: 244,
             awakeMinutes: 16
         )
+        let twoDaysAgo = calendar.date(byAdding: .day, value: -2, to: today) ?? today
+        let threeDaysAgo = calendar.date(byAdding: .day, value: -3, to: today) ?? today
 
         return SharedHealthSnapshot(
             hrvSamples: hrvSamples,
-            todayRHR: 50,
-            yesterdayRHR: 52,
-            latestRHR: nil,
+            todayRHR: readinessDateFixture ? nil : 50,
+            yesterdayRHR: readinessDateFixture ? nil : 52,
+            latestRHR: readinessDateFixture ? .init(value: 53, date: twoDaysAgo) : nil,
             rhrCollection: rhrCollection,
-            todaySleepStages: todaySleepStages,
-            yesterdaySleepStages: yesterdaySleepStages,
-            latestSleepStages: nil,
+            todaySleepStages: readinessDateFixture ? [] : todaySleepStages,
+            yesterdaySleepStages: readinessDateFixture ? [] : yesterdaySleepStages,
+            latestSleepStages: readinessDateFixture
+                ? .init(stages: buildSleepStages(
+                    startOfDay: threeDaysAgo, deepMinutes: 96, remMinutes: 107,
+                    coreMinutes: 241, awakeMinutes: 16
+                ), date: threeDaysAgo)
+                : nil,
             sleepDailyDurations: sleepDailyDurations,
             conditionScore: ConditionScore(score: 90, date: today),
             baselineStatus: nil,

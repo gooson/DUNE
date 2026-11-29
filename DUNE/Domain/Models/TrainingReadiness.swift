@@ -8,6 +8,7 @@ struct TrainingReadiness: Sendable, Hashable {
     let isCalibrating: Bool
     let timeOfDayAdjustment: Double
     let evaluationDate: Date
+    let measurementDates: MeasurementDates?
 
     enum Status: String, Sendable, CaseIterable {
         case ready
@@ -22,6 +23,12 @@ struct TrainingReadiness: Sendable, Hashable {
         let sleepScore: Int
         let fatigueScore: Int
         let trendBonus: Int
+    }
+
+    struct MeasurementDates: Sendable, Hashable {
+        let hrv: Date
+        let restingHeartRate: Date
+        let sleep: Date
     }
 
     /// Data-driven narrative for hero card display.
@@ -65,13 +72,15 @@ struct TrainingReadiness: Sendable, Hashable {
         components: Components,
         isCalibrating: Bool = false,
         timeOfDayAdjustment: Double = 0,
-        evaluationDate: Date = .now
+        evaluationDate: Date = .now,
+        measurementDates: MeasurementDates? = nil
     ) {
         self.score = max(0, min(100, score))
         self.components = components
         self.isCalibrating = isCalibrating
         self.timeOfDayAdjustment = timeOfDayAdjustment
         self.evaluationDate = evaluationDate
+        self.measurementDates = measurementDates
 
         switch self.score {
         case 80...100: self.status = .ready
