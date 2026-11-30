@@ -30,7 +30,7 @@ struct SettingsHubSearchTests {
         }
     }
 
-    @Test("All nine theme names lead to their own previews")
+    @Test("Every theme name leads to its own preview")
     func themeDestinations() {
         let entries = SettingsHubSearchIndex.entries(includeSimulator: false)
         for theme in AppTheme.allCases {
@@ -44,6 +44,16 @@ struct SettingsHubSearchTests {
             } else {
                 Issue.record("\(theme.rawValue) must open theme preview")
             }
+        }
+    }
+
+    @Test("Maritime theme names resolve to their own previews")
+    func maritimeThemeSearch() throws {
+        let koreanURL = try #require(Bundle.main.url(forResource: "ko", withExtension: "lproj"))
+        let koreanBundle = try #require(Bundle(url: koreanURL))
+        for (query, theme) in [("붉은 항적", AppTheme.crimsonWake), ("정적을 가르는 손", .quietHand)] {
+            let result = SettingsHubSearchIndex.results(for: query, bundle: koreanBundle, includeSimulator: false)
+            #expect(result.contains { $0.id == "theme-\(theme.rawValue)" })
         }
     }
 

@@ -116,6 +116,14 @@ struct WatchWaveBackground: View {
                 endRadius: 135
             )
             .accessibilityHidden(true)
+        } else if theme == .crimsonWake || theme == .quietHand {
+            RadialGradient(
+                colors: [theme.accentColor.opacity(0.24), theme.duskColor.opacity(0.16), .clear],
+                center: .topTrailing,
+                startRadius: 4,
+                endRadius: 135
+            )
+            .accessibilityHidden(true)
         } else {
             legacyBackground
         }

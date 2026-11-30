@@ -33,6 +33,24 @@ struct AppOwnedBackupTests {
         try PropertyListSerialization.data(fromPropertyList: value, format: .binary, options: 0)
     }
 
+    @Test func maritimeDriveChoicesRoundTripWithoutChangingLegacyCodes() throws {
+        let from = try Device(), to = try Device()
+        defer { from.clean(); to.clean() }
+        let originalChoices = AppTheme.allCases.prefix(9)
+        for (index, theme) in originalChoices.enumerated() {
+            from.defaults.set(theme.rawValue, forKey: AppTheme.storageKey)
+            let data = try AppOwnedBackup.encodeDriveSettings(defaults: from.defaults)
+            #expect(data[data.endIndex - 3] == UInt8(index + 1))
+        }
+        for theme in [AppTheme.crimsonWake, .quietHand] {
+            from.defaults.set(theme.rawValue, forKey: AppTheme.storageKey)
+            let data = try AppOwnedBackup.encodeDriveSettings(defaults: from.defaults)
+            to.defaults.removeObject(forKey: AppTheme.storageKey)
+            #expect(try AppOwnedBackup.restoreDriveSettingsIfPresent(data, defaults: to.defaults))
+            #expect(to.defaults.string(forKey: AppTheme.storageKey) == theme.rawValue)
+        }
+    }
+
     @Test func driveFileContainsOnlyVisualChoicesAndRestoresIdempotently() throws {
         let from = try Device(), to = try Device()
         defer { from.clean(); to.clean() }

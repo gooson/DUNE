@@ -213,7 +213,7 @@ private enum GlassCardGradients {
         case .sakuraCalm:  sakuraHeroBorder
         case .arcticDawn:  arcticHeroBorder
         case .solarPop:    solarHeroBorder
-        case .contourAtlas, .patisserie: clearBorder
+        case .contourAtlas, .patisserie, .crimsonWake, .quietHand: clearBorder
         case .waterLilies: lilyHeroBorder
         }
     }
@@ -225,7 +225,7 @@ private enum GlassCardGradients {
         case .sakuraCalm:  sakuraDarkBorder
         case .arcticDawn:  arcticDarkBorder
         case .solarPop:    solarDarkBorder
-        case .contourAtlas, .patisserie: clearBorder
+        case .contourAtlas, .patisserie, .crimsonWake, .quietHand: clearBorder
         case .waterLilies: lilyDarkBorder
         }
     }
@@ -237,7 +237,7 @@ private enum GlassCardGradients {
         case .sakuraCalm:  sakuraBottomSeparator
         case .arcticDawn:  arcticBottomSeparator
         case .solarPop:    solarBottomSeparator
-        case .contourAtlas, .patisserie: clearBorder
+        case .contourAtlas, .patisserie, .crimsonWake, .quietHand: clearBorder
         case .waterLilies: lilyBottomSeparator
         }
     }
@@ -299,7 +299,7 @@ private enum GlassCardGradients {
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
-        case .contourAtlas, .patisserie:
+        case .contourAtlas, .patisserie, .crimsonWake, .quietHand:
             clearBorder
         }
     }
@@ -360,7 +360,7 @@ private enum GlassCardGradients {
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
-        case .contourAtlas, .patisserie:
+        case .contourAtlas, .patisserie, .crimsonWake, .quietHand:
             clearBorder
         }
     }
@@ -406,7 +406,7 @@ private enum GlassCardGradients {
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
-        case .desertWarm, .oceanCool, .forestGreen, .contourAtlas, .patisserie:
+        case .desertWarm, .oceanCool, .forestGreen, .contourAtlas, .patisserie, .crimsonWake, .quietHand:
             clearBorder
         }
     }
@@ -453,7 +453,7 @@ private enum GlassCardGradients {
                 startPoint: .top,
                 endPoint: .bottom
             )
-        case .desertWarm, .oceanCool, .forestGreen, .contourAtlas, .patisserie:
+        case .desertWarm, .oceanCool, .forestGreen, .contourAtlas, .patisserie, .crimsonWake, .quietHand:
             clearBorder
         }
     }
@@ -500,7 +500,7 @@ private enum GlassCardGradients {
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
-        case .desertWarm, .oceanCool, .forestGreen, .contourAtlas, .patisserie:
+        case .desertWarm, .oceanCool, .forestGreen, .contourAtlas, .patisserie, .crimsonWake, .quietHand:
             clearBorder
         }
     }

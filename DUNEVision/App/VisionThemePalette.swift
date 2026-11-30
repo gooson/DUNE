@@ -13,6 +13,8 @@ enum VisionThemePalette {
         case .contourAtlas: String(localized: "Contour Atlas")
         case .waterLilies: String(localized: "Water Lilies")
         case .patisserie: String(localized: "Pâtisserie")
+        case .crimsonWake: String(localized: "Crimson Wake")
+        case .quietHand: String(localized: "The Quiet Hand")
         }
     }
 
@@ -28,6 +30,8 @@ enum VisionThemePalette {
         case .contourAtlas: assetName = "ContourAccent"
         case .waterLilies: assetName = "LilyAccent"
         case .patisserie: assetName = "PatisserieAccent"
+        case .crimsonWake: assetName = "CrimsonWakeAccent"
+        case .quietHand: assetName = "QuietHandAccent"
         }
         return Color(assetName)
     }

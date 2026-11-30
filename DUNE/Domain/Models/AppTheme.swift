@@ -14,6 +14,8 @@ enum AppTheme: String, CaseIterable, Codable, Sendable {
     case contourAtlas = "contourAtlas"
     case waterLilies = "waterLilies"
     case patisserie = "patisserie"
+    case crimsonWake = "crimsonWake"
+    case quietHand = "quietHand"
 }
 
 extension AppTheme {

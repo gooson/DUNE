@@ -196,6 +196,12 @@ struct ProgressRingView: View {
                     .init(color: tipColor, location: 0.95),
                     .init(color: patisserieGlint, location: 1)
                 ]
+            case .crimsonWake, .quietHand:
+                return [
+                    .init(color: base.opacity(0.72), location: 0),
+                    .init(color: base, location: 0.84),
+                    .init(color: tipColor, location: 1)
+                ]
             case .waterLilies:
                 return [
                     .init(color: base.opacity(0.75), location: 0),

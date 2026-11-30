@@ -20,6 +20,8 @@ enum WidgetDS {
         case "contourAtlas": assetName = "ContourAccent"
         case "waterLilies": assetName = "LilyAccent"
         case "patisserie": assetName = "PatisserieAccent"
+        case "crimsonWake": assetName = "CrimsonWakeAccent"
+        case "quietHand": assetName = "QuietHandAccent"
         default: assetName = "AccentColor"
         }
         return SwiftUI.Color(assetName)
