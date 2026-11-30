@@ -83,6 +83,8 @@ struct WatchCardioDetails: Codable, Sendable {
     let autoIntensity: Double?
     var isIndoor: Bool?
     var place: WorkoutPlace?
+    var treadmillIncline: TreadmillIncline? = nil
+    var elevationGainMeters: Double? = nil
 }
 
 struct WatchSetData: Codable, Sendable {

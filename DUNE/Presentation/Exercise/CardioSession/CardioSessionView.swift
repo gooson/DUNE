@@ -14,13 +14,17 @@ struct CardioSessionView: View {
     let exercise: ExerciseDefinition
     let onComplete: () -> Void
 
-    init(exercise: ExerciseDefinition, activityType: WorkoutActivityType, isOutdoor: Bool, onComplete: @escaping () -> Void) {
+    init(
+        exercise: ExerciseDefinition, activityType: WorkoutActivityType, isOutdoor: Bool,
+        initialIncline: Double? = nil, onComplete: @escaping () -> Void
+    ) {
         self.exercise = exercise
         self.onComplete = onComplete
         self._viewModel = State(initialValue: CardioSessionViewModel(
             exercise: exercise,
             activityType: activityType,
-            isOutdoor: isOutdoor
+            isOutdoor: isOutdoor,
+            initialIncline: initialIncline
         ))
     }
 
@@ -31,6 +35,9 @@ struct CardioSessionView: View {
                 primaryMetric
                 if viewModel.supportsMachineLevel {
                     machineLevelControl
+                }
+                if viewModel.supportsTreadmillIncline {
+                    TreadmillInclineButton(percent: viewModel.treadmillInclinePercent, onChange: viewModel.setTreadmillIncline)
                 }
                 if viewModel.showsDistance {
                     distanceSection

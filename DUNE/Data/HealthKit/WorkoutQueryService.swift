@@ -209,6 +209,7 @@ struct WorkoutQueryService: WorkoutQuerying, Sendable {
             averagePace: paceAndSpeed.pace,
             averageSpeed: paceAndSpeed.speed,
             elevationAscended: elevation,
+            treadmillIncline: TreadmillIncline.read(from: workout.metadata, isDUNEWorkout: isDUNEWorkout),
             weatherTemperature: temp,
             weatherCondition: condition,
             weatherHumidity: humidity,

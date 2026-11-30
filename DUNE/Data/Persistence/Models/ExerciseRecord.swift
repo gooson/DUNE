@@ -22,7 +22,7 @@ final class ExerciseRecord {
     var cardioMachineLevelAverage: Double?
     /// Max machine level reached during non-distance machine cardio sessions.
     var cardioMachineLevelMax: Int?
-    /// JSON-encoded active-time machine level changes, including the initial level.
+    /// Encoded machine level history or treadmill incline profile. The persisted name predates incline tracking.
     var cardioMachineLevelChangesData: Data?
     var memo: String = ""
     var isFromHealthKit: Bool = false
@@ -63,6 +63,7 @@ final class ExerciseRecord {
         cardioMachineLevelAverage: Double? = nil,
         cardioMachineLevelMax: Int? = nil,
         cardioMachineLevelChanges: [CardioMachineLevelChange] = [],
+        treadmillIncline: TreadmillIncline? = nil,
         memo: String = "",
         isFromHealthKit: Bool = false,
         healthKitWorkoutID: String? = nil,
@@ -91,8 +92,11 @@ final class ExerciseRecord {
         self.floorsAscended = floorsAscended
         self.cardioMachineLevelAverage = cardioMachineLevelAverage
         self.cardioMachineLevelMax = cardioMachineLevelMax.flatMap { (1...99).contains($0) ? $0 : nil }
-        self.cardioMachineLevelChangesData = cardioMachineLevelChanges.isEmpty
-            ? nil : try? JSONEncoder().encode(cardioMachineLevelChanges)
+        if let treadmillIncline {
+            self.cardioMachineLevelChangesData = try? JSONEncoder().encode(treadmillIncline)
+        } else if !cardioMachineLevelChanges.isEmpty {
+            self.cardioMachineLevelChangesData = try? JSONEncoder().encode(cardioMachineLevelChanges)
+        }
         self.memo = memo
         self.isFromHealthKit = isFromHealthKit
         self.healthKitWorkoutID = healthKitWorkoutID
@@ -118,6 +122,11 @@ final class ExerciseRecord {
             return []
         }
         return changes.filter { (0...604_800).contains($0.elapsedSeconds) && (1...20).contains($0.level) }
+    }
+
+    var treadmillIncline: TreadmillIncline? {
+        guard let cardioMachineLevelChangesData else { return nil }
+        return try? JSONDecoder().decode(TreadmillIncline.self, from: cardioMachineLevelChangesData)
     }
 
     var primaryMuscles: [MuscleGroup] {

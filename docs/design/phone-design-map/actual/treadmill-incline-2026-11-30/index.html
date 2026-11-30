@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUNE · 실내 운동 경사도 실제 화면</title>
+<style>
+  :root { font-family: -apple-system, BlinkMacSystemFont, sans-serif; color-scheme: dark; background: #101819; color: #f5f2eb; }
+  main { max-width: 1120px; margin: auto; padding: 24px; line-height: 1.5; }
+  a { color: #e8bf94; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; }
+  figure { margin: 0; padding: 12px; background: #1b292b; border: 1px solid #405153; border-radius: 12px; }
+  img { display: block; width: 100%; height: 450px; object-fit: contain; }
+  .watch img { height: 260px; }
+  figcaption { margin-top: 8px; }
+</style>
+<main>
+  <p><a href="../index.html">← 통합 실제 화면 맵</a></p>
+  <h1>실내 걷기·달리기 경사도</h1>
+  <p>전용 시뮬레이터에서 수집한 XCTest 원본이다. 운동 시작과 도중에 입력을 바꾸고 저장된 상세에서 이력을 확인했다. <a href="evidence.json">캡처 출처</a> · <a href="../../../layout-map/treadmill-incline.html">배치와 계산 기준</a></p>
+  <h2>iPhone 18 Pro</h2>
+  <div class="grid">
+    <figure><a href="images/iphone-W23.png"><img src="images/iphone-W23.png" alt="실내 선택 버튼 위에 있는 경사도 입력"></a><figcaption>W23 · 운동 시작 전</figcaption></figure>
+    <figure><a href="images/iphone-W24-editor.png"><img src="images/iphone-W24-editor.png" alt="운동 중 경사도 선택기의 10% 선택 상태"></a><figcaption>W24 · 10% 선택</figcaption></figure>
+    <figure><a href="images/iphone-W24.png"><img src="images/iphone-W24.png" alt="운동 중 입력을 10%로 변경한 화면"></a><figcaption>W24 · 10%로 변경</figcaption></figure>
+    <figure><a href="images/iphone-W25.png"><img src="images/iphone-W25.png" alt="운동 요약에 표시된 평균과 최대 경사도 및 변화 이력"></a><figcaption>W25 · 운동 완료</figcaption></figure>
+    <figure><a href="images/iphone-W27.png"><img src="images/iphone-W27.png" alt="저장된 상세의 2.5%와 10% 경사도 이력"></a><figcaption>W27 · 저장 후 다시 연 상세</figcaption></figure>
+  </div>
+  <h2>iPad Pro 13-inch (M5)</h2>
+  <div class="grid">
+    <figure><a href="images/ipad-W23.png"><img src="images/ipad-W23.png" alt="iPad 운동 시작 전"></a><figcaption>W23 · 운동 시작 전</figcaption></figure>
+    <figure><a href="images/ipad-W24-editor.png"><img src="images/ipad-W24-editor.png" alt="iPad 10% 선택"></a><figcaption>W24-editor · 10% 선택</figcaption></figure>
+    <figure><a href="images/ipad-W24.png"><img src="images/ipad-W24.png" alt="iPad 10%로 변경"></a><figcaption>W24 · 10%로 변경</figcaption></figure>
+    <figure><a href="images/ipad-W25.png"><img src="images/ipad-W25.png" alt="iPad 운동 완료"></a><figcaption>W25 · 운동 완료</figcaption></figure>
+    <figure><a href="images/ipad-W27.png"><img src="images/ipad-W27.png" alt="iPad 저장 후 다시 연 상세"></a><figcaption>W27 · 저장 후 다시 연 상세</figcaption></figure>
+  </div>
+  <h2>iPhone Duo · 접힘</h2>
+  <div class="grid">
+    <figure><a href="images/duo-W23.png"><img src="images/duo-W23.png" alt="Duo 외부 화면 운동 시작 전"></a><figcaption>W23 · 운동 시작 전</figcaption></figure>
+    <figure><a href="images/duo-W24-editor.png"><img src="images/duo-W24-editor.png" alt="Duo 외부 화면 10% 선택"></a><figcaption>W24 · 10% 선택</figcaption></figure>
+    <figure><a href="images/duo-W24.png"><img src="images/duo-W24.png" alt="Duo 외부 화면 10%로 변경"></a><figcaption>W24 · 10%로 변경</figcaption></figure>
+    <figure><a href="images/duo-W25.png"><img src="images/duo-W25.png" alt="Duo 외부 화면 운동 완료 상단"></a><figcaption>W25 · 운동 완료 상단</figcaption></figure>
+    <figure><a href="images/duo-W27.png"><img src="images/duo-W27.png" alt="Duo 외부 화면 저장 후 다시 연 상세"></a><figcaption>W27 · 저장 후 다시 연 상세</figcaption></figure>
+  </div>
+  <h2>iPhone Duo · 펼침</h2>
+  <div class="grid">
+    <figure><a href="images/duo-open-W23.png"><img src="images/duo-open-W23.png" alt="Duo 내부 화면 운동 시작 전"></a><figcaption>W23 · 운동 시작 전</figcaption></figure>
+    <figure><a href="images/duo-open-W24-editor.png"><img src="images/duo-open-W24-editor.png" alt="Duo 내부 화면 10% 선택"></a><figcaption>W24 · 10% 선택</figcaption></figure>
+    <figure><a href="images/duo-open-W24.png"><img src="images/duo-open-W24.png" alt="Duo 내부 화면 10%로 변경"></a><figcaption>W24 · 10%로 변경</figcaption></figure>
+    <figure><a href="images/duo-open-W25.png"><img src="images/duo-open-W25.png" alt="Duo 내부 화면 운동 완료"></a><figcaption>W25 · 운동 완료</figcaption></figure>
+    <figure><a href="images/duo-open-W27.png"><img src="images/duo-open-W27.png" alt="Duo 내부 화면 저장 후 다시 연 상세"></a><figcaption>W27 · 저장 후 다시 연 상세</figcaption></figure>
+  </div>
+  <h2>Apple Watch Series 12 (46mm)</h2>
+  <div class="grid watch">
+    <figure><a href="images/watch-P03.png"><img src="images/watch-P03.png" alt="Watch 실내 달리기 시작 화면의 경사도 버튼"></a><figcaption>P03 · 운동 시작 전</figcaption></figure>
+    <figure><a href="images/watch-editor.png"><img src="images/watch-editor.png" alt="양쪽 버튼으로 1%를 선택한 Watch 경사도 입력 화면"></a><figcaption>경사도 변경 · 1% 선택</figcaption></figure>
+    <figure><a href="images/watch-C14.png"><img src="images/watch-C14.png" alt="실내 달리기 거리 화면에 적용된 1% 경사도"></a><figcaption>C14 · 실내 달리기</figcaption></figure>
+    <figure><a href="images/watch-F02.png"><img src="images/watch-F02.png" alt="완료 화면에서 연 0%와 1% 경사도 이력"></a><figcaption>F02 · 경사도 이력</figcaption></figure>
+    <figure><a href="images/watch-C01.png"><img src="images/watch-C01.png" alt="걷기 주요 지표에서 심박수 위에 보이는 경사도 버튼"></a><figcaption>C01 · 실내 걷기</figcaption></figure>
+  </div>
+  <p>Duo는 접힘에서 외부 LCD, 펼침에서 내부 LCD-1 활성 상태를 실행 전후 확인했다. 펼침 PNG는 XCTest 체크포인트에서 내부 디스플레이를 지정해 수집했다.</p>
+  <p>Apple 건강에서만 복원한 W28 상세와 실제 러닝머신 센서·기기 간 전송은 이번 시뮬레이터 캡처 범위에 포함되지 않는다.</p>
+</main>
+</html>

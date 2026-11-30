@@ -45,7 +45,7 @@ final class MotionTrackingService: MotionTrackingServiceProtocol, @unchecked Sen
         }
     }
 
-    func stopTracking() async -> MotionTrackingSnapshot {
+    func stopTracking(at endDate: Date) async -> MotionTrackingSnapshot {
         pedometer.stopUpdates()
 
         let startDate = lock.withLock { () -> Date? in
@@ -53,12 +53,12 @@ final class MotionTrackingService: MotionTrackingServiceProtocol, @unchecked Sen
             return trackingStartDate
         }
 
-        guard let startDate else {
+        guard let startDate, endDate >= startDate else {
             return latestSnapshot
         }
 
         let finalSnapshot: MotionTrackingSnapshot? = await withCheckedContinuation { continuation in
-            pedometer.queryPedometerData(from: startDate, to: Date()) { data, error in
+            pedometer.queryPedometerData(from: startDate, to: endDate) { data, error in
                 if let error {
                     AppLogger.healthKit.warning("[Motion] Final pedometer query failed: \(error.localizedDescription)")
                     continuation.resume(returning: nil)
@@ -90,7 +90,7 @@ private extension MotionTrackingService {
 
         let distanceMeters: Double? = {
             guard let value = data.distance?.doubleValue,
-                  value > 0, value.isFinite, value < 500_000 else { return nil }
+                  (0..<500_000).contains(value) else { return nil }
             return value
         }()
 
@@ -127,18 +127,26 @@ private extension MotionTrackingService {
             currentPaceSecondsPerKm: currentPaceSecondsPerKm,
             averagePaceSecondsPerKm: averagePaceSecondsPerKm,
             cadenceStepsPerMinute: cadenceStepsPerMinute,
-            floorsAscended: floorsAscended
+            floorsAscended: floorsAscended,
+            distanceEndDate: distanceMeters == nil ? nil : data.endDate
         )
     }
 
     static func merge(base: MotionTrackingSnapshot, incoming: MotionTrackingSnapshot) -> MotionTrackingSnapshot {
-        MotionTrackingSnapshot(
+        let distance = if let incomingDate = incoming.distanceEndDate,
+                          incomingDate >= (base.distanceEndDate ?? .distantPast) {
+            incoming
+        } else {
+            base
+        }
+        return MotionTrackingSnapshot(
             stepCount: max(base.stepCount, incoming.stepCount),
-            distanceMeters: incoming.distanceMeters ?? base.distanceMeters,
+            distanceMeters: distance.distanceMeters,
             currentPaceSecondsPerKm: incoming.currentPaceSecondsPerKm ?? base.currentPaceSecondsPerKm,
             averagePaceSecondsPerKm: incoming.averagePaceSecondsPerKm ?? base.averagePaceSecondsPerKm,
             cadenceStepsPerMinute: incoming.cadenceStepsPerMinute ?? base.cadenceStepsPerMinute,
-            floorsAscended: incoming.floorsAscended ?? base.floorsAscended
+            floorsAscended: incoming.floorsAscended ?? base.floorsAscended,
+            distanceEndDate: distance.distanceEndDate
         )
     }
 }

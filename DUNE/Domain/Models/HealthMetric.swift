@@ -154,6 +154,7 @@ struct WorkoutSummary: Identifiable, Codable, Sendable {
     let averagePace: Double?        // seconds per kilometer (running/walking)
     let averageSpeed: Double?       // meters per second (cycling etc.)
     let elevationAscended: Double?  // meters
+    let treadmillIncline: TreadmillIncline?
     let weatherTemperature: Double? // celsius
     let weatherCondition: Int?      // HKWeatherCondition rawValue
     let weatherHumidity: Double?    // 0-100 percent
@@ -177,6 +178,7 @@ struct WorkoutSummary: Identifiable, Codable, Sendable {
         heartRateAvg: Double? = nil, heartRateMax: Double? = nil, heartRateMin: Double? = nil,
         averagePace: Double? = nil, averageSpeed: Double? = nil,
         elevationAscended: Double? = nil,
+        treadmillIncline: TreadmillIncline? = nil,
         weatherTemperature: Double? = nil, weatherCondition: Int? = nil,
         weatherHumidity: Double? = nil,
         isIndoor: Bool? = nil,
@@ -202,6 +204,7 @@ struct WorkoutSummary: Identifiable, Codable, Sendable {
         self.averagePace = averagePace
         self.averageSpeed = averageSpeed
         self.elevationAscended = elevationAscended
+        self.treadmillIncline = treadmillIncline
         self.weatherTemperature = weatherTemperature
         self.weatherCondition = weatherCondition
         self.weatherHumidity = weatherHumidity

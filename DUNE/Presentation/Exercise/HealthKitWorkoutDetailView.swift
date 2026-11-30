@@ -55,6 +55,12 @@ struct HealthKitWorkoutDetailView: View {
                 }
                 badgesSection
                 statsGrid
+                if let incline = record?.treadmillIncline ?? workout.treadmillIncline {
+                    TreadmillInclineHistoryView(
+                        incline: incline, duration: record?.duration ?? workout.duration,
+                        estimatedAscentMeters: record?.elevationGainMeters ?? workout.elevationAscended
+                    )
+                }
                 heartRateSection
                 if let distribution = viewModel.zoneDistribution, !distribution.zones.isEmpty {
                     WorkoutZoneDistributionView(distribution: distribution)
@@ -287,7 +293,7 @@ struct HealthKitWorkoutDetailView: View {
                     )
                 }
                 // Elevation
-                if let elevation = workout.elevationAscended, elevation > 0 {
+                if workout.treadmillIncline == nil, let elevation = workout.elevationAscended, elevation > 0 {
                     statCard(
                         icon: "mountain.2.fill",
                         iconColor: .green,

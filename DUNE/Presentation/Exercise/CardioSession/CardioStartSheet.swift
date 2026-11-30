@@ -7,6 +7,7 @@ struct CardioStartSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var selectedOutdoor: Bool?
+    @State private var initialIncline: Double?
     @State private var locationAuthStatus: CLAuthorizationStatus = CLLocationManager().authorizationStatus
 
     private var activityType: WorkoutActivityType {
@@ -26,10 +27,14 @@ struct CardioStartSheet: View {
         cardioUnit.usesDistanceField && !cardioUnit.isIndoorOnly
     }
 
+    private var supportsTreadmillIncline: Bool {
+        cardioUnit.usesDistanceField && activityType.supportsTreadmillIncline
+    }
+
     var body: some View {
         NavigationStack {
             Group {
-                if dynamicTypeSize.isAccessibilitySize {
+                if dynamicTypeSize.isAccessibilitySize || supportsTreadmillIncline {
                     ScrollView {
                         selectionContent
                             .padding(.vertical, DS.Spacing.xl)
@@ -56,6 +61,7 @@ struct CardioStartSheet: View {
                     exercise: exercise,
                     activityType: activityType,
                     isOutdoor: isOutdoor,
+                    initialIncline: isOutdoor ? nil : initialIncline,
                     onComplete: { dismiss() }
                 )
             }
@@ -93,9 +99,14 @@ struct CardioStartSheet: View {
 
     private var modeButtons: some View {
         VStack(spacing: DS.Spacing.md) {
+            if supportsTreadmillIncline {
+                TreadmillInclineButton(percent: initialIncline) { initialIncline = $0 }
+            }
             modeButton(
                 title: String(localized: "Indoor"),
-                subtitle: supportsOutdoorSelection
+                subtitle: supportsTreadmillIncline
+                    ? String(localized: "Track distance, pace, and incline")
+                    : supportsOutdoorSelection
                     ? String(localized: "Timer and calories only")
                     : String(localized: "Live machine cardio tracking"),
                 icon: "house.fill",
