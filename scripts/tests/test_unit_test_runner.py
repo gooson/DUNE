@@ -173,7 +173,14 @@ class UnitRunnerTests(unittest.TestCase):
         if with_boot:
             # Exercise real boot/destination helpers against fake tools only.
             git = fake_bin / "git"
-            git.write_text("#!/bin/sh\nexit 1\n")
+            git.write_text("#!/bin/sh\n"
+                           'if [ "$1" = "-c" ] && [ "$2" = "filter.xcscheme.clean=cat" ] && [ "$3" = "diff" ]; then\n'
+                           '    if [ -n "$FAKE_SCHEME_DIFF_EXIT" ]; then\n'
+                           '        printf "%s\\n" schemes >> "$FAKE_EVENTS"\n'
+                           '    fi\n'
+                           '    exit "${FAKE_SCHEME_DIFF_EXIT:-0}"\n'
+                           'fi\n'
+                           'exit 1\n')
             git.chmod(0o755)
             xcrun = fake_bin / "xcrun"
             xcrun.write_text(f"#!{sys.executable}\n"
@@ -222,6 +229,33 @@ class UnitRunnerTests(unittest.TestCase):
             self.assertEqual(commands[2][0], "test-without-building")
             self.assertEqual((path / "events.log").read_text().splitlines(),
                              ["build:DUNEWatchTests", "boot:BBBB-2222", "DUNEWatchTests"])
+
+    def test_watch_ci_checks_regenerated_schemes_before_build(self) -> None:
+        for diff_exit in (0, 1):
+            with self.subTest(diff_exit=diff_exit), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory)
+                result, commands = self.fake_run(
+                    path, "--watch-only", "--build-before-boot", with_boot=True,
+                    extra_env={"CI": "true", "FAKE_SCHEME_DIFF_EXIT": str(diff_exit)},
+                )
+                self.assertEqual(result.returncode, diff_exit, result.stdout + result.stderr)
+                events = (path / "events.log").read_text().splitlines()
+                if diff_exit:
+                    self.assertIn("Could not match regenerated Watch schemes", result.stderr)
+                    self.assertEqual(commands, [])
+                    self.assertEqual(events, ["schemes"])
+                else:
+                    self.assertEqual(events[:2], ["schemes", "build:DUNEWatchTests"])
+
+    def test_ios_ci_does_not_check_regenerated_watch_schemes(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            result, _ = self.fake_run(
+                path, "--ios-only", with_boot=True,
+                extra_env={"CI": "true", "FAKE_SCHEME_DIFF_EXIT": "1"},
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertEqual((path / "events.log").read_text().splitlines(), ["boot:AAAA-1111", "DUNETests"])
 
     def test_failed_watch_build_never_boots_or_executes_tests(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

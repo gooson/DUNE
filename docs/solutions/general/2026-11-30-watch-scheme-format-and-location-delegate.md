@@ -7,7 +7,8 @@ severity: important
 related_files:
   - scripts/lib/regen-project.sh
   - scripts/tests/test-watch-scheme-normalization.py
-  - .github/workflows/test-unit.yml
+  - scripts/test-unit.sh
+  - scripts/tests/test_unit_test_runner.py
   - DUNEWatch/Managers/WorkoutManager.swift
   - DUNEWatchTests/WorkoutRouteRecorderTests.swift
 related_solutions:
@@ -30,7 +31,7 @@ Watch 공유 스킴 세 개가 Xcode에서 다시 저장되면서 Git에 반복�
 
 ## Prevention
 
-- Watch 단위 테스트 CI는 실제 재생성 후 공유 스킴을 Git의 원본 비교로 확인한다. 스킴이 바뀌면 다시 생성한 결과와 Xcode 저장본을 먼저 비교한다.
+- Watch 단위 테스트 CI에서 `scripts/test-unit.sh`는 실제 재생성 후 공유 스킴을 Git의 원본 비교로 확인하고 빌드를 시작한다. 스킴이 바뀌면 다시 생성한 결과와 Xcode 저장본을 먼저 비교한다.
 - 위치 delegate 수명을 바꿀 때는 `SWIFT_OPTIMIZATION_LEVEL = -O`와 `SWIFT_COMPILATION_MODE = wholemodule`을 사용한 Watch 타깃 빌드에서 경고를 확인한다. Debug 기본 빌드에서는 이 경고가 나오지 않았다.
 
 ## Lessons Learned
