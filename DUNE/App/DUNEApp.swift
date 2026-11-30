@@ -32,7 +32,6 @@ struct DUNEApp: App {
     @State private var isRequestingDeferredAuthorizations = false
     @State private var hasStartedRuntimeServices = false
     @State private var automaticWhatsNewPresentation: AutomaticWhatsNewPresentation?
-    @State private var automaticWhatsNewPresentedBuild = ""
     @State private var hasForcedConsentPresentation = false
     @State private var hasForcedAutomaticWhatsNewPresentation = false
 
@@ -49,9 +48,10 @@ struct DUNEApp: App {
     private static let launchSplashResolveDuration: Duration = .milliseconds(700)
 
     private struct AutomaticWhatsNewPresentation: Identifiable, Equatable {
-        let id: String
         let build: String
-        let releases: [WhatsNewReleaseData]
+        let release: WhatsNewReleaseData
+
+        var id: String { "\(release.version)/\(build)" }
     }
 
     private struct AppRuntime {
@@ -565,9 +565,11 @@ struct DUNEApp: App {
         .sheet(item: $automaticWhatsNewPresentation, onDismiss: handleAutomaticWhatsNewDismissed) { presentation in
             NavigationStack {
                 WhatsNewView(
-                    releases: presentation.releases,
+                    release: presentation.release,
                     mode: .automatic
-                )
+                ) {
+                    whatsNewStore.markOpened(version: presentation.release.version, build: presentation.build)
+                }
             }
         }
         .task {
@@ -759,33 +761,19 @@ struct DUNEApp: App {
 
         guard !build.isEmpty,
               let currentRelease = whatsNewManager.currentRelease(for: version),
-              whatsNewStore.shouldShowBadge(version: version, build: build) else {
+              whatsNewStore.shouldShowBadge(version: currentRelease.version, build: build) else {
             finishLaunchExperienceIfNeeded()
             return
         }
 
-        let releases = whatsNewManager.orderedReleases(preferredVersion: currentRelease.version)
-        guard !releases.isEmpty else {
-            finishLaunchExperienceIfNeeded()
-            return
-        }
-
-        automaticWhatsNewPresentedBuild = build
         automaticWhatsNewPresentation = AutomaticWhatsNewPresentation(
-            id: build,
             build: build,
-            releases: releases
+            release: currentRelease
         )
     }
 
     @MainActor
     private func handleAutomaticWhatsNewDismissed() {
-        if !automaticWhatsNewPresentedBuild.isEmpty {
-            whatsNewStore.markOpened(version: whatsNewManager.currentAppVersion(), build: automaticWhatsNewPresentedBuild)
-        }
-
-        automaticWhatsNewPresentedBuild = ""
-
         Task { await advanceLaunchExperienceFlowIfNeeded() }
     }
 
@@ -795,21 +783,11 @@ struct DUNEApp: App {
         guard automaticWhatsNewPresentation == nil else { return }
 
         let version = whatsNewManager.currentAppVersion()
-        let preferredVersion = whatsNewManager.currentRelease(for: version)?.version
-            ?? whatsNewManager.orderedReleases().first?.version
-        guard let preferredVersion else { return }
-
-        let releases = whatsNewManager.orderedReleases(preferredVersion: preferredVersion)
-        guard !releases.isEmpty else { return }
+        guard let release = whatsNewManager.currentRelease(for: version) ?? whatsNewManager.latestRelease else { return }
 
         let build = whatsNewManager.currentBuildNumber()
         hasForcedAutomaticWhatsNewPresentation = true
-        automaticWhatsNewPresentedBuild = build
-        automaticWhatsNewPresentation = AutomaticWhatsNewPresentation(
-            id: build.isEmpty ? preferredVersion : build,
-            build: build,
-            releases: releases
-        )
+        automaticWhatsNewPresentation = AutomaticWhatsNewPresentation(build: build, release: release)
     }
 
     @MainActor

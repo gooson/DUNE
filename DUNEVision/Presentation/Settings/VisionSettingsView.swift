@@ -91,6 +91,13 @@ struct VisionSettingsView: View {
 
     private var aboutSection: some View {
         Section("About") {
+            if let policyURL = DUNEPublicLinks.privacyPolicy {
+                Link(destination: policyURL) {
+                    Label("Privacy Policy", systemImage: "hand.raised")
+                }
+                .accessibilityIdentifier("vision-settings-privacy-policy")
+            }
+
             HStack {
                 Text("Version")
                 Spacer()

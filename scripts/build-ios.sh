@@ -20,6 +20,7 @@ DERIVED_DATA_DIR="${DAILVE_BUILD_DERIVED_DATA_DIR:-.deriveddata/build-ios}"
 LOG_DIR=".xcodebuild"
 LOG_FILE="$LOG_DIR/ios-build.log"
 REGENERATE=1
+ARCHIVE_PATH=""
 XCODEBUILD_SETTINGS=(
     CODE_SIGNING_ALLOWED=NO
     CODE_SIGNING_REQUIRED=NO
@@ -42,22 +43,43 @@ while [[ $# -gt 0 ]]; do
             LOG_FILE="$2"
             shift 2
             ;;
+        --archive-path)
+            if [[ $# -lt 2 || -z "$2" || "$2" == -* ]]; then
+                echo "--archive-path requires a new .xcarchive path" >&2
+                exit 2
+            fi
+            ARCHIVE_PATH="$2"
+            shift 2
+            ;;
         *)
             echo "Unknown option: $1"
-            echo "Usage: $0 [--no-regen] [--log-file <path>]"
+            echo "Usage: $0 [--no-regen] [--log-file <path>] [--archive-path <path>]"
             exit 2
             ;;
     esac
 done
 
-mkdir -p "$LOG_DIR" "$DERIVED_DATA_DIR"
+if [[ -n "$ARCHIVE_PATH" && ( "$ARCHIVE_PATH" != *.xcarchive || -e "$ARCHIVE_PATH" || -L "$ARCHIVE_PATH" ) ]]; then
+    echo "Choose a new path ending in .xcarchive: $ARCHIVE_PATH" >&2
+    exit 2
+fi
+
+mkdir -p "$LOG_DIR" "$(dirname "$LOG_FILE")" "$DERIVED_DATA_DIR"
 regen_project
 
 echo "Checking string catalog format and manual extraction state..."
 swift scripts/format-xcstrings.swift --check --check-manual
 
-echo "Building scheme '$SCHEME' for destination '$DESTINATION'..."
-set +e
+if [[ -n "$ARCHIVE_PATH" ]]; then
+    echo "Creating Release archive for '$SCHEME'..."
+    ACTION_LABEL="Archive"
+    XCODEBUILD_ACTION=(-configuration Release -archivePath "$ARCHIVE_PATH" archive)
+else
+    echo "Building scheme '$SCHEME' for destination '$DESTINATION'..."
+    ACTION_LABEL="Build"
+    XCODEBUILD_ACTION=("${XCODEBUILD_SETTINGS[@]}" build)
+fi
+
 build_cmd=(
     xcodebuild
     -project "$PROJECT_FILE"
@@ -66,25 +88,20 @@ build_cmd=(
     -derivedDataPath "$DERIVED_DATA_DIR"
     ${XCODEBUILD_RESOURCE_ARGS[@]+"${XCODEBUILD_RESOURCE_ARGS[@]}"}
 )
-build_cmd+=(
-    "${XCODEBUILD_SETTINGS[@]}"
-    build
-)
-"${build_cmd[@]}" >"$LOG_FILE" 2>&1
-BUILD_EXIT=$?
-set -e
+build_cmd+=("${XCODEBUILD_ACTION[@]}")
 
-if [[ "$BUILD_EXIT" -ne 0 ]]; then
+if "${build_cmd[@]}" >"$LOG_FILE" 2>&1; then
+    echo "$ACTION_LABEL succeeded."
+    grep -a -n -E "(BUILD|ARCHIVE) SUCCEEDED" "$LOG_FILE" | tail -n 20 || true
+else
+    BUILD_EXIT=$?
     echo ""
-    echo "Build failed. Summary:"
-    grep -a -n -E "BUILD (SUCCEEDED|FAILED)|error:" "$LOG_FILE" | tail -n 120 || true
+    echo "$ACTION_LABEL failed. Summary:"
+    grep -a -n -E "(BUILD|ARCHIVE) FAILED|error:" "$LOG_FILE" | tail -n 120 || true
     echo ""
     echo "Full log: $LOG_FILE"
     exit "$BUILD_EXIT"
 fi
-
-echo "Build succeeded."
-grep -a -n -E "BUILD (SUCCEEDED|FAILED)" "$LOG_FILE" | tail -n 20 || true
 
 # Xcode may discover missing Swift or Info.plist keys while building.
 # Preserve that evidence and fail validation until the entries are reviewed.

@@ -85,7 +85,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DUNE uses your location for weather conditions and to track distance during outdoor cardio workouts."
+            "value" : "DUNE sends an approximate location to Open-Meteo for weather. It uses your location to record outdoor workout distance and routes."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "天気を表示するため、おおよその位置情報をOpen-Meteoに送信します。屋外ワークアウトの距離とルートの記録にも位置情報を使用します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "날씨를 표시하기 위해 대략적인 위치를 Open-Meteo로 보내요. 야외 운동의 거리와 경로를 기록하는 데도 위치를 사용해요."
           }
         }
       }

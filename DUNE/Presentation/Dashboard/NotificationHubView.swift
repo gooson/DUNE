@@ -210,7 +210,6 @@ struct NotificationHubView: View {
         case postureAssessment(itemID: String)
         case dailyDigest(itemID: String)
         case message(itemID: String, title: String, body: String, createdAt: Date, insightType: HealthInsight.InsightType)
-        case whatsNew(version: String)
 
         var id: String {
             switch self {
@@ -231,8 +230,6 @@ struct NotificationHubView: View {
                 return "daily-digest-\(itemID)"
             case .message(let itemID, _, _, _, _):
                 return "message-\(itemID)"
-            case .whatsNew(let version):
-                return "whats-new-\(version)"
             }
         }
     }
@@ -293,11 +290,6 @@ struct NotificationHubView: View {
             case .message(_, let title, let body, let createdAt, let insightType):
                 NotificationMessageDetailView(
                     title: title, message: body, createdAt: createdAt, insightType: insightType
-                )
-            case .whatsNew(let version):
-                WhatsNewView(
-                    releases: WhatsNewManager.shared.orderedReleases(preferredVersion: version),
-                    mode: .manual
                 )
             }
         }
@@ -458,9 +450,10 @@ struct NotificationHubView: View {
     private var releaseSection: some View {
         Section {
             if let release {
-                Button {
-                    whatsNewStore.markOpened(version: release.release.version, build: release.build)
-                    destination = .whatsNew(version: release.release.version)
+                NavigationLink {
+                    WhatsNewView(release: release.release, mode: .manual) {
+                        whatsNewStore.markOpened(version: release.release.version, build: release.build)
+                    }
                 } label: {
                     InlineCard {
                         VStack(alignment: .leading, spacing: DS.Spacing.sm) {
@@ -489,11 +482,9 @@ struct NotificationHubView: View {
                                     .font(.caption2.weight(.semibold))
                                     .foregroundStyle(.primary)
                             }
-                            Label("Open Release", systemImage: "arrow.up.right")
-                                .font(.caption2)
-                                .foregroundStyle(.tertiary)
                         }
                     }
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityValue(release.isUnread ? Text("Unread") : Text("Read"))

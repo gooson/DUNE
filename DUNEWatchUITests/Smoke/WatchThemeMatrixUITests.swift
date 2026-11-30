@@ -35,6 +35,15 @@ final class WatchThemeMatrixUITests: WatchUITestBaseCase {
         captureDesignMapMetrics(WatchAXID.quickStartExercisePlank, state: "S03")
     }
 
+    func testStoreScreenshotForCrunchWorkout() {
+        captureDesignMapMetrics(
+            WatchAXID.quickStartExerciseCrunch,
+            state: "Store Watch workout",
+            extraLaunchArguments: ["-workoutBackupIncomplete", "NO"]
+        )
+        XCTAssertFalse(elementExists("workout-backup-incomplete", timeout: 1))
+    }
+
     private func captureHomeAndExerciseList(_ rawValue: String, named name: String) {
         launchApp(with: LaunchConfiguration(
             scenario: .defaultSeeded,
@@ -108,10 +117,14 @@ final class WatchThemeMatrixUITests: WatchUITestBaseCase {
         add(hierarchy)
     }
 
-    private func captureDesignMapMetrics(_ exerciseIdentifier: String, state: String) {
+    private func captureDesignMapMetrics(
+        _ exerciseIdentifier: String,
+        state: String,
+        extraLaunchArguments: [String] = []
+    ) {
         launchApp(with: LaunchConfiguration(
             scenario: .defaultSeeded,
-            additionalArguments: ["--ui-theme", "desertWarm"]
+            additionalArguments: ["--ui-theme", "desertWarm"] + extraLaunchArguments
         ))
         ensureHomeVisible()
         openAllExercises()

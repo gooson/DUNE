@@ -1,6 +1,6 @@
 import Foundation
 
-enum WhatsNewArea: String, Codable, Hashable, Sendable {
+enum WhatsNewArea: String, CaseIterable, Codable, Hashable, Sendable {
     case today
     case activity
     case wellness
@@ -22,20 +22,29 @@ struct WhatsNewFeatureItem: Codable, Identifiable, Hashable, Sendable {
     let symbolName: String
     let area: WhatsNewArea
     let screenshotAsset: String?
+    let pathKey: String?
     let title: String
     let summary: String
 
-    enum CodingKeys: String, CodingKey {
-        case id, titleKey, summaryKey, symbolName, area, screenshotAsset
+    var path: String? {
+        pathKey.map { String(localized: String.LocalizationValue($0)) }
     }
 
-    init(id: String, titleKey: String, summaryKey: String, symbolName: String, area: WhatsNewArea, screenshotAsset: String? = nil) {
+    enum CodingKeys: String, CodingKey {
+        case id, titleKey, summaryKey, symbolName, area, screenshotAsset, pathKey
+    }
+
+    init(
+        id: String, titleKey: String, summaryKey: String, symbolName: String,
+        area: WhatsNewArea, screenshotAsset: String? = nil, pathKey: String? = nil
+    ) {
         self.id = id
         self.titleKey = titleKey
         self.summaryKey = summaryKey
         self.symbolName = symbolName
         self.area = area
         self.screenshotAsset = screenshotAsset
+        self.pathKey = pathKey
         self.title = String(localized: String.LocalizationValue(titleKey))
         self.summary = String(localized: String.LocalizationValue(summaryKey))
     }
@@ -48,6 +57,7 @@ struct WhatsNewFeatureItem: Codable, Identifiable, Hashable, Sendable {
         symbolName = try container.decode(String.self, forKey: .symbolName)
         area = try container.decode(WhatsNewArea.self, forKey: .area)
         screenshotAsset = try container.decodeIfPresent(String.self, forKey: .screenshotAsset)
+        pathKey = try container.decodeIfPresent(String.self, forKey: .pathKey)
         title = String(localized: String.LocalizationValue(titleKey))
         summary = String(localized: String.LocalizationValue(summaryKey))
     }
@@ -60,6 +70,7 @@ struct WhatsNewFeatureItem: Codable, Identifiable, Hashable, Sendable {
         try container.encode(symbolName, forKey: .symbolName)
         try container.encode(area, forKey: .area)
         try container.encodeIfPresent(screenshotAsset, forKey: .screenshotAsset)
+        try container.encodeIfPresent(pathKey, forKey: .pathKey)
     }
 }
 

@@ -66,20 +66,19 @@ final class WhatsNewManager: Sendable {
         bundle.infoDictionary?["CFBundleVersion"] as? String ?? ""
     }
 
-    func orderedReleases(preferredVersion: String? = nil) -> [WhatsNewReleaseData] {
-        guard let preferredVersion,
-              let preferredIndex = releases.firstIndex(where: { $0.version == preferredVersion }) else {
-            return releases
-        }
+    var latestRelease: WhatsNewReleaseData? { releases.first }
 
-        let preferred = releases[preferredIndex]
-        let archive = releases.enumerated()
-            .filter { $0.offset != preferredIndex }
-            .map(\.element)
-        return [preferred] + archive
+    private func expandedVersion(_ version: String) -> String {
+        let components = version.split(separator: ".", omittingEmptySubsequences: false)
+        guard components.count == 2,
+              components.allSatisfy({ !$0.isEmpty && $0.utf8.allSatisfy { (48...57).contains($0) } }) else {
+            return version
+        }
+        return "\(version).0"
     }
 
     func currentRelease(for version: String) -> WhatsNewReleaseData? {
         releases.first { $0.version == version }
+            ?? releases.first { expandedVersion($0.version) == expandedVersion(version) }
     }
 }

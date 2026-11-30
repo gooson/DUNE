@@ -1,0 +1,141 @@
+{
+  "version": "1.0.0",
+  "features": [
+    {
+      "id": "conditionScore",
+      "titleKey": "Condition Score",
+      "summaryKey": "Check your HRV and resting heart rate to see how ready your body is each day.",
+      "symbolName": "heart.text.square.fill",
+      "area": "today",
+      "pathKey": "Open the condition card in Today."
+    },
+    {
+      "id": "siriHealthQueries",
+      "titleKey": "Ask Siri About Your Records",
+      "summaryKey": "Ask Siri about last night's sleep or this week's workouts.",
+      "symbolName": "waveform",
+      "area": "today",
+      "pathKey": "Ask Siri on your iPhone, or run a DUNE health query in Shortcuts."
+    },
+    {
+      "id": "notifications",
+      "titleKey": "Notifications",
+      "summaryKey": "Review unread insights and jump back into important updates any time.",
+      "symbolName": "bell.badge.fill",
+      "area": "today",
+      "pathKey": "Tap the bell in Today."
+    },
+    {
+      "id": "widgets",
+      "titleKey": "Widgets",
+      "summaryKey": "Add DUNE widgets to your Home Screen and glance at your key scores without opening the app.",
+      "symbolName": "square.grid.2x2.fill",
+      "area": "today",
+      "pathKey": "Add a DUNE widget from the Home Screen widget gallery."
+    },
+    {
+      "id": "exerciseLogging",
+      "titleKey": "Exercise Logging",
+      "summaryKey": "Log sets, reps, and weight with custom exercises, draft recovery, and search filters.",
+      "symbolName": "dumbbell.fill",
+      "area": "activity",
+      "pathKey": "Open Activity and tap the add button to choose an exercise."
+    },
+    {
+      "id": "trainingReadiness",
+      "titleKey": "Training Readiness",
+      "summaryKey": "Open recovery details, weekly stats, and suggestions built around your recent training.",
+      "symbolName": "figure.strengthtraining.traditional",
+      "area": "activity",
+      "pathKey": "Open the training readiness card in Activity."
+    },
+    {
+      "id": "muscleMap",
+      "titleKey": "Muscle Map",
+      "summaryKey": "See which muscle groups are recovered, overloaded, or ready on an interactive body map.",
+      "symbolName": "figure.stand",
+      "area": "activity",
+      "pathKey": "Open the muscle map in Activity."
+    },
+    {
+      "id": "personalRecordsRevamp",
+      "titleKey": "Personal Records Revamp",
+      "summaryKey": "Track 1RM, rep-max, and volume PRs with sparkline charts, delta badges, reward tiers, confetti celebrations, and shareable cards.",
+      "symbolName": "trophy.fill",
+      "area": "activity",
+      "pathKey": "Open Personal Records in Activity."
+    },
+    {
+      "id": "cardioRouteSharing",
+      "titleKey": "Outdoor Workout Routes",
+      "summaryKey": "View a recorded route on the map. When sharing it, you can hide the areas around the start and finish.",
+      "symbolName": "map",
+      "area": "activity",
+      "pathKey": "Open a recorded outdoor workout in Activity and select its route."
+    },
+    {
+      "id": "treadmillIncline",
+      "titleKey": "Treadmill Incline",
+      "summaryKey": "Log incline during indoor walks and runs and see it in your workout history.",
+      "symbolName": "figure.walk",
+      "area": "activity",
+      "pathKey": "Start an indoor walk or run and enter incline in the workout controls."
+    },
+    {
+      "id": "advancedSleepAnalysis",
+      "titleKey": "Advanced Sleep Analysis",
+      "summaryKey": "Five-axis sleep scoring with breathing disturbance tracking, nocturnal vitals, WASO analysis, and sleep-exercise correlation insights.",
+      "symbolName": "moon.stars.fill",
+      "area": "wellness",
+      "pathKey": "Open Sleep in Wellness to review your records."
+    },
+    {
+      "id": "sleepDebt",
+      "titleKey": "Sleep Debt",
+      "summaryKey": "Spot your weekly sleep debt and compare recent rest against your baseline.",
+      "symbolName": "moon.zzz.fill",
+      "area": "today",
+      "pathKey": "Open Sleep in Wellness to review your records."
+    },
+    {
+      "id": "postureAssessment",
+      "titleKey": "Posture Analysis",
+      "summaryKey": "Capture a photo and get AI-powered posture scoring with plumb-line overlay, symmetry comparison, trend tracking, and PDF reports.",
+      "symbolName": "figure.stand.line.dotted.figure.stand",
+      "area": "wellness",
+      "pathKey": "Open Wellness and choose Posture Assessment."
+    },
+    {
+      "id": "habits",
+      "titleKey": "My Habits",
+      "summaryKey": "Track daily habits and keep auto achievements moving with your routine.",
+      "symbolName": "checklist.checked",
+      "area": "life",
+      "pathKey": "Open Life to view or manage your habits."
+    },
+    {
+      "id": "watchWorkoutLiveActivity",
+      "titleKey": "Watch Workouts on the Lock Screen",
+      "summaryKey": "Start a workout on Apple Watch and check elapsed time or heart rate on your iPhone Lock Screen.",
+      "symbolName": "applewatch",
+      "area": "watch",
+      "pathKey": "Start a workout in DUNE on Apple Watch and check the paired iPhone Lock Screen."
+    },
+    {
+      "id": "encryptedRecordBackup",
+      "titleKey": "Encrypted Backup File",
+      "summaryKey": "Save a copy of your DUNE records and keep the recovery key separately.",
+      "symbolName": "lock.document",
+      "area": "settings",
+      "pathKey": "Open Settings, then Data & Privacy, then Encrypted Backup File."
+    },
+    {
+      "id": "artistThemes",
+      "titleKey": "Nine Artist Themes",
+      "summaryKey": "Choose a theme for your health screens and change the app icon in Settings.",
+      "symbolName": "paintpalette",
+      "area": "settings",
+      "pathKey": "Open Settings and choose a theme under Appearance."
+    }
+  ]
+}

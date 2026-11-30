@@ -62,6 +62,10 @@ struct WhatsNewInboxRelease {
         let resolvedBuild = build ?? manager.currentBuildNumber()
         guard !resolvedBuild.isEmpty,
               let release = manager.currentRelease(for: resolvedVersion) else { return nil }
-        return Self(release: release, build: resolvedBuild, isUnread: store.shouldShowBadge(version: resolvedVersion, build: resolvedBuild))
+        return Self(
+            release: release,
+            build: resolvedBuild,
+            isUnread: store.shouldShowBadge(version: release.version, build: resolvedBuild)
+        )
     }
 }

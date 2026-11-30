@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-30",
+  "version": "1.0",
+  "build": "1",
+  "xcode": "27.2 (27B52)",
+  "source_base": "5cac6bf3c",
+  "provided_records": "synthetic fixtures",
+  "captures": [
+    {
+      "file": "iphone-s01-privacy.png",
+      "device": "iPhone 18 Pro",
+      "platform_version": "27.2",
+      "selector": "SettingsSmokeTests/testCategoryDetailsOpenFromHub",
+      "screen_id": "S01",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "6e3adb17a38c7043e54c6d00390a9637a5b27511c88becf1ea7584ea29942b67"
+    },
+    {
+      "file": "iphone-s05-whats-new.png",
+      "device": "iPhone 18 Pro",
+      "platform_version": "27.2",
+      "selector": "DashboardSmokeTests/testNavigateToWhatsNew",
+      "screen_id": "S05",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "1df17b5270e2a7549257a27219b3f17c9c7bb21a5193c989ebdea63a4278438a"
+    },
+    {
+      "file": "ipad-s01-privacy.png",
+      "device": "iPad Pro 13-inch (M5)",
+      "platform_version": "27.2",
+      "selector": "SettingsSmokeTests/testCategoryDetailsOpenFromHub",
+      "screen_id": "S01",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "5673326be23f1af67e17bcdd37c3769d6be23585564896e6efe0de15a1e9775a"
+    },
+    {
+      "file": "duo-closed-s01-privacy.png",
+      "device": "iPhone Duo (closed)",
+      "platform_version": "27.2",
+      "selector": "SettingsSmokeTests/testCategoryDetailsOpenFromHub",
+      "screen_id": "S01",
+      "width": 1398,
+      "height": 2034,
+      "sha256": "2427a550c5cfb1a333443cd6cc325cf493898b4ca935a427863b07129f516007"
+    },
+    {
+      "file": "duo-closed-s05-whats-new.png",
+      "device": "iPhone Duo (closed)",
+      "platform_version": "27.2",
+      "selector": "DashboardSmokeTests/testNavigateToWhatsNew",
+      "screen_id": "S05",
+      "width": 1398,
+      "height": 2034,
+      "sha256": "ad2599528b8362c55ca613a4f7a510a662402a8e4beb67d17133f333f3d12e29"
+    },
+    {
+      "file": "duo-open-s01-privacy.png",
+      "device": "iPhone Duo (open)",
+      "platform_version": "27.2",
+      "selector": "SettingsSmokeTests/testCategoryDetailsOpenFromHub",
+      "screen_id": "S01",
+      "width": 2853,
+      "height": 2007,
+      "sha256": "7a5d08dda467db958b7d19cb8833992b7630d50e7571563ba4b63e35e7241b3b"
+    }
+  ]
+}
