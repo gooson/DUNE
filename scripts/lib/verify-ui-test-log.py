@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Validate UI test evidence and optionally save a bounded, atomic result receipt."""
 
+from __future__ import annotations
+
 import argparse
 import json
 import os
