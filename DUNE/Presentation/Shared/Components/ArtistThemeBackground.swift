@@ -28,30 +28,21 @@ struct ArtistThemeBackground: View {
             case .sheet: 132
             }
             let height = min(proxy.size.height, maximum, max(118, proxy.size.width * 0.47))
-            let artWidth = edition.playsOnce ? max(proxy.size.width, height * 1.5) : proxy.size.width
-            let artHeight = edition.playsOnce ? artWidth / 1.5 : height
-            let focal = edition.focalPoint
-            let offsetX = Self.cropOffset(canvas: proxy.size.width, art: artWidth, focal: focal.x)
-            let offsetY = Self.cropOffset(canvas: height, art: artHeight, focal: focal.y)
+            let art = edition.artworkLayout(in: CGSize(width: proxy.size.width, height: height))
             ZStack(alignment: .top) {
                 ground
                 ZStack {
                     if let image = edition.poster {
-                        if edition.playsOnce {
-                            Image(uiImage: image).resizable()
-                                .frame(width: artWidth, height: artHeight)
-                                .offset(x: offsetX, y: offsetY)
-                        } else {
-                            Image(uiImage: image).resizable().scaledToFill()
-                                .frame(width: proxy.size.width, height: height).clipped()
-                        }
+                        Image(uiImage: image).resizable().scaledToFill()
+                            .frame(width: art.size.width, height: art.size.height).clipped()
+                            .offset(art.offset)
                     }
                     // A sheet can share the window with a still-visible animated tab.
                     if placement != .sheet && (!edition.playsOnce || !oneShotConsumed)
                         && Self.playsMotion(visible: visible, phase: scenePhase, reduced: reducedMotion, lowPower: lowPower) {
                         ArtistMotionPlayer(url: edition.movieURL, playsOnce: edition.playsOnce)
-                            .frame(width: artWidth, height: artHeight)
-                            .offset(x: offsetX, y: offsetY)
+                            .frame(width: art.size.width, height: art.size.height)
+                            .offset(art.offset)
                     }
                 }
                 .frame(width: proxy.size.width, height: height)
@@ -94,10 +85,6 @@ struct ArtistThemeBackground: View {
         }
     }
 
-    private static func cropOffset(canvas: CGFloat, art: CGFloat, focal: CGFloat) -> CGFloat {
-        let limit = max(0, (art - canvas) / 2)
-        return min(limit, max(-limit, (0.5 - focal) * art))
-    }
 }
 
 /// Only the decorative artwork is video. A poster under the transparent layer

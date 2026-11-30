@@ -116,17 +116,48 @@ struct WatchWaveBackground: View {
                 endRadius: 135
             )
             .accessibilityHidden(true)
-        } else if theme == .crimsonWake || theme == .quietHand {
-            RadialGradient(
-                colors: [theme.accentColor.opacity(0.24), theme.duskColor.opacity(0.16), .clear],
-                center: .topTrailing,
-                startRadius: 4,
-                endRadius: 135
-            )
-            .accessibilityHidden(true)
+        } else if theme == .crimsonWake {
+            maritimeArtwork("WatchCrimsonWakeArtwork")
+        } else if theme == .quietHand {
+            maritimeArtwork("WatchQuietHandArtwork")
         } else {
             legacyBackground
         }
+    }
+
+    private func maritimeArtwork(_ assetName: String) -> some View {
+        GeometryReader { proxy in
+            ZStack(alignment: .top) {
+                Color.black
+                Image(assetName)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: proxy.size.width, alignment: .top)
+                    .opacity(0.62)
+                    .mask {
+                        LinearGradient(
+                            stops: [
+                                .init(color: .white, location: 0),
+                                .init(color: .white.opacity(0.82), location: 0.52),
+                                .init(color: .clear, location: 1)
+                            ],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                        .frame(height: 108)
+                    }
+                LinearGradient(
+                    colors: [.black.opacity(0.18), .black.opacity(0.32), .black],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+                .frame(height: 108)
+            }
+            .frame(width: proxy.size.width, height: proxy.size.height)
+        }
+        .ignoresSafeArea()
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 
     @ViewBuilder

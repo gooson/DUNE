@@ -55,13 +55,22 @@ struct ArtistThemeEdition {
     var heroInk: Color { Color(red: 1.0, green: 0.977, blue: 0.945) }
     var hasRaisedEdge: Bool { palette.raisedEdge == true }
     /// The maritime studies have a beginning and a held final cel. Earlier editions remain loops.
-    var playsOnce: Bool { theme.rawValue == "crimsonWake" || theme.rawValue == "quietHand" }
+    var playsOnce: Bool { theme == .crimsonWake || theme == .quietHand }
     var focalPoint: CGPoint {
-        switch theme.rawValue {
-        case "crimsonWake": CGPoint(x: 0.54, y: 0.76)
-        case "quietHand": CGPoint(x: 0.53, y: 0.78)
+        switch theme {
+        case .crimsonWake: CGPoint(x: 0.54, y: 0.76)
+        case .quietHand: CGPoint(x: 0.53, y: 0.78)
         default: CGPoint(x: 0.5, y: 0.5)
         }
+    }
+    /// Use the same framing in the settings gallery, preview, and live title backdrop.
+    func artworkLayout(in viewport: CGSize) -> (size: CGSize, offset: CGSize) {
+        guard playsOnce else { return (viewport, .zero) }
+        let width = max(viewport.width, viewport.height * 1.5)
+        let size = CGSize(width: width, height: width / 1.5)
+        let offset = CGSize(width: (0.5 - focalPoint.x) * (size.width - viewport.width),
+                            height: (0.5 - focalPoint.y) * (size.height - viewport.height))
+        return (size, offset)
     }
     func ground(for scheme: ColorScheme) -> Color { appearance(scheme).ground.color }
     func surface(for scheme: ColorScheme) -> Color { appearance(scheme).surface.color }
