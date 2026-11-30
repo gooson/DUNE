@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Record simulator clones and delete only verified clones of this worktree."""
 
+from __future__ import annotations
+
 from contextlib import contextmanager
 import fcntl
 import hashlib
