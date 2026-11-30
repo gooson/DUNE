@@ -62,6 +62,24 @@ struct ArtistThemeBackground: View {
                         .init(color: ground, location: 1)
                     ], startPoint: .top, endPoint: .bottom)
                 }
+                .overlay {
+                    if edition.playsOnce && scheme == .light && placement != .sheet {
+                        // The large navigation title crosses the darkest part of both paintings.
+                        LinearGradient(stops: [
+                            .init(color: .clear, location: 0.41),
+                            .init(color: ground.opacity(0.54), location: 0.71),
+                            .init(color: ground.opacity(0.54), location: 0.84),
+                            .init(color: .clear, location: 1)
+                        ], startPoint: .top, endPoint: .bottom)
+                        .mask {
+                            LinearGradient(stops: [
+                                .init(color: .black, location: 0.32),
+                                .init(color: .black.opacity(0.85), location: 0.58),
+                                .init(color: .clear, location: 0.88)
+                            ], startPoint: .leading, endPoint: .trailing)
+                        }
+                    }
+                }
                 .clipped()
             }
         }
