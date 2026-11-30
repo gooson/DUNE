@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Serialize simulator test runners by repository or opted-in worktree."""
 
+from __future__ import annotations
+
 import fcntl
 import hashlib
 import math
