@@ -1,5 +1,5 @@
 ---
-topic: watch-scheme-and-mirror-warning
+topic: watch-scheme-and-location-warning
 tags: [watchos, xcode, xcscheme, swift-concurrency, workout-location]
 date: 2026-11-30
 category: plan
