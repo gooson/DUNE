@@ -174,12 +174,20 @@ class UnitRunnerTests(unittest.TestCase):
             # Exercise real boot/destination helpers against fake tools only.
             git = fake_bin / "git"
             git.write_text("#!/bin/sh\n"
-                           'if [ "$1" = "-c" ] && [ "$2" = "filter.xcscheme.clean=cat" ] && [ "$3" = "diff" ]; then\n'
-                           '    if [ -n "$FAKE_SCHEME_DIFF_EXIT" ]; then\n'
-                           '        printf "%s\\n" schemes >> "$FAKE_EVENTS"\n'
+                           'case "$1:$2" in\n'
+                           'show:HEAD:*)\n'
+                           '    path=${2#HEAD:}\n'
+                           '    name=${path##*/}\n'
+                           '    if [ -n "$FAKE_SCHEME_DRIFT" ]; then\n'
+                           '        printf "%s\\n" "$name" >> "$FAKE_EVENTS"\n'
                            '    fi\n'
-                           '    exit "${FAKE_SCHEME_DIFF_EXIT:-0}"\n'
-                           'fi\n'
+                           '    if [ "$FAKE_SCHEME_DRIFT" = "$name" ]; then\n'
+                           '        printf "%s\\n" "Expected committed scheme"\n'
+                           '    else\n'
+                           '        cat "$path"\n'
+                           '    fi\n'
+                           '    exit $? ;;\n'
+                           'esac\n'
                            'exit 1\n')
             git.chmod(0o755)
             xcrun = fake_bin / "xcrun"
@@ -231,28 +239,30 @@ class UnitRunnerTests(unittest.TestCase):
                              ["build:DUNEWatchTests", "boot:BBBB-2222", "DUNEWatchTests"])
 
     def test_watch_ci_checks_regenerated_schemes_before_build(self) -> None:
-        for diff_exit in (0, 1):
-            with self.subTest(diff_exit=diff_exit), tempfile.TemporaryDirectory() as directory:
+        for drift in ("none", "DUNEWatchTests.xcscheme"):
+            with self.subTest(drift=drift), tempfile.TemporaryDirectory() as directory:
                 path = Path(directory)
                 result, commands = self.fake_run(
                     path, "--watch-only", "--build-before-boot", with_boot=True,
-                    extra_env={"CI": "true", "FAKE_SCHEME_DIFF_EXIT": str(diff_exit)},
+                    extra_env={"CI": "true", "FAKE_SCHEME_DRIFT": drift},
                 )
-                self.assertEqual(result.returncode, diff_exit, result.stdout + result.stderr)
                 events = (path / "events.log").read_text().splitlines()
-                if diff_exit:
-                    self.assertIn("Could not match regenerated Watch schemes", result.stderr)
-                    self.assertEqual(commands, [])
-                    self.assertEqual(events, ["schemes"])
+                self.assertEqual(events[:2], ["DUNEWatch.xcscheme", "DUNEWatchTests.xcscheme"])
+                if drift == "none":
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                    self.assertEqual(events[2:4], ["DUNEWatchUITests.xcscheme", "build:DUNEWatchTests"])
                 else:
-                    self.assertEqual(events[:2], ["schemes", "build:DUNEWatchTests"])
+                    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                    self.assertIn("Regenerated Watch scheme differs from HEAD", result.stderr)
+                    self.assertEqual(commands, [])
+                    self.assertEqual(len(events), 2)
 
     def test_ios_ci_does_not_check_regenerated_watch_schemes(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)
             result, _ = self.fake_run(
                 path, "--ios-only", with_boot=True,
-                extra_env={"CI": "true", "FAKE_SCHEME_DIFF_EXIT": "1"},
+                extra_env={"CI": "true", "FAKE_SCHEME_DRIFT": "DUNEWatch.xcscheme"},
             )
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertEqual((path / "events.log").read_text().splitlines(), ["boot:AAAA-1111", "DUNETests"])

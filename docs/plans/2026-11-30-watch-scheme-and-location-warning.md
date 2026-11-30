@@ -40,7 +40,7 @@ Xcode 27.2는 현재 Watch 앱과 단위 테스트 스킴을 `1.3`으로, 테스
 | `scripts/lib/regen-project.sh` | Watch 스킴의 저장 형식 정규화 |
 | `DUNE/DUNE.xcodeproj/xcshareddata/xcschemes/DUNEWatch*.xcscheme` | Watch 스킴 세 개 갱신 |
 | `scripts/tests/test-watch-scheme-normalization.py` | 파일 형식과 옵션 보존 회귀 검사 |
-| `scripts/test-unit.sh` | Watch CI에서 빌드 전에 재생성한 스킴을 Git diff로 확인 |
+| `scripts/test-unit.sh` | Watch CI에서 빌드 전에 재생성한 스킴을 커밋 원본과 바이트 단위로 비교 |
 | `scripts/tests/test_unit_test_runner.py` | Watch CI 검사 실패가 빌드를 막는지 확인 |
 | `DUNEWatch/Managers/WorkoutManager.swift` | 운동 종료 위치 요청 동안 recorder 수명 유지 |
 | `DUNEWatchTests/WorkoutRouteRecorderTests.swift` | 약한 delegate를 통한 지연 위치 콜백 검증 |
