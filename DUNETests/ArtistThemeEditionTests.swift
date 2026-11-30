@@ -25,8 +25,9 @@ struct ArtistThemeEditionTests {
         #expect(!ArtistThemeBackground.playsMotion(visible: true, phase: .active, reduced: false, lowPower: true))
     }
 
-    @Test func auroraLoopStartsDisconnectedFromSystemAudio() async throws {
-        let edition = try #require(ArtistThemeEdition.forTheme(.arcticDawn))
+    @Test(arguments: [AppTheme.arcticDawn, .crimsonWake, .quietHand])
+    func artworkPlaysSilentlyAndRespectsItsEndBehavior(_ theme: AppTheme) async throws {
+        let edition = try #require(ArtistThemeEdition.forTheme(theme))
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let window = UIWindow(windowScene: scene)
         let host = UIViewController()
@@ -41,7 +42,7 @@ struct ArtistThemeEditionTests {
         }
         defer { observation.invalidate() }
 
-        view.configure(url: edition.movieURL)
+        view.configure(url: edition.movieURL, playsOnce: edition.playsOnce)
         host.view.addSubview(view)
         view.removeFromSuperview()
         host.view.addSubview(view)
@@ -57,6 +58,14 @@ struct ArtistThemeEditionTests {
         #expect(layer.isReadyForDisplay)
         #expect(player.currentTime().seconds > 0)
         #expect(attachments.withLock { $0 } == 1)
+        if edition.playsOnce {
+            let duration = try await AVURLAsset(url: edition.movieURL).load(.duration)
+            while ContinuousClock.now < deadline && player.timeControlStatus != .paused {
+                try await Task.sleep(for: .milliseconds(20))
+            }
+            #expect(player.timeControlStatus == .paused)
+            #expect(abs(player.currentTime().seconds - duration.seconds) < 0.08)
+        }
     }
 
     @Test("Positive score changes and primary actions remain readable on their opaque fills")
