@@ -261,15 +261,18 @@ private struct HingeBrandBackground: ViewModifier {
 /// repeatForever layers and starts a complete static scene without touching
 /// the surrounding screen's navigation, data, or input state.
 private struct AmbientScenePlayback: ViewModifier {
+    @Environment(\.appTheme) private var theme
     @Environment(\.waveReducedMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
 
     private var isPaused: Bool { reduceMotion || scenePhase != .active }
 
     func body(content: Content) -> some View {
+        let holdsFinalFrame = ArtistThemeEdition.forTheme(theme)?.playsOnce == true
         content
             .environment(\.waveAnimationEnabled, !isPaused)
-            .id(isPaused)
+            // Keep the consumed state of a one-shot when the app resumes.
+            .id(isPaused && !holdsFinalFrame)
     }
 }
 

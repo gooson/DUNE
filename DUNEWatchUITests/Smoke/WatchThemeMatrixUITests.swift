@@ -51,7 +51,7 @@ final class WatchThemeMatrixUITests: WatchUITestBaseCase {
     private func captureHomeAndExerciseList(_ rawValue: String, named name: String) {
         launchApp(with: LaunchConfiguration(
             scenario: .defaultSeeded,
-            additionalArguments: ["--ui-theme", rawValue]
+            additionalArguments: ["--ui-theme", rawValue, "-workoutBackupIncomplete", "NO"]
         ))
         ensureThemeHomeVisible()
         captureThemeScene("\(name) Watch Home")
@@ -64,7 +64,7 @@ final class WatchThemeMatrixUITests: WatchUITestBaseCase {
     private func captureWorkoutTheme(_ rawValue: String, named name: String) {
         launchApp(with: LaunchConfiguration(
             scenario: .defaultSeeded,
-            additionalArguments: ["--ui-theme", rawValue]
+            additionalArguments: ["--ui-theme", rawValue, "-workoutBackupIncomplete", "NO"]
         ))
         ensureThemeHomeVisible()
         openThemeExerciseList()
@@ -114,6 +114,7 @@ final class WatchThemeMatrixUITests: WatchUITestBaseCase {
     }
 
     private func captureThemeScene(_ name: String) {
+        XCTAssertFalse(elementExists("workout-backup-incomplete", timeout: 1), "Backup status obscures \(name)")
         addScreenshotAttachment(named: name)
         let hierarchy = XCTAttachment(string: app.debugDescription)
         hierarchy.name = "hierarchy-\(name)"
