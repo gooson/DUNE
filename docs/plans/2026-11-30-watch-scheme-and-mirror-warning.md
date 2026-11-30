@@ -39,7 +39,8 @@ Xcode 27.2는 현재 Watch 앱과 단위 테스트 스킴을 `1.3`으로, 테스
 |---|---|
 | `scripts/lib/regen-project.sh` | Watch 스킴의 저장 형식 정규화 |
 | `DUNE/DUNE.xcodeproj/xcshareddata/xcschemes/DUNEWatch*.xcscheme` | Watch 스킴 세 개 갱신 |
-| `scripts/tests/test-watch-scheme-normalization.py` | 생성기 출력과 Xcode 저장본, 옵션 보존 회귀 검사 |
+| `scripts/tests/test-watch-scheme-normalization.py` | 파일 형식과 옵션 보존 회귀 검사 |
+| `.github/workflows/test-unit.yml` | Watch에서 실제로 재생성한 스킴을 Git diff로 확인 |
 | `DUNEWatch/Managers/WorkoutManager.swift` | 운동 종료 위치 요청 동안 recorder 수명 유지 |
 | `DUNEWatchTests/WorkoutRouteRecorderTests.swift` | 약한 delegate를 통한 지연 위치 콜백 검증 |
 
@@ -62,6 +63,7 @@ Xcode 27.2는 현재 Watch 앱과 단위 테스트 스킴을 `1.3`으로, 테스
 
 - `python3 -B scripts/tests/test-watch-scheme-normalization.py`로 대상 스킴, 설정 보존 및 반복 실행을 확인한다.
 - 임시 프로젝트에서 설치된 XcodeGen과 표준 후처리를 실행해 Watch 스킴 세 개를 저장소 파일과 바이트 단위로 비교한다.
+- Watch CI는 단위 테스트에서 재생성한 파일을 같은 커밋의 스킴과 비교한다.
 - 기기나 화면을 사용하지 않는 최적화 Watch 빌드에서 같은 경고가 사라졌는지 확인한다. Watch 단위 테스트에서는 지연 응답과 위치를 가져올 수 없는 경우를 확인한다.
 - 렌더링과 조작 흐름은 이번 범위에 포함되지 않는다.
 

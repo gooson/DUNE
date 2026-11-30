@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Check Watch scheme normalization on Xcode and XcodeGen XML layouts."""
 
-import re
 import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
@@ -12,52 +11,6 @@ SCHEMES = ROOT / "DUNE/DUNE.xcodeproj/xcshareddata/xcschemes"
 NORMALIZER = ROOT / "scripts/lib/regen-project.sh"
 CLEAN_FILTER = ROOT / "scripts/lib/xcscheme-clean-filter.sh"
 WATCH_VERSIONS = {"DUNEWatch": "1.3", "DUNEWatchTests": "1.3", "DUNEWatchUITests": "1.7"}
-
-
-def generator_layout(text):
-    # XcodeGen 2.49 writes 1.7 and emits these default attributes.
-    text = text.replace('version = "1.3"', 'version = "1.7"')
-    text = text.replace(
-        'buildImplicitDependencies = "YES">',
-        'buildImplicitDependencies = "YES"\n      buildArchitectures = "Automatic"'
-        '\n      runPostActionsOnFailure = "NO">',
-    )
-    text = text.replace(
-        'shouldUseLaunchSchemeArgsEnv = "YES">\n      <MacroExpansion>',
-        'shouldUseLaunchSchemeArgsEnv = "YES"\n      onlyGenerateCoverageForSpecifiedTargets = "NO">'
-        '\n      <MacroExpansion>',
-    )
-    if "<TestableReference" in text:
-        text = text.replace('skipped = "NO">', 'skipped = "NO"\n            parallelizable = "NO">')
-        text = text.replace(
-            "</Testables>\n   </TestAction>",
-            "</Testables>\n      <CommandLineArguments>\n      </CommandLineArguments>\n   </TestAction>",
-        )
-    text = re.sub(
-        r"(<MacroExpansion>.*?</MacroExpansion>)(\s*)(<TestPlans>.*?</TestPlans>)",
-        r"\3\2\1",
-        text,
-        flags=re.S,
-    )
-    text = re.sub(
-        r'(reference = "[^"]+")\n            default = "YES"',
-        r'default = "YES"\n            \1',
-        text,
-    )
-
-    def add_watch_blueprint_name(match):
-        block = match.group()
-        if 'BuildableName = "DUNEWatch.app"' in block and "BlueprintName" not in block:
-            block = block.replace(
-                'BuildableName = "DUNEWatch.app"',
-                'BuildableName = "DUNEWatch.app"\n            BlueprintName = "DUNEWatch"',
-            )
-        return block
-
-    return re.sub(
-        r"<BuildableProductRunnable\b.*?</BuildableProductRunnable>",
-        add_watch_blueprint_name, text, flags=re.S,
-    )
 
 
 def normalize(text, path):
@@ -81,7 +34,9 @@ with tempfile.TemporaryDirectory() as directory:
         canonical = source.read_text()
         assert ET.fromstring(canonical).get("version") == version
         assert normalize(canonical, path) == canonical, f"{name}: Xcode layout changed"
-        assert normalize(generator_layout(canonical), path) == canonical, f"{name}: XcodeGen layout differs"
+        other_version = "1.3" if version == "1.7" else "1.7"
+        alternate = canonical.replace(f'version = "{version}"', f'version = "{other_version}"')
+        assert normalize(alternate, path) == canonical, f"{name}: version did not follow the test plan"
 
     source = SCHEMES / "DUNE.xcscheme"
     path = Path(directory) / source.name
