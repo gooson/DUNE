@@ -161,6 +161,30 @@
         "#dba6ac",
         "#ffe2b5"
       ]
+    },
+    {
+      "id": "crimson-wake",
+      "name": "CRIMSON WAKE",
+      "title": "붉은 항적",
+      "file": "crimson-wake-direction.html",
+      "artist": "DUNE 오리지널",
+      "motif": "고정된 배의 뱃머리에서 퍼지는 단일 압력 파형",
+      "motion": "파형이 한 번 지나가고 포말과 항적만 남아 정지",
+      "detail": "원화 시안과 네이티브 화면은 구분한다. 설정 선택·저장·실제 화면은 별도 실제 캡처로 검증한다.",
+      "colors": ["#101D27", "#702B32", "#C13F3C", "#E7D5B0"],
+      "implementation": {"layout": "../layout-map/maritime-theme-editions.md", "status": "native-capture-pending"}
+    },
+    {
+      "id": "quiet-hand",
+      "name": "THE QUIET HAND",
+      "title": "정적을 가르는 손",
+      "file": "quiet-hand-direction.html",
+      "artist": "DUNE 오리지널",
+      "motif": "선실의 사선을 따라 지나가는 짧은 압력 파형",
+      "motion": "충격파가 한 번 지나간 뒤 정지",
+      "detail": "원화 시안과 네이티브 화면은 구분한다. 설정 선택·저장·실제 화면은 별도 실제 캡처로 검증한다.",
+      "colors": ["#201916", "#54262B", "#A63838", "#D7AA68"],
+      "implementation": {"layout": "../layout-map/maritime-theme-editions.md", "status": "native-capture-pending"}
     }
   ],
   "studies": [
@@ -1589,7 +1613,7 @@
       "name": "붉은 항적 · Crimson Wake",
       "title": "뱃머리에서 갈라지는 한 번의 압력",
       "file": "pressure-line-direction.html",
-      "detail": "2026-12-01 오리지널 테마 방향 시안. 사람 없는 바다에서 고정된 배의 뱃머리로부터 선명한 주홍빛·상아빛 압력 파형 하나가 뻗고, 포말은 좌우로 밀려난다. 파형이 지나간 뒤에는 항적만 남는다. 직전·충격·잔향 세 장면과 Today 밝음·어두움 예시를 볼 수 있다. 이전 선실 시안은 같은 페이지의 별도 선택지로 보존한다. 앱 구현·실제 화면 캡처가 아니다.",
+      "detail": "2026-12-01 오리지널 방향 시안의 보존본. 사람 없는 바다의 배와 선실 장면, 직전·충격·잔향 및 Today 예시를 비교한다. 두 방향은 현재 위의 테마 목록에 각각 연결했다. 이 페이지의 그림과 브라우저 장면은 네이티브 앱 캡처가 아니다.",
       "motif": "고정된 선체의 뱃머리에서 뻗는 단일 압력 파형과 양옆으로 갈라지는 포말",
       "motion": "약 1.2초 동안 파형이 한 번 지나가고 포말이 좌우로 밀린 뒤 항적만 남아 정지; 동작 줄이기에서는 정지 장면",
       "colors": [
@@ -1599,7 +1623,7 @@
         "#E7D5B0"
       ],
       "implementation": {
-        "status": "design-proposal-only"
+        "status": "archived-direction-source-for-two-themes"
       }
     },
     {
@@ -1617,7 +1641,7 @@
   ],
   "artist_study": {
     "file": "artist-editions.html",
-    "title": "아홉 작가 테마 · 네 탭과 공통 상세",
+    "title": "11개 테마 · 네 탭과 공통 상세 시안",
     "header": "원화 전체 폭에 옅은 세로 음영을 두고 하단을 본문 배경색으로 연결한다.",
     "status": "design-proposal",
     "motion": {
@@ -1629,7 +1653,9 @@
       "solar": "겹겹의 금빛 붓질이 해를 둘러 천천히 회전한다.",
       "contour": "먹선이 겹겹이 쌓인 등고선을 따라 흐른다.",
       "water-lilies": "수련 사이에서 수면의 반영이 짧은 붓자국을 따라 좌우로 일렁인다.",
-      "patisserie": "케이크 아래 푸른 그림자가 움직이면서 아이싱 가장자리도 빛난다."
+      "patisserie": "케이크 아래 푸른 그림자가 움직이면서 아이싱 가장자리도 빛난다.",
+      "crimson-wake": "고정된 배 앞에서 붉은 압력 파형이 한 번 퍼진 뒤 멈춘다.",
+      "quiet-hand": "선실의 사선을 따라 압력 파형이 한 번 지나간 뒤 멈춘다."
     },
     "tabs": [
       "Today",

@@ -7,7 +7,9 @@ status: in-progress
 
 # DUNE 테마 맵
 
-2026-12-01 [붉은 항적 · Crimson Wake 방향 시안](themes/pressure-line-direction.html)은 사람 없는 바다와 고정된 배를 배경으로 한 오리지널 제안이다. 뱃머리에서 선명한 주홍빛·상아빛 압력 파형 하나가 뻗고, 포말이 양옆으로 갈라진 뒤 항적만 남는다. **직전 · 충격 · 잔향** 세 장면을 볼 수 있다. 약 1.2초의 한 차례 연출 뒤에는 멈추며 동작 줄이기에서는 정지 장면을 보여 준다. Today의 밝음·어두움 예시도 포함한다. 이전 선실 방향인 [정적을 가르는 손](themes/pressure-line-direction.html?scene=cabin)은 같은 페이지의 선택 가능한 대안으로 보존했다. 이 시안은 기존 아홉 테마 목록과 별도의 `studies` 항목이며, 앱 적용·승인·실제 기기 캡처를 뜻하지 않는다.
+2026-12-01 붉은 항적과 정적을 가르는 손을 [11개 테마 비교](themes/artist-editions.html)의 독립 선택지로 연결했다. [두 방향의 원화 연구](themes/pressure-line-direction.html)는 당시 브라우저 시안으로 보존한다. [앱 적용 계약](app-contract.md)과 [화면 배치 기준](../layout-map/maritime-theme-editions.md)을 함께 따른다. [실제 화면 갤러리](../phone-design-map/actual/maritime-theme-2026-12-01/index.html)는 새 네이티브 캡처가 등록되기 전까지 미검증 상태다.
+
+2026-12-01 [붉은 항적 · Crimson Wake 방향 시안](themes/pressure-line-direction.html)은 사람 없는 바다와 고정된 배를 배경으로 한 오리지널 제안이다. 뱃머리에서 선명한 주홍빛·상아빛 압력 파형 하나가 뻗고, 포말이 양옆으로 갈라진 뒤 항적만 남는다. **직전 · 충격 · 잔향** 세 장면을 볼 수 있다. 약 1.2초의 한 차례 연출 뒤에는 멈추며 동작 줄이기에서는 정지 장면을 보여 준다. Today의 밝음·어두움 예시도 포함한다. [정적을 가르는 손](themes/pressure-line-direction.html?scene=cabin)은 같은 페이지의 별도 장면이다. 이 페이지는 현재 두 독립 테마의 원화 연구 보존본이며 실제 기기 캡처가 아니다.
 
 2026-11-22 네 탭과 일반 상세의 원화는 좌우 밝기를 고르게 유지한다. 상태 막대와 제목 뒤에는 옅은 세로 음영을 두고 그림 하단을 본문 색으로 연결한다. [작가 테마 시안](themes/artist-editions.html) · [Ocean Cool 실제 화면](../phone-design-map/actual/theme-preview-2026-11-22/index.html)
 

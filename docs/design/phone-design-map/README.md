@@ -9,6 +9,8 @@ status: in-progress
 
 # DUNE 전체 디자인맵
 
+2026-12-01 [두 항해 테마의 실제 화면 등록 상태](actual/maritime-theme-2026-12-01/index.html)를 추가했다. Crimson Wake와 The Quiet Hand의 S01·T03·T04, iPhone·iPad·Duo·Watch의 새 캡처와 검사 결과는 아직 이 맵에 등록되지 않았다. [11개 테마 브라우저 시안](../theme-map/themes/artist-editions.html)과 기존 아홉 테마의 PNG는 새 앱 화면의 증거가 아니다.
+
 2026-11-21 [S01 설정 허브 실제 화면 31장](actual/settings-hub-2026-11-21/index.html)을 갱신했다. iPhone과 iPad는 XCTest의 화면 첨부, Duo 접힘·펼침은 각 상태에서 활성 패널의 PNG와 접근성 트리를 수집했다.
 
 

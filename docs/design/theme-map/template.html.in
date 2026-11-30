@@ -71,7 +71,7 @@
       <div>
         <p class="eyebrow">DUNE / DESIGN ARCHIVE</p>
         <h1>Theme Map</h1>
-        <p class="intro">기존 8개 테마와 신규 Pâtisserie의 방향 시안을 모았습니다. 테마를 선택해 움직임과 Today 히어로, 그래프, 다른 탭의 표현을 보고 두 시안을 나란히 비교할 수 있습니다. <a href="../full-redesign-map/index.html">8개 테마 전체 구현 맵</a>에서 화면별 적용 범위와 남은 작업을 확인하세요.</p>
+        <p class="intro">기존 아홉 테마와 두 항해 테마의 방향 시안을 모았습니다. 테마를 선택해 Today 히어로, 그래프, 다른 탭의 표현을 보고 두 시안을 나란히 비교할 수 있습니다. <a href="../phone-design-map/actual/artist-themes/index.html">실제 화면 갤러리</a>에서 네이티브 캡처가 등록된 범위를 확인하세요.</p>
       </div>
       <a class="head-link" href="themes/artist-editions.html?theme=ocean&amp;view=focus">오션부터 한 테마씩 움직임 보기 ↗</a>
     </header>
@@ -80,7 +80,7 @@
       <nav class="catalog" aria-label="테마 목록">
         <div class="catalog-title"><h2>테마</h2><span id="theme-count">__THEME_COUNT__개</span></div>
         <div id="theme-list" style="display:contents">__THEME_CARDS__</div>
-        <aside class="study"><small>NEW DIRECTION / DESIGN PROPOSAL ONLY</small><a href="themes/pressure-line-direction.html" target="_blank" rel="noopener">붉은 항적 · Crimson Wake ↗</a><p>사람 없는 바다, 고정된 배의 뱃머리에서 한 번 뻗는 주홍빛 압력 파형. 직전·충격·잔향과 Today 밝음·어두움 예시. 앱 적용·실제 화면 캡처가 아닌 방향 시안.</p></aside>
+        <aside class="study"><small>ORIGINAL DIRECTION ARCHIVE / BROWSER PROPOSAL</small><a href="themes/pressure-line-direction.html" target="_blank" rel="noopener">두 항해 장면의 원화 연구 ↗</a><p>붉은 항적과 정적을 가르는 손의 직전·충격·잔향, Today 밝음·어두움 예시. 위의 두 테마 선택과 별도로 보존한 브라우저 시안이며 실제 앱 캡처가 아닙니다.</p></aside>
         <aside class="study"><small>DUNE ICON / 2026-11-03 / 20 PALETTES × 9 FORMS</small><a href="themes/dune-icon-development.html" target="_blank" rel="noopener">컬러랩 · 20조합×9형태 직접 비교 ↗</a><p>20팔레트·색 위치·바탕을 바꾸면9형태와 홈 화면이 함께 바뀜. 조합별 후보·메모와 PNG 저장.</p></aside>
         <aside class="study" id="study-link"><small>SHARED STUDY</small><a href="themes/__STUDY_FILE__" target="_blank" rel="noopener">__STUDY_NAME__ ↗</a><p>__STUDY_DETAIL__</p></aside>
         <aside class="study"><small>ACTIVITY FINAL</small><a href="themes/dune-activity-final.html" target="_blank" rel="noopener">Activity 최종 통합안 ↗</a><p>모든 피드백을 Flow 한 화면으로 통합. 첫 카드부터 마지막 카드까지.</p></aside>

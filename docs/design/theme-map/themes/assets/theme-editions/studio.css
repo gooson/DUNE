@@ -962,6 +962,20 @@ button.jump::after {
 :root[data-play="paused"] .print *::after {
   animation-play-state: paused !important;
 }
+.maritime-pulse {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: maritime-once 1.2s ease-out forwards;
+}
+@keyframes maritime-once {
+  0% { opacity: 0; stroke-dashoffset: 220; }
+  24% { opacity: .9; }
+  72% { opacity: .75; stroke-dashoffset: 0; }
+  100% { opacity: 0; stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .maritime-pulse { animation: none; opacity: 0; }
+}
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-play="playing"]) .print *,
   :root:not([data-play="playing"]) .print *::before,
