@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-22",
+  "updated": "2026-12-01",
   "app_contract": "app-contract.md",
   "themes": [
     {
@@ -1582,6 +1582,24 @@
         "layout": "../layout-map/exercise-default-edit-s03.html",
         "status": "phone-ipad-normal-MAX-verified",
         "actual": "../full-redesign-map/review/exercise-default-edit-s03-2026-11-14/index.html"
+      }
+    },
+    {
+      "id": "pressure-line",
+      "name": "붉은 항적 · Crimson Wake",
+      "title": "뱃머리에서 갈라지는 한 번의 압력",
+      "file": "pressure-line-direction.html",
+      "detail": "2026-12-01 오리지널 테마 방향 시안. 사람 없는 바다에서 고정된 배의 뱃머리로부터 선명한 주홍빛·상아빛 압력 파형 하나가 뻗고, 포말은 좌우로 밀려난다. 파형이 지나간 뒤에는 항적만 남는다. 직전·충격·잔향 세 장면과 Today 밝음·어두움 예시를 볼 수 있다. 이전 선실 시안은 같은 페이지의 별도 선택지로 보존한다. 앱 구현·실제 화면 캡처가 아니다.",
+      "motif": "고정된 선체의 뱃머리에서 뻗는 단일 압력 파형과 양옆으로 갈라지는 포말",
+      "motion": "약 1.2초 동안 파형이 한 번 지나가고 포말이 좌우로 밀린 뒤 항적만 남아 정지; 동작 줄이기에서는 정지 장면",
+      "colors": [
+        "#101D27",
+        "#702B32",
+        "#C13F3C",
+        "#E7D5B0"
+      ],
+      "implementation": {
+        "status": "design-proposal-only"
       }
     },
     {
