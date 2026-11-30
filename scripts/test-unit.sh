@@ -192,6 +192,15 @@ if [[ "$DRY_RUN" -eq 0 ]]; then
     fi
     mkdir -p "$LOG_DIR" "$DERIVED_DATA_DIR"
     regen_project
+    if [[ "${CI:-}" == "true" && "$RUN_WATCH" -eq 1 ]]; then
+        for watch_scheme in DUNEWatch "$WATCH_SCHEME" DUNEWatchUITests; do
+            scheme_path="$PROJECT_FILE/xcshareddata/xcschemes/$watch_scheme.xcscheme"
+            if ! git show "HEAD:$scheme_path" | cmp -s "$scheme_path" -; then
+                echo "Regenerated Watch scheme differs from HEAD: $scheme_path" >&2
+                exit 1
+            fi
+        done
+    fi
 fi
 
 resolve_sim_destination() {

@@ -1749,9 +1749,12 @@ final class WorkoutManager: NSObject {
     ) async throws -> HKWorkout? {
         var place = capturedPlace
         if place == nil, WorkoutRouteRecorder.shouldCapturePlace(mode: mode), let startedAt {
-            place = await WorkoutRouteRecorder().capturePlaceAtWorkoutEnd(
+            let recorder = WorkoutRouteRecorder()
+            place = await recorder.capturePlaceAtWorkoutEnd(
                 workoutStartedAt: startedAt, endedAt: endedAt
             )
+            // Core Location's weak delegate must stay alive until the request finishes.
+            withExtendedLifetime(recorder) {}
         }
         if let place {
             do {
