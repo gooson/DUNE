@@ -23,6 +23,12 @@ struct CardioSessionSummaryView: View {
                 CardioMachineLevelHistoryView(
                     changes: viewModel.machineLevelChanges, duration: viewModel.elapsedSeconds
                 )
+                if let incline = viewModel.treadmillIncline {
+                    TreadmillInclineHistoryView(
+                        incline: incline, duration: viewModel.elapsedSeconds,
+                        estimatedAscentMeters: viewModel.treadmillAscentMeters, showsCalories: false
+                    )
+                }
             }
             .padding(DS.Spacing.lg)
         }
@@ -91,7 +97,10 @@ struct CardioSessionSummaryView: View {
                 } else if viewModel.supportsMachineLevel {
                     metricRow(title: "Avg Level", value: viewModel.formattedAverageMachineLevel)
                 }
-                metricRow(title: "Calories", value: "\(Int(viewModel.estimatedCalories)) kcal")
+                metricRow(
+                    title: viewModel.treadmillIncline?.estimatedActiveCalories == nil ? "Calories" : "Estimated Active Calories",
+                    value: "\(Int(viewModel.estimatedCalories)) kcal"
+                )
                 metricRow(title: "Steps", value: summaryStepsValue)
                 if viewModel.supportsMachineLevel {
                     metricRow(title: "Max Level", value: viewModel.formattedMaxMachineLevel)
@@ -102,7 +111,7 @@ struct CardioSessionSummaryView: View {
                             ? "\(Int(viewModel.cadenceStepsPerMinute)) spm" : "--"
                     )
                 }
-                if viewModel.totalElevationGainMeters > 0 {
+                if viewModel.treadmillIncline == nil, viewModel.totalElevationGainMeters > 0 {
                     metricRow(title: "Elevation Gain", value: "\(Int(viewModel.totalElevationGainMeters)) m")
                 }
                 if let vo2Max = viewModel.cardioFitnessVO2Max {
@@ -194,6 +203,7 @@ struct CardioSessionSummaryView: View {
             cardioMachineLevelAverage: data.cardioMachineLevelAverage,
             cardioMachineLevelMax: data.cardioMachineLevelMax,
             cardioMachineLevelChanges: data.cardioMachineLevelChanges,
+            treadmillIncline: data.treadmillIncline,
             exerciseDefinitionID: data.exerciseID,
             primaryMuscles: exercise.primaryMuscles,
             secondaryMuscles: exercise.secondaryMuscles,
@@ -233,6 +243,7 @@ struct CardioSessionSummaryView: View {
             averagePaceSecondsPerKm: data.averagePaceSecondsPerKm,
             averageCadenceStepsPerMinute: data.averageCadenceStepsPerMinute,
             elevationGainMeters: data.elevationGainMeters,
+            treadmillIncline: data.treadmillIncline,
             floorsAscended: data.floorsAscended,
             activityType: viewModel.activityType,
             place: data.locationPayload.place,

@@ -79,6 +79,7 @@ extension WorkoutBackupWarning {
     /// If rejected, preserve the base workout and leave the incomplete-backup status visible.
     static func attach(
         archive: WorkoutStrengthArchive?, place: WorkoutPlace?,
+        treadmillIncline: TreadmillIncline? = nil,
         isolation: isolated (any Actor)? = #isolation,
         write: ([String: String]) async throws -> Void,
         markIncomplete: () -> Void = { record() }
@@ -94,6 +95,13 @@ extension WorkoutBackupWarning {
         if let place {
             if let value = WorkoutPlaceMetadata.encodedValue(for: place) {
                 metadata[WorkoutPlaceMetadata.key] = value
+            } else {
+                markIncomplete()
+            }
+        }
+        if let treadmillIncline {
+            if let value = treadmillIncline.encodedMetadata() {
+                metadata[TreadmillIncline.metadataKey] = value
             } else {
                 markIncomplete()
             }

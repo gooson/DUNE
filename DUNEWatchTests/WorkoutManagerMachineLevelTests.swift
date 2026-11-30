@@ -6,6 +6,22 @@ import Testing
 @Suite("Watch machine level history", .serialized)
 @MainActor
 struct WorkoutManagerMachineLevelTests {
+    @Test("Machine cardio classified as walking keeps its level history")
+    func walkingMachineWorkoutKeepsItsLevelHistory() async throws {
+        let manager = WorkoutManager.shared
+        manager.reset()
+        defer { manager.reset() }
+
+        try await manager.startCardioSession(
+            activityType: .walking, isOutdoor: false, secondaryUnit: .floors,
+            initialLevel: 5, initialIncline: 10
+        )
+        manager.setTreadmillIncline(15)
+
+        #expect(manager.treadmillIncline == nil)
+        #expect(manager.machineLevelChanges.map(\.level) == [5])
+    }
+
     @Test("Stair climber stores initial and changed levels at active times")
     func stairClimberChanges() async throws {
         let manager = WorkoutManager.shared

@@ -152,6 +152,28 @@ final class WorkoutManager: NSObject {
     /// Highest machine level reached during the session.
     private(set) var maxMachineLevel: Int?
     private(set) var machineLevelChanges: [CardioMachineLevelChange] = []
+    private var inclineTracker = TreadmillInclineTracker()
+    private var inclineBodyMassKg = TreadmillIncline.defaultBodyMassKg
+    private var inclineRecoverySavedAt: Date?
+
+    var supportsTreadmillIncline: Bool {
+        guard case .cardio(let activity, false) = workoutMode else { return false }
+        return activity.supportsTreadmillIncline && (cardioSecondaryUnit?.usesDistanceField ?? true)
+    }
+
+    var treadmillInclinePercent: Double? { inclineTracker.percent }
+    var treadmillAscentMeters: Double? {
+        let ascent = inclineTracker.ascentMeters
+        return supportsTreadmillIncline && ascent > 0 && ascent < 20_000 ? ascent : nil
+    }
+    var treadmillIncline: TreadmillIncline? {
+        guard supportsTreadmillIncline, case .cardio(let activity, _) = workoutMode else { return nil }
+        return inclineTracker.summary(activity: activity, bodyMassKg: inclineBodyMassKg)
+    }
+    var treadmillActiveCalories: Double? {
+        guard supportsTreadmillIncline, case .cardio(let activity, _) = workoutMode else { return nil }
+        return inclineTracker.estimatedActiveCalories(activity: activity, bodyMassKg: inclineBodyMassKg)
+    }
 
     /// Running samples for average HR calculation.
     private var heartRateSamples: [Double] = []
@@ -345,6 +367,7 @@ final class WorkoutManager: NSObject {
         HKQuantityType(.distanceWalkingRunning),
         HKQuantityType(.distanceCycling),
         HKQuantityType(.distanceSwimming),
+        HKQuantityType(.bodyMass),
         HKCharacteristicType(.dateOfBirth),
         HKQuantityType(.flightsClimbed),
         HKSeriesType.workoutRoute()
@@ -413,7 +436,8 @@ final class WorkoutManager: NSObject {
         activityType: WorkoutActivityType,
         isOutdoor: Bool,
         secondaryUnit: CardioSecondaryUnit? = nil,
-        initialLevel: Int? = nil
+        initialLevel: Int? = nil,
+        initialIncline: Double? = nil
     ) async throws {
         let previousMode = workoutMode
         let previousCardioSecondaryUnit = cardioSecondaryUnit
@@ -427,8 +451,15 @@ final class WorkoutManager: NSObject {
         let previousCompletedSets = completedSetsData
         let previousExtraSets = extraSetsPerExercise
         let previousMachineLevelChanges = machineLevelChanges
+        let previousIncline = inclineTracker
 
         self.workoutMode = .cardio(activityType: activityType, isOutdoor: isOutdoor)
+        inclineTracker = TreadmillInclineTracker()
+        inclineBodyMassKg = TreadmillIncline.defaultBodyMassKg
+        inclineRecoverySavedAt = nil
+        if supportsTreadmillIncline, let initialIncline {
+            inclineTracker.setPercent(initialIncline, elapsed: 0)
+        }
         self.currentSetWeightKg = nil
         self.cardioSecondaryUnit = secondaryUnit
         self.distance = 0
@@ -461,6 +492,7 @@ final class WorkoutManager: NSObject {
             if let initialLevel {
                 setMachineLevel(initialLevel)
             }
+            fetchTreadmillBodyMassIfNeeded()
         } catch {
             // Restore state on failure to prevent inconsistent workoutMode
             workoutMode = previousMode
@@ -475,6 +507,7 @@ final class WorkoutManager: NSObject {
             completedSetsData = previousCompletedSets
             extraSetsPerExercise = previousExtraSets
             machineLevelChanges = previousMachineLevelChanges
+            inclineTracker = previousIncline
             throw error
         }
     }
@@ -482,6 +515,7 @@ final class WorkoutManager: NSObject {
     /// Common strength HK session setup.
     private func startStrengthSession(with snapshot: WorkoutSessionTemplate) async throws {
         self.workoutMode = .strength
+        inclineTracker = TreadmillInclineTracker()
         self.currentSetWeightKg = nil
         self.cardioSecondaryUnit = nil
         var resolvedSnapshot = snapshot
@@ -531,6 +565,7 @@ final class WorkoutManager: NSObject {
         self.liveZoneDistribution = nil
         self.liveZoneIndex = nil
         self.steps = 0
+        self.activeCalories = 0
         self.isSessionEnded = false
         self.isFinalizingWorkout = false
         self.finalizationTimeoutTask?.cancel()
@@ -712,6 +747,34 @@ final class WorkoutManager: NSObject {
         guard let range = cardioSecondaryUnit?.machineLevelRange else { return }
         let baseline = currentMachineLevel ?? range.lowerBound
         setMachineLevel(baseline + delta)
+    }
+
+    func setTreadmillIncline(_ percent: Double) {
+        guard isActive, supportsTreadmillIncline else { return }
+        let now = Date()
+        if inclineTracker.setPercent(percent, elapsed: activeElapsedTime(at: now)) {
+            lastInteractionDate = now
+            persistRecoveryState()
+        }
+    }
+
+    private func fetchTreadmillBodyMassIfNeeded() {
+        guard supportsTreadmillIncline, !Self.isSimulatorRuntime else { return }
+        let generation = sessionGeneration
+        Task {
+            let descriptor = HKSampleQueryDescriptor(
+                predicates: [.quantitySample(type: HKQuantityType(.bodyMass),
+                    predicate: HKQuery.predicateForSamples(
+                        withStart: Date().addingTimeInterval(-365 * 86_400), end: Date(), options: .strictStartDate
+                    ))],
+                sortDescriptors: [SortDescriptor(\HKQuantitySample.startDate, order: .reverse)],
+                limit: 1
+            )
+            guard let samples = try? await descriptor.result(for: healthStore),
+                  let sample = samples.first, sessionGeneration == generation, isActive else { return }
+            let kilograms = sample.quantity.doubleValue(for: .gramUnit(with: .kilo))
+            if (20...500).contains(kilograms) { inclineBodyMassKg = kilograms }
+        }
     }
 
     func pause() {
@@ -1097,6 +1160,9 @@ final class WorkoutManager: NSObject {
         averageMachineLevel = nil
         maxMachineLevel = nil
         machineLevelChanges = []
+        inclineTracker = TreadmillInclineTracker()
+        inclineBodyMassKg = TreadmillIncline.defaultBodyMassKg
+        inclineRecoverySavedAt = nil
         machineLevelWeightedSeconds = 0
         machineLevelWeightedSum = 0
         lastMachineLevelSampleDate = nil
@@ -1176,6 +1242,10 @@ final class WorkoutManager: NSObject {
                     pausedDuration = max(0, now.timeIntervalSince(startDate) - elapsed)
                     pauseStart = isPaused ? now : nil
                 }
+            }
+            if supportsTreadmillIncline {
+                inclineTracker.rebase(distanceMeters: distance, elapsed: activeElapsedTime)
+                fetchTreadmillBodyMassIfNeeded()
             }
             runningVoiceFeedback.resetProgress(
                 distanceMeters: distance,
@@ -1264,11 +1334,13 @@ final class WorkoutManager: NSObject {
             machineLevelWeightedSeconds: machineLevelWeightedSeconds,
             machineLevelWeightedSum: machineLevelWeightedSum,
             lastMachineLevelSampleDate: lastMachineLevelSampleDate,
-            hasDismissedStairExitPrompt: hasDismissedStairExitPrompt
+            hasDismissedStairExitPrompt: hasDismissedStairExitPrompt,
+            inclineTracker: supportsTreadmillIncline && treadmillInclinePercent != nil ? inclineTracker : nil
         )
         guard let data = try? JSONEncoder().encode(state),
               data.count < 64_000 else { return }
         UserDefaults.standard.set(data, forKey: Self.recoveryKey)
+        if treadmillInclinePercent != nil { inclineRecoverySavedAt = Date() }
     }
 
     func restoreRecoveredSessionState(
@@ -1328,6 +1400,7 @@ final class WorkoutManager: NSObject {
         completedSetsData = state.completedSets
         startDate = state.startDate
         workoutMode = state.workoutMode ?? .strength
+        inclineTracker = state.inclineTracker ?? TreadmillInclineTracker()
         hasDismissedStairExitPrompt = state.hasDismissedStairExitPrompt ?? false
         cardioSecondaryUnit = state.cardioSecondaryUnit
         currentMachineLevel = state.currentMachineLevel
@@ -1613,7 +1686,8 @@ final class WorkoutManager: NSObject {
 
     static func finishCardioWorkout(
         builder: HKWorkoutBuilder, mode: WorkoutMode, capturedPlace: WorkoutPlace?,
-        startedAt: Date?, endedAt: Date
+        startedAt: Date?, endedAt: Date, treadmillIncline: TreadmillIncline? = nil,
+        treadmillAscentMeters: Double? = nil
     ) async throws -> HKWorkout? {
         var place = capturedPlace
         if place == nil, WorkoutRouteRecorder.shouldCapturePlace(mode: mode), let startedAt {
@@ -1629,6 +1703,27 @@ final class WorkoutManager: NSObject {
             } catch {
                 WorkoutBackupWarning.record()
                 logger.error("Could not save workout place: \(error.localizedDescription, privacy: .private)")
+            }
+        }
+        if let treadmillIncline {
+            var metadata: [String: Any] = [:]
+            if let value = treadmillIncline.encodedMetadata() {
+                metadata[TreadmillIncline.metadataKey] = value
+            } else {
+                WorkoutBackupWarning.record()
+            }
+            if let treadmillAscentMeters, (0..<20_000).contains(treadmillAscentMeters) {
+                metadata[HKMetadataKeyElevationAscended] = HKQuantity(unit: .meter(), doubleValue: treadmillAscentMeters)
+            }
+            if !metadata.isEmpty {
+                do {
+                    try await WorkoutPlaceMetadataWrite.perform(timeout: .seconds(1)) { completion in
+                        builder.addMetadata(metadata, completion: completion)
+                    }
+                } catch {
+                    WorkoutBackupWarning.record()
+                    logger.error("Could not save treadmill metadata: \(error.localizedDescription, privacy: .private)")
+                }
             }
         }
         try await builder.endCollection(at: endedAt)
@@ -1698,6 +1793,9 @@ final class WorkoutManager: NSObject {
         }
         if supportsMachineLevel {
             lastMachineLevelSampleDate = date
+        }
+        if wasPaused, supportsTreadmillIncline {
+            inclineTracker.rebase(distanceMeters: distance, elapsed: activeElapsedTime(at: date))
         }
         isPaused = false
         if wasPaused, announcesResume, !isSessionEnded {
@@ -1987,7 +2085,8 @@ extension WorkoutManager: HKWorkoutSessionDelegate {
                         // Cardio: keep the single live-builder workout as-is.
                         let workout = try await Self.finishCardioWorkout(
                             builder: endedBuilder, mode: endedWorkoutMode, capturedPlace: endedPlace,
-                            startedAt: endedStartDate, endedAt: date
+                            startedAt: endedStartDate, endedAt: date,
+                            treadmillIncline: treadmillIncline, treadmillAscentMeters: treadmillAscentMeters
                         )
                         if session === workoutSession,
                            let workoutID = workout?.uuid.uuidString, !workoutID.isEmpty {
@@ -2160,6 +2259,13 @@ extension WorkoutManager: HKLiveWorkoutBuilderDelegate {
     private func updateDistance(_ meters: Double) {
         guard meters.isFinite, (0..<500_000).contains(meters) else { return }
         distance = meters
+        if supportsTreadmillIncline, !isPaused, !isSessionEnded {
+            let now = Date()
+            inclineTracker.recordDistance(meters, elapsed: activeElapsedTime(at: now))
+            if treadmillInclinePercent != nil, now.timeIntervalSince(inclineRecoverySavedAt ?? .distantPast) >= 15 {
+                persistRecoveryState()
+            }
+        }
         updatePace()
         guard !isSessionEnded,
               case .cardio(let activityType, _) = workoutMode,
@@ -2380,6 +2486,7 @@ private struct WorkoutRecoveryState: Codable {
     let machineLevelWeightedSum: Double
     let lastMachineLevelSampleDate: Date?
     let hasDismissedStairExitPrompt: Bool?
+    let inclineTracker: TreadmillInclineTracker?
 }
 
 private struct MachineLevelRecoveryEntry: Codable {

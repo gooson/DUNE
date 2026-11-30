@@ -24,6 +24,12 @@ struct CardioMainMetricsPage: View {
                         distanceRow
                     }
 
+                    if workoutManager.supportsTreadmillIncline, case .cardio(.walking, _) = workoutManager.workoutMode {
+                        TreadmillInclineButton(
+                            percent: workoutManager.treadmillInclinePercent,
+                            onChange: workoutManager.setTreadmillIncline
+                        )
+                    }
                     heartRateZone
                 }
                 .padding(.horizontal, DS.Spacing.sm)
@@ -46,7 +52,9 @@ struct CardioMainMetricsPage: View {
     // MARK: - Activity Header
 
     private var activityHeader: some View {
-        HStack(spacing: DS.Spacing.xxs) {
+        let estimatedCalories = workoutManager.treadmillActiveCalories
+        let calories = estimatedCalories ?? workoutManager.activeCalories
+        return HStack(spacing: DS.Spacing.xxs) {
             if case .cardio(let type, _) = workoutManager.workoutMode {
                 Image(systemName: type.iconName)
                     .font(.caption2)
@@ -64,17 +72,15 @@ struct CardioMainMetricsPage: View {
                 Image(systemName: "flame.fill")
                     .foregroundStyle(DS.Color.caution)
                     .accessibilityHidden(true)
-                Text(workoutManager.activeCalories > 0
-                    ? Int(workoutManager.activeCalories).formatted()
-                    : "--")
+                Text(calories > 0 ? "\(estimatedCalories != nil ? "≈" : "")\(Int(calories).formatted())" : "--")
                 Text("kcal")
             }
             .font(DS.Typography.metricLabel)
             .foregroundStyle(.secondary)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("Calories")
-            .accessibilityValue(Text(verbatim: workoutManager.activeCalories > 0
-                ? "\(Int(workoutManager.activeCalories)) kcal"
+            .accessibilityLabel(estimatedCalories == nil ? Text("Calories") : Text("Estimated Active Calories"))
+            .accessibilityValue(Text(verbatim: calories > 0
+                ? "\(Int(calories)) kcal"
                 : "-- kcal"))
             .accessibilityIdentifier("watch-cardio-calories-value")
         }

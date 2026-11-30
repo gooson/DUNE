@@ -5,6 +5,7 @@ import WatchKit
 /// Strength: shows exercise list + Start button.
 /// Cardio (single durationDistance exercise): shows cardio session start choices.
 struct WorkoutPreviewView: View {
+    @State private var initialIncline: Double?
     let snapshot: WorkoutSessionTemplate
     @Environment(WorkoutManager.self) private var workoutManager
     @Environment(WatchConnectivityManager.self) private var connectivity
@@ -114,6 +115,10 @@ struct WorkoutPreviewView: View {
                        let range = cardioUnit.machineLevelRange {
                         machineLevelPicker(range: range)
                             .padding(.horizontal, DS.Spacing.lg)
+                    }
+                    if activityType.supportsTreadmillIncline, cardioUnit?.usesDistanceField == true {
+                        TreadmillInclineButton(percent: initialIncline) { initialIncline = $0 }
+                            .padding(.horizontal, DS.Spacing.sm)
                     }
                 }
                 .padding(.vertical, DS.Spacing.xs)
@@ -260,7 +265,8 @@ struct WorkoutPreviewView: View {
                     activityType: activityType,
                     isOutdoor: isOutdoor,
                     secondaryUnit: secondaryUnit,
-                    initialLevel: level
+                    initialLevel: level,
+                    initialIncline: isOutdoor ? nil : initialIncline
                 )
                 WKInterfaceDevice.current().play(.success)
                 isStarting = false

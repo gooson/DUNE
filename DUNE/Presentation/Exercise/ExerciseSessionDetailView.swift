@@ -46,6 +46,11 @@ struct ExerciseSessionDetailView: View {
                 CardioMachineLevelHistoryView(
                     changes: record.cardioMachineLevelChanges, duration: record.duration
                 )
+                if let incline = record.treadmillIncline {
+                    TreadmillInclineHistoryView(
+                        incline: incline, duration: record.duration, estimatedAscentMeters: record.elevationGainMeters
+                    )
+                }
                 healthKitBadge
                 WorkoutCompletedSetsSection(sets: record.completedSets)
                 heartRateSection
@@ -229,7 +234,7 @@ struct ExerciseSessionDetailView: View {
                 }
 
                 HStack(spacing: DS.Spacing.sm) {
-                    if let elevation = record.elevationGainMeters, elevation > 0 {
+                    if record.treadmillIncline == nil, let elevation = record.elevationGainMeters, elevation > 0 {
                         cardioMetricCard(
                             title: "Elevation Gain",
                             value: "\(Int(elevation).formattedWithSeparator) m",
