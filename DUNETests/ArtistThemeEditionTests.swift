@@ -25,6 +25,60 @@ struct ArtistThemeEditionTests {
         #expect(!ArtistThemeBackground.playsMotion(visible: true, phase: .active, reduced: false, lowPower: true))
     }
 
+    @Test(arguments: [false, true])
+    func maritimeOneShotDoesNotRestartAfterPause(_ reduceMotionPause: Bool) async throws {
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        let theme = AppTheme.quietHand
+        let host = UIHostingController(rootView: maritimeBackground(theme: theme, phase: .active, reduced: false))
+        window.rootViewController = host
+        window.isHidden = false
+        defer { window.isHidden = true }
+
+        // The live SwiftUI background must mount the representable before the pause.
+        let deadline = ContinuousClock.now.advanced(by: .seconds(5))
+        while artistPlayer(in: host.view) == nil && ContinuousClock.now < deadline {
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        let firstPlayer = try #require(artistPlayer(in: host.view))
+        #expect(firstPlayer.layer is AVPlayerLayer)
+
+        host.rootView = maritimeBackground(
+            theme: theme,
+            phase: reduceMotionPause ? .active : .inactive,
+            reduced: reduceMotionPause
+        )
+        let pauseDeadline = ContinuousClock.now.advanced(by: .seconds(5))
+        while artistPlayer(in: host.view) != nil && ContinuousClock.now < pauseDeadline {
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        #expect(artistPlayer(in: host.view) == nil)
+        try await Task.sleep(for: .milliseconds(50))
+
+        host.rootView = maritimeBackground(theme: theme, phase: .active, reduced: false)
+        let resumeDeadline = ContinuousClock.now.advanced(by: .milliseconds(300))
+        while artistPlayer(in: host.view) == nil && ContinuousClock.now < resumeDeadline {
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        #expect(artistPlayer(in: host.view) == nil,
+                "The one-shot must stay consumed after \(reduceMotionPause ? "Reduce Motion" : "scene inactivity")")
+    }
+
+    private func maritimeBackground(theme: AppTheme, phase: ScenePhase, reduced: Bool) -> some View {
+        TabWaveBackground()
+            .environment(\.appTheme, theme)
+            .environment(\.scenePhase, phase)
+            .environment(\.waveAnimationEnabled, !reduced)
+    }
+
+    private func artistPlayer(in view: UIView) -> ArtistPlayerView? {
+        if let player = view as? ArtistPlayerView { return player }
+        for child in view.subviews {
+            if let player = artistPlayer(in: child) { return player }
+        }
+        return nil
+    }
+
     @Test(arguments: [AppTheme.arcticDawn, .crimsonWake, .quietHand])
     func artworkPlaysSilentlyAndRespectsItsEndBehavior(_ theme: AppTheme) async throws {
         let edition = try #require(ArtistThemeEdition.forTheme(theme))
