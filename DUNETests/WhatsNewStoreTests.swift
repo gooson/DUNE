@@ -82,6 +82,16 @@ struct WhatsNewStoreTests {
         #expect(WhatsNewInboxRelease.current(manager: manager, store: store, version: "2.0", build: "21")?.isUnread == true)
     }
 
+    @Test("Matching bundle and public versions share one read marker")
+    func readMarkerUsesPublicVersion() {
+        let store = WhatsNewStore(defaults: makeDefaults(suffix: #function))
+        let manager = WhatsNewManager(releases: [WhatsNewReleaseData(version: "1.0.0", introKey: "First", features: [])])
+
+        #expect(WhatsNewInboxRelease.current(manager: manager, store: store, version: "1.0", build: "1")?.isUnread == true)
+        store.markOpened(version: "1.0.0", build: "1")
+        #expect(WhatsNewInboxRelease.current(manager: manager, store: store, version: "1.0", build: "1")?.isUnread == false)
+    }
+
     private func makeDefaults(suffix: String) -> UserDefaults {
         let suiteName = "WhatsNewStoreTests.\(suffix)"
         let defaults = UserDefaults(suiteName: suiteName)!

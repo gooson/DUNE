@@ -6,28 +6,22 @@ enum WhatsNewPresentationMode: Equatable {
 }
 
 struct WhatsNewView: View {
-    let releases: [WhatsNewReleaseData]
+    let release: WhatsNewReleaseData
     let mode: WhatsNewPresentationMode
     var onPresented: () -> Void = {}
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-    /// In automatic mode, show only the latest (first) release.
-    private var visibleReleases: [WhatsNewReleaseData] {
-        switch mode {
-        case .automatic:
-            releases.first.map { [$0] } ?? []
-        case .manual:
-            releases
-        }
-    }
-
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.xxl) {
-                ForEach(visibleReleases) { release in
-                    releaseSection(release: release)
+                sectionHeader
+                let featuresByArea = Dictionary(grouping: release.features, by: \.area)
+                ForEach(WhatsNewArea.allCases, id: \.self) { area in
+                    if let features = featuresByArea[area] {
+                        featureSection(area: area, features: features)
+                    }
                 }
             }
             .frame(maxWidth: 680)
@@ -62,30 +56,27 @@ struct WhatsNewView: View {
 
     // MARK: - Release Section
 
-    private func releaseSection(release: WhatsNewReleaseData) -> some View {
-        VStack(alignment: .leading, spacing: DS.Spacing.lg) {
-            sectionHeader(release: release)
+    private func featureSection(area: WhatsNewArea, features: [WhatsNewFeatureItem]) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.md) {
+            Text(area.badgeTitle)
+                .font(DS.Typography.sectionTitle)
+                .accessibilityAddTraits(.isHeader)
 
-            VStack(spacing: DS.Spacing.md) {
-                ForEach(release.features) { feature in
-                    NavigationLink {
-                        WhatsNewFeatureDetailView(
-                            release: release,
-                            feature: feature,
-                            mode: mode
-                        )
-                    } label: {
-                        WhatsNewFeatureRow(feature: feature)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("whatsnew-row-\(feature.id)")
+            ForEach(features) { feature in
+                NavigationLink {
+                    WhatsNewFeatureDetailView(release: release, feature: feature, mode: mode)
+                } label: {
+                    WhatsNewFeatureRow(feature: feature)
+                        .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("whatsnew-row-\(feature.id)")
             }
-            .padding(.horizontal, DS.Spacing.lg)
         }
+        .padding(.horizontal, DS.Spacing.lg)
     }
 
-    private func sectionHeader(release: WhatsNewReleaseData) -> some View {
+    private var sectionHeader: some View {
         let versionLayout = dynamicTypeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.xs))
             : AnyLayout(HStackLayout(alignment: .center, spacing: DS.Spacing.sm))
@@ -137,11 +128,9 @@ private struct WhatsNewFeatureRow: View {
                 )
                 .accessibilityHidden(true)
 
-            VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                WhatsNewBadge(title: feature.area.badgeTitle, tint: tintColor)
-
+            VStack(alignment: .leading, spacing: DS.Spacing.xs) {
                 Text(feature.title)
-                    .font(DS.Typography.sectionTitle)
+                    .font(.headline)
                     .fixedSize(horizontal: false, vertical: true)
 
                 Text(feature.summary)
@@ -149,6 +138,7 @@ private struct WhatsNewFeatureRow: View {
                     .foregroundStyle(DS.Color.textSecondary)
                     .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 3)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(DS.Spacing.md)
         .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.xl, style: .continuous))
@@ -207,14 +197,22 @@ private struct WhatsNewFeatureDetailView: View {
                     WhatsNewVersionBadge(version: release.version)
                 }
 
-                heroArtwork
-
-                StandardCard {
-                    Text(release.intro)
-                        .font(.subheadline)
-                        .foregroundStyle(DS.Color.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
+                if let path = feature.path {
+                    StandardCard {
+                        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                            Label("Where to find it", systemImage: "location")
+                                .font(.headline)
+                            Text(path)
+                                .font(.subheadline)
+                                .foregroundStyle(DS.Color.textSecondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .accessibilityIdentifier("whatsnew-feature-path")
                 }
+
+                heroArtwork
             }
             .frame(maxWidth: 680)
             .padding(DS.Spacing.lg)
@@ -362,9 +360,8 @@ private struct WhatsNewVersionBadge: View {
 
 #Preview {
     NavigationStack {
-        WhatsNewView(
-            releases: WhatsNewManager.shared.orderedReleases(preferredVersion: "0.5.0"),
-            mode: .manual
-        )
+        if let release = WhatsNewManager.shared.latestRelease {
+            WhatsNewView(release: release, mode: .manual)
+        }
     }
 }

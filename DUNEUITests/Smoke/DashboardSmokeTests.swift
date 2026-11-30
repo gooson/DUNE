@@ -62,12 +62,29 @@ final class DashboardSmokeTests: UITestBaseCase {
 
         let release = app.buttons[AXID.notificationsNewsRelease].firstMatch
         XCTAssertTrue(release.waitForExistence(timeout: 5), "The current release should appear in News")
-        addScreenshotAttachment(named: "Notifications News release")
+        XCTAssertEqual(app.buttons.matching(identifier: AXID.notificationsNewsRelease).count, 1)
+        captureStoreEvidence("T11 current release in News")
         release.tap()
 
         let screen = app.descendants(matching: .any)[AXID.whatsNewScreen].firstMatch
         XCTAssertTrue(screen.waitForExistence(timeout: 5), "Release detail should open from the News filter")
-        addScreenshotAttachment(named: "Notifications release detail")
+        XCTAssertTrue(app.staticTexts["1.0.0"].firstMatch.exists)
+        XCTAssertFalse(app.staticTexts["0.9.0"].firstMatch.exists)
+        captureStoreEvidence("S05 public release")
+
+        let feature = app.descendants(matching: .any)[AXID.whatsNewRow("conditionScore")].firstMatch
+        XCTAssertTrue(feature.waitForExistence(timeout: 5) && feature.isHittable)
+        feature.tap()
+
+        let detail = app.descendants(matching: .any)["whatsnew-detail-conditionScore"].firstMatch
+        XCTAssertTrue(detail.waitForExistence(timeout: 5), "The feature shown in the release opens its detail")
+        XCTAssertTrue(app.descendants(matching: .any)["whatsnew-feature-path"].firstMatch.exists)
+        captureStoreEvidence("S06 public release feature")
+    }
+
+    private func captureStoreEvidence(_ name: String) {
+        VisualAudit.capture(name)
+        if !VisualAudit.isEnabled { addScreenshotAttachment(named: name) }
     }
 
     func testNavigateToSettings() throws {
@@ -410,5 +427,35 @@ final class WellnessDesignMapCaptureTests: UITestBaseCase {
 
     func testWellnessRootRenders() {
         XCTAssertTrue(app.descendants(matching: .any)["wellness-hero-score"].firstMatch.waitForExistence(timeout: 15))
+    }
+}
+
+@MainActor
+final class AppStoreCaptureTests: UITestBaseCase {
+    override var shouldSeedMockData: Bool { true }
+    override var additionalLaunchArguments: [String] {
+        ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR", "-morningBriefingDisabled", "YES"]
+    }
+
+    func testCaptureStoreTabs() {
+        navigateToDashboard()
+        captureTab(AXID.dashboardHeroCondition, name: "store-01-today")
+
+        navigateToActivity()
+        captureTab(AXID.activityHeroReadiness, name: "store-02-activity")
+
+        navigateToWellness()
+        captureTab(AXID.wellnessHeroScore, name: "store-03-wellness")
+
+        navigateToLife()
+        captureTab(AXID.lifeHeroProgress, name: "store-04-life")
+    }
+
+    private func captureTab(_ hero: String, name: String) {
+        let element = app.descendants(matching: .any)[hero].firstMatch
+        XCTAssertTrue(element.waitForExistence(timeout: 15), "\(name) headline should render")
+        XCTAssertTrue(element.isHittable, "\(name) headline should be in the active viewport")
+        VisualAudit.capture(name)
+        if !VisualAudit.isEnabled { addScreenshotAttachment(named: name) }
     }
 }

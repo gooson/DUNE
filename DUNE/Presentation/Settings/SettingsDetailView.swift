@@ -385,6 +385,13 @@ struct SettingsDetailView: View {
 
     private var dataPrivacySection: some View {
         Section {
+            if let policyURL = DUNEPublicLinks.privacyPolicy {
+                Link(destination: policyURL) {
+                    Label("Privacy Policy", systemImage: "hand.raised")
+                }
+                .accessibilityIdentifier("settings-row-privacy-policy")
+            }
+
             Toggle(isOn: cloudSyncBinding) {
                 Label("iCloud Sync", systemImage: "icloud")
             }

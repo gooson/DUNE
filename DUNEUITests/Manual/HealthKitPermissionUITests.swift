@@ -145,7 +145,7 @@ final class HealthKitPermissionUITests: XCTestCase {
         guard whatsNewScreen.waitForExistence(timeout: 5) else { return }
 
         let featureRowIDs = [
-            "whatsnew-row-healthDataQA",
+            "whatsnew-row-conditionScore",
             "whatsnew-row-widgets",
             "whatsnew-row-exerciseLogging",
         ]
