@@ -75,8 +75,12 @@ struct MetricsView: View {
             // Only show input sheet on first appear, not after rest/transition
             if !didInitialAppear {
                 didInitialAppear = true
-                showInputSheet = currentInputType != .durationIntensity
-                    || ProcessInfo.processInfo.arguments.contains("--ui-watch-duration-input")
+                if workoutManager.isStrengthExerciseProposed {
+                    showNextExercise = true
+                } else {
+                    showInputSheet = currentInputType != .durationIntensity
+                        || ProcessInfo.processInfo.arguments.contains("--ui-watch-duration-input")
+                }
             }
         }
         .onChange(of: pendingInputSheet) { _, shouldShow in
@@ -440,7 +444,7 @@ struct MetricsView: View {
 
             Button {
                 // finishCurrentExercise already advanced the index;
-                // just dismiss overlay and start the exercise
+                workoutManager.startProposedStrengthExercise()
                 showNextExercise = false
                 prefillFromEntry()
                 WKInterfaceDevice.current().play(.notification)
@@ -453,9 +457,10 @@ struct MetricsView: View {
             .buttonStyle(.plain)
             .foregroundStyle(.black)
             .background(DS.Color.positive, in: RoundedRectangle(cornerRadius: DS.Radius.lg))
+            .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.sessionMetricsNextExerciseStart)
 
             Button {
-                let hasNext = workoutManager.skipExercise()
+                let hasNext = workoutManager.skipExercise(waitsForStart: true)
                 if hasNext {
                     // Overlay stays visible with updated exercise name
                     WKInterfaceDevice.current().play(.click)
@@ -657,9 +662,10 @@ struct MetricsView: View {
     }
 
     private func finishCurrentExercise() {
+        showLastSetOptions = false
         clearEstimatedRPE()
         // Advance to next non-skipped exercise for the transition to display
-        workoutManager.advanceToNextExercise()
+        workoutManager.advanceToNextExercise(waitsForStart: true)
         if workoutManager.isAllExercisesDone {
             WKInterfaceDevice.current().play(.success)
             workoutManager.end()

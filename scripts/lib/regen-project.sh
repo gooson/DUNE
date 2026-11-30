@@ -27,13 +27,39 @@ if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
     exec "$ROOT_DIR/scripts/build-ios.sh" "$@"
 fi
 
-# Normalize a single xcscheme file to match Xcode 26 format.
-# Prevents perpetual diffs caused by xcodegen generating v1.3 without
-# runPostActionsOnFailure / onlyGenerateCoverageForSpecifiedTargets.
-# Safe to call repeatedly (idempotent).
-normalize_xcscheme() {
+normalize_watch_xcscheme() {
     local scheme_file="$1"
-    [ -f "$scheme_file" ] || return 0
+    # Xcode selects the archive version from the features used by the scheme.
+    # The current Watch schemes use the base format or reference test plans.
+    perl -0pi -e '
+        my $uses_test_plans = /<TestPlans>/;
+        if ($uses_test_plans) {
+            s{(<Scheme\b[^>]*?\bversion = ")1\.3(")}{${1}1.7$2};
+        } elsif (!/<(?:PathRunnable|InstallAction|LocationScenarioReference|DeviceAppDataReference|ExecutionAction)\b/) {
+            s{(<Scheme\b[^>]*?\bversion = ")1\.7(")}{${1}1.3$2};
+        }
+        s{(<BuildAction\b[^>]*>)}{
+            my $tag = $1;
+            $tag =~ s/\n[ \t]+(?:buildArchitectures = "Automatic"|runPostActionsOnFailure = "NO")//g;
+            $tag;
+        }ge;
+        s{(<TestAction\b[^>]*>)}{
+            my $tag = $1;
+            $tag =~ s/\n[ \t]+onlyGenerateCoverageForSpecifiedTargets = "NO"//;
+            $tag;
+        }ge;
+        if ($uses_test_plans) {
+            s{(<TestableReference\b[^>]*?)\n[ \t]+parallelizable = "NO"([^>]*>)}{$1$2}g;
+        } else {
+            s{(<TestableReference\b[^>]*skipped = "NO")>}{$1\n            parallelizable = "NO">}g;
+        }
+        s{\n[ \t]+<CommandLineArguments>\s*</CommandLineArguments>}{}g;
+    ' "$scheme_file"
+}
+
+# Preserve the established defaults for non-Watch schemes.
+normalize_legacy_xcscheme_defaults() {
+    local scheme_file="$1"
 
     sed -i '' 's/version = "1.3"/version = "1.7"/' "$scheme_file"
     if ! grep -q 'runPostActionsOnFailure' "$scheme_file"; then
@@ -52,6 +78,18 @@ normalize_xcscheme() {
         sed -i '' 's|      </Testables>|      </Testables>\
       <CommandLineArguments>\
       </CommandLineArguments>|' "$scheme_file"
+    fi
+}
+
+# Normalize a single xcscheme file to match the tracked Xcode format.
+normalize_xcscheme() {
+    local scheme_file="$1"
+    [ -f "$scheme_file" ] || return 0
+
+    if perl -0ne 'exit !m{<BuildableProductRunnable\b[^>]*>\s*<BuildableReference\b[^>]*\bBuildableName = "DUNEWatch\.app"}' "$scheme_file"; then
+        normalize_watch_xcscheme "$scheme_file"
+    else
+        normalize_legacy_xcscheme_defaults "$scheme_file"
     fi
     # Xcode omits the Watch app's display name in launch/profile runnable
     # references. Preserve names in build/test references and MacroExpansion.

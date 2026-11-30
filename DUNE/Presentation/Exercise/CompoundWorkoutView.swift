@@ -39,6 +39,8 @@ struct CompoundWorkoutView: View {
                 roundIndicator
                 exerciseTabs
                 currentExerciseSection
+                    .allowsHitTesting(!viewModel.isTransitioning)
+                    .accessibilityHidden(viewModel.isTransitioning)
                 actionButtons
                 workoutSummary
                 if dynamicTypeSize.isAccessibilitySize {
@@ -193,6 +195,9 @@ struct CompoundWorkoutView: View {
 
         return Button {
             withAnimation(DS.Animation.snappy) {
+                guard index != viewModel.currentExerciseIndex else { return }
+                setTimer.stop()
+                transitionTimer.stop()
                 viewModel.goToExercise(at: index)
             }
         } label: {
@@ -297,7 +302,10 @@ struct CompoundWorkoutView: View {
                         }
                         let completed = vm.toggleSetCompletion(at: index)
                         if completed {
-                            setTimer.start(seconds: Int(WorkoutSettingsStore.shared.restSeconds))
+                            let setID = vm.sets[index].id
+                            setTimer.start(seconds: Int(vm.resolveRestDuration(forSetAt: index))) { elapsed in
+                                vm.recordActualRest(after: setID, seconds: elapsed)
+                            }
                         }
                     },
                     onFillFromPrevious: vm.previousSetInfo(for: vm.sets[index].setNumber) != nil ? {
@@ -367,6 +375,8 @@ struct CompoundWorkoutView: View {
             if !viewModel.isComplete {
                 Button {
                     withAnimation(DS.Animation.snappy) {
+                        guard !viewModel.isTransitioning else { return }
+                        setTimer.stop()
                         viewModel.advanceToNextExercise()
                         if config.restBetweenExercises > 0 {
                             transitionTimer.start(seconds: config.restBetweenExercises)
@@ -479,6 +489,7 @@ struct CompoundWorkoutView: View {
     private func saveAll() {
         let records = viewModel.createAllRecords(weightUnit: weightUnit)
         guard !records.isEmpty else { return }
+        setTimer.stop()
 
         // Build share data from the first (primary) record
         if let primary = records.first {

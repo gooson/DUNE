@@ -98,7 +98,9 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
 
     func testCaptureNextExerciseDesignMap() throws {
         launchApp(with: LaunchConfiguration(scenario: .responsiveLayout,
-                                           additionalArguments: ["--ui-watch-design-routine"]))
+                                           additionalArguments: [
+                                               "--ui-watch-design-routine", "-workoutBackupIncomplete", "NO"
+                                           ]))
         XCTAssertTrue(tapElement("watch-home-card-routine-00000000-0000-4000-8000-000000000001"))
         XCTAssertTrue(tapElement(WatchAXID.workoutPreviewStartButton))
         for index in 1...3 {
@@ -108,8 +110,25 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
                 skipRestTimer()
             }
         }
+        let finish = app.buttons.matching(
+            NSPredicate(format: "label IN %@", WatchAXID.sessionMetricsLastSetFinishLabels)
+        ).firstMatch
         XCTAssertTrue(tapElement(WatchAXID.sessionMetricsLastSetFinish))
-        captureDesignState("S14", visible: WatchAXID.sessionMetricsNextExercise)
+        XCTAssertTrue(finish.waitForNonExistence(timeout: 5), "All Sets Done must dismiss first")
+        let transition = app.descendants(matching: .any)[WatchAXID.sessionMetricsNextExercise].firstMatch
+        XCTAssertTrue(transition.waitForExistence(timeout: 5))
+        let start = app.buttons[WatchAXID.sessionMetricsNextExerciseStart].firstMatch
+        XCTAssertTrue(
+            XCTWaiter.wait(
+                for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "hittable == true"), object: start)],
+                timeout: 5
+            ) == .completed,
+            "Start must be tappable before capturing the next exercise"
+        )
+        XCTAssertFalse(app.buttons[WatchAXID.sessionMetricsCompleteSetButton].firstMatch.exists)
+        addScreenshotAttachment(named: "watch-design-map-S14")
+        start.tap()
+        XCTAssertTrue(elementExists(WatchAXID.setInputScreen, timeout: 5))
     }
 
     func testCaptureNowPlayingDesignMap() throws {

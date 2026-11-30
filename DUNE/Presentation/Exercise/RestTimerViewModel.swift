@@ -10,6 +10,7 @@ final class RestTimerViewModel {
     var completionCount: Int = 0
 
     private var timerTask: Task<Void, Never>?
+    @ObservationIgnored private var onStop: ((TimeInterval) -> Void)?
     private(set) var endDate: Date?
     @ObservationIgnored private let now: () -> Date
 
@@ -28,14 +29,15 @@ final class RestTimerViewModel {
         return min(1, max(0, 1.0 - Double(secondsRemaining) / Double(defaultDuration)))
     }
 
-    func start(seconds: Int? = nil) {
+    func start(seconds: Int? = nil, onStop: ((TimeInterval) -> Void)? = nil) {
         let duration = min(3600, max(0, seconds ?? defaultDuration))
-        restore(endDate: now().addingTimeInterval(TimeInterval(duration)), totalDuration: duration)
+        restore(endDate: now().addingTimeInterval(TimeInterval(duration)), totalDuration: duration, onStop: onStop)
     }
 
     /// Recompute from the deadline after background suspension instead of counting wakeups.
-    func restore(endDate: Date, totalDuration: Int) {
+    func restore(endDate: Date, totalDuration: Int, onStop: ((TimeInterval) -> Void)? = nil) {
         stop()
+        self.onStop = onStop
         defaultDuration = min(3600, max(0, totalDuration))
         let currentDate = now()
         let remaining = endDate.timeIntervalSince(currentDate)
@@ -65,10 +67,16 @@ final class RestTimerViewModel {
     }
 
     func stop() {
+        let elapsed = endDate.map {
+            min(Double(defaultDuration), max(0, Double(defaultDuration) - $0.timeIntervalSince(now())))
+        }
+        let callback = onStop
+        onStop = nil
         timerTask?.cancel()
         timerTask = nil
         isRunning = false
         endDate = nil
+        if let elapsed { callback?(elapsed) }
     }
 
     func addTime(_ seconds: Int) {

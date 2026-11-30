@@ -38,6 +38,7 @@ enum WatchWorkoutSurfaceAccessibility {
     static let sessionMetricsScreen = "watch-session-metrics-screen"
     static let sessionMetricsInputCard = "watch-session-input-card"
     static let sessionMetricsNextExercise = "watch-session-next-exercise"
+    static let sessionMetricsNextExerciseStart = "watch-session-next-exercise-start"
     static let sessionMetricsCompleteSetButton = "watch-session-complete-set-button"
     static let sessionMetricsLastSetAdd = "watch-session-last-set-add-set"
     static let sessionMetricsLastSetFinish = "watch-session-last-set-finish"

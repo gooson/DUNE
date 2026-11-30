@@ -595,8 +595,8 @@ struct WorkoutSessionViewModelTests {
         #expect(record?.estimatedCalories == 250.0)
     }
 
-    @Test("Stair level adjusts MET and persists as set intensity")
-    func stairLevelAdjustsMETAndPersistsIntensity() {
+    @Test("Stair level persists as intensity and calories use entered time with baseline MET")
+    func stairLevelPreservesIntensityAndUsesEnteredTime() {
         final class LockedDoubleBox: @unchecked Sendable {
             private let lock = NSLock()
             private var storage: Double = 0
@@ -650,7 +650,48 @@ struct WorkoutSessionViewModelTests {
         let record = vm.createValidatedRecord()
         #expect(record != nil)
         #expect(record?.completedSets.first?.intensity == 8)
-        #expect(abs(capturedMET.get() - 14.4) < 0.0001)
+        #expect(record?.duration == 1200)
+        #expect(capturedMET.get() == 9.0)
+        let actualEstimator = WorkoutSessionViewModel(exercise: exercise)
+        actualEstimator.bodyWeightKg = 70
+        actualEstimator.sets = vm.sets
+        #expect(abs((actualEstimator.estimatedCalories ?? 0) - 186.6667) < 0.001)
+    }
+
+    @Test("Active calories use actual skipped timer time alongside the planned rest")
+    func measuredRestInRecord() throws {
+        let vm = WorkoutSessionViewModel(exercise: makeExercise(), defaultSetCount: 2)
+        let start = Date(timeIntervalSinceReferenceDate: 1_000)
+        vm.sessionStartTime = start
+        vm.bodyWeightKg = 70
+        for index in 0..<2 {
+            vm.sets[index].reps = "10"
+            vm.sets[index].isCompleted = true
+        }
+        vm.sets[0].restDuration = 90
+        vm.recordActualRest(after: vm.sets[0].id, seconds: 15)
+        let record = try #require(vm.createValidatedRecord(at: start.addingTimeInterval(60)))
+        let expected = (vm.exercise.metValue - 1) * 70 * 45 / 3600
+        #expect(record.duration == 60)
+        #expect(abs((record.estimatedCalories ?? 0) - expected) < 0.0001)
+        #expect(record.completedSets.first?.restDuration == 90)
+    }
+
+    @Test("A live template caps typed work time at the actual workout window")
+    func liveTimedExerciseDoesNotBackdate() throws {
+        let exercise = makeExercise(inputType: .durationIntensity)
+        let vm = WorkoutSessionViewModel(exercise: exercise)
+        let start = Date(timeIntervalSinceReferenceDate: 1_000)
+        let end = start.addingTimeInterval(10)
+        vm.sessionStartTime = start
+        vm.bodyWeightKg = 70
+        vm.sets[0].duration = "600"
+        vm.sets[0].isCompleted = true
+        let record = try #require(vm.createValidatedRecord(at: end, usesLiveDuration: true))
+        #expect(record.date == start)
+        #expect(record.duration == 10)
+        #expect(record.completedSets.first?.duration == 600)
+        #expect(abs((record.estimatedCalories ?? 0) - (exercise.metValue - 1) * 70 * 10 / 3600) < 0.0001)
     }
 
     @Test("Exercise input type is passed through")

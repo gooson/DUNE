@@ -479,16 +479,24 @@
     },
     "W22": {
       "row_id": "W22",
-      "evidence": "template-workout-transition-screen",
-      "test": "ActivityExerciseRegressionTests/testTemplateWorkoutContainerCloseDismissesFullScreenFlow()",
-      "action": "tap workout-template-row-codex-circuit-builder",
-      "timestamp": 1791856334.692,
-      "image": "96071F68-310E-4E8E-A889-545FFAEAA84D.png",
-      "screen": "screen-1-2006x2852-tap workout-template-row-codex-circuit-builder_1_039B95B6-D3C2-4208-B8F9-DD63E6FA76BA.png",
+      "evidence": "test-and-action:W21 normal transition plus30 and Start",
+      "test": "ActivityExerciseRegressionTests/testVisualAuditCompoundSessionAtNormalText()",
+      "action": "W21 normal transition plus30 and Start",
+      "timestamp": 1796006584.2885942,
+      "image": "021.png",
+      "screen": "DUNE_VISUAL_AUDIT_READY W21 normal transition plus30 and Start [DUNEUITests/ActivityExerciseRegressionTests.swift:5188] DEADLINE=1796006613.721818",
       "file": "W22.png",
-      "current_verification": "pending",
-      "current_verification_note": "B14+B15 현재 Duo 접힘/펼침 캡처 미갱신. 이전 PNG는 역사적 자료이며 새 화면 검증 증거가 아닙니다.",
-      "capture_scope": "Historical image retained; B14+B15 current-source Duo absent"
+      "source_revision": "e3351a83db85ed42e9eed854c982f222668107f8",
+      "result_bundle": "Test-DUNEUITests-2026.11.30_11-40-45-+0900.xcresult",
+      "device_udid": "D60105FE-C6EB-4005-8C92-242B0223FE8A",
+      "native_dimensions": [
+        2853,
+        2007
+      ],
+      "sha256": "b80a69df4e1a288023f1cd7d7b7460691f7fe2df692f978628b2c6f940a4d35e",
+      "capture_kind": "simctl-native-PNG+XCTest-AX",
+      "active_display": "LCD-1",
+      "ax_sha256": "e087ed0ac680db74b69b5cc0692fad85f15b4ef9815b25be3416e9197c42787f"
     },
     "W12": {
       "row_id": "W12",
@@ -555,13 +563,21 @@
       "evidence": "test-and-action:Rest timer after first completed set",
       "test": "ActivityExerciseRegressionTests/testVisualAuditRestTimerFromQuickStart()",
       "action": "Rest timer after first completed set",
-      "timestamp": 1791856621.892,
-      "image": "C3BBEBDA-6031-40FB-8B67-119A575F4A31.png",
-      "screen": "screen-1-2006x2852-Rest timer after first completed set_1_EFFB9CD3-A2F3-4402-AFEF-4D41C2D164D5.png",
+      "timestamp": 1796006663.1553922,
+      "image": "035.png",
+      "screen": "DUNE_VISUAL_AUDIT_READY Rest timer after first completed set [DUNEUITests/ActivityExerciseRegressionTests.swift:4509] DEADLINE=1796006692.608613",
       "file": "W07.png",
-      "current_verification": "pending",
-      "current_verification_note": "B11 현재 Duo 접힘/펼침 캡처 미갱신. 이전 PNG는 역사적 자료이며 새 화면 검증 증거가 아닙니다.",
-      "capture_scope": "Historical image retained; B11 current-source Duo absent"
+      "source_revision": "e3351a83db85ed42e9eed854c982f222668107f8",
+      "result_bundle": "Test-DUNEUITests-2026.11.30_11-40-45-+0900.xcresult",
+      "device_udid": "D60105FE-C6EB-4005-8C92-242B0223FE8A",
+      "native_dimensions": [
+        2853,
+        2007
+      ],
+      "sha256": "b4cac625f8db77cc2b626991dfdad08acec070f2b667ebc78c32344917991f74",
+      "capture_kind": "simctl-native-PNG+XCTest-AX",
+      "active_display": "LCD-1",
+      "ax_sha256": "b918e5deb76c4be4e7e203c7a232ca63bb0dfcc6def7f314436e55a132bd2b6d"
     },
     "A04": {
       "row_id": "A04",
@@ -1210,16 +1226,24 @@
     },
     "W21": {
       "row_id": "W21",
-      "evidence": "compound-workout-screen",
-      "test": "ActivityExerciseRegressionTests/testCompoundWorkoutSetupStartsWorkoutAndFinishesFlow()",
-      "action": "tap compound-workout-setup-start",
-      "timestamp": 1791832409.631,
-      "image": "3059A991-CEDF-4578-B1D9-134B9E776735.png",
-      "screen": "screen-1-2006x2852-tap compound-workout-setup-start_1_CF235EA6-C47A-4B46-8B00-F3806DCBE45D.png",
+      "evidence": "test-and-action:W21 normal round time and exercise tabs",
+      "test": "ActivityExerciseRegressionTests/testVisualAuditCompoundSessionAtNormalText()",
+      "action": "W21 normal round time and exercise tabs",
+      "timestamp": 1796006567.718786,
+      "image": "016.png",
+      "screen": "DUNE_VISUAL_AUDIT_READY W21 normal round time and exercise tabs [DUNEUITests/ActivityExerciseRegressionTests.swift:5163] DEADLINE=1796006597.1619558",
       "file": "W21.png",
-      "current_verification": "pending",
-      "current_verification_note": "B14+B15 현재 Duo 접힘/펼침 캡처 미갱신. 이전 PNG는 역사적 자료이며 새 화면 검증 증거가 아닙니다.",
-      "capture_scope": "Historical image retained; B14+B15 current-source passed capture absent"
+      "source_revision": "e3351a83db85ed42e9eed854c982f222668107f8",
+      "result_bundle": "Test-DUNEUITests-2026.11.30_11-40-45-+0900.xcresult",
+      "device_udid": "D60105FE-C6EB-4005-8C92-242B0223FE8A",
+      "native_dimensions": [
+        2853,
+        2007
+      ],
+      "sha256": "6c8fcd102ea74ead43358f4969fab30a5208b630437fd0c408371ff396b70aa1",
+      "capture_kind": "simctl-native-PNG+XCTest-AX",
+      "active_display": "LCD-1",
+      "ax_sha256": "5462e7fae8d823eb7064b1df78b05a57fe8c12efb77f50f9d9a807f7f50b6899"
     },
     "W19": {
       "row_id": "W19",
@@ -1825,10 +1849,11 @@
   },
   "unmatched": [],
   "collection_note": "기존 인덱스의 기준 커밋은 역사적 묶음이다. 갱신한 개별 화면에는 source_revision/device_id/test를 별도로 기록한다. 다른 PNG를 이번 디자인 변경의 최신 검증으로 표시하지 않는다.",
-  "last_refresh_revision": "1514deb76c33aee630c7bc44173716190af6aff2",
+  "last_refresh_revision": "e3351a83db85ed42e9eed854c982f222668107f8",
   "last_refresh_screens": [
-    "H07",
-    "P06"
+    "W07",
+    "W21",
+    "W22"
   ],
-  "last_refresh_note": "Reviewed current native H07/P06; historical images in review gallery."
+  "last_refresh_note": "2026-11-30 · 세트 휴식과 복합 운동 전환을 해당 기기에서 확인했습니다."
 }

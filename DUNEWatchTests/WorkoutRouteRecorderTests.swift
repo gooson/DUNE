@@ -10,7 +10,7 @@ struct WorkoutRouteRecorderTests {
     private let date = Date(timeIntervalSince1970: 1_800_000_000)
 
     private final class LocationProvider: WorkoutRouteLocationProviding {
-        var delegate: CLLocationManagerDelegate?
+        weak var delegate: CLLocationManagerDelegate?
         var authorizationStatus: CLAuthorizationStatus = .authorizedWhenInUse
         var desiredAccuracy: CLLocationAccuracy = kCLLocationAccuracyBest
         var distanceFilter: CLLocationDistance = 10
@@ -207,8 +207,12 @@ struct WorkoutRouteRecorderTests {
         provider.location = fix(end.addingTimeInterval(-60), accuracy: 20)
         let laterFix = fix(end.addingTimeInterval(1.1), accuracy: 5)
         let goodFix = fix(end.addingTimeInterval(0.1), accuracy: 5)
-        provider.onLocationRequest = {
-            Task { @MainActor in
+        provider.onLocationRequest = { [weak provider] in
+            Task { @MainActor [weak provider] in
+                guard let recorder = provider?.delegate as? WorkoutRouteRecorder else {
+                    Issue.record("The location request lost its delegate before delivering a fix")
+                    return
+                }
                 recorder.receive([laterFix], at: laterFix.timestamp)
                 #expect(recorder.capturedPlace == nil)
                 recorder.receive([goodFix], at: laterFix.timestamp)
