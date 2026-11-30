@@ -98,7 +98,9 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
 
     func testCaptureNextExerciseDesignMap() throws {
         launchApp(with: LaunchConfiguration(scenario: .responsiveLayout,
-                                           additionalArguments: ["--ui-watch-design-routine"]))
+                                           additionalArguments: [
+                                               "--ui-watch-design-routine", "-workoutBackupIncomplete", "NO"
+                                           ]))
         XCTAssertTrue(tapElement("watch-home-card-routine-00000000-0000-4000-8000-000000000001"))
         XCTAssertTrue(tapElement(WatchAXID.workoutPreviewStartButton))
         for index in 1...3 {

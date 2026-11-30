@@ -120,10 +120,4 @@ enum CardioSecondaryUnit: String, Codable, Sendable, CaseIterable {
         guard span > 0 else { return nil }
         return min(max((averageLevel - lower) / span, 0), 1)
     }
-
-    /// Reuses the existing stair-climber multiplier curve for machine cardio MET adjustment.
-    func metMultiplier(forMachineLevel level: Int?) -> Double {
-        guard supportsMachineLevel, let level = normalizedMachineLevel(level) else { return 1.0 }
-        return min(max(Double(level) / 5.0, 0.5), 2.0)
-    }
 }

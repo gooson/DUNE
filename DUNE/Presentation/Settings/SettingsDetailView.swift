@@ -58,6 +58,7 @@ struct SettingsDetailView: View {
             }
             .onChange(of: bodyWeightKg) { _, newValue in
                 store.bodyWeightKg = newValue
+                WatchSessionManager.shared.syncWorkoutSettingsToWatch()
             }
             .onAppear {
                 liveActivityPreferences = WorkoutLiveActivityPreferences.read()

@@ -14,6 +14,7 @@ struct EditableSet: Identifiable, Equatable {
     var setType: SetType = .working
     /// Rest timer total (including +30s adjustments) used after this set, in seconds.
     var restDuration: TimeInterval?
+    var actualRestSeconds: TimeInterval?
     /// Set-level RPE (6.0-10.0, 0.5 step). Nil if not rated.
     var rpe: Double?
     /// Planned reps stay fixed when performed reps are edited. Nil for unknown legacy plans.
@@ -62,6 +63,51 @@ struct PreviousSetInfo: Sendable {
 
 // MARK: - Draft Persistence
 
+struct WorkoutExerciseClock: Codable {
+    private(set) var firstStart: Date?
+    private var activeSince: Date?
+    private var accumulated: TimeInterval = 0
+
+    static func restoreLegacy(
+        startedAt: Date, savedAt: Date, completedSets: [Int]
+    ) -> [Self] {
+        let seconds = min(28_799, max(0, savedAt.timeIntervalSince(startedAt)))
+        let totalSets = completedSets.reduce(0, +)
+        guard totalSets > 0, seconds > 0 else { return completedSets.map { _ in Self() } }
+        var nextStart = savedAt.addingTimeInterval(-seconds)
+        return completedSets.map { count in
+            guard count > 0 else { return Self() }
+            let duration = seconds * Double(count) / Double(totalSets)
+            var result = Self()
+            result.start(at: nextStart)
+            nextStart = nextStart.addingTimeInterval(duration)
+            result.stop(at: nextStart)
+            return result
+        }
+    }
+
+    mutating func start(at date: Date) {
+        guard activeSince == nil else { return }
+        if firstStart == nil { firstStart = date }
+        activeSince = date
+    }
+
+    mutating func stop(at date: Date) {
+        accumulated = elapsed(at: date)
+        activeSince = nil
+    }
+
+    func elapsed(at date: Date) -> TimeInterval {
+        accumulated + (activeSince.map { max(0, date.timeIntervalSince($0)) } ?? 0)
+    }
+
+    func snapshot(at date: Date) -> Self {
+        var snapshot = self
+        snapshot.stop(at: date)
+        return snapshot
+    }
+}
+
 /// Codable snapshot of a workout session for background/crash recovery
 struct WorkoutSessionDraft: Codable {
     let exerciseDefinition: ExerciseDefinition
@@ -84,6 +130,7 @@ struct WorkoutSessionDraft: Codable {
         let isCompleted: Bool
         let setTypeRaw: String
         let restDuration: TimeInterval?
+        var actualRestSeconds: TimeInterval? = nil
         var plannedReps: Int? = nil
         var rpe: Double? = nil
         var rpeSourceRaw: String? = nil
@@ -114,6 +161,7 @@ final class WorkoutSessionViewModel {
     var sets: [EditableSet] = []
     var previousSets: [PreviousSetInfo] = []
     var sessionStartTime: Date = Date()
+    var exerciseClock: WorkoutExerciseClock?
     var memo: String = ""
 
     /// Per-set timer start dates for durationIntensity exercises.
@@ -612,23 +660,60 @@ final class WorkoutSessionViewModel {
     // MARK: - Calorie Estimation
 
     var estimatedCalories: Double? {
-        let totalDuration = sessionDurationSeconds
-        let totalRest = totalRestSeconds
+        let elapsed = recordedDuration(at: .now)
+        let duration = exerciseClock == nil ? max(elapsed, completedWorkDuration ?? 0) : elapsed
+        return estimateCalories(for: duration)
+    }
+
+    private func recordedDuration(at date: Date) -> TimeInterval {
+        exerciseClock?.elapsed(at: date) ?? max(0, date.timeIntervalSince(sessionStartTime))
+    }
+
+    private func estimateCalories(for recordedDuration: TimeInterval) -> Double? {
+        let completed = cachedCompletedSets
+        if let enteredDuration = completedWorkDuration {
+            return calorieService.estimate(
+                metValue: exercise.metValue,
+                bodyWeightKg: bodyWeightKg,
+                durationSeconds: min(enteredDuration, recordedDuration),
+                restSeconds: 0
+            )
+        }
+        // Only subtract rest associated with a set followed by another completed set.
+        let rest = completed.dropLast().reduce(0.0) { sum, set in
+            guard let value = set.actualRestSeconds ?? set.restDuration, (0...3600).contains(value) else { return sum }
+            return sum + value
+        }
         return calorieService.estimate(
-            metValue: adjustedMETForStairLevel,
+            metValue: exercise.metValue,
             bodyWeightKg: bodyWeightKg,
-            durationSeconds: totalDuration,
-            restSeconds: totalRest
+            durationSeconds: recordedDuration,
+            restSeconds: rest
         )
     }
 
-    private var sessionDurationSeconds: TimeInterval {
-        Date().timeIntervalSince(sessionStartTime)
+    private var completedWorkDuration: TimeInterval? {
+        let completed = cachedCompletedSets
+        let durations = completed.compactMap { enteredDuration(for: $0) }
+        guard !completed.isEmpty, durations.count == completed.count else { return nil }
+        return durations.reduce(0, +)
     }
 
-    private var totalRestSeconds: TimeInterval {
-        let restSets = max(completedSetCount - 1, 0)
-        return Double(restSets) * defaultRestSeconds
+    func recordActualRest(after setID: UUID, seconds: TimeInterval) {
+        guard let index = sets.firstIndex(where: { $0.id == setID && $0.isCompleted }) else { return }
+        sets[index].actualRestSeconds = seconds
+    }
+
+    private func enteredDuration(for set: EditableSet) -> TimeInterval? {
+        guard let duration = Int(set.duration.trimmingCharacters(in: .whitespaces)), duration > 0 else { return nil }
+        switch exercise.inputType {
+        case .durationIntensity, .roundsBased:
+            return duration <= 28_800 ? TimeInterval(duration) : nil
+        case .durationDistance:
+            return duration <= maxDurationMinutes ? TimeInterval(duration) * 60 : nil
+        case .setsReps, .setsRepsWeight:
+            return nil
+        }
     }
 
     // MARK: - Summary
@@ -671,6 +756,7 @@ final class WorkoutSessionViewModel {
                 isCompleted: set.isCompleted,
                 setTypeRaw: set.setType.rawValue,
                 restDuration: set.restDuration,
+                actualRestSeconds: set.actualRestSeconds,
                 plannedReps: set.plannedReps,
                 rpe: set.rpe,
                 rpeSourceRaw: set.rpeSourceRaw
@@ -705,6 +791,7 @@ final class WorkoutSessionViewModel {
             editable.isCompleted = draftSet.isCompleted
             editable.setType = SetType(rawValue: draftSet.setTypeRaw) ?? .working
             editable.restDuration = draftSet.restDuration
+            editable.actualRestSeconds = draftSet.actualRestSeconds
             editable.plannedReps = normalizedRepsValue(from: draftSet.plannedReps)
             editable.rpe = draftSet.rpe.flatMap(RPELevel.validate)
             editable.rpeSourceRaw = draftSet.rpeSourceRaw
@@ -724,7 +811,9 @@ final class WorkoutSessionViewModel {
 
     // MARK: - Validation & Record Creation
 
-    func createValidatedRecord(weightUnit: WeightUnit = .kg) -> ExerciseRecord? {
+    func createValidatedRecord(
+        weightUnit: WeightUnit = .kg, at date: Date = .now, usesLiveDuration: Bool = false
+    ) -> ExerciseRecord? {
         guard !isSaving else { return nil }
         validationError = nil
 
@@ -822,11 +911,18 @@ final class WorkoutSessionViewModel {
 
         isSaving = true
 
-        let duration = Date().timeIntervalSince(sessionStartTime)
-        let calories = estimatedCalories
+        let elapsed = recordedDuration(at: date)
+        let duration = if usesLiveDuration || exerciseClock != nil {
+            elapsed
+        } else {
+            max(elapsed, completedWorkDuration ?? 0)
+        }
+        let calories = estimateCalories(for: duration)
+        let start = duration > elapsed
+            ? date.addingTimeInterval(-duration) : exerciseClock?.firstStart ?? sessionStartTime
 
         let record = ExerciseRecord(
-            date: sessionStartTime,
+            date: start,
             exerciseType: exercise.name,
             duration: duration,
             memo: String(memo.prefix(maxMemoLength)),
@@ -943,19 +1039,6 @@ final class WorkoutSessionViewModel {
 
     private var usesDefaultReps: Bool {
         exercise.inputType == .setsRepsWeight || exercise.inputType == .setsReps
-    }
-
-    private var adjustedMETForStairLevel: Double {
-        guard exercise.cardioSecondaryUnit == .floors else { return exercise.metValue }
-        let levels = sets.compactMap { set -> Int? in
-            let trimmed = set.level.trimmingCharacters(in: .whitespaces)
-            guard let level = Int(trimmed), (1...maxStairLevel).contains(level) else { return nil }
-            return level
-        }
-        guard !levels.isEmpty else { return exercise.metValue }
-        let averageLevel = Double(levels.reduce(0, +)) / Double(levels.count)
-        let multiplier = min(max(averageLevel / 5.0, 0.5), 2.0)
-        return exercise.metValue * multiplier
     }
 
     private func normalizedRepsValue(from value: Int?) -> Int? {

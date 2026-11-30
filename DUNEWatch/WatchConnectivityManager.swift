@@ -118,6 +118,7 @@ final class WatchConnectivityManager: NSObject {
     /// Global rest time (seconds) synced from iPhone settings.
     /// Fallback to 90s if never synced (matches iOS WorkoutSettingsStore default).
     private(set) var globalRestSeconds: TimeInterval = 90
+    private(set) var workoutBodyWeightKg = CalorieEstimationService.defaultBodyWeightKg
 
     /// Theme raw value synced from iPhone. DUNEWatchApp resolves to AppTheme.
     private(set) var syncedThemeRawValue: String = AppTheme.desertWarm.rawValue
@@ -560,6 +561,7 @@ private struct ParsedWatchMessage: Sendable {
     let completionTicket: String?
     let workoutStateData: Data?
     let globalRestSeconds: Double?
+    let workoutBodyWeightKg: Double?
     let appTheme: String?
     let deleteWorkoutUUID: String?
 
@@ -570,6 +572,7 @@ private struct ParsedWatchMessage: Sendable {
         completionTicket = message["completionTicket"] as? String
         workoutStateData = message["workoutState"] as? Data
         globalRestSeconds = message["globalRestSeconds"] as? Double
+        workoutBodyWeightKg = message["workoutBodyWeightKg"] as? Double
         appTheme = message["appTheme"] as? String
         deleteWorkoutUUID = message["deleteWorkoutUUID"] as? String
         requestBulkSyncSince = message["requestWorkoutBulkSync"] as? TimeInterval
@@ -581,12 +584,14 @@ private struct ParsedWatchContext: Sendable {
     let exerciseLibraryData: Data?
     let workoutTemplatesData: Data?
     let globalRestSeconds: Double?
+    let workoutBodyWeightKg: Double?
     let appTheme: String?
 
     init(from context: [String: Any]) {
         exerciseLibraryData = context["exerciseLibrary"] as? Data
         workoutTemplatesData = context["workoutTemplates"] as? Data
         globalRestSeconds = context["globalRestSeconds"] as? Double
+        workoutBodyWeightKg = context["workoutBodyWeightKg"] as? Double
         appTheme = context["appTheme"] as? String
     }
 }
@@ -637,6 +642,9 @@ extension WatchConnectivityManager {
         if let restSeconds = parsed.globalRestSeconds,
            restSeconds.isFinite, (15...600).contains(restSeconds) {
             globalRestSeconds = restSeconds
+        }
+        if let weight = parsed.workoutBodyWeightKg, CalorieEstimationService.bodyWeightRange.contains(weight) {
+            workoutBodyWeightKg = weight
         }
 
         // Theme from iPhone settings change
@@ -755,6 +763,9 @@ extension WatchConnectivityManager {
         if let restSeconds = parsed.globalRestSeconds,
            restSeconds.isFinite, (15...600).contains(restSeconds) {
             globalRestSeconds = restSeconds
+        }
+        if let weight = parsed.workoutBodyWeightKg, CalorieEstimationService.bodyWeightRange.contains(weight) {
+            workoutBodyWeightKg = weight
         }
 
         // Theme from iPhone settings

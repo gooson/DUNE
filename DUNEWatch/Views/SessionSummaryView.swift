@@ -296,11 +296,12 @@ struct SessionSummaryView: View {
     }
 
     private var formattedCalories: String {
-        if activeCalories > 0 {
-            return "\(Int(activeCalories).formattedWithSeparator) kcal"
+        if let sensorCalories = validSensorCalories {
+            return "\(Int(sensorCalories).formattedWithSeparator) kcal"
         }
-        if let met = estimatedSessionCaloriesMET(), met > 0 {
-            return "~\(Int(met).formattedWithSeparator) kcal"
+        let estimatedTotal = strengthAllocations().values.compactMap(\.calories).reduce(0, +)
+        if estimatedTotal > 0 {
+            return "~\(Int(estimatedTotal).formattedWithSeparator) kcal"
         }
         return "--"
     }
@@ -532,8 +533,7 @@ struct SessionSummaryView: View {
 
         if !didCreateRecords {
             // Cache the created workouts and records so a SwiftData retry cannot duplicate them.
-            let allocation = perExerciseAllocation()
-            savedRecords = makeWorkoutRecords(allocation: allocation)
+            savedRecords = makeWorkoutRecords(allocations: strengthAllocations())
             if workoutManager.workoutMode == .strength {
                 let workoutIDs = await saveIndividualHealthKitWorkouts(records: savedRecords)
                 for record in savedRecords {
@@ -595,58 +595,31 @@ struct SessionSummaryView: View {
         return true
     }
 
-    /// Per-exercise time/calorie allocation (single source of truth — Correction #37, #148).
-    private func perExerciseAllocation() -> (duration: TimeInterval, calories: Double?, calorieSource: CalorieSource) {
-        let activeCount = Double(Swift.max(completedSetsData.filter { !$0.isEmpty }.count, 1))
-        let sessionDuration = Swift.max(workoutManager.activeElapsedTime(at: endDate), 1)
-        let perExerciseDuration = sessionDuration / activeCount
-
-        // Prefer HK active calories when available (typically cardio).
-        if activeCalories > 0 {
-            return (perExerciseDuration, activeCalories / activeCount, .healthKit)
-        }
-
-        // MET-based fallback for strength workouts where HK provides ~0 calories.
-        if let metCalories = estimatedSessionCaloriesMET(), metCalories > 0 {
-            return (perExerciseDuration, metCalories / activeCount, .met)
-        }
-
-        return (perExerciseDuration, nil, .manual)
+    private var validSensorCalories: Double? {
+        activeCalories > 0 && activeCalories < 10_000 ? activeCalories : nil
     }
 
-    /// MET-based calorie estimation using the average metValue of active exercises.
-    /// Delegates to CalorieEstimationService for the MET formula (single source of truth with iOS).
-    private func estimatedSessionCaloriesMET() -> Double? {
-        guard let template = workoutManager.templateSnapshot else { return nil }
-        let exerciseLibrary = WatchConnectivityManager.shared.exerciseLibrary
-        let libraryByID = Dictionary(
-            exerciseLibrary.map { ($0.id, $0) },
-            uniquingKeysWith: { first, _ in first }
-        )
-
-        // Collect MET values for active exercises (those with completed sets).
-        var metValues: [Double] = []
-        for (index, setsData) in completedSetsData.enumerated() {
-            guard index < template.entries.count, !setsData.isEmpty else { continue }
-            let entry = template.entries[index]
-            if let met = libraryByID[entry.exerciseDefinitionID]?.metValue, met > 0 {
-                metValues.append(met)
-            }
+    private func strengthAllocations() -> [Int: StrengthExerciseEnergy.Allocation] {
+        guard let entries = workoutManager.templateSnapshot?.entries else { return [:] }
+        let indices = completedSetsData.indices.filter { entries.indices.contains($0) && !completedSetsData[$0].isEmpty }
+        let exercises = indices.map { index in
+            let sets = completedSetsData[index]
+            let timedDurations = sets.compactMap(\.duration)
+            return StrengthExerciseEnergy(
+                duration: workoutManager.strengthExerciseDuration(at: index, endDate: endDate),
+                timedWork: timedDurations.count == sets.count ? timedDurations.reduce(0, +) : nil,
+                recordedRest: sets.dropLast().compactMap { $0.actualRestSeconds ?? $0.restDuration }
+                    .filter { (0...3600).contains($0) }.reduce(0, +),
+                metValue: WatchConnectivityManager.shared.exerciseInfo(for: entries[index].exerciseDefinitionID)?.metValue
+            )
         }
-        guard !metValues.isEmpty else { return nil }
-
-        let averageMET = metValues.reduce(0, +) / Double(metValues.count)
-        let sessionDuration = Swift.max(workoutManager.activeElapsedTime(at: endDate), 1)
-        let totalSetsCount = completedSetsData.reduce(0) { $0 + $1.count }
-        let estimatedRestSeconds = Double(Swift.max(totalSetsCount - 1, 0))
-            * WatchConnectivityManager.shared.globalRestSeconds
-
-        return CalorieEstimationService().estimate(
-            metValue: averageMET,
-            bodyWeightKg: CalorieEstimationService.defaultBodyWeightKg,
-            durationSeconds: sessionDuration,
-            restSeconds: estimatedRestSeconds
+        let allocations = StrengthExerciseEnergy.allocate(
+            exercises,
+            sessionDuration: max(workoutManager.activeElapsedTime(at: endDate), 1),
+            sensorCalories: validSensorCalories,
+            bodyWeightKg: workoutManager.strengthBodyWeightKg
         )
+        return Dictionary(zip(indices, allocations), uniquingKeysWith: { first, _ in first })
     }
 
     /// Creates individual HKWorkout per exercise via non-live HKWorkoutBuilder (parallel).
@@ -654,11 +627,11 @@ struct SessionSummaryView: View {
     private func saveIndividualHealthKitWorkouts(records: [ExerciseRecord]) async -> [UUID: String] {
         let healthStore = workoutManager.healthStore
         return await withTaskGroup(of: (UUID, String?).self) { group in
-            for (index, record) in records.enumerated() {
+            for record in records {
                 let id = record.id
                 let name = record.exerciseType
                 let duration = record.duration
-                let start = startDate.addingTimeInterval(duration * Double(index))
+                let start = record.date
                 let calories = record.bestCalories
                 let archive = WorkoutStrengthArchive(record: record)
                 group.addTask {
@@ -677,22 +650,30 @@ struct SessionSummaryView: View {
 
     /// Prepare stable record and set identities before saving the same exercise to HealthKit.
     private func makeWorkoutRecords(
-        allocation: (duration: TimeInterval, calories: Double?, calorieSource: CalorieSource)
+        allocations: [Int: StrengthExerciseEnergy.Allocation]
     ) -> [ExerciseRecord] {
         guard let template = workoutManager.templateSnapshot else { return [] }
         var records: [ExerciseRecord] = []
-
+        var nextStart = startDate
         for (exerciseIndex, setsData) in completedSetsData.enumerated() {
-            guard exerciseIndex < template.entries.count, !setsData.isEmpty else { continue }
+            guard exerciseIndex < template.entries.count,
+                  let allocation = allocations[exerciseIndex] else { continue }
             let entry = template.entries[exerciseIndex]
+            let calorieSource: CalorieSource = if allocation.calories == nil {
+                .manual
+            } else if validSensorCalories != nil {
+                .healthKit
+            } else {
+                .met
+            }
             let record = WatchWorkoutRecordBuilder.makeRecord(
                 exerciseName: entry.exerciseName,
                 exerciseDefinitionID: entry.exerciseDefinitionID,
                 sets: setsData,
-                startDate: startDate,
+                startDate: nextStart,
                 duration: allocation.duration,
                 calories: allocation.calories,
-                calorieSource: allocation.calorieSource,
+                calorieSource: calorieSource,
                 effort: effort,
                 inputType: WatchConnectivityManager.shared.exerciseInfo(for: entry.exerciseDefinitionID)
                     .flatMap { ExerciseInputType(rawValue: $0.inputType) }
@@ -703,6 +684,7 @@ struct SessionSummaryView: View {
                 plannedSetCount: workoutManager.plannedSetCount(for: exerciseIndex),
                 healthKitWorkoutID: nil
             )
+            nextStart = nextStart.addingTimeInterval(allocation.duration)
             records.append(record)
         }
         return records
@@ -731,7 +713,7 @@ struct SessionSummaryView: View {
             date: startDate,
             exerciseType: exerciseType,
             duration: sessionDuration,
-            calories: activeCalories > 0 ? activeCalories : nil,
+            calories: validSensorCalories,
             distance: distanceKm > 0 ? distanceKm : nil,
             stepCount: steps > 0 ? Int(steps) : nil,
             averagePaceSecondsPerKm: pace > 0 ? pace : nil,
@@ -744,7 +726,7 @@ struct SessionSummaryView: View {
             exerciseDefinitionID: exerciseDefinitionID,
             primaryMuscles: primaryMuscles,
             secondaryMuscles: secondaryMuscles,
-            calorieSource: activeCalories > 0 ? .healthKit : .manual,
+            calorieSource: validSensorCalories != nil ? .healthKit : .manual,
             rpe: effort,
             autoIntensityRaw: workoutManager.cardioMachineAutoIntensityRaw
         )

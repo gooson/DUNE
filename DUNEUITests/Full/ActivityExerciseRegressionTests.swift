@@ -5183,8 +5183,11 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         let window = app.windows.firstMatch.frame.insetBy(dx: 4, dy: 4)
         XCTAssertTrue(addTime.exists && addTime.isHittable && window.contains(addTime.frame))
         XCTAssertTrue(transitionStart.exists && transitionStart.isHittable && window.contains(transitionStart.frame))
+        let completeSet = session.descendants(matching: .any)["set-row-complete-1"].firstMatch
+        XCTAssertFalse(completeSet.exists, "Sets must wait for the next exercise to start")
         VisualAudit.capture("W21 \(size) transition plus30 and Start")
         transitionStart.auditTap()
+        XCTAssertTrue(completeSet.waitForExistence(timeout: 5), "Start should enable the next exercise's sets")
         XCTAssertTrue(session.staticTexts["Round 1 / 3"].firstMatch.waitForExistence(timeout: 5))
         tapBackButton()
         XCTAssertTrue(app.descendants(matching: .any)[AXID.exerciseViewScreen].firstMatch.waitForExistence(timeout: 8))

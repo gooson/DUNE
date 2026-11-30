@@ -237,6 +237,10 @@ final class WorkoutManager: NSObject {
     private(set) var currentExerciseIndex: Int = 0
     private(set) var currentSetIndex: Int = 0
     private(set) var completedSetsData: [[CompletedSetData]] = []
+    private(set) var strengthBodyWeightKg = CalorieEstimationService.defaultBodyWeightKg
+    private var strengthElapsedByExerciseID: [UUID: TimeInterval] = [:]
+    private var strengthExerciseStartedAt: TimeInterval?
+    private(set) var isStrengthExerciseProposed = false
     private(set) var currentSetWeightKg: Double?
 
     /// Extra sets added beyond the default per exercise (indexed by exercise index).
@@ -492,6 +496,10 @@ final class WorkoutManager: NSObject {
         self.currentExerciseIndex = 0
         self.currentSetIndex = 0
         self.completedSetsData = Array(repeating: [], count: snapshot.entries.count)
+        strengthElapsedByExerciseID = [:]
+        strengthExerciseStartedAt = 0
+        isStrengthExerciseProposed = false
+        strengthBodyWeightKg = WatchConnectivityManager.shared.workoutBodyWeightKg
         self.extraSetsPerExercise = [:]
         self.distance = 0
         self.lastAnnouncedKilometer = 0
@@ -527,6 +535,7 @@ final class WorkoutManager: NSObject {
         stopMirrorTransport()
         mirrorWorkoutName = templateName
         self.heartRateSamples = []
+        self.activeCalories = 0
         self.heartRateHistory = WatchHeartRateHistory()
         self.liveZoneDistribution = nil
         self.liveZoneIndex = nil
@@ -840,7 +849,11 @@ final class WorkoutManager: NSObject {
         guard currentExerciseIndex < completedSetsData.count else { return }
         let lastIdx = completedSetsData[currentExerciseIndex].count - 1
         guard lastIdx >= 0 else { return }
+        let completedAt = completedSetsData[currentExerciseIndex][lastIdx].completedAt
         completedSetsData[currentExerciseIndex][lastIdx].restDuration = duration
+        completedSetsData[currentExerciseIndex][lastIdx].actualRestSeconds = min(
+            duration, max(0, Date.now.timeIntervalSince(completedAt))
+        )
     }
 
     /// Record auto-estimated or user-adjusted RPE on the last completed set.
@@ -867,17 +880,21 @@ final class WorkoutManager: NSObject {
         extraSetsPerExercise[currentExerciseIndex] = current + 1
     }
 
-    func advanceToNextExercise() {
+    func advanceToNextExercise(waitsForStart: Bool = false) {
         guard let snapshot = templateSnapshot else { return }
         clearCurrentSetWeight()
         // Skip-aware: find next non-skipped, non-completed exercise
         if let nextIdx = nextPendingExerciseIndex(after: currentExerciseIndex) {
+            transitionStrengthExercise(waitsForStart: waitsForStart, at: .now)
             currentExerciseIndex = nextIdx
             currentSetIndex = 0
+            persistRecoveryState()
         } else if currentExerciseIndex < snapshot.entries.count - 1 {
             // Fallback: simple increment (all remaining are skipped/completed)
+            transitionStrengthExercise(waitsForStart: waitsForStart, at: .now)
             currentExerciseIndex += 1
             currentSetIndex = 0
+            persistRecoveryState()
         }
         enqueueMirrorSnapshot()
     }
@@ -885,18 +902,45 @@ final class WorkoutManager: NSObject {
     /// Skip the current exercise and advance to the next non-skipped pending exercise.
     /// Returns `true` if there is a next exercise to propose, `false` if all are done.
     @discardableResult
-    func skipExercise() -> Bool {
+    func skipExercise(waitsForStart: Bool = false) -> Bool {
         guard templateSnapshot != nil else { return false }
         clearCurrentSetWeight()
         skippedExerciseIndices.insert(currentExerciseIndex)
 
         if let nextIdx = nextPendingExerciseIndex(after: currentExerciseIndex) {
+            transitionStrengthExercise(waitsForStart: waitsForStart, at: .now)
             currentExerciseIndex = nextIdx
             currentSetIndex = 0
+            persistRecoveryState()
             enqueueMirrorSnapshot()
             return true
         }
         return false
+    }
+
+    private func transitionStrengthExercise(waitsForStart: Bool, at date: Date) {
+        let elapsed = activeElapsedTime(at: date)
+        if let started = strengthExerciseStartedAt,
+           let entries = templateSnapshot?.entries,
+           entries.indices.contains(currentExerciseIndex) {
+            strengthElapsedByExerciseID[entries[currentExerciseIndex].id, default: 0] += max(0, elapsed - started)
+        }
+        isStrengthExerciseProposed = waitsForStart
+        strengthExerciseStartedAt = waitsForStart ? nil : elapsed
+    }
+
+    func startProposedStrengthExercise() {
+        guard isStrengthExerciseProposed else { return }
+        isStrengthExerciseProposed = false
+        strengthExerciseStartedAt = activeElapsedTime(at: .now)
+        persistRecoveryState()
+    }
+
+    func strengthExerciseDuration(at index: Int, endDate: Date) -> TimeInterval {
+        guard let entries = templateSnapshot?.entries, entries.indices.contains(index) else { return 0 }
+        let previous = strengthElapsedByExerciseID[entries[index].id] ?? 0
+        guard index == currentExerciseIndex, let started = strengthExerciseStartedAt else { return previous }
+        return previous + max(0, activeElapsedTime(at: endDate) - started)
     }
 
     /// Find the next exercise index after `after` that is neither skipped nor completed.
@@ -1085,6 +1129,9 @@ final class WorkoutManager: NSObject {
         skippedExerciseIndices = []
         heartRate = 0
         activeCalories = 0
+        strengthElapsedByExerciseID = [:]
+        strengthExerciseStartedAt = nil
+        isStrengthExerciseProposed = false
         distance = 0
         lastAnnouncedKilometer = 0
         latestDistanceMilestone = nil
@@ -1264,7 +1311,11 @@ final class WorkoutManager: NSObject {
             machineLevelWeightedSeconds: machineLevelWeightedSeconds,
             machineLevelWeightedSum: machineLevelWeightedSum,
             lastMachineLevelSampleDate: lastMachineLevelSampleDate,
-            hasDismissedStairExitPrompt: hasDismissedStairExitPrompt
+            hasDismissedStairExitPrompt: hasDismissedStairExitPrompt,
+            strengthElapsedByExerciseID: workoutMode == .strength ? strengthElapsedByExerciseID : nil,
+            strengthExerciseStartedAt: workoutMode == .strength ? strengthExerciseStartedAt : nil,
+            strengthBodyWeightKg: workoutMode == .strength ? strengthBodyWeightKg : nil,
+            isStrengthExerciseProposed: workoutMode == .strength ? isStrengthExerciseProposed : nil
         )
         guard let data = try? JSONEncoder().encode(state),
               data.count < 64_000 else { return }
@@ -1328,6 +1379,12 @@ final class WorkoutManager: NSObject {
         completedSetsData = state.completedSets
         startDate = state.startDate
         workoutMode = state.workoutMode ?? .strength
+        strengthElapsedByExerciseID = state.strengthElapsedByExerciseID ?? [:]
+        strengthExerciseStartedAt = state.strengthExerciseStartedAt
+        isStrengthExerciseProposed = state.isStrengthExerciseProposed ?? false
+        strengthBodyWeightKg = state.strengthBodyWeightKg.flatMap {
+            CalorieEstimationService.bodyWeightRange.contains($0) ? $0 : nil
+        } ?? WatchConnectivityManager.shared.workoutBodyWeightKg
         hasDismissedStairExitPrompt = state.hasDismissedStairExitPrompt ?? false
         cardioSecondaryUnit = state.cardioSecondaryUnit
         currentMachineLevel = state.currentMachineLevel
@@ -2335,6 +2392,7 @@ struct CompletedSetData: Codable, Sendable {
     let completedAt: Date
     /// Rest timer total (including +30s adjustments) used after this set, in seconds.
     var restDuration: TimeInterval?
+    var actualRestSeconds: TimeInterval? = nil
     /// Per-set RPE (Rate of Perceived Exertion), Modified Borg scale 6.0-10.0.
     var rpe: Double?
     var plannedReps: Int? = nil
@@ -2380,6 +2438,10 @@ private struct WorkoutRecoveryState: Codable {
     let machineLevelWeightedSum: Double
     let lastMachineLevelSampleDate: Date?
     let hasDismissedStairExitPrompt: Bool?
+    let strengthElapsedByExerciseID: [UUID: TimeInterval]?
+    let strengthExerciseStartedAt: TimeInterval?
+    let strengthBodyWeightKg: Double?
+    let isStrengthExerciseProposed: Bool?
 }
 
 private struct MachineLevelRecoveryEntry: Codable {

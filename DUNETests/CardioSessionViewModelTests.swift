@@ -473,7 +473,7 @@ struct CardioSessionViewModelTests {
         #expect(vm.walkingStepCount == 250)
     }
 
-    @Test("Machine cardio session records level summary and MET-adjusted intensity")
+    @Test("Machine cardio records levels without applying an uncalibrated MET multiplier")
     func machineCardioLevelSummary() async {
         let calorieService = MockCalorieService()
         let vm = makeVM(
@@ -504,8 +504,8 @@ struct CardioSessionViewModelTests {
         #expect((record?.cardioMachineLevelChanges.last?.elapsedSeconds ?? 0) >= 1)
         #expect(record?.cardioMachineLevelChanges.last?.elapsedSeconds == vm.machineLevelChanges.last?.elapsedSeconds)
         #expect((record?.autoIntensityRaw ?? 0) > 0)
-        #expect((record?.metValue ?? 0) > 8.0)
-        #expect((calorieService.lastMetValue ?? 0) > 8.0)
+        #expect(record?.metValue == 8.0)
+        #expect(calorieService.lastMetValue == 8.0)
     }
 
     @Test("Level changes during pause use active elapsed time")

@@ -28,6 +28,22 @@ struct RestTimerViewModelTests {
         #expect(!vm.isRunning)
     }
 
+    @Test("Rest reports elapsed time once after skipping or expiration")
+    func measuredRest() {
+        var now = Date(timeIntervalSince1970: 1000)
+        let vm = RestTimerViewModel(now: { now })
+        var values: [TimeInterval] = []
+        vm.start(seconds: 90) { values.append($0) }
+        now.addTimeInterval(20)
+        vm.addTime(30)
+        vm.stop()
+        vm.stop()
+        vm.start(seconds: 90) { values.append($0) }
+        now.addTimeInterval(200)
+        vm.refresh()
+        #expect(values == [20, 90])
+    }
+
     @Test("addTime increases remaining seconds")
     func addTime() {
         let vm = RestTimerViewModel()
