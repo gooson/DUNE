@@ -35,6 +35,8 @@ extension AppTheme {
         case .contourAtlas: String(localized: "Moss × Jade")
         case .waterLilies: String(localized: "Violet × Mint")
         case .patisserie: String(localized: "Rose × Cream")
+        case .crimsonWake: String(localized: "Crimson × Brass")
+        case .quietHand: String(localized: "Oxblood × Amber")
         }
     }
 
@@ -49,11 +51,15 @@ extension AppTheme {
         case .contourAtlas: IconBackground.contour
         case .waterLilies: IconBackground.lily
         case .patisserie: Color("PatisserieIconBackground")
+        case .crimsonWake: IconBackground.crimsonWake
+        case .quietHand: IconBackground.quietHand
         }
     }
 }
 
 private enum IconBackground {
+    static let crimsonWake = Color(red: 0x10 / 255.0, green: 0x1D / 255.0, blue: 0x27 / 255.0)
+    static let quietHand = Color(red: 0x20 / 255.0, green: 0x19 / 255.0, blue: 0x16 / 255.0)
     static let desert = Color(red: 0x34 / 255.0, green: 0x2A / 255.0, blue: 0x2B / 255.0)
     static let ocean = Color(red: 0x14 / 255.0, green: 0x2A / 255.0, blue: 0x35 / 255.0)
     static let forest = Color(red: 0x1C / 255.0, green: 0x30 / 255.0, blue: 0x2B / 255.0)
