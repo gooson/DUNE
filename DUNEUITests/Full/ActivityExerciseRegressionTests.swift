@@ -5381,6 +5381,84 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         try verifyCardioFlowReachesSummary(accessibilityText: true)
     }
 
+    func testIndoorRunningInclineCanChangeDuringWorkout() throws {
+        func capture(_ screen: String) {
+            addScreenshotAttachment(named: "treadmill-\(screen)")
+            VisualAudit.capture("treadmill \(screen)")
+        }
+
+        var configuration = launchConfiguration
+        configuration.additionalArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        launchApp(with: configuration)
+        openQuickStartPicker()
+        XCTAssertTrue(app.fillTextInput(AXID.pickerSearchField, with: "Running"))
+        dismissSearchKeyboardIfPresent()
+        let detailID = AXID.pickerExerciseDetailButton(Fixture.runningID)
+        XCTAssertTrue(app.scrollToHittablePickerElementIfNeeded(detailID, maxSwipes: 8))
+        app.descendants(matching: .any)[detailID].firstMatch.auditTap()
+        app.descendants(matching: .any)[AXID.exerciseDetailStart].firstMatch.auditTap()
+
+        let incline = app.buttons["treadmill-incline-button"].firstMatch
+        XCTAssertTrue(waitForHittable(incline, timeout: 8))
+        capture("W23")
+        incline.tap()
+        let wheel = app.pickerWheels.firstMatch
+        XCTAssertTrue(wheel.waitForExistence(timeout: 5))
+        wheel.adjust(toPickerWheelValue: "2.5%")
+        app.buttons["treadmill-incline-apply"].firstMatch.tap()
+        app.buttons[AXID.cardioStartIndoor].firstMatch.auditTap()
+
+        let motionPrompt = app.alerts["Notice"]
+        if motionPrompt.waitForExistence(timeout: 2) { motionPrompt.buttons["OK"].tap() }
+        XCTAssertTrue(waitForHittable(incline, timeout: 8))
+        XCTAssertEqual(incline.value as? String, "2.5%")
+        incline.tap()
+        XCTAssertTrue(wheel.waitForExistence(timeout: 5))
+        wheel.adjust(toPickerWheelValue: "10%")
+        let selected = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", "10%"), object: wheel)
+        XCTAssertEqual(XCTWaiter.wait(for: [selected], timeout: 5), .completed)
+        capture("W24-editor")
+        app.buttons["treadmill-incline-apply"].firstMatch.tap()
+        XCTAssertTrue(waitForHittable(incline, timeout: 5))
+        XCTAssertEqual(incline.value as? String, "10%")
+        capture("W24")
+
+        let end = app.buttons[AXID.cardioSessionEnd].firstMatch
+        if !end.isHittable { app.swipeUp() }
+        end.auditTap()
+        app.buttons[AXID.cardioSessionConfirmEnd].firstMatch.auditTap()
+        let summary = app.descendants(matching: .any)[AXID.cardioSessionSummaryScreen].firstMatch
+        XCTAssertTrue(summary.waitForExistence(timeout: 10))
+        let motionPermission = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
+        if motionPermission.waitForExistence(timeout: 3) {
+            let allow = motionPermission.buttons.matching(
+                NSPredicate(format: "label IN %@", ["Allow", "허용", "許可"])
+            ).firstMatch
+            if allow.exists { allow.tap() }
+        }
+        let scroll = summary.scrollViews.firstMatch
+        for index in 0...1 {
+            let identifier = "treadmill-incline-history-row-\(index)"
+            XCTAssertTrue(app.revealFullyVisible(identifier, in: scroll))
+            let row = app.descendants(matching: .any)[identifier].firstMatch
+            XCTAssertTrue(row.label.contains(index == 0 ? "2.5%" : "10%"))
+        }
+        capture("W25")
+        app.buttons[AXID.cardioSessionSummarySave].firstMatch.auditTap()
+        XCTAssertTrue(summary.waitForNonExistence(timeout: 10))
+
+        openExerciseViewFromRecentWorkouts(maxSwipes: 24)
+        let savedRowID = AXID.exerciseRow(Fixture.runningID)
+        XCTAssertTrue(app.scrollToElementIfNeeded(savedRowID, maxSwipes: 12))
+        app.descendants(matching: .any)[savedRowID].firstMatch.auditTap()
+        let detailScroll = app.scrollViews["exercise-session-detail-scroll"].firstMatch
+        XCTAssertTrue(detailScroll.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.revealFullyVisible("treadmill-incline-history-row-1", in: detailScroll))
+        let savedIncline = app.descendants(matching: .any)["treadmill-incline-history-row-1"].firstMatch
+        XCTAssertTrue(savedIncline.label.contains("10%"))
+        capture("W27")
+    }
+
     func testStairClimberLevelChangesAppearInSummary() throws {
         openQuickStartPicker()
         XCTAssertTrue(app.fillTextInput(AXID.pickerSearchField, with: "천국의 계단"))

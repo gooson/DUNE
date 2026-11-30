@@ -81,6 +81,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-11-30 실내 걷기·달리기의 [경사도 입력·변경·기록 실제 화면](actual/treadmill-incline-2026-11-30/index.html)을 추가했다. W23에서 입력하고 W24에서 바꾼 뒤 W25·W27에서 이력을 확인했다. Watch는 P03·C01·C14와 F02 이력 시트를 캡처했다. 기기별 결과와 출처는 갤러리의 증거 파일에 있다.
+
 2026-11-29 A01 준비도 기록 날짜를 [iPhone 18 Pro](actual/activity-readiness-dates-2026-11-29/iphone-18-pro.png), [iPad Pro 13형](actual/activity-readiness-dates-2026-11-29/ipad-pro-13.png), [Duo 접힘](actual/activity-readiness-dates-2026-11-29/duo-folded.png), [Duo 펼침](actual/activity-readiness-dates-2026-11-29/duo-unfolded.png)에서 확인했다. iOS 27.2, 한국어, Desert Warm 라이트에서 `ActivityFlowUITests/testA01ReadinessShowsThreeMeasurementDates`가 각 구성에서 통과했다. iPhone 캡처는 당일 합성 기록을 사용한다. iPad 및 Duo 캡처는 당일 기록 없이 HRV 1일 전, 안정시 심박수 2일 전, 수면 3일 전의 합성 기록을 사용하며 점수와 각 날짜를 보여 준다. Duo는 테스트 전후 활성 디스플레이로 자세를 확인했다. 접힘에서는 외부 `LCD`, 펼침에서는 내부 `LCD-1`이 활성 상태였다.
 
 2026-11-29 운동 상세(W28)와 공용 모달의 테마 내비게이션을 정리했다. [새 실제 화면과 기기별 캡처 범위](actual/modal-navigation-2026-11-29/index.html)에 라이트·다크 원본 PNG와 XCTest 출처를 등록했다. [모달 레이아웃 기준](../layout-map/modal-navigation.md)을 따른다.

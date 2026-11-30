@@ -57,6 +57,13 @@ struct CardioDistanceMetricsPage: View {
                         )
                     }
 
+                    if workoutManager.supportsTreadmillIncline {
+                        TreadmillInclineButton(
+                            percent: workoutManager.treadmillInclinePercent,
+                            onChange: workoutManager.setTreadmillIncline
+                        )
+                    }
+
                     HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.xs) {
                         Image(systemName: "heart.fill")
                             .font(DS.Typography.metricLabel)
@@ -96,6 +103,7 @@ struct CardioDistanceMetricsPage: View {
                         zoneCount: workoutManager.displayedZoneCount
                     )
                     .accessibilityIdentifier("watch-running-heart-rate-zones")
+
                 }
                 .padding(.horizontal, DS.Spacing.sm)
                 .padding(.bottom, DS.Spacing.md)

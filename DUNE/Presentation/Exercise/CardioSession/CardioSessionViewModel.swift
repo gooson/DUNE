@@ -16,6 +16,7 @@ struct CardioSessionRecord: Sendable {
     let cardioMachineLevelAverage: Double?
     let cardioMachineLevelMax: Int?
     let cardioMachineLevelChanges: [CardioMachineLevelChange]
+    let treadmillIncline: TreadmillIncline?
     let estimatedCalories: Double
     let metValue: Double
     let autoIntensityRaw: Double?
@@ -37,6 +38,7 @@ final class CardioSessionViewModel {
     let exercise: ExerciseDefinition
     let activityType: WorkoutActivityType
     let isOutdoor: Bool
+    private let initialIncline: Double?
 
     // MARK: - Session State
 
@@ -64,6 +66,8 @@ final class CardioSessionViewModel {
     private(set) var estimatedCalories: Double = 0
     private(set) var heartRate: Double = 0
     private(set) var walkingStepCount: Double = 0
+    private var inclineTracker = TreadmillInclineTracker()
+    private var bodyMassKg: Double
     /// Latest VO2 Max (cardio fitness) fetched from HealthKit (ml/kg/min).
     private(set) var cardioFitnessVO2Max: Double?
     var errorMessage: String?
@@ -123,6 +127,15 @@ final class CardioSessionViewModel {
         cardioUnit.supportsMachineLevel
     }
 
+    var supportsTreadmillIncline: Bool { !isOutdoor && showsDistance && activityType.supportsTreadmillIncline }
+    var treadmillInclinePercent: Double? { inclineTracker.percent }
+    var treadmillIncline: TreadmillIncline? {
+        inclineTracker.summary(activity: activityType, bodyMassKg: bodyMassKg)
+    }
+    var treadmillAscentMeters: Double? {
+        treadmillInclinePercent != nil && inclineTracker.ascentMeters > 0 ? inclineTracker.ascentMeters : nil
+    }
+
     var formattedCurrentMachineLevel: String {
         currentMachineLevel.map { $0.formattedWithSeparator } ?? "--"
     }
@@ -141,7 +154,6 @@ final class CardioSessionViewModel {
     private let locationService: LocationTrackingServiceProtocol?
     private let motionService: MotionTrackingServiceProtocol
     private let calorieService: CalorieEstimating
-    private let bodyWeightKg: Double
     private let stepsService: StepsQuerying?
     private let vitalsService: VitalsQuerying?
     private var locationStartTask: Task<Void, Never>?
@@ -168,6 +180,7 @@ final class CardioSessionViewModel {
         exercise: ExerciseDefinition,
         activityType: WorkoutActivityType,
         isOutdoor: Bool,
+        initialIncline: Double? = nil,
         locationService: LocationTrackingServiceProtocol? = nil,
         motionService: MotionTrackingServiceProtocol? = nil,
         calorieService: CalorieEstimating = CalorieEstimationService(),
@@ -178,10 +191,11 @@ final class CardioSessionViewModel {
         self.exercise = exercise
         self.activityType = activityType
         self.isOutdoor = isOutdoor
+        self.initialIncline = initialIncline
         self.locationService = isOutdoor ? (locationService ?? LocationTrackingService()) : nil
         self.motionService = motionService ?? MotionTrackingService()
         self.calorieService = calorieService
-        self.bodyWeightKg = CalorieEstimationService.bodyWeightRange.contains(bodyWeightKg)
+        self.bodyMassKg = CalorieEstimationService.bodyWeightRange.contains(bodyWeightKg)
             ? bodyWeightKg : CalorieEstimationService.defaultBodyWeightKg
         self.stepsService = activityType == .walking
             ? (stepsService ?? StepsQueryService(manager: .shared))
@@ -200,6 +214,15 @@ final class CardioSessionViewModel {
         resetLiveMetrics()
         lastMachineLevelSampleDate = startDate
         state = .running
+        if supportsTreadmillIncline {
+            if let initialIncline { inclineTracker.setPercent(initialIncline, elapsed: 0) }
+            Task { [weak self] in
+                let weight = try? await BodyCompositionQueryService(manager: .shared).fetchLatestWeight(withinDays: 365)
+                guard let self, self.completedAt == nil, let weight,
+                      CalorieEstimationService.bodyWeightRange.contains(weight.value) else { return }
+                self.bodyMassKg = weight.value
+            }
+        }
         baselineDaySteps = nil
         lastStepRefreshAt = nil
         startTimer()
@@ -241,21 +264,27 @@ final class CardioSessionViewModel {
     }
 
     func pause() {
-        guard state == .running else { return }
-        captureMachineLevelSegment(until: Date())
+        guard state == .running, completedAt == nil else { return }
+        let date = Date()
+        captureMachineLevelSegment(until: date)
+        updateElapsed(at: date)
+        if supportsTreadmillIncline {
+            applyMotionSnapshot(motionService.latestSnapshot, at: date, isFinal: false)
+            updateCalories(at: date)
+        }
         if let resume = lastResumeDate {
-            pausedAccumulated += Date().timeIntervalSince(resume)
+            pausedAccumulated += date.timeIntervalSince(resume)
         }
         lastMachineLevelSampleDate = nil
         lastResumeDate = nil
         state = .paused
-        pauseStartedAt = Date()
+        pauseStartedAt = date
         locationService?.pauseTracking()
         timerTask?.cancel()
     }
 
     func resume() {
-        guard state == .paused else { return }
+        guard state == .paused, completedAt == nil else { return }
         lastResumeDate = Date()
         if let pauseStartedAt, let lastResumeDate {
             pauseIntervals.append(DateInterval(start: pauseStartedAt, end: lastResumeDate))
@@ -268,7 +297,7 @@ final class CardioSessionViewModel {
     }
 
     func end() async {
-        guard state == .running || state == .paused else { return }
+        guard completedAt == nil, state == .running || state == .paused else { return }
         let endDate = Date()
         completedAt = endDate
         if let pauseStartedAt {
@@ -298,8 +327,8 @@ final class CardioSessionViewModel {
         }
 
         // Get final motion snapshot
-        let motionSnapshot = await motionService.stopTracking()
-        applyMotionSnapshot(motionSnapshot, isFinal: true)
+        let motionSnapshot = await motionService.stopTracking(at: endDate)
+        applyMotionSnapshot(motionSnapshot, at: endDate, isFinal: true)
 
         updateCurrentPace()
         updateAveragePace()
@@ -311,8 +340,21 @@ final class CardioSessionViewModel {
         state = .finished
     }
 
+    func setTreadmillIncline(_ percent: Double) {
+        guard supportsTreadmillIncline, completedAt == nil, state == .running || state == .paused else { return }
+        let date = Date()
+        if state == .running {
+            updateElapsed(at: date)
+            applyMotionSnapshot(motionService.latestSnapshot, at: date, isFinal: false)
+        }
+        if inclineTracker.setPercent(percent, elapsed: elapsedSeconds) {
+            totalElevationGainMeters = treadmillAscentMeters ?? 0
+            updateCalories(at: date)
+        }
+    }
+
     func setMachineLevel(_ level: Int) {
-        guard (state == .running || state == .paused),
+        guard completedAt == nil, (state == .running || state == .paused),
               supportsMachineLevel,
               let normalized = cardioUnit.normalizedMachineLevel(level),
               normalized != currentMachineLevel else { return }
@@ -351,7 +393,7 @@ final class CardioSessionViewModel {
                     self.totalElevationGainMeters = locationService.totalElevationGainMeters
                 }
 
-                self.applyMotionSnapshot(self.motionService.latestSnapshot, isFinal: false)
+                self.applyMotionSnapshot(self.motionService.latestSnapshot, at: now, isFinal: false)
                 self.updateCurrentPace()
                 self.updateAveragePace()
                 self.updateCalories(at: now)
@@ -404,7 +446,7 @@ final class CardioSessionViewModel {
         }
     }
 
-    private func applyMotionSnapshot(_ snapshot: MotionTrackingSnapshot, isFinal: Bool) {
+    private func applyMotionSnapshot(_ snapshot: MotionTrackingSnapshot, at date: Date, isFinal: Bool) {
         if snapshot.stepCount > 0 {
             stepCount = max(stepCount, snapshot.stepCount)
         }
@@ -420,12 +462,17 @@ final class CardioSessionViewModel {
         }
 
         if let motionDistance = snapshot.distanceMeters,
-           motionDistance > 0, motionDistance.isFinite,
-           totalDistanceMeters <= 0 {
+           (0..<500_000).contains(motionDistance),
+           supportsTreadmillIncline || totalDistanceMeters <= 0 {
             totalDistanceMeters = motionDistance
+            if supportsTreadmillIncline {
+                recordTreadmillDistance(motionDistance, sampleEnd: snapshot.distanceEndDate, observedAt: date)
+            }
         }
 
-        if totalElevationGainMeters <= 0, floorsAscended > 0 {
+        if treadmillInclinePercent != nil {
+            totalElevationGainMeters = treadmillAscentMeters ?? 0
+        } else if totalElevationGainMeters <= 0, floorsAscended > 0 {
             // Approximation fallback when absolute elevation data is unavailable.
             totalElevationGainMeters = floorsAscended * 3.0
         }
@@ -444,6 +491,19 @@ final class CardioSessionViewModel {
         }
     }
 
+    private func recordTreadmillDistance(_ meters: Double, sampleEnd: Date?, observedAt date: Date) {
+        guard let sampleEnd else {
+            if state == .running { inclineTracker.recordDistance(meters, elapsed: elapsedSeconds) }
+            return
+        }
+        guard let startDate, sampleEnd >= startDate, sampleEnd <= date else { return }
+        let wallElapsed = sampleEnd.timeIntervalSince(startDate)
+        let pausedSeconds = pauseIntervals.reduce(0.0) { total, interval in
+            total + max(0, min(sampleEnd, interval.end).timeIntervalSince(interval.start))
+        }
+        inclineTracker.recordDistance(meters, elapsed: max(0, wallElapsed - pausedSeconds), wallElapsed: wallElapsed)
+    }
+
     private var effectiveCalorieMET: Double {
         guard usesGPSDistance, gpsDistanceForCalories > 0,
               activityType == .walking || activityType == .running else { return exercise.metValue }
@@ -459,9 +519,13 @@ final class CardioSessionViewModel {
             captureMachineLevelSegment(until: now)
         }
         guard elapsedSeconds > 0 else { return }
+        if let estimate = inclineTracker.estimatedActiveCalories(activity: activityType, bodyMassKg: bodyMassKg) {
+            estimatedCalories = estimate
+            return
+        }
         estimatedCalories = calorieService.estimate(
             metValue: effectiveCalorieMET,
-            bodyWeightKg: bodyWeightKg,
+            bodyWeightKg: bodyMassKg,
             durationSeconds: elapsedSeconds,
             restSeconds: 0
         ) ?? 0
@@ -481,6 +545,7 @@ final class CardioSessionViewModel {
     }
 
     private func resetLiveMetrics() {
+        inclineTracker = TreadmillInclineTracker()
         elapsedSeconds = 0
         totalDistanceMeters = 0
         totalElevationGainMeters = 0
@@ -594,6 +659,7 @@ final class CardioSessionViewModel {
             cardioMachineLevelAverage: safeAverageMachineLevel,
             cardioMachineLevelMax: safeMaxMachineLevel,
             cardioMachineLevelChanges: machineLevelChanges,
+            treadmillIncline: treadmillIncline,
             estimatedCalories: estimatedCalories,
             metValue: effectiveCalorieMET,
             autoIntensityRaw: cardioUnit.normalizedMachineLevelScore(safeAverageMachineLevel),

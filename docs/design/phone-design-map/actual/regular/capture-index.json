@@ -182,25 +182,22 @@
     },
     "W21": {
       "row_id": "W21",
-      "file": "W21.png",
+      "evidence": "test-and-action:W21 normal round time and exercise tabs",
       "test": "ActivityExerciseRegressionTests/testVisualAuditCompoundSessionAtNormalText()",
       "action": "W21 normal round time and exercise tabs",
-      "timestamp": 1794003050.418,
-      "source_revision": "412e40e24cd5b0c28efb8f209558594fc07accc6",
-      "source_worktree_dirty": false,
-      "device_udid": "BDE984E2-8EC6-41B9-9E24-ADC5F0C53586",
-      "capture_kind": "XCTest-native-PNG+AX",
-      "sha256": "56257dceabaec128b3b8e48626981f72fd16c6484439239ee7995f12655c84e0",
-      "ax_sha256": "3a539938daf361626297bccbfa334e204d77d8403086c8da797231b037379d0c",
+      "timestamp": 1796004839.137,
+      "image": "2C0FBEFA-5AE4-4173-AACA-737D525BF270.png",
+      "screen": "screen-0-1206x2622-W21 normal round time and exercise tabs_0_A0BCF9D9-9B3F-4F06-B2E9-A46BF0D2355B.png",
+      "file": "W21.png",
+      "source_revision": "eeb20208ff3926e5ac291643fc2db23e20689ac7",
+      "result_bundle": "Test-DUNEUITests-2026.11.30_11-11-52-+0900.xcresult",
       "native_dimensions": [
-        1320,
-        2868
+        1206,
+        2622
       ],
-      "source_json": "../../../full-redesign-map/review/compound-workout-w21-2026-11-07/manifest.json",
-      "capture_scope": "B14+B15 normal actual; MAX and changed lower content in paired passed gallery captures",
-      "current_verification": "normal-and-MAX-captured",
-      "current_verification_note": "",
-      "actual_angle": null
+      "device_udid": "DADA7A98-9DF3-4DF3-9030-7BB7A10565D3",
+      "sha256": "35e7ce866ef867022e6e6812fec44dc43117c1ef86211c3a17d6345d1fa68a90",
+      "capture_kind": "XCTest-native-PNG"
     },
     "W19": {
       "row_id": "W19",
@@ -591,16 +588,22 @@
     },
     "W22": {
       "row_id": "W22",
-      "evidence": "template-workout-transition-screen",
-      "test": "ActivityExerciseRegressionTests/testTemplateWorkoutContainerCloseDismissesFullScreenFlow()",
-      "action": "tap workout-template-row-codex-circuit-builder",
-      "timestamp": 1791818650.391,
-      "image": "EC82445D-5EA1-4A0E-A6CF-C67630BE2169.png",
-      "screen": "screen-0-1320x2868-tap workout-template-row-codex-circuit-builder_0_1A2DEDBE-63D5-4943-B9E4-F95464DF543B.png",
+      "evidence": "test-and-action:W21 normal transition plus30 and Start",
+      "test": "ActivityExerciseRegressionTests/testVisualAuditCompoundSessionAtNormalText()",
+      "action": "W21 normal transition plus30 and Start",
+      "timestamp": 1796004855.22,
+      "image": "4CA34E6E-F15B-47EE-B66B-E9017386BD1C.png",
+      "screen": "screen-0-1206x2622-W21 normal transition plus30 and Start_0_F265EA65-BE36-47D4-AAE5-5A86DF21784E.png",
       "file": "W22.png",
-      "current_verification": "pending",
-      "current_verification_note": "B14+B15 Phone MAX selector 통과·새 PNG/AX는 리뷰 갤러리에 보존. Phone 일반 selector는 원래 5초 자동 전환과 수동 Start 탭이 겹쳐 실패해 현재 일반 캡처 미갱신; 이전 PNG는 역사적 자료입니다.",
-      "capture_scope": "Historical image retained; B14+B15 current-source Phone normal absent"
+      "source_revision": "eeb20208ff3926e5ac291643fc2db23e20689ac7",
+      "result_bundle": "Test-DUNEUITests-2026.11.30_11-11-52-+0900.xcresult",
+      "native_dimensions": [
+        1206,
+        2622
+      ],
+      "device_udid": "DADA7A98-9DF3-4DF3-9030-7BB7A10565D3",
+      "sha256": "47ed422617f789fcce6325542c3117d912749947379102dcf26c5be52dfdcb47",
+      "capture_kind": "XCTest-native-PNG"
     },
     "W12": {
       "row_id": "W12",
@@ -1133,13 +1136,19 @@
       "evidence": "test-and-action:Rest timer after first completed set",
       "test": "ActivityExerciseRegressionTests/testVisualAuditRestTimerFromQuickStart()",
       "action": "Rest timer after first completed set",
-      "timestamp": 1791854317.77,
-      "image": "05CB4D90-9B1A-4EC9-BD6D-E8E620C602B9.png",
-      "screen": "screen-0-1320x2868-Rest timer after first completed set_0_5D3B699E-8362-4F63-A63F-380953CD6517.png",
+      "timestamp": 1796004273.368,
+      "image": "F35831A5-CB79-45F1-8E4E-A6479ADBC227.png",
+      "screen": "screen-0-1206x2622-Rest timer after first completed set_0_47D2E3D8-9BF6-4044-8228-E06507FB338F.png",
       "file": "W07.png",
-      "current_verification": "pending",
-      "current_verification_note": "B11 Phone MAX selector 통과·새 PNG/AX는 리뷰 갤러리에 보존. Phone 일반 selector는 Skip AX 조회에서 실패해 현재 일반 캡처 미갱신; 이전 PNG는 역사적 자료입니다.",
-      "capture_scope": "Historical image retained; B11 current-source Phone normal absent"
+      "source_revision": "18c465f30cfd11fc8ed74b36cfb0cb073747d882",
+      "result_bundle": "Test-DUNEUITests-2026.11.30_10-59-25-+0900.xcresult",
+      "native_dimensions": [
+        1206,
+        2622
+      ],
+      "device_udid": "DADA7A98-9DF3-4DF3-9030-7BB7A10565D3",
+      "sha256": "e7aa555a45b438cb1a08ea0c319e57599dca9c54016fb73b7f48c89a90ed1de7",
+      "capture_kind": "XCTest-native-PNG"
     },
     "L06": {
       "row_id": "L06",
@@ -2038,12 +2047,11 @@
   },
   "unmatched": [],
   "collection_note": "기존 인덱스의 기준 커밋은 역사적 묶음이다. 갱신한 개별 화면에는 source_revision/device_id/test를 별도로 기록한다. 다른 PNG를 이번 디자인 변경의 최신 검증으로 표시하지 않는다.",
-  "last_refresh_revision": "c506471991790259dc46b3033bd1a3e589ea71f7",
+  "last_refresh_revision": "eeb20208ff3926e5ac291643fc2db23e20689ac7",
   "last_refresh_screens": [
-    "T03",
-    "A01",
-    "H01",
-    "L01"
+    "W07",
+    "W21",
+    "W22"
   ],
-  "last_refresh_note": "DUNE light theme-matrix roots from stage-regular; only T03/A01/H01/L01 refreshed, other entries retain their original images and provenance."
+  "last_refresh_note": "2026-11-30 · iPhone 17 · 운동 중 휴식, 복합 세션과 다음 운동 시작. 캡처별 커밋과 XCTest 결과를 기록."
 }

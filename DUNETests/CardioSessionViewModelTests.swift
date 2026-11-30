@@ -61,7 +61,7 @@ struct CardioSessionViewModelTests {
             }
         }
 
-        func stopTracking() async -> MotionTrackingSnapshot {
+        func stopTracking(at endDate: Date) async -> MotionTrackingSnapshot {
             finalSnapshot
         }
     }
@@ -131,6 +131,45 @@ struct CardioSessionViewModelTests {
     }
 
     // MARK: - Helpers
+
+    @Test("Machine cardio classified as walking keeps its level history")
+    func walkingMachineWorkoutKeepsItsLevelHistory() async throws {
+        let viewModel = CardioSessionViewModel(
+            exercise: makeExercise(cardioSecondaryUnit: .floors),
+            activityType: .walking, isOutdoor: false, initialIncline: 10,
+            motionService: MockMotionTrackingService(), stepsService: MockStepsService(todaySteps: 0),
+            vitalsService: MockVitalsService()
+        )
+        viewModel.start()
+        viewModel.setMachineLevel(5)
+        viewModel.setTreadmillIncline(15)
+        await viewModel.end()
+
+        let record = try #require(viewModel.createExerciseRecord())
+        #expect(record.treadmillIncline == nil)
+        #expect(record.cardioMachineLevelChanges.map(\.level) == [5])
+    }
+
+    @Test("Indoor incline uses the configured weight and remains the active calorie estimate")
+    func indoorInclineActiveCalories() async throws {
+        let motion = MockMotionTrackingService(
+            finalSnapshot: MotionTrackingSnapshot(
+                stepCount: 1_000, distanceMeters: 1_000, currentPaceSecondsPerKm: nil,
+                averagePaceSecondsPerKm: nil, cadenceStepsPerMinute: nil, floorsAscended: nil
+            )
+        )
+        let viewModel = CardioSessionViewModel(
+            exercise: makeExercise(), activityType: .running, isOutdoor: false, initialIncline: 10,
+            motionService: motion, bodyWeightKg: 80, vitalsService: MockVitalsService()
+        )
+        viewModel.start()
+        await viewModel.end()
+
+        let record = try #require(viewModel.createExerciseRecord())
+        let inclineCalories = try #require(record.treadmillIncline?.estimatedActiveCalories)
+        #expect(abs(inclineCalories - 116) < 0.01)
+        #expect(record.estimatedCalories == inclineCalories)
+    }
 
     private func makeExercise(
         id: String = "running",

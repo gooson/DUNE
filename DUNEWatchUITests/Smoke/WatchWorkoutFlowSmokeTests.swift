@@ -110,8 +110,23 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
                 skipRestTimer()
             }
         }
+        let finish = app.buttons[WatchAXID.sessionMetricsLastSetFinish].firstMatch
         XCTAssertTrue(tapElement(WatchAXID.sessionMetricsLastSetFinish))
-        captureDesignState("S14", visible: WatchAXID.sessionMetricsNextExercise)
+        XCTAssertTrue(finish.waitForNonExistence(timeout: 5), "All Sets Done must dismiss first")
+        let transition = app.descendants(matching: .any)[WatchAXID.sessionMetricsNextExercise].firstMatch
+        XCTAssertTrue(transition.waitForExistence(timeout: 5))
+        let start = transition.buttons[WatchAXID.sessionMetricsNextExerciseStart].firstMatch
+        XCTAssertTrue(
+            XCTWaiter.wait(
+                for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "hittable == true"), object: start)],
+                timeout: 5
+            ) == .completed,
+            "Start must be tappable before capturing the next exercise"
+        )
+        XCTAssertFalse(app.buttons[WatchAXID.sessionMetricsCompleteSetButton].firstMatch.exists)
+        addScreenshotAttachment(named: "watch-design-map-S14")
+        start.tap()
+        XCTAssertTrue(elementExists(WatchAXID.setInputScreen, timeout: 5))
     }
 
     func testCaptureNowPlayingDesignMap() throws {
@@ -372,6 +387,66 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
             XCTAssertTrue(tapElement(WatchAXID.sessionSummaryEffortDoneButton))
         }
         captureDesignState("F02", visible: WatchAXID.sessionSummaryScreen)
+    }
+
+    func testIndoorRunningRecordsInclineChanges() throws {
+        launchApp(with: runningLaunchConfiguration())
+        openRunningExerciseList()
+        let running = try XCTUnwrap(findQuickStartExercise(identifier: "watch-quickstart-exercise-running"))
+        running.tap()
+        let inclineID = "treadmill-incline-button"
+        let incline = app.buttons[inclineID].firstMatch
+        XCTAssertTrue(incline.waitForExistence(timeout: 5))
+        if !incline.isHittable { app.swipeUp() }
+        XCTAssertTrue(incline.isHittable)
+        addScreenshotAttachment(named: "treadmill-watch-P03")
+        XCTAssertTrue(tapElement(WatchAXID.workoutPreviewCardioIndoorButton))
+        XCTAssertTrue(elementExists("watch-running-distance-metrics", timeout: 10))
+        if !incline.isHittable { app.swipeUp() }
+        XCTAssertTrue(tapElement(inclineID))
+        let applyID = "treadmill-incline-apply"
+        XCTAssertTrue(elementExists("treadmill-incline-picker", timeout: 5))
+        XCTAssertTrue(tapElement(applyID))
+        XCTAssertTrue(tapElement(inclineID))
+        XCTAssertTrue(elementExists("treadmill-incline-picker", timeout: 5))
+        XCTAssertTrue(tapElement("treadmill-incline-increase"))
+        XCTAssertTrue(tapElement("treadmill-incline-increase"))
+        addScreenshotAttachment(named: "treadmill-watch-editor")
+        XCTAssertTrue(tapElement(applyID))
+        XCTAssertTrue(incline.waitForExistence(timeout: 5))
+        XCTAssertEqual(incline.value as? String, "1%")
+        addScreenshotAttachment(named: "treadmill-watch-C14")
+
+        app.swipeRight()
+        XCTAssertTrue(tapElement(WatchAXID.sessionControlsEndButton))
+        let confirm = app.buttons["End Workout"].firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        confirm.tap()
+        if elementExists(WatchAXID.sessionSummaryEffortSheet, timeout: 5) {
+            XCTAssertTrue(tapElement(WatchAXID.sessionSummaryEffortDoneButton))
+        }
+        XCTAssertTrue(tapElement("watch-incline-history-open"))
+        let secondChange = app.descendants(matching: .any)["treadmill-incline-history-row-1"].firstMatch
+        XCTAssertTrue(secondChange.waitForExistence(timeout: 5) && secondChange.label.contains("1%"))
+        XCTAssertTrue(app.frame.contains(secondChange.frame))
+        addScreenshotAttachment(named: "treadmill-watch-F02")
+    }
+
+    func testIndoorInclineWalkingMainPage() throws {
+        var configuration = runningLaunchConfiguration()
+        configuration.additionalArguments.append("--ui-watch-treadmill-walking")
+        launchApp(with: configuration)
+        openRunningExerciseList()
+        let walking = try XCTUnwrap(findQuickStartExercise(identifier: "watch-quickstart-exercise-walking"))
+        walking.tap()
+        XCTAssertTrue(tapElement(WatchAXID.workoutPreviewCardioIndoorButton))
+        XCTAssertTrue(elementExists("watch-cardio-main-metrics", timeout: 10))
+        let incline = app.buttons["treadmill-incline-button"].firstMatch
+        if !incline.isHittable { app.swipeUp() }
+        XCTAssertTrue(incline.exists && incline.isHittable)
+        addScreenshotAttachment(named: "treadmill-watch-C01")
+        incline.tap()
+        XCTAssertTrue(tapElement("treadmill-incline-apply"))
     }
 
     func testRunningDistanceMetricsAndPausedDesignMap() throws {

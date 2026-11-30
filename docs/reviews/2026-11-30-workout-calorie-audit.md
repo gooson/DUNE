@@ -11,8 +11,6 @@ DUNE의 계산식은 현재 입력대로 동작한다. 개선 우선순위는 **
 
 [기본 운동 133개 계산표 CSV](2026-11-30-workout-calorie-catalog.csv) · [이 감사 이후의 활동 kcal 구현](../solutions/general/2026-11-30-workout-active-calorie-estimation.md)
 
-후속 구현에서 실제 iPhone 템플릿 진입점은 `TemplateWorkoutContainerView`가 종목마다 새 `WorkoutSessionView`를 생성한다고 확인했다. 아래 템플릿 ViewModel 분석은 기존에 남아 있는 별도 코드 경로에 해당한다. 종목별 시간 중복의 실제 수정 대상은 복합운동이다.
-
 ## 기준점
 
 | 기준 | 비교에 쓰는 방법 |
@@ -28,7 +26,7 @@ DUNE의 계산식은 현재 입력대로 동작한다. 개선 우선순위는 **
 | 기록 경로 | 칼로리와 시간 출처 | 결과 및 확인 사항 |
 |---|---|---|
 | iPhone 유산소 타이머 | 기본 MET × **고정 70kg** × 일시정지 제외 시간. 레벨 입력을 지원하는 천국의 계단과 일립티컬은 구간별 배율을 시간 가중한다. | 페이스·경사·거리·층수·파워는 칼로리 추정 입력에서 빠져 있다. 로컬에 `met`로 저장하고 HealthKit에는 추정값을 활동 에너지로 쓴다. [계산](../../DUNE/Presentation/Exercise/CardioSession/CardioSessionViewModel.swift) · [저장](../../DUNE/Presentation/Exercise/CardioSession/CardioSessionSummaryView.swift) |
-| iPhone 세트 기록·템플릿·복합운동 | 운동 라이브러리 MET × 설정 체중(기본 70kg) × [종목 ViewModel 생성 후 경과 − (완료 세트 수 − 1) × 기본 휴식]. 설정 기본 휴식은 90초다. | 저장된 세트별 수행시간·휴식시간·중량·반복·강도와 계산 시간이 연결되어 있지 않다. 템플릿은 시작 시 모든 종목 모델을 만들고, 복합운동은 그 모델들을 모아서 저장한다. 앞 종목의 시간이 뒤 종목 또는 여러 종목의 칼로리에 들어간다. [계산](../../DUNE/Presentation/Exercise/WorkoutSessionViewModel.swift#L612) · [설정](../../DUNE/Data/Persistence/WorkoutSettingsStore.swift) · [템플릿](../../DUNE/Presentation/Exercise/TemplateWorkoutViewModel.swift#L118) · [복합운동](../../DUNE/Presentation/Exercise/CompoundWorkoutViewModel.swift#L114) |
+| iPhone 세트 기록·템플릿·복합운동 | 운동 라이브러리 MET × 설정 체중(기본 70kg) × [종목 ViewModel 생성 후 경과 − (완료 세트 수 − 1) × 기본 휴식]. 설정 기본 휴식은 90초다. | 저장된 세트별 수행시간·휴식시간·중량·반복·강도와 계산 시간이 연결되어 있지 않다. 템플릿은 종목마다 새 기록 화면을 연다. 복합운동은 종목 모델들을 미리 만들고 함께 저장하므로 앞 종목의 시간이 여러 종목의 칼로리에 들어갈 수 있다. [계산](../../DUNE/Presentation/Exercise/WorkoutSessionViewModel.swift#L612) · [설정](../../DUNE/Data/Persistence/WorkoutSettingsStore.swift) · [템플릿](../../DUNE/Presentation/Exercise/TemplateWorkoutContainerView.swift#L98) · [복합운동](../../DUNE/Presentation/Exercise/CompoundWorkoutViewModel.swift#L114) |
 | Watch 유산소 | Apple `HKLiveWorkoutBuilder`의 활동 에너지 합계를 표시한다. 운동 종료 시 단일 HealthKit 운동을 저장한다. 로컬 요약은 양수일 때 값을 저장한다. | 레벨은 별도 기록한다. 센서 에너지가 없으면 현재 로컬 값은 빈 상태다. [수집](../../DUNEWatch/Managers/WorkoutManager.swift) · [요약 저장](../../DUNEWatch/Views/SessionSummaryView.swift#L734) |
 | Watch 근력 템플릿 | 양수인 Watch 활동 에너지를 우선하며, 없으면 완료 종목의 단순 평균 MET와 70kg, 추정 휴식시간으로 세션 값을 계산한다. | 세션 kcal과 시간을 완료 종목 수로 균등 분할한다. 예를 들어 벤치프레스와 데드리프트의 세션 합이 200 kcal이면 각각 100 kcal가 배정된다. 종목별 수행시간이나 센서 kcal이 이 배분에 반영되지 않는다. 세션 HealthKit 레코드를 폐기하고 분할 기록을 만든다. [배분](../../DUNEWatch/Views/SessionSummaryView.swift#L598) · [원본 처리](../../DUNEWatch/Managers/WorkoutManager.swift) · [HealthKit 쓰기](../../DUNEWatch/Managers/WatchWorkoutWriter.swift#L60) |
 | HealthKit 가져오기 및 기존 기록 | 운동에 연결된 `activeEnergyBurned` 통계를 읽는다. 로컬 `bestCalories`는 실제 저장 소스에 해당하는 필드를 읽는다. 일부 구형 세트 기록은 70kg과 현재 휴식 설정으로 백필된다. | HealthKit에 있는 값에는 기기 값과 타 앱 추정값이 모두 들어올 수 있다. DUNE 자체 MET를 HealthKit로 내보냈다가 다시 읽은 경우도 같은 활동 필드다. [가져오기](../../DUNE/Data/HealthKit/WorkoutQueryService.swift) · [내보내기](../../DUNE/Data/HealthKit/WorkoutWriteService.swift) · [소스 선택](../../DUNE/Data/Persistence/Models/ExerciseRecord.swift) · [백필](../../DUNE/Data/Services/CalorieBackfillMigration.swift) |
@@ -92,7 +90,7 @@ DUNE의 계산식은 현재 입력대로 동작한다. 개선 우선순위는 **
 | 순서 | 개선안 | 통과 조건 |
 |---|---|---|
 | 1 | 내부 계산 결과에 활동/총량과 추정 출처를 정의한다. 총 MET는 안정분을 한 번 빼서 HealthKit 활동 에너지로 쓴다. Watch 원본 활동 kcal은 그대로 보존한다. 과거 MET 기록은 원본 출처와 모델 버전이 확인되는 경우를 대상으로 처리한다. | 70kg·30분·3.5 MET에서 앱 활동값과 HealthKit 저장값이 87.5 kcal로 일치한다. 동일 HealthKit 기록을 재수입하거나 같은 세션을 동기화해도 합산은 한 번이다. 이미 활동값인 Watch 200 kcal은 재차 안정분을 빼지 않는다. |
-| 2 | iPhone 템플릿·복합운동은 실제 활성 종목의 수행 구간을 사용하고, 수행·세트 사이 회복·일시정지를 기록한다. Watch 근력은 세션 합계를 우선 저장하고 구간 근거가 있는 경우에만 종목에 배분한다. | 교대·일시정지·종료·초안 복원 시 운동 구간이 겹쳐 계산되지 않는다. 30분에 두 종목을 15분씩 진행한 경우 종목 시간이 각각 15분이며 합계가 30분이다. 분할 kcal 합계는 세션 값과 일치한다. |
+| 2 | iPhone 세트 기록과 템플릿에는 실제 수행과 휴식 시간을 반영한다. 복합운동은 활성 종목의 시계를 사용한다. Watch 근력은 세션 합계를 우선 저장하고 구간 근거가 있는 경우에만 종목에 배분한다. | 교대·일시정지·종료·초안 복원 시 운동 구간이 겹쳐 계산되지 않는다. 30분에 두 종목을 15분씩 진행한 경우 종목 시간이 각각 15분이며 합계가 30분이다. 분할 kcal 합계는 세션 값과 일치한다. |
 | 3 | iPhone 유산소와 Watch의 MET 대체값에 같은 체중 선택 규칙을 쓴다. 세션 시작 시 명시 설정이나 유효한 체중 기록을 가져와 고정하고, 기본 70kg을 사용한 경우 출처로 남긴다. | 동일 세션과 동일 체중은 공통 MET 경로에서 같은 값을 낸다. 50·70·90kg 변화를 반영하며, 권한 거부나 미입력 시에도 결과의 기본 체중 사용 여부가 확인된다. |
 | 4 | 걷기·달리기·등산은 속도·경사, 자전거와 로잉은 파워, 천국의 계단은 계단 속도·높이, 수영은 영법·랩 페이스를 사용한다. 일립티컬 레벨을 실제 와트처럼 쓰기 전에 기기별 측정표를 확보한다. 줄넘기·HIIT는 활동/회복 구간을 반영하고, 유연성은 운동 스타일을 사용한다. | 저·중·고강도와 데이터 누락을 운동별로 재생한다. 기준에 포함된 조건에서 입력이 높아지면 합리적으로 추정이 증가하고, 데이터 누락 시 문헌 기반 기본값과 출처가 표시된다. 같은 저항 레벨을 쓰는 서로 다른 장비가 동일 출력이라고 가정하지 않는다. |
 | 5 | 동일 참가자의 반복 실측과 동일 운동 파일의 앱별 비교를 진행한다. 기기·OS·앱 버전, 운동 모드, 체중, 신호 수집 범위, 일시정지, 표시 kcal 종류, 원본 파일·앱 제공값을 기록한다. | 같은 구간으로 맞춘 뒤 운동·강도별 평균 편향, 절대오차, Bland–Altman 일치한계, 값 누락률을 집계한다. 사람과 장비를 분리한 검증 표본에서 현 모델 대비 개선을 확인한다. 제품 허용 오차는 실측 반복 변동 폭을 확보한 뒤 정한다. |

@@ -457,6 +457,7 @@ struct MetricsView: View {
             .buttonStyle(.plain)
             .foregroundStyle(.black)
             .background(DS.Color.positive, in: RoundedRectangle(cornerRadius: DS.Radius.lg))
+            .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.sessionMetricsNextExerciseStart)
 
             Button {
                 let hasNext = workoutManager.skipExercise(waitsForStart: true)

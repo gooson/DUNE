@@ -20,6 +20,7 @@ struct WorkoutWriteInput: Sendable {
     let averageCadenceStepsPerMinute: Double?
     /// Elevation gain in meters.
     let elevationGainMeters: Double?
+    let treadmillIncline: TreadmillIncline?
     /// Floors ascended from motion sensors.
     let floorsAscended: Double?
     /// Activity type for distance type resolution (nil uses category-based fallback).
@@ -43,6 +44,7 @@ struct WorkoutWriteInput: Sendable {
         averagePaceSecondsPerKm: Double? = nil,
         averageCadenceStepsPerMinute: Double? = nil,
         elevationGainMeters: Double? = nil,
+        treadmillIncline: TreadmillIncline? = nil,
         floorsAscended: Double? = nil,
         activityType: WorkoutActivityType? = nil,
         strengthArchive: WorkoutStrengthArchive? = nil,
@@ -63,6 +65,7 @@ struct WorkoutWriteInput: Sendable {
         self.averagePaceSecondsPerKm = averagePaceSecondsPerKm
         self.averageCadenceStepsPerMinute = averageCadenceStepsPerMinute
         self.elevationGainMeters = elevationGainMeters
+        self.treadmillIncline = treadmillIncline
         self.floorsAscended = floorsAscended
         self.activityType = activityType
         self.strengthArchive = strengthArchive
@@ -195,7 +198,7 @@ struct WorkoutWriteService: WorkoutWriting, Sendable {
                 unit: .meter(),
                 doubleValue: elevation
             )
-        } else if let floors = input.floorsAscended,
+        } else if input.treadmillIncline == nil, let floors = input.floorsAscended,
                   floors > 0, floors.isFinite, floors < 20_000 {
             metadata[HKMetadataKeyElevationAscended] = HKQuantity(
                 unit: .meter(),
@@ -222,7 +225,8 @@ struct WorkoutWriteService: WorkoutWriting, Sendable {
             try await builder.addMetadata(metadata)
         }
 
-        try await WorkoutBackupWarning.attach(archive: input.strengthArchive, place: input.place, write: { metadata in
+        try await WorkoutBackupWarning.attach(
+            archive: input.strengthArchive, place: input.place, treadmillIncline: input.treadmillIncline, write: { metadata in
             try await builder.addMetadata(metadata)
         })
 

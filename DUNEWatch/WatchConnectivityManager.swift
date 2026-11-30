@@ -216,6 +216,13 @@ final class WatchConnectivityManager: NSObject {
                 )
             ]
             if resolvedUITestScenario == .responsiveLayout {
+                if arguments.contains("--ui-watch-treadmill-walking") {
+                    exercises.append(WatchExerciseInfo(
+                        id: "walking", name: "Walking", inputType: "durationDistance",
+                        defaultSets: 1, defaultReps: nil, defaultWeightKg: nil,
+                        isPreferred: true, equipment: "treadmill", cardioSecondaryUnit: "km"
+                    ))
+                }
                 exercises.append(contentsOf: [
                     WatchExerciseInfo(
                         id: "stair-climber", name: "Stair Climber", inputType: "durationDistance",

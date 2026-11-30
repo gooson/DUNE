@@ -8,6 +8,7 @@ struct MotionTrackingSnapshot: Sendable {
     let averagePaceSecondsPerKm: Double?
     let cadenceStepsPerMinute: Double?
     let floorsAscended: Double?
+    var distanceEndDate: Date? = nil
 
     static let empty = MotionTrackingSnapshot(
         stepCount: 0,
@@ -24,7 +25,7 @@ protocol MotionTrackingServiceProtocol: Sendable {
     /// Start tracking from the given start date.
     func startTracking(from startDate: Date) async throws
     /// Stop tracking and return the latest/final snapshot.
-    func stopTracking() async -> MotionTrackingSnapshot
+    func stopTracking(at endDate: Date) async -> MotionTrackingSnapshot
     /// Current motion snapshot (thread-safe, synchronous read).
     var latestSnapshot: MotionTrackingSnapshot { get }
 }

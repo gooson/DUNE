@@ -29,6 +29,7 @@ struct SessionSummaryView: View {
     @State private var didInitializeEffort = false
     @State private var lastEffortHapticDate: Date = .distantPast
     @State private var showEffortInput = false
+    @State private var showInclineHistory = false
     @State private var didPresentEffortInput = false
     @State private var effortInputAutoCloseTask: Task<Void, Never>?
     @AccessibilityFocusState private var isSaveErrorFocused: Bool
@@ -153,32 +154,39 @@ struct SessionSummaryView: View {
             .padding(.horizontal, DS.Spacing.xs)
         }
         .safeAreaInset(edge: .bottom, spacing: DS.Spacing.lg) {
-            Button {
-                if saveError != nil {
-                    retrySave()
-                } else {
-                    finishSummary()
+            HStack(spacing: DS.Spacing.xs) {
+                if workoutManager.treadmillIncline != nil {
+                    Button {
+                        showInclineHistory = true
+                    } label: {
+                        Label("Incline", systemImage: "mountain.2")
+                            .labelStyle(.iconOnly)
+                            .frame(minWidth: 26, minHeight: 44)
+                    }
+                    .buttonStyle(.bordered)
+                    .accessibilityLabel("Incline History")
+                    .accessibilityIdentifier("watch-incline-history-open")
                 }
-            } label: {
-                Text(saveError != nil ? "Retry" : "Done")
-                    .font(DS.Typography.tileTitle)
-                    .frame(maxWidth: .infinity, minHeight: 44)
+                summaryDoneButton
             }
-            .buttonStyle(.borderedProminent)
-            .tint(saveError != nil ? DS.Color.negative : DS.Color.positive)
-            .disabled(isSaving || workoutManager.isFinalizingWorkout)
-            .accessibilityFocused($isSaveErrorFocused)
-            .accessibilityIdentifier(
-                saveError != nil
-                    ? "watch-session-summary-save-retry-button"
-                    : WatchWorkoutSurfaceAccessibility.sessionSummaryDoneButton
-            )
             .padding(.horizontal, DS.Spacing.xs)
         }
         .background { WatchWaveBackground() }
         .navigationBarBackButtonHidden()
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.sessionSummaryScreen)
+        .sheet(isPresented: $showInclineHistory) {
+            if let incline = workoutManager.treadmillIncline {
+                ScrollView {
+                    TreadmillInclineHistoryView(
+                        incline: incline, duration: workoutManager.activeElapsedTime(at: endDate),
+                        estimatedAscentMeters: workoutManager.treadmillAscentMeters, showsCalories: false
+                    )
+                    .padding()
+                }
+                .scrollBounceBehavior(.basedOnSize)
+            }
+        }
         .sheet(isPresented: $showEffortInput) {
             SessionEffortInputSheet(
                 effort: Binding(
@@ -240,6 +248,23 @@ struct SessionSummaryView: View {
 
     // MARK: - Stats
 
+    private var summaryDoneButton: some View {
+        Button {
+            if saveError != nil { retrySave() } else { finishSummary() }
+        } label: {
+            Text(saveError != nil ? "Retry" : "Done")
+                .font(DS.Typography.tileTitle)
+                .frame(maxWidth: .infinity, minHeight: 44)
+        }
+        .buttonStyle(.borderedProminent)
+        .tint(saveError != nil ? DS.Color.negative : DS.Color.positive)
+        .disabled(isSaving || workoutManager.isFinalizingWorkout)
+        .accessibilityFocused($isSaveErrorFocused)
+        .accessibilityIdentifier(
+            saveError != nil ? "watch-session-summary-save-retry-button" : WatchWorkoutSurfaceAccessibility.sessionSummaryDoneButton
+        )
+    }
+
     private var statsGrid: some View {
         LazyVGrid(columns: [
             GridItem(.flexible()),
@@ -272,7 +297,10 @@ struct SessionSummaryView: View {
                 statItem(title: "Sets", value: totalSets.formattedWithSeparator)
             }
 
-            statItem(title: "Calories", value: formattedCalories)
+            statItem(
+                title: workoutManager.treadmillActiveCalories == nil ? "Calories" : "Estimated Active Calories",
+                value: formattedCalories
+            )
             statItem(title: "Avg HR", value: averageHR > 0 ? Int(averageHR).formattedWithSeparator : "--")
         }
         .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.sessionSummaryStatsGrid)
@@ -296,6 +324,9 @@ struct SessionSummaryView: View {
     }
 
     private var formattedCalories: String {
+        if let estimate = workoutManager.treadmillActiveCalories {
+            return "\(Int(estimate).formattedWithSeparator) kcal"
+        }
         if let sensorCalories = validSensorCalories {
             return "\(Int(sensorCalories).formattedWithSeparator) kcal"
         }
@@ -709,6 +740,7 @@ struct SessionSummaryView: View {
         let steps = workoutManager.steps
         let pace = workoutManager.currentPace
         let floors = workoutManager.floorsClimbed
+        let inclineCalories = workoutManager.treadmillActiveCalories
         let record = ExerciseRecord(
             date: startDate,
             exerciseType: exerciseType,
@@ -717,16 +749,19 @@ struct SessionSummaryView: View {
             distance: distanceKm > 0 ? distanceKm : nil,
             stepCount: steps > 0 ? Int(steps) : nil,
             averagePaceSecondsPerKm: pace > 0 ? pace : nil,
+            elevationGainMeters: workoutManager.treadmillAscentMeters,
             floorsAscended: floors > 0 ? floors : nil,
             cardioMachineLevelAverage: workoutManager.averageMachineLevel,
             cardioMachineLevelMax: workoutManager.maxMachineLevel,
             cardioMachineLevelChanges: workoutManager.machineLevelChanges,
+            treadmillIncline: workoutManager.treadmillIncline,
             isFromHealthKit: true,
             healthKitWorkoutID: healthKitWorkoutID,
             exerciseDefinitionID: exerciseDefinitionID,
             primaryMuscles: primaryMuscles,
             secondaryMuscles: secondaryMuscles,
-            calorieSource: validSensorCalories != nil ? .healthKit : .manual,
+            estimatedCalories: inclineCalories,
+            calorieSource: inclineCalories != nil ? .met : (validSensorCalories != nil ? .healthKit : .manual),
             rpe: effort,
             autoIntensityRaw: workoutManager.cardioMachineAutoIntensityRaw
         )
