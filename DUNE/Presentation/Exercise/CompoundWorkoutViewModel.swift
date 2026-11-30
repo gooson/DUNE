@@ -11,6 +11,8 @@ struct CompoundWorkoutDraft: Codable {
     let currentRound: Int
     let sessionStartTime: Date
     let savedAt: Date
+    var exerciseClocks: [WorkoutExerciseClock?]? = nil
+    var wasTransitioning: Bool? = nil
 
     struct DraftSet: Codable {
         let setNumber: Int
@@ -22,6 +24,7 @@ struct CompoundWorkoutDraft: Codable {
         let isCompleted: Bool
         let setTypeRaw: String
         let restDuration: TimeInterval?
+        var actualRestSeconds: TimeInterval? = nil
         var plannedReps: Int? = nil
         var rpe: Double? = nil
         var rpeSourceRaw: String? = nil
@@ -71,7 +74,7 @@ final class CompoundWorkoutViewModel {
     private(set) var isTransitioning: Bool = false
 
     /// Session start time
-    let sessionStartTime: Date = Date()
+    private(set) var sessionStartTime: Date
 
     var isSaving: Bool = false
     var validationError: String?
@@ -111,23 +114,30 @@ final class CompoundWorkoutViewModel {
         return Double(completedSteps) / Double(totalSteps)
     }
 
-    init(config: CompoundWorkoutConfig) {
+    init(config: CompoundWorkoutConfig, at date: Date = .now) {
+        sessionStartTime = date
         self.config = config
         self.exerciseViewModels = config.exercises.map { exercise in
-            WorkoutSessionViewModel(exercise: exercise)
+            let viewModel = WorkoutSessionViewModel(exercise: exercise)
+            viewModel.exerciseClock = WorkoutExerciseClock()
+            return viewModel
         }
+        exerciseViewModels.first?.exerciseClock?.start(at: date)
     }
 
     // MARK: - Navigation
 
     /// Advance to the next exercise in the circuit/superset
-    func advanceToNextExercise() {
+    func advanceToNextExercise(at date: Date = .now) {
+        guard !isTransitioning else { return }
         if currentExerciseIndex < config.exercises.count - 1 {
             // Move to next exercise in this round
+            currentViewModel.exerciseClock?.stop(at: date)
             currentExerciseIndex += 1
             isTransitioning = true
         } else if currentRound < config.totalRounds {
             // Start next round
+            currentViewModel.exerciseClock?.stop(at: date)
             currentRound += 1
             currentExerciseIndex = 0
             isTransitioning = true
@@ -140,34 +150,42 @@ final class CompoundWorkoutViewModel {
     }
 
     /// Called when the transition rest timer completes
-    func finishTransition() {
+    func finishTransition(at date: Date = .now) {
+        guard isTransitioning else { return }
         isTransitioning = false
+        currentViewModel.exerciseClock?.start(at: date)
     }
 
     /// Go to a specific exercise by index
-    func goToExercise(at index: Int) {
+    func goToExercise(at index: Int, date: Date = .now) {
         guard config.exercises.indices.contains(index) else { return }
+        currentViewModel.exerciseClock?.stop(at: date)
         currentExerciseIndex = index
         isTransitioning = false
+        currentViewModel.exerciseClock?.start(at: date)
     }
 
     // MARK: - Record Creation
 
     /// Creates all ExerciseRecords for the completed workout.
     /// Returns records only for exercises that have completed sets.
-    func createAllRecords(weightUnit: WeightUnit = .kg) -> [ExerciseRecord] {
+    func createAllRecords(weightUnit: WeightUnit = .kg, at date: Date = .now) -> [ExerciseRecord] {
         guard !isSaving else { return [] }
         isSaving = true
 
         validationError = nil
         var records: [ExerciseRecord] = []
+        var nextStart = sessionStartTime
         for vm in exerciseViewModels where vm.hasCompletedSet {
-            guard let record = vm.createValidatedRecord(weightUnit: weightUnit) else {
+            guard let record = vm.createValidatedRecord(weightUnit: weightUnit, at: date) else {
                 validationError = vm.validationError
                 for session in exerciseViewModels { session.didFinishSaving() }
                 isSaving = false
                 return []
             }
+            // A circuit revisits exercises. Give the aggregated HealthKit records non-overlapping windows.
+            record.date = nextStart
+            nextStart = nextStart.addingTimeInterval(record.duration)
             records.append(record)
         }
 
@@ -194,7 +212,7 @@ final class CompoundWorkoutViewModel {
 
     // MARK: - Draft Persistence
 
-    func saveDraft() {
+    func saveDraft(at date: Date = .now) {
         let exerciseSets = exerciseViewModels.map { vm in
             vm.sets.map { set in
                 CompoundWorkoutDraft.DraftSet(
@@ -207,6 +225,7 @@ final class CompoundWorkoutViewModel {
                     isCompleted: set.isCompleted,
                     setTypeRaw: set.setType.rawValue,
                     restDuration: set.restDuration,
+                    actualRestSeconds: set.actualRestSeconds,
                     plannedReps: set.plannedReps,
                     rpe: set.rpe,
                     rpeSourceRaw: set.rpeSourceRaw
@@ -219,20 +238,30 @@ final class CompoundWorkoutViewModel {
             currentExerciseIndex: currentExerciseIndex,
             currentRound: currentRound,
             sessionStartTime: sessionStartTime,
-            savedAt: Date()
+            savedAt: date,
+            exerciseClocks: exerciseViewModels.map { $0.exerciseClock?.snapshot(at: date) },
+            wasTransitioning: isTransitioning
         )
         CompoundWorkoutDraft.save(draft)
     }
 
     @discardableResult
-    func restoreFromDraft(_ draft: CompoundWorkoutDraft) -> Bool {
+    func restoreFromDraft(_ draft: CompoundWorkoutDraft, at date: Date = .now) -> Bool {
         let configIDs = config.exercises.map(\.id)
         guard draft.exerciseIDs == configIDs else { return false }
         guard draft.exerciseSets.count == exerciseViewModels.count else { return false }
 
-        currentExerciseIndex = min(draft.currentExerciseIndex, config.exercises.count - 1)
+        sessionStartTime = draft.sessionStartTime
+        currentExerciseIndex = max(0, min(draft.currentExerciseIndex, config.exercises.count - 1))
         currentRound = draft.currentRound
+        isTransitioning = draft.wasTransitioning ?? false
 
+        let clocks = draft.exerciseClocks.flatMap { $0.count == exerciseViewModels.count ? $0 : nil }
+            ?? WorkoutExerciseClock.restoreLegacy(
+                startedAt: draft.sessionStartTime,
+                savedAt: draft.savedAt,
+                completedSets: draft.exerciseSets.map { $0.filter(\.isCompleted).count }
+            ).map(Optional.some)
         for (vmIndex, draftSets) in draft.exerciseSets.enumerated() {
             let vm = exerciseViewModels[vmIndex]
             vm.sets = draftSets.map { draftSet in
@@ -245,12 +274,17 @@ final class CompoundWorkoutViewModel {
                 editable.isCompleted = draftSet.isCompleted
                 editable.setType = SetType(rawValue: draftSet.setTypeRaw) ?? .working
                 editable.restDuration = draftSet.restDuration
+                editable.actualRestSeconds = draftSet.actualRestSeconds
                 editable.plannedReps = draftSet.plannedReps
                 editable.rpe = draftSet.rpe.flatMap(RPELevel.validate)
                 editable.rpeSourceRaw = draftSet.rpeSourceRaw
                 return editable
             }
+            vm.exerciseClock = clocks[vmIndex] ?? WorkoutExerciseClock()
             vm.markDraftRestored()
+        }
+        if !isTransitioning, exerciseViewModels.indices.contains(currentExerciseIndex) {
+            currentViewModel.exerciseClock?.start(at: date)
         }
         return true
     }

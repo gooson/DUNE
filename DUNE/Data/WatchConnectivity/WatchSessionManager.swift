@@ -224,14 +224,18 @@ final class WatchSessionManager: NSObject {
     }
 
     /// Send updated workout settings to Watch immediately (if reachable).
-    /// Also re-syncs the full exercise library via applicationContext to avoid
-    /// read-modify-write race with `transferExerciseLibrary()`.
+    /// Writes the latest values into the cached application context on the main actor.
     func syncWorkoutSettingsToWatch() {
+        guard WCSession.isSupported(), WCSession.default.activationState == .activated else { return }
         let restSeconds = WorkoutSettingsStore.shared.restSeconds
 
         // Immediate message if reachable
         if WCSession.default.isReachable {
-            let message: [String: Any] = ["globalRestSeconds": restSeconds, "appTheme": currentThemeRawValue]
+            let message: [String: Any] = [
+                "globalRestSeconds": restSeconds,
+                "workoutBodyWeightKg": WorkoutSettingsStore.shared.bodyWeightKg,
+                "appTheme": currentThemeRawValue
+            ]
             WCSession.default.sendMessage(
                 message,
                 replyHandler: nil,
@@ -239,8 +243,11 @@ final class WatchSessionManager: NSObject {
             )
         }
 
-        // Re-sync full context (library + settings) to avoid partial overwrite
-        syncExerciseLibraryToWatch()
+        do {
+            try updateApplicationContext()
+        } catch {
+            AppLogger.ui.error("Failed to update Watch workout settings: \(error.localizedDescription)")
+        }
     }
 
     /// Refreshes preferred exercise snapshot from SwiftData, then syncs full exercise library.
@@ -374,6 +381,7 @@ final class WatchSessionManager: NSObject {
             context["workoutTemplates"] = workoutTemplatesData
         }
         context["globalRestSeconds"] = WorkoutSettingsStore.shared.restSeconds
+        context["workoutBodyWeightKg"] = WorkoutSettingsStore.shared.bodyWeightKg
         context["appTheme"] = currentThemeRawValue
         try WCSession.default.updateApplicationContext(context)
     }

@@ -92,6 +92,52 @@ struct CompoundWorkoutViewModelTests {
         #expect(restored.exerciseViewModels[0].sets[0].rpeSourceRaw == nil)
     }
 
+    @Test("Alternating circuit clocks exclude transitions and create disjoint records")
+    func circuitExerciseClocks() throws {
+        let start = Date(timeIntervalSinceReferenceDate: 1_000)
+        let vm = CompoundWorkoutViewModel(config: makeConfig(rounds: 2), at: start)
+        for exercise in vm.exerciseViewModels {
+            exercise.sets[0].reps = "10"
+            exercise.sets[0].isCompleted = true
+            exercise.bodyWeightKg = 70
+        }
+        vm.advanceToNextExercise(at: start.addingTimeInterval(60))
+        vm.finishTransition(at: start.addingTimeInterval(90))
+        vm.advanceToNextExercise(at: start.addingTimeInterval(210))
+        vm.finishTransition(at: start.addingTimeInterval(240))
+        let records = vm.createAllRecords(at: start.addingTimeInterval(270))
+
+        #expect(records.map(\.duration) == [90, 120])
+        let first = try #require(records.first)
+        let last = try #require(records.last)
+        #expect(first.date.addingTimeInterval(first.duration) == last.date)
+        #expect(abs((first.estimatedCalories ?? 0) - 8.75) < 0.0001)
+        #expect(abs((last.estimatedCalories ?? 0) - 350.0 / 30) < 0.0001)
+    }
+
+    @Test("Legacy compound drafts restore completed exercise timing without counting downtime")
+    func legacyCompoundTiming() throws {
+        let config = makeConfig()
+        let start = Date(timeIntervalSinceReferenceDate: 1_000)
+        let completed = CompoundWorkoutDraft.DraftSet(
+            setNumber: 1, weight: "60", reps: "10", duration: "", distance: "",
+            level: nil, isCompleted: true, setTypeRaw: SetType.working.rawValue, restDuration: nil
+        )
+        let draft = CompoundWorkoutDraft(
+            exerciseIDs: config.exercises.map(\.id), exerciseSets: [[completed], [completed]],
+            currentExerciseIndex: 1, currentRound: 1,
+            sessionStartTime: start, savedAt: start.addingTimeInterval(120)
+        )
+        let resumedAt = start.addingTimeInterval(1000)
+        let vm = CompoundWorkoutViewModel(config: config, at: resumedAt)
+        #expect(vm.restoreFromDraft(draft, at: resumedAt))
+        let records = vm.createAllRecords(at: resumedAt.addingTimeInterval(60))
+        #expect(records.map(\.duration) == [60, 120])
+        let first = try #require(records.first)
+        let last = try #require(records.last)
+        #expect(first.date.addingTimeInterval(first.duration) == last.date)
+    }
+
     // MARK: - Initialization
 
     @Test("Init creates one ViewModel per exercise")

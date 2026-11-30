@@ -150,6 +150,27 @@ struct CardioSessionViewModelTests {
         #expect(record.cardioMachineLevelChanges.map(\.level) == [5])
     }
 
+    @Test("Indoor incline uses the configured weight and remains the active calorie estimate")
+    func indoorInclineActiveCalories() async throws {
+        let motion = MockMotionTrackingService(
+            finalSnapshot: MotionTrackingSnapshot(
+                stepCount: 1_000, distanceMeters: 1_000, currentPaceSecondsPerKm: nil,
+                averagePaceSecondsPerKm: nil, cadenceStepsPerMinute: nil, floorsAscended: nil
+            )
+        )
+        let viewModel = CardioSessionViewModel(
+            exercise: makeExercise(), activityType: .running, isOutdoor: false, initialIncline: 10,
+            motionService: motion, bodyWeightKg: 80, vitalsService: MockVitalsService()
+        )
+        viewModel.start()
+        await viewModel.end()
+
+        let record = try #require(viewModel.createExerciseRecord())
+        let inclineCalories = try #require(record.treadmillIncline?.estimatedActiveCalories)
+        #expect(abs(inclineCalories - 116) < 0.01)
+        #expect(record.estimatedCalories == inclineCalories)
+    }
+
     private func makeExercise(
         id: String = "running",
         name: String = "Running",
@@ -491,7 +512,7 @@ struct CardioSessionViewModelTests {
         #expect(vm.walkingStepCount == 250)
     }
 
-    @Test("Machine cardio session records level summary and MET-adjusted intensity")
+    @Test("Machine cardio records levels without applying an uncalibrated MET multiplier")
     func machineCardioLevelSummary() async {
         let calorieService = MockCalorieService()
         let vm = makeVM(
@@ -522,8 +543,8 @@ struct CardioSessionViewModelTests {
         #expect((record?.cardioMachineLevelChanges.last?.elapsedSeconds ?? 0) >= 1)
         #expect(record?.cardioMachineLevelChanges.last?.elapsedSeconds == vm.machineLevelChanges.last?.elapsedSeconds)
         #expect((record?.autoIntensityRaw ?? 0) > 0)
-        #expect((record?.metValue ?? 0) > 8.0)
-        #expect((calorieService.lastMetValue ?? 0) > 8.0)
+        #expect(record?.metValue == 8.0)
+        #expect(calorieService.lastMetValue == 8.0)
     }
 
     @Test("Level changes during pause use active elapsed time")

@@ -473,25 +473,22 @@
     },
     "W22": {
       "row_id": "W22",
+      "evidence": "test-and-action:W21 normal transition plus30 and Start",
+      "test": "ActivityExerciseRegressionTests/testVisualAuditCompoundSessionAtNormalText()",
+      "action": "W21 normal transition plus30 and Start",
+      "timestamp": 1796005345.79,
+      "image": "3B4E9BC0-3D33-4F55-82BA-5920454CF805.png",
+      "screen": "screen-0-2064x2752-W21 normal transition plus30 and Start_0_67ED49BD-E150-4E34-B277-72B5DEE6EA17.png",
       "file": "W22.png",
-      "test": "ActivityExerciseRegressionTests/testVisualAuditTemplateTransitionAtNormalText()",
-      "action": "W22 normal template defaults transition",
-      "timestamp": 1794005879.866,
-      "source_revision": "b98c7a963798e699a4fa67b3a09dbbcb44dbeab3",
-      "source_worktree_dirty": false,
-      "device_udid": "24951882-46DA-4DC3-A26A-CA11BAE8E163",
-      "capture_kind": "XCTest-native-PNG+AX",
-      "sha256": "ea5c2bffdaa6f385599627f0d53bb3f0d46177cca6b47731043ad4e8d2d709f7",
-      "ax_sha256": "ca0968a5ab862e25068aa868a0e867a8247315aad3d26c797215396411b58a27",
+      "source_revision": "b644b50562b66c089fe8c4da6e4b44a5d24f4deb",
+      "result_bundle": "Test-DUNEUITests-2026.11.30_11-19-45-+0900.xcresult",
+      "device_udid": "B2455094-29AC-4778-80D4-7C171F4A1F52",
       "native_dimensions": [
-        1512,
-        2316
+        2064,
+        2752
       ],
-      "source_json": "../../../full-redesign-map/review/exercise-transition-w22-2026-11-07/manifest.json",
-      "capture_scope": "B14+B15 normal actual; MAX and changed interaction in paired passed gallery captures",
-      "current_verification": "normal-and-MAX-captured",
-      "current_verification_note": "",
-      "actual_angle": null
+      "sha256": "b7cc1d522828610836f68a6937352e5ca0fc585620f33c445ccb47f751f68110",
+      "capture_kind": "XCTest-native-PNG"
     },
     "W12": {
       "row_id": "W12",
@@ -633,25 +630,22 @@
     },
     "W07": {
       "row_id": "W07",
+      "evidence": "test-and-action:Rest timer after first completed set",
+      "test": "ActivityExerciseRegressionTests/testVisualAuditRestTimerFromQuickStart()",
+      "action": "Rest timer after first completed set",
+      "timestamp": 1796005421.143,
+      "image": "872F854D-9620-4EA3-B209-EE604E84812A.png",
+      "screen": "screen-0-2064x2752-Rest timer after first completed set_0_C206AC50-9314-4CB1-9870-C5F23073A672.png",
       "file": "W07.png",
-      "test": "ActivityExerciseRegressionTests/testVisualAuditSetAssistanceAtNormalText()",
-      "action": "Normal rest timer and actions",
-      "timestamp": 1793994318.971,
-      "source_revision": "4e2c408d72da82e7e65114942aa4b37bc7cfe193",
-      "source_worktree_dirty": false,
-      "device_udid": "24951882-46DA-4DC3-A26A-CA11BAE8E163",
-      "capture_kind": "XCTest-native-PNG+AX",
-      "sha256": "e418b65461d084079a717a4cc9e4d1defc496863aedac848a1b7a15f1645bf94",
-      "ax_sha256": "f18e2eebdc7b3e1f624d75f9d59e5329a950dcf115869e83682ea9d811a313d5",
+      "source_revision": "b644b50562b66c089fe8c4da6e4b44a5d24f4deb",
+      "result_bundle": "Test-DUNEUITests-2026.11.30_11-19-45-+0900.xcresult",
+      "device_udid": "B2455094-29AC-4778-80D4-7C171F4A1F52",
       "native_dimensions": [
-        1512,
-        2316
+        2064,
+        2752
       ],
-      "source_json": "../../../full-redesign-map/review/rest-timer-w07-2026-11-07/manifest.json",
-      "capture_scope": "B11 normal actual; MAX and changed interaction in paired passed gallery captures",
-      "current_verification": "normal-and-MAX-captured",
-      "current_verification_note": "",
-      "actual_angle": null
+      "sha256": "c3b8c141ffb3abddb40fbc4c4418e6e6cf527ec57f622852a2f2b0ac5c17f467",
+      "capture_kind": "XCTest-native-PNG"
     },
     "L02": {
       "row_id": "L02",
@@ -1217,25 +1211,22 @@
     },
     "W21": {
       "row_id": "W21",
-      "file": "W21.png",
+      "evidence": "test-and-action:W21 normal round time and exercise tabs",
       "test": "ActivityExerciseRegressionTests/testVisualAuditCompoundSessionAtNormalText()",
       "action": "W21 normal round time and exercise tabs",
-      "timestamp": 1794005766.338,
-      "source_revision": "b98c7a963798e699a4fa67b3a09dbbcb44dbeab3",
-      "source_worktree_dirty": false,
-      "device_udid": "24951882-46DA-4DC3-A26A-CA11BAE8E163",
-      "capture_kind": "XCTest-native-PNG+AX",
-      "sha256": "d00db8232c4e8d6b573693876ee4107d497f996fe6bb54f203c02a5f2ccb7a28",
-      "ax_sha256": "ab7791ea36762b0255b611bcd04e86899887d6071ca476e3584f522e8af8117c",
+      "timestamp": 1796005331.449,
+      "image": "925102BD-FC56-45C8-A665-9E30472CA8FF.png",
+      "screen": "screen-0-2064x2752-W21 normal round time and exercise tabs_0_8C1C883D-51A9-4032-BB04-7A1824F0CA6B.png",
+      "file": "W21.png",
+      "source_revision": "b644b50562b66c089fe8c4da6e4b44a5d24f4deb",
+      "result_bundle": "Test-DUNEUITests-2026.11.30_11-19-45-+0900.xcresult",
+      "device_udid": "B2455094-29AC-4778-80D4-7C171F4A1F52",
       "native_dimensions": [
-        1512,
-        2316
+        2064,
+        2752
       ],
-      "source_json": "../../../full-redesign-map/review/compound-workout-w21-2026-11-07/manifest.json",
-      "capture_scope": "B14+B15 normal actual; MAX and changed lower content in paired passed gallery captures",
-      "current_verification": "normal-and-MAX-captured",
-      "current_verification_note": "",
-      "actual_angle": null
+      "sha256": "ae912641613c0862d1aaa966d6fd6b609a7b3fa84cc97978ba73525f54e74624",
+      "capture_kind": "XCTest-native-PNG"
     },
     "W19": {
       "row_id": "W19",
@@ -2118,12 +2109,11 @@
   },
   "unmatched": [],
   "collection_note": "기존 인덱스의 기준 커밋은 역사적 묶음이다. 갱신한 개별 화면에는 source_revision/device_id/test를 별도로 기록한다. 다른 PNG를 이번 디자인 변경의 최신 검증으로 표시하지 않는다.",
-  "last_refresh_revision": "2c8b55481214c5eda0375815d930cb84b1c2db35",
+  "last_refresh_revision": "b644b50562b66c089fe8c4da6e4b44a5d24f4deb",
   "last_refresh_screens": [
-    "T03",
-    "A01",
-    "H01",
-    "L01"
+    "W07",
+    "W21",
+    "W22"
   ],
-  "last_refresh_note": "DUNE light theme-matrix roots from stage-ipad; only T03/A01/H01/L01 refreshed, other entries retain their original images and provenance."
+  "last_refresh_note": "2026-11-30 · 세트 휴식과 복합 운동 전환을 해당 기기에서 확인했습니다."
 }

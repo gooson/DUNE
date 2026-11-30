@@ -67,7 +67,7 @@ final class CardioSessionViewModel {
     private(set) var heartRate: Double = 0
     private(set) var walkingStepCount: Double = 0
     private var inclineTracker = TreadmillInclineTracker()
-    private var bodyMassKg = TreadmillIncline.defaultBodyMassKg
+    private var bodyMassKg: Double
     /// Latest VO2 Max (cardio fitness) fetched from HealthKit (ml/kg/min).
     private(set) var cardioFitnessVO2Max: Double?
     var errorMessage: String?
@@ -167,8 +167,8 @@ final class CardioSessionViewModel {
     private var lastStepRefreshAt: Date?
     private var machineLevelWeightedSeconds: TimeInterval = 0
     private var machineLevelWeightedSum: Double = 0
-    private var machineAdjustedMETSeconds: Double = 0
     private var lastMachineLevelSampleDate: Date?
+    private var gpsDistanceForCalories: Double = 0
 
     private var usesGPSDistance: Bool {
         isOutdoor && locationService != nil
@@ -184,6 +184,7 @@ final class CardioSessionViewModel {
         locationService: LocationTrackingServiceProtocol? = nil,
         motionService: MotionTrackingServiceProtocol? = nil,
         calorieService: CalorieEstimating = CalorieEstimationService(),
+        bodyWeightKg: Double = WorkoutDefaults.bodyWeightKg,
         stepsService: StepsQuerying? = nil,
         vitalsService: VitalsQuerying? = nil
     ) {
@@ -194,6 +195,8 @@ final class CardioSessionViewModel {
         self.locationService = isOutdoor ? (locationService ?? LocationTrackingService()) : nil
         self.motionService = motionService ?? MotionTrackingService()
         self.calorieService = calorieService
+        self.bodyMassKg = CalorieEstimationService.bodyWeightRange.contains(bodyWeightKg)
+            ? bodyWeightKg : CalorieEstimationService.defaultBodyWeightKg
         self.stepsService = activityType == .walking
             ? (stepsService ?? StepsQueryService(manager: .shared))
             : nil
@@ -215,7 +218,8 @@ final class CardioSessionViewModel {
             if let initialIncline { inclineTracker.setPercent(initialIncline, elapsed: 0) }
             Task { [weak self] in
                 let weight = try? await BodyCompositionQueryService(manager: .shared).fetchLatestWeight(withinDays: 365)
-                guard let self, self.completedAt == nil, let weight, (20...500).contains(weight.value) else { return }
+                guard let self, self.completedAt == nil, let weight,
+                      CalorieEstimationService.bodyWeightRange.contains(weight.value) else { return }
                 self.bodyMassKg = weight.value
             }
         }
@@ -317,7 +321,8 @@ final class CardioSessionViewModel {
 
         // Get final distance/elevation from GPS
         if let locationService {
-            totalDistanceMeters = Swift.max(0, await locationService.stopTracking())
+            gpsDistanceForCalories = Swift.max(0, await locationService.stopTracking())
+            totalDistanceMeters = gpsDistanceForCalories
             totalElevationGainMeters = Swift.max(0, locationService.totalElevationGainMeters)
         }
 
@@ -383,7 +388,8 @@ final class CardioSessionViewModel {
                 self.updateElapsed(at: now)
 
                 if let locationService = self.locationService {
-                    self.totalDistanceMeters = locationService.totalDistanceMeters
+                    self.gpsDistanceForCalories = locationService.totalDistanceMeters
+                    self.totalDistanceMeters = self.gpsDistanceForCalories
                     self.totalElevationGainMeters = locationService.totalElevationGainMeters
                 }
 
@@ -498,25 +504,31 @@ final class CardioSessionViewModel {
         inclineTracker.recordDistance(meters, elapsed: max(0, wallElapsed - pausedSeconds), wallElapsed: wallElapsed)
     }
 
+    private var effectiveCalorieMET: Double {
+        guard usesGPSDistance, gpsDistanceForCalories > 0,
+              activityType == .walking || activityType == .running else { return exercise.metValue }
+        return CalorieEstimationService.outdoorPaceMET(
+            distanceMeters: gpsDistanceForCalories,
+            activeSeconds: elapsedSeconds,
+            isWalking: activityType == .walking
+        ) ?? exercise.metValue
+    }
+
     private func updateCalories(at now: Date = Date()) {
+        if state == .running, lastResumeDate != nil {
+            captureMachineLevelSegment(until: now)
+        }
         guard elapsedSeconds > 0 else { return }
         if let estimate = inclineTracker.estimatedActiveCalories(activity: activityType, bodyMassKg: bodyMassKg) {
             estimatedCalories = estimate
             return
         }
-        let metValue: Double = {
-            guard supportsMachineLevel else { return exercise.metValue }
-            captureMachineLevelSegment(until: now)
-            let safeElapsed = max(elapsedSeconds, 1)
-            return max(machineAdjustedMETSeconds / safeElapsed, exercise.metValue * 0.5)
-        }()
-        let calories = calorieService.estimate(
-            metValue: metValue,
-            bodyWeightKg: CalorieEstimationService.defaultBodyWeightKg,
+        estimatedCalories = calorieService.estimate(
+            metValue: effectiveCalorieMET,
+            bodyWeightKg: bodyMassKg,
             durationSeconds: elapsedSeconds,
             restSeconds: 0
-        )
-        estimatedCalories = calories ?? 0
+        ) ?? 0
     }
 
     private func fetchCardioFitness() async {
@@ -552,7 +564,7 @@ final class CardioSessionViewModel {
         cardioFitnessVO2Max = nil
         machineLevelWeightedSeconds = 0
         machineLevelWeightedSum = 0
-        machineAdjustedMETSeconds = 0
+        gpsDistanceForCalories = 0
         lastMachineLevelSampleDate = nil
     }
 
@@ -601,9 +613,6 @@ final class CardioSessionViewModel {
         let delta = max(date.timeIntervalSince(lastMachineLevelSampleDate), 0)
         guard delta > 0 else { return }
 
-        let segmentMET = exercise.metValue * cardioUnit.metMultiplier(forMachineLevel: currentMachineLevel)
-        machineAdjustedMETSeconds += segmentMET * delta
-
         if let currentMachineLevel {
             machineLevelWeightedSeconds += delta
             machineLevelWeightedSum += Double(currentMachineLevel) * delta
@@ -634,9 +643,6 @@ final class CardioSessionViewModel {
             ($0.isFinite && $0 > 0) ? $0 : nil
         }
         let safeMaxMachineLevel = maxMachineLevel.flatMap { cardioUnit.normalizedMachineLevel($0) }
-        let referenceMachineLevel = safeAverageMachineLevel.map { Int($0.rounded()) }
-            ?? safeMaxMachineLevel
-            ?? currentMachineLevel
         let combinedSteps = max(stepCount, Int(walkingStepCount.rounded()))
 
         return CardioSessionRecord(
@@ -655,9 +661,7 @@ final class CardioSessionViewModel {
             cardioMachineLevelChanges: machineLevelChanges,
             treadmillIncline: treadmillIncline,
             estimatedCalories: estimatedCalories,
-            metValue: supportsMachineLevel
-                ? exercise.metValue * cardioUnit.metMultiplier(forMachineLevel: referenceMachineLevel)
-                : exercise.metValue,
+            metValue: effectiveCalorieMET,
             autoIntensityRaw: cardioUnit.normalizedMachineLevelScore(safeAverageMachineLevel),
             startDate: startDate,
             cardioFitnessVO2Max: cardioFitnessVO2Max,

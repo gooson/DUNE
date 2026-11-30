@@ -174,7 +174,10 @@ struct WorkoutSessionView: View {
                    viewModel.sets.indices.contains(index), viewModel.sets[index].isCompleted {
                     currentSetIndex = index
                     showRestTimer = true
-                    restTimer.restore(endDate: endDate, totalDuration: duration)
+                    let setID = viewModel.sets[index].id
+                    restTimer.restore(endDate: endDate, totalDuration: duration) { [viewModel] elapsed in
+                        viewModel.recordActualRest(after: setID, seconds: elapsed)
+                    }
                 }
                 didPrepareSession = true
             }
@@ -1082,7 +1085,10 @@ struct WorkoutSessionView: View {
     private func startRest() {
         let seconds = Int(viewModel.resolveRestDuration(forSetAt: currentSetIndex))
         showRestTimer = true
-        restTimer.start(seconds: seconds)
+        let setID = viewModel.sets[currentSetIndex].id
+        restTimer.start(seconds: seconds) { [viewModel] elapsed in
+            viewModel.recordActualRest(after: setID, seconds: elapsed)
+        }
         startRestActivity()
     }
 
@@ -1155,7 +1161,9 @@ struct WorkoutSessionView: View {
 
     private func saveWorkout() {
         isInputFieldFocused = false
-        guard let record = viewModel.createValidatedRecord(weightUnit: weightUnit) else { return }
+        guard let record = viewModel.createValidatedRecord(
+            weightUnit: weightUnit, usesLiveDuration: templateInfo != nil
+        ) else { return }
         didCommitWorkout = true
         restTimer.stop()
         restActivity.end(sessionStartedAt: viewModel.sessionStartTime)
