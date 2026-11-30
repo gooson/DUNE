@@ -17,6 +17,8 @@ final class ArtistThemeNativeUITests: ActivityExerciseSeededUITestBaseCase {
     func testQuietHand() { captureMaritimeTheme("quietHand", named: "The Quiet Hand") }
     func testCrimsonWakeDark() { captureMaritimeDark("crimsonWake") }
     func testQuietHandDark() { captureMaritimeDark("quietHand") }
+    func testCrimsonWakeLayouts() throws { try captureMaritimeLayouts("crimsonWake") }
+    func testQuietHandLayouts() throws { try captureMaritimeLayouts("quietHand") }
     func testSakuraCalmDuoLight() throws { try captureTheme("sakuraCalm", styles: ["light"]) }
     func testSakuraCalmDuoDark() throws { try captureTheme("sakuraCalm", styles: ["dark"]) }
 
@@ -318,6 +320,33 @@ final class ArtistThemeNativeUITests: ActivityExerciseSeededUITestBaseCase {
         XCTAssertTrue(app.revealFullyVisible(identifier, in: restoredGallery, maxMoves: 20))
         XCTAssertTrue(app.buttons[identifier].firstMatch.isSelected, "\(theme) must persist after relaunch")
         captureThemeScreen("Maritime \(theme) selected after relaunch")
+    }
+
+    private func captureMaritimeLayouts(_ theme: String) throws {
+        guard VisualAudit.isEnabled else { throw XCTSkip("Layout captures require a visual audit plan") }
+        launchApp(with: themeLaunchConfiguration(theme, style: "light"))
+        reassertDuoOpenLandscapeIfNeeded()
+        XCTAssertTrue(app.hasPrimaryNavigation(timeout: 15))
+        dismissIconConfirmation()
+        let prefix = "Maritime \(theme)"
+        navigateToDashboard()
+        capture("T03", showing: AXID.dashboardHeroCondition, prefix: prefix)
+        open(AXID.dashboardHeroCondition)
+        capture("T04", showing: AXID.conditionScoreDetailScreen, prefix: prefix)
+        goBack(to: AXID.dashboardHeroCondition)
+        navigateToActivity()
+        capture("A01", showing: AXID.activityHeroReadiness, prefix: prefix)
+        navigateToWellness()
+        capture("H01", showing: AXID.wellnessHeroScore, prefix: prefix)
+        navigateToLife()
+        capture("L01", showing: AXID.lifeHeroProgress, prefix: prefix)
+        navigateToDashboard()
+        navigateToSettings()
+        openSettingsCategory(AXID.settingsSectionAppearance)
+        let row = "settings-theme-\(theme)"
+        XCTAssertTrue(app.revealFullyVisible(row, in: app.scrollViews[AXID.settingsThemeGallery].firstMatch, maxMoves: 20))
+        XCTAssertTrue(app.buttons[row].firstMatch.isSelected)
+        capture("S01", showing: row, prefix: prefix)
     }
 
     private func captureMaritimeDark(_ theme: String) {
