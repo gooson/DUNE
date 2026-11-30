@@ -7,6 +7,15 @@ import Testing
 @MainActor
 @Suite("Artist theme editions")
 struct ArtistThemeEditionTests {
+    @Test func maritimeEditionsAreSingleShotAndKeepTheirBannerSubjectsInView() throws {
+        for theme in [AppTheme.crimsonWake, .quietHand] {
+            let edition = try #require(ArtistThemeEdition.forTheme(theme))
+            #expect(edition.playsOnce)
+            #expect((0.5...0.8).contains(edition.focalPoint.y))
+        }
+        #expect(ArtistThemeEdition.forTheme(.oceanCool)?.playsOnce == false)
+    }
+
     @Test func motionRequiresAVisibleActiveSurface() {
         #expect(ArtistThemeBackground.playsMotion(visible: true, phase: .active, reduced: false, lowPower: false))
         #expect(!ArtistThemeBackground.playsMotion(visible: false, phase: .active, reduced: false, lowPower: false))
@@ -89,7 +98,8 @@ struct ArtistThemeEditionTests {
             let duration = try await movie.load(.duration)
             #expect(videos.count == 1)
             #expect(audio.isEmpty)
-            #expect(duration.seconds >= 3)
+            #expect(duration.seconds >= (edition.playsOnce ? 1.15 : 3))
+            if edition.playsOnce { #expect(duration.seconds <= 1.3) }
         }
     }
 

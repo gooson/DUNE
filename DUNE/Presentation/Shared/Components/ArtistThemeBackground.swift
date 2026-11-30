@@ -13,6 +13,7 @@ struct ArtistThemeBackground: View {
     @Environment(\.waveReducedMotion) private var reducedMotion
     @State private var visible = false
     @State private var lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
+    @State private var oneShotConsumed = false
 
     static func playsMotion(visible: Bool, phase: ScenePhase, reduced: Bool, lowPower: Bool) -> Bool {
         visible && phase == .active && !reduced && !lowPower
@@ -27,16 +28,30 @@ struct ArtistThemeBackground: View {
             case .sheet: 132
             }
             let height = min(proxy.size.height, maximum, max(118, proxy.size.width * 0.47))
+            let artWidth = edition.playsOnce ? max(proxy.size.width, height * 1.5) : proxy.size.width
+            let artHeight = edition.playsOnce ? artWidth / 1.5 : height
+            let focal = edition.focalPoint
+            let offsetX = Self.cropOffset(canvas: proxy.size.width, art: artWidth, focal: focal.x)
+            let offsetY = Self.cropOffset(canvas: height, art: artHeight, focal: focal.y)
             ZStack(alignment: .top) {
                 ground
                 ZStack {
                     if let image = edition.poster {
-                        Image(uiImage: image).resizable().scaledToFill()
-                            .frame(width: proxy.size.width, height: height).clipped()
+                        if edition.playsOnce {
+                            Image(uiImage: image).resizable()
+                                .frame(width: artWidth, height: artHeight)
+                                .offset(x: offsetX, y: offsetY)
+                        } else {
+                            Image(uiImage: image).resizable().scaledToFill()
+                                .frame(width: proxy.size.width, height: height).clipped()
+                        }
                     }
                     // A sheet can share the window with a still-visible animated tab.
-                    if placement != .sheet && Self.playsMotion(visible: visible, phase: scenePhase, reduced: reducedMotion, lowPower: lowPower) {
-                        ArtistMotionPlayer(url: edition.movieURL)
+                    if placement != .sheet && (!edition.playsOnce || !oneShotConsumed)
+                        && Self.playsMotion(visible: visible, phase: scenePhase, reduced: reducedMotion, lowPower: lowPower) {
+                        ArtistMotionPlayer(url: edition.movieURL, playsOnce: edition.playsOnce)
+                            .frame(width: artWidth, height: artHeight)
+                            .offset(x: offsetX, y: offsetY)
                     }
                 }
                 .frame(width: proxy.size.width, height: height)
@@ -63,10 +78,25 @@ struct ArtistThemeBackground: View {
         .allowsHitTesting(false)
         .accessibilityHidden(true)
         .onAppear { visible = true }
-        .onDisappear { visible = false }
+        .onDisappear {
+            visible = false
+            if edition.playsOnce { oneShotConsumed = true }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if edition.playsOnce && phase != .active && visible { oneShotConsumed = true }
+        }
+        .onChange(of: reducedMotion) { _, reduced in
+            if edition.playsOnce && reduced && visible { oneShotConsumed = true }
+        }
         .onReceive(NotificationCenter.default.mainThreadPublisher(for: .NSProcessInfoPowerStateDidChange)) { _ in
             lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
+            if edition.playsOnce && lowPower && visible { oneShotConsumed = true }
         }
+    }
+
+    private static func cropOffset(canvas: CGFloat, art: CGFloat, focal: CGFloat) -> CGFloat {
+        let limit = max(0, (art - canvas) / 2)
+        return min(limit, max(-limit, (0.5 - focal) * art))
     }
 }
 
@@ -74,9 +104,10 @@ struct ArtistThemeBackground: View {
 /// remains available during the first decode and in static previews.
 private struct ArtistMotionPlayer: UIViewRepresentable {
     let url: URL
+    let playsOnce: Bool
 
     func makeUIView(context: Context) -> ArtistPlayerView { ArtistPlayerView() }
-    func updateUIView(_ view: ArtistPlayerView, context: Context) { view.configure(url: url) }
+    func updateUIView(_ view: ArtistPlayerView, context: Context) { view.configure(url: url, playsOnce: playsOnce) }
     static func dismantleUIView(_ view: ArtistPlayerView, coordinator: ()) { view.stop() }
 }
 
@@ -84,14 +115,16 @@ final class ArtistPlayerView: UIView {
     override class var layerClass: AnyClass { AVPlayerLayer.self }
     private var movieLayer: AVPlayerLayer? { layer as? AVPlayerLayer }
     private var url: URL?
-    private var queue: AVQueuePlayer?
+    private var player: AVPlayer?
     private var looper: AVPlayerLooper?
     private var readyObservation: NSKeyValueObservation?
+    private var playsOnce = false
 
-    func configure(url: URL) {
-        if self.url != url {
+    func configure(url: URL, playsOnce: Bool = false) {
+        if self.url != url || self.playsOnce != playsOnce {
             stop()
             self.url = url
+            self.playsOnce = playsOnce
         }
         startIfVisible()
     }
@@ -102,30 +135,33 @@ final class ArtistPlayerView: UIView {
     }
 
     private func startIfVisible() {
-        guard window != nil, queue == nil, let url else { return }
-        let player = AVQueuePlayer()
+        guard window != nil, player == nil, let url else { return }
+        let player: AVPlayer = playsOnce ? AVPlayer(playerItem: AVPlayerItem(url: url)) : AVQueuePlayer()
         player.isMuted = true
+        if playsOnce { player.actionAtItemEnd = .pause }
         player.preventsDisplaySleepDuringVideoPlayback = false
         player.allowsExternalPlayback = false
         player.audiovisualBackgroundPlaybackPolicy = .pauses
-        queue = player
+        self.player = player
         // Muting alone still lets playback activate the shared audio session.
         player.setDisconnectedFromSystemAudio(true) { [weak self, weak player] in
             Task { @MainActor in
-                guard let self, let player, self.queue === player else { return }
-                self.startLoop(player: player, url: url)
+                guard let self, let player, self.player === player else { return }
+                self.startPlayback(player: player, url: url)
             }
         }
     }
 
-    private func startLoop(player: AVQueuePlayer, url: URL) {
+    private func startPlayback(player: AVPlayer, url: URL) {
         guard let movieLayer else { return }
         isUserInteractionEnabled = false
         isOpaque = false
         movieLayer.opacity = 0
         movieLayer.videoGravity = .resizeAspectFill
         movieLayer.player = player
-        looper = AVPlayerLooper(player: player, templateItem: AVPlayerItem(url: url))
+        if let queue = player as? AVQueuePlayer {
+            looper = AVPlayerLooper(player: queue, templateItem: AVPlayerItem(url: url))
+        }
         readyObservation = movieLayer.observe(\.isReadyForDisplay, options: [.initial, .new]) { [weak self] _, _ in
             Task { @MainActor [weak self] in
                 guard let layer = self?.movieLayer, layer.isReadyForDisplay else { return }
@@ -137,11 +173,11 @@ final class ArtistPlayerView: UIView {
 
     func stop() {
         readyObservation = nil
-        queue?.pause()
+        player?.pause()
         looper?.disableLooping()
         looper = nil
         movieLayer?.player = nil
-        queue?.removeAllItems()
-        queue = nil
+        (player as? AVQueuePlayer)?.removeAllItems()
+        player = nil
     }
 }
