@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Run one owned command tree with a wall-clock deadline."""
 
+from __future__ import annotations
+
 import argparse
 import os
 from pathlib import Path
