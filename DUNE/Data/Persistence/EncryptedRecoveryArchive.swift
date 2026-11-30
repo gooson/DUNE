@@ -207,6 +207,12 @@ enum LocalRecoveryFiles {
             }
             guard ["apfs", "hfs", "msdos", "exfat"].contains(filesystem),
                   (info.f_flags & UInt32(MNT_LOCAL | MNT_REMOVABLE)) == UInt32(MNT_LOCAL | MNT_REMOVABLE) else { throw Failure.unsupportedDestination }
+
+            let (availableBytes, exceedsUInt64) = UInt64(info.f_bavail)
+                .multipliedReportingOverflow(by: UInt64(info.f_bsize))
+            guard exceedsUInt64 || availableBytes >= UInt64(bytes.count) else {
+                throw POSIXError(.ENOSPC)
+            }
         }
         let stage = ".dune-\(UUID().uuidString).partial"
         let fd = openat(directoryFD, stage, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC, 0o600)
