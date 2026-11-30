@@ -1,0 +1,59 @@
+Optional(Attributes: Application, 0x10778e080, pid: 62048, label: 'DUNE'
+Element subtree:
+ →Application, 0x10778e080, pid: 62048, label: 'DUNE'
+    Window, 0x10778ea80, {{0.0, 0.0}, {208.0, 248.0}}
+      Other, 0x10778d540, {{0.0, 0.0}, {208.0, 248.0}}
+        Other, 0x10778d400, {{0.0, 0.0}, {208.0, 248.0}}
+          Other, 0x10778de00, {{0.0, 0.0}, {208.0, 248.0}}
+            Other, 0x10778e440, {{0.0, 0.0}, {208.0, 248.0}}
+              NavigationBar, 0x10778ef80, {{0.0, 0.0}, {208.0, 62.0}}, identifier: '전체 운동'
+                Button, 0x10778ebc0, {{15.0, 18.0}, {35.0, 35.0}}, identifier: 'BackButton', label: '뒤로'
+                StaticText, 0x10778cf00, {{136.5, 35.5}, {56.5, 20.5}}, label: '전체 운동'
+              Other, 0x10778d040, {{0.0, 0.0}, {208.0, 248.0}}
+                Other, 0x10778c140, {{0.0, 0.0}, {208.0, 248.0}}
+                  Other, 0x10778f840, {{0.0, 0.0}, {208.0, 248.0}}
+                    Other, 0x10778da40, {{0.0, 0.0}, {208.0, 248.0}}
+                      Image, 0x10778cdc0, {{0.0, 0.0}, {208.0, 248.0}}, identifier: 'watch-quickstart-screen', label: 'WatchQuietHandArtwork'
+                      CollectionView, 0x10778d900, {{0.0, 0.0}, {208.0, 248.0}}, identifier: 'watch-quickstart-screen'
+                        Other, 0x10778d7c0, {{0.0, 0.0}, {208.0, 248.0}}
+                          Other, 0x10778d180, {{0.0, 0.0}, {208.0, 86.0}}
+                        Other, 0x10778d2c0, {{0.0, 0.0}, {208.0, 248.0}}
+                        Other, 0x10778d680, {{2.0, 62.0}, {204.0, 52.5}}
+                          TextField, 0x10778fe80, {{2.0, 62.0}, {204.0, 52.5}}, label: 'Search'
+                            Button, 0x10778cc80, {{169.0, 77.0}, {28.0, 22.5}}, identifier: 'AX_TextFieldSuggestionsButton', label: '목록'
+                        Cell, 0x10778fd40, {{2.0, 119.5}, {204.0, 56.0}}, label: '전체 운동, 전체 운동'
+                          Other, 0x10778fc00, {{2.0, 119.5}, {204.0, 56.0}}
+                            Other, 0x10778fac0, {{2.0, 119.5}, {204.0, 56.0}}
+                          Other, 0x10778f980, {{2.0, 119.5}, {204.0, 56.0}}
+                            Other, 0x10778c000, {{2.0, 119.5}, {204.0, 56.0}}
+                              Other, 0x10778ee40, {{2.0, 119.5}, {204.0, 56.0}}
+                                Button, 0x10778f200, {{2.0, 119.5}, {204.0, 56.0}}, identifier: 'watch-quickstart-category-picker', label: '전체 운동, 전체 운동'
+                                  StaticText, 0x10778e580, {{15.0, 128.8}, {56.5, 20.5}}, label: '전체 운동'
+                                  StaticText, 0x10778e800, {{15.0, 149.2}, {47.0, 17.0}}, label: '전체 운동'
+                        Other, 0x10778e6c0, {{0.0, 197.5}, {208.0, 18.5}}
+                          Other, 0x10778dcc0, {{0.0, 197.5}, {208.0, 18.5}}
+                            Other, 0x10778df40, {{0.0, 197.5}, {208.0, 18.5}}
+                              StaticText, 0x10778f700, {{15.0, 197.5}, {22.0, 17.0}}, identifier: 'watch-quickstart-section-recent', label: '최근'
+                        Cell, 0x10778f0c0, {{2.0, 216.0}, {204.0, 56.0}}, label: 'UI Test Squat, 3세트 · 8회 · 40.0kg'
+                          Other, 0x10778f340, {{9.4, 216.0}, {189.2, 51.9}}
+                            Other, 0x10778db80, {{9.4, 216.0}, {189.2, 51.9}}
+                          Other, 0x10773a6c0, {{9.4, 216.0}, {189.2, 51.9}}
+                            Other, 0x107795680, {{9.4, 216.0}, {189.2, 51.9}}
+                              Other, 0x107795900, {{9.4, 216.0}, {189.2, 51.9}}
+                                Button, 0x107796800, {{2.0, 216.0}, {204.0, 56.0}}, identifier: 'watch-quickstart-exercise-ui-test-squat', label: 'UI Test Squat, 3세트 · 8회 · 40.0kg'
+                                  StaticText, 0x107796580, {{62.3, 223.2}, {92.7, 19.0}}, label: 'UI Test Squat'
+                                  Image, 0x107796940, {{25.2, 229.0}, {26.0, 26.0}}, label: 'equipment.barbell'
+                                  StaticText, 0x107794500, {{62.3, 244.1}, {115.9, 16.7}}, label: '3세트 · 8회 · 40.0kg'
+    Window (Main), 0x1077948c0, {{200.0, 45.0}, {6.0, 46.0}}
+    Window, 0x107794dc0, {{0.0, 0.0}, {208.0, 248.0}}
+      StatusBar, 0x107794f00, {{0.0, 0.0}, {208.0, 38.0}}
+        Other, 0x107795040, {{0.0, 0.0}, {208.0, 38.0}}
+        Other, 0x107796a80, {{0.0, 0.0}, {208.0, 38.0}}
+Path to element:
+ →Application, 0x10778e080, pid: 62048, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve.watchkitapp'
+  Output: {
+    Application, 0x1077952c0, pid: 62048, label: 'DUNE'
+  }
+)

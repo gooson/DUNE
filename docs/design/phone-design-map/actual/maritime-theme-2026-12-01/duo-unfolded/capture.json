@@ -1,0 +1,339 @@
+{
+  "scope": "iPhone Duo duo-unfolded · two maritime themes · S01/T03/T04/A01/H01/L01 · light",
+  "status": "reviewed-native-host-capture",
+  "source_revision": "9b141d7fa",
+  "device": {
+    "name": "iPhone Duo",
+    "udid": "BA7A07AC-CBDD-46C8-AE4D-4406213BF7F3",
+    "os": "iOS 27.2 Simulator"
+  },
+  "active_display": "LCD-1",
+  "requested_hinge_angle_degrees": 180,
+  "numeric_hinge_angle_observed": null,
+  "posture_proof": {
+    "requested_hinge_angle_degrees": 180,
+    "numeric_hinge_angle_observed": null,
+    "observed_active_display_before": "LCD-1",
+    "observed_active_display_after": "LCD-1",
+    "display_id_before": 3,
+    "display_id_after": 3,
+    "native_size_before": [
+      2007,
+      2853
+    ],
+    "native_size_after": [
+      2007,
+      2853
+    ]
+  },
+  "proof_files": {
+    "posture": {
+      "file": "proof/posture.json",
+      "sha256": "25692004127ef135671955747fd7fd18c57a42f397021b9b03c43825381748fb"
+    },
+    "posture-before": {
+      "file": "proof/posture-before.png",
+      "sha256": "26fa73632020db5fce1076daf936eab2723f701e1c21280db13fde1ace7a998f"
+    },
+    "orientation-before": {
+      "file": "proof/orientation-before.json",
+      "sha256": "1a45afe187ae9a0ee5b4e327002a396899f083c07a526dd561b1ce93e3e54511"
+    },
+    "orientation-after": {
+      "file": "proof/orientation-after.json",
+      "sha256": "9f8e7545e955ec0e225d465cad1a16572efdcd26fb838128d0a704b7f820da41"
+    },
+    "display-before": {
+      "file": "proof/display-before.json",
+      "sha256": "886b2583778a61f98597ee15412a64e3f0f5f3ac2ab6f30881045cc2701235ba"
+    },
+    "display-after": {
+      "file": "proof/display-after.json",
+      "sha256": "e72512d338795ea334c531d0f85d4ee6ce22ab85257fccdea3f1306973f83d1a"
+    },
+    "host-checkpoints": {
+      "file": "proof/checkpoints.jsonl",
+      "sha256": "b59cdfbb4378ebcba15a9c3b0e8bf93fdd8502d38ccaec70ec2ec6a2b19fa818"
+    },
+    "host-runner": {
+      "file": "proof/runner-result.json",
+      "sha256": "976e08bb5648a101f5b40d714ccca6c617bba92862c348f854114e2c7b9ed6b6"
+    },
+    "host-captures": {
+      "file": "proof/captures.tsv",
+      "sha256": "0ec8d54f6153b029274e31f74794c94d297ca5a5490fc8499ed8eaca80e6a9c5"
+    }
+  },
+  "scheme": "DUNEUITests",
+  "test_plan": "DUNEUITests-DuoAudit",
+  "xcresult": ".deriveddata/maritime/Logs/Test/Test-DUNEUITests-2026.12.01_02-34-23-+0900.xcresult",
+  "runner_receipt": {
+    "schema_version": 1,
+    "status": "passed",
+    "target": "DUNEUITests",
+    "run_exit_status": 0,
+    "requested_selectors": [
+      "DUNEUITests/ArtistThemeNativeUITests/testCrimsonWakeLayouts",
+      "DUNEUITests/ArtistThemeNativeUITests/testQuietHandLayouts"
+    ],
+    "skipped_selectors": [],
+    "evidence_scope": {
+      "kind": "selector_execution",
+      "complete_test_inventory": false
+    },
+    "counts": {
+      "executed": 2,
+      "passed": 2,
+      "skipped": 0,
+      "failed": 0
+    },
+    "passed_cases": 2,
+    "failures": [],
+    "required_selectors_missing": [],
+    "log_path": "/private/tmp/maritime-duo-unfolded.log"
+  },
+  "host_capture_count": 12,
+  "captures": [
+    {
+      "theme": "crimsonWake",
+      "appearance": "light",
+      "screen": "T03",
+      "image": "crimsonWake/light/T03.png",
+      "preview": "previews/crimsonWake/light/T03.jpg",
+      "sha256": "83e07b1e99d43df52b2090f3152d76cef1ef344d0a6e42c6f4f18bc9284a1e7b",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "hierarchy": "ax/crimsonWake/light/T03.txt",
+      "hierarchy_sha256": "5661b74f3ccf134a9bd12beb05c8e60e0191ec367f88846fe9031b5b599fbc3c",
+      "host_action": "DUNE_VISUAL_AUDIT_READY Maritime crimsonWake T03 [DUNEUITests/ArtistThemeNativeUITests.swift:468] DEADLINE=1796060115.81398",
+      "source_revision": "9b141d7fa",
+      "test_identifier": "host-visual-audit",
+      "test_result": "host-captured",
+      "visual_review": "12-frame contact sheet inspected; no apparent clipping; contrast not measured",
+      "host_source_file": "002-2007x2853.png"
+    },
+    {
+      "theme": "crimsonWake",
+      "appearance": "light",
+      "screen": "T04",
+      "image": "crimsonWake/light/T04.png",
+      "preview": "previews/crimsonWake/light/T04.jpg",
+      "sha256": "033f922d374b66e757a2ee50f10d7f426c083f61f9b6383700d3917932b3c9d1",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "hierarchy": "ax/crimsonWake/light/T04.txt",
+      "hierarchy_sha256": "96147fcdcbf3c75b199a18e12def31068a56ddee36dc8b9daae7aa53c2cf2308",
+      "host_action": "DUNE_VISUAL_AUDIT_READY Maritime crimsonWake T04 [DUNEUITests/ArtistThemeNativeUITests.swift:468] DEADLINE=1796060122.3020968",
+      "source_revision": "9b141d7fa",
+      "test_identifier": "host-visual-audit",
+      "test_result": "host-captured",
+      "visual_review": "12-frame contact sheet inspected; no apparent clipping; contrast not measured",
+      "host_source_file": "003-2007x2853.png"
+    },
+    {
+      "theme": "crimsonWake",
+      "appearance": "light",
+      "screen": "A01",
+      "image": "crimsonWake/light/A01.png",
+      "preview": "previews/crimsonWake/light/A01.jpg",
+      "sha256": "ff7ca71a95a945f7eb45de5fc508d2cba75d2dd6bbae2f22a86e705a6c781938",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "hierarchy": "ax/crimsonWake/light/A01.txt",
+      "hierarchy_sha256": "0a55e4c22f46d3214b5413b8fd0bafe9d411c23c915e5eb197c79ec9a86b5b4b",
+      "host_action": "DUNE_VISUAL_AUDIT_READY Maritime crimsonWake A01 [DUNEUITests/ArtistThemeNativeUITests.swift:468] DEADLINE=1796060141.172378",
+      "source_revision": "9b141d7fa",
+      "test_identifier": "host-visual-audit",
+      "test_result": "host-captured",
+      "visual_review": "12-frame contact sheet inspected; no apparent clipping; contrast not measured",
+      "host_source_file": "006-2007x2853.png"
+    },
+    {
+      "theme": "crimsonWake",
+      "appearance": "light",
+      "screen": "H01",
+      "image": "crimsonWake/light/H01.png",
+      "preview": "previews/crimsonWake/light/H01.jpg",
+      "sha256": "66b83b815e9ac5e13467ea243035b93a7e9326b8836fec095c0fc1a69e87b0d2",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "hierarchy": "ax/crimsonWake/light/H01.txt",
+      "hierarchy_sha256": "3cf6312736bd4e233a4d54b2f29a84f168ac86d2e8a20138fcf15ae7bdc7f902",
+      "host_action": "DUNE_VISUAL_AUDIT_READY Maritime crimsonWake H01 [DUNEUITests/ArtistThemeNativeUITests.swift:468] DEADLINE=1796060154.8247108",
+      "source_revision": "9b141d7fa",
+      "test_identifier": "host-visual-audit",
+      "test_result": "host-captured",
+      "visual_review": "12-frame contact sheet inspected; no apparent clipping; contrast not measured",
+      "host_source_file": "008-2007x2853.png"
+    },
+    {
+      "theme": "crimsonWake",
+      "appearance": "light",
+      "screen": "L01",
+      "image": "crimsonWake/light/L01.png",
+      "preview": "previews/crimsonWake/light/L01.jpg",
+      "sha256": "39ac01c5f2210ac7cb8e1b78deda3ebc7afcae4585ba4473eb26a2538079ac32",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "hierarchy": "ax/crimsonWake/light/L01.txt",
+      "hierarchy_sha256": "026c6a88f489766e4c13274bd2e1c712256b8d8df2ecdc3170609af52c46e36a",
+      "host_action": "DUNE_VISUAL_AUDIT_READY Maritime crimsonWake L01 [DUNEUITests/ArtistThemeNativeUITests.swift:468] DEADLINE=1796060167.9580379",
+      "source_revision": "9b141d7fa",
+      "test_identifier": "host-visual-audit",
+      "test_result": "host-captured",
+      "visual_review": "12-frame contact sheet inspected; no apparent clipping; contrast not measured",
+      "host_source_file": "010-2007x2853.png"
+    },
+    {
+      "theme": "crimsonWake",
+      "appearance": "light",
+      "screen": "S01",
+      "image": "crimsonWake/light/S01.png",
+      "preview": "previews/crimsonWake/light/S01.jpg",
+      "sha256": "879cab99e66e185322b203c05c2c877b5a22c38c684ed3d0a0c19ac26279001d",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "hierarchy": "ax/crimsonWake/light/S01.txt",
+      "hierarchy_sha256": "a138cc73940617ff7a02814fbd66e7c385e0ee9b6476e5367a1dd9161dd1c2d3",
+      "host_action": "DUNE_VISUAL_AUDIT_READY Maritime crimsonWake S01 [DUNEUITests/ArtistThemeNativeUITests.swift:468] DEADLINE=1796060193.672093",
+      "source_revision": "9b141d7fa",
+      "test_identifier": "host-visual-audit",
+      "test_result": "host-captured",
+      "visual_review": "12-frame contact sheet inspected; no apparent clipping; contrast not measured",
+      "host_source_file": "014-2007x2853.png"
+    },
+    {
+      "theme": "quietHand",
+      "appearance": "light",
+      "screen": "T03",
+      "image": "quietHand/light/T03.png",
+      "preview": "previews/quietHand/light/T03.jpg",
+      "sha256": "f777314c16daf32ca7df565fb92f93b244711ba5dd0b9420506bb2e4a8a601db",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "hierarchy": "ax/quietHand/light/T03.txt",
+      "hierarchy_sha256": "4344eb1b364f362a392300e3b34b9a6b9b7eef71d92a70d39cee15dc8983ede9",
+      "host_action": "DUNE_VISUAL_AUDIT_READY Maritime quietHand T03 [DUNEUITests/ArtistThemeNativeUITests.swift:468] DEADLINE=1796060216.481101",
+      "source_revision": "9b141d7fa",
+      "test_identifier": "host-visual-audit",
+      "test_result": "host-captured",
+      "visual_review": "12-frame contact sheet inspected; no apparent clipping; contrast not measured",
+      "host_source_file": "017-2007x2853.png"
+    },
+    {
+      "theme": "quietHand",
+      "appearance": "light",
+      "screen": "T04",
+      "image": "quietHand/light/T04.png",
+      "preview": "previews/quietHand/light/T04.jpg",
+      "sha256": "b5f9505c6295e813e277a416a0da48c61874806239dd38fc01014e2e2a0a1c30",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "hierarchy": "ax/quietHand/light/T04.txt",
+      "hierarchy_sha256": "faa7c65f488aba6924dbc0cce3fd4d7ac8d9d8d221d40944e57db3e680d4e5d4",
+      "host_action": "DUNE_VISUAL_AUDIT_READY Maritime quietHand T04 [DUNEUITests/ArtistThemeNativeUITests.swift:468] DEADLINE=1796060222.952817",
+      "source_revision": "9b141d7fa",
+      "test_identifier": "host-visual-audit",
+      "test_result": "host-captured",
+      "visual_review": "12-frame contact sheet inspected; no apparent clipping; contrast not measured",
+      "host_source_file": "018-2007x2853.png"
+    },
+    {
+      "theme": "quietHand",
+      "appearance": "light",
+      "screen": "A01",
+      "image": "quietHand/light/A01.png",
+      "preview": "previews/quietHand/light/A01.jpg",
+      "sha256": "5a1bce8f21ec479fc952ef5f70d0fa35fb152b17cb16097f9ce8da80365a9de9",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "hierarchy": "ax/quietHand/light/A01.txt",
+      "hierarchy_sha256": "cf9e2c5aa946e4abba6d48f7c803c5c3ab3f7689c06841fcb98247fd4929458c",
+      "host_action": "DUNE_VISUAL_AUDIT_READY Maritime quietHand A01 [DUNEUITests/ArtistThemeNativeUITests.swift:468] DEADLINE=1796060241.5621061",
+      "source_revision": "9b141d7fa",
+      "test_identifier": "host-visual-audit",
+      "test_result": "host-captured",
+      "visual_review": "12-frame contact sheet inspected; no apparent clipping; contrast not measured",
+      "host_source_file": "021-2007x2853.png"
+    },
+    {
+      "theme": "quietHand",
+      "appearance": "light",
+      "screen": "H01",
+      "image": "quietHand/light/H01.png",
+      "preview": "previews/quietHand/light/H01.jpg",
+      "sha256": "9c86fdc52e22a50ff3c5f76a6713f68e664891b16cddc461ae7644305401c559",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "hierarchy": "ax/quietHand/light/H01.txt",
+      "hierarchy_sha256": "6d8fe813a682a8aaabd11aeae7f340536844c83672f59b61182da3e5e7c67d71",
+      "host_action": "DUNE_VISUAL_AUDIT_READY Maritime quietHand H01 [DUNEUITests/ArtistThemeNativeUITests.swift:468] DEADLINE=1796060255.280192",
+      "source_revision": "9b141d7fa",
+      "test_identifier": "host-visual-audit",
+      "test_result": "host-captured",
+      "visual_review": "12-frame contact sheet inspected; no apparent clipping; contrast not measured",
+      "host_source_file": "023-2007x2853.png"
+    },
+    {
+      "theme": "quietHand",
+      "appearance": "light",
+      "screen": "L01",
+      "image": "quietHand/light/L01.png",
+      "preview": "previews/quietHand/light/L01.jpg",
+      "sha256": "a797011b6156b64204c10b666087d42fe825836fc8965064dfd097345e19cd17",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "hierarchy": "ax/quietHand/light/L01.txt",
+      "hierarchy_sha256": "a6c4fbd0402486cefe99ab2678a2673a3d1a2a0ee3ce15394eba9405af496cf5",
+      "host_action": "DUNE_VISUAL_AUDIT_READY Maritime quietHand L01 [DUNEUITests/ArtistThemeNativeUITests.swift:468] DEADLINE=1796060268.32368",
+      "source_revision": "9b141d7fa",
+      "test_identifier": "host-visual-audit",
+      "test_result": "host-captured",
+      "visual_review": "12-frame contact sheet inspected; no apparent clipping; contrast not measured",
+      "host_source_file": "025-2007x2853.png"
+    },
+    {
+      "theme": "quietHand",
+      "appearance": "light",
+      "screen": "S01",
+      "image": "quietHand/light/S01.png",
+      "preview": "previews/quietHand/light/S01.jpg",
+      "sha256": "6b8328252f3c87871c40256eb48bc5dcdba0672c70daf621d095c0d2a73ed5c5",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "hierarchy": "ax/quietHand/light/S01.txt",
+      "hierarchy_sha256": "c18aad1f8fc011a8e26b9af3f34e38426793ea98d20a36b8cb9ccd9d425950ea",
+      "host_action": "DUNE_VISUAL_AUDIT_READY Maritime quietHand S01 [DUNEUITests/ArtistThemeNativeUITests.swift:468] DEADLINE=1796060294.239016",
+      "source_revision": "9b141d7fa",
+      "test_identifier": "host-visual-audit",
+      "test_result": "host-captured",
+      "visual_review": "12-frame contact sheet inspected; no apparent clipping; contrast not measured",
+      "host_source_file": "029-2007x2853.png"
+    }
+  ],
+  "limits": "Active panel and viewport are verified; numeric hinge-angle readback is unavailable in this Xcode runtime. Static frames do not prove animation timing."
+}

@@ -1,0 +1,406 @@
+Attributes: Application, 0x10620aa80, pid: 58154, label: 'DUNE'
+Element subtree:
+ →Application, 0x10620aa80, pid: 58154, label: 'DUNE'
+    Window (Main), 0x106209e00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106208a00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106208000, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x106208140, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x106208640, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x106208780, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x106208280, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1062083c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x106208500, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1062097c0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x106208b40, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x106209cc0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x106209680, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x10620a1c0, {{0.0, 62.0}, {402.0, 106.0}}, identifier: 'Activity'
+                              Other, 0x1062092c0, {{346.0, 66.0}, {36.0, 36.0}}
+                                Other, 0x10620a800, {{346.0, 66.0}, {36.0, 36.0}}
+                                  Button, 0x106209b80, {{350.3, 66.0}, {27.3, 36.0}}, identifier: 'activity-toolbar-add', label: 'Add'
+                              StaticText, 0x10620b980, {{16.0, 119.7}, {121.3, 40.7}}, label: 'Activity'
+                            Other, 0x106208f00, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10620ae40, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x10620b840, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x10620af80, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Image, 0x10620abc0, {{-0.3, -60.0}, {402.7, 934.0}}
+                                    ScrollView, 0x10620b700, {{0.0, 0.0}, {402.3, 874.0}}, identifier: 'activity-root-scroll'
+                                      Other, 0x10620b480, {{0.0, 0.0}, {402.3, 874.0}}
+                                        Other, 0x10620bac0, {{0.0, 0.0}, {402.3, 156.0}}
+                                        Other, 0x10620b0c0, {{0.0, 741.0}, {402.3, 133.0}}
+                                      Other, 0x10620b200, {{0.0, 0.0}, {402.3, 874.0}}
+                                        Other, 0x106208dc0, {{0.0, 741.0}, {402.3, 133.0}}
+                                      Other, 0x105c0cf00, {{0.0, 168.0}, {402.3, 5355.0}}
+                                        Button, 0x102e77700, {{36.0, 212.0}, {330.7, 166.0}}, identifier: 'activity-hero-readiness', label: 'READINESS, Training readiness 78, Moderate, Moderate, Normal training — HRV needs attention'
+                                          StaticText, 0x102e77340, {{36.0, 212.0}, {330.7, 44.0}}, identifier: 'card-navigation-header', label: 'READINESS'
+                                            StaticText, 0x102e77480, {{36.0, 212.0}, {330.7, 44.0}}, identifier: 'activity-hero-heading', label: 'READINESS'
+                                            Image, 0x102e77840, {{124.7, 228.7}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          Other, 0x102e770c0, {{36.0, 274.0}, {104.0, 104.0}}, identifier: 'activity-hero-ring', label: 'Training readiness 78, Moderate'
+                                            StaticText, 0x110720000, {{64.8, 304.5}, {46.3, 43.0}}, label: '78'
+                                          StaticText, 0x110720140, {{158.0, 293.0}, {88.3, 24.0}}, label: 'Moderate'
+                                          StaticText, 0x110720280, {{158.0, 321.0}, {160.3, 38.0}}, label: 'Normal training — HRV needs attention'
+                                        Other, 0x1107203c0, {{36.0, 396.0}, {330.7, 190.0}}, identifier: 'activity-hero-components'
+                                          Other, 0x110720500, {{36.0, 408.3}, {203.0, 49.0}}, identifier: 'activity-readiness-measurement-dates'
+                                            StaticText, 0x110720640, {{36.0, 408.3}, {113.3, 14.3}}, label: 'Measurement Dates'
+                                            StaticText, 0x110720780, {{36.0, 426.7}, {32.3, 30.7}}, label: 'HRV, Dec 1'
+                                              StaticText, 0x1107208c0, {{36.0, 426.7}, {24.7, 14.3}}, label: 'HRV'
+                                              StaticText, 0x110720a00, {{36.0, 443.0}, {32.3, 14.3}}, label: 'Dec 1'
+                                            StaticText, 0x110720b40, {{84.3, 426.7}, {106.3, 30.7}}, label: 'Resting Heart Rate, Dec 1'
+                                              StaticText, 0x110720c80, {{84.3, 426.7}, {106.3, 14.3}}, label: 'Resting Heart Rate'
+                                              StaticText, 0x110720dc0, {{84.3, 443.0}, {32.3, 14.3}}, label: 'Dec 1'
+                                            StaticText, 0x110720f00, {{206.7, 426.7}, {32.3, 30.7}}, label: 'Sleep, Dec 1'
+                                              StaticText, 0x110721040, {{206.7, 426.7}, {32.0, 14.3}}, label: 'Sleep'
+                                              StaticText, 0x110721180, {{206.7, 443.0}, {32.3, 14.3}}, label: 'Dec 1'
+                                          StaticText, 0x1107212c0, {{36.0, 469.3}, {174.7, 14.3}}, label: 'Component scores · out of 100'
+                                          StaticText, 0x110721400, {{36.0, 495.7}, {330.7, 18.0}}, label: 'HRV, 54, /100'
+                                            StaticText, 0x110721540, {{36.0, 497.5}, {24.7, 14.3}}, label: 'HRV'
+                                            Other, 0x110721680, {{108.0, 501.3}, {182.7, 7.0}}
+                                            StaticText, 0x1107217c0, {{320.7, 495.7}, {19.3, 18.0}}, label: '54'
+                                            StaticText, 0x110721900, {{342.0, 499.7}, {24.7, 13.3}}, label: '/100'
+                                          StaticText, 0x110721a40, {{36.0, 525.7}, {330.7, 18.0}}, label: 'Sleep, 82, /100'
+                                            StaticText, 0x110721b80, {{36.0, 527.5}, {32.0, 14.3}}, label: 'Sleep'
+                                            Other, 0x110721cc0, {{108.0, 531.3}, {182.7, 7.0}}
+                                            StaticText, 0x110721e00, {{320.7, 525.7}, {19.3, 18.0}}, label: '82'
+                                            StaticText, 0x110721f40, {{342.0, 529.7}, {24.7, 13.3}}, label: '/100'
+                                          StaticText, 0x110722080, {{36.0, 555.7}, {330.7, 18.0}}, label: 'Recovery, 91, /100'
+                                            StaticText, 0x1107221c0, {{36.0, 557.5}, {52.7, 14.3}}, label: 'Recovery'
+                                            Other, 0x110722300, {{108.0, 561.3}, {182.7, 7.0}}
+                                            StaticText, 0x110722440, {{320.7, 555.7}, {19.3, 18.0}}, label: '91'
+                                            StaticText, 0x110722580, {{342.0, 559.7}, {24.7, 13.3}}, label: '/100'
+                                        Button, 0x1107226c0, {{36.0, 604.0}, {330.7, 44.0}}, identifier: 'activity-hero-history-disclosure', label: 'Readiness History and Evidence', value: Collapsed
+                                          StaticText, 0x110722800, {{36.0, 618.8}, {188.7, 14.3}}, label: 'Readiness History and Evidence'
+                                          Image, 0x110722940, {{354.7, 623.0}, {10.7, 6.3}}, identifier: 'chevron.down', label: 'Go Down'
+                                        Other, 0x110722a80, {{15.7, 684.0}, {371.0, 413.3}}, identifier: 'activity-section-musclemap'
+                                          Other, 0x110722bc0, {{15.7, 684.0}, {371.0, 413.3}}
+                                          Button, 0x110722d00, {{35.7, 700.0}, {331.0, 44.0}}, identifier: 'activity-musclemap-detail-link', label: 'Muscle Map'
+                                            Image, 0x110722e40, {{43.7, 714.0}, {7.0, 16.3}}, identifier: 'figure.stand', label: 'Figure Standing Upright'
+                                            StaticText, 0x110722f80, {{56.8, 713.0}, {86.0, 18.0}}, label: 'Muscle Map'
+                                            Image, 0x1107230c0, {{149.0, 717.7}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x110723200, {{31.8, 762.8}, {78.0, 30.3}}, label: 'All 13 muscle groups ready'
+                                          Button, 0x110723340, {{118.0, 756.0}, {43.7, 44.0}}, identifier: 'activity-muscle-map-algorithm-info', label: 'About Muscle Map'
+                                          SegmentedControl, 0x110723480, {{210.7, 762.7}, {160.0, 31.0}}, identifier: 'activity-muscle-map-mode'
+                                            Button, 0x1107235c0, {{210.7, 762.7}, {80.0, 32.0}}, label: 'Recovery', Selected
+                                            Button, 0x110723700, {{290.7, 762.7}, {80.0, 32.0}}, label: 'Sets'
+                                          Button, 0x110723840, {{108.7, 862.0}, {56.7, 16.0}}, identifier: 'musclemap-body-front-shoulders'
+                                          Button, 0x110723980, {{118.7, 864.3}, {36.6, 20.0}}, identifier: 'musclemap-body-front-chest'
+                                          Button, 0x110723ac0, {{123.6, 858.1}, {26.9, 5.7}}, identifier: 'musclemap-body-front-traps'
+                                          Button, 0x110723c00, {{236.9, 863.2}, {56.6, 14.9}}, identifier: 'musclemap-body-back-shoulders'
+                                          Button, 0x110723d40, {{243.9, 865.2}, {42.8, 15.2}}, identifier: 'musclemap-body-back-lats'
+                                          Button, 0x110723e80, {{251.6, 861.0}, {27.3, 29.6}}, identifier: 'musclemap-body-back-traps'
+                                          Button, 0x110724000, {{106.5, 879.1}, {60.9, 14.9}}, identifier: 'musclemap-body-front-biceps'
+                                          Button, 0x110724140, {{109.7, 875.5}, {54.7, 22.0}}, identifier: 'musclemap-body-front-triceps'
+                                          Button, 0x110724280, {{237.3, 875.0}, {55.9, 12.1}}, identifier: 'musclemap-body-back-triceps'
+                                          Button, 0x1107243c0, {{97.2, 894.4}, {79.5, 31.1}}, identifier: 'musclemap-body-front-forearms'
+                                          Button, 0x110724500, {{127.7, 891.8}, {18.7, 16.4}}, identifier: 'musclemap-body-front-core'
+                                          Button, 0x110724640, {{226.9, 900.3}, {76.8, 26.0}}, identifier: 'musclemap-body-back-forearms'
+                                          Button, 0x110724780, {{248.4, 892.5}, {33.6, 25.7}}, identifier: 'musclemap-body-back-back'
+                                          Button, 0x1107248c0, {{116.9, 922.3}, {40.3, 45.2}}, identifier: 'musclemap-body-front-quadriceps'
+                                          Button, 0x110724a00, {{247.2, 917.1}, {36.0, 24.1}}, identifier: 'musclemap-body-back-glutes'
+                                          Button, 0x110724b40, {{247.4, 937.9}, {35.7, 39.3}}, identifier: 'musclemap-body-back-hamstrings'
+                                          Button, 0x110724c80, {{118.0, 978.8}, {38.0, 37.6}}, identifier: 'musclemap-body-front-calves'
+                                          Button, 0x110724dc0, {{246.2, 972.8}, {38.1, 30.3}}, identifier: 'musclemap-body-back-calves'
+                                          StaticText, 0x110724f00, {{31.8, 1068.0}, {55.7, 13.3}}, identifier: 'activity-muscle-map-legend-recovery', label: 'Recovered'
+                                          StaticText, 0x110725040, {{324.8, 1068.0}, {45.7, 13.3}}, identifier: 'activity-muscle-map-legend-recovery', label: 'Fatigued'
+                                        Button, 0x110725180, {{36.0, 1129.3}, {330.7, 44.0}}, identifier: 'activity-injuryrisk-detail-link', label: 'Training Burden Check'
+                                          Image, 0x1107252c0, {{44.0, 1143.7}, {12.3, 15.0}}, identifier: 'shield.checkered', label: 'Shield With A Checkered Pattern'
+                                          StaticText, 0x110725400, {{62.2, 1142.3}, {162.3, 18.0}}, identifier: 'activity-section-injuryrisk', label: 'Training Burden Check'
+                                          Image, 0x110725540, {{231.0, 1147.0}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                        Button, 0x110725680, {{32.0, 1185.3}, {338.7, 338.0}}, identifier: 'activity-injuryrisk-detail-content', label: '3, Low Risk, Training safely — keep it up, Training records · assessment context, Strength Volume, 6,360 kg, Consecutive Training, 3 days, Muscle Recovery, Recovered, These records provide context; they are not all risk factors., 1 active injury'
+                                          Other, 0x1107257c0, {{32.0, 1185.3}, {338.7, 338.0}}
+                                          StaticText, 0x110725900, {{66.8, 1212.5}, {18.0, 33.7}}, label: '3'
+                                          StaticText, 0x110725a40, {{115.8, 1212.2}, {63.0, 18.0}}, label: 'Low Risk'
+                                          StaticText, 0x110725b80, {{115.8, 1232.2}, {155.0, 14.3}}, label: 'Training safely — keep it up'
+                                          StaticText, 0x110725cc0, {{47.8, 1269.3}, {215.0, 14.3}}, label: 'Training records · assessment context'
+                                          StaticText, 0x110725e00, {{47.8, 1295.7}, {306.8, 40.7}}, label: 'Strength Volume, 6,360 kg'
+                                            StaticText, 0x110725f40, {{49.3, 1300.0}, {118.5, 14.3}}, label: 'Strength Volume'
+                                            Image, 0x110726080, {{49.3, 1301.7}, {15.0, 11.0}}, identifier: 'chart.bar.fill', label: 'Chart Column'
+                                            StaticText, 0x1107261c0, {{47.8, 1318.3}, {64.3, 18.0}}, label: '6,360 kg'
+                                          StaticText, 0x110726300, {{47.8, 1348.3}, {306.8, 40.7}}, label: 'Consecutive Training, 3 days'
+                                            StaticText, 0x110726440, {{49.3, 1352.7}, {139.8, 14.3}}, label: 'Consecutive Training'
+                                            Image, 0x110726580, {{49.3, 1354.3}, {12.0, 11.0}}, identifier: 'calendar', label: 'Calendar'
+                                            StaticText, 0x1107266c0, {{47.8, 1371.0}, {47.3, 18.0}}, label: '3 days'
+                                          StaticText, 0x110726800, {{47.8, 1401.0}, {306.8, 41.7}}, label: 'Muscle Recovery, Recovered'
+                                            StaticText, 0x110726940, {{49.3, 1406.1}, {111.2, 14.3}}, label: 'Muscle Recovery'
+                                            Image, 0x110726a80, {{49.3, 1406.3}, {5.7, 13.3}}, identifier: 'figure.stand', label: 'Figure Standing Upright'
+                                            StaticText, 0x110726bc0, {{47.8, 1424.7}, {75.7, 18.0}}, label: 'Recovered'
+                                          StaticText, 0x110726d00, {{47.8, 1454.7}, {247.7, 26.3}}, label: 'These records provide context; they are not all risk factors.'
+                                          Image, 0x110726e40, {{50.0, 1494.3}, {12.0, 12.0}}, identifier: 'bandage', label: 'Adhesive Bandage Strip'
+                                          StaticText, 0x110726f80, {{67.8, 1493.0}, {77.3, 14.3}}, label: '1 active injury'
+                                        Image, 0x1107270c0, {{43.3, 1572.7}, {13.7, 17.0}}, identifier: 'sparkles', label: 'Sparkle'
+                                        StaticText, 0x110727200, {{62.2, 1572.2}, {141.3, 18.0}}, identifier: 'activity-section-suggested', label: 'Suggested Workout'
+                                        Image, 0x110727340, {{45.7, 1614.7}, {14.3, 14.7}}, identifier: 'magnifyingglass', label: 'Search'
+                                        TextField, 0x110727480, {{69.7, 1611.0}, {289.0, 22.0}}, identifier: 'activity-exercise-search', placeholderValue: 'Search exercises'
+                                        SegmentedControl, 0x1107275c0, {{48.0, 1665.0}, {306.7, 31.0}}
+                                          Button, 0x110727700, {{48.0, 1665.0}, {153.3, 32.0}}, label: 'Gym', Selected
+                                          Button, 0x110727840, {{201.3, 1665.0}, {153.3, 32.0}}, label: 'Home'
+                                        Button, 0x110727980, {{48.0, 1704.0}, {306.7, 14.3}}, identifier: 'activity-recommendation-equipment-info', label: 'Equipment, 24 selected'
+                                          Image, 0x110727ac0, {{49.3, 1706.7}, {15.0, 9.0}}, identifier: 'dumbbell.fill', label: 'Dumbbell Weight, Filled'
+                                          StaticText, 0x110727c00, {{69.5, 1704.0}, {63.3, 14.3}}, label: 'Equipment'
+                                          StaticText, 0x110727d40, {{280.5, 1704.5}, {62.0, 13.3}}, label: '24 selected'
+                                          Image, 0x110727e80, {{348.7, 1706.7}, {5.3, 9.3}}, identifier: 'chevron.right', label: 'Forward'
+                                        StaticText, 0x110728000, {{55.8, 1760.3}, {54.3, 13.3}}, label: 'Shoulders'
+                                        StaticText, 0x110728140, {{130.2, 1760.3}, {36.3, 13.3}}, label: 'Biceps'
+                                        StaticText, 0x110728280, {{186.5, 1760.3}, {50.7, 13.3}}, label: 'Forearms'
+                                        StaticText, 0x1107283c0, {{31.8, 2120.7}, {118.3, 14.3}}, label: 'Suggested Routines'
+                                        ScrollView, 0x110728500, {{32.0, 2143.0}, {338.7, 83.3}}
+                                          Other, 0x110728640, {{32.0, 2143.0}, {244.0, 83.3}}
+                                            Button, 0x110728780, {{257.7, 2153.0}, {8.0, 12.7}}, identifier: 'activity-recommended-routine-card', label: 'Save as Template'
+                                            Button, 0x1107288c0, {{32.0, 2144.0}, {244.0, 81.3}}, identifier: 'activity-recommended-routine-card', label: 'Morning Walking 4min, 4x, ~4min, Walking'
+                                              Other, 0x110728a00, {{32.0, 2144.0}, {244.0, 81.3}}
+                                              Image, 0x110728b40, {{45.7, 2157.3}, {15.7, 19.0}}, identifier: 'sparkles', label: 'Sparkle'
+                                              StaticText, 0x110728c80, {{67.0, 2157.8}, {159.7, 18.0}}, label: 'Morning Walking 4min'
+                                              StaticText, 0x110728dc0, {{45.3, 2181.7}, {36.0, 14.3}}, label: '4x'
+                                              Image, 0x110728f00, {{45.3, 2183.3}, {12.7, 10.7}}, identifier: 'repeat', label: 'Repeat 1'
+                                              Image, 0x110729040, {{90.3, 2182.7}, {12.0, 12.0}}, identifier: 'clock', label: 'Clock'
+                                              StaticText, 0x110729180, {{90.3, 2181.7}, {57.0, 14.3}}, label: '~4min'
+                                              StaticText, 0x1107292c0, {{44.0, 2200.1}, {41.3, 13.3}}, label: 'Walking'
+                                        StaticText, 0x110729400, {{31.8, 2234.4}, {61.0, 14.3}}, label: 'Templates'
+                                        ScrollView, 0x110729540, {{32.0, 2256.7}, {338.7, 85.7}}
+                                          Other, 0x110729680, {{32.0, 2256.7}, {496.0, 85.7}}
+                                            Button, 0x1107297c0, {{32.0, 2257.7}, {244.0, 83.7}}, label: 'Codex Circuit Builder, 2 exercises, Squat, Bench Press'
+                                              Other, 0x110729900, {{32.0, 2257.7}, {244.0, 83.7}}
+                                              Image, 0x110729a40, {{46.0, 2271.0}, {14.0, 21.3}}, identifier: 'list.clipboard.fill', label: 'List On A Clipboard, Filled'
+                                              StaticText, 0x110729b80, {{66.0, 2272.7}, {151.0, 18.0}}, label: 'Codex Circuit Builder'
+                                              Image, 0x110729cc0, {{254.0, 2276.3}, {9.7, 11.0}}, identifier: 'play.fill', label: 'Play'
+                                              StaticText, 0x110729e00, {{44.0, 2297.7}, {63.7, 14.3}}, label: '2 exercises'
+                                              StaticText, 0x110729f40, {{44.0, 2316.0}, {102.3, 13.3}}, label: 'Squat, Bench Press'
+                                            Button, 0x11072a080, {{284.0, 2257.7}, {244.0, 83.7}}, label: 'Codex Strength Starter, 1 exercises, Bench Press'
+                                              Other, 0x11072a1c0, {{284.0, 2257.7}, {244.0, 83.7}}
+                                              Image, 0x11072a300, {{298.0, 2271.0}, {14.0, 21.3}}, identifier: 'list.clipboard.fill', label: 'List On A Clipboard, Filled'
+                                              StaticText, 0x11072a440, {{318.0, 2272.7}, {166.0, 18.0}}, label: 'Codex Strength Starter'
+                                              Image, 0x11072a580, {{506.0, 2276.3}, {9.7, 11.0}}, identifier: 'play.fill', label: 'Play'
+                                              StaticText, 0x11072a6c0, {{296.0, 2297.7}, {62.0, 14.3}}, label: '1 exercises'
+                                              StaticText, 0x11072a800, {{296.0, 2316.0}, {65.3, 13.3}}, label: 'Bench Press'
+                                        Button, 0x11072a940, {{32.0, 2350.3}, {338.7, 70.3}}, identifier: 'activity-ai-workout-builder', label: 'AI Workout Builder, Describe your ideal workout in natural language and get a ready-to-use template instantly.'
+                                          Other, 0x11072aa80, {{32.0, 2350.3}, {338.7, 70.3}}
+                                          StaticText, 0x11072abc0, {{70.7, 2362.3}, {288.0, 18.0}}, identifier: 'card-navigation-header', label: 'AI Workout Builder'
+                                            StaticText, 0x11072ad00, {{70.7, 2362.3}, {288.0, 18.0}}, label: 'AI Workout Builder'
+                                            Image, 0x11072ae40, {{210.3, 2367.0}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          Image, 0x11072af80, {{45.3, 2371.3}, {15.3, 15.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                          StaticText, 0x11072b0c0, {{70.5, 2382.4}, {281.0, 13.3}}, label: 'Describe your ideal workout in natural language and get a ready-to-use template instantly.'
+                                        Button, 0x11072b200, {{31.8, 2428.7}, {74.7, 14.3}}, label: 'All Exercises'
+                                        Button, 0x11072b340, {{36.0, 2491.0}, {330.7, 44.0}}, identifier: 'activity-recent-seeall', label: 'Recent Workouts'
+                                          Image, 0x11072b480, {{41.7, 2505.7}, {16.7, 15.0}}, identifier: 'clock.arrow.circlepath', label: 'Clock With A Circular Arrow'
+                                          StaticText, 0x11072b5c0, {{63.5, 2504.1}, {122.0, 18.0}}, identifier: 'activity-section-recent', label: 'Recent Workouts'
+                                          Image, 0x11072b700, {{192.0, 2508.7}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                        Button, 0x11072b840, {{32.0, 2547.0}, {338.7, 95.7}}, identifier: 'activity-recent-workout-1E99FDE2-1081-4076-9599-0E0E7AF3C295', label: '바벨 벤치프레스, Tuesday 12:00 AM, 3 sets · 60kg · 30 reps, Chest, Triceps, 30 min, ~200 kcal'
+                                          Other, 0x11072b980, {{32.0, 2547.0}, {338.7, 95.7}}
+                                          StaticText, 0x11072bac0, {{83.8, 2559.1}, {95.0, 18.0}}, label: '바벨 벤치프레스'
+                                          Image, 0x11072bc00, {{44.0, 2581.0}, {28.0, 28.0}}, label: 'Equipment/equipment.barbell'
+                                          StaticText, 0x11072bd40, {{83.8, 2581.1}, {102.3, 14.3}}, label: 'Tuesday 12:00 AM'
+                                          StaticText, 0x11072be80, {{309.8, 2577.7}, {48.7, 18.0}}, label: '30 min'
+                                          StaticText, 0x110718000, {{83.8, 2599.4}, {127.3, 14.3}}, label: '3 sets · 60kg · 30 reps'
+                                          StaticText, 0x110718140, {{302.5, 2597.7}, {56.0, 14.3}}, label: '~200 kcal'
+                                          StaticText, 0x110718280, {{87.8, 2618.7}, {26.3, 11.0}}, label: 'Chest'
+                                          StaticText, 0x1107183c0, {{124.2, 2618.7}, {33.3, 11.0}}, label: 'Triceps'
+                                        Button, 0x110718500, {{32.0, 2650.7}, {338.7, 95.7}}, identifier: 'activity-recent-workout-74406E7C-DDE9-4D2F-8CEE-0E6B9B1C81A8', label: '바벨 스쿼트, Monday 12:00 AM, 3 sets · 80kg · 27 reps, Quads, Glutes, 40 min, ~250 kcal'
+                                          Other, 0x110718640, {{32.0, 2650.7}, {338.7, 95.7}}
+                                          StaticText, 0x110718780, {{83.8, 2662.7}, {69.0, 18.0}}, label: '바벨 스쿼트'
+                                          Image, 0x1107188c0, {{44.0, 2684.7}, {28.0, 28.0}}, label: 'Equipment/equipment.barbell'
+                                          StaticText, 0x110718a00, {{83.8, 2684.7}, {100.0, 14.3}}, label: 'Monday 12:00 AM'
+                                          StaticText, 0x110718b40, {{309.8, 2681.4}, {48.7, 18.0}}, label: '40 min'
+                                          StaticText, 0x110718c80, {{83.8, 2703.1}, {126.3, 14.3}}, label: '3 sets · 80kg · 27 reps'
+                                          StaticText, 0x110718dc0, {{302.5, 2701.4}, {56.0, 14.3}}, label: '~250 kcal'
+                                          StaticText, 0x110718f00, {{87.8, 2722.4}, {29.0, 11.0}}, label: 'Quads'
+                                          StaticText, 0x110719040, {{126.8, 2722.4}, {29.3, 11.0}}, label: 'Glutes'
+                                        Button, 0x110719180, {{32.0, 2754.3}, {338.7, 26.0}}, identifier: 'activity-recent-earlier', label: 'Earlier Workouts'
+                                          StaticText, 0x1107192c0, {{32.0, 2754.3}, {338.7, 26.0}}, label: 'Earlier Workouts'
+                                          Image, 0x110719400, {{363.0, 2761.3}, {7.0, 12.0}}, identifier: 'collapsed'
+                                        Button, 0x110719540, {{36.0, 2828.3}, {282.7, 44.0}}, identifier: 'activity-section-pr', label: 'Personal Records'
+                                          Image, 0x110719680, {{44.0, 2842.3}, {14.3, 16.3}}, identifier: 'trophy.fill', label: 'Trophy Cup, Filled'
+                                          StaticText, 0x1107197c0, {{64.2, 2841.4}, {125.0, 18.0}}, label: 'Personal Records'
+                                          Image, 0x110719900, {{195.7, 2846.0}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                        Button, 0x110719a40, {{322.7, 2828.3}, {44.0, 44.0}}, identifier: 'activity-pr-info', label: 'Info'
+                                        Button, 0x110719b80, {{32.0, 2884.3}, {338.7, 454.3}}, identifier: 'activity-section-pr-content', label: 'Lv 1, 5 badges, 100 pts'
+                                          Other, 0x110719cc0, {{32.0, 2884.3}, {338.7, 454.3}}
+                                          StaticText, 0x110719e00, {{57.0, 2904.5}, {43.5, 14.3}}, label: 'Lv 1'
+                                          Image, 0x110719f40, {{57.0, 2905.3}, {12.3, 12.3}}, identifier: 'star.circle.fill', label: 'Favorite'
+                                          Image, 0x11071a080, {{118.0, 2901.3}, {10.3, 12.3}}, identifier: 'medal.fill', label: 'Medal, Filled'
+                                          StaticText, 0x11071a1c0, {{118.0, 2901.1}, {68.5, 13.3}}, label: '5 badges'
+                                          StaticText, 0x11071a300, {{194.5, 2900.4}, {41.0, 13.3}}, label: '100 pts'
+                                          Other, 0x11071a440, {{0.0, 0.0}, {0.0, 0.0}}
+                                        Button, 0x11071a580, {{36.0, 3386.7}, {330.7, 44.0}}, identifier: 'activity-section-achievement', label: 'Achievement History'
+                                          Image, 0x11071a6c0, {{44.0, 3400.3}, {14.3, 16.7}}, identifier: 'medal.fill', label: 'Medal, Filled'
+                                          StaticText, 0x11071a800, {{64.2, 3399.8}, {149.0, 18.0}}, label: 'Achievement History'
+                                          Image, 0x11071a940, {{219.7, 3404.3}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                        Button, 0x11071aa80, {{32.0, 3442.7}, {338.7, 137.0}}, identifier: 'activity-section-achievement-content', label: 'Milestone Reached, Running: 5K, November 30, 2026, New Badge Unlocked, Running: 5K, November 30, 2026, Personal Record Updated, Running: Fastest Pace, November 30, 2026'
+                                          Other, 0x11071abc0, {{32.0, 3442.7}, {338.7, 137.0}}
+                                          Image, 0x11071ad00, {{50.3, 3459.7}, {11.0, 11.0}}, identifier: 'flag.checkered.circle.fill', label: 'Checkered Flag In A Filled Circle'
+                                          StaticText, 0x11071ae40, {{67.8, 3458.8}, {111.7, 14.3}}, label: 'Milestone Reached'
+                                          StaticText, 0x11071af80, {{249.8, 3458.8}, {104.7, 13.3}}, label: 'November 30, 2026'
+                                          StaticText, 0x11071b0c0, {{67.8, 3475.1}, {63.7, 13.3}}, label: 'Running: 5K'
+                                          Image, 0x11071b200, {{50.7, 3497.3}, {10.3, 12.3}}, identifier: 'medal.fill', label: 'Medal, Filled'
+                                          StaticText, 0x11071b340, {{67.8, 3496.5}, {125.3, 14.3}}, label: 'New Badge Unlocked'
+                                          StaticText, 0x11071b480, {{249.8, 3496.5}, {104.7, 13.3}}, label: 'November 30, 2026'
+                                          StaticText, 0x11071b5c0, {{67.8, 3512.8}, {63.7, 13.3}}, label: 'Running: 5K'
+                                          Image, 0x11071b700, {{50.7, 3535.0}, {10.7, 12.0}}, identifier: 'trophy.fill', label: 'Trophy Cup, Filled'
+                                          StaticText, 0x11071b840, {{67.8, 3534.1}, {150.0, 14.3}}, label: 'Personal Record Updated'
+                                          StaticText, 0x11071b980, {{249.8, 3534.1}, {104.7, 13.3}}, label: 'November 30, 2026'
+                                          StaticText, 0x11071bac0, {{67.8, 3550.5}, {116.0, 13.3}}, label: 'Running: Fastest Pace'
+                                        Button, 0x11071bc00, {{36.0, 3627.7}, {330.7, 44.0}}, identifier: 'activity-section-weeklystats', label: 'Weekly Training'
+                                          Image, 0x11071bd40, {{44.0, 3642.7}, {18.7, 14.0}}, identifier: 'chart.bar.fill', label: 'Chart Column'
+                                          StaticText, 0x11071be80, {{68.5, 3640.8}, {113.7, 18.0}}, label: 'Weekly Training'
+                                          Image, 0x110944000, {{188.7, 3645.3}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                        Button, 0x110944140, {{36.0, 3925.7}, {330.7, 44.0}}, identifier: 'activity-weeklyreport-detail-link', label: 'Weekly Report'
+                                          Image, 0x110944280, {{44.0, 3939.7}, {12.3, 16.0}}, identifier: 'doc.text', label: 'Plain Text Document'
+                                          StaticText, 0x1109443c0, {{62.2, 3938.8}, {104.3, 18.0}}, identifier: 'activity-section-weeklyreport', label: 'Weekly Report'
+                                          Image, 0x110944500, {{173.0, 3943.3}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                        Button, 0x110944640, {{32.0, 3981.7}, {338.7, 406.3}}, identifier: 'activity-weeklyreport-detail-content', label: 'Weekly Report, Nov 24, –, Dec 1, Period Strength Volume, 6,360, kg, 4, Sessions, 4, Days, 124, Total Minutes, You completed 4 sessions this week, with 4 out of 7 days active—great consistency! The total volume was 6360 kg, with your back, hamstrings, and glutes showing strong effort. Keep up the good work—you’re making steady progress!, Primary Muscles, Back, Hamstrings, Glutes, 3-day workout streak, Trained 4 of 7 days'
+                                          Other, 0x110944780, {{32.0, 3981.7}, {338.7, 406.3}}
+                                          StaticText, 0x1109448c0, {{47.8, 3997.8}, {104.3, 18.0}}, label: 'Weekly Report'
+                                          StaticText, 0x110944a00, {{47.8, 4027.8}, {40.7, 14.3}}, label: 'Nov 24'
+                                          StaticText, 0x110944b40, {{88.5, 4027.8}, {7.3, 14.3}}, label: '–'
+                                          StaticText, 0x110944c80, {{95.8, 4027.8}, {31.3, 14.3}}, label: 'Dec 1'
+                                          StaticText, 0x110944dc0, {{59.8, 4066.1}, {134.0, 14.3}}, label: 'Period Strength Volume'
+                                          StaticText, 0x110944f00, {{59.8, 4084.5}, {82.3, 33.7}}, identifier: 'activity-report-volume-value', label: '6,360'
+                                          StaticText, 0x110945040, {{146.2, 4099.8}, {13.7, 14.3}}, label: 'kg'
+                                          StaticText, 0x110945180, {{47.8, 4142.1}, {12.7, 24.0}}, label: '4'
+                                          StaticText, 0x1109452c0, {{152.7, 4142.1}, {12.7, 24.0}}, label: '4'
+                                          StaticText, 0x110945400, {{257.6, 4142.1}, {38.0, 24.0}}, label: '124'
+                                          StaticText, 0x110945540, {{47.8, 4168.1}, {50.3, 14.3}}, label: 'Sessions'
+                                          StaticText, 0x110945680, {{152.7, 4168.1}, {28.0, 14.3}}, label: 'Days'
+                                          StaticText, 0x1109457c0, {{257.6, 4168.1}, {76.0, 14.3}}, label: 'Total Minutes'
+                                          StaticText, 0x110945900, {{47.8, 4194.5}, {306.7, 78.3}}, label: 'You completed 4 sessions this week, with 4 out of 7 days active—great consistency! The total volume was 6360 kg, with your back, hamstrings, and glutes showing strong effort. Keep up the good work—you’re making steady progress!'
+                                          StaticText, 0x110945a40, {{47.8, 4284.8}, {93.7, 14.3}}, label: 'Primary Muscles'
+                                          StaticText, 0x110945b80, {{55.8, 4307.1}, {28.7, 14.3}}, label: 'Back'
+                                          StaticText, 0x110945cc0, {{104.5, 4307.1}, {67.0, 14.3}}, label: 'Hamstrings'
+                                          StaticText, 0x110945e00, {{191.5, 4307.1}, {37.7, 14.3}}, label: 'Glutes'
+                                          Image, 0x110945f40, {{49.0, 4338.3}, {10.0, 13.0}}, identifier: 'flame.fill', label: 'Flame'
+                                          StaticText, 0x110946080, {{49.0, 4338.3}, {139.5, 14.5}}, label: '3-day workout streak'
+                                          StaticText, 0x1109461c0, {{49.3, 4356.8}, {129.2, 14.3}}, label: 'Trained 4 of 7 days'
+                                          Image, 0x110946300, {{49.3, 4358.0}, {15.0, 13.0}}, identifier: 'calendar.badge.checkmark', label: 'Calendar With A Checkmark Badge'
+                                        Button, 0x110946440, {{36.0, 4436.0}, {282.7, 44.0}}, identifier: 'activity-section-consistency', label: 'Workout Consistency'
+                                          Image, 0x110946580, {{43.3, 4450.0}, {12.3, 16.0}}, identifier: 'flame.fill', label: 'Flame'
+                                          StaticText, 0x1109466c0, {{60.8, 4449.1}, {152.7, 18.0}}, label: 'Workout Consistency'
+                                          Image, 0x110946800, {{220.0, 4453.7}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                        Button, 0x110946940, {{322.7, 4436.0}, {44.0, 44.0}}, identifier: 'activity-consistency-info', label: 'Info'
+                                        Button, 0x110946a80, {{32.0, 4492.0}, {338.7, 142.7}}, identifier: 'activity-section-consistency-content', label: 'Monthly Workout Goal, 1/16, Monthly Workout Goal, Current Streak, 3, days, Best Streak, 3, days', value: 1 of 16 days
+                                          Other, 0x110946bc0, {{32.0, 4492.0}, {338.7, 142.7}}
+                                          StaticText, 0x110946d00, {{47.8, 4509.3}, {158.3, 18.0}}, label: 'Monthly Workout Goal'
+                                          StaticText, 0x110946e40, {{317.2, 4508.1}, {37.3, 20.3}}, label: '1/16'
+                                          Other, 0x110946f80, {{48.0, 4532.3}, {306.7, 10.0}}, label: 'Monthly Workout Goal', value: 1 of 16 days
+                                          StaticText, 0x1109470c0, {{47.8, 4566.8}, {82.7, 14.3}}, label: 'Current Streak'
+                                          StaticText, 0x110947200, {{217.3, 4566.8}, {65.3, 14.3}}, label: 'Best Streak'
+                                          StaticText, 0x110947340, {{47.8, 4583.1}, {18.7, 33.7}}, label: '3'
+                                          StaticText, 0x110947480, {{217.3, 4583.1}, {18.7, 33.7}}, label: '3'
+                                          StaticText, 0x1109475c0, {{68.5, 4598.5}, {26.7, 14.3}}, label: 'days'
+                                          StaticText, 0x110947700, {{238.0, 4598.5}, {26.7, 14.3}}, label: 'days'
+                                        Button, 0x110947840, {{36.0, 4682.7}, {330.7, 44.0}}, identifier: 'activity-section-volume', label: 'Training Load'
+                                          Image, 0x110947980, {{44.0, 4698.0}, {16.0, 13.7}}, identifier: 'chart.line.uptrend.xyaxis', label: 'Chart Line'
+                                          StaticText, 0x110947ac0, {{65.8, 4695.8}, {96.3, 18.0}}, label: 'Training Load'
+                                          Image, 0x110947c00, {{168.7, 4700.3}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                        Button, 0x110947d40, {{32.0, 4738.7}, {338.7, 260.3}}, identifier: 'activity-section-volume-content', label: 'Recent workout day · Nov 28, 2026 total, Workout Time, 4, min, Calories Burned, 34, kcal, 28-day training load'
+                                          Other, 0x110947e80, {{32.0, 4738.7}, {338.7, 260.3}}
+                                          StaticText, 0x1116a4000, {{47.8, 4754.8}, {228.0, 14.3}}, label: 'Recent workout day · Nov 28, 2026 total'
+                                          StaticText, 0x1116a4140, {{61.0, 4793.2}, {103.2, 14.3}}, label: 'Workout Time'
+                                          Image, 0x1116a4280, {{61.0, 4794.0}, {12.3, 12.3}}, identifier: 'timer', label: 'Timer'
+                                          StaticText, 0x1116a43c0, {{218.3, 4794.0}, {113.5, 14.5}}, label: 'Calories Burned'
+                                          Image, 0x1116a4500, {{218.3, 4794.0}, {10.3, 13.0}}, identifier: 'flame.fill', label: 'Flame'
+                                          StaticText, 0x1116a4640, {{59.8, 4815.5}, {18.7, 33.7}}, identifier: 'activity-load-timer-value', label: '4'
+                                          StaticText, 0x1116a4780, {{217.2, 4816.5}, {37.0, 33.7}}, identifier: 'activity-load-flame.fill-value', label: '34'
+                                          StaticText, 0x1116a48c0, {{82.5, 4830.8}, {20.7, 14.3}}, label: 'min'
+                                          StaticText, 0x1116a4a00, {{258.2, 4831.8}, {22.7, 14.3}}, label: 'kcal'
+                                          StaticText, 0x1116a4b40, {{47.8, 4886.5}, {117.7, 14.3}}, label: '28-day training load'
+                                          Other, 0x1116a4c80, {{48.0, 4913.0}, {306.7, 70.0}}
+                                            Other, 0x1116a4dc0, {{48.0, 4913.0}, {21.9, 52.0}}, label: 'Nov 4, 2026 at 12 AM to Nov 6, 2026 at 12 AM', value: 0 to 0, 2 values
+                                            Other, 0x1116a4f00, {{69.9, 4913.0}, {21.9, 52.0}}, label: 'Nov 6, 2026 at 12 AM to Nov 8, 2026 at 12 AM', value: 4.9 to 0, 2 values
+                                            Other, 0x1116a5040, {{91.7, 4913.0}, {21.9, 52.0}}, label: 'Nov 8, 2026 at 12 AM to Nov 10, 2026 at 12 AM', value: 0 to 0, 2 values
+                                            Other, 0x1116a5180, {{113.6, 4913.0}, {21.9, 52.0}}, label: 'Nov 10, 2026 at 12 AM to Nov 12, 2026 at 12 AM', value: 3.9 to 0, 2 values
+                                            Other, 0x1116a52c0, {{135.4, 4913.0}, {21.9, 52.0}}, label: 'Nov 12, 2026 at 12 AM to Nov 14, 2026 at 12 AM', value: 0 to 10, 2 values
+                                            Other, 0x1116a5400, {{157.3, 4913.0}, {21.9, 52.0}}, label: 'Nov 14, 2026 at 12 AM to Nov 16, 2026 at 12 AM', value: 0 to 0, 2 values
+                                            Other, 0x1116a5540, {{179.1, 4913.0}, {21.9, 52.0}}, label: 'Nov 16, 2026 at 12 AM to Nov 18, 2026 at 12 AM', value: 5.1 to 0, 2 values
+                                            Other, 0x1116a5680, {{201.0, 4913.0}, {21.9, 52.0}}, label: 'Nov 18, 2026 at 12 AM to Nov 20, 2026 at 12 AM', value: 0 to 0, 2 values
+                                            Other, 0x1116a57c0, {{222.9, 4913.0}, {21.9, 52.0}}, label: 'Nov 20, 2026 at 12 AM to Nov 22, 2026 at 12 AM', value: 16.9 to 0, 2 values
+                                            Other, 0x1116a5900, {{244.7, 4913.0}, {21.9, 52.0}}, label: 'Nov 22, 2026 at 12 AM to Nov 24, 2026 at 12 AM', value: 0 to 5.1, 2 values
+                                            Other, 0x1116a5a40, {{266.6, 4913.0}, {21.9, 52.0}}, label: 'Nov 24, 2026 at 12 AM to Nov 26, 2026 at 12 AM', value: 0 to 5.2, 2 values
+                                            Other, 0x1116a5b80, {{288.4, 4913.0}, {21.9, 52.0}}, label: 'Nov 26, 2026 at 12 AM to Nov 28, 2026 at 12 AM', value: 0 to 11.8, 2 values
+                                            Other, 0x1116a5cc0, {{310.3, 4913.0}, {21.9, 52.0}}, label: 'Nov 28, 2026 at 12 AM to Nov 30, 2026 at 12 AM', value: 0 to 10.4, 2 values
+                                            Other, 0x1116a5e00, {{332.1, 4913.0}, {21.9, 52.0}}, label: 'Nov 30, 2026 at 12 AM to Dec 2, 2026 at 12 AM', value: 6.7 to 0, 2 values
+                                        Button, 0x1116a5f40, {{36.0, 5047.0}, {282.7, 44.0}}, identifier: 'activity-section-exercisemix', label: 'Exercise Mix'
+                                          Image, 0x1116a6080, {{44.0, 5062.0}, {16.3, 13.7}}, identifier: 'chart.bar.xaxis', label: 'Bar Chart With An X Axis'
+                                          StaticText, 0x1116a61c0, {{66.2, 5059.8}, {89.0, 18.0}}, label: 'Exercise Mix'
+                                          Image, 0x1116a6300, {{161.7, 5064.7}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                        Button, 0x1116a6440, {{322.7, 5047.0}, {44.0, 44.0}}, identifier: 'activity-exercise-mix-info', label: 'Info'
+                                        Button, 0x1116a6580, {{32.0, 5103.0}, {338.7, 388.0}}, identifier: 'activity-section-exercisemix-content', label: 'Last 28 days · by recorded exercise entries, Strength, 38%, 5 / 13, Cardio, 62%, 8 / 13, Primary muscles · completed sets, Back, 17%, Chest, 17%, Glutes, 17%, Upper Strength, 1x, Rowing Engine, 1x, 바벨 스쿼트, 1x, Lower Strength, 1x, Pool Intervals, 1x, Stair Threshold, 1x'
+                                          Other, 0x1116a66c0, {{32.0, 5103.0}, {338.7, 388.0}}
+                                          StaticText, 0x1116a6800, {{47.8, 5118.8}, {243.0, 14.3}}, label: 'Last 28 days · by recorded exercise entries'
+                                          StaticText, 0x1116a6940, {{49.3, 5141.2}, {77.2, 14.3}}, label: 'Strength'
+                                          Image, 0x1116a6a80, {{49.3, 5143.3}, {16.3, 9.3}}, identifier: 'dumbbell.fill', label: 'Dumbbell Weight, Filled'
+                                          Image, 0x1116a6bc0, {{208.7, 5142.3}, {10.3, 13.3}}, identifier: 'figure.run', label: 'Running'
+                                          StaticText, 0x1116a6d00, {{208.7, 5141.9}, {58.5, 14.3}}, label: 'Cardio'
+                                          StaticText, 0x1116a6e40, {{47.8, 5159.5}, {62.3, 33.7}}, identifier: 'activity-mix-dumbbell.fill-percent', label: '38%'
+                                          StaticText, 0x1116a6f80, {{207.2, 5160.5}, {62.3, 33.7}}, identifier: 'activity-mix-figure.run-percent', label: '62%'
+                                          StaticText, 0x1116a70c0, {{47.8, 5197.2}, {33.3, 14.3}}, label: '5 / 13'
+                                          StaticText, 0x1116a7200, {{207.2, 5198.2}, {33.3, 14.3}}, label: '8 / 13'
+                                          Other, 0x1116a7340, {{48.0, 5220.7}, {306.7, 16.0}}
+                                          StaticText, 0x1116a7480, {{47.8, 5252.8}, {177.0, 13.3}}, label: 'Primary muscles · completed sets'
+                                          StaticText, 0x1116a75c0, {{55.8, 5278.2}, {28.7, 14.3}}, label: 'Back'
+                                          StaticText, 0x1116a7700, {{88.5, 5278.2}, {27.3, 14.3}}, label: '17%'
+                                          StaticText, 0x1116a7840, {{135.8, 5278.2}, {34.0, 14.3}}, label: 'Chest'
+                                          StaticText, 0x1116a7980, {{173.8, 5278.2}, {27.3, 14.3}}, label: '17%'
+                                          StaticText, 0x1116a7ac0, {{221.2, 5278.2}, {37.7, 14.3}}, label: 'Glutes'
+                                          StaticText, 0x1116a7c00, {{262.8, 5278.2}, {27.3, 14.3}}, label: '17%'
+                                          StaticText, 0x1116a7d40, {{47.8, 5312.8}, {89.7, 14.3}}, label: 'Upper Strength'
+                                          StaticText, 0x1116a7e80, {{340.5, 5312.8}, {14.0, 14.3}}, label: '1x'
+                                          StaticText, 0x1116a8000, {{47.8, 5341.2}, {85.0, 14.3}}, label: 'Rowing Engine'
+                                          StaticText, 0x1116a8140, {{340.5, 5341.2}, {14.0, 14.3}}, label: '1x'
+                                          StaticText, 0x1116a8280, {{47.8, 5369.5}, {55.3, 14.3}}, label: '바벨 스쿼트'
+                                          StaticText, 0x1116a83c0, {{340.5, 5369.5}, {14.0, 14.3}}, label: '1x'
+                                          StaticText, 0x1116a8500, {{47.8, 5397.8}, {88.7, 14.3}}, label: 'Lower Strength'
+                                          StaticText, 0x1116a8640, {{340.5, 5397.8}, {14.0, 14.3}}, label: '1x'
+                                          StaticText, 0x1116a8780, {{47.8, 5426.2}, {78.7, 14.3}}, label: 'Pool Intervals'
+                                          StaticText, 0x1116a88c0, {{340.5, 5426.2}, {14.0, 14.3}}, label: '1x'
+                                          StaticText, 0x1116a8a00, {{47.8, 5454.5}, {89.0, 14.3}}, label: 'Stair Threshold'
+                                          StaticText, 0x1116a8b40, {{340.5, 5454.5}, {14.0, 14.3}}, label: '1x'
+                                        Other, 0x1116a8c80, {{0.0, 0.0}, {0.0, 0.0}}
+                                        Button, 0x1116a8dc0, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'activity-section-weeklystats-content'
+                                      Other, 0x1116a8f00, {{369.3, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 9 pages', value: 0%
+                                        Other, 0x1116a9040, {{396.3, 516.0}, {3.0, 272.0}}
+                                      Other, 0x1116a9180, {{369.3, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 9 pages', value: 0%
+                                        Other, 0x1116a92c0, {{396.3, 516.0}, {3.0, 272.0}}
+                                    Button, 0x1116a9400, {{171.0, 284.0}, {60.0, 24.0}}, identifier: 'wave-refresh-test-trigger', label: 'Trigger Refresh', value: 0
+                                    Other, 0x1116a9540, {{201.0, 479.7}, {0.0, 0.0}}
+                            Toolbar, 0x1116a9680, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x1116a97c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1116a9900, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1116a9a40, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x1116a9b80, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x1116a9cc0, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x1116a9e00, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x1116a9f40, {{21.0, 791.0}, {95.0, 54.0}}
+                          Other, 0x1116aa080, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x1116aa1c0, {{25.0, 795.0}, {95.0, 54.0}}, identifier: 'tab-today', label: 'Today'
+                              Image, 0x1116aa300, {{60.0, 798.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: 'Heart on a text clipboard, filled'
+                            Button, 0x1116aa440, {{110.7, 795.0}, {95.0, 54.0}}, identifier: 'tab-activity', label: 'Activity', Selected
+                              Image, 0x1116aa580, {{146.7, 799.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: 'Flame'
+                            Button, 0x1116aa6c0, {{196.3, 795.0}, {95.0, 54.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                              Image, 0x1116aa800, {{229.7, 802.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: 'Leaf'
+                            Button, 0x1116aa940, {{282.0, 795.0}, {95.0, 54.0}}, identifier: 'tab-life', label: 'Life'
+                              Image, 0x1116aaa80, {{313.7, 801.3}, {32.0, 27.3}}, identifier: 'checklist', label: 'Checklist with checkmarks'
+                          Other, 0x1116aabc0, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x1116aad00, {{110.7, 795.0}, {95.0, 54.0}}
+                            Other, 0x1116aae40, {{110.7, 795.0}, {95.0, 54.0}}
+                              Other, 0x1116aaf80, {{110.7, 795.0}, {95.0, 54.0}}
+                              Other, 0x1116ab0c0, {{110.7, 795.0}, {95.0, 54.0}}
+                                Other, 0x1116ab200, {{110.7, 795.0}, {95.0, 54.0}}
+                                  Other, 0x1116ab340, {{110.7, 795.0}, {95.0, 54.0}}
+                                    Other, 0x1116ab480, {{110.7, 795.0}, {95.0, 54.0}}
+                                  Other, 0x1116ab5c0, {{110.7, 795.0}, {95.0, 54.0}}
+                                Other, 0x1116ab700, {{110.7, 795.0}, {95.0, 54.0}}
+                    Other, 0x1116ab840, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x1116ab980, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x1116abac0, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x1116abc00, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x1116abd40, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x1116abe80, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x1116ac000, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x1116ac140, {{0.0, 791.0}, {402.0, 83.0}}
+              Other, 0x1116ac280, {{0.0, 62.0}, {402.0, 778.0}}
+              Other, 0x1116ac3c0, {{201.0, 451.0}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x10620aa80, pid: 58154, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x1116ac500, pid: 58154, label: 'DUNE'
+  }

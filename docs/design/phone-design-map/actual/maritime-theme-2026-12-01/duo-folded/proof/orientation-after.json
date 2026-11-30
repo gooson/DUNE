@@ -1,0 +1,30 @@
+{
+  "info" : {
+    "arguments" : [
+      "devicectl",
+      "device",
+      "orientation",
+      "get",
+      "--device",
+      "BA7A07AC-CBDD-46C8-AE4D-4406213BF7F3",
+      "--timeout",
+      "10",
+      "--quiet",
+      "--json-output",
+      "/private/tmp/maritime-duo-folded-orientation-after.json"
+    ],
+    "commandType" : "devicectl.device.orientation.get",
+    "environment" : {
+      "TERM" : "dumb"
+    },
+    "jsonVersion" : 5,
+    "outcome" : "success",
+    "version" : "651.32"
+  },
+  "result" : {
+    "deviceIdentifier" : "BA7A07AC-CBDD-46C8-AE4D-4406213BF7F3",
+    "deviceIsOrientationLocked" : false,
+    "deviceOrientation" : "portrait",
+    "deviceOrientationNonFlat" : "portrait"
+  }
+}

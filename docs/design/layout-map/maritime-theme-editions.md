@@ -2,7 +2,7 @@
 tags: [design, theme, layout, ios, watchos]
 date: 2026-12-01
 category: plan
-status: pending-native-capture
+status: partial-native-capture
 ---
 
 # 두 항해 테마의 화면 배치
@@ -17,4 +17,4 @@ status: pending-native-capture
 | 움직임 | 무음 파형은 한 번 진행하고 멈춘다. 동작 줄이기, 저전력, 비활성 화면과 설정 샘플에는 정지 장면을 쓴다. 움직이는 동안 제목·값·조작 프레임은 고정한다. |
 | 기기 | iPhone·iPad·Duo 접힘/펼침의 실제 viewport와 Watch 홈·운동 목록·진행 화면을 별도 확인한다. 시안의 크롭을 실제 캡처로 대체하지 않는다. |
 
-선택·저장·재진입과 라이트·다크 T03/T04/S01의 [실제 화면 상태](../phone-design-map/actual/maritime-theme-2026-12-01/index.html)는 캡처·출처 등록 후에만 완료로 표시한다.
+[실제 화면 상태](../phone-design-map/actual/maritime-theme-2026-12-01/index.html)에는 iPhone의 S01 선택·재진입 라이트·다크, T03·T04 라이트·다크와 A01·H01·L01 라이트, iPad의 S01·T03·T04·A01·H01·L01 라이트, Watch의 Home·All Exercises·Workout을 출처별로 등록했다. Duo 접힘의 활성 LCD와 펼침의 활성 LCD-1 라이트 여섯 화면씩도 등록했다. iPhone 다크 A01·H01·L01은 별도 캡처 대기다. A02·W28·H02·T06·L08 등 다른 상세는 같은 상단 배경 렌더러를 사용하지만 이 갤러리에서 개별 화면을 촬영한 것은 아니다.

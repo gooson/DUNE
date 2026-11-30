@@ -1,0 +1,51 @@
+Optional(Attributes: Application, 0x10778ad00, pid: 62048, label: 'DUNE'
+Element subtree:
+ →Application, 0x10778ad00, pid: 62048, label: 'DUNE'
+    Window, 0x10778af80, {{0.0, 0.0}, {208.0, 248.0}}
+      Other, 0x10778bd40, {{0.0, 0.0}, {208.0, 248.0}}
+        Other, 0x10778b840, {{0.0, 0.0}, {208.0, 248.0}}
+          Other, 0x10778b340, {{0.0, 0.0}, {208.0, 248.0}}
+            Other, 0x107789400, {{0.0, 0.0}, {208.0, 248.0}}
+              NavigationBar, 0x107788640, {{0.0, 0.0}, {208.0, 62.0}}, identifier: 'DUNE'
+                StaticText, 0x10778a440, {{15.0, 35.5}, {44.5, 20.5}}, label: 'DUNE'
+                Button, 0x107789b80, {{149.0, 18.0}, {44.0, 35.0}}, identifier: 'watch-home-posture-settings', label: '톱니바퀴 모양'
+                  Button, 0x10778a1c0, {{149.0, 18.0}, {44.0, 35.0}}, identifier: 'watch-home-posture-settings', label: '톱니바퀴 모양'
+              Other, 0x10778a800, {{0.0, 0.0}, {208.0, 248.0}}
+                Other, 0x10778b5c0, {{0.0, 0.0}, {208.0, 248.0}}
+                  Other, 0x107788c80, {{0.0, 0.0}, {208.0, 248.0}}
+                    Other, 0x1077897c0, {{0.0, 0.0}, {208.0, 248.0}}
+                      Image, 0x10778ae40, {{0.0, 0.0}, {208.0, 248.0}}, identifier: 'watch-home-root', label: 'WatchQuietHandArtwork'
+                      ScrollView, 0x10778a580, {{0.0, 0.0}, {208.0, 248.0}}, identifier: 'watch-home-root'
+                        Other, 0x107789680, {{0.0, 0.0}, {208.0, 248.0}}
+                          Other, 0x107789a40, {{0.0, 0.0}, {208.0, 87.5}}
+                        Other, 0x107789540, {{0.0, 0.0}, {208.0, 248.0}}
+                        Other, 0x107789e00, {{0.0, 62.0}, {206.0, 717.0}}
+                          Other, 0x10778a940, {{14.4, 66.4}, {179.3, 338.7}}
+                            Button, 0x107789f40, {{14.4, 66.4}, {179.3, 178.8}}, identifier: 'watch-home-card-recent-ui-test-squat', label: '최근, UI Test Squat, 3세트 · 8회 · 40.0kg, 오늘, 시작'
+                              StaticText, 0x10778c000, {{14.4, 66.4}, {23.4, 17.9}}, label: '최근'
+                              Image, 0x10778f980, {{26.3, 102.2}, {31.9, 31.9}}, label: 'equipment.barbell'
+                              StaticText, 0x10778fac0, {{70.1, 107.9}, {104.6, 20.4}}, label: 'UI Test Squat'
+                              StaticText, 0x10778fd40, {{22.3, 144.0}, {132.0, 19.4}}, label: '3세트 · 8회 · 40.0kg'
+                              StaticText, 0x10778fc00, {{22.3, 169.4}, {23.4, 17.9}}, label: '오늘'
+                              StaticText, 0x10778f840, {{84.1, 213.5}, {41.8, 19.4}}, label: '시작'
+                              Image, 0x10778c140, {{84.1, 216.3}, {11.5, 12.9}}, identifier: 'play.fill', label: '재생'
+                            Button, 0x10778cdc0, {{18.5, 257.4}, {171.0, 147.7}}, identifier: 'watch-home-card-popular-plank', label: 'Popular, Plank, 소요 시간, 시작'
+                              StaticText, 0x10778cf00, {{18.5, 257.4}, {51.8, 17.1}}, label: 'Popular'
+                              Image, 0x10778d040, {{29.9, 291.6}, {30.4, 30.4}}, label: 'equipment.bodyweight'
+                              StaticText, 0x10778d180, {{71.7, 297.1}, {42.3, 19.5}}, label: 'Plank'
+                              StaticText, 0x10778d7c0, {{26.1, 331.5}, {50.8, 18.5}}, label: '소요 시간'
+                              StaticText, 0x10778d900, {{85.0, 375.0}, {39.9, 18.5}}, label: '시작'
+                              Image, 0x10778da40, {{85.0, 377.6}, {10.9, 12.4}}, identifier: 'play.fill', label: '재생'
+    Window (Main), 0x10778db80, {{200.0, 45.0}, {6.0, 46.0}}
+    Window, 0x10778de00, {{0.0, 0.0}, {208.0, 248.0}}
+      StatusBar, 0x10778e300, {{0.0, 0.0}, {208.0, 38.0}}
+        Other, 0x10778e440, {{0.0, 0.0}, {208.0, 38.0}}
+        Other, 0x10778ef80, {{0.0, 0.0}, {208.0, 38.0}}
+Path to element:
+ →Application, 0x10778ad00, pid: 62048, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve.watchkitapp'
+  Output: {
+    Application, 0x10778f700, pid: 62048, label: 'DUNE'
+  }
+)

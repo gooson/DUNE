@@ -9,7 +9,7 @@ status: in-progress
 
 # DUNE 전체 디자인맵
 
-2026-12-01 [두 항해 테마의 실제 화면 등록 상태](actual/maritime-theme-2026-12-01/index.html)를 추가했다. Crimson Wake와 The Quiet Hand의 S01·T03·T04, iPhone·iPad·Duo·Watch의 새 캡처와 검사 결과는 아직 이 맵에 등록되지 않았다. [11개 테마 브라우저 시안](../theme-map/themes/artist-editions.html)과 기존 아홉 테마의 PNG는 새 앱 화면의 증거가 아니다.
+2026-12-01 [두 항해 테마의 실제 화면 등록 상태](actual/maritime-theme-2026-12-01/index.html)를 추가했다. iPhone 18 Pro에서 두 테마의 S01 라이트·다크와 재진입, T03·T04 라이트·다크, A01·H01·L01 라이트의 캡처 20개 상태와 중복을 제거한 실제 PNG 19개를 등록했다. 초기 소스 `401faa993`의 지정 UI 검사 4/4와 대비 수정 후 `e476c004e`의 루트 검사 2/2 통과 영수증을 구분해 보존했다. 수정 전 라이트 T03·T04 원본은 임시 출처에 보존하고 실제 화면 갤러리에서는 수정 후 캡처로 교체했다. [iPad Pro 13-inch (M5) 라이트 실제 화면](actual/maritime-theme-2026-12-01/ipad/index.html)은 수정 후 소스 `e476c004e`의 두 테마 × S01·T03·T04·A01·H01·L01 원본 PNG 12개와 지정 검사 2/2 통과 영수증, 선택 상태·Today·상세 AX 근거를 담는다. 갤러리는 작은 JPEG을 보여주고 원본 PNG에 연결한다. [Watch Home·All Exercises·Workout 여섯 장](actual/maritime-theme-2026-12-01/watch/index.html)은 `111f0acf5`의 정리된 백업 fixture 재촬영이며 지정 검사 4/4 통과와 가림 없는 화면을 확인했다. [Duo 접힘 활성 LCD 열두 장](actual/maritime-theme-2026-12-01/duo-folded/index.html)과 [펼침 활성 LCD-1 열두 장](actual/maritime-theme-2026-12-01/duo-unfolded/index.html)은 `9b141d7fa`에서 각각 전후 활성 화면 readback과 호스트 원본 PNG·AX를 보존하고 지정 검사 2/2씩 통과했다. 숫자 힌지 각도 readback은 사용할 수 없어 요청 0°·180°와 관측 활성 화면을 구분한다. iPhone 다크 A01·H01·L01은 새 캡처 대기이며 단발 움직임의 시간·저전력·동작 줄이기 및 측정 대비는 이 실행의 증거가 아니다. [11개 테마 브라우저 시안](../theme-map/themes/artist-editions.html)과 기존 아홉 테마의 PNG는 새 앱 화면의 증거가 아니다.
 
 2026-11-21 [S01 설정 허브 실제 화면 31장](actual/settings-hub-2026-11-21/index.html)을 갱신했다. iPhone과 iPad는 XCTest의 화면 첨부, Duo 접힘·펼침은 각 상태에서 활성 패널의 PNG와 접근성 트리를 수집했다.
 
@@ -49,7 +49,7 @@ status: in-progress
 
 [폰·패드·Duo의 같은 화면 비교](actual/compare.html)
 
-[아홉 테마의 방향 시안과 공통 시각 언어](../theme-map/index.html)는 승인된 그림과 움직임을 비교하는 참고 자료다.
+[11개 테마의 방향 시안과 공통 시각 언어](../theme-map/index.html)는 승인된 그림과 움직임을 비교하는 참고 자료다. 브라우저 예시와 실제 앱 캡처의 등록 상태는 각각의 맵에서 확인한다.
 
 통합 맵에서 폰·패드·Duo·Watch는 **현재 구현된 앱 화면을 시뮬레이터에서 실제로 열어 캡처**한 결과를 보여준다. Watch의 기존 운동 재작업 디자인 보드는 실제 캡처와 별도 구역에 있다. 자료의 성격은 각 갤러리에 명시했다. [폰 화면 인벤토리](screen-inventory.md)의 108개 항목 중 W17·W18은 현재 앱 진입 경로가 없는 소스 잔여 View이므로 캡처 대상에서 제외한다. 일반 iPhone 105/105, iPad 106/106, Duo 접힘 105/105, Duo 펼침 105/105 화면을 실제 이미지로 채웠다.
 

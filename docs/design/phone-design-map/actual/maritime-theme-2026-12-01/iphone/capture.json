@@ -1,0 +1,490 @@
+{
+  "scope": "iPhone 18 Pro · two maritime themes · light S01/T03/T04/A01/H01/L01 · dark S01/T03/T04 · English normal text",
+  "status": "native-iphone-six-screens-light-and-partial-dark",
+  "source_revision": "401faa993",
+  "source_worktree_dirty": true,
+  "device": {
+    "udid": "6FE8F61F-CC1A-40DA-BD8E-3F6B5A3B257E",
+    "name": "iPhone 18 Pro-wt-DUNE-a7d6-24d1ae30d99e",
+    "model": "iPhone 18 Pro",
+    "os": "iOS 27.2 Simulator"
+  },
+  "scheme": "DUNEUITests",
+  "test_plan": "DUNEUITests-DesignCapture",
+  "xcresult": "maritime-iphone-preserved.xcresult",
+  "runner_receipt": {
+    "schema_version": 1,
+    "status": "passed",
+    "target": "DUNEUITests",
+    "run_exit_status": 0,
+    "requested_selectors": [
+      "DUNEUITests/ArtistThemeNativeUITests/testCrimsonWake",
+      "DUNEUITests/ArtistThemeNativeUITests/testQuietHand",
+      "DUNEUITests/ArtistThemeNativeUITests/testCrimsonWakeDark",
+      "DUNEUITests/ArtistThemeNativeUITests/testQuietHandDark"
+    ],
+    "skipped_selectors": [],
+    "evidence_scope": {
+      "kind": "selector_execution",
+      "complete_test_inventory": false
+    },
+    "counts": {
+      "executed": 4,
+      "passed": 4,
+      "skipped": 0,
+      "failed": 0
+    },
+    "passed_cases": 4,
+    "failures": [],
+    "required_selectors_missing": [],
+    "log_path": "/private/tmp/maritime-iphone.log"
+  },
+  "export_manifest": "/private/tmp/maritime-iphone-xcode-attachments/manifest.json",
+  "captures": [
+    {
+      "theme": "crimsonWake",
+      "appearance": "light",
+      "screen": "S01",
+      "state": "persisted",
+      "image": "crimsonWake/light/S01-selected.png",
+      "sha256": "b84ce753432712f757fc03afe3bc5e0b6f88ae200bb68a261e2e189450e8dfd2",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "test_identifier": "ArtistThemeNativeUITests/testCrimsonWake()",
+      "test_result": "Passed",
+      "visual_review": "inspected native frame; contrast not measured",
+      "storage_deduplicated": true,
+      "source_revision": "401faa993",
+      "hierarchy": "ax/crimsonWake/light/S01-persisted.txt",
+      "hierarchy_sha256": "6af1576e250dcdaa30eb0658e6636192792284fecf157977eb1b5b24cc4e8048",
+      "accessibility_landmark": "settings-theme-crimsonWake",
+      "selected_trait_verified": true
+    },
+    {
+      "theme": "crimsonWake",
+      "appearance": "light",
+      "screen": "S01",
+      "state": "selected",
+      "image": "crimsonWake/light/S01-selected.png",
+      "sha256": "b84ce753432712f757fc03afe3bc5e0b6f88ae200bb68a261e2e189450e8dfd2",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "test_identifier": "ArtistThemeNativeUITests/testCrimsonWake()",
+      "test_result": "Passed",
+      "visual_review": "inspected native frame; contrast not measured",
+      "preview": "previews/crimsonWake/light/S01.jpg",
+      "source_revision": "401faa993",
+      "hierarchy": "ax/crimsonWake/light/S01-selected.txt",
+      "hierarchy_sha256": "84950eb68fb0665cbb7a9f98bae796957ed1f9609e1ccfcb2796b2365bc1d34b",
+      "accessibility_landmark": "settings-theme-crimsonWake",
+      "selected_trait_verified": true
+    },
+    {
+      "theme": "crimsonWake",
+      "appearance": "dark",
+      "screen": "T04",
+      "state": "detail",
+      "image": "crimsonWake/dark/T04-detail.png",
+      "sha256": "5a6944b4ac4b4b245943afc07b27dfd1a28144693ffd49d01fba7b7c289e60f6",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "test_identifier": "ArtistThemeNativeUITests/testCrimsonWakeDark()",
+      "test_result": "Passed",
+      "visual_review": "inspected native frame; contrast not measured",
+      "preview": "previews/crimsonWake/dark/T04.jpg",
+      "source_revision": "401faa993",
+      "hierarchy": "ax/crimsonWake/dark/T04-detail.txt",
+      "hierarchy_sha256": "2473dbed7143630b6275338e853b6c57b8fe5454c734b74082bfe839284ba33c",
+      "accessibility_landmark": "condition-score-detail-screen",
+      "selected_trait_verified": null
+    },
+    {
+      "theme": "crimsonWake",
+      "appearance": "dark",
+      "screen": "T03",
+      "state": "frame",
+      "image": "crimsonWake/dark/T03-frame.png",
+      "sha256": "f168b44a5d3ee927f66aa3b5bd4ff64712cfefce46c112da2398d4f0421ab24c",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "test_identifier": "ArtistThemeNativeUITests/testCrimsonWakeDark()",
+      "test_result": "Passed",
+      "visual_review": "inspected native frame; contrast not measured",
+      "preview": "previews/crimsonWake/dark/T03.jpg",
+      "source_revision": "401faa993",
+      "hierarchy": "ax/crimsonWake/dark/T03-frame.txt",
+      "hierarchy_sha256": "c70606e4ff363c9fc48218a55c806f8cad649465e8b26aee1aca8d2cc2102686",
+      "accessibility_landmark": "dashboard-hero-condition",
+      "selected_trait_verified": null
+    },
+    {
+      "theme": "crimsonWake",
+      "appearance": "dark",
+      "screen": "S01",
+      "state": "selected",
+      "image": "crimsonWake/dark/S01-selected.png",
+      "sha256": "cf1c9cb16d81ecb52d2e7a1caa1fea2b1f3b93154d37b936c1083079120539ae",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "test_identifier": "ArtistThemeNativeUITests/testCrimsonWakeDark()",
+      "test_result": "Passed",
+      "visual_review": "inspected native frame; contrast not measured",
+      "preview": "previews/crimsonWake/dark/S01.jpg",
+      "source_revision": "401faa993",
+      "hierarchy": "ax/crimsonWake/dark/S01-selected.txt",
+      "hierarchy_sha256": "3c0deb2a60470784d4b8087c9460e69324b45e39d6e0f15aade428f846fe223d",
+      "accessibility_landmark": "settings-theme-crimsonWake",
+      "selected_trait_verified": true
+    },
+    {
+      "theme": "quietHand",
+      "appearance": "light",
+      "screen": "S01",
+      "state": "persisted",
+      "image": "quietHand/light/S01-persisted.png",
+      "sha256": "0bfd7cba8df1d4e5cc420a58105075d04d005ab266ec57ed59c8c0d2423cbb7a",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "test_identifier": "ArtistThemeNativeUITests/testQuietHand()",
+      "test_result": "Passed",
+      "visual_review": "inspected native frame; contrast not measured",
+      "source_revision": "401faa993",
+      "hierarchy": "ax/quietHand/light/S01-persisted.txt",
+      "hierarchy_sha256": "768727c5315697cd9d898be488214a78721a03e99642a7a7af905d6fc22a066b",
+      "accessibility_landmark": "settings-theme-quietHand",
+      "selected_trait_verified": true
+    },
+    {
+      "theme": "quietHand",
+      "appearance": "light",
+      "screen": "S01",
+      "state": "selected",
+      "image": "quietHand/light/S01-selected.png",
+      "sha256": "8412d34b9d4cbc200b75c78e7ecc05fdc4a82abe3dfa8a10c2a57d102956ea37",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "test_identifier": "ArtistThemeNativeUITests/testQuietHand()",
+      "test_result": "Passed",
+      "visual_review": "inspected native frame; contrast not measured",
+      "preview": "previews/quietHand/light/S01.jpg",
+      "source_revision": "401faa993",
+      "hierarchy": "ax/quietHand/light/S01-selected.txt",
+      "hierarchy_sha256": "bcabcf5b1e1f5ca12846e557b4b32fe4c64515c874612c75b77f8a4527d25e55",
+      "accessibility_landmark": "settings-theme-quietHand",
+      "selected_trait_verified": true
+    },
+    {
+      "theme": "quietHand",
+      "appearance": "dark",
+      "screen": "T04",
+      "state": "detail",
+      "image": "quietHand/dark/T04-detail.png",
+      "sha256": "459ef4781639ac794249baad650c2eb2e8a05b2c061ffd3c3195c717ab74869f",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "test_identifier": "ArtistThemeNativeUITests/testQuietHandDark()",
+      "test_result": "Passed",
+      "visual_review": "inspected native frame; contrast not measured",
+      "preview": "previews/quietHand/dark/T04.jpg",
+      "source_revision": "401faa993",
+      "hierarchy": "ax/quietHand/dark/T04-detail.txt",
+      "hierarchy_sha256": "4bd7a3bc78db92110d527df08547ee14bfb9575ca59d98adf05cf7076db8dcdf",
+      "accessibility_landmark": "condition-score-detail-screen",
+      "selected_trait_verified": null
+    },
+    {
+      "theme": "quietHand",
+      "appearance": "dark",
+      "screen": "T03",
+      "state": "frame",
+      "image": "quietHand/dark/T03-frame.png",
+      "sha256": "b777ed3f47f2e1295d8e42d0855ef354c02bef6a2df441e4070987452ffb6119",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "test_identifier": "ArtistThemeNativeUITests/testQuietHandDark()",
+      "test_result": "Passed",
+      "visual_review": "inspected native frame; contrast not measured",
+      "preview": "previews/quietHand/dark/T03.jpg",
+      "source_revision": "401faa993",
+      "hierarchy": "ax/quietHand/dark/T03-frame.txt",
+      "hierarchy_sha256": "71060f250905fa10ef98ae7e564a68fd6a5717879157f0aacb1d19d7b44b1a8b",
+      "accessibility_landmark": "dashboard-hero-condition",
+      "selected_trait_verified": null
+    },
+    {
+      "theme": "quietHand",
+      "appearance": "dark",
+      "screen": "S01",
+      "state": "selected",
+      "image": "quietHand/dark/S01-selected.png",
+      "sha256": "9d76588a421285a96b81a464a0538d0e1f43e5aec91264243b2b7e992b14c280",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "test_identifier": "ArtistThemeNativeUITests/testQuietHandDark()",
+      "test_result": "Passed",
+      "visual_review": "inspected native frame; contrast not measured",
+      "preview": "previews/quietHand/dark/S01.jpg",
+      "source_revision": "401faa993",
+      "hierarchy": "ax/quietHand/dark/S01-selected.txt",
+      "hierarchy_sha256": "040510f30b6606500ee9323e5a7d7415ac9332abfe6857bb3561c07894e5ed52",
+      "accessibility_landmark": "settings-theme-quietHand",
+      "selected_trait_verified": true
+    },
+    {
+      "theme": "crimsonWake",
+      "appearance": "light",
+      "screen": "L01",
+      "state": "root",
+      "image": "crimsonWake/light/L01.png",
+      "preview": "previews/crimsonWake/light/L01.jpg",
+      "sha256": "57cddcbac3df27679a1b1c56d85ef2ac0fd4fd3ae5062ed060067471be6ded67",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "hierarchy": "ax/crimsonWake/light/L01.txt",
+      "hierarchy_sha256": "081d4e5f7f47b177fd961ef54734a58908e5390f72b9e427b54399ae4d34a810",
+      "source_revision": "e476c004e",
+      "test_identifier": "ArtistThemeNativeUITests/testCrimsonWakeLayouts()",
+      "test_result": "Passed",
+      "visual_review": "12-frame post-fix contact sheet inspected; no apparent clipping; contrast not measured"
+    },
+    {
+      "theme": "crimsonWake",
+      "appearance": "light",
+      "screen": "H01",
+      "state": "root",
+      "image": "crimsonWake/light/H01.png",
+      "preview": "previews/crimsonWake/light/H01.jpg",
+      "sha256": "4621a2ae971b60eb0532d3fcd4ca0e08c599a06fc771a37edb8c81db39dfc6ff",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "hierarchy": "ax/crimsonWake/light/H01.txt",
+      "hierarchy_sha256": "14199760f10b0b0242a9c03f573d35a3bb09d09e9784200dd93fd9a22708b55f",
+      "source_revision": "e476c004e",
+      "test_identifier": "ArtistThemeNativeUITests/testCrimsonWakeLayouts()",
+      "test_result": "Passed",
+      "visual_review": "12-frame post-fix contact sheet inspected; no apparent clipping; contrast not measured"
+    },
+    {
+      "theme": "crimsonWake",
+      "appearance": "light",
+      "screen": "A01",
+      "state": "root",
+      "image": "crimsonWake/light/A01.png",
+      "preview": "previews/crimsonWake/light/A01.jpg",
+      "sha256": "7cafcf5d2f94eaa5edfda0d094f9d0d03ef3c737b92ed4751fbfa8d8e95642a6",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "hierarchy": "ax/crimsonWake/light/A01.txt",
+      "hierarchy_sha256": "1b6128ba3659c522784616744a7995e62ce18489333c7e99d528a32147e68190",
+      "source_revision": "e476c004e",
+      "test_identifier": "ArtistThemeNativeUITests/testCrimsonWakeLayouts()",
+      "test_result": "Passed",
+      "visual_review": "12-frame post-fix contact sheet inspected; no apparent clipping; contrast not measured"
+    },
+    {
+      "theme": "crimsonWake",
+      "appearance": "light",
+      "screen": "T04",
+      "state": "detail",
+      "image": "crimsonWake/light/T04.png",
+      "preview": "previews/crimsonWake/light/T04.jpg",
+      "sha256": "b8db7a1fff4d24b76cce946ddec5b466f3986ba92ae91250a3699b97c0136f54",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "hierarchy": "ax/crimsonWake/light/T04.txt",
+      "hierarchy_sha256": "fe20ebb04db30d2caeb93ab79a108d813da1d53f24d01ec138d5790f84f7df98",
+      "source_revision": "e476c004e",
+      "test_identifier": "ArtistThemeNativeUITests/testCrimsonWakeLayouts()",
+      "test_result": "Passed",
+      "visual_review": "12-frame post-fix contact sheet inspected; no apparent clipping; contrast not measured"
+    },
+    {
+      "theme": "crimsonWake",
+      "appearance": "light",
+      "screen": "T03",
+      "state": "root",
+      "image": "crimsonWake/light/T03.png",
+      "preview": "previews/crimsonWake/light/T03.jpg",
+      "sha256": "ea850dd0d9a71a77b0e1f1bf90483fc45946bf24f6d13e01e7cab500ab14c4fe",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "hierarchy": "ax/crimsonWake/light/T03.txt",
+      "hierarchy_sha256": "ae5c3b5baace25976e0a18b91350829ac88cbf039d530987fb10ca8d4bf77f32",
+      "source_revision": "e476c004e",
+      "test_identifier": "ArtistThemeNativeUITests/testCrimsonWakeLayouts()",
+      "test_result": "Passed",
+      "visual_review": "12-frame post-fix contact sheet inspected; no apparent clipping; contrast not measured"
+    },
+    {
+      "theme": "quietHand",
+      "appearance": "light",
+      "screen": "L01",
+      "state": "root",
+      "image": "quietHand/light/L01.png",
+      "preview": "previews/quietHand/light/L01.jpg",
+      "sha256": "51ba2e13a4059e628419cdaffce573ba9409917e4818883299ece0a5c7da7d63",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "hierarchy": "ax/quietHand/light/L01.txt",
+      "hierarchy_sha256": "3342b04e692ce09102024a73d24abcd37ceb45f8c3266d05471da433dc3329a5",
+      "source_revision": "e476c004e",
+      "test_identifier": "ArtistThemeNativeUITests/testQuietHandLayouts()",
+      "test_result": "Passed",
+      "visual_review": "12-frame post-fix contact sheet inspected; no apparent clipping; contrast not measured"
+    },
+    {
+      "theme": "quietHand",
+      "appearance": "light",
+      "screen": "H01",
+      "state": "root",
+      "image": "quietHand/light/H01.png",
+      "preview": "previews/quietHand/light/H01.jpg",
+      "sha256": "e2b18ab408e7a6b2058b8b1df40987b1f8091bd143e1146d19330173b8afe8dc",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "hierarchy": "ax/quietHand/light/H01.txt",
+      "hierarchy_sha256": "04c89d13eb1b41007de182bb3f6b5c628a5932d175e70881f848217f0b727d45",
+      "source_revision": "e476c004e",
+      "test_identifier": "ArtistThemeNativeUITests/testQuietHandLayouts()",
+      "test_result": "Passed",
+      "visual_review": "12-frame post-fix contact sheet inspected; no apparent clipping; contrast not measured"
+    },
+    {
+      "theme": "quietHand",
+      "appearance": "light",
+      "screen": "A01",
+      "state": "root",
+      "image": "quietHand/light/A01.png",
+      "preview": "previews/quietHand/light/A01.jpg",
+      "sha256": "b56b3402e5ec98765181c7b994435eeb2577f67cba899edb5ab24af642183aef",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "hierarchy": "ax/quietHand/light/A01.txt",
+      "hierarchy_sha256": "75a55396a137eaa450bc860d05fb99f784eacce5a0b259ebdb93d529c605a352",
+      "source_revision": "e476c004e",
+      "test_identifier": "ArtistThemeNativeUITests/testQuietHandLayouts()",
+      "test_result": "Passed",
+      "visual_review": "12-frame post-fix contact sheet inspected; no apparent clipping; contrast not measured"
+    },
+    {
+      "theme": "quietHand",
+      "appearance": "light",
+      "screen": "T04",
+      "state": "detail",
+      "image": "quietHand/light/T04.png",
+      "preview": "previews/quietHand/light/T04.jpg",
+      "sha256": "022bea17401dcf1af610c92c89f53cd09b7e62938c9cadacc5347cde2f69e07d",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "hierarchy": "ax/quietHand/light/T04.txt",
+      "hierarchy_sha256": "2b6dbd067d632d36da816adce2a203d000a74a5cece3592d9b13501dacf08a94",
+      "source_revision": "e476c004e",
+      "test_identifier": "ArtistThemeNativeUITests/testQuietHandLayouts()",
+      "test_result": "Passed",
+      "visual_review": "12-frame post-fix contact sheet inspected; no apparent clipping; contrast not measured"
+    },
+    {
+      "theme": "quietHand",
+      "appearance": "light",
+      "screen": "T03",
+      "state": "root",
+      "image": "quietHand/light/T03.png",
+      "preview": "previews/quietHand/light/T03.jpg",
+      "sha256": "2e4dfaa3bcbb3fac62d4013c27809cc042c266565b86f9d479896de787efcaff",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "hierarchy": "ax/quietHand/light/T03.txt",
+      "hierarchy_sha256": "c269a6155e1e5a72e8d351aafdc603e89a7295968516ed30a5cfbd36516df996",
+      "source_revision": "e476c004e",
+      "test_identifier": "ArtistThemeNativeUITests/testQuietHandLayouts()",
+      "test_result": "Passed",
+      "visual_review": "12-frame post-fix contact sheet inspected; no apparent clipping; contrast not measured"
+    }
+  ],
+  "unverified": [
+    "A01",
+    "Duo folded",
+    "Duo unfolded",
+    "H01",
+    "L01",
+    "Reduce Motion behavior",
+    "Watch",
+    "iPad",
+    "iPhone light T03/T04 after matte revision e476c004e",
+    "measured text contrast",
+    "one-shot motion timing"
+  ],
+  "visual_note": "Original light T03/T04 from 401faa993 were withdrawn after the matte change at e476c004e; original staged files remain in /private/tmp for before/after review. S01 and dark captures remain from 401faa993. Native image presence does not verify animation timing. Each retained PNG has its matching XCTest AX hierarchy; S01 selected trait and T03/T04 landmarks were found.",
+  "source_revisions": [
+    "401faa993",
+    "e476c004e"
+  ],
+  "postfix_xcresult": ".deriveddata/maritime/Logs/Test/Test-DUNEUITests-2026.12.01_02-19-16-+0900.xcresult",
+  "postfix_runner_receipt": {
+    "schema_version": 1,
+    "status": "passed",
+    "target": "DUNEUITests",
+    "run_exit_status": 0,
+    "requested_selectors": [
+      "DUNEUITests/ArtistThemeNativeUITests/testCrimsonWakeLayouts",
+      "DUNEUITests/ArtistThemeNativeUITests/testQuietHandLayouts"
+    ],
+    "skipped_selectors": [],
+    "evidence_scope": {
+      "kind": "selector_execution",
+      "complete_test_inventory": false
+    },
+    "counts": {
+      "executed": 2,
+      "passed": 2,
+      "skipped": 0,
+      "failed": 0
+    },
+    "passed_cases": 2,
+    "failures": [],
+    "required_selectors_missing": [],
+    "log_path": "/private/tmp/maritime-iphone-layout.log"
+  },
+  "postfix_export_manifest": "/private/tmp/maritime-iphone-final-xcode-attachments/manifest.json",
+  "note": "S01 selection/persistence and dark captures use 401faa993; ten light roots/details use e476c004e. Static screenshots do not prove animation timing."
+}

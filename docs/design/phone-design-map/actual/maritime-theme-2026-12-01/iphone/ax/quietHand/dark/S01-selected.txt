@@ -1,0 +1,92 @@
+Attributes: Application, 0x1062e9cc0, pid: 50913, label: 'DUNE'
+Element subtree:
+ →Application, 0x1062e9cc0, pid: 50913, label: 'DUNE'
+    Window (Main), 0x1062e9680, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1062eb480, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1062ea300, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1062eb980, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1062ea940, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1062ea1c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1062ea800, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1062eb0c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1062eb200, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1062e8b40, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1062eb340, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x1062ebc00, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x1062ead00, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x1062eabc0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x1062ebd40, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x1062ea080, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x1062e9b80, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x1062eb840, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x1062ea580, {{0.0, 0.0}, {402.0, 874.0}}
+                                        NavigationBar, 0x1062ea440, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Themes'
+                                          Button, 0x1062e9040, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Settings'
+                                          StaticText, 0x1062e97c0, {{169.0, 73.7}, {64.0, 20.7}}, label: 'Themes'
+                                        Other, 0x1062ebac0, {{0.0, 0.0}, {402.0, 874.0}}
+                                          Other, 0x1062e9540, {{0.0, 0.0}, {402.0, 874.0}}
+                                            Other, 0x1062eb700, {{0.0, 0.0}, {402.0, 874.0}}
+                                              Other, 0x1062eaf80, {{0.0, 0.0}, {402.0, 874.0}}
+                                                ScrollView, 0x1062e8dc0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'settings-theme-gallery'
+                                                  Other, 0x1062e9180, {{0.0, 0.0}, {402.0, 874.0}}
+                                                    Other, 0x1062ea6c0, {{0.0, 0.0}, {402.0, 156.0}}
+                                                  Other, 0x1062e9f40, {{0.0, 0.0}, {402.0, 874.0}}
+                                                  Other, 0x1062eaa80, {{0.0, 116.0}, {402.0, 634.0}}
+                                                    Other, 0x1062e9400, {{16.0, 132.0}, {370.0, 601.7}}
+                                                      Button, 0x10327f700, {{16.0, 132.0}, {118.0, 138.3}}, identifier: 'settings-theme-desertWarm', label: 'Desert Warm'
+                                                        Image, 0x10327f480, {{-65.3, 132.0}, {280.7, 112.3}}
+                                                        StaticText, 0x10327fac0, {{16.0, 132.0}, {118.0, 138.3}}, label: 'Desert Warm'
+                                                      Button, 0x10327d2c0, {{142.0, 132.0}, {118.0, 138.3}}, identifier: 'settings-theme-oceanCool', label: 'Ocean Cool'
+                                                        Image, 0x10327f0c0, {{60.7, 132.0}, {280.7, 112.3}}
+                                                        StaticText, 0x10327fc00, {{142.0, 132.0}, {118.0, 138.3}}, label: 'Ocean Cool'
+                                                      Button, 0x10327fd40, {{268.0, 132.0}, {118.0, 138.3}}, identifier: 'settings-theme-forestGreen', label: 'Forest Green'
+                                                        Image, 0x10327f980, {{186.7, 132.0}, {280.7, 112.3}}
+                                                        StaticText, 0x106aa4640, {{268.0, 132.0}, {118.0, 138.3}}, label: 'Forest Green'
+                                                      Button, 0x106aa66c0, {{16.0, 286.3}, {118.0, 138.3}}, identifier: 'settings-theme-sakuraCalm', label: 'Sakura Calm'
+                                                        Image, 0x106aa6800, {{-65.3, 286.3}, {280.7, 112.3}}
+                                                        StaticText, 0x106aa6940, {{16.0, 286.3}, {118.0, 138.3}}, label: 'Sakura Calm'
+                                                      Button, 0x106aa6a80, {{142.0, 286.3}, {118.0, 138.3}}, identifier: 'settings-theme-arcticDawn', label: 'Arctic Dawn'
+                                                        Image, 0x106aa6bc0, {{60.7, 286.3}, {280.7, 112.3}}
+                                                        StaticText, 0x106aa6d00, {{142.0, 286.3}, {118.0, 138.3}}, label: 'Arctic Dawn'
+                                                      Button, 0x106aa6e40, {{268.0, 286.3}, {118.0, 138.3}}, identifier: 'settings-theme-solarPop', label: 'Solar Pop'
+                                                        Image, 0x106aa6f80, {{186.7, 286.3}, {280.7, 112.3}}
+                                                        StaticText, 0x106aa70c0, {{268.0, 286.3}, {118.0, 138.3}}, label: 'Solar Pop'
+                                                      Button, 0x106aa7200, {{16.0, 440.7}, {118.0, 138.3}}, identifier: 'settings-theme-contourAtlas', label: 'Contour Atlas'
+                                                        Image, 0x106aa7340, {{-65.3, 440.7}, {280.7, 112.3}}
+                                                        StaticText, 0x106aa7480, {{16.0, 440.7}, {118.0, 138.3}}, label: 'Contour Atlas'
+                                                      Button, 0x106aa75c0, {{142.0, 440.7}, {118.0, 138.3}}, identifier: 'settings-theme-waterLilies', label: 'Water Lilies'
+                                                        Image, 0x106aa4500, {{60.7, 440.7}, {280.7, 112.3}}
+                                                        StaticText, 0x106aa7700, {{142.0, 440.7}, {118.0, 138.3}}, label: 'Water Lilies'
+                                                      Button, 0x106aa7840, {{268.0, 440.7}, {118.0, 138.3}}, identifier: 'settings-theme-patisserie', label: 'Pâtisserie'
+                                                        Image, 0x106aa7980, {{186.7, 440.7}, {280.7, 112.3}}
+                                                        StaticText, 0x106aa7ac0, {{268.0, 440.7}, {118.0, 138.3}}, label: 'Pâtisserie'
+                                                      Button, 0x106aa7c00, {{16.0, 595.0}, {118.0, 138.7}}, identifier: 'settings-theme-crimsonWake', label: 'Crimson Wake'
+                                                        Image, 0x106aa7d40, {{-11.3, 595.0}, {170.7, 112.7}}
+                                                        StaticText, 0x106aa7e80, {{16.0, 595.0}, {118.0, 138.7}}, label: 'Crimson Wake'
+                                                      Button, 0x106aa4780, {{142.0, 595.0}, {118.0, 138.7}}, identifier: 'settings-theme-quietHand', label: 'The Quiet Hand', Selected
+                                                        Image, 0x106aa4000, {{115.3, 595.0}, {170.0, 112.7}}
+                                                        Image, 0x106aa4140, {{230.3, 678.0}, {20.0, 20.0}}, identifier: 'checkmark.circle.fill', label: 'Selected', Selected
+                                                        StaticText, 0x106aa4280, {{142.0, 715.5}, {111.3, 18.0}}, label: 'The Quiet Hand'
+                                                  Other, 0x106aa43c0, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                    Other, 0x111db4000, {{396.0, 160.0}, {3.0, 628.0}}
+                                                  Other, 0x111db4140, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                    Other, 0x111db4280, {{396.0, 160.0}, {3.0, 628.0}}
+                                        Toolbar, 0x111db43c0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                          Other, 0x111db4500, {{0.0, 0.0}, {402.0, 874.0}}
+                                Toolbar, 0x111db4640, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                  Other, 0x111db4780, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x111db48c0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x111db4a00, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x111db4b40, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x111db4c80, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x111db4dc0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x111db4f00, {{0.0, 791.0}, {402.0, 83.0}}
+              Other, 0x111db5040, {{0.0, 62.0}, {402.0, 778.0}}
+              Other, 0x111db5180, {{201.0, 451.0}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x1062e9cc0, pid: 50913, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x111db52c0, pid: 50913, label: 'DUNE'
+  }
