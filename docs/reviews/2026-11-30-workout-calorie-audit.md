@@ -32,11 +32,11 @@ DUNE의 계산식은 현재 입력대로 동작한다. 개선 우선순위는 **
 | HealthKit 가져오기 및 기존 기록 | 운동에 연결된 `activeEnergyBurned` 통계를 읽는다. 로컬 `bestCalories`는 실제 저장 소스에 해당하는 필드를 읽는다. 일부 구형 세트 기록은 70kg과 현재 휴식 설정으로 백필된다. | HealthKit에 있는 값에는 기기 값과 타 앱 추정값이 모두 들어올 수 있다. DUNE 자체 MET를 HealthKit로 내보냈다가 다시 읽은 경우도 같은 활동 필드다. [가져오기](../../DUNE/Data/HealthKit/WorkoutQueryService.swift) · [내보내기](../../DUNE/Data/HealthKit/WorkoutWriteService.swift) · [소스 선택](../../DUNE/Data/Persistence/Models/ExerciseRecord.swift) · [백필](../../DUNE/Data/Services/CalorieBackfillMigration.swift) |
 | 사용자 추가 운동 | 생성 화면은 별도의 MET를 지정하지 않아 모델의 기본값 3.5를 사용한다. | 사용자 추가 운동을 같은 3.5 MET로 취급하면 격한 유산소와 가벼운 유연성 운동에도 동일 값이 적용된다. 분류·강도를 확인할 수 있는 경우에만 대응하는 기준을 선택한다. [생성](../../DUNE/Presentation/Exercise/Components/CreateCustomExerciseView.swift#L217) · [모델](../../DUNE/Data/Persistence/Models/CustomExercise.swift#L20) |
 
-### 작업 중인 트레드밀 경사 모델
+### 트레드밀 경사 모델의 별도 검증
 
 작업 폴더에서 관찰한 미커밋 `TreadmillInclineTracker` 사본을 실제 Swift로 컴파일해 11개 사례를 통과했다. 이 모델은 실내 걷기·달리기의 거리와 경사 이력에 체중을 적용해 안정분을 뺀 kcal을 계산한다. 70kg·30분·경사 0% / 5% / 10%에서 **걷기 5km/h는 87.5 / 166.25 / 245 kcal**, **달리기 10km/h는 350 / 428.75 / 507.5 kcal**였다. 거리 또는 경사가 없으면 모델은 계산값을 만들지 않는다. [걷기 ACSM 식 검증](https://pmc.ncbi.nlm.nih.gov/articles/PMC7896743/)
 
-관찰 시점의 iPhone 경로는 경사 추정값이 생기면 이를 쓰고, 값이 없으면 기존 70kg MET 경로를 탄다. 따라서 정상 계산과 데이터 누락 시의 에너지 정의를 맞추는 작업이 남는다. Watch에도 경사 추정 속성이 추가되는 것을 확인했다. 변경 중인 코드의 통합 빌드, 실기기 화면, HealthKit 저장과 재수입은 이번 검증 범위 밖이다. 경사 모델의 입력 범위 0–40%가 모두 문헌으로 검증된 것으로 해석하기도 어렵다.
+기준 조사 당시 iPhone은 경사 계산이 불가능하면 기존 70kg MET 결과를 사용했다. 후속 통합에서 경사 거리 추정을 유지하고 MET 대체값에도 안정분 차감과 동일한 체중 선택을 적용했다. 입력 범위 0–40% 전체의 생리학적 정확도와 실기기 HealthKit 저장·재수입은 추가 검증이 필요하다. [후속 구현](../solutions/general/2026-11-30-workout-active-calorie-estimation.md)
 
 ## 유산소 운동별 비교
 

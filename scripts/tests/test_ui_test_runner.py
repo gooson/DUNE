@@ -1,5 +1,7 @@
 """Contract tests for the iOS UI runner's argv and execution evidence."""
 
+from __future__ import annotations
+
 import shlex
 import hashlib
 import json
@@ -41,8 +43,8 @@ def dry_verify_command(result: subprocess.CompletedProcess[str]) -> list[str]:
     return shlex.split(command)
 
 
-def fake_lock_verifier(directory: Path) -> Path:
-    """Keep fixture runs independent of the repository's live simulator lock."""
+def fake_runner_tools(directory: Path) -> Path:
+    """Keep fixture runs independent of live simulator state and XcodeGen."""
     fake_bin = directory / "bin"
     fake_bin.mkdir()
     python = fake_bin / "python3"
@@ -56,6 +58,9 @@ def fake_lock_verifier(directory: Path) -> Path:
                       '*/worktree-simulator-registry.py:record) exit 0 ;;\nesac\n'
                       f'exec "{sys.executable}" "$@"\n')
     python.chmod(0o755)
+    xcodegen = fake_bin / "xcodegen"
+    xcodegen.write_text("#!/bin/sh\necho 'Unexpected XcodeGen invocation in runner fixture' >&2\nexit 1\n")
+    xcodegen.chmod(0o755)
     return fake_bin
 
 
@@ -267,7 +272,7 @@ class RunnerIntegrationTests(unittest.TestCase):
                                     list_failure: bool = False) -> tuple[subprocess.CompletedProcess[str], list[str], list[str]]:
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
-            fake_bin = fake_lock_verifier(base)
+            fake_bin = fake_runner_tools(base)
             calls = base / "simctl.calls"
             build_calls = base / "xcodebuild.calls"
             device_json = base / "devices.json"
@@ -338,7 +343,7 @@ class RunnerIntegrationTests(unittest.TestCase):
                               ("--test-plan", "NoSuchPlan")):
                 with self.subTest(runner=runner.name, arguments=arguments):
                     with tempfile.TemporaryDirectory() as directory:
-                        fake_bin = fake_lock_verifier(Path(directory))
+                        fake_bin = fake_runner_tools(Path(directory))
                         log = Path(directory) / "old log.log"
                         receipt = Path(str(log) + ".result.json")
                         receipt.write_text('{"status":"passed"}')
@@ -364,7 +369,7 @@ class RunnerIntegrationTests(unittest.TestCase):
                     exit_code: int = 0, *extra: str) -> tuple[subprocess.CompletedProcess[str], dict]:
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
-            fake_bin = fake_lock_verifier(base)
+            fake_bin = fake_runner_tools(base)
             fixture = base / "fixture.log"
             fixture.write_text(log_text)
             actions = base / "simulator-actions"
@@ -413,7 +418,7 @@ class RunnerIntegrationTests(unittest.TestCase):
     def test_watch_query_error_stops_before_xcodebuild(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
-            fake_bin = fake_lock_verifier(base)
+            fake_bin = fake_runner_tools(base)
             marker = base / "xcodebuild-called"
             (fake_bin / "xcrun").write_text("#!/bin/sh\nexit 1\n")
             (fake_bin / "xcodebuild").write_text('#!/bin/sh\ntouch "$FAKE_BUILD_MARKER"\n')

@@ -110,12 +110,14 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
                 skipRestTimer()
             }
         }
-        let finish = app.buttons[WatchAXID.sessionMetricsLastSetFinish].firstMatch
+        let finish = app.buttons.matching(
+            NSPredicate(format: "label IN %@", WatchAXID.sessionMetricsLastSetFinishLabels)
+        ).firstMatch
         XCTAssertTrue(tapElement(WatchAXID.sessionMetricsLastSetFinish))
         XCTAssertTrue(finish.waitForNonExistence(timeout: 5), "All Sets Done must dismiss first")
         let transition = app.descendants(matching: .any)[WatchAXID.sessionMetricsNextExercise].firstMatch
         XCTAssertTrue(transition.waitForExistence(timeout: 5))
-        let start = transition.buttons[WatchAXID.sessionMetricsNextExerciseStart].firstMatch
+        let start = app.buttons[WatchAXID.sessionMetricsNextExerciseStart].firstMatch
         XCTAssertTrue(
             XCTWaiter.wait(
                 for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "hittable == true"), object: start)],

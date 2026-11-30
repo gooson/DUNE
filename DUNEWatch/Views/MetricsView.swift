@@ -662,6 +662,7 @@ struct MetricsView: View {
     }
 
     private func finishCurrentExercise() {
+        showLastSetOptions = false
         clearEstimatedRPE()
         // Advance to next non-skipped exercise for the transition to display
         workoutManager.advanceToNextExercise(waitsForStart: true)
