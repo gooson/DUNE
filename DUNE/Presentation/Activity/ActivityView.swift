@@ -118,6 +118,8 @@ struct ActivityView: View {
     private let library: ExerciseLibraryQuerying = ExerciseLibraryService.shared
 
     @Query(sort: \ExerciseRecord.date, order: .reverse) private var recentRecords: [ExerciseRecord]
+    @Query(sort: \WorkoutTemplate.name) private var widgetPlanTemplates: [WorkoutTemplate]
+    @AppStorage(WeeklyWorkoutPlan.storageKey) private var widgetPlanData = Data()
     @Query(sort: \ExerciseDefaultRecord.lastUsedDate, order: .reverse) private var exerciseDefaults: [ExerciseDefaultRecord]
     @Query(filter: #Predicate<InjuryRecord> { $0.endDate == nil },
            sort: \InjuryRecord.startDate, order: .reverse) private var activeInjuryRecords: [InjuryRecord]
@@ -309,6 +311,19 @@ struct ActivityView: View {
         }
         .navigationDestination(for: ActivityDetailDestination.self) { destination in
             activityDetailView(for: destination)
+        }
+        .navigationDestination(for: WidgetScoreRoute.self) { route in
+            TrainingReadinessDetailView(
+                readiness: viewModel.trainingReadiness,
+                scoreRefreshService: scoreRefreshService,
+                initialPeriod: route.week ? .week : .day
+            )
+        }
+        .navigationDestination(for: WidgetPlanRoute.self) { _ in
+            WeeklyWorkoutPlanView(onStartTemplate: startFromTemplate)
+        }
+        .navigationDestination(for: WidgetPreparePlanRoute.self) { route in
+            widgetPreparation(for: route)
         }
         .navigationDestination(item: $notificationActivityDestination) { destination in
             activityDetailView(for: destination.destination)
@@ -764,6 +779,48 @@ struct ActivityView: View {
     }
 
     // MARK: - Extracted Sections
+
+    @ViewBuilder
+    private func widgetPreparation(for route: WidgetPreparePlanRoute) -> some View {
+        if let template = scheduledTemplate(for: route) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: DS.Spacing.lg) {
+                    Text(template.name)
+                        .font(.title2.bold())
+                        .fixedSize(horizontal: false, vertical: true)
+                    ForEach(template.exerciseEntries) { entry in
+                        HStack(alignment: .firstTextBaseline) {
+                            Text(entry.exerciseName)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                            Text(verbatim: "\(entry.defaultSets.formatted()) \(String(localized: "Sets"))")
+                                .foregroundStyle(.secondary)
+                        }
+                        .fixedSize(horizontal: false, vertical: true)
+                    }
+                    Button("Start Workout") {
+                        guard let current = scheduledTemplate(for: route) else { return }
+                        startFromTemplate(current)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .accessibilityIdentifier("widget-workout-start")
+                }
+                .frame(maxWidth: DS.Layout.rootContentMaxWidth, alignment: .leading)
+                .padding(DS.Spacing.lg)
+            }
+            .background { DetailWaveBackground() }
+            .englishNavigationTitle("Start Workout")
+            .accessibilityIdentifier("widget-workout-preparation")
+        } else {
+            WeeklyWorkoutPlanView(onStartTemplate: startFromTemplate)
+        }
+    }
+
+    private func scheduledTemplate(for route: WidgetPreparePlanRoute) -> WorkoutTemplate? {
+        guard route.day == WeeklyWorkoutPlan.dayKey(Date(), calendar: .current),
+              let plan = try? JSONDecoder().decode(WeeklyWorkoutPlan.self, from: widgetPlanData),
+              plan.templateID(on: Date()) == route.id else { return nil }
+        return widgetPlanTemplates.first { $0.id == route.id && !$0.exerciseEntries.isEmpty }
+    }
 
     private func startFromTemplate(_ template: WorkoutTemplate) {
         let entries = template.exerciseEntries

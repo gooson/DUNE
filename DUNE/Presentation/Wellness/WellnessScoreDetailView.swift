@@ -17,13 +17,17 @@ struct WellnessScoreDetailView: View {
         wellnessScore: WellnessScore,
         conditionScore: ConditionScore?,
         bodyScoreDetail: BodyScoreDetail?,
-        scoreRefreshService: ScoreRefreshService? = nil
+        scoreRefreshService: ScoreRefreshService? = nil,
+        initialPeriod: TimePeriod = .week
     ) {
         self.wellnessScore = wellnessScore
         self.conditionScore = conditionScore
         self.bodyScoreDetail = bodyScoreDetail
         self.scoreRefreshService = scoreRefreshService
-        _viewModel = State(initialValue: WellnessScoreDetailViewModel(scoreRefreshService: scoreRefreshService))
+        _viewModel = State(initialValue: WellnessScoreDetailViewModel(
+            scoreRefreshService: scoreRefreshService,
+            initialPeriod: initialPeriod
+        ))
     }
 
     private enum Labels {

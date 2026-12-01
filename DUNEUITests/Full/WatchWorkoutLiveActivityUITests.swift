@@ -271,19 +271,9 @@ final class SystemWidgetDesignTests: UITestBaseCase {
     }
 
     func testSystemDUNETodayWidgetFamilies() throws {
-        // Let each production view model write its real seeded score to the App Group.
-        for (tab, ringID) in [
-            ("Today", "dashboard-hero-ring"),
-            ("Activity", "activity-hero-ring"),
-            ("Wellness", "wellness-hero-ring")
-        ] {
-            app.navigateToTab(tab)
-            XCTAssertTrue(app.descendants(matching: .any)[ringID].firstMatch.waitForExistence(timeout: 12),
-                          "\(tab) should calculate its score before opening WidgetKit")
-        }
-
-        navigateToDashboard()
-        addScreenshotAttachment(named: "Desert Today after latest integration")
+        // WidgetKit gallery uses its own preview snapshot. Score calculation in
+        // unrelated tabs is not a prerequisite for inspecting that native host.
+        XCTAssertTrue(app.hasPrimaryNavigation(timeout: 8))
 
         XCUIDevice.shared.press(.home)
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
@@ -350,11 +340,11 @@ final class SystemWidgetDesignTests: UITestBaseCase {
 
         // SpringBoard exposes the real widget as a native host button. WidgetKit
         // does not expose the extension's internal IDs in this OS gallery.
-        let titles = ["DUNE Today", "오늘의 DUNE", "今日のDUNE"]
+        let todayTitles = ["DUNE Today", "오늘의 DUNE", "今日のDUNE"]
         let sizes = ["small": ["Small", "작게", "小"],
                      "medium": ["Medium", "중간", "中"],
                      "large": ["Large", "크게", "大"]]
-        func widget(_ family: String) -> XCUIElement? {
+        func widget(_ family: String, titles: [String]) -> XCUIElement? {
             let title = NSPredicate(format: "label CONTAINS %@ OR label CONTAINS %@ OR label CONTAINS %@",
                                     titles[0], titles[1], titles[2])
             let values = sizes[family] ?? []
@@ -367,8 +357,8 @@ final class SystemWidgetDesignTests: UITestBaseCase {
         }
         // Gallery snapshots render the production provider's standard placeholder.
         for family in ["small", "medium", "large"] {
-            for _ in 0..<3 where widget(family) == nil { swipeGallery("left") }
-            let root = try XCTUnwrap(widget(family), "The native \(family) widget host should be visible")
+            for _ in 0..<3 where widget(family, titles: todayTitles) == nil { swipeGallery("left") }
+            let root = try XCTUnwrap(widget(family, titles: todayTitles), "The native Today \(family) widget host should be visible")
             XCTAssertTrue(springboard.windows.firstMatch.frame.contains(root.frame),
                           "The entire \(family) widget must fit in the gallery viewport")
             if family == "small" { XCTAssertEqual(root.frame.width, root.frame.height, accuracy: 5) }
@@ -379,6 +369,33 @@ final class SystemWidgetDesignTests: UITestBaseCase {
             shot.lifetime = .keepAlways
             add(shot)
             attachHierarchy("gallery-\(family)")
+        }
+
+        // Other DUNE kinds live in the same app gallery. Scroll its native
+        // collection, then inspect each actual extension host by title and size.
+        let kinds: [(name: String, titles: [String], families: [String])] = [
+            ("Score", ["DUNE Score", "DUNE 점수", "DUNEスコア"], ["small", "medium"]),
+            ("Plan", ["DUNE Workout Plan", "DUNE 운동표", "DUNE ワークアウト計画"], ["small", "medium"])
+        ]
+        for kind in kinds {
+            for family in kind.families {
+                for _ in 0..<6 where widget(family, titles: kind.titles) == nil { springboard.swipeUp() }
+                for _ in 0..<3 where widget(family, titles: kind.titles) == nil { swipeGallery("left") }
+                guard let root = widget(family, titles: kind.titles) else {
+                    attachHierarchy("gallery-\(kind.name.lowercased())-\(family)-missing")
+                    XCTFail("The native DUNE \(kind.name) \(family) widget host should be visible")
+                    return
+                }
+                XCTAssertTrue(springboard.windows.firstMatch.frame.contains(root.frame),
+                              "DUNE \(kind.name) \(family) must fit in the gallery viewport")
+                if family == "small" { XCTAssertEqual(root.frame.width, root.frame.height, accuracy: 5) }
+                if family == "medium" { XCTAssertGreaterThan(root.frame.width, root.frame.height * 1.5) }
+                let shot = XCTAttachment(screenshot: root.screenshot())
+                shot.name = "DUNE \(kind.name) system widget \(family) gallery"
+                shot.lifetime = .keepAlways
+                add(shot)
+                attachHierarchy("gallery-\(kind.name.lowercased())-\(family)")
+            }
         }
 
         // The gallery renders all three real extension families above. Home

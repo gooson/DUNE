@@ -47,11 +47,13 @@ final class ConditionScoreDetailViewModel {
         historyService: (any MetricHistoryQuerying)? = nil,
         healthKitManager: HealthKitManager = .shared,
         scoreRefreshService: ScoreRefreshService? = nil,
+        initialPeriod: TimePeriod = .week,
         nowProvider: @escaping @Sendable () -> Date = Date.init
     ) {
         self.hrvService = hrvService ?? HRVQueryService(manager: healthKitManager)
         self.historyService = historyService ?? MetricHistoryQueryService(manager: healthKitManager)
         self.scoreRefreshService = scoreRefreshService
+        self.selectedPeriod = initialPeriod
         self.nowProvider = nowProvider
         resetScrollPosition()
     }

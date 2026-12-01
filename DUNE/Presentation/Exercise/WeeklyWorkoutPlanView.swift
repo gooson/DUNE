@@ -6,7 +6,7 @@ struct WeeklyWorkoutPlanView: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Query(sort: \WorkoutTemplate.name) private var templates: [WorkoutTemplate]
-    @AppStorage("workout.weeklyPlan.v1") private var planData = Data()
+    @AppStorage(WeeklyWorkoutPlan.storageKey) private var planData = Data()
     @State private var selectedDate = Date()
     let onStartTemplate: (WorkoutTemplate) -> Void
 
