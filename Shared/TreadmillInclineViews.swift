@@ -31,7 +31,7 @@ struct TreadmillInclineButton: View {
             }
             #if os(watchOS)
             // The compact capsule keeps its 44pt button frame and uses the spare space above the distance digits.
-            .padding(.bottom, isCompact ? -18 : 0)
+            .padding(.bottom, isCompact ? -22 : 0)
             #endif
     }
 
@@ -90,20 +90,20 @@ struct TreadmillInclineButton: View {
     private var compactLabel: some View {
         HStack(spacing: DS.Spacing.xs) {
             Image(systemName: "mountain.2")
+                .font(.system(size: 11))
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 0) {
                 Text("Incline")
-                    .font(.caption2)
+                    .font(.system(size: 10, weight: .medium))
                 percentLabel
-                    .font(.caption)
+                    .font(.system(size: 12))
             }
 
             Image(systemName: "chevron.right")
-                .font(.caption2.weight(.semibold))
+                .font(.system(size: 8, weight: .semibold))
                 .accessibilityHidden(true)
         }
-        .font(.caption2)
         .lineLimit(1)
         .fixedSize()
         .padding(.horizontal, DS.Spacing.sm)

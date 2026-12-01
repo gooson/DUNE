@@ -9,7 +9,7 @@ struct CardioDistanceMetricsPage: View {
     var body: some View {
         TimelineView(.periodic(from: .now, by: isLuminanceReduced ? 10 : 1)) { context in
             ScrollView(.vertical) {
-                VStack(alignment: .leading, spacing: usesCompactIncline ? DS.Spacing.xxs : DS.Spacing.xs) {
+                VStack(alignment: .leading, spacing: usesCompactIncline ? 0 : DS.Spacing.xs) {
                     distanceHeader
 
                     HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.xs) {
@@ -108,9 +108,9 @@ struct CardioDistanceMetricsPage: View {
 
     private var distanceHeader: some View {
         HStack(alignment: usesCompactIncline ? .top : .firstTextBaseline, spacing: DS.Spacing.xs) {
-            VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+            VStack(alignment: .leading, spacing: 0) {
                 Text("Distance")
-                    .font(DS.Typography.metricLabel)
+                    .font(usesCompactIncline ? .system(size: 11, weight: .medium) : DS.Typography.metricLabel)
                     .foregroundStyle(.secondary)
 
                 if usesCompactIncline && workoutManager.isPaused {
@@ -135,7 +135,7 @@ struct CardioDistanceMetricsPage: View {
 
     private var pausedLabel: some View {
         Text("Paused")
-            .font(DS.Typography.metricLabel)
+            .font(usesCompactIncline ? .system(size: 10, weight: .medium) : DS.Typography.metricLabel)
             .foregroundStyle(DS.Color.caution)
             .accessibilityIdentifier("watch-running-paused-indicator")
     }
