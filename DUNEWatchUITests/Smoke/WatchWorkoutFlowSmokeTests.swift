@@ -443,6 +443,32 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         addScreenshotAttachment(named: "treadmill-watch-F02")
     }
 
+    func testIndoorRunningInclineKoreanFirstViewport() throws {
+        let configuration = LaunchConfiguration(
+            resetState: true,
+            scenario: .responsiveLayout,
+            additionalArguments: ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR", "--ui-watch-running-distance"]
+        )
+        launchApp(with: configuration)
+        openRunningExerciseList()
+        let running = try XCTUnwrap(findQuickStartExercise(identifier: "watch-quickstart-exercise-running"))
+        running.tap()
+        XCTAssertTrue(tapElement(WatchAXID.workoutPreviewCardioIndoorButton))
+        XCTAssertTrue(elementExists("watch-running-distance-metrics", timeout: 10))
+
+        let inclineID = "treadmill-incline-button"
+        assertRunningInclineInFirstViewport(inclineID: inclineID, state: "C14")
+        addScreenshotAttachment(named: "treadmill-watch-C14-ko")
+
+        app.swipeRight()
+        XCTAssertTrue(elementExists(WatchAXID.sessionControlsScreen, timeout: 5))
+        XCTAssertTrue(tapElement(WatchAXID.sessionControlsPauseResumeButton))
+        app.swipeLeft()
+        XCTAssertTrue(elementExists("watch-running-paused-indicator", timeout: 5))
+        assertRunningInclineInFirstViewport(inclineID: inclineID, state: "C15")
+        addScreenshotAttachment(named: "treadmill-watch-C15-ko")
+    }
+
     private func assertRunningInclineInFirstViewport(inclineID: String, state: String) {
         let incline = app.buttons[inclineID].firstMatch
         let distance = app.staticTexts["watch-running-distance-value"].firstMatch
@@ -457,6 +483,8 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         XCTAssertGreaterThan(screen.width, 0)
         XCTAssertGreaterThan(screen.height, 0)
         XCTAssertTrue(incline.isHittable, "\(state): incline must be tappable without scrolling")
+        XCTAssertGreaterThan(incline.frame.midX, screen.midX, "\(state): incline belongs on the right")
+        XCTAssertLessThan(incline.frame.minY, distance.frame.minY, "\(state): incline belongs in the heading")
         for element in elements {
             let frame = element.frame
             XCTAssertGreaterThan(frame.width, 0, "\(state): \(element.identifier) has no visible width")
