@@ -51,6 +51,7 @@ struct WeeklyWorkoutPlanView: View {
                                         in: RoundedRectangle(cornerRadius: DS.Radius.sm))
                         }
                         .buttonStyle(.plain)
+                        .accessibilityIdentifier("weekly-plan-day-\(WeeklyWorkoutPlan.dayKey(day, calendar: .current))")
                         .accessibilityAddTraits(Calendar.current.isDate(day, inSameDayAs: selectedDate) ? .isSelected : [])
                         .dropDestination(for: String.self) { items, _ in
                             guard let text = items.first, let id = UUID(uuidString: text),

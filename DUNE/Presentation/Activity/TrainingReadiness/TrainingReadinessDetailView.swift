@@ -113,7 +113,7 @@ struct TrainingReadinessDetailView: View {
         .accessibilityIdentifier("activity-training-readiness-detail-screen")
         .background { DetailWaveBackground() }
         .englishNavigationTitle("Training Readiness")
-        .task {
+        .task(id: readiness) {
             viewModel.configure(readiness: readiness)
             await viewModel.loadData()
         }

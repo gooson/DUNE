@@ -296,17 +296,25 @@ final class SystemWidgetDesignTests: UITestBaseCase {
             start.press(forDuration: 0.05, thenDragTo: end)
         }
 
-        let icon = springboard.descendants(matching: .icon)
-            .matching(NSPredicate(format: "label == %@", "DUNE")).firstMatch
-        for _ in 0..<4 where !icon.isHittable { springboard.swipeLeft() }
-        guard icon.isHittable else { attachHierarchy("home-icon"); XCTFail("DUNE Home icon not reachable"); return }
-        icon.press(forDuration: 1.2)
-        guard let editHome = visible(["Edit Home Screen", "홈 화면 편집", "ホーム画面を編集"]) else {
+        // A newly installed app can live only in App Library. Editing the Home
+        // Screen is a system action shared by every placed app icon.
+        if springboard.searchFields["dewey-search-field"].firstMatch.exists {
+            XCUIDevice.shared.press(.home)
+        }
+        let homeIcons = springboard.descendants(matching: .icon)
+        let preferred = homeIcons.matching(NSPredicate(format: "label IN %@", ["Settings", "설정", "設定", "Calendar", "캘린더", "カレンダー"])).allElementsBoundByIndex
+        if let icon = (preferred + homeIcons.allElementsBoundByIndex).first(where: { $0.isHittable }) {
+            icon.press(forDuration: 1.3)
+        } else {
+            springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.78)).press(forDuration: 1.5)
+        }
+        if let editHome = visible(["Edit Home Screen", "홈 화면 편집", "ホーム画面を編集"]) {
+            editHome.tap()
+        } else if visible(["Edit", "편집", "編集", "Add Widget", "위젯 추가", "ウィジェットを追加"]) == nil {
             attachHierarchy("icon-context-menu")
             XCTFail("Edit Home Screen action unavailable")
             return
         }
-        editHome.tap()
         if visible(["Add Widget", "Add Widgets", "위젯 추가", "ウィジェットを追加"]) == nil,
            let edit = visible(["Edit", "편집", "編集"]) { edit.tap() }
         guard let addWidget = visible(["Add Widget", "Add Widgets", "위젯 추가", "ウィジェットを追加"]) else {

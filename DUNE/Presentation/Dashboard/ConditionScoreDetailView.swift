@@ -68,7 +68,7 @@ struct ConditionScoreDetailView: View {
         .overlay {
             if viewModel.isLoading && viewModel.chartData.isEmpty { ProgressView() }
         }
-        .task {
+        .task(id: score) {
             viewModel.configure(score: score)
             await viewModel.loadData()
         }

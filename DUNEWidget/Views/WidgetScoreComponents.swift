@@ -184,6 +184,7 @@ struct WidgetScoreEmptyView: View {
     let title: String
     let headline: String
     let caption: String
+    var destination: WidgetLinkDestination = .today
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -212,7 +213,7 @@ struct WidgetScoreEmptyView: View {
             .padding(.bottom, 12)
         }
         .background(WidgetDS.Color.paper)
-        .widgetURL(WidgetLinkDestination.today.url)
+        .widgetURL(destination.url)
         .accessibilityIdentifier(WidgetSurfaceAccessibility.placeholderLaneID(for: family))
         .accessibilityLabel("\(WidgetMetricText.openDune). \(caption)")
     }

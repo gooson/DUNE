@@ -40,6 +40,7 @@ struct SingleMetricEntry: TimelineEntry {
     let snapshot: WidgetMetricSnapshot
     var history: [WidgetDailyScore] = []
     var dailyChange: Int? = nil
+    var isGalleryExample = false
 
     var mostRecent: WidgetDailyScore? {
         history.last { $0.score != nil }
@@ -97,7 +98,8 @@ struct SingleMetricProvider: AppIntentTimelineProvider {
                 kind: kind,
                 snapshot: WidgetMetricSnapshot(score: 54, statusRaw: "light", message: nil, date: now),
                 history: history,
-                dailyChange: -6
+                dailyChange: -6,
+                isGalleryExample: true
             )
         }
         guard let data = WidgetScoreData.loadSharedData() else {
@@ -122,7 +124,13 @@ struct SingleMetricWidget: Widget {
 
     var body: some WidgetConfiguration {
         AppIntentConfiguration(kind: kind, intent: SingleMetricConfiguration.self, provider: SingleMetricProvider()) { entry in
-            SingleMetricWidgetView(entry: entry)
+            if entry.isGalleryExample {
+                // WidgetKit can request a redacted placeholder while presenting configuration.
+                // This entry contains only fixed example scores.
+                SingleMetricWidgetView(entry: entry).unredacted()
+            } else {
+                SingleMetricWidgetView(entry: entry)
+            }
         }
         .configurationDisplayName(String(localized: "DUNE Score"))
         .description(String(localized: "A health score you choose, at a glance."))
@@ -164,7 +172,8 @@ struct SingleMetricWidgetView: View {
                         : String(localized: "No score in the last 7 days"),
                     caption: entry.snapshot.score != nil && entry.snapshot.date == nil
                         ? String(localized: "Open DUNE to check this score.")
-                        : String(localized: "No scores in the last 7 days.")
+                        : String(localized: "No scores in the last 7 days."),
+                    destination: .score(entry.kind, week: true)
                 )
             } else {
                 trendContent

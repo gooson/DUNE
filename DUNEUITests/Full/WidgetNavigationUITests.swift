@@ -3,25 +3,28 @@
 @MainActor
 final class WidgetNavigationUITests: UITestBaseCase {
     override var shouldSeedMockData: Bool { true }
+    override var uiScenario: LaunchScenario? { .activityExerciseSeeded }
     override var additionalLaunchArguments: [String] {
         ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
     }
 
     func testWidgetLinksOpenTodayScoresAndTodaysPlan() throws {
         open("dune://widget/plan", screen: "weekly-workout-plan", screenshot: "widget-link-plan-today")
-        let todayHeading = Date().formatted(date: .complete, time: .omitted)
-        XCTAssertTrue(app.staticTexts[todayHeading].firstMatch.waitForExistence(timeout: 5),
-                      "The plan link must select today")
+        let today = Calendar(identifier: .gregorian).dateComponents([.year, .month, .day], from: Date())
+        let day = app.buttons["weekly-plan-day-\(today.year!)-\(today.month!)-\(today.day!)"].firstMatch
+        XCTAssertTrue(day.waitForExistence(timeout: 5) && day.isSelected, "The plan link must select today")
         XCTAssertFalse(app.descendants(matching: .any)["workout-session-screen"].firstMatch.exists,
                        "Opening a plan must not start a session")
 
         open("dune://widget/score/condition?period=week", screen: "condition-score-detail-screen",
              screenshot: "widget-link-condition-week")
-        XCTAssertTrue(app.segmentedControls["condition-period-picker"].buttons["W"].firstMatch.isSelected)
+        assertWeekSelected(in: "condition-period-picker")
 
         open("dune://widget/score/readiness?period=week", screen: "activity-training-readiness-detail-screen",
-             screenshot: "widget-link-readiness-week")
-        XCTAssertTrue(app.segmentedControls["training-readiness-period-picker"].buttons["W"].firstMatch.isSelected)
+             screenshot: "")
+        assertWeekSelected(in: "training-readiness-period-picker")
+        XCTAssertTrue(app.descendants(matching: .any)["training-readiness-detail-hero"].firstMatch.exists)
+        addScreenshotAttachment(named: "widget-link-readiness-week")
 
         open("dune://widget/score/wellness?period=week", screen: "wellness-score-detail-screen",
              screenshot: "widget-link-wellness-week")
@@ -44,7 +47,16 @@ final class WidgetNavigationUITests: UITestBaseCase {
         app.open(url)
         XCTAssertTrue(app.descendants(matching: .any)[screen].firstMatch.waitForExistence(timeout: 30),
                       "\(route) should open \(screen)")
-        addScreenshotAttachment(named: screenshot)
+        if !screenshot.isEmpty { addScreenshotAttachment(named: screenshot) }
+    }
+
+    private func assertWeekSelected(in pickerID: String) {
+        let week = app.segmentedControls[pickerID].buttons["W"].firstMatch
+        XCTAssertTrue(week.waitForExistence(timeout: 30), "The weekly period control must load")
+        let selected = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "selected == true"), object: week
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [selected], timeout: 10), .completed)
     }
 }
 
