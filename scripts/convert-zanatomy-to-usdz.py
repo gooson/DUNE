@@ -482,6 +482,8 @@ def main():
         export_textures_mode="KEEP",
         export_materials=True,
         export_mesh_colors=False,
+        # The app supplies untextured materials for all muscle and shell meshes.
+        export_uvmaps=False,
         export_normals=True,
         generate_preview_surface=True,
         root_prim_path="/muscle_body",

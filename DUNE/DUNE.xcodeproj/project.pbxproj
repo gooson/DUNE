@@ -1454,6 +1454,7 @@
 		EE8760525DAC83FB1DDF35CB /* ExerciseRecord+WeeklyVolume.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBE203BE9C95468F8260A935 /* ExerciseRecord+WeeklyVolume.swift */; };
 		EE952D81B74C32C5D2AEB110 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = FAC416DCBD78B50CBA1F7BC2 /* Localizable.xcstrings */; };
 		EEAD47271525912BE9C6A51C /* OutdoorFitnessLevel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E00DA65D30BADD19CE81D80 /* OutdoorFitnessLevel.swift */; };
+		EEBB5A1B493756F7767CA960 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9D307BC816B5313691D3F9AF /* Assets.xcassets */; };
 		EEF3277FA4E39D8FC0937D6A /* TrendDirection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F6B46502897A67A5ADCB458 /* TrendDirection.swift */; };
 		EEF900679775B43F06699938 /* TemplateWorkoutConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D49441B0B1762A905127BD5 /* TemplateWorkoutConfig.swift */; };
 		EF273347E7B508014C51CDB6 /* VisionExerciseFormGuideViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB4FCA9124162EC9A0353F6 /* VisionExerciseFormGuideViewModelTests.swift */; };
@@ -2456,6 +2457,7 @@
 		9CB6A65B8ED66EC8ACC1666F /* ExerciseCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseCardView.swift; sourceTree = "<group>"; };
 		9CEBBC039EF39B8F53DBC2C1 /* WellnessDashboardWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellnessDashboardWidget.swift; sourceTree = "<group>"; };
 		9D118CEB3CEB568A3E682BD9 /* HabitType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitType.swift; sourceTree = "<group>"; };
+		9D307BC816B5313691D3F9AF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		9D9D5BD212E2DA6B771C5669 /* VisionWindowPlacementPlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionWindowPlacementPlanner.swift; sourceTree = "<group>"; };
 		9DC03F754E74BC10394E7CA5 /* MetricDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricDetailView.swift; sourceTree = "<group>"; };
 		9E34F877EEB6A2B3795D9938 /* MetricHistorySummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricHistorySummary.swift; sourceTree = "<group>"; };
@@ -4431,6 +4433,7 @@
 		B52F5BAF6E762EA15202A26E /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				9D307BC816B5313691D3F9AF /* Assets.xcassets */,
 				C84B8D40720420847E41B9A2 /* DUNEVision.entitlements */,
 				D87AB99F4A22A54CC7959CE3 /* Info.plist */,
 				EE76F950F611DA61F47C7D22 /* PrivacyInfo.xcprivacy */,
@@ -5613,6 +5616,7 @@
 				D8F62B99309AB30E65CC1A68 /* 0.4.0.json in Resources */,
 				EB31D18AD8AE7845F0627B7B /* 0.5.0.json in Resources */,
 				1021388CDA2F6106A538AF18 /* 0.6.0.json in Resources */,
+				EEBB5A1B493756F7767CA960 /* Assets.xcassets in Resources */,
 				C78F43ABFD45B1EBF297D0BB /* Colors.xcassets in Resources */,
 				821765CB07EB1B0966C9F2A2 /* Localizable.xcstrings in Resources */,
 				F0D7A4319882DBE8D694576C /* PrivacyInfo.xcprivacy in Resources */,
