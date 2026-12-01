@@ -133,6 +133,20 @@ struct WorkoutStreakServiceTests {
         #expect(result.monthlyCount == 2)
     }
 
+    @Test("A streak can cross months while the monthly count resets")
+    func monthlyCountAtMonthBoundary() throws {
+        let first = try #require(calendar.date(from: DateComponents(year: 2026, month: 12, day: 1)))
+        let previous = try #require(calendar.date(byAdding: .day, value: -1, to: first))
+        let workouts: [WorkoutStreakService.WorkoutDay] = [
+            .init(date: previous, durationMinutes: 25),
+            .init(date: first, durationMinutes: 30),
+        ]
+
+        let result = WorkoutStreakService.calculate(from: workouts, referenceDate: first)
+        #expect(result.currentStreak == 2)
+        #expect(result.monthlyCount == 1)
+    }
+
     // MARK: - Monthly Percentage
 
     @Test("Monthly percentage capped at 1.0")
