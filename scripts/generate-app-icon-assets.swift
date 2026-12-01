@@ -155,6 +155,25 @@ private func writePNG(_ image: CIImage, source: CGImage, colorMatrix: (CIVector,
     }
 }
 
+private func writeIconPreview(from iconURL: URL, to previewURL: URL) throws {
+    // The largest preview is 72 pt, or 216 pixels at 3×.
+    let options: [CFString: Any] = [
+        kCGImageSourceCreateThumbnailFromImageAlways: true,
+        kCGImageSourceThumbnailMaxPixelSize: 256,
+    ]
+    guard let source = CGImageSourceCreateWithURL(iconURL as CFURL, nil),
+          let thumbnail = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else {
+        throw GeneratorError.unreadableImage(iconURL)
+    }
+    guard let destination = CGImageDestinationCreateWithURL(previewURL as CFURL, UTType.png.identifier as CFString, 1, nil) else {
+        throw GeneratorError.renderFailed("App icon preview destination: \(previewURL.path)")
+    }
+    CGImageDestinationAddImage(destination, thumbnail, nil)
+    guard CGImageDestinationFinalize(destination) else {
+        throw GeneratorError.renderFailed("App icon preview finalize: \(previewURL.path)")
+    }
+}
+
 private func writeTransparentBrand(from iconURL: URL, background: String, to url: URL,
                                    colorSpace: CGColorSpace) throws {
     guard let source = CGImageSourceCreateWithURL(iconURL as CFURL, nil),
@@ -302,7 +321,7 @@ private func generate() throws {
             try files.createDirectory(at: previewSet, withIntermediateDirectories: true)
             let previewURL = previewSet.appendingPathComponent("Preview.png")
             if files.fileExists(atPath: previewURL.path) { try files.removeItem(at: previewURL) }
-            try files.linkItem(at: iconURL, to: previewURL)
+            try writeIconPreview(from: iconURL, to: previewURL)
             try writeJSON(["images": [["filename": "Preview.png", "idiom": "universal"]],
                            "info": ["author": "xcode", "version": 1]],
                           to: previewSet.appendingPathComponent("Contents.json"))
