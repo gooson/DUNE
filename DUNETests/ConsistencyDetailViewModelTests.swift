@@ -84,7 +84,7 @@ struct ConsistencyDetailViewModelTests {
         )
     }
 
-    private func makeWorkout(id: String, daysAgo: Int, durationMinutes: Double) -> WorkoutSummary {
+    private func makeWorkout(id: String, date: Date, durationMinutes: Double) -> WorkoutSummary {
         WorkoutSummary(
             id: id,
             type: WorkoutActivityType.running.typeName,
@@ -92,7 +92,7 @@ struct ConsistencyDetailViewModelTests {
             duration: durationMinutes * 60.0,
             calories: durationMinutes * 8,
             distance: durationMinutes * 120,
-            date: day(daysAgo)
+            date: date
         )
     }
 
@@ -146,21 +146,27 @@ struct ConsistencyDetailViewModelTests {
     }
 
     @Test("Merges HealthKit workouts into streak detail")
-    func mergesHealthKitHistory() async {
+    func mergesHealthKitHistory() async throws {
+        let today = day(0)
+        let yesterday = try #require(calendar.date(byAdding: .day, value: -1, to: today))
         let vm = ConsistencyDetailViewModel(
             workoutService: MockConsistencyWorkoutService(workouts: [
-                makeWorkout(id: "hk-today", daysAgo: 0, durationMinutes: 30),
-                makeWorkout(id: "hk-yesterday", daysAgo: 1, durationMinutes: 25),
+                makeWorkout(id: "hk-today", date: today, durationMinutes: 30),
+                makeWorkout(id: "hk-yesterday", date: yesterday, durationMinutes: 25),
             ])
         )
 
         await vm.loadData(from: [])
 
+        let displayedMonth = try #require(vm.cachedCalendarDays.first)
+        let expectedMonthlyCount = [today, yesterday].filter {
+            calendar.isDate($0, equalTo: displayedMonth, toGranularity: .month)
+        }.count
         #expect(vm.workoutStreak?.currentStreak == 2)
         #expect(vm.workoutStreak?.bestStreak == 2)
-        #expect(vm.workoutStreak?.monthlyCount == 2)
-        #expect(vm.hasWorkout(on: day(0)))
-        #expect(vm.hasWorkout(on: day(1)))
+        #expect(vm.workoutStreak?.monthlyCount == expectedMonthlyCount)
+        #expect(vm.hasWorkout(on: today))
+        #expect(vm.hasWorkout(on: yesterday))
         #expect(vm.streakHistory.first?.days == 2)
     }
 
