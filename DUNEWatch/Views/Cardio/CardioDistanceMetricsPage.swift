@@ -103,7 +103,7 @@ struct CardioDistanceMetricsPage: View {
     }
 
     private var usesCompactIncline: Bool {
-        workoutManager.supportsTreadmillIncline && !dynamicTypeSize.isAccessibilitySize
+        workoutManager.supportsTreadmillIncline && dynamicTypeSize <= .large
     }
 
     private var distanceHeader: some View {

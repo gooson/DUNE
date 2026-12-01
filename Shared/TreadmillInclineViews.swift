@@ -29,15 +29,17 @@ struct TreadmillInclineButton: View {
                     .presentationDragIndicator(.visible)
                 #endif
             }
+            #if os(watchOS)
+            // The compact capsule keeps its 44pt button frame and uses the spare space above the distance digits.
+            .padding(.bottom, isCompact ? -18 : 0)
+            #endif
     }
 
     @ViewBuilder
     private var styledButton: some View {
         #if os(watchOS)
         if isCompact {
-            button.buttonStyle(.plain)
-                // Reserve the visible row height while the tap target extends below it.
-                .frame(height: 26, alignment: .top)
+            button.buttonStyle(CompactTreadmillInclineButtonStyle())
         } else {
             button.buttonStyle(.bordered)
         }
@@ -176,6 +178,15 @@ struct TreadmillInclineButton: View {
     }
     #endif
 }
+
+#if os(watchOS)
+private struct CompactTreadmillInclineButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .opacity(configuration.isPressed ? 0.75 : 1)
+    }
+}
+#endif
 
 struct TreadmillInclineHistoryView: View {
     let incline: TreadmillIncline
