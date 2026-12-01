@@ -1,4 +1,5 @@
 @preconcurrency import XCTest
+import Vision
 
 @MainActor
 final class WatchWorkoutLiveActivityUITests: UITestBaseCase {
@@ -363,6 +364,17 @@ final class SystemWidgetDesignTests: UITestBaseCase {
             if query.exists && query.isHittable { return query }
             return nil
         }
+        func galleryScoreIsVisible(_ host: XCUIElement) -> Bool {
+            guard let cgImage = host.screenshot().image.cgImage else { return false }
+            let request = VNRecognizeTextRequest()
+            request.recognitionLevel = .accurate
+            request.usesLanguageCorrection = false
+            request.recognitionLanguages = ["en-US", "ko-KR"]
+            guard (try? VNImageRequestHandler(cgImage: cgImage).perform([request])) != nil else { return false }
+            return request.results?.contains { observation in
+                observation.topCandidates(1).first?.string.contains("54") == true
+            } == true
+        }
         // Gallery snapshots render the production provider's standard placeholder.
         for family in ["small", "medium", "large"] {
             for _ in 0..<3 where widget(family, titles: todayTitles) == nil { swipeGallery("left") }
@@ -398,6 +410,23 @@ final class SystemWidgetDesignTests: UITestBaseCase {
                               "DUNE \(kind.name) \(family) must fit in the gallery viewport")
                 if family == "small" { XCTAssertEqual(root.frame.width, root.frame.height, accuracy: 5) }
                 if family == "medium" { XCTAssertGreaterThan(root.frame.width, root.frame.height * 1.5) }
+                if kind.name == "Score" {
+                    // The host becomes hittable before an AppIntent gallery snapshot finishes rendering.
+                    let deadline = Date.now.addingTimeInterval(12)
+                    var rendered = galleryScoreIsVisible(root)
+                    while !rendered && Date.now < deadline {
+                        RunLoop.current.run(until: Date.now.addingTimeInterval(0.5))
+                        rendered = galleryScoreIsVisible(root)
+                    }
+                    if !rendered {
+                        let placeholder = XCTAttachment(screenshot: root.screenshot())
+                        placeholder.name = "Score gallery without visible sample"
+                        placeholder.lifetime = .keepAlways
+                        add(placeholder)
+                        XCTFail("The system gallery should render its fixed sample score")
+                        return
+                    }
+                }
                 let shot = XCTAttachment(screenshot: root.screenshot())
                 shot.name = "DUNE \(kind.name) system widget \(family) gallery"
                 shot.lifetime = .keepAlways

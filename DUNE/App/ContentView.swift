@@ -185,6 +185,8 @@ struct ContentView: View {
     @State private var weightEntrySignal = 0
     @State private var pendingWidgetDestination: WidgetLinkDestination?
     @State private var handledWidgetLinkSignal = 0
+    @State private var pendingWidgetReadinessRoute: WidgetScoreRoute?
+    @State private var widgetReadinessRequestSignal = 0
     private let shortcutTemplateID: UUID?
     private let shortcutTemplateSignal: Int
     private let widgetLinkDestination: WidgetLinkDestination?
@@ -319,7 +321,9 @@ struct ContentView: View {
                         notificationWorkoutID: notificationOpenWorkoutID,
                         notificationRouteSignal: notificationRouteSignal,
                         shortcutTemplateID: shortcutTemplateID,
-                        shortcutTemplateSignal: shortcutTemplateSignal
+                        shortcutTemplateSignal: shortcutTemplateSignal,
+                        widgetReadinessRequestSignal: widgetReadinessRequestSignal,
+                        onWidgetReadinessReady: openPendingWidgetReadiness
                     )
                     .navigationDestination(for: NotificationPresentationDestination.self) { destination in
                         notificationDestinationView(for: destination)
@@ -616,6 +620,7 @@ struct ContentView: View {
 
     @MainActor
     private func openWidgetDestination(_ destination: WidgetLinkDestination) {
+        pendingWidgetReadinessRoute = nil
         todayNavPath = NavigationPath()
         trainNavPath = NavigationPath()
         wellnessNavPath = NavigationPath()
@@ -637,12 +642,22 @@ struct ContentView: View {
                 todayNavPath.append(route)
             case .readiness:
                 selectedSection = .train
-                trainNavPath.append(route)
+                // Let Activity finish its first HealthKit read while it is still
+                // the visible stack root. Pushing immediately cancels that task.
+                pendingWidgetReadinessRoute = route
+                widgetReadinessRequestSignal += 1
             case .wellness:
                 selectedSection = .wellness
                 wellnessNavPath.append(route)
             }
         }
+    }
+
+    @MainActor
+    private func openPendingWidgetReadiness() {
+        guard let route = pendingWidgetReadinessRoute else { return }
+        pendingWidgetReadinessRoute = nil
+        trainNavPath.append(route)
     }
 
     @MainActor

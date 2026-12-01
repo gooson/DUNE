@@ -113,6 +113,8 @@ struct ActivityView: View {
     @State private var missingNotificationWorkoutID: String?
     @State private var syncToastMessage: String?
     @State private var syncToastDismissTask: Task<Void, Never>?
+    @State private var hasCompletedWidgetReadinessLoad = false
+    @State private var handledWidgetReadinessRequestSignal = 0
     @Environment(\.modelContext) private var modelContext
 
     private let library: ExerciseLibraryQuerying = ExerciseLibraryService.shared
@@ -136,6 +138,8 @@ struct ActivityView: View {
     private let shortcutTemplateID: UUID?
     private let shortcutTemplateSignal: Int
     private let notificationPersonalRecordsSignal: Int
+    private let widgetReadinessRequestSignal: Int
+    private let onWidgetReadinessReady: (@MainActor () -> Void)?
 
     private enum ScrollAnchor: Hashable {
         case top
@@ -180,7 +184,9 @@ struct ActivityView: View {
         notificationRouteSignal: Int = 0,
         shortcutTemplateID: UUID? = nil,
         shortcutTemplateSignal: Int = 0,
-        notificationPersonalRecordsSignal: Int = 0
+        notificationPersonalRecordsSignal: Int = 0,
+        widgetReadinessRequestSignal: Int = 0,
+        onWidgetReadinessReady: (@MainActor () -> Void)? = nil
     ) {
         _viewModel = State(initialValue: ActivityViewModel(sharedHealthDataService: sharedHealthDataService, scoreRefreshService: scoreRefreshService))
         self.scrollToTopSignal = scrollToTopSignal
@@ -191,6 +197,8 @@ struct ActivityView: View {
         self.shortcutTemplateID = shortcutTemplateID
         self.shortcutTemplateSignal = shortcutTemplateSignal
         self.notificationPersonalRecordsSignal = notificationPersonalRecordsSignal
+        self.widgetReadinessRequestSignal = widgetReadinessRequestSignal
+        self.onWidgetReadinessReady = onWidgetReadinessReady
     }
 
     var body: some View {
@@ -359,10 +367,24 @@ struct ActivityView: View {
         // Keep heavy HealthKit reload tied to coordinator/manual refresh only.
         // SwiftData sync churn should update derived UI state without cancel/restart storms.
         .task(id: refreshSignal) {
+            hasCompletedWidgetReadinessLoad = false
             await viewModel.loadActivityData(records: recentRecords)
+            guard !Task.isCancelled else { return }
+            if !viewModel.isLoading {
+                hasCompletedWidgetReadinessLoad = true
+                deliverWidgetReadinessIfReady()
+            }
             recomputeInjuryConflicts()
             recomputeInjuryRisk()
             await viewModel.generateWeeklyReport()
+        }
+        .onChange(of: widgetReadinessRequestSignal) { _, _ in
+            deliverWidgetReadinessIfReady()
+        }
+        .onChange(of: viewModel.isLoading) { _, isLoading in
+            guard !isLoading else { return }
+            hasCompletedWidgetReadinessLoad = true
+            deliverWidgetReadinessIfReady()
         }
         .task(id: notificationRouteSignal) {
             await handleExternalNotificationRoute()
@@ -820,6 +842,14 @@ struct ActivityView: View {
               let plan = try? JSONDecoder().decode(WeeklyWorkoutPlan.self, from: widgetPlanData),
               plan.templateID(on: Date()) == route.id else { return nil }
         return widgetPlanTemplates.first { $0.id == route.id && !$0.exerciseEntries.isEmpty }
+    }
+
+    @MainActor
+    private func deliverWidgetReadinessIfReady() {
+        guard hasCompletedWidgetReadinessLoad,
+              widgetReadinessRequestSignal > handledWidgetReadinessRequestSignal else { return }
+        handledWidgetReadinessRequestSignal = widgetReadinessRequestSignal
+        onWidgetReadinessReady?()
     }
 
     private func startFromTemplate(_ template: WorkoutTemplate) {

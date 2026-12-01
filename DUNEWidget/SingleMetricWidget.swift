@@ -244,7 +244,7 @@ struct SingleMetricWidgetView: View {
         }
         .padding(.horizontal, compact ? 14 : 16)
         .padding(.vertical, compact ? 10 : 13)
-        .privacySensitive()
+        .privacySensitive(!entry.isGalleryExample)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(accessibilitySummary)
     }
