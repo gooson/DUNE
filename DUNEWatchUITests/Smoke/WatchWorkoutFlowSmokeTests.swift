@@ -463,7 +463,7 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
 
         let inclineID = "treadmill-incline-button"
         assertRunningInclineInFirstViewport(inclineID: inclineID, state: "C14")
-        XCTAssertFalse(app.buttons["workout-backup-incomplete"].firstMatch.exists)
+        XCTAssertFalse(elementExists("workout-backup-incomplete", timeout: 1))
         addScreenshotAttachment(named: "treadmill-watch-C14-ko")
 
         app.swipeRight()

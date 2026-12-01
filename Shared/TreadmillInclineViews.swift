@@ -11,6 +11,7 @@ struct TreadmillInclineButton: View {
     @State private var selection = 0
     #if os(watchOS)
     @FocusState private var isGradeFocused: Bool
+    @ScaledMetric(relativeTo: .caption2) private var compactTextSize: CGFloat = 10
     #endif
 
     private let selectionRange = 0...Int(TreadmillIncline.percentRange.upperBound / TreadmillIncline.step)
@@ -29,10 +30,6 @@ struct TreadmillInclineButton: View {
                     .presentationDragIndicator(.visible)
                 #endif
             }
-            #if os(watchOS)
-            // The compact capsule keeps its 44pt button frame and uses the spare space above the distance digits.
-            .padding(.bottom, isCompact ? -22 : 0)
-            #endif
     }
 
     @ViewBuilder
@@ -88,16 +85,17 @@ struct TreadmillInclineButton: View {
 
     #if os(watchOS)
     private var compactLabel: some View {
-        HStack(spacing: DS.Spacing.xs) {
+        let captionSize = min(compactTextSize, 12)
+        return HStack(spacing: DS.Spacing.xs) {
             Image(systemName: "mountain.2")
                 .font(.system(size: 11))
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 0) {
                 Text("Incline")
-                    .font(.system(size: 10, weight: .medium))
+                    .font(.system(size: captionSize, weight: .medium))
                 percentLabel
-                    .font(.system(size: 12))
+                    .font(.system(size: captionSize + 2))
             }
 
             Image(systemName: "chevron.right")
