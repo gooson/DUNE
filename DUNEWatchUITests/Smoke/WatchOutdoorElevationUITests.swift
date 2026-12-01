@@ -9,6 +9,7 @@ final class WatchOutdoorElevationUITests: WatchUITestBaseCase {
 
     func testOutdoorElevationUsesMeasuredFixture() {
         XCTAssertTrue(elementExists("watch-running-distance-metrics", timeout: 10))
+        XCTAssertFalse(app.buttons["treadmill-incline-button"].firstMatch.exists)
         for _ in 0..<3 { app.swipeLeft() }
         XCTAssertTrue(elementExists("watch-cardio-secondary", timeout: 5))
         let chart = app.descendants(matching: .any)["watch-outdoor-elevation-chart"].firstMatch
