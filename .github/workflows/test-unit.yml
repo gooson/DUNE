@@ -20,6 +20,9 @@ on:
       - 'scripts/lib/watch-simulator-preflight.py'
       - 'scripts/lib/simulator-worktree.sh'
       - 'scripts/lib/simulator-test-lock.py'
+      - 'scripts/lib/command-deadline.py'
+      - 'scripts/lib/test-log-summary.py'
+      - 'scripts/lib/worktree-simulator-registry.py'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
