@@ -1,3 +1,10 @@
+---
+tags: [widgetkit, ios, ipados, workout-plan]
+date: 2026-12-01
+category: plan
+status: approved
+---
+
 # 홈 화면 위젯
 
 [테마별 소형·중형 시안](../theme-map/themes/home-screen-widgets.html) · [이전 점수 위젯과 휴식 라이브 액티비티](widget-live-activity-proposal.md)
@@ -11,3 +18,5 @@
 오늘 계산된 지표 중 최저점이 대표다. 이날 값이 없다면 날짜가 확인된 최근 기록을 먼저 보여준다. 종전 파일에 공용 갱신 시각만 있으면 개별 지표의 시각을 알 수 없다고 표시한다. 어제와 오늘 양쪽 값이 있을 때만 전날 대비를 계산한다. 그래프의 빠진 날은 빈 자리로 둔다.
 
 운동표에는 사용자가 날짜에 지정한 템플릿을 표시한다. 비어 있는 날, 사라진 템플릿, 공유된 일주일 밖의 날짜는 서로 다른 문구를 사용한다. 점수와 운동명은 시스템 개인정보 가림을 따른다. 위 링크는 디자인 시안이다.
+
+[WidgetKit 갤러리와 앱 진입 실제 화면](../phone-design-map/actual/home-screen-widgets-2026-12-01/index.html)

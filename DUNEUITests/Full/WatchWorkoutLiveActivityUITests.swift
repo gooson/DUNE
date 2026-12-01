@@ -289,11 +289,37 @@ final class SystemWidgetDesignTests: UITestBaseCase {
             let element = springboard.descendants(matching: .any).matching(predicate).firstMatch
             return element.exists && element.isHittable ? element : nil
         }
-        func swipeGallery(_ direction: String) {
-            let startX: CGFloat = direction == "left" ? 0.82 : 0.18
-            let endX: CGFloat = direction == "left" ? 0.18 : 0.82
-            let start = springboard.coordinate(withNormalizedOffset: CGVector(dx: startX, dy: 0.48))
-            let end = springboard.coordinate(withNormalizedOffset: CGVector(dx: endX, dy: 0.48))
+        func advanceGallery() {
+            // The regular-width gallery uses its page control for size selection.
+            // The left-side Home Screen page control belongs to SpringBoard itself.
+            if springboard.frame.width >= 700,
+               let pages = springboard.pageIndicators.allElementsBoundByIndex.first(where: {
+                   $0.isHittable && $0.identifier != "Page control" && $0.frame.width > 100
+               }),
+               let value = pages.value as? String {
+                let numbers = value.split(whereSeparator: { !$0.isNumber }).compactMap { Int($0) }
+                if numbers.count == 2 {
+                    let current = min(numbers[0], numbers[1])
+                    let count = max(numbers[0], numbers[1])
+                    // UIKit's gallery page indicators use an 18-point center-to-center pitch.
+                    let offset = (CGFloat(current) - CGFloat(count - 1) / 2) * 18
+                    pages.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                        .withOffset(CGVector(dx: offset, dy: 0)).tap()
+                    return
+                }
+            }
+            let widget = springboard.buttons.matching(
+                NSPredicate(format: "label CONTAINS %@ AND (value CONTAINS[c] %@ OR value CONTAINS %@ OR value CONTAINS %@)",
+                            "DUNE", "widget", "위젯", "ウィジェット")
+            ).allElementsBoundByIndex.first(where: { $0.isHittable })
+            guard let widget else { return }
+            let host = widget.frame
+            let scroller = springboard.scrollViews.allElementsBoundByIndex
+                .filter { $0.frame.contains(host) && $0.frame.width >= host.width }
+                .min { $0.frame.width * $0.frame.height < $1.frame.width * $1.frame.height }
+            guard let scroller else { return }
+            let start = scroller.coordinate(withNormalizedOffset: CGVector(dx: 0.80, dy: 0.52))
+            let end = scroller.coordinate(withNormalizedOffset: CGVector(dx: 0.20, dy: 0.52))
             start.press(forDuration: 0.05, thenDragTo: end)
         }
 
@@ -377,7 +403,7 @@ final class SystemWidgetDesignTests: UITestBaseCase {
         }
         // Gallery snapshots render the production provider's standard placeholder.
         for family in ["small", "medium", "large"] {
-            for _ in 0..<3 where widget(family, titles: todayTitles) == nil { swipeGallery("left") }
+            for _ in 0..<3 where widget(family, titles: todayTitles) == nil { advanceGallery() }
             let root = try XCTUnwrap(widget(family, titles: todayTitles), "The native Today \(family) widget host should be visible")
             XCTAssertTrue(springboard.windows.firstMatch.frame.contains(root.frame),
                           "The entire \(family) widget must fit in the gallery viewport")
@@ -399,8 +425,7 @@ final class SystemWidgetDesignTests: UITestBaseCase {
         ]
         for kind in kinds {
             for family in kind.families {
-                for _ in 0..<6 where widget(family, titles: kind.titles) == nil { springboard.swipeUp() }
-                for _ in 0..<3 where widget(family, titles: kind.titles) == nil { swipeGallery("left") }
+                for _ in 0..<9 where widget(family, titles: kind.titles) == nil { advanceGallery() }
                 guard let root = widget(family, titles: kind.titles) else {
                     attachHierarchy("gallery-\(kind.name.lowercased())-\(family)-missing")
                     XCTFail("The native DUNE \(kind.name) \(family) widget host should be visible")

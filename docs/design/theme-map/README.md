@@ -93,7 +93,7 @@ Wellness 시안에는 첫 카드의 7일 점수 흐름과 실제 수면 막대�
 
 Activity 운동 페이스는 10/16 목표 링의 안쪽 여백과 설명 열을 넓히고, 링 아래 진행 막대 및 요일 표식 사이에 간격을 둔다. 큰 글씨에서는 링과 설명을 세로로 쌓는다.
 
-[홈 화면 위젯 개편 시안](themes/home-screen-widgets.html)은 오늘의 초점, 7일 흐름, 오늘의 운동표의 소형·중형과 누락·이전 날짜 상태를 보존한다. [새 배치 기준](../layout-map/home-screen-widgets.md)에서 화면별 탭 목적지를 확인한다.
+[홈 화면 위젯 개편 시안](themes/home-screen-widgets.html)은 오늘의 초점, 7일 흐름, 오늘의 운동표의 소형·중형과 누락·이전 날짜 상태를 보존한다. [새 배치 기준](../layout-map/home-screen-widgets.md)에서 화면별 탭 목적지를 확인한다. [시스템 갤러리와 앱의 실제 화면](../phone-design-map/actual/home-screen-widgets-2026-12-01/index.html)을 별도로 보존한다.
 
 [휴식 라이브 액티비티·점수 위젯 추가 시안](themes/dune-widget-live-activity.html)은 현재 `DUNEWidget`의 표시 내용을 기준으로 잠금 화면, Dynamic Island 세 상태, Watch Smart Stack small과 DUNE Today small·medium·large, 선택형 DUNE Score small·medium·large·세로 크기를 배치한다. 밝음·어두움, 점수 일부 누락·전체 누락, 휴식 시간 예시를 전환할 수 있다. 이것은 코드 기반 제안 시안이며 실제 기기 캡처는 [별도 증거 목록](../live-activity-captures/README.md)에서 추적한다. 화면 순서와 차이는 [보조 화면 레이아웃 맵](../layout-map/widget-live-activity-proposal.md)에 기록했다.
 

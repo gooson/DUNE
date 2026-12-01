@@ -1,4 +1,6 @@
 ---
+tags: [widgetkit, scores, workout-plan]
+category: plan
 topic: Home Screen widgets
 date: 2026-12-01
 status: approved
