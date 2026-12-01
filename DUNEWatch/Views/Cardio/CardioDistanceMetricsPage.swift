@@ -3,26 +3,14 @@ import SwiftUI
 /// Running-only session page with accumulated distance as the primary reading.
 struct CardioDistanceMetricsPage: View {
     @Environment(WorkoutManager.self) private var workoutManager
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.isLuminanceReduced) private var isLuminanceReduced
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: isLuminanceReduced ? 10 : 1)) { context in
             ScrollView(.vertical) {
-                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                    HStack(alignment: .firstTextBaseline) {
-                        Text("Distance")
-                            .font(DS.Typography.metricLabel)
-                            .foregroundStyle(.secondary)
-
-                        Spacer(minLength: DS.Spacing.xs)
-
-                        if workoutManager.isPaused {
-                            Text("Paused")
-                                .font(DS.Typography.metricLabel)
-                                .foregroundStyle(DS.Color.caution)
-                                .accessibilityIdentifier("watch-running-paused-indicator")
-                        }
-                    }
+                VStack(alignment: .leading, spacing: usesCompactIncline ? DS.Spacing.xxs : DS.Spacing.xs) {
+                    distanceHeader
 
                     HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.xs) {
                         Text(workoutManager.distanceKm, format: .number.precision(.fractionLength(2)))
@@ -57,7 +45,7 @@ struct CardioDistanceMetricsPage: View {
                         )
                     }
 
-                    if workoutManager.supportsTreadmillIncline {
+                    if workoutManager.supportsTreadmillIncline && !usesCompactIncline {
                         TreadmillInclineButton(
                             percent: workoutManager.treadmillInclinePercent,
                             onChange: workoutManager.setTreadmillIncline
@@ -106,12 +94,50 @@ struct CardioDistanceMetricsPage: View {
 
                 }
                 .padding(.horizontal, DS.Spacing.sm)
-                .padding(.bottom, DS.Spacing.md)
+                .padding(.bottom, usesCompactIncline ? DS.Spacing.xxs : DS.Spacing.md)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .scrollBounceBehavior(.basedOnSize)
         }
         .accessibilityIdentifier("watch-running-distance-metrics")
+    }
+
+    private var usesCompactIncline: Bool {
+        workoutManager.supportsTreadmillIncline && !dynamicTypeSize.isAccessibilitySize
+    }
+
+    private var distanceHeader: some View {
+        HStack(alignment: usesCompactIncline ? .top : .firstTextBaseline, spacing: DS.Spacing.xs) {
+            VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                Text("Distance")
+                    .font(DS.Typography.metricLabel)
+                    .foregroundStyle(.secondary)
+
+                if usesCompactIncline && workoutManager.isPaused {
+                    pausedLabel
+                }
+            }
+
+            Spacer(minLength: DS.Spacing.xs)
+
+            if usesCompactIncline {
+                TreadmillInclineButton(
+                    percent: workoutManager.treadmillInclinePercent,
+                    isCompact: true,
+                    onChange: workoutManager.setTreadmillIncline
+                )
+            } else if workoutManager.isPaused {
+                pausedLabel
+            }
+        }
+        .zIndex(usesCompactIncline ? 1 : 0)
+    }
+
+    private var pausedLabel: some View {
+        Text("Paused")
+            .font(DS.Typography.metricLabel)
+            .foregroundStyle(DS.Color.caution)
+            .accessibilityIdentifier("watch-running-paused-indicator")
     }
 
     private var zoneColor: Color {
