@@ -46,7 +46,9 @@ struct WidgetScoreDataTests {
         data.updateMetric(.readiness, snapshot: snapshot(70, at: now), now: now, calendar: utcCalendar)
         data.updateMetric(.wellness, snapshot: snapshot(60, at: now), now: now, calendar: utcCalendar)
         #expect(data.focusMetric(at: now, calendar: utcCalendar) == .wellness)
-        data.updateMetric(.condition, snapshot: snapshot(1, at: nil), now: now, calendar: utcCalendar)
+        // Model a legacy snapshot, which has no metric date.
+        data.conditionScore = 1
+        data.conditionDate = nil
         #expect(data.focusMetric(at: now, calendar: utcCalendar) == .wellness)
     }
 
@@ -64,6 +66,7 @@ struct WidgetScoreDataTests {
             data.updateMetric(kind, snapshot: snapshot(50, at: now), now: now, calendar: utcCalendar)
         }
         #expect(data.focusMetric(at: now, calendar: utcCalendar) == .condition)
+        data = emptyData(at: now)
         for kind in WidgetSurfaceMetric.allCases {
             data.updateMetric(kind, snapshot: snapshot(50, at: nil), now: now, calendar: utcCalendar)
         }
@@ -82,7 +85,8 @@ struct WidgetScoreDataTests {
         #expect(data.scoreHistory?.count == 2)
         #expect(data.dailyChange(for: .condition, referenceDate: now, calendar: utcCalendar) == nil)
         data.updateMetric(.condition, snapshot: snapshot(65, at: now.addingTimeInterval(-86_400)), now: now, calendar: utcCalendar)
-        #expect(data.dailyChange(for: .condition, referenceDate: now, calendar: utcCalendar) == nil)
+        #expect(data.conditionDate == now)
+        #expect(data.dailyChange(for: .condition, referenceDate: now, calendar: utcCalendar) == 5)
         data.updateMetric(.condition, snapshot: snapshot(70, at: now), now: now, calendar: utcCalendar)
         #expect(data.dailyChange(for: .condition, referenceDate: now, calendar: utcCalendar) == 5)
     }
@@ -114,18 +118,90 @@ struct WidgetScoreDataTests {
         }
     }
 
-    @Test("Nil invalidation clears a metric's dates and private history without affecting other metrics")
-    func nilClearsMetricHistory() {
+    @Test("Unavailable scores clear today's slot but retain earlier history and other metrics")
+    func unavailableRetainsPriorHistory() {
         let now = Date(timeIntervalSince1970: 1_796_126_400)
         var data = emptyData(at: now)
+        data.updateMetric(.condition, snapshot: snapshot(50, at: now.addingTimeInterval(-86_400)), now: now, calendar: utcCalendar)
         data.updateMetric(.condition, snapshot: snapshot(60, at: now), now: now, calendar: utcCalendar)
         data.updateMetric(.readiness, snapshot: snapshot(80, at: now), now: now, calendar: utcCalendar)
         data.updateMetric(.condition, snapshot: snapshot(nil, at: now), now: now, calendar: utcCalendar)
         #expect(data.metric(.condition).date == nil)
         #expect(data.conditionScore == nil)
-        #expect(data.rollingHistory(for: .condition, endingAt: now, calendar: utcCalendar).allSatisfy { $0.score == nil })
+        #expect(data.rollingHistory(for: .condition, endingAt: now, calendar: utcCalendar).map(\.score) == [nil, nil, nil, nil, nil, 50, nil])
+        #expect(data.dailyChange(for: .condition, referenceDate: now, calendar: utcCalendar) == nil)
         #expect(data.readinessScore == 80)
         #expect(data.readinessDate == now)
+    }
+
+    @Test("Privacy invalidation clears affected histories and rejects pre-invalidation delayed results")
+    func privacyInvalidation() throws {
+        let now = Date(timeIntervalSince1970: 1_796_126_400)
+        var data = emptyData(at: now)
+        for kind in WidgetSurfaceMetric.allCases {
+            data.updateMetric(kind, snapshot: snapshot(50, at: now.addingTimeInterval(-86_400)), now: now, calendar: utcCalendar)
+            data.updateMetric(kind, snapshot: snapshot(60, at: now), now: now, calendar: utcCalendar)
+        }
+        data.invalidateMetrics([.condition], now: now)
+        #expect(data.conditionScore == nil)
+        #expect(data.conditionDate == nil)
+        #expect(data.rollingHistory(for: .condition, endingAt: now, calendar: utcCalendar).allSatisfy { $0.score == nil })
+        #expect(data.readinessScore == 60)
+        #expect(data.wellnessScore == 60)
+        data.invalidateMetrics(WidgetSurfaceMetric.allCases, now: now)
+        // The privacy barrier survives app relaunch and shared-file round trips.
+        data = try JSONDecoder().decode(WidgetScoreData.self, from: JSONEncoder().encode(data))
+        for kind in WidgetSurfaceMetric.allCases {
+            data.updateMetric(kind, snapshot: snapshot(60, at: now), now: now.addingTimeInterval(60), calendar: utcCalendar)
+            data.updateMetric(kind, snapshot: snapshot(60, at: nil), now: now.addingTimeInterval(60), calendar: utcCalendar)
+            #expect(data.metric(kind).score == nil)
+            #expect(data.rollingHistory(for: kind, endingAt: now, calendar: utcCalendar).allSatisfy { $0.score == nil })
+        }
+        let refreshed = now.addingTimeInterval(60)
+        data.updateMetric(.condition, snapshot: snapshot(75, at: refreshed), now: refreshed, calendar: utcCalendar)
+        #expect(data.conditionScore == 75)
+        #expect(data.conditionDate == refreshed)
+    }
+
+    @Test("Delayed older snapshots preserve the newest score, date, and same-day history")
+    func outOfOrderSnapshots() {
+        let now = Date(timeIntervalSince1970: 1_796_126_400)
+        var data = emptyData(at: now)
+        data.updateMetric(.condition, snapshot: snapshot(80, at: now), now: now, calendar: utcCalendar)
+        data.updateMetric(.condition, snapshot: snapshot(20, at: now.addingTimeInterval(-60)), now: now, calendar: utcCalendar)
+        data.updateMetric(.condition, snapshot: snapshot(30, at: now.addingTimeInterval(-86_400)), now: now, calendar: utcCalendar)
+        data.updateMetric(.condition, snapshot: snapshot(10, at: now.addingTimeInterval(-86_460)), now: now, calendar: utcCalendar)
+        data.updateMetric(.condition, snapshot: snapshot(1, at: nil), now: now, calendar: utcCalendar)
+        #expect(data.conditionScore == 80)
+        #expect(data.conditionDate == now)
+        #expect(data.rollingHistory(for: .condition, endingAt: now, calendar: utcCalendar).map(\.score) == [nil, nil, nil, nil, nil, 30, 80])
+        #expect(data.dailyChange(for: .condition, referenceDate: now, calendar: utcCalendar) == 50)
+        data.updateMetric(.condition, snapshot: snapshot(nil, at: nil), now: now, calendar: utcCalendar)
+        data.updateMetric(.condition, snapshot: snapshot(20, at: now.addingTimeInterval(-60)), now: now, calendar: utcCalendar)
+        #expect(data.conditionScore == nil)
+        #expect(data.rollingHistory(for: .condition, endingAt: now, calendar: utcCalendar).last?.score == nil)
+    }
+
+    @Test("Computations using pre-change inputs cannot restore scores even with a new evaluation date")
+    func deferredComputationAfterAccessChange() {
+        let changedAt = Date(timeIntervalSince1970: 1_796_126_400)
+        let oldRead = changedAt.addingTimeInterval(-60)
+        let newRead = changedAt.addingTimeInterval(30)
+        let evaluated = changedAt.addingTimeInterval(60)
+        var data = emptyData(at: changedAt)
+        data.invalidateMetrics(WidgetSurfaceMetric.allCases, now: changedAt)
+        for kind in WidgetSurfaceMetric.allCases {
+            data.updateMetric(kind, snapshot: snapshot(60, at: evaluated), now: evaluated,
+                              sourceReadStartedAt: oldRead, calendar: utcCalendar)
+            #expect(data.metric(kind).score == nil)
+            data.updateMetric(kind, snapshot: snapshot(75, at: evaluated), now: evaluated,
+                              sourceReadStartedAt: newRead, calendar: utcCalendar)
+            #expect(data.metric(kind).score == 75)
+            // A failed older request also must not erase the successful post-change result.
+            data.updateMetric(kind, snapshot: snapshot(nil, at: nil), now: evaluated,
+                              sourceReadStartedAt: oldRead, calendar: utcCalendar)
+            #expect(data.metric(kind).score == 75)
+        }
     }
 
     @Test("Day windows use calendar arithmetic over both DST transitions", arguments: [3, 11])

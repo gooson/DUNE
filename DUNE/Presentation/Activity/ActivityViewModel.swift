@@ -754,6 +754,7 @@ final class ActivityViewModel {
     }
 
     func loadActivityData(records: [ExerciseRecord] = []) async {
+        let sourceReadStartedAt = Date()
         let requestID = beginLoadRequest()
         isLoading = true
         errorMessage = nil
@@ -897,7 +898,7 @@ final class ActivityViewModel {
         }
         readinessSleepAvailable = hasValidSleep
         readinessRecoveryAvailable = hasRecovery
-        WidgetDataWriter.writeReadinessScore(trainingReadiness)
+        WidgetDataWriter.writeReadinessScore(trainingReadiness, sourceReadStartedAt: sourceReadStartedAt)
 
         // Persist hourly score snapshot for sparkline tracking
         if let service = scoreRefreshService, let readiness = trainingReadiness {

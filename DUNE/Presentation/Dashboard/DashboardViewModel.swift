@@ -250,6 +250,7 @@ final class DashboardViewModel {
     }
 
     func loadData(canLoadHealthKitData: Bool = true, forceDailyDigest: Bool = false) async {
+        let sourceReadStartedAt = Date()
         let requestID = beginLoadRequest()
         isLoading = true
         defer { finishLoadRequest(requestID) }
@@ -427,7 +428,7 @@ final class DashboardViewModel {
             lastUpdated = nowProvider()
         }
         if !hrvResult.failed {
-            WidgetDataWriter.writeConditionScore(conditionScore)
+            WidgetDataWriter.writeConditionScore(conditionScore, sourceReadStartedAt: sourceReadStartedAt)
         }
 
         // Persist hourly score snapshot for sparkline tracking

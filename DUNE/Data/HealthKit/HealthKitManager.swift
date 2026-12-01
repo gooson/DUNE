@@ -12,13 +12,16 @@ actor HealthKitManager: HealthKitManaging {
     static let shared = HealthKitManager()
     private static let persistedWindowKey = "healthkit.limitedReadAccessWindow.v1"
     private static let pendingConditionChangeKey = "healthkit.pendingConditionAccessChange.v1"
+    private static let pendingWidgetChangeKey = "healthkit.pendingWidgetAccessChange.v1"
 
     private let store = HKHealthStore()
     private let logger = AppLogger.healthKit
     private var accessWindow: HealthDataAccessWindow
     private var hasPendingConditionAccessChange: Bool
+    private var pendingWidgetAccessChangeID: String?
 
     init() {
+        pendingWidgetAccessChangeID = UserDefaults.standard.string(forKey: Self.pendingWidgetChangeKey)
         hasPendingConditionAccessChange = UserDefaults.standard.bool(
             forKey: Self.pendingConditionChangeKey
         )
@@ -116,6 +119,7 @@ actor HealthKitManager: HealthKitManaging {
         let previous = accessWindow
         guard isAvailable else {
             accessWindow = HealthDataAccessWindow()
+            recordWidgetAccessChange(comparedTo: previous)
             return previous != accessWindow
         }
         do {
@@ -144,6 +148,7 @@ actor HealthKitManager: HealthKitManaging {
             hasPendingConditionAccessChange = true
             UserDefaults.standard.set(true, forKey: Self.pendingConditionChangeKey)
         }
+        recordWidgetAccessChange(comparedTo: previous)
         if let saved = try? JSONEncoder().encode(accessWindow) {
             UserDefaults.standard.set(saved, forKey: Self.persistedWindowKey)
         }
@@ -159,6 +164,25 @@ actor HealthKitManager: HealthKitManaging {
     func acknowledgeConditionAccessChange() {
         hasPendingConditionAccessChange = false
         UserDefaults.standard.set(false, forKey: Self.pendingConditionChangeKey)
+    }
+
+    /// Authorization helpers may consume the changed-window return value before the app resumes.
+    /// Keep a durable token until the widget file has actually been invalidated.
+    func widgetAccessChangePending() -> String? {
+        pendingWidgetAccessChangeID
+    }
+
+    func acknowledgeWidgetAccessChange(_ changeID: String) {
+        guard pendingWidgetAccessChangeID == changeID else { return }
+        pendingWidgetAccessChangeID = nil
+        UserDefaults.standard.removeObject(forKey: Self.pendingWidgetChangeKey)
+    }
+
+    private func recordWidgetAccessChange(comparedTo previous: HealthDataAccessWindow) {
+        guard previous != accessWindow else { return }
+        let changeID = UUID().uuidString
+        pendingWidgetAccessChangeID = changeID
+        UserDefaults.standard.set(changeID, forKey: Self.pendingWidgetChangeKey)
     }
 
     func limitedReadStartDate(for type: HKObjectType) -> Date? {

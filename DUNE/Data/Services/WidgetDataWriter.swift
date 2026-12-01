@@ -14,12 +14,15 @@ enum WidgetDataWriter {
         WidgetScoreData.loadSharedData()
     }
 
-    private static func save(_ data: WidgetScoreData) {
+    private static func save(_ data: WidgetScoreData) -> Bool {
+        guard WidgetScoreData.sharedFileURL() != nil else { return false }
         do {
             try WidgetScoreData.saveSharedData(data)
             scheduleReload()
+            return true
         } catch {
             AppLogger.data.error("[WidgetDataWriter] Failed to encode widget data: \(error)")
+            return false
         }
     }
 
@@ -37,7 +40,8 @@ enum WidgetDataWriter {
         scheduleReload()
     }
 
-    private static func update(_ mutation: (inout WidgetScoreData) -> Void) {
+    @discardableResult
+    private static func update(_ mutation: (inout WidgetScoreData) -> Void) -> Bool {
         var data = loadExisting() ?? WidgetScoreData(
             conditionScore: nil, conditionStatusRaw: nil, conditionMessage: nil,
             readinessScore: nil, readinessStatusRaw: nil, readinessMessage: nil,
@@ -46,24 +50,32 @@ enum WidgetDataWriter {
         )
         mutation(&data)
         data.updatedAt = Date()
-        save(data)
+        return save(data)
     }
 
-    static func writeConditionScore(_ score: ConditionScore?) {
+    static func writeConditionScore(_ score: ConditionScore?, sourceReadStartedAt: Date) {
         update { data in
-            data.updateMetric(.condition, snapshot: conditionSnapshot(score), now: Date())
+            data.updateMetric(.condition, snapshot: conditionSnapshot(score), now: Date(), sourceReadStartedAt: sourceReadStartedAt)
         }
     }
 
-    static func writeReadinessScore(_ score: TrainingReadiness?) {
+    static func writeReadinessScore(_ score: TrainingReadiness?, sourceReadStartedAt: Date) {
         update { data in
-            data.updateMetric(.readiness, snapshot: readinessSnapshot(score), now: Date())
+            data.updateMetric(.readiness, snapshot: readinessSnapshot(score), now: Date(), sourceReadStartedAt: sourceReadStartedAt)
         }
     }
 
-    static func writeWellnessScore(_ score: WellnessScore?) {
+    static func writeWellnessScore(_ score: WellnessScore?, sourceReadStartedAt: Date) {
         update { data in
-            data.updateMetric(.wellness, snapshot: wellnessSnapshot(score), now: Date())
+            data.updateMetric(.wellness, snapshot: wellnessSnapshot(score), now: Date(), sourceReadStartedAt: sourceReadStartedAt)
+        }
+    }
+
+    /// All three scores can include HealthKit-derived inputs whose access has changed.
+    @discardableResult
+    static func invalidateHealthScores() -> Bool {
+        update { data in
+            data.invalidateMetrics(WidgetSurfaceMetric.allCases, now: Date())
         }
     }
 

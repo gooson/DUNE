@@ -40,6 +40,8 @@ struct WidgetScoreData: Codable, Sendable {
     var readinessDate: Date? = nil
     var wellnessDate: Date? = nil
     var scoreHistory: [WidgetScoreHistoryEntry]? = nil
+    var metricLatestDates: [String: Date]? = nil
+    var metricInvalidatedAt: [String: Date]? = nil
 
     func metric(_ kind: WidgetSurfaceMetric) -> WidgetMetricSnapshot {
         switch kind {
@@ -112,8 +114,84 @@ struct WidgetScoreData: Codable, Sendable {
         _ kind: WidgetSurfaceMetric,
         snapshot: WidgetMetricSnapshot,
         now: Date,
+        sourceReadStartedAt: Date? = nil,
         calendar: Calendar = .current
     ) {
+        if let invalidatedAt = metricInvalidatedAt?[kind.rawValue],
+           let sourceReadStartedAt, sourceReadStartedAt <= invalidatedAt { return }
+        if let invalidatedAt = metricInvalidatedAt?[kind.rawValue], snapshot.score != nil {
+            // A delayed result computed before permission invalidation cannot restore private data.
+            guard let date = snapshot.date, date > invalidatedAt else { return }
+        }
+        let previous = metric(kind)
+        let latestDate = [previous.date, metricLatestDates?[kind.rawValue]].compactMap { $0 }.max()
+        if let latestDate {
+            var dates = metricLatestDates ?? [:]
+            dates[kind.rawValue] = latestDate
+            metricLatestDates = dates
+        }
+        var entries = scoreHistory ?? []
+        if snapshot.score == nil {
+            setMetric(kind, snapshot: snapshot)
+            // Temporary unavailability invalidates today's observation, not earlier valid days.
+            entries.removeAll {
+                $0.metricRaw == kind.rawValue && calendar.isDate($0.date, inSameDayAs: now)
+            }
+        } else {
+            let isCurrent = latestDate.map { latest in snapshot.date.map { $0 >= latest } ?? false } ?? true
+            if isCurrent {
+                setMetric(kind, snapshot: snapshot)
+                if let date = snapshot.date {
+                    var dates = metricLatestDates ?? [:]
+                    dates[kind.rawValue] = date
+                    metricLatestDates = dates
+                }
+            }
+            if let score = snapshot.score, let date = snapshot.date,
+               isCurrent || !calendar.isDate(date, inSameDayAs: now) {
+                let newestOnDay = entries.filter {
+                    $0.metricRaw == kind.rawValue && calendar.isDate($0.date, inSameDayAs: date)
+                }.map(\.date).max()
+                // Old deliveries may fill historical holes, but never replace a newer observation.
+                if newestOnDay.map({ date >= $0 }) ?? true {
+                    entries.removeAll {
+                        $0.metricRaw == kind.rawValue && calendar.isDate($0.date, inSameDayAs: date)
+                    }
+                    entries.append(WidgetScoreHistoryEntry(metricRaw: kind.rawValue, date: date, score: score))
+                }
+            }
+        }
+
+        let today = calendar.startOfDay(for: now)
+        let oldest = calendar.date(byAdding: .day, value: -6, to: today) ?? today
+        var bounded: [WidgetScoreHistoryEntry] = []
+        // Rebucket by the current calendar after timezone changes; keep at most one value per metric/day.
+        for entry in entries.sorted(by: { $0.date < $1.date }) {
+            guard entry.date >= oldest, entry.date <= now,
+                  WidgetSurfaceMetric(rawValue: entry.metricRaw) != nil else { continue }
+            bounded.removeAll {
+                $0.metricRaw == entry.metricRaw && calendar.isDate($0.date, inSameDayAs: entry.date)
+            }
+            bounded.append(entry)
+        }
+        scoreHistory = bounded
+        updatedAt = now
+    }
+
+    /// Permission changes invalidate derived scores as well as their visible history.
+    mutating func invalidateMetrics(_ kinds: [WidgetSurfaceMetric], now: Date) {
+        var barriers = metricInvalidatedAt ?? [:]
+        for kind in kinds {
+            setMetric(kind, snapshot: WidgetMetricSnapshot(score: nil, statusRaw: nil, message: nil))
+            scoreHistory?.removeAll { $0.metricRaw == kind.rawValue }
+            metricLatestDates?.removeValue(forKey: kind.rawValue)
+            barriers[kind.rawValue] = max(barriers[kind.rawValue] ?? .distantPast, now)
+        }
+        metricInvalidatedAt = barriers
+        updatedAt = now
+    }
+
+    private mutating func setMetric(_ kind: WidgetSurfaceMetric, snapshot: WidgetMetricSnapshot) {
         let date = snapshot.score == nil ? nil : snapshot.date
         switch kind {
         case .condition:
@@ -133,29 +211,6 @@ struct WidgetScoreData: Codable, Sendable {
             wellnessDate = date
         }
 
-        var entries = scoreHistory ?? []
-        // Nil also handles permission invalidation: do not leave revoked scores in weekly history.
-        if snapshot.score == nil {
-            entries.removeAll { $0.metricRaw == kind.rawValue }
-        } else if let score = snapshot.score, let date {
-            entries.removeAll { $0.metricRaw == kind.rawValue && calendar.isDate($0.date, inSameDayAs: date) }
-            entries.append(WidgetScoreHistoryEntry(metricRaw: kind.rawValue, date: date, score: score))
-        }
-
-        let today = calendar.startOfDay(for: now)
-        let oldest = calendar.date(byAdding: .day, value: -6, to: today) ?? today
-        var bounded: [WidgetScoreHistoryEntry] = []
-        // Rebucket by the current calendar after timezone changes; keep at most one value per metric/day.
-        for entry in entries.sorted(by: { $0.date < $1.date }) {
-            guard entry.date >= oldest, entry.date <= now,
-                  WidgetSurfaceMetric(rawValue: entry.metricRaw) != nil else { continue }
-            bounded.removeAll {
-                $0.metricRaw == entry.metricRaw && calendar.isDate($0.date, inSameDayAs: entry.date)
-            }
-            bounded.append(entry)
-        }
-        scoreHistory = bounded
-        updatedAt = now
     }
 
     enum CodingKeys: String, CodingKey {
@@ -164,6 +219,7 @@ struct WidgetScoreData: Codable, Sendable {
         case wellnessScore, wellnessStatusRaw, wellnessMessage
         case updatedAt
         case conditionDate, readinessDate, wellnessDate, scoreHistory
+        case metricLatestDates, metricInvalidatedAt
     }
 
     static let userDefaultsKey = "com.raftel.dailve.widget_score_data"
