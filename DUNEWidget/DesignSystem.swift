@@ -2,6 +2,15 @@ import SwiftUI
 
 /// Widget-specific Design System subset. Uses shared Colors.xcassets.
 enum WidgetDS {
+    static var themeArtName: String {
+        let raw = WidgetScoreData.sharedDefaults()?.string(forKey: "com.raftel.dailve.app_theme") ?? "desertWarm"
+        if ["articDawn", "artic"].contains(raw) { return "WidgetArt-arcticDawn" }
+        let theme = ["oceanCool", "forestGreen", "sakuraCalm", "arcticDawn", "solarPop",
+                     "contourAtlas", "waterLilies", "patisserie", "crimsonWake", "quietHand"]
+            .contains(raw) ? raw : "desertWarm"
+        return "WidgetArt-\(theme)"
+    }
+
     static var isDesertWarm: Bool {
         let theme = WidgetScoreData.sharedDefaults()?.string(forKey: "com.raftel.dailve.app_theme")
         return theme == nil || theme == "desertWarm"
@@ -28,6 +37,15 @@ enum WidgetDS {
     }
 
     enum Color {
+        static var paper: SwiftUI.Color {
+            WidgetDS.isDesertWarm ? warmSurface : cardBackground
+        }
+        static var ink: SwiftUI.Color {
+            WidgetDS.isDesertWarm ? warmInk : .primary
+        }
+        static var mutedInk: SwiftUI.Color {
+            textSecondary
+        }
         static let scoreExcellent = SwiftUI.Color("ScoreExcellent")
         static let scoreGood      = SwiftUI.Color("ScoreGood")
         static let scoreFair      = SwiftUI.Color("ScoreFair")

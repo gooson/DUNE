@@ -150,6 +150,10 @@ targets:
       # Shared Widget Data
       - path: ../Shared/WorkoutLiveActivityPreferences.swift
         group: Shared
+      - path: ../Shared/WidgetWorkoutSchedule.swift
+        group: Shared
+      - path: ../Shared/WidgetLinkDestination.swift
+        group: Shared
       - path: ../Shared/WidgetScoreData.swift
         group: Shared
       - path: ../Shared/WidgetSurfaceAccessibility.swift
@@ -320,6 +324,8 @@ targets:
     platform: iOS
     sources:
       - path: ../DUNEWidget
+      - path: Domain/Models/WeeklyWorkoutPlan.swift
+        group: DUNE/Domain/Models
       - path: ../Shared/Resources/Localizable.xcstrings
         group: Shared
       # Shared Colors
@@ -333,6 +339,10 @@ targets:
         group: Shared
       # Shared Widget Data
       - path: ../Shared/WorkoutLiveActivityPreferences.swift
+        group: Shared
+      - path: ../Shared/WidgetWorkoutSchedule.swift
+        group: Shared
+      - path: ../Shared/WidgetLinkDestination.swift
         group: Shared
       - path: ../Shared/WidgetScoreData.swift
         group: Shared

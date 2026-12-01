@@ -49,6 +49,17 @@ enum WidgetMetricText {
     static let wellness = String(localized: "Wellness")
     static let openDune = String(localized: "Open DUNE")
     static let today = String(localized: "Today")
+    static let noRecord = String(localized: "No record")
+    static let yesterday = String(localized: "Yesterday")
+    static let lastRecord = String(localized: "Last record")
+    static let noComparison = String(localized: "No comparison record")
+    static let points = String(localized: "points")
+    static let recordTimeUnavailable = String(localized: "Record time unavailable")
+    static func recordedOn(_ date: Date?) -> String {
+        guard let date else { return recordTimeUnavailable }
+        let formattedDate = date.formatted(.dateTime.month().day().hour().minute())
+        return String(localized: "Recorded on \(formattedDate)")
+    }
 }
 
 extension WellnessDashboardEntry {
@@ -96,169 +107,113 @@ extension WellnessDashboardEntry {
     }
 }
 
-struct WidgetRingView: View {
-    let metric: WidgetMetric
-    let size: CGFloat
-    let lineWidth: CGFloat
+struct WidgetArtHeader: View {
+    let title: String
+    let date: Date?
+    var height: CGFloat = 46
 
     var body: some View {
-        ZStack {
-            Circle()
-                .stroke(WidgetDS.Color.ringTrack, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
-
-            Circle()
-                .trim(from: 0, to: metric.progress)
-                .stroke(
-                    AngularGradient(
-                        colors: WidgetDS.ringGradient(for: metric.tintColor),
-                        center: .center,
-                        startAngle: .degrees(-90),
-                        endAngle: .degrees(270)
-                    ),
-                    style: StrokeStyle(lineWidth: lineWidth, lineCap: .round)
-                )
-                .rotationEffect(.degrees(-90))
-
-            Text(metric.scoreText)
-                .font(.system(size: size * 0.31, weight: .bold, design: .rounded))
-                .foregroundStyle(metric.textColor)
-                .monospacedDigit()
-                .minimumScaleFactor(0.7)
-        }
-        .frame(width: size, height: size)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(metric.title) \(metric.scoreText) \(metric.secondaryText)")
-    }
-}
-
-struct WidgetCompactMetricView: View {
-    let metric: WidgetMetric
-    let family: WidgetSurfaceFamily
-
-    var body: some View {
-        VStack(spacing: 6) {
-            WidgetRingView(metric: metric, size: 38, lineWidth: 4.75)
-
-            Text(metric.compactTitle)
-                .font(.system(size: 11, weight: .semibold, design: .rounded))
-                .foregroundStyle(WidgetDS.Color.textSecondary)
-        }
-        .frame(maxWidth: .infinity, alignment: .top)
-        .accessibilityIdentifier(WidgetSurfaceAccessibility.metricID(metric.kind, family: family))
-    }
-}
-
-struct WidgetMetricTileView: View {
-    let metric: WidgetMetric
-    let family: WidgetSurfaceFamily
-
-    var body: some View {
-        VStack(spacing: WidgetDS.Layout.rowSpacing) {
-            Text(metric.title)
-                .font(.system(size: 11, weight: .semibold, design: .rounded))
-                .foregroundStyle(WidgetDS.Color.textSecondary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-
-            Spacer(minLength: 0)
-
-            WidgetRingView(metric: metric, size: 56, lineWidth: 5.5)
-
-            if metric.hasScore {
-                HStack(spacing: 3) {
-                    Image(systemName: metric.icon)
-                        .foregroundStyle(metric.tintColor)
-                        .font(.system(size: 10, weight: .semibold))
-                    Text(metric.statusLabel)
-                        .lineLimit(1)
-                }
-                .font(.system(size: 11, weight: .semibold, design: .rounded))
-                .foregroundStyle(metric.textColor)
-                .minimumScaleFactor(0.75)
-            } else {
-                Text(metric.secondaryText)
-                    .font(.system(size: 11, weight: .semibold, design: .rounded))
-                    .foregroundStyle(metric.textColor)
+        HStack(alignment: .top) {
+            Text(title)
+                .font(.system(size: 10, weight: .heavy, design: .rounded))
+                .tracking(1.3)
+            Spacer(minLength: 4)
+            if let date {
+                Text(date, format: .dateTime.month(.abbreviated).day().weekday(.abbreviated))
+                    .font(.system(size: 11, weight: .medium))
                     .lineLimit(1)
-                    .minimumScaleFactor(0.75)
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 3)
+                    .background(
+                        WidgetDS.isDesertWarm ? WidgetDS.Color.paper.opacity(0.85) : .black.opacity(0.6),
+                        in: Capsule()
+                    )
+                    .privacySensitive()
             }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .padding(.top, 6)
-        .padding(.horizontal, 4)
-        .padding(.bottom, 10)
-        .background(tileBackground)
-        .accessibilityIdentifier(WidgetSurfaceAccessibility.metricID(metric.kind, family: family))
-    }
-
-    private var tileBackground: some View {
-        RoundedRectangle(cornerRadius: WidgetDS.Layout.rowCornerRadius, style: .continuous)
-            .fill(WidgetDS.isDesertWarm ? WidgetDS.Color.warmTile :
-                    (metric.hasScore ? metric.tintColor.opacity(0.10) : WidgetDS.Color.placeholderFill))
-            .overlay {
-                RoundedRectangle(cornerRadius: WidgetDS.Layout.rowCornerRadius, style: .continuous)
-                    .stroke(metric.hasScore ? metric.tintColor.opacity(0.18) : WidgetDS.Color.cardStroke, lineWidth: 1)
+        .foregroundStyle(WidgetDS.isDesertWarm ? WidgetDS.Color.ink : .white)
+        .padding(.horizontal, 15)
+        .padding(.top, 12)
+        .frame(maxWidth: .infinity, minHeight: height, alignment: .topLeading)
+        .background {
+            GeometryReader { geometry in
+                Image(WidgetDS.themeArtName, bundle: .main)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: geometry.size.width, height: geometry.size.height)
+                    .clipped()
+                    .overlay {
+                        LinearGradient(
+                            colors: WidgetDS.isDesertWarm
+                                ? [WidgetDS.Color.paper.opacity(0.9), WidgetDS.Color.paper.opacity(0.35), .clear]
+                                : [.black.opacity(0.75), .black.opacity(0.25), .clear],
+                            startPoint: .leading,
+                            endPoint: .trailing
+                        )
+                    }
             }
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 
-struct WidgetMetricRowView: View {
-    let metric: WidgetMetric
-    let family: WidgetSurfaceFamily
+struct WidgetScoreNumber: View {
+    let score: Int?
+    var size: CGFloat = 46
 
     var body: some View {
-        HStack(spacing: 12) {
-            WidgetRingView(metric: metric, size: 38, lineWidth: 5)
-
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Text(metric.title)
-                        .font(.caption)
-                        .fontWeight(.semibold)
-                        .foregroundStyle(WidgetDS.Color.textSecondary)
-
-                    if metric.hasScore {
-                        HStack(spacing: 3) {
-                            Image(systemName: metric.icon)
-                                .foregroundStyle(metric.tintColor)
-                                .font(.system(size: 10, weight: .semibold))
-                            Text(metric.statusLabel)
-                                .lineLimit(1)
-                        }
-                        .font(.caption)
-                        .fontWeight(.semibold)
-                        .foregroundStyle(metric.textColor)
-                    } else {
-                        Text(metric.secondaryText)
-                            .font(.caption)
-                            .fontWeight(.semibold)
-                            .foregroundStyle(metric.textColor)
-                            .lineLimit(1)
-                    }
-
-                    Spacer(minLength: 0)
-                }
-
-                Text(metric.detailText)
-                    .font(.caption2)
-                    .foregroundStyle(WidgetDS.Color.textTertiary)
-                    .lineLimit(2)
+        HStack(alignment: .firstTextBaseline, spacing: 3) {
+            Text(score.map(String.init) ?? "--")
+                .font(.system(size: size, weight: .bold, design: .rounded))
+                .tracking(-2)
+            if score != nil {
+                Text(WidgetMetricText.points)
+                    .font(.system(size: 12, weight: .semibold))
             }
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 10)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(backgroundShape)
-        .accessibilityIdentifier(WidgetSurfaceAccessibility.metricID(metric.kind, family: family))
+        .foregroundStyle(WidgetDS.Color.ink)
+        .monospacedDigit()
+        .minimumScaleFactor(0.7)
+        .lineLimit(1)
+        .privacySensitive()
     }
+}
 
-    private var backgroundShape: some View {
-        RoundedRectangle(cornerRadius: WidgetDS.Layout.rowCornerRadius, style: .continuous)
-            .fill(WidgetDS.isDesertWarm ? WidgetDS.Color.warmTile :
-                    (metric.hasScore ? metric.tintColor.opacity(0.10) : WidgetDS.Color.placeholderFill))
-            .overlay {
-                RoundedRectangle(cornerRadius: WidgetDS.Layout.rowCornerRadius, style: .continuous)
-                    .stroke(metric.hasScore ? metric.tintColor.opacity(0.18) : WidgetDS.Color.cardStroke, lineWidth: 1)
+struct WidgetScoreEmptyView: View {
+    let family: WidgetSurfaceFamily
+    let title: String
+    let headline: String
+    let caption: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            WidgetArtHeader(title: title, date: nil)
+            Spacer(minLength: 0)
+            Text(headline)
+                .font(.system(size: 17, weight: .bold))
+                .foregroundStyle(WidgetDS.Color.ink)
+                .padding(.horizontal, 14)
+                .accessibilityIdentifier(WidgetSurfaceAccessibility.placeholderMessageID(for: family))
+            Text(caption)
+                .font(.caption)
+                .foregroundStyle(WidgetDS.Color.mutedInk)
+                .lineLimit(2)
+                .padding(.top, 4)
+                .padding(.horizontal, 14)
+            Spacer(minLength: 0)
+            HStack {
+                Text(WidgetMetricText.openDune)
+                Spacer()
+                Image(systemName: "arrow.up.right")
             }
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(WidgetDS.themeAccent)
+            .padding(.horizontal, 14)
+            .padding(.bottom, 12)
+        }
+        .background(WidgetDS.Color.paper)
+        .widgetURL(WidgetLinkDestination.today.url)
+        .accessibilityIdentifier(WidgetSurfaceAccessibility.placeholderLaneID(for: family))
+        .accessibilityLabel("\(WidgetMetricText.openDune). \(caption)")
     }
 }
