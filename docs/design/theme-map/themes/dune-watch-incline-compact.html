@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUNE · Watch 운동 중 경사도</title>
+<style>
+:root {
+  color-scheme: dark;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  color: #f5f3ee;
+  background: #151a19;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 900px; margin: auto; padding: 38px 24px 48px; }
+h1 { margin: 0; font-size: clamp(27px, 4.5vw, 42px); letter-spacing: -.05em; }
+p { line-height: 1.55; }
+header p, .caption, .note { color: #b7c1bc; }
+header p { margin: 8px 0 16px; }
+.options { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 22px; }
+.options label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #c8cfca; }
+select { padding: 6px 8px; border: 1px solid #535e57; border-radius: 7px; background: #232a26; color: #fff; font: inherit; }
+.comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+figure { display: grid; justify-items: center; align-content: start; margin: 0; padding: 18px 12px 16px; border: 1px solid #3b4540; border-radius: 18px; background: #1d2421; }
+figure:first-child { border-color: #61816b; }
+h2 { margin: 0 0 16px; font-size: 18px; letter-spacing: -.02em; }
+h2 span { font-size: 12px; margin-left: 6px; color: #b0d6b9; }
+.caption { max-width: 32ch; min-height: 3em; margin: 14px 0 0; text-align: center; font-size: 13px; }
+.note { margin: 16px 0 0; font-size: 12px; }
+.watch {
+  position: relative;
+  container-type: inline-size;
+  width: min(264px, 100%);
+  aspect-ratio: 208 / 248;
+  border-radius: 21% / 17%;
+  background: #000;
+  box-shadow: 0 0 0 1px #49544f;
+  overflow: hidden;
+  color: #fff;
+}
+.watch[data-size="40"] { aspect-ratio: 162 / 197; }
+.face, .editor { position: absolute; inset: 0; font-variant-numeric: tabular-nums; }
+.face {
+  --hero: 20.2cqw;
+  --metric: 8.4cqw;
+  --label: 5.3cqw;
+  --touch: 21.16cqw;
+  --grade: #efb5cb;
+  --muted: #a3a2aa;
+  --heart: #8cbfd5;
+}
+[data-size="40"] .face {
+  --hero: 25.92cqw;
+  --metric: 10.2cqw;
+  --label: 6.45cqw;
+  --touch: 27.17cqw;
+}
+.clock { position: absolute; top: 7.8cqw; right: 7.8cqw; font-size: 7.5cqw; font-weight: 590; line-height: 1.1; }
+[data-size="40"] .clock { font-size: 8.8cqw; }
+.distance-label, .distance, .numbers, .pulse, .zones, .pause {
+  position: absolute;
+  left: 4.4cqw;
+  right: 4.4cqw;
+}
+.distance-label, .number-label, .unit, .pause { color: var(--muted); font-size: var(--label); font-weight: 500; }
+.distance-label { top: 25cqw; }
+.distance { display: flex; align-items: baseline; gap: 2cqw; top: 35.5cqw; white-space: nowrap; }
+.distance strong, .number strong, .pulse strong {
+  font-family: ui-rounded, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.distance strong { color: #83a679; font-size: var(--hero); letter-spacing: -.045em; line-height: 1; }
+.distance .unit { font-size: calc(var(--label) + .85cqw); }
+.numbers { top: 62cqw; display: grid; grid-template-columns: 1fr 1fr; gap: 3cqw; }
+.number-label { display: block; margin-bottom: .65cqw; }
+.number { display: flex; align-items: baseline; gap: 1.2cqw; line-height: 1.1; white-space: nowrap; }
+.number strong, .pulse strong { font-size: var(--metric); line-height: 1.06; }
+.pulse { top: 84cqw; display: flex; align-items: baseline; gap: 1.7cqw; color: var(--heart); }
+.pulse svg { width: 5.7cqw; height: 5.7cqw; align-self: center; fill: currentColor; }
+.pulse .zone { margin-left: auto; font-size: var(--label); font-weight: 700; }
+.zones { top: 97cqw; display: flex; align-items: center; gap: 1cqw; height: 6cqw; }
+.zones i { position: relative; flex: 1; height: 3.5cqw; border-radius: .85cqw; }
+.zones i:nth-child(1) { background: #80aabe; }
+.zones i:nth-child(2) { background: #2f3929; }
+.zones i:nth-child(3) { background: #43381b; }
+.zones i:nth-child(4) { background: #492c21; }
+.zones i:nth-child(5) { background: #461f20; }
+.zones i:first-child::after {
+  position: absolute; content: ""; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 1.15cqw; height: 6.5cqw; border-radius: 2cqw; background: #fff;
+}
+.dots { position: absolute; inset: auto 0 2.4cqw; display: flex; justify-content: center; gap: 1.8cqw; }
+.dots i { width: 2.55cqw; aspect-ratio: 1; background: #383838; border-radius: 50%; }
+.dots i:nth-child(2) { background: #f5f5f5; }
+.grade-trigger {
+  position: absolute; display: grid; align-items: center; justify-items: stretch;
+  height: var(--touch); padding: 0; border: 0; background: transparent; color: var(--grade); cursor: pointer;
+  font: inherit;
+}
+.grade-trigger:focus-visible, .editor button:focus-visible, select:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.grade-trigger .surface {
+  display: flex; align-items: center; border-radius: 100cqw;
+  background: #30232b; border: 1px solid #4c3543;
+}
+.grade-trigger strong { font-size: 7.35cqw; font-weight: 720; line-height: 1; }
+.grade-icon { width: 6.5cqw; height: 5.6cqw; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; flex-shrink: 0; }
+.chevron { width: 2.5cqw; height: 3.8cqw; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; flex-shrink: 0; }
+.grade-label { font-weight: 620; font-size: 5.05cqw; line-height: 1; white-space: nowrap; }
+.top .grade-trigger { top: 14.8cqw; right: 4.4cqw; min-width: 31cqw; align-items: start; }
+.top .surface { margin-top: 3.6cqw; padding: 1.35cqw 2.8cqw; gap: 2.1cqw; }
+.top .reading { display: grid; justify-items: start; gap: 1.1cqw; }
+.top .pause { right: auto; left: 25cqw; top: 25cqw; }
+.pause { color: #f2c47b; font-size: 4.8cqw; }
+.bottom .distance-label { top: 21cqw; }
+.bottom .distance { top: 27.5cqw; }
+.bottom .numbers { top: 54.5cqw; }
+.bottom .pulse { top: 74.7cqw; }
+.bottom .zones { top: 85.4cqw; }
+[data-size="40"].bottom .distance { top: 26.5cqw; }
+[data-size="40"].bottom .numbers { top: 53.4cqw; }
+[data-size="40"].bottom .pulse { top: 73cqw; }
+.bottom .pause { right: 4.4cqw; left: auto; top: 21cqw; }
+.bottom .grade-trigger { top: 89.2cqw; left: 4.4cqw; right: 4.4cqw; }
+.bottom .surface { transform: translateY(.6cqw); height: 17.1cqw; padding: 0 4.3cqw; gap: 2.6cqw; }
+.bottom .grade-label { flex: 1; text-align: left; font-size: 6.25cqw; }
+.editor { color: #fff; background: radial-gradient(ellipse at 9% 26%, #24191e, #080708 60%); }
+.editor[hidden], .pause[hidden] { display: none; }
+.editor h3 { position: absolute; top: 29cqw; left: 0; right: 0; margin: 0; text-align: center; font-size: 7.6cqw; }
+.editor button { border: 0; color: #f4bdd0; background: #372730; font: inherit; cursor: pointer; }
+.editor button:disabled { color: #947a85; cursor: default; }
+.editor .close { position: absolute; top: 6cqw; left: 6cqw; width: 15cqw; height: 15cqw; border-radius: 50%; font-size: 10cqw; line-height: 1; }
+.stepper {
+  position: absolute; top: 44cqw; left: 5.5cqw; right: 5.5cqw;
+  display: grid; grid-template-columns: 25cqw 1fr 25cqw; align-items: center; text-align: center;
+}
+.stepper button { height: 25cqw; border-radius: 8cqw; font-size: 11cqw; }
+.stepper output { font: 720 10cqw / 1 ui-rounded, -apple-system, sans-serif; }
+.editor .apply {
+  position: absolute; top: 75cqw; left: 5.5cqw; right: 5.5cqw; height: 24cqw; border-radius: 100cqw;
+  color: #fff; background: #714659; font-weight: 660; font-size: 7cqw;
+}
+@media (max-width: 550px) {
+  main { padding: 24px 16px 32px; }
+  .comparison { grid-template-columns: 1fr; }
+  .caption { min-height: 0; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>운동 중 경사도를 한 화면에</h1>
+    <p>실내 달리기 거리 화면 · 경사도를 눌러 값을 바꿔보세요.</p>
+  </header>
+  <div class="options">
+    <label>화면 크기
+      <select id="size"><option value="46">46mm 비율</option><option value="40">40mm 비율</option></select>
+    </label>
+    <label>운동 상태
+      <select id="state"><option value="run">운동 중</option><option value="paused">일시 정지</option><option value="long">긴 수치</option></select>
+    </label>
+  </div>
+  <div class="comparison">
+    <figure>
+      <h2>A · 거리 위 경사도 <span>추천</span></h2>
+      <div class="watch top" data-size="46"></div>
+      <figcaption class="caption">기존 거리 제목 줄에 경사도를 둬 추가 행 없이 심박과 존 막대가 들어갑니다.</figcaption>
+    </figure>
+    <figure>
+      <h2>B · 심박 아래 경사도</h2>
+      <div class="watch bottom" data-size="46"></div>
+      <figcaption class="caption">가로로 넓게 눌러 조절할 수 있습니다. 작은 화면에서는 하단 여유가 줄어듭니다.</figcaption>
+    </figure>
+  </div>
+  <p class="note">Watch 배치 시안 · 예시 운동 데이터</p>
+</main>
+<template id="watch-template">
+  <div class="face">
+    <div class="clock" aria-hidden="true">12:16</div>
+    <div class="distance-label">거리</div>
+    <span class="pause" hidden>일시 정지</span>
+    <button class="grade-trigger" type="button" aria-haspopup="dialog">
+      <span class="surface">
+        <svg class="grade-icon" viewBox="0 0 24 18" aria-hidden="true"><path d="M1.5 15.5 7.2 6.9a1 1 0 0 1 1.6 0l2.4 3.4m-4.9 5.2 7-12a1.1 1.1 0 0 1 1.8-.1l7.4 12.1H1.5m9.7-8.3 2.2 1.2 1.2-1.1 2.7 1.5M5 10.2l1.7 1 1.5-1"/></svg>
+        <span class="grade-label">경사도</span>
+        <strong class="grade-value">0%</strong>
+        <svg class="chevron" viewBox="0 0 8 12" aria-hidden="true"><path d="M2 2l4 4-4 4"/></svg>
+      </span>
+    </button>
+    <div class="distance"><strong>0.16</strong><span class="unit">km</span></div>
+    <div class="numbers">
+      <div><span class="number-label">경과 시간</span><div class="number"><strong class="elapsed">1:59</strong></div></div>
+      <div><span class="number-label">평균 페이스</span><div class="number"><strong>12:19</strong><span class="unit">/km</span></div></div>
+    </div>
+    <div class="pulse">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.4C3.5 11.1 1 8.7 1 5.7 1 2.5 5 1.3 8 4c3-2.7 7-1.5 7 1.7 0 3-2.5 5.4-7 8.7Z"/></svg>
+      <strong>132</strong><span class="unit">bpm</span><span class="zone">존 1</span>
+    </div>
+    <div class="zones" role="img" aria-label="전체 5개 중 심박 존 1"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="editor" role="dialog" aria-label="러닝머신 경사도" tabindex="-1" hidden>
+    <div class="clock" aria-hidden="true">12:16</div>
+    <button class="close" type="button" aria-label="닫기">×</button>
+    <h3>러닝머신 경사도</h3>
+    <div class="stepper">
+      <button class="minus" type="button" aria-label="경사도 낮추기">−</button>
+      <output aria-live="polite">0%</output>
+      <button class="plus" type="button" aria-label="경사도 높이기">+</button>
+    </div>
+    <button class="apply" type="button">경사도 적용</button>
+  </div>
+</template>
+<script>
+const template = document.querySelector('#watch-template');
+const size = document.querySelector('#size');
+const state = document.querySelector('#state');
+const watches = [...document.querySelectorAll('.watch')];
+const percent = new Intl.NumberFormat('ko-KR', { style: 'percent', maximumFractionDigits: 1 });
+const displayGrade = steps => percent.format(steps / 200);
+let applied = 0;
+
+function syncGrade() {
+  for (const watch of watches) {
+    watch.querySelector('.grade-value').textContent = displayGrade(applied);
+    watch.querySelector('.grade-trigger').setAttribute('aria-label', '경사도 ' + displayGrade(applied) + ', 변경');
+  }
+}
+
+for (const watch of watches) {
+  watch.append(template.content.cloneNode(true));
+  const face = watch.querySelector('.face');
+  const editor = watch.querySelector('.editor');
+  const trigger = watch.querySelector('.grade-trigger');
+  const minus = watch.querySelector('.minus');
+  const plus = watch.querySelector('.plus');
+  const output = watch.querySelector('output');
+  if (watch.classList.contains('top')) {
+    const reading = document.createElement('span');
+    reading.className = 'reading';
+    const label = watch.querySelector('.grade-label');
+    label.before(reading);
+    reading.append(label, watch.querySelector('.grade-value'));
+  }
+
+  let draft = applied;
+  function syncEditor() {
+    output.textContent = displayGrade(draft);
+    minus.disabled = draft === 0;
+    plus.disabled = draft === 80;
+  }
+  function closeEditor() {
+    editor.hidden = true;
+    face.inert = false;
+    trigger.focus({ preventScroll: true });
+  }
+  trigger.addEventListener('click', () => {
+    draft = applied;
+    syncEditor();
+    face.inert = true;
+    editor.hidden = false;
+    editor.focus({ preventScroll: true });
+  });
+  minus.addEventListener('click', () => { draft -= 1; syncEditor(); });
+  plus.addEventListener('click', () => { draft += 1; syncEditor(); });
+  watch.querySelector('.close').addEventListener('click', closeEditor);
+  watch.querySelector('.apply').addEventListener('click', () => {
+    applied = draft;
+    syncGrade();
+    closeEditor();
+  });
+  editor.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeEditor();
+  });
+}
+
+size.addEventListener('change', () => {
+  for (const watch of watches) watch.dataset.size = size.value;
+});
+state.addEventListener('change', () => {
+  for (const watch of watches) {
+    watch.querySelector('.pause').hidden = state.value !== 'paused';
+    watch.querySelector('.distance strong').textContent = state.value === 'long' ? '12.34' : '0.16';
+    watch.querySelector('.elapsed').textContent = state.value === 'long' ? '1:12:45' : '1:59';
+  }
+});
+syncGrade();
+</script>
+</body>
+</html>

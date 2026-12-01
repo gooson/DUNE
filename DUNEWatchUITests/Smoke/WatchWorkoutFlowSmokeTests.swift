@@ -404,7 +404,11 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         addScreenshotAttachment(named: "treadmill-watch-P03")
         XCTAssertTrue(tapElement(WatchAXID.workoutPreviewCardioIndoorButton))
         XCTAssertTrue(elementExists("watch-running-distance-metrics", timeout: 10))
-        if !incline.isHittable { app.swipeUp() }
+        assertRunningInclineInFirstViewport(inclineID: inclineID, state: "C14")
+        let distance = app.staticTexts["watch-running-distance-value"].firstMatch
+        distance.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.28)).tap()
+        XCTAssertFalse(elementExists("treadmill-incline-picker", timeout: 1),
+                       "Touching the distance digits must not open the incline editor")
         XCTAssertTrue(tapElement(inclineID))
         let applyID = "treadmill-incline-apply"
         XCTAssertTrue(elementExists("treadmill-incline-picker", timeout: 5))
@@ -417,7 +421,16 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         XCTAssertTrue(tapElement(applyID))
         XCTAssertTrue(incline.waitForExistence(timeout: 5))
         XCTAssertEqual(incline.value as? String, "1%")
+        assertRunningInclineInFirstViewport(inclineID: inclineID, state: "C14")
         addScreenshotAttachment(named: "treadmill-watch-C14")
+
+        app.swipeRight()
+        XCTAssertTrue(elementExists(WatchAXID.sessionControlsScreen, timeout: 5))
+        XCTAssertTrue(tapElement(WatchAXID.sessionControlsPauseResumeButton))
+        app.swipeLeft()
+        captureDesignState("C15", visible: "watch-running-paused-indicator")
+        assertRunningInclineInFirstViewport(inclineID: inclineID, state: "C15")
+        addScreenshotAttachment(named: "treadmill-watch-C15")
 
         app.swipeRight()
         XCTAssertTrue(tapElement(WatchAXID.sessionControlsEndButton))
@@ -432,6 +445,67 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         XCTAssertTrue(secondChange.waitForExistence(timeout: 5) && secondChange.label.contains("1%"))
         XCTAssertTrue(app.frame.contains(secondChange.frame))
         addScreenshotAttachment(named: "treadmill-watch-F02")
+    }
+
+    func testIndoorRunningInclineKoreanFirstViewport() throws {
+        let configuration = LaunchConfiguration(
+            resetState: true,
+            scenario: .responsiveLayout,
+            additionalArguments: [
+                "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR",
+                "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryL",
+                "-workoutBackupIncomplete", "NO",
+                "--ui-watch-running-distance",
+            ]
+        )
+        launchApp(with: configuration)
+        openRunningExerciseList()
+        let running = try XCTUnwrap(findQuickStartExercise(identifier: "watch-quickstart-exercise-running"))
+        running.tap()
+        XCTAssertTrue(tapElement(WatchAXID.workoutPreviewCardioIndoorButton))
+        XCTAssertTrue(elementExists("watch-running-distance-metrics", timeout: 10))
+
+        let inclineID = "treadmill-incline-button"
+        assertRunningInclineInFirstViewport(inclineID: inclineID, state: "C14")
+        XCTAssertFalse(elementExists("workout-backup-incomplete", timeout: 1))
+        addScreenshotAttachment(named: "treadmill-watch-C14-ko")
+
+        app.swipeRight()
+        XCTAssertTrue(elementExists(WatchAXID.sessionControlsScreen, timeout: 5))
+        XCTAssertTrue(tapElement(WatchAXID.sessionControlsPauseResumeButton))
+        app.swipeLeft()
+        XCTAssertTrue(elementExists("watch-running-paused-indicator", timeout: 5))
+        assertRunningInclineInFirstViewport(inclineID: inclineID, state: "C15")
+        addScreenshotAttachment(named: "treadmill-watch-C15-ko")
+    }
+
+    private func assertRunningInclineInFirstViewport(inclineID: String, state: String) {
+        let incline = app.buttons[inclineID].firstMatch
+        let distance = app.staticTexts["watch-running-distance-value"].firstMatch
+        let zone = app.staticTexts["watch-running-heart-rate-zone-label"].firstMatch
+        let zoneBar = app.descendants(matching: .any)["watch-running-heart-rate-zones"].firstMatch
+        let elements = [incline, distance, zone, zoneBar]
+        for element in elements {
+            XCTAssertTrue(element.waitForExistence(timeout: 5), "\(state): missing \(element.identifier)")
+        }
+
+        let screen = app.frame
+        XCTAssertGreaterThan(screen.width, 0)
+        XCTAssertGreaterThan(screen.height, 0)
+        XCTAssertTrue(incline.isHittable, "\(state): incline must be tappable without scrolling")
+        XCTAssertGreaterThan(incline.frame.midX, screen.midX, "\(state): incline belongs on the right")
+        XCTAssertLessThan(incline.frame.minY, distance.frame.minY, "\(state): incline belongs in the heading")
+        for element in elements {
+            let frame = element.frame
+            XCTAssertGreaterThan(frame.width, 0, "\(state): \(element.identifier) has no visible width")
+            XCTAssertGreaterThan(frame.height, 0, "\(state): \(element.identifier) has no visible height")
+            XCTAssertGreaterThanOrEqual(frame.minX, screen.minX - 1, "\(state): \(element.identifier) clips at left edge")
+            XCTAssertGreaterThanOrEqual(frame.minY, screen.minY - 1, "\(state): \(element.identifier) clips at top edge")
+            XCTAssertLessThanOrEqual(frame.maxX, screen.maxX + 1, "\(state): \(element.identifier) clips at right edge")
+            XCTAssertLessThanOrEqual(frame.maxY, screen.maxY + 1, "\(state): \(element.identifier) clips at bottom edge")
+        }
+        XCTAssertLessThanOrEqual(zoneBar.frame.maxY, screen.maxY - 8,
+                                 "\(state): zone bar must clear the bottom page indicators")
     }
 
     func testIndoorInclineWalkingMainPage() throws {

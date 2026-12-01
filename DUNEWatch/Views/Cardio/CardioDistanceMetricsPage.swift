@@ -3,43 +3,20 @@ import SwiftUI
 /// Running-only session page with accumulated distance as the primary reading.
 struct CardioDistanceMetricsPage: View {
     @Environment(WorkoutManager.self) private var workoutManager
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.isLuminanceReduced) private var isLuminanceReduced
+    @ScaledMetric(relativeTo: .caption2) private var compactTextSize: CGFloat = 10
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: isLuminanceReduced ? 10 : 1)) { context in
             ScrollView(.vertical) {
-                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                    HStack(alignment: .firstTextBaseline) {
-                        Text("Distance")
-                            .font(DS.Typography.metricLabel)
-                            .foregroundStyle(.secondary)
-
-                        Spacer(minLength: DS.Spacing.xs)
-
-                        if workoutManager.isPaused {
-                            Text("Paused")
-                                .font(DS.Typography.metricLabel)
-                                .foregroundStyle(DS.Color.caution)
-                                .accessibilityIdentifier("watch-running-paused-indicator")
-                        }
+                VStack(alignment: .leading, spacing: usesCompactIncline ? 0 : DS.Spacing.xs) {
+                    if usesCompactIncline {
+                        compactDistanceHero
+                    } else {
+                        distanceHeader
+                        distanceValue
                     }
-
-                    HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.xs) {
-                        Text(workoutManager.distanceKm, format: .number.precision(.fractionLength(2)))
-                            .font(DS.Typography.primaryMetric)
-                            .foregroundStyle(DS.Color.activity)
-                            .contentTransition(.numericText())
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.65)
-                            .accessibilityIdentifier("watch-running-distance-value")
-                            .accessibilityLabel("Distance")
-                            .accessibilityValue(Text(verbatim: "\(workoutManager.distanceKm.formatted(.number.precision(.fractionLength(2)))) km"))
-
-                        Text("km")
-                            .font(DS.Typography.metricLabel)
-                            .foregroundStyle(.secondary)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
 
                     HStack(alignment: .top, spacing: DS.Spacing.md) {
                         metric(
@@ -57,7 +34,7 @@ struct CardioDistanceMetricsPage: View {
                         )
                     }
 
-                    if workoutManager.supportsTreadmillIncline {
+                    if workoutManager.supportsTreadmillIncline && !usesCompactIncline {
                         TreadmillInclineButton(
                             percent: workoutManager.treadmillInclinePercent,
                             onChange: workoutManager.setTreadmillIncline
@@ -106,12 +83,85 @@ struct CardioDistanceMetricsPage: View {
 
                 }
                 .padding(.horizontal, DS.Spacing.sm)
-                .padding(.bottom, DS.Spacing.md)
+                .padding(.bottom, usesCompactIncline ? DS.Spacing.xxs : DS.Spacing.md)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .scrollBounceBehavior(.basedOnSize)
         }
         .accessibilityIdentifier("watch-running-distance-metrics")
+    }
+
+    private var usesCompactIncline: Bool {
+        workoutManager.supportsTreadmillIncline && !dynamicTypeSize.isAccessibilitySize
+    }
+
+    private var compactCaptionSize: CGFloat { min(compactTextSize, 12) }
+
+    private var distanceHeader: some View {
+        HStack(alignment: .firstTextBaseline) {
+            distanceTitle
+            Spacer(minLength: DS.Spacing.xs)
+            if workoutManager.isPaused {
+                pausedLabel
+            }
+        }
+    }
+
+    private var compactDistanceHero: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            VStack(alignment: .leading, spacing: 0) {
+                distanceTitle
+                if workoutManager.isPaused {
+                    pausedLabel
+                }
+            }
+            .frame(minHeight: 35, alignment: .topLeading)
+
+            distanceValue
+                // Preserve the rounded digits while reclaiming unused space below their baseline.
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(height: 42, alignment: .topLeading)
+        }
+        // The bottom of the target fits into the distance font's top inset.
+        .overlay(alignment: .topTrailing) {
+            TreadmillInclineButton(
+                percent: workoutManager.treadmillInclinePercent,
+                isCompact: true,
+                onChange: workoutManager.setTreadmillIncline
+            )
+        }
+    }
+
+    private var distanceTitle: some View {
+        Text("Distance")
+            .font(usesCompactIncline ? .system(size: compactCaptionSize + 1, weight: .medium) : DS.Typography.metricLabel)
+            .foregroundStyle(.secondary)
+    }
+
+    private var pausedLabel: some View {
+        Text("Paused")
+            .font(usesCompactIncline ? .system(size: compactCaptionSize, weight: .medium) : DS.Typography.metricLabel)
+            .foregroundStyle(DS.Color.caution)
+            .accessibilityIdentifier("watch-running-paused-indicator")
+    }
+
+    private var distanceValue: some View {
+        HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.xs) {
+            Text(workoutManager.distanceKm, format: .number.precision(.fractionLength(2)))
+                .font(DS.Typography.primaryMetric)
+                .foregroundStyle(DS.Color.activity)
+                .contentTransition(.numericText())
+                .lineLimit(1)
+                .minimumScaleFactor(0.65)
+                .accessibilityIdentifier("watch-running-distance-value")
+                .accessibilityLabel("Distance")
+                .accessibilityValue(Text(verbatim: "\(workoutManager.distanceKm.formatted(.number.precision(.fractionLength(2)))) km"))
+
+            Text("km")
+                .font(DS.Typography.metricLabel)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var zoneColor: Color {

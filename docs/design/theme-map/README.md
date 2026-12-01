@@ -7,6 +7,8 @@ status: in-progress
 
 # DUNE 테마 맵
 
+2026-12-01 [Watch 운동 중 경사도 시안](themes/dune-watch-incline-compact.html)은 거리 위 버튼과 심박 아래 버튼을 비교한다. 40mm·46mm 비율과 경사도 편집을 체험할 수 있다. [레이아웃 기준](../layout-map/watch-incline-compact-proposal.md)은 사용자가 선택한 A안을 설명한다. [40mm·46mm 실제 화면](../phone-design-map/actual/watch-incline-compact-2026-12-01/index.html)을 함께 볼 수 있다.
+
 2026-12-01 붉은 항적과 정적을 가르는 손을 [11개 테마 비교](themes/artist-editions.html)의 독립 선택지로 연결했다. [두 방향의 원화 연구](themes/pressure-line-direction.html)는 당시 브라우저 시안으로 보존한다. [앱 적용 계약](app-contract.md)과 [화면 배치 기준](../layout-map/maritime-theme-editions.md)을 함께 따른다. [실제 화면 갤러리](../phone-design-map/actual/maritime-theme-2026-12-01/index.html)에 iPhone S01·T03·T04 라이트·다크, A01·H01·L01 라이트 및 iPad S01·T03·T04·A01·H01·L01 라이트의 실제 화면을 등록했다. Watch Home·All Exercises·Workout의 가림 없는 실제 화면도 등록했다. Duo 접힘 활성 LCD와 펼침 활성 LCD-1의 S01·T03·T04·A01·H01·L01 라이트도 등록했다. iPhone 다크 A01·H01·L01은 캡처 대기다.
 
 2026-12-01 [붉은 항적 · Crimson Wake 방향 시안](themes/pressure-line-direction.html)은 사람 없는 바다와 고정된 배를 배경으로 한 오리지널 제안이다. 뱃머리에서 선명한 주홍빛·상아빛 압력 파형 하나가 뻗고, 포말이 양옆으로 갈라진 뒤 항적만 남는다. **직전 · 충격 · 잔향** 세 장면을 볼 수 있다. 약 1.2초의 한 차례 연출 뒤에는 멈추며 동작 줄이기에서는 정지 장면을 보여 준다. Today의 밝음·어두움 예시도 포함한다. [정적을 가르는 손](themes/pressure-line-direction.html?scene=cabin)은 같은 페이지의 별도 장면이다. 이 페이지는 현재 두 독립 테마의 원화 연구 보존본이며 실제 기기 캡처가 아니다.

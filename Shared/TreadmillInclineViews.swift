@@ -2,50 +2,114 @@ import SwiftUI
 
 struct TreadmillInclineButton: View {
     let percent: Double?
+    #if os(watchOS)
+    var isCompact = false
+    #endif
     let onChange: (Double) -> Void
 
     @State private var isEditing = false
     @State private var selection = 0
     #if os(watchOS)
     @FocusState private var isGradeFocused: Bool
+    @ScaledMetric(relativeTo: .caption2) private var compactTextSize: CGFloat = 10
     #endif
 
     private let selectionRange = 0...Int(TreadmillIncline.percentRange.upperBound / TreadmillIncline.step)
 
     var body: some View {
+        styledButton
+            .accessibilityLabel("Treadmill Incline")
+            .accessibilityValue(TreadmillIncline.formattedPercent(percent ?? 0))
+            .accessibilityIdentifier("treadmill-incline-button")
+            .sheet(isPresented: $isEditing) {
+                #if os(watchOS)
+                editor
+                #else
+                editor
+                    .presentationDetents([.medium, .large])
+                    .presentationDragIndicator(.visible)
+                #endif
+            }
+    }
+
+    @ViewBuilder
+    private var styledButton: some View {
+        #if os(watchOS)
+        if isCompact {
+            button.buttonStyle(CompactTreadmillInclineButtonStyle())
+        } else {
+            button.buttonStyle(.bordered)
+        }
+        #else
+        button.buttonStyle(.bordered)
+        #endif
+    }
+
+    private var button: some View {
         Button {
             selection = Int((percent ?? 0) / TreadmillIncline.step)
             isEditing = true
         } label: {
-            HStack {
-                #if os(watchOS)
-                Label("Incline", systemImage: "mountain.2")
-                #else
-                Label("Treadmill Incline", systemImage: "mountain.2")
-                    .multilineTextAlignment(.leading)
-                #endif
-                Spacer(minLength: DS.Spacing.xs)
-                Text(TreadmillIncline.formattedPercent(percent ?? 0))
-                    .fontWeight(.semibold)
-                    .monospacedDigit()
-            }
-            .font(.subheadline)
-            .frame(minHeight: 44)
-        }
-        .buttonStyle(.bordered)
-        .accessibilityLabel("Treadmill Incline")
-        .accessibilityValue(TreadmillIncline.formattedPercent(percent ?? 0))
-        .accessibilityIdentifier("treadmill-incline-button")
-        .sheet(isPresented: $isEditing) {
             #if os(watchOS)
-            editor
+            if isCompact {
+                compactLabel
+            } else {
+                standardLabel
+            }
             #else
-            editor
-                .presentationDetents([.medium, .large])
-                .presentationDragIndicator(.visible)
+            standardLabel
             #endif
         }
     }
+
+    private var standardLabel: some View {
+        HStack {
+            #if os(watchOS)
+            Label("Incline", systemImage: "mountain.2")
+            #else
+            Label("Treadmill Incline", systemImage: "mountain.2")
+                .multilineTextAlignment(.leading)
+            #endif
+            Spacer(minLength: DS.Spacing.xs)
+            percentLabel
+        }
+        .font(.subheadline)
+        .frame(minHeight: 44)
+    }
+
+    private var percentLabel: some View {
+        Text(TreadmillIncline.formattedPercent(percent ?? 0))
+            .fontWeight(.semibold)
+            .monospacedDigit()
+    }
+
+    #if os(watchOS)
+    private var compactLabel: some View {
+        let captionSize = min(compactTextSize, 12)
+        return HStack(spacing: DS.Spacing.xs) {
+            Image(systemName: "mountain.2")
+                .font(.system(size: 11))
+                .accessibilityHidden(true)
+
+            VStack(alignment: .leading, spacing: 0) {
+                Text("Incline")
+                    .font(.system(size: captionSize, weight: .medium))
+                percentLabel
+                    .font(.system(size: captionSize + 2))
+            }
+
+            Image(systemName: "chevron.right")
+                .font(.system(size: 8, weight: .semibold))
+                .accessibilityHidden(true)
+        }
+        .lineLimit(1)
+        .fixedSize()
+        .padding(.horizontal, DS.Spacing.sm)
+        .background { Capsule().fill(.tint).opacity(DS.Opacity.strong) }
+        .frame(minWidth: 44, minHeight: 44, alignment: .top)
+        .contentShape(Rectangle())
+    }
+    #endif
 
     private var editor: some View {
         VStack(spacing: DS.Spacing.xs) {
@@ -112,6 +176,15 @@ struct TreadmillInclineButton: View {
     }
     #endif
 }
+
+#if os(watchOS)
+private struct CompactTreadmillInclineButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .opacity(configuration.isPressed ? 0.75 : 1)
+    }
+}
+#endif
 
 struct TreadmillInclineHistoryView: View {
     let incline: TreadmillIncline
