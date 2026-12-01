@@ -13,15 +13,24 @@ actor HealthKitManager: HealthKitManaging {
     private static let persistedWindowKey = "healthkit.limitedReadAccessWindow.v1"
     private static let pendingConditionChangeKey = "healthkit.pendingConditionAccessChange.v1"
     private static let pendingWidgetChangeKey = "healthkit.pendingWidgetAccessChange.v1"
+    private static let pendingWidgetMetricsKey = "healthkit.pendingWidgetAccessMetrics.v1"
 
     private let store = HKHealthStore()
     private let logger = AppLogger.healthKit
     private var accessWindow: HealthDataAccessWindow
     private var hasPendingConditionAccessChange: Bool
     private var pendingWidgetAccessChangeID: String?
+    private var pendingWidgetMetrics: [WidgetSurfaceMetric]
+
+    struct WidgetAccessChange: Sendable {
+        let id: String
+        let metrics: [WidgetSurfaceMetric]
+    }
 
     init() {
         pendingWidgetAccessChangeID = UserDefaults.standard.string(forKey: Self.pendingWidgetChangeKey)
+        pendingWidgetMetrics = UserDefaults.standard.stringArray(forKey: Self.pendingWidgetMetricsKey)?
+            .compactMap(WidgetSurfaceMetric.init(rawValue:)) ?? WidgetSurfaceMetric.allCases
         hasPendingConditionAccessChange = UserDefaults.standard.bool(
             forKey: Self.pendingConditionChangeKey
         )
@@ -168,21 +177,58 @@ actor HealthKitManager: HealthKitManaging {
 
     /// Authorization helpers may consume the changed-window return value before the app resumes.
     /// Keep a durable token until the widget file has actually been invalidated.
-    func widgetAccessChangePending() -> String? {
-        pendingWidgetAccessChangeID
+    func widgetAccessChangePending() -> WidgetAccessChange? {
+        pendingWidgetAccessChangeID.map { WidgetAccessChange(id: $0, metrics: pendingWidgetMetrics) }
     }
 
     func acknowledgeWidgetAccessChange(_ changeID: String) {
         guard pendingWidgetAccessChangeID == changeID else { return }
         pendingWidgetAccessChangeID = nil
+        pendingWidgetMetrics = []
         UserDefaults.standard.removeObject(forKey: Self.pendingWidgetChangeKey)
+        UserDefaults.standard.removeObject(forKey: Self.pendingWidgetMetricsKey)
     }
 
     private func recordWidgetAccessChange(comparedTo previous: HealthDataAccessWindow) {
-        guard previous != accessWindow else { return }
+        let affected = Self.affectedWidgetMetrics(previous: previous, current: accessWindow)
+        guard !affected.isEmpty else { return }
+        let existing = pendingWidgetAccessChangeID == nil ? [] : pendingWidgetMetrics
+        pendingWidgetMetrics = Self.mergingWidgetMetrics(existing, with: affected)
         let changeID = UUID().uuidString
         pendingWidgetAccessChangeID = changeID
+        UserDefaults.standard.set(pendingWidgetMetrics.map(\.rawValue), forKey: Self.pendingWidgetMetricsKey)
         UserDefaults.standard.set(changeID, forKey: Self.pendingWidgetChangeKey)
+    }
+
+    nonisolated static func mergingWidgetMetrics(
+        _ existing: [WidgetSurfaceMetric],
+        with affected: [WidgetSurfaceMetric]
+    ) -> [WidgetSurfaceMetric] {
+        WidgetSurfaceMetric.allCases.filter { existing.contains($0) || affected.contains($0) }
+    }
+
+    /// Match the inputs of the condition, training readiness, and wellness use cases.
+    nonisolated static func affectedWidgetMetrics(
+        previous: HealthDataAccessWindow,
+        current: HealthDataAccessWindow
+    ) -> [WidgetSurfaceMetric] {
+        func changed(_ identifiers: [String]) -> Bool {
+            current.changesConditionAccess(comparedTo: previous, for: identifiers)
+        }
+        let conditionChanged = changed([
+            HKQuantityType(.heartRateVariabilitySDNN).identifier,
+            HKQuantityType(.restingHeartRate).identifier
+        ])
+        let sleepChanged = changed([HKCategoryType(.sleepAnalysis).identifier])
+        let workoutsChanged = changed([HKObjectType.workoutType().identifier])
+        let weightChanged = changed([HKQuantityType(.bodyMass).identifier])
+        return WidgetSurfaceMetric.allCases.filter { metric in
+            switch metric {
+            case .condition: conditionChanged
+            case .readiness: conditionChanged || sleepChanged || workoutsChanged
+            case .wellness: conditionChanged || sleepChanged || weightChanged
+            }
+        }
     }
 
     func limitedReadStartDate(for type: HKObjectType) -> Date? {

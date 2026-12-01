@@ -410,6 +410,13 @@ struct WidgetScoreDataTests {
         #expect(fileURL == nil)
     }
 
+    @Test("Saving without an app group container reports failure")
+    func saveWithoutContainerThrows() {
+        #expect(throws: WidgetScoreData.StorageError.self) {
+            try WidgetScoreData.saveSharedData(emptyData(at: .now), containerURLProvider: { _ in nil })
+        }
+    }
+
     @Test("Shared file URL resolves inside app group container")
     func sharedFileURLResolvesInsideContainer() {
         let containerURL = URL(fileURLWithPath: "/tmp/widget-group", isDirectory: true)

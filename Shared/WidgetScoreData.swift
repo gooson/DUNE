@@ -20,6 +20,9 @@ struct WidgetScoreHistoryEntry: Codable, Equatable, Sendable {
 
 /// Data shared between the main app and the widget extension via an App Group file.
 struct WidgetScoreData: Codable, Sendable {
+    enum StorageError: Error {
+        case containerUnavailable
+    }
     var conditionScore: Int?
     var conditionStatusRaw: String?
     var conditionMessage: String?
@@ -312,7 +315,9 @@ struct WidgetScoreData: Codable, Sendable {
             FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: $0)
         }
     ) throws {
-        guard let fileURL = sharedFileURL(containerURLProvider: containerURLProvider) else { return }
+        guard let fileURL = sharedFileURL(containerURLProvider: containerURLProvider) else {
+            throw StorageError.containerUnavailable
+        }
         try makeEncoder().encode(data).write(to: fileURL, options: .atomic)
     }
 }
