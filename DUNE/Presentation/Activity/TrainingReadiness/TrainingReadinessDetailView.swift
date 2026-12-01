@@ -13,10 +13,13 @@ struct TrainingReadinessDetailView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-    init(readiness: TrainingReadiness?, scoreRefreshService: ScoreRefreshService? = nil) {
+    init(readiness: TrainingReadiness?, scoreRefreshService: ScoreRefreshService? = nil, initialPeriod: TimePeriod = .week) {
         self.readiness = readiness
         self.scoreRefreshService = scoreRefreshService
-        _viewModel = State(initialValue: TrainingReadinessDetailViewModel(scoreRefreshService: scoreRefreshService))
+        _viewModel = State(initialValue: TrainingReadinessDetailViewModel(
+            scoreRefreshService: scoreRefreshService,
+            initialPeriod: initialPeriod
+        ))
     }
 
     var body: some View {
@@ -110,7 +113,7 @@ struct TrainingReadinessDetailView: View {
         .accessibilityIdentifier("activity-training-readiness-detail-screen")
         .background { DetailWaveBackground() }
         .englishNavigationTitle("Training Readiness")
-        .task {
+        .task(id: readiness) {
             viewModel.configure(readiness: readiness)
             await viewModel.loadData()
         }

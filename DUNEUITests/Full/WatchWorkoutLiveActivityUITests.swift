@@ -1,4 +1,5 @@
 @preconcurrency import XCTest
+import Vision
 
 @MainActor
 final class WatchWorkoutLiveActivityUITests: UITestBaseCase {
@@ -271,19 +272,9 @@ final class SystemWidgetDesignTests: UITestBaseCase {
     }
 
     func testSystemDUNETodayWidgetFamilies() throws {
-        // Let each production view model write its real seeded score to the App Group.
-        for (tab, ringID) in [
-            ("Today", "dashboard-hero-ring"),
-            ("Activity", "activity-hero-ring"),
-            ("Wellness", "wellness-hero-ring")
-        ] {
-            app.navigateToTab(tab)
-            XCTAssertTrue(app.descendants(matching: .any)[ringID].firstMatch.waitForExistence(timeout: 12),
-                          "\(tab) should calculate its score before opening WidgetKit")
-        }
-
-        navigateToDashboard()
-        addScreenshotAttachment(named: "Desert Today after latest integration")
+        // WidgetKit gallery uses its own preview snapshot. Score calculation in
+        // unrelated tabs is not a prerequisite for inspecting that native host.
+        XCTAssertTrue(app.hasPrimaryNavigation(timeout: 8))
 
         XCUIDevice.shared.press(.home)
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
@@ -298,25 +289,59 @@ final class SystemWidgetDesignTests: UITestBaseCase {
             let element = springboard.descendants(matching: .any).matching(predicate).firstMatch
             return element.exists && element.isHittable ? element : nil
         }
-        func swipeGallery(_ direction: String) {
-            let startX: CGFloat = direction == "left" ? 0.82 : 0.18
-            let endX: CGFloat = direction == "left" ? 0.18 : 0.82
-            let start = springboard.coordinate(withNormalizedOffset: CGVector(dx: startX, dy: 0.48))
-            let end = springboard.coordinate(withNormalizedOffset: CGVector(dx: endX, dy: 0.48))
+        func advanceGallery() {
+            // The regular-width gallery uses its page control for size selection.
+            // The left-side Home Screen page control belongs to SpringBoard itself.
+            if springboard.frame.width >= 700,
+               let pages = springboard.pageIndicators.allElementsBoundByIndex.first(where: {
+                   $0.isHittable && $0.identifier != "Page control" && $0.frame.width > 100
+               }),
+               let value = pages.value as? String {
+                let numbers = value.split(whereSeparator: { !$0.isNumber }).compactMap { Int($0) }
+                if numbers.count == 2 {
+                    let current = min(numbers[0], numbers[1])
+                    let count = max(numbers[0], numbers[1])
+                    // UIKit's gallery page indicators use an 18-point center-to-center pitch.
+                    let offset = (CGFloat(current) - CGFloat(count - 1) / 2) * 18
+                    pages.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                        .withOffset(CGVector(dx: offset, dy: 0)).tap()
+                    return
+                }
+            }
+            let widget = springboard.buttons.matching(
+                NSPredicate(format: "label CONTAINS %@ AND (value CONTAINS[c] %@ OR value CONTAINS %@ OR value CONTAINS %@)",
+                            "DUNE", "widget", "위젯", "ウィジェット")
+            ).allElementsBoundByIndex.first(where: { $0.isHittable })
+            guard let widget else { return }
+            let host = widget.frame
+            let scroller = springboard.scrollViews.allElementsBoundByIndex
+                .filter { $0.frame.contains(host) && $0.frame.width >= host.width }
+                .min { $0.frame.width * $0.frame.height < $1.frame.width * $1.frame.height }
+            guard let scroller else { return }
+            let start = scroller.coordinate(withNormalizedOffset: CGVector(dx: 0.80, dy: 0.52))
+            let end = scroller.coordinate(withNormalizedOffset: CGVector(dx: 0.20, dy: 0.52))
             start.press(forDuration: 0.05, thenDragTo: end)
         }
 
-        let icon = springboard.descendants(matching: .icon)
-            .matching(NSPredicate(format: "label == %@", "DUNE")).firstMatch
-        for _ in 0..<4 where !icon.isHittable { springboard.swipeLeft() }
-        guard icon.isHittable else { attachHierarchy("home-icon"); XCTFail("DUNE Home icon not reachable"); return }
-        icon.press(forDuration: 1.2)
-        guard let editHome = visible(["Edit Home Screen", "홈 화면 편집", "ホーム画面を編集"]) else {
+        // A newly installed app can live only in App Library. Editing the Home
+        // Screen is a system action shared by every placed app icon.
+        if springboard.searchFields["dewey-search-field"].firstMatch.exists {
+            XCUIDevice.shared.press(.home)
+        }
+        let homeIcons = springboard.descendants(matching: .icon)
+        let preferred = homeIcons.matching(NSPredicate(format: "label IN %@", ["Settings", "설정", "設定", "Calendar", "캘린더", "カレンダー"])).allElementsBoundByIndex
+        if let icon = (preferred + homeIcons.allElementsBoundByIndex).first(where: { $0.isHittable }) {
+            icon.press(forDuration: 1.3)
+        } else {
+            springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.78)).press(forDuration: 1.5)
+        }
+        if let editHome = visible(["Edit Home Screen", "홈 화면 편집", "ホーム画面を編集"]) {
+            editHome.tap()
+        } else if visible(["Edit", "편집", "編集", "Add Widget", "위젯 추가", "ウィジェットを追加"]) == nil {
             attachHierarchy("icon-context-menu")
             XCTFail("Edit Home Screen action unavailable")
             return
         }
-        editHome.tap()
         if visible(["Add Widget", "Add Widgets", "위젯 추가", "ウィジェットを追加"]) == nil,
            let edit = visible(["Edit", "편집", "編集"]) { edit.tap() }
         guard let addWidget = visible(["Add Widget", "Add Widgets", "위젯 추가", "ウィジェットを追加"]) else {
@@ -350,11 +375,11 @@ final class SystemWidgetDesignTests: UITestBaseCase {
 
         // SpringBoard exposes the real widget as a native host button. WidgetKit
         // does not expose the extension's internal IDs in this OS gallery.
-        let titles = ["DUNE Today", "오늘의 DUNE", "今日のDUNE"]
+        let todayTitles = ["DUNE Today", "오늘의 DUNE", "今日のDUNE"]
         let sizes = ["small": ["Small", "작게", "小"],
                      "medium": ["Medium", "중간", "中"],
                      "large": ["Large", "크게", "大"]]
-        func widget(_ family: String) -> XCUIElement? {
+        func widget(_ family: String, titles: [String]) -> XCUIElement? {
             let title = NSPredicate(format: "label CONTAINS %@ OR label CONTAINS %@ OR label CONTAINS %@",
                                     titles[0], titles[1], titles[2])
             let values = sizes[family] ?? []
@@ -365,10 +390,21 @@ final class SystemWidgetDesignTests: UITestBaseCase {
             if query.exists && query.isHittable { return query }
             return nil
         }
+        func galleryScoreIsVisible(_ host: XCUIElement) -> Bool {
+            guard let cgImage = host.screenshot().image.cgImage else { return false }
+            let request = VNRecognizeTextRequest()
+            request.recognitionLevel = .accurate
+            request.usesLanguageCorrection = false
+            request.recognitionLanguages = ["en-US", "ko-KR"]
+            guard (try? VNImageRequestHandler(cgImage: cgImage).perform([request])) != nil else { return false }
+            return request.results?.contains { observation in
+                observation.topCandidates(1).first?.string.contains("54") == true
+            } == true
+        }
         // Gallery snapshots render the production provider's standard placeholder.
         for family in ["small", "medium", "large"] {
-            for _ in 0..<3 where widget(family) == nil { swipeGallery("left") }
-            let root = try XCTUnwrap(widget(family), "The native \(family) widget host should be visible")
+            for _ in 0..<3 where widget(family, titles: todayTitles) == nil { advanceGallery() }
+            let root = try XCTUnwrap(widget(family, titles: todayTitles), "The native Today \(family) widget host should be visible")
             XCTAssertTrue(springboard.windows.firstMatch.frame.contains(root.frame),
                           "The entire \(family) widget must fit in the gallery viewport")
             if family == "small" { XCTAssertEqual(root.frame.width, root.frame.height, accuracy: 5) }
@@ -379,6 +415,49 @@ final class SystemWidgetDesignTests: UITestBaseCase {
             shot.lifetime = .keepAlways
             add(shot)
             attachHierarchy("gallery-\(family)")
+        }
+
+        // Other DUNE kinds live in the same app gallery. Scroll its native
+        // collection, then inspect each actual extension host by title and size.
+        let kinds: [(name: String, titles: [String], families: [String])] = [
+            ("Score", ["DUNE Score", "DUNE 점수", "DUNEスコア"], ["small", "medium"]),
+            ("Plan", ["DUNE Workout Plan", "DUNE 운동표", "DUNE ワークアウト計画"], ["small", "medium"])
+        ]
+        for kind in kinds {
+            for family in kind.families {
+                for _ in 0..<9 where widget(family, titles: kind.titles) == nil { advanceGallery() }
+                guard let root = widget(family, titles: kind.titles) else {
+                    attachHierarchy("gallery-\(kind.name.lowercased())-\(family)-missing")
+                    XCTFail("The native DUNE \(kind.name) \(family) widget host should be visible")
+                    return
+                }
+                XCTAssertTrue(springboard.windows.firstMatch.frame.contains(root.frame),
+                              "DUNE \(kind.name) \(family) must fit in the gallery viewport")
+                if family == "small" { XCTAssertEqual(root.frame.width, root.frame.height, accuracy: 5) }
+                if family == "medium" { XCTAssertGreaterThan(root.frame.width, root.frame.height * 1.5) }
+                if kind.name == "Score" {
+                    // The host becomes hittable before an AppIntent gallery snapshot finishes rendering.
+                    let deadline = Date.now.addingTimeInterval(12)
+                    var rendered = galleryScoreIsVisible(root)
+                    while !rendered && Date.now < deadline {
+                        RunLoop.current.run(until: Date.now.addingTimeInterval(0.5))
+                        rendered = galleryScoreIsVisible(root)
+                    }
+                    if !rendered {
+                        let placeholder = XCTAttachment(screenshot: root.screenshot())
+                        placeholder.name = "Score gallery without visible sample"
+                        placeholder.lifetime = .keepAlways
+                        add(placeholder)
+                        XCTFail("The system gallery should render its fixed sample score")
+                        return
+                    }
+                }
+                let shot = XCTAttachment(screenshot: root.screenshot())
+                shot.name = "DUNE \(kind.name) system widget \(family) gallery"
+                shot.lifetime = .keepAlways
+                add(shot)
+                attachHierarchy("gallery-\(kind.name.lowercased())-\(family)")
+            }
         }
 
         // The gallery renders all three real extension families above. Home

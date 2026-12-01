@@ -1,0 +1,243 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DUNE 홈 화면 위젯 시안</title>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,sans-serif;max-width:830px;margin:auto;padding:18px;color:light-dark(#3a2c24,#fff2e1);background:light-dark(#faf6f0,#1c1918)}header{margin:14px 0 20px}header h1{font-size:28px;margin:12px 0 5px}header p{margin:0}a{color:inherit}.study-controls{display:flex;gap:14px;flex-wrap:wrap}.study-controls label{display:grid;gap:4px;font-size:13px}.study-controls select{font:inherit;padding:5px}.dw-stage{border-top:1px solid light-dark(#ddcfc1,#69574a)}#dune-widget-study{--dw-desert-art:url('../../../../DUNEWidget/Resources/WidgetArt.xcassets/WidgetArt-desertWarm.imageset/art.jpg');--dw-crimson-art:url('../../../../DUNEWidget/Resources/WidgetArt.xcassets/WidgetArt-crimsonWake.imageset/art.jpg')}</style>
+<header><a href="../index.html">테마 맵</a><h1>DUNE 홈 화면 위젯</h1><p>소형·중형 디자인 시안 · 예시 데이터</p></header>
+<div id="dune-widget-study" lang="ko">
+  <div class="study-controls viz-controls">
+    <label class="form-label">표시 예시
+      <select class="form-select" id="dws-state">
+        <option value="full">오늘 기록</option><option value="mixed">준비도만 어제 기록</option><option value="partial">일부 기록 없음</option><option value="stale">어제 기록만</option><option value="empty">기록 없음</option>
+      </select>
+    </label>
+    <label class="form-label">앱 테마
+      <select class="form-select" id="dws-theme"><option value="desertWarm">데저트 호라이즌</option><option value="crimsonWake">붉은 항적</option></select>
+    </label>
+    <label>7일 흐름의 지표 <select id="dws-metric"><option value="readiness">운동 준비도</option><option value="condition">컨디션</option><option value="wellness">웰니스</option></select></label>
+  </div>
+  <div class="viz-carousel viz-dotted-background" aria-label="DUNE 홈 화면 위젯 시안" data-previous-label="이전 시안" data-next-label="다음 시안">
+    <section class="dw-stage" data-variant="오늘의 초점" aria-label="오늘의 초점">
+      <div class="dw-intro"><h2>오늘의 초점</h2><p>오늘 기록된 점수 중 가장 낮은 지표를 먼저 봅니다.</p></div>
+      <div class="dw-pair"><figure><div class="dw-card dw-small" data-kind="focus"></div><figcaption>소형</figcaption></figure><figure><div class="dw-card dw-medium" data-kind="focus"></div><figcaption>중형</figcaption></figure></div>
+      <div class="dw-feedback" aria-live="polite"></div>
+    </section>
+    <section class="dw-stage" data-variant="7일 흐름" aria-label="7일 흐름">
+      <div class="dw-intro"><h2>7일 흐름</h2><p>선택한 지표의 일별 점수와 전날 대비 변화를 봅니다.</p></div>
+      <div class="dw-pair"><figure><div class="dw-card dw-small" data-kind="trend"></div><figcaption>소형</figcaption></figure><figure><div class="dw-card dw-medium" data-kind="trend"></div><figcaption>중형</figcaption></figure></div>
+      <div class="dw-feedback" aria-live="polite"></div>
+    </section>
+    <section class="dw-stage" data-variant="오늘의 운동표" aria-label="오늘의 운동표">
+      <div class="dw-intro"><h2>오늘의 운동표</h2><p>오늘 계획한 루틴과 첫 종목을 보고 운동 준비 화면을 엽니다.</p></div>
+      <div class="dw-pair"><figure><div class="dw-card dw-small" data-kind="plan"></div><figcaption>소형</figcaption></figure><figure><div class="dw-card dw-medium" data-kind="plan"></div><figcaption>중형</figcaption></figure></div>
+      <div class="dw-feedback" aria-live="polite"></div>
+    </section>
+  </div>
+</div>
+<style>
+#dune-widget-study .study-controls{margin:0 0 12px}
+#dune-widget-study .dw-stage{box-sizing:border-box;padding:24px 12px 6px;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;min-height:340px;color:light-dark(#302f2e,#f0ece7)}
+#dune-widget-study .dw-stage[hidden]{display:none}
+#dune-widget-study .dw-intro{text-align:center}
+#dune-widget-study .dw-intro h2{margin:0;font-size:22px;letter-spacing:-.05em;font-weight:720;line-height:1.25}
+#dune-widget-study .dw-intro p{margin:5px 0 0;font-size:13px;line-height:1.55;word-break:keep-all;color:light-dark(#57534f,#c3bdb5)}
+#dune-widget-study .dw-pair{display:flex;justify-content:center;align-items:start;gap:22px;flex-wrap:wrap;margin:24px auto 0}
+#dune-widget-study figure{max-width:100%;margin:0}
+#dune-widget-study figcaption{text-align:center;margin:9px 0 0;font-size:12px;color:light-dark(#5c5752,#c3bdb5)}
+#dune-widget-study .dw-feedback{text-align:center;font-size:12px;min-height:20px;margin:8px auto 0;line-height:1.5;color:light-dark(#51483c,#e4d7c8)}
+#dune-widget-study .dw-card{--paper:light-dark(#fff9ee,#322a25);--ink:light-dark(#3a2c24,#fff2e1);--sub:light-dark(#695847,#d7c2a9);--accent:light-dark(#87502f,#edb475);--edge:light-dark(#deceba,#5a4637);--ground:light-dark(#faf2e5,#26201d);--dark:#413026;--gilt:#edc486;--poster:var(--dw-desert-art);position:relative;isolation:isolate;box-sizing:border-box;height:170px;border-radius:24px;overflow:hidden;background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px light-dark(#513c2725,#ffffff26),0 5px 14px light-dark(#38281e12,#00000027);font-size:13px;font-weight:520;line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#dune-widget-study[data-theme="crimsonWake"] .dw-card{--paper:light-dark(#faf8f3,#20333c);--ink:light-dark(#17232c,#f4eee3);--sub:light-dark(#545c62,#c9d2d3);--accent:light-dark(#793239,#e9aba1);--edge:light-dark(#cbc2ba,#49616b);--ground:light-dark(#f2efe9,#101d27);--dark:#101d27;--gilt:#e7d5b0;--poster:var(--dw-crimson-art)}
+#dune-widget-study .dw-small{width:170px}
+#dune-widget-study .dw-medium{width:352px;max-width:100%}
+#dune-widget-study .dw-card *{box-sizing:border-box}
+#dune-widget-study .dw-card button{background:transparent;color:inherit;border:0;padding:0;margin:0;border-radius:0;font:inherit;text-align:inherit;letter-spacing:inherit;appearance:none}
+#dune-widget-study .dw-card button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+#dune-widget-study .dw-card button:active{filter:brightness(.9)}
+#dune-widget-study .dw-fill{display:flex;flex-direction:column;width:100%;height:100%;position:relative}
+#dune-widget-study .dw-over{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:760;font-size:10px;letter-spacing:.12em;line-height:1.3}
+#dune-widget-study .dw-micro{font-size:11px;font-weight:540;letter-spacing:-.025em;color:var(--sub);line-height:1.3}
+#dune-widget-study .dw-title{font-size:15px;font-weight:720;letter-spacing:-.05em}
+#dune-widget-study .dw-score{display:inline-block;font-family:ui-rounded,"SF Pro Rounded",-apple-system,sans-serif;font-size:48px;line-height:1;font-weight:730;letter-spacing:-.075em}
+#dune-widget-study .dw-score-unit{font-size:13px;font-weight:650;margin-left:3px}
+#dune-widget-study .dw-date{font-size:11px;white-space:nowrap}
+#dune-widget-study .dw-art{background-color:var(--ground);background-image:var(--poster);background-size:cover;background-position:center 70%;position:relative;isolation:isolate;color:#302319}
+#dune-widget-study .dw-art:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#fff3dccc 0%,#fff3dc75 38%,transparent 68%)}
+#dune-widget-study[data-theme="crimsonWake"] .dw-art{color:#fff8eb}
+#dune-widget-study[data-theme="crimsonWake"] .dw-art:before{background:linear-gradient(90deg,#101d27e8,#101d2799 45%,transparent 90%)}
+#dune-widget-study .focus-head{display:flex;align-items:start;justify-content:space-between;padding:13px 15px 0;height:49px}
+#dune-widget-study .focus-body{display:flex;flex:1;min-height:0}
+#dune-widget-study .focus-main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:3px;padding:0 0 0 16px!important}
+#dune-widget-study .focus-main .dw-status{color:var(--accent);font-size:12px;font-weight:700}
+#dune-widget-study .focus-side{align-self:center;display:grid;width:42%;margin-right:14px;gap:0}
+#dune-widget-study .focus-side button{min-height:40px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--edge);gap:8px}
+#dune-widget-study .focus-side button:last-child{border:0}
+#dune-widget-study .focus-side b{font-family:ui-rounded,-apple-system,sans-serif;font-size:21px;font-weight:720;letter-spacing:-.05em}
+#dune-widget-study .focus-foot{display:flex;justify-content:space-between;align-items:center;margin:0 15px 10px;gap:5px;font-size:11px;color:var(--sub)}
+#dune-widget-study .dw-small .focus-main{padding:0 14px!important}
+#dune-widget-study .dw-small .focus-head{height:46px;align-items:flex-start}
+#dune-widget-study .dw-small .dw-score{font-size:45px}
+#dune-widget-study .dw-small .dw-status{align-self:center}
+#dune-widget-study .dw-baseline{display:flex;align-items:baseline;gap:6px}
+#dune-widget-study .trend-pane{padding:14px 16px 11px;display:flex;flex-direction:column}
+#dune-widget-study .trend-top{display:flex;align-items:center;justify-content:space-between;color:var(--accent)}
+#dune-widget-study .trend-body{display:flex;align-items:center;gap:13px;flex:1;min-height:0}
+#dune-widget-study .trend-stat{display:flex;flex-direction:column;gap:4px;flex-shrink:0}
+#dune-widget-study .trend-delta{font-size:12px;color:var(--sub);white-space:nowrap}
+#dune-widget-study .trend-plot{display:flex;flex-direction:column;flex:1;min-width:0}
+#dune-widget-study .trend-bars{height:74px;display:flex;align-items:stretch;gap:4px}
+#dune-widget-study .trend-col{display:flex;align-items:center;flex:1;min-width:0;flex-direction:column;gap:4px}
+#dune-widget-study .bar-track{width:100%;display:flex;align-items:flex-end;justify-content:center;height:54px;border-bottom:1px solid var(--edge)}
+#dune-widget-study .bar-mark{width:68%;max-width:18px;background:color-mix(in srgb,var(--accent) 40%,var(--paper));border-radius:2px 2px 0 0}
+#dune-widget-study .bar-mark.latest{background:var(--accent)}
+#dune-widget-study .trend-day{font-size:10px;font-weight:650;color:var(--sub)}
+#dune-widget-study .gap-mark{font-size:13px;color:var(--sub)}
+#dune-widget-study .trend-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--edge);padding-top:7px;color:var(--sub);font-size:11px}
+#dune-widget-study .dw-small .trend-pane{padding:12px 15px 10px}
+#dune-widget-study .dw-small .trend-stat{gap:3px}
+#dune-widget-study .dw-small .trend-summary{display:flex;align-items:baseline;gap:6px}
+#dune-widget-study .dw-small .trend-summary .dw-score{font-size:34px}
+#dune-widget-study .dw-small .trend-body{align-items:stretch;justify-content:center;flex-direction:column;gap:3px}
+#dune-widget-study .dw-small .trend-plot{flex:0}
+#dune-widget-study .dw-small .trend-bars{height:30px;gap:4px}
+#dune-widget-study .dw-small .bar-track{height:29px}
+#dune-widget-study .dw-small .trend-top{margin-bottom:3px}
+#dune-widget-study .plan-ticket{display:flex;height:100%}
+#dune-widget-study .plan-stub{width:85px;flex-shrink:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px 12px 14px;color:#fff5e8;background:var(--dark);position:relative;isolation:isolate;overflow:hidden}
+#dune-widget-study .plan-stub:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#151515bd,transparent 60%),var(--poster) center/cover;opacity:.33}
+#dune-widget-study .ticket-date{display:block;font-family:Georgia,"Times New Roman",serif;font-size:48px;font-weight:400;letter-spacing:-.1em;line-height:.95}
+#dune-widget-study .stub-month{display:block;font-size:12px;color:var(--gilt);font-weight:700;margin-bottom:5px}
+#dune-widget-study .ticket-info{display:flex;flex:1;flex-direction:column;justify-content:space-between;min-width:0;padding:15px 16px 12px;border-left:1px dashed var(--edge)}
+#dune-widget-study .ticket-info .dw-over{color:var(--accent)}
+#dune-widget-study .ticket-name{font-size:22px;letter-spacing:-.06em;font-weight:740;margin:3px 0}
+#dune-widget-study .ticket-first{font-size:12px;color:var(--sub)}
+#dune-widget-study .ticket-action{display:flex;align-items:center;justify-content:space-between;min-height:32px;border-top:1px solid var(--edge);padding-top:7px;font-size:13px;color:var(--accent);font-weight:700}
+#dune-widget-study .dw-small .ticket-info{border:0;padding:9px 14px 11px}
+#dune-widget-study .dw-small .plan-stub{width:100%;height:43px;flex-direction:row;align-items:center;padding:0 14px}
+#dune-widget-study .dw-small .ticket-name{font-size:18px}
+#dune-widget-study .dw-small .ticket-action{min-height:25px;padding-top:5px}
+#dune-widget-study .empty-box{height:100%;display:flex;flex-direction:column;justify-content:space-between}
+#dune-widget-study .empty-body{display:flex;flex:1;flex-direction:column;justify-content:center;gap:5px;padding:0 15px}
+#dune-widget-study .empty-body strong{font-size:17px}
+#dune-widget-study .empty-act{font-weight:650;font-size:12px;color:var(--accent);margin:0 15px 13px}
+@media(max-width:600px){#dune-widget-study .dw-stage{padding:15px 5px 3px;min-height:565px}#dune-widget-study .dw-pair{flex-direction:column;align-items:center;gap:13px;margin-top:17px}#dune-widget-study .dw-pair figure{width:min(100%,352px)}#dune-widget-study .dw-pair .dw-small{margin:auto}}
+</style>
+<script>
+(() => {
+  const root = document.getElementById('dune-widget-study');
+  const statePicker = root.querySelector('#dws-state');
+  const themePicker = root.querySelector('#dws-theme');
+  const trendSettings = {metric:'readiness'};
+  const metrics = {
+    condition:{name:'컨디션', history:[71,73,72,76,79,75,78]},
+    readiness:{name:'운동 준비도', history:[65,72,79,73,67,60,54]},
+    wellness:{name:'웰니스', history:[77,72,78,81,75,79,81]}
+  };
+  let example = 'full';
+  const days = ['수','목','금','토','일','월','화'];
+  const dates = ['11/25','11/26','11/27','11/28','11/29','11/30','12/1'];
+
+  function series(key) {
+    return metrics[key].history.map((score,i) => {
+      if (example === 'empty' || (example === 'stale' && i === 6)) return null;
+      if (example === 'mixed' && key === 'readiness' && i === 6) return null;
+      if (example === 'partial' && (i === 2 || i === 5 || (key === 'readiness' && i === 6))) return null;
+      return score;
+    });
+  }
+  function when(i) {return i === 6 ? '오늘 08:40' : i === 5 ? '어제 08:40' : dates[i] + ' 08:40';}
+  function label(key, score) {
+    if (key === 'readiness') return score >= 80 ? '준비됨' : score >= 60 ? '보통' : score >= 40 ? '가벼움' : '휴식';
+    return score >= 90 ? '탁월' : score >= 70 ? '좋음' : '보통';
+  }
+  const arrow = '<span aria-hidden="true">↗</span>';
+  function artHead(title,context) {
+    return '<div class="dw-art focus-head"><span class="dw-over">' + title + '</span><span class="dw-date">' + context + '</span></div>';
+  }
+  function link(action, cls, body, aria) {
+    return '<button type="button" class="cursor-interaction ' + cls + '" data-dest="' + action + '" aria-label="' + aria + '">' + body + '</button>';
+  }
+  function blank(title,caption) {
+    return link('투데이', 'dw-fill empty-box',artHead(title,'') + '<div class="empty-body"><strong>아직 점수가 없어요</strong><span class="dw-micro">'+caption+'</span></div><div class="empty-act">DUNE 열기 '+arrow+'</div>','DUNE 투데이 열기');
+  }
+  function focus(small) {
+    if(example === 'empty') return blank('TODAY','첫 기록을 확인해 보세요.');
+    const index = example === 'stale' ? 5 : 6;
+    const keys = Object.keys(metrics);
+    const values = Object.fromEntries(keys.map(k => [k,series(k)[index]]));
+    const primary = keys.filter(k => values[k] !== null).sort((a,b)=> values[a] - values[b])[0];
+    const name = metrics[primary].name;
+    const destination = name + ' 상세';
+    const status = label(primary,values[primary]);
+    const hero = '<span class="dw-title">'+name+'</span><span class="dw-baseline"><span><b class="dw-score">'+values[primary]+'</b><span class="dw-score-unit">점</span></span><span class="dw-status">'+status+'</span></span>';
+    const header = artHead(example === 'stale' ? 'LAST RECORD' : 'TODAY',index === 6 ? '12. 01 · 화' : '11. 30 · 월');
+    const foot = '<div class="focus-foot"><span>'+when(index)+' 기준</span>'+arrow+'</div>';
+    if(small) return link(destination,'dw-fill',header+'<div class="focus-body"><div class="focus-main">'+hero+'</div></div>'+foot,name+' '+values[primary]+'점, '+status+' 상세 열기');
+    const others = keys.filter(k=>k!==primary).map(k=>{
+      const title=metrics[k].name;
+      const hasScore=values[k]!==null;
+      if (!hasScore && example==='mixed') return link(title+' 상세','', '<span>'+title+'</span><span class="dw-old-score"><small>어제</small><b>'+series(k)[5]+'</b></span>', title+' 어제 '+series(k)[5]+'점 상세 열기');
+      return link(title+' 상세','', '<span>'+title+'</span>'+(hasScore ? '<b>'+values[k]+'</b>' : '<span class="dw-micro">기록 없음</span>'), title+' '+(hasScore ? values[k]+'점' : '기록 없음')+' 상세 열기');
+    }).join('');
+    return '<div class="dw-fill">'+header+'<div class="focus-body">'+link(destination,'focus-main',hero,name+' '+values[primary]+'점, '+status+' 상세 열기')+'<div class="focus-side">'+others+'</div></div>'+foot+'</div>';
+  }
+  function trend(small) {
+    const key=trendSettings.metric, metric=metrics[key], scores=series(key);
+    const last=scores.findLastIndex(value=>value!==null);
+    if(last<0) return blank('7 DAYS',metric.name+' 기록을 확인해 보세요.');
+    const score=scores[last];
+    const delta=last===6 && scores[5]!==null ? score-scores[5] : null;
+    const diff=delta===null ? '비교 기록 없음' : '전날 대비 '+(delta>0?'+':delta<0?'−':'')+Math.abs(delta)+'점';
+    const summary=days.map((day,i)=>dates[i]+' '+(scores[i]===null?'기록 없음':scores[i]+'점')).join(', ');
+    const bars=scores.map((v,i)=>'<span class="trend-col"><span class="bar-track">'+(v===null?'<span class="gap-mark">–</span>':'<span class="bar-mark '+(i===last?'latest':'')+'" style="height:'+v+'%"></span>')+'</span>'+(small?'':'<span class="trend-day">'+days[i]+'</span>')+'</span>').join('');
+    const chart='<div class="trend-plot" role="img" aria-label="'+summary+'"><div class="trend-bars" aria-hidden="true">'+bars+'</div></div>';
+    const unit='<span><b class="dw-score">'+score+'</b><span class="dw-score-unit">점</span></span>';
+    const top='<div class="trend-top"><span class="dw-over">7 DAYS</span><span class="dw-date">11.25 – 12.01</span></div>';
+    const names='<span class="dw-title">'+metric.name+'</span>';
+    const comparison='<span class="trend-delta">'+(last<6 ? '최근 기록 '+dates[last] : diff)+'</span>';
+    const stat='<div class="trend-stat">'+names+(small?'<div class="trend-summary">'+unit+comparison+'</div>':unit+comparison)+'</div>';
+    return link(metric.name+' 상세 · 주간 보기','dw-fill trend-pane',top+'<div class="trend-body">'+stat+chart+'</div><div class="trend-foot"><span>'+when(last)+' 기준</span>'+arrow+'</div>',metric.name+' 주간 보기. '+score+'점, '+diff+'. '+summary);
+  }
+  function plan(small) {
+    const ready=['full','mixed'].includes(example), missing=example==='partial', stale=example==='stale';
+    const name=ready?'하체 근력':missing?'템플릿을 찾을 수 없어요':stale?'오늘 계획 확인':'예정된 운동 없음';
+    const detail=ready?'스쿼트 외 2종목':missing?'새 템플릿을 골라주세요.':stale?'마지막 동기화 · 어제':'날짜를 골라 운동을 추가하세요.';
+    const action=ready?'운동 준비':missing?'계획 수정':stale?'계획 확인':'계획 추가';
+    const destination=ready?'운동 준비 · 하체 근력':'주간 운동 계획 · 12월 1일';
+    const top=small?'<span class="dw-over">TRAINING</span><span class="dw-date">12. 01 · 화</span>':'<span class="dw-over">TRAINING</span><div><span class="stub-month">12월</span><span class="ticket-date">01</span></div><span class="dw-date">화요일</span>';
+    const inside='<div class="plan-stub">'+top+'</div><div class="ticket-info"><span class="dw-over">주간 운동 계획</span><div><div class="ticket-name"'+(!ready?' style="font-size:16px"':'')+'>'+name+'</div><span class="ticket-first">'+detail+'</span></div><div class="ticket-action">'+action+arrow+'</div></div>';
+    return link(destination,'dw-fill plan-ticket',inside,name+', '+action);
+  }
+  function clearTapFeedback() {root.querySelectorAll('.dw-feedback').forEach(el=>{el.textContent='';});}
+  function draw() {
+    root.dataset.theme=themePicker.value;
+    root.querySelectorAll('.dw-card').forEach(card=>{
+      const small=card.classList.contains('dw-small');
+      card.innerHTML=card.dataset.kind==='focus'?focus(small):card.dataset.kind==='trend'?trend(small):plan(small);
+    });
+    clearTapFeedback();
+  }
+  function update(){example=statePicker.value;draw();}
+  update();
+  for(const picker of [statePicker,themePicker])picker.addEventListener('change',()=>{update();});
+  root.addEventListener('click',e=>{
+    const button=e.target.closest('[data-dest]');
+    if(button)button.closest('.dw-stage').querySelector('.dw-feedback').textContent='탭하면 열리는 화면 · '+button.dataset.dest;
+  });
+  document.getElementById('dws-metric').addEventListener('change', e=>{trendSettings.metric=e.target.value;draw();});
+})();
+</script>
+<style>
+#dune-widget-study .dw-medium .plan-ticket{flex-direction:row}
+#dune-widget-study .dw-card .trend-pane{padding:14px 16px 11px}
+#dune-widget-study .dw-small .trend-pane{padding:12px 15px 10px}
+#dune-widget-study .dw-small .trend-delta{font-size:11px}
+#dune-widget-study .dw-card .focus-side button{padding:0 2px}
+#dune-widget-study .dw-card .dw-over{font-size:11px}
+#dune-widget-study .dw-card .trend-day{font-size:11px}
+#dune-widget-study .dw-old-score{display:inline-flex;align-items:baseline;gap:4px}
+#dune-widget-study .dw-old-score small{font-size:11px;color:var(--sub)}
+#dune-widget-study .dw-medium .focus-main:after{content:"";position:absolute;inset:0}
+#dune-widget-study .dw-medium .focus-side{position:relative;z-index:1}
+#dune-widget-study .dw-medium .focus-side button{min-height:44px}
+#dune-widget-study .dw-art .dw-date{background:#fff3dce0;border-radius:7px;padding:2px 5px;margin:-2px -3px 0 0;color:#3a2c24}
+#dune-widget-study[data-theme="crimsonWake"] .dw-art .dw-date{background:#101d27d9;color:#fff8eb}
+</style>
+
+</html>

@@ -8,6 +8,17 @@ enum NotificationPresentationDestination: Hashable {
     case notificationHub(itemID: String?, requestID: Int)
 }
 
+struct WidgetScoreRoute: Hashable {
+    let week: Bool
+}
+
+struct WidgetPlanRoute: Hashable {}
+
+struct WidgetPreparePlanRoute: Hashable {
+    let id: UUID
+    let day: String
+}
+
 enum NotificationPresentationPlan: Equatable {
     case push(NotificationPresentationDestination)
     case openWorkoutInActivity(workoutID: String)
@@ -172,8 +183,14 @@ struct ContentView: View {
     @State private var notificationHubSignal = 0
     @State private var lifeChecklistSignal = 0
     @State private var weightEntrySignal = 0
+    @State private var pendingWidgetDestination: WidgetLinkDestination?
+    @State private var handledWidgetLinkSignal = 0
+    @State private var pendingWidgetReadinessRoute: WidgetScoreRoute?
+    @State private var widgetReadinessRequestSignal = 0
     private let shortcutTemplateID: UUID?
     private let shortcutTemplateSignal: Int
+    private let widgetLinkDestination: WidgetLinkDestination?
+    private let widgetLinkSignal: Int
     #if DEBUG
     @State private var didOpenUITestNotification = false
     @State private var didOpenT06MetricFixture = false
@@ -189,6 +206,8 @@ struct ContentView: View {
         canLoadHealthKitData: Bool = true,
         shortcutTemplateID: UUID? = nil,
         shortcutTemplateSignal: Int = 0,
+        widgetLinkDestination: WidgetLinkDestination? = nil,
+        widgetLinkSignal: Int = 0,
         hasFailedHealthKitAuthorization: Bool = false
     ) {
         self.sharedHealthDataService = sharedHealthDataService
@@ -198,6 +217,8 @@ struct ContentView: View {
         self.canLoadHealthKitData = canLoadHealthKitData
         self.shortcutTemplateID = shortcutTemplateID
         self.shortcutTemplateSignal = shortcutTemplateSignal
+        self.widgetLinkDestination = widgetLinkDestination
+        self.widgetLinkSignal = widgetLinkSignal
         self.hasFailedHealthKitAuthorization = hasFailedHealthKitAuthorization
         _selectedSection = State(initialValue: Self.initialSectionForUITests())
     }
@@ -300,7 +321,9 @@ struct ContentView: View {
                         notificationWorkoutID: notificationOpenWorkoutID,
                         notificationRouteSignal: notificationRouteSignal,
                         shortcutTemplateID: shortcutTemplateID,
-                        shortcutTemplateSignal: shortcutTemplateSignal
+                        shortcutTemplateSignal: shortcutTemplateSignal,
+                        widgetReadinessRequestSignal: widgetReadinessRequestSignal,
+                        onWidgetReadinessReady: openPendingWidgetReadiness
                     )
                     .navigationDestination(for: NotificationPresentationDestination.self) { destination in
                         notificationDestinationView(for: destination)
@@ -389,6 +412,20 @@ struct ContentView: View {
             guard shortcutTemplateSignal > 0, shortcutTemplateID != nil else { return }
             selectedSection = .train
         }
+        .task(id: widgetLinkSignal) {
+            guard widgetLinkSignal > 0, let widgetLinkDestination else { return }
+            if launchExperienceReady {
+                await Task.yield()
+                await MainActor.run {
+                    guard handledWidgetLinkSignal < widgetLinkSignal else { return }
+                    handledWidgetLinkSignal = widgetLinkSignal
+                    pendingWidgetDestination = nil
+                    openWidgetDestination(widgetLinkDestination)
+                }
+            } else {
+                pendingWidgetDestination = widgetLinkDestination
+            }
+        }
         .background { HabitReminderSyncView(canLoadHealthKitData: canLoadHealthKitData) }
         // Foreground refresh: scenePhase .background → .active (Correction #16/#60)
         .onChange(of: scenePhase) { oldPhase, newPhase in
@@ -445,6 +482,13 @@ struct ContentView: View {
             guard launchExperienceReady else { return }
             // Yield once so NavigationStack destinations are registered before pushing.
             await Task.yield()
+            if let destination = pendingWidgetDestination, handledWidgetLinkSignal < widgetLinkSignal {
+                await MainActor.run {
+                    handledWidgetLinkSignal = widgetLinkSignal
+                    pendingWidgetDestination = nil
+                    openWidgetDestination(destination)
+                }
+            }
             if let request = notificationInboxManager.consumePendingNavigationRequest() {
                 AppLogger.notification.info("[ContentView] Cold-start pending navigation: route=\(request.route.destination.rawValue)")
                 // SwiftUI's .task(id:) action is nonisolated; after the first suspension
@@ -572,6 +616,48 @@ struct ContentView: View {
         var state = currentNotificationPresentationState
         state.apply(request)
         applyNotificationPresentationState(state)
+    }
+
+    @MainActor
+    private func openWidgetDestination(_ destination: WidgetLinkDestination) {
+        pendingWidgetReadinessRoute = nil
+        todayNavPath = NavigationPath()
+        trainNavPath = NavigationPath()
+        wellnessNavPath = NavigationPath()
+        lifeNavPath = NavigationPath()
+        switch destination {
+        case .today:
+            selectedSection = .today
+        case .plan:
+            selectedSection = .train
+            trainNavPath.append(WidgetPlanRoute())
+        case .preparePlan(let id, let day):
+            selectedSection = .train
+            trainNavPath.append(WidgetPreparePlanRoute(id: id, day: day))
+        case .score(let metric, let week):
+            let route = WidgetScoreRoute(week: week)
+            switch metric {
+            case .condition:
+                selectedSection = .today
+                todayNavPath.append(route)
+            case .readiness:
+                selectedSection = .train
+                // Let Activity finish its first HealthKit read while it is still
+                // the visible stack root. Pushing immediately cancels that task.
+                pendingWidgetReadinessRoute = route
+                widgetReadinessRequestSignal += 1
+            case .wellness:
+                selectedSection = .wellness
+                wellnessNavPath.append(route)
+            }
+        }
+    }
+
+    @MainActor
+    private func openPendingWidgetReadiness() {
+        guard let route = pendingWidgetReadinessRoute else { return }
+        pendingWidgetReadinessRoute = nil
+        trainNavPath.append(route)
     }
 
     @MainActor

@@ -6,7 +6,7 @@ struct WeeklyWorkoutPlanView: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Query(sort: \WorkoutTemplate.name) private var templates: [WorkoutTemplate]
-    @AppStorage("workout.weeklyPlan.v1") private var planData = Data()
+    @AppStorage(WeeklyWorkoutPlan.storageKey) private var planData = Data()
     @State private var selectedDate = Date()
     let onStartTemplate: (WorkoutTemplate) -> Void
 
@@ -51,6 +51,7 @@ struct WeeklyWorkoutPlanView: View {
                                         in: RoundedRectangle(cornerRadius: DS.Radius.sm))
                         }
                         .buttonStyle(.plain)
+                        .accessibilityIdentifier("weekly-plan-day-\(WeeklyWorkoutPlan.dayKey(day, calendar: .current))")
                         .accessibilityAddTraits(Calendar.current.isDate(day, inSameDayAs: selectedDate) ? .isSelected : [])
                         .dropDestination(for: String.self) { items, _ in
                             guard let text = items.first, let id = UUID(uuidString: text),

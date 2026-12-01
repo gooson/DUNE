@@ -17,9 +17,27 @@ struct WellnessDashboardEntry: TimelineEntry {
 
     /// When the scores were last computed by the main app.
     let scoreUpdatedAt: Date?
+    var scoreData: WidgetScoreData? = nil
 
     var hasAnyScore: Bool {
         conditionScore != nil || readinessScore != nil || wellnessScore != nil
+    }
+
+    var focusKind: WidgetSurfaceMetric? {
+        if let scoreData {
+            return scoreData.focusMetric(at: date)
+        }
+        return metrics.filter(\.hasScore).min { ($0.score ?? 0) < ($1.score ?? 0) }?.kind
+    }
+
+    func metricDate(_ kind: WidgetSurfaceMetric) -> Date? {
+        if let scoreData { return scoreData.metric(kind).date }
+        return metrics.first { $0.kind == kind && $0.hasScore } == nil ? nil : scoreUpdatedAt
+    }
+
+    var isFocusCurrent: Bool {
+        guard let focusKind, let recordedAt = metricDate(focusKind) else { return false }
+        return Calendar.autoupdatingCurrent.isDate(recordedAt, inSameDayAs: date)
     }
 
     /// Status raw value for the lowest score (used in Small widget).

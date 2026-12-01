@@ -344,6 +344,27 @@ struct WellnessView: View {
                     .englishNavigationTitle("Wellness Score")
             }
         }
+        .navigationDestination(for: WidgetScoreRoute.self) { route in
+            if let score = viewModel.wellnessScore {
+                WellnessScoreDetailView(
+                    wellnessScore: score,
+                    conditionScore: viewModel.conditionScoreFull,
+                    bodyScoreDetail: viewModel.bodyScoreDetail,
+                    scoreRefreshService: scoreRefreshService,
+                    initialPeriod: route.week ? .week : .day
+                )
+            } else {
+                Group {
+                    if viewModel.isLoading {
+                        ProgressView()
+                    } else {
+                        ContentUnavailableView("No Wellness Data", systemImage: "leaf.fill")
+                    }
+                }
+                .detailStatusSurface()
+                .englishNavigationTitle("Wellness Score")
+            }
+        }
         .navigationDestination(for: SleepPredictionDestination.self) { _ in
             if let prediction = viewModel.sleepPrediction {
                 SleepPredictionDetailView(prediction: prediction)

@@ -39,6 +39,8 @@ struct DUNEApp: App {
     private var appRuntime: AppRuntime? { storeOpening.value }
     @State private var shortcutTemplateID: UUID?
     @State private var shortcutTemplateSignal = 0
+    @State private var widgetLinkDestination: WidgetLinkDestination?
+    @State private var widgetLinkSignal = 0
     private let notificationService: any NotificationService
     private let notificationCenterDelegate: AppNotificationCenterDelegate
     private let workoutGenerationMetricMonitor: WorkoutGenerationMetricMonitor?
@@ -344,6 +346,7 @@ struct DUNEApp: App {
             primarySceneContent
                 .workoutBackupWarnings()
                 .modifier(NearbyWorkoutSyncModifier(healthService: runtime.sharedHealthDataService))
+                .modifier(WorkoutPlanWidgetPublisher())
                 .onReceive(NotificationCenter.default.mainThreadPublisher(for: NearbyWorkoutCache.didChange)) { _ in
                     Task { await runtime.refreshCoordinator.forceRefresh() }
                 }
@@ -370,6 +373,7 @@ struct DUNEApp: App {
 
     @ViewBuilder
     private var primarySceneContent: some View {
+        Group {
 #if DEBUG && targetEnvironment(simulator)
         if ProcessInfo.processInfo.arguments.contains("--healthkit-workout-fixture-permission") {
             WorkoutFixturePermissionView()
@@ -379,6 +383,12 @@ struct DUNEApp: App {
 #else
         regularPrimarySceneContent
 #endif
+        }
+        .onOpenURL { url in
+            guard let destination = WidgetLinkDestination(url: url) else { return }
+            widgetLinkDestination = destination
+            widgetLinkSignal += 1
+        }
     }
 
     @ViewBuilder
@@ -556,6 +566,8 @@ struct DUNEApp: App {
             canLoadHealthKitData: canLoadHealthKitData,
             shortcutTemplateID: shortcutTemplateID,
             shortcutTemplateSignal: shortcutTemplateSignal,
+            widgetLinkDestination: widgetLinkDestination,
+            widgetLinkSignal: widgetLinkSignal,
             hasFailedHealthKitAuthorization: hasFailedHealthKitAuthorizationThisLaunch
         )
         .id(appRuntime.revision)
@@ -845,12 +857,30 @@ struct DUNEApp: App {
         guard hasCompletedHealthKitAuthorizationThisLaunch,
               !Self.shouldBypassLaunchExperienceForTests else { return }
         let windowChanged = await HealthKitManager.shared.refreshLimitedReadAccessWindow()
-        if windowChanged { LifeHealthKitWorkouts.shared.invalidateWorkoutHistory(discardCached: true) }
+        if windowChanged {
+            LifeHealthKitWorkouts.shared.invalidateWorkoutHistory(discardCached: true)
+        }
+        let hadPendingWidgetChange = await HealthKitManager.shared.widgetAccessChangePending() != nil
+        await invalidateWidgetHistoryIfNeeded()
         let hadPendingConditionChange = await HealthKitManager.shared.conditionAccessChangePending()
         let conditionChanged = await invalidateConditionHistoryIfNeeded()
         guard !hadPendingConditionChange || conditionChanged else { return }
-        if windowChanged || conditionChanged {
+        if windowChanged || conditionChanged || hadPendingWidgetChange {
             await appRuntime.refreshCoordinator.forceRefresh()
+        }
+    }
+
+    @MainActor
+    private func invalidateWidgetHistoryIfNeeded() async {
+        if let change = await HealthKitManager.shared.widgetAccessChangePending() {
+            if WidgetDataWriter.invalidateHealthScores(change.metrics) {
+                await HealthKitManager.shared.acknowledgeWidgetAccessChange(change.id)
+            }
+        } else if await HealthKitManager.shared.conditionAccessChangePending() {
+            // Migrate a pending condition flag persisted before widget invalidation tokens existed.
+            WidgetDataWriter.invalidateHealthScores()
+        } else {
+            WidgetDataWriter.retryPendingHealthInvalidation()
         }
     }
 
@@ -860,7 +890,6 @@ struct DUNEApp: App {
         guard await HealthKitManager.shared.conditionAccessChangePending() else { return false }
         // The day detail chart reads the seven-day scroll buffer; older
         // archival snapshots remain outside the invalidation window.
-        WidgetDataWriter.writeConditionScore(nil)
         guard await appRuntime.scoreRefreshService.invalidateVisibleConditionHistory() else { return false }
         await HealthKitManager.shared.acknowledgeConditionAccessChange()
         return true
@@ -888,6 +917,7 @@ struct DUNEApp: App {
             do {
                 try await HealthKitManager.shared.requestAuthorization()
                 hasRequestedHealthKitAuthorization = true
+                await invalidateWidgetHistoryIfNeeded()
                 let hadPendingConditionChange = await HealthKitManager.shared.conditionAccessChangePending()
                 let clearedConditionHistory = await invalidateConditionHistoryIfNeeded()
                 // A persisted flag can outlive device permissions or the requested type set.

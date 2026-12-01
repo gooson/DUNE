@@ -163,6 +163,25 @@ struct DashboardView: View {
         .navigationDestination(for: ConditionScore.self) { score in
             ConditionScoreDetailView(score: score, scoreRefreshService: scoreRefreshService)
         }
+        .navigationDestination(for: WidgetScoreRoute.self) { route in
+            if let score = viewModel.conditionScore {
+                ConditionScoreDetailView(
+                    score: score,
+                    scoreRefreshService: scoreRefreshService,
+                    initialPeriod: route.week ? .week : .day
+                )
+            } else {
+                Group {
+                    if viewModel.isLoading {
+                        ProgressView()
+                    } else {
+                        ContentUnavailableView("No Data", systemImage: "heart.text.clipboard")
+                    }
+                }
+                .detailStatusSurface()
+                .englishNavigationTitle("Condition Score")
+            }
+        }
         .navigationDestination(for: CumulativeStressScore.self) { stressScore in
             CumulativeStressDetailView(stressScore: stressScore, scoreRefreshService: scoreRefreshService)
         }

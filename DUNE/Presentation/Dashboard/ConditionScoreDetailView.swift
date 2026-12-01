@@ -12,10 +12,13 @@ struct ConditionScoreDetailView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.appTheme) private var theme
 
-    init(score: ConditionScore, scoreRefreshService: ScoreRefreshService? = nil) {
+    init(score: ConditionScore, scoreRefreshService: ScoreRefreshService? = nil, initialPeriod: TimePeriod = .week) {
         self.score = score
         self.scoreRefreshService = scoreRefreshService
-        _viewModel = State(initialValue: ConditionScoreDetailViewModel(scoreRefreshService: scoreRefreshService))
+        _viewModel = State(initialValue: ConditionScoreDetailViewModel(
+            scoreRefreshService: scoreRefreshService,
+            initialPeriod: initialPeriod
+        ))
     }
 
     var body: some View {
@@ -65,7 +68,7 @@ struct ConditionScoreDetailView: View {
         .overlay {
             if viewModel.isLoading && viewModel.chartData.isEmpty { ProgressView() }
         }
-        .task {
+        .task(id: score) {
             viewModel.configure(score: score)
             await viewModel.loadData()
         }

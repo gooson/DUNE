@@ -41,7 +41,7 @@ struct WidgetScoreProvider: TimelineProvider {
             )
         }
 
-        return WellnessDashboardEntry(
+        var entry = WellnessDashboardEntry(
             date: .now,
             conditionScore: data.conditionScore,
             conditionStatusRaw: data.conditionStatusRaw,
@@ -54,5 +54,7 @@ struct WidgetScoreProvider: TimelineProvider {
             wellnessMessage: data.wellnessMessage,
             scoreUpdatedAt: data.updatedAt
         )
+        entry.scoreData = data
+        return entry
     }
 }

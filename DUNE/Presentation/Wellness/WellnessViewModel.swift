@@ -75,6 +75,7 @@ final class WellnessViewModel {
     private var loadTask: Task<Void, Never>?
     private static let staleDays = 3
     private var loadRequestID = 0
+    private var wellnessSourceReadStartedAt: Date?
 
     // MARK: - Init
 
@@ -132,8 +133,8 @@ final class WellnessViewModel {
             bodyTrend: bodyTrend,
             postureScore: postureScore
         ))
-        if !isLoading {
-            WidgetDataWriter.writeWellnessScore(wellnessScore)
+        if !isLoading, let wellnessSourceReadStartedAt {
+            WidgetDataWriter.writeWellnessScore(wellnessScore, sourceReadStartedAt: wellnessSourceReadStartedAt)
         }
     }
 
@@ -222,6 +223,7 @@ final class WellnessViewModel {
     // MARK: - Loading
 
     private func performLoad() async {
+        let sourceReadStartedAt = Date()
         let requestID = beginLoadRequest()
         isLoading = true
         partialFailureMessage = nil
@@ -496,7 +498,8 @@ final class WellnessViewModel {
             bodyTrend: bodyTrend,
             postureScore: postureScore
         ))
-        WidgetDataWriter.writeWellnessScore(wellnessScore)
+        wellnessSourceReadStartedAt = sourceReadStartedAt
+        WidgetDataWriter.writeWellnessScore(wellnessScore, sourceReadStartedAt: sourceReadStartedAt)
 
         // Persist hourly score snapshot for sparkline tracking
         if let service = scoreRefreshService, let wellness = wellnessScore {

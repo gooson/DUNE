@@ -47,3 +47,30 @@ struct WeeklyWorkoutPlanTests {
     }
 
 }
+
+@Suite("Workout plan widget publication")
+@MainActor
+struct WorkoutPlanWidgetTests {
+    @Test func scheduledRestUnavailableAndExpiredDays() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: "America/Los_Angeles"))
+        let start = try #require(calendar.date(from: DateComponents(year: 2026, month: 10, day: 31, hour: 12)))
+        let dayAfter = try #require(calendar.date(byAdding: .day, value: 1, to: start))
+        let later = try #require(calendar.date(byAdding: .day, value: 7, to: start))
+        let template = WorkoutTemplate(name: "Legs", exerciseEntries: [
+            TemplateEntry(exerciseDefinitionID: "squat", exerciseName: "Squat")
+        ])
+        var plan = WeeklyWorkoutPlan()
+        plan.assign(template.id, to: start, calendar: calendar)
+        let bytes = try JSONEncoder().encode(plan)
+        let first = WorkoutPlanWidgetPublisher.schedule(planData: bytes, templates: [template], from: start, calendar: calendar)
+        #expect(first.day(on: start, calendar: calendar) == .scheduled(id: template.id, name: "Legs", firstExercise: "Squat", count: 1))
+        #expect(first.day(on: dayAfter, calendar: calendar) == .rest)
+        #expect(first.day(on: later, calendar: calendar) == .unverified)
+        #expect(first.days.count == 7)
+        let deleted = WorkoutPlanWidgetPublisher.schedule(planData: bytes, templates: [], from: start, calendar: calendar)
+        #expect(deleted.day(on: start, calendar: calendar) == .missingTemplate)
+        let invalid = WorkoutPlanWidgetPublisher.schedule(planData: Data([0xff]), templates: [], from: start, calendar: calendar)
+        #expect(invalid.day(on: start, calendar: calendar) == .unverified)
+    }
+}

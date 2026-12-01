@@ -1,81 +1,103 @@
 import SwiftUI
-import WidgetKit
 
 struct LargeWidgetView: View {
     let entry: WellnessDashboardEntry
 
+    private var focus: WidgetMetric? {
+        entry.metrics.first { $0.kind == entry.focusKind }
+    }
+
     var body: some View {
-        if entry.hasAnyScore {
-            VStack(alignment: .leading, spacing: WidgetDS.Layout.rowSpacing) {
-                metricRows
-                Spacer(minLength: 0)
-                footerRow
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .padding(WidgetDS.Layout.edgePadding)
-            .duneWidgetSurface()
-            .accessibilityIdentifier(WidgetSurfaceAccessibility.rootID(for: .large))
-        } else {
-            placeholderView
-                .duneWidgetSurface()
-                .accessibilityIdentifier(WidgetSurfaceAccessibility.rootID(for: .large))
-        }
-    }
-
-    private var footerRow: some View {
-        HStack(spacing: 6) {
-            if let lowestMetric = entry.lowestMetric {
-                HStack(spacing: 6) {
-                    Image(systemName: lowestMetric.icon)
-                        .font(.caption2)
-                        .foregroundStyle(lowestMetric.textColor)
-
-                    Text(lowestMetric.title)
-                        .fontWeight(.medium)
-
-                    Text(lowestMetric.statusLabel)
-                        .fontWeight(.semibold)
-                        .foregroundStyle(lowestMetric.textColor)
-                }
-                .accessibilityIdentifier(WidgetSurfaceAccessibility.summaryID(for: .large))
-            } else {
-                Text(WidgetMetricText.openDune)
-                    .foregroundStyle(WidgetDS.Color.textTertiary)
+        Group {
+            if let focus {
+                VStack(alignment: .leading, spacing: 0) {
+                    WidgetArtHeader(
+                        title: entry.isFocusCurrent ? WidgetMetricText.today.uppercased() : String(localized: "LAST RECORD"),
+                        date: entry.metricDate(focus.kind),
+                        height: 66
+                    )
+                    Link(destination: WidgetLinkDestination.score(focus.kind, week: false).url) {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(focus.title)
+                                    .font(.headline)
+                                Text(focus.statusLabel)
+                                    .font(.subheadline)
+                                    .foregroundStyle(WidgetDS.themeAccent)
+                            }
+                            Spacer()
+                            WidgetScoreNumber(score: focus.score, size: 58)
+                        }
+                        .foregroundStyle(WidgetDS.Color.ink)
+                        .frame(maxWidth: .infinity, minHeight: 100)
+                        .contentShape(Rectangle())
+                    }
                     .accessibilityIdentifier(WidgetSurfaceAccessibility.summaryID(for: .large))
-            }
-
-            Spacer(minLength: 0)
-
-            if let updatedAt = entry.scoreUpdatedAt {
-                Text(updatedAt, style: .time)
-                    .foregroundStyle(WidgetDS.Color.textTertiary)
-                    .monospacedDigit()
-                    .accessibilityIdentifier(WidgetSurfaceAccessibility.updatedAtID(for: .large))
+                    .accessibilityLabel("\(entry.isFocusCurrent ? WidgetMetricText.today : WidgetMetricText.lastRecord), \(focus.title), \(focus.scoreText) \(WidgetMetricText.points), \(focus.statusLabel), \(WidgetMetricText.recordedOn(entry.metricDate(focus.kind)))")
+                    .padding(.horizontal, 16)
+                    VStack(spacing: 8) {
+                        ForEach(entry.metrics.filter { $0.kind != focus.kind }) { metric in
+                            Link(destination: WidgetLinkDestination.score(metric.kind, week: false).url) {
+                                HStack(spacing: 10) {
+                                    Text(metric.title)
+                                        .font(.subheadline.weight(.semibold))
+                                    Spacer()
+                                    if let recordedAt = entry.metricDate(metric.kind) {
+                                        Text(recordedAt, format: .dateTime.month().day())
+                                            .font(.caption)
+                                            .foregroundStyle(WidgetDS.Color.mutedInk)
+                                    }
+                                    Text(metric.scoreText)
+                                        .font(.title3.bold().monospacedDigit())
+                                    Image(systemName: "arrow.up.right")
+                                        .font(.caption2)
+                                }
+                                .foregroundStyle(WidgetDS.Color.ink)
+                                .padding(12)
+                                .background(
+                                    WidgetDS.isDesertWarm ? WidgetDS.Color.warmTile : WidgetDS.themeAccent.opacity(0.09),
+                                    in: RoundedRectangle(cornerRadius: 12)
+                                )
+                                .contentShape(Rectangle())
+                            }
+                            .accessibilityIdentifier(WidgetSurfaceAccessibility.metricID(metric.kind, family: .large))
+                            .accessibilityLabel("\(metric.title), \(metric.scoreText) \(WidgetMetricText.points), \(WidgetMetricText.recordedOn(entry.metricDate(metric.kind)))")
+                        }
+                    }
+                    .accessibilityIdentifier(WidgetSurfaceAccessibility.scoredLaneID(for: .large))
+                    .padding(.horizontal, 16)
+                    Spacer(minLength: 0)
+                    HStack {
+                        if let recordedAt = entry.metricDate(focus.kind) {
+                            Text(recordedAt, format: .dateTime.month().day().hour().minute())
+                                .accessibilityIdentifier(WidgetSurfaceAccessibility.updatedAtID(for: .large))
+                        } else {
+                            Text(WidgetMetricText.recordTimeUnavailable)
+                                .accessibilityIdentifier(WidgetSurfaceAccessibility.updatedAtID(for: .large))
+                        }
+                        Spacer()
+                        Text(WidgetMetricText.openDune)
+                        Image(systemName: "arrow.up.right")
+                    }
+                    .font(.caption)
+                    .foregroundStyle(WidgetDS.Color.mutedInk)
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 14)
+                    .accessibilityIdentifier(WidgetSurfaceAccessibility.footerID(for: .large))
+                }
+                .background(WidgetDS.Color.paper)
+                .privacySensitive()
+                .widgetURL(WidgetLinkDestination.score(focus.kind, week: false).url)
             } else {
-                Text(WidgetMetricText.today)
-                    .foregroundStyle(WidgetDS.Color.textTertiary)
-                    .accessibilityIdentifier(WidgetSurfaceAccessibility.updatedAtID(for: .large))
+                WidgetScoreEmptyView(
+                    family: .large,
+                    title: WidgetMetricText.today.uppercased(),
+                    headline: String(localized: "No score yet"),
+                    caption: String(localized: "Check your first record in DUNE.")
+                )
             }
         }
-        .font(.caption2)
-        .foregroundStyle(WidgetDS.Color.textSecondary)
-        .lineLimit(1)
-        .minimumScaleFactor(0.8)
-        .accessibilityIdentifier(WidgetSurfaceAccessibility.footerID(for: .large))
-        .privacySensitive()
-    }
-
-    private var metricRows: some View {
-        VStack(spacing: WidgetDS.Layout.rowSpacing) {
-            ForEach(entry.metrics) { metric in
-                WidgetMetricRowView(metric: metric, family: .large)
-            }
-        }
-        .accessibilityIdentifier(WidgetSurfaceAccessibility.scoredLaneID(for: .large))
-        .privacySensitive()
-    }
-
-    private var placeholderView: some View {
-        WidgetPlaceholderView(family: .large, message: "Open DUNE", iconFont: .largeTitle)
+        .duneWidgetSurface()
+        .accessibilityIdentifier(WidgetSurfaceAccessibility.rootID(for: .large))
     }
 }

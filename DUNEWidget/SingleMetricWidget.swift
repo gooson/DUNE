@@ -29,19 +29,40 @@ struct SingleMetricConfiguration: WidgetConfigurationIntent {
 
     @Parameter(title: "Score") var metric: WidgetMetricChoice?
 
-    var selectedMetric: WidgetMetricChoice {
-        metric ?? .condition
-    }
+    var selectedMetric: WidgetMetricChoice { metric ?? .condition }
 
-    init() {
-        metric = .condition
-    }
+    init() { metric = .condition }
 }
 
 struct SingleMetricEntry: TimelineEntry {
     let date: Date
     let kind: WidgetSurfaceMetric
     let snapshot: WidgetMetricSnapshot
+    var history: [WidgetDailyScore] = []
+    var dailyChange: Int? = nil
+    var isGalleryExample = false
+
+    var mostRecent: WidgetDailyScore? {
+        history.last { $0.score != nil }
+    }
+
+    var displayedScore: Int? {
+        mostRecent?.score ?? snapshot.score
+    }
+
+    var displayedDate: Date? {
+        if let snapshotDate = snapshot.date,
+           let day = mostRecent?.date,
+           Calendar.autoupdatingCurrent.isDate(snapshotDate, inSameDayAs: day) {
+            return snapshotDate
+        }
+        return mostRecent?.date ?? snapshot.date
+    }
+
+    var hasExactDisplayedTime: Bool {
+        guard let snapshotDate = snapshot.date, let displayedDate else { return false }
+        return Calendar.autoupdatingCurrent.isDate(snapshotDate, inSameDayAs: displayedDate)
+    }
 }
 
 struct SingleMetricProvider: AppIntentTimelineProvider {
@@ -50,7 +71,9 @@ struct SingleMetricProvider: AppIntentTimelineProvider {
     }
 
     func snapshot(for configuration: SingleMetricConfiguration, in context: Context) async -> SingleMetricEntry {
-        entry(for: configuration.selectedMetric.surfaceMetric, preview: context.isPreview)
+        var snapshot = entry(for: configuration.selectedMetric.surfaceMetric, preview: context.isPreview)
+        snapshot.isGalleryExample = context.isPreview
+        return snapshot
     }
 
     func timeline(for configuration: SingleMetricConfiguration, in context: Context) async -> Timeline<SingleMetricEntry> {
@@ -64,20 +87,35 @@ struct SingleMetricProvider: AppIntentTimelineProvider {
     }
 
     private func entry(for kind: WidgetSurfaceMetric, preview: Bool) -> SingleMetricEntry {
+        let now = Date.now
         if preview {
-            let sample = WidgetScoreData(
-                conditionScore: 78, conditionStatusRaw: "good", conditionMessage: nil,
-                readinessScore: 72, readinessStatusRaw: "moderate", readinessMessage: nil,
-                wellnessScore: 65, wellnessStatusRaw: "good", wellnessMessage: nil,
-                updatedAt: .now
+            let calendar = Calendar.autoupdatingCurrent
+            let values = [65, 72, nil, 73, 67, 60, 54]
+            let history = zip(-6...0, values).compactMap { offset, score -> WidgetDailyScore? in
+                guard let date = calendar.date(byAdding: .day, value: offset, to: now) else { return nil }
+                return WidgetDailyScore(date: date, score: score)
+            }
+            return SingleMetricEntry(
+                date: now,
+                kind: kind,
+                snapshot: WidgetMetricSnapshot(score: 54, statusRaw: "light", message: nil, date: now),
+                history: history,
+                dailyChange: -6
             )
-            return SingleMetricEntry(date: .now, kind: kind, snapshot: sample.metric(kind))
         }
-        let data = WidgetScoreData.loadSharedData()
+        guard let data = WidgetScoreData.loadSharedData() else {
+            return SingleMetricEntry(
+                date: now,
+                kind: kind,
+                snapshot: WidgetMetricSnapshot(score: nil, statusRaw: nil, message: nil)
+            )
+        }
         return SingleMetricEntry(
-            date: .now,
+            date: now,
             kind: kind,
-            snapshot: data?.metric(kind) ?? WidgetMetricSnapshot(score: nil, statusRaw: nil, message: nil)
+            snapshot: data.metric(kind),
+            history: data.rollingHistory(for: kind, endingAt: now),
+            dailyChange: data.dailyChange(for: kind, referenceDate: now)
         )
     }
 }
@@ -92,6 +130,7 @@ struct SingleMetricWidget: Widget {
         .configurationDisplayName(String(localized: "DUNE Score"))
         .description(String(localized: "A health score you choose, at a glance."))
         .supportedFamilies(WidgetSingleMetricFamily.allCases.map(\.widgetFamily))
+        .contentMarginsDisabled()
     }
 }
 
@@ -99,155 +138,177 @@ struct SingleMetricWidgetView: View {
     @Environment(\.widgetFamily) private var family
     let entry: SingleMetricEntry
 
-    private var metric: WidgetMetric {
-        let kind = entry.kind
-        let snapshot = entry.snapshot
-        switch kind {
-        case .condition:
-            return WidgetMetric(kind: kind, title: WidgetMetricText.condition, compactTitle: "C", score: snapshot.score,
-                         statusLabel: WidgetDS.labelForConditionStatus(snapshot.statusRaw), message: snapshot.message,
-                         color: WidgetDS.colorForConditionStatus(snapshot.statusRaw),
-                         icon: WidgetDS.iconForConditionStatus(snapshot.statusRaw))
-        case .readiness:
-            return WidgetMetric(kind: kind, title: WidgetMetricText.readiness, compactTitle: "R", score: snapshot.score,
-                         statusLabel: WidgetDS.labelForReadinessStatus(snapshot.statusRaw), message: snapshot.message,
-                         color: WidgetDS.colorForReadinessStatus(snapshot.statusRaw),
-                         icon: WidgetDS.iconForReadinessStatus(snapshot.statusRaw))
-        case .wellness:
-            return WidgetMetric(kind: kind, title: WidgetMetricText.wellness, compactTitle: "W", score: snapshot.score,
-                         statusLabel: WidgetDS.labelForWellnessStatus(snapshot.statusRaw), message: snapshot.message,
-                         color: WidgetDS.colorForWellnessStatus(snapshot.statusRaw),
-                         icon: WidgetDS.iconForWellnessStatus(snapshot.statusRaw))
+    private var metricTitle: String {
+        switch entry.kind {
+        case .condition: WidgetMetricText.condition
+        case .readiness: WidgetMetricText.readiness
+        case .wellness: WidgetMetricText.wellness
         }
     }
 
+    private var surfaceFamily: WidgetSurfaceFamily {
+        switch family {
+        case .systemSmall: .small
+        case .systemMedium: .medium
+        default: .large
+        }
+    }
+
+    private var compact: Bool { family == .systemSmall }
+
     var body: some View {
         Group {
-            switch family {
-            case .systemSmall:
-                compactContent
-            case .systemMedium:
-                wideContent
-            case .systemLarge, .systemExtraLargePortrait:
-                portraitContent
-            default:
-                compactContent
+            if entry.mostRecent == nil {
+                WidgetScoreEmptyView(
+                    family: surfaceFamily,
+                    title: String(localized: "7 DAYS"),
+                    headline: entry.snapshot.score != nil && entry.snapshot.date == nil
+                        ? String(localized: "Record date unavailable")
+                        : String(localized: "No score in the last 7 days"),
+                    caption: entry.snapshot.score != nil && entry.snapshot.date == nil
+                        ? String(localized: "Open DUNE to check this score.")
+                        : String(localized: "No scores in the last 7 days."),
+                    destination: .score(entry.kind, week: true)
+                )
+            } else {
+                trendContent
+                    .background(WidgetDS.Color.paper)
+                    .widgetURL(WidgetLinkDestination.score(entry.kind, week: true).url)
             }
         }
         .duneWidgetSurface()
         .accessibilityIdentifier("widget-single-\(entry.kind.rawValue)-root")
     }
 
-    private var compactContent: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            title
-            Spacer(minLength: 0)
-            HStack(spacing: 10) {
-                SingleMetricRingView(metric: metric, size: 60, lineWidth: 6)
-                    .privacySensitive()
-                Spacer(minLength: 0)
-            }
-            status
-        }
-        .padding(WidgetDS.Layout.edgePadding)
-    }
-
-    private var wideContent: some View {
-        HStack(spacing: 16) {
-            SingleMetricRingView(metric: metric, size: 94, lineWidth: 9)
-                .privacySensitive()
-            VStack(alignment: .leading, spacing: 6) {
-                title
-                status
-                if metric.hasScore { detail }
-                Spacer(minLength: 0)
-                footer
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .padding(WidgetDS.Layout.edgePadding)
-    }
-
-    private var portraitContent: some View {
-        GeometryReader { geometry in
-            let ringSize = min(min(geometry.size.width * 0.65, geometry.size.height * 0.44), 230)
-            VStack(alignment: .leading, spacing: 14) {
-                title
-                Spacer(minLength: 0)
-                SingleMetricRingView(metric: metric, size: ringSize, lineWidth: max(9, ringSize * 0.08))
-                    .privacySensitive()
-                    .frame(maxWidth: .infinity)
-                Spacer(minLength: 0)
-                status
-                    .font(.title3.weight(.semibold))
-                if metric.hasScore {
-                    detail
-                        .font(.subheadline)
+    private var trendContent: some View {
+        VStack(alignment: .leading, spacing: compact ? 4 : 8) {
+            HStack {
+                Text("7 DAYS")
+                    .font(.system(size: 10, weight: .heavy))
+                    .tracking(1.2)
+                Spacer()
+                if let first = entry.history.first?.date, let last = entry.history.last?.date {
+                    Text(first, format: .dateTime.month().day())
+                    Text("–")
+                    Text(last, format: .dateTime.month().day())
                 }
-                footer
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .padding(WidgetDS.Layout.edgePadding)
-        }
-    }
-
-    private var title: some View {
-        Text(metric.title)
-            .font(.headline)
-            .foregroundStyle(.primary)
-            .lineLimit(1)
-            .minimumScaleFactor(0.7)
-    }
-
-    private var status: some View {
-        HStack(spacing: 5) {
-            Image(systemName: metric.icon)
-            Text(metric.secondaryText)
-        }
-        .font(.caption.weight(.semibold))
-        .foregroundStyle(metric.textColor)
-        .lineLimit(1)
-        .minimumScaleFactor(0.75)
-        .privacySensitive()
-    }
-
-    private var detail: some View {
-        Text(metric.detailText)
-            .font(.caption)
-            .foregroundStyle(.secondary)
-            .lineLimit(3)
-            .privacySensitive()
-    }
-
-    private var footer: some View {
-        Text(WidgetMetricText.today)
             .font(.caption2)
-            .foregroundStyle(.secondary)
-    }
-}
-
-private struct SingleMetricRingView: View {
-    let metric: WidgetMetric
-    let size: CGFloat
-    let lineWidth: CGFloat
-
-    var body: some View {
-        ZStack {
-            Circle()
-                .stroke(WidgetDS.Color.ringTrack, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
-            Circle()
-                .trim(from: 0, to: metric.progress)
-                .stroke(metric.tintColor, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
-                .rotationEffect(.degrees(-90))
-            Text(metric.scoreText)
-                .font(.system(size: size * 0.31, weight: .bold, design: .rounded))
-                .foregroundStyle(metric.hasScore ? metric.textColor : .primary)
-                .monospacedDigit()
-                .minimumScaleFactor(0.7)
+            .foregroundStyle(WidgetDS.themeAccent)
+            if compact {
+                Text(metricTitle)
+                    .font(.system(size: 14, weight: .bold))
+                    .foregroundStyle(WidgetDS.Color.ink)
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    WidgetScoreNumber(score: entry.displayedScore, size: 34)
+                    comparisonText
+                        .font(.system(size: 10))
+                }
+                Spacer(minLength: 0)
+                chart(height: 30, labels: false)
+            } else {
+                HStack(alignment: .center, spacing: 14) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(metricTitle)
+                            .font(.system(size: 15, weight: .bold))
+                            .foregroundStyle(WidgetDS.Color.ink)
+                        WidgetScoreNumber(score: entry.displayedScore, size: family == .systemMedium ? 46 : 58)
+                        comparisonText
+                            .font(.caption)
+                    }
+                    .frame(maxWidth: family == .systemMedium ? 125 : 190, alignment: .leading)
+                    chart(height: family == .systemMedium ? 68 : 150, labels: true)
+                }
+                .frame(maxHeight: .infinity)
+            }
+            HStack {
+                if let date = entry.displayedDate {
+                    if entry.hasExactDisplayedTime {
+                        Text(date, format: .dateTime.month().day().hour().minute())
+                    } else {
+                        Text(date, format: .dateTime.month().day())
+                    }
+                } else {
+                    Text(WidgetMetricText.recordTimeUnavailable)
+                }
+                Spacer()
+                Image(systemName: "arrow.up.right")
+            }
+            .font(.caption2)
+            .foregroundStyle(WidgetDS.Color.mutedInk)
         }
-        .frame(width: size, height: size)
+        .padding(.horizontal, compact ? 14 : 16)
+        .padding(.vertical, compact ? 10 : 13)
+        .privacySensitive(!entry.isGalleryExample)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(accessibilitySummary)
+    }
+
+    private var comparisonText: some View {
+        Text(comparisonLabel)
+        .foregroundStyle(WidgetDS.Color.mutedInk)
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
+    }
+
+    private var comparisonLabel: String {
+        if let change = entry.dailyChange {
+            let formattedChange = (change > 0 ? "+" : "") + String(change)
+            return String(localized: "From yesterday: \(formattedChange)")
+        }
+        if let date = entry.displayedDate,
+           !Calendar.autoupdatingCurrent.isDate(date, inSameDayAs: entry.date) {
+            return WidgetMetricText.lastRecord
+        }
+        return WidgetMetricText.noComparison
+    }
+
+    private func chart(height: CGFloat, labels: Bool) -> some View {
+        HStack(alignment: .bottom, spacing: 4) {
+            ForEach(entry.history.indices, id: \.self) { index in
+                let day = entry.history[index]
+                VStack(spacing: 3) {
+                    GeometryReader { geometry in
+                        ZStack(alignment: .bottom) {
+                            Rectangle()
+                                .fill(WidgetDS.Color.mutedInk.opacity(0.18))
+                                .frame(height: 1)
+                            if let score = day.score {
+                                RoundedRectangle(cornerRadius: 2)
+                                    .fill(index == entry.history.lastIndex(where: { $0.score != nil })
+                                          ? WidgetDS.themeAccent : WidgetDS.themeAccent.opacity(0.4))
+                                    .frame(height: max(2, geometry.size.height * CGFloat(score) / 100))
+                            } else {
+                                Text("–")
+                                    .font(.caption2)
+                                    .foregroundStyle(WidgetDS.Color.mutedInk)
+                            }
+                        }
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+                    }
+                    .frame(height: height)
+                    if labels {
+                        Text(day.date, format: .dateTime.weekday(.narrow))
+                            .font(.system(size: 10, weight: .semibold))
+                            .foregroundStyle(WidgetDS.Color.mutedInk)
+                    }
+                }
+                .frame(maxWidth: .infinity)
+            }
+        }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(metric.title) \(metric.scoreText) \(metric.secondaryText)")
+        .accessibilityLabel(historyAccessibilitySummary)
+    }
+
+    private var historyAccessibilitySummary: String {
+        entry.history.map { day in
+            let date = day.date.formatted(.dateTime.month().day())
+            return "\(date): \(day.score.map(String.init) ?? WidgetMetricText.noRecord)"
+        }.joined(separator: ", ")
+    }
+
+    private var accessibilitySummary: String {
+        "\(metricTitle), \(entry.displayedScore.map(String.init) ?? WidgetMetricText.noRecord) \(WidgetMetricText.points). \(historyAccessibilitySummary)"
     }
 }
 

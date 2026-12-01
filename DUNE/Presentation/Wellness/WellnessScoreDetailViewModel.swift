@@ -46,11 +46,13 @@ final class WellnessScoreDetailViewModel {
         hrvService: HRVQuerying? = nil,
         sleepService: SleepQuerying? = nil,
         healthKitManager: HealthKitManager = .shared,
-        scoreRefreshService: ScoreRefreshService? = nil
+        scoreRefreshService: ScoreRefreshService? = nil,
+        initialPeriod: TimePeriod = .week
     ) {
         self.hrvService = hrvService ?? HRVQueryService(manager: healthKitManager)
         self.sleepService = sleepService ?? SleepQueryService(manager: healthKitManager)
         self.scoreRefreshService = scoreRefreshService
+        self.selectedPeriod = initialPeriod
         recalculateScrollDomain()
     }
 

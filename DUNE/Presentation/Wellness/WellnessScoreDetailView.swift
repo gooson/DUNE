@@ -3,6 +3,12 @@ import SwiftUI
 /// Detail view for Wellness Score.
 /// Current score and its evidence, followed by the existing historical views and calculations.
 struct WellnessScoreDetailView: View {
+    private struct Input: Hashable {
+        let wellness: WellnessScore
+        let condition: ConditionScore?
+        let body: BodyScoreDetail?
+    }
+
     let wellnessScore: WellnessScore
     let conditionScore: ConditionScore?
     let bodyScoreDetail: BodyScoreDetail?
@@ -17,13 +23,17 @@ struct WellnessScoreDetailView: View {
         wellnessScore: WellnessScore,
         conditionScore: ConditionScore?,
         bodyScoreDetail: BodyScoreDetail?,
-        scoreRefreshService: ScoreRefreshService? = nil
+        scoreRefreshService: ScoreRefreshService? = nil,
+        initialPeriod: TimePeriod = .week
     ) {
         self.wellnessScore = wellnessScore
         self.conditionScore = conditionScore
         self.bodyScoreDetail = bodyScoreDetail
         self.scoreRefreshService = scoreRefreshService
-        _viewModel = State(initialValue: WellnessScoreDetailViewModel(scoreRefreshService: scoreRefreshService))
+        _viewModel = State(initialValue: WellnessScoreDetailViewModel(
+            scoreRefreshService: scoreRefreshService,
+            initialPeriod: initialPeriod
+        ))
     }
 
     private enum Labels {
@@ -141,7 +151,7 @@ struct WellnessScoreDetailView: View {
                 ProgressView()
             }
         }
-        .task {
+        .task(id: Input(wellness: wellnessScore, condition: conditionScore, body: bodyScoreDetail)) {
             viewModel.configure(
                 wellnessScore: wellnessScore,
                 conditionScore: conditionScore,

@@ -11,6 +11,7 @@ struct WellnessDashboardWidget: Widget {
         .configurationDisplayName(String(localized: "DUNE Today"))
         .description(String(localized: "Condition, Readiness, and Wellness scores at a glance."))
         .supportedFamilies(WidgetSurfaceFamily.allCases.map(\.widgetFamily))
+        .contentMarginsDisabled()
     }
 }
 
@@ -37,6 +38,7 @@ struct DUNEWidgetBundle: WidgetBundle {
     var body: some Widget {
         WellnessDashboardWidget()
         SingleMetricWidget()
+        DailyWorkoutPlanWidget()
         WorkoutRestLiveActivity()
         WatchWorkoutLiveActivity()
     }

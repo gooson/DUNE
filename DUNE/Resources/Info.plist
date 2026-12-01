@@ -4,6 +4,15 @@
 <dict>
 	<key>DUNECodeSigningAllowed</key>
 	<string>$(CODE_SIGNING_ALLOWED)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.raftel.dailve.widget</string>
+			<key>CFBundleURLSchemes</key>
+			<array><string>dune</string></array>
+		</dict>
+	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>UTExportedTypeDeclarations</key>
