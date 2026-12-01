@@ -147,20 +147,20 @@ struct ConsistencyDetailViewModelTests {
 
     @Test("Merges HealthKit workouts into streak detail")
     func mergesHealthKitHistory() async {
-        let today = makeWorkout(id: "hk-today", daysAgo: 0, durationMinutes: 30)
-        let yesterday = makeWorkout(id: "hk-yesterday", daysAgo: 1, durationMinutes: 25)
-        let expectedMonthlyCount = calendar.isDate(yesterday.date, equalTo: today.date, toGranularity: .month) ? 2 : 1
         let vm = ConsistencyDetailViewModel(
-            workoutService: MockConsistencyWorkoutService(workouts: [today, yesterday])
+            workoutService: MockConsistencyWorkoutService(workouts: [
+                makeWorkout(id: "hk-today", daysAgo: 0, durationMinutes: 30),
+                makeWorkout(id: "hk-yesterday", daysAgo: 1, durationMinutes: 25),
+            ])
         )
 
         await vm.loadData(from: [])
 
         #expect(vm.workoutStreak?.currentStreak == 2)
         #expect(vm.workoutStreak?.bestStreak == 2)
-        #expect(vm.workoutStreak?.monthlyCount == expectedMonthlyCount)
-        #expect(vm.hasWorkout(on: today.date))
-        #expect(vm.hasWorkout(on: yesterday.date))
+        #expect(vm.workoutStreak?.monthlyCount == 2)
+        #expect(vm.hasWorkout(on: day(0)))
+        #expect(vm.hasWorkout(on: day(1)))
         #expect(vm.streakHistory.first?.days == 2)
     }
 
