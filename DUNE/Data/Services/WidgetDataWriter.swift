@@ -51,25 +51,46 @@ enum WidgetDataWriter {
 
     static func writeConditionScore(_ score: ConditionScore?) {
         update { data in
-            data.conditionScore = score?.score
-            data.conditionStatusRaw = score?.status.rawValue
-            data.conditionMessage = score?.narrativeMessage
+            data.updateMetric(.condition, snapshot: conditionSnapshot(score), now: Date())
         }
     }
 
     static func writeReadinessScore(_ score: TrainingReadiness?) {
         update { data in
-            data.readinessScore = score?.score
-            data.readinessStatusRaw = score?.status.rawValue
-            data.readinessMessage = score?.narrativeMessage
+            data.updateMetric(.readiness, snapshot: readinessSnapshot(score), now: Date())
         }
     }
 
     static func writeWellnessScore(_ score: WellnessScore?) {
         update { data in
-            data.wellnessScore = score?.score
-            data.wellnessStatusRaw = score?.status.rawValue
-            data.wellnessMessage = score?.narrativeMessage
+            data.updateMetric(.wellness, snapshot: wellnessSnapshot(score), now: Date())
         }
+    }
+
+    static func conditionSnapshot(_ score: ConditionScore?) -> WidgetMetricSnapshot {
+        WidgetMetricSnapshot(
+            score: score?.score,
+            statusRaw: score?.status.rawValue,
+            message: score?.narrativeMessage,
+            date: score?.detail?.evaluationDate ?? score?.date
+        )
+    }
+
+    static func readinessSnapshot(_ score: TrainingReadiness?) -> WidgetMetricSnapshot {
+        WidgetMetricSnapshot(
+            score: score?.score,
+            statusRaw: score?.status.rawValue,
+            message: score?.narrativeMessage,
+            date: score?.evaluationDate
+        )
+    }
+
+    static func wellnessSnapshot(_ score: WellnessScore?) -> WidgetMetricSnapshot {
+        WidgetMetricSnapshot(
+            score: score?.score,
+            statusRaw: score?.status.rawValue,
+            message: score?.narrativeMessage,
+            date: score?.evaluationDate
+        )
     }
 }

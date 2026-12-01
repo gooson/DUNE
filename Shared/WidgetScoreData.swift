@@ -4,6 +4,18 @@ struct WidgetMetricSnapshot: Equatable, Sendable {
     let score: Int?
     let statusRaw: String?
     let message: String?
+    var date: Date? = nil
+}
+
+struct WidgetDailyScore: Equatable, Sendable {
+    let date: Date
+    let score: Int?
+}
+
+struct WidgetScoreHistoryEntry: Codable, Equatable, Sendable {
+    let metricRaw: String
+    let date: Date
+    let score: Int
 }
 
 /// Data shared between the main app and the widget extension via an App Group file.
@@ -22,15 +34,128 @@ struct WidgetScoreData: Codable, Sendable {
 
     var updatedAt: Date
 
+    // Optional fields preserve decoding of snapshots written before per-metric dates existed.
+    // The file write date is never evidence that a particular metric was evaluated that day.
+    var conditionDate: Date? = nil
+    var readinessDate: Date? = nil
+    var wellnessDate: Date? = nil
+    var scoreHistory: [WidgetScoreHistoryEntry]? = nil
+
     func metric(_ kind: WidgetSurfaceMetric) -> WidgetMetricSnapshot {
         switch kind {
         case .condition:
-            WidgetMetricSnapshot(score: conditionScore, statusRaw: conditionStatusRaw, message: conditionMessage)
+            WidgetMetricSnapshot(score: conditionScore, statusRaw: conditionStatusRaw, message: conditionMessage, date: conditionDate)
         case .readiness:
-            WidgetMetricSnapshot(score: readinessScore, statusRaw: readinessStatusRaw, message: readinessMessage)
+            WidgetMetricSnapshot(score: readinessScore, statusRaw: readinessStatusRaw, message: readinessMessage, date: readinessDate)
         case .wellness:
-            WidgetMetricSnapshot(score: wellnessScore, statusRaw: wellnessStatusRaw, message: wellnessMessage)
+            WidgetMetricSnapshot(score: wellnessScore, statusRaw: wellnessStatusRaw, message: wellnessMessage, date: wellnessDate)
         }
+    }
+
+    /// Today's lowest score wins. Otherwise use the freshest dated value, then stable metric order.
+    func focusMetric(at now: Date, calendar: Calendar = .current) -> WidgetSurfaceMetric? {
+        let available = WidgetSurfaceMetric.allCases.filter { metric($0).score != nil }
+        let today = available.filter { kind in
+            metric(kind).date.map { $0 <= now && calendar.isDate($0, inSameDayAs: now) } ?? false
+        }
+        if !today.isEmpty {
+            return today.dropFirst().reduce(today[0]) { best, candidate in
+                (metric(candidate).score ?? 100) < (metric(best).score ?? 100) ? candidate : best
+            }
+        }
+        let dated = available.filter { metric($0).date.map { $0 <= now } ?? false }
+        guard let first = dated.first else { return available.first }
+        return dated.dropFirst().reduce(first) { best, candidate in
+            (metric(candidate).date ?? .distantPast) > (metric(best).date ?? .distantPast) ? candidate : best
+        }
+    }
+
+    /// Seven calendar days, oldest-first. Missing days remain empty, including before first use.
+    func rollingHistory(
+        for kind: WidgetSurfaceMetric,
+        endingAt now: Date,
+        calendar: Calendar = .current
+    ) -> [WidgetDailyScore] {
+        let today = calendar.startOfDay(for: now)
+        var entries = (scoreHistory ?? []).filter { $0.metricRaw == kind.rawValue }
+        let current = metric(kind)
+        if let score = current.score, let date = current.date {
+            entries.append(WidgetScoreHistoryEntry(metricRaw: kind.rawValue, date: date, score: score))
+        }
+        return (-6...0).compactMap { offset in
+            guard let date = calendar.date(byAdding: .day, value: offset, to: today) else { return nil }
+            let latest = entries
+                .filter { $0.date <= now && calendar.isDate($0.date, inSameDayAs: date) }
+                .reduce(nil as WidgetScoreHistoryEntry?) { best, entry in
+                    guard let best else { return entry }
+                    return entry.date >= best.date ? entry : best
+                }
+            return WidgetDailyScore(date: date, score: latest?.score)
+        }
+    }
+
+    func dailyChange(
+        for kind: WidgetSurfaceMetric,
+        referenceDate now: Date,
+        calendar: Calendar = .current
+    ) -> Int? {
+        guard let date = metric(kind).date,
+              date <= now, calendar.isDate(date, inSameDayAs: now) else { return nil }
+        let history = rollingHistory(for: kind, endingAt: now, calendar: calendar)
+        guard history.count == 7, let today = history[6].score, let yesterday = history[5].score else {
+            return nil
+        }
+        return today - yesterday
+    }
+
+    mutating func updateMetric(
+        _ kind: WidgetSurfaceMetric,
+        snapshot: WidgetMetricSnapshot,
+        now: Date,
+        calendar: Calendar = .current
+    ) {
+        let date = snapshot.score == nil ? nil : snapshot.date
+        switch kind {
+        case .condition:
+            conditionScore = snapshot.score
+            conditionStatusRaw = snapshot.score == nil ? nil : snapshot.statusRaw
+            conditionMessage = snapshot.score == nil ? nil : snapshot.message
+            conditionDate = date
+        case .readiness:
+            readinessScore = snapshot.score
+            readinessStatusRaw = snapshot.score == nil ? nil : snapshot.statusRaw
+            readinessMessage = snapshot.score == nil ? nil : snapshot.message
+            readinessDate = date
+        case .wellness:
+            wellnessScore = snapshot.score
+            wellnessStatusRaw = snapshot.score == nil ? nil : snapshot.statusRaw
+            wellnessMessage = snapshot.score == nil ? nil : snapshot.message
+            wellnessDate = date
+        }
+
+        var entries = scoreHistory ?? []
+        // Nil also handles permission invalidation: do not leave revoked scores in weekly history.
+        if snapshot.score == nil {
+            entries.removeAll { $0.metricRaw == kind.rawValue }
+        } else if let score = snapshot.score, let date {
+            entries.removeAll { $0.metricRaw == kind.rawValue && calendar.isDate($0.date, inSameDayAs: date) }
+            entries.append(WidgetScoreHistoryEntry(metricRaw: kind.rawValue, date: date, score: score))
+        }
+
+        let today = calendar.startOfDay(for: now)
+        let oldest = calendar.date(byAdding: .day, value: -6, to: today) ?? today
+        var bounded: [WidgetScoreHistoryEntry] = []
+        // Rebucket by the current calendar after timezone changes; keep at most one value per metric/day.
+        for entry in entries.sorted(by: { $0.date < $1.date }) {
+            guard entry.date >= oldest, entry.date <= now,
+                  WidgetSurfaceMetric(rawValue: entry.metricRaw) != nil else { continue }
+            bounded.removeAll {
+                $0.metricRaw == entry.metricRaw && calendar.isDate($0.date, inSameDayAs: entry.date)
+            }
+            bounded.append(entry)
+        }
+        scoreHistory = bounded
+        updatedAt = now
     }
 
     enum CodingKeys: String, CodingKey {
@@ -38,6 +163,7 @@ struct WidgetScoreData: Codable, Sendable {
         case readinessScore, readinessStatusRaw, readinessMessage
         case wellnessScore, wellnessStatusRaw, wellnessMessage
         case updatedAt
+        case conditionDate, readinessDate, wellnessDate, scoreHistory
     }
 
     static let userDefaultsKey = "com.raftel.dailve.widget_score_data"
