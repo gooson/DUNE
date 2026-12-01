@@ -19,4 +19,4 @@ status: approved
 
 운동표에는 사용자가 날짜에 지정한 템플릿을 표시한다. 비어 있는 날, 사라진 템플릿, 공유된 일주일 밖의 날짜는 서로 다른 문구를 사용한다. 점수와 운동명은 시스템 개인정보 가림을 따른다. 위 링크는 디자인 시안이다.
 
-[WidgetKit 갤러리와 앱 진입 실제 화면](../phone-design-map/actual/home-screen-widgets-2026-12-01/index.html)
+[WidgetKit 갤러리와 앱 진입 실제 화면](../phone-design-map/actual/home-screen-widgets-2026-12-01/index.html)에서 iPhone·iPad의 세 위젯과 Duo 양쪽의 앱 진입 배치를 확인할 수 있다.

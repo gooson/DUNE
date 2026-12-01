@@ -24,7 +24,7 @@ final class WidgetNavigationUITests: UITestBaseCase {
              screenshot: "")
         assertWeekSelected(in: "training-readiness-period-picker")
         XCTAssertTrue(app.descendants(matching: .any)["training-readiness-detail-hero"].firstMatch.exists)
-        addScreenshotAttachment(named: "widget-link-readiness-week")
+        addWidgetCapture(named: "widget-link-readiness-week")
 
         open("dune://widget/score/wellness?period=week", screen: "wellness-score-detail-screen",
              screenshot: "widget-link-wellness-week")
@@ -47,7 +47,7 @@ final class WidgetNavigationUITests: UITestBaseCase {
         app.open(url)
         XCTAssertTrue(app.descendants(matching: .any)[screen].firstMatch.waitForExistence(timeout: 30),
                       "\(route) should open \(screen)")
-        if !screenshot.isEmpty { addScreenshotAttachment(named: screenshot) }
+        if !screenshot.isEmpty { addWidgetCapture(named: screenshot) }
     }
 
     private func assertWeekSelected(in pickerID: String) {
@@ -92,14 +92,14 @@ final class WidgetPrepareNavigationUITests: UITestBaseCase {
         XCTAssertTrue(app.staticTexts["Bench Press"].firstMatch.exists)
         XCTAssertTrue(app.buttons["widget-workout-start"].firstMatch.exists)
         XCTAssertFalse(app.descendants(matching: .any)["workout-session-screen"].firstMatch.exists)
-        addScreenshotAttachment(named: "widget-prepare-scheduled-template")
+        addWidgetCapture(named: "widget-prepare-scheduled-template")
 
         let tomorrowDate = Calendar.current.date(byAdding: .day, value: 1, to: Date())!
         let tomorrowParts = Calendar.current.dateComponents([.year, .month, .day], from: tomorrowDate)
         let tomorrow = "\(tomorrowParts.year!)-\(tomorrowParts.month!)-\(tomorrowParts.day!)"
         app.open(URL(string: "dune://widget/prepare/\(templateID)?day=\(tomorrow)")!)
         XCTAssertTrue(plan.waitForExistence(timeout: 30), "A different day must return to the weekly plan")
-        addScreenshotAttachment(named: "widget-prepare-date-mismatch-fallback")
+        addWidgetCapture(named: "widget-prepare-date-mismatch-fallback")
 
         let remove = app.buttons["weekly-plan-remove"].firstMatch
         for _ in 0..<8 where !(remove.exists && remove.isHittable) {
@@ -111,6 +111,14 @@ final class WidgetPrepareNavigationUITests: UITestBaseCase {
         app.open(prepareURL)
         XCTAssertTrue(plan.waitForExistence(timeout: 30), "Removed assignment must return to the weekly plan")
         XCTAssertFalse(app.descendants(matching: .any)["widget-workout-preparation"].firstMatch.exists)
-        addScreenshotAttachment(named: "widget-prepare-stale-fallback")
+        addWidgetCapture(named: "widget-prepare-stale-fallback")
+    }
+}
+
+
+private extension UITestBaseCase {
+    func addWidgetCapture(named name: String) {
+        addScreenshotAttachment(named: name)
+        VisualAudit.capture(name)
     }
 }
