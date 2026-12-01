@@ -71,7 +71,9 @@ struct SingleMetricProvider: AppIntentTimelineProvider {
     }
 
     func snapshot(for configuration: SingleMetricConfiguration, in context: Context) async -> SingleMetricEntry {
-        entry(for: configuration.selectedMetric.surfaceMetric, preview: context.isPreview)
+        var snapshot = entry(for: configuration.selectedMetric.surfaceMetric, preview: context.isPreview)
+        snapshot.isGalleryExample = context.isPreview
+        return snapshot
     }
 
     func timeline(for configuration: SingleMetricConfiguration, in context: Context) async -> Timeline<SingleMetricEntry> {
@@ -98,8 +100,7 @@ struct SingleMetricProvider: AppIntentTimelineProvider {
                 kind: kind,
                 snapshot: WidgetMetricSnapshot(score: 54, statusRaw: "light", message: nil, date: now),
                 history: history,
-                dailyChange: -6,
-                isGalleryExample: true
+                dailyChange: -6
             )
         }
         guard let data = WidgetScoreData.loadSharedData() else {
@@ -124,13 +125,7 @@ struct SingleMetricWidget: Widget {
 
     var body: some WidgetConfiguration {
         AppIntentConfiguration(kind: kind, intent: SingleMetricConfiguration.self, provider: SingleMetricProvider()) { entry in
-            if entry.isGalleryExample {
-                // WidgetKit can request a redacted placeholder while presenting configuration.
-                // This entry contains only fixed example scores.
-                SingleMetricWidgetView(entry: entry).unredacted()
-            } else {
-                SingleMetricWidgetView(entry: entry)
-            }
+            SingleMetricWidgetView(entry: entry)
         }
         .configurationDisplayName(String(localized: "DUNE Score"))
         .description(String(localized: "A health score you choose, at a glance."))

@@ -298,6 +298,15 @@ fi
 
 echo "Running UI tests with scheme '$SCHEME' for destination '$DESTINATION'..."
 
+# AppIntent widget snapshots require the extension's bundle ID in its signature.
+# Ad-hoc simulator signing does not require a development team or certificate.
+SIMULATOR_SIGNING=(CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO)
+if [[ "$TEST_PLAN" == "DUNEUITests-Full" && ${#ONLY_TESTING[@]} -eq 0 ]] ||
+   [[ " ${ONLY_TESTING[*]:-} " == *" DUNEUITests/SystemWidgetDesignTests"* ]] ||
+   [[ " ${ONLY_TESTING[*]:-} " == *" DUNEUITests "* ]]; then
+    SIMULATOR_SIGNING=(CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=YES CODE_SIGN_IDENTITY=-)
+fi
+
 # Build test command
 TEST_CMD=(xcodebuild test -project "$PROJECT_FILE"
     -scheme "$SCHEME"
@@ -308,8 +317,7 @@ TEST_CMD=(xcodebuild test -project "$PROJECT_FILE"
     -test-timeouts-enabled YES
     -default-test-execution-time-allowance 300
     -maximum-test-execution-time-allowance 600
-    CODE_SIGNING_ALLOWED=NO
-    CODE_SIGNING_REQUIRED=NO)
+    "${SIMULATOR_SIGNING[@]}")
 
 TEST_CMD+=(-testPlan "$TEST_PLAN")
 echo "Using test plan: $TEST_PLAN"
