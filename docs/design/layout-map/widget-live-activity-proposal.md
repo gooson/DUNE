@@ -11,6 +11,8 @@ status: implemented-pending-validation
 
 이 문서는 `DUNEWidget/`와 `Shared/`에 반영한 **정보·표면 배치 계약**이다. HTML은 코드에 있는 콘텐츠를 재구성한 디자인 시안이며 실제 위젯·라이브 액티비티 캡처가 아니다. WidgetKit 크기별 화면과 휴식 라이브 액티비티의 시스템 호스트 캡처는 [증거 목록](../live-activity-captures/README.md)을 포함해 아직 대기 중이다.
 
+2026-12-01 홈 화면 점수 위젯의 개편 범위와 운동표는 [새 배치 기준](home-screen-widgets.md)에서 확인한다. 아래 표는 이전 배치와 휴식 타이머의 기록이다.
+
 ## 화면 ID와 정보 순서
 
 | ID | 위치·크기 | 현재 구현의 정보 | DESERT HORIZON 배치 |

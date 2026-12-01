@@ -1689,6 +1689,17 @@
         "actual_captures": "../phone-design-map/actual/app-icon-2026-11-16/index.html",
         "status": "native-implemented-iphone-ipad-focused-validation"
       }
+    },
+    {
+      "id": "home-screen-widgets",
+      "name": "홈 화면 위젯",
+      "title": "오늘의 초점 · 7일 흐름 · 오늘의 운동표",
+      "file": "home-screen-widgets.html",
+      "detail": "지표별 날짜, 선택 지표의 주간 변화와 오늘 운동 계획. 소형과 중형 시안에서 일부 누락과 어제 기록을 확인한다.",
+      "implementation": {
+        "layout": "../layout-map/home-screen-widgets.md",
+        "status": "design-proposal"
+      }
     }
   ],
   "artist_study": {
