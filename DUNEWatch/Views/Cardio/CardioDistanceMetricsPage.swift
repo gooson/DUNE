@@ -115,11 +115,14 @@ struct CardioDistanceMetricsPage: View {
                     pausedLabel
                 }
             }
-            .frame(minHeight: 22, alignment: .topLeading)
+            .frame(minHeight: 35, alignment: .topLeading)
 
             distanceValue
+                // Preserve the rounded digits while reclaiming unused space below their baseline.
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(height: 42, alignment: .topLeading)
         }
-        // The target fits within the hero, using the open space above the distance digits.
+        // The bottom of the target fits into the distance font's top inset.
         .overlay(alignment: .topTrailing) {
             TreadmillInclineButton(
                 percent: workoutManager.treadmillInclinePercent,

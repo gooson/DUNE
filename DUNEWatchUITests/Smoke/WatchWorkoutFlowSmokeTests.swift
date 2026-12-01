@@ -405,6 +405,10 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         XCTAssertTrue(tapElement(WatchAXID.workoutPreviewCardioIndoorButton))
         XCTAssertTrue(elementExists("watch-running-distance-metrics", timeout: 10))
         assertRunningInclineInFirstViewport(inclineID: inclineID, state: "C14")
+        let distance = app.staticTexts["watch-running-distance-value"].firstMatch
+        distance.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.28)).tap()
+        XCTAssertFalse(elementExists("treadmill-incline-picker", timeout: 1),
+                       "Touching the distance digits must not open the incline editor")
         XCTAssertTrue(tapElement(inclineID))
         let applyID = "treadmill-incline-apply"
         XCTAssertTrue(elementExists("treadmill-incline-picker", timeout: 5))
