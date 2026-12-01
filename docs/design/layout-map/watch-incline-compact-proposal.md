@@ -2,12 +2,12 @@
 tags: [design, layout, watch, cardio, treadmill]
 date: 2026-12-01
 category: plan
-status: approved
+status: implemented
 ---
 
 # Watch · 운동 중 경사도 버튼 배치
 
-[두 배치와 경사도 조절 시안](../theme-map/themes/dune-watch-incline-compact.html) · [변경 전 실제 화면](../phone-design-map/actual/treadmill-incline-2026-11-30/index.html)
+[두 배치와 경사도 조절 시안](../theme-map/themes/dune-watch-incline-compact.html) · [구현된 40mm·46mm 실제 화면](../phone-design-map/actual/watch-incline-compact-2026-12-01/index.html) · [변경 전 실제 화면](../phone-design-map/actual/treadmill-incline-2026-11-30/index.html)
 
 실내 달리기 C14의 경사도 버튼이 페이스와 심박 사이에서 별도 행을 차지한다. 버튼의 레이블에 최소 44pt 높이가 적용되고 시스템 버튼 스타일의 여백까지 더해져, 심박 존 막대를 모두 보려면 세로로 움직여야 한다. 운동 중 기본 글씨 크기에서 거리·경과 시간·평균 페이스·심박·존과 경사도를 첫 화면에 함께 표시하는 배치를 비교했고 2026-12-01 사용자가 A안을 선택했다.
 
@@ -20,4 +20,4 @@ A안은 분홍 계열의 누름 면 안에서 경사도 이름·값·이동 표�
 
 40mm·46mm 비율에서 기본·일시 정지·긴 수치를 제시한다. 실내 걷기 C01은 운동명과 칼로리가 상단에 있어 기존 배치를 사용한다. 야외 운동에는 경사도 진입이 없다.
 
-구현 후 C14의 기본 글씨, 큰 글씨, 진행·일시 정지, 경사도 0%·소수·최대, 긴 거리·시간과 VoiceOver를 네이티브에서 확인한다. 큰 글씨에서는 세로 스크롤로 정보와 기능에 접근할 수 있게 한다. 이전에 승인한 심박 존 막대는 본문에 계속 표시한다.
+40mm 영어와 46mm 한국어의 기본 글씨에서 C14·C15와 심박 존 막대를 스크롤 없이 확인했다. 40mm에서는 거리 숫자 위쪽 터치, 경사도 적용과 완료 이력도 확인했다. 접근성 글씨에서는 전체 폭 편집 버튼과 세로 스크롤을 사용한다. 해당 크기, 실기기 VoiceOver와 Always-On은 이번 캡처 범위 밖이다.

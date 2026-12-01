@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUNE · Watch 실내 달리기 경사도</title>
+<style>
+:root { font: 16px -apple-system, BlinkMacSystemFont, sans-serif; color-scheme: dark; background: #101819; color: #f5f2eb; }
+main { max-width: 800px; margin: auto; padding: 24px; line-height: 1.5; }
+a { color: #e8bf94; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; }
+figure { margin: 0; padding: 12px; background: #1b292b; border: 1px solid #405153; border-radius: 12px; }
+img { display: block; width: 100%; height: 260px; object-fit: contain; }
+figcaption { margin-top: 8px; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="../index.html">← 통합 실제 화면 맵</a></p>
+  <h1>Watch 실내 달리기 경사도</h1>
+  <p>경사도를 거리 제목 옆에 배치했다. 두 전용 시뮬레이터에서 기본 글씨로 진행·일시 정지 화면을 스크롤 없이 캡처했다. <a href="evidence.json">캡처 출처</a> · <a href="../../../layout-map/watch-incline-compact-proposal.md">배치 기준</a></p>
+  <h2>40mm · 영어</h2>
+  <div class="grid">
+    <figure><a href="watch-40-C14.png"><img src="watch-40-C14.png" alt="40mm 진행 화면에 경사도 1%와 심박 존 막대가 보임"></a><figcaption>C14 · 진행</figcaption></figure>
+    <figure><a href="watch-40-C15.png"><img src="watch-40-C15.png" alt="40mm 일시 정지 화면에 경사도 1%와 심박 존 막대가 보임"></a><figcaption>C15 · 일시 정지</figcaption></figure>
+  </div>
+  <h2>46mm · 한국어</h2>
+  <div class="grid">
+    <figure><a href="watch-46-C14.png"><img src="watch-46-C14.png" alt="46mm 한국어 진행 화면의 거리, 경사도와 심박 존"></a><figcaption>C14 · 진행</figcaption></figure>
+    <figure><a href="watch-46-C15.png"><img src="watch-46-C15.png" alt="46mm 한국어 일시 정지 화면의 거리, 경사도와 심박 존"></a><figcaption>C15 · 일시 정지</figcaption></figure>
+  </div>
+  <p>40mm 테스트에서는 경사도를 1%로 적용하고 완료 화면의 이력을 확인했다. 46mm 화면은 테스트용 거리와 심박 데이터를 사용한다. 실기기 Always-On과 VoiceOver는 이번 캡처 범위 밖이다.</p>
+</main>
+</body>
+</html>

@@ -1,7 +1,7 @@
 ---
 topic: Watch 실내 달리기 경사도 한 화면 배치
 date: 2026-12-01
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - docs/solutions/general/2026-11-06-workout-spacing-zones-and-indoor-place.md
