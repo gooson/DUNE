@@ -1,0 +1,139 @@
+{
+  "scope": "Watch Series 12 46mm · two maritime themes · Home/All Exercises/Workout · Korean · standard text",
+  "status": "reviewed-native-capture",
+  "source_revision": "111f0acf5",
+  "device": {
+    "name": "Apple Watch Series 12 (46mm)",
+    "udid": "DDDD89C8-06DD-4840-9A62-FC03D2ADF2B4",
+    "os": "watchOS 27.2 Simulator"
+  },
+  "scheme": "DUNEWatchUITests",
+  "xcresult": ".deriveddata/maritime/Logs/Test/Test-DUNEWatchUITests-2026.12.01_02-23-41-+0900.xcresult",
+  "runner_receipt": {
+    "schema_version": 1,
+    "status": "passed",
+    "target": "DUNEWatchUITests",
+    "run_exit_status": 0,
+    "requested_selectors": [
+      "DUNEWatchUITests/WatchThemeMatrixUITests/testCrimsonWakeHomeAndExerciseList",
+      "DUNEWatchUITests/WatchThemeMatrixUITests/testQuietHandHomeAndExerciseList",
+      "DUNEWatchUITests/WatchThemeMatrixUITests/testCrimsonWakeWorkoutTheme",
+      "DUNEWatchUITests/WatchThemeMatrixUITests/testQuietHandWorkoutTheme"
+    ],
+    "skipped_selectors": [],
+    "evidence_scope": {
+      "kind": "selector_execution",
+      "complete_test_inventory": false
+    },
+    "counts": {
+      "executed": 4,
+      "passed": 4,
+      "skipped": 0,
+      "failed": 0
+    },
+    "passed_cases": 4,
+    "failures": [],
+    "required_selectors_missing": [],
+    "log_path": "/private/tmp/maritime-watch.log"
+  },
+  "export_manifest": "/private/tmp/maritime-watch-final-xcode-attachments/manifest.json",
+  "captures": [
+    {
+      "theme": "crimsonWake",
+      "screen": "Home",
+      "image": "crimsonWake/home.png",
+      "sha256": "0a51c985fbfe551d735fc7700590f48d37d0312689e1b2ffb87665e79b957f39",
+      "pixels": [
+        416,
+        496
+      ],
+      "hierarchy": "ax/crimsonWake/home.txt",
+      "hierarchy_sha256": "647a5c3daccf679da4e3fd85af9a762d880045a45b1f8e45aba85944ae99ef76",
+      "test_identifier": "WatchThemeMatrixUITests/testCrimsonWakeHomeAndExerciseList()",
+      "test_result": "Passed",
+      "source_revision": "111f0acf5",
+      "visual_review": "six native Watch frames inspected; no backup warning; no apparent clipping"
+    },
+    {
+      "theme": "crimsonWake",
+      "screen": "All Exercises",
+      "image": "crimsonWake/all-exercises.png",
+      "sha256": "29b0b5db3b5511104299e086bf9c750177c049712e60323522e82bbe9a653dc5",
+      "pixels": [
+        416,
+        496
+      ],
+      "hierarchy": "ax/crimsonWake/all-exercises.txt",
+      "hierarchy_sha256": "7e45a76952dbe3d284c890f9d0e39d39c7b97495cc09c23aa0d800f8247d322f",
+      "test_identifier": "WatchThemeMatrixUITests/testCrimsonWakeHomeAndExerciseList()",
+      "test_result": "Passed",
+      "source_revision": "111f0acf5",
+      "visual_review": "six native Watch frames inspected; no backup warning; no apparent clipping"
+    },
+    {
+      "theme": "crimsonWake",
+      "screen": "Workout",
+      "image": "crimsonWake/workout.png",
+      "sha256": "cab79199e121ab72c8ac2e5700d8c94fbfdd8ed5a4a68e376f39562ce5e744cd",
+      "pixels": [
+        416,
+        496
+      ],
+      "hierarchy": "ax/crimsonWake/workout.txt",
+      "hierarchy_sha256": "ffe1782810a130c5d74e31b81eafb9d68e7816b360b5b8e288e543033d1b2bfa",
+      "test_identifier": "WatchThemeMatrixUITests/testCrimsonWakeWorkoutTheme()",
+      "test_result": "Passed",
+      "source_revision": "111f0acf5",
+      "visual_review": "six native Watch frames inspected; no backup warning; no apparent clipping"
+    },
+    {
+      "theme": "quietHand",
+      "screen": "Home",
+      "image": "quietHand/home.png",
+      "sha256": "cd66e3386b9f7456c468ac3186fedb262b0c7692654622ea0d919692a21dd6a0",
+      "pixels": [
+        416,
+        496
+      ],
+      "hierarchy": "ax/quietHand/home.txt",
+      "hierarchy_sha256": "b016ff5cc6f652775616d98ccfa4b50c17da2c9dbae6523e3a2bba083fc0f4a9",
+      "test_identifier": "WatchThemeMatrixUITests/testQuietHandHomeAndExerciseList()",
+      "test_result": "Passed",
+      "source_revision": "111f0acf5",
+      "visual_review": "six native Watch frames inspected; no backup warning; no apparent clipping"
+    },
+    {
+      "theme": "quietHand",
+      "screen": "All Exercises",
+      "image": "quietHand/all-exercises.png",
+      "sha256": "060c651dca06b876f2a88da27e16c42c1480a150ebb4d7f52e4eb0cdab8f7e2a",
+      "pixels": [
+        416,
+        496
+      ],
+      "hierarchy": "ax/quietHand/all-exercises.txt",
+      "hierarchy_sha256": "1d884dc7bc9954b83100936db8b90705a33445def6a3bd9f28d15a3fedca69ad",
+      "test_identifier": "WatchThemeMatrixUITests/testQuietHandHomeAndExerciseList()",
+      "test_result": "Passed",
+      "source_revision": "111f0acf5",
+      "visual_review": "six native Watch frames inspected; no backup warning; no apparent clipping"
+    },
+    {
+      "theme": "quietHand",
+      "screen": "Workout",
+      "image": "quietHand/workout.png",
+      "sha256": "64633dd54970fe3f86ede06b4812ba913cbe379b6d9671d95f0dacce01be220c",
+      "pixels": [
+        416,
+        496
+      ],
+      "hierarchy": "ax/quietHand/workout.txt",
+      "hierarchy_sha256": "451469858f510cc56f7d46cd3fd2802c2c25e7d5f64cd44d2ca1841665c642e4",
+      "test_identifier": "WatchThemeMatrixUITests/testQuietHandWorkoutTheme()",
+      "test_result": "Passed",
+      "source_revision": "111f0acf5",
+      "visual_review": "six native Watch frames inspected; no backup warning; no apparent clipping"
+    }
+  ],
+  "limits": "Workout screen contains theme accent treatment without a hero artwork background. Static frames do not establish animation timing."
+}

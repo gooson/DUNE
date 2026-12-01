@@ -109,6 +109,30 @@ const editions = {
     hi: "#ffe2b5",
     rim: ["#dfcfd0", "#62566b"],
   },
+  "crimson-wake": {
+    name: "Crimson Wake",
+    artist: "DUNE 오리지널",
+    motif: "뱃머리에서 한 번 퍼지는 붉은 항적",
+    ground: ["#f4ede3", "#101d27"],
+    surface: ["#fff9f1", "#25313a"],
+    ink: ["#35292b", "#f7efe1"],
+    accent: ["#813138", "#e9a39a"],
+    hero: "#182a33",
+    hi: "#e7d5b0",
+    rim: ["#d7c7b9", "#574148"],
+  },
+  "quiet-hand": {
+    name: "The Quiet Hand",
+    artist: "DUNE 오리지널",
+    motif: "선실을 가르는 짧은 압력 파형",
+    ground: ["#f1e9df", "#201916"],
+    surface: ["#fff9f2", "#302522"],
+    ink: ["#352a28", "#f7efe5"],
+    accent: ["#803039", "#e0a6a0"],
+    hero: "#302023",
+    hi: "#d7aa68",
+    rim: ["#d6c5b3", "#604047"],
+  },
 };
 
 const tabs = {
@@ -239,6 +263,8 @@ options(
 );
 options(tabSelect, Object.entries(tabs).map(([id, t]) => [id, t.name]));
 function imageFor(id) {
+  if (id === "crimson-wake") return "assets/pressure-line/ship-impact.jpg";
+  if (id === "quiet-hand") return "assets/pressure-line/cabin-impact.jpg";
   return "assets/theme-editions/" + id + (id === "ocean" ? ".svg" : ".webp");
 }
 function styleFor(id) {
@@ -282,11 +308,14 @@ const motionMarks = {
   patisserie: `<g class="countertop"><g class="cast-shadow" fill="#678eaa">
       <path d="M109 78l29-17 1 13 13 5Z M154 79l30-20v16l9 5Z M239 80l19-15-1 10 7 4Z"/></g></g>
     <g class="icing-glint" fill="#fff8d3"><path d="M187 38q2-4 6-4l-3 3Z M220 36q9 0 14 4l-5-1Z M263 59q9 3 14 2-6 3-14 0Z"/></g>`,
+  "crimson-wake": `<g class="maritime-pulse" fill="none" stroke="#f8e4c5" stroke-width="1.8" stroke-linecap="round"><path d="M120 84Q160 67 212 55"/><path d="M124 87Q168 78 230 72"/></g>`,
+  "quiet-hand": `<g class="maritime-pulse" fill="none" stroke="#d7aa68" stroke-width="1.8" stroke-linecap="round"><path d="M94 88Q149 56 240 31"/><path d="M98 91Q161 68 251 52"/></g>`,
 };
 
 function art(id) {
   const height =
-    { dune: 100, ocean: 108.3, "water-lilies": 100, patisserie: 100 }[id] ||
+    { dune: 100, ocean: 108.3, "water-lilies": 100, patisserie: 100,
+      "crimson-wake": 100, "quiet-hand": 100 }[id] ||
     120;
   const marks = motionMarks[id]
     ? `<svg class="motif-detail" viewBox="0 0 300 ${height}" aria-hidden="true">${

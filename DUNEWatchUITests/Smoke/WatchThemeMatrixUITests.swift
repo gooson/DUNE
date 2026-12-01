@@ -12,6 +12,8 @@ final class WatchThemeMatrixUITests: WatchUITestBaseCase {
     func testContourWorkoutTheme() { captureWorkoutTheme("contourAtlas", named: "Contour") }
     func testWaterLiliesWorkoutTheme() { captureWorkoutTheme("waterLilies", named: "Water Lilies") }
     func testPatisserieWorkoutTheme() { captureWorkoutTheme("patisserie", named: "Pâtisserie") }
+    func testCrimsonWakeWorkoutTheme() { captureWorkoutTheme("crimsonWake", named: "Crimson Wake") }
+    func testQuietHandWorkoutTheme() { captureWorkoutTheme("quietHand", named: "The Quiet Hand") }
 
     func testDesertHomeAndExerciseList() { captureHomeAndExerciseList("desertWarm", named: "Desert") }
     func testOceanHomeAndExerciseList() { captureHomeAndExerciseList("oceanCool", named: "Ocean") }
@@ -22,6 +24,8 @@ final class WatchThemeMatrixUITests: WatchUITestBaseCase {
     func testContourHomeAndExerciseList() { captureHomeAndExerciseList("contourAtlas", named: "Contour") }
     func testWaterLiliesHomeAndExerciseList() { captureHomeAndExerciseList("waterLilies", named: "Water Lilies") }
     func testPatisserieHomeAndExerciseList() { captureHomeAndExerciseList("patisserie", named: "Pâtisserie") }
+    func testCrimsonWakeHomeAndExerciseList() { captureHomeAndExerciseList("crimsonWake", named: "Crimson Wake") }
+    func testQuietHandHomeAndExerciseList() { captureHomeAndExerciseList("quietHand", named: "The Quiet Hand") }
 
     func testWeightRepsDesignMapCapture() {
         captureDesignMapMetrics(WatchAXID.quickStartExerciseSquat, state: "S01")
@@ -47,7 +51,7 @@ final class WatchThemeMatrixUITests: WatchUITestBaseCase {
     private func captureHomeAndExerciseList(_ rawValue: String, named name: String) {
         launchApp(with: LaunchConfiguration(
             scenario: .defaultSeeded,
-            additionalArguments: ["--ui-theme", rawValue]
+            additionalArguments: ["--ui-theme", rawValue, "-workoutBackupIncomplete", "NO"]
         ))
         ensureThemeHomeVisible()
         captureThemeScene("\(name) Watch Home")
@@ -60,7 +64,7 @@ final class WatchThemeMatrixUITests: WatchUITestBaseCase {
     private func captureWorkoutTheme(_ rawValue: String, named name: String) {
         launchApp(with: LaunchConfiguration(
             scenario: .defaultSeeded,
-            additionalArguments: ["--ui-theme", rawValue]
+            additionalArguments: ["--ui-theme", rawValue, "-workoutBackupIncomplete", "NO"]
         ))
         ensureThemeHomeVisible()
         openThemeExerciseList()
@@ -110,6 +114,7 @@ final class WatchThemeMatrixUITests: WatchUITestBaseCase {
     }
 
     private func captureThemeScene(_ name: String) {
+        XCTAssertFalse(elementExists("workout-backup-incomplete", timeout: 1), "Backup status obscures \(name)")
         addScreenshotAttachment(named: name)
         let hierarchy = XCTAttachment(string: app.debugDescription)
         hierarchy.name = "hierarchy-\(name)"

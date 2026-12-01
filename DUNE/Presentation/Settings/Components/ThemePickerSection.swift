@@ -237,12 +237,14 @@ private struct ThemePoster: View {
         GeometryReader { proxy in
             ZStack {
                 theme.accentColor
-                if let poster = ArtistThemeEdition.forTheme(theme)?.poster {
+                if let edition = ArtistThemeEdition.forTheme(theme), let poster = edition.poster {
+                    let art = edition.artworkLayout(in: proxy.size)
                     Image(uiImage: poster)
                         .resizable()
                         .scaledToFill()
-                        .frame(width: proxy.size.width, height: proxy.size.height)
+                        .frame(width: art.size.width, height: art.size.height)
                         .clipped()
+                        .offset(art.offset)
                 }
             }
             .frame(width: proxy.size.width, height: proxy.size.height)

@@ -211,6 +211,26 @@
       "b": "#FFE2B5",
       "background": "#2B2832",
       "desc": "장밋빛 아이싱과 부드러운 크림색"
+    },
+    {
+      "id": "crimson-brass",
+      "number": 22,
+      "name": "진홍 × 황동",
+      "category": "선명한 대비",
+      "a": "#D64E4D",
+      "b": "#E7D5B0",
+      "background": "#101D27",
+      "desc": "짙은 남색 바다와 진홍빛 파형"
+    },
+    {
+      "id": "oxblood-amber",
+      "number": 23,
+      "name": "적갈 × 호박",
+      "category": "선명한 대비",
+      "a": "#AF4B54",
+      "b": "#D7AA68",
+      "background": "#201916",
+      "desc": "선실의 붉은 옻칠과 등불의 호박빛"
     }
   ],
   "sourceVersion": "v6",
@@ -221,5 +241,5 @@
     "highlight": "#ffffff"
   },
   "method": "Browser SVG color matrix, same source bitmap and geometry across palettes; target anchors with tonal shading. Runtime UI, not 180 new AI generations.",
-  "scope": "9 selected forms ×21 palettes; output is color study, not app asset replacement."
+  "scope": "9 selected forms ×23 palettes; output is color study, not app asset replacement."
 }

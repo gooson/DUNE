@@ -108,12 +108,14 @@ struct MirroringSharedHealthDataServiceTests {
         let onDate = snapshot.fetchedAt.addingTimeInterval(60)
         await base.setSnapshot(makeSnapshot(fetchedAt: onDate))
         #expect(await service.fetchSnapshot().fetchedAt == onDate)
-        let deadline = ContinuousClock.now + .seconds(3)
+        // Snapshot fetch returns before the utility-priority write. Leave room
+        // for that work to run alongside the rest of the hosted test suite.
+        let deadline = ContinuousClock.now + .seconds(15)
         while try ModelContext(container).fetchCount(descriptor) == 1 && ContinuousClock.now < deadline {
-            try await Task.sleep(for: .milliseconds(10))
+            try await Task.sleep(for: .milliseconds(100))
         }
         let onDates = try ModelContext(container).fetch(descriptor).map(\.fetchedAt)
-        #expect(Set(onDates) == [existing.fetchedAt, onDate])
+        try #require(Set(onDates) == [existing.fetchedAt, onDate])
 
         syncEnabled.withLock { $0 = false }
         let later = onDate.addingTimeInterval(60)

@@ -24,6 +24,10 @@ extension AppTheme {
             "Lily"
         case .patisserie:
             "Patisserie"
+        case .crimsonWake:
+            "CrimsonWake"
+        case .quietHand:
+            "QuietHand"
         }
     }
 
@@ -282,7 +286,7 @@ extension AppTheme {
     /// Whether this theme uses a glass-style card border with custom surface gradients.
     var usesGlassBorder: Bool {
         switch self {
-        case .sakuraCalm, .arcticDawn, .solarPop, .waterLilies, .patisserie: true
+        case .sakuraCalm, .arcticDawn, .solarPop, .waterLilies, .patisserie, .crimsonWake, .quietHand: true
         case .desertWarm, .oceanCool, .forestGreen, .contourAtlas: false
         }
     }
@@ -355,6 +359,8 @@ extension AppTheme {
         case .contourAtlas: "Contour Atlas"
         case .waterLilies: "Water Lilies"
         case .patisserie: "Pâtisserie"
+        case .crimsonWake: "Crimson Wake"
+        case .quietHand: "The Quiet Hand"
         }
     }
 

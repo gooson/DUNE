@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ko" data-appearance="dark" data-frame="impact" data-scene="ship">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>붉은 항적 · DUNE 테마 시안</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --paper: #101d27; --ink: #f4eee3; --muted: #b5c2c7; --rule: #3b505b;
+      --brass: #e7d5b0; --frame: #182b35; --card: #20333c; --card-ink: #f2ede4;
+      --card-muted: #b5c2c7; --card-line: #49616b; --ring: #e7d5b0; --ring-base: #52636a;
+      font: 16px/1.48 -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      background: var(--paper); color: var(--ink);
+    }
+    :root[data-appearance="light"] {
+      color-scheme: light; --paper: #f2efe9; --ink: #17232c; --muted: #505d63;
+      --rule: #bfc3bf; --brass: #705533; --frame: #e4e8e6; --card: #f8f7f2;
+      --card-ink: #1d2b33; --card-muted: #526068; --card-line: #bbc4c4;
+      --ring: #806140; --ring-base: #d6d7cc;
+    }
+    :root[data-scene="cabin"] {
+      --paper: #191411; --ink: #f0ece3; --muted: #c3b6aa; --rule: #4d4038;
+      --brass: #e8d8b6; --frame: #271f1b; --card: #312721; --card-ink: #f0eee7;
+      --card-muted: #cdbfb0; --card-line: #59483e; --ring: #e8d8b6; --ring-base: #5e5144;
+    }
+    :root[data-scene="cabin"][data-appearance="light"] {
+      --paper: #f2efe9; --ink: #17232c; --muted: #505d63; --rule: #bfc3bf;
+      --brass: #705533; --frame: #e4e8e6; --card: #f8f7f2; --card-ink: #1d2b33;
+      --card-muted: #526068; --card-line: #bbc4c4; --ring: #806140; --ring-base: #d6d7cc;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main, header { max-width: 1380px; margin-inline: auto; padding-inline: clamp(18px,4.5vw,78px); }
+    .mast { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; border-bottom: 1px solid var(--rule); }
+    .wordmark { font: 600 16px/1 Georgia, serif; letter-spacing: .23em; }
+    .mast a { color: var(--muted); font-size: .84rem; text-underline-offset: 4px; }
+    .title { display: flex; align-items: baseline; flex-wrap: wrap; gap: .4rem 1.5rem; margin: 28px 0 6px; }
+    h1,h2,p,figure { margin: 0; }
+    h1 { font: 600 clamp(2.8rem,5.5vw,5rem)/1.13 'AppleMyungjo','Apple SD Gothic Neo',serif; letter-spacing: -.07em; }
+    .english { color: var(--brass); font: italic clamp(1.55rem,3.2vw,3.1rem)/1.15 Baskerville,Georgia,serif; letter-spacing: -.045em; }
+    .lead { color: var(--muted); font-size: 1rem; word-break: keep-all; }
+    .spread { display: grid; grid-template-columns: minmax(0,1fr) minmax(300px,350px); gap: clamp(22px,3.8vw,58px); margin: 28px 0 40px; align-items: start; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; min-height: 32px; }
+    h2 { font-size: 1rem; font-weight: 650; }
+    .toggle { display: inline-flex; border: 1px solid var(--rule); padding: 2px; border-radius: 24px; }
+    button { color: inherit; background: transparent; font: inherit; cursor: pointer; touch-action: manipulation; }
+    .toggle button { border: 0; border-radius: 20px; padding: 7px 12px; font-size: .85rem; color: var(--muted); }
+    .toggle [aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+    button:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+    .scene { position: relative; overflow: hidden; isolation: isolate; background: #19252c; }
+    .scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .layers { position: absolute; inset: 0; }
+    :root[data-scene="ship"] .cabin-layers, :root[data-scene="cabin"] .ship-layers { display: none; }
+    .ship-impact { opacity: var(--ship-impact,1); clip-path: ellipse(var(--ship-rx,100%) var(--ship-ry,100%) at 54% 76.5%); }
+    .ship-after { opacity: var(--ship-after,0); }
+    .sample-head .ship-layers img { object-position: center 80%; }
+    .painting { aspect-ratio: 3/2; border: 1px solid var(--rule); }
+    /* Move the cup first and let the room respond after the pause. */
+    .contact { opacity: var(--cup,1); mask-image: linear-gradient(90deg,transparent 36%,#000 52%); }
+    .aftermath { opacity: var(--room,0); }
+    .keyframe { opacity: var(--strike,1); clip-path: inset(0 var(--clip-hit,0%) 0 0); }
+    .scene canvas { pointer-events: none; position: absolute; inset: 0; width: 100%; height: 100%; opacity: var(--brush,0); }
+    .scene-picker { display: inline-flex; gap: 4px; padding: 3px; border: 1px solid var(--rule); border-radius: 25px; margin-top: 20px; }
+    .scene-picker button { border: 0; border-radius: 20px; padding: 7px 13px; color: var(--muted); font-size: .85rem; }
+    .scene-picker [aria-pressed="true"] { color: var(--paper); background: var(--ink); }
+    .comparison { margin-top: 18px; border-top: 1px solid var(--rule); padding-top: 11px; color: var(--muted); font-size: .8rem; }
+    .comparison summary { cursor: pointer; }
+    .comparison-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-top: 12px; }
+    .comparison-grid button { text-align: left; border: 1px solid var(--rule); padding: 0 0 8px; overflow: hidden; border-radius: 8px; font-size: .8rem; }
+    .comparison-grid img { display: block; width: 100%; aspect-ratio: 3/2; object-fit: cover; margin-bottom: 7px; }
+    .comparison-grid span { padding-inline: 8px; }
+    .comparison-grid button:hover { border-color: var(--brass); }
+    details.archive { margin-top: 16px; font-size: .78rem; color: var(--muted); }
+    .archive summary { cursor: pointer; }
+    .archive a { display: inline-block; margin: 8px 16px 0 0; color: inherit; text-underline-offset: 3px; }
+    figure figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+    .caption { color: var(--muted); font-size: .88rem; }
+    .replay { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--rule); border-radius: 24px; padding: 8px 14px; font-size: .88rem; }
+    .replay:hover { border-color: var(--brass); }
+    .replay::before { content: ''; border-block: 4px solid transparent; border-left: 6px solid currentColor; }
+    .sample { border: 1px solid var(--card-line); border-radius: 25px; overflow: hidden; background: var(--frame); color: var(--card-ink); }
+    .sample-head { height: 178px; display: flex; align-items: end; }
+    .sample-head img { object-position: center 39%; }
+    .sample-head::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg,#0a121bc4,transparent 75%); }
+    .sample-head strong { position: relative; z-index: 2; padding: 0 19px 12px; color: #fffaf0; font-size: 2.1rem; letter-spacing: -.06em; }
+    .card { margin: 12px; border: 1px solid var(--card-line); border-radius: 18px; padding: 15px; background: var(--card); }
+    .card-title { font-size: .7rem; letter-spacing: .14em; font-weight: 700; color: var(--ring); }
+    .summary { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin: 14px 0 19px; }
+    .score { display: grid; place-items: center; width: 82px; height: 82px; flex: none; border-radius: 50%; background: conic-gradient(var(--ring) 82%,var(--ring-base) 82%); }
+    .score b { display: grid; place-items: center; width: 70px; height: 70px; border-radius: 50%; background: var(--card); font-size: 1.85rem; font-variant-numeric: tabular-nums; }
+    .condition strong { font-size: 1.05rem; }
+    .condition small,.chart-head small,.axis,.evidence dt { color: var(--card-muted); font-size: .76rem; }
+    .condition small { display: block; margin-top: 3px; }
+    .chart-head,.axis,.evidence { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .chart-head b { font-size: .83rem; }
+    .plot { width: 100%; height: 47px; display: block; margin-top: 6px; overflow: visible; }
+    .axis { font-variant-numeric: tabular-nums; }
+    .evidence { border-top: 1px solid var(--card-line); padding-top: 10px; margin: 11px 0 0; }
+    .evidence dd { font-size: .83rem; margin: 0; font-weight: 600; }
+    .sample-note { margin-top: 9px; color: var(--muted); font-size: .8rem; }
+    .palette { display: grid; grid-template-columns: repeat(4,1fr); gap: 9px; margin-top: 23px; }
+    .swatch { font-size: .76rem; color: var(--muted); }
+    .swatch::before { content: ''; display: block; height: 5px; margin-bottom: 7px; background: var(--pigment); box-shadow: inset 0 0 0 1px #81909b42; }
+    @media (max-width: 780px) {
+      .spread { grid-template-columns: 1fr; gap: 25px; margin-top: 24px; }
+      .sample-column { width: min(100%,402px); justify-self: center; }
+      .title { margin-top: 22px; }
+    }
+    @media (max-width: 360px) { .mast { min-height: 52px; } .toggle button { padding-inline: 9px; } }
+  </style>
+</head>
+<body>
+  <header><div class="mast"><span class="wordmark">DUNE</span><a href="../index.html">테마 맵으로</a></div></header>
+  <main>
+    <div class="scene-picker" role="group" aria-label="테마 장면"><button id="ship-scene" aria-pressed="true">붉은 항적</button><button id="cabin-scene" aria-pressed="false">정적을 가르는 손</button></div>
+    <div class="title"><h1 id="theme-name">붉은 항적</h1><span lang="en" class="english" id="theme-english">Crimson Wake</span></div>
+    <p class="lead" id="theme-lead">선수가 수면에 닿은 자리에서 진홍빛 파형이 한 번 퍼진다. 흰 물보라는 잠시 뒤에 남는다.</p>
+    <div class="spread">
+      <section aria-labelledby="art-title">
+        <div class="section-head">
+          <h2 id="art-title">장면 보기</h2>
+          <div class="toggle" role="group" aria-label="등장 연출 장면">
+            <button id="before" aria-pressed="false">직전</button><button id="impact" aria-pressed="true">충격</button><button id="after" aria-pressed="false">잔향</button>
+          </div>
+        </div>
+        <figure>
+          <div class="scene painting" role="img" aria-label="커다란 배의 선수에서 진홍빛 파형이 퍼지고 바다에 흰 물보라가 남는다">
+            <div class="layers ship-layers" aria-hidden="true"><img src="assets/pressure-line/ship-before.jpg" alt=""><img class="ship-impact" src="assets/pressure-line/ship-impact.jpg" alt=""><img class="ship-after" src="assets/pressure-line/ship-after.jpg" alt=""></div>
+            <div class="layers cabin-layers" aria-hidden="true"><img src="assets/pressure-line/cabin-before.jpg" alt=""><img class="contact" src="assets/pressure-line/cabin-after.jpg" alt=""><img class="aftermath" src="assets/pressure-line/cabin-after.jpg" alt=""><img class="keyframe" src="assets/pressure-line/cabin-impact.jpg" alt=""><canvas aria-hidden="true"></canvas></div>
+          </div>
+          <figcaption><span class="caption" id="frame-description">충격 · 선수에서 퍼지는 진홍빛 파형</span><button class="replay" id="replay">파형 재생</button></figcaption>
+        </figure>
+        <details class="comparison" id="compare"><summary>두 장면 나란히 보기</summary><div class="comparison-grid"><button type="button" data-select-scene="ship"><img src="assets/pressure-line/ship-impact.jpg" alt="큰 배 앞에서 펼쳐지는 붉은 파도"><span>붉은 항적 · 바다</span></button><button type="button" data-select-scene="cabin"><img src="assets/pressure-line/cabin-impact.jpg" alt="선장이 있는 선실을 가르는 붉은 충격파"><span>정적을 가르는 손 · 선실</span></button></div></details>
+        <details class="archive"><summary>이전 바다 시안</summary><a href="assets/pressure-line/before.jpg">직전 원화</a><a href="assets/pressure-line/after.jpg">여파 원화</a></details>
+      </section>
+      <section class="sample-column" aria-labelledby="sample-title">
+        <div class="section-head"><h2 id="sample-title">Today 적용 시안</h2><div class="toggle" role="group" aria-label="화면 모드">
+          <button id="light" aria-pressed="false">라이트</button><button id="dark" aria-pressed="true">다크</button>
+        </div></div>
+        <div class="sample">
+          <div class="scene sample-head">
+            <div class="layers ship-layers" aria-hidden="true"><img src="assets/pressure-line/ship-before.jpg" alt=""><img class="ship-impact" src="assets/pressure-line/ship-impact.jpg" alt=""><img class="ship-after" src="assets/pressure-line/ship-after.jpg" alt=""></div>
+            <div class="layers cabin-layers" aria-hidden="true"><img src="assets/pressure-line/cabin-before.jpg" alt=""><img class="contact" src="assets/pressure-line/cabin-after.jpg" alt=""><img class="aftermath" src="assets/pressure-line/cabin-after.jpg" alt=""><img class="keyframe" src="assets/pressure-line/cabin-impact.jpg" alt=""><canvas aria-hidden="true"></canvas></div>
+            <strong lang="en">Today</strong>
+          </div>
+          <div class="card">
+            <div class="card-title" lang="en">CONDITION</div>
+            <div class="summary"><div class="score" aria-label="컨디션 82점"><b aria-hidden="true">82</b></div><div class="condition"><strong>오늘의 컨디션</strong><small>14일 평균보다 4점 높아요</small></div></div>
+            <div class="chart-head"><b>컨디션 추세</b><small>최근 7일</small></div>
+            <svg class="plot" viewBox="0 0 264 47" preserveAspectRatio="none" role="img" aria-label="최근 7일 컨디션 73, 75, 72, 78, 77, 80, 82점">
+              <path d="M3 37 L46 31 L89 40 L132 22 L175 25 L218 16 L261 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="261" cy="10" r="2.9" fill="currentColor"/>
+            </svg>
+            <div class="axis"><span>11.25</span><span>오늘 · 82</span></div>
+            <dl class="evidence"><dt>14일 평균</dt><dd>78점</dd></dl>
+          </div>
+        </div>
+        <p class="sample-note">Today 상단 발췌 · 예시 데이터</p>
+        <div class="palette" aria-label="테마 팔레트">
+          <span class="swatch" style="--pigment:#101d27">남색 바다</span><span class="swatch" style="--pigment:#702b32">붉은 항적</span><span class="swatch" style="--pigment:#c13f3c">진홍</span><span class="swatch" style="--pigment:#e7d5b0">물보라·황동</span>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="assets/pressure-line/squall-effect.js"></script>
+  <script>
+    const root = document.documentElement;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const canvases = [...document.querySelectorAll('.cabin-layers canvas')];
+    const scenes = {
+      ship: {
+        title: '붉은 항적', english: 'Crimson Wake', lead: '선수가 수면에 닿은 자리에서 진홍빛 파형이 한 번 퍼진다. 흰 물보라는 잠시 뒤에 남는다.', replay: '파형 재생',
+        palette: [['#101d27','남색 바다'],['#702b32','붉은 항적'],['#c13f3c','진홍'],['#e7d5b0','물보라·황동']],
+        frames: {
+          before: { at: 0, text: '직전 · 고요한 바다 위에 멈춘 배', label: '인물 없는 어두운 바다 위에 커다란 배가 멈춰 있다' },
+          impact: { at: .39, text: '충격 · 선수에서 퍼지는 진홍빛 파형', label: '커다란 배의 선수가 수면에 닿은 자리에서 진홍빛 파형이 퍼진다' },
+          after: { at: 1, text: '잔향 · 갈라진 바다 위에 남은 흰 물보라', label: '진홍빛 파형이 지나간 바다 위에 흰 물보라가 남는다' }
+        }
+      },
+      cabin: {
+        title: '정적을 가르는 손', english: 'The Quiet Hand', lead: '잔이 탁자에 닿는다. 선장은 미소를 거두지 않는다.', replay: '충격파 재생',
+        palette: [['#201916','흑단'],['#54262b','붉은 옻칠'],['#a63838','진홍'],['#d7aa68','황동빛']],
+        frames: {
+          before: { at: 0, text: '직전 · 탁자 위에 잠깐 멈춘 잔', label: '선장이 미소를 띤 채 주석 잔을 들고 있고 두 선원이 이야기를 나눈다' },
+          impact: { at: .39, text: '충격 · 허공을 가르는 진홍빛 한 획', label: '선장이 잔을 내려놓은 순간 탁자 위 허공을 비스듬히 가르는 진홍빛 충격파' },
+          after: { at: 1, text: '잔향 · 기운 등불과 들린 해도', label: '등불이 한쪽으로 기울고 해도 끝이 들린다. 두 선원이 선장을 보고 있다' }
+        }
+      }
+    };
+    let playId = null;
+    let progress = scenes.ship.frames.impact.at;
+    let touched = false;
+    const fraction = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+    function paintCabin(t) {
+      progress = t;
+      const strike = fraction(t,.16,.225) * (1 - fraction(t,.45,.69));
+      root.style.setProperty('--cup', fraction(t,.095,.16));
+      root.style.setProperty('--room', fraction(t,.47,.73));
+      root.style.setProperty('--strike', strike);
+      const unrevealed = (1 - fraction(t,.16,.34)) ** 3;
+      root.style.setProperty('--clip-hit', (100 * unrevealed) + '%');
+      // The painted impact takes over exactly when the moving brush reaches full width.
+      root.style.setProperty('--brush', 0.16 * (1 - strike) * (1 - fraction(t,.49,.78)));
+      for (const canvas of canvases) window.drawCabinImpact(canvas,t);
+    }
+    function paintShip(t) {
+      progress = t;
+      // A single fast expansion starts at the prow; foam arrives only after the impact holds.
+      const radius = fraction(t,.12,.34) ** .55;
+      root.style.setProperty('--ship-rx', (radius * 120) + '%');
+      root.style.setProperty('--ship-ry', (radius * 120) + '%');
+      root.style.setProperty('--ship-impact', 1 - fraction(t,.53,.77));
+      root.style.setProperty('--ship-after', fraction(t,.65,.91));
+    }
+    function paint(t) { (root.dataset.scene === 'cabin' ? paintCabin : paintShip)(t); }
+    function select(name) {
+      if (root.dataset.frame === name && document.getElementById(name).getAttribute('aria-pressed') === 'true') return;
+      root.dataset.frame = name;
+      for (const id of Object.keys(scenes.ship.frames)) document.getElementById(id).setAttribute('aria-pressed', String(id === name));
+      document.getElementById('frame-description').textContent = scenes[root.dataset.scene].frames[name].text;
+      document.querySelector('.painting').setAttribute('aria-label', scenes[root.dataset.scene].frames[name].label);
+    }
+    function stop() {
+      if (playId !== null) cancelAnimationFrame(playId);
+      playId = null;
+    }
+    function seek(t, scene = root.dataset.scene) {
+      stop();
+      touched = true;
+      if (scene !== root.dataset.scene) setScene(scene);
+      const position = Math.min(1,Math.max(0,Number(t) || 0));
+      select(position < .16 ? 'before' : position < .56 ? 'impact' : 'after');
+      paint(position);
+    }
+    window.seekCabinScene = t => seek(t,'cabin');
+    window.seekShipScene = t => seek(t,'ship');
+    function setScene(scene, updateURL = true) {
+      stop();
+      if (updateURL) touched = true;
+      if (!scenes[scene]) scene = 'ship';
+      root.dataset.scene = scene;
+      const data = scenes[scene];
+      document.title = data.title + ' · DUNE 테마 시안';
+      document.getElementById('theme-name').textContent = data.title;
+      document.getElementById('theme-english').textContent = data.english;
+      document.getElementById('theme-lead').textContent = data.lead;
+      document.getElementById('replay').textContent = data.replay;
+      for (const id of Object.keys(scenes)) document.getElementById(id + '-scene').setAttribute('aria-pressed', String(id === scene));
+      document.querySelectorAll('.palette .swatch').forEach((swatch, index) => {
+        swatch.style.setProperty('--pigment', data.palette[index][0]);
+        swatch.textContent = data.palette[index][1];
+      });
+      root.dataset.frame = '';
+      select('impact');
+      paint(data.frames.impact.at);
+      if (updateURL) {
+        const url = new URL(location.href);
+        if (scene === 'ship') url.searchParams.delete('scene');
+        else url.searchParams.set('scene',scene);
+        history.replaceState(null,'',url);
+      }
+    }
+    function replay() {
+      stop();
+      if (reduced.matches) { seek(scenes[root.dataset.scene].frames.impact.at); return; }
+      const start = performance.now();
+      function tick(now) {
+        const t = fraction(now, start, start + 1200);
+        select(t < .16 ? 'before' : t < .56 ? 'impact' : 'after');
+        paint(t);
+        playId = t < 1 ? requestAnimationFrame(tick) : null;
+      }
+      tick(start);
+    }
+    for (const name of Object.keys(scenes.ship.frames)) {
+      document.getElementById(name).onclick = () => seek(scenes[root.dataset.scene].frames[name].at);
+    }
+    for (const name of Object.keys(scenes)) document.getElementById(name + '-scene').onclick = () => setScene(name);
+    for (const button of document.querySelectorAll('[data-select-scene]')) button.onclick = () => setScene(button.dataset.selectScene);
+    document.getElementById('replay').onclick = () => { touched = true; replay(); };
+    for (const id of ['light','dark']) document.getElementById(id).onclick = () => {
+      root.dataset.appearance = id;
+      for (const mode of ['light','dark']) document.getElementById(mode).setAttribute('aria-pressed', String(id === mode));
+    };
+    reduced.addEventListener('change', () => { if (reduced.matches && playId !== null) seek(scenes[root.dataset.scene].frames.impact.at); });
+    new ResizeObserver(() => paint(progress)).observe(document.querySelector('main'));
+    const requested = new URLSearchParams(location.search).get('scene');
+    setScene(requested === 'cabin' ? 'cabin' : 'ship', false);
+    const activeImages = [...document.querySelectorAll('.painting .' + root.dataset.scene + '-layers img')];
+    Promise.all(activeImages.map(image => image.decode()))
+      .then(() => { if (!touched) replay(); }).catch(() => {});
+  </script>
+</body>
+</html>

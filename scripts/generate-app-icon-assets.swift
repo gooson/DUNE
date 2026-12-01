@@ -52,6 +52,8 @@ private let themes = [
     ThemePalette(theme: "contourAtlas", palette: "moss-jade"),
     ThemePalette(theme: "waterLilies", palette: "violet-mint"),
     ThemePalette(theme: "patisserie", palette: "rose-cream"),
+    ThemePalette(theme: "crimsonWake", palette: "crimson-brass"),
+    ThemePalette(theme: "quietHand", palette: "oxblood-amber"),
 ]
 
 private func rgb(_ hex: String) throws -> [Double] {

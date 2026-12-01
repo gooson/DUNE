@@ -7,6 +7,12 @@ status: complete
 
 # DUNE 테마 앱 적용 맵
 
+## 2026-12-01 · 두 항해 테마 추가
+
+Crimson Wake (`crimsonWake`, 붉은 항적)와 The Quiet Hand (`quietHand`, 정적을 가르는 손)는 기존 아홉 선택값과 별도로 저장되는 테마 식별자다. [두 방향의 원화 연구](themes/pressure-line-direction.html)는 브라우저 시안으로 보존하고, [11개 비교](themes/artist-editions.html)에서 밝음·어두움 네 탭과 공통 상세의 표현을 볼 수 있다. 두 테마는 [화면 배치 계약](../layout-map/maritime-theme-editions.md)에 따라 제목 뒤의 정지 원화와 한 번만 재생되는 무음 장면을 사용한다. 의미를 가진 건강 상태색과 값·조작의 가독성은 테마 장식보다 우선한다.
+
+[실제 캡처 등록 상태](../phone-design-map/actual/maritime-theme-2026-12-01/index.html)는 기기·화면·밝기별 원본과 검사 결과를 추적한다. iPhone S01 선택·재진입 라이트·다크, T03·T04 라이트·다크와 A01·H01·L01 라이트, iPad S01·T03·T04·A01·H01·L01 라이트, Watch Home·All Exercises·Workout의 네이티브 화면을 출처별로 등록했다. Duo 접힘의 활성 LCD와 펼침의 활성 LCD-1 라이트 여섯 화면씩도 등록했다. iPhone 다크 A01·H01·L01은 캡처 대기다. A02·W28·H02·T06·L08 등 다른 상세는 공용 배경 렌더러 적용 대상이지만 이 갤러리에서 개별 화면을 촬영한 것은 아니다. 브라우저 시안 및 기존 아홉 테마의 PNG를 새 테마의 네이티브 증거로 취급하지 않는다.
+
 ## 2026-11-19 · 아홉 작가 테마
 
 iOS 설정에서 Dune, Ocean, Forest, Sakura, Arctic, Solar, Contour, Water Lilies, Pâtisserie를 선택한다. 각 테마는 팔레트 JSON, 정지 원화 JPG와 무음 반복 MP4를 앱 번들에서 읽는다. Today·Activity·Wellness·Life는 네이티브 제목 뒤에 원화를 그린다. Forest와 Ocean의 기존 카드 장식 영역은 새 원화를 사용할 때 본문 폭으로 돌아간다. [아홉 작가 테마 방향 시안](themes/artist-editions.html)

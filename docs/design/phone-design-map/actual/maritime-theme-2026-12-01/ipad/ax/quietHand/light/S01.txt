@@ -1,0 +1,137 @@
+Attributes: Application, 0x109ddb840, pid: 55772, label: 'DUNE'
+Element subtree:
+ →Application, 0x109ddb840, pid: 55772, label: 'DUNE'
+    Window (Main), 0x109dd9cc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x109dda1c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x109dda080, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x109dda440, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x109dda300, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x109dda800, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x109dd9b80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x109dd9f40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x109dd9e00, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x109ddb200, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x109dda940, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        Other, 0x109dda6c0, {{0.0, 32.0}, {1032.0, 1344.0}}
+                          Other, 0x109ddabc0, {{0.0, 32.0}, {1032.0, 1344.0}}
+                            Other, 0x109dda580, {{0.0, 32.0}, {1032.0, 1344.0}}
+                              Other, 0x109ddbc00, {{0.0, 32.0}, {1032.0, 1344.0}}
+                                Other, 0x109ddbd40, {{0.0, 32.0}, {1032.0, 1344.0}}
+                                  Other, 0x109ddbac0, {{0.0, 32.0}, {1032.0, 1344.0}}
+                                    Other, 0x109ddaa80, {{0.0, 32.0}, {1032.0, 1344.0}}
+                                      Other, 0x109ddbe80, {{0.0, 32.0}, {1032.0, 1344.0}}
+                                        NavigationBar, 0x109ddb340, {{0.0, 86.0}, {1032.0, 54.0}}, identifier: 'Settings'
+                                          Button, 0x109ddad00, {{10.0, 86.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Today'
+                                          StaticText, 0x109ddb480, {{482.5, 97.5}, {66.5, 21.0}}, label: 'Settings'
+                                        Other, 0x109ddaf80, {{0.0, 32.0}, {1032.0, 1344.0}}
+                                          Other, 0x109ddb0c0, {{0.0, 32.0}, {1032.0, 1344.0}}
+                                            Other, 0x114cc2080, {{0.0, 32.0}, {1032.0, 1344.0}}
+                                              Other, 0x114cc30c0, {{0.0, 32.0}, {1032.0, 1344.0}}
+                                                ScrollView, 0x114cc0280, {{0.0, 32.0}, {340.0, 1344.0}}, identifier: 'settings-hub-home'
+                                                  Other, 0x114cc2f80, {{0.0, 32.0}, {340.0, 1344.0}}
+                                                    Other, 0x114cc3200, {{0.0, 32.0}, {340.0, 148.0}}
+                                                  Other, 0x114cc0dc0, {{0.0, 32.0}, {340.0, 1344.0}}
+                                                  Other, 0x114cc26c0, {{0.0, 140.0}, {340.0, 602.5}}
+                                                    StaticText, 0x114cc03c0, {{16.0, 151.8}, {96.5, 20.5}}, label: 'Appearance'
+                                                    Button, 0x114cc2d00, {{280.0, 140.0}, {44.0, 44.0}}, identifier: 'settings-hub-search', label: 'Search Settings'
+                                                    Button, 0x114cc2e40, {{16.0, 196.0}, {308.0, 176.5}}, identifier: 'settings-section-appearance', label: 'Change theme, current The Quiet Hand'
+                                                      Image, 0x114cc08c0, {{16.0, 128.0}, {308.0, 229.5}}
+                                                      StaticText, 0x114cc0500, {{28.0, 322.0}, {82.0, 14.5}}, label: 'Current theme'
+                                                      StaticText, 0x114cc0140, {{28.0, 340.5}, {143.0, 24.0}}, label: 'The Quiet Hand'
+                                                      StaticText, 0x114cc2a80, {{205.0, 336.0}, {85.5, 14.5}}, label: 'Change theme'
+                                                      Image, 0x114cc2bc0, {{297.0, 338.0}, {6.5, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                                    Button, 0x114cc2300, {{16.0, 384.5}, {308.0, 44.0}}, identifier: 'settings-row-app-icon', label: 'App Icon, Interleave'
+                                                      Image, 0x114cc1b80, {{16.0, 390.5}, {32.0, 32.0}}, label: 'AppIconPreview-interleave-quietHand'
+                                                      StaticText, 0x114cc17c0, {{60.0, 396.2}, {70.5, 20.5}}, label: 'App Icon'
+                                                      StaticText, 0x114cc1900, {{223.5, 397.5}, {67.0, 18.0}}, label: 'Interleave'
+                                                      Image, 0x114cc1e00, {{317.0, 401.0}, {6.5, 11.0}}, identifier: 'chevron.forward', label: 'Forward'
+                                                    Button, 0x114cc1cc0, {{28.0, 453.0}, {284.0, 52.0}}, identifier: 'settings-hub-workout', label: 'Workout Settings, Rest time and exercise defaults'
+                                                      Image, 0x114cc1a40, {{29.5, 473.0}, {21.0, 12.5}}, identifier: 'dumbbell', label: 'Dumbbell Weight'
+                                                      StaticText, 0x114cc2580, {{64.0, 460.5}, {138.0, 20.5}}, label: 'Workout Settings'
+                                                      StaticText, 0x114cc2440, {{64.0, 483.0}, {176.5, 14.5}}, label: 'Rest time and exercise defaults'
+                                                      Image, 0x114cc3c00, {{305.0, 473.5}, {6.5, 11.0}}, identifier: 'chevron.forward', label: 'Forward'
+                                                    Button, 0x114cc21c0, {{28.0, 505.5}, {284.0, 52.0}}, identifier: 'settings-hub-alerts', label: 'Notifications & Briefing, Health alerts and bedtime reminders'
+                                                      Image, 0x114cc1040, {{32.0, 523.0}, {16.0, 17.5}}, identifier: 'bell', label: 'Notifications'
+                                                      StaticText, 0x1067b7700, {{64.0, 513.0}, {184.0, 20.5}}, label: 'Notifications & Briefing'
+                                                      StaticText, 0x106678f00, {{64.0, 535.5}, {206.0, 14.5}}, label: 'Health alerts and bedtime reminders'
+                                                      Image, 0x114201180, {{305.0, 526.0}, {6.5, 11.0}}, identifier: 'chevron.forward', label: 'Forward'
+                                                    Button, 0x1142003c0, {{28.0, 558.0}, {284.0, 52.0}}, identifier: 'settings-hub-privacy', label: 'Data & Privacy, iCloud sync and permissions'
+                                                      Image, 0x1142012c0, {{34.0, 575.0}, {14.0, 18.5}}, identifier: 'hand.raised', label: 'Block'
+                                                      StaticText, 0x114201400, {{64.0, 565.5}, {116.0, 20.5}}, label: 'Data & Privacy'
+                                                      StaticText, 0x114200dc0, {{64.0, 588.0}, {162.0, 14.5}}, label: 'iCloud sync and permissions'
+                                                      Image, 0x114200780, {{305.0, 578.5}, {6.5, 11.0}}, identifier: 'chevron.forward', label: 'Forward'
+                                                    Button, 0x114200a00, {{28.0, 610.5}, {284.0, 52.0}}, identifier: 'settings-hub-about', label: 'App Information, What's new and version'
+                                                      Image, 0x114200500, {{31.5, 628.0}, {17.0, 17.0}}, identifier: 'info.circle', label: 'Info'
+                                                      StaticText, 0x114200640, {{64.0, 618.0}, {128.5, 20.5}}, label: 'App Information'
+                                                      StaticText, 0x114200000, {{64.0, 640.5}, {135.0, 14.5}}, label: 'What's new and version'
+                                                      Image, 0x114200140, {{305.0, 631.0}, {6.5, 11.0}}, identifier: 'chevron.forward', label: 'Forward'
+                                                    Button, 0x114200b40, {{16.0, 674.5}, {308.0, 52.0}}, identifier: 'settings-hub-mockData', label: 'Mock Data'
+                                                      StaticText, 0x1142008c0, {{16.0, 674.5}, {308.0, 52.0}}, label: 'Mock Data'
+                                                      Image, 0x114200c80, {{19.5, 691.5}, {17.0, 18.5}}, identifier: 'shippingbox', label: 'Box'
+                                                      Image, 0x114201540, {{317.0, 695.0}, {6.5, 11.0}}, identifier: 'chevron.forward', label: 'Forward'
+                                                  Other, 0x114201040, {{307.0, 140.0}, {30.0, 1236.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                    Other, 0x114200280, {{334.0, 756.5}, {3.0, 616.5}}
+                                                  Other, 0x114200f00, {{307.0, 140.0}, {30.0, 1236.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                    Other, 0x114201e00, {{334.0, 756.5}, {3.0, 616.5}}
+                                                Button, 0x114201cc0, {{356.5, 142.0}, {44.0, 44.0}}, identifier: 'settings-detail-back', label: 'Go Back'
+                                                StaticText, 0x115689400, {{408.5, 150.8}, {83.0, 26.5}}, label: 'Themes'
+                                                ScrollView, 0x1156892c0, {{340.5, 188.0}, {691.5, 1188.0}}, identifier: 'settings-theme-gallery'
+                                                  Other, 0x11568abc0, {{340.5, 188.0}, {691.5, 962.0}}
+                                                    Other, 0x115688640, {{372.5, 204.0}, {628.0, 929.0}}
+                                                      Button, 0x11568a300, {{372.5, 204.0}, {204.0, 220.5}}, identifier: 'settings-theme-desertWarm', label: 'Desert Warm'
+                                                        Image, 0x115689540, {{231.5, 204.0}, {485.5, 194.5}}
+                                                        StaticText, 0x115689180, {{372.5, 204.0}, {204.0, 220.5}}, label: 'Desert Warm'
+                                                      Button, 0x11568b700, {{584.5, 204.0}, {204.0, 220.5}}, identifier: 'settings-theme-oceanCool', label: 'Ocean Cool'
+                                                        Image, 0x115689900, {{443.5, 204.0}, {485.5, 194.5}}
+                                                        StaticText, 0x1156888c0, {{584.5, 204.0}, {204.0, 220.5}}, label: 'Ocean Cool'
+                                                      Button, 0x11568a6c0, {{796.5, 204.0}, {204.0, 220.5}}, identifier: 'settings-theme-forestGreen', label: 'Forest Green'
+                                                        Image, 0x11568b480, {{655.5, 204.0}, {485.5, 194.5}}
+                                                        StaticText, 0x11568a080, {{796.5, 204.0}, {204.0, 220.5}}, label: 'Forest Green'
+                                                      Button, 0x1156897c0, {{372.5, 440.5}, {204.0, 220.0}}, identifier: 'settings-theme-sakuraCalm', label: 'Sakura Calm'
+                                                        Image, 0x11568bc00, {{231.5, 440.5}, {485.5, 194.0}}
+                                                        StaticText, 0x11568af80, {{372.5, 440.5}, {204.0, 220.0}}, label: 'Sakura Calm'
+                                                      Button, 0x115689a40, {{584.5, 440.5}, {204.0, 220.0}}, identifier: 'settings-theme-arcticDawn', label: 'Arctic Dawn'
+                                                        Image, 0x11568b840, {{443.5, 440.5}, {485.5, 194.0}}
+                                                        StaticText, 0x11568a800, {{584.5, 440.5}, {204.0, 220.0}}, label: 'Arctic Dawn'
+                                                      Button, 0x115689f40, {{796.5, 440.5}, {204.0, 220.0}}, identifier: 'settings-theme-solarPop', label: 'Solar Pop'
+                                                        Image, 0x115688a00, {{655.5, 440.5}, {485.5, 194.0}}
+                                                        StaticText, 0x115688c80, {{796.5, 440.5}, {204.0, 220.0}}, label: 'Solar Pop'
+                                                      Button, 0x11568bd40, {{372.5, 676.5}, {204.0, 220.5}}, identifier: 'settings-theme-contourAtlas', label: 'Contour Atlas'
+                                                        Image, 0x115688f00, {{231.5, 676.5}, {485.5, 194.5}}
+                                                        StaticText, 0x115689040, {{372.5, 676.5}, {204.0, 220.5}}, label: 'Contour Atlas'
+                                                      Button, 0x115688b40, {{584.5, 676.5}, {204.0, 220.5}}, identifier: 'settings-theme-waterLilies', label: 'Water Lilies'
+                                                        Image, 0x1156883c0, {{443.5, 676.5}, {485.5, 194.5}}
+                                                        StaticText, 0x11568ad00, {{584.5, 676.5}, {204.0, 220.5}}, label: 'Water Lilies'
+                                                      Button, 0x11568b200, {{796.5, 676.5}, {204.0, 220.5}}, identifier: 'settings-theme-patisserie', label: 'Pâtisserie'
+                                                        Image, 0x11568b980, {{655.5, 676.5}, {485.5, 194.5}}
+                                                        StaticText, 0x11568a580, {{796.5, 676.5}, {204.0, 220.5}}, label: 'Pâtisserie'
+                                                      Button, 0x11568a440, {{372.5, 913.0}, {204.0, 220.0}}, identifier: 'settings-theme-crimsonWake', label: 'Crimson Wake'
+                                                        Image, 0x115688dc0, {{325.0, 913.0}, {295.0, 194.0}}
+                                                        StaticText, 0x11568b340, {{372.5, 913.0}, {204.0, 220.0}}, label: 'Crimson Wake'
+                                                      Button, 0x11568b5c0, {{584.5, 913.0}, {204.0, 220.0}}, identifier: 'settings-theme-quietHand', label: 'The Quiet Hand', Selected
+                                                        Image, 0x11568bac0, {{538.0, 913.0}, {294.0, 194.0}}
+                                                        Image, 0x115689e00, {{759.0, 1077.5}, {20.0, 20.0}}, identifier: 'checkmark.circle.fill', label: 'Selected', Selected
+                                                        StaticText, 0x115689680, {{584.2, 1115.1}, {111.5, 18.0}}, label: 'The Quiet Hand'
+                                                  Other, 0x11568a1c0, {{999.0, 188.0}, {30.0, 1158.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                    Other, 0x11568b0c0, {{1026.0, 505.0}, {3.0, 842.5}}
+                                                  Other, 0x11568be80, {{999.0, 188.0}, {30.0, 1158.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                    Other, 0x11568ae40, {{1026.0, 505.0}, {3.0, 842.5}}
+                                        Toolbar, 0x11568a940, {{0.0, 32.0}, {1032.0, 1344.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                          Other, 0x115688780, {{0.0, 32.0}, {1032.0, 1344.0}}
+                                Toolbar, 0x11568aa80, {{0.0, 32.0}, {1032.0, 1344.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                  Other, 0x115688500, {{0.0, 32.0}, {1032.0, 1344.0}}
+                            Other, 0x109df8000, {{0.0, 32.0}, {1032.0, 1344.0}}
+                              Other, 0x109df8140, {{0.0, 32.0}, {1032.0, 1344.0}}
+                Other, 0x109df8280, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x109df83c0, {{0.0, 32.0}, {1032.0, 1324.0}}
+              Other, 0x109df8500, {{516.0, 694.0}, {0.0, 0.0}}
+    Window, 0x109df8640, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x109df8780, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x109df88c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x109ddb840, pid: 55772, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x109df8a00, pid: 55772, label: 'DUNE'
+  }

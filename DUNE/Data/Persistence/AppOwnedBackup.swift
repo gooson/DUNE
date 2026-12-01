@@ -48,7 +48,7 @@ enum AppOwnedBackup {
     private static let driveChoices = [
         DriveChoice(defaultsKey: AppTheme.storageKey, values: [
             AppTheme.desertWarm, .oceanCool, .forestGreen, .sakuraCalm, .arcticDawn, .solarPop,
-            .contourAtlas, .waterLilies, .patisserie,
+            .contourAtlas, .waterLilies, .patisserie, .crimsonWake, .quietHand,
         ].map(\.rawValue)),
         DriveChoice(defaultsKey: AppIconStyle.storageKey, values: [AppIconStyle.interleave, .ocean, .flow].map(\.rawValue)),
         DriveChoice(defaultsKey: Settings.unitKey, values: [WeightUnit.kg, .lb].map(\.rawValue)),

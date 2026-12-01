@@ -191,6 +191,7 @@ struct TabWaveBackground: View {
                 case .contourAtlas: ContourBackground(style: .tab)
                 case .waterLilies: WaterLiliesTabWaveBackground()
                 case .patisserie: Color("PatisserieBackground")
+                case .crimsonWake, .quietHand: Color(theme.themedAssetName(defaultAsset: "CardBackground", variantSuffix: "Background"))
                 }
             }
         }
@@ -221,6 +222,7 @@ struct DetailWaveBackground: View {
                 case .contourAtlas: ContourBackground(style: .detail)
                 case .waterLilies: WaterLiliesDetailWaveBackground()
                 case .patisserie: Color("PatisserieBackground")
+                case .crimsonWake, .quietHand: Color(theme.themedAssetName(defaultAsset: "CardBackground", variantSuffix: "Background"))
                 }
             }
         }
@@ -259,15 +261,18 @@ private struct HingeBrandBackground: ViewModifier {
 /// repeatForever layers and starts a complete static scene without touching
 /// the surrounding screen's navigation, data, or input state.
 private struct AmbientScenePlayback: ViewModifier {
+    @Environment(\.appTheme) private var theme
     @Environment(\.waveReducedMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
 
     private var isPaused: Bool { reduceMotion || scenePhase != .active }
 
     func body(content: Content) -> some View {
+        let holdsFinalFrame = ArtistThemeEdition.forTheme(theme)?.playsOnce == true
         content
             .environment(\.waveAnimationEnabled, !isPaused)
-            .id(isPaused)
+            // Keep the consumed state of a one-shot when the app resumes.
+            .id(isPaused && !holdsFinalFrame)
     }
 }
 
@@ -292,6 +297,7 @@ struct SheetWaveBackground: View {
                 case .contourAtlas: ContourBackground(style: .sheet)
                 case .waterLilies: WaterLiliesSheetWaveBackground()
                 case .patisserie: Color("PatisserieBackground")
+                case .crimsonWake, .quietHand: Color(theme.themedAssetName(defaultAsset: "CardBackground", variantSuffix: "Background"))
                 }
             }
         }

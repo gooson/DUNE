@@ -17,6 +17,8 @@ struct AppThemeTests {
         #expect(AppTheme.contourAtlas.rawValue == "contourAtlas")
         #expect(AppTheme.waterLilies.rawValue == "waterLilies")
         #expect(AppTheme.patisserie.rawValue == "patisserie")
+        #expect(AppTheme.crimsonWake.rawValue == "crimsonWake")
+        #expect(AppTheme.quietHand.rawValue == "quietHand")
     }
 
     @Test("Codable round-trip preserves identity")
@@ -30,7 +32,7 @@ struct AppThemeTests {
 
     @Test("CaseIterable includes all themes")
     func allCases() {
-        #expect(AppTheme.allCases.count == 9)
+        #expect(AppTheme.allCases.count == 11)
         #expect(AppTheme.allCases.contains(.desertWarm))
         #expect(AppTheme.allCases.contains(.oceanCool))
         #expect(AppTheme.allCases.contains(.forestGreen))
@@ -40,6 +42,8 @@ struct AppThemeTests {
         #expect(AppTheme.allCases.contains(.contourAtlas))
         #expect(AppTheme.allCases.contains(.waterLilies))
         #expect(AppTheme.allCases.contains(.patisserie))
+        #expect(AppTheme.allCases.contains(.crimsonWake))
+        #expect(AppTheme.allCases.contains(.quietHand))
     }
 
     @Test("Init from unknown rawValue returns nil")
@@ -67,11 +71,13 @@ struct AppThemeTests {
         #expect(AppTheme.contourAtlas.assetPrefix == "Contour")
         #expect(AppTheme.waterLilies.assetPrefix == "Lily")
         #expect(AppTheme.patisserie.assetPrefix == "Patisserie")
+        #expect(AppTheme.crimsonWake.assetPrefix == "CrimsonWake")
+        #expect(AppTheme.quietHand.assetPrefix == "QuietHand")
     }
 
     @Test("usesGlassBorder returns true for glass-border themes")
     func glassBorderThemes() {
-        let glassThemes: [AppTheme] = [.sakuraCalm, .arcticDawn, .solarPop, .waterLilies, .patisserie]
+        let glassThemes: [AppTheme] = [.sakuraCalm, .arcticDawn, .solarPop, .waterLilies, .patisserie, .crimsonWake, .quietHand]
         let plainThemes: [AppTheme] = [.desertWarm, .oceanCool, .forestGreen, .contourAtlas]
 
         for theme in glassThemes {
@@ -98,6 +104,14 @@ struct AppThemeTests {
     func patisseriePersistence() {
         #expect(AppTheme.resolvedTheme(fromPersistedRawValue: " patisserie ") == .patisserie)
         #expect(AppTheme.normalizedRawValue(fromPersistedRawValue: "patisserie") == "patisserie")
+    }
+
+    @Test("Maritime themes survive persisted-value normalization")
+    func maritimePersistence() {
+        for theme in [AppTheme.crimsonWake, .quietHand] {
+            #expect(AppTheme.resolvedTheme(fromPersistedRawValue: " \(theme.rawValue) ") == theme)
+            #expect(AppTheme.normalizedRawValue(fromPersistedRawValue: theme.rawValue) == theme.rawValue)
+        }
     }
 
     @Test("Every selectable theme has a bundled artist edition")
@@ -142,6 +156,19 @@ struct AppThemeTests {
             for suffix in suffixes {
                 let name = theme.themedAssetName(defaultAsset: defaultNames[suffix] ?? suffix, variantSuffix: suffix)
                 #expect(UIColor(named: name) != nil, "Missing asset for \(theme.rawValue): \(name)")
+            }
+        }
+    }
+
+    @Test("Maritime accent remains readable on its card surface")
+    @MainActor
+    func maritimeAccentContrast() throws {
+        for prefix in ["CrimsonWake", "QuietHand"] {
+            for style in [UIUserInterfaceStyle.light, .dark] {
+                let traits = UITraitCollection(userInterfaceStyle: style)
+                let accent = try #require(UIColor(named: "\(prefix)Accent")).resolvedColor(with: traits)
+                let card = try #require(UIColor(named: "\(prefix)CardBackground")).resolvedColor(with: traits)
+                #expect(contrast(accent, on: card) >= 4.5, "\(prefix) accent must remain readable in \(style)")
             }
         }
     }

@@ -7,6 +7,15 @@ import Testing
 @MainActor
 @Suite("Artist theme editions")
 struct ArtistThemeEditionTests {
+    @Test func maritimeEditionsAreSingleShotAndKeepTheirBannerSubjectsInView() throws {
+        for theme in [AppTheme.crimsonWake, .quietHand] {
+            let edition = try #require(ArtistThemeEdition.forTheme(theme))
+            #expect(edition.playsOnce)
+            #expect((0.5...0.8).contains(edition.focalPoint.y))
+        }
+        #expect(ArtistThemeEdition.forTheme(.oceanCool)?.playsOnce == false)
+    }
+
     @Test func motionRequiresAVisibleActiveSurface() {
         #expect(ArtistThemeBackground.playsMotion(visible: true, phase: .active, reduced: false, lowPower: false))
         #expect(!ArtistThemeBackground.playsMotion(visible: false, phase: .active, reduced: false, lowPower: false))
@@ -16,8 +25,63 @@ struct ArtistThemeEditionTests {
         #expect(!ArtistThemeBackground.playsMotion(visible: true, phase: .active, reduced: false, lowPower: true))
     }
 
-    @Test func auroraLoopStartsDisconnectedFromSystemAudio() async throws {
-        let edition = try #require(ArtistThemeEdition.forTheme(.arcticDawn))
+    @Test(arguments: [false, true])
+    func maritimeOneShotDoesNotRestartAfterPause(_ reduceMotionPause: Bool) async throws {
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        let theme = AppTheme.quietHand
+        let host = UIHostingController(rootView: maritimeBackground(theme: theme, phase: .active, reduced: false))
+        window.rootViewController = host
+        window.isHidden = false
+        defer { window.isHidden = true }
+
+        // The live SwiftUI background must mount the representable before the pause.
+        let deadline = ContinuousClock.now.advanced(by: .seconds(5))
+        while artistPlayer(in: host.view) == nil && ContinuousClock.now < deadline {
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        let firstPlayer = try #require(artistPlayer(in: host.view))
+        #expect(firstPlayer.layer is AVPlayerLayer)
+
+        host.rootView = maritimeBackground(
+            theme: theme,
+            phase: reduceMotionPause ? .active : .inactive,
+            reduced: reduceMotionPause
+        )
+        let pauseDeadline = ContinuousClock.now.advanced(by: .seconds(5))
+        while artistPlayer(in: host.view) != nil && ContinuousClock.now < pauseDeadline {
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        #expect(artistPlayer(in: host.view) == nil)
+        try await Task.sleep(for: .milliseconds(50))
+
+        host.rootView = maritimeBackground(theme: theme, phase: .active, reduced: false)
+        let resumeDeadline = ContinuousClock.now.advanced(by: .milliseconds(300))
+        while artistPlayer(in: host.view) == nil && ContinuousClock.now < resumeDeadline {
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        #expect(artistPlayer(in: host.view) == nil,
+                "The one-shot must stay consumed after \(reduceMotionPause ? "Reduce Motion" : "scene inactivity")")
+    }
+
+    private func maritimeBackground(theme: AppTheme, phase: ScenePhase, reduced: Bool) -> some View {
+        TabWaveBackground()
+            .environment(\.appTheme, theme)
+            .environment(\.scenePhase, phase)
+            .environment(\.waveAnimationEnabled, !reduced)
+    }
+
+    private func artistPlayer(in view: UIView) -> ArtistPlayerView? {
+        if let player = view as? ArtistPlayerView { return player }
+        for child in view.subviews {
+            if let player = artistPlayer(in: child) { return player }
+        }
+        return nil
+    }
+
+    @Test(arguments: [AppTheme.arcticDawn, .crimsonWake, .quietHand])
+    func artworkPlaysSilentlyAndRespectsItsEndBehavior(_ theme: AppTheme) async throws {
+        let edition = try #require(ArtistThemeEdition.forTheme(theme))
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let window = UIWindow(windowScene: scene)
         let host = UIViewController()
@@ -32,7 +96,7 @@ struct ArtistThemeEditionTests {
         }
         defer { observation.invalidate() }
 
-        view.configure(url: edition.movieURL)
+        view.configure(url: edition.movieURL, playsOnce: edition.playsOnce)
         host.view.addSubview(view)
         view.removeFromSuperview()
         host.view.addSubview(view)
@@ -48,6 +112,14 @@ struct ArtistThemeEditionTests {
         #expect(layer.isReadyForDisplay)
         #expect(player.currentTime().seconds > 0)
         #expect(attachments.withLock { $0 } == 1)
+        if edition.playsOnce {
+            let duration = try await AVURLAsset(url: edition.movieURL).load(.duration)
+            while ContinuousClock.now < deadline && player.timeControlStatus != .paused {
+                try await Task.sleep(for: .milliseconds(20))
+            }
+            #expect(player.timeControlStatus == .paused)
+            #expect(abs(player.currentTime().seconds - duration.seconds) < 0.08)
+        }
     }
 
     @Test("Positive score changes and primary actions remain readable on their opaque fills")
@@ -89,7 +161,8 @@ struct ArtistThemeEditionTests {
             let duration = try await movie.load(.duration)
             #expect(videos.count == 1)
             #expect(audio.isEmpty)
-            #expect(duration.seconds >= 3)
+            #expect(duration.seconds >= (edition.playsOnce ? 1.15 : 3))
+            if edition.playsOnce { #expect(duration.seconds <= 1.3) }
         }
     }
 
