@@ -447,7 +447,12 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         let configuration = LaunchConfiguration(
             resetState: true,
             scenario: .responsiveLayout,
-            additionalArguments: ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR", "--ui-watch-running-distance"]
+            additionalArguments: [
+                "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR",
+                "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryL",
+                "-workoutBackupIncomplete", "NO",
+                "--ui-watch-running-distance",
+            ]
         )
         launchApp(with: configuration)
         openRunningExerciseList()
@@ -458,6 +463,7 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
 
         let inclineID = "treadmill-incline-button"
         assertRunningInclineInFirstViewport(inclineID: inclineID, state: "C14")
+        XCTAssertFalse(app.buttons["workout-backup-incomplete"].firstMatch.exists)
         addScreenshotAttachment(named: "treadmill-watch-C14-ko")
 
         app.swipeRight()
