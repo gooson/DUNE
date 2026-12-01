@@ -365,6 +365,7 @@
 		3968B9405535DFC688EDCFDD /* NotificationTargetNotFoundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA68323F1801CB4BA5DD8D9E /* NotificationTargetNotFoundView.swift */; };
 		399890E37F660F259BF3A90C /* InjuryHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87CF279119945E912BDFD589 /* InjuryHistoryView.swift */; };
 		39F32BB8B79D3E552DEE9D51 /* LargeWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51E660CCB5284E5C5E12F92B /* LargeWidgetView.swift */; };
+		3A44AEE58F5D57BE09C05663 /* DUNEWatchWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E490C382D02F6F2FBD8AFA38 /* DUNEWatchWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		3A5B57C4E6C80D04AB8DB622 /* TreadmillIncline.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9CE613ADBA7F5853644EC4F /* TreadmillIncline.swift */; };
 		3A619D573EC237580D3B1503 /* CalculateWellnessScoreUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F9D6728E3F3C4DA94643D52 /* CalculateWellnessScoreUseCaseTests.swift */; };
 		3A798316A6CDE917452BC6CA /* HealthKitAnchorStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 919117D47E2E4D97737E71F0 /* HealthKitAnchorStore.swift */; };
@@ -510,6 +511,7 @@
 		4FDFC984A7075A5705D0E5F2 /* LegacyWorkoutRecovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB647E6A6C048D1FE440D831 /* LegacyWorkoutRecovery.swift */; };
 		4FE918597CF533DA5FB7DF80 /* TrendDirection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F6B46502897A67A5ADCB458 /* TrendDirection.swift */; };
 		4FF6CD5786ED0742CE250879 /* PersistentStoreRemoteChangeRefreshTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D881031E7F06493B2CF45A57 /* PersistentStoreRemoteChangeRefreshTests.swift */; };
+		50607DCBB39E2995F2C7609D /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9AD0F1E7814C64EB2AE5C435 /* SwiftUI.framework */; };
 		50902A554FA38DAE54E1BE0D /* TemplateWorkoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EDCDE1C6BCD0AB6FF1ECB7E /* TemplateWorkoutView.swift */; };
 		5092485AD3C274F1F87A60BE /* ExerciseTotalsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 061AFC3497A2CA06787C3B0A /* ExerciseTotalsView.swift */; };
 		50CE43649DAB27E10A4C3D26 /* ExerciseListItemRewardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9B00698ADF140D891715F99 /* ExerciseListItemRewardTests.swift */; };
@@ -555,6 +557,7 @@
 		57DDC97B28450FBD0BAF09DD /* SleepDebtInfoSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 697B8D595876443714958C03 /* SleepDebtInfoSheet.swift */; };
 		580ED2ADC23624CEA86E1943 /* HabitAnalyticsServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB7323A508B439AFC9547CFD /* HabitAnalyticsServiceTests.swift */; };
 		58162F4026297D7E0F8E6E08 /* CardNavigationHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 727D72968926DACCF13CD4D6 /* CardNavigationHeader.swift */; };
+		581B431A0A05A49FA8B624D6 /* DUNEWatchWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42892255F520E5EA8D4F4697 /* DUNEWatchWidget.swift */; };
 		582FB8697725E10CE35FDE05 /* ThemeComparisonSheetUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 427A4744D8535E9C7F1135A1 /* ThemeComparisonSheetUITests.swift */; };
 		5848C16A0E5C1670DB5BE038 /* CalculateInjuryRiskUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B846C8F76540224DE493F84 /* CalculateInjuryRiskUseCase.swift */; };
 		588480511D4B3993646D9652 /* WorkoutSet+Summary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31BFCE9E40DF9E263F248139 /* WorkoutSet+Summary.swift */; };
@@ -662,6 +665,7 @@
 		69B7A58F0F23FDDE4835B1E7 /* AppNotificationCenterDelegateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5505862BA8762F32C253527F /* AppNotificationCenterDelegateTests.swift */; };
 		69D281110B487C37D550B89C /* TrainingVolumeDestination.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C933851A534597EE763D048 /* TrainingVolumeDestination.swift */; };
 		69E81CE5AC7DBC542EE1D160 /* NotificationCenter+MainThread.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBBF4D758E8FF878AF5473F3 /* NotificationCenter+MainThread.swift */; };
+		69E8831CEFD8D19642CFD30B /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 05A0D5258A848BDA2E54050D /* WidgetKit.framework */; };
 		6A5EEE80B5D1889C1377CF12 /* StrengthPersonalRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9F050A861D1D97B772D48E5 /* StrengthPersonalRecord.swift */; };
 		6A6527A0C9BA51C11FAE525B /* WorkoutLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9391A93A53429A8BFB0F671B /* WorkoutLocation.swift */; };
 		6AE33CC68171B44C73D232C9 /* OneRMEstimationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C91B7F7B485757CCDC1CD2F8 /* OneRMEstimationService.swift */; };
@@ -1153,6 +1157,7 @@
 		C0998E402D974722DED256ED /* ForestWaveBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BF1A07B996C7686AC4D77BE /* ForestWaveBackground.swift */; };
 		C0B5B653392A0AF005BD620B /* PersonalRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A72F9D5496419C6A5E27102 /* PersonalRecord.swift */; };
 		C0E54E55B751DC573C8E06BC /* CardioInactivityPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 039001E3DAE5F0A6DC801031 /* CardioInactivityPolicyTests.swift */; };
+		C12E8B0E17ADFC5998233ED4 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 9ADDC7BD41E7B938DFE95B5E /* Localizable.xcstrings */; };
 		C19915ED580FFCF92FA4F8E1 /* VisionSpatialSceneKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAFAC17D0C6DBA24ED19B321 /* VisionSpatialSceneKind.swift */; };
 		C1B43174ACDF9CD3E74CAECA /* GuidanceChecklistView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7D6507A2886B5AD96B3E44D /* GuidanceChecklistView.swift */; };
 		C24B243CE5933DF20ED69ABE /* CreateCustomExerciseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C8AF5EE4A6C4DB05867E9FE /* CreateCustomExerciseView.swift */; };
@@ -1561,6 +1566,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		1B764232DBEEAACAB940D40A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 883F3F90E2640D5FBD21AA7E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0600A218615647D94C382EB2;
+			remoteInfo = DUNEWatchWidget;
+		};
 		3A1BFEFCF67F444235E13A5F /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 883F3F90E2640D5FBD21AA7E /* Project object */;
@@ -1644,6 +1656,17 @@
 				A27362F664717D825477BE6A /* DUNEWatch.app in Embed Watch Content */,
 			);
 			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DB2BCCE650599F7A07C1B6F1 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				3A44AEE58F5D57BE09C05663 /* DUNEWatchWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
@@ -1974,6 +1997,7 @@
 		427A4744D8535E9C7F1135A1 /* ThemeComparisonSheetUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeComparisonSheetUITests.swift; sourceTree = "<group>"; };
 		427C7E6163F6AEC8A616164A /* PostureAssessment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostureAssessment.swift; sourceTree = "<group>"; };
 		427E67E73061E47E7680DBD1 /* AppOwnedBackupTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppOwnedBackupTests.swift; sourceTree = "<group>"; };
+		42892255F520E5EA8D4F4697 /* DUNEWatchWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DUNEWatchWidget.swift; sourceTree = "<group>"; };
 		428F307DBAA382F251B2BD44 /* exercises.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = exercises.json; sourceTree = "<group>"; };
 		42B8DD1902CA8C47B7E6CD3E /* SleepPredictionCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepPredictionCard.swift; sourceTree = "<group>"; };
 		42B8E52FC79BA07B70652695 /* DUNEWatchUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DUNEWatchUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -2752,6 +2776,7 @@
 		E138D71BB120D6665B85D8E7 /* 0.8.0.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = 0.8.0.json; sourceTree = "<group>"; };
 		E14E3722A332E58612ECF22F /* CheckInjuryConflictUseCaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckInjuryConflictUseCaseTests.swift; sourceTree = "<group>"; };
 		E1D9B682651B7C92909F9638 /* WeeklyHeroTrendPointTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyHeroTrendPointTests.swift; sourceTree = "<group>"; };
+		E1FC796A3D698ED0E002D8B4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		E23B66C197A08B499FD68D46 /* WatchWorkoutStartSmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchWorkoutStartSmokeTests.swift; sourceTree = "<group>"; };
 		E2515DFF6A1DFD4F81AFE686 /* FormCheckOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormCheckOverlay.swift; sourceTree = "<group>"; };
 		E2C1F46C1D2FAC6A4345F655 /* DesertHorizonConditionHeroView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesertHorizonConditionHeroView.swift; sourceTree = "<group>"; };
@@ -2762,6 +2787,7 @@
 		E3A971FA2C5A6F7B790EA4C9 /* WatchWaveBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchWaveBackground.swift; sourceTree = "<group>"; };
 		E3DDB31A0243DFD8BEA530BE /* AppTheme+View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppTheme+View.swift"; sourceTree = "<group>"; };
 		E3FE953863D7C19517004814 /* VisionExerciseHistoryContainerFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionExerciseHistoryContainerFactory.swift; sourceTree = "<group>"; };
+		E490C382D02F6F2FBD8AFA38 /* DUNEWatchWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DUNEWatchWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		E4BD23B1BCEE1EAD42D1D802 /* TrainingReadinessHeroCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingReadinessHeroCard.swift; sourceTree = "<group>"; };
 		E4D11A70794D8B6DA9498B42 /* OceanWaveShapeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OceanWaveShapeTests.swift; sourceTree = "<group>"; };
 		E4D56B87267F61ED84432952 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
@@ -2922,6 +2948,15 @@
 				D63CFA678A040F8498D0BD8A /* HealthKit.framework in Frameworks */,
 				B0085017ED5FBF2CB953E24D /* GroupActivities.framework in Frameworks */,
 				A6A1808944AE6088FAFB699A /* Speech.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		89ED2B86CD63BD08618E185F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				69E8831CEFD8D19642CFD30B /* WidgetKit.framework in Frameworks */,
+				50607DCBB39E2995F2C7609D /* SwiftUI.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3290,6 +3325,16 @@
 			path = Shared;
 			sourceTree = "<group>";
 		};
+		28028652BE92A53D2169C2E5 /* WidgetExtension */ = {
+			isa = PBXGroup;
+			children = (
+				50A2EBFBF0022D7B8422B983 /* Resources */,
+				42892255F520E5EA8D4F4697 /* DUNEWatchWidget.swift */,
+			);
+			name = WidgetExtension;
+			path = ../DUNEWatch/WidgetExtension;
+			sourceTree = "<group>";
+		};
 		29AFD1D7938E8F7A7BF4874A /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -3301,6 +3346,7 @@
 				60DC9EE662AC56DDF05072DC /* DUNEWatch.app */,
 				57D1064EE6B9E71647824FF1 /* DUNEWatchTests.xctest */,
 				42B8E52FC79BA07B70652695 /* DUNEWatchUITests.xctest */,
+				E490C382D02F6F2FBD8AFA38 /* DUNEWatchWidget.appex */,
 				8200C20962601FEA8887E374 /* DUNEWidget.appex */,
 			);
 			name = Products;
@@ -3615,6 +3661,14 @@
 				ED3FF372133CBA526091CC1C /* WorkoutHealthKitWriter.swift */,
 			);
 			path = Shared;
+			sourceTree = "<group>";
+		};
+		50A2EBFBF0022D7B8422B983 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				E1FC796A3D698ED0E002D8B4 /* Info.plist */,
+			);
+			path = Resources;
 			sourceTree = "<group>";
 		};
 		5164A3AC4AD71B7C845A62C0 /* Components */ = {
@@ -5146,6 +5200,7 @@
 				7C522ED80CD77853ABFEDD4B /* DUNEWidget */,
 				AEBFC1693436C184FF0D3CF0 /* Shared */,
 				9874FE463709C7578C5B1DD1 /* Shared */,
+				28028652BE92A53D2169C2E5 /* WidgetExtension */,
 				F6F18B27E99FCFE4DC89560B /* Frameworks */,
 				29AFD1D7938E8F7A7BF4874A /* Products */,
 			);
@@ -5179,6 +5234,25 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		0600A218615647D94C382EB2 /* DUNEWatchWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A15A40B296DDF31E4DE9696C /* Build configuration list for PBXNativeTarget "DUNEWatchWidget" */;
+			buildPhases = (
+				A7D615615599E85592C02277 /* Sources */,
+				0CFDD5BA76A12E082566B7A1 /* Resources */,
+				89ED2B86CD63BD08618E185F /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DUNEWatchWidget;
+			packageProductDependencies = (
+			);
+			productName = DUNEWatchWidget;
+			productReference = E490C382D02F6F2FBD8AFA38 /* DUNEWatchWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		33EB1CBD3B8E788B5F401232 /* DUNEWatch */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 0E3C9590C95C5C23EFFDB01F /* Build configuration list for PBXNativeTarget "DUNEWatch" */;
@@ -5186,10 +5260,12 @@
 				2A330D4177BF33CE6155E9D5 /* Sources */,
 				4690905DAF81DA434E4B60A2 /* Resources */,
 				2B37492F9105E8A5B1C61D35 /* Frameworks */,
+				DB2BCCE650599F7A07C1B6F1 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				5BF30DF65A96D1076FC6762C /* PBXTargetDependency */,
 			);
 			name = DUNEWatch;
 			packageProductDependencies = (
@@ -5361,6 +5437,9 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 2700;
 				TargetAttributes = {
+					0600A218615647D94C382EB2 = {
+						DevelopmentTeam = 4GWU9QB2JZ;
+					};
 					33EB1CBD3B8E788B5F401232 = {
 						DevelopmentTeam = 4GWU9QB2JZ;
 					};
@@ -5413,6 +5492,7 @@
 			targets = (
 				A4ACD568A2B7000DFD7E7C13 /* DUNE */,
 				33EB1CBD3B8E788B5F401232 /* DUNEWatch */,
+				0600A218615647D94C382EB2 /* DUNEWatchWidget */,
 				7CA335C885340A207CEB2A3E /* DUNEWidget */,
 				F7CBC4C7F676358AC40B083E /* DUNETests */,
 				7B503DA239023223B8865093 /* DUNEWatchTests */,
@@ -5449,6 +5529,14 @@
 				6203E2D38F61AC07C50F4B9F /* catalog.json in Resources */,
 				2EADE537C1FE726718F8C5E4 /* exercises.json in Resources */,
 				E5F49CB88725191FBABB05A7 /* muscle_body.usdz in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0CFDD5BA76A12E082566B7A1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C12E8B0E17ADFC5998233ED4 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -7059,6 +7147,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A7D615615599E85592C02277 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				581B431A0A05A49FA8B624D6 /* DUNEWatchWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -7081,6 +7177,11 @@
 			isa = PBXTargetDependency;
 			target = A4ACD568A2B7000DFD7E7C13 /* DUNE */;
 			targetProxy = B90F57FE01A50AF85CC0C5CA /* PBXContainerItemProxy */;
+		};
+		5BF30DF65A96D1076FC6762C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0600A218615647D94C382EB2 /* DUNEWatchWidget */;
+			targetProxy = 1B764232DBEEAACAB940D40A /* PBXContainerItemProxy */;
 		};
 		7AD9CC46B925A2820172590D /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -7210,6 +7311,28 @@
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = 4;
 				TEST_TARGET_NAME = DUNEWatch;
+			};
+			name = Debug;
+		};
+		3802F3FA18DA6DCDF1079719 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ../DUNEWatch/WidgetExtension/Resources/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = DUNE;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.raftel.dailve.watchkitapp.widget;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
 			};
 			name = Debug;
 		};
@@ -7587,6 +7710,28 @@
 			};
 			name = Release;
 		};
+		E6867396FDEE357CD41192BC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ../DUNEWatch/WidgetExtension/Resources/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = DUNE;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.raftel.dailve.watchkitapp.widget;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
 		ECBBB63E2F33F3BDC93FE3E9 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -7727,6 +7872,15 @@
 			buildConfigurations = (
 				222E739B23933A70AC93F97E /* Debug */,
 				4D21D7CDB327AE43E9619049 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A15A40B296DDF31E4DE9696C /* Build configuration list for PBXNativeTarget "DUNEWatchWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3802F3FA18DA6DCDF1079719 /* Debug */,
+				E6867396FDEE357CD41192BC /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

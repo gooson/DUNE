@@ -207,6 +207,8 @@ targets:
       - path: ../Shared/PersistentStoreRecoveryView.swift
       - path: ../Shared/TreadmillInclineViews.swift
       - path: ../DUNEWatch
+        excludes:
+          - WidgetExtension
       # Shared Colors
       - path: ../Shared/Resources/Colors.xcassets
         group: Shared/Resources
@@ -289,6 +291,29 @@ targets:
       - sdk: WatchConnectivity.framework
       - sdk: CoreMotion.framework
       - sdk: CoreLocation.framework
+      - target: DUNEWatchWidget
+        embed: true
+
+  DUNEWatchWidget:
+    type: app-extension
+    platform: watchOS
+    sources:
+      - path: ../DUNEWatch/WidgetExtension
+      - path: ../DUNEWatch/Resources/Localizable.xcstrings
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.raftel.dailve.watchkitapp.widget
+        CURRENT_PROJECT_VERSION: *currentProjectVersion
+        MARKETING_VERSION: *marketingVersion
+        GENERATE_INFOPLIST_FILE: true
+        INFOPLIST_FILE: ../DUNEWatch/WidgetExtension/Resources/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: DUNE
+        APPLICATION_EXTENSION_API_ONLY: YES
+        CODE_SIGN_IDENTITY: "Apple Development"
+        SKIP_INSTALL: YES
+    dependencies:
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
 
   DUNEWidget:
     type: app-extension
