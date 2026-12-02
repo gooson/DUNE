@@ -505,6 +505,9 @@ def render_portal() -> None:
     watch_incline_gallery = "watch-incline-compact-2026-12-01/index.html"
     watch_incline_link = (f'<p><a href="{watch_incline_gallery}">Watch 실내 달리기 경사도 · 40mm·46mm 실제 화면</a></p>'
                           if (HERE / "actual" / watch_incline_gallery).is_file() else '')
+    watch_face_gallery = "watch-face-complication/index.html"
+    watch_face_link = (f'<p><a href="{watch_face_gallery}">DUNE 워치 페이스 바로가기 실제 화면</a></p>'
+                       if (HERE / "actual" / watch_face_gallery).is_file() else '')
     html = ('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>DUNE · 전체 디자인맵</title><style>'
             'body{margin:0;background:#101819;color:#f5f2eb;font-family:-apple-system,BlinkMacSystemFont,sans-serif}'
@@ -532,7 +535,7 @@ def render_portal() -> None:
             '<p><a href="../../full-redesign-map/review/hero-dark-surface-contrast-2026-10-19/index.html" style="color:#e8bf94">SAKURA·CONTOUR·WATER LILIES Today 카드 대비 수정 후 실제 캡처 →</a></p>'
             '<p><a href="../../full-redesign-map/review/duo-four-tab-hero-rings-2026-10-22/index.html" style="color:#e8bf94">전용 Duo 접힘·펼침 4탭 링 최신 실제 화면 16장 →</a></p>'
             '<p><a href="../../full-redesign-map/review/life-hero-narrative-2026-10-22/index.html" style="color:#e8bf94">Life 히어로 정보 중복 해소 후 5개 기기 조건·큰 글씨 실제 화면 15장 →</a></p>'
-            + watch_incline_link + treadmill_link + artist_link + pending_html + '<div class="grid">' + ''.join(entries) + '</div></main></html>')
+            + watch_face_link + watch_incline_link + treadmill_link + artist_link + pending_html + '<div class="grid">' + ''.join(entries) + '</div></main></html>')
     (HERE / "actual" / "index.html").write_text(html)
     render_watch_gallery()
     render_comparison()

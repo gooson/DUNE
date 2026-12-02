@@ -1,11 +1,60 @@
 import Foundation
 import HealthKit
+import SwiftData
 import Testing
 @testable import DUNEWatch
 
 @Suite("Watch machine level history", .serialized)
 @MainActor
 struct WorkoutManagerMachineLevelTests {
+    @Test("A new stair climber workout recalls the last recorded level across days")
+    func recallsSavedStairClimberLevel() throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let container = try ModelContainer(
+            for: ExerciseRecord.self, WorkoutSet.self,
+            configurations: ModelConfiguration(url: directory.appending(path: "workouts.store"), cloudKitDatabase: .none)
+        )
+        let writer = ModelContext(container)
+        let yesterday = Date.now.addingTimeInterval(-86_400)
+        let watchID = WorkoutActivityType.stairClimbing.rawValue
+        let stairName = WorkoutActivityType.stairClimbing.typeName
+        let peak = try #require(CardioMachineLevelChange(elapsedSeconds: 0, level: 14))
+        let last = try #require(CardioMachineLevelChange(elapsedSeconds: 60, level: 8))
+
+        func recalledLevel() throws -> Int? {
+            try WorkoutPreviewView.lastStairClimberLevel(in: ModelContext(container))
+        }
+        #expect(try recalledLevel() == nil)
+        let libraryRecord = ExerciseRecord(date: yesterday.addingTimeInterval(-86_400), exerciseType: "stair-climber",
+                                          cardioMachineLevelChanges: [peak], exerciseDefinitionID: "stair-climber")
+        writer.insert(libraryRecord)
+        try writer.save()
+        #expect(try recalledLevel() == 14)
+
+        writer.insert(ExerciseRecord(date: yesterday, exerciseType: stairName, cardioMachineLevelAverage: 11,
+                                     cardioMachineLevelMax: 14, cardioMachineLevelChanges: [peak, last],
+                                     exerciseDefinitionID: watchID))
+        // Summary-only records have no known final level. Stair Stepper is a separate activity.
+        writer.insert(ExerciseRecord(exerciseType: stairName, cardioMachineLevelMax: 18, exerciseDefinitionID: watchID))
+        writer.insert(ExerciseRecord(exerciseType: stairName, cardioMachineLevelChanges: [peak],
+                                     exerciseDefinitionID: WorkoutActivityType.stairStepper.rawValue))
+        // An unreadable page of newer blobs must not hide the latest valid level.
+        for seconds in 1...9 {
+            let incomplete = ExerciseRecord(date: yesterday.addingTimeInterval(Double(seconds)),
+                                            exerciseType: stairName, exerciseDefinitionID: watchID)
+            incomplete.cardioMachineLevelChangesData = Data("invalid".utf8)
+            writer.insert(incomplete)
+        }
+        try writer.save()
+        #expect(try recalledLevel() == 8)
+
+        writer.insert(ExerciseRecord(exerciseType: stairName, cardioMachineLevelChanges: [peak]))
+        try writer.save()
+        #expect(try recalledLevel() == 14)
+    }
+
     @Test("Machine cardio classified as walking keeps its level history")
     func walkingMachineWorkoutKeepsItsLevelHistory() async throws {
         let manager = WorkoutManager.shared

@@ -2,7 +2,7 @@
 <html lang="ko">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WC01 · DUNE 워치 페이스 바로가기</title>
+<title>DUNE 워치 페이스 바로가기</title>
 <style>
 body { margin: 2rem auto; max-width: 38rem; padding: 0 1rem; background: #101819; color: #f5f2eb; font-family: system-ui, sans-serif; }
 a { color: #e8bf94; }
@@ -12,13 +12,22 @@ figcaption { margin-top: .75rem; }
 </style>
 <main>
   <p><a href="../index.html">전체 디자인맵</a></p>
-  <h1>WC01 · DUNE 워치 페이스 바로가기</h1>
+  <h1>DUNE 워치 페이스 바로가기</h1>
   <figure>
-    <a href="WC01.png"><img src="WC01.png" width="368" height="448" alt="Siri 모듈 페이스 왼쪽 하단 원형 슬롯에 표시된 DUNE 산 아이콘"></a>
-    <figcaption>Apple Watch SE 3 (44mm), watchOS 27.2, 한국어</figcaption>
+    <a href="WC01.png"><img src="WC01.png" width="368" height="448" alt="Siri 모듈 페이스 왼쪽 하단 원형 슬롯에 표시된 DUNE의 흰 교차 곡선 마크"></a>
+    <figcaption>WC01 · Apple Watch SE 3 (44mm) 시뮬레이터 · watchOS 27.2 · 한국어</figcaption>
   </figure>
-  <p>전체 컴플리케이션 목록에서 DUNE 그룹과 원형 옵션을 확인했다. 선택 사항을 저장한 페이스에서 왼쪽 하단의 산 아이콘을 탭하자 DUNE Watch 앱이 열렸다.</p>
-  <p>2026-12-01 12:57 KST XCTest 캡처. <code>WatchFaceComplicationShipProbe/testAddDUNEAndOpenItFromTheWatchFace</code> 1건 통과. <code>Test-DUNEWatchUITests-2026.12.01_12-56-08-+0900.xcresult</code>의 <code>WC01 DUNE on the watch face</code> 원본.</p>
-  <p>WC02–WC04는 WidgetKit 미리보기 생성까지 확인했다. 페이스 배치 캡처는 확인 대기다.</p>
+  <p>페이스 편집 목록에서 DUNE을 선택해 저장했다. 왼쪽 하단의 마크를 탭하면 DUNE Watch 앱이 열린다.</p>
+  <p>2026-12-02 XCTest 캡처. <code>WatchFaceComplicationShipProbe/testAddDUNEAndOpenItFromTheWatchFace</code> 통과. <code>Test-DUNEWatchUITests-2026.12.02_12-36-32-+0900.xcresult</code>의 <code>DUNE on the watch face</code> 원본.</p>
+  <figure>
+    <a href="WC02.png"><img src="WC02.png" width="368" height="448" alt="인포그래프 페이스 왼쪽 상단의 교차 곡선 마크와 곡선 DUNE 라벨"></a>
+    <figcaption>WC02 · 인포그래프 왼쪽 상단 모서리</figcaption>
+  </figure>
+  <figure>
+    <a href="WC03.png"><img src="WC03.png" width="368" height="448" alt="모듈 페이스 중앙 직사각형 슬롯에 나란히 표시된 교차 곡선 마크와 DUNE 이름"></a>
+    <figcaption>WC03 · 모듈 중앙 직사각형</figcaption>
+  </figure>
+  <p>WC02·WC03 원본은 <code>Test-DUNEWatchUITests-2026.12.02_12-49-47-+0900.xcresult</code>에서 추출했다. 각각 <code>testAddDUNEToInfographCornerSlot</code>, <code>testAddDUNEToModularRectangularSlot</code>이 통과했다.</p>
+  <p>WidgetKit은 원형·모서리·직사각형·인라인 네 형식의 플레이스홀더를 생성했다. WC04는 인라인 스냅샷 생성까지 확인했다. Siri 모듈 상단 슬롯의 선택 목록에서 DUNE을 찾지 못해 실제 배치 캡처는 미확인이다.</p>
 </main>
 </html>
