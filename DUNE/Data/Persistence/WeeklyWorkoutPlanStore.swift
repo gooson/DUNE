@@ -161,7 +161,7 @@ final class WeeklyWorkoutPlanStore {
         guard data.count <= 1_000_000 else { throw Failure.oversized }
         let incoming = try JSONDecoder().decode(WeeklyWorkoutPlan.self, from: data)
         var next = plan
-        next.merge(incoming)
+        try next.merge(incoming)
         guard next != plan else { return }
         try commit(next)
     }

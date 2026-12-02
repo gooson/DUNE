@@ -3,6 +3,7 @@ import Foundation
 /// A versioned local plan. The assignments projection keeps older widget links readable.
 struct WeeklyWorkoutPlan: Codable, Equatable, Sendable {
     static let storageKey = "workout.weeklyPlan.v1"
+    enum MergeFailure: Error { case conflictingEntryIdentity, conflictingAdjustmentIdentity }
 
     struct Entry: Codable, Equatable, Identifiable, Sendable {
         var id: UUID
@@ -76,7 +77,25 @@ struct WeeklyWorkoutPlan: Codable, Equatable, Sendable {
     }
 
     /// Whole snapshots merge per identity so an offline edit cannot erase an unrelated day.
-    mutating func merge(_ incoming: Self) {
+    mutating func merge(_ incoming: Self) throws {
+        // Check immutable identities before applying any entry or completion changes.
+        let localEntries = Dictionary(uniqueKeysWithValues: entries.map { ($0.id, $0) })
+        for remote in incoming.entries {
+            guard let local = localEntries[remote.id] else { continue }
+            guard local.dayKey == remote.dayKey, local.templateID == remote.templateID,
+                  local.isRestDay == remote.isRestDay, (local.routine == nil) == (remote.routine == nil) else {
+                throw MergeFailure.conflictingEntryIdentity
+            }
+        }
+        let localAdjustments = Dictionary(uniqueKeysWithValues: adjustments.map { ($0.id, $0) })
+        for remote in incoming.adjustments {
+            guard let local = localAdjustments[remote.id] else { continue }
+            guard local.entryID == remote.entryID, local.baseRevision == remote.baseRevision,
+                  local.originalRoutine == remote.originalRoutine, local.proposedRoutine == remote.proposedRoutine,
+                  local.evaluatedAt == remote.evaluatedAt, local.expiresAt == remote.expiresAt else {
+                throw MergeFailure.conflictingAdjustmentIdentity
+            }
+        }
         for remote in incoming.entries {
             if let index = entries.firstIndex(where: { $0.id == remote.id }) {
                 let local = entries[index]
@@ -95,7 +114,15 @@ struct WeeklyWorkoutPlan: Codable, Equatable, Sendable {
         for remote in incoming.adjustments {
             if let index = adjustments.firstIndex(where: { $0.id == remote.id }) {
                 let local = adjustments[index]
-                if remote.updatedAt > local.updatedAt || (remote.updatedAt == local.updatedAt && remote.resolution.rawValue > local.resolution.rawValue) {
+                // Accept changes the prescription; Keep leaves the base entry untouched.
+                // An accepted decision is an immutable historical fact, so a concurrent Keep
+                // cannot relabel its prescription as kept. Later independent entry edits still
+                // win normally above, and completion IDs are never replaced by this decision.
+                if local.resolution == .accepted || remote.resolution == .accepted {
+                    if local.resolution != .accepted || (remote.resolution == .accepted && remote.updatedAt > local.updatedAt) {
+                        adjustments[index] = remote
+                    }
+                } else if remote.updatedAt > local.updatedAt || (remote.updatedAt == local.updatedAt && remote.resolution.rawValue > local.resolution.rawValue) {
                     adjustments[index] = remote
                 }
             } else { adjustments.append(remote) }

@@ -205,4 +205,106 @@ struct WeeklyWorkoutPlanStoreTests {
         #expect(store.plan.adjustments.filter { $0.isActionable(in: store.plan, now: date) }.count == 1)
     }
 
+    private func concurrentChoiceFixture() throws -> (phone: WeeklyWorkoutPlanStore, watch: WeeklyWorkoutPlanStore,
+                                                       entryID: UUID, adjustmentID: UUID, roots: [URL]) {
+        let (phone, _, phoneRoot) = try fixture()
+        let (watch, _, watchRoot) = try fixture()
+        let date = Date()
+        var seed = WeeklyWorkoutPlan()
+        let id = UUID()
+        seed.put(.init(id: id, dayKey: WeeklyWorkoutPlan.dayKey(date, calendar: .current), routine: .stair25),
+                 now: date.addingTimeInterval(-200))
+        let entry = try #require(seed.entries.first)
+        let adjustmentID = UUID()
+        seed.adjustments.append(.init(id: adjustmentID, entryID: id, baseRevision: entry.revision,
+            originalRoutine: .stair25, proposedRoutine: .stair20, evaluatedAt: date.addingTimeInterval(-120),
+            expiresAt: date.addingTimeInterval(3600), updatedAt: date.addingTimeInterval(-120)))
+        let bytes = try JSONEncoder().encode(seed)
+        try phone.merge(bytes)
+        try watch.merge(bytes)
+        try watch.resolveAdjustment(adjustmentID, accept: true, now: date.addingTimeInterval(-80))
+        // This later timestamp is still concurrent: the phone has not received the acceptance.
+        try phone.resolveAdjustment(adjustmentID, accept: false, now: date.addingTimeInterval(-60))
+        return (phone, watch, id, adjustmentID, [phoneRoot, watchRoot])
+    }
+
+    @Test("Concurrent acceptance wins a later Keep in both merge orders and on replay")
+    func concurrentAcceptKeep() throws {
+        let state = try concurrentChoiceFixture()
+        defer { for root in state.roots { try? FileManager.default.removeItem(at: root) } }
+        let kept = try state.phone.encodedPlan()
+        let accepted = try state.watch.encodedPlan()
+        try state.phone.merge(accepted)
+        try state.watch.merge(kept)
+        #expect(state.phone.plan == state.watch.plan)
+        #expect(state.phone.plan.entries.first(where: { $0.id == state.entryID })?.routine == .stair20)
+        #expect(state.phone.plan.adjustments.first(where: { $0.id == state.adjustmentID })?.resolution == .accepted)
+        let reconciled = state.phone.plan
+        for store in [state.phone, state.watch] {
+            try store.merge(kept)
+            try store.merge(accepted)
+            try store.merge(kept)
+            #expect(store.plan == reconciled)
+        }
+    }
+
+    @Test("A later independent manual edit survives acceptance/Keep reconciliation")
+    func manualEditAfterConcurrentChoice() throws {
+        let state = try concurrentChoiceFixture()
+        defer { for root in state.roots { try? FileManager.default.removeItem(at: root) } }
+        let oldAcceptance = try state.watch.encodedPlan()
+        try state.phone.chooseRoutine(.walk5, for: state.entryID)
+        let edited = try state.phone.encodedPlan()
+        try state.phone.merge(oldAcceptance)
+        try state.watch.merge(edited)
+        #expect(state.phone.plan == state.watch.plan)
+        #expect(state.phone.plan.entries.first(where: { $0.id == state.entryID })?.routine == .walk5)
+        // The resolution records the historical choice; it does not undo a subsequent edit.
+        #expect(state.phone.plan.adjustments.first(where: { $0.id == state.adjustmentID })?.resolution == .accepted)
+        try state.phone.merge(oldAcceptance)
+        #expect(state.phone.plan.entries.first(where: { $0.id == state.entryID })?.routine == .walk5)
+    }
+
+    @Test("Completion links stay monotonic when a concurrent Keep is replayed")
+    func completedConcurrentChoice() throws {
+        let state = try concurrentChoiceFixture()
+        defer { for root in state.roots { try? FileManager.default.removeItem(at: root) } }
+        let kept = try state.phone.encodedPlan()
+        let actual = UUID()
+        try state.watch.complete(state.entryID, recordIDs: [actual])
+        let completed = try state.watch.encodedPlan()
+        try state.phone.merge(completed)
+        try state.watch.merge(kept)
+        #expect(state.phone.plan == state.watch.plan)
+        for store in [state.phone, state.watch] {
+            try store.merge(kept)
+            try store.merge(completed)
+            let entry = try #require(store.plan.entries.first(where: { $0.id == state.entryID }))
+            #expect(entry.routine == .stair20)
+            #expect(entry.completedRecordIDs == [actual])
+            #expect(store.plan.adjustments.first(where: { $0.id == state.adjustmentID })?.resolution == .accepted)
+        }
+    }
+
+    @Test("Reused adjustment or entry identities are rejected before modifying the plan")
+    func conflictingIdentities() throws {
+        let state = try concurrentChoiceFixture()
+        defer { for root in state.roots { try? FileManager.default.removeItem(at: root) } }
+        let original = state.phone.plan
+        var forged = state.watch.plan
+        let adjustment = try #require(forged.adjustments.first)
+        forged.adjustments[0] = .init(id: adjustment.id, entryID: UUID(), baseRevision: adjustment.baseRevision,
+            originalRoutine: adjustment.originalRoutine, proposedRoutine: adjustment.proposedRoutine,
+            evaluatedAt: adjustment.evaluatedAt, expiresAt: adjustment.expiresAt, resolution: .accepted,
+            updatedAt: adjustment.updatedAt)
+        #expect(throws: WeeklyWorkoutPlan.MergeFailure.self) { try state.phone.merge(JSONEncoder().encode(forged)) }
+        #expect(state.phone.plan == original)
+        forged = state.watch.plan
+        var entry = try #require(forged.entries.first)
+        entry.dayKey = WeeklyWorkoutPlan.dayKey(Date().addingTimeInterval(86_400), calendar: .current)
+        forged.put(entry)
+        #expect(throws: WeeklyWorkoutPlan.MergeFailure.self) { try state.phone.merge(JSONEncoder().encode(forged)) }
+        #expect(state.phone.plan == original)
+    }
+
 }
