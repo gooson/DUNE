@@ -15,7 +15,7 @@ import tempfile
 import time
 import unittest
 from unittest import mock
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 
 
 SCRIPT_DIR = Path(__file__).resolve().parents[1]
@@ -414,6 +414,71 @@ class PipelineTests(unittest.TestCase):
                  "--retry-evidence", "review.md", "--", *fail]
         self.assertNotEqual(self.cli(*retry).returncode, 0)
         self.assertEqual(len(self.state()["attempts"]), 1)
+
+    def test_launch_failure_can_retry_after_restoring_executable(self):
+        command = ["./verify-fixture"]
+        retry = ["run", "unit", "--context", "fixture", "--scope", "unit", "--content-only",
+                 "--retry-cause", "missing executable", "--remediation", "restored executable",
+                 "--retry-evidence", "review.md", "--", *command]
+        check = self.verify_args("check", command=command)
+
+        failed = self.cli(*self.verify_args(command=command))
+        self.assertEqual(failed.returncode, 1, failed.stderr)
+        attempt = self.state()["attempts"][0]
+        self.assertEqual(attempt["status"], "failed")
+        self.assertEqual(attempt.get("after_content"), attempt["before_content"])
+        self.assertIsNone(attempt["exit_code"])
+        self.assertNotIn("child_pgid", attempt)
+        log = self.root / ".codex-checks" / "pipeline" / attempt["log"]
+        failure_log = log.read_bytes()
+        self.assertIn(b"Could not start verification command:", failure_log)
+        self.assertIn(b"verify-fixture", failure_log)
+        self.assertEqual(attempt["log_hash"], hashlib.sha256(failure_log).hexdigest())
+        checked = self.cli(*check)
+        self.assertEqual(checked.returncode, 1, checked.stderr)
+        self.assertIn("last check did not succeed", checked.stderr)
+
+        unchanged = self.cli(*retry)
+        self.assertEqual(unchanged.returncode, 1, unchanged.stderr)
+        self.assertIn("retry requires changed content or context", unchanged.stderr)
+        self.assertEqual(self.state()["attempts"], [attempt])
+
+        executable = self.root / "verify-fixture"
+        executable.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+        executable.chmod(0o755)
+        restored = self.cli(*retry)
+        self.assertEqual(restored.returncode, 0, restored.stderr)
+        attempts = self.state()["attempts"]
+        self.assertEqual([entry["status"] for entry in attempts], ["failed", "success"])
+        self.assertEqual(attempts[0], attempt)
+        self.assertEqual(log.read_bytes(), failure_log)
+        checked = self.cli(*check)
+        self.assertEqual(checked.returncode, 0, checked.stderr)
+
+    def test_launch_error_is_retained_when_worktree_changes(self):
+        spec = importlib.util.spec_from_file_location("pipeline_under_test", SCRIPT_DIR / "codex-pipeline.py")
+        pipeline = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(pipeline)
+        command = ["./verify-fixture"]
+        args = mock.Mock(id="unit", command=command, context="fixture", scope="unit",
+                         content_only=True, timeout=1, retry_cause=None, remediation=None, retry_evidence=None)
+        root = self.root.resolve()
+        original_popen = subprocess.Popen
+
+        def execute(argv, *positional, **keywords):
+            if argv == command:
+                (root / "input.txt").write_text("changed\n", encoding="utf-8")
+                raise FileNotFoundError(2, "No such file or directory", command[0])
+            return original_popen(argv, *positional, **keywords)
+
+        with mock.patch.object(pipeline.subprocess, "Popen", side_effect=execute), \
+             redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            self.assertEqual(pipeline.run_check(root, pipeline.store_for(root), args), 1)
+        attempt = self.state()["attempts"][0]
+        self.assertEqual(attempt["status"], "failed")
+        self.assertNotEqual(attempt["before_content"], attempt["after_content"])
+        self.assertIn("Could not start verification command:", attempt["reason"])
+        self.assertIn("worktree changed during command", attempt["reason"])
 
     def test_timeout_and_interrupt_cleanup(self):
         sleeper = [sys.executable, "-c", "import time; time.sleep(5)"]
