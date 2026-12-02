@@ -1,6 +1,41 @@
 import SwiftUI
 import SwiftData
 
+struct WorkoutTemplatePlanLink {
+    struct Completion: Equatable {
+        let entryID: UUID
+        let recordIDs: [UUID]
+    }
+
+    private var entryByConfigID: [UUID: UUID] = [:]
+    private var recordsByConfigID: [UUID: [UUID]] = [:]
+
+    mutating func register(configID: UUID, entryID: UUID) {
+        entryByConfigID[configID] = entryID
+        recordsByConfigID[configID] = []
+    }
+
+    mutating func saved(configID: UUID, recordID: UUID, isLast: Bool) -> Completion? {
+        guard let entryID = entryByConfigID[configID] else { return nil }
+        var ids = recordsByConfigID[configID] ?? []
+        if !ids.contains(recordID) { ids.append(recordID) }
+        recordsByConfigID[configID] = ids
+        guard isLast else { return nil }
+        forget(configID: configID)
+        return Completion(entryID: entryID, recordIDs: ids)
+    }
+
+    mutating func forget(configID: UUID) {
+        entryByConfigID.removeValue(forKey: configID)
+        recordsByConfigID.removeValue(forKey: configID)
+    }
+
+    mutating func forgetAll() {
+        entryByConfigID.removeAll()
+        recordsByConfigID.removeAll()
+    }
+}
+
 enum ActivityRecordChangeFingerprint {
     static func make(from records: [ExerciseRecord]) -> Int {
         var hasher = Hasher()
@@ -106,8 +141,8 @@ struct ActivityView: View {
     @State private var exerciseStartConfiguration: ExerciseStartConfiguration?
     @State private var pendingQuickStartAction: PendingQuickStartAction?
     @State private var templateConfig: TemplateWorkoutConfig?
-    @State private var templatePlanEntryID: UUID?
-    @State private var templateSavedRecordIDs: [UUID] = []
+    @State private var templatePlanLink = WorkoutTemplatePlanLink()
+    @State private var templateLaunchError: String?
     @State private var selectedMuscle: MuscleGroup?
     @State private var showingPRInfo = false
     @State private var showingConsistencyInfo = false
@@ -128,6 +163,7 @@ struct ActivityView: View {
 
     @Query(sort: \ExerciseRecord.date, order: .reverse) private var recentRecords: [ExerciseRecord]
     @Query(sort: \WorkoutTemplate.name) private var widgetPlanTemplates: [WorkoutTemplate]
+    @Query(sort: \CustomExercise.createdAt, order: .reverse) private var customExercises: [CustomExercise]
     @Query(sort: \ExerciseDefaultRecord.lastUsedDate, order: .reverse) private var exerciseDefaults: [ExerciseDefaultRecord]
     @Query(filter: #Predicate<InjuryRecord> { $0.endDate == nil },
            sort: \InjuryRecord.startDate, order: .reverse) private var activeInjuryRecords: [InjuryRecord]
@@ -145,7 +181,7 @@ struct ActivityView: View {
     private let shortcutTemplateSignal: Int
     private let notificationPersonalRecordsSignal: Int
     private let widgetReadinessRequestSignal: Int
-    private let workoutMenuSignal: Int
+    @Binding private var workoutMenuRequested: Bool
     private let onWidgetReadinessReady: (@MainActor () -> Void)?
 
     private enum ScrollAnchor: Hashable {
@@ -200,7 +236,7 @@ struct ActivityView: View {
         shortcutTemplateSignal: Int = 0,
         notificationPersonalRecordsSignal: Int = 0,
         widgetReadinessRequestSignal: Int = 0,
-        workoutMenuSignal: Int = 0,
+        workoutMenuRequested: Binding<Bool> = .constant(false),
         onWidgetReadinessReady: (@MainActor () -> Void)? = nil
     ) {
         _viewModel = State(initialValue: ActivityViewModel(sharedHealthDataService: sharedHealthDataService, scoreRefreshService: scoreRefreshService))
@@ -213,7 +249,7 @@ struct ActivityView: View {
         self.shortcutTemplateSignal = shortcutTemplateSignal
         self.notificationPersonalRecordsSignal = notificationPersonalRecordsSignal
         self.widgetReadinessRequestSignal = widgetReadinessRequestSignal
-        self.workoutMenuSignal = workoutMenuSignal
+        _workoutMenuRequested = workoutMenuRequested
         self.onWidgetReadinessReady = onWidgetReadinessReady
     }
 
@@ -350,7 +386,7 @@ struct ActivityView: View {
             )
         }
         .navigationDestination(for: WidgetPlanRoute.self) { _ in
-            WeeklyWorkoutPlanView(onStartTemplate: startFromTemplate,
+            WeeklyWorkoutPlanView(readiness: viewModel.trainingReadiness, onStartTemplate: startFromTemplate,
                                   onStartRoutine: { routine, id in startMenuRoutine(routine, entryID: id) },
                                   onStartPlannedTemplate: { template, id in startMenuTemplate(template, entryID: id) })
         }
@@ -393,12 +429,10 @@ struct ActivityView: View {
                 .presentationDetents([.large])
                 .presentationDragIndicator(.hidden)
         }
-        .fullScreenCover(item: $templateConfig) { config in
+        .fullScreenCover(item: $templateConfig, onDismiss: clearTemplatePlanLink) { config in
             TemplateWorkoutContainerView(config: config) { recordID, isLast in
-                guard let entryID = templatePlanEntryID else { return }
-                templateSavedRecordIDs.append(recordID)
-                if isLast {
-                    completionCoordinator.submit(entryID: entryID, recordIDs: templateSavedRecordIDs)
+                if let completion = templatePlanLink.saved(configID: config.id, recordID: recordID, isLast: isLast) {
+                    completionCoordinator.submit(entryID: completion.entryID, recordIDs: completion.recordIDs)
                 }
             }
         }
@@ -479,8 +513,10 @@ struct ActivityView: View {
                 onStartTemplate: startMenuTemplate
             )
         }
-        .onChange(of: workoutMenuSignal) { _, signal in
-            if signal > 0 { showingWorkoutMenu = true }
+        .onChange(of: workoutMenuRequested, initial: true) { _, requested in
+            guard requested else { return }
+            showingWorkoutMenu = true
+            workoutMenuRequested = false
         }
         .alert("Plan Update Pending", isPresented: Binding(
             get: { completionCoordinator.errorMessage != nil },
@@ -490,6 +526,14 @@ struct ActivityView: View {
             Button("Close", role: .cancel) {}
         } message: {
             Text(completionCoordinator.errorMessage ?? "")
+        }
+        .alert("Template Unavailable", isPresented: Binding(
+            get: { templateLaunchError != nil },
+            set: { if !$0 { templateLaunchError = nil } }
+        )) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(templateLaunchError ?? "")
         }
         .englishNavigationTitle("Activity")
     }
@@ -900,7 +944,7 @@ struct ActivityView: View {
             .englishNavigationTitle("Start Workout")
             .accessibilityIdentifier("widget-workout-preparation")
         } else {
-            WeeklyWorkoutPlanView(onStartTemplate: startFromTemplate,
+            WeeklyWorkoutPlanView(readiness: viewModel.trainingReadiness, onStartTemplate: startFromTemplate,
                                   onStartRoutine: { routine, id in startMenuRoutine(routine, entryID: id) },
                                   onStartPlannedTemplate: { template, id in startMenuTemplate(template, entryID: id) })
         }
@@ -927,18 +971,25 @@ struct ActivityView: View {
     }
 
     private func startFromTemplate(_ template: WorkoutTemplate) {
+        clearTemplatePlanLink()
+        templateConfig = nil
         let entries = template.exerciseEntries
         guard !entries.isEmpty else { return }
 
         if entries.count == 1 {
             if let definition = resolveExercise(from: entries[0]) {
                 exerciseStartConfiguration = ExerciseStartConfiguration(exercise: definition, templateEntry: entries[0])
+            } else {
+                templateLaunchError = String(localized: "This template exercise is unavailable. Check the template before starting.")
             }
             return
         }
 
         let exercises = entries.compactMap { resolveExercise(from: $0) }
-        guard !exercises.isEmpty else { return }
+        guard exercises.count == entries.count else {
+            templateLaunchError = String(localized: "Some template exercises are unavailable. Check the template before starting.")
+            return
+        }
 
         templateConfig = TemplateWorkoutConfig(
             templateName: template.name,
@@ -950,22 +1001,27 @@ struct ActivityView: View {
     private func startMenuTemplate(_ template: WorkoutTemplate, entryID: UUID?) {
         let entries = template.exerciseEntries
         guard !entries.isEmpty else { return }
-        if entries.count == 1, let definition = resolveExercise(from: entries[0]) {
-            exerciseStartConfiguration = ExerciseStartConfiguration(
-                exercise: definition, templateEntry: entries[0], planEntryID: entryID
-            )
+        if entries.count == 1 {
+            guard let definition = resolveExercise(from: entries[0]) else {
+                templateLaunchError = String(localized: "This template exercise is unavailable. Check the template before starting.")
+                return
+            }
+            exerciseStartConfiguration = ExerciseStartConfiguration(exercise: definition,
+                                                                   templateEntry: entries[0], planEntryID: entryID)
             return
         }
         // Multi-exercise templates continue through the established template container.
-        templatePlanEntryID = entryID
-        templateSavedRecordIDs = []
         startFromTemplate(template)
+        if let entryID, let templateConfig {
+            templatePlanLink.register(configID: templateConfig.id, entryID: entryID)
+        }
     }
 
     private func startMenuRoutine(_ routine: WorkoutMenuRoutine, entryID: UUID?) {
         let definitions = routine.exerciseIDs.compactMap { library.exercise(byID: $0) }
         guard definitions.count == routine.exerciseIDs.count, !definitions.isEmpty else {
             AppLogger.exercise.warning("[WorkoutMenu] Routine exercises unavailable for \(routine.rawValue)")
+            templateLaunchError = String(localized: "Some workout exercises are unavailable. Choose another workout.")
             return
         }
         if definitions.count == 1 {
@@ -984,13 +1040,13 @@ struct ActivityView: View {
                 cardioSecondaryUnitRaw: exercise.cardioSecondaryUnit?.rawValue
             )
         }
-        templatePlanEntryID = entryID
-        templateSavedRecordIDs = []
-        templateConfig = TemplateWorkoutConfig(
+        let config = TemplateWorkoutConfig(
             templateName: routine.title,
             exercises: definitions,
             templateEntries: entries
         )
+        if let entryID { templatePlanLink.register(configID: config.id, entryID: entryID) }
+        templateConfig = config
     }
 
     private func evaluatePlannedWorkoutRecommendations(_ readiness: TrainingReadiness?) {
@@ -999,10 +1055,7 @@ struct ActivityView: View {
         let entries = weeklyPlanStore.plan.items(on: .now)
         for entry in entries where !entry.isCompleted {
             guard let routine = entry.routine else { continue }
-            let proposal: WorkoutMenuRoutine? = switch readiness.status {
-            case .light, .rest: routine.lighterAlternative ?? routine
-            case .ready, .moderate: routine
-            }
+            guard let proposal = readiness.suggestedRoutine(for: routine) else { continue }
             do {
                 try weeklyPlanStore.updateRecommendation(
                     for: entry.id, proposed: proposal, evaluatedAt: evaluatedAt
@@ -1014,6 +1067,8 @@ struct ActivityView: View {
     }
 
     private func startRecommendation(_ recommendation: WorkoutTemplateRecommendation) {
+        clearTemplatePlanLink()
+        templateConfig = nil
         guard let exercises = TemplateExerciseResolver.resolveExercises(
             from: recommendation,
             library: library
@@ -1035,23 +1090,12 @@ struct ActivityView: View {
         )
     }
 
+    private func clearTemplatePlanLink() {
+        templatePlanLink.forgetAll()
+    }
+
     private func resolveExercise(from entry: TemplateEntry) -> ExerciseDefinition? {
-        if let definition = library.exercise(byID: entry.exerciseDefinitionID) {
-            return definition
-        } else if entry.exerciseDefinitionID.hasPrefix("custom-") {
-            return ExerciseDefinition(
-                id: entry.exerciseDefinitionID,
-                name: entry.exerciseName,
-                localizedName: entry.exerciseName,
-                category: .strength,
-                inputType: .setsRepsWeight,
-                primaryMuscles: [],
-                secondaryMuscles: [],
-                equipment: Equipment(rawValue: entry.equipment ?? "") ?? .bodyweight,
-                metValue: 5.0
-            )
-        }
-        return nil
+        TemplateExerciseResolver.resolveExercise(for: entry, library: library, customExercises: customExercises)
     }
 
     private func startExerciseFromPicker(_ exercise: ExerciseDefinition) {

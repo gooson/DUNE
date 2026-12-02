@@ -1,34 +1,6 @@
 import SwiftData
 import SwiftUI
 
-@Observable
-@MainActor
-final class WorkoutPlanCompletionCoordinator {
-    static let shared = WorkoutPlanCompletionCoordinator()
-
-    private(set) var pending: [UUID: [UUID]] = [:]
-    var errorMessage: String?
-
-    func submit(entryID: UUID, recordIDs: [UUID]) {
-        guard !recordIDs.isEmpty else { return }
-        pending[entryID] = Array(Set((pending[entryID] ?? []) + recordIDs))
-        retry()
-    }
-
-    func retry() {
-        for (entryID, recordIDs) in pending {
-            do {
-                try WeeklyWorkoutPlanStore.shared.complete(entryID, recordIDs: recordIDs)
-                pending.removeValue(forKey: entryID)
-            } catch {
-                errorMessage = String(localized: "Workout saved, but the plan could not be updated. Retry the plan update.")
-                return
-            }
-        }
-        errorMessage = nil
-    }
-}
-
 /// A single navigation surface for the planned, time-limited and recent workout paths.
 struct WorkoutMenuView: View {
     @State private var planStore = WeeklyWorkoutPlanStore.shared
@@ -55,7 +27,7 @@ struct WorkoutMenuView: View {
                 .accessibilityIdentifier("workout-menu-today")
 
                 NavigationLink {
-                    WeeklyWorkoutPlanView(onStartTemplate: { template in
+                    WeeklyWorkoutPlanView(readiness: readiness, onStartTemplate: { template in
                         onStartTemplate(template, nil)
                     }, onStartRoutine: { routine, entryID in
                         onStartRoutine(routine, entryID)
@@ -102,11 +74,10 @@ struct WorkoutMenuView: View {
             }
 
             Section("Today's Planned Workouts") {
-                if todayEntries.isEmpty {
-                    Text(planStore.plan.isRestDay(on: .now)
-                         ? String(localized: "This is a planned rest day.")
-                         : String(localized: "No workout planned yet."))
-                        .foregroundStyle(.secondary)
+                if planStore.plan.isRestDay(on: .now) {
+                    Label("This is a planned rest day.", systemImage: "moon.zzz")
+                } else if todayEntries.isEmpty {
+                    Text("No workout planned yet.").foregroundStyle(.secondary)
                 }
                 ForEach(todayEntries) { entry in
                     if let routine = entry.routine {
@@ -170,7 +141,7 @@ struct WorkoutMenuView: View {
     }
 
     private var timeFinder: some View {
-        WorkoutTimeFinderView(onStart: onStartRoutine)
+        WorkoutTimeFinderView(readiness: readiness, onStart: onStartRoutine)
     }
 
     private var recentHistory: some View {
@@ -195,7 +166,9 @@ private struct WorkoutTimeFinderView: View {
     @State private var searchedMinutes: Int?
     @State private var planStore = WeeklyWorkoutPlanStore.shared
     @State private var errorMessage: String?
+    @State private var savedByRoutine: [WorkoutMenuRoutine: UUID] = [:]
 
+    let readiness: TrainingReadiness?
     let onStart: (WorkoutMenuRoutine, UUID?) -> Void
 
     var body: some View {
@@ -220,7 +193,10 @@ private struct WorkoutTimeFinderView: View {
                     }
                     ForEach(fitting) { routine in
                         NavigationLink {
-                            WorkoutReadyView(routine: routine, readiness: nil, canAddToPlan: true) { selected, entryID in
+                            WorkoutReadyView(routine: routine, readiness: readiness,
+                                             planEntryID: existingEntryID(for: routine),
+                                             canAddToPlan: true,
+                                             onPlanAdded: { selected, id in savedByRoutine[selected] = id }) { selected, entryID in
                                 onStart(selected, entryID)
                             }
                         } label: {
@@ -230,17 +206,27 @@ private struct WorkoutTimeFinderView: View {
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                                     .accessibilityIdentifier("workout-menu-result-remaining-\(routine.rawValue)")
+                                if existingEntryID(for: routine) != nil {
+                                    Label("Added to today's plan.", systemImage: "checkmark.circle.fill")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
                             }
                         }
                         .accessibilityIdentifier("workout-menu-result-\(routine.rawValue)")
                         .swipeActions {
                             Button("Add to Today's Plan") {
                                 do {
-                                    _ = try planStore.add(routine, on: .now)
+                                    if let existing = existingEntryID(for: routine) {
+                                        savedByRoutine[routine] = existing
+                                    } else {
+                                        savedByRoutine[routine] = try planStore.add(routine, on: .now)
+                                    }
                                 } catch {
                                     errorMessage = String(localized: "Could not save the plan. Please try again.")
                                 }
                             }
+                            .disabled(existingEntryID(for: routine) != nil)
                         }
                     }
                 }
@@ -257,54 +243,43 @@ private struct WorkoutTimeFinderView: View {
         }
         .accessibilityIdentifier("workout-menu-time-screen")
     }
+
+    private func existingEntryID(for routine: WorkoutMenuRoutine) -> UUID? {
+        if let saved = savedByRoutine[routine],
+           planStore.plan.entries.contains(where: { $0.id == saved && !$0.isDeleted && !$0.isCompleted && $0.routine == routine }) {
+            return saved
+        }
+        return planStore.plan.items(on: .now).first { $0.routine == routine && !$0.isCompleted }?.id
+    }
 }
 
 struct WorkoutReadyView: View {
     @State private var selectedRoutine: WorkoutMenuRoutine
-    @State private var checkInFeeling: Feeling?
-    @State private var soreArea: SoreArea?
+    @State private var checkInFeeling: WorkoutMenuFeeling?
+    @State private var soreArea: WorkoutMenuSoreArea?
     @State private var showsCheckIn = false
     @State private var planStore = WeeklyWorkoutPlanStore.shared
     @State private var didAddToPlan = false
     @State private var savedPlanEntryID: UUID?
     @State private var saveError: String?
 
+    let originalRoutine: WorkoutMenuRoutine
     let readiness: TrainingReadiness?
     let planEntryID: UUID?
     let canAddToPlan: Bool
+    let onPlanAdded: ((WorkoutMenuRoutine, UUID) -> Void)?
     let onStart: (WorkoutMenuRoutine, UUID?) -> Void
-
-    private enum Feeling: CaseIterable, Hashable, Identifiable {
-        case usual, tired, sore
-        var id: Self { self }
-        var title: String {
-            switch self {
-            case .usual: String(localized: "As usual")
-            case .tired: String(localized: "Tired")
-            case .sore: String(localized: "Sore")
-            }
-        }
-    }
-
-    private enum SoreArea: CaseIterable, Hashable, Identifiable {
-        case legs, shoulders, back
-        var id: Self { self }
-        var title: String {
-            switch self {
-            case .legs: String(localized: "Thighs")
-            case .shoulders: String(localized: "Shoulders")
-            case .back: String(localized: "Back muscles")
-            }
-        }
-    }
 
     init(routine: WorkoutMenuRoutine, readiness: TrainingReadiness?,
          planEntryID: UUID? = nil, canAddToPlan: Bool = false,
+         onPlanAdded: ((WorkoutMenuRoutine, UUID) -> Void)? = nil,
          onStart: @escaping (WorkoutMenuRoutine, UUID?) -> Void) {
+        originalRoutine = routine
         _selectedRoutine = State(initialValue: routine)
         self.readiness = readiness
         self.planEntryID = planEntryID
         self.canAddToPlan = canAddToPlan
+        self.onPlanAdded = onPlanAdded
         self.onStart = onStart
     }
 
@@ -314,12 +289,7 @@ struct WorkoutReadyView: View {
         case .tired: return WorkoutMenuCheckIn.tired.alternative(to: selectedRoutine)
         case .sore:
             guard let soreArea else { return nil }
-            let area: WorkoutMenuSoreArea = switch soreArea {
-            case .legs: .thighs
-            case .shoulders: .shoulders
-            case .back: .back
-            }
-            return WorkoutMenuCheckIn.sore(area).alternative(to: selectedRoutine)
+            return WorkoutMenuCheckIn.sore(soreArea).alternative(to: selectedRoutine)
         }
     }
 
@@ -333,15 +303,12 @@ struct WorkoutReadyView: View {
                 }
             }
 
-            if let readiness, readiness.measurementDates != nil,
-               let alternative = selectedRoutine.lighterAlternative,
-               readiness.status == .light || readiness.status == .rest {
+            if let readiness, let suggestion = readiness.suggestedRoutine(for: originalRoutine), suggestion != originalRoutine {
                 Section("Readiness Adjustment") {
                     Text(readiness.narrativeMessage)
-                    Button("Choose \(alternative.title) · \(alternative.minutes) min") {
-                        selectedRoutine = alternative
-                    }
-                    .accessibilityIdentifier("workout-menu-adjust")
+                    choiceButton(originalRoutine, label: "Original Plan")
+                    choiceButton(suggestion, label: "Suggested Plan")
+                        .accessibilityIdentifier("workout-menu-adjust")
                 }
             }
 
@@ -350,16 +317,16 @@ struct WorkoutReadyView: View {
                     .accessibilityIdentifier("workout-menu-checkin")
                 if showsCheckIn {
                     Picker("How do you feel?", selection: $checkInFeeling) {
-                        Text("Not selected").tag(Feeling?.none)
-                        ForEach(Feeling.allCases) { feeling in
-                            Text(feeling.title).tag(Feeling?.some(feeling))
+                        Text("Not selected").tag(WorkoutMenuFeeling?.none)
+                        ForEach(WorkoutMenuFeeling.allCases) { feeling in
+                            Text(feeling.title).tag(WorkoutMenuFeeling?.some(feeling))
                         }
                     }
                     if checkInFeeling == .sore {
                         Picker("Where are you sore?", selection: $soreArea) {
-                            Text("Not selected").tag(SoreArea?.none)
-                            ForEach(SoreArea.allCases) { area in
-                                Text(area.title).tag(SoreArea?.some(area))
+                            Text("Not selected").tag(WorkoutMenuSoreArea?.none)
+                            ForEach(WorkoutMenuSoreArea.allCases) { area in
+                                Text(area.title).tag(WorkoutMenuSoreArea?.some(area))
                             }
                         }
                     }
@@ -377,13 +344,24 @@ struct WorkoutReadyView: View {
                 if canAddToPlan {
                     Button("Add to Today's Plan") {
                         do {
-                            savedPlanEntryID = try planStore.add(selectedRoutine, on: .now)
+                            if let existing = savedPlanEntryID ?? planEntryID
+                                ?? planStore.plan.items(on: .now).first(where: { $0.routine == selectedRoutine && !$0.isCompleted })?.id {
+                                savedPlanEntryID = existing
+                            } else {
+                                savedPlanEntryID = try planStore.add(selectedRoutine, on: .now)
+                            }
+                            if let savedPlanEntryID,
+                               planStore.plan.entries.first(where: { $0.id == savedPlanEntryID })?.routine != selectedRoutine {
+                                try planStore.chooseRoutine(selectedRoutine, for: savedPlanEntryID)
+                            }
+                            if let savedPlanEntryID { onPlanAdded?(selectedRoutine, savedPlanEntryID) }
                             didAddToPlan = true
                         } catch {
                             saveError = String(localized: "Could not save the plan. Please try again.")
                         }
                     }
                     .accessibilityIdentifier("workout-menu-add-to-plan")
+                    .disabled(didAddToPlan)
                     if didAddToPlan { Text("Added to today's plan.").foregroundStyle(.secondary) }
                 }
                 Button("Continue to Workout Start") {
@@ -408,4 +386,25 @@ struct WorkoutReadyView: View {
         )) { Button("OK", role: .cancel) {} } message: { Text(saveError ?? "") }
         .accessibilityIdentifier("workout-menu-ready-screen")
     }
+    private func choiceButton(_ routine: WorkoutMenuRoutine, label: LocalizedStringKey) -> some View {
+        Button {
+            selectedRoutine = routine
+        } label: {
+            HStack {
+                VStack(alignment: .leading) {
+                    Text(label).font(.caption).foregroundStyle(.secondary)
+                    Text(routine.title)
+                    if let sets = routine.setsPerExercise {
+                        Text("\(routine.minutes) min · \(sets * routine.exerciseIDs.count) sets")
+                    } else {
+                        Text("\(routine.minutes) min")
+                    }
+                }
+                Spacer()
+                if selectedRoutine == routine { Image(systemName: "checkmark") }
+            }
+        }
+        .accessibilityAddTraits(selectedRoutine == routine ? .isSelected : [])
+    }
+
 }

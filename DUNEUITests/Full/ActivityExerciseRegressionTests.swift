@@ -33,6 +33,7 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
                       "Optional check-in must not prevent the original workout")
         app.buttons["workout-menu-add-to-plan"].firstMatch.tap()
         XCTAssertTrue(app.staticTexts["Added to today's plan."].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["workout-menu-add-to-plan"].firstMatch.isEnabled)
         captureWorkoutMenu("Stair 25 saved to today")
 
         var reopened = launchConfiguration
@@ -42,9 +43,10 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         XCTAssertTrue(app.waitAndTapToolbarAction("activity-workout-menu"))
         app.buttons["workout-menu-today"].firstMatch.tap()
         XCTAssertTrue(app.descendants(matching: .any)["workout-menu-today-screen"].firstMatch.waitForExistence(timeout: 5))
-        XCTAssertTrue(app.descendants(matching: .any)
+        let plannedRows = app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH %@", "workout-menu-planned-"))
-            .firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(plannedRows.firstMatch.waitForExistence(timeout: 5))
+        XCTAssertEqual(plannedRows.count, 1, "Repeated Add must keep one plan entry")
         XCTAssertFalse(app.descendants(matching: .any)["cardio-session-screen"].firstMatch.exists,
                        "Reopening a saved plan must not start a workout")
         captureWorkoutMenu("Saved stair plan after relaunch")
@@ -52,9 +54,9 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
 
     func testTodayWorkoutMenuEntry() {
         var fresh = launchConfiguration
+        fresh.initialTabSelectionArgument = "today"
         fresh.additionalArguments += ["--ui-reset-weekly-workout-plan", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         launchApp(with: fresh)
-        app.buttons["tab-today"].firstMatch.tap()
         let entry = app.buttons["dashboard-workout-menu"].firstMatch
         XCTAssertTrue(entry.waitForExistence(timeout: 15))
         entry.tap()
