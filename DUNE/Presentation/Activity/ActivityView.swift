@@ -85,6 +85,8 @@ struct ActivityView: View {
         let id = UUID()
         let exercise: ExerciseDefinition
         var templateEntry: TemplateEntry? = nil
+        var routine: WorkoutMenuRoutine? = nil
+        var planEntryID: UUID? = nil
     }
 
     private enum PendingQuickStartAction {
@@ -93,14 +95,19 @@ struct ActivityView: View {
     }
 
     @State private var viewModel: ActivityViewModel
+    @State private var weeklyPlanStore = WeeklyWorkoutPlanStore.shared
+    @State private var completionCoordinator = WorkoutPlanCompletionCoordinator.shared
     @State private var showingExercisePicker = false
     @State private var showingAllRecentWorkouts = false
     @State private var showsReadinessHistory = false
     @State private var showingAIWorkoutBuilder = false
+    @State private var showingWorkoutMenu = false
     @State private var saveRecommendationAsTemplate: WorkoutTemplateRecommendation?
     @State private var exerciseStartConfiguration: ExerciseStartConfiguration?
     @State private var pendingQuickStartAction: PendingQuickStartAction?
     @State private var templateConfig: TemplateWorkoutConfig?
+    @State private var templatePlanEntryID: UUID?
+    @State private var templateSavedRecordIDs: [UUID] = []
     @State private var selectedMuscle: MuscleGroup?
     @State private var showingPRInfo = false
     @State private var showingConsistencyInfo = false
@@ -121,7 +128,6 @@ struct ActivityView: View {
 
     @Query(sort: \ExerciseRecord.date, order: .reverse) private var recentRecords: [ExerciseRecord]
     @Query(sort: \WorkoutTemplate.name) private var widgetPlanTemplates: [WorkoutTemplate]
-    @AppStorage(WeeklyWorkoutPlan.storageKey) private var widgetPlanData = Data()
     @Query(sort: \ExerciseDefaultRecord.lastUsedDate, order: .reverse) private var exerciseDefaults: [ExerciseDefaultRecord]
     @Query(filter: #Predicate<InjuryRecord> { $0.endDate == nil },
            sort: \InjuryRecord.startDate, order: .reverse) private var activeInjuryRecords: [InjuryRecord]
@@ -139,6 +145,7 @@ struct ActivityView: View {
     private let shortcutTemplateSignal: Int
     private let notificationPersonalRecordsSignal: Int
     private let widgetReadinessRequestSignal: Int
+    private let workoutMenuSignal: Int
     private let onWidgetReadinessReady: (@MainActor () -> Void)?
 
     private enum ScrollAnchor: Hashable {
@@ -175,6 +182,13 @@ struct ActivityView: View {
         activeInjuryRecords.map { $0.toInjuryInfo() }
     }
 
+    private var scheduledRoutineFingerprint: [String] {
+        weeklyPlanStore.plan.items(on: .now).compactMap { entry in
+            guard !entry.isCompleted, let routine = entry.routine else { return nil }
+            return "\(entry.id.uuidString):\(entry.revision.uuidString):\(routine.rawValue)"
+        }
+    }
+
     init(
         sharedHealthDataService: SharedHealthDataService? = nil,
         scoreRefreshService: ScoreRefreshService? = nil,
@@ -186,6 +200,7 @@ struct ActivityView: View {
         shortcutTemplateSignal: Int = 0,
         notificationPersonalRecordsSignal: Int = 0,
         widgetReadinessRequestSignal: Int = 0,
+        workoutMenuSignal: Int = 0,
         onWidgetReadinessReady: (@MainActor () -> Void)? = nil
     ) {
         _viewModel = State(initialValue: ActivityViewModel(sharedHealthDataService: sharedHealthDataService, scoreRefreshService: scoreRefreshService))
@@ -198,6 +213,7 @@ struct ActivityView: View {
         self.shortcutTemplateSignal = shortcutTemplateSignal
         self.notificationPersonalRecordsSignal = notificationPersonalRecordsSignal
         self.widgetReadinessRequestSignal = widgetReadinessRequestSignal
+        self.workoutMenuSignal = workoutMenuSignal
         self.onWidgetReadinessReady = onWidgetReadinessReady
     }
 
@@ -256,6 +272,12 @@ struct ActivityView: View {
             }
         }
         .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                Button { showingWorkoutMenu = true } label: {
+                    Label("Workout Menu", systemImage: "figure.run")
+                }
+                .accessibilityIdentifier("activity-workout-menu")
+            }
             ToolbarItem(placement: .primaryAction) {
                 Button {
                     showingExercisePicker = true
@@ -328,7 +350,9 @@ struct ActivityView: View {
             )
         }
         .navigationDestination(for: WidgetPlanRoute.self) { _ in
-            WeeklyWorkoutPlanView(onStartTemplate: startFromTemplate)
+            WeeklyWorkoutPlanView(onStartTemplate: startFromTemplate,
+                                  onStartRoutine: { routine, id in startMenuRoutine(routine, entryID: id) },
+                                  onStartPlannedTemplate: { template, id in startMenuTemplate(template, entryID: id) })
         }
         .navigationDestination(for: WidgetPreparePlanRoute.self) { route in
             widgetPreparation(for: route)
@@ -356,13 +380,27 @@ struct ActivityView: View {
             ExerciseMixInfoSheet()
         }
         .sheet(item: $exerciseStartConfiguration) { configuration in
-            ExerciseStartView(exercise: configuration.exercise, templateEntry: configuration.templateEntry)
+            ExerciseStartView(
+                exercise: configuration.exercise,
+                templateEntry: configuration.templateEntry,
+                stairProgram: configuration.routine?.stairProgram,
+                onRecordSaved: { recordID in
+                    guard let entryID = configuration.planEntryID else { return }
+                    completionCoordinator.submit(entryID: entryID, recordIDs: [recordID])
+                }
+            )
                 .interactiveDismissDisabled()
                 .presentationDetents([.large])
                 .presentationDragIndicator(.hidden)
         }
         .fullScreenCover(item: $templateConfig) { config in
-            TemplateWorkoutContainerView(config: config)
+            TemplateWorkoutContainerView(config: config) { recordID, isLast in
+                guard let entryID = templatePlanEntryID else { return }
+                templateSavedRecordIDs.append(recordID)
+                if isLast {
+                    completionCoordinator.submit(entryID: entryID, recordIDs: templateSavedRecordIDs)
+                }
+            }
         }
         // Keep heavy HealthKit reload tied to coordinator/manual refresh only.
         // SwiftData sync churn should update derived UI state without cancel/restart storms.
@@ -385,6 +423,12 @@ struct ActivityView: View {
             guard !isLoading else { return }
             hasCompletedWidgetReadinessLoad = true
             deliverWidgetReadinessIfReady()
+        }
+        .onChange(of: viewModel.trainingReadiness, initial: true) { _, readiness in
+            evaluatePlannedWorkoutRecommendations(readiness)
+        }
+        .onChange(of: scheduledRoutineFingerprint) { _, _ in
+            evaluatePlannedWorkoutRecommendations(viewModel.trainingReadiness)
         }
         .task(id: notificationRouteSignal) {
             await handleExternalNotificationRoute()
@@ -422,8 +466,30 @@ struct ActivityView: View {
             syncToastDismissTask?.cancel()
             syncToastDismissTask = nil
         }
+        .onAppear { completionCoordinator.retry() }
         .navigationDestination(isPresented: $showingAllRecentWorkouts) {
             ExerciseView()
+        }
+        .navigationDestination(isPresented: $showingWorkoutMenu) {
+            WorkoutMenuView(
+                recentWorkouts: viewModel.recentWorkouts,
+                recentRecords: recentRecords,
+                readiness: viewModel.trainingReadiness,
+                onStartRoutine: startMenuRoutine,
+                onStartTemplate: startMenuTemplate
+            )
+        }
+        .onChange(of: workoutMenuSignal) { _, signal in
+            if signal > 0 { showingWorkoutMenu = true }
+        }
+        .alert("Plan Update Pending", isPresented: Binding(
+            get: { completionCoordinator.errorMessage != nil },
+            set: { if !$0 { completionCoordinator.errorMessage = nil } }
+        )) {
+            Button("Retry Plan Update") { completionCoordinator.retry() }
+            Button("Close", role: .cancel) {}
+        } message: {
+            Text(completionCoordinator.errorMessage ?? "")
         }
         .englishNavigationTitle("Activity")
     }
@@ -820,8 +886,9 @@ struct ActivityView: View {
                         .fixedSize(horizontal: false, vertical: true)
                     }
                     Button("Start Workout") {
-                        guard let current = scheduledTemplate(for: route) else { return }
-                        startFromTemplate(current)
+                        guard let current = scheduledTemplate(for: route),
+                              let entry = scheduledEntry(for: route) else { return }
+                        startMenuTemplate(current, entryID: entry.id)
                     }
                     .buttonStyle(.borderedProminent)
                     .accessibilityIdentifier("widget-workout-start")
@@ -833,15 +900,22 @@ struct ActivityView: View {
             .englishNavigationTitle("Start Workout")
             .accessibilityIdentifier("widget-workout-preparation")
         } else {
-            WeeklyWorkoutPlanView(onStartTemplate: startFromTemplate)
+            WeeklyWorkoutPlanView(onStartTemplate: startFromTemplate,
+                                  onStartRoutine: { routine, id in startMenuRoutine(routine, entryID: id) },
+                                  onStartPlannedTemplate: { template, id in startMenuTemplate(template, entryID: id) })
         }
     }
 
     private func scheduledTemplate(for route: WidgetPreparePlanRoute) -> WorkoutTemplate? {
-        guard route.day == WeeklyWorkoutPlan.dayKey(Date(), calendar: .current),
-              let plan = try? JSONDecoder().decode(WeeklyWorkoutPlan.self, from: widgetPlanData),
-              plan.templateID(on: Date()) == route.id else { return nil }
+        guard scheduledEntry(for: route) != nil else { return nil }
         return widgetPlanTemplates.first { $0.id == route.id && !$0.exerciseEntries.isEmpty }
+    }
+
+    private func scheduledEntry(for route: WidgetPreparePlanRoute) -> WeeklyWorkoutPlan.Entry? {
+        guard route.day == WeeklyWorkoutPlan.dayKey(Date(), calendar: .current) else { return nil }
+        return weeklyPlanStore.plan.items(on: .now).first {
+            $0.templateID == route.id && !$0.isCompleted
+        }
     }
 
     @MainActor
@@ -871,6 +945,72 @@ struct ActivityView: View {
             exercises: exercises,
             templateEntries: entries
         )
+    }
+
+    private func startMenuTemplate(_ template: WorkoutTemplate, entryID: UUID?) {
+        let entries = template.exerciseEntries
+        guard !entries.isEmpty else { return }
+        if entries.count == 1, let definition = resolveExercise(from: entries[0]) {
+            exerciseStartConfiguration = ExerciseStartConfiguration(
+                exercise: definition, templateEntry: entries[0], planEntryID: entryID
+            )
+            return
+        }
+        // Multi-exercise templates continue through the established template container.
+        templatePlanEntryID = entryID
+        templateSavedRecordIDs = []
+        startFromTemplate(template)
+    }
+
+    private func startMenuRoutine(_ routine: WorkoutMenuRoutine, entryID: UUID?) {
+        let definitions = routine.exerciseIDs.compactMap { library.exercise(byID: $0) }
+        guard definitions.count == routine.exerciseIDs.count, !definitions.isEmpty else {
+            AppLogger.exercise.warning("[WorkoutMenu] Routine exercises unavailable for \(routine.rawValue)")
+            return
+        }
+        if definitions.count == 1 {
+            exerciseStartConfiguration = ExerciseStartConfiguration(
+                exercise: definitions[0], routine: routine, planEntryID: entryID
+            )
+            return
+        }
+        let entries = definitions.map { exercise in
+            TemplateEntry(
+                exerciseDefinitionID: exercise.id,
+                exerciseName: exercise.name,
+                defaultSets: routine.setsPerExercise ?? WorkoutDefaults.setCount,
+                equipment: exercise.equipment.rawValue,
+                inputTypeRaw: exercise.inputType.rawValue,
+                cardioSecondaryUnitRaw: exercise.cardioSecondaryUnit?.rawValue
+            )
+        }
+        templatePlanEntryID = entryID
+        templateSavedRecordIDs = []
+        templateConfig = TemplateWorkoutConfig(
+            templateName: routine.title,
+            exercises: definitions,
+            templateEntries: entries
+        )
+    }
+
+    private func evaluatePlannedWorkoutRecommendations(_ readiness: TrainingReadiness?) {
+        guard let readiness, let measured = readiness.measurementDates else { return }
+        let evaluatedAt = max(measured.hrv, measured.restingHeartRate, measured.sleep)
+        let entries = weeklyPlanStore.plan.items(on: .now)
+        for entry in entries where !entry.isCompleted {
+            guard let routine = entry.routine else { continue }
+            let proposal: WorkoutMenuRoutine? = switch readiness.status {
+            case .light, .rest: routine.lighterAlternative ?? routine
+            case .ready, .moderate: routine
+            }
+            do {
+                try weeklyPlanStore.updateRecommendation(
+                    for: entry.id, proposed: proposal, evaluatedAt: evaluatedAt
+                )
+            } catch {
+                AppLogger.exercise.warning("[WorkoutMenu] Could not evaluate scheduled workout")
+            }
+        }
     }
 
     private func startRecommendation(_ recommendation: WorkoutTemplateRecommendation) {

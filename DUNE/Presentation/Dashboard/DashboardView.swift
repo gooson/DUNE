@@ -37,6 +37,7 @@ struct DashboardView: View {
     private let notificationHubIsActive: Bool
     private let onOpenNotifications: () -> Void
     private let onOpenActivity: () -> Void
+    private let onOpenWorkoutMenu: () -> Void
     private let onOpenWellness: () -> Void
     private let onLogWeight: () -> Void
     private let onInspectMetric: (HealthMetric) -> Void
@@ -65,6 +66,7 @@ struct DashboardView: View {
         notificationHubIsActive: Bool = false,
         onOpenNotifications: @escaping () -> Void = {},
         onOpenActivity: @escaping () -> Void = {},
+        onOpenWorkoutMenu: @escaping () -> Void = {},
         onOpenWellness: @escaping () -> Void = {},
         onLogWeight: @escaping () -> Void = {},
         onInspectMetric: @escaping (HealthMetric) -> Void = { _ in },
@@ -85,6 +87,7 @@ struct DashboardView: View {
         self.notificationHubIsActive = notificationHubIsActive
         self.onOpenNotifications = onOpenNotifications
         self.onOpenActivity = onOpenActivity
+        self.onOpenWorkoutMenu = onOpenWorkoutMenu
         self.onOpenWellness = onOpenWellness
         self.onLogWeight = onLogWeight
         self.onInspectMetric = onInspectMetric
@@ -431,6 +434,19 @@ struct DashboardView: View {
         }
 
         // Exercise Intelligence Card (morning/daytime only)
+        Button(action: onOpenWorkoutMenu) {
+            InlineCard {
+                HStack {
+                    Label("Today's Planned Workouts", systemImage: "calendar.day.timeline.left")
+                    Spacer()
+                    Image(systemName: "chevron.right")
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("dashboard-workout-menu")
+
         if viewModel.shouldShowExerciseIntelligence,
            let suggestion = viewModel.workoutSuggestion, !suggestion.isRestDay {
             ExerciseIntelligenceCard(

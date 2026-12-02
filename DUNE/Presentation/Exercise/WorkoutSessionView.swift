@@ -55,6 +55,7 @@ struct WorkoutSessionView: View {
     let templateInfo: TemplateExerciseInfo?
     /// Called after saving the current exercise in template mode. nil for last exercise or standalone.
     let onExerciseCompleted: (() -> Void)?
+    let onRecordSaved: ((UUID) -> Void)?
 
     /// True when this exercise is an intermediate step in a template workout.
     private var isTemplateIntermediate: Bool { onExerciseCompleted != nil }
@@ -68,12 +69,14 @@ struct WorkoutSessionView: View {
         defaultSetCount: Int? = nil,
         templateEntry: TemplateEntry? = nil,
         templateInfo: TemplateExerciseInfo? = nil,
-        onExerciseCompleted: (() -> Void)? = nil
+        onExerciseCompleted: (() -> Void)? = nil,
+        onRecordSaved: ((UUID) -> Void)? = nil
     ) {
         self.exercise = exercise
         self.templateEntry = templateEntry
         self.templateInfo = templateInfo
         self.onExerciseCompleted = onExerciseCompleted
+        self.onRecordSaved = onRecordSaved
 
         // Draft restoration only in standalone mode
         if onExerciseCompleted == nil && templateInfo == nil {
@@ -1164,10 +1167,6 @@ struct WorkoutSessionView: View {
         guard let record = viewModel.createValidatedRecord(
             weightUnit: weightUnit, usesLiveDuration: templateInfo != nil
         ) else { return }
-        didCommitWorkout = true
-        restTimer.stop()
-        restActivity.end(sessionStartedAt: viewModel.sessionStartTime)
-
         // Auto intensity — called BEFORE modelContext.insert so @Query history excludes this record
         let intensityService = WorkoutIntensityService()
         record.applySetBasedRPE(using: intensityService)
@@ -1176,7 +1175,18 @@ struct WorkoutSessionView: View {
         )
 
         modelContext.insert(record)
+        do {
+            try modelContext.save()
+        } catch {
+            modelContext.delete(record)
+            viewModel.validationError = String(localized: "Could not save the workout. Please try again.")
+            return
+        }
+        didCommitWorkout = true
+        restTimer.stop()
+        restActivity.end(sessionStartedAt: viewModel.sessionStartTime)
         savedRecord = record
+        onRecordSaved?(record.id)
         viewModel.didFinishSaving()
         WorkoutSessionViewModel.clearDraft()
 

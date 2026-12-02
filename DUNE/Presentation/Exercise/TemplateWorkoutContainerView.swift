@@ -15,6 +15,7 @@ struct TemplateExerciseInfo {
 /// Each exercise is saved individually via `WorkoutSessionView`.
 struct TemplateWorkoutContainerView: View {
     let config: TemplateWorkoutConfig
+    var onRecordSaved: ((UUID, Bool) -> Void)? = nil
 
     @Environment(\.dismiss) private var dismiss
     @State private var currentIndex = 0
@@ -100,7 +101,8 @@ struct TemplateWorkoutContainerView: View {
             defaultSetCount: config.templateEntries[currentIndex].defaultSets,
             templateEntry: config.templateEntries[currentIndex],
             templateInfo: currentTemplateInfo,
-            onExerciseCompleted: onExerciseCompleted
+            onExerciseCompleted: onExerciseCompleted,
+            onRecordSaved: { id in onRecordSaved?(id, isLastExercise) }
         )
         .id(exerciseViewID)
     }

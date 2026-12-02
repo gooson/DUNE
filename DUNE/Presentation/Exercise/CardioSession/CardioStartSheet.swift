@@ -4,6 +4,8 @@ import CoreLocation
 /// Indoor/Outdoor selection sheet shown before starting a cardio session.
 struct CardioStartSheet: View {
     let exercise: ExerciseDefinition
+    var stairProgram: StairIntervalProgram? = nil
+    var onRecordSaved: ((UUID) -> Void)? = nil
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var selectedOutdoor: Bool?
@@ -62,6 +64,8 @@ struct CardioStartSheet: View {
                     activityType: activityType,
                     isOutdoor: isOutdoor,
                     initialIncline: isOutdoor ? nil : initialIncline,
+                    stairProgram: stairProgram,
+                    onRecordSaved: onRecordSaved,
                     onComplete: { dismiss() }
                 )
             }

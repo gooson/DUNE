@@ -16,6 +16,8 @@ struct ExerciseListSection: View {
     let tombstonedIDs: Set<String>
     let showsSeeAllButton: Bool
     let rewardEvents: [WorkoutRewardEvent]
+    let rowStyle: UnifiedWorkoutRow.Style
+    let preferLocalMetricRecords: Bool
     @State private var isShowingExerciseView = false
     @State private var showsEarlierWorkouts = false
 
@@ -28,6 +30,8 @@ struct ExerciseListSection: View {
         tombstonedIDs: Set<String> = [],
         showsSeeAllButton: Bool = true,
         rewardEvents: [WorkoutRewardEvent] = [],
+        rowStyle: UnifiedWorkoutRow.Style = .compact,
+        preferLocalMetricRecords: Bool = false,
         exerciseLibrary: ExerciseLibraryQuerying = ExerciseLibraryService.shared
     ) {
         self.workouts = workouts
@@ -36,6 +40,8 @@ struct ExerciseListSection: View {
         self.tombstonedIDs = tombstonedIDs
         self.showsSeeAllButton = showsSeeAllButton
         self.rewardEvents = rewardEvents
+        self.rowStyle = rowStyle
+        self.preferLocalMetricRecords = preferLocalMetricRecords
         self.exerciseLibrary = exerciseLibrary
     }
 
@@ -117,7 +123,7 @@ struct ExerciseListSection: View {
         } label: {
             UnifiedWorkoutRow(
                 item: item,
-                style: .compact,
+                style: rowStyle,
                 rewardEvents: item.matchingRewardEvents(in: rewardEvents)
             )
         }
@@ -153,11 +159,18 @@ struct ExerciseListSection: View {
     // MARK: - Build Items + Index Atomically
 
     func buildItemsAndIndex() -> (items: [ExerciseListItem], recordsByID: [UUID: ExerciseRecord]) {
-        let localRecords = workouts.localRecordsForDisplay(
+        let defaultLocalRecords = workouts.localRecordsForDisplay(
             against: exerciseRecords,
             tombstonedIDs: tombstonedIDs
         )
-        let setRecords = recentListDedupRecords(from: localRecords)
+        let richLocalRecords = preferLocalMetricRecords ? exerciseRecords.filter {
+            $0.cardioMachineLevelAverage != nil || !$0.cardioMachineLevelChanges.isEmpty
+        } : []
+        let localRecords = Array(Dictionary(
+            (defaultLocalRecords + richLocalRecords).map { ($0.id, $0) },
+            uniquingKeysWith: { first, _ in first }
+        ).values)
+        let setRecords = preferLocalMetricRecords ? localRecords : recentListDedupRecords(from: localRecords)
         let externalWorkouts = workouts.filteringAppDuplicates(
             against: setRecords,
             tombstonedIDs: tombstonedIDs

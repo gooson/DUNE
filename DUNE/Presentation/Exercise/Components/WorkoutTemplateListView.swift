@@ -11,6 +11,16 @@ struct WorkoutTemplateListView: View {
     @State private var templateToEdit: WorkoutTemplate?
     @State private var templateToDelete: WorkoutTemplate?
     let onStartTemplate: (WorkoutTemplate) -> Void
+    let onStartPlannedRoutine: ((WorkoutMenuRoutine, UUID) -> Void)?
+    let onStartPlannedTemplate: ((WorkoutTemplate, UUID) -> Void)?
+
+    init(onStartTemplate: @escaping (WorkoutTemplate) -> Void,
+         onStartPlannedRoutine: ((WorkoutMenuRoutine, UUID) -> Void)? = nil,
+         onStartPlannedTemplate: ((WorkoutTemplate, UUID) -> Void)? = nil) {
+        self.onStartTemplate = onStartTemplate
+        self.onStartPlannedRoutine = onStartPlannedRoutine
+        self.onStartPlannedTemplate = onStartPlannedTemplate
+    }
 
     var body: some View {
         Group {
@@ -24,7 +34,9 @@ struct WorkoutTemplateListView: View {
         .navigationBarTitleDisplayMode(.inline)
         .background { DetailWaveBackground() }
         .navigationDestination(isPresented: $showingWeeklyPlan) {
-            WeeklyWorkoutPlanView(onStartTemplate: onStartTemplate)
+            WeeklyWorkoutPlanView(onStartTemplate: onStartTemplate,
+                                  onStartRoutine: onStartPlannedRoutine,
+                                  onStartPlannedTemplate: onStartPlannedTemplate)
         }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {

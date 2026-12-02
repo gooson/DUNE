@@ -12,13 +12,20 @@ struct CardioSessionView: View {
     @State private var showSummary = false
 
     let exercise: ExerciseDefinition
+    let stairProgram: StairIntervalProgram?
+    let onRecordSaved: ((UUID) -> Void)?
     let onComplete: () -> Void
 
     init(
         exercise: ExerciseDefinition, activityType: WorkoutActivityType, isOutdoor: Bool,
-        initialIncline: Double? = nil, onComplete: @escaping () -> Void
+        initialIncline: Double? = nil,
+        stairProgram: StairIntervalProgram? = nil,
+        onRecordSaved: ((UUID) -> Void)? = nil,
+        onComplete: @escaping () -> Void
     ) {
         self.exercise = exercise
+        self.stairProgram = stairProgram
+        self.onRecordSaved = onRecordSaved
         self.onComplete = onComplete
         self._viewModel = State(initialValue: CardioSessionViewModel(
             exercise: exercise,
@@ -33,6 +40,7 @@ struct CardioSessionView: View {
             VStack(spacing: DS.Spacing.xl) {
                 headerBar
                 primaryMetric
+                if let stairProgram { stairIntervalCard(stairProgram) }
                 if viewModel.supportsMachineLevel {
                     machineLevelControl
                 }
@@ -82,6 +90,7 @@ struct CardioSessionView: View {
             CardioSessionSummaryView(
                 viewModel: viewModel,
                 exercise: exercise,
+                onRecordSaved: onRecordSaved,
                 onComplete: onComplete
             )
         }
@@ -106,6 +115,32 @@ struct CardioSessionView: View {
     }
 
     // MARK: - Header
+
+    private func stairIntervalCard(_ program: StairIntervalProgram) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+            if let phase = program.phase(at: viewModel.elapsedSeconds) {
+                HStack {
+                    Text(phase.title).font(.headline)
+                    Spacer()
+                    Text("\(phase.index + 1) / \(program.rawValue * 2 + 2)")
+                        .font(.caption.monospacedDigit())
+                }
+                LabeledContent("Target Level", value: "\(phase.targetLevel)")
+                LabeledContent("Remaining", value: String(format: "%02d:%02d",
+                                                           phase.remainingSeconds / 60,
+                                                           phase.remainingSeconds % 60))
+            } else {
+                Label("Intervals Complete", systemImage: "checkmark.circle")
+            }
+            Text("The target is a guide. Set the machine level separately.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .padding(DS.Spacing.md)
+        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.md))
+        .accessibilityIdentifier("cardio-stair-interval")
+    }
+
 
     private var headerBar: some View {
         HStack {
