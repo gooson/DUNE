@@ -152,6 +152,10 @@ final class WorkoutManager: NSObject {
     /// Highest machine level reached during the session.
     private(set) var maxMachineLevel: Int?
     private(set) var machineLevelChanges: [CardioMachineLevelChange] = []
+    private(set) var activeStairProgram: StairIntervalProgram?
+    private(set) var menuRoutine: WorkoutMenuRoutine?
+    private(set) var planEntryID: UUID?
+    private var stairIntervalCueTask: Task<Void, Never>?
     private var inclineTracker = TreadmillInclineTracker()
     private var inclineBodyMassKg = TreadmillIncline.defaultBodyMassKg
     private var inclineRecoverySavedAt: Date?
@@ -432,6 +436,8 @@ final class WorkoutManager: NSObject {
 
     /// Start a workout from a pre-built snapshot (Quick Start flow — strength).
     func startQuickWorkout(with snapshot: WorkoutSessionTemplate) async throws {
+        menuRoutine = snapshot.routine
+        planEntryID = snapshot.planEntryID
         try await startStrengthSession(with: snapshot)
     }
 
@@ -441,8 +447,14 @@ final class WorkoutManager: NSObject {
         isOutdoor: Bool,
         secondaryUnit: CardioSecondaryUnit? = nil,
         initialLevel: Int? = nil,
-        initialIncline: Double? = nil
+        initialIncline: Double? = nil,
+        stairProgram: StairIntervalProgram? = nil,
+        menuRoutine: WorkoutMenuRoutine? = nil,
+        planEntryID: UUID? = nil
     ) async throws {
+        self.activeStairProgram = activityType == .stairClimbing ? stairProgram : nil
+        self.menuRoutine = menuRoutine
+        self.planEntryID = planEntryID
         let previousMode = workoutMode
         let previousCardioSecondaryUnit = cardioSecondaryUnit
         let previousDistance = distance
@@ -498,6 +510,9 @@ final class WorkoutManager: NSObject {
             }
             fetchTreadmillBodyMassIfNeeded()
         } catch {
+            activeStairProgram = nil
+            self.menuRoutine = nil
+            self.planEntryID = nil
             // Restore state on failure to prevent inconsistent workoutMode
             workoutMode = previousMode
             cardioSecondaryUnit = previousCardioSecondaryUnit
@@ -518,6 +533,9 @@ final class WorkoutManager: NSObject {
 
     /// Common strength HK session setup.
     private func startStrengthSession(with snapshot: WorkoutSessionTemplate) async throws {
+        activeStairProgram = nil
+        menuRoutine = snapshot.routine
+        planEntryID = snapshot.planEntryID
         self.workoutMode = .strength
         inclineTracker = TreadmillInclineTracker()
         self.currentSetWeightKg = nil
@@ -592,6 +610,7 @@ final class WorkoutManager: NSObject {
         if Self.isSimulatorRuntime {
             startSimulatedSession(templateName: templateName)
             startInactivityMonitoringIfNeeded()
+            startStairIntervalCuesIfNeeded()
             runningVoiceFeedback.resetProgress(
                 distanceMeters: distance,
                 activeElapsed: activeElapsedTime(at: Date())
@@ -641,6 +660,7 @@ final class WorkoutManager: NSObject {
             // Notify iPhone via WatchConnectivity
             WatchConnectivityManager.shared.sendWorkoutStarted(templateName: templateName)
             startInactivityMonitoringIfNeeded()
+            startStairIntervalCuesIfNeeded()
             startMirrorTransport(for: newSession)
             announceRunning(.started)
         } catch {
@@ -752,6 +772,39 @@ final class WorkoutManager: NSObject {
         persistRecoveryState()
     }
 
+    var currentStairIntervalPhase: StairIntervalPhase? {
+        activeStairProgram?.phase(at: activeElapsedTime)
+    }
+
+    var isEmptyMenuWorkout: Bool {
+        guard menuRoutine != nil else { return false }
+        if isCardioMode { return (completedDuration ?? activeElapsedTime) < 1 }
+        return completedSetsData.allSatisfy(\.isEmpty)
+    }
+
+    private func startStairIntervalCuesIfNeeded() {
+        stairIntervalCueTask?.cancel()
+        guard activeStairProgram != nil, isActive else { return }
+        stairIntervalCueTask = Task { @MainActor [weak self] in
+            guard let self else { return }
+            var previousIndex = self.currentStairIntervalPhase?.index
+            var announcedFinish = false
+            while !Task.isCancelled, self.isActive {
+                let phase = self.currentStairIntervalPhase
+                if let phase, phase.index != previousIndex {
+                    if !self.isPaused {
+                        WKInterfaceDevice.current().play(phase.kind == .work ? .start : .notification)
+                    }
+                    previousIndex = phase.index
+                } else if phase == nil, !announcedFinish, self.activeStairProgram != nil {
+                    WKInterfaceDevice.current().play(.success)
+                    announcedFinish = true
+                }
+                try? await Task.sleep(for: .milliseconds(500))
+            }
+        }
+    }
+
     func adjustMachineLevel(by delta: Int) {
         guard let range = cardioSecondaryUnit?.machineLevelRange else { return }
         let baseline = currentMachineLevel ?? range.lowerBound
@@ -820,6 +873,8 @@ final class WorkoutManager: NSObject {
             runningVoiceFeedback.stop()
         }
         let endDate = Date()
+        stairIntervalCueTask?.cancel()
+        stairIntervalCueTask = nil
         stopRouteCapture()
         completedDuration = activeElapsedTime(at: endDate)
         captureMachineLevelSegment(until: endDate)
@@ -1207,6 +1262,11 @@ final class WorkoutManager: NSObject {
         averageMachineLevel = nil
         maxMachineLevel = nil
         machineLevelChanges = []
+        activeStairProgram = nil
+        menuRoutine = nil
+        planEntryID = nil
+        stairIntervalCueTask?.cancel()
+        stairIntervalCueTask = nil
         inclineTracker = TreadmillInclineTracker()
         inclineBodyMassKg = TreadmillIncline.defaultBodyMassKg
         inclineRecoverySavedAt = nil
@@ -1305,6 +1365,7 @@ final class WorkoutManager: NSObject {
                 startRouteCaptureIfNeeded(at: Date())
                 if isPaused { routeRecorder?.pause(at: Date()) }
                 startInactivityMonitoringIfNeeded()
+                startStairIntervalCuesIfNeeded()
                 startMirrorTransport(for: recovered)
             }
         } catch {
@@ -1370,6 +1431,9 @@ final class WorkoutManager: NSObject {
             startDate: startDate,
             workoutMode: workoutMode,
             cardioSecondaryUnit: cardioSecondaryUnit,
+            activeStairProgram: activeStairProgram,
+            menuRoutine: menuRoutine,
+            planEntryID: planEntryID,
             currentMachineLevel: currentMachineLevel,
             averageMachineLevel: averageMachineLevel,
             maxMachineLevel: maxMachineLevel,
@@ -1461,6 +1525,9 @@ final class WorkoutManager: NSObject {
         inclineBodyMassKg = WatchConnectivityManager.shared.workoutBodyWeightKg
         hasDismissedStairExitPrompt = state.hasDismissedStairExitPrompt ?? false
         cardioSecondaryUnit = state.cardioSecondaryUnit
+        activeStairProgram = state.activeStairProgram
+        menuRoutine = state.menuRoutine
+        planEntryID = state.planEntryID
         currentMachineLevel = state.currentMachineLevel
         averageMachineLevel = state.averageMachineLevel
         maxMachineLevel = state.maxMachineLevel
@@ -2142,6 +2209,10 @@ extension WorkoutManager: HKWorkoutSessionDelegate {
                         endedBuilder.discardWorkout()
                         // Log after discard completes to confirm success.
                         Self.logger.info("Discarded merged builder workout for strength session")
+                    } else if isEmptyMenuWorkout {
+                        try await endedBuilder.endCollection(at: date)
+                        endedBuilder.discardWorkout()
+                        Self.logger.info("Discarded empty menu cardio workout")
                     } else {
                         // Cardio: keep the single live-builder workout as-is.
                         let workout = try await Self.finishCardioWorkout(
@@ -2516,15 +2587,21 @@ struct WorkoutSessionTemplate: Codable, Sendable {
     let name: String
     var entries: [TemplateEntry]
     let procedureSetsByExerciseID: [String: [WatchProcedureSetSnapshot]]?
+    let routine: WorkoutMenuRoutine?
+    let planEntryID: UUID?
 
     init(
         name: String,
         entries: [TemplateEntry],
-        procedureSetsByExerciseID: [String: [WatchProcedureSetSnapshot]]? = nil
+        procedureSetsByExerciseID: [String: [WatchProcedureSetSnapshot]]? = nil,
+        routine: WorkoutMenuRoutine? = nil,
+        planEntryID: UUID? = nil
     ) {
         self.name = name
         self.entries = entries
         self.procedureSetsByExerciseID = procedureSetsByExerciseID
+        self.routine = routine
+        self.planEntryID = planEntryID
     }
 }
 
@@ -2537,6 +2614,9 @@ private struct WorkoutRecoveryState: Codable {
     let startDate: Date?
     let workoutMode: WorkoutMode?
     let cardioSecondaryUnit: CardioSecondaryUnit?
+    let activeStairProgram: StairIntervalProgram?
+    let menuRoutine: WorkoutMenuRoutine?
+    let planEntryID: UUID?
     let currentMachineLevel: Int?
     let averageMachineLevel: Double?
     let maxMachineLevel: Int?

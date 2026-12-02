@@ -273,7 +273,10 @@ struct WorkoutPreviewView: View {
                     isOutdoor: isOutdoor,
                     secondaryUnit: secondaryUnit,
                     initialLevel: level,
-                    initialIncline: isOutdoor ? nil : initialIncline
+                    initialIncline: isOutdoor ? nil : initialIncline,
+                    stairProgram: snapshot.routine?.stairProgram,
+                    menuRoutine: snapshot.routine,
+                    planEntryID: snapshot.planEntryID
                 )
                 WKInterfaceDevice.current().play(.success)
                 isStarting = false
@@ -529,7 +532,9 @@ struct WorkoutPreviewView: View {
             entries: reorderedEntries.map {
                 resolvedWatchEntry($0, exercise: connectivity.exerciseInfo(for: $0.exerciseDefinitionID))
             },
-            procedureSetsByExerciseID: snapshot.procedureSetsByExerciseID
+            procedureSetsByExerciseID: snapshot.procedureSetsByExerciseID,
+            routine: snapshot.routine,
+            planEntryID: snapshot.planEntryID
         )
 
         Task {
