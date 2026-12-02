@@ -1033,6 +1033,7 @@
 		AAB46BE50E247A44DA22B483 /* HealthQueryAssistant.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FE4D2DB38BF9FA123C51861 /* HealthQueryAssistant.swift */; };
 		AACCEA881C5B6F4F9F3396A1 /* LocalDayPeriod.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3883C2BB03B9EC6064413413 /* LocalDayPeriod.swift */; };
 		AB41890783754867FFA623A7 /* BodyFatSurveyReference.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D938255CF817AA392ADCA81 /* BodyFatSurveyReference.swift */; };
+		AB9F4405D4ED298E31EB5E1E /* LauncherAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A27D13675773186AC751DA4C /* LauncherAssets.xcassets */; };
 		ABAFC6B11B6264B175B1750B /* TrainingVolumeDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396FF0D976F9C604FFD9244F /* TrainingVolumeDetailView.swift */; };
 		ABBF40792A71DFC626A090D1 /* MetricDetailViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A06885791FBC1C56C1C866F0 /* MetricDetailViewModelTests.swift */; };
 		AC0E247E404351B90E1D74CA /* ActivityMuscleMapRegressionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F161CCB00727D7B5C88AA2F9 /* ActivityMuscleMapRegressionTests.swift */; };
@@ -2496,6 +2497,7 @@
 		A1FEA8FC9B7B5770A6CFA301 /* RunningVoiceFeedbackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunningVoiceFeedbackTests.swift; sourceTree = "<group>"; };
 		A20700D3DC212D422B37DCD4 /* GeneratedWorkoutTemplate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneratedWorkoutTemplate.swift; sourceTree = "<group>"; };
 		A22AC6E38C7F434686D25A02 /* CalculateCumulativeStressUseCaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalculateCumulativeStressUseCaseTests.swift; sourceTree = "<group>"; };
+		A27D13675773186AC751DA4C /* LauncherAssets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = LauncherAssets.xcassets; sourceTree = "<group>"; };
 		A310B4212D28D0A2F364B013 /* HabitFormSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitFormSheet.swift; sourceTree = "<group>"; };
 		A316CB15E5749CD471D04F46 /* ExerciseRecord+Snapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ExerciseRecord+Snapshot.swift"; sourceTree = "<group>"; };
 		A3534ED7C9182962628189D3 /* DUNE.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = DUNE.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -3689,6 +3691,7 @@
 			isa = PBXGroup;
 			children = (
 				E1FC796A3D698ED0E002D8B4 /* Info.plist */,
+				A27D13675773186AC751DA4C /* LauncherAssets.xcassets */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -5579,6 +5582,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AB9F4405D4ED298E31EB5E1E /* LauncherAssets.xcassets in Resources */,
 				C12E8B0E17ADFC5998233ED4 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

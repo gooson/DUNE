@@ -109,8 +109,7 @@ struct SessionSummaryView: View {
                     LazyVStack(alignment: .leading, spacing: DS.Spacing.xs) {
                         Text("Level History")
                             .font(DS.Typography.tileTitle)
-                        ForEach(workoutManager.machineLevelChanges.indices, id: \.self) { index in
-                            let change = workoutManager.machineLevelChanges[index]
+                        ForEach(workoutManager.machineLevelChanges.enumerated(), id: \.offset) { index, change in
                             let elapsed = change.formattedElapsed
                             let rowLayout = dynamicTypeSize.isAccessibilitySize
                                 ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.xs))

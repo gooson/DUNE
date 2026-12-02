@@ -305,17 +305,18 @@
     },
     "F07": {
       "file": "F07.png",
-      "test": "WatchWorkoutFlowSmokeTests/testCaptureMachineDesignMap()",
-      "device": "Apple Watch SE 3 (40mm)",
-      "timestamp": 1793750212.802,
-      "resultBundle": "Test-DUNEWatchUITests-2026.11.04_08-55-28-+0900.xcresult",
-      "source_revision": "269a61dbef1b74ea4baf8a17bc7ce8765c3ec3c1",
-      "source_worktree_dirty": true,
-      "simulator_udid": "8EB714C6-BE8C-4563-90F5-2240898A9618",
-      "runtime": "watchOS 27.2",
+      "test": "WatchResponsiveWorkoutLayoutTests/testStairClimberRecallsFinalLevelAfterRelaunch()",
+      "device": "Apple Watch SE 3 (44mm)",
+      "timestamp": 1796184471.449,
+      "resultBundle": "Test-DUNEWatchUITests-2026.12.02_13-05-52-+0900.xcresult",
       "locale": "ko_KR",
-      "text_size": "system default",
-      "provenance": "2026-11-04 · 하단 inset 간격 12pt. F03은 맨 아래 스크롤 상태; 다른 요약은 진입 상태."
+      "sha256": "85fddd6248414c0d015227e263418ed5612d3cd536b9e8a5e5e37a89267c4e6a",
+      "current_verification": "passed",
+      "simulator_udid": "2DEB8F97-E965-4B93-AB83-A6B5A301B4A5",
+      "source_revision": "91651ab401a615a44dbe237d7a402255ff33a607",
+      "source_worktree_dirty": true,
+      "runtime": "watchOS 27.2",
+      "text_size": "system default"
     },
     "G01": {
       "file": "G01.png",
@@ -400,10 +401,18 @@
     },
     "P04": {
       "file": "P04.png",
-      "test": "WatchWorkoutFlowSmokeTests/testCaptureMachineDesignMap()",
-      "device": "Apple Watch SE 3 (40mm)",
-      "timestamp": 1791862102.437,
-      "resultBundle": "watch-capture-cardio-fixed-20261013.xcresult"
+      "test": "WatchResponsiveWorkoutLayoutTests/testStairClimberRecallsFinalLevelAfterRelaunch()",
+      "device": "Apple Watch SE 3 (44mm)",
+      "timestamp": 1796184493.684,
+      "resultBundle": "Test-DUNEWatchUITests-2026.12.02_13-05-52-+0900.xcresult",
+      "locale": "ko_KR",
+      "sha256": "b7ea09d9635bedb96859371b07e5b94d7b7e5882c0eada09330d02f2e0dffad3",
+      "current_verification": "passed",
+      "simulator_udid": "2DEB8F97-E965-4B93-AB83-A6B5A301B4A5",
+      "source_revision": "91651ab401a615a44dbe237d7a402255ff33a607",
+      "source_worktree_dirty": true,
+      "runtime": "watchOS 27.2",
+      "text_size": "system default"
     },
     "P05": {
       "file": "P05.png",

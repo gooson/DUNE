@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 import WatchKit
 
@@ -7,6 +8,7 @@ import WatchKit
 struct WorkoutPreviewView: View {
     @State private var initialIncline: Double?
     let snapshot: WorkoutSessionTemplate
+    @Environment(\.modelContext) private var modelContext
     @Environment(WorkoutManager.self) private var workoutManager
     @Environment(WatchConnectivityManager.self) private var connectivity
     @Environment(\.appTheme) private var theme
@@ -19,6 +21,7 @@ struct WorkoutPreviewView: View {
     @State private var didInjectUITestCardioStartFailure = false
     #endif
     @State private var selectedLevel: Int = 5
+    @State private var didLoadStairClimberLevel = false
     @FocusState private var levelFocused: Bool
     /// Mutable copy of entries for pre-workout reordering (original template unchanged).
     @State private var reorderedEntries: [TemplateEntry]
@@ -103,8 +106,8 @@ struct WorkoutPreviewView: View {
 
         return VStack(spacing: DS.Spacing.sm) {
             ScrollView {
-                VStack(spacing: DS.Spacing.md) {
-                    cardioHeader(activityType: activityType, iconSize: 28, spacing: DS.Spacing.md)
+                VStack(spacing: activityType == .stairClimbing ? DS.Spacing.xs : DS.Spacing.md) {
+                    cardioHeader(activityType: activityType)
 
                     if let errorMessage {
                         startErrorNotice(errorMessage)
@@ -115,6 +118,13 @@ struct WorkoutPreviewView: View {
                        let range = cardioUnit.machineLevelRange {
                         machineLevelPicker(range: range)
                             .padding(.horizontal, DS.Spacing.lg)
+                            .onAppear {
+                                guard activityType == .stairClimbing, !didLoadStairClimberLevel else { return }
+                                didLoadStairClimberLevel = true
+                                if let savedLevel = try? Self.lastStairClimberLevel(in: modelContext) {
+                                    selectedLevel = savedLevel
+                                }
+                            }
                     }
                     if activityType.supportsTreadmillIncline, cardioUnit?.usesDistanceField == true {
                         TreadmillInclineButton(percent: initialIncline) { initialIncline = $0 }
@@ -138,16 +148,13 @@ struct WorkoutPreviewView: View {
         .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.workoutPreviewCardio)
     }
 
-    private func cardioHeader(
-        activityType: WorkoutActivityType,
-        iconSize: CGFloat,
-        spacing: CGFloat
-    ) -> some View {
-        HStack(spacing: spacing) {
+    private func cardioHeader(activityType: WorkoutActivityType) -> some View {
+        let compact = activityType == .stairClimbing
+        return HStack(spacing: DS.Spacing.md) {
             Image(systemName: activityType.iconName)
-                .font(.system(size: iconSize))
+                .font(.system(size: compact ? 20 : 28))
                 .foregroundStyle(theme.sandColor)
-                .frame(width: 36, height: 40)
+                .frame(width: compact ? 26 : 36, height: compact ? 26 : 40)
                 .background(.quaternary, in: RoundedRectangle(cornerRadius: DS.Radius.sm))
                 .accessibilityHidden(true)
 
@@ -294,6 +301,34 @@ struct WorkoutPreviewView: View {
     }
 
     // MARK: - Machine Level Picker
+
+    static func lastStairClimberLevel(in context: ModelContext) throws -> Int? {
+        // Watch saves the activity ID; imported library records can carry the exercise definition ID.
+        let watchID = WorkoutActivityType.stairClimbing.rawValue
+        let libraryID = "stair-climber"
+        let definitionIDs: [String?] = [watchID, libraryID]
+        let legacyNames = [watchID, libraryID, WorkoutActivityType.stairClimbing.typeName]
+        let matchesStairClimber = #Predicate<ExerciseRecord> { record in
+            record.cardioMachineLevelChangesData != nil &&
+            (definitionIDs.contains(record.exerciseDefinitionID) ||
+             (record.exerciseDefinitionID == nil && legacyNames.contains(record.exerciseType)))
+        }
+        var descriptor = FetchDescriptor(
+            predicate: matchesStairClimber,
+            sortBy: [SortDescriptor(\.date, order: .reverse), SortDescriptor(\.createdAt, order: .reverse)]
+        )
+        descriptor.includePendingChanges = false
+        let pageSize = 8
+        descriptor.fetchLimit = pageSize
+        while true {
+            let records = try context.fetch(descriptor)
+            for record in records {
+                if let level = record.cardioMachineLevelChanges.last?.level { return level }
+            }
+            guard records.count == pageSize else { return nil }
+            descriptor.fetchOffset = (descriptor.fetchOffset ?? 0) + pageSize
+        }
+    }
 
     private func machineLevelPicker(range: ClosedRange<Int>) -> some View {
         HStack(spacing: DS.Spacing.sm) {

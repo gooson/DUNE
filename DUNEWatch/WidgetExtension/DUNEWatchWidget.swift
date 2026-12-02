@@ -40,11 +40,11 @@ private struct LauncherComplicationView: View {
         case .accessoryCircular:
             ZStack {
                 AccessoryWidgetBackground()
-                symbol
+                mark(size: 30)
             }
             .accessibilityLabel(Text("Open DUNE"))
         case .accessoryCorner:
-            symbol
+            mark(size: 28)
                 .widgetLabel { Text(verbatim: "DUNE") }
                 .accessibilityLabel(Text("Open DUNE"))
         case .accessoryRectangular:
@@ -56,16 +56,20 @@ private struct LauncherComplicationView: View {
         }
     }
 
-    private var symbol: some View {
-        Image(systemName: "mountain.2")
-            .font(.title3.weight(.semibold))
+    private func mark(size: CGFloat) -> some View {
+        Image("WatchLauncherMark")
+            .renderingMode(.template)
+            .resizable()
+            .scaledToFit()
+            .frame(width: size, height: size)
+            .foregroundStyle(.primary)
     }
 
     private var label: some View {
         Label {
             Text(verbatim: "DUNE")
         } icon: {
-            Image(systemName: "mountain.2")
+            mark(size: family == .accessoryInline ? 16 : 20)
         }
     }
 }

@@ -44,6 +44,53 @@ final class WatchResponsiveWorkoutLayoutTests: WatchUITestBaseCase {
         XCTAssertFalse(app.buttons[WatchAXID.workoutPreviewCardioOutdoorButton].exists)
     }
 
+    func testStairClimberRecallsFinalLevelAfterRelaunch() throws {
+        let configuration = LaunchConfiguration(
+            resetState: false, scenario: .responsiveLayout,
+            // The simulated session has no HealthKit workout UUID. Capture the normal saved-workout layout.
+            additionalArguments: ["--ui-watch-home-empty", "-workoutBackupIncomplete", "NO",
+                                  "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
+        )
+        launchApp(with: configuration)
+        openPreview(for: "stair-climber")
+        let preview = app.staticTexts[WatchAXID.workoutPreviewLevelValue]
+        let initial = try XCTUnwrap(Int(preview.label))
+        XCTAssertTrue(tapElement(WatchAXID.workoutPreviewCardioIndoorButton))
+        XCTAssertTrue(elementExists("watch-cardio-main-metrics", timeout: 10))
+        for _ in 0..<2 { app.swipeLeft() }
+        let live = app.staticTexts[WatchAXID.cardioLevelValue]
+        XCTAssertTrue(live.waitForExistence(timeout: 5))
+        XCTAssertEqual(live.label, String(initial))
+        let finalLevel = initial == 6 ? 7 : 6
+        let adjustment = finalLevel > initial ? WatchAXID.cardioLevelIncrease : WatchAXID.cardioLevelDecrease
+        for _ in 0..<abs(finalLevel - initial) { XCTAssertTrue(tapElement(adjustment)) }
+        XCTAssertEqual(live.label, String(finalLevel))
+
+        for _ in 0..<3 { app.swipeRight() }
+        XCTAssertTrue(tapElement(WatchAXID.sessionControlsEndButton))
+        let confirm = app.buttons.matching(NSPredicate(format: "label IN %@", ["End Workout", "운동 종료"])).firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        confirm.tap()
+        if elementExists(WatchAXID.sessionSummaryEffortSheet, timeout: 5) {
+            XCTAssertTrue(tapElement(WatchAXID.sessionSummaryEffortDoneButton))
+        }
+        captureDesignState("F07", visible: WatchAXID.sessionSummaryScreen)
+        XCTAssertTrue(tapElement(WatchAXID.sessionSummaryDoneButton))
+        XCTAssertTrue(elementExists(WatchAXID.homeRoot, timeout: 10))
+
+        launchApp(with: configuration)
+        openPreview(for: "stair-climber")
+        let recalled = app.staticTexts[WatchAXID.workoutPreviewLevelValue]
+        XCTAssertEqual(recalled.label, String(finalLevel))
+        let startButton = app.buttons[WatchAXID.workoutPreviewCardioIndoorButton]
+        XCTAssertLessThanOrEqual(recalled.frame.maxY, startButton.frame.minY)
+        captureDesignState("P04", visible: WatchAXID.workoutPreviewLevelValue)
+        XCTAssertTrue(tapElement(WatchAXID.workoutPreviewCardioIndoorButton))
+        let started = app.staticTexts["watch-cardio-machine-level"]
+        XCTAssertTrue(started.waitForExistence(timeout: 10))
+        XCTAssertEqual(started.label, String(finalLevel))
+    }
+
     func testRunningPreviewKeepsIndoorAndOutdoorStartsVisible() throws {
         openPreview(for: "running")
         assertFirstViewportButtons([
