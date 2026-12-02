@@ -381,19 +381,25 @@ def run_check(root, store, args):
         for sig in (signal.SIGINT, signal.SIGTERM):
             previous[sig] = signal.signal(sig, interrupt)
         with log_path.open("wb") as log:
-            process = subprocess.Popen(args.command, cwd=root, stdout=log,
-                                       stderr=subprocess.STDOUT, start_new_session=True)
-            attempt.update(child_pid=process.pid, child_pgid=process.pid)
-            write_json(path, record)
             try:
-                exit_code = process.wait(timeout=args.timeout)
-                status = "success" if exit_code == 0 else "failed"
-            except subprocess.TimeoutExpired:
-                status, exit_code = "timeout", None
-            except KeyboardInterrupt:
-                status, exit_code = "interrupted", None
-            if status in ("timeout", "interrupted"):
-                stop_group(process)
+                process = subprocess.Popen(args.command, cwd=root, stdout=log,
+                                           stderr=subprocess.STDOUT, start_new_session=True)
+            except OSError as error:
+                status, exit_code = "failed", None
+                attempt["reason"] = f"Could not start verification command: {error}"
+                log.write((attempt["reason"] + "\n").encode("utf-8", errors="backslashreplace"))
+            else:
+                attempt.update(child_pid=process.pid, child_pgid=process.pid)
+                write_json(path, record)
+                try:
+                    exit_code = process.wait(timeout=args.timeout)
+                    status = "success" if exit_code == 0 else "failed"
+                except subprocess.TimeoutExpired:
+                    status, exit_code = "timeout", None
+                except KeyboardInterrupt:
+                    status, exit_code = "interrupted", None
+                if status in ("timeout", "interrupted"):
+                    stop_group(process)
         after = CHECK.fingerprint(root, args.content_only)
         after_content = after if args.content_only else CHECK.fingerprint(root, True)
         if after != before:

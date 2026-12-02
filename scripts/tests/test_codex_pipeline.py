@@ -415,6 +415,46 @@ class PipelineTests(unittest.TestCase):
         self.assertNotEqual(self.cli(*retry).returncode, 0)
         self.assertEqual(len(self.state()["attempts"]), 1)
 
+    def test_launch_failure_can_retry_after_restoring_executable(self):
+        command = ["./verify-fixture"]
+        retry = ["run", "unit", "--context", "fixture", "--scope", "unit", "--content-only",
+                 "--retry-cause", "missing executable", "--remediation", "restored executable",
+                 "--retry-evidence", "review.md", "--", *command]
+        check = self.verify_args("check", command=command)
+
+        failed = self.cli(*self.verify_args(command=command))
+        self.assertEqual(failed.returncode, 1, failed.stderr)
+        attempt = self.state()["attempts"][0]
+        self.assertEqual(attempt["status"], "failed")
+        self.assertEqual(attempt.get("after_content"), attempt["before_content"])
+        self.assertIsNone(attempt["exit_code"])
+        self.assertNotIn("child_pgid", attempt)
+        log = self.root / ".codex-checks" / "pipeline" / attempt["log"]
+        failure_log = log.read_bytes()
+        self.assertIn(b"Could not start verification command:", failure_log)
+        self.assertIn(b"verify-fixture", failure_log)
+        self.assertEqual(attempt["log_hash"], hashlib.sha256(failure_log).hexdigest())
+        checked = self.cli(*check)
+        self.assertEqual(checked.returncode, 1, checked.stderr)
+        self.assertIn("last check did not succeed", checked.stderr)
+
+        unchanged = self.cli(*retry)
+        self.assertEqual(unchanged.returncode, 1, unchanged.stderr)
+        self.assertIn("retry requires changed content or context", unchanged.stderr)
+        self.assertEqual(self.state()["attempts"], [attempt])
+
+        executable = self.root / "verify-fixture"
+        executable.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+        executable.chmod(0o755)
+        restored = self.cli(*retry)
+        self.assertEqual(restored.returncode, 0, restored.stderr)
+        attempts = self.state()["attempts"]
+        self.assertEqual([entry["status"] for entry in attempts], ["failed", "success"])
+        self.assertEqual(attempts[0], attempt)
+        self.assertEqual(log.read_bytes(), failure_log)
+        checked = self.cli(*check)
+        self.assertEqual(checked.returncode, 0, checked.stderr)
+
     def test_timeout_and_interrupt_cleanup(self):
         sleeper = [sys.executable, "-c", "import time; time.sleep(5)"]
         args = ["run", "slow", "--context", "fixture", "--scope", "unit", "--timeout", "0.2", "--", *sleeper]
