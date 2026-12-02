@@ -11,9 +11,8 @@ EXECUTED = re.compile(
     r"Executed (\d+) tests?, with (?:(\d+) tests? skipped and )?(\d+) failures?(?: \((\d+) unexpected\))?"
 )
 SWIFT_TESTING = re.compile(r"Test run with (\d+) tests?(?: in [1-9]\d* suites?)? (?:passed|failed)")
-SWIFT_EVENT = re.compile(r"(?:^|\s)([◇✔✘✗↷±]) (Test|Suite) (.+)$")
-SWIFT_ISSUE = re.compile(r" recorded an issue(?: at |:)")
-SWIFT_FAILED = re.compile(r" failed after \d+(?:\.\d+)? seconds?\b")
+SWIFT_EVENT = re.compile(r"(?:^|\s)([◇✔━➜✘]|\u26a0\ufe0e?) (?:Test|Suite) (.+)$")
+SWIFT_ISSUE = re.compile(r" recorded an issue(?: at | with \d+ arguments?\b|:)")
 FAILURE = re.compile(
     r"(?:^|\s)(?:error:|Testing failed:|Test Case .+ failed(?: \(|\.?$)|"
     r"\*\* TEST FAILED \*\*|Assertion Failure|failed - )",
@@ -53,12 +52,10 @@ def summarize(log_path: Path, exit_status: int, label: str) -> str:
             swift_issue = False
             event = SWIFT_EVENT.search(line)
             if event:
-                symbol, kind, message = event.groups()
-                if symbol not in {"✘", "✗"}:
+                symbol, message = event.groups()
+                if symbol != "✘":
                     continue
-                swift_issue = kind == "Test" and bool(SWIFT_ISSUE.search(message))
-                if not swift_issue and not SWIFT_FAILED.search(message):
-                    continue
+                swift_issue = bool(SWIFT_ISSUE.search(message))
             elif not FAILURE.search(line):
                 continue
 

@@ -72,8 +72,8 @@ class TestLogSummaryTests(unittest.TestCase):
         summary, _ = self.summarize(
             '◇ Test "Retry after a failed attempt" started.\n'
             '2026-12-01T00:00:00Z ✔ Test "Report error: failed request" passed after 0.001 seconds.\n'
-            '↷ Test "Handle failed sign-in" skipped.\n'
-            '✘ Test "Known failure" recorded a known issue at Known.swift:17:9: reason\n'
+            '➜ Test "Handle failed sign-in" skipped.\n'
+            '━ Test "Known failure" recorded a known issue at Known.swift:17:9: error: tolerated\n'
             "error: simulator disconnected\n",
             65,
         )
@@ -84,7 +84,10 @@ class TestLogSummaryTests(unittest.TestCase):
         self.assertNotIn("Known.swift", summary)
 
     def test_first_swift_testing_issue_survives_later_diagnostics(self) -> None:
-        issue = '✘ Test retry() recorded an issue at RetryTests.swift:42:5: expected a retry'
+        issue = (
+            "✘ Test retry() recorded an issue with 1 argument count → 2 "
+            "at RetryTests.swift:42:5: expected a retry"
+        )
         diagnostics = [f"error: simulator diagnostic {number}" for number in range(30)]
         summary, _ = self.summarize(
             "\n".join(["error: first diagnostic", issue, *diagnostics, issue]) + "\n", 65,
