@@ -1280,6 +1280,23 @@
         }
       }
     },
+    "Cool-down" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クールダウン"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "마무리 운동"
+          }
+        }
+      }
+    },
     "Cooldown" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1717,6 +1734,40 @@
         }
       }
     },
+    "Easy run" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "軽いランニング"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가벼운 러닝"
+          }
+        }
+      }
+    },
+    "Easy walk" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "軽いウォーキング"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가벼운 걷기"
+          }
+        }
+      }
+    },
     "Elapsed" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1935,6 +1986,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "계속하지 않으면 %lld초 후 종료됩니다."
+          }
+        }
+      }
+    },
+    "Endurance run" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "持久力ランニング"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지구력 러닝"
           }
         }
       }
@@ -2288,6 +2356,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "포레스트 그린"
+          }
+        }
+      }
+    },
+    "Full-body strength" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全身の筋力トレーニング"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전신 근력 운동"
           }
         }
       }
@@ -2902,6 +2987,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "가벼움"
+          }
+        }
+      }
+    },
+    "Lower-body strength" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下半身の筋力トレーニング"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하체 근력 운동"
           }
         }
       }
@@ -4596,6 +4698,23 @@
         }
       }
     },
+    "Stair intervals" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "階段インターバル"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계단 인터벌"
+          }
+        }
+      }
+    },
     "Stair Stepper" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5246,6 +5365,23 @@
         }
       }
     },
+    "Warm-up" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ウォームアップ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "준비 운동"
+          }
+        }
+      }
+    },
     "Water Fitness" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5384,6 +5520,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "휠체어 걷기"
+          }
+        }
+      }
+    },
+    "Work interval" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "運動区間"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "집중 구간"
           }
         }
       }
