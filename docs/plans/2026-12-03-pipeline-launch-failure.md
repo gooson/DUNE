@@ -3,7 +3,7 @@ topic: pipeline-launch-failure
 tags: [codex-pipeline, verification, retry]
 date: 2026-12-03
 category: plan
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - ../solutions/architecture/2026-10-05-codex-context-snapshot.md
