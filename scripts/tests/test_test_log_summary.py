@@ -53,6 +53,62 @@ class TestLogSummaryTests(unittest.TestCase):
         self.assertEqual(summary.count("error: first"), 1)
         self.assertEqual(summary.count("error: repeated"), 1)
 
+    def test_swift_testing_issue_keeps_source_location(self) -> None:
+        summary, _ = self.summarize(
+            '✘ Test "Workout streak" recorded an issue at StreakTests.swift:161:9: '
+            "Expectation failed: count == 2\n"
+            '✘ Test "Workout streak" failed after 0.015 seconds with 1 issue.\n'
+            '✘ Suite "Streak" failed after 0.097 seconds with 1 issue.\n'
+            "✘ Test run with 3 tests in 1 suite failed after 0.097 seconds with 1 issue.\n",
+            65,
+        )
+        self.assertEqual(summary.count("StreakTests.swift:161:9"), 1)
+        self.assertIn("Expectation failed: count == 2", summary)
+        self.assertIn('Test "Workout streak" failed after', summary)
+        self.assertIn('Suite "Streak" failed after', summary)
+        self.assertIn("Last reported test count: 3", summary)
+
+    def test_swift_testing_names_do_not_make_events_failures(self) -> None:
+        summary, _ = self.summarize(
+            '◇ Test "Retry after a failed attempt" started.\n'
+            '2026-12-01T00:00:00Z ✔ Test "Report error: failed request" passed after 0.001 seconds.\n'
+            '↷ Test "Handle failed sign-in" skipped.\n'
+            '✘ Test "Known failure" recorded a known issue at Known.swift:17:9: reason\n'
+            "error: simulator disconnected\n",
+            65,
+        )
+        self.assertIn("simulator disconnected", summary)
+        self.assertNotIn("failed attempt", summary)
+        self.assertNotIn("failed request", summary)
+        self.assertNotIn("failed sign-in", summary)
+        self.assertNotIn("Known.swift", summary)
+
+    def test_first_swift_testing_issue_survives_later_diagnostics(self) -> None:
+        issue = '✘ Test retry() recorded an issue at RetryTests.swift:42:5: expected a retry'
+        diagnostics = [f"error: simulator diagnostic {number}" for number in range(30)]
+        summary, _ = self.summarize(
+            "\n".join(["error: first diagnostic", issue, *diagnostics, issue]) + "\n", 65,
+        )
+        failure_lines = [
+            line for line in summary.splitlines()
+            if line.startswith("  ") and line.split(":", 1)[0].strip().isdigit()
+        ]
+        self.assertEqual(len(failure_lines), 12)
+        self.assertEqual(failure_lines[0], "  1: error: first diagnostic")
+        self.assertEqual(failure_lines[1], f"  2: {issue}")
+        self.assertEqual(failure_lines[-1], "  32: error: simulator diagnostic 29")
+
+    def test_xctest_failure_with_result_suffix_is_reported(self) -> None:
+        summary, _ = self.summarize(
+            "UITests.swift:42: error: -[UITests testSave] : failed - missing button\n"
+            "Test Case '-[UITests testSave]' failed (0.012 seconds).\n"
+            "Executed 1 test, with 1 failure (0 unexpected) in 0.012 seconds\n",
+            65,
+        )
+        self.assertIn("missing button", summary)
+        self.assertIn("Test Case '-[UITests testSave]' failed", summary)
+        self.assertIn("Last reported failures: 1", summary)
+
     def test_success_with_swift_testing_count(self) -> None:
         summary, _ = self.summarize("Test run with 5 tests passed after 1.2 seconds.\n", 0)
         self.assertIn("UI tests: passed", summary)

@@ -11,8 +11,11 @@ EXECUTED = re.compile(
     r"Executed (\d+) tests?, with (?:(\d+) tests? skipped and )?(\d+) failures?(?: \((\d+) unexpected\))?"
 )
 SWIFT_TESTING = re.compile(r"Test run with (\d+) tests?(?: in [1-9]\d* suites?)? (?:passed|failed)")
+SWIFT_EVENT = re.compile(r"(?:^|\s)([◇✔✘✗↷±]) (Test|Suite) (.+)$")
+SWIFT_ISSUE = re.compile(r" recorded an issue(?: at |:)")
+SWIFT_FAILED = re.compile(r" failed after \d+(?:\.\d+)? seconds?\b")
 FAILURE = re.compile(
-    r"(?:^|\s)(?:error:|Testing failed:|Test Case .* failed|Test .* failed|"
+    r"(?:^|\s)(?:error:|Testing failed:|Test Case .+ failed(?: \(|\.?$)|"
     r"\*\* TEST FAILED \*\*|Assertion Failure|failed - )",
     re.IGNORECASE,
 )
@@ -21,8 +24,9 @@ MAX_LINE_LENGTH = 300
 
 
 def summarize(log_path: Path, exit_status: int, label: str) -> str:
-    failures: deque[str] = deque(maxlen=MAX_FAILURES - 1)
+    failures: deque[tuple[int, str]] = deque(maxlen=MAX_FAILURES - 1)
     first_failure = None
+    first_swift_issue = None
     failure_count = 0
     count = None
     reported_skips = None
@@ -43,16 +47,32 @@ def summarize(log_path: Path, exit_status: int, label: str) -> str:
                     reported_skips = None
                     reported_failures = None
 
-            if exit_status != 0 and FAILURE.search(line):
-                failure_count += 1
-                detail = line[:MAX_LINE_LENGTH]
-                if len(line) > MAX_LINE_LENGTH:
-                    detail += "…"
-                entry = f"  {line_number}: {detail}"
-                if first_failure is None:
-                    first_failure = entry
-                elif not any(item.split(": ", 1)[-1] == detail for item in failures) and first_failure.split(": ", 1)[-1] != detail:
-                    failures.append(entry)
+            if exit_status == 0:
+                continue
+
+            swift_issue = False
+            event = SWIFT_EVENT.search(line)
+            if event:
+                symbol, kind, message = event.groups()
+                if symbol not in {"✘", "✗"}:
+                    continue
+                swift_issue = kind == "Test" and bool(SWIFT_ISSUE.search(message))
+                if not swift_issue and not SWIFT_FAILED.search(message):
+                    continue
+            elif not FAILURE.search(line):
+                continue
+
+            failure_count += 1
+            detail = line[:MAX_LINE_LENGTH]
+            if len(line) > MAX_LINE_LENGTH:
+                detail += "…"
+            entry = (line_number, detail)
+            if swift_issue and first_swift_issue is None:
+                first_swift_issue = entry
+            if first_failure is None:
+                first_failure = entry
+            elif first_failure[1] != detail and all(item[1] != detail for item in failures):
+                failures.append(entry)
 
     status = "passed" if exit_status == 0 else f"failed (exit {exit_status})"
     lines = [f"{label}: {status}",
@@ -64,10 +84,22 @@ def summarize(log_path: Path, exit_status: int, label: str) -> str:
     if exit_status != 0:
         lines.append("Failure details:")
         if failure_count:
+            leading = [first_failure]
+            if first_swift_issue and first_swift_issue[1] != first_failure[1]:
+                leading.append(first_swift_issue)
+            recent_count = MAX_FAILURES - len(leading)
+            leading_details = {detail for _, detail in leading}
+            recent = [entry for entry in failures if entry[1] not in leading_details]
             if failure_count > MAX_FAILURES:
-                lines.append(f"  Showing first and up to {MAX_FAILURES - 1} recent distinct lines of {failure_count} matching lines:")
-            lines.append(first_failure)
-            lines.extend(failures)
+                shown = "first"
+                if len(leading) > 1:
+                    shown += ", first Swift Testing issue"
+                lines.append(
+                    f"  Showing {shown} and up to {recent_count} recent distinct lines "
+                    f"of {failure_count} matching lines:"
+                )
+            for line_number, detail in sorted(leading + recent[-recent_count:]):
+                lines.append(f"  {line_number}: {detail}")
         else:
             lines.append("  No failure detail found in log.")
     lines.append(f"Full log: {log_path.resolve()}")
