@@ -225,6 +225,10 @@ targets:
       - path: Domain/Models/Equipment.swift
       - path: Domain/Models/ExerciseDefinition.swift
       - path: Domain/Models/WorkoutActivityType.swift
+      - path: Domain/Models/WorkoutMenuRoutine.swift
+      - path: Domain/Models/WeeklyWorkoutPlan.swift
+      - path: Domain/Models/WorkoutPlanAdjustment.swift
+      - path: Data/Persistence/WeeklyWorkoutPlanStore.swift
       - path: Domain/Models/BodyPart.swift
       - path: Domain/Models/InjurySeverity.swift
       - path: Domain/Models/InjuryInfo.swift
@@ -324,6 +328,10 @@ targets:
     platform: iOS
     sources:
       - path: ../DUNEWidget
+      - path: Domain/Models/WorkoutPlanAdjustment.swift
+        group: DUNE/Domain/Models
+      - path: Domain/Models/WorkoutMenuRoutine.swift
+        group: DUNE/Domain/Models
       - path: Domain/Models/WeeklyWorkoutPlan.swift
         group: DUNE/Domain/Models
       - path: ../Shared/Resources/Localizable.xcstrings

@@ -76,6 +76,23 @@
         }
       }
     },
+    "%@ kg × %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@kg × %lld回"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@kg × %lld회"
+          }
+        }
+      }
+    },
     "%@ min ago" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -182,6 +199,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld종목"
+          }
+        }
+      }
+    },
+    "%lld min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld분"
+          }
+        }
+      }
+    },
+    "%lld min available" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使える時間は%lld分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가능한 시간 %lld분"
+          }
+        }
+      }
+    },
+    "%lld min left" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "残り%lld分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld분 남음"
+          }
+        }
+      }
+    },
+    "%lld reps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld回"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld회"
           }
         }
       }
@@ -594,6 +679,74 @@
         }
       }
     },
+    "Add to Plan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "予定に追加"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계획에 추가"
+          }
+        }
+      }
+    },
+    "Add Workout" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトを追加"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 추가"
+          }
+        }
+      }
+    },
+    "Added to %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@の予定に追加しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 계획에 추가했어요"
+          }
+        }
+      }
+    },
+    "Added to plan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "予定に追加しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계획에 추가했어요"
+          }
+        }
+      }
+    },
     "Added Weight" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -630,6 +783,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "전체 운동"
+          }
+        }
+      }
+    },
+    "Alternative: %@ · %lld min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "代替案 · %1$@ · %2$lld分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "대안 운동 · %1$@ · %2$lld분"
           }
         }
       }
@@ -714,6 +884,23 @@
         }
       }
     },
+    "Apply Choice to Plan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択したワークアウトを予定に反映"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택한 운동을 계획에 반영"
+          }
+        }
+      }
+    },
     "Archery" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -744,6 +931,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "아틱 던"
+          }
+        }
+      }
+    },
+    "As usual" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "いつもどおり"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "평소 같음"
           }
         }
       }
@@ -801,6 +1005,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "호주식 축구"
+          }
+        }
+      }
+    },
+    "Available Time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使える時間"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가능한 시간"
           }
         }
       }
@@ -868,6 +1089,23 @@
         }
       }
     },
+    "Avg heart rate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平均心拍数"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "평균 심박수"
+          }
+        }
+      }
+    },
     "Avg HR" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -885,6 +1123,23 @@
         }
       }
     },
+    "Avg level" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平均レベル"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "평균 레벨"
+          }
+        }
+      }
+    },
     "Avg Level" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -898,6 +1153,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "평균 레벨"
+          }
+        }
+      }
+    },
+    "Avg pace" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平均ペース"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "평균 페이스"
           }
         }
       }
@@ -938,6 +1210,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "평균 속도"
+          }
+        }
+      }
+    },
+    "Back muscles" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "背中の筋肉"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "등 근육"
           }
         }
       }
@@ -1217,6 +1506,23 @@
         }
       }
     },
+    "Completed Workout" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完了したワークアウト"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완료한 운동"
+          }
+        }
+      }
+    },
     "Confirm RPE" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1331,6 +1637,23 @@
         }
       }
     },
+    "Could not save" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存できませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장할 수 없어요"
+          }
+        }
+      }
+    },
     "Could not start workout. Please try again." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1344,6 +1667,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동을 시작할 수 없습니다. 다시 시도해 주세요."
+          }
+        }
+      }
+    },
+    "Could not update plan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "予定を更新できませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계획을 변경할 수 없어요"
           }
         }
       }
@@ -1469,6 +1809,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "현재"
+          }
+        }
+      }
+    },
+    "Current level %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在のレベル %lld"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "현재 레벨 %lld"
           }
         }
       }
@@ -1882,6 +2239,23 @@
         }
       }
     },
+    "Enable Plan Change Alerts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "予定の変更通知をオンにする"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계획 조정 알림 켜기"
+          }
+        }
+      }
+    },
     "End" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1935,6 +2309,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "계단 운동을 마칠까요?"
+          }
+        }
+      }
+    },
+    "End the workout from Controls to save it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存するにはコントロール画面でワークアウトを終了してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동을 저장하려면 제어 화면에서 종료하세요."
           }
         }
       }
@@ -2003,6 +2394,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "지구력 러닝"
+          }
+        }
+      }
+    },
+    "Enter a whole number greater than 0." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1分以上の整数を入力してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1분 이상의 정수를 입력하세요."
           }
         }
       }
@@ -2203,6 +2611,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "펜싱"
+          }
+        }
+      }
+    },
+    "Find Workouts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトを探す"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 찾기"
           }
         }
       }
@@ -2533,6 +2958,23 @@
         }
       }
     },
+    "Heart rate %lld bpm" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "心拍数 %lld bpm"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "심박수 %lld bpm"
+          }
+        }
+      }
+    },
     "Heart Rate Zones" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2614,6 +3056,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "하키"
+          }
+        }
+      }
+    },
+    "How do you feel?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今の体調はいかがですか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금 몸 상태는 어떤가요?"
           }
         }
       }
@@ -2772,6 +3231,23 @@
         }
       }
     },
+    "Intervals complete" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インターバル完了"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인터벌 완료"
+          }
+        }
+      }
+    },
     "iPhone not connected" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2826,6 +3302,23 @@
     "kcal" : {
       "extractionState" : "manual"
     },
+    "Keep Original" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "元の予定を維持"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원래 계획 유지"
+          }
+        }
+      }
+    },
     "Keep Running" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2839,6 +3332,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "계속 운동"
+          }
+        }
+      }
+    },
+    "Keep Selected Workout" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択中のワークアウトを維持"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택한 운동 유지"
           }
         }
       }
@@ -2947,6 +3457,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "레벨"
+          }
+        }
+      }
+    },
+    "Level history" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "レベルの推移"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "레벨 변화"
           }
         }
       }
@@ -3074,6 +3601,23 @@
         }
       }
     },
+    "Max level" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最高レベル"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최고 레벨"
+          }
+        }
+      }
+    },
     "Max Level" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3087,6 +3631,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "최대 레벨"
+          }
+        }
+      }
+    },
+    "Measured Recommendation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定値に基づく提案"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정값에 따른 추천"
           }
         }
       }
@@ -3138,6 +3699,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "심신"
+          }
+        }
+      }
+    },
+    "Minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "분"
           }
         }
       }
@@ -3273,6 +3851,23 @@
         }
       }
     },
+    "New readiness data suggests a different workout. Open your plan to review it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しい準備度のデータに基づく提案があります。予定を開いて確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새 준비도 측정값을 바탕으로 운동 조정안이 생겼어요. 계획에서 확인하세요."
+          }
+        }
+      }
+    },
     "Next Exercise" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3286,6 +3881,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "다음 운동"
+          }
+        }
+      }
+    },
+    "No activity recorded" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録された運動はありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록된 운동이 없어요"
+          }
+        }
+      }
+    },
+    "No change suggested" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "元の予定を維持できます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원래 계획을 유지해도 좋아요"
           }
         }
       }
@@ -3341,6 +3970,23 @@
         }
       }
     },
+    "No plan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "予定なし"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계획 미정"
+          }
+        }
+      }
+    },
     "No Results" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3354,6 +4000,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "검색 결과 없음"
+          }
+        }
+      }
+    },
+    "No saved workouts yet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存したワークアウトはまだありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아직 저장한 운동이 없어요"
           }
         }
       }
@@ -3375,6 +4038,57 @@
         }
       }
     },
+    "No workout fits this time." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この時間内に収まるワークアウトはありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 시간 안에 끝나는 운동이 없어요."
+          }
+        }
+      }
+    },
+    "No workout planned today" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日のワークアウト予定はありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 예정된 운동이 없어요"
+          }
+        }
+      }
+    },
+    "None" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "なし"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "없음"
+          }
+        }
+      }
+    },
     "Not measured" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3388,6 +4102,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "측정되지 않음"
+          }
+        }
+      }
+    },
+    "Not selected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未選択"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택 안 함"
           }
         }
       }
@@ -3462,6 +4193,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iPhone에서 DUNE 앱을\n열어 동기화하세요"
+          }
+        }
+      }
+    },
+    "Original Plan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "元の予定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원래 계획"
+          }
+        }
+      }
+    },
+    "Original: %@ · %lld min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "元の予定 · %1$@ · %2$lld分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원래 계획 · %1$@ · %2$lld분"
           }
         }
       }
@@ -3654,6 +4419,40 @@
         }
       }
     },
+    "Plan for" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "予定日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계획 날짜"
+          }
+        }
+      }
+    },
+    "Plan updated" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "予定を更新しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계획을 변경했어요"
+          }
+        }
+      }
+    },
     "Play" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3724,6 +4523,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "선호"
+          }
+        }
+      }
+    },
+    "Prepare Added Workout" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "追加したワークアウトの準備"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추가한 운동 준비"
           }
         }
       }
@@ -3802,6 +4618,23 @@
         }
       }
     },
+    "Ready" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "準備"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "준비"
+          }
+        }
+      }
+    },
     "Recent" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3815,6 +4648,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "최근"
+          }
+        }
+      }
+    },
+    "Recent Workouts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近のワークアウト"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 운동"
           }
         }
       }
@@ -3930,6 +4780,57 @@
         }
       }
     },
+    "Remove from Plan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "予定から削除"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계획에서 삭제"
+          }
+        }
+      }
+    },
+    "Remove planned workouts before setting a rest day." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休養日に設定するには、予定のワークアウトを先に削除してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "휴식일로 지정하려면 예정된 운동을 먼저 삭제하세요."
+          }
+        }
+      }
+    },
+    "Remove Rest Day" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休養日を解除"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "휴식일 해제"
+          }
+        }
+      }
+    },
     "Reorder" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3998,6 +4899,23 @@
         }
       }
     },
+    "Rest Day" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休養日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "휴식일"
+          }
+        }
+      }
+    },
     "Resume" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4034,6 +4952,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "재시도"
+          }
+        }
+      }
+    },
+    "Retry Plan Update" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "予定の更新を再試行"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계획 반영 다시 시도"
+          }
+        }
+      }
+    },
+    "Review Workout Adjustment" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトの変更案を確認"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 조정안 보기"
+          }
+        }
+      }
+    },
+    "Review your workout plan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトの予定を確認"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 계획을 확인하세요"
           }
         }
       }
@@ -4298,6 +5267,23 @@
         }
       }
     },
+    "Saved records are not available on this Watch yet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このWatchでは保存した記録をまだ表示できません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 워치에는 아직 저장된 기록이 없어요."
+          }
+        }
+      }
+    },
     "Saving..." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4392,9 +5378,60 @@
         }
       }
     },
+    "Set Rest Day" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休養日に設定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "휴식일로 지정"
+          }
+        }
+      }
+    },
+    "Sets" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セット"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "세트"
+          }
+        }
+      }
+    },
     "Shanks Red" : {
       "extractionState" : "manual",
       "shouldTranslate" : false
+    },
+    "Shoulders" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "肩"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "어깨"
+          }
+        }
+      }
     },
     "Sitting" : {
       "extractionState" : "manual",
@@ -4595,6 +5632,40 @@
         }
       }
     },
+    "Sore" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "張りがある"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "뻐근함"
+          }
+        }
+      }
+    },
+    "Sore area" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "張りを感じる部位"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "뻐근한 부위"
+          }
+        }
+      }
+    },
     "Speed" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4755,6 +5826,23 @@
         }
       }
     },
+    "Start Preparation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトの開始準備"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 시작 준비"
+          }
+        }
+      }
+    },
     "Step Training" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4842,6 +5930,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "추천"
+          }
+        }
+      }
+    },
+    "Suggested Plan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提案された予定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추천 계획"
+          }
+        }
+      }
+    },
+    "Suggested: %@ · %lld min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提案 · %1$@ · %2$lld分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추천 · %1$@ · %2$lld분"
           }
         }
       }
@@ -4988,6 +6110,23 @@
         }
       }
     },
+    "Target level %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目標レベル %lld"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "목표 레벨 %lld"
+          }
+        }
+      }
+    },
     "Target Pace" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5074,6 +6213,74 @@
         }
       }
     },
+    "The workout plan could not be loaded." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトの予定を読み込めませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 계획을 불러올 수 없어요."
+          }
+        }
+      }
+    },
+    "The workout plan could not be saved." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトの予定を保存できませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 계획을 저장할 수 없어요."
+          }
+        }
+      }
+    },
+    "Thighs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "太もも"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "허벅지"
+          }
+        }
+      }
+    },
+    "This suggestion is no longer available." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この変更案は現在利用できません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 조정안은 더 이상 사용할 수 없어요."
+          }
+        }
+      }
+    },
     "Time only" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5104,6 +6311,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "스트레칭 시간이에요!"
+          }
+        }
+      }
+    },
+    "Tired" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "疲れている"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "피곤함"
+          }
+        }
+      }
+    },
+    "Tired today" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日は疲れています"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘은 피곤해요"
+          }
+        }
+      }
+    },
+    "To receive plan change alerts, allow notifications for DUNE in Settings." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "予定の変更通知を受け取るには、設定でDUNEの通知を許可してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계획 조정 알림을 받으려면 설정에서 듄의 알림을 허용하세요."
           }
         }
       }
@@ -5239,6 +6497,40 @@
         }
       }
     },
+    "Updated %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更新 %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 갱신"
+          }
+        }
+      }
+    },
+    "Upper-body strength" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上半身の筋力トレーニング"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "상체 근력 운동"
+          }
+        }
+      }
+    },
     "Use %.1f kg" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5258,6 +6550,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%.1f kg 적용"
+          }
+        }
+      }
+    },
+    "Use Alternative" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "代替案を選ぶ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "대안 운동 선택"
+          }
+        }
+      }
+    },
+    "Use measured suggestion" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定値に基づく提案を適用"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정값에 따른 추천 적용"
+          }
+        }
+      }
+    },
+    "Use Suggestion" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提案を適用"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "조정안 적용"
           }
         }
       }
@@ -5473,6 +6816,23 @@
         }
       }
     },
+    "Weekly Plan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "週間予定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "주간 계획"
+          }
+        }
+      }
+    },
     "Weight and reps are both 0. Record anyway?" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5558,6 +6918,23 @@
         }
       }
     },
+    "Workout Adjustment" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトの調整"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 조정"
+          }
+        }
+      }
+    },
     "Workout Complete" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5592,6 +6969,23 @@
         }
       }
     },
+    "Workout Details" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトの詳細"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 상세"
+          }
+        }
+      }
+    },
     "Workout Effort" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5622,6 +7016,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동 강도"
+          }
+        }
+      }
+    },
+    "Workout Menu" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトメニュー"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 메뉴"
+          }
+        }
+      }
+    },
+    "Workout not available" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトが見つかりません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동을 찾을 수 없어요"
+          }
+        }
+      }
+    },
+    "Workout Preparation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトの準備"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 준비"
+          }
+        }
+      }
+    },
+    "Workout saved, but the plan could not be updated." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトを保存しました。予定の更新をもう一度お試しください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동은 저장했어요. 계획을 변경하려면 다시 시도하세요."
           }
         }
       }
@@ -5673,6 +7135,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "오래 앉아 있었어요. 일어나서 스트레칭해 보세요."
+          }
+        }
+      }
+    },
+    "Your check-in alternative is selected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "入力した体調に合わせたワークアウトを選びました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "입력한 몸 상태에 맞는 운동을 골랐어요"
           }
         }
       }
