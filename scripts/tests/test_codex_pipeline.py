@@ -15,7 +15,7 @@ import tempfile
 import time
 import unittest
 from unittest import mock
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 
 
 SCRIPT_DIR = Path(__file__).resolve().parents[1]
@@ -454,6 +454,31 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(log.read_bytes(), failure_log)
         checked = self.cli(*check)
         self.assertEqual(checked.returncode, 0, checked.stderr)
+
+    def test_launch_error_is_retained_when_worktree_changes(self):
+        spec = importlib.util.spec_from_file_location("pipeline_under_test", SCRIPT_DIR / "codex-pipeline.py")
+        pipeline = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(pipeline)
+        command = ["./verify-fixture"]
+        args = mock.Mock(id="unit", command=command, context="fixture", scope="unit",
+                         content_only=True, timeout=1, retry_cause=None, remediation=None, retry_evidence=None)
+        root = self.root.resolve()
+        original_popen = subprocess.Popen
+
+        def execute(argv, *positional, **keywords):
+            if argv == command:
+                (root / "input.txt").write_text("changed\n", encoding="utf-8")
+                raise FileNotFoundError(2, "No such file or directory", command[0])
+            return original_popen(argv, *positional, **keywords)
+
+        with mock.patch.object(pipeline.subprocess, "Popen", side_effect=execute), \
+             redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            self.assertEqual(pipeline.run_check(root, pipeline.store_for(root), args), 1)
+        attempt = self.state()["attempts"][0]
+        self.assertEqual(attempt["status"], "failed")
+        self.assertNotEqual(attempt["before_content"], attempt["after_content"])
+        self.assertIn("Could not start verification command:", attempt["reason"])
+        self.assertIn("worktree changed during command", attempt["reason"])
 
     def test_timeout_and_interrupt_cleanup(self):
         sleeper = [sys.executable, "-c", "import time; time.sleep(5)"]

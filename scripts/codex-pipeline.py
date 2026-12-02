@@ -405,7 +405,10 @@ def run_check(root, store, args):
         if after != before:
             if status == "success":
                 status = "failed"
-            attempt["reason"] = "worktree changed during command"
+            change_reason = "worktree changed during command"
+            if "reason" in attempt:
+                change_reason = f"{attempt['reason']} ({change_reason})"
+            attempt["reason"] = change_reason
         attempt.update(status=status, exit_code=exit_code, after=after,
                        after_content=after_content,
                        log_hash=CHECK.file_hash(log_path), ended=time.time())
