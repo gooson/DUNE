@@ -3,16 +3,17 @@ import Foundation
 /// Prescriptions contain intended work. Recorded duration, machine level and sets come from the session.
 enum WorkoutMenuRoutine: String, CaseIterable, Codable, Sendable, Identifiable {
     case walk5, run15, stair20, stair25, strength30, run40, strength45, run60
-    case lowerBody30
+    case lowerBody30, upperBody25, walk10, walk15
 
     var id: Self { self }
 
     var minutes: Int {
         switch self {
         case .walk5: 5
-        case .run15: 15
+        case .walk10: 10
+        case .run15, .walk15: 15
         case .stair20: 20
-        case .stair25: 25
+        case .stair25, .upperBody25: 25
         case .strength30, .lowerBody30: 30
         case .run40: 40
         case .strength45: 45
@@ -22,21 +23,23 @@ enum WorkoutMenuRoutine: String, CaseIterable, Codable, Sendable, Identifiable {
 
     var title: String {
         switch self {
-        case .walk5: String(localized: "Easy walk")
+        case .walk5, .walk10, .walk15: String(localized: "Easy walk")
         case .run15: String(localized: "Easy run")
         case .run40, .run60: String(localized: "Endurance run")
         case .stair20, .stair25: String(localized: "Stair intervals")
         case .strength30: String(localized: "Full-body strength")
+        case .upperBody25: String(localized: "Upper-body strength")
         case .strength45, .lowerBody30: String(localized: "Lower-body strength")
         }
     }
 
     var exerciseIDs: [String] {
         switch self {
-        case .walk5: ["walking"]
+        case .walk5, .walk10, .walk15: ["walking"]
         case .run15, .run40, .run60: ["running"]
         case .stair20, .stair25: ["stair-climber"]
         case .strength45, .lowerBody30: ["bodyweight-squat", "walking-lunge", "glute-bridge", "calf-raise"]
+        case .upperBody25: ["dumbbell-bench-press", "lat-pulldown", "seated-cable-row", "dumbbell-curl"]
         case .strength30: ["bodyweight-squat", "push-up", "glute-bridge", "crunch"]
         }
     }
@@ -44,7 +47,7 @@ enum WorkoutMenuRoutine: String, CaseIterable, Codable, Sendable, Identifiable {
     var setsPerExercise: Int? {
         switch self {
         case .strength45: 3
-        case .strength30, .lowerBody30: 2
+        case .strength30, .lowerBody30, .upperBody25: 2
         default: nil
         }
     }
@@ -55,7 +58,7 @@ enum WorkoutMenuRoutine: String, CaseIterable, Codable, Sendable, Identifiable {
         case .stair25: .stair20
         case .run60: .run40
         case .run40: .run15
-        case .run15, .stair20, .strength30, .lowerBody30: .walk5
+        case .run15, .stair20, .strength30, .lowerBody30, .upperBody25, .walk10, .walk15: .walk5
         case .walk5: nil
         }
     }
@@ -76,8 +79,8 @@ enum WorkoutMenuRoutine: String, CaseIterable, Codable, Sendable, Identifiable {
     }
 
     static func fitting(minutes: Int) -> [Self] {
-        // The shortened lower-body prescription is offered when reviewing the regular session.
-        allCases.filter { $0 != .lowerBody30 && $0.minutes <= minutes }.sorted { $0.minutes > $1.minutes }
+        let catalog: [Self] = [.run60, .strength45, .run40, .strength30, .stair25, .stair20, .run15, .walk5]
+        return catalog.filter { $0.minutes <= minutes }
     }
 }
 
@@ -130,5 +133,43 @@ struct StairIntervalPhase: Equatable, Sendable {
         case .recovery: String(localized: "Recovery")
         case .coolDown: String(localized: "Cool-down")
         }
+    }
+}
+
+/// Voluntary feedback applies only to this workout preparation.
+enum WorkoutMenuSoreArea: String, CaseIterable, Identifiable {
+    case thighs, shoulders, back
+    var id: Self { self }
+
+    var title: String {
+        switch self {
+        case .thighs: String(localized: "Thighs")
+        case .shoulders: String(localized: "Shoulders")
+        case .back: String(localized: "Back")
+        }
+    }
+}
+
+enum WorkoutMenuCheckIn: Equatable {
+    case usual, tired, sore(WorkoutMenuSoreArea)
+
+    func alternative(to routine: WorkoutMenuRoutine) -> WorkoutMenuRoutine? {
+        let proposed: WorkoutMenuRoutine
+        switch self {
+        case .usual: return nil
+        case .tired: proposed = .walk10
+        case .sore(.thighs): proposed = .upperBody25
+        case .sore(.shoulders), .sore(.back): proposed = .walk15
+        }
+        let option: WorkoutMenuRoutine
+        if proposed.minutes <= routine.minutes {
+            option = proposed
+        } else if self == .sore(.thighs) {
+            // The upper-body option would exceed the chosen duration.
+            return nil
+        } else {
+            option = .walk5
+        }
+        return option == routine ? nil : option
     }
 }

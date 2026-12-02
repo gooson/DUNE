@@ -25,6 +25,21 @@ struct WorkoutMenuRoutineTests {
         #expect(reduced.minutes == 30)
     }
 
+    @Test func optionalCheckInKeepsBudget() {
+        #expect(WorkoutMenuCheckIn.usual.alternative(to: .strength45) == nil)
+        #expect(WorkoutMenuCheckIn.sore(.thighs).alternative(to: .strength45) == .upperBody25)
+        #expect(WorkoutMenuCheckIn.sore(.thighs).alternative(to: .run15) == nil)
+        #expect(WorkoutMenuCheckIn.tired.alternative(to: .run15) == .walk10)
+        #expect(WorkoutMenuCheckIn.sore(.shoulders).alternative(to: .strength30) == .walk15)
+        for routine in WorkoutMenuRoutine.allCases {
+            for feeling in [WorkoutMenuCheckIn.tired, .sore(.back), .sore(.thighs), .usual] {
+                if let choice = feeling.alternative(to: routine) {
+                    #expect(choice != routine && choice.minutes <= routine.minutes)
+                }
+            }
+        }
+    }
+
     @Test(arguments: [WorkoutMenuRoutine.stair20, .stair25])
     func intervalBoundaries(routine: WorkoutMenuRoutine) throws {
         let program = try #require(routine.stairProgram)
