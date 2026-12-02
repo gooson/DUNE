@@ -107,3 +107,37 @@ final class WorkoutPlanCompletionCoordinator {
     }
 }
 
+struct WorkoutTemplatePlanLink {
+    struct Completion: Equatable {
+        let entryID: UUID
+        let recordIDs: [UUID]
+    }
+
+    private var entryByConfigID: [UUID: UUID] = [:]
+    private var recordsByConfigID: [UUID: [UUID]] = [:]
+
+    mutating func register(configID: UUID, entryID: UUID) {
+        entryByConfigID[configID] = entryID
+        recordsByConfigID[configID] = []
+    }
+
+    mutating func saved(configID: UUID, recordID: UUID, isLast: Bool) -> Completion? {
+        guard let entryID = entryByConfigID[configID] else { return nil }
+        var ids = recordsByConfigID[configID] ?? []
+        if !ids.contains(recordID) { ids.append(recordID) }
+        recordsByConfigID[configID] = ids
+        guard isLast else { return nil }
+        forget(configID: configID)
+        return Completion(entryID: entryID, recordIDs: ids)
+    }
+
+    mutating func forget(configID: UUID) {
+        entryByConfigID.removeValue(forKey: configID)
+        recordsByConfigID.removeValue(forKey: configID)
+    }
+
+    mutating func forgetAll() {
+        entryByConfigID.removeAll()
+        recordsByConfigID.removeAll()
+    }
+}
