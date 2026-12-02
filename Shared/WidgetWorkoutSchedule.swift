@@ -6,6 +6,9 @@ struct WidgetWorkoutSchedule: Codable, Equatable, Sendable {
     enum Day: Codable, Equatable, Sendable {
         case scheduled(id: UUID, name: String, firstExercise: String, count: Int)
         case rest
+        case restDay
+        case completed
+        case plannedRoutine(name: String, minutes: Int)
         case missingTemplate
         case unverified
     }

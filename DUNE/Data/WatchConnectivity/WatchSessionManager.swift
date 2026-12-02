@@ -51,6 +51,7 @@ final class WatchSessionManager: NSObject {
     }
 
     func activate() {
+        WeeklyWorkoutPlanStore.shared.didChange = { [weak self] data in self?.transferWeeklyWorkoutPlan(data) }
         guard WCSession.isSupported() else {
             AppLogger.ui.info("WatchConnectivity not supported on this device")
             return
@@ -58,6 +59,37 @@ final class WatchSessionManager: NSObject {
         let session = WCSession.default
         session.delegate = self
         session.activate()
+    }
+
+    /// Full snapshots are independently mergeable; data delivery survives disconnection.
+    private func transferWeeklyWorkoutPlan(_ data: Data) {
+        guard WCSession.isSupported(), WCSession.default.activationState == .activated,
+              WCSession.default.isWatchAppInstalled else { return }
+        let session = WCSession.default
+        if data.count > 40_000 {
+            let digest = WorkoutPlanTransferFile.digest(data)
+            guard !session.outstandingFileTransfers.contains(where: { ($0.file.metadata?[WorkoutPlanTransferFile.metadataKey] as? String) == digest }) else { return }
+            do {
+                let file = try WorkoutPlanTransferFile.prepare(data, digest: digest)
+                session.transferFile(file, metadata: [WorkoutPlanTransferFile.metadataKey: digest])
+            } catch { AppLogger.data.error("Plan transfer pending: \(error.localizedDescription)") }
+            return
+        }
+        do {
+            var context = session.applicationContext
+            context["weeklyWorkoutPlan"] = data
+            try session.updateApplicationContext(context)
+        } catch { AppLogger.data.error("Plan transfer pending: \(error.localizedDescription)") }
+        // A context-size error must not prevent the independent durable data delivery.
+        if !session.outstandingUserInfoTransfers.contains(where: { ($0.userInfo["weeklyWorkoutPlan"] as? Data) == data }) {
+            session.transferUserInfo(["weeklyWorkoutPlan": data])
+        }
+    }
+
+    private func receiveWeeklyWorkoutPlan(_ data: Data?) {
+        guard let data else { return }
+        do { try WeeklyWorkoutPlanStore.shared.merge(data) }
+        catch { AppLogger.data.error("Could not save paired workout plan: \(error.localizedDescription)") }
     }
 
     func registerModelContainer(_ modelContainer: ModelContainer) {
@@ -390,6 +422,24 @@ final class WatchSessionManager: NSObject {
 // MARK: - WCSessionDelegate
 
 extension WatchSessionManager: WCSessionDelegate {
+    nonisolated func session(_ session: WCSession, didReceive file: WCSessionFile) {
+        guard let digest = file.metadata?[WorkoutPlanTransferFile.metadataKey] as? String else { return }
+        // WC removes its temporary received file after this delegate call returns.
+        do {
+            let size = try file.fileURL.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
+            guard size <= 1_000_000 else { return }
+            let data = try Data(contentsOf: file.fileURL)
+            guard WorkoutPlanTransferFile.digest(data) == digest else { return }
+            Task { @MainActor in receiveWeeklyWorkoutPlan(data) }
+        } catch { AppLogger.data.error("Plan transfer pending: \(error.localizedDescription)") }
+    }
+
+    nonisolated func session(_ session: WCSession, didFinish fileTransfer: WCSessionFileTransfer, error: Error?) {
+        guard fileTransfer.file.metadata?[WorkoutPlanTransferFile.metadataKey] != nil else { return }
+        WorkoutPlanTransferFile.cleanup(fileTransfer.file.fileURL)
+        // The authoritative saved snapshot is sent again at the next activation/reconnection.
+    }
+
     nonisolated func session(
         _ session: WCSession,
         activationDidCompleteWith activationState: WCSessionActivationState,
@@ -404,6 +454,8 @@ extension WatchSessionManager: WCSessionDelegate {
             // Auto-sync exercise library to Watch on successful activation
             if activationState == .activated, session.isWatchAppInstalled {
                 loadCachedWatchContext()
+                do { transferWeeklyWorkoutPlan(try WeeklyWorkoutPlanStore.shared.encodedPlan()) }
+                catch { AppLogger.data.error("Could not encode workout plan: \(error.localizedDescription)") }
                 syncExerciseLibraryToWatch()
                 if let registeredModelContainer {
                     syncWorkoutTemplatesToWatch(using: registeredModelContainer)
@@ -426,6 +478,10 @@ extension WatchSessionManager: WCSessionDelegate {
     nonisolated func sessionReachabilityDidChange(_ session: WCSession) {
         Task { @MainActor in
             isReachable = session.isReachable
+            if session.isReachable {
+                do { transferWeeklyWorkoutPlan(try WeeklyWorkoutPlanStore.shared.encodedPlan()) }
+                catch { AppLogger.data.error("Could not encode workout plan: \(error.localizedDescription)") }
+            }
             if session.isReachable, let since = pendingBulkSyncSince {
                 requestWorkoutBulkSync(since: since)
             }
@@ -470,6 +526,7 @@ extension WatchSessionManager: WCSessionDelegate {
 
 extension WatchSessionManager {
     private func handleDecodedContext(_ context: ParsedWatchIncomingContext) {
+        receiveWeeklyWorkoutPlan(context.weeklyWorkoutPlanData)
         if let snapshot = context.watchWorkoutEndedSnapshot {
             onWorkoutEnded?(snapshot)
         }
@@ -591,12 +648,14 @@ struct ParsedWatchIncomingMessage: Sendable {
 }
 
 struct ParsedWatchIncomingContext: Sendable {
+    let weeklyWorkoutPlanData: Data?
     let watchWorkoutActive: Bool?
     let watchWorkoutTemplateName: String?
     let watchWorkoutEndedSnapshot: WatchWorkoutSnapshot?
     let watchWorkoutUpdatedAt: Date?
 
     init(from context: [String: Any]) {
+        weeklyWorkoutPlanData = context["weeklyWorkoutPlan"] as? Data
         watchWorkoutActive = context["watchWorkoutActive"] as? Bool
         watchWorkoutTemplateName = context["watchWorkoutTemplateName"] as? String
         if let timestamp = context["watchWorkoutUpdatedAt"] as? Double,

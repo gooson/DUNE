@@ -3,13 +3,13 @@ import SwiftUI
 import WidgetKit
 
 struct WorkoutPlanWidgetPublisher: ViewModifier {
-    @AppStorage(WeeklyWorkoutPlan.storageKey) private var planData = Data()
+    @State private var planStore = WeeklyWorkoutPlanStore.shared
     @Query private var templates: [WorkoutTemplate]
     @Environment(\.scenePhase) private var scenePhase
     @State private var referenceDate = Date.now
 
     func body(content: Content) -> some View {
-        let schedule = Self.schedule(planData: planData, templates: templates, from: referenceDate)
+        let schedule = Self.schedule(plan: planStore.plan, templates: templates, from: referenceDate)
         content
             .onChange(of: schedule, initial: true) { _, value in
                 guard value != WidgetWorkoutSchedule.load() else { return }
@@ -35,13 +35,26 @@ struct WorkoutPlanWidgetPublisher: ViewModifier {
                          calendar: Calendar = .current) -> WidgetWorkoutSchedule {
         let plan = planData.isEmpty ? WeeklyWorkoutPlan() : try? JSONDecoder().decode(WeeklyWorkoutPlan.self, from: planData)
         guard let plan else { return WidgetWorkoutSchedule(days: [:]) }
+        return schedule(plan: plan, templates: templates, from: date, calendar: calendar)
+    }
+
+    static func schedule(plan: WeeklyWorkoutPlan, templates: [WorkoutTemplate], from date: Date,
+                         calendar: Calendar = .current) -> WidgetWorkoutSchedule {
         let start = calendar.startOfDay(for: date)
         var days: [String: WidgetWorkoutSchedule.Day] = [:]
         for offset in 0..<7 {
             guard let day = calendar.date(byAdding: .day, value: offset, to: start) else { continue }
             let key = WeeklyWorkoutPlan.dayKey(day, calendar: calendar)
-            guard let id = plan.templateID(on: day, calendar: calendar) else {
-                days[key] = .rest
+            let items = plan.items(on: day, calendar: calendar)
+            let pending = items.filter { !$0.isCompleted && !$0.isRestDay }
+            if let routine = pending.first?.routine {
+                days[key] = .plannedRoutine(name: routine.title, minutes: routine.minutes)
+                continue
+            }
+            guard let id = pending.first?.templateID else {
+                if items.contains(where: \.isCompleted) { days[key] = .completed }
+                else if plan.isRestDay(on: day, calendar: calendar) { days[key] = .restDay }
+                else { days[key] = .rest }
                 continue
             }
             guard let template = templates.first(where: { $0.id == id }),

@@ -3,6 +3,7 @@ import HealthKit
 import SwiftData
 @preconcurrency import WatchConnectivity
 import Observation
+import UserNotifications
 import OSLog
 
 /// Sync status for exercise library data from iPhone.
@@ -104,6 +105,116 @@ final class WatchConnectivityManager: NSObject {
         }
     }
 
+    private(set) var pendingWorkoutAdjustment: WorkoutPlanAdjustment?
+    private(set) var workoutAdjustmentNavigationID: UUID?
+    private var schedulingAdjustmentIDs: Set<UUID> = []
+    private var pendingNotificationAdjustmentID: UUID?
+    private static let pendingNotificationKey = "workout.plan.pendingNotification.v1"
+
+    var weeklyWorkoutPlan: WeeklyWorkoutPlan { WeeklyWorkoutPlanStore.shared.plan }
+
+    func consumeWorkoutAdjustmentNavigation() {
+        workoutAdjustmentNavigationID = nil
+        pendingNotificationAdjustmentID = nil
+        UserDefaults.standard.removeObject(forKey: Self.pendingNotificationKey)
+    }
+
+    func handleWorkoutAdjustmentNotification(id: UUID) {
+        pendingNotificationAdjustmentID = id
+        UserDefaults.standard.set(id.uuidString, forKey: Self.pendingNotificationKey)
+        refreshWorkoutAdjustments()
+    }
+
+    func resolveWorkoutAdjustment(_ id: UUID, accept: Bool) throws {
+        try WeeklyWorkoutPlanStore.shared.resolveAdjustment(id, accept: accept)
+        consumeWorkoutAdjustmentNavigation()
+        refreshWorkoutAdjustments()
+    }
+
+    /// Call from an explicit plan action while the app is foregrounded.
+    func requestWorkoutPlanNotificationAuthorization() async {
+        do {
+            _ = try await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])
+            refreshWorkoutAdjustments()
+        } catch { Self.logger.error("Plan alert authorization failed: \(error.localizedDescription, privacy: .public)") }
+    }
+
+    private func transferWeeklyWorkoutPlan(_ data: Data) {
+        guard WCSession.isSupported(), WCSession.default.activationState == .activated else { return }
+        let session = WCSession.default
+        if data.count > 40_000 {
+            let digest = WorkoutPlanTransferFile.digest(data)
+            guard !session.outstandingFileTransfers.contains(where: { ($0.file.metadata?[WorkoutPlanTransferFile.metadataKey] as? String) == digest }) else { return }
+            do {
+                let file = try WorkoutPlanTransferFile.prepare(data, digest: digest)
+                session.transferFile(file, metadata: [WorkoutPlanTransferFile.metadataKey: digest])
+            } catch { Self.logger.error("Plan transfer pending: \(error.localizedDescription, privacy: .public)") }
+            return
+        }
+        do {
+            var context = session.applicationContext
+            context["weeklyWorkoutPlan"] = data
+            try session.updateApplicationContext(context)
+        } catch { Self.logger.error("Plan transfer pending: \(error.localizedDescription, privacy: .public)") }
+        // A context-size error must not prevent the independent durable data delivery.
+        if !session.outstandingUserInfoTransfers.contains(where: { ($0.userInfo["weeklyWorkoutPlan"] as? Data) == data }) {
+            session.transferUserInfo(["weeklyWorkoutPlan": data])
+        }
+    }
+
+    private func receiveWeeklyWorkoutPlan(_ data: Data?) {
+        guard let data else { return }
+        do { try WeeklyWorkoutPlanStore.shared.merge(data); refreshWorkoutAdjustments() }
+        catch { Self.logger.error("Could not save paired workout plan: \(error.localizedDescription, privacy: .public)") }
+    }
+
+    private func refreshWorkoutAdjustments() {
+        let plan = weeklyWorkoutPlan
+        let actionable = plan.adjustments.filter { $0.isActionable(in: plan) }
+        pendingWorkoutAdjustment = actionable.max { $0.evaluatedAt < $1.evaluatedAt }
+        if let tappedID = pendingNotificationAdjustmentID,
+           let tapped = plan.adjustments.first(where: { $0.id == tappedID }) {
+            if tapped.isActionable(in: plan) {
+                pendingWorkoutAdjustment = tapped
+                workoutAdjustmentNavigationID = tappedID
+            } else { consumeWorkoutAdjustmentNavigation() }
+        }
+        let center = UNUserNotificationCenter.current()
+        let obsolete = plan.adjustments.filter { !$0.isActionable(in: plan) }.map { "workout-plan-" + $0.id.uuidString }
+        center.removePendingNotificationRequests(withIdentifiers: obsolete)
+        center.removeDeliveredNotifications(withIdentifiers: obsolete)
+        // Retain IDs across launch/replay; permission-denied events are not marked delivered.
+        let ledgerKey = "workout.plan.notified.v1"
+        let notified = Set(UserDefaults.standard.stringArray(forKey: ledgerKey) ?? [])
+        for adjustment in actionable where !notified.contains(adjustment.id.uuidString) && !schedulingAdjustmentIDs.contains(adjustment.id) {
+            schedulingAdjustmentIDs.insert(adjustment.id)
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                defer { schedulingAdjustmentIDs.remove(adjustment.id) }
+                let settings = await center.notificationSettings()
+                guard settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional,
+                      adjustment.isActionable(in: weeklyWorkoutPlan),
+                      !WorkoutManager.shared.isActive else { return }
+                let content = UNMutableNotificationContent()
+                content.title = String(localized: "Review your workout plan")
+                content.body = String(localized: "New readiness data suggests a different workout. Open your plan to review it.")
+                content.sound = .default
+                content.userInfo = ["workoutPlanAdjustmentID": adjustment.id.uuidString]
+                let request = UNNotificationRequest(identifier: "workout-plan-" + adjustment.id.uuidString, content: content, trigger: nil)
+                do {
+                    try await center.add(request)
+                    if !adjustment.isActionable(in: weeklyWorkoutPlan) || WorkoutManager.shared.isActive {
+                        center.removePendingNotificationRequests(withIdentifiers: [request.identifier])
+                        center.removeDeliveredNotifications(withIdentifiers: [request.identifier])
+                    }
+                    var ledger = UserDefaults.standard.stringArray(forKey: ledgerKey) ?? []
+                    ledger.append(adjustment.id.uuidString)
+                    UserDefaults.standard.set(Array(ledger.suffix(1_000)), forKey: ledgerKey)
+                } catch { Self.logger.error("Could not schedule plan alert: \(error.localizedDescription, privacy: .public)") }
+            }
+        }
+    }
+
     /// Active workout state received from iPhone
     private(set) var activeWorkout: WatchWorkoutState?
 
@@ -141,6 +252,14 @@ final class WatchConnectivityManager: NSObject {
     }
 
     func activate() {
+        if let raw = UserDefaults.standard.string(forKey: Self.pendingNotificationKey) {
+            pendingNotificationAdjustmentID = UUID(uuidString: raw)
+        }
+        WeeklyWorkoutPlanStore.shared.didChange = { [weak self] data in
+            self?.transferWeeklyWorkoutPlan(data)
+            self?.refreshWorkoutAdjustments()
+        }
+        refreshWorkoutAdjustments()
         if applyUITestFixturesIfNeeded() {
             return
         }
@@ -474,6 +593,24 @@ final class WatchConnectivityManager: NSObject {
 // MARK: - WCSessionDelegate
 
 extension WatchConnectivityManager: WCSessionDelegate {
+    nonisolated func session(_ session: WCSession, didReceive file: WCSessionFile) {
+        guard let digest = file.metadata?[WorkoutPlanTransferFile.metadataKey] as? String else { return }
+        // WC removes its temporary received file after this delegate call returns.
+        do {
+            let size = try file.fileURL.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
+            guard size <= 1_000_000 else { return }
+            let data = try Data(contentsOf: file.fileURL)
+            guard WorkoutPlanTransferFile.digest(data) == digest else { return }
+            Task { @MainActor in receiveWeeklyWorkoutPlan(data) }
+        } catch { Self.logger.error("Plan transfer pending: \(error.localizedDescription, privacy: .public)") }
+    }
+
+    nonisolated func session(_ session: WCSession, didFinish fileTransfer: WCSessionFileTransfer, error: Error?) {
+        guard fileTransfer.file.metadata?[WorkoutPlanTransferFile.metadataKey] != nil else { return }
+        WorkoutPlanTransferFile.cleanup(fileTransfer.file.fileURL)
+        // The authoritative saved snapshot is sent again at the next activation/reconnection.
+    }
+
     nonisolated func session(
         _ session: WCSession,
         activationDidCompleteWith activationState: WCSessionActivationState,
@@ -491,6 +628,8 @@ extension WatchConnectivityManager: WCSessionDelegate {
                 lastReachability = session.isReachable
                 syncStatus = .syncing
                 loadCachedContext()
+                do { transferWeeklyWorkoutPlan(try WeeklyWorkoutPlanStore.shared.encodedPlan()) }
+                catch { Self.logger.error("Could not encode workout plan: \(error.localizedDescription, privacy: .public)") }
                 flushWorkoutCompletions()
                 if exerciseLibrary.isEmpty {
                     requestExerciseLibrarySyncIfNeeded(force: false)
@@ -506,7 +645,11 @@ extension WatchConnectivityManager: WCSessionDelegate {
         let reachable = session.isReachable
         Task { @MainActor in
             observeReachability(reachable)
-            if reachable { flushWorkoutCompletions() }
+            if reachable {
+                flushWorkoutCompletions()
+                do { transferWeeklyWorkoutPlan(try WeeklyWorkoutPlanStore.shared.encodedPlan()) }
+                catch { Self.logger.error("Could not encode workout plan: \(error.localizedDescription, privacy: .public)") }
+            }
             let needsLibrary = exerciseLibrary.isEmpty
             let needsTemplates = workoutTemplates.isEmpty
             guard needsLibrary || needsTemplates else { return }
@@ -564,6 +707,7 @@ extension WatchConnectivityManager: WCSessionDelegate {
 
 /// Extracts Sendable fields from a WCSession message in a nonisolated context.
 private struct ParsedWatchMessage: Sendable {
+    let weeklyWorkoutPlanData: Data?
     let completedRecordID: String?
     let completionTicket: String?
     let workoutStateData: Data?
@@ -575,6 +719,7 @@ private struct ParsedWatchMessage: Sendable {
     let requestBulkSyncSince: TimeInterval?
 
     init(from message: [String: Any]) {
+        weeklyWorkoutPlanData = message["weeklyWorkoutPlan"] as? Data
         completedRecordID = message["completedRecordID"] as? String
         completionTicket = message["completionTicket"] as? String
         workoutStateData = message["workoutState"] as? Data
@@ -588,6 +733,7 @@ private struct ParsedWatchMessage: Sendable {
 
 /// Extracts Sendable fields from a WCSession applicationContext in a nonisolated context.
 private struct ParsedWatchContext: Sendable {
+    let weeklyWorkoutPlanData: Data?
     let exerciseLibraryData: Data?
     let workoutTemplatesData: Data?
     let globalRestSeconds: Double?
@@ -595,6 +741,7 @@ private struct ParsedWatchContext: Sendable {
     let appTheme: String?
 
     init(from context: [String: Any]) {
+        weeklyWorkoutPlanData = context["weeklyWorkoutPlan"] as? Data
         exerciseLibraryData = context["exerciseLibrary"] as? Data
         workoutTemplatesData = context["workoutTemplates"] as? Data
         globalRestSeconds = context["globalRestSeconds"] as? Double
@@ -631,6 +778,7 @@ extension WatchConnectivityManager {
     }
 
     private func handleParsedMessage(_ parsed: ParsedWatchMessage) {
+        receiveWeeklyWorkoutPlan(parsed.weeklyWorkoutPlanData)
         if let id = parsed.completedRecordID, let ticket = parsed.completionTicket {
             do { try completionOutbox.acknowledge(recordID: id, ticket: ticket) } catch {
                 Self.logger.error("Could not record workout delivery: \(error.localizedDescription)")
@@ -738,6 +886,7 @@ extension WatchConnectivityManager {
     }
 
     private func handleParsedContext(_ parsed: ParsedWatchContext) {
+        receiveWeeklyWorkoutPlan(parsed.weeklyWorkoutPlanData)
         if let data = parsed.exerciseLibraryData {
             do {
                 setExerciseLibrary(try JSONDecoder().decode([WatchExerciseInfo].self, from: data))

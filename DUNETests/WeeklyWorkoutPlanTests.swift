@@ -73,4 +73,21 @@ struct WorkoutPlanWidgetTests {
         let invalid = WorkoutPlanWidgetPublisher.schedule(planData: Data([0xff]), templates: [], from: start, calendar: calendar)
         #expect(invalid.day(on: start, calendar: calendar) == .unverified)
     }
+    @Test("Routine, explicit rest and completion have distinct widget states")
+    func routineRestCompletion() throws {
+        let date = Date()
+        let nextDay = try #require(Calendar.current.date(byAdding: .day, value: 1, to: date))
+        var plan = WeeklyWorkoutPlan()
+        var entry = WeeklyWorkoutPlan.Entry(dayKey: WeeklyWorkoutPlan.dayKey(date, calendar: .current), routine: .stair20)
+        plan.put(entry)
+        plan.put(.init(dayKey: WeeklyWorkoutPlan.dayKey(nextDay, calendar: .current), isRestDay: true))
+        let scheduled = WorkoutPlanWidgetPublisher.schedule(plan: plan, templates: [], from: date)
+        #expect(scheduled.day(on: date) == .plannedRoutine(name: WorkoutMenuRoutine.stair20.title, minutes: 20))
+        #expect(scheduled.day(on: nextDay) == .restDay)
+        entry.completedRecordIDs = [UUID()]
+        plan.put(entry)
+        let completed = WorkoutPlanWidgetPublisher.schedule(plan: plan, templates: [], from: date)
+        #expect(completed.day(on: date) == .completed)
+    }
+
 }
