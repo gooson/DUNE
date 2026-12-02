@@ -78,9 +78,10 @@ enum WorkoutMenuRoutine: String, CaseIterable, Codable, Sendable, Identifiable {
         return value
     }
 
+    static let catalog: [Self] = [.run60, .strength45, .run40, .strength30, .stair25, .stair20, .run15, .walk5]
+
     static func fitting(minutes: Int) -> [Self] {
-        let catalog: [Self] = [.run60, .strength45, .run40, .strength30, .stair25, .stair20, .run15, .walk5]
-        return catalog.filter { $0.minutes <= minutes }
+        catalog.filter { $0.minutes <= minutes }
     }
 }
 
@@ -136,6 +137,18 @@ struct StairIntervalPhase: Equatable, Sendable {
     }
 }
 
+enum WorkoutMenuFeeling: CaseIterable, Hashable, Identifiable {
+    case usual, tired, sore
+    var id: Self { self }
+    var title: String {
+        switch self {
+        case .usual: String(localized: "As usual")
+        case .tired: String(localized: "Tired")
+        case .sore: String(localized: "Sore")
+        }
+    }
+}
+
 /// Voluntary feedback applies only to this workout preparation.
 enum WorkoutMenuSoreArea: String, CaseIterable, Identifiable {
     case thighs, shoulders, back
@@ -145,7 +158,7 @@ enum WorkoutMenuSoreArea: String, CaseIterable, Identifiable {
         switch self {
         case .thighs: String(localized: "Thighs")
         case .shoulders: String(localized: "Shoulders")
-        case .back: String(localized: "Back")
+        case .back: String(localized: "Back muscles")
         }
     }
 }

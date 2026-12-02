@@ -8,13 +8,15 @@ struct WeeklyWorkoutPlanView: View {
     @State private var selectedDate = Date()
     @State private var errorMessage: String?
 
+    let readiness: TrainingReadiness?
     let onStartTemplate: (WorkoutTemplate) -> Void
     let onStartRoutine: ((WorkoutMenuRoutine, UUID) -> Void)?
     let onStartPlannedTemplate: ((WorkoutTemplate, UUID) -> Void)?
 
-    init(onStartTemplate: @escaping (WorkoutTemplate) -> Void,
+    init(readiness: TrainingReadiness? = nil, onStartTemplate: @escaping (WorkoutTemplate) -> Void,
          onStartRoutine: ((WorkoutMenuRoutine, UUID) -> Void)? = nil,
          onStartPlannedTemplate: ((WorkoutTemplate, UUID) -> Void)? = nil) {
+        self.readiness = readiness
         self.onStartTemplate = onStartTemplate
         self.onStartRoutine = onStartRoutine
         self.onStartPlannedTemplate = onStartPlannedTemplate
@@ -84,7 +86,7 @@ struct WeeklyWorkoutPlanView: View {
                             }
                             if let onStartRoutine, !entry.isCompleted {
                                 NavigationLink {
-                                    WorkoutReadyView(routine: routine, readiness: nil, planEntryID: entry.id) { selected, _ in
+                                    WorkoutReadyView(routine: routine, readiness: readiness, planEntryID: entry.id) { selected, _ in
                                         onStartRoutine(selected, entry.id)
                                     }
                                 } label: {
@@ -133,7 +135,7 @@ struct WeeklyWorkoutPlanView: View {
                     .accessibilityIdentifier("weekly-plan-rest-toggle")
 
                     Text("Add a workout").font(.headline)
-                    ForEach(WorkoutMenuRoutine.fitting(minutes: Int.max)) { routine in
+                    ForEach(WorkoutMenuRoutine.catalog) { routine in
                         Button {
                             perform { _ = try store.add(routine, on: selectedDate) }
                         } label: {

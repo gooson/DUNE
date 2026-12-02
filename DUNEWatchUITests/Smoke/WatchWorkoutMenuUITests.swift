@@ -19,7 +19,8 @@ final class WatchWorkoutMenuUITests: WatchUITestBaseCase {
         let confirmation = app.staticTexts["watch-menu-add-confirmation"]
         if !confirmation.exists { app.swipeUp() }
         XCTAssertTrue(confirmation.waitForExistence(timeout: 5))
-        XCTAssertNotNil(UUID(uuidString: confirmation.value as? String ?? ""))
+        XCTAssertFalse((confirmation.value as? String ?? "").isEmpty)
+        XCTAssertFalse(add.isEnabled)
         addScreenshotAttachment(named: "watch-workout-menu-plan-saved")
 
         try scrollToButton("watch-menu-prepare-added").tap()

@@ -1,5 +1,6 @@
 import SwiftData
 import SwiftUI
+import UserNotifications
 
 /// A route into the same preview and HealthKit session used by Quick Start.
 struct WatchWorkoutMenuView: View {
@@ -15,6 +16,7 @@ struct WatchWorkoutMenuView: View {
     @State private var addedEntryID: UUID?
     @State private var addedRoutine: WorkoutMenuRoutine?
     @State private var addedDate: Date?
+    @State private var alertsStatus: UNAuthorizationStatus?
     @FocusState private var crownFocused: Bool
 
     private var todayItems: [WeeklyWorkoutPlan.Entry] { planStore.plan.items(on: .now) }
@@ -137,17 +139,14 @@ struct WatchWorkoutMenuView: View {
                     .accessibilityIdentifier("watch-menu-result-\(routine.rawValue)")
                     .accessibilityValue("\(budgetMinutes - routine.minutes) min left")
                     Button("Add to Plan") {
-                        addedEntryID = nil
-                        addedRoutine = nil
-                        addedDate = nil
                         do {
                             addedEntryID = try planStore.add(routine, on: selectedPlanDate)
                             addedRoutine = routine
                             addedDate = selectedPlanDate
-                            Task { await WatchConnectivityManager.shared.requestWorkoutPlanNotificationAuthorization() }
                         }
                         catch { errorMessage = String(localized: "The workout plan could not be saved.") }
                     }
+                    .disabled(addedRoutine == routine && addedDate.map { Calendar.current.isDate($0, inSameDayAs: selectedPlanDate) } == true)
                     .accessibilityIdentifier("watch-menu-add-\(routine.rawValue)")
                   }
                 }
@@ -155,7 +154,7 @@ struct WatchWorkoutMenuView: View {
                     Text("Added to \((addedDate ?? selectedPlanDate).formatted(date: .abbreviated, time: .omitted))")
                         .foregroundStyle(.green)
                         .accessibilityIdentifier("watch-menu-add-confirmation")
-                        .accessibilityValue(addedEntryID.uuidString)
+                        .accessibilityValue(addedRoutine?.title ?? "")
                     if let addedRoutine {
                         NavigationLink(value: WatchRoute.workoutRoutine(addedRoutine, addedEntryID)) {
                             Label("Prepare Added Workout", systemImage: "play.fill")
@@ -164,6 +163,21 @@ struct WatchWorkoutMenuView: View {
                     }
                 }
             }
+            if alertsStatus == .notDetermined {
+                Button("Enable Plan Change Alerts") {
+                    Task {
+                        await connectivity.requestWorkoutPlanNotificationAuthorization()
+                        alertsStatus = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
+                    }
+                }
+                .accessibilityIdentifier("watch-plan-enable-alerts")
+            } else if alertsStatus == .denied {
+                Text("To receive plan change alerts, allow notifications for DUNE in Settings.")
+                    .font(.footnote)
+            }
+        }
+        .task {
+            alertsStatus = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
         }
         .navigationTitle("Workout Menu")
         .accessibilityIdentifier("watch-workout-menu")
@@ -266,17 +280,16 @@ struct WatchPlanDayChoicesView: View {
             if let addedEntryID, let addedRoutine {
                 Label("Added to plan", systemImage: "checkmark.circle.fill")
                     .accessibilityIdentifier("watch-week-add-confirmation")
-                    .accessibilityValue(addedEntryID.uuidString)
+                    .accessibilityValue(addedRoutine.title)
                 NavigationLink(value: WatchRoute.workoutRoutine(addedRoutine, addedEntryID)) {
                     Label("Prepare Added Workout", systemImage: "play.fill")
                 }
             }
-            ForEach(WorkoutMenuRoutine.allCases.filter { $0 != .lowerBody30 && $0 != .upperBody25 && $0 != .walk10 && $0 != .walk15 }) { routine in
+            ForEach(WorkoutMenuRoutine.catalog.reversed()) { routine in
                 Button {
                     do {
                         addedEntryID = try planStore.add(routine, on: day)
                         addedRoutine = routine
-                        Task { await WatchConnectivityManager.shared.requestWorkoutPlanNotificationAuthorization() }
                     } catch { errorMessage = String(localized: "The workout plan could not be saved.") }
                 } label: {
                     HStack {
@@ -302,8 +315,8 @@ struct WatchRoutinePreparationView: View {
     let planEntryID: UUID?
     @Environment(WatchConnectivityManager.self) private var connectivity
     @State private var planStore = WeeklyWorkoutPlanStore.shared
-    @State private var feelsTired = false
-    @State private var soreArea = "None"
+    @State private var feeling: WorkoutMenuFeeling?
+    @State private var soreArea: WorkoutMenuSoreArea?
     @State private var useRecommendation = false
     @State private var useAlternative = false
     @State private var committedRoutine: WorkoutMenuRoutine?
@@ -320,8 +333,11 @@ struct WatchRoutinePreparationView: View {
     }
 
     private var checkIn: WorkoutMenuCheckIn {
-        if let area = WorkoutMenuSoreArea(rawValue: soreArea) { return .sore(area) }
-        return feelsTired ? .tired : .usual
+        switch feeling {
+        case .tired: return .tired
+        case .sore: return soreArea.map(WorkoutMenuCheckIn.sore) ?? .usual
+        case .usual, nil: return .usual
+        }
     }
 
     private var checkInAlternative: WorkoutMenuRoutine? {
@@ -383,11 +399,18 @@ struct WatchRoutinePreparationView: View {
                 }
             }
             Section("How do you feel?") {
-                Toggle("Tired today", isOn: $feelsTired)
-                Picker("Sore area", selection: $soreArea) {
-                    Text("None").tag("None")
-                    ForEach(WorkoutMenuSoreArea.allCases) { area in
-                        Text(area.title).tag(area.rawValue)
+                Picker("How do you feel?", selection: $feeling) {
+                    Text("Not selected").tag(WorkoutMenuFeeling?.none)
+                    ForEach(WorkoutMenuFeeling.allCases) { feeling in
+                        Text(feeling.title).tag(Optional(feeling))
+                    }
+                }
+                if feeling == .sore {
+                    Picker("Sore area", selection: $soreArea) {
+                        Text("Not selected").tag(WorkoutMenuSoreArea?.none)
+                        ForEach(WorkoutMenuSoreArea.allCases) { area in
+                            Text(area.title).tag(Optional(area))
+                        }
                     }
                 }
                 if let alternative = checkInAlternative {
@@ -418,7 +441,7 @@ struct WatchRoutinePreparationView: View {
         }
         .navigationTitle("Workout Preparation")
         .accessibilityIdentifier("watch-routine-preparation")
-        .onChange(of: feelsTired) { _, _ in useAlternative = false }
+        .onChange(of: feeling) { _, _ in useAlternative = false }
         .onChange(of: soreArea) { _, _ in useAlternative = false }
         .onChange(of: useRecommendation) { _, _ in useAlternative = false }
         .alert("Could not save", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {

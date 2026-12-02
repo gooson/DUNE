@@ -165,7 +165,7 @@ struct ContentView: View {
     @State private var selectedSection: AppSection
     @State private var todayScrollToTopSignal = 0
     @State private var activityScrollToTopSignal = 0
-    @State private var workoutMenuSignal = 0
+    @State private var workoutMenuRequested = false
     @State private var wellnessScrollToTopSignal = 0
     @State private var lifeScrollToTopSignal = 0
     @State private var refreshSignal = 0
@@ -271,7 +271,7 @@ struct ContentView: View {
                         },
                         onOpenWorkoutMenu: {
                             trainNavPath = NavigationPath()
-                            workoutMenuSignal += 1
+                            workoutMenuRequested = true
                             selectedSection = .train
                         },
                         onOpenWellness: {
@@ -329,7 +329,7 @@ struct ContentView: View {
                         shortcutTemplateID: shortcutTemplateID,
                         shortcutTemplateSignal: shortcutTemplateSignal,
                         widgetReadinessRequestSignal: widgetReadinessRequestSignal,
-                        workoutMenuSignal: workoutMenuSignal,
+                        workoutMenuRequested: $workoutMenuRequested,
                         onWidgetReadinessReady: openPendingWidgetReadiness
                     )
                     .navigationDestination(for: NotificationPresentationDestination.self) { destination in

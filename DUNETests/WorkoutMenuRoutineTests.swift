@@ -25,6 +25,21 @@ struct WorkoutMenuRoutineTests {
         #expect(reduced.minutes == 30)
     }
 
+    @Test func measuredSuggestionRequiresUsableBaseline() {
+        let now = Date()
+        let dates = TrainingReadiness.MeasurementDates(hrv: now, restingHeartRate: now, sleep: now)
+        func readiness(_ score: Int, calibrating: Bool = false, hasData: Bool = true) -> TrainingReadiness {
+            TrainingReadiness(score: score, components: .init(hrvScore: score, rhrScore: score, sleepScore: score,
+                                                               fatigueScore: score, trendBonus: 0),
+                              isCalibrating: calibrating, measurementDates: hasData ? dates : nil)
+        }
+        #expect(readiness(55, hasData: false).suggestedRoutine(for: .strength45) == nil)
+        #expect(readiness(55, calibrating: true).suggestedRoutine(for: .strength45) == nil)
+        #expect(readiness(80).suggestedRoutine(for: .strength45) == .strength45)
+        #expect(readiness(55).suggestedRoutine(for: .strength45) == .lowerBody30)
+        #expect(readiness(30).suggestedRoutine(for: .strength45) == .walk5)
+    }
+
     @Test func optionalCheckInKeepsBudget() {
         #expect(WorkoutMenuCheckIn.usual.alternative(to: .strength45) == nil)
         #expect(WorkoutMenuCheckIn.sore(.thighs).alternative(to: .strength45) == .upperBody25)
