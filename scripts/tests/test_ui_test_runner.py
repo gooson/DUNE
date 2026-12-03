@@ -220,6 +220,35 @@ class LogVerifierTests(unittest.TestCase):
         self.assertNotEqual(self.verify(log, "--only", EXTRA,
                                         "--skip", EXTRA + "/testPlaceholder").returncode, 0)
 
+    def test_broad_selection_requires_a_passed_case_outside_skips(self) -> None:
+        for target in ("DUNEUITests", "DUNEWatchUITests"):
+            excluded_case = f"Test Case '-[{target}.ExcludedTests testOpen]' passed\n"
+            eligible_case = f"Test Case '-[{target}.IncludedTests testOpen]' passed\n"
+            for only in ([], ["--only", target]):
+                for skip in (f"{target}/ExcludedTests", f"{target}/ExcludedTests/testOpen"):
+                    with self.subTest(target=target, only=only, skip=skip):
+                        with tempfile.TemporaryDirectory() as directory:
+                            output = Path(directory) / "result.json"
+                            args = ["--target", target, *only, "--skip", skip,
+                                    "--result-json", str(output)]
+
+                            failed_log = excluded_case + "Executed 1 test, with 0 failures\n"
+                            run = self.verify(failed_log, *args)
+                            self.assertEqual(run.returncode, 1, run.stdout + run.stderr)
+                            receipt = json.loads(output.read_text())
+                            self.assertEqual(receipt["status"], "failed")
+                            self.assertEqual(receipt["passed_cases"], 1)
+                            self.assertIn("all identifiable passed UI test cases match skipped selectors",
+                                          receipt["failures"])
+
+                            passed_log = (excluded_case + eligible_case
+                                          + "Executed 2 tests, with 0 failures\n")
+                            run = self.verify(passed_log, *args)
+                            self.assertEqual(run.returncode, 0, run.stderr)
+                            receipt = json.loads(output.read_text())
+                            self.assertEqual(receipt["status"], "passed")
+                            self.assertEqual(receipt["passed_cases"], 2)
+
     def test_result_json_is_atomic_and_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)

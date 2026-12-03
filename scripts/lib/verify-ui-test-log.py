@@ -98,14 +98,14 @@ def result(path: Path, target: str, selectors: list[str], skips: list[str], exit
             "executed": executed, "passed": max(0, executed - skipped - failed),
             "skipped": skipped, "failed": failed,
         }
+    eligible_cases = {case for case in cases if not any(covers(skip, case) for skip in skips)}
     for selector in selectors:
         if selector == target:
             continue
         # An exact method intentionally skipped by the caller has no execution obligation.
         if len(selector.split("/")) == 3 and any(covers(skip, selector) for skip in skips):
             continue
-        if not any(covers(selector, case) and not any(covers(skip, case) for skip in skips)
-                   for case in cases):
+        if not any(covers(selector, case) for case in eligible_cases):
             receipt["required_selectors_missing"].append(selector)
     if exit_status != 0:
         receipt["failures"].append(f"xcodebuild exited {exit_status}")
@@ -117,6 +117,8 @@ def result(path: Path, target: str, selectors: list[str], skips: list[str], exit
         receipt["failures"].append(f"UI test log reports {count[2]} failures")
     if not cases:
         receipt["failures"].append("UI test log has no identifiable passed UI test cases")
+    elif not eligible_cases:
+        receipt["failures"].append("all identifiable passed UI test cases match skipped selectors")
     if receipt["required_selectors_missing"]:
         receipt["failures"].append("requested UI test selector has no execution evidence")
     if not receipt["failures"]:
