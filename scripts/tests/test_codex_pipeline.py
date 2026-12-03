@@ -11,6 +11,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import tarfile
 import tempfile
 import time
 import unittest
@@ -242,6 +243,10 @@ class PipelineTests(unittest.TestCase):
                 self.assertIn("unreviewed", self.classify_lock().stderr)
                 source.write_bytes(original)
         source = self.root / "scripts/test-ui.sh"
+        original_mode = source.stat().st_mode & 0o777
+        source.chmod(original_mode & ~0o111)
+        self.assertIn("unreviewed", self.classify_lock().stderr)
+        source.chmod(original_mode)
         original = source.read_bytes()
         source.unlink()
         source.symlink_to(SCRIPT_DIR / "test-ui.sh")
@@ -310,15 +315,32 @@ class PipelineTests(unittest.TestCase):
 
     def test_reviewed_legacy_source_and_sixty_second_worktree_message(self):
         self.prepare_lock_fixture()
-        # Reconstruct the reviewed pre-resource-budget runner exactly, without
-        # requiring the main repository's old commits in the isolated fixture.
-        runner = self.root / "scripts/test-ui.sh"
-        text = "".join(line for line in runner.read_text().splitlines(keepends=True)
-                       if "xcodebuild-resources.sh" not in line
-                       and line != "configure_xcodebuild_resources ui\n"
-                       and "XCODEBUILD_RESOURCE_ARGS" not in line)
-        runner.write_text(text)
-        (self.root / "scripts/lib/xcodebuild-resources.sh").unlink()
+        # Read the reviewed snapshot before writing the historical receipt.
+        # Editing today's runner into a legacy fixture drifts when helpers change.
+        revision = "a9d4cecc01ec7eef76dcb3c21b6ca6b1b5ae937f"
+        repo = SCRIPT_DIR.parent
+        shallow = subprocess.check_output(
+            ["git", "rev-parse", "--is-shallow-repository"], cwd=repo, text=True,
+        ).strip() == "true"
+        if shallow and subprocess.run(
+            ["git", "cat-file", "-e", revision], cwd=repo, stderr=subprocess.DEVNULL,
+        ).returncode:
+            self.skipTest("reviewed legacy runner commit is outside the shallow checkout")
+        archive = subprocess.check_output(
+            ["git", "archive", revision, "--", "scripts/test-ui.sh", "scripts/lib"], cwd=repo,
+        )
+        with tarfile.open(fileobj=io.BytesIO(archive), mode="r:") as sources:
+            members = set(sources.getnames())
+            for name in self.pipeline.LOCK_SOURCES:
+                target = self.root / name
+                if name not in members:
+                    target.unlink()
+                    continue
+                member = sources.getmember(name)
+                self.assertTrue(member.isfile(), name)
+                with sources.extractfile(member) as source:
+                    target.write_bytes(source.read())
+                target.chmod(member.mode)
         self.git("add", "scripts")
         self.git("commit", "-qm", "legacy runner fixture")
         self.assertEqual(self.pipeline.lock_source_profile(self.root),
@@ -329,7 +351,9 @@ class PipelineTests(unittest.TestCase):
         attempt["log_hash"] = hashlib.sha256(output).hexdigest()
         self.save_lock_history([attempt])
         self.write_lock_audit(attempt)
+        self.git("restore", "--source=HEAD^", "--", *self.pipeline.LOCK_SOURCES)
         result = self.classify_lock()
+        self.assertEqual(result.returncode, 1)
         self.assertIn("deferred (operator-attested", result.stdout, result.stderr)
 
     def test_unknown_historical_source_is_rejected_even_if_current_source_is_reviewed(self):
