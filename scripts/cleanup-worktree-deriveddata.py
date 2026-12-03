@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Remove external Xcode caches whose WorkspacePath belongs to one worktree."""
 
+from __future__ import annotations
+
 import argparse
 from pathlib import Path
 import plistlib
