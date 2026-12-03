@@ -1,7 +1,9 @@
 ---
 topic: "UI 테스트 로그에서 진단 메시지와 XCTest 기록 구분"
+tags: [ui-testing, xctest, log-parser]
+category: plan
 date: 2026-12-04
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - docs/solutions/testing/2026-12-03-ui-receipt-skip-evidence.md
