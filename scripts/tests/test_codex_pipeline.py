@@ -11,11 +11,12 @@ import shutil
 import signal
 import subprocess
 import sys
+import tarfile
 import tempfile
 import time
 import unittest
 from unittest import mock
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 
 
 SCRIPT_DIR = Path(__file__).resolve().parents[1]
@@ -242,6 +243,10 @@ class PipelineTests(unittest.TestCase):
                 self.assertIn("unreviewed", self.classify_lock().stderr)
                 source.write_bytes(original)
         source = self.root / "scripts/test-ui.sh"
+        original_mode = source.stat().st_mode & 0o777
+        source.chmod(original_mode & ~0o111)
+        self.assertIn("unreviewed", self.classify_lock().stderr)
+        source.chmod(original_mode)
         original = source.read_bytes()
         source.unlink()
         source.symlink_to(SCRIPT_DIR / "test-ui.sh")
@@ -310,15 +315,32 @@ class PipelineTests(unittest.TestCase):
 
     def test_reviewed_legacy_source_and_sixty_second_worktree_message(self):
         self.prepare_lock_fixture()
-        # Reconstruct the reviewed pre-resource-budget runner exactly, without
-        # requiring the main repository's old commits in the isolated fixture.
-        runner = self.root / "scripts/test-ui.sh"
-        text = "".join(line for line in runner.read_text().splitlines(keepends=True)
-                       if "xcodebuild-resources.sh" not in line
-                       and line != "configure_xcodebuild_resources ui\n"
-                       and "XCODEBUILD_RESOURCE_ARGS" not in line)
-        runner.write_text(text)
-        (self.root / "scripts/lib/xcodebuild-resources.sh").unlink()
+        # Read the reviewed snapshot before writing the historical receipt.
+        # Editing today's runner into a legacy fixture drifts when helpers change.
+        revision = "a9d4cecc01ec7eef76dcb3c21b6ca6b1b5ae937f"
+        repo = SCRIPT_DIR.parent
+        shallow = subprocess.check_output(
+            ["git", "rev-parse", "--is-shallow-repository"], cwd=repo, text=True,
+        ).strip() == "true"
+        if shallow and subprocess.run(
+            ["git", "cat-file", "-e", revision], cwd=repo, stderr=subprocess.DEVNULL,
+        ).returncode:
+            self.skipTest("reviewed legacy runner commit is outside the shallow checkout")
+        archive = subprocess.check_output(
+            ["git", "archive", revision, "--", "scripts/test-ui.sh", "scripts/lib"], cwd=repo,
+        )
+        with tarfile.open(fileobj=io.BytesIO(archive), mode="r:") as sources:
+            members = set(sources.getnames())
+            for name in self.pipeline.LOCK_SOURCES:
+                target = self.root / name
+                if name not in members:
+                    target.unlink()
+                    continue
+                member = sources.getmember(name)
+                self.assertTrue(member.isfile(), name)
+                with sources.extractfile(member) as source:
+                    target.write_bytes(source.read())
+                target.chmod(member.mode)
         self.git("add", "scripts")
         self.git("commit", "-qm", "legacy runner fixture")
         self.assertEqual(self.pipeline.lock_source_profile(self.root),
@@ -329,7 +351,9 @@ class PipelineTests(unittest.TestCase):
         attempt["log_hash"] = hashlib.sha256(output).hexdigest()
         self.save_lock_history([attempt])
         self.write_lock_audit(attempt)
+        self.git("restore", "--source=HEAD^", "--", *self.pipeline.LOCK_SOURCES)
         result = self.classify_lock()
+        self.assertEqual(result.returncode, 1)
         self.assertIn("deferred (operator-attested", result.stdout, result.stderr)
 
     def test_unknown_historical_source_is_rejected_even_if_current_source_is_reviewed(self):
@@ -414,6 +438,71 @@ class PipelineTests(unittest.TestCase):
                  "--retry-evidence", "review.md", "--", *fail]
         self.assertNotEqual(self.cli(*retry).returncode, 0)
         self.assertEqual(len(self.state()["attempts"]), 1)
+
+    def test_launch_failure_can_retry_after_restoring_executable(self):
+        command = ["./verify-fixture"]
+        retry = ["run", "unit", "--context", "fixture", "--scope", "unit", "--content-only",
+                 "--retry-cause", "missing executable", "--remediation", "restored executable",
+                 "--retry-evidence", "review.md", "--", *command]
+        check = self.verify_args("check", command=command)
+
+        failed = self.cli(*self.verify_args(command=command))
+        self.assertEqual(failed.returncode, 1, failed.stderr)
+        attempt = self.state()["attempts"][0]
+        self.assertEqual(attempt["status"], "failed")
+        self.assertEqual(attempt.get("after_content"), attempt["before_content"])
+        self.assertIsNone(attempt["exit_code"])
+        self.assertNotIn("child_pgid", attempt)
+        log = self.root / ".codex-checks" / "pipeline" / attempt["log"]
+        failure_log = log.read_bytes()
+        self.assertIn(b"Could not start verification command:", failure_log)
+        self.assertIn(b"verify-fixture", failure_log)
+        self.assertEqual(attempt["log_hash"], hashlib.sha256(failure_log).hexdigest())
+        checked = self.cli(*check)
+        self.assertEqual(checked.returncode, 1, checked.stderr)
+        self.assertIn("last check did not succeed", checked.stderr)
+
+        unchanged = self.cli(*retry)
+        self.assertEqual(unchanged.returncode, 1, unchanged.stderr)
+        self.assertIn("retry requires changed content or context", unchanged.stderr)
+        self.assertEqual(self.state()["attempts"], [attempt])
+
+        executable = self.root / "verify-fixture"
+        executable.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+        executable.chmod(0o755)
+        restored = self.cli(*retry)
+        self.assertEqual(restored.returncode, 0, restored.stderr)
+        attempts = self.state()["attempts"]
+        self.assertEqual([entry["status"] for entry in attempts], ["failed", "success"])
+        self.assertEqual(attempts[0], attempt)
+        self.assertEqual(log.read_bytes(), failure_log)
+        checked = self.cli(*check)
+        self.assertEqual(checked.returncode, 0, checked.stderr)
+
+    def test_launch_error_is_retained_when_worktree_changes(self):
+        spec = importlib.util.spec_from_file_location("pipeline_under_test", SCRIPT_DIR / "codex-pipeline.py")
+        pipeline = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(pipeline)
+        command = ["./verify-fixture"]
+        args = mock.Mock(id="unit", command=command, context="fixture", scope="unit",
+                         content_only=True, timeout=1, retry_cause=None, remediation=None, retry_evidence=None)
+        root = self.root.resolve()
+        original_popen = subprocess.Popen
+
+        def execute(argv, *positional, **keywords):
+            if argv == command:
+                (root / "input.txt").write_text("changed\n", encoding="utf-8")
+                raise FileNotFoundError(2, "No such file or directory", command[0])
+            return original_popen(argv, *positional, **keywords)
+
+        with mock.patch.object(pipeline.subprocess, "Popen", side_effect=execute), \
+             redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            self.assertEqual(pipeline.run_check(root, pipeline.store_for(root), args), 1)
+        attempt = self.state()["attempts"][0]
+        self.assertEqual(attempt["status"], "failed")
+        self.assertNotEqual(attempt["before_content"], attempt["after_content"])
+        self.assertIn("Could not start verification command:", attempt["reason"])
+        self.assertIn("worktree changed during command", attempt["reason"])
 
     def test_timeout_and_interrupt_cleanup(self):
         sleeper = [sys.executable, "-c", "import time; time.sleep(5)"]
