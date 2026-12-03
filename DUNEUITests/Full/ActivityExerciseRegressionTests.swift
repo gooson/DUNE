@@ -15,13 +15,22 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
 
         app.buttons["workout-menu-time"].firstMatch.tap()
         XCTAssertTrue(app.descendants(matching: .any)["workout-menu-time-screen"].firstMatch.waitForExistence(timeout: 5))
-        XCTAssertTrue(app.textFields["workout-menu-minutes"].firstMatch.exists)
-        XCTAssertEqual(app.textFields["workout-menu-minutes"].firstMatch.value as? String, "27")
-        app.buttons["workout-menu-find"].firstMatch.tap()
+        let minutes = app.textFields["workout-menu-minutes"].firstMatch
+        XCTAssertTrue(minutes.waitForExistence(timeout: 5))
+        XCTAssertEqual(minutes.value as? String, "27")
+        XCTAssertTrue(app.fillTextInput("workout-menu-minutes", with: "28"),
+                      "Available time should accept a custom minute value")
+        let find = app.buttons["workout-menu-find"].firstMatch
+        XCTAssertTrue(find.waitForExistence(timeout: 5))
+        if !find.isHittable { app.swipeUp() }
+        XCTAssertTrue(find.isHittable, "Show Workouts must be reachable after numeric input")
+        find.tap()
+        XCTAssertEqual(minutes.value as? String, "28", "Searching must keep the custom minute value")
         let stair = app.buttons["workout-menu-result-stair25"].firstMatch
         XCTAssertTrue(stair.waitForExistence(timeout: 5))
-        XCTAssertTrue(stair.label.contains("2 min left"), "25 minutes must leave 2 from a 27-minute budget")
-        captureWorkoutMenu("27 minute workout results")
+        XCTAssertTrue(stair.label.contains("3 min left"),
+                      "25 minutes must leave 3 from a custom 28-minute budget")
+        captureWorkoutMenu("28 minute workout results")
         stair.tap()
         XCTAssertTrue(app.descendants(matching: .any)["workout-menu-ready-screen"].firstMatch.waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["workout-menu-checkin"].firstMatch.exists)

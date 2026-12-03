@@ -10,9 +10,15 @@ final class WatchWorkoutMenuUITests: WatchUITestBaseCase {
         XCTAssertTrue(elementExists("watch-workout-menu"))
         addScreenshotAttachment(named: "watch-workout-menu-home")
 
+        try scrollToButton("watch-menu-minutes-plus").tap()
+        let minutes = app.textFields["watch-menu-minutes-input"].firstMatch
+        XCTAssertTrue(minutes.waitForExistence(timeout: 5))
+        XCTAssertEqual(minutes.value as? String, "28")
+        addScreenshotAttachment(named: "watch-workout-menu-custom-28-minutes")
+
         let result = try scrollToButton("watch-menu-result-stair25")
-        XCTAssertEqual(result.value as? String, "2 min left")
-        addScreenshotAttachment(named: "watch-workout-menu-27-minutes")
+        XCTAssertEqual(result.value as? String, "3 min left")
+        addScreenshotAttachment(named: "watch-workout-menu-28-minute-results")
 
         let add = try scrollToButton("watch-menu-add-stair25")
         add.tap()
