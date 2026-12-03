@@ -2,7 +2,7 @@
 tags: [ui-test, testing, selector, receipt]
 date: 2026-12-03
 category: plan
-status: approved
+status: implemented
 ---
 
 # UI 검증에서 제외된 테스트의 통과 기록 처리
