@@ -196,6 +196,37 @@ class LogVerifierTests(unittest.TestCase):
                        "Executed 1 test, with 0 failures\n")
                 self.assertNotEqual(self.verify(log).returncode, 0)
 
+    def test_diagnostics_cannot_supply_pass_or_count_records(self) -> None:
+        summary = "Executed 1 test, with 0 failures (0 unexpected)\n"
+        prefix = "2026-12-04 05:00:00.000 DUNE[123:456] diagnostic: "
+        for target in ("DUNEUITests", "DUNEWatchUITests"):
+            selector = f"{target}/ExampleTests/testOpen"
+            for case in (f"Test Case '-[{target}.ExampleTests testOpen]' passed\n",
+                         f"Test Case '{target}.ExampleTests.testOpen()' passed\n"):
+                for log in (prefix + case + prefix + summary,
+                            prefix + case + summary,
+                            case + prefix + summary,
+                            case.replace("passed", "passedWithIssues") + summary):
+                    with self.subTest(target=target, log=log):
+                        run = self.verify(log, "--target", target, "--only", selector)
+                        self.assertEqual(run.returncode, 1, run.stdout + run.stderr)
+
+    def test_diagnostic_count_cannot_replace_xctest_summary(self) -> None:
+        log = ("Test Case 'DUNEWatchUITests.ExampleTests.testOpen()' passed (1.250 seconds).\n"
+               "\t Executed 2 tests, with 1 test skipped and 0 failures (0 unexpected) "
+               "in 1.250 (1.300) seconds\n"
+               "DUNE diagnostic: Executed 0 tests, with 0 failures\n")
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "result.json"
+            run = self.verify(log, "--target", "DUNEWatchUITests",
+                              "--only", "DUNEWatchUITests/ExampleTests/testOpen",
+                              "--result-json", str(output))
+            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+            receipt = json.loads(output.read_text())
+            self.assertEqual(receipt["counts"],
+                             {"executed": 2, "passed": 1, "skipped": 1, "failed": 0})
+            self.assertEqual(receipt["passed_cases"], 1)
+
     def test_unknown_execution_fails(self) -> None:
         self.assertNotEqual(self.verify("Executed 1 test, with 0 failures\n").returncode, 0)
 
