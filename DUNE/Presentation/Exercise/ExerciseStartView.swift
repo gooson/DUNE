@@ -6,13 +6,18 @@ import SwiftUI
 struct ExerciseStartView: View {
     let exercise: ExerciseDefinition
     let templateEntry: TemplateEntry?
+    let stairProgram: StairIntervalProgram?
+    let onRecordSaved: ((UUID) -> Void)?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var showSession = false
 
-    init(exercise: ExerciseDefinition, templateEntry: TemplateEntry? = nil) {
+    init(exercise: ExerciseDefinition, templateEntry: TemplateEntry? = nil,
+         stairProgram: StairIntervalProgram? = nil, onRecordSaved: ((UUID) -> Void)? = nil) {
         self.exercise = exercise
         self.templateEntry = templateEntry
+        self.stairProgram = stairProgram
+        self.onRecordSaved = onRecordSaved
     }
 
     /// Whether this exercise should use the cardio live tracking flow.
@@ -26,7 +31,7 @@ struct ExerciseStartView: View {
 
     var body: some View {
         if isCardioLiveTracking {
-            CardioStartSheet(exercise: exercise)
+            CardioStartSheet(exercise: exercise, stairProgram: stairProgram, onRecordSaved: onRecordSaved)
         } else {
             strengthFlow
         }
@@ -61,7 +66,8 @@ struct ExerciseStartView: View {
                 WorkoutSessionView(
                     exercise: exercise,
                     defaultSetCount: templateEntry?.defaultSets,
-                    templateEntry: templateEntry
+                    templateEntry: templateEntry,
+                    onRecordSaved: onRecordSaved
                 )
             }
         }

@@ -9,6 +9,7 @@ struct SessionSummaryView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
     @Query private var exerciseRecords: [ExerciseRecord]
+    @State private var completionCoordinator = WorkoutPlanCompletionCoordinator.shared
 
     let startDate: Date
     let endDate: Date
@@ -21,6 +22,8 @@ struct SessionSummaryView: View {
     @State private var isSaving = false
     @State private var didStartAutomaticSave = false
     @State private var saveError: String?
+    @State private var planCompletionError: String?
+    @State private var finishedWithoutRecord = false
     @State private var didCreateRecords = false
     @State private var savedRecords: [ExerciseRecord] = []
     @State private var savedEffort: Int?
@@ -57,6 +60,10 @@ struct SessionSummaryView: View {
                         } else if hasSaved {
                             Text("Saved")
                                 .foregroundStyle(DS.Color.positive)
+                                .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.sessionSummarySaveStatus)
+                        } else if finishedWithoutRecord {
+                            Text("No activity recorded")
+                                .foregroundStyle(.secondary)
                                 .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.sessionSummarySaveStatus)
                         } else if isSaving || workoutManager.isFinalizingWorkout {
                             Text("Saving...")
@@ -100,6 +107,13 @@ struct SessionSummaryView: View {
                     .padding(DS.Spacing.md)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(DS.Color.negative.opacity(DS.Opacity.medium), in: RoundedRectangle(cornerRadius: DS.Radius.md))
+                }
+                if let planCompletionError {
+                    Text(planCompletionError)
+                        .font(.caption)
+                        .foregroundStyle(.orange)
+                    Button("Retry Plan Update") { completePlannedEntryIfNeeded() }
+                        .accessibilityIdentifier("watch-summary-retry-plan")
                 }
 
                 // Stats grid
@@ -484,8 +498,13 @@ struct SessionSummaryView: View {
     // MARK: - Save
 
     private func finishSummary() {
+        if finishedWithoutRecord {
+            workoutManager.reset()
+            return
+        }
         if hasSaved {
-            if persistEffortIfNeeded() {
+            completePlannedEntryIfNeeded()
+            if persistEffortIfNeeded(), planCompletionError == nil {
                 sendCompletionUpdateIfNeeded()
                 workoutManager.reset()
             }
@@ -498,6 +517,7 @@ struct SessionSummaryView: View {
         saveError = nil
         if hasSaved {
             _ = persistEffortIfNeeded()
+            completePlannedEntryIfNeeded()
         } else {
             startSaving()
         }
@@ -527,6 +547,13 @@ struct SessionSummaryView: View {
             return
         }
         #endif
+        if workoutManager.isEmptyMenuWorkout {
+            await workoutManager.waitForWorkoutFinalization()
+            finishedWithoutRecord = true
+            isSaving = false
+            if dismissOnSuccess { workoutManager.reset() }
+            return
+        }
         // Cardio HKWorkout is finalized by HKLiveWorkoutBuilder before its record is saved.
         if workoutManager.isCardioMode {
             await workoutManager.waitForWorkoutFinalization()
@@ -544,11 +571,12 @@ struct SessionSummaryView: View {
                 return
             }
             hasSaved = true
+            completePlannedEntryIfNeeded()
             sendCompletionUpdateIfNeeded()
             savedEffort = effort
             saveError = nil
             isSaving = false
-            if dismissOnSuccess { workoutManager.reset() }
+            if dismissOnSuccess && planCompletionError == nil { workoutManager.reset() }
             return
         }
 
@@ -590,13 +618,25 @@ struct SessionSummaryView: View {
         recordExerciseUsage()
 
         hasSaved = true
+        completePlannedEntryIfNeeded()
         savedEffort = effort
         saveError = nil
         isSaving = false
         if !showEffortInput || scenePhase == .background {
             sendCompletionUpdateIfNeeded()
         }
-        if dismissOnSuccess { workoutManager.reset() }
+        if dismissOnSuccess && planCompletionError == nil { workoutManager.reset() }
+    }
+
+    private func completePlannedEntryIfNeeded() {
+        guard let entryID = workoutManager.planEntryID, !savedRecords.isEmpty else { return }
+        guard !workoutManager.isCardioMode || workoutManager.activeElapsedTime(at: endDate) >= 1 else { return }
+        let recordIDs = savedRecords.map(\.id)
+        completionCoordinator.submit(entryID: entryID, recordIDs: recordIDs)
+        let entry = WeeklyWorkoutPlanStore.shared.plan.entries.first { $0.id == entryID && !$0.isDeleted }
+        let linked = entry.map { Set(recordIDs).isSubset(of: $0.completedRecordIDs) } ?? false
+        planCompletionError = linked ? nil : completionCoordinator.errorMessage
+            ?? String(localized: "Workout saved, but the plan could not be updated.")
     }
 
     /// Send the first backup after the effort prompt closes, so it includes the chosen rating.

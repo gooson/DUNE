@@ -3,6 +3,239 @@ import UIKit
 
 @MainActor
 final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCase {
+    func testWorkoutMenuTimeAndCheckInReachRealPreparation() {
+        var fresh = launchConfiguration
+        fresh.additionalArguments += ["--ui-reset-weekly-workout-plan", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        launchApp(with: fresh)
+        navigateToActivity()
+        XCTAssertTrue(app.waitAndTapToolbarAction("activity-workout-menu"))
+        let menu = app.descendants(matching: .any)["workout-menu-screen"].firstMatch
+        XCTAssertTrue(menu.waitForExistence(timeout: 8))
+        captureWorkoutMenu("Train workout menu")
+
+        app.buttons["workout-menu-time"].firstMatch.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["workout-menu-time-screen"].firstMatch.waitForExistence(timeout: 5))
+        let minutes = app.textFields["workout-menu-minutes"].firstMatch
+        XCTAssertTrue(minutes.waitForExistence(timeout: 5))
+        XCTAssertEqual(minutes.value as? String, "27")
+        XCTAssertTrue(app.fillTextInput("workout-menu-minutes", with: "28"),
+                      "Available time should accept a custom minute value")
+        let find = app.buttons["workout-menu-find"].firstMatch
+        XCTAssertTrue(find.waitForExistence(timeout: 5))
+        if !find.isHittable { app.swipeUp() }
+        XCTAssertTrue(find.isHittable, "Show Workouts must be reachable after numeric input")
+        let keyboard = app.keyboards.firstMatch
+        if keyboard.exists { captureWorkoutMenu("Editing custom minutes with numeric keyboard") }
+        find.tap()
+        let keyboardDismissed = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "exists == false"), object: keyboard
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [keyboardDismissed], timeout: 5), .completed,
+                       "Show Workouts should dismiss the numeric keyboard after a valid search")
+        XCTAssertEqual(minutes.value as? String, "28", "Searching must keep the custom minute value")
+        let stair = app.buttons["workout-menu-result-stair25"].firstMatch
+        XCTAssertTrue(stair.waitForExistence(timeout: 5))
+        XCTAssertTrue(stair.label.contains("3 min left"),
+                      "25 minutes must leave 3 from a custom 28-minute budget")
+        captureWorkoutMenu("28 minute workout results")
+        stair.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["workout-menu-ready-screen"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["workout-menu-checkin"].firstMatch.exists)
+        XCTAssertTrue(app.buttons["workout-menu-add-to-plan"].firstMatch.exists)
+        XCTAssertTrue(app.buttons["workout-menu-start"].firstMatch.exists)
+        captureWorkoutMenu("Stair 25 start preparation")
+        app.buttons["workout-menu-checkin"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["workout-menu-start"].firstMatch.exists,
+                      "Optional check-in must not prevent the original workout")
+        app.buttons["workout-menu-add-to-plan"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["Added to today's plan."].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["workout-menu-add-to-plan"].firstMatch.isEnabled)
+        captureWorkoutMenu("Stair 25 saved to today")
+
+        var reopened = launchConfiguration
+        reopened.additionalArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        launchApp(with: reopened)
+        navigateToActivity()
+        XCTAssertTrue(app.waitAndTapToolbarAction("activity-workout-menu"))
+        app.buttons["workout-menu-today"].firstMatch.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["workout-menu-today-screen"].firstMatch.waitForExistence(timeout: 5))
+        let plannedRows = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH %@", "workout-menu-planned-"))
+        XCTAssertTrue(plannedRows.firstMatch.waitForExistence(timeout: 5))
+        XCTAssertEqual(plannedRows.count, 1, "Repeated Add must keep one plan entry")
+        XCTAssertFalse(app.descendants(matching: .any)["cardio-session-screen"].firstMatch.exists,
+                       "Reopening a saved plan must not start a workout")
+        captureWorkoutMenu("Saved stair plan after relaunch")
+    }
+
+    func testWorkoutMenuSetsAndClearsRestDayInKorean() {
+        var fresh = launchConfiguration
+        fresh.additionalArguments += ["--ui-reset-weekly-workout-plan", "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
+        launchApp(with: fresh)
+        navigateToActivity()
+        XCTAssertTrue(app.waitAndTapToolbarAction("activity-workout-menu"))
+        XCTAssertTrue(app.waitAndTap("workout-menu-week"))
+        let restDay = app.buttons["weekly-plan-rest-toggle"].firstMatch
+        XCTAssertTrue(restDay.waitForExistence(timeout: 8))
+        XCTAssertEqual(restDay.label, "휴식일로 지정")
+        restDay.tap()
+        let restDaySet = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "label == %@", "휴식일 해제"), object: restDay
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [restDaySet], timeout: 5), .completed)
+        XCTAssertFalse(app.buttons["weekly-plan-remove"].firstMatch.exists,
+                       "A rest day should have only the rest-day toggle as its removal action")
+        captureWorkoutMenu("주간 계획에 지정한 휴식일")
+        restDay.tap()
+        let restDayCleared = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "label == %@", "휴식일로 지정"), object: restDay
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [restDayCleared], timeout: 5), .completed)
+    }
+
+    func testTodayWorkoutMenuEntry() {
+        var fresh = launchConfiguration
+        fresh.initialTabSelectionArgument = "today"
+        fresh.additionalArguments += ["--ui-reset-weekly-workout-plan", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        launchApp(with: fresh)
+        let entry = app.buttons["dashboard-workout-menu"].firstMatch
+        XCTAssertTrue(entry.waitForExistence(timeout: 15))
+        entry.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["workout-menu-screen"].firstMatch.waitForExistence(timeout: 8))
+        captureWorkoutMenu("Today to workout menu")
+    }
+
+    func testPlannedStairCompletesOnlyAfterActualSave() {
+        var fresh = launchConfiguration
+        // This flow verifies persistence across processes; --ui-reset uses an
+        // in-memory store, which would discard the saved ExerciseRecord on relaunch.
+        fresh.resetState = false
+        fresh.shouldSeedMockData = false
+        fresh.scenario = .empty
+        fresh.additionalArguments += ["--ui-reset-weekly-workout-plan", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        launchApp(with: fresh)
+        navigateToActivity()
+        XCTAssertTrue(app.waitAndTapToolbarAction("activity-workout-menu"))
+        app.buttons["workout-menu-time"].firstMatch.tap()
+        app.buttons["workout-menu-find"].firstMatch.tap()
+        let stair = app.buttons["workout-menu-result-stair25"].firstMatch
+        XCTAssertTrue(stair.waitForExistence(timeout: 5))
+        stair.tap()
+        app.buttons["workout-menu-add-to-plan"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["Added to today's plan."].firstMatch.waitForExistence(timeout: 5))
+        app.buttons["workout-menu-start"].firstMatch.tap()
+
+        XCTAssertTrue(app.descendants(matching: .any)["cardio-start-screen"].firstMatch.waitForExistence(timeout: 8))
+        app.buttons["cardio-start-indoor"].firstMatch.tap()
+        func dismissMotionPermissionIfShown() {
+            let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+            let alert = springboard.alerts.firstMatch
+            guard alert.waitForExistence(timeout: 2),
+                  alert.staticTexts.matching(NSPredicate(
+                    format: "label CONTAINS[c] %@ AND label CONTAINS[c] %@", "Motion", "Fitness"
+                  )).firstMatch.exists else { return }
+            let allow = alert.buttons["OK"]
+            XCTAssertTrue(allow.exists, "The simulator Motion & Fitness permission should have an OK action")
+            allow.tap()
+            let dismissed = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "exists == false"), object: alert
+            )
+            XCTAssertEqual(XCTWaiter.wait(for: [dismissed], timeout: 5), .completed)
+        }
+        dismissMotionPermissionIfShown()
+        XCTAssertTrue(app.descendants(matching: .any)["cardio-session-screen"].firstMatch.waitForExistence(timeout: 8))
+        let interval = app.descendants(matching: .any)["cardio-stair-interval"].firstMatch
+        XCTAssertTrue(interval.waitForExistence(timeout: 5))
+        let motionNotice = app.alerts["Notice"].firstMatch
+        if motionNotice.waitForExistence(timeout: 2) {
+            XCTAssertTrue(motionNotice.staticTexts["Could not start motion tracking. Steps may be incomplete."].exists)
+            motionNotice.buttons["OK"].tap()
+        }
+        let targetLevel = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS %@", "Target Level")).firstMatch
+        XCTAssertTrue(targetLevel.waitForExistence(timeout: 5),
+                      "The live stair interval should show its target level")
+        XCTAssertTrue(targetLevel.label.contains("3")
+                      || app.descendants(matching: .any)
+                          .matching(NSPredicate(format: "label == %@", "3")).firstMatch.exists,
+                      "The warm-up target level should be 3")
+        captureWorkoutMenu("Live stair interval with target")
+
+        // A target is guidance. Only an explicitly entered machine level is saved.
+        let increase = app.buttons["cardio-level-increase"].firstMatch
+        XCTAssertTrue(increase.waitForExistence(timeout: 5))
+        increase.tap()
+        XCTAssertEqual(app.staticTexts["cardio-level-value"].firstMatch.label, "2")
+        app.buttons["cardio-session-end"].firstMatch.tap()
+        app.buttons["cardio-session-confirm-end"].firstMatch.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["cardio-session-summary-screen"].firstMatch.waitForExistence(timeout: 8))
+        dismissMotionPermissionIfShown()
+        let summaryScroll = app.descendants(matching: .any)["cardio-session-summary-screen"].firstMatch.scrollViews.firstMatch
+        XCTAssertTrue(app.revealFullyVisible("cardio-level-history-selection", in: summaryScroll))
+        let summaryLevel = app.descendants(matching: .any)["cardio-level-history-selection"].firstMatch
+        XCTAssertTrue(summaryLevel.waitForExistence(timeout: 5))
+        let savedLevelLabel = summaryLevel.label
+        XCTAssertTrue(savedLevelLabel.contains("Level"))
+        captureWorkoutMenu("Actual stair workout summary before save")
+        let save = app.buttons["cardio-session-summary-save"].firstMatch
+        XCTAssertTrue(save.isEnabled)
+        save.tap()
+        let saved = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "label == %@ AND isEnabled == false OR exists == false", "Saved!"),
+            object: save
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [saved], timeout: 8), .completed,
+                       "Save should commit locally before the summary closes")
+
+        var reopened = fresh
+        reopened.additionalArguments.removeAll { $0 == "--ui-reset-weekly-workout-plan" }
+        launchApp(with: reopened)
+        navigateToActivity()
+        XCTAssertTrue(app.waitAndTapToolbarAction("activity-workout-menu"))
+        app.buttons["workout-menu-today"].firstMatch.tap()
+        let planned = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH %@", "workout-menu-planned-"))
+            .firstMatch
+        XCTAssertTrue(planned.waitForExistence(timeout: 8))
+        XCTAssertTrue(planned.label.contains("Stair intervals"))
+        planned.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["workout-menu-completed-history"].firstMatch.waitForExistence(timeout: 8))
+        // This newly created plan has exactly one local record. A screen title
+        // alone also exists for an empty/missing record and cannot prove saving.
+        let historyRows = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@", "activity-recent-workout-"
+        ))
+        let savedRow = historyRows.firstMatch
+        XCTAssertTrue(savedRow.waitForExistence(timeout: 8),
+                      "The completed plan must resolve the actual saved ExerciseRecord after relaunch")
+        XCTAssertEqual(historyRows.count, 1, "Only the record linked to this new plan should appear")
+        XCTAssertNotNil(UUID(uuidString: String(savedRow.identifier.dropFirst("activity-recent-workout-".count))))
+        // ExerciseListItem uses the exercise catalog's localizedName for manual records.
+        XCTAssertTrue(savedRow.label.contains("천국의 계단") || savedRow.staticTexts["천국의 계단"].exists,
+                      "The saved row must describe the actual stair exercise: \(savedRow.debugDescription)")
+        XCTAssertTrue(savedRow.label.contains("min") || savedRow.staticTexts
+            .matching(NSPredicate(format: "label ENDSWITH %@", " min")).firstMatch.exists,
+                      "The saved row must include its recorded duration")
+        XCTAssertFalse(app.staticTexts["No recent workouts"].exists)
+        captureWorkoutMenu("Saved stair workout in planned history")
+        savedRow.tap()
+        let detailScroll = app.scrollViews["exercise-session-detail-scroll"].firstMatch
+        XCTAssertTrue(detailScroll.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.revealFullyVisible("cardio-level-history-selection", in: detailScroll))
+        let persistedLevel = app.descendants(matching: .any)["cardio-level-history-selection"].firstMatch
+        XCTAssertTrue(persistedLevel.waitForExistence(timeout: 5))
+        XCTAssertEqual(persistedLevel.label, savedLevelLabel,
+                       "The persisted record must retain the actual level history shown before save")
+        captureWorkoutMenu("Persisted stair record and actual level history")
+    }
+
+    private func captureWorkoutMenu(_ name: String) {
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
     private enum Fixture {
         static let benchPressID = "barbell-bench-press"
         static let benchPressLocalizedName = "바벨 벤치프레스"

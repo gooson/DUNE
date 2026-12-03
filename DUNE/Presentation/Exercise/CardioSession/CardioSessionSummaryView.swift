@@ -9,6 +9,7 @@ struct CardioSessionSummaryView: View {
 
     let viewModel: CardioSessionViewModel
     let exercise: ExerciseDefinition
+    var onRecordSaved: ((UUID) -> Void)? = nil
     let onComplete: () -> Void
 
     @State private var isSaving = false
@@ -229,6 +230,7 @@ struct CardioSessionSummaryView: View {
         }
         hasSaved = true
         isSaving = false
+        onRecordSaved?(record.id)
 
         // HealthKit write with proper MainActor isolation for SwiftData model
         let input = WorkoutWriteInput(

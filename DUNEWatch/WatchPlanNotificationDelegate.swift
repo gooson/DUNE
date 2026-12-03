@@ -1,0 +1,23 @@
+import Foundation
+import UserNotifications
+
+/// Keeps notification navigation separate from workout lifecycle navigation.
+final class WatchPlanNotificationDelegate: NSObject, UNUserNotificationCenterDelegate, @unchecked Sendable {
+    static let shared = WatchPlanNotificationDelegate()
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                withCompletionHandler completionHandler: @escaping () -> Void) {
+        if response.actionIdentifier == UNNotificationDefaultActionIdentifier,
+           let raw = response.notification.request.content.userInfo["workoutPlanAdjustmentID"] as? String,
+           let id = UUID(uuidString: raw) {
+            Task { @MainActor in WatchConnectivityManager.shared.handleWorkoutAdjustmentNotification(id: id) }
+        }
+        completionHandler()
+    }
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+                                withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        // Other notifications keep their existing default foreground presentation.
+        completionHandler(notification.request.content.userInfo["workoutPlanAdjustmentID"] == nil ? [] : [.banner, .sound])
+    }
+}

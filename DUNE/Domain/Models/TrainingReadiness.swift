@@ -31,6 +31,16 @@ struct TrainingReadiness: Sendable, Hashable {
         let sleep: Date
     }
 
+    /// A missing measurement or calibrating baseline cannot justify changing a scheduled workout.
+    func suggestedRoutine(for routine: WorkoutMenuRoutine) -> WorkoutMenuRoutine? {
+        guard measurementDates != nil, !isCalibrating else { return nil }
+        switch status {
+        case .ready, .moderate: return routine
+        case .light: return routine.lighterAlternative ?? routine
+        case .rest: return .walk5
+        }
+    }
+
     /// Data-driven narrative for hero card display.
     var narrativeMessage: String {
         let weakest = findWeakestComponent()

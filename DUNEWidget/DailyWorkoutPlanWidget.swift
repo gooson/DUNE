@@ -113,6 +113,13 @@ private struct WorkoutPlanTicket: View {
                 if family == .systemMedium {
                     Text("\(count) exercises").font(.caption2).foregroundStyle(.secondary).privacySensitive()
                 }
+            case .plannedRoutine(let name, let minutes):
+                Text(verbatim: name).font(.headline).lineLimit(2).privacySensitive()
+                Text("\(minutes) min").font(.caption).privacySensitive()
+            case .restDay:
+                Text("Rest Day").font(.headline)
+            case .completed:
+                Text("Completed").font(.headline)
             case .missingTemplate:
                 Text("Template unavailable").font(.headline)
             case .unverified:
@@ -149,6 +156,7 @@ private struct WorkoutPlanTicket: View {
         case .missingTemplate: "Edit plan"
         case .unverified: "Open plan"
         case .rest: "Add workout"
+        case .plannedRoutine, .restDay, .completed: "Open plan"
         }
     }
 }

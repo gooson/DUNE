@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DUNE 운동 메뉴 흐름도</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { max-width: 62rem; margin: 0 auto; padding: 2rem 1rem 3rem; line-height: 1.65; }
+    h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
+    h1 { margin: .6rem 0; } h2 { margin-top: 2rem; }
+    a { color: LinkText; text-underline-offset: .2em; }
+    .devices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
+    .device { padding: 0 1rem 1rem; border: 1px solid GrayText; border-radius: .8rem; }
+    .device li + li { margin-top: .55em; }
+    dl { margin: 0; } dt { border-top: 1px solid GrayText; padding-top: .8rem; font-weight: 700; }
+    dd { margin: .25em 0 1rem; } :target { outline: 2px solid Highlight; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <nav aria-label="상위 문서"><a href="index.html">화면 레이아웃 맵</a></nav>
+  <main>
+    <h1>운동 메뉴 흐름도</h1>
+    <p>기기에서 시작할 메뉴를 고르면 해당 경로로 이동합니다. 화면 구성은 앱 소스 기준입니다.</p>
+    <p>이 페이지는 화면 흐름 시안입니다. <a href="../phone-design-map/actual/workout-menu-flow-2026-12-03/index.html">실제 앱 화면과 캡처 범위</a>를 별도로 확인할 수 있습니다.</p>
+    <div class="devices">
+      <section class="device" aria-labelledby="phone">
+        <h2 id="phone">iPhone</h2>
+        <p>오늘 탭의 예정 운동 카드 또는 운동 탭 도구 막대 → 운동 메뉴</p>
+        <ul>
+          <li><a href="#today">오늘 계획</a></li>
+          <li><a href="#week">주간 운동 계획</a></li>
+          <li><a href="#minutes">시간으로 찾기</a></li>
+          <li><a href="#history">최근 운동</a></li>
+        </ul>
+      </section>
+      <section class="device" aria-labelledby="watch">
+        <h2 id="watch">Apple Watch</h2>
+        <p>홈 왼쪽 위 달력 버튼 → 운동 메뉴의 가능한 시간과 분 입력이 먼저 표시됩니다.</p>
+        <ul>
+          <li><a href="#minutes">가능한 시간</a>에서 분과 계획 날짜 선택. 처음 두 결과가 보이며, <em>전체 보기</em>를 누르면 나머지 결과도 목록에서 선택할 수 있습니다.</li>
+          <li>오늘 → <a href="#today">예정 운동</a> 또는 <a href="#alert">운동 조정안 보기</a></li>
+          <li>운동 → <a href="#week">주간 계획</a> 또는 <a href="#history">최근 운동</a></li>
+        </ul>
+      </section>
+    </div>
+    <h2>선택한 메뉴의 다음 화면</h2>
+    <dl>
+      <dt id="today">오늘 계획 → 예정 운동 선택</dt>
+      <dd>루틴을 열면 <a href="#ready">운동 준비</a>로 이동합니다. 측정값에 따른 조정안이 있으면 원안과 시간·세트 수를 비교할 수 있습니다. 완료한 항목을 열면 연결된 기록이 나옵니다.</dd>
+      <dt id="week">주간 계획 → 날짜 선택</dt>
+      <dd>날짜에 운동을 추가하면 해당 날짜의 목록에 저장됩니다. 빈 날을 휴식일로 지정하거나 해제할 수 있습니다. 예정 운동을 선택하면 준비 화면으로, 완료 운동을 선택하면 기록으로 이동합니다.</dd>
+      <dt id="minutes">가능한 시간 → 직접 입력 → 운동 선택</dt>
+      <dd>예를 들어 28분을 입력하면 25분 계단 운동에 남는 시간은 3분입니다. Watch에서는 숫자 입력, −·+ 버튼, 디지털 크라운을 쓸 수 있습니다. iPhone에서는 선택한 운동을 오늘 계획에 담거나 <a href="#ready">운동 준비</a>로 이동합니다. Watch에서는 선택한 날짜에 추가하거나 바로 준비 화면을 엽니다.</dd>
+      <dt id="ready">운동 준비 → 선택 사항인 몸 상태 입력 → 운동 시작</dt>
+      <dd>몸 상태와 뻐근한 부위를 선택하면 해당하는 대체 운동을 확인할 수 있습니다. 선택한 루틴으로 기존 운동 시작 화면에 진입합니다. 여기서 계단 운동을 시작하면 <a href="#stairs">구간 안내</a>가 열립니다.</dd>
+      <dt id="stairs">계단 20분 또는 25분 → 시작 → 구간 안내 → 종료</dt>
+      <dd>준비·집중·회복·마무리 구간에서 남은 시간과 목표 레벨을 확인합니다. 종료 후 요약에서 저장에 성공하면 해당 계획에 완료 기록이 연결됩니다. <a href="#history">최근 운동</a>에서 저장한 운동을 다시 열 수 있습니다.</dd>
+      <dt id="history">최근 운동 → 운동 선택 → 기록 상세</dt>
+      <dd>저장된 수치가 있으면 계단의 레벨, 달리기의 거리·페이스, 근력 운동의 세트·중량을 확인합니다. 상세에서 뒤로 가면 기록 목록으로 돌아옵니다.</dd>
+      <dt id="alert">Watch 조정 알림 → 기존 운동과 조정안 비교</dt>
+      <dd>알림 또는 운동 메뉴의 대기 중인 조정안을 열어 ‘조정안 적용’이나 ‘원래 계획 유지’를 선택합니다. 저장하면 처리 결과가 표시됩니다. 이미 처리됐거나 유효기간이 지난 제안을 열면 이용 가능 여부가 표시됩니다.</dd>
+    </dl>
+    <p><a href="weekly-workout-plan-w15.html">주간 운동 계획 레이아웃</a> · <a href="../../plans/2026-12-03-workout-menu-flow.md">구현 계획과 검증 기준</a></p>
+  </main>
+</body>
+</html>

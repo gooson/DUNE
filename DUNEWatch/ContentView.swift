@@ -4,18 +4,27 @@ import SwiftUI
 enum WatchRoute: Hashable {
     case quickStartAll
     case workoutPreview(WorkoutSessionTemplate)
+    case workoutMenu
+    case workoutRoutine(WorkoutMenuRoutine, UUID?)
+    case recentWorkouts
+    case workoutRecord(UUID)
+    case completedPlan(UUID)
+    case workoutAdjustment(UUID)
     case postureSettings
 }
 
 // WorkoutSessionTemplate needs Hashable for navigation value
 extension WorkoutSessionTemplate: Hashable {
     static func == (lhs: Self, rhs: Self) -> Bool {
-        lhs.name == rhs.name && lhs.entries.count == rhs.entries.count
+        lhs.name == rhs.name && lhs.entries.map(\.id) == rhs.entries.map(\.id)
+            && lhs.routine == rhs.routine && lhs.planEntryID == rhs.planEntryID
     }
 
     func hash(into hasher: inout Hasher) {
         hasher.combine(name)
-        hasher.combine(entries.count)
+        hasher.combine(entries.map(\.id))
+        hasher.combine(routine)
+        hasher.combine(planEntryID)
     }
 }
 
@@ -67,6 +76,18 @@ struct ContentView: View {
                     QuickStartAllExercisesView()
                 case .workoutPreview(let snapshot):
                     WorkoutPreviewView(snapshot: snapshot)
+                case .workoutMenu:
+                    WatchWorkoutMenuView()
+                case .workoutRoutine(let routine, let planEntryID):
+                    WatchRoutinePreparationView(routine: routine, planEntryID: planEntryID)
+                case .recentWorkouts:
+                    WatchRecentWorkoutsView()
+                case .workoutRecord(let id):
+                    WatchWorkoutRecordView(recordID: id)
+                case .completedPlan(let id):
+                    WatchCompletedPlanView(entryID: id)
+                case .workoutAdjustment(let id):
+                    WatchWorkoutAdjustmentView(adjustmentID: id)
                 case .postureSettings:
                     PostureMonitorSettingsView()
                 }
@@ -89,10 +110,15 @@ struct ContentView: View {
         .onChange(of: workoutManager.isSessionEnded) { _, ended in
             if !ended {
                 sessionEndDate = nil
+                routePendingAdjustmentIfPossible()
             }
+        }
+        .onChange(of: connectivity.workoutAdjustmentNavigationID) { _, _ in
+            routePendingAdjustmentIfPossible()
         }
         .task {
             await workoutManager.recoverSession()
+            routePendingAdjustmentIfPossible()
 #if DEBUG && targetEnvironment(simulator)
             if ProcessInfo.processInfo.arguments.contains("--ui-watch-direct-running") ||
                ProcessInfo.processInfo.arguments.contains("--ui-watch-direct-outdoor-running"),
@@ -103,5 +129,13 @@ struct ContentView: View {
             }
 #endif
         }
+    }
+
+    private func routePendingAdjustmentIfPossible() {
+        guard !workoutManager.isActive, !workoutManager.isSessionEnded,
+              let id = connectivity.workoutAdjustmentNavigationID else { return }
+        navigationPath = NavigationPath()
+        navigationPath.append(WatchRoute.workoutAdjustment(id))
+        connectivity.consumeWorkoutAdjustmentNavigation()
     }
 }

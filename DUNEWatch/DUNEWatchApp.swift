@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import UserNotifications
 
 @main
 struct DUNEWatchApp: App {
@@ -53,6 +54,7 @@ struct DUNEWatchApp: App {
 
     init() {
         _storeOpening = State(initialValue: Self.openStore())
+        UNUserNotificationCenter.current().delegate = WatchPlanNotificationDelegate.shared
     }
 
     /// Theme synced from iPhone via WatchConnectivity.
@@ -73,6 +75,8 @@ struct DUNEWatchApp: App {
                         if phase == .background { HealthStoreBackupPolicy.refresh(modelContainer) }
                     }
                     .onAppear {
+                        // Reopen saved workout links before plan sync can deliver a missing entry.
+                        _ = WorkoutPlanCompletionCoordinator.shared
                         connectivity.activate()
                         postureMonitor.startMonitoringIfEnabled()
                     }

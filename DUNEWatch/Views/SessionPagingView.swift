@@ -34,6 +34,11 @@ private struct CardioSessionPagingView: View {
                 ControlsView(showSkip: false)
                     .tag(CardioTab.controls)
 
+                if workoutManager.activeStairProgram != nil {
+                    WatchStairIntervalPage()
+                        .tag(CardioTab.stairInterval)
+                }
+
                 if isRunning {
                     CardioDistanceMetricsPage()
                         .tag(CardioTab.distanceMetrics)
@@ -143,7 +148,7 @@ private struct CardioSessionPagingView: View {
 
     private var effectiveSelection: Binding<CardioTab> {
         Binding(
-            get: { selectedTab ?? (isRunning ? .distanceMetrics : .mainMetrics) },
+            get: { selectedTab ?? (workoutManager.activeStairProgram != nil ? .stairInterval : isRunning ? .distanceMetrics : .mainMetrics) },
             set: { selectedTab = $0 }
         )
     }
@@ -191,6 +196,7 @@ private struct CardioSessionPagingView: View {
 
     private enum CardioTab {
         case controls
+        case stairInterval
         case distanceMetrics
         case mainMetrics
         case hrZone

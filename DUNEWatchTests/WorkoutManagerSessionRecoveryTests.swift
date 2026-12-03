@@ -92,6 +92,32 @@ struct WorkoutManagerSessionRecoveryTests {
         }
     }
 
+    @Test("A planned stair program and plan identity survive recovery")
+    func plannedStairProgram() throws {
+        try withRecoveryDefaults {
+            let entryID = UUID()
+            try storeSnapshot(startDate: start)
+            let original = try #require(UserDefaults.standard.data(forKey: recoveryKey))
+            var state = try #require(JSONSerialization.jsonObject(with: original) as? [String: Any])
+            state["activeStairProgram"] = StairIntervalProgram.twentyFiveMinutes.rawValue
+            state["menuRoutine"] = WorkoutMenuRoutine.stair25.rawValue
+            state["planEntryID"] = entryID.uuidString
+            UserDefaults.standard.set(try JSONSerialization.data(withJSONObject: state), forKey: recoveryKey)
+
+            let manager = WorkoutManager.shared
+            manager.restoreRecoveredSessionState(
+                .paused, at: start.addingTimeInterval(600),
+                configuration: configuration(.stairClimbing), startDate: start
+            )
+            #expect(manager.activeStairProgram == .twentyFiveMinutes)
+            #expect(manager.menuRoutine == .stair25)
+            #expect(manager.planEntryID == entryID)
+            let elapsed = manager.activeElapsedTime(at: start.addingTimeInterval(600))
+            #expect(manager.activeStairProgram?.phase(at: elapsed)?.kind == .work)
+        }
+    }
+
+
     @Test("A different workout's snapshot cannot restore its template or pause totals")
     func staleSnapshot() throws {
         try withRecoveryDefaults {

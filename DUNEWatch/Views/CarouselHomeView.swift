@@ -116,6 +116,15 @@ struct CarouselHomeView: View {
         .background { WatchWaveBackground() }
         .navigationTitle("DUNE")
         .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                NavigationLink(value: WatchRoute.workoutMenu) {
+                    Image(systemName: "calendar.badge.clock")
+                        .frame(minWidth: 44, minHeight: 44)
+                }
+                .accessibilityLabel("Workout Menu")
+                .accessibilityIdentifier("watch-workout-menu-open")
+                .buttonStyle(.plain)
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 NavigationLink(value: WatchRoute.postureSettings) {
                     Image(systemName: "gearshape")

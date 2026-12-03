@@ -46,6 +46,49 @@ struct WeeklyWorkoutPlanTests {
         #expect(plan.templateID(on: date, calendar: buddhist) == id)
     }
 
+    @Test("A preparation link expires when its plan entry changes or finishes")
+    func preparationLinkValidity() {
+        let day = WeeklyWorkoutPlan.dayKey(.now, calendar: .current)
+        var plan = WeeklyWorkoutPlan()
+        var entry = WeeklyWorkoutPlan.Entry(dayKey: day, routine: .stair20)
+        plan.put(entry)
+        #expect(plan.activeRoutineEntryID(entry.id, expectedRoutine: .stair20) == entry.id)
+
+        entry.routine = .stair25
+        plan.put(entry)
+        #expect(plan.activeRoutineEntryID(entry.id, expectedRoutine: .stair20) == nil)
+        #expect(plan.activeRoutineEntryID(entry.id, expectedRoutine: .stair25) == entry.id)
+
+        entry.completedRecordIDs = [UUID()]
+        plan.put(entry)
+        #expect(plan.activeRoutineEntryID(entry.id, expectedRoutine: .stair25) == nil)
+
+        entry.completedRecordIDs = []
+        entry.isDeleted = true
+        plan.put(entry)
+        #expect(plan.activeRoutineEntryID(entry.id, expectedRoutine: .stair25) == nil)
+    }
+
+    @Test("A template preview link expires when its plan entry finishes or is deleted")
+    func templatePreviewLinkValidity() {
+        var plan = WeeklyWorkoutPlan()
+        let templateID = UUID()
+        var entry = WeeklyWorkoutPlan.Entry(dayKey: WeeklyWorkoutPlan.dayKey(.now, calendar: .current), templateID: templateID)
+        plan.put(entry)
+        #expect(plan.activeTemplateEntryID(entry.id) == entry.id)
+        #expect(plan.activeTemplateEntryID(entry.id, expectedTemplateID: templateID) == entry.id)
+        #expect(plan.activeTemplateEntryID(entry.id, expectedTemplateID: UUID()) == nil)
+
+        entry.completedRecordIDs = [UUID()]
+        plan.put(entry)
+        #expect(plan.activeTemplateEntryID(entry.id) == nil)
+
+        entry.completedRecordIDs = []
+        entry.isDeleted = true
+        plan.put(entry)
+        #expect(plan.activeTemplateEntryID(entry.id) == nil)
+    }
+
 }
 
 @Suite("Workout plan widget publication")
@@ -73,4 +116,21 @@ struct WorkoutPlanWidgetTests {
         let invalid = WorkoutPlanWidgetPublisher.schedule(planData: Data([0xff]), templates: [], from: start, calendar: calendar)
         #expect(invalid.day(on: start, calendar: calendar) == .unverified)
     }
+    @Test("Routine, explicit rest and completion have distinct widget states")
+    func routineRestCompletion() throws {
+        let date = Date()
+        let nextDay = try #require(Calendar.current.date(byAdding: .day, value: 1, to: date))
+        var plan = WeeklyWorkoutPlan()
+        var entry = WeeklyWorkoutPlan.Entry(dayKey: WeeklyWorkoutPlan.dayKey(date, calendar: .current), routine: .stair20)
+        plan.put(entry)
+        plan.put(.init(dayKey: WeeklyWorkoutPlan.dayKey(nextDay, calendar: .current), isRestDay: true))
+        let scheduled = WorkoutPlanWidgetPublisher.schedule(plan: plan, templates: [], from: date)
+        #expect(scheduled.day(on: date) == .plannedRoutine(name: WorkoutMenuRoutine.stair20.title, minutes: 20))
+        #expect(scheduled.day(on: nextDay) == .restDay)
+        entry.completedRecordIDs = [UUID()]
+        plan.put(entry)
+        let completed = WorkoutPlanWidgetPublisher.schedule(plan: plan, templates: [], from: date)
+        #expect(completed.day(on: date) == .completed)
+    }
+
 }
