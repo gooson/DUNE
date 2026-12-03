@@ -61,6 +61,23 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         captureWorkoutMenu("Saved stair plan after relaunch")
     }
 
+    func testWorkoutMenuSetsAndClearsRestDayInKorean() {
+        var fresh = launchConfiguration
+        fresh.additionalArguments += ["--ui-reset-weekly-workout-plan", "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
+        launchApp(with: fresh)
+        navigateToActivity()
+        XCTAssertTrue(app.waitAndTapToolbarAction("activity-workout-menu"))
+        XCTAssertTrue(app.waitAndTap("workout-menu-week"))
+        let restDay = app.buttons["weekly-plan-rest-toggle"].firstMatch
+        XCTAssertTrue(restDay.waitForExistence(timeout: 8))
+        XCTAssertEqual(restDay.label, "휴식일로 지정")
+        restDay.tap()
+        XCTAssertEqual(restDay.label, "휴식일 해제")
+        captureWorkoutMenu("주간 계획에 지정한 휴식일")
+        restDay.tap()
+        XCTAssertEqual(restDay.label, "휴식일로 지정")
+    }
+
     func testTodayWorkoutMenuEntry() {
         var fresh = launchConfiguration
         fresh.initialTabSelectionArgument = "today"

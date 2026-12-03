@@ -123,7 +123,8 @@ struct WeeklyWorkoutPlanView: View {
                             .accessibilityIdentifier("weekly-plan-remove")
                     }
 
-                    Button(store.plan.isRestDay(on: selectedDate) ? "Clear Rest Day" : "Set Rest Day") {
+                    let restDayAction: LocalizedStringKey = store.plan.isRestDay(on: selectedDate) ? "Clear Rest Day" : "Set Rest Day"
+                    Button(restDayAction) {
                         do {
                             try store.setRestDay(!store.plan.isRestDay(on: selectedDate), on: selectedDate)
                         } catch WeeklyWorkoutPlanStore.Failure.dayHasWorkouts {
