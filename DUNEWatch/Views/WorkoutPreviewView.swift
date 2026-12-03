@@ -26,6 +26,14 @@ struct WorkoutPreviewView: View {
     /// Mutable copy of entries for pre-workout reordering (original template unchanged).
     @State private var reorderedEntries: [TemplateEntry]
 
+    private var activePlanEntryID: UUID? {
+        let plan = WeeklyWorkoutPlanStore.shared.plan
+        if let routine = snapshot.routine {
+            return plan.activeRoutineEntryID(snapshot.planEntryID, expectedRoutine: routine)
+        }
+        return plan.activeTemplateEntryID(snapshot.planEntryID)
+    }
+
     init(snapshot: WorkoutSessionTemplate) {
         self.snapshot = snapshot
         _reorderedEntries = State(initialValue: snapshot.entries)
@@ -276,7 +284,7 @@ struct WorkoutPreviewView: View {
                     initialIncline: isOutdoor ? nil : initialIncline,
                     stairProgram: snapshot.routine?.stairProgram,
                     menuRoutine: snapshot.routine,
-                    planEntryID: snapshot.planEntryID
+                    planEntryID: activePlanEntryID
                 )
                 WKInterfaceDevice.current().play(.success)
                 isStarting = false
@@ -527,19 +535,18 @@ struct WorkoutPreviewView: View {
         isStarting = true
         errorMessage = nil
 
-        let reorderedSnapshot = WorkoutSessionTemplate(
-            name: snapshot.name,
-            entries: reorderedEntries.map {
-                resolvedWatchEntry($0, exercise: connectivity.exerciseInfo(for: $0.exerciseDefinitionID))
-            },
-            procedureSetsByExerciseID: snapshot.procedureSetsByExerciseID,
-            routine: snapshot.routine,
-            planEntryID: snapshot.planEntryID
-        )
-
         Task {
             do {
                 try await workoutManager.requestAuthorization()
+                let reorderedSnapshot = WorkoutSessionTemplate(
+                    name: snapshot.name,
+                    entries: reorderedEntries.map {
+                        resolvedWatchEntry($0, exercise: connectivity.exerciseInfo(for: $0.exerciseDefinitionID))
+                    },
+                    procedureSetsByExerciseID: snapshot.procedureSetsByExerciseID,
+                    routine: snapshot.routine,
+                    planEntryID: activePlanEntryID
+                )
                 try await workoutManager.startQuickWorkout(with: reorderedSnapshot)
                 WKInterfaceDevice.current().play(.success)
                 isStarting = false

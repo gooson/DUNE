@@ -60,7 +60,7 @@ struct WorkoutPlanCompletionCoordinatorTests {
         let coordinator = WorkoutPlanCompletionCoordinator(store: store,
             fileURL: root.appending(path: "pending/pending-completions.json"))
         coordinator.submit(entryID: removed, recordIDs: [UUID()])
-        #expect(coordinator.errorMessage?.contains("removed") == true)
+        #expect(coordinator.errorMessage == String(localized: "Workout saved, but its planned session was removed."))
         coordinator.submit(entryID: active, recordIDs: [UUID()])
         #expect(coordinator.pending.isEmpty)
         #expect(store.plan.entries.first(where: { $0.id == active })?.isCompleted == true)

@@ -42,6 +42,40 @@ private struct WorkoutBackupWarningModifier: ViewModifier {
     @State private var expanded = false
     @AppStorage(WorkoutBackupWarning.key) private var hasWarning = false
 
+#if os(watchOS)
+    func body(content: Content) -> some View {
+        content.safeAreaInset(edge: .bottom, spacing: 0) {
+            if hasWarning {
+                Button { expanded = true } label: {
+                    Label("Apple Health backup incomplete", systemImage: "exclamationmark.icloud")
+                        .font(.footnote)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
+                        .frame(maxWidth: .infinity)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 4)
+                }
+                .buttonStyle(.plain)
+                .background(.regularMaterial)
+                .accessibilityIdentifier("workout-backup-incomplete")
+            }
+        }
+        .sheet(isPresented: $expanded) {
+            ScrollView {
+                VStack(spacing: 10) {
+                    Text("Apple Health backup incomplete")
+                        .font(.headline)
+                    Text("Some workout details are only on this device. Keep the original device and check the workout in DUNE.")
+                        .font(.caption)
+                    Button("Close") { expanded = false }
+                        .accessibilityIdentifier("workout-backup-close")
+                }
+                .multilineTextAlignment(.center)
+                .padding()
+            }
+        }
+    }
+#else
     func body(content: Content) -> some View {
         content.safeAreaInset(edge: .top) {
             if hasWarning {
@@ -58,4 +92,5 @@ private struct WorkoutBackupWarningModifier: ViewModifier {
             }
         }
     }
+#endif
 }

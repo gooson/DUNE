@@ -75,6 +75,8 @@ struct DUNEWatchApp: App {
                         if phase == .background { HealthStoreBackupPolicy.refresh(modelContainer) }
                     }
                     .onAppear {
+                        // Reopen saved workout links before plan sync can deliver a missing entry.
+                        _ = WorkoutPlanCompletionCoordinator.shared
                         connectivity.activate()
                         postureMonitor.startMonitoringIfEnabled()
                     }

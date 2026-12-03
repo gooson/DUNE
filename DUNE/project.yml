@@ -229,6 +229,7 @@ targets:
       - path: Domain/Models/WeeklyWorkoutPlan.swift
       - path: Domain/Models/WorkoutPlanAdjustment.swift
       - path: Data/Persistence/WeeklyWorkoutPlanStore.swift
+      - path: Data/Persistence/WorkoutPlanCompletionCoordinator.swift
       - path: Domain/Models/BodyPart.swift
       - path: Domain/Models/InjurySeverity.swift
       - path: Domain/Models/InjuryInfo.swift

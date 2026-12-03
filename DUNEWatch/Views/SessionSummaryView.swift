@@ -9,6 +9,7 @@ struct SessionSummaryView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
     @Query private var exerciseRecords: [ExerciseRecord]
+    @State private var completionCoordinator = WorkoutPlanCompletionCoordinator.shared
 
     let startDate: Date
     let endDate: Date
@@ -630,12 +631,12 @@ struct SessionSummaryView: View {
     private func completePlannedEntryIfNeeded() {
         guard let entryID = workoutManager.planEntryID, !savedRecords.isEmpty else { return }
         guard !workoutManager.isCardioMode || workoutManager.activeElapsedTime(at: endDate) >= 1 else { return }
-        do {
-            try WeeklyWorkoutPlanStore.shared.complete(entryID, recordIDs: savedRecords.map(\.id))
-            planCompletionError = nil
-        } catch {
-            planCompletionError = String(localized: "Workout saved, but the plan could not be updated.")
-        }
+        let recordIDs = savedRecords.map(\.id)
+        completionCoordinator.submit(entryID: entryID, recordIDs: recordIDs)
+        let entry = WeeklyWorkoutPlanStore.shared.plan.entries.first { $0.id == entryID && !$0.isDeleted }
+        let linked = entry.map { Set(recordIDs).isSubset(of: $0.completedRecordIDs) } ?? false
+        planCompletionError = linked ? nil : completionCoordinator.errorMessage
+            ?? String(localized: "Workout saved, but the plan could not be updated.")
     }
 
     /// Send the first backup after the effort prompt closes, so it includes the chosen rating.

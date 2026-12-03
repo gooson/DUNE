@@ -964,6 +964,7 @@ struct ActivityView: View {
     }
 
     private func startMenuTemplate(_ template: WorkoutTemplate, entryID: UUID?) {
+        let activeEntryID = weeklyPlanStore.plan.activeTemplateEntryID(entryID, expectedTemplateID: template.id)
         let entries = template.exerciseEntries
         guard !entries.isEmpty else { return }
         if entries.count == 1 {
@@ -972,17 +973,18 @@ struct ActivityView: View {
                 return
             }
             exerciseStartConfiguration = ExerciseStartConfiguration(exercise: definition,
-                                                                   templateEntry: entries[0], planEntryID: entryID)
+                                                                   templateEntry: entries[0], planEntryID: activeEntryID)
             return
         }
         // Multi-exercise templates continue through the established template container.
         startFromTemplate(template)
-        if let entryID, let templateConfig {
-            templatePlanLink.register(configID: templateConfig.id, entryID: entryID)
+        if let activeEntryID, let templateConfig {
+            templatePlanLink.register(configID: templateConfig.id, entryID: activeEntryID)
         }
     }
 
     private func startMenuRoutine(_ routine: WorkoutMenuRoutine, entryID: UUID?) {
+        let activeEntryID = weeklyPlanStore.plan.activeRoutineEntryID(entryID, expectedRoutine: routine)
         let definitions = routine.exerciseIDs.compactMap { library.exercise(byID: $0) }
         guard definitions.count == routine.exerciseIDs.count, !definitions.isEmpty else {
             AppLogger.exercise.warning("[WorkoutMenu] Routine exercises unavailable for \(routine.rawValue)")
@@ -991,7 +993,7 @@ struct ActivityView: View {
         }
         if definitions.count == 1 {
             exerciseStartConfiguration = ExerciseStartConfiguration(
-                exercise: definitions[0], routine: routine, planEntryID: entryID
+                exercise: definitions[0], routine: routine, planEntryID: activeEntryID
             )
             return
         }
@@ -1010,7 +1012,7 @@ struct ActivityView: View {
             exercises: definitions,
             templateEntries: entries
         )
-        if let entryID { templatePlanLink.register(configID: config.id, entryID: entryID) }
+        if let activeEntryID { templatePlanLink.register(configID: config.id, entryID: activeEntryID) }
         templateConfig = config
     }
 

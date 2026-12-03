@@ -164,7 +164,11 @@ final class WatchConnectivityManager: NSObject {
 
     private func receiveWeeklyWorkoutPlan(_ data: Data?) {
         guard let data else { return }
-        do { try WeeklyWorkoutPlanStore.shared.merge(data); refreshWorkoutAdjustments() }
+        do {
+            try WeeklyWorkoutPlanStore.shared.merge(data)
+            WorkoutPlanCompletionCoordinator.shared.retry()
+            refreshWorkoutAdjustments()
+        }
         catch { Self.logger.error("Could not save paired workout plan: \(error.localizedDescription, privacy: .public)") }
     }
 

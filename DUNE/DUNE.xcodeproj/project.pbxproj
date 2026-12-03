@@ -504,6 +504,7 @@
 		4CD279450C2CB036F5ED8D99 /* HeartRateZone+View.swift in Sources */ = {isa = PBXBuildFile; fileRef = C768061C823D17FF9F23E57B /* HeartRateZone+View.swift */; };
 		4CD3CF43E0FD1A2FCBF66425 /* HealthQueryRecordDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87D746B3F6AEC338594538AA /* HealthQueryRecordDetailView.swift */; };
 		4CE8675726FAABEB6A7B641F /* WeeklyWorkoutPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53E626F8EEC308E4A6A42163 /* WeeklyWorkoutPlan.swift */; };
+		4CFC5897CFDEEAE144A3AD5C /* WorkoutPlanCompletionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACC4A2884DB87B1D06F15E9 /* WorkoutPlanCompletionCoordinator.swift */; };
 		4D74E7852FD8B18E48667B91 /* TrainingReadiness+View.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67FD8D7F7DA368FF8FACDBB3 /* TrainingReadiness+View.swift */; };
 		4DC6447FF34162AE545D2B99 /* InfoSheetHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15DC9AFE33CEA1E8EFA52F3C /* InfoSheetHelpers.swift */; };
 		4E17DB0F16138434004B0364 /* PersonalRecordService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 149A199F3C1C9D57D9D0B2FE /* PersonalRecordService.swift */; };
@@ -6838,6 +6839,7 @@
 				5AF8A22A221B90CFFC986782 /* WorkoutMode.swift in Sources */,
 				5F115F239ACCF196483F0071 /* WorkoutPlaceMetadataWrite.swift in Sources */,
 				B1D6DE4C2DA70E24C1CB8BCB /* WorkoutPlanAdjustment.swift in Sources */,
+				4CFC5897CFDEEAE144A3AD5C /* WorkoutPlanCompletionCoordinator.swift in Sources */,
 				483EFF17D10CFCB0DBE2F56C /* WorkoutPreviewView.swift in Sources */,
 				0A431D0E639629413632A742 /* WorkoutProgressionService.swift in Sources */,
 				D4514281191F418BE63D617F /* WorkoutRouteRecorder.swift in Sources */,

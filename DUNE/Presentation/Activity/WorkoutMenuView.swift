@@ -98,16 +98,18 @@ struct WorkoutMenuView: View {
                             }
                         }
                         .accessibilityIdentifier("workout-menu-planned-\(entry.id)")
-                    } else if let templateID = entry.templateID,
-                              let template = templates.first(where: { $0.id == templateID }) {
+                    } else if let templateID = entry.templateID {
+                        let template = templates.first(where: { $0.id == templateID })
                         if entry.isCompleted {
                             NavigationLink {
                                 completedHistory(for: entry)
-                            } label: { plannedRow(title: template.name, completed: true) }
-                        } else {
+                            } label: { plannedRow(title: template?.name ?? String(localized: "Template unavailable"), completed: true) }
+                        } else if let template {
                             Button {
                                 onStartTemplate(template, entry.id)
                             } label: { plannedRow(title: template.name, completed: false) }
+                        } else {
+                            Text("Template unavailable").foregroundStyle(.secondary)
                         }
                     }
                 }
@@ -163,6 +165,7 @@ struct WorkoutMenuView: View {
 
 private struct WorkoutTimeFinderView: View {
     @State private var minutesText = "27"
+    @FocusState private var editingMinutes: Bool
     @State private var searchedMinutes: Int?
     @State private var planStore = WeeklyWorkoutPlanStore.shared
     @State private var errorMessage: String?
@@ -174,12 +177,31 @@ private struct WorkoutTimeFinderView: View {
     var body: some View {
         Form {
             Section("Available Time") {
-                TextField("Minutes", text: $minutesText)
-                    .keyboardType(.numberPad)
-                    .accessibilityIdentifier("workout-menu-minutes")
+                HStack {
+                    TextField("Minutes", text: $minutesText)
+                        .keyboardType(.numberPad)
+                        .focused($editingMinutes)
+                        .accessibilityIdentifier("workout-menu-minutes")
+                    if editingMinutes && !minutesText.isEmpty {
+                        Button {
+                            minutesText = ""
+                        } label: {
+                            Image(systemName: "xmark.circle.fill")
+                                .foregroundStyle(.secondary)
+                                .frame(minWidth: 44, minHeight: 44)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Clear")
+                        .accessibilityIdentifier("workout-menu-minutes-clear")
+                    }
+                }
                 Button("Show Workouts") {
                     searchedMinutes = WorkoutMenuRoutine.parseMinutes(minutesText)
-                    if searchedMinutes == nil { errorMessage = String(localized: "Enter at least one minute.") }
+                    if searchedMinutes != nil {
+                        editingMinutes = false
+                    } else {
+                        errorMessage = String(localized: "Enter at least one minute.")
+                    }
                 }
                 .accessibilityIdentifier("workout-menu-find")
             }
@@ -261,6 +283,7 @@ struct WorkoutReadyView: View {
     @State private var planStore = WeeklyWorkoutPlanStore.shared
     @State private var didAddToPlan = false
     @State private var savedPlanEntryID: UUID?
+    @State private var linkedRoutine: WorkoutMenuRoutine
     @State private var saveError: String?
 
     let originalRoutine: WorkoutMenuRoutine
@@ -276,6 +299,7 @@ struct WorkoutReadyView: View {
          onStart: @escaping (WorkoutMenuRoutine, UUID?) -> Void) {
         originalRoutine = routine
         _selectedRoutine = State(initialValue: routine)
+        _linkedRoutine = State(initialValue: routine)
         self.readiness = readiness
         self.planEntryID = planEntryID
         self.canAddToPlan = canAddToPlan
@@ -344,7 +368,8 @@ struct WorkoutReadyView: View {
                 if canAddToPlan {
                     Button("Add to Today's Plan") {
                         do {
-                            if let existing = savedPlanEntryID ?? planEntryID
+                            if let existing = planStore.plan.activeRoutineEntryID(savedPlanEntryID ?? planEntryID,
+                                                                                  expectedRoutine: linkedRoutine)
                                 ?? planStore.plan.items(on: .now).first(where: { $0.routine == selectedRoutine && !$0.isCompleted })?.id {
                                 savedPlanEntryID = existing
                             } else {
@@ -355,6 +380,7 @@ struct WorkoutReadyView: View {
                                 try planStore.chooseRoutine(selectedRoutine, for: savedPlanEntryID)
                             }
                             if let savedPlanEntryID { onPlanAdded?(selectedRoutine, savedPlanEntryID) }
+                            linkedRoutine = selectedRoutine
                             didAddToPlan = true
                         } catch {
                             saveError = String(localized: "Could not save the plan. Please try again.")
@@ -365,7 +391,8 @@ struct WorkoutReadyView: View {
                     if didAddToPlan { Text("Added to today's plan.").foregroundStyle(.secondary) }
                 }
                 Button("Continue to Workout Start") {
-                    let activeEntryID = savedPlanEntryID ?? planEntryID
+                    let activeEntryID = planStore.plan.activeRoutineEntryID(savedPlanEntryID ?? planEntryID,
+                                                                            expectedRoutine: linkedRoutine)
                     if let activeEntryID,
                        planStore.plan.entries.first(where: { $0.id == activeEntryID })?.routine != selectedRoutine {
                         do { try planStore.chooseRoutine(selectedRoutine, for: activeEntryID) }
@@ -374,6 +401,7 @@ struct WorkoutReadyView: View {
                             return
                         }
                     }
+                    if activeEntryID != nil { linkedRoutine = selectedRoutine }
                     onStart(selectedRoutine, activeEntryID)
                 }
                     .buttonStyle(.borderedProminent)

@@ -12,10 +12,8 @@ struct WatchWorkoutMenuView: View {
     @State private var minuteText = "27"
     @State private var errorMessage: String?
     @State private var minuteError: String?
+    @State private var showsAllTimeMatches = false
     @State private var selectedPlanDate = Date()
-    @State private var addedEntryID: UUID?
-    @State private var addedRoutine: WorkoutMenuRoutine?
-    @State private var addedDate: Date?
     @State private var alertsStatus: UNAuthorizationStatus?
     @FocusState private var crownFocused: Bool
 
@@ -23,6 +21,107 @@ struct WatchWorkoutMenuView: View {
 
     var body: some View {
         List {
+            Section("Available Time") {
+                HStack {
+                    Button { setMinutes(max(budgetMinutes - 1, 1)) } label: { Image(systemName: "minus") }
+                        .accessibilityIdentifier("watch-menu-minutes-minus")
+                    TextField("Minutes", text: $minuteText)
+                        .multilineTextAlignment(.center)
+                        .onSubmit { applyMinuteText() }
+                        .onChange(of: minuteText) { _, newValue in
+                            if let parsed = WorkoutMenuRoutine.parseMinutes(newValue) {
+                                budgetMinutes = parsed
+                                minuteError = nil
+                            } else {
+                                minuteError = String(localized: "Enter a whole number greater than 0.")
+                            }
+                        }
+                        .accessibilityIdentifier("watch-menu-minutes-input")
+                    Button { if budgetMinutes < Int.max { setMinutes(budgetMinutes + 1) } } label: { Image(systemName: "plus") }
+                        .accessibilityIdentifier("watch-menu-minutes-plus")
+                }
+                .buttonStyle(.bordered)
+                .focusable()
+                .focused($crownFocused)
+                .digitalCrownRotation($crownPosition, from: -1_000_000, through: 1_000_000, by: 1, sensitivity: .medium)
+                .onChange(of: crownPosition) { oldValue, newValue in
+                    let ticks = Int((newValue - oldValue).rounded())
+                    guard ticks != 0 else { return }
+                    if ticks > 0 {
+                        budgetMinutes = budgetMinutes > Int.max - ticks ? Int.max : budgetMinutes + ticks
+                    } else {
+                        budgetMinutes = max(1, budgetMinutes + ticks)
+                    }
+                    minuteText = String(budgetMinutes)
+                    minuteError = nil
+                }
+
+                DatePicker("Plan for", selection: $selectedPlanDate, displayedComponents: .date)
+                    .accessibilityIdentifier("watch-menu-plan-date")
+
+                Button("Find Workouts") { applyMinuteText() }
+                    .accessibilityIdentifier("watch-menu-find")
+
+                if let minuteError {
+                    Text(minuteError)
+                        .font(.caption2)
+                        .foregroundStyle(.orange)
+                        .accessibilityIdentifier("watch-menu-minute-error")
+                }
+
+                if minuteError == nil {
+                  Text("\(budgetMinutes) min available")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                  if WorkoutMenuRoutine.fitting(minutes: budgetMinutes).isEmpty {
+                      Text("No workout fits this time.")
+                          .foregroundStyle(.secondary)
+                          .accessibilityIdentifier("watch-menu-no-match")
+                  }
+
+                  let matches = WorkoutMenuRoutine.fitting(minutes: budgetMinutes)
+                  ForEach(matches.prefix(showsAllTimeMatches ? matches.count : 2)) { routine in
+                    let entry = planStore.plan.items(on: selectedPlanDate).first { $0.routine == routine && !$0.isCompleted }
+                    NavigationLink(value: WatchRoute.workoutRoutine(routine, entry?.id)) {
+                        VStack(alignment: .leading) {
+                            Text(routine.title)
+                            Text("\(routine.minutes) min")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                            Text("\(budgetMinutes - routine.minutes) min left")
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                                .accessibilityIdentifier("watch-menu-left-\(routine.rawValue)")
+                        }
+                    }
+                    .accessibilityIdentifier("watch-menu-result-\(routine.rawValue)")
+                    .accessibilityValue("\(budgetMinutes - routine.minutes) min left")
+                    if let entry {
+                        Label {
+                            Text("Added to \(selectedPlanDate.formatted(date: .abbreviated, time: .omitted))")
+                        } icon: {
+                            Image(systemName: "checkmark.circle")
+                        }
+                        .accessibilityIdentifier("watch-menu-saved-\(routine.rawValue)")
+                        NavigationLink(value: WatchRoute.workoutRoutine(routine, entry.id)) {
+                            Label("Prepare Added Workout", systemImage: "play.fill")
+                        }
+                        .accessibilityIdentifier("watch-menu-prepare-\(routine.rawValue)")
+                    } else {
+                        Button("Add to Plan") {
+                            do { _ = try planStore.add(routine, on: selectedPlanDate) }
+                            catch { errorMessage = String(localized: "The workout plan could not be saved.") }
+                        }
+                        .accessibilityIdentifier("watch-menu-add-\(routine.rawValue)")
+                    }
+                  }
+                  if matches.count > 2 && !showsAllTimeMatches {
+                      Button("See All") { showsAllTimeMatches = true }
+                          .accessibilityIdentifier("watch-menu-see-all")
+                  }
+                }
+            }
+
             Section("Today") {
                 if let adjustment = connectivity.pendingWorkoutAdjustment {
                     NavigationLink(value: WatchRoute.workoutAdjustment(adjustment.id)) {
@@ -64,104 +163,6 @@ struct WatchWorkoutMenuView: View {
                     Label("Recent Workouts", systemImage: "clock.arrow.circlepath")
                 }
                 .accessibilityIdentifier("watch-menu-recent")
-            }
-
-            Section("Available Time") {
-                DatePicker("Plan for", selection: $selectedPlanDate, displayedComponents: .date)
-                    .accessibilityIdentifier("watch-menu-plan-date")
-                HStack {
-                    Button { setMinutes(max(budgetMinutes - 1, 1)) } label: { Image(systemName: "minus") }
-                        .accessibilityIdentifier("watch-menu-minutes-minus")
-                    TextField("Minutes", text: $minuteText)
-                        .multilineTextAlignment(.center)
-                        .onSubmit { applyMinuteText() }
-                        .onChange(of: minuteText) { _, newValue in
-                            if let parsed = WorkoutMenuRoutine.parseMinutes(newValue) {
-                                budgetMinutes = parsed
-                                minuteError = nil
-                            } else {
-                                minuteError = String(localized: "Enter a whole number greater than 0.")
-                            }
-                        }
-                        .accessibilityIdentifier("watch-menu-minutes-input")
-                    Button { if budgetMinutes < Int.max { setMinutes(budgetMinutes + 1) } } label: { Image(systemName: "plus") }
-                        .accessibilityIdentifier("watch-menu-minutes-plus")
-                }
-                .buttonStyle(.bordered)
-                .focusable()
-                .focused($crownFocused)
-                .digitalCrownRotation($crownPosition, from: -1_000_000, through: 1_000_000, by: 1, sensitivity: .medium)
-                .onChange(of: crownPosition) { oldValue, newValue in
-                    let ticks = Int((newValue - oldValue).rounded())
-                    guard ticks != 0 else { return }
-                    if ticks > 0 {
-                        budgetMinutes = budgetMinutes > Int.max - ticks ? Int.max : budgetMinutes + ticks
-                    } else {
-                        budgetMinutes = max(1, budgetMinutes + ticks)
-                    }
-                    minuteText = String(budgetMinutes)
-                    minuteError = nil
-                }
-
-                Button("Find Workouts") { applyMinuteText() }
-                    .accessibilityIdentifier("watch-menu-find")
-
-                if let minuteError {
-                    Text(minuteError)
-                        .font(.caption2)
-                        .foregroundStyle(.orange)
-                        .accessibilityIdentifier("watch-menu-minute-error")
-                }
-
-                if minuteError == nil {
-                  Text("\(budgetMinutes) min available")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                  if WorkoutMenuRoutine.fitting(minutes: budgetMinutes).isEmpty {
-                      Text("No workout fits this time.")
-                          .foregroundStyle(.secondary)
-                          .accessibilityIdentifier("watch-menu-no-match")
-                  }
-
-                  ForEach(WorkoutMenuRoutine.fitting(minutes: budgetMinutes).prefix(2)) { routine in
-                    NavigationLink(value: WatchRoute.workoutRoutine(routine, nil)) {
-                        VStack(alignment: .leading) {
-                            Text(routine.title)
-                            Text("\(routine.minutes) min")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                            Text("\(budgetMinutes - routine.minutes) min left")
-                                .font(.caption2)
-                                .foregroundStyle(.secondary)
-                                .accessibilityIdentifier("watch-menu-left-\(routine.rawValue)")
-                        }
-                    }
-                    .accessibilityIdentifier("watch-menu-result-\(routine.rawValue)")
-                    .accessibilityValue("\(budgetMinutes - routine.minutes) min left")
-                    Button("Add to Plan") {
-                        do {
-                            addedEntryID = try planStore.add(routine, on: selectedPlanDate)
-                            addedRoutine = routine
-                            addedDate = selectedPlanDate
-                        }
-                        catch { errorMessage = String(localized: "The workout plan could not be saved.") }
-                    }
-                    .disabled(addedRoutine == routine && addedDate.map { Calendar.current.isDate($0, inSameDayAs: selectedPlanDate) } == true)
-                    .accessibilityIdentifier("watch-menu-add-\(routine.rawValue)")
-                  }
-                }
-                if let addedEntryID {
-                    Text("Added to \((addedDate ?? selectedPlanDate).formatted(date: .abbreviated, time: .omitted))")
-                        .foregroundStyle(.green)
-                        .accessibilityIdentifier("watch-menu-add-confirmation")
-                        .accessibilityValue(addedRoutine?.title ?? "")
-                    if let addedRoutine {
-                        NavigationLink(value: WatchRoute.workoutRoutine(addedRoutine, addedEntryID)) {
-                            Label("Prepare Added Workout", systemImage: "play.fill")
-                        }
-                        .accessibilityIdentifier("watch-menu-prepare-added")
-                    }
-                }
             }
             if alertsStatus == .notDetermined {
                 Button("Enable Plan Change Alerts") {
@@ -348,6 +349,10 @@ struct WatchRoutinePreparationView: View {
         useAlternative ? checkInAlternative ?? plannedChoice : plannedChoice
     }
 
+    private var activePlanEntryID: UUID? {
+        planStore.plan.activeRoutineEntryID(planEntryID, expectedRoutine: committedRoutine ?? routine)
+    }
+
     private var snapshot: WorkoutSessionTemplate {
         let entries = selectedRoutine.exerciseIDs.map { id in
             let info = connectivity.exerciseInfo(for: id)
@@ -363,7 +368,7 @@ struct WatchRoutinePreparationView: View {
             )
         }
         return WorkoutSessionTemplate(name: selectedRoutine.title, entries: entries,
-                                      routine: selectedRoutine, planEntryID: planEntryID)
+                                      routine: selectedRoutine, planEntryID: activePlanEntryID)
     }
 
     var body: some View {
@@ -422,8 +427,9 @@ struct WatchRoutinePreparationView: View {
                     .accessibilityIdentifier("watch-preworkout-alternative")
                 }
             }
-            if let planEntryID, selectedRoutine != (committedRoutine ?? routine) {
+            if let planEntryID = activePlanEntryID, selectedRoutine != (committedRoutine ?? routine) {
                 Button("Apply Choice to Plan") {
+                    guard activePlanEntryID == planEntryID else { return }
                     do {
                         try planStore.chooseRoutine(selectedRoutine, for: planEntryID)
                         committedRoutine = selectedRoutine

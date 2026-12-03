@@ -126,6 +126,7 @@ struct ExerciseListSection: View {
                 style: rowStyle,
                 rewardEvents: item.matchingRewardEvents(in: rewardEvents)
             )
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("activity-recent-workout-\(item.id)")

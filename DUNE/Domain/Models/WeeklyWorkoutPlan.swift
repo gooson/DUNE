@@ -35,6 +35,21 @@ struct WeeklyWorkoutPlan: Codable, Equatable, Sendable {
 
     func recommendation(for entryID: UUID) -> WorkoutPlanRecommendation? { recommendations[entryID.uuidString] }
 
+    func activeRoutineEntryID(_ id: UUID?, expectedRoutine: WorkoutMenuRoutine) -> UUID? {
+        guard let id, entries.contains(where: {
+            $0.id == id && !$0.isDeleted && !$0.isRestDay && !$0.isCompleted && $0.routine == expectedRoutine
+        }) else { return nil }
+        return id
+    }
+
+    func activeTemplateEntryID(_ id: UUID?, expectedTemplateID: UUID? = nil) -> UUID? {
+        guard let id, entries.contains(where: {
+            $0.id == id && !$0.isDeleted && !$0.isRestDay && !$0.isCompleted
+                && $0.templateID != nil && (expectedTemplateID == nil || $0.templateID == expectedTemplateID)
+        }) else { return nil }
+        return id
+    }
+
     var assignments: [String: UUID] {
         var result: [String: UUID] = [:]
         for entry in entries.sorted(by: Self.entryOrder) where !entry.isDeleted && !entry.isRestDay && !entry.isCompleted {

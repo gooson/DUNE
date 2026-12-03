@@ -115,12 +115,18 @@ struct WeeklyWorkoutPlanView: View {
                                     }
                                     .accessibilityIdentifier("weekly-plan-selected-template")
                                 }
+                            } else if entry.isCompleted {
+                                NavigationLink { completedHistory(for: entry) } label: {
+                                    Label("Template unavailable", systemImage: "checkmark.circle.fill")
+                                }
                             } else {
                                 Text("Template unavailable").foregroundStyle(.secondary)
                             }
                         }
-                        Button("Remove from Plan", role: .destructive) { perform { try store.remove(entry.id) } }
-                            .accessibilityIdentifier("weekly-plan-remove")
+                        if !entry.isRestDay {
+                            Button("Remove from Plan", role: .destructive) { perform { try store.remove(entry.id) } }
+                                .accessibilityIdentifier("weekly-plan-remove")
+                        }
                     }
 
                     let restDayAction: LocalizedStringKey = store.plan.isRestDay(on: selectedDate) ? "Clear Rest Day" : "Set Rest Day"

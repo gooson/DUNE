@@ -425,6 +425,7 @@ struct ExerciseView: View {
     }
 
     private func startPlannedTemplate(_ template: WorkoutTemplate, entryID: UUID) {
+        let activeEntryID = WeeklyWorkoutPlanStore.shared.plan.activeTemplateEntryID(entryID, expectedTemplateID: template.id)
         let entries = template.exerciseEntries
         guard !entries.isEmpty else { return }
         if entries.count == 1 {
@@ -432,23 +433,24 @@ struct ExerciseView: View {
                 templateLaunchError = String(localized: "This template exercise is unavailable. Check the template before starting.")
                 return
             }
-            presentExerciseStart(exercise, templateEntry: entries[0], planEntryID: entryID)
+            presentExerciseStart(exercise, templateEntry: entries[0], planEntryID: activeEntryID)
             return
         }
         startFromTemplate(template)
         if let templateConfig {
-            templatePlanLink.register(configID: templateConfig.id, entryID: entryID)
+            if let activeEntryID { templatePlanLink.register(configID: templateConfig.id, entryID: activeEntryID) }
         }
     }
 
     private func startPlannedRoutine(_ routine: WorkoutMenuRoutine, entryID: UUID) {
+        let activeEntryID = WeeklyWorkoutPlanStore.shared.plan.activeRoutineEntryID(entryID, expectedRoutine: routine)
         let exercises = routine.exerciseIDs.compactMap { library.exercise(byID: $0) }
         guard exercises.count == routine.exerciseIDs.count, !exercises.isEmpty else {
             templateLaunchError = String(localized: "Some workout exercises are unavailable. Choose another workout.")
             return
         }
         if exercises.count == 1 {
-            presentExerciseStart(exercises[0], routine: routine, planEntryID: entryID)
+            presentExerciseStart(exercises[0], routine: routine, planEntryID: activeEntryID)
             return
         }
         let entries = exercises.map { exercise in
@@ -460,7 +462,7 @@ struct ExerciseView: View {
         }
         let config = TemplateWorkoutConfig(templateName: routine.title,
                                            exercises: exercises, templateEntries: entries)
-        templatePlanLink.register(configID: config.id, entryID: entryID)
+        if let activeEntryID { templatePlanLink.register(configID: config.id, entryID: activeEntryID) }
         templateConfig = config
     }
 
