@@ -12,9 +12,9 @@ import tempfile
 from pathlib import Path
 
 
-COUNT = re.compile(r"Executed (\d+) tests?, with (?:(\d+) tests? skipped and )?(\d+) failures?")
-CASE = re.compile(r"Test Case '-\[([A-Za-z_][\w]*)\.([A-Za-z_][\w]*) ([A-Za-z_][\w]*)\]' passed")
-ALT_CASE = re.compile(r"Test Case '([A-Za-z_][\w]*)\.([A-Za-z_][\w]*)\.([A-Za-z_][\w]*)\(\)' passed")
+COUNT = re.compile(r"Executed (\d+) tests?, with (?:(\d+) tests? skipped and )?(\d+) failures?\b")
+CASE = re.compile(r"Test Case '-\[([A-Za-z_][\w]*)\.([A-Za-z_][\w]*) ([A-Za-z_][\w]*)\]' passed\b")
+ALT_CASE = re.compile(r"Test Case '([A-Za-z_][\w]*)\.([A-Za-z_][\w]*)\.([A-Za-z_][\w]*)\(\)' passed\b")
 ERROR = re.compile(r"(?:^|\s)(?:error:|Testing failed:|Test Case .* failed|Test .* failed|\*\* TEST FAILED \*\*|Assertion Failure|failed - )", re.IGNORECASE)
 MAX_FAILURES = 12
 MAX_LINE_LENGTH = 300
@@ -55,10 +55,11 @@ def read_log(path: Path, target: str) -> tuple[tuple[int, int, int] | None, set[
     with path.open(encoding="utf-8", errors="replace") as log:
         for line_number, raw in enumerate(log, 1):
             line = raw.strip()
-            match = COUNT.search(line)
+            # XCTest records begin the stripped line, even in mixed app and test output.
+            match = COUNT.match(line)
             if match:
                 count = (int(match.group(1)), int(match.group(2) or 0), int(match.group(3)))
-            case = CASE.search(line) or ALT_CASE.search(line)
+            case = CASE.match(line) or ALT_CASE.match(line)
             if case and case.group(1) == target:
                 cases.add(f"{target}/{case.group(2)}/{case.group(3)}")
             if ERROR.search(line):
