@@ -1,7 +1,7 @@
 ---
 topic: simulator-lock-audit
 date: 2026-12-03
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - docs/solutions/testing/2026-10-30-audited-prestart-simulator-lock-deferral.md
