@@ -28,15 +28,15 @@ final class CardioWorkoutDetailUITests: ActivityExerciseSeededUITestBaseCase {
         XCTAssertTrue(split.label.contains("1 km"))
         XCTAssertTrue(split.label.contains("/km"))
         let detail = item("healthkit-workout-detail-screen")
+        let disclosure = app.buttons["cardio-detail-button-segments"].firstMatch
         let wide = item("cardio-detail-segments-wide")
         let compact = item("cardio-detail-segments-compact")
-        if detail.frame.width >= 410 {
-            XCTAssertTrue(wide.exists && !compact.exists)
-        } else if detail.frame.width <= 401 {
-            XCTAssertTrue(compact.exists && !wide.exists)
-        } else {
-            XCTAssertNotEqual(wide.exists, compact.exists)
-        }
+        // The disclosure shares the table's content width, including in Duo sheets with side controls.
+        let contentWidth = disclosure.frame.width
+        XCTAssertGreaterThan(contentWidth, 0)
+        let expectsColumns = contentWidth >= 350
+        XCTAssertEqual(wide.exists, expectsColumns, "Card content width: \(contentWidth) pt")
+        XCTAssertEqual(compact.exists, !expectsColumns, "Card content width: \(contentWidth) pt")
         let layoutName = wide.exists ? "wide" : "compact"
         let table = wide.exists ? wide : compact
         XCTAssertGreaterThanOrEqual(split.frame.minX, detail.frame.minX + 16)
@@ -51,7 +51,6 @@ final class CardioWorkoutDetailUITests: ActivityExerciseSeededUITestBaseCase {
         addScreenshotAttachment(named: "W28-running-intervals-\(layoutName)")
         VisualAudit.capture("W28 running intervals \(layoutName)")
 
-        let disclosure = app.buttons["cardio-detail-button-segments"].firstMatch
         for _ in 0..<8 where !(disclosure.exists && disclosure.isHittable) {
             detailScroll.swipeDown(velocity: .slow)
         }
