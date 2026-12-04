@@ -16201,6 +16201,23 @@
         }
       }
     },
+    "Days with records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録のある日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록이 있는 날"
+          }
+        }
+      }
+    },
     "Days without records are left blank." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -23923,6 +23940,23 @@
         }
       }
     },
+    "Health data unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ヘルスケアデータを利用できません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "건강 데이터를 사용할 수 없어요."
+          }
+        }
+      }
+    },
     "Health Data Unavailable" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -25260,6 +25294,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "시간별 초미세먼지"
+          }
+        }
+      }
+    },
+    "Hourly snapshot" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "時間別スナップショット"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시간별 스냅샷"
           }
         }
       }
@@ -33219,6 +33270,23 @@
         }
       }
     },
+    "Next month" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "翌月"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다음 달"
+          }
+        }
+      }
+    },
     "Next period" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -39389,6 +39457,23 @@
         }
       }
     },
+    "Previous month" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前の月"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 달"
+          }
+        }
+      }
+    },
     "Previous period" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -43456,6 +43541,23 @@
         }
       }
     },
+    "Return to today" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日に戻る"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘로 돌아가기"
+          }
+        }
+      }
+    },
     "Return to training gradually when recovered" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -45563,6 +45665,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "주요 근육을 하나 이상 선택해주세요"
+          }
+        }
+      }
+    },
+    "Select date" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日付を選択"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "날짜 선택"
           }
         }
       }
@@ -48939,6 +49058,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "일부 건강 데이터를 새로 불러오지 못했어요. 확인 가능한 컨디션 점수를 표시해요."
+          }
+        }
+      }
+    },
+    "Some records could not be loaded." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一部の記録を読み込めませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일부 기록을 불러오지 못했어요."
           }
         }
       }
@@ -57413,6 +57549,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "완료한 운동 보기"
+          }
+        }
+      }
+    },
+    "View date" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択した日を表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택한 날짜 보기"
           }
         }
       }

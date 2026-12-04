@@ -443,7 +443,8 @@ enum SimulatorAdvancedMockDataProvider {
             )
         }
         let snapshot = buildSharedHealthSnapshot(referenceDate: referenceDate)
-        var workouts = buildWorkouts(referenceDate: referenceDate)
+        var workouts = ProcessInfo.processInfo.arguments.contains("--ui-today-date-history-fixture")
+            ? [] : buildWorkouts(referenceDate: referenceDate)
         #if DEBUG && targetEnvironment(simulator)
         if ProcessInfo.processInfo.arguments.contains("--uitesting"),
            let index = ProcessInfo.processInfo.arguments.firstIndex(of: "--ui-t06-metric"),
@@ -544,6 +545,7 @@ enum SimulatorAdvancedMockDataProvider {
             sleepOffsets = nil
         }
         let sleepDailyDurations: [SharedHealthSnapshot.SleepDailyDuration] = ProcessInfo.processInfo.arguments.contains("--ui-test-no-sleep-trend") ? [] : (0..<30).compactMap { offset in
+            if ProcessInfo.processInfo.arguments.contains("--ui-today-date-history-fixture"), offset != 1 { return nil }
             if readinessDateFixture && offset < 3 { return nil }
             if let sleepOffsets, !sleepOffsets.contains(offset) { return nil }
             guard let date = calendar.date(byAdding: .day, value: -offset, to: today) else { return nil }

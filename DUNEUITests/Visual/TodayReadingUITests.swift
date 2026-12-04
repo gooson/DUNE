@@ -389,3 +389,205 @@ final class TodayReadingUITests: SeededUITestBaseCase {
         captureReading("T10-notification-report-dark-ax")
     }
 }
+
+/// Opt-in historical Today fixture. The three selected days have full,
+/// partial, measured-zero, and empty coverage; every method starts fresh.
+@MainActor
+final class TodayDateHistoryUITests: SeededUITestBaseCase {
+    private let yesterdayWorkoutID = "7C4E1D17-7E2E-4CE1-8C57-59A1900AB001"
+    private let previousWorkoutID = "8D5F2E28-8F3F-4DF2-9D68-6AB2A11BC002"
+
+    override var initialTabSelectionArgument: String? { "today" }
+    override var additionalLaunchArguments: [String] {
+        ["--ui-today-date-history-fixture", "-AppleLanguages", "(en)",
+         "-AppleLocale", "en_US", "-morningBriefingDisabled", "YES"]
+    }
+
+    private func localDay(_ daysAgo: Int) -> Date {
+        let calendar = Calendar.current
+        return calendar.date(byAdding: .day, value: -daysAgo,
+                             to: calendar.startOfDay(for: Date()))!
+    }
+
+    private func dayIdentifier(_ date: Date) -> String {
+        let formatter = DateFormatter()
+        formatter.calendar = Calendar(identifier: .gregorian)
+        formatter.timeZone = Calendar.current.timeZone
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyy-MM-dd"
+        return "today-date-day-\(formatter.string(from: date))"
+    }
+
+    private func captureDateState(_ name: String) {
+        if VisualAudit.isEnabled {
+            VisualAudit.capture(name)
+        } else {
+            addScreenshotAttachment(named: name)
+        }
+    }
+
+    private func returnFromHistoryDetail() {
+        let navigationBarBack = app.navigationBars.buttons.firstMatch
+        if navigationBarBack.exists {
+            navigationBarBack.tap()
+        } else {
+            // The folded Duo places the system back control in its side toolbar.
+            let toolbarBack = app.buttons["BackButton"].firstMatch
+            XCTAssertTrue(toolbarBack.waitForExistence(timeout: 5))
+            toolbarBack.tap()
+        }
+    }
+
+    private func selectDay(_ date: Date, recorded: Bool) {
+        let picker = app.buttons["dashboard-date-picker"].firstMatch
+        XCTAssertTrue(picker.waitForExistence(timeout: 10))
+        picker.tap()
+
+        let target = app.buttons[dayIdentifier(date)].firstMatch
+        if !Calendar.current.isDate(date, equalTo: Date(), toGranularity: .month) {
+            let previousMonth = app.buttons["today-date-previous-month"].firstMatch
+            XCTAssertTrue(previousMonth.waitForExistence(timeout: 5))
+            previousMonth.tap()
+        }
+        XCTAssertTrue(target.waitForExistence(timeout: 5), "The local Gregorian date must be selectable")
+        XCTAssertTrue(app.descendants(matching: .any)["today-date-calendar-ready"].firstMatch.waitForExistence(timeout: 8),
+                      "The displayed month must finish loading before its record markers are checked")
+        if recorded {
+            let badge = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "value == %@", "Recorded"), object: target
+            )
+            XCTAssertEqual(XCTWaiter.wait(for: [badge], timeout: 8), .completed,
+                           "A recorded day needs the calendar record marker")
+        } else {
+            XCTAssertNotEqual(target.value as? String, "Recorded",
+                              "The empty day must not have a record marker")
+        }
+        captureDateState("TodayDate-calendar-sheet-\(recorded ? "recorded" : "empty")")
+        target.tap()
+        let apply = app.buttons["today-date-apply"].firstMatch
+        XCTAssertTrue(apply.waitForExistence(timeout: 5))
+        apply.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["today-date-history"].firstMatch.waitForExistence(timeout: 10))
+    }
+
+    func testHistoricalFullDayOpensDatedConditionAndReturnsToToday() {
+        navigateToDashboard()
+        let yesterday = localDay(1)
+        selectDay(yesterday, recorded: true)
+
+        let condition = app.buttons["today-date-condition"].firstMatch
+        let workout = app.buttons["today-date-workout-\(yesterdayWorkoutID)"].firstMatch
+        XCTAssertTrue(condition.waitForExistence(timeout: 10))
+        XCTAssertTrue(condition.label.contains("73"), "The score must come from the snapshot's historical date")
+        XCTAssertTrue(workout.waitForExistence(timeout: 5))
+        let sleep = app.descendants(matching: .any)["today-date-sleep"].firstMatch
+        XCTAssertTrue(sleep.waitForExistence(timeout: 5))
+        let sleepText = ([sleep.label] + sleep.staticTexts.allElementsBoundByIndex.map(\.label)).joined(separator: " ")
+        XCTAssertTrue(sleepText.rangeOfCharacter(from: .decimalDigits) != nil)
+        XCTAssertFalse(sleepText.contains("No record"), "The full day needs measured sleep")
+        XCTAssertFalse(app.descendants(matching: .any)["today-date-condition-missing"].firstMatch.exists)
+        captureDateState("TodayDate-history-full")
+
+        condition.tap()
+        XCTAssertTrue(app.scrollViews["condition-score-detail-screen"].firstMatch.waitForExistence(timeout: 10))
+        let detailScore = app.descendants(matching: .any)["condition-detail-hero-ring"].firstMatch
+        XCTAssertTrue(detailScore.waitForExistence(timeout: 5))
+        XCTAssertTrue(detailScore.label.contains("73"))
+        XCTAssertFalse(app.descendants(matching: .any)["condition-detail-current-insight"].firstMatch.exists,
+                       "A past score must not show today's coaching")
+        let date = DateFormatter()
+        date.locale = Locale(identifier: "en_US")
+        date.dateFormat = "MMM d"
+        let dateLabel = date.string(from: yesterday)
+        XCTAssertTrue(app.staticTexts.allElementsBoundByIndex.contains { $0.label.contains(dateLabel) },
+                      "Condition detail should identify the selected day")
+        captureDateState("TodayDate-history-condition-detail")
+
+        returnFromHistoryDetail()
+        let returnButton = app.buttons["today-date-return"].firstMatch
+        XCTAssertTrue(returnButton.waitForExistence(timeout: 5))
+        returnButton.tap()
+        XCTAssertFalse(app.descendants(matching: .any)["today-date-history"].firstMatch.exists)
+        XCTAssertTrue(app.buttons["dashboard-date-picker"].firstMatch.waitForExistence(timeout: 5))
+        captureDateState("TodayDate-return-today")
+    }
+
+    func testPartialDayHasWorkoutWithoutCondition() {
+        navigateToDashboard()
+        selectDay(localDay(2), recorded: true)
+
+        let workout = app.buttons["today-date-workout-\(previousWorkoutID)"].firstMatch
+        XCTAssertTrue(workout.waitForExistence(timeout: 10))
+        let start = Calendar.current.date(bySettingHour: 14, minute: 35, second: 0, of: localDay(2))!
+        let timeFormatter = DateFormatter()
+        timeFormatter.calendar = Calendar(identifier: .gregorian)
+        timeFormatter.timeZone = Calendar.current.timeZone
+        timeFormatter.locale = Locale(identifier: "en_US")
+        timeFormatter.dateFormat = "h:mm a"
+        let expectedTime = timeFormatter.string(from: start)
+        func normalized(_ label: String) -> String {
+            label.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        }
+        let workoutLabels = [workout.label] + workout.staticTexts.allElementsBoundByIndex.map(\.label)
+        XCTAssertTrue(workoutLabels.contains { normalized($0).contains(normalized(expectedTime)) },
+                      "Expected the local start time \(expectedTime) in workout labels \(workoutLabels)")
+        XCTAssertTrue(app.descendants(matching: .any)["today-date-condition-missing"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["today-date-condition"].firstMatch.exists)
+        XCTAssertFalse(app.buttons["today-date-workout-\(yesterdayWorkoutID)"].firstMatch.exists)
+        captureDateState("TodayDate-history-partial")
+
+        workout.tap()
+        XCTAssertTrue(app.scrollViews["exercise-session-detail-scroll"].firstMatch.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts.allElementsBoundByIndex.contains { normalized($0.label).contains(normalized(expectedTime)) },
+                      "The opened workout must retain the selected row's start time")
+        captureDateState("TodayDate-history-workout-detail")
+        returnFromHistoryDetail()
+        XCTAssertTrue(app.descendants(matching: .any)["today-date-history"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["today-date-workout-\(previousWorkoutID)"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["today-date-condition-missing"].firstMatch.exists)
+        XCTAssertTrue(app.buttons["today-date-return"].firstMatch.exists)
+        captureDateState("TodayDate-history-after-workout-back")
+    }
+
+    func testMeasuredZeroIsARecordedScore() {
+        navigateToDashboard()
+        selectDay(localDay(3), recorded: true)
+
+        let condition = app.buttons["today-date-condition"].firstMatch
+        XCTAssertTrue(condition.waitForExistence(timeout: 10))
+        XCTAssertTrue(condition.label.contains("0"), "A measured zero must remain a score")
+        XCTAssertFalse(app.descendants(matching: .any)["today-date-condition-missing"].firstMatch.exists)
+        XCTAssertFalse(app.buttons["today-date-workout-\(yesterdayWorkoutID)"].firstMatch.exists)
+        XCTAssertFalse(app.buttons["today-date-workout-\(previousWorkoutID)"].firstMatch.exists)
+        captureDateState("TodayDate-history-measured-zero")
+    }
+
+    func testEmptyDayExposesNoHistoricalRecords() {
+        navigateToDashboard()
+        selectDay(localDay(4), recorded: false)
+
+        XCTAssertTrue(app.descendants(matching: .any)["today-date-condition-missing"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["today-date-condition"].firstMatch.exists)
+        XCTAssertFalse(app.buttons["today-date-workout-\(yesterdayWorkoutID)"].firstMatch.exists)
+        XCTAssertFalse(app.buttons["today-date-workout-\(previousWorkoutID)"].firstMatch.exists)
+        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "today-date-workout-")).count, 0)
+        captureDateState("TodayDate-history-empty")
+    }
+
+    func testCalendarPagesBackAndForwardWithoutChangingToday() {
+        navigateToDashboard()
+        app.buttons["dashboard-date-picker"].firstMatch.tap()
+        let previous = app.buttons["today-date-previous-month"].firstMatch
+        let next = app.buttons["today-date-next-month"].firstMatch
+        XCTAssertTrue(previous.waitForExistence(timeout: 5))
+        previous.tap()
+        XCTAssertTrue(next.waitForExistence(timeout: 5))
+        XCTAssertTrue(next.isEnabled)
+        XCTAssertTrue(app.descendants(matching: .any)["today-date-calendar-ready"].firstMatch.waitForExistence(timeout: 8))
+        captureDateState("TodayDate-calendar-previous-month")
+        next.tap()
+        XCTAssertTrue(app.buttons[dayIdentifier(localDay(0))].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["today-date-calendar-ready"].firstMatch.waitForExistence(timeout: 8))
+        captureDateState("TodayDate-calendar-current-month")
+    }
+}
