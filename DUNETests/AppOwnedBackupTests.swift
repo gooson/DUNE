@@ -142,6 +142,8 @@ struct AppOwnedBackupTests {
         from.context.insert(linked)
         from.context.insert(set)
         from.context.insert(location)
+        from.context.insert(ExerciseNoteRecord(exerciseDefinitionID: custom.id.uuidString, text: "Seat four"))
+        from.context.insert(PendingWorkoutReflection(healthKitWorkoutID: UUID().uuidString, text: "Private draft"))
         from.context.insert(habit)
         from.context.insert(log)
         from.context.insert(portrait)
