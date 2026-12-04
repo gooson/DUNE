@@ -42,7 +42,7 @@ struct LifeQuickRecordSheet: View {
                     }
                     Section("Record") {
                         Picker("Result", selection: $result) {
-                            Text("Done").tag(Result.done)
+                            Text(habit.habitType == .check ? "Done" : "Record amount").tag(Result.done)
                             if habit.habitType == .check {
                                 Text("Did not do").tag(Result.notDone)
                             }
@@ -193,7 +193,8 @@ struct LifeQuickRecordSheet: View {
     }
 
     private func editableAmount(_ value: Double) -> String {
-        Decimal(value).formatted(.number.grouping(.never).precision(.significantDigits(1...38)))
+        guard value.isFinite, value > 0 else { return "" }
+        return value.formatted(.number.grouping(.never).precision(.significantDigits(1...17)))
     }
 
     private func parsedAmount() -> Double? {

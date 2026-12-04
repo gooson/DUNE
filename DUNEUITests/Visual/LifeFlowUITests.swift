@@ -35,7 +35,7 @@ final class LifeFlowUITests: SeededUITestBaseCase {
     }
 
     private func journalPinRow(named name: String) -> XCUIElement {
-        let rows = app.descendants(matching: .any)
+        let rows = app.switches
             .matching(NSPredicate(format: "identifier BEGINSWITH %@", "life-journal-pin-"))
             .allElementsBoundByIndex
         let matches = rows.filter { $0.label.contains(name) }
@@ -48,7 +48,7 @@ final class LifeFlowUITests: SeededUITestBaseCase {
         let pin = journalPinRow(named: name)
         XCTAssertTrue(pin.waitForExistence(timeout: 5))
         let quickID = pin.identifier.replacingOccurrences(of: "life-journal-pin-", with: "life-journal-quick-")
-        pin.auditTap()
+        if pin.value as? String != "1" { pin.auditTap() }
         app.buttons["life-journal-pins-save"].firstMatch.auditTap()
         let quick = element(quickID)
         XCTAssertTrue(quick.waitForExistence(timeout: 5))
@@ -101,7 +101,7 @@ final class LifeFlowUITests: SeededUITestBaseCase {
         let quickID = pinJournalHabit("Read")
         reveal(quickID).auditTap()
         XCTAssertTrue(element("life-quick-record-hero").waitForExistence(timeout: 5))
-        app.buttons["Done"].firstMatch.auditTap()
+        app.buttons["Record amount"].firstMatch.auditTap()
         XCTAssertTrue(element("life-quick-record-current-total").exists)
         XCTAssertTrue(element("life-quick-record-entry-mode").exists)
         let amount = app.textFields["life-quick-record-amount"].firstMatch
@@ -122,15 +122,18 @@ final class LifeFlowUITests: SeededUITestBaseCase {
         func rowText(_ row: XCUIElement) -> String {
             ([row.label] + row.staticTexts.allElementsBoundByIndex.map(\.label)).joined(separator: " ")
         }
-        XCTAssertTrue(historyRows.contains { rowText($0).contains("20") },
-                      "History should include the newly saved 20-minute daily total")
-        XCTAssertTrue(historyRows.contains { rowText($0).contains("30") },
-                      "The seeded previous 30-minute record should remain intact")
+        XCTAssertTrue(historyRows.contains {
+            let text = rowText($0)
+            return text.contains("20/30 min") && text.contains("Today")
+        }, "Today's daily total should be 20 minutes")
+        XCTAssertTrue(historyRows.contains {
+            let text = rowText($0)
+            return text.contains("30/30 min") && text.contains("Yesterday")
+        }, "Yesterday's seeded 30 minutes should remain intact")
         capture("L05-Life-journal-duration-history")
         XCTAssertTrue(app.dismissModalIfPresent(cancelIdentifiers: [AXID.lifeHabitHistoryClose]))
 
-        let auto = reveal("life-journal-auto")
-        XCTAssertTrue(auto.exists)
+        XCTAssertTrue(app.scrollToElementIfNeeded("life-journal-auto", maxSwipes: 8, direction: .down))
         let workout = app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH %@", "life-journal-workout-"))
             .firstMatch

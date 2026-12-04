@@ -45,10 +45,13 @@ struct LifeJournalSection: View {
             HStack(alignment: .firstTextBaseline) {
                 Text("Quick Journal")
                     .font(DS.Typography.sectionTitle)
+                    .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("life-journal-heading")
                 Spacer(minLength: DS.Spacing.sm)
                 Button("Pins") { openPinSelector() }
                     .font(.subheadline.weight(.semibold))
+                    .padding(.vertical, DS.Spacing.sm)
+                    .frame(minHeight: 44)
                     .accessibilityIdentifier("life-journal-pins")
             }
 
@@ -143,13 +146,15 @@ struct LifeJournalSection: View {
 
     private var selectedDayLogsByHabit: [UUID: [HabitLog]] {
         let calendar = Calendar.current
-        let activeIDs = Set(pinnedHabits.map(\.id))
+        let pinned = pinnedHabits
+        guard !pinned.isEmpty else { return [:] }
+        let activeIDs = Set(pinned.map(\.id))
         var grouped: [UUID: [HabitLog]] = [:]
         for log in logs where !log.isAutoCompleted && calendar.isDate(log.date, inSameDayAs: selectedDate) {
             guard let habitID = log.habitDefinition?.id, activeIDs.contains(habitID) else { continue }
             grouped[habitID, default: []].append(log)
         }
-        for habit in pinnedHabits {
+        for habit in pinned {
             let related = (habit.logs ?? []).filter {
                 !$0.isAutoCompleted && calendar.isDate($0.date, inSameDayAs: selectedDate)
             }

@@ -240,8 +240,8 @@ struct HabitPastRecordSheet: View {
                 }
                 if selectedHabit.habitType != .check {
                     Text("Enter 0 to clear this date's manual record.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
             }
         }
