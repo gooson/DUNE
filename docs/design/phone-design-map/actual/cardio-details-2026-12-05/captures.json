@@ -1,0 +1,87 @@
+[
+  {
+    "screen": "W27",
+    "caption": "계단 운동 요약과 레벨 변화",
+    "file": "W27-stairs-summary.png",
+    "device": "iPhone 18 Pro",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "650830e863e6c30111f52558cd05c5efe557c2fb",
+    "test": "CardioWorkoutDetailUITests/testFirstChartPersistsPerSportAndDefaultCanBeRestored",
+    "testResult": "passed",
+    "sha256": "6cf278709af32d71a7c1444872e090b58141a33a8b8ea2974d5bbee1872a7011",
+    "capturedAt": "2026-12-05T05:52:08+09:00",
+    "pixels": [
+      1206,
+      2622
+    ]
+  },
+  {
+    "screen": "W27",
+    "caption": "기록된 계단 구간이 없는 상태",
+    "file": "W27-stairs-no-intervals.png",
+    "device": "iPhone 18 Pro",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "650830e863e6c30111f52558cd05c5efe557c2fb",
+    "test": "CardioWorkoutDetailUITests/testFirstChartPersistsPerSportAndDefaultCanBeRestored",
+    "testResult": "passed",
+    "sha256": "ddf955da0af2b35beb105b9224d5c77c21b111d6dfe995023dd48d84284f2a32",
+    "capturedAt": "2026-12-05T05:52:11+09:00",
+    "pixels": [
+      1206,
+      2622
+    ]
+  },
+  {
+    "screen": "W28",
+    "caption": "자전거 평균 속도와 구간 조회 오류",
+    "file": "W28-cycling-unavailable.png",
+    "device": "iPhone 18 Pro",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "650830e863e6c30111f52558cd05c5efe557c2fb",
+    "test": "CardioWorkoutDetailUITests/testFirstChartPersistsPerSportAndDefaultCanBeRestored",
+    "testResult": "passed",
+    "sha256": "6ac6256c4061c52fb3d012bbda4c2e4b454abecba2d254966e7614143e5e4ff6",
+    "capturedAt": "2026-12-05T05:51:43+09:00",
+    "pixels": [
+      1206,
+      2622
+    ]
+  },
+  {
+    "screen": "W28",
+    "caption": "러닝 첫 차트 순서 편집",
+    "file": "W28-running-order-editor.png",
+    "device": "iPhone 18 Pro",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "650830e863e6c30111f52558cd05c5efe557c2fb",
+    "test": "CardioWorkoutDetailUITests/testFirstChartPersistsPerSportAndDefaultCanBeRestored",
+    "testResult": "passed",
+    "sha256": "a5f68770d090f7919d12babf862247e22e73076e083b3bca7c84d3dab6fbb1d1",
+    "capturedAt": "2026-12-05T05:50:34+09:00",
+    "pixels": [
+      1206,
+      2622
+    ]
+  },
+  {
+    "screen": "W28",
+    "caption": "고도를 첫 지표와 첫 차트로 표시",
+    "file": "W28-running-elevation-first.png",
+    "device": "iPhone 18 Pro",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "650830e863e6c30111f52558cd05c5efe557c2fb",
+    "test": "CardioWorkoutDetailUITests/testFirstChartPersistsPerSportAndDefaultCanBeRestored",
+    "testResult": "passed",
+    "sha256": "0858a76128388a903e148e0b522f19816cfb3982460691a20bb1c6b2d9e5c137",
+    "capturedAt": "2026-12-05T05:50:49+09:00",
+    "pixels": [
+      1206,
+      2622
+    ]
+  }
+]
