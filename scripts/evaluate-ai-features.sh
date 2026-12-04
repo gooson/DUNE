@@ -55,6 +55,11 @@ else
 fi
 
 mkdir -p "$(dirname "$LOG_FILE")"
+RESULT_JSON="$LOG_FILE.result.json"
+# Discard evidence from the previous run only after acquiring the lock.
+rm -f -- "$RESULT_JSON"
+: > "$LOG_FILE"
+
 # Preserve the existing evaluation-specific cache override while sharing the
 # standard unit cache by default.
 export DAILVE_UNIT_TEST_DERIVED_DATA_DIR="${DAILVE_AI_EVALUATION_DERIVED_DATA_DIR:-${DAILVE_UNIT_TEST_DERIVED_DATA_DIR:-.deriveddata/unit-tests}}"
@@ -72,11 +77,14 @@ if [[ "$TEST_EXIT" -ne 0 ]]; then
     exit "$TEST_EXIT"
 fi
 
-RESULT_JSON="${LOG_FILE}.result.json"
-if ! xcrun xcresulttool get test-results tests --path "$RESULT_BUNDLE" --compact >"$RESULT_JSON"; then
+RESULT_TEMP="$(mktemp -- "$RESULT_JSON.XXXXXX")"
+trap 'rm -f -- "$RESULT_TEMP"' EXIT
+if ! xcrun xcresulttool get test-results tests --path "$RESULT_BUNDLE" --compact >"$RESULT_TEMP"; then
     echo "AI feature evaluation result could not be inspected. Bundle: $RESULT_BUNDLE" >&2
     exit 2
 fi
+mv -f -- "$RESULT_TEMP" "$RESULT_JSON"
+trap - EXIT
 
 if ! python3 "$ROOT_DIR/scripts/lib/verify-ai-evaluation-result.py" "$RESULT_JSON"; then
     echo "AI feature evaluation is incomplete. Bundle: $RESULT_BUNDLE" >&2
