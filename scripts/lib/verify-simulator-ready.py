@@ -19,12 +19,12 @@ def destination_fields(row: str) -> dict[str, str]:
     for index, part in enumerate(parts):
         key, separator, value = part.partition(":")
         key = key.strip()
+        if not separator or key in fields:
+            return {}
         if key == "name":
             # Xcode prints the unescaped display name after the identity fields.
             fields["name"] = ",".join([value, *parts[index + 1:]]).strip()
             break
-        if not separator or key in fields:
-            return {}
         fields[key] = value.strip()
     return fields
 

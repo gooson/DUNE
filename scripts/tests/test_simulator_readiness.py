@@ -93,6 +93,11 @@ class SimulatorReadinessTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "usable"):
             self.validate(destinations=self.destination_row + "\nAvailable destinations:\n")
 
+    def test_rejects_malformed_name_field(self):
+        row = self.destination_row.replace("name:Owned Watch", "name")
+        with self.assertRaisesRegex(ValueError, "usable"):
+            self.validate(destinations="Available destinations:\n" + row)
+
     def test_rejects_duplicate_structural_field(self):
         row = self.destination_row.replace("id:owned-watch", "id:other-watch, id:owned-watch")
         with self.assertRaisesRegex(ValueError, "usable"):
