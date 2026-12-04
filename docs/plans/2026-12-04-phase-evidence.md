@@ -1,55 +1,51 @@
 ---
 topic: Pipeline phase evidence identity
+tags: [codex-pipeline, testing, verification]
 date: 2026-12-04
-status: approved
+category: plan
+status: implemented
 confidence: high
 related_solutions: [docs/solutions/testing/2026-12-04-pipeline-finite-timeout.md]
 related_brainstorms: []
 ---
 
-# Bind pipeline phase decisions to their check runs
+# 파이프라인 단계 완료 판정을 검증 실행에 연결
 
-## Context
+## 배경
 
-A successful check rerun can replace the receipt behind an older phase decision. With one check ID and identical arguments, the phase goes from passed to stale after an edit, then back to passed after the rerun. The operator has only approved the first receipt.
+같은 검증 ID와 인자로 다시 실행하면 새 성공 기록이 이전 단계 판정의 근거를 대체한다. 수정 전 CLI에서 검증과 단계 완료를 기록하고 소스를 바꾸자 판정이 `passed`에서 `stale`로 바뀌었다. 새 검증만 실행하자 단계 완료를 다시 기록하기 전에 `passed`로 돌아왔다.
 
-## Requirements
+## 요구사항
 
-- Keep a pipeline phase current while its original successful check and repository fingerprint remain valid.
-- Require a new phase decision after the check is rerun, even when its ID and arguments are reused.
-- Read existing phase records. A legacy decision can remain valid only when the latest matching check completed by the decision time.
+- 단계 완료에 연결된 검증 실행과 저장소 fingerprint가 모두 유효한 동안 판정을 유지한다.
+- 검증 실행을 교체하면 같은 ID와 인자를 써도 단계 완료를 다시 기록할 때까지 `stale`을 반환한다.
+- 이전 형식의 기록은 가장 최근에 일치한 검증이 단계 판정 시각까지 끝난 경우에 유효한 것으로 처리한다.
 
-## Approach
+## 접근
 
-Store the unique existing check log name when granting a new phase pass. After validating the current receipt with the existing path, hash and fingerprint checks, compare its log name to the recorded one. Legacy records can verify order using the already recorded end and decision times. A readiness decision made today stays bound to the check the operator saw.
+단계 완료를 기록할 때 검증 로그의 기존 고유 이름을 보존한다. 현재 검증의 경로, 해시, fingerprint를 기존 함수로 확인한 뒤 그 이름을 단계에 저장한 값과 비교한다. 이전 형식은 실행 종료 시각과 판정 시각을 사용한다. 별도의 검증 기록을 복제할 필요 없이 각 실행을 구별할 수 있다.
 
-Using the check fingerprint alone would retain an older decision after a force-free rerun that produces a distinct receipt for the same content and arguments. Saving another copy of the receipt would duplicate data the check store already owns.
+## 영향 파일
 
-## Affected files
-
-| File | Change |
+| 파일 | 변경 |
 |---|---|
-| scripts/codex-pipeline.py | Record and validate the check log identity for phases |
-| scripts/tests/test_codex_pipeline.py | Exercise CLI behavior for current and legacy phase records |
+| scripts/codex-pipeline.py | 단계에 검증 로그 식별자를 저장하고 보고 시 비교 |
+| scripts/tests/test_codex_pipeline.py | 새 기록과 이전 형식의 단계 판정을 CLI에서 확인 |
 
-## Implementation steps
+## 구현 순서
 
-1. Reproduce the passed → stale → passed sequence with an isolated Git fixture.
-2. Bind new phase records to the existing log identity and verify it when reporting phase status.
-3. Cover invalidation, explicit reconfirmation and legacy receipt compatibility.
+1. 격리한 Git 저장소에서 `passed → stale → passed` 흐름을 재현한다.
+2. 새 단계 기록을 검증 로그 이름에 연결하고 상태를 보고할 때 이를 비교한다.
+3. 무효화, 재승인, 이전 기록의 판정을 회귀 테스트로 고정한다.
 
-## Edge cases and risks
+## 경계 조건
 
-| Case | Handling |
+| 상황 | 처리 |
 |---|---|
-| A current check reruns successfully | The check passes and the old phase is stale until recorded again |
-| An older record lacks the log identity | Require valid timestamps in the expected order |
-| A phase uses a review file or is skipped | Continue to validate that phase using its existing fingerprint contract |
+| 같은 검증이 다시 성공함 | 검증은 성공으로 표시하고 이전 단계 판정은 다시 기록할 때까지 stale |
+| 검증 로그 식별자가 없는 이전 형식 | 검증 종료와 단계 판정 시각이 유효하고 순서가 맞을 때 판정 유지 |
+| 리뷰 문서로 통과하거나 범위에 해당하지 않는 단계 | 기존 문서 해시와 fingerprint 검사 적용 |
 
-## Testing strategy
+## 테스트 전략
 
-Run the pipeline Python contract suite, repository parity check and Git diff checks. The CLI exercise checks both status and report. The change affects the verification tool's local phase state. The UI workflow invokes its Python contract suite and the app has no dependency on the tool.
-
-## Confidence
-
-High. The failure is reproduced on the existing CLI and the tool already records a unique log filename per attempt.
+Python 파이프라인 계약, Codex·Claude 설정 일치, Git diff를 검증한다. 회귀 테스트에서 `status`와 `report`를 모두 호출한다. UI CI가 Python 계약을 소비하며 앱 코드와 기기 실행에는 영향이 없다.
