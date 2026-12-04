@@ -126,6 +126,11 @@ final class CardioWorkoutDetailUITests: ActivityExerciseSeededUITestBaseCase {
         XCTAssertTrue(item("cardio-detail-segments-compact").exists)
         XCTAssertTrue(row.label.contains("Duration"))
         XCTAssertTrue(row.label.contains("Pace"))
+        let viewport = app.windows.firstMatch.frame
+        XCTAssertGreaterThanOrEqual(detailScroll.frame.minX, viewport.minX)
+        XCTAssertLessThanOrEqual(detailScroll.frame.maxX, viewport.maxX)
+        XCTAssertGreaterThanOrEqual(row.frame.minX, viewport.minX + 16)
+        XCTAssertLessThanOrEqual(row.frame.maxX, viewport.maxX - 16)
         addScreenshotAttachment(named: "W28-running-splits-accessibility")
         VisualAudit.capture("W28 running splits accessibility text")
     }

@@ -197,6 +197,7 @@ struct CardioWorkoutDetailSection<HeartRate: View>: View {
         switch metric {
         case .heartRate:
             heartRate()
+                .accessibilityElement(children: .contain)
                 .accessibilityIdentifier("cardio-detail-chart-heartRate")
         case .levels:
             if let record, !record.cardioMachineLevelChanges.isEmpty {
@@ -209,7 +210,7 @@ struct CardioWorkoutDetailSection<HeartRate: View>: View {
                 trend(metric) {
                     Chart(Array(values.enumerated()), id: \.offset) { index, value in
                         BarMark(
-                            x: .value("Splits", index + 1),
+                            x: .value("Splits", String(index + 1)),
                             y: .value(metric.name, value)
                         )
                         .foregroundStyle(DS.Color.activity)
@@ -272,11 +273,12 @@ struct CardioWorkoutDetailSection<HeartRate: View>: View {
             Text(metric.name)
                 .font(.headline)
             content()
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 .frame(height: 128)
-                .clipped()
         }
         .padding(DS.Spacing.md)
         .chartSurface(cornerRadius: DS.Radius.md, topBloomHeight: 34)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("cardio-detail-chart-\(metric.rawValue)")
     }
 
@@ -465,15 +467,9 @@ private struct CardioSegmentTable: View {
                         } else {
                             VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
                                 title.fontWeight(.semibold)
-                                LabeledContent("Duration", value: time)
-                                if let movement {
-                                    LabeledContent {
-                                        Text(movement)
-                                    } label: {
-                                        Text(sport.movementName)
-                                    }
-                                }
-                                if let bpm { LabeledContent("Heart Rate", value: bpm) }
+                                compactField("Duration", value: time)
+                                if let movement { compactField(sport.movementName, value: movement) }
+                                if let bpm { compactField("Heart Rate", value: bpm) }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
                         }
@@ -486,6 +482,22 @@ private struct CardioSegmentTable: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(wide ? "cardio-detail-segments-wide" : "cardio-detail-segments-compact")
+    }
+
+    @ViewBuilder
+    private func compactField(_ title: LocalizedStringKey, value: String) -> some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                Text(title).foregroundStyle(DS.Color.textSecondary)
+                Text(value).fixedSize(horizontal: false, vertical: true)
+            }
+        } else {
+            LabeledContent {
+                Text(value)
+            } label: {
+                Text(title)
+            }
+        }
     }
 
     private func columns(title: Text, time: Text, movement: Text, heartRate: Text) -> some View {

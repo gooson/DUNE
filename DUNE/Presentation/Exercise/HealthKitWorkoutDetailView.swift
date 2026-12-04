@@ -35,8 +35,43 @@ struct HealthKitWorkoutDetailView: View {
     }
 
     var body: some View {
+        GeometryReader { viewport in
+            detailScroll(width: viewport.size.width)
+        }
+        .appEntityIdentifier(EntityIdentifier(for: HealthWorkoutEntity.self, identifier: "healthkit:\(workout.id)"))
+        .background { DetailWaveBackground() }
+        .englishNavigationTitle(resolvedTitle)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    editedTitle = correctedTitle ?? workout.localizedTitle
+                    isShowingTitleEditor = true
+                } label: {
+                    Label("Edit Title", systemImage: "pencil")
+                }
+                .accessibilityIdentifier("healthkit-workout-edit-title")
+            }
+        }
+        .sheet(isPresented: $isShowingTitleEditor) {
+            titleEditorSheet
+        }
+        .task {
+            correctedTitle = WorkoutTypeCorrectionStore.shared.correctedTitle(for: workout.id)
+            viewModel.loadDetail(workoutID: workout.id)
+        }
+        .onReceive(NotificationCenter.default.mainThreadPublisher(for: UserDefaults.didChangeNotification)) { _ in
+            correctedTitle = WorkoutTypeCorrectionStore.shared.correctedTitle(for: workout.id)
+        }
+        .onDisappear {
+            viewModel.cancelLoading()
+        }
+    }
+
+
+    private func detailScroll(width: CGFloat) -> some View {
         let record = LinkedWorkoutDetail.record(in: linkedRecords, archiveRecordID: workout.strengthArchive?.recordID)
-        ScrollView {
+        return ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.lg) {
                 workoutHeader
                 if let sport = cardioSport {
@@ -84,38 +119,11 @@ struct HealthKitWorkoutDetailView: View {
             }
             .padding(.horizontal, DS.Spacing.lg)
             .padding(.bottom, DS.Spacing.xxl)
+            .frame(width: width, alignment: .leading)
         }
+        .frame(width: width, alignment: .leading)
         .accessibilityIdentifier("healthkit-workout-detail-screen")
-        .appEntityIdentifier(EntityIdentifier(for: HealthWorkoutEntity.self, identifier: "healthkit:\(workout.id)"))
-        .background { DetailWaveBackground() }
-        .englishNavigationTitle(resolvedTitle)
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    editedTitle = correctedTitle ?? workout.localizedTitle
-                    isShowingTitleEditor = true
-                } label: {
-                    Label("Edit Title", systemImage: "pencil")
-                }
-                .accessibilityIdentifier("healthkit-workout-edit-title")
-            }
-        }
-        .sheet(isPresented: $isShowingTitleEditor) {
-            titleEditorSheet
-        }
-        .task {
-            correctedTitle = WorkoutTypeCorrectionStore.shared.correctedTitle(for: workout.id)
-            viewModel.loadDetail(workoutID: workout.id)
-        }
-        .onReceive(NotificationCenter.default.mainThreadPublisher(for: UserDefaults.didChangeNotification)) { _ in
-            correctedTitle = WorkoutTypeCorrectionStore.shared.correctedTitle(for: workout.id)
-        }
-        .onDisappear {
-            viewModel.cancelLoading()
-        }
     }
-
 
     private var cardioSport: CardioDetailSport? { CardioDetailSport(workout.activityType) }
 

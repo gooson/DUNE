@@ -30,6 +30,37 @@ struct ExerciseSessionDetailView: View {
 
 
     var body: some View {
+        GeometryReader { viewport in
+            detailScroll(width: viewport.size.width)
+        }
+        .background { DetailWaveBackground() }
+        .englishNavigationTitle(resolvedTitle)
+        .navigationBarTitleDisplayMode(.inline)
+        .task {
+            await loadHeartRate()
+        }
+        // Keep presentation ownership stable when an inspector changes width.
+        .sheet(isPresented: $isCompactHistoryPresented) {
+            if let defID = record.exerciseDefinitionID, !defID.isEmpty {
+                NavigationStack {
+                    ExerciseHistoryView(
+                        exerciseDefinitionID: defID,
+                        exerciseName: record.exerciseType,
+                        navigationName: resolvedTitle,
+                        isPresentedInSheet: true
+                    )
+                        .toolbar {
+                            ToolbarItem(placement: .confirmationAction) {
+                                Button("Done") { isCompactHistoryPresented = false }
+                                    .accessibilityIdentifier("exercise-history-close")
+                            }
+                        }
+                }
+            }
+        }
+    }
+
+    private func detailScroll(width: CGFloat) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.lg) {
                 sessionHeader
@@ -78,34 +109,11 @@ struct ExerciseSessionDetailView: View {
                 viewHistoryLink
             }
             .padding(.horizontal, DS.Spacing.lg)
+            .frame(width: width, alignment: .leading)
         }
+        .frame(width: width, alignment: .leading)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("exercise-session-detail-scroll")
-        .background { DetailWaveBackground() }
-        .englishNavigationTitle(resolvedTitle)
-        .navigationBarTitleDisplayMode(.inline)
-        .task {
-            await loadHeartRate()
-        }
-        // Keep presentation ownership stable when an inspector changes width.
-        .sheet(isPresented: $isCompactHistoryPresented) {
-            if let defID = record.exerciseDefinitionID, !defID.isEmpty {
-                NavigationStack {
-                    ExerciseHistoryView(
-                        exerciseDefinitionID: defID,
-                        exerciseName: record.exerciseType,
-                        navigationName: resolvedTitle,
-                        isPresentedInSheet: true
-                    )
-                        .toolbar {
-                            ToolbarItem(placement: .confirmationAction) {
-                                Button("Done") { isCompactHistoryPresented = false }
-                                    .accessibilityIdentifier("exercise-history-close")
-                            }
-                        }
-                }
-            }
-        }
     }
 
     // MARK: - Header
