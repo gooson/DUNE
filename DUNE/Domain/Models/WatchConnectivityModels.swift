@@ -208,6 +208,7 @@ struct WatchExerciseInfo: Codable, Sendable {
     let procedureUpdatedAt: Date?
     let progressionIncrementKg: Double?
     let metValue: Double?
+    let exerciseNote: String?
 
     init(
         id: String,
@@ -225,7 +226,8 @@ struct WatchExerciseInfo: Codable, Sendable {
         procedureSets: [WatchProcedureSetSnapshot]? = nil,
         procedureUpdatedAt: Date? = nil,
         progressionIncrementKg: Double? = nil,
-        metValue: Double? = nil
+        metValue: Double? = nil,
+        exerciseNote: String? = nil
     ) {
         self.id = id
         self.name = name
@@ -243,6 +245,7 @@ struct WatchExerciseInfo: Codable, Sendable {
         self.procedureUpdatedAt = procedureUpdatedAt
         self.progressionIncrementKg = progressionIncrementKg
         self.metValue = metValue
+        self.exerciseNote = exerciseNote
     }
 
     private enum CodingKeys: String, CodingKey {
@@ -262,6 +265,7 @@ struct WatchExerciseInfo: Codable, Sendable {
         case procedureUpdatedAt
         case progressionIncrementKg
         case metValue
+        case exerciseNote
     }
 
     init(from decoder: any Decoder) throws {
@@ -282,6 +286,7 @@ struct WatchExerciseInfo: Codable, Sendable {
         procedureUpdatedAt = try container.decodeIfPresent(Date.self, forKey: .procedureUpdatedAt)
         progressionIncrementKg = try container.decodeIfPresent(Double.self, forKey: .progressionIncrementKg)
         metValue = try container.decodeIfPresent(Double.self, forKey: .metValue)
+        exerciseNote = try container.decodeIfPresent(String.self, forKey: .exerciseNote)
     }
 }
 

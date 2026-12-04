@@ -14,4 +14,23 @@ final class WatchWorkoutStartSmokeTests: WatchUITestBaseCase {
         XCTAssertTrue(elementExists(WatchAXID.sessionMetricsCompleteSetButton, timeout: 5))
         addScreenshotAttachment(named: defaultArtifactName(suffix: "active-strength-metrics"))
     }
+
+    func testActiveStrengthWorkoutOpensScrollableExerciseNote() throws {
+        relaunchApp(withAdditionalArguments: ["--ui-watch-exercise-note"])
+        startFixtureStrengthWorkout()
+        dismissSetInputSheetIfNeeded()
+
+        let noteButton = app.descendants(matching: .any)[WatchAXID.sessionExerciseNoteButton].firstMatch
+        XCTAssertTrue(noteButton.waitForExistence(timeout: 5))
+        addScreenshotAttachment(named: defaultArtifactName(suffix: "strength-note-preview"))
+        noteButton.tap()
+
+        let noteScreen = app.descendants(matching: .any)[WatchAXID.sessionExerciseNoteScreen].firstMatch
+        XCTAssertTrue(noteScreen.waitForExistence(timeout: 5))
+        let noteText = app.descendants(matching: .any)[WatchAXID.sessionExerciseNoteText].firstMatch
+        XCTAssertTrue(noteText.waitForExistence(timeout: 5))
+        XCTAssertTrue(noteText.label.contains("Finish with full range."))
+        noteScreen.swipeUp()
+        addScreenshotAttachment(named: defaultArtifactName(suffix: "strength-note-scrolled"))
+    }
 }

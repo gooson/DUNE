@@ -4,6 +4,55 @@ import Testing
 
 @Suite("WatchExerciseLibraryPayloadBuilder")
 struct WatchExerciseLibraryPayloadBuilderTests {
+    @Test("Newest exercise note is sent to Watch and an empty newest note clears older text")
+    func exerciseNoteUsesNewestRecord() throws {
+        let squat = definition(id: "barbell-squat", name: "Squat")
+        let library = MockLibrary(definitions: [squat])
+        let older = ExerciseNoteRecord(exerciseDefinitionID: squat.id, text: "Keep knees aligned")
+        older.updatedAt = Date(timeIntervalSince1970: 100)
+        let newest = ExerciseNoteRecord(exerciseDefinitionID: squat.id, text: "Pause at the bottom")
+        newest.updatedAt = Date(timeIntervalSince1970: 200)
+
+        let payload = WatchExerciseLibraryPayloadBuilder.makePayload(
+            definitions: [squat], defaultRecords: [], exerciseRecords: [],
+            noteRecords: [newest, older], library: library
+        )
+        #expect(payload.first?.exerciseNote == "Pause at the bottom")
+
+        newest.text = ""
+        let cleared = WatchExerciseLibraryPayloadBuilder.makePayload(
+            definitions: [squat], defaultRecords: [], exerciseRecords: [],
+            noteRecords: [older, newest], library: library
+        )
+        #expect(cleared.first?.exerciseNote == nil)
+
+        newest.text = "New direction"
+        newest.updatedAt = older.updatedAt
+        older.id = UUID(uuidString: "00000000-0000-0000-0000-000000000001")!
+        newest.id = UUID(uuidString: "00000000-0000-0000-0000-000000000002")!
+        let tied = WatchExerciseLibraryPayloadBuilder.makePayload(
+            definitions: [squat], defaultRecords: [], exerciseRecords: [],
+            noteRecords: [newest, older], library: library
+        )
+        #expect(tied.first?.exerciseNote == "New direction")
+    }
+
+    @Test("Defaults-only refresh preserves a cached exercise note")
+    func defaultsOnlyRefreshPreservesExerciseNote() throws {
+        let squat = definition(id: "barbell-squat", name: "Squat")
+        let library = MockLibrary(definitions: [squat])
+        let original = WatchExerciseInfo(
+            id: squat.id, name: squat.localizedName, inputType: squat.inputType.rawValue,
+            defaultSets: 3, defaultReps: 8, defaultWeightKg: 60,
+            equipment: squat.equipment.rawValue, cardioSecondaryUnit: nil,
+            exerciseNote: "Keep knees aligned"
+        )
+        let refreshed = WatchExerciseLibraryPayloadBuilder.makePayload(
+            definitions: [squat], defaultRecords: [], retaining: [original], library: library
+        )
+        #expect(refreshed.first?.exerciseNote == original.exerciseNote)
+    }
+
     private struct MockLibrary: ExerciseLibraryQuerying {
         let definitions: [ExerciseDefinition]
 

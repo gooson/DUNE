@@ -43,6 +43,7 @@ enum WatchExerciseLibraryPayloadBuilder {
         definitions: [ExerciseDefinition],
         defaultRecords: [ExerciseDefaultRecord],
         exerciseRecords: [ExerciseRecord],
+        noteRecords: [ExerciseNoteRecord] = [],
         library: any ExerciseLibraryQuerying
     ) -> [WatchExerciseInfo] {
         let metadata = makeMetadata(
@@ -55,6 +56,7 @@ enum WatchExerciseLibraryPayloadBuilder {
             definitions: definitions,
             metadata: metadata,
             retainedSnapshot: [:],
+            noteRecords: noteRecords,
             library: library
         )
     }
@@ -78,6 +80,7 @@ enum WatchExerciseLibraryPayloadBuilder {
             definitions: definitions,
             metadata: metadata,
             retainedSnapshot: retainedSnapshot,
+            noteRecords: nil,
             library: library
         )
     }
@@ -202,9 +205,19 @@ enum WatchExerciseLibraryPayloadBuilder {
         definitions: [ExerciseDefinition],
         metadata: WatchExerciseSyncMetadata,
         retainedSnapshot: [String: WatchExerciseInfo],
+        noteRecords: [ExerciseNoteRecord]?,
         library: any ExerciseLibraryQuerying
     ) -> [WatchExerciseInfo] {
-        definitions.map { definition in
+        let latestNotes = (noteRecords ?? []).reduce(into: [String: ExerciseNoteRecord]()) { latest, note in
+            guard !note.exerciseDefinitionID.isEmpty else { return }
+            if let previous = latest[note.exerciseDefinitionID],
+               previous.updatedAt > note.updatedAt ||
+               (previous.updatedAt == note.updatedAt && previous.id.uuidString > note.id.uuidString) {
+                return
+            }
+            latest[note.exerciseDefinitionID] = note
+        }
+        return definitions.map { definition in
             let canonicalID = canonicalID(for: definition.id, library: library)
             let entry = metadata.entriesByCanonicalID[canonicalID]
             let retained = retainedSnapshot[definition.id]
@@ -228,7 +241,10 @@ enum WatchExerciseLibraryPayloadBuilder {
                 procedureSets: procedure?.sets ?? retained?.procedureSets,
                 procedureUpdatedAt: procedure?.updatedAt ?? retained?.procedureUpdatedAt,
                 progressionIncrementKg: progressionIncrement,
-                metValue: definition.metValue
+                metValue: definition.metValue,
+                exerciseNote: noteRecords == nil
+                    ? retained?.exerciseNote
+                    : latestNotes[definition.id].flatMap { $0.text.isEmpty ? nil : $0.text }
             )
         }
     }

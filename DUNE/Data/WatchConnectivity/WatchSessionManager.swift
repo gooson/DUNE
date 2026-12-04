@@ -345,14 +345,17 @@ final class WatchSessionManager: NSObject {
     private nonisolated static func makeExerciseLibraryPayload(using modelContext: ModelContext) -> [WatchExerciseInfo] {
         let defaultDescriptor = FetchDescriptor<ExerciseDefaultRecord>()
         let exerciseRecordDescriptor = FetchDescriptor<ExerciseRecord>()
+        let noteDescriptor = FetchDescriptor<ExerciseNoteRecord>()
 
         do {
             let defaultRecords = try modelContext.fetch(defaultDescriptor)
             let exerciseRecords = try modelContext.fetch(exerciseRecordDescriptor)
+            let noteRecords = try modelContext.fetch(noteDescriptor)
             return WatchExerciseLibraryPayloadBuilder.makePayload(
                 definitions: ExerciseLibraryService.shared.allExercises(),
                 defaultRecords: defaultRecords,
                 exerciseRecords: exerciseRecords,
+                noteRecords: noteRecords,
                 library: ExerciseLibraryService.shared
             )
         } catch {
@@ -456,7 +459,11 @@ extension WatchSessionManager: WCSessionDelegate {
                 loadCachedWatchContext()
                 do { transferWeeklyWorkoutPlan(try WeeklyWorkoutPlanStore.shared.encodedPlan()) }
                 catch { AppLogger.data.error("Could not encode workout plan: \(error.localizedDescription)") }
-                syncExerciseLibraryToWatch()
+                if let registeredModelContainer {
+                    syncExerciseLibraryToWatch(using: registeredModelContainer)
+                } else {
+                    syncExerciseLibraryToWatch()
+                }
                 if let registeredModelContainer {
                     syncWorkoutTemplatesToWatch(using: registeredModelContainer)
                 } else if let cachedWorkoutTemplates {
@@ -481,6 +488,11 @@ extension WatchSessionManager: WCSessionDelegate {
             if session.isReachable {
                 do { transferWeeklyWorkoutPlan(try WeeklyWorkoutPlanStore.shared.encodedPlan()) }
                 catch { AppLogger.data.error("Could not encode workout plan: \(error.localizedDescription)") }
+                if let registeredModelContainer {
+                    syncExerciseLibraryToWatch(using: registeredModelContainer)
+                } else {
+                    syncExerciseLibraryToWatch()
+                }
             }
             if session.isReachable, let since = pendingBulkSyncSince {
                 requestWorkoutBulkSync(since: since)

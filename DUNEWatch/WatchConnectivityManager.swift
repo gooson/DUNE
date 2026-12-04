@@ -315,7 +315,11 @@ final class WatchConnectivityManager: NSObject {
                     defaultWeightKg: 40,
                     lastUsedAt: arguments.contains("--ui-watch-recent-card") ? Date() : nil,
                     equipment: "barbell",
-                    cardioSecondaryUnit: nil
+                    cardioSecondaryUnit: nil,
+                    exerciseNote: arguments.contains("--ui-watch-exercise-note")
+                        ? (Array(repeating: "Keep the bar close and brace before each rep.", count: 10).joined(separator: "\n")
+                            + "\nFinish with full range.")
+                        : nil
                 ),
                 WatchExerciseInfo(
                     id: "plank",

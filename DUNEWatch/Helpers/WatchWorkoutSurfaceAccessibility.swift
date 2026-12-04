@@ -36,6 +36,9 @@ enum WatchWorkoutSurfaceAccessibility {
     static let sessionPagingCardio = "watch-session-paging-cardio"
 
     static let sessionMetricsScreen = "watch-session-metrics-screen"
+    static let sessionExerciseNoteButton = "watch-session-exercise-note-button"
+    static let sessionExerciseNoteScreen = "watch-session-exercise-note-screen"
+    static let sessionExerciseNoteText = "watch-session-exercise-note-text"
     static let sessionMetricsInputCard = "watch-session-input-card"
     static let sessionMetricsNextExercise = "watch-session-next-exercise"
     static let sessionMetricsNextExerciseStart = "watch-session-next-exercise-start"
