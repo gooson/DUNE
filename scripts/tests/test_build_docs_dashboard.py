@@ -1,5 +1,5 @@
 """Structural contracts for generated documentation and source-backed shortcuts."""
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 import importlib.util
 import io
 import json
@@ -157,6 +157,29 @@ print(json.dumps({'entries': inventory(), 'visited': visited}))
         }
         self.assertIn('docs', visited)
         self.assertTrue(visited.isdisjoint({'.worktrees', 'node_modules', 'alias'}), visited)
+
+    def test_check_reports_all_stale_outputs_without_writing_them(self):
+        with patch('sys.argv', ['build-docs-dashboard.py']), redirect_stdout(io.StringIO()):
+            BUILDER.main()
+        (self.dashboard / 'design-system.css').unlink()
+        self.write('index.html', 'old index')
+        unchanged_scene = self.dashboard / 'dune-scene-light.svg'
+        original_scene = unchanged_scene.read_bytes()
+
+        diagnostic = io.StringIO()
+        with patch('sys.argv', ['build-docs-dashboard.py', '--check']), redirect_stderr(diagnostic):
+            with self.assertRaises(SystemExit) as failure:
+                BUILDER.main()
+
+        self.assertEqual(failure.exception.code, 1)
+        message = diagnostic.getvalue()
+        self.assertIn('index.html', message)
+        self.assertIn('docs/dashboard/design-system.css', message)
+        self.assertNotIn('dune-scene-', message)
+        self.assertIn('python3 scripts/build-docs-dashboard.py', message)
+        self.assertFalse((self.dashboard / 'design-system.css').exists())
+        self.assertEqual((self.root / 'index.html').read_text(), 'old index')
+        self.assertEqual(unchanged_scene.read_bytes(), original_scene)
 
     def test_build_and_check_collect_inventory_once_per_invocation(self):
         for args in ([], ['--check']):

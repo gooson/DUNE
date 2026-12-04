@@ -201,8 +201,14 @@ def main():
     result = render(entries)
     outputs = {OUTPUT: result, **design_outputs()}
     if args.check:
-        if any(not path.exists() or path.read_text(encoding="utf-8") != content for path, content in outputs.items()):
-            parser.exit(1, "Dashboard is out of date. Run python3 scripts/build-docs-dashboard.py\n")
+        stale_paths = [
+            path.relative_to(ROOT).as_posix()
+            for path, content in outputs.items()
+            if not path.exists() or path.read_text(encoding="utf-8") != content
+        ]
+        if stale_paths:
+            files = "\n".join(f"  {path}" for path in stale_paths)
+            parser.exit(1, f"Dashboard is out of date:\n{files}\nRun python3 scripts/build-docs-dashboard.py\n")
         print(f"Dashboard is current: {len(entries)} HTML documents")
     else:
         for path, content in outputs.items():
