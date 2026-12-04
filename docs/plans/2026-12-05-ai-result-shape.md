@@ -1,7 +1,7 @@
 ---
 topic: 라이브 AI 평가 결과 트리 검증
 date: 2026-12-05
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - 2026-12-04-live-ai-result-conflicts.md
