@@ -4,6 +4,7 @@
 import argparse
 import html
 import json
+import os
 import re
 from collections import Counter
 from html.parser import HTMLParser
@@ -103,15 +104,25 @@ def topic(path):
     return "공통 · 테마"
 
 
+def document_files():
+    for directory, subdirectories, filenames in os.walk(ROOT):
+        subdirectories[:] = [
+            name for name in subdirectories
+            if not name.startswith(".") and name != "node_modules"
+        ]
+        for name in filenames:
+            if name.endswith(".html") and not name.startswith("."):
+                path = Path(directory) / name
+                if path != OUTPUT:
+                    yield path
+
+
 def inventory():
     themes = json.loads((ROOT / "docs/design/theme-map/manifest.json").read_text())
     names = {item["file"]: item["name"] + " · " + item["title"] for item in themes["themes"]}
     entries = []
-    for file in sorted(ROOT.rglob("*.html")):
-        relative = file.relative_to(ROOT)
-        if file == OUTPUT or any(part.startswith(".") or part == "node_modules" for part in relative.parts):
-            continue
-        path = relative.as_posix()
+    for file in document_files():
+        path = file.relative_to(ROOT).as_posix()
         parser = TitleParser()
         parser.feed(file.read_text(encoding="utf-8"))
         title = " ".join("".join(parser.parts).split())
@@ -142,8 +153,9 @@ def inventory():
     return sorted(entries, key=lambda item: (GROUPS.index(item["group"]), item["topic"], item["title"], item["path"]))
 
 
-def render():
-    entries = inventory()
+def render(entries=None):
+    if entries is None:
+        entries = inventory()
     counts = Counter(item["group"] for item in entries)
     rows = []
     for item in entries:
@@ -185,16 +197,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Fail when the HTML inventory or template changed")
     args = parser.parse_args()
-    result = render()
+    entries = inventory()
+    result = render(entries)
     outputs = {OUTPUT: result, **design_outputs()}
     if args.check:
         if any(not path.exists() or path.read_text(encoding="utf-8") != content for path, content in outputs.items()):
             parser.exit(1, "Dashboard is out of date. Run python3 scripts/build-docs-dashboard.py\n")
-        print(f"Dashboard is current: {len(inventory())} HTML documents")
+        print(f"Dashboard is current: {len(entries)} HTML documents")
     else:
         for path, content in outputs.items():
             path.write_text(content, encoding="utf-8")
-        print(f"Built {OUTPUT.relative_to(ROOT)}: {len(inventory())} HTML documents")
+        print(f"Built {OUTPUT.relative_to(ROOT)}: {len(entries)} HTML documents")
 
 
 if __name__ == "__main__":
