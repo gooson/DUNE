@@ -75,11 +75,25 @@ struct CardioWorkoutDetailSection<HeartRate: View>: View {
 
                 Divider()
 
-                DisclosureGroup("Splits and Intervals", isExpanded: $isExpanded) {
-                    segmentContents
+                Button {
+                    isExpanded.toggle()
+                } label: {
+                    HStack(spacing: DS.Spacing.sm) {
+                        Text("Splits and Intervals")
+                        Spacer()
+                        Image(systemName: isExpanded ? "chevron.down" : "chevron.right")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.tertiary)
+                            .accessibilityHidden(true)
+                    }
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
                 .accessibilityIdentifier("cardio-detail-button-segments")
-                .tint(.primary)
+                .accessibilityValue(isExpanded ? Text("Expanded") : Text("Collapsed"))
+
+                if isExpanded { segmentContents }
 
                 Button {
                     isEditing = true
@@ -166,7 +180,9 @@ struct CardioWorkoutDetailSection<HeartRate: View>: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, DS.Spacing.sm)
         } else if segments.isEmpty {
-            Text(couldNotLoad ? "Could not load splits or intervals" : "No splits or intervals recorded")
+            Text(couldNotLoad || detail.distanceUnavailable
+                 ? "Could not load splits or intervals"
+                 : "No splits or intervals recorded")
                 .font(.footnote)
                 .foregroundStyle(DS.Color.textSecondary)
                 .padding(.top, DS.Spacing.xs)

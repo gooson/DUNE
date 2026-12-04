@@ -193,8 +193,11 @@ enum TestDataSeeder {
     static func cardioDetailFixture(workoutID: String?, date: Date) -> CardioWorkoutDetail? {
         let arguments = ProcessInfo.processInfo.arguments
         guard arguments.contains("--uitesting"), arguments.contains("--ui-cardio-detail-fixture"),
-              let workoutID, ["mock-workout-running-tempo", "mock-workout-running-pr"].contains(workoutID)
-        else { return nil }
+              let workoutID else { return nil }
+        if workoutID == "mock-workout-cycling-long" {
+            return CardioWorkoutDetail(distanceUnavailable: true)
+        }
+        guard ["mock-workout-running-tempo", "mock-workout-running-pr"].contains(workoutID) else { return nil }
 
         let samples = (0..<10).map { index in
             CardioWorkoutDetail.DistanceSample(

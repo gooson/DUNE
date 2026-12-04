@@ -18,10 +18,20 @@ struct CardioWorkoutDetailQuery: Sendable {
         }
         let bounds = DateInterval(start: workout.startDate, end: max(workout.startDate, workout.endDate))
         let events = (workout.workoutEvents ?? []).sorted { $0.dateInterval.start < $1.dateInterval.start }
-        let distances = await fetchDistances(for: workout, sport: sport, bounds: bounds)
+        var distanceUnavailable = false
+        let distances: [CardioWorkoutDetail.DistanceSample]
+        do {
+            distances = try await fetchDistances(for: workout, sport: sport, bounds: bounds)
+        } catch {
+            try Task.checkCancellation()
+            distances = []
+            distanceUnavailable = true
+            AppLogger.healthKit.debug("Workout distance series unavailable: \(error.localizedDescription, privacy: .private)")
+        }
         return CardioWorkoutDetail(
             workoutInterval: bounds,
             distanceSamples: distances,
+            distanceUnavailable: distanceUnavailable,
             pauses: Self.pauseIntervals(events, in: bounds),
             laps: Self.lapIntervals(events, in: bounds),
             intervals: events.filter { $0.type == .segment }.compactMap { event in
@@ -34,27 +44,20 @@ struct CardioWorkoutDetailQuery: Sendable {
 
     private func fetchDistances(
         for workout: HKWorkout, sport: CardioDetailSport, bounds: DateInterval
-    ) async -> [CardioWorkoutDetail.DistanceSample] {
+    ) async throws -> [CardioWorkoutDetail.DistanceSample] {
         guard sport != .stairs else { return [] }
         let type = HKQuantityType(sport == .cycling ? .distanceCycling : .distanceWalkingRunning)
         let query = HKSampleQueryDescriptor(
             predicates: [.quantitySample(type: type, predicate: HKQuery.predicateForObjects(from: workout))],
             sortDescriptors: [SortDescriptor(\HKQuantitySample.startDate)]
         )
-        do {
-            return try await manager.execute(query).compactMap { sample in
-                guard sample.endDate > sample.startDate,
-                      sample.startDate >= bounds.start, sample.endDate <= bounds.end else { return nil }
-                return CardioWorkoutDetail.DistanceSample(
-                    interval: DateInterval(start: sample.startDate, end: sample.endDate),
-                    meters: sample.quantity.doubleValue(for: .meter())
-                )
-            }
-        } catch {
-            if !Task.isCancelled {
-                AppLogger.healthKit.debug("Workout distance series unavailable: \(error.localizedDescription, privacy: .private)")
-            }
-            return []
+        return try await manager.execute(query).compactMap { sample in
+            guard sample.endDate > sample.startDate,
+                  sample.startDate >= bounds.start, sample.endDate <= bounds.end else { return nil }
+            return CardioWorkoutDetail.DistanceSample(
+                interval: DateInterval(start: sample.startDate, end: sample.endDate),
+                meters: sample.quantity.doubleValue(for: .meter())
+            )
         }
     }
 

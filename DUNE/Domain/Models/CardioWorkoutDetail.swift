@@ -60,6 +60,7 @@ struct CardioWorkoutDetail: Sendable {
 
     var workoutInterval: DateInterval?
     var distanceSamples: [DistanceSample] = []
+    var distanceUnavailable = false
     var pauses: [DateInterval] = []
     var laps: [DateInterval] = []
     var intervals: [DateInterval] = []
@@ -117,8 +118,9 @@ struct CardioWorkoutDetail: Sendable {
         for sample in samples.sorted(by: {
             ($0.interval.start, $0.interval.end) < ($1.interval.start, $1.interval.end)
         }) {
-            guard sample.meters.isFinite, (0...10_000).contains(sample.meters),
-                  sample.interval.duration > 0,
+            guard sample.meters.isFinite, (0...1_000_000).contains(sample.meters),
+                  sample.interval.duration.isFinite, sample.interval.duration > 0,
+                  sample.meters / sample.interval.duration <= 100,
                   result.last.map({ $0.interval.end <= sample.interval.start }) ?? true else { continue }
             result.append(sample)
         }

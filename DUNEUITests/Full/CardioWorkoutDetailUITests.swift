@@ -86,6 +86,11 @@ final class CardioWorkoutDetailUITests: ActivityExerciseSeededUITestBaseCase {
         XCTAssertEqual(item("cardio-detail-button-edit").value as? String, "Speed")
         XCTAssertTrue(item("cardio-detail-metric-speed").label.contains("km/h"))
         addScreenshotAttachment(named: "W28-cycling-summary")
+        try tapVisible("cardio-detail-button-segments")
+        let unavailable = item("cardio-detail-segments-empty")
+        XCTAssertTrue(unavailable.waitForExistence(timeout: 8))
+        XCTAssertEqual(unavailable.label, "Could not load splits or intervals")
+        addScreenshotAttachment(named: "W28-cycling-unavailable")
 
         try closeWorkout()
         try openRow(stairs, detail: "exercise-session-detail-scroll")
@@ -96,6 +101,24 @@ final class CardioWorkoutDetailUITests: ActivityExerciseSeededUITestBaseCase {
         try tapVisible("cardio-detail-button-segments")
         XCTAssertTrue(item("cardio-detail-segments-empty").waitForExistence(timeout: 8))
         addScreenshotAttachment(named: "W27-stairs-no-intervals")
+    }
+
+    func testAccessibilityTextUsesLabeledCompactRows() throws {
+        var configuration = launchConfiguration
+        configuration.additionalArguments += [
+            "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"
+        ]
+        launchApp(with: configuration)
+        try waitForInitialScreenReady()
+        try openWorkout(tempoRun)
+        try tapVisible("cardio-detail-button-segments")
+        let row = item("cardio-detail-segment-split-0")
+        try reveal(row, in: detailScroll, maxSwipes: 6)
+        XCTAssertTrue(item("cardio-detail-segments-compact").exists)
+        XCTAssertTrue(row.label.contains("Duration"))
+        XCTAssertTrue(row.label.contains("Pace"))
+        addScreenshotAttachment(named: "W28-running-splits-accessibility")
+        VisualAudit.capture("W28 running splits accessibility text")
     }
 
     private func openWorkout(_ workout: String) throws {
