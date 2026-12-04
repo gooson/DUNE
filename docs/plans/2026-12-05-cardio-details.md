@@ -2,7 +2,7 @@
 tags: [cardio, workout-history, healthkit, swiftui]
 date: 2026-12-05
 category: plan
-status: in-progress
+status: implemented
 ---
 
 # 유산소 상세와 종목별 지표 순서
@@ -28,3 +28,9 @@ status: in-progress
 과거 요약만 있는 기록에는 빈 상태를 표시한다. GPS 단절을 건너뛰며, 심박 샘플을 초과 기간으로 외삽하지 않는다. 기록의 출처와 HealthKit 권한은 기존 읽기 경로를 따른다. 선호는 현재 설치의 설정이고 원본 운동 값을 수정하지 않는다.
 
 [Apple HealthKit 운동 이벤트](https://developer.apple.com/documentation/healthkit/hkworkoutevent) · [Apple HealthKit 연결 샘플](https://developer.apple.com/documentation/healthkit/adding-samples-to-a-workout)
+
+## 실행 결과
+
+- iPhone 18 Pro에서 지표 순서 취소·저장, 다른 러닝 기록 및 앱 재실행 후 복원, 기본값 복귀, 최대 글씨 및 구간 펼침·접힘을 확인했다. 계단 레벨과 자전거 구간 조회 오류도 확인했다.
+- iPad Pro 13-inch에서 구간 열 배치를 확인했다. Duo는 접힘에서 318pt 한 열, 펼침에서 363pt 표를 확인했다. 첫 Duo 접힘 실행의 판정이 외부 스크롤 너비를 비교해 실패했다. 판정을 카드 콘텐츠 너비로 보정한 후 접힘과 펼침에서 각각 통과했다.
+- iOS CI 결과 묶음에서 유산소 구간 단위 테스트 9건, 건강 앱 운동 상세 뷰 모델 테스트 7건의 통과를 확인했다. 실행 커밋과 PNG 원본은 [실제 화면 갤러리](../design/phone-design-map/actual/cardio-details-2026-12-05/index.html)에 기록했다. [iOS 단위 테스트 실행](https://github.com/gooson/DUNE/actions/runs/47424019469/job/145360317110)
