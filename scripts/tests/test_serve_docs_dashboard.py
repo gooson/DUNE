@@ -7,6 +7,7 @@ from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 from types import SimpleNamespace
+from urllib.parse import urljoin
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -113,6 +114,10 @@ class DashboardAccessTests(unittest.TestCase):
         (self.root / 'docs').mkdir()
         (self.root / 'docs/index.html').write_text('public index')
         (self.root / 'docs/empty').mkdir()
+        self.map = self.root / 'docs/design/review map'
+        self.map.mkdir(parents=True)
+        (self.map / 'index.html').write_text('<head></head><a href="child.html">Detail</a>')
+        (self.map / 'child.html').write_text('<head></head><p>Design detail</p>')
         self.outside = self.root.parent / 'outside.md'
         self.outside.write_text('outside fixture')
 
@@ -135,6 +140,33 @@ class DashboardAccessTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertNotIn(b'public document', response)
 
+    def test_design_directory_redirect_preserves_encoded_path_and_query(self):
+        route = '/docs/design/review%20map'
+        canonical = route + '/?view=actual%2Fphone'
+        for method in ('GET', 'HEAD'):
+            with self.subTest(method=method):
+                status, response = self.request(route + '?view=actual%2Fphone', method=method)
+                self.assertEqual(status, 301)
+                head, body = response.split(b'\r\n\r\n', 1)
+                self.assertIn(b'Location: ' + canonical.encode() + b'\r\n', head + b'\r\n')
+                self.assertIn(b'Content-Length: 0', head)
+                self.assertEqual(body, b'')
+
+        status, response = self.request(canonical)
+        self.assertEqual(status, 200)
+        self.assertIn(SERVER.MARKER.encode(), response)
+        self.assertIn(b'<a href="child.html">Detail</a>', response)
+        self.assertEqual(self.request(route + '/index.html')[0], 200)
+        child_status, child_response = self.request(urljoin(canonical, 'child.html'))
+        self.assertEqual(child_status, 200)
+        self.assertIn(b'Design detail', child_response)
+
+    def test_repeated_leading_slashes_keep_the_directory_path(self):
+        status, response = self.request('//docs/design/review%20map')
+        self.assertEqual(status, 301)
+        headers = response.split(b'\r\n\r\n', 1)[0].split(b'\r\n')
+        self.assertIn(b'Location: /docs/design/review%20map/', headers)
+
     def test_hidden_and_traversal_paths_are_denied(self):
         for path in ['/.env', '/%2eenv', '/.git/config', '/docs/../README.md', '/docs/%2e%2e/README.md', '/bad%00.md']:
             with self.subTest(path=path):
@@ -149,7 +181,9 @@ class DashboardAccessTests(unittest.TestCase):
                 self.assertEqual(self.request(path)[0], 403)
 
     def test_directory_listing_is_denied(self):
-        self.assertEqual(self.request('/docs/empty/')[0], 403)
+        for path in ['/docs/empty', '/docs/empty/']:
+            with self.subTest(path=path):
+                self.assertEqual(self.request(path)[0], 403)
 
     def test_only_loopback_host_headers_are_accepted(self):
         self.assertEqual(self.request('/README.md', host='localhost:8765')[0], 200)
