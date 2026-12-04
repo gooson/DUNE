@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import os
+import signal
 import subprocess
 import sys
 import tempfile
@@ -27,6 +28,24 @@ class CommandDeadlineTests(unittest.TestCase):
                                  sys.executable, "-c", "import sys; sys.exit(17)"],
                                 capture_output=True, text=True, timeout=5)
         self.assertEqual(result.returncode, 17)
+
+    def test_reports_child_signal_as_shell_status(self) -> None:
+        watchdog = [sys.executable, str(SCRIPT), "--seconds", "3", "--"]
+        outer_watchdog = [sys.executable, str(SCRIPT), "--seconds", "5", "--"]
+        for sig in (signal.SIGTERM, signal.SIGKILL):
+            child = [
+                sys.executable,
+                "-c", "import os, sys; os.kill(os.getpid(), int(sys.argv[1]))",
+                str(int(sig)),
+            ]
+            for nested in (False, True):
+                with self.subTest(signal=sig.name, nested=nested):
+                    prefix = outer_watchdog if nested else []
+                    result = subprocess.run(
+                        prefix + watchdog + child,
+                        capture_output=True, text=True, timeout=8,
+                    )
+                    self.assertEqual(result.returncode, 128 + sig, result.stderr)
 
     def test_nested_deadline_preserves_both_repository_lock_descriptors(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
