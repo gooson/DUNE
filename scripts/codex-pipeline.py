@@ -14,6 +14,7 @@ import fcntl
 import hashlib
 import importlib.util
 import json
+import math
 import os
 import re
 from pathlib import Path
@@ -551,8 +552,9 @@ def main():
                 if not args.command:
                     raise ValueError("command required after --")
                 if args.action == "run":
-                    if args.timeout is not None and args.timeout <= 0:
-                        raise ValueError("timeout must be positive")
+                    timeout = args.timeout
+                    if timeout is not None and (not math.isfinite(timeout) or timeout <= 0):
+                        raise ValueError("timeout must be positive and finite")
                     return run_check(root, store, args)
                 check_record(root, store, args.id, args.context, args.scope, args.command, args.content_only)
                 print(f"valid: {args.id}")
