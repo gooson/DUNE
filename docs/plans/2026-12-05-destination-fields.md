@@ -3,7 +3,7 @@ topic: Xcode 시뮬레이터 준비 판정의 필드 확인
 tags: [ci, watchos, simulator, xcode]
 category: plan
 date: 2026-12-05
-status: approved
+status: implemented
 confidence: high
 related_solutions: [2026-11-15-ci-model-evaluations-and-watch-readiness.md]
 related_brainstorms: []
