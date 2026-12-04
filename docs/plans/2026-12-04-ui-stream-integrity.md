@@ -1,7 +1,7 @@
 ---
 topic: UI runner streaming log integrity
 date: 2026-12-04
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - docs/solutions/testing/2026-10-30-audited-prestart-simulator-lock-deferral.md
@@ -71,3 +71,10 @@ The app, selection, launch and simulator logic are outside this change.
 | Xcode and tee both fail | The Xcode exit code wins and both codes appear |
 | Xcode fails after tee writes successfully | The failed Xcode receipt remains available |
 | The iPhone runner bytes change | Keep the exact reviewed profile and existing historical profiles |
+
+## Outcome
+
+Before the fix, all eight failing-writer subcases reproduced a bad outcome.
+Four reported success and four wrote a failure receipt from untrusted log
+contents. The final contracts cover both platforms and the exact lock audit
+profile. App compilation and visual capture are outside the tooling scope.
