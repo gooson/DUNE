@@ -33,12 +33,7 @@ _try_boot_cycle() {
     local boot_err
     boot_err=$(python3 "$ROOT_DIR/scripts/lib/command-deadline.py" --seconds 30 -- xcrun simctl boot "$udid" 2>&1) || true
     if [[ -n "$boot_err" ]]; then
-        # "Unable to boot device in current state: Booted" is fine
-        if echo "$boot_err" | grep -q "Booted"; then
-            echo "${label} simulator already booted."
-            return 0
-        fi
-        echo "simctl boot stderr: ${boot_err:0:200}"
+        printf 'simctl boot output: %s\n' "${boot_err:0:200}"
     fi
 
     # Poll with bootstatus first (faster, blocks until ready), fall back to list devices.
@@ -48,10 +43,23 @@ _try_boot_cycle() {
         return 0
     fi
 
-    # Fallback: poll simctl list devices. Use generous 30s sub-timeout because
-    # the CoreSimulator daemon can be slow to respond while booting.
+    # Check the exact device's structured state after a successful lookup.
+    local device_list
     while [[ "$elapsed" -lt "$timeout" ]]; do
-        if python3 "$ROOT_DIR/scripts/lib/command-deadline.py" --seconds 30 -- xcrun simctl list devices 2>/dev/null | grep -F "$udid" | grep -q "Booted"; then
+        if device_list=$(python3 "$ROOT_DIR/scripts/lib/command-deadline.py" \
+            --seconds 30 -- xcrun simctl list devices -j 2>/dev/null) &&
+            python3 -c '
+import json
+import sys
+
+devices = json.load(sys.stdin)["devices"]
+booted = any(
+    device["udid"] == sys.argv[1] and device["state"] == "Booted"
+    for entries in devices.values()
+    for device in entries
+)
+sys.exit(0 if booted else 1)
+' "$udid" <<<"$device_list" 2>/dev/null; then
             echo "${label} simulator booted (${elapsed}s)."
             return 0
         fi
