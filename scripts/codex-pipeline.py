@@ -401,6 +401,13 @@ def run_check(root, store, args):
                     status, exit_code = "interrupted", None
                 if status in ("timeout", "interrupted"):
                     stop_group(process)
+                else:
+                    # The session leader can exit while descendants still hold
+                    # the log or mutate the worktree. Clean up before hashing.
+                    try:
+                        os.killpg(process.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
         after = CHECK.fingerprint(root, args.content_only)
         after_content = after if args.content_only else CHECK.fingerprint(root, True)
         if after != before:
@@ -415,7 +422,7 @@ def run_check(root, store, args):
                        log_hash=CHECK.file_hash(log_path), ended=time.time())
     except (OSError, ValueError) as error:
         attempt.update(status="failed", reason=str(error), ended=time.time())
-        if process:
+        if process is not None and process.returncode is None:
             stop_group(process)
     finally:
         for sig, handler in previous.items():

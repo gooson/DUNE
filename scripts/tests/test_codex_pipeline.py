@@ -549,6 +549,56 @@ class PipelineTests(unittest.TestCase):
         time.sleep(1.1)
         self.assertFalse(marker.exists())
 
+    def test_completed_command_stops_descendant(self):
+        child = """
+import fcntl
+from pathlib import Path
+import sys
+import time
+
+with open(sys.argv[1], "w") as lock:
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    print("ready", flush=True)
+    release = Path(sys.argv[2])
+    deadline = time.monotonic() + 10
+    while not release.exists() and time.monotonic() < deadline:
+        time.sleep(0.01)
+"""
+        parent = """
+import subprocess
+import sys
+
+child = subprocess.Popen([sys.executable, "-c", *sys.argv[2:]],
+                         stdout=subprocess.PIPE, text=True)
+assert child.stdout.readline().strip() == "ready"
+child.stdout.close()
+sys.exit(int(sys.argv[1]))
+"""
+        for exit_code, status in ((0, "success"), (7, "failed")):
+            with self.subTest(exit_code=exit_code):
+                ident = f"completed-{exit_code}"
+                lock = self.root / ".codex-checks" / f"{ident}.lock"
+                release = lock.with_suffix(".release")
+                command = [sys.executable, "-c", parent, str(exit_code), child,
+                           str(lock), str(release)]
+                try:
+                    result = self.cli(*self.verify_args(ident=ident, command=command))
+                    self.assertEqual(result.returncode, int(exit_code != 0), result.stderr)
+                    attempt = self.state(ident)["attempts"][-1]
+                    self.assertEqual((attempt["status"], attempt["exit_code"]), (status, exit_code))
+                    with lock.open() as fixture_lock:
+                        deadline = time.monotonic() + 1
+                        while True:
+                            try:
+                                fcntl.flock(fixture_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                                break
+                            except BlockingIOError:
+                                if time.monotonic() >= deadline:
+                                    self.fail("descendant still holds its lock after the CLI returned")
+                                time.sleep(0.01)
+                finally:
+                    release.touch()
+
     def test_concurrent_duplicate_rejected(self):
         sleeper = [sys.executable, "-c", "import time; time.sleep(1)"]
         args = self.verify_args(command=sleeper)
