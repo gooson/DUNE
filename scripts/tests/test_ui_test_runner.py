@@ -151,6 +151,7 @@ class RunnerArgvTests(unittest.TestCase):
 
     def test_invalid_selector_and_excluded_plan_fail(self) -> None:
         for args in [("--only-testing", "DUNEUITests/Full/TodaySettingsRegressionTests"),
+                     ("--only-testing", "DUNEUITests/UITestBaseCase"),
                      ("--only-testing", "DUNEUITests/HealthKitPermissionUITests"),
                      ("--test-plan", "DUNEUITests-PR", "--only-testing", "DUNEUITests/SakuraThemeSnapshotTests")]:
             with self.subTest(args=args):
@@ -590,25 +591,30 @@ class RunnerIntegrationTests(unittest.TestCase):
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertEqual(receipt["status"], "passed")
 
-    def test_watch_helper_selector_fails_before_simulator_preparation(self) -> None:
-        selector = "DUNEWatchUITests/WatchWorkoutMenuUITests/openWorkoutMenu"
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            fake_bin = fake_runner_tools(root)
-            marker = root / "xcrun-called"
-            simctl = fake_bin / "xcrun"
-            simctl.write_text(f"#!/bin/sh\ntouch '{marker}'\nexit 1\n")
-            simctl.chmod(0o755)
-            result = subprocess.run(
-                ["bash", str(WATCH_RUNNER), "--no-regen", "--log-file", str(root / "watch.log"),
-                 "--only-testing", selector],
-                cwd=ROOT, env={**os.environ, "DUNE_SIM_TEST_LOCK_FD": "fixture",
-                               "PATH": str(fake_bin) + os.pathsep + os.environ["PATH"]},
-                text=True, capture_output=True, timeout=15,
-            )
-            self.assertFalse(marker.exists(), result.stdout)
-            self.assertEqual(result.returncode, 1, result.stderr)
-            self.assertIn("unknown UI test method: " + selector, result.stderr)
+    def test_watch_non_test_selectors_fail_before_simulator_preparation(self) -> None:
+        cases = (
+            ("DUNEWatchUITests/WatchWorkoutMenuUITests/openWorkoutMenu", "unknown UI test method"),
+            ("DUNEWatchUITests/WatchUITestBaseCase", "unknown UI test suite"),
+        )
+        for selector, expected_error in cases:
+            with self.subTest(selector=selector):
+                with tempfile.TemporaryDirectory() as directory:
+                    root = Path(directory)
+                    fake_bin = fake_runner_tools(root)
+                    marker = root / "xcrun-called"
+                    simctl = fake_bin / "xcrun"
+                    simctl.write_text(f"#!/bin/sh\ntouch '{marker}'\nexit 1\n")
+                    simctl.chmod(0o755)
+                    result = subprocess.run(
+                        ["bash", str(WATCH_RUNNER), "--no-regen", "--log-file", str(root / "watch.log"),
+                         "--only-testing", selector],
+                        cwd=ROOT, env={**os.environ, "DUNE_SIM_TEST_LOCK_FD": "fixture",
+                                       "PATH": str(fake_bin) + os.pathsep + os.environ["PATH"]},
+                        text=True, capture_output=True, timeout=15,
+                    )
+                    self.assertFalse(marker.exists(), result.stdout)
+                    self.assertEqual(result.returncode, 1, result.stderr)
+                    self.assertIn(expected_error, result.stderr)
 
     def test_watch_runner_rejects_missing_smoke_selector(self) -> None:
         selector = "DUNEWatchUITests/WatchHomeSmokeTests/testHomeRenders"

@@ -54,9 +54,10 @@ def check_plan(path: Path, selectors: list[str], target: str = "DUNEUITests") ->
         if parts[0] != target or len(parts) not in (2, 3):
             raise ValueError(f"invalid UI test selector: {selector}")
         suite = parts[1]
-        if suite not in methods_by_suite:
+        methods = methods_by_suite.get(suite)
+        if not methods:
             raise ValueError(f"unknown UI test suite: {suite}")
-        if len(parts) == 3 and parts[2] not in methods_by_suite[suite]:
+        if len(parts) == 3 and parts[2] not in methods:
             raise ValueError(f"unknown UI test method: {selector}")
         for skip in skipped:
             if covers(skip, selector):
