@@ -65,6 +65,22 @@ class ContextTests(unittest.TestCase):
         _, manifest = self.snapshot()
         self.assertIn("original.txt", manifest["paths"])
 
+    def test_missing_manifest_paths_are_rejected(self):
+        (self.root / "original.txt").write_text("staged content\n")
+        self.git("add", "original.txt")
+        (self.root / "original.txt").write_text("original\n")
+        (self.root / "untracked file.txt").write_text("new\n")
+        directory, manifest = self.snapshot()
+        self.assertEqual(self.run_helper("check", str(directory)).returncode, 0)
+
+        for field in ("paths", "untracked_read_separately"):
+            with self.subTest(field=field):
+                altered = {**manifest, field: []}
+                (directory / "manifest.json").write_text(json.dumps(altered))
+                result = self.run_helper("check", str(directory))
+                self.assertEqual(result.returncode, 1, result.stdout)
+                self.assertIn("snapshot path inventory is inconsistent", result.stderr)
+
     def test_missing_or_modified_patch_is_rejected(self):
         for remove in (False, True):
             directory, _ = self.snapshot()

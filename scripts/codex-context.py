@@ -16,6 +16,8 @@ spec = importlib.util.spec_from_file_location(
 checks = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(checks)
 
+DIFF_OPTIONS = ("--no-ext-diff", "--no-textconv", "--no-renames")
+
 
 def emit(value):
     print(json.dumps(value, ensure_ascii=True, indent=2))
@@ -34,26 +36,39 @@ def inventory(root):
           "note": "File sizes only; this is not automatic context usage or a rule skip list."})
 
 
-def snapshot(root, base):
-    before = checks.fingerprint(root)
-    ancestor = checks.git(root, "merge-base", "HEAD", base).decode().strip()
-    options = ("--no-ext-diff", "--no-textconv", "--no-renames")
-    changed = checks.git(root, "diff", *options, "--name-only", "-z", ancestor, "--")
+def path_inventory(root, revisions):
+    tracked = set()
+    for args in revisions:
+        changed = checks.git(root, "diff", *DIFF_OPTIONS, "--name-only", "-z", *args, "--")
+        tracked.update(changed.split(b"\0"))
     untracked = checks.git(root, "ls-files", "--others", "--exclude-standard", "-z")
-    decode = lambda data: sorted(p.decode(errors="surrogateescape") for p in data.split(b"\0") if p)
+    return {
+        "paths": sorted(p.decode(errors="surrogateescape") for p in tracked if p),
+        "untracked_read_separately": sorted(
+            p.decode(errors="surrogateescape") for p in untracked.split(b"\0") if p
+        ),
+    }
+
+
+def patch_revisions(ancestor):
     # Separate index/worktree patches preserve staged edits reverted in the worktree.
-    patches = {
+    return {
         "branch.patch": (ancestor, "HEAD"),
         "staged.patch": ("--cached", "HEAD"),
         "unstaged.patch": (),
     }
-    staged = checks.git(root, "diff", *options, "--cached", "--name-only", "-z", "HEAD", "--")
-    unstaged = checks.git(root, "diff", *options, "--name-only", "-z", "--")
+
+
+def snapshot(root, base):
+    before = checks.fingerprint(root)
+    ancestor = checks.git(root, "merge-base", "HEAD", base).decode().strip()
+    patches = patch_revisions(ancestor)
+    paths = path_inventory(root, patches.values())
     with tempfile.TemporaryDirectory(prefix="codex-context-build-") as scratch:
         scratch = Path(scratch)
         for name, revisions in patches.items():
             with (scratch / name).open("wb") as output:
-                subprocess.run(["git", "diff", *options, *revisions, "--"], cwd=root,
+                subprocess.run(["git", "diff", *DIFF_OPTIONS, *revisions, "--"], cwd=root,
                                stdout=output, check=True)
         if before != checks.fingerprint(root):
             raise ValueError("worktree changed during snapshot; do not reuse")
@@ -62,8 +77,7 @@ def snapshot(root, base):
             (scratch / name).replace(destination / name)
     manifest = {"root": str(root), "base": base, "merge_base": ancestor,
                 "fingerprint": before,
-                "paths": sorted(set(decode(changed) + decode(staged) + decode(unstaged))),
-                "untracked_read_separately": decode(untracked),
+                **paths,
                 "patches": {name: checks.file_hash(destination / name) for name in patches},
                 "note": "Binary bodies and untracked content require separate inspection. Not review/test evidence."}
     (destination / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
@@ -79,7 +93,11 @@ def validate(root, directory):
     if (manifest["root"] != str(root) or manifest["merge_base"] != ancestor
             or manifest["fingerprint"] != checks.fingerprint(root)):
         raise ValueError("snapshot is stale; collect current changes")
-    for name in ("branch.patch", "staged.patch", "unstaged.patch"):
+    patches = patch_revisions(ancestor)
+    paths = path_inventory(root, patches.values())
+    if any(manifest.get(key) != value for key, value in paths.items()):
+        raise ValueError("snapshot path inventory is inconsistent; collect current changes")
+    for name in patches:
         if checks.file_hash(directory / name) != manifest["patches"][name]:
             raise ValueError("snapshot patch is missing or modified")
     emit({"snapshot": str(directory), "status": "current", "review_passed": False})
