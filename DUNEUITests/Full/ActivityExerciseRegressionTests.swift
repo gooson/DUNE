@@ -229,6 +229,210 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         captureWorkoutMenu("Persisted stair record and actual level history")
     }
 
+    func testWorkoutNotesSaveAndReopenPreparationAndSession() throws {
+        launchWorkoutNoteScenario()
+        openWorkoutNotePreparation()
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("workout-exercise-note-edit", maxSwipes: 8))
+        app.buttons["workout-exercise-note-edit"].firstMatch.auditTap()
+        XCTAssertTrue(app.fillTextInput("workout-exercise-note-input", with: "Keep feet planted"))
+        captureWorkoutNoteState("W06 exercise note editor")
+        app.buttons["workout-exercise-note-save"].firstMatch.auditTap()
+        assertWorkoutNoteText("workout-exercise-note-value", equals: "Keep feet planted")
+        captureWorkoutNoteState("W06 saved reusable note")
+
+        completeWorkoutForNotes()
+        let exerciseInput = "workout-completion-exercise-note-\(Fixture.benchPressID)"
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(exerciseInput, maxSwipes: 10))
+        XCTAssertTrue(app.fillTextInput(exerciseInput, with: "Keep feet planted and brace"))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("workout-completion-reflection", maxSwipes: 8))
+        XCTAssertTrue(app.fillTextInput("workout-completion-reflection", with: "Last set felt steady"))
+        captureWorkoutNoteState("W10 reusable note and session reflection before save")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.workoutCompletionDone, maxSwipes: 10))
+        app.buttons[AXID.workoutCompletionDone].firstMatch.auditTap()
+        openSavedWorkoutNoteDetail()
+        assertWorkoutNoteText("workout-exercise-note-value", equals: "Keep feet planted and brace")
+        assertWorkoutNoteText("workout-reflection-value", equals: "Last set felt steady")
+        captureWorkoutNoteState("W27 saved exercise note and separate reflection")
+
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("workout-reflection-edit", maxSwipes: 8))
+        app.buttons["workout-reflection-edit"].firstMatch.auditTap()
+        XCTAssertTrue(app.fillTextInput("workout-reflection-edit-input", with: "Last set felt steady after rest"))
+        captureWorkoutNoteState("W27 reflection editor")
+        app.buttons["workout-reflection-edit-save"].firstMatch.auditTap()
+        assertWorkoutNoteText("workout-reflection-value", equals: "Last set felt steady after rest")
+        app.buttons["exercise-inspector-close"].firstMatch.auditTap()
+        openSavedWorkoutNoteDetail()
+        assertWorkoutNoteText("workout-reflection-value", equals: "Last set felt steady after rest")
+        captureWorkoutNoteState("W27 reopened edited reflection")
+        app.buttons["exercise-inspector-close"].firstMatch.auditTap()
+
+        openWorkoutNotePreparation(fromExerciseList: true)
+        assertWorkoutNoteText("workout-exercise-note-value", equals: "Keep feet planted and brace")
+        XCTAssertFalse(app.staticTexts["Last set felt steady after rest"].exists,
+                       "The previous session reflection must not become reusable exercise guidance")
+        captureWorkoutNoteState("W06 next workout retains only reusable note")
+    }
+
+    func testWorkoutNotesSkipReflectionKeepsExerciseNote() throws {
+        launchWorkoutNoteScenario()
+        openWorkoutNotePreparation()
+        completeWorkoutForNotes()
+        let exerciseInput = "workout-completion-exercise-note-\(Fixture.benchPressID)"
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(exerciseInput, maxSwipes: 10))
+        XCTAssertTrue(app.fillTextInput(exerciseInput, with: "Pause at the bottom"))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("workout-completion-reflection", maxSwipes: 8))
+        XCTAssertTrue(app.fillTextInput("workout-completion-reflection", with: "This reflection should be skipped"))
+        captureWorkoutNoteState("W10 reflection draft before explicit skip")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("workout-reflection-skip", maxSwipes: 10))
+        app.buttons["workout-reflection-skip"].firstMatch.auditTap()
+        openSavedWorkoutNoteDetail()
+        assertWorkoutNoteText("workout-exercise-note-value", equals: "Pause at the bottom")
+        assertWorkoutNoteText("workout-reflection-value", equals: "No reflection recorded")
+        XCTAssertFalse(app.staticTexts["This reflection should be skipped"].exists)
+        captureWorkoutNoteState("W27 skipped reflection preserves saved workout and reusable note")
+        app.buttons["exercise-inspector-close"].firstMatch.auditTap()
+        openSavedWorkoutNoteDetail()
+        assertWorkoutNoteText("workout-reflection-value", equals: "No reflection recorded")
+        captureWorkoutNoteState("W27 reopened workout after reflection skip")
+    }
+
+    func testWatchReflectionDraftReopensAndPromotesAfterDelayedReceipt() throws {
+        var configuration = launchConfiguration
+        // Pending drafts must survive process death, so this fixture uses the dedicated simulator's store.
+        configuration.resetState = false
+        configuration.additionalArguments += [
+            "--ui-watch-reflection-fixture", "--ui-reset-watch-reflection-fixture",
+            "-AppleLanguages", "(en)", "-AppleLocale", "en_US"
+        ]
+        launchApp(with: configuration)
+        openWatchReflectionFixtureDetail()
+        XCTAssertTrue(app.descendants(matching: .any)["workout-reflection-waiting"].firstMatch.waitForExistence(timeout: 8))
+        captureWorkoutNoteState("W28 archive arrived before Watch record")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("watch-reflection-edit", maxSwipes: 8))
+        app.buttons["watch-reflection-edit"].firstMatch.auditTap()
+        XCTAssertTrue(app.fillTextInput("watch-reflection-input", with: "Offline draft before receipt"))
+        captureWorkoutNoteState("W28 offline draft before process restart")
+
+        configuration.additionalArguments.removeAll { $0 == "--ui-reset-watch-reflection-fixture" }
+        launchApp(with: configuration)
+        openWatchReflectionFixtureDetail()
+        assertWorkoutNoteText("watch-reflection-draft", equals: "Offline draft before receipt")
+        XCTAssertTrue(app.descendants(matching: .any)["workout-reflection-waiting"].firstMatch.exists)
+        captureWorkoutNoteState("W28 unsubmitted draft restored after process restart")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("watch-reflection-edit", maxSwipes: 8))
+        app.buttons["watch-reflection-edit"].firstMatch.auditTap()
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("watch-reflection-skip", maxSwipes: 8))
+        app.buttons["watch-reflection-skip"].firstMatch.auditTap()
+        let draft = app.staticTexts["watch-reflection-draft"].firstMatch
+        XCTAssertTrue(draft.waitForNonExistence(timeout: 5), "Skip should clear only the pending reflection draft")
+        captureWorkoutNoteState("W28 skipped offline draft still waiting for Watch record")
+
+        app.buttons["watch-reflection-edit"].firstMatch.auditTap()
+        XCTAssertTrue(app.fillTextInput("watch-reflection-input", with: "Steady rhythm on the Watch"))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("watch-reflection-save", maxSwipes: 8))
+        app.buttons["watch-reflection-save"].firstMatch.auditTap()
+        assertWorkoutNoteText("watch-reflection-draft", equals: "Steady rhythm on the Watch")
+        XCTAssertTrue(app.descendants(matching: .any)["workout-reflection-waiting"].firstMatch.exists)
+        captureWorkoutNoteState("W28 submitted reflection retained while Watch record is unavailable")
+
+        // DEBUG fixture delivers the record and invokes the production promotion transaction.
+        // This validates local arrival handling, not WatchConnectivity transport.
+        configuration.additionalArguments.append("--ui-receive-watch-reflection-fixture")
+        launchApp(with: configuration)
+        openWatchReflectionFixtureDetail()
+        assertWorkoutNoteText("workout-reflection-value", equals: "Steady rhythm on the Watch")
+        XCTAssertFalse(app.descendants(matching: .any)["workout-reflection-waiting"].firstMatch.exists)
+        XCTAssertFalse(app.staticTexts["watch-reflection-draft"].firstMatch.exists)
+        captureWorkoutNoteState("W28 received workout owns the submitted reflection after relaunch")
+    }
+
+    private func openWatchReflectionFixtureDetail() {
+        openNotificationHub()
+        let rowID = AXID.notificationWorkoutRow(Fixture.notificationWorkoutRouteID)
+        let hub = app.collectionViews[AXID.notificationHubScreen].firstMatch
+        let row = app.buttons[rowID].firstMatch
+        for _ in 0..<12 where !(row.exists && row.isHittable) { hub.swipeUp(velocity: .slow) }
+        XCTAssertTrue(row.waitForExistence(timeout: 8) && row.isHittable)
+        row.auditTap()
+        XCTAssertTrue(app.scrollViews[AXID.healthkitWorkoutDetailScreen].firstMatch.waitForExistence(timeout: 10))
+    }
+
+    private func launchWorkoutNoteScenario() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments += ["--ui-design-map-one-set", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        launchApp(with: configuration)
+    }
+
+    private func openWorkoutNotePreparation(fromExerciseList: Bool = false) {
+        if fromExerciseList {
+            app.descendants(matching: .any)[AXID.exerciseToolbarAdd].firstMatch.auditTap()
+            app.descendants(matching: .any)[AXID.exerciseMenuSingle].firstMatch.auditTap()
+            XCTAssertTrue(app.descendants(matching: .any)[AXID.pickerRootList].firstMatch.waitForExistence(timeout: 8))
+        } else {
+            openExerciseSingleExercisePicker()
+        }
+        XCTAssertTrue(app.fillTextInput(AXID.pickerSearchField, with: "Bench Press"))
+        dismissSearchKeyboardIfPresent()
+        let detailID = AXID.pickerExerciseDetailButton(Fixture.benchPressID)
+        XCTAssertTrue(app.scrollToHittablePickerElementIfNeeded(detailID, maxSwipes: 8))
+        app.descendants(matching: .any)[detailID].firstMatch.auditTap()
+        XCTAssertTrue(app.descendants(matching: .any)[AXID.exerciseDetailScreen].firstMatch.waitForExistence(timeout: 8))
+        captureWorkoutNoteState("W05 exercise detail before preparation")
+        app.descendants(matching: .any)[AXID.exerciseDetailStart].firstMatch.auditTap()
+        XCTAssertTrue(app.descendants(matching: .any)[AXID.exerciseStartScreen].firstMatch.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("workout-exercise-note-value", maxSwipes: 8))
+        captureWorkoutNoteState("W06 exercise note in preparation")
+    }
+
+    private func completeWorkoutForNotes() {
+        app.buttons[AXID.exerciseStartButton].firstMatch.auditTap()
+        XCTAssertTrue(app.descendants(matching: .any)[AXID.workoutSessionScreen].firstMatch.waitForExistence(timeout: 10))
+        for control in ["+2.5", "+1"] {
+            XCTAssertTrue(scrollToWorkoutControl(control, maxSwipes: 10))
+            app.buttons[control].firstMatch.auditTap()
+        }
+        XCTAssertTrue(scrollToWorkoutControl(AXID.workoutSessionCompleteSet, maxSwipes: 10))
+        let complete = app.buttons[AXID.workoutSessionCompleteSet].firstMatch
+        XCTAssertTrue(complete.waitForExistence(timeout: 5) && complete.isEnabled)
+        complete.auditTap()
+        let done = app.buttons[AXID.workoutSessionDone].firstMatch
+        let controls = app.scrollViews["workout-session-controls"].firstMatch
+        for _ in 0..<8 where !(done.exists && done.isHittable) { controls.swipeDown(velocity: .slow) }
+        XCTAssertTrue(done.waitForExistence(timeout: 8) && waitForEnabled(done, timeout: 8) && done.isHittable)
+        done.auditTap()
+        XCTAssertTrue(app.descendants(matching: .any)[AXID.workoutCompletionSheet].firstMatch.waitForExistence(timeout: 10))
+        captureWorkoutNoteState("W10 completed real workout before notes")
+    }
+
+    private func openSavedWorkoutNoteDetail() {
+        XCTAssertTrue(app.descendants(matching: .any)[AXID.exerciseViewScreen].firstMatch.waitForExistence(timeout: 10))
+        let rowID = AXID.exerciseRow(Fixture.benchPressID)
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(rowID, maxSwipes: 10))
+        app.buttons[rowID].firstMatch.auditTap()
+        XCTAssertTrue(app.scrollViews["exercise-session-detail-scroll"].firstMatch.waitForExistence(timeout: 10))
+    }
+
+    private func assertWorkoutNoteText(_ identifier: String, equals text: String) {
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(identifier, maxSwipes: 10))
+        let value = app.staticTexts[identifier].firstMatch
+        XCTAssertTrue(value.waitForExistence(timeout: 5))
+        let matches = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", text), object: value)
+        XCTAssertEqual(XCTWaiter.wait(for: [matches], timeout: 5), .completed,
+                       "\(identifier) must display the saved text")
+    }
+
+    private func captureWorkoutNoteState(_ name: String) {
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = name
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+        let hierarchy = XCTAttachment(string: app.debugDescription)
+        hierarchy.name = "\(name) accessibility"
+        hierarchy.lifetime = .keepAlways
+        add(hierarchy)
+        VisualAudit.capture(name)
+    }
+
     private func captureWorkoutMenu(_ name: String) {
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = name
