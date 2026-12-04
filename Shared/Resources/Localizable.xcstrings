@@ -12326,6 +12326,23 @@
         }
       }
     },
+    "Close without saving notes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メモを保存せずに閉じる"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "메모를 저장하지 않고 닫기"
+          }
+        }
+      }
+    },
     "Cloudy" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14433,6 +14450,23 @@
         }
       }
     },
+    "Could not find the saved workout. Reopen the record and try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存したワークアウトが見つかりません。記録を開き直してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장된 운동을 찾을 수 없어요. 기록을 다시 열어 주세요."
+          }
+        }
+      }
+    },
     "Could not find where this notification should open. Check your notification settings." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14507,6 +14541,23 @@
         }
       }
     },
+    "Could not load the exercise note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "種目メモを読み込めませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "종목 메모를 불러오지 못했어요"
+          }
+        }
+      }
+    },
     "Could not load workout data" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14547,6 +14598,23 @@
         }
       }
     },
+    "Could not save the exercise note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "種目メモを保存できませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "종목 메모를 저장하지 못했어요"
+          }
+        }
+      }
+    },
     "Could not save the plan" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14577,6 +14645,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "계획을 저장할 수 없어요. 다시 시도해 주세요."
+          }
+        }
+      }
+    },
+    "Could not save the reflection" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "振り返りを保存できませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "회고를 저장하지 못했어요"
           }
         }
       }
@@ -14623,6 +14708,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기록을 저장할 수 없어요. 입력을 확인해 주세요"
+          }
+        }
+      }
+    },
+    "Could not save workout notes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトのメモを保存できませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 메모를 저장하지 못했어요"
           }
         }
       }
@@ -17870,6 +17972,23 @@
         }
       }
     },
+    "Edit Exercise Note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "種目メモを編集"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "종목 메모 편집"
+          }
+        }
+      }
+    },
     "Edit Habit" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -17957,6 +18076,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기록 편집"
+          }
+        }
+      }
+    },
+    "Edit Reflection" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "振り返りを編集"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "회고 편집"
           }
         }
       }
@@ -19553,6 +19689,40 @@
     },
     "Exercise not found" : {
       "extractionState" : "manual"
+    },
+    "Exercise Note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "種目メモ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "종목 메모"
+          }
+        }
+      }
+    },
+    "Exercise Notes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "種目メモ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "종목 메모"
+          }
+        }
+      }
     },
     "Exercise Volume Impact" : {
       "extractionState" : "manual",
@@ -25227,6 +25397,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "어떠셨나요?"
+          }
+        }
+      }
+    },
+    "How did this workout go?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今回のワークアウトはどうでしたか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이번 운동은 어땠나요?"
           }
         }
       }
@@ -33983,6 +34170,23 @@
         }
       }
     },
+    "No exercise note yet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "種目メモはまだありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아직 종목 메모가 없어요"
+          }
+        }
+      }
+    },
     "No Exercises" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -34714,6 +34918,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "아직 기록이 없습니다."
+          }
+        }
+      }
+    },
+    "No reflection recorded" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "振り返りはありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "남긴 회고가 없어요"
           }
         }
       }
@@ -35928,6 +36149,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동 20분 이상인 날만 집계돼요"
+          }
+        }
+      }
+    },
+    "Only for this workout" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今回のワークアウトにのみ表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이번 운동에만 표시"
           }
         }
       }
@@ -44233,6 +44471,23 @@
         }
       }
     },
+    "Save Notes and Finish" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メモと振り返りを保存"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "메모와 회고 저장"
+          }
+        }
+      }
+    },
     "Save photo to Files" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -44246,6 +44501,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "파일에 사진 저장"
+          }
+        }
+      }
+    },
+    "Save Reflection" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "振り返りを保存"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "회고 저장"
           }
         }
       }
@@ -44365,6 +44637,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "저장됨"
+          }
+        }
+      }
+    },
+    "Saved on this iPhone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このiPhoneに一時保存済み"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 iPhone에 임시 저장됨"
           }
         }
       }
@@ -46844,6 +47133,23 @@
         }
       }
     },
+    "Shown next time you do this exercise" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次回も表示する種目メモ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다음에도 볼 종목 메모"
+          }
+        }
+      }
+    },
     "Shown on records updated within the last 7 days" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -47192,6 +47498,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "템플릿 운동 중 전용 버튼으로 운동을 시작하거나 건너뛰기 — 기존 자동 진행 타이머 대체."
+          }
+        }
+      }
+    },
+    "Skip Reflection" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "振り返りをスキップ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "회고 건너뛰기"
           }
         }
       }
@@ -52074,6 +52397,23 @@
         }
       }
     },
+    "The saved reflection changed. Review it before saving your draft." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存済みの振り返りが更新されました。内容を確認してから再度保存してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장된 회고가 변경됐어요. 내용을 확인한 뒤 다시 저장해 주세요."
+          }
+        }
+      }
+    },
     "The selected metric is higher than in the comparison period." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -52540,6 +52880,23 @@
         }
       }
     },
+    "This exercise note changed on another device. Reopen it to review the latest note." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メモが更新されました。開き直して最新の内容を確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "메모가 변경됐어요. 다시 열어 최신 메모를 확인해 주세요."
+          }
+        }
+      }
+    },
     "This factor does not change the recovery rate." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -52953,6 +53310,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기록된 체지방률을 조사 값과 함께 표시할 수 없어요."
+          }
+        }
+      }
+    },
+    "This reflection changed on another device. Reopen it to review the latest text." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "振り返りが更新されました。開き直して最新の内容を確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "회고가 변경됐어요. 다시 열어 최신 내용을 확인해 주세요."
           }
         }
       }
@@ -57754,6 +58128,23 @@
         }
       }
     },
+    "Waiting for the Watch workout" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watchのワークアウト記録を待っています"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch 운동 기록을 기다리는 중이에요"
+          }
+        }
+      }
+    },
     "Waiting for Watch" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -60491,6 +60882,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동 기록"
+          }
+        }
+      }
+    },
+    "Workout Reflection" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今回の振り返り"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이번 운동 회고"
           }
         }
       }

@@ -4,6 +4,7 @@ import SwiftUI
 struct WeeklyWorkoutPlanView: View {
     @Query(sort: \WorkoutTemplate.name) private var templates: [WorkoutTemplate]
     @Query(sort: \ExerciseRecord.date, order: .reverse) private var records: [ExerciseRecord]
+    @Query private var exerciseNotes: [ExerciseNoteRecord]
     @State private var store = WeeklyWorkoutPlanStore.shared
     @State private var selectedDate = Date()
     @State private var errorMessage: String?
@@ -85,6 +86,9 @@ struct WeeklyWorkoutPlanView: View {
                                 if entry.isCompleted { Image(systemName: "checkmark.circle.fill").foregroundStyle(.green) }
                             }
                             if let onStartRoutine, !entry.isCompleted {
+                                plannedExerciseNotes(for: routine.exerciseIDs) {
+                                    onStartRoutine(routine, entry.id)
+                                }
                                 NavigationLink {
                                     WorkoutReadyView(routine: routine, readiness: readiness, planEntryID: entry.id) { selected, _ in
                                         onStartRoutine(selected, entry.id)
@@ -104,6 +108,10 @@ struct WeeklyWorkoutPlanView: View {
                                     }
                                     .accessibilityIdentifier("weekly-plan-selected-template")
                                 } else {
+                                    plannedExerciseNotes(for: template.exerciseEntries.map(\.exerciseDefinitionID)) {
+                                        if let onStartPlannedTemplate { onStartPlannedTemplate(template, entry.id) }
+                                        else { onStartTemplate(template) }
+                                    }
                                     Button {
                                         if let onStartPlannedTemplate {
                                             onStartPlannedTemplate(template, entry.id)
@@ -173,6 +181,40 @@ struct WeeklyWorkoutPlanView: View {
             Button("OK", role: .cancel) {}
         } message: { Text(errorMessage ?? "Please try again.") }
         .accessibilityIdentifier("weekly-workout-plan")
+    }
+
+    @ViewBuilder
+    private func plannedExerciseNotes(for exerciseIDs: [String], onStart: @escaping () -> Void) -> some View {
+        let orderedIDs = exerciseIDs.reduce(into: [String]()) { ids, id in
+            if !ids.contains(id) { ids.append(id) }
+        }
+        let visible = orderedIDs.compactMap { exerciseID -> ExerciseNoteRecord? in
+            exerciseNotes
+                .filter { $0.exerciseDefinitionID == exerciseID }
+                .max {
+                    if $0.updatedAt != $1.updatedAt { return $0.updatedAt < $1.updatedAt }
+                    return $0.id.uuidString < $1.id.uuidString
+                }
+        }.filter { !$0.text.isEmpty }
+        if !visible.isEmpty {
+            VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                Text("Exercise Notes").font(.subheadline.weight(.semibold))
+                ForEach(visible, id: \.id) { note in
+                    if let exercise = ExerciseLibraryService.shared.exercise(byID: note.exerciseDefinitionID) {
+                        NavigationLink {
+                            ExerciseDetailSheet(exercise: exercise, onSelect: onStart)
+                        } label: {
+                            VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                                Text(exercise.localizedName).font(.subheadline.weight(.medium))
+                                Text(note.text).font(.caption).foregroundStyle(.secondary)
+                            }
+                        }
+                        .accessibilityIdentifier("weekly-plan-exercise-note-\(note.exerciseDefinitionID)")
+                    }
+                }
+            }
+            .padding(.vertical, DS.Spacing.sm)
+        }
     }
 
     private func summary(on date: Date) -> String {

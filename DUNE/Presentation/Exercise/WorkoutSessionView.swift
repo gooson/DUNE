@@ -239,6 +239,7 @@ struct WorkoutSessionView: View {
                 exerciseName: exercise.localizedName,
                 setCount: viewModel.completedSetCount,
                 effortSuggestion: effortSuggestion,
+                records: savedRecord.map { [$0] } ?? [],
                 onDismiss: { selectedEffort in
                     if let effort = selectedEffort, (1...10).contains(effort) {
                         savedRecord?.applyUserEffort(effort)
@@ -388,6 +389,7 @@ struct WorkoutSessionView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             Text("Previous Workout")
                 .font(DS.Typography.sectionTitle)
+            WorkoutNoteSection(exerciseID: exercise.id)
             if viewModel.previousSets.isEmpty {
                 Text("No previous sets for this exercise")
                     .font(.subheadline)
@@ -1213,11 +1215,7 @@ struct WorkoutSessionView: View {
         let shareData = buildShareData(from: record)
         shareImage = WorkoutShareService.renderShareImage(data: shareData, weightUnit: weightUnit)
 
-        if shareImage != nil {
-            showingShareSheet = true
-        } else {
-            dismiss()
-        }
+        showingShareSheet = true
     }
 
     private func buildShareData(from record: ExerciseRecord) -> WorkoutShareData {

@@ -45,6 +45,8 @@ struct ExerciseTransitionView: View {
 
             // Template defaults
             templateDefaultsRow
+            WorkoutNoteSection(exerciseID: exercise.id)
+                .padding(.horizontal, DS.Spacing.lg)
 
             Spacer()
 

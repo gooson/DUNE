@@ -32,6 +32,7 @@ struct ExerciseSessionDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.lg) {
                 sessionHeader
+                WorkoutNoteSection(exerciseID: record.exerciseDefinitionID, reflection: record.memo, record: record)
                 if resolvedActivityType.isAtlasSupported {
                     CardioAtlasSection(
                         session: CardioAtlasSession(
