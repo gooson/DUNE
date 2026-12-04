@@ -144,6 +144,19 @@ class TestLogSummaryTests(unittest.TestCase):
         self.assertIn("Last reported test count: 3", summary)
         self.assertNotIn("Tests: 15", summary)
 
+    def test_pass_gate_uses_swift_testing_symbols_in_both_console_formats(self) -> None:
+        for skip, success in (("➜", "━"), ("\U0010065F", "\U00100882")):
+            for total in (1, 2):
+                with self.subTest(skip=skip, total=total), tempfile.TemporaryDirectory() as directory:
+                    log_path = Path(directory) / "swift-testing.log"
+                    log_path.write_text(
+                        f"{skip} Test skippedFixture() skipped.\n"
+                        f"{success}  Test run with {total} tests in 0 suites passed with 1 known issue.\n",
+                        encoding="utf-8",
+                    )
+                    _, missing_pass = MODULE.summarize(log_path, 0, "Unit tests", require_pass=True)
+                    self.assertEqual(missing_pass, total == 1)
+
     def test_default_cli_only_reports_the_supplied_exit_status(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             log_path = Path(directory) / "all-skipped.log"

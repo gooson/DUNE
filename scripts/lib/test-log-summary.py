@@ -11,9 +11,9 @@ EXECUTED = re.compile(
     r"Executed (\d+) tests?, with (?:(\d+) tests? skipped and )?(\d+) failures?\b(?: \((\d+) unexpected\))?"
 )
 SWIFT_TESTING = re.compile(
-    r"(?:[✔✘\U0010105B]\s+)?Test run with (\d+) tests?(?: in \d+ suites?)? (passed|failed)\b"
+    r"(?:[✔━✘\U0010105B\U00100882\U00100884]\s+)?Test run with (\d+) tests?(?: in \d+ suites?)? (passed|failed)\b"
 )
-SWIFT_SKIP = re.compile(r"➜ Test .+? (?:skipped[.:]|was cancelled[.:])")
+SWIFT_SKIP = re.compile(r"[➜\U0010065F]\s+Test .+? (?:skipped[.:]|was cancelled after )")
 SWIFT_EVENT = re.compile(r"(?:^|\s)([◇✔━➜✘]|\u26a0\ufe0e?) (?:Test|Suite) (.+)$")
 SWIFT_ISSUE = re.compile(r" recorded an issue(?: at | with \d+ arguments?\b|:)")
 FAILURE = re.compile(
