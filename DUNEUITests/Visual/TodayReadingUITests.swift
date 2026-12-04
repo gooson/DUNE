@@ -418,6 +418,14 @@ final class TodayDateHistoryUITests: SeededUITestBaseCase {
         return "today-date-day-\(formatter.string(from: date))"
     }
 
+    private func captureDateState(_ name: String) {
+        if VisualAudit.isEnabled {
+            VisualAudit.capture(name)
+        } else {
+            addScreenshotAttachment(named: name)
+        }
+    }
+
     private func returnFromHistoryDetail() {
         let navigationBarBack = app.navigationBars.buttons.firstMatch
         if navigationBarBack.exists {
@@ -454,7 +462,7 @@ final class TodayDateHistoryUITests: SeededUITestBaseCase {
             XCTAssertNotEqual(target.value as? String, "Recorded",
                               "The empty day must not have a record marker")
         }
-        addScreenshotAttachment(named: "TodayDate-calendar-sheet-\(recorded ? "recorded" : "empty")")
+        captureDateState("TodayDate-calendar-sheet-\(recorded ? "recorded" : "empty")")
         target.tap()
         let apply = app.buttons["today-date-apply"].firstMatch
         XCTAssertTrue(apply.waitForExistence(timeout: 5))
@@ -478,7 +486,7 @@ final class TodayDateHistoryUITests: SeededUITestBaseCase {
         XCTAssertTrue(sleepText.rangeOfCharacter(from: .decimalDigits) != nil)
         XCTAssertFalse(sleepText.contains("No record"), "The full day needs measured sleep")
         XCTAssertFalse(app.descendants(matching: .any)["today-date-condition-missing"].firstMatch.exists)
-        addScreenshotAttachment(named: "TodayDate-history-full")
+        captureDateState("TodayDate-history-full")
 
         condition.tap()
         XCTAssertTrue(app.scrollViews["condition-score-detail-screen"].firstMatch.waitForExistence(timeout: 10))
@@ -493,7 +501,7 @@ final class TodayDateHistoryUITests: SeededUITestBaseCase {
         let dateLabel = date.string(from: yesterday)
         XCTAssertTrue(app.staticTexts.allElementsBoundByIndex.contains { $0.label.contains(dateLabel) },
                       "Condition detail should identify the selected day")
-        addScreenshotAttachment(named: "TodayDate-history-condition-detail")
+        captureDateState("TodayDate-history-condition-detail")
 
         returnFromHistoryDetail()
         let returnButton = app.buttons["today-date-return"].firstMatch
@@ -501,7 +509,7 @@ final class TodayDateHistoryUITests: SeededUITestBaseCase {
         returnButton.tap()
         XCTAssertFalse(app.descendants(matching: .any)["today-date-history"].firstMatch.exists)
         XCTAssertTrue(app.buttons["dashboard-date-picker"].firstMatch.waitForExistence(timeout: 5))
-        addScreenshotAttachment(named: "TodayDate-return-today")
+        captureDateState("TodayDate-return-today")
     }
 
     func testPartialDayHasWorkoutWithoutCondition() {
@@ -526,19 +534,19 @@ final class TodayDateHistoryUITests: SeededUITestBaseCase {
         XCTAssertTrue(app.descendants(matching: .any)["today-date-condition-missing"].firstMatch.waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["today-date-condition"].firstMatch.exists)
         XCTAssertFalse(app.buttons["today-date-workout-\(yesterdayWorkoutID)"].firstMatch.exists)
-        addScreenshotAttachment(named: "TodayDate-history-partial")
+        captureDateState("TodayDate-history-partial")
 
         workout.tap()
         XCTAssertTrue(app.scrollViews["exercise-session-detail-scroll"].firstMatch.waitForExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts.allElementsBoundByIndex.contains { normalized($0.label).contains(normalized(expectedTime)) },
                       "The opened workout must retain the selected row's start time")
-        addScreenshotAttachment(named: "TodayDate-history-workout-detail")
+        captureDateState("TodayDate-history-workout-detail")
         returnFromHistoryDetail()
         XCTAssertTrue(app.descendants(matching: .any)["today-date-history"].firstMatch.waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["today-date-workout-\(previousWorkoutID)"].firstMatch.waitForExistence(timeout: 5))
         XCTAssertTrue(app.descendants(matching: .any)["today-date-condition-missing"].firstMatch.exists)
         XCTAssertTrue(app.buttons["today-date-return"].firstMatch.exists)
-        addScreenshotAttachment(named: "TodayDate-history-after-workout-back")
+        captureDateState("TodayDate-history-after-workout-back")
     }
 
     func testMeasuredZeroIsARecordedScore() {
@@ -551,7 +559,7 @@ final class TodayDateHistoryUITests: SeededUITestBaseCase {
         XCTAssertFalse(app.descendants(matching: .any)["today-date-condition-missing"].firstMatch.exists)
         XCTAssertFalse(app.buttons["today-date-workout-\(yesterdayWorkoutID)"].firstMatch.exists)
         XCTAssertFalse(app.buttons["today-date-workout-\(previousWorkoutID)"].firstMatch.exists)
-        addScreenshotAttachment(named: "TodayDate-history-measured-zero")
+        captureDateState("TodayDate-history-measured-zero")
     }
 
     func testEmptyDayExposesNoHistoricalRecords() {
@@ -563,7 +571,7 @@ final class TodayDateHistoryUITests: SeededUITestBaseCase {
         XCTAssertFalse(app.buttons["today-date-workout-\(yesterdayWorkoutID)"].firstMatch.exists)
         XCTAssertFalse(app.buttons["today-date-workout-\(previousWorkoutID)"].firstMatch.exists)
         XCTAssertEqual(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "today-date-workout-")).count, 0)
-        addScreenshotAttachment(named: "TodayDate-history-empty")
+        captureDateState("TodayDate-history-empty")
     }
 
     func testCalendarPagesBackAndForwardWithoutChangingToday() {
@@ -576,10 +584,10 @@ final class TodayDateHistoryUITests: SeededUITestBaseCase {
         XCTAssertTrue(next.waitForExistence(timeout: 5))
         XCTAssertTrue(next.isEnabled)
         XCTAssertTrue(app.descendants(matching: .any)["today-date-calendar-ready"].firstMatch.waitForExistence(timeout: 8))
-        addScreenshotAttachment(named: "TodayDate-calendar-previous-month")
+        captureDateState("TodayDate-calendar-previous-month")
         next.tap()
         XCTAssertTrue(app.buttons[dayIdentifier(localDay(0))].firstMatch.waitForExistence(timeout: 5))
         XCTAssertTrue(app.descendants(matching: .any)["today-date-calendar-ready"].firstMatch.waitForExistence(timeout: 8))
-        addScreenshotAttachment(named: "TodayDate-calendar-current-month")
+        captureDateState("TodayDate-calendar-current-month")
     }
 }
