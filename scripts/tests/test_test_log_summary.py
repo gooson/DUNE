@@ -20,7 +20,8 @@ class TestLogSummaryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="test logs ") as directory:
             log_path = Path(directory) / "xcode build output.log"
             log_path.write_text(contents, encoding="utf-8")
-            return MODULE.summarize(log_path, exit_status, "UI tests"), log_path
+            summary, _ = MODULE.summarize(log_path, exit_status, "UI tests")
+            return summary, log_path
 
     def test_failed_exit_overrides_success_line(self) -> None:
         summary, path = self.summarize(
@@ -142,6 +143,17 @@ class TestLogSummaryTests(unittest.TestCase):
         )
         self.assertIn("Last reported test count: 3", summary)
         self.assertNotIn("Tests: 15", summary)
+
+    def test_default_cli_only_reports_the_supplied_exit_status(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            log_path = Path(directory) / "all-skipped.log"
+            log_path.write_text("Executed 1 test, with 1 test skipped and 0 failures", encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, str(HELPER), str(log_path), "0", "UI tests"],
+                capture_output=True, text=True, check=True,
+            )
+            self.assertIn("UI tests: passed", result.stdout)
+            self.assertIn("Last reported skips: 1", result.stdout)
 
     def test_cli_accepts_log_path_with_spaces(self) -> None:
         with tempfile.TemporaryDirectory(prefix="test logs ") as directory:

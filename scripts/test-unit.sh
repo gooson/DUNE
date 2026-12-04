@@ -395,16 +395,15 @@ run_suite() {
     fi
     set -e
 
-    if ! python3 "$TEST_SUMMARY" "$log_file" "$test_exit" "$suite_name"; then
-        echo "${suite_name}: summary unavailable (xcodebuild exit ${test_exit})"
-        echo "Full log: $log_file"
+    if ! python3 "$TEST_SUMMARY" "$log_file" "$test_exit" "$suite_name" --require-pass; then
+        echo "Full log: $log_file" >&2
+        if [[ "$test_exit" -eq 0 ]]; then
+            exit 1
+        fi
+        echo "${suite_name}: summary unavailable (xcodebuild exit ${test_exit})" >&2
     fi
     if [[ "$test_exit" -ne 0 ]]; then
         exit "$test_exit"
-    fi
-    if ! grep -Eq 'Executed [1-9][0-9]* tests?, with|Test run with [1-9][0-9]* tests?( in [1-9][0-9]* suites?)? (passed|failed)' "$log_file"; then
-        echo "${suite_name}: requested tests have no positive execution count in $log_file" >&2
-        exit 1
     fi
 }
 
