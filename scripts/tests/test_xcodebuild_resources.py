@@ -163,6 +163,45 @@ class ResourceBudgetTests(unittest.TestCase):
                         )
                         self.assertIn(f"{option} requires", result.stderr)
 
+    def test_targeted_build_prepares_custom_log_parent_before_regeneration(self) -> None:
+        for location in ("relative", "absolute", "blocked"):
+            with self.subTest(location=location), tempfile.TemporaryDirectory() as directory:
+                base = Path(directory)
+                scripts = base / "scripts"
+                lib = scripts / "lib"
+                lib.mkdir(parents=True)
+                shutil.copyfile(ROOT / "scripts/build-target.sh", scripts / "build-target.sh")
+                shutil.copyfile(HELPER, lib / HELPER.name)
+                (lib / "regen-project.sh").write_text(
+                    'regen_project() { touch regen-started; }\n'
+                )
+                xcodebuild = base / "xcodebuild"
+                xcodebuild.write_text("#!/bin/sh\necho '** TEST BUILD SUCCEEDED **'\n")
+                xcodebuild.chmod(0o755)
+                relative_path = Path("custom reports/ios/build log.txt")
+                log_path = base / relative_path
+                if location == "blocked":
+                    (base / "custom reports").write_text("keep this file")
+
+                run = subprocess.run(
+                    ["bash", str(scripts / "build-target.sh"), "--scheme", "DUNE",
+                     "--platform", "ios", "--log-file",
+                     str(log_path if location == "absolute" else relative_path)],
+                    cwd=base,
+                    env=environment(PATH=str(base) + os.pathsep + os.environ["PATH"]),
+                    capture_output=True, text=True, timeout=5,
+                )
+
+                if location == "blocked":
+                    self.assertNotEqual(run.returncode, 0)
+                    self.assertIn("custom reports", run.stderr)
+                    self.assertFalse((base / "regen-started").exists(), run.stdout + run.stderr)
+                    self.assertEqual((base / "custom reports").read_text(), "keep this file")
+                else:
+                    self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+                    self.assertTrue((base / "regen-started").exists())
+                    self.assertEqual(log_path.read_text(), "** TEST BUILD SUCCEEDED **\n")
+
     def test_build_command_receives_budget_without_real_tools(self) -> None:
         command = self.fake_build("build-ios.sh")
         self.assertEqual(command[command.index("-jobs") + 1], "2")
