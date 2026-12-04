@@ -396,11 +396,11 @@ run_suite() {
     set -e
 
     if ! python3 "$TEST_SUMMARY" "$log_file" "$test_exit" "$suite_name" --require-pass; then
-        echo "Full log: $log_file" >&2
         if [[ "$test_exit" -eq 0 ]]; then
             exit 1
         fi
         echo "${suite_name}: summary unavailable (xcodebuild exit ${test_exit})" >&2
+        echo "Full log: $log_file" >&2
     fi
     if [[ "$test_exit" -ne 0 ]]; then
         exit "$test_exit"

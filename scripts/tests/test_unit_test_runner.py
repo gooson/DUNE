@@ -436,6 +436,7 @@ class UnitRunnerTests(unittest.TestCase):
                     self.assertIn("Last reported skips: 1", result.stdout)
                     if expected:
                         self.assertIn("no positive passing-test count", result.stdout)
+                        self.assertEqual((result.stdout + result.stderr).count("Full log:"), 1)
 
     def test_diagnostics_and_failed_summaries_are_not_pass_evidence(self) -> None:
         for log_text in (
@@ -448,6 +449,18 @@ class UnitRunnerTests(unittest.TestCase):
                 result, _ = self.fake_run(Path(directory), "--ios-only", log_text=log_text)
                 self.assertEqual(result.returncode, 1)
                 self.assertIn("no positive passing-test count", result.stdout)
+
+    def test_swift_testing_summary_counts_skipped_tests_in_zero_suites(self) -> None:
+        for count, expected in ((1, 1), (2, 0)):
+            noun = "test" if count == 1 else "tests"
+            with self.subTest(count=count), tempfile.TemporaryDirectory() as directory:
+                result, _ = self.fake_run(
+                    Path(directory), "--watch-only", "--only-testing", WATCH,
+                    log_text="◇ Test run started.\n"
+                             "➜ Test skippedFixture() skipped: \"Skip fixture\"\n"
+                             f"✔ Test run with {count} {noun} in 0 suites passed after 0.001 seconds.",
+                )
+                self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
 
     def test_modern_swift_testing_count_after_xctest_zero(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

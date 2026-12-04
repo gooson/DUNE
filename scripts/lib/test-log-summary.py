@@ -11,8 +11,9 @@ EXECUTED = re.compile(
     r"Executed (\d+) tests?, with (?:(\d+) tests? skipped and )?(\d+) failures?\b(?: \((\d+) unexpected\))?"
 )
 SWIFT_TESTING = re.compile(
-    r"(?:[✔✘] )?Test run with (\d+) tests?(?: in [1-9]\d* suites?)? (passed|failed)\b"
+    r"(?:[✔✘\U0010105B]\s+)?Test run with (\d+) tests?(?: in \d+ suites?)? (passed|failed)\b"
 )
+SWIFT_SKIP = re.compile(r"➜ Test .+? (?:skipped[.:]|was cancelled[.:])")
 SWIFT_EVENT = re.compile(r"(?:^|\s)([◇✔━➜✘]|\u26a0\ufe0e?) (?:Test|Suite) (.+)$")
 SWIFT_ISSUE = re.compile(r" recorded an issue(?: at | with \d+ arguments?\b|:)")
 FAILURE = re.compile(
@@ -32,6 +33,7 @@ def summarize(
     first_swift_issue = None
     failure_count = 0
     has_pass = False
+    swift_skips = 0
     count = None
     reported_skips = None
     reported_failures = None
@@ -52,8 +54,12 @@ def summarize(
                     count = int(match.group(1))
                     reported_skips = None
                     reported_failures = None
-                    if count > 0 and match.group(2) == "passed":
+                    # Swift Testing counts skipped tests in its run summary.
+                    if count > swift_skips and match.group(2) == "passed":
                         has_pass = True
+                    swift_skips = 0
+                elif SWIFT_SKIP.match(line):
+                    swift_skips += 1
 
             if exit_status == 0:
                 continue
