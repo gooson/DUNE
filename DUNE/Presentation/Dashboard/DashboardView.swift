@@ -3,6 +3,9 @@ import SwiftData
 
 struct DashboardView: View {
     @State private var viewModel: DashboardViewModel
+    @Environment(\.calendar) private var calendar
+    @State private var selectedDay: DateComponents?
+    @State private var showsDatePicker = false
     @State private var isShowingPinnedEditor = false
     @State private var showsAllWorkoutTypes = false
     @State private var templateNudgeToSave: WorkoutTemplateRecommendation?
@@ -100,7 +103,11 @@ struct DashboardView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: sizeClass == .regular ? DS.Spacing.xxl : DS.Spacing.xl) {
-                if !launchExperienceReady {
+                if let selectedDay, let day = calendar.date(from: selectedDay) {
+                    TodayHistoryView(day: day, canReadHealth: canLoadHealthKitData,
+                                     scoreRefreshService: scoreRefreshService) { self.selectedDay = nil }
+                        .id(day)
+                } else if !launchExperienceReady {
                     DashboardSkeletonView()
                 } else if viewModel.shouldShowSkeleton(
                     canLoadHealthKitData: canLoadHealthKitData,
@@ -223,6 +230,13 @@ struct DashboardView: View {
         .onReceive(NotificationCenter.default.mainThreadPublisher(for: WhatsNewStore.didChangeNotification)) { _ in
             reloadUnreadCount()
         }
+        .sheet(isPresented: $showsDatePicker) {
+            TodayDatePicker(date: selectedDay.flatMap { calendar.date(from: $0) } ?? .now,
+                            canReadHealth: canLoadHealthKitData) { day in
+                selectedDay = calendar.isDateInToday(day) ? nil : calendar.dateComponents([.era, .year, .month, .day], from: day)
+                scrollPosition.scrollTo(edge: .top)
+            }
+        }
         .sheet(isPresented: $isShowingPinnedEditor) {
             PinnedMetricsEditorView(
                 selection: Binding(
@@ -251,6 +265,12 @@ struct DashboardView: View {
         }
         .englishNavigationTitle("Today")
         .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                Button { showsDatePicker = true } label: {
+                    Label("Select date", systemImage: "calendar")
+                }
+                .accessibilityIdentifier("dashboard-date-picker")
+            }
             dashboardToolbarItem
         }
         .navigationDestination(isPresented: $showSettings) {
@@ -261,7 +281,7 @@ struct DashboardView: View {
             )
         }
         .onChange(of: viewModel.briefingData != nil) { _, hasData in
-            if hasData,
+            if hasData, selectedDay == nil, !showsDatePicker,
                !notificationHubIsActive,
                !isBriefingDisabled,
                MorningBriefingViewModel.shouldShowBriefing() {

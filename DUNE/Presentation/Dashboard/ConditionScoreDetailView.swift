@@ -12,12 +12,13 @@ struct ConditionScoreDetailView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.appTheme) private var theme
 
-    init(score: ConditionScore, scoreRefreshService: ScoreRefreshService? = nil, initialPeriod: TimePeriod = .week) {
+    init(score: ConditionScore, scoreRefreshService: ScoreRefreshService? = nil, initialPeriod: TimePeriod = .week,
+         historicalDay: Date? = nil) {
         self.score = score
         self.scoreRefreshService = scoreRefreshService
         _viewModel = State(initialValue: ConditionScoreDetailViewModel(
             scoreRefreshService: scoreRefreshService,
-            initialPeriod: initialPeriod
+            initialPeriod: initialPeriod, historicalDay: historicalDay
         ))
     }
 
@@ -181,7 +182,8 @@ struct ConditionScoreDetailView: View {
                     data: viewModel.chartData, baseline: 50, yAxisLabel: "Score",
                     timePeriod: viewModel.selectedPeriod, tintColor: score.status.color,
                     trendLine: viewModel.trendLineData, scrollDomain: viewModel.scrollDomain,
-                    scrollPosition: $viewModel.scrollPosition
+                    scrollPosition: $viewModel.scrollPosition,
+                    visibleDuration: viewModel.historicalDayInterval?.duration
                 )
                 // The chart owns its scaled height so AX text cannot overflow into period controls.
                 .overlay {
