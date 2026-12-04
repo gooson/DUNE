@@ -3,7 +3,7 @@ topic: ui-method-selectors
 tags: [ui-test, xctest, selector, python]
 date: 2026-12-04
 category: plan
-status: approved
+status: implemented
 confidence: high
 related_solutions: [docs/solutions/testing/2026-09-27-change-aware-ui-gate.md]
 ---
@@ -25,7 +25,7 @@ iPhone과 Watch 실행기는 `--only-testing`의 메서드 이름을 Swift 파�
 ## Implementation Steps
 
 1. 실제 iOS 소스에서 다른 클래스의 메서드와 설정 메서드를 선택하고, Watch에서 메뉴 헬퍼를 선택한다. 기존 코드가 세 선택을 허용하는지 확인한다.
-2. DUNE UI 테스트 소스의 최상위 클래스별로 매개변수가 없고 반환값이 없는 `test` 접두어 인스턴스 메서드를 찾는다. 대상, suite, plan 제외 검사 계약을 유지한다.
+2. DUNE UI 테스트 소스의 최상위 클래스별로 매개변수가 없고 반환값이 없는 `test` 접두어 인스턴스 메서드를 찾는다. 명시적으로 고른 클래스에는 테스트 메서드가 하나 이상 있어야 한다. 대상과 plan 제외 검사 계약을 유지한다.
 3. 잘못된 선택은 실패하고 기존 iOS·Watch 대상, 클래스, 정확한 메서드가 계속 통과하는지 확인한다.
 
 ## 테스트 전략과 위험
