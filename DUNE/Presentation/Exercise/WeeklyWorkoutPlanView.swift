@@ -48,7 +48,7 @@ struct WeeklyWorkoutPlanView: View {
         let unresolved = Set(store.plan.items(on: selectedDate, calendar: calendar).flatMap(\.completedRecordIDs)).subtracting(known)
         let refresh = CalendarRefresh(period: period, unresolved: unresolved, signal: refreshSignal, active: scenePhase == .active)
         let days = WorkoutCalendarPeriodView(
-            selectedDate: $selectedDate, interval: period, showsMonth: showsMonth, calendar: calendar,
+            selectedDate: $selectedDate, interval: period, showsMonth: $showsMonth, calendar: calendar,
             entries: Dictionary(grouping: store.plan.entries.filter { !$0.isDeleted }, by: \.dayKey),
             actualDays: index.dates
         ) { id, day in
@@ -78,18 +78,9 @@ struct WeeklyWorkoutPlanView: View {
                 .accessibilityIdentifier("weekly-plan-template-list")
             }
         }
-        .accessibilityElement(children: .contain)
         .background { DetailWaveBackground().opacity(0.65) }
         .navigationTitle("Workout Calendar")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button { showsMonth.toggle() } label: {
-                    Text(showsMonth ? LocalizedStringKey("Week View") : LocalizedStringKey("Month View"))
-                }
-                .accessibilityIdentifier("calendar-month-toggle")
-            }
-        }
         .task(id: refresh) {
             if refresh.active {
                 await actuals.load(interval: refresh.period, unresolvedRecordIDs: refresh.unresolved,
@@ -101,7 +92,6 @@ struct WeeklyWorkoutPlanView: View {
         )) {
             Button("OK", role: .cancel) {}
         } message: { Text(errorMessage ?? "Please try again.") }
-        .accessibilityIdentifier("weekly-workout-plan")
     }
 
     private func dayDetails(_ index: WorkoutCalendarActuals.Index) -> some View {

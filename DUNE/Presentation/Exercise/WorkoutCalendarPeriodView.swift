@@ -5,7 +5,7 @@ struct WorkoutCalendarPeriodView: View {
     @State private var preferredDay: Int?
     @Binding var selectedDate: Date
     let interval: DateInterval
-    let showsMonth: Bool
+    @Binding var showsMonth: Bool
     let calendar: Calendar
     let entries: [String: [WeeklyWorkoutPlan.Entry]]
     let actualDays: Set<Date>
@@ -23,13 +23,25 @@ struct WorkoutCalendarPeriodView: View {
                 Spacer()
                 if showsMonth {
                     Text(selectedDate.formatted(.dateTime.year().month(.wide)))
+                        .accessibilityIdentifier("weekly-workout-plan")
                 } else {
                     Text(interval.start..<interval.end.addingTimeInterval(-1), format: .interval.month().day())
+                        .accessibilityIdentifier("weekly-workout-plan")
                 }
                 Spacer()
                 periodArrow(1)
             }
             .font(.headline)
+            Button {
+                showsMonth.toggle()
+                preferredDay = nil
+            } label: {
+                Label(showsMonth ? LocalizedStringKey("Week View") : LocalizedStringKey("Month View"),
+                      systemImage: "calendar")
+                    .frame(minHeight: 44)
+            }
+            .frame(maxWidth: .infinity, alignment: .trailing)
+            .accessibilityIdentifier("calendar-month-toggle")
             if dynamicType.isAccessibilitySize {
                 ForEach(days, id: \.self) { day in dayButton(day, expanded: true) }
             } else {

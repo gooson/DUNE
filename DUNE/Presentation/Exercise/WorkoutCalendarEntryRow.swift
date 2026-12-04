@@ -39,8 +39,7 @@ struct WorkoutCalendarEntryRow<History: View, Actuals: View>: View {
                 } label: {
                     heading(systemImage: entry.isRestDay ? "moon.zzz" : "list.clipboard")
                 }
-                .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("workout-calendar-entry-detail-\(entry.id)")
+                .accessibilityIdentifier("workout-calendar-entry-detail-\(entry.id)")
 
                 if entry.routine == nil, let template {
                     Button {
@@ -55,7 +54,6 @@ struct WorkoutCalendarEntryRow<History: View, Actuals: View>: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityIdentifier("workout-calendar-entry-\(entry.id)")
     }
 
     private func heading(systemImage: String) -> some View {

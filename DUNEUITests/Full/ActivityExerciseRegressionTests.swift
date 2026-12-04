@@ -38,9 +38,11 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         let restDayRecordID = "A1500000-0000-4000-8000-000000000013"
         let detailsScroll = app.scrollViews["weekly-plan-template-list"].firstMatch
         XCTAssertTrue(detailsScroll.waitForExistence(timeout: 5))
-        for id in [completedID, pendingID, secondPendingID] {
-            XCTAssertTrue(app.descendants(matching: .any)["workout-calendar-entry-\(id)"].firstMatch
-                .waitForExistence(timeout: 5), "Today should retain every planned entry: \(id)")
+        for identifier in ["workout-calendar-completed-\(completedID)",
+                           "workout-calendar-entry-detail-\(pendingID)",
+                           "workout-calendar-entry-detail-\(secondPendingID)"] {
+            XCTAssertTrue(app.buttons[identifier].firstMatch.waitForExistence(timeout: 5),
+                          "Today should retain each planned entry's navigation action.")
         }
         for id in [linkedRecordID, separateRecordID] {
             XCTAssertTrue(app.descendants(matching: .any)["workout-calendar-actual-record-\(id)"].firstMatch
@@ -126,7 +128,7 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         let restDay = app.buttons["weekly-plan-day-\(key(yesterday))"].firstMatch
         XCTAssertTrue(restDay.waitForExistence(timeout: 5))
         restDay.auditTap()
-        XCTAssertTrue(app.descendants(matching: .any)["workout-calendar-entry-\(restID)"].firstMatch
+        XCTAssertTrue(app.descendants(matching: .any)["workout-calendar-entry-detail-\(restID)"].firstMatch
             .waitForExistence(timeout: 5), "Rest day should remain a distinct planned state")
         XCTAssertTrue(app.descendants(matching: .any)["workout-calendar-actual-record-\(restDayRecordID)"].firstMatch
             .waitForExistence(timeout: 5), "A rest plan must not erase actual activity")
@@ -439,7 +441,7 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         // The isolated model is seeded, but weekly assignments live in AppStorage
         // and may persist across launches. Count the seven day buttons regardless
         // of whether their second label is Rest Day or an assigned template.
-        let calendarPane = plan.scrollViews.element(boundBy: 0)
+        let calendarPane = app.scrollViews.containing(.button, identifier: "calendar-next-period").firstMatch
         XCTAssertTrue(calendarPane.waitForExistence(timeout: 5))
         let next = app.buttons["calendar-next-period"].firstMatch
         let previous = app.buttons["calendar-previous-period"].firstMatch
