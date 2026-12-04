@@ -16,9 +16,13 @@ final class WatchWorkoutStartSmokeTests: WatchUITestBaseCase {
     }
 
     func testActiveStrengthWorkoutOpensScrollableExerciseNote() throws {
-        relaunchApp(withAdditionalArguments: ["--ui-watch-exercise-note"])
-        startFixtureStrengthWorkout()
+        relaunchApp(withAdditionalArguments: ["--ui-watch-exercise-note", "--ui-watch-recent-card"])
+        ensureHomeVisible()
+        XCTAssertTrue(tapElement("watch-home-card-recent-ui-test-squat"))
+        XCTAssertTrue(elementExists(WatchAXID.workoutPreviewScreen, timeout: 5))
+        XCTAssertTrue(tapElement(WatchAXID.workoutPreviewStartButton, timeout: 5))
         dismissSetInputSheetIfNeeded()
+        XCTAssertTrue(elementExists(WatchAXID.sessionMetricsScreen, timeout: 5))
 
         let noteButton = app.descendants(matching: .any)[WatchAXID.sessionExerciseNoteButton].firstMatch
         XCTAssertTrue(noteButton.waitForExistence(timeout: 5))
