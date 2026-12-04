@@ -8,10 +8,12 @@ struct WatchReflectionSection: View {
     let record: ExerciseRecord?
 
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.scenePhase) private var scenePhase
     @Query private var drafts: [PendingWorkoutReflection]
     @State private var isEditing = false
     @State private var text = ""
     @State private var originalMemo = ""
+    @State private var pendingWrite: Task<Void, Never>?
     @State private var failure: String?
 
     init(recordID: UUID, workoutID: String, record: ExerciseRecord?) {
@@ -35,7 +37,7 @@ struct WatchReflectionSection: View {
                     .accessibilityIdentifier("watch-reflection-input")
                     .onChange(of: text) { _, value in
                         if value.count > 500 { text = String(value.prefix(500)) }
-                        else { persistDraft(value) }
+                        else { scheduleDraft(value) }
                     }
                 Button("Save Reflection") { submit() }
                     .buttonStyle(.borderedProminent)
@@ -61,6 +63,10 @@ struct WatchReflectionSection: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(DS.Spacing.lg)
         .workoutSummarySurface(cornerRadius: DS.Radius.md)
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active { flushDraft() }
+        }
+        .onDisappear { flushDraft() }
         .alert("Could not save the reflection", isPresented: Binding(
             get: { failure != nil }, set: { if !$0 { failure = nil } }
         )) { Button("OK") { failure = nil } } message: { Text(failure ?? "") }
@@ -86,6 +92,22 @@ struct WatchReflectionSection: View {
         pending.isSubmitted = submitted
     }
 
+    private func scheduleDraft(_ value: String) {
+        pendingWrite?.cancel()
+        pendingWrite = Task { @MainActor in
+            do { try await Task.sleep(for: .milliseconds(250)) } catch { return }
+            persistDraft(value)
+            pendingWrite = nil
+        }
+    }
+
+    private func flushDraft() {
+        guard pendingWrite != nil else { return }
+        pendingWrite?.cancel()
+        pendingWrite = nil
+        persistDraft(text)
+    }
+
     private func persistDraft(_ value: String) {
         guard isEditing else { return }
         do {
@@ -96,6 +118,7 @@ struct WatchReflectionSection: View {
     }
 
     private func submit() {
+        flushDraft()
         let value = WorkoutNotePolicy.normalized(text)
         do {
             let context = ModelContext(modelContext.container)
@@ -108,7 +131,7 @@ struct WatchReflectionSection: View {
                     isEditing = false
                     return
                 }
-                if !value.isEmpty { saved.memo = value }
+                saved.memo = value
                 try stage("", submitted: false, in: context)
             } else {
                 try stage(value, submitted: true, in: context)
@@ -119,6 +142,8 @@ struct WatchReflectionSection: View {
     }
 
     private func finishWithoutDraft() {
+        pendingWrite?.cancel()
+        pendingWrite = nil
         do {
             let context = ModelContext(modelContext.container)
             try stage("", submitted: false, in: context)

@@ -79,6 +79,8 @@ struct WatchWorkoutUpdateValidationTests {
         update.healthKitWorkoutID = hkID
         let otherDraft = PendingWorkoutReflection(id: UUID(), healthKitWorkoutID: hkID, text: "Other", isSubmitted: true)
         let draft = PendingWorkoutReflection(id: recordID, healthKitWorkoutID: hkID, text: "Easy last set")
+        let sibling = ExerciseRecord(exerciseType: "Other exercise", memo: "Separate reflection", healthKitWorkoutID: hkID)
+        context.insert(sibling)
         context.insert(otherDraft)
         context.insert(draft)
         try context.save()
@@ -86,8 +88,9 @@ struct WatchWorkoutUpdateValidationTests {
             DUNEApp.persistWatchCompletion(update, includesEffortEdit: true, context: context, tombstones: tombstones)
         }
         #expect(receive())
-        let record = try #require(context.fetch(FetchDescriptor<ExerciseRecord>()).first)
+        let record = try #require(context.fetch(FetchDescriptor<ExerciseRecord>()).first { $0.id == recordID })
         #expect(record.memo.isEmpty)
+        #expect(sibling.memo == "Separate reflection")
         #expect(try context.fetchCount(FetchDescriptor<PendingWorkoutReflection>()) == 2)
         draft.isSubmitted = true
         record.memo = "Newer phone reflection"
@@ -100,7 +103,7 @@ struct WatchWorkoutUpdateValidationTests {
         #expect(receive())
         #expect(record.memo == "Easy last set")
         #expect(receive())
-        #expect(try context.fetchCount(FetchDescriptor<ExerciseRecord>()) == 1)
+        #expect(try context.fetchCount(FetchDescriptor<ExerciseRecord>()) == 2)
         #expect(try context.fetch(FetchDescriptor<PendingWorkoutReflection>()).map(\.id) == [otherDraft.id])
     }
 

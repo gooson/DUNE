@@ -984,7 +984,16 @@ struct DUNEApp: App {
             if let hkID = update.healthKitWorkoutID {
                 var query = FetchDescriptor<ExerciseRecord>(predicate: #Predicate { $0.healthKitWorkoutID == hkID })
                 query.fetchLimit = 1
-                if try !context.fetch(query).isEmpty { return true }
+                if try !context.fetch(query).isEmpty {
+                    // One HealthKit workout can contain several independent strength records.
+                    // A draft created from its archive identifies the missing sibling exactly.
+                    guard let recordID = update.recordID else { return true }
+                    var draft = FetchDescriptor<PendingWorkoutReflection>(predicate: #Predicate {
+                        $0.id == recordID && $0.healthKitWorkoutID == hkID
+                    })
+                    draft.fetchLimit = 1
+                    if try context.fetch(draft).isEmpty { return true }
+                }
             }
             // Legacy senders have neither stable identifier. Match their original start instant.
             if update.recordID == nil && update.healthKitWorkoutID == nil {

@@ -188,28 +188,28 @@ struct WeeklyWorkoutPlanView: View {
         let orderedIDs = exerciseIDs.reduce(into: [String]()) { ids, id in
             if !ids.contains(id) { ids.append(id) }
         }
-        let visible = orderedIDs.compactMap { exerciseID -> ExerciseNoteRecord? in
-            exerciseNotes
-                .filter { $0.exerciseDefinitionID == exerciseID }
-                .max {
-                    if $0.updatedAt != $1.updatedAt { return $0.updatedAt < $1.updatedAt }
-                    return $0.id.uuidString < $1.id.uuidString
-                }
-        }.filter { !$0.text.isEmpty }
-        if !visible.isEmpty {
+        if !orderedIDs.isEmpty {
             VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                Text("Exercise Notes").font(.subheadline.weight(.semibold))
-                ForEach(visible, id: \.id) { note in
-                    if let exercise = ExerciseLibraryService.shared.exercise(byID: note.exerciseDefinitionID) {
+                Text("Planned Exercises").font(.subheadline.weight(.semibold))
+                ForEach(orderedIDs, id: \.self) { exerciseID in
+                    if let exercise = ExerciseLibraryService.shared.exercise(byID: exerciseID) {
+                        let note = exerciseNotes
+                            .filter { $0.exerciseDefinitionID == exerciseID }
+                            .max {
+                                if $0.updatedAt != $1.updatedAt { return $0.updatedAt < $1.updatedAt }
+                                return $0.id.uuidString < $1.id.uuidString
+                            }
                         NavigationLink {
-                            ExerciseDetailSheet(exercise: exercise, onSelect: onStart)
+                            PlannedExerciseNoteDetailView(exercise: exercise, onStart: onStart)
                         } label: {
                             VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
                                 Text(exercise.localizedName).font(.subheadline.weight(.medium))
-                                Text(note.text).font(.caption).foregroundStyle(.secondary)
+                                if let note, !note.text.isEmpty {
+                                    Text(note.text).font(.caption).foregroundStyle(.secondary)
+                                }
                             }
                         }
-                        .accessibilityIdentifier("weekly-plan-exercise-note-\(note.exerciseDefinitionID)")
+                        .accessibilityIdentifier("weekly-plan-exercise-detail-\(exerciseID)")
                     }
                 }
             }
@@ -249,5 +249,59 @@ struct WeeklyWorkoutPlanView: View {
 
     private func shiftWeek(_ offset: Int) {
         if let date = Calendar.current.date(byAdding: .weekOfYear, value: offset, to: selectedDate) { selectedDate = date }
+    }
+}
+
+private struct PlannedExerciseNoteDetailView: View {
+    let exercise: ExerciseDefinition
+    let onStart: () -> Void
+
+    @Environment(\.modelContext) private var modelContext
+    @State private var previous: ExerciseRecord?
+    @State private var loadError: String?
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: DS.Spacing.lg) {
+                WorkoutNoteSection(exerciseID: exercise.id)
+                VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                    Text("Previous Workout").font(.headline)
+                    if let previous {
+                        Text(previous.date.formatted(date: .abbreviated, time: .shortened))
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                        WorkoutCompletedSetsSection(sets: previous.completedSets)
+                    } else {
+                        Text("No previous sets for this exercise")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .accessibilityIdentifier("planned-exercise-previous-workout")
+                Button("Start Planned Workout", action: onStart)
+                    .buttonStyle(.borderedProminent)
+                    .accessibilityIdentifier("planned-exercise-start")
+            }
+            .padding(DS.Spacing.lg)
+        }
+        .background { DetailWaveBackground() }
+        .englishNavigationTitle(exercise.name)
+        .navigationBarTitleDisplayMode(.inline)
+        .task(id: exercise.id) { loadPrevious() }
+        .alert("Could not load the previous workout", isPresented: Binding(
+            get: { loadError != nil }, set: { if !$0 { loadError = nil } }
+        )) { Button("OK") { loadError = nil } } message: { Text(loadError ?? "") }
+    }
+
+    private func loadPrevious() {
+        do {
+            let exerciseID = exercise.id
+            var query = FetchDescriptor<ExerciseRecord>(
+                predicate: #Predicate { $0.exerciseDefinitionID == exerciseID },
+                sortBy: [SortDescriptor(\.date, order: .reverse)]
+            )
+            query.fetchLimit = 1
+            previous = try modelContext.fetch(query).first
+        } catch { loadError = error.localizedDescription }
     }
 }
