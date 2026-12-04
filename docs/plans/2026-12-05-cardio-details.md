@@ -27,5 +27,4 @@ status: in-progress
 
 과거 요약만 있는 기록에는 빈 상태를 표시한다. GPS 단절을 건너뛰며, 심박 샘플을 초과 기간으로 외삽하지 않는다. 기록의 출처와 HealthKit 권한은 기존 읽기 경로를 따른다. 선호는 현재 설치의 설정이고 원본 운동 값을 수정하지 않는다.
 
-[Apple HealthKit 운동 이벤트](https://developer.apple.com/documentation/healthkit/hkworkoutevent)  
-[Apple HealthKit 연결 샘플](https://developer.apple.com/documentation/healthkit/adding-samples-to-a-workout)
+[Apple HealthKit 운동 이벤트](https://developer.apple.com/documentation/healthkit/hkworkoutevent) · [Apple HealthKit 연결 샘플](https://developer.apple.com/documentation/healthkit/adding-samples-to-a-workout)

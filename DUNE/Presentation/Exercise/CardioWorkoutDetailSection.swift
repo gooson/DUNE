@@ -497,12 +497,11 @@ private struct CardioSegmentTable: View {
             if row.meters != nil {
                 let distance = cumulativeMeters / 1_000
                 let value = distance.formatted(.number.precision(.fractionLength(0...2)))
-                Text("\(value) km")
-            } else {
-                Text("Split \(index + 1)")
+                return Text("\(value) km")
             }
-        case .lap: Text("Lap \(index + 1)")
-        case .interval: Text("Interval \(index + 1)")
+            return Text("Split \(index + 1)")
+        case .lap: return Text("Lap \(index + 1)")
+        case .interval: return Text("Interval \(index + 1)")
         }
     }
 
