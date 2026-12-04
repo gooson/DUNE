@@ -7,11 +7,53 @@ enum VitalSourceLoader {
         if process.arguments.contains("--uitesting"), let scenario = process.environment["DUNE_UI_VITAL_SOURCE"] {
             return fixture(metric, scenario: scenario, now: now)
         }
+        if let mock = SimulatorAdvancedMockDataProvider.current(referenceDate: now) {
+            return mockReadings(metric, from: mock, now: now)
+        }
         #endif
         return try await VitalSourceQueryService(manager: .shared).fetch(metric, now: now)
     }
 
     #if DEBUG
+    private static func mockReadings(
+        _ metric: VitalSourceMetric,
+        from mock: SimulatorAdvancedMockDataSet,
+        now: Date
+    ) -> [VitalSourceDay] {
+        let calendar = Calendar.current
+        let snapshot = mock.sharedHealthSnapshot
+
+        func reading(day: Date, value: Double, start: Date, end: Date) -> VitalSourceDay {
+            let source = VitalSourceRecord(source: String(localized: "Simulator sample"), device: nil,
+                                           value: value, start: start, end: end, receivedAt: nil)
+            return VitalSourceDay(day: calendar.startOfDay(for: day), value: value,
+                                  measuredAt: end, adopted: [source], overlaps: [])
+        }
+
+        switch metric {
+        case .hrv:
+            return snapshot.hrvSamples.map { reading(day: $0.date, value: $0.value, start: $0.date, end: $0.date) }
+        case .rhr:
+            let daily = snapshot.rhrCollection.map { (date: $0.date, value: $0.average) }
+            let values = daily + (snapshot.latestRHR.map { [(date: $0.date, value: $0.value)] } ?? [])
+            return values.map { reading(day: $0.date, value: $0.value, start: $0.date, end: $0.date) }
+        case .sleep:
+            // The simulator's daily totals do not carry measurement intervals.
+            // Source details use the stages provided by the fixture.
+            let today = calendar.startOfDay(for: mock.referenceDate)
+            let recent = [today, calendar.date(byAdding: .day, value: -1, to: today)].compactMap { $0 }
+            let byDay = recent.map { (date: $0, stages: mock.sleepStages(for: $0)) }
+            let sessions = byDay + (snapshot.latestSleepStages.map { [($0.date, $0.stages)] } ?? [])
+            return sessions.compactMap { session in
+                let asleep = session.stages.filter { $0.stage != .awake && $0.endDate <= now }
+                guard let result = SleepSummary(stages: asleep, date: session.date),
+                      let start = asleep.map(\.startDate).min(), let end = asleep.map(\.endDate).max()
+                else { return nil }
+                return reading(day: session.date, value: result.totalSleepMinutes, start: start, end: end)
+            }
+        }
+    }
+
     private static func fixture(_ metric: VitalSourceMetric, scenario: String, now: Date) -> [VitalSourceDay] {
         let calendar = Calendar.current
         let offsets: [Int]

@@ -4,13 +4,14 @@ import SwiftUI
 // This route is deliberately separate from HealthMetric so the existing metric history stays available.
 struct WellnessVitalSourceSummary: View {
     let refreshSignal: Int
+    let refreshGeneration: Int
 
     var body: some View {
         SectionGroup(title: "Measurement sources", icon: "waveform.path.ecg", iconColor: DS.Color.vitals,
                      sectionIdentifier: "wellness-vital-source-summary") {
             VStack(spacing: DS.Spacing.sm) {
                 ForEach(VitalSourceMetric.allCases, id: \.self) { metric in
-                    VitalSourceSummaryRow(metric: metric, refreshSignal: refreshSignal)
+                    VitalSourceSummaryRow(metric: metric, refresh: .init(signal: refreshSignal, generation: refreshGeneration))
                 }
             }
         }
@@ -45,8 +46,8 @@ private extension VitalSourceMetric {
 
     func formatted(_ value: Double) -> String {
         switch self {
-        case .hrv: return "\(value.formatted(.number.precision(.fractionLength(0)))) ms"
-        case .rhr: return "\(value.formatted(.number.precision(.fractionLength(0)))) bpm"
+        case .hrv: return String(localized: "\(value.formatted(.number.precision(.fractionLength(0)))) ms")
+        case .rhr: return String(localized: "\(value.formatted(.number.precision(.fractionLength(0)))) bpm")
         case .sleep:
             let minutes = Int(value.rounded())
             return String(localized: "\(minutes / 60)h \(minutes % 60)min")
@@ -56,43 +57,42 @@ private extension VitalSourceMetric {
 
 @MainActor
 private struct VitalSourceSummaryRow: View {
+    struct Refresh: Equatable {
+        let signal: Int
+        let generation: Int
+    }
+
     let metric: VitalSourceMetric
-    let refreshSignal: Int
+    let refresh: Refresh
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var history: VitalSourceHistory?
     @State private var isLoading = true
     @State private var failed = false
 
     var body: some View {
         NavigationLink {
-            WellnessVitalSourceRangeView(metric: metric, initialHistory: history)
+            WellnessVitalSourceRangeView(metric: metric, initialHistory: isLoading ? nil : history)
         } label: {
-            HStack(spacing: DS.Spacing.md) {
-                Circle().fill(metric.tint).frame(width: 8, height: 8)
-                Text(metric.title).font(.body.weight(.medium))
-                Spacer(minLength: DS.Spacing.sm)
-                Group {
-                    if isLoading { ProgressView() }
-                    else if failed { Text("Could not load") }
-                    else if let latest = history?.latest {
-                        VStack(alignment: .trailing, spacing: DS.Spacing.xxs) {
-                            Text(metric.formatted(latest.value))
-                            Group {
-                                if history?.isStale == true {
-                                    Text(latest.measuredAt.formatted(date: .abbreviated, time: .omitted))
-                                } else {
-                                    Text(history?.rangePosition ?? "Range forming")
-                                }
-                            }
-                            .font(.caption)
-                        }
+            let layout = dynamicTypeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.sm))
+                : AnyLayout(HStackLayout(spacing: DS.Spacing.md))
+            HStack(spacing: DS.Spacing.sm) {
+                layout {
+                    Label {
+                        Text(metric.title).font(.body.weight(.medium))
+                    } icon: {
+                        Circle().fill(metric.tint).frame(width: 8, height: 8)
                     }
-                    else { Text("No readings yet") }
+                    if !dynamicTypeSize.isAccessibilitySize {
+                        Spacer(minLength: DS.Spacing.sm)
+                    }
+                    reading
                 }
-                .font(.subheadline)
-                .foregroundStyle(DS.Color.textSecondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 Image(systemName: "chevron.right")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(DS.Color.textSecondary)
+                    .accessibilityHidden(true)
             }
             .padding(DS.Spacing.md)
             .contentShape(Rectangle())
@@ -100,7 +100,34 @@ private struct VitalSourceSummaryRow: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("wellness-vital-source-row-\(metric.rawValue)")
-        .task(id: refreshSignal) { await load() }
+        .task(id: refresh) { await load() }
+    }
+
+    @ViewBuilder
+    private var reading: some View {
+        Group {
+            if isLoading {
+                ProgressView()
+            } else if failed {
+                Text("Could not load")
+            } else if let history, let latest = history.latest {
+                VStack(alignment: dynamicTypeSize.isAccessibilitySize ? .leading : .trailing, spacing: DS.Spacing.xxs) {
+                    Text(metric.formatted(latest.value))
+                    Group {
+                        if history.isStale {
+                            Text(latest.measuredAt.formatted(date: .abbreviated, time: .omitted))
+                        } else {
+                            Text(history.rangePosition ?? "Range forming")
+                        }
+                    }
+                    .font(.caption)
+                }
+            } else {
+                Text("No readings yet")
+            }
+        }
+        .font(.subheadline)
+        .foregroundStyle(DS.Color.textSecondary)
     }
 
     private func load() async {
@@ -113,6 +140,7 @@ private struct VitalSourceSummaryRow: View {
             history = VitalSourceHistory(days: days, now: now)
         } catch {
             guard !Task.isCancelled else { return }
+            history = nil
             failed = true
         }
         isLoading = false
@@ -317,7 +345,10 @@ struct WellnessVitalSourceDetailsView: View {
             Text(adopted ? LocalizedStringKey("Used for daily reading") : LocalizedStringKey("Overlapping reading"))
                 .font(.caption.weight(.medium)).foregroundStyle(DS.Color.textSecondary)
             Text(metric.formatted(record.value)).font(.headline)
-            Text(record.end > record.start ? (record.start..<record.end).formatted(date: .abbreviated, time: .shortened) : record.end.formatted(date: .abbreviated, time: .shortened))
+            let time = record.end > record.start
+                ? (record.start..<record.end).formatted(date: .abbreviated, time: .shortened)
+                : record.start.formatted(date: .abbreviated, time: .shortened)
+            Text(time)
                 .accessibilityIdentifier("vital-source-record-time")
             Text([record.device, record.source].compactMap { $0 }.joined(separator: " · "))
                 .accessibilityIdentifier("vital-source-record-source")

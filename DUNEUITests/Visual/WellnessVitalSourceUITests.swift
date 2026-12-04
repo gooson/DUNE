@@ -2,7 +2,7 @@
 
 /// Synthetic HealthKit provenance coverage. The fixture is enabled only by --uitesting.
 @MainActor
-final class WellnessVitalSourceUITests: UITestBaseCase {
+final class WellnessVitalSourceUITests: SeededUITestBaseCase {
     override var initialTabSelectionArgument: String? { "wellness" }
 
     override var additionalLaunchArguments: [String] {
@@ -47,17 +47,21 @@ final class WellnessVitalSourceUITests: UITestBaseCase {
     private func launchFixture(_ state: String) {
         var configuration = launchConfiguration
         configuration.additionalEnvironment["DUNE_UI_VITAL_SOURCE"] = state
+        if state == "empty" {
+            configuration.shouldSeedMockData = false
+            configuration.scenario = .empty
+        }
         launchApp(with: configuration)
     }
 
     private func assertSourceAndTime(_ sourceFragment: String, rowID: String) {
         let row = element(rowID)
         XCTAssertTrue(row.waitForExistence(timeout: 5), "\(rowID) must be disclosed")
-        let sources = app.staticTexts.matching(identifier: "vital-source-record-source").allElementsBoundByIndex
-        let times = app.staticTexts.matching(identifier: "vital-source-record-time").allElementsBoundByIndex
-        XCTAssertTrue(sources.contains { $0.label.contains(sourceFragment) } || row.label.contains(sourceFragment),
+        let source = row.staticTexts["vital-source-record-source"].firstMatch
+        let time = row.staticTexts["vital-source-record-time"].firstMatch
+        XCTAssertTrue(source.exists && source.label.contains(sourceFragment),
                       "Source name must be visible in \(rowID)")
-        XCTAssertTrue(times.contains { $0.label.contains(":") } || row.label.contains(":"),
+        XCTAssertTrue(time.exists && time.label.contains(":"),
                       "Measurement time must be visible in \(rowID)")
     }
 

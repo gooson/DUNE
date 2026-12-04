@@ -1,4 +1,5 @@
 import Foundation
+import HealthKit
 import Testing
 @testable import DUNE
 
@@ -6,7 +7,8 @@ import Testing
 struct VitalSourceQueryServiceTests {
     @Test("Keeps the latest valid daily reading and only same-window other-source alternatives")
     func latestDailyMeasurementAndAlternatives() throws {
-        let calendar = Calendar(identifier: .gregorian)
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(secondsFromGMT: 0))
         let day = try #require(calendar.date(from: DateComponents(year: 2026, month: 12, day: 4)))
         let early = candidate("Zeta", sourceID: "zeta", value: 40, at: day.addingTimeInterval(3_600))
         let selected = candidate("Zeta", sourceID: "zeta", value: 44, at: day.addingTimeInterval(7_200))
@@ -28,7 +30,8 @@ struct VitalSourceQueryServiceTests {
 
     @Test("Same-time source ties are deterministic and calendar days remain separate")
     func deterministicTieAndSeparateDays() throws {
-        let calendar = Calendar(identifier: .gregorian)
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(secondsFromGMT: 0))
         let day = try #require(calendar.date(from: DateComponents(year: 2026, month: 12, day: 4)))
         let alpha = candidate("Alpha", sourceID: "a", value: 52, at: day.addingTimeInterval(1_000))
         let zeta = candidate("Zeta", sourceID: "z", value: 55, at: day.addingTimeInterval(1_000))
@@ -51,14 +54,95 @@ struct VitalSourceQueryServiceTests {
         let start = Date(timeIntervalSince1970: 1_798_000_000)
         let oneHour = start.addingTimeInterval(3_600)
         let twoHours = start.addingTimeInterval(7_200)
-        let trace = SleepQueryService.sourceCoverageValue(
-            adoptedMinutes: 60,
-            sampleInterval: (start, twoHours),
-            competingIntervals: [(start, oneHour)]
+        let overlapping = SleepQueryService.discardedSleepIntervals(
+            within: (start, twoHours), adopted: [(oneHour, twoHours)], competing: [(start, twoHours)]
         )
 
-        #expect(trace.adoptedMinutes == 60)
-        #expect(trace.overlappedMinutes == 60)
+        #expect(overlapping.count == 1)
+        #expect(overlapping.first?.0 == start)
+        #expect(overlapping.first?.1 == oneHour)
+    }
+
+    @Test("Historical late-wake stages remain on one complete wake day")
+    func historicalLateWakeDay() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(secondsFromGMT: 0))
+        let day = try #require(calendar.date(from: DateComponents(year: 2026, month: 11, day: 1)))
+        let samples = [
+            sleepSample(start: day.addingTimeInterval(-3_600), end: day.addingTimeInterval(12 * 3_600)),
+            sleepSample(start: day.addingTimeInterval(12 * 3_600), end: day.addingTimeInterval(13 * 3_600))
+        ]
+        let service = SleepQueryService(manager: .shared)
+        let readings = try service.vitalSourceDays(
+            from: samples, start: day, end: day.addingTimeInterval(2 * 86_400), calendar: calendar
+        )
+        #expect(readings.count == 1)
+        #expect(readings.first?.day == day)
+        #expect(readings.first?.value == 840)
+        #expect(readings.first?.adopted.count == 2)
+    }
+
+    @Test("The first requested day does not count a preceding day's late-wake tail")
+    func precedingDayOwnsContinuation() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(secondsFromGMT: 0))
+        let day = try #require(calendar.date(from: DateComponents(year: 2026, month: 11, day: 1)))
+        let samples = [
+            sleepSample(start: day.addingTimeInterval(-3_600), end: day.addingTimeInterval(12 * 3_600)),
+            sleepSample(start: day.addingTimeInterval(12 * 3_600), end: day.addingTimeInterval(13 * 3_600))
+        ]
+        let readings = try SleepQueryService(manager: .shared).vitalSourceDays(
+            from: samples, start: day.addingTimeInterval(86_400),
+            end: day.addingTimeInterval(2 * 86_400), calendar: calendar
+        )
+        #expect(readings.isEmpty)
+    }
+
+    @Test("Limited sleep access retains only the visible part of a crossing interval")
+    func limitedSleepInterval() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(secondsFromGMT: 0))
+        let day = try #require(calendar.date(from: DateComponents(year: 2026, month: 11, day: 1)))
+        let sample = sleepSample(start: day.addingTimeInterval(-3_600), end: day.addingTimeInterval(7 * 3_600))
+        let readings = try SleepQueryService(manager: .shared).vitalSourceDays(
+            from: [sample], start: day, end: day.addingTimeInterval(86_400),
+            calendar: calendar, limitedStart: day.addingTimeInterval(3 * 3_600)
+        )
+        #expect(readings.first?.value == 240)
+        #expect(readings.first?.adopted.first?.value == 240)
+        #expect(readings.first?.adopted.first?.start == day.addingTimeInterval(3 * 3_600))
+    }
+
+    @Test("Fully adopted samples are never also disclosed as overlapping alternatives")
+    func fullyAdoptedSleepHasNoAlternative() {
+        let start = Date(timeIntervalSince1970: 1_798_000_000)
+        let end = start.addingTimeInterval(3_600)
+        let overlapping = SleepQueryService.discardedSleepIntervals(
+            within: (start, end), adopted: [(start, end)], competing: [(start, end)]
+        )
+        #expect(overlapping.isEmpty)
+    }
+
+    @Test("Sleep totals exceeding a full day are excluded from the personal range")
+    func invalidSleepTotalIsExcluded() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(secondsFromGMT: 0))
+        let day = try #require(calendar.date(from: DateComponents(year: 2026, month: 11, day: 1)))
+        let samples = [
+            sleepSample(start: day.addingTimeInterval(-3_600), end: day.addingTimeInterval(12 * 3_600)),
+            sleepSample(start: day.addingTimeInterval(-3_000), end: day.addingTimeInterval(12 * 3_600))
+        ]
+        let readings = try SleepQueryService(manager: .shared).vitalSourceDays(
+            from: samples, start: day, end: day.addingTimeInterval(86_400), calendar: calendar
+        )
+        #expect(readings.isEmpty)
+    }
+
+    private func sleepSample(start: Date, end: Date) -> HKCategorySample {
+        HKCategorySample(
+            type: HKCategoryType(.sleepAnalysis), value: HKCategoryValueSleepAnalysis.asleepCore.rawValue,
+            start: start, end: end
+        )
     }
 
     private func candidate(

@@ -523,7 +523,27 @@
       }
     },
     "%@ bpm" : {
-      "extractionState" : "manual"
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ bpm"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@拍/分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@회/분"
+          }
+        }
+      }
     },
     "%@ bpm from baseline" : {
       "extractionState" : "manual",
@@ -924,6 +944,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@분"
+          }
+        }
+      }
+    },
+    "%@ ms" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ms"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ms"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ms"
           }
         }
       }
@@ -47339,6 +47382,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "시뮬레이터 전용입니다. 상급 운동형 건강 추세, 운동 기록, 운동별 히스토리를 채웁니다."
+          }
+        }
+      }
+    },
+    "Simulator sample" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulator sample"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "シミュレーターのサンプル"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시뮬레이터 예시 기록"
           }
         }
       }

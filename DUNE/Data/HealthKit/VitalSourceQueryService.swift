@@ -130,7 +130,7 @@ struct VitalSourceQueryService: Sendable {
            limitedStart.map({ $0 < firstWindow.start }) ?? true {
             let asleep: [HKCategoryValueSleepAnalysis] = [.asleepUnspecified, .asleepCore, .asleepDeep, .asleepREM]
             let olderPredicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
-                HKQuery.predicateForSamples(withStart: limitedStart, end: firstWindow.start, options: .strictStartDate),
+                HKQuery.predicateForSamples(withStart: limitedStart, end: firstWindow.start, options: []),
                 NSPredicate(format: "%K IN %@", HKPredicateKeyPathCategoryValue, asleep.map(\.rawValue))
             ])
             let olderQuery = HKSampleQueryDescriptor(
@@ -140,14 +140,15 @@ struct VitalSourceQueryService: Sendable {
             )
             if let prior = try await manager.execute(olderQuery).first,
                let anchor = calendar.date(byAdding: .hour, value: 12, to: prior.startDate) {
-                let priorDay = calendar.startOfDay(for: anchor)
-                if priorDay < firstDay {
-                    let olderDay = try await sleepService.fetchVitalSourceDays(
-                        start: priorDay, end: calendar.date(byAdding: .day, value: 1, to: priorDay) ?? priorDay,
-                        calendar: calendar
-                    )
-                    let priorReadings = olderDay.filter { calendar.startOfDay(for: $0.day) == priorDay }
-                    return (days + priorReadings).sorted { $0.day < $1.day }
+                let candidateDay = calendar.startOfDay(for: anchor)
+                // A final stage after noon may continue the preceding wake day.
+                let priorDay = calendar.date(byAdding: .day, value: -1, to: candidateDay) ?? candidateDay
+                let candidateEnd = calendar.date(byAdding: .day, value: 1, to: candidateDay) ?? firstDay
+                let olderDays = try await sleepService.fetchVitalSourceDays(
+                    start: priorDay, end: min(candidateEnd, now), calendar: calendar
+                ).filter { $0.day < firstDay }
+                if let latest = olderDays.max(by: { $0.measuredAt < $1.measuredAt }) {
+                    return [latest]
                 }
             }
         }

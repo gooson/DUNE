@@ -384,67 +384,99 @@ struct SleepQueryService: SleepQuerying, Sendable {
     ) async throws -> [VitalSourceDay] {
         guard manager.isAvailable, start < end else { return [] }
         try await manager.ensureNotDenied(for: HKCategoryType(.sleepAnalysis))
-        let days = Self.sleepHistoryDays(start: start, end: end, calendar: calendar)
+        // Include the preceding wake day so a continuation after noon is not
+        // counted again as the following day's sleep.
+        let contextStart = calendar.date(byAdding: .day, value: -1, to: start) ?? start
+        let days = Self.sleepHistoryDays(start: contextStart, end: end, calendar: calendar)
         guard let first = days.first, let last = days.last,
               let firstWindow = Self.sleepQueryWindow(for: first, calendar: calendar),
               let lastWindow = Self.sleepQueryWindow(for: last, calendar: calendar) else { return [] }
-
+        let limitedStart = await manager.limitedReadStartDate(for: HKCategoryType(.sleepAnalysis))
+        let queryStart = max(firstWindow.start, limitedStart ?? firstWindow.start)
+        let queryEnd = min(lastWindow.extendedEnd, end)
+        guard queryStart < queryEnd else { return [] }
         let predicate = HKQuery.predicateForSamples(
-            withStart: firstWindow.start,
-            end: min(lastWindow.extendedEnd, end),
-            options: .strictStartDate
+            withStart: queryStart,
+            end: queryEnd,
+            options: [] // Keep intervals crossing a limited-access boundary.
         )
         let descriptor = HKSampleQueryDescriptor(
             predicates: [.categorySample(type: HKCategoryType(.sleepAnalysis), predicate: predicate)],
             sortDescriptors: [SortDescriptor(\.startDate, order: .forward)]
         )
         let samples = try await manager.execute(descriptor)
+        return try vitalSourceDays(
+            from: samples, start: start, end: end, calendar: calendar, limitedStart: limitedStart
+        )
+    }
 
-        var lower = 0
+    /// Processes source evidence without changing existing sleep-history consumers.
+    func vitalSourceDays(
+        from samples: [HKCategorySample],
+        start: Date,
+        end: Date,
+        calendar: Calendar,
+        limitedStart: Date? = nil
+    ) throws -> [VitalSourceDay] {
+        let contextStart = calendar.date(byAdding: .day, value: -1, to: start) ?? start
+        let days = Self.sleepHistoryDays(start: contextStart, end: end, calendar: calendar)
+        let orderedSamples = samples.sorted { $0.startDate < $1.startDate }
+        var consumedThrough: Date?
         var readings: [VitalSourceDay] = []
         for date in days {
+            try Task.checkCancellation()
             guard let window = Self.sleepQueryWindow(for: date, calendar: calendar) else { continue }
-            while lower < samples.count, samples[lower].startDate < window.start { lower += 1 }
-            var upper = lower
-            while upper < samples.count, samples[upper].startDate < window.extendedEnd { upper += 1 }
-            let dailySamples = Array(samples[lower..<upper])
-            let taggedStages = deduplicateTagged(dailySamples)
+            let lowerBound = max(max(window.start, limitedStart ?? window.start), consumedThrough ?? window.start)
+            let upperBound = min(window.extendedEnd, end)
+            guard lowerBound < upperBound else { continue }
+            let dailySamples = orderedSamples.filter {
+                $0.endDate > lowerBound && $0.startDate < upperBound
+            }
+            let taggedStages = deduplicateTagged(dailySamples).compactMap { tagged -> TaggedSleepStage? in
+                let stageStart = max(tagged.stage.startDate, lowerBound)
+                let stageEnd = min(tagged.stage.endDate, upperBound)
+                guard stageStart < stageEnd else { return nil }
+                return TaggedSleepStage(sample: tagged.sample, stage: SleepStage(
+                    stage: tagged.stage.stage, duration: stageEnd.timeIntervalSince(stageStart),
+                    startDate: stageStart, endDate: stageEnd
+                ))
+            }
+            // An afternoon-only session belongs to the next noon-anchored day.
+            guard taggedStages.contains(where: { $0.stage.startDate < window.primaryEnd }) else { continue }
             let retainedCount = Self.trimLateWakeContinuation(
                 taggedStages.map(\.stage), primaryWindowEnd: window.primaryEnd
             ).count
             let retainedStages = Array(taggedStages.prefix(retainedCount))
+            consumedThrough = retainedStages.map(\.stage.endDate).max() ?? consumedThrough
             let stages = retainedStages.map(\.stage).filter { $0.stage != .awake }
-            guard !stages.isEmpty else { continue }
+            guard !stages.isEmpty, date >= calendar.startOfDay(for: start) else { continue }
 
-            var adoptedSamples: [UUID: HKCategorySample] = [:]
-            var adoptedMinutes: [UUID: Double] = [:]
-            var adoptedIntervalsBySource: [String: [(Date, Date)]] = [:]
-            for tagged in retainedStages where tagged.stage.stage != .awake {
-                let sampleID = tagged.sample.uuid
-                adoptedSamples[sampleID] = tagged.sample
-                adoptedMinutes[sampleID, default: 0] += tagged.stage.duration / 60
-                adoptedIntervalsBySource[tagged.sample.sourceRevision.source.bundleIdentifier, default: []]
-                    .append((tagged.stage.startDate, tagged.stage.endDate))
+            let asleep = retainedStages.filter { $0.stage.stage != .awake }
+            let bySample = Dictionary(grouping: asleep, by: { $0.sample.uuid })
+            let usedBySample = bySample.mapValues { tagged in
+                Self.mergedIntervals(tagged.map { ($0.stage.startDate, $0.stage.endDate) })
             }
-            let adopted = adoptedSamples.compactMap { sampleID, sample -> VitalSourceRecord? in
-                guard let minutes = adoptedMinutes[sampleID], minutes > 0 else { return nil }
-                return Self.sourceRecord(sample, value: minutes)
+            let adopted = bySample.values.flatMap { tagged -> [VitalSourceRecord] in
+                guard let sample = tagged.first?.sample else { return [] }
+                return (usedBySample[sample.uuid] ?? []).map { Self.sourceRecord(sample, interval: $0) }
             }
-            let overlaps = dailySamples.compactMap { sample -> VitalSourceRecord? in
-                guard let stage = mapSleepCategory(sample.value), stage != .awake else { return nil }
-                let otherSourceIntervals = adoptedIntervalsBySource
-                    .filter { $0.key != sample.sourceRevision.source.bundleIdentifier }
-                    .values.flatMap { $0 }
-                let trace = Self.sourceCoverageValue(
-                    adoptedMinutes: adoptedMinutes[sample.uuid] ?? 0,
-                    sampleInterval: (sample.startDate, sample.endDate),
-                    competingIntervals: otherSourceIntervals
-                )
-                guard trace.overlappedMinutes > 0 else { return nil }
-                return Self.sourceRecord(sample, value: trace.overlappedMinutes)
+            let bySource = Dictionary(grouping: asleep, by: { $0.sample.sourceRevision.source.bundleIdentifier })
+            let sourceIDs = Set(dailySamples.map { $0.sourceRevision.source.bundleIdentifier })
+            let competingBySource = Dictionary(uniqueKeysWithValues: sourceIDs.map { sourceID in
+                (sourceID, Self.mergedIntervals(bySource.filter { $0.key != sourceID }.values
+                    .flatMap { $0.map { ($0.stage.startDate, $0.stage.endDate) } }))
+            })
+            let overlaps = dailySamples.flatMap { sample -> [VitalSourceRecord] in
+                guard let stage = mapSleepCategory(sample.value), stage != .awake else { return [] }
+                let interval = (max(sample.startDate, lowerBound), min(sample.endDate, upperBound))
+                return Self.discardedSleepIntervals(
+                    within: interval,
+                    adopted: usedBySample[sample.uuid] ?? [],
+                    competing: competingBySource[sample.sourceRevision.source.bundleIdentifier] ?? []
+                ).map { Self.sourceRecord(sample, interval: $0) }
             }
             let totalMinutes = stages.reduce(0.0) { $0 + $1.duration / 60 }
-            guard totalMinutes.isFinite, totalMinutes > 0 else { continue }
+            guard totalMinutes.isFinite, totalMinutes > 0, totalMinutes <= 1_440 else { continue }
             readings.append(VitalSourceDay(
                 day: date,
                 value: totalMinutes,
@@ -456,40 +488,28 @@ struct SleepQueryService: SleepQuerying, Sendable {
         return readings
     }
 
-    private static func sourceRecord(_ sample: HKCategorySample, value: Double) -> VitalSourceRecord {
+    private static func sourceRecord(_ sample: HKCategorySample, interval: (Date, Date)) -> VitalSourceRecord {
         VitalSourceRecord(
             source: sample.sourceRevision.source.name,
             device: sample.device?.name,
-            value: value,
-            start: sample.startDate,
-            end: sample.endDate,
+            value: interval.1.timeIntervalSince(interval.0) / 60,
+            start: interval.0,
+            end: interval.1,
             receivedAt: nil
         )
     }
 
-    private static func intersectionDuration(
-        _ interval: (Date, Date),
-        _ others: [(Date, Date)]
-    ) -> TimeInterval {
-        others.reduce(0) { total, other in
-            let start = max(interval.0, other.0)
-            let end = min(interval.1, other.1)
-            return total + max(0, end.timeIntervalSince(start))
+    /// Both source interval arrays are sorted and disjoint.
+    static func discardedSleepIntervals(
+        within sample: (Date, Date),
+        adopted: [(Date, Date)],
+        competing: [(Date, Date)]
+    ) -> [(Date, Date)] {
+        competing.flatMap { other -> [(Date, Date)] in
+            let intersection = (max(sample.0, other.0), min(sample.1, other.1))
+            guard intersection.0 < intersection.1 else { return [] }
+            return subtractIntervals(from: intersection, subtracting: adopted)
         }
-    }
-
-    static func sourceCoverageValue(
-        adoptedMinutes: Double,
-        sampleInterval: (Date, Date),
-        competingIntervals: [(Date, Date)]
-    ) -> (adoptedMinutes: Double, overlappedMinutes: Double) {
-        (
-            adoptedMinutes: max(0, adoptedMinutes),
-            overlappedMinutes: intersectionDuration(
-                sampleInterval,
-                mergedIntervals(competingIntervals)
-            ) / 60
-        )
     }
 
     static func sleepHistoryDays(start: Date, end: Date, calendar: Calendar = .current) -> [Date] {
