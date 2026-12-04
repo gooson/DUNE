@@ -27,9 +27,6 @@ final class CardioWorkoutDetailUITests: ActivityExerciseSeededUITestBaseCase {
         try reveal(split, in: detailScroll, maxSwipes: 6)
         XCTAssertTrue(split.label.contains("1 km"))
         XCTAssertTrue(split.label.contains("/km"))
-        let interval = item("cardio-detail-segment-interval-0")
-        XCTAssertTrue(interval.waitForExistence(timeout: 8))
-        XCTAssertTrue(interval.label.contains("Interval 1"))
         let detail = item("healthkit-workout-detail-screen")
         let wide = item("cardio-detail-segments-wide")
         let compact = item("cardio-detail-segments-compact")
@@ -48,6 +45,16 @@ final class CardioWorkoutDetailUITests: ActivityExerciseSeededUITestBaseCase {
         addScreenshotAttachment(named: "W28-running-splits-\(layoutName)")
         VisualAudit.capture("W28 running splits \(layoutName)")
 
+        let interval = item("cardio-detail-segment-interval-0")
+        try reveal(interval, in: detailScroll, maxSwipes: 6)
+        XCTAssertTrue(interval.label.contains("Interval 1"))
+        addScreenshotAttachment(named: "W28-running-intervals-\(layoutName)")
+        VisualAudit.capture("W28 running intervals \(layoutName)")
+
+        let disclosure = app.buttons["cardio-detail-button-segments"].firstMatch
+        for _ in 0..<8 where !(disclosure.exists && disclosure.isHittable) {
+            detailScroll.swipeDown(velocity: .slow)
+        }
         try tapVisible("cardio-detail-button-segments")
         XCTAssertTrue(split.waitForNonExistence(timeout: 5))
     }
@@ -92,8 +99,10 @@ final class CardioWorkoutDetailUITests: ActivityExerciseSeededUITestBaseCase {
         XCTAssertEqual(unavailable.label, "Could not load splits or intervals")
         addScreenshotAttachment(named: "W28-cycling-unavailable")
 
-        try closeWorkout()
-        try openRow(stairs, detail: "exercise-session-detail-scroll")
+        // Reopen at the latest records, above the cycling and track fixtures.
+        launchApp(with: configuration)
+        try waitForInitialScreenReady()
+        try openWorkout(stairs, detail: "exercise-session-detail-scroll")
         XCTAssertEqual(item("cardio-detail-button-edit").value as? String, "Level History")
         XCTAssertTrue(item("cardio-detail-metric-levels").label.contains("6.5"))
         XCTAssertTrue(item("cardio-level-history-chart").exists)
@@ -121,11 +130,11 @@ final class CardioWorkoutDetailUITests: ActivityExerciseSeededUITestBaseCase {
         VisualAudit.capture("W28 running splits accessibility text")
     }
 
-    private func openWorkout(_ workout: String) throws {
+    private func openWorkout(_ workout: String, detail: String = "healthkit-workout-detail-screen") throws {
         navigateToActivity()
         try tapVisible(AXID.activityRecentSeeAll, maxSwipes: 24)
         XCTAssertTrue(item(AXID.exerciseViewScreen).waitForExistence(timeout: 10))
-        try openRow(workout)
+        try openRow(workout, detail: detail)
     }
 
     private func openRow(_ workout: String, detail: String = "healthkit-workout-detail-screen") throws {

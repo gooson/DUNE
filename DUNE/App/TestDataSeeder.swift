@@ -71,6 +71,11 @@ enum TestDataSeeder {
                     exerciseDefinitionID: "stair-climber"
                 )
                 context.insert(record)
+                do {
+                    try context.save()
+                } catch {
+                    assertionFailure("Failed to seed cardio detail UI fixture: \(error)")
+                }
             }
             if ProcessInfo.processInfo.arguments.contains("--ui-cardio-atlas-fixture") {
                 seedCardioAtlasFixtures(into: context)
