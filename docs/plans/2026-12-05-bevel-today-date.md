@@ -3,7 +3,7 @@ tags: [today, calendar, historical-snapshot]
 category: plan
 topic: Today date navigation
 date: 2026-12-05
-status: approved
+status: implemented
 related_solutions: [2026-10-30-shared-score-history-contract]
 ---
 

@@ -32,8 +32,8 @@ SwiftUI View와 인라인 프레젠테이션 **113개**를 화면 단위로 대�
 | T17 | 건강 데이터 질문 | 오늘 카드 | inspector | 좁은 폭에서는 시트 | 선택 상세 inspector | 닫힘 시트 → 내부 보조 | `DUNE/Presentation/Dashboard/HealthDataQASheet.swift:3` |
 | T18 | 고정 지표 편집 | 오늘 지표 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Dashboard/Components/PinnedMetricsEditorView.swift:3` |
 | T19 | 건강 정보 조회 | 오늘 질문·Siri | push/sheet | 정보 유형·기간·한 열 결과 | 넓은 시트·보조 탐색 | 접힘 한 열·펼침 확장 | `DUNE/Presentation/HealthQuery/HealthQueryView.swift:4` |
-| T20 | 날짜 선택 | Today 제목 | sheet | 달력·선택한 날짜 보기 | 월별 달력 시트 | 접힘·펼침 공통 달력 | `DUNE/Presentation/Dashboard/TodayDatePicker.swift` |
-| T21 | 선택 날짜 요약 | 날짜 선택 | root state | 컨디션·수면·운동 | 같은 탭의 요약·상세 | 날짜 유지·폭에 맞춘 행 | `DUNE/Presentation/Dashboard/TodayHistoryView.swift` |
+| T20 | 날짜 선택 | Today 제목 | sheet | 달력·선택한 날짜 보기 | 월별 달력 시트 | 접힘·펼침 공통 달력 | `DUNE/Presentation/Dashboard/TodayDatePicker.swift:4` |
+| T21 | 선택 날짜 요약 | 날짜 선택 | root state | 컨디션·수면·운동 | 같은 탭의 요약·상세 | 날짜 유지·폭에 맞춘 행 | `DUNE/Presentation/Dashboard/TodayHistoryView.swift:4` |
 
 ## 활동 · 분석 (20)
 
