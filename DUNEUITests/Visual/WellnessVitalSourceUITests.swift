@@ -1,0 +1,139 @@
+@preconcurrency import XCTest
+
+/// Synthetic HealthKit provenance coverage. The fixture is enabled only by --uitesting.
+@MainActor
+final class WellnessVitalSourceUITests: UITestBaseCase {
+    override var initialTabSelectionArgument: String? { "wellness" }
+
+    override var additionalLaunchArguments: [String] {
+        ["-morningBriefingDisabled", "YES", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+    }
+
+    override var additionalLaunchEnvironment: [String: String] {
+        ["DUNE_UI_VITAL_SOURCE": "current"]
+    }
+
+    private func element(_ id: String) -> XCUIElement {
+        app.descendants(matching: .any)[id].firstMatch
+    }
+
+    private func openRange(_ metric: String) {
+        navigateToWellness()
+        let rowID = "wellness-vital-source-row-\(metric)"
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(rowID, maxSwipes: 16), "\(metric) entry must remain reachable")
+        element(rowID).tap()
+        XCTAssertTrue(element("vital-source-range-\(metric)").waitForExistence(timeout: 8), "\(metric) personal range must open")
+    }
+
+    private func openSources() {
+        let buttonID = "vital-source-open-sources"
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(buttonID, maxSwipes: 12), "Source disclosure must be reachable")
+        element(buttonID).tap()
+        XCTAssertTrue(element("vital-source-sources").waitForExistence(timeout: 8), "Measurement source page must open")
+    }
+
+    private func tapNativeBack() {
+        let native = app.buttons["BackButton"].firstMatch
+        if native.exists && native.isHittable {
+            native.tap()
+            return
+        }
+        let bar = app.navigationBars.firstMatch
+        let back = bar.buttons.element(boundBy: 0)
+        XCTAssertTrue(back.waitForExistence(timeout: 5) && back.isHittable, "Native Back must be available")
+        back.tap()
+    }
+
+    private func launchFixture(_ state: String) {
+        var configuration = launchConfiguration
+        configuration.additionalEnvironment["DUNE_UI_VITAL_SOURCE"] = state
+        launchApp(with: configuration)
+    }
+
+    private func assertSourceAndTime(_ sourceFragment: String, rowID: String) {
+        let row = element(rowID)
+        XCTAssertTrue(row.waitForExistence(timeout: 5), "\(rowID) must be disclosed")
+        let sources = app.staticTexts.matching(identifier: "vital-source-record-source").allElementsBoundByIndex
+        let times = app.staticTexts.matching(identifier: "vital-source-record-time").allElementsBoundByIndex
+        XCTAssertTrue(sources.contains { $0.label.contains(sourceFragment) } || row.label.contains(sourceFragment),
+                      "Source name must be visible in \(rowID)")
+        XCTAssertTrue(times.contains { $0.label.contains(":") } || row.label.contains(":"),
+                      "Measurement time must be visible in \(rowID)")
+    }
+
+    func testCurrentHRVRangeSourceAndBack() {
+        navigateToWellness()
+        XCTAssertTrue(element("wellness-vital-source-summary").waitForExistence(timeout: 8))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-vital-source-row-hrv", maxSwipes: 16))
+        addScreenshotAttachment(named: "H01-vital-source-current-Wellness-rows")
+        openRange("hrv")
+        XCTAssertTrue(element("vital-source-state-ready").waitForExistence(timeout: 8))
+        XCTAssertTrue(element("vital-source-latest-value").label.contains("44"), "Latest HRV fixture is 44 ms")
+        XCTAssertTrue(element("vital-source-latest-time").exists, "Latest measurement time must be shown")
+        XCTAssertTrue(element("vital-source-week-chart").exists, "Seven-day history must be visible")
+        XCTAssertTrue(element("vital-source-coverage").label.contains("23 of 28"), "Measured-day count must exclude five missing days")
+        addScreenshotAttachment(named: "H01-vital-source-HRV-current-range")
+
+        openSources()
+        assertSourceAndTime("Apple Watch", rowID: "vital-source-adopted")
+        assertSourceAndTime("Sleep App", rowID: "vital-source-overlapping")
+        XCTAssertTrue(element("vital-source-record-received").exists)
+        XCTAssertTrue(app.staticTexts["Received time unavailable"].exists)
+        addScreenshotAttachment(named: "H01-vital-source-HRV-current-sources")
+
+        tapNativeBack()
+        XCTAssertTrue(element("vital-source-range-hrv").waitForExistence(timeout: 5))
+        tapNativeBack()
+        XCTAssertTrue(element("wellness-vital-source-row-hrv").waitForExistence(timeout: 5))
+    }
+
+    func testCurrentRHRAndSleepRoutes() {
+        for (metric, expectedValue) in [("rhr", "55"), ("sleep", "7h")] {
+            openRange(metric)
+            XCTAssertTrue(element("vital-source-state-ready").waitForExistence(timeout: 8))
+            XCTAssertTrue(element("vital-source-latest-value").label.contains(expectedValue), "\(metric) latest value must match synthetic fixture")
+            XCTAssertTrue(element("vital-source-week-chart").exists)
+            addScreenshotAttachment(named: "H01-vital-source-\(metric)-current-range")
+            openSources()
+            assertSourceAndTime("Apple Watch", rowID: "vital-source-adopted")
+            addScreenshotAttachment(named: "H01-vital-source-\(metric)-current-sources")
+            tapNativeBack()
+            tapNativeBack()
+            XCTAssertTrue(element("wellness-vital-source-row-\(metric)").waitForExistence(timeout: 5))
+        }
+    }
+
+    func testFormingBaselineStillExposesHistoryAndSource() {
+        launchFixture("forming")
+        openRange("hrv")
+        XCTAssertTrue(element("vital-source-state-forming").waitForExistence(timeout: 8))
+        XCTAssertTrue(element("vital-source-week-chart").exists)
+        XCTAssertTrue(element("vital-source-coverage").exists)
+        addScreenshotAttachment(named: "H01-vital-source-HRV-forming-range")
+        openSources()
+        addScreenshotAttachment(named: "H01-vital-source-HRV-forming-sources")
+    }
+
+    func testOldReadingShowsStaleStateAndRetainsSource() {
+        launchFixture("stale")
+        openRange("hrv")
+        XCTAssertTrue(element("vital-source-state-stale").waitForExistence(timeout: 8))
+        XCTAssertTrue(element("vital-source-latest").exists, "Old measurement must keep its actual reading")
+        addScreenshotAttachment(named: "H01-vital-source-HRV-stale-range")
+        openSources()
+        addScreenshotAttachment(named: "H01-vital-source-HRV-stale-sources")
+    }
+
+    func testMissingReadingStillOpensRangeAndSources() {
+        launchFixture("empty")
+        for metric in ["hrv", "rhr", "sleep"] {
+            openRange(metric)
+            XCTAssertTrue(element("vital-source-state-empty").waitForExistence(timeout: 8))
+            addScreenshotAttachment(named: "H01-vital-source-\(metric)-empty-range")
+            openSources()
+            addScreenshotAttachment(named: "H01-vital-source-\(metric)-empty-sources")
+            tapNativeBack()
+            tapNativeBack()
+        }
+    }
+}

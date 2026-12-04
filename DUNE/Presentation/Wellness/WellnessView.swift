@@ -103,6 +103,8 @@ struct WellnessView: View {
                             }
                         }
 
+                        WellnessVitalSourceSummary(refreshSignal: refreshSignal)
+
                         // Independent local records remain available without HealthKit metrics.
                         WellnessInjuryBannerView(
                             placement: .active,
