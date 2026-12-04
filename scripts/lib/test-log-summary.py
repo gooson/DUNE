@@ -10,8 +10,11 @@ from pathlib import Path
 EXECUTED = re.compile(
     r"Executed (\d+) tests?, with (?:(\d+) tests? skipped and )?(\d+) failures?\b(?: \((\d+) unexpected\))?"
 )
+SWIFT_FAILURE_SYMBOLS = r"✘\U00100884"
+SWIFT_PASS_SYMBOLS = r"✔━\U0010105B\U00100882"
 SWIFT_TESTING = re.compile(
-    r"(?:[✔━✘\U0010105B\U00100882\U00100884]\s+)?Test run with (\d+) tests?(?: in \d+ suites?)? (passed|failed)\b"
+    rf"(?:[{SWIFT_PASS_SYMBOLS}{SWIFT_FAILURE_SYMBOLS}]\s+)?"
+    r"Test run with (\d+) tests?(?: in \d+ suites?)? (passed|failed)\b"
 )
 SWIFT_RUN_START = re.compile(r"[◇\U001007C8]\s+Test run started\.$")
 # Prefer a complete status after the verbose alias or the compact display name.
@@ -24,7 +27,12 @@ SWIFT_INCOMPLETE = re.compile(
 SWIFT_LEGACY_INCOMPLETE = re.compile(
     r"[➜\U0010065F]\s+Test .+? (?:(?P<skipped>skipped)[.:]|was cancelled after )"
 )
-SWIFT_EVENT = re.compile(r"(?:^|\s)([◇✔━➜✘]|\u26a0\ufe0e?) (?:Test|Suite) (.+)$")
+# Match both console renderings before checking generic compiler diagnostics.
+SWIFT_EVENT = re.compile(
+    rf"(?:^|\s)(?:(?P<failure>[{SWIFT_FAILURE_SYMBOLS}])|"
+    rf"[{SWIFT_PASS_SYMBOLS}◇➜\U001007C8\U0010065F\U001001FF]|\u26a0\ufe0e?)"
+    r"\s+(?:Test|Suite)\s+(?P<message>.+)$"
+)
 SWIFT_ISSUE = re.compile(r" recorded an issue(?: at | with \d+ arguments?\b|:)")
 FAILURE = re.compile(
     r"(?:^|\s)(?:error:|Testing failed:|Test Case .+ failed(?: \(|\.?$)|"
@@ -91,10 +99,9 @@ def summarize(
             swift_issue = False
             event = SWIFT_EVENT.search(line)
             if event:
-                symbol, message = event.groups()
-                if symbol != "✘":
+                if not event.group("failure"):
                     continue
-                swift_issue = bool(SWIFT_ISSUE.search(message))
+                swift_issue = bool(SWIFT_ISSUE.search(event.group("message")))
             elif not FAILURE.search(line):
                 continue
 
