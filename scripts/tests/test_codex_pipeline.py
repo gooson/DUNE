@@ -586,7 +586,7 @@ sys.exit(int(sys.argv[1]))
                     self.assertEqual(result.returncode, 1, result.stderr)
                     attempt = self.state(ident)["attempts"][-1]
                     self.assertEqual((attempt["status"], attempt["exit_code"]), ("failed", exit_code))
-                    self.assertIn("process group was still active", attempt["reason"])
+                    self.assertIn("process group was still active", attempt.get("reason", ""))
                     self.assertIn(attempt["reason"], result.stderr)
                     with lock.open() as fixture_lock:
                         with self.assertRaises(BlockingIOError):
@@ -594,8 +594,24 @@ sys.exit(int(sys.argv[1]))
                     check = self.cli(*self.verify_args("check", ident=ident, command=command))
                     self.assertEqual(check.returncode, 1)
                     self.assertIn("last check did not succeed", check.stderr)
+                    blocked = self.cli(*self.verify_args(ident=f"next-{exit_code}"))
+                    self.assertEqual(blocked.returncode, 1)
+                    self.assertIn(f"completed check still has a live process group: {ident}",
+                                  blocked.stderr)
                 finally:
                     release.touch()
+                deadline = time.monotonic() + 3
+                while True:
+                    try:
+                        os.killpg(attempt["child_pgid"], 0)
+                    except ProcessLookupError:
+                        break
+                    if time.monotonic() >= deadline:
+                        self.fail("fixture process group did not exit after release")
+                    time.sleep(0.01)
+                next_run = self.cli(*self.verify_args(ident=f"next-{exit_code}"))
+                self.assertEqual(next_run.returncode, 0, next_run.stderr)
+                self.assertNotIn("pending_group_exit", self.state(ident)["attempts"][-1])
 
     def test_concurrent_duplicate_rejected(self):
         sleeper = [sys.executable, "-c", "import time; time.sleep(1)"]

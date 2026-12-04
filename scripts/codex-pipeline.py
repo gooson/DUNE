@@ -111,8 +111,15 @@ def unresolved_runs(store):
     for path in store.glob("check-*.json"):
         record = read_json(path, {})
         attempts = record.get("attempts", [])
-        if attempts and attempts[-1].get("status") == "running":
-            last = attempts[-1]
+        if not attempts:
+            continue
+        last = attempts[-1]
+        if last.get("pending_group_exit"):
+            if group_alive(last.get("child_pgid")):
+                raise ValueError(f"completed check still has a live process group: {record.get('id')}")
+            del last["pending_group_exit"]
+            write_json(path, record)
+        if last.get("status") == "running":
             if group_alive(last.get("child_pgid")):
                 raise ValueError(f"running check still has a live process group: {record.get('id')}")
             raise ValueError(f"unfinished check requires recover: {record.get('id')}")
@@ -405,6 +412,7 @@ def run_check(root, store, args):
                     # The leader has been reaped and the numeric group ID may
                     # have been reused. Check liveness without terminating it.
                     status = "failed"
+                    attempt["pending_group_exit"] = True
                     attempt["reason"] = (
                         "Verification command exited while its process group was still active. "
                         "Wait for background children before exiting."
