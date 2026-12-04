@@ -117,10 +117,10 @@ resolve_destination() {
 
 DESTINATION="$(resolve_destination)"
 
-mkdir -p "$LOG_DIR" "$DERIVED_DATA_DIR"
 if [[ -z "$LOG_FILE" ]]; then
     LOG_FILE="$LOG_DIR/${SCHEME}-${ACTION}.log"
 fi
+mkdir -p -- "$LOG_DIR" "$DERIVED_DATA_DIR" "$(dirname -- "$LOG_FILE")"
 
 regen_project
 
