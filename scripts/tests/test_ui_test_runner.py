@@ -287,6 +287,43 @@ class LogVerifierTests(unittest.TestCase):
                     if status:
                         self.assertIn("unknown UI test method: " + selector, result.stderr)
 
+    def test_plan_checks_whether_the_requested_suite_has_any_eligible_methods(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            plan = root / "Fixture.xctestplan"
+            (root / "Fixture.swift").write_text(
+                "final class FixtureTests: XCTestCase {\n"
+                "    func testOpen() {}\n"
+                "    func testClose() {}\n"
+                "}\n"
+            )
+            for target, other_target in (("DUNEUITests", "DUNEWatchUITests"),
+                                         ("DUNEWatchUITests", "DUNEUITests")):
+                for skipped, other_skipped, suffix, status in (
+                    (["FixtureTests"], [], "/FixtureTests", 1),
+                    (["FixtureTests/testOpen", "FixtureTests/testClose"], [], "/FixtureTests", 1),
+                    (["FixtureTests/testOpen"], [], "/FixtureTests", 0),
+                    (["FixtureTests/testOpen"], [], "/FixtureTests/testOpen", 1),
+                    (["FixtureTests/testOpen"], [], "/FixtureTests/testClose", 0),
+                    ([], ["FixtureTests"], "/FixtureTests", 0),
+                    ([], ["FixtureTests"], "/FixtureTests/testOpen", 0),
+                    (["FixtureTests"], [], "", 0),
+                ):
+                    with self.subTest(target=target, skipped=skipped, other_skipped=other_skipped,
+                                      suffix=suffix):
+                        plan.write_text(json.dumps({"testTargets": [
+                            {"target": {"name": other_target}, "skippedTests": other_skipped},
+                            {"target": {"name": target}, "skippedTests": skipped},
+                        ]}))
+                        selector = target + suffix
+                        command = [sys.executable, str(VERIFIER), "--check-plan", str(plan),
+                                   "--target", target, "--only", selector]
+                        result = subprocess.run(command, text=True, capture_output=True)
+                        self.assertEqual(result.returncode, status, result.stderr)
+                        if status:
+                            self.assertIn("test plan Fixture excludes requested selector " + selector,
+                                          result.stderr)
+
     def test_missing_or_zero_count_fails(self) -> None:
         case = "Test Case '-[DUNEUITests.DashboardSmokeTests testLaunch]' passed\n"
         for log in (case, case + "Executed 0 tests, with 0 failures\n"):
