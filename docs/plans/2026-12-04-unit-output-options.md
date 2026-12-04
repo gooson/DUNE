@@ -3,7 +3,7 @@ topic: unit-runner-output-options
 tags: [testing, bash, argument-validation]
 date: 2026-12-04
 category: plan
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - 2026-12-04-build-option-values.md
