@@ -8,9 +8,12 @@ from pathlib import Path
 
 
 EXECUTED = re.compile(
-    r"Executed (\d+) tests?, with (?:(\d+) tests? skipped and )?(\d+) failures?(?: \((\d+) unexpected\))?"
+    r"Executed (\d+) tests?, with (?:(\d+) tests? skipped and )?(\d+) failures?\b(?: \((\d+) unexpected\))?"
 )
-SWIFT_TESTING = re.compile(r"Test run with (\d+) tests?(?: in [1-9]\d* suites?)? (?:passed|failed)")
+SWIFT_TESTING = re.compile(
+    r"(?:[✔━✘\U0010105B\U00100882\U00100884]\s+)?Test run with (\d+) tests?(?: in \d+ suites?)? (passed|failed)\b"
+)
+SWIFT_SKIP = re.compile(r"[➜\U0010065F]\s+Test .+? (?:skipped[.:]|was cancelled after )")
 SWIFT_EVENT = re.compile(r"(?:^|\s)([◇✔━➜✘]|\u26a0\ufe0e?) (?:Test|Suite) (.+)$")
 SWIFT_ISSUE = re.compile(r" recorded an issue(?: at | with \d+ arguments?\b|:)")
 FAILURE = re.compile(
@@ -22,11 +25,15 @@ MAX_FAILURES = 12
 MAX_LINE_LENGTH = 300
 
 
-def summarize(log_path: Path, exit_status: int, label: str) -> str:
+def summarize(
+    log_path: Path, exit_status: int, label: str, *, require_pass: bool = False
+) -> tuple[str, bool]:
     failures: deque[tuple[int, str]] = deque(maxlen=MAX_FAILURES - 1)
     first_failure = None
     first_swift_issue = None
     failure_count = 0
+    has_pass = False
+    swift_skips = 0
     count = None
     reported_skips = None
     reported_failures = None
@@ -34,17 +41,25 @@ def summarize(log_path: Path, exit_status: int, label: str) -> str:
     with log_path.open("r", encoding="utf-8", errors="replace") as log:
         for line_number, raw_line in enumerate(log, 1):
             line = raw_line.strip()
-            match = EXECUTED.search(line)
+            match = EXECUTED.match(line)
             if match:
                 count = int(match.group(1))
                 reported_skips = int(match.group(2) or 0)
                 reported_failures = int(match.group(3))
+                if count > reported_skips and reported_failures == 0:
+                    has_pass = True
             else:
-                match = SWIFT_TESTING.search(line)
+                match = SWIFT_TESTING.match(line)
                 if match:
                     count = int(match.group(1))
                     reported_skips = None
                     reported_failures = None
+                    # Swift Testing counts skipped tests in its run summary.
+                    if count > swift_skips and match.group(2) == "passed":
+                        has_pass = True
+                    swift_skips = 0
+                elif SWIFT_SKIP.match(line):
+                    swift_skips += 1
 
             if exit_status == 0:
                 continue
@@ -71,7 +86,13 @@ def summarize(log_path: Path, exit_status: int, label: str) -> str:
             elif first_failure[1] != detail and all(item[1] != detail for item in failures):
                 failures.append(entry)
 
-    status = "passed" if exit_status == 0 else f"failed (exit {exit_status})"
+    missing_pass = require_pass and exit_status == 0 and not has_pass
+    if exit_status != 0:
+        status = f"failed (exit {exit_status})"
+    elif missing_pass:
+        status = "failed (no positive passing-test count)"
+    else:
+        status = "passed"
     lines = [f"{label}: {status}",
              f"Last reported test count: {count if count is not None else 'unknown'}"]
     if reported_failures is not None:
@@ -100,17 +121,23 @@ def summarize(log_path: Path, exit_status: int, label: str) -> str:
         else:
             lines.append("  No failure detail found in log.")
     lines.append(f"Full log: {log_path.resolve()}")
-    return "\n".join(lines)
+    return "\n".join(lines), missing_pass
 
 
-def main() -> None:
+def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("log_path", type=Path)
     parser.add_argument("exit_status", type=int)
     parser.add_argument("label")
+    parser.add_argument("--require-pass", action="store_true",
+                        help="reject a successful xcodebuild exit without a passing-test count")
     args = parser.parse_args()
-    print(summarize(args.log_path, args.exit_status, args.label))
+    summary, missing_pass = summarize(
+        args.log_path, args.exit_status, args.label, require_pass=args.require_pass,
+    )
+    print(summary)
+    return int(missing_pass)
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
