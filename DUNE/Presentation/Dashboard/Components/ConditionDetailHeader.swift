@@ -115,10 +115,12 @@ struct ConditionDetailHeader: View {
                 .font(.title3.weight(.semibold))
                 .foregroundStyle(palette.ink)
                 .accessibilityIdentifier("condition-detail-hero-status")
-            Text(score.narrativeMessage)
-                .font(.subheadline)
-                .foregroundStyle(palette.muted)
-                .fixedSize(horizontal: false, vertical: true)
+            if !isHistoricalSnapshot {
+                Text(score.narrativeMessage)
+                    .font(.subheadline)
+                    .foregroundStyle(palette.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

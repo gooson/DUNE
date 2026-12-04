@@ -485,6 +485,8 @@ final class TodayDateHistoryUITests: SeededUITestBaseCase {
         let detailScore = app.descendants(matching: .any)["condition-detail-hero-ring"].firstMatch
         XCTAssertTrue(detailScore.waitForExistence(timeout: 5))
         XCTAssertTrue(detailScore.label.contains("73"))
+        XCTAssertFalse(app.descendants(matching: .any)["condition-detail-current-insight"].firstMatch.exists,
+                       "A past score must not show today's coaching")
         let date = DateFormatter()
         date.locale = Locale(identifier: "en_US")
         date.dateFormat = "MMM d"

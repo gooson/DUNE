@@ -26,7 +26,10 @@ struct ConditionScoreDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.xl) {
                 ConditionDetailHeader(score: score, isHistoricalSnapshot: viewModel.isHistoricalSnapshot)
-                ConditionInsightSection(status: score.status)
+                if !viewModel.isHistoricalSnapshot {
+                    ConditionInsightSection(status: score.status)
+                        .accessibilityIdentifier("condition-detail-current-insight")
+                }
 
                 if let detail = score.detail {
                     TimeOfDayCard(
