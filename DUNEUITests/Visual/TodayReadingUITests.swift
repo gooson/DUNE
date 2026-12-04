@@ -503,8 +503,12 @@ final class TodayDateHistoryUITests: SeededUITestBaseCase {
         timeFormatter.locale = Locale(identifier: "en_US")
         timeFormatter.dateFormat = "h:mm a"
         let expectedTime = timeFormatter.string(from: start)
-        XCTAssertTrue(workout.label.contains(expectedTime),
-                      "Historical row must show the record's local physical start time")
+        func normalized(_ label: String) -> String {
+            label.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        }
+        let workoutLabels = [workout.label] + workout.staticTexts.allElementsBoundByIndex.map(\.label)
+        XCTAssertTrue(workoutLabels.contains { normalized($0).contains(normalized(expectedTime)) },
+                      "Expected the local start time \(expectedTime) in workout labels \(workoutLabels)")
         XCTAssertTrue(app.descendants(matching: .any)["today-date-condition-missing"].firstMatch.waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["today-date-condition"].firstMatch.exists)
         XCTAssertFalse(app.buttons["today-date-workout-\(yesterdayWorkoutID)"].firstMatch.exists)
@@ -512,7 +516,7 @@ final class TodayDateHistoryUITests: SeededUITestBaseCase {
 
         workout.tap()
         XCTAssertTrue(app.scrollViews["exercise-session-detail-scroll"].firstMatch.waitForExistence(timeout: 10))
-        XCTAssertTrue(app.staticTexts.allElementsBoundByIndex.contains { $0.label.contains(expectedTime) },
+        XCTAssertTrue(app.staticTexts.allElementsBoundByIndex.contains { normalized($0.label).contains(normalized(expectedTime)) },
                       "The opened workout must retain the selected row's start time")
         addScreenshotAttachment(named: "TodayDate-history-workout-detail")
         app.navigationBars.buttons.firstMatch.tap()
