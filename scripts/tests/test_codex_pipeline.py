@@ -668,6 +668,47 @@ sys.exit(int(sys.argv[1]))
         phases = {item["phase"]: item for item in json.loads(self.cli("report").stdout)["phases"]}
         self.assertEqual(phases["UI"]["status"], "stale")
 
+    def test_phase_stays_stale_until_the_new_check_is_explicitly_accepted(self):
+        run = self.verify_args()
+        approve = ("phase", "Work", "passed", "--evidence", "unit")
+        self.assertEqual(self.cli(*run).returncode, 0)
+        self.assertEqual(self.cli(*approve).returncode, 0)
+        phase = json.loads(self.cli("status", "Work").stdout)["phases"][0]
+        self.assertEqual(phase["status"], "passed")
+        original_log = self.state()["attempts"][-1]["log"]
+
+        (self.root / "input.txt").write_text("new content\n", encoding="utf-8")
+        self.assertEqual(json.loads(self.cli("status", "Work").stdout)["phases"][0]["status"], "stale")
+        self.assertEqual(self.cli(*run).returncode, 0)
+
+        report = json.loads(self.cli("report").stdout)
+        self.assertEqual(report["checks"][0]["status"], "success")
+        self.assertNotEqual(report["checks"][0]["log"], original_log)
+        self.assertEqual(report["phases"][0]["status"], "stale")
+        self.assertIn("phase check receipt changed", report["phases"][0]["reason"])
+        self.assertEqual(report["phases"][0]["evidence"]["log"], original_log)
+        self.assertEqual(self.cli(*approve).returncode, 0)
+        phase = json.loads(self.cli("status", "Work").stdout)["phases"][0]
+        self.assertEqual(phase["status"], "passed")
+        self.assertEqual(phase["evidence"]["log"], report["checks"][0]["log"])
+
+    def test_legacy_phase_accepts_only_a_check_that_precedes_the_decision(self):
+        run = self.verify_args()
+        self.assertEqual(self.cli(*run).returncode, 0)
+        self.assertEqual(self.cli("phase", "Work", "passed", "--evidence", "unit").returncode, 0)
+        key = hashlib.sha256(b"Work").hexdigest()[:24]
+        phase_path = self.root / ".codex-checks" / "pipeline" / f"phase-{key}.json"
+        legacy = json.loads(phase_path.read_text(encoding="utf-8"))
+        legacy["evidence"].pop("log", None)
+        phase_path.write_text(json.dumps(legacy), encoding="utf-8")
+        self.assertEqual(json.loads(self.cli("status", "Work").stdout)["phases"][0]["status"], "passed")
+
+        (self.root / "input.txt").write_text("new content\n", encoding="utf-8")
+        self.assertEqual(self.cli(*run).returncode, 0)
+        phase = json.loads(self.cli("status", "Work").stdout)["phases"][0]
+        self.assertEqual(phase["status"], "stale")
+        self.assertIn("phase check receipt changed", phase["reason"])
+
     def test_recover_abandoned_running_state(self):
         self.assertEqual(self.cli(*self.verify_args()).returncode, 0)
         import hashlib

@@ -487,8 +487,17 @@ def phase_status(root, store, phase, cache=None):
     if record.get("status") == "passed":
         if "evidence" in record:
             evidence = record["evidence"]
-            check_record(root, store, evidence["id"], evidence["context"], evidence["scope"],
-                         evidence["command"], evidence["content_only"], cache)
+            last = check_record(root, store, evidence["id"], evidence["context"], evidence["scope"],
+                                evidence["command"], evidence["content_only"], cache)
+            if "log" in evidence:
+                if evidence["log"] != last["log"]:
+                    raise ValueError("phase check receipt changed")
+            else:
+                # Older phase records can only establish the order of the two writes.
+                ended, recorded = last.get("ended"), record.get("recorded")
+                if (not isinstance(ended, (int, float)) or not isinstance(recorded, (int, float))
+                        or not -math.inf < ended <= recorded < math.inf):
+                    raise ValueError("phase check receipt changed or its order is unknown")
         elif "review" in record:
             review = record["review"]
             if cached_file_hash(document_path(root, review["file"]), cache) != review["hash"]:
@@ -584,7 +593,7 @@ def main():
                                      last["command"], last["content_only"])
                         record["evidence"] = {"id": args.evidence, "context": last["context"],
                                               "scope": last["scope"], "command": last["command"],
-                                              "content_only": last["content_only"]}
+                                              "content_only": last["content_only"], "log": last["log"]}
                     else:
                         if not all((args.source, args.context, args.scope)):
                             raise ValueError("review requires source, context, and scope")
