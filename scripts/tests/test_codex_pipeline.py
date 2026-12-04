@@ -549,7 +549,7 @@ class PipelineTests(unittest.TestCase):
         time.sleep(1.1)
         self.assertFalse(marker.exists())
 
-    def test_completed_command_stops_descendant(self):
+    def test_completed_command_rejects_active_descendant(self):
         child = """
 import fcntl
 from pathlib import Path
@@ -574,7 +574,7 @@ assert child.stdout.readline().strip() == "ready"
 child.stdout.close()
 sys.exit(int(sys.argv[1]))
 """
-        for exit_code, status in ((0, "success"), (7, "failed")):
+        for exit_code in (0, 7):
             with self.subTest(exit_code=exit_code):
                 ident = f"completed-{exit_code}"
                 lock = self.root / ".codex-checks" / f"{ident}.lock"
@@ -583,19 +583,17 @@ sys.exit(int(sys.argv[1]))
                            str(lock), str(release)]
                 try:
                     result = self.cli(*self.verify_args(ident=ident, command=command))
-                    self.assertEqual(result.returncode, int(exit_code != 0), result.stderr)
+                    self.assertEqual(result.returncode, 1, result.stderr)
                     attempt = self.state(ident)["attempts"][-1]
-                    self.assertEqual((attempt["status"], attempt["exit_code"]), (status, exit_code))
+                    self.assertEqual((attempt["status"], attempt["exit_code"]), ("failed", exit_code))
+                    self.assertIn("process group was still active", attempt["reason"])
+                    self.assertIn(attempt["reason"], result.stderr)
                     with lock.open() as fixture_lock:
-                        deadline = time.monotonic() + 1
-                        while True:
-                            try:
-                                fcntl.flock(fixture_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                                break
-                            except BlockingIOError:
-                                if time.monotonic() >= deadline:
-                                    self.fail("descendant still holds its lock after the CLI returned")
-                                time.sleep(0.01)
+                        with self.assertRaises(BlockingIOError):
+                            fcntl.flock(fixture_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    check = self.cli(*self.verify_args("check", ident=ident, command=command))
+                    self.assertEqual(check.returncode, 1)
+                    self.assertIn("last check did not succeed", check.stderr)
                 finally:
                     release.touch()
 

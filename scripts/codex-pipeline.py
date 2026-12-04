@@ -401,13 +401,15 @@ def run_check(root, store, args):
                     status, exit_code = "interrupted", None
                 if status in ("timeout", "interrupted"):
                     stop_group(process)
-                else:
-                    # The session leader can exit while descendants still hold
-                    # the log or mutate the worktree. Clean up before hashing.
-                    try:
-                        os.killpg(process.pid, signal.SIGKILL)
-                    except ProcessLookupError:
-                        pass
+                elif group_alive(process.pid):
+                    # The leader has been reaped and the numeric group ID may
+                    # have been reused. Check liveness without terminating it.
+                    status = "failed"
+                    attempt["reason"] = (
+                        "Verification command exited while its process group was still active. "
+                        "Wait for background children before exiting."
+                    )
+                    log.write(("\n" + attempt["reason"] + "\n").encode("utf-8"))
         after = CHECK.fingerprint(root, args.content_only)
         after_content = after if args.content_only else CHECK.fingerprint(root, True)
         if after != before:
