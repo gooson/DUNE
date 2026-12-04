@@ -186,12 +186,18 @@ class TestLogSummaryTests(unittest.TestCase):
             ),
         )
         for event, expected, unexpected in cases:
-            with self.subTest(expected=expected):
-                summary, _ = self.summarize(
-                    event + "✔ Test run with 1 test passed after 0.001 seconds.\n", 0,
-                )
-                self.assertIn(f"Last reported {expected}: 1", summary)
-                self.assertNotIn(f"Last reported {unexpected}:", summary)
+            for name_format in ("verbose", "compact"):
+                with self.subTest(expected=expected, name_format=name_format):
+                    if name_format == "compact":
+                        start, rest = event.split(" (aka '", 1)
+                        record = start + rest.split("')", 1)[1]
+                    else:
+                        record = event
+                    summary, _ = self.summarize(
+                        record + "✔ Test run with 1 test passed after 0.001 seconds.\n", 0,
+                    )
+                    self.assertIn(f"Last reported {expected}: 1", summary)
+                    self.assertNotIn(f"Last reported {unexpected}:", summary)
 
     def test_only_the_latest_summary_reports_incomplete_outcomes(self) -> None:
         first = (

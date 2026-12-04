@@ -14,12 +14,15 @@ SWIFT_TESTING = re.compile(
     r"(?:[✔━✘\U0010105B\U00100882\U00100884]\s+)?Test run with (\d+) tests?(?: in \d+ suites?)? (passed|failed)\b"
 )
 SWIFT_RUN_START = re.compile(r"[◇\U001007C8]\s+Test run started\.$")
-# Try the verbose display-name delimiter before interpreting text inside quotes.
+# Prefer a complete status after the verbose alias or the compact display name.
 SWIFT_INCOMPLETE = re.compile(
     r'''[➜\U0010065F]\s+Test (?:".*?" \(aka '[^']*'\)|(?P<compact>".*?")|[^"].*?) '''
-    r'''(?:(?P<skipped>skipped)(?:\.|:(?(compact) (?:".*"|[^"]*)|.*))'''
-    r"|was cancelled after \d+(?:\.\d+)? seconds?"
-    r'''(?: with [^".:]+)?(?:\.|: ".*"))$'''
+    r"(?:(?P<skipped>skipped)|was cancelled after \d+(?:\.\d+)? seconds?(?: with [^\".:]+)?)"
+    r'''(?:\.|:(?(compact) (?:"(?:[^"\\]|\\.)*"|[^"]*)|.*))$'''
+)
+# Keep pass evidence conservative for older or less structured console messages.
+SWIFT_LEGACY_INCOMPLETE = re.compile(
+    r"[➜\U0010065F]\s+Test .+? (?:(?P<skipped>skipped)[.:]|was cancelled after )"
 )
 SWIFT_EVENT = re.compile(r"(?:^|\s)([◇✔━➜✘]|\u26a0\ufe0e?) (?:Test|Suite) (.+)$")
 SWIFT_ISSUE = re.compile(r" recorded an issue(?: at | with \d+ arguments?\b|:)")
@@ -74,7 +77,9 @@ def summarize(
                     # A new run can follow an interrupted run without a summary.
                     swift_skips = 0
                     swift_cancellations = 0
-                elif incomplete := SWIFT_INCOMPLETE.match(line):
+                elif incomplete := (
+                    SWIFT_INCOMPLETE.match(line) or SWIFT_LEGACY_INCOMPLETE.match(line)
+                ):
                     if incomplete.group("skipped"):
                         swift_skips += 1
                     else:
