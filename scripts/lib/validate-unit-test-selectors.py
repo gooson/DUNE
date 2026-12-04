@@ -23,18 +23,15 @@ SWIFT_TEST = re.compile(r"@Test\b(?:(?!\bfunc\b)[\s\S])*?\bfunc\s+([A-Za-z_][A-Z
 XCTEST_METHOD = re.compile(r"\bfunc\s+(test[A-Za-z_0-9]*)\s*\(")
 
 
-def validate(selector: str) -> None:
-    parts = selector.split("/")
-    target, suite = parts[:2]
-    method = parts[2] if len(parts) == 3 else None
-    suite_found = False
-    method_found = False
+def scan_test_methods(target: str, suites: set[str]) -> dict[str, set[str]]:
+    methods_by_suite: dict[str, set[str]] = {}
     for directory in SOURCES[target]:
         for path in directory.rglob("*.swift"):
             source = path.read_text(encoding="utf-8", errors="replace")
             declarations = list(TOP_LEVEL_TYPE.finditer(source))
             for index, declaration in enumerate(declarations):
-                if declaration.group(1) != suite:
+                suite = declaration.group(1)
+                if suite not in suites:
                     continue
                 end = declarations[index + 1].start() if index + 1 < len(declarations) else len(source)
                 section = source[declaration.end():end]
@@ -44,21 +41,35 @@ def validate(selector: str) -> None:
                 test_methods = {match.group(1) for match in SWIFT_TEST.finditer(section)}
                 if is_xctest:
                     test_methods.update(match.group(1) for match in XCTEST_METHOD.finditer(section))
-                if not test_methods:
-                    continue
-                suite_found = True
-                if method in test_methods:
-                    method_found = True
-    if not suite_found:
-        raise ValueError(f"unknown unit test suite: {selector}")
-    if method and not method_found:
-        raise ValueError(f"unknown unit test method: {selector}")
+                if test_methods:
+                    methods_by_suite.setdefault(suite, set()).update(test_methods)
+    return methods_by_suite
+
+
+def validate(selectors: list[str]) -> None:
+    requested_suites: dict[str, set[str]] = {}
+    requests = []
+    for selector in selectors:
+        parts = selector.split("/")
+        target, suite = parts[:2]
+        method = parts[2] if len(parts) == 3 else None
+        requests.append((selector, target, suite, method))
+        requested_suites.setdefault(target, set()).add(suite)
+
+    methods_by_target: dict[str, dict[str, set[str]]] = {}
+    for selector, target, suite, method in requests:
+        if target not in methods_by_target:
+            methods_by_target[target] = scan_test_methods(target, requested_suites[target])
+        methods = methods_by_target[target].get(suite)
+        if not methods:
+            raise ValueError(f"unknown unit test suite: {selector}")
+        if method and method not in methods:
+            raise ValueError(f"unknown unit test method: {selector}")
 
 
 def main() -> int:
     try:
-        for selector in sys.argv[1:]:
-            validate(selector)
+        validate(sys.argv[1:])
     except (KeyError, IndexError, ValueError) as error:
         print(error, file=sys.stderr)
         return 2
