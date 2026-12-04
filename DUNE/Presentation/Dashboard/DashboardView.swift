@@ -162,12 +162,7 @@ struct DashboardView: View {
         .accessibilityIdentifier("dashboard-root-scroll")
         .scrollPosition($scrollPosition)
         .waveRefreshable {
-            guard launchExperienceReady else { return }
-            if selectedDay != nil {
-                reloadSelectedHistory()
-            } else {
-                await loadDashboard()
-            }
+            await refreshDisplayedDay()
         }
         .onChange(of: canLoadHealthKitData) { _, _ in reloadSelectedHistory() }
         .onChange(of: refreshSignal) { _, _ in reloadSelectedHistory() }
@@ -321,6 +316,15 @@ struct DashboardView: View {
             return Text(date, format: .dateTime.month(.abbreviated).day())
         }
         return Text(verbatim: "Today")
+    }
+
+    private func refreshDisplayedDay() async {
+        guard launchExperienceReady else { return }
+        if selectedDay != nil {
+            reloadSelectedHistory()
+        } else {
+            await loadDashboard()
+        }
     }
 
     private func reloadSelectedHistory() {
