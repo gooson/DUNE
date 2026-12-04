@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest import mock
@@ -39,6 +40,61 @@ class AuditAgentSessionsTests(unittest.TestCase):
 
     def audit(self):
         return audit_module.audit(self.start, self.end, self.codex, self.claude)
+
+    def test_timestamp_accepts_fractional_seconds_with_timezone(self):
+        for source, expected in (
+            ("00:00:00Z", "00:00:00+00:00"),
+            ("00:00:00.1Z", "00:00:00.100000+00:00"),
+            ("09:00:00.02+09:00", "00:00:00.020000+00:00"),
+            ("00:00:00.030Z", "00:00:00.030000+00:00"),
+            ("00:00:00.1234Z", "00:00:00.123400+00:00"),
+            ("00:00:00.12345Z", "00:00:00.123450+00:00"),
+            ("00:00:00.123456Z", "00:00:00.123456+00:00"),
+            ("00:00:00.123456789Z", "00:00:00.123456+00:00"),
+        ):
+            with self.subTest(source=source):
+                parsed = audit_module.timestamp(f"2026-10-01T{source}")
+                self.assertIsNotNone(parsed)
+                self.assertEqual(parsed.isoformat(), f"2026-10-01T{expected}")
+
+    def test_timestamp_rejects_unusable_date_time_or_timezone(self):
+        for source in (
+            None,
+            "2026-10-01T00:00:00.1",
+            "2026-10-01T00:00:00.xZ",
+            "2026-02-30T00:00:00.1Z",
+            "2026-10-01T25:00:00.1Z",
+            "2026-10-01T00:00:00.1+25:00",
+            "0001-01-01T00:00:00.1+01:00",
+        ):
+            with self.subTest(source=source):
+                self.assertIsNone(audit_module.timestamp(source))
+
+    def test_cli_includes_fractional_start_and_excludes_end_for_both_providers(self):
+        write_lines(self.codex / "sessions" / "subseconds.jsonl", [
+            codex_event("2026-10-01T00:00:00.0999999Z", "token_usage_record", {
+                "response_id": "before", "usage": {"input_tokens": 100}}),
+            codex_event("2026-10-01T09:00:00.1+09:00", "token_usage_record", {
+                "response_id": "start", "usage": {"input_tokens": 7}}),
+        ])
+        write_lines(self.claude / "projects" / "DUNE" / "subseconds.jsonl", [
+            claude_event("2026-10-01T00:00:00.299999999Z", "assistant", {
+                "id": "in-window", "usage": {"input_tokens": 11}}),
+            claude_event("2026-10-01T00:00:00.30Z", "assistant", {
+                "id": "end", "usage": {"input_tokens": 200}}),
+        ])
+        result = subprocess.run(
+            [sys.executable, "-B", str(SCRIPT),
+             "--start", "2026-10-01T00:00:00.1Z",
+             "--end", "2026-10-01T09:00:00.3000+09:00",
+             "--codex-root", str(self.codex), "--claude-root", str(self.claude)],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["groups"]["provider"]["codex"]["total"], 7)
+        self.assertEqual(report["groups"]["provider"]["claude"]["total"], 11)
+        self.assertEqual(report["coverage"]["usage_events_without_timestamp"], 0)
 
     def test_modern_codex_usage_supersedes_legacy_and_deduplicates_fork(self):
         usage = {"input_tokens": 100, "cached_input_tokens": 30,
