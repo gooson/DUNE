@@ -14,10 +14,11 @@ SWIFT_TESTING = re.compile(
     r"(?:[✔━✘\U0010105B\U00100882\U00100884]\s+)?Test run with (\d+) tests?(?: in \d+ suites?)? (passed|failed)\b"
 )
 SWIFT_RUN_START = re.compile(r"[◇\U001007C8]\s+Test run started\.$")
+# Try the verbose display-name delimiter before interpreting text inside quotes.
 SWIFT_INCOMPLETE = re.compile(
-    r'''[➜\U0010065F]\s+Test (?:".*?"(?: \(aka '[^']*'\))?|[^"].*?) '''
-    r'''(?:(?P<skipped>skipped)(?:\.|: (?:".*"|[^"]*))'''
-    r"|\bwas cancelled after \d+(?:\.\d+)? seconds?"
+    r'''[➜\U0010065F]\s+Test (?:".*?" \(aka '[^']*'\)|(?P<compact>".*?")|[^"].*?) '''
+    r'''(?:(?P<skipped>skipped)(?:\.|:(?(compact) (?:".*"|[^"]*)|.*))'''
+    r"|was cancelled after \d+(?:\.\d+)? seconds?"
     r'''(?: with [^".:]+)?(?:\.|: ".*"))$'''
 )
 SWIFT_EVENT = re.compile(r"(?:^|\s)([◇✔━➜✘]|\u26a0\ufe0e?) (?:Test|Suite) (.+)$")

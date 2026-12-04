@@ -179,7 +179,7 @@ class TestLogSummaryTests(unittest.TestCase):
                 "cancellations",
             ),
             (
-                '➜ Test "Input "already" skipped: absent" (aka \'interrupted()\') '
+                '➜ Test "Input "already" skipped: "absent"" (aka \'interrupted()\') '
                 'was cancelled after 0.001 seconds with 1 known issue: "cancelled by marker"\n',
                 "cancellations",
                 "skips",
@@ -208,6 +208,18 @@ class TestLogSummaryTests(unittest.TestCase):
                 self.assertIn("Last reported test count: 1", summary)
                 self.assertNotIn("Last reported skips:", summary)
                 self.assertNotIn("Last reported cancellations:", summary)
+
+    def test_unquoted_skip_reason_can_contain_quotes(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            log_path = Path(directory) / "skipped.log"
+            log_path.write_text(
+                '➜ Test optionalFixture() skipped: requires "test data"\n'
+                "✔ Test run with 1 test passed after 0.001 seconds.\n",
+                encoding="utf-8",
+            )
+            summary, missing_pass = MODULE.summarize(log_path, 0, "Unit tests", require_pass=True)
+            self.assertTrue(missing_pass)
+            self.assertIn("Last reported skips: 1", summary)
 
     def test_new_swift_run_drops_counts_from_an_unfinished_run(self) -> None:
         for start in ("◇", "\U001007C8"):
