@@ -3,7 +3,7 @@ topic: deadline-launch-status
 tags: [python, runner, subprocess, exit-status]
 date: 2026-12-05
 category: plan
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - docs/solutions/testing/2026-12-01-unit-ci-runner-paths.md
