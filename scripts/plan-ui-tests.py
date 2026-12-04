@@ -54,7 +54,7 @@ def changed_files(root: Path, base: str) -> tuple[str, list[str]]:
     unstaged = git(root, *diff, "--")
     untracked = git(root, "ls-files", "--others", "--exclude-standard", "-z")
     paths = (committed + staged + unstaged + untracked).split(b"\0")
-    return merge_base, sorted({path.decode("utf-8") for path in paths if path})
+    return merge_base, sorted({path.decode("utf-8", "surrogateescape") for path in paths if path})
 
 
 def is_document(path: str) -> bool:
@@ -154,7 +154,13 @@ def make_plan(paths: list[str], root: Path, *, workflow_selection_only: bool = F
             reason = "shared, configuration, data/domain, tooling or unknown change: full fallback"
             if path.startswith(("DUNEVision/", "DUNEWidget/", "Shared/", "DUNE/Domain/")):
                 additional.add("widget/visionOS: inspect target membership and validate affected targets")
-        reasons.append({"path": path, "reason": reason})
+        # JSON consumers need Unicode scalars, but distinct Git paths must stay distinguishable.
+        path_bytes = path.encode("utf-8", "surrogateescape")
+        display_path = path_bytes.decode("utf-8", "backslashreplace")
+        change = {"path": display_path, "reason": reason}
+        if display_path != path:
+            change["path_bytes_hex"] = path_bytes.hex()
+        reasons.append(change)
 
     commands = []
     for platform, entry in platforms.items():

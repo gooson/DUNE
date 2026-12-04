@@ -1,8 +1,11 @@
 """Behavior and real Git fixtures for conservative UI gate planning."""
 
 import importlib.util
+import json
 from pathlib import Path
+import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -154,6 +157,35 @@ class GitChangeTests(unittest.TestCase):
         self.write("ignored/output.log", "ignored")
         self.assertEqual(MODULE.changed_files(self.root, "main")[1],
                          ["DUNE/App/A.swift", "committed.txt", "staged.txt", "untracked with spaces.swift"])
+
+    def test_cli_preserves_non_utf8_git_paths_in_valid_json(self):
+        script = self.root / "scripts/plan-ui-tests.py"
+        script.parent.mkdir()
+        shutil.copyfile(ROOT / "scripts/plan-ui-tests.py", script)
+        raw_path = b"DUNE/App/asset-\xff"
+        display_path = r"DUNE/App/asset-\xff"
+        korean_path = "docs/한글.md"
+        blob = self.git("rev-parse", "HEAD:DUNE/App/A.swift").strip()
+        index_records = b"".join(
+            b"100644 " + blob + b"\t" + path + b"\0"
+            for path in (raw_path, display_path.encode(), korean_path.encode())
+        )
+        # Populate Git's index directly so the fixture also works on macOS.
+        subprocess.run(["git", "update-index", "-z", "--index-info"], cwd=self.root,
+                       input=index_records, capture_output=True, check=True)
+
+        result = subprocess.run([sys.executable, str(script), "--base", "main"],
+                                cwd=self.root, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr.decode())
+        plan = json.loads(result.stdout.decode("utf-8"))
+        # A successful strict encoding also rules out escaped lone surrogates.
+        json.dumps(plan, ensure_ascii=False).encode("utf-8")
+        self.assertEqual({platform: scope["mode"] for platform, scope in plan["platforms"].items()},
+                         {"ios": "full", "watch": "full"})
+        rows = [row for row in plan["changes"] if row["path"] == display_path]
+        self.assertCountEqual([row.get("path_bytes_hex") for row in rows], [None, raw_path.hex()])
+        korean_row = next(row for row in plan["changes"] if row["path"] == korean_path)
+        self.assertNotIn("path_bytes_hex", korean_row)
 
     def test_staged_app_change_survives_worktree_revert(self):
         path = "DUNE/App/A.swift"
