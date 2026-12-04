@@ -18,7 +18,9 @@ class SimulatorReadinessTests(unittest.TestCase):
             {"udid": "owned-watch", "state": "Booted", "isAvailable": True}]}}
         self.runtimes = {"runtimes": [
             {"identifier": self.runtime, "version": "27.0", "isAvailable": True}]}
-        self.destinations = "Available destinations:\n{ platform:watchOS Simulator, arch:arm64, id:owned-watch, OS:27.0, name:Owned Watch }"
+        self.destination_row = (
+            "{ platform:watchOS Simulator, arch:arm64, id:owned-watch, OS:27.0, name:Owned Watch }")
+        self.destinations = "Available destinations:\n" + self.destination_row
 
     def validate(self, **changes):
         args = dict(devices=self.devices, runtimes=self.runtimes, destinations=self.destinations,
@@ -49,7 +51,44 @@ class SimulatorReadinessTests(unittest.TestCase):
 
     def test_ineligible_destination_cannot_satisfy_readiness(self):
         with self.assertRaisesRegex(ValueError, "usable"):
-            self.validate(destinations="Available destinations:\nIneligible destinations:\n" + self.destinations)
+            self.validate(destinations="Available destinations:\nIneligible destinations:\n" + self.destination_row)
+
+    def test_ignores_field_like_text_in_device_name(self):
+        for row in (
+            "{ platform:watchOS Simulator, name:Spare id:owned-watch, arch:arm64, OS:27.0 }",
+            "{ platform:watchOS Simulator, arch:arm64, id:other-watch, OS:27.0, name:Spare id:owned-watch }",
+            "{ platform:watchOS Simulator, arch:arm64, id:owned-watch, OS:27.1, name:Watch OS:27.0 }",
+            "{ platform:watchOS Simulator, id:owned-watch, OS:27.0, name:Watch, arch:arm64 }",
+            "{ platform:iOS Simulator, arch:arm64, id:owned-watch, OS:27.0, name:platform:watchOS Simulator }",
+        ):
+            with self.subTest(row=row), self.assertRaisesRegex(ValueError, "usable"):
+                self.validate(destinations="Available destinations:\n" + row)
+
+    def test_accepts_compatible_section_with_punctuation_in_name(self):
+        row = self.destination_row.replace("Owned Watch", "Watch, Ineligible destinations (error: note)")
+        destinations = '\tDestinations compatible with the "DUNEWatchTests" scheme:\n\t\t' + row
+        self.assertEqual(self.validate(destinations=destinations)["architecture"], "arm64")
+
+    def test_ignores_incompatible_section_even_without_error_field(self):
+        destinations = ('Destinations compatible with the "DUNEWatchTests" scheme:\n'
+                        'Destinations incompatible with the "DUNEWatchTests" scheme:\n'
+                        + self.destination_row)
+        with self.assertRaisesRegex(ValueError, "usable"):
+            self.validate(destinations=destinations)
+
+    def test_rejects_explicit_error_in_destination_row(self):
+        row = self.destination_row.replace(" }", ", error:Runtime unavailable }")
+        with self.assertRaisesRegex(ValueError, "usable"):
+            self.validate(destinations="Available destinations:\n" + row)
+
+    def test_rejects_row_outside_available_section(self):
+        with self.assertRaisesRegex(ValueError, "usable"):
+            self.validate(destinations=self.destination_row + "\nAvailable destinations:\n")
+
+    def test_rejects_duplicate_structural_field(self):
+        row = self.destination_row.replace("id:owned-watch", "id:other-watch, id:owned-watch")
+        with self.assertRaisesRegex(ValueError, "usable"):
+            self.validate(destinations="Available destinations:\n" + row)
 
     def test_duplicate_id_or_wrong_platform_cannot_satisfy_readiness(self):
         duplicate = copy.deepcopy(self.devices)

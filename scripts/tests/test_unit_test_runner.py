@@ -153,6 +153,7 @@ class UnitRunnerTests(unittest.TestCase):
                               "with open(os.environ['FAKE_ARGV'], 'a') as output:\n"
                               "    output.write(json.dumps(sys.argv[1:]) + '\\n')\n"
                               "if '-showdestinations' in sys.argv:\n"
+                              '    print(\'Destinations compatible with the "DUNEWatchTests" scheme:\')\n'
                               "    print('{ platform:watchOS Simulator, arch:arm64, id:BBBB-2222, OS:27.0, name:Fixture }')\n"
                               "    sys.exit(0)\n"
                               "if os.environ.get('FAKE_EVENTS'):\n"

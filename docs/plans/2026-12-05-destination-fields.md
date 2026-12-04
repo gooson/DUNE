@@ -25,6 +25,7 @@ Watch CI의 `test-without-building` 직전에는 CoreSimulator의 부팅 상태�
 | --- | --- |
 | `scripts/lib/verify-simulator-ready.py` | Xcode 섹션 및 행 경계, 필드 검증 |
 | `scripts/tests/test_simulator_readiness.py` | 오판과 정상 Xcode 출력 형태 회귀 |
+| `scripts/tests/test_unit_test_runner.py` | Watch 표준 실행기 모의 Xcode 출력에 실제 섹션 구조 반영 |
 | `docs/solutions/testing/2026-12-05-destination-fields.md` | 구현 및 검증 근거 |
 
 ## 구현 단계
