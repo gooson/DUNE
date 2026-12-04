@@ -20,33 +20,31 @@ WAIT_SECONDS_ENV = "DUNE_SIM_TEST_LOCK_WAIT_SECONDS"
 SCOPE_ENV = "DUNE_SIM_TEST_LOCK_SCOPE"
 
 
-def lock_path(root: Path) -> Path:
-    result = subprocess.run(
-        ["git", "-C", str(root), "rev-parse", "--git-common-dir"],
-        capture_output=True,
-        text=True,
-        check=True,
+def git_directory(root: Path, option: str) -> Path:
+    output = subprocess.check_output(
+        ["git", "-C", str(root), "rev-parse", "--path-format=absolute", option],
+        stderr=subprocess.PIPE,
     )
-    common_dir = (root / result.stdout.strip()).resolve(strict=True)
-    if not common_dir.is_dir():
-        raise ValueError(f"Git common directory is not a directory: {common_dir}")
+    # Git emits one path followed by LF. The path itself may contain whitespace.
+    path = Path(os.fsdecode(output.removesuffix(b"\n")))
+    if not path.is_absolute():
+        raise ValueError(f"Git {option} did not return an absolute path")
+    path = path.resolve(strict=True)
+    if not path.is_dir():
+        raise ValueError(f"Git {option} did not return a directory: {path}")
+    return path
+
+
+def lock_path(root: Path) -> Path:
+    common_dir = git_directory(root, "--git-common-dir")
     identity = hashlib.sha256(os.fsencode(common_dir)).hexdigest()
     return Path("/tmp") / f"dune-simulator-test-{os.getuid()}-{identity}.lock"
 
 
 def worktree_lock_path(root: Path) -> tuple[Path, bool]:
-    result = subprocess.run(
-        ["git", "-C", str(root), "rev-parse", "--show-toplevel", "--git-dir", "--git-common-dir"],
-        capture_output=True, text=True, check=True,
-    )
-    lines = result.stdout.splitlines()
-    if len(lines) != 3:
-        raise ValueError("Could not resolve Git worktree identity")
-    top = Path(lines[0]).resolve(strict=True)
-    git_dir = (root / lines[1]).resolve(strict=True)
-    common_dir = (root / lines[2]).resolve(strict=True)
-    if not top.is_dir() or not git_dir.is_dir() or not common_dir.is_dir():
-        raise ValueError("Git worktree identity is not a directory")
+    top = git_directory(root, "--show-toplevel")
+    git_dir = git_directory(root, "--git-dir")
+    common_dir = git_directory(root, "--git-common-dir")
     identity = hashlib.sha256(os.fsencode(top)).hexdigest()
     path = Path("/tmp") / f"dune-simulator-test-worktree-{os.getuid()}-{identity}.lock"
     return path, git_dir != common_dir
