@@ -158,6 +158,19 @@ class RunnerArgvTests(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0)
                 self.assertEqual(command, [])
 
+    def test_ios_method_must_be_a_test_in_its_suite(self) -> None:
+        for method in ("setUpWithError", "testSeededToolbarBodyRecordOpensForm"):
+            selector = "DUNEUITests/WellnessSmokeTests/" + method
+            with self.subTest(selector=selector):
+                result, command = dry_run("--only-testing", selector)
+                self.assertEqual(result.returncode, 1, result.stdout)
+                self.assertIn("unknown UI test method: " + selector, result.stderr)
+                self.assertEqual(command, [])
+        selector = "DUNEUITests/WellnessSeededSmokeTests/testSeededToolbarBodyRecordOpensForm"
+        result, command = dry_run("--only-testing", selector)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(values(command, "-only-testing"), [selector])
+
 
 class LogVerifierTests(unittest.TestCase):
     def verify(self, contents: str, *args: str) -> subprocess.CompletedProcess[str]:
@@ -166,6 +179,29 @@ class LogVerifierTests(unittest.TestCase):
             path.write_text(contents)
             return subprocess.run([sys.executable, str(VERIFIER), "--log", str(path), *args],
                                   text=True, capture_output=True)
+
+    def test_plan_validation_requires_xctest_method_signature(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            plan = root / "Fixture.xctestplan"
+            plan.write_text("{}")
+            (root / "Fixture.swift").write_text(
+                "final class FixtureTests: XCTestCase {\n"
+                "    func testExample() async throws -> Void {}\n"
+                "    func testWithArgument(_ value: Int) {}\n"
+                "    func testWithReturn() -> Int { 1 }\n"
+                "    static func testStatic() {}\n"
+                "}\n"
+            )
+            command = [sys.executable, str(VERIFIER), "--check-plan", str(plan)]
+            for method, status in (("testExample", 0), ("testWithArgument", 1),
+                                   ("testWithReturn", 1), ("testStatic", 1)):
+                with self.subTest(method=method):
+                    selector = "DUNEUITests/FixtureTests/" + method
+                    result = subprocess.run(command + ["--only", selector], text=True, capture_output=True)
+                    self.assertEqual(result.returncode, status, result.stderr)
+                    if status:
+                        self.assertIn("unknown UI test method: " + selector, result.stderr)
 
     def test_missing_or_zero_count_fails(self) -> None:
         case = "Test Case '-[DUNEUITests.DashboardSmokeTests testLaunch]' passed\n"
@@ -553,6 +589,26 @@ class RunnerIntegrationTests(unittest.TestCase):
         run, receipt = self.run_fixture(RUNNER, log, "DUNEUITests", selector)
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertEqual(receipt["status"], "passed")
+
+    def test_watch_helper_selector_fails_before_simulator_preparation(self) -> None:
+        selector = "DUNEWatchUITests/WatchWorkoutMenuUITests/openWorkoutMenu"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            fake_bin = fake_runner_tools(root)
+            marker = root / "xcrun-called"
+            simctl = fake_bin / "xcrun"
+            simctl.write_text(f"#!/bin/sh\ntouch '{marker}'\nexit 1\n")
+            simctl.chmod(0o755)
+            result = subprocess.run(
+                ["bash", str(WATCH_RUNNER), "--no-regen", "--log-file", str(root / "watch.log"),
+                 "--only-testing", selector],
+                cwd=ROOT, env={**os.environ, "DUNE_SIM_TEST_LOCK_FD": "fixture",
+                               "PATH": str(fake_bin) + os.pathsep + os.environ["PATH"]},
+                text=True, capture_output=True, timeout=15,
+            )
+            self.assertFalse(marker.exists(), result.stdout)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertIn("unknown UI test method: " + selector, result.stderr)
 
     def test_watch_runner_rejects_missing_smoke_selector(self) -> None:
         selector = "DUNEWatchUITests/WatchHomeSmokeTests/testHomeRenders"
