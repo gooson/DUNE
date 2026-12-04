@@ -2,7 +2,7 @@
 topic: UI 검증 계획의 Git 경로 처리
 date: 2026-12-05
 category: plan
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - ../solutions/testing/2026-12-04-ui-plan-index.md
