@@ -1,0 +1,24 @@
+[
+  {
+    "device": "iPhone 18 Pro-wt-dune-bevel-workout-calendar-tmp-67d775cca5a2",
+    "udid": "D38CED05-C7D6-4046-AF00-2BDE7E579CDF",
+    "test": "ActivityExerciseRegressionTests/testPlannedStairCompletesOnlyAfterActualSave()",
+    "appCommit": "e8cbb3f5f3a4a9d1fdb41a58dac79142d3c90317",
+    "scope": "저장 후 재실행 상세",
+    "file": "iphone-saved-stair-history.png",
+    "sha256": "3fa91db88f73a1ed30dce013fc79ac449ca3d271b6b4dcf426c223c799887b88"
+  },
+  {
+    "device": "iPhone 18 Pro-wt-dune-bevel-workout-calendar-tmp-67d775cca5a2",
+    "udid": "D38CED05-C7D6-4046-AF00-2BDE7E579CDF",
+    "test": "ActivityExerciseRegressionTests/testW15CalendarShowsPlansActualsRestAndMonthNavigation()",
+    "appCommit": "e8cbb3f5f3a4a9d1fdb41a58dac79142d3c90317",
+    "scope": "수정 전 주간 화면의 실패 진단",
+    "file": "iphone-weekly-before-fix.png",
+    "sha256": "d7ffd51ea7c30253d84ba5c4074bdd0b07e1eba92c63dd1acdbda02adc1a9b45",
+    "accessibility": {
+      "file": "iphone-weekly-before-fix-ax.txt",
+      "sha256": "7151a32dd0fde4c4e42fbe8d7ed75782727ccd4cb6888f5461f321e20857364b"
+    }
+  }
+]
