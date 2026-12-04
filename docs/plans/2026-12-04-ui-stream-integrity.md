@@ -1,6 +1,8 @@
 ---
-topic: UI runner streaming log integrity
+topic: UI 테스트 스트리밍 로그 저장 실패 처리
+tags: [bash, tee, pipestatus, ui-test-runner, result-receipt, simulator-lock]
 date: 2026-12-04
+category: plan
 status: implemented
 confidence: high
 related_solutions:
@@ -9,72 +11,69 @@ related_solutions:
 related_brainstorms: []
 ---
 
-# Keep UI test results tied to complete streamed logs
+# UI 테스트 스트리밍 로그 저장 실패 처리
 
-## Context
+## 배경
 
-The iPhone and Watch runners capture only the first status in the
-`xcodebuild | tee` pipeline. A partially saved log can already contain
-a passing XCTest record and an execution summary, so both runners can
-report success after the log writer fails.
+iPhone과 Watch 실행기의 `xcodebuild | tee` 파이프라인은 첫 번째 종료
+코드만 사용한다. 로그 저장이 실패하기 전에 통과한 XCTest 기록과 실행
+건수가 기록되면 불완전한 로그로도 실행을 통과 처리할 수 있다. 파일을
+열지 못하면 같은 경로에 남은 이전 로그를 읽게 된다.
 
-## Requirements
+## 요구사항
 
-- Fail the streaming run when `tee` fails. Preserve the `xcodebuild`
-  exit code when it also failed.
-- Print both exit codes and the affected log path. Stop before parsing
-  a stale or partial file or generating a UI result receipt.
-- Preserve successful streaming, successful log capture with a failed Xcode
-  command, and existing pre-start lock auditing.
+- `tee`가 실패하면 실행을 실패 처리한다. `xcodebuild`도 실패한 경우
+  `xcodebuild` 종료 코드를 반환한다.
+- 두 종료 코드와 로그 경로를 출력하고 요약과 결과 영수증 생성을
+  건너뛴다.
+- 로그 저장이 성공한 경로의 결과 판정과 실행 전 잠금 감사를 보존한다.
 
-## Approach
+## 구현 방식
 
-Snapshot Bash's `PIPESTATUS` as the first command following the pipeline.
-Use its two values in the streaming branch. Shell `pipefail` alone would
-prioritize the last failing process and lose the Xcode exit status when both
-processes fail. Keep the runner-specific diagnostic with each existing
-pipeline to avoid changing how commands are started or locked.
+파이프라인 다음 명령에서 Bash의 `PIPESTATUS`를 배열로 복사한다.
+`pipefail`의 기본 반환값은 두 프로세스가 모두 실패한 경우 마지막 실패
+코드다. 각 실행기가 두 복사본 값을 확인하게 해 `xcodebuild` 오류가
+있으면 그 코드를 보존한다. 진단은 각 실행기의 스트리밍 분기에서 출력한다.
 
-## Affected Files
+## 영향받는 파일
 
-| File | Description |
+| 파일 | 변경 |
 |---|---|
-| `scripts/test-ui.sh` | iPhone streaming exit handling |
-| `scripts/test-watch-ui.sh` | Watch streaming exit handling |
-| `scripts/codex-pipeline.py` | Exact source profile for the reviewed iPhone runner revision |
-| `scripts/tests/test_ui_test_runner.py` | Both runner contracts with a controlled log writer |
-| `scripts/tests/test_codex_pipeline.py` | Existing current and historical lock source contracts |
+| `scripts/test-ui.sh` | iPhone 스트리밍 종료 처리 |
+| `scripts/test-watch-ui.sh` | Watch 스트리밍 종료 처리 |
+| `scripts/codex-pipeline.py` | 변경된 iPhone 실행기의 정확한 잠금 감사 프로필 |
+| `scripts/tests/test_ui_test_runner.py` | 실패를 주입한 두 실행기의 진입점 계약 |
+| `scripts/tests/test_codex_pipeline.py` | 기존 현재·이전 소스 감사 계약을 실행해 확인 |
 
-## Implementation Steps
+## 구현 순서
 
-1. Add an entry-point fixture for complete-looking partial logs and an old log
-   left behind when the writer fails before opening the destination.
-2. Handle both statuses and add the exact reviewed lock source profile. Profile
-   eligibility still requires the existing pre-start lock evidence.
-3. Verify success and failure precedence on both platforms, the lock source profile,
-   shell syntax, dry-run selectors and Codex/Claude parity.
+1. 통과 기록을 포함한 부분 로그와, 파일을 열지 못해 이전 로그가
+   남은 상황을 재현한다.
+2. 두 종료 코드를 처리하고 검토한 iPhone 소스 프로필을 등록한다.
+   실행 전 잠금 대기는 기존 근거 조건으로 판정한다.
+3. 양쪽 실행기의 정상 저장, 이중 실패의 종료 코드 우선순위, 잠금 감사,
+   셸 구문, iPhone dry-run 및 Codex/Claude parity를 확인한다.
 
-## Testing Strategy
+## 테스트 전략
 
-The runner fixture uses the real entry scripts and parser with fake Xcode,
-simulator commands and a controlled writer. Check both failure stages, and
-verify successful write and failed Xcode cases with the system `tee`.
-Run the relevant Python contracts with the repository deadline wrapper.
-The app, selection, launch and simulator logic are outside this change.
+실제 진입점과 로그 검증기를 사용하고 Xcode·시뮬레이터 명령 및 실패를
+주입할 로그 작성 도구를 모의로 제공한다. 정상 저장과 저장에 성공한
+`xcodebuild` 실패에는 시스템의 `tee`를 사용한다. 저장소 시간 제한
+실행기로 파이썬 계약을 실행한다. 앱 빌드, 기기 선택, 앱 실행 및 캡처는
+변경 범위에서 벗어난다.
 
-## Risks and Edge Cases
+## 위험과 경계 조건
 
-| Case | Expected result |
+| 상황 | 기대 결과 |
 |---|---|
-| A passing test and summary precede the write error | Nonzero exit and no result receipt |
-| A previous successful log exists when the writer cannot open the file | No report derived from the old file |
-| Xcode and tee both fail | The Xcode exit code wins and both codes appear |
-| Xcode fails after tee writes successfully | The failed Xcode receipt remains available |
-| The iPhone runner bytes change | Keep the exact reviewed profile and existing historical profiles |
+| 저장 실패 전에 통과와 실행 건수가 기록됨 | 0이 아닌 종료 코드, 결과 영수증 없음 |
+| 로그를 열 수 없어 이전 통과 파일이 남음 | 이전 파일에서 현재 실행의 요약을 만들지 않음 |
+| `xcodebuild`와 `tee` 모두 실패 | `xcodebuild` 코드를 반환하고 두 코드를 출력 |
+| `tee`가 성공하고 `xcodebuild`가 실패 | 현재 실패 영수증 생성 |
+| iPhone 실행기 바이트 변경 | 검토한 최신 프로필을 추가하고 이전 프로필 유지 |
 
-## Outcome
+## 결과
 
-Before the fix, all eight failing-writer subcases reproduced a bad outcome.
-Four reported success and four wrote a failure receipt from untrusted log
-contents. The final contracts cover both platforms and the exact lock audit
-profile. App compilation and visual capture are outside the tooling scope.
+수정 전 로그 작성 실패 8개 하위 사례에서 문제를 재현했다. 네 사례는
+성공으로 종료했고 네 사례는 신뢰할 수 없는 로그로 실패 영수증을 만들었다.
+수정 후 두 실행기의 진입점 계약과 잠금 감사 계약을 통과했다.
