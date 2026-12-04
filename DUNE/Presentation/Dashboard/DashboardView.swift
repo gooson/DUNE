@@ -5,6 +5,8 @@ struct DashboardView: View {
     @State private var viewModel: DashboardViewModel
     @Environment(\.calendar) private var calendar
     @State private var selectedDay: DateComponents?
+    @State private var selectedHistory: TodayHistory?
+    @State private var historyRevision = 0
     @State private var showsDatePicker = false
     @State private var isShowingPinnedEditor = false
     @State private var showsAllWorkoutTypes = false
@@ -105,8 +107,11 @@ struct DashboardView: View {
             VStack(spacing: sizeClass == .regular ? DS.Spacing.xxl : DS.Spacing.xl) {
                 if let selectedDay, let day = calendar.date(from: selectedDay) {
                     TodayHistoryView(day: day, canReadHealth: canLoadHealthKitData,
-                                     scoreRefreshService: scoreRefreshService) { self.selectedDay = nil }
-                        .id(day)
+                                     scoreRefreshService: scoreRefreshService, initialHistory: selectedHistory) {
+                        self.selectedDay = nil
+                        selectedHistory = nil
+                    }
+                    .id(historyRevision)
                 } else if !launchExperienceReady {
                     DashboardSkeletonView()
                 } else if viewModel.shouldShowSkeleton(
@@ -158,8 +163,14 @@ struct DashboardView: View {
         .scrollPosition($scrollPosition)
         .waveRefreshable {
             guard launchExperienceReady else { return }
-            await loadDashboard()
+            if selectedDay != nil {
+                reloadSelectedHistory()
+            } else {
+                await loadDashboard()
+            }
         }
+        .onChange(of: canLoadHealthKitData) { _, _ in reloadSelectedHistory() }
+        .onChange(of: refreshSignal) { _, _ in reloadSelectedHistory() }
         .onChange(of: scrollToTopSignal) { _, _ in
             withAnimation(DS.Animation.standard) {
                 scrollPosition.scrollTo(edge: .top)
@@ -219,6 +230,7 @@ struct DashboardView: View {
             if phase == .active { viewModel.refreshTimeContext() }
         }
         .onReceive(NotificationCenter.default.mainThreadPublisher(for: .NSSystemTimeZoneDidChange)) { _ in
+            reloadSelectedHistory()
             viewModel.refreshTimeContext()
         }
         .onAppear {
@@ -232,8 +244,10 @@ struct DashboardView: View {
         }
         .sheet(isPresented: $showsDatePicker) {
             TodayDatePicker(date: selectedDay.flatMap { calendar.date(from: $0) } ?? .now,
-                            canReadHealth: canLoadHealthKitData) { day in
+                            canReadHealth: canLoadHealthKitData) { day, history in
                 selectedDay = calendar.isDateInToday(day) ? nil : calendar.dateComponents([.era, .year, .month, .day], from: day)
+                selectedHistory = selectedDay == nil ? nil : history
+                historyRevision += 1
                 scrollPosition.scrollTo(edge: .top)
             }
         }
@@ -263,12 +277,20 @@ struct DashboardView: View {
                 )
             }
         }
-        .englishNavigationTitle("Today")
+        .navigationTitle(dateTitle)
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .topBarLeading) {
+            ToolbarItem(placement: .principal) {
                 Button { showsDatePicker = true } label: {
-                    Label("Select date", systemImage: "calendar")
+                    HStack(spacing: DS.Spacing.xs) {
+                        dateTitle.font(.headline)
+                        Image(systemName: "calendar").imageScale(.small)
+                    }
+                    .frame(minHeight: 44)
                 }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Select date")
+                .accessibilityValue(dateTitle)
                 .accessibilityIdentifier("dashboard-date-picker")
             }
             dashboardToolbarItem
@@ -292,6 +314,19 @@ struct DashboardView: View {
             guard newValue > 0 else { return }
             isShowingBriefing = false
         }
+    }
+
+    private var dateTitle: Text {
+        if let selectedDay, let date = calendar.date(from: selectedDay) {
+            return Text(date, format: .dateTime.month(.abbreviated).day())
+        }
+        return Text(verbatim: "Today")
+    }
+
+    private func reloadSelectedHistory() {
+        guard selectedDay != nil else { return }
+        selectedHistory = nil
+        historyRevision += 1
     }
 
     // MARK: - Transitions

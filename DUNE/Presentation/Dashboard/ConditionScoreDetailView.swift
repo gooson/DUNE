@@ -25,7 +25,7 @@ struct ConditionScoreDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.xl) {
-                ConditionDetailHeader(score: score)
+                ConditionDetailHeader(score: score, isHistoricalSnapshot: viewModel.isHistoricalSnapshot)
                 ConditionInsightSection(status: score.status)
 
                 if let detail = score.detail {
@@ -129,7 +129,7 @@ struct ConditionScoreDetailView: View {
                 .buttonStyle(.plain)
                 .foregroundStyle(theme.sandColor)
 
-                if let limitedStart = viewModel.limitedHistoryStartDate,
+                if !viewModel.isHistoricalSnapshot, let limitedStart = viewModel.limitedHistoryStartDate,
                    viewModel.scrollPosition < limitedStart {
                     LimitedHealthHistoryNotice()
                 }
@@ -175,7 +175,9 @@ struct ConditionScoreDetailView: View {
 
     private var chart: some View {
         Group {
-            if viewModel.chartData.isEmpty && !viewModel.isLoading {
+            if let message = viewModel.errorMessage, viewModel.isHistoricalSnapshot {
+                Text(message).foregroundStyle(.secondary)
+            } else if viewModel.chartData.isEmpty && !viewModel.isLoading {
                 ScoreDetailEmptyState(chartHeight: chartHeight)
             } else {
                 DotLineChartView(

@@ -23821,6 +23821,23 @@
         }
       }
     },
+    "Health data unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ヘルスケアデータを利用できません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "건강 데이터를 사용할 수 없어요."
+          }
+        }
+      }
+    },
     "Health Data Unavailable" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -25158,6 +25175,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "시간별 초미세먼지"
+          }
+        }
+      }
+    },
+    "Hourly snapshot" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "時間別スナップショット"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시간별 스냅샷"
           }
         }
       }
@@ -48402,23 +48436,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "더 부드러운 과거 그래프"
-          }
-        }
-      }
-    },
-    "Snapshot time" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "基準時刻"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "기준 시각"
           }
         }
       }

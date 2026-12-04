@@ -5,6 +5,7 @@ struct TodayHistoryView: View {
     let day: Date
     let canReadHealth: Bool
     let scoreRefreshService: ScoreRefreshService?
+    let initialHistory: TodayHistory?
     let returnToToday: () -> Void
     @Environment(\.calendar) private var calendar
     @Environment(\.modelContext) private var context
@@ -27,8 +28,8 @@ struct TodayHistoryView: View {
                                 VStack(alignment: .leading, spacing: DS.Spacing.xs) {
                                     LabeledContent("Condition") { Text(score.score, format: .number).font(.title.bold()) }
                                     HStack {
-                                        Text("Snapshot time")
-                                        Text(score.date, format: .dateTime.hour().minute())
+                                        Text("Hourly snapshot")
+                                        Text(score.date, format: .dateTime.hour())
                                         Spacer()
                                         Image(systemName: "chevron.forward").accessibilityHidden(true)
                                     }
@@ -47,7 +48,8 @@ struct TodayHistoryView: View {
                             if let minutes = history.sleepMinutes[day] {
                                 Text(duration(minutes * 60))
                             } else {
-                                missing(history.sleepUnavailable)
+                                if history.healthUnavailable { Text("Health data unavailable").foregroundStyle(.secondary) }
+                                else { missing(history.sleepUnavailable) }
                             }
                         }
                         .accessibilityIdentifier("today-date-sleep")
@@ -57,8 +59,8 @@ struct TodayHistoryView: View {
                     VStack(alignment: .leading, spacing: DS.Spacing.md) {
                         Text("Workouts").font(.headline)
                         ForEach(history.localWorkouts[day] ?? []) { record in
-                            NavigationLink { ExerciseSessionDetailView(record: record) } label: {
-                                workoutLabel(record.exerciseType, date: record.date, seconds: record.duration)
+                            NavigationLink { TodayLocalWorkoutDestination(id: record.id) } label: {
+                                workoutLabel(WorkoutActivityType.localizedDisplayName(forStoredTitle: record.exerciseType) ?? record.exerciseType, date: record.date, seconds: record.duration)
                             }
                             .accessibilityIdentifier("today-date-workout-" + record.id.uuidString)
                         }
@@ -70,6 +72,8 @@ struct TodayHistoryView: View {
                         }
                         if history.workoutsUnavailable {
                             Text("Some records could not be loaded.").foregroundStyle(.secondary)
+                        } else if history.healthUnavailable {
+                            Text("Health data unavailable").foregroundStyle(.secondary)
                         } else if history.localWorkouts[day] == nil && history.healthWorkouts[day] == nil {
                             Text("No record").foregroundStyle(.secondary)
                         }
@@ -84,6 +88,10 @@ struct TodayHistoryView: View {
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("today-date-history")
         .task(id: day) {
+            if let initialHistory {
+                history = initialHistory
+                return
+            }
             guard let interval = calendar.dateInterval(of: .day, for: day) else { return }
             let value = await TodayHistory.load(interval: interval, calendar: calendar, context: context, canReadHealth: canReadHealth)
             if !Task.isCancelled { history = value }
@@ -126,5 +134,28 @@ struct TodayHistoryView: View {
             Image(systemName: "chevron.forward").font(.caption).foregroundStyle(.secondary).accessibilityHidden(true)
         }
         .frame(minHeight: 44).contentShape(Rectangle())
+    }
+}
+
+/// Resolve the live record only when its detail is opened. A deleted row is safe to open.
+private struct TodayLocalWorkoutDestination: View {
+    let id: UUID
+    @Environment(\.modelContext) private var context
+    @State private var record: ExerciseRecord?
+
+    var body: some View {
+        Group {
+            if let record {
+                ExerciseSessionDetailView(record: record)
+            } else {
+                ContentUnavailableView("Record not found", systemImage: "figure.run")
+            }
+        }
+        .task(id: id) {
+            let target = id
+            var descriptor = FetchDescriptor<ExerciseRecord>(predicate: #Predicate { $0.id == target })
+            descriptor.fetchLimit = 1
+            record = try? context.fetch(descriptor).first
+        }
     }
 }

@@ -3,6 +3,7 @@ import SwiftUI
 /// Condition-specific composition keeps the root ring and real contribution semantics.
 struct ConditionDetailHeader: View {
     let score: ConditionScore
+    var isHistoricalSnapshot = false
 
     @Environment(\.appTheme) private var theme
     @Environment(\.colorScheme) private var colorScheme
@@ -68,10 +69,21 @@ struct ConditionDetailHeader: View {
                 }
             }
 
-            Text(score.detail?.evaluationDate ?? score.date,
-                 format: .dateTime.month(.abbreviated).day().hour().minute())
+            if isHistoricalSnapshot {
+                HStack {
+                    Text("Hourly snapshot")
+                    Text(score.date, format: .dateTime.month(.abbreviated).day().hour())
+                }
+                .accessibilityElement(children: .combine)
                 .font(.caption)
                 .foregroundStyle(palette.muted)
+                .accessibilityIdentifier("condition-detail-recorded-time")
+            } else {
+                Text(score.detail?.evaluationDate ?? score.date,
+                     format: .dateTime.month(.abbreviated).day().hour().minute())
+                    .font(.caption)
+                    .foregroundStyle(palette.muted)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(DS.Spacing.xl)

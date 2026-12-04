@@ -3,7 +3,7 @@ import SwiftData
 
 struct TodayDatePicker: View {
     let canReadHealth: Bool
-    let onSelect: (Date) -> Void
+    let onSelect: (Date, TodayHistory?) -> Void
     @Environment(\.dismiss) private var dismiss
     @Environment(\.calendar) private var calendar
     @Environment(\.modelContext) private var context
@@ -13,7 +13,7 @@ struct TodayDatePicker: View {
     @State private var history: TodayHistory?
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 0), count: 7)
 
-    init(date: Date, canReadHealth: Bool, onSelect: @escaping (Date) -> Void) {
+    init(date: Date, canReadHealth: Bool, onSelect: @escaping (Date, TodayHistory?) -> Void) {
         _month = State(initialValue: date)
         _selection = State(initialValue: date)
         self.canReadHealth = canReadHealth
@@ -47,17 +47,22 @@ struct TodayDatePicker: View {
                             }
                         }
                         HStack(spacing: DS.Spacing.xs) {
-                            Circle().fill(theme.accentColor).frame(width: 5, height: 5)
+                            if history == nil { ProgressView().controlSize(.small) }
+                            Circle().fill(theme.accentColor).frame(width: 6, height: 6)
                             Text("Days with records")
                         }
                         .font(.caption).foregroundStyle(.secondary)
                         .accessibilityElement(children: .combine)
                         .accessibilityIdentifier(history == nil ? "today-date-calendar-loading" : "today-date-calendar-ready")
+                        if history?.healthUnavailable == true {
+                            Text("Health data unavailable").font(.caption).foregroundStyle(.secondary)
+                        }
                         if let history, history.workoutsUnavailable || history.sleepUnavailable || history.scoresUnavailable {
                             Text("Some records could not be loaded.").font(.caption).foregroundStyle(.secondary)
                         }
                     }
-                    .padding()
+                    .padding(.horizontal, DS.Spacing.xs)
+                    .padding(.vertical)
                     .frame(maxWidth: 500)
                     .frame(maxWidth: .infinity)
                     .task(id: interval) {
@@ -72,12 +77,16 @@ struct TodayDatePicker: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("View date") { onSelect(selection); dismiss() }
+                    Button("View date") {
+                        onSelect(selection, history)
+                        dismiss()
+                    }
+                        .disabled(!calendar.isDate(selection, equalTo: month, toGranularity: .month))
                         .accessibilityIdentifier("today-date-apply")
                 }
             }
         }
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.height(500), .large])
     }
 
     private func monthButton(_ direction: Int) -> some View {
@@ -105,9 +114,10 @@ struct TodayDatePicker: View {
         } label: {
             Text(number.formatted()).font(.body.monospacedDigit())
                 .frame(maxWidth: .infinity, minHeight: 44)
-                .background { if selected { Capsule().fill(theme.accentColor.opacity(0.22)) } }
+                .background { if selected { Capsule().fill(theme.accentColor.opacity(0.18))
+                        .overlay { Capsule().strokeBorder(theme.accentColor, lineWidth: 1.5) } } }
                 .overlay(alignment: .bottom) {
-                    if recorded { Circle().fill(theme.accentColor).frame(width: 5, height: 5).padding(.bottom, 3) }
+                    if recorded { Circle().fill(theme.accentColor).frame(width: 6, height: 6).padding(.bottom, 3) }
                 }
                 .contentShape(Rectangle())
         }

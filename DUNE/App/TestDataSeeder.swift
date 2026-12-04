@@ -681,7 +681,12 @@ enum TestDataSeeder {
         ]
 
         for (index, exercise) in exercises.enumerated() {
-            let date = calendar.date(byAdding: .day, value: -index, to: today) ?? today
+            let day = calendar.date(byAdding: .day, value: -index, to: today) ?? today
+            // The partial historical day has a precise local workout start;
+            // its detail must retain that physical time across navigation.
+            let date = ProcessInfo.processInfo.arguments.contains("--ui-today-date-history-fixture") && index == 2
+                ? (calendar.date(bySettingHour: 14, minute: 35, second: 0, of: day) ?? day)
+                : day
             let record = ExerciseRecord(
                 date: date,
                 exerciseType: exercise.type,

@@ -494,11 +494,33 @@ final class TodayDateHistoryUITests: SeededUITestBaseCase {
         navigateToDashboard()
         selectDay(localDay(2), recorded: true)
 
-        XCTAssertTrue(app.buttons["today-date-workout-\(previousWorkoutID)"].firstMatch.waitForExistence(timeout: 10))
+        let workout = app.buttons["today-date-workout-\(previousWorkoutID)"].firstMatch
+        XCTAssertTrue(workout.waitForExistence(timeout: 10))
+        let start = Calendar.current.date(bySettingHour: 14, minute: 35, second: 0, of: localDay(2))!
+        let timeFormatter = DateFormatter()
+        timeFormatter.calendar = Calendar(identifier: .gregorian)
+        timeFormatter.timeZone = Calendar.current.timeZone
+        timeFormatter.locale = Locale(identifier: "en_US")
+        timeFormatter.dateFormat = "h:mm a"
+        let expectedTime = timeFormatter.string(from: start)
+        XCTAssertTrue(workout.label.contains(expectedTime),
+                      "Historical row must show the record's local physical start time")
         XCTAssertTrue(app.descendants(matching: .any)["today-date-condition-missing"].firstMatch.waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["today-date-condition"].firstMatch.exists)
         XCTAssertFalse(app.buttons["today-date-workout-\(yesterdayWorkoutID)"].firstMatch.exists)
         addScreenshotAttachment(named: "TodayDate-history-partial")
+
+        workout.tap()
+        XCTAssertTrue(app.scrollViews["exercise-session-detail-scroll"].firstMatch.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts.allElementsBoundByIndex.contains { $0.label.contains(expectedTime) },
+                      "The opened workout must retain the selected row's start time")
+        addScreenshotAttachment(named: "TodayDate-history-workout-detail")
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["today-date-history"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["today-date-workout-\(previousWorkoutID)"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["today-date-condition-missing"].firstMatch.exists)
+        XCTAssertTrue(app.buttons["today-date-return"].firstMatch.exists)
+        addScreenshotAttachment(named: "TodayDate-history-after-workout-back")
     }
 
     func testMeasuredZeroIsARecordedScore() {
