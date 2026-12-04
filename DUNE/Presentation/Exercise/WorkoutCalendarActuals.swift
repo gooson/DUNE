@@ -54,7 +54,14 @@ enum WorkoutCalendarActuals {
         }
 
         var completedSetCount: Int {
-            record?.completedSets.count ?? workout?.strengthArchive?.displaySets().count ?? 0
+            record?.completedSets.count ?? workout?.strengthArchive?.sets.count ?? 0
+        }
+
+        var displayName: String {
+            if let record {
+                return ExerciseListItem.fromManualRecord(record, library: ExerciseLibraryService.shared).displayName
+            }
+            return workout?.localizedTitle ?? ""
         }
 
         var activityType: WorkoutActivityType {
@@ -143,8 +150,11 @@ enum WorkoutCalendarActuals {
         let workoutsByID = Dictionary(workouts.filter { !tombstonedIDs.contains($0.id) }
                                       .map { ($0.id, $0) },
                                       uniquingKeysWith: { first, _ in first })
+        let archivedSessions = Dictionary(workoutsByID.values.compactMap { workout in
+            workout.strengthArchive.map { ($0.recordID, workout.id) }
+        }, uniquingKeysWith: { first, _ in first })
         let linked = Dictionary(grouping: records.compactMap { record -> (String, ExerciseRecord)? in
-            guard let id = record.healthKitWorkoutID, !id.isEmpty,
+            guard let id = record.healthKitWorkoutID ?? archivedSessions[record.id],
                   workoutsByID[id] != nil else { return nil }
             return (id, record)
         }, by: { $0.0 })
@@ -164,7 +174,7 @@ enum WorkoutCalendarActuals {
                                linkedRecordIDs: linkedIDs))
         }
         for record in records {
-            if let id = record.healthKitWorkoutID, workoutsByID[id] != nil { continue }
+            if let id = record.healthKitWorkoutID ?? archivedSessions[record.id], workoutsByID[id] != nil { continue }
             result.append(Item(id: "record-\(record.id.uuidString)", date: record.date,
                                record: record, workout: nil, linkedRecordIDs: [record.id]))
         }
@@ -222,6 +232,7 @@ struct WorkoutCalendarActualsView: View {
                     Text(category.title).tag(category)
                 }
             }
+            .pickerStyle(.menu)
             .accessibilityIdentifier("workout-calendar-sport-filter")
             if isLoading { ProgressView().accessibilityIdentifier("workout-calendar-actuals-loading") }
             if let errorMessage {
@@ -230,6 +241,8 @@ struct WorkoutCalendarActualsView: View {
             }
             if day.actual.isEmpty && !isLoading && errorMessage == nil {
                 Text("No recorded workouts on this day.").foregroundStyle(.secondary)
+            } else if !day.actual.isEmpty && !day.actual.contains(where: sport.includes) {
+                Text("No workouts match this sport.").foregroundStyle(.secondary)
             }
             if !day.linkedToday.filter(sport.includes).isEmpty {
                 Text("Linked to Plan").font(.subheadline.weight(.semibold))
@@ -296,16 +309,16 @@ private struct WorkoutCalendarActualRow: View {
     var body: some View {
         NavigationLink {
             if let record = item.record {
-                ExerciseSessionDetailView(record: record)
+                ExerciseSessionDetailView(record: record, activityType: item.activityType, displayName: item.displayName)
             } else if let workout = item.workout {
                 HealthKitWorkoutDetailView(workout: workout)
             }
         } label: {
             HStack(spacing: DS.Spacing.sm) {
-                Image(systemName: "figure.run")
+                Image(systemName: item.activityType.iconName)
                     .foregroundStyle(DS.Color.activity)
                 VStack(alignment: .leading) {
-                    Text(item.record?.exerciseType ?? item.workout?.localizedTitle ?? item.workout?.type ?? "")
+                    Text(item.displayName)
                         .font(.subheadline.weight(.medium))
                     Text(item.date.formatted(date: .abbreviated, time: .shortened))
                         .font(.caption).foregroundStyle(.secondary)
