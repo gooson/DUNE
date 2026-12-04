@@ -155,6 +155,26 @@ class GitChangeTests(unittest.TestCase):
         self.assertEqual(MODULE.changed_files(self.root, "main")[1],
                          ["DUNE/App/A.swift", "committed.txt", "staged.txt", "untracked with spaces.swift"])
 
+    def test_staged_app_change_survives_worktree_revert(self):
+        path = "DUNE/App/A.swift"
+        self.write(path, "staged\n")
+        self.git("add", path)
+        self.write(path, "old\n")
+
+        _, paths = MODULE.changed_files(self.root, "main")
+        self.assertEqual(paths, [path])
+        self.assertEqual(MODULE.make_plan(paths, ROOT)["platforms"]["ios"]["mode"], "full")
+
+    def test_committed_app_change_survives_staged_revert(self):
+        path = "DUNE/App/A.swift"
+        self.write(path, "committed\n")
+        self.git("add", path)
+        self.git("commit", "-m", "app change")
+        self.write(path, "old\n")
+        self.git("add", path)
+
+        self.assertEqual(MODULE.changed_files(self.root, "main")[1], [path])
+
     def test_rename_preserves_old_and_new_paths(self):
         self.git("mv", "DUNE/App/A.swift", "DUNE/App/Renamed.swift")
         self.assertEqual(MODULE.changed_files(self.root, "main")[1],
@@ -195,6 +215,21 @@ class GitChangeTests(unittest.TestCase):
             self.assertFalse(MODULE.workflow_execution_unchanged(self.root, "HEAD"))
         (self.root / MODULE.UI_WORKFLOW).unlink()
         self.assertFalse(MODULE.workflow_execution_unchanged(self.root, "HEAD"))
+
+        self.write(MODULE.UI_WORKFLOW, original.replace("if: true", "if: false"))
+        self.git("add", MODULE.UI_WORKFLOW)
+        self.write(MODULE.UI_WORKFLOW, original)
+        self.assertTrue(MODULE.workflow_execution_unchanged(self.root, "HEAD"))
+
+        self.write(MODULE.UI_WORKFLOW, original.replace("macos-15", "macos-14"))
+        self.git("add", MODULE.UI_WORKFLOW)
+        self.write(MODULE.UI_WORKFLOW, original)
+        baseline = self.git("rev-parse", "HEAD").decode().strip()
+        self.assertFalse(MODULE.workflow_execution_unchanged(self.root, baseline))
+
+        self.git("commit", "-m", "workflow execution change")
+        self.git("add", MODULE.UI_WORKFLOW)
+        self.assertFalse(MODULE.workflow_execution_unchanged(self.root, baseline))
 
 
 if __name__ == "__main__":
