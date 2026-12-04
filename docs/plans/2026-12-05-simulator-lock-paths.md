@@ -3,7 +3,7 @@ topic: simulator-lock-paths
 tags: [git, worktree, simulator-lock]
 date: 2026-12-05
 category: plan
-status: approved
+status: implemented
 confidence: high
 related_solutions: [2026-09-27-simulator-test-serialization, 2026-11-05-duo-audit-lock-fd-propagation]
 related_brainstorms: []
