@@ -8,16 +8,12 @@ final class WorkoutCalendarActualsModel {
     private(set) var workouts: [WorkoutSummary] = []
     private(set) var errorMessage: String?
     private(set) var isLoading = false
-    private var loadedInterval: DateInterval?
     private var requestID = 0
 
     func load(interval: DateInterval,
+              unresolvedRecordIDs: Set<UUID> = [],
+              tombstonedIDs: Set<String> = [],
               service: any WorkoutQuerying = WorkoutQueryService(manager: .shared)) async {
-        if loadedInterval == interval {
-            requestID += 1
-            isLoading = false
-            return
-        }
         requestID += 1
         let currentRequest = requestID
         isLoading = true
@@ -26,13 +22,31 @@ final class WorkoutCalendarActualsModel {
             let result = try await service.fetchWorkouts(start: interval.start, end: interval.end)
             guard !Task.isCancelled, currentRequest == requestID else { return }
             // The query uses strict start dates. Keep the interval check for alternate providers.
-            workouts = result.filter { $0.date >= interval.start && $0.date < interval.end }
-            loadedInterval = interval
+            let visible = result.filter { $0.date >= interval.start && $0.date < interval.end
+                && !tombstonedIDs.contains($0.id) }
+            let resolved = Set(visible.compactMap { workout -> UUID? in
+                guard let id = workout.strengthArchive?.recordID,
+                      !tombstonedIDs.contains("record-\(id.uuidString)") else { return nil }
+                return id
+            })
+            let missing = unresolvedRecordIDs.subtracting(resolved)
+            let archived: [WorkoutSummary]
+            do {
+                archived = try await service.fetchArchivedWorkouts(recordIDs: missing, excludingIDs: tombstonedIDs)
+            } catch {
+                guard !Task.isCancelled, currentRequest == requestID else { return }
+                workouts = visible
+                errorMessage = String(localized: "Could not load recorded workouts.")
+                return
+            }
+            guard !Task.isCancelled, currentRequest == requestID else { return }
+            let distinct = Dictionary((visible + archived).filter { !tombstonedIDs.contains($0.id) }
+                .map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+            workouts = Array(distinct.values)
             errorMessage = nil
         } catch {
             guard !Task.isCancelled, currentRequest == requestID else { return }
             workouts = []
-            loadedInterval = nil
             errorMessage = String(localized: "Could not load recorded workouts.")
         }
     }
@@ -96,7 +110,8 @@ enum WorkoutCalendarActuals {
         init(records: [ExerciseRecord], workouts: [WorkoutSummary],
              tombstonedIDs: Set<String> = [], calendar: Calendar = .current) {
             self.calendar = calendar
-            recordsByID = Dictionary(records.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+            recordsByID = Dictionary(records.filter { !tombstonedIDs.contains("record-\($0.id.uuidString)") }
+                .map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
             items = WorkoutCalendarActuals.items(records: records, workouts: workouts,
                                                  tombstonedIDs: tombstonedIDs)
             byDay = Dictionary(grouping: items, by: { calendar.startOfDay(for: $0.date) })
@@ -147,19 +162,22 @@ enum WorkoutCalendarActuals {
 
     static func items(records: [ExerciseRecord], workouts: [WorkoutSummary],
                       tombstonedIDs: Set<String> = []) -> [Item] {
+        let visibleRecords = records.filter { !tombstonedIDs.contains("record-\($0.id.uuidString)") }
         let workoutsByID = Dictionary(workouts.filter { !tombstonedIDs.contains($0.id) }
                                       .map { ($0.id, $0) },
                                       uniquingKeysWith: { first, _ in first })
-        let archivedSessions = Dictionary(workoutsByID.values.compactMap { workout in
-            workout.strengthArchive.map { ($0.recordID, workout.id) }
+        let archivedSessions = Dictionary(workoutsByID.values.compactMap { workout -> (UUID, String)? in
+            guard let id = workout.strengthArchive?.recordID,
+                  !tombstonedIDs.contains("record-\(id.uuidString)") else { return nil }
+            return (id, workout.id)
         }, uniquingKeysWith: { first, _ in first })
-        let linked = Dictionary(grouping: records.compactMap { record -> (String, ExerciseRecord)? in
+        let linked = Dictionary(grouping: visibleRecords.compactMap { record -> (String, ExerciseRecord)? in
             guard let id = record.healthKitWorkoutID ?? archivedSessions[record.id],
                   workoutsByID[id] != nil else { return nil }
             return (id, record)
         }, by: { $0.0 })
         var result: [Item] = []
-        result.reserveCapacity(records.count + workoutsByID.count)
+        result.reserveCapacity(visibleRecords.count + workoutsByID.count)
 
         for workout in workoutsByID.values {
             let linkedRecords = linked[workout.id]?.map(\.1) ?? []
@@ -168,12 +186,15 @@ enum WorkoutCalendarActuals {
             let primary = linkedRecords.count == 1 && linkedRecords[0].hasMeaningfulContent
                 ? linkedRecords[0] : nil
             var linkedIDs = Set(linkedRecords.map(\.id))
-            if let archivedID = workout.strengthArchive?.recordID { linkedIDs.insert(archivedID) }
+            if let archivedID = workout.strengthArchive?.recordID,
+               !tombstonedIDs.contains("record-\(archivedID.uuidString)") {
+                linkedIDs.insert(archivedID)
+            }
             result.append(Item(id: "health-\(workout.id)", date: workout.date,
                                record: primary, workout: workout,
                                linkedRecordIDs: linkedIDs))
         }
-        for record in records {
+        for record in visibleRecords {
             if let id = record.healthKitWorkoutID ?? archivedSessions[record.id], workoutsByID[id] != nil { continue }
             result.append(Item(id: "record-\(record.id.uuidString)", date: record.date,
                                record: record, workout: nil, linkedRecordIDs: [record.id]))

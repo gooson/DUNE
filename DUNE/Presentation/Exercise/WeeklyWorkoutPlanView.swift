@@ -2,6 +2,8 @@ import SwiftData
 import SwiftUI
 
 struct WeeklyWorkoutPlanView: View {
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.workoutCalendarRefreshSignal) private var refreshSignal
     @Environment(\.calendar) private var calendar
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.dynamicTypeSize) private var dynamicType
@@ -42,6 +44,9 @@ struct WeeklyWorkoutPlanView: View {
         let index = WorkoutCalendarActuals.Index(records: records, workouts: actuals.workouts,
                                                  tombstonedIDs: DeletedWorkoutTombstoneStore.shared.tombstonedIDs,
                                                  calendar: calendar)
+        let known = Set(records.map(\.id))
+        let unresolved = Set(store.plan.items(on: selectedDate, calendar: calendar).flatMap(\.completedRecordIDs)).subtracting(known)
+        let refresh = CalendarRefresh(period: period, unresolved: unresolved, signal: refreshSignal, active: scenePhase == .active)
         let days = WorkoutCalendarPeriodView(
             selectedDate: $selectedDate, interval: period, showsMonth: showsMonth, calendar: calendar,
             entries: Dictionary(grouping: store.plan.entries.filter { !$0.isDeleted }, by: \.dayKey),
@@ -85,7 +90,12 @@ struct WeeklyWorkoutPlanView: View {
                 .accessibilityIdentifier("calendar-month-toggle")
             }
         }
-        .task(id: period) { await actuals.load(interval: period) }
+        .task(id: refresh) {
+            if refresh.active {
+                await actuals.load(interval: refresh.period, unresolvedRecordIDs: refresh.unresolved,
+                                   tombstonedIDs: DeletedWorkoutTombstoneStore.shared.tombstonedIDs)
+            }
+        }
         .alert("Could not save the plan", isPresented: Binding(
             get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } }
         )) {
@@ -189,4 +199,15 @@ private struct WorkoutCalendarRecords<Content: View>: View {
     }
 
     var body: some View { content(records) }
+}
+
+private struct CalendarRefresh: Hashable {
+    let period: DateInterval
+    let unresolved: Set<UUID>
+    let signal: Int
+    let active: Bool
+}
+
+extension EnvironmentValues {
+    @Entry var workoutCalendarRefreshSignal = 0
 }

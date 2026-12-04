@@ -75,6 +75,9 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
             .waitForExistence(timeout: 5), "Completed plan should resolve its saved record")
         XCTAssertFalse(app.buttons["workout-calendar-detail-record-\(separateRecordID)"].firstMatch.exists,
                        "Unlinked work on the same day must not become that plan's completion")
+        let savedRow = app.buttons[linkedDetailID].firstMatch
+        XCTAssertTrue(savedRow.label.contains("30 min") && savedRow.label.contains("3 sets"),
+                      "Linked workout should show its saved duration and completed sets.")
         captureW15Calendar("W15 completed plan linked saved record only")
         app.buttons[linkedDetailID].firstMatch.auditTap()
         XCTAssertTrue(app.scrollViews["exercise-session-detail-scroll"].firstMatch.waitForExistence(timeout: 5),

@@ -560,6 +560,7 @@ enum TestDataSeeder {
             exerciseDefinitionID: "barbell-bench-press", primaryMuscles: [.chest], equipment: .barbell
         )
         completed.id = completedID
+        completed.sets = (1...3).map { WorkoutSet(setNumber: $0, reps: 8, isCompleted: true) }
         context.insert(completed)
         let separate = ExerciseRecord(
             date: calendar.date(byAdding: .hour, value: 15, to: today) ?? today,

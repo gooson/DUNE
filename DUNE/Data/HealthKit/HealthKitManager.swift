@@ -280,6 +280,40 @@ actor HealthKitManager: HealthKitManaging {
         }
     }
 
+    /// Keep non-Sendable HealthKit result and anchor values inside this actor.
+    func archivedWorkouts(recordIDs: Set<UUID>, excludingIDs: Set<String>) async throws -> [WorkoutSummary] {
+        let metadataPredicate = HKQuery.predicateForObjects(withMetadataKey: WorkoutStrengthArchive.metadataKey)
+        let datePredicate = HKQuery.predicateForSamples(
+            withStart: .distantPast, end: Date().addingTimeInterval(1), options: .strictStartDate
+        )
+        let predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [metadataPredicate, datePredicate])
+        var anchor: HKQueryAnchor?
+        var remaining = recordIDs
+        var matches: [UUID: WorkoutSummary] = [:]
+        let pageSize = 256
+        let maximumPages = 128
+        for _ in 0..<maximumPages {
+            try Task.checkCancellation()
+            let query = HKAnchoredObjectQueryDescriptor(predicates: [.workout(predicate)], anchor: anchor, limit: pageSize)
+            let page = try await query.result(for: store)
+            for workout in page.addedSamples {
+                guard !excludingIDs.contains(workout.uuid.uuidString) else { continue }
+                let fromApp = WorkoutSourceClassifier.isFromAppFamily(
+                    sourceBundleIdentifier: workout.sourceRevision.source.bundleIdentifier
+                )
+                guard let archive = WorkoutStrengthArchive.read(from: workout.metadata, isDUNEWorkout: fromApp),
+                      !excludingIDs.contains("record-\(archive.recordID.uuidString)"),
+                      remaining.remove(archive.recordID) != nil else { continue }
+                matches[archive.recordID] = WorkoutQueryService(manager: self).toSummary(workout)
+            }
+            if remaining.isEmpty { return Array(matches.values) }
+            // The limit also covers deleted objects. Only an empty page proves exhaustion.
+            if page.addedSamples.isEmpty && page.deletedObjects.isEmpty { return Array(matches.values) }
+            anchor = page.newAnchor
+        }
+        throw WorkoutQueryService.ArchiveLookupFailure.searchLimitReached
+    }
+
     func executeStatistics(_ query: sending HKStatisticsQueryDescriptor) async throws -> HKStatistics? {
         do {
             return try await query.result(for: store)

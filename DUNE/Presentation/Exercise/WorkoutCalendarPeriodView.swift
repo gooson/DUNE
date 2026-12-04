@@ -2,6 +2,7 @@ import SwiftUI
 
 struct WorkoutCalendarPeriodView: View {
     @Environment(\.dynamicTypeSize) private var dynamicType
+    @State private var preferredDay: Int?
     @Binding var selectedDate: Date
     let interval: DateInterval
     let showsMonth: Bool
@@ -29,7 +30,7 @@ struct WorkoutCalendarPeriodView: View {
                 periodArrow(1)
             }
             .font(.headline)
-            if !showsMonth && dynamicType.isAccessibilitySize {
+            if dynamicType.isAccessibilitySize {
                 ForEach(days, id: \.self) { day in dayButton(day, expanded: true) }
             } else {
                 let weekdays = calendar.veryShortStandaloneWeekdaySymbols
@@ -57,8 +58,17 @@ struct WorkoutCalendarPeriodView: View {
             ? (offset < 0 ? "Previous Month" : "Next Month")
             : (offset < 0 ? "Previous Week" : "Next Week")
         return Button {
-            if let date = calendar.date(byAdding: showsMonth ? .month : .weekOfYear, value: offset, to: selectedDate) {
-                selectedDate = date
+            if showsMonth {
+                let day = preferredDay ?? calendar.component(.day, from: selectedDate)
+                guard let nextMonth = calendar.date(byAdding: .month, value: offset, to: interval.start),
+                      let range = calendar.range(of: .day, in: .month, for: nextMonth),
+                      let target = calendar.date(byAdding: .day, value: min(day, range.count) - 1, to: nextMonth)
+                else { return }
+                preferredDay = day
+                selectedDate = target
+            } else if let target = calendar.date(byAdding: .weekOfYear, value: offset, to: selectedDate) {
+                preferredDay = nil
+                selectedDate = target
             }
         } label: {
             Image(systemName: offset < 0 ? "chevron.backward" : "chevron.forward")
@@ -81,6 +91,7 @@ struct WorkoutCalendarPeriodView: View {
             rest ? String(localized: "Rest Day") : nil
         ].compactMap { $0 }
         return Button {
+            preferredDay = nil
             selectedDate = day
         } label: {
             VStack(spacing: DS.Spacing.xxs) {

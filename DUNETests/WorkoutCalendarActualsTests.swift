@@ -81,6 +81,58 @@ struct WorkoutCalendarActualsTests {
                                              tombstonedIDs: ["deleted"], calendar: calendar).dates.isEmpty)
     }
 
+    @Test("Cold tombstones suppress local record and HealthKit workout identities")
+    func coldTombstones() {
+        let record = ExerciseRecord(date: date(5), exerciseType: "running", duration: 600)
+        let workout = WorkoutSummary(id: "health-deleted", type: "Run", activityType: .running,
+                                     duration: 600, calories: nil, distance: nil, date: date(5))
+        let index = WorkoutCalendarActuals.Index(records: [record], workouts: [workout],
+            tombstonedIDs: ["record-\(record.id.uuidString)", workout.id], calendar: calendar)
+        #expect(index.items.isEmpty)
+        #expect(index.dates.isEmpty)
+        let archive = WorkoutStrengthArchive(recordID: record.id, exerciseDefinitionID: "bodyweight-squat", sets: [])
+        let archived = WorkoutSummary(id: "archive-still-present", type: "Strength", activityType: .traditionalStrengthTraining,
+                                      duration: 600, calories: nil, distance: nil, date: date(5), strengthArchive: archive)
+        let surviving = WorkoutCalendarActuals.Index(records: [], workouts: [archived],
+            tombstonedIDs: ["record-\(record.id.uuidString)"], calendar: calendar)
+        #expect(surviving.items.count == 1)
+        #expect(surviving.items[0].linkedRecordIDs.isEmpty)
+    }
+
+    @MainActor
+    @Test("An archived completion outside the visible period resolves without a local record")
+    func archivedCompletionOutsidePeriod() async {
+        let id = UUID()
+        let archive = WorkoutStrengthArchive(recordID: id, exerciseDefinitionID: "bodyweight-squat", sets: [])
+        let workout = WorkoutSummary(id: "archived-outside", type: "Strength", activityType: .traditionalStrengthTraining,
+                                     duration: 600, calories: nil, distance: nil, date: date(9), strengthArchive: archive)
+        let service = CalendarArchiveWorkoutStub(visible: [], archived: [workout])
+        let model = WorkoutCalendarActualsModel()
+        let interval = DateInterval(start: date(5, hour: 0), end: date(6, hour: 0))
+        await model.load(interval: interval, unresolvedRecordIDs: [id], service: service)
+        var entry = WeeklyWorkoutPlan.Entry(dayKey: WeeklyWorkoutPlan.dayKey(date(5), calendar: calendar), routine: .strength30)
+        entry.completedRecordIDs = [id]
+        var plan = WeeklyWorkoutPlan()
+        plan.put(entry)
+        let day = WorkoutCalendarActuals.Index(records: [], workouts: model.workouts, calendar: calendar).day(date(5), plan: plan)
+        #expect(day.linkedElsewhere.map(\.id) == ["health-archived-outside"])
+        #expect(day.missingLinkedRecordIDs.isEmpty)
+    }
+
+    @MainActor
+    @Test("The same visible period refetches workouts when reopened")
+    func sameIntervalRefreshes() async {
+        let service = CalendarArchiveWorkoutStub(visible: [], archived: [])
+        let model = WorkoutCalendarActualsModel()
+        let interval = DateInterval(start: date(5, hour: 0), end: date(6, hour: 0))
+        await model.load(interval: interval, service: service)
+        let workout = WorkoutSummary(id: "new", type: "Run", activityType: .running,
+                                     duration: 600, calories: nil, distance: nil, date: date(5))
+        await service.replaceVisible([workout])
+        await model.load(interval: interval, service: service)
+        #expect(model.workouts.map(\.id) == ["new"])
+    }
+
     @Test("Two stored records in one HealthKit session retain their own linked details")
     func linkedRecordsStayDistinct() {
         let first = ExerciseRecord(date: date(5, hour: 9), exerciseType: "Bench Press", duration: 480,
@@ -132,5 +184,25 @@ struct WorkoutCalendarActualsTests {
         let record = ExerciseRecord(date: date(5), exerciseType: "running", duration: .infinity)
         let item = WorkoutCalendarActuals.Index(records: [record], workouts: [], calendar: calendar).items[0]
         #expect(item.durationMinutes == nil)
+    }
+}
+
+private actor CalendarArchiveWorkoutStub: WorkoutQuerying {
+    private var visible: [WorkoutSummary]
+    private let archived: [WorkoutSummary]
+
+    init(visible: [WorkoutSummary], archived: [WorkoutSummary]) {
+        self.visible = visible
+        self.archived = archived
+    }
+
+    func replaceVisible(_ workouts: [WorkoutSummary]) { visible = workouts }
+    func fetchWorkouts(days: Int) async throws -> [WorkoutSummary] { visible }
+    func fetchWorkouts(start: Date, end: Date) async throws -> [WorkoutSummary] { visible }
+    func fetchWorkouts(start: Date, end: Date, limit: Int) async throws -> [WorkoutSummary] { Array(visible.prefix(limit)) }
+    func fetchArchivedWorkouts(recordIDs: Set<UUID>, excludingIDs: Set<String>) async throws -> [WorkoutSummary] {
+        archived.filter { !excludingIDs.contains($0.id)
+            && $0.strengthArchive.map { recordIDs.contains($0.recordID)
+                && !excludingIDs.contains("record-\($0.recordID.uuidString)") } == true }
     }
 }
