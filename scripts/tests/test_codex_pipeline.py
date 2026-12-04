@@ -57,6 +57,28 @@ class PipelineTests(unittest.TestCase):
         key = hashlib.sha256(ident.encode()).hexdigest()[:24]
         return json.loads((self.root / ".codex-checks" / "pipeline" / f"check-{key}.json").read_text())
 
+    def test_run_preserves_whitespace_at_end_of_worktree_path(self):
+        with tempfile.TemporaryDirectory() as parent:
+            for label, suffix in (("space", " "), ("tab", "\t"), ("newline", "\n")):
+                with self.subTest(suffix=label):
+                    sibling = Path(parent) / label
+                    checkout = Path(parent) / (label + suffix)
+                    for path in (sibling, checkout):
+                        self.git("worktree", "add", "--detach", "--", str(path), "HEAD")
+                    (checkout / "input.txt").write_text("whitespace worktree\n", encoding="utf-8")
+                    command = [
+                        sys.executable, "-c",
+                        "from pathlib import Path; print(Path('input.txt').read_text(), end='')",
+                    ]
+                    result = subprocess.run(
+                        [sys.executable, "codex-pipeline.py", *self.verify_args(command=command)],
+                        cwd=checkout / "scripts", text=True, capture_output=True, timeout=10,
+                    )
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertFalse((sibling / ".codex-checks").exists(), result.stdout)
+                    [log] = (checkout / ".codex-checks" / "pipeline").glob("check-*.log")
+                    self.assertEqual(log.read_text(encoding="utf-8"), "whitespace worktree\n")
+
     def prepare_lock_fixture(self):
         self.root = self.root.resolve()
         spec = importlib.util.spec_from_file_location("pipeline_lock_test", SCRIPT_DIR / "codex-pipeline.py")
