@@ -30,7 +30,18 @@ struct WeeklyWorkoutPlanView: View {
     }
 
     var body: some View {
-        AdaptivePaneView {
+        let latestNotesByID = exerciseNotes.reduce(into: [String: ExerciseNoteRecord]()) { latest, note in
+            guard let current = latest[note.exerciseDefinitionID] else {
+                latest[note.exerciseDefinitionID] = note
+                return
+            }
+            if current.updatedAt < note.updatedAt
+                || (current.updatedAt == note.updatedAt && current.id.uuidString < note.id.uuidString) {
+                latest[note.exerciseDefinitionID] = note
+            }
+        }
+
+        return AdaptivePaneView {
             ScrollView {
                 VStack(spacing: DS.Spacing.md) {
                     HStack {
@@ -88,6 +99,7 @@ struct WeeklyWorkoutPlanView: View {
                             if let onStartRoutine, !entry.isCompleted {
                                 plannedExerciseNotes(
                                     for: routine.exerciseIDs,
+                                    latestNotesByID: latestNotesByID,
                                     onStart: { onStartRoutine(routine, entry.id) },
                                     routinePreparation: { plannedRoutinePreparation(routine, entryID: entry.id, onStart: onStartRoutine) }
                                 )
@@ -108,7 +120,8 @@ struct WeeklyWorkoutPlanView: View {
                                     }
                                     .accessibilityIdentifier("weekly-plan-selected-template")
                                 } else {
-                                    plannedExerciseNotes(for: template.exerciseEntries.map(\.exerciseDefinitionID), onStart: {
+                                    plannedExerciseNotes(for: template.exerciseEntries.map(\.exerciseDefinitionID),
+                                                         latestNotesByID: latestNotesByID, onStart: {
                                         if let onStartPlannedTemplate { onStartPlannedTemplate(template, entry.id) }
                                         else { onStartTemplate(template) }
                                     })
@@ -186,6 +199,7 @@ struct WeeklyWorkoutPlanView: View {
     @ViewBuilder
     private func plannedExerciseNotes(
         for exerciseIDs: [String],
+        latestNotesByID: [String: ExerciseNoteRecord],
         onStart: @escaping () -> Void,
         routinePreparation: (() -> WorkoutReadyView)? = nil
     ) -> some View {
@@ -197,12 +211,7 @@ struct WeeklyWorkoutPlanView: View {
                 Text("Planned Exercises").font(.subheadline.weight(.semibold))
                 ForEach(orderedIDs, id: \.self) { exerciseID in
                     if let exercise = ExerciseLibraryService.shared.exercise(byID: exerciseID) {
-                        let note = exerciseNotes
-                            .filter { $0.exerciseDefinitionID == exerciseID }
-                            .max {
-                                if $0.updatedAt != $1.updatedAt { return $0.updatedAt < $1.updatedAt }
-                                return $0.id.uuidString < $1.id.uuidString
-                            }
+                        let note = latestNotesByID[exerciseID]
                         NavigationLink {
                             PlannedExerciseNoteDetailView(
                                 exercise: exercise, onStart: onStart, routinePreparation: routinePreparation
