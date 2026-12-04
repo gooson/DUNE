@@ -1,10 +1,17 @@
 """Structural contracts for generated documentation and source-backed shortcuts."""
+from contextlib import redirect_stdout
 import importlib.util
+import io
 import json
 import re
+import shutil
+import subprocess
+import sys
+import tempfile
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 SPEC = importlib.util.spec_from_file_location('dashboard_builder', ROOT / 'scripts/build-docs-dashboard.py')
@@ -88,6 +95,78 @@ class DashboardBuildTests(unittest.TestCase):
         self.assertEqual(len(paths), len(documents))
         self.assertEqual(paths, {item['path'] for item in BUILDER.inventory()})
         self.assertIn(f'문서 {len(paths)}개', ''.join(self.page.palette_text))
+
+
+class DashboardInventoryTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name).resolve()
+        self.dashboard = self.root / 'docs/dashboard'
+        self.dashboard.mkdir(parents=True)
+        for name in ('design-system.json', 'reader-content.css', 'template.html.in'):
+            shutil.copyfile(ROOT / 'docs/dashboard' / name, self.dashboard / name)
+        self.write('docs/design/theme-map/manifest.json', '{"themes": []}')
+        self.write('docs/public.html', '<title>Public</title>')
+        self.write('docs/index.html', '<title>Nested index</title>')
+        paths = patch.multiple(
+            BUILDER, ROOT=self.root, OUTPUT=self.root / 'index.html',
+            TEMPLATE=self.dashboard / 'template.html.in',
+            SYSTEM=self.dashboard / 'design-system.json',
+        )
+        paths.start()
+        self.addCleanup(paths.stop)
+
+    def write(self, relative, contents):
+        path = self.root / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(contents, encoding='utf-8')
+
+    def test_inventory_prunes_excluded_directories(self):
+        self.write('index.html', '<title>Dashboard</title>')
+        self.write('docs/.hidden.html', '<title>Hidden</title>')
+        self.write('.worktrees/other/docs/private.html', '<title>Other checkout</title>')
+        self.write('docs/node_modules/dependency/doc.html', '<title>Dependency</title>')
+        (self.root / 'docs/alias').symlink_to(self.root / 'docs', target_is_directory=True)
+
+        # Run the audit hook in a child process because hooks cannot be removed.
+        code = '''
+import json
+from pathlib import Path
+import runpy
+import sys
+
+builder = runpy.run_path(sys.argv[1])
+root = Path(sys.argv[2])
+inventory = builder['inventory']
+inventory.__globals__.update(ROOT=root, OUTPUT=root / 'index.html')
+visited = []
+sys.addaudithook(lambda event, args: visited.append(args[0]) if event == 'os.scandir' else None)
+print(json.dumps({'entries': inventory(), 'visited': visited}))
+'''
+        result = subprocess.run(
+            [sys.executable, '-B', '-c', code, BUILDER.__file__, str(self.root)],
+            check=True, capture_output=True, text=True,
+        )
+        evidence = json.loads(result.stdout)
+        self.assertEqual(
+            {item['path'] for item in evidence['entries']}, {'docs/index.html', 'docs/public.html'},
+        )
+        visited = {
+            part for path in evidence['visited'] for part in Path(path).relative_to(self.root).parts
+        }
+        self.assertIn('docs', visited)
+        self.assertTrue(visited.isdisjoint({'.worktrees', 'node_modules', 'alias'}), visited)
+
+    def test_build_and_check_collect_inventory_once_per_invocation(self):
+        for args in ([], ['--check']):
+            with self.subTest(args=args):
+                output = io.StringIO()
+                with patch('sys.argv', ['build-docs-dashboard.py', *args]), redirect_stdout(output):
+                    with patch.object(BUILDER, 'inventory', wraps=BUILDER.inventory) as inventory:
+                        BUILDER.main()
+                        inventory.assert_called_once_with()
+                self.assertIn('2 HTML documents', output.getvalue())
 
 
 if __name__ == '__main__':
