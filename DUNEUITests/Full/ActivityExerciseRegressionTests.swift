@@ -5271,7 +5271,7 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         XCTAssertTrue(lastSet.waitForExistence(timeout: 8), "The planned exercise should resolve its actual previous record")
         for _ in 0..<8 where !lastSet.isHittable { detailScroll.swipeUp(velocity: .slow) }
         XCTAssertTrue(lastSet.isHittable)
-        XCTAssertEqual(previous.staticTexts["10 reps"].count, 3)
+        XCTAssertEqual(previous.staticTexts.matching(NSPredicate(format: "label == %@", "10 reps")).count, 3)
         XCTAssertFalse(previous.staticTexts["No previous sets for this exercise"].exists)
         captureWorkoutNoteState("W15 planned exercise previous three completed sets")
 
