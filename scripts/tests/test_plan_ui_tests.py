@@ -232,5 +232,47 @@ class GitChangeTests(unittest.TestCase):
         self.assertFalse(MODULE.workflow_execution_unchanged(self.root, baseline))
 
 
+    def test_real_workflow_changes_outside_ui_jobs_require_review(self):
+        original = (ROOT / MODULE.UI_WORKFLOW).read_text()
+        self.write(MODULE.UI_WORKFLOW, original)
+        self.git("add", MODULE.UI_WORKFLOW)
+        self.git("commit", "-m", "production workflow baseline")
+
+        cases = {
+            "scope output": original.replace(
+                "ios: ${{ steps.scope.outputs.ios }}",
+                "ios: ${{ steps.scope.outputs.watch }}",
+            ),
+            "new job": original + (
+                "\n  additional-check:\n    runs-on: ubuntu-latest\n"
+                "    steps:\n      - run: scripts/test-ui.sh\n"
+            ),
+            "workflow trigger": original.replace("ready_for_review]", "labeled]"),
+        }
+        for name, content in cases.items():
+            with self.subTest(name=name):
+                self.assertNotEqual(content, original)
+                self.write(MODULE.UI_WORKFLOW, content)
+                base, paths = MODULE.changed_files(self.root, "HEAD")
+                selection_only = MODULE.workflow_execution_unchanged(self.root, base)
+                plan = MODULE.make_plan(paths, ROOT, workflow_selection_only=selection_only)
+                self.assertEqual(
+                    {name: scope["mode"] for name, scope in plan["platforms"].items()},
+                    {"ios": "full", "watch": "full"},
+                )
+
+    def test_multiline_job_condition_is_retained_in_the_comparison(self):
+        original = (
+            "jobs:\n"
+            "  ios-ui-tests:\n    if: >-\n      always()\n    runs-on: macos-latest\n"
+            "  watch-ui-tests:\n    runs-on: macos-latest\n"
+        )
+        self.write(MODULE.UI_WORKFLOW, original)
+        self.git("add", MODULE.UI_WORKFLOW)
+        self.git("commit", "-m", "workflow baseline")
+        self.write(MODULE.UI_WORKFLOW, original.replace("if: >-", "if: |-"))
+        self.assertFalse(MODULE.workflow_execution_unchanged(self.root, "HEAD"))
+
+
 if __name__ == "__main__":
     unittest.main()

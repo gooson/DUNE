@@ -71,23 +71,24 @@ def known_classes(root: Path) -> set[str]:
 
 
 def workflow_execution_unchanged(root: Path, base: str) -> bool:
-    """Allow job-selection edits only when both existing UI job bodies are intact."""
-    def execution_jobs(text: str) -> list[str]:
-        jobs = []
-        for key in ("env", "defaults"):
-            match = re.search(r"^" + key + r":[^\n]*\n(?:[ \t]+.*\n|\n)*", text, re.M)
-            jobs.append(match[0].strip() if match else "")
+    """Allow only recognized job-selection edits across the entire workflow."""
+    def execution_workflow(text: str):
         for name in ("ios-ui-tests", "watch-ui-tests"):
-            match = re.search(r"^  " + name + r":\n(.*?)(?=^  \S|\Z)", text, re.M | re.S)
-            if not match:
-                return []
-            # Only the job-level condition/dependency are selection, not execution.
-            jobs.append(re.sub(r"^    (?:if|needs):[^\n]*\n", "", match[1], flags=re.M).strip())
-        return jobs
+            job = re.search(r"^  " + name + r":\n(.*?)(?=^ {0,2}\S|\Z)", text, re.M | re.S)
+            if not job:
+                return None
+            # Preserve multiline YAML and everything outside these job-level keys.
+            single_line_selection = (
+                r"^    (?:if|needs): +[^\s>|&*!][^\n]*\n"
+                r"(?=(?:[ \t]*\n)*(?:^ {0,4}\S|\Z))"
+            )
+            body = re.sub(single_line_selection, "", job[1], flags=re.M)
+            text = text[:job.start(1)] + body + text[job.end(1):]
+        return text
 
     try:
-        before = execution_jobs(git(root, "show", f"{base}:{UI_WORKFLOW}").decode())
-        if not before:
+        before = execution_workflow(git(root, "show", f"{base}:{UI_WORKFLOW}").decode())
+        if before is None:
             return False
         # The exception must cover every state inspected by changed_files.
         versions = (
@@ -95,7 +96,7 @@ def workflow_execution_unchanged(root: Path, base: str) -> bool:
             git(root, "show", f":{UI_WORKFLOW}").decode(),
             (root / UI_WORKFLOW).read_text(),
         )
-        return all(execution_jobs(version) == before for version in versions)
+        return all(execution_workflow(version) == before for version in versions)
     except (OSError, UnicodeError, subprocess.CalledProcessError):
         return False
 
