@@ -107,7 +107,7 @@ final class LifeFlowUITests: SeededUITestBaseCase {
         let amount = app.textFields["life-quick-record-amount"].firstMatch
         XCTAssertTrue(amount.waitForExistence(timeout: 5))
         amount.auditTap()
-        amount.typeText("20")
+        amount.typeText("20.5")
         capture("L01-Life-journal-duration-edit")
         app.buttons["life-quick-record-save"].firstMatch.auditTap()
         XCTAssertTrue(element("life-quick-record-hero").waitForNonExistence(timeout: 5))
@@ -124,8 +124,8 @@ final class LifeFlowUITests: SeededUITestBaseCase {
         }
         XCTAssertTrue(historyRows.contains {
             let text = rowText($0)
-            return text.contains("20/30 min") && text.contains("Today")
-        }, "Today's daily total should be 20 minutes")
+            return text.contains("20.5/30 min") && text.contains("Today")
+        }, "Today's daily total should preserve 20.5 minutes")
         XCTAssertTrue(historyRows.contains {
             let text = rowText($0)
             return text.contains("30/30 min") && text.contains("Yesterday")

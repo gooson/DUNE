@@ -1367,22 +1367,13 @@ struct HabitHistorySheet: View {
     }
 
     private func valueDescription(for entry: LifeViewModel.HabitHistoryEntry) -> String {
-        let value = max(0, Int(entry.value))
-        let goal = max(0, Int(entry.goalValue))
-        switch entry.habitType {
-        case .check:
-            return String(localized: "Done")
-        case .duration:
-            // goalUnit is user-entered free-text; "min" fallback is localized
-            let unit = entry.goalUnit ?? String(localized: "min")
-            return String(localized: "\(value)/\(goal) \(unit)")
-        case .count:
-            let unit = entry.goalUnit ?? ""
-            if unit.isEmpty {
-                return "\(value)/\(goal)"
-            }
-            return String(localized: "\(value)/\(goal) \(unit)")
-        }
+        if entry.habitType == .check { return String(localized: "Done") }
+        let format = FloatingPointFormatStyle<Double>.number.precision(.fractionLength(0...3))
+        let value = entry.value.isFinite ? max(0, entry.value).formatted(format) : "—"
+        let goal = entry.goalValue.isFinite ? max(0, entry.goalValue).formatted(format) : "—"
+        let unit = entry.goalUnit ?? (entry.habitType == .duration ? String(localized: "min") : "")
+        if unit.isEmpty { return String(localized: "\(value)/\(goal)") }
+        return String(localized: "\(value)/\(goal) \(unit)")
     }
 
     private func relativeDate(_ date: Date, today: Date) -> String {
