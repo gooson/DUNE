@@ -305,6 +305,40 @@ class UnitRunnerTests(unittest.TestCase):
         self.assertEqual(option_values(commands[0], "-scheme"), ["DUNEAIEvaluations"])
         self.assertEqual(option_values(commands[0], "-resultBundlePath"), ["/tmp/ai results.xcresult"])
 
+    def test_invalid_output_path_options_fail_before_the_simulator_lock(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            python = path / "python3"
+            python.write_text('#!/bin/sh\necho "fixture simulator lock reached" >&2\nexit 99\n')
+            python.chmod(0o755)
+            env = {**os.environ, "PATH": str(path) + os.pathsep + os.environ["PATH"],
+                   "DUNE_SIM_TEST_LOCK_FD": "fixture"}
+            for mode in ("--ios-only", "--watch-only"):
+                for option in ("--log-file", "--result-bundle-path"):
+                    for value in ((), ("",), ("-",), ("-q",), ("--no-regen",)):
+                        with self.subTest(mode=mode, option=option, value=value):
+                            result = subprocess.run(
+                                ["bash", str(RUNNER), mode, option, *value], cwd=ROOT, env=env,
+                                capture_output=True, text=True, timeout=10,
+                            )
+                            self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+                            self.assertIn(f"{option} requires a path", result.stderr)
+                            self.assertNotIn("fixture simulator lock reached", result.stderr)
+
+    def test_output_paths_preserve_dash_names_and_spaces(self) -> None:
+        for mode in ("--ios-only", "--watch-only"):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory)
+                log = path / "-unit test.log"
+                bundle = "./-unit results.xcresult"
+                result, commands = self.fake_run(
+                    path, mode, "--stream-log", "--log-file", str(log), "--result-bundle-path", bundle,
+                )
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual(len(commands), 1)
+                self.assertEqual(option_values(commands[0], "-resultBundlePath"), [bundle])
+                self.assertIn("Executed 1 test", log.read_text())
+
     def test_platform_specific_options_require_a_single_matching_platform(self) -> None:
         for args in [("--ios-only", "--build-before-boot"), ("--result-bundle-path", "x.xcresult"),
                      ("--watch-only", "--ios-scheme", "DUNEAIEvaluations"),
