@@ -151,6 +151,25 @@ class AIEvaluationArtifactTests(unittest.TestCase):
                 self.assertEqual(self.result.read_text(), self.export.read_text())
                 self.assertFalse(self.early_publication.exists())
 
+    def test_malformed_export_fails_and_remains_available_for_diagnosis(self) -> None:
+        nodes = [
+            {"nodeType": "Test Case", "nodeIdentifier": identifier, "result": "Passed"}
+            for identifier in (
+                "AIFeatureEvaluationTests/evaluatesHealthDataQA()",
+                "AIFeatureEvaluationTests/evaluatesWorkoutTemplateGeneration()",
+            )
+        ]
+        self.export.write_text(json.dumps({"testNodes": [*nodes, {"children": {}}]}))
+
+        completed = self.run_evaluation()
+
+        self.assertEqual(completed.returncode, 2, completed.stderr)
+        self.assertIn("testNodes[2].children", completed.stderr)
+        self.assertIn("evaluation is incomplete", completed.stderr)
+        self.assertNotIn("evaluation passed", completed.stdout)
+        self.assertEqual(self.result.read_text(), self.export.read_text())
+        self.assertFalse(self.early_publication.exists())
+
     def test_dry_run_and_lock_failure_preserve_existing_artifacts(self) -> None:
         self.assertEqual(self.run_evaluation("--dry-run").returncode, 0)
         self.assertEqual(self.run_evaluation(FIXTURE_LOCK_EXIT="2").returncode, 2)
