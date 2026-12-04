@@ -504,6 +504,24 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("Could not start verification command:", attempt["reason"])
         self.assertIn("worktree changed during command", attempt["reason"])
 
+    def test_invalid_timeout_rejects_command_before_start(self):
+        store = self.root / ".codex-checks" / "pipeline"
+        touch_marker = "import sys\nfrom pathlib import Path\nPath(sys.argv[1]).touch()"
+        for index, value in enumerate(("nan", "inf", "1e999", "0", "-1", "-inf")):
+            with self.subTest(timeout=value):
+                ident = f"invalid-timeout-{index}"
+                marker = self.root / f"{ident}.txt"
+                command = [sys.executable, "-c", touch_marker, str(marker)]
+                result = self.cli("run", ident, "--context", "fixture", "--scope", "deadline",
+                                  f"--timeout={value}", "--", *command)
+                key = hashlib.sha256(ident.encode()).hexdigest()[:24]
+                self.assertEqual(
+                    (result.returncode, marker.exists(), list(store.glob(f"check-{key}*"))),
+                    (1, False, []),
+                    result.stdout + result.stderr,
+                )
+                self.assertIn("timeout must be positive and finite", result.stderr)
+
     def test_timeout_and_interrupt_cleanup(self):
         sleeper = [sys.executable, "-c", "import time; time.sleep(5)"]
         args = ["run", "slow", "--context", "fixture", "--scope", "unit", "--timeout", "0.2", "--", *sleeper]
