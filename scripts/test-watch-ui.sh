@@ -7,41 +7,8 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+ORIGINAL_ARGS=("$@")
 cd "$ROOT_DIR"
-if [[ -z "${DUNE_UI_WATCHDOG_ACTIVE:-}" ]]; then
-    WALL_TIMEOUT="${DUNE_UI_TEST_WALL_TIMEOUT:-}"
-    WATCH_ACTIVITY_FILE=".xcodebuild/watch-ui-test.log"
-    WATCH_ARGS=("$@")
-    for ((arg_index=0; arg_index<${#WATCH_ARGS[@]}; arg_index++)); do
-        if [[ "${WATCH_ARGS[arg_index]}" == "--log-file" && $((arg_index + 1)) -lt ${#WATCH_ARGS[@]} ]]; then
-            WATCH_ACTIVITY_FILE="${WATCH_ARGS[arg_index + 1]}"
-        fi
-    done
-    if [[ -z "$WALL_TIMEOUT" ]]; then
-        WALL_TIMEOUT=10800
-        for arg in "$@"; do
-            if [[ "$arg" == "--smoke" || "$arg" == "--only-testing" ]]; then
-                WALL_TIMEOUT=1800
-                break
-            fi
-        done
-    fi
-    exec python3 "$ROOT_DIR/scripts/lib/command-deadline.py" \
-        --seconds "$WALL_TIMEOUT" --idle-seconds "${DUNE_UI_TEST_IDLE_TIMEOUT:-900}" \
-        --activity-file "$WATCH_ACTIVITY_FILE" -- "$ROOT_DIR/scripts/test-watch-ui.sh" "$@"
-fi
-if [[ -n "${DUNE_SIM_TEST_LOCK_FD:-}" ]]; then
-    python3 "$ROOT_DIR/scripts/lib/simulator-test-lock.py" "$ROOT_DIR" --verify
-else
-    exec python3 "$ROOT_DIR/scripts/lib/simulator-test-lock.py" "$ROOT_DIR" -- "$ROOT_DIR/scripts/test-watch-ui.sh" "$@"
-fi
-source "$ROOT_DIR/scripts/lib/regen-project.sh"
-source "$ROOT_DIR/scripts/lib/simulator-boot.sh"
-source "$ROOT_DIR/scripts/lib/simulator-worktree.sh"
-source "$ROOT_DIR/scripts/lib/xcodebuild-resources.sh"
-configure_xcodebuild_resources ui
-TEST_SUMMARY="$ROOT_DIR/scripts/lib/test-log-summary.py"
-TEST_VERIFY="$ROOT_DIR/scripts/lib/verify-ui-test-log.py"
 
 PROJECT_SPEC="DUNE/project.yml"
 PROJECT_FILE="DUNE/DUNE.xcodeproj"
@@ -58,6 +25,7 @@ ONLY_TESTING=()
 TEST_PLAN=""
 STREAM_LOGS=0
 SMOKE_MODE=0
+CLEANUP_MODE=0
 
 if [[ "${CI:-}" == "true" ]]; then
     STREAM_LOGS=1
@@ -77,20 +45,17 @@ while [[ $# -gt 0 ]]; do
             STREAM_LOGS=0
             shift
             ;;
-        --log-file)
-            LOG_FILE="$2"
-            shift 2
-            ;;
-        --skip-testing)
-            SKIP_TESTING+=("$2")
-            shift 2
-            ;;
-        --only-testing)
-            ONLY_TESTING+=("$2")
-            shift 2
-            ;;
-        --test-plan)
-            TEST_PLAN="$2"
+        --log-file|--skip-testing|--only-testing|--test-plan)
+            if [[ $# -lt 2 || -z "$2" || "$2" == -* ]]; then
+                echo "$1 requires a value" >&2
+                exit 2
+            fi
+            case "$1" in
+                --log-file) LOG_FILE="$2" ;;
+                --skip-testing) SKIP_TESTING+=("$2") ;;
+                --only-testing) ONLY_TESTING+=("$2") ;;
+                --test-plan) TEST_PLAN="$2" ;;
+            esac
             shift 2
             ;;
         --smoke)
@@ -98,8 +63,8 @@ while [[ $# -gt 0 ]]; do
             shift
             ;;
         --cleanup-simulators)
-            cleanup_worktree_simulators --owned
-            exit 0
+            CLEANUP_MODE=1
+            shift
             ;;
         *)
             echo "Unknown option: $1"
@@ -108,6 +73,39 @@ while [[ $# -gt 0 ]]; do
             ;;
     esac
 done
+
+if [[ -z "${DUNE_UI_WATCHDOG_ACTIVE:-}" ]]; then
+    WALL_TIMEOUT="${DUNE_UI_TEST_WALL_TIMEOUT:-}"
+    if [[ -z "$WALL_TIMEOUT" ]]; then
+        if [[ "$SMOKE_MODE" -eq 1 || "${#ONLY_TESTING[@]}" -gt 0 ]]; then
+            WALL_TIMEOUT=1800
+        else
+            WALL_TIMEOUT=10800
+        fi
+    fi
+    exec python3 "$ROOT_DIR/scripts/lib/command-deadline.py" \
+        --seconds "$WALL_TIMEOUT" --idle-seconds "${DUNE_UI_TEST_IDLE_TIMEOUT:-900}" \
+        --activity-file "$LOG_FILE" -- "$ROOT_DIR/scripts/test-watch-ui.sh" ${ORIGINAL_ARGS[@]+"${ORIGINAL_ARGS[@]}"}
+fi
+if [[ -n "${DUNE_SIM_TEST_LOCK_FD:-}" ]]; then
+    python3 "$ROOT_DIR/scripts/lib/simulator-test-lock.py" "$ROOT_DIR" --verify
+else
+    exec python3 "$ROOT_DIR/scripts/lib/simulator-test-lock.py" "$ROOT_DIR" -- \
+        "$ROOT_DIR/scripts/test-watch-ui.sh" ${ORIGINAL_ARGS[@]+"${ORIGINAL_ARGS[@]}"}
+fi
+
+source "$ROOT_DIR/scripts/lib/regen-project.sh"
+source "$ROOT_DIR/scripts/lib/simulator-boot.sh"
+source "$ROOT_DIR/scripts/lib/simulator-worktree.sh"
+source "$ROOT_DIR/scripts/lib/xcodebuild-resources.sh"
+configure_xcodebuild_resources ui
+TEST_SUMMARY="$ROOT_DIR/scripts/lib/test-log-summary.py"
+TEST_VERIFY="$ROOT_DIR/scripts/lib/verify-ui-test-log.py"
+
+if [[ "$CLEANUP_MODE" -eq 1 ]]; then
+    cleanup_worktree_simulators --owned
+    exit 0
+fi
 
 # The simulator lock is held here. Clear prior evidence before any preflight
 # can fail and leave a stale successful result for this log path.

@@ -56,29 +56,21 @@ while [[ $# -gt 0 ]]; do
             STREAM_LOGS=0
             shift
             ;;
-        --log-file)
-            LOG_FILE="$2"
-            shift 2
-            ;;
-        --skip-testing)
-            SKIP_TESTING+=("$2")
-            shift 2
-            ;;
-        --only-testing)
-            ONLY_TESTING+=("$2")
-            shift 2
-            ;;
-        --test-plan)
-            TEST_PLAN="$2"
-            shift 2
-            ;;
-        --simulator-udid)
-            if [[ $# -lt 2 ]]; then
-                echo "--simulator-udid requires a UUID" >&2
+        --log-file|--skip-testing|--only-testing|--test-plan|--simulator-udid)
+            if [[ $# -lt 2 || -z "$2" || "$2" == -* ]]; then
+                echo "$1 requires a value" >&2
                 exit 2
             fi
-            SIMULATOR_UDID="$2"
-            SIMULATOR_UDID_REQUESTED=1
+            case "$1" in
+                --log-file) LOG_FILE="$2" ;;
+                --skip-testing) SKIP_TESTING+=("$2") ;;
+                --only-testing) ONLY_TESTING+=("$2") ;;
+                --test-plan) TEST_PLAN="$2" ;;
+                --simulator-udid)
+                    SIMULATOR_UDID="$2"
+                    SIMULATOR_UDID_REQUESTED=1
+                    ;;
+            esac
             shift 2
             ;;
         --smoke)
@@ -101,6 +93,14 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
+if [[ "$SIMULATOR_UDID_REQUESTED" -eq 1 ]]; then
+    if [[ ! "$SIMULATOR_UDID" =~ ^[[:xdigit:]]{8}-[[:xdigit:]]{4}-[[:xdigit:]]{4}-[[:xdigit:]]{4}-[[:xdigit:]]{12}$ ]]; then
+        echo "Invalid simulator UDID: $SIMULATOR_UDID" >&2
+        exit 2
+    fi
+    DESTINATION="id=${SIMULATOR_UDID}"
+fi
+
 if [[ "$DRY_RUN" -eq 0 && -z "${DUNE_UI_WATCHDOG_ACTIVE:-}" ]]; then
     # Include simulator lock, boot, test execution, and xcresult finalization.
     # Focused runs have a short ceiling; explicit full runs can take longer.
@@ -115,14 +115,6 @@ if [[ "$DRY_RUN" -eq 0 && -z "${DUNE_UI_WATCHDOG_ACTIVE:-}" ]]; then
     exec python3 "$ROOT_DIR/scripts/lib/command-deadline.py" \
         --seconds "$WALL_TIMEOUT" --idle-seconds "${DUNE_UI_TEST_IDLE_TIMEOUT:-900}" \
         --activity-file "$LOG_FILE" -- "$ROOT_DIR/scripts/test-ui.sh" ${ORIGINAL_ARGS[@]+"${ORIGINAL_ARGS[@]}"}
-fi
-
-if [[ "$SIMULATOR_UDID_REQUESTED" -eq 1 ]]; then
-    if [[ ! "$SIMULATOR_UDID" =~ ^[[:xdigit:]]{8}-[[:xdigit:]]{4}-[[:xdigit:]]{4}-[[:xdigit:]]{4}-[[:xdigit:]]{12}$ ]]; then
-        echo "Invalid simulator UDID: $SIMULATOR_UDID" >&2
-        exit 2
-    fi
-    DESTINATION="id=${SIMULATOR_UDID}"
 fi
 
 if [[ "$DRY_RUN" -eq 0 ]]; then

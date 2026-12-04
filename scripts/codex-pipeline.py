@@ -182,6 +182,7 @@ LOCK_SOURCE_PROFILES = {
     "b2a492da95cf22e2225e8292778744586c33fa8a474960762e3b537b202b8ce1",  # 71aee203a
     "ab12e7d1217fc13d7c5d3094c09e7fb3fea2b9a1a75352a0cd014ac77e17e264",  # command-deadline blob f86da97f5
     "45f78924052a24ed88bf50423262a5c49e3d8a02078f92a894aaf83fdbc7107e",  # iOS UI runner streaming log status
+    "3b469a90c1f102b5463d55d6fa9508e4e9d48a76a61f813dbb611b0e5afb784e",  # iOS UI runner option values
 }
 
 

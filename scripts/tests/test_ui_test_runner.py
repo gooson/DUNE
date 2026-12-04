@@ -64,6 +64,89 @@ def fake_runner_tools(directory: Path) -> Path:
     return fake_bin
 
 
+class RunnerOptionValueTests(unittest.TestCase):
+    def intercepted_run(self, runner: Path, *args: str, **overrides: str):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            invocations = root / "invocations.jsonl"
+            shim = root / "capture"
+            shim.write_text(f"#!{sys.executable}\n"
+                            "import json, os, sys\n"
+                            "with open(os.environ['DUNE_TEST_INVOCATIONS'], 'a') as output:\n"
+                            "    output.write(json.dumps(sys.argv) + '\\n')\n")
+            shim.chmod(0o755)
+            for tool in ("python3", "xcrun", "xcodebuild", "xcodegen"):
+                (root / tool).symlink_to(shim)
+            env = {**os.environ, "PATH": str(root) + os.pathsep + os.environ["PATH"],
+                   "DUNE_TEST_INVOCATIONS": str(invocations),
+                   "DUNE_UI_WATCHDOG_ACTIVE": "", "DUNE_SIM_TEST_LOCK_FD": "",
+                   "DUNE_UI_TEST_WALL_TIMEOUT": "", **overrides}
+            result = subprocess.run(["/bin/bash", str(runner), *args], cwd=ROOT,
+                                    env=env, text=True, capture_output=True, timeout=10)
+            commands = [json.loads(line)[1:] for line in invocations.read_text().splitlines()] \
+                if invocations.exists() else []
+            return result, commands
+
+    def test_bad_value_options_stop_before_external_commands(self) -> None:
+        shared = ("--log-file", "--skip-testing", "--only-testing", "--test-plan")
+        for runner, options in ((RUNNER, (*shared, "--simulator-udid")), (WATCH_RUNNER, shared)):
+            for option in options:
+                for value in ((), ("",), ("-",), ("--smoke",)):
+                    with self.subTest(runner=runner.name, option=option, value=value):
+                        result, commands = self.intercepted_run(runner, option, *value)
+                        self.assertEqual((result.returncode, commands), (2, []), result.stderr)
+                        self.assertIn(f"{option} requires", result.stderr)
+
+    def test_malformed_ios_uuid_stops_before_watchdog(self) -> None:
+        result, commands = self.intercepted_run(RUNNER, "--simulator-udid", "not-a-uuid")
+        self.assertEqual((result.returncode, commands), (2, []))
+        self.assertIn("Invalid simulator UDID", result.stderr)
+
+    def test_watch_rejects_bad_values_after_cleanup_request(self) -> None:
+        result, commands = self.intercepted_run(WATCH_RUNNER, "--cleanup-simulators", "--log-file")
+        self.assertEqual((result.returncode, commands), (2, []))
+        self.assertIn("--log-file requires", result.stderr)
+
+    def test_normal_watch_watchdog_uses_log_and_preserves_options(self) -> None:
+        log_args = ("--log-file", "first.log", "--log-file", "./-test results/watch.log")
+        cases = (
+            ((), {}, "10800", ".xcodebuild/watch-ui-test.log"),
+            (("--smoke", *log_args), {}, "1800", log_args[-1]),
+            (("--only-testing", "DUNEWatchUITests/WatchHomeSmokeTests"),
+             {}, "1800", ".xcodebuild/watch-ui-test.log"),
+            (("--only-testing", "DUNEWatchUITests/WatchHomeSmokeTests", *log_args),
+             {"DUNE_UI_TEST_WALL_TIMEOUT": "1200"}, "1200", log_args[-1]),
+        )
+        for args, env, timeout, log in cases:
+            with self.subTest(args=args):
+                result, commands = self.intercepted_run(WATCH_RUNNER, *args, **env)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(len(commands), 1)
+                command = commands[0]
+                self.assertEqual(Path(command[0]).name, "command-deadline.py")
+                self.assertEqual(values(command, "--seconds"), [timeout])
+                self.assertEqual(values(command, "--activity-file"), [log])
+                self.assertEqual(command[command.index("--") + 1:], [str(WATCH_RUNNER), *args])
+
+    def test_ios_dry_run_preserves_explicit_log_path(self) -> None:
+        log = "./-test results/ios.log"
+        result, command = dry_run("--log-file", log, "--test-plan", "DUNEUITests-PR",
+                                  "--only-testing", SMOKE)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(values(command, "-testPlan"), ["DUNEUITests-PR"])
+        self.assertEqual(values(command, "-only-testing"), [SMOKE])
+        self.assertEqual(values(dry_verify_command(result), "--log"), [log])
+
+    def test_watch_lock_preserves_original_options(self) -> None:
+        args = ("--no-regen", "--test-plan", "DUNEWatchUITests-PR",
+                "--log-file", "./-test results/watch.log")
+        result, commands = self.intercepted_run(WATCH_RUNNER, *args, DUNE_UI_WATCHDOG_ACTIVE="1")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(len(commands), 1)
+        self.assertEqual(Path(commands[0][0]).name, "simulator-test-lock.py")
+        self.assertEqual(commands[0][1:], [str(ROOT), "--", str(WATCH_RUNNER), *args])
+
+
 class RunnerArgvTests(unittest.TestCase):
     def test_explicit_simulator_dry_run_uses_exact_id_without_simulator_calls(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
