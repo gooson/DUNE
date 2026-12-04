@@ -288,6 +288,9 @@ enum TestDataSeeder {
         if !recordsOnly { seedBodyCompositionRecords(into: context) }
         seedInjuryRecords(into: context)
         seedHabitDefinitions(into: context)
+        if ProcessInfo.processInfo.arguments.contains("--ui-life-journal-fixture") {
+            seedJournalFixture(into: context)
+        }
         seedNotificationInbox(scenario: scenario)
         if ProcessInfo.processInfo.arguments.contains("--ui-hero-rhythm-fixtures") {
             seedHeroRhythmHistory(into: context)
@@ -779,6 +782,25 @@ enum TestDataSeeder {
             }
         }
 
+    }
+
+
+    @MainActor
+    private static func seedJournalFixture(into context: ModelContext) {
+        let today = Calendar.current.startOfDay(for: Date())
+        let date = min(Date(), today.addingTimeInterval(13 * 3600 + 12 * 60))
+        let walk = ExerciseRecord(date: date, exerciseType: "Walking", duration: 21 * 60,
+                                  isFromHealthKit: true, healthKitWorkoutID: "ui-journal-walk")
+        context.insert(walk)
+        let waterDescriptor = FetchDescriptor<HabitDefinition>(predicate: #Predicate { $0.name == "Water" })
+        guard let water = try? context.fetch(waterDescriptor).first,
+              let id = UUID(uuidString: "AC080773-7A2E-4689-928A-2B2F58F6BD93") else { return }
+        water.id = id
+        water.goalUnit = "mL"
+        water.goalValue = 2000
+        let log = HabitLog(date: today, value: 1250)
+        context.insert(log)
+        log.habitDefinition = water
     }
 
     private static func makeNotificationInsights(

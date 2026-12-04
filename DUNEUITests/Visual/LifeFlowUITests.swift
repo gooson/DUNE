@@ -34,6 +34,160 @@ final class LifeFlowUITests: SeededUITestBaseCase {
         }
     }
 
+    private func journalPinRow(named name: String) -> XCUIElement {
+        let rows = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH %@", "life-journal-pin-"))
+            .allElementsBoundByIndex
+        let matches = rows.filter { $0.label.contains(name) }
+        XCTAssertEqual(matches.count, 1, "The pin sheet should identify seeded habit \(name)")
+        return matches.first ?? app.descendants(matching: .any)["missing-journal-pin"].firstMatch
+    }
+
+    private func pinJournalHabit(_ name: String) -> String {
+        reveal("life-journal-pins").auditTap()
+        let pin = journalPinRow(named: name)
+        XCTAssertTrue(pin.waitForExistence(timeout: 5))
+        let quickID = pin.identifier.replacingOccurrences(of: "life-journal-pin-", with: "life-journal-quick-")
+        pin.auditTap()
+        app.buttons["life-journal-pins-save"].firstMatch.auditTap()
+        let quick = element(quickID)
+        XCTAssertTrue(quick.waitForExistence(timeout: 5))
+        return quickID
+    }
+
+    func testJournalPinManagementKeepsSelectionWhenReopened() {
+        navigateToLife()
+        capture("L01-Life-journal-root-unpinned")
+        let quickID = pinJournalHabit("Read")
+        XCTAssertTrue(element(quickID).exists)
+        capture("L01-Life-journal-root-pinned")
+        reveal("life-journal-pins").auditTap()
+        XCTAssertTrue(element(quickID.replacingOccurrences(of: "life-journal-quick-", with: "life-journal-pin-")).exists)
+        app.buttons["life-journal-pins-save"].firstMatch.auditTap()
+        XCTAssertTrue(reveal(quickID).exists, "Saving unchanged pins should retain the quick row")
+    }
+
+    func testJournalQuickRecordCheckKeepsThreeDistinctResults() {
+        navigateToLife()
+        let quickID = pinJournalHabit("Morning Stretch")
+        reveal(quickID).auditTap()
+        XCTAssertTrue(element("life-quick-record-hero").waitForExistence(timeout: 5))
+        XCTAssertTrue(element("life-quick-record-date").exists)
+        XCTAssertTrue(element("life-quick-record-result").exists)
+        XCTAssertFalse(element("life-quick-record-amount").exists,
+                       "Check habits should have no numeric input")
+        capture("L01-Life-journal-check-edit-existing")
+        app.buttons["Did not do"].firstMatch.auditTap()
+        XCTAssertFalse(element("life-quick-record-amount").exists)
+        app.buttons["life-quick-record-save"].firstMatch.auditTap()
+        XCTAssertTrue(element("life-quick-record-hero").waitForNonExistence(timeout: 5))
+        XCTAssertTrue(reveal(quickID).label.contains("Did not do"),
+                      "An explicit negative record should be visible on the pinned row")
+        capture("L01-Life-journal-check-did-not-do")
+
+        reveal(quickID).auditTap()
+        XCTAssertTrue(element("life-quick-record-result").waitForExistence(timeout: 5))
+        capture("L01-Life-journal-check-did-not-do-edit")
+        app.buttons["Not recorded"].firstMatch.auditTap()
+        app.buttons["life-quick-record-save"].firstMatch.auditTap()
+        XCTAssertTrue(element("life-quick-record-hero").waitForNonExistence(timeout: 5))
+        XCTAssertTrue(reveal(quickID).label.contains("Not recorded"),
+                      "Clearing a result should return to the empty state")
+        capture("L01-Life-journal-check-not-recorded")
+    }
+
+    func testJournalQuickRecordAmountAndSeededWorkoutEvidence() {
+        navigateToLife()
+        let quickID = pinJournalHabit("Read")
+        reveal(quickID).auditTap()
+        XCTAssertTrue(element("life-quick-record-hero").waitForExistence(timeout: 5))
+        app.buttons["Done"].firstMatch.auditTap()
+        XCTAssertTrue(element("life-quick-record-current-total").exists)
+        XCTAssertTrue(element("life-quick-record-entry-mode").exists)
+        let amount = app.textFields["life-quick-record-amount"].firstMatch
+        XCTAssertTrue(amount.waitForExistence(timeout: 5))
+        amount.auditTap()
+        amount.typeText("20")
+        capture("L01-Life-journal-duration-edit")
+        app.buttons["life-quick-record-save"].firstMatch.auditTap()
+        XCTAssertTrue(element("life-quick-record-hero").waitForNonExistence(timeout: 5))
+        capture("L01-Life-journal-duration-saved")
+
+        XCTAssertTrue(app.openLifeHabitActions(named: "Read", maxSwipes: 8))
+        app.buttons[AXID.lifeHabitActionHistory].firstMatch.auditTap()
+        XCTAssertTrue(waitForElement(AXID.lifeHabitHistoryScreen, timeout: 8).exists)
+        let historyRows = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH %@", "life-habit-history-row-"))
+            .allElementsBoundByIndex
+        func rowText(_ row: XCUIElement) -> String {
+            ([row.label] + row.staticTexts.allElementsBoundByIndex.map(\.label)).joined(separator: " ")
+        }
+        XCTAssertTrue(historyRows.contains { rowText($0).contains("20") },
+                      "History should include the newly saved 20-minute daily total")
+        XCTAssertTrue(historyRows.contains { rowText($0).contains("30") },
+                      "The seeded previous 30-minute record should remain intact")
+        capture("L05-Life-journal-duration-history")
+        XCTAssertTrue(app.dismissModalIfPresent(cancelIdentifiers: [AXID.lifeHabitHistoryClose]))
+
+        let auto = reveal("life-journal-auto")
+        XCTAssertTrue(auto.exists)
+        let workout = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH %@", "life-journal-workout-"))
+            .firstMatch
+        XCTAssertTrue(workout.waitForExistence(timeout: 5),
+                      "The seeded Bench Press workout should appear as automatic evidence")
+        XCTAssertTrue(workout.label.contains("DUNE"))
+        capture("L01-Life-journal-automatic-workout")
+    }
+
+    func testJournalExistingMilliliterTotalHealthSourceAndPinRelaunch() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments.append("--ui-life-journal-fixture")
+        launchApp(with: configuration)
+        navigateToLife()
+
+        reveal("life-journal-pins").auditTap()
+        let pin = journalPinRow(named: "Water")
+        XCTAssertTrue(pin.waitForExistence(timeout: 5))
+        if pin.value as? String == "1" { pin.auditTap() }
+        XCTAssertEqual(pin.value as? String, "0", "Start with the Water pin off")
+        pin.auditTap()
+        XCTAssertEqual(pin.value as? String, "1")
+        let quickID = pin.identifier.replacingOccurrences(of: "life-journal-pin-", with: "life-journal-quick-")
+        app.buttons["life-journal-pins-save"].firstMatch.auditTap()
+        XCTAssertTrue(reveal(quickID).exists)
+        capture("L01-Life-journal-milliliter-root")
+
+        reveal(quickID).auditTap()
+        let currentTotal = element("life-quick-record-current-total")
+        XCTAssertTrue(currentTotal.waitForExistence(timeout: 5))
+        let digits = currentTotal.label.filter(\.isNumber)
+        XCTAssertEqual(digits, "1250", "The seeded daily total should be 1,250 mL")
+        app.buttons["Set daily total"].firstMatch.auditTap()
+        let totalInput = app.textFields["life-quick-record-amount"].firstMatch
+        XCTAssertEqual(totalInput.value as? String, "1250")
+        capture("L01-Life-journal-milliliter-unchanged-edit")
+        app.buttons["life-quick-record-save"].firstMatch.auditTap()
+        XCTAssertTrue(element("life-quick-record-hero").waitForNonExistence(timeout: 5),
+                      "Saving an unchanged existing total should close the sheet")
+        XCTAssertTrue(reveal(quickID).label.contains("1,250"))
+        capture("L01-Life-journal-milliliter-unchanged-saved")
+
+        let healthWorkout = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH %@", "life-journal-workout-"))
+            .allElementsBoundByIndex.first { $0.label.contains("Apple Health") }
+        XCTAssertNotNil(healthWorkout, "The seeded Health walking workout should appear")
+        XCTAssertTrue(healthWorkout?.label.contains("21") == true,
+                      "The Health walking evidence should show 21 minutes")
+        capture("L01-Life-journal-health-walk-source")
+
+        launchApp(with: configuration)
+        navigateToLife()
+        XCTAssertTrue(reveal(quickID).exists,
+                      "The persisted Water UUID pin should survive an app relaunch")
+        capture("L01-Life-journal-milliliter-pin-relaunch")
+    }
+
     @discardableResult
     private func revealPastRecordControl(_ identifier: String) -> XCUIElement {
         let form = app.collectionViews.firstMatch
