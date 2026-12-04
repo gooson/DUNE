@@ -13,9 +13,10 @@ EXECUTED = re.compile(
 SWIFT_TESTING = re.compile(
     r"(?:[✔━✘\U0010105B\U00100882\U00100884]\s+)?Test run with (\d+) tests?(?: in \d+ suites?)? (passed|failed)\b"
 )
+SWIFT_RUN_START = re.compile(r"[◇\U001007C8]\s+Test run started\.$")
 SWIFT_INCOMPLETE = re.compile(
     r'''[➜\U0010065F]\s+Test (?:".*?"(?: \(aka '[^']*'\))?|[^"].*?) '''
-    r"(?:(?P<skipped>skipped)[.:]|was cancelled after )"
+    r'''(?:(?P<skipped>skipped)(?:\.|: (?:".*"|[^"]*))|was cancelled after \d.*)$'''
 )
 SWIFT_EVENT = re.compile(r"(?:^|\s)([◇✔━➜✘]|\u26a0\ufe0e?) (?:Test|Suite) (.+)$")
 SWIFT_ISSUE = re.compile(r" recorded an issue(?: at | with \d+ arguments?\b|:)")
@@ -64,6 +65,10 @@ def summarize(
                     # The Swift Testing total includes skipped and cancelled tests.
                     if count > swift_skips + swift_cancellations and match.group(2) == "passed":
                         has_pass = True
+                    swift_skips = 0
+                    swift_cancellations = 0
+                elif SWIFT_RUN_START.match(line):
+                    # A new run can follow an interrupted run without a summary.
                     swift_skips = 0
                     swift_cancellations = 0
                 elif incomplete := SWIFT_INCOMPLETE.match(line):
