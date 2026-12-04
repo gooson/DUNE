@@ -1,7 +1,9 @@
 ---
 topic: 실행기 신호 종료 코드
 date: 2026-12-04
-status: approved
+status: implemented
+category: plan
+tags: [python, subprocess, exit-status, watchdog]
 confidence: high
 related_solutions:
   - docs/solutions/testing/2026-12-03-current-simulator-lock-audit-profile.md
@@ -24,6 +26,12 @@ related_brainstorms: []
 | `docs/solutions/testing/2026-12-04-deadline-signal-status.md` | 재현·검증과 잠금 감사 호환성 기록 |
 
 두 반환 경로를 각각 변환하면 동일 처리가 반복된다. CLI 경계에서 한 번 변환하면 poll과 wait 결과에 동일하게 적용되고 중첩 실행의 양수 결과도 그대로 전달된다. 잠금 감사의 과거 해시와 출처·로그 검증은 유지한다. TODO #159의 모델 자산과 Duo #1011은 독립 범위다.
+
+## 구현 순서
+
+1. 실제 자식 프로세스로 직접·중첩 실행의 신호 종료 회귀를 재현한다.
+2. CLI 종료 지점에 변환을 추가하고 파일 내용과 mode를 대조해 잠금 감사 해시를 등록한다.
+3. 관련 계약과 dry-run을 실행하고 확인 방법을 해결책 문서에 기록한다.
 
 ## 검증 전략과 경계
 
