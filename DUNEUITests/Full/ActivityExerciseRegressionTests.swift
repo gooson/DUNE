@@ -404,9 +404,14 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
             XCTAssertTrue(scrollToWorkoutControl(control, maxSwipes: 10))
             app.buttons[control].firstMatch.auditTap()
         }
-        XCTAssertTrue(scrollToWorkoutControl(AXID.workoutSessionCompleteSet, maxSwipes: 10))
         let complete = app.buttons[AXID.workoutSessionCompleteSet].firstMatch
         XCTAssertTrue(complete.waitForExistence(timeout: 5) && complete.isEnabled)
+        // At normal text size Complete Set is a pinned sibling below the controls
+        // scroll. Only the compact accessibility layout puts it inside that scroll.
+        if !complete.isHittable || !app.windows.firstMatch.frame.contains(complete.frame) {
+            XCTAssertTrue(scrollToWorkoutControl(AXID.workoutSessionCompleteSet, maxSwipes: 10))
+        }
+        XCTAssertTrue(complete.isHittable && app.windows.firstMatch.frame.contains(complete.frame))
         complete.auditTap()
         let done = app.buttons[AXID.workoutSessionDone].firstMatch
         let controls = app.scrollViews["workout-session-controls"].firstMatch
@@ -5266,13 +5271,15 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
             XCTAssertTrue(activityTab.isSelected, "Opening planned exercise guidance must keep the Activity tab selected")
         }
 
+        // SwiftUI propagates the section identifier to its children; the first
+        // match can be a leaf. Scope row labels to the visible detail scroll.
         // The default bench fixture contains three completed sets of ten reps.
-        let lastSet = previous.staticTexts["Set 3"].firstMatch
+        let lastSet = detailScroll.staticTexts.matching(NSPredicate(format: "label == %@", "Set 3")).firstMatch
         XCTAssertTrue(lastSet.waitForExistence(timeout: 8), "The planned exercise should resolve its actual previous record")
         for _ in 0..<8 where !lastSet.isHittable { detailScroll.swipeUp(velocity: .slow) }
         XCTAssertTrue(lastSet.isHittable)
-        XCTAssertEqual(previous.staticTexts.matching(NSPredicate(format: "label == %@", "10 reps")).count, 3)
-        XCTAssertFalse(previous.staticTexts["No previous sets for this exercise"].exists)
+        XCTAssertEqual(detailScroll.staticTexts.matching(NSPredicate(format: "label == %@", "10 reps")).count, 3)
+        XCTAssertFalse(detailScroll.staticTexts.matching(NSPredicate(format: "label == %@", "No previous sets for this exercise")).firstMatch.exists)
         captureWorkoutNoteState("W15 planned exercise previous three completed sets")
 
         XCTAssertTrue(app.revealFullyVisible("workout-exercise-note-edit", in: detailScroll, maxMoves: 12))
@@ -5295,7 +5302,7 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         XCTAssertTrue(previous.waitForExistence(timeout: 8))
         XCTAssertTrue(app.revealFullyVisible("workout-exercise-note-value", in: detailScroll, maxMoves: 12))
         XCTAssertEqual(note.label, "Keep shoulders down in the next planned session")
-        XCTAssertTrue(previous.staticTexts["Set 3"].waitForExistence(timeout: 5))
+        XCTAssertTrue(lastSet.waitForExistence(timeout: 5))
         captureWorkoutNoteState("W15 reopened planned exercise retains note and previous sets")
     }
 
