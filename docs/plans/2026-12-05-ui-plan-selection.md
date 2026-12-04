@@ -1,7 +1,9 @@
 ---
 topic: UI 테스트 계획의 명시적 선택 확인
 date: 2026-12-05
-status: approved
+tags: [xctestplan, ui-testing, selected-tests, preflight]
+category: plan
+status: implemented
 confidence: high
 related_solutions: [2026-12-04-ui-suite-exclusion-preflight.md, 2026-12-04-ui-method-selectors.md]
 related_brainstorms: []
