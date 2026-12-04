@@ -549,6 +549,70 @@ class PipelineTests(unittest.TestCase):
         time.sleep(1.1)
         self.assertFalse(marker.exists())
 
+    def test_completed_command_rejects_active_descendant(self):
+        child = """
+import fcntl
+from pathlib import Path
+import sys
+import time
+
+with open(sys.argv[1], "w") as lock:
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    print("ready", flush=True)
+    release = Path(sys.argv[2])
+    deadline = time.monotonic() + 10
+    while not release.exists() and time.monotonic() < deadline:
+        time.sleep(0.01)
+"""
+        parent = """
+import subprocess
+import sys
+
+child = subprocess.Popen([sys.executable, "-c", *sys.argv[2:]],
+                         stdout=subprocess.PIPE, text=True)
+assert child.stdout.readline().strip() == "ready"
+child.stdout.close()
+sys.exit(int(sys.argv[1]))
+"""
+        for exit_code in (0, 7):
+            with self.subTest(exit_code=exit_code):
+                ident = f"completed-{exit_code}"
+                lock = self.root / ".codex-checks" / f"{ident}.lock"
+                release = lock.with_suffix(".release")
+                command = [sys.executable, "-c", parent, str(exit_code), child,
+                           str(lock), str(release)]
+                try:
+                    result = self.cli(*self.verify_args(ident=ident, command=command))
+                    self.assertEqual(result.returncode, 1, result.stderr)
+                    attempt = self.state(ident)["attempts"][-1]
+                    self.assertEqual((attempt["status"], attempt["exit_code"]), ("failed", exit_code))
+                    self.assertIn("process group was still active", attempt.get("reason", ""))
+                    self.assertIn(attempt["reason"], result.stderr)
+                    with lock.open() as fixture_lock:
+                        with self.assertRaises(BlockingIOError):
+                            fcntl.flock(fixture_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    check = self.cli(*self.verify_args("check", ident=ident, command=command))
+                    self.assertEqual(check.returncode, 1)
+                    self.assertIn("last check did not succeed", check.stderr)
+                    blocked = self.cli(*self.verify_args(ident=f"next-{exit_code}"))
+                    self.assertEqual(blocked.returncode, 1)
+                    self.assertIn(f"completed check still has a live process group: {ident}",
+                                  blocked.stderr)
+                finally:
+                    release.touch()
+                deadline = time.monotonic() + 3
+                while True:
+                    try:
+                        os.killpg(attempt["child_pgid"], 0)
+                    except ProcessLookupError:
+                        break
+                    if time.monotonic() >= deadline:
+                        self.fail("fixture process group did not exit after release")
+                    time.sleep(0.01)
+                next_run = self.cli(*self.verify_args(ident=f"next-{exit_code}"))
+                self.assertEqual(next_run.returncode, 0, next_run.stderr)
+                self.assertNotIn("pending_group_exit", self.state(ident)["attempts"][-1])
+
     def test_concurrent_duplicate_rejected(self):
         sleeper = [sys.executable, "-c", "import time; time.sleep(1)"]
         args = self.verify_args(command=sleeper)
