@@ -32,7 +32,7 @@ Codex `/run`의 전체 UI 실행 요구가 문서·도구 변경에도 적용돼
 | 매핑된 앱 기능 | 관련 UI suite와 smoke 합집합 |
 | 공유 코드·미매핑 변경 | 영향 플랫폼 full |
 
-`python3 scripts/plan-ui-tests.py --base main`은 merge-base부터 현재 tracked/untracked 변경을 확인하고 이유와 argv를 출력한다.
+`python3 scripts/plan-ui-tests.py --base main`은 merge-base → HEAD, HEAD → 인덱스, 인덱스 → 작업 파일 및 untracked 변경을 확인하고 이유와 argv를 출력한다.
 rename은 이전/새 경로 모두 포함한다. 출력은 권고이며 테스트 실행이나 커버리지 인증이 아니다.
 호출부·새 동작·실행 환경의 영향은 리뷰로 확인하고 범위를 상향한다.
 
@@ -42,7 +42,7 @@ rename은 이전/새 경로 모두 포함한다. 출력은 권고이며 테스�
 클래스별 하나 이상의 성공 증거를 검사하며 모든 메서드의 완전 실행을 인증하는 도구는 아니다.
 
 PR CI도 도구 전용 변경이면 계약 검사만 실행한다. workflow 면제는 기존 iOS/watch 실행 job 본문과
-전역 env/defaults가 merge-base와 동일한 경우로 제한한다. 실행 명령·환경이 바뀌면 UI 검증을 유지한다.
+전역 env/defaults가 merge-base, HEAD, 인덱스, 작업 파일에서 모두 동일한 경우로 제한한다. 실행 명령·환경이 바뀌면 UI 검증을 유지한다. [Git 상태별 변경 보존](2026-12-04-ui-plan-index.md)
 기존 PR smoke와 nightly 전체 회귀의 실행 내용은 유지한다.
 
 Codex 정책은 `.codex/skill-compat.md` 및 `AGENTS.md`에 반영한다. `.claude/**`는 변경하지 않는다.

@@ -3,7 +3,7 @@ topic: ui-plan-index
 tags: [ui-test, git-index, codex, python]
 date: 2026-12-04
 category: plan
-status: approved
+status: implemented
 confidence: high
 related_solutions: [docs/solutions/testing/2026-09-27-change-aware-ui-gate.md]
 ---
