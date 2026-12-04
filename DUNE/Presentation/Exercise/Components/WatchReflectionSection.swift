@@ -112,6 +112,9 @@ struct WatchReflectionSection: View {
         guard isEditing else { return }
         do {
             let context = ModelContext(modelContext.container)
+            // Opening an editor initializes the field and must preserve a previously submitted draft.
+            let existing = try draft(in: context)
+            guard value != (existing?.text ?? originalMemo) else { return }
             try stage(value, submitted: false, in: context)
             try context.save()
         } catch { failure = error.localizedDescription }

@@ -55,6 +55,12 @@ struct WorkoutNoteSection: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.md))
         .task(id: exerciseID) { reload(); displayedReflection = record?.memo ?? reflection }
+        .onChange(of: record?.memo) { _, latest in
+            displayedReflection = latest ?? reflection
+        }
+        .onChange(of: reflection) { _, latest in
+            if record == nil { displayedReflection = latest }
+        }
         .sheet(isPresented: $editing) {
             if let exerciseID {
                 WorkoutExerciseNoteEditor(exerciseID: exerciseID) { reload() }

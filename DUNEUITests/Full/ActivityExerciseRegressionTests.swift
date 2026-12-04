@@ -249,6 +249,14 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         captureWorkoutNoteState("W10 reusable note and session reflection before save")
         XCTAssertTrue(revealWorkoutNoteControl(AXID.workoutCompletionDone, maxSwipes: 10))
         app.buttons[AXID.workoutCompletionDone].firstMatch.auditTap()
+        XCTAssertTrue(app.descendants(matching: .any)["workout-notes-result"].firstMatch.waitForExistence(timeout: 8))
+        assertWorkoutNoteText("workout-notes-result-note-\(Fixture.benchPressID)", equals: "Keep feet planted and brace")
+        assertWorkoutNoteText("workout-notes-result-reflection", equals: "Last set felt steady")
+        XCTAssertTrue(app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@", "workout-notes-result-record-"
+        )).firstMatch.exists)
+        captureWorkoutNoteState("Saved exercise note and session reflection result")
+        app.buttons["workout-notes-result-close"].firstMatch.auditTap()
         openSavedWorkoutNoteDetail()
         assertWorkoutNoteText("workout-exercise-note-value", equals: "Keep feet planted and brace")
         assertWorkoutNoteText("workout-reflection-value", equals: "Last set felt steady")
@@ -285,6 +293,11 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         captureWorkoutNoteState("W10 reflection draft before explicit skip")
         XCTAssertTrue(revealWorkoutNoteControl("workout-reflection-skip", maxSwipes: 10))
         app.buttons["workout-reflection-skip"].firstMatch.auditTap()
+        XCTAssertTrue(app.descendants(matching: .any)["workout-notes-result"].firstMatch.waitForExistence(timeout: 8))
+        assertWorkoutNoteText("workout-notes-result-note-\(Fixture.benchPressID)", equals: "Pause at the bottom")
+        assertWorkoutNoteText("workout-notes-result-reflection", equals: "No reflection recorded")
+        captureWorkoutNoteState("Saved exercise note and skipped reflection result")
+        app.buttons["workout-notes-result-close"].firstMatch.auditTap()
         openSavedWorkoutNoteDetail()
         assertWorkoutNoteText("workout-exercise-note-value", equals: "Pause at the bottom")
         assertWorkoutNoteText("workout-reflection-value", equals: "No reflection recorded")
@@ -5284,6 +5297,30 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         XCTAssertEqual(note.label, "Keep shoulders down in the next planned session")
         XCTAssertTrue(previous.staticTexts["Set 3"].waitForExistence(timeout: 5))
         captureWorkoutNoteState("W15 reopened planned exercise retains note and previous sets")
+    }
+
+    func testPlannedRoutineExerciseDetailUsesWorkoutPreparation() throws {
+        var configuration = launchConfiguration
+        configuration.additionalArguments += [
+            "--ui-reset-weekly-workout-plan", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"
+        ]
+        launchApp(with: configuration)
+        openTemplateList()
+        XCTAssertTrue(app.waitAndTapToolbarAction("workout-weekly-plan-open"))
+        let templateList = app.scrollViews["weekly-plan-template-list"].firstMatch
+        XCTAssertTrue(templateList.waitForExistence(timeout: 5))
+        let routine = "weekly-plan-routine-strength30"
+        XCTAssertTrue(app.revealFullyVisible(routine, in: templateList, maxMoves: 16))
+        app.buttons[routine].firstMatch.auditTap()
+
+        let exercise = "weekly-plan-exercise-detail-bodyweight-squat"
+        XCTAssertTrue(app.revealFullyVisible(exercise, in: templateList, maxMoves: 16))
+        app.buttons[exercise].firstMatch.auditTap()
+        XCTAssertTrue(app.buttons["planned-exercise-prepare"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["planned-exercise-start"].firstMatch.exists)
+        app.buttons["planned-exercise-prepare"].firstMatch.auditTap()
+        XCTAssertTrue(app.buttons["workout-menu-checkin"].firstMatch.waitForExistence(timeout: 5),
+                      "Planned routine exercise detail must pass through the same preparation and check-in screen")
     }
 
     func testWeeklyPlanAssignsTemplateToSelectedDay() throws {

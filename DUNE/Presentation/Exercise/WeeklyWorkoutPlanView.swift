@@ -86,13 +86,13 @@ struct WeeklyWorkoutPlanView: View {
                                 if entry.isCompleted { Image(systemName: "checkmark.circle.fill").foregroundStyle(.green) }
                             }
                             if let onStartRoutine, !entry.isCompleted {
-                                plannedExerciseNotes(for: routine.exerciseIDs) {
-                                    onStartRoutine(routine, entry.id)
-                                }
+                                plannedExerciseNotes(
+                                    for: routine.exerciseIDs,
+                                    onStart: { onStartRoutine(routine, entry.id) },
+                                    routinePreparation: { plannedRoutinePreparation(routine, entryID: entry.id, onStart: onStartRoutine) }
+                                )
                                 NavigationLink {
-                                    WorkoutReadyView(routine: routine, readiness: readiness, planEntryID: entry.id) { selected, _ in
-                                        onStartRoutine(selected, entry.id)
-                                    }
+                                    plannedRoutinePreparation(routine, entryID: entry.id, onStart: onStartRoutine)
                                 } label: {
                                     Label("Prepare Workout", systemImage: "play.fill")
                                 }
@@ -108,10 +108,10 @@ struct WeeklyWorkoutPlanView: View {
                                     }
                                     .accessibilityIdentifier("weekly-plan-selected-template")
                                 } else {
-                                    plannedExerciseNotes(for: template.exerciseEntries.map(\.exerciseDefinitionID)) {
+                                    plannedExerciseNotes(for: template.exerciseEntries.map(\.exerciseDefinitionID), onStart: {
                                         if let onStartPlannedTemplate { onStartPlannedTemplate(template, entry.id) }
                                         else { onStartTemplate(template) }
-                                    }
+                                    })
                                     Button {
                                         if let onStartPlannedTemplate {
                                             onStartPlannedTemplate(template, entry.id)
@@ -184,7 +184,11 @@ struct WeeklyWorkoutPlanView: View {
     }
 
     @ViewBuilder
-    private func plannedExerciseNotes(for exerciseIDs: [String], onStart: @escaping () -> Void) -> some View {
+    private func plannedExerciseNotes(
+        for exerciseIDs: [String],
+        onStart: @escaping () -> Void,
+        routinePreparation: (() -> WorkoutReadyView)? = nil
+    ) -> some View {
         let orderedIDs = exerciseIDs.reduce(into: [String]()) { ids, id in
             if !ids.contains(id) { ids.append(id) }
         }
@@ -200,7 +204,9 @@ struct WeeklyWorkoutPlanView: View {
                                 return $0.id.uuidString < $1.id.uuidString
                             }
                         NavigationLink {
-                            PlannedExerciseNoteDetailView(exercise: exercise, onStart: onStart)
+                            PlannedExerciseNoteDetailView(
+                                exercise: exercise, onStart: onStart, routinePreparation: routinePreparation
+                            )
                         } label: {
                             VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
                                 Text(exercise.localizedName).font(.subheadline.weight(.medium))
@@ -214,6 +220,16 @@ struct WeeklyWorkoutPlanView: View {
                 }
             }
             .padding(.vertical, DS.Spacing.sm)
+        }
+    }
+
+    private func plannedRoutinePreparation(
+        _ routine: WorkoutMenuRoutine,
+        entryID: UUID,
+        onStart: @escaping (WorkoutMenuRoutine, UUID) -> Void
+    ) -> WorkoutReadyView {
+        WorkoutReadyView(routine: routine, readiness: readiness, planEntryID: entryID) { selected, _ in
+            onStart(selected, entryID)
         }
     }
 
@@ -255,6 +271,7 @@ struct WeeklyWorkoutPlanView: View {
 private struct PlannedExerciseNoteDetailView: View {
     let exercise: ExerciseDefinition
     let onStart: () -> Void
+    let routinePreparation: (() -> WorkoutReadyView)?
 
     @Environment(\.modelContext) private var modelContext
     @State private var previous: ExerciseRecord?
@@ -278,9 +295,18 @@ private struct PlannedExerciseNoteDetailView: View {
                     }
                 }
                 .accessibilityIdentifier("planned-exercise-previous-workout")
-                Button("Start Planned Workout", action: onStart)
-                    .buttonStyle(.borderedProminent)
-                    .accessibilityIdentifier("planned-exercise-start")
+                if let routinePreparation {
+                    NavigationLink {
+                        routinePreparation()
+                    } label: {
+                        Text("Prepare Workout")
+                    }
+                    .accessibilityIdentifier("planned-exercise-prepare")
+                } else {
+                    Button("Start Planned Workout", action: onStart)
+                        .buttonStyle(.borderedProminent)
+                        .accessibilityIdentifier("planned-exercise-start")
+                }
             }
             .padding(DS.Spacing.lg)
         }

@@ -10,8 +10,34 @@ struct WorkoutPRAchievement: Sendable, Identifiable {
     let previousValue: Double?
 }
 
+private struct SavedWorkoutDetailLink: View {
+    @Query private var savedRecords: [ExerciseRecord]
+
+    init(recordID: UUID) {
+        _savedRecords = Query(filter: #Predicate<ExerciseRecord> { $0.id == recordID })
+    }
+
+    var body: some View {
+        if let record = savedRecords.first {
+            ExerciseSessionDetailView(record: record)
+        } else {
+            ContentUnavailableView("Workout unavailable", systemImage: "figure.strengthtraining.traditional")
+        }
+    }
+}
+
 /// Sheet displayed after saving a workout with effort input and share option.
 struct WorkoutCompletionSheet: View {
+    private struct SavedResult {
+        struct ExerciseNote: Identifiable {
+            let id: String
+            let name: String
+            let text: String
+        }
+        let exerciseNotes: [ExerciseNote]
+        let reflection: String
+    }
+
     let shareImage: UIImage?
     let exerciseName: String
     let setCount: Int
@@ -47,6 +73,7 @@ struct WorkoutCompletionSheet: View {
     @State private var reflectionBaselines: [UUID: String] = [:]
     @State private var notesLoaded = false
     @State private var noteError: String?
+    @State private var savedResult: SavedResult?
     @Environment(\.modelContext) private var modelContext
     @Environment(\.appTheme) private var theme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -54,6 +81,9 @@ struct WorkoutCompletionSheet: View {
     var body: some View {
         NavigationStack {
             ScrollView {
+                if let savedResult {
+                    savedResultContent(savedResult)
+                } else {
                 VStack(spacing: DS.Spacing.xl) {
                     // Celebration header
                     VStack(spacing: DS.Spacing.md) {
@@ -144,18 +174,21 @@ struct WorkoutCompletionSheet: View {
                 }
                 .frame(maxWidth: 640)
                 .frame(maxWidth: .infinity)
+                }
             }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button {
-                        closeWithoutNotes()
+                        if savedResult != nil { onDismiss(effort) }
+                        else { closeWithoutNotes() }
                     } label: {
                         Image(systemName: "xmark.circle.fill")
                             .foregroundStyle(DS.Color.textSecondary)
                     }
-                    .accessibilityLabel("Close without saving notes")
-                    .accessibilityIdentifier("workout-completion-close-without-notes")
+                    .accessibilityLabel(savedResult == nil ? "Close without saving notes" : "Close")
+                    .accessibilityIdentifier(savedResult == nil
+                        ? "workout-completion-close-without-notes" : "workout-notes-result-toolbar-close")
                 }
             }
             .task { loadNotes() }
@@ -177,9 +210,54 @@ struct WorkoutCompletionSheet: View {
         .background { SheetWaveBackground() }
     }
 
+    private func savedResultContent(_ result: SavedResult) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.lg) {
+            Label("Workout Notes Saved", systemImage: "checkmark.circle.fill")
+                .font(.title2.weight(.bold))
+                .foregroundStyle(DS.Color.activity)
+            if !result.exerciseNotes.isEmpty {
+                VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                    Text("Exercise Notes").font(.headline)
+                    Text("Shown next time you do this exercise")
+                        .font(.caption).foregroundStyle(.secondary)
+                    ForEach(result.exerciseNotes) { note in
+                        VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                            Text(note.name).font(.subheadline.weight(.semibold))
+                            Text(note.text)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .accessibilityIdentifier("workout-notes-result-note-\(note.id)")
+                        }
+                    }
+                }
+            }
+            VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                Text("Workout Reflection").font(.headline)
+                Text("Only for this workout").font(.caption).foregroundStyle(.secondary)
+                Text(result.reflection.isEmpty ? String(localized: "No reflection recorded") : result.reflection)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("workout-notes-result-reflection")
+            }
+            ForEach(records, id: \.id) { record in
+                NavigationLink {
+                    SavedWorkoutDetailLink(recordID: record.id)
+                } label: {
+                    Label(record.exerciseType, systemImage: "arrow.up.right.square")
+                }
+                .accessibilityIdentifier("workout-notes-result-record-\(record.id.uuidString)")
+            }
+            Button("Close") { onDismiss(effort) }
+                .buttonStyle(.borderedProminent)
+                .accessibilityIdentifier("workout-notes-result-close")
+        }
+        .padding(DS.Spacing.lg)
+        .frame(maxWidth: 640, alignment: .leading)
+        .frame(maxWidth: .infinity)
+        .accessibilityIdentifier("workout-notes-result")
+    }
+
     private var notesSection: some View {
         VStack(alignment: .leading, spacing: DS.Spacing.md) {
-            ForEach(records, id: \.id) { record in
+            ForEach(noteRecords, id: \.id) { record in
                 VStack(alignment: .leading, spacing: DS.Spacing.sm) {
                     Text(record.exerciseType).font(.headline)
                     if let exerciseID = record.exerciseDefinitionID, !exerciseID.isEmpty {
@@ -201,6 +279,14 @@ struct WorkoutCompletionSheet: View {
                 .accessibilityIdentifier("workout-completion-reflection")
         }
         .padding(.horizontal, DS.Spacing.lg)
+    }
+
+    private var noteRecords: [ExerciseRecord] {
+        records.reduce(into: [ExerciseRecord]()) { selected, record in
+            guard let exerciseID = record.exerciseDefinitionID, !exerciseID.isEmpty,
+                  !selected.contains(where: { $0.exerciseDefinitionID == exerciseID }) else { return }
+            selected.append(record)
+        }
     }
 
     private func loadNotes() {
@@ -245,6 +331,8 @@ struct WorkoutCompletionSheet: View {
                 }
             }
             let normalizedReflection = WorkoutNotePolicy.normalized(reflection)
+            let reflectionChanged = !skipReflection && !normalizedReflection.isEmpty
+                && records.contains { normalizedReflection != reflectionBaselines[$0.id] }
             if !skipReflection && !normalizedReflection.isEmpty {
                 for record in records where normalizedReflection != reflectionBaselines[record.id] {
                     let recordID = record.id
@@ -260,11 +348,28 @@ struct WorkoutCompletionSheet: View {
                     editable.memo = normalizedReflection
                 }
             }
+            let result: SavedResult?
+            if !changedNoteIDs.isEmpty || reflectionChanged {
+                let savedNotes = try noteRecords.compactMap { record -> SavedResult.ExerciseNote? in
+                    guard let id = record.exerciseDefinitionID,
+                          let text = try ExerciseNoteRecord.latest(for: id, in: editContext)?.text,
+                          !text.isEmpty else { return nil }
+                    return SavedResult.ExerciseNote(id: id, name: record.exerciseType, text: text)
+                }
+                let firstRecordID = records.first?.id
+                let savedReflection: String
+                if let firstRecordID {
+                    let query = FetchDescriptor<ExerciseRecord>(predicate: #Predicate { $0.id == firstRecordID })
+                    savedReflection = try editContext.fetch(query).first?.memo ?? ""
+                } else { savedReflection = "" }
+                result = SavedResult(exerciseNotes: savedNotes, reflection: savedReflection)
+            } else { result = nil }
             try editContext.save()
             if !changedNoteIDs.isEmpty {
                 WatchSessionManager.shared.syncExerciseLibraryToWatch(using: modelContext.container)
             }
-            onDismiss(effort)
+            if let result { savedResult = result }
+            else { onDismiss(effort) }
         } catch {
             noteError = error.localizedDescription
         }
