@@ -853,6 +853,101 @@ struct AppOwnedBackupTests {
 }
 
 extension AppOwnedBackupTests {
+    @Test func workoutNotesRoundTripAndRepeatedRestoreIsIdempotent() throws {
+        let source = try Device(), destination = try Device()
+        defer { source.clean(); destination.clean() }
+        let workout = ExerciseRecord(exerciseType: "Squat", memo: "Felt steady today")
+        source.context.insert(workout)
+        try ExerciseNoteRecord.set("Brace before each rep", for: "squat", in: source.context)
+        let pending = PendingWorkoutReflection()
+        pending.healthKitWorkoutID = UUID().uuidString
+        pending.text = "Offline session reflection"
+        pending.isSubmitted = true
+        source.context.insert(pending)
+        try source.context.save()
+        let archive = try AppOwnedBackup.encode(from: source.context, defaults: source.defaults)
+        for expectedInsertions in [3, 0] {
+            let restored = try AppOwnedBackup.restore(archive, into: destination.context, defaults: destination.defaults)
+            #expect(restored.insertedRowCount == expectedInsertions)
+            let read = ModelContext(destination.container)
+            #expect(try read.fetch(FetchDescriptor<ExerciseRecord>()).first?.memo == "Felt steady today")
+            #expect(try ExerciseNoteRecord.latest(for: "squat", in: read)?.text == "Brace before each rep")
+            let restoredPending = try #require(read.fetch(FetchDescriptor<PendingWorkoutReflection>()).first)
+            #expect(restoredPending.id == pending.id && restoredPending.healthKitWorkoutID == pending.healthKitWorkoutID)
+            #expect(restoredPending.text == "Offline session reflection" && restoredPending.isSubmitted)
+        }
+    }
+
+    @Test func restoresPreV21ArchiveWithoutNoteTables() throws {
+        let source = try Device(), destination = try Device()
+        defer { source.clean(); destination.clean() }
+        source.context.insert(ExerciseRecord(exerciseType: "Squat", memo: "Existing session reflection"))
+        try source.context.save()
+        var archive = try object(AppOwnedBackup.encode(from: source.context, defaults: source.defaults))
+        var tables = try #require(archive["tables"] as? [String: [[String: Any]]])
+        tables.removeValue(forKey: "ExerciseNoteRecord")
+        tables.removeValue(forKey: "PendingWorkoutReflection")
+        archive["tables"] = tables
+        let legacy = try binary(archive)
+        for expectedInsertions in [1, 0] {
+            let result = try AppOwnedBackup.restore(legacy, into: destination.context, defaults: destination.defaults)
+            #expect(result.insertedRowCount == expectedInsertions)
+        }
+        let read = ModelContext(destination.container)
+        #expect(try read.fetch(FetchDescriptor<ExerciseRecord>()).first?.memo == "Existing session reflection")
+        #expect(try read.fetchCount(FetchDescriptor<ExerciseNoteRecord>()) == 0)
+        #expect(try read.fetchCount(FetchDescriptor<PendingWorkoutReflection>()) == 0)
+    }
+
+    @Test func noteArchiveCompatibilityStillRejectsMissingOrUnknownTables() throws {
+        let source = try Device(), destination = try Device()
+        defer { source.clean(); destination.clean() }
+        let original = try object(AppOwnedBackup.encode(from: source.context, defaults: source.defaults))
+        let originalTables = try #require(original["tables"] as? [String: [[String: Any]]])
+        for missing in ["ExerciseNoteRecord", "PendingWorkoutReflection", "ExerciseRecord"] {
+            var archive = original
+            var tables = originalTables
+            tables.removeValue(forKey: missing)
+            archive["tables"] = tables
+            #expect(throws: AppOwnedBackup.Failure.invalidArchive) {
+                try AppOwnedBackup.restore(binary(archive), into: destination.context, defaults: destination.defaults)
+            }
+        }
+        var unknown = original
+        var tables = originalTables
+        tables["FutureNotes"] = []
+        unknown["tables"] = tables
+        #expect(throws: AppOwnedBackup.Failure.invalidArchive) {
+            try AppOwnedBackup.restore(binary(unknown), into: destination.context, defaults: destination.defaults)
+        }
+        #expect(try destination.context.fetchCount(FetchDescriptor<ExerciseNoteRecord>()) == 0)
+    }
+
+    @Test func malformedNoteArchiveRollsBackWithoutImportingWorkouts() throws {
+        let source = try Device(), destination = try Device()
+        defer { source.clean(); destination.clean() }
+        source.context.insert(ExerciseRecord(exerciseType: "Squat", memo: "Keep private"))
+        try ExerciseNoteRecord.set("Guidance", for: "squat", in: source.context)
+        try source.context.save()
+        let original = try object(AppOwnedBackup.encode(from: source.context, defaults: source.defaults))
+        let originalTables = try #require(original["tables"] as? [String: [[String: Any]]])
+        for (field, invalidValue) in [("exerciseDefinitionID", " \n "), ("text", String(repeating: "가", count: 501))] {
+            var archive = original
+            var tables = originalTables
+            var row = try #require(tables["ExerciseNoteRecord"]?.first)
+            var fields = try #require(row["fields"] as? [String: Data])
+            fields[field] = try JSONEncoder().encode(invalidValue)
+            row["fields"] = fields
+            tables["ExerciseNoteRecord"] = [row]
+            archive["tables"] = tables
+            #expect(throws: AppOwnedBackup.Failure.invalidArchive) {
+                try AppOwnedBackup.restore(binary(archive), into: destination.context, defaults: destination.defaults)
+            }
+            #expect(try destination.context.fetchCount(FetchDescriptor<ExerciseRecord>()) == 0)
+            #expect(try destination.context.fetchCount(FetchDescriptor<ExerciseNoteRecord>()) == 0)
+        }
+    }
+
     @Test func readsVersionOneHourlyDateOnlyIdentityAndRepeatsWithoutDuplicates() throws {
         let source = try Device(), destination = try Device()
         defer { source.clean(); destination.clean() }

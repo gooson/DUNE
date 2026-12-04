@@ -975,8 +975,9 @@ struct DUNEApp: App {
                     if includesEffortEdit {
                         existing.rpe = update.rpe
                         existing.effortSourceRaw = update.effortSourceRaw
-                        try context.save()
                     }
+                    try PendingWorkoutReflection.promote(to: existing, in: context)
+                    if context.hasChanges { try context.save() }
                     return true
                 }
             }
@@ -1092,6 +1093,7 @@ struct DUNEApp: App {
             }
         }
         do {
+            try PendingWorkoutReflection.promote(to: record, in: context)
             try context.save()
             AppLogger.data.debug("[WatchSync] Saved ExerciseRecord from Watch: \(update.exerciseName) with \(workoutSets.count) sets")
             return true

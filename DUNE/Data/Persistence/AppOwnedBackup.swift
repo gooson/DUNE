@@ -520,7 +520,7 @@ enum AppOwnedBackup {
         customExerciseTable, workoutTemplateTable, injuryRecordTable,
         habitDefinitionTable, habitLogTable, userCategoryTable,
         exerciseDefaultRecordTable, hourlyScoreSnapshotTable, postureAssessmentRecordTable,
-        workoutLocationRecordTable,
+        workoutLocationRecordTable, exerciseNoteRecordTable, pendingWorkoutReflectionTable,
     ]
 
     private static let exerciseRecordTable = Table("ExerciseRecord", create: { _ in ExerciseRecord() },
@@ -736,6 +736,24 @@ enum AppOwnedBackup {
           .init("payloadData", \.payloadData),
           .init("updatedAt", \.updatedAt),
       ])
+
+    private static let exerciseNoteRecordTable = Table("ExerciseNoteRecord", create: { row in
+        try ExerciseNoteRecord(exerciseDefinitionID: defaultDefinitionID(in: row))
+    }, identity: { $0.id.uuidString }, fields: [
+        .init("id", \.id),
+        .init("exerciseDefinitionID", \.exerciseDefinitionID),
+        .init("text", \.text),
+        .init("updatedAt", \.updatedAt),
+    ])
+
+    private static let pendingWorkoutReflectionTable = Table("PendingWorkoutReflection", create: { _ in
+        PendingWorkoutReflection()
+    }, identity: { $0.id.uuidString }, fields: [
+        .init("id", \.id),
+        .init("healthKitWorkoutID", \.healthKitWorkoutID),
+        .init("text", \.text),
+        .init("isSubmitted", \.isSubmitted),
+    ])
 
     /// Only portable choices; permissions, sync consent, account identifiers and credentials are device-local.
     private struct Settings: Codable, Equatable {
@@ -1079,6 +1097,20 @@ enum AppOwnedBackup {
 
     private static func validateReferences(_ result: [String: [Row]]) throws {
         for row in result["ExerciseDefaultRecord", default: []] { _ = try defaultDefinitionID(in: row) }
+        for row in result["ExerciseNoteRecord", default: []] {
+            let identifier = try defaultDefinitionID(in: row)
+            guard !identifier.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                  let bytes = row.fields["text"],
+                  try JSONDecoder().decode(String.self, from: bytes).count <= WorkoutNotePolicy.maximumLength
+            else { throw Failure.invalidArchive }
+        }
+        for row in result["PendingWorkoutReflection", default: []] {
+            guard let identifierBytes = row.fields["healthKitWorkoutID"],
+                  let textBytes = row.fields["text"],
+                  UUID(uuidString: try JSONDecoder().decode(String.self, from: identifierBytes)) != nil,
+                  try JSONDecoder().decode(String.self, from: textBytes).count <= WorkoutNotePolicy.maximumLength
+            else { throw Failure.invalidArchive }
+        }
         // Each archive is self-contained, even when the destination already has additional rows.
         let workouts = Set(result["ExerciseRecord", default: []].map(\.identity))
         let habits = Set(result["HabitDefinition", default: []].map(\.identity))
@@ -1171,14 +1203,21 @@ enum AppOwnedBackup {
         guard !destination.hasChanges else { throw Failure.unsavedChanges }
         let archive = try PropertyListDecoder().decode(Archive.self, from: data)
         guard archive.version == 1 else { throw Failure.unsupportedVersion }
-        guard Set(archive.tables.keys) == Set(tables.map(\.name)) else { throw Failure.invalidArchive }
-        try validateReferences(archive.tables)
+        let expectedTables = Set(tables.map(\.name))
+        let archivedTables = Set(archive.tables.keys)
+        // V20 archives predate both note entities. No other absent or unknown table is accepted.
+        guard archivedTables == expectedTables
+                || archivedTables == expectedTables.subtracting(["ExerciseNoteRecord", "PendingWorkoutReflection"])
+        else { throw Failure.invalidArchive }
+        var incomingTables = archive.tables
+        incomingTables["ExerciseNoteRecord"] = incomingTables["ExerciseNoteRecord"] ?? []
+        incomingTables["PendingWorkoutReflection"] = incomingTables["PendingWorkoutReflection"] ?? []
+        try validateReferences(incomingTables)
         try archive.preferences.validate()
 
         let context = ModelContext(destination.container)
         context.autosaveEnabled = false
         defer { if context.hasChanges { context.rollback() } }
-        var incomingTables = archive.tables
         let hourTable = "HourlyScoreSnapshot"
         let incomingHours = try HourlyStamp.archiveRows(incomingTables[hourTable, default: []], writing: false)
         incomingTables[hourTable] = incomingHours
