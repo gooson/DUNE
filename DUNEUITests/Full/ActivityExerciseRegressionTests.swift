@@ -413,11 +413,18 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         }
         XCTAssertTrue(complete.isHittable && app.windows.firstMatch.frame.contains(complete.frame))
         complete.auditTap()
-        let done = app.buttons[AXID.workoutSessionDone].firstMatch
-        let controls = app.scrollViews["workout-session-controls"].firstMatch
-        for _ in 0..<8 where !(done.exists && done.isHittable) { controls.swipeDown(velocity: .slow) }
-        XCTAssertTrue(done.waitForExistence(timeout: 8) && waitForEnabled(done, timeout: 8) && done.isHittable)
-        done.auditTap()
+        let lastSet = app.scrollViews["workout-session-last-set-sheet"].firstMatch
+        if lastSet.waitForExistence(timeout: 5) {
+            let finish = app.buttons["workout-session-finish"].firstMatch
+            XCTAssertTrue(finish.waitForExistence(timeout: 5) && finish.isHittable)
+            finish.auditTap()
+        } else {
+            let done = app.buttons[AXID.workoutSessionDone].firstMatch
+            let controls = app.scrollViews["workout-session-controls"].firstMatch
+            for _ in 0..<8 where !(done.exists && done.isHittable) { controls.swipeDown(velocity: .slow) }
+            XCTAssertTrue(done.waitForExistence(timeout: 8) && waitForEnabled(done, timeout: 8) && done.isHittable)
+            done.auditTap()
+        }
         XCTAssertTrue(app.descendants(matching: .any)[AXID.workoutCompletionSheet].firstMatch.waitForExistence(timeout: 10))
         captureWorkoutNoteState("W10 completed real workout before notes")
     }
