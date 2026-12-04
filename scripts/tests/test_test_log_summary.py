@@ -84,6 +84,47 @@ class TestLogSummaryTests(unittest.TestCase):
         self.assertNotIn("failed sign-in", summary)
         self.assertNotIn("Known.swift", summary)
 
+    def test_sf_symbol_failure_keeps_source_location_in_cli_summary(self) -> None:
+        issue = (
+            "\U00100884  Test retry() recorded an issue at RetryTests.swift:42:5: "
+            "Expectation failed: attempts == 2"
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            log = Path(directory) / "xcodebuild.log"
+            log.write_text(
+                f"2026-12-05T00:00:00Z {issue}\n"
+                "\U00100884  Suite Retry failed after 0.001 seconds with 1 issue.\n"
+                "\U00100884  Test run with 1 test in 1 suite failed after 0.001 seconds with 1 issue.\n",
+                encoding="utf-8",
+            )
+            result = subprocess.run(
+                [sys.executable, str(HELPER), str(log), "65", "iOS unit tests", "--require-pass"],
+                capture_output=True, text=True, check=True,
+            )
+
+        self.assertIn("iOS unit tests: failed (exit 65)", result.stdout)
+        self.assertIn("Last reported test count: 1", result.stdout)
+        self.assertIn(f"  1: 2026-12-05T00:00:00Z {issue}", result.stdout)
+        self.assertIn("Suite Retry failed after", result.stdout)
+
+    def test_sf_symbol_nonfailures_do_not_hide_compiler_diagnostics(self) -> None:
+        events = (
+            ("\U001007C8", 'Test "Start error: marker" started.'),
+            ("\U0010065F", 'Test "Skipped" skipped: "Details error: skip reason"'),
+            ("\U0010105B", 'Test "Passed error: name" passed after 0.001 seconds.'),
+            ("\U00100882", 'Test "Known" recorded a known issue at Known.swift:17:9: error: tolerated'),
+            ("\U001001FF", 'Test "Warning" recorded a warning at Demo.swift:17:9: error: warning detail'),
+        )
+        summary, _ = self.summarize(
+            "".join(f"{symbol}  {event}\n" for symbol, event in events)
+            + "Demo.swift:5: error: compiler diagnostic\n",
+            65,
+        )
+        for _, event in events:
+            with self.subTest(event=event):
+                self.assertNotIn(event, summary)
+        self.assertIn("Demo.swift:5: error: compiler diagnostic", summary)
+
     def test_first_swift_testing_issue_survives_later_diagnostics(self) -> None:
         issue = (
             "✘ Test retry() recorded an issue with 1 argument count → 2 "
