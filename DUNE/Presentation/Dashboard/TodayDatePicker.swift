@@ -109,10 +109,23 @@ struct TodayDatePicker: View {
         let recorded = history?.hasRecords(on: calendar.startOfDay(for: day)) == true
         var identifierStyle = Date.ISO8601FormatStyle().year().month().day()
         identifierStyle.timeZone = calendar.timeZone
+        let availability: Text
+        if let history {
+            if recorded {
+                availability = Text("Recorded")
+            } else if history.healthUnavailable || history.scoresUnavailable || history.workoutsUnavailable || history.sleepUnavailable {
+                availability = Text("Unavailable")
+            } else {
+                availability = Text("No record")
+            }
+        } else {
+            availability = Text("Loading recorded history")
+        }
         return Button {
             selection = day
         } label: {
             Text(number.formatted()).font(.body.monospacedDigit())
+                .lineLimit(1).minimumScaleFactor(0.65)
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .background { if selected { Capsule().fill(theme.accentColor.opacity(0.18))
                         .overlay { Capsule().strokeBorder(theme.accentColor, lineWidth: 1.5) } } }
@@ -124,7 +137,7 @@ struct TodayDatePicker: View {
         .buttonStyle(.plain)
         .disabled(day > .now)
         .accessibilityLabel(Text(day, format: .dateTime.year().month(.wide).day().weekday(.wide)))
-        .accessibilityValue(recorded ? Text("Recorded") : Text(verbatim: ""))
+        .accessibilityValue(availability)
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityIdentifier("today-date-day-" + day.formatted(identifierStyle))
     }

@@ -1,3 +1,10 @@
+---
+tags: [today, calendar, layout-map]
+date: 2026-12-05
+category: plan
+status: approved
+---
+
 # Today 날짜 선택과 과거 요약
 
 T03 제목 옆에 달력 진입점을 둔다. 시트의 월 이동 버튼과 날짜 버튼 아래 점은 기록이 있는 날을 표시한다. 날짜를 고르고 확인하면 T03에 선택일과 오늘 복귀 링크가 나타난다. 시트 취소는 보고 있던 날짜를 유지한다.

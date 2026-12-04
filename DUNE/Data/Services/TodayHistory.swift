@@ -80,6 +80,26 @@ struct TodayHistory {
         var workoutsUnavailable = false
     }
 
+    /// Keep local records unless the existing display policy identifies an app cardio duplicate.
+    nonisolated static func visibleLocalRecords(
+        _ records: [ExerciseRecord], external: [WorkoutSummary], tombstones: Set<String>
+    ) -> [ExerciseRecord] {
+        let visible = records.filter {
+            $0.hasMeaningfulContent && !tombstones.contains("record-" + $0.id.uuidString)
+        }
+        // The empty list selects only records eligible for cardio deduplication.
+        // Manual strength and custom records outside that policy remain visible.
+        let candidates = [WorkoutSummary]().localRecordsForDisplay(against: visible)
+        let retained = external.localRecordsForDisplay(against: candidates, tombstonedIDs: tombstones)
+        let duplicateIDs = Set(candidates.map(\.id)).subtracting(retained.map(\.id))
+        let externalIDs = Set(external.filter { !tombstones.contains($0.id) }.map(\.id))
+        return visible.filter { record in
+            guard !duplicateIDs.contains(record.id) else { return false }
+            guard let linkedID = record.healthKitWorkoutID else { return true }
+            return !externalIDs.contains(linkedID) && !tombstones.contains(linkedID)
+        }
+    }
+
     @concurrent private nonisolated static func readLocal(
         interval: DateInterval, container: ModelContainer,
         external: [WorkoutSummary], tombstones: Set<String>
@@ -108,12 +128,9 @@ struct TodayHistory {
             let visibleExternal = external.filteringAppDuplicates(
                 against: visibleRecords.filter(\.hasSetData), tombstonedIDs: tombstones
             )
-            let externalIDs = Set(visibleExternal.map(\.id))
             result.healthWorkouts = visibleExternal
-            result.workouts = visibleRecords.filter { record in
-                guard let id = record.healthKitWorkoutID else { return true }
-                return !externalIDs.contains(id) && !tombstones.contains(id)
-            }.map {
+            result.workouts = visibleLocalRecords(visibleRecords, external: visibleExternal,
+                                                  tombstones: tombstones).map {
                 LocalWorkout(id: $0.id, date: $0.date, exerciseType: $0.exerciseType,
                              duration: $0.duration)
             }

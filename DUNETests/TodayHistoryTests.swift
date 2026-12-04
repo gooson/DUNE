@@ -5,6 +5,24 @@ import Testing
 
 @Suite @MainActor
 struct TodayHistoryTests {
+    @Test func unlinkedAppCardioAppearsOnceWhileManualRecordsRemain() {
+        let date = Date(timeIntervalSinceReferenceDate: 800_000_000)
+        let run = ExerciseRecord(date: date, exerciseType: WorkoutActivityType.running.rawValue,
+                                 duration: 1_800)
+        let manualStrength = ExerciseRecord(date: date, exerciseType: "Bench Press", duration: 900)
+        let custom = ExerciseRecord(date: date, exerciseType: "Custom Session", duration: 600)
+        let deleted = ExerciseRecord(date: date, exerciseType: "Deleted Session", duration: 600)
+        let workout = WorkoutSummary(id: UUID().uuidString, type: "Running", activityType: .running,
+                                     duration: 1_800, calories: 200, distance: 5_000, date: date,
+                                     isFromThisApp: true)
+
+        let visible = TodayHistory.visibleLocalRecords(
+            [run, manualStrength, custom, deleted], external: [workout],
+            tombstones: ["record-" + deleted.id.uuidString]
+        )
+        #expect(Set(visible.map(\.id)) == Set([manualStrength.id, custom.id]))
+    }
+
     @Test(arguments: [(3, 8, 23), (11, 1, 25)])
     func localDayKeepsZeroAndExcludesNextMidnight(_ example: (Int, Int, Int)) throws {
         var calendar = Calendar(identifier: .gregorian)
