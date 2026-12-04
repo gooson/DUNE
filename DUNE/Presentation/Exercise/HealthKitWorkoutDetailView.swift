@@ -82,7 +82,7 @@ struct HealthKitWorkoutDetailView: View {
                             ? workout.elevationAscended : nil,
                         floors: record?.floorsAscended ?? workout.flightsClimbed,
                         heartRateAverage: viewModel.heartRateAverage(for: workout),
-                        heartRateSamples: viewModel.heartRateSummary?.samples ?? [], route: cardioRoute
+                        heartRateSamples: viewModel.heartRateSummary?.samples ?? [], route: cardioRoute, viewportWidth: width
                     ) {
                         heartRateSection
                     }

@@ -46,7 +46,7 @@ final class CardioWorkoutDetailUITests: ActivityExerciseSeededUITestBaseCase {
         VisualAudit.capture("W28 running splits \(layoutName)")
 
         let interval = item("cardio-detail-segment-interval-0")
-        try reveal(interval, in: detailScroll, maxSwipes: 6)
+        try reveal(interval, in: detailScroll, maxSwipes: 8, step: 0.20)
         XCTAssertTrue(interval.label.contains("Interval 1"))
         addScreenshotAttachment(named: "W28-running-intervals-\(layoutName)")
         VisualAudit.capture("W28 running intervals \(layoutName)")
@@ -181,15 +181,22 @@ final class CardioWorkoutDetailUITests: ActivityExerciseSeededUITestBaseCase {
         return imported.exists ? imported : app.scrollViews["exercise-session-detail-scroll"].firstMatch
     }
 
-    private func reveal(_ element: XCUIElement, in scroll: XCUIElement, maxSwipes: Int) throws {
+    private func reveal(
+        _ element: XCUIElement, in scroll: XCUIElement, maxSwipes: Int, step: CGFloat? = nil
+    ) throws {
         for _ in 0..<maxSwipes where !(element.exists && element.isHittable) {
-            if element.exists && element.frame.minY < scroll.frame.minY {
+            let aboveViewport = element.exists && element.frame.midY < scroll.frame.midY
+            if let step {
+                let start = scroll.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                let end = scroll.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: aboveViewport ? 0.5 + step : 0.5 - step))
+                start.press(forDuration: 0.05, thenDragTo: end)
+            } else if aboveViewport {
                 scroll.swipeDown(velocity: .slow)
             } else {
                 scroll.swipeUp(velocity: .slow)
             }
         }
-        XCTAssertTrue(element.exists && element.isHittable, "Could not reveal \(element.identifier) within the detail")
+        XCTAssertTrue(element.exists && element.isHittable, "Could not reveal the requested row within the detail")
     }
 
     private func item(_ id: String) -> XCUIElement {

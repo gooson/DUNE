@@ -15,6 +15,7 @@ struct CardioWorkoutDetailSection<HeartRate: View>: View {
     let heartRateAverage: Double?
     let heartRateSamples: [HeartRateSample]
     let route: [WorkoutRoutePoint]
+    let viewportWidth: CGFloat
     @ViewBuilder var heartRate: () -> HeartRate
 
     @AppStorage private var storedFirst: String
@@ -30,6 +31,7 @@ struct CardioWorkoutDetailSection<HeartRate: View>: View {
         sport: CardioDetailSport, workoutID: String?, record: ExerciseRecord?, workoutDate: Date,
         duration: TimeInterval, pace: Double?, speed: Double?, elevation: Double?, floors: Double?,
         heartRateAverage: Double?, heartRateSamples: [HeartRateSample], route: [WorkoutRoutePoint],
+        viewportWidth: CGFloat,
         @ViewBuilder heartRate: @escaping () -> HeartRate
     ) {
         self.sport = sport
@@ -44,6 +46,7 @@ struct CardioWorkoutDetailSection<HeartRate: View>: View {
         self.heartRateAverage = heartRateAverage
         self.heartRateSamples = heartRateSamples
         self.route = route
+        self.viewportWidth = viewportWidth
         self.heartRate = heartRate
         _storedFirst = AppStorage(wrappedValue: "", sport.preferenceKey)
     }
@@ -188,7 +191,10 @@ struct CardioWorkoutDetailSection<HeartRate: View>: View {
                 .padding(.top, DS.Spacing.xs)
                 .accessibilityIdentifier("cardio-detail-segments-empty")
         } else {
-            CardioSegmentTable(segments: segments, sport: sport)
+            CardioSegmentTable(
+                segments: segments, sport: sport,
+                availableWidth: viewportWidth - 2 * (DS.Spacing.lg + DS.Spacing.md)
+            )
         }
     }
 
@@ -411,6 +417,7 @@ private struct CardioMetricOrderEditor: View {
 private struct CardioSegmentTable: View {
     let segments: [CardioWorkoutDetail.Segment]
     let sport: CardioDetailSport
+    let availableWidth: CGFloat
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private struct Group: Identifiable {
@@ -432,18 +439,13 @@ private struct CardioSegmentTable: View {
             let rows = segments.filter { $0.kind == kind }
             return rows.isEmpty ? nil : Group(kind: kind, rows: rows)
         }
-        ViewThatFits(in: .horizontal) {
-            if !dynamicTypeSize.isAccessibilitySize {
-                rows(groups, wide: true)
-                    .frame(minWidth: sport == .stairs ? 280 : 350)
-            }
-            rows(groups, wide: false)
-        }
-        .padding(.top, DS.Spacing.sm)
+        let minimumColumnWidth: CGFloat = sport == .stairs ? 280 : 350
+        rows(groups, wide: !dynamicTypeSize.isAccessibilitySize && availableWidth >= minimumColumnWidth)
+            .padding(.top, DS.Spacing.sm)
     }
 
     private func rows(_ groups: [Group], wide: Bool) -> some View {
-        LazyVStack(alignment: .leading, spacing: DS.Spacing.sm) {
+        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
             ForEach(groups) { group in
                 Text(group.label)
                     .font(.subheadline.weight(.semibold))
