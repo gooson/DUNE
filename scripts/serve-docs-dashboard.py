@@ -5,9 +5,10 @@ import html
 import io
 import json
 import re
+from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'docs/dashboard'
@@ -64,7 +65,8 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_error(403, 'Only loopback hosts are supported')
             return None
         try:
-            parts = unquote(urlsplit(self.path).path).split('/')
+            request_url = urlsplit(self.path)
+            parts = unquote(request_url.path).split('/')
             path = Path(self.translate_path(self.path)).resolve()
             root = ROOT.resolve()
         except (OSError, RuntimeError, ValueError):
@@ -80,6 +82,15 @@ class Handler(SimpleHTTPRequestHandler):
             if (not path.is_relative_to(root) or not path.is_file()
                     or any(part.startswith('.') for part in path.relative_to(root).parts)):
                 self.send_error(403, 'Directory listings are disabled')
+                return None
+            if not request_url.path.endswith('/'):
+                # Use a directory URL so relative links resolve inside it.
+                directory_url = '/' + request_url.path.lstrip('/') + '/'
+                location = urlunsplit(('', '', directory_url, request_url.query, ''))
+                self.send_response(HTTPStatus.MOVED_PERMANENTLY)
+                self.send_header('Location', location)
+                self.send_header('Content-Length', '0')
+                self.end_headers()
                 return None
         if (path.suffix.lower() != '.html' or not path.is_file()
                 or path == ROOT / 'index.html'
