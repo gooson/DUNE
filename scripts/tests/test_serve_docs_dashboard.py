@@ -161,6 +161,12 @@ class DashboardAccessTests(unittest.TestCase):
         self.assertEqual(child_status, 200)
         self.assertIn(b'Design detail', child_response)
 
+    def test_repeated_leading_slashes_keep_the_directory_path(self):
+        status, response = self.request('//docs/design/review%20map')
+        self.assertEqual(status, 301)
+        headers = response.split(b'\r\n\r\n', 1)[0].split(b'\r\n')
+        self.assertIn(b'Location: /docs/design/review%20map/', headers)
+
     def test_hidden_and_traversal_paths_are_denied(self):
         for path in ['/.env', '/%2eenv', '/.git/config', '/docs/../README.md', '/docs/%2e%2e/README.md', '/bad%00.md']:
             with self.subTest(path=path):

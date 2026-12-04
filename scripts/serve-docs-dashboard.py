@@ -65,7 +65,8 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_error(403, 'Only loopback hosts are supported')
             return None
         try:
-            request_url = urlsplit(self.path)
+            # Read the target as a local path even on older HTTP handlers.
+            request_url = urlsplit('/' + self.path.lstrip('/'))
             parts = unquote(request_url.path).split('/')
             path = Path(self.translate_path(self.path)).resolve()
             root = ROOT.resolve()
