@@ -385,15 +385,27 @@ run_suite() {
         echo "Streaming logs to console and $log_file"
     fi
 
+    local test_exit
+    local pipeline_status
     set +e
     if [[ "$STREAM_LOGS" -eq 1 ]]; then
         "${test_cmd[@]}" 2>&1 | tee "$log_file"
-        local test_exit=${PIPESTATUS[0]}
+        pipeline_status=("${PIPESTATUS[@]}")
+        test_exit=${pipeline_status[0]}
     else
         "${test_cmd[@]}" >"$log_file" 2>&1
-        local test_exit=$?
+        test_exit=$?
     fi
     set -e
+
+    if [[ "$STREAM_LOGS" -eq 1 && "${pipeline_status[1]}" -ne 0 ]]; then
+        printf '%s: log streaming failed (tee exit %s, xcodebuild exit %s): %s\n' \
+            "$suite_name" "${pipeline_status[1]}" "$test_exit" "$log_file" >&2
+        if [[ "$test_exit" -eq 0 ]]; then
+            test_exit=${pipeline_status[1]}
+        fi
+        exit "$test_exit"
+    fi
 
     if ! python3 "$TEST_SUMMARY" "$log_file" "$test_exit" "$suite_name" --require-pass; then
         if [[ "$test_exit" -eq 0 ]]; then

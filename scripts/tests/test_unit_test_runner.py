@@ -134,7 +134,7 @@ class UnitRunnerTests(unittest.TestCase):
 
     def fake_run(self, directory: Path, *args: str, log_text: str = "Executed 1 test, with 0 failures\n",
                  build_exit: int = 0, with_boot: bool = False,
-                 watch_lookup_exit: int = 0,
+                 watch_lookup_exit: int = 0, tee_exit: int = 0, tee_writes_log: bool = True,
                  extra_env: dict | None = None) -> tuple[subprocess.CompletedProcess[str], list[list[str]]]:
         fake_bin = directory / "bin"
         fake_bin.mkdir()
@@ -164,6 +164,11 @@ class UnitRunnerTests(unittest.TestCase):
                               "    sys.exit(int(os.environ.get('FAKE_BUILD_EXIT', '0')))\n"
                               "sys.exit(int(os.environ['FAKE_EXIT']))\n")
         xcodebuild.chmod(0o755)
+        if tee_exit:
+            tee = fake_bin / "tee"
+            tee_command = '/usr/bin/tee "$@"' if tee_writes_log else "/bin/cat"
+            tee.write_text(f"#!/bin/sh\n{tee_command} || exit $?\nexit {tee_exit}\n")
+            tee.chmod(0o755)
         argv_file = directory / "argv.jsonl"
         log_file = directory / "unit test.log"
         env = {**os.environ, "PATH": str(fake_bin) + os.pathsep + os.environ["PATH"],
@@ -337,6 +342,43 @@ class UnitRunnerTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 self.assertEqual(len(commands), 1)
                 self.assertEqual((path / "events.log").read_text().splitlines(), [f"boot:{device}", suite])
+
+    def test_stream_log_reports_tee_failure_and_preserves_xcodebuild_failure(self) -> None:
+        for mode, suite in (("--ios-only", "iOS unit tests"), ("--watch-only", "Watch unit tests")):
+            for build_exit, expected in ((0, 74), (65, 65)):
+                with self.subTest(mode=mode, build_exit=build_exit), tempfile.TemporaryDirectory() as directory:
+                    path = Path(directory)
+                    result, commands = self.fake_run(path, mode, "--stream-log",
+                                                     build_exit=build_exit, tee_exit=74)
+                    self.assertEqual(len(commands), 1)
+                    self.assertIn("Executed 1 test", (path / "unit test.log").read_text())
+                    self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+                    self.assertIn(f"{suite}: log streaming failed (tee exit 74, xcodebuild exit {build_exit})",
+                                  result.stderr)
+                    self.assertNotIn(f"{suite}: passed", result.stdout)
+
+    def test_stream_log_failure_does_not_summarize_previous_log(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            previous_log = "Executed 123 tests, with 1 failure\nerror: previous run\n"
+            log_file = path / "unit test.log"
+            log_file.write_text(previous_log)
+
+            result, _ = self.fake_run(path, "--watch-only", "--stream-log", build_exit=65,
+                                      tee_exit=74, tee_writes_log=False)
+
+            self.assertEqual(result.returncode, 65, result.stdout + result.stderr)
+            self.assertEqual(log_file.read_text(), previous_log)
+            self.assertNotIn("Last reported test count", result.stdout)
+            self.assertNotIn("previous run", result.stdout + result.stderr)
+
+    def test_stream_log_with_successful_tee_reports_pass(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            result, _ = self.fake_run(path, "--watch-only", "--stream-log")
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("Watch unit tests: passed", result.stdout)
+            self.assertIn("Executed 1 test", (path / "unit test.log").read_text())
 
     def test_fake_execution_preserves_routing_and_split_logs(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
