@@ -285,6 +285,9 @@ enum TestDataSeeder {
         if !recordsOnly { seedSharedHealthSnapshot(into: context) }
         seedExerciseDefaults(into: context)
         seedExerciseRecords(into: context)
+        if ProcessInfo.processInfo.arguments.contains("--ui-today-date-history-fixture") {
+            seedTodayDateHistory(into: context)
+        }
         if !recordsOnly { seedBodyCompositionRecords(into: context) }
         seedInjuryRecords(into: context)
         seedHabitDefinitions(into: context)
@@ -346,6 +349,22 @@ enum TestDataSeeder {
                 log.habitDefinition = habit
             }
         }
+    }
+
+    /// Calendar fixture: yesterday has a score and workout; the previous day
+    /// has a workout only. Three days ago has a measured zero; four days ago
+    /// has neither. Snapshot.createdAt stays
+    /// at launch time so filtering by it would put the historical score today.
+    @MainActor
+    private static func seedTodayDateHistory(into context: ModelContext) {
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: Date())
+        guard let yesterday = calendar.date(byAdding: .day, value: -1, to: today),
+              let noon = calendar.date(byAdding: .hour, value: 12, to: yesterday),
+              let zeroDay = calendar.date(byAdding: .day, value: -3, to: today),
+              let zeroNoon = calendar.date(byAdding: .hour, value: 12, to: zeroDay) else { return }
+        context.insert(HourlyScoreSnapshot(date: noon, conditionScore: 73))
+        context.insert(HourlyScoreSnapshot(date: zeroNoon, conditionScore: 0))
     }
 
     /// Opt-in, nonzero stress history for real Today-to-detail visual and period tests.
@@ -672,6 +691,13 @@ enum TestDataSeeder {
                 primaryMuscles: exercise.muscles,
                 equipment: .barbell
             )
+            if ProcessInfo.processInfo.arguments.contains("--ui-today-date-history-fixture") {
+                switch index {
+                case 1: record.id = UUID(uuidString: "7C4E1D17-7E2E-4CE1-8C57-59A1900AB001")!
+                case 2: record.id = UUID(uuidString: "8D5F2E28-8F3F-4DF2-9D68-6AB2A11BC002")!
+                default: break
+                }
+            }
             context.insert(record)
 
             var seededSets: [WorkoutSet] = []
