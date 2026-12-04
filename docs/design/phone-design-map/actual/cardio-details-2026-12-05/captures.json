@@ -1,0 +1,205 @@
+[
+  {
+    "screen": "W27",
+    "caption": "계단 운동 요약과 레벨 변화",
+    "file": "W27-stairs-summary.png",
+    "device": "iPhone 18 Pro",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "650830e863e6c30111f52558cd05c5efe557c2fb",
+    "test": "CardioWorkoutDetailUITests/testFirstChartPersistsPerSportAndDefaultCanBeRestored",
+    "testResult": "passed",
+    "sha256": "6cf278709af32d71a7c1444872e090b58141a33a8b8ea2974d5bbee1872a7011",
+    "capturedAt": "2026-12-05T05:52:08+09:00",
+    "pixels": [
+      1206,
+      2622
+    ]
+  },
+  {
+    "screen": "W27",
+    "caption": "기록된 계단 구간이 없는 상태",
+    "file": "W27-stairs-no-intervals.png",
+    "device": "iPhone 18 Pro",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "650830e863e6c30111f52558cd05c5efe557c2fb",
+    "test": "CardioWorkoutDetailUITests/testFirstChartPersistsPerSportAndDefaultCanBeRestored",
+    "testResult": "passed",
+    "sha256": "ddf955da0af2b35beb105b9224d5c77c21b111d6dfe995023dd48d84284f2a32",
+    "capturedAt": "2026-12-05T05:52:11+09:00",
+    "pixels": [
+      1206,
+      2622
+    ]
+  },
+  {
+    "screen": "W28",
+    "caption": "자전거 평균 속도와 구간 조회 오류",
+    "file": "W28-cycling-unavailable.png",
+    "device": "iPhone 18 Pro",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "650830e863e6c30111f52558cd05c5efe557c2fb",
+    "test": "CardioWorkoutDetailUITests/testFirstChartPersistsPerSportAndDefaultCanBeRestored",
+    "testResult": "passed",
+    "sha256": "6ac6256c4061c52fb3d012bbda4c2e4b454abecba2d254966e7614143e5e4ff6",
+    "capturedAt": "2026-12-05T05:51:43+09:00",
+    "pixels": [
+      1206,
+      2622
+    ]
+  },
+  {
+    "screen": "W28",
+    "caption": "러닝 첫 차트 순서 편집",
+    "file": "W28-running-order-editor.png",
+    "device": "iPhone 18 Pro",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "650830e863e6c30111f52558cd05c5efe557c2fb",
+    "test": "CardioWorkoutDetailUITests/testFirstChartPersistsPerSportAndDefaultCanBeRestored",
+    "testResult": "passed",
+    "sha256": "a5f68770d090f7919d12babf862247e22e73076e083b3bca7c84d3dab6fbb1d1",
+    "capturedAt": "2026-12-05T05:50:34+09:00",
+    "pixels": [
+      1206,
+      2622
+    ]
+  },
+  {
+    "screen": "W28",
+    "caption": "고도를 첫 지표와 첫 차트로 표시",
+    "file": "W28-running-elevation-first.png",
+    "device": "iPhone 18 Pro",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "650830e863e6c30111f52558cd05c5efe557c2fb",
+    "test": "CardioWorkoutDetailUITests/testFirstChartPersistsPerSportAndDefaultCanBeRestored",
+    "testResult": "passed",
+    "sha256": "0858a76128388a903e148e0b522f19816cfb3982460691a20bb1c6b2d9e5c137",
+    "capturedAt": "2026-12-05T05:50:49+09:00",
+    "pixels": [
+      1206,
+      2622
+    ]
+  },
+  {
+    "screen": "W28",
+    "caption": "러닝 스플릿과 한 열 구간 행",
+    "file": "W28-iphone-running-splits.png",
+    "device": "iPhone 18 Pro",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "6ce42c2197566aef2657db73453fd46867951dfa",
+    "test": "CardioWorkoutDetailUITests/testRecordedSplitsAndIntervalsAdaptToDetailWidth()",
+    "testResult": "passed",
+    "sha256": "70000ca93ef34f6d7a966ea7bf1673db6e3df0ea11977575265de61fbf654491",
+    "capturedAt": "2026-12-05T06:18:01+09:00",
+    "pixels": [
+      1206,
+      2622
+    ]
+  },
+  {
+    "screen": "W28",
+    "caption": "러닝에 기록된 인터벌",
+    "file": "W28-iphone-running-intervals.png",
+    "device": "iPhone 18 Pro",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "6ce42c2197566aef2657db73453fd46867951dfa",
+    "test": "CardioWorkoutDetailUITests/testRecordedSplitsAndIntervalsAdaptToDetailWidth()",
+    "testResult": "passed",
+    "sha256": "c96900f4d4e92a70123a5b819f865db884c5b0aa231354c030d06c5a700db374",
+    "capturedAt": "2026-12-05T06:18:08+09:00",
+    "pixels": [
+      1206,
+      2622
+    ]
+  },
+  {
+    "screen": "W28",
+    "caption": "최대 글씨의 스플릿",
+    "file": "W28-iphone-running-splits-max.png",
+    "device": "iPhone 18 Pro",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "6ce42c2197566aef2657db73453fd46867951dfa",
+    "test": "CardioWorkoutDetailUITests/testAccessibilityTextUsesLabeledCompactRows()",
+    "testResult": "passed",
+    "sha256": "d1239565ad5bd855618e43c2c7f220781385712af87a71d51e317393376ae84e",
+    "capturedAt": "2026-12-05T06:17:23+09:00",
+    "pixels": [
+      1206,
+      2622
+    ]
+  },
+  {
+    "screen": "W28",
+    "caption": "러닝 스플릿과 인터벌의 열 배치",
+    "file": "W28-ipad-running-intervals.png",
+    "device": "iPad Pro 13-inch (M5)",
+    "runtime": "iPadOS 27.2",
+    "locale": "en_US",
+    "source": "6ce42c2197566aef2657db73453fd46867951dfa",
+    "test": "CardioWorkoutDetailUITests/testRecordedSplitsAndIntervalsAdaptToDetailWidth()",
+    "testResult": "passed",
+    "sha256": "4610d83a666a19f6238a7f10c00e7de3abceffee5c9070e67c7e1d47014dae17",
+    "capturedAt": "2026-12-05T06:20:24+09:00",
+    "pixels": [
+      2064,
+      2752
+    ]
+  },
+  {
+    "screen": "W28",
+    "caption": "러닝 스플릿과 인터벌의 한 열 배치",
+    "file": "W28-duo-closed-running-intervals.png",
+    "device": "iPhone Duo 접힘",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "f5b200717cfd3d8785996306db806db76ccac50f",
+    "test": "CardioWorkoutDetailUITests/testRecordedSplitsAndIntervalsAdaptToDetailWidth()",
+    "testResult": "passed",
+    "sha256": "f9968c92185a73752e3f4cd4afe36158e4da93038b4df455820aaa077695b36b",
+    "capturedAt": "2026-12-05T06:28:54+09:00",
+    "pixels": [
+      1398,
+      2034
+    ],
+    "activeDisplay": {
+      "name": "LCD",
+      "id": 1
+    },
+    "activeDisplayReadAt": [
+      "beforeTest",
+      "afterTest"
+    ]
+  },
+  {
+    "screen": "W28",
+    "caption": "러닝 스플릿과 인터벌의 열 배치",
+    "file": "W28-duo-open-running-intervals.png",
+    "device": "iPhone Duo 펼침",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "f5b200717cfd3d8785996306db806db76ccac50f",
+    "test": "CardioWorkoutDetailUITests/testRecordedSplitsAndIntervalsAdaptToDetailWidth()",
+    "testResult": "passed",
+    "sha256": "888983f8a0c4a7e907889611c9eb8c52f305e94324895587d56a33197813faaf",
+    "capturedAt": "2026-12-05T06:30:00+09:00",
+    "pixels": [
+      2006,
+      2852
+    ],
+    "activeDisplay": {
+      "name": "LCD-1",
+      "id": 3
+    },
+    "activeDisplayReadAt": [
+      "beforeTest",
+      "afterTest"
+    ]
+  }
+]
