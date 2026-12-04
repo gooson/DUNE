@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -108,13 +109,61 @@ class ResourceBudgetTests(unittest.TestCase):
             argv = base / "argv.json"
             run = subprocess.run(
                 ["bash", str(ROOT / "scripts" / runner), "--no-regen",
-                 "--log-file", str(base / "build.log"), *args], cwd=ROOT,
+                 "--log-file", str(base / "build output.log"), *args], cwd=ROOT,
                 env=environment(PATH=str(base) + os.pathsep + os.environ["PATH"],
                                 RESOURCE_ARGV=str(argv), DAILVE_BUILD_DERIVED_DATA_DIR=str(base / "cache"),
                                 **overrides),
                 capture_output=True, text=True, timeout=10)
             self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
             return json.loads(argv.read_text())
+
+    def test_build_runners_reject_missing_option_values_before_build(self) -> None:
+        target = "build-target.sh"
+        cases = (
+            ("build-ios.sh", (), "--log-file"),
+            (target, ("--platform", "ios"), "--scheme"),
+            (target, ("--scheme", "DUNE"), "--platform"),
+            (target, ("--scheme", "DUNE", "--platform", "ios"), "--log-file"),
+        )
+        for runner, prefix, option in cases:
+            invalid_values = [(), ("",), ("--no-regen",)]
+            if runner == target:
+                invalid_values.append(("-h",))
+            for value in invalid_values:
+                with self.subTest(runner=runner, option=option, value=value):
+                    with tempfile.TemporaryDirectory() as directory:
+                        base = Path(directory)
+                        scripts = base / "scripts"
+                        lib = scripts / "lib"
+                        bin_dir = base / "bin"
+                        lib.mkdir(parents=True)
+                        bin_dir.mkdir()
+                        shutil.copyfile(ROOT / "scripts" / runner, scripts / runner)
+                        shutil.copyfile(HELPER, lib / HELPER.name)
+                        (lib / "regen-project.sh").write_text(
+                            'regen_project() { touch "$BUILD_STARTED"; }\n'
+                        )
+                        for name in ("swift", "xcodebuild"):
+                            tool = bin_dir / name
+                            tool.write_text("#!/bin/sh\nexit 0\n")
+                            tool.chmod(0o755)
+                        started = base / "build-started"
+                        result = subprocess.run(
+                            ["bash", str(scripts / runner), *prefix, option, *value],
+                            cwd=base,
+                            env=environment(
+                                PATH=str(bin_dir) + os.pathsep + os.environ["PATH"],
+                                BUILD_STARTED=str(started),
+                                DAILVE_BUILD_DERIVED_DATA_DIR=str(base / ".deriveddata"),
+                            ),
+                            capture_output=True, text=True, timeout=5,
+                        )
+                        self.assertEqual(
+                            (result.returncode, started.exists(), (base / ".xcodebuild").exists()),
+                            (2, False, False),
+                            result.stdout + result.stderr,
+                        )
+                        self.assertIn(f"{option} requires", result.stderr)
 
     def test_build_command_receives_budget_without_real_tools(self) -> None:
         command = self.fake_build("build-ios.sh")
