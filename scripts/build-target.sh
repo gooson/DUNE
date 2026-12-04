@@ -47,12 +47,16 @@ EOF
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
-        --scheme)
-            SCHEME="$2"
-            shift 2
-            ;;
-        --platform)
-            PLATFORM="$2"
+        --scheme|--platform|--log-file)
+            if [[ $# -lt 2 || -z "$2" || "$2" == -* ]]; then
+                echo "$1 requires a value" >&2
+                exit 2
+            fi
+            case "$1" in
+                --scheme) SCHEME="$2" ;;
+                --platform) PLATFORM="$2" ;;
+                --log-file) LOG_FILE="$2" ;;
+            esac
             shift 2
             ;;
         --build)
@@ -66,10 +70,6 @@ while [[ $# -gt 0 ]]; do
         --no-regen)
             REGENERATE=0
             shift
-            ;;
-        --log-file)
-            LOG_FILE="$2"
-            shift 2
             ;;
         --help|-h)
             usage
