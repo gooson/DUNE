@@ -3,7 +3,7 @@ tags: [codex, snapshot, review]
 topic: 리뷰 스냅샷 경로 검증
 date: 2026-12-05
 category: plan
-status: approved
+status: implemented
 confidence: high
 related_solutions: [docs/solutions/architecture/2026-10-05-codex-context-snapshot.md]
 related_brainstorms: []
