@@ -30,6 +30,13 @@ enum TestDataSeeder {
     static let activityExerciseCategoryID = "11111111-1111-4111-8111-111111111111"
     static let activityExerciseSingleTemplateID = "22222222-2222-4222-8222-222222222222"
     static let activityExerciseMultiTemplateID = "33333333-3333-4333-8333-333333333333"
+    static let w15CompletedEntryID = "a1500000-0000-4000-8000-000000000001"
+    static let w15PendingEntryID = "a1500000-0000-4000-8000-000000000002"
+    static let w15SecondPendingEntryID = "a1500000-0000-4000-8000-000000000003"
+    static let w15RestEntryID = "a1500000-0000-4000-8000-000000000004"
+    static let w15CompletedRecordID = "a1500000-0000-4000-8000-000000000011"
+    static let w15SeparateRecordID = "a1500000-0000-4000-8000-000000000012"
+    static let w15RestDayRecordID = "a1500000-0000-4000-8000-000000000013"
 
     @MainActor
     static func seed(into context: ModelContext, scenario: UITestSeedScenario = .defaultSeeded) {
@@ -513,6 +520,9 @@ enum TestDataSeeder {
         context.insert(multiTemplate)
 
         seedNotificationInbox(scenario: .activityExerciseSeeded)
+        if ProcessInfo.processInfo.arguments.contains("--ui-w15-calendar-fixture") {
+            seedW15CalendarFixture(into: context)
+        }
         if let workout = mockWorkoutSummary(
             for: .activityExerciseSeeded,
             workoutID: activityExerciseMockWorkoutID
@@ -523,6 +533,65 @@ enum TestDataSeeder {
             _ = PersonalRecordStore.shared.evaluateReward(for: workout, newPRTypes: [.fastestPace])
         }
         try? context.save()
+    }
+
+    /// Explicit W15 evidence: prescription, linked completion, unrelated actual work, and rest.
+    /// The normal seeded scenario never receives these records or plan entries.
+    @MainActor
+    private static func seedW15CalendarFixture(into context: ModelContext) {
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: Date())
+        guard let yesterday = calendar.date(byAdding: .day, value: -1, to: today),
+              let completedID = UUID(uuidString: w15CompletedRecordID),
+              let separateID = UUID(uuidString: w15SeparateRecordID),
+              let restDayRecordID = UUID(uuidString: w15RestDayRecordID),
+              let completedEntryID = UUID(uuidString: w15CompletedEntryID),
+              let pendingEntryID = UUID(uuidString: w15PendingEntryID),
+              let secondPendingEntryID = UUID(uuidString: w15SecondPendingEntryID),
+              let restEntryID = UUID(uuidString: w15RestEntryID),
+              let templateID = UUID(uuidString: activityExerciseSingleTemplateID) else {
+            assertionFailure("Invalid W15 calendar fixture identity")
+            return
+        }
+
+        let completed = ExerciseRecord(
+            date: calendar.date(byAdding: .hour, value: 10, to: today) ?? today,
+            exerciseType: "strength", duration: 1_800,
+            exerciseDefinitionID: "barbell-bench-press", primaryMuscles: [.chest], equipment: .barbell
+        )
+        completed.id = completedID
+        context.insert(completed)
+        let separate = ExerciseRecord(
+            date: calendar.date(byAdding: .hour, value: 15, to: today) ?? today,
+            exerciseType: "running", duration: 2_400, distance: 6_000,
+            exerciseDefinitionID: "running"
+        )
+        separate.id = separateID
+        context.insert(separate)
+        let restDayActual = ExerciseRecord(
+            date: calendar.date(byAdding: .hour, value: 13, to: yesterday) ?? yesterday,
+            exerciseType: "strength", duration: 1_200,
+            exerciseDefinitionID: "conventional-deadlift", primaryMuscles: [.back], equipment: .barbell
+        )
+        restDayActual.id = restDayRecordID
+        context.insert(restDayActual)
+
+        var plan = WeeklyWorkoutPlan()
+        let todayKey = WeeklyWorkoutPlan.dayKey(today, calendar: calendar)
+        let yesterdayKey = WeeklyWorkoutPlan.dayKey(yesterday, calendar: calendar)
+        var completedEntry = WeeklyWorkoutPlan.Entry(
+            id: completedEntryID, dayKey: todayKey, templateID: templateID
+        )
+        completedEntry.completedRecordIDs = [completedID]
+        plan.put(completedEntry)
+        plan.put(.init(id: pendingEntryID, dayKey: todayKey, routine: .stair25))
+        plan.put(.init(id: secondPendingEntryID, dayKey: todayKey, routine: .walk15))
+        plan.put(.init(id: restEntryID, dayKey: yesterdayKey, isRestDay: true))
+        do {
+            try WeeklyWorkoutPlanStore.shared.merge(JSONEncoder().encode(plan))
+        } catch {
+            assertionFailure("Failed to seed W15 calendar plan: \(error)")
+        }
     }
 
     /// Opt-in UI-only locations. The square course is synthetic and never presented as a user's GPS history.

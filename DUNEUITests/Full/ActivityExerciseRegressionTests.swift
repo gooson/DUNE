@@ -3,6 +3,151 @@ import UIKit
 
 @MainActor
 final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCase {
+    func testW15CalendarShowsPlansActualsRestAndMonthNavigation() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments += [
+            "--ui-reset-weekly-workout-plan", "--ui-w15-calendar-fixture",
+            "-AppleLanguages", "(en)", "-AppleLocale", "en_US"
+        ]
+        launchApp(with: configuration)
+        navigateToActivity()
+        XCTAssertTrue(app.waitAndTapToolbarAction("activity-workout-menu"))
+        XCTAssertTrue(app.waitAndTap("workout-menu-week"))
+        XCTAssertTrue(app.descendants(matching: .any)["weekly-workout-plan"].firstMatch.waitForExistence(timeout: 8))
+
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: Date())
+        let yesterday = calendar.date(byAdding: .day, value: -1, to: today)!
+        func key(_ date: Date) -> String {
+            let parts = calendar.dateComponents([.year, .month, .day], from: date)
+            return "\(parts.year!)-\(parts.month!)-\(parts.day!)"
+        }
+        let todayButton = app.buttons["weekly-plan-day-\(key(today))"].firstMatch
+        XCTAssertTrue(todayButton.waitForExistence(timeout: 5))
+        let dayState = todayButton.value as? String ?? ""
+        XCTAssertTrue(dayState.contains("Planned") && dayState.contains("Completed"),
+                      "A day can have both pending plans and completed workouts.")
+        todayButton.auditTap()
+
+        let completedID = "A1500000-0000-4000-8000-000000000001"
+        let pendingID = "A1500000-0000-4000-8000-000000000002"
+        let secondPendingID = "A1500000-0000-4000-8000-000000000003"
+        let restID = "A1500000-0000-4000-8000-000000000004"
+        let linkedRecordID = "A1500000-0000-4000-8000-000000000011"
+        let separateRecordID = "A1500000-0000-4000-8000-000000000012"
+        let restDayRecordID = "A1500000-0000-4000-8000-000000000013"
+        let detailsScroll = app.scrollViews["weekly-plan-template-list"].firstMatch
+        XCTAssertTrue(detailsScroll.waitForExistence(timeout: 5))
+        for id in [completedID, pendingID, secondPendingID] {
+            XCTAssertTrue(app.descendants(matching: .any)["workout-calendar-entry-\(id)"].firstMatch
+                .waitForExistence(timeout: 5), "Today should retain every planned entry: \(id)")
+        }
+        for id in [linkedRecordID, separateRecordID] {
+            XCTAssertTrue(app.descendants(matching: .any)["workout-calendar-actual-record-\(id)"].firstMatch
+                .waitForExistence(timeout: 5), "Today should show the actual record separately: \(id)")
+        }
+        XCTAssertTrue(app.revealFullyVisible("workout-calendar-actual-record-\(separateRecordID)", in: detailsScroll))
+        captureW15Calendar("W15 weekly today plans and actuals")
+        let filterID = "workout-calendar-sport-filter"
+        XCTAssertTrue(app.revealFullyVisible(filterID, in: detailsScroll))
+        let filter = app.buttons[filterID].firstMatch
+        filter.tap()
+        app.buttons["Running"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["workout-calendar-actual-record-\(separateRecordID)"].exists)
+        XCTAssertFalse(app.buttons["workout-calendar-actual-record-\(linkedRecordID)"].exists)
+        filter.tap()
+        app.buttons["All Sports"].firstMatch.tap()
+
+        XCTAssertTrue(app.revealFullyVisible("workout-calendar-entry-detail-\(pendingID)", in: detailsScroll))
+        app.buttons["workout-calendar-entry-detail-\(pendingID)"].firstMatch.auditTap()
+        XCTAssertTrue(app.navigationBars["Stair intervals"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["weekly-plan-start-\(pendingID)"].firstMatch.waitForExistence(timeout: 5),
+                      "Scheduled routine should keep a preparation action")
+        captureW15Calendar("W15 scheduled routine detail")
+        app.navigationBars.buttons.firstMatch.auditTap()
+
+        XCTAssertTrue(app.revealFullyVisible("workout-calendar-completed-\(completedID)", in: detailsScroll))
+        let completed = app.buttons["workout-calendar-completed-\(completedID)"].firstMatch
+        XCTAssertTrue(completed.waitForExistence(timeout: 5))
+        completed.auditTap()
+        let linkedDetailID = "workout-calendar-detail-record-\(linkedRecordID)"
+        XCTAssertTrue(app.buttons[linkedDetailID].firstMatch
+            .waitForExistence(timeout: 5), "Completed plan should resolve its saved record")
+        XCTAssertFalse(app.buttons["workout-calendar-detail-record-\(separateRecordID)"].firstMatch.exists,
+                       "Unlinked work on the same day must not become that plan's completion")
+        captureW15Calendar("W15 completed plan linked saved record only")
+        app.buttons[linkedDetailID].firstMatch.auditTap()
+        XCTAssertTrue(app.scrollViews["exercise-session-detail-scroll"].firstMatch.waitForExistence(timeout: 5),
+                      "Linked history row should open the saved record detail")
+        captureW15Calendar("W15 linked saved workout detail")
+        app.navigationBars.buttons.firstMatch.auditTap()
+        app.navigationBars.buttons.firstMatch.auditTap()
+
+        let selectedDate = app.descendants(matching: .any)["calendar-selected-date"].firstMatch
+        XCTAssertTrue(selectedDate.waitForExistence(timeout: 5))
+        let originalDateLabel = selectedDate.label
+        let previous = app.buttons["calendar-previous-period"].firstMatch
+        let next = app.buttons["calendar-next-period"].firstMatch
+        XCTAssertTrue(previous.waitForExistence(timeout: 5) && next.waitForExistence(timeout: 5))
+        if !next.isHittable { XCTAssertTrue(app.revealFullyVisible("calendar-next-period", in: detailsScroll)) }
+        next.auditTap()
+        XCTAssertNotEqual(selectedDate.label, originalDateLabel, "Next must change the weekly period")
+        captureW15Calendar("W15 next week")
+        previous.auditTap()
+        XCTAssertEqual(selectedDate.label, originalDateLabel, "Previous must restore the original week")
+
+        let monthToggle = app.buttons["calendar-month-toggle"].firstMatch
+        XCTAssertTrue(monthToggle.waitForExistence(timeout: 5))
+        monthToggle.auditTap()
+        let monthGrid = app.descendants(matching: .any)["calendar-month-grid"].firstMatch
+        XCTAssertTrue(monthGrid.waitForExistence(timeout: 5))
+        XCTAssertGreaterThanOrEqual(monthGrid.buttons.count, 28)
+        captureW15Calendar("W15 month grid")
+        let initialMonthDays = monthGrid.buttons.allElementsBoundByIndex.map(\.identifier)
+        previous.auditTap()
+        let priorMonthDays = monthGrid.buttons.allElementsBoundByIndex.map(\.identifier)
+        XCTAssertNotEqual(priorMonthDays, initialMonthDays, "Previous month should update the grid")
+        captureW15Calendar("W15 previous month")
+        next.auditTap()
+        XCTAssertEqual(monthGrid.buttons.allElementsBoundByIndex.map(\.identifier), initialMonthDays)
+        next.auditTap()
+        XCTAssertNotEqual(monthGrid.buttons.allElementsBoundByIndex.map(\.identifier), initialMonthDays,
+                          "Next month should update the grid")
+        captureW15Calendar("W15 next month")
+        previous.auditTap()
+
+        // A rest prescription and an actual workout may coexist on one past day.
+        if !monthGrid.buttons["weekly-plan-day-\(key(yesterday))"].exists {
+            previous.auditTap()
+        }
+        let restDay = app.buttons["weekly-plan-day-\(key(yesterday))"].firstMatch
+        XCTAssertTrue(restDay.waitForExistence(timeout: 5))
+        restDay.auditTap()
+        XCTAssertTrue(app.descendants(matching: .any)["workout-calendar-entry-\(restID)"].firstMatch
+            .waitForExistence(timeout: 5), "Rest day should remain a distinct planned state")
+        XCTAssertTrue(app.descendants(matching: .any)["workout-calendar-actual-record-\(restDayRecordID)"].firstMatch
+            .waitForExistence(timeout: 5), "A rest plan must not erase actual activity")
+        XCTAssertTrue(app.revealFullyVisible("workout-calendar-actual-record-\(restDayRecordID)", in: detailsScroll))
+        captureW15Calendar("W15 rest day with separately recorded workout")
+        XCTAssertTrue(app.revealFullyVisible("workout-calendar-entry-detail-\(restID)", in: detailsScroll))
+        app.buttons["workout-calendar-entry-detail-\(restID)"].firstMatch.auditTap()
+        XCTAssertTrue(app.descendants(matching: .any)["workout-calendar-actual-record-\(restDayRecordID)"].firstMatch
+            .waitForExistence(timeout: 5), "Rest detail should preserve the separately recorded workout")
+        captureW15Calendar("W15 rest detail with recorded workout")
+    }
+
+    private func captureW15Calendar(_ name: String) {
+        let device = UIDevice.current.userInterfaceIdiom == .pad ? "iPad" : "iPhone"
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "\(device) \(name) PNG"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+        let hierarchy = XCTAttachment(string: app.debugDescription)
+        hierarchy.name = "\(device) \(name) AX"
+        hierarchy.lifetime = .keepAlways
+        add(hierarchy)
+    }
+
     func testWorkoutMenuTimeAndCheckInReachRealPreparation() {
         var fresh = launchConfiguration
         fresh.additionalArguments += ["--ui-reset-weekly-workout-plan", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
@@ -293,12 +438,12 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         // of whether their second label is Rest Day or an assigned template.
         let calendarPane = plan.scrollViews.element(boundBy: 0)
         XCTAssertTrue(calendarPane.waitForExistence(timeout: 5))
-        let next = calendarPane.buttons.matching(NSPredicate(format: "label == %@", "Next Week")).firstMatch
-        let previous = calendarPane.buttons.matching(NSPredicate(format: "label == %@", "Previous Week")).firstMatch
+        let next = app.buttons["calendar-next-period"].firstMatch
+        let previous = app.buttons["calendar-previous-period"].firstMatch
         func dayLabels() -> [String] {
-            calendarPane.buttons.allElementsBoundByIndex.map(\.label).filter {
-                $0 != "Previous Week" && $0 != "Next Week"
-            }
+            calendarPane.buttons.matching(NSPredicate(
+                format: "identifier BEGINSWITH %@", "weekly-plan-day-"
+            )).allElementsBoundByIndex.map(\.label)
         }
         let before = dayLabels()
         XCTAssertEqual(before.count, 7, "W15 should display seven calendar day rows")
