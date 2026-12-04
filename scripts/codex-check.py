@@ -34,7 +34,9 @@ def git(root, *args):
 
 
 def repo_root():
-    return Path(git(Path.cwd(), "rev-parse", "--show-toplevel").decode().strip()).resolve()
+    output = git(Path.cwd(), "rev-parse", "--show-toplevel")
+    # Git appends one newline. Other trailing whitespace belongs to the path.
+    return Path(output.removesuffix(b"\n").decode()).resolve()
 
 
 def fingerprint(root, content_only=False):
