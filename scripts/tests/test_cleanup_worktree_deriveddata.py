@@ -133,6 +133,53 @@ class CleanupDerivedDataTests(unittest.TestCase):
         recovery = list(self.cache_root.glob(".worktree-deriveddata-cleanup-*/cache/Build/product"))
         self.assertEqual(len(recovery), 1)
 
+    def test_partial_deletion_blocks_retries_for_its_owner(self):
+        owned = self.cache("owned", self.worktree / "DUNE.xcodeproj")
+
+        def remove_metadata_then_fail(path):
+            (path / "info.plist").unlink()
+            raise PermissionError("injected deletion failure")
+
+        with mock.patch.object(cleanup.shutil, "rmtree", side_effect=remove_metadata_then_fail):
+            self.assertEqual(self.run_cleanup(True), 1)
+        self.assertFalse(owned.exists())
+        recovery, = self.cache_root.glob(".worktree-deriveddata-cleanup-*")
+        remaining = self.cache("remaining", self.worktree / "DUNE.xcodeproj")
+        for options in ([], ["--apply"]):
+            with self.subTest(options=options):
+                result = subprocess.run(
+                    ["python3", str(SCRIPT), "--worktree", str(self.worktree),
+                     "--derived-data-root", str(self.cache_root), *options],
+                    capture_output=True, text=True,
+                )
+                self.assertEqual(result.returncode, 1, result.stdout)
+                self.assertIn(f"Recovery required: preserved {recovery}", result.stderr)
+                self.assertTrue((recovery / "cache/Build/product").exists())
+                self.assertTrue(remaining.exists())
+
+        other = self.cache("other", self.other / "DUNE.xcodeproj")
+        self.assertEqual(cleanup.cleanup(self.other, [self.cache_root], True), 0)
+        self.assertFalse(other.exists())
+        self.assertTrue(recovery.exists())
+        self.assertTrue(remaining.exists())
+
+    def test_legacy_recovery_is_reported_only_for_its_verified_owner(self):
+        owned = self.cache("owned", self.worktree / "DUNE.xcodeproj")
+        recovery = self.cache_root / ".worktree-deriveddata-cleanup-legacy"
+        recovery.mkdir()
+        staged = owned.rename(recovery / "cache")
+        self.assertEqual(self.run_cleanup(True), 1)
+        self.assertTrue((staged / "Build/product").is_file())
+
+        # A custom root cannot turn a preserved recovery into a regular cache.
+        self.assertEqual(self.run_cleanup(True, [recovery]), 1)
+        self.assertTrue(staged.exists())
+
+        other = self.cache("other", self.other / "DUNE.xcodeproj")
+        self.assertEqual(cleanup.cleanup(self.other, [self.cache_root], True), 0)
+        self.assertFalse(other.exists())
+        self.assertTrue(staged.exists())
+
     def test_changed_ownership_between_scan_and_delete_is_preserved(self):
         owned = self.cache("owned", self.worktree / "DUNE.xcodeproj")
         original = cleanup.inspect_cache

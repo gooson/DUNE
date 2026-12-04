@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
+import os
 from pathlib import Path
 import plistlib
 import shutil
@@ -12,6 +14,10 @@ import sys
 import tempfile
 from typing import NamedTuple
 from xml.parsers.expat import ExpatError
+
+
+RECOVERY_PREFIX = ".worktree-deriveddata-cleanup-"
+OWNED_RECOVERY_PREFIX = RECOVERY_PREFIX + "owned-"
 
 
 class Cache(NamedTuple):
@@ -67,13 +73,28 @@ def inspect_cache(path: Path, worktree: Path) -> tuple[Cache | None, str]:
     return Cache(path, workspace, identity.st_dev, identity.st_ino), ""
 
 
+def recovery_prefix(worktree: Path) -> str:
+    owner = hashlib.sha256(os.fsencode(worktree)).hexdigest()
+    return f"{OWNED_RECOVERY_PREFIX}{owner}-"
+
+
+def owned_recovery(path: Path, worktree: Path, prefix: str) -> bool:
+    if path.name.startswith(OWNED_RECOVERY_PREFIX):
+        # A partial delete can remove info.plist before removing the cache.
+        return path.name.startswith(prefix)
+    if path.is_symlink():
+        return False
+    cache, _ = inspect_cache(path / "cache", worktree)
+    return cache is not None
+
+
 def delete_cache(expected: Cache, worktree: Path) -> Path | None:
     current, reason = inspect_cache(expected.path, worktree)
     if current != expected:
         raise ValueError(f"cache ownership or identity changed: {reason}")
     # Atomically detach the cache from its public pathname. A build recreating
     # that pathname cannot have its new directory removed by the recursive delete.
-    quarantine = Path(tempfile.mkdtemp(prefix=".worktree-deriveddata-cleanup-", dir=expected.path.parent))
+    quarantine = Path(tempfile.mkdtemp(prefix=recovery_prefix(worktree), dir=expected.path.parent))
     staged = quarantine / "cache"
     try:
         expected.path.rename(staged)
@@ -98,6 +119,7 @@ def delete_cache(expected: Cache, worktree: Path) -> Path | None:
 
 
 def cleanup(worktree: Path, roots: list[Path], apply: bool = False, *, allow_missing: bool = False) -> int:
+    prefix = recovery_prefix(worktree)
     candidates = []
     seen = set()
     failures = 0
@@ -116,8 +138,17 @@ def cleanup(worktree: Path, roots: list[Path], apply: bool = False, *, allow_mis
                 continue
             if root.is_relative_to(worktree) or worktree.is_relative_to(root):
                 raise ValueError(f"External cache root overlaps the worktree: {root}")
+            if any(parent.name.startswith(RECOVERY_PREFIX) for parent in (root, *root.parents)):
+                raise ValueError(f"Recovery directory cannot be scanned as a cache root: {root}")
             for path in sorted(root.iterdir()):
                 try:
+                    if path.name.startswith(RECOVERY_PREFIX):
+                        if owned_recovery(path, worktree, prefix):
+                            failures += 1
+                            print(f"Recovery required: preserved {path}", file=sys.stderr)
+                        else:
+                            print(f"Preserved: {path} (recovery directory for another or unknown owner)")
+                        continue
                     cache, reason = inspect_cache(path, worktree)
                     if cache is None:
                         print(f"Preserved: {path} ({reason})")
