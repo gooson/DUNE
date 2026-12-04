@@ -10,6 +10,25 @@ import subprocess
 import sys
 
 
+def destination_fields(row: str) -> dict[str, str]:
+    if not (row.startswith("{") and row.endswith("}")):
+        return {}
+
+    fields = {}
+    parts = row[1:-1].split(",")
+    for index, part in enumerate(parts):
+        key, separator, value = part.partition(":")
+        key = key.strip()
+        if not separator or key in fields:
+            return {}
+        if key == "name":
+            # Xcode prints the unescaped display name after the identity fields.
+            fields["name"] = ",".join([value, *parts[index + 1:]]).strip()
+            break
+        fields[key] = value.strip()
+    return fields
+
+
 def validate(devices: dict, runtimes: dict, destinations: str, udid: str, platform: str) -> dict:
     matches = [(runtime, device) for runtime, entries in devices.get("devices", {}).items()
                for device in entries if device.get("udid") == udid]
@@ -31,16 +50,30 @@ def validate(devices: dict, runtimes: dict, destinations: str, udid: str, platfo
 
     # CoreSimulator bootstatus alone can succeed while Xcode sees OS (null).
     # Require the same available ID, OS, and architecture in Xcode's readback.
-    available = destinations.split("Ineligible destinations", 1)[0]
-    for line in available.splitlines():
-        identity = re.search(r"\bid:\s*" + re.escape(udid) + r"\s*[,}]", line)
-        os_version = re.search(r"\bOS:\s*([\d.]+)\s*[,}]", line)
-        arch = re.search(r"\barch:\s*([A-Za-z0-9_]+)\s*[,}]", line)
-        if (identity and os_version and arch and "error:" not in line
-                and f"platform:{platform} Simulator" in line.replace(": ", ":")
-                and os_version.group(1) == version):
+    available = False
+    for line in destinations.splitlines():
+        row = line.strip()
+        if re.fullmatch(r"(?:Ineligible destinations(?: for .+)?|Destinations incompatible with .+):", row):
+            break
+        if re.fullmatch(r"(?:Available destinations(?: for .+)?|Destinations compatible with .+):", row):
+            available = True
+            continue
+        if not available:
+            continue
+
+        fields = destination_fields(row)
+        name = fields.get("name", "")
+        # Xcode also prints a trailing error after the name for ineligible rows.
+        # Accept that delimiter as name text only when CoreSimulator confirms it.
+        if "error" in fields or (re.search(r",\s*error\s*:", name)
+                                 and name != device.get("name")):
+            continue
+        architecture = fields.get("arch", "")
+        if (fields.get("id") == udid and fields.get("OS") == version
+                and fields.get("platform") == f"{platform} Simulator"
+                and re.fullmatch(r"[A-Za-z0-9_]+", architecture)):
             return {"udid": udid, "runtime": runtime_id, "version": version,
-                    "state": device["state"], "architecture": arch.group(1)}
+                    "state": device["state"], "architecture": architecture}
     raise ValueError(f"Selected Xcode does not expose a usable {platform} {version} destination for {udid}")
 
 
