@@ -3,7 +3,7 @@ topic: 빌드 실행기 옵션 값 검증
 tags: [build, bash, cli, argument-validation]
 date: 2026-12-04
 category: plan
-status: approved
+status: implemented
 confidence: high
 related_solutions: [../solutions/testing/2026-10-30-branch-core-validation-budget.md]
 related_brainstorms: []
