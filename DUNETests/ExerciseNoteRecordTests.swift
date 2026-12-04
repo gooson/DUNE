@@ -33,7 +33,9 @@ struct ExerciseNoteRecordTests {
 
     @Test("Latest note has deterministic identity ordering and stays exercise-specific")
     func selectsLatestNote() throws {
-        let context = try makeContainer().mainContext
+        let container = try makeContainer()
+        defer { withExtendedLifetime(container) {} }
+        let context = container.mainContext
         let low = ExerciseNoteRecord(exerciseDefinitionID: "squat", text: "First")
         let high = ExerciseNoteRecord(exerciseDefinitionID: "squat", text: "Second")
         low.id = try #require(UUID(uuidString: "00000000-0000-0000-0000-000000000001"))
@@ -51,7 +53,9 @@ struct ExerciseNoteRecordTests {
 
     @Test("Staging preserves caller rollback and identical text does not dirty the store")
     func stagesChangesAndPreservesNoOp() throws {
-        let context = try makeContainer().mainContext
+        let container = try makeContainer()
+        defer { withExtendedLifetime(container) {} }
+        let context = container.mainContext
         try ExerciseNoteRecord.set("  Brace before lifting  ", for: "squat", in: context)
         #expect(context.hasChanges)
         try context.save()
@@ -67,7 +71,9 @@ struct ExerciseNoteRecordTests {
 
     @Test("Clearing keeps the newest tombstone even when the clock moves backwards")
     func clearDoesNotExposeOlderDuplicate() throws {
-        let context = try makeContainer().mainContext
+        let container = try makeContainer()
+        defer { withExtendedLifetime(container) {} }
+        let context = container.mainContext
         let older = ExerciseNoteRecord(exerciseDefinitionID: "squat", text: "Old")
         let newest = ExerciseNoteRecord(exerciseDefinitionID: "squat", text: "New")
         older.updatedAt = Date().addingTimeInterval(100)
@@ -87,7 +93,9 @@ struct ExerciseNoteRecordTests {
 
     @Test("Blank exercise identifiers cannot create notes")
     func rejectsBlankExerciseID() throws {
-        let context = try makeContainer().mainContext
+        let container = try makeContainer()
+        defer { withExtendedLifetime(container) {} }
+        let context = container.mainContext
         #expect(throws: ExerciseNoteRecord.ValidationError.self) {
             try ExerciseNoteRecord.set("Guidance", for: " \n ", in: context)
         }
