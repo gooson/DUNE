@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -23,15 +24,29 @@ from typing import Any, Iterator
 FIELDS = ("input", "cached", "cache_write", "output", "reasoning", "total", "uncached")
 LARGE_OUTPUT_CHARS = 20_000
 TRUNCATION_MARKERS = ("truncated", "output limit", "chars truncated")
+FRACTIONAL_TIMESTAMP = re.compile(
+    r"([0-9]{4}-[0-9]{2}-[0-9]{2}[T ][0-9]{2}:[0-9]{2}:[0-9]{2})"
+    r"\.([0-9]+)([+-].+)"
+)
 
 
 def timestamp(value: Any) -> datetime | None:
     if not isinstance(value, str):
         return None
+    iso_value = value.replace("Z", "+00:00")
     try:
-        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        try:
+            parsed = datetime.fromisoformat(iso_value)
+        except ValueError:
+            # Python 3.9 accepts only 3 or 6 fractional-second digits.
+            match = FRACTIONAL_TIMESTAMP.fullmatch(iso_value)
+            if match is None:
+                return None
+            local_time, fraction, offset = match.groups()
+            microseconds = fraction[:6].ljust(6, "0")
+            parsed = datetime.fromisoformat(f"{local_time}.{microseconds}{offset}")
         return parsed.astimezone(timezone.utc) if parsed.tzinfo else None
-    except ValueError:
+    except (ValueError, OverflowError):
         return None
 
 
