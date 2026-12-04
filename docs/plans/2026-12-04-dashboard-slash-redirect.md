@@ -1,7 +1,9 @@
 ---
 topic: dashboard-slash-redirect
 date: 2026-12-04
-status: approved
+status: implemented
+category: plan
+tags: [dashboard, http, relative-links]
 confidence: high
 related_solutions:
   - docs/solutions/general/2026-10-31-offline-html-dashboard.md
@@ -22,7 +24,15 @@ related_brainstorms: []
 - 요청의 경로 인코딩과 쿼리를 유지한다. GET과 HEAD의 리디렉션은 본문이 비어 있고 길이가 0이어야 한다.
 - 변환된 HTML, index 직접 열기, 숨김 경로와 index 없는 디렉터리의 접근 정책을 유지한다.
 
-## 영향 파일 및 단계
+## 영향 파일
+
+| 파일 | 변경 |
+|---|---|
+| `scripts/serve-docs-dashboard.py` | 디렉터리 주소 리디렉션 |
+| `scripts/tests/test_serve_docs_dashboard.py` | HTTP 회귀 계약 |
+| `docs/solutions/general/2026-12-04-dashboard-slash-redirect.md` | 재현 방법과 후속 검증 기록 |
+
+## 구현 단계
 
 1. `scripts/tests/test_serve_docs_dashboard.py`에 슬래시 없는 문서 GET/HEAD와 리디렉션 도착지에서 하위 링크를 확인하는 계약을 추가하고 수정 전에 실패를 확인한다.
 2. `scripts/serve-docs-dashboard.py`의 기존 index 확인 직후에 HTTP 리디렉션을 처리한다. 표준 라이브러리와 같은 상태/길이를 사용하고 목적지는 이 서버의 경로에 한정한다.
