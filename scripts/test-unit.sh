@@ -74,7 +74,7 @@ while [[ $# -gt 0 ]]; do
             shift 2
             ;;
         --result-bundle-path)
-            if [[ $# -lt 2 || -z "$2" || "$2" == --* ]]; then
+            if [[ $# -lt 2 || -z "$2" || "$2" == -* ]]; then
                 echo "--result-bundle-path requires a path" >&2
                 exit 2
             fi
@@ -94,7 +94,7 @@ while [[ $# -gt 0 ]]; do
             shift
             ;;
         --log-file)
-            if [[ $# -lt 2 || -z "$2" || "$2" == --* ]]; then
+            if [[ $# -lt 2 || -z "$2" || "$2" == -* ]]; then
                 echo "--log-file requires a path" >&2
                 exit 2
             fi
