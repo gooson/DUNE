@@ -20,6 +20,20 @@ MAX_FAILURES = 12
 MAX_LINE_LENGTH = 300
 
 
+# UI test suites use top-level Swift class declarations and four-space members.
+SWIFT_SUITE = re.compile(
+    r"^(?:(?:private|fileprivate|internal|public|open|final|nonisolated)[ \t]+)*"
+    r"class[ \t]+([A-Za-z_]\w*)\b[^{}]*\{[^\S\n]*(?://[^\n]*)?\n(.*?)^}",
+    re.MULTILINE | re.DOTALL,
+)
+SWIFT_TEST_METHOD = re.compile(
+    r"^[ ]{4}(?:(?:@objc|@MainActor|final|override|dynamic|nonisolated|public|internal|open)[ \t]+)*"
+    r"func[ \t]+(test\w*)[ \t]*\(\s*\)"
+    r"(?:\s+async)?(?:\s+throws(?:\([^()\n]*\))?)?(?:\s*->\s*(?:Void|\(\)))?\s*\{",
+    re.MULTILINE,
+)
+
+
 def covers(selector: str, case: str) -> bool:
     return selector == case or case.startswith(selector + "/")
 
@@ -28,7 +42,11 @@ def check_plan(path: Path, selectors: list[str], target: str = "DUNEUITests") ->
     plan = json.loads(path.read_text(encoding="utf-8"))
     skipped = [target + "/" + test for entry in plan.get("testTargets", [])
                for test in entry.get("skippedTests", [])]
-    sources = list(path.parent.rglob("*.swift"))
+    methods_by_suite: dict[str, set[str]] = {}
+    if any(selector != target for selector in selectors):
+        for source in path.parent.rglob("*.swift"):
+            for suite, body in SWIFT_SUITE.findall(source.read_text(encoding="utf-8")):
+                methods_by_suite.setdefault(suite, set()).update(SWIFT_TEST_METHOD.findall(body))
     for selector in selectors:
         if selector == target:
             continue
@@ -36,12 +54,10 @@ def check_plan(path: Path, selectors: list[str], target: str = "DUNEUITests") ->
         if parts[0] != target or len(parts) not in (2, 3):
             raise ValueError(f"invalid UI test selector: {selector}")
         suite = parts[1]
-        suite_sources = [source for source in sources
-                         if re.search(r"\bclass\s+" + re.escape(suite) + r"\b", source.read_text())]
-        if not suite_sources:
+        methods = methods_by_suite.get(suite)
+        if not methods:
             raise ValueError(f"unknown UI test suite: {suite}")
-        if len(parts) == 3 and not any(re.search(r"\bfunc\s+" + re.escape(parts[2]) + r"\s*\(",
-                                                  source.read_text()) for source in suite_sources):
+        if len(parts) == 3 and parts[2] not in methods:
             raise ValueError(f"unknown UI test method: {selector}")
         for skip in skipped:
             if covers(skip, selector):
