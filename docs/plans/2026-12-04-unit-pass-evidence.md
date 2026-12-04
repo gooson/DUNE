@@ -1,9 +1,9 @@
 ---
-topic: XCTest 전건 스킵의 단위 테스트 성공 판정 수정
+topic: 단위 테스트 전건 스킵의 성공 판정 수정
 tags: [unit-testing, xctest, skipped-tests, runner]
 date: 2026-12-04
 category: plan
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - docs/solutions/testing/2026-10-30-unit-test-selection.md
@@ -65,9 +65,15 @@ related_brainstorms: []
 
 ## Risks
 
-- Swift Testing의 양수 성공 요약은 해당 프레임워크의 기존 로그 계약으로 처리한다. XCTest의 명시적 skip 수량 검증과 개별 Swift Testing case 판정은 범위가 다르다.
+- Swift Testing의 스킵 이벤트가 생략된 텍스트 로그에는 건너뛴 수를 복원할 근거가 없다.
 - Swift Testing 요약에는 선택적인 체크 표식이 있다. 단수·복수 suite 및 표식 유무를 fixture에서 확인한다.
 
 ## Confidence Assessment
 
 높음. 종료 코드 0과 전건 스킵을 조합한 회귀는 모의 xcodebuild로 결정적으로 검증할 수 있다.
+
+## Implementation Result
+
+- 최초 XCTest 재현 외에, macOS Swift Testing 2403에서도 전건 스킵이 양수 성공 요약으로 출력되는 것을 확인했다. 개별 스킵 이벤트와 집계 건수를 대조하고 console 기호와 SF Symbols 형식을 모두 지원했다.
+- Python 3.9.6 계약 84개와 실제 SwiftPM 로그 두 종류의 재생, 셸 구문, iOS·Watch dry-run을 확인했다.
+- 실행기만 변경해 실제 DUNE 앱 빌드와 UI 검증은 로컬 범위 밖으로 판정했다.
