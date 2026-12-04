@@ -125,10 +125,8 @@ class ResourceBudgetTests(unittest.TestCase):
             (target, ("--scheme", "DUNE"), "--platform"),
             (target, ("--scheme", "DUNE", "--platform", "ios"), "--log-file"),
         )
+        invalid_values = ((), ("",), ("--no-regen",), ("-h",), ("-x",))
         for runner, prefix, option in cases:
-            invalid_values = [(), ("",), ("--no-regen",)]
-            if runner == target:
-                invalid_values.append(("-h",))
             for value in invalid_values:
                 with self.subTest(runner=runner, option=option, value=value):
                     with tempfile.TemporaryDirectory() as directory:

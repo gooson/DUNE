@@ -48,7 +48,7 @@ EOF
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --scheme|--platform|--log-file)
-            if [[ $# -lt 2 || -z "$2" || "$2" == --* || "$2" == -h ]]; then
+            if [[ $# -lt 2 || -z "$2" || "$2" == -* ]]; then
                 echo "$1 requires a value" >&2
                 exit 2
             fi
