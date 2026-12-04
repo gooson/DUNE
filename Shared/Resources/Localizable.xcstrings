@@ -5293,6 +5293,29 @@
         }
       }
     },
+    "Add amount" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add amount"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "追加"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추가"
+          }
+        }
+      }
+    },
     "Add an exercise name to the transcript first." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6294,6 +6317,52 @@
         }
       }
     },
+    "Amount entry" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amount entry"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "入力方法"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "입력 방식"
+          }
+        }
+      }
+    },
+    "Amount to add" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amount to add"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "追加する量"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추가할 양"
+          }
+        }
+      }
+    },
     "An unexpected error occurred" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6721,6 +6790,29 @@
         }
       }
     },
+    "Apple Health history not loaded for this date" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Health history not loaded for this date"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この日のAppleヘルスケアの記録は取得範囲外です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 날짜의 Apple 건강 기록은 조회 범위 밖이에요."
+          }
+        }
+      }
+    },
     "Apple Health manages iCloud sync for workouts saved to Health." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6740,6 +6832,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "건강 앱에 저장한 운동은 Apple 건강의 iCloud 설정에 따라 동기화됩니다."
+          }
+        }
+      }
+    },
+    "Apple Health workouts unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Health workouts unavailable"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appleヘルスケアのワークアウトを取得できません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple 건강의 운동을 불러올 수 없어요."
           }
         }
       }
@@ -7540,6 +7655,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동 달성 자동 기록, 반복 습관 주기 설정, 체크리스트 리마인더를 제때 받으세요."
+          }
+        }
+      }
+    },
+    "Automatic record" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic record"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자동 기록"
+          }
+        }
+      }
+    },
+    "Automatic records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic records"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자동 기록"
           }
         }
       }
@@ -11488,6 +11649,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "HRV와 안정시 심박수를 확인하여 매일 몸의 준비 상태를 알아보세요."
+          }
+        }
+      }
+    },
+    "Checking Apple Health workouts…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checking Apple Health workouts…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appleヘルスケアのワークアウトを確認中…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple 건강의 운동을 확인하고 있어요…"
           }
         }
       }
@@ -15791,6 +15975,29 @@
         }
       }
     },
+    "Daily total" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daily total"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1日の合計"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하루 합계"
+          }
+        }
+      }
+    },
     "Daily totals" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16663,6 +16870,29 @@
         }
       }
     },
+    "Did not do" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Did not do"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "しなかった"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "안 함"
+          }
+        }
+      }
+    },
     "Difference" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -17484,6 +17714,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "시간은 1~%lld초 사이여야 합니다"
+          }
+        }
+      }
+    },
+    "Duration must be between 1 and 1440 minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duration must be between 1 and 1440 minutes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "時間は1〜1,440分で入力してください"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시간은 1~1,440분으로 입력하세요"
           }
         }
       }
@@ -18572,6 +18825,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "총합을 입력하면 다음 예정일을 확인할 수 있어요."
+          }
+        }
+      }
+    },
+    "Enter an amount greater than 0" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter an amount greater than 0"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0より大きい値を入力してください"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0보다 큰 값을 입력하세요"
           }
         }
       }
@@ -34268,6 +34544,29 @@
         }
       }
     },
+    "No manual habits available to pin." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No manual habits available to pin."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "固定できる手入力の習慣がありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "고정할 수 있는 직접 입력 습관이 없어요."
+          }
+        }
+      }
+    },
     "No matching places found" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -35303,6 +35602,29 @@
         }
       }
     },
+    "No workouts recorded for this date." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No workouts recorded for this date."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この日のワークアウトはありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이날 기록된 운동이 없어요."
+          }
+        }
+      }
+    },
     "NO₂" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -35503,6 +35825,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "관심 없음"
+          }
+        }
+      }
+    },
+    "Not recorded" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not recorded"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "미기록"
           }
         }
       }
@@ -38114,6 +38459,29 @@
         }
       }
     },
+    "Pin a habit to record it here." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pin a habit to record it here."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "よく記録する習慣を固定できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자주 기록하는 습관을 고정해 보세요."
+          }
+        }
+      }
+    },
     "Pinned" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -38127,6 +38495,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "고정됨"
+          }
+        }
+      }
+    },
+    "Pinned Habits" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pinned Habits"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "固定する習慣"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "고정할 습관"
+          }
+        }
+      }
+    },
+    "Pins" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pins"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "固定を編集"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "고정 편집"
           }
         }
       }
@@ -39922,6 +40336,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "질문"
+          }
+        }
+      }
+    },
+    "Quick Journal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quick Journal"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クイック記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "빠른 기록"
+          }
+        }
+      }
+    },
+    "Quick Record" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quick Record"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クイック記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "빠른 기록"
           }
         }
       }
@@ -43047,6 +43507,29 @@
         }
       }
     },
+    "Result" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Result"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録の状態"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록 상태"
+          }
+        }
+      }
+    },
     "Results" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -45728,6 +46211,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "오늘은 높은 목표를 세워보세요. PR에 도전하거나 새로운 운동을 시도하기 완벽한 시기입니다."
+          }
+        }
+      }
+    },
+    "Set daily total" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set daily total"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1日の合計を変更"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하루 합계 수정"
           }
         }
       }
@@ -51820,6 +52326,29 @@
         }
       }
     },
+    "The amount is added to this day's total." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The amount is added to this day's total."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "入力した量をこの日の合計に加えます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "입력한 양을 이날의 합계에 더해요."
+          }
+        }
+      }
+    },
     "The app icon and launch screen use the same design." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -52639,6 +53168,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 습관은 수동으로 기록할 수 없어요"
+          }
+        }
+      }
+    },
+    "This habit has no dates available yet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This habit has no dates available yet."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この習慣を記録できる日付はまだありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아직 이 습관을 기록할 날짜가 없어요."
           }
         }
       }

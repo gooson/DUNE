@@ -416,4 +416,181 @@ struct LifeLogReplacementTests {
         #expect(vm.cycleSnapshot(for: habit, referenceDate: now)?.nextDueDate == nil)
     }
 
+    @Test("An explicit negative check is visible without completing a day or streak")
+    func explicitNotDoneHistoryAndProgress() throws {
+        let now = Date()
+        let habit = habit(type: .check, createdAt: day(-10, from: now))
+        let previous = HabitLog(date: now, value: 1, completedAt: now.addingTimeInterval(-60))
+        habit.logs = [previous]
+        let vm = LifeViewModel()
+        let plan = try #require(vm.prepareLogReplacement(
+            for: habit, value: 0, date: now, referenceDate: now, explicitNotDone: true
+        ))
+        let negative = try #require(plan.newLog)
+        #expect(plan.existingLogs.map(\.id) == [previous.id])
+        #expect(HabitLogResolution.isExplicitlyNotDone(negative))
+        #expect(!HabitLogResolution.isZeroTombstone(negative))
+        habit.logs = [previous, negative]
+        vm.didFinishSaving()
+        vm.calculateProgresses(habits: [habit], todayExerciseExists: false, referenceDate: now)
+
+        let history = vm.historyEntries(for: habit)
+        #expect(history.count == 1)
+        #expect(history.first?.isExplicitlyNotDone == true)
+        #expect(history.first?.isAutoCompleted == false)
+        #expect(vm.habitProgresses.first?.todayValue == 0)
+        #expect(vm.habitProgresses.first?.streak == 0)
+        #expect(vm.habitProgresses.first?.historyCount == 1)
+        #expect(vm.completedCount == 0)
+    }
+
+    @Test("Negative checks compete with totals and clearing markers by timestamp")
+    func negativeReplacementConvergence() {
+        let now = Date()
+        let date = day(-1, from: now)
+        let habit = habit(type: .check, createdAt: day(-10, from: now))
+        let completed = HabitLog(date: date, value: 1, completedAt: now.addingTimeInterval(-60), memo: HabitLogResolution.dailyTotalMemo)
+        let negative = HabitLog(date: date, value: 0, completedAt: now, memo: HabitLogResolution.notDoneMemo)
+        let cleared = HabitLog(date: date, value: 0, completedAt: now.addingTimeInterval(60), memo: HabitLogResolution.dailyTotalMemo)
+        let vm = LifeViewModel()
+
+        for logs in [[completed, negative], [negative, completed]] {
+            #expect(HabitLogResolution.resolve(logs, habitID: habit.id).map(\.id) == [negative.id])
+        }
+        habit.logs = [negative, cleared, completed]
+        #expect(vm.historyEntries(for: habit).isEmpty)
+        completed.completedAt = now.addingTimeInterval(120)
+        #expect(vm.historyEntries(for: habit).map(\.id) == [completed.id])
+        #expect(vm.historyEntries(for: habit).first?.isExplicitlyNotDone == false)
+    }
+
+    @Test("Negative checks preserve auto logs and newer scheduling actions")
+    func negativePreservesAutoAndLaterCycleActions() {
+        let now = Date()
+        let date = day(-1, from: now)
+        let habit = habit(type: .check, frequency: .interval(days: 7), createdAt: day(-10, from: now))
+        let negative = HabitLog(date: date, value: 0, completedAt: now, memo: HabitLogResolution.notDoneMemo)
+        let auto = HabitLog(date: date, value: 1, isAutoCompleted: true)
+        let skip = HabitLog(date: date, value: 0, completedAt: now.addingTimeInterval(60), memo: "[dune-life-cycle-skip]")
+        let oldSkip = HabitLog(date: date, value: 0, completedAt: now.addingTimeInterval(-60), memo: "[dune-life-cycle-skip]")
+
+        let resolved = HabitLogResolution.resolve([oldSkip, negative, auto, skip], habitID: habit.id)
+        #expect(Set(resolved.map(\.id)) == Set([negative.id, auto.id, skip.id]))
+        habit.logs = resolved
+        let vm = LifeViewModel()
+        #expect(vm.cycleSnapshot(for: habit, referenceDate: now)?.lastAction == .skip)
+        #expect(vm.historyEntries(for: habit).first { $0.id == auto.id }?.isAutoCompleted == true)
+    }
+
+    @Test("A negative check never starts or advances a recurring cycle")
+    func negativeDoesNotAdvanceCycle() {
+        let now = Date()
+        let habit = habit(type: .check, frequency: .interval(days: 7), createdAt: day(-20, from: now))
+        habit.recurringStartPointRaw = HabitRecurringStartPoint.firstCompletion.rawValue
+        let negative = HabitLog(date: day(-1, from: now), value: 0, memo: HabitLogResolution.notDoneMemo)
+        habit.logs = [negative]
+        let vm = LifeViewModel()
+        #expect(vm.cycleSnapshot(for: habit, referenceDate: now)?.nextDueDate == nil)
+        #expect(vm.cycleSnapshot(for: habit, referenceDate: now)?.lastCompletedAt == nil)
+        #expect(vm.cycleSnapshot(for: habit, referenceDate: now)?.historyCount == 1)
+
+        let completed = HabitLog(date: day(-10, from: now), value: 1)
+        habit.logs = [completed, negative]
+        #expect(vm.cycleSnapshot(for: habit, referenceDate: now)?.nextDueDate == day(-3, from: now))
+        #expect(vm.cycleSnapshot(for: habit, referenceDate: now)?.lastCompletedAt == day(-10, from: now))
+    }
+
+    @Test("Only a zero-valued check may be saved as explicitly not done")
+    func negativeInputValidation() {
+        let now = Date()
+        for (type, value) in [(HabitType.check, 1.0), (.count, 0.0), (.duration, 0.0)] {
+            let habit = habit(type: type, createdAt: day(-10, from: now))
+            let vm = LifeViewModel()
+            #expect(vm.prepareLogReplacement(for: habit, value: value, referenceDate: now, explicitNotDone: true) == nil)
+            #expect(vm.validationError != nil)
+            #expect(!vm.isSaving)
+        }
+    }
+
+    @Test("Milliliter goals and totals accept realistic volume across input paths", arguments: [1250.0, 2000.0, 10_000.0])
+    func milliliterGoalAndTotal(value: Double) throws {
+        let now = Date()
+        let vm = LifeViewModel()
+        vm.name = "Water"
+        vm.selectedType = .count
+        vm.goalUnit = " mL "
+        vm.goalValue = String(value)
+        let habit = try #require(vm.createValidatedHabit())
+        #expect(habit.goalValue == value)
+        habit.createdAt = day(-10, from: now)
+        vm.didFinishSaving()
+        #expect(vm.createValidatedLog(for: habit, value: value)?.value == value)
+        vm.didFinishSaving()
+        #expect(vm.prepareLogReplacement(for: habit, value: value, referenceDate: now)?.newLog?.value == value)
+        vm.didFinishSaving()
+        habit.frequencyTypeRaw = "interval"
+        habit.weeklyTargetDays = 7
+        habit.recurringStartConfiguredAt = habit.createdAt
+        #expect(vm.previewPastRecordNextDueDate(for: habit, value: value, date: day(-1, from: now), referenceDate: now) != nil)
+    }
+
+    @Test("Volume extension preserves ordinary count and duration limits")
+    func quantityBoundsRemainLimited() {
+        let now = Date()
+        for (type, unit, value) in [
+            (HabitType.count, "mL", 10_001.0), (.count, "glasses", 1250.0),
+            (.duration, "mL", 1441.0), (.count, "mL", -1.0)
+        ] {
+            let habit = habit(type: type, createdAt: day(-10, from: now))
+            habit.goalUnit = unit
+            let vm = LifeViewModel()
+            #expect(vm.prepareLogReplacement(for: habit, value: value, referenceDate: now) == nil)
+            #expect(vm.createValidatedLog(for: habit, value: value) == nil)
+            vm.name = "Practice"
+            vm.selectedType = type
+            vm.goalUnit = unit
+            vm.goalValue = String(value)
+            #expect(vm.createValidatedHabit() == nil)
+            #expect(!vm.isSaving)
+        }
+    }
+
+    @Test("Journal workouts retain origin and time while collapsing linked Health copies")
+    func journalWorkoutSourcesAndDeduplication() throws {
+        let now = day(0, from: Date()).addingTimeInterval(12 * 3600)
+        let local = ExerciseRecord(date: now.addingTimeInterval(-3600), exerciseType: "My routine", duration: 900)
+        let imported = ExerciseRecord(date: now.addingTimeInterval(-1800), exerciseType: "Running", duration: 100,
+                                      isFromHealthKit: true, healthKitWorkoutID: "LINKED")
+        let linked = WorkoutSummary(id: "linked", type: "Running", activityType: .running,
+                                    duration: 1200, calories: nil, distance: nil, date: imported.date)
+        let healthOnly = WorkoutSummary(id: "health", type: "Cycling", activityType: .cycling,
+                                        duration: 600, calories: nil, distance: nil, date: now.addingTimeInterval(-600))
+        let vm = LifeViewModel()
+        vm.calculateAutoExerciseProgresses(exerciseRecords: [local, imported],
+                                          healthKitWorkouts: [linked, healthOnly, healthOnly], referenceDate: now)
+        let rows = try #require(vm.journalWorkoutsByDay[day(0, from: now)])
+        #expect(rows.map(\.id) == [healthOnly.id, imported.id.uuidString, local.id.uuidString])
+        #expect(rows.map(\.fromHealth) == [true, true, false])
+        #expect(rows.map(\.duration) == [600, 1200, 900])
+        #expect(rows.last?.title == "My routine")
+        #expect(rows.first?.title == WorkoutActivityType.cycling.displayName)
+    }
+
+    @Test("Journal workout refresh removes old days and rejects future or invalid samples")
+    func journalWorkoutRefreshAndEligibility() {
+        let now = day(0, from: Date()).addingTimeInterval(12 * 3600)
+        let previous = ExerciseRecord(date: day(-1, from: now), exerciseType: "Routine", duration: 600)
+        let future = ExerciseRecord(date: now.addingTimeInterval(3600), exerciseType: "Routine", duration: 600)
+        let invalid = ExerciseRecord(date: now, exerciseType: "Routine", duration: .nan)
+        let empty = ExerciseRecord(date: now, exerciseType: "Empty", duration: 0)
+        let health = WorkoutSummary(id: "future", type: "Running", activityType: .running,
+                                    duration: 600, calories: nil, distance: nil, date: future.date)
+        let vm = LifeViewModel()
+        vm.calculateAutoExerciseProgresses(exerciseRecords: [previous, future, invalid, empty],
+                                          healthKitWorkouts: [health], referenceDate: now)
+        #expect(vm.journalWorkoutsByDay.count == 1)
+        #expect(vm.journalWorkoutsByDay[day(-1, from: now)]?.map(\.id) == [previous.id.uuidString])
+        vm.calculateAutoExerciseProgresses(exerciseRecords: [], referenceDate: now)
+        #expect(vm.journalWorkoutsByDay.isEmpty)
+    }
 }

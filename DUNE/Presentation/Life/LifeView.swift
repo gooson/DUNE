@@ -264,6 +264,12 @@ private struct HabitListQueryView: View {
     @State private var showsCompleted = false
     @State private var showsUpcoming = false
     @State private var showsDefaultGoals = true
+    private struct JournalSelection: Identifiable {
+        var id: UUID { habit.id }
+        let habit: HabitDefinition
+        let date: Date
+    }
+    @State private var journalSelection: JournalSelection?
     @State private var pastSelection: PastSelection?
     @State private var undoRecord: UndoRecord?
     @State private var weeklyCompletedDays: [UUID: Int] = [:]
@@ -313,6 +319,14 @@ private struct HabitListQueryView: View {
                 .accessibilityLabel(Text("Life progress \(viewModel.completedCount) of \(viewModel.totalActiveCount)"))
                 .accessibilityIdentifier("life-hero-progress")
 
+            LifeJournalSection(
+                habits: habits, logs: habitLogs,
+                workoutsByDay: viewModel.journalWorkoutsByDay,
+                healthStateForDate: { canLoadHealthKitData ? healthWorkouts.readState(for: $0) : .unavailable }
+            ) { habit, date in
+                journalSelection = JournalSelection(habit: habit, date: date)
+            }
+
             habitsSection()
             autoAchievementsSection()
             if habits.contains(where: { !$0.isAutoLinked }) {
@@ -331,13 +345,19 @@ private struct HabitListQueryView: View {
             ArchivedHabitCountView()
 
         }
+        .sheet(item: $journalSelection, onDismiss: { viewModel.validationError = nil }) { selection in
+            LifeQuickRecordSheet(habit: selection.habit, additionalLogs: habitLogs, initialDate: selection.date) { date, value, notDone in
+                replaceValue(for: selection.habit, value: value, date: date,
+                             isPastEntry: !Calendar.current.isDateInToday(date), explicitNotDone: notDone)
+            }
+        }
         .sheet(item: $pastSelection, onDismiss: { viewModel.validationError = nil }) { selection in
-            HabitPastRecordSheet(habits: habits, additionalLogs: habitLogs, selectedHabit: selection.habit) { habit, date, value in
-                replaceValue(for: habit, value: value, date: date, isPastEntry: true)
+            HabitPastRecordSheet(habits: habits, additionalLogs: habitLogs, selectedHabit: selection.habit) { habit, date, value, notDone in
+                replaceValue(for: habit, value: value, date: date, isPastEntry: true, explicitNotDone: notDone)
             }
         }
         .alert("Check your entry", isPresented: Binding(
-            get: { viewModel.validationError != nil && pastSelection == nil
+            get: { viewModel.validationError != nil && pastSelection == nil && journalSelection == nil
                 && !viewModel.isShowingAddSheet && !viewModel.isShowingEditSheet },
             set: { if !$0 { viewModel.validationError = nil } }
         )) {
@@ -391,9 +411,10 @@ private struct HabitListQueryView: View {
     private var autoAchievementInputSignature: Int {
         var hasher = Hasher()
         hasher.combine(exerciseRecords.count)
-        for record in exerciseRecords.prefix(200) {
+        for record in exerciseRecords {
             hasher.combine(record.id)
             hasher.combine(record.date)
+            hasher.combine(record.duration)
             hasher.combine(record.healthKitWorkoutID ?? "")
             hasher.combine(record.isFromHealthKit)
             hasher.combine(record.exerciseDefinitionID ?? "")
@@ -900,9 +921,9 @@ private struct HabitListQueryView: View {
     }
 
     @discardableResult
-    private func replaceValue(for habit: HabitDefinition, value: Double, date: Date = Date(), isPastEntry: Bool = false) -> Bool {
+    private func replaceValue(for habit: HabitDefinition, value: Double, date: Date = Date(), isPastEntry: Bool = false, explicitNotDone: Bool = false) -> Bool {
         guard let replacement = viewModel.prepareLogReplacement(
-            for: habit, value: value, date: date, isPastEntry: isPastEntry, additionalLogs: habitLogs
+            for: habit, value: value, date: date, isPastEntry: isPastEntry, additionalLogs: habitLogs, explicitNotDone: explicitNotDone
         ) else { return false }
         let wasCompleted = viewModel.habitProgresses.first { $0.id == habit.id }?.isCompleted ?? false
         let saved = replacement.existingLogs.map {
@@ -1260,13 +1281,13 @@ struct HabitHistorySheet: View {
     }
 
     private func entryActionIcon(_ entry: LifeViewModel.HabitHistoryEntry) -> some View {
-        Image(systemName: iconName(for: entry.action))
+        Image(systemName: entry.isExplicitlyNotDone ? "minus.circle" : iconName(for: entry.action))
             .font(.body)
-            .foregroundStyle(color(for: entry.action))
+            .foregroundStyle(entry.isExplicitlyNotDone ? Color.secondary : color(for: entry.action))
             .frame(minWidth: 36, minHeight: 36)
             .background {
                 Circle()
-                    .fill(color(for: entry.action).opacity(0.12))
+                    .fill((entry.isExplicitlyNotDone ? Color.secondary : color(for: entry.action)).opacity(0.12))
             }
     }
 
@@ -1284,7 +1305,9 @@ struct HabitHistorySheet: View {
                 .fontWeight(.medium)
                 .fixedSize(horizontal: false, vertical: true)
 
-            if entry.action == .complete {
+            Text(entry.isAutoCompleted ? "Automatic record" : "Manual entry")
+                .font(.caption2).foregroundStyle(.secondary)
+            if entry.action == .complete && !entry.isExplicitlyNotDone {
                 Text(valueDescription(for: entry))
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -1334,7 +1357,9 @@ struct HabitHistorySheet: View {
     // MARK: - Helpers
 
     private func actionTitle(for entry: LifeViewModel.HabitHistoryEntry) -> String {
-        switch entry.action {
+        if entry.isExplicitlyNotDone { return String(localized: "Did not do") }
+        if entry.action == .complete && entry.value < entry.goalValue { return String(localized: "Recorded") }
+        return switch entry.action {
         case .complete: String(localized: "Completed")
         case .skip: String(localized: "Skipped")
         case .snooze: String(localized: "Snoozed")

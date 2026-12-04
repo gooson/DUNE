@@ -3,7 +3,7 @@ import SwiftUI
 struct HabitPastRecordSheet: View {
     let habits: [HabitDefinition]
     let additionalLogs: [HabitLog]
-    let onSave: (HabitDefinition, Date, Double) -> Bool
+    let onSave: (HabitDefinition, Date, Double, Bool) -> Bool
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var colorScheme
@@ -11,6 +11,7 @@ struct HabitPastRecordSheet: View {
     @State private var selectedDate: Date
     @State private var totalInput = ""
     @State private var isCompleted = true
+    @State private var explicitlyNotDone = false
     @State private var validationError: String?
     @State private var isSaving = false
     @State private var previewViewModel = LifeViewModel()
@@ -20,7 +21,7 @@ struct HabitPastRecordSheet: View {
         additionalLogs: [HabitLog] = [],
         selectedHabit: HabitDefinition? = nil,
         selectedDate: Date? = nil,
-        onSave: @escaping (HabitDefinition, Date, Double) -> Bool
+        onSave: @escaping (HabitDefinition, Date, Double, Bool) -> Bool
     ) {
         self.habits = habits
         self.additionalLogs = additionalLogs
@@ -219,6 +220,12 @@ struct HabitPastRecordSheet: View {
                 case .check:
                     Toggle("Completed", isOn: $isCompleted)
                         .accessibilityIdentifier("habit-past-record-completed")
+                    if !isCompleted && selectedHabit.frequency.intervalDays == nil {
+                        Picker("Result", selection: $explicitlyNotDone) {
+                            Text("Not recorded").tag(false)
+                            Text("Did not do").tag(true)
+                        }
+                    }
                 case .count, .duration:
                     HStack {
                         TextField("Total", text: $totalInput)
@@ -231,9 +238,11 @@ struct HabitPastRecordSheet: View {
                         }
                     }
                 }
-                Text("Enter 0 to clear this date's manual record.")
+                if selectedHabit.habitType != .check {
+                    Text("Enter 0 to clear this date's manual record.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                }
             }
         }
     }
@@ -271,6 +280,7 @@ struct HabitPastRecordSheet: View {
     private func updateInput() {
         validationError = nil
         if selectedHabit?.habitType == .check {
+            explicitlyNotDone = existingLogs.contains { HabitLogResolution.isExplicitlyNotDone($0) }
             isCompleted = existingLogs.isEmpty || existingTotal > 0
         } else {
             totalInput = existingTotal == 0
@@ -292,18 +302,18 @@ struct HabitPastRecordSheet: View {
                 validationError = String(localized: "Enter a valid total")
                 return
             }
-            let maximum = selectedHabit.habitType == .duration ? 1440.0 : 999.0
+            let maximum = selectedHabit.habitType == .duration ? 1440.0 : LifeViewModel.maximumCountValue(for: selectedHabit.goalUnit)
             guard parsed >= 0, parsed <= maximum else {
                 validationError = selectedHabit.habitType == .duration
                     ? String(localized: "Duration must be between 0 and 1440 minutes")
-                    : String(localized: "Count must be between 0 and 999")
+                    : String(localized: "Count must be between 0 and \(Int(maximum))")
                 return
             }
             value = parsed
         }
 
         isSaving = true
-        if onSave(selectedHabit, selectedDate, value) {
+        if onSave(selectedHabit, selectedDate, value, selectedHabit.habitType == .check && !isCompleted && explicitlyNotDone) {
             dismiss()
         } else {
             isSaving = false
@@ -313,5 +323,5 @@ struct HabitPastRecordSheet: View {
 }
 
 #Preview {
-    HabitPastRecordSheet(habits: []) { _, _, _ in false }
+    HabitPastRecordSheet(habits: []) { _, _, _, _ in false }
 }
