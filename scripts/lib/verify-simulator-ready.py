@@ -15,11 +15,13 @@ def destination_fields(row: str) -> dict[str, str]:
         return {}
 
     fields = {}
-    for part in row[1:-1].split(","):
+    parts = row[1:-1].split(",")
+    for index, part in enumerate(parts):
         key, separator, value = part.partition(":")
         key = key.strip()
         if key == "name":
-            # The final display name is free text and can contain delimiters.
+            # Xcode prints the unescaped display name after the identity fields.
+            fields["name"] = ",".join([value, *parts[index + 1:]]).strip()
             break
         if not separator or key in fields:
             return {}
@@ -60,11 +62,16 @@ def validate(devices: dict, runtimes: dict, destinations: str, udid: str, platfo
             continue
 
         fields = destination_fields(row)
+        name = fields.get("name", "")
+        # Xcode also prints a trailing error after the name for ineligible rows.
+        # Accept that delimiter as name text only when CoreSimulator confirms it.
+        if "error" in fields or (re.search(r",\s*error\s*:", name)
+                                 and name != device.get("name")):
+            continue
         architecture = fields.get("arch", "")
         if (fields.get("id") == udid and fields.get("OS") == version
                 and fields.get("platform") == f"{platform} Simulator"
-                and re.fullmatch(r"[A-Za-z0-9_]+", architecture)
-                and not re.search(r",\s*error\s*:", row)):
+                and re.fullmatch(r"[A-Za-z0-9_]+", architecture)):
             return {"udid": udid, "runtime": runtime_id, "version": version,
                     "state": device["state"], "architecture": architecture}
     raise ValueError(f"Selected Xcode does not expose a usable {platform} {version} destination for {udid}")

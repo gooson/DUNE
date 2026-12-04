@@ -77,9 +77,17 @@ class SimulatorReadinessTests(unittest.TestCase):
             self.validate(destinations=destinations)
 
     def test_rejects_explicit_error_in_destination_row(self):
-        row = self.destination_row.replace(" }", ", error:Runtime unavailable }")
-        with self.assertRaisesRegex(ValueError, "usable"):
-            self.validate(destinations="Available destinations:\n" + row)
+        for row in (self.destination_row.replace("{ ", "{ error:Runtime unavailable, ", 1),
+                    self.destination_row.replace(" }", ", error:Runtime unavailable }")):
+            with self.subTest(row=row), self.assertRaisesRegex(ValueError, "usable"):
+                self.validate(destinations="Available destinations:\n" + row)
+
+    def test_accepts_error_delimiter_in_matching_core_simulator_name(self):
+        name = "Watch, error: note"
+        self.devices["devices"][self.runtime][0]["name"] = name
+        row = self.destination_row.replace("Owned Watch", name)
+        self.assertEqual(self.validate(destinations="Available destinations:\n" + row)["architecture"],
+                         "arm64")
 
     def test_rejects_row_outside_available_section(self):
         with self.assertRaisesRegex(ValueError, "usable"):
