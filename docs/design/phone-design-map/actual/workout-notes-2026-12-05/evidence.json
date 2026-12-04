@@ -64,8 +64,8 @@
     "state": "W15 planned bench press entry",
     "device": "iphone-18-pro",
     "udid": "C40CA14C-1472-43CA-9B2B-C9C86D969A8C",
-    "source": "Test-DUNEUITests-2026.12.05_05-10-10-+0900.xcresult",
-    "head": "8b86ffdd8",
+    "source": "Test-DUNEUITests-2026.12.05_05-54-41-+0900.xcresult",
+    "head": "6ad196107",
     "test": "ActivityExerciseRegressionTests/testWeeklyPlanExerciseNoteSavesAndReopensWithPreviousSets()",
     "accessibility": "iphone-18-pro-w15-planned-bench-press-entry.txt"
   },
@@ -74,8 +74,8 @@
     "state": "W06 saved reusable note",
     "device": "iphone-18-pro",
     "udid": "C40CA14C-1472-43CA-9B2B-C9C86D969A8C",
-    "source": "Test-DUNEUITests-2026.12.05_05-10-10-+0900.xcresult",
-    "head": "8b86ffdd8",
+    "source": "Test-DUNEUITests-2026.12.05_05-54-41-+0900.xcresult",
+    "head": "6ad196107",
     "test": "ActivityExerciseRegressionTests/testWorkoutNotesSaveAndReopenPreparationAndSession()",
     "accessibility": "iphone-18-pro-w06-saved-reusable-note.txt"
   },
@@ -84,8 +84,8 @@
     "state": "W06 exercise note editor",
     "device": "iphone-18-pro",
     "udid": "C40CA14C-1472-43CA-9B2B-C9C86D969A8C",
-    "source": "Test-DUNEUITests-2026.12.05_05-10-10-+0900.xcresult",
-    "head": "8b86ffdd8",
+    "source": "Test-DUNEUITests-2026.12.05_05-54-41-+0900.xcresult",
+    "head": "6ad196107",
     "test": "ActivityExerciseRegressionTests/testWorkoutNotesSaveAndReopenPreparationAndSession()",
     "accessibility": "iphone-18-pro-w06-exercise-note-editor.txt"
   },
@@ -94,8 +94,8 @@
     "state": "W06 exercise note in preparation",
     "device": "iphone-18-pro",
     "udid": "C40CA14C-1472-43CA-9B2B-C9C86D969A8C",
-    "source": "Test-DUNEUITests-2026.12.05_05-10-10-+0900.xcresult",
-    "head": "8b86ffdd8",
+    "source": "Test-DUNEUITests-2026.12.05_05-54-41-+0900.xcresult",
+    "head": "6ad196107",
     "test": "ActivityExerciseRegressionTests/testWorkoutNotesSkipReflectionKeepsExerciseNote()",
     "accessibility": "iphone-18-pro-w06-exercise-note-in-preparation.txt"
   },
@@ -104,9 +104,49 @@
     "state": "W05 exercise detail before preparation",
     "device": "iphone-18-pro",
     "udid": "C40CA14C-1472-43CA-9B2B-C9C86D969A8C",
-    "source": "Test-DUNEUITests-2026.12.05_05-10-10-+0900.xcresult",
-    "head": "8b86ffdd8",
+    "source": "Test-DUNEUITests-2026.12.05_05-54-41-+0900.xcresult",
+    "head": "6ad196107",
     "test": "ActivityExerciseRegressionTests/testWorkoutNotesSkipReflectionKeepsExerciseNote()",
     "accessibility": "iphone-18-pro-w05-exercise-detail-before-preparation.txt"
+  },
+  "iphone-18-pro-w15-reopened-planned-exercise-retains-note-and-previous-sets": {
+    "image": "iphone-18-pro-w15-reopened-planned-exercise-retains-note-and-previous-sets.png",
+    "state": "W15 reopened planned exercise retains note and previous sets",
+    "device": "iphone-18-pro",
+    "udid": "C40CA14C-1472-43CA-9B2B-C9C86D969A8C",
+    "source": "Test-DUNEUITests-2026.12.05_05-54-41-+0900.xcresult",
+    "head": "6ad196107",
+    "test": "ActivityExerciseRegressionTests/testWeeklyPlanExerciseNoteSavesAndReopensWithPreviousSets()",
+    "accessibility": "iphone-18-pro-w15-reopened-planned-exercise-retains-note-and-previous-sets.txt"
+  },
+  "iphone-18-pro-w15-planned-exercise-saved-reusable-note": {
+    "image": "iphone-18-pro-w15-planned-exercise-saved-reusable-note.png",
+    "state": "W15 planned exercise saved reusable note",
+    "device": "iphone-18-pro",
+    "udid": "C40CA14C-1472-43CA-9B2B-C9C86D969A8C",
+    "source": "Test-DUNEUITests-2026.12.05_05-54-41-+0900.xcresult",
+    "head": "6ad196107",
+    "test": "ActivityExerciseRegressionTests/testWeeklyPlanExerciseNoteSavesAndReopensWithPreviousSets()",
+    "accessibility": "iphone-18-pro-w15-planned-exercise-saved-reusable-note.txt"
+  },
+  "iphone-18-pro-w15-planned-exercise-note-editor": {
+    "image": "iphone-18-pro-w15-planned-exercise-note-editor.png",
+    "state": "W15 planned exercise note editor",
+    "device": "iphone-18-pro",
+    "udid": "C40CA14C-1472-43CA-9B2B-C9C86D969A8C",
+    "source": "Test-DUNEUITests-2026.12.05_05-54-41-+0900.xcresult",
+    "head": "6ad196107",
+    "test": "ActivityExerciseRegressionTests/testWeeklyPlanExerciseNoteSavesAndReopensWithPreviousSets()",
+    "accessibility": "iphone-18-pro-w15-planned-exercise-note-editor.txt"
+  },
+  "iphone-18-pro-w15-planned-exercise-previous-three-completed-sets": {
+    "image": "iphone-18-pro-w15-planned-exercise-previous-three-completed-sets.png",
+    "state": "W15 planned exercise previous three completed sets",
+    "device": "iphone-18-pro",
+    "udid": "C40CA14C-1472-43CA-9B2B-C9C86D969A8C",
+    "source": "Test-DUNEUITests-2026.12.05_05-54-41-+0900.xcresult",
+    "head": "6ad196107",
+    "test": "ActivityExerciseRegressionTests/testWeeklyPlanExerciseNoteSavesAndReopensWithPreviousSets()",
+    "accessibility": "iphone-18-pro-w15-planned-exercise-previous-three-completed-sets.txt"
   }
 }
