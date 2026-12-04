@@ -1,7 +1,9 @@
 ---
 topic: swift-summary-skips
 date: 2026-12-05
-status: approved
+category: plan
+status: implemented
+tags: [swift-testing, test-logs]
 confidence: high
 related_solutions:
   - docs/solutions/testing/2026-12-04-unit-pass-evidence.md
@@ -26,7 +28,7 @@ related_brainstorms: []
 ## 구현 순서
 
 1. 개별 Swift 테스트의 건너뜀과 취소가 출력에서 누락되는지 계약으로 재현한다.
-2. 집계가 끝날 때 두 수를 함께 저장하고 다음 Swift 집계를 위해 초기화한다.
+2. 집계가 끝날 때 두 수를 함께 저장한다. 새 실행의 시작 표시에서도 이전 카운터를 초기화한다.
 3. 공용 파서 및 실행기 계약과 실제 SwiftPM 로그 재생으로 확인한다.
 
 ## 경계 사례와 위험
