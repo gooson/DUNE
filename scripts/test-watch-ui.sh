@@ -286,7 +286,17 @@ mkdir -p "$(dirname "$LOG_FILE")"
 set +e
 if [[ "$STREAM_LOGS" -eq 1 ]]; then
     "${TEST_CMD[@]}" 2>&1 | tee "$LOG_FILE"
-    TEST_EXIT=${PIPESTATUS[0]}
+    PIPELINE_STATUS=("${PIPESTATUS[@]}")
+    TEST_EXIT=${PIPELINE_STATUS[0]}
+    TEE_EXIT=${PIPELINE_STATUS[1]}
+    if [[ "$TEE_EXIT" -ne 0 ]]; then
+        printf '%s: log streaming failed (tee exit %s, xcodebuild exit %s): %s\n' \
+            "Watch UI tests" "$TEE_EXIT" "$TEST_EXIT" "$LOG_FILE" >&2
+        if [[ "$TEST_EXIT" -ne 0 ]]; then
+            exit "$TEST_EXIT"
+        fi
+        exit "$TEE_EXIT"
+    fi
 else
     "${TEST_CMD[@]}" >"$LOG_FILE" 2>&1
     TEST_EXIT=$?
