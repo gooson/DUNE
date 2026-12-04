@@ -45,11 +45,16 @@ def git(root: Path, *args: str) -> bytes:
 
 
 def changed_files(root: Path, base: str) -> tuple[str, list[str]]:
-    # Disable rename detection so both the deleted and added paths participate.
     merge_base = git(root, "merge-base", base, "HEAD").decode().strip()
-    tracked = git(root, "diff", "--name-only", "--no-renames", "-z", merge_base, "--")
+    # Separate diffs preserve changes that cancel out across Git states.
+    # Disable rename detection so both the deleted and added paths participate.
+    diff = ("diff", "--name-only", "--no-renames", "-z")
+    committed = git(root, *diff, merge_base, "HEAD", "--")
+    staged = git(root, *diff, "--cached", "HEAD", "--")
+    unstaged = git(root, *diff, "--")
     untracked = git(root, "ls-files", "--others", "--exclude-standard", "-z")
-    return merge_base, sorted({p.decode("utf-8") for p in (tracked + untracked).split(b"\0") if p})
+    paths = (committed + staged + unstaged + untracked).split(b"\0")
+    return merge_base, sorted({path.decode("utf-8") for path in paths if path})
 
 
 def is_document(path: str) -> bool:
@@ -82,10 +87,17 @@ def workflow_execution_unchanged(root: Path, base: str) -> bool:
 
     try:
         before = execution_jobs(git(root, "show", f"{base}:{UI_WORKFLOW}").decode())
-        after = execution_jobs((root / UI_WORKFLOW).read_text())
+        if not before:
+            return False
+        # The exception must cover every state inspected by changed_files.
+        versions = (
+            git(root, "show", f"HEAD:{UI_WORKFLOW}").decode(),
+            git(root, "show", f":{UI_WORKFLOW}").decode(),
+            (root / UI_WORKFLOW).read_text(),
+        )
+        return all(execution_jobs(version) == before for version in versions)
     except (OSError, UnicodeError, subprocess.CalledProcessError):
         return False
-    return bool(before) and before == after
 
 
 def make_plan(paths: list[str], root: Path, *, workflow_selection_only: bool = False) -> dict:
