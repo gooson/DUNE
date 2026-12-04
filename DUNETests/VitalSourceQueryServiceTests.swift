@@ -10,9 +10,9 @@ struct VitalSourceQueryServiceTests {
         let day = try #require(calendar.date(from: DateComponents(year: 2026, month: 12, day: 4)))
         let early = candidate("Zeta", sourceID: "zeta", value: 40, at: day.addingTimeInterval(3_600))
         let selected = candidate("Zeta", sourceID: "zeta", value: 44, at: day.addingTimeInterval(7_200))
-        let alternative = candidate("Alpha", sourceID: "alpha", value: 46, at: day.addingTimeInterval(7_230))
+        let alternative = candidate("Alpha", sourceID: "alpha", value: 46, at: selected.record.start.addingTimeInterval(-60))
         let sameSource = candidate("Zeta", sourceID: "zeta", value: 43, at: day.addingTimeInterval(7_190))
-        let outsideWindow = candidate("Gamma", sourceID: "gamma", value: 48, at: day.addingTimeInterval(7_100))
+        let outsideWindow = candidate("Gamma", sourceID: "gamma", value: 48, at: selected.record.start.addingTimeInterval(-61))
 
         let result = VitalSourceQueryService.dailyQuantityReadings(
             from: [early, alternative, selected, sameSource, outsideWindow],
