@@ -4,6 +4,49 @@ import Testing
 
 @Suite("WatchExerciseLibraryPayloadBuilder")
 struct WatchExerciseLibraryPayloadBuilderTests {
+    @Test("Large exercise snapshot file preserves notes and has an owned cleanup path")
+    func largeSnapshotFileRoundTrip() throws {
+        let exercises = (0..<100).map { index in WatchExerciseInfo(
+            id: "exercise-\(index)", name: "Exercise \(index)", inputType: "setsRepsWeight",
+            defaultSets: 3, defaultReps: 8, defaultWeightKg: 60,
+            equipment: "barbell", cardioSecondaryUnit: nil,
+            exerciseNote: String(repeating: "Brace and pause. ", count: 27)
+        ) }
+        let data = try JSONEncoder().encode(exercises)
+        #expect(data.count > 40_000)
+        let digest = WatchExerciseLibraryTransferFile.digest(data)
+        let file = try WatchExerciseLibraryTransferFile.prepare(data, digest: digest)
+        defer { WatchExerciseLibraryTransferFile.cleanup(file) }
+        let delivered = try Data(contentsOf: file)
+        #expect(WatchExerciseLibraryTransferFile.digest(delivered) == digest)
+        #expect(try JSONDecoder().decode([WatchExerciseInfo].self, from: delivered).first?.exerciseNote == exercises.first?.exerciseNote)
+
+        let compatible = try JSONEncoder().encode(exercises.map(\.withoutExerciseNote))
+        #expect(compatible.count < 40_000)
+        #expect(try JSONDecoder().decode([WatchExerciseInfo].self, from: compatible).first?.exerciseNote == nil)
+    }
+
+    @Test("Watch cache restores only the matching bounded snapshot after relaunch")
+    func protectedSnapshotCache() throws {
+        let directory = FileManager.default.temporaryDirectory
+            .appending(path: "watch-library-cache-test-" + UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let data = Data("[{\"id\":\"squat\",\"exerciseNote\":\"Brace\"}]".utf8)
+        let digest = WatchExerciseLibraryTransferFile.digest(data)
+        try WatchExerciseLibraryTransferCache.save(data, digest: digest, in: directory)
+        #expect(WatchExerciseLibraryTransferCache.load(digest: digest, from: directory) == data)
+        #expect(WatchExerciseLibraryTransferCache.load(digest: String(repeating: "0", count: 64), from: directory) == nil)
+
+        let oversized = Data(repeating: 65, count: WatchExerciseLibraryTransferCache.maximumBytes + 1)
+        try WatchExerciseLibraryTransferCache.save(
+            oversized, digest: WatchExerciseLibraryTransferFile.digest(oversized), in: directory
+        )
+        #expect(WatchExerciseLibraryTransferCache.load(digest: digest, from: directory) == data)
+
+        try Data("tampered".utf8).write(to: directory.appending(path: "dune-exercise-library-cache.json"))
+        #expect(WatchExerciseLibraryTransferCache.load(digest: digest, from: directory) == nil)
+    }
+
     @Test("Newest exercise note is sent to Watch and an empty newest note clears older text")
     func exerciseNoteUsesNewestRecord() throws {
         let squat = definition(id: "barbell-squat", name: "Squat")

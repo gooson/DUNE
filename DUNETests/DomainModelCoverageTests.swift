@@ -377,6 +377,11 @@ struct WatchConnectivityModelsTests {
         legacy.removeValue(forKey: "exerciseNote")
         let legacyData = try JSONSerialization.data(withJSONObject: legacy)
         #expect(try JSONDecoder().decode(WatchExerciseInfo.self, from: legacyData).exerciseNote == nil)
+
+        let compatible = info.withoutExerciseNote
+        #expect(compatible.exerciseNote == nil)
+        #expect(compatible.id == info.id && compatible.defaultWeightKg == info.defaultWeightKg)
+        #expect(try JSONDecoder().decode(WatchExerciseInfo.self, from: JSONEncoder().encode(compatible)).exerciseNote == nil)
     }
 
     private func makeTemplateEntry() -> TemplateEntry {

@@ -96,6 +96,9 @@ final class WatchConnectivityManager: NSObject {
         WCSession.isSupported() ? WCSession.default.isReachable : false
     }
     private var lastReachability = false
+    private var expectedExerciseLibraryDigest: String?
+    private var appliedExerciseLibraryDigest: String?
+    private var pendingExerciseLibraryFiles: [String: Data] = [:]
 
     private func observeReachability(_ reachable: Bool) {
         let becameReachable = !lastReachability && reachable
@@ -602,6 +605,21 @@ final class WatchConnectivityManager: NSObject {
 
 extension WatchConnectivityManager: WCSessionDelegate {
     nonisolated func session(_ session: WCSession, didReceive file: WCSessionFile) {
+        if let digest = file.metadata?[WatchExerciseLibraryTransferFile.metadataKey] as? String {
+            do {
+                let size = try file.fileURL.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
+                guard size <= WatchExerciseLibraryTransferCache.maximumBytes else { return }
+                let data = try Data(contentsOf: file.fileURL)
+                guard WatchExerciseLibraryTransferFile.digest(data) == digest else { return }
+                // Stale file deliveries must not replace the latest offline cache.
+                if (session.receivedApplicationContext["exerciseLibraryDigest"] as? String) == digest {
+                    do { try WatchExerciseLibraryTransferCache.save(data, digest: digest) }
+                    catch { Self.logger.error("Could not cache exercise library: \(error.localizedDescription, privacy: .public)") }
+                }
+                Task { @MainActor in receiveExerciseLibraryFile(data, digest: digest) }
+            } catch { Self.logger.error("Exercise library transfer pending: \(error.localizedDescription, privacy: .public)") }
+            return
+        }
         guard let digest = file.metadata?[WorkoutPlanTransferFile.metadataKey] as? String else { return }
         // WC removes its temporary received file after this delegate call returns.
         do {
@@ -614,6 +632,10 @@ extension WatchConnectivityManager: WCSessionDelegate {
     }
 
     nonisolated func session(_ session: WCSession, didFinish fileTransfer: WCSessionFileTransfer, error: Error?) {
+        if fileTransfer.file.metadata?[WatchExerciseLibraryTransferFile.metadataKey] != nil {
+            WatchExerciseLibraryTransferFile.cleanup(fileTransfer.file.fileURL)
+            return
+        }
         guard fileTransfer.file.metadata?[WorkoutPlanTransferFile.metadataKey] != nil else { return }
         WorkoutPlanTransferFile.cleanup(fileTransfer.file.fileURL)
         // The authoritative saved snapshot is sent again at the next activation/reconnection.
@@ -743,6 +765,7 @@ private struct ParsedWatchMessage: Sendable {
 private struct ParsedWatchContext: Sendable {
     let weeklyWorkoutPlanData: Data?
     let exerciseLibraryData: Data?
+    let exerciseLibraryDigest: String?
     let workoutTemplatesData: Data?
     let globalRestSeconds: Double?
     let workoutBodyWeightKg: Double?
@@ -751,6 +774,7 @@ private struct ParsedWatchContext: Sendable {
     init(from context: [String: Any]) {
         weeklyWorkoutPlanData = context["weeklyWorkoutPlan"] as? Data
         exerciseLibraryData = context["exerciseLibrary"] as? Data
+        exerciseLibraryDigest = context["exerciseLibraryDigest"] as? String
         workoutTemplatesData = context["workoutTemplates"] as? Data
         globalRestSeconds = context["globalRestSeconds"] as? Double
         workoutBodyWeightKg = context["workoutBodyWeightKg"] as? Double
@@ -761,6 +785,52 @@ private struct ParsedWatchContext: Sendable {
 // MARK: - Message Handling
 
 extension WatchConnectivityManager {
+    private func restoreExerciseLibraryFromCache(digest: String) {
+        Task { [weak self] in
+            let data = await Task.detached(priority: .utility) {
+                WatchExerciseLibraryTransferCache.load(digest: digest)
+            }.value
+            guard let self, self.expectedExerciseLibraryDigest == digest,
+                  self.appliedExerciseLibraryDigest != digest else { return }
+            if let data {
+                self.applyExerciseLibrary(data, digest: digest)
+            } else {
+                self.requestExerciseLibrarySyncIfNeeded(force: false)
+            }
+        }
+    }
+
+    private func receiveExerciseLibraryFile(_ data: Data, digest: String) {
+        let current = ParsedWatchContext(from: WCSession.default.receivedApplicationContext)
+        if let latest = current.exerciseLibraryDigest { expectedExerciseLibraryDigest = latest }
+        guard expectedExerciseLibraryDigest == digest else {
+            // A file may arrive before its applicationContext; retain a bounded set.
+            if pendingExerciseLibraryFiles.count >= 4, let stale = pendingExerciseLibraryFiles.keys.first {
+                pendingExerciseLibraryFiles.removeValue(forKey: stale)
+            }
+            pendingExerciseLibraryFiles[digest] = data
+            return
+        }
+        applyExerciseLibrary(data, digest: digest)
+    }
+
+    private func cachePendingExerciseLibrary(_ data: Data, digest: String) {
+        do { try WatchExerciseLibraryTransferCache.save(data, digest: digest) }
+        catch { Self.logger.error("Could not cache exercise library: \(error.localizedDescription, privacy: .public)") }
+    }
+
+    private func applyExerciseLibrary(_ data: Data, digest: String?) {
+        guard digest == nil || WatchExerciseLibraryTransferFile.digest(data) == digest else { return }
+        do {
+            setExerciseLibrary(try JSONDecoder().decode([WatchExerciseInfo].self, from: data))
+            appliedExerciseLibraryDigest = digest
+            syncStatus = .synced(Date())
+        } catch {
+            Self.logger.error("Failed to decode exercise library: \(error.localizedDescription, privacy: .public)")
+            syncStatus = .failed(String(localized: "Decode error"))
+        }
+    }
+
     func exerciseInfo(for exerciseID: String) -> WatchExerciseInfo? {
         guard !exerciseID.isEmpty else { return nil }
         if let exact = exerciseLibraryByID[exerciseID] {
@@ -895,13 +965,37 @@ extension WatchConnectivityManager {
 
     private func handleParsedContext(_ parsed: ParsedWatchContext) {
         receiveWeeklyWorkoutPlan(parsed.weeklyWorkoutPlanData)
+        expectedExerciseLibraryDigest = parsed.exerciseLibraryDigest
         if let data = parsed.exerciseLibraryData {
-            do {
-                setExerciseLibrary(try JSONDecoder().decode([WatchExerciseInfo].self, from: data))
-                syncStatus = .synced(Date())
-            } catch {
-                Self.logger.error("Failed to decode exercise library: \(error.localizedDescription, privacy: .public)")
-                syncStatus = .failed(String(localized: "Decode error"))
+            let isFullSnapshot = parsed.exerciseLibraryDigest == nil
+                || WatchExerciseLibraryTransferFile.digest(data) == parsed.exerciseLibraryDigest
+            if isFullSnapshot {
+                applyExerciseLibrary(data, digest: parsed.exerciseLibraryDigest)
+            } else {
+                // Compatibility snapshot: retain newer full notes if already applied.
+                if appliedExerciseLibraryDigest != parsed.exerciseLibraryDigest, exerciseLibrary.isEmpty {
+                    applyExerciseLibrary(data, digest: nil)
+                }
+                if let digest = parsed.exerciseLibraryDigest,
+                   let pending = pendingExerciseLibraryFiles.removeValue(forKey: digest) {
+                    applyExerciseLibrary(pending, digest: digest)
+                    cachePendingExerciseLibrary(pending, digest: digest)
+                }
+                if appliedExerciseLibraryDigest != parsed.exerciseLibraryDigest {
+                    syncStatus = .syncing
+                    if let digest = parsed.exerciseLibraryDigest {
+                        restoreExerciseLibraryFromCache(digest: digest)
+                    }
+                }
+            }
+        } else if let digest = parsed.exerciseLibraryDigest {
+            if let pending = pendingExerciseLibraryFiles.removeValue(forKey: digest) {
+                applyExerciseLibrary(pending, digest: digest)
+                cachePendingExerciseLibrary(pending, digest: digest)
+            }
+            if appliedExerciseLibraryDigest != digest {
+                syncStatus = .syncing
+                restoreExerciseLibraryFromCache(digest: digest)
             }
         } else {
             if exerciseLibrary.isEmpty {

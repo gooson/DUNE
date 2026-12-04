@@ -55,7 +55,7 @@ struct ExerciseNoteRecordTests {
         try ExerciseNoteRecord.set("  Brace before lifting  ", for: "squat", in: context)
         #expect(context.hasChanges)
         try context.save()
-        let note = try #require(ExerciseNoteRecord.latest(for: "squat", in: context))
+        let note = try #require(try ExerciseNoteRecord.latest(for: "squat", in: context))
         let baselineDate = note.updatedAt
         try ExerciseNoteRecord.set("Brace before lifting", for: "squat", in: context)
         #expect(!context.hasChanges)
@@ -77,7 +77,7 @@ struct ExerciseNoteRecordTests {
         try context.save()
         try ExerciseNoteRecord.set(" \n ", for: "squat", in: context)
         try context.save()
-        let winner = try #require(ExerciseNoteRecord.latest(for: "squat", in: context))
+        let winner = try #require(try ExerciseNoteRecord.latest(for: "squat", in: context))
         #expect(winner.id == newest.id)
         #expect(winner.text.isEmpty)
         #expect(try context.fetchCount(FetchDescriptor<ExerciseNoteRecord>()) == 2)

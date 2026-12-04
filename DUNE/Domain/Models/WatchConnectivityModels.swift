@@ -288,6 +288,17 @@ struct WatchExerciseInfo: Codable, Sendable {
         metValue = try container.decodeIfPresent(Double.self, forKey: .metValue)
         exerciseNote = try container.decodeIfPresent(String.self, forKey: .exerciseNote)
     }
+
+    var withoutExerciseNote: WatchExerciseInfo {
+        WatchExerciseInfo(
+            id: id, name: name, inputType: inputType, defaultSets: defaultSets,
+            defaultReps: defaultReps, defaultWeightKg: defaultWeightKg,
+            isPreferred: isPreferred, lastUsedAt: lastUsedAt, usageCount: usageCount,
+            equipment: equipment, cardioSecondaryUnit: cardioSecondaryUnit,
+            aliases: aliases, procedureSets: procedureSets, procedureUpdatedAt: procedureUpdatedAt,
+            progressionIncrementKg: progressionIncrementKg, metValue: metValue
+        )
+    }
 }
 
 /// Daily posture monitoring summary sent from Watch to iPhone via WatchConnectivity.

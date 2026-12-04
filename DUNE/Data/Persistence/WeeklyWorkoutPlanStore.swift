@@ -220,3 +220,48 @@ enum WorkoutPlanTransferFile {
         try? FileManager.default.removeItem(at: url)
     }
 }
+
+/// Large exercise snapshots use an owned file; the context digest names the latest version.
+enum WatchExerciseLibraryTransferFile {
+    static let metadataKey = "exerciseLibraryFile"
+    static func digest(_ data: Data) -> String { WorkoutPlanTransferFile.digest(data) }
+    static func prepare(_ data: Data, digest: String) throws -> URL {
+        let url = FileManager.default.temporaryDirectory.appending(path: "dune-library-transfer-" + digest + "-" + UUID().uuidString + ".json")
+        try data.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+        return url
+    }
+    static func cleanup(_ url: URL) {
+        guard url.deletingLastPathComponent().standardizedFileURL == FileManager.default.temporaryDirectory.standardizedFileURL,
+              url.lastPathComponent.hasPrefix("dune-library-transfer-") else { return }
+        try? FileManager.default.removeItem(at: url)
+    }
+}
+
+/// One bounded, protected snapshot lets Watch show notes after an offline relaunch.
+enum WatchExerciseLibraryTransferCache {
+    static let maximumBytes = 1_000_000
+    private static let fileName = "dune-exercise-library-cache.json"
+
+    static func defaultDirectory() -> URL {
+        FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first
+            ?? FileManager.default.temporaryDirectory
+    }
+
+    static func save(_ data: Data, digest: String, in directory: URL = defaultDirectory()) throws {
+        guard data.count <= maximumBytes,
+              WatchExerciseLibraryTransferFile.digest(data) == digest else { return }
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        try data.write(to: directory.appending(path: fileName),
+                       options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+    }
+
+    static func load(digest: String, from directory: URL = defaultDirectory()) -> Data? {
+        let url = directory.appending(path: fileName)
+        guard let size = try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize,
+              size <= maximumBytes,
+              let data = try? Data(contentsOf: url),
+              data.count <= maximumBytes,
+              WatchExerciseLibraryTransferFile.digest(data) == digest else { return nil }
+        return data
+    }
+}

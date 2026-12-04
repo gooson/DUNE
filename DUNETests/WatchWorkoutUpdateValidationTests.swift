@@ -88,7 +88,8 @@ struct WatchWorkoutUpdateValidationTests {
             DUNEApp.persistWatchCompletion(update, includesEffortEdit: true, context: context, tombstones: tombstones)
         }
         #expect(receive())
-        let record = try #require(context.fetch(FetchDescriptor<ExerciseRecord>()).first { $0.id == recordID })
+        let received = try context.fetch(FetchDescriptor<ExerciseRecord>())
+        let record = try #require(received.first { $0.id == recordID })
         #expect(record.memo.isEmpty)
         #expect(sibling.memo == "Separate reflection")
         #expect(try context.fetchCount(FetchDescriptor<PendingWorkoutReflection>()) == 2)
