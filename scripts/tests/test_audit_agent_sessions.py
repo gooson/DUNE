@@ -57,6 +57,19 @@ class AuditAgentSessionsTests(unittest.TestCase):
                 self.assertIsNotNone(parsed)
                 self.assertEqual(parsed.isoformat(), f"2026-10-01T{expected}")
 
+    def test_timestamp_normalizes_fraction_after_standard_parser_rejects_it(self):
+        normalized = "2026-10-01T09:00:00.123456+09:00"
+        parsed = audit_module.datetime.fromisoformat(normalized)
+        with mock.patch.object(audit_module, "datetime", wraps=audit_module.datetime) as parser:
+            parser.fromisoformat.side_effect = [ValueError("unsupported fraction"), parsed]
+            result = audit_module.timestamp("2026-10-01T09:00:00.123456789+09:00")
+
+        self.assertEqual(result.isoformat(), "2026-10-01T00:00:00.123456+00:00")
+        self.assertEqual(parser.fromisoformat.call_args_list, [
+            mock.call("2026-10-01T09:00:00.123456789+09:00"),
+            mock.call(normalized),
+        ])
+
     def test_timestamp_rejects_unusable_date_time_or_timezone(self):
         for source in (
             None,
