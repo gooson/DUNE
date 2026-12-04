@@ -418,6 +418,18 @@ final class TodayDateHistoryUITests: SeededUITestBaseCase {
         return "today-date-day-\(formatter.string(from: date))"
     }
 
+    private func returnFromHistoryDetail() {
+        let navigationBarBack = app.navigationBars.buttons.firstMatch
+        if navigationBarBack.exists {
+            navigationBarBack.tap()
+        } else {
+            // The folded Duo places the system back control in its side toolbar.
+            let toolbarBack = app.buttons["BackButton"].firstMatch
+            XCTAssertTrue(toolbarBack.waitForExistence(timeout: 5))
+            toolbarBack.tap()
+        }
+    }
+
     private func selectDay(_ date: Date, recorded: Bool) {
         let picker = app.buttons["dashboard-date-picker"].firstMatch
         XCTAssertTrue(picker.waitForExistence(timeout: 10))
@@ -481,7 +493,7 @@ final class TodayDateHistoryUITests: SeededUITestBaseCase {
                       "Condition detail should identify the selected day")
         addScreenshotAttachment(named: "TodayDate-history-condition-detail")
 
-        app.navigationBars.buttons.firstMatch.tap()
+        returnFromHistoryDetail()
         let returnButton = app.buttons["today-date-return"].firstMatch
         XCTAssertTrue(returnButton.waitForExistence(timeout: 5))
         returnButton.tap()
@@ -519,7 +531,7 @@ final class TodayDateHistoryUITests: SeededUITestBaseCase {
         XCTAssertTrue(app.staticTexts.allElementsBoundByIndex.contains { normalized($0.label).contains(normalized(expectedTime)) },
                       "The opened workout must retain the selected row's start time")
         addScreenshotAttachment(named: "TodayDate-history-workout-detail")
-        app.navigationBars.buttons.firstMatch.tap()
+        returnFromHistoryDetail()
         XCTAssertTrue(app.descendants(matching: .any)["today-date-history"].firstMatch.waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["today-date-workout-\(previousWorkoutID)"].firstMatch.waitForExistence(timeout: 5))
         XCTAssertTrue(app.descendants(matching: .any)["today-date-condition-missing"].firstMatch.exists)
