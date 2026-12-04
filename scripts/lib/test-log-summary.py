@@ -13,7 +13,10 @@ EXECUTED = re.compile(
 SWIFT_TESTING = re.compile(
     r"(?:[✔━✘\U0010105B\U00100882\U00100884]\s+)?Test run with (\d+) tests?(?: in \d+ suites?)? (passed|failed)\b"
 )
-SWIFT_SKIP = re.compile(r"[➜\U0010065F]\s+Test .+? (?:skipped[.:]|was cancelled after )")
+SWIFT_INCOMPLETE = re.compile(
+    r'''[➜\U0010065F]\s+Test (?:".*?"(?: \(aka '[^']*'\))?|[^"].*?) '''
+    r"(?:(?P<skipped>skipped)[.:]|was cancelled after )"
+)
 SWIFT_EVENT = re.compile(r"(?:^|\s)([◇✔━➜✘]|\u26a0\ufe0e?) (?:Test|Suite) (.+)$")
 SWIFT_ISSUE = re.compile(r" recorded an issue(?: at | with \d+ arguments?\b|:)")
 FAILURE = re.compile(
@@ -34,8 +37,10 @@ def summarize(
     failure_count = 0
     has_pass = False
     swift_skips = 0
+    swift_cancellations = 0
     count = None
     reported_skips = None
+    reported_cancellations = 0
     reported_failures = None
 
     with log_path.open("r", encoding="utf-8", errors="replace") as log:
@@ -45,6 +50,7 @@ def summarize(
             if match:
                 count = int(match.group(1))
                 reported_skips = int(match.group(2) or 0)
+                reported_cancellations = 0
                 reported_failures = int(match.group(3))
                 if count > reported_skips and reported_failures == 0:
                     has_pass = True
@@ -52,14 +58,19 @@ def summarize(
                 match = SWIFT_TESTING.match(line)
                 if match:
                     count = int(match.group(1))
-                    reported_skips = None
+                    reported_skips = swift_skips
+                    reported_cancellations = swift_cancellations
                     reported_failures = None
-                    # Swift Testing counts skipped tests in its run summary.
-                    if count > swift_skips and match.group(2) == "passed":
+                    # The Swift Testing total includes skipped and cancelled tests.
+                    if count > swift_skips + swift_cancellations and match.group(2) == "passed":
                         has_pass = True
                     swift_skips = 0
-                elif SWIFT_SKIP.match(line):
-                    swift_skips += 1
+                    swift_cancellations = 0
+                elif incomplete := SWIFT_INCOMPLETE.match(line):
+                    if incomplete.group("skipped"):
+                        swift_skips += 1
+                    else:
+                        swift_cancellations += 1
 
             if exit_status == 0:
                 continue
@@ -99,6 +110,8 @@ def summarize(
         lines.append(f"Last reported failures: {reported_failures}")
     if reported_skips:
         lines.append(f"Last reported skips: {reported_skips}")
+    if reported_cancellations:
+        lines.append(f"Last reported cancellations: {reported_cancellations}")
     if exit_status != 0:
         lines.append("Failure details:")
         if failure_count:

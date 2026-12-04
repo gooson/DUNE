@@ -157,6 +157,49 @@ class TestLogSummaryTests(unittest.TestCase):
                     _, missing_pass = MODULE.summarize(log_path, 0, "Unit tests", require_pass=True)
                     self.assertEqual(missing_pass, total == 1)
 
+    def test_swift_summary_reports_skips_and_cancellations(self) -> None:
+        summary, _ = self.summarize(
+            "➜ Suite DataFixtures skipped.\n"
+            "➜ Test optionalFixture() skipped: \"missing input\"\n"
+            "\U0010065F Test interrupted() was cancelled after 0.001 seconds.\n"
+            "diagnostic: ➜ Test simulated() skipped.\n"
+            "✔ Test run with 3 tests in 1 suite passed after 0.236 seconds.\n",
+            0,
+        )
+        self.assertIn("Last reported test count: 3", summary)
+        self.assertIn("Last reported skips: 1", summary)
+        self.assertIn("Last reported cancellations: 1", summary)
+
+    def test_only_the_latest_summary_reports_incomplete_outcomes(self) -> None:
+        first = (
+            "➜ Test optionalFixture() skipped.\n"
+            '➜ Test "Input skipped: absent" (aka \'interrupted()\') '
+            "was cancelled after 0.001 seconds.\n"
+            "✔ Test run with 3 tests in 1 suite passed after 0.236 seconds.\n"
+        )
+        for latest in (
+            "✔ Test run with 1 test passed after 0.1 seconds.\n",
+            "Executed 1 test, with 0 failures\n",
+        ):
+            with self.subTest(latest=latest):
+                summary, _ = self.summarize(first + latest, 0)
+                self.assertIn("Last reported test count: 1", summary)
+                self.assertNotIn("Last reported skips:", summary)
+                self.assertNotIn("Last reported cancellations:", summary)
+
+    def test_all_cancelled_swift_tests_are_reported_without_pass_evidence(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            log_path = Path(directory) / "cancelled.log"
+            log_path.write_text(
+                "➜ Test interrupted() was cancelled after 0.001 seconds.\n"
+                "✔ Test run with 1 test in 1 suite passed after 0.001 seconds.\n",
+                encoding="utf-8",
+            )
+            summary, missing_pass = MODULE.summarize(log_path, 0, "Unit tests", require_pass=True)
+            self.assertTrue(missing_pass)
+            self.assertIn("Last reported cancellations: 1", summary)
+            self.assertNotIn("Last reported skips:", summary)
+
     def test_default_cli_only_reports_the_supplied_exit_status(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             log_path = Path(directory) / "all-skipped.log"
