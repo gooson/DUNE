@@ -38,11 +38,19 @@ def covers(selector: str, case: str) -> bool:
     return selector == case or case.startswith(selector + "/")
 
 
+def plan_selectors(entries: list[dict], key: str, target: str) -> list[str]:
+    return [f"{target}/{test.removesuffix('()')}" for entry in entries
+            for test in entry.get(key, [])]
+
+
 def check_plan(path: Path, selectors: list[str], target: str = "DUNEUITests") -> None:
     plan = json.loads(path.read_text(encoding="utf-8"))
-    skipped = [target + "/" + test for entry in plan.get("testTargets", [])
-               if entry.get("target", {}).get("name", target) == target
-               for test in entry.get("skippedTests", [])]
+    target_entries = [entry for entry in plan.get("testTargets", [])
+                      if entry.get("target", {}).get("name", target) == target]
+    skipped = plan_selectors(target_entries, "skippedTests", target)
+    selected = None
+    if target_entries and all("selectedTests" in entry for entry in target_entries):
+        selected = plan_selectors(target_entries, "selectedTests", target)
     methods_by_suite: dict[str, set[str]] = {}
     if any(selector != target for selector in selectors):
         for source in path.parent.rglob("*.swift"):
@@ -62,7 +70,11 @@ def check_plan(path: Path, selectors: list[str], target: str = "DUNEUITests") ->
             raise ValueError(f"unknown UI test method: {selector}")
         candidates = ([selector] if len(parts) == 3
                       else [f"{selector}/{method}" for method in methods])
-        if all(any(covers(skip, case) for skip in skipped) for case in candidates):
+        if not any(
+            (selected is None or any(covers(include, case) for include in selected))
+            and not any(covers(skip, case) for skip in skipped)
+            for case in candidates
+        ):
             raise ValueError(f"test plan {path.stem} excludes requested selector {selector}")
 
 
