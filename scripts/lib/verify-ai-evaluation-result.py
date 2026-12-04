@@ -12,16 +12,16 @@ REQUIRED = {
 }
 
 
-def results_by_identifier(report: dict) -> dict[str, str]:
+def results_by_identifier(report: dict) -> dict[str, set[str]]:
     pending = list(report.get("testNodes", []))
-    results = {}
+    results: dict[str, set[str]] = {}
     while pending:
         node = pending.pop()
         pending.extend(node.get("children", []))
-        if node.get("nodeType") == "Test Case":
-            identifier = node.get("nodeIdentifier")
-            if isinstance(identifier, str):
-                results[identifier] = node.get("result", "unknown")
+        identifier = node.get("nodeIdentifier")
+        if node.get("nodeType") == "Test Case" and isinstance(identifier, str) and identifier in REQUIRED:
+            status = node.get("result")
+            results.setdefault(identifier, set()).add(status if isinstance(status, str) else "unknown")
     return results
 
 
@@ -32,11 +32,13 @@ def main() -> int:
 
     report = json.loads(Path(sys.argv[1]).read_text())
     results = results_by_identifier(report)
-    incomplete = {identifier: results.get(identifier, "missing") for identifier in REQUIRED
-                  if results.get(identifier) != "Passed"}
+    incomplete = []
+    for identifier in sorted(REQUIRED):
+        statuses = results.get(identifier, {"missing"})
+        if statuses != {"Passed"}:
+            incomplete.append(f"Live AI evaluation {identifier}: {', '.join(sorted(statuses))}")
     if incomplete:
-        for identifier, result in sorted(incomplete.items()):
-            print(f"Live AI evaluation {identifier}: {result}", file=sys.stderr)
+        print("\n".join(incomplete), file=sys.stderr)
         return 1
 
     print("Both model-backed AI evaluations passed.")
