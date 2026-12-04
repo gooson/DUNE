@@ -180,6 +180,7 @@ LOCK_SOURCE_PROFILES = {
     "90cbfa3a0ddf8cbd59be62a6f6483251e6f0a2830df5d27ca76563a0b98552dd",  # a9d4cecc
     "9fd7c67ef0bee58702eb920ee49621730fc6fda7a7a65f7c13dc792260b8ea21",  # 9a21f364
     "b2a492da95cf22e2225e8292778744586c33fa8a474960762e3b537b202b8ce1",  # 71aee203a
+    "ab12e7d1217fc13d7c5d3094c09e7fb3fea2b9a1a75352a0cd014ac77e17e264",  # command-deadline blob f86da97f5
 }
 
 

@@ -130,4 +130,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    returncode = main()
+    # subprocess uses negative signal numbers. The shell expects 128 + signal.
+    sys.exit(128 - returncode if returncode < 0 else returncode)
