@@ -1,7 +1,7 @@
 ---
 topic: 단위 테스트 스트리밍 로그 오류 처리
 date: 2026-12-04
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - ../solutions/testing/2026-12-01-unit-ci-runner-paths.md
@@ -52,3 +52,9 @@ Python 3.9 실행기 계약, Bash 구문, iOS·Watch 선택 dry-run, parity 및 
 ## Risks
 
 Bash가 `PIPESTATUS`를 다음 명령에서 갱신한다. 캡처를 항상 파이프 직후에 유지하고 정상·로그 실패·동시 실패를 fixture로 고정한다.
+
+## 결과
+
+- Bash 3.2·Python 3.9에서 실행기와 파서 계약 52개가 통과했다.
+- 데이터 무결성 리뷰에서 발견한 이전 로그 요약을 차단했다. 양쪽 실패 시에도 로그는 요약하지 않고 xcodebuild의 종료 코드를 유지한다.
+- CI 워크플로는 기존 iOS·Watch 작업으로 정상 실행을 검증한다. 오류 주입은 로컬 계약에 포함된다.
