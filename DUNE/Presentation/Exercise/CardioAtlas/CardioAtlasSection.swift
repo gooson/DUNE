@@ -50,10 +50,13 @@ struct CardioAtlasSection: View {
         let needsHealthRoute: Bool
     }
 
+    private let onRouteChange: (([WorkoutRoutePoint]) -> Void)?
+
     init(session: CardioAtlasSession, localRecordID: UUID? = nil, healthKitWorkoutID: String? = nil,
-         allowsUnresolvedLocation: Bool = true) {
+         allowsUnresolvedLocation: Bool = true, onRouteChange: (([WorkoutRoutePoint]) -> Void)? = nil) {
         self.session = session
         self.allowsUnresolvedLocation = allowsUnresolvedLocation
+        self.onRouteChange = onRouteChange
         self.localRecordID = localRecordID
         self.healthKitWorkoutID = healthKitWorkoutID
         // Nonmatching sentinels avoid a nil-ID predicate accidentally fetching every record.
@@ -169,6 +172,7 @@ struct CardioAtlasSection: View {
         .onChange(of: historyInputs, initial: true) { prepareProgress() }
         .onChange(of: locationInputs, initial: true) { prepareLocation() }
         .onChange(of: savedLocation?.id) { prepareLocation() }
+        .onChange(of: displayLocation.route, initial: true) { _, route in onRouteChange?(route) }
         .onChange(of: distanceGoal) { prepareProgressGoal() }
         .onChange(of: durationGoal) { prepareProgressGoal() }
         .task(id: healthKitWorkoutID) { await loadHistory() }

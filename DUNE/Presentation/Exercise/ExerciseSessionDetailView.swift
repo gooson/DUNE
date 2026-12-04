@@ -24,6 +24,7 @@ struct ExerciseSessionDetailView: View {
     @State private var heartRateRecovery: HeartRateRecovery?
     @State private var isLoadingHR = false
     @State private var hrError: String?
+    @State private var cardioRoute: [WorkoutRoutePoint] = []
 
     private let heartRateService = HeartRateQueryService(manager: .shared)
 
@@ -32,6 +33,22 @@ struct ExerciseSessionDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.lg) {
                 sessionHeader
+                if let sport = cardioSport {
+                    let distanceMeters = normalizedDistanceKm(record.distance).map { $0 * 1_000 }
+                    CardioWorkoutDetailSection(
+                        sport: sport, workoutID: record.healthKitWorkoutID, record: record, workoutDate: record.date,
+                        duration: record.duration,
+                        pace: record.averagePaceSecondsPerKm ?? distanceMeters.flatMap { meters in
+                            record.duration > 0 ? record.duration * 1_000 / meters : nil
+                        },
+                        speed: record.duration > 0 ? distanceMeters.map { $0 / record.duration } : nil,
+                        elevation: record.treadmillIncline == nil ? record.elevationGainMeters : nil,
+                        floors: record.floorsAscended, heartRateAverage: heartRateSummary?.average,
+                        heartRateSamples: heartRateSummary?.samples ?? [], route: cardioRoute
+                    ) {
+                        heartRateSection
+                    }
+                }
                 if resolvedActivityType.isAtlasSupported {
                     CardioAtlasSection(
                         session: CardioAtlasSession(
@@ -39,13 +56,16 @@ struct ExerciseSessionDetailView: View {
                             duration: record.duration, distanceMeters: record.distance.map { $0 * 1_000 }
                         ),
                         localRecordID: record.id,
-                        healthKitWorkoutID: record.healthKitWorkoutID
+                        healthKitWorkoutID: record.healthKitWorkoutID,
+                        onRouteChange: cardioSport == nil ? nil : { cardioRoute = $0 }
                     )
                 }
                 cardioMetricsSection
-                CardioMachineLevelHistoryView(
-                    changes: record.cardioMachineLevelChanges, duration: record.duration
-                )
+                if cardioSport != .stairs {
+                    CardioMachineLevelHistoryView(
+                        changes: record.cardioMachineLevelChanges, duration: record.duration
+                    )
+                }
                 if let incline = record.treadmillIncline {
                     TreadmillInclineHistoryView(
                         incline: incline, duration: record.duration, estimatedAscentMeters: record.elevationGainMeters
@@ -53,7 +73,7 @@ struct ExerciseSessionDetailView: View {
                 }
                 healthKitBadge
                 WorkoutCompletedSetsSection(sets: record.completedSets)
-                heartRateSection
+                if cardioSport == nil { heartRateSection }
                 calorieSection
                 viewHistoryLink
             }
@@ -99,6 +119,8 @@ struct ExerciseSessionDetailView: View {
             ?? .other
     }
 
+    private var cardioSport: CardioDetailSport? { CardioDetailSport(resolvedActivityType) }
+
     private var sessionHeader: some View {
         VStack(alignment: .leading, spacing: DS.Spacing.sm) {
             let headerLayout = dynamicTypeSize.isAccessibilitySize
@@ -130,8 +152,19 @@ struct ExerciseSessionDetailView: View {
                 if !dynamicTypeSize.isAccessibilitySize { Spacer() }
             }
 
-            if record.duration > 0 || record.bestCalories != nil {
-                HStack(spacing: DS.Spacing.xl) {
+            let distance = cardioSport == .running || cardioSport == .cycling
+                ? normalizedDistanceKm(record.distance) : nil
+            if distance != nil || record.duration > 0 || record.bestCalories != nil {
+                CardioSummaryLayout {
+                    if let distance {
+                        VStack {
+                            Text(distance.formattedWithSeparator(fractionDigits: 2))
+                                .font(.title3.weight(.semibold).monospacedDigit())
+                            Text("km")
+                                .font(.caption)
+                                .foregroundStyle(DS.Color.textSecondary)
+                        }
+                    }
                     if record.duration > 0 {
                         VStack {
                             Text(formattedDuration(record.duration))
@@ -161,26 +194,28 @@ struct ExerciseSessionDetailView: View {
     // MARK: - HealthKit Badge
 
     private var hasCardioMetrics: Bool {
-        (record.distance ?? 0) > 0
+        let includesDistance = cardioSport != .running && cardioSport != .cycling
+        return (includesDistance && (record.distance ?? 0) > 0)
             || (record.stepCount ?? 0) > 0
-            || (record.averagePaceSecondsPerKm ?? 0) > 0
+            || (includesDistance && (record.averagePaceSecondsPerKm ?? 0) > 0)
             || (record.averageCadenceStepsPerMinute ?? 0) > 0
-            || (record.elevationGainMeters ?? 0) > 0
-            || (record.floorsAscended ?? 0) > 0
-            || (record.cardioMachineLevelAverage ?? 0) > 0
-            || (record.cardioMachineLevelMax ?? 0) > 0
+            || (includesDistance && (record.elevationGainMeters ?? 0) > 0)
+            || (cardioSport != .stairs && (
+                (record.floorsAscended ?? 0) > 0 || (record.cardioMachineLevelAverage ?? 0) > 0
+                    || (record.cardioMachineLevelMax ?? 0) > 0
+            ))
     }
 
     @ViewBuilder
     private var cardioMetricsSection: some View {
         if hasCardioMetrics {
             VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                Label("Cardio Metrics", systemImage: "figure.run")
+                Label(cardioSport == nil ? "Cardio Metrics" : "Additional Metrics", systemImage: "figure.run")
                     .font(.headline)
                     .foregroundStyle(theme.sandColor)
 
                 HStack(spacing: DS.Spacing.sm) {
-                    if let distanceKm = normalizedDistanceKm(record.distance) {
+                    if cardioSport != .running, cardioSport != .cycling, let distanceKm = normalizedDistanceKm(record.distance) {
                         cardioMetricCard(
                             title: "Distance",
                             value: String(format: "%.2f km", distanceKm),
@@ -198,7 +233,7 @@ struct ExerciseSessionDetailView: View {
                 }
 
                 HStack(spacing: DS.Spacing.sm) {
-                    if let pace = record.averagePaceSecondsPerKm, pace > 0 {
+                    if cardioSport != .running, cardioSport != .cycling, let pace = record.averagePaceSecondsPerKm, pace > 0 {
                         cardioMetricCard(
                             title: "Avg Pace",
                             value: "\(formattedPace(pace)) /km",
@@ -216,7 +251,7 @@ struct ExerciseSessionDetailView: View {
                 }
 
                 HStack(spacing: DS.Spacing.sm) {
-                    if let averageLevel = record.cardioMachineLevelAverage, averageLevel > 0 {
+                    if cardioSport != .stairs, let averageLevel = record.cardioMachineLevelAverage, averageLevel > 0 {
                         cardioMetricCard(
                             title: "Avg Level",
                             value: averageLevel.formatted(.number.precision(.fractionLength(1))),
@@ -224,7 +259,7 @@ struct ExerciseSessionDetailView: View {
                         )
                     }
 
-                    if let maxLevel = record.cardioMachineLevelMax, maxLevel > 0 {
+                    if cardioSport != .stairs, let maxLevel = record.cardioMachineLevelMax, maxLevel > 0 {
                         cardioMetricCard(
                             title: "Max Level",
                             value: maxLevel.formattedWithSeparator,
@@ -234,13 +269,13 @@ struct ExerciseSessionDetailView: View {
                 }
 
                 HStack(spacing: DS.Spacing.sm) {
-                    if record.treadmillIncline == nil, let elevation = record.elevationGainMeters, elevation > 0 {
+                    if cardioSport != .running, cardioSport != .cycling, record.treadmillIncline == nil, let elevation = record.elevationGainMeters, elevation > 0 {
                         cardioMetricCard(
                             title: "Elevation Gain",
                             value: "\(Int(elevation).formattedWithSeparator) m",
                             icon: "mountain.2.fill"
                         )
-                    } else if let floors = record.floorsAscended, floors > 0 {
+                    } else if cardioSport != .stairs, let floors = record.floorsAscended, floors > 0 {
                         cardioMetricCard(
                             title: "Floors",
                             value: "\(Int(floors).formattedWithSeparator)",

@@ -34,6 +34,11 @@ enum TestDataSeeder {
     @MainActor
     static func seed(into context: ModelContext, scenario: UITestSeedScenario = .defaultSeeded) {
         resetUserDefaults()
+        if ProcessInfo.processInfo.arguments.contains("--ui-cardio-detail-reset") {
+            for sport in [CardioDetailSport.running, .cycling, .stairs] {
+                UserDefaults.standard.removeObject(forKey: sport.preferenceKey)
+            }
+        }
         if ProcessInfo.processInfo.arguments.contains("--ui-design-map-one-set") {
             WorkoutSettingsStore.shared.setCount = 1
         }
@@ -55,6 +60,18 @@ enum TestDataSeeder {
         case .activityExerciseSeeded:
             seedDefaultRecords(into: context)
             seedActivityExerciseFixtures(into: context)
+            if ProcessInfo.processInfo.arguments.contains("--ui-cardio-detail-fixture") {
+                let record = ExerciseRecord(
+                    date: Date().addingTimeInterval(-600), exerciseType: "Cardio Detail Stairs",
+                    duration: 390, calories: 54, floorsAscended: 18, cardioMachineLevelAverage: 6.5,
+                    cardioMachineLevelMax: 8, cardioMachineLevelChanges: [
+                        CardioMachineLevelChange(elapsedSeconds: 0, level: 5),
+                        CardioMachineLevelChange(elapsedSeconds: 180, level: 8)
+                    ].compactMap { $0 },
+                    exerciseDefinitionID: "stair-climber"
+                )
+                context.insert(record)
+            }
             if ProcessInfo.processInfo.arguments.contains("--ui-cardio-atlas-fixture") {
                 seedCardioAtlasFixtures(into: context)
             }
@@ -170,6 +187,31 @@ enum TestDataSeeder {
             milestoneDistance: .fiveK,
             isPersonalRecord: true,
             personalRecordTypes: [.fastestPace]
+        )
+    }
+
+    static func cardioDetailFixture(workoutID: String?, date: Date) -> CardioWorkoutDetail? {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard arguments.contains("--uitesting"), arguments.contains("--ui-cardio-detail-fixture"),
+              let workoutID, ["mock-workout-running-tempo", "mock-workout-running-pr"].contains(workoutID)
+        else { return nil }
+
+        let samples = (0..<10).map { index in
+            CardioWorkoutDetail.DistanceSample(
+                interval: DateInterval(start: date.addingTimeInterval(Double(index * 60)), duration: 60),
+                meters: 210 + Double(index % 3) * 12
+            )
+        }
+        let route = (0..<20).compactMap { index in
+            WorkoutRoutePoint(latitude: 37.5 + Double(index) * 0.0003, longitude: 127,
+                              timestamp: date.addingTimeInterval(Double(index * 30)),
+                              altitude: 90 + sin(Double(index) / 6) * 30)
+        }
+        return CardioWorkoutDetail(
+            distanceSamples: samples,
+            intervals: [DateInterval(start: date.addingTimeInterval(60), duration: 180)],
+            route: route,
+            sourceName: "Apple Watch"
         )
     }
 
