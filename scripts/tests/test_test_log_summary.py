@@ -160,9 +160,10 @@ class TestLogSummaryTests(unittest.TestCase):
     def test_swift_summary_reports_skips_and_cancellations(self) -> None:
         summary, _ = self.summarize(
             "➜ Suite DataFixtures skipped.\n"
-            "➜ Test optionalFixture() skipped: \"missing input\"\n"
+            '➜ Test "Input "already" was cancelled after 1 second" (aka \'optionalFixture()\') '
+            'skipped: "missing input"\n'
             '\U0010065F Test "Input "already" skipped: absent" (aka \'interrupted()\') '
-            "was cancelled after 0.001 seconds.\n"
+            'was cancelled after 0.001 seconds with 1 known issue: "cancelled by marker"\n'
             "diagnostic: ➜ Test simulated() skipped.\n"
             "✔ Test run with 3 tests in 1 suite passed after 0.236 seconds.\n",
             0,

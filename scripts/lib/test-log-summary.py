@@ -16,7 +16,9 @@ SWIFT_TESTING = re.compile(
 SWIFT_RUN_START = re.compile(r"[◇\U001007C8]\s+Test run started\.$")
 SWIFT_INCOMPLETE = re.compile(
     r'''[➜\U0010065F]\s+Test (?:".*?"(?: \(aka '[^']*'\))?|[^"].*?) '''
-    r'''(?:(?P<skipped>skipped)(?:\.|: (?:".*"|[^"]*))|was cancelled after \d.*)$'''
+    r'''(?:(?P<skipped>skipped)(?:\.|: (?:".*"|[^"]*))'''
+    r"|\bwas cancelled after \d+(?:\.\d+)? seconds?"
+    r'''(?: with [^".:]+)?(?:\.|: ".*"))$'''
 )
 SWIFT_EVENT = re.compile(r"(?:^|\s)([◇✔━➜✘]|\u26a0\ufe0e?) (?:Test|Suite) (.+)$")
 SWIFT_ISSUE = re.compile(r" recorded an issue(?: at | with \d+ arguments?\b|:)")
