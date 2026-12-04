@@ -41,6 +41,7 @@ def covers(selector: str, case: str) -> bool:
 def check_plan(path: Path, selectors: list[str], target: str = "DUNEUITests") -> None:
     plan = json.loads(path.read_text(encoding="utf-8"))
     skipped = [target + "/" + test for entry in plan.get("testTargets", [])
+               if entry.get("target", {}).get("name", target) == target
                for test in entry.get("skippedTests", [])]
     methods_by_suite: dict[str, set[str]] = {}
     if any(selector != target for selector in selectors):
@@ -59,9 +60,10 @@ def check_plan(path: Path, selectors: list[str], target: str = "DUNEUITests") ->
             raise ValueError(f"unknown UI test suite: {suite}")
         if len(parts) == 3 and parts[2] not in methods:
             raise ValueError(f"unknown UI test method: {selector}")
-        for skip in skipped:
-            if covers(skip, selector):
-                raise ValueError(f"test plan {path.stem} excludes requested selector {selector}")
+        candidates = ([selector] if len(parts) == 3
+                      else [f"{selector}/{method}" for method in methods])
+        if all(any(covers(skip, case) for skip in skipped) for case in candidates):
+            raise ValueError(f"test plan {path.stem} excludes requested selector {selector}")
 
 
 def read_log(path: Path, target: str) -> tuple[tuple[int, int, int] | None, set[str], list[str]]:
