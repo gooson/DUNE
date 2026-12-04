@@ -3,7 +3,7 @@ topic: 라이브 AI 평가 결과 파일의 실행 구분
 tags: [xcresult, ai-evaluation, test-artifacts]
 category: plan
 date: 2026-12-04
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - docs/solutions/testing/2026-12-04-live-ai-result-conflicts.md
