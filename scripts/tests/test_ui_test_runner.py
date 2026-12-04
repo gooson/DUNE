@@ -426,7 +426,9 @@ class RunnerIntegrationTests(unittest.TestCase):
             self.assertEqual(receipt.read_text(), '{"status":"passed"}')
 
     def run_fixture(self, runner: Path, log_text: str, target: str, selector: str | None,
-                    exit_code: int = 0, *extra: str) -> tuple[subprocess.CompletedProcess[str], dict]:
+                    exit_code: int = 0, *extra: str, stream: bool = False,
+                    tee_script: str | None = None, previous_log: str | None = None
+                    ) -> tuple[subprocess.CompletedProcess[str], dict | None]:
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
             fake_bin = fake_runner_tools(base)
@@ -455,25 +457,76 @@ class RunnerIntegrationTests(unittest.TestCase):
             else:
                 (fake_bin / "xcrun").write_text("#!/bin/sh\necho '{\"devices\":{}}'\n")
             (fake_bin / "xcodebuild").write_text("#!/bin/sh\ncat \"$FAKE_TEST_LOG\"\nexit \"$FAKE_TEST_EXIT\"\n")
+            if tee_script is not None:
+                (fake_bin / "tee").write_text(tee_script)
             for fake in fake_bin.iterdir():
                 fake.chmod(0o755)
             log = base / "output with spaces.log"
+            result = Path(str(log) + ".result.json")
+            if previous_log is not None:
+                log.write_text(previous_log)
+                result.write_text(json.dumps({"target": target, "status": "passed"}))
             env = {**os.environ, "PATH": str(fake_bin) + os.pathsep + os.environ["PATH"],
                    "FAKE_TEST_LOG": str(fixture), "FAKE_TEST_EXIT": str(exit_code),
                    "FAKE_ACTIONS": str(actions), "FAKE_RESET_DONE": str(reset_done),
                    "FAKE_BEFORE": str(base / "before.json"), "FAKE_AFTER": str(base / "after.json"),
                    "DUNE_SIM_TEST_LOCK_FD": "fixture"}
-            args = ["bash", str(runner), "--no-regen", "--no-stream-log", "--log-file", str(log)]
+            stream_flag = "--stream-log" if stream else "--no-stream-log"
+            args = ["bash", str(runner), "--no-regen", stream_flag, "--log-file", str(log)]
             if selector:
                 args += ["--only-testing", selector]
             args += list(extra)
             run = subprocess.run(args,
                                  cwd=ROOT, env=env, text=True, capture_output=True, timeout=30)
-            receipt = json.loads(Path(str(log) + ".result.json").read_text())
-            self.assertEqual(receipt["target"], target)
+            receipt = json.loads(result.read_text()) if result.exists() else None
+            if receipt is not None:
+                self.assertEqual(receipt["target"], target)
             if runner == WATCH_RUNNER:
                 self.assertEqual(actions.read_text().splitlines(), ["reset", "clone"], run.stderr)
             return run, receipt
+
+    def test_streaming_log_failure_never_produces_result_receipt(self) -> None:
+        for runner, selector in (
+            (RUNNER, "DUNEUITests/DashboardSmokeTests/testAppLaunchesOnDashboard"),
+            (WATCH_RUNNER, "DUNEWatchUITests/WatchHomeSmokeTests/testHomeRenders"),
+        ):
+            target, suite, method = selector.split("/")
+            passing_log = (
+                f"Test Case '-[{target}.{suite} {method}]' passed\n"
+                "Executed 1 test, with 0 failures\n"
+            )
+            for exit_code in (0, 65):
+                for write_partial in (True, False):
+                    with self.subTest(runner=runner.name, exit_code=exit_code, write_partial=write_partial):
+                        writer = "sed -n '1,2p' > \"$1\"" if write_partial else "cat >/dev/null"
+                        run, receipt = self.run_fixture(
+                            runner, passing_log + "Unstored diagnostic\n", target, selector, exit_code,
+                            stream=True, tee_script=f"#!/bin/sh\n{writer}\nexit 23\n",
+                            previous_log=None if write_partial else passing_log,
+                        )
+                        self.assertEqual(run.returncode, exit_code or 23, run.stdout + run.stderr)
+                        self.assertIsNone(receipt)
+                        self.assertIn(f"tee exit 23, xcodebuild exit {exit_code}", run.stderr)
+                        self.assertIn("output with spaces.log", run.stderr)
+                        self.assertNotIn("Executed 1", run.stdout)
+
+    def test_streaming_with_complete_log_retains_xcode_result(self) -> None:
+        for runner, selector in (
+            (RUNNER, "DUNEUITests/DashboardSmokeTests/testAppLaunchesOnDashboard"),
+            (WATCH_RUNNER, "DUNEWatchUITests/WatchHomeSmokeTests/testHomeRenders"),
+        ):
+            target, suite, method = selector.split("/")
+            log = (
+                f"Test Case '-[{target}.{suite} {method}]' passed\n"
+                "Executed 1 test, with 0 failures\n"
+            )
+            for exit_code in (0, 65):
+                with self.subTest(runner=runner.name, exit_code=exit_code):
+                    run, receipt = self.run_fixture(runner, log, target, selector, exit_code, stream=True)
+                    self.assertEqual(run.returncode, exit_code, run.stdout + run.stderr)
+                    self.assertIsNotNone(receipt)
+                    self.assertEqual(receipt["status"], "failed" if exit_code else "passed")
+                    self.assertEqual(receipt["run_exit_status"], exit_code)
 
     def test_watch_query_error_stops_before_xcodebuild(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
