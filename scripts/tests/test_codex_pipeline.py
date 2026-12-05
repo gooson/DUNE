@@ -690,6 +690,73 @@ sys.exit(int(sys.argv[1]))
         phases = {item["phase"]: item for item in json.loads(self.cli("report").stdout)["phases"]}
         self.assertEqual(phases["UI"]["status"], "stale")
 
+    def test_report_retains_valid_results_when_other_receipts_are_invalid(self):
+        self.assertEqual(self.cli(*self.verify_args()).returncode, 0)
+        self.assertEqual(self.cli("phase", "Build", "passed", "--evidence", "unit").returncode, 0)
+        store = self.root / ".codex-checks" / "pipeline"
+        check_key = hashlib.sha256(b"broken-check").hexdigest()[:24]
+        phase_key = hashlib.sha256(b"broken-phase").hexdigest()[:24]
+        check_path = store / f"check-{check_key}.json"
+        phase_path = store / f"phase-{phase_key}.json"
+        check_path.write_bytes(b'{"id":')
+        phase_path.write_bytes(b'{"phase":"broken-phase","status":"skipped"}')
+
+        for action in ("report", "status"):
+            with self.subTest(action=action):
+                result = self.cli(action)
+                self.assertEqual(result.returncode, 1)
+                self.assertTrue(result.stdout, result.stderr)
+                report = json.loads(result.stdout)
+                self.assertEqual([(item["id"], item["status"]) for item in report["checks"]],
+                                 [("unit", "success")])
+                self.assertEqual([(item["phase"], item["status"]) for item in report["phases"]],
+                                 [("Build", "passed")])
+                self.assertEqual([item["file"] for item in report["invalid_receipts"]],
+                                 [check_path.name, phase_path.name])
+                self.assertTrue(all(item["reason"] for item in report["invalid_receipts"]))
+        self.assertEqual(check_path.read_bytes(), b'{"id":')
+        self.assertEqual(phase_path.read_bytes(), b'{"phase":"broken-phase","status":"skipped"}')
+
+    def test_status_reads_only_receipts_for_requested_id(self):
+        self.assertEqual(self.cli(*self.verify_args()).returncode, 0)
+        self.assertEqual(self.cli("phase", "unit", "passed", "--evidence", "unit").returncode, 0)
+        store = self.root / ".codex-checks" / "pipeline"
+        key = hashlib.sha256(b"broken").hexdigest()[:24]
+        invalid = store / f"check-{key}.json"
+        invalid.write_bytes(b'{"id":"broken","attempts":[null]}')
+        unrelated_key = hashlib.sha256(b"unrelated").hexdigest()[:24]
+        (store / f"phase-{unrelated_key}.json").write_bytes(b'{"phase":')
+
+        result = self.cli("status", "unit")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(set(report), {"checks", "phases"})
+        self.assertEqual(report["checks"][0]["status"], "success")
+        self.assertEqual(report["phases"][0]["status"], "passed")
+        self.assertEqual(json.loads(self.cli("status", "unrecorded").stdout),
+                         {"checks": [], "phases": []})
+
+        result = self.cli("status", "broken")
+        self.assertEqual(result.returncode, 1)
+        self.assertTrue(result.stdout, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["checks"], [])
+        self.assertEqual(report["invalid_receipts"][0]["file"], invalid.name)
+        self.assertNotEqual(self.cli(*self.verify_args(action="check", ident="broken")).returncode, 0)
+        self.assertNotEqual(self.cli("phase", "Broken", "passed", "--evidence", "broken").returncode, 0)
+
+    def test_status_accepts_an_explicit_empty_id(self):
+        self.assertEqual(self.cli(*self.verify_args(ident="")).returncode, 0)
+        store = self.root / ".codex-checks" / "pipeline"
+        unrelated_key = hashlib.sha256(b"unrelated").hexdigest()[:24]
+        (store / f"phase-{unrelated_key}.json").write_bytes(b'{"phase":')
+
+        result = self.cli("status", "")
+        self.assertEqual(result.returncode, 0, result.stdout)
+        report = json.loads(result.stdout)
+        self.assertEqual([(item["id"], item["status"]) for item in report["checks"]], [("", "success")])
+        self.assertEqual(report["phases"], [])
+
     def test_phase_stays_stale_until_the_new_check_is_explicitly_accepted(self):
         run = self.verify_args()
         approve = ("phase", "Work", "passed", "--evidence", "unit")
