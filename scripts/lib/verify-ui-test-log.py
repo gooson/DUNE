@@ -9,6 +9,7 @@ import os
 import re
 import sys
 import tempfile
+from collections.abc import Sequence
 from pathlib import Path
 
 
@@ -38,44 +39,60 @@ def covers(selector: str, case: str) -> bool:
     return selector == case or case.startswith(selector + "/")
 
 
-def plan_selectors(entries: list[dict], key: str, target: str) -> list[str]:
-    return [f"{target}/{test.removesuffix('()')}" for entry in entries
-            for test in entry.get(key, [])]
+def plan_selectors(entry: dict, key: str, target: str) -> list[str]:
+    return [f"{target}/{test.removesuffix('()')}" for test in entry.get(key, [])]
 
 
-def check_plan(path: Path, selectors: list[str], target: str = "DUNEUITests") -> None:
+def check_plan(path: Path, selectors: list[str], target: str = "DUNEUITests",
+               *, smoke_selectors: Sequence[str] = ()) -> None:
     plan = json.loads(path.read_text(encoding="utf-8"))
     target_entries = [entry for entry in plan.get("testTargets", [])
-                      if entry.get("target", {}).get("name", target) == target]
-    skipped = plan_selectors(target_entries, "skippedTests", target)
-    selected = None
-    if target_entries and all("selectedTests" in entry for entry in target_entries):
-        selected = plan_selectors(target_entries, "selectedTests", target)
+                      if entry.get("target", {}).get("name") == target]
+    if not target_entries:
+        raise ValueError(f"test plan {path.stem} does not contain target {target}")
+
+    if not selectors and not smoke_selectors:
+        selectors = [target]
+    target_filters = [
+        (plan_selectors(entry, "selectedTests", target) if "selectedTests" in entry else None,
+         plan_selectors(entry, "skippedTests", target))
+        for entry in target_entries
+    ]
+    if selectors == [target] and any(selected is None and not skipped
+                                     for selected, skipped in target_filters):
+        return
+
     methods_by_suite: dict[str, set[str]] = {}
-    if any(selector != target for selector in selectors):
-        for source in path.parent.rglob("*.swift"):
-            for suite, body in SWIFT_SUITE.findall(source.read_text(encoding="utf-8")):
-                methods_by_suite.setdefault(suite, set()).update(SWIFT_TEST_METHOD.findall(body))
+    for source in path.parent.rglob("*.swift"):
+        for suite, body in SWIFT_SUITE.findall(source.read_text(encoding="utf-8")):
+            methods_by_suite.setdefault(suite, set()).update(SWIFT_TEST_METHOD.findall(body))
+
+    candidates = (f"{target}/{suite}/{method}" for suite, methods in methods_by_suite.items()
+                  for method in methods)
+    eligible_cases = {
+        case for case in candidates
+        if any((selected is None or any(covers(include, case) for include in selected))
+               and not any(covers(skip, case) for skip in skipped)
+               for selected, skipped in target_filters)
+    }
+
     for selector in selectors:
-        if selector == target:
-            continue
-        parts = selector.split("/")
-        if parts[0] != target or len(parts) not in (2, 3):
-            raise ValueError(f"invalid UI test selector: {selector}")
-        suite = parts[1]
-        methods = methods_by_suite.get(suite)
-        if not methods:
-            raise ValueError(f"unknown UI test suite: {suite}")
-        if len(parts) == 3 and parts[2] not in methods:
-            raise ValueError(f"unknown UI test method: {selector}")
-        candidates = ([selector] if len(parts) == 3
-                      else [f"{selector}/{method}" for method in methods])
-        if not any(
-            (selected is None or any(covers(include, case) for include in selected))
-            and not any(covers(skip, case) for skip in skipped)
-            for case in candidates
-        ):
+        if selector != target:
+            parts = selector.split("/")
+            if parts[0] != target or len(parts) not in (2, 3):
+                raise ValueError(f"invalid UI test selector: {selector}")
+            suite = parts[1]
+            methods = methods_by_suite.get(suite)
+            if not methods:
+                raise ValueError(f"unknown UI test suite: {suite}")
+            if len(parts) == 3 and parts[2] not in methods:
+                raise ValueError(f"unknown UI test method: {selector}")
+        if not any(covers(selector, case) for case in eligible_cases):
             raise ValueError(f"test plan {path.stem} excludes requested selector {selector}")
+
+    if not selectors and not any(covers(selector, case) for selector in smoke_selectors
+                                 for case in eligible_cases):
+        raise ValueError(f"test plan {path.stem} excludes all requested smoke tests for {target}")
 
 
 def read_log(path: Path, target: str) -> tuple[tuple[int, int, int] | None, set[str], list[str]]:
@@ -181,13 +198,17 @@ def main() -> int:
     mode.add_argument("--log", type=Path)
     parser.add_argument("--target", choices=("DUNEUITests", "DUNEWatchUITests"), default="DUNEUITests")
     parser.add_argument("--only", action="append", default=[])
+    parser.add_argument("--smoke-only", action="append", default=[],
+                        help="require a runnable smoke test in plan mode when --only is absent")
     parser.add_argument("--skip", action="append", default=[])
     parser.add_argument("--exit-status", type=int, default=0)
     parser.add_argument("--result-json", type=Path)
     args = parser.parse_args()
+    if args.smoke_only and not args.check_plan:
+        parser.error("--smoke-only requires --check-plan")
     try:
         if args.check_plan:
-            check_plan(args.check_plan, args.only, args.target)
+            check_plan(args.check_plan, args.only, args.target, smoke_selectors=args.smoke_only)
             return 0
         receipt = result(args.log, args.target, args.only, args.skip, args.exit_status)
         if args.result_json:
