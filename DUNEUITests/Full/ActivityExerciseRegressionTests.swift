@@ -256,7 +256,7 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
             format: "identifier BEGINSWITH %@", "workout-notes-result-record-"
         )).firstMatch.exists)
         captureWorkoutNoteState("Saved exercise note and session reflection result")
-        app.buttons["workout-notes-result-close"].firstMatch.auditTap()
+        closeWorkoutNotesAndReturnToHistory()
         openSavedWorkoutNoteDetail()
         assertWorkoutNoteText("workout-exercise-note-value", equals: "Keep feet planted and brace")
         assertWorkoutNoteText("workout-reflection-value", equals: "Last set felt steady")
@@ -297,7 +297,7 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         assertWorkoutNoteText("workout-notes-result-note-\(Fixture.benchPressID)", equals: "Pause at the bottom")
         assertWorkoutNoteText("workout-notes-result-reflection", equals: "No reflection recorded")
         captureWorkoutNoteState("Saved exercise note and skipped reflection result")
-        app.buttons["workout-notes-result-close"].firstMatch.auditTap()
+        closeWorkoutNotesAndReturnToHistory()
         openSavedWorkoutNoteDetail()
         assertWorkoutNoteText("workout-exercise-note-value", equals: "Pause at the bottom")
         assertWorkoutNoteText("workout-reflection-value", equals: "No reflection recorded")
@@ -427,6 +427,14 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         }
         XCTAssertTrue(app.descendants(matching: .any)[AXID.workoutCompletionSheet].firstMatch.waitForExistence(timeout: 10))
         captureWorkoutNoteState("W10 completed real workout before notes")
+    }
+
+    private func closeWorkoutNotesAndReturnToHistory() {
+        app.buttons["workout-notes-result-close"].firstMatch.auditTap()
+        let preparation = app.scrollViews[AXID.exerciseStartScreen].firstMatch
+        XCTAssertTrue(preparation.waitForExistence(timeout: 8))
+        app.navigationBars.buttons["Cancel"].firstMatch.auditTap()
+        XCTAssertTrue(preparation.waitForNonExistence(timeout: 8))
     }
 
     private func openSavedWorkoutNoteDetail() {
