@@ -5,8 +5,9 @@ enum VitalSourceLoader {
         #if DEBUG
         let process = ProcessInfo.processInfo
         if process.arguments.contains("--uitesting"), let scenario = process.environment["DUNE_UI_VITAL_SOURCE"] {
-            let reference = scenario.hasPrefix("today-brief") ? Date.now : now
-            return fixture(metric, scenario: scenario, now: reference)
+            // Keep this fixture's readings anchored to today even when Today requests a past date.
+            let isHistoricalBrief = scenario.hasPrefix("today-brief") && !Calendar.current.isDateInToday(now)
+            return fixture(metric, scenario: scenario, now: isHistoricalBrief ? .now : now)
         }
         if let mock = SimulatorAdvancedMockDataProvider.current(referenceDate: now) {
             return mockReadings(metric, from: mock, now: now)

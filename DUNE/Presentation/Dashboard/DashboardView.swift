@@ -424,27 +424,21 @@ struct DashboardView: View {
             .staggeredAppear(index: 3)
         }
 
-        // Today's Brief (weather + coaching + briefing entry) — morning/daytime only
-        // Read from @State caches to avoid observation tracking of volatile async-mutated
-        // properties (focusInsight, coachingMessage, weatherSnapshot) during layout.
+        // Weather, coaching, and the full morning report use cached async inputs.
         if viewModel.shouldShowTodaysBrief,
            !isBriefingDisabled || cachedWeatherSnapshot != nil || cachedFocusInsight != nil || cachedCoachingMessage != nil {
-            VStack(alignment: .leading, spacing: 11) {
-                Text("Today's Brief")
-                    .font(.headline)
-                TodayBriefCard(
-                    weatherSnapshot: cachedWeatherSnapshot,
-                    weatherInsight: cachedWeatherCardInsight,
-                    focusInsight: cachedFocusInsight,
-                    coachingMessage: cachedCoachingMessage,
-                    conditionStatus: viewModel.briefingData?.conditionStatus,
-                    onOpenBriefing: { isShowingBriefing = true },
-                    onOpenWeatherDetail: { weatherDetailNavigation = viewModel.weatherSnapshot },
-                    onRequestLocationPermission: {
-                        Task { await viewModel.requestLocationPermission() }
-                    }
-                )
-            }
+            TodayBriefCard(
+                weatherSnapshot: cachedWeatherSnapshot,
+                weatherInsight: cachedWeatherCardInsight,
+                focusInsight: cachedFocusInsight,
+                coachingMessage: cachedCoachingMessage,
+                conditionStatus: viewModel.briefingData?.conditionStatus,
+                onOpenBriefing: { isShowingBriefing = true },
+                onOpenWeatherDetail: { weatherDetailNavigation = viewModel.weatherSnapshot },
+                onRequestLocationPermission: {
+                    Task { await viewModel.requestLocationPermission() }
+                }
+            )
             .transition(Self.sectionTransition)
             .staggeredAppear(index: 4)
         }
