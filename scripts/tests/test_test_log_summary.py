@@ -1,6 +1,8 @@
 """Fixture tests for the bounded xcodebuild test summary."""
 
+import errno
 import importlib.util
+import os
 import subprocess
 import sys
 import tempfile
@@ -22,6 +24,27 @@ class TestLogSummaryTests(unittest.TestCase):
             log_path.write_text(contents, encoding="utf-8")
             summary, _ = MODULE.summarize(log_path, exit_status, "UI tests")
             return summary, log_path
+
+    def test_cli_reports_unreadable_log_on_stderr(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="test logs ") as directory:
+            root = Path(directory)
+            for path, status, error_number in (
+                (root / "missing.log", 0, errno.ENOENT),
+                (root, 65, errno.EISDIR),
+            ):
+                with self.subTest(path=path):
+                    result = subprocess.run(
+                        [sys.executable, str(HELPER), str(path), str(status),
+                         "iOS unit tests", "--require-pass"],
+                        capture_output=True, text=True,
+                    )
+                    self.assertEqual(result.returncode, 1)
+                    self.assertEqual(result.stdout, "")
+                    self.assertEqual(
+                        result.stderr,
+                        f"iOS unit tests: cannot read test log {str(path)!r}: "
+                        f"{os.strerror(error_number)}\n",
+                    )
 
     def test_failed_exit_overrides_success_line(self) -> None:
         summary, path = self.summarize(
