@@ -10,7 +10,8 @@
 | iPhone W05·W06·W10·W27 | 저장과 건너뛰기 2/2 통과. 완료 결과, 기록 다시 열기, 회고 수정, 다음 운동 준비에서 종목 메모만 표시되는 경로를 확인했다. | `workout-notes-iphone-history.log` |
 | iPhone W15·W28 | 계획 종목 메모·직전 세트·루틴 준비와 지연 수신 후 회고 연결 3건 통과. | `workout-notes-iphone-merge.log` |
 | iPad W05·W06·W10·W15·W27·W28 | 회고 건너뛰기와 기록 재열기 1건 통과. 알림 카드 터치 영역과 템플릿 테스트 진입을 수정한 뒤 저장·재열기, 주간 계획, 지연 수신 3건 통과. | `workout-notes-ipad.log`, `workout-notes-ipad-wide.log` |
-| Duo 접힘·펼침 | 공용 잠금 대기 중이다. | 외부·내부 활성 화면과 XCTest의 성공 결과가 필요하다. |
+| Duo 접힘 | 외부 LCD 1398×2034. 저장·건너뛰기와 계획 3건 통과. 소프트웨어 키보드 위로 회고 버튼을 스크롤하도록 테스트를 수정한 뒤 지연 수신 1건 통과. | `workout-notes-duo-outer.log`, `workout-notes-duo-outer-retry.log`와 활성 디스플레이 확인 |
+| Duo 펼침 | 내부 LCD-1 2007×2853. 회고 저장·건너뛰기, 주간 계획 및 지연 수신 4/4 통과. | `workout-notes-duo-inner.log`와 활성 디스플레이 확인 |
 | Apple Watch Series 12 46mm | 가상 스쿼트에서 세트를 시작하고 메모를 열어 마지막 문장까지 스크롤. UI 1/1 통과. | `workout-notes-watch-ui-recent.log`, 미리보기와 스크롤 후 PNG |
 | 실제 iPhone→Watch 전송 | 기본 라이브러리가 40,000바이트 inline 기준을 초과해 파일 전송을 사용한다. Simulator에서는 해당 API의 기기 간 전달을 확인할 수 없다. | [Apple의 파일 전송 문서](https://developer.apple.com/documentation/watchconnectivity/wcsession/transferfile%28_%3Ametadata%3A%29) |
 | CloudKit | 앱의 주 SwiftData 저장소는 iPhone·Watch 모두 로컬 구성이며, 기존 V20 저장소의 V21 열기와 백업 복원을 확인했다. 운영 iCloud 수신은 미검증이다. | [마이그레이션 테스트](../../DUNETests/AppMigrationPlanTests.swift), [백업 복원 테스트](../../DUNETests/AppOwnedBackupTests.swift) |
