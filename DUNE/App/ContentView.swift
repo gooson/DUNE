@@ -405,6 +405,7 @@ struct ContentView: View {
             }
         }
         .environment(\.appTheme, selectedTheme)
+        .environment(\.workoutCalendarRefreshSignal, refreshSignal)
         .tint(selectedTheme.accentColor)
         .tabViewStyle(.sidebarAdaptable)
         .onChange(of: healthQueryNavigation.route?.id) { _, newID in

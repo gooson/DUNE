@@ -2,12 +2,18 @@ import SwiftData
 import SwiftUI
 
 struct WeeklyWorkoutPlanView: View {
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.workoutCalendarRefreshSignal) private var refreshSignal
+    @Environment(\.calendar) private var calendar
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.dynamicTypeSize) private var dynamicType
     @Query(sort: \WorkoutTemplate.name) private var templates: [WorkoutTemplate]
-    @Query(sort: \ExerciseRecord.date, order: .reverse) private var records: [ExerciseRecord]
     @Query private var exerciseNotes: [ExerciseNoteRecord]
     @State private var store = WeeklyWorkoutPlanStore.shared
     @State private var selectedDate = Date()
     @State private var errorMessage: String?
+    @State private var showsMonth = false
+    @State private var actuals = WorkoutCalendarActualsModel()
 
     let readiness: TrainingReadiness?
     let onStartTemplate: (WorkoutTemplate) -> Void
@@ -23,13 +29,73 @@ struct WeeklyWorkoutPlanView: View {
         self.onStartPlannedTemplate = onStartPlannedTemplate
     }
 
-    private var days: [Date] {
-        let calendar = Calendar.current
-        let start = calendar.dateInterval(of: .weekOfYear, for: selectedDate)?.start ?? selectedDate
-        return (0..<7).compactMap { calendar.date(byAdding: .day, value: $0, to: start) }
+    private var period: DateInterval {
+        calendar.dateInterval(of: showsMonth ? .month : .weekOfYear, for: selectedDate)
+            ?? DateInterval(start: calendar.startOfDay(for: selectedDate), duration: 0)
     }
 
     var body: some View {
+        let linkedIDs = store.plan.items(on: selectedDate, calendar: calendar).flatMap(\.completedRecordIDs)
+        WorkoutCalendarRecords(interval: period, linkedIDs: linkedIDs) { records in
+            calendarContent(records: records)
+        }
+    }
+
+    private func calendarContent(records: [ExerciseRecord]) -> some View {
+        let index = WorkoutCalendarActuals.Index(records: records, workouts: actuals.workouts,
+                                                 tombstonedIDs: DeletedWorkoutTombstoneStore.shared.tombstonedIDs,
+                                                 calendar: calendar)
+        let known = Set(records.map(\.id))
+        let unresolved = Set(store.plan.items(on: selectedDate, calendar: calendar).flatMap(\.completedRecordIDs)).subtracting(known)
+        let refresh = CalendarRefresh(period: period, unresolved: unresolved, signal: refreshSignal, active: scenePhase == .active)
+        let days = WorkoutCalendarPeriodView(
+            selectedDate: $selectedDate, interval: period, showsMonth: $showsMonth, calendar: calendar,
+            entries: Dictionary(grouping: store.plan.entries.filter { !$0.isDeleted }, by: \.dayKey),
+            actualDays: index.dates
+        ) { id, day in
+            guard templates.contains(where: { $0.id == id }) else { return false }
+            assignTemplate(id, on: day)
+            return true
+        }
+        return Group {
+            if sizeClass == .regular && !dynamicType.isAccessibilitySize {
+                HStack(alignment: .top, spacing: DS.Spacing.lg) {
+                    ScrollView { days.padding(DS.Spacing.lg) }
+                        .frame(maxWidth: .infinity)
+                    Divider()
+                    ScrollView { dayDetails(index).padding(DS.Spacing.lg) }
+                        .frame(maxWidth: .infinity)
+                        .accessibilityIdentifier("weekly-plan-template-list")
+                }
+            } else {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: DS.Spacing.lg) {
+                        days
+                        Divider()
+                        dayDetails(index)
+                    }
+                    .padding(DS.Spacing.lg)
+                }
+                .accessibilityIdentifier("weekly-plan-template-list")
+            }
+        }
+        .background { DetailWaveBackground().opacity(0.65) }
+        .navigationTitle("Workout Calendar")
+        .navigationBarTitleDisplayMode(.inline)
+        .task(id: refresh) {
+            if refresh.active {
+                await actuals.load(interval: refresh.period, unresolvedRecordIDs: refresh.unresolved,
+                                   tombstonedIDs: DeletedWorkoutTombstoneStore.shared.tombstonedIDs)
+            }
+        }
+        .alert("Could not save the plan", isPresented: Binding(
+            get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } }
+        )) {
+            Button("OK", role: .cancel) {}
+        } message: { Text(errorMessage ?? "Please try again.") }
+    }
+
+    private func dayDetails(_ index: WorkoutCalendarActuals.Index) -> some View {
         let latestNotesByID = exerciseNotes.reduce(into: [String: ExerciseNoteRecord]()) { latest, note in
             guard let current = latest[note.exerciseDefinitionID] else {
                 latest[note.exerciseDefinitionID] = note
@@ -41,159 +107,75 @@ struct WeeklyWorkoutPlanView: View {
             }
         }
 
-        return AdaptivePaneView {
-            ScrollView {
-                VStack(spacing: DS.Spacing.md) {
-                    HStack {
-                        Button { shiftWeek(-1) } label: { Image(systemName: "chevron.left").frame(minWidth: 44, minHeight: 44) }
-                            .accessibilityLabel("Previous Week")
-                        Spacer()
-                        Text(selectedDate.formatted(.dateTime.year().month())).font(.headline)
-                        Spacer()
-                        Button { shiftWeek(1) } label: { Image(systemName: "chevron.right").frame(minWidth: 44, minHeight: 44) }
-                            .accessibilityLabel("Next Week")
-                    }
-                    ForEach(days, id: \.self) { day in
-                        Button { selectedDate = day } label: {
-                            HStack {
-                                Text(day.formatted(.dateTime.weekday().day()))
-                                Spacer()
-                                Text(summary(on: day))
-                                    .foregroundStyle(.secondary)
-                                    .multilineTextAlignment(.trailing)
-                            }
-                            .padding(DS.Spacing.md)
-                            .frame(maxWidth: .infinity, minHeight: 44)
-                            .background(Calendar.current.isDate(day, inSameDayAs: selectedDate) ? DS.Color.activity.opacity(0.15) : .clear,
-                                        in: RoundedRectangle(cornerRadius: DS.Radius.sm))
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("weekly-plan-day-\(WeeklyWorkoutPlan.dayKey(day, calendar: .current))")
-                        .dropDestination(for: String.self) { items, _ in
-                            guard let text = items.first, let id = UUID(uuidString: text),
-                                  templates.contains(where: { $0.id == id }) else { return false }
-                            assignTemplate(id, on: day)
-                            return true
-                        }
-                    }
-                }
-                .padding(DS.Spacing.lg)
+        return VStack(alignment: .leading, spacing: DS.Spacing.md) {
+            Text(selectedDate.formatted(date: .complete, time: .omitted))
+                .font(.headline)
+                .accessibilityIdentifier("calendar-selected-date")
+            let entries = store.plan.items(on: selectedDate, calendar: calendar)
+            if entries.isEmpty {
+                Text("No workout planned yet.").foregroundStyle(.secondary)
             }
-        } secondary: {
-            ScrollView {
-                VStack(alignment: .leading, spacing: DS.Spacing.md) {
-                    Text(selectedDate.formatted(date: .complete, time: .omitted)).font(.headline)
-                    let entries = store.plan.items(on: selectedDate)
-                    if entries.isEmpty {
-                        Text("No workout planned yet.").foregroundStyle(.secondary)
-                    }
-                    ForEach(entries) { entry in
-                        if entry.isRestDay {
-                            Label("Rest day", systemImage: "moon.zzz")
-                        } else if let routine = entry.routine {
-                            HStack {
-                                Text(routine.title)
-                                Spacer()
-                                if entry.isCompleted { Image(systemName: "checkmark.circle.fill").foregroundStyle(.green) }
-                            }
-                            if let onStartRoutine, !entry.isCompleted {
-                                plannedExerciseNotes(
-                                    for: routine.exerciseIDs,
-                                    latestNotesByID: latestNotesByID,
-                                    onStart: { onStartRoutine(routine, entry.id) },
-                                    routinePreparation: { plannedRoutinePreparation(routine, entryID: entry.id, onStart: onStartRoutine) }
-                                )
-                                NavigationLink {
-                                    plannedRoutinePreparation(routine, entryID: entry.id, onStart: onStartRoutine)
-                                } label: {
-                                    Label("Prepare Workout", systemImage: "play.fill")
-                                }
-                                    .accessibilityIdentifier("weekly-plan-start-\(entry.id)")
-                            } else if entry.isCompleted {
-                                NavigationLink("View Completed Workout") { completedHistory(for: entry) }
-                            }
-                        } else if let id = entry.templateID {
-                            if let template = templates.first(where: { $0.id == id }) {
-                                if entry.isCompleted {
-                                    NavigationLink { completedHistory(for: entry) } label: {
-                                        Label(template.name, systemImage: "checkmark.circle.fill")
-                                    }
-                                    .accessibilityIdentifier("weekly-plan-selected-template")
-                                } else {
-                                    plannedExerciseNotes(for: template.exerciseEntries.map(\.exerciseDefinitionID),
-                                                         latestNotesByID: latestNotesByID, onStart: {
-                                        if let onStartPlannedTemplate { onStartPlannedTemplate(template, entry.id) }
-                                        else { onStartTemplate(template) }
-                                    })
-                                    Button {
-                                        if let onStartPlannedTemplate {
-                                            onStartPlannedTemplate(template, entry.id)
-                                        } else {
-                                            onStartTemplate(template)
-                                        }
-                                    } label: {
-                                        Label(template.name, systemImage: "play.fill")
-                                    }
-                                    .accessibilityIdentifier("weekly-plan-selected-template")
-                                }
-                            } else if entry.isCompleted {
-                                NavigationLink { completedHistory(for: entry) } label: {
-                                    Label("Template unavailable", systemImage: "checkmark.circle.fill")
-                                }
-                            } else {
-                                Text("Template unavailable").foregroundStyle(.secondary)
-                            }
-                        }
-                        if !entry.isRestDay {
-                            Button("Remove from Plan", role: .destructive) { perform { try store.remove(entry.id) } }
-                                .accessibilityIdentifier("weekly-plan-remove")
-                        }
-                    }
-
-                    let restDayAction: LocalizedStringKey = store.plan.isRestDay(on: selectedDate) ? "Clear Rest Day" : "Set Rest Day"
-                    Button(restDayAction) {
-                        do {
-                            try store.setRestDay(!store.plan.isRestDay(on: selectedDate), on: selectedDate)
-                        } catch WeeklyWorkoutPlanStore.Failure.dayHasWorkouts {
-                            errorMessage = String(localized: "Remove planned workouts before setting a rest day.")
-                        } catch {
-                            errorMessage = String(localized: "Please try again.")
-                        }
-                    }
-                    .accessibilityIdentifier("weekly-plan-rest-toggle")
-
-                    Text("Add a workout").font(.headline)
-                    ForEach(WorkoutMenuRoutine.catalog) { routine in
-                        Button {
-                            perform { _ = try store.add(routine, on: selectedDate) }
-                        } label: {
-                            Label("\(routine.title) · \(routine.minutes) min", systemImage: "plus.circle")
-                                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                        }
-                        .accessibilityIdentifier("weekly-plan-routine-\(routine.rawValue)")
-                    }
-                    ForEach(templates) { template in
-                        Button { assignTemplate(template.id, on: selectedDate) } label: {
-                            Label(template.name, systemImage: "plus.circle")
-                                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                        }
-                        .draggable(template.id.uuidString)
-                        .accessibilityIdentifier("weekly-plan-template-\(template.id.uuidString)")
-                    }
+            ForEach(entries) { entry in
+                let template = templates.first { $0.id == entry.templateID }
+                let row = WorkoutCalendarEntryRow(entry: entry, date: selectedDate, template: template,
+                                                  readiness: readiness, onStartTemplate: startTemplate,
+                                                  onStartRoutine: onStartRoutine) {
+                    WorkoutCalendarLinkedDetailsView(entry: entry, index: index)
+                } actualWorkouts: {
+                    actualWorkouts(index)
                 }
-                .padding(DS.Spacing.lg)
+                row
+                if !entry.isRestDay {
+                    if !entry.isCompleted {
+                        if let routine = entry.routine, let onStartRoutine {
+                            plannedExerciseNotes(for: routine.exerciseIDs, latestNotesByID: latestNotesByID,
+                                                 onStart: { onStartRoutine(routine, entry.id) },
+                                                 routinePreparation: { row.routinePreparation(routine, onStart: onStartRoutine) })
+                        } else if let template {
+                            plannedExerciseNotes(for: template.exerciseEntries.map(\.exerciseDefinitionID),
+                                                 latestNotesByID: latestNotesByID,
+                                                 onStart: { startTemplate(template, entryID: entry.id) })
+                        }
+                    }
+                    Button("Remove from Plan", role: .destructive) { perform { try store.remove(entry.id) } }
+                        .accessibilityIdentifier("weekly-plan-remove")
+                }
             }
-            .accessibilityIdentifier("weekly-plan-template-list")
+
+            actualWorkouts(index)
+            Divider()
+            let restDayAction: LocalizedStringKey = store.plan.isRestDay(on: selectedDate) ? "Clear Rest Day" : "Set Rest Day"
+            Button(restDayAction) {
+                do {
+                    try store.setRestDay(!store.plan.isRestDay(on: selectedDate), on: selectedDate)
+                } catch WeeklyWorkoutPlanStore.Failure.dayHasWorkouts {
+                    errorMessage = String(localized: "Remove planned workouts before setting a rest day.")
+                } catch {
+                    errorMessage = String(localized: "Please try again.")
+                }
+            }
+            .accessibilityIdentifier("weekly-plan-rest-toggle")
+
+            Text("Add a workout").font(.headline)
+            ForEach(WorkoutMenuRoutine.catalog) { routine in
+                Button {
+                    perform { _ = try store.add(routine, on: selectedDate) }
+                } label: {
+                    Label("\(routine.title) · \(routine.minutes) min", systemImage: "plus.circle")
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                }
+                .accessibilityIdentifier("weekly-plan-routine-\(routine.rawValue)")
+            }
+            ForEach(templates) { template in
+                Button { assignTemplate(template.id, on: selectedDate) } label: {
+                    Label(template.name, systemImage: "plus.circle")
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                }
+                .draggable(template.id.uuidString)
+                .accessibilityIdentifier("weekly-plan-template-\(template.id.uuidString)")
+            }
         }
-        .background { DetailWaveBackground().opacity(0.65) }
-        .navigationTitle("Weekly Workout Plan")
-        .navigationBarTitleDisplayMode(.inline)
-        .alert("Could not save the plan", isPresented: Binding(
-            get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } }
-        )) {
-            Button("OK", role: .cancel) {}
-        } message: { Text(errorMessage ?? "Please try again.") }
-        .accessibilityIdentifier("weekly-workout-plan")
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     @ViewBuilder
@@ -232,35 +214,14 @@ struct WeeklyWorkoutPlanView: View {
         }
     }
 
-    private func plannedRoutinePreparation(
-        _ routine: WorkoutMenuRoutine,
-        entryID: UUID,
-        onStart: @escaping (WorkoutMenuRoutine, UUID) -> Void
-    ) -> WorkoutReadyView {
-        WorkoutReadyView(routine: routine, readiness: readiness, planEntryID: entryID) { selected, _ in
-            onStart(selected, entryID)
-        }
+    private func actualWorkouts(_ index: WorkoutCalendarActuals.Index) -> some View {
+        WorkoutCalendarActualsView(selectedDate: selectedDate, plan: store.plan, index: index,
+                                   errorMessage: actuals.errorMessage, isLoading: actuals.isLoading)
     }
 
-    private func summary(on date: Date) -> String {
-        let entries = store.plan.items(on: date)
-        if store.plan.isRestDay(on: date) { return String(localized: "Rest Day") }
-        if entries.isEmpty { return String(localized: "Unplanned") }
-        return entries.map { entry in
-            if let routine = entry.routine { return routine.title }
-            return templates.first(where: { $0.id == entry.templateID })?.name ?? String(localized: "Template unavailable")
-        }.joined(separator: " · ")
-    }
-
-    private func completedHistory(for entry: WeeklyWorkoutPlan.Entry) -> some View {
-        let ids = Set(entry.completedRecordIDs)
-        return ScrollView {
-            ExerciseListSection(workouts: [], exerciseRecords: records.filter { ids.contains($0.id) },
-                                limit: 20, showsSeeAllButton: false, rowStyle: .full,
-                                preferLocalMetricRecords: true)
-                .padding()
-        }
-        .navigationTitle("Completed Workouts")
+    private func startTemplate(_ template: WorkoutTemplate, entryID: UUID) {
+        if let onStartPlannedTemplate { onStartPlannedTemplate(template, entryID) }
+        else { onStartTemplate(template) }
     }
 
     private func assignTemplate(_ id: UUID, on date: Date) {
@@ -272,9 +233,34 @@ struct WeeklyWorkoutPlanView: View {
         catch { errorMessage = String(localized: "Please try again.") }
     }
 
-    private func shiftWeek(_ offset: Int) {
-        if let date = Calendar.current.date(byAdding: .weekOfYear, value: offset, to: selectedDate) { selectedDate = date }
+}
+
+/// Load the visible period and the selected plan's explicitly linked records, even across midnight.
+private struct WorkoutCalendarRecords<Content: View>: View {
+    @Query private var records: [ExerciseRecord]
+    let content: ([ExerciseRecord]) -> Content
+
+    init(interval: DateInterval, linkedIDs: [UUID], @ViewBuilder content: @escaping ([ExerciseRecord]) -> Content) {
+        let start = interval.start
+        let end = interval.end
+        _records = Query(filter: #Predicate<ExerciseRecord> { record in
+            (record.date >= start && record.date < end) || linkedIDs.contains(record.id)
+        })
+        self.content = content
     }
+
+    var body: some View { content(records) }
+}
+
+private struct CalendarRefresh: Hashable {
+    let period: DateInterval
+    let unresolved: Set<UUID>
+    let signal: Int
+    let active: Bool
+}
+
+extension EnvironmentValues {
+    @Entry var workoutCalendarRefreshSignal = 0
 }
 
 private struct PlannedExerciseNoteDetailView: View {

@@ -1,0 +1,66 @@
+Optional(Attributes: Application, 0x108789680, pid: 51680, label: 'DUNE'
+Element subtree:
+ →Application, 0x108789680, pid: 51680, label: 'DUNE'
+    Window (Main), 0x1087897c0, {{0.0, 0.0}, {1376.0, 1032.0}}
+      Other, 0x108789900, {{0.0, 0.0}, {1376.0, 1032.0}}
+      Other, 0x108789e00, {{0.0, 0.0}, {1376.0, 1032.0}}
+        Other, 0x108789f40, {{0.0, 0.0}, {1376.0, 1032.0}}
+          Other, 0x10878a080, {{0.0, 0.0}, {1376.0, 1032.0}}
+            Other, 0x10878a1c0, {{0.0, 0.0}, {1376.0, 1032.0}}
+              Other, 0x10878a940, {{0.0, 0.0}, {1376.0, 1032.0}}
+                Other, 0x10878b340, {{0.0, 0.0}, {1376.0, 1032.0}}
+                  Other, 0x10878b700, {{0.0, 0.0}, {1376.0, 1032.0}}
+                    Other, 0x10878b980, {{0.0, 0.0}, {1376.0, 1032.0}}
+                      Other, 0x10878b840, {{0.0, 0.0}, {1376.0, 1032.0}}
+                        Other, 0x10878aa80, {{0.0, 0.0}, {1376.0, 1032.0}}
+                          Other, 0x1087888c0, {{0.0, 0.0}, {1376.0, 1032.0}}
+                            NavigationBar, 0x108788a00, {{0.0, 96.0}, {1376.0, 108.0}}, identifier: 'Stair intervals'
+                              Button, 0x108788c80, {{10.0, 96.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Workout Calendar'
+                              StaticText, 0x108788dc0, {{633.0, 161.5}, {110.0, 21.0}}, label: 'Stair intervals'
+                            Other, 0x108788f00, {{0.0, 0.0}, {1376.0, 1032.0}}
+                              Other, 0x108789040, {{0.0, 0.0}, {1376.0, 1032.0}}
+                                Other, 0x108789180, {{0.0, 0.0}, {1376.0, 1032.0}}
+                                  Other, 0x1087892c0, {{0.0, 0.0}, {1376.0, 1032.0}}
+                                    ScrollView, 0x108789400, {{0.0, 0.0}, {1376.0, 1032.0}}
+                                      Other, 0x108789540, {{0.0, 0.0}, {1376.0, 1032.0}}
+                                        Other, 0x109334000, {{0.0, 0.0}, {1376.0, 244.0}}
+                                      Other, 0x109334140, {{0.0, 0.0}, {1376.0, 1032.0}}
+                                      Other, 0x109334280, {{0.0, 204.0}, {1376.0, 209.0}}
+                                        StaticText, 0x1093343c0, {{16.0, 220.0}, {228.0, 20.5}}, label: 'Saturday, December 5, 2026'
+                                        StaticText, 0x109334500, {{16.0, 252.5}, {1344.0, 20.5}}, label: 'Estimated Time, 25 min'
+                                        StaticText, 0x109334640, {{16.0, 285.0}, {78.0, 20.5}}, label: '천국의 계단'
+                                        StaticText, 0x109334780, {{16.0, 317.5}, {1344.0, 20.5}}, label: 'Readiness, Normal training — HRV needs attention'
+                                        StaticText, 0x1093348c0, {{16.0, 350.0}, {295.0, 14.5}}, label: 'A workout saved from this plan is linked to this date.'
+                                        Button, 0x109334a00, {{16.0, 376.5}, {151.0, 20.5}}, identifier: 'weekly-plan-start-A1500000-0000-4000-8000-000000000002', label: 'Prepare Workout'
+                                          StaticText, 0x109334b40, {{16.0, 376.5}, {151.0, 20.5}}, label: 'Prepare Workout'
+                                          Image, 0x109334c80, {{18.0, 379.5}, {12.5, 14.0}}, identifier: 'play.fill', label: 'Play'
+                                      Other, 0x109334dc0, {{1343.0, 204.0}, {30.0, 798.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x109334f00, {{1370.0, 806.0}, {3.0, 197.5}}
+                                      Other, 0x109335040, {{1343.0, 204.0}, {30.0, 798.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x109335180, {{1370.0, 806.0}, {3.0, 197.5}}
+                            Toolbar, 0x1093352c0, {{0.0, 0.0}, {1376.0, 1032.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x109335400, {{0.0, 0.0}, {1376.0, 1032.0}}
+                Other, 0x109335540, {{0.0, 0.0}, {1376.0, 1032.0}}
+                  Other, 0x109335680, {{0.0, 32.0}, {1376.0, 44.0}}
+                    Button, 0x1093357c0, {{493.5, 36.0}, {56.0, 36.0}}, identifier: 'ToggleSideBar', label: 'Toggle sidebar'
+                    Button, 0x109335900, {{549.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today'
+                      Button, 0x109335a40, {{549.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today'
+                    Button, 0x109335b80, {{628.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity', Selected
+                      Button, 0x109335cc0, {{628.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity', Selected
+                    Button, 0x109335e00, {{719.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                      Button, 0x109335f40, {{719.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                    Button, 0x109336080, {{821.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life'
+                      Button, 0x1093361c0, {{821.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life'
+              Other, 0x109336300, {{0.0, 32.0}, {1376.0, 980.0}}
+              Other, 0x109336440, {{688.0, 522.0}, {0.0, 0.0}}
+    Window, 0x109336580, {{0.0, 0.0}, {1376.0, 1032.0}}
+      Other, 0x1093366c0, {{0.0, 0.0}, {1376.0, 1032.0}}
+        Other, 0x109336800, {{0.0, 0.0}, {1376.0, 1032.0}}
+Path to element:
+ →Application, 0x108789680, pid: 51680, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x109336940, pid: 51680, label: 'DUNE'
+  }
+)
