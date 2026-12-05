@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import errno
 import os
 from pathlib import Path
 import signal
@@ -76,8 +77,18 @@ def main() -> int:
         int(fd) for fd in lock_fds if fd and fd.isdecimal()
     ))
     owns_group = not bool(os.environ.get("DUNE_UI_WATCHDOG_ACTIVE"))
-    process = subprocess.Popen(command, env=env, pass_fds=pass_fds,
-                               start_new_session=owns_group)
+    try:
+        process = subprocess.Popen(command, env=env, pass_fds=pass_fds,
+                                   start_new_session=owns_group)
+    except OSError as error:
+        print(f"Could not start command {command[0]!r}: {error.strerror or error}",
+              file=sys.stderr, flush=True)
+        if error.errno == errno.ENOENT:
+            return 127
+        if error.errno in (errno.EACCES, errno.EPERM, errno.ENOEXEC, errno.EISDIR):
+            return 126
+        return 1
+
     def interrupt(_signum, _frame):
         raise KeyboardInterrupt
 

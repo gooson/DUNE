@@ -10,6 +10,7 @@ struct DotLineChartView: View {
     var trendLine: [ChartDataPoint]?
     var scrollDomain: ClosedRange<Date>?
     var scrollPosition: Binding<Date>?
+    var visibleDuration: TimeInterval?
 
     @ScaledMetric(relativeTo: .body) private var chartHeight: CGFloat = 220
     @ScaledMetric(relativeTo: .caption) private var axisEdgePadding: CGFloat = 8
@@ -80,7 +81,7 @@ struct DotLineChartView: View {
                 }
             }
             .modifier(DotLineScrollModifier(
-                timePeriod: timePeriod,
+                timePeriod: timePeriod, visibleDuration: visibleDuration,
                 scrollPosition: scrollPosition ?? $internalScrollPosition
             ))
             .chartYScale(domain: cachedYDomain, range: .plotDimension(padding: axisEdgePadding))
@@ -106,7 +107,7 @@ struct DotLineChartView: View {
             }
             .scrollableChartSelectionOverlay(
                 isScrollable: timePeriod != nil,
-                visibleDomainLength: timePeriod?.visibleDomainSeconds,
+                visibleDomainLength: visibleDuration ?? timePeriod?.visibleDomainSeconds,
                 scrollPosition: scrollPosition ?? $internalScrollPosition,
                 selectedDate: $selectedDate,
                 selectionState: $selectionGestureState
@@ -246,12 +247,13 @@ struct DotLineChartView: View {
 /// Applies chartXVisibleDomain + chartScrollPosition only when timePeriod is set.
 private struct DotLineScrollModifier: ViewModifier {
     let timePeriod: TimePeriod?
+    let visibleDuration: TimeInterval?
     @Binding var scrollPosition: Date
 
     func body(content: Content) -> some View {
         if let timePeriod {
             content
-                .chartXVisibleDomain(length: timePeriod.visibleDomainSeconds)
+                .chartXVisibleDomain(length: visibleDuration ?? timePeriod.visibleDomainSeconds)
                 .chartScrollPosition(x: $scrollPosition)
         } else {
             content

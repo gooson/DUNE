@@ -129,6 +129,44 @@ class SimulatorTestLockTests(unittest.TestCase):
         release.touch()
         self.assertEqual(first.wait(timeout=5), 0)
 
+    def test_git_paths_with_line_breaks_preserve_lock_identity(self) -> None:
+        repo = self.base / "primary\nrepo"
+        repo.mkdir()
+        git("init", "-q", cwd=repo)
+        git("-c", "user.name=Test", "-c", "user.email=test@example.com",
+            "commit", "--allow-empty", "-qm", "initial", cwd=repo)
+        checkout = self.base / "linked\tcheckout\n"
+        git("worktree", "add", "--detach", "-q", str(checkout), cwd=repo)
+        nested = checkout / "nested"
+        nested.mkdir()
+        verify = """
+import os
+import subprocess
+import sys
+
+scope, lock, checkout, repo = sys.argv[1:]
+variables = ['DUNE_SIM_TEST_LOCK_FD']
+if scope == 'repository':
+    variables.append('DUNE_SIM_TEST_WORKTREE_LOCK_FD')
+fds = tuple(int(os.environ[key]) for key in variables)
+subprocess.run([sys.executable, lock, checkout, '--verify'], pass_fds=fds, check=True)
+if scope == 'repository':
+    other = subprocess.run(
+        [sys.executable, lock, repo, '--', sys.executable, '-c', 'pass'],
+        capture_output=True, text=True, timeout=3,
+    )
+    assert other.returncode == 2 and 'repository simulator test lock remained busy' in other.stderr, other
+"""
+        for scope in ("repository", "worktree"):
+            with self.subTest(scope=scope):
+                result = subprocess.run(
+                    self.command(nested, verify, scope, str(LOCK), str(checkout), str(repo)),
+                    env={**os.environ, "DUNE_SIM_TEST_LOCK_SCOPE": scope,
+                         "DUNE_SIM_TEST_LOCK_WAIT_SECONDS": "0"},
+                    capture_output=True, text=True, timeout=5,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_argv_and_exit_code_are_preserved(self) -> None:
         arguments = ["one two", "unicode-한글", "--flag"]
         result = subprocess.run(self.command(self.repo,

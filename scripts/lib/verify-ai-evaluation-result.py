@@ -12,16 +12,25 @@ REQUIRED = {
 }
 
 
-def results_by_identifier(report: dict) -> dict[str, set[str]]:
-    pending = list(report.get("testNodes", []))
+def results_by_identifier(report: object) -> dict[str, set[str]]:
+    if not isinstance(report, dict):
+        raise ValueError("root must be an object")
+    pending = [("testNodes", report.get("testNodes"))]
     results: dict[str, set[str]] = {}
     while pending:
-        node = pending.pop()
-        pending.extend(node.get("children", []))
-        identifier = node.get("nodeIdentifier")
-        if node.get("nodeType") == "Test Case" and isinstance(identifier, str) and identifier in REQUIRED:
-            status = node.get("result")
-            results.setdefault(identifier, set()).add(status if isinstance(status, str) else "unknown")
+        location, nodes = pending.pop()
+        if not isinstance(nodes, list):
+            raise ValueError(f"{location} must be an array")
+        for index, node in enumerate(nodes):
+            node_location = f"{location}[{index}]"
+            if not isinstance(node, dict):
+                raise ValueError(f"{node_location} must be an object")
+            if "children" in node:
+                pending.append((f"{node_location}.children", node["children"]))
+            identifier = node.get("nodeIdentifier")
+            if node.get("nodeType") == "Test Case" and isinstance(identifier, str) and identifier in REQUIRED:
+                status = node.get("result")
+                results.setdefault(identifier, set()).add(status if isinstance(status, str) else "unknown")
     return results
 
 
@@ -30,8 +39,12 @@ def main() -> int:
         print("Usage: verify-ai-evaluation-result.py RESULT_JSON", file=sys.stderr)
         return 2
 
-    report = json.loads(Path(sys.argv[1]).read_text())
-    results = results_by_identifier(report)
+    try:
+        report = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+        results = results_by_identifier(report)
+    except (OSError, ValueError, RecursionError) as error:
+        print(f"Invalid AI evaluation result: {error}", file=sys.stderr)
+        return 1
     incomplete = []
     for identifier in sorted(REQUIRED):
         statuses = results.get(identifier, {"missing"})

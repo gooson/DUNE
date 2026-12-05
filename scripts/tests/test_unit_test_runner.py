@@ -2,14 +2,17 @@
 
 from __future__ import annotations
 
+from collections import Counter
 import json
 import os
 from pathlib import Path
+import runpy
 import shlex
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -103,6 +106,49 @@ class UnitRunnerTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual([option_values(command, "-only-testing") for command in commands],
                          [[IOS, IOS + "/scoreClamped"], [WATCH]])
+
+    def test_selector_preflight_reads_each_requested_source_once(self) -> None:
+        validator_path = ROOT / "scripts/lib/validate-unit-test-selectors.py"
+        validator = runpy.run_path(str(validator_path))
+        with tempfile.TemporaryDirectory() as temp:
+            ios = Path(temp) / "ios"
+            watch = Path(temp) / "watch"
+            ios.mkdir()
+            watch.mkdir()
+            sources = {
+                ios / "Suite.swift": "struct SharedTests { @Test func iosCase() {} }",
+                ios / "Extension.swift": "extension SharedTests { @Test func extensionCase() {} }",
+                watch / "Suite.swift": "struct SharedTests { @Test func watchCase() {} }",
+            }
+            for path, contents in sources.items():
+                path.write_text(contents, encoding="utf-8")
+
+            arguments = [
+                str(validator_path),
+                "DUNETests/SharedTests/iosCase",
+                "DUNEWatchTests/SharedTests/watchCase",
+                "DUNETests/SharedTests/extensionCase",
+                "DUNETests/SharedTests",
+            ]
+            with patch.dict(validator["SOURCES"], DUNETests=(ios,), DUNEWatchTests=(watch,)):
+                with patch.object(sys, "argv", arguments), patch.object(
+                    Path, "read_text", autospec=True, side_effect=Path.read_text
+                ) as read_source:
+                    self.assertEqual(validator["main"](), 0)
+
+            self.assertEqual(Counter(call.args[0] for call in read_source.call_args_list),
+                             Counter(sources.keys()))
+
+    def test_repeated_selection_reports_the_first_invalid_selector(self) -> None:
+        first_invalid = IOS + "/watchCase"
+        result, commands = self.dry_run(
+            "--only-testing", WATCH,
+            "--only-testing", first_invalid,
+            "--only-testing", "DUNEWatchTests/UnknownSuite",
+        )
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(commands, [])
+        self.assertEqual(result.stderr.strip(), f"unknown unit test method: {first_invalid}")
 
     def test_single_target_selector_skips_other_suite(self) -> None:
         for mode, selector, scheme in (("--ios-only", IOS, "DUNETests"),
