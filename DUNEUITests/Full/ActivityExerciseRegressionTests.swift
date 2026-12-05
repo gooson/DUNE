@@ -6942,9 +6942,9 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
 
     private func openTemplateList() {
         openExerciseViewFromRecentWorkouts()
-        let templatesButton = app.descendants(matching: .any)[AXID.exerciseToolbarTemplates].firstMatch
-        XCTAssertTrue(templatesButton.waitForExistence(timeout: 5), "Templates toolbar button should exist")
-        templatesButton.auditTap()
+        let secondaryActions = app.buttons["exercise-toolbar-secondary"].firstMatch
+        if secondaryActions.exists { secondaryActions.auditTap() }
+        XCTAssertTrue(app.waitAndTapToolbarAction(AXID.exerciseToolbarTemplates), "Templates action should be available")
 
         let templateScreen = app.descendants(matching: .any)[AXID.workoutTemplateListScreen].firstMatch
         XCTAssertTrue(templateScreen.waitForExistence(timeout: 8), "Template list screen should appear")
