@@ -29,6 +29,37 @@ class CommandDeadlineTests(unittest.TestCase):
                                 capture_output=True, text=True, timeout=5)
         self.assertEqual(result.returncode, 17)
 
+    def test_reports_command_launch_failures(self) -> None:
+        watchdog = [sys.executable, str(SCRIPT), "--seconds", "3", "--"]
+        outer_watchdog = [sys.executable, str(SCRIPT), "--seconds", "5", "--"]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            missing = root / "missing\nrunner"
+            non_executable = root / "non-executable"
+            non_executable.write_text("#!/bin/sh\n")
+            non_executable.chmod(0o600)
+            invalid_format = root / "invalid-format"
+            invalid_format.write_bytes(b"invalid executable format\n")
+            invalid_format.chmod(0o700)
+            missing_interpreter = root / "missing-interpreter"
+            missing_interpreter.write_text(f"#!{root / 'no-interpreter'}\n")
+            missing_interpreter.chmod(0o700)
+            for path, status in ((missing, 127), (non_executable, 126),
+                                 (invalid_format, 126), (missing_interpreter, 127)):
+                for nested in (False, True):
+                    with self.subTest(path=path.name, nested=nested):
+                        prefix = outer_watchdog if nested else []
+                        result = subprocess.run(
+                            prefix + watchdog + [str(path), "child-only-argument"],
+                            capture_output=True, text=True, timeout=8,
+                        )
+                        self.assertEqual(result.returncode, status, result.stderr)
+                        self.assertEqual(result.stdout, "")
+                        lines = result.stderr.splitlines()
+                        self.assertEqual(len(lines), 1, result.stderr)
+                        self.assertIn(repr(str(path)), lines[0])
+                        self.assertNotIn("child-only-argument", lines[0])
+
     def test_reports_child_signal_as_shell_status(self) -> None:
         watchdog = [sys.executable, str(SCRIPT), "--seconds", "3", "--"]
         outer_watchdog = [sys.executable, str(SCRIPT), "--seconds", "5", "--"]
