@@ -2,12 +2,23 @@ import SwiftUI
 
 struct WeeklyHabitReportView: View {
     let report: WeeklyHabitReport
+    let comparison: HabitComparisonView
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         ScrollView {
             VStack(spacing: DS.Spacing.lg) {
                 overviewCard
+                StandardCard {
+                    NavigationLink(destination: comparison) {
+                        CardNavigationHeader {
+                            Label("Habit and next-day comparison", systemImage: "chart.bar.xaxis")
+                                .font(.headline)
+                        }
+                    }
+                    .buttonStyle(CardNavigationButtonStyle())
+                    .accessibilityIdentifier("life-weekly-report-habit-comparison")
+                }
                 comparisonCard
                 bestHabitsCard
                 worstHabitsCard

@@ -85,9 +85,9 @@ enum HabitComparison {
         init?(referenceDate: Date, calendar: Calendar) {
             let today = calendar.startOfDay(for: referenceDate)
             guard let firstOutcome = calendar.date(byAdding: .day, value: 1 - windowDays, to: today),
-                  let firstHabit = calendar.date(byAdding: .day, value: -1, to: firstOutcome) else { return nil }
-            firstOutcomeDay = firstOutcome
-            firstHabitDay = firstHabit
+                  let firstHabit = calendar.date(byAdding: .day, value: -windowDays, to: today) else { return nil }
+            firstOutcomeDay = calendar.startOfDay(for: firstOutcome)
+            firstHabitDay = calendar.startOfDay(for: firstHabit)
             self.referenceDate = referenceDate
             self.calendar = calendar
         }

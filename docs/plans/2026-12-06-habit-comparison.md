@@ -21,4 +21,4 @@ related_solutions: [2026-10-28-life-daily-totals-and-accessibility, 2026-11-06-l
 
 빈 기록과 측정 실패를 분리한다. 표본 충족 시 점수 또는 시간의 평균 차이 방향과 표본 수를 표시하고 기록 상세에서 사용한 실천일·기상일과 실제 값을 확인한다. 표본과 관찰된 차이를 표현하고 인과에 대한 설명은 추가하지 않는다.
 
-단위 검사는 `DUNETests/HabitComparisonTests`와 기존 저장 계약의 `DUNETests/LifeLogReplacementTests`를 실행한다. UI는 `DUNEUITests/HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples`를 기기별로 순차 실행한다. 표준 실행기와 저장소 잠금 및 1,200초 deadline을 사용한다. XCTest PNG에서 L08, L10 설정·결과·부족, L11 날짜 목록·상세를 수집한다. Life iOS 콘텐츠의 iPad·Duo 크기 클래스까지 확인한다.
+단위 검사는 `DUNETests/HabitComparisonTests`와 기존 저장 계약의 `DUNETests/LifeLogReplacementTests`를 실행한다. UI는 `DUNEUITests/HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples`와 `DUNEUITests/HabitComparisonUITests/testWeeklyReportAvailableWithOlderRecords`를 기기별로 순차 실행한다. 표준 실행기와 저장소 잠금 및 1,200초 deadline을 사용한다. XCTest PNG에서 L01 28일 밖의 기록, L08 진입, L10 설정, L11 결과·부족, L12 날짜 목록, L13 기록 상세를 수집한다. Life iOS 콘텐츠의 iPad·Duo 크기 클래스까지 확인한다.
