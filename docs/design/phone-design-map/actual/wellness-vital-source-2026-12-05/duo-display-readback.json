@@ -1,0 +1,50 @@
+{
+  "duo-closed": {
+    "before": {
+      "name": "LCD",
+      "displayId": 1,
+      "nativeSize": [
+        1398,
+        2034
+      ],
+      "currentOrientation": "rot0",
+      "backlightState": "activeOn",
+      "deviceBacklightState": "activeOn"
+    },
+    "after": {
+      "name": "LCD",
+      "displayId": 1,
+      "nativeSize": [
+        1398,
+        2034
+      ],
+      "currentOrientation": "rot0",
+      "backlightState": "activeOn",
+      "deviceBacklightState": "activeOn"
+    }
+  },
+  "duo-open": {
+    "before": {
+      "name": "LCD-1",
+      "displayId": 3,
+      "nativeSize": [
+        2007,
+        2853
+      ],
+      "currentOrientation": "rot90",
+      "backlightState": "activeOn",
+      "deviceBacklightState": "activeOn"
+    },
+    "after": {
+      "name": "LCD-1",
+      "displayId": 3,
+      "nativeSize": [
+        2007,
+        2853
+      ],
+      "currentOrientation": "rot90",
+      "backlightState": "activeOn",
+      "deviceBacklightState": "activeOn"
+    }
+  }
+}

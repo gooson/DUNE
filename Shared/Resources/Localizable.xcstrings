@@ -523,7 +523,27 @@
       }
     },
     "%@ bpm" : {
-      "extractionState" : "manual"
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ bpm"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@拍/分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@회/분"
+          }
+        }
+      }
     },
     "%@ bpm from baseline" : {
       "extractionState" : "manual",
@@ -946,6 +966,29 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ min · %2$@ sets"
+          }
+        }
+      }
+    },
+    "%@ ms" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ms"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ms"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ms"
           }
         }
       }
@@ -2535,6 +2578,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld / %lld개 습관 완료 — 계속 가세요!"
+          }
+        }
+      }
+    },
+    "%lld of 28 days measured" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "過去28日間のうち%lld日測定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 28일 중 %lld일 측정"
           }
         }
       }
@@ -4816,6 +4876,23 @@
         }
       }
     },
+    "A range needs 7 measured days in the last 28 days." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "過去28日間に7日以上の測定があると範囲が表示されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 28일 중 7일 이상 측정하면 범위를 확인할 수 있어요."
+          }
+        }
+      }
+    },
     "A short guided cadence can smooth out a fair or slightly elevated recovery day." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4926,6 +5003,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "약간 힘듦 — 힘들어지기 시작"
+          }
+        }
+      }
+    },
+    "Above personal range" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "個人範囲を上回っています"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "개인 범위 초과"
           }
         }
       }
@@ -9135,6 +9229,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "약간 보통 이하 — 약간의 노력"
+          }
+        }
+      }
+    },
+    "Below personal range" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "個人範囲を下回っています"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "개인 범위 미만"
           }
         }
       }
@@ -14635,6 +14746,23 @@
         }
       }
     },
+    "Could not load" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み込めませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "불러오지 못했어요"
+          }
+        }
+      }
+    },
     "Could not load health data. Try again." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14671,6 +14799,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "심박수 데이터를 불러올 수 없습니다"
+          }
+        }
+      }
+    },
+    "Could not load readings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定値を読み込めませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정값을 불러오지 못했어요"
           }
         }
       }
@@ -16354,6 +16499,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기록이 있는 날"
+          }
+        }
+      }
+    },
+    "Days without a reading are left blank." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定のない日は空欄です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정이 없는 날은 비워 두었어요."
           }
         }
       }
@@ -28197,6 +28359,23 @@
         }
       }
     },
+    "Last measured" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最終測定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "마지막 측정"
+          }
+        }
+      }
+    },
     "Last month" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -29790,6 +29969,23 @@
         }
       }
     },
+    "Loading readings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定値を読み込み中"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정값을 불러오는 중"
+          }
+        }
+      }
+    },
     "Loading recorded history" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -31120,6 +31316,23 @@
         }
       }
     },
+    "Measurement sources" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定元"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정 출처"
+          }
+        }
+      }
+    },
     "Measurements" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -31332,6 +31545,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "지표 비교"
+          }
+        }
+      }
+    },
+    "Middle %@ of measured days in the last 28 days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "過去28日間の測定日の中央%@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 28일 중 측정한 날의 중앙 %@"
           }
         }
       }
@@ -34966,6 +35196,40 @@
         }
       }
     },
+    "No reading today" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日の測定値はまだありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 측정이 아직 없어요"
+          }
+        }
+      }
+    },
+    "No readings yet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定値はまだありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아직 받은 측정값이 없어요"
+          }
+        }
+      }
+    },
     "No recent activity for this muscle" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -37679,6 +37943,23 @@
         }
       }
     },
+    "Overlapping reading" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同じ時間帯の記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "같은 시간대의 기록"
+          }
+        }
+      }
+    },
     "Overnight Vitals" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -38421,6 +38702,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "개인 최고"
+          }
+        }
+      }
+    },
+    "Personal range" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "個人範囲"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "개인 범위"
           }
         }
       }
@@ -40659,6 +40957,23 @@
         }
       }
     },
+    "Range forming" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "個人範囲を算出中"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "개인 범위를 계산 중이에요"
+          }
+        }
+      }
+    },
     "Range unavailable" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -41082,6 +41397,23 @@
         }
       }
     },
+    "Readings from Apple Health will appear here." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ヘルスケアから受け取った測定値がここに表示されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "건강 앱에서 받은 측정값이 여기에 표시돼요."
+          }
+        }
+      }
+    },
     "Ready" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -41277,6 +41609,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "근육 피로도와 트레이닝 균형을 기반으로 맞춤 운동 제안을 받으세요."
+          }
+        }
+      }
+    },
+    "Received %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "受信時刻 %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수신 시각 %@"
+          }
+        }
+      }
+    },
+    "Received time unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "受信時刻の情報なし"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수신 시각 정보 없음"
           }
         }
       }
@@ -43583,6 +43949,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "휴식 중"
+          }
+        }
+      }
+    },
+    "Resting heart rate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安静時心拍数"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "안정시 심박수"
           }
         }
       }
@@ -47772,6 +48155,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "시뮬레이터 전용입니다. 상급 운동형 건강 추세, 운동 기록, 운동별 히스토리를 채웁니다."
+          }
+        }
+      }
+    },
+    "Simulator sample" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulator sample"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "シミュレーターのサンプル"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시뮬레이터 예시 기록"
           }
         }
       }
@@ -56437,6 +56843,23 @@
         }
       }
     },
+    "Try again to check Apple Health readings." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もう一度試してヘルスケアの記録を確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 시도하면 건강 앱의 기록을 확인해요."
+          }
+        }
+      }
+    },
     "Try again to reopen your existing records." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -57537,6 +57960,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iCloud 동기화 없이 사용"
+          }
+        }
+      }
+    },
+    "Used for daily reading" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "採用された記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "채택된 기록"
           }
         }
       }
@@ -60657,6 +61097,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "겨울"
+          }
+        }
+      }
+    },
+    "Within personal range" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "個人範囲内"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "개인 범위 안"
           }
         }
       }
