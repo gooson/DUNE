@@ -176,6 +176,7 @@ struct WorkoutCompletionSheet: View {
                 .frame(maxWidth: .infinity)
                 }
             }
+            .accessibilityIdentifier("workout-completion-scroll")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

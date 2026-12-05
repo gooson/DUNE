@@ -460,8 +460,11 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
 
     private func revealWorkoutNoteControl(_ identifier: String, maxSwipes: Int = 10) -> Bool {
         // Prefer the presented screen over the Activity root behind a sheet or iPad inspector.
+        let completionScroll = app.scrollViews["workout-completion-scroll"].firstMatch
+        if completionScroll.exists {
+            return app.revealFullyVisible(identifier, in: completionScroll, maxMoves: maxSwipes, avoidingKeyboard: true)
+        }
         let containers = [
-            app.descendants(matching: .any)[AXID.workoutCompletionSheet].firstMatch.scrollViews.firstMatch,
             app.scrollViews[AXID.exerciseStartScreen].firstMatch,
             app.scrollViews["exercise-session-detail-scroll"].firstMatch,
             app.scrollViews[AXID.healthkitWorkoutDetailScreen].firstMatch
