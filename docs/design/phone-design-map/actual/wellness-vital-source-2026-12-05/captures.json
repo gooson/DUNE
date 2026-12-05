@@ -1,0 +1,1311 @@
+[
+  {
+    "screen": "H01",
+    "file": "iphone/H01-vital-source-current-Wellness-rows.png",
+    "shape": "iphone",
+    "device": "iPhone 18 Pro-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "28A65D15-5FF1-487F-9CCB-B3A83B1CD862",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testCurrentHRVRangeSourceAndBack()",
+    "testResult": "passed",
+    "sha256": "110b77ba283924253cd54d967fe483a58d8f01d7431b15232fe16243d6943501",
+    "pixels": [
+      1206,
+      2622
+    ],
+    "capturedAt": "2026-12-05T15:37:26.621000+09:00",
+    "caption": "Wellness 바이탈 요약"
+  },
+  {
+    "screen": "H01",
+    "file": "iphone/H01-vital-source-HRV-current-range.png",
+    "shape": "iphone",
+    "device": "iPhone 18 Pro-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "28A65D15-5FF1-487F-9CCB-B3A83B1CD862",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testCurrentHRVRangeSourceAndBack()",
+    "testResult": "passed",
+    "sha256": "84612588b5ecda7365d0831ba92ccebf9a9467c2ff205354f8fe3385a784bc9f",
+    "pixels": [
+      1206,
+      2622
+    ],
+    "capturedAt": "2026-12-05T15:37:38.155000+09:00",
+    "caption": "HRV · 최근 측정 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "iphone/H01-vital-source-HRV-current-sources.png",
+    "shape": "iphone",
+    "device": "iPhone 18 Pro-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "28A65D15-5FF1-487F-9CCB-B3A83B1CD862",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testCurrentHRVRangeSourceAndBack()",
+    "testResult": "passed",
+    "sha256": "b962a9bbb0cd85fac492f8cb76dee2e12312d537aa45452f053774cac29bd4e2",
+    "pixels": [
+      1206,
+      2622
+    ],
+    "capturedAt": "2026-12-05T15:37:44.312000+09:00",
+    "caption": "HRV · 최근 측정 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "iphone/H01-vital-source-HRV-forming-range.png",
+    "shape": "iphone",
+    "device": "iPhone 18 Pro-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "28A65D15-5FF1-487F-9CCB-B3A83B1CD862",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "28c012270651643b18abd13515667a95cf208769",
+    "test": "WellnessVitalSourceUITests/testFormingBaselineStillExposesHistoryAndSource()",
+    "testResult": "passed",
+    "sha256": "2074989419e15b6e1fdb46f089676e99fbf191bc617192031f6e71e14cd6be1a",
+    "pixels": [
+      1206,
+      2622
+    ],
+    "capturedAt": "2026-12-05T14:27:34.197000+09:00",
+    "caption": "HRV · 범위 형성 중 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "iphone/H01-vital-source-HRV-forming-sources.png",
+    "shape": "iphone",
+    "device": "iPhone 18 Pro-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "28A65D15-5FF1-487F-9CCB-B3A83B1CD862",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "28c012270651643b18abd13515667a95cf208769",
+    "test": "WellnessVitalSourceUITests/testFormingBaselineStillExposesHistoryAndSource()",
+    "testResult": "passed",
+    "sha256": "3a61b41aa9e9b1061fdafd1935244c6d09db41f5b98a324fd9a096114ee171b3",
+    "pixels": [
+      1206,
+      2622
+    ],
+    "capturedAt": "2026-12-05T14:27:37.309000+09:00",
+    "caption": "HRV · 범위 형성 중 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "iphone/H01-vital-source-HRV-stale-range.png",
+    "shape": "iphone",
+    "device": "iPhone 18 Pro-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "28A65D15-5FF1-487F-9CCB-B3A83B1CD862",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "28c012270651643b18abd13515667a95cf208769",
+    "test": "WellnessVitalSourceUITests/testOldReadingShowsStaleStateAndRetainsSource()",
+    "testResult": "passed",
+    "sha256": "3263a9ec1b6842b4aa2a997ecea508b0396c7d79146b2fa6fbe21a3e738f867c",
+    "pixels": [
+      1206,
+      2622
+    ],
+    "capturedAt": "2026-12-05T14:28:48.457000+09:00",
+    "caption": "HRV · 오래된 측정 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "iphone/H01-vital-source-HRV-stale-sources.png",
+    "shape": "iphone",
+    "device": "iPhone 18 Pro-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "28A65D15-5FF1-487F-9CCB-B3A83B1CD862",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "28c012270651643b18abd13515667a95cf208769",
+    "test": "WellnessVitalSourceUITests/testOldReadingShowsStaleStateAndRetainsSource()",
+    "testResult": "passed",
+    "sha256": "71a6fe354fcbfd50c88ff6982b54a8fabf642e9a40cd31a33947b9e517e9ed3d",
+    "pixels": [
+      1206,
+      2622
+    ],
+    "capturedAt": "2026-12-05T14:28:51.672000+09:00",
+    "caption": "HRV · 오래된 측정 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "iphone/H01-vital-source-hrv-empty-range.png",
+    "shape": "iphone",
+    "device": "iPhone 18 Pro-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "28A65D15-5FF1-487F-9CCB-B3A83B1CD862",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "28c012270651643b18abd13515667a95cf208769",
+    "test": "WellnessVitalSourceUITests/testMissingReadingStillOpensRangeAndSources()",
+    "testResult": "passed",
+    "sha256": "9020e613d73520d1ae4031ab746524b4df3e9145c1edb4ab8aba68b0303def53",
+    "pixels": [
+      1206,
+      2622
+    ],
+    "capturedAt": "2026-12-05T14:27:56.763000+09:00",
+    "caption": "HRV · 미수신 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "iphone/H01-vital-source-hrv-empty-sources.png",
+    "shape": "iphone",
+    "device": "iPhone 18 Pro-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "28A65D15-5FF1-487F-9CCB-B3A83B1CD862",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "28c012270651643b18abd13515667a95cf208769",
+    "test": "WellnessVitalSourceUITests/testMissingReadingStillOpensRangeAndSources()",
+    "testResult": "passed",
+    "sha256": "36dd21c2a2a0dad3e675a07d5385ab0ce408cddfeeb60c1b6d802b9da4f0c663",
+    "pixels": [
+      1206,
+      2622
+    ],
+    "capturedAt": "2026-12-05T14:27:59.917000+09:00",
+    "caption": "HRV · 미수신 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "iphone/H01-vital-source-rhr-current-range.png",
+    "shape": "iphone",
+    "device": "iPhone 18 Pro-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "28A65D15-5FF1-487F-9CCB-B3A83B1CD862",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "28c012270651643b18abd13515667a95cf208769",
+    "test": "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes()",
+    "testResult": "passed",
+    "sha256": "5ae3dcec0047fd245df8faf612c50c8923bd86d6c609f74b917bccffe56f9739",
+    "pixels": [
+      1206,
+      2622
+    ],
+    "capturedAt": "2026-12-05T14:26:42.125000+09:00",
+    "caption": "안정시 심박수 · 최근 측정 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "iphone/H01-vital-source-rhr-current-sources.png",
+    "shape": "iphone",
+    "device": "iPhone 18 Pro-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "28A65D15-5FF1-487F-9CCB-B3A83B1CD862",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "28c012270651643b18abd13515667a95cf208769",
+    "test": "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes()",
+    "testResult": "passed",
+    "sha256": "b581e2f5ecb660fd5640a85a026c6779eec2bf0aef017c9ed2fe8a3da3c7d94c",
+    "pixels": [
+      1206,
+      2622
+    ],
+    "capturedAt": "2026-12-05T14:26:46.801000+09:00",
+    "caption": "안정시 심박수 · 최근 측정 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "iphone/H01-vital-source-rhr-empty-range.png",
+    "shape": "iphone",
+    "device": "iPhone 18 Pro-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "28A65D15-5FF1-487F-9CCB-B3A83B1CD862",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "28c012270651643b18abd13515667a95cf208769",
+    "test": "WellnessVitalSourceUITests/testMissingReadingStillOpensRangeAndSources()",
+    "testResult": "passed",
+    "sha256": "cb27eb460cf93f3ae4271673874560221938d0d308bee1e2f41d7613075c75f8",
+    "pixels": [
+      1206,
+      2622
+    ],
+    "capturedAt": "2026-12-05T14:28:07.725000+09:00",
+    "caption": "안정시 심박수 · 미수신 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "iphone/H01-vital-source-rhr-empty-sources.png",
+    "shape": "iphone",
+    "device": "iPhone 18 Pro-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "28A65D15-5FF1-487F-9CCB-B3A83B1CD862",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "28c012270651643b18abd13515667a95cf208769",
+    "test": "WellnessVitalSourceUITests/testMissingReadingStillOpensRangeAndSources()",
+    "testResult": "passed",
+    "sha256": "b0edfbbe294542f0ea9341a91db9db10fd9df11242371532068c9ad93bfabe76",
+    "pixels": [
+      1206,
+      2622
+    ],
+    "capturedAt": "2026-12-05T14:28:10.835000+09:00",
+    "caption": "안정시 심박수 · 미수신 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "iphone/H01-vital-source-sleep-current-range.png",
+    "shape": "iphone",
+    "device": "iPhone 18 Pro-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "28A65D15-5FF1-487F-9CCB-B3A83B1CD862",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "28c012270651643b18abd13515667a95cf208769",
+    "test": "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes()",
+    "testResult": "passed",
+    "sha256": "36ddd599aef9cd5382e451f9d56ab5128b97f2804452b740c34cb37fcb773a2b",
+    "pixels": [
+      1206,
+      2622
+    ],
+    "capturedAt": "2026-12-05T14:27:05.104000+09:00",
+    "caption": "수면 · 최근 측정 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "iphone/H01-vital-source-sleep-current-sources.png",
+    "shape": "iphone",
+    "device": "iPhone 18 Pro-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "28A65D15-5FF1-487F-9CCB-B3A83B1CD862",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "28c012270651643b18abd13515667a95cf208769",
+    "test": "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes()",
+    "testResult": "passed",
+    "sha256": "0dd301353acfb5bd28e4713f461496f68b26931db5220f55c664f4c848e18b94",
+    "pixels": [
+      1206,
+      2622
+    ],
+    "capturedAt": "2026-12-05T14:27:09.745000+09:00",
+    "caption": "수면 · 최근 측정 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "iphone/H01-vital-source-sleep-empty-range.png",
+    "shape": "iphone",
+    "device": "iPhone 18 Pro-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "28A65D15-5FF1-487F-9CCB-B3A83B1CD862",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "28c012270651643b18abd13515667a95cf208769",
+    "test": "WellnessVitalSourceUITests/testMissingReadingStillOpensRangeAndSources()",
+    "testResult": "passed",
+    "sha256": "b8893f4bdf51454c3446bc6dab56fd12e6e2f1aa9fc0a5d80c2050e6b55e68e4",
+    "pixels": [
+      1206,
+      2622
+    ],
+    "capturedAt": "2026-12-05T14:28:18.905000+09:00",
+    "caption": "수면 · 미수신 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "iphone/H01-vital-source-sleep-empty-sources.png",
+    "shape": "iphone",
+    "device": "iPhone 18 Pro-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "28A65D15-5FF1-487F-9CCB-B3A83B1CD862",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "28c012270651643b18abd13515667a95cf208769",
+    "test": "WellnessVitalSourceUITests/testMissingReadingStillOpensRangeAndSources()",
+    "testResult": "passed",
+    "sha256": "b0edfbbe294542f0ea9341a91db9db10fd9df11242371532068c9ad93bfabe76",
+    "pixels": [
+      1206,
+      2622
+    ],
+    "capturedAt": "2026-12-05T14:28:22.152000+09:00",
+    "caption": "수면 · 미수신 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "ipad/H01-vital-source-current-Wellness-rows.png",
+    "shape": "ipad",
+    "device": "iPad Pro 13-inch (M5)-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "754B7D5D-1A2D-446B-B07A-D966C226582B",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testCurrentHRVRangeSourceAndBack()",
+    "testResult": "passed",
+    "sha256": "c7ad4e6c87f798860b92c90a59d6352ac362c329860be4593ea40f75a8b49830",
+    "pixels": [
+      2064,
+      2752
+    ],
+    "capturedAt": "2026-12-05T14:43:40.275000+09:00",
+    "caption": "Wellness 바이탈 요약"
+  },
+  {
+    "screen": "H01",
+    "file": "ipad/H01-vital-source-HRV-current-range.png",
+    "shape": "ipad",
+    "device": "iPad Pro 13-inch (M5)-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "754B7D5D-1A2D-446B-B07A-D966C226582B",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testCurrentHRVRangeSourceAndBack()",
+    "testResult": "passed",
+    "sha256": "39062bf11d856e5a38126511e3006c888dd3d0478b6432860039a09dbcf96394",
+    "pixels": [
+      2064,
+      2752
+    ],
+    "capturedAt": "2026-12-05T14:43:45.938000+09:00",
+    "caption": "HRV · 최근 측정 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "ipad/H01-vital-source-HRV-current-sources.png",
+    "shape": "ipad",
+    "device": "iPad Pro 13-inch (M5)-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "754B7D5D-1A2D-446B-B07A-D966C226582B",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testCurrentHRVRangeSourceAndBack()",
+    "testResult": "passed",
+    "sha256": "347eb88165a2f33ad66aa6195f21f91ce8e25a0720232aba662a2f232d196125",
+    "pixels": [
+      2064,
+      2752
+    ],
+    "capturedAt": "2026-12-05T14:43:52.239000+09:00",
+    "caption": "HRV · 최근 측정 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "ipad/H01-vital-source-HRV-forming-range.png",
+    "shape": "ipad",
+    "device": "iPad Pro 13-inch (M5)-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "754B7D5D-1A2D-446B-B07A-D966C226582B",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testFormingBaselineStillExposesHistoryAndSource()",
+    "testResult": "passed",
+    "sha256": "e9cd93be5a7894e42d89afd769ba0d6751fb9bbe597cdcb5acb4b0654e576623",
+    "pixels": [
+      2064,
+      2752
+    ],
+    "capturedAt": "2026-12-05T14:44:44.452000+09:00",
+    "caption": "HRV · 범위 형성 중 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "ipad/H01-vital-source-HRV-forming-sources.png",
+    "shape": "ipad",
+    "device": "iPad Pro 13-inch (M5)-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "754B7D5D-1A2D-446B-B07A-D966C226582B",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testFormingBaselineStillExposesHistoryAndSource()",
+    "testResult": "passed",
+    "sha256": "7ec96da1ad89082734d9201a327f195d082fece1a915c0aacd34a492a6cfe0b5",
+    "pixels": [
+      2064,
+      2752
+    ],
+    "capturedAt": "2026-12-05T14:44:47.631000+09:00",
+    "caption": "HRV · 범위 형성 중 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "ipad/H01-vital-source-HRV-stale-range.png",
+    "shape": "ipad",
+    "device": "iPad Pro 13-inch (M5)-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "754B7D5D-1A2D-446B-B07A-D966C226582B",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testOldReadingShowsStaleStateAndRetainsSource()",
+    "testResult": "passed",
+    "sha256": "7d0007c061102f0a492019966b55b6ba626451bcebb582eba2c088f50de395a1",
+    "pixels": [
+      2064,
+      2752
+    ],
+    "capturedAt": "2026-12-05T14:45:55.414000+09:00",
+    "caption": "HRV · 오래된 측정 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "ipad/H01-vital-source-HRV-stale-sources.png",
+    "shape": "ipad",
+    "device": "iPad Pro 13-inch (M5)-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "754B7D5D-1A2D-446B-B07A-D966C226582B",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testOldReadingShowsStaleStateAndRetainsSource()",
+    "testResult": "passed",
+    "sha256": "d3425fe5a430a95954b1ad69f503b30fb5f032142d44f03753f9ef5daa593168",
+    "pixels": [
+      2064,
+      2752
+    ],
+    "capturedAt": "2026-12-05T14:45:58.599000+09:00",
+    "caption": "HRV · 오래된 측정 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "ipad/H01-vital-source-hrv-empty-range.png",
+    "shape": "ipad",
+    "device": "iPad Pro 13-inch (M5)-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "754B7D5D-1A2D-446B-B07A-D966C226582B",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testMissingReadingStillOpensRangeAndSources()",
+    "testResult": "passed",
+    "sha256": "387a9ba4c51f253cd0a903c6294c37adc72aac90d7ede452f82bd0caf4c131ac",
+    "pixels": [
+      2064,
+      2752
+    ],
+    "capturedAt": "2026-12-05T14:45:07.880000+09:00",
+    "caption": "HRV · 미수신 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "ipad/H01-vital-source-hrv-empty-sources.png",
+    "shape": "ipad",
+    "device": "iPad Pro 13-inch (M5)-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "754B7D5D-1A2D-446B-B07A-D966C226582B",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testMissingReadingStillOpensRangeAndSources()",
+    "testResult": "passed",
+    "sha256": "06989ed8c5cb5f7b2b22cf533e9637326a58a2da438a232beb3cd6b1ffab3e9e",
+    "pixels": [
+      2064,
+      2752
+    ],
+    "capturedAt": "2026-12-05T14:45:10.990000+09:00",
+    "caption": "HRV · 미수신 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "ipad/H01-vital-source-rhr-current-range.png",
+    "shape": "ipad",
+    "device": "iPad Pro 13-inch (M5)-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "754B7D5D-1A2D-446B-B07A-D966C226582B",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes()",
+    "testResult": "passed",
+    "sha256": "0e797b2de74dd3a62ac8eb71eef896468281f60458cc5f147f2f1fe7de74247c",
+    "pixels": [
+      2064,
+      2752
+    ],
+    "capturedAt": "2026-12-05T14:44:08.608000+09:00",
+    "caption": "안정시 심박수 · 최근 측정 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "ipad/H01-vital-source-rhr-current-sources.png",
+    "shape": "ipad",
+    "device": "iPad Pro 13-inch (M5)-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "754B7D5D-1A2D-446B-B07A-D966C226582B",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes()",
+    "testResult": "passed",
+    "sha256": "7b16ca53b70d87bad37da6aea13e427b9739c9ae12a43edbc4bd568b6c863c95",
+    "pixels": [
+      2064,
+      2752
+    ],
+    "capturedAt": "2026-12-05T14:44:13.099000+09:00",
+    "caption": "안정시 심박수 · 최근 측정 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "ipad/H01-vital-source-rhr-empty-range.png",
+    "shape": "ipad",
+    "device": "iPad Pro 13-inch (M5)-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "754B7D5D-1A2D-446B-B07A-D966C226582B",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testMissingReadingStillOpensRangeAndSources()",
+    "testResult": "passed",
+    "sha256": "2eef66416b52937f01e7eba40bf9385714d84c37dd593a2a808259eb01068754",
+    "pixels": [
+      2064,
+      2752
+    ],
+    "capturedAt": "2026-12-05T14:45:20.693000+09:00",
+    "caption": "안정시 심박수 · 미수신 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "ipad/H01-vital-source-rhr-empty-sources.png",
+    "shape": "ipad",
+    "device": "iPad Pro 13-inch (M5)-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "754B7D5D-1A2D-446B-B07A-D966C226582B",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testMissingReadingStillOpensRangeAndSources()",
+    "testResult": "passed",
+    "sha256": "06989ed8c5cb5f7b2b22cf533e9637326a58a2da438a232beb3cd6b1ffab3e9e",
+    "pixels": [
+      2064,
+      2752
+    ],
+    "capturedAt": "2026-12-05T14:45:23.824000+09:00",
+    "caption": "안정시 심박수 · 미수신 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "ipad/H01-vital-source-sleep-current-range.png",
+    "shape": "ipad",
+    "device": "iPad Pro 13-inch (M5)-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "754B7D5D-1A2D-446B-B07A-D966C226582B",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes()",
+    "testResult": "passed",
+    "sha256": "9f8391d1635aab2b2bcfc70b477d7e9856b8d52b743bd2dfccc26e7b9348068c",
+    "pixels": [
+      2064,
+      2752
+    ],
+    "capturedAt": "2026-12-05T14:44:20.445000+09:00",
+    "caption": "수면 · 최근 측정 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "ipad/H01-vital-source-sleep-current-sources.png",
+    "shape": "ipad",
+    "device": "iPad Pro 13-inch (M5)-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "754B7D5D-1A2D-446B-B07A-D966C226582B",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes()",
+    "testResult": "passed",
+    "sha256": "1a2e8d64c844d9e8306290ae3edefa3fbaa3d78b58feca2f651cd2c55595cba8",
+    "pixels": [
+      2064,
+      2752
+    ],
+    "capturedAt": "2026-12-05T14:44:24.886000+09:00",
+    "caption": "수면 · 최근 측정 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "ipad/H01-vital-source-sleep-empty-range.png",
+    "shape": "ipad",
+    "device": "iPad Pro 13-inch (M5)-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "754B7D5D-1A2D-446B-B07A-D966C226582B",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testMissingReadingStillOpensRangeAndSources()",
+    "testResult": "passed",
+    "sha256": "5f6f3a321a62cc30ec61ef6868f3a300cc4ff7e281607c8f1c308c07eae5fffd",
+    "pixels": [
+      2064,
+      2752
+    ],
+    "capturedAt": "2026-12-05T14:45:33.633000+09:00",
+    "caption": "수면 · 미수신 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "ipad/H01-vital-source-sleep-empty-sources.png",
+    "shape": "ipad",
+    "device": "iPad Pro 13-inch (M5)-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "754B7D5D-1A2D-446B-B07A-D966C226582B",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testMissingReadingStillOpensRangeAndSources()",
+    "testResult": "passed",
+    "sha256": "06989ed8c5cb5f7b2b22cf533e9637326a58a2da438a232beb3cd6b1ffab3e9e",
+    "pixels": [
+      2064,
+      2752
+    ],
+    "capturedAt": "2026-12-05T14:45:36.722000+09:00",
+    "caption": "수면 · 미수신 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-closed/H01-vital-source-current-Wellness-rows.png",
+    "shape": "duo-closed",
+    "device": "iPhone Duo-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testCurrentHRVRangeSourceAndBack()",
+    "testResult": "passed",
+    "sha256": "e963fb17b8ccd6da0765faf40c37defee98905e0cf79341c245848439d442802",
+    "pixels": [
+      1398,
+      2034
+    ],
+    "capturedAt": "2026-12-05T15:11:51.528000+09:00",
+    "caption": "Wellness 바이탈 요약"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-closed/H01-vital-source-HRV-current-range.png",
+    "shape": "duo-closed",
+    "device": "iPhone Duo-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testCurrentHRVRangeSourceAndBack()",
+    "testResult": "passed",
+    "sha256": "cb18f591ab04c2ac9c13b3202029de1bc84d93de7b6c273c4e874e7b4420992f",
+    "pixels": [
+      1398,
+      2034
+    ],
+    "capturedAt": "2026-12-05T15:12:06.146000+09:00",
+    "caption": "HRV · 최근 측정 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-closed/H01-vital-source-HRV-current-sources.png",
+    "shape": "duo-closed",
+    "device": "iPhone Duo-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testCurrentHRVRangeSourceAndBack()",
+    "testResult": "passed",
+    "sha256": "714fd371fcc1b3091fbe9b0b372f459a5b4a123b6dde16bf520a06760ab8e4e1",
+    "pixels": [
+      1398,
+      2034
+    ],
+    "capturedAt": "2026-12-05T15:12:12.348000+09:00",
+    "caption": "HRV · 최근 측정 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-closed/H01-vital-source-HRV-forming-range.png",
+    "shape": "duo-closed",
+    "device": "iPhone Duo-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testFormingBaselineStillExposesHistoryAndSource()",
+    "testResult": "passed",
+    "sha256": "603af104a5807f5f63a203d27be8b1f56a0285e972ce541ce319f7a64b981577",
+    "pixels": [
+      1398,
+      2034
+    ],
+    "capturedAt": "2026-12-05T15:13:29.215000+09:00",
+    "caption": "HRV · 범위 형성 중 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-closed/H01-vital-source-HRV-forming-sources.png",
+    "shape": "duo-closed",
+    "device": "iPhone Duo-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testFormingBaselineStillExposesHistoryAndSource()",
+    "testResult": "passed",
+    "sha256": "2fa927a39ecdcd717cfd69c925d787a39b7791640f2e74728ac1a831533af58b",
+    "pixels": [
+      1398,
+      2034
+    ],
+    "capturedAt": "2026-12-05T15:13:32.286000+09:00",
+    "caption": "HRV · 범위 형성 중 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-closed/H01-vital-source-HRV-stale-range.png",
+    "shape": "duo-closed",
+    "device": "iPhone Duo-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testOldReadingShowsStaleStateAndRetainsSource()",
+    "testResult": "passed",
+    "sha256": "a15bd8c403124fc42948cb2157a29fc8447b3131566b6e6edae1477a275c0a6a",
+    "pixels": [
+      1398,
+      2034
+    ],
+    "capturedAt": "2026-12-05T15:14:43.179000+09:00",
+    "caption": "HRV · 오래된 측정 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-closed/H01-vital-source-HRV-stale-sources.png",
+    "shape": "duo-closed",
+    "device": "iPhone Duo-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testOldReadingShowsStaleStateAndRetainsSource()",
+    "testResult": "passed",
+    "sha256": "e3c8f512c30f8db2a9fcb4b2a1dda1a6ece7addf6098da5e8c85b5e7f5b1a6f3",
+    "pixels": [
+      1398,
+      2034
+    ],
+    "capturedAt": "2026-12-05T15:14:47.707000+09:00",
+    "caption": "HRV · 오래된 측정 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-closed/H01-vital-source-hrv-empty-range.png",
+    "shape": "duo-closed",
+    "device": "iPhone Duo-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testMissingReadingStillOpensRangeAndSources()",
+    "testResult": "passed",
+    "sha256": "77e761d60bce128c3b1d39196aca00620a2dcfbe51ecb4804455dc91543295ff",
+    "pixels": [
+      1398,
+      2034
+    ],
+    "capturedAt": "2026-12-05T15:13:52.307000+09:00",
+    "caption": "HRV · 미수신 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-closed/H01-vital-source-hrv-empty-sources.png",
+    "shape": "duo-closed",
+    "device": "iPhone Duo-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testMissingReadingStillOpensRangeAndSources()",
+    "testResult": "passed",
+    "sha256": "6797152973d8e85cbf644b56181386bd4ba5852811d9eafea446fa005d8be977",
+    "pixels": [
+      1398,
+      2034
+    ],
+    "capturedAt": "2026-12-05T15:13:55.363000+09:00",
+    "caption": "HRV · 미수신 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-closed/H01-vital-source-rhr-current-range.png",
+    "shape": "duo-closed",
+    "device": "iPhone Duo-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes()",
+    "testResult": "passed",
+    "sha256": "1a99d4680d618c68fb8a9c1c17f0789acbc302138476556302f0d4da41787e46",
+    "pixels": [
+      1398,
+      2034
+    ],
+    "capturedAt": "2026-12-05T15:12:36.153000+09:00",
+    "caption": "안정시 심박수 · 최근 측정 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-closed/H01-vital-source-rhr-current-sources.png",
+    "shape": "duo-closed",
+    "device": "iPhone Duo-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes()",
+    "testResult": "passed",
+    "sha256": "28cac0d5e5fcfa1e7cfa3e675959b773732ffc287af0ece6651f111b2bc417a1",
+    "pixels": [
+      1398,
+      2034
+    ],
+    "capturedAt": "2026-12-05T15:12:40.743000+09:00",
+    "caption": "안정시 심박수 · 최근 측정 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-closed/H01-vital-source-rhr-empty-range.png",
+    "shape": "duo-closed",
+    "device": "iPhone Duo-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testMissingReadingStillOpensRangeAndSources()",
+    "testResult": "passed",
+    "sha256": "88b6dd3ca200e393415d433bccb18ce2ec99fe4853c78264621521e320314497",
+    "pixels": [
+      1398,
+      2034
+    ],
+    "capturedAt": "2026-12-05T15:14:05.176000+09:00",
+    "caption": "안정시 심박수 · 미수신 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-closed/H01-vital-source-rhr-empty-sources.png",
+    "shape": "duo-closed",
+    "device": "iPhone Duo-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testMissingReadingStillOpensRangeAndSources()",
+    "testResult": "passed",
+    "sha256": "aa603498bb2df7afac29637d13f4caef79fdb511d8c861b02bf0bd37a20897b6",
+    "pixels": [
+      1398,
+      2034
+    ],
+    "capturedAt": "2026-12-05T15:14:08.213000+09:00",
+    "caption": "안정시 심박수 · 미수신 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-closed/H01-vital-source-sleep-current-range.png",
+    "shape": "duo-closed",
+    "device": "iPhone Duo-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes()",
+    "testResult": "passed",
+    "sha256": "531aba446d342b3107f295c73d3dab37ae08156cb0ca6f553f85936ab9e823f0",
+    "pixels": [
+      1398,
+      2034
+    ],
+    "capturedAt": "2026-12-05T15:13:01.378000+09:00",
+    "caption": "수면 · 최근 측정 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-closed/H01-vital-source-sleep-current-sources.png",
+    "shape": "duo-closed",
+    "device": "iPhone Duo-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes()",
+    "testResult": "passed",
+    "sha256": "c8ded97495847888cf9b0ad8c2f0a0e91cbee8bff6d0992da2f3ee4498df0947",
+    "pixels": [
+      1398,
+      2034
+    ],
+    "capturedAt": "2026-12-05T15:13:05.818000+09:00",
+    "caption": "수면 · 최근 측정 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-closed/H01-vital-source-sleep-empty-range.png",
+    "shape": "duo-closed",
+    "device": "iPhone Duo-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testMissingReadingStillOpensRangeAndSources()",
+    "testResult": "passed",
+    "sha256": "34f7471eb6e7e92dd0a4124c46ec29a8b0218a437ae90f58c4eb06a1e9ff1877",
+    "pixels": [
+      1398,
+      2034
+    ],
+    "capturedAt": "2026-12-05T15:14:18.014000+09:00",
+    "caption": "수면 · 미수신 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-closed/H01-vital-source-sleep-empty-sources.png",
+    "shape": "duo-closed",
+    "device": "iPhone Duo-wt-DUNE-dune-bevel-vital-source-f66cc173962c",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "c01b28c3dc8e833fb0ebb2c0269fb9f96f2509cb",
+    "test": "WellnessVitalSourceUITests/testMissingReadingStillOpensRangeAndSources()",
+    "testResult": "passed",
+    "sha256": "aa603498bb2df7afac29637d13f4caef79fdb511d8c861b02bf0bd37a20897b6",
+    "pixels": [
+      1398,
+      2034
+    ],
+    "capturedAt": "2026-12-05T15:14:21.052000+09:00",
+    "caption": "수면 · 미수신 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-open/H01-vital-source-current-Wellness-rows.png",
+    "shape": "duo-open",
+    "device": "iPhone Duo",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "cb2a072a90a66e3b53f909603b16fe35d92da4cd",
+    "test": "WellnessVitalSourceUITests/testCurrentHRVRangeSourceAndBack()",
+    "testResult": "passed",
+    "sha256": "fd267eaa787ed2d615799c33984df65b816f56f2f0aceeead4c3ddbe1d0ba823",
+    "pixels": [
+      2853,
+      2007
+    ],
+    "capturedAt": "2026-12-05T16:03:23.637846+09:00",
+    "captureMethod": "simctl screenshot of active LCD-1 at an acknowledged XCTest checkpoint",
+    "caption": "Wellness 바이탈 요약"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-open/H01-vital-source-HRV-current-range.png",
+    "shape": "duo-open",
+    "device": "iPhone Duo",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "cb2a072a90a66e3b53f909603b16fe35d92da4cd",
+    "test": "WellnessVitalSourceUITests/testCurrentHRVRangeSourceAndBack()",
+    "testResult": "passed",
+    "sha256": "1cb50591bc30d6f95bf25207b091727b49b70b2a158e2526eafd5051116eda16",
+    "pixels": [
+      2853,
+      2007
+    ],
+    "capturedAt": "2026-12-05T16:03:41.290301+09:00",
+    "captureMethod": "simctl screenshot of active LCD-1 at an acknowledged XCTest checkpoint",
+    "caption": "HRV · 최근 측정 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-open/H01-vital-source-HRV-current-sources.png",
+    "shape": "duo-open",
+    "device": "iPhone Duo",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "cb2a072a90a66e3b53f909603b16fe35d92da4cd",
+    "test": "WellnessVitalSourceUITests/testCurrentHRVRangeSourceAndBack()",
+    "testResult": "passed",
+    "sha256": "f64357977aa715c5e971c152a0f64b1dcf306179be077d85f914b1543fb0f285",
+    "pixels": [
+      2853,
+      2007
+    ],
+    "capturedAt": "2026-12-05T16:03:49.093601+09:00",
+    "captureMethod": "simctl screenshot of active LCD-1 at an acknowledged XCTest checkpoint",
+    "caption": "HRV · 최근 측정 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-open/H01-vital-source-HRV-forming-range.png",
+    "shape": "duo-open",
+    "device": "iPhone Duo",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "cb2a072a90a66e3b53f909603b16fe35d92da4cd",
+    "test": "WellnessVitalSourceUITests/testFormingBaselineStillExposesHistoryAndSource()",
+    "testResult": "passed",
+    "sha256": "15e7de10cebdf9f39d6f1d678eed507c30a0022dcd39f674e9e5436fb9608af4",
+    "pixels": [
+      2853,
+      2007
+    ],
+    "capturedAt": "2026-12-05T16:05:16.183596+09:00",
+    "captureMethod": "simctl screenshot of active LCD-1 at an acknowledged XCTest checkpoint",
+    "caption": "HRV · 범위 형성 중 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-open/H01-vital-source-HRV-forming-sources.png",
+    "shape": "duo-open",
+    "device": "iPhone Duo",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "cb2a072a90a66e3b53f909603b16fe35d92da4cd",
+    "test": "WellnessVitalSourceUITests/testFormingBaselineStillExposesHistoryAndSource()",
+    "testResult": "passed",
+    "sha256": "716fe131955d8cb9e1d189f5a0fa24f29e0e56d2b0a43ca01514ef18e0e0d97e",
+    "pixels": [
+      2853,
+      2007
+    ],
+    "capturedAt": "2026-12-05T16:05:20.831700+09:00",
+    "captureMethod": "simctl screenshot of active LCD-1 at an acknowledged XCTest checkpoint",
+    "caption": "HRV · 범위 형성 중 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-open/H01-vital-source-HRV-stale-range.png",
+    "shape": "duo-open",
+    "device": "iPhone Duo",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "cb2a072a90a66e3b53f909603b16fe35d92da4cd",
+    "test": "WellnessVitalSourceUITests/testOldReadingShowsStaleStateAndRetainsSource()",
+    "testResult": "passed",
+    "sha256": "d412fef6ff20e489c17279d8756182c187809f9c66dad42ed36e2bc956498545",
+    "pixels": [
+      2853,
+      2007
+    ],
+    "capturedAt": "2026-12-05T16:06:55.671671+09:00",
+    "captureMethod": "simctl screenshot of active LCD-1 at an acknowledged XCTest checkpoint",
+    "caption": "HRV · 오래된 측정 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-open/H01-vital-source-HRV-stale-sources.png",
+    "shape": "duo-open",
+    "device": "iPhone Duo",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "cb2a072a90a66e3b53f909603b16fe35d92da4cd",
+    "test": "WellnessVitalSourceUITests/testOldReadingShowsStaleStateAndRetainsSource()",
+    "testResult": "passed",
+    "sha256": "7d66147735caae63dc1dbaf0a7bf0f6207dff0015c29c1343449aaff441dec4e",
+    "pixels": [
+      2853,
+      2007
+    ],
+    "capturedAt": "2026-12-05T16:07:01.837561+09:00",
+    "captureMethod": "simctl screenshot of active LCD-1 at an acknowledged XCTest checkpoint",
+    "caption": "HRV · 오래된 측정 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-open/H01-vital-source-hrv-empty-range.png",
+    "shape": "duo-open",
+    "device": "iPhone Duo",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "cb2a072a90a66e3b53f909603b16fe35d92da4cd",
+    "test": "WellnessVitalSourceUITests/testMissingReadingStillOpensRangeAndSources()",
+    "testResult": "passed",
+    "sha256": "fd750ca508761b5d57bf5c6d2017c4f36d36121cc5ad91548bb3bb3b94b3f9ab",
+    "pixels": [
+      2853,
+      2007
+    ],
+    "capturedAt": "2026-12-05T16:05:47.700933+09:00",
+    "captureMethod": "simctl screenshot of active LCD-1 at an acknowledged XCTest checkpoint",
+    "caption": "HRV · 미수신 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-open/H01-vital-source-hrv-empty-sources.png",
+    "shape": "duo-open",
+    "device": "iPhone Duo",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "cb2a072a90a66e3b53f909603b16fe35d92da4cd",
+    "test": "WellnessVitalSourceUITests/testMissingReadingStillOpensRangeAndSources()",
+    "testResult": "passed",
+    "sha256": "ac22c3235b2396df43d023c09847c547418aa1b45f307630b98899ce988c76c4",
+    "pixels": [
+      2853,
+      2007
+    ],
+    "capturedAt": "2026-12-05T16:05:52.316937+09:00",
+    "captureMethod": "simctl screenshot of active LCD-1 at an acknowledged XCTest checkpoint",
+    "caption": "HRV · 미수신 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-open/H01-vital-source-rhr-current-range.png",
+    "shape": "duo-open",
+    "device": "iPhone Duo",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "cb2a072a90a66e3b53f909603b16fe35d92da4cd",
+    "test": "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes()",
+    "testResult": "passed",
+    "sha256": "2043804c28b846fa3c70a6542c349ebd3878e0f976b13cf444d281d687da8313",
+    "pixels": [
+      2853,
+      2007
+    ],
+    "capturedAt": "2026-12-05T16:04:14.560416+09:00",
+    "captureMethod": "simctl screenshot of active LCD-1 at an acknowledged XCTest checkpoint",
+    "caption": "안정시 심박수 · 최근 측정 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-open/H01-vital-source-rhr-current-sources.png",
+    "shape": "duo-open",
+    "device": "iPhone Duo",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "cb2a072a90a66e3b53f909603b16fe35d92da4cd",
+    "test": "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes()",
+    "testResult": "passed",
+    "sha256": "47eea5431decdaaf1922c60b9f82b4d17dbb797b48feed51bf6ec287b1acbdc1",
+    "pixels": [
+      2853,
+      2007
+    ],
+    "capturedAt": "2026-12-05T16:04:20.652410+09:00",
+    "captureMethod": "simctl screenshot of active LCD-1 at an acknowledged XCTest checkpoint",
+    "caption": "안정시 심박수 · 최근 측정 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-open/H01-vital-source-rhr-empty-range.png",
+    "shape": "duo-open",
+    "device": "iPhone Duo",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "cb2a072a90a66e3b53f909603b16fe35d92da4cd",
+    "test": "WellnessVitalSourceUITests/testMissingReadingStillOpensRangeAndSources()",
+    "testResult": "passed",
+    "sha256": "453b7a7919bf446b76291f5f30378a60103e8d541901465575bfcd7ea5c9f880",
+    "pixels": [
+      2853,
+      2007
+    ],
+    "capturedAt": "2026-12-05T16:06:05.654171+09:00",
+    "captureMethod": "simctl screenshot of active LCD-1 at an acknowledged XCTest checkpoint",
+    "caption": "안정시 심박수 · 미수신 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-open/H01-vital-source-rhr-empty-sources.png",
+    "shape": "duo-open",
+    "device": "iPhone Duo",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "cb2a072a90a66e3b53f909603b16fe35d92da4cd",
+    "test": "WellnessVitalSourceUITests/testMissingReadingStillOpensRangeAndSources()",
+    "testResult": "passed",
+    "sha256": "154fe0e3a2baccc636755a2091eb33a68e430eae820ed730d7e7f920985ff80b",
+    "pixels": [
+      2853,
+      2007
+    ],
+    "capturedAt": "2026-12-05T16:06:10.264782+09:00",
+    "captureMethod": "simctl screenshot of active LCD-1 at an acknowledged XCTest checkpoint",
+    "caption": "안정시 심박수 · 미수신 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-open/H01-vital-source-sleep-current-range.png",
+    "shape": "duo-open",
+    "device": "iPhone Duo",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "cb2a072a90a66e3b53f909603b16fe35d92da4cd",
+    "test": "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes()",
+    "testResult": "passed",
+    "sha256": "e87ff3d157899e3f350ff7fc962dfc3544345465cea0467964b5cdd46e1e7763",
+    "pixels": [
+      2853,
+      2007
+    ],
+    "capturedAt": "2026-12-05T16:04:41.092967+09:00",
+    "captureMethod": "simctl screenshot of active LCD-1 at an acknowledged XCTest checkpoint",
+    "caption": "수면 · 최근 측정 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-open/H01-vital-source-sleep-current-sources.png",
+    "shape": "duo-open",
+    "device": "iPhone Duo",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "cb2a072a90a66e3b53f909603b16fe35d92da4cd",
+    "test": "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes()",
+    "testResult": "passed",
+    "sha256": "b3b957cf07f6355330abe86da3b4426537111bb71990c5a5b927d21cb02ec537",
+    "pixels": [
+      2853,
+      2007
+    ],
+    "capturedAt": "2026-12-05T16:04:47.182172+09:00",
+    "captureMethod": "simctl screenshot of active LCD-1 at an acknowledged XCTest checkpoint",
+    "caption": "수면 · 최근 측정 · 측정 출처"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-open/H01-vital-source-sleep-empty-range.png",
+    "shape": "duo-open",
+    "device": "iPhone Duo",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "cb2a072a90a66e3b53f909603b16fe35d92da4cd",
+    "test": "WellnessVitalSourceUITests/testMissingReadingStillOpensRangeAndSources()",
+    "testResult": "passed",
+    "sha256": "1ac2d28f5e16798b59877fb39c197dfc5b6481434752773837cc91afa4d3ffb6",
+    "pixels": [
+      2853,
+      2007
+    ],
+    "capturedAt": "2026-12-05T16:06:23.634312+09:00",
+    "captureMethod": "simctl screenshot of active LCD-1 at an acknowledged XCTest checkpoint",
+    "caption": "수면 · 미수신 · 개인 범위"
+  },
+  {
+    "screen": "H01",
+    "file": "duo-open/H01-vital-source-sleep-empty-sources.png",
+    "shape": "duo-open",
+    "device": "iPhone Duo",
+    "deviceId": "2FD444DA-7C48-4299-AD8F-B1C547813417",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "source": "cb2a072a90a66e3b53f909603b16fe35d92da4cd",
+    "test": "WellnessVitalSourceUITests/testMissingReadingStillOpensRangeAndSources()",
+    "testResult": "passed",
+    "sha256": "154fe0e3a2baccc636755a2091eb33a68e430eae820ed730d7e7f920985ff80b",
+    "pixels": [
+      2853,
+      2007
+    ],
+    "capturedAt": "2026-12-05T16:06:28.245047+09:00",
+    "captureMethod": "simctl screenshot of active LCD-1 at an acknowledged XCTest checkpoint",
+    "caption": "수면 · 미수신 · 측정 출처"
+  }
+]
