@@ -228,7 +228,6 @@ struct DashboardView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 todayBriefDate = .now
-                todayBriefRevision += 1
                 viewModel.refreshTimeContext()
             }
         }

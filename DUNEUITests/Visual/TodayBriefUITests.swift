@@ -94,6 +94,22 @@ final class TodayBriefUITests: SeededUITestBaseCase {
         XCTAssertTrue(app.buttons["dashboard-date-picker"].firstMatch.waitForExistence(timeout: 8))
     }
 
+    func testScheduledTemplateUsesSavedNameAndPrescription() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments.append("--ui-today-brief-template")
+        launchApp(with: configuration)
+
+        let planned = "today-brief-planned-link"
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(planned, maxSwipes: 8))
+        XCTAssertTrue(element(planned).label.contains("Brief Test Strength"))
+        tapRow(planned)
+        assertDate(.now, on: "today-brief-plan-date")
+        XCTAssertTrue(app.staticTexts["Brief Test Strength"].firstMatch.exists)
+        XCTAssertTrue(app.staticTexts["Template Bench Press"].firstMatch.exists)
+        XCTAssertTrue(app.staticTexts["2 sets · 8 reps"].firstMatch.exists)
+        assertReadiness("76")
+    }
+
     func testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan() {
         var configuration = launchConfiguration
         configuration.additionalArguments.append("--ui-today-brief-no-plan")

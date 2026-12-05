@@ -135,7 +135,6 @@ private struct TodayPlannedWorkoutLink: View {
 
     @Environment(\.calendar) private var calendar
     @State private var planStore = WeeklyWorkoutPlanStore.shared
-    @Query(sort: \WorkoutTemplate.name) private var templates: [WorkoutTemplate]
 
     @ViewBuilder
     var body: some View {
@@ -148,10 +147,17 @@ private struct TodayPlannedWorkoutLink: View {
                     VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
                         Label("Planned Workouts", systemImage: "calendar.day.timeline.left")
                         if planned.count == 1 {
-                            let template = templates.first { $0.id == first.templateID }
-                            Text(WorkoutCalendarPrescription.title(for: first, template: template))
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                            Group {
+                                if let templateID = first.templateID {
+                                    TodayPlannedTemplates(ids: [templateID]) { templates in
+                                        Text(WorkoutCalendarPrescription.title(for: first, template: templates.first))
+                                    }
+                                } else {
+                                    Text(WorkoutCalendarPrescription.title(for: first, template: nil))
+                                }
+                            }
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
                         }
                     }
                 }
@@ -274,7 +280,6 @@ struct TodayPlannedWorkoutsView: View {
     let day: Date
     let calendar: Calendar
     @State private var planStore = WeeklyWorkoutPlanStore.shared
-    @Query(sort: \WorkoutTemplate.name) private var templates: [WorkoutTemplate]
     @Query private var snapshots: [HourlyScoreSnapshot]
 
     init(day: Date, calendar: Calendar) {
@@ -299,16 +304,12 @@ struct TodayPlannedWorkoutsView: View {
                     Text("No workout planned yet.")
                         .foregroundStyle(.secondary)
                 }
-                ForEach(entries) { entry in
-                    let template = templates.first { $0.id == entry.templateID }
-                    StandardCard {
-                        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                            Text(WorkoutCalendarPrescription.title(for: entry, template: template))
-                                .font(.headline)
-                                .accessibilityAddTraits(.isHeader)
-                            WorkoutCalendarPrescription(entry: entry, template: template)
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                let templateIDs = entries.compactMap(\.templateID)
+                if templateIDs.isEmpty {
+                    prescriptions(entries, templates: [])
+                } else {
+                    TodayPlannedTemplates(ids: templateIDs) { templates in
+                        prescriptions(entries, templates: templates)
                     }
                 }
             }
@@ -318,6 +319,21 @@ struct TodayPlannedWorkoutsView: View {
         }
         .background { DetailWaveBackground() }
         .englishNavigationTitle("Planned Workouts")
+    }
+
+    private func prescriptions(_ entries: [WeeklyWorkoutPlan.Entry], templates: [WorkoutTemplate]) -> some View {
+        ForEach(entries) { entry in
+            let template = templates.first { $0.id == entry.templateID }
+            StandardCard {
+                VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                    Text(WorkoutCalendarPrescription.title(for: entry, template: template))
+                        .font(.headline)
+                        .accessibilityAddTraits(.isHeader)
+                    WorkoutCalendarPrescription(entry: entry, template: template)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
     }
 
     private var readinessCard: some View {
@@ -347,4 +363,17 @@ struct TodayPlannedWorkoutsView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
+}
+
+private struct TodayPlannedTemplates<Content: View>: View {
+    @Query private var templates: [WorkoutTemplate]
+    let content: ([WorkoutTemplate]) -> Content
+
+    init(ids: [UUID], @ViewBuilder content: @escaping ([WorkoutTemplate]) -> Content) {
+        _templates = Query(filter: #Predicate<WorkoutTemplate> { ids.contains($0.id) },
+                           sort: [SortDescriptor(\.name)])
+        self.content = content
+    }
+
+    var body: some View { content(templates) }
 }

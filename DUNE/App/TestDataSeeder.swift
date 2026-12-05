@@ -426,7 +426,16 @@ enum TestDataSeeder {
             try store.add(.upperBody25, on: yesterday)
             context.insert(HourlyScoreSnapshot(date: yesterday, readinessScore: 41))
             if !ProcessInfo.processInfo.arguments.contains("--ui-today-brief-no-plan") {
-                try store.add(.lowerBody30, on: now)
+                if ProcessInfo.processInfo.arguments.contains("--ui-today-brief-template") {
+                    let template = WorkoutTemplate(name: "Brief Test Strength", exerciseEntries: [
+                        TemplateEntry(exerciseDefinitionID: "barbell-bench-press", exerciseName: "Template Bench Press",
+                                      defaultSets: 2, defaultReps: 8, inputTypeRaw: ExerciseInputType.setsRepsWeight.rawValue)
+                    ])
+                    context.insert(template)
+                    try store.assignTemplate(template.id, on: now)
+                } else {
+                    try store.add(.lowerBody30, on: now)
+                }
                 context.insert(HourlyScoreSnapshot(date: HourlyScoreSnapshot.hourTruncated(now), readinessScore: 76))
             }
         } catch {
