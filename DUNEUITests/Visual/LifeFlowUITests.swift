@@ -132,18 +132,23 @@ final class LifeFlowUITests: SeededUITestBaseCase {
         app.typeText("20.5")
         XCTAssertEqual(amount.value as? String, "20.5")
         capture("L01-Life-journal-duration-edit")
-        if save.isHittable {
-            save.auditTap()
-        } else {
-            // The floating keypad can make XCTest reject the visible toolbar's hit point.
+
+        if !save.isHittable {
+            // Tapping outside the floating keypad dismisses its popover before the toolbar can receive a tap.
             let window = app.windows.firstMatch
+            let navigation = app.navigationBars["Quick Record"].firstMatch
             let frame = window.frame
-            let target = CGPoint(x: save.frame.midX, y: save.frame.midY)
-            XCTAssertTrue(save.exists && !save.frame.isEmpty && frame.contains(target))
+            let target = CGPoint(x: navigation.frame.midX, y: navigation.frame.midY)
+            XCTAssertTrue(navigation.exists && !navigation.frame.isEmpty && frame.contains(target))
             window.coordinate(withNormalizedOffset: .zero)
                 .withOffset(CGVector(dx: target.x - frame.minX, dy: target.y - frame.minY))
                 .auditTap()
+            let hideKeyboard = app.keyboards.buttons["Hide keyboard"].firstMatch
+            if hideKeyboard.exists && hideKeyboard.isHittable { hideKeyboard.auditTap() }
         }
+        let saveReady = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hittable == true"), object: save)
+        XCTAssertEqual(XCTWaiter.wait(for: [saveReady], timeout: 8), .completed)
+        save.auditTap()
         XCTAssertTrue(element("life-quick-record-hero").waitForNonExistence(timeout: 5))
         capture("L01-Life-journal-duration-saved")
 
