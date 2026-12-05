@@ -10,6 +10,9 @@ import subprocess
 import sys
 
 
+MAX_STDERR_CHARS = 2000
+
+
 def destination_fields(row: str) -> dict[str, str]:
     if not (row.startswith("{") and row.endswith("}")):
         return {}
@@ -100,6 +103,16 @@ def main() -> int:
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except (ValueError, subprocess.SubprocessError) as error:
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
         print(f"Simulator readiness failed: {error}", file=sys.stderr)
+        if isinstance(error, (subprocess.CalledProcessError, subprocess.TimeoutExpired)):
+            stderr = error.stderr
+            # TimeoutExpired can retain bytes even when the command runs in text mode.
+            if isinstance(stderr, bytes):
+                stderr = stderr.decode("utf-8", errors="replace")
+            detail = (stderr or "").strip()
+            if len(detail) > MAX_STDERR_CHARS:
+                detail = "…" + detail[-MAX_STDERR_CHARS:]
+            for line in detail.splitlines():
+                print(f"  | {line}", file=sys.stderr)
         sys.exit(2)
