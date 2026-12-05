@@ -1,6 +1,6 @@
 # 종목 메모와 운동 회고 검증 기록
 
-승인 경로는 `reflection`, 브랜치는 `codex/bevel-workout-notes`이다. 작업은 `5aec30d8192e397254c060afd546e13129fa0f70`에서 시작했고, 후속 검증을 위해 `8d597072eec2eb5f1e2379fb5b0168c4d20ee4f1`까지 main을 반영했다. 합성 운동만 사용했다.
+승인 경로는 `reflection`, 브랜치는 `codex/bevel-workout-notes`이다. 작업은 `5aec30d8192e397254c060afd546e13129fa0f70`에서 시작했고, 후속 검증을 위해 `899d5c9e8916ac38590db03faac023c429d15a9f`의 운동 달력까지 main을 반영했다. 합성 운동만 사용했다.
 
 ## 실행 결과
 
@@ -12,6 +12,7 @@
 | iPad W05·W06·W10·W15·W27·W28 | 회고 건너뛰기와 기록 재열기 1건 통과. 알림 카드 터치 영역과 템플릿 테스트 진입을 수정한 뒤 저장·재열기, 주간 계획, 지연 수신 3건 통과. | `workout-notes-ipad.log`, `workout-notes-ipad-wide.log` |
 | Duo 접힘 | 외부 LCD 1398×2034. 저장·건너뛰기와 계획 3건 통과. 소프트웨어 키보드 위로 회고 버튼을 스크롤하도록 테스트를 수정한 뒤 지연 수신 1건 통과. | `workout-notes-duo-outer.log`, `workout-notes-duo-outer-retry.log`와 활성 디스플레이 확인 |
 | Duo 펼침 | 내부 LCD-1 2007×2853. 회고 저장·건너뛰기, 주간 계획 및 지연 수신 4/4 통과. | `workout-notes-duo-inner.log`와 활성 디스플레이 확인 |
+| 운동 달력 통합 W15 | iPhone 3/3, iPad 1/1, Duo 접힘 1/1, 펼침 1/1. 종목 메모·직전 세트 재진입, 루틴의 준비 화면 진입, 달력의 일정·실제 운동·휴식일 표시를 확인했다. | `workout-notes-iphone-calendar.log`, `workout-notes-ipad-calendar.log`, `workout-notes-duo-outer-calendar.log`, `workout-notes-duo-inner-calendar.log` |
 | Apple Watch Series 12 46mm | 가상 스쿼트에서 세트를 시작하고 메모를 열어 마지막 문장까지 스크롤. UI 1/1 통과. | `workout-notes-watch-ui-recent.log`, 미리보기와 스크롤 후 PNG |
 | 실제 iPhone→Watch 전송 | 기본 라이브러리가 40,000바이트 inline 기준을 초과해 파일 전송을 사용한다. Simulator에서는 해당 API의 기기 간 전달을 확인할 수 없다. | [Apple의 파일 전송 문서](https://developer.apple.com/documentation/watchconnectivity/wcsession/transferfile%28_%3Ametadata%3A%29) |
 | CloudKit | 앱의 주 SwiftData 저장소는 iPhone·Watch 모두 로컬 구성이며, 기존 V20 저장소의 V21 열기와 백업 복원을 확인했다. 운영 iCloud 수신은 미검증이다. | [마이그레이션 테스트](../../DUNETests/AppMigrationPlanTests.swift), [백업 복원 테스트](../../DUNETests/AppOwnedBackupTests.swift) |
