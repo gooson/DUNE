@@ -449,6 +449,7 @@ targets:
           - "Models/TemplateWorkoutConfig.swift"
           - "Models/WatchConnectivityModels.swift"
           - "UseCases/HealthDataAggregator.swift"
+          - "UseCases/HabitComparison.swift"
           - "UseCases/WorkoutRecommendationService.swift"
       - path: Data/ExerciseLibraryService.swift
       - path: Data/ExerciseDescriptions.swift
@@ -485,6 +486,7 @@ targets:
           - "DailyDigestScheduler.swift"
           - "CalorieBackfillMigration.swift"
           - "ExerciseVariantMigration.swift"
+          - "HabitComparisonRecords.swift"
           - "NearbyWorkoutTransfer.swift"
           - "HealthSnapshotMirrorStore.swift"
           - "MirroringSharedHealthDataService.swift"
