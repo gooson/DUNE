@@ -265,6 +265,62 @@ class LogVerifierTests(unittest.TestCase):
             return subprocess.run([sys.executable, str(VERIFIER), "--log", str(path), *args],
                                   text=True, capture_output=True)
 
+    def test_plan_rejects_malformed_target_structure(self) -> None:
+        fixtures = (
+            ([], "root"),
+            ({"testTargets": None}, "testTargets"),
+            ({"testTargets": [None]}, "testTargets[0]"),
+            ({"testTargets": [{"target": None}]}, "testTargets[0].target"),
+            ({"testTargets": [{"target": {"name": 3}}]}, "testTargets[0].target.name"),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            plan = Path(directory) / "Malformed.xctestplan"
+            for document, field in fixtures:
+                with self.subTest(document=document):
+                    plan.write_text(json.dumps(document))
+                    result = subprocess.run([sys.executable, str(VERIFIER), "--check-plan", str(plan)],
+                                            text=True, capture_output=True)
+                    self.assertEqual(result.returncode, 1, result.stderr)
+                    self.assertIn(f"invalid test plan {plan}, field {field}", result.stderr)
+                    self.assertNotIn("Traceback", result.stderr)
+
+    def test_plan_rejects_malformed_filters_before_selecting_tests(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            plan = root / "Malformed.xctestplan"
+            (root / "Fixture.swift").write_text(
+                "final class FixtureTests: XCTestCase {\n"
+                "    func testOpen() {}\n"
+                "}\n"
+            )
+            for target in ("DUNEUITests", "DUNEWatchUITests"):
+                for key, value in (("skippedTests", "FixtureTests"), ("selectedTests", None),
+                                   ("selectedTests", ["FixtureTests", 3]), ("skippedTests", ["  "])):
+                    with self.subTest(target=target, key=key, value=value):
+                        entry = {"target": {"name": target}, key: value}
+                        plan.write_text(json.dumps({"testTargets": [entry]}))
+                        result = subprocess.run(
+                            [sys.executable, str(VERIFIER), "--check-plan", str(plan),
+                             "--target", target, "--only", f"{target}/FixtureTests/testOpen"],
+                            text=True, capture_output=True,
+                        )
+                        self.assertEqual(result.returncode, 1, result.stderr)
+                        self.assertIn(f"invalid test plan {plan}, field testTargets[0].{key}", result.stderr)
+                        self.assertNotIn("Traceback", result.stderr)
+
+    def test_unrestricted_target_does_not_hide_invalid_matching_filters(self) -> None:
+        target = {"name": "DUNEUITests"}
+        with tempfile.TemporaryDirectory() as directory:
+            plan = Path(directory) / "Malformed.xctestplan"
+            plan.write_text(json.dumps({"testTargets": [
+                {"target": target},
+                {"target": target, "skippedTests": {"FixtureTests": True}},
+            ]}))
+            result = subprocess.run([sys.executable, str(VERIFIER), "--check-plan", str(plan)],
+                                    text=True, capture_output=True)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertIn("testTargets[1].skippedTests must be an array", result.stderr)
+
     def test_whole_target_plan_requires_eligible_tests(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
