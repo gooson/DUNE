@@ -1,0 +1,524 @@
+{
+  "regular": {
+    "device": "iPhone 18 Pro",
+    "udid": "E99B064C-02E5-4E5C-9536-B0AA9EE26F18",
+    "runtime": "iOS 27.2",
+    "configuration": "en_US · Desert Warm · Light · synthetic",
+    "source_revision": "7dcdeebef4f38435fa2b1992114d6c715b7f0b05",
+    "result_bundle": "Test-DUNEUITests-2026.12.06_01-09-51-+0900.xcresult",
+    "receipt": "regular/receipt.json",
+    "captures": [
+      {
+        "screen": "L01",
+        "caption": "최근 완료 없이 주간 리포트 열기",
+        "image": "regular/L01-Habit-comparison-older-only.png",
+        "accessibility": "regular/L01-Habit-comparison-older-only.ax.txt",
+        "test": "HabitComparisonUITests/testWeeklyReportAvailableWithOlderRecords()",
+        "capture_timestamp": 1796487133.926,
+        "pixels": [
+          1206,
+          2622
+        ],
+        "sha256": "688c5b7a736a7aa83e0121694609596a8ffd485809df38a64fe2798e406aa42c"
+      },
+      {
+        "screen": "L08",
+        "caption": "주간 리포트의 비교 진입",
+        "image": "regular/L08-Habit-comparison-entry.png",
+        "accessibility": "regular/L08-Habit-comparison-entry.ax.txt",
+        "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples()",
+        "capture_timestamp": 1796487044.521,
+        "pixels": [
+          1206,
+          2622
+        ],
+        "sha256": "b4cedf70283721e8b5fb99593ba7ed33e0c64946c697c4092ea040b9718cacf9"
+      },
+      {
+        "screen": "L08",
+        "caption": "이전 습관 기록에서 비교 진입",
+        "image": "regular/L08-Habit-comparison-older-only-entry.png",
+        "accessibility": "regular/L08-Habit-comparison-older-only-entry.ax.txt",
+        "test": "HabitComparisonUITests/testWeeklyReportAvailableWithOlderRecords()",
+        "capture_timestamp": 1796487140.042,
+        "pixels": [
+          1206,
+          2622
+        ],
+        "sha256": "41168755b59fb58686d3f40b78bc16b1a360db5f765dbe8d04b7f74f275314bd"
+      },
+      {
+        "screen": "L10",
+        "caption": "습관과 지표 선택",
+        "image": "regular/L10-Habit-comparison-settings.png",
+        "accessibility": "regular/L10-Habit-comparison-settings.ax.txt",
+        "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples()",
+        "capture_timestamp": 1796487050.386,
+        "pixels": [
+          1206,
+          2622
+        ],
+        "sha256": "c79a4952b582f04e8532382a924f92a8d9fd95dcbddeaf0f107a2273e04e4ea3"
+      },
+      {
+        "screen": "L11",
+        "caption": "다음 날 수면 두 그룹의 비교",
+        "image": "regular/L11-Habit-comparison-sleep.png",
+        "accessibility": "regular/L11-Habit-comparison-sleep.ax.txt",
+        "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples()",
+        "capture_timestamp": 1796487056.899,
+        "pixels": [
+          1206,
+          2622
+        ],
+        "sha256": "333276c0572c9f893836e40e500f8c1c22a8175a00aed6c88e6b3d186d9e031e"
+      },
+      {
+        "screen": "L11",
+        "caption": "다음 날 컨디션 두 그룹의 비교",
+        "image": "regular/L11-Habit-comparison-condition.png",
+        "accessibility": "regular/L11-Habit-comparison-condition.ax.txt",
+        "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples()",
+        "capture_timestamp": 1796487086.729,
+        "pixels": [
+          1206,
+          2622
+        ],
+        "sha256": "b3e5efe15bf3c89eef6e726e55ef22bc61b976bc59de54bb0c739ad7611edc64"
+      },
+      {
+        "screen": "L11",
+        "caption": "표본 부족",
+        "image": "regular/L11-Habit-comparison-insufficient.png",
+        "accessibility": "regular/L11-Habit-comparison-insufficient.ax.txt",
+        "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples()",
+        "capture_timestamp": 1796487104.416,
+        "pixels": [
+          1206,
+          2622
+        ],
+        "sha256": "63f1d5ef1b67f5a183326b19999a2f5cf7dfdfea86475c4421e82a08e5434f4d"
+      },
+      {
+        "screen": "L12",
+        "caption": "비교에 포함한 기상일",
+        "image": "regular/L12-Habit-comparison-dates.png",
+        "accessibility": "regular/L12-Habit-comparison-dates.ax.txt",
+        "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples()",
+        "capture_timestamp": 1796487061.6,
+        "pixels": [
+          1206,
+          2622
+        ],
+        "sha256": "c13740b84e358e2b1af2bc797a98fbaf8d1b74027982fb7633b6185fa8a0f37c"
+      },
+      {
+        "screen": "L13",
+        "caption": "전날 습관 기록과 기상일 수면",
+        "image": "regular/L13-Habit-comparison-records.png",
+        "accessibility": "regular/L13-Habit-comparison-records.ax.txt",
+        "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples()",
+        "capture_timestamp": 1796487066.52,
+        "pixels": [
+          1206,
+          2622
+        ],
+        "sha256": "a55ff8baecc4d7a5ab44d138e9619e620df569171765fab1ea125c0629ca6a02"
+      }
+    ]
+  },
+  "ipad": {
+    "device": "iPad Pro 13-inch (M5)",
+    "udid": "18D3CDA2-6D9E-41CF-AB23-BC15CD9BAABF",
+    "runtime": "iOS 27.2",
+    "configuration": "en_US · Desert Warm · Light · synthetic",
+    "source_revision": "7dcdeebef4f38435fa2b1992114d6c715b7f0b05",
+    "result_bundle": "Test-DUNEUITests-2026.12.06_01-13-01-+0900.xcresult",
+    "receipt": "ipad/receipt.json",
+    "captures": [
+      {
+        "screen": "L01",
+        "caption": "최근 완료 없이 주간 리포트 열기",
+        "image": "ipad/L01-Habit-comparison-older-only.png",
+        "accessibility": "ipad/L01-Habit-comparison-older-only.ax.txt",
+        "test": "HabitComparisonUITests/testWeeklyReportAvailableWithOlderRecords()",
+        "capture_timestamp": 1796487337.071,
+        "pixels": [
+          2064,
+          2752
+        ],
+        "sha256": "039f369fa87613250f4aea686be333055938450358b326342141bb820cc286b8"
+      },
+      {
+        "screen": "L08",
+        "caption": "주간 리포트의 비교 진입",
+        "image": "ipad/L08-Habit-comparison-entry.png",
+        "accessibility": "ipad/L08-Habit-comparison-entry.ax.txt",
+        "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples()",
+        "capture_timestamp": 1796487251.33,
+        "pixels": [
+          2064,
+          2752
+        ],
+        "sha256": "521aefd9b504a65167226961a1ad260a53f3867b90445e84756b8e01fa6d1cb9"
+      },
+      {
+        "screen": "L08",
+        "caption": "이전 습관 기록에서 비교 진입",
+        "image": "ipad/L08-Habit-comparison-older-only-entry.png",
+        "accessibility": "ipad/L08-Habit-comparison-older-only-entry.ax.txt",
+        "test": "HabitComparisonUITests/testWeeklyReportAvailableWithOlderRecords()",
+        "capture_timestamp": 1796487343.156,
+        "pixels": [
+          2064,
+          2752
+        ],
+        "sha256": "837c42250246f6f681518c3adf8eb6c71a760ddd9f18275830395baabb0f3af8"
+      },
+      {
+        "screen": "L10",
+        "caption": "습관과 지표 선택",
+        "image": "ipad/L10-Habit-comparison-settings.png",
+        "accessibility": "ipad/L10-Habit-comparison-settings.ax.txt",
+        "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples()",
+        "capture_timestamp": 1796487257.193,
+        "pixels": [
+          2064,
+          2752
+        ],
+        "sha256": "4d41c3868edcfe41ec31ab31e05f0d799610e9534dabbce79c2b6c2ad76537d5"
+      },
+      {
+        "screen": "L11",
+        "caption": "다음 날 수면 두 그룹의 비교",
+        "image": "ipad/L11-Habit-comparison-sleep.png",
+        "accessibility": "ipad/L11-Habit-comparison-sleep.ax.txt",
+        "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples()",
+        "capture_timestamp": 1796487263.367,
+        "pixels": [
+          2064,
+          2752
+        ],
+        "sha256": "3f0d799a45c1b5f6cded7406bfab744348860485582965b641c15afbf9625874"
+      },
+      {
+        "screen": "L11",
+        "caption": "다음 날 컨디션 두 그룹의 비교",
+        "image": "ipad/L11-Habit-comparison-condition.png",
+        "accessibility": "ipad/L11-Habit-comparison-condition.ax.txt",
+        "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples()",
+        "capture_timestamp": 1796487293.492,
+        "pixels": [
+          2064,
+          2752
+        ],
+        "sha256": "23c93e441adf612c20f98d0eba7beafd5c410b5eff5c8b73b45e49f029cf22b3"
+      },
+      {
+        "screen": "L11",
+        "caption": "표본 부족",
+        "image": "ipad/L11-Habit-comparison-insufficient.png",
+        "accessibility": "ipad/L11-Habit-comparison-insufficient.ax.txt",
+        "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples()",
+        "capture_timestamp": 1796487311.233,
+        "pixels": [
+          2064,
+          2752
+        ],
+        "sha256": "657528a192ddcf5219e0745971a5500c8be6c771b0661809e10fd7f9c3bbc251"
+      },
+      {
+        "screen": "L12",
+        "caption": "비교에 포함한 기상일",
+        "image": "ipad/L12-Habit-comparison-dates.png",
+        "accessibility": "ipad/L12-Habit-comparison-dates.ax.txt",
+        "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples()",
+        "capture_timestamp": 1796487268.08,
+        "pixels": [
+          2064,
+          2752
+        ],
+        "sha256": "38018246799afa3a605aeaf7fd758e9123695e39632100ab4ef12f39fc60a85a"
+      },
+      {
+        "screen": "L13",
+        "caption": "전날 습관 기록과 기상일 수면",
+        "image": "ipad/L13-Habit-comparison-records.png",
+        "accessibility": "ipad/L13-Habit-comparison-records.ax.txt",
+        "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples()",
+        "capture_timestamp": 1796487273.104,
+        "pixels": [
+          2064,
+          2752
+        ],
+        "sha256": "a985c96abf7fec093b17473a8442843f7ce01221c75b02d798d833ecec2a872a"
+      }
+    ]
+  },
+  "duo": {
+    "device": "iPhone Duo · 접힘",
+    "udid": "36ED32A4-D4D2-4D50-82B8-579F8A697FE5",
+    "runtime": "iOS 27.2",
+    "configuration": "en_US · Desert Warm · Light · synthetic",
+    "source_revision": "7dcdeebef4f38435fa2b1992114d6c715b7f0b05",
+    "result_bundle": "Test-DUNEUITests-2026.12.06_01-16-23-+0900.xcresult",
+    "receipt": "duo/receipt.json",
+    "captures": [
+      {
+        "screen": "L01",
+        "caption": "최근 완료 없이 주간 리포트 열기",
+        "image": "duo/L01-Habit-comparison-older-only.png",
+        "accessibility": "duo/L01-Habit-comparison-older-only.ax.txt",
+        "test": "HabitComparisonUITests/testWeeklyReportAvailableWithOlderRecords()",
+        "capture_timestamp": 1796487555.492,
+        "pixels": [
+          1398,
+          2034
+        ],
+        "sha256": "710927970939974dab74ccbe799e8f27062cd76f9ffd15e9a7b5bf19fdf766a0"
+      },
+      {
+        "screen": "L08",
+        "caption": "주간 리포트의 비교 진입",
+        "image": "duo/L08-Habit-comparison-entry.png",
+        "accessibility": "duo/L08-Habit-comparison-entry.ax.txt",
+        "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples()",
+        "capture_timestamp": 1796487464.125,
+        "pixels": [
+          1398,
+          2034
+        ],
+        "sha256": "74ccf87e07d6ff0cdfb688b42ffd6f60456d385a1bd51233aac90eabaa0a7579"
+      },
+      {
+        "screen": "L08",
+        "caption": "이전 습관 기록에서 비교 진입",
+        "image": "duo/L08-Habit-comparison-older-only-entry.png",
+        "accessibility": "duo/L08-Habit-comparison-older-only-entry.ax.txt",
+        "test": "HabitComparisonUITests/testWeeklyReportAvailableWithOlderRecords()",
+        "capture_timestamp": 1796487561.78,
+        "pixels": [
+          1398,
+          2034
+        ],
+        "sha256": "d25e71c2a06b4ef5de8304d072194dc5fe735b351d5175a4154de53a0f36136d"
+      },
+      {
+        "screen": "L10",
+        "caption": "습관과 지표 선택",
+        "image": "duo/L10-Habit-comparison-settings.png",
+        "accessibility": "duo/L10-Habit-comparison-settings.ax.txt",
+        "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples()",
+        "capture_timestamp": 1796487470.237,
+        "pixels": [
+          1398,
+          2034
+        ],
+        "sha256": "2f3ae89420027b2b370da2f045e3d8d833a7f3692ad482e7a2455bf4bfe9f116"
+      },
+      {
+        "screen": "L11",
+        "caption": "다음 날 수면 두 그룹의 비교",
+        "image": "duo/L11-Habit-comparison-sleep.png",
+        "accessibility": "duo/L11-Habit-comparison-sleep.ax.txt",
+        "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples()",
+        "capture_timestamp": 1796487476.683,
+        "pixels": [
+          1398,
+          2034
+        ],
+        "sha256": "2b260e5e9661b7c61f777105e58bddb1e8adb56d8c346824fd84a5f8d9c6c2c7"
+      },
+      {
+        "screen": "L11",
+        "caption": "다음 날 컨디션 두 그룹의 비교",
+        "image": "duo/L11-Habit-comparison-condition.png",
+        "accessibility": "duo/L11-Habit-comparison-condition.ax.txt",
+        "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples()",
+        "capture_timestamp": 1796487507.261,
+        "pixels": [
+          1398,
+          2034
+        ],
+        "sha256": "86b7e15d86e5591bf9c166d3c25c59e19a5a926747b06cccfe4dda03cf1ab60a"
+      },
+      {
+        "screen": "L11",
+        "caption": "표본 부족",
+        "image": "duo/L11-Habit-comparison-insufficient.png",
+        "accessibility": "duo/L11-Habit-comparison-insufficient.ax.txt",
+        "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples()",
+        "capture_timestamp": 1796487525.678,
+        "pixels": [
+          1398,
+          2034
+        ],
+        "sha256": "92ea606d5d689da3f121dfe97d20051f8760474c0865e487ec2aa439ea4611c0"
+      },
+      {
+        "screen": "L12",
+        "caption": "비교에 포함한 기상일",
+        "image": "duo/L12-Habit-comparison-dates.png",
+        "accessibility": "duo/L12-Habit-comparison-dates.ax.txt",
+        "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples()",
+        "capture_timestamp": 1796487481.516,
+        "pixels": [
+          1398,
+          2034
+        ],
+        "sha256": "c09624cbef579bb9d9491775ff3c6a32de7127a0c83cafa48ce36b76df6bc1e4"
+      },
+      {
+        "screen": "L13",
+        "caption": "전날 습관 기록과 기상일 수면",
+        "image": "duo/L13-Habit-comparison-records.png",
+        "accessibility": "duo/L13-Habit-comparison-records.ax.txt",
+        "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples()",
+        "capture_timestamp": 1796487486.588,
+        "pixels": [
+          1398,
+          2034
+        ],
+        "sha256": "9c8c52e28f8a83cdc8d1a9d61ad6091e2f7dd6a3a1922808064fefd057136773"
+      }
+    ],
+    "display_readback": [
+      "duo/display-before.json",
+      "duo/display-after.json"
+    ]
+  },
+  "duo-open": {
+    "device": "iPhone Duo · 펼침",
+    "udid": "36ED32A4-D4D2-4D50-82B8-579F8A697FE5",
+    "runtime": "iOS 27.2",
+    "configuration": "en_US · Desert Warm · Light · synthetic",
+    "source_revision": "f92c5c6c5bc75312cf1cf83256f787615eca6887",
+    "result_bundle": "Test-DUNEUITests-2026.12.06_01-38-26-+0900.xcresult",
+    "receipt": "duo-open/receipt.json",
+    "captures": [
+      {
+        "screen": "L01",
+        "caption": "최근 완료 없이 주간 리포트 열기",
+        "image": "duo-open/L01-Habit-comparison-older-only.png",
+        "accessibility": "duo-open/L01-Habit-comparison-older-only.ax.txt",
+        "test": "HabitComparisonUITests/testWeeklyReportAvailableWithOlderRecords()",
+        "capture_timestamp": 1796488852.471541,
+        "pixels": [
+          2853,
+          2007
+        ],
+        "sha256": "4bc919b660cd840819f4c3f8c0c0f2813c619912c8dcdfdf6af9d5398c120222"
+      },
+      {
+        "screen": "L08",
+        "caption": "주간 리포트의 비교 진입",
+        "image": "duo-open/L08-Habit-comparison-entry.png",
+        "accessibility": "duo-open/L08-Habit-comparison-entry.ax.txt",
+        "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples()",
+        "capture_timestamp": 1796488744.4909298,
+        "pixels": [
+          2853,
+          2007
+        ],
+        "sha256": "59d8dfd5dccbf553812971fa524f74eeaf6518eb5075047f31ad7f82653feef6"
+      },
+      {
+        "screen": "L08",
+        "caption": "이전 습관 기록에서 비교 진입",
+        "image": "duo-open/L08-Habit-comparison-older-only-entry.png",
+        "accessibility": "duo-open/L08-Habit-comparison-older-only-entry.ax.txt",
+        "test": "HabitComparisonUITests/testWeeklyReportAvailableWithOlderRecords()",
+        "capture_timestamp": 1796488860.431303,
+        "pixels": [
+          2853,
+          2007
+        ],
+        "sha256": "0eee3eeafd3c3582b36a8017d2381fbbf6553f8c4e09d42a2b865f400ae4c075"
+      },
+      {
+        "screen": "L10",
+        "caption": "습관과 지표 선택",
+        "image": "duo-open/L10-Habit-comparison-settings.png",
+        "accessibility": "duo-open/L10-Habit-comparison-settings.ax.txt",
+        "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples()",
+        "capture_timestamp": 1796488752.2771878,
+        "pixels": [
+          2853,
+          2007
+        ],
+        "sha256": "931edab19f361809c76f0c44737e485f2ba987a28247d89a6666ea151eb36be8"
+      },
+      {
+        "screen": "L11",
+        "caption": "다음 날 수면 두 그룹의 비교",
+        "image": "duo-open/L11-Habit-comparison-sleep.png",
+        "accessibility": "duo-open/L11-Habit-comparison-sleep.ax.txt",
+        "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples()",
+        "capture_timestamp": 1796488760.5239313,
+        "pixels": [
+          2853,
+          2007
+        ],
+        "sha256": "8c5c8f37d99b2a180121af90919d0869b6b55aa5cd2d07d822ea0e67813b5510"
+      },
+      {
+        "screen": "L11",
+        "caption": "다음 날 컨디션 두 그룹의 비교",
+        "image": "duo-open/L11-Habit-comparison-condition.png",
+        "accessibility": "duo-open/L11-Habit-comparison-condition.ax.txt",
+        "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples()",
+        "capture_timestamp": 1796488798.523856,
+        "pixels": [
+          2853,
+          2007
+        ],
+        "sha256": "8ab58e00388d2309aa9be97e1313db94ef92ea29f17f59726bff5528dcbd2dc0"
+      },
+      {
+        "screen": "L11",
+        "caption": "표본 부족",
+        "image": "duo-open/L11-Habit-comparison-insufficient.png",
+        "accessibility": "duo-open/L11-Habit-comparison-insufficient.ax.txt",
+        "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples()",
+        "capture_timestamp": 1796488820.25558,
+        "pixels": [
+          2853,
+          2007
+        ],
+        "sha256": "d73302eab6b63d9bf794b9311d180d852aaaaec35e8ed7a1472ad35a8e827531"
+      },
+      {
+        "screen": "L12",
+        "caption": "비교에 포함한 기상일",
+        "image": "duo-open/L12-Habit-comparison-dates.png",
+        "accessibility": "duo-open/L12-Habit-comparison-dates.ax.txt",
+        "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples()",
+        "capture_timestamp": 1796488767.1615734,
+        "pixels": [
+          2853,
+          2007
+        ],
+        "sha256": "ab062fb5b5817870a508085bca0a38e515dbad3a6ae80880cae5fe713abd14b8"
+      },
+      {
+        "screen": "L13",
+        "caption": "전날 습관 기록과 기상일 수면",
+        "image": "duo-open/L13-Habit-comparison-records.png",
+        "accessibility": "duo-open/L13-Habit-comparison-records.ax.txt",
+        "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples()",
+        "capture_timestamp": 1796488774.1351156,
+        "pixels": [
+          2853,
+          2007
+        ],
+        "sha256": "f6aef8cdb9f6c0b06ef28456e83ab793045fc0b9a513885905b0c493d6efd876"
+      }
+    ],
+    "display_readback": [
+      "duo-open/display-before.json",
+      "duo-open/display-after.json"
+    ],
+    "capture_source": "simctl LCD-1 at paused XCTest checkpoints",
+    "capture_plan": "DUNEUITests-DuoAudit"
+  }
+}

@@ -120,6 +120,10 @@ GROUPS = {
         "HabitHeatmapDetailView|습관 히트맵 상세|라이프 분석|push|기간/히트맵/범례",
         "WeeklyHabitReportView|주간 습관 리포트|라이프 분석|push|완료율/좋은 습관/변화",
         "HabitPastRecordSheet|지난 날짜 습관 기록|라이프·습관 이력|sheet|습관/날짜/그날 총합/다음 예정일",
+        "HabitComparisonView|습관과 다음 날 비교 설정|라이프 주간 리포트|push|습관/수면·컨디션/비교 기준",
+        "HabitComparisonResultView|습관 비교 결과|습관 비교 설정|push|두 그룹/관찰된 평균 차이/표본 부족",
+        "HabitComparisonEvidenceView|비교한 날짜|습관 비교 결과|push|기상·측정일/실천일/측정값",
+        "HabitComparisonPairView|비교에 사용한 기록|비교한 날짜|push|전날 습관/다음 날 측정/시각",
     ],
     "설정 · 기타": [
         "SettingsView|설정|오늘 도구막대|push|운동 기본값/테마/권한",

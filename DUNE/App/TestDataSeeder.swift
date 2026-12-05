@@ -373,7 +373,11 @@ enum TestDataSeeder {
         }
         if !recordsOnly { seedBodyCompositionRecords(into: context) }
         seedInjuryRecords(into: context)
-        seedHabitDefinitions(into: context)
+        let comparisonOlderOnly = ProcessInfo.processInfo.arguments.contains("--ui-habit-comparison-older-only")
+        seedHabitDefinitions(into: context, includeTodayLog: !comparisonOlderOnly)
+        if ProcessInfo.processInfo.arguments.contains("--ui-habit-comparison-fixture") {
+            seedHabitComparison(into: context, olderOnly: comparisonOlderOnly)
+        }
         if ProcessInfo.processInfo.arguments.contains("--ui-life-journal-fixture") {
             if ProcessInfo.processInfo.arguments.contains("--ui-life-journal-reset-pins") {
                 UserDefaults.standard.removeObject(forKey: LifeJournalSection.pinnedHabitIDsKey)
@@ -483,6 +487,52 @@ enum TestDataSeeder {
               let zeroNoon = calendar.date(byAdding: .hour, value: 12, to: zeroDay) else { return }
         context.insert(HourlyScoreSnapshot(date: noon, conditionScore: 73))
         context.insert(HourlyScoreSnapshot(date: zeroNoon, conditionScore: 0))
+    }
+
+    @MainActor
+    private static func seedHabitComparison(into context: ModelContext, olderOnly: Bool) {
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: Date())
+        guard let creation = calendar.date(byAdding: .day, value: -45, to: today) else { return }
+        let screen = HabitDefinition(
+            name: "Bedtime screen use", iconCategory: .health, habitType: .check,
+            goalValue: 1, goalUnit: nil, frequency: .daily, sortOrder: -2
+        )
+        let walk = HabitDefinition(
+            name: "Evening walk", iconCategory: .fitness, habitType: .check,
+            goalValue: 1, goalUnit: nil, frequency: .daily, sortOrder: -1
+        )
+        for habit in [screen, walk] {
+            habit.createdAt = creation
+            context.insert(habit)
+        }
+        if olderOnly {
+            if let day = calendar.date(byAdding: .day, value: -35, to: today) {
+                let log = HabitLog(date: day, value: 1, completedAt: day)
+                context.insert(log)
+                log.habitDefinition = screen
+            }
+            return
+        }
+        for offset in 2...11 {
+            guard let habitDay = calendar.date(byAdding: .day, value: -offset, to: today),
+                  let wakeDay = calendar.date(byAdding: .day, value: 1, to: habitDay),
+                  let measured = calendar.date(bySettingHour: 9, minute: 0, second: 0, of: wakeDay) else { continue }
+            let done = offset <= 6
+            let log = HabitLog(date: habitDay, value: done ? 1 : 0, completedAt: habitDay,
+                               memo: done ? HabitLogResolution.dailyTotalMemo : HabitLogResolution.notDoneMemo)
+            context.insert(log)
+            log.habitDefinition = screen
+            context.insert(HourlyScoreSnapshot(date: measured, conditionScore: done ? 85 : 65))
+        }
+        // A measured not-done day and a done day without a stored condition measurement.
+        for (offset, done) in [(3, false), (21, true)] {
+            guard let habitDay = calendar.date(byAdding: .day, value: -offset, to: today) else { continue }
+            let log = HabitLog(date: habitDay, value: done ? 1 : 0, completedAt: habitDay,
+                               memo: done ? HabitLogResolution.dailyTotalMemo : HabitLogResolution.notDoneMemo)
+            context.insert(log)
+            log.habitDefinition = walk
+        }
     }
 
     /// Opt-in, nonzero stress history for real Today-to-detail visual and period tests.
@@ -997,7 +1047,7 @@ enum TestDataSeeder {
     // MARK: - Habits
 
     @MainActor
-    private static func seedHabitDefinitions(into context: ModelContext) {
+    private static func seedHabitDefinitions(into context: ModelContext, includeTodayLog: Bool) {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: Date())
 
@@ -1020,7 +1070,7 @@ enum TestDataSeeder {
             context.insert(definition)
 
             // Add a log for today for the first habit
-            if index == 0 {
+            if index == 0, includeTodayLog {
                 let log = HabitLog(date: today, value: 1.0, completedAt: Date())
                 context.insert(log)
                 log.habitDefinition = definition
