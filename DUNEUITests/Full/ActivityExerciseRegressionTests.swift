@@ -10,6 +10,16 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
             "-AppleLanguages", "(en)", "-AppleLocale", "en_US"
         ]
         launchApp(with: configuration)
+        let isPad = UIDevice.current.userInterfaceIdiom == .pad
+        defer { if isPad { XCUIDevice.shared.orientation = .portrait } }
+        if isPad {
+            XCUIDevice.shared.orientation = .landscapeLeft
+            let window = app.windows.firstMatch
+            let landscape = XCTNSPredicateExpectation(
+                predicate: NSPredicate { _, _ in window.frame.width > window.frame.height }, object: window
+            )
+            XCTAssertEqual(XCTWaiter.wait(for: [landscape], timeout: 8), .completed)
+        }
         navigateToActivity()
         XCTAssertTrue(app.waitAndTapToolbarAction("activity-workout-menu"))
         XCTAssertTrue(app.waitAndTap("workout-menu-week"))
@@ -38,6 +48,10 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         let restDayRecordID = "A1500000-0000-4000-8000-000000000013"
         let detailsScroll = app.scrollViews["weekly-plan-template-list"].firstMatch
         XCTAssertTrue(detailsScroll.waitForExistence(timeout: 5))
+        if isPad {
+            XCTAssertLessThan(todayButton.frame.maxX, detailsScroll.frame.minX,
+                              "Landscape iPad should show the calendar alongside the selected day's details.")
+        }
         for identifier in ["workout-calendar-completed-\(completedID)",
                            "workout-calendar-entry-detail-\(pendingID)",
                            "workout-calendar-entry-detail-\(secondPendingID)"] {
