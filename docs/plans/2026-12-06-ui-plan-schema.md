@@ -1,7 +1,7 @@
 ---
 topic: UI test plan input validation
 date: 2026-12-06
-status: approved
+status: implemented
 confidence: high
 related_solutions: [docs/solutions/testing/2026-12-05-ui-plan-selection.md]
 related_brainstorms: []
