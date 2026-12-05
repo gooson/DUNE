@@ -3,7 +3,7 @@ topic: UI 테스트 CLI 제외 사전 검사
 tags: [ui-testing, xctest, selectors]
 date: 2026-12-05
 category: plan
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - docs/solutions/testing/2026-12-05-ui-plan-target-preflight.md
