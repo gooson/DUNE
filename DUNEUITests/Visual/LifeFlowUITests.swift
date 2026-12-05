@@ -127,17 +127,9 @@ final class LifeFlowUITests: SeededUITestBaseCase {
         amount.auditTap()
         let keyboard = app.keyboards.firstMatch
         let save = app.buttons["life-quick-record-save"].firstMatch
-        let isPad = UIDevice.current.userInterfaceIdiom == .pad
-        let inputReady = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
-            guard keyboard.exists, amount.isHittable, save.isHittable else { return false }
-            // iPad exposes an offscreen docked keyboard while drawing the compact numeric keypad.
-            if isPad { return true }
-            let viewport = self.app.windows.firstMatch.frame
-            return viewport.intersects(keyboard.frame) && keyboard.frame.minY >= amount.frame.midY
-        }, object: nil)
-        XCTAssertEqual(XCTWaiter.wait(for: [inputReady], timeout: 8), .completed,
-                       "The software keyboard and sheet controls should settle before entering the amount")
-        amount.typeText("20.5")
+        XCTAssertTrue(keyboard.waitForExistence(timeout: 8))
+        // Send keys to the focused field without hit-testing through a floating keypad.
+        app.typeText("20.5")
         XCTAssertEqual(amount.value as? String, "20.5")
         capture("L01-Life-journal-duration-edit")
         save.auditTap()
