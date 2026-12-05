@@ -39,25 +39,42 @@ def covers(selector: str, case: str) -> bool:
     return selector == case or case.startswith(selector + "/")
 
 
-def plan_selectors(entry: dict, key: str, target: str) -> list[str]:
-    return [f"{target}/{test.removesuffix('()')}" for test in entry.get(key, [])]
+def plan_selectors(entry: dict, key: str, target: str, path: Path, field: str) -> list[str]:
+    tests = entry.get(key, [])
+    if not isinstance(tests, list) or not all(isinstance(test, str) and test.strip() for test in tests):
+        raise ValueError(f"invalid test plan {path}, field {field}.{key} must be an array of nonempty strings")
+    return [f"{target}/{test.removesuffix('()')}" for test in tests]
 
 
 def check_plan(path: Path, selectors: list[str], target: str = "DUNEUITests",
                *, smoke_selectors: Sequence[str] = (), skips: Sequence[str] = ()) -> None:
     plan = json.loads(path.read_text(encoding="utf-8"))
-    target_entries = [entry for entry in plan.get("testTargets", [])
-                      if entry.get("target", {}).get("name") == target]
-    if not target_entries:
+    if not isinstance(plan, dict):
+        raise ValueError(f"invalid test plan {path}, field root must be an object")
+    entries = plan.get("testTargets", [])
+    if not isinstance(entries, list):
+        raise ValueError(f"invalid test plan {path}, field testTargets must be an array")
+
+    target_filters = []
+    for index, entry in enumerate(entries):
+        field = f"testTargets[{index}]"
+        if not isinstance(entry, dict):
+            raise ValueError(f"invalid test plan {path}, field {field} must be an object")
+        identity = entry.get("target")
+        if not isinstance(identity, dict):
+            raise ValueError(f"invalid test plan {path}, field {field}.target must be an object")
+        name = identity.get("name")
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError(f"invalid test plan {path}, field {field}.target.name must be a nonempty string")
+        if name == target:
+            selected = plan_selectors(entry, "selectedTests", target, path, field) if "selectedTests" in entry else None
+            skipped = plan_selectors(entry, "skippedTests", target, path, field)
+            target_filters.append((selected, skipped))
+    if not target_filters:
         raise ValueError(f"test plan {path.stem} does not contain target {target}")
 
     if not selectors and not smoke_selectors:
         selectors = [target]
-    target_filters = [
-        (plan_selectors(entry, "selectedTests", target) if "selectedTests" in entry else None,
-         plan_selectors(entry, "skippedTests", target))
-        for entry in target_entries
-    ]
     if not skips and selectors == [target] and any(selected is None and not skipped
                                                    for selected, skipped in target_filters):
         return
