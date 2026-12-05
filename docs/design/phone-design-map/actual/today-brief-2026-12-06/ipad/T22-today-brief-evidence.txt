@@ -1,0 +1,93 @@
+Attributes: Application, 0x1126403c0, pid: 941, label: 'DUNE'
+Element subtree:
+ →Application, 0x1126403c0, pid: 941, label: 'DUNE'
+    Window (Main), 0x112640140, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x112642bc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x112642d00, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x112642e40, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x112642f80, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x112640280, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x112642800, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x112642940, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x112642a80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x1126430c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x112643200, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        Other, 0x112643340, {{0.0, 96.0}, {1032.0, 1280.0}}
+                          Other, 0x112643480, {{0.0, 96.0}, {1032.0, 1280.0}}
+                            Other, 0x1126435c0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                              Other, 0x112643700, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                Other, 0x112643840, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                  Other, 0x112643980, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                    Other, 0x112643ac0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                      Other, 0x112643c00, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                        NavigationBar, 0x112643d40, {{0.0, 150.0}, {1032.0, 54.0}}, identifier: 'Measurement Evidence'
+                                          Button, 0x112643e80, {{10.0, 150.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Today'
+                                          StaticText, 0x112640780, {{423.0, 161.5}, {186.0, 21.0}}, label: 'Measurement Evidence'
+                                        Other, 0x1126408c0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                          Other, 0x112640a00, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                            Other, 0x112640b40, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                              Other, 0x112640c80, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                                Image, 0x112640dc0, {{0.0, -12.0}, {1032.0, 1388.0}}
+                                                ScrollView, 0x112640f00, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                                  Other, 0x112641040, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                                    Other, 0x112641180, {{0.0, 96.0}, {1032.0, 148.0}}
+                                                  Other, 0x1126412c0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                                  Other, 0x112641400, {{0.0, 204.0}, {1032.0, 486.0}}
+                                                    StaticText, 0x112641540, {{152.0, 220.0}, {216.0, 20.5}}, identifier: 'today-brief-evidence-date', label: 'Sunday, December 6, 2026'
+                                                    Button, 0x112641680, {{172.0, 272.5}, {688.0, 59.5}}, identifier: 'today-brief-source-sleep', label: 'Sleep, 6h 42min, 1:23 AM'
+                                                      StaticText, 0x1126417c0, {{172.0, 272.5}, {43.0, 20.5}}, label: 'Sleep'
+                                                      Image, 0x112641900, {{254.0, 278.5}, {6.5, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                                      StaticText, 0x112641a40, {{172.0, 295.0}, {75.5, 20.5}}, label: '6h 42min'
+                                                      StaticText, 0x112641b80, {{172.0, 317.5}, {44.5, 14.5}}, label: '1:23 AM'
+                                                    StaticText, 0x112641cc0, {{172.0, 340.0}, {278.5, 20.5}}, identifier: 'today-brief-sleep-average', label: 'Previous 14 days · Average 7h 20min'
+                                                    StaticText, 0x112641e00, {{172.0, 368.5}, {156.5, 20.5}}, label: 'Nights measured: 14'
+                                                    StaticText, 0x112641f40, {{172.0, 397.0}, {392.0, 20.5}}, label: 'Sleep was 38 min shorter than your recent average.'
+                                                    Button, 0x112642080, {{172.0, 434.0}, {688.0, 59.5}}, identifier: 'today-brief-source-hrv', label: 'HRV, 44 ms, 1:23 AM'
+                                                      StaticText, 0x1126421c0, {{172.0, 434.0}, {34.0, 20.5}}, label: 'HRV'
+                                                      Image, 0x112642300, {{229.0, 440.0}, {6.5, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                                      StaticText, 0x112642440, {{172.0, 456.5}, {50.5, 20.5}}, label: '44 ms'
+                                                      StaticText, 0x112642580, {{172.0, 479.0}, {44.5, 14.5}}, label: '1:23 AM'
+                                                    Button, 0x1126426c0, {{172.0, 510.0}, {688.0, 59.5}}, identifier: 'today-brief-source-rhr', label: 'Resting heart rate, 55 bpm, 1:23 AM'
+                                                      StaticText, 0x104a97700, {{172.0, 510.0}, {135.5, 20.5}}, label: 'Resting heart rate'
+                                                      Image, 0x104a95040, {{314.0, 516.0}, {6.5, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                                      StaticText, 0x104a97ac0, {{172.0, 532.5}, {61.5, 20.5}}, label: '55 bpm'
+                                                      StaticText, 0x104a97340, {{172.0, 555.0}, {44.5, 14.5}}, label: '1:23 AM'
+                                                    StaticText, 0x104a948c0, {{172.0, 577.5}, {688.0, 20.5}}, label: 'Personal range, 52–60 bpm'
+                                                    Button, 0x104a97840, {{152.0, 630.0}, {728.0, 44.0}}, identifier: 'today-brief-planned-link', label: 'Planned Workouts, Lower-body strength'
+                                                      StaticText, 0x104a97980, {{154.0, 631.8}, {169.0, 20.5}}, label: 'Planned Workouts'
+                                                      Image, 0x104a975c0, {{154.0, 634.0}, {23.0, 15.5}}, identifier: 'calendar.day.timeline.left', label: 'Calendar Day With A Left Timeline'
+                                                      Image, 0x104bb5900, {{329.5, 638.0}, {6.5, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                                      StaticText, 0x104bb5b80, {{152.0, 654.2}, {143.5, 18.0}}, label: 'Lower-body strength'
+                                                  Other, 0x104bb5e00, {{999.0, 204.0}, {30.0, 1142.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                    Other, 0x104bb7200, {{1026.0, 873.0}, {3.0, 470.0}}
+                                                  Other, 0x104bb7ac0, {{999.0, 204.0}, {30.0, 1142.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                    Other, 0x104bb66c0, {{1026.0, 873.0}, {3.0, 470.0}}
+                                        Toolbar, 0x104bb7340, {{0.0, 96.0}, {1032.0, 1280.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                          Other, 0x104bb7840, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                Toolbar, 0x104bb70c0, {{0.0, 96.0}, {1032.0, 1280.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                  Other, 0x104bb7700, {{0.0, 96.0}, {1032.0, 1280.0}}
+                            Other, 0x104bb7480, {{0.0, 96.0}, {1032.0, 1280.0}}
+                              Other, 0x104bb6a80, {{0.0, 96.0}, {1032.0, 1280.0}}
+                Other, 0x104bb6d00, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x104bb6e40, {{0.0, 32.0}, {1032.0, 44.0}}
+                    Button, 0x104bb6f80, {{321.5, 36.0}, {56.0, 36.0}}, identifier: 'ToggleSideBar', label: 'Toggle sidebar'
+                    Button, 0x104bb6bc0, {{377.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today', Selected
+                      Button, 0x104bb4c80, {{377.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today', Selected
+                    Button, 0x104bb4b40, {{456.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity'
+                      Button, 0x104bb61c0, {{456.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity'
+                    Button, 0x104bb5180, {{547.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                      Button, 0x104bb5400, {{547.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                    Button, 0x104bb5040, {{649.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life'
+                      Button, 0x104bb52c0, {{649.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life'
+              Other, 0x104bb6940, {{0.0, 32.0}, {1032.0, 1324.0}}
+              Other, 0x104bb75c0, {{516.0, 694.0}, {0.0, 0.0}}
+    Window, 0x104bb7980, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x104bb7c00, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x104bb7e80, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x1126403c0, pid: 941, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x104bb48c0, pid: 941, label: 'DUNE'
+  }

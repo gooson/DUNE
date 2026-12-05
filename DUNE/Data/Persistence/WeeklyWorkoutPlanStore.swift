@@ -11,6 +11,7 @@ final class WeeklyWorkoutPlanStore {
 
     private(set) var plan = WeeklyWorkoutPlan()
     private(set) var errorMessage: String?
+    var isReadable: Bool { !readFailed }
     @ObservationIgnored var didChange: ((Data) -> Void)?
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let fileURL: URL

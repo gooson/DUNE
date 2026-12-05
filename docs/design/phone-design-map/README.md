@@ -85,6 +85,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-12-06 [Today 브리핑 실제 화면 32장](actual/today-brief-2026-12-06/index.html)에 T03·T21·T22·T23을 등록했다. iPhone 18 Pro, iPad Pro 13형, Duo 접힘·펼침에서 수면과 측정 출처, HRV 미수신, 예정 운동 없음, 선택일의 계획과 저장 준비도, Today 내 왕복을 확인했다. 원본 PNG·접근성 트리·테스트 출처와 Duo 활성 화면 기록을 함께 보관했다.
+
 2026-12-06 [Life 습관과 다음 날 비교 실제 화면 36장](actual/habit-comparison-2026-12-06/index.html)을 등록했다. iPhone 18 Pro, iPad Pro 13형, Duo 접힘·펼침에서 합성 습관과 수면·컨디션을 사용했다. L01·L08·L10–L13의 진입, 설정, 두 지표의 결과, 표본 부족, 날짜와 두 기록의 상세를 캡처했다. UI 검사는 구성별 2개가 통과했고, Duo는 전후 활성 LCD 및 LCD-1과 원본 픽셀을 대조했다. 펼침 PNG는 XCTest가 상태를 유지하는 동안 내부 화면에서 직접 캡처했다.
 
 2026-12-05 [Life 빠른 기록 실제 화면 28장](actual/life-journal-2026-12-05/index.html)에 L01 고정·기록 상태·수량·운동 출처, L05 수량 이력, L09 지난 날짜 수정 화면을 등록했다. iPhone·iPad와 Duo 접힘·펼침에서 수집한 합성 기록 PNG와 접근성 트리를 확인할 수 있다.

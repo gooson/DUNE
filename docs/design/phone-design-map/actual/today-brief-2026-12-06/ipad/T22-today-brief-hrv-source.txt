@@ -1,0 +1,98 @@
+Attributes: Application, 0x112643c00, pid: 941, label: 'DUNE'
+Element subtree:
+ →Application, 0x112643c00, pid: 941, label: 'DUNE'
+    Window (Main), 0x1126408c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x112640a00, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x112640b40, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x112640c80, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x112640f00, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x112641400, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x1126426c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x112642080, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x112642580, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x112642440, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x112642300, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        Other, 0x1126421c0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                          Other, 0x112641f40, {{0.0, 96.0}, {1032.0, 1280.0}}
+                            Other, 0x112641e00, {{0.0, 96.0}, {1032.0, 1280.0}}
+                              Other, 0x112641cc0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                Other, 0x112641680, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                  Other, 0x112641b80, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                    Other, 0x112641a40, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                      Other, 0x112641900, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                        NavigationBar, 0x1126417c0, {{0.0, 150.0}, {1032.0, 54.0}}, identifier: 'Measurement sources'
+                                          Button, 0x112641540, {{10.0, 150.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Measurement Evidence'
+                                          StaticText, 0x112642f80, {{427.5, 161.5}, {177.0, 21.0}}, label: 'Measurement sources'
+                                        Other, 0x112640280, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                          Other, 0x112643200, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                            Other, 0x112643340, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                              Other, 0x112643480, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                                CollectionView, 0x1126435c0, {{0.0, 96.0}, {1032.0, 1280.0}}, identifier: 'vital-source-sources'
+                                                  Other, 0x112642800, {{-20.0, -2356.0}, {1072.0, 5450.5}}
+                                                  Other, 0x112642940, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                                    Other, 0x112642a80, {{0.0, 96.0}, {1032.0, 148.0}}
+                                                  Other, 0x1126430c0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                                  Cell, 0x112643700, {{20.0, 204.0}, {992.0, 40.5}}
+                                                    Other, 0x112643840, {{20.0, 204.0}, {992.0, 40.5}}
+                                                    Other, 0x112643980, {{20.0, 204.0}, {992.0, 40.5}}
+                                                      Other, 0x112643ac0, {{20.0, 204.0}, {992.0, 40.5}}
+                                                        Other, 0x112643d40, {{20.0, 204.0}, {992.0, 40.5}}
+                                                          StaticText, 0x112640780, {{20.0, 204.0}, {992.0, 40.5}}, label: 'Dec 6, 2026'
+                                                  Cell, 0x112643e80, {{20.0, 244.5}, {992.0, 135.0}}
+                                                    Other, 0x112642bc0, {{20.0, 244.5}, {992.0, 135.0}}
+                                                      Other, 0x1126412c0, {{20.0, 244.5}, {992.0, 135.0}}
+                                                    Other, 0x112641040, {{20.0, 244.5}, {992.0, 135.0}}
+                                                      Other, 0x112641180, {{20.0, 244.5}, {992.0, 135.0}}
+                                                        Other, 0x112640dc0, {{20.0, 244.5}, {992.0, 135.0}}
+                                                          Other, 0x1126403c0, {{40.0, 259.5}, {226.0, 105.0}}, identifier: 'vital-source-adopted'
+                                                            StaticText, 0x112640140, {{40.0, 259.5}, {127.5, 14.5}}, label: 'Used for daily reading'
+                                                            StaticText, 0x112642d00, {{40.0, 278.0}, {50.5, 20.5}}, label: '44 ms'
+                                                            StaticText, 0x112642e40, {{40.0, 302.5}, {159.5, 18.0}}, identifier: 'vital-source-record-time', label: 'Dec 6, 2026 at 1:23 AM'
+                                                            StaticText, 0x104a97840, {{40.0, 324.5}, {187.5, 18.0}}, identifier: 'vital-source-record-source', label: 'Apple Watch · Apple Health'
+                                                            StaticText, 0x104a975c0, {{40.0, 346.5}, {226.0, 18.0}}, identifier: 'vital-source-record-received', label: 'Received Dec 6, 2026 at 1:23 AM'
+                                                  Cell, 0x104a97980, {{20.0, 379.5}, {992.0, 135.0}}
+                                                    Other, 0x104a948c0, {{20.0, 379.5}, {992.0, 135.0}}
+                                                      Other, 0x104a97700, {{20.0, 379.5}, {992.0, 135.0}}
+                                                    Other, 0x104a97340, {{20.0, 379.5}, {992.0, 135.0}}
+                                                      Other, 0x104a97ac0, {{20.0, 379.5}, {992.0, 135.0}}
+                                                        Other, 0x104a95040, {{20.0, 379.5}, {992.0, 135.0}}
+                                                          Other, 0x104bb7980, {{40.0, 394.5}, {177.0, 105.0}}, identifier: 'vital-source-overlapping'
+                                                            StaticText, 0x104bb7c00, {{40.0, 394.5}, {117.5, 14.5}}, label: 'Overlapping reading'
+                                                            StaticText, 0x104bb7e80, {{40.0, 413.0}, {50.0, 20.5}}, label: '45 ms'
+                                                            StaticText, 0x104bb75c0, {{40.0, 437.5}, {159.5, 18.0}}, identifier: 'vital-source-record-time', label: 'Dec 6, 2026 at 1:23 AM'
+                                                            StaticText, 0x104bb6940, {{40.0, 459.5}, {70.5, 18.0}}, identifier: 'vital-source-record-source', label: 'Sleep App'
+                                                            StaticText, 0x104bb6d00, {{40.0, 481.5}, {177.0, 18.0}}, label: 'Received time unavailable'
+                                                  Other, 0x104bb6e40, {{40.0, 378.5}, {952.0, 1.0}}
+                                                  Other, 0x104bb5040, {{999.0, 204.0}, {30.0, 1142.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                    Other, 0x104bb52c0, {{1026.0, 1028.5}, {3.0, 314.5}}
+                                                  Other, 0x104bb5180, {{999.0, 204.0}, {30.0, 1142.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                    Other, 0x104bb5400, {{1026.0, 1028.5}, {3.0, 314.5}}
+                                        Toolbar, 0x104bb4b40, {{0.0, 96.0}, {1032.0, 1280.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                          Other, 0x104bb61c0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                Toolbar, 0x104bb6bc0, {{0.0, 96.0}, {1032.0, 1280.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                  Other, 0x104bb4c80, {{0.0, 96.0}, {1032.0, 1280.0}}
+                            Other, 0x104bb6f80, {{0.0, 96.0}, {1032.0, 1280.0}}
+                              Other, 0x104bb7480, {{0.0, 96.0}, {1032.0, 1280.0}}
+                Other, 0x104bb6a80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x104bb70c0, {{0.0, 32.0}, {1032.0, 44.0}}
+                    Button, 0x104bb7700, {{321.5, 36.0}, {56.0, 36.0}}, identifier: 'ToggleSideBar', label: 'Toggle sidebar'
+                    Button, 0x104bb7340, {{377.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today', Selected
+                      Button, 0x104bb7840, {{377.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today', Selected
+                    Button, 0x104bb7ac0, {{456.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity'
+                      Button, 0x104bb66c0, {{456.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity'
+                    Button, 0x104bb5e00, {{547.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                      Button, 0x104bb7200, {{547.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                    Button, 0x104bb5b80, {{649.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life'
+                      Button, 0x104bb5900, {{649.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life'
+              Other, 0x104bb48c0, {{0.0, 32.0}, {1032.0, 1324.0}}
+              Other, 0x104bb4500, {{516.0, 694.0}, {0.0, 0.0}}
+    Window, 0x104bb5540, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x104bb5f40, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x104bb6300, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x112643c00, pid: 941, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x104bb6800, pid: 941, label: 'DUNE'
+  }
