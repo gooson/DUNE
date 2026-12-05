@@ -2639,6 +2639,41 @@
         }
       }
     },
+    "%lld paired days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld paired day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld paired days"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比較した日数 %lld日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비교한 날 %lld일"
+          }
+        }
+      }
+    },
     "%lld percent" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4986,6 +5021,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "근육 지도 안내"
+          }
+        }
+      }
+    },
+    "About the same in both groups" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "両グループの平均はほぼ同じです"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "두 그룹의 평균이 비슷해요"
           }
         }
       }
@@ -8015,6 +8067,23 @@
         }
       }
     },
+    "Average %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平均 %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "평균 %@"
+          }
+        }
+      }
+    },
     "Average Bedtime" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8051,6 +8120,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "평균 컨디션"
+          }
+        }
+      }
+    },
+    "Average difference" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平均の差"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "평균 차이"
           }
         }
       }
@@ -12040,6 +12126,23 @@
         }
       }
     },
+    "Choose a habit that you can mark as done or did not do." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「実施」と「未実施」を記録できるチェック式の習慣を選べます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한 날과 안 한 날을 기록할 수 있는 체크형 습관을 골라요."
+          }
+        }
+      }
+    },
     "Choose a health topic and period to view your records. This question could not be interpreted." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13218,6 +13321,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "비교 기준일은 %@입니다."
+          }
+        }
+      }
+    },
+    "Comparison metric" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比較する指標"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비교 지표"
           }
         }
       }
@@ -16869,6 +16989,40 @@
         }
       }
     },
+    "Days you did the habit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "習慣を行った日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "습관을 한 날"
+          }
+        }
+      }
+    },
+    "Days you didn’t do the habit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "習慣を行わなかった日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "습관을 하지 않은 날"
+          }
+        }
+      }
+    },
     "DEBUG" : {
       "extractionState" : "manual"
     },
@@ -18357,6 +18511,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "각 구성 요소는 가중치 적용 전에 0-100으로 정규화됩니다."
+          }
+        }
+      }
+    },
+    "Each date pairs a measurement with a confirmed habit record from the day before." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定値と前日に確認できた習慣の記録を表示します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정값과 전날 확인한 습관 기록을 함께 보여 줘요."
           }
         }
       }
@@ -24123,6 +24294,23 @@
         }
       }
     },
+    "Habit and next-day comparison" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "習慣と翌日の比較"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "습관과 다음 날 비교"
+          }
+        }
+      }
+    },
     "Habit completed" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -24170,6 +24358,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "습관 이름을 입력해주세요"
+          }
+        }
+      }
+    },
+    "Habit on %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "習慣の記録日 %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "습관 기록일 %@"
+          }
+        }
+      }
+    },
+    "Habit record" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "習慣の記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "습관 기록"
           }
         }
       }
@@ -25542,6 +25764,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "고강도"
+          }
+        }
+      }
+    },
+    "Higher after doing the habit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "習慣を行った翌日の平均が高めです"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "습관을 한 다음 날의 평균이 더 높아요"
           }
         }
       }
@@ -28759,6 +28998,23 @@
         }
       }
     },
+    "Last 60 days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直近60日間"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 60일"
+          }
+        }
+      }
+    },
     "Last 90 days" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -30432,6 +30688,23 @@
         }
       }
     },
+    "Loading comparison…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比較する記録を読み込み中…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비교할 기록을 불러오는 중…"
+          }
+        }
+      }
+    },
     "Loading immersive health data" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -31046,6 +31319,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "낮은 위험"
+          }
+        }
+      }
+    },
+    "Lower after doing the habit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "習慣を行った翌日の平均が低めです"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "습관을 한 다음 날의 평균이 더 낮아요"
           }
         }
       }
@@ -31769,6 +32059,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "측정값 수"
+          }
+        }
+      }
+    },
+    "Measurement date" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정일"
           }
         }
       }
@@ -33047,6 +33354,23 @@
         }
       }
     },
+    "More paired days needed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比較に必要な記録が足りません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비교할 기록을 모으고 있어요"
+          }
+        }
+      }
+    },
     "More recent workouts contribute more to fatigue" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -34317,6 +34641,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "다음 주"
+          }
+        }
+      }
+    },
+    "Next-day condition" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "翌日のコンディション"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다음 날 컨디션"
+          }
+        }
+      }
+    },
+    "Next-day sleep" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "翌日の睡眠"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다음 날 수면"
           }
         }
       }
@@ -37088,6 +37446,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "영양"
+          }
+        }
+      }
+    },
+    "Observed together in the last 60 days." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直近60日間の記録で観察された差です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 60일 동안 함께 관찰된 차이예요."
           }
         }
       }
@@ -42626,6 +43001,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "추천 교정 운동"
+          }
+        }
+      }
+    },
+    "Record a check-off habit to compare it with the next day’s sleep or condition." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "チェック式の習慣を記録すると、翌日の睡眠やコンディションと比較できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "체크형 습관을 기록하면 다음 날 수면이나 컨디션과 비교할 수 있어요."
           }
         }
       }
@@ -49818,6 +50210,23 @@
         }
       }
     },
+    "Sleep measurements aren’t available right now." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在、睡眠の測定記録を利用できません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금은 수면 측정 기록을 읽을 수 없어요."
+          }
+        }
+      }
+    },
     "Sleep Modifier" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -54139,6 +54548,23 @@
         }
       }
     },
+    "The comparison needs at least 5 days with a measurement in each group." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定値がある日が各グループで5日以上必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정값이 있는 날이 두 그룹에 각각 5일 이상 필요해요."
+          }
+        }
+      }
+    },
     "The final number was treated as reps." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -54203,6 +54629,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "쉬는 기간이 길수록 다시 시작하기 어렵습니다. 오늘 움직이세요 — 10분 산책도 도움됩니다."
+          }
+        }
+      }
+    },
+    "The measurements couldn’t be loaded." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定記録を読み込めませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정 기록을 불러오지 못했어요."
           }
         }
       }
@@ -59424,6 +59867,40 @@
         }
       }
     },
+    "View compared dates" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比較した日付を見る"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비교한 날짜 보기"
+          }
+        }
+      }
+    },
+    "View comparison" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比較結果を見る"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비교 결과 보기"
+          }
+        }
+      }
+    },
     "View Completed Workout" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -60171,6 +60648,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기상 분석"
+          }
+        }
+      }
+    },
+    "Wake date" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "起床日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기상일"
           }
         }
       }

@@ -1,0 +1,204 @@
+Optional(Attributes: Application, 0x10a9b4780, pid: 97238, label: 'DUNE'
+Element subtree:
+ →Application, 0x10a9b4780, pid: 97238, label: 'DUNE'
+    Window (Main), 0x10a9b48c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10a9b4a00, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10a9b4b40, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10a9b4c80, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x10a9b4dc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x10a9b4f00, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x10a9b5040, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x10a9b5180, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x10a9b52c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x10a9b5400, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x10a9b5540, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        Other, 0x10a9b5680, {{0.0, 96.0}, {1032.0, 1280.0}}
+                          Other, 0x10a9b57c0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                            Other, 0x10a9b5900, {{0.0, 96.0}, {1032.0, 1280.0}}
+                              Other, 0x10a9b5a40, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                Other, 0x10a9b5b80, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                  Other, 0x10a9b5cc0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                    Other, 0x10a9b5e00, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                      Other, 0x10a9b5f40, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                        NavigationBar, 0x10a9b6080, {{0.0, 150.0}, {1032.0, 54.0}}, identifier: 'Compared Dates'
+                                          Button, 0x10a9b61c0, {{10.0, 150.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Comparison'
+                                          StaticText, 0x10a9b6300, {{449.0, 161.5}, {133.5, 21.0}}, label: 'Compared Dates'
+                                        Other, 0x10a9b6440, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                          Other, 0x10a9b6580, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                            Other, 0x10a9b66c0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                              Other, 0x10a9b6800, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                                Image, 0x10a9b6940, {{0.0, -12.0}, {1032.0, 1388.0}}
+                                                CollectionView, 0x10a9b6a80, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                                  Other, 0x10a9b6bc0, {{-20.0, -2356.0}, {1072.0, 6408.0}}
+                                                  Other, 0x10a9b6d00, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                                    Other, 0x10a9b6e40, {{0.0, 96.0}, {1032.0, 148.0}}
+                                                  Other, 0x10a9b6f80, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                                  Cell, 0x10a9b70c0, {{20.0, 204.0}, {992.0, 40.5}}
+                                                    Other, 0x10a9b7200, {{20.0, 204.0}, {992.0, 40.5}}
+                                                    Other, 0x10a9b7340, {{20.0, 204.0}, {992.0, 40.5}}
+                                                      Other, 0x10a9b7480, {{20.0, 204.0}, {992.0, 40.5}}
+                                                        Other, 0x10a9b75c0, {{20.0, 204.0}, {992.0, 40.5}}
+                                                          StaticText, 0x10a9b7700, {{20.0, 204.0}, {992.0, 40.5}}, label: 'Wake date'
+                                                  Cell, 0x10a9b7840, {{20.0, 244.5}, {992.0, 123.0}}
+                                                    Other, 0x10a9b7980, {{20.0, 244.5}, {992.0, 123.0}}
+                                                      Other, 0x10a9b7ac0, {{20.0, 244.5}, {992.0, 123.0}}
+                                                    Other, 0x10a9b7c00, {{20.0, 244.5}, {992.0, 123.0}}
+                                                      Other, 0x10a9b7d40, {{20.0, 244.5}, {992.0, 123.0}}
+                                                        Other, 0x10a9b7e80, {{20.0, 244.5}, {992.0, 123.0}}
+                                                          Button, 0x10a9da800, {{20.0, 244.5}, {992.0, 123.0}}, identifier: 'life-comparison-pair', label: 'Dec 5, 2026, 7 hr, 42 min, Habit on Dec 4, Done'
+                                                            StaticText, 0x10a9db5c0, {{40.0, 263.5}, {97.0, 20.5}}, label: 'Dec 5, 2026'
+                                                            StaticText, 0x10a9db200, {{40.0, 288.0}, {89.5, 20.5}}, label: '7 hr, 42 min'
+                                                            StaticText, 0x10a9da940, {{40.0, 312.5}, {90.5, 16.0}}, label: 'Habit on Dec 4'
+                                                            Image, 0x10a9daa80, {{982.5, 300.0}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                                            StaticText, 0x115253e80, {{40.0, 332.5}, {32.0, 16.0}}, label: 'Done'
+                                                  Cell, 0x10767b980, {{20.0, 367.5}, {992.0, 123.0}}
+                                                    Other, 0x10767b700, {{20.0, 367.5}, {992.0, 123.0}}
+                                                      Other, 0x107678f00, {{20.0, 367.5}, {992.0, 123.0}}
+                                                    Other, 0x115256800, {{20.0, 367.5}, {992.0, 123.0}}
+                                                      Other, 0x115256580, {{20.0, 367.5}, {992.0, 123.0}}
+                                                        Other, 0x115254280, {{20.0, 367.5}, {992.0, 123.0}}
+                                                          Button, 0x115254140, {{20.0, 367.5}, {992.0, 123.0}}, identifier: 'life-comparison-pair', label: 'Dec 4, 2026, 7 hr, 30 min, Habit on Dec 3, Done'
+                                                            StaticText, 0x115257e80, {{40.0, 386.5}, {97.5, 20.5}}, label: 'Dec 4, 2026'
+                                                            StaticText, 0x115256940, {{40.0, 411.0}, {90.0, 20.5}}, label: '7 hr, 30 min'
+                                                            StaticText, 0x1152566c0, {{40.0, 435.5}, {90.5, 16.0}}, label: 'Habit on Dec 3'
+                                                            Image, 0x115257840, {{982.5, 423.0}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                                            StaticText, 0x115256300, {{40.0, 455.5}, {32.0, 16.0}}, label: 'Done'
+                                                  Other, 0x115256d00, {{40.0, 366.5}, {952.0, 1.0}}
+                                                  Cell, 0x115257d40, {{20.0, 490.5}, {992.0, 123.0}}
+                                                    Other, 0x115256440, {{20.0, 490.5}, {992.0, 123.0}}
+                                                      Other, 0x115257340, {{20.0, 490.5}, {992.0, 123.0}}
+                                                    Other, 0x115257c00, {{20.0, 490.5}, {992.0, 123.0}}
+                                                      Other, 0x115257980, {{20.0, 490.5}, {992.0, 123.0}}
+                                                        Other, 0x115254000, {{20.0, 490.5}, {992.0, 123.0}}
+                                                          Button, 0x115257ac0, {{20.0, 490.5}, {992.0, 123.0}}, identifier: 'life-comparison-pair', label: 'Dec 3, 2026, 7 hr, 18 min, Habit on Dec 2, Done'
+                                                            StaticText, 0x115257480, {{40.0, 509.5}, {97.0, 20.5}}, label: 'Dec 3, 2026'
+                                                            StaticText, 0x1152543c0, {{40.0, 534.0}, {87.0, 20.5}}, label: '7 hr, 18 min'
+                                                            StaticText, 0x115257200, {{40.0, 558.5}, {90.0, 16.0}}, label: 'Habit on Dec 2'
+                                                            Image, 0x115257700, {{982.5, 546.0}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                                            StaticText, 0x115256bc0, {{40.0, 578.5}, {32.0, 16.0}}, label: 'Done'
+                                                  Other, 0x1152575c0, {{40.0, 489.5}, {952.0, 1.0}}
+                                                  Cell, 0x1152570c0, {{20.0, 613.5}, {992.0, 123.0}}
+                                                    Other, 0x115256f80, {{20.0, 613.5}, {992.0, 123.0}}
+                                                      Other, 0x115256a80, {{20.0, 613.5}, {992.0, 123.0}}
+                                                    Other, 0x115256e40, {{20.0, 613.5}, {992.0, 123.0}}
+                                                      Other, 0x1077b7840, {{20.0, 613.5}, {992.0, 123.0}}
+                                                        Other, 0x1077b7c00, {{20.0, 613.5}, {992.0, 123.0}}
+                                                          Button, 0x1077b7d40, {{20.0, 613.5}, {992.0, 123.0}}, identifier: 'life-comparison-pair', label: 'Dec 2, 2026, 7 hr, 6 min, Habit on Dec 1, Done'
+                                                            StaticText, 0x1077b7980, {{40.0, 632.5}, {97.0, 20.5}}, label: 'Dec 2, 2026'
+                                                            StaticText, 0x1077b6f80, {{40.0, 657.0}, {79.5, 20.5}}, label: '7 hr, 6 min'
+                                                            StaticText, 0x1077b7480, {{40.0, 681.5}, {88.5, 16.0}}, label: 'Habit on Dec 1'
+                                                            Image, 0x1077b75c0, {{982.5, 669.0}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                                            StaticText, 0x1077b7340, {{40.0, 701.5}, {32.0, 16.0}}, label: 'Done'
+                                                  Other, 0x1077b7200, {{40.0, 612.5}, {952.0, 1.0}}
+                                                  Cell, 0x1077b6800, {{20.0, 736.5}, {992.0, 123.0}}
+                                                    Other, 0x1077b66c0, {{20.0, 736.5}, {992.0, 123.0}}
+                                                      Other, 0x1077b6300, {{20.0, 736.5}, {992.0, 123.0}}
+                                                    Other, 0x1077b5cc0, {{20.0, 736.5}, {992.0, 123.0}}
+                                                      Other, 0x1077b5a40, {{20.0, 736.5}, {992.0, 123.0}}
+                                                        Other, 0x1077b5900, {{20.0, 736.5}, {992.0, 123.0}}
+                                                          Button, 0x1077b57c0, {{20.0, 736.5}, {992.0, 123.0}}, identifier: 'life-comparison-pair', label: 'Dec 1, 2026, 7 hr, 9 min, Habit on Nov 30, Done'
+                                                            StaticText, 0x1077b5400, {{40.0, 755.5}, {94.5, 20.5}}, label: 'Dec 1, 2026'
+                                                            StaticText, 0x1077b4f00, {{40.0, 780.0}, {79.5, 20.5}}, label: '7 hr, 9 min'
+                                                            StaticText, 0x1077b52c0, {{40.0, 804.5}, {98.5, 16.0}}, label: 'Habit on Nov 30'
+                                                            Image, 0x1077b6bc0, {{982.5, 792.0}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                                            StaticText, 0x1077b4a00, {{40.0, 824.5}, {32.0, 16.0}}, label: 'Done'
+                                                  Other, 0x1077b5180, {{40.0, 735.5}, {952.0, 1.0}}
+                                                  Cell, 0x1077b5040, {{20.0, 859.5}, {992.0, 123.0}}
+                                                    Other, 0x1077b6440, {{20.0, 859.5}, {992.0, 123.0}}
+                                                      Other, 0x1077b4b40, {{20.0, 859.5}, {992.0, 123.0}}
+                                                    Other, 0x1077b4780, {{20.0, 859.5}, {992.0, 123.0}}
+                                                      Other, 0x1077b61c0, {{20.0, 859.5}, {992.0, 123.0}}
+                                                        Other, 0x1077b6080, {{20.0, 859.5}, {992.0, 123.0}}
+                                                          Button, 0x1077b5e00, {{20.0, 859.5}, {992.0, 123.0}}, identifier: 'life-comparison-pair', label: 'Nov 30, 2026, 7 hr, 21 min, Habit on Nov 29, Did not do'
+                                                            StaticText, 0x1077b70c0, {{40.0, 878.5}, {108.0, 20.5}}, label: 'Nov 30, 2026'
+                                                            StaticText, 0x1077b6d00, {{40.0, 903.0}, {86.5, 20.5}}, label: '7 hr, 21 min'
+                                                            StaticText, 0x1077b6a80, {{40.0, 927.5}, {98.5, 16.0}}, label: 'Habit on Nov 29'
+                                                            Image, 0x1077b5680, {{982.5, 915.0}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                                            StaticText, 0x1077b5f40, {{40.0, 947.5}, {63.0, 16.0}}, label: 'Did not do'
+                                                  Other, 0x1077b7e80, {{40.0, 858.5}, {952.0, 1.0}}
+                                                  Cell, 0x1077b6e40, {{20.0, 982.5}, {992.0, 123.0}}
+                                                    Other, 0x1077b6580, {{20.0, 982.5}, {992.0, 123.0}}
+                                                      Other, 0x1077b6940, {{20.0, 982.5}, {992.0, 123.0}}
+                                                    Other, 0x1077b4500, {{20.0, 982.5}, {992.0, 123.0}}
+                                                      Other, 0x10a9cc000, {{20.0, 982.5}, {992.0, 123.0}}
+                                                        Other, 0x10a9cc140, {{20.0, 982.5}, {992.0, 123.0}}
+                                                          Button, 0x10a9cc280, {{20.0, 982.5}, {992.0, 123.0}}, identifier: 'life-comparison-pair', label: 'Nov 29, 2026, 7 hr, 44 min, Habit on Nov 28, Did not do'
+                                                            StaticText, 0x10a9cc3c0, {{40.0, 1001.5}, {107.5, 20.5}}, label: 'Nov 29, 2026'
+                                                            StaticText, 0x10a9cc500, {{40.0, 1026.0}, {90.5, 20.5}}, label: '7 hr, 44 min'
+                                                            StaticText, 0x10a9cc640, {{40.0, 1050.5}, {98.5, 16.0}}, label: 'Habit on Nov 28'
+                                                            Image, 0x10a9cc780, {{982.5, 1038.0}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                                            StaticText, 0x10a9cc8c0, {{40.0, 1070.5}, {63.0, 16.0}}, label: 'Did not do'
+                                                  Other, 0x10a9cca00, {{40.0, 981.5}, {952.0, 1.0}}
+                                                  Cell, 0x10a9ccb40, {{20.0, 1105.5}, {992.0, 123.0}}
+                                                    Other, 0x10a9ccc80, {{20.0, 1105.5}, {992.0, 123.0}}
+                                                      Other, 0x10a9ccdc0, {{20.0, 1105.5}, {992.0, 123.0}}
+                                                    Other, 0x10a9ccf00, {{20.0, 1105.5}, {992.0, 123.0}}
+                                                      Other, 0x10a9cd040, {{20.0, 1105.5}, {992.0, 123.0}}
+                                                        Other, 0x10a9cd180, {{20.0, 1105.5}, {992.0, 123.0}}
+                                                          Button, 0x10a9cd2c0, {{20.0, 1105.5}, {992.0, 123.0}}, identifier: 'life-comparison-pair', label: 'Nov 28, 2026, 7 hr, 32 min, Habit on Nov 27, Did not do'
+                                                            StaticText, 0x10a9cd400, {{40.0, 1124.5}, {108.0, 20.5}}, label: 'Nov 28, 2026'
+                                                            StaticText, 0x10a9cd540, {{40.0, 1149.0}, {89.5, 20.5}}, label: '7 hr, 32 min'
+                                                            StaticText, 0x10a9cd680, {{40.0, 1173.5}, {97.5, 16.0}}, label: 'Habit on Nov 27'
+                                                            Image, 0x10a9cd7c0, {{982.5, 1161.0}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                                            StaticText, 0x10a9cd900, {{40.0, 1193.5}, {63.0, 16.0}}, label: 'Did not do'
+                                                  Other, 0x10a9cda40, {{40.0, 1104.5}, {952.0, 1.0}}
+                                                  Cell, 0x10a9cdb80, {{20.0, 1228.5}, {992.0, 123.0}}
+                                                    Other, 0x10a9cdcc0, {{20.0, 1228.5}, {992.0, 123.0}}
+                                                      Other, 0x10a9cde00, {{20.0, 1228.5}, {992.0, 123.0}}
+                                                    Other, 0x10a9cdf40, {{20.0, 1228.5}, {992.0, 123.0}}
+                                                      Other, 0x10a9ce080, {{20.0, 1228.5}, {992.0, 123.0}}
+                                                        Other, 0x10a9ce1c0, {{20.0, 1228.5}, {992.0, 123.0}}
+                                                          Button, 0x10a9ce300, {{20.0, 1228.5}, {992.0, 123.0}}, identifier: 'life-comparison-pair', label: 'Nov 27, 2026, 7 hr, 20 min, Habit on Nov 26, Did not do'
+                                                            StaticText, 0x10a9ce440, {{40.0, 1247.5}, {105.0, 20.5}}, label: 'Nov 27, 2026'
+                                                            StaticText, 0x10a9ce580, {{40.0, 1272.0}, {89.5, 20.5}}, label: '7 hr, 20 min'
+                                                            StaticText, 0x10a9ce6c0, {{40.0, 1296.5}, {98.5, 16.0}}, label: 'Habit on Nov 26'
+                                                            Image, 0x10a9ce800, {{982.5, 1284.0}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                                            StaticText, 0x10a9ce940, {{40.0, 1316.5}, {63.0, 16.0}}, label: 'Did not do'
+                                                  Other, 0x10a9cea80, {{40.0, 1227.5}, {952.0, 1.0}}
+                                                  Cell, 0x10a9cebc0, {{20.0, 1351.5}, {992.0, 123.0}}
+                                                    Other, 0x10a9ced00, {{20.0, 1351.5}, {992.0, 123.0}}
+                                                      Other, 0x10a9cee40, {{20.0, 1351.5}, {992.0, 123.0}}
+                                                    Other, 0x10a9cef80, {{20.0, 1351.5}, {992.0, 123.0}}
+                                                      Other, 0x10a9cf0c0, {{20.0, 1351.5}, {992.0, 123.0}}
+                                                        Other, 0x10a9cf200, {{20.0, 1351.5}, {992.0, 123.0}}
+                                                          Button, 0x10a9cf340, {{20.0, 1351.5}, {992.0, 123.0}}, identifier: 'life-comparison-pair', label: 'Nov 26, 2026, 7 hr, 23 min, Habit on Nov 25, Did not do'
+                                                            StaticText, 0x10a9cf480, {{40.0, 1370.5}, {107.5, 20.5}}, label: 'Nov 26, 2026'
+                                                            StaticText, 0x10a9cf5c0, {{40.0, 1395.0}, {89.5, 20.5}}, label: '7 hr, 23 min'
+                                                            StaticText, 0x10a9cf700, {{40.0, 1419.5}, {98.0, 16.0}}, label: 'Habit on Nov 25'
+                                                            Image, 0x10a9cf840, {{982.5, 1407.0}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                                            StaticText, 0x10a9cf980, {{40.0, 1439.5}, {63.0, 16.0}}, label: 'Did not do'
+                                                  Other, 0x10a9cfac0, {{40.0, 1350.5}, {952.0, 1.0}}
+                                                  Other, 0x10a9cfc00, {{999.0, 204.0}, {30.0, 1140.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                                                    Other, 0x10a9cfd40, {{1026.0, 1338.5}, {3.0, 7.0}}
+                                                  Other, 0x10a9cfe80, {{999.0, 204.0}, {30.0, 1140.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                                                    Other, 0x115260000, {{1026.0, 1338.5}, {3.0, 7.0}}
+                                        Toolbar, 0x115260140, {{0.0, 96.0}, {1032.0, 1280.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                          Other, 0x115260280, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                Toolbar, 0x1152603c0, {{0.0, 96.0}, {1032.0, 1280.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                  Other, 0x115260500, {{0.0, 96.0}, {1032.0, 1280.0}}
+                            Other, 0x115260640, {{0.0, 96.0}, {1032.0, 1280.0}}
+                              Other, 0x115260780, {{0.0, 96.0}, {1032.0, 1280.0}}
+                Other, 0x1152608c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x115260a00, {{0.0, 32.0}, {1032.0, 44.0}}
+                    Button, 0x115260b40, {{321.5, 36.0}, {56.0, 36.0}}, identifier: 'ToggleSideBar', label: 'Toggle sidebar'
+                    Button, 0x115260c80, {{377.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today'
+                      Button, 0x115260dc0, {{377.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today'
+                    Button, 0x115260f00, {{456.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity'
+                      Button, 0x115261040, {{456.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity'
+                    Button, 0x115261180, {{547.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                      Button, 0x1152612c0, {{547.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                    Button, 0x115261400, {{649.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life', Selected
+                      Button, 0x115261540, {{649.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life', Selected
+              Other, 0x115261680, {{0.0, 32.0}, {1032.0, 1324.0}}
+              Other, 0x1152617c0, {{516.0, 694.0}, {0.0, 0.0}}
+    Window, 0x115261900, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x115261a40, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x115261b80, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x10a9b4780, pid: 97238, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x115261cc0, pid: 97238, label: 'DUNE'
+  }
+)

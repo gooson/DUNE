@@ -1,0 +1,130 @@
+Optional(Attributes: Application, 0x1077b7840, pid: 97238, label: 'DUNE'
+Element subtree:
+ →Application, 0x1077b7840, pid: 97238, label: 'DUNE'
+    Window (Main), 0x1077b7c00, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x1077b4780, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x1077b4500, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x1077b7d40, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x1077b7980, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x1077b6f80, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x1077b7480, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x1077b75c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x1077b7340, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x1077b7200, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x1077b6800, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        Other, 0x1077b66c0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                          Other, 0x1077b6300, {{0.0, 96.0}, {1032.0, 1280.0}}
+                            Other, 0x1077b5cc0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                              Other, 0x1077b5a40, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                Other, 0x1077b5900, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                  Other, 0x1077b57c0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                    Other, 0x1077b5400, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                      Other, 0x1077b4f00, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                        NavigationBar, 0x1077b5e00, {{0.0, 150.0}, {1032.0, 54.0}}, identifier: 'Habit Comparison'
+                                          Button, 0x1077b61c0, {{10.0, 150.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Weekly Report'
+                                          StaticText, 0x1077b6080, {{444.0, 161.5}, {143.5, 21.0}}, label: 'Habit Comparison'
+                                        Other, 0x1077b52c0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                          Other, 0x1077b6e40, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                            Other, 0x1077b6940, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                              Other, 0x1077b6580, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                                Image, 0x1077b70c0, {{0.0, -12.0}, {1032.0, 1388.0}}, identifier: 'life-comparison-settings'
+                                                CollectionView, 0x1077b6bc0, {{0.0, 96.0}, {1032.0, 1280.0}}, identifier: 'life-comparison-settings'
+                                                  Other, 0x1077b6d00, {{-20.0, -2356.0}, {1072.0, 2677.0}}
+                                                  Other, 0x1077b6a80, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                                    Other, 0x1077b4b40, {{0.0, 96.0}, {1032.0, 148.0}}
+                                                  Other, 0x1077b5f40, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                                  Cell, 0x1077b4a00, {{20.0, 239.0}, {992.0, 52.0}}
+                                                    Other, 0x1077b6440, {{20.0, 239.0}, {992.0, 52.0}}
+                                                      Other, 0x1077b5680, {{20.0, 239.0}, {992.0, 52.0}}
+                                                    Other, 0x1077b5180, {{20.0, 239.0}, {992.0, 52.0}}
+                                                      Other, 0x1077b5040, {{20.0, 239.0}, {992.0, 52.0}}
+                                                        Other, 0x1077b7e80, {{20.0, 239.0}, {992.0, 52.0}}
+                                                          Button, 0x10a9da580, {{20.0, 239.0}, {992.0, 52.0}}, identifier: 'life-comparison-habit', label: 'Habit', value: Bedtime screen use
+                                                            StaticText, 0x10a9da6c0, {{40.0, 254.8}, {930.0, 20.5}}, label: 'Habit'
+                                                            Image, 0x10a9d8280, {{982.5, 259.0}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                                  Cell, 0x10a9da440, {{20.0, 291.0}, {992.0, 30.0}}
+                                                    Other, 0x10a9d8000, {{20.0, 291.0}, {992.0, 30.0}}
+                                                    Other, 0x10a9d8140, {{20.0, 291.0}, {992.0, 30.0}}
+                                                      Other, 0x10a9dbc00, {{20.0, 291.0}, {992.0, 30.0}}
+                                                        Other, 0x10a9dbe80, {{20.0, 291.0}, {992.0, 30.0}}
+                                                          StaticText, 0x10a9dbd40, {{20.0, 291.0}, {992.0, 30.0}}, label: 'Choose a habit that you can mark as done or did not do.'
+                                                  Other, 0x10a9d9f40, {{-20.0, 321.0}, {1072.0, 206.0}}
+                                                  Cell, 0x10a9da1c0, {{20.0, 321.0}, {992.0, 40.5}}
+                                                    Other, 0x10a9dbac0, {{20.0, 321.0}, {992.0, 40.5}}
+                                                    Other, 0x10a9da080, {{20.0, 321.0}, {992.0, 40.5}}
+                                                      Other, 0x10a9db980, {{20.0, 321.0}, {992.0, 40.5}}
+                                                        Other, 0x10a9db840, {{20.0, 321.0}, {992.0, 40.5}}
+                                                          StaticText, 0x10a9db700, {{20.0, 321.0}, {992.0, 40.5}}, label: 'Comparison metric'
+                                                  Cell, 0x10a9db5c0, {{20.0, 361.5}, {992.0, 74.0}}
+                                                    Other, 0x10a9db480, {{20.0, 361.5}, {992.0, 74.0}}
+                                                      Other, 0x10a9db340, {{20.0, 361.5}, {992.0, 74.0}}
+                                                    Other, 0x10a9db200, {{20.0, 361.5}, {992.0, 74.0}}
+                                                      Other, 0x10a9db0c0, {{20.0, 361.5}, {992.0, 74.0}}
+                                                        Other, 0x10a9daf80, {{20.0, 361.5}, {992.0, 74.0}}
+                                                          Button, 0x10a9dae40, {{20.0, 361.5}, {992.0, 74.0}}, identifier: 'life-comparison-metric-sleep', label: 'Next-day sleep', Selected
+                                                            StaticText, 0x10a9dad00, {{40.0, 376.5}, {952.0, 44.0}}, label: 'Next-day sleep'
+                                                            Image, 0x10a9dabc0, {{975.5, 391.5}, {14.5, 14.5}}, identifier: 'checkmark', label: 'Selected', Selected
+                                                  Cell, 0x10a9daa80, {{20.0, 435.5}, {992.0, 74.0}}
+                                                    Other, 0x10a9da940, {{20.0, 435.5}, {992.0, 74.0}}
+                                                      Other, 0x10a9da800, {{20.0, 435.5}, {992.0, 74.0}}
+                                                    Other, 0x10767b700, {{20.0, 435.5}, {992.0, 74.0}}
+                                                      Other, 0x107678f00, {{20.0, 435.5}, {992.0, 74.0}}
+                                                        Other, 0x10767b980, {{20.0, 435.5}, {992.0, 74.0}}
+                                                          Button, 0x115253e80, {{20.0, 435.5}, {992.0, 74.0}}, identifier: 'life-comparison-metric-condition', label: 'Next-day condition'
+                                                  Other, 0x115254140, {{40.0, 434.5}, {952.0, 1.0}}
+                                                  Other, 0x115254280, {{-20.0, 527.0}, {1072.0, 2704.5}}
+                                                  Cell, 0x115256300, {{20.0, 527.0}, {992.0, 40.5}}
+                                                    Other, 0x115256940, {{20.0, 527.0}, {992.0, 40.5}}
+                                                    Other, 0x115256800, {{20.0, 527.0}, {992.0, 40.5}}
+                                                      Other, 0x115256580, {{20.0, 527.0}, {992.0, 40.5}}
+                                                        Other, 0x1152566c0, {{20.0, 527.0}, {992.0, 40.5}}
+                                                          StaticText, 0x115257e80, {{20.0, 527.0}, {992.0, 40.5}}, label: 'Last 60 days'
+                                                  Cell, 0x115254000, {{20.0, 567.5}, {992.0, 74.0}}
+                                                    Other, 0x115257d40, {{20.0, 567.5}, {992.0, 74.0}}
+                                                      Other, 0x115257840, {{20.0, 567.5}, {992.0, 74.0}}
+                                                    Other, 0x115257ac0, {{20.0, 567.5}, {992.0, 74.0}}
+                                                      Other, 0x115257c00, {{20.0, 567.5}, {992.0, 74.0}}
+                                                        Other, 0x115257980, {{20.0, 567.5}, {992.0, 74.0}}
+                                                          Button, 0x115256440, {{20.0, 567.5}, {992.0, 74.0}}, identifier: 'life-comparison-view-result', label: 'View comparison'
+                                                            StaticText, 0x115256d00, {{40.0, 594.2}, {130.5, 20.5}}, label: 'View comparison'
+                                                            Image, 0x115257340, {{982.5, 598.5}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                                  Cell, 0x1152575c0, {{20.0, 641.5}, {992.0, 30.0}}
+                                                    Other, 0x1152543c0, {{20.0, 641.5}, {992.0, 30.0}}
+                                                    Other, 0x115256bc0, {{20.0, 641.5}, {992.0, 30.0}}
+                                                      Other, 0x115257480, {{20.0, 641.5}, {992.0, 30.0}}
+                                                        Other, 0x115257700, {{20.0, 641.5}, {992.0, 30.0}}
+                                                          StaticText, 0x115257200, {{20.0, 641.5}, {992.0, 30.0}}, label: 'The comparison needs at least 5 days with a measurement in each group.'
+                                                  Other, 0x115256f80, {{999.0, 204.0}, {30.0, 1140.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                    Other, 0x1152570c0, {{1026.0, 1252.0}, {3.0, 93.5}}
+                                                  Other, 0x115256e40, {{999.0, 204.0}, {30.0, 1140.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                    Other, 0x115256a80, {{1026.0, 1252.0}, {3.0, 93.5}}
+                                        Toolbar, 0x10a9b8000, {{0.0, 96.0}, {1032.0, 1280.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                          Other, 0x10a9b8140, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                Toolbar, 0x10a9b8280, {{0.0, 96.0}, {1032.0, 1280.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                  Other, 0x10a9b83c0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                            Other, 0x10a9b8500, {{0.0, 96.0}, {1032.0, 1280.0}}
+                              Other, 0x10a9b8640, {{0.0, 96.0}, {1032.0, 1280.0}}
+                Other, 0x10a9b8780, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x10a9b88c0, {{0.0, 32.0}, {1032.0, 44.0}}
+                    Button, 0x10a9b8a00, {{321.5, 36.0}, {56.0, 36.0}}, identifier: 'ToggleSideBar', label: 'Toggle sidebar'
+                    Button, 0x10a9b8b40, {{377.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today'
+                      Button, 0x10a9b8c80, {{377.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today'
+                    Button, 0x10a9b8dc0, {{456.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity'
+                      Button, 0x10a9b8f00, {{456.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity'
+                    Button, 0x10a9b9040, {{547.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                      Button, 0x10a9b9180, {{547.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                    Button, 0x10a9b92c0, {{649.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life', Selected
+                      Button, 0x10a9b9400, {{649.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life', Selected
+              Other, 0x10a9b9540, {{0.0, 32.0}, {1032.0, 1324.0}}
+              Other, 0x10a9b9680, {{516.0, 694.0}, {0.0, 0.0}}
+    Window, 0x10a9b97c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10a9b9900, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10a9b9a40, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x1077b7840, pid: 97238, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x10a9b9b80, pid: 97238, label: 'DUNE'
+  }
+)

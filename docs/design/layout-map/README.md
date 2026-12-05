@@ -254,6 +254,8 @@ H05 구현 검증: iPhone·iPad·Duo 접힘·펼침의 기존 검사 5건과 실
 
 2026-11-06 L07: [실제 선택 화면·출처](../full-redesign-map/review/l07-habit-heatmap-2026-11-06/index.html). 관련 메서드·기기 범위다.
 
+2026-12-06 [L10–L13 습관과 다음 날 비교](life-habit-comparison.md)는 L08에서 설정, 결과, 관찰 날짜와 기록 상세로 이어지는 배치 계약이다.
+
 2026-11-06 L08: [실제 선택 화면·출처](../full-redesign-map/review/l08-habit-weekly-report-2026-11-06/index.html). 관련 메서드·기기 범위다.
 
 - [P01 배치 계약](posture-capture-p01.html): 원래 기능·아이콘 보존. native 검증 범위는 전용 실제 갤러리 참조.
