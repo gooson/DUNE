@@ -150,6 +150,8 @@ def check(root, name, context, command, content_only):
         with (store / f"{key}.lock").open("a+b") as lock:
             fcntl.flock(lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
             record = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(record, dict):
+                raise ValueError("verification receipt must be a JSON object")
             if (record.get("status") != "success" or record.get("name") != name
                     or record.get("context") != context or record.get("command") != command
                     or record.get("content_only") is not content_only):
