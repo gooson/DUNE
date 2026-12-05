@@ -204,6 +204,13 @@ def result(path: Path, target: str, selectors: list[str], skips: list[str], exit
     return receipt
 
 
+def same_log_and_result(log: Path, output: Path) -> bool:
+    try:
+        return log.samefile(output)
+    except FileNotFoundError:
+        return log.resolve() == output.resolve()
+
+
 def write_result(path: Path, receipt: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     name = None
@@ -241,6 +248,8 @@ def main() -> int:
             check_plan(args.check_plan, args.only, args.target,
                        smoke_selectors=args.smoke_only, skips=args.skip)
             return 0
+        if args.result_json and same_log_and_result(args.log, args.result_json):
+            raise ValueError("--result-json must refer to a different file than --log")
         receipt = result(args.log, args.target, args.only, args.skip, args.exit_status)
         if args.result_json:
             write_result(args.result_json, receipt)
