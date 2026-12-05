@@ -577,6 +577,41 @@ class LogVerifierTests(unittest.TestCase):
                             self.assertEqual(receipt["status"], "passed")
                             self.assertEqual(receipt["passed_cases"], 2)
 
+    def test_result_json_rejects_input_log_and_aliases(self) -> None:
+        content = (b"Test Case '-[DUNEUITests.ExampleTests testOpen]' passed\n"
+                   b"Executed 1 test, with 0 failures\n")
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            log = base / "input.log"
+            log.write_bytes(content)
+            symlink = base / "symlink.json"
+            symlink.symlink_to(log.name)
+            hardlink = base / "hardlink.json"
+            os.link(log, hardlink)
+            for destination in (log, symlink, hardlink):
+                with self.subTest(destination=destination.name):
+                    run = subprocess.run(
+                        [sys.executable, str(VERIFIER), "--log", str(log),
+                         "--result-json", str(destination)],
+                        text=True, capture_output=True,
+                    )
+                    self.assertEqual(run.returncode, 1, run.stdout + run.stderr)
+                    self.assertIn("--result-json must refer to a different file than --log", run.stderr)
+                    self.assertEqual(log.read_bytes(), content)
+                    self.assertTrue(destination.samefile(log))
+            self.assertTrue(symlink.is_symlink())
+
+    def test_result_json_rejects_same_missing_path(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            log = Path(directory) / "missing.log"
+            run = subprocess.run(
+                [sys.executable, str(VERIFIER), "--log", str(log), "--result-json", str(log)],
+                text=True, capture_output=True,
+            )
+            self.assertEqual(run.returncode, 1, run.stdout + run.stderr)
+            self.assertIn("--result-json must refer to a different file than --log", run.stderr)
+            self.assertFalse(log.exists())
+
     def test_result_json_is_atomic_and_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
