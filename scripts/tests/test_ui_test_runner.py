@@ -733,8 +733,16 @@ class RunnerIntegrationTests(unittest.TestCase):
                 (plan_root / "PartialSmoke.xctestplan").write_text(json.dumps({
                     "testTargets": [{"target": {"name": target}, "selectedTests": [smoke_suite]}],
                 }))
+                second_smoke_suite = ("LifeSmokeTests" if runner == RUNNER
+                                      else "WatchWorkoutStartSmokeTests")
+                (plan_root / f"{second_smoke_suite}.swift").write_text(
+                    f"final class {second_smoke_suite}: XCTestCase {{\n"
+                    "    func testStart() {}\n"
+                    "}\n"
+                )
                 (plan_root / "Mixed.xctestplan").write_text(json.dumps({
-                    "testTargets": [{"target": {"name": target}}],
+                    "testTargets": [{"target": {"name": target},
+                                     "selectedTests": [smoke_suite, second_smoke_suite, "OtherTests"]}],
                 }))
                 smoke = f"{target}/{smoke_suite}"
                 fixture_plan = ["--test-plan", "PartialSmoke"]
@@ -754,6 +762,9 @@ class RunnerIntegrationTests(unittest.TestCase):
                 no_suite_cases = f"skip selectors exclude all tests for requested suite {smoke}"
                 cases.extend([
                     (both_suites, None),
+                    (["--smoke", *mixed_plan], None),
+                    (["--smoke", *mixed_plan, "--skip-testing", smoke], no_suite_cases),
+                    (["--smoke", *mixed_plan, "--skip-testing", f"{smoke}/testSmoke"], no_suite_cases),
                     ([*both_suites, "--skip-testing", smoke], no_suite_cases),
                     ([*both_suites, "--skip-testing", f"{smoke}/testSmoke"], no_suite_cases),
                     ([*mixed_plan, "--only-testing", f"{smoke}/testSmoke", "--only-testing", other,
@@ -774,7 +785,7 @@ class RunnerIntegrationTests(unittest.TestCase):
                                   "--skip-testing", smoke]
                     cases.extend([
                         (smoke_plan, no_cases),
-                        ([*smoke_plan, "--only-testing", automatic_skip], None),
+                        (["--smoke", "--test-plan", "DefaultSkip", "--only-testing", automatic_skip], None),
                     ])
                 for args, error in cases:
                     with self.subTest(args=args):

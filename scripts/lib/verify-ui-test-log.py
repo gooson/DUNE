@@ -116,9 +116,12 @@ def check_plan(path: Path, selectors: list[str], target: str = "DUNEUITests",
         runnable_cases = {case for case in eligible_cases if not any(covers(skip, case) for skip in skips)}
         if not any(covers(selector, case) for selector in requested for case in runnable_cases):
             raise ValueError(f"skip selectors exclude all requested tests in plan {path.stem} for {target}")
-        for selector in selectors:
-            # Result verification requires a passed case for every explicitly requested suite.
-            if selector.count("/") == 1 and not any(covers(selector, case) for case in runnable_cases):
+        eligible_suites = {case.rsplit("/", 1)[0] for case in eligible_cases}
+        runnable_suites = {case.rsplit("/", 1)[0] for case in runnable_cases}
+        excluded_suites = eligible_suites - runnable_suites
+        # Result verification requires a passed case for each requested suite.
+        for selector in requested:
+            if selector in excluded_suites:
                 raise ValueError(f"skip selectors exclude all tests for requested suite {selector} in plan {path.stem}")
 
 
