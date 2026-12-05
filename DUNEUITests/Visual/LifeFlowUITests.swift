@@ -100,8 +100,13 @@ final class LifeFlowUITests: SeededUITestBaseCase {
 
         reveal(quickID).auditTap()
         XCTAssertTrue(element("life-quick-record-result").waitForExistence(timeout: 5))
+        let picker = app.segmentedControls["life-quick-record-result"].firstMatch
+        XCTAssertTrue(picker.buttons["Did not do"].firstMatch.isSelected,
+                      "Reopening the sheet should select the stored negative result")
         capture("L01-Life-journal-check-did-not-do-edit")
-        app.buttons["Not recorded"].firstMatch.auditTap()
+        let unrecorded = picker.buttons["Not recorded"].firstMatch
+        unrecorded.auditTap()
+        XCTAssertTrue(unrecorded.isSelected)
         app.buttons["life-quick-record-save"].firstMatch.auditTap()
         XCTAssertTrue(element("life-quick-record-hero").waitForNonExistence(timeout: 5))
         XCTAssertTrue(reveal(quickID).label.contains("Not recorded"),

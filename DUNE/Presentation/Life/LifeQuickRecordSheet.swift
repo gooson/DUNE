@@ -8,7 +8,7 @@ struct LifeQuickRecordSheet: View {
 
     @Environment(\.dismiss) private var dismiss
     @State private var selectedDate: Date
-    @State private var result: Result = .unrecorded
+    @State private var result: Result
     @State private var entryMode: EntryMode = .add
     @State private var amountInput = ""
     @State private var validationError: String?
@@ -23,7 +23,15 @@ struct LifeQuickRecordSheet: View {
         self.habit = habit
         self.additionalLogs = additionalLogs
         self.onSave = onSave
-        _selectedDate = State(initialValue: Calendar.current.startOfDay(for: initialDate))
+        let calendar = Calendar.current
+        let selectedDay = min(
+            max(calendar.startOfDay(for: initialDate), calendar.startOfDay(for: habit.createdAt)),
+            calendar.startOfDay(for: Date())
+        )
+        _selectedDate = State(initialValue: selectedDay)
+        _result = State(initialValue: Self.recordResult(
+            for: Self.manualLogs(for: habit, including: additionalLogs, on: selectedDay)
+        ))
     }
 
     var body: some View {
@@ -89,10 +97,6 @@ struct LifeQuickRecordSheet: View {
             }
         }
         .presentationDetents([.medium, .large])
-        .onAppear {
-            selectedDate = min(max(selectedDate, earliestDate), latestDate)
-            loadDate()
-        }
         .onChange(of: selectedDate) { _, _ in loadDate() }
         .onChange(of: entryMode) { _, _ in
             amountInput = entryMode == .total ? editableAmount(existingTotal) : ""
@@ -163,11 +167,16 @@ struct LifeQuickRecordSheet: View {
     private var latestDate: Date { Calendar.current.startOfDay(for: Date()) }
 
     private var existingLogs: [HabitLog] {
-        let merged = (habit.logs ?? []) + additionalLogs.filter { $0.habitDefinition?.id == habit.id }
-        let unique = Dictionary(merged.map { ($0.id, $0) }, uniquingKeysWith: { _, last in last })
-        return HabitLogResolution.resolve(Array(unique.values), habitID: habit.id).filter {
-            !$0.isAutoCompleted && Calendar.current.isDate($0.date, inSameDayAs: selectedDate)
+        Self.manualLogs(for: habit, including: additionalLogs, on: selectedDate)
+    }
+
+    private static func manualLogs(for habit: HabitDefinition, including additionalLogs: [HabitLog], on date: Date) -> [HabitLog] {
+        let calendar = Calendar.current
+        let dayLogs = ((habit.logs ?? []) + additionalLogs.filter { $0.habitDefinition?.id == habit.id }).filter {
+            !$0.isAutoCompleted && calendar.isDate($0.date, inSameDayAs: date)
         }
+        let unique = Dictionary(dayLogs.map { ($0.id, $0) }, uniquingKeysWith: { _, last in last })
+        return HabitLogResolution.resolve(Array(unique.values), habitID: habit.id)
     }
 
     private var existingTotal: Double {
@@ -178,14 +187,12 @@ struct LifeQuickRecordSheet: View {
         validationError = nil
         entryMode = .add
         amountInput = ""
-        if existingLogs.contains(where: { $0.memo == HabitLogResolution.notDoneMemo }) {
-            result = .notDone
-        } else if existingLogs.contains(where: { $0.value > 0 }) {
-            result = .done
-        } else {
-            // Daily-total zero is an old deletion marker, not an explicit negative record.
-            result = .unrecorded
-        }
+        result = Self.recordResult(for: existingLogs)
+    }
+
+    private static func recordResult(for logs: [HabitLog]) -> Result {
+        if logs.contains(where: HabitLogResolution.isExplicitlyNotDone) { return .notDone }
+        return logs.contains(where: { $0.value > 0 }) ? .done : .unrecorded
     }
 
     private func formattedAmount(_ value: Double) -> String {
