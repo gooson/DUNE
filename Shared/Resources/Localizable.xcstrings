@@ -929,6 +929,7 @@
       }
     },
     "%@ min · %@ min left" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -939,6 +940,7 @@
       }
     },
     "%@ min · %@ sets" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2755,6 +2757,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld세트"
+          }
+        }
+      }
+    },
+    "%lld sets · %lld reps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld sets · %lld reps"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lldセット · %2$lld回"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld세트 · %2$lld회"
           }
         }
       }
@@ -4808,6 +4833,29 @@
         }
       }
     },
+    "A workout saved from this plan is linked to this date." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A workout saved from this plan is linked to this date."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この予定から開始したワークアウトを保存すると、この日に関連付けられます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 계획에서 시작한 운동을 저장하면 이 날짜에 연결돼요."
+          }
+        }
+      }
+    },
     "Abnormal values are automatically excluded (e.g., 0 or out-of-range values)" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6174,6 +6222,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "모든 세트 완료"
+          }
+        }
+      }
+    },
+    "All Sports" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All Sports"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべての種目"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전체 종목"
           }
         }
       }
@@ -10971,7 +11042,7 @@
       }
     },
     "Cardio Metrics" : {
-
+      "extractionState" : "manual"
     },
     "Cardio PR: Based on pace/distance/time/calories/elevation" : {
       "extractionState" : "manual",
@@ -13268,6 +13339,29 @@
         }
       }
     },
+    "Completed on another day" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Completed on another day"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "別の日に完了したワークアウト"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다른 날 완료한 운동"
+          }
+        }
+      }
+    },
     "Completed practices" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14577,6 +14671,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "심박수 데이터를 불러올 수 없습니다"
+          }
+        }
+      }
+    },
+    "Could not load recorded workouts." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not load recorded workouts."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウト記録を読み込めません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 기록을 불러올 수 없어요."
           }
         }
       }
@@ -26985,7 +27102,7 @@
       }
     },
     "Interval %@" : {
-
+      "extractionState" : "manual"
     },
     "Interval %lld" : {
       "extractionState" : "manual",
@@ -27775,7 +27892,7 @@
       }
     },
     "Lap %@" : {
-
+      "extractionState" : "manual"
     },
     "Lap %lld" : {
       "extractionState" : "manual",
@@ -29441,6 +29558,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple 건강에 연결됨"
+          }
+        }
+      }
+    },
+    "Linked to Plan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linked to Plan"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "予定に関連付けたワークアウト"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계획에 연결된 운동"
+          }
+        }
+      }
+    },
+    "Linked workout unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linked workout unavailable"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "関連付けたワークアウト記録が見つかりません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연결된 운동 기록을 찾을 수 없어요."
           }
         }
       }
@@ -31917,6 +32080,29 @@
         }
       }
     },
+    "Month View" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Month View"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "月表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "월간 보기"
+          }
+        }
+      }
+    },
     "Monthly" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -33306,6 +33492,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "翌月"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다음 달"
+          }
+        }
+      }
+    },
+    "Next Month" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next Month"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次の月"
           }
         },
         "ko" : {
@@ -34865,6 +35074,29 @@
         }
       }
     },
+    "No recorded workouts on this day." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No recorded workouts on this day."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この日のワークアウト記録はありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이날 기록한 운동이 없어요."
+          }
+        }
+      }
+    },
     "No Records" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -35549,6 +35781,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동 기록 없음"
+          }
+        }
+      }
+    },
+    "No workouts match this sport." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No workouts match this sport."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この種目のワークアウト記録はありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 종목으로 기록한 운동이 없어요."
           }
         }
       }
@@ -37170,6 +37425,52 @@
         }
       }
     },
+    "Other Recorded Workouts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other Recorded Workouts"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "その他のワークアウト記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "별도 운동"
+          }
+        }
+      }
+    },
+    "Other Sports" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other Sports"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "その他の種目"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기타 종목"
+          }
+        }
+      }
+    },
     "Outdoor" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -38501,6 +38802,29 @@
         }
       }
     },
+    "Planned" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planned"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "予定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "예정"
+          }
+        }
+      }
+    },
     "Planned reps: %@" : {
       "extractionState" : "manual"
     },
@@ -39489,6 +39813,29 @@
     "Previous month" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前の月"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 달"
+          }
+        }
+      }
+    },
+    "Previous Month" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previous Month"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -41741,6 +42088,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동 기록일"
+          }
+        }
+      }
+    },
+    "Recorded Workouts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recorded Workouts"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウト記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 기록"
           }
         }
       }
@@ -49541,7 +49911,7 @@
       }
     },
     "Split %@" : {
-
+      "extractionState" : "manual"
     },
     "Split %lld" : {
       "extractionState" : "manual",
@@ -49630,6 +50000,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "음성 응답"
+          }
+        }
+      }
+    },
+    "Sport" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sport"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "種目"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "종목"
           }
         }
       }
@@ -49853,6 +50246,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "계단 오르기"
+          }
+        }
+      }
+    },
+    "Stairs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stairs"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "階段"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계단"
           }
         }
       }
@@ -59057,6 +59473,29 @@
         }
       }
     },
+    "Week View" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Week View"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "週表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "주간 보기"
+          }
+        }
+      }
+    },
     "Week Warrior" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -60409,6 +60848,29 @@
         }
       }
     },
+    "Workout Calendar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Workout Calendar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "トレーニングカレンダー"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "훈련 캘린더"
+          }
+        }
+      }
+    },
     "Workout Challenges" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -61260,7 +61722,7 @@
       }
     },
     "Workouts" : {
-
+      "extractionState" : "manual"
     },
     "Workouts · %lld    Sets · %lld" : {
       "extractionState" : "manual",
@@ -61321,6 +61783,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "파일에 담긴 운동"
+          }
+        }
+      }
+    },
+    "Workouts recorded on this rest day still appear in the calendar." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Workouts recorded on this rest day still appear in the calendar."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休養日に記録したワークアウトもこの日に表示されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "휴식일에 기록한 운동도 이 날짜에 표시돼요."
           }
         }
       }

@@ -1,0 +1,214 @@
+Optional(Attributes: Application, 0x108bfb840, pid: 39979, label: 'DUNE'
+Element subtree:
+ →Application, 0x108bfb840, pid: 39979, label: 'DUNE'
+    Window (Main), 0x108bfb980, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x108bfbac0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x108bfbc00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x108bfbd40, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x108bfbe80, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10852f700, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10852cb40, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10852f5c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10852f340, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10852f480, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10852ebc0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x10852ed00, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10852e300, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x10852ef80, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Workout Calendar'
+                              Button, 0x10852c3c0, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Workout Menu'
+                              StaticText, 0x10852dcc0, {{129.3, 73.7}, {143.0, 20.7}}, label: 'Workout Calendar'
+                            Other, 0x10852ee40, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10852da40, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x10852db80, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x10852f200, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Image, 0x10852d7c0, {{-35.3, 0.0}, {472.7, 874.0}}
+                                    Other, 0x10852c280, {{0.0, 0.0}, {402.0, 189.0}}
+                                    ScrollView, 0x10852e440, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'weekly-plan-template-list'
+                                      Other, 0x10852c8c0, {{0.0, -0.0}, {402.0, 874.0}}
+                                        Other, 0x10852c780, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x10852ca00, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x10852f980, {{0.0, -0.0}, {402.0, 874.0}}
+                                        Other, 0x10852c640, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x10852fc00, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x10852fd40, {{0.0, 89.7}, {402.0, 1592.3}}
+                                        Button, 0x10852fe80, {{16.0, 105.7}, {44.0, 44.0}}, identifier: 'calendar-previous-period', label: 'Previous Month'
+                                        StaticText, 0x10852cdc0, {{136.5, 117.5}, {129.0, 20.3}}, identifier: 'weekly-workout-plan', label: 'December 2026'
+                                        Button, 0x10852cc80, {{342.0, 105.7}, {44.0, 44.0}}, identifier: 'calendar-next-period', label: 'Next Month'
+                                        Button, 0x10852cf00, {{273.3, 157.7}, {112.7, 44.0}}, identifier: 'calendar-month-toggle', label: 'Week View'
+                                          StaticText, 0x10852fac0, {{273.3, 157.7}, {112.7, 44.0}}, label: 'Week View'
+                                          Image, 0x10852f840, {{275.3, 172.3}, {16.7, 15.3}}, identifier: 'calendar', label: 'Calendar'
+                                        Other, 0x10852d2c0, {{16.0, 209.7}, {370.0, 234.3}}, identifier: 'calendar-month-grid'
+                                          StaticText, 0x10852d040, {{38.4, 209.7}, {8.0, 14.3}}, label: 'S'
+                                          StaticText, 0x10852f0c0, {{89.8, 209.7}, {11.0, 14.3}}, label: 'M'
+                                          StaticText, 0x10852d180, {{144.1, 209.7}, {8.0, 14.3}}, label: 'T'
+                                          StaticText, 0x107e66580, {{195.0, 209.7}, {12.0, 14.3}}, label: 'W'
+                                          StaticText, 0x107e65180, {{249.9, 209.7}, {8.0, 14.3}}, label: 'T'
+                                          StaticText, 0x107e64500, {{303.0, 209.7}, {7.3, 14.3}}, label: 'F'
+                                          StaticText, 0x107e66300, {{355.6, 209.7}, {8.0, 14.3}}, label: 'S'
+                                          Button, 0x107e64a00, {{121.7, 224.0}, {53.0, 44.0}}, identifier: 'weekly-plan-day-2026-12-1', label: 'Tuesday, December 1, 2026', value: Completed, Selected
+                                            StaticText, 0x107e65900, {{121.7, 224.0}, {53.0, 44.0}}, label: '1'
+                                            Image, 0x107e67c00, {{144.0, 253.3}, {8.3, 8.0}}, identifier: 'checkmark', label: 'Selected', Selected
+                                          Button, 0x107e65cc0, {{174.7, 224.0}, {52.7, 44.0}}, identifier: 'weekly-plan-day-2026-12-2', label: 'Wednesday, December 2, 2026'
+                                          Button, 0x107e65a40, {{227.3, 224.0}, {53.0, 44.0}}, identifier: 'weekly-plan-day-2026-12-3', label: 'Thursday, December 3, 2026', value: Completed, Selected
+                                            StaticText, 0x107e657c0, {{248.7, 229.8}, {10.3, 20.3}}, label: '3'
+                                            Image, 0x107e652c0, {{249.7, 253.3}, {8.3, 8.0}}, identifier: 'checkmark', label: 'Selected', Selected
+                                          Button, 0x107e64b40, {{280.3, 224.0}, {52.7, 44.0}}, identifier: 'weekly-plan-day-2026-12-4', label: 'Friday, December 4, 2026', value: Completed, Rest Day, Selected
+                                            StaticText, 0x107e66080, {{301.4, 229.8}, {10.7, 20.3}}, label: '4'
+                                            Image, 0x107e675c0, {{296.3, 253.0}, {8.3, 8.0}}, identifier: 'checkmark', label: 'Selected', Selected
+                                            Image, 0x107e65f40, {{308.3, 252.3}, {9.3, 9.3}}, identifier: 'moon.fill', label: 'Do Not Disturb'
+                                          Button, 0x107e66e40, {{333.0, 224.0}, {53.0, 44.0}}, identifier: 'weekly-plan-day-2026-12-5', label: 'Saturday, December 5, 2026', value: Planned, Completed, Selected
+                                            StaticText, 0x107e66d00, {{354.1, 229.8}, {11.0, 20.3}}, label: '5'
+                                            Image, 0x107e64dc0, {{348.7, 252.3}, {9.3, 9.3}}, identifier: 'circle', label: 'Circle'
+                                            Image, 0x107e65540, {{361.7, 253.0}, {8.3, 8.0}}, identifier: 'checkmark', label: 'Selected', Selected
+                                          Button, 0x107e64c80, {{16.0, 268.0}, {53.0, 44.0}}, identifier: 'weekly-plan-day-2026-12-6', label: 'Sunday, December 6, 2026'
+                                          Button, 0x107e67340, {{69.0, 268.0}, {52.7, 44.0}}, identifier: 'weekly-plan-day-2026-12-7', label: 'Monday, December 7, 2026'
+                                          Button, 0x107e67200, {{121.7, 268.0}, {53.0, 44.0}}, identifier: 'weekly-plan-day-2026-12-8', label: 'Tuesday, December 8, 2026'
+                                          Button, 0x107e643c0, {{174.7, 268.0}, {52.7, 44.0}}, identifier: 'weekly-plan-day-2026-12-9', label: 'Wednesday, December 9, 2026'
+                                          Button, 0x107e65400, {{227.3, 268.0}, {53.0, 44.0}}, identifier: 'weekly-plan-day-2026-12-10', label: 'Thursday, December 10, 2026'
+                                          Button, 0x107e670c0, {{280.3, 268.0}, {52.7, 44.0}}, identifier: 'weekly-plan-day-2026-12-11', label: 'Friday, December 11, 2026'
+                                          Button, 0x107e66f80, {{333.0, 268.0}, {53.0, 44.0}}, identifier: 'weekly-plan-day-2026-12-12', label: 'Saturday, December 12, 2026'
+                                          Button, 0x107e67ac0, {{16.0, 312.0}, {53.0, 44.0}}, identifier: 'weekly-plan-day-2026-12-13', label: 'Sunday, December 13, 2026'
+                                          Button, 0x107e65e00, {{69.0, 312.0}, {52.7, 44.0}}, identifier: 'weekly-plan-day-2026-12-14', label: 'Monday, December 14, 2026'
+                                          Button, 0x107e64140, {{121.7, 312.0}, {53.0, 44.0}}, identifier: 'weekly-plan-day-2026-12-15', label: 'Tuesday, December 15, 2026'
+                                          Button, 0x107e67e80, {{174.7, 312.0}, {52.7, 44.0}}, identifier: 'weekly-plan-day-2026-12-16', label: 'Wednesday, December 16, 2026'
+                                          Button, 0x107e661c0, {{227.3, 312.0}, {53.0, 44.0}}, identifier: 'weekly-plan-day-2026-12-17', label: 'Thursday, December 17, 2026'
+                                          Button, 0x107e64280, {{280.3, 312.0}, {52.7, 44.0}}, identifier: 'weekly-plan-day-2026-12-18', label: 'Friday, December 18, 2026'
+                                          Button, 0x107e64780, {{333.0, 312.0}, {53.0, 44.0}}, identifier: 'weekly-plan-day-2026-12-19', label: 'Saturday, December 19, 2026'
+                                          Button, 0x107e66800, {{16.0, 356.0}, {53.0, 44.0}}, identifier: 'weekly-plan-day-2026-12-20', label: 'Sunday, December 20, 2026'
+                                          Button, 0x107e67d40, {{69.0, 356.0}, {52.7, 44.0}}, identifier: 'weekly-plan-day-2026-12-21', label: 'Monday, December 21, 2026'
+                                          Button, 0x107e67700, {{121.7, 356.0}, {53.0, 44.0}}, identifier: 'weekly-plan-day-2026-12-22', label: 'Tuesday, December 22, 2026'
+                                          Button, 0x107e66940, {{174.7, 356.0}, {52.7, 44.0}}, identifier: 'weekly-plan-day-2026-12-23', label: 'Wednesday, December 23, 2026'
+                                          Button, 0x107e64f00, {{227.3, 356.0}, {53.0, 44.0}}, identifier: 'weekly-plan-day-2026-12-24', label: 'Thursday, December 24, 2026'
+                                          Button, 0x107e666c0, {{280.3, 356.0}, {52.7, 44.0}}, identifier: 'weekly-plan-day-2026-12-25', label: 'Friday, December 25, 2026'
+                                          Button, 0x107e648c0, {{333.0, 356.0}, {53.0, 44.0}}, identifier: 'weekly-plan-day-2026-12-26', label: 'Saturday, December 26, 2026'
+                                          Button, 0x107e67980, {{16.0, 400.0}, {53.0, 44.0}}, identifier: 'weekly-plan-day-2026-12-27', label: 'Sunday, December 27, 2026'
+                                          Button, 0x107e65040, {{69.0, 400.0}, {52.7, 44.0}}, identifier: 'weekly-plan-day-2026-12-28', label: 'Monday, December 28, 2026'
+                                          Button, 0x107e64640, {{121.7, 400.0}, {53.0, 44.0}}, identifier: 'weekly-plan-day-2026-12-29', label: 'Tuesday, December 29, 2026'
+                                          Button, 0x107e66440, {{174.7, 400.0}, {52.7, 44.0}}, identifier: 'weekly-plan-day-2026-12-30', label: 'Wednesday, December 30, 2026'
+                                          Button, 0x107a9fac0, {{227.3, 400.0}, {53.0, 44.0}}, identifier: 'weekly-plan-day-2026-12-31', label: 'Thursday, December 31, 2026'
+                                        StaticText, 0x107a9f480, {{16.0, 441.0}, {227.7, 20.3}}, identifier: 'calendar-selected-date', label: 'Saturday, December 5, 2026'
+                                        Button, 0x107a9ebc0, {{16.0, 473.3}, {370.0, 44.0}}, identifier: 'workout-calendar-completed-A1500000-0000-4000-8000-000000000001', label: 'Codex Strength Starter, Completed', Selected
+                                          Image, 0x107a9ed00, {{17.3, 478.3}, {17.0, 17.0}}, identifier: 'checkmark.circle.fill', label: 'Selected', Selected
+                                          StaticText, 0x107a9e940, {{43.7, 477.0}, {184.3, 20.3}}, label: 'Codex Strength Starter'
+                                          Image, 0x107a9e440, {{379.3, 478.0}, {6.0, 10.3}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x107a9e800, {{43.7, 499.3}, {62.0, 14.3}}, label: 'Completed'
+                                        Button, 0x107a9e580, {{16.0, 529.3}, {138.0, 20.3}}, identifier: 'weekly-plan-remove', label: 'Remove from Plan'
+                                        Button, 0x107a9ea80, {{16.0, 561.7}, {370.0, 44.0}}, identifier: 'workout-calendar-entry-detail-A1500000-0000-4000-8000-000000000002', label: 'Stair intervals, Planned'
+                                          Image, 0x107a9f200, {{18.0, 566.7}, {14.0, 21.3}}, identifier: 'list.clipboard', label: 'List On A Clipboard'
+                                          StaticText, 0x107a9ee40, {{42.0, 565.3}, {109.7, 20.3}}, label: 'Stair intervals'
+                                          Image, 0x107a9f5c0, {{379.3, 566.3}, {6.0, 10.3}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x107a9de00, {{42.0, 587.7}, {45.7, 14.3}}, label: 'Planned'
+                                        Button, 0x107a9cdc0, {{16.0, 617.7}, {138.0, 20.3}}, identifier: 'weekly-plan-remove', label: 'Remove from Plan'
+                                        Button, 0x107a9e300, {{16.0, 650.0}, {370.0, 44.0}}, identifier: 'workout-calendar-entry-detail-A1500000-0000-4000-8000-000000000003', label: 'Easy walk, Planned'
+                                          Image, 0x107a9f700, {{18.0, 655.0}, {14.0, 21.3}}, identifier: 'list.clipboard', label: 'List On A Clipboard'
+                                          StaticText, 0x107a9df40, {{42.0, 653.7}, {78.0, 20.3}}, label: 'Easy walk'
+                                          Image, 0x107a9f980, {{379.3, 654.7}, {6.0, 10.3}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x107a9ef80, {{42.0, 676.0}, {45.7, 14.3}}, label: 'Planned'
+                                        Button, 0x107a9e6c0, {{16.0, 706.0}, {138.0, 20.3}}, identifier: 'weekly-plan-remove', label: 'Remove from Plan'
+                                        Other, 0x107a9f0c0, {{16.0, 738.3}, {185.3, 290.7}}, identifier: 'workout-calendar-actuals'
+                                          StaticText, 0x104a93700, {{16.0, 738.3}, {156.7, 20.3}}, label: 'Recorded Workouts'
+                                          Button, 0x104a93340, {{16.0, 766.7}, {113.7, 34.3}}, identifier: 'workout-calendar-sport-filter', label: 'Sport, All Sports'
+                                            StaticText, 0x104a93840, {{28.0, 773.7}, {73.3, 20.3}}, label: 'All Sports'
+                                          StaticText, 0x104a930c0, {{16.0, 809.0}, {100.3, 18.0}}, label: 'Linked to Plan'
+                                          Button, 0x104a93480, {{18.0, 835.0}, {170.3, 50.7}}, identifier: 'workout-calendar-actual-record-A1500000-0000-4000-8000-000000000011', label: '바벨 벤치프레스, Dec 5, 2026 at 10:00 AM, 30 min, 3 sets'
+                                            StaticText, 0x104a92f80, {{49.0, 835.0}, {95.0, 18.0}}, label: '바벨 벤치프레스'
+                                            Image, 0x10854b340, {{18.0, 854.3}, {21.0, 12.3}}, identifier: 'dumbbell.fill', label: 'Dumbbell Weight, Filled'
+                                            StaticText, 0x10854b480, {{49.0, 855.0}, {139.3, 14.3}}, label: 'Dec 5, 2026 at 10:00 AM'
+                                            StaticText, 0x10854b700, {{49.0, 871.3}, {39.0, 14.3}}, label: '30 min'
+                                            StaticText, 0x10854b840, {{92.0, 871.3}, {34.7, 14.3}}, label: '3 sets'
+                                          StaticText, 0x10854b980, {{16.0, 893.7}, {185.3, 18.0}}, label: 'Other Recorded Workouts'
+                                          Button, 0x10854bac0, {{18.0, 919.7}, {157.7, 50.7}}, identifier: 'workout-calendar-actual-record-A1500000-0000-4000-8000-000000000012', label: '달리기, Dec 5, 2026 at 3:00 PM, 40 min'
+                                            StaticText, 0x10854bc00, {{42.3, 919.7}, {39.0, 18.0}}, label: '달리기'
+                                            Image, 0x10854bd40, {{18.0, 936.0}, {14.3, 18.3}}, identifier: 'figure.run', label: 'Running'
+                                            StaticText, 0x10854be80, {{42.3, 939.7}, {133.3, 14.3}}, label: 'Dec 5, 2026 at 3:00 PM'
+                                            StaticText, 0x10854b5c0, {{42.3, 956.0}, {39.3, 14.3}}, label: '40 min'
+                                          Button, 0x108549cc0, {{18.0, 978.3}, {170.0, 50.7}}, identifier: 'workout-calendar-actual-record-263FFBD9-E0F2-4938-A681-9451C6873142', label: '바벨 벤치프레스, Dec 5, 2026 at 12:00 AM, 30 min, 3 sets'
+                                            StaticText, 0x108549e00, {{49.0, 978.3}, {95.0, 18.0}}, label: '바벨 벤치프레스'
+                                            Image, 0x108548640, {{18.0, 997.7}, {21.0, 12.3}}, identifier: 'dumbbell.fill', label: 'Dumbbell Weight, Filled'
+                                            StaticText, 0x108548780, {{49.0, 998.3}, {139.0, 14.3}}, label: 'Dec 5, 2026 at 12:00 AM'
+                                            StaticText, 0x108bf7980, {{49.0, 1014.7}, {39.0, 14.3}}, label: '30 min'
+                                            StaticText, 0x108bf6f80, {{92.0, 1014.7}, {34.7, 14.3}}, label: '3 sets'
+                                        Button, 0x108bf5f40, {{16.0, 1053.3}, {97.3, 20.3}}, identifier: 'weekly-plan-rest-toggle', label: 'Set Rest Day'
+                                        StaticText, 0x108bf6a80, {{16.0, 1085.7}, {114.3, 20.3}}, label: 'Add a workout'
+                                        Button, 0x108bf6580, {{16.0, 1118.0}, {370.0, 44.0}}, identifier: 'weekly-plan-routine-run60', label: 'Endurance run · 60 min'
+                                          StaticText, 0x108bf6800, {{16.0, 1118.0}, {370.0, 44.0}}, label: 'Endurance run · 60 min'
+                                          Image, 0x108bf7ac0, {{17.3, 1131.7}, {17.0, 17.0}}, identifier: 'plus.circle', label: 'Add'
+                                        Button, 0x108bf7c00, {{16.0, 1174.0}, {370.0, 44.0}}, identifier: 'weekly-plan-routine-strength45', label: 'Lower-body strength · 45 min'
+                                          StaticText, 0x108bf5b80, {{16.0, 1174.0}, {370.0, 44.0}}, label: 'Lower-body strength · 45 min'
+                                          Image, 0x108bf70c0, {{17.3, 1187.7}, {17.0, 17.0}}, identifier: 'plus.circle', label: 'Add'
+                                        Button, 0x108bf66c0, {{16.0, 1230.0}, {370.0, 44.0}}, identifier: 'weekly-plan-routine-run40', label: 'Endurance run · 40 min'
+                                          StaticText, 0x108bf5cc0, {{16.0, 1230.0}, {370.0, 44.0}}, label: 'Endurance run · 40 min'
+                                          Image, 0x108bf6940, {{17.3, 1243.7}, {17.0, 17.0}}, identifier: 'plus.circle', label: 'Add'
+                                        Button, 0x108bf7840, {{16.0, 1286.0}, {370.0, 44.0}}, identifier: 'weekly-plan-routine-strength30', label: 'Full-body strength · 30 min'
+                                          StaticText, 0x108bf7200, {{16.0, 1286.0}, {370.0, 44.0}}, label: 'Full-body strength · 30 min'
+                                          Image, 0x108bf7700, {{17.3, 1299.7}, {17.0, 17.0}}, identifier: 'plus.circle', label: 'Add'
+                                        Button, 0x108bf7340, {{16.0, 1342.0}, {370.0, 44.0}}, identifier: 'weekly-plan-routine-stair25', label: 'Stair intervals · 25 min'
+                                          StaticText, 0x108bf75c0, {{16.0, 1342.0}, {370.0, 44.0}}, label: 'Stair intervals · 25 min'
+                                          Image, 0x108bf7480, {{17.3, 1355.7}, {17.0, 17.0}}, identifier: 'plus.circle', label: 'Add'
+                                        Button, 0x108bf7e80, {{16.0, 1398.0}, {370.0, 44.0}}, identifier: 'weekly-plan-routine-stair20', label: 'Stair intervals · 20 min'
+                                          StaticText, 0x108bf6440, {{16.0, 1398.0}, {370.0, 44.0}}, label: 'Stair intervals · 20 min'
+                                          Image, 0x108bf6300, {{17.3, 1411.7}, {17.0, 17.0}}, identifier: 'plus.circle', label: 'Add'
+                                        Button, 0x108bf6d00, {{16.0, 1454.0}, {370.0, 44.0}}, identifier: 'weekly-plan-routine-run15', label: 'Easy run · 15 min'
+                                          StaticText, 0x108bf6080, {{16.0, 1454.0}, {370.0, 44.0}}, label: 'Easy run · 15 min'
+                                          Image, 0x108bfc000, {{17.3, 1467.7}, {17.0, 17.0}}, identifier: 'plus.circle', label: 'Add'
+                                        Button, 0x108bfc140, {{16.0, 1510.0}, {370.0, 44.0}}, identifier: 'weekly-plan-routine-walk5', label: 'Easy walk · 5 min'
+                                          StaticText, 0x108bfc280, {{16.0, 1510.0}, {370.0, 44.0}}, label: 'Easy walk · 5 min'
+                                          Image, 0x108bfc3c0, {{17.3, 1523.7}, {17.0, 17.0}}, identifier: 'plus.circle', label: 'Add'
+                                        Button, 0x108bfc500, {{16.0, 1566.0}, {370.0, 44.0}}, identifier: 'weekly-plan-template-33333333-3333-4333-8333-333333333333', label: 'Codex Circuit Builder'
+                                          StaticText, 0x108bfc640, {{16.0, 1566.0}, {370.0, 44.0}}, label: 'Codex Circuit Builder'
+                                          Image, 0x108bfc780, {{17.3, 1579.7}, {17.0, 17.0}}, identifier: 'plus.circle', label: 'Add'
+                                        Button, 0x108bfc8c0, {{16.0, 1622.0}, {370.0, 44.0}}, identifier: 'weekly-plan-template-22222222-2222-4222-8222-222222222222', label: 'Codex Strength Starter'
+                                          StaticText, 0x108bfca00, {{16.0, 1622.0}, {370.0, 44.0}}, label: 'Codex Strength Starter'
+                                          Image, 0x108bfcb40, {{17.3, 1635.7}, {17.0, 17.0}}, identifier: 'plus.circle', label: 'Add'
+                                      Other, 0x108bfcc80, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 3 pages', value: 3%
+                                        Other, 0x108bfcdc0, {{396.0, 129.7}, {3.0, 354.0}}
+                                      Other, 0x108bfcf00, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 3 pages', value: 3%
+                                        Other, 0x108bfd040, {{396.0, 129.7}, {3.0, 354.0}}
+                            Toolbar, 0x108bfd180, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x108bfd2c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x108bfd400, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x108bfd540, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x108bfd680, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x108bfd7c0, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x108bfd900, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x108bfda40, {{21.0, 791.0}, {95.0, 54.0}}
+                          Other, 0x108bfdb80, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x108bfdcc0, {{25.0, 795.0}, {95.0, 54.0}}, identifier: 'tab-today', label: 'Today'
+                              Image, 0x108bfde00, {{60.0, 798.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: 'Heart on a text clipboard, filled'
+                            Button, 0x108bfdf40, {{110.7, 795.0}, {95.0, 54.0}}, identifier: 'tab-activity', label: 'Activity', Selected
+                              Image, 0x108bfe080, {{146.7, 799.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: 'Flame'
+                            Button, 0x108bfe1c0, {{196.3, 795.0}, {95.0, 54.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                              Image, 0x108bfe300, {{229.7, 802.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: 'Leaf'
+                            Button, 0x108bfe440, {{282.0, 795.0}, {95.0, 54.0}}, identifier: 'tab-life', label: 'Life'
+                              Image, 0x108bfe580, {{313.7, 801.3}, {32.0, 27.3}}, identifier: 'checklist', label: 'Checklist with checkmarks'
+                          Other, 0x108bfe6c0, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x108bfe800, {{110.7, 795.0}, {95.0, 54.0}}
+                            Other, 0x108bfe940, {{110.7, 795.0}, {95.0, 54.0}}
+                              Other, 0x108bfea80, {{110.7, 795.0}, {95.0, 54.0}}
+                              Other, 0x108bfebc0, {{110.7, 795.0}, {95.0, 54.0}}
+                                Other, 0x108bfed00, {{110.7, 795.0}, {95.0, 54.0}}
+                                  Other, 0x108bfee40, {{110.7, 795.0}, {95.0, 54.0}}
+                                    Other, 0x108bfef80, {{110.7, 795.0}, {95.0, 54.0}}
+                                  Other, 0x108bff0c0, {{110.7, 795.0}, {95.0, 54.0}}
+                                Other, 0x108bff200, {{110.7, 795.0}, {95.0, 54.0}}
+                    Other, 0x108bff340, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x108bff480, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x108bff5c0, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x108bff700, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x108bff840, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x108bff980, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x108bffac0, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x108bffc00, {{0.0, 791.0}, {402.0, 83.0}}
+              Other, 0x108bffd40, {{0.0, 62.0}, {402.0, 778.0}}
+              Other, 0x108bffe80, {{201.0, 451.0}, {0.0, 0.0}}
+    Window, 0x1134c0000, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1134c0140, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1134c0280, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x108bfb840, pid: 39979, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x1134c03c0, pid: 39979, label: 'DUNE'
+  }
+)

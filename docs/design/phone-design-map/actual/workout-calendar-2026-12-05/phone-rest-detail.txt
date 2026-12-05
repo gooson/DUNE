@@ -1,0 +1,104 @@
+Optional(Attributes: Application, 0x113bd2800, pid: 39979, label: 'DUNE'
+Element subtree:
+ →Application, 0x113bd2800, pid: 39979, label: 'DUNE'
+    Window (Main), 0x113bd2940, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x113bd2a80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x113bd2bc0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x113bd2d00, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x113bd2e40, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x113bd2f80, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x113bd30c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x113bd3200, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x113bd3340, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x113bd3480, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x113bd35c0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x113bd3700, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x113bd2300, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x113bd2440, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Rest day'
+                              Button, 0x113bd2580, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Workout Calendar'
+                              StaticText, 0x113bd3980, {{166.7, 73.7}, {68.7, 20.7}}, label: 'Rest day'
+                            Other, 0x113bd3ac0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x113bd3d40, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x113bd3e80, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x113bd1cc0, {{0.0, 0.0}, {402.0, 874.0}}
+                                    ScrollView, 0x113bd1e00, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x113bd1f40, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x113bd1b80, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x113bd26c0, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x113bd0000, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x113bd17c0, {{0.0, 116.0}, {402.0, 383.3}}
+                                        StaticText, 0x113bd1900, {{16.0, 132.0}, {206.0, 20.3}}, label: 'Friday, December 4, 2026'
+                                        StaticText, 0x113bd1a40, {{16.0, 164.3}, {358.3, 42.3}}, label: 'Workouts recorded on this rest day still appear in the calendar.'
+                                        Other, 0x113bd2080, {{16.0, 218.7}, {185.3, 264.7}}, identifier: 'workout-calendar-actuals'
+                                          StaticText, 0x113bd21c0, {{16.0, 218.7}, {156.7, 20.3}}, label: 'Recorded Workouts'
+                                          Button, 0x113bd3c00, {{16.0, 247.0}, {113.7, 34.3}}, identifier: 'workout-calendar-sport-filter', label: 'Sport, All Sports'
+                                            StaticText, 0x113917ac0, {{28.0, 254.0}, {73.3, 20.3}}, label: 'All Sports'
+                                          StaticText, 0x113917e80, {{16.0, 289.3}, {185.3, 18.0}}, label: 'Other Recorded Workouts'
+                                          Button, 0x113917c00, {{18.0, 315.3}, {156.0, 50.7}}, identifier: 'workout-calendar-actual-health-mock-workout-running-tempo', label: 'Tempo Run, Dec 4, 2026 at 3:41 PM, 48 min'
+                                            StaticText, 0x113917d40, {{42.3, 315.3}, {79.0, 18.0}}, label: 'Tempo Run'
+                                            Image, 0x113b43c00, {{18.0, 331.7}, {14.3, 18.3}}, identifier: 'figure.run', label: 'Running'
+                                            StaticText, 0x113b43d40, {{42.3, 335.3}, {131.7, 14.3}}, label: 'Dec 4, 2026 at 3:41 PM'
+                                            StaticText, 0x113b43e80, {{42.3, 351.7}, {39.3, 14.3}}, label: '48 min'
+                                          Button, 0x108bfbe80, {{18.0, 374.0}, {162.7, 50.7}}, identifier: 'workout-calendar-actual-record-A1500000-0000-4000-8000-000000000013', label: '컨벤셔널 데드리프트, Dec 4, 2026 at 1:00 PM, 20 min'
+                                            StaticText, 0x108bfb980, {{49.0, 374.0}, {120.7, 18.0}}, label: '컨벤셔널 데드리프트'
+                                            Image, 0x108bfbac0, {{18.0, 393.3}, {21.0, 12.3}}, identifier: 'dumbbell.fill', label: 'Dumbbell Weight, Filled'
+                                            StaticText, 0x108bfbd40, {{49.0, 394.0}, {131.7, 14.3}}, label: 'Dec 4, 2026 at 1:00 PM'
+                                            StaticText, 0x108bfb840, {{49.0, 410.3}, {38.7, 14.3}}, label: '20 min'
+                                          Button, 0x108bfbc00, {{18.0, 432.7}, {170.3, 50.7}}, identifier: 'workout-calendar-actual-record-D09FE524-7CB9-44FA-9D29-6A08BEE2C740', label: '바벨 스쿼트, Dec 4, 2026 at 12:00 AM, 40 min, 3 sets'
+                                            StaticText, 0x10852e440, {{49.0, 432.7}, {69.0, 18.0}}, label: '바벨 스쿼트'
+                                            Image, 0x10852f0c0, {{18.0, 451.7}, {21.0, 12.3}}, identifier: 'dumbbell.fill', label: 'Dumbbell Weight, Filled'
+                                            StaticText, 0x10852fd40, {{49.0, 452.7}, {139.3, 14.3}}, label: 'Dec 4, 2026 at 12:00 AM'
+                                            StaticText, 0x10852d7c0, {{49.0, 469.0}, {39.3, 14.3}}, label: '40 min'
+                                            StaticText, 0x10852ca00, {{92.3, 469.0}, {34.7, 14.3}}, label: '3 sets'
+                                      Other, 0x10852d180, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x10852c3c0, {{396.0, 410.7}, {3.0, 377.3}}
+                                      Other, 0x10852ef80, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x10852c780, {{396.0, 410.7}, {3.0, 377.3}}
+                            Toolbar, 0x10852fc00, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x10852c280, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10852c8c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10852f980, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x10852c640, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x10852cf00, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x10852f840, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x10852cc80, {{21.0, 791.0}, {95.0, 54.0}}
+                          Other, 0x10852cdc0, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x10852db80, {{25.0, 795.0}, {95.0, 54.0}}, identifier: 'tab-today', label: 'Today'
+                              Image, 0x10852fac0, {{60.0, 798.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: 'Heart on a text clipboard, filled'
+                            Button, 0x10852d040, {{110.7, 795.0}, {95.0, 54.0}}, identifier: 'tab-activity', label: 'Activity', Selected
+                              Image, 0x10852da40, {{146.7, 799.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: 'Flame'
+                            Button, 0x10852f200, {{196.3, 795.0}, {95.0, 54.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                              Image, 0x10852ee40, {{229.7, 802.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: 'Leaf'
+                            Button, 0x10852f340, {{282.0, 795.0}, {95.0, 54.0}}, identifier: 'tab-life', label: 'Life'
+                              Image, 0x10852ed00, {{313.7, 801.3}, {32.0, 27.3}}, identifier: 'checklist', label: 'Checklist with checkmarks'
+                          Other, 0x10852e300, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x10852f700, {{110.7, 795.0}, {95.0, 54.0}}
+                            Other, 0x10852ebc0, {{110.7, 795.0}, {95.0, 54.0}}
+                              Other, 0x10852f480, {{110.7, 795.0}, {95.0, 54.0}}
+                              Other, 0x10852fe80, {{110.7, 795.0}, {95.0, 54.0}}
+                                Other, 0x10852f5c0, {{110.7, 795.0}, {95.0, 54.0}}
+                                  Other, 0x10852cb40, {{110.7, 795.0}, {95.0, 54.0}}
+                                    Other, 0x10852dcc0, {{110.7, 795.0}, {95.0, 54.0}}
+                                  Other, 0x10852d2c0, {{110.7, 795.0}, {95.0, 54.0}}
+                                Other, 0x107e64c80, {{110.7, 795.0}, {95.0, 54.0}}
+                    Other, 0x107e65900, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x107e64500, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x107e66580, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x107e65180, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x107e67c00, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x107e66300, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x107e652c0, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x107e657c0, {{0.0, 791.0}, {402.0, 83.0}}
+              Other, 0x107e64a00, {{0.0, 62.0}, {402.0, 778.0}}
+              Other, 0x107e65cc0, {{201.0, 451.0}, {0.0, 0.0}}
+    Window, 0x107e66080, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x107e65540, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x107e65a40, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x113bd2800, pid: 39979, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x107e64b40, pid: 39979, label: 'DUNE'
+  }
+)
