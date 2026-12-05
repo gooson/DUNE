@@ -65,6 +65,14 @@ final class WellnessVitalSourceUITests: SeededUITestBaseCase {
                       "Measurement time must be visible in \(rowID)")
     }
 
+    private func captureState(_ name: String) {
+        if VisualAudit.isEnabled {
+            VisualAudit.capture(name)
+        } else {
+            addScreenshotAttachment(named: name)
+        }
+    }
+
     private func alignSummaryRowsForCapture() {
         let heading = element("wellness-vital-source-summary")
         let lastRow = element("wellness-vital-source-row-sleep")
@@ -101,21 +109,21 @@ final class WellnessVitalSourceUITests: SeededUITestBaseCase {
     func testCurrentHRVRangeSourceAndBack() {
         navigateToWellness()
         alignSummaryRowsForCapture()
-        addScreenshotAttachment(named: "H01-vital-source-current-Wellness-rows")
+        captureState("H01-vital-source-current-Wellness-rows")
         openRange("hrv")
         XCTAssertTrue(element("vital-source-state-ready").waitForExistence(timeout: 8))
         XCTAssertTrue(element("vital-source-latest-value").label.contains("44"), "Latest HRV fixture is 44 ms")
         XCTAssertTrue(element("vital-source-latest-time").exists, "Latest measurement time must be shown")
         XCTAssertTrue(element("vital-source-week-chart").exists, "Seven-day history must be visible")
         XCTAssertTrue(element("vital-source-coverage").label.contains("23 of 28"), "Measured-day count must exclude five missing days")
-        addScreenshotAttachment(named: "H01-vital-source-HRV-current-range")
+        captureState("H01-vital-source-HRV-current-range")
 
         openSources()
         assertSourceAndTime("Apple Watch", rowID: "vital-source-adopted")
         assertSourceAndTime("Sleep App", rowID: "vital-source-overlapping")
         XCTAssertTrue(element("vital-source-record-received").exists)
         XCTAssertTrue(app.staticTexts["Received time unavailable"].exists)
-        addScreenshotAttachment(named: "H01-vital-source-HRV-current-sources")
+        captureState("H01-vital-source-HRV-current-sources")
 
         tapNativeBack()
         XCTAssertTrue(element("vital-source-range-hrv").waitForExistence(timeout: 5))
@@ -129,10 +137,10 @@ final class WellnessVitalSourceUITests: SeededUITestBaseCase {
             XCTAssertTrue(element("vital-source-state-ready").waitForExistence(timeout: 8))
             XCTAssertTrue(element("vital-source-latest-value").label.contains(expectedValue), "\(metric) latest value must match synthetic fixture")
             XCTAssertTrue(element("vital-source-week-chart").exists)
-            addScreenshotAttachment(named: "H01-vital-source-\(metric)-current-range")
+            captureState("H01-vital-source-\(metric)-current-range")
             openSources()
             assertSourceAndTime("Apple Watch", rowID: "vital-source-adopted")
-            addScreenshotAttachment(named: "H01-vital-source-\(metric)-current-sources")
+            captureState("H01-vital-source-\(metric)-current-sources")
             tapNativeBack()
             tapNativeBack()
             XCTAssertTrue(element("wellness-vital-source-row-\(metric)").waitForExistence(timeout: 5))
@@ -145,9 +153,9 @@ final class WellnessVitalSourceUITests: SeededUITestBaseCase {
         XCTAssertTrue(element("vital-source-state-forming").waitForExistence(timeout: 8))
         XCTAssertTrue(element("vital-source-week-chart").exists)
         XCTAssertTrue(element("vital-source-coverage").exists)
-        addScreenshotAttachment(named: "H01-vital-source-HRV-forming-range")
+        captureState("H01-vital-source-HRV-forming-range")
         openSources()
-        addScreenshotAttachment(named: "H01-vital-source-HRV-forming-sources")
+        captureState("H01-vital-source-HRV-forming-sources")
     }
 
     func testOldReadingShowsStaleStateAndRetainsSource() {
@@ -155,9 +163,9 @@ final class WellnessVitalSourceUITests: SeededUITestBaseCase {
         openRange("hrv")
         XCTAssertTrue(element("vital-source-state-stale").waitForExistence(timeout: 8))
         XCTAssertTrue(element("vital-source-latest").exists, "Old measurement must keep its actual reading")
-        addScreenshotAttachment(named: "H01-vital-source-HRV-stale-range")
+        captureState("H01-vital-source-HRV-stale-range")
         openSources()
-        addScreenshotAttachment(named: "H01-vital-source-HRV-stale-sources")
+        captureState("H01-vital-source-HRV-stale-sources")
     }
 
     func testMissingReadingStillOpensRangeAndSources() {
@@ -165,9 +173,9 @@ final class WellnessVitalSourceUITests: SeededUITestBaseCase {
         for metric in ["hrv", "rhr", "sleep"] {
             openRange(metric)
             XCTAssertTrue(element("vital-source-state-empty").waitForExistence(timeout: 8))
-            addScreenshotAttachment(named: "H01-vital-source-\(metric)-empty-range")
+            captureState("H01-vital-source-\(metric)-empty-range")
             openSources()
-            addScreenshotAttachment(named: "H01-vital-source-\(metric)-empty-sources")
+            captureState("H01-vital-source-\(metric)-empty-sources")
             tapNativeBack()
             tapNativeBack()
         }
