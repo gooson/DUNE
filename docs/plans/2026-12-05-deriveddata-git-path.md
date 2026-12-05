@@ -1,6 +1,8 @@
 ---
 topic: deriveddata-git-path
+tags: [deriveddata, git, worktree, path, newline]
 date: 2026-12-05
+category: plan
 status: implemented
 confidence: high
 related_solutions:
