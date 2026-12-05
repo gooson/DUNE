@@ -65,6 +65,10 @@ struct WeeklyWorkoutPlan: Codable, Equatable, Sendable {
         return entries.filter { !$0.isDeleted && $0.dayKey == key }.sorted(by: Self.entryOrder)
     }
 
+    func pendingWorkouts(on date: Date, calendar: Calendar = .current) -> [Entry] {
+        items(on: date, calendar: calendar).filter { !$0.isRestDay && !$0.isCompleted }
+    }
+
     func isRestDay(on date: Date, calendar: Calendar = .current) -> Bool {
         let items = items(on: date, calendar: calendar)
         return !items.isEmpty && items.allSatisfy(\.isRestDay)

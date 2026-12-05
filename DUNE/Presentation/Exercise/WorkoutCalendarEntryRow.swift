@@ -12,9 +12,7 @@ struct WorkoutCalendarEntryRow<History: View, Actuals: View>: View {
     @ViewBuilder let actualWorkouts: () -> Actuals
 
     private var title: String {
-        if entry.isRestDay { return String(localized: "Rest day") }
-        if let routine = entry.routine { return routine.title }
-        return template?.name ?? String(localized: "Template unavailable")
+        WorkoutCalendarPrescription.title(for: entry, template: template)
     }
 
     private var currentReadiness: TrainingReadiness? {
@@ -87,30 +85,8 @@ struct WorkoutCalendarEntryRow<History: View, Actuals: View>: View {
                     Text("Workouts recorded on this rest day still appear in the calendar.")
                         .foregroundStyle(.secondary)
                     actualWorkouts()
-                } else if let routine = entry.routine {
-                    LabeledContent("Estimated Time", value: "\(routine.minutes) min")
-                    if let sets = routine.setsPerExercise {
-                        LabeledContent("Sets per Exercise", value: sets.formatted())
-                    }
-                    ForEach(routine.exerciseIDs, id: \.self) { id in
-                        if let exercise = ExerciseLibraryService.shared.exercise(byID: id) {
-                            Text(exercise.localizedName)
-                        }
-                    }
-                } else if let template {
-                    ForEach(template.exerciseEntries) { exercise in
-                        VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
-                            Text(exercise.exerciseName)
-                                .font(.subheadline.weight(.medium))
-                            if showsStrengthPrescription(for: exercise) {
-                                Text("\(exercise.defaultSets) sets · \(exercise.defaultReps) reps")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
-                        }
-                    }
                 } else {
-                    Text("Template unavailable").foregroundStyle(.secondary)
+                    WorkoutCalendarPrescription(entry: entry, template: template)
                 }
 
                 if let currentReadiness, entry.routine != nil {
@@ -146,6 +122,46 @@ struct WorkoutCalendarEntryRow<History: View, Actuals: View>: View {
     ) -> WorkoutReadyView {
         WorkoutReadyView(routine: routine, readiness: currentReadiness, planEntryID: entry.id) { selected, _ in
             onStart(selected, entry.id)
+        }
+    }
+}
+
+/// Read-only prescription shared by the training calendar and Today.
+struct WorkoutCalendarPrescription: View {
+    let entry: WeeklyWorkoutPlan.Entry
+    let template: WorkoutTemplate?
+
+    static func title(for entry: WeeklyWorkoutPlan.Entry, template: WorkoutTemplate?) -> String {
+        if entry.isRestDay { return String(localized: "Rest day") }
+        if let routine = entry.routine { return routine.title }
+        return template?.name ?? String(localized: "Template unavailable")
+    }
+
+    var body: some View {
+        if let routine = entry.routine {
+            LabeledContent("Estimated Time", value: "\(routine.minutes) min")
+            if let sets = routine.setsPerExercise {
+                LabeledContent("Sets per Exercise", value: sets.formatted())
+            }
+            ForEach(routine.exerciseIDs, id: \.self) { id in
+                if let exercise = ExerciseLibraryService.shared.exercise(byID: id) {
+                    Text(exercise.localizedName)
+                }
+            }
+        } else if let template {
+            ForEach(template.exerciseEntries) { exercise in
+                VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                    Text(exercise.exerciseName)
+                        .font(.subheadline.weight(.medium))
+                    if showsStrengthPrescription(for: exercise) {
+                        Text("\(exercise.defaultSets) sets · \(exercise.defaultReps) reps")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            }
+        } else {
+            Text("Template unavailable").foregroundStyle(.secondary)
         }
     }
 

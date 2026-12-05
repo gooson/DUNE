@@ -368,6 +368,9 @@ enum TestDataSeeder {
         if ProcessInfo.processInfo.arguments.contains("--ui-today-date-history-fixture") {
             seedTodayDateHistory(into: context)
         }
+        if ProcessInfo.processInfo.arguments.contains("--ui-today-brief-fixture") {
+            seedTodayBrief(into: context)
+        }
         if !recordsOnly { seedBodyCompositionRecords(into: context) }
         seedInjuryRecords(into: context)
         seedHabitDefinitions(into: context)
@@ -409,6 +412,26 @@ enum TestDataSeeder {
             seedVisualPostureFixtures(into: context)
         }
         try? context.save()
+    }
+
+    @MainActor
+    private static func seedTodayBrief(into context: ModelContext) {
+        let calendar = Calendar.current
+        let now = Date.now
+        guard let yesterday = calendar.date(byAdding: .day, value: -1, to: calendar.startOfDay(for: now)) else {
+            return
+        }
+        do {
+            let store = WeeklyWorkoutPlanStore.shared
+            try store.add(.upperBody25, on: yesterday)
+            context.insert(HourlyScoreSnapshot(date: yesterday, readinessScore: 41))
+            if !ProcessInfo.processInfo.arguments.contains("--ui-today-brief-no-plan") {
+                try store.add(.lowerBody30, on: now)
+                context.insert(HourlyScoreSnapshot(date: HourlyScoreSnapshot.hourTruncated(now), readinessScore: 76))
+            }
+        } catch {
+            AppLogger.data.error("Could not seed Today brief plan: \(error.localizedDescription)")
+        }
     }
 
     /// Opt-in recorded history for Activity/Life hero UI checks. Normal seeded

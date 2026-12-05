@@ -269,18 +269,6 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         XCTAssertEqual(XCTWaiter.wait(for: [restDayCleared], timeout: 5), .completed)
     }
 
-    func testTodayWorkoutMenuEntry() {
-        var fresh = launchConfiguration
-        fresh.initialTabSelectionArgument = "today"
-        fresh.additionalArguments += ["--ui-reset-weekly-workout-plan", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
-        launchApp(with: fresh)
-        let entry = app.buttons["dashboard-workout-menu"].firstMatch
-        XCTAssertTrue(entry.waitForExistence(timeout: 15))
-        entry.tap()
-        XCTAssertTrue(app.descendants(matching: .any)["workout-menu-screen"].firstMatch.waitForExistence(timeout: 8))
-        captureWorkoutMenu("Today to workout menu")
-    }
-
     func testPlannedStairCompletesOnlyAfterActualSave() {
         var fresh = launchConfiguration
         // This flow verifies persistence across processes; --ui-reset uses an
