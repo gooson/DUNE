@@ -1,5 +1,6 @@
 """Exercise snapshot scope and stale detection using real isolated Git repositories."""
 
+import importlib.util
 import json
 from pathlib import Path
 import shutil
@@ -7,9 +8,14 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 
 HELPER = Path(__file__).resolve().parents[1] / "codex-context.py"
+
+spec = importlib.util.spec_from_file_location("codex_context", HELPER)
+context_helper = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(context_helper)
 
 
 class ContextTests(unittest.TestCase):
@@ -98,6 +104,51 @@ class ContextTests(unittest.TestCase):
         directory, manifest = self.snapshot()
         self.assertEqual(manifest["paths"], ["binary.dat", "original.txt"])
         self.assertIn("Binary files", (directory / "staged.patch").read_text())
+
+    def snapshot_while_moving_base(self, next_base):
+        self.git("branch", "review-base", self.base)
+        original_inventory = context_helper.path_inventory
+
+        def move_base(root, revisions):
+            self.git("branch", "-f", "review-base", next_base)
+            return original_inventory(root, revisions)
+
+        with mock.patch.object(context_helper, "path_inventory", side_effect=move_base):
+            return context_helper.snapshot(self.root.resolve(), "review-base")
+
+    def test_snapshot_rejects_merge_base_change_during_capture(self):
+        (self.root / "original.txt").write_text("feature change\n")
+        self.git("add", ".")
+        self.commit()
+
+        def remove_unexpected_snapshot(result):
+            self.addCleanup(shutil.rmtree, Path(result["snapshot"]))
+
+        with mock.patch.object(context_helper, "emit", side_effect=remove_unexpected_snapshot) as emit:
+            with self.assertRaisesRegex(ValueError, "merge base changed during snapshot"):
+                self.snapshot_while_moving_base("HEAD")
+        emit.assert_not_called()
+
+    def test_snapshot_accepts_ref_movement_with_same_merge_base(self):
+        self.git("switch", "--detach", self.base)
+        (self.root / "base.txt").write_text("base change\n")
+        self.git("add", ".")
+        self.commit()
+        next_base = self.git("rev-parse", "HEAD").stdout.strip()
+        self.git("switch", "--detach", self.base)
+        (self.root / "original.txt").write_text("feature change\n")
+        self.git("add", ".")
+        self.commit()
+
+        with mock.patch.object(context_helper, "emit") as emit:
+            self.snapshot_while_moving_base(next_base)
+
+        emit.assert_called_once()
+        directory = Path(emit.call_args.args[0]["snapshot"])
+        self.addCleanup(shutil.rmtree, directory)
+        result = self.run_helper("check", str(directory))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["status"], "current")
 
     def test_invalid_base_fails_without_success_output(self):
         result = self.run_helper("snapshot", "--base", "nonexistent-ref")
