@@ -27,7 +27,7 @@ def validated_id(runtime_id, device, installed):
 
 
 def parse_version(version_text):
-    if not re.fullmatch(r'\d+(?:\.\d+)*', version_text):
+    if not isinstance(version_text, str) or not re.fullmatch(r'\d+(?:\.\d+)*', version_text):
         return ()
     version = tuple(map(int, version_text.split('.')))
     while len(version) > 1 and version[-1] == 0:
@@ -80,17 +80,22 @@ def validate(destination, devices, runtimes, source_id=None):
         raise ValueError('source matching requires a destination ID')
     name = fields.get('name')
     os_version = fields.get('OS')
+    fixed_version = identifier is None and os_version not in (None, 'latest')
+    requested_version = parse_version(os_version) if fixed_version else ()
     if identifier is None and os_version == 'latest' and not name:
         raise ValueError('OS=latest requires a Watch simulator name')
     installed = {r['identifier']: r for r in runtimes.get('runtimes', [])}
     candidates = []
     for runtime_id, entries in devices.get('devices', {}).items():
+        if fixed_version:
+            runtime_version = parse_version(installed.get(runtime_id, {}).get('version'))
+            if not requested_version or requested_version != runtime_version:
+                continue
         for device in entries:
             if identifier is not None:
                 matches = device.get('udid', '').lower() == identifier.lower()
             else:
-                runtime_version = installed.get(runtime_id, {}).get('version')
-                matches = device.get('name') == name and os_version in (None, 'latest', runtime_version)
+                matches = device.get('name') == name
             if matches:
                 candidates.append((runtime_id, device))
     if identifier is None and os_version == 'latest':
@@ -106,6 +111,7 @@ def validate(destination, devices, runtimes, source_id=None):
 
 
 def select(name, requested_os, devices, runtimes):
+    requested_version = parse_version(requested_os)
     installed = {r['identifier']: r for r in runtimes.get('runtimes', [])}
     candidates = []
     rejected = {}
@@ -130,7 +136,7 @@ def select(name, requested_os, devices, runtimes):
                 rejected[runtime_id] = device.get('availabilityError') or str(error)
                 continue
             preferred_model = device_name == name
-            preferred_version = preferred_model and version_text == requested_os
+            preferred_version = preferred_model and version == requested_version
             candidates.append((preferred_version, preferred_model, version, device_name, udid))
 
     if not candidates:
