@@ -2,6 +2,7 @@
 topic: UI 검증 계획의 테스트 클래스 조회 범위
 date: 2026-12-05
 category: plan
+tags: [ui-test, test-planning, source-scan]
 status: implemented
 confidence: high
 related_solutions:
@@ -17,14 +18,17 @@ UI 범위 판정기는 로컬 검증과 UI 워크플로에서 변경 경로를 �
 
 ## 영향 파일
 
-- `scripts/plan-ui-tests.py`에서 처음 필요한 경로에 도달했을 때 클래스 목록을 읽고 같은 계획에서 재사용한다.
-- `scripts/tests/test_plan_ui_tests.py`에서 조회 생략과 두 기능의 조회 공유, 선택 결과를 확인한다.
+| 파일 | 변경 |
+|---|---|
+| `scripts/plan-ui-tests.py` | 첫 매핑된 Swift 경로에서 클래스 목록을 읽고 현재 계획에서 재사용 |
+| `scripts/tests/test_plan_ui_tests.py` | 조회 생략, 빈 조회 결과 재사용, 기존 판정 확인 |
+| `docs/solutions/testing/2026-12-05-ui-planner-class-scan.md` | 재현과 측정 결과 기록 |
 
 ## 구현과 검증
 
 1. 문서, 도구, 미매핑 Swift, 매핑된 기능의 비Swift 경로에 불필요한 기존 조회를 재현한다.
 2. 첫 매핑된 Swift 경로에서 기존 검색 함수를 호출한다. 매핑된 클래스가 없는 경우 양 플랫폼의 보수적인 전체 검증 판정을 유지한다.
-3. Python 계약, CLI 판정 결과와 기존 iOS·Watch 실행기의 dry-run, Bash 구문, parity 및 diff를 확인한다.
+3. Python 계약, CLI 판정 결과, iOS 실행기 dry-run, Watch 실행기 선택, Bash 구문, parity 및 diff를 확인한다.
 
 ## 경계와 위험
 
