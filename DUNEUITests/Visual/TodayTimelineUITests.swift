@@ -40,6 +40,14 @@ final class TodayTimelineUITests: SeededUITestBaseCase {
         return scroll
     }
 
+    private func goBack() {
+        // Duo in the folded posture exposes the system Back button in the side toolbar.
+        let navigationBack = app.navigationBars.buttons.firstMatch
+        let back = navigationBack.exists ? navigationBack : app.buttons["BackButton"].firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 5))
+        back.auditTap()
+    }
+
     private func dayIdentifier(_ date: Date) -> String {
         var format = Date.ISO8601FormatStyle().year().month().day()
         format.timeZone = Calendar.current.timeZone
@@ -108,9 +116,7 @@ final class TodayTimelineUITests: SeededUITestBaseCase {
         capture("T22-Today-timeline-past-day")
 
         // The sheet's selected day must survive returning from this same-tab route.
-        let back = app.navigationBars.buttons.firstMatch
-        XCTAssertTrue(back.waitForExistence(timeout: 5))
-        back.auditTap()
+        goBack()
         XCTAssertTrue(element("today-date-history").waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["today-timeline-open"].firstMatch.waitForExistence(timeout: 5))
         _ = openTimeline()
@@ -149,9 +155,7 @@ final class TodayTimelineUITests: SeededUITestBaseCase {
         XCTAssertFalse(app.buttons["cardio-atlas-place"].exists)
         capture("T21-Today-timeline-workout-detail")
 
-        let back = app.navigationBars.buttons.firstMatch
-        XCTAssertTrue(back.waitForExistence(timeout: 5))
-        back.auditTap()
+        goBack()
         XCTAssertTrue(scroll.waitForExistence(timeout: 5))
         XCTAssertEqual(element("today-timeline-date").label, dateBefore)
         XCTAssertTrue(workout.waitForExistence(timeout: 5))
@@ -171,7 +175,7 @@ final class TodayTimelineUITests: SeededUITestBaseCase {
         XCTAssertFalse(app.buttons["watch-reflection-edit"].exists)
         XCTAssertFalse(app.buttons["cardio-atlas-place"].exists)
         capture("W27-Today-timeline-apple-health-detail")
-        app.navigationBars.buttons.firstMatch.auditTap()
+        goBack()
         XCTAssertTrue(scroll.waitForExistence(timeout: 5))
         XCTAssertTrue(app.revealFullyVisible(Fixture.water, in: scroll))
         element(Fixture.water).auditTap()
