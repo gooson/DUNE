@@ -12,7 +12,6 @@ final class LifeViewModel {
 
     private let maxNameLength = 50
     private let maxGoalValue: Double = 1440 // 24 hours in minutes
-    private let maxCountGoal: Double = 999
     private let maxIntervalDays = 365
     // Reminder offsets are now computed per-habit via reminderOffsets(for:)
 
@@ -60,6 +59,7 @@ final class LifeViewModel {
         LifeAutoAchievementService.calculateProgresses(from: [])
 
     private(set) var autoLinkedProgresses: [HabitProgress] = []
+    private(set) var journalWorkoutsByDay: [Date: [LifeJournalWorkout]] = [:]
 
     /// Context-aware narrative for the Life hero card.
     var heroNarrative: String {
@@ -100,6 +100,13 @@ final class LifeViewModel {
         let goalUnit: String?
         let habitType: HabitType
         let completedAt: Date?
+        let isExplicitlyNotDone: Bool
+        let isAutoCompleted: Bool
+    }
+
+    /// Volume goals need room for milliliters; other count units keep their existing bound.
+    static func maximumCountValue(for unit: String?) -> Double {
+        unit?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == "ml" ? 10_000 : 999
     }
 
     // MARK: - Habit CRUD
@@ -186,7 +193,8 @@ final class LifeViewModel {
         date: Date = Date(),
         referenceDate: Date = Date(),
         isPastEntry: Bool = false,
-        additionalLogs: [HabitLog] = []
+        additionalLogs: [HabitLog] = [],
+        explicitNotDone: Bool = false
     ) -> HabitLogReplacement? {
         guard !isSaving else { return nil }
         validationError = nil
@@ -216,6 +224,10 @@ final class LifeViewModel {
             validationError = String(localized: "Enter a valid total")
             return nil
         }
+        guard !explicitNotDone || (habit.habitType == .check && value == 0) else {
+            validationError = String(localized: "Enter a valid total")
+            return nil
+        }
         switch habit.habitType {
         case .check:
             guard value == 0 || value == 1 else {
@@ -228,6 +240,7 @@ final class LifeViewModel {
                 return nil
             }
         case .count:
+            let maxCountGoal = Self.maximumCountValue(for: habit.goalUnit)
             guard value >= 0, value <= maxCountGoal else {
                 validationError = String(localized: "Count must be between 0 and \(Int(maxCountGoal))")
                 return nil
@@ -242,7 +255,7 @@ final class LifeViewModel {
             date: selectedDay,
             value: value,
             completedAt: referenceDate,
-            memo: HabitLogResolution.dailyTotalMemo
+            memo: explicitNotDone ? HabitLogResolution.notDoneMemo : HabitLogResolution.dailyTotalMemo
         )
         isSaving = true
         return HabitLogReplacement(existingLogs: existingLogs, newLog: newLog)
@@ -274,6 +287,7 @@ final class LifeViewModel {
         case .duration:
             guard value >= 0, value <= maxGoalValue else { return nil }
         case .count:
+            let maxCountGoal = Self.maximumCountValue(for: habit.goalUnit)
             guard value >= 0, value <= maxCountGoal else { return nil }
         }
 
@@ -390,6 +404,7 @@ final class LifeViewModel {
             }
             clampedValue = value
         case .count:
+            let maxCountGoal = Self.maximumCountValue(for: habit.goalUnit)
             guard value > 0, value <= maxCountGoal else {
                 validationError = String(localized: "Count must be between 1 and \(Int(maxCountGoal))")
                 return nil
@@ -448,7 +463,9 @@ final class LifeViewModel {
                 goalValue: habit.goalValue,
                 goalUnit: habit.goalUnit,
                 habitType: habit.habitType,
-                completedAt: log.completedAt
+                completedAt: log.completedAt,
+                isExplicitlyNotDone: HabitLogResolution.isExplicitlyNotDone(log),
+                isAutoCompleted: log.isAutoCompleted
             )
         }
     }
@@ -677,8 +694,10 @@ final class LifeViewModel {
             )
             return seenRecordIdentities.insert(identity).inserted
         }
+        var seenWorkoutIDs = Set<String>()
         let workouts = LifeHealthKitWorkouts.eligible(healthKitWorkouts).filter {
             $0.date <= referenceDate && $0.date.timeIntervalSinceReferenceDate.isFinite
+                && seenWorkoutIDs.insert($0.id.lowercased()).inserted
         }
         let byID = Dictionary(workouts.map { ($0.id.lowercased(), $0) }, uniquingKeysWith: { first, _ in first })
         let linkedIDs = Set(records.compactMap {
@@ -690,16 +709,31 @@ final class LifeViewModel {
             $0.isFromThisApp && !linkedIDs.contains($0.id.lowercased())
         }) { floor($0.date.timeIntervalSinceReferenceDate / 120) }
         var matchedIDs = Set<String>()
+        var journalWorkouts: [LifeJournalWorkout] = []
         var entries = records.map { record in
             let linkedID = record.healthKitWorkoutID?.trimmingCharacters(in: .whitespacesAndNewlines)
             var summary = linkedID.flatMap { byID[$0.lowercased()] }
             if linkedID?.isEmpty ?? true {
                 let bucket = floor(record.date.timeIntervalSinceReferenceDate / 120)
                 summary = [bucket - 1, bucket, bucket + 1].flatMap { unlinkedByBucket[$0] ?? [] }
-                    .filter { !matchedIDs.contains($0.id) && [$0].filteringAppDuplicates(against: [record]).isEmpty }
+                    .filter { !matchedIDs.contains($0.id.lowercased()) && [$0].filteringAppDuplicates(against: [record]).isEmpty }
                     .min { abs($0.date.timeIntervalSince(record.date)) < abs($1.date.timeIntervalSince(record.date)) }
             }
-            if let summary { matchedIDs.insert(summary.id) }
+            if let summary { matchedIDs.insert(summary.id.lowercased()) }
+            let duration = summary?.duration ?? record.duration
+            if duration.isFinite, duration > 0 || record.hasSetData {
+                let definition = record.exerciseDefinitionID.flatMap { ExerciseLibraryService.shared.exercise(byID: $0) }
+                let title = definition?.localizedName
+                    ?? WorkoutActivityType.localizedDisplayName(forStoredTitle: record.exerciseType)
+                    ?? record.exerciseType
+                journalWorkouts.append(LifeJournalWorkout(
+                    id: record.id.uuidString,
+                    title: title,
+                    date: record.date,
+                    duration: max(0, duration),
+                    fromHealth: record.isFromHealthKit
+                ))
+            }
             return LifeAutoWorkoutEntry(
                 sourceWorkoutID: summary?.id ?? linkedID,
                 date: record.date,
@@ -712,7 +746,14 @@ final class LifeViewModel {
                 healthKitActivityType: summary?.activityType
             )
         }
-        for workout in workouts where !matchedIDs.contains(workout.id) {
+        for workout in workouts where !matchedIDs.contains(workout.id.lowercased()) {
+            journalWorkouts.append(LifeJournalWorkout(
+                id: workout.id,
+                title: workout.activityType.displayName,
+                date: workout.date,
+                duration: workout.duration,
+                fromHealth: true
+            ))
             entries.append(LifeAutoWorkoutEntry(
                 sourceWorkoutID: workout.id, date: workout.date, activityID: nil,
                 exerciseType: workout.type, distanceKm: workout.distance.map { $0 / 1_000 },
@@ -720,6 +761,12 @@ final class LifeViewModel {
             ))
         }
 
+        journalWorkoutsByDay = Dictionary(grouping: journalWorkouts) {
+            Calendar.current.startOfDay(for: $0.date)
+        }.mapValues { workouts in
+            // Newest-first, with a stable tie breaker for equal timestamps.
+            workouts.sorted { $0.date != $1.date ? $0.date > $1.date : $0.id < $1.id }
+        }
         setWorkoutDates(entries.map(\.date))
         autoExerciseProgresses = LifeAutoAchievementService.calculateProgresses(
             from: entries,
@@ -861,7 +908,9 @@ final class LifeViewModel {
         case .customDate:
             startDate = calendarStartOfDay(habit.recurringCustomStartDate ?? configuredAt)
         case .firstCompletion:
-            startDate = logs.first(where: { action(for: $0) == .complete })
+            startDate = logs.first(where: {
+                !HabitLogResolution.isExplicitlyNotDone($0) && action(for: $0) == .complete
+            })
                 .map { calendarStartOfDay($0.date) }
         }
 
@@ -902,6 +951,8 @@ final class LifeViewModel {
         var lastCompletedAt: Date?
 
         for log in logs {
+            // A negative check records an answer without advancing or snoozing the cycle.
+            guard !HabitLogResolution.isExplicitlyNotDone(log) else { continue }
             let action = action(for: log)
             let logDate = calendarStartOfDay(log.date)
             guard logDate >= startDate else { continue }
@@ -1011,6 +1062,7 @@ final class LifeViewModel {
                 validationError = String(localized: "Please enter a valid count")
                 return nil
             }
+            let maxCountGoal = Self.maximumCountValue(for: goalUnit)
             guard value > 0, value <= maxCountGoal else {
                 validationError = String(localized: "Count must be between 1 and \(Int(maxCountGoal))")
                 return nil

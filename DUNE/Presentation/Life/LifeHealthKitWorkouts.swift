@@ -6,12 +6,21 @@ import SwiftData
 @Observable
 @MainActor
 final class LifeHealthKitWorkouts {
+    enum ReadState { case checking, loaded, unavailable, outsideHistory }
+    private(set) var readState: ReadState = .checking
     static let shared = LifeHealthKitWorkouts()
     private let service: any WorkoutQuerying
     private(set) var workouts: [WorkoutSummary] = []
     private(set) var historyGeneration = 0
     private(set) var revision = 0
     private var loadedWeek: Date?
+    private var oldestLoadedDay: Date?
+
+    func readState(for date: Date) -> ReadState {
+        if readState == .loaded, let oldestLoadedDay,
+           Calendar.current.startOfDay(for: date) < oldestLoadedDay { return .outsideHistory }
+        return readState
+    }
     private var pendingWeek: Date?
     private var pendingRead: Task<Bool, Never>?
 
@@ -23,6 +32,7 @@ final class LifeHealthKitWorkouts {
         pendingRead?.cancel()
         pendingRead = nil
         loadedWeek = nil
+        readState = .checking
         historyGeneration += 1
         if discardCached {
             workouts = []
@@ -47,6 +57,7 @@ final class LifeHealthKitWorkouts {
             return false
         }
         pendingWeek = week
+        readState = .checking
         let task = Task { @MainActor in
             do {
                 let results = try await service.fetchWorkouts(start: start, end: now)
@@ -54,11 +65,14 @@ final class LifeHealthKitWorkouts {
                 let earlier = fullRead ? [] : workouts.filter { $0.date < week }
                 workouts = earlier + Self.eligible(results)
                 loadedWeek = week
+                if fullRead { oldestLoadedDay = Calendar.current.startOfDay(for: start) }
+                readState = .loaded
                 revision += 1
                 pendingRead = nil
                 return true
             } catch {
                 if !Task.isCancelled {
+                    readState = .unavailable
                     pendingRead = nil
                     AppLogger.healthKit.error("Life workout refresh failed: \(error.localizedDescription, privacy: .private)")
                 }

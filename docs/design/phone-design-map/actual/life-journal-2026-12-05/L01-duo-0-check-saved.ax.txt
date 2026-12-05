@@ -1,0 +1,307 @@
+Optional(Attributes: Application, 0x112cd9400, pid: 95229, label: 'DUNE'
+Element subtree:
+ →Application, 0x112cd9400, pid: 95229, label: 'DUNE'
+    Window (Main), 0x112cdbd40, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x112cdb980, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x112cd9e00, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x112cdbac0, {{0.0, 0.0}, {466.0, 678.0}}
+          Other, 0x112cdb200, {{0.0, 0.0}, {466.0, 678.0}}
+            Other, 0x112cdb340, {{0.0, 0.0}, {466.0, 678.0}}
+              Other, 0x112cda580, {{0.0, 0.0}, {382.0, 644.0}}
+              Other, 0x112cda1c0, {{0.0, 0.0}, {466.0, 678.0}}
+                Other, 0x112cd9900, {{0.0, 0.0}, {466.0, 678.0}}
+                  Other, 0x112cd8b40, {{0.0, 0.0}, {466.0, 678.0}}
+                    Other, 0x112cda6c0, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x112cda800, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x112cda940, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x112cdaa80, {{0.0, 0.0}, {466.0, 678.0}}
+                            Other, 0x112cdabc0, {{0.0, 0.0}, {466.0, 678.0}}
+                              Other, 0x112cdad00, {{0.0, 0.0}, {466.0, 678.0}}
+                                Toolbar, 0x112cdae40, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                  Other, 0x112cdaf80, {{0.0, 0.0}, {466.0, 678.0}}
+                                Other, 0x112cdb0c0, {{0.0, 0.0}, {466.0, 678.0}}
+                                  Other, 0x112cdb480, {{0.0, 0.0}, {466.0, 678.0}}
+                                    Other, 0x112cdb5c0, {{0.0, 0.0}, {466.0, 678.0}}
+                                      Other, 0x112cdb700, {{0.0, 0.0}, {466.0, 678.0}}
+                                        Toolbar, 0x112cdb840, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                          Other, 0x112cd9540, {{0.0, 0.0}, {466.0, 678.0}}
+                                        NavigationBar, 0x112cd9680, {{0.0, 24.0}, {466.0, 58.0}}, identifier: 'Life'
+                                          StaticText, 0x112cd9a40, {{20.0, 31.0}, {48.0, 34.0}}, label: 'Life'
+                                        Other, 0x112cd97c0, {{0.0, 0.0}, {466.0, 678.0}}
+                                          Other, 0x112cd8f00, {{0.0, 0.0}, {466.0, 678.0}}
+                                            Other, 0x112cd9040, {{0.0, 0.0}, {466.0, 678.0}}
+                                              Other, 0x112cd8c80, {{0.0, 0.0}, {466.0, 678.0}}
+                                                Image, 0x112cd8dc0, {{-40.7, 0.0}, {547.3, 219.0}}
+                                                Other, 0x112cd83c0, {{0.0, 0.0}, {466.0, 219.0}}
+                                                ScrollView, 0x112cd8500, {{0.0, 0.0}, {466.0, 678.0}}
+                                                  Other, 0x112cd8640, {{0.0, 0.0}, {466.0, 678.0}}
+                                                    Other, 0x112cd8780, {{0.0, 0.0}, {466.0, 122.0}}
+                                                  Other, 0x112cd8a00, {{0.0, 0.0}, {466.0, 678.0}}
+                                                  Other, 0x112cd88c0, {{0.0, 82.0}, {382.0, 2975.0}}
+                                                    Other, 0x112cdbc00, {{-18.7, 106.0}, {419.3, 167.7}}, identifier: 'life-hero-progress', label: 'Life progress 0 of 3'
+                                                      Image, 0x112cd8000, {{-18.7, 106.0}, {419.3, 167.7}}
+                                                      StaticText, 0x112cd8140, {{32.0, 125.0}, {58.7, 14.3}}, identifier: 'life-hero-heading', label: 'HABITS'
+                                                      StaticText, 0x112cd8280, {{308.7, 122.0}, {41.3, 18.0}}, label: 'Today'
+                                                      Other, 0x112cdbe80, {{32.0, 153.0}, {104.0, 104.0}}, identifier: 'life-hero-ring', label: '0 of 3 complete'
+                                                        StaticText, 0x112cd9cc0, {{57.2, 183.2}, {53.7, 30.0}}, label: '0 / 3'
+                                                        StaticText, 0x112cda440, {{70.2, 213.2}, {27.7, 13.3}}, label: 'Done'
+                                                      StaticText, 0x112cd9f40, {{156.0, 152.0}, {41.7, 76.7}}, identifier: 'life-hero-remaining', label: '3'
+                                                      StaticText, 0x112cda300, {{205.7, 198.7}, {73.7, 18.0}}, label: 'Remaining'
+                                                      Image, 0x112cda080, {{163.7, 239.0}, {9.7, 12.3}}, identifier: 'figure.run', label: 'Running'
+                                                      Image, 0x112cd9180, {{191.0, 240.0}, {13.0, 10.3}}, identifier: 'book.fill', label: 'Bookmark'
+                                                      Image, 0x112cd92c0, {{222.7, 239.7}, {8.0, 11.3}}, identifier: 'drop.fill', label: 'Water Drop'
+                                                    StaticText, 0x112ce2800, {{16.0, 298.0}, {126.3, 24.0}}, identifier: 'life-journal-heading', label: 'Quick Journal'
+                                                    Button, 0x112ce3980, {{335.3, 302.7}, {30.7, 18.0}}, identifier: 'life-journal-pins', label: 'Pins'
+                                                    StaticText, 0x112ce0280, {{16.0, 352.7}, {36.0, 20.3}}, label: 'Date'
+                                                    DatePicker, 0x112ce2d00, {{248.3, 345.7}, {117.7, 34.3}}, identifier: 'life-journal-date'
+                                                      Button, 0x112ce0f00, {{248.3, 345.7}, {117.7, 34.3}}, label: 'Date Picker', value: Dec 5, 2026
+                                                    Button, 0x112ce0c80, {{32.0, 392.0}, {318.0, 56.0}}, identifier: 'life-journal-quick-8F8D0C98-D4EE-4CC4-81DC-A236F6B90AF9', label: 'Morning Stretch, Did not do'
+                                                      Image, 0x112ce35c0, {{32.0, 404.0}, {32.0, 32.0}}, identifier: 'figure.run', label: 'Running'
+                                                      StaticText, 0x112ce0140, {{76.0, 411.0}, {113.7, 18.0}}, label: 'Morning Stretch'
+                                                      StaticText, 0x112ce3700, {{257.3, 411.0}, {71.3, 18.0}}, label: 'Did not do'
+                                                      Image, 0x112ce0000, {{343.0, 414.7}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                                    Other, 0x112ce3840, {{16.0, 460.0}, {350.0, 88.7}}, identifier: 'life-journal-auto'
+                                                      StaticText, 0x112ce0780, {{16.0, 460.0}, {146.7, 20.3}}, label: 'Automatic records'
+                                                      StaticText, 0x112ce0500, {{16.0, 488.3}, {350.0, 60.3}}, identifier: 'life-journal-workout-CDB11EB2-6107-46A9-A634-9783889E8274', label: '바벨 벤치프레스, 12:00 AM, 30 min, DUNE'
+                                                        Image, 0x112ce3480, {{36.7, 507.3}, {14.3, 18.3}}, identifier: 'figure.run', label: 'Running'
+                                                        StaticText, 0x112ce1900, {{72.0, 500.3}, {95.0, 18.0}}, label: '바벨 벤치프레스'
+                                                        StaticText, 0x112ce1cc0, {{72.0, 522.3}, {52.0, 14.3}}, label: '12:00 AM'
+                                                        StaticText, 0x112ce1680, {{132.0, 522.3}, {39.0, 14.3}}, label: '30 min'
+                                                        StaticText, 0x112ce03c0, {{179.0, 522.3}, {33.7, 14.3}}, label: 'DUNE'
+                                                    StaticText, 0x112ce1400, {{16.0, 571.8}, {151.7, 24.0}}, identifier: 'life-section-habits', label: 'Today's Practice'
+                                                    Button, 0x112ce2bc0, {{272.3, 564.7}, {93.7, 44.0}}, identifier: 'life-past-record-button', label: 'Past Record'
+                                                      StaticText, 0x112ce21c0, {{272.3, 564.7}, {93.7, 44.0}}, label: 'Past Record'
+                                                      Image, 0x112ce2a80, {{272.3, 580.3}, {13.7, 12.3}}, identifier: 'clock.arrow.circlepath', label: 'Clock With A Circular Arrow'
+                                                    StaticText, 0x112ce0640, {{16.0, 639.5}, {90.3, 14.3}}, label: 'Record updated'
+                                                    Button, 0x112ce0dc0, {{323.3, 636.7}, {41.3, 20.3}}, identifier: 'life-undo-button', label: 'Undo'
+                                                    ScrollView, 0x112ce2940, {{16.0, 684.7}, {350.0, 44.0}}
+                                                      Other, 0x112ce1540, {{16.0, 684.7}, {308.0, 44.0}}
+                                                        Button, 0x112ce2080, {{17.5, 684.2}, {45.0, 45.0}}, identifier: 'life-filter-all', label: 'All', Selected
+                                                        Button, 0x108770500, {{66.0, 684.7}, {60.3, 44.0}}, identifier: 'life-filter-health', label: 'Body'
+                                                          Image, 0x108772a80, {{75.3, 701.7}, {10.7, 10.0}}, identifier: 'heart.fill', label: 'Love'
+                                                          StaticText, 0x108751040, {{89.3, 699.5}, {29.0, 14.3}}, label: 'Body'
+                                                        Button, 0x1087530c0, {{130.3, 684.7}, {71.0, 44.0}}, identifier: 'life-filter-growth', label: 'Growth'
+                                                          Image, 0x108752e40, {{139.7, 701.0}, {9.3, 11.7}}, identifier: 'book.closed.fill', label: 'Closed Book, Filled'
+                                                          StaticText, 0x108752800, {{152.3, 699.5}, {41.0, 14.3}}, label: 'Growth'
+                                                        Button, 0x1087535c0, {{205.3, 684.7}, {58.0, 44.0}}, identifier: 'life-filter-mind', label: 'Mind'
+                                                          Image, 0x1053c70c0, {{214.3, 700.7}, {10.0, 12.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                                          StaticText, 0x1053c4000, {{227.3, 699.5}, {28.0, 14.3}}, label: 'Mind'
+                                                        Button, 0x1053c6bc0, {{267.3, 684.7}, {54.7, 44.0}}, identifier: 'life-filter-life', label: 'Life'
+                                                          Image, 0x1053c5b80, {{276.7, 701.0}, {13.0, 11.3}}, identifier: 'house.fill', label: 'Home'
+                                                          StaticText, 0x1053c66c0, {{293.0, 699.5}, {21.0, 14.3}}, label: 'Life'
+                                                    Other, 0x1053c5540, {{16.0, 744.7}, {350.0, 478.0}}, identifier: 'life-habit-group-today'
+                                                      Other, 0x1053c6f80, {{16.0, 744.7}, {350.0, 140.0}}
+                                                        Image, 0x1053c43c0, {{32.0, 760.7}, {52.0, 52.0}}, identifier: 'figure.run', label: 'Running'
+                                                        StaticText, 0x1053c7340, {{96.0, 760.7}, {128.7, 20.3}}, identifier: 'life-habit-row-Morning Stretch', label: 'Morning Stretch'
+                                                        Button, 0x1053c7e80, {{306.0, 760.7}, {44.0, 44.0}}, identifier: 'life-habit-actions-Morning Stretch', label: 'More actions'
+                                                        Button, 0x1053c75c0, {{238.0, 824.7}, {112.0, 44.0}}, label: 'Complete Morning Stretch'
+                                                          Image, 0x1053c5f40, {{248.7, 840.3}, {13.3, 13.0}}, identifier: 'checkmark', label: 'Selected', Selected
+                                                          StaticText, 0x1053c6580, {{248.7, 837.7}, {92.7, 18.0}}, label: 'Complete'
+                                                      Other, 0x1053c7700, {{16.0, 896.7}, {350.0, 152.0}}
+                                                        Image, 0x1053c6080, {{32.0, 912.7}, {52.0, 52.0}}, identifier: 'book.fill', label: 'Bookmark'
+                                                        StaticText, 0x1053c7c00, {{96.0, 912.7}, {40.3, 20.3}}, identifier: 'life-habit-row-Read', label: 'Read'
+                                                        Button, 0x1053c6a80, {{306.0, 912.7}, {44.0, 44.0}}, identifier: 'life-habit-actions-Read', label: 'More actions'
+                                                        StaticText, 0x11329c000, {{32.0, 977.3}, {18.7, 33.7}}, identifier: 'life-habit-value-Read', label: '0'
+                                                        StaticText, 0x11329c140, {{58.7, 989.7}, {55.7, 18.0}}, label: '/ 30 min'
+                                                        Button, 0x11329c280, {{288.0, 989.7}, {62.0, 18.0}}, label: 'Edit time'
+                                                        ProgressIndicator, 0x11329c3c0, {{32.0, 1028.7}, {318.0, 4.0}}, label: 'Read progress', value: 0%
+                                                          ProgressIndicator, 0x11329c500, {{32.0, 1018.7}, {318.0, 24.0}}, value: 0%
+                                                      Other, 0x11329c640, {{16.0, 1060.7}, {350.0, 162.0}}
+                                                        Image, 0x11329c780, {{32.0, 1076.7}, {52.0, 52.0}}, identifier: 'drop.fill', label: 'Water Drop'
+                                                        StaticText, 0x11329c8c0, {{96.0, 1076.7}, {47.3, 20.3}}, identifier: 'life-habit-row-Water', label: 'Water'
+                                                        Button, 0x11329ca00, {{306.0, 1076.7}, {44.0, 44.0}}, identifier: 'life-habit-actions-Water', label: 'More actions'
+                                                        Button, 0x11329cb40, {{32.0, 1140.7}, {44.0, 44.0}}, identifier: 'minus', label: 'Decrease Water', Disabled
+                                                        StaticText, 0x11329cc80, {{84.0, 1145.8}, {18.7, 33.7}}, identifier: 'life-habit-value-Water', label: '0'
+                                                        Button, 0x11329cdc0, {{188.0, 1140.7}, {44.0, 44.0}}, identifier: 'plus', label: 'Increase Water'
+                                                        StaticText, 0x11329cf00, {{106.7, 1158.2}, {73.3, 18.0}}, label: '/ 8 glasses'
+                                                        Image, 0x11329d040, {{33.0, 1193.7}, {8.3, 12.0}}, identifier: 'drop', label: 'Water Droplet'
+                                                        Image, 0x11329d180, {{47.3, 1193.7}, {8.3, 12.0}}, identifier: 'drop', label: 'Water Droplet'
+                                                        Image, 0x11329d2c0, {{61.7, 1193.7}, {8.3, 12.0}}, identifier: 'drop', label: 'Water Droplet'
+                                                        Image, 0x11329d400, {{76.0, 1193.7}, {8.3, 12.0}}, identifier: 'drop', label: 'Water Droplet'
+                                                        Image, 0x11329d540, {{90.3, 1193.7}, {8.3, 12.0}}, identifier: 'drop', label: 'Water Droplet'
+                                                        Image, 0x11329d680, {{104.7, 1193.7}, {8.3, 12.0}}, identifier: 'drop', label: 'Water Droplet'
+                                                        Image, 0x11329d7c0, {{119.0, 1193.7}, {8.3, 12.0}}, identifier: 'drop', label: 'Water Droplet'
+                                                        Image, 0x11329d900, {{133.3, 1193.7}, {8.3, 12.0}}, identifier: 'drop', label: 'Water Droplet'
+                                                    StaticText, 0x11329da40, {{5.8, 1238.7}, {370.3, 221.3}}, identifier: 'life-workout-summary', label: 'Weekly Workout Achievements, 2/9 done, Nov 30 – Dec 6, Workouts · Mon–Sun · DUNE + Apple Health'
+                                                      StaticText, 0x11329db80, {{38.3, 1259.7}, {181.3, 49.0}}, label: 'Weekly Workout Achievements'
+                                                      Image, 0x11329dcc0, {{38.3, 1260.3}, {17.3, 22.3}}, identifier: 'figure.run', label: 'Running'
+                                                      StaticText, 0x11329de00, {{36.0, 1316.7}, {88.0, 14.3}}, identifier: 'life-workout-week-period', label: 'Nov 30 – Dec 6'
+                                                      StaticText, 0x11329df40, {{36.0, 1343.2}, {36.7, 71.7}}, label: '2'
+                                                      Image, 0x11329e080, {{266.0, 1339.0}, {80.0, 80.0}}, identifier: 'trophy', label: 'Trophy Cup'
+                                                      StaticText, 0x11329e1c0, {{76.7, 1379.2}, {25.3, 26.3}}, label: '/ 9'
+                                                      StaticText, 0x11329e300, {{106.0, 1388.9}, {29.7, 14.3}}, label: 'Done'
+                                                      Other, 0x11329e440, {{5.8, 1421.0}, {370.3, 24.6}}
+                                                      Other, 0x11329e580, {{36.0, 1427.0}, {149.0, 13.0}}
+                                                    Button, 0x11329e6c0, {{36.0, 1460.0}, {310.0, 65.0}}, identifier: 'life-workout-challenges-toggle', label: 'Workout Challenges, 2/9', value: Expanded
+                                                      StaticText, 0x11329e800, {{36.0, 1483.5}, {143.7, 18.0}}, label: 'Workout Challenges'
+                                                      StaticText, 0x11329e940, {{306.0, 1485.4}, {18.7, 14.3}}, label: '2/9'
+                                                      Image, 0x11329ea80, {{334.0, 1489.3}, {10.7, 6.3}}, identifier: 'chevron.down', label: 'Go Down'
+                                                    StaticText, 0x11329ebc0, {{60.7, 1534.4}, {147.0, 18.0}}, identifier: 'life-workout-group-routine', label: 'Routine Consistency'
+                                                    StaticText, 0x11329ed00, {{327.0, 1536.2}, {19.0, 14.3}}, label: '1/2'
+                                                    StaticText, 0x11329ee40, {{36.0, 1565.7}, {22.0, 40.7}}, label: '6'
+                                                    StaticText, 0x11329ef80, {{62.0, 1586.7}, {51.7, 14.3}}, label: 'workouts'
+                                                    Other, 0x11329f0c0, {{37.0, 1645.4}, {79.7, 14.3}}, identifier: 'life-workout-metric-weeklyWorkout5', label: 'Workout 5x / week, 6 / 5'
+                                                      Image, 0x11329f200, {{37.0, 1646.7}, {12.0, 12.0}}, identifier: 'checkmark.circle.fill', label: 'Selected', Selected
+                                                      StaticText, 0x11329f340, {{52.0, 1645.4}, {64.7, 14.3}}, label: 'Workout 5x'
+                                                    Other, 0x11329f480, {{133.7, 1645.4}, {78.7, 14.3}}, identifier: 'life-workout-metric-weeklyWorkout7', label: 'Workout 7x / week, 6 / 7'
+                                                      Image, 0x11329f5c0, {{133.7, 1646.7}, {12.0, 12.0}}, identifier: 'circle', label: 'Circle'
+                                                      StaticText, 0x11329f700, {{148.7, 1645.4}, {63.7, 14.3}}, label: 'Workout 7x'
+                                                    StaticText, 0x11329f840, {{37.0, 1672.7}, {105.3, 14.4}}, label: 'Best streak 1w'
+                                                    StaticText, 0x11329f980, {{65.0, 1715.1}, {99.0, 18.0}}, identifier: 'life-workout-group-strength', label: 'Strength Split'
+                                                    StaticText, 0x11329fac0, {{327.0, 1716.9}, {19.0, 14.3}}, label: '1/6'
+                                                    StaticText, 0x11329fc00, {{37.0, 1964.0}, {105.3, 14.5}}, label: 'Best streak 1w'
+                                                    StaticText, 0x11329fd40, {{58.3, 2008.0}, {125.3, 18.0}}, identifier: 'life-workout-group-running', label: 'Running Distance'
+                                                    StaticText, 0x11329fe80, {{327.0, 2009.8}, {19.0, 14.3}}, label: '0/1'
+                                                    StaticText, 0x1132a4000, {{36.0, 2039.5}, {310.0, 40.7}}, identifier: 'life-workout-metric-weeklyRunning15km', label: '10.2, / 15 km, 4.8 km remaining'
+                                                      StaticText, 0x1132a4140, {{36.0, 2039.5}, {75.3, 40.7}}, label: '10.2'
+                                                      StaticText, 0x1132a4280, {{115.3, 2060.5}, {42.7, 14.3}}, label: '/ 15 km'
+                                                      StaticText, 0x1132a43c0, {{248.0, 2060.5}, {98.0, 14.3}}, label: '4.8 km remaining'
+                                                    StaticText, 0x1132a4500, {{36.0, 2212.5}, {230.3, 13.3}}, identifier: 'life-workout-source', label: 'Workouts · Mon–Sun · DUNE + Apple Health'
+                                                    Button, 0x1132a4640, {{32.0, 2278.0}, {318.0, 44.0}}, identifier: 'habit-heatmap', label: 'Practice Rhythm'
+                                                      StaticText, 0x1132a4780, {{32.0, 2278.0}, {318.0, 44.0}}, label: 'Practice Rhythm'
+                                                      Image, 0x1132a48c0, {{34.0, 2291.7}, {22.0, 16.0}}, identifier: 'chart.bar.fill', label: 'Chart Column'
+                                                      Image, 0x1132a4a00, {{203.7, 2296.3}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                                    StaticText, 0x1132a4b40, {{32.0, 2337.8}, {225.3, 40.7}}, label: '3 completions'
+                                                    StaticText, 0x1132a4c80, {{32.0, 2394.5}, {205.3, 14.3}}, label: 'Based on currently registered habits'
+                                                    Other, 0x1132a4dc0, {{32.0, 2424.8}, {318.0, 117.0}}, identifier: 'life-hero-trend'
+                                                      StaticText, 0x1132a4f00, {{32.0, 2424.8}, {105.0, 14.3}}, label: 'Daily completions'
+                                                      StaticText, 0x1132a5040, {{275.3, 2425.8}, {74.7, 13.3}}, label: 'Nov 29–Dec 5'
+                                                      Other, 0x1132a5180, {{44.3, 2451.2}, {14.0, 90.7}}, identifier: 'life-hero-trend-day-0', label: 'Nov 29', value: 0
+                                                        StaticText, 0x1132a52c0, {{47.6, 2451.2}, {7.3, 13.3}}, label: '0'
+                                                        Other, 0x1132a5400, {{32.0, 2472.5}, {38.6, 48.0}}
+                                                        StaticText, 0x1132a5540, {{44.3, 2528.5}, {14.0, 13.3}}, label: '29'
+                                                      Other, 0x1132a5680, {{90.9, 2451.2}, {14.0, 90.7}}, identifier: 'life-hero-trend-day-1', label: 'Nov 30', value: 0
+                                                        StaticText, 0x1132a57c0, {{94.2, 2451.2}, {7.3, 13.3}}, label: '0'
+                                                        Other, 0x1132a5900, {{78.6, 2472.5}, {38.6, 48.0}}
+                                                        StaticText, 0x1132a5a40, {{90.9, 2528.5}, {14.0, 13.3}}, label: '30'
+                                                      Other, 0x1132a5b80, {{140.8, 2451.2}, {7.3, 90.7}}, identifier: 'life-hero-trend-day-2', label: 'Dec 1', value: 0
+                                                        StaticText, 0x1132a5cc0, {{140.8, 2451.2}, {7.3, 13.3}}, label: '0'
+                                                        Other, 0x1132a5e00, {{125.1, 2472.5}, {38.6, 48.0}}
+                                                        StaticText, 0x1132a5f40, {{141.8, 2528.5}, {5.3, 13.3}}, label: '1'
+                                                      Other, 0x1132a6080, {{184.0, 2451.2}, {14.0, 90.7}}, identifier: 'life-hero-trend-day-3', label: 'Dec 2', value: 1
+                                                        StaticText, 0x1132a61c0, {{187.3, 2451.2}, {7.3, 13.3}}, label: '1'
+                                                        Other, 0x1132a6300, {{184.0, 2496.7}, {14.0, 24.0}}
+                                                        StaticText, 0x1132a6440, {{187.5, 2528.5}, {7.0, 13.3}}, label: '2'
+                                                      Other, 0x1132a6580, {{233.9, 2451.2}, {7.3, 90.7}}, identifier: 'life-hero-trend-day-4', label: 'Dec 3', value: 0
+                                                        StaticText, 0x1132a66c0, {{233.9, 2451.2}, {7.3, 13.3}}, label: '0'
+                                                        Other, 0x1132a6800, {{218.3, 2472.5}, {38.6, 48.0}}
+                                                        StaticText, 0x1132a6940, {{234.1, 2528.5}, {7.0, 13.3}}, label: '3'
+                                                      Other, 0x1132a6a80, {{277.0, 2451.2}, {14.0, 90.7}}, identifier: 'life-hero-trend-day-5', label: 'Dec 4', value: 2
+                                                        StaticText, 0x1132a6bc0, {{280.5, 2451.2}, {7.3, 13.3}}, label: '2'
+                                                        Other, 0x1132a6d00, {{277.0, 2472.7}, {14.0, 48.0}}
+                                                        StaticText, 0x1132a6e40, {{280.5, 2528.5}, {7.3, 13.3}}, label: '4'
+                                                      Other, 0x1132a6f80, {{327.0, 2451.2}, {7.3, 90.7}}, identifier: 'life-hero-trend-day-6', label: 'Dec 5', value: 0
+                                                        StaticText, 0x1132a70c0, {{327.0, 2451.2}, {7.3, 13.3}}, label: '0'
+                                                        Other, 0x1132a7200, {{311.4, 2472.5}, {38.6, 48.0}}
+                                                        StaticText, 0x1132a7340, {{327.2, 2528.5}, {7.0, 13.3}}, label: '5'
+                                                    StaticText, 0x1132a7480, {{32.0, 2557.8}, {108.7, 18.0}}, label: '28-day pattern'
+                                                    Other, 0x1132a75c0, {{32.0, 2592.0}, {42.0, 18.0}}, identifier: 'life-rhythm-pattern', label: 'Nov 8', value: Before start
+                                                    Other, 0x1132a7700, {{78.0, 2592.0}, {42.0, 18.0}}, identifier: 'life-rhythm-pattern', label: 'Nov 9', value: Before start
+                                                    Other, 0x1132a7840, {{124.0, 2592.0}, {42.0, 18.0}}, identifier: 'life-rhythm-pattern', label: 'Nov 10', value: Before start
+                                                    Other, 0x1132a7980, {{170.0, 2592.0}, {42.0, 18.0}}, identifier: 'life-rhythm-pattern', label: 'Nov 11', value: Before start
+                                                    Other, 0x1132a7ac0, {{216.0, 2592.0}, {42.0, 18.0}}, identifier: 'life-rhythm-pattern', label: 'Nov 12', value: Before start
+                                                    Other, 0x1132a7c00, {{262.0, 2592.0}, {42.0, 18.0}}, identifier: 'life-rhythm-pattern', label: 'Nov 13', value: Before start
+                                                    Other, 0x1132a7d40, {{308.0, 2592.0}, {42.0, 18.0}}, identifier: 'life-rhythm-pattern', label: 'Nov 14', value: Before start
+                                                    Other, 0x1132a7e80, {{32.0, 2614.0}, {42.0, 18.0}}, identifier: 'life-rhythm-pattern', label: 'Nov 15', value: Before start
+                                                    Other, 0x108640000, {{78.0, 2614.0}, {42.0, 18.0}}, identifier: 'life-rhythm-pattern', label: 'Nov 16', value: Before start
+                                                    Other, 0x108640140, {{124.0, 2614.0}, {42.0, 18.0}}, identifier: 'life-rhythm-pattern', label: 'Nov 17', value: Before start
+                                                    Other, 0x108640280, {{170.0, 2614.0}, {42.0, 18.0}}, identifier: 'life-rhythm-pattern', label: 'Nov 18', value: Before start
+                                                    Other, 0x1086403c0, {{216.0, 2614.0}, {42.0, 18.0}}, identifier: 'life-rhythm-pattern', label: 'Nov 19', value: Before start
+                                                    Other, 0x108640500, {{262.0, 2614.0}, {42.0, 18.0}}, identifier: 'life-rhythm-pattern', label: 'Nov 20', value: Before start
+                                                    Other, 0x108640640, {{308.0, 2614.0}, {42.0, 18.0}}, identifier: 'life-rhythm-pattern', label: 'Nov 21', value: Before start
+                                                    Other, 0x108640780, {{32.0, 2636.0}, {42.0, 18.0}}, identifier: 'life-rhythm-pattern', label: 'Nov 22', value: Before start
+                                                    Other, 0x1086408c0, {{78.0, 2636.0}, {42.0, 18.0}}, identifier: 'life-rhythm-pattern', label: 'Nov 23', value: Before start
+                                                    Other, 0x108640a00, {{124.0, 2636.0}, {42.0, 18.0}}, identifier: 'life-rhythm-pattern', label: 'Nov 24', value: Before start
+                                                    Other, 0x108640b40, {{170.0, 2636.0}, {42.0, 18.0}}, identifier: 'life-rhythm-pattern', label: 'Nov 25', value: Before start
+                                                    Other, 0x108640c80, {{216.0, 2636.0}, {42.0, 18.0}}, identifier: 'life-rhythm-pattern', label: 'Nov 26', value: Before start
+                                                    Other, 0x108640dc0, {{262.0, 2636.0}, {42.0, 18.0}}, identifier: 'life-rhythm-pattern', label: 'Nov 27', value: Before start
+                                                    Other, 0x108640f00, {{308.0, 2636.0}, {42.0, 18.0}}, identifier: 'life-rhythm-pattern', label: 'Nov 28', value: Before start
+                                                    Other, 0x108641040, {{32.0, 2658.0}, {42.0, 18.0}}, identifier: 'life-rhythm-pattern', label: 'Nov 29', value: 0
+                                                    Other, 0x108641180, {{78.0, 2658.0}, {42.0, 18.0}}, identifier: 'life-rhythm-pattern', label: 'Nov 30', value: 0
+                                                    Other, 0x1086412c0, {{124.0, 2658.0}, {42.0, 18.0}}, identifier: 'life-rhythm-pattern', label: 'Dec 1', value: 0
+                                                    Other, 0x108641400, {{170.0, 2658.0}, {42.0, 18.0}}, identifier: 'life-rhythm-pattern', label: 'Dec 2', value: 1
+                                                    Other, 0x108641540, {{216.0, 2658.0}, {42.0, 18.0}}, identifier: 'life-rhythm-pattern', label: 'Dec 3', value: 0
+                                                    Other, 0x108641680, {{262.0, 2658.0}, {42.0, 18.0}}, identifier: 'life-rhythm-pattern', label: 'Dec 4', value: 2
+                                                    Other, 0x1086417c0, {{308.0, 2658.0}, {42.0, 18.0}}, identifier: 'life-rhythm-pattern', label: 'Dec 5', value: 0
+                                                    StaticText, 0x108641900, {{32.0, 2691.8}, {133.7, 13.3}}, label: 'Before start · 0 · 1 · 2 · 3+'
+                                                    Button, 0x108641a40, {{32.0, 2753.3}, {318.0, 44.0}}, identifier: 'life-weekly-report-button', label: 'Weekly Reflection'
+                                                      StaticText, 0x108641b80, {{32.0, 2753.3}, {318.0, 44.0}}, label: 'Weekly Reflection'
+                                                      Image, 0x108641cc0, {{33.7, 2765.7}, {16.0, 19.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                                      Image, 0x108641e00, {{208.3, 2772.0}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                                    StaticText, 0x108641f40, {{32.0, 2813.2}, {87.7, 14.3}}, label: 'Nov 30 – Dec 5'
+                                                    StaticText, 0x108642080, {{32.0, 2843.5}, {22.7, 40.7}}, identifier: 'life-weekly-days-recorded', label: '2'
+                                                    StaticText, 0x1086421c0, {{201.0, 2843.5}, {22.7, 40.7}}, identifier: 'life-weekly-completed-practices', label: '3'
+                                                    StaticText, 0x108642300, {{32.0, 2888.2}, {82.3, 14.3}}, label: 'Days recorded'
+                                                    StaticText, 0x108642440, {{201.0, 2888.2}, {118.0, 14.3}}, label: 'Completed practices'
+                                                    StaticText, 0x108642580, {{32.0, 2918.5}, {205.3, 14.3}}, label: 'Based on currently registered habits'
+                                                    Button, 0x1086426c0, {{16.0, 2965.0}, {350.0, 76.0}}, identifier: 'life-manage-habits', label: 'Manage Habits'
+                                                      StaticText, 0x108642800, {{32.0, 2981.0}, {318.0, 44.0}}, label: 'Manage Habits'
+                                                      Image, 0x108642940, {{34.0, 2995.3}, {17.7, 15.0}}, identifier: 'slider.horizontal.3', label: 'Edit'
+                                                      Image, 0x108642a80, {{187.3, 2999.3}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                                    Other, 0x108642bc0, {{0.0, 0.0}, {0.0, 0.0}}
+                                                  Other, 0x108642d00, {{433.0, 82.0}, {30.0, 537.0}}, label: 'Vertical scroll bar, 6 pages', value: 0%
+                                                    Other, 0x108642e40, {{460.0, 85.0}, {3.0, 124.0}}
+                                                  Other, 0x108642f80, {{433.0, 82.0}, {30.0, 537.0}}, label: 'Vertical scroll bar, 6 pages', value: 0%
+                                                    Other, 0x1086430c0, {{460.0, 85.0}, {3.0, 124.0}}
+                                                Button, 0x108643200, {{161.0, 198.0}, {60.0, 24.0}}, identifier: 'wave-refresh-test-trigger', label: 'Trigger Refresh', value: 0
+                                                Other, 0x108643340, {{191.0, 363.0}, {0.0, 0.0}}
+                            Other, 0x108643480, {{0.0, 0.0}, {466.0, 678.0}}
+                              Other, 0x1086435c0, {{0.0, 0.0}, {466.0, 678.0}}
+                Other, 0x108643700, {{0.0, 0.0}, {466.0, 678.0}}
+                  Toolbar, 0x108643840, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x108643980, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x108643ac0, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x108643c00, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x108643d40, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x108643e80, {{394.0, 174.0}, {48.0, 48.0}}
+                              Other, 0x108744000, {{394.0, 174.0}, {48.0, 48.0}}
+                                Other, 0x108744140, {{399.0, 180.0}, {38.0, 36.0}}
+                                  Other, 0x108744280, {{399.0, 180.0}, {38.0, 36.0}}
+                                    Other, 0x1087443c0, {{399.0, 180.0}, {38.0, 36.0}}
+                                      Other, 0x108744500, {{399.0, 180.0}, {38.0, 36.0}}
+                                        Button, 0x108744640, {{405.3, 180.0}, {25.3, 36.0}}, identifier: 'life-toolbar-add', label: 'Add habit'
+                                          Button, 0x108744780, {{405.3, 180.0}, {25.3, 36.0}}
+                                            Image, 0x1087448c0, {{409.0, 189.0}, {18.0, 18.0}}, identifier: 'plus', label: 'Add'
+                        Other, 0x108744a00, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x108744b40, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x108744c80, {{394.0, 442.0}, {48.0, 212.0}}
+                              Other, 0x108744dc0, {{394.0, 442.0}, {48.0, 212.0}}
+                                Other, 0x108744f00, {{394.0, 442.0}, {48.0, 212.0}}
+                                  Other, 0x108745040, {{394.0, 442.0}, {48.0, 212.0}}
+                                    Other, 0x108745180, {{394.0, 442.0}, {48.0, 212.0}}
+                                      Other, 0x1087452c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x108745400, {{394.0, 442.0}, {44.0, 58.0}}
+                                        Other, 0x108745540, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Button, 0x108745680, {{396.0, 444.0}, {44.0, 58.0}}, identifier: 'tab-today', label: 'Today'
+                                            Image, 0x1087457c0, {{405.3, 456.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: 'Heart on a text clipboard, filled'
+                                          Button, 0x108745900, {{396.0, 494.0}, {44.0, 58.0}}, identifier: 'tab-activity', label: 'Activity'
+                                            Image, 0x108745a40, {{406.3, 507.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: 'Flame'
+                                          Button, 0x108745b80, {{396.0, 544.0}, {44.0, 58.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                                            Image, 0x108745cc0, {{403.7, 560.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: 'Leaf'
+                                          Button, 0x108745e00, {{396.0, 594.0}, {44.0, 58.0}}, identifier: 'tab-life', label: 'Life', Selected
+                                            Image, 0x108745f40, {{402.0, 609.3}, {32.0, 27.3}}, identifier: 'checklist', label: 'Checklist with checkmarks'
+                                        Other, 0x108746080, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x1087461c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Other, 0x108746300, {{394.0, 442.0}, {48.0, 212.0}}
+                                            Other, 0x108746440, {{394.0, 442.0}, {48.0, 212.0}}
+                                              Other, 0x108746580, {{394.0, 442.0}, {48.0, 212.0}}
+                                                Other, 0x1087466c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                              Other, 0x108746800, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x108746940, {{396.0, 594.0}, {44.0, 58.0}}
+                                          Other, 0x108746a80, {{396.0, 594.0}, {44.0, 58.0}}
+                                            Other, 0x108746bc0, {{396.0, 594.0}, {44.0, 58.0}}
+                                            Other, 0x108746d00, {{396.0, 594.0}, {44.0, 58.0}}
+                                              Other, 0x108746e40, {{396.0, 594.0}, {44.0, 58.0}}
+                                                Other, 0x108746f80, {{396.0, 594.0}, {44.0, 58.0}}
+                                                  Other, 0x1087470c0, {{396.0, 594.0}, {44.0, 58.0}}
+                                                Other, 0x108747200, {{396.0, 594.0}, {44.0, 58.0}}
+                                              Other, 0x108747340, {{396.0, 594.0}, {44.0, 58.0}}
+              Other, 0x108747480, {{191.0, 322.0}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x112cd9400, pid: 95229, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x1087475c0, pid: 95229, label: 'DUNE'
+  }
+)

@@ -4,6 +4,7 @@ import Foundation
 @MainActor
 enum HabitLogResolution {
     static let dailyTotalMemo = "[dune-life-daily-total]"
+    static let notDoneMemo = "[dune-life-not-done]"
     private static let skipMemo = "[dune-life-cycle-skip]"
     private static let snoozeMemo = "[dune-life-cycle-snooze]"
 
@@ -20,7 +21,9 @@ enum HabitLogResolution {
         var retainedIDs = Set<UUID>()
 
         for dayLogs in groups.values {
-            guard let winner = dayLogs.filter({ !$0.isAutoCompleted && $0.memo == dailyTotalMemo })
+            guard let winner = dayLogs.filter({
+                !$0.isAutoCompleted && ($0.memo == dailyTotalMemo || isExplicitlyNotDone($0))
+            })
                 .max(by: isEarlier) else {
                 retainedIDs.formUnion(dayLogs.map(\.id))
                 continue
@@ -41,6 +44,10 @@ enum HabitLogResolution {
 
     static func isZeroTombstone(_ log: HabitLog) -> Bool {
         !log.isAutoCompleted && log.memo == dailyTotalMemo && log.value == 0
+    }
+
+    static func isExplicitlyNotDone(_ log: HabitLog) -> Bool {
+        !log.isAutoCompleted && log.memo == notDoneMemo && log.value == 0
     }
 
     static func isEarlier(_ lhs: HabitLog, _ rhs: HabitLog) -> Bool {

@@ -1,0 +1,513 @@
+[
+  {
+    "screen": "L01",
+    "caption": "빠른 기록과 고정된 습관",
+    "source": "7c2b27c7ceaa83f4f1456bd146df00e7002f36f1",
+    "device": "iPhone 17",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "testResult": "passed",
+    "file": "L01-iphone-pinned.png",
+    "accessibility": "L01-iphone-pinned.ax.txt",
+    "test": "LifeFlowUITests/testJournalPinManagementKeepsSelectionWhenReopened()",
+    "capturedAt": "2026-12-05T17:03:18.877000+09:00",
+    "pixels": [
+      1206,
+      2622
+    ],
+    "sha256": "3c28a19b5403e4a9061bebb8d0dedf840e6a7ffa7c21c592c58ad1b20d15fdc3"
+  },
+  {
+    "screen": "L01",
+    "caption": "안 함으로 저장된 상태를 다시 열기",
+    "source": "7c2b27c7ceaa83f4f1456bd146df00e7002f36f1",
+    "device": "iPhone 17",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "testResult": "passed",
+    "file": "L01-iphone-check-edit.png",
+    "accessibility": "L01-iphone-check-edit.ax.txt",
+    "test": "LifeFlowUITests/testJournalQuickRecordCheckKeepsThreeDistinctResults()",
+    "capturedAt": "2026-12-05T17:04:41.400000+09:00",
+    "pixels": [
+      1206,
+      2622
+    ],
+    "sha256": "38f27cea445431acc97eb88997e14ef0b887cd02d6d0bb1f494052d21ce6fba5"
+  },
+  {
+    "screen": "L01",
+    "caption": "미기록으로 바꾼 뒤의 빠른 기록",
+    "source": "7c2b27c7ceaa83f4f1456bd146df00e7002f36f1",
+    "device": "iPhone 17",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "testResult": "passed",
+    "file": "L01-iphone-unrecorded.png",
+    "accessibility": "L01-iphone-unrecorded.ax.txt",
+    "test": "LifeFlowUITests/testJournalQuickRecordCheckKeepsThreeDistinctResults()",
+    "capturedAt": "2026-12-05T17:04:47.596000+09:00",
+    "pixels": [
+      1206,
+      2622
+    ],
+    "sha256": "a8bb51ed5f8bd175f921fd179b9952e596b543a876b6a0bd594bf60813a80ce3"
+  },
+  {
+    "screen": "L01",
+    "caption": "물 1,250mL의 하루 합계 수정",
+    "source": "7c2b27c7ceaa83f4f1456bd146df00e7002f36f1",
+    "device": "iPhone 17",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "testResult": "passed",
+    "file": "L01-iphone-water-edit.png",
+    "accessibility": "L01-iphone-water-edit.ax.txt",
+    "test": "LifeFlowUITests/testJournalExistingMilliliterTotalHealthSourceAndPinRelaunch()",
+    "capturedAt": "2026-12-05T17:02:49.861000+09:00",
+    "pixels": [
+      1206,
+      2622
+    ],
+    "sha256": "916181f1204d66ca5ce1451389a4fbbe380fcff5b89a94058cb05f02da1c825a"
+  },
+  {
+    "screen": "L01",
+    "caption": "Apple 건강 걷기 21분과 출처",
+    "source": "7c2b27c7ceaa83f4f1456bd146df00e7002f36f1",
+    "device": "iPhone 17",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "testResult": "passed",
+    "file": "L01-iphone-health-source.png",
+    "accessibility": "L01-iphone-health-source.ax.txt",
+    "test": "LifeFlowUITests/testJournalExistingMilliliterTotalHealthSourceAndPinRelaunch()",
+    "capturedAt": "2026-12-05T17:02:54.686000+09:00",
+    "pixels": [
+      1206,
+      2622
+    ],
+    "sha256": "e081f3f910d711d21fa7cdbe9297c5a59b45e3393e41d0b2414dd561d1c74aba"
+  },
+  {
+    "screen": "L05",
+    "caption": "오늘 20.5분과 어제 30분 기록 이력",
+    "source": "7c2b27c7ceaa83f4f1456bd146df00e7002f36f1",
+    "device": "iPhone 17",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "testResult": "passed",
+    "file": "L05-iphone-history.png",
+    "accessibility": "L05-iphone-history.ax.txt",
+    "test": "LifeFlowUITests/testJournalQuickRecordAmountAndSeededWorkoutEvidence()",
+    "capturedAt": "2026-12-05T17:04:05.613000+09:00",
+    "pixels": [
+      1206,
+      2622
+    ],
+    "sha256": "4a4eebbbb2d83a45a15e2aa48266299b90b7a7d2bb45be208722d1a2d5e3b5de"
+  },
+  {
+    "screen": "L09",
+    "caption": "지난 날짜의 기존 합계 수정",
+    "source": "7c2b27c7ceaa83f4f1456bd146df00e7002f36f1",
+    "device": "iPhone 17",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "testResult": "passed",
+    "file": "L09-iphone-past-total.png",
+    "accessibility": "L09-iphone-past-total.ax.txt",
+    "test": "LifeFlowUITests/testPastReadTotalReplacesYesterdayAndLeavesTodayUnchanged()",
+    "capturedAt": "2026-12-05T17:05:15.188000+09:00",
+    "pixels": [
+      1206,
+      2622
+    ],
+    "sha256": "2279c4aaa8b4f02b4f046a4270c3e6316f7e1fec6339d1324aee44135921ef85"
+  },
+  {
+    "screen": "L01",
+    "caption": "빠른 기록과 고정된 습관",
+    "source": "8c2270527edec18e28424752fc2d7d6864d4faca",
+    "device": "iPad Pro 11형 (M5)",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "testResult": "passed",
+    "file": "L01-ipad-pinned.png",
+    "accessibility": "L01-ipad-pinned.ax.txt",
+    "test": "LifeFlowUITests/testJournalPinManagementKeepsSelectionWhenReopened()",
+    "capturedAt": "2026-12-05T17:22:58.143000+09:00",
+    "pixels": [
+      1668,
+      2420
+    ],
+    "sha256": "54971a849aa996200cd538c60acb6b12a46bad36e2237d004e7e7cdb9c21f283"
+  },
+  {
+    "screen": "L01",
+    "caption": "안 함으로 저장된 상태를 다시 열기",
+    "source": "8c2270527edec18e28424752fc2d7d6864d4faca",
+    "device": "iPad Pro 11형 (M5)",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "testResult": "passed",
+    "file": "L01-ipad-check-edit.png",
+    "accessibility": "L01-ipad-check-edit.ax.txt",
+    "test": "LifeFlowUITests/testJournalQuickRecordCheckKeepsThreeDistinctResults()",
+    "capturedAt": "2026-12-05T17:24:21.727000+09:00",
+    "pixels": [
+      1668,
+      2420
+    ],
+    "sha256": "02d2f02153dd8699089f992d448e7e5199df6436e1cedc6dc5d5da5c1ad44120"
+  },
+  {
+    "screen": "L01",
+    "caption": "미기록으로 바꾼 뒤의 빠른 기록",
+    "source": "8c2270527edec18e28424752fc2d7d6864d4faca",
+    "device": "iPad Pro 11형 (M5)",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "testResult": "passed",
+    "file": "L01-ipad-unrecorded.png",
+    "accessibility": "L01-ipad-unrecorded.ax.txt",
+    "test": "LifeFlowUITests/testJournalQuickRecordCheckKeepsThreeDistinctResults()",
+    "capturedAt": "2026-12-05T17:24:27.824000+09:00",
+    "pixels": [
+      1668,
+      2420
+    ],
+    "sha256": "c22630fdcb93538eea58ba42a569b79ef356312a1fbd68683c1bb8b018a4fc2a"
+  },
+  {
+    "screen": "L01",
+    "caption": "물 1,250mL의 하루 합계 수정",
+    "source": "8c2270527edec18e28424752fc2d7d6864d4faca",
+    "device": "iPad Pro 11형 (M5)",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "testResult": "passed",
+    "file": "L01-ipad-water-edit.png",
+    "accessibility": "L01-ipad-water-edit.ax.txt",
+    "test": "LifeFlowUITests/testJournalExistingMilliliterTotalHealthSourceAndPinRelaunch()",
+    "capturedAt": "2026-12-05T17:22:28.898000+09:00",
+    "pixels": [
+      1668,
+      2420
+    ],
+    "sha256": "4d6e22a5052a9e453ed9a221986e639897424f01f7b6dc206a877caf528dfb72"
+  },
+  {
+    "screen": "L01",
+    "caption": "Apple 건강 걷기 21분과 출처",
+    "source": "8c2270527edec18e28424752fc2d7d6864d4faca",
+    "device": "iPad Pro 11형 (M5)",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "testResult": "passed",
+    "file": "L01-ipad-health-source.png",
+    "accessibility": "L01-ipad-health-source.ax.txt",
+    "test": "LifeFlowUITests/testJournalExistingMilliliterTotalHealthSourceAndPinRelaunch()",
+    "capturedAt": "2026-12-05T17:22:33.601000+09:00",
+    "pixels": [
+      1668,
+      2420
+    ],
+    "sha256": "bfe77392614a0ff8a60967ba5492a922307de2960c0203c842526dba5bd72025"
+  },
+  {
+    "screen": "L05",
+    "caption": "오늘 20.5분과 어제 30분 기록 이력",
+    "source": "8c2270527edec18e28424752fc2d7d6864d4faca",
+    "device": "iPad Pro 11형 (M5)",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "testResult": "passed",
+    "file": "L05-ipad-history.png",
+    "accessibility": "L05-ipad-history.ax.txt",
+    "test": "LifeFlowUITests/testJournalQuickRecordAmountAndSeededWorkoutEvidence()",
+    "capturedAt": "2026-12-05T17:23:43.793000+09:00",
+    "pixels": [
+      1668,
+      2420
+    ],
+    "sha256": "875ffccd3c127257bc810a99f5cef7023215724a2769e30d79f8be9b81b4a926"
+  },
+  {
+    "screen": "L09",
+    "caption": "지난 날짜의 기존 합계 수정",
+    "source": "8c2270527edec18e28424752fc2d7d6864d4faca",
+    "device": "iPad Pro 11형 (M5)",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "testResult": "passed",
+    "file": "L09-ipad-past-total.png",
+    "accessibility": "L09-ipad-past-total.ax.txt",
+    "test": "LifeFlowUITests/testPastReadTotalReplacesYesterdayAndLeavesTodayUnchanged()",
+    "capturedAt": "2026-12-05T17:24:55.170000+09:00",
+    "pixels": [
+      1668,
+      2420
+    ],
+    "sha256": "87860eeea2c60c839560b325a07d1ee9654bbbe5a12c5cc710e6b7162ec68da0"
+  },
+  {
+    "screen": "L01",
+    "caption": "빠른 기록과 고정된 습관",
+    "source": "8c2270527edec18e28424752fc2d7d6864d4faca",
+    "device": "iPhone Duo 접힘",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "testResult": "passed",
+    "file": "L01-duo-0-pinned.png",
+    "accessibility": "L01-duo-0-pinned.ax.txt",
+    "test": "LifeFlowUITests/testJournalPinManagementKeepsSelectionWhenReopened()",
+    "capturedAt": "2026-12-05T17:33:25.706000+09:00",
+    "pixels": [
+      1398,
+      2034
+    ],
+    "sha256": "eda65a07ba722453669944d6fbe6a5fc8979472b2ff8a801dffa181f1c9a590d"
+  },
+  {
+    "screen": "L01",
+    "caption": "안 함으로 저장된 빠른 기록",
+    "source": "8c2270527edec18e28424752fc2d7d6864d4faca",
+    "device": "iPhone Duo 접힘",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "testResult": "passed",
+    "file": "L01-duo-0-check-saved.png",
+    "accessibility": "L01-duo-0-check-saved.ax.txt",
+    "test": "LifeFlowUITests/testJournalQuickRecordCheckKeepsThreeDistinctResults()",
+    "capturedAt": "2026-12-05T17:34:32.379000+09:00",
+    "pixels": [
+      1398,
+      2034
+    ],
+    "sha256": "f51a9a5c92109f0c823485f6263a48e90d26f0da3d34668a368609a3a21122d1"
+  },
+  {
+    "screen": "L01",
+    "caption": "미기록으로 바꾼 뒤의 빠른 기록",
+    "source": "8c2270527edec18e28424752fc2d7d6864d4faca",
+    "device": "iPhone Duo 접힘",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "testResult": "passed",
+    "file": "L01-duo-0-unrecorded.png",
+    "accessibility": "L01-duo-0-unrecorded.ax.txt",
+    "test": "LifeFlowUITests/testJournalQuickRecordCheckKeepsThreeDistinctResults()",
+    "capturedAt": "2026-12-05T17:34:42.844000+09:00",
+    "pixels": [
+      1398,
+      2034
+    ],
+    "sha256": "00f9786c8c988f58b66d1189dd4334113aa06a1301929d549ea2fa4a826a8877"
+  },
+  {
+    "screen": "L01",
+    "caption": "물 1,250mL의 하루 합계 수정",
+    "source": "8c2270527edec18e28424752fc2d7d6864d4faca",
+    "device": "iPhone Duo 접힘",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "testResult": "passed",
+    "file": "L01-duo-0-water-edit.png",
+    "accessibility": "L01-duo-0-water-edit.ax.txt",
+    "test": "LifeFlowUITests/testJournalExistingMilliliterTotalHealthSourceAndPinRelaunch()",
+    "capturedAt": "2026-12-05T17:32:54.175000+09:00",
+    "pixels": [
+      1398,
+      2034
+    ],
+    "sha256": "5956f258ac0dc82a96798384e27f226bbc32fb8cca4e56298fe1b3edec92c8f2"
+  },
+  {
+    "screen": "L01",
+    "caption": "Apple 건강 걷기 21분과 출처",
+    "source": "8c2270527edec18e28424752fc2d7d6864d4faca",
+    "device": "iPhone Duo 접힘",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "testResult": "passed",
+    "file": "L01-duo-0-health-source.png",
+    "accessibility": "L01-duo-0-health-source.ax.txt",
+    "test": "LifeFlowUITests/testJournalExistingMilliliterTotalHealthSourceAndPinRelaunch()",
+    "capturedAt": "2026-12-05T17:32:59.134000+09:00",
+    "pixels": [
+      1398,
+      2034
+    ],
+    "sha256": "390cef3782d3c07c467377875e6eed3d9c34c72e922b70f443973c7391508c25"
+  },
+  {
+    "screen": "L05",
+    "caption": "오늘 20.5분과 어제 30분 기록 이력",
+    "source": "2afab1a7c1d7c8139d9926a5832e4764d65d6239",
+    "device": "iPhone Duo 접힘",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "testResult": "passed",
+    "file": "L05-duo-0-history.png",
+    "accessibility": "L05-duo-0-history.ax.txt",
+    "test": "LifeFlowUITests/testJournalQuickRecordAmountAndSeededWorkoutEvidence()",
+    "capturedAt": "2026-12-05T17:38:06.662000+09:00",
+    "pixels": [
+      1398,
+      2034
+    ],
+    "sha256": "51fc0f9dae316e9ac2d1a3f16742f98460f0be4fb2287de4d5ccd4893563da49"
+  },
+  {
+    "screen": "L09",
+    "caption": "지난 날짜의 기존 합계 수정",
+    "source": "8c2270527edec18e28424752fc2d7d6864d4faca",
+    "device": "iPhone Duo 접힘",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "testResult": "passed",
+    "file": "L09-duo-0-past-total.png",
+    "accessibility": "L09-duo-0-past-total.ax.txt",
+    "test": "LifeFlowUITests/testPastReadTotalReplacesYesterdayAndLeavesTodayUnchanged()",
+    "capturedAt": "2026-12-05T17:35:10.161000+09:00",
+    "pixels": [
+      1398,
+      2034
+    ],
+    "sha256": "eb2dcf26ba3a25c42a347893185625a9cea3d7d44cf41481b0b35b3e61c46dc5"
+  },
+  {
+    "screen": "L01",
+    "caption": "빠른 기록과 고정된 습관",
+    "source": "2afab1a7c1d7c8139d9926a5832e4764d65d6239",
+    "device": "iPhone Duo 펼침",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "testResult": "passed",
+    "file": "L01-duo-180-pinned.png",
+    "accessibility": "L01-duo-180-pinned.ax.txt",
+    "test": "LifeFlowUITests/testJournalPinManagementKeepsSelectionWhenReopened()",
+    "capturedAt": "2026-12-05T17:41:10.864712+09:00",
+    "pixels": [
+      2853,
+      2007
+    ],
+    "sha256": "7114ea0691af51ac8eda55edae71125b5a5adee977e9e6978c2abaabda2fcf31",
+    "captureMethod": "simctl active Duo display"
+  },
+  {
+    "screen": "L01",
+    "caption": "안 함으로 저장된 상태를 다시 열기",
+    "source": "2afab1a7c1d7c8139d9926a5832e4764d65d6239",
+    "device": "iPhone Duo 펼침",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "testResult": "passed",
+    "file": "L01-duo-180-check-edit.png",
+    "accessibility": "L01-duo-180-check-edit.ax.txt",
+    "test": "LifeFlowUITests/testJournalQuickRecordCheckKeepsThreeDistinctResults()",
+    "capturedAt": "2026-12-05T17:43:42.886665+09:00",
+    "pixels": [
+      2853,
+      2007
+    ],
+    "sha256": "97c0e853079eddfe7f24597f9a2b6c91dbb33cc3cc674fe09624f053bd2aeb0d",
+    "captureMethod": "simctl active Duo display"
+  },
+  {
+    "screen": "L01",
+    "caption": "미기록으로 바꾼 뒤의 빠른 기록",
+    "source": "2afab1a7c1d7c8139d9926a5832e4764d65d6239",
+    "device": "iPhone Duo 펼침",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "testResult": "passed",
+    "file": "L01-duo-180-unrecorded.png",
+    "accessibility": "L01-duo-180-unrecorded.ax.txt",
+    "test": "LifeFlowUITests/testJournalQuickRecordCheckKeepsThreeDistinctResults()",
+    "capturedAt": "2026-12-05T17:43:54.965430+09:00",
+    "pixels": [
+      2853,
+      2007
+    ],
+    "sha256": "47904219a728a3fb24c24824352c70594b5fe624ba398c40ec28a0c08cbd43fb",
+    "captureMethod": "simctl active Duo display"
+  },
+  {
+    "screen": "L01",
+    "caption": "물 1,250mL의 하루 합계 수정",
+    "source": "2afab1a7c1d7c8139d9926a5832e4764d65d6239",
+    "device": "iPhone Duo 펼침",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "testResult": "passed",
+    "file": "L01-duo-180-water-edit.png",
+    "accessibility": "L01-duo-180-water-edit.ax.txt",
+    "test": "LifeFlowUITests/testJournalExistingMilliliterTotalHealthSourceAndPinRelaunch()",
+    "capturedAt": "2026-12-05T17:40:21.636324+09:00",
+    "pixels": [
+      2853,
+      2007
+    ],
+    "sha256": "51bf46754aa0647ba8ef7d57ec0d083fcd50601ec5752dbac88ebea9067f124f",
+    "captureMethod": "simctl active Duo display"
+  },
+  {
+    "screen": "L01",
+    "caption": "Apple 건강 걷기 21분과 출처",
+    "source": "2afab1a7c1d7c8139d9926a5832e4764d65d6239",
+    "device": "iPhone Duo 펼침",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "testResult": "passed",
+    "file": "L01-duo-180-health-source.png",
+    "accessibility": "L01-duo-180-health-source.ax.txt",
+    "test": "LifeFlowUITests/testJournalExistingMilliliterTotalHealthSourceAndPinRelaunch()",
+    "capturedAt": "2026-12-05T17:40:31.868451+09:00",
+    "pixels": [
+      2853,
+      2007
+    ],
+    "sha256": "ed2af2c60617daa3e1e3755b4f6dd579436e9d339e88222204da8d9985558f39",
+    "captureMethod": "simctl active Duo display"
+  },
+  {
+    "screen": "L05",
+    "caption": "오늘 20.5분과 어제 30분 기록 이력",
+    "source": "2afab1a7c1d7c8139d9926a5832e4764d65d6239",
+    "device": "iPhone Duo 펼침",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "testResult": "passed",
+    "file": "L05-duo-180-history.png",
+    "accessibility": "L05-duo-180-history.ax.txt",
+    "test": "LifeFlowUITests/testJournalQuickRecordAmountAndSeededWorkoutEvidence()",
+    "capturedAt": "2026-12-05T17:42:31.425175+09:00",
+    "pixels": [
+      2853,
+      2007
+    ],
+    "sha256": "4e71b14f3de18f7f77eeb733868c1cfb6eb91482e7699fdb448606155acfd3f8",
+    "captureMethod": "simctl active Duo display"
+  },
+  {
+    "screen": "L09",
+    "caption": "지난 날짜의 기존 합계 수정",
+    "source": "2afab1a7c1d7c8139d9926a5832e4764d65d6239",
+    "device": "iPhone Duo 펼침",
+    "runtime": "iOS 27.2",
+    "locale": "en_US",
+    "testResult": "passed",
+    "file": "L09-duo-180-past-total.png",
+    "accessibility": "L09-duo-180-past-total.ax.txt",
+    "test": "LifeFlowUITests/testPastReadTotalReplacesYesterdayAndLeavesTodayUnchanged()",
+    "capturedAt": "2026-12-05T17:44:35.105729+09:00",
+    "pixels": [
+      2853,
+      2007
+    ],
+    "sha256": "d9353aa406b66759a561f9fe287599784e845b2f7ebc0b1f7afcedb18445e723",
+    "captureMethod": "simctl active Duo display"
+  }
+]
