@@ -57,6 +57,43 @@ class PipelineTests(unittest.TestCase):
         key = hashlib.sha256(ident.encode()).hexdigest()[:24]
         return json.loads((self.root / ".codex-checks" / "pipeline" / f"check-{key}.json").read_text())
 
+    def test_run_rejects_invalid_existing_check_history_before_launch(self):
+        initial = self.cli(*self.verify_args())
+        self.assertEqual(initial.returncode, 0, initial.stderr)
+        store = self.root / ".codex-checks" / "pipeline"
+        [receipt] = store.glob("check-*.json")
+        original = self.state()
+        [completed] = original["attempts"]
+        log_names = {path.name for path in store.glob("check-*.log")}
+        marker = self.root / "unexpected-launch"
+        command = [
+            sys.executable, "-c",
+            "from pathlib import Path; Path('unexpected-launch').touch()",
+        ]
+        cases = (
+            (None, "invalid check attempt history"),
+            ([], "invalid check attempt history"),
+            ([None], "invalid check attempt history"),
+            ([{"status": "unknown"}], "invalid check status"),
+            ([{}, completed], "invalid check status"),
+        )
+        for attempts, message in cases:
+            with self.subTest(attempts=attempts):
+                changed = json.dumps({**original, "attempts": attempts}).encode()
+                receipt.write_bytes(changed)
+                result = self.cli(*self.verify_args(ident="fresh", command=command))
+                self.assertEqual(result.returncode, 1, result.stdout)
+                self.assertIn(f"pipeline invalid: {receipt.name}: {message}", result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+                self.assertEqual(receipt.read_bytes(), changed)
+                self.assertEqual(list(store.glob("check-*.json")), [receipt])
+                self.assertEqual({path.name for path in store.glob("check-*.log")}, log_names)
+                self.assertFalse(marker.exists())
+
+        receipt.write_text(json.dumps(original), encoding="utf-8")
+        restored = self.cli(*self.verify_args(ident="fresh"))
+        self.assertEqual(restored.returncode, 0, restored.stderr)
+
     def test_run_preserves_whitespace_at_end_of_worktree_path(self):
         with tempfile.TemporaryDirectory() as parent:
             for label, suffix in (("space", " "), ("tab", "\t"), ("newline", "\n")):

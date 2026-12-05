@@ -30,6 +30,7 @@ SPEC = importlib.util.spec_from_file_location("codex_check", Path(__file__).with
 CHECK = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(CHECK)
 STATE_DIR = Path(CHECK.STORE) / "pipeline"
+CHECK_STATUSES = ("running", "success", "failed", "interrupted", "timeout")
 
 
 def safe_path(path, directory=False):
@@ -110,11 +111,11 @@ def group_alive(pgid):
 
 def unresolved_runs(store):
     for path in store.glob("check-*.json"):
-        record = read_json(path, {})
-        attempts = record.get("attempts", [])
-        if not attempts:
-            continue
-        last = attempts[-1]
+        try:
+            record = read_json(path, {})
+            last = latest_check_attempt(record)
+        except (ValueError, OSError) as error:
+            raise ValueError(f"{path.name}: {error}") from error
         if last.get("pending_group_exit"):
             if group_alive(last.get("child_pgid")):
                 raise ValueError(f"completed check still has a live process group: {record.get('id')}")
@@ -148,8 +149,13 @@ def cached_file_hash(path, cache):
 
 def latest_check_attempt(record):
     attempts = record.get("attempts")
-    if not isinstance(attempts, list) or not attempts or not isinstance(attempts[-1], dict):
+    if not isinstance(attempts, list) or not attempts:
         raise ValueError("invalid check attempt history")
+    for attempt in attempts:
+        if not isinstance(attempt, dict):
+            raise ValueError("invalid check attempt history")
+        if attempt.get("status") not in CHECK_STATUSES:
+            raise ValueError("invalid check status")
     return attempts[-1]
 
 
@@ -522,8 +528,6 @@ def check_summary(root, store, record, cache):
     last = latest_check_attempt(record)
     item = {"id": record["id"], "status": last["status"],
             "attempts": len(record["attempts"]), "log": last["log"]}
-    if item["status"] not in ("running", "success", "failed", "interrupted", "timeout"):
-        raise ValueError("invalid check status")
     if record.get("lock_deferrals"):
         try:
             logs = audited_deferrals(root, store, record)
