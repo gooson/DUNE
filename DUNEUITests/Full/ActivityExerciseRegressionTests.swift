@@ -166,8 +166,10 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
     }
 
     private func captureW15Calendar(_ name: String) {
-        let device = UIDevice.current.userInterfaceIdiom == .pad ? "iPad" : "iPhone"
-        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        let isPad = UIDevice.current.userInterfaceIdiom == .pad
+        let device = isPad ? "iPad" : "iPhone"
+        // App-only screenshots can crop the right edge of a rotated iPad window.
+        let screenshot = XCTAttachment(screenshot: isPad ? XCUIScreen.main.screenshot() : app.screenshot())
         screenshot.name = "\(device) \(name) PNG"
         screenshot.lifetime = .keepAlways
         add(screenshot)
