@@ -237,7 +237,7 @@ struct WellnessVitalSourceRangeView: View {
                 if let range = history.range {
                     Text("\(metric.formatted(range.lowerBound))–\(metric.formatted(range.upperBound))")
                         .font(.title3.weight(.semibold))
-                    Text("Middle 80% of measured days in the last 28 days")
+                    Text("Middle \(0.8.formatted(.percent)) of measured days in the last 28 days")
                         .font(.caption).foregroundStyle(DS.Color.textSecondary)
                     .accessibilityIdentifier("vital-source-state-ready")
                 } else {

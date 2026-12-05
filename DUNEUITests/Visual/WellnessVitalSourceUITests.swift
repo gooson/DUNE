@@ -112,6 +112,7 @@ final class WellnessVitalSourceUITests: SeededUITestBaseCase {
         captureState("H01-vital-source-current-Wellness-rows")
         openRange("hrv")
         XCTAssertTrue(element("vital-source-state-ready").waitForExistence(timeout: 8))
+        XCTAssertEqual(element("vital-source-state-ready").label, "Middle 80% of measured days in the last 28 days")
         XCTAssertTrue(element("vital-source-latest-value").label.contains("44"), "Latest HRV fixture is 44 ms")
         XCTAssertTrue(element("vital-source-latest-time").exists, "Latest measurement time must be shown")
         XCTAssertTrue(element("vital-source-week-chart").exists, "Seven-day history must be visible")
