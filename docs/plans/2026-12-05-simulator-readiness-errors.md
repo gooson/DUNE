@@ -2,7 +2,7 @@
 tags: [ci, watchos, simulator, diagnostics]
 date: 2026-12-05
 category: plan
-status: approved
+status: implemented
 topic: Watch 시뮬레이터 준비 확인 실패 진단
 confidence: high
 related_solutions:
@@ -40,7 +40,7 @@ related_brainstorms: []
 ## Implementation Steps
 
 1. 테스트에 3곳의 명령 실패, stderr 없음, 긴 stderr, 타임아웃, 실행 실패, 정상 CLI 출력을 기록한다.
-2. 기존 CLI 오류 경계에서 stderr를 최대 2,000자만 남기고 행마다 진단 접두사를 붙인다. 타임아웃의 바이트 출력은 UTF-8 대체 디코딩으로 읽는다.
+2. 기존 CLI 오류 경계에서 stderr를 최대 2,000자만 남기고 행마다 진단 접두사를 붙인다. 타임아웃의 바이트 출력은 UTF-8 대체 디코딩으로 읽고 터미널 제어 문자를 이스케이프한다.
 3. Python 테스트와 기존 Watch runner의 dry-run, UI 범위 판정, parity 및 diff 검사를 실행한다.
 
 ## Edge Cases and Risks
