@@ -146,12 +146,18 @@ def cached_file_hash(path, cache):
     return value
 
 
+def latest_check_attempt(record):
+    attempts = record.get("attempts")
+    if not isinstance(attempts, list) or not attempts or not isinstance(attempts[-1], dict):
+        raise ValueError("invalid check attempt history")
+    return attempts[-1]
+
+
 def check_record(root, store, name, context, scope, command, content_only, cache=None):
     record = read_json(store / f"check-{key_for(name)}.json", {})
-    attempts = record.get("attempts", [])
-    if record.get("id") != name or not attempts:
+    if record.get("id") != name:
         raise ValueError("no named check evidence")
-    last = attempts[-1]
+    last = latest_check_attempt(record)
     if last.get("status") != "success":
         raise ValueError("last check did not succeed")
     audited_deferrals(root, store, record)
@@ -247,7 +253,10 @@ def validate_lock_command(root, command):
 def validate_lock_deferral(root, store, record, entry):
     if record.get("worktree") != str(root):
         raise ValueError("lock audit worktree mismatch")
-    matches = [a for a in record["attempts"] if a.get("log") == entry.get("log")]
+    attempts = record["attempts"]
+    if not isinstance(attempts, list) or any(not isinstance(attempt, dict) for attempt in attempts):
+        raise ValueError("invalid check attempt history")
+    matches = [attempt for attempt in attempts if attempt.get("log") == entry.get("log")]
     if len(matches) != 1:
         raise ValueError("lock audit attempt missing or ambiguous")
     attempt = matches[0]
@@ -297,6 +306,8 @@ def validate_lock_deferral(root, store, record, entry):
 
 def audited_deferrals(root, store, record):
     entries = record.get("lock_deferrals", [])
+    if not isinstance(entries, list) or any(not isinstance(entry, dict) for entry in entries):
+        raise ValueError("invalid lock deferral history")
     logs = set()
     for entry in entries:
         attempt = validate_lock_deferral(root, store, record, entry)
@@ -477,14 +488,12 @@ def document_path(root, value):
     return path
 
 
-def phase_status(root, store, phase, cache=None):
-    record = read_json(store / f"phase-{key_for(phase)}.json", {})
-    if record.get("phase") != phase:
-        raise ValueError("phase not recorded")
-    if record.get("status") == "skipped":
+def phase_status(root, store, record, cache=None):
+    status = record["status"]
+    if status == "skipped":
         if cached_fingerprint(root, record["content_only"], cache) != record["fingerprint"]:
             raise ValueError("skip decision stale")
-    if record.get("status") == "passed":
+    if status == "passed":
         if "evidence" in record:
             evidence = record["evidence"]
             last = check_record(root, store, evidence["id"], evidence["context"], evidence["scope"],
@@ -507,6 +516,61 @@ def phase_status(root, store, phase, cache=None):
         else:
             raise ValueError("passed phase lacks evidence")
     return record
+
+
+def check_summary(root, store, record, cache):
+    last = latest_check_attempt(record)
+    item = {"id": record["id"], "status": last["status"],
+            "attempts": len(record["attempts"]), "log": last["log"]}
+    if item["status"] not in ("running", "success", "failed", "interrupted", "timeout"):
+        raise ValueError("invalid check status")
+    if record.get("lock_deferrals"):
+        try:
+            logs = audited_deferrals(root, store, record)
+            if item["log"] in logs:
+                item.update(status="deferred", original_status=last["status"],
+                            provenance="operator-attested", test_success=False)
+        except (ValueError, OSError, KeyError, TypeError) as error:
+            item.update(status="invalid-audit", reason=str(error))
+    if item["status"] == "success":
+        try:
+            check_record(root, store, item["id"], last["context"], last["scope"],
+                         last["command"], last["content_only"], cache)
+        except (ValueError, OSError) as error:
+            item.update(status="stale", reason=str(error))
+    return item
+
+
+def phase_summary(root, store, record, cache):
+    if record["status"] not in ("passed", "skipped", "failed"):
+        raise ValueError("invalid phase status")
+    try:
+        return phase_status(root, store, record, cache)
+    except (ValueError, OSError) as error:
+        return dict(record, status="stale", reason=str(error))
+
+
+def report_state(root, store, ident):
+    result = {"checks": [], "phases": []}
+    invalid_receipts = []
+    cache = {}
+    for prefix, id_field, entries, summarize in (
+        ("check", "id", result["checks"], check_summary),
+        ("phase", "phase", result["phases"], phase_summary),
+    ):
+        pattern = f"{prefix}-{key_for(ident)}.json" if ident else f"{prefix}-*.json"
+        for path in sorted(store.glob(pattern)):
+            try:
+                record = read_json(path, {})
+                receipt_id = record[id_field]
+                if not isinstance(receipt_id, str) or path.name != f"{prefix}-{key_for(receipt_id)}.json":
+                    raise ValueError("receipt identifier does not match filename")
+                entries.append(summarize(root, store, record, cache))
+            except (OSError, ValueError, KeyError, TypeError) as error:
+                invalid_receipts.append({"file": path.name, "reason": str(error)})
+    if invalid_receipts:
+        result["invalid_receipts"] = invalid_receipts
+    return result
 
 
 def main():
@@ -633,41 +697,9 @@ def main():
                 write_json(path, record)
                 print(f"recovered interrupted check: {args.id}")
             else:
-                result = {"checks": [], "phases": []}
-                cache = {}
-                for path in sorted(store.glob("check-*.json")):
-                    state = read_json(path, {})
-                    if args.action == "status" and args.id and state.get("id") != args.id:
-                        continue
-                    last = state.get("attempts", [])[-1:]
-                    if last:
-                        item = {"id": state.get("id"), "status": last[0].get("status"),
-                                "attempts": len(state["attempts"]), "log": last[0].get("log")}
-                        if state.get("lock_deferrals"):
-                            try:
-                                logs = audited_deferrals(root, store, state)
-                                if item["log"] in logs:
-                                    item.update(status="deferred", original_status=last[0]["status"],
-                                                provenance="operator-attested", test_success=False)
-                            except (ValueError, OSError, KeyError, TypeError) as error:
-                                item.update(status="invalid-audit", reason=str(error))
-                        if item["status"] == "success":
-                            try:
-                                check_record(root, store, item["id"], last[0]["context"], last[0]["scope"],
-                                             last[0]["command"], last[0]["content_only"], cache)
-                            except (ValueError, OSError) as error:
-                                item.update(status="stale", reason=str(error))
-                        result["checks"].append(item)
-                for path in sorted(store.glob("phase-*.json")):
-                    state = read_json(path, {})
-                    if args.action == "status" and args.id and state.get("phase") != args.id:
-                        continue
-                    try:
-                        phase_status(root, store, state["phase"], cache)
-                    except (ValueError, OSError) as error:
-                        state.update(status="stale", reason=str(error))
-                    result["phases"].append(state)
+                result = report_state(root, store, getattr(args, "id", None))
                 print(json.dumps(result, sort_keys=True))
+                return int("invalid_receipts" in result)
     except (OSError, ValueError, KeyError, IndexError, TypeError, subprocess.SubprocessError) as error:
         print(f"pipeline invalid: {error}", file=sys.stderr)
         return 1
