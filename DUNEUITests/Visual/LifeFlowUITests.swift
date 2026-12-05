@@ -43,12 +43,24 @@ final class LifeFlowUITests: SeededUITestBaseCase {
         return matches.first ?? app.descendants(matching: .any)["missing-journal-pin"].firstMatch
     }
 
+    private func setJournalPin(_ pin: XCUIElement, to selected: Bool) {
+        let expected = selected ? "1" : "0"
+        if pin.value as? String == expected { return }
+        let control = pin.switches.firstMatch
+        XCTAssertTrue(control.exists && control.isHittable, "The native pin switch should be reachable")
+        control.auditTap()
+        let changed = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value == %@", expected), object: pin
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [changed], timeout: 5), .completed)
+    }
+
     private func pinJournalHabit(_ name: String) -> String {
         reveal("life-journal-pins").auditTap()
         let pin = journalPinRow(named: name)
         XCTAssertTrue(pin.waitForExistence(timeout: 5))
         let quickID = pin.identifier.replacingOccurrences(of: "life-journal-pin-", with: "life-journal-quick-")
-        if pin.value as? String != "1" { pin.auditTap() }
+        setJournalPin(pin, to: true)
         app.buttons["life-journal-pins-save"].firstMatch.auditTap()
         let quick = element(quickID)
         XCTAssertTrue(quick.waitForExistence(timeout: 5))
@@ -62,7 +74,8 @@ final class LifeFlowUITests: SeededUITestBaseCase {
         XCTAssertTrue(element(quickID).exists)
         capture("L01-Life-journal-root-pinned")
         reveal("life-journal-pins").auditTap()
-        XCTAssertTrue(element(quickID.replacingOccurrences(of: "life-journal-quick-", with: "life-journal-pin-")).exists)
+        let reopenedPin = journalPinRow(named: "Read")
+        XCTAssertEqual(reopenedPin.value as? String, "1", "The saved pin should reopen switched on")
         app.buttons["life-journal-pins-save"].firstMatch.auditTap()
         XCTAssertTrue(reveal(quickID).exists, "Saving unchanged pins should retain the quick row")
     }
@@ -152,10 +165,8 @@ final class LifeFlowUITests: SeededUITestBaseCase {
         reveal("life-journal-pins").auditTap()
         let pin = journalPinRow(named: "Water")
         XCTAssertTrue(pin.waitForExistence(timeout: 5))
-        if pin.value as? String == "1" { pin.auditTap() }
-        XCTAssertEqual(pin.value as? String, "0", "Start with the Water pin off")
-        pin.auditTap()
-        XCTAssertEqual(pin.value as? String, "1")
+        setJournalPin(pin, to: false)
+        setJournalPin(pin, to: true)
         let quickID = pin.identifier.replacingOccurrences(of: "life-journal-pin-", with: "life-journal-quick-")
         app.buttons["life-journal-pins-save"].firstMatch.auditTap()
         XCTAssertTrue(reveal(quickID).exists)
