@@ -59,9 +59,13 @@ def patch_revisions(ancestor):
     }
 
 
+def merge_base(root, base):
+    return checks.git(root, "merge-base", "HEAD", base).decode().strip()
+
+
 def snapshot(root, base):
     before = checks.fingerprint(root)
-    ancestor = checks.git(root, "merge-base", "HEAD", base).decode().strip()
+    ancestor = merge_base(root, base)
     patches = patch_revisions(ancestor)
     paths = path_inventory(root, patches.values())
     with tempfile.TemporaryDirectory(prefix="codex-context-build-") as scratch:
@@ -72,6 +76,8 @@ def snapshot(root, base):
                                stdout=output, check=True)
         if before != checks.fingerprint(root):
             raise ValueError("worktree changed during snapshot; do not reuse")
+        if merge_base(root, base) != ancestor:
+            raise ValueError("merge base changed during snapshot; collect again")
         destination = Path(tempfile.mkdtemp(prefix="codex-context-"))
         for name in patches:
             (scratch / name).replace(destination / name)
@@ -89,7 +95,7 @@ def snapshot(root, base):
 
 def validate(root, directory):
     manifest = json.loads((directory / "manifest.json").read_text())
-    ancestor = checks.git(root, "merge-base", "HEAD", manifest["base"]).decode().strip()
+    ancestor = merge_base(root, manifest["base"])
     if (manifest["root"] != str(root) or manifest["merge_base"] != ancestor
             or manifest["fingerprint"] != checks.fingerprint(root)):
         raise ValueError("snapshot is stale; collect current changes")
