@@ -96,8 +96,7 @@ def snapshot(root, base):
 def validate(root, directory):
     manifest = json.loads((directory / "manifest.json").read_text())
     ancestor = merge_base(root, manifest["base"])
-    if (manifest["root"] != str(root) or manifest["merge_base"] != ancestor
-            or manifest["fingerprint"] != checks.fingerprint(root)):
+    if manifest["root"] != str(root) or manifest["merge_base"] != ancestor:
         raise ValueError("snapshot is stale; collect current changes")
     patches = patch_revisions(ancestor)
     paths = path_inventory(root, patches.values())
