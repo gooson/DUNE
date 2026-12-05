@@ -1,7 +1,7 @@
 ---
 topic: deriveddata-git-path
 date: 2026-12-05
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - docs/solutions/testing/2026-12-03-deriveddata-python39.md
