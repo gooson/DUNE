@@ -283,6 +283,7 @@ private struct HabitListQueryView: View {
     @State private var heroTrendPoints: [WeeklyHeroTrendPoint] = []
     @State private var currentWeekTrend: [WeeklyHeroTrendPoint] = []
     @State private var showingReport = false
+    @State private var comparisonRecordRevision = 0
     @State private var showingHeatmapDetail = false
 
     private struct PastSelection: Identifiable {
@@ -372,9 +373,11 @@ private struct HabitListQueryView: View {
             recalculateWorkouts()
         }
         .onChange(of: habitDefinitionSignature) { _, _ in
+            comparisonRecordRevision += 1
             recalculate()
         }
         .onChange(of: habitLogSignature) { _, _ in
+            comparisonRecordRevision += 1
             recalculate()
         }
         .onChange(of: autoAchievementInputSignature) { _, _ in
@@ -389,9 +392,11 @@ private struct HabitListQueryView: View {
             }
         }
         .onReceive(NotificationCenter.default.mainThreadPublisher(for: .NSCalendarDayChanged)) { _ in
+            comparisonRecordRevision += 1
             recalculateWorkouts()
         }
         .onReceive(NotificationCenter.default.mainThreadPublisher(for: .NSSystemTimeZoneDidChange)) { _ in
+            comparisonRecordRevision += 1
             recalculateWorkouts()
         }
         .onChange(of: viewModel.isShowingEditSheet) { old, new in
@@ -484,9 +489,7 @@ private struct HabitListQueryView: View {
                     }
                 }
             }
-            if habits.contains(where: { !$0.isAutoLinked }) {
-                LifeWeeklyReviewCard(points: currentWeekTrend) { showingReport = true }
-            }
+            LifeWeeklyReviewCard(points: currentWeekTrend) { showingReport = true }
         }
         .navigationDestination(isPresented: $showingReport) {
             if let report = weeklyReport {
@@ -495,7 +498,9 @@ private struct HabitListQueryView: View {
                     comparison: HabitComparisonView(
                         habits: habits.filter { !$0.isAutoLinked },
                         logs: habitLogs,
-                        canReadSleep: canLoadHealthKitData
+                        canReadSleep: canLoadHealthKitData,
+                        recordRevision: comparisonRecordRevision,
+                        measurementRevision: refreshSignal
                     )
                 )
             }

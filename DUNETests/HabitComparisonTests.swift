@@ -12,7 +12,7 @@ struct HabitComparisonTests {
         let window = try #require(HabitComparison.Window(referenceDate: now, calendar: calendar))
         let habits = (1...10).map { offset -> HabitComparison.HabitDay in
             .init(day: day(-offset, from: now, calendar: calendar),
-                  state: offset <= 5 ? .done : .notDone, value: nil)
+                  state: offset <= 5 ? .done : .notDone)
         }
         let readings = (0..<10).map { offset -> HabitComparison.Measurement in
             .init(date: day(-offset, from: now, calendar: calendar), value: offset < 5 ? 430 : 400)
@@ -39,7 +39,7 @@ struct HabitComparisonTests {
         let window = try #require(HabitComparison.Window(referenceDate: now, calendar: calendar))
         let offsets = [-61, -60, -1, 0]
         let habits = offsets.map { HabitComparison.HabitDay(
-            day: day($0, from: now, calendar: calendar), state: .done, value: 1
+            day: day($0, from: now, calendar: calendar), state: .done
         ) }
         let measurements = [-60, -59, 0, 1].map {
             HabitComparison.Measurement(date: day($0, from: now, calendar: calendar), value: 300)
@@ -49,6 +49,23 @@ struct HabitComparisonTests {
         #expect(result.pairs.map(\.id) == [day(0, from: now, calendar: calendar), window.firstOutcomeDay])
         #expect(result.pairs.map(\.habit.day) == [day(-1, from: now, calendar: calendar), window.firstHabitDay])
         #expect(result.pairs.map(\.measurement.value) == [300, 300])
+    }
+
+    @Test("Sleep uses the stored wake day even if the final stage was before midnight")
+    func logicalWakeDayAtWindowBoundary() throws {
+        let calendar = utc
+        let now = date(2026, 12, 6, hour: 15, calendar: calendar)
+        let window = try #require(HabitComparison.Window(referenceDate: now, calendar: calendar))
+        let first = window.firstOutcomeDay
+        let finalStage = first.addingTimeInterval(-60)
+        let result = window.compare(
+            habits: [.init(day: window.firstHabitDay, state: .done)],
+            measurements: [.init(date: finalStage, value: 90, outcomeDay: first)],
+            metric: .sleep
+        )
+        #expect(result.pairs.first?.habit.day == window.firstHabitDay)
+        #expect(result.pairs.first?.outcomeDay == first)
+        #expect(result.pairs.first?.measurement.date == finalStage)
     }
 
     @Test("Calendar matching survives both daylight saving transitions")
@@ -62,7 +79,7 @@ struct HabitComparisonTests {
             #expect(dayAfter.timeIntervalSince(transition) != 86_400)
             let window = try #require(HabitComparison.Window(referenceDate: now, calendar: calendar))
             let result = window.compare(
-                habits: [.init(day: transition, state: .notDone, value: nil)],
+                habits: [.init(day: transition, state: .notDone)],
                 measurements: [.init(date: dayAfter.addingTimeInterval(600), value: 80)],
                 metric: .condition
             )
@@ -78,9 +95,9 @@ struct HabitComparisonTests {
         let now = date(2026, 12, 6, hour: 15, calendar: calendar)
         let window = try #require(HabitComparison.Window(referenceDate: now, calendar: calendar))
         let habits = [
-            HabitComparison.HabitDay(day: day(-1, from: now, calendar: calendar), state: .done, value: 1),
-            .init(day: day(-3, from: now, calendar: calendar), state: .notDone, value: nil),
-            .init(day: day(-5, from: now, calendar: calendar), state: .notDone, value: nil),
+            HabitComparison.HabitDay(day: day(-1, from: now, calendar: calendar), state: .done),
+            .init(day: day(-3, from: now, calendar: calendar), state: .notDone),
+            .init(day: day(-5, from: now, calendar: calendar), state: .notDone),
         ]
         let measurements: [HabitComparison.Measurement] = [
             .init(date: day(0, from: now, calendar: calendar), value: 20),
@@ -103,8 +120,8 @@ struct HabitComparisonTests {
         let calendar = Calendar.current
         let now = Date()
         let window = try #require(HabitComparison.Window(referenceDate: now, calendar: calendar))
-        let habit = HabitDefinition(name: "Read", iconCategory: .health, habitType: .count,
-                                    goalValue: 5, goalUnit: nil, frequency: .daily)
+        let habit = HabitDefinition(name: "Read", iconCategory: .health, habitType: .check,
+                                    goalValue: 1, goalUnit: nil, frequency: .daily)
         habit.createdAt = day(-8, from: now, calendar: calendar)
         func log(_ offset: Int, _ value: Double, memo: String? = nil, time: Double = 0, auto: Bool = false) -> HabitLog {
             HabitLog(date: day(offset, from: now, calendar: calendar), value: value,
@@ -137,7 +154,6 @@ struct HabitComparisonTests {
         ).sorted { $0.day > $1.day }
         #expect(days.map(\.day) == [-1, -2].map { day($0, from: now, calendar: calendar) })
         #expect(days.map(\.state) == [.done, .notDone])
-        #expect(days.map(\.value) == [3, nil])
     }
 
     private var utc: Calendar {

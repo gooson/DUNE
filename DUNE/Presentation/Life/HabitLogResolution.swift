@@ -59,12 +59,10 @@ enum HabitLogResolution {
 
         return byDay.compactMap { day, logs in
             if logs.contains(where: isExplicitlyNotDone) {
-                return .init(day: day, state: .notDone, value: nil)
+                return .init(day: day, state: .notDone)
             }
-            // The journal treats positive manual entries as done even below the target.
-            let total = logs.filter { $0.value.isFinite && $0.value > 0 }.reduce(0) { $0 + $1.value }
-            guard total > 0, total.isFinite else { return nil }
-            return .init(day: day, state: .done, value: total)
+            guard logs.contains(where: { $0.value.isFinite && $0.value > 0 }) else { return nil }
+            return .init(day: day, state: .done)
         }
     }
 

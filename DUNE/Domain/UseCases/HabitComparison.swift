@@ -31,12 +31,19 @@ enum HabitComparison {
     struct HabitDay {
         let day: Date
         let state: HabitState
-        let value: Double?
     }
 
     struct Measurement: Sendable {
         let date: Date
         let value: Double
+        /// The sleep service can assign a night to the next logical wake day.
+        let outcomeDay: Date?
+
+        init(date: Date, value: Double, outcomeDay: Date? = nil) {
+            self.date = date
+            self.value = value
+            self.outcomeDay = outcomeDay
+        }
     }
 
     struct Pair: Identifiable {
@@ -95,10 +102,11 @@ enum HabitComparison {
         func compare(habits: [HabitDay], measurements: [Measurement], metric: Metric) -> Result {
             let habitsByDay = Dictionary(habits.map { ($0.day, $0) }, uniquingKeysWith: { _, last in last })
             var measurementsByDay: [Date: Measurement] = [:]
-            for measurement in measurements where measurement.date >= firstOutcomeDay
-                && measurement.date <= referenceDate && metric.contains(measurement.value) {
-                let day = calendar.startOfDay(for: measurement.date)
-                guard measurementsByDay[day].map({ $0.date > measurement.date }) != true else { continue }
+            let lastOutcomeDay = calendar.startOfDay(for: referenceDate)
+            for measurement in measurements where measurement.date <= referenceDate && metric.contains(measurement.value) {
+                let day = calendar.startOfDay(for: measurement.outcomeDay ?? measurement.date)
+                guard day >= firstOutcomeDay, day <= lastOutcomeDay,
+                      measurementsByDay[day].map({ $0.date > measurement.date }) != true else { continue }
                 measurementsByDay[day] = measurement
             }
 

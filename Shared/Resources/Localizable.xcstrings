@@ -12126,6 +12126,23 @@
         }
       }
     },
+    "Choose a habit that you can mark as done or did not do." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「実施」と「未実施」を記録できるチェック式の習慣を選べます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한 날과 안 한 날을 기록할 수 있는 체크형 습관을 골라요."
+          }
+        }
+      }
+    },
     "Choose a health topic and period to view your records. This question could not be interpreted." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -31028,23 +31045,6 @@
         }
       }
     },
-    "Log a manual habit to compare it with the next day’s sleep or condition." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "習慣を手動で記録すると、翌日の睡眠やコンディションと比較できます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "습관을 직접 기록하면 다음 날 수면이나 컨디션과 비교할 수 있어요."
-          }
-        }
-      }
-    },
     "Log incline during indoor walks and runs and see it in your workout history." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -43005,6 +43005,23 @@
         }
       }
     },
+    "Record a check-off habit to compare it with the next day’s sleep or condition." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "チェック式の習慣を記録すると、翌日の睡眠やコンディションと比較できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "체크형 습관을 기록하면 다음 날 수면이나 컨디션과 비교할 수 있어요."
+          }
+        }
+      }
+    },
     "Record amount" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -50189,6 +50206,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "수면 여정"
+          }
+        }
+      }
+    },
+    "Sleep measurements aren’t available right now." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在、睡眠の測定記録を利用できません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금은 수면 측정 기록을 읽을 수 없어요."
           }
         }
       }

@@ -17,7 +17,7 @@ final class HabitComparisonUITests: SeededUITestBaseCase {
         try tap("life-weekly-report-habit-comparison")
 
         XCTAssertTrue(element("life-comparison-settings").waitForExistence(timeout: 8))
-        XCTAssertTrue(element("life-comparison-habit").exists)
+        XCTAssertTrue(element("life-comparison-habit").waitForExistence(timeout: 8))
         capture("L10-Habit-comparison-settings")
         try tap("life-comparison-view-result")
         XCTAssertTrue(element("life-comparison-difference").waitForExistence(timeout: 12))
@@ -98,7 +98,7 @@ final class HabitComparisonUITests: SeededUITestBaseCase {
         capture("L08-Habit-comparison-older-only-entry")
         try tap("life-weekly-report-habit-comparison")
         XCTAssertTrue(element("life-comparison-settings").waitForExistence(timeout: 8))
-        XCTAssertTrue(element("life-comparison-habit").exists)
+        XCTAssertTrue(element("life-comparison-habit").waitForExistence(timeout: 8))
         XCTAssertTrue(app.staticTexts["Bedtime screen use"].firstMatch.exists)
         try tap("life-comparison-view-result")
         let selectedHabit = element("life-comparison-result-habit")

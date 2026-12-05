@@ -6,31 +6,32 @@ struct HabitComparisonView: View {
     let habits: [HabitDefinition]
     let logs: [HabitLog]
     let canReadSleep: Bool
+    let recordRevision: Int
+    let measurementRevision: Int
 
     @State private var habitID: UUID?
-    @State private var metric: HabitComparison.Metric = .sleep
-
+    @State private var metricChoice: HabitComparison.Metric?
+    @State private var options: RecordedOptions?
     @Environment(\.calendar) private var calendar
 
-    private var recordedHabits: [HabitDefinition] {
-        guard let window = HabitComparison.Window(referenceDate: Date(), calendar: calendar) else { return [] }
-        let byHabit = Dictionary(grouping: logs) { $0.habitDefinition?.id }
-        return habits.filter { habit in
-            !HabitLogResolution.comparisonDays(for: habit, queryLogs: byHabit[habit.id] ?? [], window: window).isEmpty
-        }
+    private struct RecordedOptions {
+        let revision: Int
+        let habitIDs: Set<UUID>
     }
 
     var body: some View {
-        let options = recordedHabits
-        let selectedHabit = options.first { $0.id == habitID } ?? options.first
+        let availableHabits = habits.filter { options?.habitIDs.contains($0.id) == true }
+        let selectedHabit = availableHabits.first { $0.id == habitID } ?? availableHabits.first
+        let sleepAvailable = HabitComparisonRecords.sleepIsAvailable(canReadSleep: canReadSleep)
+        let metric = sleepAvailable ? (metricChoice ?? .sleep) : .condition
         List {
             if let selectedHabit {
-                Section("Habit") {
+                Section {
                     Picker("Habit", selection: Binding(
                         get: { selectedHabit.id },
                         set: { habitID = $0 }
                     )) {
-                        ForEach(options, id: \.id) { habit in
+                        ForEach(availableHabits, id: \.id) { habit in
                             Text(habit.name)
                                 .accessibilityIdentifier("life-comparison-habit-option-\(habit.id.uuidString)")
                                 .tag(habit.id)
@@ -38,11 +39,15 @@ struct HabitComparisonView: View {
                     }
                     .pickerStyle(.navigationLink)
                     .accessibilityIdentifier("life-comparison-habit")
+                } header: {
+                    Text("Habit")
+                } footer: {
+                    Text("Choose a habit that you can mark as done or did not do.")
                 }
-                Section("Comparison metric") {
+                Section {
                     ForEach(HabitComparison.Metric.allCases) { option in
                         Button {
-                            metric = option
+                            metricChoice = option
                         } label: {
                             HStack {
                                 Text(option.title)
@@ -55,13 +60,23 @@ struct HabitComparisonView: View {
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
+                        .disabled(option == .sleep && !sleepAvailable)
                         .accessibilityAddTraits(metric == option ? .isSelected : [])
                         .accessibilityIdentifier("life-comparison-metric-\(option.rawValue)")
+                    }
+                } header: {
+                    Text("Comparison metric")
+                } footer: {
+                    if !sleepAvailable {
+                        Text("Sleep measurements aren’t available right now.")
                     }
                 }
                 Section {
                     NavigationLink {
-                        HabitComparisonResultView(habit: selectedHabit, logs: logs, metric: metric, canReadSleep: canReadSleep)
+                        HabitComparisonResultView(
+                            habit: selectedHabit, logs: logs, metric: metric, canReadSleep: canReadSleep,
+                            recordRevision: recordRevision, measurementRevision: measurementRevision
+                        )
                     } label: {
                         Text("View comparison").frame(minHeight: 44)
                     }
@@ -71,8 +86,10 @@ struct HabitComparisonView: View {
                 } footer: {
                     Text("The comparison needs at least 5 days with a measurement in each group.")
                 }
+            } else if options == nil {
+                ProgressView()
             } else {
-                Text("Log a manual habit to compare it with the next day’s sleep or condition.")
+                Text("Record a check-off habit to compare it with the next day’s sleep or condition.")
                     .foregroundStyle(.secondary)
             }
         }
@@ -81,6 +98,20 @@ struct HabitComparisonView: View {
         .accessibilityIdentifier("life-comparison-settings")
         .englishNavigationTitle("Habit Comparison")
         .navigationBarTitleDisplayMode(.inline)
+        .task(id: recordRevision) { loadOptions() }
+    }
+
+    private func loadOptions() {
+        guard options?.revision != recordRevision,
+              let window = HabitComparison.Window(referenceDate: Date(), calendar: calendar) else { return }
+        let today = calendar.startOfDay(for: window.referenceDate)
+        let recentLogs = logs.filter { $0.date >= window.firstHabitDay && $0.date < today }
+        let byHabit = Dictionary(grouping: recentLogs) { $0.habitDefinition?.id }
+        let recorded = habits.filter { habit in
+            habit.habitType == .check && habit.frequency.intervalDays == nil
+                && !HabitLogResolution.comparisonDays(for: habit, queryLogs: byHabit[habit.id] ?? [], window: window).isEmpty
+        }
+        options = RecordedOptions(revision: recordRevision, habitIDs: Set(recorded.map(\.id)))
     }
 }
 
@@ -89,12 +120,21 @@ private struct HabitComparisonResultView: View {
     let logs: [HabitLog]
     let metric: HabitComparison.Metric
     let canReadSleep: Bool
+    let recordRevision: Int
+    let measurementRevision: Int
 
     @Environment(\.modelContext) private var context
     @Environment(\.calendar) private var calendar
     @Environment(\.appTheme) private var theme
     @State private var state: LoadState = .loading
     @State private var attempt = 0
+
+    private struct LoadRequest: Equatable {
+        let recordRevision: Int
+        let measurementRevision: Int
+        let attempt: Int
+        let canReadSleep: Bool
+    }
 
     private enum LoadState {
         case loading
@@ -134,7 +174,10 @@ private struct HabitComparisonResultView: View {
         .background { DetailWaveBackground() }
         .englishNavigationTitle("Comparison")
         .navigationBarTitleDisplayMode(.inline)
-        .task(id: attempt) { await load() }
+        .task(id: LoadRequest(
+            recordRevision: recordRevision, measurementRevision: measurementRevision,
+            attempt: attempt, canReadSleep: canReadSleep
+        )) { await load() }
     }
 
     private func load() async {
@@ -280,6 +323,8 @@ private struct HabitComparisonPairView: View {
     let metric: HabitComparison.Metric
     let pair: HabitComparison.Pair
 
+    @Environment(\.calendar) private var calendar
+
     var body: some View {
         List {
             Section("Habit record") {
@@ -287,23 +332,17 @@ private struct HabitComparisonPairView: View {
                     .accessibilityIdentifier("life-comparison-habit-date")
                 Text(habit.name)
                 Text(pair.habit.state.title)
-                if let value = pair.habit.value, habit.habitType != .check {
-                    HStack(spacing: DS.Spacing.xs) {
-                        Text(value, format: .number.precision(.fractionLength(0...2)))
-                        if habit.habitType == .duration {
-                            Text("min")
-                        } else if let unit = habit.goalUnit {
-                            Text(unit)
-                        }
-                    }
-                }
             }
             Section {
                 Text(pair.outcomeDay, format: .dateTime.year().month(.wide).day())
                     .accessibilityIdentifier("life-comparison-outcome-date")
                 Text(metric.formatted(pair.measurement.value))
                     .accessibilityIdentifier("life-comparison-outcome-value")
-                Text(pair.measurement.date, format: .dateTime.hour().minute())
+                if calendar.isDate(pair.measurement.date, inSameDayAs: pair.outcomeDay) {
+                    Text(pair.measurement.date, format: .dateTime.hour().minute())
+                } else {
+                    Text(pair.measurement.date, format: .dateTime.month(.abbreviated).day().hour().minute())
+                }
                 Text(metric.sourceTitle).foregroundStyle(.secondary)
             } header: {
                 Text(metric.title)

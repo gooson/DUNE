@@ -146,9 +146,9 @@ SwiftUI View와 인라인 프레젠테이션 **117개**를 화면 단위로 대�
 | L08 | 주간 습관 리포트 | 라이프 분석 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Life/WeeklyHabitReportView.swift:3` |
 | L09 | 지난 날짜 습관 기록 | 라이프·습관 이력 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Life/HabitPastRecordSheet.swift:3` |
 | L10 | 습관과 다음 날 비교 설정 | 라이프 주간 리포트 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Life/HabitComparisonView.swift:5` |
-| L11 | 습관 비교 결과 | 습관 비교 설정 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Life/HabitComparisonView.swift:87` |
-| L12 | 비교한 날짜 | 습관 비교 결과 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Life/HabitComparisonView.swift:240` |
-| L13 | 비교에 사용한 기록 | 비교한 날짜 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Life/HabitComparisonView.swift:278` |
+| L11 | 습관 비교 결과 | 습관 비교 설정 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Life/HabitComparisonView.swift:118` |
+| L12 | 비교한 날짜 | 습관 비교 결과 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Life/HabitComparisonView.swift:283` |
+| L13 | 비교에 사용한 기록 | 비교한 날짜 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Life/HabitComparisonView.swift:321` |
 
 ## 설정 · 기타 (8)
 
