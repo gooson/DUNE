@@ -81,7 +81,8 @@ final class TodayTimelineUITests: SeededUITestBaseCase {
         capture("T03-Today-timeline-preview")
 
         let scroll = openTimeline()
-        XCTAssertTrue(element("today-timeline-row-sleep").waitForExistence(timeout: 10),
+        let sleep = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "today-timeline-row-sleep-")).firstMatch
+        XCTAssertTrue(sleep.waitForExistence(timeout: 10),
                       "The overnight sleep interval belongs to its end day")
         XCTAssertTrue(element(Fixture.morning).waitForExistence(timeout: 10))
         XCTAssertTrue(element(Fixture.afternoon).waitForExistence(timeout: 5))

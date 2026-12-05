@@ -16,7 +16,7 @@ struct TodayTimelineTests {
     }
 
     private func snapshot(
-        day: Int = 5, now: Int = 5, sleep: TodayTimeline.Sleep? = nil,
+        day: Int = 5, now: Int = 5, sleep: [TodayTimeline.Sleep] = [],
         records: [ExerciseRecord] = [], workouts: [WorkoutSummary] = [], plan: WeeklyWorkoutPlan = .init(),
         habits: [HabitLog] = [], tombstones: Set<String> = []
     ) -> TodayTimeline {
@@ -44,12 +44,30 @@ struct TodayTimelineTests {
         let start = date(4, 23, 38)
         let finish = date(5, 6, 47)
         let stage = SleepStage(stage: .core, duration: finish.timeIntervalSince(start), startDate: start, endDate: finish)
-        #expect(TodayTimeline.Sleep(stages: [stage], on: date(4), calendar: calendar) == nil)
-        let sleep = try #require(TodayTimeline.Sleep(stages: [stage], on: date(5), calendar: calendar))
-        #expect(sleep.start == start)
-        #expect(sleep.end == finish)
+        let sleep = TodayTimeline.Sleep.sessions(stages: [stage], on: date(5), calendar: calendar)
+        #expect(TodayTimeline.Sleep.sessions(stages: [stage], on: date(4), calendar: calendar).isEmpty)
+        let session = try #require(sleep.first)
+        #expect(session.start == start)
+        #expect(session.end == finish)
         #expect(snapshot(sleep: sleep).timed.first?.time == finish)
         #expect(snapshot(day: 4, sleep: sleep).timed.isEmpty)
+    }
+
+    @Test("Separate naps keep their own dates and times")
+    func separatesSleepSessions() {
+        func stage(_ start: Date, _ end: Date) -> SleepStage {
+            SleepStage(stage: .core, duration: end.timeIntervalSince(start), startDate: start, endDate: end)
+        }
+        let overnight = stage(date(4, 23), date(5, 7))
+        let yesterdayNap = stage(date(4, 14), date(4, 14, 40))
+        let morningNap = stage(date(5, 10, 30), date(5, 11))
+        let sessions = TodayTimeline.Sleep.sessions(stages: [morningNap, yesterdayNap, overnight],
+                                                   on: date(5), calendar: calendar)
+        #expect(sessions.map(\.start) == [date(4, 23), date(5, 10, 30)])
+        #expect(sessions.map(\.minutes) == [480, 30])
+        let timed = snapshot(sleep: sessions).timed
+        #expect(timed.compactMap(\.time) == [date(5, 7), date(5, 11)])
+        #expect(Set(timed.map(\.id)).count == 2)
     }
 
     @Test("Workouts and habits are ordered by recorded time and midnight belongs to the next day")
@@ -75,6 +93,23 @@ struct TodayTimelineTests {
         #expect(day.timed.isEmpty)
         #expect(Set(day.untimed.map(\.id)) == ["habit-" + latest.id.uuidString, "habit-" + noTime.id.uuidString])
         #expect(snapshot(habits: [latest, replacedByZero]).untimed.isEmpty)
+    }
+
+    @Test("An invalid replacement total does not hide a valid stored total")
+    func keepsValidHabitTotal() {
+        let earlier = habit("Water", value: 1_250, time: date(5, 10), memo: HabitLogResolution.dailyTotalMemo)
+        let corrupt = habit("Water", value: .infinity, time: date(5, 11), memo: HabitLogResolution.dailyTotalMemo)
+        corrupt.habitDefinition = earlier.habitDefinition
+        #expect(snapshot(habits: [earlier, corrupt]).untimed.map(\.id) == ["habit-" + earlier.id.uuidString])
+    }
+
+    @Test("A nonfinite local session does not hide a usable Health workout")
+    func omitsInvalidWorkout() {
+        let record = ExerciseRecord(date: date(5, 13, 12), exerciseType: "walking", duration: 1_260)
+        record.duration = .infinity
+        let health = WorkoutSummary(id: "health-valid", type: "Walking", activityType: .walking, duration: 1_260,
+                                    calories: nil, distance: nil, date: date(5, 13, 12), isFromThisApp: true)
+        #expect(snapshot(records: [record], workouts: [health]).timed.map(\.id) == ["workout-health-health-valid"])
     }
 
     @Test("A plan completion and linked local and Health workout produce one visible event")

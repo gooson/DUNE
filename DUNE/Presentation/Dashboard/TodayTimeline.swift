@@ -8,21 +8,19 @@ struct TodayTimeline {
         let end: Date
         let minutes: Double
 
-        init?(stages: [SleepStage], on day: Date, calendar: Calendar) {
-            let asleep = stages.filter {
-                $0.stage != .awake && $0.startDate < $0.endDate
-                    && $0.duration.isFinite && $0.duration > 0
+        static func sessions(stages: [SleepStage], on day: Date, calendar: Calendar) -> [Self] {
+            let valid = stages.filter {
+                $0.startDate < $0.endDate && $0.duration.isFinite && $0.duration > 0
                     && $0.startDate.timeIntervalSinceReferenceDate.isFinite
                     && $0.endDate.timeIntervalSinceReferenceDate.isFinite
             }
-            guard let start = asleep.map(\.startDate).min(),
-                  let end = asleep.map(\.endDate).max(),
-                  calendar.isDate(end, inSameDayAs: day),
-                  let summary = SleepSummary(stages: asleep, date: day) else { return nil }
-            self.start = start
-            self.end = end
-            minutes = summary.totalSleepMinutes
+            return DetectNapsUseCase.sleepSessions(from: valid).compactMap { session in
+                guard calendar.isDate(session.end, inSameDayAs: day),
+                      let summary = SleepSummary(stages: session.stages, date: day) else { return nil }
+                return Self(start: session.start, end: session.end, minutes: summary.totalSleepMinutes)
+            }
         }
+
     }
 
     struct Habit {
@@ -67,7 +65,7 @@ struct TodayTimeline {
         interval: DateInterval,
         calendar: Calendar,
         now: Date,
-        sleep: Sleep?,
+        sleep: [Sleep],
         records: [ExerciseRecord],
         workouts: [WorkoutSummary],
         plan: WeeklyWorkoutPlan,
@@ -85,9 +83,9 @@ struct TodayTimeline {
             Row(id: "workout-" + workout.id, time: workout.date,
                 record: .workout(workout, linkedToPlan: linkedIDs.contains(workout.id)))
         }
-        let sleepRows = sleep.flatMap { item in
-            interval.containsTimestamp(item.end) ? [Row(id: "sleep", time: item.end, record: .sleep(item))] : nil
-        } ?? []
+        let sleepRows = sleep.filter { interval.containsTimestamp($0.end) }.map { item in
+            Row(id: "sleep-\(item.start.timeIntervalSinceReferenceDate)", time: item.end, record: .sleep(item))
+        }
         let habitRows = Self.habitRows(logs: habitLogs, interval: interval, calendar: calendar)
         let templatesByID = Dictionary(templates.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         let planRows = plan.items(on: day, calendar: calendar).compactMap { entry -> Row? in
@@ -114,12 +112,17 @@ struct TodayTimeline {
         tombstones: Set<String>, calendar: Calendar
     ) -> WorkoutCalendarActuals.Index {
         let meaningful = records.filter {
-            $0.hasMeaningfulContent && !tombstones.contains("record-" + $0.id.uuidString)
+            $0.hasMeaningfulContent && $0.date.timeIntervalSinceReferenceDate.isFinite
+                && $0.duration.isFinite && $0.duration >= 0
+                && !tombstones.contains("record-" + $0.id.uuidString)
                 && !($0.healthKitWorkoutID.map(tombstones.contains) ?? false)
         }
         // The calendar index handles stored IDs and archives. Apply the existing Today fallback
         // for old app-created copies without IDs, and keep valid local-only sessions.
-        let visible = workouts.filter { !tombstones.contains($0.id) }
+        let visible = workouts.filter {
+            $0.date.timeIntervalSinceReferenceDate.isFinite && $0.duration.isFinite && $0.duration >= 0
+                && !tombstones.contains($0.id)
+        }
         let archiveIDs = Set(visible.compactMap { $0.strengthArchive?.recordID })
         let explicitWorkoutIDs = Set(meaningful.compactMap(\.healthKitWorkoutID))
         let unlinked = meaningful.filter { ($0.healthKitWorkoutID?.isEmpty ?? true) && !archiveIDs.contains($0.id) }
@@ -137,11 +140,11 @@ struct TodayTimeline {
     }
 
     private static func habitRows(logs: [HabitLog], interval: DateInterval, calendar: Calendar) -> [Row] {
-        HabitLogResolution.resolve(logs.filter { interval.containsTimestamp($0.date) }, calendar: calendar)
+        let valid = logs.filter { interval.containsTimestamp($0.date) && $0.value.isFinite && $0.value >= 0 }
+        return HabitLogResolution.resolve(valid, calendar: calendar)
             .sorted(by: HabitLogResolution.isEarlier)
             .compactMap { log in
-                guard let habit = log.habitDefinition, log.value.isFinite, log.value >= 0,
-                      !HabitLogResolution.isZeroTombstone(log) else { return nil }
+                guard let habit = log.habitDefinition, !HabitLogResolution.isZeroTombstone(log) else { return nil }
                 let total = HabitLogResolution.isDailyTotal(log)
                 let notDone = HabitLogResolution.isExplicitlyNotDone(log)
                 let time = total || notDone ? nil : log.completedAt.flatMap { interval.containsTimestamp($0) ? $0 : nil }

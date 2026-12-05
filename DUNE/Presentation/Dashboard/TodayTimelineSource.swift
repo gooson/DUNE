@@ -16,13 +16,13 @@ final class TodayTimelineHealth {
         let revision: Int
     }
 
-    private(set) var sleep: TodayTimeline.Sleep?
+    private(set) var sleep: [TodayTimeline.Sleep] = []
     private(set) var workouts: [WorkoutSummary] = []
     private(set) var status: Status = .loading
     private var completedRequest: Request?
     private var generation = 0
 
-    func load(_ request: Request, calendar: Calendar) async {
+    func load(_ request: Request, calendar: Calendar, sharedService: (any SharedHealthDataService)?) async {
         guard completedRequest != request else { return }
         generation += 1
         let currentGeneration = generation
@@ -45,7 +45,7 @@ final class TodayTimelineHealth {
                let end = calendar.date(bySettingHour: 6, minute: 47, second: 0, of: day) {
                 let stage = SleepStage(stage: .core, duration: end.timeIntervalSince(start),
                                        startDate: start, endDate: end)
-                sleep = TodayTimeline.Sleep(stages: [stage], on: day, calendar: calendar)
+                sleep = TodayTimeline.Sleep.sessions(stages: [stage], on: day, calendar: calendar)
             }
             if arguments.contains("--ui-today-timeline-health-partial") {
                 status = .partial
@@ -63,7 +63,7 @@ final class TodayTimelineHealth {
         #endif
 
         guard request.canRead, HealthKitManager.shared.isAvailable else {
-            sleep = nil
+            sleep = []
             workouts = []
             status = .unavailable
             completedRequest = request
@@ -72,18 +72,32 @@ final class TodayTimelineHealth {
 
         status = .loading
         let actuals = WorkoutCalendarActualsModel()
-        async let stages = Self.fetchSleep(on: request.day.start)
+        async let stages = Self.fetchSleep(on: request.day.start, calendar: calendar, sharedService: sharedService)
         await actuals.load(interval: request.day, unresolvedRecordIDs: request.unresolved,
                            tombstonedIDs: request.tombstones)
         let sleepResult = await stages
         guard !Task.isCancelled, generation == currentGeneration else { return }
-        sleep = sleepResult.flatMap { TodayTimeline.Sleep(stages: $0, on: request.day.start, calendar: calendar) }
+        sleep = TodayTimeline.Sleep.sessions(stages: sleepResult ?? [], on: request.day.start, calendar: calendar)
         workouts = actuals.workouts
         status = sleepResult == nil || actuals.errorMessage != nil ? .partial : .loaded
         completedRequest = request
     }
 
-    private nonisolated static func fetchSleep(on day: Date) async -> [SleepStage]? {
+    private nonisolated static func fetchSleep(
+        on day: Date, calendar: Calendar, sharedService: (any SharedHealthDataService)?
+    ) async -> [SleepStage]? {
+        let now = Date()
+        if let sharedService,
+           calendar.isDate(day, inSameDayAs: now) || calendar.isDateInYesterday(day) {
+            let snapshot = await sharedService.fetchSnapshot()
+            if calendar.isDate(day, inSameDayAs: snapshot.fetchedAt) {
+                return snapshot.failedSources.contains(.todaySleepStages) ? nil : snapshot.todaySleepStages
+            }
+            if let yesterday = calendar.date(byAdding: .day, value: -1, to: snapshot.fetchedAt),
+               calendar.isDate(day, inSameDayAs: yesterday) {
+                return snapshot.failedSources.contains(.yesterdaySleepStages) ? nil : snapshot.yesterdaySleepStages
+            }
+        }
         do {
             return try await SleepQueryService(manager: .shared).fetchSleepStages(for: day)
         } catch {
@@ -97,6 +111,7 @@ struct TodayTimelineData<Content: View>: View {
     let canReadHealth: Bool
     let revision: Int
     let templates: [WorkoutTemplate]
+    let sharedHealthService: (any SharedHealthDataService)?
     let store: WeeklyWorkoutPlanStore
     let health: TodayTimelineHealth
     let content: (TodayTimeline, Bool) -> Content
@@ -106,13 +121,14 @@ struct TodayTimelineData<Content: View>: View {
     @Query private var habitLogs: [HabitLog]
 
     init(interval: DateInterval, calendar: Calendar, canReadHealth: Bool, revision: Int, templates: [WorkoutTemplate],
-         store: WeeklyWorkoutPlanStore, health: TodayTimelineHealth,
+         store: WeeklyWorkoutPlanStore, health: TodayTimelineHealth, sharedHealthService: (any SharedHealthDataService)?,
          @ViewBuilder content: @escaping (TodayTimeline, Bool) -> Content) {
         self.interval = interval
         self.calendar = calendar
         self.canReadHealth = canReadHealth
         self.revision = revision
         self.templates = templates
+        self.sharedHealthService = sharedHealthService
         self.store = store
         self.health = health
         self.content = content
@@ -138,7 +154,7 @@ struct TodayTimelineData<Content: View>: View {
                                      plan: store.plan, templates: templates, habitLogs: habitLogs, tombstones: tombstones)
         content(timeline, localDataPartial)
             .task(id: request) {
-                await health.load(request, calendar: calendar)
+                await health.load(request, calendar: calendar, sharedService: sharedHealthService)
             }
     }
 }

@@ -5,13 +5,14 @@ struct TodayTimelineEntry: View {
     let canReadHealth: Bool
     let revision: Int
     let templates: [WorkoutTemplate]
+    let sharedHealthService: (any SharedHealthDataService)?
 
     @Environment(\.calendar) private var calendar
 
     var body: some View {
         if let interval = calendar.dateInterval(of: .day, for: day) {
             TodayTimelinePreview(interval: interval, calendar: calendar, canReadHealth: canReadHealth,
-                                 revision: revision, templates: templates)
+                                 revision: revision, templates: templates, sharedHealthService: sharedHealthService)
                 .id(interval.start)
         }
     }
@@ -23,13 +24,15 @@ private struct TodayTimelinePreview: View {
     let canReadHealth: Bool
     let revision: Int
     let templates: [WorkoutTemplate]
+    let sharedHealthService: (any SharedHealthDataService)?
 
     @State private var store = WeeklyWorkoutPlanStore.shared
     @State private var health = TodayTimelineHealth()
 
     var body: some View {
         TodayTimelineData(interval: interval, calendar: calendar, canReadHealth: canReadHealth,
-                          revision: revision, templates: templates, store: store, health: health) { timeline, partial in
+                          revision: revision, templates: templates, store: store, health: health,
+                          sharedHealthService: sharedHealthService) { timeline, partial in
             StandardCard {
                 VStack(alignment: .leading, spacing: DS.Spacing.sm) {
                     Text("Day Timeline").font(.headline).accessibilityAddTraits(.isHeader)
@@ -51,7 +54,8 @@ private struct TodayTimelinePreview: View {
                     Divider()
                     NavigationLink {
                         TodayTimelineData(interval: interval, calendar: calendar, canReadHealth: canReadHealth,
-                                          revision: revision, templates: templates, store: store, health: health) { timeline, partial in
+                                          revision: revision, templates: templates, store: store, health: health,
+                                          sharedHealthService: sharedHealthService) { timeline, partial in
                             TodayTimelineView(day: interval.start, timeline: timeline, healthStatus: health.status,
                                               localDataPartial: partial)
                         }
