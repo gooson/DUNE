@@ -41,8 +41,8 @@ class ContextTests(unittest.TestCase):
         return subprocess.run([sys.executable, str(HELPER), *args], cwd=self.root,
                               capture_output=True, text=True)
 
-    def snapshot(self):
-        result = self.run_helper("snapshot", "--base", self.base)
+    def snapshot(self, base=None):
+        result = self.run_helper("snapshot", "--base", base or self.base)
         self.assertEqual(result.returncode, 0, result.stderr)
         directory = Path(json.loads(result.stdout)["snapshot"])
         self.addCleanup(shutil.rmtree, directory)
@@ -149,6 +149,44 @@ class ContextTests(unittest.TestCase):
         result = self.run_helper("check", str(directory))
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(result.stdout)["status"], "current")
+
+    def test_check_rejects_content_change_during_validation(self):
+        changed = self.root / "original.txt"
+        changed.write_text("reviewed change\n")
+        directory, _ = self.snapshot()
+        original_hash = context_helper.checks.file_hash
+
+        def hash_and_edit(path):
+            digest = original_hash(path)
+            if path.name == "unstaged.patch":
+                changed.write_text("new change on the same path\n")
+            return digest
+
+        with mock.patch.object(context_helper.checks, "file_hash", side_effect=hash_and_edit):
+            with mock.patch.object(context_helper, "emit") as emit:
+                with self.assertRaisesRegex(ValueError, "snapshot is stale"):
+                    context_helper.validate(self.root.resolve(), directory)
+                emit.assert_not_called()
+
+    def test_check_rejects_merge_base_change_during_validation(self):
+        self.git("branch", "review-base", self.base)
+        (self.root / "original.txt").write_text("feature change\n")
+        self.git("add", ".")
+        self.commit()
+        directory, _ = self.snapshot("review-base")
+        original_hash = context_helper.checks.file_hash
+
+        def hash_and_move_base(path):
+            digest = original_hash(path)
+            if path.name == "unstaged.patch":
+                self.git("branch", "-f", "review-base", "HEAD")
+            return digest
+
+        with mock.patch.object(context_helper.checks, "file_hash", side_effect=hash_and_move_base):
+            with mock.patch.object(context_helper, "emit") as emit:
+                with self.assertRaisesRegex(ValueError, "snapshot is stale"):
+                    context_helper.validate(self.root.resolve(), directory)
+                emit.assert_not_called()
 
     def test_invalid_base_fails_without_success_output(self):
         result = self.run_helper("snapshot", "--base", "nonexistent-ref")
