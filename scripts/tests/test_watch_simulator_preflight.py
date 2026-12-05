@@ -37,6 +37,11 @@ class PreflightTests(unittest.TestCase):
         for dest in (DEST, 'platform=watchOS Simulator,name=Watch,OS=27.0'):
             self.assertEqual(preflight.validate(dest, self.devices, self.runtimes), DEST)
 
+    def test_explicit_id_does_not_parse_fixed_version(self):
+        with mock.patch.object(preflight, 'parse_version') as parse_version:
+            self.assertEqual(preflight.validate(DEST + ',OS=27.0.0', self.devices, self.runtimes), DEST)
+            parse_version.assert_not_called()
+
     def test_invalid_ids_and_unknown_device(self):
         for value in ('', 'oops', ID.replace('A', 'B')):
             with self.subTest(value=value), self.assertRaises(ValueError):
@@ -261,6 +266,7 @@ run_suite() { echo "suite:$3" >&2; }
             preflight.validate(destination + ',OS=27.0.1', devices, runtimes)
 
         runtimes['runtimes'][1]['version'] = '27.0.0'
+        runtimes['runtimes'][1]['isAvailable'] = True
         with self.assertRaisesRegex(ValueError, 'exactly one'):
             preflight.validate(destination + ',OS=27.0', devices, runtimes)
 

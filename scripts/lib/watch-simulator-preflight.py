@@ -80,13 +80,14 @@ def validate(destination, devices, runtimes, source_id=None):
         raise ValueError('source matching requires a destination ID')
     name = fields.get('name')
     os_version = fields.get('OS')
-    requested_version = parse_version(os_version)
+    fixed_version = identifier is None and os_version not in (None, 'latest')
+    requested_version = parse_version(os_version) if fixed_version else ()
     if identifier is None and os_version == 'latest' and not name:
         raise ValueError('OS=latest requires a Watch simulator name')
     installed = {r['identifier']: r for r in runtimes.get('runtimes', [])}
     candidates = []
     for runtime_id, entries in devices.get('devices', {}).items():
-        if identifier is None and os_version not in (None, 'latest'):
+        if fixed_version:
             runtime_version = parse_version(installed.get(runtime_id, {}).get('version'))
             if not requested_version or requested_version != runtime_version:
                 continue
