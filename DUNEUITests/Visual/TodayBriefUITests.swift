@@ -34,6 +34,19 @@ final class TodayBriefUITests: SeededUITestBaseCase {
         }
     }
 
+    private func assertDate(_ date: Date, on identifier: String, line: UInt = #line) {
+        let field = element(identifier)
+        XCTAssertTrue(field.waitForExistence(timeout: 8), line: line)
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US")
+        formatter.dateStyle = .full
+        XCTAssertEqual(field.label, formatter.string(from: date), line: line)
+        let todayTab = app.tabBars.buttons["Today"].firstMatch
+        if todayTab.exists {
+            XCTAssertTrue(todayTab.isSelected, line: line)
+        }
+    }
+
     private func assertReadiness(_ score: String, line: UInt = #line) {
         let label = element("today-brief-plan-readiness").label
         // LabeledContent can expose the title and score on the same accessibility element.
@@ -49,6 +62,7 @@ final class TodayBriefUITests: SeededUITestBaseCase {
     }
 
     func testMeasuredBriefOpensSourcesAndActualPlanInToday() {
+        let today = Date.now
         let evidence = "today-brief-evidence-link"
         XCTAssertTrue(element(evidence).waitForExistence(timeout: 12))
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(evidence, maxSwipes: 8))
@@ -57,7 +71,7 @@ final class TodayBriefUITests: SeededUITestBaseCase {
         capture("T03-today-brief-measured")
         tapRow(evidence)
 
-        XCTAssertTrue(element("today-brief-evidence-date").waitForExistence(timeout: 8))
+        assertDate(today, on: "today-brief-evidence-date")
         XCTAssertTrue(element("today-brief-sleep-average").label.contains("7h 20min"))
         capture("T22-today-brief-evidence")
         tapRow("today-brief-source-hrv")
@@ -68,14 +82,14 @@ final class TodayBriefUITests: SeededUITestBaseCase {
         capture("T22-today-brief-hrv-source")
         nativeBack()
 
-        XCTAssertTrue(element("today-brief-evidence-date").waitForExistence(timeout: 8))
+        assertDate(today, on: "today-brief-evidence-date")
         tapRow("today-brief-planned-link")
-        XCTAssertTrue(element("today-brief-plan-date").waitForExistence(timeout: 8))
+        assertDate(today, on: "today-brief-plan-date")
         assertReadiness("76")
         XCTAssertTrue(app.staticTexts["Lower-body strength"].firstMatch.exists)
         capture("T23-today-brief-plan")
         nativeBack()
-        XCTAssertTrue(element("today-brief-evidence-date").waitForExistence(timeout: 8))
+        assertDate(today, on: "today-brief-evidence-date")
         nativeBack()
         XCTAssertTrue(app.buttons["dashboard-date-picker"].firstMatch.waitForExistence(timeout: 8))
     }
@@ -116,6 +130,10 @@ final class TodayBriefUITests: SeededUITestBaseCase {
         XCTAssertTrue(dayButton.waitForExistence(timeout: 8))
         dayButton.tap()
         app.buttons["today-date-apply"].firstMatch.tap()
+        formatter.dateFormat = "MMM d"
+        let dateTitle = formatter.string(from: yesterday)
+        XCTAssertTrue(picker.waitForExistence(timeout: 8))
+        XCTAssertEqual(picker.value as? String, dateTitle)
 
         let evidence = "today-brief-evidence-link"
         XCTAssertTrue(element(evidence).waitForExistence(timeout: 12))
@@ -127,14 +145,23 @@ final class TodayBriefUITests: SeededUITestBaseCase {
         XCTAssertTrue(sleepLabels.contains { $0.contains("7h 20min") })
         capture("T21-today-brief-history")
         tapRow(evidence)
-        XCTAssertTrue(element("today-brief-evidence-date").waitForExistence(timeout: 8))
+        assertDate(yesterday, on: "today-brief-evidence-date")
         let sleepSource = element("today-brief-source-sleep")
         XCTAssertTrue(sleepSource.label.contains("7h 20min"))
         tapRow("today-brief-planned-link")
-        XCTAssertTrue(element("today-brief-plan-date").waitForExistence(timeout: 8))
+        assertDate(yesterday, on: "today-brief-plan-date")
         assertReadiness("41")
         XCTAssertTrue(app.staticTexts["Upper-body strength"].firstMatch.exists)
         XCTAssertFalse(app.staticTexts["Lower-body strength"].firstMatch.exists)
         capture("T23-today-brief-historical-plan")
+        nativeBack()
+        assertDate(yesterday, on: "today-brief-evidence-date")
+        nativeBack()
+        XCTAssertTrue(picker.waitForExistence(timeout: 8))
+        XCTAssertEqual(picker.value as? String, dateTitle)
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("today-date-return", maxSwipes: 8, direction: .down))
+        app.buttons["today-date-return"].firstMatch.tap()
+        let restored = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", "Today"), object: picker)
+        XCTAssertEqual(XCTWaiter.wait(for: [restored], timeout: 8), .completed)
     }
 }
