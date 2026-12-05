@@ -948,6 +948,26 @@
         }
       }
     },
+    "%@ min · %@ min left" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ min · %2$@ min left"
+          }
+        }
+      }
+    },
+    "%@ min · %@ sets" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ min · %2$@ sets"
+          }
+        }
+      }
+    },
     "%@ ms" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -11060,6 +11080,9 @@
           }
         }
       }
+    },
+    "Cardio Metrics" : {
+
     },
     "Cardio PR: Based on pace/distance/time/calories/elevation" : {
       "extractionState" : "manual",
@@ -27123,6 +27146,9 @@
         }
       }
     },
+    "Interval %@" : {
+
+    },
     "Interval %lld" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -27909,6 +27935,9 @@
           }
         }
       }
+    },
+    "Lap %@" : {
+
     },
     "Lap %lld" : {
       "extractionState" : "manual",
@@ -49917,6 +49946,9 @@
         }
       }
     },
+    "Split %@" : {
+
+    },
     "Split %lld" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -61683,6 +61715,9 @@
           }
         }
       }
+    },
+    "Workouts" : {
+
     },
     "Workouts · %lld    Sets · %lld" : {
       "extractionState" : "manual",
