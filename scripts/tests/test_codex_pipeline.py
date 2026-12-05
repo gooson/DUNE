@@ -745,6 +745,18 @@ sys.exit(int(sys.argv[1]))
         self.assertNotEqual(self.cli(*self.verify_args(action="check", ident="broken")).returncode, 0)
         self.assertNotEqual(self.cli("phase", "Broken", "passed", "--evidence", "broken").returncode, 0)
 
+    def test_status_accepts_an_explicit_empty_id(self):
+        self.assertEqual(self.cli(*self.verify_args(ident="")).returncode, 0)
+        store = self.root / ".codex-checks" / "pipeline"
+        unrelated_key = hashlib.sha256(b"unrelated").hexdigest()[:24]
+        (store / f"phase-{unrelated_key}.json").write_bytes(b'{"phase":')
+
+        result = self.cli("status", "")
+        self.assertEqual(result.returncode, 0, result.stdout)
+        report = json.loads(result.stdout)
+        self.assertEqual([(item["id"], item["status"]) for item in report["checks"]], [("", "success")])
+        self.assertEqual(report["phases"], [])
+
     def test_phase_stays_stale_until_the_new_check_is_explicitly_accepted(self):
         run = self.verify_args()
         approve = ("phase", "Work", "passed", "--evidence", "unit")

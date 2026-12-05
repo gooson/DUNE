@@ -558,7 +558,7 @@ def report_state(root, store, ident):
         ("check", "id", result["checks"], check_summary),
         ("phase", "phase", result["phases"], phase_summary),
     ):
-        pattern = f"{prefix}-{key_for(ident)}.json" if ident else f"{prefix}-*.json"
+        pattern = f"{prefix}-{key_for(ident)}.json" if ident is not None else f"{prefix}-*.json"
         for path in sorted(store.glob(pattern)):
             try:
                 record = read_json(path, {})

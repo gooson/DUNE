@@ -27,7 +27,8 @@ related_solutions: [docs/solutions/testing/2026-12-04-pipeline-phase-evidence.md
 ```sh
 python3 -B -m unittest -v \
   scripts.tests.test_codex_pipeline.PipelineTests.test_report_retains_valid_results_when_other_receipts_are_invalid \
-  scripts.tests.test_codex_pipeline.PipelineTests.test_status_reads_only_receipts_for_requested_id
+  scripts.tests.test_codex_pipeline.PipelineTests.test_status_reads_only_receipts_for_requested_id \
+  scripts.tests.test_codex_pipeline.PipelineTests.test_status_accepts_an_explicit_empty_id
 ```
 
 ## 교훈
