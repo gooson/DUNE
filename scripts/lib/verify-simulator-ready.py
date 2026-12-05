@@ -11,6 +11,7 @@ import sys
 
 
 MAX_STDERR_CHARS = 2000
+STDERR_CONTROLS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]")
 
 
 def destination_fields(row: str) -> dict[str, str]:
@@ -110,7 +111,8 @@ if __name__ == "__main__":
             # TimeoutExpired can retain bytes even when the command runs in text mode.
             if isinstance(stderr, bytes):
                 stderr = stderr.decode("utf-8", errors="replace")
-            detail = (stderr or "").strip()
+            detail = STDERR_CONTROLS.sub(
+                lambda match: f"\\x{ord(match[0]):02x}", (stderr or "").strip())
             if len(detail) > MAX_STDERR_CHARS:
                 detail = "…" + detail[-MAX_STDERR_CHARS:]
             for line in detail.splitlines():

@@ -3,13 +3,14 @@
 from contextlib import redirect_stderr, redirect_stdout
 import copy
 import errno
+import importlib.util
 from io import StringIO
 import json
+from pathlib import Path
+import re
 import runpy
 import subprocess
 import sys
-import importlib.util
-from pathlib import Path
 import unittest
 from unittest.mock import Mock, patch
 
@@ -174,6 +175,13 @@ class SimulatorReadinessCLITests(unittest.TestCase):
         self.assertIn("  | Connection refused", stderr)
         self.assertNotIn("omitted start", stderr)
         self.assertLess(len(stderr), 2300)
+
+    def test_escapes_terminal_controls_in_stderr(self):
+        failure = subprocess.CalledProcessError(
+            1, self.commands[0], stderr="Before\r\x1b[2KError\x08\x9b0m")
+        _, stderr = self.run_cli([failure], 2)
+        self.assertIn("  | Before\n  | \\x1b[2KError\\x08\\x9b0m\n", stderr)
+        self.assertIsNone(re.search(r"[\x08\x1b\x9b]", stderr))
 
     def test_reports_timeout_with_partial_non_utf8_stderr(self):
         failure = subprocess.TimeoutExpired(
