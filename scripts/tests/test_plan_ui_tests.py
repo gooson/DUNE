@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -24,6 +25,25 @@ class PlanTests(unittest.TestCase):
         plan = self.plan("docs/plan.md", "AGENTS.md", ".codex/skill-compat.md")
         self.assertEqual(plan["commands"], [])
         self.assertEqual(plan["status"], "planned-not-executed")
+
+    def test_non_mapped_changes_do_not_read_ui_test_sources(self):
+        for paths in (
+            (),
+            ("docs/plan.md",),
+            ("scripts/plan-ui-tests.py",),
+            ("DUNE/Presentation/NewFeature/A.swift",),
+            ("DUNE/Presentation/Life/help.md",),
+        ):
+            with self.subTest(paths=paths), patch.object(MODULE, "known_classes") as scan:
+                self.plan(*paths)
+                scan.assert_not_called()
+
+    def test_empty_scan_is_reused_for_multiple_mapped_paths(self):
+        with patch.object(MODULE, "known_classes", return_value=set()) as scan:
+            plan = self.plan("DUNE/Presentation/Life/A.swift", "DUNE/Presentation/Sleep/B.swift")
+        scan.assert_called_once_with(ROOT)
+        self.assertEqual(plan["platforms"]["ios"]["mode"], "full")
+        self.assertEqual(plan["platforms"]["watch"]["mode"], "full")
 
     def test_app_markdown_is_not_document_exemption(self):
         self.assertEqual(self.plan("DUNE/Resources/help.md")["platforms"]["ios"]["mode"], "full")

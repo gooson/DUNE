@@ -105,7 +105,7 @@ def make_plan(paths: list[str], root: Path, *, workflow_selection_only: bool = F
     platforms = {name: {"mode": "skip", "selectors": []} for name in ("ios", "watch")}
     reasons = []
     additional = set()
-    classes = known_classes(root)
+    classes = None
 
     def require(platform: str, mode: str, selectors: list[str] = ()) -> None:
         entry = platforms[platform]
@@ -139,7 +139,10 @@ def make_plan(paths: list[str], root: Path, *, workflow_selection_only: bool = F
         elif path.startswith("DUNE/Presentation/"):
             feature = path.split("/")[2]
             suites = FEATURE_SUITES.get(feature, [])
-            if path.endswith(".swift") and suites and all(s in classes for s in suites):
+            mapped_swift = path.endswith(".swift") and bool(suites)
+            if mapped_swift and classes is None:
+                classes = known_classes(root)
+            if mapped_swift and set(suites).issubset(classes):
                 require("ios", "targeted", [f"DUNEUITests/{s}" for s in suites])
                 reason = f"{feature} feature: related suites plus smoke; consumer review required"
             else:
