@@ -13,8 +13,9 @@ enum HabitLogResolution {
         let day: Date
     }
 
-    static func resolve(_ logs: [HabitLog], habitID: UUID? = nil) -> [HabitLog] {
-        let calendar = Calendar.current
+    static func resolve(
+        _ logs: [HabitLog], habitID: UUID? = nil, calendar: Calendar = .current
+    ) -> [HabitLog] {
         let groups = Dictionary(grouping: logs) {
             DayKey(habitID: habitID ?? $0.habitDefinition?.id ?? $0.id, day: calendar.startOfDay(for: $0.date))
         }
@@ -40,6 +41,31 @@ enum HabitLogResolution {
         }
 
         return logs.filter { retainedIDs.contains($0.id) }
+    }
+
+    static func comparisonDays(
+        for habit: HabitDefinition, queryLogs: [HabitLog], window: HabitComparison.Window
+    ) -> [HabitComparison.HabitDay] {
+        let calendar = window.calendar
+        let firstDay = max(window.firstHabitDay, calendar.startOfDay(for: habit.createdAt))
+        let end = calendar.startOfDay(for: window.referenceDate)
+        let queryMatches = queryLogs.filter { $0.habitDefinition?.id == habit.id }
+        let candidates = ((habit.logs ?? []) + queryMatches).filter {
+            !$0.isAutoCompleted && $0.date >= firstDay && $0.date < end
+        }
+        let unique = Dictionary(candidates.map { ($0.id, $0) }, uniquingKeysWith: { _, last in last })
+        let resolved = resolve(Array(unique.values), habitID: habit.id, calendar: calendar)
+        let byDay = Dictionary(grouping: resolved) { calendar.startOfDay(for: $0.date) }
+
+        return byDay.compactMap { day, logs in
+            if logs.contains(where: isExplicitlyNotDone) {
+                return .init(day: day, state: .notDone, value: nil)
+            }
+            // The journal treats positive manual entries as done even below the target.
+            let total = logs.filter { $0.value.isFinite && $0.value > 0 }.reduce(0) { $0 + $1.value }
+            guard total > 0, total.isFinite else { return nil }
+            return .init(day: day, state: .done, value: total)
+        }
     }
 
     static func isZeroTombstone(_ log: HabitLog) -> Bool {
