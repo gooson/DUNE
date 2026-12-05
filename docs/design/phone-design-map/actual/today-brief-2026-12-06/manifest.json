@@ -1,0 +1,434 @@
+{
+  "source_revision": "8cf103f9cc44ee2b156fe04199f8b01119ee6163",
+  "runtime": "iOS 27.2",
+  "language": "en_US",
+  "fixture": "--ui-today-brief-fixture",
+  "profiles": {
+    "iphone": {
+      "device": "iPhone 18 Pro",
+      "udid": "53AD76B1-F010-467F-A9B4-A28B94D56AC5",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_00-47-02-+0900.xcresult",
+      "active_displays": null,
+      "captures": [
+        {
+          "title": "T03 · 오늘 측정값과 수면 해석",
+          "screen": "T03",
+          "image": "iphone/T03-today-brief-measured.png",
+          "tree": "iphone/T03-today-brief-measured.txt",
+          "sha256": "58928e2fec62488d21427d1449962b2a66b1d60538b20cc7516fd97f1e7b07e8",
+          "test": "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday()"
+        },
+        {
+          "title": "T22 · 측정값과 이전 14일 비교",
+          "screen": "T22",
+          "image": "iphone/T22-today-brief-evidence.png",
+          "tree": "iphone/T22-today-brief-evidence.txt",
+          "sha256": "25c2efd3512bf8e3945d503a4b5ff9125603417d04d8f87df236a0155bc19c25",
+          "test": "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday()"
+        },
+        {
+          "title": "T22 · 연결된 HRV 측정 출처",
+          "screen": "T22",
+          "image": "iphone/T22-today-brief-hrv-source.png",
+          "tree": "iphone/T22-today-brief-hrv-source.txt",
+          "sha256": "3ba1c54237ea6c00672f9862e27782f6a2dd278446a145c9c9551cdc4bec8667",
+          "test": "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday()"
+        },
+        {
+          "title": "T23 · 오늘 예정 운동과 저장된 준비도 76",
+          "screen": "T23",
+          "image": "iphone/T23-today-brief-plan.png",
+          "tree": "iphone/T23-today-brief-plan.txt",
+          "sha256": "ba64634dfc120e6f018526b515e6f9249e0aba99e0ec124a0133c36706b3a716",
+          "test": "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday()"
+        },
+        {
+          "title": "T03 · HRV 미수신",
+          "screen": "T03",
+          "image": "iphone/T03-today-brief-partial-empty-plan.png",
+          "tree": "iphone/T03-today-brief-partial-empty-plan.txt",
+          "sha256": "9c2983d8efe7f843b8e08fca03862cea2cccf71064db5dc362149aa11ddb8fbd",
+          "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()"
+        },
+        {
+          "title": "T22 · HRV 미수신과 예정 운동 없음",
+          "screen": "T22",
+          "image": "iphone/T22-today-brief-partial.png",
+          "tree": "iphone/T22-today-brief-partial.txt",
+          "sha256": "7b137eae1218a7c2101bd3ab95ec792b26e37e50482c60b78ec923acd58cbf11",
+          "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()"
+        },
+        {
+          "title": "T21 · 선택 날짜의 브리핑",
+          "screen": "T21",
+          "image": "iphone/T21-today-brief-history.png",
+          "tree": "iphone/T21-today-brief-history.txt",
+          "sha256": "ffeb43669ffc4a4008e005758bbaaaa6cb7f217d05bfd3c6d658c4cfbde94265",
+          "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()"
+        },
+        {
+          "title": "T23 · 과거 날짜의 예정 운동과 저장된 준비도 41",
+          "screen": "T23",
+          "image": "iphone/T23-today-brief-historical-plan.png",
+          "tree": "iphone/T23-today-brief-historical-plan.txt",
+          "sha256": "a62a0981fe02da4529aa69cc32e23ffc8596101c2414078fa044bb09058cbb61",
+          "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()"
+        }
+      ]
+    },
+    "ipad": {
+      "device": "iPad Pro 13형 (M5)",
+      "udid": "39D7F286-A915-49DF-8055-1538BF4B0782",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_00-52-23-+0900.xcresult",
+      "active_displays": null,
+      "captures": [
+        {
+          "title": "T03 · 오늘 측정값과 수면 해석",
+          "screen": "T03",
+          "image": "ipad/T03-today-brief-measured.png",
+          "tree": "ipad/T03-today-brief-measured.txt",
+          "sha256": "bf776e0fd2e0a5d2c62f4241edf72fc971f0d44e0ae6169e369850a6cfb9d075",
+          "test": "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday()"
+        },
+        {
+          "title": "T22 · 측정값과 이전 14일 비교",
+          "screen": "T22",
+          "image": "ipad/T22-today-brief-evidence.png",
+          "tree": "ipad/T22-today-brief-evidence.txt",
+          "sha256": "7c6b6209829a0afb4bbdec5c89dfec2c99e6b09a321b9f2e8cc92fff6e999e8b",
+          "test": "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday()"
+        },
+        {
+          "title": "T22 · 연결된 HRV 측정 출처",
+          "screen": "T22",
+          "image": "ipad/T22-today-brief-hrv-source.png",
+          "tree": "ipad/T22-today-brief-hrv-source.txt",
+          "sha256": "6a8fb26337ee9d559666d6b3df2dd2b1109833ea2094ed99c25c9a0beb0a0139",
+          "test": "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday()"
+        },
+        {
+          "title": "T23 · 오늘 예정 운동과 저장된 준비도 76",
+          "screen": "T23",
+          "image": "ipad/T23-today-brief-plan.png",
+          "tree": "ipad/T23-today-brief-plan.txt",
+          "sha256": "6799f9e80bc9df1849ed31ccd278c11022550c6d0087a211f273305c19bf9357",
+          "test": "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday()"
+        },
+        {
+          "title": "T03 · HRV 미수신",
+          "screen": "T03",
+          "image": "ipad/T03-today-brief-partial-empty-plan.png",
+          "tree": "ipad/T03-today-brief-partial-empty-plan.txt",
+          "sha256": "f81ce52bbb1d2e023ee9c56322487e18ca1d5f67fdebe6064608f682f6a766db",
+          "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()"
+        },
+        {
+          "title": "T22 · HRV 미수신과 예정 운동 없음",
+          "screen": "T22",
+          "image": "ipad/T22-today-brief-partial.png",
+          "tree": "ipad/T22-today-brief-partial.txt",
+          "sha256": "c9cdcf2bc65febfaa795a20888d1c5133c02cd5d819fda1df0eabf26f6b87ada",
+          "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()"
+        },
+        {
+          "title": "T21 · 선택 날짜의 브리핑",
+          "screen": "T21",
+          "image": "ipad/T21-today-brief-history.png",
+          "tree": "ipad/T21-today-brief-history.txt",
+          "sha256": "baf799e295e43ed698daaac9d8d4e94c959d6fc4bea9af5926b8ba1eeb00855d",
+          "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()"
+        },
+        {
+          "title": "T23 · 과거 날짜의 예정 운동과 저장된 준비도 41",
+          "screen": "T23",
+          "image": "ipad/T23-today-brief-historical-plan.png",
+          "tree": "ipad/T23-today-brief-historical-plan.txt",
+          "sha256": "a434a4e62112e0762328a156b715a1916d51dcf0f2fb56f11f4c2c80b21a8c6c",
+          "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()"
+        }
+      ]
+    },
+    "duo-closed": {
+      "device": "iPhone Duo 접힘",
+      "udid": "A262BD08-F1CE-42ED-AB6E-984108C0A33E",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-02-46-+0900.xcresult",
+      "active_displays": {
+        "before": {
+          "active": true,
+          "backlightState": "activeOn",
+          "bounds": [
+            [
+              0,
+              0
+            ],
+            [
+              1398,
+              2034
+            ]
+          ],
+          "chromeIdentifier": "com.apple.dt.devicekit.chrome.phone15",
+          "currentOrientation": "rot0",
+          "displayId": 1,
+          "framebufferMaskIdentifier": "1C896A2B-F0D7-405C-8D0F-66E4B80AD044",
+          "name": "LCD",
+          "nativeOrientation": "rot0",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "physicalSize": [
+            3.039130449295044,
+            4.421739101409912
+          ],
+          "pointScale": 3,
+          "primary": true,
+          "type": {
+            "integrated": {}
+          },
+          "uniqueId": "4C58F5A4-3780-4936-A7C9-044872E8A381"
+        },
+        "after": {
+          "active": true,
+          "backlightState": "activeOn",
+          "bounds": [
+            [
+              0,
+              0
+            ],
+            [
+              1398,
+              2034
+            ]
+          ],
+          "chromeIdentifier": "com.apple.dt.devicekit.chrome.phone15",
+          "currentOrientation": "rot0",
+          "displayId": 1,
+          "framebufferMaskIdentifier": "1C896A2B-F0D7-405C-8D0F-66E4B80AD044",
+          "name": "LCD",
+          "nativeOrientation": "rot0",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "physicalSize": [
+            3.039130449295044,
+            4.421739101409912
+          ],
+          "pointScale": 3,
+          "primary": true,
+          "type": {
+            "integrated": {}
+          },
+          "uniqueId": "4C58F5A4-3780-4936-A7C9-044872E8A381"
+        }
+      },
+      "captures": [
+        {
+          "title": "T03 · 오늘 측정값과 수면 해석",
+          "screen": "T03",
+          "image": "duo-closed/T03-today-brief-measured.png",
+          "tree": "duo-closed/T03-today-brief-measured.txt",
+          "sha256": "df080d422380b81961df90da8e7e8feba04672c9627bea025dc8f20030961245",
+          "test": "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday()"
+        },
+        {
+          "title": "T22 · 측정값과 이전 14일 비교",
+          "screen": "T22",
+          "image": "duo-closed/T22-today-brief-evidence.png",
+          "tree": "duo-closed/T22-today-brief-evidence.txt",
+          "sha256": "e3804f8402a1d6ce539aa722c16b7fa50c349ea4356d2fe7ea2def33673aa72a",
+          "test": "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday()"
+        },
+        {
+          "title": "T22 · 연결된 HRV 측정 출처",
+          "screen": "T22",
+          "image": "duo-closed/T22-today-brief-hrv-source.png",
+          "tree": "duo-closed/T22-today-brief-hrv-source.txt",
+          "sha256": "3b5f4c8ed1e51684ef36da18bffabd070f3f1f048b0c3000e9cd05160060b60f",
+          "test": "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday()"
+        },
+        {
+          "title": "T23 · 오늘 예정 운동과 저장된 준비도 76",
+          "screen": "T23",
+          "image": "duo-closed/T23-today-brief-plan.png",
+          "tree": "duo-closed/T23-today-brief-plan.txt",
+          "sha256": "af455c3d6d29bb8d96b14da0bfe06e3c94c207beb4074fc8e6ea6c4655d9056f",
+          "test": "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday()"
+        },
+        {
+          "title": "T03 · HRV 미수신",
+          "screen": "T03",
+          "image": "duo-closed/T03-today-brief-partial-empty-plan.png",
+          "tree": "duo-closed/T03-today-brief-partial-empty-plan.txt",
+          "sha256": "5a29015b1de204c09b4844a7cf7d86730a821fc7dbf9e74e50f164c5c84d3d5e",
+          "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()"
+        },
+        {
+          "title": "T22 · HRV 미수신과 예정 운동 없음",
+          "screen": "T22",
+          "image": "duo-closed/T22-today-brief-partial.png",
+          "tree": "duo-closed/T22-today-brief-partial.txt",
+          "sha256": "bfdd4d55484902615dbd0eac9fc01da6241bcd573be9ad3603d4fc24cfa86e82",
+          "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()"
+        },
+        {
+          "title": "T21 · 선택 날짜의 브리핑",
+          "screen": "T21",
+          "image": "duo-closed/T21-today-brief-history.png",
+          "tree": "duo-closed/T21-today-brief-history.txt",
+          "sha256": "dd3685c8eb208fe08304708ac941118e30f85ed30874fc2ff80c201bdafd091a",
+          "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()"
+        },
+        {
+          "title": "T23 · 과거 날짜의 예정 운동과 저장된 준비도 41",
+          "screen": "T23",
+          "image": "duo-closed/T23-today-brief-historical-plan.png",
+          "tree": "duo-closed/T23-today-brief-historical-plan.txt",
+          "sha256": "5cd1dd84be184505a124e3171ed01fc4b2073f58f8bec98fc839ca0dad098b0c",
+          "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()"
+        }
+      ]
+    },
+    "duo-open": {
+      "device": "iPhone Duo 펼침",
+      "udid": "A262BD08-F1CE-42ED-AB6E-984108C0A33E",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-04-25-+0900.xcresult",
+      "active_displays": {
+        "before": {
+          "active": true,
+          "backlightState": "activeOn",
+          "bounds": [
+            [
+              0,
+              0
+            ],
+            [
+              2007,
+              2853
+            ]
+          ],
+          "chromeIdentifier": "com.apple.dt.devicekit.chrome.phone14",
+          "currentOrientation": "rot90",
+          "displayId": 3,
+          "framebufferMaskIdentifier": "BF0DC480-5EE2-4EC1-B02B-C75E94759832",
+          "name": "LCD-1",
+          "nativeOrientation": "rot0",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "physicalSize": [
+            4.363043308258057,
+            6.202173709869385
+          ],
+          "pointScale": 3,
+          "primary": false,
+          "type": {
+            "integrated": {}
+          },
+          "uniqueId": "ED46EFAC-E40A-458D-9C39-8F5E04844C3F"
+        },
+        "after": {
+          "active": true,
+          "backlightState": "activeOn",
+          "bounds": [
+            [
+              0,
+              0
+            ],
+            [
+              2007,
+              2853
+            ]
+          ],
+          "chromeIdentifier": "com.apple.dt.devicekit.chrome.phone14",
+          "currentOrientation": "rot90",
+          "displayId": 3,
+          "framebufferMaskIdentifier": "BF0DC480-5EE2-4EC1-B02B-C75E94759832",
+          "name": "LCD-1",
+          "nativeOrientation": "rot0",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "physicalSize": [
+            4.363043308258057,
+            6.202173709869385
+          ],
+          "pointScale": 3,
+          "primary": false,
+          "type": {
+            "integrated": {}
+          },
+          "uniqueId": "ED46EFAC-E40A-458D-9C39-8F5E04844C3F"
+        }
+      },
+      "captures": [
+        {
+          "title": "T03 · 오늘 측정값과 수면 해석",
+          "screen": "T03",
+          "image": "duo-open/T03-today-brief-measured.png",
+          "tree": "duo-open/T03-today-brief-measured.txt",
+          "sha256": "e13e3f57172c88e94f64dd0689b286e9c248cee6bbd5d25a7342ed5ac24083cd",
+          "test": "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday()"
+        },
+        {
+          "title": "T22 · 측정값과 이전 14일 비교",
+          "screen": "T22",
+          "image": "duo-open/T22-today-brief-evidence.png",
+          "tree": "duo-open/T22-today-brief-evidence.txt",
+          "sha256": "968ae7eed0e919acbe952e9d6c950da1c109bfd23345fd62bfe71fe06c1d81be",
+          "test": "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday()"
+        },
+        {
+          "title": "T22 · 연결된 HRV 측정 출처",
+          "screen": "T22",
+          "image": "duo-open/T22-today-brief-hrv-source.png",
+          "tree": "duo-open/T22-today-brief-hrv-source.txt",
+          "sha256": "eec3056638965531ff6bf27382ad4dacc4922c3bcc20a7c44b7d6d645981a607",
+          "test": "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday()"
+        },
+        {
+          "title": "T23 · 오늘 예정 운동과 저장된 준비도 76",
+          "screen": "T23",
+          "image": "duo-open/T23-today-brief-plan.png",
+          "tree": "duo-open/T23-today-brief-plan.txt",
+          "sha256": "3e0eb9c0b64f57355b66638001716fdc25f306995ce78e25e113a2366b17f1b5",
+          "test": "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday()"
+        },
+        {
+          "title": "T03 · HRV 미수신",
+          "screen": "T03",
+          "image": "duo-open/T03-today-brief-partial-empty-plan.png",
+          "tree": "duo-open/T03-today-brief-partial-empty-plan.txt",
+          "sha256": "8307edc381bdb2ceef8e816444ca9dbfed89dc39ab3c45335d6174d48e7612c0",
+          "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()"
+        },
+        {
+          "title": "T22 · HRV 미수신과 예정 운동 없음",
+          "screen": "T22",
+          "image": "duo-open/T22-today-brief-partial.png",
+          "tree": "duo-open/T22-today-brief-partial.txt",
+          "sha256": "4c786cd8992766673ee4caed862e3dc488bdb4403bc8e1168d607eb799d4bce3",
+          "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()"
+        },
+        {
+          "title": "T21 · 선택 날짜의 브리핑",
+          "screen": "T21",
+          "image": "duo-open/T21-today-brief-history.png",
+          "tree": "duo-open/T21-today-brief-history.txt",
+          "sha256": "5206d08078b527765ec3bf9ce225c6551a0a3efedf8df3c453b5ea56b0f2b351",
+          "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()"
+        },
+        {
+          "title": "T23 · 과거 날짜의 예정 운동과 저장된 준비도 41",
+          "screen": "T23",
+          "image": "duo-open/T23-today-brief-historical-plan.png",
+          "tree": "duo-open/T23-today-brief-historical-plan.txt",
+          "sha256": "3b2f5d1e430ca811676ca6783d17f5f00ae5a0f271d9ff5554f3ae3fa9ddfbb8",
+          "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()"
+        }
+      ]
+    }
+  }
+}
