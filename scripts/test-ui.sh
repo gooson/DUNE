@@ -184,13 +184,11 @@ if [[ ! -f "$PLAN_FILE" ]]; then
     echo "Unknown UI test plan: $TEST_PLAN" >&2
     exit 2
 fi
-if [[ "${#ONLY_TESTING[@]}" -gt 0 ]]; then
-    PLAN_CHECK=(python3 "$TEST_VERIFY" --check-plan "$PLAN_FILE")
-    for target in ${ONLY_TESTING[@]+"${ONLY_TESTING[@]}"}; do
-        PLAN_CHECK+=(--only "$target")
-    done
-    "${PLAN_CHECK[@]}"
-fi
+PLAN_CHECK=(python3 "$TEST_VERIFY" --check-plan "$PLAN_FILE")
+for target in ${ONLY_TESTING[@]+"${ONLY_TESTING[@]}"}; do
+    PLAN_CHECK+=(--only "$target")
+done
+"${PLAN_CHECK[@]}"
 
 if [[ "$DRY_RUN" -eq 0 && -n "$SIMULATOR_UDID" ]]; then
     # An explicit device request is strict: never choose another device or clone it.

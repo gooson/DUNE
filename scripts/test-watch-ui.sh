@@ -154,13 +154,11 @@ if [[ ! -f "$PLAN_FILE" ]]; then
     echo "Unknown watch UI test plan: $TEST_PLAN" >&2
     exit 2
 fi
-if [[ "${#ONLY_TESTING[@]}" -gt 0 ]]; then
-    PLAN_CHECK=(python3 "$TEST_VERIFY" --check-plan "$PLAN_FILE" --target DUNEWatchUITests)
-    for target in "${ONLY_TESTING[@]}"; do
-        PLAN_CHECK+=(--only "$target")
-    done
-    "${PLAN_CHECK[@]}"
-fi
+PLAN_CHECK=(python3 "$TEST_VERIFY" --check-plan "$PLAN_FILE" --target DUNEWatchUITests)
+for target in ${ONLY_TESTING[@]+"${ONLY_TESTING[@]}"}; do
+    PLAN_CHECK+=(--only "$target")
+done
+"${PLAN_CHECK[@]}"
 
 mkdir -p "$LOG_DIR" "$DERIVED_DATA_DIR"
 regen_project

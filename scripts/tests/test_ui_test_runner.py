@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import shlex
+import shutil
 import hashlib
 import json
 import os
@@ -264,11 +265,51 @@ class LogVerifierTests(unittest.TestCase):
             return subprocess.run([sys.executable, str(VERIFIER), "--log", str(path), *args],
                                   text=True, capture_output=True)
 
+    def test_whole_target_plan_requires_eligible_tests(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            plan = root / "Fixture.xctestplan"
+            (root / "Fixture.swift").write_text(
+                "final class FixtureTests: XCTestCase {\n"
+                "    func testOpen() {}\n"
+                "    func testClose() {}\n"
+                "}\n"
+            )
+            for target, other in (("DUNEUITests", "DUNEWatchUITests"),
+                                  ("DUNEWatchUITests", "DUNEUITests")):
+                command = [sys.executable, str(VERIFIER), "--check-plan", str(plan), "--target", target]
+                for requested in ([], ["--only", target]):
+                    cases = [
+                        ([], "does not contain target"),
+                        ([{}], None),
+                        ([{"selectedTests": []}], "excludes requested selector"),
+                        ([{"selectedTests": ["MissingTests"]}], "excludes requested selector"),
+                        ([{"selectedTests": ["FixtureTests/testOpen()"],
+                           "skippedTests": ["FixtureTests/testOpen"]}], "excludes requested selector"),
+                        ([{"skippedTests": ["FixtureTests"]}], "excludes requested selector"),
+                        ([{"skippedTests": ["FixtureTests/testOpen"]}], None),
+                        ([{"selectedTests": ["FixtureTests/testOpen"], "skippedTests": ["FixtureTests"]},
+                          {"selectedTests": ["FixtureTests/testClose()"]}], None),
+                        ([{"selectedTests": ["FixtureTests/testOpen"], "skippedTests": ["FixtureTests/testOpen"]},
+                          {"selectedTests": ["FixtureTests/testClose"], "skippedTests": ["FixtureTests/testClose"]}],
+                         "excludes requested selector"),
+                    ]
+                    for filters, error in cases:
+                        with self.subTest(target=target, requested=requested, filters=filters):
+                            entries = [{"target": {"name": other}}]
+                            entries.extend({"target": {"name": target}, **entry} for entry in filters)
+                            plan.write_text(json.dumps({"testTargets": entries}))
+                            run = subprocess.run(command + requested, text=True, capture_output=True)
+                            self.assertEqual(run.returncode, int(error is not None), run.stderr)
+                            if error:
+                                self.assertIn(error, run.stderr)
+                                self.assertIn(target, run.stderr)
+
     def test_plan_validation_requires_xctest_method_signature(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             plan = root / "Fixture.xctestplan"
-            plan.write_text("{}")
+            plan.write_text(json.dumps({"testTargets": [{"target": {"name": "DUNEUITests"}}]}))
             (root / "Fixture.swift").write_text(
                 "final class FixtureTests: XCTestCase {\n"
                 "    func testExample() async throws -> Void {}\n"
@@ -307,7 +348,7 @@ class LogVerifierTests(unittest.TestCase):
                     (["FixtureTests/testOpen"], [], "/FixtureTests/testClose", 0),
                     ([], ["FixtureTests"], "/FixtureTests", 0),
                     ([], ["FixtureTests"], "/FixtureTests/testOpen", 0),
-                    (["FixtureTests"], [], "", 0),
+                    (["FixtureTests"], [], "", 1),
                 ):
                     with self.subTest(target=target, skipped=skipped, other_skipped=other_skipped,
                                       suffix=suffix):
@@ -596,6 +637,37 @@ class RunnerIntegrationTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2, result.stderr)
         self.assertEqual(build_calls, [])
         self.assertEqual(simctl_calls, ["simctl list devices available -j"])
+
+    def test_empty_default_plan_stops_both_runners_before_simulator_access(self) -> None:
+        for runner, target in ((RUNNER, "DUNEUITests"), (WATCH_RUNNER, "DUNEWatchUITests")):
+            with self.subTest(runner=runner.name), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                fake_bin = fake_runner_tools(root)
+                fixture_runner = root / "scripts" / runner.name
+                shutil.copytree(ROOT / "scripts/lib", root / "scripts/lib")
+                shutil.copy2(runner, fixture_runner)
+                (root / "DUNE/DUNE.xcodeproj").mkdir(parents=True)
+                xcodebuild = fake_bin / "xcodebuild"
+                xcodebuild.write_text("#!/bin/sh\nexit 1\n")
+                xcodebuild.chmod(0o755)
+                plan_root = root / target
+                plan_root.mkdir()
+                (plan_root / f"{target}-Full.xctestplan").write_text(json.dumps({
+                    "testTargets": [{"target": {"name": target}, "selectedTests": []}],
+                }))
+                calls = root / "simulator-calls"
+                xcrun = fake_bin / "xcrun"
+                xcrun.write_text('#!/bin/sh\nprintf "%s\\n" "$*" >> "$SIMULATOR_CALLS"\nexit 1\n')
+                xcrun.chmod(0o755)
+                env = {**os.environ, "PATH": str(fake_bin) + os.pathsep + os.environ["PATH"],
+                       "DUNE_UI_WATCHDOG_ACTIVE": "1", "DUNE_SIM_TEST_LOCK_FD": "fixture",
+                       "SIMULATOR_CALLS": str(calls)}
+                run = subprocess.run(["bash", str(fixture_runner), "--no-regen", "--log-file",
+                                      str(root / "output.log")], cwd=root, env=env, text=True,
+                                     capture_output=True, timeout=10)
+                self.assertFalse(calls.exists(), run.stderr)
+                self.assertEqual(run.returncode, 1, run.stderr)
+                self.assertIn(f"test plan {target}-Full excludes requested selector {target}", run.stderr)
 
     def test_preflight_failure_invalidates_old_receipt_for_both_runners(self) -> None:
         for runner, target in ((RUNNER, "DUNEUITests"), (WATCH_RUNNER, "DUNEWatchUITests")):
