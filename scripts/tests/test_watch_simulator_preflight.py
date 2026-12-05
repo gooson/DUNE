@@ -236,6 +236,34 @@ run_suite() { echo "suite:$3" >&2; }
         self.assertEqual(preflight.select(ARTIFACT_NAME, '27.0', devices, runtimes),
                          f'platform=watchOS Simulator,id={ARTIFACT_OLD_ID}')
 
+    def test_equivalent_numeric_version_selects_requested_runtime_in_both_cli_modes(self):
+        devices, runtimes = self.select_fixture()
+        devices['devices'][RUNTIME][0]['isAvailable'] = True
+        runtimes['runtimes'][0]['isAvailable'] = True
+        for stored, requested in (('27.0', '27.0.0'), ('27.0.0', '27.0')):
+            runtimes['runtimes'][0]['version'] = stored
+            for arguments in (
+                ('--select', ARTIFACT_NAME, requested),
+                (f'platform=watchOS Simulator,name={ARTIFACT_NAME},OS={requested}',),
+            ):
+                with self.subTest(stored=stored, arguments=arguments):
+                    result = self.run_preflight_cli(*arguments, devices=devices, runtimes=runtimes)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(result.stdout.strip(),
+                                     f'platform=watchOS Simulator,id={ARTIFACT_OLD_ID}')
+
+    def test_fixed_version_rejects_distinct_patch_and_equivalent_duplicate(self):
+        devices, runtimes = self.select_fixture()
+        devices['devices'][RUNTIME][0]['isAvailable'] = True
+        runtimes['runtimes'][0]['isAvailable'] = True
+        destination = f'platform=watchOS Simulator,name={ARTIFACT_NAME}'
+        with self.assertRaisesRegex(ValueError, 'exactly one'):
+            preflight.validate(destination + ',OS=27.0.1', devices, runtimes)
+
+        runtimes['runtimes'][1]['version'] = '27.0.0'
+        with self.assertRaisesRegex(ValueError, 'exactly one'):
+            preflight.validate(destination + ',OS=27.0', devices, runtimes)
+
     def test_select_fails_when_no_valid_clone_or_compatible_runtime(self):
         devices, runtimes = self.select_fixture()
         fixtures = [
