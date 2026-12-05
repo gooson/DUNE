@@ -187,39 +187,56 @@ Codex가 iOS·iPadOS·Duo·watchOS의 보이는 화면 배치, 글자, 상태, �
 - 원격 인증/네트워크가 막히면 local merge로 우회하지 않는다.
 - PR 생성 또는 merge 실패 시 복사용 title/body/manual command를 남긴다.
 
-#### Ship 시뮬레이터 정리
+#### Ship의 로컬 정리
 
-- `scripts/lib/simulator-worktree.sh`는 clone 이름에 워크트리 부모 디렉터리와 경로 해시를 넣는다(예: `iPhone 17-wt-Health-8d4b-...`). clone 전 기기 목록을 기준선으로 확인하고, 생성 성공 후 `.codex-checks/worktree-simulators.json`에 신규 UDID, 정확한 이름, 워크트리 절대 경로와 기준선 검증 여부를 기록한다. clone 실패로 fallback한 원본과 기존 기기는 기록하지 않는다.
-- Step 1에서 기록 파일과 `simulator-orphans` 복구 표식(`.codex-checks` 및 임시 디렉터리 fallback)을 확인한다. 등록과 롤백이 모두 실패한 기기는 복구 표식으로 남으며 자동 삭제하지 않는다. 생성 기록이 없는 기기는 이름이 비슷해도 삭제하지 않는다. Step 3의 **원격 머지 성공을 확인한 직후**, Step 4의 checkout 및 worktree 제거 전에 `python3 scripts/lib/simulator-test-lock.py "$PWD" -- bash scripts/lib/simulator-worktree.sh --cleanup-current`를 실행해 진행 중인 테스트와 직렬화한다. `/run`에서 호출된 Ship에도 동일하게 적용한다. 머지 실패 시에는 기기를 유지한다.
-- 정리 명령은 기록의 worktree/UDID/이름을 현재 `simctl` 목록과 대조하고 종료·삭제·삭제 확인을 수행한다. 복구 표식이 있는 기기는 수동 확인 대상으로 보고하고 삭제하지 않는다. 실패하거나 소유가 불명확한 기기는 보존하며 나머지는 계속 처리한다. `--cleanup-all`과 `simctl delete all`은 Ship에서 사용하지 않는다. 기록을 읽지 못하거나 미정리 기기·복구 표식이 남으면 Step 4 이후 로컬 정리를 중단하여 worktree의 기록과 복구 경로를 보존한다. 원격 머지는 완료됐고 로컬 정리는 미완료임을 보고한다.
-- 최종 결과에 삭제한 기기 수와 남은 기기/사유를 포함한다. 목록 조회나 삭제 실패를 정리 성공으로 보고하지 않는다.
-
-#### Ship 외부 DerivedData 정리
-
-- 원격 머지 성공 후 **제거가 확정된 linked worktree만** 아래 `/cleanup`의 외부 DerivedData 정리 대상으로 삼는다. primary checkout에서 브랜치만 정리하는 Ship은 이 외부 캐시 정리를 건너뛴다. `/run`과 `/work`에서 호출하는 Ship에도 동일하게 적용하며, 머지 실패 시 캐시를 유지한다.
-- Ship에 이미 승인된 정리 범위라면 별도 승인을 반복하지 않는다. 삭제 실패·잠금 충돌 시 worktree를 보존하고 원격 머지 완료/로컬 정리 미완료를 구분해 보고한다.
-
-#### Ship linked worktree의 로컬 정리 순서
-
-- Step 1에서 `git worktree list --porcelain`과 `git rev-parse --git-dir --git-common-dir`로 현재 checkout이 linked worktree인지 판별하고 정확한 worktree 경로·브랜치·primary checkout을 기록한다. main 체크아웃이 다른 위치에 있으면 실제 main checkout을 사용한다. primary checkout에서 실행하는 Ship은 원본 Step 4를 유지한다.
-- linked worktree에서는 원본 Step 4의 `git checkout main`을 실행하지 않는다. **원격 머지를 확인한 뒤**, main checkout이 `main`이고 변경사항이 없음을 확인하고 그 경로에서 `DUNE_AUTO_CLEANUP_RUNNING=1 git pull --ff-only`로 먼저 갱신한다. 이 명령에만 자동 정리 hook을 억제해 현재 linked worktree가 후속 소유 리소스 검증 전에 삭제되지 않게 한다. 이 확인이나 갱신에 실패하면 linked worktree와 캐시를 보존하고 로컬 정리 미완료로 보고한다.
-- main 갱신 후 현재 linked worktree에 미커밋·신규 파일이 없고 해당 PR의 머지 커밋이 main에 포함됐는지 확인한다. 이어서 위 소유 simulator 정리와 외부 DerivedData 정리를 실행한다. 이 linked 흐름에서는 이 순서가 기존의 원격 머지 직후 simulator 정리 시점보다 우선한다. 진행 중인 빌드·테스트, 복구 표식, 정리 실패가 있으면 worktree 제거를 중단한다.
-- 모두 성공한 뒤 **main checkout 경로에서** `git worktree remove "<대상 worktree>"`와 `git branch -d "<대상 branch>"`를 실행한다. force는 사용하지 않는다. 원격 브랜치 삭제 성공도 확인한다. 이후 Step 5 아티팩트 정리와 Step 6 프로젝트 재생성은 갱신된 main checkout에서 실행한다. primary checkout의 `.claude/**`나 기존 변경사항은 자동 커밋하지 않는다.
+- Step 1에서 `git worktree list --porcelain`으로 대상 checkout의 절대 경로, HEAD, 브랜치, primary checkout과 main checkout을 기록한다. 원격 머지가 실패하면 로컬 자원을 보존한다.
+- linked worktree에서는 Step 3을 `gh pr merge <PR번호> --merge`로 실행해 로컬 브랜치 정리를 뒤로 미룬다. 사용자가 지정한 다른 머지 방식은 유지한다. 원격 머지를 확인한 뒤 깨끗한 main checkout에서 `DUNE_AUTO_CLEANUP_RUNNING=1 git pull --ff-only`를 실행하고 해당 PR의 머지 커밋이 main에 포함됐는지 확인한다. 갱신이 실패하면 worktree와 자원을 보존한다.
+- 이후 아래 **워크트리 종료 절차**를 따른다. linked worktree 내부의 빌드 산출물은 해당 worktree와 함께 제거되므로 main에서 원본 Step 5의 캐시 삭제를 실행하지 않는다. Ship에서 삭제하기로 한 원격 브랜치가 남아 있으면 PR head와 현재 ref가 일치하는지 확인하고 해당 SHA를 lease로 지정해 삭제한다. 원격 ref를 다시 확인하고 갱신된 main에서 Step 6 프로젝트 재생성을 수행한다. primary checkout에서 브랜치만 정리하는 경우 외부 캐시와 primary의 빌드 캐시는 보존한다. primary의 기존 변경이나 `.claude/**`를 자동 커밋하지 않는다.
 
 ### /cleanup
 
-- 원본의 PR 머지 확인·worktree 보호·삭제 승인 규칙을 유지한다. **삭제가 확정된 worktree만** 외부 DerivedData 정리 대상으로 삼고, 단순 로컬 브랜치 삭제·보호됨·보류 대상의 캐시는 건드리지 않는다.
-- 삭제 후보를 제시할 때 `python3 scripts/cleanup-worktree-deriveddata.py --worktree "<대상 worktree 절대 경로>"`로 dry run하여 캐시 경로와 소유 프로젝트를 함께 표시한다. 기본 탐색 위치는 `~/Library/Developer/Xcode/DerivedData`이며, 별도 외부 캐시 부모가 확인되면 `--derived-data-root "<부모 경로>"`를 반복 전달한다. 이 옵션은 기본 위치를 대체하므로 기본 위치도 필요하면 함께 명시한다. 디스크 전체나 이름 패턴으로 탐색하지 않는다.
-- 사용자 지정 부모는 모두 존재하는 디렉터리여야 하며 서로 포함 관계인 경로는 거부한다. 오타나 중첩 경로가 있으면 캐시를 삭제하지 않고 실패한다. 기본 Xcode 캐시 위치가 아직 없는 경우만 정상 no-op으로 처리한다.
-- 워크트리 소유권은 캐시 직속 `info.plist`의 절대 `WorkspacePath`를 정규화한 경로로 판정한다. 대상은 기존 linked worktree 루트만 허용하며 primary checkout은 거부한다. 동일 이름의 다른 worktree·main·공용 캐시·소유 미확인·손상된 메타데이터·symlink 캐시와 중첩 checkout은 보존한다. 외부 사용자 지정 경로도 동일 기준을 적용하며 메타데이터가 없으면 추정 삭제하지 않는다. 여러 worktree가 공유한다고 알려진 사용자 지정 경로는 전달하지 않는다.
-- 승인된 worktree를 제거하기 **전**, 해당 worktree의 Xcode 빌드가 실행 중이지 않음을 확인하고 다음 명령을 실행한다. `<저장소>`는 스크립트가 존재하는 checkout의 절대 경로다. dry run과 동일한 외부 부모 옵션을 전달한다. 잠금은 대상 worktree 기준이며 충돌 시 기다리지 않고 정리를 보류한다.
+- 머지된 PR, worktree 보호, 삭제 대상 승인에 관한 원본 기준을 적용한다. 후보별로 시뮬레이터 등록 파일과 복구 표식, 내부 빌드 경로, 외부 캐시 dry run 결과를 함께 제시한다. 브랜치만 삭제하는 후보는 자원 정리 대상에서 제외한다. 원본 Step 5a는 아래 절차로 실행한다.
 
-  ```bash
-  DUNE_SIM_TEST_LOCK_WAIT_SECONDS=0 python3 "<저장소>/scripts/lib/simulator-test-lock.py" "<대상 worktree>" -- python3 "<저장소>/scripts/cleanup-worktree-deriveddata.py" --worktree "<대상 worktree>" --apply
-  ```
+#### 워크트리 종료 절차
 
-- 스크립트는 삭제 직전 소유권과 디렉터리 identity를 다시 확인한다. 캐시를 같은 부모의 전용 임시 디렉터리로 원자적으로 이동하고 다시 검증한 뒤 삭제하여, 원래 경로에 새로 생성된 캐시를 보호한다. 이동 후 검증/삭제가 실패하면 잔여 캐시를 보존하고 `Recovery required`에 실제 보존 경로와 원래 경로를 출력한다. 복구 경로는 자동 재삭제하지 않는다. 캐시 삭제 후 빈 임시 디렉터리만 제거하지 못한 경우에는 삭제 건수를 유지하면서 남은 경로와 실패를 별도로 보고한다. 스캔/삭제 실패는 성공으로 숨기지 않고 해당 worktree 제거를 중단한다. 보존한 캐시는 사유와 함께 보고한다. 캐시 삭제에 성공한 뒤 원본의 `git worktree remove`와 브랜치 정리를 진행한다. worktree가 이미 없어졌다면 소유 확인을 생략하거나 이름으로 삭제하지 않는다.
-- 수동 `git worktree remove`, Codex 앱 자체 삭제, pre-commit에는 이 캐시 정리가 자동 연결되지 않는다. `.claude/**` 원본과 pre-commit의 캐시 보존 동작은 변경하지 않는다. 아래 머지 관측 hook은 별도의 비삭제 감사 진입점이다.
+`/ship`, `/run`·`/work`의 Ship, `review-ship`, `/cleanup` 및 명시적으로 요청된 수동 worktree 종료에 적용한다. 정리 대상으로 확정된 linked worktree마다 실행한다. Ship에 포함된 정리는 다시 승인받지 않는다. 다른 채팅 소유의 worktree, 머지 전 작업, 계속 사용할 checkout은 보존한다.
+
+1. **대상과 사용 상태 확인.** 대상의 정확한 절대 경로·HEAD·브랜치(또는 detached 상태)를 Git 등록 정보와 대조한다. 진행 중인 빌드·테스트, Git 잠금, 미커밋·신규 파일을 확인한다. `git ls-files --others --ignored --exclude-standard`로 제거될 ignored 파일도 확인한다. 내부 `.deriveddata/` 등 확인된 빌드 산출물과 등록 기록은 worktree와 함께 정리한다. 보존할 파일, 출처가 불분명한 파일이나 진행 중인 작업이 있으면 해당 worktree를 보류한다.
+2. **소유 자원 확인.** 시뮬레이터 등록부는 대상의 `.codex-checks/worktree-simulators.json`이다. 등록부가 없어도 정리기를 호출한다. 정리기는 worktree와 임시 디렉터리 양쪽의 `simulator-orphans` 표식을 검사하고 등록 당시의 경로·UDID·이름·clone 기준선을 검증한다. 외부 DerivedData는 `python3 scripts/cleanup-worktree-deriveddata.py --worktree "$target"`로 먼저 조회한다. 기본 부모는 `~/Library/Developer/Xcode/DerivedData`다. `git config --get-all dune.cleanupDerivedDataRoot`와 실제 빌드에서 사용한 외부 부모를 확인한다. 사용자 지정 부모는 `--derived-data-root`로 각각 전달하며 기본 위치를 대체하므로 기본 위치도 사용했다면 함께 넣는다. 디스크 전체나 공유 빌드 경로를 후보로 추가하지 않는다. 소유 판정은 캐시의 `info.plist`에 기록된 절대 `WorkspacePath`를 사용한다.
+3. **승인된 대상 하나를 정리.** 대상 밖의 main checkout으로 작업 디렉터리를 옮긴다. 1단계에서 확인한 커밋과 전체 브랜치 ref를 `expected_head`와 `expected_ref`에 둔다(detached는 빈 ref). 아래 명령의 `scripts`는 정리기가 있는 checkout의 scripts 절대 경로, `target`은 승인된 worktree 절대 경로다. `cache_args`는 위 dry run과 동일한 옵션 배열이다(기본 위치만 사용하면 `cache_args=()`). 표준 실행기의 잠금을 한 번 잡고 시뮬레이터 → 외부 캐시 → 잔여 확인 → worktree 제거 순서로 실행한다.
+
+   ```bash
+   DUNE_SIM_TEST_LOCK_SCOPE=repository DUNE_SIM_TEST_LOCK_WAIT_SECONDS=0 \
+     python3 "$scripts/lib/simulator-test-lock.py" "$target" -- bash -eu -o pipefail -c '
+       scripts=$1
+       target=$2
+       expected_head=$3
+       expected_ref=$4
+       shift 4
+       verify_target() {
+         local head ref status
+         head=$(git -C "$target" rev-parse HEAD) || return 1
+         ref=$(git -C "$target" symbolic-ref -q HEAD) || [[ $? == 1 ]] || return 1
+         status=$(git -C "$target" status --porcelain --untracked-files=all) || return 1
+         [[ "$head" == "$expected_head" && "$ref" == "$expected_ref" && -z "$status" ]]
+       }
+       verify_target
+       cache=(python3 "$scripts/cleanup-worktree-deriveddata.py" --worktree "$target" "$@")
+       "${cache[@]}"
+       python3 "$scripts/lib/worktree-simulator-registry.py" cleanup "$target"
+       "${cache[@]}" --apply
+       remaining=$("${cache[@]}")
+       printf "%s\n" "$remaining"
+       grep -Fxq "Dry run: 0 matched, 0 deleted, 0 failed." <<< "$remaining"
+       verify_target
+       git worktree remove "$target"
+     ' close-worktree "$scripts" "$target" "$expected_head" "$expected_ref" "${cache_args[@]}"
+   ```
+
+   시뮬레이터 정리기는 삭제 후 UDID가 사라졌는지 확인한다. 이미 없는 기기와 등록된 기기 없음도 결과에 표시한다. 이름 불일치, 남아 있는 orphan, 잠금 충돌, 캐시 스캔·삭제 실패 또는 `Recovery required`가 발생하면 그 단계에서 멈춘다. 실패한 경로·UDID와 복구 위치를 남기고 worktree 등록부를 보존한다. 전역 시뮬레이터 삭제나 강제 worktree 제거는 사용하지 않는다.
+4. **완료 확인.** `git worktree list --porcelain`과 파일시스템에서 대상 등록과 경로가 모두 사라졌는지 확인한다. 연결됐던 브랜치만 `git branch -d`로 정리하고 남은 ref를 확인한다. 최종 보고에는 PR 머지 상태, worktree·브랜치 상태, 시뮬레이터 삭제·잔여 수, 외부 캐시 삭제·잔여 수를 기록한다. 실패한 조회는 미확인으로 표시하고, 보류된 자원은 식별자나 경로와 이유를 남긴다.
+
+Codex 앱에서 바로 worktree를 삭제하거나 Git 명령만 실행하면 이 절차가 호출되지 않는다. 앱에서 제거할 때도 먼저 위 절차로 정리한다. 이미 경로가 사라진 worktree의 캐시나 기기는 누락된 소유 증거를 이름으로 대신하지 않고 수동 확인 대상으로 보고한다.
 
 #### 머지 관측 후 정리 hook
 

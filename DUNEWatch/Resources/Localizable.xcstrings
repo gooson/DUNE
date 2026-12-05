@@ -76,6 +76,17 @@
         }
       }
     },
+    "%@ kg × %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ kg × %2$@"
+          }
+        }
+      }
+    },
     "%@ kg × %lld" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -92,6 +103,9 @@
           }
         }
       }
+    },
+    "%@ min" : {
+      "extractionState" : "manual"
     },
     "%@ min ago" : {
       "extractionState" : "manual",
@@ -110,6 +124,15 @@
         }
       }
     },
+    "%@ min available" : {
+      "extractionState" : "manual"
+    },
+    "%@ min left" : {
+      "extractionState" : "manual"
+    },
+    "%@ reps" : {
+      "extractionState" : "manual"
+    },
     "%@ reps left" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -126,6 +149,9 @@
           }
         }
       }
+    },
+    "%@ sets" : {
+      "extractionState" : "manual"
     },
     "%@/10 · %@" : {
       "extractionState" : "manual",
@@ -783,6 +809,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "전체 운동"
+          }
+        }
+      }
+    },
+    "Alternative: %@ · %@ min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Alternative: %1$@ · %2$@ min"
           }
         }
       }
@@ -1829,6 +1866,9 @@
           }
         }
       }
+    },
+    "Current level %@" : {
+      "extractionState" : "manual"
     },
     "Current level %lld" : {
       "extractionState" : "manual",
@@ -2974,6 +3014,9 @@
           }
         }
       }
+    },
+    "Heart rate %@ bpm" : {
+      "extractionState" : "manual"
     },
     "Heart rate %lld bpm" : {
       "extractionState" : "manual",
@@ -4227,6 +4270,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "원래 계획"
+          }
+        }
+      }
+    },
+    "Original: %@ · %@ min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Original: %1$@ · %2$@ min"
           }
         }
       }
@@ -6002,6 +6056,17 @@
         }
       }
     },
+    "Suggested: %@ · %@ min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Suggested: %1$@ · %2$@ min"
+          }
+        }
+      }
+    },
     "Suggested: %@ · %lld min" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6160,6 +6225,9 @@
           }
         }
       }
+    },
+    "Target level %@" : {
+      "extractionState" : "manual"
     },
     "Target level %lld" : {
       "extractionState" : "manual",
