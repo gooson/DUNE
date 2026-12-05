@@ -16,7 +16,9 @@ struct LifeJournalSection: View {
     let healthStateForDate: (Date) -> LifeHealthKitWorkouts.ReadState
     let onRecord: (HabitDefinition, Date) -> Void
 
-    @AppStorage("life.journal.pinnedHabitIDs") private var pinnedHabitIDs = ""
+    static let pinnedHabitIDsKey = "life.journal.pinnedHabitIDs"
+
+    @AppStorage(LifeJournalSection.pinnedHabitIDsKey) private var pinnedHabitIDs = ""
     @State private var selectedDate = Calendar.current.startOfDay(for: Date())
     @State private var isSelectingPins = false
     @State private var draftPinnedIDs = Set<UUID>()

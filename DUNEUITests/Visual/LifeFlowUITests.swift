@@ -164,13 +164,15 @@ final class LifeFlowUITests: SeededUITestBaseCase {
     func testJournalExistingMilliliterTotalHealthSourceAndPinRelaunch() {
         var configuration = launchConfiguration
         configuration.additionalArguments.append("--ui-life-journal-fixture")
-        launchApp(with: configuration)
+        var initialConfiguration = configuration
+        initialConfiguration.additionalArguments.append("--ui-life-journal-reset-pins")
+        launchApp(with: initialConfiguration)
         navigateToLife()
 
         reveal("life-journal-pins").auditTap()
         let pin = journalPinRow(named: "Water")
         XCTAssertTrue(pin.waitForExistence(timeout: 5))
-        setJournalPin(pin, to: false)
+        XCTAssertEqual(pin.value as? String, "0", "The first launch should start without a Water pin")
         setJournalPin(pin, to: true)
         let quickID = pin.identifier.replacingOccurrences(of: "life-journal-pin-", with: "life-journal-quick-")
         app.buttons["life-journal-pins-save"].firstMatch.auditTap()

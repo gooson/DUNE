@@ -342,6 +342,9 @@ enum TestDataSeeder {
         seedInjuryRecords(into: context)
         seedHabitDefinitions(into: context)
         if ProcessInfo.processInfo.arguments.contains("--ui-life-journal-fixture") {
+            if ProcessInfo.processInfo.arguments.contains("--ui-life-journal-reset-pins") {
+                UserDefaults.standard.removeObject(forKey: LifeJournalSection.pinnedHabitIDsKey)
+            }
             seedJournalFixture(into: context)
         }
         seedNotificationInbox(scenario: scenario)
