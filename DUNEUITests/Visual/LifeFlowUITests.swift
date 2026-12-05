@@ -125,9 +125,21 @@ final class LifeFlowUITests: SeededUITestBaseCase {
         let amount = app.textFields["life-quick-record-amount"].firstMatch
         XCTAssertTrue(amount.waitForExistence(timeout: 5))
         amount.auditTap()
+        let keyboard = app.keyboards.firstMatch
+        let save = app.buttons["life-quick-record-save"].firstMatch
+        let inputReady = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            let viewport = self.app.windows.firstMatch.frame
+            guard keyboard.exists, !keyboard.frame.isEmpty, viewport.intersects(keyboard.frame) else {
+                return false
+            }
+            return amount.isHittable && keyboard.frame.minY >= amount.frame.midY && save.isHittable
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [inputReady], timeout: 8), .completed,
+                       "The software keyboard and sheet controls should settle before entering the amount")
         amount.typeText("20.5")
+        XCTAssertEqual(amount.value as? String, "20.5")
         capture("L01-Life-journal-duration-edit")
-        app.buttons["life-quick-record-save"].firstMatch.auditTap()
+        save.auditTap()
         XCTAssertTrue(element("life-quick-record-hero").waitForNonExistence(timeout: 5))
         capture("L01-Life-journal-duration-saved")
 
