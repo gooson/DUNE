@@ -96,7 +96,7 @@ struct LifeQuickRecordSheet: View {
                 }
             }
         }
-        .presentationDetents([.medium, .large])
+        .presentationDetents(habit.habitType == .check ? [.medium, .large] : [.large])
         .onChange(of: selectedDate) { _, _ in loadDate() }
         .onChange(of: entryMode) { _, _ in
             amountInput = entryMode == .total ? editableAmount(existingTotal) : ""
@@ -127,33 +127,33 @@ struct LifeQuickRecordSheet: View {
         .accessibilityIdentifier("life-quick-record-hero")
     }
 
+    @ViewBuilder
     private var amountSection: some View {
-        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-            LabeledContent("Current total") {
-                Text(formattedAmount(existingTotal))
-                    .accessibilityIdentifier("life-quick-record-current-total")
+        LabeledContent("Current total") {
+            Text(formattedAmount(existingTotal))
+                .accessibilityIdentifier("life-quick-record-current-total")
+        }
+        Picker("Amount entry", selection: $entryMode) {
+            Text("Add amount").tag(EntryMode.add)
+            Text("Set daily total").tag(EntryMode.total)
+        }
+        .pickerStyle(.segmented)
+        .accessibilityIdentifier("life-quick-record-entry-mode")
+
+        HStack {
+            TextField(entryMode == .add ? "Amount to add" : "Daily total", text: $amountInput)
+                .keyboardType(.decimalPad)
+                .accessibilityIdentifier("life-quick-record-amount")
+            if habit.habitType == .duration {
+                Text("min").foregroundStyle(.secondary)
+            } else if let unit = habit.goalUnit, !unit.isEmpty {
+                Text(unit).foregroundStyle(.secondary)
             }
-            Picker("Amount entry", selection: $entryMode) {
-                Text("Add amount").tag(EntryMode.add)
-                Text("Set daily total").tag(EntryMode.total)
-            }
-            .pickerStyle(.segmented)
-            .accessibilityIdentifier("life-quick-record-entry-mode")
-            HStack {
-                TextField(entryMode == .add ? "Amount to add" : "Daily total", text: $amountInput)
-                    .keyboardType(.decimalPad)
-                    .accessibilityIdentifier("life-quick-record-amount")
-                if habit.habitType == .duration {
-                    Text("min").foregroundStyle(.secondary)
-                } else if let unit = habit.goalUnit, !unit.isEmpty {
-                    Text(unit).foregroundStyle(.secondary)
-                }
-            }
-            if entryMode == .add {
-                Text("The amount is added to this day's total.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
+        }
+        if entryMode == .add {
+            Text("The amount is added to this day's total.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
         }
     }
 
