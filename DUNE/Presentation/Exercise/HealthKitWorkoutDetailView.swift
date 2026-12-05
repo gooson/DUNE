@@ -24,6 +24,7 @@ struct HealthKitWorkoutDetailView: View {
     @State private var isShowingTitleEditor = false
     @State private var editedTitle = ""
     @State private var correctedTitle: String?
+    @State private var cardioRoute: [WorkoutRoutePoint] = []
 
     @Query private var linkedRecords: [ExerciseRecord]
 
@@ -38,49 +39,9 @@ struct HealthKitWorkoutDetailView: View {
     }
 
     var body: some View {
-        let record = LinkedWorkoutDetail.record(in: linkedRecords, archiveRecordID: workout.strengthArchive?.recordID)
-        ScrollView {
-            VStack(alignment: .leading, spacing: DS.Spacing.lg) {
-                workoutHeader
-                if let archive = workout.strengthArchive {
-                    WorkoutNoteSection(exerciseID: record?.exerciseDefinitionID ?? archive.exerciseDefinitionID)
-                    WatchReflectionSection(recordID: archive.recordID, workoutID: workout.id, record: record)
-                } else if let record, !record.memo.isEmpty {
-                    WorkoutNoteSection(exerciseID: record.exerciseDefinitionID, reflection: record.memo)
-                }
-                if workout.activityType.isAtlasSupported {
-                    CardioAtlasSection(
-                        session: CardioAtlasSession(
-                            id: workout.id, activityType: workout.activityType, date: workout.date,
-                            duration: workout.duration, distanceMeters: workout.distance,
-                            isIndoor: workout.isIndoor
-                        ),
-                        localRecordID: record?.id ?? workout.strengthArchive?.recordID,
-                        healthKitWorkoutID: workout.id,
-                        allowsUnresolvedLocation: linkedRecords.isEmpty
-                    )
-                }
-                if let sets = LinkedWorkoutDetail.sets(record: record, archive: workout.strengthArchive) {
-                    WorkoutCompletedSetsSection(sets: sets)
-                }
-                badgesSection
-                statsGrid
-                if let incline = record?.treadmillIncline ?? workout.treadmillIncline {
-                    TreadmillInclineHistoryView(
-                        incline: incline, duration: record?.duration ?? workout.duration,
-                        estimatedAscentMeters: record?.elevationGainMeters ?? workout.elevationAscended
-                    )
-                }
-                heartRateSection
-                if let distribution = viewModel.zoneDistribution, !distribution.zones.isEmpty {
-                    WorkoutZoneDistributionView(distribution: distribution)
-                }
-                weatherSection
-            }
-            .padding(.horizontal, DS.Spacing.lg)
-            .padding(.bottom, DS.Spacing.xxl)
+        GeometryReader { viewport in
+            detailScroll(width: viewport.size.width)
         }
-        .accessibilityIdentifier("healthkit-workout-detail-screen")
         .appEntityIdentifier(EntityIdentifier(for: HealthWorkoutEntity.self, identifier: "healthkit:\(workout.id)"))
         .background { DetailWaveBackground() }
         .englishNavigationTitle(resolvedTitle)
@@ -111,6 +72,70 @@ struct HealthKitWorkoutDetailView: View {
         }
     }
 
+
+    private func detailScroll(width: CGFloat) -> some View {
+        let record = LinkedWorkoutDetail.record(in: linkedRecords, archiveRecordID: workout.strengthArchive?.recordID)
+        return ScrollView {
+            VStack(alignment: .leading, spacing: DS.Spacing.lg) {
+                workoutHeader
+                if let archive = workout.strengthArchive {
+                    WorkoutNoteSection(exerciseID: record?.exerciseDefinitionID ?? archive.exerciseDefinitionID)
+                    WatchReflectionSection(recordID: archive.recordID, workoutID: workout.id, record: record)
+                } else if let record, !record.memo.isEmpty {
+                    WorkoutNoteSection(exerciseID: record.exerciseDefinitionID, reflection: record.memo)
+                }
+                if let sport = cardioSport {
+                    CardioWorkoutDetailSection(
+                        sport: sport, workoutID: workout.id, record: record, workoutDate: workout.date,
+                        duration: workout.duration, pace: workout.averagePace, speed: workout.averageSpeed,
+                        elevation: (record?.treadmillIncline ?? workout.treadmillIncline) == nil
+                            ? workout.elevationAscended : nil,
+                        floors: record?.floorsAscended ?? workout.flightsClimbed,
+                        heartRateAverage: viewModel.heartRateAverage(for: workout),
+                        heartRateSamples: viewModel.heartRateSummary?.samples ?? [], route: cardioRoute, viewportWidth: width
+                    ) {
+                        heartRateSection
+                    }
+                }
+                if workout.activityType.isAtlasSupported {
+                    CardioAtlasSection(
+                        session: CardioAtlasSession(
+                            id: workout.id, activityType: workout.activityType, date: workout.date,
+                            duration: workout.duration, distanceMeters: workout.distance,
+                            isIndoor: workout.isIndoor
+                        ),
+                        localRecordID: record?.id ?? workout.strengthArchive?.recordID,
+                        healthKitWorkoutID: workout.id,
+                        allowsUnresolvedLocation: linkedRecords.isEmpty,
+                        onRouteChange: cardioSport == nil ? nil : { cardioRoute = $0 }
+                    )
+                }
+                if let sets = LinkedWorkoutDetail.sets(record: record, archive: workout.strengthArchive) {
+                    WorkoutCompletedSetsSection(sets: sets)
+                }
+                badgesSection
+                statsGrid
+                if let incline = record?.treadmillIncline ?? workout.treadmillIncline {
+                    TreadmillInclineHistoryView(
+                        incline: incline, duration: record?.duration ?? workout.duration,
+                        estimatedAscentMeters: record?.elevationGainMeters ?? workout.elevationAscended
+                    )
+                }
+                if cardioSport == nil { heartRateSection }
+                if let distribution = viewModel.zoneDistribution, !distribution.zones.isEmpty {
+                    WorkoutZoneDistributionView(distribution: distribution)
+                }
+                weatherSection
+            }
+            .padding(.horizontal, DS.Spacing.lg)
+            .padding(.bottom, DS.Spacing.xxl)
+            .frame(width: width, alignment: .leading)
+        }
+        .frame(width: width, alignment: .leading)
+        .accessibilityIdentifier("healthkit-workout-detail-screen")
+    }
+
+    private var cardioSport: CardioDetailSport? { CardioDetailSport(workout.activityType) }
 
     private var resolvedTitle: String {
         if let correctedTitle, !correctedTitle.isEmpty {
@@ -182,31 +207,35 @@ struct HealthKitWorkoutDetailView: View {
                 if !dynamicTypeSize.isAccessibilitySize { Spacer() }
             }
 
-            let summaryLayout = dynamicTypeSize.isAccessibilitySize
+            if cardioSport != nil {
+                CardioSummaryLayout {
+                    headerStats
+                }
+                .padding(.top, DS.Spacing.xs)
+            } else {
+                let summaryLayout = dynamicTypeSize.isAccessibilitySize
                 ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.sm))
                 : AnyLayout(HStackLayout(spacing: DS.Spacing.xl))
-            summaryLayout {
-                statItem(
-                    value: formattedDuration(workout.duration),
-                    label: "Duration"
-                )
-                if let cal = workout.calories, cal > 0 {
-                    statItem(
-                        value: Int(cal).formattedWithSeparator,
-                        label: "kcal"
-                    )
-                }
-                if workout.activityType.isDistanceBased {
-                    statItem(
-                        value: formattedDistance(max(workout.distance ?? 0, 0)),
-                        label: "km"
-                    )
-                }
+                summaryLayout { headerStats }
+                    .padding(.top, DS.Spacing.xs)
             }
-            .padding(.top, DS.Spacing.xs)
         }
         .padding(DS.Spacing.lg)
         .workoutSummarySurface(cornerRadius: DS.Radius.md)
+    }
+
+    @ViewBuilder
+    private var headerStats: some View {
+        if cardioSport != nil, let distance = workout.distance, distance.isFinite, distance > 0 {
+            statItem(value: formattedDistance(distance), label: "km")
+        }
+        statItem(value: formattedDuration(workout.duration), label: "Duration")
+        if let cal = workout.calories, cal > 0 {
+            statItem(value: Int(cal).formattedWithSeparator, label: "kcal")
+        }
+        if cardioSport == nil, workout.activityType.isDistanceBased {
+            statItem(value: formattedDistance(max(workout.distance ?? 0, 0)), label: "km")
+        }
     }
 
     private func statItem(value: String, label: LocalizedStringKey) -> some View {
@@ -255,7 +284,7 @@ struct HealthKitWorkoutDetailView: View {
                 : [GridItem(.flexible(), spacing: DS.Spacing.sm),
                    GridItem(.flexible(), spacing: DS.Spacing.sm)], spacing: DS.Spacing.sm) {
                 // Heart rate avg
-                if let hrAvg {
+                if cardioSport == nil, let hrAvg {
                     statCard(
                         icon: "heart.fill",
                         iconColor: .red,
@@ -263,7 +292,7 @@ struct HealthKitWorkoutDetailView: View {
                         value: Int(hrAvg).formattedWithSeparator,
                         unit: "bpm"
                     )
-                } else if showDistanceCoreMetrics {
+                } else if cardioSport == nil, showDistanceCoreMetrics {
                     noDataStatCard(
                         icon: "heart.fill",
                         iconColor: .red,
@@ -287,7 +316,7 @@ struct HealthKitWorkoutDetailView: View {
                     )
                 }
                 // Pace
-                if let pace = workout.averagePace {
+                if cardioSport == nil, let pace = workout.averagePace {
                     statCard(
                         icon: "speedometer",
                         iconColor: DS.Color.activity,
@@ -295,7 +324,7 @@ struct HealthKitWorkoutDetailView: View {
                         value: formattedPace(pace),
                         unit: "/km"
                     )
-                } else if showDistanceCoreMetrics {
+                } else if cardioSport == nil, showDistanceCoreMetrics {
                     noDataStatCard(
                         icon: "speedometer",
                         iconColor: DS.Color.activity,
@@ -303,7 +332,7 @@ struct HealthKitWorkoutDetailView: View {
                     )
                 }
                 // Elevation
-                if workout.treadmillIncline == nil, let elevation = workout.elevationAscended, elevation > 0 {
+                if cardioSport != .running, cardioSport != .cycling, workout.treadmillIncline == nil, let elevation = workout.elevationAscended, elevation > 0 {
                     statCard(
                         icon: "mountain.2.fill",
                         iconColor: .green,
@@ -313,7 +342,7 @@ struct HealthKitWorkoutDetailView: View {
                     )
                 }
                 // Flights climbed
-                if let flights = workout.flightsClimbed, flights > 0 {
+                if cardioSport != .stairs, let flights = workout.flightsClimbed, flights > 0 {
                     statCard(
                         icon: "figure.stairs",
                         iconColor: DS.Color.activity,

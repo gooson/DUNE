@@ -154,13 +154,24 @@ if [[ ! -f "$PLAN_FILE" ]]; then
     echo "Unknown watch UI test plan: $TEST_PLAN" >&2
     exit 2
 fi
-if [[ "${#ONLY_TESTING[@]}" -gt 0 ]]; then
-    PLAN_CHECK=(python3 "$TEST_VERIFY" --check-plan "$PLAN_FILE" --target DUNEWatchUITests)
-    for target in "${ONLY_TESTING[@]}"; do
-        PLAN_CHECK+=(--only "$target")
-    done
-    "${PLAN_CHECK[@]}"
+SMOKE_ONLY=()
+if [[ "$SMOKE_MODE" -eq 1 && "${#ONLY_TESTING[@]}" -eq 0 ]]; then
+    SMOKE_ONLY=(
+        DUNEWatchUITests/WatchHomeSmokeTests
+        DUNEWatchUITests/WatchWorkoutStartSmokeTests
+    )
 fi
+PLAN_CHECK=(python3 "$TEST_VERIFY" --check-plan "$PLAN_FILE" --target DUNEWatchUITests)
+for target in ${ONLY_TESTING[@]+"${ONLY_TESTING[@]}"}; do
+    PLAN_CHECK+=(--only "$target")
+done
+for target in ${SMOKE_ONLY[@]+"${SMOKE_ONLY[@]}"}; do
+    PLAN_CHECK+=(--smoke-only "$target")
+done
+for skip in ${SKIP_TESTING[@]+"${SKIP_TESTING[@]}"}; do
+    PLAN_CHECK+=(--skip "$skip")
+done
+"${PLAN_CHECK[@]}"
 
 mkdir -p "$LOG_DIR" "$DERIVED_DATA_DIR"
 regen_project
@@ -253,8 +264,9 @@ if [[ "${#ONLY_TESTING[@]}" -gt 0 ]]; then
     done
 else
     if [[ "$SMOKE_MODE" -eq 1 ]]; then
-        TEST_CMD+=(-only-testing DUNEWatchUITests/WatchHomeSmokeTests)
-        TEST_CMD+=(-only-testing DUNEWatchUITests/WatchWorkoutStartSmokeTests)
+        for target in "${SMOKE_ONLY[@]}"; do
+            TEST_CMD+=(-only-testing "$target")
+        done
         echo "Smoke mode enabled: running watch smoke suite only"
     else
         TEST_CMD+=(-only-testing DUNEWatchUITests)

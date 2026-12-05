@@ -1,0 +1,559 @@
+{
+  "source_revision": "76dd345ab871cfab9b9581b4b876d420a420e51c",
+  "capture_test_revision": "154e6e106fa42a47fa8edf048bfd560b29e2a5f2",
+  "runtime": "iOS 27.2",
+  "source_worktree_dirty": false,
+  "fixture": "--ui-today-date-history-fixture",
+  "captures": [
+    {
+      "device": "iPhone 18 Pro",
+      "profile": "iphone",
+      "udid": "C740CE15-2E3A-4E0B-BB9B-1AB9C96F37E1",
+      "screen": "T20",
+      "title": "기록 표시가 있는 날짜 선택",
+      "image": "iphone/T20-calendar-sheet-recorded.png",
+      "test": "TodayDateHistoryUITests/testHistoricalFullDayOpensDatedConditionAndReturnsToToday()",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_06-02-38-+0900.xcresult",
+      "test_revision": "76dd345ab871cfab9b9581b4b876d420a420e51c",
+      "sha256": "299bf6469d1e115e6e312e6ca60ec0740c5cf27595805da31999cd82ef7cd25e"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "profile": "iphone",
+      "udid": "C740CE15-2E3A-4E0B-BB9B-1AB9C96F37E1",
+      "screen": "T21",
+      "title": "컨디션·수면·운동",
+      "image": "iphone/T21-history-full.png",
+      "test": "TodayDateHistoryUITests/testHistoricalFullDayOpensDatedConditionAndReturnsToToday()",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_06-02-38-+0900.xcresult",
+      "test_revision": "76dd345ab871cfab9b9581b4b876d420a420e51c",
+      "sha256": "e53ce7d08f9635554a9b0f47fabced6c1d3c32a59b2e22db5ad1dcc4608ae98e"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "profile": "iphone",
+      "udid": "C740CE15-2E3A-4E0B-BB9B-1AB9C96F37E1",
+      "screen": "T21",
+      "title": "운동만 기록한 날",
+      "image": "iphone/T21-history-partial.png",
+      "test": "TodayDateHistoryUITests/testPartialDayHasWorkoutWithoutCondition()",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_06-07-56-+0900.xcresult",
+      "test_revision": "76dd345ab871cfab9b9581b4b876d420a420e51c",
+      "sha256": "ff1e214829ac2164cab37bb66f89f41540038d2f58205c93081f4e66b83acab4"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "profile": "iphone",
+      "udid": "C740CE15-2E3A-4E0B-BB9B-1AB9C96F37E1",
+      "screen": "T21",
+      "title": "저장된 컨디션 0점",
+      "image": "iphone/T21-history-measured-zero.png",
+      "test": "TodayDateHistoryUITests/testMeasuredZeroIsARecordedScore()",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_05-35-16-+0900.xcresult",
+      "test_revision": "31c5b63b53dc0a94ad75a0d1757345c51cf21eeb",
+      "sha256": "070d94b699cc7eed93f88e39b15d5c5042321621e279d50637577550adc27aa1"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "profile": "iphone",
+      "udid": "C740CE15-2E3A-4E0B-BB9B-1AB9C96F37E1",
+      "screen": "T21",
+      "title": "기록 없는 날",
+      "image": "iphone/T21-history-empty.png",
+      "test": "TodayDateHistoryUITests/testEmptyDayExposesNoHistoricalRecords()",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_05-35-16-+0900.xcresult",
+      "test_revision": "31c5b63b53dc0a94ad75a0d1757345c51cf21eeb",
+      "sha256": "d984512d07c10268c24c4d1973a2c1145efc29e14dfaef86804b6cb38c2f9185"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "profile": "iphone",
+      "udid": "C740CE15-2E3A-4E0B-BB9B-1AB9C96F37E1",
+      "screen": "T04",
+      "title": "선택일 컨디션 상세",
+      "image": "iphone/T04-history-condition-detail.png",
+      "test": "TodayDateHistoryUITests/testHistoricalFullDayOpensDatedConditionAndReturnsToToday()",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_06-02-38-+0900.xcresult",
+      "test_revision": "76dd345ab871cfab9b9581b4b876d420a420e51c",
+      "sha256": "003e35a26e27a6af5a053bfc96dbc90047950cfcc4bab0734dcbfc4bd4ac65fe"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "profile": "iphone",
+      "udid": "C740CE15-2E3A-4E0B-BB9B-1AB9C96F37E1",
+      "screen": "W27",
+      "title": "선택일 운동 상세와 시작 시각",
+      "image": "iphone/W27-history-workout-detail.png",
+      "test": "TodayDateHistoryUITests/testPartialDayHasWorkoutWithoutCondition()",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_06-07-56-+0900.xcresult",
+      "test_revision": "76dd345ab871cfab9b9581b4b876d420a420e51c",
+      "sha256": "8c0965e09a1a731c12fffa82573822c9f802c19390be6b17b909dbcca023b793"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "profile": "iphone",
+      "udid": "C740CE15-2E3A-4E0B-BB9B-1AB9C96F37E1",
+      "screen": "T03",
+      "title": "오늘로 복귀",
+      "image": "iphone/T03-return-today.png",
+      "test": "TodayDateHistoryUITests/testHistoricalFullDayOpensDatedConditionAndReturnsToToday()",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_06-02-38-+0900.xcresult",
+      "test_revision": "76dd345ab871cfab9b9581b4b876d420a420e51c",
+      "sha256": "0020fd5080969739a79834dcd86427dbd3ffd44fd4ba6d37e9ed2ae6bc7394f3"
+    },
+    {
+      "device": "iPad Pro 13형",
+      "profile": "ipad",
+      "udid": "E98AEA57-FAEC-4D2F-BDF2-B9F5127E449D",
+      "screen": "T20",
+      "title": "기록 표시가 있는 날짜 선택",
+      "image": "ipad/T20-calendar-sheet-recorded.png",
+      "test": "TodayDateHistoryUITests/testHistoricalFullDayOpensDatedConditionAndReturnsToToday()",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_06-03-38-+0900.xcresult",
+      "test_revision": "76dd345ab871cfab9b9581b4b876d420a420e51c",
+      "sha256": "ad4899c5f6eccb10fc957c36d61af259048c74c65d30e6f5d74063dbddaf3130"
+    },
+    {
+      "device": "iPad Pro 13형",
+      "profile": "ipad",
+      "udid": "E98AEA57-FAEC-4D2F-BDF2-B9F5127E449D",
+      "screen": "T21",
+      "title": "컨디션·수면·운동",
+      "image": "ipad/T21-history-full.png",
+      "test": "TodayDateHistoryUITests/testHistoricalFullDayOpensDatedConditionAndReturnsToToday()",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_06-03-38-+0900.xcresult",
+      "test_revision": "76dd345ab871cfab9b9581b4b876d420a420e51c",
+      "sha256": "910e5312f40431fe52497b77702eff82ff50d5648028d9c1c88519cf428f2096"
+    },
+    {
+      "device": "iPad Pro 13형",
+      "profile": "ipad",
+      "udid": "E98AEA57-FAEC-4D2F-BDF2-B9F5127E449D",
+      "screen": "T21",
+      "title": "운동만 기록한 날",
+      "image": "ipad/T21-history-partial.png",
+      "test": "TodayDateHistoryUITests/testPartialDayHasWorkoutWithoutCondition()",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_06-10-37-+0900.xcresult",
+      "test_revision": "76dd345ab871cfab9b9581b4b876d420a420e51c",
+      "sha256": "8bf1b36271b59ca1cbc10cbc500848ce95eecb24fd54403528767d087c02339c"
+    },
+    {
+      "device": "iPad Pro 13형",
+      "profile": "ipad",
+      "udid": "E98AEA57-FAEC-4D2F-BDF2-B9F5127E449D",
+      "screen": "T21",
+      "title": "저장된 컨디션 0점",
+      "image": "ipad/T21-history-measured-zero.png",
+      "test": "TodayDateHistoryUITests/testMeasuredZeroIsARecordedScore()",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_06-10-37-+0900.xcresult",
+      "test_revision": "76dd345ab871cfab9b9581b4b876d420a420e51c",
+      "sha256": "a9bf7f18d883d8b121686dae045068e940d309f78797eaafd5815792fa404bb4"
+    },
+    {
+      "device": "iPad Pro 13형",
+      "profile": "ipad",
+      "udid": "E98AEA57-FAEC-4D2F-BDF2-B9F5127E449D",
+      "screen": "T21",
+      "title": "기록 없는 날",
+      "image": "ipad/T21-history-empty.png",
+      "test": "TodayDateHistoryUITests/testEmptyDayExposesNoHistoricalRecords()",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_06-10-37-+0900.xcresult",
+      "test_revision": "76dd345ab871cfab9b9581b4b876d420a420e51c",
+      "sha256": "8e75fedab3025a2e59a02afc72c315f9845cae3563b5f20ee42092cafb711602"
+    },
+    {
+      "device": "iPad Pro 13형",
+      "profile": "ipad",
+      "udid": "E98AEA57-FAEC-4D2F-BDF2-B9F5127E449D",
+      "screen": "T04",
+      "title": "선택일 컨디션 상세",
+      "image": "ipad/T04-history-condition-detail.png",
+      "test": "TodayDateHistoryUITests/testHistoricalFullDayOpensDatedConditionAndReturnsToToday()",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_06-03-38-+0900.xcresult",
+      "test_revision": "76dd345ab871cfab9b9581b4b876d420a420e51c",
+      "sha256": "68e0d57e576b5f929d538f27f5958a3f61df1172d42a512e34628732dd706100"
+    },
+    {
+      "device": "iPad Pro 13형",
+      "profile": "ipad",
+      "udid": "E98AEA57-FAEC-4D2F-BDF2-B9F5127E449D",
+      "screen": "W27",
+      "title": "선택일 운동 상세와 시작 시각",
+      "image": "ipad/W27-history-workout-detail.png",
+      "test": "TodayDateHistoryUITests/testPartialDayHasWorkoutWithoutCondition()",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_06-10-37-+0900.xcresult",
+      "test_revision": "76dd345ab871cfab9b9581b4b876d420a420e51c",
+      "sha256": "c0437c7662ca799fd5794a4e2675ca01b7d7151e4047d921b7b7cd4208e5b298"
+    },
+    {
+      "device": "iPad Pro 13형",
+      "profile": "ipad",
+      "udid": "E98AEA57-FAEC-4D2F-BDF2-B9F5127E449D",
+      "screen": "T03",
+      "title": "오늘로 복귀",
+      "image": "ipad/T03-return-today.png",
+      "test": "TodayDateHistoryUITests/testHistoricalFullDayOpensDatedConditionAndReturnsToToday()",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_06-03-38-+0900.xcresult",
+      "test_revision": "76dd345ab871cfab9b9581b4b876d420a420e51c",
+      "sha256": "2abe55eade21e99cb3b54b37fdc7d9542108bbc94821ea680d101c47d869602e"
+    },
+    {
+      "device": "Duo 접힘",
+      "profile": "duo-closed",
+      "udid": "4EB21361-625D-4ED8-9E78-621A24114787",
+      "screen": "T20",
+      "title": "기록 표시가 있는 날짜 선택",
+      "image": "duo-closed/T20-calendar-sheet-recorded.png",
+      "test": "TodayDateHistoryUITests/testHistoricalFullDayOpensDatedConditionAndReturnsToToday()",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_06-12-11-+0900.xcresult",
+      "test_revision": "76dd345ab871cfab9b9581b4b876d420a420e51c",
+      "sha256": "e9af3c4f585d8dddebc7ff202ddbab5058e006e2ccac58cba25fb66e31208e3f"
+    },
+    {
+      "device": "Duo 접힘",
+      "profile": "duo-closed",
+      "udid": "4EB21361-625D-4ED8-9E78-621A24114787",
+      "screen": "T21",
+      "title": "컨디션·수면·운동",
+      "image": "duo-closed/T21-history-full.png",
+      "test": "TodayDateHistoryUITests/testHistoricalFullDayOpensDatedConditionAndReturnsToToday()",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_06-12-11-+0900.xcresult",
+      "test_revision": "76dd345ab871cfab9b9581b4b876d420a420e51c",
+      "sha256": "6b11e2cedb07c6bf83d440227668d43b8c16cdb276a589f3a02132835fb8bfc0"
+    },
+    {
+      "device": "Duo 접힘",
+      "profile": "duo-closed",
+      "udid": "4EB21361-625D-4ED8-9E78-621A24114787",
+      "screen": "T21",
+      "title": "운동만 기록한 날",
+      "image": "duo-closed/T21-history-partial.png",
+      "test": "TodayDateHistoryUITests/testPartialDayHasWorkoutWithoutCondition()",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_06-12-11-+0900.xcresult",
+      "test_revision": "76dd345ab871cfab9b9581b4b876d420a420e51c",
+      "sha256": "04ad3445ae59970989e3a5f7a7c642dcef397b1aa73a07893a14e0872a935800"
+    },
+    {
+      "device": "Duo 접힘",
+      "profile": "duo-closed",
+      "udid": "4EB21361-625D-4ED8-9E78-621A24114787",
+      "screen": "T21",
+      "title": "저장된 컨디션 0점",
+      "image": "duo-closed/T21-history-measured-zero.png",
+      "test": "TodayDateHistoryUITests/testMeasuredZeroIsARecordedScore()",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_05-45-19-+0900.xcresult",
+      "test_revision": "18b9022b0b5c3c4b5c2b22dd7214ba4755b3a9ea",
+      "sha256": "9d19ccf15b6a775a6eca0833fa9135ba598bd80c5662eeac2b0e3f7814038512"
+    },
+    {
+      "device": "Duo 접힘",
+      "profile": "duo-closed",
+      "udid": "4EB21361-625D-4ED8-9E78-621A24114787",
+      "screen": "T21",
+      "title": "기록 없는 날",
+      "image": "duo-closed/T21-history-empty.png",
+      "test": "TodayDateHistoryUITests/testEmptyDayExposesNoHistoricalRecords()",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_05-45-19-+0900.xcresult",
+      "test_revision": "18b9022b0b5c3c4b5c2b22dd7214ba4755b3a9ea",
+      "sha256": "ff4fb486329908f72764e356356a66b2adaf5692bf85b5e4ef43cf8fe91670bf"
+    },
+    {
+      "device": "Duo 접힘",
+      "profile": "duo-closed",
+      "udid": "4EB21361-625D-4ED8-9E78-621A24114787",
+      "screen": "T04",
+      "title": "선택일 컨디션 상세",
+      "image": "duo-closed/T04-history-condition-detail.png",
+      "test": "TodayDateHistoryUITests/testHistoricalFullDayOpensDatedConditionAndReturnsToToday()",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_06-12-11-+0900.xcresult",
+      "test_revision": "76dd345ab871cfab9b9581b4b876d420a420e51c",
+      "sha256": "1df3c466a942a63f0162c7e4628acbda98f96de8846f6addc8fe8e7e21066fdd"
+    },
+    {
+      "device": "Duo 접힘",
+      "profile": "duo-closed",
+      "udid": "4EB21361-625D-4ED8-9E78-621A24114787",
+      "screen": "W27",
+      "title": "선택일 운동 상세와 시작 시각",
+      "image": "duo-closed/W27-history-workout-detail.png",
+      "test": "TodayDateHistoryUITests/testPartialDayHasWorkoutWithoutCondition()",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_06-12-11-+0900.xcresult",
+      "test_revision": "76dd345ab871cfab9b9581b4b876d420a420e51c",
+      "sha256": "7e5b20d2acd987b076849db38297720a9dedfdc3abbb3ccb48229adf477d953c"
+    },
+    {
+      "device": "Duo 접힘",
+      "profile": "duo-closed",
+      "udid": "4EB21361-625D-4ED8-9E78-621A24114787",
+      "screen": "T03",
+      "title": "오늘로 복귀",
+      "image": "duo-closed/T03-return-today.png",
+      "test": "TodayDateHistoryUITests/testHistoricalFullDayOpensDatedConditionAndReturnsToToday()",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_06-12-11-+0900.xcresult",
+      "test_revision": "76dd345ab871cfab9b9581b4b876d420a420e51c",
+      "sha256": "d0fd1d83d6b7d1c3b544319619d016a8dfb99beb3228b1ba8703f0277be619e6"
+    },
+    {
+      "device": "Duo 펼침",
+      "profile": "duo-open",
+      "udid": "4EB21361-625D-4ED8-9E78-621A24114787",
+      "screen": "T20",
+      "title": "기록 표시가 있는 날짜 선택",
+      "image": "duo-open/T20-calendar-sheet-recorded.png",
+      "hierarchy": "duo-open/T20-calendar-sheet-recorded.txt",
+      "test": "TodayDateHistoryUITests/testHistoricalFullDayOpensDatedConditionAndReturnsToToday()",
+      "source": "LCD-1 simctl screenshot at XCTest checkpoint",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_06-22-38-+0900.xcresult",
+      "test_revision": "154e6e106fa42a47fa8edf048bfd560b29e2a5f2",
+      "sha256": "ef5942ebfd42faacee18f1bdbd2f4c5843ea2e19421c4f5447b8638528a534a9"
+    },
+    {
+      "device": "Duo 펼침",
+      "profile": "duo-open",
+      "udid": "4EB21361-625D-4ED8-9E78-621A24114787",
+      "screen": "T21",
+      "title": "컨디션·수면·운동",
+      "image": "duo-open/T21-history-full.png",
+      "hierarchy": "duo-open/T21-history-full.txt",
+      "test": "TodayDateHistoryUITests/testHistoricalFullDayOpensDatedConditionAndReturnsToToday()",
+      "source": "LCD-1 simctl screenshot at XCTest checkpoint",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_06-22-38-+0900.xcresult",
+      "test_revision": "154e6e106fa42a47fa8edf048bfd560b29e2a5f2",
+      "sha256": "f6b9bd12660cd2310bd1f25a1ee30829fa2d3f8ef8fbc4381d2438c16ee0c43d"
+    },
+    {
+      "device": "Duo 펼침",
+      "profile": "duo-open",
+      "udid": "4EB21361-625D-4ED8-9E78-621A24114787",
+      "screen": "T21",
+      "title": "운동만 기록한 날",
+      "image": "duo-open/T21-history-partial.png",
+      "hierarchy": "duo-open/T21-history-partial.txt",
+      "test": "TodayDateHistoryUITests/testPartialDayHasWorkoutWithoutCondition()",
+      "source": "LCD-1 simctl screenshot at XCTest checkpoint",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_06-22-38-+0900.xcresult",
+      "test_revision": "154e6e106fa42a47fa8edf048bfd560b29e2a5f2",
+      "sha256": "6460fe16a054d2d13358b7b7aad66492e573221f984a4dd1dffa819328bc3c79"
+    },
+    {
+      "device": "Duo 펼침",
+      "profile": "duo-open",
+      "udid": "4EB21361-625D-4ED8-9E78-621A24114787",
+      "screen": "T21",
+      "title": "저장된 컨디션 0점",
+      "image": "duo-open/T21-history-measured-zero.png",
+      "hierarchy": "duo-open/T21-history-measured-zero.txt",
+      "test": "TodayDateHistoryUITests/testMeasuredZeroIsARecordedScore()",
+      "source": "LCD-1 simctl screenshot at XCTest checkpoint",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_06-22-38-+0900.xcresult",
+      "test_revision": "154e6e106fa42a47fa8edf048bfd560b29e2a5f2",
+      "sha256": "7e7c0a259848bc1f2dae7ffd32fe7c713945a540d980f8a1c88667d5c1b21cd2"
+    },
+    {
+      "device": "Duo 펼침",
+      "profile": "duo-open",
+      "udid": "4EB21361-625D-4ED8-9E78-621A24114787",
+      "screen": "T21",
+      "title": "기록 없는 날",
+      "image": "duo-open/T21-history-empty.png",
+      "hierarchy": "duo-open/T21-history-empty.txt",
+      "test": "TodayDateHistoryUITests/testEmptyDayExposesNoHistoricalRecords()",
+      "source": "LCD-1 simctl screenshot at XCTest checkpoint",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_06-22-38-+0900.xcresult",
+      "test_revision": "154e6e106fa42a47fa8edf048bfd560b29e2a5f2",
+      "sha256": "a04de3af83067d43c4fa975d8461e82a3396bc24a534248d00cbad69c9bdd2a4"
+    },
+    {
+      "device": "Duo 펼침",
+      "profile": "duo-open",
+      "udid": "4EB21361-625D-4ED8-9E78-621A24114787",
+      "screen": "T04",
+      "title": "선택일 컨디션 상세",
+      "image": "duo-open/T04-history-condition-detail.png",
+      "hierarchy": "duo-open/T04-history-condition-detail.txt",
+      "test": "TodayDateHistoryUITests/testHistoricalFullDayOpensDatedConditionAndReturnsToToday()",
+      "source": "LCD-1 simctl screenshot at XCTest checkpoint",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_06-22-38-+0900.xcresult",
+      "test_revision": "154e6e106fa42a47fa8edf048bfd560b29e2a5f2",
+      "sha256": "764febba772c3234903408ab0636d4efbda21884ff42785d1d8af5fb55c915cb"
+    },
+    {
+      "device": "Duo 펼침",
+      "profile": "duo-open",
+      "udid": "4EB21361-625D-4ED8-9E78-621A24114787",
+      "screen": "W27",
+      "title": "선택일 운동 상세와 시작 시각",
+      "image": "duo-open/W27-history-workout-detail.png",
+      "hierarchy": "duo-open/W27-history-workout-detail.txt",
+      "test": "TodayDateHistoryUITests/testPartialDayHasWorkoutWithoutCondition()",
+      "source": "LCD-1 simctl screenshot at XCTest checkpoint",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_06-22-38-+0900.xcresult",
+      "test_revision": "154e6e106fa42a47fa8edf048bfd560b29e2a5f2",
+      "sha256": "8e1e8e63174ac0f436a8cc60f9228c5d2925f582cf7fe8fd5d2aebece2cc3bff"
+    },
+    {
+      "device": "Duo 펼침",
+      "profile": "duo-open",
+      "udid": "4EB21361-625D-4ED8-9E78-621A24114787",
+      "screen": "T03",
+      "title": "오늘로 복귀",
+      "image": "duo-open/T03-return-today.png",
+      "hierarchy": "duo-open/T03-return-today.txt",
+      "test": "TodayDateHistoryUITests/testHistoricalFullDayOpensDatedConditionAndReturnsToToday()",
+      "source": "LCD-1 simctl screenshot at XCTest checkpoint",
+      "result_bundle": "Test-DUNEUITests-2026.12.05_06-22-38-+0900.xcresult",
+      "test_revision": "154e6e106fa42a47fa8edf048bfd560b29e2a5f2",
+      "sha256": "fa86237194a83636a7342ba4ed2284c62a65bc624155e7f492771872b50ec26b"
+    }
+  ],
+  "active_displays": {
+    "duo-closed": {
+      "before": [
+        {
+          "active": true,
+          "backlightState": "activeOn",
+          "bounds": [
+            [
+              0,
+              0
+            ],
+            [
+              1398,
+              2034
+            ]
+          ],
+          "chromeIdentifier": "com.apple.dt.devicekit.chrome.phone15",
+          "currentOrientation": "rot0",
+          "displayId": 1,
+          "framebufferMaskIdentifier": "1C896A2B-F0D7-405C-8D0F-66E4B80AD044",
+          "name": "LCD",
+          "nativeOrientation": "rot0",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "physicalSize": [
+            3.039130449295044,
+            4.421739101409912
+          ],
+          "pointScale": 3,
+          "primary": true,
+          "type": {
+            "integrated": {}
+          },
+          "uniqueId": "F12EE0BC-6FAE-42A5-8E44-9B7E584A39B9"
+        }
+      ],
+      "after": [
+        {
+          "active": true,
+          "backlightState": "activeOn",
+          "bounds": [
+            [
+              0,
+              0
+            ],
+            [
+              1398,
+              2034
+            ]
+          ],
+          "chromeIdentifier": "com.apple.dt.devicekit.chrome.phone15",
+          "currentOrientation": "rot0",
+          "displayId": 1,
+          "framebufferMaskIdentifier": "1C896A2B-F0D7-405C-8D0F-66E4B80AD044",
+          "name": "LCD",
+          "nativeOrientation": "rot0",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "physicalSize": [
+            3.039130449295044,
+            4.421739101409912
+          ],
+          "pointScale": 3,
+          "primary": true,
+          "type": {
+            "integrated": {}
+          },
+          "uniqueId": "F12EE0BC-6FAE-42A5-8E44-9B7E584A39B9"
+        }
+      ]
+    },
+    "duo-open": {
+      "before": [
+        {
+          "active": true,
+          "backlightState": "activeOn",
+          "bounds": [
+            [
+              0,
+              0
+            ],
+            [
+              2007,
+              2853
+            ]
+          ],
+          "chromeIdentifier": "com.apple.dt.devicekit.chrome.phone14",
+          "currentOrientation": "rot90",
+          "displayId": 3,
+          "framebufferMaskIdentifier": "BF0DC480-5EE2-4EC1-B02B-C75E94759832",
+          "name": "LCD-1",
+          "nativeOrientation": "rot0",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "physicalSize": [
+            4.363043308258057,
+            6.202173709869385
+          ],
+          "pointScale": 3,
+          "primary": false,
+          "type": {
+            "integrated": {}
+          },
+          "uniqueId": "CA8625F8-F0A0-4781-B540-8BE0AF8AA1E7"
+        }
+      ],
+      "after": [
+        {
+          "active": true,
+          "backlightState": "activeOn",
+          "bounds": [
+            [
+              0,
+              0
+            ],
+            [
+              2007,
+              2853
+            ]
+          ],
+          "chromeIdentifier": "com.apple.dt.devicekit.chrome.phone14",
+          "currentOrientation": "rot90",
+          "displayId": 3,
+          "framebufferMaskIdentifier": "BF0DC480-5EE2-4EC1-B02B-C75E94759832",
+          "name": "LCD-1",
+          "nativeOrientation": "rot0",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "physicalSize": [
+            4.363043308258057,
+            6.202173709869385
+          ],
+          "pointScale": 3,
+          "primary": false,
+          "type": {
+            "integrated": {}
+          },
+          "uniqueId": "CA8625F8-F0A0-4781-B540-8BE0AF8AA1E7"
+        }
+      ]
+    }
+  }
+}

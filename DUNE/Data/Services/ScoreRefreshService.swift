@@ -268,7 +268,7 @@ final class ScoreRefreshService {
     func fetchConditionSnapshots(from start: Date, to end: Date) async -> [(date: Date, score: Double)] {
         let descriptor = FetchDescriptor<HourlyScoreSnapshot>(
             predicate: #Predicate { $0.date >= start && $0.date <= end && $0.conditionScore != nil },
-            sortBy: [SortDescriptor(\.date)]
+            sortBy: [SortDescriptor(\.date), SortDescriptor(\.createdAt)]
         )
         do {
             return try context.fetch(descriptor).compactMap { snapshot in
@@ -278,6 +278,26 @@ final class ScoreRefreshService {
             AppLogger.data.error("[ScoreRefreshService] Failed to fetch condition history: \(error.localizedDescription)")
             return []
         }
+    }
+
+    /// Historical condition history uses a half-open physical time range. For
+    /// duplicate timestamps, the last created row supplies the recorded value.
+    func fetchConditionHistory(from start: Date, to end: Date) async throws -> [(date: Date, score: Double)] {
+        guard start < end else { return [] }
+        let descriptor = FetchDescriptor<HourlyScoreSnapshot>(
+            predicate: #Predicate { $0.date >= start && $0.date < end && $0.conditionScore != nil },
+            sortBy: [SortDescriptor(\.date), SortDescriptor(\.createdAt)]
+        )
+        var result: [(date: Date, score: Double)] = []
+        for snapshot in try context.fetch(descriptor) {
+            guard let score = snapshot.conditionScore, score.isFinite, (0...100).contains(score) else { continue }
+            if result.last?.date == snapshot.date {
+                result[result.count - 1] = (snapshot.date, score)
+            } else {
+                result.append((snapshot.date, score))
+            }
+        }
+        return result
     }
 
     /// Fetch snapshots that have a non-nil stressScore within the given date range.

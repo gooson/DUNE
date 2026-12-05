@@ -5714,6 +5714,23 @@
         }
       }
     },
+    "Additional Metrics" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "その他の指標"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추가 지표"
+          }
+        }
+      }
+    },
     "Adequate volume, maintain or slight increase" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7544,6 +7561,23 @@
         }
       }
     },
+    "Automatic Splits" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動スプリット"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자동 스플릿"
+          }
+        }
+      }
+    },
     "Automatically marks as done when you log a workout" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7998,6 +8032,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "평균 호흡수"
+          }
+        }
+      }
+    },
+    "Avg Speed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平均速度"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "평균 속도"
           }
         }
       }
@@ -14541,6 +14592,23 @@
         }
       }
     },
+    "Could not load splits or intervals" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スプリットとインターバルを読み込めませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "스플릿과 인터벌을 불러오지 못했어요."
+          }
+        }
+      }
+    },
     "Could not load the exercise note" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16252,6 +16320,23 @@
         }
       }
     },
+    "Days with records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録のある日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록이 있는 날"
+          }
+        }
+      }
+    },
     "Days without records are left blank." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16473,6 +16558,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기본 입력 유형"
+          }
+        }
+      }
+    },
+    "Default Order" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デフォルトの順序"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기본 순서"
           }
         }
       }
@@ -18040,6 +18142,23 @@
         }
       }
     },
+    "Edit Metric Order" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "指標の順序を編集"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지표 순서 편집"
+          }
+        }
+      }
+    },
     "Edit Pinned Metrics" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -18350,6 +18469,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "안정시 심박수 상승은 피로 또는 스트레스를 나타냄"
+          }
+        }
+      }
+    },
+    "Elevation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "標高"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "고도"
           }
         }
       }
@@ -23991,6 +24127,23 @@
         }
       }
     },
+    "Health data unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ヘルスケアデータを利用できません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "건강 데이터를 사용할 수 없어요."
+          }
+        }
+      }
+    },
     "Health Data Unavailable" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -25328,6 +25481,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "시간별 초미세먼지"
+          }
+        }
+      }
+    },
+    "Hourly snapshot" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "時間別スナップショット"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시간별 스냅샷"
           }
         }
       }
@@ -26995,6 +27165,23 @@
         }
       }
     },
+    "Interval %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インターバル %lld"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인터벌 %lld"
+          }
+        }
+      }
+    },
     "Intervals Complete" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -27761,6 +27948,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "언어 학습"
+          }
+        }
+      }
+    },
+    "Lap %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ラップ %lld"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "랩 %lld"
           }
         }
       }
@@ -33270,6 +33474,23 @@
         }
       }
     },
+    "Next month" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "翌月"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다음 달"
+          }
+        }
+      }
+    },
     "Next period" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -35225,6 +35446,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "현재 수면 팁이 없습니다"
+          }
+        }
+      }
+    },
+    "No splits or intervals recorded" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スプリットやインターバルの記録がありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록된 스플릿이나 인터벌이 없어요."
           }
         }
       }
@@ -37491,6 +37729,23 @@
         }
       }
     },
+    "Pace" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ペース"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "페이스"
+          }
+        }
+      }
+    },
     "Pace History" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -39180,6 +39435,23 @@
         }
       }
     },
+    "Preferred First Chart" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最初に表示したいグラフ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "먼저 보고 싶은 차트"
+          }
+        }
+      }
+    },
     "Prepare workout" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -39453,6 +39725,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이전 측정"
+          }
+        }
+      }
+    },
+    "Previous month" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前の月"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 달"
           }
         }
       }
@@ -41443,6 +41732,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@부터 %@까지 기록된 건강 정보예요."
+          }
+        }
+      }
+    },
+    "Recorded Intervals" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録されたインターバル"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록된 인터벌"
+          }
+        }
+      }
+    },
+    "Recorded Laps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録されたラップ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록된 랩"
           }
         }
       }
@@ -43486,6 +43809,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "계획 반영 다시 시도"
+          }
+        }
+      }
+    },
+    "Return to today" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日に戻る"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘로 돌아가기"
           }
         }
       }
@@ -45595,6 +45935,23 @@
         }
       }
     },
+    "Segment" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "区間"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "구간"
+          }
+        }
+      }
+    },
     "Select age group" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -45631,6 +45988,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "주요 근육을 하나 이상 선택해주세요"
+          }
+        }
+      }
+    },
+    "Select date" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日付を選択"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "날짜 선택"
           }
         }
       }
@@ -49045,6 +49419,23 @@
         }
       }
     },
+    "Some records could not be loaded." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一部の記録を読み込めませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일부 기록을 불러오지 못했어요."
+          }
+        }
+      }
+    },
     "Some records could not be read, so this answer may be incomplete." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -49443,6 +49834,23 @@
         }
       }
     },
+    "Speed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "速度"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "속도"
+          }
+        }
+      }
+    },
     "Speed Demon" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -49456,6 +49864,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "스피드 데몬"
+          }
+        }
+      }
+    },
+    "Split %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スプリット %lld"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "스플릿 %lld"
+          }
+        }
+      }
+    },
+    "Splits" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スプリット"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "스플릿"
+          }
+        }
+      }
+    },
+    "Splits and Intervals" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スプリットとインターバル"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "스플릿과 인터벌"
           }
         }
       }
@@ -57515,6 +57974,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "완료한 운동 보기"
+          }
+        }
+      }
+    },
+    "View date" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択した日を表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택한 날짜 보기"
           }
         }
       }
