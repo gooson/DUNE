@@ -3,6 +3,7 @@
 
 import argparse
 import re
+import sys
 from collections import deque
 from pathlib import Path
 
@@ -165,9 +166,14 @@ def main() -> int:
     parser.add_argument("--require-pass", action="store_true",
                         help="reject a successful xcodebuild exit without a passing-test count")
     args = parser.parse_args()
-    summary, missing_pass = summarize(
-        args.log_path, args.exit_status, args.label, require_pass=args.require_pass,
-    )
+    try:
+        summary, missing_pass = summarize(
+            args.log_path, args.exit_status, args.label, require_pass=args.require_pass,
+        )
+    except OSError as error:
+        detail = error.strerror or str(error)
+        print(f"{args.label}: cannot read test log {str(args.log_path)!r}: {detail}", file=sys.stderr)
+        return 1
     print(summary)
     return int(missing_pass)
 
