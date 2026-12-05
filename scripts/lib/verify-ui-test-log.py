@@ -44,7 +44,7 @@ def plan_selectors(entry: dict, key: str, target: str) -> list[str]:
 
 
 def check_plan(path: Path, selectors: list[str], target: str = "DUNEUITests",
-               *, smoke_selectors: Sequence[str] = ()) -> None:
+               *, smoke_selectors: Sequence[str] = (), skips: Sequence[str] = ()) -> None:
     plan = json.loads(path.read_text(encoding="utf-8"))
     target_entries = [entry for entry in plan.get("testTargets", [])
                       if entry.get("target", {}).get("name") == target]
@@ -58,8 +58,8 @@ def check_plan(path: Path, selectors: list[str], target: str = "DUNEUITests",
          plan_selectors(entry, "skippedTests", target))
         for entry in target_entries
     ]
-    if selectors == [target] and any(selected is None and not skipped
-                                     for selected, skipped in target_filters):
+    if not skips and selectors == [target] and any(selected is None and not skipped
+                                                   for selected, skipped in target_filters):
         return
 
     methods_by_suite: dict[str, set[str]] = {}
@@ -93,6 +93,13 @@ def check_plan(path: Path, selectors: list[str], target: str = "DUNEUITests",
     if not selectors and not any(covers(selector, case) for selector in smoke_selectors
                                  for case in eligible_cases):
         raise ValueError(f"test plan {path.stem} excludes all requested smoke tests for {target}")
+
+    if skips:
+        requested = [*selectors, *smoke_selectors]
+        if not any(any(covers(selector, case) for selector in requested)
+                   and not any(covers(skip, case) for skip in skips)
+                   for case in eligible_cases):
+            raise ValueError(f"skip selectors exclude all requested tests in plan {path.stem} for {target}")
 
 
 def read_log(path: Path, target: str) -> tuple[tuple[int, int, int] | None, set[str], list[str]]:
@@ -208,7 +215,8 @@ def main() -> int:
         parser.error("--smoke-only requires --check-plan")
     try:
         if args.check_plan:
-            check_plan(args.check_plan, args.only, args.target, smoke_selectors=args.smoke_only)
+            check_plan(args.check_plan, args.only, args.target,
+                       smoke_selectors=args.smoke_only, skips=args.skip)
             return 0
         receipt = result(args.log, args.target, args.only, args.skip, args.exit_status)
         if args.result_json:

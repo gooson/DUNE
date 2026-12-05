@@ -185,6 +185,7 @@ if [[ ! -f "$PLAN_FILE" ]]; then
     exit 2
 fi
 SMOKE_ONLY=()
+SMOKE_SKIP=()
 if [[ "$SMOKE_MODE" -eq 1 ]]; then
     SMOKE_ONLY=(
         DUNEUITests/DashboardSmokeTests
@@ -192,6 +193,35 @@ if [[ "$SMOKE_MODE" -eq 1 ]]; then
         DUNEUITests/WellnessSmokeTests/testWellnessTabLoads
         DUNEUITests/LifeSmokeTests
     )
+    DEFAULT_SMOKE_SKIP=(
+        DUNEUITests/ActivitySmokeTests/testPullToRefreshShowsWaveIndicator
+        DUNEUITests/LifeSmokeTests/testWeeklyFrequencyShowsStepper
+        DUNEUITests/WellnessSmokeTests/testBodyFormSaveEnablesAfterInput
+        DUNEUITests/WellnessSmokeTests/testInjuryRecoveredToggleShowsEndDate
+        DUNEUITests/SettingsSmokeTests/testAppearanceSectionExists
+        DUNEUITests/SettingsSmokeTests/testDataPrivacySectionExists
+        DUNEUITests/SettingsSmokeTests/testAboutSectionExists
+        DUNEUITests/SettingsSmokeTests/testPreferredExercisesLinkExists
+        DUNEUITests/SettingsSmokeTests/testNavigateToPreferredExercises
+        DUNEUITests/SettingsSmokeTests/testWhatsNewLinkExists
+        DUNEUITests/SettingsSmokeTests/testNavigateToWhatsNew
+        DUNEUITests/SettingsSmokeTests/testWhatsNewNotificationsDetailShowsArtwork
+        DUNEUITests/SettingsSmokeTests/testWhatsNewSleepDebtDetailExists
+        DUNEUITests/SettingsSmokeTests/testWhatsNewWidgetDetailExists
+        DUNEUITests/SettingsSmokeTests/testWhatsNewMuscleMapDetailExists
+    )
+    for skip in "${DEFAULT_SMOKE_SKIP[@]}"; do
+        overridden=0
+        for target in ${ONLY_TESTING[@]+"${ONLY_TESTING[@]}"}; do
+            if [[ "$skip" == "$target" || "$skip" == "$target/"* ]]; then
+                overridden=1
+                break
+            fi
+        done
+        if [[ "$overridden" -eq 0 ]]; then
+            SMOKE_SKIP+=("$skip")
+        fi
+    done
 fi
 PLAN_CHECK=(python3 "$TEST_VERIFY" --check-plan "$PLAN_FILE")
 for target in ${ONLY_TESTING[@]+"${ONLY_TESTING[@]}"}; do
@@ -199,6 +229,9 @@ for target in ${ONLY_TESTING[@]+"${ONLY_TESTING[@]}"}; do
 done
 for target in ${SMOKE_ONLY[@]+"${SMOKE_ONLY[@]}"}; do
     PLAN_CHECK+=(--smoke-only "$target")
+done
+for skip in ${SMOKE_SKIP[@]+"${SMOKE_SKIP[@]}"} ${SKIP_TESTING[@]+"${SKIP_TESTING[@]}"}; do
+    PLAN_CHECK+=(--skip "$skip")
 done
 "${PLAN_CHECK[@]}"
 
@@ -330,37 +363,11 @@ if [[ "$TEST_PLAN" == "DUNEUITests-DesignCapture" ]]; then
 fi
 
 if [[ "$SMOKE_MODE" -eq 1 ]]; then
-    SMOKE_SKIP=(
-        DUNEUITests/ActivitySmokeTests/testPullToRefreshShowsWaveIndicator
-        DUNEUITests/LifeSmokeTests/testWeeklyFrequencyShowsStepper
-        DUNEUITests/WellnessSmokeTests/testBodyFormSaveEnablesAfterInput
-        DUNEUITests/WellnessSmokeTests/testInjuryRecoveredToggleShowsEndDate
-        DUNEUITests/SettingsSmokeTests/testAppearanceSectionExists
-        DUNEUITests/SettingsSmokeTests/testDataPrivacySectionExists
-        DUNEUITests/SettingsSmokeTests/testAboutSectionExists
-        DUNEUITests/SettingsSmokeTests/testPreferredExercisesLinkExists
-        DUNEUITests/SettingsSmokeTests/testNavigateToPreferredExercises
-        DUNEUITests/SettingsSmokeTests/testWhatsNewLinkExists
-        DUNEUITests/SettingsSmokeTests/testNavigateToWhatsNew
-        DUNEUITests/SettingsSmokeTests/testWhatsNewNotificationsDetailShowsArtwork
-        DUNEUITests/SettingsSmokeTests/testWhatsNewSleepDebtDetailExists
-        DUNEUITests/SettingsSmokeTests/testWhatsNewWidgetDetailExists
-        DUNEUITests/SettingsSmokeTests/testWhatsNewMuscleMapDetailExists
-    )
     for target in "${SMOKE_ONLY[@]}"; do
         TEST_CMD+=(-only-testing "$target")
     done
-    for skip in "${SMOKE_SKIP[@]}"; do
-        overridden=0
-        for target in ${ONLY_TESTING[@]+"${ONLY_TESTING[@]}"}; do
-            if [[ "$skip" == "$target" || "$skip" == "$target/"* ]]; then
-                overridden=1
-                break
-            fi
-        done
-        if [[ "$overridden" -eq 0 ]]; then
-            TEST_CMD+=(-skip-testing "$skip")
-        fi
+    for skip in ${SMOKE_SKIP[@]+"${SMOKE_SKIP[@]}"}; do
+        TEST_CMD+=(-skip-testing "$skip")
     done
     echo "Smoke mode enabled: running iOS smoke suite"
 fi

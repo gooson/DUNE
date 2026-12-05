@@ -168,6 +168,9 @@ done
 for target in ${SMOKE_ONLY[@]+"${SMOKE_ONLY[@]}"}; do
     PLAN_CHECK+=(--smoke-only "$target")
 done
+for skip in ${SKIP_TESTING[@]+"${SKIP_TESTING[@]}"}; do
+    PLAN_CHECK+=(--skip "$skip")
+done
 "${PLAN_CHECK[@]}"
 
 mkdir -p "$LOG_DIR" "$DERIVED_DATA_DIR"
