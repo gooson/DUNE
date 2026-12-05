@@ -66,8 +66,12 @@ enum HabitLogResolution {
         }
     }
 
+    static func isDailyTotal(_ log: HabitLog) -> Bool {
+        !log.isAutoCompleted && log.memo == dailyTotalMemo
+    }
+
     static func isZeroTombstone(_ log: HabitLog) -> Bool {
-        !log.isAutoCompleted && log.memo == dailyTotalMemo && log.value == 0
+        isDailyTotal(log) && log.value == 0
     }
 
     static func isExplicitlyNotDone(_ log: HabitLog) -> Bool {
@@ -79,6 +83,14 @@ enum HabitLogResolution {
         let rightTime = rhs.completedAt ?? .distantPast
         if leftTime != rightTime { return leftTime < rightTime }
         return lhs.id.uuidString < rhs.id.uuidString
+    }
+
+    static func action(for log: HabitLog) -> HabitCycleAction {
+        switch log.memo {
+        case skipMemo: .skip
+        case snoozeMemo: .snooze
+        default: .complete
+        }
     }
 
     private static func isCycleAction(_ log: HabitLog) -> Bool {

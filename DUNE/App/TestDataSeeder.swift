@@ -37,6 +37,13 @@ enum TestDataSeeder {
     static let w15CompletedRecordID = "a1500000-0000-4000-8000-000000000011"
     static let w15SeparateRecordID = "a1500000-0000-4000-8000-000000000012"
     static let w15RestDayRecordID = "a1500000-0000-4000-8000-000000000013"
+    static let timelineMorningRecordID = "d1600000-0000-4000-8000-000000000011"
+    static let timelineAfternoonRecordID = "d1600000-0000-4000-8000-000000000012"
+    static let timelinePastRecordID = "d1600000-0000-4000-8000-000000000013"
+    static let timelineCompletedPlanID = "d1600000-0000-4000-8000-000000000021"
+    static let timelinePendingPlanID = "d1600000-0000-4000-8000-000000000022"
+    static let timelineNextPlanID = "d1600000-0000-4000-8000-000000000023"
+    static let timelineWaterLogID = "d1600000-0000-4000-8000-000000000031"
 
     private static let watchReflectionRecordID = UUID(uuidString: "CCCCCCCC-CCCC-4CCC-8CCC-CCCCCCCCCCC1")!
     private static let watchReflectionWorkoutID = "CCCCCCCC-CCCC-4CCC-8CCC-CCCCCCCCCCC2"
@@ -375,6 +382,11 @@ enum TestDataSeeder {
         if ProcessInfo.processInfo.arguments.contains("--ui-habit-comparison-fixture") {
             seedHabitComparison(into: context, olderOnly: comparisonOlderOnly)
         }
+        if ProcessInfo.processInfo.arguments.contains("--uitesting") &&
+            ProcessInfo.processInfo.arguments.contains("--seed-mock") &&
+            ProcessInfo.processInfo.arguments.contains("--ui-today-timeline-fixture") {
+            seedTodayTimelineFixture(into: context)
+        }
         if ProcessInfo.processInfo.arguments.contains("--ui-life-journal-fixture") {
             if ProcessInfo.processInfo.arguments.contains("--ui-life-journal-reset-pins") {
                 UserDefaults.standard.removeObject(forKey: LifeJournalSection.pinnedHabitIDsKey)
@@ -455,6 +467,66 @@ enum TestDataSeeder {
               let zeroNoon = calendar.date(byAdding: .hour, value: 12, to: zeroDay) else { return }
         context.insert(HourlyScoreSnapshot(date: noon, conditionScore: 73))
         context.insert(HourlyScoreSnapshot(date: zeroNoon, conditionScore: 0))
+    }
+
+    /// Opt-in timeline records. Plans and the water total have a civil date, never a fabricated time.
+    @MainActor
+    private static func seedTodayTimelineFixture(into context: ModelContext) {
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: Date())
+        guard let yesterday = calendar.date(byAdding: .day, value: -1, to: today),
+              let tomorrow = calendar.date(byAdding: .day, value: 1, to: today),
+              let morning = calendar.date(bySettingHour: 9, minute: 15, second: 0, of: today),
+              let afternoon = calendar.date(bySettingHour: 15, minute: 30, second: 0, of: today),
+              let past = calendar.date(bySettingHour: 11, minute: 40, second: 0, of: yesterday),
+              let morningID = UUID(uuidString: timelineMorningRecordID),
+              let afternoonID = UUID(uuidString: timelineAfternoonRecordID),
+              let pastID = UUID(uuidString: timelinePastRecordID),
+              let completedPlanID = UUID(uuidString: timelineCompletedPlanID),
+              let pendingPlanID = UUID(uuidString: timelinePendingPlanID),
+              let nextPlanID = UUID(uuidString: timelineNextPlanID),
+              let waterID = UUID(uuidString: timelineWaterLogID) else {
+            assertionFailure("Invalid Today timeline fixture")
+            return
+        }
+
+        for (date, id, type, definition) in [
+            (morning, morningID, "strength", "barbell-bench-press"),
+            (afternoon, afternoonID, "running", "running"),
+            (past, pastID, "strength", "barbell-squat")
+        ] {
+            let record = ExerciseRecord(date: date, exerciseType: type, duration: 1_800,
+                                        exerciseDefinitionID: definition)
+            record.id = id
+            context.insert(record)
+        }
+
+        var plan = WeeklyWorkoutPlan()
+        var completed = WeeklyWorkoutPlan.Entry(id: completedPlanID,
+            dayKey: WeeklyWorkoutPlan.dayKey(today, calendar: calendar), routine: .stair25)
+        completed.completedRecordIDs = [morningID]
+        plan.put(completed)
+        plan.put(.init(id: pendingPlanID,
+                       dayKey: WeeklyWorkoutPlan.dayKey(today, calendar: calendar), routine: .walk15))
+        plan.put(.init(id: nextPlanID,
+                       dayKey: WeeklyWorkoutPlan.dayKey(tomorrow, calendar: calendar), routine: .stair25))
+        do {
+            try WeeklyWorkoutPlanStore.shared.merge(JSONEncoder().encode(plan))
+        } catch {
+            assertionFailure("Failed to seed Today timeline plans: \(error)")
+        }
+
+        let waterDescriptor = FetchDescriptor<HabitDefinition>(predicate: #Predicate { $0.name == "Water" })
+        guard let water = try? context.fetch(waterDescriptor).first else {
+            assertionFailure("Missing Today timeline water definition")
+            return
+        }
+        let waterLog = HabitLog(date: today, value: 5, memo: HabitLogResolution.dailyTotalMemo)
+        waterLog.id = waterID
+        waterLog.habitDefinition = water
+        context.insert(waterLog)
+        do { try context.save() }
+        catch { assertionFailure("Failed to seed Today timeline records: \(error)") }
     }
 
     @MainActor

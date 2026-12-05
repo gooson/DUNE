@@ -1,0 +1,121 @@
+Attributes: Application, 0x106bb1a40, pid: 89828, label: 'DUNE'
+Element subtree:
+ →Application, 0x106bb1a40, pid: 89828, label: 'DUNE'
+    Window (Main), 0x106bb2300, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x106bb1b80, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x106bb2bc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x106bb0b40, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x106bb0780, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x106bb3480, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x106bb26c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x106bb17c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x106bb3340, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x106bb1e00, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x106bb3980, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        Other, 0x106bb1040, {{0.0, 96.0}, {1032.0, 1280.0}}
+                          Other, 0x106bb1540, {{0.0, 96.0}, {1032.0, 1280.0}}
+                            Other, 0x114b20000, {{0.0, 96.0}, {1032.0, 1280.0}}
+                              Other, 0x114b20140, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                Other, 0x114b20280, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                  Other, 0x114b203c0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                    Other, 0x114b20500, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                      Other, 0x114b20640, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                        NavigationBar, 0x114b20780, {{0.0, 150.0}, {1032.0, 54.0}}, identifier: 'Day Timeline'
+                                          Button, 0x114b208c0, {{10.0, 150.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Today'
+                                          StaticText, 0x114b20a00, {{464.5, 161.5}, {102.5, 21.0}}, label: 'Day Timeline'
+                                        Other, 0x114b20b40, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                          Other, 0x114b20c80, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                            Other, 0x114b20dc0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                              Other, 0x114b20f00, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                                Image, 0x114b21040, {{0.0, -12.0}, {1032.0, 1388.0}}
+                                                ScrollView, 0x114b21180, {{0.0, 96.0}, {1032.0, 1280.0}}, identifier: 'today-timeline-scroll'
+                                                  Other, 0x114b212c0, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                                    Other, 0x114b21400, {{0.0, 96.0}, {1032.0, 148.0}}
+                                                  Other, 0x114b21540, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                                  Other, 0x114b21680, {{0.0, 204.0}, {1032.0, 880.0}}
+                                                    StaticText, 0x114b217c0, {{160.0, 228.0}, {277.5, 26.5}}, identifier: 'today-timeline-date', label: 'Sunday, December 6, 2026'
+                                                    Button, 0x114b21900, {{180.0, 290.5}, {672.0, 44.0}}, identifier: 'today-timeline-row-workout-record-B7A15EB5-1A67-4C27-9CF9-E65CB0B4A811', label: '12:00 AM, 바벨 벤치프레스, 30 min, Completed'
+                                                      StaticText, 0x114b21a40, {{180.0, 295.2}, {54.5, 14.5}}, label: '12:00 AM'
+                                                      StaticText, 0x114b21b80, {{246.5, 295.2}, {95.0, 18.0}}, label: '바벨 벤치프레스'
+                                                      StaticText, 0x114b21cc0, {{246.5, 315.2}, {105.0, 14.5}}, label: '30 min, Completed'
+                                                        StaticText, 0x114b21e00, {{246.5, 315.2}, {39.0, 14.5}}, label: '30 min'
+                                                        StaticText, 0x114b21f40, {{289.5, 315.2}, {62.0, 14.5}}, label: 'Completed'
+                                                      Image, 0x114b22080, {{845.0, 307.0}, {6.5, 11.0}}, identifier: 'chevron.forward', label: 'Forward'
+                                                    Button, 0x114b221c0, {{180.0, 382.5}, {672.0, 51.0}}, identifier: 'today-timeline-row-habit-B2B2BB2A-77CC-43CB-B177-FC9994EC4671', label: '12:59 AM, Morning Stretch, Completed, Life'
+                                                      StaticText, 0x114b22300, {{180.0, 382.5}, {54.5, 14.5}}, label: '12:59 AM'
+                                                      StaticText, 0x114b22440, {{246.5, 382.5}, {116.0, 18.0}}, label: 'Morning Stretch'
+                                                      StaticText, 0x114b22580, {{246.5, 402.5}, {62.0, 14.5}}, label: 'Completed'
+                                                      Image, 0x114b226c0, {{845.0, 402.5}, {6.5, 11.0}}, identifier: 'chevron.forward', label: 'Forward'
+                                                      StaticText, 0x114b22800, {{246.5, 419.0}, {21.0, 14.5}}, label: 'Life'
+                                                    Button, 0x114b22940, {{180.0, 481.5}, {672.0, 51.0}}, identifier: 'today-timeline-row-sleep-818174280.0', label: '6:47 AM, Sleep Ended, 7 hr, 9 min, Started, Dec 5 at 11:38 PM'
+                                                      StaticText, 0x114b22a80, {{180.0, 481.5}, {46.5, 14.5}}, label: '6:47 AM'
+                                                      StaticText, 0x114b22bc0, {{238.5, 481.5}, {89.5, 18.0}}, label: 'Sleep Ended'
+                                                      StaticText, 0x114b22d00, {{238.5, 501.5}, {59.5, 14.5}}, label: '7 hr, 9 min'
+                                                      Image, 0x114b22e40, {{845.0, 501.5}, {6.5, 11.0}}, identifier: 'chevron.forward', label: 'Forward'
+                                                      StaticText, 0x114b22f80, {{238.5, 518.0}, {146.5, 14.5}}, label: 'Started, Dec 5 at 11:38 PM'
+                                                        StaticText, 0x114b230c0, {{238.5, 518.0}, {42.0, 14.5}}, label: 'Started'
+                                                        StaticText, 0x114b23200, {{284.5, 518.0}, {100.5, 14.5}}, label: 'Dec 5 at 11:38 PM'
+                                                    Button, 0x114b23340, {{180.0, 580.5}, {672.0, 44.0}}, identifier: 'today-timeline-row-workout-record-D1600000-0000-4000-8000-000000000011', label: '9:15 AM, 바벨 벤치프레스, 30 min, Linked to Plan'
+                                                      StaticText, 0x114b23480, {{180.0, 585.2}, {46.5, 14.5}}, label: '9:15 AM'
+                                                      StaticText, 0x114b235c0, {{238.5, 585.2}, {95.0, 18.0}}, label: '바벨 벤치프레스'
+                                                      StaticText, 0x114b23700, {{238.5, 605.2}, {123.0, 14.5}}, label: '30 min, Linked to Plan'
+                                                        StaticText, 0x114b23840, {{238.5, 605.2}, {39.0, 14.5}}, label: '30 min'
+                                                        StaticText, 0x114b23980, {{281.5, 605.2}, {80.0, 14.5}}, label: 'Linked to Plan'
+                                                      Image, 0x114b23ac0, {{845.0, 597.0}, {6.5, 11.0}}, identifier: 'chevron.forward', label: 'Forward'
+                                                    Button, 0x114b23c00, {{180.0, 672.5}, {672.0, 44.0}}, identifier: 'today-timeline-row-workout-health-D1600000-0000-4000-8000-000000000041', label: '1:12 PM, Walking, 21 min, Apple Health'
+                                                      StaticText, 0x114b23d40, {{180.0, 677.2}, {46.5, 14.5}}, label: '1:12 PM'
+                                                      StaticText, 0x114b23e80, {{238.5, 677.2}, {57.0, 18.0}}, label: 'Walking'
+                                                      StaticText, 0x10a1c0000, {{238.5, 697.2}, {114.0, 14.5}}, label: '21 min, Apple Health'
+                                                        StaticText, 0x10a1c0140, {{238.5, 697.2}, {37.0, 14.5}}, label: '21 min'
+                                                        StaticText, 0x10a1c0280, {{279.5, 697.2}, {73.0, 14.5}}, label: 'Apple Health'
+                                                      Image, 0x10a1c03c0, {{845.0, 689.0}, {6.5, 11.0}}, identifier: 'chevron.forward', label: 'Forward'
+                                                    Button, 0x10a1c0500, {{180.0, 764.5}, {672.0, 44.0}}, identifier: 'today-timeline-row-workout-record-D1600000-0000-4000-8000-000000000012', label: '3:30 PM, 달리기, 30 min, Completed'
+                                                      StaticText, 0x10a1c0640, {{180.0, 769.2}, {46.5, 14.5}}, label: '3:30 PM'
+                                                      StaticText, 0x10a1c0780, {{238.5, 769.2}, {39.0, 18.0}}, label: '달리기'
+                                                      StaticText, 0x10a1c08c0, {{238.5, 789.2}, {105.0, 14.5}}, label: '30 min, Completed'
+                                                        StaticText, 0x10a1c0a00, {{238.5, 789.2}, {39.0, 14.5}}, label: '30 min'
+                                                        StaticText, 0x10a1c0b40, {{281.5, 789.2}, {62.0, 14.5}}, label: 'Completed'
+                                                      Image, 0x10a1c0c80, {{845.0, 781.0}, {6.5, 11.0}}, identifier: 'chevron.forward', label: 'Forward'
+                                                    StaticText, 0x10a1c0dc0, {{160.0, 848.5}, {190.0, 20.5}}, identifier: 'today-timeline-untimed', label: 'Records Without a Time'
+                                                    Button, 0x10a1c0f00, {{180.0, 897.0}, {672.0, 44.0}}, identifier: 'today-timeline-row-plan-D1600000-0000-4000-8000-000000000022', label: 'Easy walk, Planned'
+                                                      StaticText, 0x10a1c1040, {{180.0, 901.8}, {70.5, 18.0}}, label: 'Easy walk'
+                                                      StaticText, 0x10a1c1180, {{180.0, 921.8}, {46.0, 14.5}}, label: 'Planned'
+                                                      Image, 0x10a1c12c0, {{845.0, 913.5}, {6.5, 11.0}}, identifier: 'chevron.forward', label: 'Forward'
+                                                    Button, 0x10a1c1400, {{180.0, 989.0}, {672.0, 51.0}}, identifier: 'today-timeline-row-habit-D1600000-0000-4000-8000-000000000031', label: 'Water, 5 glasses, Daily Total'
+                                                      StaticText, 0x10a1c1540, {{180.0, 989.0}, {42.5, 18.0}}, label: 'Water'
+                                                      StaticText, 0x10a1c1680, {{180.0, 1009.0}, {53.5, 14.5}}, label: '5 glasses'
+                                                      Image, 0x10a1c17c0, {{845.0, 1009.0}, {6.5, 11.0}}, identifier: 'chevron.forward', label: 'Forward'
+                                                      StaticText, 0x10a1c1900, {{180.0, 1025.5}, {59.0, 14.5}}, label: 'Daily Total'
+                                                  Other, 0x10a1c1a40, {{999.0, 204.0}, {30.0, 1142.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                    Other, 0x10a1c1b80, {{1026.0, 479.0}, {3.0, 864.0}}
+                                                  Other, 0x10a1c1cc0, {{999.0, 204.0}, {30.0, 1142.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                    Other, 0x10a1c1e00, {{1026.0, 479.0}, {3.0, 864.0}}
+                                        Toolbar, 0x10a1c1f40, {{0.0, 96.0}, {1032.0, 1280.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                          Other, 0x10a1c2080, {{0.0, 96.0}, {1032.0, 1280.0}}
+                                Toolbar, 0x10a1c21c0, {{0.0, 96.0}, {1032.0, 1280.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                  Other, 0x10a1c2300, {{0.0, 96.0}, {1032.0, 1280.0}}
+                            Other, 0x10a1c2440, {{0.0, 96.0}, {1032.0, 1280.0}}
+                              Other, 0x10a1c2580, {{0.0, 96.0}, {1032.0, 1280.0}}
+                Other, 0x10a1c26c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x10a1c2800, {{0.0, 32.0}, {1032.0, 44.0}}
+                    Button, 0x10a1c2940, {{321.5, 36.0}, {56.0, 36.0}}, identifier: 'ToggleSideBar', label: 'Toggle sidebar'
+                    Button, 0x10a1c2a80, {{377.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today', Selected
+                      Button, 0x10a1c2bc0, {{377.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today', Selected
+                    Button, 0x10a1c2d00, {{456.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity'
+                      Button, 0x10a1c2e40, {{456.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity'
+                    Button, 0x10a1c2f80, {{547.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                      Button, 0x10a1c30c0, {{547.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                    Button, 0x10a1c3200, {{649.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life'
+                      Button, 0x10a1c3340, {{649.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life'
+              Other, 0x10a1c3480, {{0.0, 32.0}, {1032.0, 1324.0}}
+              Other, 0x10a1c35c0, {{516.0, 694.0}, {0.0, 0.0}}
+    Window, 0x10a1c3700, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10a1c3840, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10a1c3980, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x106bb1a40, pid: 89828, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x10a1c3ac0, pid: 89828, label: 'DUNE'
+  }

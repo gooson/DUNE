@@ -24,6 +24,7 @@ struct CardioAtlasSection: View {
 
     @Environment(\.modelContext) private var modelContext
     @Environment(\.appTheme) private var theme
+    @Environment(\.workoutRecordIsReadOnly) private var isReadOnly
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Query(sort: \ExerciseRecord.date) private var records: [ExerciseRecord]
     @Query private var locationRecords: [WorkoutLocationRecord]
@@ -279,11 +280,13 @@ struct CardioAtlasSection: View {
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.md))
             : AnyLayout(HStackLayout(spacing: DS.Spacing.md))
         return layout {
-            Button { showPlacePicker = true } label: {
-                Label("Place", systemImage: "mappin.and.ellipse")
-                    .frame(maxWidth: dynamicTypeSize.isAccessibilitySize ? .infinity : nil, alignment: .leading)
+            if !isReadOnly {
+                Button { showPlacePicker = true } label: {
+                    Label("Place", systemImage: "mappin.and.ellipse")
+                        .frame(maxWidth: dynamicTypeSize.isAccessibilitySize ? .infinity : nil, alignment: .leading)
+                }
+                .accessibilityIdentifier("cardio-atlas-place")
             }
-            .accessibilityIdentifier("cardio-atlas-place")
             Button {
                 destination = .share
             } label: {

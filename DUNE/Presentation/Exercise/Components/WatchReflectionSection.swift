@@ -9,6 +9,7 @@ struct WatchReflectionSection: View {
 
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.workoutRecordIsReadOnly) private var isReadOnly
     @Query private var drafts: [PendingWorkoutReflection]
     @State private var isEditing = false
     @State private var text = ""
@@ -52,12 +53,14 @@ struct WatchReflectionSection: View {
                     Text("Saved on this iPhone").font(.caption).foregroundStyle(.secondary)
                     Text(verbatim: draft.text).accessibilityIdentifier("watch-reflection-draft")
                 }
-                Button("Edit Reflection") {
-                    originalMemo = record?.memo ?? ""
-                    text = drafts.first?.text ?? originalMemo
-                    isEditing = true
+                if !isReadOnly {
+                    Button("Edit Reflection") {
+                        originalMemo = record?.memo ?? ""
+                        text = drafts.first?.text ?? originalMemo
+                        isEditing = true
+                    }
+                    .accessibilityIdentifier("watch-reflection-edit")
                 }
-                .accessibilityIdentifier("watch-reflection-edit")
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

@@ -7,9 +7,9 @@ status: draft
 
 # 폰 계열 전체 화면 인벤토리
 
-SwiftUI View와 인라인 프레젠테이션 **117개**를 화면 단위로 대조한다. W17·W18은 소스에 남아 있지만 현재 앱에서 호출하는 곳이 없어 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
+SwiftUI View와 인라인 프레젠테이션 **119개**를 화면 단위로 대조한다. W17·W18은 소스에 남아 있지만 현재 앱에서 호출하는 곳이 없어 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
 
-## 시작 · 오늘 · 알림 (21)
+## 시작 · 오늘 · 알림 (23)
 
 | ID | 화면 | 진입 | 표시 방식 | 일반 iPhone | iPad | Duo | 코드 |
 |---|---|---|---|---|---|---|---|
@@ -34,6 +34,8 @@ SwiftUI View와 인라인 프레젠테이션 **117개**를 화면 단위로 대�
 | T19 | 건강 정보 조회 | 오늘 질문·Siri | push/sheet | 정보 유형·기간·한 열 결과 | 넓은 시트·보조 탐색 | 접힘 한 열·펼침 확장 | `DUNE/Presentation/HealthQuery/HealthQueryView.swift:4` |
 | T20 | 날짜 선택 | Today 제목 | sheet | 달력·선택한 날짜 보기 | 월별 달력 시트 | 접힘·펼침 공통 달력 | `DUNE/Presentation/Dashboard/TodayDatePicker.swift:4` |
 | T21 | 선택 날짜 요약 | 날짜 선택 | root state | 컨디션·수면·운동 | 같은 탭의 요약·상세 | 날짜 유지·폭에 맞춘 행 | `DUNE/Presentation/Dashboard/TodayHistoryView.swift:4` |
+| T22 | 하루 타임라인 | 하루 기록 카드 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/TodayTimelineView.swift:83` |
+| T23 | 하루 기록 원본 | 타임라인 행 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/TodayTimelineView.swift:286` |
 
 ## 활동 · 분석 (20)
 
