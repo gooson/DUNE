@@ -1,0 +1,106 @@
+Attributes: Application, 0x10aa07340, pid: 6167, label: 'DUNE'
+Element subtree:
+ →Application, 0x10aa07340, pid: 6167, label: 'DUNE'
+    Window, 0x10aa06f80, {{0.0, -0.0}, {951.0, 669.0}}
+      Other, 0x10aa06d00, {{0.0, -0.0}, {951.0, 669.0}}
+      Other, 0x10aa06e40, {{0.0, -0.0}, {951.0, 669.0}}
+        Other, 0x10aa06bc0, {{0.0, -0.0}, {951.0, 669.0}}
+          Other, 0x10aa06940, {{0.0, -0.0}, {951.0, 669.0}}
+            Other, 0x10aa07200, {{0.0, -0.0}, {951.0, 669.0}}
+              Other, 0x10aa061c0, {{0.0, -0.0}, {867.0, 635.0}}
+              Other, 0x10aa06300, {{0.0, -0.0}, {951.0, 669.0}}
+                Other, 0x10aa05f40, {{0.0, -0.0}, {951.0, 669.0}}
+                  Other, 0x10aa06080, {{0.0, -0.0}, {951.0, 669.0}}
+                    Other, 0x10aa07700, {{0.0, -0.0}, {951.0, 669.0}}
+                      Other, 0x10aa05400, {{0.0, -0.0}, {951.0, 669.0}}
+                        Other, 0x10aa0d540, {{0.0, -0.0}, {951.0, 669.0}}
+                          Other, 0x10aa0fac0, {{0.0, -0.0}, {951.0, 669.0}}
+                            Other, 0x10aa0f980, {{0.0, -0.0}, {951.0, 669.0}}
+                              Other, 0x10aa0ef80, {{0.0, -0.0}, {951.0, 669.0}}
+                                Toolbar, 0x10aa0c780, {{0.0, -0.0}, {951.0, 669.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                  Other, 0x10aa0f200, {{0.0, -0.0}, {951.0, 669.0}}
+                                Other, 0x10aa0c3c0, {{0.0, -0.0}, {951.0, 669.0}}
+                                  Other, 0x10aa0c8c0, {{0.0, -0.0}, {951.0, 669.0}}
+                                    Other, 0x10aa0cb40, {{0.0, -0.0}, {951.0, 669.0}}
+                                      Other, 0x10aa0cf00, {{0.0, -0.0}, {951.0, 669.0}}
+                                        NavigationBar, 0x10aa0f340, {{0.0, 24.0}, {951.0, 58.0}}, identifier: 'Comparison'
+                                          StaticText, 0x10aa0ee40, {{20.0, 37.7}, {96.3, 20.7}}, label: 'Comparison'
+                                        Toolbar, 0x10aa0ca00, {{0.0, -0.0}, {951.0, 669.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                          Other, 0x10a9f5040, {{0.0, -0.0}, {951.0, 669.0}}
+                                        Other, 0x10a9f5e00, {{0.0, -0.0}, {951.0, 669.0}}
+                                          Other, 0x10a9f7ac0, {{0.0, -0.0}, {951.0, 669.0}}
+                                            Other, 0x10a9f7c00, {{0.0, -0.0}, {951.0, 669.0}}
+                                              Other, 0x10a9f5400, {{0.0, -0.0}, {951.0, 669.0}}
+                                                Image, 0x10a9f5680, {{0.0, -91.7}, {951.0, 760.7}}
+                                                ScrollView, 0x10a9f5180, {{0.0, -0.0}, {951.0, 669.0}}
+                                                  Other, 0x10a9f7d40, {{0.0, -0.0}, {951.0, 669.0}}
+                                                    Other, 0x10a9f5b80, {{0.0, -0.0}, {951.0, 122.0}}
+                                                  Other, 0x10a9f5cc0, {{0.0, -0.0}, {951.0, 669.0}}
+                                                  Other, 0x10a9f4f00, {{0.0, 82.0}, {867.0, 303.0}}
+                                                    StaticText, 0x10a9f6080, {{113.5, 98.0}, {196.7, 26.3}}, label: 'Next-day condition'
+                                                    StaticText, 0x1156a8000, {{113.5, 128.3}, {98.7, 20.3}}, identifier: 'life-comparison-result-habit', label: 'Evening walk'
+                                                    StaticText, 0x1156a8140, {{133.5, 184.7}, {200.7, 20.3}}, identifier: 'life-comparison-insufficient', label: 'More paired days needed'
+                                                    StaticText, 0x1156a8280, {{133.5, 217.0}, {158.3, 18.0}}, label: 'Days you did the habit'
+                                                    StaticText, 0x1156a83c0, {{133.5, 239.0}, {92.3, 18.0}}, identifier: 'life-comparison-count-done', label: '0 paired days'
+                                                    StaticText, 0x1156a8500, {{133.5, 281.3}, {199.7, 18.0}}, label: 'Days you didn’t do the habit'
+                                                    StaticText, 0x1156a8640, {{133.5, 303.3}, {85.0, 18.0}}, identifier: 'life-comparison-count-not-done', label: '1 paired day'
+                                                    StaticText, 0x1156a8780, {{133.5, 333.3}, {445.0, 15.7}}, label: 'The comparison needs at least 5 days with a measurement in each group.'
+                                                  Other, 0x1156a88c0, {{918.0, 82.0}, {30.0, 532.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                    Other, 0x1156a8a00, {{945.0, 335.0}, {3.0, 280.3}}
+                                                  Other, 0x1156a8b40, {{918.0, 82.0}, {30.0, 532.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                    Other, 0x1156a8c80, {{945.0, 335.0}, {3.0, 280.3}}
+                            Other, 0x1156a8dc0, {{0.0, -0.0}, {951.0, 669.0}}
+                              Other, 0x1156a8f00, {{0.0, -0.0}, {951.0, 669.0}}
+                Other, 0x1156a9040, {{0.0, -0.0}, {951.0, 669.0}}
+                  Toolbar, 0x1156a9180, {{0.0, -0.0}, {951.0, 669.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x1156a92c0, {{0.0, -0.0}, {951.0, 669.0}}
+                      Other, 0x1156a9400, {{0.0, -0.0}, {951.0, 669.0}}
+                        Other, 0x1156a9540, {{0.0, -0.0}, {951.0, 669.0}}
+                          Other, 0x1156a9680, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x1156a97c0, {{879.0, 124.0}, {48.0, 48.0}}
+                              Other, 0x1156a9900, {{879.0, 124.0}, {48.0, 48.0}}
+                                Other, 0x1156a9a40, {{884.0, 129.0}, {38.0, 38.0}}
+                                  Other, 0x1156a9b80, {{884.0, 129.0}, {38.0, 38.0}}
+                                    Button, 0x1156a9cc0, {{884.0, 129.0}, {38.0, 38.0}}, identifier: 'BackButton'
+                        Other, 0x1156a9e00, {{0.0, -0.0}, {951.0, 669.0}}
+                          Other, 0x1156a9f40, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x1156aa080, {{879.0, 433.0}, {48.0, 212.0}}
+                              Other, 0x1156aa1c0, {{879.0, 433.0}, {48.0, 212.0}}
+                                Other, 0x1156aa300, {{879.0, 433.0}, {48.0, 212.0}}
+                                  Other, 0x1156aa440, {{879.0, 433.0}, {48.0, 212.0}}
+                                    Other, 0x1156aa580, {{879.0, 433.0}, {48.0, 212.0}}
+                                      Other, 0x1156aa6c0, {{879.0, 433.0}, {48.0, 212.0}}
+                                        Other, 0x1156aa800, {{879.0, 433.0}, {44.0, 58.0}}
+                                        Other, 0x1156aa940, {{879.0, 433.0}, {48.0, 212.0}}
+                                          Button, 0x1156aaa80, {{881.0, 435.0}, {44.0, 58.0}}, identifier: 'tab-today', label: 'Today'
+                                            Image, 0x1156aabc0, {{890.3, 447.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: 'Heart on a text clipboard, filled'
+                                          Button, 0x1156aad00, {{881.0, 485.0}, {44.0, 58.0}}, identifier: 'tab-activity', label: 'Activity'
+                                            Image, 0x1156aae40, {{891.3, 498.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: 'Flame'
+                                          Button, 0x1156aaf80, {{881.0, 535.0}, {44.0, 58.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                                            Image, 0x1156ab0c0, {{888.7, 551.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: 'Leaf'
+                                          Button, 0x1156ab200, {{881.0, 585.0}, {44.0, 58.0}}, identifier: 'tab-life', label: 'Life', Selected
+                                            Image, 0x1156ab340, {{887.0, 600.3}, {32.0, 27.3}}, identifier: 'checklist', label: 'Checklist with checkmarks'
+                                        Other, 0x1156ab480, {{879.0, 433.0}, {48.0, 212.0}}
+                                        Other, 0x1156ab5c0, {{879.0, 433.0}, {48.0, 212.0}}
+                                          Other, 0x1156ab700, {{879.0, 433.0}, {48.0, 212.0}}
+                                            Other, 0x1156ab840, {{879.0, 433.0}, {48.0, 212.0}}
+                                              Other, 0x1156ab980, {{879.0, 433.0}, {48.0, 212.0}}
+                                                Other, 0x1156abac0, {{879.0, 433.0}, {48.0, 212.0}}
+                                              Other, 0x1156abc00, {{879.0, 433.0}, {48.0, 212.0}}
+                                        Other, 0x1156abd40, {{881.0, 585.0}, {44.0, 58.0}}
+                                          Other, 0x1156abe80, {{881.0, 585.0}, {44.0, 58.0}}
+                                            Other, 0x1153b4000, {{881.0, 585.0}, {44.0, 58.0}}
+                                            Other, 0x1153b4140, {{881.0, 585.0}, {44.0, 58.0}}
+                                              Other, 0x1153b4280, {{881.0, 585.0}, {44.0, 58.0}}
+                                                Other, 0x1153b43c0, {{881.0, 585.0}, {44.0, 58.0}}
+                                                  Other, 0x1153b4500, {{881.0, 585.0}, {44.0, 58.0}}
+                                                Other, 0x1153b4640, {{881.0, 585.0}, {44.0, 58.0}}
+                                              Other, 0x1153b4780, {{881.0, 585.0}, {44.0, 58.0}}
+              Other, 0x1153b48c0, {{433.5, 317.5}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x10aa07340, pid: 6167, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x1153b4a00, pid: 6167, label: 'DUNE'
+  }
