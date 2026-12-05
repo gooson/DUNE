@@ -17,6 +17,7 @@ enum LinkedWorkoutDetail {
 
 struct HealthKitWorkoutDetailView: View {
     let workout: WorkoutSummary
+    private let allowsTitleEditing: Bool
 
     @Environment(\.appTheme) private var theme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -28,8 +29,9 @@ struct HealthKitWorkoutDetailView: View {
 
     @Query private var linkedRecords: [ExerciseRecord]
 
-    init(workout: WorkoutSummary) {
+    init(workout: WorkoutSummary, allowsTitleEditing: Bool = true) {
         self.workout = workout
+        self.allowsTitleEditing = allowsTitleEditing
         let workoutID = workout.id
         if let archiveID = workout.strengthArchive?.recordID {
             _linkedRecords = Query(filter: #Predicate<ExerciseRecord> { $0.id == archiveID || $0.healthKitWorkoutID == workoutID })
@@ -47,14 +49,16 @@ struct HealthKitWorkoutDetailView: View {
         .englishNavigationTitle(resolvedTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    editedTitle = correctedTitle ?? workout.localizedTitle
-                    isShowingTitleEditor = true
-                } label: {
-                    Label("Edit Title", systemImage: "pencil")
+            if allowsTitleEditing {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        editedTitle = correctedTitle ?? workout.localizedTitle
+                        isShowingTitleEditor = true
+                    } label: {
+                        Label("Edit Title", systemImage: "pencil")
+                    }
+                    .accessibilityIdentifier("healthkit-workout-edit-title")
                 }
-                .accessibilityIdentifier("healthkit-workout-edit-title")
             }
         }
         .sheet(isPresented: $isShowingTitleEditor) {

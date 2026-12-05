@@ -112,6 +112,7 @@ struct DashboardView: View {
                         selectedHistory = nil
                     }
                     .id(historyRevision)
+                    timelineEntry(on: day)
                 } else if !launchExperienceReady {
                     DashboardSkeletonView()
                 } else if viewModel.shouldShowSkeleton(
@@ -147,6 +148,7 @@ struct DashboardView: View {
                             .accessibilityIdentifier("dashboard-empty-state")
                         }
                     }
+                    timelineEntry(on: DashboardClock.now())
                 } else {
                     dashboardUpperContent
                     dashboardLowerContent
@@ -327,6 +329,10 @@ struct DashboardView: View {
         }
     }
 
+    private func timelineEntry(on day: Date) -> some View {
+        TodayTimelineEntry(day: day, canReadHealth: canLoadHealthKitData, revision: refreshSignal, templates: templates)
+    }
+
     private func reloadSelectedHistory() {
         guard selectedDay != nil else { return }
         selectedHistory = nil
@@ -373,6 +379,8 @@ struct DashboardView: View {
             .transition(Self.sectionTransition)
             .staggeredAppear(index: 0)
         }
+
+        timelineEntry(on: DashboardClock.now())
 
         // Yesterday Recap (morning only)
         if viewModel.shouldShowYesterdayRecap {

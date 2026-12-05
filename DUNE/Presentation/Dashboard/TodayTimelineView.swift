@@ -1,0 +1,385 @@
+import SwiftUI
+
+struct TodayTimelineEntry: View {
+    let day: Date
+    let canReadHealth: Bool
+    let revision: Int
+    let templates: [WorkoutTemplate]
+
+    @Environment(\.calendar) private var calendar
+
+    var body: some View {
+        if let interval = calendar.dateInterval(of: .day, for: day) {
+            TodayTimelinePreview(interval: interval, calendar: calendar, canReadHealth: canReadHealth,
+                                 revision: revision, templates: templates)
+                .id(interval.start)
+        }
+    }
+}
+
+private struct TodayTimelinePreview: View {
+    let interval: DateInterval
+    let calendar: Calendar
+    let canReadHealth: Bool
+    let revision: Int
+    let templates: [WorkoutTemplate]
+
+    @State private var store = WeeklyWorkoutPlanStore.shared
+    @State private var health = TodayTimelineHealth()
+
+    var body: some View {
+        TodayTimelineData(interval: interval, calendar: calendar, canReadHealth: canReadHealth,
+                          revision: revision, templates: templates, store: store, health: health) { timeline, partial in
+            StandardCard {
+                VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                    Text("Day Timeline").font(.headline).accessibilityAddTraits(.isHeader)
+                    ForEach(timeline.recent) { row in
+                        TodayTimelineRowLabel(row: row, showsDisclosure: false, healthStatus: health.status)
+                    }
+                    if let next = timeline.nextPlan {
+                        VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                            Text("Next on the Plan").font(.caption.weight(.medium)).foregroundStyle(.secondary)
+                            Text(next.title)
+                            Text(next.date, format: .dateTime.month(.abbreviated).day())
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                    if health.status != .loaded || partial || timeline.recent.isEmpty {
+                        TodayTimelineStatus(status: health.status, localDataPartial: partial,
+                                            isEmpty: timeline.timed.isEmpty && timeline.untimed.isEmpty)
+                    }
+                    Divider()
+                    NavigationLink {
+                        TodayTimelineData(interval: interval, calendar: calendar, canReadHealth: canReadHealth,
+                                          revision: revision, templates: templates, store: store, health: health) { timeline, partial in
+                            TodayTimelineView(day: interval.start, timeline: timeline, healthStatus: health.status,
+                                              localDataPartial: partial)
+                        }
+                    } label: {
+                        HStack(spacing: DS.Spacing.sm) {
+                            Text("View Day Timeline")
+                            Spacer(minLength: 0)
+                            Image(systemName: "chevron.forward")
+                                .font(.caption.weight(.semibold))
+                                .accessibilityHidden(true)
+                        }
+                        .font(.subheadline.weight(.semibold))
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("today-timeline-open")
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+    }
+}
+
+private struct TodayTimelineView: View {
+    let day: Date
+    let timeline: TodayTimeline
+    let healthStatus: TodayTimelineHealth.Status
+    let localDataPartial: Bool
+
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    @State private var position = ScrollPosition(idType: String.self)
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                Text(day, format: .dateTime.year().month(.wide).day().weekday(.wide))
+                    .font(.title2.bold())
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("today-timeline-date")
+                    .id("date")
+                TodayTimelineStatus(status: healthStatus, localDataPartial: localDataPartial,
+                                    isEmpty: timeline.timed.isEmpty && timeline.untimed.isEmpty)
+                ForEach(timeline.timed) { row in
+                    recordLink(row)
+                }
+                if !timeline.untimed.isEmpty {
+                    Text("Records Without a Time")
+                        .font(.headline)
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityIdentifier("today-timeline-untimed")
+                        .padding(.top, DS.Spacing.md)
+                        .id("untimed")
+                    ForEach(timeline.untimed) { row in
+                        recordLink(row)
+                    }
+                }
+            }
+            .scrollTargetLayout()
+            .padding(sizeClass == .regular ? DS.Spacing.xxl : DS.Spacing.lg)
+            .frame(maxWidth: DS.Layout.rootContentMaxWidth)
+            .frame(maxWidth: .infinity)
+        }
+        .scrollPosition($position)
+        .accessibilityIdentifier("today-timeline-scroll")
+        .background { DetailWaveBackground() }
+        .englishNavigationTitle("Day Timeline")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func recordLink(_ row: TodayTimeline.Row) -> some View {
+        StandardCard {
+            NavigationLink {
+                TodayTimelineRecordView(row: row, healthStatus: healthStatus)
+            } label: {
+                TodayTimelineRowLabel(row: row, showsDisclosure: true, healthStatus: healthStatus)
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("today-timeline-row-" + row.id)
+        }
+        .id(row.id)
+    }
+}
+
+private struct TodayTimelineStatus: View {
+    let status: TodayTimelineHealth.Status
+    let localDataPartial: Bool
+    let isEmpty: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+            switch status {
+            case .loading:
+                Label("Checking Health Records…", systemImage: "arrow.trianglehead.clockwise.rotate.90")
+                    .accessibilityIdentifier("today-timeline-health-loading")
+            case .partial:
+                Text("Some Health records could not be loaded.")
+                    .accessibilityIdentifier("today-timeline-health-partial")
+            case .unavailable:
+                Text("Health data unavailable")
+                    .accessibilityIdentifier("today-timeline-health-unavailable")
+            case .loaded:
+                if isEmpty && !localDataPartial {
+                    Text("No records or plans for this day.")
+                        .accessibilityIdentifier("today-timeline-empty")
+                }
+            }
+            if localDataPartial {
+                Text("Some saved records could not be loaded.")
+                    .accessibilityIdentifier("today-timeline-local-partial")
+            }
+        }
+        .font(.footnote)
+        .foregroundStyle(.secondary)
+    }
+}
+
+private struct TodayTimelineRowLabel: View {
+    let row: TodayTimeline.Row
+    let showsDisclosure: Bool
+    let healthStatus: TodayTimelineHealth.Status
+
+    @Environment(\.calendar) private var calendar
+    @Environment(\.dynamicTypeSize) private var dynamicType
+
+    var body: some View {
+        let layout = dynamicType.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.xs))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: DS.Spacing.md))
+        layout {
+            if let time = row.time {
+                Text(time, format: .dateTime.hour().minute())
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(.secondary)
+                    .fixedSize()
+            }
+            HStack(spacing: DS.Spacing.sm) {
+                VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                    row.title.font(.subheadline.weight(.semibold))
+                    subtitle.font(.caption).foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                if showsDisclosure {
+                    Image(systemName: "chevron.forward")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .accessibilityHidden(true)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private var subtitle: some View {
+        switch row.record {
+        case .sleep(let sleep):
+            Text(timelineDuration(sleep.minutes * 60))
+            if !calendar.isDate(sleep.start, inSameDayAs: sleep.end) {
+                HStack(spacing: DS.Spacing.xs) {
+                    Text("Started")
+                    Text(sleep.start, format: .dateTime.month(.abbreviated).day().hour().minute())
+                }
+                .accessibilityElement(children: .combine)
+            }
+        case .workout(let item, let linked):
+            HStack(spacing: DS.Spacing.xs) {
+                if let minutes = item.durationMinutes { Text(timelineDuration(Double(minutes) * 60)) }
+                if linked {
+                    Text("Linked to Plan")
+                } else if item.workout != nil {
+                    Text("Apple Health")
+                } else {
+                    Text("Completed")
+                }
+            }
+            .accessibilityElement(children: .combine)
+        case .habit(let habit):
+            Text(habit.valueLabel)
+            if habit.isDailyTotal { Text("Daily Total") }
+            else if habit.isAutomatic { Text("Automatic Record") }
+            else { Text("Life") }
+        case .plan(let plan):
+            if plan.entry.isRestDay {
+                EmptyView()
+            } else if plan.entry.isCompleted {
+                if plan.missingCompletion {
+                    Text(healthStatus == .loading ? "Completion Record Pending" : "Linked workout unavailable")
+                } else {
+                    Text("Completed on Another Day")
+                }
+            } else {
+                Text("Planned")
+            }
+        }
+    }
+}
+
+private struct TodayTimelineRecordView: View {
+    let row: TodayTimeline.Row
+    let healthStatus: TodayTimelineHealth.Status
+
+    var body: some View {
+        switch row.record {
+        case .workout(let item, _):
+            TodayTimelineWorkoutDestination(item: item)
+        case .sleep(let sleep):
+            sourceDetail(title: "Sleep Record") {
+                LabeledContent("Started") {
+                    Text(sleep.start, format: .dateTime.month(.abbreviated).day().hour().minute())
+                }
+                LabeledContent("Ended") {
+                    Text(sleep.end, format: .dateTime.month(.abbreviated).day().hour().minute())
+                }
+                LabeledContent("Sleep") { Text(timelineDuration(sleep.minutes * 60)) }
+                Text("Apple Health").foregroundStyle(.secondary)
+            }
+        case .habit(let habit):
+            sourceDetail(title: "Habit Record") {
+                Text(habit.name).font(.title2.bold())
+                Text(habit.valueLabel)
+                if let time = row.time { Text(time, format: .dateTime.month(.abbreviated).day().hour().minute()) }
+                Text(habit.isDailyTotal ? "Daily Total" : habit.isAutomatic ? "Automatic Record" : "Life")
+                    .foregroundStyle(.secondary)
+            }
+        case .plan(let plan):
+            sourceDetail(title: "Workout Plan") {
+                Text(plan.title).font(.title2.bold())
+                Text(plan.date, format: .dateTime.year().month(.wide).day())
+                if let routine = plan.entry.routine {
+                    Text(timelineDuration(Double(routine.minutes) * 60))
+                    ForEach(routine.exerciseIDs, id: \.self) { id in
+                        if let exercise = ExerciseLibraryService.shared.exercise(byID: id) {
+                            Text(exercise.localizedName)
+                        }
+                    }
+                } else if let template = plan.template {
+                    ForEach(template.exerciseEntries) { entry in
+                        Text(entry.exerciseName)
+                    }
+                }
+                ForEach(plan.linked) { item in
+                    NavigationLink {
+                        TodayTimelineWorkoutDestination(item: item)
+                    } label: {
+                        LabeledContent(item.displayName) {
+                            Text(item.date, format: .dateTime.month(.abbreviated).day().hour().minute())
+                        }
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                }
+                if plan.missingCompletion {
+                    Text(healthStatus == .loading ? "Completion Record Pending" : "Linked workout unavailable")
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+    }
+
+    private func sourceDetail(title: String, @ViewBuilder content: () -> some View) -> some View {
+        ScrollView {
+            StandardCard {
+                VStack(alignment: .leading, spacing: DS.Spacing.md, content: content)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .padding(DS.Spacing.lg)
+            .frame(maxWidth: DS.Layout.rootContentMaxWidth)
+            .frame(maxWidth: .infinity)
+        }
+        .background { DetailWaveBackground() }
+        .englishNavigationTitle(title)
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+private struct TodayTimelineWorkoutDestination: View {
+    let item: WorkoutCalendarActuals.Item
+
+    var body: some View {
+        if let record = item.record {
+            ExerciseSessionDetailView(record: record, activityType: item.activityType, displayName: item.displayName,
+                                      showHistoryLink: false)
+        } else if let workout = item.workout {
+            HealthKitWorkoutDetailView(workout: workout, allowsTitleEditing: false)
+        }
+    }
+}
+
+private extension TodayTimeline.Row {
+    var title: Text {
+        switch record {
+        case .sleep: Text("Sleep Ended")
+        case .workout(let item, _): Text(item.displayName)
+        case .habit(let item): Text(item.name)
+        case .plan(let item): Text(item.title)
+        }
+    }
+}
+
+private extension TodayTimeline.Habit {
+    var valueLabel: String {
+        if isExplicitlyNotDone { return String(localized: "Not Done") }
+        switch action {
+        case .skip: return String(localized: "Skipped")
+        case .snooze: return String(localized: "Snoozed")
+        case .complete:
+            switch type {
+            case .check: return String(localized: "Completed")
+            case .duration: return timelineDuration(value * 60)
+            case .count:
+                let amount = value.formatted(.number.precision(.fractionLength(0...2)))
+                guard let unit, !unit.isEmpty else { return amount }
+                return "\(amount) \(unit)"
+            }
+        }
+    }
+}
+
+private extension TodayTimeline.Plan {
+    var title: String {
+        if entry.isRestDay { return String(localized: "Rest Day") }
+        return entry.routine?.title ?? template?.name ?? String(localized: "Planned Workout")
+    }
+}
+
+private func timelineDuration(_ seconds: Double) -> String {
+    guard seconds.isFinite, (0...31_622_400).contains(seconds) else { return "—" }
+    return Duration.seconds(seconds).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated))
+}
