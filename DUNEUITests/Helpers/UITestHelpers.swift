@@ -1363,14 +1363,13 @@ extension XCUIApplication {
         let target = descendants(matching: .any)[identifier].firstMatch
         func reached(_ viewport: CGRect) -> Bool {
             guard target.exists else { return false }
-            if case .full = goal, !target.isHittable { return false }
             let frame = target.frame
             guard frame.width > 0 && frame.height > 0 &&
                     frame.minX.isFinite && frame.maxX.isFinite &&
                     frame.minY.isFinite && frame.maxY.isFinite &&
                     viewport.minX <= frame.minX && frame.maxX <= viewport.maxX else { return false }
             switch goal {
-            case .full: return viewport.contains(frame)
+            case .full: return viewport.contains(frame) && target.isHittable
             case .top: return viewport.minY <= frame.minY && frame.minY <= viewport.maxY
             case .bottom: return viewport.minY <= frame.maxY && frame.maxY <= viewport.maxY
             }

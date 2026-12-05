@@ -86,7 +86,7 @@ final class LifeFlowUITests: SeededUITestBaseCase {
         reveal(quickID).auditTap()
         XCTAssertTrue(element("life-quick-record-hero").waitForExistence(timeout: 5))
         XCTAssertTrue(element("life-quick-record-date").exists)
-        XCTAssertTrue(element("life-quick-record-result").exists)
+        revealRecordFormControl("life-quick-record-result")
         XCTAssertFalse(element("life-quick-record-amount").exists,
                        "Check habits should have no numeric input")
         capture("L01-Life-journal-check-edit-existing")
@@ -99,7 +99,7 @@ final class LifeFlowUITests: SeededUITestBaseCase {
         capture("L01-Life-journal-check-did-not-do")
 
         reveal(quickID).auditTap()
-        XCTAssertTrue(element("life-quick-record-result").waitForExistence(timeout: 5))
+        revealRecordFormControl("life-quick-record-result")
         let picker = app.segmentedControls["life-quick-record-result"].firstMatch
         XCTAssertTrue(picker.buttons["Did not do"].firstMatch.isSelected,
                       "Reopening the sheet should select the stored negative result")
@@ -133,21 +133,9 @@ final class LifeFlowUITests: SeededUITestBaseCase {
         XCTAssertEqual(amount.value as? String, "20.5")
         capture("L01-Life-journal-duration-edit")
 
-        if !save.isHittable {
-            // Tapping outside the floating keypad dismisses its popover before the toolbar can receive a tap.
-            let window = app.windows.firstMatch
-            let navigation = app.navigationBars["Quick Record"].firstMatch
-            let frame = window.frame
-            let target = CGPoint(x: navigation.frame.midX, y: navigation.frame.midY)
-            XCTAssertTrue(navigation.exists && !navigation.frame.isEmpty && frame.contains(target))
-            window.coordinate(withNormalizedOffset: .zero)
-                .withOffset(CGVector(dx: target.x - frame.minX, dy: target.y - frame.minY))
-                .auditTap()
-            let hideKeyboard = app.keyboards.buttons["Hide keyboard"].firstMatch
-            if hideKeyboard.exists && hideKeyboard.isHittable { hideKeyboard.auditTap() }
-        }
+        restoreJournalSaveToolbar(save, keyboard: keyboard)
         let saveReady = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hittable == true"), object: save)
-        XCTAssertEqual(XCTWaiter.wait(for: [saveReady], timeout: 8), .completed)
+        XCTAssertEqual(XCTWaiter.wait(for: [saveReady], timeout: 5), .completed)
         save.auditTap()
         XCTAssertTrue(element("life-quick-record-hero").waitForNonExistence(timeout: 5))
         capture("L01-Life-journal-duration-saved")
@@ -180,6 +168,48 @@ final class LifeFlowUITests: SeededUITestBaseCase {
                       "The seeded Bench Press workout should appear as automatic evidence")
         XCTAssertTrue(workout.label.contains("DUNE"))
         capture("L01-Life-journal-automatic-workout")
+    }
+
+    private func restoreJournalSaveToolbar(_ save: XCUIElement, keyboard: XCUIElement) {
+        let window = app.windows.firstMatch
+        let navigation = app.navigationBars["Quick Record"].firstMatch
+        let form = app.collectionViews.firstMatch
+
+        func waitForSave(timeout: TimeInterval) -> Bool {
+            let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hittable == true"), object: save)
+            return XCTWaiter.wait(for: [ready], timeout: timeout) == .completed
+        }
+
+        // A floating keypad can consume the first tap even when the toolbar is visible.
+        if !save.isHittable && navigation.exists {
+            let frame = window.frame
+            let target = CGPoint(x: navigation.frame.midX, y: navigation.frame.midY)
+            if !navigation.frame.isEmpty && frame.contains(target) {
+                window.coordinate(withNormalizedOffset: .zero)
+                    .withOffset(CGVector(dx: target.x - frame.minX, dy: target.y - frame.minY))
+                    .auditTap()
+                let hideKeyboard = app.keyboards.buttons["Hide keyboard"].firstMatch
+                if hideKeyboard.exists && hideKeyboard.isHittable { hideKeyboard.auditTap() }
+            }
+        }
+
+        // The animation that reveals the focused field can move the toolbar offscreen.
+        for _ in 0..<5 {
+            if waitForSave(timeout: 1.5) { return }
+            guard form.exists else { return }
+            let frame = form.frame
+            let visible = frame.intersection(window.frame)
+            let top = navigation.exists && navigation.frame.intersects(visible)
+                ? navigation.frame.maxY : visible.minY
+            let bottom = keyboard.exists && keyboard.frame.intersects(visible)
+                ? keyboard.frame.minY : visible.maxY
+            let height = bottom - top
+            guard !visible.isNull && height >= 70 else { return }
+            let start = form.coordinate(withNormalizedOffset: .zero)
+                .withOffset(CGVector(dx: visible.midX - frame.minX, dy: top + height * 0.2 - frame.minY))
+            let end = start.withOffset(CGVector(dx: 0, dy: height * 0.6))
+            start.press(forDuration: 0.05, thenDragTo: end)
+        }
     }
 
     func testJournalExistingMilliliterTotalHealthSourceAndPinRelaunch() {
@@ -231,11 +261,11 @@ final class LifeFlowUITests: SeededUITestBaseCase {
     }
 
     @discardableResult
-    private func revealPastRecordControl(_ identifier: String) -> XCUIElement {
+    private func revealRecordFormControl(_ identifier: String) -> XCUIElement {
         let form = app.collectionViews.firstMatch
         XCTAssertTrue(form.waitForExistence(timeout: 5))
         let control = app.descendants(matching: .any)[identifier].firstMatch
-        // The native medium Form instantiates lower rows only after scrolling.
+        // The native Form instantiates lower rows as they scroll into view.
         for _ in 0..<8 where !control.exists { form.swipeUp(velocity: .slow) }
         XCTAssertTrue(app.revealFullyVisible(identifier, in: form, maxMoves: 12))
         return control
@@ -402,7 +432,7 @@ final class LifeFlowUITests: SeededUITestBaseCase {
         XCTAssertTrue(readDate.waitForExistence(timeout: 5) && !readDate.label.isEmpty)
         capture("L09 duration record hero and date")
         // The medium Form can instantiate the date picker below the hero lazily.
-        revealPastRecordControl("habit-past-record-date")
+        revealRecordFormControl("habit-past-record-date")
         XCTAssertTrue(element("habit-past-record-date").exists)
         tapPastRecordAction("habit-past-record-cancel")
         XCTAssertEqual(hero.label, baseline, "Opening and canceling the sheet should preserve today")
@@ -411,7 +441,7 @@ final class LifeFlowUITests: SeededUITestBaseCase {
         app.buttons["life-habit-action-past-record"].firstMatch.auditTap()
         XCTAssertTrue(app.navigationBars["Past Record"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["habit-past-record-hero-date"].firstMatch.exists)
-        revealPastRecordControl("habit-past-record-total")
+        revealRecordFormControl("habit-past-record-total")
         XCTAssertTrue(app.textFields["habit-past-record-total"].firstMatch.exists,
                       "Count habits use a numeric total")
         capture("L09 count record")
@@ -423,7 +453,7 @@ final class LifeFlowUITests: SeededUITestBaseCase {
         app.buttons["life-habit-action-past-record"].firstMatch.auditTap()
         XCTAssertTrue(app.navigationBars["Past Record"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["habit-past-record-hero-date"].firstMatch.exists)
-        revealPastRecordControl("habit-past-record-completed")
+        revealRecordFormControl("habit-past-record-completed")
         XCTAssertTrue(app.switches["habit-past-record-completed"].firstMatch.exists,
                       "Check habits use a completion toggle")
         capture("L09 check record")
@@ -431,14 +461,22 @@ final class LifeFlowUITests: SeededUITestBaseCase {
         XCTAssertEqual(hero.label, baseline, "Canceling every record kind must preserve today")
     }
 
+    private func openReadHabitActions() {
+        let actions = AXID.lifeHabitActions("Read")
+        let lifeScroll = app.scrollViews.firstMatch
+        XCTAssertTrue(app.revealFullyVisible(actions, in: lifeScroll),
+                      "The complete Read actions button should be in the Life viewport")
+        app.buttons[actions].firstMatch.auditTap()
+    }
+
     func testPastReadTotalReplacesYesterdayAndLeavesTodayUnchanged() {
         navigateToLife()
         let hero = waitForElement(AXID.lifeHeroProgress, timeout: 15)
         let baseline = hero.label
-        XCTAssertTrue(app.openLifeHabitActions(named: "Read", maxSwipes: 8))
+        openReadHabitActions()
         app.buttons["life-habit-action-past-record"].firstMatch.auditTap()
         XCTAssertTrue(app.navigationBars["Past Record"].waitForExistence(timeout: 5))
-        revealPastRecordControl("habit-past-record-total")
+        revealRecordFormControl("habit-past-record-total")
         let total = app.textFields["habit-past-record-total"].firstMatch
         XCTAssertTrue(total.waitForExistence(timeout: 5))
         XCTAssertTrue(total.value.map { String(describing: $0).contains("30") } ?? false,
@@ -458,7 +496,7 @@ final class LifeFlowUITests: SeededUITestBaseCase {
         XCTAssertTrue(tapPastReadSave(), "Save must preserve Read and its replacement total")
         XCTAssertTrue(app.navigationBars["Past Record"].waitForNonExistence(timeout: 5))
         XCTAssertEqual(hero.label, baseline, "A past record must not change today's completion")
-        XCTAssertTrue(app.openLifeHabitActions(named: "Read", maxSwipes: 8))
+        openReadHabitActions()
         app.buttons[AXID.lifeHabitActionHistory].firstMatch.auditTap()
         XCTAssertTrue(waitForElement(AXID.lifeHabitHistoryScreen, timeout: 8).exists)
         let row = app.descendants(matching: .any)
@@ -504,8 +542,8 @@ final class LifeFlowUITests: SeededUITestBaseCase {
             let displayedDate = app.staticTexts["habit-past-record-hero-date"].firstMatch.label
             XCTAssertFalse(displayedDate.isEmpty, "The actual selected past date should remain readable")
             capture("L09 MAX \(habit) selected date")
-            revealPastRecordControl("habit-past-record-date")
-            revealPastRecordControl(controlID)
+            revealRecordFormControl("habit-past-record-date")
+            revealRecordFormControl(controlID)
             XCTAssertTrue(app.descendants(matching: .any)[controlID].firstMatch.isHittable)
             capture("L09 MAX \(habit) record control")
 
