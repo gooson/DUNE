@@ -113,10 +113,16 @@ def check_plan(path: Path, selectors: list[str], target: str = "DUNEUITests",
 
     if skips:
         requested = [*selectors, *smoke_selectors]
-        if not any(any(covers(selector, case) for selector in requested)
-                   and not any(covers(skip, case) for skip in skips)
-                   for case in eligible_cases):
+        runnable_cases = {case for case in eligible_cases if not any(covers(skip, case) for skip in skips)}
+        if not any(covers(selector, case) for selector in requested for case in runnable_cases):
             raise ValueError(f"skip selectors exclude all requested tests in plan {path.stem} for {target}")
+        eligible_suites = {case.rsplit("/", 1)[0] for case in eligible_cases}
+        runnable_suites = {case.rsplit("/", 1)[0] for case in runnable_cases}
+        excluded_suites = eligible_suites - runnable_suites
+        # Result verification requires a passed case for each requested suite.
+        for selector in requested:
+            if selector in excluded_suites:
+                raise ValueError(f"skip selectors exclude all tests for requested suite {selector} in plan {path.stem}")
 
 
 def read_log(path: Path, target: str) -> tuple[tuple[int, int, int] | None, set[str], list[str]]:
