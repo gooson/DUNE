@@ -15,13 +15,18 @@ actor MirroringSharedHealthDataService: SharedHealthDataService {
     }
 
     func fetchSnapshot() async -> SharedHealthSnapshot {
+        await fetchSnapshotWithMirrorWrite().snapshot
+    }
+
+    /// Returns the scheduled write so callers that need persistence can await it.
+    func fetchSnapshotWithMirrorWrite() async -> (snapshot: SharedHealthSnapshot, mirrorWrite: Task<Void, Never>?) {
         // Read the current choice on every fetch, including toggles in an active scene.
-        guard mirrorStore.isEnabled else { return await baseService.fetchSnapshot() }
+        guard mirrorStore.isEnabled else { return (await baseService.fetchSnapshot(), nil) }
         let snapshot = await baseService.fetchSnapshot()
-        Task(priority: .utility) { [mirrorStore] in
+        let mirrorWrite = Task(priority: .utility) { [mirrorStore] in
             await mirrorStore.persist(snapshot: snapshot)
         }
-        return snapshot
+        return (snapshot, mirrorWrite)
     }
 
     func invalidateCache() async {

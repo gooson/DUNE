@@ -79,6 +79,7 @@ jobs:
 
       # Use the same owned simulator-clone path verified by local test runs.
       - name: Create isolated test worktree
+        id: test-worktree
         run: git worktree add --detach "$RUNNER_TEMP/dune-unit-tests" HEAD
 
       - name: Run Unit Tests
@@ -97,7 +98,7 @@ jobs:
           scripts/test-unit.sh "${args[@]}" 2>&1 | tee .xcodebuild/unit-test-runner.log
 
       - name: Collect simulator state
-        if: always()
+        if: always() && steps.test-worktree.outcome == 'success'
         shell: bash
         working-directory: ${{ runner.temp }}/dune-unit-tests
         run: |
@@ -109,7 +110,7 @@ jobs:
           fi
 
       - name: Upload test results
-        if: always()
+        if: always() && steps.test-worktree.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: unit-test-log-${{ matrix.platform }}
