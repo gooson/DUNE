@@ -66,6 +66,22 @@ class CodexCheckTests(unittest.TestCase):
         self.assertEqual(len(logs), 2)
         self.assertTrue(any("failure detail" in log.read_text() for log in logs))
 
+    def test_non_object_receipt_is_reported_invalid(self):
+        self.assertEqual(self.helper("run").returncode, 0)
+        receipt = next((self.root / ".codex-checks").glob("*.json"))
+        original = receipt.read_bytes()
+        for value in ([], None, "success", 1, True):
+            with self.subTest(value=value):
+                body = json.dumps(value).encode("utf-8")
+                receipt.write_bytes(body)
+                result = self.helper("check")
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual(result.stderr.strip(),
+                                 "receipt invalid: verification receipt must be a JSON object")
+                self.assertEqual(receipt.read_bytes(), body)
+        receipt.write_bytes(original)
+        self.assertEqual(self.helper("check").returncode, 0)
+
     def test_missing_log_invalidates(self):
         self.assertEqual(self.helper("run").returncode, 0)
         next((self.root / ".codex-checks").glob("*.log")).unlink()
