@@ -25,7 +25,9 @@ struct AppSchemaTests {
         #expect(currentModelNames.contains("HourlyScoreSnapshot"))
         #expect(currentModelNames.contains("PostureAssessmentRecord"))
         #expect(currentModelNames.contains("WorkoutLocationRecord"))
-        #expect(currentModelNames.count == 14)
+        #expect(currentModelNames.contains("ExerciseNoteRecord"))
+        #expect(currentModelNames.contains("PendingWorkoutReflection"))
+        #expect(currentModelNames.count == 16)
     }
 
     @Test("Schema builds an in-memory model container")
@@ -99,6 +101,50 @@ struct AppSchemaTests {
         #expect(set.reps == 5)
         #expect(set.plannedReps == 6)
         #expect(set.rpeSourceRaw == "user")
+    }
+
+    @Test("V20 workout reflections survive migration and new notes survive a second reopen")
+    @MainActor
+    func v20WorkoutNotesMigrateAndReopen() throws {
+        let storeURL = makeTemporaryStoreURL()
+        defer { removeStoreFiles(at: storeURL) }
+        let oldSchema = Schema(AppSchemaV20.models)
+        let workoutID = UUID()
+        let pendingID = UUID()
+        let healthKitID = UUID().uuidString
+        do {
+            let configuration = ModelConfiguration(schema: oldSchema, url: storeURL, cloudKitDatabase: .none)
+            let container = try ModelContainer(for: oldSchema, configurations: configuration)
+            let context = ModelContext(container)
+            let workout = ExerciseRecord(exerciseType: "Squat", duration: 600, memo: "Today felt steady")
+            workout.id = workoutID
+            context.insert(workout)
+            try context.save()
+        }
+        do {
+            let configuration = ModelConfiguration(schema: AppSchema.currentSchema, url: storeURL, cloudKitDatabase: .none)
+            let container = try ModelContainer(for: AppSchema.currentSchema, configurations: configuration)
+            let context = ModelContext(container)
+            let workout = try #require(context.fetch(FetchDescriptor<ExerciseRecord>()).first)
+            #expect(workout.id == workoutID && workout.memo == "Today felt steady")
+            #expect(try context.fetchCount(FetchDescriptor<ExerciseNoteRecord>()) == 0)
+            try ExerciseNoteRecord.set("Brace before each rep", for: "squat", in: context)
+            let pending = PendingWorkoutReflection()
+            pending.id = pendingID
+            pending.healthKitWorkoutID = healthKitID
+            pending.text = "Waiting for watch record"
+            pending.isSubmitted = true
+            context.insert(pending)
+            try context.save()
+        }
+        let configuration = ModelConfiguration(schema: AppSchema.currentSchema, url: storeURL, cloudKitDatabase: .none)
+        let reopened = try ModelContainer(for: AppSchema.currentSchema, configurations: configuration)
+        let context = ModelContext(reopened)
+        #expect(try context.fetch(FetchDescriptor<ExerciseRecord>()).first?.memo == "Today felt steady")
+        #expect(try ExerciseNoteRecord.latest(for: "squat", in: context)?.text == "Brace before each rep")
+        let pending = try #require(context.fetch(FetchDescriptor<PendingWorkoutReflection>()).first)
+        #expect(pending.id == pendingID && pending.healthKitWorkoutID == healthKitID)
+        #expect(pending.text == "Waiting for watch record" && pending.isSubmitted)
     }
 
     @Test("Automatic migration reopens a persisted store")

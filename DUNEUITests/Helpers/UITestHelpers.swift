@@ -1324,8 +1324,10 @@ extension XCUIApplication {
     private enum RevealGoal { case full, top, bottom }
 
     /// Reveals a compact element completely within the visible scroll viewport.
-    func revealFullyVisible(_ identifier: String, in scroll: XCUIElement, maxMoves: Int = 12) -> Bool {
-        reveal(identifier, in: scroll, goal: .full, maxMoves: maxMoves)
+    func revealFullyVisible(
+        _ identifier: String, in scroll: XCUIElement, maxMoves: Int = 12, avoidingKeyboard: Bool = false
+    ) -> Bool {
+        reveal(identifier, in: scroll, goal: .full, maxMoves: maxMoves, avoidingKeyboard: avoidingKeyboard)
     }
 
     /// For a long paragraph, proves both edges are reachable even when the Text exceeds the viewport.
@@ -1340,7 +1342,7 @@ extension XCUIApplication {
         return true
     }
 
-    private func visibleViewport(of scroll: XCUIElement) -> CGRect {
+    private func visibleViewport(of scroll: XCUIElement, avoidingKeyboard: Bool = false) -> CGRect {
         var viewport = scroll.frame.intersection(windows.firstMatch.frame)
         let navigationBar = navigationBars.firstMatch
         if navigationBar.exists && navigationBar.isHittable && navigationBar.frame.intersects(viewport) {
@@ -1354,11 +1356,20 @@ extension XCUIApplication {
             viewport = CGRect(x: viewport.minX, y: viewport.minY,
                               width: viewport.width, height: max(0, bottom - viewport.minY))
         }
+        if avoidingKeyboard {
+            let keyboard = keyboards.firstMatch
+            if keyboard.exists {
+                let keyboardFrame = keyboard.frame
+                if keyboardFrame.intersects(viewport) {
+                    viewport.size.height = max(0, keyboardFrame.minY - viewport.minY)
+                }
+            }
+        }
         return viewport
     }
 
     private func reveal(_ identifier: String, in scroll: XCUIElement,
-                        goal: RevealGoal, maxMoves: Int) -> Bool {
+                        goal: RevealGoal, maxMoves: Int, avoidingKeyboard: Bool = false) -> Bool {
         guard scroll.waitForExistence(timeout: 5) else { return false }
         let target = descendants(matching: .any)[identifier].firstMatch
         func reached(_ viewport: CGRect) -> Bool {
@@ -1376,7 +1387,7 @@ extension XCUIApplication {
         }
         for _ in 0..<maxMoves {
             let scrollFrame = scroll.frame
-            let viewport = visibleViewport(of: scroll)
+            let viewport = visibleViewport(of: scroll, avoidingKeyboard: avoidingKeyboard)
             guard viewport.width > 0 && viewport.height > 0 &&
                     scrollFrame.width > 0 && scrollFrame.height > 0 else { return false }
             if reached(viewport) { return true }
@@ -1404,6 +1415,6 @@ extension XCUIApplication {
             ))
             start.press(forDuration: 0.05, thenDragTo: end)
         }
-        return reached(visibleViewport(of: scroll))
+        return reached(visibleViewport(of: scroll, avoidingKeyboard: avoidingKeyboard))
     }
 }

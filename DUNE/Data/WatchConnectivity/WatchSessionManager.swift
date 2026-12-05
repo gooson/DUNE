@@ -178,10 +178,41 @@ final class WatchSessionManager: NSObject {
 
         do {
             let data = try JSONEncoder().encode(exercises)
-            try updateApplicationContext(exerciseLibraryData: data)
+            let digest = WatchExerciseLibraryTransferFile.digest(data)
+            let session = WCSession.default
+            if data.count > 40_000 {
+                // Older Watch builds receive the note-free library when it fits.
+                let compatibleData = try JSONEncoder().encode(exercises.map(\.withoutExerciseNote))
+                if compatibleData.count <= 40_000 {
+                    do {
+                        try updateApplicationContext(exerciseLibraryData: compatibleData, exerciseLibraryDigest: digest)
+                    } catch {
+                        // Other context keys may make the combined payload too large.
+                        try updateApplicationContext(exerciseLibraryDigest: digest)
+                    }
+                } else {
+                    try updateApplicationContext(exerciseLibraryDigest: digest)
+                }
+                try queueExerciseLibraryFile(data, digest: digest, session: session)
+            } else {
+                do {
+                    try updateApplicationContext(exerciseLibraryData: data, exerciseLibraryDigest: digest)
+                } catch {
+                    try updateApplicationContext(exerciseLibraryDigest: digest)
+                    try queueExerciseLibraryFile(data, digest: digest, session: session)
+                }
+            }
         } catch {
             AppLogger.ui.error("Failed to transfer exercise library: \(error.localizedDescription)")
         }
+    }
+
+    private func queueExerciseLibraryFile(_ data: Data, digest: String, session: WCSession) throws {
+        guard !session.outstandingFileTransfers.contains(where: {
+            ($0.file.metadata?[WatchExerciseLibraryTransferFile.metadataKey] as? String) == digest
+        }) else { return }
+        let file = try WatchExerciseLibraryTransferFile.prepare(data, digest: digest)
+        session.transferFile(file, metadata: [WatchExerciseLibraryTransferFile.metadataKey: digest])
     }
 
     /// Send workout templates to Watch so routines are available even when CloudKit sync is delayed/disabled.
@@ -287,7 +318,8 @@ final class WatchSessionManager: NSObject {
         exerciseLibrarySyncTask?.cancel()
         exerciseLibrarySyncGeneration += 1
         exerciseLibrarySyncTask = nil
-        transferExerciseLibrary(Self.makeExerciseLibraryPayload(using: modelContext))
+        guard let payload = Self.makeExerciseLibraryPayload(using: modelContext) else { return }
+        transferExerciseLibrary(payload)
     }
 
     /// Refreshes preferred exercise snapshot off the main actor, then syncs full exercise library.
@@ -297,11 +329,11 @@ final class WatchSessionManager: NSObject {
         let syncGeneration = exerciseLibrarySyncGeneration
         let task = Task(priority: .utility) { [weak self] in
             let payload = await Self.makeExerciseLibraryPayload(using: modelContainer)
-            guard !Task.isCancelled else { return }
             await MainActor.run {
                 guard let self else { return }
                 guard self.exerciseLibrarySyncGeneration == syncGeneration else { return }
                 self.exerciseLibrarySyncTask = nil
+                guard let payload else { return }
                 self.transferExerciseLibrary(payload)
             }
         }
@@ -337,27 +369,30 @@ final class WatchSessionManager: NSObject {
         transferExerciseLibrary(cachedExerciseLibrary)
     }
 
-    private nonisolated static func makeExerciseLibraryPayload(using modelContainer: ModelContainer) async -> [WatchExerciseInfo] {
+    private nonisolated static func makeExerciseLibraryPayload(using modelContainer: ModelContainer) async -> [WatchExerciseInfo]? {
         let context = ModelContext(modelContainer)
         return makeExerciseLibraryPayload(using: context)
     }
 
-    private nonisolated static func makeExerciseLibraryPayload(using modelContext: ModelContext) -> [WatchExerciseInfo] {
+    private nonisolated static func makeExerciseLibraryPayload(using modelContext: ModelContext) -> [WatchExerciseInfo]? {
         let defaultDescriptor = FetchDescriptor<ExerciseDefaultRecord>()
         let exerciseRecordDescriptor = FetchDescriptor<ExerciseRecord>()
+        let noteDescriptor = FetchDescriptor<ExerciseNoteRecord>()
 
         do {
             let defaultRecords = try modelContext.fetch(defaultDescriptor)
             let exerciseRecords = try modelContext.fetch(exerciseRecordDescriptor)
+            let noteRecords = try modelContext.fetch(noteDescriptor)
             return WatchExerciseLibraryPayloadBuilder.makePayload(
                 definitions: ExerciseLibraryService.shared.allExercises(),
                 defaultRecords: defaultRecords,
                 exerciseRecords: exerciseRecords,
+                noteRecords: noteRecords,
                 library: ExerciseLibraryService.shared
             )
         } catch {
             AppLogger.ui.error("Failed to fetch exercise library metadata for Watch sync: \(error.localizedDescription)")
-            return makeFallbackExerciseLibraryPayload()
+            return nil
         }
     }
 
@@ -403,9 +438,14 @@ final class WatchSessionManager: NSObject {
 
     private func updateApplicationContext(
         exerciseLibraryData: Data? = nil,
+        exerciseLibraryDigest: String? = nil,
         workoutTemplatesData: Data? = nil
     ) throws {
         var context = WCSession.default.applicationContext
+        if let exerciseLibraryDigest {
+            context["exerciseLibraryDigest"] = exerciseLibraryDigest
+            context.removeValue(forKey: "exerciseLibrary")
+        }
         if let exerciseLibraryData {
             context["exerciseLibrary"] = exerciseLibraryData
         }
@@ -435,6 +475,10 @@ extension WatchSessionManager: WCSessionDelegate {
     }
 
     nonisolated func session(_ session: WCSession, didFinish fileTransfer: WCSessionFileTransfer, error: Error?) {
+        if fileTransfer.file.metadata?[WatchExerciseLibraryTransferFile.metadataKey] != nil {
+            WatchExerciseLibraryTransferFile.cleanup(fileTransfer.file.fileURL)
+            return
+        }
         guard fileTransfer.file.metadata?[WorkoutPlanTransferFile.metadataKey] != nil else { return }
         WorkoutPlanTransferFile.cleanup(fileTransfer.file.fileURL)
         // The authoritative saved snapshot is sent again at the next activation/reconnection.
@@ -456,7 +500,11 @@ extension WatchSessionManager: WCSessionDelegate {
                 loadCachedWatchContext()
                 do { transferWeeklyWorkoutPlan(try WeeklyWorkoutPlanStore.shared.encodedPlan()) }
                 catch { AppLogger.data.error("Could not encode workout plan: \(error.localizedDescription)") }
-                syncExerciseLibraryToWatch()
+                if let registeredModelContainer {
+                    syncExerciseLibraryToWatch(using: registeredModelContainer)
+                } else {
+                    syncExerciseLibraryToWatch()
+                }
                 if let registeredModelContainer {
                     syncWorkoutTemplatesToWatch(using: registeredModelContainer)
                 } else if let cachedWorkoutTemplates {
@@ -481,6 +529,7 @@ extension WatchSessionManager: WCSessionDelegate {
             if session.isReachable {
                 do { transferWeeklyWorkoutPlan(try WeeklyWorkoutPlanStore.shared.encodedPlan()) }
                 catch { AppLogger.data.error("Could not encode workout plan: \(error.localizedDescription)") }
+                syncExerciseLibraryToWatch()
             }
             if session.isReachable, let since = pendingBulkSyncSince {
                 requestWorkoutBulkSync(since: since)

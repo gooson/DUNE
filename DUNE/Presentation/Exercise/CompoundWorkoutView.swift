@@ -117,6 +117,7 @@ struct CompoundWorkoutView: View {
                 exerciseName: config.mode.displayName,
                 setCount: viewModel.totalCompletedSets,
                 effortSuggestion: effortSuggestion,
+                records: savedRecords,
                 onDismiss: { effort in
                     if let effort, (1...10).contains(effort) {
                         for record in savedRecords {
@@ -553,11 +554,7 @@ struct CompoundWorkoutView: View {
             }
         }
 
-        if shareImage != nil {
-            showingShareSheet = true
-        } else {
-            dismiss()
-        }
+        showingShareSheet = true
     }
 
     // MARK: - Timer

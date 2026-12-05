@@ -64,6 +64,7 @@ struct ExerciseSessionDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.lg) {
                 sessionHeader
+                WorkoutNoteSection(exerciseID: record.exerciseDefinitionID, reflection: record.memo, record: record)
                 if let sport = cardioSport {
                     let distanceMeters = normalizedDistanceKm(record.distance).map { $0 * 1_000 }
                     CardioWorkoutDetailSection(

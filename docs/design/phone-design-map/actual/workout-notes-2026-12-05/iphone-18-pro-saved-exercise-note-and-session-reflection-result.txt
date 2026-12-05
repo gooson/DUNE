@@ -1,0 +1,319 @@
+Optional(Attributes: Application, 0x114430b40, pid: 14840, label: 'DUNE'
+Element subtree:
+ →Application, 0x114430b40, pid: 14840, label: 'DUNE'
+    Window (Main), 0x114431180, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1144312c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x114430f00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x114431040, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x114430c80, {{-402.0, -874.0}, {1206.0, 2622.0}}
+          Other, 0x114430dc0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x114430a00, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1144308c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x114430780, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x114430640, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x114430500, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1144303c0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x114430280, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x114430140, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x114430000, {{0.0, 62.0}, {402.0, 106.0}}, identifier: 'Exercise'
+                              Button, 0x114431b80, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Activity'
+                              Other, 0x114431cc0, {{76.0, 66.0}, {38.0, 36.0}}
+                                Other, 0x114431f40, {{76.0, 66.0}, {38.0, 36.0}}
+                                  Button, 0x114433480, {{76.0, 66.0}, {38.0, 36.0}}, identifier: 'exercise-toolbar-templates', label: 'List On A Clipboard'
+                              Other, 0x114431e00, {{130.0, 66.0}, {43.0, 36.0}}
+                                Other, 0x114432d00, {{130.0, 66.0}, {43.0, 36.0}}
+                                  Button, 0x114432e40, {{130.0, 66.0}, {43.0, 36.0}}, identifier: 'exercise-toolbar-categories', label: 'Tag'
+                              Other, 0x114432f80, {{346.0, 66.0}, {36.0, 36.0}}
+                                Other, 0x1144321c0, {{346.0, 66.0}, {36.0, 36.0}}
+                                  Button, 0x114432300, {{350.3, 66.0}, {27.3, 36.0}}, identifier: 'exercise-toolbar-add', label: 'Add'
+                                    Button, 0x114432440, {{350.3, 66.0}, {27.3, 36.0}}
+                                      Image, 0x114433980, {{355.0, 75.0}, {18.0, 18.0}}, identifier: 'plus', label: 'Add'
+                              StaticText, 0x114433ac0, {{16.0, 119.7}, {134.0, 40.7}}, label: 'Exercise'
+                            Other, 0x114432580, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x114433840, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x114431a40, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x114431400, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x114431540, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x114433e80, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x1144326c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                          Other, 0x114432a80, {{0.0, 0.0}, {402.0, 874.0}}
+                                            Other, 0x114433700, {{0.0, 0.0}, {402.0, 874.0}}
+                                              Other, 0x1144330c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                                Image, 0x114433200, {{-35.3, 0.0}, {472.7, 189.0}}
+                                                Other, 0x114433340, {{0.0, 0.0}, {402.0, 189.0}}
+                                                CollectionView, 0x114432bc0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'exercise-view-screen'
+                                                  Other, 0x114432800, {{-16.0, -1580.0}, {434.0, 1954.7}}
+                                                  Other, 0x114432080, {{0.0, 0.0}, {402.0, 874.0}}
+                                                    Other, 0x114431680, {{0.0, 0.0}, {402.0, 156.0}}
+                                                    Other, 0x1144335c0, {{0.0, 741.0}, {402.0, 133.0}}
+                                                  Other, 0x114432940, {{0.0, 0.0}, {402.0, 874.0}}
+                                                    Other, 0x114433c00, {{0.0, 741.0}, {402.0, 133.0}}
+                                                  Cell, 0x114433d40, {{16.0, 168.0}, {370.0, 189.0}}
+                                                    Other, 0x1144317c0, {{16.0, 168.0}, {370.0, 189.0}}
+                                                      Other, 0x104bf1180, {{16.0, 168.0}, {370.0, 189.0}}
+                                                    Other, 0x104bf2300, {{16.0, 168.0}, {370.0, 189.0}}
+                                                      Other, 0x104bf1cc0, {{16.0, 168.0}, {370.0, 189.0}}
+                                                        Other, 0x104bf2a80, {{16.0, 168.0}, {370.0, 189.0}}
+                                                          Image, 0x104bf3d40, {{29.3, 181.3}, {13.7, 17.0}}, identifier: 'sparkles', label: 'Sparkle'
+                                                          StaticText, 0x104bf1f40, {{52.3, 180.8}, {141.3, 18.0}}, label: 'Suggested Workout'
+                                                          StaticText, 0x104bf3340, {{36.0, 209.7}, {36.3, 13.3}}, label: 'Biceps'
+                                                          StaticText, 0x104bf2f80, {{92.3, 209.7}, {36.0, 13.3}}, label: 'Calves'
+                                                          StaticText, 0x104bf21c0, {{148.3, 209.7}, {25.7, 13.3}}, label: 'Core'
+                                                          Button, 0x104bf0c80, {{28.0, 235.0}, {345.3, 18.0}}, label: '바벨 로우, 5 sets'
+                                                            StaticText, 0x104bf30c0, {{28.0, 235.0}, {56.0, 18.0}}, label: '바벨 로우'
+                                                            StaticText, 0x104bf2440, {{323.3, 236.8}, {34.7, 14.3}}, label: '5 sets'
+                                                            Image, 0x104bf1040, {{368.0, 239.3}, {5.3, 9.3}}, identifier: 'chevron.right', label: 'Forward'
+                                                          Button, 0x104bf2080, {{28.0, 265.0}, {345.3, 18.0}}, label: '카프 레이즈, 5 sets'
+                                                            StaticText, 0x104bf3200, {{28.0, 265.0}, {69.0, 18.0}}, label: '카프 레이즈'
+                                                            StaticText, 0x104bf1e00, {{323.3, 266.8}, {34.7, 14.3}}, label: '5 sets'
+                                                            Image, 0x104bf3480, {{368.0, 269.3}, {5.3, 9.3}}, identifier: 'chevron.right', label: 'Forward'
+                                                          Button, 0x104bf2bc0, {{28.0, 295.0}, {345.3, 18.0}}, label: '푸쉬업, 5 sets'
+                                                            StaticText, 0x104bf03c0, {{28.0, 295.0}, {39.0, 18.0}}, label: '푸쉬업'
+                                                            StaticText, 0x104bf0500, {{323.3, 296.8}, {34.7, 14.3}}, label: '5 sets'
+                                                            Image, 0x104bf1680, {{368.0, 299.3}, {5.3, 9.3}}, identifier: 'chevron.right', label: 'Forward'
+                                                          Button, 0x104bf3c00, {{28.0, 325.0}, {345.3, 18.0}}, label: '인클라인 바벨 벤치프레스, 3 sets'
+                                                            StaticText, 0x104bf1b80, {{28.0, 325.0}, {151.0, 18.0}}, label: '인클라인 바벨 벤치프레스'
+                                                            StaticText, 0x104bf2940, {{323.3, 326.8}, {34.7, 14.3}}, label: '3 sets'
+                                                            Image, 0x104bf2580, {{368.0, 329.3}, {5.3, 9.3}}, identifier: 'chevron.right', label: 'Forward'
+                                                  Other, 0x104bf1a40, {{-16.0, 374.7}, {434.0, 2887.7}}
+                                                  Cell, 0x104bf26c0, {{16.0, 392.0}, {370.0, 125.0}}
+                                                    Other, 0x104bf2800, {{16.0, 392.0}, {370.0, 125.0}}
+                                                      Other, 0x104bf3e80, {{16.0, 392.0}, {370.0, 125.0}}
+                                                    Other, 0x104bf3700, {{16.0, 392.0}, {370.0, 125.0}}
+                                                      Other, 0x104bf17c0, {{16.0, 392.0}, {370.0, 125.0}}
+                                                        Other, 0x104bf3980, {{16.0, 392.0}, {370.0, 125.0}}
+                                                          Button, 0x104bf3ac0, {{16.0, 392.0}, {370.0, 125.0}}, identifier: 'exercise-row-barbell-bench-press', label: '바벨 벤치프레스, Barbell Bench Press, 0 min, 1 sets · 62.5kg · 11 reps, 1 kcal, December 5, 2026'
+                                                            StaticText, 0x104bf0f00, {{80.0, 407.0}, {107.3, 20.3}}, label: '바벨 벤치프레스'
+                                                            Image, 0x104a7f5c0, {{36.0, 438.7}, {32.0, 32.0}}, label: 'Equipment/equipment.barbell'
+                                                            StaticText, 0x104a7cdc0, {{80.0, 431.3}, {113.0, 14.3}}, label: 'Barbell Bench Press'
+                                                            StaticText, 0x104a7c640, {{327.7, 436.3}, {38.3, 18.0}}, label: '1 kcal'
+                                                            StaticText, 0x104a7ed00, {{80.0, 449.7}, {38.3, 18.0}}, label: '0 min'
+                                                            StaticText, 0x104a7f480, {{260.3, 458.3}, {105.7, 14.3}}, label: 'December 5, 2026'
+                                                            StaticText, 0x104a7ef80, {{80.0, 471.7}, {92.3, 30.3}}, label: '1 sets · 62.5kg · 11 reps'
+                                                  Cell, 0x104a7f700, {{16.0, 517.0}, {370.0, 106.7}}
+                                                    Other, 0x104a7f0c0, {{16.0, 517.0}, {370.0, 106.7}}
+                                                      Other, 0x104a7f840, {{16.0, 517.0}, {370.0, 106.7}}
+                                                    Other, 0x104a7f340, {{16.0, 517.0}, {370.0, 106.7}}
+                                                      Other, 0x112644000, {{16.0, 517.0}, {370.0, 106.7}}
+                                                        Other, 0x112644dc0, {{16.0, 517.0}, {370.0, 106.7}}
+                                                          Button, 0x1126470c0, {{16.0, 517.0}, {370.0, 106.7}}, identifier: 'exercise-row-barbell-bench-press', label: '바벨 벤치프레스, 30 min, 3 sets · 60kg · 30 reps, 200 kcal, December 5, 2026'
+                                                            StaticText, 0x112647d40, {{80.0, 532.0}, {107.3, 20.3}}, label: '바벨 벤치프레스'
+                                                            Image, 0x112645900, {{36.0, 554.3}, {32.0, 32.0}}, label: 'Equipment/equipment.barbell'
+                                                            StaticText, 0x112645540, {{80.0, 556.3}, {47.3, 18.0}}, label: '30 min'
+                                                            StaticText, 0x112647ac0, {{307.3, 552.2}, {58.7, 18.0}}, label: '200 kcal'
+                                                            StaticText, 0x1126457c0, {{80.0, 578.3}, {84.0, 30.3}}, label: '3 sets · 60kg · 30 reps'
+                                                            StaticText, 0x112646940, {{260.3, 574.2}, {105.7, 14.3}}, label: 'December 5, 2026'
+                                                  Other, 0x112644b40, {{80.0, 516.0}, {286.0, 1.0}}
+                                                  Cell, 0x112644a00, {{16.0, 623.7}, {370.0, 118.3}}
+                                                    Other, 0x112644c80, {{16.0, 623.7}, {370.0, 118.3}}
+                                                      Other, 0x112647840, {{16.0, 623.7}, {370.0, 118.3}}
+                                                    Other, 0x112644280, {{16.0, 623.7}, {370.0, 118.3}}
+                                                      Other, 0x112644f00, {{16.0, 623.7}, {370.0, 118.3}}
+                                                        Other, 0x112645040, {{16.0, 623.7}, {370.0, 118.3}}
+                                                          Button, 0x112645180, {{16.0, 623.7}, {370.0, 118.3}}, identifier: 'exercise-row-mock-workout-running-tempo', label: 'Tempo Run, Imported from Apple Health, 48 min, Average heart rate: 154 bpm, Average heart rate: 154 bpm, 4'42"/km, ↑74m, 10K, PR, 612 kcal, December 4, 2026'
+                                                            StaticText, 0x112647340, {{337.0, 638.7}, {29.0, 38.0}}, label: '612 kcal'
+                                                            StaticText, 0x112646800, {{80.0, 650.5}, {89.3, 20.3}}, label: 'Tempo Run'
+                                                            Image, 0x112647200, {{173.3, 655.3}, {9.3, 10.7}}, identifier: 'apple.logo', label: 'Imported from Apple Health'
+                                                            Image, 0x112647700, {{42.0, 670.0}, {20.0, 26.0}}, identifier: 'figure.run', label: 'Running'
+                                                            StaticText, 0x112645a40, {{80.0, 674.8}, {47.7, 18.0}}, label: '48 min'
+                                                            Image, 0x112645b80, {{137.0, 678.3}, {11.7, 11.0}}, identifier: 'heart.fill', label: 'Average heart rate: 154 bpm'
+                                                            StaticText, 0x112646080, {{152.0, 676.7}, {23.0, 14.3}}, label: 'Average heart rate: 154 bpm'
+                                                            StaticText, 0x112644780, {{183.0, 676.7}, {52.7, 14.3}}, label: '4'42"/km'
+                                                            StaticText, 0x1126443c0, {{243.7, 676.7}, {35.0, 14.3}}, label: '↑74m'
+                                                            StaticText, 0x112647980, {{320.7, 680.7}, {45.3, 46.3}}, label: 'December 4, 2026'
+                                                            Image, 0x112646bc0, {{89.3, 700.0}, {10.3, 12.3}}, identifier: 'medal.fill', label: 'Medal, Filled'
+                                                            StaticText, 0x112646a80, {{105.0, 698.8}, {22.3, 14.3}}, label: '10K'
+                                                            Image, 0x112646300, {{148.3, 700.3}, {12.3, 11.7}}, identifier: 'star.fill', label: 'Favorite'
+                                                            StaticText, 0x112646440, {{165.7, 698.8}, {16.7, 14.3}}, label: 'PR'
+                                                  Other, 0x112645680, {{80.0, 622.7}, {286.0, 1.0}}
+                                                  Cell, 0x1126461c0, {{16.0, 742.0}, {370.0, 90.7}}
+                                                    Other, 0x112644140, {{16.0, 742.0}, {370.0, 90.7}}
+                                                      Other, 0x112647480, {{16.0, 742.0}, {370.0, 90.7}}
+                                                    Other, 0x1126475c0, {{16.0, 742.0}, {370.0, 90.7}}
+                                                      Other, 0x112647e80, {{16.0, 742.0}, {370.0, 90.7}}
+                                                        Other, 0x1126452c0, {{16.0, 742.0}, {370.0, 90.7}}
+                                                          Button, 0x112646580, {{16.0, 742.0}, {370.0, 90.7}}, identifier: 'exercise-row-barbell-squat', label: '바벨 스쿼트, 40 min, 3 sets · 80kg · 27 reps, 250 kcal, December 4, 2026'
+                                                            StaticText, 0x112646e40, {{80.0, 757.0}, {77.7, 20.3}}, label: '바벨 스쿼트'
+                                                            Image, 0x112645e00, {{36.0, 771.3}, {32.0, 32.0}}, label: 'Equipment/equipment.barbell'
+                                                            StaticText, 0x112645f40, {{307.3, 769.2}, {58.7, 18.0}}, label: '250 kcal'
+                                                            StaticText, 0x112644500, {{80.0, 781.3}, {47.7, 18.0}}, label: '40 min'
+                                                            StaticText, 0x112644640, {{260.0, 791.2}, {106.0, 14.3}}, label: 'December 4, 2026'
+                                                            StaticText, 0x112646d00, {{80.0, 803.3}, {126.3, 14.3}}, label: '3 sets · 80kg · 27 reps'
+                                                  Other, 0x112646f80, {{80.0, 741.0}, {286.0, 1.0}}
+                                                  Cell, 0x1126448c0, {{16.0, 832.7}, {370.0, 116.7}}
+                                                    Other, 0x112645cc0, {{16.0, 832.7}, {370.0, 116.7}}
+                                                      Other, 0x112645400, {{16.0, 832.7}, {370.0, 116.7}}
+                                                    Other, 0x112620000, {{16.0, 832.7}, {370.0, 116.7}}
+                                                      Other, 0x112620140, {{16.0, 832.7}, {370.0, 116.7}}
+                                                        Other, 0x112620280, {{16.0, 832.7}, {370.0, 116.7}}
+                                                          Button, 0x1126203c0, {{16.0, 832.7}, {370.0, 116.7}}, identifier: 'exercise-row-mock-workout-strength-upper', label: 'Upper Strength, Imported from Apple Health, 78 min, Average heart rate: 128 bpm, Average heart rate: 128 bpm, PR, 486 kcal, December 3, 2026'
+                                                            StaticText, 0x112620500, {{80.0, 847.7}, {70.0, 42.3}}, label: 'Upper Strength'
+                                                            Image, 0x112620640, {{154.0, 863.7}, {9.3, 10.7}}, identifier: 'apple.logo', label: 'Imported from Apple Health'
+                                                            StaticText, 0x112620780, {{306.3, 872.8}, {59.7, 18.0}}, label: '486 kcal'
+                                                            Image, 0x1126208c0, {{37.3, 882.0}, {29.7, 17.7}}, identifier: 'dumbbell.fill', label: 'Dumbbell Weight, Filled'
+                                                            StaticText, 0x112620a00, {{80.0, 894.0}, {46.3, 18.0}}, label: '78 min'
+                                                            Image, 0x112620b40, {{135.7, 897.7}, {11.7, 11.0}}, identifier: 'heart.fill', label: 'Average heart rate: 128 bpm'
+                                                            StaticText, 0x112620c80, {{150.7, 895.8}, {23.0, 14.3}}, label: 'Average heart rate: 128 bpm'
+                                                            StaticText, 0x112620dc0, {{260.3, 894.8}, {105.7, 14.3}}, label: 'December 3, 2026'
+                                                            Image, 0x112620f00, {{89.0, 919.3}, {12.3, 11.7}}, identifier: 'star.fill', label: 'Favorite'
+                                                            StaticText, 0x112621040, {{106.3, 918.0}, {16.7, 14.3}}, label: 'PR'
+                                                  Other, 0x112621180, {{80.0, 831.7}, {286.0, 1.0}}
+                                                  Other, 0x1126212c0, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 3 pages', value: 0%
+                                                    Other, 0x112621400, {{396.0, 119.0}, {3.0, 366.0}}
+                                                  Other, 0x112621540, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 3 pages', value: 0%
+                                                    Other, 0x112621680, {{396.0, 119.0}, {3.0, 366.0}}
+                                                Button, 0x1126217c0, {{171.0, 284.0}, {60.0, 24.0}}, identifier: 'wave-refresh-test-trigger', label: 'Trigger Refresh', value: 0
+                                                Other, 0x112621900, {{201.0, 479.7}, {0.0, 0.0}}
+                                          Toolbar, 0x112621a40, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                            Other, 0x112621b80, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x112621cc0, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x112621e00, {{0.0, 0.0}, {402.0, 874.0}}
+                            Toolbar, 0x112621f40, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x112622080, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1126221c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x112622300, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x112622440, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x112622580, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x1126226c0, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x112622800, {{21.0, 791.0}, {95.0, 54.0}}
+                          Other, 0x112622940, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x112622a80, {{25.0, 795.0}, {95.0, 54.0}}, identifier: 'tab-today', label: 'Today'
+                              Image, 0x112622bc0, {{60.0, 798.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: 'Heart on a text clipboard, filled'
+                            Button, 0x112622d00, {{110.7, 795.0}, {95.0, 54.0}}, identifier: 'tab-activity', label: 'Activity', Selected
+                              Image, 0x112622e40, {{146.7, 799.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: 'Flame'
+                            Button, 0x112622f80, {{196.3, 795.0}, {95.0, 54.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                              Image, 0x1126230c0, {{229.7, 802.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: 'Leaf'
+                            Button, 0x112623200, {{282.0, 795.0}, {95.0, 54.0}}, identifier: 'tab-life', label: 'Life'
+                              Image, 0x112623340, {{313.7, 801.3}, {32.0, 27.3}}, identifier: 'checklist', label: 'Checklist with checkmarks'
+                          Other, 0x112623480, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x1126235c0, {{110.7, 795.0}, {95.0, 54.0}}
+                            Other, 0x112623700, {{110.7, 795.0}, {95.0, 54.0}}
+                              Other, 0x112623840, {{110.7, 795.0}, {95.0, 54.0}}
+                              Other, 0x112623980, {{110.7, 795.0}, {95.0, 54.0}}
+                                Other, 0x112623ac0, {{110.7, 795.0}, {95.0, 54.0}}
+                                  Other, 0x112623c00, {{110.7, 795.0}, {95.0, 54.0}}
+                                    Other, 0x112623d40, {{110.7, 795.0}, {95.0, 54.0}}
+                                  Other, 0x112623e80, {{110.7, 795.0}, {95.0, 54.0}}
+                                Other, 0x11263c000, {{110.7, 795.0}, {95.0, 54.0}}
+                    Other, 0x11263c140, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x11263c280, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x11263c3c0, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x11263c500, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x11263c640, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x11263c780, {{0.0, 791.0}, {402.0, 83.0}}
+              Button, 0x11263c8c0, {{69.3, 0.0}, {263.3, 98.3}}, identifier: 'workout-backup-incomplete', label: 'Apple Health backup incomplete'
+              Other, 0x11263ca00, {{0.0, 106.3}, {402.0, 733.7}}
+              Other, 0x11263cb40, {{201.0, 473.2}, {0.0, 0.0}}
+      Other, 0x11263cc80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11263cdc0, {{-402.0, -874.0}, {1206.0, 2622.0}}
+        Other, 0x11263cf00, {{16.0, 62.0}, {370.0, 747.4}}
+          Other, 0x11263d040, {{16.0, 62.0}, {370.0, 747.4}}
+            Other, 0x11263d180, {{-354.0, -685.4}, {1110.0, 2242.1}}
+            Other, 0x11263d2c0, {{16.0, 62.0}, {370.0, 747.4}}
+              Other, 0x11263d400, {{16.0, 62.0}, {370.0, 747.4}}
+                Other, 0x11263d540, {{16.0, 62.0}, {370.0, 747.4}}
+                  NavigationBar, 0x11263d680, {{16.0, 76.7}, {370.0, 49.7}}, identifier: 'Barbell Bench Press'
+                    Button, 0x11263d7c0, {{30.7, 76.7}, {40.5, 40.5}}, identifier: 'BackButton', label: 'Barbell Bench Press'
+                    Other, 0x11263d900, {{86.0, 80.4}, {38.0, 33.1}}
+                      Other, 0x11263da40, {{86.0, 80.4}, {38.0, 33.1}}
+                        Button, 0x11263db80, {{86.0, 80.4}, {38.0, 33.1}}, identifier: 'workout-weight-unit-button', label: 'KG'
+                    StaticText, 0x11263dcc0, {{138.7, 87.5}, {108.0, 19.0}}, label: 'Barbell Bench Press'
+                    Button, 0x11263de00, {{261.4, 80.4}, {40.2, 33.1}}, identifier: 'workout-session-insights', label: 'Workout Insights'
+                    Other, 0x11263df40, {{316.4, 80.4}, {51.2, 33.1}}
+                      Other, 0x11263e080, {{316.4, 80.4}, {51.2, 33.1}}
+                        Button, 0x11263e1c0, {{316.4, 80.4}, {51.2, 33.1}}, identifier: 'workout-session-done', label: 'Done'
+                  Other, 0x11263e300, {{16.0, 62.0}, {370.0, 747.4}}
+                    Other, 0x11263e440, {{16.0, 62.0}, {370.0, 747.4}}
+                      Other, 0x11263e580, {{16.0, 62.0}, {370.0, 747.4}}
+                        Other, 0x11263e6c0, {{16.0, 62.0}, {370.0, 747.4}}
+                          Image, 0x11263e800, {{-16.5, 62.0}, {435.0, 174.0}}
+                          Other, 0x11263e940, {{16.0, 62.0}, {370.0, 174.0}}
+                          Other, 0x11263ea80, {{16.0, 126.4}, {370.0, 651.6}}
+                          StaticText, 0x11263ebc0, {{30.7, 150.4}, {58.3, 16.6}}, identifier: 'workout-session-screen', label: 'Set 1 of 1'
+                          StaticText, 0x11263ed00, {{346.1, 152.0}, {25.2, 13.2}}, identifier: 'workout-session-screen', label: '0:49'
+                          ScrollView, 0x11263ee40, {{16.0, 174.6}, {370.0, 520.0}}, identifier: 'workout-session-controls'
+                            Other, 0x11263ef80, {{16.0, 174.6}, {370.0, 693.1}}
+                              Stepper, 0x11263f0c0, {{30.7, 185.6}, {340.5, 29.5}}, identifier: 'workout-session-planned-reps', label: 'Planned reps: 10, Planned reps: 10', value: 10
+                                Button, 0x11263f200, {{284.8, 185.6}, {43.3, 29.5}}, identifier: 'workout-session-planned-reps-Decrement', label: 'Planned reps: 10, Planned reps: 10, Decrement', value: 10
+                                Button, 0x11263f340, {{328.0, 185.6}, {43.3, 29.5}}, identifier: 'workout-session-planned-reps-Increment', label: 'Planned reps: 10, Planned reps: 10, Increment', value: 10
+                              StaticText, 0x11263f480, {{193.0, 229.8}, {16.0, 13.2}}, label: 'KG'
+                              TextField, 0x11263f5c0, {{30.7, 250.4}, {340.5, 54.3}}, identifier: 'workout-session-field-kg', placeholderValue: '0', value: 62.5
+                              Button, 0x11263f700, {{52.8, 312.0}, {144.5, 49.7}}, label: '-2.5'
+                              Button, 0x11263f840, {{204.7, 312.0}, {144.5, 49.7}}, label: '+2.5'
+                              StaticText, 0x11263f980, {{186.3, 391.5}, {29.5, 13.2}}, label: 'REPS'
+                              TextField, 0x11263fac0, {{30.7, 412.1}, {340.5, 54.3}}, identifier: 'workout-session-field-reps', placeholderValue: '0', value: 11
+                              Button, 0x11263fc00, {{52.8, 473.7}, {144.5, 49.7}}, label: '-1'
+                              Button, 0x11263fd40, {{204.7, 473.7}, {144.5, 49.7}}, label: '+1'
+                              Button, 0x11263fe80, {{41.8, 563.3}, {270.6, 20.6}}, identifier: 'set-rpe-activate', label: 'RPE, Tap to rate'
+                                StaticText, 0x112650000, {{41.8, 566.8}, {21.8, 13.2}}, label: 'RPE'
+                                StaticText, 0x112650140, {{256.2, 566.8}, {56.1, 13.2}}, label: 'Tap to rate'
+                              Button, 0x112650280, {{334.5, 567.9}, {11.0, 11.0}}, identifier: 'set-rpe-help', label: 'RPE Help'
+                              StaticText, 0x1126503c0, {{33.2, 634.2}, {165.4, 24.2}}, identifier: 'workout-session-overview', label: '바벨 벤치프레스'
+                              StaticText, 0x112650500, {{30.7, 673.1}, {148.8, 22.1}}, identifier: 'workout-session-overview', label: 'Previous Workout'
+                              StaticText, 0x112650640, {{45.5, 724.7}, {100.3, 18.7}}, identifier: 'workout-session-overview', label: 'Exercise Note'
+                              StaticText, 0x112650780, {{45.5, 747.1}, {123.6, 18.7}}, identifier: 'workout-session-overview', label: 'Keep feet planted'
+                              Button, 0x1126508c0, {{45.5, 769.5}, {127.3, 18.7}}, identifier: 'workout-session-overview', label: 'Edit Exercise Note'
+                              StaticText, 0x112650a00, {{30.7, 827.0}, {31.0, 16.6}}, identifier: 'workout-session-overview', label: 'Set 1'
+                              Image, 0x112650b40, {{282.9, 830.2}, {11.4, 10.1}}, identifier: 'workout-session-overview', label: 'Clock With A Circular Arrow'
+                              StaticText, 0x112650c80, {{298.9, 828.7}, {61.4, 13.2}}, identifier: 'workout-session-overview', label: '60.0kg × 10'
+                            Other, 0x112650dc0, {{355.6, 174.6}, {27.6, 520.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x112650f00, {{380.5, 177.4}, {2.8, 360.2}}
+                            Other, 0x112651040, {{355.6, 174.6}, {27.6, 520.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x112651180, {{380.5, 177.4}, {2.8, 360.2}}
+                          Button, 0x1126512c0, {{30.7, 706.0}, {340.5, 61.1}}, identifier: 'workout-session-complete-set', label: 'Complete Set', Selected
+                            Image, 0x112651400, {{139.9, 728.7}, {15.6, 15.6}}, identifier: 'checkmark.circle.fill', label: 'Selected', Selected
+                            StaticText, 0x112651540, {{164.0, 727.1}, {99.4, 18.7}}, label: 'Complete Set'
+                  Toolbar, 0x112651680, {{16.0, 62.0}, {370.0, 747.4}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x1126517c0, {{16.0, 62.0}, {370.0, 747.4}}
+      Other, 0x112651900, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x112651a40, {{-402.0, -874.0}, {1206.0, 2622.0}}
+        Other, 0x112651b80, {{0.0, 72.0}, {402.0, 802.0}}
+          Other, 0x112651cc0, {{0.0, 72.0}, {402.0, 802.0}}
+            Other, 0x112651e00, {{0.0, 72.0}, {402.0, 802.0}}
+              Other, 0x112651f40, {{0.0, 72.0}, {402.0, 802.0}}
+                Image, 0x112652080, {{0.0, 57.7}, {402.0, 816.3}}
+                Other, 0x1126521c0, {{0.0, 72.0}, {402.0, 802.0}}
+                  NavigationBar, 0x112652300, {{0.0, 88.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+                    Other, 0x112652440, {{20.0, 92.0}, {36.0, 36.0}}
+                      Other, 0x112652580, {{20.0, 92.0}, {36.0, 36.0}}
+                        Button, 0x1126526c0, {{23.0, 92.0}, {30.0, 36.0}}, identifier: 'workout-notes-result-toolbar-close', label: 'Close'
+                  Other, 0x112652800, {{0.0, 72.0}, {402.0, 802.0}}
+                    Other, 0x112652940, {{0.0, 72.0}, {402.0, 802.0}}
+                      Other, 0x112652a80, {{0.0, 72.0}, {402.0, 802.0}}
+                        Other, 0x112652bc0, {{0.0, 72.0}, {402.0, 802.0}}
+                          ScrollView, 0x112652d00, {{0.0, 72.0}, {402.0, 802.0}}, identifier: 'workout-completion-scroll'
+                            Other, 0x112652e40, {{0.0, 72.0}, {402.0, 802.0}}
+                              Other, 0x112652f80, {{0.0, 72.0}, {402.0, 110.0}}
+                            Other, 0x1126530c0, {{0.0, 72.0}, {402.0, 802.0}}
+                            Other, 0x112653200, {{0.0, 142.0}, {402.0, 331.7}}
+                              Other, 0x112653340, {{16.0, 158.3}, {256.0, 299.4}}, identifier: 'workout-notes-result'
+                                StaticText, 0x112653480, {{18.0, 158.3}, {254.0, 26.3}}, label: 'Workout Notes Saved'
+                                Image, 0x1126535c0, {{18.0, 160.0}, {23.0, 23.0}}, identifier: 'checkmark.circle.fill', label: 'Selected', Selected
+                                StaticText, 0x112653700, {{16.0, 201.0}, {118.0, 20.3}}, label: 'Exercise Notes'
+                                StaticText, 0x112653840, {{16.0, 229.3}, {209.3, 14.3}}, label: 'Shown next time you do this exercise'
+                                StaticText, 0x112653980, {{16.0, 251.7}, {143.0, 18.0}}, label: 'Barbell Bench Press'
+                                StaticText, 0x112653ac0, {{16.0, 271.7}, {214.7, 20.3}}, identifier: 'workout-notes-result-note-barbell-bench-press', label: 'Keep feet planted and brace'
+                                StaticText, 0x112653c00, {{16.0, 308.0}, {152.0, 20.3}}, label: 'Workout Reflection'
+                                StaticText, 0x112653d40, {{16.0, 332.3}, {118.0, 14.3}}, label: 'Only for this workout'
+                                StaticText, 0x112653e80, {{16.0, 350.7}, {144.3, 20.3}}, identifier: 'workout-notes-result-reflection', label: 'Last set felt steady'
+                                Button, 0x112664000, {{16.0, 387.0}, {179.3, 20.3}}, identifier: 'workout-notes-result-record-A869E73C-B617-4E29-B415-A7558DD76C46', label: 'Barbell Bench Press'
+                                  StaticText, 0x112664140, {{16.0, 387.0}, {179.3, 20.3}}, label: 'Barbell Bench Press'
+                                  Image, 0x112664280, {{18.0, 389.7}, {15.3, 15.3}}, identifier: 'arrow.up.right.square', label: 'Up-Right Arrow In A Square'
+                                Button, 0x1126643c0, {{16.0, 423.3}, {67.0, 34.3}}, identifier: 'workout-notes-result-close', label: 'Close'
+                            Other, 0x112664500, {{369.0, 142.0}, {30.0, 670.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                              Other, 0x112664640, {{396.0, 511.3}, {3.0, 297.7}}
+                            Other, 0x112664780, {{369.0, 142.0}, {30.0, 670.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                              Other, 0x1126648c0, {{396.0, 511.3}, {3.0, 297.7}}
+                  Toolbar, 0x112664a00, {{0.0, 72.0}, {402.0, 802.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x112664b40, {{0.0, 72.0}, {402.0, 802.0}}
+    Window, 0x112664c80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x112664dc0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x112664f00, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x114430b40, pid: 14840, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x112665040, pid: 14840, label: 'DUNE'
+  }
+)

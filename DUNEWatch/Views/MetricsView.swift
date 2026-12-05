@@ -5,6 +5,7 @@ import WatchKit
 /// tap-to-edit input sheet. Crown is free for scrolling.
 struct MetricsView: View {
     @Environment(WorkoutManager.self) private var workoutManager
+    @Environment(WatchConnectivityManager.self) private var connectivity
     @Environment(\.isLuminanceReduced) private var isLuminanceReduced
     @Environment(\.appTheme) private var theme
 
@@ -19,6 +20,7 @@ struct MetricsView: View {
     /// Auto-estimated RPE for the just-completed set (shown on rest timer).
     @State private var estimatedRPE: Double?
     @State private var showInputSheet = false
+    @State private var showExerciseNote = false
     @State private var showRestTimer = false
     @State private var showNextExercise = false
     @State private var showLastSetOptions = false
@@ -109,6 +111,9 @@ struct MetricsView: View {
                     nextSetReductionKg = nil
                 }
             )
+        }
+        .sheet(isPresented: $showExerciseNote) {
+            exerciseNoteSheet
         }
         .sheet(isPresented: $showLastSetRPEInput, onDismiss: {
             showLastSetOptions = true
@@ -255,11 +260,58 @@ struct MetricsView: View {
                     Text("Set \(workoutManager.currentSetIndex + 1) of \(workoutManager.effectiveTotalSets)")
                         .font(DS.Typography.metricLabel)
                         .foregroundStyle(.secondary)
+
+                    if let note = currentExerciseNote {
+                        Button {
+                            showExerciseNote = true
+                        } label: {
+                            HStack(spacing: DS.Spacing.xxs) {
+                                Image(systemName: "note.text")
+                                    .accessibilityHidden(true)
+                                Text(note)
+                                    .lineLimit(compact ? 1 : 2)
+                                Image(systemName: "chevron.right")
+                                    .accessibilityHidden(true)
+                            }
+                            .font(DS.Typography.metricLabel)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.sessionExerciseNoteButton)
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .contain)
+    }
+
+    private var currentExerciseNote: String? {
+        guard let exerciseID = workoutManager.currentEntry?.exerciseDefinitionID else { return nil }
+        return connectivity.exerciseInfo(for: exerciseID)?.exerciseNote
+    }
+
+    private var exerciseNoteSheet: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                if let entry = workoutManager.currentEntry {
+                    Text(entry.exerciseName)
+                        .font(DS.Typography.exerciseName)
+                }
+                if let note = currentExerciseNote {
+                    Text(note)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.sessionExerciseNoteText)
+                }
+            }
+            .padding(DS.Spacing.md)
+        }
+        .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.sessionExerciseNoteScreen)
+        .toolbar {
+            ToolbarItem(placement: .confirmationAction) {
+                Button("Done") { showExerciseNote = false }
+            }
+        }
     }
 
     // MARK: - Input Card (Tap to Edit)

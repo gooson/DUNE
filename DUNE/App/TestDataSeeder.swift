@@ -38,6 +38,15 @@ enum TestDataSeeder {
     static let w15SeparateRecordID = "a1500000-0000-4000-8000-000000000012"
     static let w15RestDayRecordID = "a1500000-0000-4000-8000-000000000013"
 
+    private static let watchReflectionRecordID = UUID(uuidString: "CCCCCCCC-CCCC-4CCC-8CCC-CCCCCCCCCCC1")!
+    private static let watchReflectionWorkoutID = "CCCCCCCC-CCCC-4CCC-8CCC-CCCCCCCCCCC2"
+
+    private static var usesWatchReflectionFixture: Bool {
+        let arguments = ProcessInfo.processInfo.arguments
+        return arguments.contains("--uitesting") && arguments.contains("--seed-mock")
+            && arguments.contains("--ui-watch-reflection-fixture")
+    }
+
     @MainActor
     static func seed(into context: ModelContext, scenario: UITestSeedScenario = .defaultSeeded) {
         resetUserDefaults()
@@ -67,6 +76,7 @@ enum TestDataSeeder {
         case .activityExerciseSeeded:
             seedDefaultRecords(into: context)
             seedActivityExerciseFixtures(into: context)
+            if usesWatchReflectionFixture { seedWatchReflectionFixture(into: context) }
             if ProcessInfo.processInfo.arguments.contains("--ui-cardio-detail-fixture") {
                 let record = ExerciseRecord(
                     date: Date().addingTimeInterval(-600), exerciseType: "Cardio Detail Stairs",
@@ -174,6 +184,19 @@ enum TestDataSeeder {
         }
 
         let date = Calendar.current.date(byAdding: .day, value: -1, to: Date()) ?? Date()
+        if usesWatchReflectionFixture {
+            let set = WorkoutStrengthArchive.SetEntry(
+                id: UUID(uuidString: "CCCCCCCC-CCCC-4CCC-8CCC-CCCCCCCCCCC3")!,
+                number: 1, type: "working", weight: 60, reps: 8, duration: nil, distance: nil,
+                intensity: nil, restDuration: 60, rpe: 7, plannedReps: 8, rpeSource: "user"
+            )
+            return WorkoutSummary(
+                id: watchReflectionWorkoutID, type: "Bench Press", activityType: .traditionalStrengthTraining,
+                duration: 600, calories: 70, distance: nil, date: date, isFromThisApp: true,
+                strengthArchive: WorkoutStrengthArchive(recordID: watchReflectionRecordID,
+                                                       exerciseDefinitionID: "barbell-bench-press", sets: [set])
+            )
+        }
         return WorkoutSummary(
             id: workoutID,
             type: "running",
@@ -608,6 +631,42 @@ enum TestDataSeeder {
             _ = PersonalRecordStore.shared.evaluateReward(for: workout, newPRTypes: [.fastestPace])
         }
         try? context.save()
+    }
+
+    /// Explicit UI-only arrival simulation; real Watch transport is verified separately.
+    @MainActor
+    private static func seedWatchReflectionFixture(into context: ModelContext) {
+        guard usesWatchReflectionFixture else { return }
+        let id = watchReflectionRecordID
+        do {
+            if ProcessInfo.processInfo.arguments.contains("--ui-reset-watch-reflection-fixture") {
+                for record in try context.fetch(FetchDescriptor<ExerciseRecord>(predicate: #Predicate { $0.id == id })) {
+                    context.delete(record)
+                }
+                for draft in try context.fetch(FetchDescriptor<PendingWorkoutReflection>(predicate: #Predicate { $0.id == id })) {
+                    context.delete(draft)
+                }
+                try context.save()
+            }
+            if ProcessInfo.processInfo.arguments.contains("--ui-receive-watch-reflection-fixture") {
+                let existing = try context.fetch(FetchDescriptor<ExerciseRecord>(predicate: #Predicate { $0.id == id })).first
+                let record = existing ?? ExerciseRecord(
+                    exerciseType: "Bench Press", duration: 600, healthKitWorkoutID: watchReflectionWorkoutID,
+                    exerciseDefinitionID: "barbell-bench-press"
+                )
+                if existing == nil {
+                    record.id = id
+                    context.insert(record)
+                    let set = WorkoutSet(setNumber: 1, weight: 60, reps: 8, isCompleted: true)
+                    set.exerciseRecord = record
+                    record.sets = [set]
+                }
+                try PendingWorkoutReflection.promote(to: record, in: context)
+                try context.save()
+            }
+        } catch {
+            assertionFailure("Could not prepare Watch reflection UI fixture: \(error)")
+        }
     }
 
     /// Explicit W15 evidence: prescription, linked completion, unrelated actual work, and rest.

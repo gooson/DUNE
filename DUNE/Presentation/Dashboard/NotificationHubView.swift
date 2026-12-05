@@ -532,6 +532,7 @@ struct NotificationHubView: View {
                     handleTap(on: item)
                 } label: {
                     notificationRow(for: item, index: index)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier(notificationRowAccessibilityIdentifier(for: item))

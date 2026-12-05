@@ -125,9 +125,7 @@ struct WorkoutCalendarEntryRow<History: View, Actuals: View>: View {
 
                 if let routine = entry.routine, let onStartRoutine {
                     NavigationLink {
-                        WorkoutReadyView(routine: routine, readiness: currentReadiness, planEntryID: entry.id) { selected, _ in
-                            onStartRoutine(selected, entry.id)
-                        }
+                        routinePreparation(routine, onStart: onStartRoutine)
                     } label: {
                         Label("Prepare Workout", systemImage: "play.fill")
                     }
@@ -140,6 +138,15 @@ struct WorkoutCalendarEntryRow<History: View, Actuals: View>: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .navigationTitle(title)
+    }
+
+    func routinePreparation(
+        _ routine: WorkoutMenuRoutine,
+        onStart: @escaping (WorkoutMenuRoutine, UUID) -> Void
+    ) -> WorkoutReadyView {
+        WorkoutReadyView(routine: routine, readiness: currentReadiness, planEntryID: entry.id) { selected, _ in
+            onStart(selected, entry.id)
+        }
     }
 
     private func showsStrengthPrescription(for entry: TemplateEntry) -> Bool {

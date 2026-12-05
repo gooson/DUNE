@@ -28,7 +28,7 @@ struct WatchWorkoutUpdateValidationTests {
     @MainActor
     @Test("The phone stores simultaneous Watch completions once and honors deletions on replay")
     func phonePersistsDistinctCompletions() throws {
-        let schema = Schema([ExerciseRecord.self, WorkoutSet.self])
+        let schema = Schema([ExerciseRecord.self, WorkoutSet.self, PendingWorkoutReflection.self])
         let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
         let container = try ModelContainer(for: schema, configurations: config)
         let suite = UUID().uuidString
@@ -59,6 +59,53 @@ struct WatchWorkoutUpdateValidationTests {
         try container.mainContext.save()
         #expect(receive(first))
         #expect(try container.mainContext.fetchCount(FetchDescriptor<ExerciseRecord>()) == 1)
+    }
+
+    @MainActor
+    @Test("Only submitted phone drafts join the matching Watch record, once")
+    func reflectionReconnect() throws {
+        let schema = Schema([ExerciseRecord.self, WorkoutSet.self, PendingWorkoutReflection.self])
+        let container = try ModelContainer(for: schema, configurations:
+            ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none))
+        let context = container.mainContext
+        let suite = UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let tombstones = DeletedWorkoutTombstoneStore(defaults: defaults)
+        let hkID = UUID().uuidString
+        var update = makeBaseUpdate()
+        let recordID = UUID()
+        update.recordID = recordID
+        update.healthKitWorkoutID = hkID
+        let otherDraft = PendingWorkoutReflection(id: UUID(), healthKitWorkoutID: hkID, text: "Other", isSubmitted: true)
+        let draft = PendingWorkoutReflection(id: recordID, healthKitWorkoutID: hkID, text: "Easy last set")
+        let sibling = ExerciseRecord(exerciseType: "Other exercise", memo: "Separate reflection", healthKitWorkoutID: hkID)
+        context.insert(sibling)
+        context.insert(otherDraft)
+        context.insert(draft)
+        try context.save()
+        func receive() -> Bool {
+            DUNEApp.persistWatchCompletion(update, includesEffortEdit: true, context: context, tombstones: tombstones)
+        }
+        #expect(receive())
+        let received = try context.fetch(FetchDescriptor<ExerciseRecord>())
+        let record = try #require(received.first { $0.id == recordID })
+        #expect(record.memo.isEmpty)
+        #expect(sibling.memo == "Separate reflection")
+        #expect(try context.fetchCount(FetchDescriptor<PendingWorkoutReflection>()) == 2)
+        draft.isSubmitted = true
+        record.memo = "Newer phone reflection"
+        try context.save()
+        #expect(receive())
+        #expect(record.memo == "Newer phone reflection")
+        #expect(try context.fetchCount(FetchDescriptor<PendingWorkoutReflection>()) == 2)
+        record.memo = ""
+        try context.save()
+        #expect(receive())
+        #expect(record.memo == "Easy last set")
+        #expect(receive())
+        #expect(try context.fetchCount(FetchDescriptor<ExerciseRecord>()) == 2)
+        #expect(try context.fetch(FetchDescriptor<PendingWorkoutReflection>()).map(\.id) == [otherDraft.id])
     }
 
     @Test("Watch completions retain distinct record and set identities without HealthKit")

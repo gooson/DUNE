@@ -427,7 +427,17 @@ enum AppSchemaV20: VersionedSchema {
     }
 }
 
+// MARK: - Current Schema (V21)
+
+/// Reusable exercise notes are additive; deployed workout and default fields stay unchanged.
+enum AppSchemaV21: VersionedSchema {
+    static let versionIdentifier = Schema.Version(21, 0, 0)
+    static var models: [any PersistentModel.Type] {
+        AppSchemaV20.models + [ExerciseNoteRecord.self, PendingWorkoutReflection.self]
+    }
+}
+
 /// Provides the current schema for ModelContainer initialization.
 enum AppSchema {
-    static let currentSchema = Schema(AppSchemaV20.models)
+    static let currentSchema = Schema(AppSchemaV21.models)
 }

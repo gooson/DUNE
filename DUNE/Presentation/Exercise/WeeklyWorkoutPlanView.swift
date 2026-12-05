@@ -8,6 +8,7 @@ struct WeeklyWorkoutPlanView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.dynamicTypeSize) private var dynamicType
     @Query(sort: \WorkoutTemplate.name) private var templates: [WorkoutTemplate]
+    @Query private var exerciseNotes: [ExerciseNoteRecord]
     @State private var store = WeeklyWorkoutPlanStore.shared
     @State private var selectedDate = Date()
     @State private var errorMessage: String?
@@ -95,7 +96,18 @@ struct WeeklyWorkoutPlanView: View {
     }
 
     private func dayDetails(_ index: WorkoutCalendarActuals.Index) -> some View {
-        VStack(alignment: .leading, spacing: DS.Spacing.md) {
+        let latestNotesByID = exerciseNotes.reduce(into: [String: ExerciseNoteRecord]()) { latest, note in
+            guard let current = latest[note.exerciseDefinitionID] else {
+                latest[note.exerciseDefinitionID] = note
+                return
+            }
+            if current.updatedAt < note.updatedAt
+                || (current.updatedAt == note.updatedAt && current.id.uuidString < note.id.uuidString) {
+                latest[note.exerciseDefinitionID] = note
+            }
+        }
+
+        return VStack(alignment: .leading, spacing: DS.Spacing.md) {
             Text(selectedDate.formatted(date: .complete, time: .omitted))
                 .font(.headline)
                 .accessibilityIdentifier("calendar-selected-date")
@@ -104,14 +116,27 @@ struct WeeklyWorkoutPlanView: View {
                 Text("No workout planned yet.").foregroundStyle(.secondary)
             }
             ForEach(entries) { entry in
-                WorkoutCalendarEntryRow(entry: entry, date: selectedDate,
-                                        template: templates.first { $0.id == entry.templateID },
-                                        readiness: readiness, onStartTemplate: startTemplate, onStartRoutine: onStartRoutine) {
+                let template = templates.first { $0.id == entry.templateID }
+                let row = WorkoutCalendarEntryRow(entry: entry, date: selectedDate, template: template,
+                                                  readiness: readiness, onStartTemplate: startTemplate,
+                                                  onStartRoutine: onStartRoutine) {
                     WorkoutCalendarLinkedDetailsView(entry: entry, index: index)
                 } actualWorkouts: {
                     actualWorkouts(index)
                 }
+                row
                 if !entry.isRestDay {
+                    if !entry.isCompleted {
+                        if let routine = entry.routine, let onStartRoutine {
+                            plannedExerciseNotes(for: routine.exerciseIDs, latestNotesByID: latestNotesByID,
+                                                 onStart: { onStartRoutine(routine, entry.id) },
+                                                 routinePreparation: { row.routinePreparation(routine, onStart: onStartRoutine) })
+                        } else if let template {
+                            plannedExerciseNotes(for: template.exerciseEntries.map(\.exerciseDefinitionID),
+                                                 latestNotesByID: latestNotesByID,
+                                                 onStart: { startTemplate(template, entryID: entry.id) })
+                        }
+                    }
                     Button("Remove from Plan", role: .destructive) { perform { try store.remove(entry.id) } }
                         .accessibilityIdentifier("weekly-plan-remove")
                 }
@@ -151,6 +176,42 @@ struct WeeklyWorkoutPlanView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder
+    private func plannedExerciseNotes(
+        for exerciseIDs: [String],
+        latestNotesByID: [String: ExerciseNoteRecord],
+        onStart: @escaping () -> Void,
+        routinePreparation: (() -> WorkoutReadyView)? = nil
+    ) -> some View {
+        let orderedIDs = exerciseIDs.reduce(into: [String]()) { ids, id in
+            if !ids.contains(id) { ids.append(id) }
+        }
+        if !orderedIDs.isEmpty {
+            VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                Text("Planned Exercises").font(.subheadline.weight(.semibold))
+                ForEach(orderedIDs, id: \.self) { exerciseID in
+                    if let exercise = ExerciseLibraryService.shared.exercise(byID: exerciseID) {
+                        let note = latestNotesByID[exerciseID]
+                        NavigationLink {
+                            PlannedExerciseNoteDetailView(
+                                exercise: exercise, onStart: onStart, routinePreparation: routinePreparation
+                            )
+                        } label: {
+                            VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                                Text(exercise.localizedName).font(.subheadline.weight(.medium))
+                                if let note, !note.text.isEmpty {
+                                    Text(note.text).font(.caption).foregroundStyle(.secondary)
+                                }
+                            }
+                        }
+                        .accessibilityIdentifier("weekly-plan-exercise-detail-\(exerciseID)")
+                    }
+                }
+            }
+            .padding(.vertical, DS.Spacing.sm)
+        }
     }
 
     private func actualWorkouts(_ index: WorkoutCalendarActuals.Index) -> some View {
@@ -200,4 +261,68 @@ private struct CalendarRefresh: Hashable {
 
 extension EnvironmentValues {
     @Entry var workoutCalendarRefreshSignal = 0
+}
+
+private struct PlannedExerciseNoteDetailView: View {
+    let exercise: ExerciseDefinition
+    let onStart: () -> Void
+    let routinePreparation: (() -> WorkoutReadyView)?
+
+    @Environment(\.modelContext) private var modelContext
+    @State private var previous: ExerciseRecord?
+    @State private var loadError: String?
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: DS.Spacing.lg) {
+                WorkoutNoteSection(exerciseID: exercise.id)
+                VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                    Text("Previous Workout").font(.headline)
+                    if let previous {
+                        Text(previous.date.formatted(date: .abbreviated, time: .shortened))
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                        WorkoutCompletedSetsSection(sets: previous.completedSets)
+                    } else {
+                        Text("No previous sets for this exercise")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .accessibilityIdentifier("planned-exercise-previous-workout")
+                if let routinePreparation {
+                    NavigationLink {
+                        routinePreparation()
+                    } label: {
+                        Text("Prepare Workout")
+                    }
+                    .accessibilityIdentifier("planned-exercise-prepare")
+                } else {
+                    Button("Start Planned Workout", action: onStart)
+                        .buttonStyle(.borderedProminent)
+                        .accessibilityIdentifier("planned-exercise-start")
+                }
+            }
+            .padding(DS.Spacing.lg)
+        }
+        .background { DetailWaveBackground() }
+        .englishNavigationTitle(exercise.name)
+        .navigationBarTitleDisplayMode(.inline)
+        .task(id: exercise.id) { loadPrevious() }
+        .alert("Could not load the previous workout", isPresented: Binding(
+            get: { loadError != nil }, set: { if !$0 { loadError = nil } }
+        )) { Button("OK") { loadError = nil } } message: { Text(loadError ?? "") }
+    }
+
+    private func loadPrevious() {
+        do {
+            let exerciseID = exercise.id
+            var query = FetchDescriptor<ExerciseRecord>(
+                predicate: #Predicate { $0.exerciseDefinitionID == exerciseID },
+                sortBy: [SortDescriptor(\.date, order: .reverse)]
+            )
+            query.fetchLimit = 1
+            previous = try modelContext.fetch(query).first
+        } catch { loadError = error.localizedDescription }
+    }
 }

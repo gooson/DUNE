@@ -31,7 +31,11 @@ struct HealthKitWorkoutDetailView: View {
     init(workout: WorkoutSummary) {
         self.workout = workout
         let workoutID = workout.id
-        _linkedRecords = Query(filter: #Predicate<ExerciseRecord> { $0.healthKitWorkoutID == workoutID })
+        if let archiveID = workout.strengthArchive?.recordID {
+            _linkedRecords = Query(filter: #Predicate<ExerciseRecord> { $0.id == archiveID || $0.healthKitWorkoutID == workoutID })
+        } else {
+            _linkedRecords = Query(filter: #Predicate<ExerciseRecord> { $0.healthKitWorkoutID == workoutID })
+        }
     }
 
     var body: some View {
@@ -74,6 +78,12 @@ struct HealthKitWorkoutDetailView: View {
         return ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.lg) {
                 workoutHeader
+                if let archive = workout.strengthArchive {
+                    WorkoutNoteSection(exerciseID: record?.exerciseDefinitionID ?? archive.exerciseDefinitionID)
+                    WatchReflectionSection(recordID: archive.recordID, workoutID: workout.id, record: record)
+                } else if let record, !record.memo.isEmpty {
+                    WorkoutNoteSection(exerciseID: record.exerciseDefinitionID, reflection: record.memo)
+                }
                 if let sport = cardioSport {
                     CardioWorkoutDetailSection(
                         sport: sport, workoutID: workout.id, record: record, workoutDate: workout.date,

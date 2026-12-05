@@ -127,6 +127,7 @@ struct TemplateWorkoutView: View {
                 exerciseName: config.templateName,
                 setCount: viewModel.totalCompletedSets,
                 effortSuggestion: effortSuggestion,
+                records: savedRecords,
                 onDismiss: { effort in
                     if let effort, (1...10).contains(effort) {
                         for record in savedRecords {

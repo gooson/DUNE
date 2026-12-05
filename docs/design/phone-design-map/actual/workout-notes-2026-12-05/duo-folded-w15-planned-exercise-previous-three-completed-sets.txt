@@ -1,0 +1,105 @@
+Attributes: Application, 0x106bc9540, pid: 87726, label: 'DUNE'
+Element subtree:
+ →Application, 0x106bc9540, pid: 87726, label: 'DUNE'
+    Window (Main), 0x106bc97c0, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x109e0ca00, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x109e0e580, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x109e0d400, {{0.0, 0.0}, {466.0, 678.0}}
+          Other, 0x109e0ed00, {{0.0, 0.0}, {466.0, 678.0}}
+            Other, 0x109e0fac0, {{0.0, 0.0}, {466.0, 678.0}}
+              Other, 0x109e0e1c0, {{0.0, 0.0}, {466.0, 678.0}}
+                Other, 0x109e0f700, {{0.0, 0.0}, {466.0, 678.0}}
+                  Other, 0x109e0d680, {{0.0, 0.0}, {466.0, 678.0}}
+                    Other, 0x109e0cf00, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x109e0d040, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x109e0d180, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x109e0c280, {{0.0, 0.0}, {466.0, 678.0}}
+                            Toolbar, 0x109e0ee40, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x109dc2f80, {{0.0, 0.0}, {466.0, 678.0}}
+                            NavigationBar, 0x114d1c000, {{0.0, 24.0}, {466.0, 58.0}}, identifier: 'Barbell Bench Press'
+                              StaticText, 0x114d1c140, {{20.0, 37.7}, {158.7, 20.7}}, label: 'Barbell Bench Press'
+                            Other, 0x114d1c280, {{0.0, 0.0}, {466.0, 678.0}}
+                              Other, 0x114d1c3c0, {{0.0, 0.0}, {466.0, 678.0}}
+                                Other, 0x114d1c500, {{0.0, 0.0}, {466.0, 678.0}}
+                                  Other, 0x114d1c640, {{0.0, 0.0}, {466.0, 678.0}}
+                                    Image, 0x114d1c780, {{-13.3, 0.0}, {492.7, 678.0}}
+                                    ScrollView, 0x114d1c8c0, {{0.0, 0.0}, {466.0, 678.0}}
+                                      Other, 0x114d1ca00, {{0.0, 0.0}, {466.0, 678.0}}
+                                        Other, 0x114d1cb40, {{0.0, 0.0}, {466.0, 122.0}}
+                                      Other, 0x114d1cc80, {{0.0, 0.0}, {466.0, 678.0}}
+                                      Other, 0x114d1cdc0, {{0.0, 82.0}, {382.0, 424.0}}
+                                        StaticText, 0x114d1cf00, {{32.0, 114.0}, {109.0, 20.3}}, label: 'Exercise Note'
+                                        StaticText, 0x114d1d040, {{32.0, 138.3}, {155.3, 20.3}}, identifier: 'workout-exercise-note-value', label: 'No exercise note yet'
+                                        Button, 0x114d1d180, {{32.0, 162.7}, {138.3, 20.3}}, identifier: 'workout-exercise-note-edit', label: 'Edit Exercise Note'
+                                        StaticText, 0x114d1d2c0, {{16.0, 215.0}, {140.3, 20.3}}, identifier: 'planned-exercise-previous-workout', label: 'Previous Workout'
+                                        StaticText, 0x114d1d400, {{16.0, 243.3}, {168.3, 18.0}}, identifier: 'planned-exercise-previous-workout', label: 'Dec 5, 2026 at 12:00 AM'
+                                        StaticText, 0x114d1d540, {{16.0, 269.3}, {35.7, 20.3}}, identifier: 'planned-exercise-previous-workout', label: 'Sets'
+                                        StaticText, 0x114d1d680, {{28.0, 309.7}, {34.7, 18.0}}, identifier: 'planned-exercise-previous-workout', label: 'Set 1'
+                                        StaticText, 0x114d1d7c0, {{250.3, 309.7}, {39.0, 18.0}}, identifier: 'planned-exercise-previous-workout', label: '60 kg'
+                                        StaticText, 0x114d1d900, {{301.3, 309.7}, {52.7, 18.0}}, identifier: 'planned-exercise-previous-workout', label: '10 reps'
+                                        StaticText, 0x114d1da40, {{28.0, 359.7}, {36.7, 18.0}}, identifier: 'planned-exercise-previous-workout', label: 'Set 2'
+                                        StaticText, 0x114d1db80, {{250.3, 359.7}, {39.0, 18.0}}, identifier: 'planned-exercise-previous-workout', label: '60 kg'
+                                        StaticText, 0x114d1dcc0, {{301.3, 359.7}, {52.7, 18.0}}, identifier: 'planned-exercise-previous-workout', label: '10 reps'
+                                        StaticText, 0x114d1de00, {{28.0, 409.7}, {37.0, 18.0}}, identifier: 'planned-exercise-previous-workout', label: 'Set 3'
+                                        StaticText, 0x114d1df40, {{250.3, 409.7}, {39.0, 18.0}}, identifier: 'planned-exercise-previous-workout', label: '60 kg'
+                                        StaticText, 0x114d1e080, {{301.3, 409.7}, {52.7, 18.0}}, identifier: 'planned-exercise-previous-workout', label: '10 reps'
+                                        Button, 0x114d1e1c0, {{16.0, 455.7}, {195.3, 34.3}}, identifier: 'planned-exercise-start', label: 'Start Planned Workout'
+                                      Other, 0x114d1e300, {{433.0, 82.0}, {30.0, 537.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x114d1e440, {{460.0, 223.0}, {3.0, 397.3}}
+                                      Other, 0x114d1e580, {{433.0, 82.0}, {30.0, 537.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x114d1e6c0, {{460.0, 223.0}, {3.0, 397.3}}
+                Other, 0x114d1e800, {{0.0, 0.0}, {466.0, 678.0}}
+                  Toolbar, 0x114d1e940, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x114d1ea80, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x114d1ebc0, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x114d1ed00, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x114d1ee40, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x114d1ef80, {{394.0, 174.0}, {48.0, 48.0}}
+                              Other, 0x114d1f0c0, {{394.0, 174.0}, {48.0, 48.0}}
+                                Other, 0x114d1f200, {{399.0, 179.0}, {38.0, 38.0}}
+                                  Other, 0x114d1f340, {{399.0, 179.0}, {38.0, 38.0}}
+                                    Button, 0x114d1f480, {{399.0, 179.0}, {38.0, 38.0}}, identifier: 'BackButton'
+                        Other, 0x114d1f5c0, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x114d1f700, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x114d1f840, {{394.0, 442.0}, {48.0, 212.0}}
+                              Other, 0x114d1f980, {{394.0, 442.0}, {48.0, 212.0}}
+                                Other, 0x114d1fac0, {{394.0, 442.0}, {48.0, 212.0}}
+                                  Other, 0x114d1fc00, {{394.0, 442.0}, {48.0, 212.0}}
+                                    Other, 0x114d1fd40, {{394.0, 442.0}, {48.0, 212.0}}
+                                      Other, 0x114d1fe80, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x114d10000, {{394.0, 442.0}, {44.0, 58.0}}
+                                        Other, 0x114d10140, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Button, 0x114d10280, {{396.0, 444.0}, {44.0, 58.0}}, identifier: 'tab-today', label: 'Today'
+                                            Image, 0x114d103c0, {{405.3, 456.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: 'Heart on a text clipboard, filled'
+                                          Button, 0x114d10500, {{396.0, 494.0}, {44.0, 58.0}}, identifier: 'tab-activity', label: 'Activity', Selected
+                                            Image, 0x114d10640, {{406.3, 507.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: 'Flame'
+                                          Button, 0x114d10780, {{396.0, 544.0}, {44.0, 58.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                                            Image, 0x114d108c0, {{403.7, 560.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: 'Leaf'
+                                          Button, 0x114d10a00, {{396.0, 594.0}, {44.0, 58.0}}, identifier: 'tab-life', label: 'Life'
+                                            Image, 0x114d10b40, {{402.0, 609.3}, {32.0, 27.3}}, identifier: 'checklist', label: 'Checklist with checkmarks'
+                                        Other, 0x114d10c80, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x114d10dc0, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Other, 0x114d10f00, {{394.0, 442.0}, {48.0, 212.0}}
+                                            Other, 0x114d11040, {{394.0, 442.0}, {48.0, 212.0}}
+                                              Other, 0x114d11180, {{394.0, 442.0}, {48.0, 212.0}}
+                                                Other, 0x114d112c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                              Other, 0x114d11400, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x114d11540, {{396.0, 494.0}, {44.0, 58.0}}
+                                          Other, 0x114d11680, {{396.0, 494.0}, {44.0, 58.0}}
+                                            Other, 0x114d117c0, {{396.0, 494.0}, {44.0, 58.0}}
+                                            Other, 0x114d11900, {{396.0, 494.0}, {44.0, 58.0}}
+                                              Other, 0x114d11a40, {{396.0, 494.0}, {44.0, 58.0}}
+                                                Other, 0x114d11b80, {{396.0, 494.0}, {44.0, 58.0}}
+                                                  Other, 0x114d11cc0, {{396.0, 494.0}, {44.0, 58.0}}
+                                                Other, 0x114d11e00, {{396.0, 494.0}, {44.0, 58.0}}
+                                              Other, 0x114d11f40, {{396.0, 494.0}, {44.0, 58.0}}
+              Button, 0x114d12080, {{59.3, 0.0}, {263.3, 36.3}}, identifier: 'workout-backup-incomplete', label: 'Apple Health backup incomplete'
+              Other, 0x114d121c0, {{0.0, 44.3}, {382.0, 599.7}}
+              Other, 0x114d12300, {{191.0, 344.2}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x106bc9540, pid: 87726, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x114d12440, pid: 87726, label: 'DUNE'
+  }

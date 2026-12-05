@@ -1,0 +1,166 @@
+Optional(Attributes: Application, 0x113a5d680, pid: 45778, label: 'DUNE'
+Element subtree:
+ →Application, 0x113a5d680, pid: 45778, label: 'DUNE'
+    Window (Main), 0x113a5d400, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x113a5f980, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x113a5d2c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x113a5d540, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x113a5cc80, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x113a5cdc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x113a5cb40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x113a5f700, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x113a5f840, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x113a5f480, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x113a5dcc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        Other, 0x113a5c500, {{0.0, 0.0}, {1032.0, 1376.0}}
+                          Other, 0x113a5c640, {{0.0, 0.0}, {1032.0, 1376.0}}
+                            NavigationBar, 0x113a5c780, {{0.0, 32.0}, {1032.0, 108.0}}, identifier: 'Bench Press'
+                              Button, 0x113a5c8c0, {{10.0, 32.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Activity'
+                              Button, 0x113a5d900, {{982.0, 36.0}, {36.0, 36.0}}, identifier: 'healthkit-workout-edit-title', label: 'Edit Title'
+                              StaticText, 0x113a5c140, {{466.5, 97.5}, {99.0, 21.0}}, label: 'Bench Press'
+                            Other, 0x113a5c280, {{0.0, 0.0}, {1032.0, 1376.0}}
+                              Other, 0x113a5fc00, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                Other, 0x113a5e580, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                  Other, 0x113a5e6c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                    Image, 0x113a5e800, {{0.0, -108.0}, {1032.0, 1484.0}}
+                                    ScrollView, 0x113a5ea80, {{0.0, 0.0}, {1032.0, 1376.0}}, identifier: 'healthkit-workout-detail-screen'
+                                      Other, 0x113a5e940, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                        Other, 0x113a5df40, {{0.0, 0.0}, {1032.0, 180.0}}
+                                      Other, 0x113a5e080, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                      Other, 0x113a5e1c0, {{0.0, 140.0}, {1032.0, 779.0}}
+                                        StaticText, 0x113a5e300, {{86.0, 156.1}, {124.5, 26.5}}, label: 'Bench Press'
+                                        Image, 0x113a5da40, {{35.5, 177.5}, {35.0, 20.5}}, identifier: 'dumbbell.fill', label: 'Dumbbell Weight, Filled'
+                                        StaticText, 0x113a5db80, {{86.0, 184.6}, {128.5, 18.0}}, label: 'December 4, 2026'
+                                        StaticText, 0x113a5ee40, {{86.0, 204.6}, {46.5, 14.5}}, label: '3:54 PM'
+                                        StaticText, 0x113a5ef80, {{32.0, 231.1}, {59.0, 24.0}}, label: '10min'
+                                        StaticText, 0x113a5f200, {{111.0, 231.1}, {25.5, 24.0}}, label: '70'
+                                        StaticText, 0x113a5f340, {{37.2, 257.1}, {48.5, 14.5}}, label: 'Duration'
+                                        StaticText, 0x113a5f5c0, {{112.2, 257.1}, {23.0, 14.5}}, label: 'kcal'
+                                        StaticText, 0x113a5fac0, {{32.0, 319.6}, {109.0, 20.5}}, label: 'Exercise Note'
+                                        StaticText, 0x113a5fe80, {{32.0, 344.1}, {155.5, 20.5}}, identifier: 'workout-exercise-note-value', label: 'No exercise note yet'
+                                        Button, 0x113a5fd40, {{32.0, 368.5}, {138.5, 20.5}}, identifier: 'workout-exercise-note-edit', label: 'Edit Exercise Note'
+                                        StaticText, 0x113a5c3c0, {{32.0, 437.1}, {152.0, 20.5}}, label: 'Workout Reflection'
+                                        StaticText, 0x113a5cf00, {{35.0, 466.1}, {252.5, 20.5}}, identifier: 'workout-reflection-waiting', label: 'Waiting for the Watch workout'
+                                        TextField, 0x113a5ed00, {{32.0, 494.5}, {968.0, 42.5}}, identifier: 'watch-reflection-input', value: Offline draft befo..., Keyboard Focused
+                                          Other, 0x113a5ebc0, {{32.0, 494.5}, {0.0, 0.0}}, identifier: '_UITextSelectionRangeAdjustmentContainerView'
+                                            Other, 0x113a5de00, {{32.0, 494.5}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading'
+                                              Other, 0x113a5e440, {{24.8, 481.0}, {16.5, 16.5}}
+                                              Other, 0x113a59e00, {{32.0, 494.5}, {2.0, 0.0}}
+                                            Other, 0x113a59f40, {{32.0, 494.5}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading'
+                                              Other, 0x113a59a40, {{24.8, 481.0}, {16.5, 16.5}}
+                                              Other, 0x113a59900, {{32.0, 494.5}, {2.0, 0.0}}
+                                          Other, 0x113a58b40, {{32.0, 512.8}, {968.0, 21.2}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                            Other, 0x113a58c80, {{35.0, 531.0}, {962.0, 3.0}}
+                                        Button, 0x113a59680, {{32.0, 545.0}, {142.0, 34.5}}, identifier: 'watch-reflection-save', label: 'Save Reflection'
+                                        Button, 0x113a597c0, {{32.0, 587.5}, {114.0, 20.5}}, identifier: 'watch-reflection-skip', label: 'Skip Reflection'
+                                        StaticText, 0x113a59400, {{16.0, 639.9}, {35.5, 20.5}}, label: 'Sets'
+                                        StaticText, 0x113a59540, {{28.0, 680.4}, {34.5, 18.0}}, label: 'Set 1'
+                                        StaticText, 0x113a59180, {{820.5, 680.4}, {39.0, 18.0}}, label: '60 kg'
+                                        StaticText, 0x113a592c0, {{871.5, 680.4}, {43.5, 18.0}}, label: '8 reps'
+                                        StaticText, 0x113a58f00, {{927.0, 682.6}, {77.0, 13.5}}, label: 'RPE Moderate'
+                                        StaticText, 0x113a58780, {{30.0, 754.4}, {112.5, 20.5}}, label: 'Heart Rate'
+                                        Image, 0x113a58640, {{505.0, 810.5}, {22.0, 22.5}}, identifier: 'waveform.path.ecg', label: 'Ecg Waveform Path'
+                                        StaticText, 0x113a583c0, {{464.5, 842.9}, {103.0, 14.5}}, label: 'No heart rate data'
+                                        Other, 0x113a58500, {{0.0, 0.0}, {0.0, 0.0}}
+                                      Other, 0x113a58280, {{999.0, 140.0}, {30.0, 833.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x113a5a580, {{1026.0, 197.0}, {3.0, 773.0}}
+                                      Other, 0x113a5b0c0, {{999.0, 140.0}, {30.0, 833.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x113a5af80, {{1026.0, 197.0}, {3.0, 773.0}}
+                            Toolbar, 0x113a5b200, {{0.0, 0.0}, {1032.0, 1376.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x113a5b480, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x113a5b5c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x113a5b700, {{0.0, 32.0}, {1032.0, 44.0}}
+                    Button, 0x113a5b980, {{321.5, 36.0}, {56.0, 36.0}}, identifier: 'ToggleSideBar', label: 'Toggle sidebar'
+                    Button, 0x113a5bac0, {{377.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today'
+                      Button, 0x113a5abc0, {{377.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today'
+                    Button, 0x113a5a1c0, {{456.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity', Selected
+                      Button, 0x113a5be80, {{456.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity', Selected
+                    Button, 0x113a5a800, {{547.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                      Button, 0x113a5a940, {{547.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                    Button, 0x113a5aa80, {{649.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life'
+                      Button, 0x113a5bc00, {{649.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life'
+              Button, 0x113a5a300, {{384.5, 0.0}, {263.5, 68.5}}, identifier: 'workout-backup-incomplete', label: 'Apple Health backup incomplete'
+              Other, 0x113a5ae40, {{0.0, 76.5}, {1032.0, 897.0}}
+              Other, 0x113a5a440, {{516.0, 524.8}, {0.0, 0.0}}
+    Window, 0x113a5a6c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x113a58000, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x113a5bd40, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x113a58140, {{0.0, 973.0}, {1032.0, 403.0}}
+          Other, 0x113a59040, {{0.0, 973.0}, {1032.0, 403.0}}, identifier: 'inputView'
+    Window, 0x113a58a00, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x113a588c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x113a58dc0, {{0.0, 973.0}, {1032.0, 403.0}}
+          Other, 0x113a59b80, {{0.0, 973.0}, {1032.0, 404.0}}
+            Other, 0x113a5b340, {{0.0, 973.0}, {1032.0, 404.0}}
+              Other, 0x1053dfc00, {{0.0, 973.0}, {1032.0, 404.0}}
+          Other, 0x1053df480, {{0.0, 1028.0}, {1032.0, 345.0}}, identifier: 'inputView'
+            Keyboard, 0x1053df980, {{0.0, 1028.0}, {1032.0, 345.0}}
+              Other, 0x1053df5c0, {{0.0, 1028.0}, {1032.0, 345.0}}
+                Other, 0x1053df340, {{0.0, 1028.0}, {1032.0, 345.0}}, identifier: 'UIKeyboardLayoutStar Preview'
+                  Key, 0x1053dee40, {{0.5, 1033.0}, {71.0, 52.5}}, label: '`'
+                  Key, 0x1053df200, {{71.5, 1033.0}, {71.0, 52.5}}, label: '1'
+                  Key, 0x1053df840, {{142.5, 1033.0}, {71.0, 52.5}}, label: '2'
+                  Key, 0x1053dfac0, {{213.5, 1033.0}, {71.0, 52.5}}, label: '3'
+                  Key, 0x1053de580, {{284.5, 1033.0}, {71.0, 52.5}}, label: '4'
+                  Key, 0x1053de6c0, {{355.5, 1033.0}, {71.0, 52.5}}, label: '5'
+                  Key, 0x1053de800, {{426.5, 1033.0}, {71.0, 52.5}}, label: '6'
+                  Key, 0x1053dea80, {{497.5, 1033.0}, {71.0, 52.5}}, label: '7'
+                  Key, 0x1053dd180, {{568.5, 1033.0}, {71.0, 52.5}}, label: '8'
+                  Key, 0x1053debc0, {{639.5, 1033.0}, {71.0, 52.5}}, label: '9'
+                  Key, 0x1053de440, {{710.5, 1033.0}, {70.5, 52.5}}, label: '0'
+                  Key, 0x1053dfe80, {{781.0, 1033.0}, {71.0, 52.5}}, label: '-'
+                  Key, 0x1053def80, {{852.0, 1033.0}, {71.0, 52.5}}, label: '='
+                  Key, 0x1053df0c0, {{923.0, 1033.0}, {109.5, 52.5}}, identifier: 'delete', label: '삭제'
+                  Button, 0x1053dda40, {{0.5, 1085.5}, {109.5, 68.0}}, identifier: 'tab', label: 'Tab'
+                  Key, 0x1053ded00, {{110.0, 1085.5}, {71.0, 68.0}}, label: 'ㅂ'
+                  Key, 0x1053dd900, {{181.0, 1085.5}, {71.0, 68.0}}, label: 'ㅈ'
+                  Key, 0x1053dd7c0, {{252.0, 1085.5}, {70.5, 68.0}}, label: 'ㄷ'
+                  Key, 0x1053dd540, {{322.5, 1085.5}, {71.0, 68.0}}, label: 'ㄱ'
+                  Key, 0x1053dd400, {{393.5, 1085.5}, {71.0, 68.0}}, label: 'ㅅ'
+                  Key, 0x1053dd2c0, {{464.5, 1085.5}, {71.0, 68.0}}, label: 'ㅛ'
+                  Key, 0x1053dcdc0, {{535.5, 1085.5}, {71.0, 68.0}}, label: 'ㅕ'
+                  Key, 0x1053dcc80, {{606.5, 1085.5}, {71.0, 68.0}}, label: 'ㅑ'
+                  Key, 0x1053dc780, {{677.5, 1085.5}, {71.0, 68.0}}, label: 'ㅐ'
+                  Key, 0x1053dcb40, {{748.5, 1085.5}, {71.0, 68.0}}, label: 'ㅔ'
+                  Key, 0x1053de940, {{819.5, 1085.5}, {71.0, 68.0}}, label: '['
+                  Key, 0x1053dde00, {{890.5, 1085.5}, {71.0, 68.0}}, label: ']'
+                  Key, 0x1053dc640, {{961.5, 1085.5}, {71.0, 68.0}}, label: '\'
+                  Key, 0x1053dfd40, {{0.5, 1153.5}, {125.5, 68.0}}, label: 'Switch from Roman keys'
+                  Key, 0x1053ddb80, {{126.0, 1153.5}, {71.0, 68.0}}, label: 'ㅁ'
+                  Key, 0x1053de1c0, {{197.0, 1153.5}, {71.0, 68.0}}, label: 'ㄴ'
+                  Key, 0x1053df700, {{268.0, 1153.5}, {71.0, 68.0}}, label: 'ㅇ'
+                  Key, 0x1053de080, {{339.0, 1153.5}, {71.0, 68.0}}, label: 'ㄹ'
+                  Key, 0x1053ddf40, {{410.0, 1153.5}, {71.0, 68.0}}, label: 'ㅎ'
+                  Key, 0x10527e1c0, {{481.0, 1153.5}, {71.0, 68.0}}, label: 'ㅗ'
+                  Key, 0x10527f980, {{552.0, 1153.5}, {71.0, 68.0}}, label: 'ㅓ'
+                  Key, 0x10527c8c0, {{623.0, 1153.5}, {71.0, 68.0}}, label: 'ㅏ'
+                  Key, 0x10527f340, {{694.0, 1153.5}, {71.0, 68.0}}, label: 'ㅣ'
+                  Key, 0x10527f840, {{765.0, 1153.5}, {71.0, 68.0}}, label: ';'
+                  Key, 0x10527fac0, {{836.0, 1153.5}, {71.0, 68.0}}, label: '''
+                  Button, 0x10527f700, {{907.0, 1153.5}, {125.5, 68.0}}, identifier: 'Return', label: 'Return 키'
+                  Button, 0x10527f5c0, {{0.5, 1221.5}, {161.0, 68.5}}, identifier: 'shift', label: 'shift'
+                  Key, 0x10527d040, {{161.5, 1221.5}, {71.0, 68.5}}, label: 'ㅋ'
+                  Key, 0x113a30000, {{232.5, 1221.5}, {71.0, 68.5}}, label: 'ㅌ'
+                  Key, 0x113a30140, {{303.5, 1221.5}, {71.0, 68.5}}, label: 'ㅊ'
+                  Key, 0x113a30280, {{374.5, 1221.5}, {71.0, 68.5}}, label: 'ㅍ'
+                  Key, 0x113a303c0, {{445.5, 1221.5}, {71.0, 68.5}}, label: 'ㅠ'
+                  Key, 0x113a30500, {{516.5, 1221.5}, {71.0, 68.5}}, label: 'ㅜ'
+                  Key, 0x113a30640, {{587.5, 1221.5}, {71.0, 68.5}}, label: 'ㅡ'
+                  Key, 0x113a30780, {{658.5, 1221.5}, {71.0, 68.5}}, label: ','
+                  Key, 0x113a308c0, {{729.5, 1221.5}, {71.0, 68.5}}, label: '.'
+                  Key, 0x113a30a00, {{800.5, 1221.5}, {71.0, 68.5}}, label: '/'
+                  Key, 0x113a30b40, {{871.5, 1221.5}, {161.0, 68.5}}, label: 'shift'
+                  Button, 0x113a30c80, {{0.5, 1290.0}, {100.5, 68.0}}, identifier: 'emoji', label: '이모지'
+                  Key, 0x113a30dc0, {{101.0, 1290.0}, {100.5, 68.0}}, identifier: 'more', label: '숫자'
+                  Button, 0x113a30f00, {{201.5, 1290.0}, {101.0, 68.0}}, identifier: 'dictation', label: '받아쓰기'
+                  Key, 0x113a31040, {{302.5, 1290.0}, {426.5, 68.0}}, label: 'space'
+                  Key, 0x113a31180, {{729.0, 1290.0}, {152.0, 68.0}}, identifier: 'more', label: '숫자'
+                  Button, 0x113a312c0, {{881.0, 1290.0}, {151.5, 68.0}}, label: 'Hide keyboard'
+Path to element:
+ →Application, 0x113a5d680, pid: 45778, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x113a31400, pid: 45778, label: 'DUNE'
+  }
+)

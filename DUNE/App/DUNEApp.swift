@@ -975,15 +975,25 @@ struct DUNEApp: App {
                     if includesEffortEdit {
                         existing.rpe = update.rpe
                         existing.effortSourceRaw = update.effortSourceRaw
-                        try context.save()
                     }
+                    try PendingWorkoutReflection.promote(to: existing, in: context)
+                    if context.hasChanges { try context.save() }
                     return true
                 }
             }
             if let hkID = update.healthKitWorkoutID {
                 var query = FetchDescriptor<ExerciseRecord>(predicate: #Predicate { $0.healthKitWorkoutID == hkID })
                 query.fetchLimit = 1
-                if try !context.fetch(query).isEmpty { return true }
+                if try !context.fetch(query).isEmpty {
+                    // One HealthKit workout can contain several independent strength records.
+                    // A draft created from its archive identifies the missing sibling exactly.
+                    guard let recordID = update.recordID else { return true }
+                    var draft = FetchDescriptor<PendingWorkoutReflection>(predicate: #Predicate {
+                        $0.id == recordID && $0.healthKitWorkoutID == hkID
+                    })
+                    draft.fetchLimit = 1
+                    if try context.fetch(draft).isEmpty { return true }
+                }
             }
             // Legacy senders have neither stable identifier. Match their original start instant.
             if update.recordID == nil && update.healthKitWorkoutID == nil {
@@ -1092,6 +1102,7 @@ struct DUNEApp: App {
             }
         }
         do {
+            try PendingWorkoutReflection.promote(to: record, in: context)
             try context.save()
             AppLogger.data.debug("[WatchSync] Saved ExerciseRecord from Watch: \(update.exerciseName) with \(workoutSets.count) sets")
             return true

@@ -43,6 +43,7 @@ struct ExerciseStartView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: DS.Spacing.lg) {
                         exerciseInfoCard
+                        WorkoutNoteSection(exerciseID: exercise.id)
                         muscleSection
                         detailRow
                     }

@@ -362,6 +362,28 @@ struct StreakPeriodModelTests {
 
 @Suite("WatchConnectivityModels Codable")
 struct WatchConnectivityModelsTests {
+    @Test("Exercise note survives Watch encoding and old exercise payloads remain readable")
+    func exerciseNoteCompatibility() throws {
+        let info = WatchExerciseInfo(
+            id: "squat", name: "Squat", inputType: "setsRepsWeight",
+            defaultSets: 3, defaultReps: 8, defaultWeightKg: 60,
+            equipment: "barbell", cardioSecondaryUnit: nil,
+            exerciseNote: "Pause at the bottom"
+        )
+        let encoded = try JSONEncoder().encode(info)
+        #expect(try JSONDecoder().decode(WatchExerciseInfo.self, from: encoded).exerciseNote == "Pause at the bottom")
+
+        var legacy = try #require(JSONSerialization.jsonObject(with: encoded) as? [String: Any])
+        legacy.removeValue(forKey: "exerciseNote")
+        let legacyData = try JSONSerialization.data(withJSONObject: legacy)
+        #expect(try JSONDecoder().decode(WatchExerciseInfo.self, from: legacyData).exerciseNote == nil)
+
+        let compatible = info.withoutExerciseNote
+        #expect(compatible.exerciseNote == nil)
+        #expect(compatible.id == info.id && compatible.defaultWeightKg == info.defaultWeightKg)
+        #expect(try JSONDecoder().decode(WatchExerciseInfo.self, from: JSONEncoder().encode(compatible)).exerciseNote == nil)
+    }
+
     private func makeTemplateEntry() -> TemplateEntry {
         TemplateEntry(
             exerciseDefinitionID: "bench-press",
