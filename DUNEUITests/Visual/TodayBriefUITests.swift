@@ -34,6 +34,12 @@ final class TodayBriefUITests: SeededUITestBaseCase {
         }
     }
 
+    private func assertReadiness(_ score: String, line: UInt = #line) {
+        let label = element("today-brief-plan-readiness").label
+        // LabeledContent can expose the title and score on the same accessibility element.
+        XCTAssertEqual(label.components(separatedBy: ", ").last, score, line: line)
+    }
+
     private func capture(_ name: String) {
         if VisualAudit.isEnabled {
             VisualAudit.capture(name)
@@ -65,7 +71,7 @@ final class TodayBriefUITests: SeededUITestBaseCase {
         XCTAssertTrue(element("today-brief-evidence-date").waitForExistence(timeout: 8))
         tapRow("today-brief-planned-link")
         XCTAssertTrue(element("today-brief-plan-date").waitForExistence(timeout: 8))
-        XCTAssertEqual(element("today-brief-plan-readiness").label, "76")
+        assertReadiness("76")
         XCTAssertTrue(app.staticTexts["Lower-body strength"].firstMatch.exists)
         capture("T23-today-brief-plan")
         nativeBack()
@@ -121,7 +127,7 @@ final class TodayBriefUITests: SeededUITestBaseCase {
         capture("T21-today-brief-history")
         tapRow("today-brief-planned-link")
         XCTAssertTrue(element("today-brief-plan-date").waitForExistence(timeout: 8))
-        XCTAssertEqual(element("today-brief-plan-readiness").label, "41")
+        assertReadiness("41")
         XCTAssertTrue(app.staticTexts["Upper-body strength"].firstMatch.exists)
         XCTAssertFalse(app.staticTexts["Lower-body strength"].firstMatch.exists)
         capture("T23-today-brief-historical-plan")
