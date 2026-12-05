@@ -65,10 +65,42 @@ final class WellnessVitalSourceUITests: SeededUITestBaseCase {
                       "Measurement time must be visible in \(rowID)")
     }
 
+    private func alignSummaryRowsForCapture() {
+        let heading = element("wellness-vital-source-summary")
+        let lastRow = element("wellness-vital-source-row-sleep")
+        XCTAssertTrue(heading.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-vital-source-row-sleep", maxSwipes: 16))
+
+        let scroll = app.scrollViews.firstMatch
+        let window = app.windows.firstMatch.frame
+        let visibleScroll = scroll.frame.intersection(window)
+        let navigation = app.navigationBars.firstMatch
+        let tabBar = app.tabBars.firstMatch
+        let top = max(visibleScroll.minY, navigation.exists ? navigation.frame.maxY : visibleScroll.minY) + 8
+        let bottomBar = tabBar.exists && tabBar.frame.midY > window.midY && tabBar.frame.width > window.width / 2
+            ? tabBar.frame.minY : visibleScroll.maxY
+        let bottom = min(visibleScroll.maxY, bottomBar) - 12
+
+        for _ in 0..<6 {
+            let displacement: CGFloat
+            if lastRow.frame.maxY > bottom {
+                displacement = -min(190, lastRow.frame.maxY - bottom + 16)
+            } else if heading.frame.minY < top {
+                displacement = min(190, top - heading.frame.minY + 12)
+            } else {
+                break
+            }
+            let start = scroll.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.55))
+            start.press(forDuration: 0.1, thenDragTo: start.withOffset(CGVector(dx: 0, dy: displacement)),
+                        withVelocity: .slow, thenHoldForDuration: 0.3)
+        }
+        XCTAssertGreaterThanOrEqual(heading.frame.minY, top, "The heading must clear the navigation bar")
+        XCTAssertLessThanOrEqual(lastRow.frame.maxY, bottom, "All three rows must clear the floating tab bar")
+    }
+
     func testCurrentHRVRangeSourceAndBack() {
         navigateToWellness()
-        XCTAssertTrue(element("wellness-vital-source-summary").waitForExistence(timeout: 8))
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-vital-source-row-hrv", maxSwipes: 16))
+        alignSummaryRowsForCapture()
         addScreenshotAttachment(named: "H01-vital-source-current-Wellness-rows")
         openRange("hrv")
         XCTAssertTrue(element("vital-source-state-ready").waitForExistence(timeout: 8))
