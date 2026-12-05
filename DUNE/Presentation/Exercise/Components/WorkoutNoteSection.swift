@@ -8,6 +8,7 @@ struct WorkoutNoteSection: View {
     var record: ExerciseRecord? = nil
 
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.workoutRecordIsReadOnly) private var isReadOnly
     @State private var note = ""
     @State private var editing = false
     @State private var editingReflection = false
@@ -30,8 +31,10 @@ struct WorkoutNoteSection: View {
                         .foregroundStyle(note.isEmpty ? .secondary : .primary)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("workout-exercise-note-value")
-                    Button("Edit Exercise Note") { editing = true }
-                        .accessibilityIdentifier("workout-exercise-note-edit")
+                    if !isReadOnly {
+                        Button("Edit Exercise Note") { editing = true }
+                            .accessibilityIdentifier("workout-exercise-note-edit")
+                    }
                 }
             }
             if !displayedReflection.isEmpty || record != nil {
@@ -41,7 +44,7 @@ struct WorkoutNoteSection: View {
                         .foregroundStyle(displayedReflection.isEmpty ? .secondary : .primary)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("workout-reflection-value")
-                    if let record {
+                    if let record, !isReadOnly {
                         Button("Edit Reflection") { editingReflection = true }
                             .accessibilityIdentifier("workout-reflection-edit")
                             .sheet(isPresented: $editingReflection) {

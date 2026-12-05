@@ -17,9 +17,9 @@ enum LinkedWorkoutDetail {
 
 struct HealthKitWorkoutDetailView: View {
     let workout: WorkoutSummary
-    private let allowsTitleEditing: Bool
 
     @Environment(\.appTheme) private var theme
+    @Environment(\.workoutRecordIsReadOnly) private var isReadOnly
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var viewModel = HealthKitWorkoutDetailViewModel()
     @State private var isShowingTitleEditor = false
@@ -29,9 +29,8 @@ struct HealthKitWorkoutDetailView: View {
 
     @Query private var linkedRecords: [ExerciseRecord]
 
-    init(workout: WorkoutSummary, allowsTitleEditing: Bool = true) {
+    init(workout: WorkoutSummary) {
         self.workout = workout
-        self.allowsTitleEditing = allowsTitleEditing
         let workoutID = workout.id
         if let archiveID = workout.strengthArchive?.recordID {
             _linkedRecords = Query(filter: #Predicate<ExerciseRecord> { $0.id == archiveID || $0.healthKitWorkoutID == workoutID })
@@ -49,7 +48,7 @@ struct HealthKitWorkoutDetailView: View {
         .englishNavigationTitle(resolvedTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if allowsTitleEditing {
+            if !isReadOnly {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         editedTitle = correctedTitle ?? workout.localizedTitle

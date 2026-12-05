@@ -17,6 +17,7 @@ final class TodayTimelineHealth {
     }
 
     private(set) var sleep: [TodayTimeline.Sleep] = []
+    private(set) var sleepTotal: Double?
     private(set) var workouts: [WorkoutSummary] = []
     private(set) var status: Status = .loading
     private var completedRequest: Request?
@@ -62,8 +63,11 @@ final class TodayTimelineHealth {
         }
         #endif
 
-        guard request.canRead, HealthKitManager.shared.isAvailable else {
+        let healthKitAvailable = HealthKitManager.shared.isAvailable
+        let canReadHealth = healthKitAvailable ? request.canRead : sharedService != nil
+        guard canReadHealth else {
             sleep = []
+            sleepTotal = nil
             workouts = []
             status = .unavailable
             completedRequest = request
@@ -72,34 +76,61 @@ final class TodayTimelineHealth {
 
         status = .loading
         let actuals = WorkoutCalendarActualsModel()
-        async let stages = Self.fetchSleep(on: request.day.start, calendar: calendar, sharedService: sharedService)
-        await actuals.load(interval: request.day, unresolvedRecordIDs: request.unresolved,
-                           tombstonedIDs: request.tombstones)
+        async let stages = Self.fetchSleep(on: request.day.start, calendar: calendar,
+                                          sharedService: sharedService, canQueryHealthKit: healthKitAvailable)
+        if healthKitAvailable || ProcessInfo.processInfo.isiOSAppOnMac {
+            await actuals.load(interval: request.day, unresolvedRecordIDs: request.unresolved,
+                               tombstonedIDs: request.tombstones)
+        }
         let sleepResult = await stages
         guard !Task.isCancelled, generation == currentGeneration else { return }
-        sleep = TodayTimeline.Sleep.sessions(stages: sleepResult ?? [], on: request.day.start, calendar: calendar)
+        sleep = []
+        sleepTotal = nil
+        switch sleepResult {
+        case .sessions(let stages):
+            sleep = TodayTimeline.Sleep.sessions(stages: stages, on: request.day.start, calendar: calendar)
+        case .total(let minutes):
+            sleepTotal = minutes
+        case nil:
+            break
+        }
         workouts = actuals.workouts
-        status = sleepResult == nil || actuals.errorMessage != nil ? .partial : .loaded
+        if !healthKitAvailable && sleepTotal == nil && workouts.isEmpty {
+            status = .unavailable
+        } else {
+            status = sleepResult == nil || actuals.errorMessage != nil ? .partial : .loaded
+        }
         completedRequest = request
     }
 
+    private enum SleepRead: Sendable {
+        case sessions([SleepStage])
+        case total(Double)
+    }
+
     private nonisolated static func fetchSleep(
-        on day: Date, calendar: Calendar, sharedService: (any SharedHealthDataService)?
-    ) async -> [SleepStage]? {
-        let now = Date()
-        if let sharedService,
-           calendar.isDate(day, inSameDayAs: now) || calendar.isDateInYesterday(day) {
+        on day: Date, calendar: Calendar, sharedService: (any SharedHealthDataService)?, canQueryHealthKit: Bool
+    ) async -> SleepRead? {
+        if !canQueryHealthKit {
+            guard let snapshot = await sharedService?.fetchSnapshot() else { return nil }
+            // The Cloud mirror carries daily totals. Its synthesized stages have no measured timestamps.
+            let sample = snapshot.sleepDailyDurations.first { calendar.isDate(day, inSameDayAs: $0.date) }
+            guard let minutes = sample?.totalMinutes, (0...1_440).contains(minutes) else { return nil }
+            return .total(minutes)
+        }
+
+        if let sharedService, calendar.isDateInToday(day) || calendar.isDateInYesterday(day) {
             let snapshot = await sharedService.fetchSnapshot()
             if calendar.isDate(day, inSameDayAs: snapshot.fetchedAt) {
-                return snapshot.failedSources.contains(.todaySleepStages) ? nil : snapshot.todaySleepStages
+                return snapshot.failedSources.contains(.todaySleepStages) ? nil : .sessions(snapshot.todaySleepStages)
             }
             if let yesterday = calendar.date(byAdding: .day, value: -1, to: snapshot.fetchedAt),
                calendar.isDate(day, inSameDayAs: yesterday) {
-                return snapshot.failedSources.contains(.yesterdaySleepStages) ? nil : snapshot.yesterdaySleepStages
+                return snapshot.failedSources.contains(.yesterdaySleepStages) ? nil : .sessions(snapshot.yesterdaySleepStages)
             }
         }
         do {
-            return try await SleepQueryService(manager: .shared).fetchSleepStages(for: day)
+            return .sessions(try await SleepQueryService(manager: .shared).fetchSleepStages(for: day))
         } catch {
             return nil // The source exposes this as a partial read while retaining workouts and plans.
         }
@@ -150,7 +181,7 @@ struct TodayTimelineData<Content: View>: View {
                                                   tombstones: tombstones, revision: revision)
         let localDataPartial = store.errorMessage != nil || _records.fetchError != nil || _habitLogs.fetchError != nil
         let timeline = TodayTimeline(interval: interval, calendar: calendar, now: DashboardClock.now(),
-                                     sleep: health.sleep, records: records, workouts: health.workouts,
+                                     sleep: health.sleep, sleepTotal: health.sleepTotal, records: records, workouts: health.workouts,
                                      plan: store.plan, templates: templates, habitLogs: habitLogs, tombstones: tombstones)
         content(timeline, localDataPartial)
             .task(id: request) {

@@ -45,6 +45,7 @@ struct TodayTimeline {
     struct Row: Identifiable {
         enum Record {
             case sleep(Sleep)
+            case sleepTotal(Double)
             case workout(WorkoutCalendarActuals.Item, linkedToPlan: Bool)
             case habit(Habit)
             case plan(Plan)
@@ -66,6 +67,7 @@ struct TodayTimeline {
         calendar: Calendar,
         now: Date,
         sleep: [Sleep],
+        sleepTotal: Double? = nil,
         records: [ExerciseRecord],
         workouts: [WorkoutSummary],
         plan: WeeklyWorkoutPlan,
@@ -103,7 +105,10 @@ struct TodayTimeline {
             guard let left = $0.time, let right = $1.time, left != right else { return $0.id < $1.id }
             return left < right
         }
-        untimed = planRows + habitRows.filter { $0.time == nil }
+        let sleepTotalRows = sleepTotal.flatMap { minutes in
+            (0...1_440).contains(minutes) ? [Row(id: "sleep-total", time: nil, record: .sleepTotal(minutes))] : nil
+        } ?? []
+        untimed = sleepTotalRows + planRows + habitRows.filter { $0.time == nil }
         nextPlan = Self.nextPlan(from: plan, templates: templatesByID, day: day, now: now, calendar: calendar)
     }
 

@@ -144,6 +144,9 @@ final class TodayTimelineUITests: SeededUITestBaseCase {
         let positionBefore = workout.frame.midY
         workout.auditTap()
         XCTAssertTrue(app.scrollViews["exercise-session-detail-scroll"].firstMatch.waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["workout-exercise-note-edit"].exists)
+        XCTAssertFalse(app.buttons["workout-reflection-edit"].exists)
+        XCTAssertFalse(app.buttons["cardio-atlas-place"].exists)
         capture("T21-Today-timeline-workout-detail")
 
         let back = app.navigationBars.buttons.firstMatch
@@ -165,6 +168,8 @@ final class TodayTimelineUITests: SeededUITestBaseCase {
         element(healthID).auditTap()
         XCTAssertTrue(app.navigationBars["Walking"].waitForExistence(timeout: 8))
         XCTAssertFalse(app.buttons["healthkit-workout-edit-title"].exists)
+        XCTAssertFalse(app.buttons["watch-reflection-edit"].exists)
+        XCTAssertFalse(app.buttons["cardio-atlas-place"].exists)
         capture("W27-Today-timeline-apple-health-detail")
         app.navigationBars.buttons.firstMatch.auditTap()
         XCTAssertTrue(scroll.waitForExistence(timeout: 5))

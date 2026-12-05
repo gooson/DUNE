@@ -16,12 +16,12 @@ struct TodayTimelineTests {
     }
 
     private func snapshot(
-        day: Int = 5, now: Int = 5, sleep: [TodayTimeline.Sleep] = [],
+        day: Int = 5, now: Int = 5, sleep: [TodayTimeline.Sleep] = [], sleepTotal: Double? = nil,
         records: [ExerciseRecord] = [], workouts: [WorkoutSummary] = [], plan: WeeklyWorkoutPlan = .init(),
         habits: [HabitLog] = [], tombstones: Set<String> = []
     ) -> TodayTimeline {
         TodayTimeline(interval: calendar.dateInterval(of: .day, for: date(day))!,
-                      calendar: calendar, now: date(now, 22), sleep: sleep, records: records,
+                      calendar: calendar, now: date(now, 22), sleep: sleep, sleepTotal: sleepTotal, records: records,
                       workouts: workouts, plan: plan, templates: [], habitLogs: habits, tombstones: tombstones)
     }
 
@@ -68,6 +68,15 @@ struct TodayTimelineTests {
         let timed = snapshot(sleep: sessions).timed
         #expect(timed.compactMap(\.time) == [date(5, 7), date(5, 11)])
         #expect(Set(timed.map(\.id)).count == 2)
+    }
+
+    @Test("A mirrored sleep total with no measured interval stays untimed")
+    func showsMirroredTotalWithoutATimestamp() {
+        let timeline = snapshot(sleepTotal: 425)
+        #expect(timeline.timed.isEmpty)
+        #expect(timeline.untimed.map(\.id) == ["sleep-total"])
+        #expect(timeline.untimed.first?.time == nil)
+        #expect(snapshot(sleepTotal: .infinity).untimed.isEmpty)
     }
 
     @Test("Workouts and habits are ordered by recorded time and midnight belongs to the next day")

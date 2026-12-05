@@ -221,6 +221,9 @@ private struct TodayTimelineRowLabel: View {
                 }
                 .accessibilityElement(children: .combine)
             }
+        case .sleepTotal(let minutes):
+            Text(timelineDuration(minutes * 60))
+            Text("Daily Total")
         case .workout(let item, let linked):
             HStack(spacing: DS.Spacing.xs) {
                 if let minutes = item.durationMinutes { Text(timelineDuration(Double(minutes) * 60)) }
@@ -273,6 +276,11 @@ private struct TodayTimelineRecordView: View {
                 LabeledContent("Sleep") { Text(timelineDuration(sleep.minutes * 60)) }
                 Text("Apple Health").foregroundStyle(.secondary)
             }
+        case .sleepTotal(let minutes):
+            sourceDetail(title: "Sleep Record") {
+                Text(timelineDuration(minutes * 60)).font(.title2.bold())
+                Text("Daily Total").foregroundStyle(.secondary)
+            }
         case .habit(let habit):
             sourceDetail(title: "Habit Record") {
                 Text(habit.name).font(.title2.bold())
@@ -317,7 +325,7 @@ private struct TodayTimelineRecordView: View {
         }
     }
 
-    private func sourceDetail(title: String, @ViewBuilder content: () -> some View) -> some View {
+    private func sourceDetail(title: String, @ViewBuilder content: @escaping () -> some View) -> some View {
         ScrollView {
             StandardCard {
                 VStack(alignment: .leading, spacing: DS.Spacing.md, content: content)
@@ -337,12 +345,15 @@ private struct TodayTimelineWorkoutDestination: View {
     let item: WorkoutCalendarActuals.Item
 
     var body: some View {
-        if let record = item.record {
-            ExerciseSessionDetailView(record: record, activityType: item.activityType, displayName: item.displayName,
-                                      showHistoryLink: false)
-        } else if let workout = item.workout {
-            HealthKitWorkoutDetailView(workout: workout, allowsTitleEditing: false)
+        Group {
+            if let record = item.record {
+                ExerciseSessionDetailView(record: record, activityType: item.activityType, displayName: item.displayName,
+                                          showHistoryLink: false)
+            } else if let workout = item.workout {
+                HealthKitWorkoutDetailView(workout: workout)
+            }
         }
+        .environment(\.workoutRecordIsReadOnly, true)
     }
 }
 
@@ -350,6 +361,7 @@ private extension TodayTimeline.Row {
     var title: Text {
         switch record {
         case .sleep: Text("Sleep Ended")
+        case .sleepTotal: Text("Sleep")
         case .workout(let item, _): Text(item.displayName)
         case .habit(let item): Text(item.name)
         case .plan(let item): Text(item.title)

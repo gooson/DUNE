@@ -27,6 +27,8 @@ GROUPS = {
         "HealthQueryView|건강 정보 조회|오늘 질문·Siri|push/sheet|기간/14개 정보 유형/수치/추세/출처/보고서",
         "TodayDatePicker|날짜 선택|Today 제목|sheet|월 이동/기록 표시/선택 날짜 확인",
         "TodayHistoryView|선택 날짜 요약|날짜 선택|state|컨디션/수면/운동/오늘 복귀",
+        "TodayTimelineView|하루 타임라인|하루 기록 카드|push|선택 날짜/시간순 기록/시각 없는 계획과 합계/건강 조회 상태",
+        "TodayTimelineRecordView|하루 기록 원본|타임라인 행|push|수면 구간/습관 기록/계획 상세",
     ],
     "활동 · 분석": [
         "ActivityView|활동|탭|root|준비도/회복 지도/운동 기록",

@@ -577,3 +577,7 @@ struct WorkoutCompletedSetsSection: View {
         weightUnit.fromKg(kg).formatted(.number.precision(.fractionLength(0...1)))
     }
 }
+
+extension EnvironmentValues {
+    @Entry var workoutRecordIsReadOnly = false
+}
