@@ -580,26 +580,29 @@ class LogVerifierTests(unittest.TestCase):
     def test_result_json_rejects_input_log_and_aliases(self) -> None:
         content = (b"Test Case '-[DUNEUITests.ExampleTests testOpen]' passed\n"
                    b"Executed 1 test, with 0 failures\n")
-        with tempfile.TemporaryDirectory() as directory:
-            base = Path(directory)
-            log = base / "input.log"
-            log.write_bytes(content)
-            symlink = base / "symlink.json"
-            symlink.symlink_to(log.name)
-            hardlink = base / "hardlink.json"
-            os.link(log, hardlink)
-            for destination in (log, symlink, hardlink):
-                with self.subTest(destination=destination.name):
-                    run = subprocess.run(
-                        [sys.executable, str(VERIFIER), "--log", str(log),
-                         "--result-json", str(destination)],
-                        text=True, capture_output=True,
-                    )
-                    self.assertEqual(run.returncode, 1, run.stdout + run.stderr)
-                    self.assertIn("--result-json must refer to a different file than --log", run.stderr)
-                    self.assertEqual(log.read_bytes(), content)
-                    self.assertTrue(destination.samefile(log))
-            self.assertTrue(symlink.is_symlink())
+        for alias in ("same path", "symlink", "hard link"):
+            with self.subTest(alias=alias), tempfile.TemporaryDirectory() as directory:
+                base = Path(directory)
+                log = base / "input.log"
+                log.write_bytes(content)
+                destination = log
+                if alias == "symlink":
+                    log = base / "linked.log"
+                    log.symlink_to(destination.name)
+                elif alias == "hard link":
+                    destination = base / "linked.json"
+                    os.link(log, destination)
+                run = subprocess.run(
+                    [sys.executable, str(VERIFIER), "--log", str(log),
+                     "--result-json", str(destination)],
+                    text=True, capture_output=True,
+                )
+                self.assertEqual(run.returncode, 1, run.stdout + run.stderr)
+                self.assertIn("--result-json must refer to a different file than --log", run.stderr)
+                self.assertEqual(log.read_bytes(), content)
+                self.assertTrue(destination.samefile(log))
+                if alias == "symlink":
+                    self.assertTrue(log.is_symlink())
 
     def test_result_json_rejects_same_missing_path(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
