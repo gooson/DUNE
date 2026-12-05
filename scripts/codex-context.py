@@ -106,6 +106,10 @@ def validate(root, directory):
     for name in patches:
         if checks.file_hash(directory / name) != manifest["patches"][name]:
             raise ValueError("snapshot patch is missing or modified")
+    # Patch verification can overlap edits or a fetch moving the review base.
+    if (checks.fingerprint(root) != manifest["fingerprint"]
+            or merge_base(root, manifest["base"]) != ancestor):
+        raise ValueError("snapshot is stale; collect current changes")
     emit({"snapshot": str(directory), "status": "current", "review_passed": False})
 
 
