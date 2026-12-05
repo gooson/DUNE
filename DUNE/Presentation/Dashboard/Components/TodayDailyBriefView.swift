@@ -1,10 +1,18 @@
 import SwiftUI
 import SwiftData
 
+enum TodayHistoricalSleep {
+    case recorded(Double)
+    case noRecord
+    case noHealthAccess
+    case readFailed
+}
+
 struct TodayDailyBriefView: View {
     let day: Date
     let canReadHealth: Bool
     var revision = 0
+    var historicalSleep: TodayHistoricalSleep?
 
     @Environment(\.calendar) private var calendar
     @State private var evidence: TodayBriefEvidence?
@@ -26,13 +34,14 @@ struct TodayDailyBriefView: View {
                 if let evidence {
                     summary(evidence)
                     NavigationLink {
-                        TodayBriefEvidenceView(day: day, evidence: evidence)
+                        TodayBriefEvidenceView(day: day, evidence: evidence, historicalSleep: historicalSleep)
                     } label: {
                         CardNavigationHeader { Label("Measurement evidence", systemImage: "waveform.path.ecg") }
                     }
                     .buttonStyle(CardNavigationButtonStyle())
                     .accessibilityIdentifier("today-brief-evidence-link")
                 } else {
+                    sleepSummary(nil)
                     ProgressView()
                         .accessibilityLabel(Text("Loading measurements"))
                 }
@@ -49,10 +58,7 @@ struct TodayDailyBriefView: View {
 
     @ViewBuilder
     private func summary(_ evidence: TodayBriefEvidence) -> some View {
-        if let sleep = evidence.sleep.reading {
-            LabeledContent("Sleep", value: VitalSourceMetric.sleep.formatted(sleep.value))
-                .accessibilityIdentifier("today-brief-sleep")
-        }
+        sleepSummary(evidence.sleep.reading)
         if let rhr = evidence.restingHeartRate.reading {
             LabeledContent("Resting heart rate", value: VitalSourceMetric.rhr.formatted(rhr.value))
                 .accessibilityIdentifier("today-brief-rhr")
@@ -75,6 +81,28 @@ struct TodayDailyBriefView: View {
         } else if evidence.sleep.reading == nil && evidence.restingHeartRate.reading == nil,
                   let hrv = evidence.hrv.reading {
             LabeledContent("HRV", value: VitalSourceMetric.hrv.formatted(hrv.value))
+        }
+    }
+
+    @ViewBuilder
+    private func sleepSummary(_ reading: VitalSourceDay?) -> some View {
+        if let reading {
+            LabeledContent("Sleep", value: VitalSourceMetric.sleep.formatted(reading.value))
+                .accessibilityIdentifier(historicalSleep == nil ? "today-brief-sleep" : "today-date-sleep")
+        } else if let historicalSleep {
+            LabeledContent("Sleep") {
+                switch historicalSleep {
+                case .recorded(let minutes):
+                    Text(VitalSourceMetric.sleep.formatted(minutes))
+                case .noRecord:
+                    Text("No record").foregroundStyle(.secondary)
+                case .noHealthAccess:
+                    Text("Health data unavailable").foregroundStyle(.secondary)
+                case .readFailed:
+                    Text("Unable to load data.").foregroundStyle(.secondary)
+                }
+            }
+            .accessibilityIdentifier("today-date-sleep")
         }
     }
 
@@ -153,6 +181,7 @@ private struct TodayPlannedWorkoutLink: View {
 struct TodayBriefEvidenceView: View {
     let day: Date
     let evidence: TodayBriefEvidence
+    let historicalSleep: TodayHistoricalSleep?
 
     var body: some View {
         ScrollView {
@@ -162,7 +191,14 @@ struct TodayBriefEvidenceView: View {
                     .accessibilityIdentifier("today-brief-evidence-date")
                 StandardCard {
                     VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                        evidenceRow(.sleep, source: evidence.sleep)
+                        if evidence.sleep.reading == nil, case .recorded(let minutes) = historicalSleep {
+                            LabeledContent("Sleep", value: VitalSourceMetric.sleep.formatted(minutes))
+                            Text("Measurement sources unavailable")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        } else {
+                            evidenceRow(.sleep, source: evidence.sleep)
+                        }
                         if let comparison = evidence.sleepComparison {
                             let average = VitalSourceMetric.sleep.formatted(comparison.averageMinutes)
                             Text("Previous 14 days · Average \(average)")

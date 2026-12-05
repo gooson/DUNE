@@ -34,8 +34,8 @@ SwiftUI View와 인라인 프레젠테이션 **115개**를 화면 단위로 대�
 | T19 | 건강 정보 조회 | 오늘 질문·Siri | push/sheet | 정보 유형·기간·한 열 결과 | 넓은 시트·보조 탐색 | 접힘 한 열·펼침 확장 | `DUNE/Presentation/HealthQuery/HealthQueryView.swift:4` |
 | T20 | 날짜 선택 | Today 제목 | sheet | 달력·선택한 날짜 보기 | 월별 달력 시트 | 접힘·펼침 공통 달력 | `DUNE/Presentation/Dashboard/TodayDatePicker.swift:4` |
 | T21 | 선택 날짜 요약 | 날짜 선택 | root state | 컨디션·수면·브리핑·운동 | 같은 탭의 요약·상세 | 날짜 유지·폭에 맞춘 행 | `DUNE/Presentation/Dashboard/TodayHistoryView.swift:4` |
-| T22 | 측정 근거 | Today 브리핑 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/Components/TodayDailyBriefView.swift:153` |
-| T23 | 예정 운동 | Today 브리핑/측정 근거 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/Components/TodayDailyBriefView.swift:237` |
+| T22 | 측정 근거 | Today 브리핑 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/Components/TodayDailyBriefView.swift:181` |
+| T23 | 예정 운동 | Today 브리핑/측정 근거 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/Components/TodayDailyBriefView.swift:273` |
 
 ## 활동 · 분석 (20)
 
