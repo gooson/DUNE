@@ -194,4 +194,6 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    returncode = main()
+    # Translate subprocess signal statuses at the CLI boundary for shell callers.
+    sys.exit(128 - returncode if returncode < 0 else returncode)
