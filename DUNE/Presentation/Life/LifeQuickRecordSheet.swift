@@ -11,6 +11,7 @@ struct LifeQuickRecordSheet: View {
     @State private var result: Result
     @State private var entryMode: EntryMode = .add
     @State private var amountInput = ""
+    @FocusState private var isAmountFocused: Bool
     @State private var validationError: String?
     @State private var isSaving = false
 
@@ -36,51 +37,60 @@ struct LifeQuickRecordSheet: View {
 
     var body: some View {
         NavigationStack {
-            Form {
-                Section {
-                    hero
-                        .listRowInsets(EdgeInsets(top: DS.Spacing.sm, leading: DS.Spacing.lg, bottom: DS.Spacing.sm, trailing: DS.Spacing.lg))
-                        .listRowBackground(Color.clear)
-                }
-
-                if earliestDate <= latestDate {
-                    Section("Record Date") {
-                        DatePicker("Date", selection: $selectedDate, in: earliestDate...latestDate, displayedComponents: .date)
-                            .accessibilityIdentifier("life-quick-record-date")
+            ScrollViewReader { scroll in
+                Form {
+                    Section {
+                        hero
+                            .listRowInsets(EdgeInsets(top: DS.Spacing.sm, leading: DS.Spacing.lg, bottom: DS.Spacing.sm, trailing: DS.Spacing.lg))
+                            .listRowBackground(Color.clear)
                     }
-                    Section("Record") {
-                        Picker("Result", selection: $result) {
-                            Text(habit.habitType == .check ? "Done" : "Record amount").tag(Result.done)
-                            if habit.habitType == .check {
-                                Text("Did not do").tag(Result.notDone)
+
+                    if earliestDate <= latestDate {
+                        Section("Record Date") {
+                            DatePicker("Date", selection: $selectedDate, in: earliestDate...latestDate, displayedComponents: .date)
+                                .accessibilityIdentifier("life-quick-record-date")
+                        }
+                        Section("Record") {
+                            Picker("Result", selection: $result) {
+                                Text(habit.habitType == .check ? "Done" : "Record amount").tag(Result.done)
+                                if habit.habitType == .check {
+                                    Text("Did not do").tag(Result.notDone)
+                                }
+                                Text("Not recorded").tag(Result.unrecorded)
                             }
-                            Text("Not recorded").tag(Result.unrecorded)
-                        }
-                        .pickerStyle(.segmented)
-                        .accessibilityIdentifier("life-quick-record-result")
+                            .pickerStyle(.segmented)
+                            .accessibilityIdentifier("life-quick-record-result")
 
-                        if habit.habitType != .check, result == .done {
-                            amountSection
+                            if habit.habitType != .check, result == .done {
+                                amountSection
+                            }
+                        }
+                    } else {
+                        Section {
+                            Text("This habit has no dates available yet.")
+                                .foregroundStyle(.secondary)
                         }
                     }
-                } else {
-                    Section {
-                        Text("This habit has no dates available yet.")
-                            .foregroundStyle(.secondary)
+
+                    if let validationError {
+                        Section {
+                            Text(validationError)
+                                .font(.caption)
+                                .foregroundStyle(DS.Color.negative)
+                                .accessibilityIdentifier("life-quick-record-error")
+                        }
                     }
                 }
-
-                if let validationError {
-                    Section {
-                        Text(validationError)
-                            .font(.caption)
-                            .foregroundStyle(DS.Color.negative)
-                            .accessibilityIdentifier("life-quick-record-error")
+                .scrollContentBackground(.hidden)
+                .background { SheetWaveBackground() }
+                .onChange(of: isAmountFocused) { _, focused in
+                    if focused {
+                        withAnimation(DS.Animation.standard) {
+                            scroll.scrollTo(RecordField.amount, anchor: .center)
+                        }
                     }
                 }
             }
-            .scrollContentBackground(.hidden)
-            .background { SheetWaveBackground() }
             .englishNavigationTitle("Quick Record")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -143,6 +153,7 @@ struct LifeQuickRecordSheet: View {
         HStack {
             TextField(entryMode == .add ? "Amount to add" : "Daily total", text: $amountInput)
                 .keyboardType(.decimalPad)
+                .focused($isAmountFocused)
                 .accessibilityIdentifier("life-quick-record-amount")
             if habit.habitType == .duration {
                 Text("min").foregroundStyle(.secondary)
@@ -150,6 +161,7 @@ struct LifeQuickRecordSheet: View {
                 Text(unit).foregroundStyle(.secondary)
             }
         }
+        .id(RecordField.amount)
         if entryMode == .add {
             Text("The amount is added to this day's total.")
                 .font(.caption)
@@ -255,6 +267,8 @@ struct LifeQuickRecordSheet: View {
             validationError = String(localized: "Could not save this record")
         }
     }
+
+    private enum RecordField: Hashable { case amount }
 
     private enum Result: Hashable {
         case done

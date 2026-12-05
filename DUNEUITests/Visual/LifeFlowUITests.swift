@@ -132,7 +132,18 @@ final class LifeFlowUITests: SeededUITestBaseCase {
         app.typeText("20.5")
         XCTAssertEqual(amount.value as? String, "20.5")
         capture("L01-Life-journal-duration-edit")
-        save.auditTap()
+        if save.isHittable {
+            save.auditTap()
+        } else {
+            // The floating keypad can make XCTest reject the visible toolbar's hit point.
+            let window = app.windows.firstMatch
+            let frame = window.frame
+            let target = CGPoint(x: save.frame.midX, y: save.frame.midY)
+            XCTAssertTrue(save.exists && !save.frame.isEmpty && frame.contains(target))
+            window.coordinate(withNormalizedOffset: .zero)
+                .withOffset(CGVector(dx: target.x - frame.minX, dy: target.y - frame.minY))
+                .auditTap()
+        }
         XCTAssertTrue(element("life-quick-record-hero").waitForNonExistence(timeout: 5))
         capture("L01-Life-journal-duration-saved")
 
