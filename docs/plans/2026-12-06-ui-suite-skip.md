@@ -3,7 +3,7 @@ topic: ui-suite-skip
 tags: [testing, ui-runner, test-selection]
 date: 2026-12-06
 category: plan
-status: approved
+status: implemented
 confidence: high
 related_solutions: [2026-12-05-ui-cli-skip-preflight]
 related_brainstorms: []
