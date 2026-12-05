@@ -3,6 +3,7 @@
 
 import json
 from pathlib import Path
+import signal
 import subprocess
 import sys
 import tempfile
@@ -65,6 +66,26 @@ class CodexCheckTests(unittest.TestCase):
         logs = list((self.root / ".codex-checks").glob("*.log"))
         self.assertEqual(len(logs), 2)
         self.assertTrue(any("failure detail" in log.read_text() for log in logs))
+
+    def test_signaled_child_reports_shell_status_and_keeps_failed_receipt(self):
+        store = self.root / ".codex-checks"
+        for child_signal in (signal.SIGTERM, signal.SIGKILL):
+            with self.subTest(child_signal=child_signal.name):
+                self.assertEqual(self.helper("run").returncode, 0)
+                command = [
+                    sys.executable, "-c",
+                    "import os, signal, sys; print('before signal', flush=True); "
+                    "os.kill(os.getpid(), getattr(signal, sys.argv[1]))",
+                    child_signal.name,
+                ]
+                result = self.helper("run", command=command)
+                receipt = json.loads(next(store.glob("*.json")).read_text())
+                self.assertEqual(receipt["status"], "failed")
+                self.assertEqual(receipt["exit_code"], -child_signal)
+                self.assertIn("before signal", (store / receipt["log"]).read_text())
+                self.assertIn("before signal", result.stderr)
+                self.assertNotEqual(self.helper("check").returncode, 0)
+                self.assertEqual(result.returncode, 128 + child_signal)
 
     def test_non_object_receipt_is_reported_invalid(self):
         self.assertEqual(self.helper("run").returncode, 0)
