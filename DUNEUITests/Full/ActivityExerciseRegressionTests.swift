@@ -478,7 +478,7 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
             app.scrollViews[AXID.healthkitWorkoutDetailScreen].firstMatch
         ]
         if let scroll = containers.first(where: { $0.exists && $0.isHittable }) {
-            return app.revealFullyVisible(identifier, in: scroll, maxMoves: maxSwipes)
+            return app.revealFullyVisible(identifier, in: scroll, maxMoves: maxSwipes, avoidingKeyboard: true)
         }
         return app.scrollToHittableElementIfNeeded(identifier, maxSwipes: maxSwipes)
     }
