@@ -226,6 +226,41 @@ class CleanupDerivedDataTests(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 0 if target == self.worktree else 1)
 
+    def test_cli_preserves_newline_in_git_worktree_paths(self):
+        linked = self.root / "linked worktree\r\n"
+        self.git("-C", str(self.main), "worktree", "add", "--detach", str(linked), "HEAD")
+        # XML newline normalization would change the literal CR in WorkspacePath.
+        owned = self.cache("linked-owned", linked / "DUNE.xcodeproj", binary=True)
+        other = self.cache("other-owned", self.other / "DUNE.xcodeproj")
+        command = [
+            "python3", str(SCRIPT), "--worktree", str(linked),
+            "--derived-data-root", str(self.cache_root),
+        ]
+
+        dry_run = subprocess.run(command, capture_output=True, text=True)
+        self.assertEqual(dry_run.returncode, 0, dry_run.stderr)
+        self.assertIn("1 matched, 0 deleted", dry_run.stdout)
+        self.assertTrue(owned.exists())
+
+        apply = subprocess.run([*command, "--apply"], capture_output=True, text=True)
+        self.assertEqual(apply.returncode, 0, apply.stderr)
+        self.assertIn("1 matched, 1 deleted", apply.stdout)
+        self.assertFalse(owned.exists())
+        self.assertTrue((other / "Build/product").exists())
+
+    def test_cli_protects_primary_checkout_with_newline_in_path(self):
+        main = self.root / "main with\nnewline"
+        self.git("init", "-q", str(main))
+        owned = self.cache("newline-main-owned", main / "DUNE.xcodeproj")
+        result = subprocess.run(
+            ["python3", str(SCRIPT), "--worktree", str(main),
+             "--derived-data-root", str(self.cache_root), "--apply"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("Primary checkout is protected", result.stderr)
+        self.assertTrue((owned / "Build/product").exists())
+
     def test_replacement_after_final_inspection_is_preserved_in_recovery_directory(self):
         owned = self.cache("owned", self.worktree / "DUNE.xcodeproj")
         rename = Path.rename
