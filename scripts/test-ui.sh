@@ -184,9 +184,21 @@ if [[ ! -f "$PLAN_FILE" ]]; then
     echo "Unknown UI test plan: $TEST_PLAN" >&2
     exit 2
 fi
+SMOKE_ONLY=()
+if [[ "$SMOKE_MODE" -eq 1 ]]; then
+    SMOKE_ONLY=(
+        DUNEUITests/DashboardSmokeTests
+        DUNEUITests/ActivitySmokeTests
+        DUNEUITests/WellnessSmokeTests/testWellnessTabLoads
+        DUNEUITests/LifeSmokeTests
+    )
+fi
 PLAN_CHECK=(python3 "$TEST_VERIFY" --check-plan "$PLAN_FILE")
 for target in ${ONLY_TESTING[@]+"${ONLY_TESTING[@]}"}; do
     PLAN_CHECK+=(--only "$target")
+done
+for target in ${SMOKE_ONLY[@]+"${SMOKE_ONLY[@]}"}; do
+    PLAN_CHECK+=(--smoke-only "$target")
 done
 "${PLAN_CHECK[@]}"
 
@@ -318,12 +330,6 @@ if [[ "$TEST_PLAN" == "DUNEUITests-DesignCapture" ]]; then
 fi
 
 if [[ "$SMOKE_MODE" -eq 1 ]]; then
-    SMOKE_ONLY=(
-        DUNEUITests/DashboardSmokeTests
-        DUNEUITests/ActivitySmokeTests
-        DUNEUITests/WellnessSmokeTests/testWellnessTabLoads
-        DUNEUITests/LifeSmokeTests
-    )
     SMOKE_SKIP=(
         DUNEUITests/ActivitySmokeTests/testPullToRefreshShowsWaveIndicator
         DUNEUITests/LifeSmokeTests/testWeeklyFrequencyShowsStepper

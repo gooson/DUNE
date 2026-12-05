@@ -638,7 +638,7 @@ class RunnerIntegrationTests(unittest.TestCase):
         self.assertEqual(build_calls, [])
         self.assertEqual(simctl_calls, ["simctl list devices available -j"])
 
-    def test_empty_default_plan_stops_both_runners_before_simulator_access(self) -> None:
+    def test_default_and_smoke_plan_preflight_controls_simulator_access(self) -> None:
         for runner, target in ((RUNNER, "DUNEUITests"), (WATCH_RUNNER, "DUNEWatchUITests")):
             with self.subTest(runner=runner.name), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
@@ -655,6 +655,18 @@ class RunnerIntegrationTests(unittest.TestCase):
                 (plan_root / f"{target}-Full.xctestplan").write_text(json.dumps({
                     "testTargets": [{"target": {"name": target}, "selectedTests": []}],
                 }))
+                smoke_suite = "DashboardSmokeTests" if runner == RUNNER else "WatchHomeSmokeTests"
+                (plan_root / f"{target}-PR.xctestplan").write_text(json.dumps({
+                    "testTargets": [{"target": {"name": target}, "selectedTests": ["OtherTests"]}],
+                }))
+                (plan_root / "FixtureTests.swift").write_text(
+                    f"final class {smoke_suite}: XCTestCase {{\n"
+                    "    func testSmoke() {}\n"
+                    "}\n"
+                    "final class OtherTests: XCTestCase {\n"
+                    "    func testOther() {}\n"
+                    "}\n"
+                )
                 calls = root / "simulator-calls"
                 xcrun = fake_bin / "xcrun"
                 xcrun.write_text('#!/bin/sh\nprintf "%s\\n" "$*" >> "$SIMULATOR_CALLS"\nexit 1\n')
@@ -662,12 +674,25 @@ class RunnerIntegrationTests(unittest.TestCase):
                 env = {**os.environ, "PATH": str(fake_bin) + os.pathsep + os.environ["PATH"],
                        "DUNE_UI_WATCHDOG_ACTIVE": "1", "DUNE_SIM_TEST_LOCK_FD": "fixture",
                        "SIMULATOR_CALLS": str(calls)}
-                run = subprocess.run(["bash", str(fixture_runner), "--no-regen", "--log-file",
-                                      str(root / "output.log")], cwd=root, env=env, text=True,
-                                     capture_output=True, timeout=10)
-                self.assertFalse(calls.exists(), run.stderr)
-                self.assertEqual(run.returncode, 1, run.stderr)
-                self.assertIn(f"test plan {target}-Full excludes requested selector {target}", run.stderr)
+                (plan_root / "PartialSmoke.xctestplan").write_text(json.dumps({
+                    "testTargets": [{"target": {"name": target}, "selectedTests": [smoke_suite]}],
+                }))
+                cases = (
+                    ([], f"test plan {target}-Full excludes requested selector {target}"),
+                    (["--smoke"], f"test plan {target}-PR excludes all requested smoke tests"),
+                    (["--smoke", "--test-plan", "PartialSmoke"], None),
+                )
+                for args, error in cases:
+                    with self.subTest(args=args):
+                        run = subprocess.run(["bash", str(fixture_runner), "--no-regen", "--log-file",
+                                              str(root / "output.log"), *args], cwd=root, env=env,
+                                             text=True, capture_output=True, timeout=10)
+                        if error is None:
+                            self.assertTrue(calls.exists(), run.stderr)
+                        else:
+                            self.assertFalse(calls.exists(), run.stderr)
+                            self.assertEqual(run.returncode, 1, run.stderr)
+                            self.assertIn(error, run.stderr)
 
     def test_preflight_failure_invalidates_old_receipt_for_both_runners(self) -> None:
         for runner, target in ((RUNNER, "DUNEUITests"), (WATCH_RUNNER, "DUNEWatchUITests")):
