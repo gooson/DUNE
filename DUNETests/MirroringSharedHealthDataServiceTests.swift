@@ -92,11 +92,14 @@ struct MirroringSharedHealthDataServiceTests {
         let snapshot = makeSnapshot(fetchedAt: Date(timeIntervalSince1970: 1_700_000_000))
         let base = MockBaseSharedHealthDataService(snapshot: snapshot)
         let syncEnabled = Mutex(false)
-        let service = DUNEApp.makeSharedHealthDataService(
+        let runtimeService = DUNEApp.makeSharedHealthDataService(
             modelContainer: container, healthKitAvailable: true, useSeededMirror: false,
             liveService: base, isCloudSyncEnabled: { syncEnabled.withLock { $0 } }
         )
-        #expect(await service.fetchSnapshot().fetchedAt == snapshot.fetchedAt)
+        let service = try #require(runtimeService as? MirroringSharedHealthDataService)
+        let offFetch = await service.fetchSnapshotWithMirrorWrite()
+        #expect(offFetch.snapshot.fetchedAt == snapshot.fetchedAt)
+        #expect(offFetch.mirrorWrite == nil)
         await service.invalidateCache()
         #expect(await base.invalidateCacheCallCount == 1)
         let descriptor = FetchDescriptor<HealthSnapshotMirrorRecord>()
@@ -107,20 +110,19 @@ struct MirroringSharedHealthDataServiceTests {
         syncEnabled.withLock { $0 = true }
         let onDate = snapshot.fetchedAt.addingTimeInterval(60)
         await base.setSnapshot(makeSnapshot(fetchedAt: onDate))
-        #expect(await service.fetchSnapshot().fetchedAt == onDate)
-        // Snapshot fetch returns before the utility-priority write. Leave room
-        // for that work to run alongside the rest of the hosted test suite.
-        let deadline = ContinuousClock.now + .seconds(15)
-        while try ModelContext(container).fetchCount(descriptor) == 1 && ContinuousClock.now < deadline {
-            try await Task.sleep(for: .milliseconds(100))
-        }
+        let onFetch = await service.fetchSnapshotWithMirrorWrite()
+        #expect(onFetch.snapshot.fetchedAt == onDate)
+        let mirrorWrite = try #require(onFetch.mirrorWrite)
+        await mirrorWrite.value
         let onDates = try ModelContext(container).fetch(descriptor).map(\.fetchedAt)
         try #require(Set(onDates) == [existing.fetchedAt, onDate])
 
         syncEnabled.withLock { $0 = false }
         let later = onDate.addingTimeInterval(60)
         await base.setSnapshot(makeSnapshot(fetchedAt: later))
-        #expect(await service.fetchSnapshot().fetchedAt == later)
+        let laterFetch = await service.fetchSnapshotWithMirrorWrite()
+        #expect(laterFetch.snapshot.fetchedAt == later)
+        #expect(laterFetch.mirrorWrite == nil)
         #expect(try ModelContext(container).fetchCount(descriptor) == 2)
     }
 
