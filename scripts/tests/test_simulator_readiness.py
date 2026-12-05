@@ -1,9 +1,18 @@
 """Reject false-positive bootstatus and Xcode's null-runtime destinations."""
 
+from contextlib import redirect_stderr, redirect_stdout
 import copy
+import errno
 import importlib.util
+from io import StringIO
+import json
 from pathlib import Path
+import re
+import runpy
+import subprocess
+import sys
 import unittest
+from unittest.mock import Mock, patch
 
 SPEC = importlib.util.spec_from_file_location(
     "simulator_readiness", Path(__file__).resolve().parents[1] / "lib/verify-simulator-ready.py")
@@ -110,6 +119,96 @@ class SimulatorReadinessTests(unittest.TestCase):
             self.validate(devices=duplicate)
         with self.assertRaisesRegex(ValueError, "not for iOS"):
             self.validate(platform="iOS")
+
+
+class SimulatorReadinessCLITests(unittest.TestCase):
+    def setUp(self):
+        self.runtime = "com.apple.CoreSimulator.SimRuntime.watchOS-27-0"
+        self.destinations = (
+            "Available destinations:\n"
+            "{ platform:watchOS Simulator, arch:arm64, id:owned-watch, OS:27.0, name:Owned Watch }")
+        self.commands = [
+            ["xcrun", "simctl", "list", "devices", "--json"],
+            ["xcrun", "simctl", "list", "runtimes", "--json"],
+            ["xcodebuild", "-showdestinations", "-project", "DUNE.xcodeproj",
+             "-scheme", "DUNEWatchTests"],
+        ]
+
+    def successful_commands(self):
+        return [
+            Mock(stdout=json.dumps({"devices": {self.runtime: [
+                {"udid": "owned-watch", "state": "Booted", "isAvailable": True}]}})),
+            Mock(stdout=json.dumps({"runtimes": [
+                {"identifier": self.runtime, "version": "27.0", "isAvailable": True}]})),
+            Mock(stdout=self.destinations, stderr="Xcode warning"),
+        ]
+
+    def run_cli(self, responses, status):
+        argv = [str(SPEC.origin), "--udid", "owned-watch", "--platform", "watchOS",
+                "--project", "DUNE.xcodeproj", "--scheme", "DUNEWatchTests"]
+        stdout, stderr = StringIO(), StringIO()
+        with patch.object(sys, "argv", argv), patch.object(subprocess, "run", side_effect=responses) as run:
+            with redirect_stdout(stdout), redirect_stderr(stderr), self.assertRaises(SystemExit) as exit:
+                runpy.run_path(SPEC.origin, run_name="__main__")
+        self.assertEqual(exit.exception.code, status)
+        self.assertEqual([call.args[0] for call in run.call_args_list], self.commands[:len(responses)])
+        self.assertTrue(all(call.kwargs["timeout"] == 30 for call in run.call_args_list))
+        return stdout.getvalue(), stderr.getvalue()
+
+    def test_reports_stderr_at_each_failed_command(self):
+        for index, command in enumerate(self.commands):
+            with self.subTest(command=command):
+                failure = subprocess.CalledProcessError(
+                    42, command, output="partial data", stderr="Tool error\nDetails from the tool\n")
+                stdout, stderr = self.run_cli(self.successful_commands()[:index] + [failure], 2)
+                self.assertEqual(stdout, "")
+                self.assertIn(str(command), stderr)
+                self.assertIn("exit status 42", stderr)
+                self.assertIn("  | Tool error\n  | Details from the tool\n", stderr)
+                self.assertNotIn("partial data", stderr)
+
+    def test_prefers_bounded_tail_of_long_stderr(self):
+        failure = subprocess.CalledProcessError(
+            1, self.commands[0], stderr="omitted start" + "x" * 3000 + "\nConnection refused")
+        _, stderr = self.run_cli([failure], 2)
+        self.assertIn("  | …", stderr)
+        self.assertIn("  | Connection refused", stderr)
+        self.assertNotIn("omitted start", stderr)
+        self.assertLess(len(stderr), 2300)
+
+    def test_escapes_terminal_controls_in_stderr(self):
+        failure = subprocess.CalledProcessError(
+            1, self.commands[0], stderr="Before\r\x1b[2KError\x08\x9b0m")
+        _, stderr = self.run_cli([failure], 2)
+        self.assertIn("  | Before\n  | \\x1b[2KError\\x08\\x9b0m\n", stderr)
+        self.assertIsNone(re.search(r"[\x08\x1b\x9b]", stderr))
+
+    def test_reports_timeout_with_partial_non_utf8_stderr(self):
+        failure = subprocess.TimeoutExpired(
+            self.commands[0], 30, stderr=b"Service still starting\nPartial: \xff")
+        stdout, stderr = self.run_cli([failure], 2)
+        self.assertEqual(stdout, "")
+        self.assertIn("timed out after 30 seconds", stderr)
+        self.assertIn("  | Service still starting\n  | Partial: �", stderr)
+
+    def test_reports_command_failure_without_stderr(self):
+        _, stderr = self.run_cli([subprocess.CalledProcessError(1, self.commands[0])], 2)
+        self.assertIn("exit status 1", stderr)
+        self.assertEqual(len(stderr.splitlines()), 1)
+
+    def test_reports_missing_executable_without_traceback(self):
+        _, stderr = self.run_cli([FileNotFoundError(errno.ENOENT, "No such file or directory", "xcrun")], 2)
+        self.assertTrue(stderr.startswith("Simulator readiness failed: "))
+        self.assertIn("No such file or directory: 'xcrun'", stderr)
+        self.assertNotIn("Traceback", stderr)
+
+    def test_success_emits_only_readiness_json(self):
+        stdout, stderr = self.run_cli(self.successful_commands(), 0)
+        self.assertEqual(stderr, "")
+        self.assertTrue(stdout.startswith("Simulator readiness: "))
+        result = json.loads(stdout.removeprefix("Simulator readiness: "))
+        self.assertEqual(result, {"udid": "owned-watch", "runtime": self.runtime,
+                                  "version": "27.0", "state": "Booted", "architecture": "arm64"})
 
 
 if __name__ == "__main__":

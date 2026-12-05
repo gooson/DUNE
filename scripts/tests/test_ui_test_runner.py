@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import shlex
+import shutil
 import hashlib
 import json
 import os
@@ -264,11 +265,51 @@ class LogVerifierTests(unittest.TestCase):
             return subprocess.run([sys.executable, str(VERIFIER), "--log", str(path), *args],
                                   text=True, capture_output=True)
 
+    def test_whole_target_plan_requires_eligible_tests(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            plan = root / "Fixture.xctestplan"
+            (root / "Fixture.swift").write_text(
+                "final class FixtureTests: XCTestCase {\n"
+                "    func testOpen() {}\n"
+                "    func testClose() {}\n"
+                "}\n"
+            )
+            for target, other in (("DUNEUITests", "DUNEWatchUITests"),
+                                  ("DUNEWatchUITests", "DUNEUITests")):
+                command = [sys.executable, str(VERIFIER), "--check-plan", str(plan), "--target", target]
+                for requested in ([], ["--only", target]):
+                    cases = [
+                        ([], "does not contain target"),
+                        ([{}], None),
+                        ([{"selectedTests": []}], "excludes requested selector"),
+                        ([{"selectedTests": ["MissingTests"]}], "excludes requested selector"),
+                        ([{"selectedTests": ["FixtureTests/testOpen()"],
+                           "skippedTests": ["FixtureTests/testOpen"]}], "excludes requested selector"),
+                        ([{"skippedTests": ["FixtureTests"]}], "excludes requested selector"),
+                        ([{"skippedTests": ["FixtureTests/testOpen"]}], None),
+                        ([{"selectedTests": ["FixtureTests/testOpen"], "skippedTests": ["FixtureTests"]},
+                          {"selectedTests": ["FixtureTests/testClose()"]}], None),
+                        ([{"selectedTests": ["FixtureTests/testOpen"], "skippedTests": ["FixtureTests/testOpen"]},
+                          {"selectedTests": ["FixtureTests/testClose"], "skippedTests": ["FixtureTests/testClose"]}],
+                         "excludes requested selector"),
+                    ]
+                    for filters, error in cases:
+                        with self.subTest(target=target, requested=requested, filters=filters):
+                            entries = [{"target": {"name": other}}]
+                            entries.extend({"target": {"name": target}, **entry} for entry in filters)
+                            plan.write_text(json.dumps({"testTargets": entries}))
+                            run = subprocess.run(command + requested, text=True, capture_output=True)
+                            self.assertEqual(run.returncode, int(error is not None), run.stderr)
+                            if error:
+                                self.assertIn(error, run.stderr)
+                                self.assertIn(target, run.stderr)
+
     def test_plan_validation_requires_xctest_method_signature(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             plan = root / "Fixture.xctestplan"
-            plan.write_text("{}")
+            plan.write_text(json.dumps({"testTargets": [{"target": {"name": "DUNEUITests"}}]}))
             (root / "Fixture.swift").write_text(
                 "final class FixtureTests: XCTestCase {\n"
                 "    func testExample() async throws -> Void {}\n"
@@ -307,7 +348,7 @@ class LogVerifierTests(unittest.TestCase):
                     (["FixtureTests/testOpen"], [], "/FixtureTests/testClose", 0),
                     ([], ["FixtureTests"], "/FixtureTests", 0),
                     ([], ["FixtureTests"], "/FixtureTests/testOpen", 0),
-                    (["FixtureTests"], [], "", 0),
+                    (["FixtureTests"], [], "", 1),
                 ):
                     with self.subTest(target=target, skipped=skipped, other_skipped=other_skipped,
                                       suffix=suffix):
@@ -596,6 +637,87 @@ class RunnerIntegrationTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2, result.stderr)
         self.assertEqual(build_calls, [])
         self.assertEqual(simctl_calls, ["simctl list devices available -j"])
+
+    def test_default_and_smoke_plan_preflight_controls_simulator_access(self) -> None:
+        for runner, target in ((RUNNER, "DUNEUITests"), (WATCH_RUNNER, "DUNEWatchUITests")):
+            with self.subTest(runner=runner.name), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                fake_bin = fake_runner_tools(root)
+                fixture_runner = root / "scripts" / runner.name
+                shutil.copytree(ROOT / "scripts/lib", root / "scripts/lib")
+                shutil.copy2(runner, fixture_runner)
+                (root / "DUNE/DUNE.xcodeproj").mkdir(parents=True)
+                xcodebuild = fake_bin / "xcodebuild"
+                xcodebuild.write_text("#!/bin/sh\nexit 1\n")
+                xcodebuild.chmod(0o755)
+                plan_root = root / target
+                plan_root.mkdir()
+                (plan_root / f"{target}-Full.xctestplan").write_text(json.dumps({
+                    "testTargets": [{"target": {"name": target}, "selectedTests": []}],
+                }))
+                smoke_suite = "DashboardSmokeTests" if runner == RUNNER else "WatchHomeSmokeTests"
+                (plan_root / f"{target}-PR.xctestplan").write_text(json.dumps({
+                    "testTargets": [{"target": {"name": target}, "selectedTests": ["OtherTests"]}],
+                }))
+                (plan_root / "FixtureTests.swift").write_text(
+                    f"final class {smoke_suite}: XCTestCase {{\n"
+                    "    func testSmoke() {}\n"
+                    "}\n"
+                    "final class OtherTests: XCTestCase {\n"
+                    "    func testOther() {}\n"
+                    "}\n"
+                )
+                calls = root / "simulator-calls"
+                xcrun = fake_bin / "xcrun"
+                xcrun.write_text('#!/bin/sh\nprintf "%s\\n" "$*" >> "$SIMULATOR_CALLS"\nexit 1\n')
+                xcrun.chmod(0o755)
+                env = {**os.environ, "PATH": str(fake_bin) + os.pathsep + os.environ["PATH"],
+                       "DUNE_UI_WATCHDOG_ACTIVE": "1", "DUNE_SIM_TEST_LOCK_FD": "fixture",
+                       "SIMULATOR_CALLS": str(calls)}
+                (plan_root / "PartialSmoke.xctestplan").write_text(json.dumps({
+                    "testTargets": [{"target": {"name": target}, "selectedTests": [smoke_suite]}],
+                }))
+                smoke = f"{target}/{smoke_suite}"
+                fixture_plan = ["--test-plan", "PartialSmoke"]
+                no_cases = "skip selectors exclude all requested tests"
+                cases = [
+                    ([], f"test plan {target}-Full excludes requested selector {target}"),
+                    (["--smoke"], f"test plan {target}-PR excludes all requested smoke tests"),
+                    (["--smoke", *fixture_plan], None),
+                    ([*fixture_plan, "--skip-testing", target], no_cases),
+                    (["--smoke", *fixture_plan, "--skip-testing", smoke], no_cases),
+                    ([*fixture_plan, "--only-testing", smoke, "--skip-testing", f"{smoke}/testSmoke"], no_cases),
+                    ([*fixture_plan, "--skip-testing", f"{target}/OtherTests"], None),
+                ]
+                if runner == RUNNER:
+                    automatic_skip = f"{target}/ActivitySmokeTests/testPullToRefreshShowsWaveIndicator"
+                    (plan_root / "DefaultSkip.xctestplan").write_text(json.dumps({
+                        "testTargets": [{"target": {"name": target},
+                                         "selectedTests": ["ActivitySmokeTests", smoke_suite]}],
+                    }))
+                    (plan_root / "ActivitySmokeTests.swift").write_text(
+                        "final class ActivitySmokeTests: XCTestCase {\n"
+                        "    func testPullToRefreshShowsWaveIndicator() {}\n"
+                        "}\n"
+                    )
+                    smoke_plan = ["--smoke", "--test-plan", "DefaultSkip",
+                                  "--skip-testing", smoke]
+                    cases.extend([
+                        (smoke_plan, no_cases),
+                        ([*smoke_plan, "--only-testing", automatic_skip], None),
+                    ])
+                for args, error in cases:
+                    with self.subTest(args=args):
+                        calls.unlink(missing_ok=True)
+                        run = subprocess.run(["bash", str(fixture_runner), "--no-regen", "--log-file",
+                                              str(root / "output.log"), *args], cwd=root, env=env,
+                                             text=True, capture_output=True, timeout=10)
+                        if error is None:
+                            self.assertTrue(calls.exists(), run.stderr)
+                        else:
+                            self.assertFalse(calls.exists(), run.stderr)
+                            self.assertEqual(run.returncode, 1, run.stderr)
+                            self.assertIn(error, run.stderr)
 
     def test_preflight_failure_invalidates_old_receipt_for_both_runners(self) -> None:
         for runner, target in ((RUNNER, "DUNEUITests"), (WATCH_RUNNER, "DUNEWatchUITests")):

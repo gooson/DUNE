@@ -12,20 +12,24 @@ struct ConditionScoreDetailView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.appTheme) private var theme
 
-    init(score: ConditionScore, scoreRefreshService: ScoreRefreshService? = nil, initialPeriod: TimePeriod = .week) {
+    init(score: ConditionScore, scoreRefreshService: ScoreRefreshService? = nil, initialPeriod: TimePeriod = .week,
+         historicalDay: Date? = nil) {
         self.score = score
         self.scoreRefreshService = scoreRefreshService
         _viewModel = State(initialValue: ConditionScoreDetailViewModel(
             scoreRefreshService: scoreRefreshService,
-            initialPeriod: initialPeriod
+            initialPeriod: initialPeriod, historicalDay: historicalDay
         ))
     }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.xl) {
-                ConditionDetailHeader(score: score)
-                ConditionInsightSection(status: score.status)
+                ConditionDetailHeader(score: score, isHistoricalSnapshot: viewModel.isHistoricalSnapshot)
+                if !viewModel.isHistoricalSnapshot {
+                    ConditionInsightSection(status: score.status)
+                        .accessibilityIdentifier("condition-detail-current-insight")
+                }
 
                 if let detail = score.detail {
                     TimeOfDayCard(
@@ -128,7 +132,7 @@ struct ConditionScoreDetailView: View {
                 .buttonStyle(.plain)
                 .foregroundStyle(theme.sandColor)
 
-                if let limitedStart = viewModel.limitedHistoryStartDate,
+                if !viewModel.isHistoricalSnapshot, let limitedStart = viewModel.limitedHistoryStartDate,
                    viewModel.scrollPosition < limitedStart {
                     LimitedHealthHistoryNotice()
                 }
@@ -174,14 +178,17 @@ struct ConditionScoreDetailView: View {
 
     private var chart: some View {
         Group {
-            if viewModel.chartData.isEmpty && !viewModel.isLoading {
+            if let message = viewModel.errorMessage, viewModel.isHistoricalSnapshot {
+                Text(message).foregroundStyle(.secondary)
+            } else if viewModel.chartData.isEmpty && !viewModel.isLoading {
                 ScoreDetailEmptyState(chartHeight: chartHeight)
             } else {
                 DotLineChartView(
                     data: viewModel.chartData, baseline: 50, yAxisLabel: "Score",
                     timePeriod: viewModel.selectedPeriod, tintColor: score.status.color,
                     trendLine: viewModel.trendLineData, scrollDomain: viewModel.scrollDomain,
-                    scrollPosition: $viewModel.scrollPosition
+                    scrollPosition: $viewModel.scrollPosition,
+                    visibleDuration: viewModel.historicalDayInterval?.duration
                 )
                 // The chart owns its scaled height so AX text cannot overflow into period controls.
                 .overlay {

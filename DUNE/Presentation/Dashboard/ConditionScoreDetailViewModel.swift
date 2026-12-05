@@ -39,6 +39,13 @@ final class ConditionScoreDetailViewModel {
     private let historyService: any MetricHistoryQuerying
     private let scoreUseCase = CalculateConditionScoreUseCase()
     private let scoreRefreshService: ScoreRefreshService?
+    private let historicalDay: Date?
+    var isHistoricalSnapshot: Bool { historicalDay != nil }
+    var historicalDayInterval: DateInterval? {
+        guard selectedPeriod == .day, let historicalDay else { return nil }
+        return Calendar.current.dateInterval(of: .day, for: historicalDay)
+    }
+
     private let nowProvider: @Sendable () -> Date
     private var reloadRequestID = 0
 
@@ -48,12 +55,14 @@ final class ConditionScoreDetailViewModel {
         healthKitManager: HealthKitManager = .shared,
         scoreRefreshService: ScoreRefreshService? = nil,
         initialPeriod: TimePeriod = .week,
+        historicalDay: Date? = nil,
         nowProvider: @escaping @Sendable () -> Date = Date.init
     ) {
         self.hrvService = hrvService ?? HRVQueryService(manager: healthKitManager)
         self.historyService = historyService ?? MetricHistoryQueryService(manager: healthKitManager)
         self.scoreRefreshService = scoreRefreshService
         self.selectedPeriod = initialPeriod
+        self.historicalDay = historicalDay
         self.nowProvider = nowProvider
         resetScrollPosition()
     }
@@ -72,6 +81,13 @@ final class ConditionScoreDetailViewModel {
         defer { finishReloadRequest(requestID) }
 
         do {
+            if let historicalDay {
+                try await loadHistoricalSnapshots(for: historicalDay, requestID: requestID)
+                guard isCurrentReloadRequest(requestID) else { return }
+                buildHighlights()
+                recalculateTrendLine()
+                return
+            }
             async let hrvLimit = historyService.limitedReadStartDate(for: .hrv)
             async let rhrLimit = historyService.limitedReadStartDate(for: .rhr)
             let (hrvStart, rhrStart) = await (hrvLimit, rhrLimit)
@@ -96,13 +112,16 @@ final class ConditionScoreDetailViewModel {
 
     /// Label showing the currently visible date range, like Health app.
     var visibleRangeLabel: String {
-        Self.visibleRangeLabel(
+        if let interval = historicalDayInterval {
+            return interval.start.formatted(date: .abbreviated, time: .omitted)
+        }
+        return Self.visibleRangeLabel(
             from: scrollPosition, period: selectedPeriod
         )
     }
 
     var visibleChartPointCount: Int {
-        let end = scrollPosition.addingTimeInterval(selectedPeriod.visibleDomainSeconds)
+        let end = historicalDayInterval?.end ?? scrollPosition.addingTimeInterval(selectedPeriod.visibleDomainSeconds)
         return chartData.count { $0.date >= scrollPosition && $0.date < end }
     }
 
@@ -112,7 +131,7 @@ final class ConditionScoreDetailViewModel {
         return Self.makeVisibleSummary(
             from: summarySourceData,
             start: scrollPosition,
-            duration: selectedPeriod.visibleDomainSeconds
+            duration: historicalDayInterval?.duration ?? selectedPeriod.visibleDomainSeconds
         )
     }
 
@@ -172,7 +191,14 @@ final class ConditionScoreDetailViewModel {
     }
 
     private func resetScrollPosition() {
-        windowReferenceDate = nowProvider()
+        if let interval = historicalDayInterval {
+            windowReferenceDate = interval.end.addingTimeInterval(-0.001)
+            latestWindowStart = interval.start
+            scrollDomain = interval.start...interval.end
+            scrollPosition = interval.start
+            return
+        }
+        windowReferenceDate = historicalDay.flatMap { Calendar.current.dateInterval(of: .day, for: $0)?.end.addingTimeInterval(-0.001) } ?? nowProvider()
         let window = Self.historyWindow(for: selectedPeriod, referenceDate: windowReferenceDate)
         latestWindowStart = window.latestStart
         scrollDomain = window.domain
@@ -256,7 +282,7 @@ final class ConditionScoreDetailViewModel {
         // The hero and detail ring show the latest intraday score. Keep today's
         // daily chart point on the same value when a daily baseline exists.
         if let currentScore,
-           calendar.isDate(currentScore.date, inSameDayAs: nowProvider()),
+           calendar.isDate(currentScore.date, inSameDayAs: windowReferenceDate),
            let todayIndex = allScores.firstIndex(where: { calendar.isDate($0.date, inSameDayAs: currentScore.date) }) {
             allScores[todayIndex] = ChartDataPoint(
                 date: allScores[todayIndex].date,
@@ -269,7 +295,7 @@ final class ConditionScoreDetailViewModel {
         chartData = allScores
 
         // Sub-score trends: daily HRV averages and RHR averages within current period
-        let currentPeriodRange = selectedPeriod.dateRange(offset: 0)
+        let currentPeriodRange = selectedPeriod.dateRange(offset: 0, referenceDate: windowReferenceDate)
         hrvTrend = HealthDataAggregator.buildHRVDailyAverages(
             from: allSamples,
             start: currentPeriodRange.start,
@@ -285,6 +311,25 @@ final class ConditionScoreDetailViewModel {
                 chartData, unit: selectedPeriod.aggregationUnit
             )
         }
+    }
+
+    /// Historical pages show only scores that were actually recorded. Keep each
+    /// snapshot's physical timestamp so gaps and DST transitions remain visible.
+    private func loadHistoricalSnapshots(for day: Date, requestID: Int) async throws {
+        guard let dayInterval = Calendar.current.dateInterval(of: .day, for: day) else { return }
+        let start = selectedPeriod == .day ? dayInterval.start : scrollDomain.lowerBound
+        let snapshots = try await scoreRefreshService?.fetchConditionHistory(from: start, to: dayInterval.end) ?? []
+        guard isCurrentReloadRequest(requestID) else { return }
+        // Each recorded day contributes once to the longer-period summaries.
+        let samples = selectedPeriod == .day ? snapshots : Dictionary(grouping: snapshots) {
+            Calendar.current.startOfDay(for: $0.date)
+        }.values.compactMap(\.last).sorted { $0.date < $1.date }
+        let points = samples.map { ChartDataPoint(date: $0.date, value: $0.score) }
+        limitedHistoryStartDate = nil
+        chartData = points
+        summarySourceData = points
+        hrvTrend = []
+        rhrTrend = []
     }
 
     /// Computes daily condition scores within the given range.
@@ -463,7 +508,7 @@ final class ConditionScoreDetailViewModel {
     // MARK: - Highlights
 
     private func buildHighlights() {
-        let currentPeriodRange = selectedPeriod.dateRange(offset: 0)
+        let currentPeriodRange = selectedPeriod.dateRange(offset: 0, referenceDate: windowReferenceDate)
         let currentValues = chartData.filter {
             $0.date >= currentPeriodRange.start && $0.date <= currentPeriodRange.end
         }

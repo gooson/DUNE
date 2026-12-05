@@ -1,0 +1,204 @@
+@preconcurrency import XCTest
+import UIKit
+
+@MainActor
+final class CardioWorkoutDetailUITests: ActivityExerciseSeededUITestBaseCase {
+    private let tempoRun = "mock-workout-running-tempo"
+    private let trackSession = "mock-workout-running-pr"
+    private let cycling = "mock-workout-cycling-long"
+    private let stairs = "stair-climber"
+
+    override var additionalLaunchArguments: [String] {
+        ["-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+         "--ui-cardio-detail-fixture", "--ui-cardio-detail-reset"]
+    }
+
+    func testRecordedSplitsAndIntervalsAdaptToDetailWidth() throws {
+        try openWorkout(tempoRun)
+        let pace = item("cardio-detail-metric-pace")
+        XCTAssertTrue(pace.waitForExistence(timeout: 8))
+        XCTAssertTrue(pace.label.contains("/km"))
+        addScreenshotAttachment(named: "W28-running-summary")
+        VisualAudit.capture("W28 running summary")
+
+        try tapVisible("cardio-detail-button-segments")
+        let splitID = "cardio-detail-segment-split-0"
+        let split = item(splitID)
+        try reveal(split, in: detailScroll, maxSwipes: 6)
+        XCTAssertTrue(split.label.contains("1 km"))
+        XCTAssertTrue(split.label.contains("/km"))
+        let detail = item("healthkit-workout-detail-screen")
+        let disclosure = app.buttons["cardio-detail-button-segments"].firstMatch
+        let wide = item("cardio-detail-segments-wide")
+        let compact = item("cardio-detail-segments-compact")
+        // The disclosure shares the table's content width, including in Duo sheets with side controls.
+        let contentWidth = disclosure.frame.width
+        XCTAssertGreaterThan(contentWidth, 0)
+        let expectsColumns = contentWidth >= 350
+        XCTAssertEqual(wide.exists, expectsColumns, "Card content width: \(contentWidth) pt")
+        XCTAssertEqual(compact.exists, !expectsColumns, "Card content width: \(contentWidth) pt")
+        let layoutName = wide.exists ? "wide" : "compact"
+        let table = wide.exists ? wide : compact
+        XCTAssertGreaterThanOrEqual(split.frame.minX, detail.frame.minX + 16)
+        XCTAssertLessThanOrEqual(split.frame.maxX, detail.frame.maxX - 16)
+        XCTAssertLessThanOrEqual(table.frame.maxX, detail.frame.maxX)
+        addScreenshotAttachment(named: "W28-running-splits-\(layoutName)")
+        VisualAudit.capture("W28 running splits \(layoutName)")
+
+        let interval = item("cardio-detail-segment-interval-0")
+        try reveal(interval, in: detailScroll, maxSwipes: 8, step: 0.20)
+        XCTAssertTrue(interval.label.contains("Interval 1"))
+        addScreenshotAttachment(named: "W28-running-intervals-\(layoutName)")
+        VisualAudit.capture("W28 running intervals \(layoutName)")
+
+        for _ in 0..<8 where !(disclosure.exists && disclosure.isHittable) {
+            detailScroll.swipeDown(velocity: .slow)
+        }
+        try tapVisible("cardio-detail-button-segments")
+        XCTAssertTrue(split.waitForNonExistence(timeout: 5))
+    }
+
+    func testFirstChartPersistsPerSportAndDefaultCanBeRestored() throws {
+        try openWorkout(tempoRun)
+        XCTAssertEqual(item("cardio-detail-button-edit").value as? String, "Pace")
+        try tapVisible("cardio-detail-button-edit")
+        try tapVisible("cardio-detail-option-elevation")
+        addScreenshotAttachment(named: "W28-running-order-editor")
+        try tapVisible("cardio-detail-button-cancel")
+        XCTAssertEqual(item("cardio-detail-button-edit").value as? String, "Pace")
+
+        try changeFirstChart(to: "elevation")
+        XCTAssertEqual(item("cardio-detail-button-edit").value as? String, "Elevation")
+        let elevation = item("cardio-detail-metric-elevation")
+        let pace = item("cardio-detail-metric-pace")
+        XCTAssertLessThan(elevation.frame.minY, pace.frame.minY)
+        XCTAssertTrue(item("cardio-detail-chart-elevation").waitForExistence(timeout: 8))
+        let paceChart = item("cardio-detail-chart-pace")
+        XCTAssertTrue(paceChart.waitForExistence(timeout: 8))
+        XCTAssertLessThan(item("cardio-detail-chart-elevation").frame.minY, paceChart.frame.minY)
+        addScreenshotAttachment(named: "W28-running-elevation-first")
+
+        var configuration = launchConfiguration
+        configuration.additionalArguments.removeAll { $0 == "--ui-cardio-detail-reset" }
+        launchApp(with: configuration)
+        try waitForInitialScreenReady()
+        try openWorkout(trackSession)
+        XCTAssertEqual(item("cardio-detail-button-edit").value as? String, "Elevation")
+        try changeFirstChart(to: "default")
+        XCTAssertEqual(item("cardio-detail-button-edit").value as? String, "Pace")
+
+        try closeWorkout()
+        try openRow(cycling)
+        XCTAssertEqual(item("cardio-detail-button-edit").value as? String, "Speed")
+        XCTAssertTrue(item("cardio-detail-metric-speed").label.contains("km/h"))
+        addScreenshotAttachment(named: "W28-cycling-summary")
+        try tapVisible("cardio-detail-button-segments")
+        let unavailable = item("cardio-detail-segments-empty")
+        XCTAssertTrue(unavailable.waitForExistence(timeout: 8))
+        XCTAssertEqual(unavailable.label, "Could not load splits or intervals")
+        addScreenshotAttachment(named: "W28-cycling-unavailable")
+
+        // Reopen at the latest records, above the cycling and track fixtures.
+        launchApp(with: configuration)
+        try waitForInitialScreenReady()
+        try openWorkout(stairs, detail: "exercise-session-detail-scroll")
+        XCTAssertEqual(item("cardio-detail-button-edit").value as? String, "Level History")
+        XCTAssertTrue(item("cardio-detail-metric-levels").label.contains("6.5"))
+        XCTAssertTrue(item("cardio-level-history-chart").exists)
+        addScreenshotAttachment(named: "W27-stairs-summary")
+        try tapVisible("cardio-detail-button-segments")
+        XCTAssertTrue(item("cardio-detail-segments-empty").waitForExistence(timeout: 8))
+        addScreenshotAttachment(named: "W27-stairs-no-intervals")
+    }
+
+    func testAccessibilityTextUsesLabeledCompactRows() throws {
+        var configuration = launchConfiguration
+        configuration.additionalArguments += [
+            "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"
+        ]
+        launchApp(with: configuration)
+        try waitForInitialScreenReady()
+        try openWorkout(tempoRun)
+        try tapVisible("cardio-detail-button-segments")
+        let row = item("cardio-detail-segment-split-0")
+        try reveal(row, in: detailScroll, maxSwipes: 6)
+        XCTAssertTrue(item("cardio-detail-segments-compact").exists)
+        XCTAssertTrue(row.label.contains("Duration"))
+        XCTAssertTrue(row.label.contains("Pace"))
+        let viewport = app.windows.firstMatch.frame
+        XCTAssertGreaterThanOrEqual(detailScroll.frame.minX, viewport.minX)
+        XCTAssertLessThanOrEqual(detailScroll.frame.maxX, viewport.maxX)
+        XCTAssertGreaterThanOrEqual(row.frame.minX, viewport.minX + 16)
+        XCTAssertLessThanOrEqual(row.frame.maxX, viewport.maxX - 16)
+        addScreenshotAttachment(named: "W28-running-splits-accessibility")
+        VisualAudit.capture("W28 running splits accessibility text")
+    }
+
+    private func openWorkout(_ workout: String, detail: String = "healthkit-workout-detail-screen") throws {
+        navigateToActivity()
+        try tapVisible(AXID.activityRecentSeeAll, maxSwipes: 24)
+        XCTAssertTrue(item(AXID.exerciseViewScreen).waitForExistence(timeout: 10))
+        try openRow(workout, detail: detail)
+    }
+
+    private func openRow(_ workout: String, detail: String = "healthkit-workout-detail-screen") throws {
+        try tapVisible(AXID.exerciseRow(workout), maxSwipes: 24)
+        XCTAssertTrue(item(detail).waitForExistence(timeout: 10))
+    }
+
+    private func closeWorkout() throws {
+        if item("exercise-inspector-close").exists {
+            try tapVisible("exercise-inspector-close")
+        } else {
+            try tapVisible(AXID.exerciseDetailClose)
+        }
+        XCTAssertTrue(item(AXID.exerciseViewScreen).waitForExistence(timeout: 8))
+    }
+
+    private func changeFirstChart(to key: String) throws {
+        try tapVisible("cardio-detail-button-edit")
+        try tapVisible("cardio-detail-option-\(key)")
+        try tapVisible("cardio-detail-button-save")
+    }
+
+    private func tapVisible(_ id: String, maxSwipes: Int = 8) throws {
+        let button = app.buttons[id].firstMatch
+        let element = button.exists ? button : item(id)
+        if !(element.exists && element.isHittable) {
+            if id.hasPrefix("cardio-detail-button"), detailScroll.exists {
+                try reveal(element, in: detailScroll, maxSwipes: maxSwipes)
+            } else {
+                XCTAssertTrue(app.scrollToHittableElementIfNeeded(id, maxSwipes: maxSwipes), "Missing \(id)")
+            }
+        }
+        XCTAssertTrue(element.exists && element.isHittable, "Cannot tap \(id)")
+        element.auditTap()
+    }
+
+    private var detailScroll: XCUIElement {
+        let imported = app.scrollViews["healthkit-workout-detail-screen"].firstMatch
+        return imported.exists ? imported : app.scrollViews["exercise-session-detail-scroll"].firstMatch
+    }
+
+    private func reveal(
+        _ element: XCUIElement, in scroll: XCUIElement, maxSwipes: Int, step: CGFloat? = nil
+    ) throws {
+        for _ in 0..<maxSwipes where !(element.exists && element.isHittable) {
+            let aboveViewport = element.exists && element.frame.midY < scroll.frame.midY
+            if let step {
+                let start = scroll.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                let end = scroll.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: aboveViewport ? 0.5 + step : 0.5 - step))
+                start.press(forDuration: 0.05, thenDragTo: end)
+            } else if aboveViewport {
+                scroll.swipeDown(velocity: .slow)
+            } else {
+                scroll.swipeUp(velocity: .slow)
+            }
+        }
+        XCTAssertTrue(element.exists && element.isHittable, "Could not reveal the requested row within the detail")
+    }
+
+    private func item(_ id: String) -> XCUIElement {
+        app.descendants(matching: .any)[id].firstMatch
+    }
+}

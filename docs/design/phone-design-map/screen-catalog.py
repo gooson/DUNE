@@ -25,6 +25,8 @@ GROUPS = {
         "HealthDataQASheet|건강 데이터 질문|오늘 카드|inspector|질문/응답/근거",
         "PinnedMetricsEditorView|고정 지표 편집|오늘 지표|sheet|지표 선택/순서/완료",
         "HealthQueryView|건강 정보 조회|오늘 질문·Siri|push/sheet|기간/14개 정보 유형/수치/추세/출처/보고서",
+        "TodayDatePicker|날짜 선택|Today 제목|sheet|월 이동/기록 표시/선택 날짜 확인",
+        "TodayHistoryView|선택 날짜 요약|날짜 선택|state|컨디션/수면/운동/오늘 복귀",
     ],
     "활동 · 분석": [
         "ActivityView|활동|탭|root|준비도/회복 지도/운동 기록",
