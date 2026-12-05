@@ -35,7 +35,7 @@ SwiftUI View와 인라인 프레젠테이션 **115개**를 화면 단위로 대�
 | T20 | 날짜 선택 | Today 제목 | sheet | 달력·선택한 날짜 보기 | 월별 달력 시트 | 접힘·펼침 공통 달력 | `DUNE/Presentation/Dashboard/TodayDatePicker.swift:4` |
 | T21 | 선택 날짜 요약 | 날짜 선택 | root state | 컨디션·수면·운동 | 같은 탭의 요약·상세 | 날짜 유지·폭에 맞춘 행 | `DUNE/Presentation/Dashboard/TodayHistoryView.swift:4` |
 | T22 | 하루 타임라인 | 하루 기록 카드 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/TodayTimelineView.swift:83` |
-| T23 | 하루 기록 원본 | 타임라인 행 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/TodayTimelineView.swift:260` |
+| T23 | 하루 기록 원본 | 타임라인 행 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/TodayTimelineView.swift:286` |
 
 ## 활동 · 분석 (20)
 

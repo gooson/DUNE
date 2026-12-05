@@ -88,6 +88,10 @@ private struct TodayTimelineView: View {
 
     @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var position = ScrollPosition(idType: String.self)
+    @State private var scrollOffset: CGFloat = 0
+    @State private var returnOffset: CGFloat?
+    @State private var selectedRecord: TodayTimeline.Row?
+    @State private var showsRecord = false
 
     var body: some View {
         ScrollView {
@@ -120,6 +124,26 @@ private struct TodayTimelineView: View {
             .frame(maxWidth: .infinity)
         }
         .scrollPosition($position)
+        .onScrollGeometryChange(for: CGFloat.self) { geometry in
+            max(0, geometry.contentOffset.y + geometry.contentInsets.top)
+        } action: { _, newOffset in
+            scrollOffset = newOffset
+        }
+        .navigationDestination(isPresented: $showsRecord) {
+            if let selectedRecord {
+                TodayTimelineRecordView(row: selectedRecord, healthStatus: healthStatus)
+            }
+        }
+        .task(id: showsRecord) {
+            guard !showsRecord, let returnOffset else { return }
+            await Task.yield()
+            guard !Task.isCancelled, !showsRecord else { return }
+            var transaction = Transaction(animation: nil)
+            transaction.disablesAnimations = true
+            withTransaction(transaction) { position.scrollTo(y: returnOffset) }
+            self.returnOffset = nil
+            selectedRecord = nil
+        }
         .accessibilityIdentifier("today-timeline-scroll")
         .background { DetailWaveBackground() }
         .englishNavigationTitle("Day Timeline")
@@ -128,8 +152,10 @@ private struct TodayTimelineView: View {
 
     private func recordLink(_ row: TodayTimeline.Row) -> some View {
         StandardCard {
-            NavigationLink {
-                TodayTimelineRecordView(row: row, healthStatus: healthStatus)
+            Button {
+                returnOffset = scrollOffset
+                selectedRecord = row
+                showsRecord = true
             } label: {
                 TodayTimelineRowLabel(row: row, showsDisclosure: true, healthStatus: healthStatus)
                     .frame(minHeight: 44)

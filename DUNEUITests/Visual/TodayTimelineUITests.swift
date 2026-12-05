@@ -147,6 +147,7 @@ final class TodayTimelineUITests: SeededUITestBaseCase {
         XCTAssertTrue(workout.waitForExistence(timeout: 10))
         XCTAssertTrue(app.revealFullyVisible(Fixture.afternoon, in: scroll))
         let dateBefore = element("today-timeline-date").label
+        capture("T22-Today-timeline-before-workout-open")
         let positionBefore = workout.frame.midY
         workout.auditTap()
         XCTAssertTrue(app.scrollViews["exercise-session-detail-scroll"].firstMatch.waitForExistence(timeout: 10))
