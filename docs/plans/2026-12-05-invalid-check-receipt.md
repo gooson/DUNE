@@ -1,7 +1,9 @@
 ---
 topic: 검증 기록의 JSON 형식 오류 안내
 date: 2026-12-05
-status: approved
+category: plan
+status: implemented
+tags: [codex, tooling, verification-receipts]
 confidence: high
 related_solutions: [docs/solutions/testing/2026-12-05-pipeline-report-receipts.md]
 related_brainstorms: []
@@ -13,7 +15,14 @@ related_brainstorms: []
 
 `codex-check.py check`는 JSON 파싱 뒤 바로 필드를 읽는다. 배열이나 null처럼 객체가 아닌 값은 파싱되지만 traceback으로 종료된다. 임시 Git 저장소에서 배열로 재현했다.
 
-## 구현과 영향 범위
+## Affected Files
+
+| 경로 | 역할 |
+|---|---|
+| `scripts/codex-check.py` | JSON 객체 형식 검증 |
+| `scripts/tests/test-codex-check.py` | 무효 응답, 기록 보존, 정상 기록 재사용 검증 |
+
+## Implementation Steps
 
 1. `scripts/tests/test-codex-check.py`에 배열, null, 문자열, 숫자와 불리언을 입력하는 회귀 테스트를 추가하고 기준 실패를 확인한다.
 2. `scripts/codex-check.py`에서 필드 조회 전에 객체 여부를 검증하고 기존 무효 응답을 사용한다. 포괄적인 예외 포착은 다른 오류의 원인을 숨길 수 있어 파일 형식을 직접 검사한다.
