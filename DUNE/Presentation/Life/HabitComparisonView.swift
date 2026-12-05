@@ -39,8 +39,6 @@ struct HabitComparisonView: View {
                     }
                     .pickerStyle(.navigationLink)
                     .accessibilityIdentifier("life-comparison-habit")
-                } header: {
-                    Text("Habit")
                 } footer: {
                     Text("Choose a habit that you can mark as done or did not do.")
                 }
