@@ -677,13 +677,38 @@ class RunnerIntegrationTests(unittest.TestCase):
                 (plan_root / "PartialSmoke.xctestplan").write_text(json.dumps({
                     "testTargets": [{"target": {"name": target}, "selectedTests": [smoke_suite]}],
                 }))
-                cases = (
+                smoke = f"{target}/{smoke_suite}"
+                fixture_plan = ["--test-plan", "PartialSmoke"]
+                no_cases = "skip selectors exclude all requested tests"
+                cases = [
                     ([], f"test plan {target}-Full excludes requested selector {target}"),
                     (["--smoke"], f"test plan {target}-PR excludes all requested smoke tests"),
-                    (["--smoke", "--test-plan", "PartialSmoke"], None),
-                )
+                    (["--smoke", *fixture_plan], None),
+                    ([*fixture_plan, "--skip-testing", target], no_cases),
+                    (["--smoke", *fixture_plan, "--skip-testing", smoke], no_cases),
+                    ([*fixture_plan, "--only-testing", smoke, "--skip-testing", f"{smoke}/testSmoke"], no_cases),
+                    ([*fixture_plan, "--skip-testing", f"{target}/OtherTests"], None),
+                ]
+                if runner == RUNNER:
+                    automatic_skip = f"{target}/ActivitySmokeTests/testPullToRefreshShowsWaveIndicator"
+                    (plan_root / "DefaultSkip.xctestplan").write_text(json.dumps({
+                        "testTargets": [{"target": {"name": target},
+                                         "selectedTests": ["ActivitySmokeTests", smoke_suite]}],
+                    }))
+                    (plan_root / "ActivitySmokeTests.swift").write_text(
+                        "final class ActivitySmokeTests: XCTestCase {\n"
+                        "    func testPullToRefreshShowsWaveIndicator() {}\n"
+                        "}\n"
+                    )
+                    smoke_plan = ["--smoke", "--test-plan", "DefaultSkip",
+                                  "--skip-testing", smoke]
+                    cases.extend([
+                        (smoke_plan, no_cases),
+                        ([*smoke_plan, "--only-testing", automatic_skip], None),
+                    ])
                 for args, error in cases:
                     with self.subTest(args=args):
+                        calls.unlink(missing_ok=True)
                         run = subprocess.run(["bash", str(fixture_runner), "--no-regen", "--log-file",
                                               str(root / "output.log"), *args], cwd=root, env=env,
                                              text=True, capture_output=True, timeout=10)
