@@ -3,7 +3,7 @@ topic: 파이프라인 보고의 손상된 영수증 처리
 tags: [codex-pipeline, receipts, verification]
 date: 2026-12-05
 category: plan
-status: approved
+status: implemented
 confidence: high
 related_solutions: [docs/solutions/testing/2026-12-04-pipeline-phase-evidence.md]
 related_brainstorms: []
@@ -32,7 +32,7 @@ related_brainstorms: []
 ## 구현 단계
 
 1. 정상 체크와 정상 단계를 기록한 임시 저장소에 잘린 체크 JSON과 필수 필드가 빠진 단계 JSON을 만들어 재현한다.
-2. 보고 시 영수증마다 오류를 모으고, ID를 지정한 경우 Git에 무관한 영수증을 읽지 않도록 지정된 파일만 조회한다.
+2. 보고 시 영수증마다 오류를 모으고, ID를 지정한 경우 무관한 영수증을 읽지 않도록 지정된 파일만 조회한다.
 3. 정상 결과, 부분 오류와 종료 코드, 대상별 조회, 체크 승인 거부를 CLI에서 검증한다.
 
 ## 테스트 전략과 위험
