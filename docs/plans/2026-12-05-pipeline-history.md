@@ -3,7 +3,7 @@ topic: 파이프라인 실행 기록 검증
 tags: [codex-pipeline, verification, receipt]
 date: 2026-12-05
 category: plan
-status: approved
+status: implemented
 confidence: high
 related_solutions: [../solutions/testing/2026-12-05-invalid-check-receipt.md]
 related_brainstorms: []
