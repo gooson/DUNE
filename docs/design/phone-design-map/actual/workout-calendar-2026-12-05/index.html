@@ -1,3 +1,31 @@
-<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>W15 훈련 캘린더 실제 화면</title><style>body{font:16px system-ui;max-width:1100px;margin:auto;padding:24px;color-scheme:light dark}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}figure{margin:0}img{width:100%;height:380px;object-fit:contain}figcaption{text-align:center}</style><main><a href="../index.html">통합 실제 화면 맵</a><h1>W15 훈련 캘린더</h1><p>작업 전용 iPhone 시뮬레이터에서 가상 계단 운동을 저장하고 확인한 실제 화면입니다.</p>
-<h2>iPhone 저장 후 재실행</h2><p>iPhone 18 Pro에서 계획한 계단 운동을 저장하고 앱을 다시 열어 운동 상세를 확인했다. 평균·최대 레벨은 2, 실제 경과 시간은 8초였다. 이 캡처의 앱 커밋은 <code>e8cbb3f5f</code>이다.</p><figure><a href="iphone-saved-stair-history.png"><img src="iphone-saved-stair-history.png" alt="저장한 계단 운동의 평균 레벨과 시간별 기록"></a></figure><h2>W15 검증 범위</h2><p>W15 최신 앱 커밋 f1bbf6cbf의 iOS 빌드는 통과했다. iPhone에서는 수정 전 주간 계획·완료 상태를 확인한 뒤 운동 목록의 접근성 식별자를 찾지 못했다. 식별자와 월간 전환 버튼 위치를 수정한 뒤 iPhone 월간·휴식·상세 흐름은 재검증 대기 상태다. iPad에서는 저장소 잠금 경합으로 두 시도 모두 앱 실행 전에 종료되어 모든 실제 화면이 미검증이다.</p>
-<p>수정 전 주간 화면 진단 · <a href="iphone-weekly-before-fix.png">화면</a> · <a href="iphone-weekly-before-fix-ax.txt">접근성 트리</a> · <a href="evidence.json">원본 기기·커밋·파일 검증값</a></p></main></html>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>W15 훈련 캘린더 실제 화면</title><style>body{font:16px system-ui;max-width:1100px;margin:auto;padding:24px;color-scheme:light dark}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}figure{margin:0}img{width:100%;height:380px;object-fit:contain}figcaption{text-align:center}</style><main>
+<a href="../index.html">통합 실제 화면 맵</a><h1>W15 훈련 캘린더</h1>
+<p>Activity의 주간 계획에서 진입해 두 기기의 W15 흐름을 통과한 실제 앱 화면입니다. 운동 기록은 가상 데이터입니다. <a href="evidence.json">기기별 검증 커밋, 화면 크기, 파일 검증값</a></p>
+<h2>iPhone 18 Pro</h2><section>
+<figure><a href="phone-weekly.png"><img src="phone-weekly.png" alt="주간 계획과 같은 날의 실적" loading="lazy"></a><figcaption>주간 계획과 같은 날의 실적 · <a href="phone-weekly.txt">접근성 트리</a></figcaption></figure>
+<figure><a href="phone-planned.png"><img src="phone-planned.png" alt="예정 루틴과 운동 준비" loading="lazy"></a><figcaption>예정 루틴과 운동 준비 · <a href="phone-planned.txt">접근성 트리</a></figcaption></figure>
+<figure><a href="phone-linked.png"><img src="phone-linked.png" alt="완료 계획에 연결된 운동 기록" loading="lazy"></a><figcaption>완료 계획에 연결된 운동 기록 · <a href="phone-linked.txt">접근성 트리</a></figcaption></figure>
+<figure><a href="phone-saved.png"><img src="phone-saved.png" alt="저장된 운동 상세" loading="lazy"></a><figcaption>저장된 운동 상세 · <a href="phone-saved.txt">접근성 트리</a></figcaption></figure>
+<figure><a href="phone-next-week.png"><img src="phone-next-week.png" alt="다음 주" loading="lazy"></a><figcaption>다음 주 · <a href="phone-next-week.txt">접근성 트리</a></figcaption></figure>
+<figure><a href="phone-month.png"><img src="phone-month.png" alt="월간 훈련 달력" loading="lazy"></a><figcaption>월간 훈련 달력 · <a href="phone-month.txt">접근성 트리</a></figcaption></figure>
+<figure><a href="phone-previous-month.png"><img src="phone-previous-month.png" alt="이전 달" loading="lazy"></a><figcaption>이전 달 · <a href="phone-previous-month.txt">접근성 트리</a></figcaption></figure>
+<figure><a href="phone-next-month.png"><img src="phone-next-month.png" alt="다음 달" loading="lazy"></a><figcaption>다음 달 · <a href="phone-next-month.txt">접근성 트리</a></figcaption></figure>
+<figure><a href="phone-rest-day.png"><img src="phone-rest-day.png" alt="휴식일의 실적 목록" loading="lazy"></a><figcaption>휴식일의 실적 목록 · <a href="phone-rest-day.txt">접근성 트리</a></figcaption></figure>
+<figure><a href="phone-rest-detail.png"><img src="phone-rest-detail.png" alt="휴식 상세와 별도로 기록한 운동" loading="lazy"></a><figcaption>휴식 상세와 별도로 기록한 운동 · <a href="phone-rest-detail.txt">접근성 트리</a></figcaption></figure>
+</section>
+<h2>iPad Pro 13형 · 가로</h2><section>
+<figure><a href="ipad-weekly.png"><img src="ipad-weekly.png" alt="주간 계획과 같은 날의 실적" loading="lazy"></a><figcaption>주간 계획과 같은 날의 실적 · <a href="ipad-weekly.txt">접근성 트리</a></figcaption></figure>
+<figure><a href="ipad-planned.png"><img src="ipad-planned.png" alt="예정 루틴과 운동 준비" loading="lazy"></a><figcaption>예정 루틴과 운동 준비 · <a href="ipad-planned.txt">접근성 트리</a></figcaption></figure>
+<figure><a href="ipad-linked.png"><img src="ipad-linked.png" alt="완료 계획에 연결된 운동 기록" loading="lazy"></a><figcaption>완료 계획에 연결된 운동 기록 · <a href="ipad-linked.txt">접근성 트리</a></figcaption></figure>
+<figure><a href="ipad-saved.png"><img src="ipad-saved.png" alt="저장된 운동 상세" loading="lazy"></a><figcaption>저장된 운동 상세 · <a href="ipad-saved.txt">접근성 트리</a></figcaption></figure>
+<figure><a href="ipad-next-week.png"><img src="ipad-next-week.png" alt="다음 주" loading="lazy"></a><figcaption>다음 주 · <a href="ipad-next-week.txt">접근성 트리</a></figcaption></figure>
+<figure><a href="ipad-month.png"><img src="ipad-month.png" alt="월간 훈련 달력" loading="lazy"></a><figcaption>월간 훈련 달력 · <a href="ipad-month.txt">접근성 트리</a></figcaption></figure>
+<figure><a href="ipad-previous-month.png"><img src="ipad-previous-month.png" alt="이전 달" loading="lazy"></a><figcaption>이전 달 · <a href="ipad-previous-month.txt">접근성 트리</a></figcaption></figure>
+<figure><a href="ipad-next-month.png"><img src="ipad-next-month.png" alt="다음 달" loading="lazy"></a><figcaption>다음 달 · <a href="ipad-next-month.txt">접근성 트리</a></figcaption></figure>
+<figure><a href="ipad-rest-day.png"><img src="ipad-rest-day.png" alt="휴식일의 실적 목록" loading="lazy"></a><figcaption>휴식일의 실적 목록 · <a href="ipad-rest-day.txt">접근성 트리</a></figcaption></figure>
+<figure><a href="ipad-rest-detail.png"><img src="ipad-rest-detail.png" alt="휴식 상세와 별도로 기록한 운동" loading="lazy"></a><figcaption>휴식 상세와 별도로 기록한 운동 · <a href="ipad-rest-detail.txt">접근성 트리</a></figcaption></figure>
+</section>
+<h2>iPhone 저장 후 재실행</h2><p>iPhone 18 Pro에서 계획한 계단 운동을 저장하고 앱을 다시 열어 운동 상세를 확인했다. 평균·최대 레벨은 2, 실제 경과 시간은 8초였다. 이 캡처의 앱 커밋은 <code>e8cbb3f5f</code>이다.</p><figure><a href="iphone-saved-stair-history.png"><img src="iphone-saved-stair-history.png" alt="저장한 계단 운동의 평균 레벨과 시간별 기록"></a></figure>
+<p>이전 iPhone 실행 진단 · <a href="iphone-weekly-before-fix.png">화면</a> · <a href="iphone-weekly-before-fix-ax.txt">접근성 트리</a></p>
+</main></html>
