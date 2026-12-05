@@ -146,6 +146,10 @@ final class HabitComparisonUITests: SeededUITestBaseCase {
     }
 
     private func capture(_ name: String) {
+        if ProcessInfo.processInfo.environment["DUNE_VISUAL_AUDIT_HOST_ONLY"] == "1" {
+            VisualAudit.capture(name)
+            return
+        }
         addScreenshotAttachment(named: name)
         let hierarchy = XCTAttachment(string: app.debugDescription)
         hierarchy.name = "AX-" + name
