@@ -6,10 +6,15 @@ protocol WorkoutQuerying: Sendable {
     func fetchWorkouts(days: Int) async throws -> [WorkoutSummary]
     func fetchWorkouts(start: Date, end: Date) async throws -> [WorkoutSummary]
     func fetchWorkouts(start: Date, end: Date, limit: Int) async throws -> [WorkoutSummary]
+    func fetchArchivedWorkouts(recordIDs: Set<UUID>, excludingIDs: Set<String>) async throws -> [WorkoutSummary]
 }
 
 extension WorkoutQuerying {
     var isReminderHealthDataAvailable: Bool { true }
+
+    func fetchArchivedWorkouts(recordIDs: Set<UUID>, excludingIDs: Set<String>) async throws -> [WorkoutSummary] {
+        []
+    }
 
     func latestWorkoutDate(before date: Date, excludingIDs: Set<String>) async throws -> Date? {
         try await fetchWorkouts(start: .distantPast, end: date)
@@ -31,6 +36,32 @@ struct WorkoutQueryService: WorkoutQuerying, Sendable {
 
     init(manager: HealthKitManager) {
         self.manager = manager
+    }
+
+    enum ArchiveLookupFailure: Error { case searchLimitReached }
+
+    /// HealthKit cannot predicate on a record ID nested inside our archive metadata.
+    /// Read bounded anchored pages and stop once every requested archive is found.
+    func fetchArchivedWorkouts(recordIDs: Set<UUID>, excludingIDs: Set<String>) async throws -> [WorkoutSummary] {
+        guard !recordIDs.isEmpty else { return [] }
+        if let mockData = SimulatorAdvancedMockDataProvider.current() {
+            return mockData.workouts.map(\.summary)
+                .filter { !excludingIDs.contains($0.id)
+                    && $0.strengthArchive.map { recordIDs.contains($0.recordID)
+                        && !excludingIDs.contains("record-\($0.recordID.uuidString)") } == true }
+        }
+        guard manager.isAvailable else {
+            return try await macWorkoutHistory(start: .distantPast, end: Date().addingTimeInterval(1))
+                .filter { !excludingIDs.contains($0.id)
+                    && $0.strengthArchive.map { recordIDs.contains($0.recordID)
+                        && !excludingIDs.contains("record-\($0.recordID.uuidString)") } == true }
+        }
+        try await manager.ensureNotDenied(for: HKObjectType.workoutType())
+        do {
+            return try await manager.archivedWorkouts(recordIDs: recordIDs, excludingIDs: excludingIDs)
+        } catch let error as HKError where error.code == .errorAuthorizationNotDetermined {
+            return []
+        }
     }
 
     func fetchWorkouts(days: Int) async throws -> [WorkoutSummary] {
