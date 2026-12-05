@@ -1,7 +1,9 @@
 ---
 topic: Today 브리핑과 예정 운동
+category: plan
+tags: [today, readiness, workout-plan, healthkit]
 date: 2026-12-06
-status: approved
+status: implemented
 confidence: high
 related_solutions: [2026-12-05-workout-calendar]
 related_brainstorms: []
@@ -13,7 +15,17 @@ related_brainstorms: []
 
 승인 보드의 brief 경로를 Today 컨디션 다음에 배치한다. 선택한 날짜의 수면과 바이탈을 요약하고 같은 탭의 측정 근거에서 값, 측정 시각과 출처를 확인한다. 예정 운동은 실제 날짜별 계획을 읽고 같은 탭에서 처방과 저장된 준비도를 보여준다. 계획 저장 모델에 시작 시각이 없으므로 시안의 예시 시각을 표시하지 않는다.
 
-## 변경 범위와 단계
+## 영향 파일
+
+| 경로 | 변경 |
+|---|---|
+| DUNE/Presentation/Dashboard | Today 브리핑, 날짜 선택의 과거 요약, 같은 탭 상세 |
+| DUNE/Domain/Models/TodayBriefEvidence.swift | 실측과 날짜 경계, 14일 수면 비교, 저장 준비도 검증 |
+| DUNE/Presentation/Exercise/WorkoutCalendarEntryRow.swift | 공용 운동 처방 렌더링 |
+| DUNETests · DUNEUITests | 날짜 경계와 브리핑, 저장 템플릿 실제 탐색 |
+| docs/design/phone-design-map/actual/today-brief-2026-12-06 | 네 기기 구성의 새 실제 화면과 테스트 출처 |
+
+## 구현 단계
 
 1. DashboardView와 TodayHistoryView에서 #1095의 선택 날짜를 브리핑에 전달한다. 두 화면에서 동일한 날짜 경계를 사용한다. 기존 아침 브리핑 리포트 진입과 자동 표시 설정을 유지한다.
 2. TodayBriefEvidence는 #1104의 채택된 일별 측정 소스를 사용한다. 수면은 이전 14일의 측정일만 평균에 넣고 표본 수를 표시한다. 해당일 HRV가 아직 없으면 수면과 안정시 심박은 계속 보여준다. 실패·빈 기록·다른 날짜의 측정은 각각 구분한다.
@@ -27,3 +39,7 @@ TodayBriefEvidenceTests에서 선택일 경계, 동일 날짜 중복, 이전 14�
 ## 위험
 
 UTC 일자 문자열을 사용해 현재 날짜를 추정하지 않는다. 과거일은 다음날 00시 이전, 오늘은 현재 시각까지 측정을 허용한다. 느린 이전 조회 응답은 새 날짜의 데이터로 반영하지 않는다. 준비도는 읽기 전용 스냅샷이므로 자체 점수 산식이나 운동 조정을 도입하지 않는다.
+
+## 실행 결과
+
+선택 단위 14건이 통과했다. 조회 범위 수정 후 iPhone 3건, iPad와 Duo 접힘·펼침 각 2건이 통과했다. 기존 오늘 날짜 탐색, 아침 브리핑 닫기와 훈련 캘린더도 관련 회귀에서 확인했다. 최종 캡처 원본과 접근성 트리는 [실제 화면 갤러리](../design/phone-design-map/actual/today-brief-2026-12-06/index.html)에 보존했다. 두 번의 Duo 준비 실패는 각각 셸 작업 경로와 활성 표시 포트의 해상도 확인으로 해결했다.

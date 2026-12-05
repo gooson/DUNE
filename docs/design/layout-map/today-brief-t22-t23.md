@@ -1,3 +1,10 @@
+---
+tags: [today, workout-plan, layout-map]
+date: 2026-12-06
+category: plan
+status: implemented
+---
+
 # Today 측정 근거와 예정 운동
 
 | 화면 | 배치 | 경계 |
