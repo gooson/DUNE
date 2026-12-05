@@ -1,0 +1,64 @@
+Optional(Attributes: Application, 0x104fe5400, pid: 51680, label: 'DUNE'
+Element subtree:
+ →Application, 0x104fe5400, pid: 51680, label: 'DUNE'
+    Window (Main), 0x104fe6a80, {{0.0, 0.0}, {1376.0, 1032.0}}
+      Other, 0x108788780, {{0.0, 0.0}, {1376.0, 1032.0}}
+      Other, 0x10878b0c0, {{0.0, 0.0}, {1376.0, 1032.0}}
+        Other, 0x10878a800, {{0.0, 0.0}, {1376.0, 1032.0}}
+          Other, 0x10878a440, {{0.0, 0.0}, {1376.0, 1032.0}}
+            Other, 0x10878a300, {{0.0, 0.0}, {1376.0, 1032.0}}
+              Other, 0x10878a580, {{0.0, 0.0}, {1376.0, 1032.0}}
+                Other, 0x10878b5c0, {{0.0, 0.0}, {1376.0, 1032.0}}
+                  Other, 0x108789a40, {{0.0, 0.0}, {1376.0, 1032.0}}
+                    Other, 0x10878ae40, {{0.0, 0.0}, {1376.0, 1032.0}}
+                      Other, 0x10878ad00, {{0.0, 0.0}, {1376.0, 1032.0}}
+                        Other, 0x10878abc0, {{0.0, 0.0}, {1376.0, 1032.0}}
+                          Other, 0x10878a6c0, {{0.0, 0.0}, {1376.0, 1032.0}}
+                            NavigationBar, 0x108789cc0, {{0.0, 96.0}, {1376.0, 108.0}}, identifier: 'Completed Workouts'
+                              Button, 0x108789b80, {{10.0, 96.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Workout Calendar'
+                              StaticText, 0x10878bd40, {{604.0, 161.5}, {168.0, 21.0}}, label: 'Completed Workouts'
+                            Other, 0x10878be80, {{0.0, 0.0}, {1376.0, 1032.0}}
+                              Other, 0x10878bc00, {{0.0, 0.0}, {1376.0, 1032.0}}
+                                Other, 0x10878bac0, {{0.0, 0.0}, {1376.0, 1032.0}}
+                                  Other, 0x108788500, {{0.0, 0.0}, {1376.0, 1032.0}}
+                                    ScrollView, 0x108788640, {{0.0, 0.0}, {1376.0, 1032.0}}
+                                      Other, 0x104e78780, {{0.0, 0.0}, {1376.0, 1032.0}}
+                                        Other, 0x104e7b700, {{0.0, 0.0}, {1376.0, 244.0}}
+                                      Other, 0x109336940, {{0.0, 0.0}, {1376.0, 1032.0}}
+                                      Other, 0x109336a80, {{0.0, 204.0}, {1376.0, 83.0}}
+                                        Button, 0x109336d00, {{18.0, 220.0}, {170.5, 51.0}}, identifier: 'workout-calendar-detail-record-A1500000-0000-4000-8000-000000000011', label: '바벨 벤치프레스, Dec 5, 2026 at 10:00 AM, 30 min, 3 sets'
+                                          StaticText, 0x109336e40, {{49.0, 220.0}, {95.0, 18.0}}, label: '바벨 벤치프레스'
+                                          Image, 0x109336f80, {{18.0, 239.5}, {21.0, 12.5}}, identifier: 'dumbbell.fill', label: 'Dumbbell Weight, Filled'
+                                          StaticText, 0x1093370c0, {{49.0, 240.0}, {139.5, 14.5}}, label: 'Dec 5, 2026 at 10:00 AM'
+                                          StaticText, 0x109337200, {{49.0, 256.5}, {39.0, 14.5}}, label: '30 min'
+                                          StaticText, 0x109337340, {{92.0, 256.5}, {35.0, 14.5}}, label: '3 sets'
+                                      Other, 0x109337480, {{1343.0, 204.0}, {30.0, 798.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x1093375c0, {{1370.0, 932.0}, {3.0, 71.5}}
+                                      Other, 0x109337700, {{1343.0, 204.0}, {30.0, 798.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x109337840, {{1370.0, 932.0}, {3.0, 71.5}}
+                            Toolbar, 0x109337980, {{0.0, 0.0}, {1376.0, 1032.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x109337e80, {{0.0, 0.0}, {1376.0, 1032.0}}
+                Other, 0x109337ac0, {{0.0, 0.0}, {1376.0, 1032.0}}
+                  Other, 0x109337d40, {{0.0, 32.0}, {1376.0, 44.0}}
+                    Button, 0x109337c00, {{493.5, 36.0}, {56.0, 36.0}}, identifier: 'ToggleSideBar', label: 'Toggle sidebar'
+                    Button, 0x109336bc0, {{549.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today'
+                      Button, 0x108770000, {{549.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today'
+                    Button, 0x108770140, {{628.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity', Selected
+                      Button, 0x108770280, {{628.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity', Selected
+                    Button, 0x1087703c0, {{719.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                      Button, 0x108770500, {{719.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                    Button, 0x108770640, {{821.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life'
+                      Button, 0x108770780, {{821.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life'
+              Other, 0x1087708c0, {{0.0, 32.0}, {1376.0, 980.0}}
+              Other, 0x108770a00, {{688.0, 522.0}, {0.0, 0.0}}
+    Window, 0x108770b40, {{0.0, 0.0}, {1376.0, 1032.0}}
+      Other, 0x108770c80, {{0.0, 0.0}, {1376.0, 1032.0}}
+        Other, 0x108770dc0, {{0.0, 0.0}, {1376.0, 1032.0}}
+Path to element:
+ →Application, 0x104fe5400, pid: 51680, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x108770f00, pid: 51680, label: 'DUNE'
+  }
+)

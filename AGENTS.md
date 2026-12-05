@@ -159,7 +159,7 @@ A skill is a set of local instructions to follow that is stored in a `SKILL.md` 
   - `.codex/skill-compat.md`
   - `.codex/agent-memory/README.md`
 - 공통 실행 규칙(`Task tool`, `TodoWrite`, read-only review, memory policy)은 `.codex/skill-compat.md` 를 canonical source로 사용합니다.
-- `/cleanup` 및 `/ship`에서 worktree를 제거하기 전에 `.codex/skill-compat.md`의 **외부 DerivedData 정리** 절차로 해당 worktree 소유 캐시만 함께 삭제합니다. `info.plist`의 `WorkspacePath`로 소유를 확인하며 다른 worktree·main·공용·소유 미확인 캐시는 보존합니다.
+- linked worktree를 종료하는 모든 경로(`/ship`, `/run`·`/work`의 Ship, `review-ship`, `/cleanup`, 명시적 수동 정리)는 [워크트리 종료 절차](.codex/skill-compat.md#워크트리-종료-절차)를 따릅니다. 제거 전 해당 worktree 소유 시뮬레이터와 외부 DerivedData를 정리하고 잔여를 확인합니다. 최종 보고에서 원격 머지와 로컬 자원 정리 결과를 각각 기록합니다.
 - 머지 관측 hook은 `.codex/skill-compat.md`의 **머지 관측 후 정리 hook**을 따릅니다. 활성 채팅 소유권을 Git·프로세스 상태만으로 증명할 수 없어 자동 실행은 후보를 조회·기록만 합니다. worktree·브랜치·소유 simulator/DerivedData의 실제 삭제는 소유자가 해당 채팅의 종료를 확인한 명시적 수동 `--apply` 또는 `/ship`·`/cleanup`에서만 수행합니다. 설치·갱신은 공용 hook 사본과 설정에 영향을 주므로 별도 검증 전 현재 `dune.autoCleanupMerged=false`를 유지합니다.
 - agent별 모델/추론/edit policy/memory source는 `.codex/agent-map.md` 를 canonical source로 사용합니다.
 - 모델 분담과 토큰 절감 실행은 `.codex/skill-compat.md`의 공통 정책을 따릅니다. 위임 시 `.codex/agent-map.md`의 모델을 실제 호출 인자로 전달하며, 테스트/검증 재사용 시에만 `.codex/token-efficiency.md`를 읽습니다. 문서 배정은 현재 작업이나 앱 전역 모델을 자동 변경하지 않습니다.

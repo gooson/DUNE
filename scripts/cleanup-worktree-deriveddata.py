@@ -27,16 +27,23 @@ class Cache(NamedTuple):
     inode: int
 
 
+def git_path(root: Path, option: str) -> Path:
+    output = subprocess.check_output(
+        ["git", "-C", str(root), "rev-parse", "--path-format=absolute", option],
+        stderr=subprocess.PIPE,
+    )
+    # Git appends one LF. The path can contain CR or LF itself.
+    path = Path(os.fsdecode(output.removesuffix(b"\n")))
+    if not path.is_absolute():
+        raise ValueError(f"Git {option} did not return an absolute path")
+    return path.resolve(strict=True)
+
+
 def worktree_root(path: Path) -> Path:
     root = path.expanduser().resolve(strict=True)
-    result = subprocess.run(
-        ["git", "-C", str(root), "rev-parse", "--show-toplevel", "--git-dir", "--git-common-dir"],
-        check=True, capture_output=True, text=True,
-    )
-    paths = result.stdout.splitlines()
-    if len(paths) != 3 or Path(paths[0]).resolve(strict=True) != root:
+    if git_path(root, "--show-toplevel") != root:
         raise ValueError(f"Expected an existing Git worktree root: {root}")
-    if (root / paths[1]).resolve(strict=True) == (root / paths[2]).resolve(strict=True):
+    if git_path(root, "--git-dir") == git_path(root, "--git-common-dir"):
         raise ValueError(f"Primary checkout is protected; expected a linked worktree: {root}")
     return root
 

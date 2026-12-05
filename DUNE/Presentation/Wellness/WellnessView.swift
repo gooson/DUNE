@@ -9,6 +9,7 @@ struct WellnessView: View {
     @State private var isShowingComparison = false
     @State private var isShowingRealtimePosture = false
     @State private var lastHandledWeightEntrySignal = 0
+    @State private var vitalSourceRefreshGeneration = 0
     @Environment(\.modelContext) private var modelContext
     @Environment(\.appTheme) private var theme
     @Environment(\.colorScheme) private var colorScheme
@@ -102,6 +103,11 @@ struct WellnessView: View {
                                 WellnessSleepPredictionCard(prediction: viewModel.sleepPrediction)
                             }
                         }
+
+                        WellnessVitalSourceSummary(
+                            refreshSignal: refreshSignal,
+                            refreshGeneration: vitalSourceRefreshGeneration
+                        )
 
                         // Independent local records remain available without HealthKit metrics.
                         WellnessInjuryBannerView(
@@ -375,6 +381,7 @@ struct WellnessView: View {
             }
         }
         .waveRefreshable {
+            vitalSourceRefreshGeneration += 1
             await viewModel.performRefresh()
         }
         .task(id: refreshSignal) {
