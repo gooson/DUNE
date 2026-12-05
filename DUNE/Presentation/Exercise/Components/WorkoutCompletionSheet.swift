@@ -253,6 +253,7 @@ struct WorkoutCompletionSheet: View {
         .padding(DS.Spacing.lg)
         .frame(maxWidth: 640, alignment: .leading)
         .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("workout-notes-result")
     }
 
