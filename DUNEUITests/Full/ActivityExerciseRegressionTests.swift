@@ -20,6 +20,16 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
             )
             XCTAssertEqual(XCTWaiter.wait(for: [landscape], timeout: 8), .completed)
         }
+        func returnFromDetail(to title: String) {
+            if isPad {
+                let back = app.navigationBars.buttons.matching(identifier: "BackButton")
+                    .matching(NSPredicate(format: "label == %@", title)).firstMatch
+                XCTAssertTrue(back.waitForExistence(timeout: 5), "Missing Back button to \(title)")
+                back.auditTap()
+            } else {
+                app.navigationBars.buttons.firstMatch.auditTap()
+            }
+        }
         navigateToActivity()
         XCTAssertTrue(app.waitAndTapToolbarAction("activity-workout-menu"))
         XCTAssertTrue(app.waitAndTap("workout-menu-week"))
@@ -80,7 +90,7 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         XCTAssertTrue(app.buttons["weekly-plan-start-\(pendingID)"].firstMatch.waitForExistence(timeout: 5),
                       "Scheduled routine should keep a preparation action")
         captureW15Calendar("W15 scheduled routine detail")
-        app.navigationBars.buttons.firstMatch.auditTap()
+        returnFromDetail(to: "Workout Calendar")
 
         XCTAssertTrue(app.revealFullyVisible("workout-calendar-completed-\(completedID)", in: detailsScroll))
         let completed = app.buttons["workout-calendar-completed-\(completedID)"].firstMatch
@@ -99,8 +109,8 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         XCTAssertTrue(app.scrollViews["exercise-session-detail-scroll"].firstMatch.waitForExistence(timeout: 5),
                       "Linked history row should open the saved record detail")
         captureW15Calendar("W15 linked saved workout detail")
-        app.navigationBars.buttons.firstMatch.auditTap()
-        app.navigationBars.buttons.firstMatch.auditTap()
+        returnFromDetail(to: "Completed Workouts")
+        returnFromDetail(to: "Workout Calendar")
 
         let selectedDate = app.descendants(matching: .any)["calendar-selected-date"].firstMatch
         XCTAssertTrue(selectedDate.waitForExistence(timeout: 5))
