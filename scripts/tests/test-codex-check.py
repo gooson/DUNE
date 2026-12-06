@@ -54,7 +54,7 @@ class CodexCheckTests(unittest.TestCase):
         self.assertEqual(result.stdout, "")
         self.assertEqual(len(result.stderr.splitlines()), 1, result.stderr)
         self.assertTrue(result.stderr.startswith("verification failed:"), result.stderr)
-        self.assertIn(str(obstruction), result.stderr)
+        self.assertIn(str(obstruction.resolve()), result.stderr)
         self.assertFalse((self.root / "child-ran").exists())
 
     def test_run_reports_store_file_without_running_command(self):
