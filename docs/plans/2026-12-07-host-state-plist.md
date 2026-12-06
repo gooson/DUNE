@@ -2,7 +2,7 @@
 tags: [ui-test, host-state, plist, testing]
 date: 2026-12-07
 category: plan
-status: approved
+status: implemented
 topic: UI 테스트 호스트 잠금 진단 보존
 confidence: high
 related_solutions: [../solutions/testing/2026-10-25-session-audit-and-ui-host-context.md]
