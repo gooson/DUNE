@@ -7,6 +7,7 @@ import json
 import os
 import re
 from collections import Counter
+from functools import cache
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
@@ -118,6 +119,13 @@ def document_files():
 
 
 def inventory():
+    @cache
+    def resolve_target(candidate):
+        target = candidate.resolve()
+        if target.is_relative_to(ROOT) and target.is_file():
+            return target.relative_to(ROOT).as_posix()
+        return ""
+
     themes = json.loads((ROOT / "docs/design/theme-map/manifest.json").read_text())
     names = {item["file"]: item["name"] + " · " + item["title"] for item in themes["themes"]}
     entries = []
@@ -137,15 +145,14 @@ def inventory():
             parsed = urlsplit(href)
             if parsed.scheme or parsed.netloc or not parsed.path:
                 continue
-            target = (file.parent / unquote(parsed.path)).resolve()
-            if target.is_relative_to(ROOT) and target.is_file():
-                links.append(target.relative_to(ROOT).as_posix())
+            target = resolve_target(file.parent / unquote(parsed.path))
+            if target:
+                links.append(target)
         redirect = ""
         if parser.redirect:
             parsed = urlsplit(parser.redirect)
-            target = (file.parent / unquote(parsed.path)).resolve()
-            if not parsed.scheme and not parsed.netloc and target.is_relative_to(ROOT) and target.is_file():
-                redirect = target.relative_to(ROOT).as_posix()
+            if not parsed.scheme and not parsed.netloc and parsed.path:
+                redirect = resolve_target(file.parent / unquote(parsed.path))
         profile = "evidence" if category(path) == "실제 화면" else "reference" if path in HUBS else "artifact" if category(path) == "편집 원본" else "study" if category(path) == "디자인 시안" else "layout"
         entries.append({"path": path, "href": quote(path, safe="/"), "title": title, "redirect": redirect, "profile": profile,
                         "group": category(path), "topic": topic(path), "date": max(dates, default=""),
