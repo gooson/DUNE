@@ -270,7 +270,6 @@ struct WellnessVitalSourceRangeView: View {
                     .font(.caption).foregroundStyle(DS.Color.textSecondary)
                     VitalSourceWeekChart(metric: metric, history: history, selectedDay: $selectedDay)
                         .frame(height: 200)
-                        .accessibilityIdentifier("vital-source-week-chart")
                     if let point = history.week.first(where: { $0.day == selectedDay }), let value = point.value {
                         Text(verbatim: point.day.formatted(date: .abbreviated, time: .omitted) + " · " + metric.formatted(value))
                             .font(.subheadline.weight(.medium))
@@ -418,6 +417,7 @@ private struct VitalSourceWeekChart: View {
             .chartYAxis { AxisMarks(position: .trailing) { AxisGridLine(); AxisValueLabel() } }
             .chartLegend(.hidden)
             .clipped()
+            .accessibilityIdentifier("vital-source-week-chart")
 
             Text("Choose a day")
                 .font(.caption)
@@ -433,6 +433,7 @@ private struct VitalSourceWeekChart: View {
                             .frame(maxWidth: .infinity, minHeight: 44)
                             .background(selectedDay == point.day ? metric.tint.opacity(0.18) : .clear,
                                         in: RoundedRectangle(cornerRadius: DS.Radius.sm))
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(Text(verbatim: point.day.formatted(date: .abbreviated, time: .omitted) + " · " + (point.value.map(metric.formatted) ?? String(localized: "No readings yet"))))

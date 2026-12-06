@@ -181,6 +181,10 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
     }
 
     private func captureW15Calendar(_ name: String) {
+        if VisualAudit.isEnabled {
+            VisualAudit.capture(name)
+            return
+        }
         let isPad = UIDevice.current.userInterfaceIdiom == .pad
         let device = isPad ? "iPad" : "iPhone"
         // App-only screenshots can crop the right edge of a rotated iPad window.

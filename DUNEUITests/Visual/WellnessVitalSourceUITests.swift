@@ -118,7 +118,9 @@ final class WellnessVitalSourceUITests: SeededUITestBaseCase {
         XCTAssertTrue(element("vital-source-week-chart").exists, "Seven-day history must be visible")
         XCTAssertTrue(element("vital-source-coverage").label.contains("23 of 28"), "Measured-day count must exclude five missing days")
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("vital-source-day-3", maxSwipes: 8))
-        element("vital-source-day-3").tap()
+        let missingDay = element("vital-source-day-3")
+        XCTAssertGreaterThanOrEqual(missingDay.frame.height, 44)
+        missingDay.tap()
         XCTAssertTrue(element("vital-source-selected-empty").waitForExistence(timeout: 5),
                       "The fixture's missing day must not invent an HRV reading")
         captureState("H01-vital-source-HRV-missing-day")

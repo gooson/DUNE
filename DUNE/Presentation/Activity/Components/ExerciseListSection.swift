@@ -118,7 +118,7 @@ struct ExerciseListSection: View {
             let groups = Dictionary(grouping: items) { calendar.startOfDay(for: $0.date) }
             ForEach(groups.keys.sorted(by: >), id: \.self) { day in
                 VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                    Text(day, format: .dateTime.month(.abbreviated).day())
+                    Text(day, format: .dateTime.year().month(.abbreviated).day())
                         .font(.subheadline.weight(.semibold))
                         .accessibilityAddTraits(.isHeader)
                     StandardCard(padding: DS.Spacing.sm) {

@@ -248,6 +248,7 @@ struct TodayBriefEvidenceView: View {
                                 }
                             }
                             .buttonStyle(CardNavigationButtonStyle())
+                            .accessibilityValue(Text(VitalSourceMetric.sleep.formatted(sleep.value)))
                             .accessibilityIdentifier("today-brief-source-sleep")
                         } else if case .recorded(let minutes) = historicalSleep {
                             TodayBriefMeasurement(metric: .sleep, value: minutes)
