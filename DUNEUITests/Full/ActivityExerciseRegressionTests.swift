@@ -8,7 +8,7 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         configuration.additionalArguments += [
             "--ui-reset-weekly-workout-plan", "--ui-w15-calendar-fixture",
             "-AppleLanguages", "(en)", "-AppleLocale", "en_US"
-        ]
+        ] + VisualAudit.crimsonWakeArguments
         launchApp(with: configuration)
         let isPad = UIDevice.current.userInterfaceIdiom == .pad
         defer { if isPad { XCUIDevice.shared.orientation = .portrait } }
@@ -32,6 +32,20 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         }
         navigateToActivity()
         XCTAssertTrue(app.waitAndTapToolbarAction("activity-workout-menu"))
+        XCTAssertTrue(app.buttons["workout-menu-today"].firstMatch.waitForExistence(timeout: 8))
+        for id in ["workout-menu-week", "workout-menu-time", "workout-menu-history"] {
+            XCTAssertTrue(app.buttons[id].firstMatch.exists, "Workout menu keeps all four routes")
+        }
+        captureW15Calendar("workout-menu-overview")
+        app.buttons["workout-menu-history"].firstMatch.auditTap()
+        XCTAssertTrue(app.descendants(matching: .any)["workout-menu-history-screen"].firstMatch
+            .waitForExistence(timeout: 8))
+        let recentRow = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@", "activity-recent-workout-"
+        )).firstMatch
+        XCTAssertTrue(recentRow.waitForExistence(timeout: 8), "Seeded workouts appear in dated history")
+        captureW15Calendar("workout-menu-recent-records")
+        returnFromDetail(to: "Workout Menu")
         XCTAssertTrue(app.waitAndTap("workout-menu-week"))
         XCTAssertTrue(app.descendants(matching: .any)["weekly-workout-plan"].firstMatch.waitForExistence(timeout: 8))
 
@@ -58,6 +72,7 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         let restDayRecordID = "A1500000-0000-4000-8000-000000000013"
         let detailsScroll = app.scrollViews["weekly-plan-template-list"].firstMatch
         XCTAssertTrue(detailsScroll.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["calendar-selected-date"].firstMatch.exists)
         if isPad {
             XCTAssertLessThan(todayButton.frame.maxX, detailsScroll.frame.minX,
                               "Landscape iPad should show the calendar alongside the selected day's details.")

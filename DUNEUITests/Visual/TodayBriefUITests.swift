@@ -6,7 +6,7 @@ final class TodayBriefUITests: SeededUITestBaseCase {
 
     override var additionalLaunchArguments: [String] {
         ["--ui-today-brief-fixture", "--ui-reset-weekly-workout-plan",
-         "-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-morningBriefingDisabled", "YES"]
+         "-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-morningBriefingDisabled", "YES"] + VisualAudit.crimsonWakeArguments
     }
 
     override var additionalLaunchEnvironment: [String: String] {

@@ -6,7 +6,7 @@ final class WellnessVitalSourceUITests: SeededUITestBaseCase {
     override var initialTabSelectionArgument: String? { "wellness" }
 
     override var additionalLaunchArguments: [String] {
-        ["-morningBriefingDisabled", "YES", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        ["-morningBriefingDisabled", "YES", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"] + VisualAudit.crimsonWakeArguments
     }
 
     override var additionalLaunchEnvironment: [String: String] {
@@ -117,6 +117,14 @@ final class WellnessVitalSourceUITests: SeededUITestBaseCase {
         XCTAssertTrue(element("vital-source-latest-time").exists, "Latest measurement time must be shown")
         XCTAssertTrue(element("vital-source-week-chart").exists, "Seven-day history must be visible")
         XCTAssertTrue(element("vital-source-coverage").label.contains("23 of 28"), "Measured-day count must exclude five missing days")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("vital-source-day-3", maxSwipes: 8))
+        element("vital-source-day-3").tap()
+        XCTAssertTrue(element("vital-source-selected-empty").waitForExistence(timeout: 5),
+                      "The fixture's missing day must not invent an HRV reading")
+        captureState("H01-vital-source-HRV-missing-day")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("vital-source-day-6", maxSwipes: 8))
+        element("vital-source-day-6").tap()
+        XCTAssertTrue(element("vital-source-selected-reading").waitForExistence(timeout: 5))
         captureState("H01-vital-source-HRV-current-range")
 
         openSources()
@@ -138,6 +146,16 @@ final class WellnessVitalSourceUITests: SeededUITestBaseCase {
             XCTAssertTrue(element("vital-source-state-ready").waitForExistence(timeout: 8))
             XCTAssertTrue(element("vital-source-latest-value").label.contains(expectedValue), "\(metric) latest value must match synthetic fixture")
             XCTAssertTrue(element("vital-source-week-chart").exists)
+            if metric == "sleep" {
+                XCTAssertTrue(app.scrollToHittableElementIfNeeded("vital-source-day-3", maxSwipes: 8))
+                element("vital-source-day-3").tap()
+                XCTAssertTrue(element("vital-source-selected-empty").waitForExistence(timeout: 5),
+                              "A missing sleep day remains blank")
+                captureState("H01-vital-source-sleep-missing-day")
+                XCTAssertTrue(app.scrollToHittableElementIfNeeded("vital-source-day-6", maxSwipes: 8))
+                element("vital-source-day-6").tap()
+                XCTAssertTrue(element("vital-source-selected-reading").waitForExistence(timeout: 5))
+            }
             captureState("H01-vital-source-\(metric)-current-range")
             openSources()
             assertSourceAndTime("Apple Watch", rowID: "vital-source-adopted")
