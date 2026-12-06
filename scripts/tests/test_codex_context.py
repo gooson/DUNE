@@ -1,5 +1,6 @@
 """Exercise snapshot scope and stale detection using real isolated Git repositories."""
 
+import errno
 import importlib.util
 import json
 from pathlib import Path
@@ -192,6 +193,48 @@ class ContextTests(unittest.TestCase):
         result = self.run_helper("snapshot", "--base", "nonexistent-ref")
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(result.stdout, "")
+
+    def test_failed_manifest_write_removes_only_the_incomplete_snapshot(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            store = Path(temporary)
+            previous = store / "codex-context-previous"
+            previous.mkdir()
+            patch = previous / "branch.patch"
+            patch.write_text("keep previous patch")
+            original_write = Path.write_text
+
+            def fail_manifest(path, *args, **kwargs):
+                if path.name == "manifest.json":
+                    original_write(path, "partial manifest")
+                    raise OSError(errno.ENOSPC, "No space left on device")
+                return original_write(path, *args, **kwargs)
+
+            with mock.patch.object(tempfile, "tempdir", temporary):
+                with mock.patch.object(Path, "write_text", fail_manifest):
+                    with mock.patch.object(context_helper, "emit") as emit:
+                        with self.assertRaisesRegex(OSError, "No space left on device"):
+                            context_helper.snapshot(self.root.resolve(), self.base)
+                    emit.assert_not_called()
+
+            self.assertEqual(list(store.glob("codex-context-*")), [previous])
+            self.assertEqual(patch.read_text(), "keep previous patch")
+
+    def test_failed_patch_command_removes_partial_output(self):
+        run = subprocess.run
+
+        def fail_patch(command, **kwargs):
+            output = kwargs.get("stdout")
+            if Path(getattr(output, "name", ".")).name == "staged.patch":
+                output.write(b"partial patch")
+                raise subprocess.CalledProcessError(1, command)
+            return run(command, **kwargs)
+
+        with tempfile.TemporaryDirectory() as temporary:
+            with mock.patch.object(tempfile, "tempdir", temporary):
+                with mock.patch.object(subprocess, "run", side_effect=fail_patch):
+                    with self.assertRaises(subprocess.CalledProcessError):
+                        context_helper.snapshot(self.root.resolve(), self.base)
+            self.assertEqual(list(Path(temporary).glob("codex-context-*")), [])
 
     def test_inventory_does_not_print_instruction_content(self):
         (self.root / "AGENTS.md").write_text("PRIVATE INSTRUCTION BODY")
