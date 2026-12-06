@@ -169,8 +169,20 @@ final class TodayTimelineUITests: SeededUITestBaseCase {
         let scroll = openTimeline()
         let workout = element(Fixture.afternoon)
         XCTAssertTrue(workout.waitForExistence(timeout: 10))
+        let date = element("today-timeline-date")
+        let initialDateY = date.frame.midY
+        let isLandscape = scroll.frame.width > scroll.frame.height
+        if isLandscape {
+            // The workout can fit on the first unfolded screen. Move into the lower
+            // records first so the round trip always exercises a real scroll offset.
+            XCTAssertTrue(app.revealFullyVisible(Fixture.water, in: scroll))
+        }
         XCTAssertTrue(app.revealFullyVisible(Fixture.afternoon, in: scroll))
-        let dateBefore = element("today-timeline-date").label
+        if isLandscape {
+            XCTAssertGreaterThan(initialDateY - date.frame.midY, 58,
+                                 "This round trip must begin in a scrolled timeline")
+        }
+        let dateBefore = date.label
         capture("T22-Today-timeline-before-workout-open")
         let positionBefore = workout.frame.midY
         workout.auditTap()
