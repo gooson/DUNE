@@ -180,7 +180,7 @@ private struct HabitComparisonHabitPicker: View {
         }
         .scrollContentBackground(.hidden)
         .background { DetailWaveBackground() }
-        .navigationTitle("Habit")
+        .englishNavigationTitle("Habit")
         .navigationBarTitleDisplayMode(.inline)
     }
 }

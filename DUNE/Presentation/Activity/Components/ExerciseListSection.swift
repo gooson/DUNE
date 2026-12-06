@@ -18,6 +18,8 @@ struct ExerciseListSection: View {
     let rewardEvents: [WorkoutRewardEvent]
     let rowStyle: UnifiedWorkoutRow.Style
     let preferLocalMetricRecords: Bool
+    let groupsByDate: Bool
+    @Environment(\.calendar) private var calendar
     @State private var isShowingExerciseView = false
     @State private var showsEarlierWorkouts = false
 
@@ -32,6 +34,7 @@ struct ExerciseListSection: View {
         rewardEvents: [WorkoutRewardEvent] = [],
         rowStyle: UnifiedWorkoutRow.Style = .compact,
         preferLocalMetricRecords: Bool = false,
+        groupsByDate: Bool = false,
         exerciseLibrary: ExerciseLibraryQuerying = ExerciseLibraryService.shared
     ) {
         self.workouts = workouts
@@ -42,6 +45,7 @@ struct ExerciseListSection: View {
         self.rewardEvents = rewardEvents
         self.rowStyle = rowStyle
         self.preferLocalMetricRecords = preferLocalMetricRecords
+        self.groupsByDate = groupsByDate
         self.exerciseLibrary = exerciseLibrary
     }
 
@@ -77,31 +81,11 @@ struct ExerciseListSection: View {
                 }
             }
 
-            if !showsSeeAllButton {
-                let visibleItems = Array(content.items.prefix(max(limit, 0)))
-                let dates = Array(Set(visibleItems.map { Calendar.current.startOfDay(for: $0.date) })).sorted(by: >)
-                ForEach(dates, id: \.self) { date in
-                    VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                        Text(date.formatted(date: .abbreviated, time: .omitted))
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(.secondary)
-                            .padding(.top, DS.Spacing.xs)
-                        ForEach(visibleItems.filter { Calendar.current.isDate($0.date, inSameDayAs: date) }) { item in
-                            workoutLink(for: item, recordsByID: content.recordsByID)
-                        }
-                    }
-                }
-            } else {
-                ForEach(content.items.prefix(max(limit, 0))) { item in
-                    workoutLink(for: item, recordsByID: content.recordsByID)
-                }
-            }
+            workoutRows(content.items.prefix(max(limit, 0)), recordsByID: content.recordsByID)
 
-            if showsSeeAllButton && content.items.count > max(limit, 0) {
+            if content.items.count > max(limit, 0) {
                 DisclosureGroup(isExpanded: $showsEarlierWorkouts) {
-                    ForEach(content.items.dropFirst(max(limit, 0)).prefix(3)) { item in
-                        workoutLink(for: item, recordsByID: content.recordsByID)
-                    }
+                    workoutRows(content.items.dropFirst(max(limit, 0)).prefix(3), recordsByID: content.recordsByID)
                 } label: {
                     Text("Earlier Workouts")
                         .font(.subheadline.weight(.semibold))
@@ -125,6 +109,31 @@ struct ExerciseListSection: View {
         }
         .navigationDestination(isPresented: $isShowingExerciseView) {
             ExerciseView()
+        }
+    }
+
+    @ViewBuilder
+    private func workoutRows(_ items: ArraySlice<ExerciseListItem>, recordsByID: [UUID: ExerciseRecord]) -> some View {
+        if groupsByDate {
+            let groups = Dictionary(grouping: items) { calendar.startOfDay(for: $0.date) }
+            ForEach(groups.keys.sorted(by: >), id: \.self) { day in
+                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                    Text(day, format: .dateTime.month(.abbreviated).day())
+                        .font(.subheadline.weight(.semibold))
+                        .accessibilityAddTraits(.isHeader)
+                    StandardCard(padding: DS.Spacing.sm) {
+                        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                            ForEach(groups[day, default: []]) { item in
+                                workoutLink(for: item, recordsByID: recordsByID)
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            ForEach(items) { item in
+                workoutLink(for: item, recordsByID: recordsByID)
+            }
         }
     }
 

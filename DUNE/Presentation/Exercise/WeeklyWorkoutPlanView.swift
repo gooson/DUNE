@@ -95,6 +95,19 @@ struct WeeklyWorkoutPlanView: View {
         } message: { Text(errorMessage ?? "Please try again.") }
     }
 
+    @ViewBuilder
+    private func dayStatus(_ entries: [WeeklyWorkoutPlan.Entry], hasRecords: Bool) -> some View {
+        if entries.contains(where: { !$0.isRestDay && !$0.isCompleted }) {
+            Label("Planned", systemImage: "circle")
+        }
+        if entries.contains(where: \.isCompleted) || hasRecords {
+            Label("Completed", systemImage: "checkmark.circle.fill")
+        }
+        if entries.contains(where: \.isRestDay) {
+            Label("Rest Day", systemImage: "moon.fill")
+        }
+    }
+
     private func dayDetails(_ index: WorkoutCalendarActuals.Index) -> some View {
         let entries = store.plan.items(on: selectedDate, calendar: calendar)
         let hasRecords = index.dates.contains(calendar.startOfDay(for: selectedDate))
@@ -115,15 +128,13 @@ struct WeeklyWorkoutPlanView: View {
                     Text(selectedDate.formatted(date: .complete, time: .omitted))
                         .font(.title3.weight(.bold))
                         .accessibilityIdentifier("calendar-selected-date")
-                    HStack(spacing: DS.Spacing.sm) {
-                        if entries.contains(where: { !$0.isRestDay && !$0.isCompleted }) {
-                            Label("Planned", systemImage: "circle")
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: DS.Spacing.sm) {
+                            dayStatus(entries, hasRecords: hasRecords)
                         }
-                        if entries.contains(where: \.isCompleted) || hasRecords {
-                            Label("Completed", systemImage: "checkmark.circle.fill")
-                        }
-                        if entries.contains(where: \.isRestDay) {
-                            Label("Rest Day", systemImage: "moon.fill")
+                        .fixedSize(horizontal: true, vertical: false)
+                        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                            dayStatus(entries, hasRecords: hasRecords)
                         }
                     }
                     .font(.caption.weight(.medium))

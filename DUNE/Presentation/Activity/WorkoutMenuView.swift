@@ -201,10 +201,14 @@ struct WorkoutMenuView: View {
                 limit: 20,
                 showsSeeAllButton: false,
                 rowStyle: .full,
-                preferLocalMetricRecords: true
+                preferLocalMetricRecords: true,
+                groupsByDate: true
             )
             .padding()
+            .frame(maxWidth: DS.Layout.rootContentMaxWidth)
+            .frame(maxWidth: .infinity)
         }
+        .background { DetailWaveBackground() }
         .navigationTitle("Recent Workouts")
         .accessibilityIdentifier("workout-menu-history-screen")
     }

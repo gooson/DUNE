@@ -106,7 +106,7 @@ private struct VitalSourceSummaryRow: View {
                     Text(latest.measuredAt.formatted(date: .abbreviated, time: .shortened))
                         .font(.caption2)
                         .foregroundStyle(DS.Color.textSecondary)
-                        .lineLimit(1)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             .frame(maxWidth: .infinity, minHeight: 100, alignment: .topLeading)
@@ -436,11 +436,15 @@ private struct VitalSourceWeekChart: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(Text(verbatim: point.day.formatted(date: .abbreviated, time: .omitted) + " · " + (point.value.map(metric.formatted) ?? String(localized: "No readings yet"))))
+                    .accessibilityAddTraits(selectedDay == point.day ? .isSelected : [])
                     .accessibilityIdentifier("vital-source-day-\(history.week.firstIndex(where: { $0.day == point.day }) ?? 0)")
                 }
             }
         }
-        .task { if selectedDay == nil { selectedDay = history.week.last?.day } }
+        .onChange(of: history.week.last?.day, initial: true) {
+            if let selectedDay, history.week.contains(where: { $0.day == selectedDay }) { return }
+            selectedDay = history.week.last(where: { $0.value != nil })?.day
+        }
     }
 }
 
