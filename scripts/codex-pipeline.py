@@ -570,7 +570,7 @@ def report_state(root, store, ident):
                 if not isinstance(receipt_id, str) or path.name != f"{prefix}-{key_for(receipt_id)}.json":
                     raise ValueError("receipt identifier does not match filename")
                 entries.append(summarize(root, store, record, cache))
-            except (OSError, ValueError, KeyError, TypeError) as error:
+            except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
                 invalid_receipts.append({"file": path.name, "reason": str(error)})
     if invalid_receipts:
         result["invalid_receipts"] = invalid_receipts
