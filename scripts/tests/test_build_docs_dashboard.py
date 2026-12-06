@@ -181,6 +181,40 @@ print(json.dumps({'entries': inventory(), 'visited': visited}))
         self.assertEqual((self.root / 'index.html').read_text(), 'old index')
         self.assertEqual(unchanged_scene.read_bytes(), original_scene)
 
+    def test_inventory_reuses_target_lookup_only_within_one_scan(self):
+        self.write('docs/first.html', '''
+            <meta http-equiv="refresh" content="0; url=public.html?redirect">
+            <a href="public.html#top">Public</a>
+            <a href="missing.html">Missing</a>
+            <a href="missing.html?preview">Preview</a>
+        ''')
+        self.write('docs/second.html', '<a href="%70ublic.html">Public</a>')
+        self.write('other/third.html', '<a href="public.html">Different target</a>')
+        public = self.root / 'docs/public.html'
+        missing = self.root / 'docs/missing.html'
+        resolved = []
+        original_resolve = Path.resolve
+
+        def count_resolution(path, *args, **kwargs):
+            resolved.append(path)
+            return original_resolve(path, *args, **kwargs)
+
+        with patch.object(Path, 'resolve', count_resolution):
+            entries = {entry['path']: entry for entry in BUILDER.inventory()}
+
+        self.assertEqual(entries['docs/first.html']['links'], ['docs/public.html'])
+        self.assertEqual(entries['docs/first.html']['redirect'], 'docs/public.html')
+        self.assertEqual(entries['docs/second.html']['links'], ['docs/public.html'])
+        self.assertEqual(entries['other/third.html']['links'], [])
+        self.assertEqual(resolved.count(public), 1)
+        self.assertEqual(resolved.count(missing), 1)
+
+        public.unlink()
+        self.write('docs/missing.html', '<title>Available</title>')
+        entries = {entry['path']: entry for entry in BUILDER.inventory()}
+        self.assertEqual(entries['docs/first.html']['links'], ['docs/missing.html'])
+        self.assertEqual(entries['docs/first.html']['redirect'], '')
+
     def test_build_and_check_collect_inventory_once_per_invocation(self):
         for args in ([], ['--check']):
             with self.subTest(args=args):

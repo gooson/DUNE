@@ -33,9 +33,27 @@ def destination_fields(row: str) -> dict[str, str]:
     return fields
 
 
-def validate(devices: dict, runtimes: dict, destinations: str, udid: str, platform: str) -> dict:
-    matches = [(runtime, device) for runtime, entries in devices.get("devices", {}).items()
-               for device in entries if device.get("udid") == udid]
+def object_entries(value: object, field: str) -> list[dict]:
+    if not isinstance(value, list):
+        raise ValueError(f"{field} must be an array")
+    for index, entry in enumerate(value):
+        if not isinstance(entry, dict):
+            raise ValueError(f"{field}[{index}] must be an object")
+    return value
+
+
+def validate(devices: object, runtimes: object, destinations: str, udid: str, platform: str) -> dict:
+    if not isinstance(devices, dict):
+        raise ValueError("simctl devices response must be an object")
+    device_groups = devices.get("devices")
+    if not isinstance(device_groups, dict):
+        raise ValueError("simctl devices field devices must be an object")
+
+    matches = []
+    for runtime, entries in device_groups.items():
+        for device in object_entries(entries, "simctl devices runtime entries"):
+            if device.get("udid") == udid:
+                matches.append((runtime, device))
     if len(matches) != 1:
         raise ValueError("Expected exactly one matching simulator device")
     runtime_id, device = matches[0]
@@ -44,8 +62,10 @@ def validate(devices: dict, runtimes: dict, destinations: str, udid: str, platfo
     prefix = f"com.apple.CoreSimulator.SimRuntime.{platform}-"
     if not runtime_id.startswith(prefix):
         raise ValueError(f"Simulator runtime is not for {platform}: {runtime_id}")
-    runtime_matches = [item for item in runtimes.get("runtimes", [])
-                       if item.get("identifier") == runtime_id]
+    if not isinstance(runtimes, dict):
+        raise ValueError("simctl runtimes response must be an object")
+    runtime_entries = object_entries(runtimes.get("runtimes"), "simctl runtimes field runtimes")
+    runtime_matches = [item for item in runtime_entries if item.get("identifier") == runtime_id]
     if len(runtime_matches) != 1 or runtime_matches[0].get("isAvailable") is not True:
         raise ValueError(f"Simulator runtime is unavailable: {runtime_id}")
     version = runtime_matches[0].get("version")
