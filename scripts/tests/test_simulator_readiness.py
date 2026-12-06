@@ -202,6 +202,26 @@ class SimulatorReadinessCLITests(unittest.TestCase):
         self.assertIn("No such file or directory: 'xcrun'", stderr)
         self.assertNotIn("Traceback", stderr)
 
+    def test_reports_invalid_simctl_json_structure(self):
+        cases = (
+            (0, [], "simctl devices response must be an object"),
+            (0, {}, "simctl devices field devices must be an object"),
+            (0, {"devices": None}, "simctl devices field devices must be an object"),
+            (0, {"devices": {self.runtime: {}}}, "simctl devices runtime entries must be an array"),
+            (0, {"devices": {self.runtime: [None]}}, "simctl devices runtime entries[0] must be an object"),
+            (1, None, "simctl runtimes response must be an object"),
+            (1, {}, "simctl runtimes field runtimes must be an array"),
+            (1, {"runtimes": {}}, "simctl runtimes field runtimes must be an array"),
+            (1, {"runtimes": [None]}, "simctl runtimes field runtimes[0] must be an object"),
+        )
+        for index, payload, message in cases:
+            with self.subTest(payload=payload, message=message):
+                responses = self.successful_commands()
+                responses[index].stdout = json.dumps(payload)
+                stdout, stderr = self.run_cli(responses, 2)
+                self.assertEqual(stdout, "")
+                self.assertEqual(stderr, f"Simulator readiness failed: {message}\n")
+
     def test_success_emits_only_readiness_json(self):
         stdout, stderr = self.run_cli(self.successful_commands(), 0)
         self.assertEqual(stderr, "")
