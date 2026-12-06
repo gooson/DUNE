@@ -988,6 +988,17 @@ sys.exit(int(sys.argv[1]))
         self.assertEqual(fp.call_count, 1)
         self.assertEqual(hashed.call_count, 1)
 
+        git_error = subprocess.CalledProcessError(128, ["git", "ls-files", "-z", "--cached"])
+        output = io.StringIO()
+        with mock.patch.object(pipeline.CHECK, "repo_root", return_value=self.root.resolve()), \
+             mock.patch.object(pipeline.CHECK, "fingerprint", side_effect=git_error) as fp, \
+             mock.patch.object(sys, "argv", ["codex-pipeline.py", "report"]), redirect_stdout(output):
+            self.assertEqual(pipeline.main(), 1)
+        self.assertEqual(fp.call_count, 1)
+        invalid = json.loads(output.getvalue())["invalid_receipts"]
+        self.assertEqual(len(invalid), 2)
+        self.assertTrue(all(str(git_error) == row["reason"] for row in invalid))
+
     def test_status_filters_before_validating_other_checks(self):
         self.assertEqual(self.cli(*self.verify_args()).returncode, 0)
         self.assertEqual(self.cli(*self.verify_args(ident="other")).returncode, 0)

@@ -130,8 +130,16 @@ def unresolved_runs(store):
 def cached_fingerprint(root, content_only, cache):
     key = ("fingerprint", content_only)
     if cache is not None and key in cache:
-        return cache[key]
-    value = CHECK.fingerprint(root, content_only)
+        value = cache[key]
+        if isinstance(value, subprocess.SubprocessError):
+            raise value.with_traceback(None)
+        return value
+    try:
+        value = CHECK.fingerprint(root, content_only)
+    except subprocess.SubprocessError as error:
+        if cache is not None:
+            cache[key] = error
+        raise
     if cache is not None:
         cache[key] = value
     return value
