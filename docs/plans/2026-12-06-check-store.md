@@ -1,7 +1,7 @@
 ---
 topic: Legacy verification store errors
 date: 2026-12-06
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - docs/solutions/testing/2026-12-06-check-git-errors.md
