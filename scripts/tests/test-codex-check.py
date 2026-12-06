@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Integration tests for explicit verification receipts in isolated Git repos."""
 
+import hashlib
 import json
 from pathlib import Path
 import signal
@@ -44,6 +45,41 @@ class CodexCheckTests(unittest.TestCase):
         self.assertEqual(self.helper("check").returncode, 0)
         self.assertNotEqual(self.helper("check", context="other").returncode, 0)
         self.assertNotEqual(self.helper("check", command=[sys.executable, "-c", "pass"]).returncode, 0)
+
+    def assert_run_rejects_store_obstruction(self, obstruction):
+        command = [sys.executable, "-c",
+                   "from pathlib import Path; Path('child-ran').touch()"]
+        result = self.helper("run", command=command)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout, "")
+        self.assertEqual(len(result.stderr.splitlines()), 1, result.stderr)
+        self.assertTrue(result.stderr.startswith("verification failed:"), result.stderr)
+        self.assertIn(str(obstruction.resolve()), result.stderr)
+        self.assertFalse((self.root / "child-ran").exists())
+
+    def test_run_reports_store_file_without_running_command(self):
+        store = self.root / ".codex-checks"
+        store.write_bytes(b"keep this file")
+
+        self.assert_run_rejects_store_obstruction(store)
+
+        self.assertEqual(store.read_bytes(), b"keep this file")
+        store.unlink()
+        self.assertEqual(self.helper("run").returncode, 0)
+        self.assertEqual(self.helper("check").returncode, 0)
+
+    def test_run_reports_lock_directory_without_running_command(self):
+        store = self.root / ".codex-checks"
+        key = hashlib.sha256(b"unit").hexdigest()[:24]
+        lock = store / f"{key}.lock"
+        lock.mkdir(parents=True)
+
+        self.assert_run_rejects_store_obstruction(lock)
+
+        self.assertEqual(list(store.iterdir()), [lock])
+        lock.rmdir()
+        self.assertEqual(self.helper("run").returncode, 0)
+        self.assertEqual(self.helper("check").returncode, 0)
 
     def test_content_changes_and_deletion_invalidate(self):
         for change in (
