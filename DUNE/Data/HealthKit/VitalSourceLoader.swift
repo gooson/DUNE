@@ -5,7 +5,9 @@ enum VitalSourceLoader {
         #if DEBUG
         let process = ProcessInfo.processInfo
         if process.arguments.contains("--uitesting"), let scenario = process.environment["DUNE_UI_VITAL_SOURCE"] {
-            return fixture(metric, scenario: scenario, now: now)
+            // Keep this fixture's readings anchored to today even when Today requests a past date.
+            let isHistoricalBrief = scenario.hasPrefix("today-brief") && !Calendar.current.isDateInToday(now)
+            return fixture(metric, scenario: scenario, now: isHistoricalBrief ? .now : now)
         }
         if let mock = SimulatorAdvancedMockDataProvider.current(referenceDate: now) {
             return mockReadings(metric, from: mock, now: now)
@@ -61,6 +63,8 @@ enum VitalSourceLoader {
         case "current": offsets = (0..<28).filter { $0 % 5 != 3 }
         case "forming": offsets = [0, 2, 4]
         case "stale": offsets = Array(2...15)
+        case "today-brief": offsets = Array(0...15)
+        case "today-brief-partial": offsets = Array((metric == .hrv ? 1 : 0)...15)
         default: return []
         }
 
@@ -74,7 +78,12 @@ enum VitalSourceLoader {
         return offsets.compactMap { offset in
             guard let day = calendar.date(byAdding: .day, value: -offset, to: calendar.startOfDay(for: now)) else { return nil }
             let measured = min(calendar.date(bySettingHour: 5, minute: 58, second: 0, of: day) ?? day, now)
-            let value = base + Double(offset.isMultiple(of: 2) ? -(offset % 5) : offset % 7)
+            let value: Double
+            if scenario.hasPrefix("today-brief"), metric == .sleep {
+                value = offset == 0 ? 402 : 440
+            } else {
+                value = base + Double(offset.isMultiple(of: 2) ? -(offset % 5) : offset % 7)
+            }
             let start = metric == .sleep ? measured.addingTimeInterval(-value * 60) : measured
             let chosen = VitalSourceRecord(source: "Apple Health", device: "Apple Watch", value: value,
                                           start: start, end: measured, receivedAt: min(now, measured.addingTimeInterval(5400)))

@@ -27,7 +27,7 @@ private extension VitalSourceHistory {
     }
 }
 
-private extension VitalSourceMetric {
+extension VitalSourceMetric {
     var title: LocalizedStringKey {
         switch self {
         case .hrv: "HRV"

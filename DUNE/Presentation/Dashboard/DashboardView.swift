@@ -4,6 +4,8 @@ import SwiftData
 struct DashboardView: View {
     @State private var viewModel: DashboardViewModel
     @Environment(\.calendar) private var calendar
+    @State private var todayBriefDate = Date.now
+    @State private var todayBriefRevision = 0
     @State private var selectedDay: DateComponents?
     @State private var selectedHistory: TodayHistory?
     @State private var historyRevision = 0
@@ -43,7 +45,6 @@ struct DashboardView: View {
     private let notificationHubIsActive: Bool
     private let onOpenNotifications: () -> Void
     private let onOpenActivity: () -> Void
-    private let onOpenWorkoutMenu: () -> Void
     private let onOpenWellness: () -> Void
     private let onLogWeight: () -> Void
     private let onInspectMetric: (HealthMetric) -> Void
@@ -72,7 +73,6 @@ struct DashboardView: View {
         notificationHubIsActive: Bool = false,
         onOpenNotifications: @escaping () -> Void = {},
         onOpenActivity: @escaping () -> Void = {},
-        onOpenWorkoutMenu: @escaping () -> Void = {},
         onOpenWellness: @escaping () -> Void = {},
         onLogWeight: @escaping () -> Void = {},
         onInspectMetric: @escaping (HealthMetric) -> Void = { _ in },
@@ -93,7 +93,6 @@ struct DashboardView: View {
         self.notificationHubIsActive = notificationHubIsActive
         self.onOpenNotifications = onOpenNotifications
         self.onOpenActivity = onOpenActivity
-        self.onOpenWorkoutMenu = onOpenWorkoutMenu
         self.onOpenWellness = onOpenWellness
         self.onLogWeight = onLogWeight
         self.onInspectMetric = onInspectMetric
@@ -122,6 +121,7 @@ struct DashboardView: View {
                 ) {
                     DashboardSkeletonView()
                 } else if viewModel.sortedMetrics.isEmpty && !viewModel.isLoading {
+                    todayDailyBrief
                     if viewModel.errorMessage != nil {
                         errorSection
                     } else if viewModel.isMirroredReadOnlyMode {
@@ -171,6 +171,7 @@ struct DashboardView: View {
         .onChange(of: refreshSignal) { _, _ in
             timelineRevision += 1
             reloadSelectedHistory()
+            todayBriefRevision += 1
         }
         .onChange(of: scrollToTopSignal) { _, _ in
             withAnimation(DS.Animation.standard) {
@@ -225,13 +226,18 @@ struct DashboardView: View {
         }
         .onReceive(Timer.publish(every: 60, on: .main, in: .common).autoconnect()) { _ in
             guard scenePhase == .active else { return }
+            if !calendar.isDateInToday(todayBriefDate) { todayBriefDate = .now }
             viewModel.refreshTimeContext()
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { viewModel.refreshTimeContext() }
+            if phase == .active {
+                todayBriefDate = .now
+                viewModel.refreshTimeContext()
+            }
         }
         .onReceive(NotificationCenter.default.mainThreadPublisher(for: .NSSystemTimeZoneDidChange)) { _ in
             reloadSelectedHistory()
+            todayBriefRevision += 1
             viewModel.refreshTimeContext()
         }
         .onAppear {
@@ -329,6 +335,7 @@ struct DashboardView: View {
         if selectedDay != nil {
             reloadSelectedHistory()
         } else {
+            todayBriefRevision += 1
             await loadDashboard()
         }
         timelineRevision += 1
@@ -352,6 +359,12 @@ struct DashboardView: View {
 
     private static let errorBannerTransition: AnyTransition =
         .opacity.combined(with: .move(edge: .top))
+
+    private var todayDailyBrief: some View {
+        let day = calendar.startOfDay(for: todayBriefDate)
+        return TodayDailyBriefView(day: day, canReadHealth: canLoadHealthKitData, revision: todayBriefRevision)
+            .id(day)
+    }
 
     // MARK: - Dashboard Content (split for type-checker)
 
@@ -386,6 +399,7 @@ struct DashboardView: View {
             .staggeredAppear(index: 0)
         }
 
+        todayDailyBrief
         timelineEntry(on: DashboardClock.now())
 
         // Yesterday Recap (morning only)
@@ -420,27 +434,21 @@ struct DashboardView: View {
             .staggeredAppear(index: 3)
         }
 
-        // Today's Brief (weather + coaching + briefing entry) — morning/daytime only
-        // Read from @State caches to avoid observation tracking of volatile async-mutated
-        // properties (focusInsight, coachingMessage, weatherSnapshot) during layout.
+        // Weather, coaching, and the full morning report use cached async inputs.
         if viewModel.shouldShowTodaysBrief,
            !isBriefingDisabled || cachedWeatherSnapshot != nil || cachedFocusInsight != nil || cachedCoachingMessage != nil {
-            VStack(alignment: .leading, spacing: 11) {
-                Text("Today's Brief")
-                    .font(.headline)
-                TodayBriefCard(
-                    weatherSnapshot: cachedWeatherSnapshot,
-                    weatherInsight: cachedWeatherCardInsight,
-                    focusInsight: cachedFocusInsight,
-                    coachingMessage: cachedCoachingMessage,
-                    conditionStatus: viewModel.briefingData?.conditionStatus,
-                    onOpenBriefing: { isShowingBriefing = true },
-                    onOpenWeatherDetail: { weatherDetailNavigation = viewModel.weatherSnapshot },
-                    onRequestLocationPermission: {
-                        Task { await viewModel.requestLocationPermission() }
-                    }
-                )
-            }
+            TodayBriefCard(
+                weatherSnapshot: cachedWeatherSnapshot,
+                weatherInsight: cachedWeatherCardInsight,
+                focusInsight: cachedFocusInsight,
+                coachingMessage: cachedCoachingMessage,
+                conditionStatus: viewModel.briefingData?.conditionStatus,
+                onOpenBriefing: { isShowingBriefing = true },
+                onOpenWeatherDetail: { weatherDetailNavigation = viewModel.weatherSnapshot },
+                onRequestLocationPermission: {
+                    Task { await viewModel.requestLocationPermission() }
+                }
+            )
             .transition(Self.sectionTransition)
             .staggeredAppear(index: 4)
         }
@@ -507,19 +515,6 @@ struct DashboardView: View {
         }
 
         // Exercise Intelligence Card (morning/daytime only)
-        Button(action: onOpenWorkoutMenu) {
-            InlineCard {
-                HStack {
-                    Label("Today's Planned Workouts", systemImage: "calendar.day.timeline.left")
-                    Spacer()
-                    Image(systemName: "chevron.right")
-                        .foregroundStyle(.secondary)
-                }
-            }
-        }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("dashboard-workout-menu")
-
         if viewModel.shouldShowExerciseIntelligence,
            let suggestion = viewModel.workoutSuggestion, !suggestion.isRestDay {
             ExerciseIntelligenceCard(

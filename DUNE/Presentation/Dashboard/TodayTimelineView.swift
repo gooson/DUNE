@@ -88,10 +88,20 @@ private struct TodayTimelineView: View {
 
     @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var position = ScrollPosition(idType: String.self)
-    @State private var scrollOffset: CGFloat = 0
-    @State private var returnOffset: CGFloat?
+    @State private var viewport: ScrollGeometry?
+    @State private var returnViewport: ScrollGeometry?
     @State private var selectedRecord: TodayTimeline.Row?
     @State private var showsRecord = false
+
+    private var restorationY: CGFloat? {
+        guard !showsRecord, let returnViewport, let viewport,
+              returnViewport.containerSize.width == viewport.containerSize.width else { return nil }
+        let previousTop = -returnViewport.contentInsets.top
+        // Keep the top aligned when the list never scrolled. Otherwise preserve the
+        // visible content when the native navigation bar changes the top inset.
+        if returnViewport.contentOffset.y <= previousTop + 1 { return 0 }
+        return max(0, returnViewport.contentOffset.y + viewport.contentInsets.top)
+    }
 
     var body: some View {
         ScrollView {
@@ -124,25 +134,26 @@ private struct TodayTimelineView: View {
             .frame(maxWidth: .infinity)
         }
         .scrollPosition($position)
-        .onScrollGeometryChange(for: CGFloat.self) { geometry in
-            max(0, geometry.contentOffset.y + geometry.contentInsets.top)
-        } action: { _, newOffset in
-            scrollOffset = newOffset
+        .onScrollGeometryChange(for: ScrollGeometry.self, of: { $0 }) { _, geometry in
+            viewport = geometry
+        }
+        .onScrollPhaseChange { _, phase in
+            if !showsRecord && (phase == .tracking || phase == .interacting) {
+                returnViewport = nil
+            }
         }
         .navigationDestination(isPresented: $showsRecord) {
             if let selectedRecord {
                 TodayTimelineRecordView(row: selectedRecord, healthStatus: healthStatus)
             }
         }
-        .task(id: showsRecord) {
-            guard !showsRecord, let returnOffset else { return }
+        .task(id: restorationY) {
+            guard let restorationY else { return }
             await Task.yield()
             guard !Task.isCancelled, !showsRecord else { return }
             var transaction = Transaction(animation: nil)
             transaction.disablesAnimations = true
-            withTransaction(transaction) { position.scrollTo(y: returnOffset) }
-            self.returnOffset = nil
-            selectedRecord = nil
+            withTransaction(transaction) { position.scrollTo(y: restorationY) }
         }
         .accessibilityIdentifier("today-timeline-scroll")
         .background { DetailWaveBackground() }
@@ -153,7 +164,7 @@ private struct TodayTimelineView: View {
     private func recordLink(_ row: TodayTimeline.Row) -> some View {
         StandardCard {
             Button {
-                returnOffset = scrollOffset
+                returnViewport = viewport
                 selectedRecord = row
                 showsRecord = true
             } label: {

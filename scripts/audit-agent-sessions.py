@@ -100,7 +100,9 @@ def codex_role(payload: dict[str, Any]) -> str:
     thread_source = payload.get("thread_source")
     spawn = source.get("subagent") if isinstance(source, dict) else None
     if isinstance(spawn, dict):
-        spawn = spawn.get("thread_spawn") or spawn
+        nested_spawn = spawn.get("thread_spawn")
+        if isinstance(nested_spawn, dict) and nested_spawn:
+            spawn = nested_spawn
     else:
         spawn = {}
     path = str(payload.get("agent_path") or spawn.get("agent_path") or "")
@@ -225,7 +227,7 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                         turn_id = str(payload.get("turn_id") or current_turn)
                         if not isinstance(usage, dict) or not any(k in usage for k in ("input_tokens", "output_tokens")):
                             coverage["usage_without_supported_fields"] += 1
-                        elif response_id:
+                        elif isinstance(response_id, str) and response_id:
                             modern_turns.add((row["session_id"], turn_id))
                             if when < start:
                                 earlier_codex_ids.add(response_id)

@@ -113,10 +113,16 @@ def check_plan(path: Path, selectors: list[str], target: str = "DUNEUITests",
 
     if skips:
         requested = [*selectors, *smoke_selectors]
-        if not any(any(covers(selector, case) for selector in requested)
-                   and not any(covers(skip, case) for skip in skips)
-                   for case in eligible_cases):
+        runnable_cases = {case for case in eligible_cases if not any(covers(skip, case) for skip in skips)}
+        if not any(covers(selector, case) for selector in requested for case in runnable_cases):
             raise ValueError(f"skip selectors exclude all requested tests in plan {path.stem} for {target}")
+        eligible_suites = {case.rsplit("/", 1)[0] for case in eligible_cases}
+        runnable_suites = {case.rsplit("/", 1)[0] for case in runnable_cases}
+        excluded_suites = eligible_suites - runnable_suites
+        # Result verification requires a passed case for each requested suite.
+        for selector in requested:
+            if selector in excluded_suites:
+                raise ValueError(f"skip selectors exclude all tests for requested suite {selector} in plan {path.stem}")
 
 
 def read_log(path: Path, target: str) -> tuple[tuple[int, int, int] | None, set[str], list[str]]:
@@ -198,6 +204,13 @@ def result(path: Path, target: str, selectors: list[str], skips: list[str], exit
     return receipt
 
 
+def same_log_and_result(log: Path, output: Path) -> bool:
+    try:
+        return log.samefile(output)
+    except FileNotFoundError:
+        return log.resolve() == output.resolve()
+
+
 def write_result(path: Path, receipt: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     name = None
@@ -235,6 +248,8 @@ def main() -> int:
             check_plan(args.check_plan, args.only, args.target,
                        smoke_selectors=args.smoke_only, skips=args.skip)
             return 0
+        if args.result_json and same_log_and_result(args.log, args.result_json):
+            raise ValueError("--result-json must refer to a different file than --log")
         receipt = result(args.log, args.target, args.only, args.skip, args.exit_status)
         if args.result_json:
             write_result(args.result_json, receipt)

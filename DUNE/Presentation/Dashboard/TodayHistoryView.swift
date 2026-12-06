@@ -43,18 +43,9 @@ struct TodayHistoryView: View {
                             LabeledContent("Condition") { missing(history.scoresUnavailable) }
                                 .accessibilityIdentifier("today-date-condition-missing")
                         }
-                        Divider()
-                        LabeledContent("Sleep") {
-                            if let minutes = history.sleepMinutes[day] {
-                                Text(duration(minutes * 60))
-                            } else {
-                                if history.healthUnavailable { Text("Health data unavailable").foregroundStyle(.secondary) }
-                                else { missing(history.sleepUnavailable) }
-                            }
-                        }
-                        .accessibilityIdentifier("today-date-sleep")
                     }
                 }
+                TodayDailyBriefView(day: day, canReadHealth: canReadHealth, historicalSleep: historicalSleep(in: history))
                 StandardCard {
                     VStack(alignment: .leading, spacing: DS.Spacing.md) {
                         Text("Workouts").font(.headline)
@@ -106,6 +97,12 @@ struct TodayHistoryView: View {
     private var todayButton: some View {
         Button("Return to today", action: returnToToday)
             .frame(minHeight: 44).accessibilityIdentifier("today-date-return")
+    }
+
+    private func historicalSleep(in history: TodayHistory) -> TodayHistoricalSleep {
+        if let minutes = history.sleepMinutes[day] { return .recorded(minutes) }
+        if history.healthUnavailable { return .noHealthAccess }
+        return history.sleepUnavailable ? .readFailed : .noRecord
     }
 
     private func missing(_ unavailable: Bool) -> some View {

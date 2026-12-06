@@ -99,15 +99,19 @@ def run(root, name, context, command, content_only):
     if store.is_symlink():
         print(f"verification failed: {STORE} must be a directory", file=sys.stderr)
         return 1
-    store.mkdir(exist_ok=True)
     key = hashlib.sha256(name.encode()).hexdigest()[:24]
     receipt_path = store / f"{key}.json"
     log_path = store / f"{key}-{uuid.uuid4().hex}.log"
     record = {"name": name, "context": context, "command": command,
               "content_only": content_only, "status": "running", "log": log_path.name}
-    with (store / f"{key}.lock").open("a+b") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        return run_locked(root, name, command, content_only, receipt_path, log_path, record)
+    try:
+        store.mkdir(exist_ok=True)
+        with (store / f"{key}.lock").open("a+b") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            return run_locked(root, name, command, content_only, receipt_path, log_path, record)
+    except OSError as error:
+        print(f"verification failed: {error}", file=sys.stderr)
+        return 1
 
 
 def run_locked(root, name, command, content_only, receipt_path, log_path, record):
@@ -163,7 +167,7 @@ def check(root, name, context, command, content_only):
                 raise ValueError("verification log has changed")
             if record.get("fingerprint") != fingerprint(root, content_only):
                 raise ValueError("worktree has changed")
-    except (OSError, ValueError, KeyError, TypeError) as error:
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
         print(f"receipt invalid: {error}", file=sys.stderr)
         return 1
     print(f"receipt valid: {name}; log: {log}")

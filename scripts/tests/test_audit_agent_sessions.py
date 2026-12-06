@@ -109,6 +109,73 @@ class AuditAgentSessionsTests(unittest.TestCase):
         self.assertEqual(report["groups"]["provider"]["claude"]["total"], 11)
         self.assertEqual(report["coverage"]["usage_events_without_timestamp"], 0)
 
+    def test_cli_keeps_auditing_when_codex_response_ids_are_invalid(self):
+        when = "2026-10-03T00:00:00Z"
+        response_usage = {"usage": {"input_tokens": 100}}
+        invalid_ids = (["resp"], {"id": "resp"}, 1, True, None, "")
+        records = [
+            codex_event(when, "token_usage_record", {**response_usage, "response_id": value})
+            for value in invalid_ids
+        ]
+        records.extend([
+            codex_event(when, "token_usage_record", response_usage),
+            codex_event(when, "event_msg", {"type": "token_count", "info": {
+                "total_token_usage": {"input_tokens": 5}}}),
+            codex_event(when, "turn_context", {"turn_id": "modern-turn"}),
+            codex_event(when, "token_usage_record", {
+                "response_id": "resp", "usage": {"input_tokens": 7}}),
+            codex_event(when, "token_usage_record", {
+                "response_id": "resp", "usage": {"input_tokens": 7}}),
+        ])
+        write_lines(self.codex / "sessions" / "mixed-response-ids.jsonl", records)
+
+        result = subprocess.run(
+            [sys.executable, "-B", str(SCRIPT), "--start", "2026-10-01T00:00:00Z",
+             "--end", "2026-10-22T00:00:00Z", "--codex-root", str(self.codex),
+             "--claude-root", str(self.claude)],
+            capture_output=True, text=True,
+        )
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["tokens"]["total"], 12)
+        self.assertEqual(report["coverage"]["usage_missing_response_id"], 7)
+        self.assertEqual(report["coverage"]["legacy_usage_records"], 1)
+        self.assertEqual(report["coverage"]["modern_usage_records"], 1)
+
+    def test_cli_keeps_role_attribution_with_invalid_spawn_metadata(self):
+        when = "2026-10-03T00:00:00Z"
+        spawn_values = ("unavailable", ["unexpected"], 1, True, None, {})
+        for index, value in enumerate(spawn_values):
+            write_lines(self.codex / "sessions" / f"flat-{index}.jsonl", [
+                codex_event(when, "session_meta", {"id": f"flat-{index}", "source": {
+                    "subagent": {"parent_thread_id": "parent", "thread_spawn": value}}}),
+                codex_event(when, "token_usage_record", {
+                    "response_id": f"flat-{index}", "usage": {"input_tokens": 2}}),
+            ])
+        write_lines(self.codex / "sessions" / "nested.jsonl", [
+            codex_event(when, "session_meta", {"id": "nested", "source": {
+                "subagent": {"agent_role": "guardian_review", "thread_spawn": {
+                    "parent_thread_id": "parent"}}}}),
+            codex_event(when, "token_usage_record", {
+                "response_id": "nested", "usage": {"input_tokens": 7}}),
+        ])
+
+        result = subprocess.run(
+            [sys.executable, "-B", str(SCRIPT), "--start", "2026-10-01T00:00:00Z",
+             "--end", "2026-10-22T00:00:00Z", "--codex-root", str(self.codex),
+             "--claude-root", str(self.claude)],
+            capture_output=True, text=True,
+        )
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["coverage"]["files_scanned"], len(spawn_values) + 1)
+        self.assertEqual(report["coverage"]["read_errors"], [])
+        self.assertEqual(report["groups"]["role"]["subagent"]["total"], 19)
+        self.assertNotIn("guardian", report["groups"]["role"])
+        self.assertEqual(report["tokens"]["total"], 19)
+
     def test_modern_codex_usage_supersedes_legacy_and_deduplicates_fork(self):
         usage = {"input_tokens": 100, "cached_input_tokens": 30,
                  "cache_write_input_tokens": 10, "output_tokens": 20,

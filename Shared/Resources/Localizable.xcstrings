@@ -16555,6 +16555,23 @@
         }
       }
     },
+    "Daily Brief" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1日のブリーフィング"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하루 브리핑"
+          }
+        }
+      }
+    },
     "Daily completions" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -26836,6 +26853,23 @@
         }
       }
     },
+    "HRV could not be loaded" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HRVを読み込めませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HRV 기록을 불러오지 못했어요."
+          }
+        }
+      }
+    },
     "HRV fluctuating" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -30841,6 +30875,23 @@
         }
       }
     },
+    "Loading measurements" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定記録を読み込み中"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정 기록을 불러오는 중"
+          }
+        }
+      }
+    },
     "Loading readings" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -32222,6 +32273,23 @@
         }
       }
     },
+    "Measurement evidence" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定の根拠"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정 근거"
+          }
+        }
+      }
+    },
     "Measurement sources" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -32235,6 +32303,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "측정 출처"
+          }
+        }
+      }
+    },
+    "Measurement sources unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定元を確認できません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정 출처를 확인할 수 없어요."
           }
         }
       }
@@ -34918,6 +35003,23 @@
         }
       }
     },
+    "Nights measured: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定した夜 %@日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정된 밤 %@일"
+          }
+        }
+      }
+    },
     "Nine Artist Themes" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -35897,6 +35999,40 @@
         }
       }
     },
+    "No HRV reading on this date" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この日のHRV測定はありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 날짜의 HRV 기록이 없어요."
+          }
+        }
+      }
+    },
+    "No HRV reading yet today" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日のHRV測定はまだありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 HRV 기록이 아직 없어요."
+          }
+        }
+      }
+    },
     "No HRV/RHR data collected — default applied" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -36542,6 +36678,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "감지된 위험 요소가 없습니다"
+          }
+        }
+      }
+    },
+    "No saved readiness for this date" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この日のトレーニング準備度は保存されていません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 날짜에 저장된 운동 준비도가 없어요."
           }
         }
       }
@@ -40397,6 +40550,40 @@
         }
       }
     },
+    "Planned Workouts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "予定のワークアウト"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "예정 운동"
+          }
+        }
+      }
+    },
+    "Planned workouts completed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "予定のワークアウトは完了しました。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "예정된 운동을 마쳤어요."
+          }
+        }
+      }
+    },
     "Plans are saved on this device." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -41329,6 +41516,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이전"
+          }
+        }
+      }
+    },
+    "Previous 14 days · Average %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "過去14日間・平均%@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 14일 · 평균 %@"
           }
         }
       }
@@ -50431,6 +50635,23 @@
         }
       }
     },
+    "Sleep matched your recent average." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠時間は最近の平均と同じでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수면 시간이 최근 평균과 같아요."
+          }
+        }
+      }
+    },
     "Sleep measurements aren’t available right now." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -50802,6 +51023,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "수면 기록이 있는 날만 합계에 포함해요."
+          }
+        }
+      }
+    },
+    "Sleep was %@ min longer than your recent average." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近の平均より睡眠が%@分長めでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 평균보다 %@분 길게 잤어요."
+          }
+        }
+      }
+    },
+    "Sleep was %@ min shorter than your recent average." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近の平均より睡眠が%@分短めでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 평균보다 %@분 짧게 잤어요."
           }
         }
       }

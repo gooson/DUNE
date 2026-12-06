@@ -146,7 +146,6 @@ struct ActivityView: View {
     private let shortcutTemplateSignal: Int
     private let notificationPersonalRecordsSignal: Int
     private let widgetReadinessRequestSignal: Int
-    @Binding private var workoutMenuRequested: Bool
     private let onWidgetReadinessReady: (@MainActor () -> Void)?
 
     private enum ScrollAnchor: Hashable {
@@ -201,7 +200,6 @@ struct ActivityView: View {
         shortcutTemplateSignal: Int = 0,
         notificationPersonalRecordsSignal: Int = 0,
         widgetReadinessRequestSignal: Int = 0,
-        workoutMenuRequested: Binding<Bool> = .constant(false),
         onWidgetReadinessReady: (@MainActor () -> Void)? = nil
     ) {
         _viewModel = State(initialValue: ActivityViewModel(sharedHealthDataService: sharedHealthDataService, scoreRefreshService: scoreRefreshService))
@@ -214,7 +212,6 @@ struct ActivityView: View {
         self.shortcutTemplateSignal = shortcutTemplateSignal
         self.notificationPersonalRecordsSignal = notificationPersonalRecordsSignal
         self.widgetReadinessRequestSignal = widgetReadinessRequestSignal
-        _workoutMenuRequested = workoutMenuRequested
         self.onWidgetReadinessReady = onWidgetReadinessReady
     }
 
@@ -477,11 +474,6 @@ struct ActivityView: View {
                 onStartRoutine: startMenuRoutine,
                 onStartTemplate: startMenuTemplate
             )
-        }
-        .onChange(of: workoutMenuRequested, initial: true) { _, requested in
-            guard requested else { return }
-            showingWorkoutMenu = true
-            workoutMenuRequested = false
         }
         .alert("Plan Update Pending", isPresented: Binding(
             get: { completionCoordinator.errorMessage != nil },
