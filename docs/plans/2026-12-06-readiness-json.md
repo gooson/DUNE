@@ -2,7 +2,7 @@
 topic: Watch 시뮬레이터 준비 검사 JSON 검증
 date: 2026-12-06
 category: plan
-status: approved
+status: implemented
 confidence: high
 tags: [watchos, simulator, ci, json]
 related_solutions: [2026-12-05-simulator-readiness-errors, 2026-12-05-destination-fields]
