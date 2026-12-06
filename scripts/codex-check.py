@@ -163,7 +163,7 @@ def check(root, name, context, command, content_only):
                 raise ValueError("verification log has changed")
             if record.get("fingerprint") != fingerprint(root, content_only):
                 raise ValueError("worktree has changed")
-    except (OSError, ValueError, KeyError, TypeError) as error:
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
         print(f"receipt invalid: {error}", file=sys.stderr)
         return 1
     print(f"receipt valid: {name}; log: {log}")

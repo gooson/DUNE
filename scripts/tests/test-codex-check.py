@@ -103,6 +103,20 @@ class CodexCheckTests(unittest.TestCase):
         receipt.write_bytes(original)
         self.assertEqual(self.helper("check").returncode, 0)
 
+    def test_git_head_failure_is_reported_as_invalid_receipt(self):
+        self.assertEqual(self.helper("run").returncode, 0)
+        original_ref = self.git("symbolic-ref", "HEAD").stdout.decode().strip()
+        self.git("symbolic-ref", "HEAD", "refs/heads/receipt-test-unborn")
+
+        result = self.helper("check")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("receipt invalid:", result.stderr)
+        self.assertIn("'rev-parse', 'HEAD'", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+
+        self.git("symbolic-ref", "HEAD", original_ref)
+        self.assertEqual(self.helper("check").returncode, 0)
+
     def test_missing_log_invalidates(self):
         self.assertEqual(self.helper("run").returncode, 0)
         next((self.root / ".codex-checks").glob("*.log")).unlink()
