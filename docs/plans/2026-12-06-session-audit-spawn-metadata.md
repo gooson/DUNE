@@ -40,7 +40,7 @@ related_brainstorms: []
 
 ## Testing Strategy
 
-감사 도구의 Python 계약을 실행한다. CLI에서 정상 응답 집계, 하위 에이전트 역할과 guardian 역할 구분을 확인한다. 변경 범위 계획, parity 및 diff 검사를 실행한다.
+감사 도구의 Python 계약을 실행한다. CLI에서 정상 응답 집계와 바깥 guardian 정보보다 중첩 parent thread 정보가 우선하는지 확인한다. 변경 범위 계획, parity 및 diff 검사를 실행한다.
 
 ## Edge Cases and Risks
 

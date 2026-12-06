@@ -155,8 +155,8 @@ class AuditAgentSessionsTests(unittest.TestCase):
             ])
         write_lines(self.codex / "sessions" / "nested.jsonl", [
             codex_event(when, "session_meta", {"id": "nested", "source": {
-                "subagent": {"parent_thread_id": "parent", "thread_spawn": {
-                    "agent_role": "guardian_review"}}}}),
+                "subagent": {"agent_role": "guardian_review", "thread_spawn": {
+                    "parent_thread_id": "parent"}}}}),
             codex_event(when, "token_usage_record", {
                 "response_id": "nested", "usage": {"input_tokens": 7}}),
         ])
@@ -172,8 +172,8 @@ class AuditAgentSessionsTests(unittest.TestCase):
         report = json.loads(result.stdout)
         self.assertEqual(report["coverage"]["files_scanned"], len(spawn_values) + 1)
         self.assertEqual(report["coverage"]["read_errors"], [])
-        self.assertEqual(report["groups"]["role"]["subagent"]["total"], 12)
-        self.assertEqual(report["groups"]["role"]["guardian"]["total"], 7)
+        self.assertEqual(report["groups"]["role"]["subagent"]["total"], 19)
+        self.assertNotIn("guardian", report["groups"]["role"])
         self.assertEqual(report["tokens"]["total"], 19)
 
     def test_modern_codex_usage_supersedes_legacy_and_deduplicates_fork(self):
