@@ -77,11 +77,27 @@ struct ExerciseListSection: View {
                 }
             }
 
-            ForEach(content.items.prefix(max(limit, 0))) { item in
-                workoutLink(for: item, recordsByID: content.recordsByID)
+            if !showsSeeAllButton {
+                let visibleItems = Array(content.items.prefix(max(limit, 0)))
+                let dates = Array(Set(visibleItems.map { Calendar.current.startOfDay(for: $0.date) })).sorted(by: >)
+                ForEach(dates, id: \.self) { date in
+                    VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                        Text(date.formatted(date: .abbreviated, time: .omitted))
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                            .padding(.top, DS.Spacing.xs)
+                        ForEach(visibleItems.filter { Calendar.current.isDate($0.date, inSameDayAs: date) }) { item in
+                            workoutLink(for: item, recordsByID: content.recordsByID)
+                        }
+                    }
+                }
+            } else {
+                ForEach(content.items.prefix(max(limit, 0))) { item in
+                    workoutLink(for: item, recordsByID: content.recordsByID)
+                }
             }
 
-            if content.items.count > max(limit, 0) {
+            if showsSeeAllButton && content.items.count > max(limit, 0) {
                 DisclosureGroup(isExpanded: $showsEarlierWorkouts) {
                     ForEach(content.items.dropFirst(max(limit, 0)).prefix(3)) { item in
                         workoutLink(for: item, recordsByID: content.recordsByID)

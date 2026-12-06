@@ -63,6 +63,8 @@ struct WorkoutCalendarPeriodView: View {
                 .accessibilityIdentifier(showsMonth ? "calendar-month-grid" : "calendar-week-grid")
             }
         }
+        .padding(DS.Spacing.md)
+        .background(DS.Color.surfacePrimary.opacity(0.6), in: RoundedRectangle(cornerRadius: DS.Radius.lg))
     }
 
     private func periodArrow(_ offset: Int) -> some View {
@@ -113,17 +115,26 @@ struct WorkoutCalendarPeriodView: View {
                     Text(states.joined(separator: " · ")).font(.caption)
                 } else {
                     HStack(spacing: 2) {
-                        if planned { Image(systemName: "circle") }
-                        if completed { Image(systemName: "checkmark") }
-                        if rest { Image(systemName: "moon.fill") }
+                        if planned {
+                            Image(systemName: "circle.fill").foregroundStyle(DS.Color.activity)
+                        }
+                        if completed {
+                            Image(systemName: "checkmark.circle.fill").foregroundStyle(DS.Color.positive)
+                        }
+                        if rest {
+                            Image(systemName: "moon.fill").foregroundStyle(DS.Color.textSecondary)
+                        }
                     }
-                    .font(.system(size: 9, weight: .bold))
-                    .foregroundStyle(DS.Color.activity)
-                    .frame(height: 10)
+                    .font(.system(size: 10, weight: .bold))
+                    .frame(height: 12)
                 }
             }
             .frame(maxWidth: .infinity, minHeight: 44)
-            .background(selected ? DS.Color.activity.opacity(0.15) : .clear, in: RoundedRectangle(cornerRadius: DS.Radius.sm))
+            .background(selected ? DS.Color.activity.opacity(0.2) : .clear, in: RoundedRectangle(cornerRadius: DS.Radius.sm))
+            .overlay {
+                RoundedRectangle(cornerRadius: DS.Radius.sm)
+                    .strokeBorder(selected ? DS.Color.activity : .clear, lineWidth: 1)
+            }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
