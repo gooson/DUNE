@@ -100,7 +100,9 @@ def codex_role(payload: dict[str, Any]) -> str:
     thread_source = payload.get("thread_source")
     spawn = source.get("subagent") if isinstance(source, dict) else None
     if isinstance(spawn, dict):
-        spawn = spawn.get("thread_spawn") or spawn
+        nested_spawn = spawn.get("thread_spawn")
+        if isinstance(nested_spawn, dict) and nested_spawn:
+            spawn = nested_spawn
     else:
         spawn = {}
     path = str(payload.get("agent_path") or spawn.get("agent_path") or "")
