@@ -754,6 +754,47 @@ sys.exit(int(sys.argv[1]))
         self.assertEqual(check_path.read_bytes(), b'{"id":')
         self.assertEqual(phase_path.read_bytes(), b'{"phase":"broken-phase","status":"skipped"}')
 
+    def test_report_retains_readable_receipts_when_git_validation_fails(self):
+        args = self.verify_args()
+        args.remove("--content-only")
+        self.assertEqual(self.cli(*args).returncode, 0)
+        self.assertEqual(self.cli("phase", "Build", "passed", "--evidence", "unit").returncode, 0)
+        self.assertEqual(self.cli("phase", "Ship", "failed", "--reason", "blocked").returncode, 0)
+        original_ref = self.git("symbolic-ref", "HEAD").stdout.decode().strip()
+        original_report = self.cli("report")
+        self.assertEqual(original_report.returncode, 0, original_report.stderr)
+        store = self.root / ".codex-checks" / "pipeline"
+        evidence = {path: path.read_bytes() for path in store.iterdir()}
+        check_file = f"check-{hashlib.sha256(b'unit').hexdigest()[:24]}.json"
+        phase_file = f"phase-{hashlib.sha256(b'Build').hexdigest()[:24]}.json"
+        self.git("symbolic-ref", "HEAD", "refs/heads/unborn")
+        try:
+            for args, invalid_files, readable_phases in (
+                (("report",), [check_file, phase_file], ["Ship"]),
+                (("status",), [check_file, phase_file], ["Ship"]),
+                (("status", "unit"), [check_file], []),
+                (("status", "Build"), [phase_file], []),
+                (("status", "Ship"), [], ["Ship"]),
+            ):
+                with self.subTest(args=args):
+                    result = self.cli(*args)
+                    self.assertEqual(result.returncode, int(bool(invalid_files)), result.stderr)
+                    self.assertTrue(result.stdout, result.stderr)
+                    report = json.loads(result.stdout)
+                    self.assertEqual(report["checks"], [])
+                    self.assertEqual([(row["phase"], row["status"]) for row in report["phases"]],
+                                     [(name, "failed") for name in readable_phases])
+                    invalid = report.get("invalid_receipts", [])
+                    self.assertEqual([row["file"] for row in invalid], invalid_files)
+                    for row in invalid:
+                        self.assertIn("'rev-parse', 'HEAD'", row["reason"])
+        finally:
+            self.git("symbolic-ref", "HEAD", original_ref)
+        restored = self.cli("report")
+        self.assertEqual(restored.returncode, 0, restored.stderr)
+        self.assertEqual(restored.stdout, original_report.stdout)
+        self.assertEqual({path: path.read_bytes() for path in store.iterdir()}, evidence)
+
     def test_status_reads_only_receipts_for_requested_id(self):
         self.assertEqual(self.cli(*self.verify_args()).returncode, 0)
         self.assertEqual(self.cli("phase", "unit", "passed", "--evidence", "unit").returncode, 0)
@@ -946,6 +987,17 @@ sys.exit(int(sys.argv[1]))
             self.assertEqual(pipeline.main(), 0)
         self.assertEqual(fp.call_count, 1)
         self.assertEqual(hashed.call_count, 1)
+
+        git_error = subprocess.CalledProcessError(128, ["git", "ls-files", "-z", "--cached"])
+        output = io.StringIO()
+        with mock.patch.object(pipeline.CHECK, "repo_root", return_value=self.root.resolve()), \
+             mock.patch.object(pipeline.CHECK, "fingerprint", side_effect=git_error) as fp, \
+             mock.patch.object(sys, "argv", ["codex-pipeline.py", "report"]), redirect_stdout(output):
+            self.assertEqual(pipeline.main(), 1)
+        self.assertEqual(fp.call_count, 1)
+        invalid = json.loads(output.getvalue())["invalid_receipts"]
+        self.assertEqual(len(invalid), 2)
+        self.assertTrue(all(str(git_error) == row["reason"] for row in invalid))
 
     def test_status_filters_before_validating_other_checks(self):
         self.assertEqual(self.cli(*self.verify_args()).returncode, 0)
