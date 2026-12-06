@@ -13,6 +13,7 @@ struct HabitComparisonView: View {
     @State private var metricChoice: HabitComparison.Metric?
     @State private var options: RecordedOptions?
     @Environment(\.calendar) private var calendar
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private struct RecordedOptions {
         let revision: Int
@@ -24,74 +25,111 @@ struct HabitComparisonView: View {
         let selectedHabit = availableHabits.first { $0.id == habitID } ?? availableHabits.first
         let sleepAvailable = HabitComparisonRecords.sleepIsAvailable(canReadSleep: canReadSleep)
         let metric = sleepAvailable ? (metricChoice ?? .sleep) : .condition
-        List {
-            if let selectedHabit {
-                Section {
-                    Picker("Habit", selection: Binding(
-                        get: { selectedHabit.id },
-                        set: { habitID = $0 }
-                    )) {
-                        ForEach(availableHabits, id: \.id) { habit in
-                            Text(habit.name)
-                                .accessibilityIdentifier("life-comparison-habit-option-\(habit.id.uuidString)")
-                                .tag(habit.id)
-                        }
-                    }
-                    .pickerStyle(.navigationLink)
-                    .accessibilityIdentifier("life-comparison-habit")
-                } footer: {
-                    Text("Choose a habit that you can mark as done or did not do.")
-                }
-                Section {
-                    ForEach(HabitComparison.Metric.allCases) { option in
-                        Button {
-                            metricChoice = option
-                        } label: {
-                            HStack {
-                                Text(option.title)
-                                Spacer(minLength: DS.Spacing.sm)
-                                if metric == option {
-                                    Image(systemName: "checkmark").accessibilityHidden(true)
+        ScrollView {
+            VStack(alignment: .leading, spacing: DS.Spacing.lg) {
+                if let selectedHabit {
+                    HeroCard(tintColor: DS.Color.tabLife) {
+                        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                            Text("Habit").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                            NavigationLink {
+                                HabitComparisonHabitPicker(habits: availableHabits, selection: selectedHabit.id) {
+                                    habitID = $0
+                                }
+                            } label: {
+                                CardNavigationHeader {
+                                    Text(selectedHabit.name)
+                                        .font(DS.Typography.sectionTitle)
                                 }
                             }
-                            .frame(minHeight: 44)
-                            .contentShape(Rectangle())
+                            .buttonStyle(CardNavigationButtonStyle())
+                            .accessibilityLabel(Text("Habit"))
+                            .accessibilityValue(Text(selectedHabit.name))
+                            .accessibilityIdentifier("life-comparison-habit")
+                            Text("Choose a habit that you can mark as done or did not do.")
+                                .font(.footnote).foregroundStyle(.secondary)
                         }
-                        .buttonStyle(.plain)
-                        .disabled(option == .sleep && !sleepAvailable)
-                        .accessibilityAddTraits(metric == option ? .isSelected : [])
-                        .accessibilityIdentifier("life-comparison-metric-\(option.rawValue)")
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                } header: {
-                    Text("Comparison metric")
-                } footer: {
-                    if !sleepAvailable {
-                        Text("Sleep measurements aren’t available right now.")
+                    StandardCard {
+                        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                            Text("Comparison metric").font(.headline)
+                            let tileLayout =
+                                dynamicTypeSize.isAccessibilitySize
+                                ? AnyLayout(VStackLayout(spacing: DS.Spacing.sm))
+                                : AnyLayout(HStackLayout(spacing: DS.Spacing.sm))
+                            tileLayout {
+                                ForEach(HabitComparison.Metric.allCases) { option in
+                                    Button {
+                                        metricChoice = option
+                                    } label: {
+                                        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                                            Image(
+                                                systemName: option == .sleep ? "moon.zzz.fill" : "heart.text.square.fill"
+                                            )
+                                            .foregroundStyle(option == .sleep ? DS.Color.sleep : DS.Color.tabLife)
+                                            .accessibilityHidden(true)
+                                            Text(option.title)
+                                                .font(.subheadline.weight(.semibold))
+                                                .fixedSize(horizontal: false, vertical: true)
+                                            if metric == option {
+                                                Image(systemName: "checkmark.circle.fill")
+                                                    .foregroundStyle(DS.Color.tabLife)
+                                                    .accessibilityHidden(true)
+                                            }
+                                        }
+                                        .frame(maxWidth: .infinity, minHeight: 72, alignment: .leading)
+                                        .padding(DS.Spacing.sm)
+                                        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.md))
+                                        .overlay {
+                                            RoundedRectangle(cornerRadius: DS.Radius.md)
+                                                .strokeBorder(metric == option ? DS.Color.tabLife : .clear, lineWidth: 2)
+                                        }
+                                        .contentShape(Rectangle())
+                                    }
+                                    .buttonStyle(.plain)
+                                    .disabled(option == .sleep && !sleepAvailable)
+                                    .accessibilityAddTraits(metric == option ? .isSelected : [])
+                                    .accessibilityIdentifier("life-comparison-metric-\(option.rawValue)")
+                                }
+                            }
+                            if !sleepAvailable {
+                                Text("Sleep measurements aren’t available right now.")
+                                    .font(.footnote).foregroundStyle(.secondary)
+                            }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
+                    StandardCard {
+                        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                            Text("Last 60 days").font(.headline)
+                            Text("The comparison needs at least 5 days with a measurement in each group.")
+                                .font(.footnote).foregroundStyle(.secondary)
+                            NavigationLink {
+                                HabitComparisonResultView(
+                                    habit: selectedHabit, logs: logs, metric: metric, canReadSleep: canReadSleep,
+                                    recordRevision: recordRevision, measurementRevision: measurementRevision
+                                )
+                            } label: {
+                                CardNavigationHeader(minimumHeight: 44) {
+                                    Label("View comparison", systemImage: "arrow.right")
+                                }
+                            }
+                            .buttonStyle(CardNavigationButtonStyle())
+                            .accessibilityIdentifier("life-comparison-view-result")
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                } else if options == nil {
+                    ProgressView()
+                } else {
+                    Text("Record a check-off habit to compare it with the next day’s sleep or condition.")
+                        .foregroundStyle(.secondary)
                 }
-                Section {
-                    NavigationLink {
-                        HabitComparisonResultView(
-                            habit: selectedHabit, logs: logs, metric: metric, canReadSleep: canReadSleep,
-                            recordRevision: recordRevision, measurementRevision: measurementRevision
-                        )
-                    } label: {
-                        Text("View comparison").frame(minHeight: 44)
-                    }
-                    .accessibilityIdentifier("life-comparison-view-result")
-                } header: {
-                    Text("Last 60 days")
-                } footer: {
-                    Text("The comparison needs at least 5 days with a measurement in each group.")
-                }
-            } else if options == nil {
-                ProgressView()
-            } else {
-                Text("Record a check-off habit to compare it with the next day’s sleep or condition.")
-                    .foregroundStyle(.secondary)
             }
+            .frame(maxWidth: 640)
+            .frame(maxWidth: .infinity)
+            .padding(DS.Spacing.lg)
         }
-        .scrollContentBackground(.hidden)
         .background { DetailWaveBackground() }
         .accessibilityIdentifier("life-comparison-settings")
         .englishNavigationTitle("Habit Comparison")
@@ -113,6 +151,40 @@ struct HabitComparisonView: View {
     }
 }
 
+private struct HabitComparisonHabitPicker: View {
+    let habits: [HabitDefinition]
+    let selection: UUID
+    let onSelect: (UUID) -> Void
+
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        List(habits, id: \.id) { habit in
+            Button {
+                onSelect(habit.id)
+                dismiss()
+            } label: {
+                HStack {
+                    Text(habit.name)
+                    Spacer(minLength: DS.Spacing.sm)
+                    if habit.id == selection {
+                        Image(systemName: "checkmark")
+                            .accessibilityHidden(true)
+                    }
+                }
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .accessibilityAddTraits(habit.id == selection ? .isSelected : [])
+            .accessibilityIdentifier("life-comparison-habit-option-\(habit.id.uuidString)")
+        }
+        .scrollContentBackground(.hidden)
+        .background { DetailWaveBackground() }
+        .navigationTitle("Habit")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
 private struct HabitComparisonResultView: View {
     let habit: HabitDefinition
     let logs: [HabitLog]
@@ -124,6 +196,7 @@ private struct HabitComparisonResultView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.calendar) private var calendar
     @Environment(\.appTheme) private var theme
+    @Environment(\.dynamicTypeSize) private var dynamicType
     @State private var state: LoadState = .loading
     @State private var attempt = 0
 
@@ -202,39 +275,61 @@ private struct HabitComparisonResultView: View {
 
     @ViewBuilder
     private func resultContent(_ result: HabitComparison.Result) -> some View {
+        let tint = metric == .sleep ? DS.Color.sleep : DS.Color.tabLife
+        HeroCard(tintColor: tint) {
+            HStack(alignment: .top, spacing: DS.Spacing.md) {
+                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                    if let summary = result.summary {
+                        Text("Average difference").font(.headline)
+                        Text(metric.formatted(abs(summary.difference)))
+                            .font(DS.Typography.cardScore)
+                            .foregroundStyle(tint)
+                            .monospacedDigit()
+                            .accessibilityIdentifier("life-comparison-difference")
+                        Text(differenceDescription(summary.difference))
+                            .font(.subheadline)
+                        Text("Observed together in the last 60 days.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    } else {
+                        Text("Last 60 days").font(.footnote).foregroundStyle(.secondary)
+                        Text("More paired days needed")
+                            .font(DS.Typography.sectionTitle)
+                            .accessibilityAddTraits(.isHeader)
+                            .accessibilityIdentifier("life-comparison-insufficient")
+                        Text("The comparison needs at least 5 days with a measurement in each group.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                if !dynamicType.isAccessibilitySize {
+                    Image(systemName: "chart.bar.xaxis")
+                        .font(.title2.weight(.semibold))
+                        .foregroundStyle(tint)
+                        .padding(DS.Spacing.md)
+                        .background(tint.opacity(DS.Opacity.light), in: Circle())
+                        .accessibilityHidden(true)
+                }
+            }
+        }
         StandardCard {
             VStack(alignment: .leading, spacing: DS.Spacing.md) {
-                if result.summary == nil {
-                    Text("More paired days needed")
-                        .font(.headline).accessibilityAddTraits(.isHeader)
-                        .accessibilityIdentifier("life-comparison-insufficient")
-                }
-                group(.done, count: result.doneCount, average: result.summary?.doneAverage)
-                Divider()
-                group(.notDone, count: result.notDoneCount, average: result.summary?.notDoneAverage)
-                if result.summary == nil {
-                    Text("The comparison needs at least 5 days with a measurement in each group.")
-                        .font(.footnote).foregroundStyle(.secondary)
+                Text("\(result.doneCount + result.notDoneCount) paired days")
+                    .font(.headline)
+                    .monospacedDigit()
+                    .accessibilityIdentifier("life-comparison-total-count")
+                let groups = result.summary == nil && !dynamicType.isAccessibilitySize
+                    ? AnyLayout(HStackLayout(alignment: .top, spacing: DS.Spacing.md))
+                    : AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.md))
+                groups {
+                    group(.done, count: result.doneCount, average: result.summary?.doneAverage, tint: tint)
+                    group(.notDone, count: result.notDoneCount, average: result.summary?.notDoneAverage, tint: tint)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-
-        if let summary = result.summary {
-            StandardCard {
-                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                    Text("Average difference").font(.headline)
-                    Text(metric.formatted(abs(summary.difference)))
-                        .font(DS.Typography.cardScore)
-                        .monospacedDigit()
-                        .accessibilityIdentifier("life-comparison-difference")
-                    Text(differenceDescription(summary.difference))
-                        .font(.subheadline)
-                    Text("Observed together in the last 60 days.")
-                        .font(.footnote).foregroundStyle(.secondary)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-            }
+        if result.summary != nil {
             NavigationLink {
                 HabitComparisonEvidenceView(habit: habit, metric: metric, pairs: result.pairs)
             } label: {
@@ -247,26 +342,39 @@ private struct HabitComparisonResultView: View {
         }
     }
 
-    private func group(_ habitState: HabitComparison.HabitState, count: Int, average: Double?) -> some View {
+    private func group(
+        _ habitState: HabitComparison.HabitState, count: Int, average: Double?, tint: Color
+    ) -> some View {
         let identifier = habitState == .done ? "done" : "not-done"
         return VStack(alignment: .leading, spacing: DS.Spacing.xs) {
             let title: LocalizedStringKey = habitState == .done ? "Days you did the habit" : "Days you didn’t do the habit"
             Text(title).font(.subheadline.weight(.semibold))
             Text("\(count) paired days")
                 .monospacedDigit()
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .font(average == nil ? DS.Typography.cardScore : .subheadline.weight(.semibold))
                 .accessibilityIdentifier("life-comparison-count-\(identifier)")
+            HStack(spacing: DS.Spacing.xs) {
+                ForEach(0..<HabitComparison.minimumDaysPerGroup, id: \.self) { day in
+                    RoundedRectangle(cornerRadius: DS.Radius.sm)
+                        .fill(day < count ? tint : tint.opacity(DS.Opacity.light))
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 8)
+                }
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(min(count, HabitComparison.minimumDaysPerGroup)) of \(HabitComparison.minimumDaysPerGroup) days needed")
+            .accessibilityIdentifier("life-comparison-threshold-\(identifier)")
             if let average {
                 Text(metric.formatted(average))
                     .font(.title3.bold()).monospacedDigit()
                     .accessibilityLabel("Average \(metric.formatted(average))")
                     .accessibilityIdentifier("life-comparison-average-\(identifier)")
                 ProgressView(value: average, total: metric.maximum)
-                    .tint(theme.accentColor)
+                    .tint(habitState == .done ? tint : theme.accentColor)
                     .accessibilityHidden(true)
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func differenceDescription(_ difference: Double) -> LocalizedStringKey {
