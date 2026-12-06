@@ -82,6 +82,7 @@ private struct WorkoutBackupWarningModifier: ViewModifier {
             if hasWarning {
                 VStack(alignment: .leading, spacing: 4) {
                     Button("Apple Health backup incomplete") { expanded.toggle() }
+                        .accessibilityIdentifier("workout-backup-incomplete")
                     if expanded {
                         Text("Some workout details are only on this device. Keep the original device and check the workout in DUNE.")
                             .font(.caption)
@@ -91,7 +92,6 @@ private struct WorkoutBackupWarningModifier: ViewModifier {
                 .padding(8)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(.regularMaterial)
-                .accessibilityIdentifier("workout-backup-incomplete")
             }
             content
         }
