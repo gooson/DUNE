@@ -123,6 +123,30 @@ final class TodayTimelineUITests: SeededUITestBaseCase {
         XCTAssertEqual(heading.label, selectedHeading)
     }
 
+    func testExpandedBackupWarningKeepsDatePickerReachable() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments += ["-workoutBackupIncomplete", "YES"]
+        launchApp(with: configuration)
+        navigateToDashboard()
+
+        let warning = app.buttons["workout-backup-incomplete"].firstMatch
+        XCTAssertTrue(warning.waitForExistence(timeout: 5))
+        warning.auditTap()
+        let explanation = app.staticTexts["workout-backup-warning-detail"].firstMatch
+        XCTAssertTrue(explanation.waitForExistence(timeout: 5))
+
+        let datePicker = app.buttons["dashboard-date-picker"].firstMatch
+        XCTAssertTrue(datePicker.isHittable)
+        XCTAssertFalse(datePicker.frame.intersects(warning.frame))
+        XCTAssertFalse(datePicker.frame.intersects(explanation.frame))
+        capture("T03-Today-expanded-backup-warning")
+
+        chooseYesterday()
+        _ = openTimeline()
+        XCTAssertTrue(element(Fixture.past).waitForExistence(timeout: 10))
+        capture("T24-Today-timeline-under-backup-warning")
+    }
+
     func testTimedOrderAndUntimedWaterAndPlan() {
         let scroll = openTimeline()
         let morning = element(Fixture.morning)

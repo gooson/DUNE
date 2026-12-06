@@ -77,19 +77,23 @@ private struct WorkoutBackupWarningModifier: ViewModifier {
     }
 #else
     func body(content: Content) -> some View {
-        content.safeAreaInset(edge: .top) {
+        // Reserve layout space before the tab and navigation stacks measure their toolbars.
+        VStack(spacing: 0) {
             if hasWarning {
                 VStack(alignment: .leading, spacing: 4) {
                     Button("Apple Health backup incomplete") { expanded.toggle() }
                     if expanded {
                         Text("Some workout details are only on this device. Keep the original device and check the workout in DUNE.")
                             .font(.caption)
+                            .accessibilityIdentifier("workout-backup-warning-detail")
                     }
                 }
                 .padding(8)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .background(.regularMaterial)
                 .accessibilityIdentifier("workout-backup-incomplete")
             }
+            content
         }
     }
 #endif
