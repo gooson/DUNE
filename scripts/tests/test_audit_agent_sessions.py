@@ -143,6 +143,39 @@ class AuditAgentSessionsTests(unittest.TestCase):
         self.assertEqual(report["coverage"]["legacy_usage_records"], 1)
         self.assertEqual(report["coverage"]["modern_usage_records"], 1)
 
+    def test_cli_keeps_role_attribution_with_invalid_spawn_metadata(self):
+        when = "2026-10-03T00:00:00Z"
+        spawn_values = ("unavailable", ["unexpected"], 1, True, None, {})
+        for index, value in enumerate(spawn_values):
+            write_lines(self.codex / "sessions" / f"flat-{index}.jsonl", [
+                codex_event(when, "session_meta", {"id": f"flat-{index}", "source": {
+                    "subagent": {"parent_thread_id": "parent", "thread_spawn": value}}}),
+                codex_event(when, "token_usage_record", {
+                    "response_id": f"flat-{index}", "usage": {"input_tokens": 2}}),
+            ])
+        write_lines(self.codex / "sessions" / "nested.jsonl", [
+            codex_event(when, "session_meta", {"id": "nested", "source": {
+                "subagent": {"parent_thread_id": "parent", "thread_spawn": {
+                    "agent_role": "guardian_review"}}}}),
+            codex_event(when, "token_usage_record", {
+                "response_id": "nested", "usage": {"input_tokens": 7}}),
+        ])
+
+        result = subprocess.run(
+            [sys.executable, "-B", str(SCRIPT), "--start", "2026-10-01T00:00:00Z",
+             "--end", "2026-10-22T00:00:00Z", "--codex-root", str(self.codex),
+             "--claude-root", str(self.claude)],
+            capture_output=True, text=True,
+        )
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["coverage"]["files_scanned"], len(spawn_values) + 1)
+        self.assertEqual(report["coverage"]["read_errors"], [])
+        self.assertEqual(report["groups"]["role"]["subagent"]["total"], 12)
+        self.assertEqual(report["groups"]["role"]["guardian"]["total"], 7)
+        self.assertEqual(report["tokens"]["total"], 19)
+
     def test_modern_codex_usage_supersedes_legacy_and_deduplicates_fork(self):
         usage = {"input_tokens": 100, "cached_input_tokens": 30,
                  "cache_write_input_tokens": 10, "output_tokens": 20,
