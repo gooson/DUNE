@@ -28,7 +28,7 @@ struct DetectNapsUseCase: NapDetecting, Sendable {
 
     func execute(input: Input) -> NapAnalysis {
         let allStages = input.sleepStagesByDay.flatMap { $0 }
-        let sessions = buildSleepSessions(from: allStages, calendar: input.calendar)
+        let sessions = Self.sleepSessions(from: allStages)
 
         let naps = sessions.compactMap { session -> NapAnalysis.DetectedNap? in
             let duration = session.end.timeIntervalSince(session.start) / 60.0
@@ -59,29 +59,30 @@ struct DetectNapsUseCase: NapDetecting, Sendable {
         )
     }
 
-    /// Groups contiguous non-awake stages into sleep sessions.
-    private func buildSleepSessions(from stages: [SleepStage], calendar: Calendar) -> [(start: Date, end: Date)] {
-        let sleepStages = stages
-            .filter { $0.stage != .awake }
-            .sorted { $0.startDate < $1.startDate }
+    struct SleepSession {
+        let start: Date
+        var end: Date
+        var stages: [SleepStage]
+    }
 
-        guard !sleepStages.isEmpty else { return [] }
+    /// A gap of more than 30 minutes separates two sleep sessions.
+    static func sleepSessions(from stages: [SleepStage]) -> [SleepSession] {
+        let asleep = stages.filter { $0.stage != .awake }.sorted { $0.startDate < $1.startDate }
+        guard let first = asleep.first else { return [] }
 
-        var sessions: [(start: Date, end: Date)] = []
-        var currentStart = sleepStages[0].startDate
-        var currentEnd = sleepStages[0].endDate
+        var sessions: [SleepSession] = []
+        var current = SleepSession(start: first.startDate, end: first.endDate, stages: [first])
 
-        for stage in sleepStages.dropFirst() {
-            // Gap > 30 min means new session
-            if stage.startDate.timeIntervalSince(currentEnd) > 30 * 60 {
-                sessions.append((start: currentStart, end: currentEnd))
-                currentStart = stage.startDate
-                currentEnd = stage.endDate
+        for stage in asleep.dropFirst() {
+            if stage.startDate.timeIntervalSince(current.end) > 30 * 60 {
+                sessions.append(current)
+                current = SleepSession(start: stage.startDate, end: stage.endDate, stages: [stage])
             } else {
-                currentEnd = max(currentEnd, stage.endDate)
+                current.end = max(current.end, stage.endDate)
+                current.stages.append(stage)
             }
         }
-        sessions.append((start: currentStart, end: currentEnd))
+        sessions.append(current)
 
         return sessions
     }

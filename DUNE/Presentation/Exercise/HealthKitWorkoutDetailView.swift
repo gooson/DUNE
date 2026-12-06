@@ -19,6 +19,7 @@ struct HealthKitWorkoutDetailView: View {
     let workout: WorkoutSummary
 
     @Environment(\.appTheme) private var theme
+    @Environment(\.workoutRecordIsReadOnly) private var isReadOnly
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var viewModel = HealthKitWorkoutDetailViewModel()
     @State private var isShowingTitleEditor = false
@@ -47,14 +48,16 @@ struct HealthKitWorkoutDetailView: View {
         .englishNavigationTitle(resolvedTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    editedTitle = correctedTitle ?? workout.localizedTitle
-                    isShowingTitleEditor = true
-                } label: {
-                    Label("Edit Title", systemImage: "pencil")
+            if !isReadOnly {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        editedTitle = correctedTitle ?? workout.localizedTitle
+                        isShowingTitleEditor = true
+                    } label: {
+                        Label("Edit Title", systemImage: "pencil")
+                    }
+                    .accessibilityIdentifier("healthkit-workout-edit-title")
                 }
-                .accessibilityIdentifier("healthkit-workout-edit-title")
             }
         }
         .sheet(isPresented: $isShowingTitleEditor) {

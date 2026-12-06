@@ -1,0 +1,1868 @@
+{
+  "source_revision": "15673f7b01ed18e62266d77cb072630dd13666ae",
+  "runtime": "iOS 27.2",
+  "fixture": "--ui-today-timeline-fixture",
+  "runs": {
+    "ipad": {
+      "result_bundle": "Test-DUNEUITests-2026.12.06_00-54-54-+0900.xcresult",
+      "result": {
+        "status": "passed",
+        "target": "DUNEUITests",
+        "requested_selectors": [
+          "DUNEUITests/TodayTimelineUITests/testTodayPreviewAndDatedTimeline",
+          "DUNEUITests/TodayTimelineUITests/testPastDateUsesExistingPickerAndKeepsDate",
+          "DUNEUITests/TodayTimelineUITests/testWorkoutDetailBackKeepsTodayAndScrollPosition",
+          "DUNEUITests/TodayTimelineUITests/testReadOnlyHealthAndHabitDetails",
+          "DUNEUITests/TodayTimelineUITests/testPendingHealthStillShowsLocalPlan"
+        ],
+        "evidence_scope": {
+          "kind": "selector_execution",
+          "complete_test_inventory": false
+        },
+        "counts": {
+          "executed": 5,
+          "passed": 5,
+          "skipped": 0,
+          "failed": 0
+        },
+        "passed_cases": 5,
+        "required_selectors_missing": []
+      },
+      "result_receipt_sha256": "5a92a5454b912bbedd430676aaab8ca6ea5540c5aa36b4bbbb699b5b3a954aa7",
+      "test_revision": "1bece8f6eea5a6f1e29fe26fe80a28acb5004b3e",
+      "profile": "ipad"
+    },
+    "duo-closed-first": {
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-06-26-+0900.xcresult",
+      "result": {
+        "status": "failed",
+        "target": "DUNEUITests",
+        "requested_selectors": [
+          "DUNEUITests/TodayTimelineUITests/testTodayPreviewAndDatedTimeline",
+          "DUNEUITests/TodayTimelineUITests/testPastDateUsesExistingPickerAndKeepsDate",
+          "DUNEUITests/TodayTimelineUITests/testWorkoutDetailBackKeepsTodayAndScrollPosition",
+          "DUNEUITests/TodayTimelineUITests/testReadOnlyHealthAndHabitDetails",
+          "DUNEUITests/TodayTimelineUITests/testPendingHealthStillShowsLocalPlan"
+        ],
+        "evidence_scope": {
+          "kind": "selector_execution",
+          "complete_test_inventory": false
+        },
+        "counts": {
+          "executed": 5,
+          "passed": 2,
+          "skipped": 0,
+          "failed": 3
+        },
+        "passed_cases": 2,
+        "required_selectors_missing": [
+          "DUNEUITests/TodayTimelineUITests/testPastDateUsesExistingPickerAndKeepsDate",
+          "DUNEUITests/TodayTimelineUITests/testWorkoutDetailBackKeepsTodayAndScrollPosition",
+          "DUNEUITests/TodayTimelineUITests/testReadOnlyHealthAndHabitDetails"
+        ]
+      },
+      "result_receipt_sha256": "40d755e72edbc8a0f0fd71c00563f70cfa1bb807da6a93b9984d9847e90ed714",
+      "test_revision": "1bece8f6eea5a6f1e29fe26fe80a28acb5004b3e",
+      "profile": "duo-closed",
+      "included_passing_selectors": [
+        "TodayTimelineUITests/testPendingHealthStillShowsLocalPlan()",
+        "TodayTimelineUITests/testTodayPreviewAndDatedTimeline()"
+      ],
+      "display_before": [
+        {
+          "name": "LCD",
+          "active": true,
+          "currentOrientation": "rot0",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "pointScale": 3
+        },
+        {
+          "name": "LCD-1",
+          "active": false,
+          "currentOrientation": "rot90",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "pointScale": 3
+        }
+      ],
+      "display_after": [
+        {
+          "name": "LCD",
+          "active": true,
+          "currentOrientation": "rot0",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "pointScale": 3
+        },
+        {
+          "name": "LCD-1",
+          "active": false,
+          "currentOrientation": "rot90",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "pointScale": 3
+        }
+      ]
+    },
+    "duo-closed-navigation": {
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-29-09-+0900.xcresult",
+      "result": {
+        "status": "passed",
+        "target": "DUNEUITests",
+        "requested_selectors": [
+          "DUNEUITests/TodayTimelineUITests/testPastDateUsesExistingPickerAndKeepsDate",
+          "DUNEUITests/TodayTimelineUITests/testWorkoutDetailBackKeepsTodayAndScrollPosition",
+          "DUNEUITests/TodayTimelineUITests/testReadOnlyHealthAndHabitDetails"
+        ],
+        "evidence_scope": {
+          "kind": "selector_execution",
+          "complete_test_inventory": false
+        },
+        "counts": {
+          "executed": 3,
+          "passed": 3,
+          "skipped": 0,
+          "failed": 0
+        },
+        "passed_cases": 3,
+        "required_selectors_missing": []
+      },
+      "result_receipt_sha256": "a90913c2a8c8a2b6c69b45cc68b60db43947dc6b055f38845457f6735120d17f",
+      "test_revision": "722b079545e5d8068919baada6dc96c7423ff89a",
+      "profile": "duo-closed",
+      "display_before": [
+        {
+          "name": "LCD",
+          "active": true,
+          "currentOrientation": "rot0",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "pointScale": 3
+        },
+        {
+          "name": "LCD-1",
+          "active": false,
+          "currentOrientation": "rot90",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "pointScale": 3
+        }
+      ],
+      "display_after": [
+        {
+          "name": "LCD",
+          "active": true,
+          "currentOrientation": "rot0",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "pointScale": 3
+        },
+        {
+          "name": "LCD-1",
+          "active": false,
+          "currentOrientation": "rot90",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "pointScale": 3
+        }
+      ]
+    },
+    "duo-open-first": {
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-33-43-+0900.xcresult",
+      "result": {
+        "status": "failed",
+        "target": "DUNEUITests",
+        "requested_selectors": [
+          "DUNEUITests/TodayTimelineUITests/testTodayPreviewAndDatedTimeline",
+          "DUNEUITests/TodayTimelineUITests/testPastDateUsesExistingPickerAndKeepsDate",
+          "DUNEUITests/TodayTimelineUITests/testWorkoutDetailBackKeepsTodayAndScrollPosition",
+          "DUNEUITests/TodayTimelineUITests/testReadOnlyHealthAndHabitDetails",
+          "DUNEUITests/TodayTimelineUITests/testPendingHealthStillShowsLocalPlan",
+          "DUNEUITests/TodayTimelineUITests/testTimedOrderAndUntimedWaterAndPlan",
+          "DUNEUITests/TodayTimelineUITests/testPartialHealthKeepsConfirmedRows",
+          "DUNEUITests/TodayTimelineUITests/testUnavailableHealthKeepsLocalRecords"
+        ],
+        "evidence_scope": {
+          "kind": "selector_execution",
+          "complete_test_inventory": false
+        },
+        "counts": {
+          "executed": 8,
+          "passed": 7,
+          "skipped": 0,
+          "failed": 1
+        },
+        "passed_cases": 7,
+        "required_selectors_missing": [
+          "DUNEUITests/TodayTimelineUITests/testWorkoutDetailBackKeepsTodayAndScrollPosition"
+        ]
+      },
+      "result_receipt_sha256": "4ee9e4066b6317ed80d206cdb391f6a1589e40e726bb39e88f112dd583cf8423",
+      "test_revision": "722b079545e5d8068919baada6dc96c7423ff89a",
+      "profile": "duo-open",
+      "included_passing_selectors": [
+        "TodayTimelineUITests/testPartialHealthKeepsConfirmedRows()",
+        "TodayTimelineUITests/testPastDateUsesExistingPickerAndKeepsDate()",
+        "TodayTimelineUITests/testPendingHealthStillShowsLocalPlan()",
+        "TodayTimelineUITests/testReadOnlyHealthAndHabitDetails()",
+        "TodayTimelineUITests/testTimedOrderAndUntimedWaterAndPlan()",
+        "TodayTimelineUITests/testTodayPreviewAndDatedTimeline()",
+        "TodayTimelineUITests/testUnavailableHealthKeepsLocalRecords()"
+      ],
+      "display_before": [
+        {
+          "name": "LCD",
+          "active": false,
+          "currentOrientation": "rot0",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "pointScale": 3
+        },
+        {
+          "name": "LCD-1",
+          "active": true,
+          "currentOrientation": "rot90",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "pointScale": 3
+        }
+      ],
+      "display_after": [
+        {
+          "name": "LCD",
+          "active": false,
+          "currentOrientation": "rot0",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "pointScale": 3
+        },
+        {
+          "name": "LCD-1",
+          "active": true,
+          "currentOrientation": "rot90",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "pointScale": 3
+        }
+      ]
+    },
+    "ipad-scroll": {
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-46-08-+0900.xcresult",
+      "result": {
+        "status": "passed",
+        "target": "DUNEUITests",
+        "requested_selectors": [
+          "DUNEUITests/TodayTimelineUITests/testWorkoutDetailBackKeepsTodayAndScrollPosition"
+        ],
+        "evidence_scope": {
+          "kind": "selector_execution",
+          "complete_test_inventory": false
+        },
+        "counts": {
+          "executed": 1,
+          "passed": 1,
+          "skipped": 0,
+          "failed": 0
+        },
+        "passed_cases": 1,
+        "required_selectors_missing": []
+      },
+      "result_receipt_sha256": "806ad502c2b0fa9b1900c2585bd350a79adf0458e4c1bfbccf520f23829177bb",
+      "test_revision": "5b5752bc688646efb679f33243a94c1884790fb1",
+      "profile": "ipad"
+    },
+    "duo-closed-scroll": {
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-48-11-+0900.xcresult",
+      "result": {
+        "status": "passed",
+        "target": "DUNEUITests",
+        "requested_selectors": [
+          "DUNEUITests/TodayTimelineUITests/testWorkoutDetailBackKeepsTodayAndScrollPosition"
+        ],
+        "evidence_scope": {
+          "kind": "selector_execution",
+          "complete_test_inventory": false
+        },
+        "counts": {
+          "executed": 1,
+          "passed": 1,
+          "skipped": 0,
+          "failed": 0
+        },
+        "passed_cases": 1,
+        "required_selectors_missing": []
+      },
+      "result_receipt_sha256": "1bcdd8614e81af2f3e2c27d92be003e3fa7eb241e58154c1bb8eaba098a0ccc7",
+      "test_revision": "5b5752bc688646efb679f33243a94c1884790fb1",
+      "profile": "duo-closed",
+      "display_before": [
+        {
+          "name": "LCD",
+          "active": true,
+          "currentOrientation": "rot0",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "pointScale": 3
+        },
+        {
+          "name": "LCD-1",
+          "active": false,
+          "currentOrientation": "rot90",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "pointScale": 3
+        }
+      ],
+      "display_after": [
+        {
+          "name": "LCD",
+          "active": true,
+          "currentOrientation": "rot0",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "pointScale": 3
+        },
+        {
+          "name": "LCD-1",
+          "active": false,
+          "currentOrientation": "rot90",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "pointScale": 3
+        }
+      ]
+    },
+    "duo-open-scroll-fresh": {
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-49-30-+0900.xcresult",
+      "result": {
+        "status": "failed",
+        "target": "DUNEUITests",
+        "requested_selectors": [
+          "DUNEUITests/TodayTimelineUITests/testWorkoutDetailBackKeepsTodayAndScrollPosition",
+          "DUNEUITests/TodayTimelineUITests/testReadOnlyHealthAndHabitDetails"
+        ],
+        "evidence_scope": {
+          "kind": "selector_execution",
+          "complete_test_inventory": false
+        },
+        "counts": {
+          "executed": 2,
+          "passed": 1,
+          "skipped": 0,
+          "failed": 1
+        },
+        "passed_cases": 1,
+        "required_selectors_missing": [
+          "DUNEUITests/TodayTimelineUITests/testWorkoutDetailBackKeepsTodayAndScrollPosition"
+        ]
+      },
+      "result_receipt_sha256": "4462758e6bb7623aa58b62f72c328fc05942f2f90a2854bd382bc1b96ce424b6",
+      "test_revision": "5b5752bc688646efb679f33243a94c1884790fb1",
+      "profile": "duo-open",
+      "included_passing_selectors": [
+        "TodayTimelineUITests/testReadOnlyHealthAndHabitDetails()"
+      ],
+      "display_before": [
+        {
+          "name": "LCD",
+          "active": false,
+          "currentOrientation": "rot0",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "pointScale": 3
+        },
+        {
+          "name": "LCD-1",
+          "active": true,
+          "currentOrientation": "rot90",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "pointScale": 3
+        }
+      ],
+      "display_after": [
+        {
+          "name": "LCD",
+          "active": false,
+          "currentOrientation": "rot0",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "pointScale": 3
+        },
+        {
+          "name": "LCD-1",
+          "active": true,
+          "currentOrientation": "rot90",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "pointScale": 3
+        }
+      ]
+    },
+    "pr1117-iphone-validated": {
+      "result_bundle": "Test-DUNEUITests-2026.12.06_21-18-18-+0900.xcresult",
+      "result": {
+        "status": "failed",
+        "target": "DUNEUITests",
+        "requested_selectors": [
+          "DUNEUITests/TodayTimelineUITests",
+          "DUNEUITests/TodayDateHistoryUITests/testHistoricalFullDayOpensDatedConditionAndReturnsToToday",
+          "DUNEUITests/ActivityExerciseRegressionTests/testNotificationWorkoutRouteOpensHealthKitDetailAndTitleEditor",
+          "DUNEUITests/ActivityExerciseRegressionTests/testWorkoutNotesSaveAndReopenPreparationAndSession"
+        ],
+        "evidence_scope": {
+          "kind": "selector_execution",
+          "complete_test_inventory": false
+        },
+        "counts": {
+          "executed": 11,
+          "passed": 9,
+          "skipped": 0,
+          "failed": 2
+        },
+        "passed_cases": 9,
+        "required_selectors_missing": [
+          "DUNEUITests/TodayDateHistoryUITests/testHistoricalFullDayOpensDatedConditionAndReturnsToToday"
+        ]
+      },
+      "result_receipt_sha256": "4709932d399d44c46e1f870e87bd6e40ea52741f10d05a79db783d7e61327d0f",
+      "test_revision": "58e008c880ac65569c965aefa208f3fdcfbe09df",
+      "profile": "iphone",
+      "included_passing_selectors": [
+        "ActivityExerciseRegressionTests/testNotificationWorkoutRouteOpensHealthKitDetailAndTitleEditor()",
+        "ActivityExerciseRegressionTests/testWorkoutNotesSaveAndReopenPreparationAndSession()",
+        "TodayTimelineUITests/testPartialHealthKeepsConfirmedRows()",
+        "TodayTimelineUITests/testPendingHealthStillShowsLocalPlan()",
+        "TodayTimelineUITests/testReadOnlyHealthAndHabitDetails()",
+        "TodayTimelineUITests/testTimedOrderAndUntimedWaterAndPlan()",
+        "TodayTimelineUITests/testTodayPreviewAndDatedTimeline()",
+        "TodayTimelineUITests/testUnavailableHealthKeepsLocalRecords()",
+        "TodayTimelineUITests/testWorkoutDetailBackKeepsTodayAndScrollPosition()"
+      ]
+    },
+    "pr1117-ipad-validated": {
+      "result_bundle": "Test-DUNEUITests-2026.12.06_21-31-00-+0900.xcresult",
+      "result": {
+        "status": "passed",
+        "target": "DUNEUITests",
+        "requested_selectors": [
+          "DUNEUITests/TodayTimelineUITests/testWorkoutDetailBackKeepsTodayAndScrollPosition"
+        ],
+        "evidence_scope": {
+          "kind": "selector_execution",
+          "complete_test_inventory": false
+        },
+        "counts": {
+          "executed": 1,
+          "passed": 1,
+          "skipped": 0,
+          "failed": 0
+        },
+        "passed_cases": 1,
+        "required_selectors_missing": []
+      },
+      "result_receipt_sha256": "1b85f86f87dab512fafa8cd2bb6430809d6bc6c28039aeff549cab39e2d6f155",
+      "test_revision": "58e008c880ac65569c965aefa208f3fdcfbe09df",
+      "profile": "ipad"
+    },
+    "pr1117-iphone-warning": {
+      "result_bundle": "Test-DUNEUITests-2026.12.06_22-09-06-+0900.xcresult",
+      "result": {
+        "status": "failed",
+        "target": "DUNEUITests",
+        "requested_selectors": [
+          "DUNEUITests/TodayTimelineUITests/testWorkoutDetailBackKeepsTodayAndScrollPosition",
+          "DUNEUITests/TodayTimelineUITests/testExpandedBackupWarningKeepsDatePickerReachable",
+          "DUNEUITests/TodayTimelineUITests/testPastDateUsesExistingPickerAndKeepsDate",
+          "DUNEUITests/TodayDateHistoryUITests/testHistoricalFullDayOpensDatedConditionAndReturnsToToday"
+        ],
+        "evidence_scope": {
+          "kind": "selector_execution",
+          "complete_test_inventory": false
+        },
+        "counts": {
+          "executed": 4,
+          "passed": 3,
+          "skipped": 0,
+          "failed": 1
+        },
+        "passed_cases": 3,
+        "required_selectors_missing": [
+          "DUNEUITests/TodayTimelineUITests/testExpandedBackupWarningKeepsDatePickerReachable"
+        ]
+      },
+      "result_receipt_sha256": "44a0d3fe4af3ca7f5bf9611999a6396e03bea5f6aad957fc9d16a3e79f217de2",
+      "test_revision": "f8809bb0a1e9fcb82095ae51b73212ab23d45258",
+      "profile": "iphone",
+      "included_passing_selectors": [
+        "TodayDateHistoryUITests/testHistoricalFullDayOpensDatedConditionAndReturnsToToday()",
+        "TodayTimelineUITests/testPastDateUsesExistingPickerAndKeepsDate()",
+        "TodayTimelineUITests/testWorkoutDetailBackKeepsTodayAndScrollPosition()"
+      ]
+    },
+    "pr1117-iphone-warning-final": {
+      "result_bundle": "Test-DUNEUITests-2026.12.06_22-16-52-+0900.xcresult",
+      "result": {
+        "status": "passed",
+        "target": "DUNEUITests",
+        "requested_selectors": [
+          "DUNEUITests/TodayTimelineUITests/testExpandedBackupWarningKeepsDatePickerReachable"
+        ],
+        "evidence_scope": {
+          "kind": "selector_execution",
+          "complete_test_inventory": false
+        },
+        "counts": {
+          "executed": 1,
+          "passed": 1,
+          "skipped": 0,
+          "failed": 0
+        },
+        "passed_cases": 1,
+        "required_selectors_missing": []
+      },
+      "result_receipt_sha256": "4f6fa50e571fdec1d11cfd895dc33a33ccf7c4e73fe5aa6bde083c0a04c27a8d",
+      "test_revision": "15673f7b01ed18e62266d77cb072630dd13666ae",
+      "profile": "iphone"
+    },
+    "pr1117-ipad-warning": {
+      "result_bundle": "Test-DUNEUITests-2026.12.06_22-12-19-+0900.xcresult",
+      "result": {
+        "status": "passed",
+        "target": "DUNEUITests",
+        "requested_selectors": [
+          "DUNEUITests/TodayTimelineUITests/testExpandedBackupWarningKeepsDatePickerReachable"
+        ],
+        "evidence_scope": {
+          "kind": "selector_execution",
+          "complete_test_inventory": false
+        },
+        "counts": {
+          "executed": 1,
+          "passed": 1,
+          "skipped": 0,
+          "failed": 0
+        },
+        "passed_cases": 1,
+        "required_selectors_missing": []
+      },
+      "result_receipt_sha256": "b616b0368125f9b4bab65a8d55fbec27afed6d16876f104d251d0cb9f7ec427b",
+      "test_revision": "15673f7b01ed18e62266d77cb072630dd13666ae",
+      "profile": "ipad"
+    },
+    "pr1117-hinge-test": {
+      "result_bundle": "Test-DUNEUITests-2026.12.06_22-14-35-+0900.xcresult",
+      "result": {
+        "status": "passed",
+        "target": "DUNEUITests",
+        "requested_selectors": [
+          "DUNEUITests/TodayTimelineUITests/testWorkoutDetailBackKeepsTodayAndScrollPosition",
+          "DUNEUITests/TodayTimelineUITests/testExpandedBackupWarningKeepsDatePickerReachable"
+        ],
+        "evidence_scope": {
+          "kind": "selector_execution",
+          "complete_test_inventory": false
+        },
+        "counts": {
+          "executed": 2,
+          "passed": 2,
+          "skipped": 0,
+          "failed": 0
+        },
+        "passed_cases": 2,
+        "required_selectors_missing": []
+      },
+      "result_receipt_sha256": "546afad4c4b2f44f48505388e51036da4c8a6b66aaaa91ecc7ce93da2f8934f7",
+      "test_revision": "15673f7b01ed18e62266d77cb072630dd13666ae",
+      "profile": "duo-open",
+      "display_before": [
+        {
+          "name": "LCD",
+          "active": false,
+          "currentOrientation": "rot0",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "pointScale": 3
+        },
+        {
+          "name": "LCD-1",
+          "active": true,
+          "currentOrientation": "rot90",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "pointScale": 3
+        }
+      ],
+      "display_after": [
+        {
+          "name": "LCD",
+          "active": false,
+          "currentOrientation": "rot0",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "pointScale": 3
+        },
+        {
+          "name": "LCD-1",
+          "active": true,
+          "currentOrientation": "rot90",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "pointScale": 3
+        }
+      ]
+    },
+    "pr1117-hinge-scrolled-test": {
+      "result_bundle": "Test-DUNEUITests-2026.12.06_22-19-13-+0900.xcresult",
+      "result": {
+        "status": "passed",
+        "target": "DUNEUITests",
+        "requested_selectors": [
+          "DUNEUITests/TodayTimelineUITests/testWorkoutDetailBackKeepsTodayAndScrollPosition"
+        ],
+        "evidence_scope": {
+          "kind": "selector_execution",
+          "complete_test_inventory": false
+        },
+        "counts": {
+          "executed": 1,
+          "passed": 1,
+          "skipped": 0,
+          "failed": 0
+        },
+        "passed_cases": 1,
+        "required_selectors_missing": []
+      },
+      "result_receipt_sha256": "ef4805bf88e862c3503888e5c78ef5a5da8892bf1865d530081c3d6f73469702",
+      "test_revision": "79b2e889d4bdf726c929ca41c040ccbfd5a1149a",
+      "profile": "duo-open",
+      "display_before": [
+        {
+          "name": "LCD",
+          "active": false,
+          "currentOrientation": "rot0",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "pointScale": 3
+        },
+        {
+          "name": "LCD-1",
+          "active": true,
+          "currentOrientation": "rot90",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "pointScale": 3
+        }
+      ],
+      "display_after": [
+        {
+          "name": "LCD",
+          "active": false,
+          "currentOrientation": "rot0",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "pointScale": 3
+        },
+        {
+          "name": "LCD-1",
+          "active": true,
+          "currentOrientation": "rot90",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "pointScale": 3
+        }
+      ]
+    }
+  },
+  "captures": [
+    {
+      "device": "iPad Pro 13형",
+      "profile": "ipad",
+      "udid": "203A33D6-70F3-4FA2-A236-B57D112F9BF5",
+      "screen": "T24",
+      "title": "과거 날짜의 하루 기록",
+      "image": "ipad/T24-Today-timeline-past-day.png",
+      "test": "TodayTimelineUITests/testPastDateUsesExistingPickerAndKeepsDate()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_00-54-54-+0900.xcresult",
+      "test_revision": "1bece8f6eea5a6f1e29fe26fe80a28acb5004b3e",
+      "attachment": "screen-0-2064x2752-T22-Today-timeline-past-day_0_5E4D5440-5ED8-444D-94E0-205990DBB5A6.png",
+      "xcui_screen": 0,
+      "pixel_width": 2064,
+      "pixel_height": 2752,
+      "sha256": "8a21663c57653061248aaa11cd01ec9630dbebbc0f685ae278bce297af581a4a",
+      "hierarchy": "ipad/T24-Today-timeline-past-day.txt",
+      "hierarchy_sha256": "acf739f1fa58cf1883e302ed6bc1ca84a78063ce81c14ba2af2255469bddb29b"
+    },
+    {
+      "device": "iPad Pro 13형",
+      "profile": "ipad",
+      "udid": "203A33D6-70F3-4FA2-A236-B57D112F9BF5",
+      "screen": "T21",
+      "title": "선택 날짜의 하루 기록 카드",
+      "image": "ipad/T21-Today-past-preview.png",
+      "test": "TodayTimelineUITests/testPastDateUsesExistingPickerAndKeepsDate()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_00-54-54-+0900.xcresult",
+      "test_revision": "1bece8f6eea5a6f1e29fe26fe80a28acb5004b3e",
+      "attachment": "screen-0-2064x2752-T22-Today-past-preview_0_A0497EE3-7A2A-49CB-9B3B-6FCF02B17D12.png",
+      "xcui_screen": 0,
+      "pixel_width": 2064,
+      "pixel_height": 2752,
+      "sha256": "ea98f6cd5b0c21c182ea1cd07b21f5c08caef286883e04a01a99db5c9f5ff063",
+      "hierarchy": "ipad/T21-Today-past-preview.txt",
+      "hierarchy_sha256": "7034923da6895e94d190a8e04fde9b22d050e0b37516bbb34a72edad6d157cde"
+    },
+    {
+      "device": "iPad Pro 13형",
+      "profile": "ipad",
+      "udid": "203A33D6-70F3-4FA2-A236-B57D112F9BF5",
+      "screen": "T24",
+      "title": "건강 기록 확인 중",
+      "image": "ipad/T24-Today-timeline-health-pending.png",
+      "test": "TodayTimelineUITests/testPendingHealthStillShowsLocalPlan()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_00-54-54-+0900.xcresult",
+      "test_revision": "1bece8f6eea5a6f1e29fe26fe80a28acb5004b3e",
+      "attachment": "screen-0-2064x2752-T23-Today-timeline-health-pending_0_792A8BAB-5FCC-4FA9-B769-CAD6F9423DC1.png",
+      "xcui_screen": 0,
+      "pixel_width": 2064,
+      "pixel_height": 2752,
+      "sha256": "ad8f1a15e6ada7d604db272cad4fc3041e0df0f8fe99cbbec68dc6b2e3557671",
+      "hierarchy": "ipad/T24-Today-timeline-health-pending.txt",
+      "hierarchy_sha256": "ef6194ddf37c363bec8054dac5c0a9e07767697afe5af338d5527300cb3d2a76"
+    },
+    {
+      "device": "iPad Pro 13형",
+      "profile": "ipad",
+      "udid": "203A33D6-70F3-4FA2-A236-B57D112F9BF5",
+      "screen": "T25",
+      "title": "습관 일일 합계 원본",
+      "image": "ipad/T25-Today-timeline-habit-detail.png",
+      "test": "TodayTimelineUITests/testReadOnlyHealthAndHabitDetails()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_00-54-54-+0900.xcresult",
+      "test_revision": "1bece8f6eea5a6f1e29fe26fe80a28acb5004b3e",
+      "attachment": "screen-0-2064x2752-T23-Today-timeline-habit-detail_0_C709BC93-5EFD-44FC-A834-455562D2D546.png",
+      "xcui_screen": 0,
+      "pixel_width": 2064,
+      "pixel_height": 2752,
+      "sha256": "f8820c18e5f40109aa6a0db10cafc557ebde28f32e981b3bb1e6e80ea9e2b3e7",
+      "hierarchy": "ipad/T25-Today-timeline-habit-detail.txt",
+      "hierarchy_sha256": "08e0c673e4e10e44fab4b5849d57f26a9fdf13209803967706994cc91a8dbeef"
+    },
+    {
+      "device": "iPad Pro 13형",
+      "profile": "ipad",
+      "udid": "203A33D6-70F3-4FA2-A236-B57D112F9BF5",
+      "screen": "W28",
+      "title": "Today에서 연 Apple 건강 운동 원본",
+      "image": "ipad/W28-Today-timeline-apple-health-detail.png",
+      "test": "TodayTimelineUITests/testReadOnlyHealthAndHabitDetails()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_00-54-54-+0900.xcresult",
+      "test_revision": "1bece8f6eea5a6f1e29fe26fe80a28acb5004b3e",
+      "attachment": "screen-0-2064x2752-W27-Today-timeline-apple-health-detail_0_F3BE8262-0403-40DF-B7C9-1AF3F2A26744.png",
+      "xcui_screen": 0,
+      "pixel_width": 2064,
+      "pixel_height": 2752,
+      "sha256": "1d4a698997397a604cc98d6162a161a4fe8be675c0cc8e265238b1fba9a3028d",
+      "hierarchy": "ipad/W28-Today-timeline-apple-health-detail.txt",
+      "hierarchy_sha256": "bd085f77bedfdb8363c44b9ed4cea1f757c91185418cbf0f4bb5b09929734773"
+    },
+    {
+      "device": "iPad Pro 13형",
+      "profile": "ipad",
+      "udid": "203A33D6-70F3-4FA2-A236-B57D112F9BF5",
+      "screen": "T24",
+      "title": "시간순 기록과 계획",
+      "image": "ipad/T24-Today-timeline-records-and-plan.png",
+      "test": "TodayTimelineUITests/testTodayPreviewAndDatedTimeline()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_00-54-54-+0900.xcresult",
+      "test_revision": "1bece8f6eea5a6f1e29fe26fe80a28acb5004b3e",
+      "attachment": "screen-0-2064x2752-T21-Today-timeline-records-and-plan_0_A226DA0B-00D1-4E14-839C-5E988F7612AE.png",
+      "xcui_screen": 0,
+      "pixel_width": 2064,
+      "pixel_height": 2752,
+      "sha256": "101df07e64f7c47cdd26722675734c3e757c309c4596a44e7322891bc01c4183",
+      "hierarchy": "ipad/T24-Today-timeline-records-and-plan.txt",
+      "hierarchy_sha256": "7b446842796de19ad5c6c352b52bbdf1321001fa1836e8bd69f443371453856b"
+    },
+    {
+      "device": "iPad Pro 13형",
+      "profile": "ipad",
+      "udid": "203A33D6-70F3-4FA2-A236-B57D112F9BF5",
+      "screen": "T24",
+      "title": "전날 시작한 수면과 시각순 기록",
+      "image": "ipad/T24-Today-timeline-timed-records.png",
+      "test": "TodayTimelineUITests/testTodayPreviewAndDatedTimeline()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_00-54-54-+0900.xcresult",
+      "test_revision": "1bece8f6eea5a6f1e29fe26fe80a28acb5004b3e",
+      "attachment": "screen-0-2064x2752-T21-Today-timeline-timed-records_0_732ADB0E-414F-4A35-8130-5FC4FE63DD46.png",
+      "xcui_screen": 0,
+      "pixel_width": 2064,
+      "pixel_height": 2752,
+      "sha256": "101df07e64f7c47cdd26722675734c3e757c309c4596a44e7322891bc01c4183",
+      "hierarchy": "ipad/T24-Today-timeline-timed-records.txt",
+      "hierarchy_sha256": "395114752c4c663a12a1bfd287cd9ccf55cf0156af7425da7eac101f1a94a291"
+    },
+    {
+      "device": "iPad Pro 13형",
+      "profile": "ipad",
+      "udid": "203A33D6-70F3-4FA2-A236-B57D112F9BF5",
+      "screen": "T03",
+      "title": "Today의 하루 기록 카드",
+      "image": "ipad/T03-Today-timeline-preview.png",
+      "test": "TodayTimelineUITests/testTodayPreviewAndDatedTimeline()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_00-54-54-+0900.xcresult",
+      "test_revision": "1bece8f6eea5a6f1e29fe26fe80a28acb5004b3e",
+      "attachment": "screen-0-2064x2752-T03-Today-timeline-preview_0_BEA1C041-BA78-461A-A33F-B9388183E465.png",
+      "xcui_screen": 0,
+      "pixel_width": 2064,
+      "pixel_height": 2752,
+      "sha256": "21db2f507d5ac3e14ac08b966f6e011d51ce5e0d96d331072b698b19fafb7baa",
+      "hierarchy": "ipad/T03-Today-timeline-preview.txt",
+      "hierarchy_sha256": "a5c6223ede0745565b16cb2f8b28c0e170d68b765eb308d679dc5b9f30a308ec"
+    },
+    {
+      "device": "Duo 접힘",
+      "profile": "duo-closed",
+      "udid": "6874E821-F959-4E6D-813F-ED8D68D19AF2",
+      "screen": "T24",
+      "title": "건강 기록 확인 중",
+      "image": "duo-closed/T24-Today-timeline-health-pending.png",
+      "test": "TodayTimelineUITests/testPendingHealthStillShowsLocalPlan()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-06-26-+0900.xcresult",
+      "test_revision": "1bece8f6eea5a6f1e29fe26fe80a28acb5004b3e",
+      "attachment": "screen-0-1398x2034-T23-Today-timeline-health-pending_0_1B733B51-DD0D-4817-9458-3772658FBF99.png",
+      "xcui_screen": 0,
+      "pixel_width": 1398,
+      "pixel_height": 2034,
+      "sha256": "35b8d8581c794eb15569205a9d26b8785d91c3badd5cc8ddb6dbf761e6753b2f",
+      "hierarchy": "duo-closed/T24-Today-timeline-health-pending.txt",
+      "hierarchy_sha256": "96a5c94899cc24fe8beb92441029231ef571200019b2c85dfd45204f04a0bfd1"
+    },
+    {
+      "device": "Duo 접힘",
+      "profile": "duo-closed",
+      "udid": "6874E821-F959-4E6D-813F-ED8D68D19AF2",
+      "screen": "T24",
+      "title": "시간순 기록과 계획",
+      "image": "duo-closed/T24-Today-timeline-records-and-plan.png",
+      "test": "TodayTimelineUITests/testTodayPreviewAndDatedTimeline()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-06-26-+0900.xcresult",
+      "test_revision": "1bece8f6eea5a6f1e29fe26fe80a28acb5004b3e",
+      "attachment": "screen-0-1398x2034-T21-Today-timeline-records-and-plan_0_BB8EBE31-3DD5-4B4F-8950-F74D743F796B.png",
+      "xcui_screen": 0,
+      "pixel_width": 1398,
+      "pixel_height": 2034,
+      "sha256": "5282906c3d16e5db1ceb704dc6410bcc6fe055089ad29b42eb8d9ce3c4b40100",
+      "hierarchy": "duo-closed/T24-Today-timeline-records-and-plan.txt",
+      "hierarchy_sha256": "adb80d4aedeaa533e048932622f8496351462bd871fb4edbf07fa34bf3857a1e"
+    },
+    {
+      "device": "Duo 접힘",
+      "profile": "duo-closed",
+      "udid": "6874E821-F959-4E6D-813F-ED8D68D19AF2",
+      "screen": "T24",
+      "title": "전날 시작한 수면과 시각순 기록",
+      "image": "duo-closed/T24-Today-timeline-timed-records.png",
+      "test": "TodayTimelineUITests/testTodayPreviewAndDatedTimeline()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-06-26-+0900.xcresult",
+      "test_revision": "1bece8f6eea5a6f1e29fe26fe80a28acb5004b3e",
+      "attachment": "screen-0-1398x2034-T21-Today-timeline-timed-records_0_631E11D9-8DB4-4E84-8793-A2373B9A5F61.png",
+      "xcui_screen": 0,
+      "pixel_width": 1398,
+      "pixel_height": 2034,
+      "sha256": "d061c2d356d06c721d083b01852a6c772d79fc13594184805b53fe929444fc73",
+      "hierarchy": "duo-closed/T24-Today-timeline-timed-records.txt",
+      "hierarchy_sha256": "4953c054478174d88547c9bc37f37c4217a00f818e4951d0af7a6357f896c9c0"
+    },
+    {
+      "device": "Duo 접힘",
+      "profile": "duo-closed",
+      "udid": "6874E821-F959-4E6D-813F-ED8D68D19AF2",
+      "screen": "T03",
+      "title": "Today의 하루 기록 카드",
+      "image": "duo-closed/T03-Today-timeline-preview.png",
+      "test": "TodayTimelineUITests/testTodayPreviewAndDatedTimeline()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-06-26-+0900.xcresult",
+      "test_revision": "1bece8f6eea5a6f1e29fe26fe80a28acb5004b3e",
+      "attachment": "screen-0-1398x2034-T03-Today-timeline-preview_0_C8F2946C-8A4A-485B-A691-207CE792BFB8.png",
+      "xcui_screen": 0,
+      "pixel_width": 1398,
+      "pixel_height": 2034,
+      "sha256": "5957ef1509bacba1a95ff456e125e4eae1d5f8454347890dc82c3f58c007804b",
+      "hierarchy": "duo-closed/T03-Today-timeline-preview.txt",
+      "hierarchy_sha256": "4159a879674dbd1aa84203400feae54eb39be5f6e8f65119d44837e248868002"
+    },
+    {
+      "device": "Duo 접힘",
+      "profile": "duo-closed",
+      "udid": "6874E821-F959-4E6D-813F-ED8D68D19AF2",
+      "screen": "T24",
+      "title": "과거 날짜의 하루 기록",
+      "image": "duo-closed/T24-Today-timeline-past-day.png",
+      "test": "TodayTimelineUITests/testPastDateUsesExistingPickerAndKeepsDate()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-29-09-+0900.xcresult",
+      "test_revision": "722b079545e5d8068919baada6dc96c7423ff89a",
+      "attachment": "screen-0-1398x2034-T22-Today-timeline-past-day_0_14E392CF-C533-4EF8-AA58-2E5700F06B28.png",
+      "xcui_screen": 0,
+      "pixel_width": 1398,
+      "pixel_height": 2034,
+      "sha256": "010e8ddd01305124fc718e06c78c7a6652538b2512354746a01af49ffbfa1f52",
+      "hierarchy": "duo-closed/T24-Today-timeline-past-day.txt",
+      "hierarchy_sha256": "2533c860ca0b1a034480682010e39eb62eadfa0346aa2b76e0f754c23ce7ae9e"
+    },
+    {
+      "device": "Duo 접힘",
+      "profile": "duo-closed",
+      "udid": "6874E821-F959-4E6D-813F-ED8D68D19AF2",
+      "screen": "T21",
+      "title": "선택 날짜의 하루 기록 카드",
+      "image": "duo-closed/T21-Today-past-preview.png",
+      "test": "TodayTimelineUITests/testPastDateUsesExistingPickerAndKeepsDate()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-29-09-+0900.xcresult",
+      "test_revision": "722b079545e5d8068919baada6dc96c7423ff89a",
+      "attachment": "screen-0-1398x2034-T22-Today-past-preview_0_46D48F46-2C16-4274-AAC4-1FEB73AB321A.png",
+      "xcui_screen": 0,
+      "pixel_width": 1398,
+      "pixel_height": 2034,
+      "sha256": "02404afd1d3def9766b5da15f549ec3fa3750f0f2d9b918b9adbc783379d62f6",
+      "hierarchy": "duo-closed/T21-Today-past-preview.txt",
+      "hierarchy_sha256": "1d8688a56d9d268dd66497f61ad619d1ce0e462c4264c7ff831b1ec99aa5f5f8"
+    },
+    {
+      "device": "Duo 접힘",
+      "profile": "duo-closed",
+      "udid": "6874E821-F959-4E6D-813F-ED8D68D19AF2",
+      "screen": "T25",
+      "title": "습관 일일 합계 원본",
+      "image": "duo-closed/T25-Today-timeline-habit-detail.png",
+      "test": "TodayTimelineUITests/testReadOnlyHealthAndHabitDetails()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-29-09-+0900.xcresult",
+      "test_revision": "722b079545e5d8068919baada6dc96c7423ff89a",
+      "attachment": "screen-0-1398x2034-T23-Today-timeline-habit-detail_0_D558D9B0-2A5A-437F-8E62-3D49C70A1044.png",
+      "xcui_screen": 0,
+      "pixel_width": 1398,
+      "pixel_height": 2034,
+      "sha256": "550c720cf3352ed9b8071eeb60620817387751030ac645a323fdd14a850bae6b",
+      "hierarchy": "duo-closed/T25-Today-timeline-habit-detail.txt",
+      "hierarchy_sha256": "769f4e6b1907257ac7bb0b660cb2132efea70e2bde5eeae79e221503ae2147fe"
+    },
+    {
+      "device": "Duo 접힘",
+      "profile": "duo-closed",
+      "udid": "6874E821-F959-4E6D-813F-ED8D68D19AF2",
+      "screen": "W28",
+      "title": "Today에서 연 Apple 건강 운동 원본",
+      "image": "duo-closed/W28-Today-timeline-apple-health-detail.png",
+      "test": "TodayTimelineUITests/testReadOnlyHealthAndHabitDetails()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-29-09-+0900.xcresult",
+      "test_revision": "722b079545e5d8068919baada6dc96c7423ff89a",
+      "attachment": "screen-0-1398x2034-W27-Today-timeline-apple-health-detail_0_2C57D8EF-FFB4-40BD-911A-54D3DA809975.png",
+      "xcui_screen": 0,
+      "pixel_width": 1398,
+      "pixel_height": 2034,
+      "sha256": "de9572d2c0f9867db3706009e5a441ce7a73e4e331933a39aea3775bbc2a7ca3",
+      "hierarchy": "duo-closed/W28-Today-timeline-apple-health-detail.txt",
+      "hierarchy_sha256": "bdb1ade6db0b4a2f64c930333afbf92d64320ca0110220d8ec31c6fedf5aef21"
+    },
+    {
+      "device": "Duo 펼침",
+      "profile": "duo-open",
+      "udid": "6874E821-F959-4E6D-813F-ED8D68D19AF2",
+      "screen": "T24",
+      "title": "일부 건강 기록을 불러오지 못한 상태",
+      "image": "duo-open/T24-Today-timeline-health-partial.png",
+      "test": "TodayTimelineUITests/testPartialHealthKeepsConfirmedRows()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-33-43-+0900.xcresult",
+      "test_revision": "722b079545e5d8068919baada6dc96c7423ff89a",
+      "attachment": "screen-1-2006x2852-T23-Today-timeline-health-partial_1_6EA70D98-23E0-48E6-A266-7BD93B3B4162.png",
+      "xcui_screen": 1,
+      "pixel_width": 2006,
+      "pixel_height": 2852,
+      "sha256": "b9706919b772eab22daa68494d50757972777069c4e1c33e0d68ab397f126f5a",
+      "hierarchy": "duo-open/T24-Today-timeline-health-partial.txt",
+      "hierarchy_sha256": "e19383277bfe7cea4edf65a2766cc85ee79d70665efda7c0f9402cf24a52e1ce"
+    },
+    {
+      "device": "Duo 펼침",
+      "profile": "duo-open",
+      "udid": "6874E821-F959-4E6D-813F-ED8D68D19AF2",
+      "screen": "T24",
+      "title": "과거 날짜의 하루 기록",
+      "image": "duo-open/T24-Today-timeline-past-day.png",
+      "test": "TodayTimelineUITests/testPastDateUsesExistingPickerAndKeepsDate()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-33-43-+0900.xcresult",
+      "test_revision": "722b079545e5d8068919baada6dc96c7423ff89a",
+      "attachment": "screen-1-2006x2852-T22-Today-timeline-past-day_1_698D68F5-93EC-45D3-B79B-83502402ED07.png",
+      "xcui_screen": 1,
+      "pixel_width": 2006,
+      "pixel_height": 2852,
+      "sha256": "00f25dd4132ee0a885d6bc22b06780d03cc7198979572d2bd20b435b18cd5eb9",
+      "hierarchy": "duo-open/T24-Today-timeline-past-day.txt",
+      "hierarchy_sha256": "43df0790addf22585b942a812fba814089de3d4325b83d9a04455c47b86e6875"
+    },
+    {
+      "device": "Duo 펼침",
+      "profile": "duo-open",
+      "udid": "6874E821-F959-4E6D-813F-ED8D68D19AF2",
+      "screen": "T21",
+      "title": "선택 날짜의 하루 기록 카드",
+      "image": "duo-open/T21-Today-past-preview.png",
+      "test": "TodayTimelineUITests/testPastDateUsesExistingPickerAndKeepsDate()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-33-43-+0900.xcresult",
+      "test_revision": "722b079545e5d8068919baada6dc96c7423ff89a",
+      "attachment": "screen-1-2006x2852-T22-Today-past-preview_1_95E39255-ABE3-4E48-AE18-FA81B8265056.png",
+      "xcui_screen": 1,
+      "pixel_width": 2006,
+      "pixel_height": 2852,
+      "sha256": "15598f8cab36549c23f27719af928add62943295136959088f372bb78cad9f25",
+      "hierarchy": "duo-open/T21-Today-past-preview.txt",
+      "hierarchy_sha256": "ba17af138f1356561cf3f6495904d04fe7880e5d7e64d418ae4f3cdea2ffdc12"
+    },
+    {
+      "device": "Duo 펼침",
+      "profile": "duo-open",
+      "udid": "6874E821-F959-4E6D-813F-ED8D68D19AF2",
+      "screen": "T24",
+      "title": "건강 기록 확인 중",
+      "image": "duo-open/T24-Today-timeline-health-pending.png",
+      "test": "TodayTimelineUITests/testPendingHealthStillShowsLocalPlan()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-33-43-+0900.xcresult",
+      "test_revision": "722b079545e5d8068919baada6dc96c7423ff89a",
+      "attachment": "screen-1-2006x2852-T23-Today-timeline-health-pending_1_06CA3DE0-9DAD-4357-B512-7D19EDA7E861.png",
+      "xcui_screen": 1,
+      "pixel_width": 2006,
+      "pixel_height": 2852,
+      "sha256": "17abfe600b03af457b79582d37fdfdefb40f00fd4320c715a025f29adb0f6637",
+      "hierarchy": "duo-open/T24-Today-timeline-health-pending.txt",
+      "hierarchy_sha256": "d733ecaa55fec5dc2baa31cfeddae24f181f5f831fde46bb25bc8eff6b4fbb9a"
+    },
+    {
+      "device": "Duo 펼침",
+      "profile": "duo-open",
+      "udid": "6874E821-F959-4E6D-813F-ED8D68D19AF2",
+      "screen": "T24",
+      "title": "시각 없는 합계와 운동 계획",
+      "image": "duo-open/T24-Today-timeline-untimed-water-and-plan.png",
+      "test": "TodayTimelineUITests/testTimedOrderAndUntimedWaterAndPlan()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-33-43-+0900.xcresult",
+      "test_revision": "722b079545e5d8068919baada6dc96c7423ff89a",
+      "attachment": "screen-1-2006x2852-T21-Today-timeline-untimed-water-and-plan_1_6B514F84-47D5-4DD5-959A-6A9430146C7B.png",
+      "xcui_screen": 1,
+      "pixel_width": 2006,
+      "pixel_height": 2852,
+      "sha256": "6d751cc8159c59b4bc37773f4a8ef13c73eba450dcecb649aa88847b01dab903",
+      "hierarchy": "duo-open/T24-Today-timeline-untimed-water-and-plan.txt",
+      "hierarchy_sha256": "fcff80cb64087d09eb5c3d350971a4a9cb190d790eee8f964d35dd65a38b6461"
+    },
+    {
+      "device": "Duo 펼침",
+      "profile": "duo-open",
+      "udid": "6874E821-F959-4E6D-813F-ED8D68D19AF2",
+      "screen": "T24",
+      "title": "시간순 기록과 계획",
+      "image": "duo-open/T24-Today-timeline-records-and-plan.png",
+      "test": "TodayTimelineUITests/testTodayPreviewAndDatedTimeline()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-33-43-+0900.xcresult",
+      "test_revision": "722b079545e5d8068919baada6dc96c7423ff89a",
+      "attachment": "screen-1-2006x2852-T21-Today-timeline-records-and-plan_1_5690CA8C-87CF-4229-86D4-78C9F7B7C8A6.png",
+      "xcui_screen": 1,
+      "pixel_width": 2006,
+      "pixel_height": 2852,
+      "sha256": "c84a328b5625a8160451a62eb15e8819ef24636bbce84349c11bbb9ad4a87685",
+      "hierarchy": "duo-open/T24-Today-timeline-records-and-plan.txt",
+      "hierarchy_sha256": "07bac04b1fad1b14a36a04dab914512b7a51b0ff8ac85ba6fe2025aa3dbc4666"
+    },
+    {
+      "device": "Duo 펼침",
+      "profile": "duo-open",
+      "udid": "6874E821-F959-4E6D-813F-ED8D68D19AF2",
+      "screen": "T24",
+      "title": "전날 시작한 수면과 시각순 기록",
+      "image": "duo-open/T24-Today-timeline-timed-records.png",
+      "test": "TodayTimelineUITests/testTodayPreviewAndDatedTimeline()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-33-43-+0900.xcresult",
+      "test_revision": "722b079545e5d8068919baada6dc96c7423ff89a",
+      "attachment": "screen-1-2006x2852-T21-Today-timeline-timed-records_1_58158FD9-22B1-4FCA-ABA3-A973E3FA894D.png",
+      "xcui_screen": 1,
+      "pixel_width": 2006,
+      "pixel_height": 2852,
+      "sha256": "b0ce87657bc856488c7a7ccd3efbcece1453512bcf508e6b288ab2a7b281c65e",
+      "hierarchy": "duo-open/T24-Today-timeline-timed-records.txt",
+      "hierarchy_sha256": "0604760aa34b5e32b99262939aae793281c3e2edcf36fdf1463255612b0be221"
+    },
+    {
+      "device": "Duo 펼침",
+      "profile": "duo-open",
+      "udid": "6874E821-F959-4E6D-813F-ED8D68D19AF2",
+      "screen": "T03",
+      "title": "Today의 하루 기록 카드",
+      "image": "duo-open/T03-Today-timeline-preview.png",
+      "test": "TodayTimelineUITests/testTodayPreviewAndDatedTimeline()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-33-43-+0900.xcresult",
+      "test_revision": "722b079545e5d8068919baada6dc96c7423ff89a",
+      "attachment": "screen-1-2006x2852-T03-Today-timeline-preview_1_609D3A91-41E7-46F9-8C57-A2626B4D14DB.png",
+      "xcui_screen": 1,
+      "pixel_width": 2006,
+      "pixel_height": 2852,
+      "sha256": "81a2245bb9086410198bdd82dea54de9f251c49e27237bbcc7f224c9b0985bc0",
+      "hierarchy": "duo-open/T03-Today-timeline-preview.txt",
+      "hierarchy_sha256": "b97c512471affdcbb5f88907c6e15f75ff8a26ef7dc1f0e8a5ce17dbcdc75306"
+    },
+    {
+      "device": "Duo 펼침",
+      "profile": "duo-open",
+      "udid": "6874E821-F959-4E6D-813F-ED8D68D19AF2",
+      "screen": "T24",
+      "title": "건강 기록 접근 불가",
+      "image": "duo-open/T24-Today-timeline-health-unavailable.png",
+      "test": "TodayTimelineUITests/testUnavailableHealthKeepsLocalRecords()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-33-43-+0900.xcresult",
+      "test_revision": "722b079545e5d8068919baada6dc96c7423ff89a",
+      "attachment": "screen-1-2006x2852-T23-Today-timeline-health-unavailable_1_2EC1403C-9F03-4B11-831E-D8906E12D615.png",
+      "xcui_screen": 1,
+      "pixel_width": 2006,
+      "pixel_height": 2852,
+      "sha256": "150f4c54988c2c439e5a37c441e2d9712a5005f315e419bbee0ca0fa3f3176d1",
+      "hierarchy": "duo-open/T24-Today-timeline-health-unavailable.txt",
+      "hierarchy_sha256": "bd53d6423b52cca93069e9a6b8a66e3779ce034a93ce18012f1f0fc2b564c338"
+    },
+    {
+      "device": "Duo 접힘",
+      "profile": "duo-closed",
+      "udid": "37106C80-D8EE-4D63-8DB9-B4F377093662",
+      "screen": "T24",
+      "title": "원본 운동 기록에서 돌아온 위치",
+      "image": "duo-closed/T24-Today-timeline-after-workout-back.png",
+      "test": "TodayTimelineUITests/testWorkoutDetailBackKeepsTodayAndScrollPosition()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-48-11-+0900.xcresult",
+      "test_revision": "5b5752bc688646efb679f33243a94c1884790fb1",
+      "attachment": "screen-0-1398x2034-T21-Today-timeline-after-workout-back_0_0DA15D29-9E7A-4012-8D24-4D2ADFEF23B2.png",
+      "xcui_screen": 0,
+      "pixel_width": 1398,
+      "pixel_height": 2034,
+      "sha256": "523250a3a6b3cecfeede1c59eb071bf6ef892d776842c1205fbbc0e01c143546",
+      "hierarchy": "duo-closed/T24-Today-timeline-after-workout-back.txt",
+      "hierarchy_sha256": "daa830359ee3df7ff07cc22d158d699f332cf8757d432d4a6b4bf487e446c159"
+    },
+    {
+      "device": "Duo 접힘",
+      "profile": "duo-closed",
+      "udid": "37106C80-D8EE-4D63-8DB9-B4F377093662",
+      "screen": "W27",
+      "title": "Today에서 연 로컬 운동 원본",
+      "image": "duo-closed/W27-Today-timeline-workout-detail.png",
+      "test": "TodayTimelineUITests/testWorkoutDetailBackKeepsTodayAndScrollPosition()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-48-11-+0900.xcresult",
+      "test_revision": "5b5752bc688646efb679f33243a94c1884790fb1",
+      "attachment": "screen-0-1398x2034-T21-Today-timeline-workout-detail_0_DB33DAD0-473F-4988-B81C-8C914CC09A07.png",
+      "xcui_screen": 0,
+      "pixel_width": 1398,
+      "pixel_height": 2034,
+      "sha256": "917207472f1dff37ab0adab22ded50fb8cea3f85153f20167d38ae9953bb358c",
+      "hierarchy": "duo-closed/W27-Today-timeline-workout-detail.txt",
+      "hierarchy_sha256": "01b11be61ed6999890f0a702f61975de4f8c3871b29b76dba73435d013e022b7"
+    },
+    {
+      "device": "Duo 접힘",
+      "profile": "duo-closed",
+      "udid": "37106C80-D8EE-4D63-8DB9-B4F377093662",
+      "screen": "T24",
+      "title": "운동 상세를 열기 직전의 위치",
+      "image": "duo-closed/T24-Today-timeline-before-workout-open.png",
+      "test": "TodayTimelineUITests/testWorkoutDetailBackKeepsTodayAndScrollPosition()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-48-11-+0900.xcresult",
+      "test_revision": "5b5752bc688646efb679f33243a94c1884790fb1",
+      "attachment": "screen-0-1398x2034-T22-Today-timeline-before-workout-open_0_52AB933C-F684-47F3-B957-77EAFC57F563.png",
+      "xcui_screen": 0,
+      "pixel_width": 1398,
+      "pixel_height": 2034,
+      "sha256": "523250a3a6b3cecfeede1c59eb071bf6ef892d776842c1205fbbc0e01c143546",
+      "hierarchy": "duo-closed/T24-Today-timeline-before-workout-open.txt",
+      "hierarchy_sha256": "35dd2a905cab113a0e4cfc94b0a7687243f0abe71b4bf309a8f1cd33679f72c0"
+    },
+    {
+      "device": "Duo 펼침",
+      "profile": "duo-open",
+      "udid": "37106C80-D8EE-4D63-8DB9-B4F377093662",
+      "screen": "T25",
+      "title": "습관 일일 합계 원본",
+      "image": "duo-open/T25-Today-timeline-habit-detail.png",
+      "test": "TodayTimelineUITests/testReadOnlyHealthAndHabitDetails()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-49-30-+0900.xcresult",
+      "test_revision": "5b5752bc688646efb679f33243a94c1884790fb1",
+      "attachment": "screen-1-2006x2852-T23-Today-timeline-habit-detail_1_21A0B703-D236-457C-894F-3846DC0939D0.png",
+      "xcui_screen": 1,
+      "pixel_width": 2006,
+      "pixel_height": 2852,
+      "sha256": "41f1579f01a839ed1dfcc6cdf633e59b5dffbc0108cea0b8fe2fb7191231e856",
+      "hierarchy": "duo-open/T25-Today-timeline-habit-detail.txt",
+      "hierarchy_sha256": "8400b7a41084bca2222e6d30cf013e879a38db00c6ed86ae5d58d73132ca1c66"
+    },
+    {
+      "device": "Duo 펼침",
+      "profile": "duo-open",
+      "udid": "37106C80-D8EE-4D63-8DB9-B4F377093662",
+      "screen": "W28",
+      "title": "Today에서 연 Apple 건강 운동 원본",
+      "image": "duo-open/W28-Today-timeline-apple-health-detail.png",
+      "test": "TodayTimelineUITests/testReadOnlyHealthAndHabitDetails()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_01-49-30-+0900.xcresult",
+      "test_revision": "5b5752bc688646efb679f33243a94c1884790fb1",
+      "attachment": "screen-1-2006x2852-W27-Today-timeline-apple-health-detail_1_8F2FAF39-A51C-4180-8C3A-3FEAA8156AF5.png",
+      "xcui_screen": 1,
+      "pixel_width": 2006,
+      "pixel_height": 2852,
+      "sha256": "6fa7c84c46ad00254bf7d4571b19d28ff4b9c617eacc210cf77d6cc463030088",
+      "hierarchy": "duo-open/W28-Today-timeline-apple-health-detail.txt",
+      "hierarchy_sha256": "62aaa456005dc57c6539700debff642d100226a28e114bcb0f15c3d318e3a459"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "profile": "iphone",
+      "udid": "F8232EFF-AFC3-48B5-A77B-6B650A985AED",
+      "screen": "T24",
+      "title": "일부 건강 기록을 불러오지 못한 상태",
+      "image": "iphone/T24-Today-timeline-health-partial.png",
+      "test": "TodayTimelineUITests/testPartialHealthKeepsConfirmedRows()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_21-18-18-+0900.xcresult",
+      "test_revision": "58e008c880ac65569c965aefa208f3fdcfbe09df",
+      "attachment": "screen-0-1206x2622-T23-Today-timeline-health-partial_0_9C27D769-E2A6-472E-8499-923E5AD406EA.png",
+      "xcui_screen": 0,
+      "pixel_width": 1206,
+      "pixel_height": 2622,
+      "sha256": "27c95011f1e81bdbc0fa7b0c6fd41b9b5436e03a8e4330f049fa094ae4d1ffa6",
+      "hierarchy": "iphone/T24-Today-timeline-health-partial.txt",
+      "hierarchy_sha256": "31be821136536b06170538e0bd6890f928d82057a7e542bf2c12506814044042"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "profile": "iphone",
+      "udid": "F8232EFF-AFC3-48B5-A77B-6B650A985AED",
+      "screen": "T24",
+      "title": "건강 기록 확인 중",
+      "image": "iphone/T24-Today-timeline-health-pending.png",
+      "test": "TodayTimelineUITests/testPendingHealthStillShowsLocalPlan()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_21-18-18-+0900.xcresult",
+      "test_revision": "58e008c880ac65569c965aefa208f3fdcfbe09df",
+      "attachment": "screen-0-1206x2622-T23-Today-timeline-health-pending_0_4801D7A5-E856-4F10-A759-036F6C1596DD.png",
+      "xcui_screen": 0,
+      "pixel_width": 1206,
+      "pixel_height": 2622,
+      "sha256": "ef28d75c6a2ef37c241c9d604f8f65912354c518cbdf40abadce64c2edc41974",
+      "hierarchy": "iphone/T24-Today-timeline-health-pending.txt",
+      "hierarchy_sha256": "01c111682e111233d7365e44fc458f342f9f7f453e8055dc9b8beca59a405174"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "profile": "iphone",
+      "udid": "F8232EFF-AFC3-48B5-A77B-6B650A985AED",
+      "screen": "T25",
+      "title": "습관 일일 합계 원본",
+      "image": "iphone/T25-Today-timeline-habit-detail.png",
+      "test": "TodayTimelineUITests/testReadOnlyHealthAndHabitDetails()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_21-18-18-+0900.xcresult",
+      "test_revision": "58e008c880ac65569c965aefa208f3fdcfbe09df",
+      "attachment": "screen-0-1206x2622-T23-Today-timeline-habit-detail_0_DD69A5BC-B38C-4D53-B218-A6634AE8170C.png",
+      "xcui_screen": 0,
+      "pixel_width": 1206,
+      "pixel_height": 2622,
+      "sha256": "d6e21ea98dd6b04eac9e1cb6458891d5350696432d69175ddc1ae566df3d11f4",
+      "hierarchy": "iphone/T25-Today-timeline-habit-detail.txt",
+      "hierarchy_sha256": "c5081d11810c13cbdcc87dd42ec8e480b2df9c95c965be8adff35db90cf5e5db"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "profile": "iphone",
+      "udid": "F8232EFF-AFC3-48B5-A77B-6B650A985AED",
+      "screen": "W28",
+      "title": "Today에서 연 Apple 건강 운동 원본",
+      "image": "iphone/W28-Today-timeline-apple-health-detail.png",
+      "test": "TodayTimelineUITests/testReadOnlyHealthAndHabitDetails()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_21-18-18-+0900.xcresult",
+      "test_revision": "58e008c880ac65569c965aefa208f3fdcfbe09df",
+      "attachment": "screen-0-1206x2622-W27-Today-timeline-apple-health-detail_0_CE1CEEF5-5514-4976-8767-1D2D4AF332C2.png",
+      "xcui_screen": 0,
+      "pixel_width": 1206,
+      "pixel_height": 2622,
+      "sha256": "b961e91463a9f71fb6a94ade2c6e130ddee6436b9e46d71a54931da5415a01d4",
+      "hierarchy": "iphone/W28-Today-timeline-apple-health-detail.txt",
+      "hierarchy_sha256": "4b9b3a9b89b15fedfcb9c413648d9a86a3e245be50ed9989bc551aed116bfd9d"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "profile": "iphone",
+      "udid": "F8232EFF-AFC3-48B5-A77B-6B650A985AED",
+      "screen": "T24",
+      "title": "시각 없는 합계와 운동 계획",
+      "image": "iphone/T24-Today-timeline-untimed-water-and-plan.png",
+      "test": "TodayTimelineUITests/testTimedOrderAndUntimedWaterAndPlan()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_21-18-18-+0900.xcresult",
+      "test_revision": "58e008c880ac65569c965aefa208f3fdcfbe09df",
+      "attachment": "screen-0-1206x2622-T21-Today-timeline-untimed-water-and-plan_0_A76BCF19-DB7E-49C6-AD34-F3F90F48141E.png",
+      "xcui_screen": 0,
+      "pixel_width": 1206,
+      "pixel_height": 2622,
+      "sha256": "d298f22518abb7de155246799aafb1eca1219e0536cd4458dcca1f472554d565",
+      "hierarchy": "iphone/T24-Today-timeline-untimed-water-and-plan.txt",
+      "hierarchy_sha256": "42c65eac0fdbc8bd88e263d64e348463ec3667655a13ad09892d1e38783d7096"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "profile": "iphone",
+      "udid": "F8232EFF-AFC3-48B5-A77B-6B650A985AED",
+      "screen": "T24",
+      "title": "시간순 기록과 계획",
+      "image": "iphone/T24-Today-timeline-records-and-plan.png",
+      "test": "TodayTimelineUITests/testTodayPreviewAndDatedTimeline()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_21-18-18-+0900.xcresult",
+      "test_revision": "58e008c880ac65569c965aefa208f3fdcfbe09df",
+      "attachment": "screen-0-1206x2622-T21-Today-timeline-records-and-plan_0_2A496FCF-8AFB-4A53-BB5D-99D3DE21CB53.png",
+      "xcui_screen": 0,
+      "pixel_width": 1206,
+      "pixel_height": 2622,
+      "sha256": "a68f5966c173fcfce4e79cebd082301571b840792bb9a1f94d56ea191c821dc6",
+      "hierarchy": "iphone/T24-Today-timeline-records-and-plan.txt",
+      "hierarchy_sha256": "ab056a938af5d5cd856ddb7df20c4467cf3ec960a48218966b1fce0d0fbdf0a3"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "profile": "iphone",
+      "udid": "F8232EFF-AFC3-48B5-A77B-6B650A985AED",
+      "screen": "T24",
+      "title": "전날 시작한 수면과 시각순 기록",
+      "image": "iphone/T24-Today-timeline-timed-records.png",
+      "test": "TodayTimelineUITests/testTodayPreviewAndDatedTimeline()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_21-18-18-+0900.xcresult",
+      "test_revision": "58e008c880ac65569c965aefa208f3fdcfbe09df",
+      "attachment": "screen-0-1206x2622-T21-Today-timeline-timed-records_0_65556269-8FE3-4B79-B806-B10EA7688F27.png",
+      "xcui_screen": 0,
+      "pixel_width": 1206,
+      "pixel_height": 2622,
+      "sha256": "624a11486b38b75d811e2fa465998820d0b9fd5499bb8bc3bfb29d8d106d9258",
+      "hierarchy": "iphone/T24-Today-timeline-timed-records.txt",
+      "hierarchy_sha256": "4cc331a5806cb51ff055b5183ec404ed1e25b2e834212bc3f5e2299960ac45fc"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "profile": "iphone",
+      "udid": "F8232EFF-AFC3-48B5-A77B-6B650A985AED",
+      "screen": "T03",
+      "title": "Today의 하루 기록 카드",
+      "image": "iphone/T03-Today-timeline-preview.png",
+      "test": "TodayTimelineUITests/testTodayPreviewAndDatedTimeline()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_21-18-18-+0900.xcresult",
+      "test_revision": "58e008c880ac65569c965aefa208f3fdcfbe09df",
+      "attachment": "screen-0-1206x2622-T03-Today-timeline-preview_0_5AC4AD87-DEB9-4AC2-AB10-EC8473AE90C9.png",
+      "xcui_screen": 0,
+      "pixel_width": 1206,
+      "pixel_height": 2622,
+      "sha256": "736f78f792e3260839d9d1843e4d6b7e9afa31837e3cc58448c18a257177b17a",
+      "hierarchy": "iphone/T03-Today-timeline-preview.txt",
+      "hierarchy_sha256": "c39ecd1bfe864e36237b7a4345311ae60a5578e50402da8adfeba21e76b134b4"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "profile": "iphone",
+      "udid": "F8232EFF-AFC3-48B5-A77B-6B650A985AED",
+      "screen": "T24",
+      "title": "건강 기록 접근 불가",
+      "image": "iphone/T24-Today-timeline-health-unavailable.png",
+      "test": "TodayTimelineUITests/testUnavailableHealthKeepsLocalRecords()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_21-18-18-+0900.xcresult",
+      "test_revision": "58e008c880ac65569c965aefa208f3fdcfbe09df",
+      "attachment": "screen-0-1206x2622-T23-Today-timeline-health-unavailable_0_45BB9E41-F9B8-4A04-8AF0-F1E84B762FC4.png",
+      "xcui_screen": 0,
+      "pixel_width": 1206,
+      "pixel_height": 2622,
+      "sha256": "041fc769ec08310c6c4f032b09bd623b096ea780778f3871ed7d341ca132ead0",
+      "hierarchy": "iphone/T24-Today-timeline-health-unavailable.txt",
+      "hierarchy_sha256": "df74e6b6a46c1d5aba318e23ac5916422aed1bcbda567b388564b11bf7cdbb3b"
+    },
+    {
+      "device": "iPad Pro 13형",
+      "profile": "ipad",
+      "udid": "203A33D6-70F3-4FA2-A236-B57D112F9BF5",
+      "screen": "T24",
+      "title": "원본 운동 기록에서 돌아온 위치",
+      "image": "ipad/T24-Today-timeline-after-workout-back.png",
+      "test": "TodayTimelineUITests/testWorkoutDetailBackKeepsTodayAndScrollPosition()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_21-31-00-+0900.xcresult",
+      "test_revision": "58e008c880ac65569c965aefa208f3fdcfbe09df",
+      "attachment": "screen-0-2064x2752-T21-Today-timeline-after-workout-back_0_AB949E36-C1CF-4EAF-A054-197F1B3D30E2.png",
+      "xcui_screen": 0,
+      "pixel_width": 2064,
+      "pixel_height": 2752,
+      "sha256": "fa554cd8ec4961c17b1d8c828fb856f346ba118885454e77db5c2e24e5919ff4",
+      "hierarchy": "ipad/T24-Today-timeline-after-workout-back.txt",
+      "hierarchy_sha256": "cf0c4a560915c25b021b98f9253ef7aa5e465218dd8ffe26606b575996550307"
+    },
+    {
+      "device": "iPad Pro 13형",
+      "profile": "ipad",
+      "udid": "203A33D6-70F3-4FA2-A236-B57D112F9BF5",
+      "screen": "W27",
+      "title": "Today에서 연 로컬 운동 원본",
+      "image": "ipad/W27-Today-timeline-workout-detail.png",
+      "test": "TodayTimelineUITests/testWorkoutDetailBackKeepsTodayAndScrollPosition()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_21-31-00-+0900.xcresult",
+      "test_revision": "58e008c880ac65569c965aefa208f3fdcfbe09df",
+      "attachment": "screen-0-2064x2752-T21-Today-timeline-workout-detail_0_BB80196A-A728-4D10-A26A-872E9DF4152A.png",
+      "xcui_screen": 0,
+      "pixel_width": 2064,
+      "pixel_height": 2752,
+      "sha256": "b6e898db7189df7f97c407ae898c068ddba8e79e0b86628b4d633e0aa68b0cd9",
+      "hierarchy": "ipad/W27-Today-timeline-workout-detail.txt",
+      "hierarchy_sha256": "cd7e41f590f697a659b7e179224f83aaac760d86115f228a8f5f29b1be639906"
+    },
+    {
+      "device": "iPad Pro 13형",
+      "profile": "ipad",
+      "udid": "203A33D6-70F3-4FA2-A236-B57D112F9BF5",
+      "screen": "T24",
+      "title": "운동 상세를 열기 직전의 위치",
+      "image": "ipad/T24-Today-timeline-before-workout-open.png",
+      "test": "TodayTimelineUITests/testWorkoutDetailBackKeepsTodayAndScrollPosition()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_21-31-00-+0900.xcresult",
+      "test_revision": "58e008c880ac65569c965aefa208f3fdcfbe09df",
+      "attachment": "screen-0-2064x2752-T22-Today-timeline-before-workout-open_0_363CDFAF-65BD-4810-BA57-8EDCD607FD27.png",
+      "xcui_screen": 0,
+      "pixel_width": 2064,
+      "pixel_height": 2752,
+      "sha256": "bae8b4c8329a347ca97db27185d0073bda294ebe3dd94d7e9160ae1b621679ca",
+      "hierarchy": "ipad/T24-Today-timeline-before-workout-open.txt",
+      "hierarchy_sha256": "6d68d34b5dcb7e2b5c6abdeadca5fc8b6d8cff9299c67ff88625a7f4b24efaaa"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "profile": "iphone",
+      "udid": "F8232EFF-AFC3-48B5-A77B-6B650A985AED",
+      "screen": "T24",
+      "title": "과거 날짜의 하루 기록",
+      "image": "iphone/T24-Today-timeline-past-day.png",
+      "test": "TodayTimelineUITests/testPastDateUsesExistingPickerAndKeepsDate()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_22-09-06-+0900.xcresult",
+      "test_revision": "f8809bb0a1e9fcb82095ae51b73212ab23d45258",
+      "attachment": "screen-0-1206x2622-T22-Today-timeline-past-day_0_EB2F750B-9F84-4B11-9CEC-3260E0BDE42A.png",
+      "xcui_screen": 0,
+      "pixel_width": 1206,
+      "pixel_height": 2622,
+      "sha256": "e818fac11e363bfe1bc291552fca92ee7e1f87f0c45cba5d902a87b902e6f120",
+      "hierarchy": "iphone/T24-Today-timeline-past-day.txt",
+      "hierarchy_sha256": "5c469ec629f4afc07709a3a272fa6f17a7460f3c5641985e056258cc1a6d040e"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "profile": "iphone",
+      "udid": "F8232EFF-AFC3-48B5-A77B-6B650A985AED",
+      "screen": "T21",
+      "title": "선택 날짜의 하루 기록 카드",
+      "image": "iphone/T21-Today-past-preview.png",
+      "test": "TodayTimelineUITests/testPastDateUsesExistingPickerAndKeepsDate()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_22-09-06-+0900.xcresult",
+      "test_revision": "f8809bb0a1e9fcb82095ae51b73212ab23d45258",
+      "attachment": "screen-0-1206x2622-T22-Today-past-preview_0_6B076B4A-5C41-45E3-B8A7-72A962A9062A.png",
+      "xcui_screen": 0,
+      "pixel_width": 1206,
+      "pixel_height": 2622,
+      "sha256": "f980ca4305fa4003d32be8c9241f05bb2f69197b384056361e395cbd5082a204",
+      "hierarchy": "iphone/T21-Today-past-preview.txt",
+      "hierarchy_sha256": "1e5351428a7ec57ea9edc7cd1d75aa2d3e1cc2282da6f10c9d70da5b5e762551"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "profile": "iphone",
+      "udid": "F8232EFF-AFC3-48B5-A77B-6B650A985AED",
+      "screen": "T24",
+      "title": "원본 운동 기록에서 돌아온 위치",
+      "image": "iphone/T24-Today-timeline-after-workout-back.png",
+      "test": "TodayTimelineUITests/testWorkoutDetailBackKeepsTodayAndScrollPosition()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_22-09-06-+0900.xcresult",
+      "test_revision": "f8809bb0a1e9fcb82095ae51b73212ab23d45258",
+      "attachment": "screen-0-1206x2622-T21-Today-timeline-after-workout-back_0_3959DDA8-6DE0-44E3-8A57-9F5B82808522.png",
+      "xcui_screen": 0,
+      "pixel_width": 1206,
+      "pixel_height": 2622,
+      "sha256": "3d21e1ef1712ec8e7bbec3b1052c79fdcd05d60a10e63f1aeea0e355dfb785b2",
+      "hierarchy": "iphone/T24-Today-timeline-after-workout-back.txt",
+      "hierarchy_sha256": "cf0e184b71856bad75507b2c9ffe3ac4f61df7a20e44e12e22badee8fe848f7a"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "profile": "iphone",
+      "udid": "F8232EFF-AFC3-48B5-A77B-6B650A985AED",
+      "screen": "W27",
+      "title": "Today에서 연 로컬 운동 원본",
+      "image": "iphone/W27-Today-timeline-workout-detail.png",
+      "test": "TodayTimelineUITests/testWorkoutDetailBackKeepsTodayAndScrollPosition()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_22-09-06-+0900.xcresult",
+      "test_revision": "f8809bb0a1e9fcb82095ae51b73212ab23d45258",
+      "attachment": "screen-0-1206x2622-T21-Today-timeline-workout-detail_0_48F3D9CB-C443-4E4B-90F6-168FAC15DBCD.png",
+      "xcui_screen": 0,
+      "pixel_width": 1206,
+      "pixel_height": 2622,
+      "sha256": "fd6dcb03c4907c021c0798555e7fd649b82564dcac110e487a37349f6cdda9ac",
+      "hierarchy": "iphone/W27-Today-timeline-workout-detail.txt",
+      "hierarchy_sha256": "8b1fb6abd35923da47dac896b0b3d27017ef4ac36a2e980980e6e84f51417357"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "profile": "iphone",
+      "udid": "F8232EFF-AFC3-48B5-A77B-6B650A985AED",
+      "screen": "T24",
+      "title": "운동 상세를 열기 직전의 위치",
+      "image": "iphone/T24-Today-timeline-before-workout-open.png",
+      "test": "TodayTimelineUITests/testWorkoutDetailBackKeepsTodayAndScrollPosition()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_22-09-06-+0900.xcresult",
+      "test_revision": "f8809bb0a1e9fcb82095ae51b73212ab23d45258",
+      "attachment": "screen-0-1206x2622-T22-Today-timeline-before-workout-open_0_A281231E-C74E-4703-A107-DCCF09C663F2.png",
+      "xcui_screen": 0,
+      "pixel_width": 1206,
+      "pixel_height": 2622,
+      "sha256": "139e4f7f40b4d3e14ff35d93776ac8e23f8dfef231d5dfa358cfeb17b49bd47c",
+      "hierarchy": "iphone/T24-Today-timeline-before-workout-open.txt",
+      "hierarchy_sha256": "8f99f952a8891730df8cf59d88158d80e3e3984819d8ea7d7922d85be351cad7"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "profile": "iphone",
+      "udid": "F8232EFF-AFC3-48B5-A77B-6B650A985AED",
+      "screen": "T24",
+      "title": "백업 경고가 표시된 상태에서 연 과거 타임라인",
+      "image": "iphone/T24-Today-timeline-under-backup-warning.png",
+      "test": "TodayTimelineUITests/testExpandedBackupWarningKeepsDatePickerReachable()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_22-16-52-+0900.xcresult",
+      "test_revision": "15673f7b01ed18e62266d77cb072630dd13666ae",
+      "attachment": "screen-0-1206x2622-T24-Today-timeline-under-backup-warning_0_92F4086B-850A-483E-9CF4-2CB23CA8BFCE.png",
+      "xcui_screen": 0,
+      "pixel_width": 1206,
+      "pixel_height": 2622,
+      "sha256": "d38d8f1dace65f0a2159c5dd1580f2d9e30764c966b77bbfb865fc06432b38ad",
+      "hierarchy": "iphone/T24-Today-timeline-under-backup-warning.txt",
+      "hierarchy_sha256": "42baeaf83297f4b8bbe7f41773475bd2bfc493e7d07dff80c0188ca47c3737b4"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "profile": "iphone",
+      "udid": "F8232EFF-AFC3-48B5-A77B-6B650A985AED",
+      "screen": "T03",
+      "title": "백업 경고를 펼친 Today와 날짜 버튼",
+      "image": "iphone/T03-Today-expanded-backup-warning.png",
+      "test": "TodayTimelineUITests/testExpandedBackupWarningKeepsDatePickerReachable()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_22-16-52-+0900.xcresult",
+      "test_revision": "15673f7b01ed18e62266d77cb072630dd13666ae",
+      "attachment": "screen-0-1206x2622-T03-Today-expanded-backup-warning_0_02E09DD2-573A-443C-BA4E-8AED36A561FE.png",
+      "xcui_screen": 0,
+      "pixel_width": 1206,
+      "pixel_height": 2622,
+      "sha256": "549fdf3627dbfdee38699fda9b7d4cf6fe7720c726f0c4707bcccdb5fcca51ea",
+      "hierarchy": "iphone/T03-Today-expanded-backup-warning.txt",
+      "hierarchy_sha256": "a6c168cb435b2a189a4dfe3963efb41e8f28aedbb8fa582fc89c178e620ee376"
+    },
+    {
+      "device": "iPad Pro 13형",
+      "profile": "ipad",
+      "udid": "203A33D6-70F3-4FA2-A236-B57D112F9BF5",
+      "screen": "T24",
+      "title": "백업 경고가 표시된 상태에서 연 과거 타임라인",
+      "image": "ipad/T24-Today-timeline-under-backup-warning.png",
+      "test": "TodayTimelineUITests/testExpandedBackupWarningKeepsDatePickerReachable()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_22-12-19-+0900.xcresult",
+      "test_revision": "15673f7b01ed18e62266d77cb072630dd13666ae",
+      "attachment": "screen-0-2064x2752-T24-Today-timeline-under-backup-warning_0_603DFCBA-3903-4980-ACC3-027391688A21.png",
+      "xcui_screen": 0,
+      "pixel_width": 2064,
+      "pixel_height": 2752,
+      "sha256": "f399cbb06506fde868bf46ed3ba13278fcfe589320a0b89dc2a99fe1b6ce08c2",
+      "hierarchy": "ipad/T24-Today-timeline-under-backup-warning.txt",
+      "hierarchy_sha256": "17130366e9bfbafb1ece875119005a538b1b0e11af64fe0e23721146da21c068"
+    },
+    {
+      "device": "iPad Pro 13형",
+      "profile": "ipad",
+      "udid": "203A33D6-70F3-4FA2-A236-B57D112F9BF5",
+      "screen": "T03",
+      "title": "백업 경고를 펼친 Today와 날짜 버튼",
+      "image": "ipad/T03-Today-expanded-backup-warning.png",
+      "test": "TodayTimelineUITests/testExpandedBackupWarningKeepsDatePickerReachable()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_22-12-19-+0900.xcresult",
+      "test_revision": "15673f7b01ed18e62266d77cb072630dd13666ae",
+      "attachment": "screen-0-2064x2752-T03-Today-expanded-backup-warning_0_2EA7CA21-948C-4065-AC46-D98BBC00D9D7.png",
+      "xcui_screen": 0,
+      "pixel_width": 2064,
+      "pixel_height": 2752,
+      "sha256": "018aa1ed00f4789192787615d3aead5a5c3dfb35f9964b1539df43da3554acec",
+      "hierarchy": "ipad/T03-Today-expanded-backup-warning.txt",
+      "hierarchy_sha256": "dea5a6608e778f956cec5126402b79a468aaa3bcbe8c90c83ffa47ba5b456a55"
+    },
+    {
+      "device": "Duo 펼침",
+      "profile": "duo-open",
+      "udid": "A3F931E6-C7D9-4BFD-BA48-AB60A0872290",
+      "screen": "T24",
+      "title": "백업 경고가 표시된 상태에서 연 과거 타임라인",
+      "image": "duo-open/T24-Today-timeline-under-backup-warning.png",
+      "test": "TodayTimelineUITests/testExpandedBackupWarningKeepsDatePickerReachable()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_22-14-35-+0900.xcresult",
+      "test_revision": "15673f7b01ed18e62266d77cb072630dd13666ae",
+      "attachment": "screen-1-2006x2852-T24-Today-timeline-under-backup-warning_1_20C476CB-5AF9-42A0-BB45-E5A46AB38587.png",
+      "xcui_screen": 1,
+      "pixel_width": 2006,
+      "pixel_height": 2852,
+      "sha256": "c12f37e33ec4be86fca8c73c1fe1a3ddfe06367eed6be5512553828e1fb55d5c",
+      "hierarchy": "duo-open/T24-Today-timeline-under-backup-warning.txt",
+      "hierarchy_sha256": "eaa4d8a0e4a8aa7e52a984ab94fe3919b9f8be0486deda3f10efcca05c1feb8c"
+    },
+    {
+      "device": "Duo 펼침",
+      "profile": "duo-open",
+      "udid": "A3F931E6-C7D9-4BFD-BA48-AB60A0872290",
+      "screen": "T03",
+      "title": "백업 경고를 펼친 Today와 날짜 버튼",
+      "image": "duo-open/T03-Today-expanded-backup-warning.png",
+      "test": "TodayTimelineUITests/testExpandedBackupWarningKeepsDatePickerReachable()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_22-14-35-+0900.xcresult",
+      "test_revision": "15673f7b01ed18e62266d77cb072630dd13666ae",
+      "attachment": "screen-1-2006x2852-T03-Today-expanded-backup-warning_1_1BF79289-26CB-4BD6-ABF5-79B45CADA9B1.png",
+      "xcui_screen": 1,
+      "pixel_width": 2006,
+      "pixel_height": 2852,
+      "sha256": "bbaad1c1e3996db2fdbc0169f69bdd47c15e1a473e906b0f81b96d0435a084d8",
+      "hierarchy": "duo-open/T03-Today-expanded-backup-warning.txt",
+      "hierarchy_sha256": "ea23625a7556eb476f80f895f5d74098e01bb1a5180863759c058d4f8c2b35d5"
+    },
+    {
+      "device": "Duo 펼침",
+      "profile": "duo-open",
+      "udid": "A3F931E6-C7D9-4BFD-BA48-AB60A0872290",
+      "screen": "T24",
+      "title": "원본 운동 기록에서 돌아온 위치",
+      "image": "duo-open/T24-Today-timeline-after-workout-back.png",
+      "test": "TodayTimelineUITests/testWorkoutDetailBackKeepsTodayAndScrollPosition()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_22-19-13-+0900.xcresult",
+      "test_revision": "79b2e889d4bdf726c929ca41c040ccbfd5a1149a",
+      "attachment": "screen-1-2006x2852-T21-Today-timeline-after-workout-back_1_32ADD2A3-DF0D-45B5-8D27-32316C97CAA4.png",
+      "xcui_screen": 1,
+      "pixel_width": 2006,
+      "pixel_height": 2852,
+      "sha256": "89da41a44f23a3f1674c256717f03470dc83a96413501316d1d34854e881eadd",
+      "hierarchy": "duo-open/T24-Today-timeline-after-workout-back.txt",
+      "hierarchy_sha256": "82eb617428d936e4c766c62b6329e3e322bb13e25c694fa8dd75b610dbdf4b49"
+    },
+    {
+      "device": "Duo 펼침",
+      "profile": "duo-open",
+      "udid": "A3F931E6-C7D9-4BFD-BA48-AB60A0872290",
+      "screen": "W27",
+      "title": "Today에서 연 로컬 운동 원본",
+      "image": "duo-open/W27-Today-timeline-workout-detail.png",
+      "test": "TodayTimelineUITests/testWorkoutDetailBackKeepsTodayAndScrollPosition()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_22-19-13-+0900.xcresult",
+      "test_revision": "79b2e889d4bdf726c929ca41c040ccbfd5a1149a",
+      "attachment": "screen-1-2006x2852-T21-Today-timeline-workout-detail_1_6217B4C1-BADA-4479-A292-2DEBE7A4A399.png",
+      "xcui_screen": 1,
+      "pixel_width": 2006,
+      "pixel_height": 2852,
+      "sha256": "6a0c41e93edaf5907d18772d5781ecd9403b2571b1b7c6c637b0e49942811a63",
+      "hierarchy": "duo-open/W27-Today-timeline-workout-detail.txt",
+      "hierarchy_sha256": "a405e24c5e2ab55d014d84a5ccc00d841f6d2378665a5b6bbf68279d1010aaeb"
+    },
+    {
+      "device": "Duo 펼침",
+      "profile": "duo-open",
+      "udid": "A3F931E6-C7D9-4BFD-BA48-AB60A0872290",
+      "screen": "T24",
+      "title": "운동 상세를 열기 직전의 위치",
+      "image": "duo-open/T24-Today-timeline-before-workout-open.png",
+      "test": "TodayTimelineUITests/testWorkoutDetailBackKeepsTodayAndScrollPosition()",
+      "result_bundle": "Test-DUNEUITests-2026.12.06_22-19-13-+0900.xcresult",
+      "test_revision": "79b2e889d4bdf726c929ca41c040ccbfd5a1149a",
+      "attachment": "screen-1-2006x2852-T22-Today-timeline-before-workout-open_1_F38A87B1-47E7-47C6-9C59-F04F1147CD47.png",
+      "xcui_screen": 1,
+      "pixel_width": 2006,
+      "pixel_height": 2852,
+      "sha256": "464d4f4842e43b0cb31207775d09cc02d4d63d0959292294d6631b5633f415cc",
+      "hierarchy": "duo-open/T24-Today-timeline-before-workout-open.txt",
+      "hierarchy_sha256": "2e4f8f28c7ace5ebf46d0c084d920fae9ad25e3b0ebd84dac8b87bf55e6d948e"
+    }
+  ],
+  "prior_verification_gaps": {
+    "iphone": {
+      "status": "not_started",
+      "cause": "repository_lock_timeout",
+      "attempts": 2,
+      "screens": [
+        "T03",
+        "T21",
+        "T24",
+        "T25",
+        "W27",
+        "W28"
+      ]
+    },
+    "duo-open": {
+      "status": "failed",
+      "screen": "T24",
+      "scroll_delta_points": 58,
+      "tolerance_points": 30,
+      "test": "TodayTimelineUITests/testWorkoutDetailBackKeepsTodayAndScrollPosition()",
+      "diagnostic": {
+        "run": "duo-open-scroll-fresh",
+        "row_mid_y_before": 338.0,
+        "row_mid_y_after": 396.0,
+        "navigation_bar_height_points": 58,
+        "same_day_and_record": true,
+        "captures": [
+          {
+            "screen": "T24",
+            "title": "운동 상세를 열기 직전",
+            "image": "duo-open-diagnostic/T24-before-back.png",
+            "attachment": "screen-1-2006x2852-T22-Today-timeline-before-workout-open_1_5F58C082-FA1A-4E4B-9567-32FD8B435C73.png",
+            "sha256": "0faa165eab8dde877202ab126664a4fd54e0c17b99f21d239fbde8799ea3a72f",
+            "hierarchy": "duo-open-diagnostic/T24-before-back.txt",
+            "hierarchy_sha256": "2fa58314b0624daca5b1af19cacc33998d4f9b293fcfc72c54de77a2cfd25f91"
+          },
+          {
+            "screen": "W27",
+            "title": "Today에서 연 로컬 운동 원본",
+            "image": "duo-open-diagnostic/W27-workout-detail.png",
+            "attachment": "screen-1-2006x2852-T21-Today-timeline-workout-detail_1_86A1781D-FCF4-4111-B77F-05BF74269FC2.png",
+            "sha256": "49e4ad616fcf81cf06e99a95eefcc24010f9b603be35242f0b56e34662ff5b23",
+            "hierarchy": "duo-open-diagnostic/W27-workout-detail.txt",
+            "hierarchy_sha256": "799e3a248f62b09bee4bc35bd5a7aed246a1f3ada8671ec5c97a2bff2ea340ae"
+          },
+          {
+            "screen": "T24",
+            "title": "복귀 후 58pt 내려간 목록",
+            "image": "duo-open-diagnostic/T24-after-back.png",
+            "attachment": "screen-1-2006x2852-before teardown -[TodayTimelineUITests testWorkoutDetailBackKeepsTodayAndScrollPosition]_1_340D5979-FB9A-495D-A80F-6AC7FC44DE30.png",
+            "sha256": "f150ed6e87bd1407c2df796f1e3999ae721a89f4a584a96b9324ebfa7e4f4e9c",
+            "hierarchy": "duo-open-diagnostic/T24-after-back.txt",
+            "hierarchy_sha256": "106daddba46566778c13f3f1849bd1f364f7fc2a5f6cee4a8480d69a581588ba"
+          }
+        ]
+      }
+    }
+  },
+  "verified_scroll": {
+    "iphone": {
+      "row_mid_y_before": 555.0,
+      "row_mid_y_after": 555.0
+    },
+    "ipad": {
+      "row_mid_y_before": 687.5,
+      "row_mid_y_after": 687.5
+    }
+  },
+  "current_verification_gaps": {},
+  "backup_warning_followup": {
+    "runs": [
+      "pr1117-iphone-warning",
+      "pr1117-iphone-warning-final",
+      "pr1117-ipad-warning",
+      "pr1117-hinge-test",
+      "pr1117-hinge-scrolled-test"
+    ],
+    "expanded_warning_date_picker_verified": [
+      "duo-open",
+      "ipad",
+      "iphone"
+    ],
+    "verified_scroll": {
+      "iphone": {
+        "row_mid_y_before": 601.3,
+        "row_mid_y_after": 601.3
+      },
+      "duo-open": {
+        "row_mid_y_before": 239.3,
+        "row_mid_y_after": 239.3
+      }
+    }
+  },
+  "resolved_verification_gaps": {
+    "iphone": {
+      "status": "failed",
+      "passed": 9,
+      "failed": 2,
+      "target": "dashboard-date-picker",
+      "hit_point": [
+        -1,
+        -1
+      ],
+      "obstructing_element": "workout-backup-incomplete",
+      "screen": "T03",
+      "capture": {
+        "file": "current-diagnostics/T03-iphone-backup-warning.png",
+        "sha256": "57563bec09eff2341f439b83dcc0ad0b911ea535d57d04d0198667436372549b"
+      },
+      "hierarchy": {
+        "file": "current-diagnostics/T03-iphone-backup-warning.txt",
+        "sha256": "10c95286b481338f2952aa3d3285716dc506a27a9ad475b3f997749205c8fe9d"
+      }
+    },
+    "duo-open": {
+      "status": "not_started",
+      "cause": "Data Migration Failed; no active display in preflight; guest spinner",
+      "screen": "T24",
+      "capture": {
+        "file": "current-diagnostics/duo-migration-spinner.png",
+        "sha256": "b217c02a2b9b95d6cc0a41d10ac9144ed4eaf2060717f639cb08d01fb6321e1f"
+      }
+    }
+  }
+}

@@ -170,13 +170,19 @@ struct WeeklyWorkoutPlan: Codable, Equatable, Sendable {
         return "\(parts.year ?? 0)-\(parts.month ?? 0)-\(parts.day ?? 0)"
     }
 
-    private static func isValidDayKey(_ key: String) -> Bool {
+    static func date(forDayKey key: String, timeZone: TimeZone) -> Date? {
         let parts = key.split(separator: "-").compactMap { Int($0) }
-        guard parts.count == 3, (1...9999).contains(parts[0]), (1...12).contains(parts[1]), (1...31).contains(parts[2]) else { return false }
+        guard parts.count == 3, (1...9999).contains(parts[0]), (1...12).contains(parts[1]),
+              (1...31).contains(parts[2]) else { return nil }
         var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
-        guard let date = calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2])) else { return false }
-        return dayKey(date, calendar: calendar) == key
+        calendar.timeZone = timeZone
+        guard let date = calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2])),
+              dayKey(date, calendar: calendar) == key else { return nil }
+        return date
+    }
+
+    private static func isValidDayKey(_ key: String) -> Bool {
+        date(forDayKey: key, timeZone: .gmt) != nil
     }
 
     private enum CodingKeys: String, CodingKey { case version, assignments, entries, adjustments, recommendations }

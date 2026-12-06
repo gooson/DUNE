@@ -1,0 +1,140 @@
+Attributes: Application, 0x104fc97c0, pid: 4011, label: 'DUNE'
+Element subtree:
+ →Application, 0x104fc97c0, pid: 4011, label: 'DUNE'
+    Window (Main), 0x104fcb5c0, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x104fc8dc0, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x104fcb0c0, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x104fca940, {{0.0, 0.0}, {466.0, 678.0}}
+          Other, 0x104fca800, {{0.0, 0.0}, {466.0, 678.0}}
+            Other, 0x104fcb200, {{0.0, 0.0}, {466.0, 678.0}}
+              Other, 0x104fcad00, {{0.0, 0.0}, {382.0, 644.0}}
+              Other, 0x104fc9900, {{0.0, 0.0}, {466.0, 678.0}}
+                Other, 0x104fcb700, {{0.0, 0.0}, {466.0, 678.0}}
+                  Other, 0x104fc83c0, {{0.0, 0.0}, {466.0, 678.0}}
+                    Other, 0x104fc9540, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x104fcaf80, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x104fc9680, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x104fca080, {{0.0, 0.0}, {466.0, 678.0}}
+                            Other, 0x104fc9e00, {{0.0, 0.0}, {466.0, 678.0}}
+                              Other, 0x104fcb340, {{0.0, 0.0}, {466.0, 678.0}}
+                                Toolbar, 0x104fc9a40, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                  Other, 0x104fcb980, {{0.0, 0.0}, {466.0, 678.0}}
+                                Other, 0x104fc9f40, {{0.0, 0.0}, {466.0, 678.0}}
+                                  Other, 0x104fca580, {{0.0, 0.0}, {466.0, 678.0}}
+                                    Other, 0x104fcbc00, {{0.0, 0.0}, {466.0, 678.0}}
+                                      Other, 0x104fcbd40, {{0.0, 0.0}, {466.0, 678.0}}
+                                        Toolbar, 0x104fcb480, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                          Other, 0x104fcaa80, {{0.0, 0.0}, {466.0, 678.0}}
+                                        NavigationBar, 0x104fc9b80, {{0.0, 24.0}, {466.0, 58.0}}, identifier: 'Walking'
+                                          StaticText, 0x104fcbac0, {{20.0, 37.7}, {63.3, 20.7}}, label: 'Walking'
+                                        Other, 0x104fcabc0, {{0.0, 0.0}, {466.0, 678.0}}
+                                          Other, 0x104fcbe80, {{0.0, 0.0}, {466.0, 678.0}}
+                                            Other, 0x104fcb840, {{0.0, 0.0}, {466.0, 678.0}}
+                                              Other, 0x104fcae40, {{0.0, 0.0}, {466.0, 678.0}}
+                                                Image, 0x104fca440, {{-13.3, 0.0}, {492.7, 678.0}}
+                                                ScrollView, 0x104fca6c0, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'healthkit-workout-detail-screen'
+                                                  Other, 0x108616a80, {{0.0, 0.0}, {466.0, 678.0}}
+                                                    Other, 0x108616800, {{0.0, 0.0}, {466.0, 122.0}}
+                                                  Other, 0x108615f40, {{0.0, 0.0}, {466.0, 678.0}}
+                                                  Other, 0x108616580, {{0.0, 82.0}, {382.0, 1102.0}}
+                                                    StaticText, 0x108614500, {{70.3, 98.0}, {79.7, 26.3}}, label: 'Walking'
+                                                    Image, 0x108614140, {{34.7, 113.3}, {20.3, 32.3}}, identifier: 'figure.walk', label: 'Walk'
+                                                    StaticText, 0x108614280, {{70.3, 126.3}, {128.3, 18.0}}, label: 'December 6, 2026'
+                                                    StaticText, 0x108615540, {{70.3, 146.3}, {42.0, 14.3}}, label: '1:12 PM'
+                                                    StaticText, 0x108615a40, {{32.0, 172.7}, {59.0, 24.0}}, label: '21min'
+                                                    StaticText, 0x108617d40, {{111.0, 172.7}, {25.3, 24.0}}, label: '79'
+                                                    StaticText, 0x1086148c0, {{156.3, 172.7}, {43.7, 24.0}}, label: '1.50'
+                                                    StaticText, 0x108617c00, {{37.3, 198.7}, {48.3, 14.3}}, label: 'Duration'
+                                                    StaticText, 0x108615400, {{112.3, 198.7}, {22.7, 14.3}}, label: 'kcal'
+                                                    StaticText, 0x1086152c0, {{169.7, 198.7}, {17.0, 14.3}}, label: 'km'
+                                                    Other, 0x108615180, {{16.0, 245.0}, {350.0, 479.7}}, identifier: 'cardio-atlas-section'
+                                                      StaticText, 0x108615b80, {{34.3, 266.2}, {77.3, 24.0}}, label: 'Atlas'
+                                                      Image, 0x108616d00, {{34.3, 268.3}, {20.7, 19.7}}, identifier: 'map', label: 'Show Map'
+                                                      Button, 0x108616f80, {{119.7, 261.0}, {88.7, 34.3}}, identifier: 'cardio-atlas-share', label: 'Share'
+                                                        StaticText, 0x108616bc0, {{119.7, 261.0}, {88.7, 34.3}}, label: 'Share'
+                                                        Image, 0x1086157c0, {{133.7, 269.3}, {13.0, 17.7}}, identifier: 'square.and.arrow.up', label: 'Share'
+                                                      StaticText, 0x108617e80, {{67.3, 349.0}, {247.3, 86.0}}, identifier: 'cardio-atlas-map-error', label: 'Recorded route could not be loaded.'
+                                                      Image, 0x108616940, {{170.7, 349.0}, {40.7, 38.7}}, identifier: 'cardio-atlas-map-error', label: 'Show Map'
+                                                      StaticText, 0x108615680, {{100.5, 438.0}, {181.0, 49.0}}, identifier: 'cardio-atlas-map-error', label: 'Workout metrics are still available.'
+                                                      Button, 0x108615e00, {{32.0, 567.3}, {69.7, 20.3}}, label: 'Try again'
+                                                      Button, 0x113cbc000, {{32.0, 603.7}, {318.0, 30.7}}, identifier: 'cardio-atlas-journey', label: 'Journey, 6.6 km / 20.0 km', value: 33%
+                                                        StaticText, 0x113cbc140, {{34.0, 604.0}, {78.3, 18.0}}, label: 'Journey'
+                                                        Image, 0x113cbc280, {{34.0, 605.0}, {13.0, 16.0}}, identifier: 'point.topleft.down.to.point.bottomright.curvepath', label: 'Downward Point At The Top-Left Corner Of To Point At The Bottom-Right Corner Of Curvepath'
+                                                        StaticText, 0x113cbc3c0, {{233.7, 604.0}, {116.3, 18.0}}, label: '6.6 km / 20.0 km'
+                                                        ProgressIndicator, 0x113cbc500, {{32.0, 630.3}, {318.0, 4.0}}, value: 33%
+                                                          ProgressIndicator, 0x113cbc640, {{32.0, 620.3}, {318.0, 24.0}}, value: 33%
+                                                      Button, 0x113cbc780, {{32.0, 658.7}, {318.0, 19.7}}, identifier: 'cardio-atlas-passport', label: 'Passport, 3 achievements'
+                                                        Image, 0x113cbc8c0, {{33.7, 660.0}, {14.0, 17.0}}, identifier: 'medal', label: 'Medal With A Ribbon'
+                                                        StaticText, 0x113cbca00, {{33.7, 659.6}, {84.3, 18.0}}, label: 'Passport'
+                                                        StaticText, 0x113cbcb40, {{225.0, 659.5}, {108.0, 18.0}}, label: '3 achievements'
+                                                        Image, 0x113cbcc80, {{343.3, 663.3}, {6.0, 10.3}}, identifier: 'chevron.right', label: 'Forward'
+                                                      StaticText, 0x113cbcdc0, {{32.0, 694.3}, {298.7, 14.3}}, label: 'Progress from available history through this workout.'
+                                                    SegmentedControl, 0x113cbcf00, {{16.0, 960.7}, {350.0, 31.0}}
+                                                      Button, 0x113cbd040, {{16.0, 960.7}, {116.7, 32.0}}, label: 'Workout', Selected
+                                                      Button, 0x113cbd180, {{132.7, 960.7}, {116.7, 32.0}}, label: 'Day'
+                                                      Button, 0x113cbd2c0, {{249.3, 960.7}, {116.7, 32.0}}, label: 'Week'
+                                                    StaticText, 0x113cbd400, {{30.0, 1019.7}, {112.3, 20.3}}, label: 'Heart Rate'
+                                                    Image, 0x113cbd540, {{180.3, 1075.7}, {21.7, 22.7}}, identifier: 'waveform.path.ecg', label: 'Ecg Waveform Path'
+                                                    StaticText, 0x113cbd680, {{139.5, 1108.2}, {103.0, 14.3}}, label: 'No heart rate data'
+                                                    Other, 0x113cbd7c0, {{0.0, 0.0}, {0.0, 0.0}}
+                                                  Other, 0x113cbd900, {{433.0, 82.0}, {30.0, 537.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                                                    Other, 0x113cbda40, {{460.0, 85.0}, {3.0, 317.3}}
+                                                  Other, 0x113cbdb80, {{433.0, 82.0}, {30.0, 537.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                                                    Other, 0x113cbdcc0, {{460.0, 85.0}, {3.0, 317.3}}
+                            Other, 0x113cbde00, {{0.0, 0.0}, {466.0, 678.0}}
+                              Other, 0x113cbdf40, {{0.0, 0.0}, {466.0, 678.0}}
+                Other, 0x113cbe080, {{0.0, 0.0}, {466.0, 678.0}}
+                  Toolbar, 0x113cbe1c0, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x113cbe300, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x113cbe440, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x113cbe580, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x113cbe6c0, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x113cbe800, {{394.0, 174.0}, {48.0, 48.0}}
+                              Other, 0x113cbe940, {{394.0, 174.0}, {48.0, 48.0}}
+                                Other, 0x113cbea80, {{399.0, 179.0}, {38.0, 38.0}}
+                                  Other, 0x113cbebc0, {{399.0, 179.0}, {38.0, 38.0}}
+                                    Button, 0x113cbed00, {{399.0, 179.0}, {38.0, 38.0}}, identifier: 'BackButton'
+                        Other, 0x113cbee40, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x113cbef80, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x113cbf0c0, {{394.0, 442.0}, {48.0, 212.0}}
+                              Other, 0x113cbf200, {{394.0, 442.0}, {48.0, 212.0}}
+                                Other, 0x113cbf340, {{394.0, 442.0}, {48.0, 212.0}}
+                                  Other, 0x113cbf480, {{394.0, 442.0}, {48.0, 212.0}}
+                                    Other, 0x113cbf5c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                      Other, 0x113cbf700, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x113cbf840, {{394.0, 442.0}, {44.0, 58.0}}
+                                        Other, 0x113cbf980, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Button, 0x113cbfac0, {{396.0, 444.0}, {44.0, 58.0}}, identifier: 'tab-today', label: 'Today', Selected
+                                            Image, 0x113cbfc00, {{405.3, 456.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: 'Heart on a text clipboard, filled'
+                                          Button, 0x113cbfd40, {{396.0, 494.0}, {44.0, 58.0}}, identifier: 'tab-activity', label: 'Activity'
+                                            Image, 0x113cbfe80, {{406.3, 507.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: 'Flame'
+                                          Button, 0x112ffc000, {{396.0, 544.0}, {44.0, 58.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                                            Image, 0x112ffc140, {{403.7, 560.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: 'Leaf'
+                                          Button, 0x112ffc280, {{396.0, 594.0}, {44.0, 58.0}}, identifier: 'tab-life', label: 'Life'
+                                            Image, 0x112ffc3c0, {{402.0, 609.3}, {32.0, 27.3}}, identifier: 'checklist', label: 'Checklist with checkmarks'
+                                        Other, 0x112ffc500, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x112ffc640, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Other, 0x112ffc780, {{394.0, 442.0}, {48.0, 212.0}}
+                                            Other, 0x112ffc8c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                              Other, 0x112ffca00, {{394.0, 442.0}, {48.0, 212.0}}
+                                                Other, 0x112ffcb40, {{394.0, 442.0}, {48.0, 212.0}}
+                                                  Other, 0x112ffcc80, {{394.0, 442.0}, {48.0, 212.0}}
+                                              Other, 0x112ffcdc0, {{394.0, 442.0}, {48.0, 212.0}}
+                                                Other, 0x112ffcf00, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x112ffd040, {{396.0, 444.0}, {44.0, 58.0}}
+                                          Other, 0x112ffd180, {{396.0, 444.0}, {44.0, 58.0}}
+                                            Other, 0x112ffd2c0, {{396.0, 444.0}, {44.0, 58.0}}
+                                            Other, 0x112ffd400, {{396.0, 444.0}, {44.0, 58.0}}
+                                              Other, 0x112ffd540, {{396.0, 444.0}, {44.0, 58.0}}
+                                                Other, 0x112ffd680, {{396.0, 444.0}, {44.0, 58.0}}
+                                                  Other, 0x112ffd7c0, {{396.0, 444.0}, {44.0, 58.0}}
+                                                Other, 0x112ffd900, {{396.0, 444.0}, {44.0, 58.0}}
+                                              Other, 0x112ffda40, {{396.0, 444.0}, {44.0, 58.0}}
+              Other, 0x112ffdb80, {{191.0, 322.0}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x104fc97c0, pid: 4011, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x112ffdcc0, pid: 4011, label: 'DUNE'
+  }

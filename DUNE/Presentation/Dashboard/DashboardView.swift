@@ -9,6 +9,7 @@ struct DashboardView: View {
     @State private var selectedDay: DateComponents?
     @State private var selectedHistory: TodayHistory?
     @State private var historyRevision = 0
+    @State private var timelineRevision = 0
     @State private var showsDatePicker = false
     @State private var isShowingPinnedEditor = false
     @State private var showsAllWorkoutTypes = false
@@ -111,6 +112,7 @@ struct DashboardView: View {
                         selectedHistory = nil
                     }
                     .id(historyRevision)
+                    timelineEntry(on: day)
                 } else if !launchExperienceReady {
                     DashboardSkeletonView()
                 } else if viewModel.shouldShowSkeleton(
@@ -147,6 +149,7 @@ struct DashboardView: View {
                             .accessibilityIdentifier("dashboard-empty-state")
                         }
                     }
+                    timelineEntry(on: DashboardClock.now())
                 } else {
                     dashboardUpperContent
                     dashboardLowerContent
@@ -166,6 +169,7 @@ struct DashboardView: View {
         }
         .onChange(of: canLoadHealthKitData) { _, _ in reloadSelectedHistory() }
         .onChange(of: refreshSignal) { _, _ in
+            timelineRevision += 1
             reloadSelectedHistory()
             todayBriefRevision += 1
         }
@@ -334,6 +338,12 @@ struct DashboardView: View {
             todayBriefRevision += 1
             await loadDashboard()
         }
+        timelineRevision += 1
+    }
+
+    private func timelineEntry(on day: Date) -> some View {
+        TodayTimelineEntry(day: day, canReadHealth: canLoadHealthKitData, revision: timelineRevision, templates: templates,
+                           sharedHealthService: sharedHealthDataService)
     }
 
     private func reloadSelectedHistory() {
@@ -390,6 +400,7 @@ struct DashboardView: View {
         }
 
         todayDailyBrief
+        timelineEntry(on: DashboardClock.now())
 
         // Yesterday Recap (morning only)
         if viewModel.shouldShowYesterdayRecap {

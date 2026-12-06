@@ -41,6 +41,7 @@ struct CardioAtlasJourneyView: View {
     @Binding var durationGoal: Double
     let activityType: WorkoutActivityType
     @Environment(\.appTheme) private var theme
+    @Environment(\.workoutRecordIsReadOnly) private var isReadOnly
 
     private var journey: CardioJourneyProgress {
         progress.updatingJourneyGoal(distanceMeters: distanceGoal, durationSeconds: durationGoal).journey
@@ -65,23 +66,25 @@ struct CardioAtlasJourneyView: View {
                 .font(.title3)
                 Text("Added by this workout")
                     .foregroundStyle(DS.Color.textSecondary)
-                Group {
-                    if journey.kind == .distanceMeters {
-                        Picker("Journey goal", selection: $distanceGoal) {
-                            ForEach([5_000.0, 10_000, 20_000, 50_000, 100_000], id: \.self) { goal in
-                                Text(CardioAtlasFormatting.value(goal, kind: .distanceMeters)).tag(goal)
+                if !isReadOnly {
+                    Group {
+                        if journey.kind == .distanceMeters {
+                            Picker("Journey goal", selection: $distanceGoal) {
+                                ForEach([5_000.0, 10_000, 20_000, 50_000, 100_000], id: \.self) { goal in
+                                    Text(CardioAtlasFormatting.value(goal, kind: .distanceMeters)).tag(goal)
+                                }
                             }
-                        }
-                    } else {
-                        Picker("Journey goal", selection: $durationGoal) {
-                            ForEach([1_800.0, 3_600, 10_800, 21_600, 36_000], id: \.self) { goal in
-                                Text(CardioAtlasFormatting.value(goal, kind: .durationSeconds)).tag(goal)
+                        } else {
+                            Picker("Journey goal", selection: $durationGoal) {
+                                ForEach([1_800.0, 3_600, 10_800, 21_600, 36_000], id: \.self) { goal in
+                                    Text(CardioAtlasFormatting.value(goal, kind: .durationSeconds)).tag(goal)
+                                }
                             }
                         }
                     }
+                    .pickerStyle(.menu)
+                    .accessibilityIdentifier("cardio-journey-goal")
                 }
-                .pickerStyle(.menu)
-                .accessibilityIdentifier("cardio-journey-goal")
                 Text("Progress from available history through this workout.")
                     .font(.footnote)
                     .foregroundStyle(DS.Color.textSecondary)

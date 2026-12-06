@@ -7936,6 +7936,23 @@
         }
       }
     },
+    "Automatic Record" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자동 기록"
+          }
+        }
+      }
+    },
     "Automatic records" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -12018,6 +12035,23 @@
         }
       }
     },
+    "Checking Health Records…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ヘルスケアの記録を確認しています"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "건강 기록을 확인하고 있어요"
+          }
+        }
+      }
+    },
     "Chest" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13794,6 +13828,23 @@
         }
       }
     },
+    "Completed on Another Day" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "別の日に完了"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다른 날에 완료"
+          }
+        }
+      }
+    },
     "Completed practices" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13927,6 +13978,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "달성률"
+          }
+        }
+      }
+    },
+    "Completion Record Pending" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完了記録を確認しています"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완료 기록을 확인하고 있어요"
           }
         }
       }
@@ -16607,6 +16675,23 @@
         }
       }
     },
+    "Daily Total" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1日の合計"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하루 합계"
+          }
+        }
+      }
+    },
     "Daily totals" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16871,6 +16956,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "하루 걸음 수"
+          }
+        }
+      }
+    },
+    "Day Timeline" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1日の記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하루 기록"
           }
         }
       }
@@ -19518,6 +19620,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동을 종료하시겠습니까?"
+          }
+        }
+      }
+    },
+    "Ended" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "終了"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "종료"
           }
         }
       }
@@ -34644,6 +34763,23 @@
         }
       }
     },
+    "Next on the Plan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次の予定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다음 일정"
+          }
+        }
+      }
+    },
     "Next period" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -36455,6 +36591,23 @@
         }
       }
     },
+    "No records or plans for this day." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この日の記録や予定はありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이날의 기록이나 일정이 없어요."
+          }
+        }
+      }
+    },
     "No records yet." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -37292,6 +37445,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "일반 훈련이 적절합니다."
+          }
+        }
+      }
+    },
+    "Not Done" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未実施"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하지 않음"
           }
         }
       }
@@ -40359,6 +40529,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "목표 횟수: %lld회"
+          }
+        }
+      }
+    },
+    "Planned Workout" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "運動予定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "예정 운동"
           }
         }
       }
@@ -43851,6 +44038,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기록은 개인 iCloud 컨테이너에 보관됩니다."
+          }
+        }
+      }
+    },
+    "Records Without a Time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "時刻のない記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시각이 없는 기록"
           }
         }
       }
@@ -50334,6 +50538,23 @@
         }
       }
     },
+    "Sleep Ended" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠終了"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수면 종료"
+          }
+        }
+      }
+    },
     "Sleep Environment" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -51383,6 +51604,23 @@
         }
       }
     },
+    "Some Health records could not be loaded." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ヘルスケアの一部の記録を読み込めませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "건강 기록 일부를 불러오지 못했어요."
+          }
+        }
+      }
+    },
     "Some health sources could not be refreshed. Available condition records are shown." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -51487,6 +51725,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "회복이 좀 더 필요해요. 가벼운 운동을 고려하세요."
+          }
+        }
+      }
+    },
+    "Some saved records could not be loaded." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存済みの一部の記録を読み込めませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장된 기록 일부를 불러오지 못했어요."
           }
         }
       }
@@ -52836,6 +53091,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "습관 기록을 시작해 보세요"
+          }
+        }
+      }
+    },
+    "Started" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시작"
           }
         }
       }
@@ -60186,6 +60458,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "선택한 날짜 보기"
+          }
+        }
+      }
+    },
+    "View Day Timeline" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1日のタイムラインを見る"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하루 타임라인 보기"
           }
         }
       }
