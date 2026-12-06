@@ -130,8 +130,16 @@ def unresolved_runs(store):
 def cached_fingerprint(root, content_only, cache):
     key = ("fingerprint", content_only)
     if cache is not None and key in cache:
-        return cache[key]
-    value = CHECK.fingerprint(root, content_only)
+        value = cache[key]
+        if isinstance(value, subprocess.SubprocessError):
+            raise value.with_traceback(None)
+        return value
+    try:
+        value = CHECK.fingerprint(root, content_only)
+    except subprocess.SubprocessError as error:
+        if cache is not None:
+            cache[key] = error
+        raise
     if cache is not None:
         cache[key] = value
     return value
@@ -570,7 +578,7 @@ def report_state(root, store, ident):
                 if not isinstance(receipt_id, str) or path.name != f"{prefix}-{key_for(receipt_id)}.json":
                     raise ValueError("receipt identifier does not match filename")
                 entries.append(summarize(root, store, record, cache))
-            except (OSError, ValueError, KeyError, TypeError) as error:
+            except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
                 invalid_receipts.append({"file": path.name, "reason": str(error)})
     if invalid_receipts:
         result["invalid_receipts"] = invalid_receipts
