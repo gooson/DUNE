@@ -1,6 +1,8 @@
 """Behavior and real Git fixtures for conservative UI gate planning."""
 
+from contextlib import redirect_stderr, redirect_stdout
 import importlib.util
+import io
 import json
 from pathlib import Path
 import shutil
@@ -206,6 +208,27 @@ class GitChangeTests(unittest.TestCase):
         self.assertCountEqual([row.get("path_bytes_hex") for row in rows], [None, raw_path.hex()])
         korean_row = next(row for row in plan["changes"] if row["path"] == korean_path)
         self.assertNotIn("path_bytes_hex", korean_row)
+
+    def test_cli_rejects_head_moved_after_collecting_paths(self):
+        make_plan = MODULE.make_plan
+
+        def commit_during_planning(*args, **kwargs):
+            self.write("DUNE/App/A.swift", "new commit\n")
+            self.git("add", "DUNE/App/A.swift")
+            self.git("commit", "-m", "change app during planning")
+            return make_plan(*args, **kwargs)
+
+        stdout, stderr = io.StringIO(), io.StringIO()
+        script = self.root / "scripts/plan-ui-tests.py"
+        with patch.object(MODULE, "__file__", str(script)), \
+                patch.object(sys, "argv", [str(script), "--base", "main"]), \
+                patch.object(MODULE, "make_plan", side_effect=commit_during_planning), \
+                redirect_stdout(stdout), redirect_stderr(stderr):
+            result = MODULE.main()
+
+        self.assertEqual(result, 1, stdout.getvalue())
+        self.assertEqual(stdout.getvalue(), "")
+        self.assertIn("HEAD changed during planning", stderr.getvalue())
 
     def test_staged_app_change_survives_worktree_revert(self):
         path = "DUNE/App/A.swift"

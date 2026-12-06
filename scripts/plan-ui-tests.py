@@ -44,13 +44,13 @@ def git(root: Path, *args: str) -> bytes:
     return subprocess.check_output(["git", "-C", str(root), *args], stderr=subprocess.PIPE)
 
 
-def changed_files(root: Path, base: str) -> tuple[str, list[str]]:
-    merge_base = git(root, "merge-base", base, "HEAD").decode().strip()
+def changed_files(root: Path, base: str, *, head: str = "HEAD") -> tuple[str, list[str]]:
+    merge_base = git(root, "merge-base", base, head).decode().strip()
     # Separate diffs preserve changes that cancel out across Git states.
     # Disable rename detection so both the deleted and added paths participate.
     diff = ("diff", "--name-only", "--no-renames", "-z")
-    committed = git(root, *diff, merge_base, "HEAD", "--")
-    staged = git(root, *diff, "--cached", "HEAD", "--")
+    committed = git(root, *diff, merge_base, head, "--")
+    staged = git(root, *diff, "--cached", head, "--")
     unstaged = git(root, *diff, "--")
     untracked = git(root, "ls-files", "--others", "--exclude-standard", "-z")
     paths = (committed + staged + unstaged + untracked).split(b"\0")
@@ -70,7 +70,7 @@ def known_classes(root: Path) -> set[str]:
     return classes
 
 
-def workflow_execution_unchanged(root: Path, base: str) -> bool:
+def workflow_execution_unchanged(root: Path, base: str, *, head: str = "HEAD") -> bool:
     """Allow only recognized job-selection edits across the entire workflow."""
     def execution_workflow(text: str):
         for name in ("ios-ui-tests", "watch-ui-tests"):
@@ -92,7 +92,7 @@ def workflow_execution_unchanged(root: Path, base: str) -> bool:
             return False
         # The exception must cover every state inspected by changed_files.
         versions = (
-            git(root, "show", f"HEAD:{UI_WORKFLOW}").decode(),
+            git(root, "show", f"{head}:{UI_WORKFLOW}").decode(),
             git(root, "show", f":{UI_WORKFLOW}").decode(),
             (root / UI_WORKFLOW).read_text(),
         )
@@ -200,14 +200,16 @@ def main() -> int:
     args = parser.parse_args()
     root = Path(__file__).resolve().parent.parent
     try:
-        merge_base, paths = changed_files(root, args.base)
+        head = git(root, "rev-parse", "HEAD").decode().strip()
+        merge_base, paths = changed_files(root, args.base, head=head)
         plan = make_plan(paths, root, workflow_selection_only=(
-            UI_WORKFLOW in paths and workflow_execution_unchanged(root, merge_base)))
-    except (OSError, UnicodeError, subprocess.CalledProcessError) as error:
+            UI_WORKFLOW in paths and workflow_execution_unchanged(root, merge_base, head=head)))
+        if git(root, "rev-parse", "HEAD").decode().strip() != head:
+            raise ValueError("HEAD changed during planning. Run the planner again.")
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
         print(f"UI gate planning failed: {error}", file=sys.stderr)
         return 1
-    plan.update({"base": args.base, "merge_base": merge_base,
-                 "head": git(root, "rev-parse", "HEAD").decode().strip()})
+    plan.update({"base": args.base, "merge_base": merge_base, "head": head})
     print(json.dumps(plan, ensure_ascii=False, indent=2))
     return 0
 
