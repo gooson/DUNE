@@ -5,11 +5,13 @@ import SwiftUI
 struct WellnessVitalSourceSummary: View {
     let refreshSignal: Int
     let refreshGeneration: Int
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
-        SectionGroup(title: "Measurement sources", icon: "waveform.path.ecg", iconColor: DS.Color.vitals,
+        SectionGroup(title: "Measurement records", icon: "waveform.path.ecg", iconColor: DS.Color.vitals,
                      sectionIdentifier: "wellness-vital-source-summary") {
-            VStack(spacing: DS.Spacing.sm) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: dynamicTypeSize.isAccessibilitySize ? 220 : (sizeClass == .regular ? 180 : 145)), spacing: DS.Spacing.sm)], spacing: DS.Spacing.sm) {
                 ForEach(VitalSourceMetric.allCases, id: \.self) { metric in
                     VitalSourceSummaryRow(metric: metric, refresh: .init(signal: refreshSignal, generation: refreshGeneration))
                 }
@@ -28,6 +30,22 @@ private extension VitalSourceHistory {
 }
 
 extension VitalSourceMetric {
+    var symbolName: String {
+        switch self {
+        case .hrv: "waveform.path.ecg"
+        case .rhr: "heart"
+        case .sleep: "moon.zzz"
+        }
+    }
+
+    var axisUnit: LocalizedStringKey {
+        switch self {
+        case .hrv: "ms"
+        case .rhr: "bpm"
+        case .sleep: "hours"
+        }
+    }
+
     var title: LocalizedStringKey {
         switch self {
         case .hrv: "HRV"
@@ -64,7 +82,6 @@ private struct VitalSourceSummaryRow: View {
 
     let metric: VitalSourceMetric
     let refresh: Refresh
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var history: VitalSourceHistory?
     @State private var isLoading = true
     @State private var failed = false
@@ -73,30 +90,30 @@ private struct VitalSourceSummaryRow: View {
         NavigationLink {
             WellnessVitalSourceRangeView(metric: metric, initialHistory: isLoading ? nil : history)
         } label: {
-            let layout = dynamicTypeSize.isAccessibilitySize
-                ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.sm))
-                : AnyLayout(HStackLayout(spacing: DS.Spacing.md))
-            HStack(spacing: DS.Spacing.sm) {
-                layout {
-                    Label {
-                        Text(metric.title).font(.body.weight(.medium))
-                    } icon: {
-                        Circle().fill(metric.tint).frame(width: 8, height: 8)
-                    }
-                    if !dynamicTypeSize.isAccessibilitySize {
-                        Spacer(minLength: DS.Spacing.sm)
-                    }
-                    reading
+            VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                HStack {
+                    Image(systemName: metric.symbolName)
+                        .foregroundStyle(metric.tint)
+                        .accessibilityHidden(true)
+                    Text(metric.title).font(.subheadline.weight(.semibold))
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right")
+                        .font(.caption2)
+                        .accessibilityHidden(true)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: "chevron.right")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(DS.Color.textSecondary)
-                    .accessibilityHidden(true)
+                reading
+                if let history, !isLoading, !failed, let latest = history.latest {
+                    Text(latest.measuredAt.formatted(date: .abbreviated, time: .shortened))
+                        .font(.caption2)
+                        .foregroundStyle(DS.Color.textSecondary)
+                        .lineLimit(1)
+                }
             }
+            .frame(maxWidth: .infinity, minHeight: 100, alignment: .topLeading)
             .padding(DS.Spacing.md)
             .contentShape(Rectangle())
-            .background(.thinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.md))
+            .background(metric.tint.opacity(0.08), in: RoundedRectangle(cornerRadius: DS.Radius.md))
+            .overlay { RoundedRectangle(cornerRadius: DS.Radius.md).strokeBorder(metric.tint.opacity(0.24)) }
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("wellness-vital-source-row-\(metric.rawValue)")
@@ -111,8 +128,10 @@ private struct VitalSourceSummaryRow: View {
             } else if failed {
                 Text("Could not load")
             } else if let history, let latest = history.latest {
-                VStack(alignment: dynamicTypeSize.isAccessibilitySize ? .leading : .trailing, spacing: DS.Spacing.xxs) {
+                VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
                     Text(metric.formatted(latest.value))
+                        .font(.title3.weight(.bold).monospacedDigit())
+                        .foregroundStyle(metric.tint)
                     Group {
                         if history.isStale {
                             Text(latest.measuredAt.formatted(date: .abbreviated, time: .omitted))
@@ -127,7 +146,6 @@ private struct VitalSourceSummaryRow: View {
             }
         }
         .font(.subheadline)
-        .foregroundStyle(DS.Color.textSecondary)
     }
 
     private func load() async {
@@ -153,6 +171,8 @@ struct WellnessVitalSourceRangeView: View {
     @State private var history: VitalSourceHistory?
     @State private var isLoading = false
     @State private var failed = false
+    @State private var selectedDay: Date?
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     init(metric: VitalSourceMetric, initialHistory: VitalSourceHistory? = nil) {
         self.metric = metric
@@ -195,13 +215,34 @@ struct WellnessVitalSourceRangeView: View {
     @ViewBuilder
     private func content(_ history: VitalSourceHistory) -> some View {
         if let latest = history.latest {
-            VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                Text("Last measured").font(.subheadline).foregroundStyle(DS.Color.textSecondary)
-                Text(metric.formatted(latest.value)).font(.largeTitle.bold()).foregroundStyle(metric.tint)
-                    .accessibilityIdentifier("vital-source-latest-value")
-                Text(latest.measuredAt.formatted(date: .abbreviated, time: .shortened))
-                    .font(.subheadline).foregroundStyle(DS.Color.textSecondary)
-                    .accessibilityIdentifier("vital-source-latest-time")
+            HeroCard(tintColor: metric.tint) {
+                let layout = dynamicTypeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.lg))
+                    : AnyLayout(HStackLayout(alignment: .center, spacing: DS.Spacing.lg))
+                layout {
+                    VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                        Text("Last measured").font(.subheadline).foregroundStyle(DS.Color.textSecondary)
+                        Text(metric.formatted(latest.value)).font(.largeTitle.bold().monospacedDigit()).foregroundStyle(metric.tint)
+                            .minimumScaleFactor(0.75)
+                            .accessibilityIdentifier("vital-source-latest-value")
+                        Text(latest.measuredAt.formatted(date: .abbreviated, time: .shortened))
+                            .font(.subheadline).foregroundStyle(DS.Color.textSecondary)
+                            .accessibilityIdentifier("vital-source-latest-time")
+                        if let position = history.rangePosition {
+                            Text(position)
+                                .font(.subheadline.weight(.medium))
+                                .foregroundStyle(metric.tint)
+                                .accessibilityIdentifier("vital-source-range-position")
+                        }
+                    }
+                    if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: 0) }
+                    Image(systemName: metric.symbolName)
+                        .font(.largeTitle)
+                        .foregroundStyle(metric.tint)
+                        .frame(width: 72, height: 72)
+                        .background(metric.tint.opacity(0.12), in: Circle())
+                        .accessibilityHidden(true)
+                }
             }
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("vital-source-latest")
@@ -212,27 +253,40 @@ struct WellnessVitalSourceRangeView: View {
                     .foregroundStyle(DS.Color.textSecondary)
                     .accessibilityIdentifier("vital-source-state-stale")
             }
-            if let position = history.rangePosition {
-                Text(position)
-                    .font(.subheadline.weight(.medium))
-                    .accessibilityIdentifier("vital-source-range-position")
-            }
         } else {
             ContentUnavailableView("No readings yet", systemImage: "waveform.path.ecg", description: Text("Readings from Apple Health will appear here."))
                 .accessibilityIdentifier("vital-source-state-empty")
         }
 
         if history.latest != nil {
-            VStack(alignment: .leading, spacing: DS.Spacing.md) {
-                Text("Last 7 days").font(DS.Typography.sectionTitle)
-                VitalSourceWeekChart(metric: metric, history: history)
-                    .frame(height: 180)
-                    .accessibilityIdentifier("vital-source-week-chart")
-                Text("Days without a reading are left blank.")
+            StandardCard {
+                VStack(alignment: .leading, spacing: DS.Spacing.md) {
+                    Text("Last 7 days").font(DS.Typography.sectionTitle)
+                    HStack {
+                        Text(weekPeriod(history))
+                        Spacer()
+                        Text(metric.axisUnit)
+                    }
                     .font(.caption).foregroundStyle(DS.Color.textSecondary)
+                    VitalSourceWeekChart(metric: metric, history: history, selectedDay: $selectedDay)
+                        .frame(height: 200)
+                        .accessibilityIdentifier("vital-source-week-chart")
+                    if let point = history.week.first(where: { $0.day == selectedDay }), let value = point.value {
+                        Text(verbatim: point.day.formatted(date: .abbreviated, time: .omitted) + " · " + metric.formatted(value))
+                            .font(.subheadline.weight(.medium))
+                            .accessibilityIdentifier("vital-source-selected-reading")
+                    } else if selectedDay != nil {
+                        Text("No readings yet")
+                            .font(.subheadline)
+                            .accessibilityIdentifier("vital-source-selected-empty")
+                    }
+                    Text("Days without a reading are left blank.")
+                        .font(.caption).foregroundStyle(DS.Color.textSecondary)
+                }
             }
 
-            VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+            StandardCard {
+              VStack(alignment: .leading, spacing: DS.Spacing.sm) {
                 Text("Personal range").font(DS.Typography.sectionTitle)
                 if let range = history.range {
                     Text("\(metric.formatted(range.lowerBound))–\(metric.formatted(range.upperBound))")
@@ -250,6 +304,7 @@ struct WellnessVitalSourceRangeView: View {
                 Text("\(history.measuredDays) of 28 days measured")
                     .font(.subheadline)
                     .accessibilityIdentifier("vital-source-coverage")
+              }
             }
         }
 
@@ -266,6 +321,11 @@ struct WellnessVitalSourceRangeView: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("vital-source-open-sources")
+    }
+
+    private func weekPeriod(_ history: VitalSourceHistory) -> String {
+        guard let first = history.week.first, let last = history.week.last else { return "" }
+        return "\(first.day.formatted(date: .abbreviated, time: .omitted))–\(last.day.formatted(date: .abbreviated, time: .omitted))"
     }
 
     private func load() async {
@@ -288,32 +348,99 @@ struct WellnessVitalSourceRangeView: View {
 private struct VitalSourceWeekChart: View {
     let metric: VitalSourceMetric
     let history: VitalSourceHistory
+    @Binding var selectedDay: Date?
+
+    private var values: [Double] { history.week.compactMap(\.value) }
+
+    private var yDomain: ClosedRange<Double> {
+        if metric == .sleep {
+            let upper = max(values.max() ?? 0, history.range?.upperBound ?? 0)
+            return 0...max(1, upper / 60 * 1.2)
+        }
+        let bounds = values + [history.range?.lowerBound, history.range?.upperBound].compactMap { $0 }
+        let low = bounds.min() ?? 0
+        let high = bounds.max() ?? 1
+        let padding = max(1, (high - low) * 0.2)
+        return max(0, low - padding)...(high + padding)
+    }
+
+    private func midpoint(_ day: Date) -> Date {
+        Calendar.current.date(bySettingHour: 12, minute: 0, second: 0, of: day) ?? day
+    }
 
     var body: some View {
-        Chart {
-            if let range = history.range, let first = history.week.first, let last = history.week.last {
-                RectangleMark(xStart: .value("Start", first.day), xEnd: .value("End", last.day),
-                              yStart: .value("Low", range.lowerBound), yEnd: .value("High", range.upperBound))
-                    .foregroundStyle(metric.tint.opacity(0.12))
-            }
-            ForEach(history.week) { point in
-                if let value = point.value {
-                    PointMark(x: .value("Day", point.day), y: .value("Reading", value))
-                        .foregroundStyle(metric.tint)
+        let firstDay = history.week.first?.day ?? Date()
+        let lastDay = history.week.last?.day ?? firstDay
+        let endDay = Calendar.current.date(byAdding: .day, value: 1, to: lastDay) ?? lastDay
+        let dayCenters = history.week.map { midpoint($0.day) }
+        VStack(spacing: DS.Spacing.xs) {
+            Chart {
+                if let range = history.range, let first = history.week.first {
+                    RectangleMark(xStart: .value("Start", first.day), xEnd: .value("End", endDay),
+                                  yStart: .value("Low", metric == .sleep ? range.lowerBound / 60 : range.lowerBound),
+                                  yEnd: .value("High", metric == .sleep ? range.upperBound / 60 : range.upperBound))
+                        .foregroundStyle(metric.tint.opacity(0.12))
+                }
+                ForEach(history.week) { point in
+                    if let value = point.value {
+                        if metric == .sleep {
+                            BarMark(x: .value("Day", point.day, unit: .day), y: .value("Reading", value / 60))
+                                .foregroundStyle(metric.tint.opacity(selectedDay == point.day ? 1 : 0.7))
+                        } else {
+                            PointMark(x: .value("Day", midpoint(point.day)), y: .value("Reading", value))
+                                .foregroundStyle(metric.tint)
+                                .symbolSize(selectedDay == point.day ? 90 : 40)
+                        }
+                    }
+                }
+                if metric != .sleep {
+                    ForEach(0..<max(0, history.week.count - 1), id: \.self) { index in
+                        if let first = history.week[index].value, let second = history.week[index + 1].value {
+                            LineMark(x: .value("Day", midpoint(history.week[index].day)), y: .value("Reading", first), series: .value("Segment", index))
+                                .foregroundStyle(metric.tint)
+                            LineMark(x: .value("Day", midpoint(history.week[index + 1].day)), y: .value("Reading", second), series: .value("Segment", index))
+                                .foregroundStyle(metric.tint)
+                        }
+                    }
+                }
+                if let selectedDay {
+                    RuleMark(x: .value("Selected day", midpoint(selectedDay)))
+                        .foregroundStyle(metric.tint.opacity(0.5))
                 }
             }
-            ForEach(0..<max(0, history.week.count - 1), id: \.self) { index in
-                if let first = history.week[index].value, let second = history.week[index + 1].value {
-                    LineMark(x: .value("Day", history.week[index].day), y: .value("Reading", first), series: .value("Segment", index))
-                        .foregroundStyle(metric.tint)
-                    LineMark(x: .value("Day", history.week[index + 1].day), y: .value("Reading", second), series: .value("Segment", index))
-                        .foregroundStyle(metric.tint)
+            .chartXScale(domain: firstDay...endDay)
+            .chartYScale(domain: yDomain)
+            .chartXAxis {
+                AxisMarks(values: dayCenters) {
+                    AxisValueLabel(format: .dateTime.weekday(.narrow))
+                }
+            }
+            .chartYAxis { AxisMarks(position: .trailing) { AxisGridLine(); AxisValueLabel() } }
+            .chartLegend(.hidden)
+            .clipped()
+
+            Text("Choose a day")
+                .font(.caption)
+                .foregroundStyle(DS.Color.textSecondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            HStack(spacing: 0) {
+                ForEach(history.week) { point in
+                    Button {
+                        selectedDay = point.day
+                    } label: {
+                        Text(point.day.formatted(.dateTime.weekday(.narrow)))
+                            .font(.caption)
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                            .background(selectedDay == point.day ? metric.tint.opacity(0.18) : .clear,
+                                        in: RoundedRectangle(cornerRadius: DS.Radius.sm))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(Text(verbatim: point.day.formatted(date: .abbreviated, time: .omitted) + " · " + (point.value.map(metric.formatted) ?? String(localized: "No readings yet"))))
+                    .accessibilityIdentifier("vital-source-day-\(history.week.firstIndex(where: { $0.day == point.day }) ?? 0)")
                 }
             }
         }
-        .chartXScale(domain: (history.week.first?.day ?? Date())...(history.week.last?.day ?? Date()))
-        .chartXAxis { AxisMarks(values: .stride(by: .day)) { AxisGridLine(); AxisValueLabel(format: .dateTime.weekday(.narrow)) } }
-        .chartLegend(.hidden)
+        .task { if selectedDay == nil { selectedDay = history.week.last?.day } }
     }
 }
 
