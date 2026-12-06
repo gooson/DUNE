@@ -15,6 +15,7 @@ struct TodayDailyBriefView: View {
     var historicalSleep: TodayHistoricalSleep?
 
     @Environment(\.calendar) private var calendar
+    @Environment(\.dynamicTypeSize) private var dynamicType
     @State private var evidence: TodayBriefEvidence?
 
     private struct LoadID: Equatable {
@@ -58,16 +59,23 @@ struct TodayDailyBriefView: View {
 
     @ViewBuilder
     private func summary(_ evidence: TodayBriefEvidence) -> some View {
-        sleepSummary(evidence.sleep.reading)
-        if let rhr = evidence.restingHeartRate.reading {
-            LabeledContent("Resting heart rate", value: VitalSourceMetric.rhr.formatted(rhr.value))
-                .accessibilityIdentifier("today-brief-rhr")
-        }
         if let comparison = evidence.sleepComparison {
             TodayBriefEvidenceView.sleepInterpretation(comparison)
-                .font(.subheadline)
+                .font(DS.Typography.sectionTitle)
+                .foregroundStyle(.primary)
                 .accessibilityIdentifier("today-brief-sleep-interpretation")
         }
+        let metrics = dynamicType.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.sm))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: DS.Spacing.md))
+        metrics {
+            sleepSummary(evidence.sleep.reading)
+            if let rhr = evidence.restingHeartRate.reading {
+                TodayBriefMeasurement(metric: .rhr, value: rhr.value)
+                    .accessibilityIdentifier("today-brief-rhr")
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
         if case .missing = evidence.hrv {
             Text(calendar.isDateInToday(day) ? LocalizedStringKey("No HRV reading yet today") : LocalizedStringKey("No HRV reading on this date"))
                 .font(.subheadline)
@@ -80,14 +88,14 @@ struct TodayDailyBriefView: View {
                 .accessibilityIdentifier("today-brief-hrv-unavailable")
         } else if evidence.sleep.reading == nil && evidence.restingHeartRate.reading == nil,
                   let hrv = evidence.hrv.reading {
-            LabeledContent("HRV", value: VitalSourceMetric.hrv.formatted(hrv.value))
+            TodayBriefMeasurement(metric: .hrv, value: hrv.value)
         }
     }
 
     @ViewBuilder
     private func sleepSummary(_ reading: VitalSourceDay?) -> some View {
         if let reading {
-            LabeledContent("Sleep", value: VitalSourceMetric.sleep.formatted(reading.value))
+            TodayBriefMeasurement(metric: .sleep, value: reading.value)
                 .accessibilityIdentifier(historicalSleep == nil ? "today-brief-sleep" : "today-date-sleep")
         } else if let historicalSleep {
             LabeledContent("Sleep") {
@@ -126,6 +134,33 @@ struct TodayDailyBriefView: View {
         } catch {
             AppLogger.ui.error("Today brief could not load \(metric.rawValue, privacy: .public): \(error.localizedDescription)")
             return nil
+        }
+    }
+}
+
+private struct TodayBriefMeasurement: View {
+    let metric: VitalSourceMetric
+    let value: Double
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+            Label(metric.title, systemImage: symbol)
+                .font(.subheadline.weight(.medium))
+            Text(metric.formatted(value))
+                .font(DS.Typography.cardScore)
+                .foregroundStyle(metric.tint)
+                .monospacedDigit()
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .fixedSize(horizontal: false, vertical: true)
+        .accessibilityElement(children: .combine)
+    }
+
+    private var symbol: String {
+        switch metric {
+        case .sleep: "moon.stars"
+        case .rhr: "heart"
+        case .hrv: "waveform.path.ecg"
         }
     }
 }
@@ -195,25 +230,38 @@ struct TodayBriefEvidenceView: View {
                 Text(day.formatted(date: .complete, time: .omitted))
                     .font(.headline)
                     .accessibilityIdentifier("today-brief-evidence-date")
-                StandardCard {
+                HeroCard(tintColor: DS.Color.sleep) {
                     VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                        if evidence.sleep.reading == nil, case .recorded(let minutes) = historicalSleep {
-                            LabeledContent("Sleep", value: VitalSourceMetric.sleep.formatted(minutes))
+                        if let sleep = evidence.sleep.reading {
+                            TodayBriefMeasurement(metric: .sleep, value: sleep.value)
+                            Text(sleep.measuredAt, format: .dateTime.hour().minute())
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                            if let comparison = evidence.sleepComparison {
+                                sleepComparison(comparison, minutes: sleep.value)
+                            }
+                            NavigationLink {
+                                WellnessVitalSourceDetailsView(metric: .sleep, day: sleep)
+                            } label: {
+                                CardNavigationHeader {
+                                    Label("Measurement sources", systemImage: "waveform.path.ecg")
+                                }
+                            }
+                            .buttonStyle(CardNavigationButtonStyle())
+                            .accessibilityIdentifier("today-brief-source-sleep")
+                        } else if case .recorded(let minutes) = historicalSleep {
+                            TodayBriefMeasurement(metric: .sleep, value: minutes)
                             Text("Measurement sources unavailable")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         } else {
                             evidenceRow(.sleep, source: evidence.sleep)
                         }
-                        if let comparison = evidence.sleepComparison {
-                            let average = VitalSourceMetric.sleep.formatted(comparison.averageMinutes)
-                            Text("Previous 14 days · Average \(average)")
-                                .accessibilityIdentifier("today-brief-sleep-average")
-                            Text("Nights measured: \(comparison.measuredDays.formatted())")
-                                .foregroundStyle(.secondary)
-                            Self.sleepInterpretation(comparison)
-                        }
-                        Divider()
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                StandardCard {
+                    VStack(alignment: .leading, spacing: DS.Spacing.sm) {
                         evidenceRow(.hrv, source: evidence.hrv)
                         Divider()
                         evidenceRow(.rhr, source: evidence.restingHeartRate)
@@ -233,6 +281,27 @@ struct TodayBriefEvidenceView: View {
         }
         .background { DetailWaveBackground() }
         .englishNavigationTitle("Measurement Evidence")
+    }
+
+    private func sleepComparison(_ comparison: TodayBriefEvidence.SleepComparison, minutes: Double) -> some View {
+        let average = VitalSourceMetric.sleep.formatted(comparison.averageMinutes)
+        let maximum = max(1, minutes, comparison.averageMinutes)
+        return VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+            ProgressView(value: minutes, total: maximum)
+                .tint(DS.Color.sleep)
+                .accessibilityHidden(true)
+            Text("Previous 14 days · Average \(average)")
+                .font(.subheadline.weight(.medium))
+                .accessibilityIdentifier("today-brief-sleep-average")
+            ProgressView(value: comparison.averageMinutes, total: maximum)
+                .tint(DS.Color.sleep.opacity(0.6))
+                .accessibilityHidden(true)
+            Text("Nights measured: \(comparison.measuredDays.formatted())")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            Self.sleepInterpretation(comparison)
+                .font(.subheadline.weight(.semibold))
+        }
     }
 
     @ViewBuilder
