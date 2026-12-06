@@ -15,18 +15,11 @@ ASSETS = ROOT / 'docs/dashboard'
 MARKER = '<style id="dune-document-system" data-dune-served>'
 
 
-def decorate(source, path, origin, styles, bridge, depth=0):
+def decorate(source, path, origin, styles, bridge):
     """Decorate a response and its embedded documents without editing sources."""
-    if depth > 5 or MARKER in source:
+    if MARKER in source:
         return source
 
-    def nested(match):
-        content = decorate(html.unescape(match.group(3)), path, origin,
-                           styles, bridge, depth + 1)
-        return match.group(1) + html.escape(content, quote=True) + match.group(2)
-
-    source = re.sub(r'(\bdata-srcdoc\s*=\s*(["\']))(.*?)\2', nested, source,
-                    flags=re.S | re.I)
     if '/review/' in path or '/actual/' in path:
         profile = 'evidence'
     else:
@@ -41,6 +34,19 @@ def decorate(source, path, origin, styles, bridge, depth=0):
     bootstrap = (ASSETS / 'document-ux.js').read_text() + '\n' + bridge.replace('__DUNE_DOCUMENT_CONFIG__', config)
     addition = (MARKER + styles.replace('</style', '<\\/style') + '</style><script>'
                 + bootstrap.replace('</script', '<\\/script') + '</script>')
+    return _decorate(source, addition, depth=0)
+
+
+def _decorate(source, addition, depth):
+    if depth > 5 or MARKER in source:
+        return source
+
+    def nested(match):
+        content = _decorate(html.unescape(match.group(3)), addition, depth + 1)
+        return match.group(1) + html.escape(content, quote=True) + match.group(2)
+
+    source = re.sub(r'(\bdata-srcdoc\s*=\s*(["\']))(.*?)\2', nested, source,
+                    flags=re.S | re.I)
     if re.search(r'</head\s*>', source, re.I):
         return re.sub(r'</head\s*>', lambda _: addition + '</head>', source,
                       count=1, flags=re.I)

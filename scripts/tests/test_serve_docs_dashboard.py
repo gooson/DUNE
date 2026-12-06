@@ -74,6 +74,23 @@ class DashboardResponseTests(unittest.TestCase):
         self.assertTrue(result.endswith(source))
         self.compare(source, result)
 
+    def test_nested_documents_share_one_asset_load_per_response(self):
+        source = '<head></head><p>Design sample</p>'
+        for _ in range(2):
+            source = ('<head></head><iframe sandbox="allow-scripts" data-srcdoc="'
+                      + escape(source, quote=True) + '"></iframe>')
+
+        with patch.object(Path, 'read_text', autospec=True, side_effect=Path.read_text) as read_text:
+            first_response = render(source)
+            second_response = render(source)
+
+        self.assertEqual(
+            [call.args[0] for call in read_text.call_args_list],
+            [SERVER.ASSETS / 'design-system.json', SERVER.ASSETS / 'document-ux.js'] * 2,
+        )
+        self.assertEqual(first_response, second_response)
+        self.compare(source, first_response)
+
     def test_root_without_styles_can_receive_already_decorated_child(self):
         child = render('<html><head></head><body>시안</body></html>')
         source = '<head></head><iframe sandbox="allow-scripts" data-srcdoc="' + escape(child, quote=True) + '"></iframe>'
