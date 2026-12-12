@@ -3,8 +3,10 @@
   "base_revision": "aab2656e1",
   "source_changes": "GymKit guide accessibility identifier and scroll-aware XCTest applied when capturing.",
   "pending": [
-    "Duo 접힘·펼침 W23/W24/W28",
-    "호환 실물 기구 FTMS 및 HealthKit 전송"
+    "최종 iPhone·iPad W23 인라인 제목 및 기구 상태 접근성 캡처",
+    "최종 Watch C10 연결 끊김 문구 캡처",
+    "Duo 접힘·펼침 W23/W24/W28 실제 화면",
+    "물리 FTMS 기구와 Apple 건강 실측 데이터 전달"
   ],
   "captures": [
     {
@@ -115,7 +117,8 @@
         1206,
         2622
       ],
-      "sha256": "61565e08f8fb9b44bbface35e60bba11ba35fb3e288c4bcd5d6425f6665eb951"
+      "sha256": "61565e08f8fb9b44bbface35e60bba11ba35fb3e288c4bcd5d6425f6665eb951",
+      "capture_status": "before-final-layout-fix"
     },
     {
       "device": "iPad Pro 13형 · iPadOS 27.2",
@@ -175,7 +178,8 @@
         2064,
         2752
       ],
-      "sha256": "d74186957596c69e50b93c4727bf93d0f884c6b19b183c09f5d270ae8cd387f4"
+      "sha256": "d74186957596c69e50b93c4727bf93d0f884c6b19b183c09f5d270ae8cd387f4",
+      "capture_status": "before-final-layout-fix"
     },
     {
       "device": "iPad Pro 13형 · iPadOS 27.2",
@@ -220,7 +224,12 @@
         416,
         496
       ],
-      "sha256": "614029f3d6fda71c972ed24b837348588df90fa2cc87067ab39903504b12e709"
+      "sha256": "614029f3d6fda71c972ed24b837348588df90fa2cc87067ab39903504b12e709",
+      "capture_status": "before-final-layout-fix"
     }
+  ],
+  "validation_limits": [
+    "iPhone 최종 XCTest는 저장소 시뮬레이터 잠금 때문에 60초 및 재시도 180초 안에 시작하지 못했다.",
+    "전용 Duo는 데이터 마이그레이션 실패 및 자세 CLI 인수 오류가 발생했다. 공식 디스플레이 조회에서 외부 LCD 활성 상태는 확인했다."
   ]
 }
