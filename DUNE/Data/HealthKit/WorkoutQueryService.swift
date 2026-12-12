@@ -315,7 +315,7 @@ struct WorkoutQueryService: WorkoutQuerying, Sendable {
             heartRateMax: hrMax,
             heartRateMin: hrMin,
             heartRateZoneSeconds: includeDailyLoadDetails ? recordedZoneSeconds(for: workout) : nil,
-            endedAt: includeDailyLoadDetails ? workout.endDate : nil,
+            endedAt: workout.endDate,
             workoutSourceName: includeDailyLoadDetails ? workout.sourceRevision.source.name : nil,
             averagePace: paceAndSpeed.pace,
             averageSpeed: paceAndSpeed.speed,

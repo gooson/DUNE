@@ -21,12 +21,36 @@ final class TodayTimelineHealth {
     private(set) var workouts: [WorkoutSummary] = []
     private(set) var status: Status = .loading
     private var completedRequest: Request?
+    @ObservationIgnored private var loadingRequest: Request?
+    @ObservationIgnored private var loadingTask: Task<Void, Never>?
     private var generation = 0
 
     func load(_ request: Request, calendar: Calendar, sharedService: (any SharedHealthDataService)?) async {
         guard completedRequest != request else { return }
+        if loadingRequest == request {
+            await loadingTask?.value
+            return
+        }
+
+        loadingTask?.cancel()
         generation += 1
         let currentGeneration = generation
+        loadingRequest = request
+        // The Today card and a pushed destination can await the same bounded HealthKit read.
+        let task = Task {
+            await loadOnce(request, calendar: calendar, sharedService: sharedService, generation: currentGeneration)
+        }
+        loadingTask = task
+        await task.value
+        if currentGeneration == generation {
+            loadingRequest = nil
+            loadingTask = nil
+        }
+    }
+
+    private func loadOnce(_ request: Request, calendar: Calendar, sharedService: (any SharedHealthDataService)?,
+                          generation currentGeneration: Int) async {
+        guard !Task.isCancelled, currentGeneration == generation else { return }
 
         #if DEBUG
         let arguments = ProcessInfo.processInfo.arguments
@@ -54,7 +78,7 @@ final class TodayTimelineHealth {
                 if let walk = calendar.date(bySettingHour: 13, minute: 12, second: 0, of: day) {
                     workouts = [WorkoutSummary(id: "D1600000-0000-4000-8000-000000000041", type: "Walking",
                                                activityType: .walking, duration: 1_260, calories: 79, distance: 1_500,
-                                               date: walk)]
+                                               date: walk, endedAt: walk.addingTimeInterval(1_260))]
                 }
                 status = .loaded
             }

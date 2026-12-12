@@ -33,6 +33,8 @@ GROUPS = {
         "TodayTimelineRecordView|하루 기록 원본|타임라인 행|push|수면 구간/습관 기록/계획 상세",
         "WorkoutBadgeRevealView|새 배지 획득|알림함·시스템 배지 알림|cover|획득 배지/기록값/개인 기록/다시 보기",
         "CumulativeStressDayEvidence|누적 스트레스 기록 근거|누적 스트레스의 시간 선택|push|저장 구간/시간대 참고 기록/측정 시각/출처",
+        "TodayEnergyView|에너지 잔량|오늘 에너지 카드|push|배터리/기록 시간축/구간 선택/원본",
+        "TodayEnergyInputStatusView|에너지 입력 상태|에너지 잔량|push|수면/운동/HRV/출처",
     ],
     "활동 · 분석": [
         "ActivityView|활동|탭|root|준비도/회복 지도/운동 기록",
