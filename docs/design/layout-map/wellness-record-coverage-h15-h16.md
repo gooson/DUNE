@@ -17,7 +17,7 @@ H15의 수면, 안정시 심박수, 걸음 수, 최대 산소 섭취량 행을 �
 
 ## 신체 나이 베타 시안
 
-[비주얼 강조 진입점](../theme-map/themes/dune-recent-screen-redesign.html?emphasis=strong#wellness) · [상태별 브라우저 시안](../theme-map/themes/dune-body-age-beta.html)
+[비주얼 강조 진입점](../theme-map/themes/dune-recent-screen-redesign.html?emphasis=strong#wellness) · [상태별 브라우저 시안](../theme-map/themes/dune-body-age-beta.html) · [개발 빌드 실제 화면](../phone-design-map/actual/wellness-body-age-beta-2026-12-13/index.html)
 
 H01의 측정 기록 바로 아래에 ‘신체 나이’와 영문 ‘Beta’를 나란히 놓는다. 추정 신체 나이를 가장 크게 표시하고, 같은 줄에 비교 기준인 ‘만 나이’를 단위와 함께 표시한다. 기록이 부족하면 추정값 자리에 ‘기록을 더 모으는 중’을 표시한다. 이 카드는 기존 기록 범위 행의 자리를 사용하며 H15의 ‘기록 범위’ 화면을 연다. H15 맨 위 카드에서도 두 나이와 같은 ‘Beta’ 배지를 읽을 수 있다. 그 아래에 수면 기록 범위와 지표별 진입점을 배치한다. 컴팩트와 넓은 화면의 순서는 같다.
 
