@@ -16,15 +16,17 @@ final class GymKitRecheckUITests: ActivityExerciseSeededUITestBaseCase {
         XCTAssertTrue(app.revealFullyVisible("workout-menu-gymkit", in: menu))
         app.buttons["workout-menu-gymkit"].firstMatch.auditTap()
 
+        let guide = app.collectionViews["workout-gymkit-guide"].firstMatch
+        XCTAssertTrue(guide.waitForExistence(timeout: 5))
         let pending = app.descendants(matching: .any)["workout-gymkit-pending"].firstMatch
-        XCTAssertTrue(pending.waitForExistence(timeout: 5))
-        let guide = app.collectionViews.firstMatch
-        XCTAssertTrue(app.revealFullyVisible("workout-gymkit-recheck", in: guide))
+        XCTAssertTrue(app.revealFullyVisible("workout-gymkit-pending", in: guide))
         addScreenshotAttachment(named: "GymKit check again pending")
+        XCTAssertTrue(app.revealFullyVisible("workout-gymkit-recheck", in: guide))
         app.buttons["workout-gymkit-recheck"].firstMatch.auditTap()
 
-        let row = app.buttons["workout-gymkit-record-F7000000-0000-4000-8000-000000000028"].firstMatch
-        XCTAssertTrue(row.waitForExistence(timeout: 8))
+        let workoutID = "workout-gymkit-record-F7000000-0000-4000-8000-000000000028"
+        let row = app.descendants(matching: .any)[workoutID].firstMatch
+        XCTAssertTrue(app.revealFullyVisible(workoutID, in: guide))
         XCTAssertFalse(pending.exists)
         addScreenshotAttachment(named: "GymKit confirmed imported workout")
         row.auditTap()

@@ -32,6 +32,7 @@ struct FitnessMachineStartView: View {
                             }
                         }
                     }
+                    .accessibilityLabel(Text(device.name))
                     .accessibilityIdentifier("fitness-machine-device")
                 }
                 if equipment.connectionState != .connected {
@@ -112,6 +113,7 @@ struct FitnessMachineLiveCard: View {
         VStack(alignment: .leading, spacing: DS.Spacing.sm) {
             if let reading = machine.lastFloors {
                 LabeledContent("Equipment Floors", value: reading.floors.formattedWithSeparator)
+                    .accessibilityElement(children: .combine)
                     .accessibilityIdentifier("fitness-machine-live-floors")
                 if !reading.isCurrent {
                     Label("Last Received Value", systemImage: "clock")
@@ -149,6 +151,7 @@ struct FitnessMachineLiveCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(DS.Spacing.md)
         .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.md))
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("fitness-machine-live-card")
     }
 }

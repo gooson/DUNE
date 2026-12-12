@@ -91,6 +91,7 @@ struct GymKitGuideView: View {
             }
         }
         .navigationTitle("GymKit")
+        .accessibilityIdentifier("workout-gymkit-guide")
     }
 
     private var isChecking: Bool {
