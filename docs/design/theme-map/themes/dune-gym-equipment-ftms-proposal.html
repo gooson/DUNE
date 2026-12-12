@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUNE 운동 기구 연결 시안</title>
+<style>
+  :root { color-scheme: light dark }
+  body { margin: 0; padding: 24px 0; background: light-dark(#f6f5ef, #141713) }
+  header { max-width: 690px; margin: 0 auto; padding: 0 12px; color: light-dark(#292b23, #f3f1e8); font: 700 25px/1.4 -apple-system, system-ui, sans-serif; box-sizing: border-box }
+</style>
+</head>
+<body>
+<header>운동 기구 연결</header>
+<style>
+#dune-gym {
+  color-scheme: light dark;
+  --dg-ink: light-dark(#24251f, #f3f1e8);
+  --dg-soft: light-dark(#64665a, #b4b5a8);
+  --dg-paper: light-dark(#faf7ee, #1a1c17);
+  --dg-panel: light-dark(#fffdf6, #21251d);
+  --dg-line: light-dark(#dfdfd1, #3b4135);
+  --dg-green: light-dark(#35583e, #acd29e);
+  --dg-wash: light-dark(#e8efdf, #2d3c2b);
+  --dg-warm: light-dark(#785123, #efc38e);
+  --dg-focus: light-dark(#315d45, #aace9b);
+  color: var(--dg-ink);
+  font: 400 14px/1.5 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif;
+  max-width: 690px;
+  margin-inline: auto;
+}
+#dune-gym *, #dune-gym *::before, #dune-gym *::after { box-sizing: border-box }
+#dune-gym [hidden] { display: none !important }
+#dune-gym h2, #dune-gym h3, #dune-gym p, #dune-gym dl, #dune-gym dd { margin: 0 }
+#dune-gym button, #dune-gym input { font: inherit }
+#dune-gym button:focus-visible, #dune-gym input:focus-visible { outline: 2px solid var(--dg-focus); outline-offset: 3px }
+#dune-gym .dg-preview { padding: 14px 12px 22px }
+#dune-gym .dg-mode, #dune-gym .dg-states { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 13px }
+#dune-gym .dg-mode { border-bottom: 1px solid var(--dg-line); gap: 4px 20px }
+#dune-gym .dg-switch, #dune-gym .dg-state {
+  background: transparent; border: 0; padding: 0 3px; min-height: 44px; color: var(--dg-soft);
+}
+#dune-gym .dg-switch { border-bottom: 2px solid transparent; font-weight: 650; margin-bottom: -1px }
+#dune-gym .dg-switch[aria-pressed="true"] { border-color: var(--dg-green); color: var(--dg-ink) }
+#dune-gym .dg-states { margin: 8px 0 16px; gap: 1px 8px }
+#dune-gym .dg-state { padding-inline: 8px; border-radius: 12px; font-size: 12px; min-height: 44px }
+#dune-gym .dg-state[aria-pressed="true"] { background: var(--dg-wash); color: var(--dg-green); font-weight: 650 }
+#dune-gym .dg-devices { display: grid; grid-template-columns: minmax(0, 332px) minmax(0, 210px); gap: 20px 36px; justify-content: center; align-items: start }
+#dune-gym .dg-devices[data-phone-system="true"] { grid-template-columns: minmax(0, 344px) }
+#dune-gym .dg-device-caption { font-size: 11px; font-weight: 650; color: var(--dg-soft); margin: 0 0 8px 8px }
+#dune-gym .dg-phone {
+  border-radius: 32px; padding: 17px 18px 21px; border: 1px solid var(--dg-line);
+  box-shadow: 0 10px 26px light-dark(#31322312, #0003);
+  min-height: 389px;
+  background: radial-gradient(ellipse 120% 55% at 5% -5%, var(--dg-wash), transparent 82%), var(--dg-paper);
+}
+#dune-gym .dg-nav { color: var(--dg-soft); font-size: 12px; margin-bottom: 16px }
+#dune-gym .dg-phone h2 { font-size: 26px; line-height: 1.18; font-weight: 720; letter-spacing: -.045em }
+#dune-gym .dg-meta { color: var(--dg-soft); font-size: 12px; margin-top: 6px }
+#dune-gym .dg-provenance {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 3px 9px;
+  border-radius: 8px; background: var(--dg-wash); color: var(--dg-green); font-size: 12px; font-weight: 650;
+}
+#dune-gym .dg-provenance::before { content: "✓"; font-size: 12px }
+#dune-gym .dg-system-status {
+  display: grid; place-items: center; width: 35px; height: 35px; border-radius: 50%;
+  margin: 11px auto 9px; background: #2c402e; color: #b4d4a5; font-size: 18px; font-weight: 680;
+}
+#dune-gym .dg-hero {
+  position: relative; margin-block: 19px 14px; overflow: hidden; min-height: 138px;
+  border-radius: 22px; padding: 15px 16px; background: var(--dg-panel); border: 1px solid var(--dg-line);
+}
+#dune-gym .dg-hero::after {
+  content: ""; position: absolute; pointer-events: none; right: 0; bottom: 0; width: 58%; height: 88%;
+  background: linear-gradient(130deg, transparent 4%, var(--dg-wash) 68%, light-dark(#d4e4ca, #354632));
+  clip-path: polygon(0 100%, 0 84%, 24% 84%, 24% 68%, 44% 68%, 44% 49%, 63% 49%, 63% 30%, 83% 30%, 83% 11%, 100% 11%, 100% 100%);
+}
+#dune-gym .dg-hero > * { position: relative; z-index: 1 }
+#dune-gym .dg-label { color: var(--dg-soft); font-size: 12px; font-weight: 580 }
+#dune-gym .dg-number { font-size: 51px; line-height: 1.06; font-weight: 720; letter-spacing: -.065em; font-variant-numeric: tabular-nums }
+#dune-gym .dg-number small { font-size: 18px; color: var(--dg-soft); margin-inline-start: 5px; letter-spacing: 0 }
+#dune-gym .dg-number.dg-message { font-size: 23px; letter-spacing: -.035em; padding-block: 9px }
+#dune-gym .dg-source { font-size: 12px; color: var(--dg-green); margin-top: 5px; font-weight: 650 }
+#dune-gym .dg-source[data-tone="warm"] { color: var(--dg-warm) }
+#dune-gym .dg-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-block: 4px 8px }
+#dune-gym .dg-metrics > div { background: var(--dg-panel); border: 1px solid var(--dg-line); border-radius: 12px; padding: 8px }
+#dune-gym .dg-metrics dd { font-size: 17px; font-weight: 670; font-variant-numeric: tabular-nums }
+#dune-gym .dg-metrics small { font-size: 10px; color: var(--dg-soft) }
+#dune-gym .dg-action, #dune-gym .dg-subaction {
+  min-height: 44px; border-radius: 12px; padding: 8px 12px; font-weight: 650; overflow-wrap: anywhere;
+}
+#dune-gym .dg-action { width: 100%; border: 0; background: var(--dg-green); color: light-dark(#fffdf6, #202b1d) }
+#dune-gym .dg-subaction { background: transparent; color: var(--dg-green); border: 0 }
+#dune-gym .dg-action-row { margin-top: 12px; display: grid; gap: 4px }
+#dune-gym .dg-note { color: var(--dg-soft); font-size: 12px; margin-block: 10px }
+#dune-gym .dg-machine { display: flex; align-items: center; gap: 10px; background: var(--dg-panel); border: 1px solid var(--dg-line); border-radius: 14px; padding: 11px }
+#dune-gym .dg-machine-name { font-size: 14px; font-weight: 670 }
+#dune-gym .dg-glyph {
+  display: grid; place-items: center; flex: 0 0 38px; height: 38px; color: var(--dg-green); background: var(--dg-wash); border-radius: 11px;
+}
+#dune-gym .dg-glyph::before {
+  content: ""; width: 17px; height: 16px; background: currentColor;
+  clip-path: polygon(0 77%, 28% 77%, 28% 51%, 55% 51%, 55% 25%, 83% 25%, 83% 0, 100% 0, 100% 43%, 72% 43%, 72% 68%, 45% 68%, 45% 94%, 0 94%);
+}
+#dune-gym .dg-watch {
+  background: radial-gradient(90% 72% at 0% 0%, #243225, #131813 70%);
+  color: #f2f2e8; border: 5px solid light-dark(#454940, #43483e); border-radius: 37px;
+  padding: 13px 12px 16px; text-align: center; min-height: 216px;
+  box-shadow: 0 8px 18px #15181535;
+}
+#dune-gym .dg-watch-clock { font-size: 10px; text-align: right; padding-inline-end: 3px; color: #c0c8b8 }
+#dune-gym .dg-watch h3 { font-size: 15px; line-height: 1.25; margin-block: 4px 5px }
+#dune-gym .dg-watch-value { display: block; font-size: 34px; line-height: 1.13; font-weight: 680; letter-spacing: -.05em; font-variant-numeric: tabular-nums }
+#dune-gym .dg-watch-value small { font-size: 13px; margin-inline-start: 4px }
+#dune-gym .dg-watch .dg-note { color: #c0c8b8; margin: 8px 0; line-height: 1.4 }
+#dune-gym .dg-watch .dg-source { color: #b4d4a5; font-size: 11px }
+#dune-gym .dg-watch .dg-source[data-tone="warm"] { color: #efc38e }
+#dune-gym .dg-watch .dg-subaction { color: #b4d4a5 }
+#dune-gym .dg-watch .dg-glyph { width: 32px; height: 32px; margin: 7px auto; background: #2c402e; color: #b4d4a5 }
+#dune-gym form { margin-block: 12px 0 }
+#dune-gym form label { display: block; font-weight: 640; margin-block-end: 4px }
+#dune-gym form input { width: 100%; min-height: 44px; border: 1px solid var(--dg-line); border-radius: 10px; padding: 8px 10px; color: var(--dg-ink); background: var(--dg-panel); font-size: 16px }
+#dune-gym .dg-disclosure { margin-top: 16px; color: var(--dg-soft); font-size: 11px; text-align: center }
+#dune-gym .dg-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+@media (max-width: 510px) {
+  #dune-gym .dg-devices { grid-template-columns: minmax(0, 344px); gap: 16px }
+  #dune-gym .dg-watch-layout { width: min(210px, 100%); justify-self: center }
+}
+</style>
+
+<section id="dune-gym" lang="ko" aria-label="DUNE 운동 기구 연결 시안">
+  <div class="dg-preview viz-dotted-background">
+    <div class="dg-mode" role="group" aria-label="연동 방식">
+      <button class="dg-switch cursor-interaction" type="button" data-mode="gymkit" aria-pressed="true">GymKit 자동 감지</button>
+      <button class="dg-switch cursor-interaction" type="button" data-mode="ftms" aria-pressed="false">Bluetooth 실시간 연결</button>
+    </div>
+    <div class="dg-states" role="group" aria-label="미리 볼 상태">
+      <button class="dg-state cursor-interaction" type="button" data-state="phoneDetected" aria-pressed="true">iPhone 감지</button>
+      <button class="dg-state cursor-interaction" type="button" data-state="paired" aria-pressed="false">Watch 감지</button>
+      <button class="dg-state cursor-interaction" type="button" data-state="pending" aria-pressed="false">기록 대기</button>
+      <button class="dg-state cursor-interaction" type="button" data-state="imported" aria-pressed="false">GymKit 기록</button>
+      <button class="dg-state cursor-interaction" type="button" data-state="unverified" aria-pressed="false">연결 정보 없음</button>
+      <button class="dg-state cursor-interaction" type="button" data-state="missing" aria-pressed="false">층수 없음</button>
+      <button class="dg-state cursor-interaction" type="button" data-state="find" aria-pressed="false" hidden>기구 선택</button>
+      <button class="dg-state cursor-interaction" type="button" data-state="live" aria-pressed="false" hidden>운동 중</button>
+      <button class="dg-state cursor-interaction" type="button" data-state="lost" aria-pressed="false" hidden>연결 끊김</button>
+    </div>
+
+    <div class="dg-devices" data-ui="devices" data-phone-system="true">
+      <div>
+        <div class="dg-device-caption" data-ui="phone-caption">iPhone · 피트니스 시스템 예시</div>
+        <article class="dg-phone" aria-label="iPhone 화면">
+          <div class="dg-nav" data-ui="nav">피트니스</div>
+          <h2 data-ui="title">GymKit 기구 감지</h2>
+          <div class="dg-meta" data-ui="meta">iOS 27 · 운동 기구 감지 켜짐</div>
+          <div class="dg-provenance" data-ui="provenance" hidden>GymKit 운동 기록</div>
+          <div class="dg-hero" data-ui="hero">
+            <div class="dg-label" data-ui="label">GymKit</div>
+            <div class="dg-number dg-message"><span data-ui="value">운동 기구에 연결할까요?</span><small data-ui="unit" hidden></small></div>
+            <div class="dg-source" data-ui="source">iPhone이 가까운 리더기를 감지했어요.</div>
+          </div>
+          <dl class="dg-metrics" data-ui="metrics" hidden>
+            <div><dt class="dg-label">운동 시간</dt><dd data-ui="time">24:36</dd></div>
+            <div><dt class="dg-label" data-ui="hr-label">평균 심박수</dt><dd><span data-ui="heart">148</span> <small>bpm</small></dd></div>
+            <div><dt class="dg-label">활동 칼로리</dt><dd><span data-ui="calories">218</span> <small>kcal</small></dd></div>
+          </dl>
+          <div data-ui="machine-box" hidden>
+            <div class="dg-note">사용할 기구를 선택해 주세요.</div>
+            <div class="dg-machine"><span class="dg-glyph" aria-hidden="true"></span><div><div class="dg-machine-name">스텝밀 03</div><div class="dg-label">Bluetooth FTMS</div></div></div>
+          </div>
+          <p class="dg-note" data-ui="note" hidden></p>
+          <div class="dg-action-row" data-ui="actions">
+            <button class="dg-action cursor-interaction" type="button" data-ui="primary">계속</button>
+            <button class="dg-subaction cursor-interaction" type="button" data-ui="secondary" hidden></button>
+          </div>
+          <form data-ui="form" hidden>
+            <label for="dune-gym-floors">계기판 층수</label>
+            <input id="dune-gym-floors" data-ui="input" type="number" inputmode="numeric" min="1" max="9999" step="1" required>
+            <div class="dg-action-row">
+              <button class="dg-action cursor-interaction" type="submit">저장</button>
+              <button class="dg-subaction cursor-interaction" type="button" data-ui="cancel">취소</button>
+            </div>
+          </form>
+        </article>
+      </div>
+      <div class="dg-watch-layout" data-ui="watch-layout" hidden>
+        <div class="dg-device-caption" data-ui="watch-caption">Apple Watch · 연결 안내</div>
+        <article class="dg-watch" aria-label="Apple Watch 화면">
+          <div class="dg-watch-clock" aria-hidden="true">9:41</div>
+          <span class="dg-glyph" data-ui="watch-icon" aria-hidden="true"></span>
+          <span class="dg-system-status" data-ui="system-status" aria-hidden="true" hidden>✓</span>
+          <h3 data-ui="watch-title">GymKit 운동</h3>
+          <strong class="dg-watch-value" data-ui="watch-metric" hidden><span data-ui="watch-value"></span><small>층</small></strong>
+          <p class="dg-note" data-ui="watch-note">기구 리더기에 워치를 가까이 대고 기구에서 운동을 시작해요.</p>
+          <div class="dg-source" data-ui="watch-status" hidden></div>
+          <button class="dg-subaction cursor-interaction" type="button" data-ui="watch-action" hidden>다시 연결</button>
+        </article>
+      </div>
+    </div>
+    <div class="dg-disclosure">시스템 화면 예시 · 운동 데이터는 예시</div>
+    <div class="dg-sr" role="status" data-ui="status"></div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const root = document.getElementById("dune-gym");
+  const ui = Object.fromEntries(Array.from(root.querySelectorAll("[data-ui]"), element => [element.dataset.ui, element]));
+  const modes = { gymkit: ["phoneDetected", "paired", "pending", "imported", "unverified", "missing"], ftms: ["find", "live", "lost"] };
+  const states = {
+    phoneDetected: {
+      system: "phone", title: "GymKit 기구 감지", value: "운동 기구에 연결할까요?",
+      source: "iPhone이 가까운 리더기를 감지했어요.", primary: "계속",
+      next: "phoneChoose"
+    },
+    phoneChoose: {
+      system: "phone", title: "운동 선택", value: "어떤 운동을 할까요?",
+      source: "기구에서 할 운동을 선택해요.", primary: "계단 오르기",
+      next: "phoneReady"
+    },
+    phoneReady: {
+      system: "phone", title: "기구에서 시작", value: "시작 버튼을 눌러 주세요.",
+      source: "기구에서 운동을 시작하면 iPhone에 기록돼요."
+    },
+    paired: { value: "Watch에서 확인", source: "워치를 리더기에 가까이 대면 진동과 알림음으로 연결을 확인할 수 있어요." },
+    imported: { value: "82", unit: "층", source: "기구 층수", confirmed: true },
+    unverified: { value: "82", unit: "층", source: "Apple 건강 · 기구 출처 확인 불가" },
+    pending: { value: "기록 대기 중", source: "Apple 건강에 아직 운동이 없어요.", primary: "다시 확인", note: "기구에서 운동을 종료하면 기록이 Apple 건강에 저장돼요." },
+    missing: { value: "기록 없음", source: "이 운동에 층수 데이터가 없어요.", primary: "층수 입력", confirmed: true },
+    manual: { value: "", unit: "층", source: "계기판 직접 입력", primary: "층수 수정", confirmed: true },
+    find: { secondary: "기구 없이 시작", primary: "스텝밀 03 연결" },
+    direct: { value: "기구 연결 없음", source: "DUNE 운동", time: "00:42", heart: "108", calories: "5" },
+    live: { value: "52", unit: "층", source: "스텝밀 03 연결됨", time: "15:18", heart: "146", calories: "136" },
+    lost: { value: "52", unit: "층", source: "마지막 수신값 · 연결 끊김", time: "15:43", heart: "147", calories: "140", primary: "다시 연결", note: "운동은 계속 기록돼요." }
+  };
+
+  let mode = "gymkit";
+  let state = "phoneDetected";
+  let manualFloors = null;
+  let editing = false;
+
+  function render() {
+    const view = states[state];
+    const gymkit = mode === "gymkit";
+    const pending = state === "pending";
+    const paired = state === "paired";
+    const phoneSystem = view.system === "phone";
+    const find = state === "find";
+    const lost = state === "lost";
+    const direct = state === "direct";
+    const live = state === "live";
+    const manual = state === "manual";
+
+    for (const button of root.querySelectorAll("[data-mode]")) {
+      button.setAttribute("aria-pressed", button.dataset.mode === mode);
+    }
+    for (const button of root.querySelectorAll("[data-state]")) {
+      button.hidden = !modes[mode].includes(button.dataset.state);
+      const activeState = phoneSystem ? "phoneDetected" : manual ? "missing" : direct ? "find" : state;
+      button.setAttribute("aria-pressed", button.dataset.state === activeState);
+    }
+
+    ui.devices.dataset.phoneSystem = String(phoneSystem);
+    ui["phone-caption"].textContent = phoneSystem ? "iPhone · 피트니스 시스템 예시" : "iPhone · DUNE";
+    ui["watch-layout"].hidden = phoneSystem;
+    ui.nav.textContent = phoneSystem ? "피트니스" : paired ? "운동 기구 연결" : gymkit ? "운동 기록" : find ? "천국의 계단" : "운동 중";
+    ui.title.textContent = view.title ?? (paired ? "GymKit" : find ? "운동 기구 연결" : "천국의 계단");
+    ui.meta.textContent = phoneSystem ? state === "phoneDetected" ? "iOS 27 · 운동 기구 감지 켜짐" : "GymKit 운동"
+      : gymkit ? paired ? "Apple Watch 기본 운동 앱" : pending ? "Apple 건강" : "오늘 오전 7:42 · Apple 건강"
+      : find ? "블루투스 운동 기구" : "DUNE 운동";
+    ui.provenance.hidden = !view.confirmed;
+    ui.hero.hidden = find;
+    ui.label.textContent = phoneSystem ? "GymKit" : paired ? "연결 상태" : pending ? "운동 기록" : direct ? "기구" : "오른 층수";
+    ui.value.textContent = manual ? new Intl.NumberFormat("ko-KR").format(manualFloors) : view.value ?? "";
+    ui.value.parentElement.classList.toggle("dg-message", !view.unit);
+    ui.unit.textContent = view.unit ?? "";
+    ui.unit.hidden = !view.unit;
+    ui.source.textContent = view.source ?? "";
+    ui.source.dataset.tone = lost ? "warm" : "";
+    ui.metrics.hidden = phoneSystem || paired || pending || find;
+    ui.time.textContent = view.time ?? "24:36";
+    ui.heart.textContent = view.heart ?? "148";
+    ui["hr-label"].textContent = gymkit ? "평균 심박수" : "현재 심박수";
+    ui.calories.textContent = view.calories ?? "218";
+    ui["machine-box"].hidden = !find;
+    ui.note.textContent = view.note ?? "";
+    ui.note.hidden = !view.note;
+    ui.actions.hidden = editing || !view.primary;
+    ui.primary.textContent = view.primary ?? "";
+    ui.secondary.hidden = !view.secondary;
+    ui.secondary.textContent = view.secondary ?? "";
+    ui.form.hidden = !editing;
+
+    ui["watch-caption"].textContent = paired ? "Apple Watch · 시스템 연결 예시" : gymkit ? "Apple Watch · 연결 안내" : "Apple Watch";
+    ui["watch-icon"].hidden = paired || live || lost;
+    ui["system-status"].hidden = !paired;
+    ui["watch-title"].textContent = paired ? "GymKit 연결됨" : gymkit ? "GymKit 운동" : find ? "기구 연결" : "천국의 계단";
+    ui["watch-metric"].hidden = !live && !lost;
+    ui["watch-value"].textContent = live || lost ? view.value : "";
+    ui["watch-note"].textContent = paired ? "기구에서 운동을 시작해요."
+      : gymkit ? "기구 리더기에 워치를 가까이 대고 기구에서 운동을 시작해요."
+      : find ? "iPhone에서 기구를 선택해요." : direct ? "기구 없이 운동 중" : view.time;
+    ui["watch-status"].hidden = !live && !lost;
+    ui["watch-status"].textContent = lost ? "연결 끊김 · 마지막 값" : "기구 층수";
+    ui["watch-status"].dataset.tone = lost ? "warm" : "";
+    ui["watch-action"].hidden = !lost;
+  }
+
+  function change(next, announcement = "") {
+    state = next;
+    editing = false;
+    render();
+    ui.status.textContent = announcement;
+  }
+
+  root.querySelector(".dg-mode").addEventListener("click", event => {
+    const button = event.target.closest("[data-mode]");
+    if (!button || button.dataset.mode === mode) return;
+    mode = button.dataset.mode;
+    change(mode === "gymkit" ? "phoneDetected" : "find");
+  });
+  root.querySelector(".dg-states").addEventListener("click", event => {
+    const button = event.target.closest("[data-state]");
+    if (!button) return;
+    change(button.dataset.state === "missing" && manualFloors !== null ? "manual" : button.dataset.state);
+  });
+  ui.primary.addEventListener("click", () => {
+    const next = states[state].next;
+    if (next) {
+      change(next, next === "phoneReady" ? "운동 기구의 시작 버튼을 눌러 주세요." : "운동을 선택해 주세요.");
+      if (ui.actions.hidden) {
+        root.querySelector('[data-state="phoneDetected"]').focus();
+      } else {
+        ui.primary.focus();
+      }
+    } else if (state === "pending") {
+      change("imported", "운동 기록을 불러왔어요.");
+      root.querySelector('[data-state="imported"]').focus();
+    } else if (state === "find" || state === "lost") {
+      change("live", "스텝밀 03에 연결됐어요.");
+      root.querySelector('[data-state="live"]').focus();
+    } else if (state === "missing" || state === "manual") {
+      editing = true;
+      ui.input.value = state === "manual" ? manualFloors : "";
+      render();
+      ui.input.focus();
+    }
+  });
+  ui.secondary.addEventListener("click", () => {
+    change("direct", "기구 없이 운동을 시작했어요.");
+    root.querySelector('[data-state="find"]').focus();
+  });
+  ui["watch-action"].addEventListener("click", () => {
+    change("live", "스텝밀 03에 연결됐어요.");
+    root.querySelector('[data-state="live"]').focus();
+  });
+  ui.cancel.addEventListener("click", () => {
+    change(state);
+    ui.primary.focus();
+  });
+  ui.form.addEventListener("submit", event => {
+    event.preventDefault();
+    manualFloors = ui.input.valueAsNumber;
+    change("manual", "층수를 저장했어요.");
+    ui.primary.focus();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

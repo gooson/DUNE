@@ -5,6 +5,7 @@ import WatchKit
 /// Layout adapts based on CardioMetricProfile (running shows pace, cycling shows speed).
 struct CardioMainMetricsPage: View {
     @Environment(WorkoutManager.self) private var workoutManager
+    @Environment(WatchConnectivityManager.self) private var connectivity
     @Environment(\.isLuminanceReduced) private var isLuminanceReduced
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -20,7 +21,7 @@ struct CardioMainMetricsPage: View {
 
                     // Distance + Pace/Speed (medium 2-col)
                     if workoutManager.isStairMachineWorkout {
-                        stairFloorMetrics
+                        stairFloorMetrics(now: context.date)
                     } else if workoutManager.supportsMachineLevel {
                         currentLevelRow
                     } else if profile.showsDistance {
@@ -172,16 +173,20 @@ struct CardioMainMetricsPage: View {
 
     // MARK: - Machine Level
 
-    private var stairFloorMetrics: some View {
+    private func stairFloorMetrics(now: Date) -> some View {
+        let machine = fixtureFitnessMachineWorkout(at: now)
+            ?? connectivity.fitnessMachineWorkout(for: workoutManager.startDate, at: now)
         let layout = dynamicTypeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(spacing: DS.Spacing.xs))
             : AnyLayout(HStackLayout(spacing: DS.Spacing.sm))
         return VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
             layout {
-                stairFloorMetric
+                stairFloorMetric(machine: machine)
                 if workoutManager.supportsMachineLevel { currentLevelRow }
             }
-            if case .estimated = workoutManager.stairMachineFloorCount {
+            if let machine {
+                fitnessMachineStatus(machine, now: now)
+            } else if case .estimated = workoutManager.stairMachineFloorCount {
                 Text("Watch steps · 16 per floor")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
@@ -189,10 +194,29 @@ struct CardioMainMetricsPage: View {
         }
     }
 
-    private var stairFloorMetric: some View {
+    private func fixtureFitnessMachineWorkout(at now: Date) -> WatchFitnessMachineWorkout? {
+#if DEBUG && targetEnvironment(simulator)
+        guard ProcessInfo.processInfo.arguments.contains("--ui-watch-ftms-disconnected"),
+              workoutManager.isStairMachineWorkout,
+              let startedAt = workoutManager.startDate else { return nil }
+        return WatchFitnessMachineWorkout(
+            startedAt: startedAt, updatedAt: now, state: .disconnected,
+            floorStatus: .last, floors: 52
+        )
+#else
+        return nil
+#endif
+    }
+
+    private func stairFloorMetric(machine: WatchFitnessMachineWorkout?) -> some View {
         let count = workoutManager.stairMachineFloorCount
-        let title = count?.watchTitle ?? LocalizedStringKey("Floors Climbed")
-        let value = count?.watchValue ?? (workoutManager.canEstimateStairFloors
+        let title: LocalizedStringKey = machine == nil
+            ? (count?.watchTitle ?? LocalizedStringKey("Floors Climbed"))
+            : LocalizedStringKey("Machine floors")
+        let value = machine.map { snapshot in
+            snapshot.floors.map { $0.formatted(.number.precision(.fractionLength(0...1))) }
+                ?? String(localized: "Waiting for floors")
+        } ?? count?.watchValue ?? (workoutManager.canEstimateStairFloors
             ? String(localized: "Detecting steps") : String(localized: "No floors recorded"))
         return VStack(spacing: DS.Spacing.xxs) {
             Text(value)
@@ -211,6 +235,50 @@ struct CardioMainMetricsPage: View {
         .accessibilityIdentifier("watch-cardio-stair-floor-count")
         .frame(maxWidth: .infinity, minHeight: 32)
         .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.md))
+    }
+
+    private func fitnessMachineStatus(_ machine: WatchFitnessMachineWorkout, now: Date) -> some View {
+        let isStale = now.timeIntervalSince(machine.updatedAt) > WatchFitnessMachineWorkout.freshnessInterval
+        let showReconnect = machine.state == .disconnected || machine.state == .unavailable || isStale
+        return HStack(spacing: DS.Spacing.xs) {
+            VStack(alignment: .leading, spacing: 1) {
+                if isStale {
+                    Text("Machine updates paused")
+                } else {
+                    switch machine.state {
+                    case .connecting: Text("Connecting to machine")
+                    case .connected:
+                        switch machine.displayFloorStatus(at: now) {
+                        case .current: Text("Machine connected")
+                        case .last: Text("Last machine value")
+                        case .awaiting: Text("Waiting for machine")
+                        }
+                    case .disconnected: Text("Link lost")
+                    case .unavailable: Text("Machine unavailable")
+                    }
+                }
+                if machine.floors != nil,
+                   machine.displayFloorStatus(at: now) == .last,
+                   (machine.state != .connected || isStale) {
+                    Text("Last machine value")
+                }
+            }
+            .font(.caption2)
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("watch-machine-connection-status")
+
+            if showReconnect {
+                Button("Reconnect") {
+                    connectivity.reconnectFitnessMachine(for: machine.startedAt)
+                }
+                .font(.caption2)
+                .buttonStyle(.bordered)
+                .accessibilityIdentifier("watch-machine-reconnect")
+            }
+        }
     }
 
     private var currentLevelRow: some View {
