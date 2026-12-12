@@ -188,7 +188,7 @@ final class PersonalRecordStore: @unchecked Sendable {
         defer { Self.mutationLock.unlock() }
         var state = loadRewardState()
         func unchanged() -> WorkoutRewardOutcome {
-            WorkoutRewardOutcome(events: [], representativeEvent: nil, summary: summary(from: state))
+            WorkoutRewardOutcome(events: [], representativeEvent: nil, unlockedBadges: [], summary: summary(from: state))
         }
         let milestone = workout.activityType.milestoneAchievement(
             distanceMeters: workout.distance,
@@ -210,6 +210,7 @@ final class PersonalRecordStore: @unchecked Sendable {
                                         newPRTypes: Array(credited.union(requested)))
 
         var newEvents: [WorkoutRewardEvent] = []
+        var unlockedBadges: [WorkoutBadgeAward] = []
         var sessionPoints = 0
         let eventDate = workout.date
 
@@ -240,6 +241,7 @@ final class PersonalRecordStore: @unchecked Sendable {
                 let badgeKey = "milestone-\(activityKey)-\(milestone.key)"
                 if !state.unlockedBadges.contains(badgeKey) {
                     state.unlockedBadges.append(badgeKey)
+                    unlockedBadges.append(.init(activityType: workout.activityType, kind: .milestone(milestone)))
                     newEvents.append(
                         WorkoutRewardEvent(
                             id: "badge-\(workout.id)-\(badgeKey)",
@@ -285,6 +287,12 @@ final class PersonalRecordStore: @unchecked Sendable {
                 if !state.unlockedBadges.contains(badgeKey) {
                     state.unlockedBadges.append(badgeKey)
                     unlockedPRBadgeCount += 1
+                    let recordValue = PersonalRecordService.recordValue(for: type, from: workout)
+                    let validValue = recordValue.flatMap { $0.isFinite && $0 > 0 ? $0 : nil }
+                    unlockedBadges.append(.init(
+                        activityType: workout.activityType,
+                        kind: .personalRecord(type, value: validValue)
+                    ))
                 }
             }
 
@@ -355,6 +363,7 @@ final class PersonalRecordStore: @unchecked Sendable {
         return WorkoutRewardOutcome(
             events: newEvents,
             representativeEvent: selectRepresentativeEvent(from: newEvents),
+            unlockedBadges: unlockedBadges,
             summary: summary(from: state)
         )
     }
