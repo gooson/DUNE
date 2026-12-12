@@ -89,6 +89,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-12-12 [GymKit 실제 화면](actual/gymkit-2026-12-12/index.html)에 iPhone·iPad·Watch와 전용 Duo의 접힘·펼침 캡처를 보존했다. 운동 메뉴, 연결 안내, W28의 GymKit 출처 표시 여부를 합성 운동 기록으로 확인했다. Duo의 활성 패널을 검사 전후에 확인했고, 펼침은 내부 패널에서 직접 캡처했다.
+
 2026-12-12 [붉은 호흡 실제 화면 64장](actual/red-breath-2026-12-12/index.html)을 등록했다. iPhone, iPad, Duo 접힘, Duo 펼침, Watch 46mm, Watch 40mm, WidgetKit에서 전용 시뮬레이터로 촬영한 화면과 출처를 남겼다.
 
 2026-12-12 [Watch 세트 휴식 시간 조절](actual/watch-rest-adjustment-2026-12-12/index.html)의 40mm·46mm 한국어 기본 글씨 화면을 등록했다. 실제 세트 완료 후 +30초 탭, 길게 누르기, ±10초 조절, 카운트다운 지속과 만료 후 다음 세트 진입을 확인했다. S09 기본, S18 조절 행과 S10·S16 RPE 캡처를 갱신했다.
