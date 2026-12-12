@@ -23,7 +23,7 @@ struct LargeWidgetView: View {
                                     .font(.headline)
                                 Text(focus.statusLabel)
                                     .font(.subheadline)
-                                    .foregroundStyle(WidgetDS.themeAccent)
+                                    .foregroundStyle(focus.focusStatusColor)
                             }
                             Spacer()
                             WidgetScoreNumber(score: focus.score, size: 58)

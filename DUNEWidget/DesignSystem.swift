@@ -19,6 +19,8 @@ enum WidgetDS {
         themeRawValue == "desertWarm"
     }
 
+    static var isRedBreath: Bool { themeRawValue == "redBreath" }
+
     /// The main app mirrors its theme into the shared App Group for widget rendering.
     static var themeAccent: SwiftUI.Color {
         let assetName: String
@@ -173,9 +175,9 @@ enum WidgetDS {
 
 private struct WidgetSurfaceModifier: ViewModifier {
     func body(content: Content) -> some View {
-        if WidgetDS.isDesertWarm {
+        if WidgetDS.isDesertWarm || WidgetDS.isRedBreath {
             content.containerBackground(for: .widget) {
-                WidgetDS.Color.warmSurface
+                WidgetDS.Color.paper
             }
         } else {
             content.containerBackground(.fill.tertiary, for: .widget)
