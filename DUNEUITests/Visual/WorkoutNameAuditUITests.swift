@@ -58,6 +58,7 @@ final class WorkoutNameAuditUITests: ActivityExerciseSeededUITestBaseCase {
         XCTAssertTrue(floorCount.label.contains("층수 기록 없음"))
         XCTAssertFalse(element("cardio-detail-stair-floor-edit").exists)
         capture("W28 machine floors unavailable")
+        VisualAudit.capture("W28 machine floors unavailable")
     }
 
     func testManualGenericCodeIsNotRepeatedBelowLocalizedName() {

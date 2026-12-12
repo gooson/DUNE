@@ -145,6 +145,7 @@ final class CardioWorkoutDetailUITests: ActivityExerciseSeededUITestBaseCase {
         try reveal(floorCount, in: detailScroll, maxSwipes: 8)
         XCTAssertTrue(floorCount.label.contains("80"), "Expected 80 estimated floors: \(floorCount.label)")
         addScreenshotAttachment(named: "W27-stairs-floor-estimate")
+        VisualAudit.capture("W27 stairs floor estimate")
 
         try tapVisible("cardio-detail-stair-floor-edit")
         let input = app.textFields["cardio-stair-floor-input"].firstMatch
@@ -152,6 +153,7 @@ final class CardioWorkoutDetailUITests: ActivityExerciseSeededUITestBaseCase {
         input.tap()
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
         addScreenshotAttachment(named: "W27-stairs-floor-editor")
+        VisualAudit.capture("W27 stairs floor editor")
         let existing = input.value as? String ?? ""
         input.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: existing.count) + "82")
         try tapVisible("cardio-stair-floor-save")
@@ -159,6 +161,7 @@ final class CardioWorkoutDetailUITests: ActivityExerciseSeededUITestBaseCase {
         XCTAssertTrue(floorCount.waitForExistence(timeout: 5))
         XCTAssertTrue(floorCount.label.contains("82"), "Expected corrected 82 floors: \(floorCount.label)")
         addScreenshotAttachment(named: "W27-stairs-floor-corrected")
+        VisualAudit.capture("W27 stairs floor corrected")
     }
 
     private func openWorkout(_ workout: String, detail: String = "healthkit-workout-detail-screen") throws {
