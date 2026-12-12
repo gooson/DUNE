@@ -456,8 +456,8 @@ private struct TodayEnergyRecordLinks {
                         Text("Daily Sleep Total")
                     case .workout(let workout, _):
                         Text(workout.displayName)
-                        if let end = workout.workout?.endedAt, end > workout.date {
-                            TodayEnergyView.dateRange(DateInterval(start: workout.date, end: end))
+                        if let observation = TodayEnergyObservation(row: row), observation.end > observation.start {
+                            TodayEnergyView.dateRange(DateInterval(start: observation.start, end: observation.end))
                         } else {
                             Text(workout.date, format: .dateTime.hour().minute())
                                 .font(.caption)

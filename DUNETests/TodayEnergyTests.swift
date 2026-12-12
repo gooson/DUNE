@@ -6,6 +6,23 @@ import Testing
 struct TodayEnergyTests {
     private var utc: Calendar { calendar(in: "UTC") }
 
+    @MainActor
+    @Test("A local timed workout continues across the displayed opening boundary")
+    func localWorkoutOverlap() throws {
+        let nextDay = date(2026, 12, 13, 14, in: utc)
+        let window = try #require(TodayEnergyWindow(day: nextDay, now: nextDay, calendar: utc))
+        let start = window.interval.start.addingTimeInterval(-600)
+        let record = ExerciseRecord(date: start, exerciseType: "Walking", duration: 1200)
+        let item = WorkoutCalendarActuals.Item(id: "local", date: start, record: record,
+                                               workout: nil, linkedRecordIDs: [record.id])
+        let row = TodayTimeline.Row(id: "workout-local", time: start,
+                                    record: .workout(item, linkedToPlan: false))
+        let observation = try #require(TodayEnergyObservation(row: row))
+
+        #expect(observation.end == window.interval.start.addingTimeInterval(600))
+        #expect(window.contains(start: observation.start, end: observation.end))
+    }
+
     @Test("A past day spans the previous 22:00 through the next midnight")
     func completeDay() throws {
         let day = date(2026, 12, 10, 15, in: utc)

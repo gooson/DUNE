@@ -17,7 +17,14 @@ struct TodayEnergyObservation: Identifiable {
             isSleep = true
         case .workout(let item, _):
             start = item.date
-            end = item.workout?.endedAt.flatMap { $0 >= item.date ? $0 : nil } ?? item.date
+            if let recordedEnd = item.workout?.endedAt,
+               recordedEnd.timeIntervalSinceReferenceDate.isFinite, recordedEnd >= item.date {
+                end = recordedEnd
+            } else if item.workout == nil, let duration = item.record?.duration, (0...86_400).contains(duration) {
+                end = item.date.addingTimeInterval(duration)
+            } else {
+                end = item.date
+            }
             isSleep = false
         case .sleepTotal, .habit, .plan:
             return nil
