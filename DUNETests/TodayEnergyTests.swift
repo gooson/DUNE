@@ -3,7 +3,7 @@ import Testing
 @testable import DUNE
 
 @Suite("TodayEnergyWindow")
-struct TodayEnergyWindowTests {
+struct TodayEnergyTests {
     private var utc: Calendar { calendar(in: "UTC") }
 
     @Test("A past day spans the previous 22:00 through the next midnight")
