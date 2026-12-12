@@ -2008,6 +2008,11 @@ final class WorkoutManager: NSObject {
         startStairExitMonitoringIfNeeded()
 
 #if DEBUG && targetEnvironment(simulator)
+        if ProcessInfo.processInfo.arguments.contains("--ui-watch-stair-floor-estimate"),
+           isStairMachineWorkout {
+            steps = 1_280
+            stairStepCounter.update(total: 1_280)
+        }
         if ProcessInfo.processInfo.arguments.contains("--ui-watch-stair-exit-regression"),
            case .cardio(let activityType, _) = workoutMode,
            activityType.isStairBased {

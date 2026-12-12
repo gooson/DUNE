@@ -172,6 +172,48 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         addScreenshotAttachment(named: "watch-design-map-C10")
     }
 
+    func testStairFloorEstimateAppearsDuringWorkoutAndInSummary() throws {
+        startStairZoneWorkout(arguments: ["--ui-watch-stair-floor-estimate"])
+
+        let liveCount = app.descendants(matching: .any)["watch-cardio-stair-floor-count"].firstMatch
+        for _ in 0..<3 where !liveCount.exists { app.swipeLeft() }
+        XCTAssertTrue(liveCount.waitForExistence(timeout: 5))
+        XCTAssertTrue(accessibleMetricText(liveCount).contains("80"),
+                      "1280 steps should estimate 80 floors: \(accessibleMetricText(liveCount))")
+        addScreenshotAttachment(named: "watch-stair-floor-live-estimate")
+
+        for _ in 0..<4 { app.swipeRight() }
+        XCTAssertTrue(tapElement(WatchAXID.sessionControlsEndButton))
+        let endConfirm = app.buttons.matching(
+            NSPredicate(format: "label IN %@", ["End Workout", "운동 종료", "ワークアウトを終了"])
+        ).firstMatch
+        XCTAssertTrue(endConfirm.waitForExistence(timeout: 5))
+        endConfirm.tap()
+        if elementExists(WatchAXID.sessionSummaryEffortSheet, timeout: 5) {
+            XCTAssertTrue(tapElement(WatchAXID.sessionSummaryEffortDoneButton))
+        }
+        XCTAssertTrue(elementExists(WatchAXID.sessionSummaryScreen, timeout: 8))
+
+        let summaryCount = app.descendants(matching: .any)["watch-summary-stair-floor-count"].firstMatch
+        for _ in 0..<5 where !(summaryCount.exists && summaryCount.isHittable) { app.swipeUp() }
+        XCTAssertTrue(summaryCount.exists && summaryCount.isHittable)
+        XCTAssertTrue(accessibleMetricText(summaryCount).contains("80"),
+                      "Summary should retain 80 estimated floors: \(accessibleMetricText(summaryCount))")
+        addScreenshotAttachment(named: "watch-stair-floor-summary-estimate")
+
+        let saveStatus = app.staticTexts[WatchAXID.sessionSummarySaveStatus].firstMatch
+        let saved = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "label IN %@", ["Saved", "저장됨", "保存済み"]),
+            object: saveStatus
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [saved], timeout: 15), .completed)
+        let edit = app.buttons["watch-summary-stair-floor-edit"].firstMatch
+        XCTAssertTrue(edit.waitForExistence(timeout: 5))
+        edit.tap()
+        XCTAssertTrue(elementExists("watch-stair-floor-input", timeout: 5))
+        addScreenshotAttachment(named: "watch-stair-floor-editor")
+    }
+
     func testCardioAlertDoesNotPauseElapsedTime() throws {
         launchApp(with: LaunchConfiguration(
             scenario: .responsiveLayout,

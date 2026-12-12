@@ -964,7 +964,10 @@ struct DUNEApp: App {
     @MainActor
     @discardableResult
     private static func applyWatchStairFloors(_ update: WatchWorkoutUpdate, to record: ExerciseRecord) -> Bool {
-        guard update.exerciseID == WorkoutActivityType.stairClimbing.rawValue,
+        let machineID = WorkoutActivityType.stairClimbing.rawValue
+        let recordType = record.exerciseDefinitionID ?? record.exerciseType
+        guard update.exerciseID == machineID,
+              recordType == machineID || recordType == "stair-climber" || recordType == WorkoutActivityType.stairClimbing.typeName,
               let cardio = update.cardio else { return false }
         if record.stairFloorEstimate == nil {
             record.stairFloorEstimate = StairMachineFloorCount.validEstimate(cardio.stairFloorEstimate)

@@ -18,7 +18,12 @@ struct CardioMainMetricsPage: View {
                     elapsedTimeDisplay(now: context.date)
 
                     // Distance + Pace/Speed (medium 2-col)
-                    if workoutManager.supportsMachineLevel {
+                    if workoutManager.isStairMachineWorkout {
+                        HStack(spacing: DS.Spacing.sm) {
+                            stairFloorMetric
+                            if workoutManager.supportsMachineLevel { currentLevelRow }
+                        }
+                    } else if workoutManager.supportsMachineLevel {
                         currentLevelRow
                     } else if profile.showsDistance {
                         distanceRow
@@ -168,6 +173,22 @@ struct CardioMainMetricsPage: View {
     }
 
     // MARK: - Machine Level
+
+    private var stairFloorMetric: some View {
+        let count = workoutManager.stairMachineFloorCount
+        return VStack(spacing: DS.Spacing.xxs) {
+            Text(count?.watchValue ?? String(localized: "Detecting steps"))
+                .font(DS.Typography.secondaryMetric)
+                .lineLimit(1)
+                .minimumScaleFactor(0.65)
+                .accessibilityIdentifier("watch-cardio-stair-floor-count")
+            Text(count?.watchTitle ?? LocalizedStringKey("Floors Climbed"))
+                .font(DS.Typography.metricLabel)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, minHeight: 32)
+        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.md))
+    }
 
     private var currentLevelRow: some View {
         HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.xs) {

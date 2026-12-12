@@ -33,6 +33,9 @@ struct SessionSummaryView: View {
     @State private var lastEffortHapticDate: Date = .distantPast
     @State private var showEffortInput = false
     @State private var showInclineHistory = false
+    @State private var showStairFloorInput = false
+    @State private var stairFloorText = ""
+    @State private var stairFloorSaveFailed = false
     @State private var didPresentEffortInput = false
     @State private var effortInputAutoCloseTask: Task<Void, Never>?
     @AccessibilityFocusState private var isSaveErrorFocused: Bool
@@ -116,6 +119,10 @@ struct SessionSummaryView: View {
                         .accessibilityIdentifier("watch-summary-retry-plan")
                 }
 
+                if workoutManager.isStairMachineWorkout {
+                    stairFloorSummary
+                }
+
                 // Stats grid
                 statsGrid
 
@@ -188,6 +195,24 @@ struct SessionSummaryView: View {
         .navigationBarBackButtonHidden()
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.sessionSummaryScreen)
+        .sheet(isPresented: $showStairFloorInput) {
+            VStack(spacing: DS.Spacing.sm) {
+                Text("Console Floors")
+                    .font(DS.Typography.tileTitle)
+                TextField("Floors Climbed", text: $stairFloorText)
+                    .accessibilityIdentifier("watch-stair-floor-input")
+                if stairFloorSaveFailed {
+                    Text("Could not save floors")
+                        .font(.caption2)
+                        .foregroundStyle(DS.Color.negative)
+                }
+                Button("Save") { saveStairFloorCorrection() }
+                    .disabled(stairFloorInput == nil)
+                    .accessibilityIdentifier("watch-stair-floor-save")
+                Button("Cancel") { showStairFloorInput = false }
+            }
+            .padding(.horizontal, DS.Spacing.sm)
+        }
         .sheet(isPresented: $showInclineHistory) {
             if let incline = workoutManager.treadmillIncline {
                 ScrollView {
@@ -287,11 +312,13 @@ struct SessionSummaryView: View {
                 if workoutManager.supportsMachineLevel {
                     statItem(title: "Avg Level", value: workoutManager.formattedAverageMachineLevel)
                     statItem(title: "Max Level", value: workoutManager.formattedMaxMachineLevel)
-                    if isStairMode {
+                    if isStairMode && !workoutManager.isStairMachineWorkout {
                         statItem(title: "Floors Climbed", value: formattedFloors)
                     }
                 } else if isStairMode {
-                    statItem(title: "Floors Climbed", value: formattedFloors)
+                    if !workoutManager.isStairMachineWorkout {
+                        statItem(title: "Floors Climbed", value: formattedFloors)
+                    }
                 } else {
                     statItem(title: "Distance", value: formattedDistance)
                     statItem(title: "Avg Pace", value: workoutManager.formattedPace)
@@ -322,6 +349,64 @@ struct SessionSummaryView: View {
     private var isStairMode: Bool {
         guard case .cardio(let type, _) = workoutManager.workoutMode else { return false }
         return type.isStairBased
+    }
+
+    private var stairFloorSummary: some View {
+        let correction = savedRecords.first?.stairFloorCorrection
+        let count = StairMachineFloorCount.resolve(
+            measured: workoutManager.floorsClimbed,
+            estimate: workoutManager.stairFloorEstimate,
+            correction: correction
+        )
+        return VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+            HStack {
+                Text(count?.watchTitle ?? LocalizedStringKey("Floors Climbed"))
+                    .font(DS.Typography.metricLabel)
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Text(count?.watchValue ?? String(localized: "No floors recorded"))
+                    .font(DS.Typography.secondaryMetric)
+                    .accessibilityIdentifier("watch-summary-stair-floor-count")
+            }
+            if case .estimated = count {
+                Text("Watch steps · 16 per floor")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+            if hasSaved, savedRecords.count == 1 {
+                Button {
+                    stairFloorText = correction.map { String($0.floors) } ?? ""
+                    stairFloorSaveFailed = false
+                    showStairFloorInput = true
+                } label: {
+                    Text(count == nil ? LocalizedStringKey("Enter Floors") : LocalizedStringKey("Edit Floors"))
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .buttonStyle(.bordered)
+                .accessibilityIdentifier("watch-summary-stair-floor-edit")
+            }
+        }
+    }
+
+    private var stairFloorInput: Int? {
+        guard let value = Int(stairFloorText.trimmingCharacters(in: .whitespacesAndNewlines)),
+              (1...9_999).contains(value) else { return nil }
+        return value
+    }
+
+    private func saveStairFloorCorrection() {
+        guard let value = stairFloorInput, let record = savedRecords.first else { return }
+        let previous = record.stairFloorCorrection
+        record.stairFloorCorrection = StairMachineFloorCorrection(floors: value, editedAt: .now)
+        do {
+            try WatchConnectivityManager.shared.queueWorkoutCompletion(recordID: record.id, includesEffortEdit: false)
+            try modelContext.save()
+            WatchConnectivityManager.shared.flushWorkoutCompletions()
+            showStairFloorInput = false
+        } catch {
+            record.stairFloorCorrection = previous
+            stairFloorSaveFailed = true
+        }
     }
 
     private var formattedDistance: String {
@@ -804,6 +889,7 @@ struct SessionSummaryView: View {
             rpe: effort,
             autoIntensityRaw: workoutManager.cardioMachineAutoIntensityRaw
         )
+        record.stairFloorEstimate = workoutManager.stairFloorEstimate
         modelContext.insert(record)
         if let place = workoutManager.completedPlace, case let .cardio(_, isOutdoor) = workoutManager.workoutMode {
             let location = WorkoutLocationRecord(
@@ -1085,5 +1171,24 @@ extension Double {
     /// Formats weight with 1 decimal and thousand separator (e.g. "1,234.5").
     var formattedWeight: String {
         WatchFormatterCache.weightFormatter.string(from: NSNumber(value: self)) ?? String(format: "%.1f", self)
+    }
+}
+
+extension StairMachineFloorCount {
+    var watchTitle: LocalizedStringKey {
+        switch self {
+        case .measured: "Floors Climbed"
+        case .estimated: "Estimated Floors"
+        case .console: "Console Floors"
+        }
+    }
+
+    var watchValue: String {
+        switch self {
+        case .measured(let value): Int(value).formattedWithSeparator
+        case .estimated(0): String(localized: "Below One Floor")
+        case .estimated(let value): "≈\(value.formattedWithSeparator)"
+        case .console(let value): value.formattedWithSeparator
+        }
     }
 }
