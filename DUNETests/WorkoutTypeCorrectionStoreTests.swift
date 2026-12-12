@@ -14,6 +14,20 @@ final class ImportedStairFloorCorrectionStoreTests: XCTestCase {
         )
     }
 
+    func testConfirmedGymKitMeasurementAlsoWinsForLinkedDUNERecord() {
+        let correction = StairMachineFloorCorrection(floors: 42, editedAt: .now)
+        XCTAssertEqual(
+            ImportedStairFloorCorrectionStore.displayCount(confirmedHealthKitFloors: 40, measured: 40,
+                                                          estimate: 38, correction: correction, hasLinkedRecord: true),
+            .measured(40)
+        )
+        XCTAssertEqual(
+            ImportedStairFloorCorrectionStore.displayCount(measured: 40, correction: correction,
+                                                          hasLinkedRecord: true),
+            .console(42)
+        )
+    }
+
     func testPersistsOnlyTheSpecifiedHealthKitWorkoutUUID() {
         let defaults = UserDefaults(suiteName: "ImportedStairFloorCorrectionStoreTests")!
         defaults.removePersistentDomain(forName: "ImportedStairFloorCorrectionStoreTests")

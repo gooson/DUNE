@@ -241,7 +241,7 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
 
         let status = app.descendants(matching: .any)["watch-machine-connection-status"].firstMatch
         XCTAssertTrue(status.waitForExistence(timeout: 5))
-        XCTAssertTrue(status.label.contains("Disconnected"))
+        XCTAssertTrue(status.label.contains("Link lost"))
         XCTAssertTrue(status.label.contains("Last machine value"))
         XCTAssertTrue(app.buttons["watch-machine-reconnect"].firstMatch.exists)
 

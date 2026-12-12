@@ -94,6 +94,21 @@ struct FitnessMachineServiceTests {
         #expect(service.lastFloors?.isCurrent == true)
     }
 
+    @Test("Only recent live floors from the current equipment session can be saved")
+    func staleFloorsAreNotSaved() {
+        let service = FitnessMachineService(scriptedFixture: true)
+        let session = UUID()
+        service.startScanning()
+        service.connect(to: FitnessMachineService.fixtureDeviceID)
+        service.startSession(id: session)
+        service.simulateFloors(14)
+        #expect(service.lastFloors?.currentFloorCount(for: session, at: .now) == 4)
+        #expect(service.lastFloors?.currentFloorCount(for: UUID(), at: .now) == nil)
+        #expect(service.lastFloors?.currentFloorCount(for: session, at: Date().addingTimeInterval(11)) == nil)
+        service.simulateDisconnect()
+        #expect(service.lastFloors?.currentFloorCount(for: session, at: .now) == nil)
+    }
+
     @Test("Stopping workout removes the prior session's measurement")
     func stopClearsReading() {
         let service = FitnessMachineService(scriptedFixture: true)

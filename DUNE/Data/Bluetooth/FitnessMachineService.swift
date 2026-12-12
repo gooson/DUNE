@@ -24,6 +24,12 @@ struct FitnessMachineFloorReading: Equatable, Sendable {
     let floors: Int
     let receivedAt: Date
     let isCurrent: Bool
+
+    func currentFloorCount(for session: UUID, at date: Date) -> Int? {
+        let age = date.timeIntervalSince(receivedAt)
+        guard sessionID == session, isCurrent, (0...10).contains(age) else { return nil }
+        return floors
+    }
 }
 
 /// User-initiated, read-only FTMS connection. Hold one instance for the workout flow.
@@ -249,6 +255,9 @@ final class FitnessMachineService: NSObject, FitnessMachineConnecting {
             connectionState = .disconnected
             return
         }
+        if peripheral.state == .connected || peripheral.state == .connecting {
+            central.cancelPeripheralConnection(peripheral)
+        }
         guard reconnectAttempts < 3 else {
             connectionState = .failed
             return
@@ -261,6 +270,10 @@ final class FitnessMachineService: NSObject, FitnessMachineConnecting {
             try? await Task.sleep(for: .seconds(delay))
             guard !Task.isCancelled, let self, self.wantsConnection else { return }
             self.retryTask = nil
+            guard peripheral.state == .disconnected else {
+                self.handleConnectionLoss()
+                return
+            }
             self.beginConnection(peripheral, reconnecting: true)
         }
     }

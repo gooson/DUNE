@@ -85,6 +85,11 @@ struct CardioSessionView: View {
         ) {
             Button(String(localized: "End Workout"), role: .destructive) {
                 Task {
+                    if let fitnessMachine {
+                        viewModel.recordFitnessMachineFloors(
+                            fitnessMachine.lastFloors?.currentFloorCount(for: equipmentSessionID, at: .now)
+                        )
+                    }
                     await viewModel.end()
                     fitnessMachine?.stopSession()
                     fitnessMachine?.disconnect()
@@ -110,10 +115,7 @@ struct CardioSessionView: View {
                 fitnessMachine?.startSession(id: equipmentSessionID)
             }
         }
-        .onChange(of: fitnessMachine?.lastFloors) { _, reading in
-            guard let reading, reading.sessionID == equipmentSessionID else { return }
-            viewModel.recordFitnessMachineFloors(reading.floors)
-        }
+
         .onDisappear {
             fitnessMachine?.stopSession()
             fitnessMachine?.disconnect()

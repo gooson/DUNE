@@ -83,11 +83,18 @@ final class ImportedStairFloorCorrectionStore: @unchecked Sendable {
         self.userDefaults = userDefaults
     }
 
-    static func displayCount(measured: Double?, correction: StairMachineFloorCorrection?) -> StairMachineFloorCount? {
-        StairMachineFloorCount.resolve(
+    static func displayCount(
+        confirmedHealthKitFloors: Double? = nil,
+        measured: Double?, estimate: Int? = nil,
+        correction: StairMachineFloorCorrection?, hasLinkedRecord: Bool = false
+    ) -> StairMachineFloorCount? {
+        if let measured = StairMachineFloorCount.validMeasurement(confirmedHealthKitFloors) {
+            return .measured(measured)
+        }
+        return StairMachineFloorCount.resolve(
             measured: measured,
-            estimate: nil,
-            correction: StairMachineFloorCount.validMeasurement(measured) == nil ? correction : nil
+            estimate: estimate,
+            correction: hasLinkedRecord || StairMachineFloorCount.validMeasurement(measured) == nil ? correction : nil
         )
     }
 

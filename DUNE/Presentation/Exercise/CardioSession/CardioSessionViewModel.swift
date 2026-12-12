@@ -59,9 +59,9 @@ final class CardioSessionViewModel {
     private(set) var floorsAscended: Double = 0
     private var machineReportedFloors: Int?
 
-    func recordFitnessMachineFloors(_ floors: Int) {
-        guard activityType == .stairClimbing, completedAt == nil, (0..<20_000).contains(floors) else { return }
-        machineReportedFloors = floors
+    func recordFitnessMachineFloors(_ floors: Int?) {
+        guard activityType == .stairClimbing, completedAt == nil else { return }
+        machineReportedFloors = floors.flatMap { (0..<20_000).contains($0) ? $0 : nil }
     }
     private(set) var currentMachineLevel: Int?
     private(set) var averageMachineLevel: Double?

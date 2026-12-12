@@ -253,7 +253,7 @@ struct CardioMainMetricsPage: View {
                         case .last: Text("Last machine value")
                         case .awaiting: Text("Waiting for machine")
                         }
-                    case .disconnected: Text("Disconnected")
+                    case .disconnected: Text("Link lost")
                     case .unavailable: Text("Machine unavailable")
                     }
                 }

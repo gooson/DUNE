@@ -51,8 +51,8 @@ struct FitnessMachineWatchWorkoutView: View {
         while !Task.isCancelled {
             if let current = mirror.stairWorkoutSnapshot,
                let watchStart = connection.watchWorkoutStartedAt,
-               abs(watchStart.timeIntervalSince(current.startedAt)) < 1 {
-                if let activeStart, watchStart != activeStart {
+               WatchFitnessMachineWorkout.isSameSession(watchStart, current.startedAt) {
+                if let activeStart, !WatchFitnessMachineWorkout.isSameSession(watchStart, activeStart) {
                     break
                 }
                 if activeStart == nil {

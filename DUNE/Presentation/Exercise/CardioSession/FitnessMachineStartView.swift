@@ -34,6 +34,8 @@ struct FitnessMachineStartView: View {
                         }
                     }
                     .accessibilityLabel(Text(device.name))
+                    .accessibilityValue(equipment.selectedDevice?.id == device.id
+                                        ? Text(stateTitle) : Text(verbatim: ""))
                     .accessibilityIdentifier("fitness-machine-device")
                 }
                 if equipment.connectionState != .connected {
@@ -58,6 +60,7 @@ struct FitnessMachineStartView: View {
             }
         }
         .navigationTitle("Bluetooth Equipment")
+        .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("fitness-machine-start-screen")
         .onAppear {
             if destination == nil && equipment.connectionState == .idle {
