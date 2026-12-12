@@ -35,12 +35,15 @@ struct CumulativeStressDayEvidence: View {
                             row("HRV", value: Text("\(hrv.value.formattedWithSeparator()) ms"))
                                 .accessibilityIdentifier("stress-day-evidence-hrv")
                             row("Measured At", value: Text(hrv.start, format: .dateTime.hour().minute()))
+                                .accessibilityIdentifier("stress-day-evidence-measured")
                             row("Source App", value: sourceText(hrv.source))
+                                .accessibilityIdentifier("stress-day-evidence-source")
                             row("Measurement Device", value: sourceText(hrv.device))
                                 .accessibilityIdentifier("stress-day-evidence-device")
                             row("Received At", value: hrv.receivedAt.map {
                                 Text($0, format: .dateTime.month(.abbreviated).day().hour().minute())
                             } ?? Text("Not Available"))
+                            .accessibilityIdentifier("stress-day-evidence-received")
                         } else {
                             row("HRV", value: Text(hrvStatus))
                                 .accessibilityIdentifier("stress-day-evidence-hrv")

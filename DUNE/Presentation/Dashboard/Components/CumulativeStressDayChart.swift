@@ -18,6 +18,20 @@ struct CumulativeStressDayChart: View {
         let laneBase = domain.lowerBound - laneSize
         let visibleWorkouts = day.workouts(overlapping: interval)
 
+        VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+            Text("Points")
+                .font(.caption2)
+                .foregroundStyle(DS.Color.textSecondary)
+                .accessibilityHidden(true)
+            chart(domain: domain, laneSize: laneSize, laneBase: laneBase, visibleWorkouts: visibleWorkouts)
+                .frame(height: height)
+        }
+    }
+
+    private func chart(
+        domain: ClosedRange<Double>, laneSize: Double, laneBase: Double,
+        visibleWorkouts: [CumulativeStressDay.Workout]
+    ) -> some View {
         Chart {
             bar(interval, from: laneBase, to: laneBase + laneSize * 0.65)
                 .foregroundStyle(.primary.opacity(0.06))
@@ -59,9 +73,18 @@ struct CumulativeStressDayChart: View {
             }
         }
         .chartYAxis {
-            AxisMarks(position: .leading, values: yTicks(domain)) {
-                AxisGridLine()
-                AxisValueLabel()
+            AxisMarks(position: .leading, values: yTicks(domain) + [laneBase + laneSize * 0.325]) { tick in
+                if let value = tick.as(Double.self), value < domain.lowerBound {
+                    AxisValueLabel {
+                        Image(systemName: "figure.walk")
+                            .font(.caption2)
+                            .foregroundStyle(DS.Color.activity)
+                            .accessibilityHidden(true)
+                    }
+                } else {
+                    AxisGridLine()
+                    AxisValueLabel()
+                }
             }
         }
         .chartOverlay { proxy in
@@ -74,7 +97,6 @@ struct CumulativeStressDayChart: View {
                 }
             }
         }
-        .frame(height: height)
     }
 
     private var xTicks: [Date] {
@@ -103,6 +125,16 @@ struct CumulativeStressDayChart: View {
         )
     }
 
+    private var windowStatus: LocalizedStringKey? {
+        guard !hours.contains(where: { $0.score != nil }) else { return nil }
+        if hours.allSatisfy(\.isFuture) { return "Upcoming Hours" }
+        switch day.scores {
+        case .loaded: return "No Saved Score"
+        case .unavailable: return "Saved Scores Unavailable"
+        case .failed: return "Saved Scores Could Not Load"
+        }
+    }
+
     private func plotOverlay(proxy: ChartProxy, frame: CGRect, domain: ClosedRange<Double>) -> some View {
         ZStack(alignment: .topLeading) {
             if day.scores.value != nil, let top = proxy.position(forY: domain.upperBound),
@@ -125,6 +157,16 @@ struct CumulativeStressDayChart: View {
                         .accessibilityHidden(true)
                     }
                 }
+            }
+            if let status = windowStatus {
+                Text(status)
+                    .font(.caption.weight(.medium))
+                    .multilineTextAlignment(.center)
+                    .padding(DS.Spacing.xs)
+                    .background(DS.Color.cardBackground, in: RoundedRectangle(cornerRadius: DS.Radius.sm))
+                    .frame(maxWidth: max(0, frame.width - 2 * DS.Spacing.sm))
+                    .position(x: frame.width / 2, y: frame.height * 0.39)
+                    .allowsHitTesting(false)
             }
             ChartUITestSurface(
                 identifier: "stress-day-chart",

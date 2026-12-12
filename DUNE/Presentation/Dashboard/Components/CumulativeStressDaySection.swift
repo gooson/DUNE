@@ -9,10 +9,12 @@ struct CumulativeStressDaySection: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.appTheme) private var theme
+    @Environment(\.scenePhase) private var scenePhase
     @State private var day: CumulativeStressDay?
     @State private var selectedIndex = 0
     @State private var page = 0
     @State private var reload = 0
+    @State private var loadedRequest: Int?
 
     var body: some View {
         Group {
@@ -38,8 +40,16 @@ struct CumulativeStressDaySection: View {
             }
         }
         .task(id: reload) {
-            guard day == nil || reload > 0 else { return }
+            let request = reload
+            guard loadedRequest != request else { return }
             await load()
+            if !Task.isCancelled { loadedRequest = request }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { reload += 1 }
+        }
+        .onReceive(NotificationCenter.default.mainThreadPublisher(for: .NSCalendarDayChanged)) { _ in
+            reload += 1
         }
     }
 
@@ -170,8 +180,10 @@ struct CumulativeStressDaySection: View {
                 }
                 if let latest = day.latest {
                     VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
-                        Text("Latest Saved Hour")
-                        if latest.id != hour.id {
+                        if latest.id == hour.id {
+                            Text("Most Recent Saved Score")
+                        } else {
+                            Text("Latest Saved Hour")
                             Text(verbatim: intervalLabel(latest.interval)).monospacedDigit()
                         }
                     }
@@ -279,7 +291,9 @@ struct CumulativeStressDaySection: View {
             day: interval, reference: now, calendar: clock, scores: scores, workouts: workouts, hrv: hrv
         )
         guard !Task.isCancelled else { return }
-        apply(data, select: day == nil ? nil : selectedIndex)
+        let previous = day.flatMap { $0.hours.indices.contains(selectedIndex) ? $0.hours[selectedIndex].id : nil }
+        let sameHour = data.hours.first { $0.id == previous }
+        apply(data, select: sameHour?.index)
     }
 
     private func apply(_ data: CumulativeStressDay, select: Int?) {
