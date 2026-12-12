@@ -64,7 +64,7 @@ final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
         assertRecordedRow("sleep")
         assertRecordedRow("rhr")
         assertRecordedRow("steps")
-        assertRow("vo2max", contains: "No readings")
+        assertRecordedRow("vo2max")
         VisualAudit.capture("H15 wellness record coverage forming")
 
         let sleep = row("sleep")
@@ -85,6 +85,10 @@ final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
         goBack()
         XCTAssertTrue(element("wellness-record-coverage-scroll").waitForExistence(timeout: 8))
         XCTAssertTrue(row("sleep").exists)
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-record-coverage-metric-vo2max", maxSwipes: 8))
+        row("vo2max").tap()
+        XCTAssertTrue(element("wellness-record-coverage-record-source").waitForExistence(timeout: 10))
+        XCTAssertTrue(element("wellness-record-coverage-record-source").label.contains("Apple Watch"))
     }
 
     func testPartialCoverageDistinguishesFailedAndAbsentMetrics() {

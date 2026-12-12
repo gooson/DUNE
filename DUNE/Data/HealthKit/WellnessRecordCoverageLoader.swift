@@ -31,13 +31,21 @@ enum WellnessRecordCoverageLoader {
         #if DEBUG
         let process = ProcessInfo.processInfo
         if process.arguments.contains("--uitesting"), let scenario = process.environment["DUNE_UI_VITAL_SOURCE"] {
-            if scenario == "coverage-partial", metric == .rhr { throw FixtureError.unavailable }
-            if metric == .steps || metric == .vo2max {
-                let days = metric == .steps ? window.days.suffix(4) : []
-                return days.map { .init(day: $0, measuredAt: $0, value: 6_400, sources: []) }
+            if scenario == "coverage-partial", metric == .rhr { throw QueryError.unavailable }
+            if metric == .steps {
+                return window.days.suffix(4).map {
+                    .init(day: $0, measuredAt: $0, value: 6_400, sources: [])
+                }
+            }
+            if metric == .vo2max {
+                guard scenario == "forming" else { return [] }
+                return [.init(day: window.lastDay, measuredAt: window.lastDay, value: 38.5,
+                              sources: ["Apple Watch · Apple Health"])]
             }
         }
         #endif
+        guard HealthKitManager.shared.isAvailable else { throw QueryError.unavailable }
+
         switch metric {
         case .sleep, .rhr:
             // The vital reader uses the reference date as both its inclusive last day
@@ -57,11 +65,13 @@ enum WellnessRecordCoverageLoader {
             return steps.map { .init(day: $0.date, measuredAt: $0.date, value: $0.sum, sources: []) }
         case .vo2max:
             let samples = try await VitalsQueryService(manager: .shared).fetchVO2MaxHistory(start: window.start, end: window.end)
-            return samples.map { .init(day: $0.date, measuredAt: $0.date, value: $0.value, sources: []) }
+            return samples.map { sample in
+                let source = [sample.deviceName, sample.sourceName].compactMap { $0 }.joined(separator: " · ")
+                return .init(day: sample.date, measuredAt: sample.date, value: sample.value,
+                             sources: source.isEmpty ? [] : [source])
+            }
         }
     }
 
-    #if DEBUG
-    private enum FixtureError: Error { case unavailable }
-    #endif
+    private enum QueryError: Error { case unavailable }
 }

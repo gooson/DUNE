@@ -3,6 +3,8 @@ import SwiftUI
 struct WellnessRecordCoverageView: View {
     private typealias Coverage = WellnessRecordCoverage
 
+    let loadCoverage: @Sendable () async throws -> WellnessRecordCoverage
+
     @State private var coverage: Coverage?
     @State private var isLoading = false
     @State private var loadFailed = false
@@ -177,7 +179,7 @@ struct WellnessRecordCoverageView: View {
         isLoading = true
         defer { isLoading = false }
         do {
-            let loaded = try await WellnessRecordCoverageLoader.fetch()
+            let loaded = try await loadCoverage()
             guard !Task.isCancelled else { return }
             coverage = loaded
             loadFailed = false

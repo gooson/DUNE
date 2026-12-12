@@ -19,6 +19,7 @@ struct WellnessView: View {
 
     private let scrollToTopSignal: Int
     private let openWeightEntrySignal: Int
+    private let loadRecordCoverage: @Sendable () async throws -> WellnessRecordCoverage
 
     private enum ScrollAnchor: Hashable {
         case top
@@ -34,13 +35,15 @@ struct WellnessView: View {
         scoreRefreshService: ScoreRefreshService? = nil,
         scrollToTopSignal: Int = 0,
         refreshSignal: Int = 0,
-        openWeightEntrySignal: Int = 0
+        openWeightEntrySignal: Int = 0,
+        loadRecordCoverage: @escaping @Sendable () async throws -> WellnessRecordCoverage
     ) {
         _viewModel = State(initialValue: WellnessViewModel(sharedHealthDataService: sharedHealthDataService, scoreRefreshService: scoreRefreshService))
         self.scrollToTopSignal = scrollToTopSignal
         self.refreshSignal = refreshSignal
         self.openWeightEntrySignal = openWeightEntrySignal
         self.scoreRefreshService = scoreRefreshService
+        self.loadRecordCoverage = loadRecordCoverage
     }
 
     private var comparisonMetrics: [HealthMetric] {
@@ -105,7 +108,7 @@ struct WellnessView: View {
 
                         if !viewModel.isMirroredReadOnlyMode {
                             NavigationLink {
-                                WellnessRecordCoverageView()
+                                WellnessRecordCoverageView(loadCoverage: loadRecordCoverage)
                             } label: {
                                 StandardCard {
                                     HStack(spacing: DS.Spacing.md) {
@@ -877,7 +880,7 @@ private struct PostureRecordLookupView: View {
 
 #Preview {
     NavigationStack {
-        WellnessView()
+        WellnessView { .init(window: .init(now: .now), histories: [:]) }
     }
     .modelContainer(for: [BodyCompositionRecord.self, InjuryRecord.self], inMemory: true)
 }
