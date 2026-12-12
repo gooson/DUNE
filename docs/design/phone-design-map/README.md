@@ -93,6 +93,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 2026-12-13 [T05·T27 누적 스트레스와 운동 실제 화면](actual/cumulative-stress-time-context-2026-12-13/index.html)에 시간대 선택, 기록 공백, 심박 변이의 출처와 돌아가기를 합성 기록으로 캡처했다. 기기·상태와 Duo의 활성 패널은 갤러리의 출처 파일에서 확인한다.
 
+2026-12-13 [물 한 잔 기록하기](actual/water-visual-2026-12-13/index.html)에 실제 앱 화면 30장을 추가했다. L01의 미기록, 목표 유무, 첫 잔, 추가 기록과 되돌리기, L14의 물·카페인 입력, Watch H06·H07의 빠른 기록과 취소를 담았다. 합성 기록으로 iPhone 18 Pro, iPad Pro 13형, Duo 접힘과 펼침, Watch 40mm와 46mm를 확인했다. 펼침은 LCD-1을 확인한 뒤 951×669pt 창에서 직접 촬영한 2853×2007px 원본을 썼다. [촬영 정보](actual/water-visual-2026-12-13/manifest.json)에 테스트, 언어, 소스 커밋, 결과 번들과 원본 출처를 기록했다.
+
 2026-12-13 [신체 나이 Beta 개발 빌드 실제 화면 24장](actual/wellness-body-age-beta-2026-12-13/index.html)을 등록했다. 전용 iPhone, iPad, Duo 접힘·펼침에서 H01 진입점과 H15 상세의 추정값 표시, 기록 부족, 펼친 근거를 합성 자료로 확인했다.
 
 2026-12-13 [지난밤 수면과 오늘 밤 계획 실제 화면 28장](actual/nightly-sleep-flow-2026-12-13/index.html)을 등록했다. iPhone, iPad, Duo 접힘·펼침에서 H01·H17–H19의 진입, 구간 선택, 계획 편집과 저장을 확인했다. Duo 펼침 화면은 테스트 체크포인트에 맞춰 활성 내부 패널에서 직접 캡처했다.

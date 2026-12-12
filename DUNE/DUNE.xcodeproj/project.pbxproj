@@ -859,6 +859,7 @@
 		82300E2B995752BA29CC27E8 /* CumulativeStressDayUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74C2A334B6830C27DC3A0E50 /* CumulativeStressDayUITests.swift */; };
 		82D0B0C530404123B54CB7C0 /* OneRMEstimationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C91B7F7B485757CCDC1CD2F8 /* OneRMEstimationService.swift */; };
 		82D4DA087109134D57643F8A /* BodyCompositionRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A447EC4C7DA6A0A199051DEB /* BodyCompositionRecord.swift */; };
+		82D89C4C6773A6B188796B44 /* WaterIntakeHero.swift in Sources */ = {isa = PBXBuildFile; fileRef = B64806B2BC71A03ACBEC0446 /* WaterIntakeHero.swift */; };
 		830C09BEA71CA42C8A8DCFCA /* AreaLineChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B230427A949A33555C954C5 /* AreaLineChartView.swift */; };
 		8384181F5451E3703BE90001 /* WeeklyHeroTrendView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7F12281FAA207E355FABE36 /* WeeklyHeroTrendView.swift */; };
 		83AC58B78D3A16CE4657BE66 /* ExerciseSessionDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FE19D6E196897D06913E8F1 /* ExerciseSessionDetailView.swift */; };
@@ -2799,6 +2800,7 @@
 		B5EC8F5FD01117F83007BB2B /* CardNavigationHeaderUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardNavigationHeaderUITests.swift; sourceTree = "<group>"; };
 		B5F46B181F96C02FD8E6533B /* WorkoutReportDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutReportDetailView.swift; sourceTree = "<group>"; };
 		B5FF5944B290D1438338F979 /* NapDetectionCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NapDetectionCard.swift; sourceTree = "<group>"; };
+		B64806B2BC71A03ACBEC0446 /* WaterIntakeHero.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterIntakeHero.swift; sourceTree = "<group>"; };
 		B6ADFD2E691EA5714A7B86BD /* SleepPredictionDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepPredictionDetailView.swift; sourceTree = "<group>"; };
 		B6DE03565362D85C2DD366A9 /* WorkoutReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutReport.swift; sourceTree = "<group>"; };
 		B6EFD7A632EBC96A8B48D7B9 /* TodayBriefUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayBriefUITests.swift; sourceTree = "<group>"; };
@@ -3406,6 +3408,7 @@
 				263AAAF83E0C648B7D04269D /* LifeRhythmCard.swift */,
 				53E4A27F1234863E9BA656F0 /* LifeView.swift */,
 				3D321C9FD4ACCEAC91CF2FA0 /* LifeViewModel.swift */,
+				B64806B2BC71A03ACBEC0446 /* WaterIntakeHero.swift */,
 				6913BEF115596695B5BB3599 /* WeeklyHabitReportView.swift */,
 				E6BA71BFD4361729D21C06CC /* WeeklyHabitSummaryCard.swift */,
 				95410AFEA44BB5568C27B39F /* WorkoutAchievementBoard.swift */,
@@ -6644,6 +6647,7 @@
 				DCD145171562C768531A501E /* WatchWorkoutAttributes.swift in Sources */,
 				D61DE84D3F48212EB1D7D7B3 /* WatchWorkoutMirrorManager.swift in Sources */,
 				2863C359794980D6917DB401 /* WatchWorkoutSnapshot.swift in Sources */,
+				82D89C4C6773A6B188796B44 /* WaterIntakeHero.swift in Sources */,
 				B445C9BCD7F5BEF6D2AF5AF4 /* WaterLiliesBackground.swift in Sources */,
 				4337D3461D700FA31FE828E7 /* WavePreset.swift in Sources */,
 				FC056FB54F71C80BD31D09DC /* WaveRefreshIndicator.swift in Sources */,

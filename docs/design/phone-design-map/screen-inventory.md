@@ -149,7 +149,7 @@ SwiftUI View와 인라인 프레젠테이션 **134개**를 화면 단위로 대�
 
 | ID | 화면 | 진입 | 표시 방식 | 일반 iPhone | iPad | Duo | 코드 |
 |---|---|---|---|---|---|---|---|
-| L01 | 라이프 | 탭 | root | 하단 탭 · 한 열 | 사이드바 · 넓은 콘텐츠 | 외부 한 열 → 내부 확장 | `DUNE/Presentation/Life/LifeView.swift:77` |
+| L01 | 라이프 | 탭 | root | 날짜 아래 [물 빠른 기록](actual/water-visual-2026-12-13/index.html)과 고정 습관 | 사이드바 · 넓은 콘텐츠 | 외부 한 열 → 내부 확장 | `DUNE/Presentation/Life/LifeView.swift:77` |
 | L02 | 습관 추가·수정 | 라이프·관리 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Life/HabitFormSheet.swift:3` |
 | L03 | 습관 템플릿 | 라이프 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Life/HabitTemplateSheet.swift:3` |
 | L04 | 습관 관리 | 라이프 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Life/HabitManagementView.swift:4` |

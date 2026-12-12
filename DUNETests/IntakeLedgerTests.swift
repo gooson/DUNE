@@ -5,6 +5,19 @@ import Testing
 struct IntakeLedgerTests {
     private let now = Date(timeIntervalSince1970: 1_797_529_200)
 
+    @Test func waterProgressPreservesMissingAndOverGoalStates() {
+        #expect(IntakeSummary(records: []).waterProgress(goal: 2_000) == nil)
+        let records = IntakeKind.water.presets.map {
+            IntakeRecord(kind: .water, amount: $0, consumedAt: now, source: .phone)
+        }
+        let summary = IntakeSummary(records: records)
+        #expect(summary.water == 750)
+        #expect(summary.waterProgress(goal: nil) == nil)
+        #expect(summary.waterProgress(goal: 0) == nil)
+        #expect(summary.waterProgress(goal: 2_000) == 0.375)
+        #expect(summary.waterProgress(goal: 500) == 1.5)
+    }
+
     @Test func retransmittingSameIDDoesNotCreateCandidate() throws {
         var ledger = IntakeLedger()
         let record = watchRecord()
