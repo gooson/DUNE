@@ -24,7 +24,8 @@ final class TodayEnergyUITests: SeededUITestBaseCase {
     private func tap(_ identifier: String, timeout: TimeInterval = 10) {
         let target = element(identifier)
         XCTAssertTrue(target.waitForExistence(timeout: timeout), "Missing \(identifier)")
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded(identifier, maxSwipes: 8),
+        let scroll = app.scrollViews["today-energy-scroll"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible(identifier, in: scroll, maxMoves: 8),
                       "Cannot reach \(identifier)")
         target.auditTap()
     }
