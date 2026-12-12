@@ -34,8 +34,12 @@ final class WatchIntakeUITests: WatchUITestBaseCase {
                                     "The two water presets need separate touch targets")
         XCTAssertFalse(water.frame.intersects(backup.frame))
         XCTAssertFalse(water500.frame.intersects(backup.frame))
-        XCTAssertTrue(app.buttons["watch-intake-caffeine-50"].firstMatch.isHittable,
-                      "Caffeine should also be in reach without scrolling")
+        for amount in [50, 100] {
+            let caffeine = app.buttons["watch-intake-caffeine-\(amount)"].firstMatch
+            XCTAssertTrue(caffeine.isHittable, "Caffeine should also be in reach without scrolling")
+            XCTAssertGreaterThanOrEqual(caffeine.frame.height, 44)
+            XCTAssertFalse(caffeine.frame.intersects(backup.frame))
+        }
         addScreenshotAttachment(named: "watch-design-map-intake-quick-entry")
         water.tap()
 

@@ -54,6 +54,7 @@ struct WatchIntakeView: View {
             }
 
             totals
+                .padding(.top, 16)
             summaryDetails
 
             Button {
@@ -146,10 +147,11 @@ struct WatchIntakeView: View {
                     .font(.caption)
                 Text(title)
                     .font(.headline)
-                    .minimumScaleFactor(0.8)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
             }
-            .padding(.horizontal, 8)
-            .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+            .padding(.horizontal, 6)
+            .frame(maxWidth: .infinity, minHeight: kind == .water ? 52 : 44, alignment: .leading)
             .foregroundStyle(kind == .water ? Color.cyan : Color.white)
             .background((kind == .water ? Color.cyan : Color.brown).opacity(0.23), in: RoundedRectangle(cornerRadius: 13))
             .contentShape(Rectangle())
@@ -217,7 +219,9 @@ struct WatchIntakeView: View {
             if let record = savedRecord {
                 Label(undone ? "Intake removed" : "Saved on Watch",
                       systemImage: undone ? "arrow.uturn.backward" : "checkmark.circle.fill")
-                    .font(.headline)
+                    .font(.subheadline.weight(.semibold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
                     .accessibilityIdentifier("watch-intake-confirmation")
                 let timestamp = record.consumedAt.formatted(
                     date: Calendar.current.isDateInToday(record.consumedAt) ? .omitted : .abbreviated,
