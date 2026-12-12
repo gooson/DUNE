@@ -32958,6 +32958,23 @@
         }
       }
     },
+    "Map unavailable. The image leaves out the map and route." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地図を読み込めないため、画像に地図とルートを含めていません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지도를 불러오지 못해 지도와 경로를 뺐어요."
+          }
+        }
+      }
+    },
     "Marathon" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -60465,23 +60482,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "다시 시도"
-          }
-        }
-      }
-    },
-    "Try again or turn off location in the card settings." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "もう一度試すか、カードの設定で位置情報の表示をオフにしてください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "다시 시도하거나 카드 설정에서 위치 공개를 꺼 주세요."
           }
         }
       }

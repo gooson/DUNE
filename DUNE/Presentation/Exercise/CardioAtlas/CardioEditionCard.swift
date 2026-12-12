@@ -98,6 +98,22 @@ struct CardioEditionCard: View {
         .overlay { RoundedRectangle(cornerRadius: 19).strokeBorder(palette.rule.opacity(0.45), lineWidth: 1) }
     }
 
+    var spokenSummary: String {
+        var parts = [
+            session.activityType.displayName, session.date.formatted(date: .abbreviated, time: .omitted),
+            distanceValue + " km", String(localized: "Workout Time") + " " + durationValue
+        ]
+        if let pace = metrics.pace {
+            parts.append(String(localized: "Average Pace") + " " + paceValue(pace) + " /km")
+        }
+        if let heart = metrics.heartRate {
+            parts.append(String(localized: "Average Heart Rate") + " " + heart.rounded().formatted() + " bpm")
+        }
+        if let name = location.place?.name, !name.isEmpty { parts.append(name) }
+        if let weather = metrics.weather { parts.append(weather) }
+        return parts.joined(separator: ", ")
+    }
+
     private var header: some View {
         HStack(alignment: .firstTextBaseline) {
             HStack(spacing: 5) {

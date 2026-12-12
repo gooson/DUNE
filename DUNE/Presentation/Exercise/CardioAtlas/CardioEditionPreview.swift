@@ -11,6 +11,13 @@ struct CardioEditionPreview: View {
         let theme: AppTheme
         let location: WorkoutLocationPayload
 
+        func card(map: UIImage?) -> CardioEditionCard {
+            CardioEditionCard(
+                session: session, metrics: metrics, layout: layout, theme: theme,
+                location: location, mapImage: map
+            )
+        }
+
         static func == (lhs: Self, rhs: Self) -> Bool { lhs.id == rhs.id }
         func hash(into hasher: inout Hasher) { hasher.combine(id) }
     }
@@ -20,6 +27,7 @@ struct CardioEditionPreview: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var image: UIImage?
     @State private var failed = false
+    @State private var missingMap = false
     @State private var retry = 0
     @State private var saving = false
     @State private var saveFailed = false
@@ -31,7 +39,7 @@ struct CardioEditionPreview: View {
                     Image(uiImage: image)
                         .resizable()
                         .scaledToFit()
-                        .accessibilityLabel(input.session.activityType.displayName)
+                        .accessibilityLabel(input.card(map: nil).spokenSummary)
                         .accessibilityIdentifier("edition-image")
                     Text(locationStatus)
                         .font(.footnote)
@@ -44,8 +52,7 @@ struct CardioEditionPreview: View {
             } else if failed {
                 ContentUnavailableView {
                     Label("Image unavailable", systemImage: "photo")
-                } description: {
-                    Text("Try again or turn off location in the card settings.")
+
                 } actions: {
                     Button("Try again") { retry += 1 }
                 }
@@ -58,16 +65,14 @@ struct CardioEditionPreview: View {
         .tint(input.theme.accentColor)
         .task(id: retry) {
             failed = false
-            do {
-                let map = try await CardioEditionMap.snapshot(
-                    location: input.location, layout: input.layout, theme: input.theme
-                )
-                try Task.checkCancellation()
-                image = Self.render(input, map: map, locale: locale)
-                failed = image == nil
-            } catch {
-                if !Task.isCancelled { failed = true }
-            }
+            let map = try? await CardioEditionMap.snapshot(
+                location: input.location, layout: input.layout, theme: input.theme
+            )
+            await Task.yield()
+            guard !Task.isCancelled else { return }
+            missingMap = !input.location.route.isEmpty && map == nil
+            image = Self.render(input, map: map, locale: locale)
+            failed = image == nil
         }
         .fileExporter(isPresented: $saving, item: image.map { EditionPNG(image: $0) },
                       contentTypes: [.png], defaultFilename: "DUNE") { result in
@@ -79,6 +84,9 @@ struct CardioEditionPreview: View {
     }
 
     private var locationStatus: String {
+        if missingMap {
+            return String(localized: "Map unavailable. The image leaves out the map and route.")
+        }
         if !input.location.route.isEmpty {
             return String(localized: "Location shared · First and last 300 m hidden")
         }
@@ -111,10 +119,7 @@ struct CardioEditionPreview: View {
     }
 
     static func render(_ input: Input, map: UIImage?, locale: Locale) -> UIImage? {
-        let card = CardioEditionCard(
-            session: input.session, metrics: input.metrics, layout: input.layout, theme: input.theme,
-            location: input.location, mapImage: map
-        )
+        let card = input.card(map: map)
         let renderer = ImageRenderer(content: card
             .environment(\.locale, locale)
             .environment(\.colorScheme, input.layout == .record ? .light : .dark)

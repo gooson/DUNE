@@ -8,6 +8,7 @@ struct CardioEditionShareView: View {
     @Environment(\.appTheme) private var appTheme
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var options = CardioEditionOptions()
+    @State private var trimmed = WorkoutLocationPayload()
     @State private var preview: CardioEditionPreview.Input?
 
     private var accent: Color { options.theme.accentColor }
@@ -68,7 +69,7 @@ struct CardioEditionShareView: View {
                 preview = CardioEditionPreview.Input(
                     session: session, metrics: options.publishedMetrics(metrics),
                     layout: options.layout, theme: options.theme,
-                    location: options.publishedLocation(location)
+                    location: options.location ? trimmed : WorkoutLocationPayload()
                 )
             } label: {
                 Label("Image Preview", systemImage: "chevron.forward")
@@ -84,6 +85,9 @@ struct CardioEditionShareView: View {
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(item: $preview) { input in
             CardioEditionPreview(input: input)
+        }
+        .onChange(of: options.location ? location : nil, initial: true) { _, source in
+            trimmed = source.map { options.publishedLocation($0) } ?? WorkoutLocationPayload()
         }
         .onChange(of: appTheme, initial: true) {
             options.theme = appTheme == .contourAtlas ? .contourAtlas : .desertWarm
@@ -102,7 +106,7 @@ struct CardioEditionShareView: View {
                 ? String(localized: "Location not recorded")
                 : String(localized: "Only the place name will appear when enabled.")
         }
-        if options.location, options.publishedLocation(location).route.isEmpty {
+        if options.location, trimmed.route.isEmpty {
             return location.place == nil
                 ? String(localized: "Route hidden by endpoint trimming")
                 : String(localized: "The route is too short. Only the place name will appear.")

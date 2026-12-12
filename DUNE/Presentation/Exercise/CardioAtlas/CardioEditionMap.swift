@@ -11,7 +11,9 @@ enum CardioEditionMap {
         theme: AppTheme
     ) async throws -> UIImage? {
         guard let first = location.route.first else { return nil }
-        let segments = CardioAtlasRouteGeometry.segments(location.route)
+        // One sample per output pixel along the long axis. Preserve breaks across skipped points.
+        let visible = WorkoutLocationPayload.normalizedRoute(location.route, limit: 720)
+        let segments = CardioAtlasRouteGeometry.segments(visible)
         let options = MKMapSnapshotter.Options()
         options.size = CGSize(width: 720, height: 478)
         options.scale = 1
