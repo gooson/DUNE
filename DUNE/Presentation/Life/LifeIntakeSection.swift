@@ -8,22 +8,39 @@ struct LifeIntakeSection: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var store = IntakePhoneStore.shared
     @State private var page: Page?
-    @State private var addFromHistory = false
-    @State private var kind: IntakeKind = .water
-    @State private var amountInput = ""
-    @State private var consumedAt = Date()
-    @State private var useNow = true
     @State private var waterGoalInput = ""
     @State private var caffeineLimitInput = ""
     @State private var includedIDs = Set<UUID>()
     @State private var feedback: String?
     @State private var feedbackUndoToken: UUID?
+    @State private var feedbackDay: Date?
     @State private var errorMessage: String?
     @State private var recordToDelete: IntakeRecord?
 
+    // Carry the initial values in the presentation itself, including on the first sheet opening.
+    @Observable
+    private final class FormDraft {
+        let id: UUID?
+        let returnToHistory: Bool
+        var kind: IntakeKind
+        var amountInput: String
+        var consumedAt: Date
+        var useNow: Bool
+
+        init(id: UUID? = nil, kind: IntakeKind, amount: Int?, consumedAt: Date,
+             useNow: Bool, returnToHistory: Bool) {
+            self.id = id
+            self.kind = kind
+            self.amountInput = amount.map { String($0) } ?? ""
+            self.consumedAt = consumedAt
+            self.useNow = useNow
+            self.returnToHistory = returnToHistory
+        }
+    }
+
     private enum Page: Identifiable {
         case history
-        case form(UUID?)
+        case form(FormDraft)
         case goals
         case compare(UUID)
 
@@ -227,8 +244,8 @@ struct LifeIntakeSection: View {
         switch page {
         case .history:
             historyPage
-        case .form(let id):
-            formPage(id: id)
+        case .form(let draft):
+            formPage(draft)
         case .goals:
             goalsPage
         case .compare(let candidateID):
@@ -238,7 +255,7 @@ struct LifeIntakeSection: View {
 
     private func canReturnToHistory(from page: Page) -> Bool {
         switch page {
-        case .form(let id): id != nil || addFromHistory
+        case .form(let draft): draft.returnToHistory
         case .compare: true
         default: false
         }
@@ -247,7 +264,7 @@ struct LifeIntakeSection: View {
     private func navigationTitle(_ page: Page) -> String {
         switch page {
         case .history: "Intake history"
-        case .form(let id): id == nil ? "Add intake" : "Edit intake"
+        case .form(let draft): draft.id == nil ? "Add intake" : "Edit intake"
         case .goals: "Goals and limit"
         case .compare: "Compare intake"
         }
@@ -364,10 +381,11 @@ struct LifeIntakeSection: View {
         }
     }
 
-    private func formPage(id: UUID?) -> some View {
-        Form {
+    private func formPage(_ draft: FormDraft) -> some View {
+        @Bindable var draft = draft
+        return Form {
             Section("Type") {
-                Picker("Type", selection: $kind) {
+                Picker("Type", selection: $draft.kind) {
                     Text("Water").tag(IntakeKind.water)
                     Text("Caffeine").tag(IntakeKind.caffeine)
                 }
@@ -376,28 +394,28 @@ struct LifeIntakeSection: View {
             }
             Section {
                 HStack {
-                    TextField("Amount", text: $amountInput)
+                    TextField("Amount", text: $draft.amountInput)
                         .keyboardType(.numberPad)
                         .accessibilityIdentifier("life-intake-amount")
-                    Text(kind.unit)
+                    Text(draft.kind.unit)
                         .foregroundStyle(.secondary)
                 }
             } header: {
-                Text(kind == .water ? String(localized: "Water amount") : String(localized: "Caffeine amount"))
+                Text(draft.kind == .water ? String(localized: "Water amount") : String(localized: "Caffeine amount"))
             }
             Section("Intake time") {
-                Picker("Time", selection: $useNow) {
+                Picker("Time", selection: $draft.useNow) {
                     Text("Now").tag(true)
                     Text("Earlier").tag(false)
                 }
                 .pickerStyle(.segmented)
                 .accessibilityIdentifier("life-intake-time-mode")
-                if useNow {
+                if draft.useNow {
                     Text("The time when you save this record.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 } else {
-                    DatePicker("Date and time", selection: $consumedAt,
+                    DatePicker("Date and time", selection: $draft.consumedAt,
                                in: Self.earliestDate...Date(),
                                displayedComponents: [.date, .hourAndMinute])
                         .accessibilityIdentifier("life-intake-datetime")
@@ -412,13 +430,13 @@ struct LifeIntakeSection: View {
             }
             Section {
                 Button {
-                    save(id: id)
+                    save(draft)
                 } label: {
-                    Text(id == nil ? String(localized: "Save intake") : String(localized: "Save changes"))
+                    Text(draft.id == nil ? String(localized: "Save intake") : String(localized: "Save changes"))
                 }
                 .fontWeight(.semibold)
                 .accessibilityIdentifier("life-intake-save")
-                if let id, let record = dayRecords.first(where: { $0.id == id }) {
+                if let id = draft.id, let record = dayRecords.first(where: { $0.id == id }) {
                     Button("Delete intake", role: .destructive) {
                         recordToDelete = record
                     }
@@ -539,7 +557,7 @@ struct LifeIntakeSection: View {
 
     @ViewBuilder
     private var feedbackView: some View {
-        if let feedback {
+        if let feedback, let feedbackDay, Calendar.current.isDate(feedbackDay, inSameDayAs: selectedDate) {
             HStack(spacing: DS.Spacing.sm) {
                 Text(feedback)
                     .font(.caption)
@@ -573,6 +591,7 @@ struct LifeIntakeSection: View {
 
     private func setFeedback(_ message: String) {
         feedback = message
+        feedbackDay = selectedDate
         feedbackUndoToken = store.undoToken
     }
 
@@ -602,26 +621,22 @@ struct LifeIntakeSection: View {
         }
     }
 
-    private func openAdd(kind requestedKind: IntakeKind = .water, amount: Int? = nil) {
-        if case .history? = page {
-            addFromHistory = true
-        } else {
-            addFromHistory = false
-        }
-        kind = requestedKind
-        amountInput = amount.map { String($0) } ?? ""
-        useNow = Calendar.current.isDateInToday(selectedDate)
-        consumedAt = min(Date(), Calendar.current.date(bySettingHour: 12, minute: 0, second: 0, of: selectedDate) ?? selectedDate)
-        open(.form(nil))
+    private func openAdd(kind: IntakeKind = .water, amount: Int? = nil) {
+        let fromHistory: Bool
+        if case .history? = page { fromHistory = true } else { fromHistory = false }
+        let calendar = Calendar.current
+        let noon = calendar.date(bySettingHour: 12, minute: 0, second: 0, of: selectedDate) ?? selectedDate
+        open(.form(FormDraft(
+            kind: kind, amount: amount, consumedAt: min(Date(), noon),
+            useNow: calendar.isDateInToday(selectedDate), returnToHistory: fromHistory
+        )))
     }
 
     private func openEdit(_ record: IntakeRecord) {
-        kind = record.kind
-        amountInput = String(record.amount)
-        consumedAt = record.consumedAt
-        useNow = false
-        page = .form(record.id)
-        errorMessage = nil
+        open(.form(FormDraft(
+            id: record.id, kind: record.kind, amount: record.amount,
+            consumedAt: record.consumedAt, useNow: false, returnToHistory: true
+        )))
     }
 
     private func openComparison(_ pair: IntakeCandidatePair) {
@@ -636,22 +651,22 @@ struct LifeIntakeSection: View {
         open(.goals)
     }
 
-    private func save(id: UUID?) {
-        guard let amount = Int(amountInput), IntakeRecord.amountRange.contains(amount) else {
+    private func save(_ draft: FormDraft) {
+        guard let amount = Int(draft.amountInput), IntakeRecord.amountRange.contains(amount) else {
             errorMessage = String(localized: "Enter an amount from 1 to 9,999.")
             return
         }
-        let date = useNow ? Date() : consumedAt
+        let date = draft.useNow ? Date() : draft.consumedAt
         guard date <= Date(), date >= Self.earliestDate else {
             errorMessage = String(localized: "Choose a time that is not in the future.")
             return
         }
         do {
-            _ = try store.save(id: id, kind: kind, amount: amount, consumedAt: date)
+            _ = try store.save(id: draft.id, kind: draft.kind, amount: amount, consumedAt: date)
             selectedDate = Calendar.current.startOfDay(for: date)
-            setFeedback(id == nil ? String(localized: "Intake saved") : String(localized: "Intake updated"))
+            setFeedback(draft.id == nil ? String(localized: "Intake saved") : String(localized: "Intake updated"))
             errorMessage = nil
-            page = id != nil || addFromHistory ? .history : nil
+            page = draft.returnToHistory ? .history : nil
         } catch {
             errorMessage = String(localized: "Could not save intake.")
         }
