@@ -5,7 +5,8 @@ final class WatchIntakeUITests: WatchUITestBaseCase {
     override var shouldSeedMockData: Bool { false }
 
     override var additionalLaunchArguments: [String] {
-        ["--ui-test-intake", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        ["--ui-test-intake", "-workoutBackupIncomplete", "YES",
+         "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
     }
 
     func testHomeRecordsWaterAndUndoesIt() throws {
@@ -13,14 +14,26 @@ final class WatchIntakeUITests: WatchUITestBaseCase {
         let open = app.buttons["watch-intake-open"].firstMatch
         XCTAssertTrue(open.waitForExistence(timeout: 8), "Intake entry should be on the idle home")
         XCTAssertTrue(open.isHittable, "Intake entry should be usable without scrolling")
+        let backup = app.buttons["workout-backup-incomplete"].firstMatch
+        XCTAssertTrue(backup.waitForExistence(timeout: 5), "The backup warning fixture should be visible")
+        XCTAssertFalse(open.frame.intersects(backup.frame), "Backup warning must leave the intake entry usable")
         addScreenshotAttachment(named: "watch-design-map-H01-intake-entry")
         open.tap()
 
         let summary = app.descendants(matching: .any)["watch-intake-summary"].firstMatch
         XCTAssertTrue(summary.waitForExistence(timeout: 5), "Today’s intake summary should open")
         let water = app.buttons["watch-intake-water-250"].firstMatch
+        let water500 = app.buttons["watch-intake-water-500"].firstMatch
         XCTAssertTrue(water.waitForExistence(timeout: 5))
+        XCTAssertTrue(water500.waitForExistence(timeout: 5))
         XCTAssertTrue(water.isHittable)
+        XCTAssertTrue(water500.isHittable)
+        XCTAssertGreaterThanOrEqual(water.frame.height, 52)
+        XCTAssertGreaterThanOrEqual(water500.frame.height, 52)
+        XCTAssertGreaterThanOrEqual(water500.frame.minX - water.frame.maxX, 7,
+                                    "The two water presets need separate touch targets")
+        XCTAssertFalse(water.frame.intersects(backup.frame))
+        XCTAssertFalse(water500.frame.intersects(backup.frame))
         XCTAssertTrue(app.buttons["watch-intake-caffeine-50"].firstMatch.isHittable,
                       "Caffeine should also be in reach without scrolling")
         addScreenshotAttachment(named: "watch-design-map-intake-quick-entry")
@@ -34,6 +47,9 @@ final class WatchIntakeUITests: WatchUITestBaseCase {
 
         let undo = app.buttons["watch-intake-undo"].firstMatch
         XCTAssertTrue(undo.waitForExistence(timeout: 5), "A fresh entry should be reversible")
+        XCTAssertGreaterThanOrEqual(undo.frame.height, 52)
+        XCTAssertFalse(undo.frame.intersects(backup.frame),
+                       "Undo must stay clear of the persistent backup warning")
         undo.tap()
         XCTAssertTrue(confirmation.waitForExistence(timeout: 5))
         XCTAssertFalse(undo.exists, "Undo should no longer be offered for an undone entry")

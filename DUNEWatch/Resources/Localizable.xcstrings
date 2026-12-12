@@ -121,6 +121,29 @@
         }
       }
     },
+    "%@ mg" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mg"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mg"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mg"
+          }
+        }
+      }
+    },
     "%@ min" : {
       "extractionState" : "manual"
     },
@@ -146,6 +169,29 @@
     },
     "%@ min left" : {
       "extractionState" : "manual"
+    },
+    "%@ mL" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mL"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mL"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mL"
+          }
+        }
+      }
     },
     "%@ of %@ mL" : {
       "extractionState" : "manual",
@@ -4706,6 +4752,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "심박 수신 없음"
+          }
+        }
+      }
+    },
+    "No intake recorded today" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No intake recorded today"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日はまだ記録がありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘은 아직 기록이 없어요"
           }
         }
       }

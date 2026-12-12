@@ -43,17 +43,18 @@ struct WatchIntakeView: View {
     }
 
     private var quickContent: some View {
-        VStack(alignment: .leading, spacing: 5) {
-            totals
-
-            HStack(spacing: 5) {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
                 preset(.water, amount: 250, title: "250 mL", id: "watch-intake-water-250")
                 preset(.water, amount: 500, title: "500 mL", id: "watch-intake-water-500")
             }
-            HStack(spacing: 5) {
+            HStack(spacing: 8) {
                 preset(.caffeine, amount: 50, title: "50 mg", id: "watch-intake-caffeine-50")
                 preset(.caffeine, amount: 100, title: "100 mg", id: "watch-intake-caffeine-100")
             }
+
+            totals
+            summaryDetails
 
             Button {
                 selectedKind = .water
@@ -67,7 +68,6 @@ struct WatchIntakeView: View {
                     .frame(maxWidth: .infinity, minHeight: 44)
             }
             .accessibilityIdentifier("watch-intake-custom")
-            summaryDetails
 
             if store.failedCount > 0 {
                 Text("iPhone transfer failed")
@@ -84,15 +84,19 @@ struct WatchIntakeView: View {
 
     private var totals: some View {
         let summary = store.summary(on: today)
-        return ViewThatFits(in: .horizontal) {
-            HStack(spacing: 8) {
+        return VStack(alignment: .leading, spacing: 3) {
+            if summary.water != nil || summary.caffeine != nil {
                 Text("Today").foregroundStyle(.secondary)
-                Spacer(minLength: 1)
-                totalValues(summary)
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 6) { totalValues(summary) }
+                    VStack(alignment: .leading, spacing: 2) { totalValues(summary) }
+                }
+            } else if store.hasSnapshot(on: today) {
+                Text("No intake recorded today")
             }
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Today").foregroundStyle(.secondary)
-                totalValues(summary)
+            if !store.hasSnapshot(on: today) {
+                Text("iPhone totals not received yet")
+                    .foregroundStyle(.secondary)
             }
         }
         .font(.caption2.weight(.semibold))
@@ -100,11 +104,14 @@ struct WatchIntakeView: View {
         .accessibilityIdentifier("watch-intake-summary")
     }
 
+    @ViewBuilder
     private func totalValues(_ summary: IntakeSummary) -> some View {
-        HStack(spacing: 6) {
-            Label(summary.water.map { "\($0.formatted()) mL" } ?? "—", systemImage: "drop.fill")
+        if let water = summary.water {
+            Label("\(water.formatted()) mL", systemImage: "drop.fill")
                 .foregroundStyle(.cyan)
-            Label(summary.caffeine.map { "\($0.formatted()) mg" } ?? "—", systemImage: "cup.and.saucer.fill")
+        }
+        if let caffeine = summary.caffeine {
+            Label("\(caffeine.formatted()) mg", systemImage: "cup.and.saucer.fill")
                 .foregroundStyle(.white)
         }
     }
@@ -113,8 +120,9 @@ struct WatchIntakeView: View {
         let summary = store.summary(on: today)
         let goals = store.goals(on: today)
         return VStack(alignment: .leading, spacing: 3) {
-            if let water = summary.water, let goal = goals.water, goal > 0 {
-                ProgressView(value: min(Double(water) / Double(goal), 1))
+            if let water = summary.water, let goal = goals.water,
+               let progress = summary.waterProgress(goal: goal) {
+                ProgressView(value: min(progress, 1))
                     .tint(.cyan)
                     .accessibilityLabel("Water goal progress")
                 Text("\(water.formatted()) of \(goal.formatted()) mL")
@@ -126,11 +134,6 @@ struct WatchIntakeView: View {
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }
-            if !store.hasSnapshot(on: today) {
-                Text("iPhone totals not received yet")
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-            }
         }
     }
 
@@ -138,15 +141,15 @@ struct WatchIntakeView: View {
         Button {
             save(kind: kind, amount: amount, at: Date())
         } label: {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(kind == .water ? "Water" : "Caffeine")
-                    .font(.caption2)
+            VStack(alignment: .leading, spacing: 1) {
+                Image(systemName: kind == .water ? "drop.fill" : "cup.and.saucer.fill")
+                    .font(.caption)
                 Text(title)
                     .font(.headline)
                     .minimumScaleFactor(0.8)
             }
             .padding(.horizontal, 8)
-            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
             .foregroundStyle(kind == .water ? Color.cyan : Color.white)
             .background((kind == .water ? Color.cyan : Color.brown).opacity(0.23), in: RoundedRectangle(cornerRadius: 13))
             .contentShape(Rectangle())
@@ -216,23 +219,26 @@ struct WatchIntakeView: View {
                       systemImage: undone ? "arrow.uturn.backward" : "checkmark.circle.fill")
                     .font(.headline)
                     .accessibilityIdentifier("watch-intake-confirmation")
-                HStack(spacing: 5) {
-                    Text(record.kind == .water ? "Water" : "Caffeine")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    Text("\(record.amount.formatted()) \(record.kind.unit)")
-                        .font(.headline)
+                let timestamp = record.consumedAt.formatted(
+                    date: Calendar.current.isDateInToday(record.consumedAt) ? .omitted : .abbreviated,
+                    time: .shortened
+                )
+                let amount = Text("\(record.amount.formatted()) \(record.kind.unit)").font(.headline)
+                let time = Text(timestamp).font(.caption2).foregroundStyle(.secondary)
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 5) {
+                        amount
+                        Spacer(minLength: 0)
+                        time
+                    }
+                    VStack(alignment: .leading, spacing: 2) {
+                        amount
+                        time
+                    }
                 }
-                Text(record.consumedAt.formatted(date: Calendar.current.isDateInToday(record.consumedAt) ? .omitted : .abbreviated,
-                                                 time: .shortened))
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                deliveryLabel(for: record)
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
 
                 if !undone {
-                    Button("Undo Intake") {
+                    Button {
                         do {
                             try store.undo(id: record.id)
                             undone = true
@@ -240,11 +246,19 @@ struct WatchIntakeView: View {
                         } catch {
                             errorMessage = String(localized: "Could not undo intake")
                         }
+                    } label: {
+                        Text("Undo Intake")
+                            .frame(maxWidth: .infinity, minHeight: 52)
+                            .background(.cyan.opacity(0.23), in: RoundedRectangle(cornerRadius: 15))
+                            .contentShape(Rectangle())
                     }
-                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .buttonStyle(.plain)
                     .accessibilityIdentifier("watch-intake-undo")
                 }
 
+                deliveryLabel(for: record)
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
                 if store.failedCount > 0 { retryButton }
 
                 Button("Quick Options") {
