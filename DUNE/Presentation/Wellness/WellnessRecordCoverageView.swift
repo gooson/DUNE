@@ -94,7 +94,7 @@ struct WellnessRecordCoverageView: View {
                             .foregroundStyle(.secondary)
                     }
                     if bodyAge.chronologicalAge == nil {
-                        Text("Read your birth date from Apple Health to show your chronological age.")
+                        Text("Check your birth date and DUNE’s access in Apple Health.")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                         Button("Read Birth Date") {
@@ -122,6 +122,11 @@ struct WellnessRecordCoverageView: View {
                 Text("Hours with a heart rate reading from Apple Watch help check coverage.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+                if let minimumHours = result.minimumWatchHours {
+                    Text("This trial uses days with Watch readings in at least \(minimumHours) hourly windows.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
                 ForEach(Array(result.days.enumerated()), id: \.element.id) { index, day in
                     if index > 0 { Divider() }
                     VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
@@ -130,13 +135,15 @@ struct WellnessRecordCoverageView: View {
                         if let steps = day.steps.flatMap({ Int(exactly: $0.rounded()) }) {
                             Text("\(steps) recorded steps")
                         } else {
-                            Text("No readings")
+                            Text("No Step Record")
                         }
                         if let hours = day.watchHeartRateHours {
                             Text("\(hours) hours with a Watch reading")
                         } else {
                             Text("Watch readings unavailable")
                         }
+                        Text(bodyAgeEvidenceStatus(day, result: result))
+                            .fontWeight(.semibold)
                     }
                     .font(.footnote)
                     .accessibilityElement(children: .combine)
@@ -149,6 +156,16 @@ struct WellnessRecordCoverageView: View {
                 .font(.subheadline.weight(.semibold))
         }
         .accessibilityIdentifier("wellness-body-age-evidence")
+    }
+
+    private func bodyAgeEvidenceStatus(
+        _ day: WellnessBodyAgeExperiment.Day, result: WellnessBodyAgeExperiment
+    ) -> LocalizedStringKey {
+        if result.estimate != nil { return "Used for Estimate" }
+        guard let steps = day.steps, steps.isFinite, steps > 0 else { return "Step Record Missing" }
+        guard let hours = day.watchHeartRateHours else { return "Watch readings unavailable" }
+        if let minimum = result.minimumWatchHours, hours < minimum { return "Too Few Watch Readings" }
+        return "Estimate Pending"
     }
 
     private func requestBirthDate(_ research: WellnessBodyAgeResearchAccess) async {
@@ -307,8 +324,9 @@ struct WellnessBodyAgeSummary: View {
                     .padding(.horizontal, DS.Spacing.sm)
                     .padding(.vertical, DS.Spacing.xxs)
                     .background(DS.Color.body.opacity(0.22), in: RoundedRectangle(cornerRadius: DS.Radius.sm))
-                    .accessibilityIdentifier(identifier("beta"))
             }
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier(identifier("beta"))
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .center, spacing: DS.Spacing.md) {
                     estimate
@@ -325,11 +343,17 @@ struct WellnessBodyAgeSummary: View {
 
     @ViewBuilder private var estimate: some View {
         if let years = result?.estimate {
-            Text("\(years) years")
-                .font(.system(size: numberSize, weight: .bold, design: .rounded))
-                .monospacedDigit()
-                .foregroundStyle(DS.Color.body)
-                .accessibilityIdentifier(identifier("estimate"))
+            VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                Text("\(years) years")
+                    .font(.system(size: numberSize, weight: .bold, design: .rounded))
+                    .monospacedDigit()
+                    .foregroundStyle(DS.Color.body)
+                Text("Estimate")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier(identifier("estimate"))
         } else {
             Text(pendingTitle)
                 .font(.subheadline.weight(.semibold))
@@ -362,7 +386,8 @@ struct WellnessBodyAgeSummary: View {
         guard let result else { return "Loading records" }
         if result.inputReadFailed { return "Could not load" }
         if !result.modelConfigured { return "Research model unavailable" }
-        if result.chronologicalAge == nil { return "Birth date unavailable" }
+        guard let age = result.chronologicalAge else { return "Birth date unavailable" }
+        if !WellnessBodyAgeExperiment.Model.ageRange.contains(age) { return "Outside the research age range" }
         return "Collecting more records"
     }
 

@@ -80,6 +80,7 @@ struct WellnessBodyAgeExperiment: Sendable {
     }
 
     struct Model: Sendable {
+        static let ageRange = 20...84
         let intercept: Double
         let ageWeight: Double
         let stepMaxWeight: Double
@@ -103,7 +104,7 @@ struct WellnessBodyAgeExperiment: Sendable {
         }
 
         func estimate(age: Int, days: [Day]) -> Int? {
-            guard (20...84).contains(age), days.count == WellnessBodyAgeExperiment.dayCount,
+            guard Self.ageRange.contains(age), days.count == WellnessBodyAgeExperiment.dayCount,
                   Set(days.map(\.date)).count == days.count,
                   days.allSatisfy({ ($0.watchHeartRateHours ?? 0) >= minimumWatchHours })
             else { return nil }
@@ -123,13 +124,14 @@ struct WellnessBodyAgeExperiment: Sendable {
     let chronologicalAge: Int?
     let days: [Day]
     let estimate: Int?
-    let modelConfigured: Bool
+    let minimumWatchHours: Int?
     let inputReadFailed: Bool
+    var modelConfigured: Bool { minimumWatchHours != nil }
 
     init(chronologicalAge: Int?, days: [Day], model: Model?, inputReadFailed: Bool = false) {
         self.chronologicalAge = chronologicalAge
         self.days = days
-        self.modelConfigured = model != nil
+        self.minimumWatchHours = model?.minimumWatchHours
         self.inputReadFailed = inputReadFailed
         if let chronologicalAge, !inputReadFailed {
             estimate = model?.estimate(age: chronologicalAge, days: days)
