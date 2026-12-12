@@ -1,5 +1,5 @@
 ---
-tags: [healthkit, watchos, stair-climbing, flights-climbed, workout-sync, step-count]
+tags: [healthkit, watchos, stair-climbing, flights-climbed, workout-sync, step-count, paused-workout]
 category: general
 date: 2026-12-12
 severity: important
@@ -24,12 +24,15 @@ related_solutions:
 
 - 기구 운동인 stairClimbing에만 Watch 운동 빌더의 누적 걸음을 적용한다. 처음 센 1~15걸음은 1층 미만이며, 시안과 동일하게 16칸당 1층을 가정한다. 걸음 데이터가 없으면 추정치도 없다.
 - 일시정지 경계에서 빌더 누적값을 읽고 정지 구간 증가를 제외한다. 복구 시 정지 경계를 잃으면 신뢰할 수 있는 층수 표본을 기다린다. 최종 운동 통계가 도착하면 측정 층수와, 정지 상태로 끝낸 경우를 제외한 걸음 누계를 확인한다.
+- 일시정지 중 종료 요청이 오면 `StairMachineStepCounter.endWhilePaused()`를 호출한 뒤 정지 상태를 정리한다. 종료 콜백에서 정지 플래그가 해제돼도 추정값은 고정된다. 예를 들어 활동 중 320걸음을 센 뒤 정지 구간에 누계가 400과 432로 늘어도 추정은 20층이다.
 - 추정값과 수정 시각을 가진 계기판 값은 ExerciseRecord의 optional 필드에 저장한다. 상세의 표시 순서는 계기판 수정, 유효한 운동 층수, 걸음 기반 추정이다. iPhone에서 로컬 기록과 연결된 운동의 계기판 값을 수정할 수 있다.
 - Watch는 같은 운동 기록 ID로 완료 메시지를 재전송한다. iPhone은 도착 순서가 달라도 수정 시각을 비교하고 동일 운동의 기록을 갱신한다. 층수만 수정한 완료 메시지는 기존 운동 강도 평가를 다시 적용하지 않는다.
 
 ## Verification
 
 Watch에서 합성 1,280걸음을 추정 80층으로 표시하고 종료 요약과 계기판 입력 화면을 확인했다. iPhone·iPad·Duo 접힘·펼침의 DUNE 운동 상세에서 82층을 저장했고, Apple 건강에서 가져온 층수 표본 없는 운동은 미기록 문구를 표시했다. [실제 화면과 테스트 출처](../../design/phone-design-map/actual/stair-floors-2026-12-12/index.html)
+
+Watch에서 일시정지한 뒤 운동을 종료하는 흐름을 다시 실행했다. 두 종류의 늦은 누계도 별도 계산 검사로 확인했다.
 
 Duo 펼침은 테스트 전후 내부 화면을 조회했다. 기본 XCTest 화면 첨부가 비활성 패널을 잡아, 체크포인트에서 활성 화면의 원본을 별도로 수집했다. 실제 Watch의 기구 운동 중 표본 수집과 짝지은 장치 간 전송은 시뮬레이터와 구분한다.
 
