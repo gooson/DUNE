@@ -44,4 +44,4 @@ related_solutions:
 
 ## Verification
 
-iPhone 18 Pro의 UI 검사 6건과 준비도·로딩 관련 단위 테스트 37건이 통과했다. 캡처는 [실제 앱 화면과 검증 범위](../../design/phone-design-map/actual/workout-health-access-2026-12-12/index.html)에 보존했다. 합성 권한 응답을 사용한 UI 검사이며 실기기 시스템 팝업 검증은 별도로 필요하다.
+iPhone 18 Pro 6건, iPad 2건, Duo 접힘과 펼침 각 2건, Watch 3건의 UI 검사와 준비도·로딩 단위 테스트 37건이 통과했다. iOS는 합성 권한 응답을 사용했다. Watch는 시뮬레이터 운동 흐름으로 시작·진행·요약을 확인했다. 캡처와 기기별 범위는 [실제 앱 화면](../../design/phone-design-map/actual/workout-health-access-2026-12-12/index.html)에 보존했다.
