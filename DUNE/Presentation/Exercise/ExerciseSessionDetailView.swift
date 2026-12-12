@@ -88,6 +88,9 @@ struct ExerciseSessionDetailView: View {
                             id: record.id.uuidString, activityType: resolvedActivityType, date: record.date,
                             duration: record.duration, distanceMeters: record.distance.map { $0 * 1_000 }
                         ),
+                        shareMetrics: CardioShareMetrics(
+                            pace: record.averagePaceSecondsPerKm, heartRate: heartRateSummary?.average
+                        ),
                         localRecordID: record.id,
                         healthKitWorkoutID: record.healthKitWorkoutID,
                         onRouteChange: cardioSport == nil ? nil : { cardioRoute = $0 }

@@ -939,6 +939,15 @@ enum TestDataSeeder {
             payload: WorkoutLocationPayload(isIndoor: false, route: route)
         ))
 
+        // Mock HealthKit IDs are not UUIDs, so route queries cannot resolve them.
+        if ProcessInfo.processInfo.arguments.contains("--ui-edition-location") {
+            let park = WorkoutPlace(latitude: 37.5465, longitude: 127.0415, name: "서울숲", source: .manual)
+            context.insert(WorkoutLocationRecord(
+                healthKitWorkoutID: "mock-workout-running-tempo",
+                payload: WorkoutLocationPayload(isIndoor: false, route: route, place: park)
+            ))
+        }
+
         let elliptical = ExerciseRecord(
             date: now.addingTimeInterval(-3_600), exerciseType: "Atlas Indoor Cardio",
             duration: 1_200, calories: 180, exerciseDefinitionID: "elliptical"

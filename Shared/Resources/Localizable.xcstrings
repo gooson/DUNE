@@ -12003,6 +12003,23 @@
         }
       }
     },
+    "Card Theme" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カードのテーマ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카드 테마"
+          }
+        }
+      }
+    },
     "Cardio" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13314,6 +13331,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "저장 위치 선택"
+          }
+        }
+      }
+    },
+    "Choose where to save the PNG in Files." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ファイルでPNGの保存先を選択します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일 앱에서 PNG를 저장할 위치를 선택해요."
           }
         }
       }
@@ -16776,6 +16810,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "백업을 저장하지 못했습니다. 외장 드라이브 연결과 남은 공간을 확인하세요."
+          }
+        }
+      }
+    },
+    "Couldn’t save the image" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画像を保存できませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이미지를 저장하지 못했어요"
           }
         }
       }
@@ -29137,6 +29188,40 @@
         }
       }
     },
+    "Image Preview" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画像プレビュー"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이미지 미리보기"
+          }
+        }
+      }
+    },
+    "Image unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画像を作成できません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이미지를 만들 수 없어요"
+          }
+        }
+      }
+    },
     "Immersive Recovery Space" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -33290,6 +33375,23 @@
         }
       }
     },
+    "Location shared · First and last 300 m hidden" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "位置情報を表示 · 両端の300 mは非表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "위치 공개 · 경로 양끝 300 m 숨김"
+          }
+        }
+      }
+    },
     "Lock out with bar over mid-foot" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -34106,6 +34208,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "지도 데이터 © Apple"
+          }
+        }
+      }
+    },
+    "Map unavailable. The image leaves out the map and route." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地図を読み込めないため、画像に地図とルートを含めていません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지도를 불러오지 못해 지도와 경로를 뺐어요."
           }
         }
       }
@@ -40439,6 +40558,40 @@
         }
       }
     },
+    "Only the place name is shown" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "場所の名前のみ表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "장소 이름만 공개"
+          }
+        }
+      }
+    },
+    "Only the place name will appear when enabled." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オンにすると場所の名前だけを表示します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "켜면 장소 이름만 표시해요."
+          }
+        }
+      }
+    },
     "Open ${target} in DUNE" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -46100,6 +46253,23 @@
         }
       }
     },
+    "Record Card" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録カード"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록 카드"
+          }
+        }
+      }
+    },
     "Record Coverage" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -49281,6 +49451,23 @@
         }
       }
     },
+    "Route Poster" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ルートポスター"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "경로 포스터"
+          }
+        }
+      }
+    },
     "Route sharing preview with the start and finish areas hidden" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -49788,6 +49975,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "완료된 세트를 저장하고 다음 운동으로 이동할까요?"
+          }
+        }
+      }
+    },
+    "Save Image" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画像を保存"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이미지 저장"
           }
         }
       }
@@ -51904,6 +52108,23 @@
         }
       }
     },
+    "Share Card" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共有カード"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "공유 카드"
+          }
+        }
+      }
+    },
     "Share image" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -51923,6 +52144,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이미지 공유"
+          }
+        }
+      }
+    },
+    "Share Image" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画像を共有"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이미지 공유"
+          }
+        }
+      }
+    },
+    "Share Location" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "位置情報を表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "위치 공개"
           }
         }
       }
@@ -52567,6 +52822,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "복구 키 보기"
+          }
+        }
+      }
+    },
+    "Show the recorded location and map. The first and last 300 m stay hidden." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "場所の名前と地図を表示し、ルートの両端を300 mずつ隠します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "장소 이름과 지도를 보여요. 경로 양끝은 각각 300 m씩 숨겨요."
           }
         }
       }
@@ -58457,6 +58729,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 기간의 최근 기록 2,000개까지만 표시해요."
+          }
+        }
+      }
+    },
+    "The route is too short. Only the place name will appear." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ルートが短いため、場所の名前だけを表示します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "경로가 짧아서 장소 이름만 표시해요."
           }
         }
       }
@@ -68029,6 +68318,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동 기록을 찾을 수 없어요"
+          }
+        }
+      }
+    },
+    "Workout Weather" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "運動時の天気"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 당시 날씨"
           }
         }
       }
