@@ -133,6 +133,21 @@ struct WorkoutBadgeAward: Codable, Sendable, Hashable {
 
     let activityType: WorkoutActivityType
     let kind: Kind
+
+    var hasValidDisplayValue: Bool {
+        switch kind {
+        case .personalRecord(_, let value):
+            guard let value else { return true }
+            return value.isFinite && value > 0 && value < Double(Int.max)
+        case .milestone(let milestone):
+            return milestone.tier > 0
+                && milestone.threshold.isFinite
+                && milestone.threshold > 0
+                && milestone.threshold < Double(Int.max)
+                && milestone.achievedValue.isFinite
+                && milestone.achievedValue >= milestone.threshold
+        }
+    }
 }
 
 /// Result of evaluating a workout against reward rules.

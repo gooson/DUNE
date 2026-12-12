@@ -211,7 +211,7 @@ private extension WorkoutBadgeAward {
             return Text(milestone.thresholdLabel)
         case .personalRecord(let type, let value):
             guard let value, value.isFinite, value > 0,
-                  let recordKind = ActivityPersonalRecord.Kind(rawValue: type.rawValue) else { return nil }
+                  let recordKind = ActivityPersonalRecord.Kind(personalRecordType: type) else { return nil }
             let formatted = recordKind.formattedValue(value)
             if let unit = recordKind.unitLabel {
                 return Text(verbatim: formatted + " " + unit)

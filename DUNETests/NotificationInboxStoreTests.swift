@@ -164,6 +164,44 @@ struct NotificationInboxStoreTests {
         #expect(route == .activityPersonalRecords)
     }
 
+    @Test("Unread inbox history survives an unsupported badge payload")
+    func invalidAwardDoesNotDiscardInbox() throws {
+        let suite = "InboxInvalidBadgeAwards.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+
+        let payload = Data("""
+        [
+          {"id":"badge","insightType":"workoutPR","title":"Badge","body":"Award","createdAt":0,
+           "isRead":false,"route":{"destination":"activityPersonalRecords","badgeAwards":[{}]},
+           "source":"localNotification"},
+          {"id":"sleep","insightType":"sleepComplete","title":"Sleep","body":"Sleep","createdAt":1,
+           "isRead":false,"source":"localNotification"}
+        ]
+        """.utf8)
+        let bundleID = Bundle.main.bundleIdentifier ?? "com.dailve"
+        defaults.set(payload, forKey: "\(bundleID).notificationInbox.items")
+
+        let inbox = NotificationInboxStore(defaults: defaults)
+        #expect(inbox.unreadCount() == 2)
+        #expect(inbox.item(withID: "badge")?.route == .activityPersonalRecords)
+        #expect(inbox.item(withID: "sleep")?.insightType == .sleepComplete)
+    }
+
+    @Test("An out-of-range milestone has no displayable award")
+    func invalidMilestoneValueIsIgnored() throws {
+        let malformed = WorkoutBadgeAward(
+            activityType: .running,
+            kind: .milestone(.init(metric: .stepCount, tier: 1, threshold: 1e100, achievedValue: 1e100))
+        )
+        let rawAwards = String(decoding: try JSONEncoder().encode([malformed]), as: UTF8.self)
+        let payload = Data("""
+        {"destination":"activityPersonalRecords","badgeAwards":\(rawAwards)}
+        """.utf8)
+        let route = try JSONDecoder().decode(NotificationRoute.self, from: payload)
+        #expect(route == .activityPersonalRecords)
+    }
+
     private func makeStore() -> NotificationInboxStore {
         let suiteName = "NotificationInboxStoreTests.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suiteName) ?? .standard

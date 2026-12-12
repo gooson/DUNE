@@ -1203,32 +1203,24 @@ enum TestDataSeeder {
                     id: "ui-test-badge-reveal-running",
                     type: "running",
                     activityType: .running,
-                    duration: 1_800,
+                    duration: 1_128,
                     calories: nil,
-                    distance: 6_200,
-                    date: referenceDate.addingTimeInterval(-60),
+                    distance: 4_000,
+                    date: referenceDate,
                     isFromThisApp: false,
                     averagePace: 282
                 )
                 let newPRTypes = PersonalRecordStore.shared.updateIfNewRecords(workout)
                 let outcome = PersonalRecordStore.shared.evaluateReward(for: workout, newPRTypes: newPRTypes)
-                assert(outcome.unlockedBadges.contains {
-                    if case let .personalRecord(.fastestPace, value) = $0.kind { return value == 282 }
-                    return false
-                })
-                insights.insert(contentsOf: [
-                    HealthInsight(
-                        type: .workoutPR,
-                        title: "New Badge Unlocked",
-                        body: "Running personal record badges unlocked.",
-                        severity: .celebration,
-                        date: referenceDate,
-                        route: NotificationRoute(
-                            destination: .activityPersonalRecords,
-                            workoutID: nil,
-                            badgeAwards: outcome.unlockedBadges
-                        )
-                    ),
+                if let event = outcome.representativeEvent,
+                   let badgeInsight = EvaluateHealthInsightUseCase.evaluateWorkoutReward(
+                       activityName: workout.activityType.typeName,
+                       representativeEvent: event,
+                       unlockedBadges: outcome.unlockedBadges
+                   ) {
+                    insights.insert(badgeInsight, at: 0)
+                }
+                insights.append(
                     HealthInsight(
                         type: .workoutPR,
                         title: "Legacy Personal Records Fixture",
@@ -1237,7 +1229,7 @@ enum TestDataSeeder {
                         date: referenceDate.addingTimeInterval(-1),
                         route: .activityPersonalRecords
                     )
-                ], at: 0)
+                )
             }
             if ProcessInfo.processInfo.arguments.contains("--ui-design-map-notification-details") {
                 insights.insert(contentsOf: [
