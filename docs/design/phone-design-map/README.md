@@ -91,6 +91,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-12-13 [운동 기구 연결 실제 화면](actual/gym-equipment-live-2026-12-13/index.html)에 iPhone GymKit 기록 다시 확인과 W28 계기판 층수 저장의 실제 앱 캡처 5장을 등록했다. 기기별 남은 캡처 범위는 갤러리에 기록한다.
+
 2026-12-13 [물 한 잔 기록하기](actual/water-visual-2026-12-13/index.html)에 실제 앱 화면 30장을 추가했다. L01의 미기록, 목표 유무, 첫 잔, 추가 기록과 되돌리기, L14의 물·카페인 입력, Watch H06·H07의 빠른 기록과 취소를 담았다. 합성 기록으로 iPhone 18 Pro, iPad Pro 13형, Duo 접힘과 펼침, Watch 40mm와 46mm를 확인했다. 펼침은 LCD-1을 확인한 뒤 951×669pt 창에서 직접 촬영한 2853×2007px 원본을 썼다. [촬영 정보](actual/water-visual-2026-12-13/manifest.json)에 테스트, 언어, 소스 커밋, 결과 번들과 원본 출처를 기록했다.
 
 2026-12-13 [신체 나이 Beta 개발 빌드 실제 화면 24장](actual/wellness-body-age-beta-2026-12-13/index.html)을 등록했다. 전용 iPhone, iPad, Duo 접힘·펼침에서 H01 진입점과 H15 상세의 추정값 표시, 기록 부족, 펼친 근거를 합성 자료로 확인했다.

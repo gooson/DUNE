@@ -519,6 +519,9 @@ def render_portal() -> None:
     body_age_beta_gallery = "wellness-body-age-beta-2026-12-13/index.html"
     body_age_beta_link = (f'<p><a href="{body_age_beta_gallery}">신체 나이 Beta · H01·H15 개발 빌드 실제 화면</a></p>'
                           if (HERE / "actual" / body_age_beta_gallery).is_file() else '')
+    gym_equipment_live_gallery = "gym-equipment-live-2026-12-13/index.html"
+    gym_equipment_live_link = (f'<p><a href="{gym_equipment_live_gallery}">운동 기구 연결 · GymKit과 W28 실제 화면</a></p>'
+                               if (HERE / "actual" / gym_equipment_live_gallery).is_file() else '')
     stair_floor_gallery = "stair-floors-2026-12-12/index.html"
     stair_floor_link = (f'<p><a href="{stair_floor_gallery}">천국의 계단 · 추정과 계기판 층수 실제 화면</a></p>'
                         if (HERE / "actual" / stair_floor_gallery).is_file() else '')
@@ -537,7 +540,7 @@ def render_portal() -> None:
             '.card img,.pending{display:block;width:100%;height:400px;object-fit:contain;image-orientation:from-image;background:#0b1112}'
             '.pending{display:grid;place-items:center;color:#91a09d}.meta{display:flex;justify-content:space-between;gap:12px;padding:16px}'
             '.meta span{color:#c9ad8e}</style><main><h1>DUNE · 전체 디자인맵</h1>'
-            + whats_new_link
+            + gym_equipment_live_link + whats_new_link
             + '<p><a href="release-0.9.0/index.html">0.9.0 · 새 소식과 공지 상세</a></p>'
             '<p>iPhone·iPad·Duo의 현재 앱 실제 화면과 Watch 운동 재작업 결과를 한곳에서 확인합니다.</p>'
             '<p><a href="app-icon-2026-11-16/index.html" style="color:#e8bf94">82·71·87 앱 아이콘 선택 · P04·테마 자동색 · 시작 화면 실제 캡처 →</a></p>'

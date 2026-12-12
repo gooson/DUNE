@@ -1,0 +1,63 @@
+{
+  "source": "XCTest attachments from the passed GymKitRecheckUITests selector",
+  "base_revision": "aab2656e1",
+  "source_changes": "GymKit guide accessibility identifier and scroll-aware XCTest applied when capturing.",
+  "pending": [
+    "iPhone FTMS W23/W24",
+    "iPad W23/W24/W28",
+    "Duo W23/W24/W28",
+    "Watch C10"
+  ],
+  "captures": [
+    {
+      "device": "iPhone 18 Pro · iOS 27.2",
+      "screen": "GymKit",
+      "state": "GymKit 기록 확인 전",
+      "file": "iphone-gymkit-pending.png",
+      "test": "GymKitRecheckUITests/testCheckAgainOpensImportedStairWorkoutAndSavesConsoleFloors()",
+      "xcresult": "Test-DUNEUITests-2026.12.13_04-05-35-+0900.xcresult",
+      "attachment": "GymKit check again pending_0_B837F00C-3416-4C07-BCDF-CB4D754BA81F.png",
+      "sha256": "eed7c1598273c2a9052bdc0d88286213b9d9f60127d4a16e31be427f21450462"
+    },
+    {
+      "device": "iPhone 18 Pro · iOS 27.2",
+      "screen": "GymKit",
+      "state": "확인된 GymKit 운동",
+      "file": "iphone-gymkit-confirmed.png",
+      "test": "GymKitRecheckUITests/testCheckAgainOpensImportedStairWorkoutAndSavesConsoleFloors()",
+      "xcresult": "Test-DUNEUITests-2026.12.13_04-05-35-+0900.xcresult",
+      "attachment": "GymKit confirmed imported workout_0_150AAC5A-B0CC-4B89-AE54-477ABA689E1C.png",
+      "sha256": "2b5b462bb35700c2eaf5bbfd1c981509bd32ccd88765b17ada37504dba55a2f2"
+    },
+    {
+      "device": "iPhone 18 Pro · iOS 27.2",
+      "screen": "W28",
+      "state": "층수 표본 없음",
+      "file": "iphone-w28-no-floors.png",
+      "test": "GymKitRecheckUITests/testCheckAgainOpensImportedStairWorkoutAndSavesConsoleFloors()",
+      "xcresult": "Test-DUNEUITests-2026.12.13_04-05-35-+0900.xcresult",
+      "attachment": "W28 imported stair workout without floors_0_2914361A-57CD-44F6-8B6E-247EFFD27871.png",
+      "sha256": "452ff287694c4bb3312889b9e883667a5b370c0033a59cdeb6784a2fef79d784"
+    },
+    {
+      "device": "iPhone 18 Pro · iOS 27.2",
+      "screen": "W28",
+      "state": "계기판 층수 입력",
+      "file": "iphone-w28-floor-entry.png",
+      "test": "GymKitRecheckUITests/testCheckAgainOpensImportedStairWorkoutAndSavesConsoleFloors()",
+      "xcresult": "Test-DUNEUITests-2026.12.13_04-05-35-+0900.xcresult",
+      "attachment": "W28 imported stair floor editor_0_28460AB8-951F-465E-A2AF-0E8DAA40A9C7.png",
+      "sha256": "cf4e5eb22ae55f441bfd5ab2ca54668445bc0f3bd102f7accd8472205499260e"
+    },
+    {
+      "device": "iPhone 18 Pro · iOS 27.2",
+      "screen": "W28",
+      "state": "계기판 층수 저장",
+      "file": "iphone-w28-floor-saved.png",
+      "test": "GymKitRecheckUITests/testCheckAgainOpensImportedStairWorkoutAndSavesConsoleFloors()",
+      "xcresult": "Test-DUNEUITests-2026.12.13_04-05-35-+0900.xcresult",
+      "attachment": "W28 imported stair floor correction_0_E1C5A02F-A949-44CA-869A-B12667B18C5B.png",
+      "sha256": "051d6a58b40e641b181df8eb3abddeb3540d1dcac5857f00231f006c812ffd14"
+    }
+  ]
+}
