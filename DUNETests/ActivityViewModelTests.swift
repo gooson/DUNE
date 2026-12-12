@@ -601,8 +601,23 @@ struct ActivityViewModelTests {
         #expect(vm.recentWorkouts.isEmpty)
         #expect(vm.weeklyExerciseMinutes.count == 7) // Gap-filled with zeros
         #expect(vm.trainingReadiness == nil)
-        #expect(vm.readinessEvidenceState == .none)
-        #expect(vm.readinessAvailableSources.isEmpty)
+        #expect(vm.readinessRecordProgress?.hrvDays == 0)
+        #expect(vm.readinessRecordProgress?.restingHeartRateDays == 0)
+    }
+
+    @Test("Activity keeps local workouts while Apple Health access is deferred",
+          .enabled(if: HealthKitManager.shared.isAvailable))
+    func deferredHealthAccessKeepsLocalRecords() async {
+        let snapshot = makeEmptyActivitySharedSnapshot(
+            hrvSamples: [HRVSample(value: 50, date: Date())]
+        )
+        let vm = makeViewModel(sharedHealthDataService: MockSharedHealthDataService(snapshot: snapshot))
+
+        await vm.loadActivityData(records: [makeStrengthRecord()], canReadHealth: false)
+
+        #expect(vm.trainingReadiness == nil)
+        #expect(vm.readinessRecordProgress == nil)
+        #expect(vm.fatigueStates.contains { $0.lastTrainedDate != nil })
     }
 
     @Test("One valid HRV day remains partial evidence without a numeric score")
@@ -613,8 +628,8 @@ struct ActivityViewModelTests {
         let vm = makeViewModel(sharedHealthDataService: MockSharedHealthDataService(snapshot: snapshot))
         await vm.loadActivityData()
         #expect(vm.trainingReadiness == nil)
-        #expect(vm.readinessEvidenceState == .partial)
-        #expect(vm.readinessAvailableSources.contains(String(localized: "HRV")))
+        #expect(vm.readinessRecordProgress?.hrvDays == 1)
+        #expect(vm.readinessRecordProgress?.needsHeartRateBaseline == true)
     }
 
     @Test("Activity scores recent measured evidence and keeps each input's date")
@@ -646,7 +661,7 @@ struct ActivityViewModelTests {
 
         await vm.loadActivityData(records: [makeStrengthRecord()])
 
-        #expect(vm.readinessEvidenceState == .sufficient)
+        #expect(vm.readinessRecordProgress?.needsHeartRateBaseline == false)
         #expect(vm.readinessSleepAvailable)
         let dates = try #require(vm.trainingReadiness?.measurementDates)
         #expect(dates == .init(hrv: yesterday, restingHeartRate: twoDaysAgo, sleep: yesterday))

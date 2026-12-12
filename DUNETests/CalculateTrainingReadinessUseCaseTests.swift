@@ -79,7 +79,7 @@ struct CalculateTrainingReadinessUseCaseTests {
     @Test("One recent sleep record satisfies the sleep requirement")
     func oneRecentSleepRecordSatisfiesRequirement() {
         let input = makeDefaultInput(sleepDaysAgo: 7)
-        let progress = sut.recordProgress(input: input)
+        let progress = sut.evaluate(input: input).progress
 
         #expect(progress.hasRecentSleep)
         #expect(!progress.needsHeartRateBaseline)
@@ -94,7 +94,7 @@ struct CalculateTrainingReadinessUseCaseTests {
             rhrBaseline: [61, 62, 60, 0, .infinity],
             sleepDaysAgo: 8
         )
-        let progress = sut.recordProgress(input: input)
+        let progress = sut.evaluate(input: input).progress
 
         #expect(progress.hrvDays == 4)
         #expect(progress.restingHeartRateDays == 3)

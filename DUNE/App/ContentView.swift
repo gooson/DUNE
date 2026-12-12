@@ -318,6 +318,7 @@ struct ContentView: View {
                         scoreRefreshService: scoreRefreshService,
                         scrollToTopSignal: activityScrollToTopSignal,
                         refreshSignal: refreshSignal,
+                        canLoadHealthKitData: canLoadHealthKitData,
                         notificationWorkoutID: notificationOpenWorkoutID,
                         notificationRouteSignal: notificationRouteSignal,
                         shortcutTemplateID: shortcutTemplateID,

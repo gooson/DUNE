@@ -22,6 +22,7 @@ struct DUNEApp: App {
     @State private var isAdvancingLaunchExperience = false
     @State private var isRequestingWorkoutHealthAccess = false
     @State private var hasPendingHealthKitRequest = false
+    @State private var isRefreshingHealthAccess = false
     @State private var hasFailedHealthKitAuthorizationThisLaunch = false
 #if DEBUG
     @State private var isUITestAuthorizationDeferred = DUNEApp.isRunningUITests
@@ -728,7 +729,7 @@ struct DUNEApp: App {
 
     private var canLoadHealthKitData: Bool {
         let authorizationCompleted = Self.shouldBypassLaunchExperienceForTests
-            || hasRequestedHealthKitAuthorization
+            || (hasRequestedHealthKitAuthorization && !isRefreshingHealthAccess)
 #if DEBUG
         return authorizationCompleted && !isUITestAuthorizationDeferred
 #else
@@ -765,24 +766,24 @@ struct DUNEApp: App {
                 showConsentSheet = true
                 return
             case .whatsNew:
-                presentAutomaticWhatsNewIfNeeded()
+                await presentAutomaticWhatsNewIfNeeded()
                 return
             case .ready:
-                finishLaunchExperienceIfNeeded()
+                await finishLaunchExperienceIfNeeded()
                 return
             }
         }
     }
 
     @MainActor
-    private func presentAutomaticWhatsNewIfNeeded() {
+    private func presentAutomaticWhatsNewIfNeeded() async {
         let version = whatsNewManager.currentAppVersion()
         let build = whatsNewManager.currentBuildNumber()
 
         guard !build.isEmpty,
               let currentRelease = whatsNewManager.currentRelease(for: version),
               whatsNewStore.shouldShowBadge(version: currentRelease.version, build: build) else {
-            finishLaunchExperienceIfNeeded()
+            await finishLaunchExperienceIfNeeded()
             return
         }
 
@@ -811,9 +812,10 @@ struct DUNEApp: App {
     }
 
     @MainActor
-    private func finishLaunchExperienceIfNeeded() {
+    private func finishLaunchExperienceIfNeeded() async {
         guard !isLaunchExperienceReady else { return }
 
+        await updatePendingHealthKitRequest()
         isLaunchExperienceReady = true
         startRuntimeServicesIfNeeded()
         Task { await requestDeferredNotificationAuthorizationIfNeeded() }
@@ -860,15 +862,20 @@ struct DUNEApp: App {
     }
 
     @MainActor
+    private func updatePendingHealthKitRequest() async {
+        guard hasRequestedHealthKitAuthorization, !Self.shouldBypassLaunchExperienceForTests,
+              !isRequestingWorkoutHealthAccess, !isRefreshingHealthAccess,
+              let needsRequest = try? await HealthKitManager.shared.needsAuthorizationRequest(),
+              !isRequestingWorkoutHealthAccess, !isRefreshingHealthAccess else { return }
+        hasPendingHealthKitRequest = needsRequest
+    }
+
+    @MainActor
     private func refreshLimitedReadAccessIfNeeded() async {
-        guard let appRuntime else { return }
-        guard hasRequestedHealthKitAuthorization,
-              !Self.shouldBypassLaunchExperienceForTests else { return }
-        if !isRequestingWorkoutHealthAccess,
-           let needsRequest = try? await HealthKitManager.shared.needsAuthorizationRequest(),
-           !isRequestingWorkoutHealthAccess {
-            hasPendingHealthKitRequest = needsRequest
-        }
+        guard let appRuntime, hasRequestedHealthKitAuthorization,
+              !Self.shouldBypassLaunchExperienceForTests, !isRefreshingHealthAccess else { return }
+        if isLaunchExperienceReady { await updatePendingHealthKitRequest() }
+        guard !isRefreshingHealthAccess else { return }
         let windowChanged = await HealthKitManager.shared.refreshLimitedReadAccessWindow()
         if windowChanged {
             LifeHealthKitWorkouts.shared.invalidateWorkoutHistory(discardCached: true)
@@ -910,31 +917,41 @@ struct DUNEApp: App {
 
     @MainActor
     private func requestWorkoutHealthAccess() async -> WorkoutHealthAccessResult {
-        guard let appRuntime, isLaunchExperienceReady, scenePhase == .active,
-              !isRequestingWorkoutHealthAccess else { return .failed }
+        guard appRuntime != nil, isLaunchExperienceReady, scenePhase == .active,
+              !isRequestingWorkoutHealthAccess, !isRefreshingHealthAccess else { return .failed }
 
         isRequestingWorkoutHealthAccess = true
         defer { isRequestingWorkoutHealthAccess = false }
         do {
-            try await HealthKitManager.shared.requestAuthorization()
-            await invalidateWidgetHistoryIfNeeded()
-            let hadPendingConditionChange = await HealthKitManager.shared.conditionAccessChangePending()
-            let clearedConditionHistory = await invalidateConditionHistoryIfNeeded()
-            await appRuntime.refreshCoordinator.invalidateCacheOnly()
-            let canSaveWorkouts = await HealthKitManager.shared.authorizationStatus(for: .workoutType())
-                == .sharingAuthorized
+            let canSaveWorkouts = try await HealthKitManager.shared.requestWorkoutContextAuthorization()
+            isRefreshingHealthAccess = true
             hasRequestedHealthKitAuthorization = true
             hasPendingHealthKitRequest = false
             hasFailedHealthKitAuthorizationThisLaunch = false
-            appRuntime.observerManager?.startObserving()
-            if !hadPendingConditionChange || clearedConditionHistory {
-                await appRuntime.refreshCoordinator.forceRefresh()
-            }
+            Task { await finalizeHealthAccessRefresh() }
             return .completed(canSaveWorkouts: canSaveWorkouts)
         } catch {
             hasFailedHealthKitAuthorizationThisLaunch = true
             AppLogger.healthKit.error("Contextual HealthKit authorization failed: \(error.localizedDescription)")
             return .failed
+        }
+    }
+
+    @MainActor
+    private func finalizeHealthAccessRefresh() async {
+        defer { isRefreshingHealthAccess = false }
+        _ = await HealthKitManager.shared.refreshLimitedReadAccessWindow()
+        await invalidateWidgetHistoryIfNeeded()
+        let hadPendingConditionChange = await HealthKitManager.shared.conditionAccessChangePending()
+        let clearedConditionHistory = await invalidateConditionHistoryIfNeeded()
+        guard let appRuntime else { return }
+        await appRuntime.refreshCoordinator.invalidateCacheOnly()
+        appRuntime.observerManager?.startObserving()
+        isRefreshingHealthAccess = false
+        // Readiness and Today reload when the access gate opens. Keep the original
+        // coordinator refresh conditional on condition history invalidation.
+        if !hadPendingConditionChange || clearedConditionHistory {
+            await appRuntime.refreshCoordinator.forceRefresh()
         }
     }
 

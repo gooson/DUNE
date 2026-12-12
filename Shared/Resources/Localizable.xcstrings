@@ -47307,19 +47307,19 @@
         }
       }
     },
-    "Save workouts to Apple Health and use heart and sleep records for training readiness." : {
+    "Save workouts to Apple Health and use health records for readiness and wellness." : {
       "extractionState" : "manual",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ワークアウトをAppleヘルスケアに保存し、心拍数と睡眠の記録からトレーニング準備度を計算します。"
+            "value" : "ワークアウトをAppleヘルスケアに保存し、健康記録をトレーニング準備度とウェルネスに使います。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "운동을 Apple 건강에 저장하고, 심박과 수면 기록으로 운동 준비도를 계산해요."
+            "value" : "운동을 Apple 건강에 저장하고 건강 기록을 준비도와 웰니스에 활용해요."
           }
         }
       }
@@ -64919,6 +64919,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "언제든 iCloud 없이 앱을 사용할 수 있어요. 데이터는 이 기기에만 남아요."
+          }
+        }
+      }
+    },
+    "You can choose which activity, sleep, body, and vital records DUNE can access." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "活動、睡眠、身体測定、バイタルのうち、DUNEと共有する記録を選べます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "활동, 수면, 신체 측정, 바이탈 기록의 공유 범위를 선택할 수 있어요."
           }
         }
       }

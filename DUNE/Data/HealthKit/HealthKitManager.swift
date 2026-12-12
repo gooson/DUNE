@@ -93,6 +93,11 @@ actor HealthKitManager: HealthKitManaging {
         try await requestAuthorization(toShare: standardShareTypes)
     }
 
+    func requestWorkoutContextAuthorization() async throws -> Bool {
+        try await requestAuthorization(toShare: standardShareTypes, refreshAccessWindow: false)
+        return store.authorizationStatus(for: .workoutType()) == .sharingAuthorized
+    }
+
     func needsAuthorizationRequest() async throws -> Bool {
         guard isAvailable else { return false }
         return try await store.statusForAuthorizationRequest(
@@ -111,7 +116,10 @@ actor HealthKitManager: HealthKitManaging {
         )
     }
 
-    private func requestAuthorization(toShare shareTypes: Set<HKSampleType>) async throws {
+    private func requestAuthorization(
+        toShare shareTypes: Set<HKSampleType>,
+        refreshAccessWindow: Bool = true
+    ) async throws {
         guard isAvailable else {
             logger.error("HealthKit not available on this device")
             throw HealthKitError.notAvailable
@@ -121,7 +129,7 @@ actor HealthKitManager: HealthKitManaging {
                 toShare: shareTypes,
                 read: standardReadTypes
             )
-            _ = await refreshLimitedReadAccessWindow()
+            if refreshAccessWindow { _ = await refreshLimitedReadAccessWindow() }
             logger.info("HealthKit authorization requested successfully")
         } catch {
             logger.error("HealthKit authorization failed: \(error.localizedDescription)")

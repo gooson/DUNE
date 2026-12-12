@@ -165,7 +165,13 @@ struct ActivityView: View {
         return ActivityTabletGrid.isEnabled ? ActivityTabletGrid.contentMaxWidth : DS.Layout.rootContentMaxWidth
     }
 
+    private struct LoadTrigger: Equatable {
+        let refreshSignal: Int
+        let canReadHealth: Bool
+    }
+
     private let refreshSignal: Int
+    private let canLoadHealthKitData: Bool
     private let scoreRefreshService: ScoreRefreshService?
 
     private var recordsUpdateKey: RecordsUpdateKey {
@@ -195,6 +201,7 @@ struct ActivityView: View {
         scoreRefreshService: ScoreRefreshService? = nil,
         scrollToTopSignal: Int = 0,
         refreshSignal: Int = 0,
+        canLoadHealthKitData: Bool = true,
         notificationWorkoutID: String? = nil,
         notificationRouteSignal: Int = 0,
         shortcutTemplateID: UUID? = nil,
@@ -206,6 +213,7 @@ struct ActivityView: View {
         _viewModel = State(initialValue: ActivityViewModel(sharedHealthDataService: sharedHealthDataService, scoreRefreshService: scoreRefreshService))
         self.scrollToTopSignal = scrollToTopSignal
         self.refreshSignal = refreshSignal
+        self.canLoadHealthKitData = canLoadHealthKitData
         self.scoreRefreshService = scoreRefreshService
         self.notificationWorkoutID = notificationWorkoutID
         self.notificationRouteSignal = notificationRouteSignal
@@ -242,7 +250,7 @@ struct ActivityView: View {
             }
             .accessibilityIdentifier("activity-root-scroll")
             .waveRefreshable {
-                await viewModel.loadActivityData()
+                await viewModel.loadActivityData(canReadHealth: canLoadHealthKitData)
             }
             .onChange(of: scrollToTopSignal) { _, _ in
                 withAnimation(DS.Animation.standard) {
@@ -257,7 +265,7 @@ struct ActivityView: View {
         .overlay(alignment: .top) {
             if let syncToastMessage {
                 ActivitySyncToast(message: syncToastMessage) {
-                    Task { await viewModel.loadActivityData() }
+                    Task { await viewModel.loadActivityData(canReadHealth: canLoadHealthKitData) }
                 }
                 .padding(.horizontal, DS.Spacing.md)
                 .padding(.top, DS.Spacing.sm)
@@ -401,9 +409,9 @@ struct ActivityView: View {
         }
         // Keep heavy HealthKit reload tied to coordinator/manual refresh only.
         // SwiftData sync churn should update derived UI state without cancel/restart storms.
-        .task(id: refreshSignal) {
+        .task(id: LoadTrigger(refreshSignal: refreshSignal, canReadHealth: canLoadHealthKitData)) {
             hasCompletedWidgetReadinessLoad = false
-            await viewModel.loadActivityData(records: recentRecords)
+            await viewModel.loadActivityData(records: recentRecords, canReadHealth: canLoadHealthKitData)
             guard !Task.isCancelled else { return }
             if !viewModel.isLoading {
                 hasCompletedWidgetReadinessLoad = true
@@ -515,6 +523,7 @@ struct ActivityView: View {
             if requestWorkoutHealthAccess != nil {
                 Text("Connect Apple Health to use heart and sleep records.")
                     .font(.headline)
+                Text("You can choose which activity, sleep, body, and vital records DUNE can access.")
             } else if let progress = viewModel.readinessRecordProgress {
                 if progress.needsHeartRateBaseline {
                     Text("Heart rate records are needed for each baseline.")
@@ -1317,7 +1326,7 @@ struct ActivityView: View {
 #endif
 
         // Retry once after forcing a refresh to absorb timing gaps on cold launch.
-        await viewModel.loadActivityData()
+        await viewModel.loadActivityData(canReadHealth: canLoadHealthKitData)
         guard !Task.isCancelled,
               activeNotificationRouteSignal == routeSignal,
               handledNotificationRouteSignal != routeSignal else { return }

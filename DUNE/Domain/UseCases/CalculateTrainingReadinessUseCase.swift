@@ -1,7 +1,7 @@
 import Foundation
 
 protocol TrainingReadinessCalculating: Sendable {
-    func execute(input: CalculateTrainingReadinessUseCase.Input) -> TrainingReadiness?
+    func evaluate(input: CalculateTrainingReadinessUseCase.Input) -> CalculateTrainingReadinessUseCase.Evaluation
 }
 
 /// Calculates Training Readiness Score (0-100) from HRV, RHR, sleep, and muscle fatigue.
@@ -37,6 +37,11 @@ struct CalculateTrainingReadinessUseCase: TrainingReadinessCalculating, Sendable
     private let zScaleMultiplier = 15.0
     private let minimumStdDev = 0.05
 
+    struct Evaluation {
+        let readiness: TrainingReadiness?
+        let progress: RecordProgress
+    }
+
     struct RecordProgress {
         let hrvDays: Int
         let restingHeartRateDays: Int
@@ -57,8 +62,13 @@ struct CalculateTrainingReadinessUseCase: TrainingReadinessCalculating, Sendable
         let progress: RecordProgress
     }
 
-    func recordProgress(input: Input) -> RecordProgress {
-        evidence(for: input).progress
+    func evaluate(input: Input) -> Evaluation {
+        let evidence = evidence(for: input)
+        return Evaluation(readiness: calculate(input: input, evidence: evidence), progress: evidence.progress)
+    }
+
+    func execute(input: Input) -> TrainingReadiness? {
+        evaluate(input: input).readiness
     }
 
     private func evidence(for input: Input) -> Evidence {
@@ -88,8 +98,7 @@ struct CalculateTrainingReadinessUseCase: TrainingReadinessCalculating, Sendable
         return Evidence(hrv: hrv, recentRestingHeartRate: recentRHR, recentSleep: recentSleep, progress: progress)
     }
 
-    func execute(input: Input) -> TrainingReadiness? {
-        let evidence = evidence(for: input)
+    private func calculate(input: Input, evidence: Evidence) -> TrainingReadiness? {
         let dailyAverages = evidence.hrv
         // A published score requires measured inputs for every weighted component.
         guard !evidence.progress.needsHeartRateBaseline,

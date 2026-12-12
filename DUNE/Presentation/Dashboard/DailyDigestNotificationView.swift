@@ -32,6 +32,8 @@ struct DailyDigestNotificationView: View {
                 if let requestWorkoutHealthAccess {
                     VStack(spacing: DS.Spacing.md) {
                         Text("Connect Apple Health to see your daily metrics.")
+                        Text("You can choose which activity, sleep, body, and vital records DUNE can access.")
+                            .foregroundStyle(.secondary)
                         AppleHealthConnectionButton(request: requestWorkoutHealthAccess)
                     }
                 } else if hasFailedHealthKitAuthorization {

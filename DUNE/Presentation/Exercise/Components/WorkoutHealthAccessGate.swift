@@ -51,7 +51,10 @@ struct WorkoutHealthAccessGate<Content: View>: View {
                         VStack(alignment: .leading, spacing: DS.Spacing.md) {
                             Label("Workout Sync", systemImage: "heart.text.clipboard")
                                 .font(.headline)
-                            Text("Save workouts to Apple Health and use heart and sleep records for training readiness.")
+                            Text("Save workouts to Apple Health and use health records for readiness and wellness.")
+                                .foregroundStyle(.secondary)
+                            Text("You can choose which activity, sleep, body, and vital records DUNE can access.")
+                                .font(.subheadline)
                                 .foregroundStyle(.secondary)
                             if requestFailed {
                                 Text("Could not connect to Apple Health. Try again.")
