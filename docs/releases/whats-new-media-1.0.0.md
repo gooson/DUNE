@@ -1,6 +1,6 @@
 # What’s New 1.0.0 media provenance
 
-The feature order and media order follow `docs/design/layout-map/whats-new-visual-proposal.html` (2026-12-12). Source PNGs are preserved in the design map. App assets are JPEG exports made with `sips`, maximum dimension 1400 px, quality 78. The Day Timeline export removes the unrelated Apple Health backup warning visible above the timeline.
+The feature order and media order follow `docs/design/layout-map/whats-new-visual-proposal.html` (2026-12-12). Source PNGs are preserved in the design map. App assets are JPEG exports made with `sips`, maximum dimension 1400 px, quality 78. The two Day Timeline exports remove the unrelated Apple Health backup warning visible above the timeline.
 
 These are captures of the app running in dedicated simulators. The stair, timeline, and route records use test or synthetic data; the images do not represent a user’s personal health records. The route coordinates are opt-in examples. The Red Breath and rest timer captures are also simulator captures.
 
@@ -14,7 +14,7 @@ These are captures of the app running in dedicated simulators. The stair, timeli
 | `WhatsNew/WatchRestDefault` | `phone-design-map/actual/watch-rest-adjustment-2026-12-12/46mm-default.png` | 87,768 | Full frame. |
 | `WhatsNew/WatchRestAdjustment` | `phone-design-map/actual/watch-rest-adjustment-2026-12-12/46mm-adjustment.png` | 81,301 | Full frame. |
 | `WhatsNew/DayTimeline` | `phone-design-map/actual/today-timeline-2026-12-06/iphone/T24-Today-timeline-records-and-plan.png` | 118,160 | Cropped 360 px from top; 1950 px retained. |
-| `WhatsNew/DayTimelineWorkout` | `phone-design-map/actual/today-timeline-2026-12-06/iphone/W27-Today-timeline-workout-detail.png` | 111,443 | Full frame. |
+| `WhatsNew/DayTimelineWorkout` | `phone-design-map/actual/today-timeline-2026-12-06/iphone/W27-Today-timeline-workout-detail.png` | 117,244 | Cropped 318 px from top; 2304 px retained. |
 | `WhatsNew/ConditionScoreDetail` | `phone-design-map/actual/red-breath-2026-12-12/iphone/light-T04.png` | 127,952 | Full frame. |
 | `WhatsNew/OutdoorRouteDetail` | `full-redesign-map/review/cardio-atlas-2026-10-29/captures/phone-normal/cardio-atlas-recorded-route-detail.png` | 137,791 | Full frame. |
 | `WhatsNew/OutdoorRoutePrivateShare` | `full-redesign-map/review/cardio-atlas-2026-10-29/captures/phone-normal/cardio-atlas-share-private-atlas.png` | 77,999 | Full frame. |
