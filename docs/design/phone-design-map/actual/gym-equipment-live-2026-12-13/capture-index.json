@@ -3,10 +3,8 @@
   "base_revision": "aab2656e1",
   "source_changes": "GymKit guide accessibility identifier and scroll-aware XCTest applied when capturing.",
   "pending": [
-    "iPhone FTMS W23/W24",
-    "iPad W23/W24/W28",
-    "Duo W23/W24/W28",
-    "Watch C10"
+    "Duo 접힘·펼침 W23/W24/W28",
+    "호환 실물 기구 FTMS 및 HealthKit 전송"
   ],
   "captures": [
     {
@@ -58,6 +56,171 @@
       "xcresult": "Test-DUNEUITests-2026.12.13_04-05-35-+0900.xcresult",
       "attachment": "W28 imported stair floor correction_0_E1C5A02F-A949-44CA-869A-B12667B18C5B.png",
       "sha256": "051d6a58b40e641b181df8eb3abddeb3540d1dcac5857f00231f006c812ffd14"
+    },
+    {
+      "device": "iPhone 18 Pro · iOS 27.2",
+      "screen": "W24",
+      "state": "기구 재연결",
+      "file": "iphone-w24-reconnected.png",
+      "test": "FitnessMachineUITests/testWorkoutMenuEquipmentConnectsAndShowsLiveFloorsAfterReconnect()",
+      "xcresult": "Test-DUNEUITests-2026.12.13_04-12-40-+0900.xcresult",
+      "attachment": "Bluetooth equipment reconnected_0_9BD83BAA-D8CB-4427-8FA0-CF1AD8150DDD.png",
+      "source_revision": "b2ea041f0",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "sha256": "7867f1c17eb3ff0de46cf52ba64b65173ded3527f5a6a5e6ec44b3ec551c014f"
+    },
+    {
+      "device": "iPhone 18 Pro · iOS 27.2",
+      "screen": "W24",
+      "state": "연결 중단과 마지막 수신값",
+      "file": "iphone-w24-disconnected.png",
+      "test": "FitnessMachineUITests/testWorkoutMenuEquipmentConnectsAndShowsLiveFloorsAfterReconnect()",
+      "xcresult": "Test-DUNEUITests-2026.12.13_04-12-40-+0900.xcresult",
+      "attachment": "Bluetooth equipment disconnected stale floors_0_6464B140-9DD2-4735-AA50-11B63D77606D.png",
+      "source_revision": "b2ea041f0",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "sha256": "77b55102299a371d8b02ede06fdf41a772dc3a17a623d4eeb70a513ead7cbda1"
+    },
+    {
+      "device": "iPhone 18 Pro · iOS 27.2",
+      "screen": "W24",
+      "state": "운동 중 기구 52층 수신",
+      "file": "iphone-w24-current.png",
+      "test": "FitnessMachineUITests/testWorkoutMenuEquipmentConnectsAndShowsLiveFloorsAfterReconnect()",
+      "xcresult": "Test-DUNEUITests-2026.12.13_04-12-40-+0900.xcresult",
+      "attachment": "Bluetooth equipment 52 live floors_0_31389FC0-D978-4569-94FC-51C4E7B07F67.png",
+      "source_revision": "b2ea041f0",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "sha256": "10279a0525cd0616bae918309986dc290ba91d616d6440937056820fc748a406"
+    },
+    {
+      "device": "iPhone 18 Pro · iOS 27.2",
+      "screen": "W23",
+      "state": "Bluetooth 기구 검색",
+      "file": "iphone-w23-discovered.png",
+      "test": "FitnessMachineUITests/testWorkoutMenuEquipmentConnectsAndShowsLiveFloorsAfterReconnect()",
+      "xcresult": "Test-DUNEUITests-2026.12.13_04-12-40-+0900.xcresult",
+      "attachment": "Bluetooth equipment discovered_0_5831375A-E13A-4F70-8457-D8BA2D1DEDEE.png",
+      "source_revision": "b2ea041f0",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "sha256": "61565e08f8fb9b44bbface35e60bba11ba35fb3e288c4bcd5d6425f6665eb951"
+    },
+    {
+      "device": "iPad Pro 13형 · iPadOS 27.2",
+      "screen": "W24",
+      "state": "기구 재연결",
+      "file": "ipad-w24-reconnected.png",
+      "test": "FitnessMachineUITests/testWorkoutMenuEquipmentConnectsAndShowsLiveFloorsAfterReconnect()",
+      "xcresult": "Test-DUNEUITests-2026.12.13_04-17-52-+0900.xcresult",
+      "attachment": "Bluetooth equipment reconnected_0_2A0C2604-2586-4E33-AF0E-D5552455D96A.png",
+      "source_revision": "f538c1168",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "0d1607b0b35ca6f790b88b4da0b73d35ebca67d99a0f72dface8b9a35485549e"
+    },
+    {
+      "device": "iPad Pro 13형 · iPadOS 27.2",
+      "screen": "W24",
+      "state": "연결 중단과 마지막 수신값",
+      "file": "ipad-w24-disconnected.png",
+      "test": "FitnessMachineUITests/testWorkoutMenuEquipmentConnectsAndShowsLiveFloorsAfterReconnect()",
+      "xcresult": "Test-DUNEUITests-2026.12.13_04-17-52-+0900.xcresult",
+      "attachment": "Bluetooth equipment disconnected stale floors_0_620984A3-B899-445F-8F92-76452ACDA531.png",
+      "source_revision": "f538c1168",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "ca4e953f4ef93506109de6e3ec5e975d3f4b0a444380510e674ad8114453acbf"
+    },
+    {
+      "device": "iPad Pro 13형 · iPadOS 27.2",
+      "screen": "W24",
+      "state": "운동 중 기구 52층 수신",
+      "file": "ipad-w24-current.png",
+      "test": "FitnessMachineUITests/testWorkoutMenuEquipmentConnectsAndShowsLiveFloorsAfterReconnect()",
+      "xcresult": "Test-DUNEUITests-2026.12.13_04-17-52-+0900.xcresult",
+      "attachment": "Bluetooth equipment 52 live floors_0_6D567C97-41E3-41D0-8307-04C8ACB53DAC.png",
+      "source_revision": "f538c1168",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "40a2d21036c3be75d581aaf66d0a12664d320230cbf2d1bd9c24c2eca356daee"
+    },
+    {
+      "device": "iPad Pro 13형 · iPadOS 27.2",
+      "screen": "W23",
+      "state": "Bluetooth 기구 검색",
+      "file": "ipad-w23-discovered.png",
+      "test": "FitnessMachineUITests/testWorkoutMenuEquipmentConnectsAndShowsLiveFloorsAfterReconnect()",
+      "xcresult": "Test-DUNEUITests-2026.12.13_04-17-52-+0900.xcresult",
+      "attachment": "Bluetooth equipment discovered_0_B4AE2058-CF26-45D3-A937-CE7F4F5950E1.png",
+      "source_revision": "f538c1168",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "d74186957596c69e50b93c4727bf93d0f884c6b19b183c09f5d270ae8cd387f4"
+    },
+    {
+      "device": "iPad Pro 13형 · iPadOS 27.2",
+      "screen": "W28",
+      "state": "계기판 층수 저장",
+      "file": "ipad-w28-floor-saved.png",
+      "test": "GymKitRecheckUITests/testCheckAgainOpensImportedStairWorkoutAndSavesConsoleFloors()",
+      "xcresult": "Test-DUNEUITests-2026.12.13_04-17-52-+0900.xcresult",
+      "attachment": "W28 imported stair floor correction_0_C53FBC19-7122-42C8-94E3-CF1850C02069.png",
+      "source_revision": "f538c1168",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "8b65031542709ece0b771e76dd092eaa64178782187a4ac256b7563d0023cdd2"
+    },
+    {
+      "device": "iPad Pro 13형 · iPadOS 27.2",
+      "screen": "GymKit",
+      "state": "GymKit 기록 확인 전",
+      "file": "ipad-gymkit-pending.png",
+      "test": "GymKitRecheckUITests/testCheckAgainOpensImportedStairWorkoutAndSavesConsoleFloors()",
+      "xcresult": "Test-DUNEUITests-2026.12.13_04-17-52-+0900.xcresult",
+      "attachment": "GymKit check again pending_0_B0183DA4-8454-48D8-B91A-4A70AF86CD2F.png",
+      "source_revision": "f538c1168",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "9971e71b67d1ff458baa6d8a69c576baf287410eb0baf11b0a7e4c42836070b6"
+    },
+    {
+      "device": "Apple Watch Series 12 46mm · watchOS 27.2",
+      "screen": "C10",
+      "state": "연결 중단과 마지막 52층",
+      "file": "watch-c10-last-floors.png",
+      "test": "WatchWorkoutFlowSmokeTests/testStairFTMSLastValueKeepsWatchElapsedAndHeartRate()",
+      "xcresult": "Test-DUNEWatchUITests-2026.12.13_04-22-01-+0900.xcresult",
+      "attachment": "watch-design-map-C10-ftms-last-value_0_DFEF73B1-E540-4776-919A-43A6D6C5559A.png",
+      "source_revision": "f538c1168",
+      "pixels": [
+        416,
+        496
+      ],
+      "sha256": "614029f3d6fda71c972ed24b837348588df90fa2cc87067ab39903504b12e709"
     }
   ]
 }
