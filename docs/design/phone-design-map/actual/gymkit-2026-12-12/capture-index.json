@@ -90,26 +90,128 @@
     },
     "duo": {
       "label": "iPhone Duo 접힘 · 외부 LCD",
-      "source_revision": "d97bbf9ea",
-      "result_bundle": "Test-DUNEUITests-2026.12.12_16-07-07-+0900.xcresult",
+      "source_revision": "3e876f22d53871c7f7032c12eb7dfd97d9e86516",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_16-32-03-+0900.xcresult",
       "captures": [
+        {
+          "title": "운동 메뉴 · GymKit",
+          "image": "duo-workout-menu.png",
+          "test": "ActivityExerciseRegressionTests/testGymKitWorkoutMenuShowsBothSystemConnectionPaths()",
+          "attachment": "GymKit workout menu entry_0_3378E072-3EFF-47D5-B4F5-FE121088C05A.png",
+          "source_revision": "3e876f22d53871c7f7032c12eb7dfd97d9e86516",
+          "result_bundle": "Test-DUNEUITests-2026.12.12_16-32-03-+0900.xcresult"
+        },
+        {
+          "title": "GymKit 감지 안내",
+          "image": "duo-gymkit-guide.png",
+          "test": "ActivityExerciseRegressionTests/testGymKitWorkoutMenuShowsBothSystemConnectionPaths()",
+          "attachment": "GymKit iPhone and Watch connection guidance_0_FEAA8890-CACD-4AAF-876D-46E48C08C287.png",
+          "source_revision": "3e876f22d53871c7f7032c12eb7dfd97d9e86516",
+          "result_bundle": "Test-DUNEUITests-2026.12.12_16-32-03-+0900.xcresult"
+        },
+        {
+          "title": "운동 종료 및 동기화 안내",
+          "image": "duo-gymkit-finish.png",
+          "test": "ActivityExerciseRegressionTests/testGymKitWorkoutMenuShowsBothSystemConnectionPaths()",
+          "attachment": "GymKit workout finish and record guidance_0_03560476-CDF9-41AE-B01C-A3D5CBB8536C.png",
+          "source_revision": "3e876f22d53871c7f7032c12eb7dfd97d9e86516",
+          "result_bundle": "Test-DUNEUITests-2026.12.12_16-32-03-+0900.xcresult"
+        },
         {
           "title": "W28 · GymKit 출처 표시",
           "image": "duo-w28-gymkit.png",
           "test": "ActivityExerciseRegressionTests/testGymKitWorkoutSourceAppearsOnlyForSeededGymKitRecord()",
-          "attachment": "W28 GymKit workout source_0_A372B1A7-9E71-4B36-B2E4-7031FF8DF63B.png",
-          "source_revision": "d97bbf9ea",
-          "result_bundle": "Test-DUNEUITests-2026.12.12_16-07-07-+0900.xcresult"
+          "attachment": "W28 GymKit workout source_0_D6B6F54E-7E80-40EF-BC6F-A3AA2E6E162F.png",
+          "source_revision": "3e876f22d53871c7f7032c12eb7dfd97d9e86516",
+          "result_bundle": "Test-DUNEUITests-2026.12.12_16-32-03-+0900.xcresult"
         },
         {
           "title": "W28 · 출처를 확인할 수 없는 운동",
           "image": "duo-w28-standard.png",
           "test": "ActivityExerciseRegressionTests/testGymKitWorkoutSourceAppearsOnlyForSeededGymKitRecord()",
-          "attachment": "W28 workout without GymKit source_0_9C17D8F2-2B5C-4B9C-8F82-88C042F84CDA.png",
-          "source_revision": "d97bbf9ea",
-          "result_bundle": "Test-DUNEUITests-2026.12.12_16-07-07-+0900.xcresult"
+          "attachment": "W28 workout without GymKit source_0_1C2D049A-F356-4C42-9B3E-C1E93A569E88.png",
+          "source_revision": "3e876f22d53871c7f7032c12eb7dfd97d9e86516",
+          "result_bundle": "Test-DUNEUITests-2026.12.12_16-32-03-+0900.xcresult"
         }
-      ]
+      ],
+      "test_cases_passed": 2,
+      "active_display_before": {
+        "name": "LCD",
+        "displayId": 1,
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "currentOrientation": "rot0"
+      },
+      "active_display_after": {
+        "name": "LCD",
+        "displayId": 1,
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "currentOrientation": "rot0"
+      }
+    },
+    "duo-open": {
+      "label": "iPhone Duo 펼침 · 내부 LCD-1",
+      "source_revision": "789279312dadbb6c17832e808c5986d8133b78be",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_16-42-35-+0900.xcresult",
+      "captures": [
+        {
+          "title": "운동 메뉴 · GymKit",
+          "image": "duo-open-workout-menu.png",
+          "test": "ActivityExerciseRegressionTests/testGymKitWorkoutMenuShowsBothSystemConnectionPaths()",
+          "checkpoint": "003 GymKit workout menu entry",
+          "source_revision": "789279312dadbb6c17832e808c5986d8133b78be",
+          "result_bundle": "Test-DUNEUITests-2026.12.12_16-42-35-+0900.xcresult"
+        },
+        {
+          "title": "GymKit 감지 안내",
+          "image": "duo-open-gymkit-guide.png",
+          "test": "ActivityExerciseRegressionTests/testGymKitWorkoutMenuShowsBothSystemConnectionPaths()",
+          "checkpoint": "005 GymKit iPhone and Watch connection guidance",
+          "source_revision": "789279312dadbb6c17832e808c5986d8133b78be",
+          "result_bundle": "Test-DUNEUITests-2026.12.12_16-42-35-+0900.xcresult"
+        },
+        {
+          "title": "W28 · GymKit 출처 표시",
+          "image": "duo-open-w28-gymkit.png",
+          "test": "ActivityExerciseRegressionTests/testGymKitWorkoutSourceAppearsOnlyForSeededGymKitRecord()",
+          "checkpoint": "012 W28 GymKit workout source",
+          "source_revision": "789279312dadbb6c17832e808c5986d8133b78be",
+          "result_bundle": "Test-DUNEUITests-2026.12.12_16-42-35-+0900.xcresult"
+        },
+        {
+          "title": "W28 · 출처를 확인할 수 없는 운동",
+          "image": "duo-open-w28-standard.png",
+          "test": "ActivityExerciseRegressionTests/testGymKitWorkoutSourceAppearsOnlyForSeededGymKitRecord()",
+          "checkpoint": "016 W28 workout without GymKit source",
+          "source_revision": "789279312dadbb6c17832e808c5986d8133b78be",
+          "result_bundle": "Test-DUNEUITests-2026.12.12_16-42-35-+0900.xcresult"
+        }
+      ],
+      "capture_method": "XCTest checkpoint and simctl io screenshot on active LCD-1",
+      "test_cases_passed": 2,
+      "active_display_before": {
+        "name": "LCD-1",
+        "displayId": 3,
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90"
+      },
+      "active_display_after": {
+        "name": "LCD-1",
+        "displayId": 3,
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90"
+      }
     }
   }
 }
