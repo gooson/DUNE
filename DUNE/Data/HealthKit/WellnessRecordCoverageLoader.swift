@@ -1,5 +1,4 @@
 import Foundation
-import HealthKit
 
 enum WellnessRecordCoverageLoader {
     typealias Coverage = WellnessRecordCoverage
@@ -117,45 +116,27 @@ extension WellnessRecordCoverageLoader {
         let days = Array(window.days.suffix(WellnessBodyAgeExperiment.dayCount))
         let manager = HealthKitManager.shared
         guard let start = days.first, manager.isAvailable else {
-            return .init(chronologicalAge: nil, days: [], model: model, inputReadFailed: true)
+            return .init(chronologicalAge: nil, days: [], model: model, stepReadFailed: true)
         }
         let birth = await manager.bodyAgeBirthDate()
         let age = birth.flatMap { WellnessBodyAgeExperiment.age(from: $0, on: now, timeZone: window.calendar.timeZone) }
         async let stepRecords = try? StepsQueryService(manager: manager).fetchStepsCollection(
             start: start, end: window.end, interval: DateComponents(day: 1)
         )
-        async let heartRateHours = try? fetchWatchHeartRateHours(
-            manager: manager, start: start, end: window.end, calendar: window.calendar
+        async let heartRateHours = try? manager.bodyAgeWatchHeartRateHours(
+            start: start, end: window.end, calendar: window.calendar
         )
         let (steps, hours) = await (stepRecords, heartRateHours)
         let stepsByDay = Dictionary((steps ?? []).map { ($0.date, $0.sum) }, uniquingKeysWith: { first, _ in first })
         let rows = days.map { day in
             WellnessBodyAgeExperiment.Day(
-                date: day, steps: stepsByDay[day], watchHeartRateHours: hours.map { $0[day]?.count ?? 0 }
+                date: day, steps: stepsByDay[day], watchHeartRateHours: hours.map { $0[day] ?? 0 }
             )
         }
-        return .init(chronologicalAge: age, days: rows, model: model, inputReadFailed: steps == nil || hours == nil)
-    }
-
-    private static func fetchWatchHeartRateHours(
-        manager: HealthKitManager, start: Date, end: Date, calendar: Calendar
-    ) async throws -> [Date: Set<Date>] {
-        let heartRate = HKQuantityType(.heartRate)
-        try await manager.ensureNotDenied(for: heartRate)
-        let predicate = HKQuery.predicateForSamples(withStart: start, end: end, options: .strictStartDate)
-        let query = HKSampleQueryDescriptor(
-            predicates: [.quantitySample(type: heartRate, predicate: predicate)], sortDescriptors: []
+        return .init(
+            chronologicalAge: age, days: rows, model: model,
+            stepReadFailed: steps == nil, watchReadFailed: hours == nil
         )
-        let samples = try await manager.execute(query)
-        var hours: [Date: Set<Date>] = [:]
-        for sample in samples where sample.startDate >= start && sample.startDate < end {
-            guard HeartRateQueryService.isWatchSource(
-                productType: sample.sourceRevision.productType,
-                bundleIdentifier: sample.sourceRevision.source.bundleIdentifier
-            ), let hour = calendar.dateInterval(of: .hour, for: sample.startDate)?.start else { continue }
-            hours[calendar.startOfDay(for: sample.startDate), default: []].insert(hour)
-        }
-        return hours
     }
     #endif
 }

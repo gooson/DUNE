@@ -10,7 +10,7 @@ struct WellnessView: View {
     @State private var isShowingRealtimePosture = false
     @State private var lastHandledWeightEntrySignal = 0
     @State private var vitalSourceRefreshGeneration = 0
-    @State private var bodyAge: WellnessBodyAgeExperiment?
+    @State private var bodyAgeSession = WellnessBodyAgeSession()
     @Environment(\.modelContext) private var modelContext
     @Environment(\.appTheme) private var theme
     @Environment(\.artistTabPlaybackVisible) private var artistTabPlaybackVisible
@@ -180,8 +180,7 @@ struct WellnessView: View {
         }
         .task(id: refreshSignal) {
             guard let bodyAgeResearch else { return }
-            let result = await bodyAgeResearch.load()
-            if !Task.isCancelled { bodyAge = result }
+            await bodyAgeSession.refresh(bodyAgeResearch.load)
         }
         .backgroundPreferenceValue(TabHeroFramePreferenceKey.self) { heroFrame in
             TabWaveBackground()
@@ -419,12 +418,14 @@ struct WellnessView: View {
 
     private var recordCoverageLink: some View {
         NavigationLink {
-            WellnessRecordCoverageView(loadCoverage: loadRecordCoverage, bodyAge: $bodyAge, bodyAgeResearch: bodyAgeResearch)
+            WellnessRecordCoverageView(
+                loadCoverage: loadRecordCoverage, bodyAgeSession: bodyAgeSession, bodyAgeResearch: bodyAgeResearch
+            )
         } label: {
             if bodyAgeResearch != nil {
                 HeroCard(tintColor: DS.Color.body) {
                     HStack(spacing: DS.Spacing.md) {
-                        WellnessBodyAgeSummary(result: bodyAge, placement: .entry)
+                        WellnessBodyAgeSummary(result: bodyAgeSession.result, placement: .entry)
                         recordCoverageChevron
                     }
                     .contentShape(Rectangle())

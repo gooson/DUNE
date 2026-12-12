@@ -21616,23 +21616,6 @@
         }
       }
     },
-    "Estimate Pending" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "推定待ち"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "계산 대기"
-          }
-        }
-      }
-    },
     "Estimated 1RM" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -39576,23 +39559,6 @@
         }
       }
     },
-    "No Step Record" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "歩数記録なし"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "걸음 기록 없음"
-          }
-        }
-      }
-    },
     "No streak history yet." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -47167,6 +47133,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기록은 개인 iCloud 컨테이너에 보관됩니다."
+          }
+        }
+      }
+    },
+    "Records Available" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録あり"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록 확인됨"
           }
         }
       }
@@ -57069,6 +57052,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "걸음 기록 부족"
+          }
+        }
+      }
+    },
+    "Step records unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "歩数記録を読み込めません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "걸음 기록을 불러올 수 없어요"
           }
         }
       }

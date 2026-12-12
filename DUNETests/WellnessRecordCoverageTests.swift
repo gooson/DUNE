@@ -91,9 +91,31 @@ struct WellnessBodyAgeExperimentTests {
     @Test func keepsChronologicalAgeWhenInputsFail() throws {
         let model = try #require(WellnessBodyAgeExperiment.Model(configuration: "-2,1,0,0,10"))
         let complete = days(steps: Array(repeating: 7_000, count: 7))
-        let result = WellnessBodyAgeExperiment(chronologicalAge: 40, days: complete, model: model, inputReadFailed: true)
+        let result = WellnessBodyAgeExperiment(chronologicalAge: 40, days: complete, model: model, stepReadFailed: true)
         #expect(result.estimate == nil)
         #expect(result.chronologicalAge == 40)
+        #expect(result.stepReadFailed)
+    }
+
+    @MainActor @Test func aLateReadCannotReplaceAFresherResult() async {
+        let session = WellnessBodyAgeSession()
+        let (started, markStarted) = AsyncStream<Void>.makeStream()
+        let (results, complete) = AsyncStream<WellnessBodyAgeExperiment>.makeStream()
+        let first = Task {
+            await session.refresh {
+                var iterator = results.makeAsyncIterator()
+                markStarted.yield(())
+                return await iterator.next() ?? .init(chronologicalAge: nil, days: [], model: nil)
+            }
+        }
+        var start = started.makeAsyncIterator()
+        _ = await start.next()
+        await session.refresh { .init(chronologicalAge: 40, days: [], model: nil) }
+        complete.yield(.init(chronologicalAge: nil, days: [], model: nil))
+        complete.finish()
+        markStarted.finish()
+        await first.value
+        #expect(session.result?.chronologicalAge == 40)
     }
 
     @Test func calculatesAgeOnlyFromValidBirthDates() throws {

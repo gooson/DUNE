@@ -4,7 +4,7 @@ struct WellnessRecordCoverageView: View {
     private typealias Coverage = WellnessRecordCoverage
 
     let loadCoverage: @Sendable () async throws -> WellnessRecordCoverage
-    @Binding var bodyAge: WellnessBodyAgeExperiment?
+    let bodyAgeSession: WellnessBodyAgeSession
     let bodyAgeResearch: WellnessBodyAgeResearchAccess?
 
     @State private var coverage: Coverage?
@@ -78,7 +78,7 @@ struct WellnessRecordCoverageView: View {
             if coverage == nil { await load() }
         }
         .refreshable {
-            if let bodyAgeResearch { await refreshBodyAge(bodyAgeResearch) }
+            if let bodyAgeResearch { await bodyAgeSession.refresh(bodyAgeResearch.load) }
             await load()
         }
     }
@@ -86,6 +86,7 @@ struct WellnessRecordCoverageView: View {
     private func bodyAgeDetail(_ research: WellnessBodyAgeResearchAccess) -> some View {
         HeroCard(tintColor: DS.Color.body) {
             VStack(alignment: .leading, spacing: DS.Spacing.md) {
+                let bodyAge = bodyAgeSession.result
                 WellnessBodyAgeSummary(result: bodyAge, placement: .detail)
 
                 if let bodyAge {
@@ -161,13 +162,9 @@ struct WellnessRecordCoverageView: View {
                         .font(.subheadline.weight(.semibold))
                     if let steps = day.steps.flatMap({ Int(exactly: $0.rounded()) }) {
                         Text("\(steps) recorded steps")
-                    } else {
-                        Text("No Step Record")
                     }
                     if let hours = day.watchHeartRateHours {
                         Text("\(hours) hours with a Watch reading")
-                    } else {
-                        Text("Watch readings unavailable")
                     }
                     Text(bodyAgeEvidenceStatus(day, result: result))
                         .fontWeight(.semibold)
@@ -183,10 +180,11 @@ struct WellnessRecordCoverageView: View {
         _ day: WellnessBodyAgeExperiment.Day, result: WellnessBodyAgeExperiment
     ) -> LocalizedStringKey {
         if result.estimate != nil { return "Used for Estimate" }
+        if result.stepReadFailed { return "Step records unavailable" }
         guard let steps = day.steps, steps.isFinite, steps > 0 else { return "Step Record Missing" }
         guard let hours = day.watchHeartRateHours else { return "Watch readings unavailable" }
         if let minimum = result.minimumWatchHours, hours < minimum { return "Too Few Watch Readings" }
-        return "Estimate Pending"
+        return "Records Available"
     }
 
     private func requestBirthDate(_ research: WellnessBodyAgeResearchAccess) async {
@@ -195,16 +193,11 @@ struct WellnessRecordCoverageView: View {
         defer { isRequestingBirthDate = false }
         do {
             try await research.requestBirthDateAccess()
-            await refreshBodyAge(research)
+            await bodyAgeSession.refresh(research.load)
             birthDateRequestFailed = false
         } catch {
             birthDateRequestFailed = true
         }
-    }
-
-    private func refreshBodyAge(_ research: WellnessBodyAgeResearchAccess) async {
-        let latest = await research.load()
-        if !Task.isCancelled { bodyAge = latest }
     }
 
     private func summary(_ coverage: Coverage) -> some View {
@@ -321,6 +314,20 @@ struct WellnessRecordCoverageView: View {
         } catch {
             loadFailed = coverage == nil
         }
+    }
+}
+
+@MainActor @Observable
+final class WellnessBodyAgeSession {
+    private(set) var result: WellnessBodyAgeExperiment?
+    private var refreshID = UUID()
+
+    func refresh(_ load: @Sendable () async -> WellnessBodyAgeExperiment) async {
+        let id = UUID()
+        refreshID = id
+        let latest = await load()
+        guard !Task.isCancelled, refreshID == id else { return }
+        result = latest
     }
 }
 

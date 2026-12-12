@@ -126,13 +126,21 @@ struct WellnessBodyAgeExperiment: Sendable {
     let estimate: Int?
     let minimumWatchHours: Int?
     let inputReadFailed: Bool
+    let stepReadFailed: Bool
     var modelConfigured: Bool { minimumWatchHours != nil }
 
-    init(chronologicalAge: Int?, days: [Day], model: Model?, inputReadFailed: Bool = false) {
+    init(
+        chronologicalAge: Int?,
+        days: [Day],
+        model: Model?,
+        stepReadFailed: Bool = false,
+        watchReadFailed: Bool = false
+    ) {
         self.chronologicalAge = chronologicalAge
         self.days = days
         self.minimumWatchHours = model?.minimumWatchHours
-        self.inputReadFailed = inputReadFailed
+        self.stepReadFailed = stepReadFailed
+        self.inputReadFailed = stepReadFailed || watchReadFailed
         if let chronologicalAge, !inputReadFailed {
             estimate = model?.estimate(age: chronologicalAge, days: days)
         } else {
