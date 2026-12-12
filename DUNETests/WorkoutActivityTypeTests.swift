@@ -315,4 +315,16 @@ struct StairMachineFloorCountTests {
         counter.invalidate()
         #expect(counter.estimatedFloors == nil)
     }
+
+    @Test("A paused ending cannot absorb late steps after pause bookkeeping is closed", arguments: [300, 400])
+    func pausedEndPreservesEstimate(lastStepTotal: Int) {
+        var counter = StairMachineStepCounter()
+        counter.update(total: 320)
+        counter.pause(total: 320)
+        counter.endWhilePaused()
+        counter.resume(total: lastStepTotal)
+        counter.update(total: 432)
+        #expect(counter.activeSteps == 320)
+        #expect(counter.estimatedFloors == 20)
+    }
 }

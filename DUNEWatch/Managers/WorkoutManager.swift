@@ -898,6 +898,9 @@ final class WorkoutManager: NSObject {
         stopRouteCapture()
         completedDuration = activeElapsedTime(at: endDate)
         captureMachineLevelSegment(until: endDate)
+        if isStairMachineWorkout, isPaused {
+            stairStepCounter.endWhilePaused()
+        }
         endPause(at: endDate, announcesResume: false)
 
         if isSimulatedSessionActive {
@@ -1929,14 +1932,13 @@ final class WorkoutManager: NSObject {
         }
     }
 
-    private func reconcileStairFloorStatistics(_ workout: HKWorkout, endedPaused: Bool) {
+    private func reconcileStairFloorStatistics(_ workout: HKWorkout) {
         let floors = workout.statistics(for: HKQuantityType(.flightsClimbed))?
             .sumQuantity()?.doubleValue(for: .count())
         if let measured = StairMachineFloorCount.validMeasurement(floors) {
             floorsClimbed = measured
         }
-        if !endedPaused,
-           let total = workout.statistics(for: HKQuantityType(.stepCount))?
+        if let total = workout.statistics(for: HKQuantityType(.stepCount))?
                 .sumQuantity()?.doubleValue(for: .count()), (0..<200_000).contains(total) {
             stairStepCounter.update(total: Int(total))
         }
@@ -2251,8 +2253,8 @@ extension WorkoutManager: HKWorkoutSessionDelegate {
                 let endedWorkoutMode = workoutMode
                 let endedStartDate = startDate
                 if completedDuration == nil { completedDuration = activeElapsedTime(at: date) }
-                let endedPaused = isPaused
-                if isStairMachineWorkout, !endedPaused {
+                if isStairMachineWorkout {
+                    if isPaused { stairStepCounter.endWhilePaused() }
                     stairStepCounter.update(total: currentStairStepTotal())
                 }
                 endPause(at: date, announcesResume: false)
@@ -2295,7 +2297,7 @@ extension WorkoutManager: HKWorkoutSessionDelegate {
                            let workoutID = workout?.uuid.uuidString, !workoutID.isEmpty {
                             healthKitWorkoutUUID = workoutID
                             if isStairMachineWorkout, let workout {
-                                reconcileStairFloorStatistics(workout, endedPaused: endedPaused)
+                                reconcileStairFloorStatistics(workout)
                             }
                         }
                         if let workout, !endedRoute.isEmpty {

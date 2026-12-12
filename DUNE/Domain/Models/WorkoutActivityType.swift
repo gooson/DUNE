@@ -700,6 +700,7 @@ struct StairMachineStepCounter: Codable, Sendable {
     private(set) var activeSteps = 0
     private var pausedSteps = 0
     private var pauseBaseline: Int?
+    private var endedWhilePaused: Bool?
     private(set) var isValid = true
     private(set) var hasTrackedPause = false
 
@@ -710,7 +711,8 @@ struct StairMachineStepCounter: Codable, Sendable {
     }
 
     mutating func update(total: Int) {
-        guard isValid, pauseBaseline == nil, (0..<200_000).contains(total) else { return }
+        guard isValid, endedWhilePaused != true, pauseBaseline == nil,
+              (0..<200_000).contains(total) else { return }
         activeSteps = max(activeSteps, total - pausedSteps)
     }
 
@@ -723,6 +725,7 @@ struct StairMachineStepCounter: Codable, Sendable {
         guard let pauseBaseline else { return }
         self.pauseBaseline = nil
         hasTrackedPause = true
+        guard endedWhilePaused != true else { return }
         guard total >= pauseBaseline else {
             isValid = false
             return
@@ -732,5 +735,10 @@ struct StairMachineStepCounter: Codable, Sendable {
 
     mutating func invalidate() {
         isValid = false
+    }
+
+    /// Freeze the estimate before session teardown closes the active pause.
+    mutating func endWhilePaused() {
+        endedWhilePaused = true
     }
 }
