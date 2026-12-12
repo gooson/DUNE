@@ -987,6 +987,23 @@
         }
       }
     },
+    "%@ mL/kg/min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mL/kg/min"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mL/kg/min"
+          }
+        }
+      }
+    },
     "%@ ms" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2663,6 +2680,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld / %lld개 습관 완료 — 계속 가세요!"
+          }
+        }
+      }
+    },
+    "%lld of 28 days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld日 / 28日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld일 / 28일"
           }
         }
       }
@@ -6161,6 +6195,23 @@
         }
       }
     },
+    "After the workout syncs to Apple Health, look for it in Recent Workouts." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appleヘルスケアに同期されたワークアウトは「最近のワークアウト」で確認できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple 건강에 운동이 저장되면 ‘최근 운동’에서 확인할 수 있어요."
+          }
+        }
+      }
+    },
     "Afternoon" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7245,6 +7296,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple 건강의 운동을 불러올 수 없어요."
+          }
+        }
+      }
+    },
+    "Apple Watch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watch"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watch"
           }
         }
       }
@@ -24770,6 +24838,40 @@
         }
       }
     },
+    "GymKit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GymKit"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GymKit"
+          }
+        }
+      }
+    },
+    "GymKit Workout" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GymKitのワークアウト記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GymKit 운동 기록"
+          }
+        }
+      }
+    },
     "Gymnastics" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -25152,6 +25254,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "힘듦 — 대화하기 어려움"
+          }
+        }
+      }
+    },
+    "Has a record" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録あり"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록 있음"
           }
         }
       }
@@ -26647,6 +26766,40 @@
         }
       }
     },
+    "Hold Apple Watch near the equipment reader until you feel a tap and hear a tone." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "振動と通知音があるまで、Apple Watchを機器のリーダーに近づけます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "진동과 알림음이 날 때까지 Apple Watch를 기구 리더기 가까이에 대세요."
+          }
+        }
+      }
+    },
+    "Hold iPhone near the equipment reader, tap Continue, and choose a workout." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneを機器のリーダーに近づけ、「続ける」をタップしてワークアウトを選びます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아이폰을 기구 리더기에 가까이 대고 ‘계속’을 눌러 운동을 선택하세요."
+          }
+        }
+      }
+    },
     "Hold still — capturing automatically..." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -27940,6 +28093,40 @@
         }
       }
     },
+    "In Fitness, go to Summary → Profile → GymKit and turn on Detect Gym Equipment." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フィットネスで「概要」→「プロフィール」→「GymKit」と進み、「ジム機器を検出」をオンにします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "피트니스에서 요약 → 프로필 → GymKit으로 이동하고 ‘운동 기구 감지’를 켜세요."
+          }
+        }
+      }
+    },
+    "In Settings, open Workout and turn on Detect Gym Equipment." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watchの設定で「ワークアウト」を開き、「ジム機器を検出」をオンにします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch의 설정에서 운동을 열고 ‘운동 기구 감지’를 켜세요."
+          }
+        }
+      }
+    },
     "In the suggested range" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -28656,6 +28843,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iPad 지원"
+          }
+        }
+      }
+    },
+    "iPhone (iOS 27 or later)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone（iOS 27以降）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone (iOS 27 이상)"
           }
         }
       }
@@ -31410,6 +31614,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기록된 경로 불러오는 중"
+          }
+        }
+      }
+    },
+    "Loading records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録を読み込み中"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록을 불러오는 중"
           }
         }
       }
@@ -35199,6 +35420,29 @@
         }
       }
     },
+    "Next Badge" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next Badge"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次のバッジ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다음 배지"
+          }
+        }
+      }
+    },
     "Next due %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -36890,6 +37134,23 @@
         }
       }
     },
+    "No readings in this period" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この期間には記録がありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 기간에 기록이 없어요"
+          }
+        }
+      }
+    },
     "No readings yet" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -38357,6 +38618,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "오션 글라스"
+          }
+        }
+      }
+    },
+    "of 28 days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/ 28日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/ 28일"
           }
         }
       }
@@ -41978,6 +42256,23 @@
         }
       }
     },
+    "Press Start on the machine. To finish on iPhone, swipe up in Fitness and tap End Workout." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "機器の開始ボタンを押します。終了するには、iPhoneのフィットネスで上にスワイプし、「ワークアウトを終了」をタップします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기구에서 시작을 누르세요. 끝낼 때는 iPhone의 피트니스에서 위로 쓸어 올리고 ‘운동 종료’를 누르세요."
+          }
+        }
+      }
+    },
     "Press straight overhead" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -42094,6 +42389,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이전 14일 · 평균 %@"
+          }
+        }
+      }
+    },
+    "Previous Badge" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previous Badge"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前のバッジ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 배지"
           }
         }
       }
@@ -43193,6 +43511,23 @@
         }
       }
     },
+    "Read from Apple Health" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appleヘルスケアの記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple 건강에서 가져온 기록"
+          }
+        }
+      }
+    },
     "Read verified health and workout information from DUNE." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -43993,6 +44328,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "양 기록"
+          }
+        }
+      }
+    },
+    "Record Coverage" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録の範囲"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록 범위"
           }
         }
       }
@@ -45671,6 +46023,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "반복 횟수"
+          }
+        }
+      }
+    },
+    "Replay Badge Animation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replay Badge Animation"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もう一度見る"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 보기"
           }
         }
       }
@@ -51391,6 +51766,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "오늘 밤 수면 품질이 낮을 수 있어요"
+          }
+        }
+      }
+    },
+    "Sleep record coverage" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠を記録した日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수면 기록이 있는 날"
           }
         }
       }
@@ -60619,6 +61011,23 @@
         }
       }
     },
+    "Use Start and Stop on the machine to begin and end the workout." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "機器の開始ボタンと停止ボタンでワークアウトを開始・終了します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기구의 시작과 중단 버튼으로 운동을 시작하고 끝내세요."
+          }
+        }
+      }
+    },
     "Use the NEW badge to quickly spot recent achievements" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -61267,6 +61676,29 @@
         }
       }
     },
+    "View Personal Records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View Personal Records"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自己ベストを見る"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "개인 기록 보기"
+          }
+        }
+      }
+    },
     "View Readiness Details" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -61497,6 +61929,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "VO2 Max"
+          }
+        }
+      }
+    },
+    "VO₂ max" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最大酸素摂取量"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최대 산소 섭취량"
           }
         }
       }

@@ -304,28 +304,10 @@ final class BackgroundNotificationEvaluator: Sendable {
             return nil
         }
 
-        guard let baseInsight = EvaluateHealthInsightUseCase.evaluateWorkoutReward(
+        return EvaluateHealthInsightUseCase.evaluateWorkoutReward(
             activityName: summary.activityType.typeName,
-            representativeEvent: representativeEvent
-        ) else {
-            return nil
-        }
-
-        let route: NotificationRoute?
-        switch representativeEvent.kind {
-        case .levelUp, .badgeUnlocked:
-            route = .activityPersonalRecords
-        case .personalRecord, .milestone:
-            route = .workoutDetail(workoutID: summary.id)
-        }
-
-        return HealthInsight(
-            type: baseInsight.type,
-            title: baseInsight.title,
-            body: baseInsight.body,
-            severity: baseInsight.severity,
-            date: baseInsight.date,
-            route: route
+            representativeEvent: representativeEvent,
+            unlockedBadges: rewardOutcome.unlockedBadges
         )
     }
 

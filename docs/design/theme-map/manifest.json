@@ -1135,6 +1135,17 @@
       }
     },
     {
+      "id": "gym-equipment",
+      "name": "GymKit 운동 기구 연결",
+      "title": "iPhone·Watch 근접 감지와 운동 기록 출처",
+      "file": "dune-gym-equipment.html",
+      "detail": "iPhone과 Apple Watch 시스템에서 기구를 감지하는 순서와 DUNE 상세의 GymKit 출처 상태를 비교하는 2026-12-12 브라우저 시안이다.",
+      "implementation": {
+        "layout": "../layout-map/gym-equipment-proposal.md",
+        "status": "proposal"
+      }
+    },
+    {
       "id": "watch-incline-compact",
       "name": "Watch 운동 중 경사도",
       "title": "실내 달리기 거리 화면 · 경사도와 심박 존 한 화면 배치",

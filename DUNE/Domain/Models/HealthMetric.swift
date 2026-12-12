@@ -143,6 +143,8 @@ struct WorkoutSummary: Identifiable, Codable, Sendable {
     let date: Date
     /// Whether this workout was created by this app (resolved at Data layer from HealthKit source metadata).
     let isFromThisApp: Bool
+    /// Present only when Apple Health metadata confirms a GymKit workout.
+    let isGymKitWorkout: Bool?
     /// Completed sets saved by the DUNE workout writer on the originating device.
     let strengthArchive: WorkoutStrengthArchive?
 
@@ -179,6 +181,7 @@ struct WorkoutSummary: Identifiable, Codable, Sendable {
         duration: TimeInterval,
         calories: Double?, distance: Double?, date: Date,
         isFromThisApp: Bool = false,
+        isGymKitWorkout: Bool? = nil,
         strengthArchive: WorkoutStrengthArchive? = nil,
         heartRateAvg: Double? = nil, heartRateMax: Double? = nil, heartRateMin: Double? = nil,
         heartRateZoneSeconds: [TimeInterval]? = nil, endedAt: Date? = nil,
@@ -205,6 +208,7 @@ struct WorkoutSummary: Identifiable, Codable, Sendable {
         self.date = date
         self.strengthArchive = strengthArchive
         self.isFromThisApp = isFromThisApp
+        self.isGymKitWorkout = isGymKitWorkout
         self.heartRateAvg = heartRateAvg
         self.heartRateMax = heartRateMax
         self.heartRateMin = heartRateMin

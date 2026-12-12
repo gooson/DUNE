@@ -7,9 +7,9 @@ status: draft
 
 # 폰 계열 전체 화면 인벤토리
 
-SwiftUI View와 인라인 프레젠테이션 **123개**를 화면 단위로 대조한다. W17·W18은 소스에 남아 있지만 현재 앱에서 호출하는 곳이 없어 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
+SwiftUI View와 인라인 프레젠테이션 **126개**를 화면 단위로 대조한다. W17·W18은 소스에 남아 있지만 현재 앱에서 호출하는 곳이 없어 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
 
-## 시작 · 오늘 · 알림 (25)
+## 시작 · 오늘 · 알림 (26)
 
 | ID | 화면 | 진입 | 표시 방식 | 일반 iPhone | iPad | Duo | 코드 |
 |---|---|---|---|---|---|---|---|
@@ -24,8 +24,8 @@ SwiftUI View와 인라인 프레젠테이션 **123개**를 화면 단위로 대�
 | T09 | 아침 브리핑 | 오늘 카드·자동 표시 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Dashboard/MorningBriefingView.swift:4` |
 | T10 | 일간 요약 | 알림·오늘 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/DailyDigestNotificationView.swift:4` |
 | T11 | 알림함 | 오늘 도구막대 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/NotificationHubView.swift:161` |
-| T12 | 알림 메시지 | 알림함 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/NotificationHubView.swift:718` |
-| T13 | 알림 대상 없음 | 알림함 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/NotificationHubView.swift:742` |
+| T12 | 알림 메시지 | 알림함 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/NotificationHubView.swift:782` |
+| T13 | 알림 대상 없음 | 알림함 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/NotificationHubView.swift:892` |
 | T14 | 운동 기록 없음 | 운동 알림 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Shared/NotificationTargetNotFoundView.swift:4` |
 | T15 | 수면 알림 상세 | 수면 알림 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/App/ContentView.swift:558` |
 | T16 | 기록 알림 상세 | 개인 기록 알림 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Shared/NotificationPersonalRecordsPushView.swift:3` |
@@ -38,6 +38,7 @@ SwiftUI View와 인라인 프레젠테이션 **123개**를 화면 단위로 대�
 | T23 | 예정 운동 | Today 브리핑/측정 근거 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/Components/TodayDailyBriefView.swift:279` |
 | T24 | 하루 타임라인 | 하루 기록 카드 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/TodayTimelineView.swift:83` |
 | T25 | 하루 기록 원본 | 타임라인 행 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/TodayTimelineView.swift:297` |
+| T26 | 새 배지 획득 | 알림함·시스템 배지 알림 | cover | 전체 화면 · 한 열 | 중앙 메달 · 가용 높이로 제한 | 접힘 한 열 → 펼침 크기 제한 | `DUNE/Presentation/Dashboard/WorkoutBadgeRevealView.swift:3` |
 
 ## 활동 · 분석 (22)
 
@@ -106,7 +107,7 @@ SwiftUI View와 인라인 프레젠테이션 **123개**를 화면 단위로 대�
 | W32 | 운동 분석 시트 | 운동 중 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Exercise/WorkoutSessionView.swift` |
 | W33 | 운동 이름 편집 | 운동 기록 상세 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Exercise/HealthKitWorkoutDetailView.swift` |
 
-## 웰니스 · 수면 · 신체 (14)
+## 웰니스 · 수면 · 신체 (16)
 
 | ID | 화면 | 진입 | 표시 방식 | 일반 iPhone | iPad | Duo | 코드 |
 |---|---|---|---|---|---|---|---|
@@ -124,6 +125,8 @@ SwiftUI View와 인라인 프레젠테이션 **123개**를 화면 단위로 대�
 | H12 | 수면 부족 설명 | 수면 카드 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Sleep/SleepDebtInfoSheet.swift:4` |
 | H13 | 중간 각성 설명 | 수면 상세 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Sleep/Components/WASOInfoSheet.swift:4` |
 | H14 | 심박 회복 설명 | 운동·웰니스 지표 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Shared/Extensions/HeartRateRecovery+View.swift:67` |
+| H15 | 웰니스 기록 범위 | 측정 기록 아래 | push | 28일 수면 기록 분포 | 읽기 폭 중앙 정렬 | 외부·내부 같은 순서 | `DUNE/Presentation/Wellness/WellnessRecordCoverageView.swift` |
+| H16 | 지표 측정 내역 | H15 지표 행 | push | 기록·출처 목록 | 읽기 폭 중앙 정렬 | 외부·내부 같은 순서 | `DUNE/Presentation/Wellness/WellnessRecordCoverageView.swift` |
 
 ## 자세 · 촬영 (8)
 

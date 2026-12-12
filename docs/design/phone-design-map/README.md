@@ -85,9 +85,15 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 2026-10-22 컨디션 일간 이력과 히어로 점수 정렬 수정 후, 이 작업의 전용 시뮬레이터에서 일반 iPhone·iPad의 T04와 Duo 접힘의 A01·H01·L01·T04를 새로 캡처했다. 해당 테스트는 각각 1개·1개·4개 통과했다. Duo 접힘 T03은 기존 캡처 테스트의 시작 탭 누락으로 실패했고, 후속 실행은 Xcode가 모든 시뮬레이터 목적지를 인식하지 못해 시작되지 않았다. 사용자 지시로 추가 캡처 검증을 중단하고 이 한계를 기록한다. Duo 접힘 T03과 Duo 펼침 T04는 최신 변경의 캡처로 갱신하지 못했으며, 기존 이미지를 이번 변경의 완료 증거로 사용하지 않는다. `xcodebuild -showdestinations -project DUNE/DUNE.xcodeproj -scheme DUNEUITests`에 전용 Duo가 다시 나타나면 두 화면만 재검증한다.
 
+[T26 새 배지 획득과 T16 개인 기록 실제 화면](actual/badge-reveal-2026-12-12/index.html)에서 캡처 기기·테스트·출처를 확인할 수 있다.
+
 ## 화면 수정 시 갱신
 
 A01·A22·A23 [오늘 운동량](../layout-map/today-workout-load.md)의 새 iPhone·iPad·Duo 접힘·펼침 캡처는 검증 대기다. 전용 iPhone XCTest가 두 차례 모두 저장소 잠금 대기 단계에서 종료됐고 앱 화면을 수집하지 못했다. 확인 범위는 [검증 기록](../../solutions/architecture/2026-12-12-today-workout-load-coverage.md)에 남겼다.
+
+2026-12-12 [웰니스 기록 범위 실제 화면 16장](actual/wellness-record-coverage-2026-12-12/index.html)을 등록했다. iPhone·iPad·Duo 접힘·펼침의 H01 진입 행, H15 기록 범위와 일부 조회 실패, H16 수면 측정 내역을 합성 데이터로 확인했다. Duo는 실행 전후에 활성 LCD와 LCD-1을 조회하고 실제 PNG 및 접근성 자료로 확인했다.
+
+2026-12-12 [GymKit 실제 화면](actual/gymkit-2026-12-12/index.html)에 iPhone·iPad·Watch와 전용 Duo의 접힘·펼침 캡처를 보존했다. 운동 메뉴, 연결 안내, W28의 GymKit 출처 표시 여부를 합성 운동 기록으로 확인했다. Duo의 활성 패널을 검사 전후에 확인했고, 펼침은 내부 패널에서 직접 캡처했다.
 
 2026-12-12 [붉은 호흡 실제 화면 64장](actual/red-breath-2026-12-12/index.html)을 등록했다. iPhone, iPad, Duo 접힘, Duo 펼침, Watch 46mm, Watch 40mm, WidgetKit에서 전용 시뮬레이터로 촬영한 화면과 출처를 남겼다.
 

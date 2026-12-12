@@ -671,10 +671,69 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
     }
 
     private func captureWorkoutMenu(_ name: String) {
+        if VisualAudit.isEnabled {
+            VisualAudit.capture(name)
+            return
+        }
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = name
         attachment.lifetime = .keepAlways
         add(attachment)
+    }
+
+    func testGymKitWorkoutMenuShowsBothSystemConnectionPaths() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        launchApp(with: configuration)
+        navigateToActivity()
+        XCTAssertTrue(app.waitAndTapToolbarAction("activity-workout-menu"))
+        let menu = app.scrollViews["workout-menu-screen"].firstMatch
+        XCTAssertTrue(menu.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.revealFullyVisible("workout-menu-gymkit", in: menu))
+        captureWorkoutMenu("GymKit workout menu entry")
+        app.buttons["workout-menu-gymkit"].firstMatch.auditTap()
+
+        let watchSteps = app.descendants(matching: .any)["workout-gymkit-watch-steps"].firstMatch
+        let iPhoneSteps = app.descendants(matching: .any)["workout-gymkit-iphone-steps"].firstMatch
+        XCTAssertTrue(watchSteps.waitForExistence(timeout: 5))
+        XCTAssertTrue(iPhoneSteps.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["workout-gymkit-iphone-finish"].firstMatch.waitForExistence(timeout: 5))
+        captureWorkoutMenu("GymKit iPhone and Watch connection guidance")
+        let guide = app.collectionViews.firstMatch
+        XCTAssertTrue(app.revealFullyVisible("workout-gymkit-watch-finish", in: guide))
+        XCTAssertTrue(app.revealFullyVisible("workout-gymkit-record-note", in: guide))
+        captureWorkoutMenu("GymKit workout finish and record guidance")
+    }
+
+    func testGymKitWorkoutSourceAppearsOnlyForSeededGymKitRecord() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments += [
+            "--ui-gymkit-workout-fixture", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"
+        ]
+        func openSeededWorkoutDetail() -> XCUIElement {
+            launchApp(with: configuration)
+            openNotificationHub()
+            let hub = app.collectionViews[AXID.notificationHubScreen].firstMatch
+            let row = app.buttons[AXID.notificationWorkoutRow(Fixture.notificationWorkoutRouteID)].firstMatch
+            for _ in 0..<12 where !(row.exists && row.isHittable) { hub.swipeUp(velocity: .slow) }
+            XCTAssertTrue(row.waitForExistence(timeout: 8) && row.isHittable)
+            row.auditTap()
+            let detail = app.scrollViews[AXID.healthkitWorkoutDetailScreen].firstMatch
+            XCTAssertTrue(detail.waitForExistence(timeout: 10))
+            return detail
+        }
+
+        let detail = openSeededWorkoutDetail()
+        let source = app.descendants(matching: .any)["workout-detail-gymkit-source"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible("workout-detail-gymkit-source", in: detail, maxMoves: 8))
+        XCTAssertTrue(source.waitForExistence(timeout: 5))
+        captureWorkoutMenu("W28 GymKit workout source")
+
+        configuration.additionalArguments.removeAll { $0 == "--ui-gymkit-workout-fixture" }
+        _ = openSeededWorkoutDetail()
+        XCTAssertFalse(app.descendants(matching: .any)["workout-detail-gymkit-source"].firstMatch.exists,
+                       "Unverified workout records must not display a GymKit source")
+        captureWorkoutMenu("W28 workout without GymKit source")
     }
 
     private enum Fixture {

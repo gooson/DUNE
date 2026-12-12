@@ -229,20 +229,30 @@ enum EvaluateHealthInsightUseCase: Sendable {
     /// Keeps notification cardinality at one alert per workout.
     static func evaluateWorkoutReward(
         activityName: String,
-        representativeEvent: WorkoutRewardEvent
+        representativeEvent: WorkoutRewardEvent,
+        unlockedBadges: [WorkoutBadgeAward] = []
     ) -> HealthInsight? {
         guard !activityName.isEmpty else { return nil }
 
         let title: String
+        let route: NotificationRoute?
         switch representativeEvent.kind {
         case .levelUp:
             title = String(localized: "Level Up!")
+            route = .activityPersonalRecords
         case .badgeUnlocked:
             title = String(localized: "New Badge Unlocked")
+            route = NotificationRoute(
+                destination: .activityPersonalRecords,
+                workoutID: nil,
+                badgeAwards: unlockedBadges.isEmpty ? nil : unlockedBadges
+            )
         case .personalRecord:
             title = String(localized: "New Personal Record!")
+            route = .workoutDetail(workoutID: representativeEvent.workoutID)
         case .milestone:
             title = String(localized: "Milestone Reached!")
+            route = .workoutDetail(workoutID: representativeEvent.workoutID)
         }
 
         let body: String
@@ -257,7 +267,8 @@ enum EvaluateHealthInsightUseCase: Sendable {
             title: title,
             body: body,
             severity: .celebration,
-            date: representativeEvent.date
+            date: representativeEvent.date,
+            route: route
         )
     }
 
