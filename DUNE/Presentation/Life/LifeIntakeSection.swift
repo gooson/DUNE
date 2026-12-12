@@ -34,10 +34,6 @@ struct LifeIntakeSection: View {
         store.records(on: selectedDate)
     }
 
-    private var summary: IntakeSummary {
-        IntakeSummary(records: dayRecords)
-    }
-
     var body: some View {
         if store.isReadUnavailable {
             VStack(alignment: .leading, spacing: DS.Spacing.sm) {
@@ -58,15 +54,16 @@ struct LifeIntakeSection: View {
     }
 
     private var intakeCard: some View {
-        VStack(alignment: .leading, spacing: DS.Spacing.md) {
-            HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.sm) {
-                Text("Water and Caffeine")
-                    .font(.headline)
+        let records = dayRecords
+        let summary = IntakeSummary(records: records)
+        let goals = store.goals(on: selectedDate)
+        return VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+            adaptableRow {
+                Text("Water intake")
+                    .font(DS.Typography.sectionTitle)
                     .accessibilityAddTraits(.isHeader)
-                Spacer(minLength: 0)
-                Button {
-                    openGoals()
-                } label: {
+            } trailing: {
+                Button(action: openGoals) {
                     Text("Goals & limit")
                         .font(.subheadline.weight(.semibold))
                         .frame(minHeight: 44)
@@ -74,26 +71,31 @@ struct LifeIntakeSection: View {
                 }
                 .accessibilityIdentifier("life-intake-goals")
             }
-
-            if dynamicTypeSize.isAccessibilitySize {
-                VStack(alignment: .leading, spacing: DS.Spacing.md) {
-                    metric(.water)
-                    metric(.caffeine)
+            WaterIntakeHero(
+                summary: summary, goal: goals.water,
+                isToday: Calendar.current.isDateInToday(selectedDate),
+                addWater: logWater
+            )
+            feedbackView
+            if let candidate = store.candidatePairs(on: selectedDate).first {
+                Button {
+                    openComparison(candidate)
+                } label: {
+                    Label("Compare nearby records", systemImage: "square.on.square")
+                        .frame(minHeight: 44)
                 }
-            } else {
-                ViewThatFits(in: .horizontal) {
-                    HStack(alignment: .top, spacing: DS.Spacing.md) {
-                        metric(.water)
-                        metric(.caffeine)
-                    }
-                    VStack(alignment: .leading, spacing: DS.Spacing.md) {
-                        metric(.water)
-                        metric(.caffeine)
-                    }
-                }
+                .accessibilityIdentifier("life-intake-compare")
             }
-
-            HStack(spacing: DS.Spacing.md) {
+            adaptableRow {
+                Button {
+                    openAdd()
+                } label: {
+                    Text("Manual entry")
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .accessibilityIdentifier("life-intake-add")
+            } trailing: {
                 Button {
                     open(.history)
                 } label: {
@@ -102,39 +104,20 @@ struct LifeIntakeSection: View {
                         .contentShape(Rectangle())
                 }
                 .accessibilityIdentifier("life-intake-history")
-                Spacer(minLength: 0)
-                Button {
-                    openAdd()
-                } label: {
-                    Label("Add intake", systemImage: "plus")
-                        .frame(minHeight: 44)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.borderedProminent)
-                .tint(DS.Color.tabLife)
-                .accessibilityIdentifier("life-intake-add")
             }
-            .frame(minHeight: 44)
-
-            if let candidate = store.candidatePairs(on: selectedDate).first {
-                Button {
-                    openComparison(candidate)
-                } label: {
-                    Label("Compare nearby records", systemImage: "square.on.square")
-                }
-                .frame(minHeight: 44)
-                .accessibilityIdentifier("life-intake-compare")
-            }
-            if !dayRecords.isEmpty {
+            .font(.subheadline.weight(.semibold))
+            .tint(DS.Color.waterAction)
+            Divider()
+            caffeineRow(summary: summary, limit: goals.caffeine)
+            if let latest = records.first {
+                Divider()
                 Text("Recent intake")
                     .font(.subheadline.weight(.semibold))
-                recordRow(dayRecords[0]) {
-                    open(.history)
-                }
+                recordRow(latest) { open(.history) }
             }
-            feedbackView
         }
-        .padding(DS.Spacing.lg)
+        .padding(.horizontal, DS.Spacing.lg)
+        .padding(.vertical, DS.Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.lg))
         .accessibilityElement(children: .contain)
@@ -181,85 +164,62 @@ struct LifeIntakeSection: View {
         }
     }
 
-    @ViewBuilder
-    private func metric(_ metricKind: IntakeKind) -> some View {
-        let isWater = metricKind == .water
-        let total = isWater ? summary.water : summary.caffeine
-        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-            Label(isWater ? String(localized: "Water") : String(localized: "Caffeine"),
-                  systemImage: isWater ? "drop.fill" : "cup.and.saucer.fill")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(isWater ? DS.Color.activityWater : DS.Color.desertBronze)
-            HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Text(total?.formatted() ?? "—")
-                    .font(.title2.weight(.bold))
-                    .monospacedDigit()
-                    .minimumScaleFactor(0.8)
-                Text(metricKind.unit)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            if isWater {
-                if let goal = store.goals(on: selectedDate).water, goal > 0 {
-                    if let total {
-                        let fraction = Double(total) / Double(goal)
-                        ProgressView(value: min(fraction, 1))
-                            .tint(DS.Color.activityWater)
-                            .accessibilityLabel(Text("Water goal progress"))
-                            .accessibilityValue(Text(fraction, format: .percent.precision(.fractionLength(0))))
-                    }
-                    HStack(spacing: 3) {
-                        Text("Goal")
-                        Text(goal.formatted())
-                        Text("mL")
-                        if let total {
-                            Text("·")
-                            Text(Double(total) / Double(goal), format: .percent.precision(.fractionLength(0)))
-                        }
-                    }
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                } else {
-                    Text("No water goal set")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-            } else {
-                if let limit = store.goals(on: selectedDate).caffeine {
-                    HStack(spacing: 3) {
-                        Text("Personal limit")
-                        Text(limit.formatted())
-                        Text("mg")
-                    }
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    if let total, total > limit {
-                        Text("Above your limit")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                } else {
-                    Text("No personal limit set")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-                if let lastCaffeine = summary.lastCaffeineAt {
-                    HStack(spacing: 3) {
-                        Text("Last at")
-                        Text(lastCaffeine, format: .dateTime.hour().minute())
-                    }
-                        .font(.caption)
+    private func adaptableRow<Leading: View, Trailing: View>(
+        @ViewBuilder leading: () -> Leading,
+        @ViewBuilder trailing: () -> Trailing
+    ) -> some View {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.xs))
+            : AnyLayout(HStackLayout(spacing: DS.Spacing.sm))
+        return layout {
+            leading().frame(maxWidth: .infinity, alignment: .leading)
+            trailing()
+        }
+    }
+
+    private func caffeineRow(summary: IntakeSummary, limit: Int?) -> some View {
+        adaptableRow {
+            VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                Label("Caffeine", systemImage: "cup.and.saucer.fill")
+                    .font(.headline)
+                if let amount = summary.caffeine, let last = summary.lastCaffeineAt {
+                    Text(verbatim: "\(amount.formatted()) mg")
+                        .font(.title3.bold())
+                        .monospacedDigit()
+                    Text("Last at \(last.formatted(date: .omitted, time: .shortened))")
+                        .font(.subheadline)
                         .foregroundStyle(.secondary)
                 } else {
                     Text("No caffeine recorded")
-                        .font(.caption)
+                        .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
+                if let limit {
+                    Text("Personal limit: \(limit.formatted()) mg")
+                        .font(.subheadline)
+                    if let amount = summary.caffeine, amount > limit {
+                        Text("Above your limit")
+                            .font(.subheadline.weight(.semibold))
+                    }
+                }
             }
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("life-intake-caffeine")
+        } trailing: {
+            Button {
+                openAdd(kind: .caffeine)
+            } label: {
+                Text("Log caffeine")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.primary)
+                    .padding(.horizontal, DS.Spacing.md)
+                    .frame(minHeight: 44)
+                    .background(DS.Color.desertBronze.opacity(DS.Opacity.border),
+                                in: RoundedRectangle(cornerRadius: DS.Radius.md))
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("life-intake-caffeine-add")
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier(isWater ? "life-intake-water" : "life-intake-caffeine")
     }
 
     @ViewBuilder
@@ -586,7 +546,7 @@ struct LifeIntakeSection: View {
                     .foregroundStyle(.secondary)
                 Spacer(minLength: 0)
                 if let feedbackUndoToken, feedbackUndoToken == store.undoToken {
-                    Button("Undo") {
+                    Button {
                         do {
                             try store.undoLastChange(token: feedbackUndoToken)
                             setFeedback(String(localized: "Change undone"))
@@ -594,6 +554,10 @@ struct LifeIntakeSection: View {
                         } catch {
                             errorMessage = String(localized: "Could not undo change.")
                         }
+                    } label: {
+                        Text("Undo")
+                            .frame(minWidth: 44, minHeight: 44)
+                            .contentShape(Rectangle())
                     }
                     .accessibilityIdentifier("life-intake-undo")
                 }
@@ -621,14 +585,31 @@ struct LifeIntakeSection: View {
         self.page = page
     }
 
-    private func openAdd() {
+    private func logWater(_ amount: Int) {
+        let now = Date()
+        guard Calendar.current.isDate(selectedDate, inSameDayAs: now) else {
+            openAdd(amount: amount)
+            return
+        }
+        do {
+            let record = try store.save(kind: .water, amount: amount, consumedAt: now)
+            setFeedback(record.inclusion == .pending
+                        ? String(localized: "Saved for comparison")
+                        : String(localized: "Logged \(amount) mL of water"))
+            errorMessage = nil
+        } catch {
+            errorMessage = String(localized: "Could not save intake.")
+        }
+    }
+
+    private func openAdd(kind requestedKind: IntakeKind = .water, amount: Int? = nil) {
         if case .history? = page {
             addFromHistory = true
         } else {
             addFromHistory = false
         }
-        kind = .water
-        amountInput = ""
+        kind = requestedKind
+        amountInput = amount.map { String($0) } ?? ""
         useNow = Calendar.current.isDateInToday(selectedDate)
         consumedAt = min(Date(), Calendar.current.date(bySettingHour: 12, minute: 0, second: 0, of: selectedDate) ?? selectedDate)
         open(.form(nil))

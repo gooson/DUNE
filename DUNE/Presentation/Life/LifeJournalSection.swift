@@ -61,6 +61,8 @@ struct LifeJournalSection: View {
                 .datePickerStyle(.compact)
                 .accessibilityIdentifier("life-journal-date")
 
+            LifeIntakeSection(selectedDate: $selectedDate)
+
             if pinnedHabits.isEmpty {
                 Text("Pin a habit to record it here.")
                     .font(.subheadline)
@@ -77,8 +79,6 @@ struct LifeJournalSection: View {
                 .padding(.horizontal, DS.Spacing.lg)
                 .background(.thinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.lg))
             }
-
-            LifeIntakeSection(selectedDate: $selectedDate)
 
             automaticRecords
         }
