@@ -49,6 +49,11 @@ related_solutions:
 - 전용 iPad Pro 13-inch에서 `DailyWorkoutLoadUITests/testReadySummaryEvidenceAndContributions`의 첫 실행은 테스트 코드의 actor 격리 오류로 컴파일 단계에서 멈췄다. `7dd4e51ca`로 수정한 뒤 `DUNEUITests`의 `build-for-testing`은 성공했다. 표준 실행 재시도는 저장소 공용 잠금 대기 60초에서 끝나 XCTest가 시작되지 않았다.
 - Duo 실행도 공용 잠금 확인 단계에서 보류했다. 일반 iPhone, iPad, Duo 접힘·펼침의 A01·A22·A23 실제 캡처는 대기 상태다. PR은 초안으로 유지했다.
 
+## 최종 실제 UI 검증
+
+- 앱·UI 테스트 소스 `2387492df`에서 공용 잠금을 획득한 뒤 기기별 표준 실행을 완료했다. 일반 iPhone 7개, iPad 1개, Duo 접힘 1개, Duo 펼침 1개가 통과했다. 전용 일반 iPhone에서 최대 글씨의 권장 범위·운동별 기여, 기준선 부족, 강도 누락, 0건, 부분 합계, 조회 실패를 확인했다.
+- 네 기기 구성에서 요약 42점, 권장 범위 40.6–42.8점, 범위 내 상태, 걷기 18점과 계단 24점, Activity로 돌아가는 경로를 확인했다. Duo는 활성 패널을 실행 전후 읽고 해당 패널에서 직접 캡처했다. [실제 화면 19장과 출처](../../design/phone-design-map/actual/today-workout-load-2026-12-12/index.html)
+
 ## 확인한 설계 원칙
 
 운동 기여의 강도가 비어 있다는 사실과 운동 기록의 읽기 범위가 불명확하다는 사실은 별개다. 합계 상태와 범위 근거에 각각 남겨야 사용자가 수치의 범위를 읽을 수 있다.

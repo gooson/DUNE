@@ -1,0 +1,373 @@
+{
+  "source_revision": "2387492df63d8fad80b0ebd8f6d437367060ff25",
+  "record_type": "Synthetic workout UI fixture",
+  "captures": [
+    {
+      "id": "A01",
+      "state": "query-error",
+      "profile": "iphone",
+      "device": "iPhone 17-wt-DUNE-today-strain-target-5d424f42e3cb",
+      "device_id": "FF7E74BD-881A-49F1-BF26-F1E9F0D62D69",
+      "test": "DailyWorkoutLoadUITests/testFailedQueryDoesNotClaimObservedZero()",
+      "xcresult": "Test-DUNEUITests-2026.12.12_18-27-32-+0900.xcresult",
+      "timestamp": 1797067782.943,
+      "artifact": "iphone/query-error.png",
+      "pixel_size": [
+        1206,
+        2622
+      ],
+      "source_revision": "2387492df63d8fad80b0ebd8f6d437367060ff25",
+      "sha256": "1f8c1e030909577e061153e401e72d617f86c0b9b4e30d40067c77b878ae75d4",
+      "accessibility": "iphone/query-error.txt",
+      "test_result": "iphone/test-result.json"
+    },
+    {
+      "id": "A23",
+      "state": "contributions-large-text",
+      "profile": "iphone",
+      "device": "iPhone 17-wt-DUNE-today-strain-target-5d424f42e3cb",
+      "device_id": "FF7E74BD-881A-49F1-BF26-F1E9F0D62D69",
+      "test": "DailyWorkoutLoadUITests/testMaximumAccessibilityKeepsEvidenceAndContributionsReachable()",
+      "xcresult": "Test-DUNEUITests-2026.12.12_18-27-32-+0900.xcresult",
+      "timestamp": 1797067825.403,
+      "artifact": "iphone/contributions-large-text.png",
+      "pixel_size": [
+        1206,
+        2622
+      ],
+      "source_revision": "2387492df63d8fad80b0ebd8f6d437367060ff25",
+      "sha256": "6907527d37b79a02d09dde0db9bab0d6698937ef32b16dee18ccbc4f7c7b0e9d",
+      "accessibility": "iphone/contributions-large-text.txt",
+      "test_result": "iphone/test-result.json"
+    },
+    {
+      "id": "A22",
+      "state": "evidence-large-text",
+      "profile": "iphone",
+      "device": "iPhone 17-wt-DUNE-today-strain-target-5d424f42e3cb",
+      "device_id": "FF7E74BD-881A-49F1-BF26-F1E9F0D62D69",
+      "test": "DailyWorkoutLoadUITests/testMaximumAccessibilityKeepsEvidenceAndContributionsReachable()",
+      "xcresult": "Test-DUNEUITests-2026.12.12_18-27-32-+0900.xcresult",
+      "timestamp": 1797067815.986,
+      "artifact": "iphone/evidence-large-text.png",
+      "pixel_size": [
+        1206,
+        2622
+      ],
+      "source_revision": "2387492df63d8fad80b0ebd8f6d437367060ff25",
+      "sha256": "65951ff3f4aa9865e415e6997ea559d8ad166eb72f3f1df26c7ec7f794fa924a",
+      "accessibility": "iphone/evidence-large-text.txt",
+      "test_result": "iphone/test-result.json"
+    },
+    {
+      "id": "A23",
+      "state": "no-heart-rate",
+      "profile": "iphone",
+      "device": "iPhone 17-wt-DUNE-today-strain-target-5d424f42e3cb",
+      "device_id": "FF7E74BD-881A-49F1-BF26-F1E9F0D62D69",
+      "test": "DailyWorkoutLoadUITests/testMissingHeartRateDisclosesUnavailableContributions()",
+      "xcresult": "Test-DUNEUITests-2026.12.12_18-27-32-+0900.xcresult",
+      "timestamp": 1797067848.415,
+      "artifact": "iphone/no-heart-rate.png",
+      "pixel_size": [
+        1206,
+        2622
+      ],
+      "source_revision": "2387492df63d8fad80b0ebd8f6d437367060ff25",
+      "sha256": "bfe4b50c2cecf72088b504b9c795633a436e6a3d9b2052dc31af306b1b427dda",
+      "accessibility": "iphone/no-heart-rate.txt",
+      "test_result": "iphone/test-result.json"
+    },
+    {
+      "id": "A01",
+      "state": "zero",
+      "profile": "iphone",
+      "device": "iPhone 17-wt-DUNE-today-strain-target-5d424f42e3cb",
+      "device_id": "FF7E74BD-881A-49F1-BF26-F1E9F0D62D69",
+      "test": "DailyWorkoutLoadUITests/testObservedEmptyShowsZero()",
+      "xcresult": "Test-DUNEUITests-2026.12.12_18-27-32-+0900.xcresult",
+      "timestamp": 1797067865.471,
+      "artifact": "iphone/zero.png",
+      "pixel_size": [
+        1206,
+        2622
+      ],
+      "source_revision": "2387492df63d8fad80b0ebd8f6d437367060ff25",
+      "sha256": "7f48cc3feb8e0e2a7223ff835a627ed9add62dbb7081c7c720d1700f6324bb23",
+      "accessibility": "iphone/zero.txt",
+      "test_result": "iphone/test-result.json"
+    },
+    {
+      "id": "A01",
+      "state": "partial",
+      "profile": "iphone",
+      "device": "iPhone 17-wt-DUNE-today-strain-target-5d424f42e3cb",
+      "device_id": "FF7E74BD-881A-49F1-BF26-F1E9F0D62D69",
+      "test": "DailyWorkoutLoadUITests/testPartialCoverageKeepsKnownWorkout()",
+      "xcresult": "Test-DUNEUITests-2026.12.12_18-27-32-+0900.xcresult",
+      "timestamp": 1797067882.635,
+      "artifact": "iphone/partial.png",
+      "pixel_size": [
+        1206,
+        2622
+      ],
+      "source_revision": "2387492df63d8fad80b0ebd8f6d437367060ff25",
+      "sha256": "6f8362eada5f1d42ebf80eb61928aaffd632826a10b857fd397e10d05f8e57cf",
+      "accessibility": "iphone/partial.txt",
+      "test_result": "iphone/test-result.json"
+    },
+    {
+      "id": "A23",
+      "state": "contributions",
+      "profile": "iphone",
+      "device": "iPhone 17-wt-DUNE-today-strain-target-5d424f42e3cb",
+      "device_id": "FF7E74BD-881A-49F1-BF26-F1E9F0D62D69",
+      "test": "DailyWorkoutLoadUITests/testReadySummaryEvidenceAndContributions()",
+      "xcresult": "Test-DUNEUITests-2026.12.12_18-27-32-+0900.xcresult",
+      "timestamp": 1797067919.821,
+      "artifact": "iphone/contributions.png",
+      "pixel_size": [
+        1206,
+        2622
+      ],
+      "source_revision": "2387492df63d8fad80b0ebd8f6d437367060ff25",
+      "sha256": "6f5150fcde7545cf91b4a59a6e01b98587c3586a2f7e964c97c99cc9e3ead0e0",
+      "accessibility": "iphone/contributions.txt",
+      "test_result": "iphone/test-result.json"
+    },
+    {
+      "id": "A22",
+      "state": "evidence",
+      "profile": "iphone",
+      "device": "iPhone 17-wt-DUNE-today-strain-target-5d424f42e3cb",
+      "device_id": "FF7E74BD-881A-49F1-BF26-F1E9F0D62D69",
+      "test": "DailyWorkoutLoadUITests/testReadySummaryEvidenceAndContributions()",
+      "xcresult": "Test-DUNEUITests-2026.12.12_18-27-32-+0900.xcresult",
+      "timestamp": 1797067912.791,
+      "artifact": "iphone/evidence.png",
+      "pixel_size": [
+        1206,
+        2622
+      ],
+      "source_revision": "2387492df63d8fad80b0ebd8f6d437367060ff25",
+      "sha256": "7c2e1e348ae30b25a630eed9952e23fbed2cc2fe58a6bf188f7db2933b5e4fcf",
+      "accessibility": "iphone/evidence.txt",
+      "test_result": "iphone/test-result.json"
+    },
+    {
+      "id": "A01",
+      "state": "summary",
+      "profile": "iphone",
+      "device": "iPhone 17-wt-DUNE-today-strain-target-5d424f42e3cb",
+      "device_id": "FF7E74BD-881A-49F1-BF26-F1E9F0D62D69",
+      "test": "DailyWorkoutLoadUITests/testReadySummaryEvidenceAndContributions()",
+      "xcresult": "Test-DUNEUITests-2026.12.12_18-27-32-+0900.xcresult",
+      "timestamp": 1797067906.44,
+      "artifact": "iphone/summary.png",
+      "pixel_size": [
+        1206,
+        2622
+      ],
+      "source_revision": "2387492df63d8fad80b0ebd8f6d437367060ff25",
+      "sha256": "e7fd635b254d04b7697dcab59de6cafe59afbc92890252f617073ff5728bfbb0",
+      "accessibility": "iphone/summary.txt",
+      "test_result": "iphone/test-result.json"
+    },
+    {
+      "id": "A22",
+      "state": "waiting",
+      "profile": "iphone",
+      "device": "iPhone 17-wt-DUNE-today-strain-target-5d424f42e3cb",
+      "device_id": "FF7E74BD-881A-49F1-BF26-F1E9F0D62D69",
+      "test": "DailyWorkoutLoadUITests/testShortHistoryExplainsMissingBaseline()",
+      "xcresult": "Test-DUNEUITests-2026.12.12_18-27-32-+0900.xcresult",
+      "timestamp": 1797067948.556,
+      "artifact": "iphone/waiting.png",
+      "pixel_size": [
+        1206,
+        2622
+      ],
+      "source_revision": "2387492df63d8fad80b0ebd8f6d437367060ff25",
+      "sha256": "8e62e12f97371c00276599e13abc9707027ee8f79691e81234561e1c66b3776c",
+      "accessibility": "iphone/waiting.txt",
+      "test_result": "iphone/test-result.json"
+    },
+    {
+      "id": "A23",
+      "state": "contributions",
+      "profile": "ipad",
+      "device": "iPad Pro 13-inch (M5)-wt-DUNE-today-strain-target-5d424f42e3cb",
+      "device_id": "2460E090-A0FC-41EE-A6D3-EAF69F36865E",
+      "test": "DailyWorkoutLoadUITests/testReadySummaryEvidenceAndContributions()",
+      "xcresult": "Test-DUNEUITests-2026.12.12_18-32-33-+0900.xcresult",
+      "timestamp": 1797068014.112,
+      "artifact": "ipad/contributions.png",
+      "pixel_size": [
+        2064,
+        2752
+      ],
+      "source_revision": "2387492df63d8fad80b0ebd8f6d437367060ff25",
+      "sha256": "b3a0969e9f45369950dc352806d4966039597bd4d159f7d31c2f9de45dfae6ee",
+      "accessibility": "ipad/contributions.txt",
+      "test_result": "ipad/test-result.json"
+    },
+    {
+      "id": "A22",
+      "state": "evidence",
+      "profile": "ipad",
+      "device": "iPad Pro 13-inch (M5)-wt-DUNE-today-strain-target-5d424f42e3cb",
+      "device_id": "2460E090-A0FC-41EE-A6D3-EAF69F36865E",
+      "test": "DailyWorkoutLoadUITests/testReadySummaryEvidenceAndContributions()",
+      "xcresult": "Test-DUNEUITests-2026.12.12_18-32-33-+0900.xcresult",
+      "timestamp": 1797068007.168,
+      "artifact": "ipad/evidence.png",
+      "pixel_size": [
+        2064,
+        2752
+      ],
+      "source_revision": "2387492df63d8fad80b0ebd8f6d437367060ff25",
+      "sha256": "b62c31bd3254b560dc8c32372b57ed31845e075020fd5237647ffefae655e603",
+      "accessibility": "ipad/evidence.txt",
+      "test_result": "ipad/test-result.json"
+    },
+    {
+      "id": "A01",
+      "state": "summary",
+      "profile": "ipad",
+      "device": "iPad Pro 13-inch (M5)-wt-DUNE-today-strain-target-5d424f42e3cb",
+      "device_id": "2460E090-A0FC-41EE-A6D3-EAF69F36865E",
+      "test": "DailyWorkoutLoadUITests/testReadySummaryEvidenceAndContributions()",
+      "xcresult": "Test-DUNEUITests-2026.12.12_18-32-33-+0900.xcresult",
+      "timestamp": 1797068000.374,
+      "artifact": "ipad/summary.png",
+      "pixel_size": [
+        2064,
+        2752
+      ],
+      "source_revision": "2387492df63d8fad80b0ebd8f6d437367060ff25",
+      "sha256": "40dac09363d66f8f9198fea5b388a76493a3bb1a26fee009e10773eb5a58da5f",
+      "accessibility": "ipad/summary.txt",
+      "test_result": "ipad/test-result.json"
+    },
+    {
+      "id": "A01",
+      "state": "summary",
+      "profile": "duo-folded",
+      "device": "iPhone Duo",
+      "device_id": "F094ABB0-FD07-4DAD-ABA2-406617165734",
+      "test": "DailyWorkoutLoadUITests/testReadySummaryEvidenceAndContributions()",
+      "active_display": "LCD",
+      "requested_hinge_degrees": 0,
+      "observed_hinge_degrees": null,
+      "source_revision": "2387492df63d8fad80b0ebd8f6d437367060ff25",
+      "artifact": "duo-folded/summary.png",
+      "pixel_size": [
+        1398,
+        2034
+      ],
+      "sha256": "2c2bf22536f405f2c6543f91bbfd26ec4b2d20b8d5f8e0a77675472ca3c7198f",
+      "accessibility": "duo-folded/summary.txt",
+      "test_result": "duo-folded/proof/test.log.result.json"
+    },
+    {
+      "id": "A22",
+      "state": "evidence",
+      "profile": "duo-folded",
+      "device": "iPhone Duo",
+      "device_id": "F094ABB0-FD07-4DAD-ABA2-406617165734",
+      "test": "DailyWorkoutLoadUITests/testReadySummaryEvidenceAndContributions()",
+      "active_display": "LCD",
+      "requested_hinge_degrees": 0,
+      "observed_hinge_degrees": null,
+      "source_revision": "2387492df63d8fad80b0ebd8f6d437367060ff25",
+      "artifact": "duo-folded/evidence.png",
+      "pixel_size": [
+        1398,
+        2034
+      ],
+      "sha256": "481d1c9424a77257669a5f1cdc4be9d373fa05b50891b1429d1de1414019f889",
+      "accessibility": "duo-folded/evidence.txt",
+      "test_result": "duo-folded/proof/test.log.result.json"
+    },
+    {
+      "id": "A23",
+      "state": "contributions",
+      "profile": "duo-folded",
+      "device": "iPhone Duo",
+      "device_id": "F094ABB0-FD07-4DAD-ABA2-406617165734",
+      "test": "DailyWorkoutLoadUITests/testReadySummaryEvidenceAndContributions()",
+      "active_display": "LCD",
+      "requested_hinge_degrees": 0,
+      "observed_hinge_degrees": null,
+      "source_revision": "2387492df63d8fad80b0ebd8f6d437367060ff25",
+      "artifact": "duo-folded/contributions.png",
+      "pixel_size": [
+        1398,
+        2034
+      ],
+      "sha256": "110a34b381712161df2d6a9a2072cb7cd2f5194df7fa2fd977a163a916c24316",
+      "accessibility": "duo-folded/contributions.txt",
+      "test_result": "duo-folded/proof/test.log.result.json"
+    },
+    {
+      "id": "A01",
+      "state": "summary",
+      "profile": "duo-unfolded",
+      "device": "iPhone Duo",
+      "device_id": "F094ABB0-FD07-4DAD-ABA2-406617165734",
+      "test": "DailyWorkoutLoadUITests/testReadySummaryEvidenceAndContributions()",
+      "active_display": "LCD-1",
+      "requested_hinge_degrees": 180,
+      "observed_hinge_degrees": null,
+      "source_revision": "2387492df63d8fad80b0ebd8f6d437367060ff25",
+      "artifact": "duo-unfolded/summary.png",
+      "pixel_size": [
+        2853,
+        2007
+      ],
+      "sha256": "02e79b5f604661ff2b2dd9bd012b2aabd1d659978bdb0f0d0885e02f1b3acbd8",
+      "accessibility": "duo-unfolded/summary.txt",
+      "test_result": "duo-unfolded/proof/test.log.result.json"
+    },
+    {
+      "id": "A22",
+      "state": "evidence",
+      "profile": "duo-unfolded",
+      "device": "iPhone Duo",
+      "device_id": "F094ABB0-FD07-4DAD-ABA2-406617165734",
+      "test": "DailyWorkoutLoadUITests/testReadySummaryEvidenceAndContributions()",
+      "active_display": "LCD-1",
+      "requested_hinge_degrees": 180,
+      "observed_hinge_degrees": null,
+      "source_revision": "2387492df63d8fad80b0ebd8f6d437367060ff25",
+      "artifact": "duo-unfolded/evidence.png",
+      "pixel_size": [
+        2853,
+        2007
+      ],
+      "sha256": "9271b4e2a614c3d6e86533e1272980e1b4a72ce6bf48750f485b21b723eac696",
+      "accessibility": "duo-unfolded/evidence.txt",
+      "test_result": "duo-unfolded/proof/test.log.result.json"
+    },
+    {
+      "id": "A23",
+      "state": "contributions",
+      "profile": "duo-unfolded",
+      "device": "iPhone Duo",
+      "device_id": "F094ABB0-FD07-4DAD-ABA2-406617165734",
+      "test": "DailyWorkoutLoadUITests/testReadySummaryEvidenceAndContributions()",
+      "active_display": "LCD-1",
+      "requested_hinge_degrees": 180,
+      "observed_hinge_degrees": null,
+      "source_revision": "2387492df63d8fad80b0ebd8f6d437367060ff25",
+      "artifact": "duo-unfolded/contributions.png",
+      "pixel_size": [
+        2853,
+        2007
+      ],
+      "sha256": "7d2b50f34b059bb81ab8b4ad2442601be273883db900e301fe2d536457060bda",
+      "accessibility": "duo-unfolded/contributions.txt",
+      "test_result": "duo-unfolded/proof/test.log.result.json"
+    }
+  ]
+}

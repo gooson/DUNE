@@ -6,7 +6,7 @@ status: approved
 
 # 오늘 운동량 배치
 
-[조작 가능한 화면 시안](../theme-map/themes/dune-today-workout-load.html) · [산출 계약](../../plans/2026-12-12-today-workout-load.md)
+[조작 가능한 화면 시안](../theme-map/themes/dune-today-workout-load.html) · [실제 화면과 기기별 검증](../phone-design-map/actual/today-workout-load-2026-12-12/index.html) · [산출 계약](../../plans/2026-12-12-today-workout-load.md)
 
 | ID | 화면 | 배치와 이동 |
 |---|---|---|
