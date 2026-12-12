@@ -76,28 +76,73 @@
       "device": "duo-folded",
       "file": "duo-folded/S05-featured.png",
       "title": "S05 · 대표 카드",
-      "commit": "1434997f1",
-      "result_bundle": "Test-DUNEUITests-2026.12.12_17-36-03-+0900.xcresult",
-      "capture": "008-1398x2034.png",
-      "sha256": "a7ac5a2cd80a71d51523ff54b9e32f02d8205cdc825671a597c030265e797d18"
+      "commit": "d595203e5",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_22-44-21-+0900.xcresult",
+      "capture": "029-1398x2034.png",
+      "sha256": "cc5ef2334014ba289e2e18030505426f0e3e81115234bbdcc6191fb5488d85da"
     },
     {
       "device": "duo-unfolded",
       "file": "duo-unfolded/S05-featured.png",
       "title": "S05 · 대표 카드",
-      "commit": "1434997f1",
-      "result_bundle": "Test-DUNEUITests-2026.12.12_17-36-03-+0900.xcresult",
-      "capture": "009-2007x2853.png",
-      "sha256": "99b22e0678f69ab433624a431ab84de213a77e9986e3d8a92cdbada39c8a1d3b"
+      "commit": "d595203e5",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_22-44-21-+0900.xcresult",
+      "capture": "030-2007x2853.png",
+      "sha256": "47ef96b6f57ab151be2a889018b8055a117e875ec1880bafc4aaa32e865d0393"
     },
     {
       "device": "duo-unfolded",
       "file": "duo-unfolded/S06-feature-detail.png",
-      "title": "S06 · 기능 상세",
-      "commit": "1434997f1",
-      "result_bundle": "Test-DUNEUITests-2026.12.12_17-36-03-+0900.xcresult",
-      "capture": "013-2007x2853.png",
-      "sha256": "cca1087b5bb303b9b039f1aab3d283c65bfee72571d8513df14d1d4a6667aa4a"
+      "title": "S06 · 펼친 상태의 상세",
+      "commit": "d595203e5",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_22-44-21-+0900.xcresult",
+      "capture": "033-2007x2853.png",
+      "sha256": "812b0c04066f749e29ea964681e3e594d78ba50d80b936d2974458c7d21afa19"
+    },
+    {
+      "device": "duo-folded",
+      "file": "duo-folded/S06-feature-detail.png",
+      "title": "S06 · 다시 접은 직후의 상세",
+      "commit": "d595203e5",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_22-44-21-+0900.xcresult",
+      "capture": "034-1398x2034.png",
+      "sha256": "c18b1fa021314ac53cc20b19ab1486b6d7db21c8fc582b2286b4e4d72c026f34"
+    },
+    {
+      "device": "duo-folded",
+      "file": "duo-folded/S06-photo.png",
+      "title": "S06 · 전체 화면 사진",
+      "commit": "d595203e5",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_22-44-21-+0900.xcresult",
+      "capture": "035-1398x2034.png",
+      "sha256": "b567f65b72a42e7cbb6f50c4b57132313efab4243c1ad48f2d562a38e1f6edd9"
+    },
+    {
+      "device": "duo-folded",
+      "file": "duo-folded/S06-video.png",
+      "title": "S06 · 영상 플레이어",
+      "commit": "d595203e5",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_22-44-21-+0900.xcresult",
+      "capture": "039-1398x2034.png",
+      "sha256": "f50978669e5ab2089c5994a1e41ca50535f9108a57fa63f2bdb65b00379d7aaa"
+    },
+    {
+      "device": "duo-folded",
+      "file": "duo-folded/T17-available.png",
+      "title": "T17 · 건강 Q&A 안내",
+      "commit": "d595203e5",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_22-44-21-+0900.xcresult",
+      "capture": "003-1398x2034.png",
+      "sha256": "8761ea008eb6ed49577fa89b02079216c324770f6a35e60b3ff318395f8d3f43"
+    },
+    {
+      "device": "duo-folded",
+      "file": "duo-folded/T17-unavailable.png",
+      "title": "T17 · 지원되지 않는 상태",
+      "commit": "d595203e5",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_22-44-21-+0900.xcresult",
+      "capture": "015-1398x2034.png",
+      "sha256": "fc22c45a4e3d2aa678bab8baf49b57f09e1f8dbb205890f0d1df54341bf18855"
     }
   ],
   "checks": {
@@ -204,12 +249,38 @@
       },
       "failure_capture": "evidence/duo-folded-popup.png",
       "failure_accessibility_tree": "evidence/duo-folded-popup.txt"
+    },
+    "duo-refold-fixed": {
+      "schema_version": 1,
+      "status": "passed",
+      "target": "DUNEUITests",
+      "run_exit_status": 0,
+      "requested_selectors": [
+        "DUNEUITests/DesignMapAdditionalRoutesTests/testHealthDataQAOpensFromToday",
+        "DUNEUITests/WhatsNewVisualAuditTests/testManualFeaturedReleaseArtworkAndVideo"
+      ],
+      "skipped_selectors": [],
+      "evidence_scope": {
+        "kind": "selector_execution",
+        "complete_test_inventory": false
+      },
+      "counts": {
+        "executed": 2,
+        "passed": 2,
+        "skipped": 0,
+        "failed": 0
+      },
+      "passed_cases": 2,
+      "failures": [],
+      "required_selectors_missing": [],
+      "log_path": "whats-new-duo-inspector-fixed.log",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_22-44-21-+0900.xcresult",
+      "active_display_ids": [
+        1,
+        3,
+        1
+      ]
     }
   },
-  "deferred": [
-    {
-      "device": "duo-folded",
-      "status": "S06은 접힘 복귀 후 팝오버가 사진을 가렸습니다. 상세의 정상 캡처와 사진 열기 검증은 미완료입니다."
-    }
-  ]
+  "deferred": []
 }
