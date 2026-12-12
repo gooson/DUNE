@@ -27,6 +27,7 @@ struct CardioWorkoutDetailSection<HeartRate: View>: View {
     @State private var isEditingFloors = false
     @State private var floorText = ""
     @State private var floorSaveFailed = false
+    @State private var importedFloorCorrection: StairMachineFloorCorrection?
     @State private var detail = CardioWorkoutDetail()
     @State private var segments: [CardioWorkoutDetail.Segment] = []
     @State private var isExpanded = false
@@ -165,6 +166,9 @@ struct CardioWorkoutDetailSection<HeartRate: View>: View {
             CardioMetricOrderEditor(sport: sport, storedFirst: $storedFirst)
         }
         .task(id: workoutID) {
+            if record == nil, let workoutID {
+                importedFloorCorrection = ImportedStairFloorCorrectionStore.shared.correction(for: workoutID)
+            }
             await load()
         }
         .onChange(of: route) { rebuildSegments() }
@@ -173,11 +177,13 @@ struct CardioWorkoutDetailSection<HeartRate: View>: View {
 
     @ViewBuilder
     private var stairFloorRows: some View {
-        let count = StairMachineFloorCount.resolve(
-            measured: floors,
-            estimate: record?.stairFloorEstimate,
-            correction: record?.stairFloorCorrection
-        )
+        let count = record == nil
+            ? ImportedStairFloorCorrectionStore.displayCount(measured: floors, correction: importedFloorCorrection)
+            : StairMachineFloorCount.resolve(
+                measured: floors,
+                estimate: record?.stairFloorEstimate,
+                correction: record?.stairFloorCorrection
+            )
         switch count {
         case .measured(let value):
             stairFloorRow("Floors Climbed", value: value.formattedWithSeparator(fractionDigits: 0))
@@ -194,9 +200,10 @@ struct CardioWorkoutDetailSection<HeartRate: View>: View {
         case nil:
             stairFloorRow("Floors Climbed", value: String(localized: "No floors recorded"))
         }
-        if let record, !isReadOnly {
+        if !isReadOnly && (record != nil || (workoutID.flatMap { UUID(uuidString: $0) } != nil
+            && StairMachineFloorCount.validMeasurement(floors) == nil)) {
             Button {
-                floorText = record.stairFloorCorrection.map { String($0.floors) } ?? ""
+                floorText = (record?.stairFloorCorrection ?? importedFloorCorrection).map { String($0.floors) } ?? ""
                 floorSaveFailed = false
                 isEditingFloors = true
             } label: {
@@ -218,14 +225,25 @@ struct CardioWorkoutDetailSection<HeartRate: View>: View {
     }
 
     private func saveFloorCorrection() {
-        guard let value = validFloorInput, let record, !isReadOnly else { return }
-        let previous = record.stairFloorCorrection
-        record.stairFloorCorrection = StairMachineFloorCorrection(floors: value, editedAt: .now)
-        do {
-            try modelContext.save()
+        guard let value = validFloorInput, !isReadOnly else { return }
+        let correction = StairMachineFloorCorrection(floors: value, editedAt: .now)
+        if let record {
+            let previous = record.stairFloorCorrection
+            record.stairFloorCorrection = correction
+            do {
+                try modelContext.save()
+                isEditingFloors = false
+            } catch {
+                record.stairFloorCorrection = previous
+                floorSaveFailed = true
+            }
+            return
+        }
+        guard let workoutID, StairMachineFloorCount.validMeasurement(floors) == nil else { return }
+        if ImportedStairFloorCorrectionStore.shared.setCorrection(correction, for: workoutID) {
+            importedFloorCorrection = correction
             isEditingFloors = false
-        } catch {
-            record.stairFloorCorrection = previous
+        } else {
             floorSaveFailed = true
         }
     }

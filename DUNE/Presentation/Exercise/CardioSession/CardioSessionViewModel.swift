@@ -57,6 +57,12 @@ final class CardioSessionViewModel {
     private(set) var stepCount: Int = 0
     private(set) var cadenceStepsPerMinute: Double = 0
     private(set) var floorsAscended: Double = 0
+    private var machineReportedFloors: Int?
+
+    func recordFitnessMachineFloors(_ floors: Int) {
+        guard activityType == .stairClimbing, completedAt == nil, (0..<20_000).contains(floors) else { return }
+        machineReportedFloors = floors
+    }
     private(set) var currentMachineLevel: Int?
     private(set) var averageMachineLevel: Double?
     private(set) var maxMachineLevel: Int?
@@ -552,6 +558,7 @@ final class CardioSessionViewModel {
         stepCount = 0
         cadenceStepsPerMinute = 0
         floorsAscended = 0
+        machineReportedFloors = nil
         currentMachineLevel = nil
         averageMachineLevel = nil
         maxMachineLevel = nil
@@ -636,8 +643,9 @@ final class CardioSessionViewModel {
         let safeElevation = (totalElevationGainMeters > 0 && totalElevationGainMeters.isFinite && totalElevationGainMeters < 20_000)
             ? totalElevationGainMeters
             : nil
-        let safeFloors = (floorsAscended > 0 && floorsAscended.isFinite && floorsAscended < 20_000)
-            ? floorsAscended
+        let preferredFloors = machineReportedFloors.map(Double.init) ?? floorsAscended
+        let safeFloors = (preferredFloors > 0 && preferredFloors.isFinite && preferredFloors < 20_000)
+            ? preferredFloors
             : nil
         let safeAverageMachineLevel = averageMachineLevel.flatMap {
             ($0.isFinite && $0 > 0) ? $0 : nil

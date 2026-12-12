@@ -1,5 +1,60 @@
 import Foundation
 
+/// iPhone FTMS observation for the exact Watch stair workout that requested it.
+struct WatchFitnessMachineWorkout: Codable, Sendable, Equatable {
+    static let messageKey = "fitnessMachineWorkout"
+    static let reconnectKey = "fitnessMachineReconnect"
+    static let freshnessInterval: TimeInterval = 15
+    /// Date transported through Unix Double and JSON Date can differ by one floating-point step.
+    static let sessionTimestampTolerance: TimeInterval = 0.000_001
+
+    enum ConnectionState: String, Codable, Sendable {
+        case connecting, connected, disconnected, unavailable
+    }
+
+    enum FloorStatus: String, Codable, Sendable {
+        case current, last, awaiting
+    }
+
+    let startedAt: Date
+    let updatedAt: Date
+    let state: ConnectionState
+    let floorStatus: FloorStatus
+    let floors: Double?
+
+    func isValid(at now: Date) -> Bool {
+        guard startedAt <= updatedAt, updatedAt <= now.addingTimeInterval(5) else { return false }
+        switch floorStatus {
+        case .awaiting: return floors == nil
+        case .current, .last: return floors.map { $0.isFinite && $0 >= 0 } ?? false
+        }
+    }
+
+    func isCurrent(for workoutStartedAt: Date, at now: Date) -> Bool {
+        Self.isSameSession(startedAt, workoutStartedAt) && isValid(at: now)
+    }
+
+    static func isSameSession(_ first: Date, _ second: Date) -> Bool {
+        abs(first.timeIntervalSince(second)) <= sessionTimestampTolerance
+    }
+
+    func shouldReplace(_ previous: Self?, at now: Date) -> Bool {
+        guard isValid(at: now) else { return false }
+        guard let previous else { return true }
+        return startedAt.timeIntervalSince(previous.startedAt) > Self.sessionTimestampTolerance
+            || (Self.isSameSession(startedAt, previous.startedAt) && updatedAt > previous.updatedAt)
+    }
+
+    func displayFloorStatus(at now: Date) -> FloorStatus {
+        if floorStatus == .current, now.timeIntervalSince(updatedAt) > Self.freshnessInterval { return .last }
+        return floorStatus
+    }
+}
+
+struct WatchFitnessMachineReconnectRequest: Codable, Sendable {
+    let startedAt: Date
+}
+
 /// Transient running feedback for the phone currently playing audio into headphones.
 struct WatchRunningVoiceCue: Codable, Sendable {
     static let messageKey = "runningVoiceCue"

@@ -19,6 +19,8 @@ final class WatchSessionManager: NSObject {
     private(set) var isPaired = false
     private(set) var isWatchAppInstalled = false
     private(set) var isWatchWorkoutActive = false
+    private(set) var watchWorkoutStartedAt: Date?
+    private(set) var fitnessMachineReconnectRequest: WatchFitnessMachineReconnectRequest?
     private(set) var activeWatchWorkoutTemplateName: String?
 
     /// Latest workout data received from Watch
@@ -165,6 +167,37 @@ final class WatchSessionManager: NSObject {
         } catch {
             AppLogger.ui.error("Failed to encode workout state: \(error.localizedDescription)")
         }
+    }
+
+    func sendFitnessMachineWorkout(_ workout: WatchFitnessMachineWorkout?, updateContext: Bool) {
+        guard WCSession.isSupported(), WCSession.default.activationState == .activated else { return }
+        let session = WCSession.default
+        do {
+            if let workout {
+                let data = try JSONEncoder().encode(workout)
+                if session.isReachable {
+                    session.sendMessage([WatchFitnessMachineWorkout.messageKey: data], replyHandler: nil, errorHandler: nil)
+                }
+                if updateContext {
+                    var context = session.applicationContext
+                    context[WatchFitnessMachineWorkout.messageKey] = data
+                    try session.updateApplicationContext(context)
+                }
+            } else if session.applicationContext[WatchFitnessMachineWorkout.messageKey] != nil {
+                var context = session.applicationContext
+                context.removeValue(forKey: WatchFitnessMachineWorkout.messageKey)
+                try session.updateApplicationContext(context)
+            }
+        } catch {
+            AppLogger.ui.error("Could not send equipment data: \(error.localizedDescription)")
+        }
+    }
+
+    func consumeFitnessMachineReconnect(for startedAt: Date) -> Bool {
+        guard let request = fitnessMachineReconnectRequest,
+              WatchFitnessMachineWorkout.isSameSession(request.startedAt, startedAt) else { return false }
+        fitnessMachineReconnectRequest = nil
+        return true
     }
 
     private func loadCachedWatchContext() {
@@ -667,6 +700,11 @@ extension WatchSessionManager {
         if let isActive = context.watchWorkoutActive {
             guard workoutLifecycleOrdering.accept(context.watchWorkoutUpdatedAt) else { return }
             isWatchWorkoutActive = isActive
+            watchWorkoutStartedAt = isActive ? context.watchWorkoutStartedAt : nil
+            if let request = fitnessMachineReconnectRequest,
+               watchWorkoutStartedAt.map({ WatchFitnessMachineWorkout.isSameSession(request.startedAt, $0) }) != true {
+                fitnessMachineReconnectRequest = nil
+            }
             if isActive {
                 activeWatchWorkoutTemplateName = context.watchWorkoutTemplateName
             } else {
@@ -682,6 +720,12 @@ extension WatchSessionManager {
 
     private func handleDecodedMessage(_ message: ParsedWatchIncomingMessage) {
         handleDecodedContext(message.workoutContext)
+        if let data = message.fitnessMachineReconnectData, data.count <= 256,
+           let request = try? JSONDecoder().decode(WatchFitnessMachineReconnectRequest.self, from: data),
+           let watchWorkoutStartedAt,
+           WatchFitnessMachineWorkout.isSameSession(request.startedAt, watchWorkoutStartedAt) {
+            fitnessMachineReconnectRequest = request
+        }
         if message.requestExerciseLibrarySync {
             syncExerciseLibraryToWatch()
         }
@@ -770,6 +814,7 @@ struct ParsedWatchIncomingMessage: Sendable {
     let bulkWorkoutsData: Data?
     let requestExerciseLibrarySync: Bool
     let requestWorkoutTemplateSync: Bool
+    let fitnessMachineReconnectData: Data?
 
     init(from message: [String: Any]) {
         workoutContext = ParsedWatchIncomingContext(from: message)
@@ -781,6 +826,7 @@ struct ParsedWatchIncomingMessage: Sendable {
         bulkWorkoutsData = message["bulkWorkouts"] as? Data
         requestExerciseLibrarySync = (message["requestExerciseLibrarySync"] as? Bool) == true
         requestWorkoutTemplateSync = (message["requestWorkoutTemplateSync"] as? Bool) == true
+        fitnessMachineReconnectData = message[WatchFitnessMachineWorkout.reconnectKey] as? Data
     }
 }
 
@@ -790,6 +836,7 @@ struct ParsedWatchIncomingContext: Sendable {
     let watchWorkoutTemplateName: String?
     let watchWorkoutEndedSnapshot: WatchWorkoutSnapshot?
     let watchWorkoutUpdatedAt: Date?
+    let watchWorkoutStartedAt: Date?
 
     init(from context: [String: Any]) {
         weeklyWorkoutPlanData = context["weeklyWorkoutPlan"] as? Data
@@ -800,6 +847,11 @@ struct ParsedWatchIncomingContext: Sendable {
             watchWorkoutUpdatedAt = Date(timeIntervalSince1970: timestamp)
         } else {
             watchWorkoutUpdatedAt = nil
+        }
+        if let timestamp = context["watchWorkoutStartedAt"] as? Double, timestamp.isFinite, timestamp > 0 {
+            watchWorkoutStartedAt = Date(timeIntervalSince1970: timestamp)
+        } else {
+            watchWorkoutStartedAt = nil
         }
         // Invalid or oversized lifecycle data must never dismiss an unrelated activity.
         if watchWorkoutActive == false,

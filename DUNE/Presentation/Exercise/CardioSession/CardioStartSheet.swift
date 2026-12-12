@@ -5,10 +5,12 @@ import CoreLocation
 struct CardioStartSheet: View {
     let exercise: ExerciseDefinition
     var stairProgram: StairIntervalProgram? = nil
+    var opensFitnessMachinePicker = false
     var onRecordSaved: ((UUID) -> Void)? = nil
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var selectedOutdoor: Bool?
+    @State private var showsEquipment = false
     @State private var initialIncline: Double?
     @State private var locationAuthStatus: CLAuthorizationStatus = CLLocationManager().authorizationStatus
 
@@ -36,7 +38,7 @@ struct CardioStartSheet: View {
     var body: some View {
         NavigationStack {
             Group {
-                if dynamicTypeSize.isAccessibilitySize || supportsTreadmillIncline {
+                if dynamicTypeSize.isAccessibilitySize || supportsTreadmillIncline || activityType == .stairClimbing {
                     ScrollView {
                         selectionContent
                             .padding(.vertical, DS.Spacing.xl)
@@ -56,6 +58,14 @@ struct CardioStartSheet: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
+                }
+            }
+            .task {
+                if opensFitnessMachinePicker { showsEquipment = true }
+            }
+            .navigationDestination(isPresented: $showsEquipment) {
+                FitnessMachineStartView(exercise: exercise, stairProgram: stairProgram, onRecordSaved: onRecordSaved) {
+                    dismiss()
                 }
             }
             .navigationDestination(item: $selectedOutdoor) { isOutdoor in
@@ -105,6 +115,15 @@ struct CardioStartSheet: View {
 
     private var modeButtons: some View {
         VStack(spacing: DS.Spacing.md) {
+            if activityType == .stairClimbing {
+                Button {
+                    showsEquipment = true
+                } label: {
+                    Label("Bluetooth Equipment", systemImage: "wave.3.right.circle")
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                }
+                .accessibilityIdentifier("cardio-start-fitness-machine")
+            }
             if supportsTreadmillIncline {
                 TreadmillInclineButton(percent: initialIncline) { initialIncline = $0 }
             }

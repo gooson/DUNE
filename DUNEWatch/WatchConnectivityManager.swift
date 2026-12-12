@@ -256,6 +256,29 @@ final class WatchConnectivityManager: NSObject {
     /// Active workout state received from iPhone
     private(set) var activeWorkout: WatchWorkoutState?
 
+    /// Last accepted FTMS snapshot. The view also checks the active Watch workout start date.
+    private(set) var fitnessMachineWorkout: WatchFitnessMachineWorkout?
+
+    func fitnessMachineWorkout(for startedAt: Date?, at now: Date) -> WatchFitnessMachineWorkout? {
+        guard let startedAt, let fitnessMachineWorkout,
+              fitnessMachineWorkout.isCurrent(for: startedAt, at: now) else { return nil }
+        return fitnessMachineWorkout
+    }
+
+    func reconnectFitnessMachine(for startedAt: Date) {
+        guard WorkoutManager.shared.isStairMachineWorkout,
+              let currentStart = WorkoutManager.shared.startDate,
+              WatchFitnessMachineWorkout.isSameSession(currentStart, startedAt),
+              WCSession.isSupported() else { return }
+        let session = WCSession.default
+        guard session.activationState == .activated, session.isReachable,
+              let data = try? JSONEncoder().encode(WatchFitnessMachineReconnectRequest(startedAt: startedAt)) else { return }
+        session.sendMessage(
+            [WatchFitnessMachineWorkout.reconnectKey: data], replyHandler: nil,
+            errorHandler: Self.makeWCErrorHandler("Failed to request fitness machine reconnect")
+        )
+    }
+
     /// Exercise library transferred from iPhone
     private(set) var exerciseLibrary: [WatchExerciseInfo] = []
     /// Cached exact-ID lookup for routine cards and preview resolution.
@@ -623,6 +646,14 @@ final class WatchConnectivityManager: NSObject {
         context["watchWorkoutActive"] = isActive
         context["watchWorkoutUpdatedAt"] = Date().timeIntervalSince1970
 
+        if isActive, WorkoutManager.shared.isStairMachineWorkout,
+           let startedAt = WorkoutManager.shared.startDate {
+            context["watchWorkoutStartedAt"] = startedAt.timeIntervalSince1970
+        } else {
+            context.removeValue(forKey: "watchWorkoutStartedAt")
+            fitnessMachineWorkout = nil
+        }
+
         if let templateName, !templateName.isEmpty {
             context["watchWorkoutTemplateName"] = templateName
         } else {
@@ -652,6 +683,9 @@ final class WatchConnectivityManager: NSObject {
         if session.isReachable {
             var message: [String: Any] = ["watchWorkoutActive": isActive]
             message["watchWorkoutUpdatedAt"] = context["watchWorkoutUpdatedAt"]
+            if let startedAt = context["watchWorkoutStartedAt"] {
+                message["watchWorkoutStartedAt"] = startedAt
+            }
             if let templateName = context["watchWorkoutTemplateName"] {
                 message["watchWorkoutTemplateName"] = templateName
             }
@@ -826,6 +860,7 @@ private struct ParsedWatchMessage: Sendable {
     let completedRecordID: String?
     let completionTicket: String?
     let workoutStateData: Data?
+    let fitnessMachineWorkoutData: Data?
     let globalRestSeconds: Double?
     let workoutBodyWeightKg: Double?
     let appTheme: String?
@@ -838,6 +873,7 @@ private struct ParsedWatchMessage: Sendable {
         completedRecordID = message["completedRecordID"] as? String
         completionTicket = message["completionTicket"] as? String
         workoutStateData = message["workoutState"] as? Data
+        fitnessMachineWorkoutData = message[WatchFitnessMachineWorkout.messageKey] as? Data
         globalRestSeconds = message["globalRestSeconds"] as? Double
         workoutBodyWeightKg = message["workoutBodyWeightKg"] as? Double
         appTheme = message["appTheme"] as? String
@@ -852,6 +888,7 @@ private struct ParsedWatchContext: Sendable {
     let exerciseLibraryData: Data?
     let exerciseLibraryDigest: String?
     let workoutTemplatesData: Data?
+    let fitnessMachineWorkoutData: Data?
     let globalRestSeconds: Double?
     let workoutBodyWeightKg: Double?
     let appTheme: String?
@@ -861,6 +898,7 @@ private struct ParsedWatchContext: Sendable {
         exerciseLibraryData = context["exerciseLibrary"] as? Data
         exerciseLibraryDigest = context["exerciseLibraryDigest"] as? String
         workoutTemplatesData = context["workoutTemplates"] as? Data
+        fitnessMachineWorkoutData = context[WatchFitnessMachineWorkout.messageKey] as? Data
         globalRestSeconds = context["globalRestSeconds"] as? Double
         workoutBodyWeightKg = context["workoutBodyWeightKg"] as? Double
         appTheme = context["appTheme"] as? String
@@ -870,6 +908,16 @@ private struct ParsedWatchContext: Sendable {
 // MARK: - Message Handling
 
 extension WatchConnectivityManager {
+    private func receiveFitnessMachineWorkout(_ data: Data?) {
+        guard let data,
+              let snapshot = try? JSONDecoder().decode(WatchFitnessMachineWorkout.self, from: data),
+              WorkoutManager.shared.isStairMachineWorkout,
+              let startedAt = WorkoutManager.shared.startDate,
+              WatchFitnessMachineWorkout.isSameSession(snapshot.startedAt, startedAt),
+              snapshot.shouldReplace(fitnessMachineWorkout, at: .now) else { return }
+        fitnessMachineWorkout = snapshot
+    }
+
     private func restoreExerciseLibraryFromCache(digest: String) {
         Task { [weak self] in
             let data = await Task.detached(priority: .utility) {
@@ -942,6 +990,7 @@ extension WatchConnectivityManager {
 
     private func handleParsedMessage(_ parsed: ParsedWatchMessage) {
         receiveWeeklyWorkoutPlan(parsed.weeklyWorkoutPlanData)
+        receiveFitnessMachineWorkout(parsed.fitnessMachineWorkoutData)
         if let id = parsed.completedRecordID, let ticket = parsed.completionTicket {
             do { try completionOutbox.acknowledge(recordID: id, ticket: ticket) } catch {
                 Self.logger.error("Could not record workout delivery: \(error.localizedDescription)")
@@ -1050,6 +1099,7 @@ extension WatchConnectivityManager {
 
     private func handleParsedContext(_ parsed: ParsedWatchContext) {
         receiveWeeklyWorkoutPlan(parsed.weeklyWorkoutPlanData)
+        receiveFitnessMachineWorkout(parsed.fitnessMachineWorkoutData)
         expectedExerciseLibraryDigest = parsed.exerciseLibraryDigest
         if let data = parsed.exerciseLibraryData {
             let isFullSnapshot = parsed.exerciseLibraryDigest == nil

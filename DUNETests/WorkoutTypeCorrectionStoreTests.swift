@@ -1,6 +1,59 @@
 import XCTest
 @testable import DUNE
 
+final class ImportedStairFloorCorrectionStoreTests: XCTestCase {
+    func testValidHealthKitMeasurementTakesPriorityOverImportedConsoleCorrection() {
+        let correction = StairMachineFloorCorrection(floors: 42, editedAt: .now)
+        XCTAssertEqual(
+            ImportedStairFloorCorrectionStore.displayCount(measured: 40, correction: correction),
+            .measured(40)
+        )
+        XCTAssertEqual(
+            ImportedStairFloorCorrectionStore.displayCount(measured: nil, correction: correction),
+            .console(42)
+        )
+    }
+
+    func testPersistsOnlyTheSpecifiedHealthKitWorkoutUUID() {
+        let defaults = UserDefaults(suiteName: "ImportedStairFloorCorrectionStoreTests")!
+        defaults.removePersistentDomain(forName: "ImportedStairFloorCorrectionStoreTests")
+        defer { defaults.removePersistentDomain(forName: "ImportedStairFloorCorrectionStoreTests") }
+        let store = ImportedStairFloorCorrectionStore(userDefaults: defaults)
+        let workoutID = UUID().uuidString
+        let otherID = UUID().uuidString
+        let correction = StairMachineFloorCorrection(floors: 42, editedAt: .now)
+
+        XCTAssertTrue(store.setCorrection(correction, for: workoutID.lowercased()))
+        XCTAssertEqual(ImportedStairFloorCorrectionStore(userDefaults: defaults).correction(for: workoutID), correction)
+        XCTAssertNil(store.correction(for: otherID))
+        XCTAssertFalse(store.setCorrection(correction, for: "not-a-healthkit-uuid"))
+        XCTAssertFalse(store.setCorrection(StairMachineFloorCorrection(floors: 10_000, editedAt: .now), for: otherID))
+    }
+}
+
+final class GymKitGuideLookupTests: XCTestCase {
+    func testOnlyConfirmedRecentGymKitWorkoutsAreShown() {
+        let now = Date.now
+        let start = now.addingTimeInterval(-7 * 24 * 60 * 60)
+        func workout(_ id: String, gymKit: Bool?, date: Date) -> WorkoutSummary {
+            WorkoutSummary(
+                id: id, type: "Stair Climbing", activityType: .stairClimbing,
+                duration: 600, calories: nil, distance: nil, date: date,
+                isGymKitWorkout: gymKit
+            )
+        }
+        let older = workout("older", gymKit: true, date: start.addingTimeInterval(-1))
+        let uncertain = workout("uncertain", gymKit: nil, date: now)
+        let unrelated = workout("unrelated", gymKit: false, date: now)
+        let confirmed = workout("confirmed", gymKit: true, date: now.addingTimeInterval(-60))
+
+        let result = GymKitGuideView.confirmedWorkouts(
+            from: [older, uncertain, unrelated, confirmed], start: start, end: now.addingTimeInterval(1)
+        )
+        XCTAssertEqual(result.map(\.id), ["confirmed"])
+    }
+}
+
 final class WorkoutTypeCorrectionStoreTests: XCTestCase {
     private var userDefaults: UserDefaults!
     private var store: WorkoutTypeCorrectionStore!

@@ -229,6 +229,34 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         addScreenshotAttachment(named: "watch-stair-floor-editor")
     }
 
+    func testStairFTMSLastValueKeepsWatchElapsedAndHeartRate() throws {
+        startStairZoneWorkout(arguments: ["--ui-watch-six-zones", "--ui-watch-ftms-disconnected"])
+
+        let floors = app.descendants(matching: .any)["watch-cardio-stair-floor-count"].firstMatch
+        XCTAssertTrue(floors.waitForExistence(timeout: 5))
+        for _ in 0..<3 where !floors.isHittable { app.swipeLeft() }
+        XCTAssertTrue(floors.isHittable, "Machine floors should be visible before capture")
+        XCTAssertTrue(accessibleMetricText(floors).contains("52"),
+                      "The current Watch stair workout should show the last machine value")
+
+        let status = app.descendants(matching: .any)["watch-machine-connection-status"].firstMatch
+        XCTAssertTrue(status.waitForExistence(timeout: 5))
+        XCTAssertTrue(status.label.contains("Machine disconnected"))
+        XCTAssertTrue(status.label.contains("Last machine value"))
+        XCTAssertTrue(app.buttons["watch-machine-reconnect"].firstMatch.exists)
+
+        let elapsed = app.staticTexts["watch-cardio-elapsed-time"].firstMatch
+        let heartRate = app.staticTexts["watch-cardio-main-heart-rate-value"].firstMatch
+        XCTAssertTrue(elapsed.waitForExistence(timeout: 5))
+        XCTAssertTrue(heartRate.waitForExistence(timeout: 5))
+        XCTAssertTrue(accessibleMetricText(heartRate).contains("135"),
+                      "Machine data must not replace Watch heart rate")
+        let initialElapsed = elapsed.label
+        let advanced = expectation(for: NSPredicate(format: "label != %@", initialElapsed), evaluatedWith: elapsed)
+        wait(for: [advanced], timeout: 5)
+        addScreenshotAttachment(named: "watch-design-map-C10-ftms-last-value")
+    }
+
     func testCardioAlertDoesNotPauseElapsedTime() throws {
         launchApp(with: LaunchConfiguration(
             scenario: .responsiveLayout,

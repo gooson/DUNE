@@ -10,6 +10,9 @@ struct CardioSessionView: View {
     @State private var viewModel: CardioSessionViewModel
     @State private var showEndConfirmation = false
     @State private var showSummary = false
+    @State private var equipmentSessionID = UUID()
+
+    private let fitnessMachine: FitnessMachineService?
 
     let exercise: ExerciseDefinition
     let stairProgram: StairIntervalProgram?
@@ -20,11 +23,13 @@ struct CardioSessionView: View {
         exercise: ExerciseDefinition, activityType: WorkoutActivityType, isOutdoor: Bool,
         initialIncline: Double? = nil,
         stairProgram: StairIntervalProgram? = nil,
+        fitnessMachine: FitnessMachineService? = nil,
         onRecordSaved: ((UUID) -> Void)? = nil,
         onComplete: @escaping () -> Void
     ) {
         self.exercise = exercise
         self.stairProgram = stairProgram
+        self.fitnessMachine = fitnessMachine
         self.onRecordSaved = onRecordSaved
         self.onComplete = onComplete
         self._viewModel = State(initialValue: CardioSessionViewModel(
@@ -40,6 +45,9 @@ struct CardioSessionView: View {
             VStack(spacing: DS.Spacing.xl) {
                 headerBar
                 primaryMetric
+                if let fitnessMachine {
+                    FitnessMachineLiveCard(machine: fitnessMachine)
+                }
                 if let stairProgram { stairIntervalCard(stairProgram) }
                 if viewModel.supportsMachineLevel {
                     machineLevelControl
@@ -78,6 +86,8 @@ struct CardioSessionView: View {
             Button(String(localized: "End Workout"), role: .destructive) {
                 Task {
                     await viewModel.end()
+                    fitnessMachine?.stopSession()
+                    fitnessMachine?.disconnect()
                     showSummary = true
                 }
             }
@@ -97,7 +107,16 @@ struct CardioSessionView: View {
         .task {
             if viewModel.state == .idle {
                 viewModel.start()
+                fitnessMachine?.startSession(id: equipmentSessionID)
             }
+        }
+        .onChange(of: fitnessMachine?.lastFloors) { _, reading in
+            guard let reading, reading.sessionID == equipmentSessionID else { return }
+            viewModel.recordFitnessMachineFloors(reading.floors)
+        }
+        .onDisappear {
+            fitnessMachine?.stopSession()
+            fitnessMachine?.disconnect()
         }
         .alert(
             "Notice",
