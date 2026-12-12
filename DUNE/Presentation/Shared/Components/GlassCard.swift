@@ -213,7 +213,7 @@ private enum GlassCardGradients {
         case .sakuraCalm:  sakuraHeroBorder
         case .arcticDawn:  arcticHeroBorder
         case .solarPop:    solarHeroBorder
-        case .contourAtlas, .patisserie, .crimsonWake, .quietHand: clearBorder
+        case .contourAtlas, .patisserie, .crimsonWake, .quietHand, .redBreath: clearBorder
         case .waterLilies: lilyHeroBorder
         }
     }
@@ -225,7 +225,7 @@ private enum GlassCardGradients {
         case .sakuraCalm:  sakuraDarkBorder
         case .arcticDawn:  arcticDarkBorder
         case .solarPop:    solarDarkBorder
-        case .contourAtlas, .patisserie, .crimsonWake, .quietHand: clearBorder
+        case .contourAtlas, .patisserie, .crimsonWake, .quietHand, .redBreath: clearBorder
         case .waterLilies: lilyDarkBorder
         }
     }
@@ -237,7 +237,7 @@ private enum GlassCardGradients {
         case .sakuraCalm:  sakuraBottomSeparator
         case .arcticDawn:  arcticBottomSeparator
         case .solarPop:    solarBottomSeparator
-        case .contourAtlas, .patisserie, .crimsonWake, .quietHand: clearBorder
+        case .contourAtlas, .patisserie, .crimsonWake, .quietHand, .redBreath: clearBorder
         case .waterLilies: lilyBottomSeparator
         }
     }
@@ -299,7 +299,7 @@ private enum GlassCardGradients {
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
-        case .contourAtlas, .patisserie, .crimsonWake, .quietHand:
+        case .contourAtlas, .patisserie, .crimsonWake, .quietHand, .redBreath:
             clearBorder
         }
     }
@@ -360,7 +360,7 @@ private enum GlassCardGradients {
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
-        case .contourAtlas, .patisserie, .crimsonWake, .quietHand:
+        case .contourAtlas, .patisserie, .crimsonWake, .quietHand, .redBreath:
             clearBorder
         }
     }
@@ -406,7 +406,7 @@ private enum GlassCardGradients {
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
-        case .desertWarm, .oceanCool, .forestGreen, .contourAtlas, .patisserie, .crimsonWake, .quietHand:
+        case .desertWarm, .oceanCool, .forestGreen, .contourAtlas, .patisserie, .crimsonWake, .quietHand, .redBreath:
             clearBorder
         }
     }
@@ -453,7 +453,7 @@ private enum GlassCardGradients {
                 startPoint: .top,
                 endPoint: .bottom
             )
-        case .desertWarm, .oceanCool, .forestGreen, .contourAtlas, .patisserie, .crimsonWake, .quietHand:
+        case .desertWarm, .oceanCool, .forestGreen, .contourAtlas, .patisserie, .crimsonWake, .quietHand, .redBreath:
             clearBorder
         }
     }
@@ -500,7 +500,7 @@ private enum GlassCardGradients {
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
-        case .desertWarm, .oceanCool, .forestGreen, .contourAtlas, .patisserie, .crimsonWake, .quietHand:
+        case .desertWarm, .oceanCool, .forestGreen, .contourAtlas, .patisserie, .crimsonWake, .quietHand, .redBreath:
             clearBorder
         }
     }
@@ -531,7 +531,7 @@ struct ArtistCardSurface: View {
                 }
             }
             .overlay {
-                if isScoreSurface, let poster = edition.poster {
+                if isScoreSurface, edition.theme != .redBreath, let poster = edition.poster {
                     GeometryReader { proxy in
                         Image(uiImage: poster)
                             .resizable()

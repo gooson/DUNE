@@ -39,7 +39,7 @@ related_solutions:
 
 ## 검증 기록
 
-- 초기 기준 `db3852579`, 최종 통합 기준 `0b66cc46c`. 계산과 Activity 연동 단위 테스트 34개가 초기 검증 소스 `7bebc8ca4`와 통합 소스 `0507b2622`에서 각각 통과했다.
+- 초기 기준 `db3852579`, 단위 검증 통합 기준 `0b66cc46c`, PR 통합 기준 `99ce32ead`. 계산과 Activity 연동 단위 테스트 34개가 초기 검증 소스 `7bebc8ca4`와 통합 소스 `0507b2622`에서 각각 통과했다. 이후 main의 붉은 숨결 테마를 통합한 소스에서는 Swift 구문 검사와 디자인맵 검사를 했다.
 - iPhone 17 전용 시뮬레이터의 `DUNEUITests/DailyWorkoutLoadUITests` 표준 실행은 최초와 조건부 재시도 모두 저장소 잠금 대기 60초에서 끝났다. XCTest가 시작되지 않았다. 일반 iPhone, iPad, Duo 접힘·펼침에서 A01·A22·A23의 새 캡처는 대기 상태다.
 - [레이아웃 및 조작 시안](../../design/layout-map/today-workout-load.md)에서 합성 기록 상태와 이동을 확인할 수 있다. [초안 PR #1138](https://github.com/gooson/DUNE/pull/1138)
 

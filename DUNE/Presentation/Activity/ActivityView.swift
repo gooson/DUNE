@@ -139,6 +139,7 @@ struct ActivityView: View {
 
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.appTheme) private var theme
+    @Environment(\.artistTabPlaybackVisible) private var artistTabPlaybackVisible
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var cachedInjuryConflicts: [InjuryConflict] = []
@@ -255,6 +256,11 @@ struct ActivityView: View {
         }
         .backgroundPreferenceValue(TabHeroFramePreferenceKey.self) { heroFrame in
             TabWaveBackground()
+                .environment(\.artistTabPlaybackVisible, artistTabPlaybackVisible
+                    && !showingExercisePicker && !showingAIWorkoutBuilder
+                    && saveRecommendationAsTemplate == nil && selectedMuscle == nil
+                    && !showingPRInfo && !showingConsistencyInfo && !showingExerciseMixInfo
+                    && exerciseStartConfiguration == nil && templateConfig == nil)
                 .environment(\.tabHeroStartLineInset, heroFrame.map(TabHeroStartLine.inset(for:)))
         }
         .overlay(alignment: .top) {

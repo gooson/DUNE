@@ -89,6 +89,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 A01·A22·A23 [오늘 운동량](../layout-map/today-workout-load.md)의 새 iPhone·iPad·Duo 접힘·펼침 캡처는 검증 대기다. 전용 iPhone XCTest가 두 차례 모두 저장소 잠금 대기 단계에서 종료됐고 앱 화면을 수집하지 못했다. 확인 범위는 [검증 기록](../../solutions/architecture/2026-12-12-today-workout-load-coverage.md)에 남겼다.
 
+2026-12-12 [붉은 호흡 실제 화면 64장](actual/red-breath-2026-12-12/index.html)을 등록했다. iPhone, iPad, Duo 접힘, Duo 펼침, Watch 46mm, Watch 40mm, WidgetKit에서 전용 시뮬레이터로 촬영한 화면과 출처를 남겼다.
+
 2026-12-12 [Watch 세트 휴식 시간 조절](actual/watch-rest-adjustment-2026-12-12/index.html)의 40mm·46mm 한국어 기본 글씨 화면을 등록했다. 실제 세트 완료 후 +30초 탭, 길게 누르기, ±10초 조절, 카운트다운 지속과 만료 후 다음 세트 진입을 확인했다. S09 기본, S18 조절 행과 S10·S16 RPE 캡처를 갱신했다.
 
 2026-12-06 [Today 하루 타임라인 실제 화면](actual/today-timeline-2026-12-06/index.html)에 T03·T21·T24·T25·W27·W28의 통과 캡처 56장을 등록했다. 일반 iPhone·iPad·Duo 펼침에서 Apple 건강 백업 경고를 펼친 채 날짜 선택과 과거 타임라인 진입을 확인했다. Duo 펼침에서는 실제로 스크롤한 뒤 운동 상세에서 돌아와 같은 날짜와 행 위치를 유지했다. 이전 실패의 화면과 기기별 캡처 출처는 갤러리에 남겼다.

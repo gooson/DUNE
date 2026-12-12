@@ -264,7 +264,9 @@ struct SingleMetricWidgetView: View {
     }
 
     private func chart(height: CGFloat, labels: Bool) -> some View {
-        HStack(alignment: .bottom, spacing: 4) {
+        let latest = entry.history.lastIndex { $0.score != nil }
+        let paint = WidgetDS.isRedBreath ? WidgetDS.Color.ink : WidgetDS.themeAccent
+        return HStack(alignment: .bottom, spacing: 4) {
             ForEach(entry.history.indices, id: \.self) { index in
                 let day = entry.history[index]
                 VStack(spacing: 3) {
@@ -275,8 +277,7 @@ struct SingleMetricWidgetView: View {
                                 .frame(height: 1)
                             if let score = day.score {
                                 RoundedRectangle(cornerRadius: 2)
-                                    .fill(index == entry.history.lastIndex(where: { $0.score != nil })
-                                          ? WidgetDS.themeAccent : WidgetDS.themeAccent.opacity(0.4))
+                                    .fill(index == latest ? paint : paint.opacity(0.4))
                                     .frame(height: max(2, geometry.size.height * CGFloat(score) / 100))
                             } else {
                                 Text("–")

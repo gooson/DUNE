@@ -23,7 +23,7 @@ struct SmallWidgetView: View {
                         WidgetScoreNumber(score: focus.score, size: 45)
                         Text(focus.statusLabel)
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(WidgetDS.themeAccent)
+                            .foregroundStyle(focus.focusStatusColor)
                             .lineLimit(1)
                         Spacer(minLength: 0)
                         if let recordedAt = entry.metricDate(focus.kind) {

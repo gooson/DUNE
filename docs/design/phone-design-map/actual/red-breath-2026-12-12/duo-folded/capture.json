@@ -1,0 +1,201 @@
+{
+  "profile": "duo-folded",
+  "sourceRevision": "d1093b3cb",
+  "device": {
+    "modelName": "iPhone Duo",
+    "osVersion": "iOS 27.2",
+    "deviceId": "39CFDE14-3431-4034-91D1-A5D956F5D8AE"
+  },
+  "activePanel": {
+    "active": true,
+    "backlightState": "activeOn",
+    "bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        1398,
+        2034
+      ]
+    ],
+    "chromeIdentifier": "com.apple.dt.devicekit.chrome.phone15",
+    "currentOrientation": "rot0",
+    "displayId": 1,
+    "framebufferMaskIdentifier": "1C896A2B-F0D7-405C-8D0F-66E4B80AD044",
+    "name": "LCD",
+    "nativeOrientation": "rot0",
+    "nativeSize": [
+      1398,
+      2034
+    ],
+    "physicalSize": [
+      3.039130449295044,
+      4.421739101409912
+    ],
+    "pointScale": 3,
+    "primary": true,
+    "type": {
+      "integrated": {}
+    },
+    "uniqueId": "269A7CBA-0948-4704-BB91-CAB2CF423150"
+  },
+  "requestedHingeDegrees": 0,
+  "observedHingeDegrees": null,
+  "testResult": {
+    "passed": 2,
+    "failed": 0
+  },
+  "proof": {
+    "display-before-test.json": {
+      "file": "proof/display-before-test.json",
+      "sha256": "26d8f7b168c7005ac6fd9a50ffecaa1ebe5a97f7da8960abf4dafeb35641df11"
+    },
+    "display-after-test.json": {
+      "file": "proof/display-after-test.json",
+      "sha256": "e9e57cc2a0c912cb6d3f7c88f15121e6be88a5f3c1deff847962faf287b9dc01"
+    },
+    "angle-readback.log": {
+      "file": "proof/angle-readback.log",
+      "sha256": "ada1f9766368765934f0a6bab26c36e4676f59baaaf7b91c0ce6a2f26118c82b"
+    },
+    "native.log.result.json": {
+      "file": "proof/native.log.result.json",
+      "sha256": "3abe1a9890b1b62b9de4598691eb767161f4311ae1fe401e928cb8823c24e898"
+    },
+    "captures.tsv": {
+      "file": "proof/captures.tsv",
+      "sha256": "eddd6574124712ef72485e1676077002c93c3e3a11976a686d808d53d7dd8143"
+    },
+    "checkpoints.jsonl": {
+      "file": "proof/checkpoints.jsonl",
+      "sha256": "7d36bd48a7b342c54ee7fb7402b02230c8388482355ee655ad6598abec23aea7"
+    },
+    "runner-result.json": {
+      "file": "proof/runner-result.json",
+      "sha256": "6905740b8f1995c6997325242f8e2df98aa96655af27da5dc75b1d3fb3fd8805"
+    }
+  },
+  "captures": [
+    {
+      "file": "dark-A01.png",
+      "sha256": "4a6a76d856d40bb002974e3b22449c93dec8ee92488e2b8c0aef2c4e6669dbfa",
+      "label": "A01 · dark",
+      "attachment": "DUNE_VISUAL_AUDIT_READY Artist redBreath dark A01 [DUNEUITests/ArtistThemeNativeUITests.swift:535] DEADLINE=1797053320.527272",
+      "accessibility": {
+        "file": "dark-A01.txt",
+        "sha256": "55e58b892e7e4fe34d37b3e05043312f86e91904a90806537af45917cb15b798"
+      }
+    },
+    {
+      "file": "dark-A02.png",
+      "sha256": "ddd2cadb44913b7d4c60ab76903d9818b2ce8ea9afac4895f7eac192cde1fc80",
+      "label": "A02 · dark",
+      "attachment": "DUNE_VISUAL_AUDIT_READY Artist redBreath dark A02 [DUNEUITests/ArtistThemeNativeUITests.swift:535] DEADLINE=1797053327.1095629",
+      "accessibility": {
+        "file": "dark-A02.txt",
+        "sha256": "050173ca31fc1b0507697206a6058129babf25798a6ac59f45334651dd7cc930"
+      }
+    },
+    {
+      "file": "dark-H01.png",
+      "sha256": "575d77972a8bf7e161c7d83ee17e3e66023da1e4ac446dcd1487eedd49656d73",
+      "label": "H01 · dark",
+      "attachment": "DUNE_VISUAL_AUDIT_READY Artist redBreath dark H01 [DUNEUITests/ArtistThemeNativeUITests.swift:535] DEADLINE=1797053348.766571",
+      "accessibility": {
+        "file": "dark-H01.txt",
+        "sha256": "677173eccd33745c880ece1a1a697b5c176caf7967475c8fc01b6f5fa7c98935"
+      }
+    },
+    {
+      "file": "dark-L01.png",
+      "sha256": "134e8f118de115e083f8755f62eb2d3b6b0d566f8daa8488a6d7836a780e98fb",
+      "label": "L01 · dark",
+      "attachment": "DUNE_VISUAL_AUDIT_READY Artist redBreath dark L01 [DUNEUITests/ArtistThemeNativeUITests.swift:535] DEADLINE=1797053362.570303",
+      "accessibility": {
+        "file": "dark-L01.txt",
+        "sha256": "bb86479dde89540e9a84c2824d027eed25261851a5ebb6ce58468386e2350354"
+      }
+    },
+    {
+      "file": "dark-T03.png",
+      "sha256": "0a2192bc69cf7f01082c04ba061a01aac2a0bd972bf77775988c81d32b14c087",
+      "label": "T03 · dark",
+      "attachment": "DUNE_VISUAL_AUDIT_READY Artist redBreath dark T03 [DUNEUITests/ArtistThemeNativeUITests.swift:535] DEADLINE=1797053285.7404718",
+      "accessibility": {
+        "file": "dark-T03.txt",
+        "sha256": "186925364bab752324ad6ed25e35f49bacf84f5c80dd84ee3b8b105c206a43e7"
+      }
+    },
+    {
+      "file": "dark-T04.png",
+      "sha256": "b6d288578ee01d566c2f8ea6f7ed8faffa063fcafbf43d9d6eef7482da585163",
+      "label": "T04 · dark",
+      "attachment": "DUNE_VISUAL_AUDIT_READY Artist redBreath dark T04 [DUNEUITests/ArtistThemeNativeUITests.swift:535] DEADLINE=1797053294.347703",
+      "accessibility": {
+        "file": "dark-T04.txt",
+        "sha256": "71ca15696806f9ad48f794a2c31141ce3abb4a83ae24bcc1689cabdaf0cf2fae"
+      }
+    },
+    {
+      "file": "light-A01.png",
+      "sha256": "cac57502f59e9c8d1c2ed64fc1d7e6154ef8445a25d3e7e39137758a56eea607",
+      "label": "A01 · light",
+      "attachment": "DUNE_VISUAL_AUDIT_READY Artist redBreath light A01 [DUNEUITests/ArtistThemeNativeUITests.swift:535] DEADLINE=1797053406.376748",
+      "accessibility": {
+        "file": "light-A01.txt",
+        "sha256": "97616f0791fdec1d4a8247f987c6ca303a56a27c736711fdbc8f224cad94cdbc"
+      }
+    },
+    {
+      "file": "light-A02.png",
+      "sha256": "1957c3bae0cb9d864a233424f568fbf26639062787235dfbd938637e43410c37",
+      "label": "A02 · light",
+      "attachment": "DUNE_VISUAL_AUDIT_READY Artist redBreath light A02 [DUNEUITests/ArtistThemeNativeUITests.swift:535] DEADLINE=1797053412.6162028",
+      "accessibility": {
+        "file": "light-A02.txt",
+        "sha256": "b719754caeb8f0bbced0662040455c6fd553438b983d9e3c679190a6c73f1150"
+      }
+    },
+    {
+      "file": "light-H01.png",
+      "sha256": "30fa4971d49d8cbb03e8f14648149670d09e755975dbb33892490b638e432ef0",
+      "label": "H01 · light",
+      "attachment": "DUNE_VISUAL_AUDIT_READY Artist redBreath light H01 [DUNEUITests/ArtistThemeNativeUITests.swift:535] DEADLINE=1797053431.926972",
+      "accessibility": {
+        "file": "light-H01.txt",
+        "sha256": "35096bb6246f42912593cca84d6436443f706622864f4603c4fdc7023a842c3a"
+      }
+    },
+    {
+      "file": "light-L01.png",
+      "sha256": "8f17f6a6f988dc939c27dfe104eff34aff6cc8fd1bf2397157484558dde9b46c",
+      "label": "L01 · light",
+      "attachment": "DUNE_VISUAL_AUDIT_READY Artist redBreath light L01 [DUNEUITests/ArtistThemeNativeUITests.swift:535] DEADLINE=1797053445.061528",
+      "accessibility": {
+        "file": "light-L01.txt",
+        "sha256": "f34cdeea6385dc0e16d543ca0c89109bcd40d3d417c90d973982f1624fc57187"
+      }
+    },
+    {
+      "file": "light-T03.png",
+      "sha256": "2e8f2496ae03f3170efb42e3e90fa708f33d8567497cafac92bbdb8f247a40dc",
+      "label": "T03 · light",
+      "attachment": "DUNE_VISUAL_AUDIT_READY Artist redBreath light T03 [DUNEUITests/ArtistThemeNativeUITests.swift:535] DEADLINE=1797053381.640737",
+      "accessibility": {
+        "file": "light-T03.txt",
+        "sha256": "19a2895d0fca6f07daca04c356fd929564eaf8d84d6679ee34ec52d300d52c4e"
+      }
+    },
+    {
+      "file": "light-T04.png",
+      "sha256": "75727cab198171c294cb26555db2c0e319b5581d2090d91f8cad863258dac37f",
+      "label": "T04 · light",
+      "attachment": "DUNE_VISUAL_AUDIT_READY Artist redBreath light T04 [DUNEUITests/ArtistThemeNativeUITests.swift:535] DEADLINE=1797053387.659851",
+      "accessibility": {
+        "file": "light-T04.txt",
+        "sha256": "ef0fa7298f3746d212901040bca6eaa5ce003ea98bd6807a75d1994db8f9fbb0"
+      }
+    }
+  ]
+}

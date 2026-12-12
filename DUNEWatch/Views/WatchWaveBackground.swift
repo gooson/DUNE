@@ -120,6 +120,8 @@ struct WatchWaveBackground: View {
             maritimeArtwork("WatchCrimsonWakeArtwork")
         } else if theme == .quietHand {
             maritimeArtwork("WatchQuietHandArtwork")
+        } else if theme == .redBreath {
+            maritimeArtwork("WatchRedBreathArtwork")
         } else {
             legacyBackground
         }

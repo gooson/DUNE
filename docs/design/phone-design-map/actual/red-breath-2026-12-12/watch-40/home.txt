@@ -1,0 +1,52 @@
+Optional(Attributes: Application, 0x10b37abc0, pid: 8655, label: 'DUNE'
+Element subtree:
+ →Application, 0x10b37abc0, pid: 8655, label: 'DUNE'
+    Window, 0x10b37b700, {{0.0, 0.0}, {162.0, 197.0}}
+      Other, 0x10b37ae40, {{0.0, 0.0}, {162.0, 197.0}}
+        Other, 0x10b37af80, {{0.0, 0.0}, {162.0, 197.0}}
+          Other, 0x10b37b0c0, {{0.0, 0.0}, {162.0, 197.0}}
+            Other, 0x10b37bc00, {{0.0, 0.0}, {162.0, 197.0}}
+              NavigationBar, 0x10b37be80, {{0.0, 0.0}, {162.0, 47.5}}, identifier: 'DUNE'
+                Button, 0x10b37b480, {{9.5, 10.0}, {44.0, 30.0}}, identifier: 'watch-workout-menu-open', label: '운동 메뉴'
+                  Button, 0x10b37b5c0, {{9.5, 10.0}, {44.0, 30.0}}, identifier: 'watch-workout-menu-open', label: '운동 메뉴'
+                StaticText, 0x10b37b980, {{60.0, 25.0}, {42.0, 19.5}}, label: 'DUNE'
+                Button, 0x10b378140, {{108.5, 10.0}, {44.0, 30.0}}, identifier: 'watch-home-posture-settings', label: '톱니바퀴 모양'
+                  Button, 0x10b37bac0, {{108.5, 10.0}, {44.0, 30.0}}, identifier: 'watch-home-posture-settings', label: '톱니바퀴 모양'
+              Other, 0x10b37bd40, {{0.0, 0.0}, {162.0, 197.0}}
+                Other, 0x10b34b200, {{0.0, 0.0}, {162.0, 197.0}}
+                  Other, 0x10b348f00, {{0.0, 0.0}, {162.0, 197.0}}
+                    Other, 0x10b388140, {{0.0, 0.0}, {162.0, 197.0}}
+                      Image, 0x10b388000, {{0.0, 0.0}, {162.0, 197.0}}, identifier: 'watch-home-root', label: 'WatchRedBreathArtwork'
+                      ScrollView, 0x10b3883c0, {{0.0, 0.0}, {162.0, 197.0}}, identifier: 'watch-home-root'
+                        Other, 0x10b388500, {{0.0, 0.0}, {162.0, 197.0}}
+                          Other, 0x10b388640, {{0.0, 0.0}, {162.0, 77.0}}
+                        Other, 0x10b388780, {{0.0, 0.0}, {162.0, 197.0}}
+                        Other, 0x10b38a300, {{0.0, 47.5}, {160.0, 644.0}}
+                          Other, 0x10b38a440, {{14.2, 51.8}, {133.5, 309.9}}
+                            Button, 0x10b389f40, {{14.2, 51.8}, {133.5, 152.4}}, identifier: 'watch-home-card-popular-plank', label: 'Popular, Plank, 소요 시간, 시작'
+                              StaticText, 0x10b38a580, {{14.2, 51.8}, {51.8, 16.9}}, label: 'Popular'
+                              Image, 0x10b38a800, {{26.2, 86.7}, {31.9, 31.9}}, label: 'equipment.bodyweight'
+                              StaticText, 0x10b38ad00, {{70.0, 92.9}, {42.3, 19.4}}, label: 'Plank'
+                              StaticText, 0x10b38ae40, {{22.2, 128.5}, {49.8, 17.9}}, label: '소요 시간'
+                              Image, 0x10b38b840, {{62.6, 176.3}, {11.0, 12.5}}, identifier: 'play.fill', label: '재생'
+                              StaticText, 0x10b38be80, {{62.6, 173.3}, {38.9, 17.9}}, label: '시작'
+                            Button, 0x10b38bd40, {{17.4, 216.3}, {127.3, 145.3}}, identifier: 'watch-home-card-popular-crunch', label: 'Popular, Crunch, 3세트 · 10회, 시작'
+                              StaticText, 0x10b38bc00, {{17.4, 216.3}, {49.4, 16.1}}, label: 'Popular'
+                              Image, 0x10b38bac0, {{28.8, 249.6}, {30.4, 30.4}}, label: 'equipment.bodyweight'
+                              StaticText, 0x10b38b980, {{70.5, 255.5}, {52.2, 18.5}}, label: 'Crunch'
+                              StaticText, 0x10b38af80, {{25.0, 289.5}, {68.4, 17.1}}, label: '3세트 · 10회'
+                              StaticText, 0x10b38b700, {{63.4, 332.2}, {37.1, 17.1}}, label: '시작'
+                              Image, 0x10b38b5c0, {{63.4, 335.1}, {10.5, 11.9}}, identifier: 'play.fill', label: '재생'
+    Window (Main), 0x10b38b480, {{154.0, 33.5}, {6.0, 32.0}}
+    Window, 0x10b38b340, {{0.0, 0.0}, {162.0, 197.0}}
+      StatusBar, 0x10b38b200, {{0.0, 0.0}, {162.0, 28.0}}
+        Other, 0x10b38b0c0, {{0.0, 0.0}, {162.0, 28.0}}
+        Other, 0x10b38abc0, {{0.0, 0.0}, {162.0, 28.0}}
+Path to element:
+ →Application, 0x10b37abc0, pid: 8655, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve.watchkitapp'
+  Output: {
+    Application, 0x10b390280, pid: 8655, label: 'DUNE'
+  }
+)
