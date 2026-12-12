@@ -204,7 +204,8 @@ struct DUNEApp: App {
         }
         return MirroringSharedHealthDataService(
             baseService: liveService(),
-            mirrorStore: HealthSnapshotMirrorStore(modelContainer: modelContainer, isCloudSyncEnabled: isCloudSyncEnabled)
+            mirrorStore: HealthSnapshotMirrorStore(modelContainer: modelContainer, isCloudSyncEnabled: isCloudSyncEnabled),
+            enrich: { await WellnessRecordCoverageLoader.withBodyAgeSupplement($0, container: modelContainer) }
         )
     }
 

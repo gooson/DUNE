@@ -1,4 +1,5 @@
 import Foundation
+import SwiftData
 import Testing
 @testable import DUNE
 
@@ -61,66 +62,200 @@ struct WellnessRecordCoverageTests {
 struct WellnessBodyAgeExperimentTests {
     private let now = Date(timeIntervalSince1970: 1_800_000_000)
 
-    private func days(steps: [Double?], hours: Int = 12) -> [WellnessBodyAgeExperiment.Day] {
-        steps.enumerated().map { index, count in
-            .init(date: now.addingTimeInterval(Double(index) * 86_400), steps: count, watchHeartRateHours: hours)
+    typealias Model = WellnessBodyAgeExperiment
+
+    private func days(
+        steps: Double? = 7_057, bpm: Double? = 60, sleep: Double? = 420,
+        zone: Int? = 35, hours: Int = 12, count: Int = 14
+    ) -> [Model.Day] {
+        (0..<count).map { i in
+            let date = now.addingTimeInterval(Double(i) * 86_400)
+            return .init(date: date, restingBPM: bpm, sleepMinutes: sleep,
+                         activity: .init(date: date, steps: steps, watchHours: hours, zoneMinutes: zone))
         }
     }
 
-    @Test func defaultBetaCalculatesFromStepsWithoutBirthDateOrWatch() {
-        let week = days(steps: [6_200, 7_000, 8_100, 9_000, 7_600, 7_200, 6_500], hours: 0)
-        let result = WellnessBodyAgeExperiment(chronologicalAge: nil, days: week, watchReadFailed: true)
-        #expect(result.estimate == 35)
-        #expect(result.chronologicalAge == nil)
-        #expect(!result.inputReadFailed)
-        #expect(WellnessBodyAgeExperiment(chronologicalAge: 40, days: week).estimate == 35)
+    @Test func publishedTermsAndPlateaus() {
+        let rhr = Model.Metric.restingHeartRate
+        let sleep = Model.Metric.sleep
+        let zones = Model.Metric.zones
+        #expect(rhr.years(for: 45) == 0)
+        #expect(abs(rhr.years(for: 70) - 0.76961) < 0.00001)
+        #expect(abs(rhr.years(for: 90) - 4.39101) < 0.0001)
+        #expect(abs(sleep.years(for: 300) - 1.82322) < 0.0001)
+        #expect(sleep.years(for: 360) == 0 && sleep.years(for: 540) == 0)
+        #expect(abs(sleep.years(for: 600) - 2.92670) < 0.0001)
+        for (minutes, delta) in [(0.0, 0.0), (115, 0), (180, -1.37218), (245, -2.74437),
+                                 (418, -3.42490), (500, -3.85662), (1_000, -3.85662)] {
+            #expect(abs(zones.years(for: minutes) - delta) < 0.0001)
+        }
     }
 
-    @Test func defaultBetaRequiresACompleteWeekAndUsesReferenceBounds() {
-        let week = days(steps: Array(repeating: 7_500, count: 7))
-        #expect(WellnessBodyAgeExperiment(chronologicalAge: nil, days: week).estimate == 30)
-        let low = days(steps: Array(repeating: 4_500, count: 7))
-        #expect(WellnessBodyAgeExperiment(chronologicalAge: nil, days: low).estimate == 75)
-        let missing = days(steps: [nil, 7_500, 7_500, 7_500, 7_500, 7_500, 7_500])
-        #expect(WellnessBodyAgeExperiment(chronologicalAge: 40, days: missing).estimate == nil)
-        let duplicate = Array(repeating: week[0], count: 7)
-        #expect(WellnessBodyAgeExperiment(chronologicalAge: 40, days: duplicate).estimate == nil)
-        let failed = WellnessBodyAgeExperiment(chronologicalAge: 40, days: week, stepReadFailed: true)
-        #expect(failed.estimate == nil)
-        #expect(failed.chronologicalAge == 40)
+    @Test func age43RegressionAndIntensity() {
+        let noZone = Model(chronologicalAge: 43, days: days(zone: nil))
+        #expect(noZone.estimate == 43 && noZone.isPartial)
+        let active = Model(chronologicalAge: 43, days: days())
+        #expect(active.estimate == 40 && !active.isPartial)
+        #expect(Model(chronologicalAge: 43, days: days(steps: 9_000, zone: 72)).estimate == 39)
+        #expect(Model(chronologicalAge: 18, days: days(steps: 9_000, zone: 72)).estimate == 18)
+        #expect(Model(chronologicalAge: 43, days: days(steps: 7_249, zone: 0)).estimate == 43)
+        #expect(Model(chronologicalAge: 43, days: days(steps: 7_415, zone: 0)).estimate == 43)
+        #expect(Model(chronologicalAge: 43, days: days(bpm: 90, sleep: 300)).estimate == 46)
+        #expect(Model(chronologicalAge: 43, days: days(), peakVO2: 65).estimate == active.estimate)
     }
 
-    @Test func validatesModelAndRequiresAllSevenDays() throws {
-        let model = try #require(WellnessBodyAgeExperiment.Model(configuration: "-2,1,0,0,10"))
-        let complete = days(steps: Array(repeating: 7_000, count: 7))
-        #expect(model.estimate(age: 40, days: complete) == 38)
-        #expect(model.estimate(age: 40, days: Array(complete.dropLast())) == nil)
-        #expect(model.estimate(age: 40, days: Array(repeating: complete[0], count: 7)) == nil)
-        #expect(model.estimate(age: 19, days: complete) == nil)
-        #expect(model.estimate(age: 40, days: days(steps: Array(repeating: 7_000, count: 7), hours: 9)) == nil)
-        #expect(model.estimate(age: 40, days: days(steps: [nil, 1, 1, 1, 1, 1, 1])) == nil)
-        #expect(model.estimate(age: 40, days: days(steps: [0, 1, 1, 1, 1, 1, 1])) == nil)
-        #expect(model.estimate(age: 40, days: days(steps: [200_000, 1, 1, 1, 1, 1, 1])) == 38)
-        #expect(model.estimate(age: 40, days: days(steps: [200_001, 1, 1, 1, 1, 1, 1])) == nil)
-        #expect(model.estimate(age: 40, days: days(steps: [.infinity, 1, 1, 1, 1, 1, 1])) == nil)
-        #expect(WellnessBodyAgeExperiment.Model(configuration: "nan,1,0,0,10") == nil)
-        #expect(WellnessBodyAgeExperiment.Model(configuration: "-2,1,0,0,25") == nil)
+    @Test func stepsCannotSubstituteForPhysiologyOrBirthDate() {
+        #expect(Model(chronologicalAge: 43, days: days(bpm: nil, sleep: nil)).estimate == nil)
+        #expect(Model(chronologicalAge: nil, days: days()).estimate == nil)
+        #expect(Model(chronologicalAge: 17, days: days()).estimate == nil)
+        #expect(Model(chronologicalAge: 43, days: days(bpm: .nan, sleep: .infinity)).estimate == nil)
+        #expect(Model(chronologicalAge: 43, days: days(bpm: 300, sleep: 60)).estimate == nil)
+        #expect(Model(chronologicalAge: 43, days: days(count: 15)).estimate == nil)
+        #expect(Model(chronologicalAge: 43, days: days(count: 1) + days(count: 1)).estimate == nil)
     }
 
-    @Test func appliesMaximumAndSampleDeviation() throws {
-        let model = try #require(WellnessBodyAgeExperiment.Model(configuration: "0,1,-0.1,1,10"))
-        let week = days(steps: [10, 20, 30, 40, 50, 60, 70])
-        // Sample SD is sqrt(2800 / 6) = 21.602; 40 - 7 + 21.602 rounds to 55.
-        #expect(model.estimate(age: 40, days: week) == 55)
+    @Test func missingDataIsNotInactivity() {
+        let sparse = Model(chronologicalAge: 43, days: days(steps: 100, bpm: 70, sleep: nil, hours: 9))
+        #expect(sparse.estimate == 44)
+        #expect(sparse.factors.map(\.id) == [.restingHeartRate])
+        #expect(Model(chronologicalAge: 43, days: days(steps: 100, count: 6)).estimate == 43)
+        #expect(Model(chronologicalAge: 43, days: days(count: 7)).estimate == 43)
+        #expect(Model(chronologicalAge: 43, days: days(steps: .nan, zone: nil)).estimate == 43)
+        #expect(Model(chronologicalAge: 43, days: days(steps: nil, bpm: nil, sleep: 300)).estimate == 45)
     }
 
-    @Test func keepsChronologicalAgeWhenInputsFail() throws {
-        let model = try #require(WellnessBodyAgeExperiment.Model(configuration: "-2,1,0,0,10"))
-        let complete = days(steps: Array(repeating: 7_000, count: 7))
-        let result = WellnessBodyAgeExperiment(chronologicalAge: 40, days: complete, model: model, stepReadFailed: true)
-        #expect(result.estimate == nil)
-        #expect(result.chronologicalAge == 40)
-        #expect(result.stepReadFailed)
+    @Test func reserveZonesRespectMinuteBoundariesAndGaps() {
+        var watch = Model.WatchDay()
+        let start = Date(timeIntervalSince1970: 1_800_000_000)
+        for (seconds, bpm) in [(0, 80), (1, 140), (60, 132), (180, 108), (3600, 107)] {
+            watch.record(bpm: Double(bpm), at: start.addingTimeInterval(Double(seconds)), calendar: .current)
+        }
+        #expect(watch.hourCount == 2)
+        #expect(watch.activity(date: start, age: 40, restingBPM: 60, steps: nil).zoneMinutes == nil)
+        for hour in 2...9 {
+            watch.record(bpm: 70, at: start.addingTimeInterval(Double(hour * 3600)), calendar: .current)
+        }
+        #expect(watch.activity(date: start, age: 40, restingBPM: 60, steps: nil).zoneMinutes == 4)
+        #expect(watch.activity(date: start, age: 40, restingBPM: nil, steps: nil).zoneMinutes == nil)
+    }
+
+    @Test func runningStairsAndWeightsNeverDoubleCount() throws {
+        let start = Calendar.current.startOfDay(for: now)
+        let window = DateInterval(start: start, duration: 3_600)
+        var watch: [Date: Model.WatchDay] = [:]
+        let run = try #require(Model.Workout(type: .running, start: start, duration: 1_800, steps: 4_800))
+        let stairs = try #require(Model.Workout(type: .stairClimbing, start: start.addingTimeInterval(1_800),
+                                                duration: 900, steps: nil))
+        let strength = try #require(Model.Workout(type: .traditionalStrengthTraining,
+                                                  start: start.addingTimeInterval(2_700), duration: 900, steps: nil))
+        for session in [run, run, stairs, strength, strength] {
+            session.merge(into: &watch, window: window, calendar: .current)
+        }
+        // A measured easy minute overrides fallback cadence. A hard stair minute counts twice.
+        watch[start]?.record(bpm: 80, at: start, calendar: .current)
+        watch[start]?.record(bpm: 150, at: start.addingTimeInterval(1_800), calendar: .current)
+        watch[start]?.record(bpm: 160, at: start.addingTimeInterval(2_700), calendar: .current)
+        let row = try #require(watch[start]?.activity(date: start, age: 43, restingBPM: 60, steps: nil))
+        #expect(row.runMinutes == 30 && row.stairMinutes == 15 && row.strengthMinutes == 15)
+        #expect(row.fallbackMinutes == 43)
+        #expect(row.zoneMinutes == 74)
+        #expect(Model.Workout(type: .walking, start: start, duration: 600, steps: 1_500) == nil)
+        #expect(Model.Workout(type: .stairStepper, start: start, duration: 600, steps: nil)?.kind == .stairs)
+        #expect(Model.Workout(type: .running, start: start, duration: 600, steps: 1_000)?.kind == .run)
+        #expect(Model.Workout(type: .functionalStrengthTraining, start: start, duration: 600, steps: nil)?.kind == .strength)
+        #expect(WorkoutActivityType.infer(from: "천국의 계단") == .stairClimbing)
+    }
+
+    @Test func pauseAndMidnightAreExcludedOrSplit() {
+        let midnight = Calendar.current.startOfDay(for: now)
+        let start = midnight.addingTimeInterval(-600)
+        let window = DateInterval(start: start, duration: 1_800)
+        var days: [Date: Model.WatchDay] = [:]
+        let workout = Model.Workout(kind: .strength, start: start, duration: 1_200,
+                                    pauses: [.init(start: midnight.addingTimeInterval(-300), duration: 600)])
+        workout.merge(into: &days, window: window, calendar: .current)
+        #expect(days.count == 2)
+        #expect(days[midnight]?.activity(date: midnight, age: 43, restingBPM: 60, steps: nil).strengthMinutes == 15)
+    }
+
+    @Test func measuredStrengthHasAnIndependentPlateau() {
+        let input = days(zone: 0).enumerated().map { i, day in
+            Model.Day(date: day.date, restingBPM: 60, sleepMinutes: 420,
+                      activity: .init(date: day.date, steps: 10, watchHours: 0,
+                                      zoneMinutes: nil, strengthMinutes: i < 4 ? 45 : 0))
+        }
+        let result = Model(chronologicalAge: 43, days: input)
+        #expect(result.estimate == 42)
+        #expect(result.factors.last?.value == 90)
+        #expect(abs(Model.Metric.strength.years(for: 90) + 1.39262) < 0.0001)
+        #expect(Model.Metric.strength.years(for: 90) == Model.Metric.strength.years(for: 300))
+    }
+
+    @Test func stepCountCannotChangeAgeAtFixedPhysiologyAndExercise() {
+        for count in [1, 1_000, 4_591, 6_290, 7_057, 7_249, 7_415, 8_000, 9_000, 20_000, 200_000] {
+            let result = Model(chronologicalAge: 43, days: days(steps: Double(count)))
+            #expect(result.estimate == 40)
+            #expect(result.days.first?.steps == Double(count))
+        }
+    }
+
+    @Test func zoneEffectIsContinuousAndMonotonic() {
+        for i in 1...1_000 {
+            let change = Model.Metric.zones.years(for: Double(i)) - Model.Metric.zones.years(for: Double(i - 1))
+            #expect((-0.0212...0).contains(change))
+        }
+    }
+
+    @MainActor @Test func macLegacyAndEnrichedMirrors() async throws {
+        let dates = Array(WellnessRecordCoverage.Window(now: now).days.suffix(14))
+        var snapshot = SharedHealthSnapshot(
+            hrvSamples: [], todayRHR: 110, yesterdayRHR: nil, latestRHR: nil,
+            rhrCollection: dates.map { ($0, 60, 60, 60) }, todaySleepStages: [], yesterdaySleepStages: [],
+            latestSleepStages: nil, sleepDailyDurations: dates.map {
+                .init(date: $0, totalMinutes: 420, stageBreakdown: [.core: 420])
+            }, todaySteps: 1, conditionScore: nil, baselineStatus: nil, recentConditionScores: [],
+            failedSources: [], fetchedAt: now
+        )
+        func roundTrip(_ input: SharedHealthSnapshot) throws -> Model {
+            let json = try HealthSnapshotMirrorMapper.encode(HealthSnapshotMirrorMapper.makePayload(from: input))
+            #expect(!json.contains("birthDate"))
+            let decoded = HealthSnapshotMirrorMapper.makeSnapshot(from: try HealthSnapshotMirrorMapper.decode(json))
+            return WellnessRecordCoverageLoader.bodyAge(from: decoded, now: now)
+        }
+        let legacy = try roundTrip(snapshot)
+        let session = WellnessBodyAgeSession()
+        await session.refresh { legacy }
+        #expect(session.result?.estimate == nil)
+        session.applyAge(44)
+        #expect(session.result?.estimate == 44)
+        #expect(session.result?.isPartial == true)
+        await session.refresh { legacy }
+        #expect(session.result?.chronologicalAge == 44)
+        snapshot.bodyAgeSupplement = .init(age: 43, activity: dates.map {
+            .init(date: $0, steps: 7_057, watchHours: 12, zoneMinutes: 35)
+        }, peakVO2: 46)
+        let enriched = try roundTrip(snapshot)
+        await session.refresh { enriched }
+        #expect(session.result?.chronologicalAge == 43)
+        #expect(session.manualAge == nil)
+        #expect(enriched.estimate == 40)
+        #expect(enriched.peakVO2 == 46)
+        #expect(enriched.factors.map(\.count) == [14, 14, 14])
+        let container = try ModelContainer(
+            for: HealthSnapshotMirrorRecord.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
+        )
+        let writer = HealthSnapshotMirrorStore(modelContainer: container, isCloudSyncEnabled: { true })
+        await writer.persist(snapshot: snapshot)
+        let reader = CloudMirroredSharedHealthDataService(modelContainer: container)
+        let restored = WellnessRecordCoverageLoader.bodyAge(from: await reader.fetchSnapshot(), now: now)
+        #expect(restored.estimate == enriched.estimate)
+        #expect(restored.chronologicalAge == 43)
+        let tomorrow = WellnessRecordCoverageLoader.bodyAge(from: snapshot, now: now.addingTimeInterval(86_400))
+        #expect(tomorrow.days.count == 13)
+        #expect(tomorrow.isPartial)
+        let stale = WellnessRecordCoverageLoader.bodyAge(from: snapshot, now: now.addingTimeInterval(16 * 86_400))
+        #expect(stale.estimate == nil && stale.peakVO2 == nil)
     }
 
     @MainActor @Test func aLateReadCannotReplaceAFresherResult() async {
@@ -131,13 +266,13 @@ struct WellnessBodyAgeExperimentTests {
             await session.refresh {
                 var iterator = results.makeAsyncIterator()
                 markStarted.yield(())
-                return await iterator.next() ?? .init(chronologicalAge: nil, days: [], model: nil)
+                return await iterator.next() ?? .init(chronologicalAge: nil, days: [])
             }
         }
         var start = started.makeAsyncIterator()
         _ = await start.next()
-        await session.refresh { .init(chronologicalAge: 40, days: [], model: nil) }
-        complete.yield(.init(chronologicalAge: nil, days: [], model: nil))
+        await session.refresh { .init(chronologicalAge: 40, days: []) }
+        complete.yield(.init(chronologicalAge: nil, days: []))
         complete.finish()
         markStarted.finish()
         await first.value

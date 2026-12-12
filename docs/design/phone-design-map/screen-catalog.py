@@ -105,7 +105,7 @@ GROUPS = {
         "SleepDebtInfoSheet|수면 부족 설명|수면 카드|sheet|부족 시간/기준/설명",
         "WASOInfoSheet|중간 각성 설명|수면 상세|sheet|각성/기준/설명",
         "HeartRateRecoveryInfoSheet|심박 회복 설명|운동·웰니스 지표|sheet|심박 변화/기준/설명",
-        "WellnessRecordCoverageView|웰니스 기록 범위|측정 기록 아래|push|28일 수면 기록/지표별 일수",
+        "WellnessRecordCoverageView|웰니스 기록 범위|신체 나이 카드|push · sheet|신체 나이 계산 방법·근거와 28일 수면 기록 분포",
         "WellnessRecordCoverageDetail|지표 측정 내역|H15 지표 행|push|측정 날짜/값/출처",
         "NightSleepDetailView|지난밤 수면|H01 최근 수면|push|수면 시간/단계 타임라인/선택 구간",
         "NightlyBedtimePlanView|오늘 밤 계획|H01 최근 수면·H17|push|수면 목표/일정/준비 알림",

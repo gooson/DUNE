@@ -524,6 +524,9 @@ def render_portal() -> None:
     wellness_coverage_gallery = "wellness-record-coverage-2026-12-12/index.html"
     wellness_coverage_link = (f'<p><a href="{wellness_coverage_gallery}">웰니스 기록 범위 · H01·H15·H16 실제 화면</a></p>'
                               if (HERE / "actual" / wellness_coverage_gallery).is_file() else '')
+    body_age_sources_gallery = "wellness-body-age-sources-2026-12-13/index.html"
+    body_age_sources_link = (f'<p><a href="{body_age_sources_gallery}">신체 나이 계산 방법과 근거 · H01·H15</a></p>'
+                             if (HERE / "actual" / body_age_sources_gallery).is_file() else '')
     body_age_beta_gallery = "wellness-body-age-beta-2026-12-13/index.html"
     body_age_beta_link = (f'<p><a href="{body_age_beta_gallery}">신체 나이 Beta · H01·H15 개발 빌드 실제 화면</a></p>'
                           if (HERE / "actual" / body_age_beta_gallery).is_file() else '')
@@ -567,7 +570,7 @@ def render_portal() -> None:
             '<p><a href="../../full-redesign-map/review/hero-dark-surface-contrast-2026-10-19/index.html" style="color:#e8bf94">SAKURA·CONTOUR·WATER LILIES Today 카드 대비 수정 후 실제 캡처 →</a></p>'
             '<p><a href="../../full-redesign-map/review/duo-four-tab-hero-rings-2026-10-22/index.html" style="color:#e8bf94">전용 Duo 접힘·펼침 4탭 링 최신 실제 화면 16장 →</a></p>'
             '<p><a href="../../full-redesign-map/review/life-hero-narrative-2026-10-22/index.html" style="color:#e8bf94">Life 히어로 정보 중복 해소 후 5개 기기 조건·큰 글씨 실제 화면 15장 →</a></p>'
-            + wellness_coverage_link + body_age_beta_link + stair_floor_link + watch_face_link + watch_incline_link + treadmill_link + artist_link + pending_html
+            + wellness_coverage_link + body_age_sources_link + body_age_beta_link + stair_floor_link + watch_face_link + watch_incline_link + treadmill_link + artist_link + pending_html
             + '<div class="grid">' + ''.join(entries) + '</div></main></html>')
     (HERE / "actual" / "index.html").write_text(html)
     render_watch_gallery()
