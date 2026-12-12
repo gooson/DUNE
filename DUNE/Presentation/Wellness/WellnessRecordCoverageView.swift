@@ -12,6 +12,7 @@ struct WellnessRecordCoverageView: View {
     @State private var loadFailed = false
     @State private var isRequestingBirthDate = false
     @State private var birthDateRequestFailed = false
+    @State private var isBodyAgeEvidenceExpanded = false
 
     var body: some View {
         ScrollView {
@@ -117,45 +118,65 @@ struct WellnessRecordCoverageView: View {
     }
 
     private func bodyAgeEvidence(_ result: WellnessBodyAgeExperiment) -> some View {
-        DisclosureGroup {
-            VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                Text("Hours with a heart rate reading from Apple Watch help check coverage.")
+        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+            Button {
+                isBodyAgeEvidenceExpanded.toggle()
+            } label: {
+                HStack {
+                    Text(result.estimate == nil ? "Review Step Records" : "Records Used for Estimate")
+                        .font(.subheadline.weight(.semibold))
+                    Spacer(minLength: DS.Spacing.sm)
+                    Image(systemName: isBodyAgeEvidenceExpanded ? "chevron.up" : "chevron.down")
+                        .font(.footnote.weight(.semibold))
+                        .accessibilityHidden(true)
+                }
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(DS.Color.body)
+            .accessibilityValue(Text(isBodyAgeEvidenceExpanded ? "Expanded" : "Collapsed"))
+            .accessibilityIdentifier("wellness-body-age-evidence")
+
+            if isBodyAgeEvidenceExpanded {
+                bodyAgeEvidenceRows(result)
+            }
+        }
+    }
+
+    private func bodyAgeEvidenceRows(_ result: WellnessBodyAgeExperiment) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+            Text("Hours with a heart rate reading from Apple Watch help check coverage.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+            if let minimumHours = result.minimumWatchHours {
+                Text("This trial uses days with Watch readings in at least \(minimumHours) hourly windows.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
-                if let minimumHours = result.minimumWatchHours {
-                    Text("This trial uses days with Watch readings in at least \(minimumHours) hourly windows.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
-                ForEach(Array(result.days.enumerated()), id: \.element.id) { index, day in
-                    if index > 0 { Divider() }
-                    VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
-                        Text(day.date, format: .dateTime.month().day())
-                            .font(.subheadline.weight(.semibold))
-                        if let steps = day.steps.flatMap({ Int(exactly: $0.rounded()) }) {
-                            Text("\(steps) recorded steps")
-                        } else {
-                            Text("No Step Record")
-                        }
-                        if let hours = day.watchHeartRateHours {
-                            Text("\(hours) hours with a Watch reading")
-                        } else {
-                            Text("Watch readings unavailable")
-                        }
-                        Text(bodyAgeEvidenceStatus(day, result: result))
-                            .fontWeight(.semibold)
-                    }
-                    .font(.footnote)
-                    .accessibilityElement(children: .combine)
-                    .accessibilityIdentifier("wellness-body-age-evidence-row-\(index)")
-                }
             }
-            .padding(.top, DS.Spacing.sm)
-        } label: {
-            Text(result.estimate == nil ? "Review Step Records" : "Records Used for Estimate")
-                .font(.subheadline.weight(.semibold))
+            ForEach(Array(result.days.enumerated()), id: \.element.id) { index, day in
+                if index > 0 { Divider() }
+                VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                    Text(day.date, format: .dateTime.month().day())
+                        .font(.subheadline.weight(.semibold))
+                    if let steps = day.steps.flatMap({ Int(exactly: $0.rounded()) }) {
+                        Text("\(steps) recorded steps")
+                    } else {
+                        Text("No Step Record")
+                    }
+                    if let hours = day.watchHeartRateHours {
+                        Text("\(hours) hours with a Watch reading")
+                    } else {
+                        Text("Watch readings unavailable")
+                    }
+                    Text(bodyAgeEvidenceStatus(day, result: result))
+                        .fontWeight(.semibold)
+                }
+                .font(.footnote)
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("wellness-body-age-evidence-row-\(index)")
+            }
         }
-        .accessibilityIdentifier("wellness-body-age-evidence")
     }
 
     private func bodyAgeEvidenceStatus(

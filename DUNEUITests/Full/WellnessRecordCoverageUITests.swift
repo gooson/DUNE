@@ -156,6 +156,9 @@ final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
         assertAgeLabel("wellness-body-age-detail-estimate", contains: "38")
         assertAgeLabel("wellness-body-age-detail-chronological", contains: "40")
         VisualAudit.capture("H15 wellness body age beta ready")
+        element("wellness-body-age-evidence").tap()
+        assertAgeLabel("wellness-body-age-evidence-row-0", contains: "Used for Estimate")
+        VisualAudit.capture("H15 wellness body age beta evidence-ready")
 
         goBack()
         XCTAssertTrue(link.waitForExistence(timeout: 8))
@@ -182,5 +185,7 @@ final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-body-age-evidence", maxSwipes: 6))
         evidence.tap()
         XCTAssertTrue(element("wellness-body-age-evidence-row-0").waitForExistence(timeout: 5))
+        assertAgeLabel("wellness-body-age-evidence-row-1", contains: "Step Record Missing")
+        VisualAudit.capture("H15 wellness body age beta evidence-sparse")
     }
 }
