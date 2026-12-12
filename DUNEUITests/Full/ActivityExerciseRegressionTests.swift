@@ -671,6 +671,10 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
     }
 
     private func captureWorkoutMenu(_ name: String) {
+        if VisualAudit.isEnabled {
+            VisualAudit.capture(name)
+            return
+        }
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = name
         attachment.lifetime = .keepAlways
