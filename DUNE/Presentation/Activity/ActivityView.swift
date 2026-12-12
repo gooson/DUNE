@@ -404,6 +404,9 @@ struct ActivityView: View {
         }
         // Keep heavy HealthKit reload tied to coordinator/manual refresh only.
         // SwiftData sync churn should update derived UI state without cancel/restart storms.
+        .onReceive(NotificationCenter.default.mainThreadPublisher(for: .NSCalendarDayChanged)) { _ in
+            Task { await viewModel.loadActivityData(records: recentRecords) }
+        }
         .task(id: refreshSignal) {
             hasCompletedWidgetReadinessLoad = false
             await viewModel.loadActivityData(records: recentRecords)

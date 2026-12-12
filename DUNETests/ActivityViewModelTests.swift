@@ -1100,7 +1100,9 @@ extension ActivityViewModelTests {
             .init(id: "running", type: "Running", activityType: .running,
                   duration: 1500, calories: nil, distance: nil, date: now, isFromThisApp: true),
             .init(id: "removed", type: "Walking", activityType: .walking,
-                  duration: 600, calories: nil, distance: nil, date: now, heartRateAvg: 155)
+                  duration: 600, calories: nil, distance: nil, date: now, heartRateAvg: 155),
+            .init(id: "effort", type: "Walking", activityType: .walking,
+                  duration: 900, calories: nil, distance: nil, date: now, effortScore: 6)
         ]
 
         let inputs = ActivityViewModel().dailyLoadInputs(
@@ -1109,7 +1111,9 @@ extension ActivityViewModelTests {
         )
         let measured = try #require(inputs.first { $0.id == "linked" })
         let mirroredRunning = try #require(inputs.first { $0.id == "running" })
-        #expect(inputs.count == 3)
+        let rated = try #require(inputs.first { $0.id == "effort" })
+        #expect(inputs.count == 4)
+        #expect(DailyWorkoutLoadService.contribution(rated).load == 9)
         #expect(DailyWorkoutLoadService.contribution(measured).source == .averageHeartRate)
         #expect(DailyWorkoutLoadService.contribution(mirroredRunning).load == 17.5)
         #expect(inputs.contains { $0.id == "record-\(local.id.uuidString)" })

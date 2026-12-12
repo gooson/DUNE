@@ -132,7 +132,39 @@ struct WorkoutQueryService: WorkoutQuerying, Sendable {
 
         let workouts = try await manager.execute(descriptor)
 
-        return workouts.map { toSummary($0, includeDailyLoadDetails: includeDailyLoadDetails) }
+        let summaries = workouts.map { toSummary($0, includeDailyLoadDetails: includeDailyLoadDetails) }
+        guard includeDailyLoadDetails else { return summaries }
+        return await addingWorkoutEffort(to: summaries, workouts: workouts)
+    }
+
+    private func addingWorkoutEffort(
+        to summaries: [WorkoutSummary], workouts: [HKWorkout]
+    ) async -> [WorkoutSummary] {
+        var result = summaries
+        let indices = summaries.indices.filter { index in
+            let summary = summaries[index]
+            let input = DailyWorkoutLoadService.Workout(
+                id: summary.id, name: summary.type, startedAt: summary.date, duration: summary.duration,
+                zoneSeconds: summary.heartRateZoneSeconds, averageHeartRate: summary.heartRateAvg
+            )
+            return DailyWorkoutLoadService.contribution(input).source == .missingIntensity
+        }
+        let effort = EffortScoreService(manager: manager)
+        let batchSize = 4
+        for start in stride(from: 0, to: indices.count, by: batchSize) {
+            guard !Task.isCancelled else { break }
+            let batch = indices[start..<min(start + batchSize, indices.count)]
+            await withTaskGroup(of: (Int, Double?).self) { tasks in
+                for index in batch {
+                    let workout = workouts[index]
+                    tasks.addTask { (index, await effort.availableEffortScore(for: workout)) }
+                }
+                for await (index, score) in tasks {
+                    result[index].effortScore = score
+                }
+            }
+        }
+        return result
     }
 
     func fetchWorkouts(start: Date, end: Date, limit: Int) async throws -> [WorkoutSummary] {
@@ -256,6 +288,7 @@ struct WorkoutQueryService: WorkoutQuerying, Sendable {
             heartRateMin: hrMin,
             heartRateZoneSeconds: includeDailyLoadDetails ? recordedZoneSeconds(for: workout) : nil,
             endedAt: includeDailyLoadDetails ? workout.endDate : nil,
+            workoutSourceName: includeDailyLoadDetails ? workout.sourceRevision.source.name : nil,
             averagePace: paceAndSpeed.pace,
             averageSpeed: paceAndSpeed.speed,
             elevationAscended: elevation,

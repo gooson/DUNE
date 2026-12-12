@@ -45,6 +45,12 @@ struct DailyWorkoutLoadCard: View {
                     .font(.footnote)
                     .foregroundStyle(palette.muted)
                     .accessibilityIdentifier("activity-workout-load-status")
+                if let snapshot, snapshot.total.value != nil,
+                   let coverage = WorkoutLoadDisplay.coverage(snapshot.visibility) {
+                    Text(coverage)
+                        .font(.footnote)
+                        .foregroundStyle(palette.muted)
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(DS.Spacing.lg)
@@ -95,6 +101,11 @@ private struct WorkoutLoadGauge: View {
                 let top = (size.height - height) / 2
                 let track = CGRect(x: inset, y: top, width: width, height: height)
                 context.fill(Path(roundedRect: track, cornerRadius: 6), with: .color(palette.ink.opacity(0.23)))
+
+                if let total {
+                    let completed = CGRect(x: inset, y: top, width: width * total / maximum, height: height)
+                    context.fill(Path(roundedRect: completed, cornerRadius: 6), with: .color(palette.heroAccent.opacity(0.68)))
+                }
 
                 let lower = inset + width * range.lowerBound / maximum
                 let upper = inset + width * range.upperBound / maximum
@@ -151,7 +162,9 @@ struct DailyWorkoutLoadEvidenceView: View {
     let snapshot: DailyWorkoutLoadService.Snapshot?
 
     var body: some View {
-        WorkoutLoadDetail(title: "Suggested Range", identifier: "activity-workout-load-evidence-title") {
+        WorkoutLoadDetail(
+            title: "Suggested Range", navigationTitle: "Suggested Range", identifier: "activity-workout-load-evidence-title"
+        ) {
             if let snapshot {
                 StandardCard {
                     VStack(alignment: .leading, spacing: DS.Spacing.sm) {
@@ -160,6 +173,11 @@ struct DailyWorkoutLoadEvidenceView: View {
                                 .font(DS.Typography.cardScore.monospacedDigit())
                             Text("Load points")
                                 .foregroundStyle(.secondary)
+                            if let coverage = WorkoutLoadDisplay.coverage(snapshot.visibility) {
+                                Text(coverage)
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                            }
                         } else {
                             Text(rangeStatus(snapshot))
                                 .font(.headline)
@@ -175,8 +193,11 @@ struct DailyWorkoutLoadEvidenceView: View {
                             line("Training Readiness", value: recovery.score.formattedWithSeparator)
                             Divider()
                             line("Sleep used for readiness", value: WorkoutLoadDisplay.duration(recovery.sleepMinutes * 60))
+                            Text(recovery.sleepDate, format: .dateTime.month(.abbreviated).day())
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
                         } else {
-                            Text("Today's measured readiness and sleep are needed.")
+                            Text("The range uses today's measured readiness and sleep.")
                                 .foregroundStyle(.secondary)
                         }
                     }
@@ -211,7 +232,7 @@ struct DailyWorkoutLoadEvidenceView: View {
                 line("Personal workout baseline", value: WorkoutLoadDisplay.points(median))
                 Text("\(snapshot.baselineDays.formattedWithSeparator) workout days in the previous 28 days")
                     .foregroundStyle(.secondary)
-            } else {
+            } else if snapshot.visibility == .observed {
                 Text("More workout days needed")
                     .font(.subheadline.weight(.semibold))
                 ProgressView(value: Double(snapshot.baselineDays), total: Double(WorkoutLoad.requiredWorkoutDays))
@@ -245,7 +266,10 @@ struct DailyWorkoutLoadContributionsView: View {
     let snapshot: DailyWorkoutLoadService.Snapshot?
 
     var body: some View {
-        WorkoutLoadDetail(title: "Workout Contributions", identifier: "activity-workout-load-contributions-title") {
+        WorkoutLoadDetail(
+            title: "Workout Contributions", navigationTitle: "Workout Contributions",
+            identifier: "activity-workout-load-contributions-title"
+        ) {
             if let snapshot {
                 Text(WorkoutLoadDisplay.status(snapshot))
                     .font(.subheadline)
@@ -294,6 +318,11 @@ struct DailyWorkoutLoadContributionsView: View {
             Text(WorkoutLoadDisplay.source(contribution.source))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
+            if let origin = contribution.workout.originName, !origin.isEmpty {
+                Text(verbatim: origin)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
             if let load = contribution.load, let total, total > 0 {
                 ProgressView(value: load, total: total)
                     .accessibilityHidden(true)
@@ -305,13 +334,21 @@ struct DailyWorkoutLoadContributionsView: View {
     }
 
     private func amount(_ contribution: WorkoutLoad.Contribution) -> some View {
-        Text(verbatim: WorkoutLoadDisplay.points(contribution.load))
-            .monospacedDigit()
+        Group {
+            if let load = contribution.load {
+                Text("\(WorkoutLoadDisplay.points(load)) load points")
+            } else {
+                Text("—")
+                    .accessibilityHidden(true)
+            }
+        }
+        .monospacedDigit()
     }
 }
 
 private struct WorkoutLoadDetail<Content: View>: View {
     let title: LocalizedStringKey
+    let navigationTitle: String
     let identifier: String
     @ViewBuilder let content: () -> Content
 
@@ -329,6 +366,7 @@ private struct WorkoutLoadDetail<Content: View>: View {
             .frame(maxWidth: .infinity, alignment: .center)
         }
         .background { DetailWaveBackground() }
+        .englishNavigationTitle(navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -371,7 +409,11 @@ private enum WorkoutLoadDisplay {
     static func status(_ snapshot: WorkoutLoad.Snapshot?) -> LocalizedStringKey {
         guard let snapshot else { return "Loading workout records…" }
         switch snapshot.total {
-        case .complete: return "Estimated workout load"
+        case .complete(let value):
+            guard let range = snapshot.range, snapshot.visibility == .observed else { return "Estimated workout load" }
+            if value < range.lowerBound { return "Below the suggested range" }
+            if value > range.upperBound { return "Above the suggested range" }
+            return "In the suggested range"
         case .partial: return "Some workout load is missing"
         case .noWorkouts: return "No workouts recorded today"
         case .missingIntensity:
@@ -380,11 +422,16 @@ private enum WorkoutLoadDisplay {
             }
             return "Intensity data is missing"
         case .unobserved:
-            switch snapshot.visibility {
-            case .failed: return "Couldn't load workout records"
-            case .unavailable: return "Apple Health workouts are unavailable"
-            case .unconfirmed, .observed: return "Apple Health workout access is unconfirmed"
-            }
+            return coverage(snapshot.visibility) ?? "Apple Health workout access is unconfirmed"
+        }
+    }
+
+    static func coverage(_ visibility: WorkoutLoad.Visibility) -> LocalizedStringKey? {
+        switch visibility {
+        case .observed: nil
+        case .failed: "Couldn't load workout records"
+        case .unavailable: "Apple Health workouts are unavailable"
+        case .unconfirmed: "Apple Health workout access is unconfirmed"
         }
     }
 

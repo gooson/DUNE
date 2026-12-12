@@ -27,9 +27,10 @@ extension TestDataSeeder {
         } else {
             workouts = [
                 .init(id: "walk", name: String(localized: "Walking"), startedAt: today.addingTimeInterval(9 * 3600),
-                      duration: 30 * 60, zoneSeconds: scenario == "nohr" ? nil : [0, 0, 1800, 0, 0]),
+                      duration: 30 * 60, zoneSeconds: scenario == "nohr" ? nil : [0, 0, 1800, 0, 0], originName: "Apple Watch"),
                 .init(id: "stairs", name: String(localized: "Stair Climbing"), startedAt: today.addingTimeInterval(13 * 3600),
-                      duration: 30 * 60, zoneSeconds: scenario == "ready" || scenario == "short" ? [0, 0, 0, 1800, 0] : nil)
+                      duration: 30 * 60, zoneSeconds: scenario == "ready" || scenario == "short" ? [0, 0, 0, 1800, 0] : nil,
+                      originName: "Apple Watch")
             ]
         }
         return DailyWorkoutLoadService.estimate(

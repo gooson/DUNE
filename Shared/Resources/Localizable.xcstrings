@@ -897,6 +897,23 @@
         }
       }
     },
+    "%@ load points" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "負荷%@ポイント"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "부하 %@점"
+          }
+        }
+      }
+    },
     "%@ m" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5123,6 +5140,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "개인 범위 초과"
+          }
+        }
+      }
+    },
+    "Above the suggested range" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推奨範囲を上回っています"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "권장 범위보다 높아요"
           }
         }
       }
@@ -9595,6 +9629,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "개인 범위 미만"
+          }
+        }
+      }
+    },
+    "Below the suggested range" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推奨範囲を下回っています"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "권장 범위보다 낮아요"
           }
         }
       }
@@ -27766,6 +27817,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "약 %@시간 후"
+          }
+        }
+      }
+    },
+    "In the suggested range" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推奨範囲に入っています"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "권장 범위 안에 있어요"
           }
         }
       }
@@ -55685,6 +55753,23 @@
         }
       }
     },
+    "The range uses today's measured readiness and sleep." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推奨範囲には今日の準備度と睡眠の測定値を使用します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 준비도와 수면 측정값을 범위 계산에 사용해요."
+          }
+        }
+      }
+    },
     "The remaining number was treated as minutes." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -57637,23 +57722,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "오늘 누적"
-          }
-        }
-      }
-    },
-    "Today's measured readiness and sleep are needed." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今日の準備度と睡眠の測定値が必要です。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "오늘 준비도와 수면 측정값이 필요해요."
           }
         }
       }

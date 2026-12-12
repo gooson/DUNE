@@ -759,6 +759,7 @@ final class ActivityViewModel {
 
     func loadActivityData(records: [ExerciseRecord] = []) async {
         let sourceReadStartedAt = Date()
+        let sourceCalendar = Calendar.current
         let requestID = beginLoadRequest()
         isLoading = true
         errorMessage = nil
@@ -789,16 +790,16 @@ final class ActivityViewModel {
         async let stepsTask = safeStepsFetch(canQueryHealthKit: healthKitAvailable)
         async let workoutsTask = safeWorkoutsFetch(canQueryHealthKit: healthKitAvailable)
         async let mixWorkoutsTask = safeExerciseMixWorkoutsFetch(
-            canQueryHealthKit: healthKitAvailable, reference: sourceReadStartedAt, calendar: .current
+            canQueryHealthKit: healthKitAvailable, reference: sourceReadStartedAt, calendar: sourceCalendar
         )
         let sharedSnapshot = await sharedSnapshotTask
         async let sleepTask = safeSleepFetch(snapshot: sharedSnapshot, canQueryHealthKit: healthKitAvailable)
         async let readinessTask = safeReadinessFetch(snapshot: sharedSnapshot, canQueryHealthKit: healthKitAvailable)
         async let sleepDailyTask = safeSleepDailyFetch(snapshot: sharedSnapshot, canQueryHealthKit: healthKitAvailable)
         let mixWorkoutsResult = await mixWorkoutsTask
-        let mixStart = Calendar.current.date(
-            byAdding: .day, value: -27, to: Calendar.current.startOfDay(for: sourceReadStartedAt)
-        ).map { Calendar.current.startOfDay(for: $0) } ?? sourceReadStartedAt
+        let mixStart = sourceCalendar.date(
+            byAdding: .day, value: -27, to: sourceCalendar.startOfDay(for: sourceReadStartedAt)
+        ).map { sourceCalendar.startOfDay(for: $0) } ?? sourceReadStartedAt
         let mixWorkouts = mixWorkoutsResult.workouts.filter { $0.date >= mixStart }
         async let trainingLoadTask = safeTrainingLoadFetch(
             snapshot: sharedSnapshot,
@@ -1267,6 +1268,16 @@ final class ActivityViewModel {
     private struct ExerciseMixWorkoutResult: Sendable {
         let workouts: [WorkoutSummary]
         let visibility: DailyWorkoutLoadService.Visibility
+        let reference: Date
+        let timeZone: TimeZone
+
+        init(workouts: [WorkoutSummary], visibility: DailyWorkoutLoadService.Visibility, reference: Date, calendar: Calendar) {
+            self.workouts = workouts
+            self.visibility = visibility
+            self.reference = reference
+            self.timeZone = calendar.timeZone
+        }
+
         var didFail: Bool { visibility == .failed }
     }
 
@@ -1274,12 +1285,12 @@ final class ActivityViewModel {
         canQueryHealthKit: Bool, reference: Date, calendar: Calendar
     ) async -> ExerciseMixWorkoutResult {
         guard canQueryHealthKit || ProcessInfo.processInfo.isiOSAppOnMac else {
-            return .init(workouts: [], visibility: .unavailable)
+            return .init(workouts: [], visibility: .unavailable, reference: reference, calendar: calendar)
         }
         let start = DailyWorkoutLoadService.historyStart(reference: reference, calendar: calendar)
         do {
             let workouts = try await workoutService.fetchActivityWorkouts(start: start, end: reference)
-            guard canQueryHealthKit else { return .init(workouts: workouts, visibility: .unavailable) }
+            guard canQueryHealthKit else { return .init(workouts: workouts, visibility: .unavailable, reference: reference, calendar: calendar) }
             let today = calendar.startOfDay(for: reference)
             let queryShowsPriorExternalRecords = workouts.contains { !$0.isFromThisApp && $0.date < today }
             let observed: Bool
@@ -1290,10 +1301,10 @@ final class ActivityViewModel {
             } else {
                 observed = workouts.contains { !$0.isFromThisApp }
             }
-            return .init(workouts: workouts, visibility: observed ? .observed : .unconfirmed)
+            return .init(workouts: workouts, visibility: observed ? .observed : .unconfirmed, reference: reference, calendar: calendar)
         } catch {
             AppLogger.ui.error("Exercise mix workout fetch failed: \(error.localizedDescription)")
-            return .init(workouts: [], visibility: .failed)
+            return .init(workouts: [], visibility: .failed, reference: reference, calendar: calendar)
         }
     }
 
@@ -1307,15 +1318,17 @@ final class ActivityViewModel {
         guard let source = dailyLoadWorkoutSource else { return }
         let reference = Date()
         let calendar = Calendar.current
+        let sourceIsCurrent = calendar.timeZone == source.timeZone
+            && calendar.isDate(source.reference, inSameDayAs: reference)
         let start = DailyWorkoutLoadService.historyStart(reference: reference, calendar: calendar)
         let records = manualRecordsCache.filter { start <= $0.date && $0.date <= reference }
         let workouts = dailyLoadInputs(
-            records: records, healthWorkouts: source.workouts,
+            records: records, healthWorkouts: sourceIsCurrent ? source.workouts : [],
             tombstones: DeletedWorkoutTombstoneStore.shared.tombstonedIDs
         )
         dailyWorkoutLoad = DailyWorkoutLoadService.estimate(
-            workouts: workouts, visibility: source.visibility, recovery: dailyLoadRecovery,
-            reference: reference, calendar: calendar
+            workouts: workouts, visibility: sourceIsCurrent ? source.visibility : .unconfirmed,
+            recovery: dailyLoadRecovery, reference: reference, calendar: calendar
         )
     }
 
@@ -1369,7 +1382,8 @@ final class ActivityViewModel {
                 averageHeartRate: workout.heartRateAvg,
                 effort: validDailyLoadEffort(workout.effortScore)
                     ?? localRecords.compactMap { record in validDailyLoadEffort(record.rpe.map(Double.init)) }.max(),
-                endedAt: workout.endedAt
+                endedAt: workout.endedAt,
+                originName: workout.workoutSourceName ?? (workout.isFromThisApp ? "DUNE" : nil)
             )
         }
         // A missing HealthKit copy may have several DUNE rows linked to one workout.
@@ -1381,7 +1395,8 @@ final class ActivityViewModel {
             return DailyWorkoutLoadService.Workout(
                 id: id, name: localizedExerciseName(first.exerciseType), startedAt: first.date,
                 duration: records.compactMap { resolveManualDurationSeconds(for: $0) }.max(),
-                effort: records.compactMap { record in validDailyLoadEffort(record.rpe.map(Double.init)) }.max()
+                effort: records.compactMap { record in validDailyLoadEffort(record.rpe.map(Double.init)) }.max(),
+                originName: "DUNE"
             )
         }
         return imported + unmirrored

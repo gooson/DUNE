@@ -30,6 +30,7 @@ enum DailyWorkoutLoadService {
         var averageHeartRate: Double? = nil
         var effort: Double? = nil
         var endedAt: Date? = nil
+        var originName: String? = nil
     }
 
     struct Contribution: Identifiable, Sendable {

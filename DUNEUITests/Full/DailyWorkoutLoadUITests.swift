@@ -23,9 +23,16 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
     }
 
     override var additionalLaunchArguments: [String] {
-        ["-AppleLanguages", "(en)", "-AppleLocale", "en_US",
-         "-morningBriefingDisabled", "YES",
-         "--uitest-daily-workout-load", fixture]
+        let maximumText = name.contains("testMaximumAccessibility")
+        let defaults = ["-AppleLanguages", maximumText ? "(ko)" : "(en)",
+                        "-AppleLocale", maximumText ? "ko_KR" : "en_US",
+                        "-morningBriefingDisabled", "YES", "--ui-disable-animations",
+                        "--uitest-daily-workout-load", fixture]
+        if maximumText {
+            return defaults + ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL",
+                               "--ui-test-theme", "crimsonWake", "--ui-test-style", "dark"]
+        }
+        return defaults
     }
 
     private enum ID {
@@ -77,29 +84,46 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
                       "Back must return to Activity's workout-load summary")
     }
 
+    private func capture(_ name: String) {
+        VisualAudit.capture(name)
+        addScreenshotAttachment(named: name)
+        let hierarchy = XCTAttachment(string: app.debugDescription)
+        hierarchy.name = name + " hierarchy"
+        hierarchy.lifetime = .keepAlways
+        add(hierarchy)
+    }
+
     func testReadySummaryEvidenceAndContributions() {
         showSummary()
         XCTAssertTrue(element(ID.range).waitForExistence(timeout: 5),
                       "A calibrated fixture must expose its comparison range")
         XCTAssertFalse(element(ID.range).label.isEmpty)
-        VisualAudit.capture("A01 Today workout load ready summary")
-        addScreenshotAttachment(named: "A01 Today workout load ready summary")
+        capture("A01 Today workout load ready summary")
 
         open(ID.evidenceLink, expecting: ID.evidenceTitle)
         XCTAssertTrue(element(ID.baseline).waitForExistence(timeout: 5),
                       "Evidence must explain the historical baseline")
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(ID.baseline, maxSwipes: 6))
-        VisualAudit.capture("A22 Today workout load range evidence")
-        addScreenshotAttachment(named: "A22 Today workout load range evidence")
+        capture("A22 Today workout load range evidence")
         returnToSummary(from: ID.evidenceTitle)
 
         open(ID.contributionsLink, expecting: ID.contributionsTitle)
         XCTAssertTrue(element(ID.contribution("walk")).waitForExistence(timeout: 5))
         XCTAssertTrue(element(ID.contribution("stairs")).waitForExistence(timeout: 5))
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(ID.contribution("stairs"), maxSwipes: 6))
-        VisualAudit.capture("A23 Today workout load contributions")
-        addScreenshotAttachment(named: "A23 Today workout load contributions")
+        capture("A23 Today workout load contributions")
         returnToSummary(from: ID.contributionsTitle)
+    }
+
+    func testMaximumAccessibilityKeepsEvidenceAndContributionsReachable() {
+        showSummary()
+        open(ID.evidenceLink, expecting: ID.evidenceTitle)
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(ID.baseline, maxSwipes: 10))
+        capture("A22 Workout load maximum accessibility")
+        returnToSummary(from: ID.evidenceTitle)
+        open(ID.contributionsLink, expecting: ID.contributionsTitle)
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(ID.contribution("stairs"), maxSwipes: 10))
+        capture("A23 Workout contributions maximum accessibility")
     }
 
     func testShortHistoryExplainsMissingBaseline() {
@@ -109,7 +133,7 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
         XCTAssertTrue(baseline.waitForExistence(timeout: 5),
                       "Short history must explain progress toward the seven-day minimum")
         XCTAssertTrue(baseline.label.contains("More workout days needed"))
-        addScreenshotAttachment(named: "A22 Workout load waiting for baseline")
+        capture("A22 Workout load waiting for baseline")
     }
 
     func testMissingHeartRateDisclosesUnavailableContributions() {
@@ -119,7 +143,7 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
         XCTAssertTrue(element(ID.contribution("walk")).waitForExistence(timeout: 5),
                       "A workout without heart rate must remain visible in the breakdown")
         XCTAssertTrue(element(ID.contribution("stairs")).waitForExistence(timeout: 5))
-        addScreenshotAttachment(named: "A23 Workout load missing heart rate")
+        capture("A23 Workout load missing heart rate")
     }
 
     func testObservedEmptyShowsZero() {
@@ -127,13 +151,13 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
         XCTAssertEqual(element(ID.value).label, "0",
                       "Observed empty workout visibility may display zero")
         XCTAssertEqual(element(ID.status).label, "No workouts recorded today")
-        addScreenshotAttachment(named: "A01 Workout load observed zero")
+        capture("A01 Workout load observed zero")
     }
 
     func testPartialCoverageKeepsKnownWorkout() {
         showSummary()
         XCTAssertEqual(element(ID.status).label, "Some workout load is missing")
-        addScreenshotAttachment(named: "A01 Workout load partial")
+        capture("A01 Workout load partial")
         open(ID.contributionsLink, expecting: ID.contributionsTitle)
         XCTAssertTrue(element(ID.contribution("walk")).waitForExistence(timeout: 5),
                       "The known workout must remain visible in a partial sum")
@@ -146,7 +170,7 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
         XCTAssertEqual(element(ID.status).label, "Couldn't load workout records")
         XCTAssertEqual(element(ID.value).label, "—",
                        "A failed HealthKit query cannot claim an observed zero")
-        addScreenshotAttachment(named: "A01 Workout load query error")
+        capture("A01 Workout load query error")
         open(ID.evidenceLink, expecting: ID.evidenceTitle)
     }
 }

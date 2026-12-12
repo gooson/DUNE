@@ -105,3 +105,25 @@ struct DailyWorkoutLoadServiceTests {
         #expect(result.range == nil)
     }
 }
+
+extension DailyWorkoutLoadServiceTests {
+    @Test
+    func usesStartDayForCrossMidnightSessionsAndWaitsForAnEnd() {
+        let start = calendar.startOfDay(for: today)
+        let crossMidnight = Load.Workout(
+            id: "midnight", name: "Running", startedAt: start.addingTimeInterval(-600),
+            duration: 1200, effort: 5, endedAt: start.addingTimeInterval(600)
+        )
+        let inProgress = Load.Workout(
+            id: "in-progress", name: "Walking", startedAt: today.addingTimeInterval(-60),
+            duration: 300, effort: 5, endedAt: today.addingTimeInterval(240)
+        )
+        let result = Load.estimate(
+            workouts: [crossMidnight, inProgress], visibility: .observed,
+            recovery: nil, reference: today, calendar: calendar
+        )
+        #expect(result.total == .noWorkouts)
+        #expect(result.baselineDays == 1)
+        #expect(result.contributions.isEmpty)
+    }
+}
