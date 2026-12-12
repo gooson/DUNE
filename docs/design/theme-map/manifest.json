@@ -233,7 +233,7 @@
       "name": "최근 추가 화면 12종",
       "title": "Today · Activity · Wellness · Life",
       "file": "dune-recent-screen-redesign.html",
-      "detail": "첨부 12장 기반 시안. 붉은 항적과 기본 테마의 밝음·어두움, 표현 강도, 큰 글씨, 주요 상태와 연결 동선을 비교한다.",
+      "detail": "첨부 12장 기반 시안. 붉은 항적과 기본 테마의 밝음·어두움, 표현 강도, 큰 글씨, 주요 상태와 연결 동선을 비교한다. SwiftUI 적용본과 기기별 실제 캡처는 레이아웃 맵에서 확인한다.",
       "motif": "항해 원화는 제목 뒤, 각 화면의 실제 값·상태·일정을 시각 중심에 배치",
       "motion": "정지 원화와 조작 가능한 차트·캘린더·비교 상태",
       "colors": [
@@ -244,7 +244,8 @@
       ],
       "implementation": {
         "layout": "../layout-map/recent-screen-redesign.md",
-        "status": "browser-proposal"
+        "status": "implemented",
+        "actual": "../phone-design-map/actual/recent-screen-redesign-2026-12-07/index.html"
       }
     },
     {

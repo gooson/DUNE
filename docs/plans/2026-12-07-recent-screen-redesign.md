@@ -1,7 +1,7 @@
 ---
 topic: 최근 추가 화면 12종 SwiftUI 적용
 date: 2026-12-07
-status: approved
+status: completed
 confidence: medium
 related_solutions:
   - 2026-12-06-today-brief-selected-day-evidence
@@ -49,3 +49,7 @@ related_brainstorms:
 ## 확신 평가
 
 중간. 12개 화면의 데이터·탐색 진입과 시안이 확인됐다. 넓은 화면의 차트와 목록, 코어 시뮬레이터 권한과 전용 기기 등록은 Work·UI 단계의 실제 검증으로 확정한다.
+
+## 구현 검증
+
+SwiftUI 적용과 지정 시나리오 확인을 마쳤다. iPhone·iPad·Duo 접힘·펼침에서 12개 화면을 촬영했다. [사용자 경로와 캡처 출처](../design/phone-design-map/actual/recent-screen-redesign-2026-12-07/index.html)와 [재발 방지 기준](../solutions/testing/2026-12-12-recent-screen-visual-contracts.md)을 기록했다.

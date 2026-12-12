@@ -2,12 +2,12 @@
 tags: [design, layout, ios, wellness, activity]
 date: 2026-12-06
 category: plan
-status: proposal
+status: implemented
 ---
 
 # 최근 추가 화면 12종 재설계
 
-[조작 가능한 시안](../theme-map/themes/dune-recent-screen-redesign.html) · [붉은 항적 원화와 배치](maritime-theme-editions.md) · [현재 앱 캡처 맵](../phone-design-map/actual/index.html)
+[조작 가능한 시안](../theme-map/themes/dune-recent-screen-redesign.html) · [붉은 항적 원화와 배치](maritime-theme-editions.md) · [12종 실제 앱 화면과 기기별 검증](../phone-design-map/actual/recent-screen-redesign-2026-12-07/index.html)
 
 첨부한 iPhone 다크 화면 12장을 기준으로 Today·Wellness의 영향 섹션과 Activity·Life 상세를 다시 설계한다. 앱의 붉은 항적 원화, 4탭 내비게이션, 지표 의미색을 사용한다. 시안의 데이터는 예시이며, 첨부와 같은 화면 상태를 합성 값으로 재현했다.
 
@@ -45,8 +45,8 @@ status: proposal
 2. 구현 전 정상·빈 상태·일부 누락 또는 해당 기능의 핵심 전환을 시안에서 확인한다. 원화와 색상 강조는 같은 정보 위계를 유지한 기본·강조 표현에서 비교한다.
 3. 구현 후 대상 기기와 상태의 새 캡처를 실제 디자인맵에 연결한다. 값과 버튼이 원화·탭에 가려지지 않는지 화면을 열어 확인한다. 로드 실패·권한·테마는 해당 화면에 영향을 주는 경우 검증한다.
 4. 기존 진입점에서 의미색·단위·레이블·탭 동작을 확인한다. 화면에 표시된 값과 출처는 같은 측정 스냅샷을 읽어야 한다. Today의 안정시 심박수 원본 측정 시각과 Wellness의 일별 집계 시각은 각각의 의미를 대조한다.
-5. 해당 상태의 시안 링크와 실제 캡처를 기기별로 남긴다. 이번 변경은 제안과 브라우저 미리보기 범위다.
+5. 해당 상태의 시안 링크와 실제 캡처를 기기별로 남긴다. 시안 링크와 실제 화면의 캡처 경로를 확인한다.
 
 ## 시안 검증 기록
 
-2026-12-06 비표시 WebKit에서 저장소의 HTML을 직접 열었다. 기본 12장을 렌더링하고, iPhone 다크·라이트, 큰 글씨, 넓은 화면, 기본 테마 라이트에서 총 215개 상태 배치를 점검했다. 각 상태의 수평 오버플로 및 본문 조작 높이와 함께 측정일 선택, 출처 열기, 계획 추가, 휴식 지정, 비교 지표 선택 등 25가지 조작을 확인했다. 브라우저 시안만 검증했으며 SwiftUI 변경과 새 네이티브 캡처는 없다.
+2026-12-06 비표시 WebKit에서 저장소의 HTML을 직접 열었다. 기본 12장을 렌더링하고, iPhone 다크·라이트, 큰 글씨, 넓은 화면, 기본 테마 라이트에서 총 215개 상태 배치를 점검했다. 각 상태의 수평 오버플로 및 본문 조작 높이와 함께 측정일 선택, 출처 열기, 계획 추가, 휴식 지정, 비교 지표 선택 등 25가지 조작을 확인했다. 2026-12-12 SwiftUI에 적용했다. 전용 시뮬레이터에서 새로 촬영한 붉은 항적 다크 테마의 합성 기록 갤러리다. iPhone 18 Pro Max 15장 · iPad Pro 13형 (M5) 15장 · iPhone Duo 접힘 15장 · iPhone Duo 펼침 15장. 화면별 출처와 미확인 범위를 갤러리에 기록했다. [12종 실제 앱 화면과 기기별 검증](../phone-design-map/actual/recent-screen-redesign-2026-12-07/index.html)
