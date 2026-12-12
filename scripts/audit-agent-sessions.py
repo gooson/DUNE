@@ -32,8 +32,9 @@ FRACTIONAL_TIMESTAMP = re.compile(
 )
 ROLLOUT_ID = re.compile(r"^rollout-.+?([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})\.jsonl(?:\.zst)?$")
 WRAPPED_PROCESS_WAIT = re.compile(
-    r"\s*(?:text\(|const (\w+)\s*=\s*)?await tools\.write_stdin\((\{[^{}]*\})\)"
-    r"(?:\)|\s*;\s*text\(\1\))?\s*;?\s*"
+    r"\s*(?:// @exec:[^\n]*\n\s*)?(?:text\(|const (\w+)\s*=\s*)?"
+    r"await tools\.write_stdin\((\{[^{}]*\})\)"
+    r"(?:\)|\s*;\s*text\(\1(?:\.output)?\))?\s*;?\s*"
 )
 ESCALATION_SIGNAL = re.compile(r"""(?<![\w.])sandbox_permissions["']?\s*:\s*["']require_escalated["']""")
 
@@ -190,24 +191,44 @@ def wait_target(name: str, args: Any) -> tuple[str, str] | None:
     return None
 
 
-def running_wait_digest(value: Any, target: tuple[str, str]) -> bytes | None:
-    if isinstance(value, list) and len(value) == 1 and isinstance(value[0], dict):
-        value = value[0].get("text")
-    if not isinstance(value, str):
-        return None
+def wait_observation(value: Any, target: tuple[str, str]) -> tuple[str, bytes | None]:
     kind, target_id = target
+    if isinstance(value, list):
+        if not value or not all(isinstance(block, dict) and isinstance(block.get("text"), str) for block in value):
+            return "unknown", None
+        header = value[0]["text"].partition("\n")[0]
+        if kind == "process" and len(value) == 2 and header.startswith("Script completed"):
+            value = value[1]["text"]
+        else:
+            value = "\n".join(block["text"] for block in value)
+    if not isinstance(value, str):
+        return "unknown", None
+    header, _, rest = value.partition("\n")
+    if header.startswith("Script failed"):
+        return "failed", None
+    if header.startswith("Script timed out"):
+        return "timeout", None
     if kind == "cell":
-        header, _, rest = value.partition("\n")
+        if header.startswith("Script completed"):
+            return "completed", None
         if header != f"Script running with cell ID {target_id}":
-            return None
+            return "unknown", None
         rest = re.sub(r"^Wall time: [0-9.]+ seconds\n", "", rest, count=1)
     else:
         result = dict_payload(value)
-        if str(result.get("session_id")) != target_id or result.get("exit_code") is not None or "output" not in result:
-            return None
+        process_id = result.get("session_id")
+        if process_id is not None and str(process_id) != target_id:
+            return "unknown", None
+        code = result.get("exit_code")
+        if isinstance(code, int) and not isinstance(code, bool):
+            if code == 124:
+                return "timeout", None
+            return ("completed" if code == 0 else "failed"), None
+        if str(process_id) != target_id or code is not None or "output" not in result:
+            return "unknown", None
         rest = json.dumps({k: v for k, v in result.items() if k not in {"wall_time_seconds", "chunk_id"}},
                           sort_keys=True)
-    return hashlib.sha256(rest.encode("utf-8")).digest()
+    return "running", hashlib.sha256(rest.encode("utf-8")).digest()
 
 
 def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -> dict[str, Any]:
@@ -396,6 +417,9 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                                 target = wait_target(name, args) if name in {"exec", "wait", "write_stdin"} else None
                                 if target and current_turn != "unknown":
                                     wait_calls[identity[1]] = (row["project"], current_turn, target)
+                                    waits[row["project"]]["eligible_calls"] += 1
+                                elif name == "exec" and isinstance(args, str) and "tools.write_stdin(" in args:
+                                    waits[row["project"]]["unclassified_process_wrapper_calls"] += 1
                         elif subtype in ("function_call_output", "custom_tool_call_output"):
                             identity = (row["session_id"], str(payload.get("call_id") or payload.get("id") or f"{path}:{line_no}"))
                             if identity not in seen_tool_outputs:
@@ -408,10 +432,10 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                                     key = (turn, target)
                                     metrics = waits[project]
                                     metrics["matched_results"] += 1
-                                    digest = running_wait_digest(output, target)
+                                    outcome, digest = wait_observation(output, target)
+                                    metrics[f"{outcome}_results"] += 1
                                     previous = last_wait.pop(key, None)
                                     if digest is not None:
-                                        metrics["running_results"] += 1
                                         metrics["unchanged_running_results"] += int(digest == previous)
                                         last_wait[key] = digest
                 else:
@@ -605,6 +629,8 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
         })
         parent_row["review_turns"] += 1
         add_usage(parent_row["review_tokens"], usage)
+    for metrics in waits.values():
+        metrics["unmatched_calls"] = metrics["eligible_calls"] - metrics["matched_results"]
     return {"window": {"start": start.isoformat(), "end_exclusive": end.isoformat()},
             "coverage": coverage, "tokens": totals,
             "metric_definitions": {"uncached": "input excluding cached reads and cache writes; Claude input includes all three categories",

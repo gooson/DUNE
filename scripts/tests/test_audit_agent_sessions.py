@@ -276,12 +276,47 @@ class AuditAgentSessionsTests(unittest.TestCase):
         write_lines(self.codex / "sessions/waits.jsonl", events)
 
         waits = self.audit()["workflow"]["waiting_by_project"]["DUNE"]
-        self.assertEqual(waits, {"matched_results": 6, "running_results": 5, "unchanged_running_results": 1})
+        self.assertEqual(waits, {"eligible_calls": 6, "matched_results": 6, "running_results": 5,
+                                 "unchanged_running_results": 1, "completed_results": 1, "unmatched_calls": 0})
         self.assertEqual(audit_module.wait_target("exec", 'text(await tools.write_stdin({session_id: 42, chars: ""}));'),
                          ("process", "42"))
         self.assertIsNone(audit_module.wait_target("exec", 'await tools.write_stdin({session_id: 42, chars: "y"});'))
         self.assertIsNone(audit_module.wait_target("wait", {"cell_id": "A", "terminate": True}))
-        self.assertIsNone(audit_module.running_wait_digest('{"session_id":42,"exit_code":1}', ("process", "42")))
+        self.assertEqual(audit_module.wait_observation('{"session_id":42,"exit_code":1}', ("process", "42")),
+                         ("failed", None))
+
+    def test_workflow_accounts_for_wrapped_process_waits_and_missing_results(self):
+        when = "2026-10-05T00:00:00Z"
+        events = [codex_event(when, "turn_context", {"turn_id": "turn", "cwd": "/work/DUNE"})]
+        source = '// @exec: {"yield_time_ms": 1000}\ntext(await tools.write_stdin({session_id: 42, chars: ""}));'
+        for index, response in enumerate((
+            {"session_id": 42, "output": "", "wall_time_seconds": 1},
+            {"session_id": 42, "output": "", "wall_time_seconds": 2},
+            {"exit_code": 124, "output": "deadline"},
+            None,
+        )):
+            call_id = f"wrapped-{index}"
+            events.append(codex_event(when, "response_item", {
+                "type": "custom_tool_call", "name": "exec", "call_id": call_id, "input": source}))
+            if response is not None:
+                events.append(codex_event(when, "response_item", {
+                    "type": "custom_tool_call_output", "call_id": call_id, "output": [
+                        {"type": "text", "text": "Script completed\nWall time: 2 seconds"},
+                        {"type": "text", "text": json.dumps(response)},
+                    ]}))
+        events.append(codex_event(when, "response_item", {
+            "type": "custom_tool_call", "name": "exec", "call_id": "mixed",
+            "input": 'text(await tools.write_stdin({session_id: id})); await tools.exec_command(cmd);'}))
+        write_lines(self.codex / "sessions/wrapped-waits.jsonl", events)
+
+        counts = self.audit()["workflow"]["waiting_by_project"]["DUNE"]
+        self.assertEqual(counts, {"eligible_calls": 4, "matched_results": 3, "running_results": 2,
+                                  "unchanged_running_results": 1, "timeout_results": 1, "unmatched_calls": 1,
+                                  "unclassified_process_wrapper_calls": 1})
+        self.assertEqual(audit_module.wait_target(
+            "exec", 'const result = await tools.write_stdin({session_id: 42}); text(result.output);'),
+            ("process", "42"))
+        self.assertEqual(audit_module.wait_observation("stdout only", ("process", "42")), ("unknown", None))
 
     def test_approval_usage_is_linked_to_parent_turn_without_assuming_one_call_per_review(self):
         when = "2026-10-05T00:00:00Z"
