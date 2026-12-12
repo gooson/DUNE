@@ -185,16 +185,20 @@ struct RestTimerView: View {
             VStack(spacing: 0) {
                 if canExtend {
                     Text("+30s")
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
                     Text("Hold to Adjust")
                         .font(DS.Typography.tinyLabel)
                         .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 } else {
                     Text("Adjust Rest Time")
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.8)
                 }
             }
             .font(.caption2.weight(.semibold))
-            .lineLimit(1)
-            .minimumScaleFactor(0.75)
+            .multilineTextAlignment(.center)
             .frame(minWidth: 46, maxWidth: .infinity, minHeight: 44)
             .contentShape(Rectangle())
         }

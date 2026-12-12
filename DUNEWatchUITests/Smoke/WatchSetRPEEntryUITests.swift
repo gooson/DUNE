@@ -3,6 +3,7 @@ import XCTest
 @MainActor
 final class WatchSetRPEEntryUITests: WatchUITestBaseCase {
     func testRestTimerShortTapAndLongPressAdjustment() throws {
+        relaunchApp(withAdditionalArguments: ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"])
         startFixtureStrengthWorkout()
         completeOneSetAndReachRestTimer()
 
@@ -13,7 +14,7 @@ final class WatchSetRPEEntryUITests: WatchUITestBaseCase {
             ["watch-rest-timer-add-time", WatchAXID.restTimerRPERate, WatchAXID.restTimerSkipButton],
             screenshot: "watch-rest-adjustment-default"
         )
-        addScreenshotAttachment(named: "watch-rest-adjustment-default")
+        captureDesignState("S09", visible: WatchAXID.restTimerScreen)
 
         let beforeShortTap = try countdownSample(countdown)
         addTime.tap()
@@ -32,7 +33,11 @@ final class WatchSetRPEEntryUITests: WatchUITestBaseCase {
         XCTAssertTrue(elementExists(WatchAXID.restTimerScreen, timeout: 5), "Adjustment should stay on the timer")
         let afterLongPress = try countdownSample(countdown)
         assertTimerAdjustment(from: beforeLongPress, to: afterLongPress, expectedSeconds: 0)
-        addScreenshotAttachment(named: "watch-rest-adjustment-controls")
+        for button in [decrease, increase, done] {
+            XCTAssertGreaterThanOrEqual(button.frame.width, 44)
+            XCTAssertGreaterThanOrEqual(button.frame.height, 44)
+        }
+        captureDesignState("S18", visible: WatchAXID.restTimerScreen)
 
         let beforeDecrease = try countdownSample(countdown)
         decrease.tap()
@@ -60,6 +65,16 @@ final class WatchSetRPEEntryUITests: WatchUITestBaseCase {
         XCTAssertTrue(addTime.waitForExistence(timeout: 5), "Done should restore the +30s control")
         XCTAssertTrue(addTime.isHittable)
         XCTAssertFalse(decrease.exists, "Done should dismiss adjustment controls")
+
+        addTime.press(forDuration: 0.7)
+        XCTAssertTrue(decrease.waitForExistence(timeout: 5))
+        for _ in 0..<15 {
+            guard decrease.exists, decrease.isEnabled else { break }
+            decrease.tap()
+        }
+        XCTAssertTrue(elementExists(WatchAXID.setInputScreen, timeout: 15),
+                      "Rest should finish at the adjusted deadline while the controls are open")
+        XCTAssertFalse(elementExists(WatchAXID.restTimerScreen, timeout: 1))
     }
 
     func testFirstSetCanRateRPEWhenNoEstimateExists() throws {
