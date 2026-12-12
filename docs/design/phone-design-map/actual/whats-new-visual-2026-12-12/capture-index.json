@@ -74,60 +74,6 @@
     },
     {
       "device": "duo-folded",
-      "file": "duo-folded/S05-featured.png",
-      "title": "S05 · 대표 카드",
-      "commit": "d595203e5",
-      "result_bundle": "Test-DUNEUITests-2026.12.12_22-44-21-+0900.xcresult",
-      "capture": "029-1398x2034.png",
-      "sha256": "cc5ef2334014ba289e2e18030505426f0e3e81115234bbdcc6191fb5488d85da"
-    },
-    {
-      "device": "duo-unfolded",
-      "file": "duo-unfolded/S05-featured.png",
-      "title": "S05 · 대표 카드",
-      "commit": "d595203e5",
-      "result_bundle": "Test-DUNEUITests-2026.12.12_22-44-21-+0900.xcresult",
-      "capture": "030-2007x2853.png",
-      "sha256": "47ef96b6f57ab151be2a889018b8055a117e875ec1880bafc4aaa32e865d0393"
-    },
-    {
-      "device": "duo-unfolded",
-      "file": "duo-unfolded/S06-feature-detail.png",
-      "title": "S06 · 펼친 상태의 상세",
-      "commit": "d595203e5",
-      "result_bundle": "Test-DUNEUITests-2026.12.12_22-44-21-+0900.xcresult",
-      "capture": "033-2007x2853.png",
-      "sha256": "812b0c04066f749e29ea964681e3e594d78ba50d80b936d2974458c7d21afa19"
-    },
-    {
-      "device": "duo-folded",
-      "file": "duo-folded/S06-feature-detail.png",
-      "title": "S06 · 다시 접은 직후의 상세",
-      "commit": "d595203e5",
-      "result_bundle": "Test-DUNEUITests-2026.12.12_22-44-21-+0900.xcresult",
-      "capture": "034-1398x2034.png",
-      "sha256": "c18b1fa021314ac53cc20b19ab1486b6d7db21c8fc582b2286b4e4d72c026f34"
-    },
-    {
-      "device": "duo-folded",
-      "file": "duo-folded/S06-photo.png",
-      "title": "S06 · 전체 화면 사진",
-      "commit": "d595203e5",
-      "result_bundle": "Test-DUNEUITests-2026.12.12_22-44-21-+0900.xcresult",
-      "capture": "035-1398x2034.png",
-      "sha256": "b567f65b72a42e7cbb6f50c4b57132313efab4243c1ad48f2d562a38e1f6edd9"
-    },
-    {
-      "device": "duo-folded",
-      "file": "duo-folded/S06-video.png",
-      "title": "S06 · 영상 플레이어",
-      "commit": "d595203e5",
-      "result_bundle": "Test-DUNEUITests-2026.12.12_22-44-21-+0900.xcresult",
-      "capture": "039-1398x2034.png",
-      "sha256": "f50978669e5ab2089c5994a1e41ca50535f9108a57fa63f2bdb65b00379d7aaa"
-    },
-    {
-      "device": "duo-folded",
       "file": "duo-folded/T17-available.png",
       "title": "T17 · 건강 Q&A 안내",
       "commit": "d595203e5",
@@ -143,6 +89,96 @@
       "result_bundle": "Test-DUNEUITests-2026.12.12_22-44-21-+0900.xcresult",
       "capture": "015-1398x2034.png",
       "sha256": "fc22c45a4e3d2aa678bab8baf49b57f09e1f8dbb205890f0d1df54341bf18855"
+    },
+    {
+      "device": "duo-folded",
+      "file": "duo-folded/S05-featured.png",
+      "title": "S05 · 대표 카드",
+      "commit": "04da3c9dc",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_23-18-10-+0900.xcresult",
+      "capture": "030-1398x2034.png",
+      "sha256": "21c32987ad4c9e3150e06f86a6cab7eb9b32c1e3aa4ef6fb479a647341bf02fc"
+    },
+    {
+      "device": "duo-unfolded",
+      "file": "duo-unfolded/S05-featured.png",
+      "title": "S05 · 대표 카드",
+      "commit": "04da3c9dc",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_23-18-10-+0900.xcresult",
+      "capture": "031-2007x2853.png",
+      "sha256": "254c15b793876ed6cf1b6a029a6fa121810a5daefec8e9f84696d8100f1712cd"
+    },
+    {
+      "device": "duo-unfolded",
+      "file": "duo-unfolded/S06-feature-detail.png",
+      "title": "S06 · 펼친 상태의 상세",
+      "commit": "04da3c9dc",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_23-18-10-+0900.xcresult",
+      "capture": "034-2007x2853.png",
+      "sha256": "e5ea682eeeac2aeaa2328a5ead8aaf16c2b83eb165997adc3624d6154a9635a6"
+    },
+    {
+      "device": "duo-folded",
+      "file": "duo-folded/S06-feature-detail.png",
+      "title": "S06 · 다시 접은 직후의 상세",
+      "commit": "04da3c9dc",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_23-18-10-+0900.xcresult",
+      "capture": "035-1398x2034.png",
+      "sha256": "e22e2960bdbe2e710d11138fc5dcf6fd385978332ac76de95b6e7dd760034f4d"
+    },
+    {
+      "device": "duo-folded",
+      "file": "duo-folded/S06-photo.png",
+      "title": "S06 · 전체 화면 사진",
+      "commit": "04da3c9dc",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_23-18-10-+0900.xcresult",
+      "capture": "036-1398x2034.png",
+      "sha256": "1c0b84e77c7686d2e448c28b706a1006e59a18c8bd28e3320bb437b724f6b9ae"
+    },
+    {
+      "device": "duo-folded",
+      "file": "duo-folded/S06-video.png",
+      "title": "S06 · 영상 플레이어",
+      "commit": "04da3c9dc",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_23-18-10-+0900.xcresult",
+      "capture": "040-1398x2034.png",
+      "sha256": "ca764d91a2c4f6f90d9c5a50a5b6b346631952e22fb63d6f6b800b2ce315b164"
+    },
+    {
+      "device": "duo-unfolded",
+      "file": "duo-unfolded/T17-available.png",
+      "title": "T17 · 건강 Q&A 안내 · 최대 글씨",
+      "commit": "04da3c9dc",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_23-18-10-+0900.xcresult",
+      "capture": "004-2007x2853.png",
+      "sha256": "f375d21a87cd31fce0691e2899bea83e359713b2353c6f210d83eb1a14c5e0d8"
+    },
+    {
+      "device": "duo-unfolded",
+      "file": "duo-unfolded/T17-unavailable.png",
+      "title": "T17 · 지원되지 않는 상태 · 최대 글씨",
+      "commit": "04da3c9dc",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_23-18-10-+0900.xcresult",
+      "capture": "015-2007x2853.png",
+      "sha256": "52810c9712d001181148e1a3e77973a1c0bb421e2fcebecfd1e5fe8a17f60011"
+    },
+    {
+      "device": "iphone",
+      "file": "iphone/T17-available.png",
+      "title": "T17 · 건강 Q&A 안내 · 최대 글씨",
+      "commit": "04da3c9dc",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_23-14-59-+0900.xcresult",
+      "sha256": "60b14aa6bb14e8b69460190b040dd57625a487bc58adc0def69fa519419b6106",
+      "XCTest_attachment": "screen-0-1320x2868-T17 available overview_0_93BC652E-9E49-46AB-893B-BFAB5BD83601.png"
+    },
+    {
+      "device": "iphone",
+      "file": "iphone/T17-unavailable.png",
+      "title": "T17 · 지원되지 않는 상태 · 최대 글씨",
+      "commit": "04da3c9dc",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_23-14-59-+0900.xcresult",
+      "sha256": "bd8a732ff1228c0b96e36aa683d06c5ac5181f4acd14d7cbff6204fe6cba8680",
+      "XCTest_attachment": "screen-0-1320x2868-T17 unavailable explanation_0_B8DC1A54-CD31-472A-953A-93D68111BF67.png"
     }
   ],
   "checks": {
@@ -280,6 +316,57 @@
         3,
         1
       ]
+    },
+    "duo-refold-accessibility-final": {
+      "schema_version": 1,
+      "status": "passed",
+      "target": "DUNEUITests",
+      "run_exit_status": 0,
+      "requested_selectors": [
+        "DUNEUITests/DesignMapAdditionalRoutesTests/testHealthDataQAAtMaximumAccessibilitySize",
+        "DUNEUITests/WhatsNewVisualAuditTests/testManualFeaturedReleaseArtworkAndVideo"
+      ],
+      "skipped_selectors": [],
+      "evidence_scope": {
+        "kind": "selector_execution",
+        "complete_test_inventory": false
+      },
+      "counts": {
+        "executed": 2,
+        "passed": 2,
+        "skipped": 0,
+        "failed": 0
+      },
+      "passed_cases": 2,
+      "failures": [],
+      "required_selectors_missing": [],
+      "log_path": "duo-refold-accessible-final.log",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_23-18-10-+0900.xcresult"
+    },
+    "iphone-health-qa": {
+      "schema_version": 1,
+      "status": "passed",
+      "target": "DUNEUITests",
+      "run_exit_status": 0,
+      "requested_selectors": [
+        "DUNEUITests/DesignMapAdditionalRoutesTests/testHealthDataQAAtMaximumAccessibilitySize"
+      ],
+      "skipped_selectors": [],
+      "evidence_scope": {
+        "kind": "selector_execution",
+        "complete_test_inventory": false
+      },
+      "counts": {
+        "executed": 1,
+        "passed": 1,
+        "skipped": 0,
+        "failed": 0
+      },
+      "passed_cases": 1,
+      "failures": [],
+      "required_selectors_missing": [],
+      "log_path": "duo-refold-qa-phone-final.log",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_23-14-59-+0900.xcresult"
     }
   },
   "deferred": []
