@@ -1,0 +1,39 @@
+{
+  "source_revision": "d45cff29fff211d0b0786f912ea03d61640a5673",
+  "device": "iPhone 18 Pro Max",
+  "runtime": "iOS 27.2",
+  "test_plan": "DUNEUITests-DesignCapture",
+  "fixtures": "synthetic step records, default model",
+  "captures": [
+    {
+      "file": "standard-iphone-h15-evidence-ready.png",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail()",
+      "attachment": "screen-0-1320x2868-H15 wellness body age beta evidence-ready_0_92E32BCB-D55E-4487-89D2-3BD5214788A2.png"
+    },
+    {
+      "file": "standard-iphone-h15-ready.png",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail()",
+      "attachment": "screen-0-1320x2868-H15 wellness body age beta ready_0_AFC3CA72-C9B7-4745-AA38-3F3222B6D705.png"
+    },
+    {
+      "file": "standard-iphone-h01-ready.png",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail()",
+      "attachment": "screen-0-1320x2868-H01 wellness body age beta ready_0_1103DD40-65FF-4CE0-ACC8-2A0D8C716091.png"
+    },
+    {
+      "file": "standard-iphone-h15-evidence-sparse.png",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsKnownAgeAndEvidenceWithoutAnEstimate()",
+      "attachment": "screen-0-1320x2868-H15 wellness body age beta evidence-sparse_0_59996DA1-9E13-4EDF-BCB3-B1CB301D72C6.png"
+    },
+    {
+      "file": "standard-iphone-h15-sparse.png",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsKnownAgeAndEvidenceWithoutAnEstimate()",
+      "attachment": "screen-0-1320x2868-H15 wellness body age beta sparse_0_21F09A75-5F53-410C-A915-25FD77657F3B.png"
+    },
+    {
+      "file": "standard-iphone-h01-sparse.png",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsKnownAgeAndEvidenceWithoutAnEstimate()",
+      "attachment": "screen-0-1320x2868-H01 wellness body age beta sparse_0_A4DCBB52-1E10-4BCC-825D-BABDE9128407.png"
+    }
+  ]
+}

@@ -67,6 +67,29 @@ struct WellnessBodyAgeExperimentTests {
         }
     }
 
+    @Test func defaultBetaCalculatesFromStepsWithoutBirthDateOrWatch() {
+        let week = days(steps: [6_200, 7_000, 8_100, 9_000, 7_600, 7_200, 6_500], hours: 0)
+        let result = WellnessBodyAgeExperiment(chronologicalAge: nil, days: week, watchReadFailed: true)
+        #expect(result.estimate == 35)
+        #expect(result.chronologicalAge == nil)
+        #expect(!result.inputReadFailed)
+        #expect(WellnessBodyAgeExperiment(chronologicalAge: 40, days: week).estimate == 35)
+    }
+
+    @Test func defaultBetaRequiresACompleteWeekAndUsesReferenceBounds() {
+        let week = days(steps: Array(repeating: 7_500, count: 7))
+        #expect(WellnessBodyAgeExperiment(chronologicalAge: nil, days: week).estimate == 30)
+        let low = days(steps: Array(repeating: 4_500, count: 7))
+        #expect(WellnessBodyAgeExperiment(chronologicalAge: nil, days: low).estimate == 75)
+        let missing = days(steps: [nil, 7_500, 7_500, 7_500, 7_500, 7_500, 7_500])
+        #expect(WellnessBodyAgeExperiment(chronologicalAge: 40, days: missing).estimate == nil)
+        let duplicate = Array(repeating: week[0], count: 7)
+        #expect(WellnessBodyAgeExperiment(chronologicalAge: 40, days: duplicate).estimate == nil)
+        let failed = WellnessBodyAgeExperiment(chronologicalAge: 40, days: week, stepReadFailed: true)
+        #expect(failed.estimate == nil)
+        #expect(failed.chronologicalAge == 40)
+    }
+
     @Test func validatesModelAndRequiresAllSevenDays() throws {
         let model = try #require(WellnessBodyAgeExperiment.Model(configuration: "-2,1,0,0,10"))
         let complete = days(steps: Array(repeating: 7_000, count: 7))
