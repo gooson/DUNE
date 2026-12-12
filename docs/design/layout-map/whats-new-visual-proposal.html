@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>DUNE · 새로운 기능 공지 시안</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --ground: #f7f3ec;
+  --paper: #fffaf4;
+  --ink: #251d18;
+  --muted: #655850;
+  --edge: #e1d5c8;
+  --accent: #922e22;
+  --shadow: 0 12px 32px #4e2f1812;
+  --round: 28px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #161311;
+    --paper: #211b17;
+    --ink: #fff3e7;
+    --muted: #d0beb0;
+    --edge: #483a31;
+    --accent: #ffab92;
+    --shadow: 0 12px 32px #0004;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 0, color-mix(in srgb, var(--accent) 6%, transparent), transparent 42rem), var(--ground);
+  color: var(--ink);
+  font: 400 1rem/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+main, .bar-inner { width: min(100% - 48px, 1120px); margin-inline: auto; }
+main { padding-bottom: 3rem; }
+.bar { border-bottom: 1px solid var(--edge); }
+.bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 62px; }
+.brand { font-size: 1.13rem; font-weight: 820; letter-spacing: .24em; text-decoration: none; color: var(--ink); }
+.bar nav a, .brand, .back, .source a { display: inline-flex; align-items: center; min-height: 44px; }
+.bar nav a { font-size: .88rem; color: var(--muted); }
+a { color: var(--accent); text-underline-offset: .24em; }
+a:focus-visible, video:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+p, h1, h2, h3, figure { margin: 0; }
+h1, h2, h3 { line-height: 1.18; letter-spacing: -.052em; }
+h1 { font-size: clamp(2.4rem, 5.7vw, 4.25rem); margin: .13em 0 .24em; }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.35rem); }
+h3 { font-size: 1.3rem; }
+.meta { color: var(--accent); font-weight: 720; font-size: .79rem; letter-spacing: .015em; }
+.intro { padding: clamp(1.65rem, 4vw, 2.9rem) 0 clamp(1.1rem, 3vw, 1.95rem); }
+.intro p:last-child, .lede { color: var(--muted); max-width: 40rem; }
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5.6fr);
+  align-items: center;
+  min-height: 29rem;
+  overflow: hidden;
+  border: 1px solid #ffbea34a;
+  border-radius: clamp(23px, 3vw, 38px);
+  background: #3a1615;
+  box-shadow: 0 16px 42px #40170c32;
+  color: #fff5e8;
+  text-decoration: none;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(95deg, #2d1514 1%, #491b17 36%, #491b1758 77%, #6b281c73),
+              url("../../../DUNE/Resources/ArtistEditions/redBreath.jpg") 64% 38% / cover no-repeat;
+}
+.hero-copy { padding: clamp(1.4rem, 5vw, 3.65rem); z-index: 2; }
+.hero .meta { color: #ffbdab; }
+.hero h2 { font-size: clamp(2.75rem, 6.2vw, 5rem); margin: .17em 0 .25em; line-height: 1.06; }
+.hero-copy > p:not(.meta) { max-width: 20rem; color: #ffe9db; text-wrap: balance; }
+.hero-media { position: relative; height: 100%; min-height: 24rem; }
+.hero-media img {
+  position: absolute;
+  display: block;
+  width: min(52%, 310px);
+  border-radius: clamp(17px, 2.6vw, 30px);
+  border: 3px solid #e7c7b6;
+  box-shadow: 0 0 0 1px #27100cb0, 0 22px 44px #240c0aa0;
+  transform-origin: 50% 25%;
+}
+.hero-media img:first-child { left: 8%; top: 10%; z-index: 1; transform: rotate(-7deg); }
+.hero-media img:last-child { right: 4%; top: 23%; transform: rotate(9deg); }
+.more { display: flex; align-items: center; justify-content: space-between; gap: .6rem; min-height: 42px; margin-top: .65rem; font-weight: 730; font-size: .9rem; color: var(--accent); }
+.more > span { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid var(--edge); border-radius: 50%; }
+.hero .more {
+  display: inline-flex;
+  margin-top: 1.45rem;
+  padding: .1rem .38rem .1rem .95rem;
+  background: #fff1e4;
+  color: #591c17;
+  border-radius: 100px;
+}
+.hero .more > span { border: 0; background: #eed7c9; }
+.group { margin: clamp(2.25rem, 5vw, 3.75rem) 0 0; }
+.group > h2 { padding-bottom: .8rem; margin-bottom: 1.1rem; border-bottom: 1px solid var(--edge); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 262px), 1fr)); gap: 1.15rem; }
+.card {
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  background: var(--paper);
+  border-radius: var(--round);
+  box-shadow: var(--shadow);
+}
+.card:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
+.card > a { display: flex; flex-direction: column; color: inherit; text-decoration: none; height: 100%; }
+.stairs { --stage-start: #f1dfc7; --stage-end: #d6aa84; }
+.rest { --stage-start: #dae6d6; --stage-end: #9ead99; }
+.timeline { --stage-start: #eee4d3; --stage-end: #ccb99d; }
+.condition { --stage-start: #f1dcd0; --stage-end: #ce9f8d; }
+.routes { --stage-start: #dce8e4; --stage-end: #a6c3bd; }
+.red-breath { --stage-start: #f1dace; --stage-end: #ce9788; }
+.card-media, .frame-link {
+  background: radial-gradient(ellipse at 48% 28%, var(--stage-start), var(--stage-end));
+}
+.card-media {
+  height: 14rem;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: .8rem;
+  margin: 7px;
+  padding: 1.15rem 1rem 0;
+  border-radius: calc(var(--round) - 7px);
+}
+.card-media img {
+  width: 65%;
+  height: auto;
+  border: 2px solid #fbf0e4bb;
+  border-radius: 19px;
+  box-shadow: 0 10px 23px #26201742;
+}
+.card-media img:only-child { width: min(76%, 265px); }
+.card-media img:nth-last-child(2), .card-media img:nth-last-child(2) ~ img { width: 43%; }
+.stairs .card-media img:first-child { margin-top: 2.4rem; max-width: 135px; transform: rotate(-7deg); }
+.stairs .card-media img:last-child { transform: rotate(6deg); }
+.rest .card-media { align-items: center; padding-bottom: 1.15rem; }
+.rest .card-media img { max-width: 132px; border-color: #263127c2; }
+.rest .card-media img:first-child { transform: translateY(.42rem) rotate(-7deg); }
+.rest .card-media img:last-child { transform: translateY(-.25rem) rotate(7deg); }
+.timeline .card-media { padding-top: 0; }
+.timeline .card-media img { transform: translateY(-13%); }
+.card-body { display: flex; flex: 1; flex-direction: column; padding: .75rem 1.2rem .7rem; }
+.card h3 { margin: .36rem 0 .5rem; }
+.card-body > p:not(.meta) { color: var(--muted); }
+.card-body .more { margin-top: auto; padding-top: .65rem; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero, .card, .more > span { transition: box-shadow .2s, transform .2s; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px #25140e38; }
+  .hero:hover .more > span, .card a:hover .more > span { transform: translateX(2px); }
+}
+.detail, .comparison { padding: 1.15rem 0 0; }
+.back { font-size: .9rem; }
+.detail > header, .where, .motion, .source { max-width: 46rem; margin-inline: auto; }
+.detail > header { margin-block: clamp(1rem, 4vw, 2.2rem) 1.45rem; }
+.detail h2 { font-size: clamp(2rem, 4.8vw, 3.35rem); margin: .17em 0 .32em; }
+.frames {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 1.05rem;
+  margin: 1.3rem auto;
+  max-width: 61rem;
+}
+.frames figure, .before figure { background: var(--paper); border: 1px solid var(--edge); border-radius: var(--round); box-shadow: var(--shadow); overflow: hidden; }
+.frame-link {
+  display: grid;
+  place-items: center;
+  padding: 1.22rem;
+  margin: 7px;
+  border-radius: calc(var(--round) - 7px);
+}
+.frame-link img, .before img { display: block; height: clamp(24rem, 62vh, 31rem); max-width: 100%; object-fit: contain; }
+.frame-link img { width: auto; height: auto; max-height: clamp(22rem, 60vh, 31rem); border-radius: 19px; box-shadow: 0 12px 26px #24170a3d; }
+.rest .frame-link img, .stairs .frames figure:first-child img { max-width: min(76%, 200px); }
+figcaption { padding: .8rem 1.15rem 1.2rem; color: var(--ink); }
+.step { display: block; font-size: .79rem; font-weight: 760; color: var(--accent); margin-bottom: .32rem; }
+.where, .motion { margin-top: 1.55rem; padding: 1.3rem; background: var(--paper); border: 1px solid var(--edge); border-radius: var(--round); }
+.where h3, .motion h3 { margin-bottom: .5rem; }
+.note, .source { color: var(--muted); margin-top: .65rem; }
+video { display: block; width: 100%; aspect-ratio: 16/9; background: #241a17; margin-top: 1rem; border-radius: 14px; object-fit: contain; }
+.comparison { max-width: 54rem; margin: auto; }
+.comparison > p { margin: .75rem 0 1.2rem; }
+.before { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1rem; }
+.before img { width: 100%; padding: 1rem; background: var(--edge); }
+[hidden] { display: none !important; }
+@media (max-width: 680px) {
+  main, .bar-inner { width: calc(100% - 32px); }
+  .bar-inner { min-height: 54px; }
+  .hero { display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
+  .hero::before { background-position: 60% 40%; background-image: linear-gradient(0deg, #391713 18%, #391713e8 39%, #52221d13 66%, #62271d35), url("../../../DUNE/Resources/ArtistEditions/redBreath.jpg"); }
+  .hero-media { order: -1; min-height: 0; height: clamp(14rem, 63vw, 20rem); overflow: hidden; mask-image: linear-gradient(#000 84%, transparent 100%); }
+  .hero-media img { width: min(49%, 220px); }
+  .hero-media img:first-child { left: 9%; top: 13%; }
+  .hero-media img:last-child { right: 8%; top: 21%; }
+  .hero-copy { padding: .45rem 1.25rem 1.25rem; }
+  .hero .more { margin-top: 1rem; }
+  .frames { grid-template-columns: 1fr; }
+  .frame-link img { max-height: 31rem; }
+}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-inner">
+  <a class="brand" href="#overview">DUNE</a>
+  <nav aria-label="시안 메뉴"><a href="#comparison">현재 화면</a></nav>
+</div></header>
+<main>
+<div id="overview">
+  <header class="intro">
+    <p class="meta">공지 개선 시안 · 2026.12.12</p>
+    <h1 tabindex="-1">새로운 기능</h1>
+    <p>최근 개선된 기능과 1.0.0의 주요 기능을 실제 화면에서 살펴보세요.</p>
+  </header>
+  <a class="hero" href="#red-breath" aria-labelledby="red-hero-title">
+    <div class="hero-copy">
+      <p class="meta">최근 변경 · 테마</p>
+      <h2 id="red-hero-title">붉은 호흡</h2>
+      <p>오늘·활동·웰니스·생활 탭마다 다른 주홍빛 장면이 펼쳐져요.</p>
+      <span class="more" aria-hidden="true">테마 화면과 영상 보기 <span>↗</span></span>
+    </div>
+    <div class="hero-media"><img src="../phone-design-map/actual/red-breath-2026-12-12/iphone/light-T03.png" alt=""><img src="../phone-design-map/actual/red-breath-2026-12-12/iphone/light-A01.png" alt=""></div>
+  </a>
+  <section class="group" aria-labelledby="recent-title">
+    <h2 id="recent-title">최근 바뀐 기능</h2>
+    <div class="cards">
+    <article class="card stairs">
+      <a href="#stairs" aria-labelledby="stairs-card-title">
+        <div class="card-media"><img src="../phone-design-map/actual/stair-floors-2026-12-12/watch-watch-stair-floor-live-estimate.png" alt=""><img src="../phone-design-map/actual/stair-floors-2026-12-12/phone-w27-stairs-floor-corrected.png" alt=""></div>
+        <div class="card-body">
+          <p class="meta">Apple Watch · iPhone</p>
+          <h3 id="stairs-card-title">천국의 계단, 몇 층 올랐을까요?</h3>
+          <p>Watch 걸음으로 층수를 추정해요. 운동 기구에 표시된 층수를 알면 기록에서 바꿀 수 있어요.</p>
+          <span class="more" aria-hidden="true">화면으로 보기 <span>↗</span></span>
+        </div>
+      </a>
+    </article>
+
+    <article class="card rest">
+      <a href="#rest" aria-labelledby="rest-card-title">
+        <div class="card-media"><img src="../phone-design-map/actual/watch-rest-adjustment-2026-12-12/46mm-default.png" alt=""><img src="../phone-design-map/actual/watch-rest-adjustment-2026-12-12/46mm-adjustment.png" alt=""></div>
+        <div class="card-body">
+          <p class="meta">Apple Watch</p>
+          <h3 id="rest-card-title">세트 사이 휴식을 10초씩 조절해요</h3>
+          <p>기본 연장 버튼을 길게 누르면 남은 시간을 10초씩 늘리거나 줄일 수 있어요.</p>
+          <span class="more" aria-hidden="true">화면으로 보기 <span>↗</span></span>
+        </div>
+      </a>
+    </article>
+
+    <article class="card timeline">
+      <a href="#timeline" aria-labelledby="timeline-card-title">
+        <div class="card-media"><img src="../phone-design-map/actual/today-timeline-2026-12-06/iphone/T24-Today-timeline-records-and-plan.png" alt=""></div>
+        <div class="card-body">
+          <p class="meta">iPhone · iPad</p>
+          <h3 id="timeline-card-title">하루 기록을 시간순으로 봐요</h3>
+          <p>수면, 운동, 습관 기록과 계획을 같은 날짜에서 살펴봐요. 운동을 누르면 상세 기록이 열려요.</p>
+          <span class="more" aria-hidden="true">화면으로 보기 <span>↗</span></span>
+        </div>
+      </a>
+    </article>
+</div>
+  </section>
+  <section class="group" aria-labelledby="release-title">
+    <h2 id="release-title">1.0.0 공지에서 다시 보기</h2>
+    <div class="cards">
+    <article class="card condition">
+      <a href="#condition" aria-labelledby="condition-card-title">
+        <div class="card-media"><img src="../phone-design-map/actual/red-breath-2026-12-12/iphone/light-T04.png" alt=""></div>
+        <div class="card-body">
+          <p class="meta">iPhone · iPad</p>
+          <h3 id="condition-card-title">컨디션 점수의 근거를 봐요</h3>
+          <p>오늘 점수와 함께 심박변이도, 안정 시 심박수가 평소와 어떻게 다른지 확인할 수 있어요.</p>
+          <span class="more" aria-hidden="true">화면으로 보기 <span>↗</span></span>
+        </div>
+      </a>
+    </article>
+
+    <article class="card routes">
+      <a href="#routes" aria-labelledby="routes-card-title">
+        <div class="card-media"><img src="../full-redesign-map/review/cardio-atlas-2026-10-29/captures/phone-normal/cardio-atlas-recorded-route-detail.png" alt=""></div>
+        <div class="card-body">
+          <p class="meta">iPhone · iPad</p>
+          <h3 id="routes-card-title">달린 길을 지도로 다시 봐요</h3>
+          <p>야외 운동에서 저장된 경로를 다시 볼 수 있어요. 공유 이미지에서는 출발지와 도착지 주변을 숨길 수 있어요.</p>
+          <span class="more" aria-hidden="true">화면으로 보기 <span>↗</span></span>
+        </div>
+      </a>
+    </article>
+</div>
+  </section>
+</div>
+
+    <article class="detail red-breath" id="red-breath">
+      <a class="back" href="#overview">← 새 소식 목록</a>
+      <header>
+        <p class="meta">iPhone · iPad</p>
+        <h2 tabindex="-1">붉은 호흡</h2>
+        <p class="lede">오늘·활동·웰니스·생활 탭마다 다른 주홍빛 장면이 펼쳐져요.</p>
+      </header>
+      <div class="frames">
+          <figure>
+            <a class="frame-link" href="../phone-design-map/actual/red-breath-2026-12-12/iphone/light-T03.png" aria-label="오늘 탭의 결승선 리본 원본 열기"><img src="../phone-design-map/actual/red-breath-2026-12-12/iphone/light-T03.png" alt="오늘 탭의 결승선 리본"></a>
+            <figcaption><span class="step">화면 1</span>오늘 탭에서 주홍빛 결승선 리본을 볼 수 있어요.</figcaption>
+          </figure>
+          <figure>
+            <a class="frame-link" href="../phone-design-map/actual/red-breath-2026-12-12/iphone/light-A01.png" aria-label="활동 탭의 바벨 원판 원본 열기"><img src="../phone-design-map/actual/red-breath-2026-12-12/iphone/light-A01.png" alt="활동 탭의 바벨 원판"></a>
+            <figcaption><span class="step">화면 2</span>활동 탭을 열면 바벨 원판 장면으로 바뀌어요.</figcaption>
+          </figure>
+      </div>
+      <div class="where">
+        <h3>어디에서 볼 수 있나요?</h3>
+        <p>설정 › 외관 › 붉은 호흡</p>
+        <p class="note">동작 줄이기를 켜면 장면이 멈춘 상태로 보여요.</p>
+      </div>
+      
+        <section class="motion" aria-labelledby="motion-heading">
+          <h3 id="motion-heading">결승선 리본의 움직임</h3>
+          <p>오늘 탭 배경에 들어가는 무음 원화예요. 위 캡처에서 글자와 점수가 배경 위에 어떻게 보이는지 확인할 수 있어요.</p>
+          <video controls muted playsinline preload="none" poster="../../../DUNE/Resources/ArtistEditions/redBreath.jpg" aria-label="붉은 호흡 오늘 탭 배경 원화 영상">
+            <source src="../../../DUNE/Resources/ArtistEditions/redBreath.mp4" type="video/mp4">
+          </video>
+          <p class="source"><a href="../../../DUNE/Resources/ArtistEditions/redBreath.mp4">원본 영상 열기</a></p>
+        </section>
+      <p class="source"><a href="../phone-design-map/actual/red-breath-2026-12-12/index.html">캡처 출처와 검증 기록</a></p>
+    </article>
+    <article class="detail stairs" id="stairs">
+      <a class="back" href="#overview">← 새 소식 목록</a>
+      <header>
+        <p class="meta">Apple Watch · iPhone</p>
+        <h2 tabindex="-1">천국의 계단, 몇 층 올랐을까요?</h2>
+        <p class="lede">Watch 걸음으로 층수를 추정해요. 운동 기구에 표시된 층수를 알면 기록에서 바꿀 수 있어요.</p>
+      </header>
+      <div class="frames">
+          <figure>
+            <a class="frame-link" href="../phone-design-map/actual/stair-floors-2026-12-12/watch-watch-stair-floor-live-estimate.png" aria-label="Watch 운동 화면의 추정 80층 원본 열기"><img src="../phone-design-map/actual/stair-floors-2026-12-12/watch-watch-stair-floor-live-estimate.png" alt="Watch 운동 화면의 추정 80층"></a>
+            <figcaption><span class="step">화면 1</span>운동 중 Watch에서 추정 층수를 확인해요.</figcaption>
+          </figure>
+          <figure>
+            <a class="frame-link" href="../phone-design-map/actual/stair-floors-2026-12-12/phone-w27-stairs-floor-editor.png" aria-label="iPhone 기록의 계기판 층수 입력란 원본 열기"><img src="../phone-design-map/actual/stair-floors-2026-12-12/phone-w27-stairs-floor-editor.png" alt="iPhone 기록의 계기판 층수 입력란"></a>
+            <figcaption><span class="step">화면 2</span>운동 기록의 층수에서 계기판에 표시된 숫자를 입력해요.</figcaption>
+          </figure>
+          <figure>
+            <a class="frame-link" href="../phone-design-map/actual/stair-floors-2026-12-12/phone-w27-stairs-floor-corrected.png" aria-label="iPhone 운동 기록에 저장된 계기판 82층 원본 열기"><img src="../phone-design-map/actual/stair-floors-2026-12-12/phone-w27-stairs-floor-corrected.png" alt="iPhone 운동 기록에 저장된 계기판 82층"></a>
+            <figcaption><span class="step">화면 3</span>저장하면 입력한 층수가 기록에 표시돼요.</figcaption>
+          </figure>
+      </div>
+      <div class="where">
+        <h3>어디에서 볼 수 있나요?</h3>
+        <p>Watch › 천국의 계단 · iPhone › 활동 › 해당 운동 기록</p>
+        <p class="note">운동 기록에 층수와 걸음 데이터가 모두 없으면 층수를 표시할 수 없어요.</p>
+      </div>
+      
+      <p class="source"><a href="../phone-design-map/actual/stair-floors-2026-12-12/index.html">캡처 출처와 검증 기록</a></p>
+    </article>
+    <article class="detail rest" id="rest">
+      <a class="back" href="#overview">← 새 소식 목록</a>
+      <header>
+        <p class="meta">Apple Watch</p>
+        <h2 tabindex="-1">세트 사이 휴식을 10초씩 조절해요</h2>
+        <p class="lede">기본 연장 버튼을 길게 누르면 남은 시간을 10초씩 늘리거나 줄일 수 있어요.</p>
+      </header>
+      <div class="frames">
+          <figure>
+            <a class="frame-link" href="../phone-design-map/actual/watch-rest-adjustment-2026-12-12/46mm-default.png" aria-label="Watch 휴식 타이머의 +30초 버튼 원본 열기"><img src="../phone-design-map/actual/watch-rest-adjustment-2026-12-12/46mm-default.png" alt="Watch 휴식 타이머의 +30초 버튼"></a>
+            <figcaption><span class="step">조절 메뉴 열기</span>+30초 버튼을 길게 누르면 조절 메뉴가 열려요. 짧게 누르면 30초가 추가돼요.</figcaption>
+          </figure>
+          <figure>
+            <a class="frame-link" href="../phone-design-map/actual/watch-rest-adjustment-2026-12-12/46mm-adjustment.png" aria-label="Watch 타이머에 열린 −10초, +10초, 완료 버튼 원본 열기"><img src="../phone-design-map/actual/watch-rest-adjustment-2026-12-12/46mm-adjustment.png" alt="Watch 타이머에 열린 −10초, +10초, 완료 버튼"></a>
+            <figcaption><span class="step">10초씩 조절하기</span>−10초 또는 +10초를 눌러 남은 시간을 바꿔요. 조절이 끝나면 완료를 눌러요.</figcaption>
+          </figure>
+      </div>
+      <div class="where">
+        <h3>어디에서 볼 수 있나요?</h3>
+        <p>Watch › 근력 운동 › 세트 완료 › 휴식 타이머</p>
+        
+      </div>
+      
+      <p class="source"><a href="../phone-design-map/actual/watch-rest-adjustment-2026-12-12/index.html">캡처 출처와 검증 기록</a></p>
+    </article>
+    <article class="detail timeline" id="timeline">
+      <a class="back" href="#overview">← 새 소식 목록</a>
+      <header>
+        <p class="meta">iPhone · iPad</p>
+        <h2 tabindex="-1">하루 기록을 시간순으로 봐요</h2>
+        <p class="lede">수면, 운동, 습관 기록과 계획을 같은 날짜에서 살펴봐요. 운동을 누르면 상세 기록이 열려요.</p>
+      </header>
+      <div class="frames">
+          <figure>
+            <a class="frame-link" href="../phone-design-map/actual/today-timeline-2026-12-06/iphone/T24-Today-timeline-records-and-plan.png" aria-label="타임라인에 보이는 수면, 운동, 계획 원본 열기"><img src="../phone-design-map/actual/today-timeline-2026-12-06/iphone/T24-Today-timeline-records-and-plan.png" alt="타임라인에 보이는 수면, 운동, 계획"></a>
+            <figcaption><span class="step">화면 1</span>날짜를 확인하고 시간순으로 기록을 살펴봐요. 시간이 없는 계획은 아래에 모여 있어요.</figcaption>
+          </figure>
+          <figure>
+            <a class="frame-link" href="../phone-design-map/actual/today-timeline-2026-12-06/iphone/W27-Today-timeline-workout-detail.png" aria-label="타임라인의 운동 행으로 연 운동 상세 원본 열기"><img src="../phone-design-map/actual/today-timeline-2026-12-06/iphone/W27-Today-timeline-workout-detail.png" alt="타임라인의 운동 행으로 연 운동 상세"></a>
+            <figcaption><span class="step">화면 2</span>달리기 같은 운동 기록을 눌러 거리와 시간을 확인해요.</figcaption>
+          </figure>
+      </div>
+      <div class="where">
+        <h3>어디에서 볼 수 있나요?</h3>
+        <p>오늘 › 하루 기록 › 하루 타임라인 보기</p>
+        
+      </div>
+      
+      <p class="source"><a href="../phone-design-map/actual/today-timeline-2026-12-06/index.html">캡처 출처와 검증 기록</a></p>
+    </article>
+    <article class="detail condition" id="condition">
+      <a class="back" href="#overview">← 새 소식 목록</a>
+      <header>
+        <p class="meta">iPhone · iPad</p>
+        <h2 tabindex="-1">컨디션 점수의 근거를 봐요</h2>
+        <p class="lede">오늘 점수와 함께 심박변이도, 안정 시 심박수가 평소와 어떻게 다른지 확인할 수 있어요.</p>
+      </header>
+      <div class="frames">
+          <figure>
+            <a class="frame-link" href="../phone-design-map/actual/red-breath-2026-12-12/iphone/light-T04.png" aria-label="컨디션 상세에 표시된 오늘 점수와 관련 지표 원본 열기"><img src="../phone-design-map/actual/red-breath-2026-12-12/iphone/light-T04.png" alt="컨디션 상세에 표시된 오늘 점수와 관련 지표"></a>
+            <figcaption>컨디션 카드를 열고 점수 아래에서 어떤 지표가 반영됐는지 확인해요.</figcaption>
+          </figure>
+      </div>
+      <div class="where">
+        <h3>어디에서 볼 수 있나요?</h3>
+        <p>오늘 › 컨디션 카드</p>
+        
+      </div>
+      
+      <p class="source"><a href="../phone-design-map/actual/red-breath-2026-12-12/index.html">캡처 출처와 검증 기록</a></p>
+    </article>
+    <article class="detail routes" id="routes">
+      <a class="back" href="#overview">← 새 소식 목록</a>
+      <header>
+        <p class="meta">iPhone · iPad</p>
+        <h2 tabindex="-1">달린 길을 지도로 다시 봐요</h2>
+        <p class="lede">야외 운동에서 저장된 경로를 다시 볼 수 있어요. 공유 이미지에서는 출발지와 도착지 주변을 숨길 수 있어요.</p>
+      </header>
+      <div class="frames">
+          <figure>
+            <a class="frame-link" href="../full-redesign-map/review/cardio-atlas-2026-10-29/captures/phone-normal/cardio-atlas-recorded-route-detail.png" aria-label="야외 운동 상세에 표시된 경로 지도 원본 열기"><img src="../full-redesign-map/review/cardio-atlas-2026-10-29/captures/phone-normal/cardio-atlas-recorded-route-detail.png" alt="야외 운동 상세에 표시된 경로 지도"></a>
+            <figcaption><span class="step">화면 1</span>저장된 야외 운동을 열어 지도를 확인해요.</figcaption>
+          </figure>
+          <figure>
+            <a class="frame-link" href="../full-redesign-map/review/cardio-atlas-2026-10-29/captures/phone-normal/cardio-atlas-share-private-atlas.png" aria-label="위치 숨김이 적용된 경로 공유 미리보기 원본 열기"><img src="../full-redesign-map/review/cardio-atlas-2026-10-29/captures/phone-normal/cardio-atlas-share-private-atlas.png" alt="위치 숨김이 적용된 경로 공유 미리보기"></a>
+            <figcaption><span class="step">화면 2</span>공유 미리보기에서 출발·도착 주변이 가려졌는지 확인해요.</figcaption>
+          </figure>
+      </div>
+      <div class="where">
+        <h3>어디에서 볼 수 있나요?</h3>
+        <p>활동 › 야외 운동 기록 › 경로</p>
+        
+      </div>
+      
+      <p class="source"><a href="../full-redesign-map/review/cardio-atlas-2026-10-29/index.html">캡처 출처와 검증 기록</a></p>
+    </article>
+<section id="comparison" class="comparison">
+  <a class="back" href="#overview">← 새 소식 목록</a>
+  <h2 tabindex="-1">현재 공지와 비교</h2>
+  <p>1.0.0 카탈로그 17개에 연결된 실제 기능 캡처는 0개예요. 목록에서 기능 이름과 요약을 읽고, 상세에서 찾는 경로와 아이콘 이미지를 봅니다.</p>
+  <div class="before">
+    <figure><a href="../phone-design-map/actual/release-1.0.0/iphone/S05-whats-new.png"><img src="../phone-design-map/actual/release-1.0.0/iphone/S05-whats-new.png" alt="기존 새 소식 목록" loading="lazy"></a><figcaption>S05 · 1.0.0 목록</figcaption></figure>
+    <figure><a href="../phone-design-map/actual/release-1.0.0/iphone/S06-feature-detail.png"><img src="../phone-design-map/actual/release-1.0.0/iphone/S06-feature-detail.png" alt="기존 새 기능 상세와 아이콘 히어로" loading="lazy"></a><figcaption>S06 · 1.0.0 기능 상세</figcaption></figure>
+  </div>
+  <p class="source"><a href="../phone-design-map/actual/release-1.0.0/index.html">현재 공지의 기기별 실제 화면</a></p>
+</section>
+</main>
+<script>
+(() => {
+  const pages = [...document.querySelectorAll("main > [id]")];
+  let previousPage;
+  let returnLink;
+  document.querySelector("#overview").addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link) returnLink = link;
+  });
+  function showPage() {
+    const page = pages.find((item) => "#" + item.id === location.hash) ?? pages[0];
+    for (const item of pages) {
+      item.hidden = item !== page;
+      if (item.hidden) for (const video of item.querySelectorAll("video")) video.pause();
+    }
+    if (previousPage && previousPage !== page) {
+      if (page.id === "overview" && returnLink?.hash === "#" + previousPage.id) {
+        returnLink.focus();
+      } else {
+        window.scrollTo(0, 0);
+        page.querySelector("h1, h2").focus({ preventScroll: true });
+      }
+    }
+    previousPage = page;
+  }
+  window.addEventListener("hashchange", showPage);
+  showPage();
+})();
+</script>
+</body>
+</html>
