@@ -75,3 +75,68 @@ enum WellnessRecordCoverageLoader {
 
     private enum QueryError: Error { case unavailable }
 }
+
+extension WellnessRecordCoverageLoader {
+    static var bodyAgeResearchAccess: WellnessBodyAgeResearchAccess? {
+        #if DEBUG
+        let process = ProcessInfo.processInfo
+        if process.arguments.contains("--uitesting"),
+           let scenario = process.environment["DUNE_UI_BODY_AGE"],
+           scenario == "ready" || scenario == "sparse" {
+            return .init(load: { bodyAgeFixture(sparse: scenario == "sparse") }, requestBirthDateAccess: {})
+        }
+        guard process.environment["DUNE_BODY_AGE_RESEARCH"] == "1" else { return nil }
+        let model = process.environment["DUNE_BODY_AGE_MODEL"].flatMap(WellnessBodyAgeExperiment.Model.init)
+        return .init(
+            load: { await fetchBodyAge(model: model) },
+            requestBirthDateAccess: { try await HealthKitManager.shared.requestBodyAgeBirthDateAccess() }
+        )
+        #else
+        return nil
+        #endif
+    }
+
+    #if DEBUG
+    private static func bodyAgeFixture(sparse: Bool) -> WellnessBodyAgeExperiment {
+        let window = Coverage.Window(now: .now)
+        let steps: [Double] = [6_200, 7_000, 8_100, 9_000, 7_600, 7_200, 6_500]
+        let days = zip(window.days.suffix(WellnessBodyAgeExperiment.dayCount), steps).enumerated().map { item in
+            let missing = sparse && (item.offset == 1 || item.offset == 5)
+            return WellnessBodyAgeExperiment.Day(
+                date: item.element.0, steps: missing ? nil : item.element.1, watchHeartRateHours: missing ? 0 : 12
+            )
+        }
+        let fixtureModel = WellnessBodyAgeExperiment.Model(configuration: "-2,1,0,0,10")
+        return .init(chronologicalAge: 40, days: days, model: fixtureModel)
+    }
+
+    private static func fetchBodyAge(model: WellnessBodyAgeExperiment.Model?) async -> WellnessBodyAgeExperiment {
+        let now = Date.now
+        let window = Coverage.Window(now: now)
+        let days = Array(window.days.suffix(WellnessBodyAgeExperiment.dayCount))
+        let manager = HealthKitManager.shared
+        guard let start = days.first, manager.isAvailable else {
+            return .init(chronologicalAge: nil, days: [], model: model, stepReadFailed: true)
+        }
+        let birth = await manager.bodyAgeBirthDate()
+        let age = birth.flatMap { WellnessBodyAgeExperiment.age(from: $0, on: now, timeZone: window.calendar.timeZone) }
+        async let stepRecords = try? StepsQueryService(manager: manager).fetchStepsCollection(
+            start: start, end: window.end, interval: DateComponents(day: 1)
+        )
+        async let heartRateHours = try? manager.bodyAgeWatchHeartRateHours(
+            start: start, end: window.end, calendar: window.calendar
+        )
+        let (steps, hours) = await (stepRecords, heartRateHours)
+        let stepsByDay = Dictionary((steps ?? []).map { ($0.date, $0.sum) }, uniquingKeysWith: { first, _ in first })
+        let rows = days.map { day in
+            WellnessBodyAgeExperiment.Day(
+                date: day, steps: stepsByDay[day], watchHeartRateHours: hours.map { $0[day] ?? 0 }
+            )
+        }
+        return .init(
+            chronologicalAge: age, days: rows, model: model,
+            stepReadFailed: steps == nil, watchReadFailed: hours == nil
+        )
+    }
+    #endif
+}

@@ -408,3 +408,50 @@ enum HealthKitError: Error, LocalizedError {
         }
     }
 }
+
+#if DEBUG
+extension HealthKitManager {
+    func requestBodyAgeBirthDateAccess() async throws {
+        guard isAvailable else { throw HealthKitError.notAvailable }
+        try await store.requestAuthorization(toShare: [], read: [HKCharacteristicType(.dateOfBirth)])
+    }
+
+    func bodyAgeBirthDate() -> DateComponents? {
+        guard isAvailable else { return nil }
+        return try? store.dateOfBirthComponents()
+    }
+
+    func bodyAgeWatchHeartRateHours(start: Date, end: Date, calendar: Calendar) async throws -> [Date: Int] {
+        let heartRate = HKQuantityType(.heartRate)
+        try ensureNotDenied(for: heartRate)
+        let dates = HKQuery.predicateForSamples(withStart: start, end: end, options: .strictStartDate)
+        let bpmUnit = HKUnit.count().unitDivided(by: .minute())
+        var anchor: HKQueryAnchor?
+        var hours: [Date: Set<Date>] = [:]
+
+        for _ in 0..<128 {
+            try Task.checkCancellation()
+            let query = HKAnchoredObjectQueryDescriptor(
+                predicates: [.quantitySample(type: heartRate, predicate: dates)], anchor: anchor, limit: 512
+            )
+            let page = try await query.result(for: store)
+            for sample in page.addedSamples where sample.startDate >= start && sample.startDate < end {
+                guard HeartRateQueryService.isWatchSource(
+                    productType: sample.sourceRevision.productType,
+                    bundleIdentifier: sample.sourceRevision.source.bundleIdentifier
+                ), HeartRateQueryService.validatedSample(
+                    bpm: sample.quantity.doubleValue(for: bpmUnit), date: sample.startDate
+                ) != nil,
+                   let hour = calendar.dateInterval(of: .hour, for: sample.startDate)?.start
+                else { continue }
+                hours[calendar.startOfDay(for: sample.startDate), default: []].insert(hour)
+            }
+            if page.addedSamples.isEmpty && page.deletedObjects.isEmpty { return hours.mapValues(\.count) }
+            anchor = page.newAnchor
+        }
+        throw BodyAgeReadError.pageLimitReached
+    }
+
+    private enum BodyAgeReadError: Error { case pageLimitReached }
+}
+#endif
