@@ -117,6 +117,21 @@ class PipelineTests(unittest.TestCase):
         missing = self.cli("follow", "unit", "--attempt", original.rsplit("-", 1)[0] + "-" + "0" * 32 + ".log")
         self.assertIn("attempt disappeared", missing.stderr)
 
+    def test_disconnected_start_output_does_not_leave_a_running_attempt(self):
+        reader, writer = os.pipe()
+        os.close(reader)
+        try:
+            result = subprocess.run([sys.executable, "scripts/codex-pipeline.py", *self.verify_args()],
+                                    cwd=self.root, stdout=writer, stderr=subprocess.PIPE, timeout=5)
+        finally:
+            os.close(writer)
+        self.assertNotEqual(result.returncode, 0)
+        attempt = self.state()["attempts"][-1]
+        self.assertEqual(attempt["status"], "failed")
+        self.assertNotIn("child_pgid", attempt)
+        next_check = self.cli(*self.verify_args(ident="fresh"))
+        self.assertEqual(next_check.returncode, 0, next_check.stderr)
+
     def test_run_rejects_invalid_existing_check_history_before_launch(self):
         initial = self.cli(*self.verify_args())
         self.assertEqual(initial.returncode, 0, initial.stderr)

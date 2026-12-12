@@ -455,7 +455,6 @@ def run_check(root, store, args):
                                        "hash": CHECK.file_hash(evidence)})
     attempts.append(attempt)
     write_json(path, record)
-    print(f"started: {args.id}; log: {log_name}", flush=True)
     process = None
     previous = {}
 
@@ -465,6 +464,7 @@ def run_check(root, store, args):
     try:
         for sig in (signal.SIGINT, signal.SIGTERM):
             previous[sig] = signal.signal(sig, interrupt)
+        print(f"started: {args.id}; log: {log_name}", flush=True)
         with log_path.open("wb") as log:
             try:
                 env = {**os.environ, "DUNE_SIM_TEST_LOCK_STATUS_FILE":

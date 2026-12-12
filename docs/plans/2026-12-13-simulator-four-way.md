@@ -1,7 +1,7 @@
 ---
 topic: simulator-four-way
 date: 2026-12-13
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - ../solutions/testing/2026-12-05-simulator-lock-paths.md
