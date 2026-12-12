@@ -204,6 +204,7 @@ enum TestDataSeeder {
                                                        exerciseDefinitionID: "barbell-bench-press", sets: [set])
             )
         }
+        let isGymKitWorkout = ProcessInfo.processInfo.arguments.contains("--ui-gymkit-workout-fixture")
         return WorkoutSummary(
             id: workoutID,
             type: "running",
@@ -213,6 +214,7 @@ enum TestDataSeeder {
             distance: 6_200,
             date: date,
             isFromThisApp: false,
+            isGymKitWorkout: isGymKitWorkout ? true : nil,
             heartRateAvg: 148,
             heartRateMax: 171,
             heartRateMin: 98,
@@ -222,14 +224,13 @@ enum TestDataSeeder {
             weatherTemperature: 18,
             weatherCondition: 1,
             weatherHumidity: 46,
-            isIndoor: false,
+            isIndoor: isGymKitWorkout,
             effortScore: 7.5,
             stepCount: 6_540,
             flightsClimbed: 9,
             milestoneDistance: .fiveK,
             isPersonalRecord: true,
-            personalRecordTypes: [.fastestPace],
-            isGymKitWorkout: ProcessInfo.processInfo.arguments.contains("--ui-gymkit-workout-fixture")
+            personalRecordTypes: [.fastestPace]
         )
     }
 

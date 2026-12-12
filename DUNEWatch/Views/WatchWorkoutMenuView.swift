@@ -200,7 +200,8 @@ struct WatchWorkoutMenuView: View {
                 Text("Turn on Detect Gym Equipment in Settings → Workout.")
                     .accessibilityIdentifier("watch-gymkit-steps")
                 Text("Hold your watch near the reader until it taps and plays a tone.")
-                Text("Press Start on the machine.")
+                Text("Use Start and Stop on the machine to begin and end the workout.")
+                    .accessibilityIdentifier("watch-gymkit-finish")
             }
             .font(.footnote)
             .frame(maxWidth: .infinity, alignment: .leading)

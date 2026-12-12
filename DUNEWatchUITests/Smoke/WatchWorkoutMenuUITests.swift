@@ -80,6 +80,9 @@ final class WatchWorkoutMenuUITests: WatchUITestBaseCase {
         let steps = app.descendants(matching: .any)["watch-gymkit-steps"].firstMatch
         XCTAssertTrue(steps.waitForExistence(timeout: 5))
         addScreenshotAttachment(named: "watch-gymkit-system-connection-steps")
+        app.scrollViews.firstMatch.swipeUp()
+        XCTAssertTrue(app.descendants(matching: .any)["watch-gymkit-finish"].firstMatch.waitForExistence(timeout: 5))
+        addScreenshotAttachment(named: "watch-gymkit-system-workout-finish")
     }
 
     private func scrollToButton(_ identifier: String) throws -> XCUIElement {
