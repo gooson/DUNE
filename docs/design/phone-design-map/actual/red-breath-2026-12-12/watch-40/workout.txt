@@ -1,0 +1,59 @@
+Optional(Attributes: Application, 0x10b390f00, pid: 8772, label: 'DUNE'
+Element subtree:
+ →Application, 0x10b390f00, pid: 8772, label: 'DUNE'
+    Window, 0x10b391400, {{0.0, 0.0}, {162.0, 197.0}}
+      Other, 0x10b391a40, {{0.0, 0.0}, {162.0, 197.0}}
+        Other, 0x10b391cc0, {{0.0, 0.0}, {162.0, 197.0}}
+          Other, 0x10b392440, {{0.0, 0.0}, {162.0, 197.0}}
+            Other, 0x10b3912c0, {{0.0, 0.0}, {162.0, 197.0}}
+              NavigationBar, 0x10b391900, {{0.0, 0.0}, {162.0, 32.5}}, identifier: 'DUNE'
+                StaticText, 0x10b391040, {{40.6, 25.0}, {42.0, 19.5}}
+              Other, 0x10b390780, {{0.0, 0.0}, {162.0, 197.0}}
+                Other, 0x10b393980, {{0.0, 0.0}, {162.0, 197.0}}
+                  Other, 0x10b3917c0, {{0.0, 0.0}, {162.0, 197.0}}
+                    Other, 0x10b390640, {{0.0, 0.0}, {162.0, 197.0}}
+                      Other, 0x10b3908c0, {{0.0, 0.0}, {162.0, 197.0}}, identifier: 'watch-session-paging-root'
+                        Other, 0x10b390a00, {{0.0, 0.0}, {162.0, 197.0}}
+                        CollectionView, 0x10b390b40, {{0.0, 0.0}, {162.0, 197.0}}, identifier: 'PUICPageViewController_collectionView'
+                          Cell, 0x10b392940, {{0.0, 0.0}, {162.0, 197.0}}
+                            Other, 0x10b392800, {{0.0, 0.0}, {162.0, 197.0}}
+                              Other, 0x10b393d40, {{0.0, 0.0}, {162.0, 197.0}}
+                                Other, 0x10b392a80, {{0.0, 0.0}, {162.0, 197.0}}
+                                  ScrollView, 0x10b391b80, {{10.0, 0.0}, {142.0, 197.0}}, identifier: 'watch-session-metrics-screen'
+                                    Other, 0x10b3935c0, {{10.0, 0.0}, {142.0, 197.0}}
+                                      Other, 0x10b393700, {{10.0, 0.0}, {142.0, 55.0}}
+                                    Other, 0x10b393ac0, {{10.0, 0.0}, {142.0, 197.0}}
+                                    Other, 0x10b392f80, {{10.0, 32.5}, {142.0, 183.0}}
+                                      Other, 0x10b393840, {{10.0, 32.5}, {126.5, 37.0}}
+                                        StaticText, 0x10b393e80, {{44.0, 32.5}, {92.5, 18.0}}, label: 'UI Test Squat'
+                                        Image, 0x10b390c80, {{10.0, 37.0}, {28.0, 28.0}}, label: 'equipment.barbell'
+                                        StaticText, 0x10b3930c0, {{44.0, 52.5}, {52.0, 17.0}}, label: '세트 1 / 3'
+                                      Button, 0x10b392300, {{10.0, 73.5}, {142.0, 70.0}}, identifier: 'watch-session-input-card', label: '40.0, kg, ×, 8, 회'
+                                        StaticText, 0x10b37a940, {{108.0, 79.5}, {19.5, 41.0}}, label: '8'
+                                        Image, 0x10b37bd40, {{140.0, 78.0}, {7.0, 7.0}}, identifier: 'pencil', label: '편집'
+                                        StaticText, 0x10b37b980, {{18.0, 84.0}, {52.5, 32.0}}, label: '40.0'
+                                        StaticText, 0x10b37b5c0, {{76.5, 99.5}, {9.0, 18.0}}, label: '×'
+                                        StaticText, 0x10b37bac0, {{36.2, 116.0}, {16.0, 17.0}}, label: 'kg'
+                                        StaticText, 0x10b37af80, {{112.2, 120.5}, {11.0, 17.0}}, label: '회'
+                                      Button, 0x10b378140, {{10.0, 147.5}, {142.0, 44.0}}, identifier: 'watch-session-complete-set-button', label: '세트 완료', Selected
+                                        Image, 0x10b37be80, {{46.0, 163.0}, {13.0, 13.0}}, identifier: 'checkmark', label: '선택됨', Selected
+                                        StaticText, 0x10b37bc00, {{65.0, 159.8}, {53.0, 19.5}}, label: '세트 완료'
+                                      Image, 0x10b37abc0, {{66.5, 200.5}, {13.0, 12.0}}, identifier: 'heart.fill', label: '좋아요'
+                                      StaticText, 0x10b37b700, {{84.8, 197.5}, {12.5, 18.0}}, label: '--'
+              Other, 0x10b37b0c0, {{0.0, 0.0}, {162.0, 197.0}}
+                Other, 0x10b37ad00, {{0.0, 0.0}, {162.0, 197.0}}
+                  Other, 0x10b37aa80, {{0.0, 0.0}, {162.0, 197.0}}
+    Window (Main), 0x10b348f00, {{154.0, 33.5}, {6.0, 32.0}}
+      Other, 0x10b34b200, {{154.0, 33.5}, {6.0, 32.0}}, value: 2페이지(총 3페이지)
+    Window, 0x10b3ab5c0, {{0.0, 0.0}, {162.0, 197.0}}
+      StatusBar, 0x10b3aae40, {{0.0, 0.0}, {162.0, 28.0}}
+        Other, 0x10b3abe80, {{0.0, 0.0}, {162.0, 28.0}}
+        Other, 0x10b3aaf80, {{0.0, 0.0}, {162.0, 28.0}}
+Path to element:
+ →Application, 0x10b390f00, pid: 8772, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve.watchkitapp'
+  Output: {
+    Application, 0x10b3aa080, pid: 8772, label: 'DUNE'
+  }
+)

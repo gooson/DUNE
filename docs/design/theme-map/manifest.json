@@ -1745,6 +1745,35 @@
       }
     },
     {
+      "id": "red-breath-direction",
+      "name": "붉은 호흡",
+      "title": "Red Breath",
+      "file": "red-breath-direction.html",
+      "motif": "콘크리트 위의 결승선 리본, 바벨 원판, 밴드, 계단 스텐실",
+      "motion": "Today의 리본을 따라 주홍빛이 흐르고, Activity 원판의 중심에서 주홍빛이 퍼진다. Wellness 밴드의 색이 맥동하고 Life 계단에 페인트가 차오른다. 선택한 탭에서 계속 반복하고 동작 줄이기에서는 정지한다.",
+      "detail": "뱅크시의 거리 스텐실에서 영감을 받은 네 가지 상단 원화. iPhone 네 탭의 라이트·다크와 홈 화면 위젯 3종의 소형·중형, Watch 홈·전체 운동·운동 중의 40mm·46mm, DUNE 실행 컴플리케이션을 보여 주는 브라우저 시안.",
+      "colors": [
+        "#e9e3d8",
+        "#242421",
+        "#df422f"
+      ],
+      "implementation": {
+        "layout": "../layout-map/README.md#red-breath",
+        "actual_captures": "../phone-design-map/actual/red-breath-2026-12-12/index.html",
+        "status": "native-implemented-targeted-validation"
+      }
+    },
+    {
+      "id": "red-breath-artwork",
+      "name": "붉은 호흡 원화 5안",
+      "title": "Red Breath · Stencil artwork",
+      "file": "red-breath-artwork.html",
+      "detail": "결승선, 바벨, 계단, 자전거, 회복을 검은 스텐실과 주홍색으로 그린 원화 후보. 다섯 이미지를 같은 크기로 비교하고 각 원화를 열 수 있다.",
+      "implementation": {
+        "status": "artwork-proposal"
+      }
+    },
+    {
       "id": "home-screen-widgets",
       "name": "홈 화면 위젯",
       "title": "오늘의 초점 · 7일 흐름 · 오늘의 운동표",

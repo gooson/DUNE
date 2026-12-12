@@ -9,6 +9,14 @@ status: in-progress
 
 2026-12-12 [GymKit 운동 기구 연결](themes/dune-gym-equipment.html)은 iPhone·Watch 근접 감지와 저장된 운동의 출처 상태를 보여 주는 시안이다. [DUNE 화면 배치](../layout-map/gym-equipment-proposal.md)에서 앱 안내·기록 상세를 확인할 수 있다.
 
+2026-12-12 붉은 호흡을 앱 테마로 추가했다. 네 탭의 원화는 활성 탭에서 무음으로 반복하고, 상세 화면과 시트에는 현재 탭의 정지 원화를 표시한다. 위젯과 Watch의 홈·운동 목록도 정지 원화를 쓴다. [실제 화면과 검증 출처](../phone-design-map/actual/red-breath-2026-12-12/index.html)
+
+2026-12-12 [붉은 호흡 원화 5안](themes/red-breath-artwork.html)을 보존했다. 같은 콘크리트·검은 스텐실·주홍 팔레트로 결승선, 바벨, 계단, 자전거, 회복 장면을 비교한다.
+
+2026-12-12 붉은 호흡 시안에 [홈 화면 위젯](themes/red-breath-direction.html#widgets)과 [Apple Watch](themes/red-breath-direction.html#watch)를 추가했다. 위젯 세 종류의 소형·중형, Watch 홈·전체 운동·운동 중의 40mm·46mm 비율과 DUNE 실행 컴플리케이션을 볼 수 있다. [배치 기준](../layout-map/red-breath-widgets-watch.md)
+
+2026-12-12 [붉은 호흡 · Red Breath](themes/red-breath-direction.html)은 뱅크시의 거리 스텐실에서 영감을 받은 브라우저 시안이다. Today는 결승선 리본, Activity는 바벨 원판, Wellness는 벽을 보수하는 밴드, Life는 새로 그린 계단을 쓴다. 선택한 탭에서 각 장면의 주홍색이 계속 반복해서 움직이고, 동작 줄이기에서는 완성된 정지 원화를 보여준다. 점수 링은 라이트·다크에서 상태색을 유지한다. [4탭 레이아웃과 배열 기준](../layout-map/README.md#red-breath)
+
 2026-12-12 [운동 지표 기록 시안](themes/dune-workout-metric-recording.html)은 천국의 계단을 포함한 운동 8종을 Watch 진행·종료 및 iPhone 상세에서 비교한다. Watch 걸음에 따른 계단 층수 자동 추정, 계기판 값 수정, 기록 미수신·수신·전송 중 상태와 Watch 40mm·46mm 비율을 확인할 수 있다. [배치와 기록 계약](../layout-map/workout-metric-recording-proposal.md)
 
 2026-12-06 [최근 추가 화면 12종 시안](themes/dune-recent-screen-redesign.html)은 붉은 항적과 DUNE 기본 테마에서 화면별 표현 강도, 밝기, 글씨 크기와 주요 상태를 확인한다. [배치 및 검수 기준](../layout-map/recent-screen-redesign.md)에서 첨부 12장과의 대응을 확인할 수 있다. [12종 실제 앱 화면과 기기별 검증](../phone-design-map/actual/recent-screen-redesign-2026-12-07/index.html)

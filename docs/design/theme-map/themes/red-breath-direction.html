@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>붉은 호흡 · DUNE 테마 시안</title>
+<link rel="stylesheet" href="assets/red-breath/companion.css">
+<link rel="preload" as="image" href="assets/red-breath/artwork/lift.jpg">
+<link rel="preload" as="image" href="assets/red-breath/artwork/rest.jpg">
+<link rel="preload" as="image" href="assets/red-breath/artwork/next-step.jpg">
+<style>
+  :root {
+    color-scheme: light;
+    --board: #e9e3d8;
+    --paper: #f3ede2;
+    --ink: #24211e;
+    --muted: #645c53;
+    --line: #c4bbae;
+    --surface: #f9f5ec;
+    --red: #ba3026;
+    --spray: #df422f;
+    --lit: #f7f1e7;
+    --score-surface: #242421;
+    --score-muted: #d0c8bb;
+    --good: #b8d18c;
+    --fair: #eac170;
+    --chart: #696d56;
+    --track: #5a5a50;
+    --art-ink-filter: grayscale(1) sepia(.12);
+    --art-color-filter: url(#red-paint);
+    --art-fade: #eee5d4;
+    --display: "Arial Black", "Helvetica Neue", sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  }
+
+  :root[data-mode="dark"] {
+    color-scheme: dark;
+    --board: #1a1918;
+    --paper: #252321;
+    --ink: #f6eee3;
+    --muted: #c2b8ab;
+    --line: #595148;
+    --surface: #302c28;
+    --red: #ff7c6b;
+    --spray: #f64b37;
+    --score-surface: #151514;
+    --chart: #c3cd9f;
+    --art-ink-filter: grayscale(1) invert(1) brightness(.84);
+    --art-color-filter: url(#red-paint) invert(1) hue-rotate(180deg) brightness(.84);
+    --art-fade: #252321;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--board); color: var(--ink); }
+  main { width: min(100% - 48px, 1240px); margin-inline: auto; padding-bottom: 36px; }
+  button { color: inherit; font: inherit; cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    clip-path: inset(50%); overflow: hidden; white-space: nowrap;
+  }
+
+  .masthead {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 8px 24px; min-height: 76px; border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: baseline; gap: 14px; }
+  .brand strong { font: 900 22px/1 var(--display); letter-spacing: -.08em; }
+  .brand span { color: var(--muted); font-size: 13px; font-weight: 600; }
+  .mode { display: inline-flex; align-items: center; border: 1px solid var(--line); padding: 2px; border-radius: 30px; }
+  .mode button { min-height: 40px; border: 0; background: none; padding: 0 13px; font-size: 13px; font-weight: 650; }
+  .mode button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-radius: 30px; }
+
+  .gallery { display: grid; grid-template-columns: minmax(0, 1fr) 352px; gap: clamp(30px, 5vw, 84px); padding-top: 34px; }
+  .concept { min-width: 0; }
+  .intro { margin-bottom: 24px; }
+  .intro h1 { margin: 0 0 12px; font-size: clamp(38px, 5.6vw, 84px); line-height: 1.02; letter-spacing: -.085em; }
+  .intro p { margin: 0; color: var(--muted); line-height: 1.6; font-size: 15px; word-break: keep-all; }
+
+  .mural {
+    position: relative; overflow: hidden; isolation: isolate;
+    background: var(--art-fade);
+  }
+  .mural img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  }
+  .artwork-ink { filter: var(--art-ink-filter); }
+  .artwork-color {
+    filter: var(--art-color-filter);
+    animation: var(--art-motion) var(--art-duration) ease-in-out infinite alternate;
+  }
+  /* The ink layer holds the subject still while each scene reveals its own paint. */
+  .gallery[data-tab="today"] { --art-motion: ribbon-sweep; --art-duration: 2.15s; }
+  .gallery[data-tab="activity"] { --art-motion: plate-pulse; --art-duration: 1.35s; }
+  .gallery[data-tab="wellness"] { --art-motion: bandage-breath; --art-duration: 2.8s; }
+  .gallery[data-tab="life"] { --art-motion: paint-step; --art-duration: 1.9s; }
+  @keyframes ribbon-sweep {
+    from { clip-path: polygon(0 0, 27% 0, 55% 100%, 0 100%); }
+    to { clip-path: polygon(0 0, 100% 0, 113% 100%, 0 100%); }
+  }
+  @keyframes plate-pulse {
+    from { clip-path: circle(7% at var(--plate-center, 49% 29%)); }
+    to { clip-path: circle(46% at var(--plate-center, 49% 29%)); }
+  }
+  @keyframes bandage-breath {
+    from { opacity: .27; }
+    to { opacity: 1; }
+  }
+  @keyframes paint-step {
+    from { clip-path: inset(0 var(--step-edge, 27%) 0 0); }
+    to { clip-path: inset(0); }
+  }
+  .poster { margin: 0; }
+  .poster .mural {
+    aspect-ratio: 5 / 2; border: 1px solid var(--line);
+    box-shadow: 8px 9px 0 color-mix(in srgb, var(--ink) 9%, transparent);
+  }
+  .poster figcaption { margin-top: 20px; font-size: 15px; font-weight: 750; }
+
+  .direction {
+    margin-top: 13px; padding-top: 13px; border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 24px;
+  }
+  .direction p { margin: 0; font-size: 13px; line-height: 1.7; color: var(--muted); word-break: keep-all; }
+  .swatches { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .swatches li { display: flex; align-items: center; gap: 5px; color: var(--muted); font-size: 12px; }
+  .swatches i { width: 12px; height: 12px; border: 1px solid var(--line); background: var(--swatch); border-radius: 100%; }
+
+  .preview { min-width: 0; align-self: start; }
+  .preview > h2 { margin: 0 0 12px; font-size: 12px; color: var(--muted); font-weight: 700; }
+  .phone {
+    position: relative; isolation: isolate; background: var(--paper);
+    border-radius: 34px; overflow: hidden; border: 1px solid var(--line);
+    box-shadow: 0 20px 42px #0b070322;
+  }
+  .phone .mural { position: absolute; inset: 0 0 auto; height: 204px; z-index: -1; }
+  .phone .mural img { object-position: var(--art-position, 94% center); }
+  .phone .mural::after {
+    content: ""; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(180deg, var(--art-fade) 6%, transparent 24%),
+                linear-gradient(0deg, var(--paper) 0%, transparent 35%),
+                linear-gradient(90deg, var(--art-fade) 4%, color-mix(in srgb, var(--art-fade) 68%, transparent) 43%, transparent 81%);
+  }
+  .gallery[data-tab="today"] .phone { --art-position: 66% center; }
+  .gallery[data-tab="activity"] .phone { --art-position: 61% center; --plate-center: 42% 29%; }
+  .gallery[data-tab="wellness"] .phone { --art-position: 65% center; }
+  .gallery[data-tab="life"] .phone { --art-position: 100% center; --step-edge: 37%; }
+  .status-bar { display: flex; justify-content: space-between; align-items: center; padding: 15px 21px 0; font-size: 12px; font-weight: 750; }
+  .device-status { display: flex; gap: 6px; align-items: center; }
+  .signal {
+    display: inline-block; width: 12px; height: 8px; background: currentColor;
+    clip-path: polygon(0 70%, 18% 70%, 18% 51%, 35% 51%, 35% 31%, 52% 31%, 52% 16%, 70% 16%, 70% 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .battery { position: relative; display: inline-block; width: 16px; height: 8px; border: 1px solid; border-radius: 2px; }
+  .battery::before { content: ""; position: absolute; inset: 1px; border-radius: 1px; background: currentColor; }
+  .battery::after { content: ""; position: absolute; top: 2px; right: -3px; width: 1px; height: 2px; background: currentColor; }
+  .screen-heading { min-height: 143px; padding: 54px 17px 20px; }
+  .screen-heading p { margin: 0 0 5px; color: var(--muted); font-size: 11px; font-weight: 720; }
+  .screen-heading h3 {
+    margin: 0; width: fit-content; font: 900 clamp(31px, 8vw, 43px)/.95 var(--display);
+    letter-spacing: -.095em; text-shadow: 0 0 4px var(--art-fade), 0 1px 10px var(--art-fade);
+  }
+  .content { padding: 0 13px 12px; min-height: 342px; }
+  .score-card {
+    display: grid; gap: 12px; padding: 13px; border-radius: 20px;
+    background: var(--score-surface); color: var(--lit); border: 1px solid #606055;
+  }
+  .score-top { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 14px; align-items: center; }
+  .ring {
+    width: 80px; height: 80px; display: grid; place-items: center; border-radius: 50%;
+    background: conic-gradient(var(--status, var(--good)) var(--percent), var(--track) 0);
+  }
+  .ring::before {
+    grid-area: 1 / 1; content: ""; width: 68px; height: 68px; border-radius: 50%;
+    background: var(--score-surface);
+  }
+  .ring span { grid-area: 1 / 1; z-index: 1; font: 900 25px/1 var(--display); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+  .score-copy h4, .trend-head h4 { color: var(--score-muted); font-size: 11px; margin: 0 0 4px; font-weight: 650; }
+  .score-copy strong { font-size: 16px; letter-spacing: -.045em; color: var(--status, var(--good)); }
+  .score-copy p { font-size: 12px; margin: 4px 0 0; line-height: 1.45; color: var(--score-muted); word-break: keep-all; }
+  .trend { border-top: 1px solid #55544d; padding-top: 10px; }
+  .trend-head { display: flex; gap: 10px; justify-content: space-between; align-items: baseline; }
+  .trend-head span { color: var(--score-muted); font-size: 10px; }
+  .trend-bars { height: 29px; display: grid; grid-template-columns: repeat(7, 1fr); align-items: end; gap: 6px; margin-top: 4px; }
+  .trend-bars i { height: var(--bar); background: #737568; border-radius: 2px 2px 0 0; }
+  .trend-bars i:last-child { background: var(--status, var(--good)); }
+  .trend-days { display: flex; justify-content: space-between; color: var(--score-muted); margin-top: 5px; font-size: 10px; }
+
+  .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+  .metric, .secondary { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  .metric { padding: 9px 10px; display: grid; gap: 3px; min-width: 0; }
+  .metric span { color: var(--muted); font-size: 11px; }
+  .metric strong { font-size: 16px; font-weight: 730; letter-spacing: -.045em; }
+  .secondary { margin-top: 8px; padding: 10px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px; align-items: center; }
+  .secondary h4 { margin: 0; font-size: 12px; min-width: 0; }
+  .secondary p { grid-row: 2; margin: 0; font-size: 11px; color: var(--muted); line-height: 1.4; }
+  .secondary mark { grid-column: 2; grid-row: 1 / 3; background: none; color: var(--chart); font-size: 12px; font-weight: 740; }
+
+  .phone-nav {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0;
+    padding: 3px 8px 12px; background: var(--surface); border-top: 1px solid var(--line);
+  }
+  .phone-nav button {
+    display: grid; align-content: center; justify-items: center; gap: 3px; min-height: 46px;
+    border: 0; background: none; color: var(--muted); font-size: 10px; font-weight: 660;
+  }
+  .phone-nav svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .phone-nav button[aria-pressed="true"] { color: var(--red); font-weight: 850; }
+  .home-indicator {
+    position: absolute; inset: auto 0 5px; width: 29%; height: 3px; margin-inline: auto;
+    border-radius: 4px; background: var(--ink); pointer-events: none;
+  }
+
+  @media (max-width: 950px) {
+    .gallery { grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; }
+  }
+  @media (max-width: 690px) {
+    main { width: min(100% - 28px, 520px); }
+    .masthead { padding-block: 10px; min-height: 0; }
+    .gallery { grid-template-columns: minmax(0, 1fr); gap: 26px; padding-top: 22px; }
+    .intro { margin-bottom: 16px; }
+    .intro p { font-size: 13px; }
+    .poster figcaption { margin-top: 14px; }
+    .direction { margin-top: 18px; padding-top: 12px; gap: 8px; }
+    .preview { width: min(100%, 365px); justify-self: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .artwork-color { animation: none; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="red-paint" color-interpolation-filters="sRGB">
+      <!-- The alpha row isolates red paint from the neutral plaster and ink. -->
+      <feColorMatrix type="matrix" values="1 0 0 0 0   0 1 0 0 0   0 0 1 0 0   5 -5 0 0 -.7"/>
+    </filter>
+  </defs>
+</svg>
+<main id="red-breath">
+  <header class="masthead">
+    <div class="brand"><strong>DUNE</strong><span>테마 시안</span></div>
+    <div class="mode" role="group" aria-label="화면 밝기">
+      <button type="button" data-mode="light" aria-pressed="true">밝게</button>
+      <button type="button" data-mode="dark" aria-pressed="false">어둡게</button>
+    </div>
+  </header>
+
+  <nav class="surface-nav" aria-label="미리볼 화면">
+    <a href="#iphone" aria-current="page">iPhone</a>
+    <a href="#widgets">홈 화면 위젯</a>
+    <a href="#watch">Apple Watch</a>
+  </nav>
+
+  <div class="gallery" id="iphone" data-surface data-tab="today">
+    <section class="concept" aria-labelledby="theme-title">
+      <div class="intro">
+        <h1 id="theme-title">붉은 호흡</h1>
+        <p>뱅크시의 거리 스텐실에서 영감을 받은 DUNE 테마.</p>
+      </div>
+      <figure class="poster">
+        <div class="mural">
+          <img class="artwork-ink" id="poster-artwork" src="assets/red-breath/artwork/finish-line.jpg" alt="붉은 결승선 리본을 끊으며 뛰어오르는 러너">
+          <img class="artwork-color" src="assets/red-breath/artwork/finish-line.jpg" alt="" aria-hidden="true">
+        </div>
+        <figcaption id="artwork-title">Today · 나만의 결승선</figcaption>
+      </figure>
+      <div class="direction">
+        <ul class="swatches" aria-label="테마 색">
+          <li><i style="--swatch:#e9e3d8" aria-hidden="true"></i>콘크리트</li>
+          <li><i style="--swatch:#242421" aria-hidden="true"></i>검은 잉크</li>
+          <li><i style="--swatch:#df422f" aria-hidden="true"></i>주홍</li>
+        </ul>
+        <p id="artwork-motion">결승선 리본을 따라 주홍빛이 흐릅니다.</p>
+      </div>
+    </section>
+
+    <section class="preview" aria-labelledby="preview-title">
+      <h2 id="preview-title">iPhone 미리보기 · 예시 데이터</h2>
+      <div class="phone" id="phone">
+        <div class="mural" aria-hidden="true">
+          <img class="artwork-ink" src="assets/red-breath/artwork/finish-line.jpg" alt="">
+          <img class="artwork-color" src="assets/red-breath/artwork/finish-line.jpg" alt="">
+        </div>
+        <div class="status-bar" aria-hidden="true"><span>9:41</span><span class="device-status"><i class="signal"></i><i class="battery"></i></span></div>
+        <div id="screen">
+          <div class="screen-heading"><p id="screen-date">12월 12일 토요일</p><h3 id="screen-title">TODAY</h3></div>
+          <div class="content">
+            <section class="score-card" aria-labelledby="score-label">
+              <div class="score-top">
+                <div class="ring" id="ring" style="--percent:82%"><span id="score">82</span></div>
+                <div class="score-copy">
+                  <h4 id="score-label">컨디션</h4>
+                  <strong id="score-state">평소보다 높음</strong>
+                  <p id="score-note">HRV가 최근 기준보다 높아요.</p>
+                </div>
+              </div>
+              <div class="trend">
+                <div class="trend-head"><h4 id="trend-name">컨디션 추세</h4><span>최근 7일</span></div>
+                <div class="trend-bars" id="trend-bars" role="img" aria-label="최근 7일 컨디션 추세 68, 74, 70, 77, 72, 79, 82점">
+                  <i style="--bar:68%"></i><i style="--bar:74%"></i><i style="--bar:70%"></i><i style="--bar:77%"></i><i style="--bar:72%"></i><i style="--bar:79%"></i><i style="--bar:82%"></i>
+                </div>
+                <div class="trend-days" aria-hidden="true"><span>12.06</span><span>12.12</span></div>
+              </div>
+            </section>
+            <div class="metrics">
+              <div class="metric"><span>심박 변이도</span><strong>62 ms</strong></div>
+              <div class="metric"><span>안정 시 심박수</span><strong>54 bpm</strong></div>
+            </div>
+            <section class="secondary">
+              <h4 id="secondary-title">오늘의 활동</h4><p id="secondary-note">오전 7:42 · 야외 달리기</p><mark id="secondary-value">4.2 km</mark>
+            </section>
+          </div>
+        </div>
+        <nav class="phone-nav" aria-label="DUNE 탭 미리보기">
+          <button type="button" data-screen="today" aria-controls="screen" aria-pressed="true">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16.5 3.9 10.6C-.9 5.8 6.2 1.4 10 6c3.8-4.6 10.9-.2 6.1 4.6Z"/></svg>
+            <span>Today</span>
+          </button>
+          <button type="button" data-screen="activity" aria-controls="screen" aria-pressed="false">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10.5 2.3c.7 4.6 5.4 5.9 5.4 10.2a5.9 5.9 0 0 1-11.8 0c0-2.3 1.4-4 2.6-5.1-.1 1.7.5 2.5 1.5 3.1-.2-3.2 1.9-4.9 2.3-8.2Z"/></svg>
+            <span>Activity</span>
+          </button>
+          <button type="button" data-screen="wellness" aria-controls="screen" aria-pressed="false">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 3.5C9 3.1 4.1 6.3 4.7 11.3c.3 2.3 2.2 3.8 4.4 3.7 5.3-.2 7.1-5.8 7.5-11.5ZM3.4 17.2l8.5-8.5"/></svg>
+            <span>Wellness</span>
+          </button>
+          <button type="button" data-screen="life" aria-controls="screen" aria-pressed="false">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 5 1.5 1.5L7 4m-4 9 1.5 1.5L7 12m3-6.5h7m-7 8h7"/></svg>
+            <span>Life</span>
+          </button>
+        </nav>
+        <i class="home-indicator" aria-hidden="true"></i>
+      </div>
+      <span id="preview-status" class="sr-only" role="status"></span>
+    </section>
+  </div>
+
+  <section class="companion widgets" id="widgets" data-surface data-size="medium" aria-labelledby="widget-title" hidden>
+    <header class="companion-head">
+      <div><h1 id="widget-title">홈 화면 위젯</h1><p>붉은 호흡 · 예시 데이터</p></div>
+      <div class="mode" role="group" aria-label="위젯 크기">
+        <button type="button" data-size="small" aria-pressed="false">소형</button>
+        <button type="button" data-size="medium" aria-pressed="true">중형</button>
+      </div>
+    </header>
+
+    <div class="widget-grid">
+      <figure class="widget-demo">
+        <figcaption>오늘의 초점</figcaption>
+        <div class="tile tile-focus">
+          <div class="tile-focus-layout">
+            <div class="tile-primary">
+              <small>12월 12일 토요일</small><h2>운동 준비도</h2>
+              <strong class="tile-number">76</strong><span>보통</span>
+            </div>
+            <dl class="tile-aside">
+              <div><dt>컨디션</dt><dd>82</dd></div>
+              <div><dt>웰니스</dt><dd>86</dd></div>
+            </dl>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="widget-demo">
+        <figcaption>7일 흐름</figcaption>
+        <div class="tile tile-flow">
+          <header><h2>컨디션</h2><small><span class="wide-date">12월 6–12일</span><span class="short-date">12.06–12.12</span></small></header>
+          <div class="tile-value"><strong class="tile-number">82</strong><span aria-label="어제보다 3점 높음">+3점</span></div>
+          <div class="trend-bars" role="img" aria-label="최근 7일 컨디션 68, 74, 70, 77, 72, 79, 82점">
+            <i style="--bar:68%"></i><i style="--bar:74%"></i><i style="--bar:70%"></i><i style="--bar:77%"></i><i style="--bar:72%"></i><i style="--bar:79%"></i><i style="--bar:82%"></i>
+          </div>
+          <div class="tile-days" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+        </div>
+      </figure>
+
+      <figure class="widget-demo">
+        <figcaption>오늘의 운동표</figcaption>
+        <div class="tile tile-plan">
+          <div class="tile-plan-date"><small class="wide-date">12월</small><strong>12</strong><small class="wide-date">토요일</small><small class="short-date">12월 12일</small></div>
+          <div class="tile-plan-detail">
+            <h2>오늘의 운동표</h2><strong>하체 근력</strong><p>스쿼트</p><small>4종목</small>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="companion watch-panel" id="watch" data-surface data-size="46" aria-labelledby="watch-title" hidden>
+    <header class="companion-head">
+      <div><h1 id="watch-title">Apple Watch</h1><p>붉은 호흡 · 예시 데이터</p></div>
+      <div class="mode" role="group" aria-label="Watch 크기">
+        <button type="button" data-size="40" aria-pressed="false">40mm</button>
+        <button type="button" data-size="46" aria-pressed="true">46mm</button>
+      </div>
+    </header>
+
+    <div class="watch-grid">
+      <figure class="watch-demo">
+        <figcaption>홈</figcaption>
+        <div class="watch-case">
+          <div class="watch-screen watch-mural">
+            <div class="watch-content">
+              <div class="watch-status"><span>9:41</span><span aria-hidden="true">⚙</span></div>
+              <h2>DUNE</h2><small>최근</small>
+              <div class="watch-option"><h3>스쿼트</h3><small>3세트 · 8회 · 40.0 kg</small></div>
+              <p class="watch-action"><span aria-hidden="true">▶ </span>시작</p>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="watch-demo">
+        <figcaption>전체 운동</figcaption>
+        <div class="watch-case">
+          <div class="watch-screen watch-mural">
+            <div class="watch-content">
+              <div class="watch-status"><span aria-hidden="true">‹</span><span>9:41</span></div>
+              <h2>전체 운동</h2>
+              <p class="watch-option watch-search">검색</p>
+              <small>최근</small>
+              <div class="watch-option"><h3>스쿼트</h3><small>하체 · 근력</small></div>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="watch-demo">
+        <figcaption>운동 중</figcaption>
+        <div class="watch-case">
+          <div class="watch-screen watch-workout">
+            <div class="watch-content">
+              <div class="watch-status right">9:41</div>
+              <h2>스쿼트</h2><small>세트 1 / 3</small>
+              <div class="watch-set">
+                <span><strong>40.0</strong><small>kg</small></span><span aria-hidden="true">×</span><span><strong>8</strong><small>회</small></span>
+              </div>
+              <p class="watch-action"><span aria-hidden="true">✓ </span>세트 완료</p>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="watch-demo">
+        <figcaption>DUNE 실행 컴플리케이션</figcaption>
+        <div class="launchers">
+          <span class="launcher launcher-round" role="img" aria-label="원형 · DUNE 열기"><i class="launcher-mark"></i></span>
+          <span class="launcher launcher-corner" role="img" aria-label="모서리 · DUNE 열기"><i class="launcher-mark"></i></span>
+          <span class="launcher launcher-rectangle" role="img" aria-label="직사각형 · DUNE 열기"><i class="launcher-mark"></i>DUNE</span>
+          <span class="launcher launcher-inline" role="img" aria-label="인라인 · DUNE 열기"><i class="launcher-mark"></i>DUNE</span>
+        </div>
+      </figure>
+    </div>
+  </section>
+</main>
+<script>
+  const previewData = {
+    today: {
+      artwork: "finish-line", artworkTitle: "나만의 결승선",
+      artworkAlt: "붉은 결승선 리본을 끊으며 뛰어오르는 러너",
+      artworkMotion: "결승선 리본을 따라 주홍빛이 흐릅니다.",
+      date: "12월 12일 토요일", label: "컨디션", score: "82", percent: 82,
+      state: "평소보다 높음", note: "HRV가 최근 기준보다 높아요.", tone: "good",
+      trend: "컨디션 추세", values: [68, 74, 70, 77, 72, 79, 82], max: 100, unit: "점",
+      metrics: ["심박 변이도", "62 ms", "안정 시 심박수", "54 bpm"],
+      secondary: ["오늘의 활동", "오전 7:42 · 야외 달리기", "4.2 km"],
+    },
+    activity: {
+      artwork: "lift", artworkTitle: "벽을 들어 올리다",
+      artworkAlt: "붉은 원판이 달린 바벨로 스쿼트하는 사람",
+      artworkMotion: "바벨 원판 중심에서 주홍빛이 퍼졌다 돌아옵니다.",
+      date: "12월 7일–13일", label: "운동 준비도", score: "76", percent: 76,
+      state: "보통", note: "어제 하체 운동이 기록됐어요.", tone: "fair",
+      trend: "운동 준비도 추세", values: [65, 72, 64, 77, 83, 79, 76], max: 100, unit: "점",
+      metrics: ["이번 주 운동", "3회", "총 운동 시간", "2시간 16분"],
+      secondary: ["최근 운동", "어제 · 하체 근력", "48분"],
+    },
+    wellness: {
+      artwork: "rest", artworkTitle: "벽을 치료하는 날",
+      artworkAlt: "갈라진 콘크리트 벽에 붉은 밴드를 붙이는 러너",
+      artworkMotion: "밴드의 주홍빛이 호흡하듯 짙어졌다 옅어집니다.",
+      date: "12월 12일 토요일", label: "웰니스 점수", score: "86", percent: 86,
+      state: "평소보다 높음", note: "수면 시간이 최근 평균보다 길어요.", tone: "good",
+      trend: "수면 시간", values: [6, 7, 6.5, 7.5, 7, 7, 7.6], max: 9, unit: "시간",
+      metrics: ["어젯밤 수면", "7시간 36분", "수면 점수", "88"],
+      secondary: ["최근 체중", "12월 11일 오전 기록", "71.2 kg"],
+    },
+    life: {
+      artwork: "next-step", artworkTitle: "다음 칸을 그리다",
+      artworkAlt: "벽 위에 주홍색으로 다음 계단을 그리는 사람",
+      artworkMotion: "마지막 계단을 따라 주홍색이 차오릅니다.",
+      date: "12월 12일 토요일", label: "오늘의 습관", score: "3/5", percent: 60,
+      state: "3개 완료", note: "오늘 습관 2개가 남았어요.", tone: "good",
+      trend: "완료한 습관", values: [4, 3, 4, 2, 5, 4, 3], max: 5, unit: "개",
+      metrics: ["오늘 완료", "3개", "이번 주 활동일", "6일"],
+      secondary: ["다음 습관", "저녁 스트레칭", "10분"],
+    },
+  };
+
+  const root = document.documentElement;
+  const iphone = document.getElementById("iphone");
+  const phone = document.getElementById("phone");
+  const artworkImages = [...iphone.querySelectorAll(".mural img")];
+  const posterArtwork = document.getElementById("poster-artwork");
+  const modeButtons = [...document.querySelectorAll("button[data-mode]")];
+  const tabButtons = [...document.querySelectorAll("button[data-screen]")];
+  const surfaces = [...document.querySelectorAll("[data-surface]")];
+  const surfaceLinks = [...document.querySelectorAll(".surface-nav a")];
+
+  function selectSurface() {
+    const requested = location.hash.slice(1);
+    const selected = surfaces.find(surface => surface.id === requested) ?? surfaces[0];
+    for (const surface of surfaces) {
+      surface.hidden = selected !== surface;
+    }
+    for (const link of surfaceLinks) {
+      if (link.hash === "#" + selected.id) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    }
+  }
+
+  for (const surface of surfaces) {
+    const sizeButtons = [...surface.querySelectorAll("button[data-size]")];
+    for (const button of sizeButtons) {
+      button.addEventListener("click", () => {
+        surface.dataset.size = button.dataset.size;
+        for (const option of sizeButtons) {
+          option.setAttribute("aria-pressed", String(option === button));
+        }
+      });
+    }
+  }
+
+  function selectMode(mode) {
+    root.dataset.mode = mode;
+    for (const button of modeButtons) {
+      button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
+    }
+  }
+
+  function setText(id, text) {
+    document.getElementById(id).textContent = text;
+  }
+
+  function selectScreen(key) {
+    const screen = previewData[key];
+    const tabName = key[0].toUpperCase() + key.slice(1);
+    iphone.dataset.tab = key;
+    for (const image of artworkImages) {
+      image.src = "assets/red-breath/artwork/" + screen.artwork + ".jpg";
+    }
+    posterArtwork.alt = screen.artworkAlt;
+    setText("artwork-title", tabName + " · " + screen.artworkTitle);
+    setText("artwork-motion", screen.artworkMotion);
+    phone.style.setProperty("--status", "var(--" + screen.tone + ")");
+    document.getElementById("ring").style.setProperty("--percent", screen.percent + "%");
+    setText("screen-title", key.toUpperCase());
+    setText("screen-date", screen.date);
+    setText("score", screen.score);
+    setText("score-label", screen.label);
+    setText("score-state", screen.state);
+    setText("score-note", screen.note);
+    setText("trend-name", screen.trend);
+    const trend = document.getElementById("trend-bars");
+    trend.setAttribute("aria-label", "최근 7일 " + screen.trend + " " + screen.values.join(", ") + " " + screen.unit);
+    const bars = [...trend.children];
+    bars.forEach((bar, index) => {
+      bar.style.setProperty("--bar", (100 * screen.values[index] / screen.max) + "%");
+    });
+    const metricText = [...document.querySelectorAll(".metric > *")];
+    metricText.forEach((element, index) => {
+      element.textContent = screen.metrics[index];
+    });
+    ["secondary-title", "secondary-note", "secondary-value"].forEach((id, index) => {
+      setText(id, screen.secondary[index]);
+    });
+    for (const button of tabButtons) {
+      button.setAttribute("aria-pressed", String(button.dataset.screen === key));
+    }
+    setText("preview-status", tabName + " · " + screen.artworkTitle);
+  }
+
+  for (const button of modeButtons) {
+    button.addEventListener("click", () => selectMode(button.dataset.mode));
+  }
+  for (const button of tabButtons) {
+    button.addEventListener("click", () => selectScreen(button.dataset.screen));
+  }
+  window.addEventListener("hashchange", selectSurface);
+  selectSurface();
+</script>
+</body>
+</html>

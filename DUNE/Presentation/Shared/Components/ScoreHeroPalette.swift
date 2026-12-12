@@ -24,6 +24,7 @@ struct ScoreHeroPalette {
         case .patisserie: Color("PatisserieHero")
         case .crimsonWake: Color("CrimsonWakeHero")
         case .quietHand: Color("QuietHandHero")
+        case .redBreath: Color("RedBreathHero")
         }
     }
     var track: Color {
@@ -45,6 +46,7 @@ struct ScoreHeroPalette {
         case .patisserie: Color("PatisserieShadow")
         case .crimsonWake: Color("CrimsonWakeShadow")
         case .quietHand: Color("QuietHandShadow")
+        case .redBreath: Color("RedBreathShadow")
         }
     }
     var gold: Color { edition?.highlight ?? (isDesert ? Color(red: 0.886, green: 0.718, blue: 0.380) : theme.accentColor) }
@@ -104,7 +106,7 @@ struct ScoreHeroPalette {
         case .contourAtlas: Color(red: 0.953, green: 0.973, blue: 0.914)
         case .waterLilies: Color(red: 1, green: 0.965, blue: 0.984)
         case .patisserie: Color(red: 1, green: 0.945, blue: 0.867)
-        case .crimsonWake, .quietHand: Color(red: 0.969, green: 0.957, blue: 0.937)
+        case .crimsonWake, .quietHand, .redBreath: Color(red: 0.969, green: 0.957, blue: 0.937)
         }
     }
 
