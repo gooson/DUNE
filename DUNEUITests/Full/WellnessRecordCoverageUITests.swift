@@ -45,6 +45,17 @@ final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
         launchApp(with: configuration)
     }
 
+    private func revealBodyAgeCard(_ link: XCUIElement) {
+        let visibleBottom = app.frame.maxY - 84
+        if link.frame.maxY > visibleBottom {
+            let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.72))
+            let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.52))
+            start.press(forDuration: 0.08, thenDragTo: end)
+        }
+        XCTAssertTrue(link.isHittable)
+        XCTAssertLessThanOrEqual(link.frame.maxY, visibleBottom)
+    }
+
     private func assertAgeLabel(
         _ identifier: String,
         contains text: String,
@@ -146,6 +157,7 @@ final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
     func testBodyAgeBetaShowsBothAgesInEntryAndDetail() {
         launchBodyAgeFixture("ready")
         let link = coverageLink()
+        revealBodyAgeCard(link)
         assertAgeLabel("wellness-body-age-entry-beta", contains: "Beta", within: link)
         assertAgeLabel("wellness-body-age-entry-estimate", contains: "38", within: link)
         assertAgeLabel("wellness-body-age-entry-chronological", contains: "40", within: link)
@@ -168,6 +180,7 @@ final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
     func testBodyAgeBetaShowsKnownAgeAndEvidenceWithoutAnEstimate() {
         launchBodyAgeFixture("sparse")
         let link = coverageLink()
+        revealBodyAgeCard(link)
         assertAgeLabel("wellness-body-age-entry-beta", contains: "Beta", within: link)
         assertAgeLabel("wellness-body-age-entry-chronological", contains: "40", within: link)
         XCTAssertFalse(element("wellness-body-age-entry-estimate").exists)
