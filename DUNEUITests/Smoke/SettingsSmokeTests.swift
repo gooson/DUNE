@@ -532,7 +532,7 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         if captureDuo {
             VisualAudit.capture("FOLD:closed S05 featured release card")
             VisualAudit.capture("FOLD:openFlat S05 featured release card")
-            reassertDuoOpenLandscapeIfNeeded()
+            // Audit the native display transition without a separate orientation change.
         }
         VisualAudit.capture("S05 featured release card")
         feature.auditTap()
@@ -545,6 +545,11 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         VisualAudit.capture("S06 featured artwork hero")
         if captureDuo {
             VisualAudit.capture("FOLD:closed S06 featured artwork hero")
+            guard app.scrollToHittableElementIfNeeded(heroID, maxSwipes: 4) else {
+                VisualAudit.capture("S06 refolded artwork not hittable")
+                XCTFail("The artwork must remain tappable after the cover display takes over")
+                return
+            }
         }
 
         app.buttons[heroID].firstMatch.auditTap()
