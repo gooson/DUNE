@@ -72,7 +72,8 @@ def main() -> int:
     env["DUNE_UI_WATCHDOG_ACTIVE"] = "1"
     env.setdefault("DUNE_SIM_TEST_LOCK_WAIT_SECONDS", "60")
     lock_fds = (env.get("DUNE_SIM_TEST_LOCK_FD"),
-                env.get("DUNE_SIM_TEST_WORKTREE_LOCK_FD"))
+                env.get("DUNE_SIM_TEST_WORKTREE_LOCK_FD"),
+                env.get("DUNE_SIM_TEST_SLOT_LOCK_FD"))
     pass_fds = tuple(dict.fromkeys(
         int(fd) for fd in lock_fds if fd and fd.isdecimal()
     ))
