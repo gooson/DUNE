@@ -7,8 +7,7 @@ struct LifeIntakeSection: View {
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var store = IntakePhoneStore.shared
-    @State private var isPresenting = false
-    @State private var page: Page = .history
+    @State private var page: Page?
     @State private var addFromHistory = false
     @State private var kind: IntakeKind = .water
     @State private var amountInput = ""
@@ -18,14 +17,17 @@ struct LifeIntakeSection: View {
     @State private var caffeineLimitInput = ""
     @State private var includedIDs = Set<UUID>()
     @State private var feedback: String?
+    @State private var feedbackUndoToken: UUID?
     @State private var errorMessage: String?
     @State private var recordToDelete: IntakeRecord?
 
-    private enum Page {
+    private enum Page: Identifiable {
         case history
         case form(UUID?)
         case goals
         case compare(UUID)
+
+        var id: String { "intake-sheet" }
     }
 
     private var dayRecords: [IntakeRecord] {
@@ -62,10 +64,15 @@ struct LifeIntakeSection: View {
                     .font(.headline)
                     .accessibilityAddTraits(.isHeader)
                 Spacer(minLength: 0)
-                Button("Goals & limit") { openGoals() }
-                    .font(.subheadline.weight(.semibold))
-                    .frame(minHeight: 44)
-                    .accessibilityIdentifier("life-intake-goals")
+                Button {
+                    openGoals()
+                } label: {
+                    Text("Goals & limit")
+                        .font(.subheadline.weight(.semibold))
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .accessibilityIdentifier("life-intake-goals")
             }
 
             if dynamicTypeSize.isAccessibilitySize {
@@ -132,20 +139,20 @@ struct LifeIntakeSection: View {
         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.lg))
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("life-intake-summary")
-        .sheet(isPresented: $isPresenting) {
+        .sheet(item: $page) { currentPage in
             NavigationStack {
-                sheetContent
-                    .englishNavigationTitle(navigationTitle)
+                sheetContent(currentPage)
+                    .englishNavigationTitle(navigationTitle(currentPage))
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
-                            if canReturnToHistory {
+                            if canReturnToHistory(from: currentPage) {
                                 Button("Back") {
                                     errorMessage = nil
                                     page = .history
                                 }
                             } else {
-                                Button("Close") { isPresenting = false }
+                                Button("Close") { page = nil }
                             }
                         }
                     }
@@ -158,7 +165,7 @@ struct LifeIntakeSection: View {
                     guard let record = recordToDelete else { return }
                     do {
                         try store.delete(id: record.id)
-                        feedback = String(localized: "Intake deleted")
+                        setFeedback(String(localized: "Intake deleted"))
                         errorMessage = nil
                         page = .history
                     } catch {
@@ -256,7 +263,7 @@ struct LifeIntakeSection: View {
     }
 
     @ViewBuilder
-    private var sheetContent: some View {
+    private func sheetContent(_ page: Page) -> some View {
         switch page {
         case .history:
             historyPage
@@ -269,7 +276,7 @@ struct LifeIntakeSection: View {
         }
     }
 
-    private var canReturnToHistory: Bool {
+    private func canReturnToHistory(from page: Page) -> Bool {
         switch page {
         case .form(let id): id != nil || addFromHistory
         case .compare: true
@@ -277,7 +284,7 @@ struct LifeIntakeSection: View {
         }
     }
 
-    private var navigationTitle: String {
+    private func navigationTitle(_ page: Page) -> String {
         switch page {
         case .history: "Intake history"
         case .form(let id): id == nil ? "Add intake" : "Edit intake"
@@ -355,7 +362,7 @@ struct LifeIntakeSection: View {
                 }
                 .font(.subheadline.weight(.semibold))
                 HStack(spacing: DS.Spacing.xs) {
-                    Text(record.source == .watch ? String(localized: "Apple Watch") : String(localized: "iPhone"))
+                    Text(sourceName(record.source))
                     if record.inclusion == .pending {
                         Text("· Pending comparison")
                     } else if record.inclusion == .excluded {
@@ -378,6 +385,14 @@ struct LifeIntakeSection: View {
             Text(record.consumedAt, format: .dateTime.hour().minute())
                 .monospacedDigit()
             Text(record.kind == .water ? String(localized: "Water") : String(localized: "Caffeine"))
+        }
+    }
+
+    private func sourceName(_ source: IntakeSource) -> String {
+        switch source {
+        case .phone: String(localized: "iPhone")
+        case .tablet: String(localized: "iPad")
+        case .watch: String(localized: "Apple Watch")
         }
     }
 
@@ -520,7 +535,7 @@ struct LifeIntakeSection: View {
                     Button("Apply to totals") {
                         do {
                             try store.resolve(pair, include: includedIDs)
-                            feedback = String(localized: "Totals updated")
+                            setFeedback(String(localized: "Totals updated"))
                             errorMessage = nil
                             page = .history
                         } catch {
@@ -554,7 +569,7 @@ struct LifeIntakeSection: View {
                 Text(record.consumedAt, format: .dateTime.month().day().hour().minute())
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                Text(record.source == .watch ? String(localized: "Apple Watch") : String(localized: "iPhone"))
+                Text(sourceName(record.source))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -570,11 +585,11 @@ struct LifeIntakeSection: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 Spacer(minLength: 0)
-                if store.canUndo {
+                if let feedbackUndoToken, feedbackUndoToken == store.undoToken {
                     Button("Undo") {
                         do {
-                            try store.undoLastChange()
-                            self.feedback = String(localized: "Change undone")
+                            try store.undoLastChange(token: feedbackUndoToken)
+                            setFeedback(String(localized: "Change undone"))
                             errorMessage = nil
                         } catch {
                             errorMessage = String(localized: "Could not undo change.")
@@ -584,12 +599,17 @@ struct LifeIntakeSection: View {
                 }
             }
         }
-        if let errorMessage, !isPresenting {
+        if let errorMessage, page == nil {
             Text(errorMessage)
                 .font(.caption)
                 .foregroundStyle(DS.Color.negative)
                 .accessibilityIdentifier("life-intake-error")
         }
+    }
+
+    private func setFeedback(_ message: String) {
+        feedback = message
+        feedbackUndoToken = store.undoToken
     }
 
     private static var earliestDate: Date {
@@ -599,12 +619,11 @@ struct LifeIntakeSection: View {
     private func open(_ page: Page) {
         errorMessage = nil
         self.page = page
-        isPresenting = true
     }
 
     private func openAdd() {
-        if case .history = page {
-            addFromHistory = isPresenting
+        if case .history? = page {
+            addFromHistory = true
         } else {
             addFromHistory = false
         }
@@ -649,9 +668,9 @@ struct LifeIntakeSection: View {
         do {
             _ = try store.save(id: id, kind: kind, amount: amount, consumedAt: date)
             selectedDate = Calendar.current.startOfDay(for: date)
-            feedback = id == nil ? String(localized: "Intake saved") : String(localized: "Intake updated")
+            setFeedback(id == nil ? String(localized: "Intake saved") : String(localized: "Intake updated"))
             errorMessage = nil
-            page = .history
+            page = id != nil || addFromHistory ? .history : nil
         } catch {
             errorMessage = String(localized: "Could not save intake.")
         }
@@ -672,9 +691,9 @@ struct LifeIntakeSection: View {
         }
         do {
             try store.setGoals(IntakeGoals(water: water, caffeine: caffeine))
-            feedback = String(localized: "Settings saved")
+            setFeedback(String(localized: "Settings saved"))
             errorMessage = nil
-            isPresenting = false
+            page = nil
         } catch {
             errorMessage = String(localized: "Could not save settings.")
         }

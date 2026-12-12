@@ -1,5 +1,8 @@
 import Foundation
 import Observation
+#if os(iOS)
+import UIKit
+#endif
 
 private struct IntakeStateFile<State: Codable> {
     let url: URL?
@@ -40,8 +43,8 @@ final class IntakePhoneStore {
     private let file = IntakeStateFile<IntakeLedger>("phone-v1.json")
     private var ledger = IntakeLedger()
     private var loadingFailed = false
-    private var undo: (revision: Int, before: IntakeLedger)?
-    var canUndo: Bool { undo?.revision == ledger.revision }
+    private var undo: (token: UUID, revision: Int, before: IntakeLedger)?
+    var undoToken: UUID? { undo?.revision == ledger.revision ? undo?.token : nil }
     var isReadUnavailable: Bool { loadingFailed }
 
     private init() {
@@ -67,7 +70,8 @@ final class IntakePhoneStore {
     @discardableResult
     func save(id: UUID? = nil, kind: IntakeKind, amount: Int, consumedAt: Date) throws -> IntakeRecord {
         var next = ledger
-        var record = IntakeRecord(kind: kind, amount: amount, consumedAt: consumedAt, source: .phone)
+        let source: IntakeSource = UIDevice.current.userInterfaceIdiom == .pad ? .tablet : .phone
+        var record = IntakeRecord(kind: kind, amount: amount, consumedAt: consumedAt, source: source)
         if let id {
             guard var existing = next.records[id] else { throw IntakeError.missingRecord }
             existing.kind = kind
@@ -89,8 +93,8 @@ final class IntakePhoneStore {
         try commitUserChange(next)
     }
 
-    func undoLastChange() throws {
-        guard let undo, canUndo else { throw IntakeError.missingRecord }
+    func undoLastChange(token: UUID) throws {
+        guard let undo, undoToken == token else { throw IntakeError.missingRecord }
         var restored = undo.before
         restored.processedCommands.formUnion(ledger.processedCommands)
         try commit(restored)
@@ -125,7 +129,7 @@ final class IntakePhoneStore {
         let previous = ledger
         try commit(next)
         if previous.revision != ledger.revision {
-            undo = (ledger.revision, previous)
+            undo = (UUID(), ledger.revision, previous)
             WatchSessionManager.shared.publishIntakeSnapshot()
         }
     }

@@ -438,7 +438,9 @@ extension IntakeLedger {
             record.reviewAgainst = nil
             insert(record)
         case .delete:
-            guard records[command.record.id]?.source != .phone else { throw IntakeError.invalidRecord }
+            if let existing = records[command.record.id], existing.source != .watch {
+                throw IntakeError.invalidRecord
+            }
             remove(id: command.record.id)
         }
         processedCommands.insert(command.id)

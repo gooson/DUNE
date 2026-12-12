@@ -60,13 +60,17 @@ final class LifeIntakeUITests: UITestBaseCase {
         XCTAssertTrue(save.waitForExistence(timeout: 5))
         XCTAssertTrue(save.isEnabled)
         save.tap()
+        let water = element("life-intake-water")
+        XCTAssertTrue(water.waitForExistence(timeout: 5))
+        XCTAssertTrue(water.label.contains("250"))
+        addScreenshotAttachment(named: "life-design-map-intake-water-saved")
 
+        reveal("life-intake-history").tap()
         XCTAssertTrue(element("life-intake-history-list").waitForExistence(timeout: 5))
         let row = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "life-intake-record-")).firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 5), "The saved water entry should appear in history")
         XCTAssertTrue(row.label.contains("250"), "History should show the recorded amount")
         XCTAssertTrue(row.label.contains("iPhone"), "History should identify the originating device")
-        addScreenshotAttachment(named: "life-design-map-intake-water-saved")
         addScreenshotAttachment(named: "life-design-map-intake-history-source")
 
         XCTAssertTrue(element("life-intake-undo").waitForExistence(timeout: 5),
@@ -86,6 +90,7 @@ final class LifeIntakeUITests: UITestBaseCase {
         let save = app.buttons["life-intake-save"].firstMatch
         XCTAssertTrue(save.waitForExistence(timeout: 5))
         save.tap()
+        reveal("life-intake-history").tap()
         let row = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "life-intake-record-")).firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 5))
         row.tap()

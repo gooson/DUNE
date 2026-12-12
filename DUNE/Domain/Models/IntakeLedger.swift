@@ -11,6 +11,7 @@ enum IntakeKind: String, Codable, CaseIterable, Identifiable, Sendable {
 
 enum IntakeSource: String, Codable, Sendable {
     case phone
+    case tablet
     case watch
 }
 
