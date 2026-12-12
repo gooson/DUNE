@@ -137,6 +137,33 @@ struct NotificationInboxStoreTests {
         #expect(store.unreadCount() == 0)
     }
 
+    @Test("Badge values survive inbox persistence")
+    func badgeAwardsPersistLocally() async {
+        let suite = "InboxBadgeAwards.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let persistence = DispatchQueue(label: "test.inbox.badge.persistence")
+        let store = NotificationInboxStore(defaults: defaults, persistenceQueue: persistence)
+        let awards = [WorkoutBadgeAward(activityType: .running, kind: .personalRecord(.fastestPace, value: 282))]
+        let route = NotificationRoute(destination: .activityPersonalRecords, workoutID: nil, badgeAwards: awards)
+        let item = store.append(insight: .init(
+            type: .workoutPR, title: "Badge", body: "Award", severity: .celebration, route: route
+        ))
+        await withCheckedContinuation { continuation in
+            persistence.async { continuation.resume() }
+        }
+
+        let reloaded = NotificationInboxStore(defaults: defaults)
+        #expect(reloaded.item(withID: item.id)?.route?.badgeAwards == awards)
+    }
+
+    @Test("Personal-record routes encoded before badge metadata still decode")
+    func legacyPersonalRecordsRouteDecodes() throws {
+        let legacy = Data(#"{"destination":"activityPersonalRecords"}"#.utf8)
+        let route = try JSONDecoder().decode(NotificationRoute.self, from: legacy)
+        #expect(route == .activityPersonalRecords)
+    }
+
     private func makeStore() -> NotificationInboxStore {
         let suiteName = "NotificationInboxStoreTests.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suiteName) ?? .standard

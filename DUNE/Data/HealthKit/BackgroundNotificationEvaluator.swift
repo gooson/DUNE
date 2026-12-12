@@ -313,8 +313,14 @@ final class BackgroundNotificationEvaluator: Sendable {
 
         let route: NotificationRoute?
         switch representativeEvent.kind {
-        case .levelUp, .badgeUnlocked:
+        case .levelUp:
             route = .activityPersonalRecords
+        case .badgeUnlocked:
+            route = NotificationRoute(
+                destination: .activityPersonalRecords,
+                workoutID: nil,
+                badgeAwards: rewardOutcome.unlockedBadges
+            )
         case .personalRecord, .milestone:
             route = .workoutDetail(workoutID: summary.id)
         }

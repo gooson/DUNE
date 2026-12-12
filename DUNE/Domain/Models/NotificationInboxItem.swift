@@ -14,6 +14,13 @@ struct NotificationRoute: Codable, Sendable, Hashable {
 
     let destination: Destination
     let workoutID: String?
+    let badgeAwards: [WorkoutBadgeAward]?
+
+    init(destination: Destination, workoutID: String?, badgeAwards: [WorkoutBadgeAward]? = nil) {
+        self.destination = destination
+        self.workoutID = workoutID
+        self.badgeAwards = badgeAwards
+    }
 
     static func workoutDetail(workoutID: String) -> NotificationRoute? {
         guard !workoutID.isEmpty else { return nil }

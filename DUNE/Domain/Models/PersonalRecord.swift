@@ -124,10 +124,22 @@ struct WorkoutRewardSummary: Codable, Sendable, Hashable {
     static let empty = WorkoutRewardSummary(level: 1, totalPoints: 0, badgeCount: 0)
 }
 
+/// Snapshot of a badge when it was unlocked, independent of later personal records.
+struct WorkoutBadgeAward: Codable, Sendable, Hashable {
+    enum Kind: Codable, Sendable, Hashable {
+        case personalRecord(PersonalRecordType, value: Double?)
+        case milestone(WorkoutMilestoneAchievement)
+    }
+
+    let activityType: WorkoutActivityType
+    let kind: Kind
+}
+
 /// Result of evaluating a workout against reward rules.
 struct WorkoutRewardOutcome: Sendable {
     let events: [WorkoutRewardEvent]
     let representativeEvent: WorkoutRewardEvent?
+    let unlockedBadges: [WorkoutBadgeAward]
     let summary: WorkoutRewardSummary
 }
 
