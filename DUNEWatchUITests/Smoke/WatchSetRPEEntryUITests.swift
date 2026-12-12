@@ -3,8 +3,10 @@ import XCTest
 @MainActor
 final class WatchSetRPEEntryUITests: WatchUITestBaseCase {
     func testRestTimerShortTapAndLongPressAdjustment() throws {
-        relaunchApp(withAdditionalArguments: ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"])
-        startFixtureStrengthWorkout()
+        relaunchApp(withAdditionalArguments: [
+            "--ui-watch-recent-card", "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"
+        ])
+        startFixtureStrengthWorkout(fromRecentCard: true)
         completeOneSetAndReachRestTimer()
 
         let countdown = app.staticTexts["watch-rest-timer-countdown"].firstMatch
