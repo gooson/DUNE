@@ -408,3 +408,17 @@ enum HealthKitError: Error, LocalizedError {
         }
     }
 }
+
+#if DEBUG
+extension HealthKitManager {
+    func requestBodyAgeBirthDateAccess() async throws {
+        guard isAvailable else { throw HealthKitError.notAvailable }
+        try await store.requestAuthorization(toShare: [], read: [HKCharacteristicType(.dateOfBirth)])
+    }
+
+    func bodyAgeBirthDate() -> DateComponents? {
+        guard isAvailable else { return nil }
+        return try? store.dateOfBirthComponents()
+    }
+}
+#endif

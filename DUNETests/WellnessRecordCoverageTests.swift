@@ -56,3 +56,56 @@ struct WellnessRecordCoverageTests {
         }
     }
 }
+
+@Suite("Wellness body age research")
+struct WellnessBodyAgeExperimentTests {
+    private let now = Date(timeIntervalSince1970: 1_800_000_000)
+
+    private func days(steps: [Double?], hours: Int = 12) -> [WellnessBodyAgeExperiment.Day] {
+        steps.enumerated().map { index, count in
+            .init(date: now.addingTimeInterval(Double(index) * 86_400), steps: count, watchHeartRateHours: hours)
+        }
+    }
+
+    @Test func validatesModelAndRequiresAllSevenDays() throws {
+        let model = try #require(WellnessBodyAgeExperiment.Model(configuration: "-2,1,0,0,10"))
+        let complete = days(steps: Array(repeating: 7_000, count: 7))
+        #expect(model.estimate(age: 40, days: complete) == 38)
+        #expect(model.estimate(age: 40, days: Array(complete.dropLast())) == nil)
+        #expect(model.estimate(age: 40, days: Array(repeating: complete[0], count: 7)) == nil)
+        #expect(model.estimate(age: 19, days: complete) == nil)
+        #expect(model.estimate(age: 40, days: days(steps: Array(repeating: 7_000, count: 7), hours: 9)) == nil)
+        #expect(model.estimate(age: 40, days: days(steps: [nil, 1, 1, 1, 1, 1, 1])) == nil)
+        #expect(model.estimate(age: 40, days: days(steps: [0, 1, 1, 1, 1, 1, 1])) == nil)
+        #expect(WellnessBodyAgeExperiment.Model(configuration: "nan,1,0,0,10") == nil)
+        #expect(WellnessBodyAgeExperiment.Model(configuration: "-2,1,0,0,25") == nil)
+    }
+
+    @Test func appliesMaximumAndSampleDeviation() throws {
+        let model = try #require(WellnessBodyAgeExperiment.Model(configuration: "0,1,-0.1,1,10"))
+        let week = days(steps: [10, 20, 30, 40, 50, 60, 70])
+        // Sample SD is sqrt(2800 / 6) = 21.602; 40 - 7 + 21.602 rounds to 55.
+        #expect(model.estimate(age: 40, days: week) == 55)
+    }
+
+    @Test func keepsChronologicalAgeWhenInputsFail() throws {
+        let model = try #require(WellnessBodyAgeExperiment.Model(configuration: "-2,1,0,0,10"))
+        let complete = days(steps: Array(repeating: 7_000, count: 7))
+        let result = WellnessBodyAgeExperiment(chronologicalAge: 40, days: complete, model: model, inputReadFailed: true)
+        #expect(result.estimate == nil)
+        #expect(result.chronologicalAge == 40)
+    }
+
+    @Test func calculatesAgeOnlyFromValidBirthDates() throws {
+        let zone = try #require(TimeZone(identifier: "Asia/Seoul"))
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = zone
+        let birthday = DateComponents(year: 1986, month: 12, day: 13)
+        let before = try #require(calendar.date(from: DateComponents(year: 2026, month: 12, day: 12)))
+        let after = try #require(calendar.date(from: DateComponents(year: 2026, month: 12, day: 13)))
+        #expect(WellnessBodyAgeExperiment.age(from: birthday, on: before, timeZone: zone) == 39)
+        #expect(WellnessBodyAgeExperiment.age(from: birthday, on: after, timeZone: zone) == 40)
+        #expect(WellnessBodyAgeExperiment.age(from: .init(year: 1986, month: 2, day: 30), on: after, timeZone: zone) == nil)
+        #expect(WellnessBodyAgeExperiment.age(from: .init(year: 2040, month: 1, day: 1), on: after, timeZone: zone) == nil)
+    }
+}

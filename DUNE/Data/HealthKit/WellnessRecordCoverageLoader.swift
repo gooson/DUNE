@@ -1,4 +1,5 @@
 import Foundation
+import HealthKit
 
 enum WellnessRecordCoverageLoader {
     typealias Coverage = WellnessRecordCoverage
@@ -74,4 +75,85 @@ enum WellnessRecordCoverageLoader {
     }
 
     private enum QueryError: Error { case unavailable }
+}
+
+extension WellnessRecordCoverageLoader {
+    static var bodyAgeResearchAccess: WellnessBodyAgeResearchAccess? {
+        #if DEBUG
+        let process = ProcessInfo.processInfo
+        if process.arguments.contains("--uitesting"),
+           let scenario = process.environment["DUNE_UI_BODY_AGE"],
+           scenario == "ready" || scenario == "sparse" {
+            return .init(load: { bodyAgeFixture(sparse: scenario == "sparse") }, requestBirthDateAccess: {})
+        }
+        guard process.environment["DUNE_BODY_AGE_RESEARCH"] == "1" else { return nil }
+        let model = process.environment["DUNE_BODY_AGE_MODEL"].flatMap(WellnessBodyAgeExperiment.Model.init)
+        return .init(
+            load: { await fetchBodyAge(model: model) },
+            requestBirthDateAccess: { try await HealthKitManager.shared.requestBodyAgeBirthDateAccess() }
+        )
+        #else
+        return nil
+        #endif
+    }
+
+    #if DEBUG
+    private static func bodyAgeFixture(sparse: Bool) -> WellnessBodyAgeExperiment {
+        let window = Coverage.Window(now: .now)
+        let steps: [Double] = [6_200, 7_000, 8_100, 9_000, 7_600, 7_200, 6_500]
+        let days = zip(window.days.suffix(WellnessBodyAgeExperiment.dayCount), steps).enumerated().map { item in
+            let missing = sparse && (item.offset == 1 || item.offset == 5)
+            return WellnessBodyAgeExperiment.Day(
+                date: item.element.0, steps: missing ? nil : item.element.1, watchHeartRateHours: missing ? 0 : 12
+            )
+        }
+        let fixtureModel = WellnessBodyAgeExperiment.Model(configuration: "-2,1,0,0,10")
+        return .init(chronologicalAge: 40, days: days, model: fixtureModel)
+    }
+
+    private static func fetchBodyAge(model: WellnessBodyAgeExperiment.Model?) async -> WellnessBodyAgeExperiment {
+        let now = Date.now
+        let window = Coverage.Window(now: now)
+        let days = Array(window.days.suffix(WellnessBodyAgeExperiment.dayCount))
+        let manager = HealthKitManager.shared
+        guard let start = days.first, manager.isAvailable else {
+            return .init(chronologicalAge: nil, days: [], model: model, inputReadFailed: true)
+        }
+        let birth = await manager.bodyAgeBirthDate()
+        let age = birth.flatMap { WellnessBodyAgeExperiment.age(from: $0, on: now, timeZone: window.calendar.timeZone) }
+        async let stepRecords = try? StepsQueryService(manager: manager).fetchStepsCollection(
+            start: start, end: window.end, interval: DateComponents(day: 1)
+        )
+        async let heartRateHours = try? fetchWatchHeartRateHours(
+            manager: manager, start: start, end: window.end, calendar: window.calendar
+        )
+        let (steps, hours) = await (stepRecords, heartRateHours)
+        let stepsByDay = Dictionary((steps ?? []).map { ($0.date, $0.sum) }, uniquingKeysWith: { first, _ in first })
+        let rows = days.map { day in
+            WellnessBodyAgeExperiment.Day(date: day, steps: stepsByDay[day], watchHeartRateHours: hours?[day]?.count ?? 0)
+        }
+        return .init(chronologicalAge: age, days: rows, model: model, inputReadFailed: steps == nil || hours == nil)
+    }
+
+    private static func fetchWatchHeartRateHours(
+        manager: HealthKitManager, start: Date, end: Date, calendar: Calendar
+    ) async throws -> [Date: Set<Date>] {
+        let heartRate = HKQuantityType(.heartRate)
+        try await manager.ensureNotDenied(for: heartRate)
+        let predicate = HKQuery.predicateForSamples(withStart: start, end: end, options: .strictStartDate)
+        let query = HKSampleQueryDescriptor(
+            predicates: [.quantitySample(type: heartRate, predicate: predicate)], sortDescriptors: []
+        )
+        let samples = try await manager.execute(query)
+        var hours: [Date: Set<Date>] = [:]
+        for sample in samples where sample.startDate >= start && sample.startDate < end {
+            guard HeartRateQueryService.isWatchSource(
+                productType: sample.sourceRevision.productType,
+                bundleIdentifier: sample.sourceRevision.source.bundleIdentifier
+            ), let hour = calendar.dateInterval(of: .hour, for: sample.startDate)?.start else { continue }
+            hours[calendar.startOfDay(for: sample.startDate), default: []].insert(hour)
+        }
+        return hours
+    }
+    #endif
 }

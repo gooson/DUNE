@@ -68,3 +68,91 @@ struct WellnessRecordCoverage: Sendable {
 
     subscript(metric: Metric) -> History { histories[metric] ?? .unavailable }
 }
+
+struct WellnessBodyAgeExperiment: Sendable {
+    static let dayCount = 7
+
+    struct Day: Sendable, Identifiable {
+        var id: Date { date }
+        let date: Date
+        let steps: Double?
+        let watchHeartRateHours: Int
+    }
+
+    struct Model: Sendable {
+        let intercept: Double
+        let ageWeight: Double
+        let stepMaxWeight: Double
+        let stepSDWeight: Double
+        let minimumWatchHours: Int
+
+        init?(configuration: String) {
+            let fields = configuration.split(separator: ",", omittingEmptySubsequences: false)
+            guard fields.count == 5,
+                  let intercept = Double(fields[0]), intercept.isFinite,
+                  let ageWeight = Double(fields[1]), ageWeight.isFinite,
+                  let stepMaxWeight = Double(fields[2]), stepMaxWeight.isFinite,
+                  let stepSDWeight = Double(fields[3]), stepSDWeight.isFinite,
+                  let minimumWatchHours = Int(fields[4]), (1...24).contains(minimumWatchHours)
+            else { return nil }
+            self.intercept = intercept
+            self.ageWeight = ageWeight
+            self.stepMaxWeight = stepMaxWeight
+            self.stepSDWeight = stepSDWeight
+            self.minimumWatchHours = minimumWatchHours
+        }
+
+        func estimate(age: Int, days: [Day]) -> Int? {
+            guard (20...84).contains(age), days.count == WellnessBodyAgeExperiment.dayCount,
+                  Set(days.map(\.date)).count == days.count,
+                  days.allSatisfy({ $0.watchHeartRateHours >= minimumWatchHours })
+            else { return nil }
+            let counts = days.compactMap(\.steps)
+            guard counts.count == days.count, counts.allSatisfy({ $0.isFinite && $0 > 0 }),
+                  let maximum = counts.max()
+            else { return nil }
+            let mean = counts.reduce(0, +) / Double(counts.count)
+            let variance = counts.reduce(0) { $0 + ($1 - mean) * ($1 - mean) } / Double(counts.count - 1)
+            let value = (intercept + ageWeight * Double(age) + stepMaxWeight * maximum
+                         + stepSDWeight * variance.squareRoot()).rounded()
+            guard value.isFinite, value > 0, value < 150 else { return nil }
+            return Int(value)
+        }
+    }
+
+    let chronologicalAge: Int?
+    let days: [Day]
+    let estimate: Int?
+    let modelConfigured: Bool
+    let inputReadFailed: Bool
+
+    init(chronologicalAge: Int?, days: [Day], model: Model?, inputReadFailed: Bool = false) {
+        self.chronologicalAge = chronologicalAge
+        self.days = days
+        self.modelConfigured = model != nil
+        self.inputReadFailed = inputReadFailed
+        if let chronologicalAge, !inputReadFailed {
+            estimate = model?.estimate(age: chronologicalAge, days: days)
+        } else {
+            estimate = nil
+        }
+    }
+
+    static func age(from birth: DateComponents, on date: Date, timeZone: TimeZone) -> Int? {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = timeZone
+        guard let year = birth.year, let month = birth.month, let day = birth.day, year > 0,
+              let birthday = calendar.date(from: DateComponents(year: year, month: month, day: day)),
+              birthday <= date,
+              calendar.component(.year, from: birthday) == year,
+              calendar.component(.month, from: birthday) == month,
+              calendar.component(.day, from: birthday) == day
+        else { return nil }
+        return calendar.dateComponents([.year], from: birthday, to: date).year
+    }
+}
+
+struct WellnessBodyAgeResearchAccess: Sendable {
+    let load: @Sendable () async -> WellnessBodyAgeExperiment
+    let requestBirthDateAccess: @Sendable () async throws -> Void
+}
