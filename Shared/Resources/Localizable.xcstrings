@@ -1060,6 +1060,9 @@
         }
       }
     },
+    "%@ of 28 days measured" : {
+
+    },
     "%@ of 100" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1122,6 +1125,9 @@
           }
         }
       }
+    },
+    "%@ paired days" : {
+
     },
     "%@ percent" : {
       "extractionState" : "manual",
@@ -1259,6 +1265,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ 세트"
+          }
+        }
+      }
+    },
+    "%@ sets · %@ reps" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ sets · %2$@ reps"
           }
         }
       }
