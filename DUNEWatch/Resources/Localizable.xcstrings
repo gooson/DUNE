@@ -436,6 +436,23 @@
         }
       }
     },
+    "+10s" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+10秒"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+10초"
+          }
+        }
+      }
+    },
     "+30s" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -458,6 +475,23 @@
     },
     "×%@" : {
       "extractionState" : "manual"
+    },
+    "−10s" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "−10秒"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "−10초"
+          }
+        }
+      }
     },
     "0–1 left" : {
       "extractionState" : "manual",
@@ -792,6 +826,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "추가 중량"
+          }
+        }
+      }
+    },
+    "Adjust Rest Time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休憩時間を調整"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시간 조절"
           }
         }
       }
@@ -2029,6 +2080,23 @@
         }
       }
     },
+    "Decrease Rest by 10 Seconds" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休憩を10秒短縮"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "휴식 10초 줄이기"
+          }
+        }
+      }
+    },
     "Decrease RPE" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3239,6 +3307,23 @@
         }
       }
     },
+    "Hold to Adjust" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "長押しで調整"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "길게 조절"
+          }
+        }
+      }
+    },
     "How do you feel?" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3372,6 +3457,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "레벨 높이기"
+          }
+        }
+      }
+    },
+    "Increase Rest by 10 Seconds" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休憩を10秒延長"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "휴식 10초 연장"
+          }
+        }
+      }
+    },
+    "Increase Rest by 30 Seconds" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休憩を30秒延長"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "휴식 30초 연장"
           }
         }
       }
