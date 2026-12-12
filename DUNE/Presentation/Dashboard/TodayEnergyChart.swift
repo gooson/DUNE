@@ -95,8 +95,9 @@ struct TodayEnergyChart: View {
                 }
             }
         }
-        .chartXScale(domain: window.interval.start...window.interval.end)
-        .chartYScale(domain: -34...(example == nil ? 0 : 100))
+        .chartXScale(domain: window.interval.start...window.interval.end, range: .plotDimension(padding: 2))
+        // Reserve space above the top label before clipping the chart bounds.
+        .chartYScale(domain: -34...(example == nil ? 0 : 112))
         .chartYAxis {
             if example != nil {
                 AxisMarks(values: [0, 50, 100]) { value in
@@ -143,6 +144,7 @@ struct TodayEnergyMiniTrend: View {
         .chartXAxis(.hidden)
         .chartYAxis(.hidden)
         .frame(height: 34)
+        .padding(.horizontal, 2)
         .clipped()
         .accessibilityHidden(true)
     }
