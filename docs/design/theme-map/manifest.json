@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "app_contract": "app-contract.md",
   "themes": [
     {
@@ -1802,6 +1802,17 @@
         "layout": "../layout-map/home-screen-widgets.md",
         "actual": "../phone-design-map/actual/home-screen-widgets-2026-12-01/index.html",
         "status": "implemented-targeted-verification"
+      }
+    },
+    {
+      "id": "integrated-night-sleep",
+      "name": "지난밤과 오늘 밤",
+      "title": "수면 구간에서 취침 계획까지",
+      "file": "dune-integrated-night-sleep.html",
+      "detail": "단계·각성·공백 선택과 기상 목표·알림 편집을 이어서 살펴보는 합성 기록 시안.",
+      "implementation": {
+        "layout": "../layout-map/night-sleep-flow-h17-h18.md",
+        "status": "approved-interactive-study"
       }
     }
   ],
