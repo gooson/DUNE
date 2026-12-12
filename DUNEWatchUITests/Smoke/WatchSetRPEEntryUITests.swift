@@ -4,7 +4,8 @@ import XCTest
 final class WatchSetRPEEntryUITests: WatchUITestBaseCase {
     func testRestTimerShortTapAndLongPressAdjustment() throws {
         relaunchApp(withAdditionalArguments: [
-            "--ui-watch-recent-card", "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"
+            "--ui-watch-recent-card", "-workoutBackupIncomplete", "NO",
+            "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"
         ])
         startFixtureStrengthWorkout(fromRecentCard: true)
         completeOneSetAndReachRestTimer()
@@ -16,6 +17,8 @@ final class WatchSetRPEEntryUITests: WatchUITestBaseCase {
             ["watch-rest-timer-add-time", WatchAXID.restTimerRPERate, WatchAXID.restTimerSkipButton],
             screenshot: "watch-rest-adjustment-default"
         )
+        XCTAssertFalse(elementExists("workout-backup-incomplete", timeout: 1),
+                       "Backup status should not cover the rest timer capture")
         captureDesignState("S09", visible: WatchAXID.restTimerScreen)
 
         let beforeShortTap = try countdownSample(countdown)
@@ -39,6 +42,8 @@ final class WatchSetRPEEntryUITests: WatchUITestBaseCase {
             XCTAssertGreaterThanOrEqual(button.frame.width, 44)
             XCTAssertGreaterThanOrEqual(button.frame.height, 44)
         }
+        XCTAssertFalse(elementExists("workout-backup-incomplete", timeout: 1),
+                       "Backup status should not cover the rest timer capture")
         captureDesignState("S18", visible: WatchAXID.restTimerScreen)
 
         let beforeDecrease = try countdownSample(countdown)
