@@ -1097,6 +1097,18 @@
       }
     },
     {
+      "id": "watch-rest-adjustment",
+      "name": "Watch 세트 휴식 시간 조절",
+      "title": "S09 · 길게 눌러 조절과 10초 버튼 상시 표시",
+      "file": "dune-watch-rest-adjustment.html",
+      "detail": "40mm·46mm 비율에서 30초 연장, 10초 단위 조절과 진행 중 카운트다운을 체험하는 브라우저 시안. 길게 누르기 방식이 선택됐다.",
+      "implementation": {
+        "layout": "../layout-map/watch-rest-adjustment-proposal.md",
+        "status": "native-captured-targeted",
+        "actual": "../phone-design-map/actual/watch-rest-adjustment-2026-12-12/index.html"
+      }
+    },
+    {
       "id": "posture-capture-p01",
       "name": "P01 · 자세 촬영",
       "title": "camera preview → 작은 준비 가이드·원래 체크리스트 → 촬영 버튼. 실패 시 원래 오류·기호·Try Again을 스크롤 가능한 중앙 강조면에 둔다.",

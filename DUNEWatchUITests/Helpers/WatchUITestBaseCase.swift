@@ -490,14 +490,19 @@ class WatchUITestBaseCase: XCTestCase {
         add(attachment)
     }
 
-    func startFixtureStrengthWorkout() {
-        openAllExercises()
-
-        guard let exercise = findQuickStartExercise(identifier: WatchAXID.quickStartExerciseSquat) else {
-            XCTFail("Fixture Squat should be hittable in the All Exercises list")
-            return
+    func startFixtureStrengthWorkout(fromRecentCard: Bool = false) {
+        if fromRecentCard {
+            ensureHomeVisible()
+            XCTAssertTrue(tapElement("watch-home-card-recent-ui-test-squat"),
+                          "The seeded recent squat card should open the workout preview")
+        } else {
+            openAllExercises()
+            guard let exercise = findQuickStartExercise(identifier: WatchAXID.quickStartExerciseSquat) else {
+                XCTFail("Fixture Squat should be hittable in the All Exercises list")
+                return
+            }
+            exercise.tap()
         }
-        exercise.tap()
 
         XCTAssertTrue(elementExists(WatchAXID.workoutPreviewScreen, timeout: 5), "Workout preview root should render")
         let hasStrengthList = elementExists(WatchAXID.workoutPreviewStrengthList, timeout: 1)
