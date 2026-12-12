@@ -420,13 +420,15 @@ extension HealthKitManager {
         return try? store.dateOfBirthComponents()
     }
 
-    func bodyAgeWatchHeartRateHours(start: Date, end: Date, calendar: Calendar) async throws -> [Date: Int] {
+    func bodyAgeWatchDays(
+        start: Date, end: Date, calendar: Calendar
+    ) async throws -> [Date: WellnessBodyAgeExperiment.WatchDay] {
         let heartRate = HKQuantityType(.heartRate)
         try ensureNotDenied(for: heartRate)
         let dates = HKQuery.predicateForSamples(withStart: start, end: end, options: .strictStartDate)
         let bpmUnit = HKUnit.count().unitDivided(by: .minute())
         var anchor: HKQueryAnchor?
-        var hours: [Date: Set<Date>] = [:]
+        var days: [Date: WellnessBodyAgeExperiment.WatchDay] = [:]
 
         for _ in 0..<128 {
             try Task.checkCancellation()
@@ -438,14 +440,12 @@ extension HealthKitManager {
                 guard HeartRateQueryService.isWatchSource(
                     productType: sample.sourceRevision.productType,
                     bundleIdentifier: sample.sourceRevision.source.bundleIdentifier
-                ), HeartRateQueryService.validatedSample(
-                    bpm: sample.quantity.doubleValue(for: bpmUnit), date: sample.startDate
-                ) != nil,
-                   let hour = calendar.dateInterval(of: .hour, for: sample.startDate)?.start
-                else { continue }
-                hours[calendar.startOfDay(for: sample.startDate), default: []].insert(hour)
+                ) else { continue }
+                days[calendar.startOfDay(for: sample.startDate), default: .init()].record(
+                    bpm: sample.quantity.doubleValue(for: bpmUnit), at: sample.startDate, calendar: calendar
+                )
             }
-            if page.addedSamples.isEmpty && page.deletedObjects.isEmpty { return hours.mapValues(\.count) }
+            if page.addedSamples.isEmpty && page.deletedObjects.isEmpty { return days }
             anchor = page.newAnchor
         }
         throw BodyAgeReadError.pageLimitReached

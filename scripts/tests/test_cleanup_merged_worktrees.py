@@ -158,14 +158,17 @@ class MergedCleanupTests(unittest.TestCase):
         self.assertEqual(self.execute(assets=assets), 1)
         self.assertTrue(path.exists())
         locks = cleanup.load_helper("lib/simulator-test-lock.py")
-        fd = locks.open_lock(locks.worktree_lock_path(path)[0])
-        try:
-            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            assets = mock.Mock()
-            self.assertEqual(self.execute(assets=assets), 1)
-            assets.assert_not_called()
-        finally:
-            os.close(fd)
+        for lock, mode in ((locks.worktree_lock_path(path)[0], fcntl.LOCK_EX),
+                           (locks.lock_path(path), fcntl.LOCK_SH)):
+            with self.subTest(mode=mode):
+                fd = locks.open_lock(lock)
+                try:
+                    fcntl.flock(fd, mode | fcntl.LOCK_NB)
+                    assets = mock.Mock()
+                    self.assertEqual(self.execute(assets=assets), 1)
+                    assets.assert_not_called()
+                finally:
+                    os.close(fd)
         self.assertTrue(path.exists())
 
     def test_active_process_and_failed_inventory_protect_worktree(self):

@@ -29,14 +29,17 @@ import time
 FOLD_STATES = {"closed", "partiallyOpen", "openFlat"}
 FOLD_ANGLES = {"closed": 0, "partiallyOpen": 90, "openFlat": 180}
 ORIENTATION_STATES = {"portrait", "landscapeLeft", "landscapeRight"}
-LOCK_FD_ENV_NAMES = ("DUNE_SIM_TEST_LOCK_FD", "DUNE_SIM_TEST_WORKTREE_LOCK_FD")
+LOCK_FD_ENV_NAMES = ("DUNE_SIM_TEST_LOCK_FD", "DUNE_SIM_TEST_WORKTREE_LOCK_FD",
+                     "DUNE_SIM_TEST_SLOT_LOCK_FD")
 
 
 def inherited_lock_fds():
-    """Keep both held simulator locks open in children that inherit their names."""
-    if ("DUNE_SIM_TEST_WORKTREE_LOCK_FD" in os.environ
-            and "DUNE_SIM_TEST_LOCK_FD" not in os.environ):
+    """Keep held simulator locks open in children that inherit their names."""
+    primary, worktree, slot = (name in os.environ for name in LOCK_FD_ENV_NAMES)
+    if worktree and not primary:
         raise ValueError("Worktree simulator lock FD without primary lock FD")
+    if slot and not (primary and worktree):
+        raise ValueError("Simulator slot FD requires both repository and worktree descriptors")
     fds = []
     for name in LOCK_FD_ENV_NAMES:
         if name not in os.environ:

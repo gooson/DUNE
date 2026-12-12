@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 import UIKit
 
 enum NotificationPresentationDestination: Hashable {
@@ -165,6 +166,7 @@ struct ContentView: View {
     private let canLoadHealthKitData: Bool
     private let hasFailedHealthKitAuthorization: Bool
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.modelContext) private var modelContext
     @AppStorage(AppTheme.storageKey) private var selectedTheme: AppTheme = .desertWarm
     @State private var selectedSection: AppSection
     @State private var todayScrollToTopSignal = 0
@@ -369,8 +371,12 @@ struct ContentView: View {
                         scrollToTopSignal: wellnessScrollToTopSignal,
                         refreshSignal: refreshSignal,
                         openWeightEntrySignal: weightEntrySignal,
-                        loadRecordCoverage: { try await WellnessRecordCoverageLoader.fetch() },
-                        bodyAgeResearch: WellnessRecordCoverageLoader.bodyAgeResearchAccess
+                        loadRecordCoverage: { [sharedHealthDataService] in
+                            try await WellnessRecordCoverageLoader.fetch(service: sharedHealthDataService)
+                        },
+                        bodyAgeResearch: WellnessRecordCoverageLoader.bodyAgeResearchAccess(
+                            service: sharedHealthDataService, container: modelContext.container
+                        )
                     )
                     .navigationDestination(for: NotificationPresentationDestination.self) { destination in
                         notificationDestinationView(for: destination)

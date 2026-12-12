@@ -350,9 +350,13 @@ struct DashboardView: View {
         timelineRevision += 1
     }
 
-    private func timelineEntry(on day: Date) -> some View {
+    private func timelineEntry(on day: Date, includesBriefing: Bool = false) -> some View {
         TodayTimelineEntry(day: day, canReadHealth: canLoadHealthKitData, revision: timelineRevision, templates: templates,
-                           sharedHealthService: sharedHealthDataService)
+                           sharedHealthService: sharedHealthDataService) {
+            if includesBriefing {
+                todayDailyBrief
+            }
+        }
     }
 
     private func reloadSelectedHistory() {
@@ -408,8 +412,7 @@ struct DashboardView: View {
             .staggeredAppear(index: 0)
         }
 
-        todayDailyBrief
-        timelineEntry(on: DashboardClock.now())
+        timelineEntry(on: DashboardClock.now(), includesBriefing: true)
 
         // Yesterday Recap (morning only)
         if viewModel.shouldShowYesterdayRecap {

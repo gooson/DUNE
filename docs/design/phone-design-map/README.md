@@ -9,6 +9,8 @@ status: in-progress
 
 # DUNE 전체 디자인맵
 
+2026-12-13 [Today 에너지 잔량 실제 화면](actual/today-energy-bank-2026-12-13/index.html)을 추가했다. 합성 기록으로 검증한 iPhone 18 Pro, iPad Pro 13형(M5), iPhone Duo 펼침과 Duo 접힘 일부의 대상 화면을 포함한다. 잔량 예시는 Debug 전용이며 미추정 상태에서도 기록 시간축과 원본을 열 수 있다. [화면 배치](../layout-map/today-energy-bank.md)와 앱 캡처를 함께 확인할 수 있다.
+
 2026-12-12 [S05·S06 새 소식 실제 화면](actual/whats-new-visual-2026-12-12/index.html)에 iPhone·iPad 목록과 상세, Duo 접힘·펼침 목록과 펼침 상세를 등록했다. Today 인스펙터 수정 후 Duo 접힘 복귀 직후의 상세·사진·영상을 추가했다. 건강 Q&A는 Duo 접힘의 일반 글씨, iPhone과 Duo 펼침의 최대 글씨에서 실제 앱 화면을 확인했다. 수정 전 팝오버 화면도 기록에 남겼다.
 
 2026-12-12 [최근 추가 화면 12종 재설계](actual/recent-screen-redesign-2026-12-07/index.html)를 추가했다. 전용 시뮬레이터에서 새로 촬영한 붉은 항적 다크 테마의 합성 기록 갤러리다. iPhone 18 Pro Max 15장 · iPad Pro 13형 (M5) 15장 · iPhone Duo 접힘 15장 · iPhone Duo 펼침 15장. 화면별 출처와 미확인 범위를 갤러리에 기록했다.
@@ -90,6 +92,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 [T26 새 배지 획득과 T16 개인 기록 실제 화면](actual/badge-reveal-2026-12-12/index.html)에서 캡처 기기·테스트·출처를 확인할 수 있다.
 
 ## 화면 수정 시 갱신
+
+2026-12-13 [신체 나이 계산 방법과 근거 · H01·H15 실제 화면 39장](actual/wellness-body-age-sources-2026-12-13/index.html)을 등록했다. iPhone, iPad, Duo 접힘·펼침에서 합성 기록으로 항목별 환산값, 기록 부족, 근거 열기와 닫기, 원문 링크 표시를 확인했다. Mac에서 별도 검증용 iPad 앱으로 촬영한 한국어 카드·상세·근거 화면 3장도 포함한다. [촬영 정보](actual/wellness-body-age-sources-2026-12-13/captures.json)
 
 2026-12-13 [운동 기구 연결 실제 화면](actual/gym-equipment-live-2026-12-13/index.html)에 iPhone·iPad·Duo 접힘과 펼침의 W23·W24·W28과 Watch C10 실제 앱 캡처 24장을 등록했다. FTMS 연결·재연결과 GymKit 조회·계기판 층수 저장은 합성 자료로 확인했다. Duo의 자세별 활성 패널과 XCTest 출처는 갤러리에 기록한다.
 

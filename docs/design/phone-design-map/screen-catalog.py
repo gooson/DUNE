@@ -33,6 +33,8 @@ GROUPS = {
         "TodayTimelineRecordView|하루 기록 원본|타임라인 행|push|수면 구간/습관 기록/계획 상세",
         "WorkoutBadgeRevealView|새 배지 획득|알림함·시스템 배지 알림|cover|획득 배지/기록값/개인 기록/다시 보기",
         "CumulativeStressDayEvidence|누적 스트레스 기록 근거|누적 스트레스의 시간 선택|push|저장 구간/시간대 참고 기록/측정 시각/출처",
+        "TodayEnergyView|에너지 잔량|오늘 에너지 카드|push|배터리/기록 시간축/구간 선택/원본",
+        "TodayEnergyInputStatusView|에너지 입력 상태|에너지 잔량|push|수면/운동/HRV/출처",
     ],
     "활동 · 분석": [
         "ActivityView|활동|탭|root|준비도/회복 지도/운동 기록",
@@ -105,7 +107,7 @@ GROUPS = {
         "SleepDebtInfoSheet|수면 부족 설명|수면 카드|sheet|부족 시간/기준/설명",
         "WASOInfoSheet|중간 각성 설명|수면 상세|sheet|각성/기준/설명",
         "HeartRateRecoveryInfoSheet|심박 회복 설명|운동·웰니스 지표|sheet|심박 변화/기준/설명",
-        "WellnessRecordCoverageView|웰니스 기록 범위|측정 기록 아래|push|28일 수면 기록/지표별 일수",
+        "WellnessRecordCoverageView|웰니스 기록 범위|신체 나이 카드|push · sheet|신체 나이 계산 방법·근거와 28일 수면 기록 분포",
         "WellnessRecordCoverageDetail|지표 측정 내역|H15 지표 행|push|측정 날짜/값/출처",
         "NightSleepDetailView|지난밤 수면|H01 최근 수면|push|수면 시간/단계 타임라인/선택 구간",
         "NightlyBedtimePlanView|오늘 밤 계획|H01 최근 수면·H17|push|수면 목표/일정/준비 알림",

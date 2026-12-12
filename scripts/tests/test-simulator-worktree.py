@@ -50,22 +50,24 @@ class SimulatorWorktreeTests(unittest.TestCase):
             cwd=cwd, check=check, capture_output=True, text=True, env=env,
         )
 
-    def test_registry_simctl_deadline_inherits_both_valid_lock_descriptors(self):
+    def test_registry_simctl_deadline_inherits_all_valid_lock_descriptors(self):
         fake_bin = self.root / "fake-bin"
         fake_bin.mkdir()
         fake_xcrun = fake_bin / "xcrun"
         fake_xcrun.write_text(
             "#!/usr/bin/env python3\n"
             "import os\n"
-            "for name in ('DUNE_SIM_TEST_LOCK_FD', 'DUNE_SIM_TEST_WORKTREE_LOCK_FD'):\n"
+            "for name in ('DUNE_SIM_TEST_LOCK_FD', 'DUNE_SIM_TEST_WORKTREE_LOCK_FD', 'DUNE_SIM_TEST_SLOT_LOCK_FD'):\n"
             "    os.fstat(int(os.environ[name]))\n"
             "print('descriptors-open')\n"
         )
         fake_xcrun.chmod(0o755)
-        with tempfile.TemporaryFile() as repository_lock, tempfile.TemporaryFile() as worktree_lock:
+        with tempfile.TemporaryFile() as repository_lock, tempfile.TemporaryFile() as worktree_lock, \
+                tempfile.TemporaryFile() as slot_lock:
             environment = {
                 "DUNE_SIM_TEST_LOCK_FD": str(repository_lock.fileno()),
                 "DUNE_SIM_TEST_WORKTREE_LOCK_FD": str(worktree_lock.fileno()),
+                "DUNE_SIM_TEST_SLOT_LOCK_FD": str(slot_lock.fileno()),
                 "PATH": f"{fake_bin}:{os.environ['PATH']}",
             }
             with mock.patch.dict(os.environ, environment):
