@@ -188,6 +188,7 @@ final class ActivityFlowUITests: SeededUITestBaseCase {
         ] {
             var configuration = launchConfiguration
             configuration.scenario = scenario
+            configuration.additionalArguments += ["--ui-readiness-record-progress"]
             if let languages = configuration.additionalArguments.firstIndex(of: "-AppleLanguages") {
                 configuration.additionalArguments[languages + 1] = "(en)"
             }
@@ -201,6 +202,7 @@ final class ActivityFlowUITests: SeededUITestBaseCase {
             XCTAssertFalse(element("activity-hero-components").exists)
             XCTAssertTrue(evidence.label.contains("Heart rate records are needed"),
                           "The missing baseline should state the next data requirement")
+            XCTAssertTrue(evidence.label.contains("One sleep record from the last seven days is needed"))
             XCTAssertEqual(evidence.label.contains("A workout record is needed"), expectsWorkoutRecord,
                            "The empty state needs a workout record; the partial state already has one")
             addScreenshotAttachment(named: "A01-readiness-evidence-\(state)")
