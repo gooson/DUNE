@@ -108,6 +108,53 @@ struct WatchWorkoutUpdateValidationTests {
         #expect(try context.fetch(FetchDescriptor<PendingWorkoutReflection>()).map(\.id) == [otherDraft.id])
     }
 
+    @MainActor
+    @Test("Stair floor corrections update one record and before-edit replays preserve the correction")
+    func persistsStairFloorCorrection() throws {
+        let schema = Schema([ExerciseRecord.self, WorkoutSet.self, PendingWorkoutReflection.self])
+        let container = try ModelContainer(for: schema, configurations:
+            ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none))
+        let context = container.mainContext
+        let suite = UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let tombstones = DeletedWorkoutTombstoneStore(defaults: defaults)
+        var watch = WatchWorkoutUpdate(
+            exerciseID: WorkoutActivityType.stairClimbing.rawValue,
+            exerciseName: WorkoutActivityType.stairClimbing.typeName,
+            completedSets: [], startTime: .now.addingTimeInterval(-300), endTime: .now,
+            heartRateSamples: [], recordID: UUID()
+        )
+        watch.cardio = WatchCardioDetails(
+            distance: nil, steps: 1_280, pace: nil, floors: nil, averageLevel: 8,
+            maximumLevel: 8, levelChanges: [], autoIntensity: nil, stairFloorEstimate: 80
+        )
+        let estimate = watch
+        func receive(_ update: WatchWorkoutUpdate, includesEffortEdit: Bool) throws -> Bool {
+            let data = try JSONEncoder().encode(update)
+            let decoded = try JSONDecoder().decode(WatchWorkoutUpdate.self, from: data).validated()
+            return DUNEApp.persistWatchCompletion(
+                decoded, includesEffortEdit: includesEffortEdit, context: context, tombstones: tombstones
+            )
+        }
+        #expect(try receive(estimate, includesEffortEdit: true))
+        let first = try #require(context.fetch(FetchDescriptor<ExerciseRecord>()).first)
+        first.rpe = 7
+        try context.save()
+        watch.cardio?.stairFloorCorrection = StairMachineFloorCorrection(
+            floors: 83, editedAt: Date(timeIntervalSinceReferenceDate: 100)
+        )
+        #expect(try receive(watch, includesEffortEdit: false))
+        #expect(try receive(estimate, includesEffortEdit: false))
+        let saved = try context.fetch(FetchDescriptor<ExerciseRecord>())
+        let record = try #require(saved.first)
+        #expect(saved.count == 1)
+        #expect(record.stairFloorEstimate == 80)
+        #expect(record.stairFloorCorrection?.floors == 83)
+        #expect(record.rpe == 7)
+        #expect(record.floorsAscended == nil)
+    }
+
     @Test("Watch completions retain distinct record and set identities without HealthKit")
     func completionIdentities() throws {
         var first = makeBaseUpdate()
