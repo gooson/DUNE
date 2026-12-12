@@ -545,9 +545,9 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         VisualAudit.capture("S06 featured artwork hero")
         if captureDuo {
             VisualAudit.capture("FOLD:closed S06 featured artwork hero")
-            guard app.scrollToHittableElementIfNeeded(heroID, maxSwipes: 4) else {
+            guard detail.exists, app.buttons[heroID].firstMatch.isHittable else {
                 VisualAudit.capture("S06 refolded artwork not hittable")
-                XCTFail("The artwork must remain tappable after the cover display takes over")
+                XCTFail("The detail and artwork must remain visible and tappable when the cover display takes over")
                 return
             }
         }
