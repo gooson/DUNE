@@ -1,0 +1,160 @@
+{
+  "source_revision": "228189873259a4951eb29066a866d44977fc7208",
+  "runtime": "iOS 27.2",
+  "theme": "crimsonWake",
+  "locale": "en_US",
+  "data": "DEBUG notificationRoutingSeeded running workout; 4000 m at 282 sec/km",
+  "captures": [
+    {
+      "name": "iphone",
+      "screen_id": "T26",
+      "label": "iPhone 18 Pro Max · 배지 공개",
+      "test": "NotificationBadgeRevealUITests/testSeededRunningBadgeRevealReplayAndRecordsAction()",
+      "xcresult": "Test-DUNEUITests-2026.12.12_15-37-51-+0900.xcresult",
+      "test_revision": "652bdaea7d7d2f2ea5f7bf9d49ba0d3fda714695",
+      "pixel_width": 1320,
+      "pixel_height": 2868,
+      "sha256": "cfc10d7136ee2129ac6a3c40af3e3b80bebd82b8d71a817139a2eba4c5cf0af8",
+      "file": "images/iphone.png"
+    },
+    {
+      "name": "iphone-reduced-motion",
+      "screen_id": "T26",
+      "label": "iPhone 18 Pro Max · 동작 줄이기",
+      "test": "NotificationBadgeRevealUITests/testSystemReduceMotionKeepsBadgeStatic()",
+      "xcresult": "Test-DUNEUITests-2026.12.12_15-37-51-+0900.xcresult",
+      "test_revision": "652bdaea7d7d2f2ea5f7bf9d49ba0d3fda714695",
+      "pixel_width": 1320,
+      "pixel_height": 2868,
+      "sha256": "cdacc7dd55037c591df5d1b4a27e63eac7bbe4e008259c6a3537431f59501656",
+      "file": "images/iphone-reduced-motion.png"
+    },
+    {
+      "name": "iphone-personal-records",
+      "screen_id": "T16",
+      "label": "iPhone 18 Pro Max · 개인 기록",
+      "test": "NotificationBadgeRevealUITests/testSeededRunningBadgeRevealReplayAndRecordsAction()",
+      "xcresult": "Test-DUNEUITests-2026.12.12_15-37-51-+0900.xcresult",
+      "test_revision": "652bdaea7d7d2f2ea5f7bf9d49ba0d3fda714695",
+      "pixel_width": 1320,
+      "pixel_height": 2868,
+      "sha256": "ed4993406923a73f1dc1c7e29aa1a367cbade2275ffc39ab48428d6ef1c75fd0",
+      "file": "images/iphone-personal-records.png"
+    },
+    {
+      "name": "ipad",
+      "screen_id": "T26",
+      "label": "iPad Pro 13-inch (M5) · 배지 공개",
+      "test": "NotificationBadgeRevealUITests/testSeededRunningBadgeRevealReplayAndRecordsAction()",
+      "xcresult": "Test-DUNEUITests-2026.12.12_15-43-45-+0900.xcresult",
+      "test_revision": "652bdaea7d7d2f2ea5f7bf9d49ba0d3fda714695",
+      "pixel_width": 2064,
+      "pixel_height": 2752,
+      "sha256": "1e4f8e3c1d349f28a7c72ccefec71ba7b26d149050e98c392bcdc7d1d35dfc54",
+      "file": "images/ipad.png"
+    },
+    {
+      "name": "ipad-personal-records",
+      "screen_id": "T16",
+      "label": "iPad Pro 13-inch (M5) · 개인 기록",
+      "test": "NotificationBadgeRevealUITests/testSeededRunningBadgeRevealReplayAndRecordsAction()",
+      "xcresult": "Test-DUNEUITests-2026.12.12_15-43-45-+0900.xcresult",
+      "test_revision": "652bdaea7d7d2f2ea5f7bf9d49ba0d3fda714695",
+      "pixel_width": 2064,
+      "pixel_height": 2752,
+      "sha256": "f81fa9bc6e44b34adac0fcc8ab28e31c207cc96b145f3142a3d5ba7e44763b7a",
+      "file": "images/ipad-personal-records.png"
+    },
+    {
+      "name": "duo-folded",
+      "screen_id": "T26",
+      "label": "iPhone Duo 접힘 · 배지 공개",
+      "test": "NotificationBadgeRevealUITests/testSeededRunningBadgeRevealReplayAndRecordsAction()",
+      "xcresult": "Test-DUNEUITests-2026.12.12_15-31-45-+0900.xcresult",
+      "test_revision": "d4112d9a010829b8a156e2f18bf25db17111db72",
+      "active_display": {
+        "name": "LCD",
+        "displayId": 1,
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "currentOrientation": "rot0",
+        "backlightState": "activeOn"
+      },
+      "capture_checkpoint": 3,
+      "posture_checkpoint": 2,
+      "pixel_width": 1398,
+      "pixel_height": 2034,
+      "sha256": "0ac00ed2e96bbec3d81900a2437888cf60b2cff809360d9cf10320a12d07c092",
+      "file": "images/duo-folded.png"
+    },
+    {
+      "name": "duo-unfolded",
+      "screen_id": "T26",
+      "label": "iPhone Duo 펼침 · 배지 공개",
+      "test": "NotificationBadgeRevealUITests/testSeededRunningBadgeRevealReplayAndRecordsAction()",
+      "xcresult": "Test-DUNEUITests-2026.12.12_15-31-45-+0900.xcresult",
+      "test_revision": "d4112d9a010829b8a156e2f18bf25db17111db72",
+      "active_display": {
+        "name": "LCD-1",
+        "displayId": 3,
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90",
+        "backlightState": "activeOn"
+      },
+      "capture_checkpoint": 4,
+      "posture_checkpoint": 4,
+      "pixel_width": 2853,
+      "pixel_height": 2007,
+      "sha256": "4f25bb3ee6e7c59e694e655b85d990e841c742eb4054ce9c95ad82df7281d0e1",
+      "file": "images/duo-unfolded.png"
+    },
+    {
+      "name": "duo-unfolded-personal-records",
+      "screen_id": "T16",
+      "label": "iPhone Duo 펼침 · 개인 기록",
+      "test": "NotificationBadgeRevealUITests/testSeededRunningBadgeRevealReplayAndRecordsAction()",
+      "xcresult": "Test-DUNEUITests-2026.12.12_15-31-45-+0900.xcresult",
+      "test_revision": "d4112d9a010829b8a156e2f18bf25db17111db72",
+      "active_display": {
+        "name": "LCD-1",
+        "displayId": 3,
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90",
+        "backlightState": "activeOn"
+      },
+      "capture_checkpoint": 5,
+      "posture_checkpoint": 4,
+      "pixel_width": 2853,
+      "pixel_height": 2007,
+      "sha256": "03e8b82cb06bae6a92f628fe2a5f7820f7a3133e9d00b54bf3f5ae942d464b93",
+      "file": "images/duo-unfolded-personal-records.png"
+    }
+  ],
+  "pending": [],
+  "verification": {
+    "ios_unit_passed": 67,
+    "iphone_ui_passed": 6,
+    "iphone_ui_passed_breakdown": "4 unchanged cases in full selection, 2 motion cases in scoped rerun",
+    "ipad_ui_passed": 1,
+    "duo_ui_passed": 1,
+    "duo": "closed and openFlat verified by official active-display readback, native PNG and accessibility hierarchy"
+  },
+  "attempts": [
+    {
+      "scope": "Duo",
+      "result": "Earlier boot and numeric hinge readback failures. On the final audit, the guest app ran after a bootstatus migration warning; both active panels were verified by devicectl. A local post-check originally expected only the four explicit checkpoints. XCTest also emitted its setup and teardown checkpoints; the completed receipt, all six checkpoints, both display JSONs and the selected accessibility landmarks were revalidated."
+    },
+    {
+      "scope": "iPhone",
+      "result": "First run 5/6 with Reduce Motion already on. The first motion retry reached both product checks, but failed to verify preference restoration. The final scoped run reopens Settings for restore and checks the actual switch."
+    }
+  ]
+}

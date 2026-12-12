@@ -1199,6 +1199,43 @@ enum TestDataSeeder {
         ]
 
         if scenario == .notificationRoutingSeeded {
+            if ProcessInfo.processInfo.arguments.contains("--ui-notification-badge-reveal-fixture") {
+                // Use the production reward evaluator so the reveal snapshot and the
+                // Personal Records destination describe the same running workout.
+                let bundleID = Bundle.main.bundleIdentifier ?? "com.dailve"
+                UserDefaults.standard.removeObject(forKey: "\(bundleID).personalRecords.\(WorkoutActivityType.running.rawValue)")
+                let workout = WorkoutSummary(
+                    id: "ui-test-badge-reveal-running",
+                    type: "running",
+                    activityType: .running,
+                    duration: 1_128,
+                    calories: nil,
+                    distance: 4_000,
+                    date: referenceDate,
+                    isFromThisApp: false,
+                    averagePace: 282
+                )
+                let newPRTypes = PersonalRecordStore.shared.updateIfNewRecords(workout)
+                let outcome = PersonalRecordStore.shared.evaluateReward(for: workout, newPRTypes: newPRTypes)
+                if let event = outcome.representativeEvent,
+                   let badgeInsight = EvaluateHealthInsightUseCase.evaluateWorkoutReward(
+                       activityName: workout.activityType.typeName,
+                       representativeEvent: event,
+                       unlockedBadges: outcome.unlockedBadges
+                   ) {
+                    insights.insert(badgeInsight, at: 0)
+                }
+                insights.append(
+                    HealthInsight(
+                        type: .workoutPR,
+                        title: "Legacy Personal Records Fixture",
+                        body: "Open the existing Personal Records destination.",
+                        severity: .celebration,
+                        date: referenceDate.addingTimeInterval(-1),
+                        route: .activityPersonalRecords
+                    )
+                )
+            }
             if ProcessInfo.processInfo.arguments.contains("--ui-design-map-notification-details") {
                 insights.insert(contentsOf: [
                     HealthInsight(

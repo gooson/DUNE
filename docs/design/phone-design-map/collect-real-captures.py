@@ -61,6 +61,7 @@ OVERLAY_HINTS = {
     "exercise-session-detail-scroll": "W27",
     "notification-message-detail-screen": "T12",
     "notification-destination-unavailable-screen": "T13",
+    "notification-badge-reveal-title": "T26",
     "activity-fatigue-info-sheet": "A14",
     "activity-muscle-detail-popover-sheet": "A13",
     "activity-fatigue-algorithm-sheet": "A15",
@@ -470,6 +471,13 @@ def render_portal() -> None:
                    if preview_image.exists() else '<div class="pending">캡처 대기</div>')
         entries.append(f'<a class="card" href="{device}/index.html">{preview}<div class="meta">'
                        f'<strong>{label}</strong><span>{count} / {applicable_count(ROWS, device)} 화면</span></div></a>')
+    badge_gallery = "badge-reveal-2026-12-12"
+    if (HERE / "actual" / badge_gallery / "index.html").is_file():
+        entries.append(
+            f'<a class="card" href="{badge_gallery}/index.html">'
+            f'<img src="{badge_gallery}/images/iphone.png" alt="T26 새 배지 획득 실제 캡처">'
+            '<div class="meta"><strong>T26 새 배지 획득</strong><span>배지 공개와 개인 기록 이동</span></div></a>'
+        )
     watch_index = HERE / "actual" / "watch" / "capture-index.json"
     watch_count = len(json.loads(watch_index.read_text()).get("captured", {})) if watch_index.exists() else 0
     watch_preview = "watch/images/S01.png" if (HERE / "actual" / "watch" / "images" / "S01.png").exists() else "../../watch-workout/watch-workout-design.png"
