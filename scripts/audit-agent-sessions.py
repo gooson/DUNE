@@ -117,21 +117,22 @@ def project_for(cwd: str) -> str:
     return parts[-1] if parts else "unknown"
 
 
-def codex_role(payload: dict[str, Any]) -> str:
+def codex_spawn_metadata(payload: dict[str, Any]) -> dict[str, Any]:
     source = payload.get("source")
-    thread_source = payload.get("thread_source")
     spawn = source.get("subagent") if isinstance(source, dict) else None
-    if isinstance(spawn, dict):
-        nested_spawn = spawn.get("thread_spawn")
-        if isinstance(nested_spawn, dict) and nested_spawn:
-            spawn = nested_spawn
-    else:
-        spawn = {}
+    if not isinstance(spawn, dict):
+        return {}
+    nested_spawn = spawn.get("thread_spawn")
+    return nested_spawn if isinstance(nested_spawn, dict) and nested_spawn else spawn
+
+
+def codex_role(payload: dict[str, Any]) -> str:
+    spawn = codex_spawn_metadata(payload)
     path = str(payload.get("agent_path") or spawn.get("agent_path") or "")
     role = str(spawn.get("agent_role") or "").lower()
     if "guardian" in path.lower() or "guardian" in role:
         return "guardian"
-    if payload.get("parent_thread_id") or spawn.get("parent_thread_id") or thread_source == "subagent":
+    if payload.get("parent_thread_id") or spawn.get("parent_thread_id") or payload.get("thread_source") == "subagent":
         return "subagent"
     return "root"
 
@@ -245,12 +246,15 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                                 "claude_usage_messages": 0, "codex_foreign_session_meta": 0,
                                 "codex_inherited_events": 0, "codex_foreign_usage_records": 0}
     rows: list[dict[str, Any]] = []
+    observed_spans: dict[tuple[str, str], tuple[datetime, datetime]] = {}
+    last_task_events: dict[str, tuple[datetime, int, str]] = {}
+    first_usage_models: dict[str, tuple[datetime, str]] = {}
     codex_responses: dict[str, tuple[datetime, dict[str, Any], dict[str, int], int, dict[str, str], str]] = {}
     claude_messages: dict[str, tuple[datetime, dict[str, Any], dict[str, int], int, dict[str, str]]] = {}
     legacy_records: list[tuple[datetime, dict[str, Any], dict[str, int], int, dict[str, str], str, tuple[int, ...], str]] = []
     legacy_baselines: dict[str, tuple[datetime, int, dict[str, int]]] = {}
     modern_turns: set[tuple[str, str]] = set()
-    usage_items: list[tuple[dict[str, Any], dict[str, int], dict[str, str]]] = []
+    usage_items: list[tuple[datetime, dict[str, Any], dict[str, int], dict[str, str]]] = []
     seen_legacy: set[tuple[str, str, datetime, tuple[int, ...], str]] = set()
     earlier_codex_ids: set[str] = set()
     earlier_claude_ids: set[str] = set()
@@ -261,7 +265,13 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
     seen_tool_outputs: set[tuple[str, str]] = set()
     turn_projects: dict[str, tuple[str, str] | None] = {}
     guardian_parents: dict[tuple[str, str], str] = {}
+    guardian_starts: dict[tuple[str, str], datetime] = {}
+    review_terminals: dict[tuple[str, str], datetime] = {}
+    guardian_usage_outside: set[tuple[str, str]] = set()
     guardian_usage: dict[tuple[str, str], dict[str, int]] = {}
+    subagent_links: set[tuple[str, str]] = set()
+    evidence_gaps_by_session: dict[str, Counter[str]] = defaultdict(Counter)
+    unattributed_evidence_gaps: Counter[str] = Counter()
     escalation_signals: Counter[tuple[str, str]] = Counter()
     waits: dict[str, Counter[str]] = defaultdict(Counter)
     for provider, path in paths:
@@ -276,15 +286,19 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
         last_wait: dict[tuple[str, tuple[str, str]], bytes] = {}
         current_turn = "unknown"
         session_in_window = False
+        first_observed = last_observed = None
+        file_evidence_gaps: Counter[str] = Counter()
         try:
             for line_no, line in jsonl_lines(path):
                 try:
                     event = json.loads(line)
                 except (ValueError, TypeError):
                     coverage["malformed_lines"] += 1
+                    file_evidence_gaps["malformed_lines"] += 1
                     continue
                 if not isinstance(event, dict):
                     coverage["malformed_lines"] += 1
+                    file_evidence_gaps["malformed_lines"] += 1
                     continue
                 kind = event.get("type")
                 payload = event.get("payload")
@@ -299,6 +313,12 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                         owner_id = owner_id or meta_id
                         if owner_id:
                             row["session_id"] = owner_id
+                        row["role"] = codex_role(payload)
+                        if row["role"] == "subagent" and owner_id:
+                            parent = identifier(payload.get("parent_thread_id")) or identifier(
+                                codex_spawn_metadata(payload).get("parent_thread_id"))
+                            if parent and parent != owner_id:
+                                subagent_links.add((parent, owner_id))
                         inherited_until = max(inherited_until, number(payload.get("subagent_history_start_ordinal")))
                     else:
                         ordinal = event.get("ordinal")
@@ -314,21 +334,33 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                 when = timestamp(event.get("timestamp"))
                 if when is None:
                     coverage["events_without_timestamp"] += 1
-                    if event.get("type") == "token_usage_record" or (
-                        event.get("type") == "event_msg" and isinstance(event.get("payload"), dict)
-                        and event["payload"].get("type") == "token_count") or (
+                    if kind == "token_usage_record" or (
+                        kind == "event_msg" and payload.get("type") == "token_count") or (
                         provider == "claude" and event.get("type") == "assistant"
                         and isinstance(event.get("message"), dict) and "usage" in event["message"]):
                         coverage["usage_events_without_timestamp"] += 1
+                        file_evidence_gaps["untimed_usage"] += 1
+                    if kind == "event_msg" and payload.get("type") in ("task_started", "task_complete", "turn_aborted"):
+                        file_evidence_gaps["untimed_task_events"] += 1
                     continue
                 current = in_window(when, start, end)
+                first_observed = min(first_observed, when) if first_observed is not None else when
+                last_observed = max(last_observed, when) if last_observed is not None else when
                 session_in_window |= current
                 if current and row["first_line"] is None:
                     row["first_line"] = line_no
                 if provider == "codex":
+                    if kind == "event_msg" and payload.get("type") in ("task_started", "task_complete", "turn_aborted"):
+                        session_id = row["session_id"]
+                        task_event = (when, line_no, payload["type"])
+                        if session_id not in last_task_events or task_event[:2] > last_task_events[session_id][:2]:
+                            last_task_events[session_id] = task_event
+                        if row["role"] == "guardian" and payload["type"] in ("task_complete", "turn_aborted"):
+                            review_turn = identifier(payload.get("turn_id")) or current_turn
+                            review_key = (session_id, review_turn)
+                            review_terminals[review_key] = max(when, review_terminals.get(review_key, when))
                     if kind == "session_meta":
                         row["project"] = project_for(str(payload.get("cwd") or ""))
-                        row["role"] = codex_role(payload)
                     elif kind == "turn_context":
                         row["model"] = str(payload.get("model") or row["model"])
                         row["effort"] = identifier(payload.get("effort")) or "unknown"
@@ -344,7 +376,11 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                         turn_id = str(payload.get("turn_id") or current_turn)
                         if not isinstance(usage, dict) or not any(k in usage for k in ("input_tokens", "output_tokens")):
                             coverage["usage_without_supported_fields"] += 1
+                            if current:
+                                file_evidence_gaps["unsupported_usage"] += 1
                         elif isinstance(response_id, str) and response_id:
+                            if row["role"] == "guardian" and not current:
+                                guardian_usage_outside.add((row["session_id"], turn_id))
                             modern_turns.add((row["session_id"], turn_id))
                             if when < start:
                                 earlier_codex_ids.add(response_id)
@@ -357,12 +393,16 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                                     codex_responses[response_id] = (when, row, codex_usage(usage), line_no, metadata, turn_id)
                         else:
                             coverage["usage_missing_response_id"] += 1
+                            if current:
+                                file_evidence_gaps["missing_response_id"] += 1
                     elif kind == "event_msg":
                         subtype = payload.get("type")
                         if subtype == "token_count":
                             info = payload.get("info") or {}
                             counter = info.get("total_token_usage") if isinstance(info, dict) else None
                             if isinstance(counter, dict):
+                                if row["role"] == "guardian" and not current:
+                                    guardian_usage_outside.add((row["session_id"], current_turn))
                                 observed = codex_usage(counter)
                                 metadata = {key: row[key] for key in DIMENSIONS}
                                 signature = tuple(observed[field] for field in FIELDS)
@@ -382,8 +422,10 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                                 row["role"] = "guardian"
                                 parent_turn = identifier(attribution.get("parent_turn_id"))
                                 review_turn = identifier(payload.get("turn_id"))
-                                if parent_turn and review_turn and when < end:
-                                    guardian_parents[(row["session_id"], review_turn)] = parent_turn
+                                if parent_turn and review_turn:
+                                    review_key = (row["session_id"], review_turn)
+                                    guardian_parents[review_key] = parent_turn
+                                    guardian_starts[review_key] = min(when, guardian_starts.get(review_key, when))
                         if current and subtype in ("task_started", "task_complete", "turn_aborted"):
                             if subtype == "turn_aborted":
                                 turn_id = str(payload.get("turn_id") or payload.get("root_turn_id") or f"{path}:{line_no}")
@@ -509,9 +551,17 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                                 row["events"][subtype] += 1
         except (OSError, UnicodeError) as error:
             coverage["read_errors"].append({"source": str(path), "error": str(error)[:200]})
+            file_evidence_gaps["read_errors"] += 1
         else:
             coverage["files_scanned"] += 1
         row["in_window"] = session_in_window
+        if provider == "codex" and file_evidence_gaps:
+            gaps = evidence_gaps_by_session[owner_id] if owner_id else unattributed_evidence_gaps
+            gaps.update(file_evidence_gaps)
+        if first_observed is not None and last_observed is not None:
+            session_key = (provider, row["session_id"])
+            first, last = observed_spans.get(session_key, (first_observed, last_observed))
+            observed_spans[session_key] = (min(first, first_observed), max(last, last_observed))
     if claude_messages:
         # A later partial block can be scanned before its in-window archive copy.
         eligible_ids = claude_messages.keys()
@@ -547,7 +597,7 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
     for when, row, usage, line_no, metadata, turn_id in codex_responses.values():
         if in_window(when, start, end):
             add_usage(row["tokens"], usage)
-            usage_items.append((row, usage, metadata))
+            usage_items.append((when, row, usage, metadata))
             coverage["modern_usage_records"] += 1
             row["usage_records"] += 1
             row["first_line"] = row["first_line"] or line_no
@@ -571,7 +621,7 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
         previous_legacy[row["session_id"]] = observed
         if in_window(when, start, end) and usage["total"] and (row["session_id"], turn_id) not in modern_turns:
             add_usage(row["tokens"], usage)
-            usage_items.append((row, usage, metadata))
+            usage_items.append((when, row, usage, metadata))
             coverage["legacy_usage_records"] += 1
             row["usage_records"] += 1
             row["first_line"] = row["first_line"] or line_no
@@ -580,17 +630,24 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
     for when, row, usage, line_no, metadata in claude_messages.values():
         if in_window(when, start, end):
             add_usage(row["tokens"], usage)
-            usage_items.append((row, usage, metadata))
+            usage_items.append((when, row, usage, metadata))
             coverage["claude_usage_messages"] += 1
             row["usage_records"] += 1
             row["first_line"] = row["first_line"] or line_no
     groups: dict[str, dict[str, dict[str, int]]] = {dimension: defaultdict(blank_usage)
                                                     for dimension in (*DIMENSIONS, "model_effort")}
+    subagents_with_usage: set[str] = set()
     event_counts: Counter[str] = Counter()
     calls: Counter[str] = Counter()
     output_proxy = {"count": 0, "bytes": 0, "large_count": 0, "truncation_marker_count": 0}
-    for row, usage, metadata in usage_items:
+    for when, row, usage, metadata in usage_items:
         metadata = {**metadata, "model_effort": f"{metadata['model']} / {metadata['effort']}"}
+        if row["provider"] == "codex":
+            if metadata["role"] == "subagent":
+                subagents_with_usage.add(row["session_id"])
+            first_usage = first_usage_models.get(row["session_id"])
+            if first_usage is None or when < first_usage[0]:
+                first_usage_models[row["session_id"]] = (when, metadata["model_effort"])
         for dimension in groups:
             add_usage(groups[dimension][metadata[dimension]], usage)
             bucket = row["usage_breakdown"].setdefault(dimension, {}).setdefault(metadata[dimension], blank_usage())
@@ -604,7 +661,13 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
     for usage in groups["provider"].values():
         add_usage(totals, usage)
     def compact_row(row: dict[str, Any]) -> dict[str, Any]:
+        span = observed_spans.get((row["provider"], row["session_id"]))
+        task_event = last_task_events.get(row["session_id"]) if row["provider"] == "codex" else None
+        first_usage = first_usage_models.get(row["session_id"]) if row["provider"] == "codex" else None
         return {**row, "events": dict(row["events"]), "tool_calls": dict(row["tool_calls"]),
+                "observed_event_span": {"first": span[0].isoformat(), "last": span[1].isoformat()} if span else None,
+                "last_observed_task_event": task_event[2] if task_event else None,
+                "first_observed_usage_model_effort": first_usage[1] if first_usage else None,
                 "last_observed_model": row["model"], "last_observed_project": row["project"],
                 "last_observed_role": row["role"]}
     sessions = {(row["provider"], row["session_id"]) for row in rows if row["in_window"]}
@@ -629,13 +692,29 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
         })
         parent_row["review_turns"] += 1
         add_usage(parent_row["review_tokens"], usage)
+    parents_with_incomplete_reviews: set[str] = set()
+    for review, parent_turn in guardian_parents.items():
+        parent = turn_projects.get(parent_turn)
+        if not parent:
+            continue
+        terminal = review_terminals.get(review)
+        if (review not in guardian_usage or review in guardian_usage_outside
+                or not in_window(guardian_starts[review], start, end) or not in_window(terminal, start, end)
+                or evidence_gaps_by_session.get(review[0])):
+            parents_with_incomplete_reviews.add(parent[0])
     for metrics in waits.values():
         metrics["unmatched_calls"] = metrics["eligible_calls"] - metrics["matched_results"]
+    unlinked_subagents = subagents_with_usage - {child for _, child in subagent_links}
+    if unlinked_subagents:
+        unattributed_evidence_gaps["subagent_sessions_without_parent"] = len(unlinked_subagents)
     return {"window": {"start": start.isoformat(), "end_exclusive": end.isoformat()},
             "coverage": coverage, "tokens": totals,
             "metric_definitions": {"uncached": "input excluding cached reads and cache writes; Claude input includes all three categories",
                                    "reasoning": "subset of output, not additional tokens",
                                    "session_model_project_role": "last observed metadata; use usage_breakdown for token attribution",
+                                   "observed_event_span": "first and last owned events across discovered copies, including outside the audit window",
+                                   "last_observed_task_event": "latest owned Codex task start, completion, or abort across discovered copies",
+                                   "first_observed_usage_model_effort": "model and effort of the earliest counted Codex usage in the window",
                                    "workflow_wait": "matched in-window tool calls and results, with explicit target and running state",
                                    "workflow_approval": "parent turn attribution; escalation signals are not per-action review links",
                                    "tool_output_proxy": "UTF-8 bytes of serialized locally recorded output, including image payloads"},
@@ -643,6 +722,13 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
             "event_counts": dict(event_counts), "tool_calls": dict(calls),
             "tool_output_proxy": output_proxy,
             "workflow": {"waiting_by_project": dict(waits), "approval_reviews_unlinked": unlinked_reviews,
+                         "approval_reviews_incomplete_parent_sessions": sorted(parents_with_incomplete_reviews),
+                         "codex_subagent_links": [
+                             {"parent_session_id": parent, "child_session_id": child}
+                             for parent, child in sorted(subagent_links)
+                         ],
+                         "codex_evidence_gaps_by_session": dict(evidence_gaps_by_session),
+                         "codex_unattributed_evidence_gaps": dict(unattributed_evidence_gaps),
                          "approval_reviews_by_parent": sorted(parent_reviews.values(), key=lambda parent: (
                              -(parent["review_tokens"]["input"] - parent["review_tokens"]["cached"]
                                + parent["review_tokens"]["output"]), parent["parent_turn_id"]))},

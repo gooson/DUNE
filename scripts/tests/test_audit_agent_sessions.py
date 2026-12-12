@@ -213,6 +213,94 @@ class AuditAgentSessionsTests(unittest.TestCase):
                 self.assertEqual(result["tokens"]["total"], 0)
                 self.assertEqual(result["coverage"]["legacy_usage_records"], 0)
 
+    def test_observed_span_includes_owned_events_in_out_of_window_copies(self):
+        write_lines(self.codex / "archived_sessions/old.jsonl", [
+            codex_event("2026-09-30T23:00:00Z", "session_meta", {"id": "continued"}),
+        ])
+        write_lines(self.codex / "sessions/in-window.jsonl", [
+            codex_event("2026-10-01T01:00:00Z", "session_meta", {"id": "continued"}),
+            codex_event("2026-10-01T01:00:00Z", "turn_context", {"effort": "medium", "model": "first"}),
+            codex_event("2026-10-01T01:00:01Z", "token_usage_record", {
+                "response_id": "response", "usage": {"input_tokens": 10}}),
+            codex_event("2026-10-01T01:00:02Z", "event_msg", {"type": "task_complete", "turn_id": "closed"}),
+        ])
+        write_lines(self.codex / "sessions/later.jsonl", [
+            codex_event("2026-10-22T01:00:00Z", "session_meta", {"id": "continued"}),
+            codex_event("2026-10-22T01:00:00Z", "event_msg", {"type": "task_started", "turn_id": "new"}),
+        ])
+        report = self.audit()
+        self.assertEqual(len(report["sessions"]), 1)
+        self.assertEqual(report["sessions"][0]["observed_event_span"], {
+            "first": "2026-09-30T23:00:00+00:00", "last": "2026-10-22T01:00:00+00:00",
+        })
+        self.assertEqual(report["tokens"]["total"], 10)
+        self.assertEqual(report["sessions"][0]["last_observed_task_event"], "task_started")
+        self.assertEqual(report["sessions"][0]["first_observed_usage_model_effort"], "first / medium")
+
+    def test_pilot_evidence_gaps_and_subagent_links_are_scoped_to_codex_sessions(self):
+        when = "2026-10-02T01:00:00Z"
+        write_lines(self.codex / "sessions/root.jsonl", [
+            codex_event(when, "session_meta", {"id": "root"}),
+            codex_event(when, "event_msg", {"type": "task_complete", "turn_id": "done"}),
+            codex_event(None, "event_msg", {"type": "task_started", "turn_id": "untimed"}),
+        ])
+        write_lines(self.codex / "sessions/child.jsonl", [
+            codex_event("2026-10-23T01:00:00Z", "session_meta", {"id": "child", "source": {
+                "subagent": {"thread_spawn": {"parent_thread_id": "root"}}}}),
+        ])
+        broken_claude = self.claude / "projects" / "broken.jsonl"
+        broken_claude.parent.mkdir(parents=True, exist_ok=True)
+        broken_claude.write_text("not-json\n", encoding="utf-8")
+
+        report = self.audit()
+        self.assertEqual(report["coverage"]["malformed_lines"], 1)
+        self.assertEqual(report["workflow"]["codex_subagent_links"], [
+            {"parent_session_id": "root", "child_session_id": "child"},
+        ])
+        self.assertEqual(report["workflow"]["codex_evidence_gaps_by_session"], {
+            "root": {"untimed_task_events": 1},
+        })
+        self.assertEqual(report["workflow"]["codex_unattributed_evidence_gaps"], {})
+
+    def test_guardian_review_outside_window_marks_only_its_parent_session(self):
+        inside = "2026-10-02T01:00:00Z"
+        outside = "2026-10-22T01:00:00Z"
+        for parent in ("checked", "late"):
+            write_lines(self.codex / f"sessions/{parent}.jsonl", [
+                codex_event(inside, "session_meta", {"id": parent}),
+                codex_event(inside, "turn_context", {"turn_id": f"turn-{parent}"}),
+            ])
+            review = f"review-{parent}"
+            finish = outside if parent == "late" else inside
+            write_lines(self.codex / f"sessions/{review}.jsonl", [
+                codex_event(inside, "session_meta", {"id": review}),
+                codex_event(inside, "event_msg", {"type": "task_started", "turn_id": review,
+                    "turn_attribution": {"turn_trigger": "guardian_review", "parent_turn_id": f"turn-{parent}"}}),
+                codex_event(finish, "token_usage_record", {"turn_id": review, "response_id": review,
+                                                          "usage": {"input_tokens": 10}}),
+                codex_event(finish, "event_msg", {"type": "task_complete", "turn_id": review}),
+            ])
+
+        report = self.audit()
+        workflow = report["workflow"]
+        self.assertEqual(workflow["approval_reviews_incomplete_parent_sessions"], ["late"])
+        self.assertEqual(workflow["approval_reviews_unlinked"], 0)
+        self.assertEqual([row["parent_session_id"] for row in workflow["approval_reviews_by_parent"]], ["checked"])
+
+    def test_billable_subagent_with_unknown_parent_is_an_unattributed_gap(self):
+        when = "2026-10-02T01:00:00Z"
+        write_lines(self.codex / "sessions/subagent.jsonl", [
+            codex_event(when, "session_meta", {"id": "subagent", "thread_source": "subagent"}),
+            codex_event(when, "token_usage_record", {"response_id": "response", "usage": {"input_tokens": 3}}),
+        ])
+
+        report = self.audit()
+        self.assertEqual(report["workflow"]["codex_subagent_links"], [])
+        self.assertEqual(report["workflow"]["codex_unattributed_evidence_gaps"], {
+            "subagent_sessions_without_parent": 1,
+        })
+        self.assertEqual(report["tokens"]["total"], 3)
+
     def test_fork_owns_usage_after_inherited_history(self):
         when = "2026-10-03T00:00:00Z"
         parent_id = "00000000-0000-0000-0000-000000000001"

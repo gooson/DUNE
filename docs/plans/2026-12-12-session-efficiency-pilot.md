@@ -51,3 +51,41 @@ python3 -B -m unittest scripts.tests.test_audit_agent_sessions
 | 모델 | 작업 유형·위험·플랫폼·selector, 최초 배정과 실제 모델·추론, 상향·하위 실행·후속 수정 포함 토큰, 자동 승인 검토, 시간과 결과 | 일반 작업 20쌍에서 쌍별 절감률 중앙값 15% 이상, 95% 구간 하한 양수, 필수 UI·테스트·승인과 재작업·P1/P2 지표 악화 없음 |
 
 일반 작업은 같은 위험도와 검증 범위로 짝짓고 새 작업을 두 군에 무작위 배정한다. 실패와 재작업 사용량도 최초 배정군에 포함하고, 사용자가 지정한 모델과 추론 강도는 해당 작업에서 적용한다. 절감 측정을 위해 동일 작업의 전체 배포를 반복하지 않는다. 대기와 재사용은 [공통 실행 규칙](../../.codex/skill-compat.md)과 [동일 증거 기준](../../.codex/token-efficiency.md)을 따른다. 요청된 `$run`은 모든 필수 단계와 보고를 수행한다.
+
+## 모델 비교 실행
+
+별개의 새 작업을 사전 배정하고 로컬 manifest에 쌍을 기록한다. 실험 기간을 포함하는 감사 JSON과 manifest를 사용한다.
+
+```json
+{
+  "pairs": [
+    {
+      "id": "pair-01",
+      "high": {
+        "sessions": ["task-high-session"],
+        "required_checks_passed": true,
+        "unresolved_p1_p2": 0,
+        "rework_count": 0,
+        "elapsed_seconds": 180
+      },
+      "medium": {
+        "sessions": ["task-medium-session", "escalated-followup-session"],
+        "required_checks_passed": true,
+        "unresolved_p1_p2": 0,
+        "rework_count": 0
+      }
+    }
+  ]
+}
+```
+
+```sh
+python3 -B scripts/compare-session-efficiency.py \
+  --audit .codex-checks/session-audit/pilot.json \
+  --pairs .codex-checks/session-audit/pairs.json
+```
+
+- 비교 작업마다 전용 세션을 사용하고 사전 배정 기록을 남긴다. 각 arm의 `sessions`는 배정 당시 시작한 주 세션을 첫 번째에 둔다. 같은 작업의 모든 후속 턴과 실패·중단·상향·하위 작업 비용을 최초 배정에 포함한다. 로그에서 연결이 확인된 하위 세션이 목록에서 빠지면 판정을 보류한다. 별도 세션에서 이어진 작업의 연결이 로그에 없으면 입력자가 기록을 확인해 추가한다.
+- 완료 또는 중단 증거를 확인한 작업만 기록한다. 감사 기간은 배정된 세션의 관측 전체 구간을 포함해야 한다. 최신 작업 이벤트가 완료 또는 중단인지, 첫 세션의 첫 사용량이 배정된 Sol 6.2 모델·추론으로 기록됐는지 확인한다. 관련 Codex 로그의 읽기·시간 누락 및 귀속을 확인할 수 없는 Codex 오류는 판정을 보류한다. 승인 검토의 부모 연결이나 집계 기간 내 완료·사용량 증거가 부족해도 보류한다.
+- 양 군의 필수 검증과 미해결 P1/P2를 확인하고, Medium의 쌍별 재작업 증가를 표시한다. 쌍별 절감률 중앙값의 95% 구간은 독립적인 작업 쌍을 가정한 이항 순서통계량으로 구한다. 소표본으로 구간을 산출할 수 없으면 미확인으로 기록한다.
+- 결과는 수동 검토 가능, 표본 수집 중, 품질·근거·비용 기준 보류 중 하나다. 검증·미해결 P1/P2·재작업 입력은 작업자가 증거를 확인해 기록한 값이다. 확대 적용 전에 해당 검증 receipt와 리뷰 결과를 확인한다. 입력 세션의 사용량이 확인되지 않으면 명시적인 오류를 반환한다.
