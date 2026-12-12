@@ -2,6 +2,66 @@ import XCTest
 
 @MainActor
 final class WatchSetRPEEntryUITests: WatchUITestBaseCase {
+    func testRestTimerShortTapAndLongPressAdjustment() throws {
+        startFixtureStrengthWorkout()
+        completeOneSetAndReachRestTimer()
+
+        let countdown = app.staticTexts["watch-rest-timer-countdown"].firstMatch
+        let addTime = app.buttons["watch-rest-timer-add-time"].firstMatch
+        XCTAssertTrue(countdown.waitForExistence(timeout: 5))
+        assertFirstViewportButtons(
+            ["watch-rest-timer-add-time", WatchAXID.restTimerRPERate, WatchAXID.restTimerSkipButton],
+            screenshot: "watch-rest-adjustment-default"
+        )
+        addScreenshotAttachment(named: "watch-rest-adjustment-default")
+
+        let beforeShortTap = try countdownSample(countdown)
+        addTime.tap()
+        let afterShortTap = try countdownSample(countdown)
+        assertTimerAdjustment(from: beforeShortTap, to: afterShortTap, expectedSeconds: 30)
+
+        let beforeLongPress = try countdownSample(countdown)
+        addTime.press(forDuration: 0.7)
+        let decrease = app.buttons["watch-rest-timer-decrease-time"].firstMatch
+        let increase = app.buttons["watch-rest-timer-increase-time"].firstMatch
+        let done = app.buttons["watch-rest-timer-adjustment-done"].firstMatch
+        assertFirstViewportButtons(
+            ["watch-rest-timer-decrease-time", "watch-rest-timer-increase-time", "watch-rest-timer-adjustment-done"],
+            screenshot: "watch-rest-adjustment-controls"
+        )
+        XCTAssertTrue(elementExists(WatchAXID.restTimerScreen, timeout: 5), "Adjustment should stay on the timer")
+        let afterLongPress = try countdownSample(countdown)
+        assertTimerAdjustment(from: beforeLongPress, to: afterLongPress, expectedSeconds: 0)
+        addScreenshotAttachment(named: "watch-rest-adjustment-controls")
+
+        let beforeDecrease = try countdownSample(countdown)
+        decrease.tap()
+        let afterDecrease = try countdownSample(countdown)
+        assertTimerAdjustment(from: beforeDecrease, to: afterDecrease, expectedSeconds: -10)
+
+        let beforeIncrease = try countdownSample(countdown)
+        increase.tap()
+        let afterIncrease = try countdownSample(countdown)
+        assertTimerAdjustment(from: beforeIncrease, to: afterIncrease, expectedSeconds: 10)
+
+        let runningLabel = countdown.label
+        XCTAssertEqual(
+            XCTWaiter.wait(
+                for: [XCTNSPredicateExpectation(
+                    predicate: NSPredicate(format: "label != %@", runningLabel),
+                    object: countdown
+                )],
+                timeout: 5
+            ),
+            .completed,
+            "Countdown should continue while adjustment controls are open"
+        )
+        done.tap()
+        XCTAssertTrue(addTime.waitForExistence(timeout: 5), "Done should restore the +30s control")
+        XCTAssertTrue(addTime.isHittable)
+        XCTAssertFalse(decrease.exists, "Done should dismiss adjustment controls")
+    }
+
     func testFirstSetCanRateRPEWhenNoEstimateExists() throws {
         startFixtureStrengthWorkout()
         completeOneSetAndReachRestTimer()
@@ -68,5 +128,27 @@ final class WatchSetRPEEntryUITests: WatchUITestBaseCase {
         captureDesignState("S07", visible: "watch-set-input-use-lighter-weight")
         XCTAssertTrue(tapElement("watch-set-input-use-lighter-weight", timeout: 5))
         XCTAssertFalse(elementExists("watch-set-input-use-lighter-weight", timeout: 1))
+    }
+
+    private func countdownSample(_ countdown: XCUIElement) throws -> (seconds: Int, time: Date) {
+        let label = countdown.label
+        let time = Date()
+        let components = label.split(separator: ":")
+        let minutes = components.first.flatMap { Int($0) }
+        let seconds = components.count == 2 ? Int(components[1]) : nil
+        let validSeconds = try XCTUnwrap(seconds, "Countdown should expose m:ss: \(label)")
+        XCTAssertTrue((0..<60).contains(validSeconds), "Countdown seconds should be 0...59: \(label)")
+        return (try XCTUnwrap(minutes, "Countdown should expose m:ss: \(label)") * 60 + validSeconds, time)
+    }
+
+    private func assertTimerAdjustment(
+        from before: (seconds: Int, time: Date),
+        to after: (seconds: Int, time: Date),
+        expectedSeconds: Int
+    ) {
+        let elapsed = after.time.timeIntervalSince(before.time)
+        let adjustedSeconds = Double(after.seconds - before.seconds) + elapsed
+        XCTAssertEqual(adjustedSeconds, Double(expectedSeconds), accuracy: 5,
+                       "Timer should change by \(expectedSeconds)s after accounting for elapsed time")
     }
 }
