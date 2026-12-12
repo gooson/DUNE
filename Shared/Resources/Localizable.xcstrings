@@ -1061,7 +1061,7 @@
       }
     },
     "%@ of 28 days measured" : {
-
+      "extractionState" : "manual"
     },
     "%@ of 100" : {
       "extractionState" : "manual",
@@ -1127,7 +1127,7 @@
       }
     },
     "%@ paired days" : {
-
+      "extractionState" : "manual"
     },
     "%@ percent" : {
       "extractionState" : "manual",
@@ -1270,6 +1270,7 @@
       }
     },
     "%@ sets · %@ reps" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -44729,6 +44730,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "반복 주기"
+          }
+        }
+      }
+    },
+    "Red Breath" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Red Breath"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "紅の息吹"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "붉은 호흡"
           }
         }
       }

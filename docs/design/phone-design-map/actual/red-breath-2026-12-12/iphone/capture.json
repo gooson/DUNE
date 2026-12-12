@@ -1,0 +1,186 @@
+{
+  "profile": "iphone",
+  "sourceRevision": "916749701",
+  "device": {
+    "architecture": "arm64",
+    "deviceId": "AE8D5A56-0AF8-4FD5-B22A-FA49F9E0E066",
+    "deviceName": "iPhone 18 Pro Max-wt-red-breath-theme-worktrees-3c95ff460a0b",
+    "modelName": "iPhone 18 Pro Max",
+    "osBuildNumber": "24B8117",
+    "osVersion": "27.2",
+    "platform": "iOS Simulator"
+  },
+  "testResult": {
+    "passed": 3,
+    "failed": 0
+  },
+  "batchFailedTests": 1,
+  "resultBundle": "Test-DUNEUITests-2026.12.12_13-58-35-+0900.xcresult",
+  "captures": [
+    {
+      "file": "S01-preview.png",
+      "label": "S01 · preview",
+      "test": "ArtistThemeNativeUITests/testRedBreathSelectionPersistsAfterRelaunch()",
+      "attachment": "screen-0-1320x2868-Artist redBreath light preview_0_C1693C16-5418-4C74-8E66-E2BB3D13C97D.png",
+      "sha256": "43eb6a76eadcc811618b9bd8e7f18aa97df75148a49e12d41a9ce5c28d7e570c",
+      "accessibility": {
+        "file": "S01-preview.txt",
+        "sha256": "3e370b6a748186f5e3814fc54cf6c4e882ab9250afea9153a6aaceb63dc223cf"
+      }
+    },
+    {
+      "file": "S01-selected-after-relaunch.png",
+      "label": "S01 · selected after relaunch",
+      "test": "ArtistThemeNativeUITests/testRedBreathSelectionPersistsAfterRelaunch()",
+      "attachment": "screen-0-1320x2868-Artist redBreath light selected after relaunch_0_4813D6E6-72AD-4D47-9277-40226EA82C32.png",
+      "sha256": "6df59f29c495512a38a67fee877d0de195250ffbc2feeb38003ea59dd6bc04fd",
+      "accessibility": {
+        "file": "S01-selected-after-relaunch.txt",
+        "sha256": "7ae958992b600afd7ef186b8a44a6b58526330ee7e16050d7f5e48951b99cc7f"
+      }
+    },
+    {
+      "file": "S01-selected-settings.png",
+      "label": "S01 · selected settings",
+      "test": "ArtistThemeNativeUITests/testRedBreathSelectionPersistsAfterRelaunch()",
+      "attachment": "screen-0-1320x2868-Artist redBreath light selected settings_0_07C3EB47-2724-4D34-97FE-5BE86B0F9875.png",
+      "sha256": "6df59f29c495512a38a67fee877d0de195250ffbc2feeb38003ea59dd6bc04fd",
+      "accessibility": {
+        "file": "S01-selected-settings.txt",
+        "sha256": "76fbe56e62f39f9fc113b26af70f2417ae0c164c7f885360a50339a32aeb9b4c"
+      }
+    },
+    {
+      "file": "dark-A01.png",
+      "label": "A01 · dark",
+      "test": "ArtistThemeNativeUITests/testRedBreathDarkRoots()",
+      "attachment": "screen-0-1320x2868-Artist redBreath dark A01_0_ED01D1A2-211A-4659-B249-0470CCA39903.png",
+      "sha256": "50734f9d7e3e68d6e9e99bc9641ecd2d782a2bb2eba3d23dfc6ebc68ba56a6c0",
+      "accessibility": {
+        "file": "dark-A01.txt",
+        "sha256": "110c7653e8bf65389438dd7b1c3718c975a8b625d9cd87db9f64fbf302f6623f"
+      }
+    },
+    {
+      "file": "dark-A02.png",
+      "label": "A02 · dark",
+      "test": "ArtistThemeNativeUITests/testRedBreathDarkRoots()",
+      "attachment": "screen-0-1320x2868-Artist redBreath dark A02_0_45ADFA69-2573-45A1-A4B3-CA37653647EF.png",
+      "sha256": "2d4675ac9d2b0105a11b4bf84c090d83be3c438620183ce7aa7693a083e335f4",
+      "accessibility": {
+        "file": "dark-A02.txt",
+        "sha256": "ff6192e8d22923a125e34d472cf4c67fda654983ef011f177d11cedffb8b368d"
+      }
+    },
+    {
+      "file": "dark-H01.png",
+      "label": "H01 · dark",
+      "test": "ArtistThemeNativeUITests/testRedBreathDarkRoots()",
+      "attachment": "screen-0-1320x2868-Artist redBreath dark H01_0_20B48E6D-33EA-4EDC-A1D2-02F028B82BB0.png",
+      "sha256": "eecd5886cc0d87886bc2b5f9477c3baf9fc2ce64f42d0af17fa78d9faa09c0fd",
+      "accessibility": {
+        "file": "dark-H01.txt",
+        "sha256": "5a416ead866f916cc0fd5efeb3a76353bc1de513eb08ca3490efce21d7e6112e"
+      }
+    },
+    {
+      "file": "dark-L01.png",
+      "label": "L01 · dark",
+      "test": "ArtistThemeNativeUITests/testRedBreathDarkRoots()",
+      "attachment": "screen-0-1320x2868-Artist redBreath dark L01_0_3DB7F019-67EB-46BF-BC37-ACE8C4B1266D.png",
+      "sha256": "3e191c1730e564fe8cb5114ecfcf6a0fd93baaec5aa5e0ffed6d0ede36aaed77",
+      "accessibility": {
+        "file": "dark-L01.txt",
+        "sha256": "bfca1a4eef615e340524ce250ed74f4a0f9f715d5be70f0acaea13a5cf2c9525"
+      }
+    },
+    {
+      "file": "dark-T03.png",
+      "label": "T03 · dark",
+      "test": "ArtistThemeNativeUITests/testRedBreathDarkRoots()",
+      "attachment": "screen-0-1320x2868-Artist redBreath dark T03_0_44C9380D-1898-4077-917A-B6C64667E147.png",
+      "sha256": "21993a25a8822d3e916b6233a799c08f497d48c1eede304323687bc8d48e2d00",
+      "accessibility": {
+        "file": "dark-T03.txt",
+        "sha256": "bbac7cecde36076759b60a30ab12f088ae959f3a18ca31a96b48d02a6249919a"
+      }
+    },
+    {
+      "file": "dark-T04.png",
+      "label": "T04 · dark",
+      "test": "ArtistThemeNativeUITests/testRedBreathDarkRoots()",
+      "attachment": "screen-0-1320x2868-Artist redBreath dark T04_0_C6B5C0F9-F9D0-4CB7-8926-3E194089AD84.png",
+      "sha256": "ccbfa23005426d488bcd8f61635a74de5c063fd4a9d4a9cfa9df0a76edb111eb",
+      "accessibility": {
+        "file": "dark-T04.txt",
+        "sha256": "e651c277d3c744d0f18abdc96db957163d86a18609cb6c5caee4c52efee679f4"
+      }
+    },
+    {
+      "file": "light-A01.png",
+      "label": "A01 · light",
+      "test": "ArtistThemeNativeUITests/testRedBreathLightRoots()",
+      "attachment": "screen-0-1320x2868-Artist redBreath light A01_0_01A8D9C3-0E13-4CFC-B247-5FD94C4AA25D.png",
+      "sha256": "85b26baaec309c76b6beebafac0ce7c7e8cf8413af5a2e7745570ab7b4091280",
+      "accessibility": {
+        "file": "light-A01.txt",
+        "sha256": "c42a0e5499b5d2760d51f5cb18032e3fb953c45a9572cd008479c6aecdca0614"
+      }
+    },
+    {
+      "file": "light-A02.png",
+      "label": "A02 · light",
+      "test": "ArtistThemeNativeUITests/testRedBreathLightRoots()",
+      "attachment": "screen-0-1320x2868-Artist redBreath light A02_0_DE87FFCB-F145-425B-BDB3-3FB6EAB11605.png",
+      "sha256": "83d3f3c6eddb60ed17d30d45353ffea1455bf3f23b32e42ecb54d67572794f5c",
+      "accessibility": {
+        "file": "light-A02.txt",
+        "sha256": "5a4ef1ff0d789297fa00af3822e2da5e8d2c34c23f934248bf24902f26263482"
+      }
+    },
+    {
+      "file": "light-H01.png",
+      "label": "H01 · light",
+      "test": "ArtistThemeNativeUITests/testRedBreathLightRoots()",
+      "attachment": "screen-0-1320x2868-Artist redBreath light H01_0_3D79C351-5E0E-4A1E-B048-682D72ED4D65.png",
+      "sha256": "fea584a322fce0f923bd65cf3cb55f4c0627bec16dcb938bb68e44f3ab73dcbc",
+      "accessibility": {
+        "file": "light-H01.txt",
+        "sha256": "4d5b4010ad1c00fdfcff160c496937cba0b3abb4ef8b7e92f15beb3d6305e721"
+      }
+    },
+    {
+      "file": "light-L01.png",
+      "label": "L01 · light",
+      "test": "ArtistThemeNativeUITests/testRedBreathLightRoots()",
+      "attachment": "screen-0-1320x2868-Artist redBreath light L01_0_7CCCF74F-D6FD-4B0D-8987-A6150A8DE343.png",
+      "sha256": "79ca5b909c0faeabfca8d84eb14bd238c2ce99c91c932dd3f2abb0dce7c1c669",
+      "accessibility": {
+        "file": "light-L01.txt",
+        "sha256": "e1d733959fb65d6a205377cfa1414994945d86629377ffa475ef2d69cff854e8"
+      }
+    },
+    {
+      "file": "light-T03.png",
+      "label": "T03 · light",
+      "test": "ArtistThemeNativeUITests/testRedBreathLightRoots()",
+      "attachment": "screen-0-1320x2868-Artist redBreath light T03_0_2D05B694-818D-41FD-AF36-95AF5356F3D6.png",
+      "sha256": "92abd16883c9279e7ccdd77dbb2bafff343819532dd981f7fe4aacbd5191cde7",
+      "accessibility": {
+        "file": "light-T03.txt",
+        "sha256": "edcefe1e1fb654e06ed5779fff4fbacf55c743141d60ee992bfd5fbf595622e8"
+      }
+    },
+    {
+      "file": "light-T04.png",
+      "label": "T04 · light",
+      "test": "ArtistThemeNativeUITests/testRedBreathLightRoots()",
+      "attachment": "screen-0-1320x2868-Artist redBreath light T04_0_53C001E9-BE40-4581-9AC7-6C2705256635.png",
+      "sha256": "e18758057b7b64e6db821d5195e15fb94d691d5c7d4f98e88f6146d4ac7a298b",
+      "accessibility": {
+        "file": "light-T04.txt",
+        "sha256": "0519905cf130a74add552105808709f4dcf9d18558b9bc71e072bac0252dce32"
+      }
+    }
+  ]
+}

@@ -28,6 +28,8 @@ extension AppTheme {
             "CrimsonWake"
         case .quietHand:
             "QuietHand"
+        case .redBreath:
+            "RedBreath"
         }
     }
 
@@ -286,7 +288,7 @@ extension AppTheme {
     /// Whether this theme uses a glass-style card border with custom surface gradients.
     var usesGlassBorder: Bool {
         switch self {
-        case .sakuraCalm, .arcticDawn, .solarPop, .waterLilies, .patisserie, .crimsonWake, .quietHand: true
+        case .sakuraCalm, .arcticDawn, .solarPop, .waterLilies, .patisserie, .crimsonWake, .quietHand, .redBreath: true
         case .desertWarm, .oceanCool, .forestGreen, .contourAtlas: false
         }
     }
@@ -361,6 +363,7 @@ extension AppTheme {
         case .patisserie: "Pâtisserie"
         case .crimsonWake: "Crimson Wake"
         case .quietHand: "The Quiet Hand"
+        case .redBreath: "Red Breath"
         }
     }
 

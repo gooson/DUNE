@@ -191,7 +191,7 @@ struct TabWaveBackground: View {
                 case .contourAtlas: ContourBackground(style: .tab)
                 case .waterLilies: WaterLiliesTabWaveBackground()
                 case .patisserie: Color("PatisserieBackground")
-                case .crimsonWake, .quietHand: Color(theme.themedAssetName(defaultAsset: "CardBackground", variantSuffix: "Background"))
+                case .crimsonWake, .quietHand, .redBreath: Color(theme.themedAssetName(defaultAsset: "CardBackground", variantSuffix: "Background"))
                 }
             }
         }
@@ -222,7 +222,7 @@ struct DetailWaveBackground: View {
                 case .contourAtlas: ContourBackground(style: .detail)
                 case .waterLilies: WaterLiliesDetailWaveBackground()
                 case .patisserie: Color("PatisserieBackground")
-                case .crimsonWake, .quietHand: Color(theme.themedAssetName(defaultAsset: "CardBackground", variantSuffix: "Background"))
+                case .crimsonWake, .quietHand, .redBreath: Color(theme.themedAssetName(defaultAsset: "CardBackground", variantSuffix: "Background"))
                 }
             }
         }
@@ -297,7 +297,7 @@ struct SheetWaveBackground: View {
                 case .contourAtlas: ContourBackground(style: .sheet)
                 case .waterLilies: WaterLiliesSheetWaveBackground()
                 case .patisserie: Color("PatisserieBackground")
-                case .crimsonWake, .quietHand: Color(theme.themedAssetName(defaultAsset: "CardBackground", variantSuffix: "Background"))
+                case .crimsonWake, .quietHand, .redBreath: Color(theme.themedAssetName(defaultAsset: "CardBackground", variantSuffix: "Background"))
                 }
             }
         }

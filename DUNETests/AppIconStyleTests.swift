@@ -31,7 +31,7 @@ struct AppIconStyleTests {
                 }
             }
         }
-        #expect(names.count == AppIconStyle.allCases.count * AppTheme.allCases.count - 1)
+        #expect(names.count == AppIconStyle.allCases.count * (AppTheme.allCases.count - 1) - 1)
     }
 
     @Test("Default theme uses P04 while every other theme owns its palette")
@@ -42,7 +42,8 @@ struct AppIconStyleTests {
         #expect(AppTheme.patisserie.appIconPaletteName == String(localized: "Rose × Cream"))
         #expect(AppTheme.crimsonWake.appIconPaletteName == String(localized: "Crimson × Brass"))
         #expect(AppTheme.quietHand.appIconPaletteName == String(localized: "Oxblood × Amber"))
-        #expect(Set(AppTheme.allCases.map(\.appIconPaletteName)).count == AppTheme.allCases.count)
+        #expect(AppTheme.redBreath.appIconPaletteName == AppTheme.crimsonWake.appIconPaletteName)
+        #expect(Set(AppTheme.allCases.map(\.appIconPaletteName)).count == AppTheme.allCases.count - 1)
     }
 
     @Test("Persisted icon choice survives defaults round trip")

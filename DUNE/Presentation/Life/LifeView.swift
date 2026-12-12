@@ -81,6 +81,7 @@ struct LifeView: View {
     @State private var isShowingTemplateSheet = false
     @Environment(\.modelContext) private var modelContext
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.artistTabPlaybackVisible) private var artistTabPlaybackVisible
 
     private let scrollToTopSignal: Int
     private let refreshSignal: Int
@@ -145,6 +146,8 @@ struct LifeView: View {
         }
         .backgroundPreferenceValue(TabHeroFramePreferenceKey.self) { heroFrame in
             TabWaveBackground()
+                .environment(\.artistTabPlaybackVisible, artistTabPlaybackVisible
+                    && !isShowingTemplateSheet && !viewModel.isShowingAddSheet && !viewModel.isShowingEditSheet)
                 .environment(\.tabHeroStartLineInset, heroFrame.map(TabHeroStartLine.inset(for:)))
         }
         .toolbar {

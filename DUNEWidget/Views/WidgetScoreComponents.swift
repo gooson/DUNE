@@ -28,6 +28,10 @@ struct WidgetMetric: Identifiable {
         WidgetDS.isDesertWarm ? .primary : tintColor
     }
 
+    var focusStatusColor: Color {
+        WidgetDS.isRedBreath ? WidgetDS.Color.ink : WidgetDS.themeAccent
+    }
+
     var secondaryText: String {
         hasScore ? statusLabel : WidgetMetricText.openDune
     }

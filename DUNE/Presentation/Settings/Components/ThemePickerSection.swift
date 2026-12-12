@@ -232,12 +232,14 @@ struct SettingsThemePreview: View {
 private struct ThemePoster: View {
     let theme: AppTheme
     var cornerRadius: CGFloat = DS.Radius.md
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         GeometryReader { proxy in
             ZStack {
                 theme.accentColor
-                if let edition = ArtistThemeEdition.forTheme(theme), let poster = edition.poster {
+                if let edition = ArtistThemeEdition.forTheme(theme),
+                   let poster = edition.artwork(for: .today, scheme: colorScheme).poster {
                     let art = edition.artworkLayout(in: proxy.size)
                     Image(uiImage: poster)
                         .resizable()
@@ -265,8 +267,8 @@ private struct ThemeTodaySample: View {
                 .overlay(alignment: .bottomLeading) {
                     Text("Today")
                         .font(.title.weight(.bold))
-                        .foregroundStyle(.white)
-                        .shadow(color: .black.opacity(0.55), radius: 4)
+                        .foregroundStyle(theme == .redBreath ? Color.primary : .white)
+                        .shadow(color: theme == .redBreath ? .clear : .black.opacity(0.55), radius: 4)
                         .padding(DS.Spacing.lg)
                 }
                 .accessibilityHidden(true)

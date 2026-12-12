@@ -10,20 +10,23 @@ extension AppIconStyle {
     }
 
     func previewAssetName(for theme: AppTheme) -> String {
-        "AppIconPreview-\(rawValue)-\(theme.rawValue)"
+        "AppIconPreview-\(rawValue)-\(theme.iconAssetTheme.rawValue)"
     }
 
     func launchBrandAssetName(for theme: AppTheme) -> String {
-        "LaunchBrand-\(rawValue)-\(theme.rawValue)"
+        "LaunchBrand-\(rawValue)-\(theme.iconAssetTheme.rawValue)"
     }
 
     func alternateIconName(for theme: AppTheme) -> String? {
         if self == .defaultStyle && theme == .desertWarm { return nil }
-        return "AppIcon-\(rawValue)-\(theme.rawValue)"
+        return "AppIcon-\(rawValue)-\(theme.iconAssetTheme.rawValue)"
     }
 }
 
 extension AppTheme {
+    /// Red Breath keeps the installed icon style using the existing crimson icon assets.
+    var iconAssetTheme: AppTheme { self == .redBreath ? .crimsonWake : self }
+
     var appIconPaletteName: String {
         switch self {
         case .desertWarm: String(localized: "Coral × Sand")
@@ -37,6 +40,7 @@ extension AppTheme {
         case .patisserie: String(localized: "Rose × Cream")
         case .crimsonWake: String(localized: "Crimson × Brass")
         case .quietHand: String(localized: "Oxblood × Amber")
+        case .redBreath: String(localized: "Crimson × Brass")
         }
     }
 
@@ -53,6 +57,7 @@ extension AppTheme {
         case .patisserie: Color("PatisserieIconBackground")
         case .crimsonWake: IconBackground.crimsonWake
         case .quietHand: IconBackground.quietHand
+        case .redBreath: IconBackground.crimsonWake
         }
     }
 }

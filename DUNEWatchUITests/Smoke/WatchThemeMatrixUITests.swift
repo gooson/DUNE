@@ -14,6 +14,7 @@ final class WatchThemeMatrixUITests: WatchUITestBaseCase {
     func testPatisserieWorkoutTheme() { captureWorkoutTheme("patisserie", named: "Pâtisserie") }
     func testCrimsonWakeWorkoutTheme() { captureWorkoutTheme("crimsonWake", named: "Crimson Wake") }
     func testQuietHandWorkoutTheme() { captureWorkoutTheme("quietHand", named: "The Quiet Hand") }
+    func testRedBreathWorkoutTheme() { captureWorkoutTheme("redBreath", named: "Red Breath") }
 
     func testDesertHomeAndExerciseList() { captureHomeAndExerciseList("desertWarm", named: "Desert") }
     func testOceanHomeAndExerciseList() { captureHomeAndExerciseList("oceanCool", named: "Ocean") }
@@ -26,6 +27,7 @@ final class WatchThemeMatrixUITests: WatchUITestBaseCase {
     func testPatisserieHomeAndExerciseList() { captureHomeAndExerciseList("patisserie", named: "Pâtisserie") }
     func testCrimsonWakeHomeAndExerciseList() { captureHomeAndExerciseList("crimsonWake", named: "Crimson Wake") }
     func testQuietHandHomeAndExerciseList() { captureHomeAndExerciseList("quietHand", named: "The Quiet Hand") }
+    func testRedBreathHomeAndExerciseList() { captureHomeAndExerciseList("redBreath", named: "Red Breath") }
 
     func testWeightRepsDesignMapCapture() {
         captureDesignMapMetrics(WatchAXID.quickStartExerciseSquat, state: "S01")
