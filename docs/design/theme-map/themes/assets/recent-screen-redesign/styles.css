@@ -203,6 +203,37 @@ h2.section, .hero h2 { margin: 0 0 8px; font-size: 1.10em; letter-spacing: -.04e
 .row .trailing + .chevron { margin-left: 0; }
 .row strong, .link strong { display: block; overflow-wrap: anywhere; }
 .row small, .link small, .choice small { display: block; margin-top: 3px; }
+.link.body-age-entry {
+  min-height: 64px;
+  padding: 13px 15px;
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  background: var(--solid);
+  color: var(--ink);
+  text-decoration: none;
+}
+.body-age-content { flex: 1; min-width: 0; }
+.link.body-age-entry .body-age-title { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; }
+.body-age-entry .body-age-beta {
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: var(--hrv);
+  color: var(--page);
+  font-size: var(--small);
+  font-weight: 780;
+  line-height: 1.2;
+}
+.device[data-emphasis="strong"] .body-age-entry {
+  border-color: color-mix(in srgb, var(--hrv) 62%, var(--edge));
+  background: radial-gradient(ellipse at 10% 105%, color-mix(in srgb, var(--hrv) 25%, var(--solid)), var(--solid) 80%);
+}
+.body-age-values { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 15px; margin-top: 7px; }
+.body-age-estimate { color: var(--ink); font-size: 2.65em; font-weight: 780; letter-spacing: -.075em; line-height: .99; font-variant-numeric: tabular-nums; }
+.device[data-emphasis="strong"] .body-age-estimate { color: var(--hrv); font-size: 3em; }
+.body-age-estimate > span { margin-inline-start: .2em; font-size: .44em; letter-spacing: 0; }
+.body-age-reference { display: grid; gap: 2px; padding-inline-start: 11px; border-inline-start: 1px solid var(--edge); color: var(--muted); font-size: var(--small); }
+.body-age-reference strong { color: var(--ink); font-size: var(--font); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.body-age-pending { color: var(--muted); font-size: .92em; font-weight: 650; }
 .action { padding: 11px 12px; border-radius: 11px; justify-content: center; color: var(--deep); background: var(--accent); font-weight: 760; }
 .action.secondary { background: color-mix(in srgb, var(--accent) 11%, var(--solid)); border: 1px solid var(--edge); color: var(--accent); }
 .action:hover { filter: brightness(1.07); }

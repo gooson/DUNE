@@ -7,6 +7,8 @@ status: in-progress
 
 # DUNE 테마 맵
 
+2026-12-13 [신체 나이 Beta 시안](themes/dune-body-age-beta.html)에서 웰니스 진입점과 기록 범위의 추정값, 기록 부족, 계산 근거를 Dune 라이트·다크로 확인한다. [H01·H15 배치 기준](../layout-map/wellness-record-coverage-h15-h16.md#신체-나이-베타-시안)
+
 2026-12-12 [운동 공유 시안](themes/workout-share-editions.html)에서 기록 카드와 경로 포스터를 Dune과 Contour로 비교한다. [배치와 공개 범위](../layout-map/workout-share-editions.md)
 
 2026-12-12 [GymKit 운동 기구 연결](themes/dune-gym-equipment.html)은 iPhone·Watch 근접 감지와 저장된 운동의 출처 상태를 보여 주는 시안이다. [DUNE 화면 배치](../layout-map/gym-equipment-proposal.md)에서 앱 안내·기록 상세를 확인할 수 있다.
