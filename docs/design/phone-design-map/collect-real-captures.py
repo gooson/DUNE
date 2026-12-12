@@ -62,6 +62,7 @@ OVERLAY_HINTS = {
     "notification-message-detail-screen": "T12",
     "notification-destination-unavailable-screen": "T13",
     "notification-badge-reveal-title": "T26",
+    "stress-day-evidence-title": "T27",
     "activity-fatigue-info-sheet": "A14",
     "activity-muscle-detail-popover-sheet": "A13",
     "activity-fatigue-algorithm-sheet": "A15",
@@ -471,6 +472,13 @@ def render_portal() -> None:
                    if preview_image.exists() else '<div class="pending">캡처 대기</div>')
         entries.append(f'<a class="card" href="{device}/index.html">{preview}<div class="meta">'
                        f'<strong>{label}</strong><span>{count} / {applicable_count(ROWS, device)} 화면</span></div></a>')
+    stress_gallery = "cumulative-stress-time-context-2026-12-13"
+    if (HERE / "actual" / stress_gallery / "index.html").is_file():
+        entries.append(
+            f'<a class="card" href="{stress_gallery}/index.html">'
+            f'<img src="{stress_gallery}/iphone/trend.png" alt="T05 시간대별 누적 스트레스 실제 캡처">'
+            '<div class="meta"><strong>T05·T27 누적 스트레스와 운동</strong><span>시간대별 기록과 출처</span></div></a>'
+        )
     badge_gallery = "badge-reveal-2026-12-12"
     if (HERE / "actual" / badge_gallery / "index.html").is_file():
         entries.append(

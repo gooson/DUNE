@@ -31,6 +31,21 @@ struct VitalSourceQueryService: Sendable {
         }
     }
 
+    /// Reference readings for an hour of saved stress history, without daily aggregation.
+    func fetchStressContextHRV(from start: Date, to end: Date) async throws -> [VitalSourceRecord] {
+        let type = HKQuantityType(.heartRateVariabilitySDNN)
+        try await manager.ensureNotDenied(for: type)
+        let queryStart = await manager.pointSampleQueryStart(for: type, intendedStart: start)
+        guard queryStart < end else { return [] }
+        let samples = try await quantitySamples(
+            type: type, unit: .secondUnit(with: .milli), validRange: 1...500,
+            from: queryStart, to: end
+        )
+        return Self.quantityCandidates(
+            from: samples, unit: .secondUnit(with: .milli), validRange: 1...500, through: end
+        ).map(\.record)
+    }
+
     private func fetchQuantityDays(
         type: HKQuantityType,
         unit: HKUnit,
@@ -44,31 +59,56 @@ struct VitalSourceQueryService: Sendable {
         let queryStart = await manager.pointSampleQueryStart(for: type, intendedStart: firstDay)
         guard queryStart < now else { return [] }
 
-        let validValues = [
-            HKQuery.predicateForQuantitySamples(with: .greaterThanOrEqualTo, quantity: HKQuantity(unit: unit, doubleValue: validRange.lowerBound)),
-            HKQuery.predicateForQuantitySamples(with: .lessThanOrEqualTo, quantity: HKQuantity(unit: unit, doubleValue: validRange.upperBound))
-        ]
-        func samples(from start: Date?, to end: Date, limit: Int? = nil) async throws -> [HKQuantitySample] {
-            let dates = HKQuery.predicateForSamples(withStart: start, end: end, options: .strictStartDate)
-            let predicate = NSCompoundPredicate(andPredicateWithSubpredicates: validValues + [dates])
-            let descriptor = HKSampleQueryDescriptor(
-                predicates: [.quantitySample(type: type, predicate: predicate)],
-                sortDescriptors: [SortDescriptor(\.startDate, order: .reverse)], limit: limit
-            )
-            return try await manager.execute(descriptor)
-        }
-
-        var visibleSamples = try await samples(from: queryStart, to: now)
+        var visibleSamples = try await quantitySamples(
+            type: type, unit: unit, validRange: validRange, from: queryStart, to: now
+        )
         if visibleSamples.isEmpty, queryStart == firstDay {
             let boundary = await manager.limitedReadStartDate(for: type)
-            if let prior = try await samples(from: boundary, to: firstDay, limit: 1).first {
+            if let prior = try await quantitySamples(
+                type: type, unit: unit, validRange: validRange, from: boundary, to: firstDay, limit: 1
+            ).first {
                 let priorDay = calendar.startOfDay(for: prior.startDate)
                 let nextDay = calendar.date(byAdding: .day, value: 1, to: priorDay) ?? firstDay
-                visibleSamples = try await samples(from: max(priorDay, boundary ?? priorDay), to: nextDay)
+                visibleSamples = try await quantitySamples(
+                    type: type, unit: unit, validRange: validRange, from: max(priorDay, boundary ?? priorDay), to: nextDay
+                )
             }
         }
+        let records = Self.quantityCandidates(from: visibleSamples, unit: unit, validRange: validRange, through: now)
+        return Self.dailyQuantityReadings(from: records, calendar: calendar)
+    }
 
-        let records = visibleSamples.compactMap { sample -> QuantityCandidate? in
+    private func quantitySamples(
+        type: HKQuantityType,
+        unit: HKUnit,
+        validRange: ClosedRange<Double>,
+        from start: Date?,
+        to end: Date,
+        limit: Int? = nil
+    ) async throws -> [HKQuantitySample] {
+        let predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
+            HKQuery.predicateForSamples(withStart: start, end: end, options: .strictStartDate),
+            HKQuery.predicateForQuantitySamples(
+                with: .greaterThanOrEqualTo, quantity: HKQuantity(unit: unit, doubleValue: validRange.lowerBound)
+            ),
+            HKQuery.predicateForQuantitySamples(
+                with: .lessThanOrEqualTo, quantity: HKQuantity(unit: unit, doubleValue: validRange.upperBound)
+            )
+        ])
+        let descriptor = HKSampleQueryDescriptor(
+            predicates: [.quantitySample(type: type, predicate: predicate)],
+            sortDescriptors: [SortDescriptor(\.startDate, order: .reverse)], limit: limit
+        )
+        return try await manager.execute(descriptor)
+    }
+
+    private static func quantityCandidates(
+        from samples: [HKQuantitySample],
+        unit: HKUnit,
+        validRange: ClosedRange<Double>,
+        through now: Date
+    ) -> [QuantityCandidate] {
+        samples.compactMap { sample in
             let value = sample.quantity.doubleValue(for: unit)
             guard validRange.contains(value), sample.startDate <= now else { return nil }
             let source = sample.sourceRevision.source
@@ -83,7 +123,6 @@ struct VitalSourceQueryService: Sendable {
             return QuantityCandidate(record: record, sourceID: source.bundleIdentifier, uuid: sample.uuid)
         }
 
-        return Self.dailyQuantityReadings(from: records, calendar: calendar)
     }
 
     static func dailyQuantityReadings(

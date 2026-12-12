@@ -130,12 +130,11 @@ struct WellnessBodyAgeExperiment: Sendable {
     let minimumWatchHours: Int?
     let inputReadFailed: Bool
     let stepReadFailed: Bool
-    var modelConfigured: Bool { minimumWatchHours != nil }
 
     init(
         chronologicalAge: Int?,
         days: [Day],
-        model: Model?,
+        model: Model? = nil,
         stepReadFailed: Bool = false,
         watchReadFailed: Bool = false
     ) {
@@ -143,12 +142,34 @@ struct WellnessBodyAgeExperiment: Sendable {
         self.days = days
         self.minimumWatchHours = model?.minimumWatchHours
         self.stepReadFailed = stepReadFailed
-        self.inputReadFailed = stepReadFailed || watchReadFailed
-        if let chronologicalAge, !inputReadFailed {
-            estimate = model?.estimate(age: chronologicalAge, days: days)
-        } else {
+        self.inputReadFailed = stepReadFailed || (model != nil && watchReadFailed)
+        if inputReadFailed {
             estimate = nil
+        } else if let model {
+            estimate = chronologicalAge.flatMap { model.estimate(age: $0, days: days) }
+        } else {
+            estimate = Self.stepReferenceAge(days: days)
         }
+    }
+
+    // Pooled daily step means from Japan's 2019 National Health and Nutrition Survey, Figure 36.
+    private static let stepReferences: [(age: Int, steps: Double)] = [
+        (30, 7_415), (50, 7_249), (65, 6_290), (75, 4_591)
+    ]
+
+    private static func stepReferenceAge(days: [Day]) -> Int? {
+        let steps = days.compactMap(\.usableSteps)
+        guard steps.count == dayCount, days.count == dayCount, Set(days.map(\.date)).count == dayCount else {
+            return nil
+        }
+        let average = steps.reduce(0, +) / Double(dayCount)
+        for (higher, lower) in zip(stepReferences, stepReferences.dropFirst()) {
+            if average >= lower.steps {
+                let fraction = max(0, (higher.steps - average) / (higher.steps - lower.steps))
+                return Int((Double(higher.age) + fraction * Double(lower.age - higher.age)).rounded())
+            }
+        }
+        return stepReferences.last?.age
     }
 
     static func age(from birth: DateComponents, on date: Date, timeZone: TimeZone) -> Int? {
