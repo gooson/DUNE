@@ -1,7 +1,7 @@
 ---
 topic: today-navigation-title
 date: 2026-12-13
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - docs/solutions/performance/2026-10-24-today-scroll-root-cause.md
