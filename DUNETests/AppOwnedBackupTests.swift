@@ -42,7 +42,7 @@ struct AppOwnedBackupTests {
             let data = try AppOwnedBackup.encodeDriveSettings(defaults: from.defaults)
             #expect(data[data.endIndex - 3] == UInt8(index + 1))
         }
-        for theme in [AppTheme.crimsonWake, .quietHand] {
+        for theme in [AppTheme.crimsonWake, .quietHand, .redBreath] {
             from.defaults.set(theme.rawValue, forKey: AppTheme.storageKey)
             let data = try AppOwnedBackup.encodeDriveSettings(defaults: from.defaults)
             to.defaults.removeObject(forKey: AppTheme.storageKey)

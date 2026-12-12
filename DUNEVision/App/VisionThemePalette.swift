@@ -15,6 +15,7 @@ enum VisionThemePalette {
         case .patisserie: String(localized: "Pâtisserie")
         case .crimsonWake: String(localized: "Crimson Wake")
         case .quietHand: String(localized: "The Quiet Hand")
+        case .redBreath: String(localized: "Red Breath")
         }
     }
 
@@ -32,6 +33,7 @@ enum VisionThemePalette {
         case .patisserie: assetName = "PatisserieAccent"
         case .crimsonWake: assetName = "CrimsonWakeAccent"
         case .quietHand: assetName = "QuietHandAccent"
+        case .redBreath: assetName = "RedBreathAccent"
         }
         return Color(assetName)
     }

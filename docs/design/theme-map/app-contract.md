@@ -56,6 +56,8 @@ Today의 첫 카드는 밝은 모드에서도 어두운 표면을 유지한다. 
 | [SOLAR](themes/solar-pop-direction.html) | 태양 코어는 고정, 외곽 빛 궤적만 느리게 움직임 | 따뜻한 빛 광택; 값이 변하는 듯한 점멸 금지 |
 | [CONTOUR](themes/contour-atlas-direction.html) | 굵은 기준선과 얇은 등고선이 천천히 호흡 | 석회빛 광택; 데이터 선·축과 지형선을 구별 |
 
+| [붉은 호흡](themes/red-breath-direction.html) | 결승선 리본, 바벨 원판, 벽을 보수하는 밴드, 계단의 주홍 페인트가 해당 탭에서 반복 재생. 상세·시트에는 탭 원화의 정지 프레임 | 링의 건강 상태색과 그래프의 데이터 색을 유지. WidgetKit과 Watch에는 정지 원화, 운동 중에는 운동 지표와 얇은 테마 테두리 |
+
 ### 구현과 검증 연결
 
 - 장면: `TabWaveBackground`의 7개 기존 분기와 각 테마 배경 컴포넌트.

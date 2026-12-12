@@ -2,25 +2,29 @@ import SwiftUI
 
 /// Widget-specific Design System subset. Uses shared Colors.xcassets.
 enum WidgetDS {
+    private static var themeRawValue: String {
+        WidgetScoreData.sharedDefaults()?.string(forKey: "com.raftel.dailve.app_theme") ?? "desertWarm"
+    }
+
     static var themeArtName: String {
-        let raw = WidgetScoreData.sharedDefaults()?.string(forKey: "com.raftel.dailve.app_theme") ?? "desertWarm"
+        let raw = themeRawValue
         if ["articDawn", "artic"].contains(raw) { return "WidgetArt-arcticDawn" }
         let theme = ["oceanCool", "forestGreen", "sakuraCalm", "arcticDawn", "solarPop",
-                     "contourAtlas", "waterLilies", "patisserie", "crimsonWake", "quietHand"]
+                     "contourAtlas", "waterLilies", "patisserie", "crimsonWake", "quietHand", "redBreath"]
             .contains(raw) ? raw : "desertWarm"
         return "WidgetArt-\(theme)"
     }
 
     static var isDesertWarm: Bool {
-        let theme = WidgetScoreData.sharedDefaults()?.string(forKey: "com.raftel.dailve.app_theme")
-        return theme == nil || theme == "desertWarm"
+        themeRawValue == "desertWarm"
     }
+
+    static var isRedBreath: Bool { themeRawValue == "redBreath" }
 
     /// The main app mirrors its theme into the shared App Group for widget rendering.
     static var themeAccent: SwiftUI.Color {
-        let rawValue = WidgetScoreData.sharedDefaults()?.string(forKey: "com.raftel.dailve.app_theme")
         let assetName: String
-        switch rawValue {
+        switch themeRawValue {
         case "oceanCool": assetName = "OceanAccent"
         case "forestGreen": assetName = "ForestAccent"
         case "sakuraCalm": assetName = "SakuraAccent"
@@ -31,6 +35,7 @@ enum WidgetDS {
         case "patisserie": assetName = "PatisserieAccent"
         case "crimsonWake": assetName = "CrimsonWakeAccent"
         case "quietHand": assetName = "QuietHandAccent"
+        case "redBreath": assetName = "RedBreathAccent"
         default: assetName = "AccentColor"
         }
         return SwiftUI.Color(assetName)
@@ -38,7 +43,11 @@ enum WidgetDS {
 
     enum Color {
         static var paper: SwiftUI.Color {
-            WidgetDS.isDesertWarm ? warmSurface : cardBackground
+            switch WidgetDS.themeRawValue {
+            case "redBreath": SwiftUI.Color("RedBreathCardBackground")
+            case "desertWarm": warmSurface
+            default: cardBackground
+            }
         }
         static var ink: SwiftUI.Color {
             WidgetDS.isDesertWarm ? warmInk : .primary
@@ -166,9 +175,9 @@ enum WidgetDS {
 
 private struct WidgetSurfaceModifier: ViewModifier {
     func body(content: Content) -> some View {
-        if WidgetDS.isDesertWarm {
+        if WidgetDS.isDesertWarm || WidgetDS.isRedBreath {
             content.containerBackground(for: .widget) {
-                WidgetDS.Color.warmSurface
+                WidgetDS.Color.paper
             }
         } else {
             content.containerBackground(.fill.tertiary, for: .widget)

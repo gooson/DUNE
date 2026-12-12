@@ -1,0 +1,381 @@
+Attributes: Application, 0x112ecfe80, pid: 4494, label: 'DUNE'
+Element subtree:
+ →Application, 0x112ecfe80, pid: 4494, label: 'DUNE'
+    Window (Main), 0x112ecf700, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x112ecf480, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x112ecfc00, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x112ecc000, {{0.0, 0.0}, {466.0, 678.0}}
+          Other, 0x112ecc780, {{0.0, 0.0}, {466.0, 678.0}}
+            Other, 0x112ecdf40, {{0.0, 0.0}, {466.0, 678.0}}
+              Other, 0x112ecef80, {{0.0, 0.0}, {382.0, 644.0}}
+              Other, 0x112ecf340, {{0.0, 0.0}, {466.0, 678.0}}
+                Other, 0x112ecf200, {{0.0, 0.0}, {466.0, 678.0}}
+                  Other, 0x112ecf0c0, {{0.0, 0.0}, {466.0, 678.0}}
+                    Other, 0x112ecea80, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x112ece940, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x1081fe6c0, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x104fb57c0, {{0.0, 0.0}, {466.0, 678.0}}
+                            Toolbar, 0x104fb5e00, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x104fb6440, {{0.0, 0.0}, {466.0, 678.0}}
+                            NavigationBar, 0x104fb5900, {{0.0, 24.0}, {466.0, 58.0}}, identifier: 'Wellness'
+                              StaticText, 0x104fb7200, {{20.0, 31.0}, {118.3, 34.0}}, label: 'Wellness'
+                            Other, 0x104fb6800, {{0.0, 0.0}, {466.0, 678.0}}
+                              Other, 0x104fb66c0, {{0.0, 0.0}, {466.0, 678.0}}
+                                Other, 0x104fb5a40, {{0.0, 0.0}, {466.0, 678.0}}
+                                  Other, 0x104fb70c0, {{0.0, 0.0}, {466.0, 678.0}}
+                                    Image, 0x104fb7980, {{-53.0, 0.0}, {547.7, 678.0}}
+                                    ScrollView, 0x104fb7840, {{0.0, 0.0}, {466.0, 678.0}}
+                                      Other, 0x104fb5680, {{0.0, 0.0}, {466.0, 678.0}}
+                                        Other, 0x113452e40, {{0.0, 0.0}, {466.0, 122.0}}
+                                      Other, 0x113453d40, {{0.0, 0.0}, {466.0, 678.0}}
+                                      Other, 0x113453e80, {{0.0, 82.0}, {382.0, 3722.0}}
+                                        Button, 0x113453c00, {{36.0, 126.0}, {310.0, 186.7}}, identifier: 'wellness-hero-score', label: 'Wellness score 90, Excellent', value: Sleep is strong — ...
+                                          StaticText, 0x113453ac0, {{36.0, 126.0}, {310.0, 14.3}}, identifier: 'card-navigation-header', label: 'WELLNESS'
+                                            StaticText, 0x113452f80, {{36.0, 126.0}, {310.0, 14.3}}, identifier: 'wellness-hero-heading', label: 'WELLNESS'
+                                            Image, 0x113453980, {{120.0, 127.7}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          Other, 0x113453840, {{36.0, 152.3}, {104.0, 104.0}}, identifier: 'wellness-hero-ring', label: 'Wellness score 90, Excellent'
+                                            StaticText, 0x113453700, {{64.8, 182.8}, {46.3, 43.0}}, label: '90'
+                                          StaticText, 0x113453480, {{156.0, 194.2}, {72.3, 20.3}}, label: 'Excellent'
+                                          StaticText, 0x1134535c0, {{36.0, 268.3}, {268.0, 18.0}}, identifier: 'wellness-hero-narrative', label: 'Sleep is strong — body needs attention'
+                                          StaticText, 0x1134530c0, {{36.0, 298.3}, {102.0, 14.3}}, label: 'Dec 12 at 2:29 PM'
+                                        StaticText, 0x113453340, {{36.0, 328.7}, {109.7, 18.0}}, identifier: 'wellness-hero-evidence', label: 'Score evidence'
+                                        StaticText, 0x113453200, {{264.0, 332.7}, {82.0, 13.3}}, label: 'Each out of 100'
+                                        StaticText, 0x113452d00, {{39.0, 361.5}, {307.0, 14.3}}, identifier: 'wellness-hero-component-sleep', label: 'Sleep, 99'
+                                          Image, 0x113452bc0, {{39.0, 362.7}, {12.0, 12.0}}, identifier: 'moon.fill', label: 'Do Not Disturb'
+                                          StaticText, 0x11345ed00, {{62.0, 361.5}, {32.0, 14.3}}, label: 'Sleep'
+                                          StaticText, 0x11345cf00, {{330.7, 361.5}, {15.3, 14.3}}, label: '99'
+                                        StaticText, 0x11345d040, {{39.3, 397.5}, {306.7, 14.3}}, identifier: 'wellness-hero-component-condition', label: 'Condition, 90'
+                                          Image, 0x11345d180, {{39.3, 399.3}, {11.7, 11.0}}, identifier: 'heart.fill', label: 'Love'
+                                          StaticText, 0x11345d2c0, {{62.0, 397.5}, {54.7, 14.3}}, label: 'Condition'
+                                          StaticText, 0x11345d400, {{330.7, 397.5}, {15.3, 14.3}}, label: '90'
+                                        StaticText, 0x11345d540, {{42.3, 433.5}, {303.7, 14.3}}, identifier: 'wellness-hero-component-body', label: 'Body, 75'
+                                          Image, 0x11345d680, {{42.3, 434.0}, {5.7, 13.3}}, identifier: 'figure.stand', label: 'Figure Standing Upright'
+                                          StaticText, 0x11345d7c0, {{62.0, 433.5}, {29.0, 14.3}}, label: 'Body'
+                                          StaticText, 0x11345ee40, {{330.7, 433.5}, {15.3, 14.3}}, label: '75'
+                                        StaticText, 0x11345ef80, {{42.3, 469.5}, {303.7, 14.3}}, identifier: 'wellness-hero-component-posture', label: 'Posture, —'
+                                          Image, 0x11345f200, {{42.3, 470.0}, {5.7, 13.3}}, identifier: 'figure.stand', label: 'Figure Standing Upright'
+                                          StaticText, 0x11345f840, {{62.0, 469.5}, {43.7, 14.3}}, label: 'Posture'
+                                          StaticText, 0x11345f340, {{335.3, 469.5}, {10.7, 14.3}}, label: '—'
+                                        Button, 0x11345f700, {{36.0, 498.7}, {310.0, 44.0}}, identifier: 'wellness-hero-evidence-disclosure', label: 'How this score is calculated'
+                                          StaticText, 0x11345f480, {{36.0, 513.5}, {164.7, 14.3}}, label: 'How this score is calculated'
+                                          Image, 0x11345f5c0, {{334.0, 517.7}, {10.7, 6.3}}, identifier: 'chevron.down', label: 'Go Down'
+                                        Button, 0x11345f0c0, {{32.0, 598.7}, {318.0, 44.0}}, identifier: 'wellness-hero-sleep', label: 'Recent Sleep'
+                                          StaticText, 0x11345e6c0, {{32.0, 598.7}, {318.0, 44.0}}, identifier: 'wellness-sleep-summary-card', label: 'Recent Sleep'
+                                          Image, 0x11345e800, {{143.0, 617.3}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                        StaticText, 0x11345e940, {{32.0, 654.7}, {153.0, 40.7}}, identifier: 'wellness-sleep-latest', label: '7h 54min'
+                                        StaticText, 0x11345c640, {{32.0, 699.3}, {38.7, 14.3}}, label: 'Dec 12'
+                                        StaticText, 0x11345f980, {{32.0, 717.7}, {160.7, 54.3}}, identifier: 'wellness-sleep-average', label: '7-day average · 7h 26min'
+                                        StaticText, 0x11345cb40, {{220.7, 727.3}, {129.3, 14.3}}, identifier: 'wellness-sleep-observation-count', label: 'Recorded 7 of 7 nights'
+                                        Button, 0x11345cc80, {{32.0, 784.0}, {45.3, 64.0}}, identifier: 'wellness-sleep-day-0', label: 'Dec 6, 7h 21min'
+                                        Button, 0x11345cdc0, {{77.3, 784.0}, {45.7, 64.0}}, identifier: 'wellness-sleep-day-1', label: 'Dec 7, 7h 9min'
+                                        Button, 0x11345ea80, {{123.0, 784.0}, {45.3, 64.0}}, identifier: 'wellness-sleep-day-2', label: 'Dec 8, 7h 6min'
+                                        Button, 0x11345e580, {{168.3, 784.0}, {45.3, 64.0}}, identifier: 'wellness-sleep-day-3', label: 'Dec 9, 7h 18min'
+                                        Button, 0x11345da40, {{213.7, 784.0}, {45.3, 64.0}}, identifier: 'wellness-sleep-day-4', label: 'Dec 10, 7h 30min'
+                                        Button, 0x11345e300, {{259.0, 784.0}, {45.7, 64.0}}, identifier: 'wellness-sleep-day-5', label: 'Dec 11, 7h 42min'
+                                        Button, 0x11345e440, {{304.7, 784.0}, {45.3, 64.0}}, identifier: 'wellness-sleep-day-6', label: 'Dec 12, 7h 54min'
+                                        StaticText, 0x11345e080, {{49.3, 856.0}, {7.3, 13.3}}, identifier: 'wellness-sleep-date-0', label: '6'
+                                        StaticText, 0x11345e1c0, {{95.8, 856.0}, {6.3, 13.3}}, identifier: 'wellness-sleep-date-1', label: '7'
+                                        StaticText, 0x11345de00, {{141.3, 856.0}, {7.3, 13.3}}, identifier: 'wellness-sleep-date-2', label: '8'
+                                        StaticText, 0x11345c780, {{187.3, 856.0}, {7.3, 13.3}}, identifier: 'wellness-sleep-date-3', label: '9'
+                                        StaticText, 0x11345c8c0, {{230.8, 856.0}, {12.3, 13.3}}, identifier: 'wellness-sleep-date-4', label: '10'
+                                        StaticText, 0x11345c500, {{277.7, 856.0}, {10.7, 13.3}}, identifier: 'wellness-sleep-date-5', label: '11'
+                                        StaticText, 0x11345c280, {{323.0, 856.0}, {12.0, 13.3}}, identifier: 'wellness-sleep-date-6', label: '12'
+                                        Button, 0x11345c000, {{32.0, 917.3}, {318.0, 283.3}}, identifier: 'wellness-sleep-prediction-detail-link', label: 'Tonight's Sleep, Predicted score, 72, Predicted score, Good, Medium Confidence, Good sleep conditions tonight, Light activity during the day can improve sleep', value: 72 / 100
+                                          StaticText, 0x11345c140, {{32.0, 917.3}, {318.0, 44.0}}, identifier: 'card-navigation-header', label: 'Tonight's Sleep'
+                                            StaticText, 0x11345c3c0, {{32.0, 917.3}, {318.0, 44.0}}, identifier: 'wellness-sleep-prediction-card', label: 'Tonight's Sleep'
+                                            Image, 0x11345dcc0, {{161.0, 936.0}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x11345d900, {{32.0, 979.8}, {89.3, 14.3}}, label: 'Predicted score'
+                                          Image, 0x11345df40, {{278.0, 973.3}, {72.0, 72.0}}, identifier: 'moon.stars', label: 'Clear Night'
+                                          StaticText, 0x11345db80, {{32.0, 998.2}, {45.0, 40.7}}, identifier: 'wellness-prediction-score-value', label: '72'
+                                          Other, 0x11345ebc0, {{32.0, 1057.3}, {318.0, 27.3}}, identifier: 'wellness-prediction-score-meter', label: 'Predicted score', value: 72 / 100
+                                            StaticText, 0x11345ca00, {{32.0, 1071.3}, {7.0, 13.3}}, label: '0'
+                                            StaticText, 0x11346c000, {{330.7, 1071.3}, {19.3, 13.3}}, label: '100'
+                                          StaticText, 0x11346c140, {{32.0, 1098.8}, {38.3, 18.0}}, label: 'Good'
+                                          StaticText, 0x11346c280, {{194.0, 1096.7}, {156.0, 22.3}}, identifier: 'wellness-prediction-confidence', label: 'Medium Confidence'
+                                            Other, 0x11346c3c0, {{202.0, 1102.0}, {16.0, 12.0}}
+                                            StaticText, 0x11346c500, {{226.0, 1100.7}, {116.0, 14.3}}, label: 'Medium Confidence'
+                                          StaticText, 0x11346c640, {{32.0, 1131.0}, {205.7, 18.0}}, label: 'Good sleep conditions tonight'
+                                          Image, 0x11346c780, {{45.3, 1174.0}, {11.0, 13.7}}, identifier: 'sparkles', label: 'Sparkle'
+                                          StaticText, 0x11346c8c0, {{65.7, 1173.0}, {264.0, 14.3}}, label: 'Light activity during the day can improve sleep'
+                                        Button, 0x11346ca00, {{32.0, 1212.7}, {318.0, 44.0}}, identifier: 'wellness-prediction-factors-disclosure', label: 'Prediction factors'
+                                          Image, 0x11346cb40, {{33.3, 1229.3}, {12.3, 10.7}}, identifier: 'slider.horizontal.3', label: 'Edit'
+                                          StaticText, 0x11346cc80, {{55.0, 1227.5}, {105.7, 14.3}}, label: 'Prediction factors'
+                                          Image, 0x11346cdc0, {{338.0, 1231.3}, {10.7, 6.3}}, identifier: 'chevron.down', label: 'Go Down'
+                                        Image, 0x11346cf00, {{43.3, 1310.0}, {14.7, 15.3}}, identifier: 'waveform.path.ecg', label: 'Ecg Waveform Path'
+                                        StaticText, 0x11346d040, {{63.3, 1308.7}, {159.0, 18.0}}, identifier: 'wellness-vital-source-summary', label: 'Measurement sources'
+                                        Button, 0x11346d180, {{32.0, 1338.7}, {318.0, 58.3}}, identifier: 'wellness-vital-source-row-hrv', label: 'HRV, 75 ms, Within personal range'
+                                          StaticText, 0x11346d2c0, {{44.0, 1357.7}, {50.7, 20.3}}, label: 'HRV'
+                                          StaticText, 0x11346d400, {{279.0, 1350.7}, {41.7, 18.0}}, label: '75 ms'
+                                          Other, 0x11346d540, {{44.0, 1364.0}, {8.0, 8.0}}
+                                          Image, 0x11346d680, {{331.0, 1362.7}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x11346d7c0, {{196.7, 1370.7}, {124.0, 14.3}}, label: 'Within personal range'
+                                        Button, 0x11346d900, {{32.0, 1405.0}, {318.0, 66.3}}, identifier: 'wellness-vital-source-row-rhr', label: 'Resting heart rate, 50 bpm, Below personal range'
+                                          StaticText, 0x11346da40, {{44.0, 1417.0}, {92.3, 42.3}}, label: 'Resting heart rate'
+                                          Other, 0x11346db80, {{44.0, 1423.3}, {8.0, 8.0}}
+                                          StaticText, 0x11346dcc0, {{267.7, 1421.0}, {53.0, 18.0}}, label: '50 bpm'
+                                          Image, 0x11346de00, {{331.0, 1433.0}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x11346df40, {{198.7, 1441.0}, {122.0, 14.3}}, label: 'Below personal range'
+                                        Button, 0x11346e080, {{32.0, 1479.3}, {318.0, 58.3}}, identifier: 'wellness-vital-source-row-sleep', label: 'Sleep, 7h 46min, Range forming'
+                                          StaticText, 0x11346e1c0, {{44.0, 1498.3}, {60.0, 20.3}}, label: 'Sleep'
+                                          StaticText, 0x11346e300, {{256.0, 1491.3}, {64.7, 18.0}}, label: '7h 46min'
+                                          Other, 0x11346e440, {{44.0, 1504.7}, {8.0, 8.0}}
+                                          Image, 0x11346e580, {{331.0, 1503.3}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x11346e6c0, {{238.0, 1511.3}, {82.7, 14.3}}, label: 'Range forming'
+                                        Button, 0x11346e800, {{32.0, 1589.7}, {318.0, 44.0}}, identifier: 'wellness-link-injuryhistory', label: 'Injuries'
+                                          StaticText, 0x11346e940, {{32.0, 1589.7}, {318.0, 44.0}}, label: 'Injuries'
+                                          Image, 0x11346ea80, {{33.3, 1603.7}, {16.3, 16.3}}, identifier: 'bandage.fill', label: 'Adhesive Bandage Strip, Filled'
+                                          Image, 0x11346ebc0, {{118.0, 1607.3}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                        Button, 0x11346ed00, {{32.0, 1641.7}, {318.0, 93.0}}, label: 'Knee, (L), Minor, 5d, 12/7~, Mild pain during squats'
+                                          StaticText, 0x11346ee40, {{92.0, 1653.7}, {36.3, 18.0}}, label: 'Knee'
+                                          StaticText, 0x11346ef80, {{132.3, 1655.5}, {16.0, 14.3}}, label: '(L)'
+                                          Image, 0x11346f0c0, {{56.0, 1682.3}, {12.0, 12.0}}, identifier: 'exclamationmark.circle', label: 'Error'
+                                          StaticText, 0x11346f200, {{100.0, 1675.7}, {30.7, 13.3}}, label: 'Minor'
+                                          StaticText, 0x11346f340, {{142.7, 1675.2}, {15.0, 14.3}}, label: '5d'
+                                          StaticText, 0x11346f480, {{92.0, 1693.0}, {28.7, 13.3}}, label: '12/7~'
+                                          StaticText, 0x11346f5c0, {{92.0, 1708.3}, {132.0, 14.3}}, label: 'Mild pain during squats'
+                                        Image, 0x11346f700, {{44.0, 1789.0}, {13.7, 13.7}}, identifier: 'heart.text.square', label: 'Heart With Text In A Square'
+                                        StaticText, 0x11346f840, {{63.7, 1786.7}, {122.3, 18.0}}, identifier: 'wellness-section-health-indicators', label: 'Health Indicators'
+                                        Button, 0x11346f980, {{32.0, 1816.7}, {155.0, 235.3}}, identifier: 'wellness-card-hrv', label: 'HRV, 75, ms, Recent records · own scale, Today, Dec 12 at 12:00 AM', value: 73.3 → 75.2 ms
+                                          Other, 0x11346fac0, {{32.0, 1816.7}, {155.0, 235.3}}
+                                          StaticText, 0x11346fc00, {{48.0, 1832.7}, {123.0, 44.0}}, identifier: 'card-navigation-header', label: 'HRV'
+                                            StaticText, 0x11346fd40, {{48.0, 1832.7}, {123.0, 44.0}}, label: 'HRV'
+                                            Image, 0x11346fe80, {{49.3, 1846.7}, {15.0, 16.0}}, identifier: 'waveform.path.ecg', label: 'Ecg Waveform Path'
+                                            Image, 0x108270000, {{111.3, 1850.0}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x108270140, {{48.0, 1884.7}, {62.7, 40.7}}, label: '75, ms'
+                                            StaticText, 0x108270280, {{48.0, 1884.7}, {41.7, 40.7}}, label: '75'
+                                            StaticText, 0x1082703c0, {{93.7, 1905.7}, {17.0, 14.3}}, label: 'ms'
+                                          Other, 0x108270500, {{47.1, 1935.7}, {126.6, 31.6}}
+                                          StaticText, 0x108270640, {{48.0, 1975.3}, {89.3, 26.3}}, label: 'Recent records · own scale', value: 73.3 → 75.2 ms
+                                          StaticText, 0x108270780, {{48.0, 2009.7}, {31.3, 13.3}}, label: 'Today'
+                                          StaticText, 0x1082708c0, {{83.3, 2009.7}, {52.3, 26.3}}, label: 'Dec 12 at 12:00 AM'
+                                        Button, 0x108270a00, {{195.0, 1816.7}, {155.0, 235.3}}, identifier: 'wellness-card-rhr', label: 'Resting HR, 50, bpm, Recent records · own scale, Today, Dec 12 at 12:00 AM', value: 53.6 → 50.0 bpm
+                                          Other, 0x108270b40, {{195.0, 1816.7}, {155.0, 235.3}}
+                                          StaticText, 0x108270c80, {{211.0, 1832.7}, {123.0, 44.0}}, identifier: 'card-navigation-header', label: 'Resting HR'
+                                            StaticText, 0x108270dc0, {{211.0, 1832.7}, {123.0, 44.0}}, label: 'Resting HR'
+                                            Image, 0x108270f00, {{213.0, 1838.0}, {15.0, 14.0}}, identifier: 'heart.fill', label: 'Love'
+                                            Image, 0x108271040, {{302.3, 1840.3}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x108271180, {{211.0, 1884.7}, {73.7, 40.7}}, label: '50, bpm'
+                                            StaticText, 0x1082712c0, {{211.0, 1884.7}, {44.3, 40.7}}, label: '50'
+                                            StaticText, 0x108271400, {{259.3, 1905.7}, {25.3, 14.3}}, label: 'bpm'
+                                          Other, 0x108271540, {{210.1, 1935.7}, {126.6, 31.6}}
+                                          StaticText, 0x108271680, {{211.0, 1975.3}, {89.3, 26.3}}, label: 'Recent records · own scale', value: 53.6 → 50.0 bpm
+                                          StaticText, 0x1082717c0, {{211.0, 2009.7}, {31.3, 13.3}}, label: 'Today'
+                                          StaticText, 0x108271900, {{246.3, 2009.7}, {52.3, 26.3}}, label: 'Dec 12 at 12:00 AM'
+                                        Button, 0x108271a40, {{32.0, 2060.0}, {155.0, 235.3}}, identifier: 'wellness-card-heartRate', label: 'Heart Rate, 67, bpm, Recent records · own scale, Today, Dec 12 at 12:00 AM', value: 67.5 → 66.8 bpm
+                                          Other, 0x108271b80, {{32.0, 2060.0}, {155.0, 235.3}}
+                                          StaticText, 0x108271cc0, {{48.0, 2076.0}, {123.0, 44.0}}, identifier: 'card-navigation-header', label: 'Heart Rate'
+                                            StaticText, 0x108271e00, {{48.0, 2076.0}, {123.0, 44.0}}, label: 'Heart Rate'
+                                            Image, 0x108271f40, {{50.0, 2091.3}, {15.0, 14.0}}, identifier: 'bolt.heart.fill', label: 'Lightning Bolt On A Filled Heart'
+                                            Image, 0x108272080, {{158.0, 2093.7}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x1082721c0, {{48.0, 2128.0}, {71.7, 40.7}}, label: '67, bpm'
+                                            StaticText, 0x108272300, {{48.0, 2128.0}, {42.3, 40.7}}, label: '67'
+                                            StaticText, 0x108272440, {{94.3, 2149.0}, {25.3, 14.3}}, label: 'bpm'
+                                          Other, 0x108272580, {{47.1, 2179.1}, {126.6, 31.6}}
+                                          StaticText, 0x1082726c0, {{48.0, 2218.7}, {89.3, 26.3}}, label: 'Recent records · own scale', value: 67.5 → 66.8 bpm
+                                          StaticText, 0x108272800, {{48.0, 2253.0}, {31.3, 13.3}}, label: 'Today'
+                                          StaticText, 0x108272940, {{83.3, 2253.0}, {52.3, 26.3}}, label: 'Dec 12 at 12:00 AM'
+                                        Button, 0x108272a80, {{195.0, 2060.0}, {155.0, 235.3}}, identifier: 'wellness-card-spo2', label: 'Blood Oxygen, 98, %, Recent records · own scale, Today, Dec 12 at 12:00 AM', value: 97.9 → 98.0 %
+                                          Other, 0x108272bc0, {{195.0, 2060.0}, {155.0, 235.3}}
+                                          StaticText, 0x108272d00, {{211.0, 2076.0}, {123.0, 44.0}}, identifier: 'card-navigation-header', label: 'Blood Oxygen'
+                                            StaticText, 0x108272e40, {{211.0, 2076.0}, {123.0, 44.0}}, label: 'Blood Oxygen'
+                                            Image, 0x108272f80, {{212.3, 2080.7}, {21.0, 14.7}}, identifier: 'lungs.fill', label: 'Lungs, Filled'
+                                            Image, 0x1082730c0, {{303.7, 2083.7}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x108273200, {{211.0, 2128.0}, {60.3, 40.7}}, label: '98, %'
+                                            StaticText, 0x108273340, {{211.0, 2128.0}, {45.0, 40.7}}, label: '98'
+                                            StaticText, 0x108273480, {{260.0, 2149.0}, {11.3, 14.3}}, label: '%'
+                                          Other, 0x1082735c0, {{210.1, 2177.3}, {126.6, 33.3}}
+                                          StaticText, 0x108273700, {{211.0, 2218.7}, {89.3, 26.3}}, label: 'Recent records · own scale', value: 97.9 → 98.0 %
+                                          StaticText, 0x108273840, {{211.0, 2253.0}, {31.3, 13.3}}, label: 'Today'
+                                          StaticText, 0x108273980, {{246.3, 2253.0}, {52.3, 26.3}}, label: 'Dec 12 at 12:00 AM'
+                                        Button, 0x108273ac0, {{32.0, 2303.3}, {155.0, 235.3}}, identifier: 'wellness-card-respiratoryRate', label: 'Respiratory Rate, 14, breaths/min, Recent records · own scale, Today, Dec 12 at 12:00 AM', value: 14.6 → 14.1 breath...
+                                          Other, 0x108273c00, {{32.0, 2303.3}, {155.0, 235.3}}
+                                          StaticText, 0x108273d40, {{48.0, 2319.3}, {123.0, 44.0}}, identifier: 'card-navigation-header', label: 'Respiratory Rate'
+                                            StaticText, 0x108273e80, {{48.0, 2319.3}, {123.0, 44.0}}, label: 'Respiratory Rate'
+                                            Image, 0x113468000, {{49.7, 2324.3}, {15.7, 13.7}}, identifier: 'wind', label: 'Breezy'
+                                            Image, 0x113468140, {{156.3, 2327.0}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x113468280, {{48.0, 2371.3}, {110.7, 40.7}}, label: '14, breaths/min'
+                                            StaticText, 0x1134683c0, {{48.0, 2371.3}, {39.3, 40.7}}, label: '14'
+                                            StaticText, 0x113468500, {{91.3, 2392.3}, {67.3, 14.3}}, label: 'breaths/min'
+                                          Other, 0x113468640, {{47.1, 2422.4}, {126.6, 31.6}}
+                                          StaticText, 0x113468780, {{48.0, 2462.0}, {89.3, 26.3}}, label: 'Recent records · own scale', value: 14.6 → 14.1 breath...
+                                          StaticText, 0x1134688c0, {{48.0, 2496.3}, {31.3, 13.3}}, label: 'Today'
+                                          StaticText, 0x113468a00, {{83.3, 2496.3}, {52.3, 26.3}}, label: 'Dec 12 at 12:00 AM'
+                                        Button, 0x113468b40, {{195.0, 2303.3}, {155.0, 273.7}}, identifier: 'wellness-card-wristTemperature', label: 'Wrist Temp, +0.0, °C, Change from personal baseline, Recent records · own scale, Today, Dec 12 at 12:00 AM', value: 0.0 → 0.0 °C
+                                          Other, 0x113468c80, {{195.0, 2303.3}, {155.0, 273.7}}
+                                          StaticText, 0x113468dc0, {{211.0, 2319.3}, {123.0, 44.0}}, identifier: 'card-navigation-header', label: 'Wrist Temp'
+                                            StaticText, 0x113468f00, {{211.0, 2319.3}, {123.0, 44.0}}, label: 'Wrist Temp'
+                                            Image, 0x113469040, {{213.0, 2333.0}, {10.3, 16.7}}, identifier: 'thermometer.medium', label: 'Thermometer At A Medium Temperature'
+                                            Image, 0x113469180, {{318.7, 2337.0}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x1134692c0, {{211.0, 2371.3}, {94.7, 40.7}}, label: '+0.0, °C'
+                                            StaticText, 0x113469400, {{211.0, 2371.3}, {76.3, 40.7}}, label: '+0.0'
+                                            StaticText, 0x113469540, {{291.3, 2392.3}, {14.3, 14.3}}, label: '°C'
+                                          StaticText, 0x113469680, {{211.0, 2420.0}, {99.3, 30.3}}, label: 'Change from personal baseline'
+                                          Other, 0x1134697c0, {{210.1, 2466.3}, {126.6, 26.0}}
+                                          StaticText, 0x113469900, {{211.0, 2500.3}, {89.3, 26.3}}, label: 'Recent records · own scale', value: 0.0 → 0.0 °C
+                                          StaticText, 0x113469a40, {{211.0, 2534.7}, {31.3, 13.3}}, label: 'Today'
+                                          StaticText, 0x113469b80, {{246.3, 2534.7}, {52.3, 26.3}}, label: 'Dec 12 at 12:00 AM'
+                                        Button, 0x113469cc0, {{32.0, 2589.0}, {318.0, 22.3}}, identifier: 'wellness-fitness-disclosure', label: 'Cardio Fitness and Heart Rate Recovery'
+                                          StaticText, 0x113469e00, {{32.0, 2589.0}, {318.0, 22.3}}, label: 'Cardio Fitness and Heart Rate Recovery'
+                                          Image, 0x113469f40, {{342.3, 2594.0}, {7.0, 12.0}}, identifier: 'collapsed'
+                                        Button, 0x11346a080, {{32.0, 2659.3}, {318.0, 44.0}}, identifier: 'wellness-link-bodyhistory', label: 'Body Changes'
+                                          StaticText, 0x11346a1c0, {{32.0, 2659.3}, {318.0, 44.0}}, label: 'Body Changes'
+                                          Image, 0x11346a300, {{34.3, 2670.0}, {10.0, 22.7}}, identifier: 'figure.stand', label: 'Figure Standing Upright'
+                                          Image, 0x11346a440, {{194.3, 2679.0}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                        Button, 0x11346a580, {{32.0, 2719.3}, {153.0, 294.3}}, identifier: 'wellness-card-weight', label: 'Weight, 78.3, kg, +0.4, kg, Previous measurement, 77.9, kg, Dec 4, Recent records · own scale, Today, Dec 12 at 12:00 AM', value: 77.6 → 78.3 kg
+                                          Other, 0x11346a6c0, {{32.0, 2719.3}, {153.0, 294.3}}
+                                          StaticText, 0x11346a800, {{48.0, 2735.3}, {121.0, 44.0}}, identifier: 'card-navigation-header', label: 'Weight'
+                                            StaticText, 0x11346a940, {{48.0, 2735.3}, {121.0, 44.0}}, label: 'Weight'
+                                            Image, 0x11346aa80, {{49.7, 2749.3}, {15.7, 16.3}}, identifier: 'scalemass.fill', label: 'Scale For Weighing Mass, Filled'
+                                            Image, 0x11346abc0, {{131.7, 2753.0}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x11346ad00, {{48.0, 2787.3}, {91.3, 40.7}}, label: '78.3, kg'
+                                            StaticText, 0x11346ae40, {{48.0, 2787.3}, {73.7, 40.7}}, label: '78.3'
+                                            StaticText, 0x11346af80, {{125.7, 2808.3}, {13.7, 14.3}}, label: 'kg'
+                                          Image, 0x11346b0c0, {{49.3, 2838.3}, {9.0, 9.0}}, identifier: 'arrow.up.right', label: 'Up-Right Diagonal Arrow'
+                                          StaticText, 0x11346b200, {{63.7, 2836.0}, {27.3, 14.3}}, label: '+0.4'
+                                          StaticText, 0x11346b340, {{95.0, 2836.0}, {13.7, 14.3}}, label: 'kg'
+                                          StaticText, 0x11346b480, {{48.0, 2858.3}, {119.7, 13.3}}, label: 'Previous measurement'
+                                          StaticText, 0x11346b5c0, {{48.0, 2873.7}, {21.7, 13.3}}, label: '77.9'
+                                          StaticText, 0x11346b700, {{73.7, 2873.7}, {12.7, 13.3}}, label: 'kg'
+                                          StaticText, 0x11346b840, {{90.3, 2873.7}, {31.0, 13.3}}, label: 'Dec 4'
+                                          Other, 0x11346b980, {{47.1, 2895.7}, {124.6, 33.3}}
+                                          StaticText, 0x11346bac0, {{48.0, 2937.0}, {89.3, 26.3}}, label: 'Recent records · own scale', value: 77.6 → 78.3 kg
+                                          StaticText, 0x11346bc00, {{48.0, 2971.3}, {31.3, 13.3}}, label: 'Today'
+                                          StaticText, 0x11346bd40, {{83.3, 2971.3}, {52.3, 26.3}}, label: 'Dec 12 at 12:00 AM'
+                                        Button, 0x11346be80, {{197.0, 2719.3}, {153.0, 294.3}}, identifier: 'wellness-card-bodyFat', label: 'Body Fat, 17.8, %, +0.3, %p, Previous measurement, 17.5, %, Dec 4, Recent records · own scale, Today, Dec 12 at 12:00 AM', value: 16.7 → 17.8 %
+                                          Other, 0x108258000, {{197.0, 2719.3}, {153.0, 294.3}}
+                                          StaticText, 0x108258140, {{213.0, 2735.3}, {121.0, 44.0}}, identifier: 'card-navigation-header', label: 'Body Fat'
+                                            StaticText, 0x108258280, {{213.0, 2735.3}, {121.0, 44.0}}, label: 'Body Fat'
+                                            Image, 0x1082583c0, {{215.0, 2750.0}, {15.0, 14.3}}, identifier: 'percent', label: 'Percent Sign'
+                                            Image, 0x108258500, {{309.0, 2753.0}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x108258640, {{213.0, 2787.3}, {81.0, 40.7}}, label: '17.8, %'
+                                            StaticText, 0x108258780, {{213.0, 2787.3}, {65.7, 40.7}}, label: '17.8'
+                                            StaticText, 0x1082588c0, {{282.7, 2808.3}, {11.3, 14.3}}, label: '%'
+                                          Image, 0x108258a00, {{214.3, 2838.3}, {9.0, 9.0}}, identifier: 'arrow.up.right', label: 'Up-Right Diagonal Arrow'
+                                          StaticText, 0x108258b40, {{228.7, 2836.0}, {27.0, 14.3}}, label: '+0.3'
+                                          StaticText, 0x108258c80, {{259.7, 2836.0}, {18.7, 14.3}}, label: '%p'
+                                          StaticText, 0x108258dc0, {{213.0, 2858.3}, {119.7, 13.3}}, label: 'Previous measurement'
+                                          StaticText, 0x108258f00, {{213.0, 2873.7}, {20.3, 13.3}}, label: '17.5'
+                                          StaticText, 0x108259040, {{237.3, 2873.7}, {10.3, 13.3}}, label: '%'
+                                          StaticText, 0x108259180, {{251.7, 2873.7}, {31.0, 13.3}}, label: 'Dec 4'
+                                          Other, 0x1082592c0, {{212.1, 2895.7}, {124.6, 33.3}}
+                                          StaticText, 0x108259400, {{213.0, 2937.0}, {89.3, 26.3}}, label: 'Recent records · own scale', value: 16.7 → 17.8 %
+                                          StaticText, 0x108259540, {{213.0, 2971.3}, {31.3, 13.3}}, label: 'Today'
+                                          StaticText, 0x108259680, {{248.3, 2971.3}, {52.3, 26.3}}, label: 'Dec 12 at 12:00 AM'
+                                        Button, 0x1082597c0, {{32.0, 3025.7}, {153.0, 233.3}}, identifier: 'wellness-card-leanBodyMass', label: 'Lean Body Mass, 63.1, kg, -0.4, kg, Previous measurement, 63.5, kg, Dec 4, Today, Dec 12 at 12:00 AM'
+                                          Other, 0x108259900, {{32.0, 3025.7}, {153.0, 233.3}}
+                                          StaticText, 0x108259a40, {{48.0, 3041.7}, {121.0, 59.3}}, identifier: 'card-navigation-header', label: 'Lean Body Mass'
+                                            StaticText, 0x108259b80, {{48.0, 3041.7}, {121.0, 59.3}}, label: 'Lean Body Mass'
+                                            Image, 0x108259cc0, {{50.0, 3043.0}, {18.0, 18.3}}, identifier: 'figure.strengthtraining.traditional', label: 'Figure Doing Traditional Strength Training'
+                                            Image, 0x108259e00, {{125.0, 3047.7}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x108259f40, {{48.0, 3109.0}, {86.3, 40.7}}, label: '63.1, kg'
+                                            StaticText, 0x10825a080, {{48.0, 3109.0}, {68.7, 40.7}}, label: '63.1'
+                                            StaticText, 0x10825a1c0, {{120.7, 3130.0}, {13.7, 14.3}}, label: 'kg'
+                                          Image, 0x10825a300, {{49.3, 3160.0}, {9.0, 9.0}}, identifier: 'arrow.down.right', label: 'Down-Right Diagonal Arrow'
+                                          StaticText, 0x10825a440, {{63.7, 3157.6}, {25.0, 14.3}}, label: '-0.4'
+                                          StaticText, 0x10825a580, {{92.7, 3157.6}, {13.7, 14.3}}, label: 'kg'
+                                          StaticText, 0x10825a6c0, {{48.0, 3180.0}, {119.7, 13.3}}, label: 'Previous measurement'
+                                          StaticText, 0x10825a800, {{48.0, 3195.3}, {23.7, 13.3}}, label: '63.5'
+                                          StaticText, 0x10825a940, {{75.7, 3195.3}, {12.7, 13.3}}, label: 'kg'
+                                          StaticText, 0x10825aa80, {{92.3, 3195.3}, {31.0, 13.3}}, label: 'Dec 4'
+                                          StaticText, 0x10825abc0, {{48.0, 3216.6}, {31.3, 13.3}}, label: 'Today'
+                                          StaticText, 0x10825ad00, {{83.3, 3216.6}, {52.3, 26.3}}, label: 'Dec 12 at 12:00 AM'
+                                        Button, 0x10825ae40, {{197.0, 3033.3}, {153.0, 218.0}}, identifier: 'wellness-card-bmi', label: 'BMI, 24.7, +0.1, Previous measurement, 24.6, Dec 4, Today, Dec 12 at 12:00 AM'
+                                          Other, 0x10825af80, {{197.0, 3033.3}, {153.0, 218.0}}
+                                          StaticText, 0x10825b0c0, {{213.0, 3049.3}, {121.0, 44.0}}, identifier: 'card-navigation-header', label: 'BMI'
+                                            StaticText, 0x10825b200, {{213.0, 3049.3}, {121.0, 44.0}}, label: 'BMI'
+                                            Image, 0x10825b340, {{215.0, 3062.7}, {7.3, 17.0}}, identifier: 'figure.stand', label: 'Figure Standing Upright'
+                                            Image, 0x10825b480, {{266.3, 3067.0}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x10825b5c0, {{213.0, 3101.3}, {71.7, 40.7}}, label: '24.7'
+                                          Image, 0x10825b700, {{214.3, 3152.3}, {9.0, 9.0}}, identifier: 'arrow.up.right', label: 'Up-Right Diagonal Arrow'
+                                          StaticText, 0x10825b840, {{228.7, 3150.0}, {24.7, 14.3}}, label: '+0.1'
+                                          StaticText, 0x10825b980, {{213.0, 3172.3}, {119.7, 13.3}}, label: 'Previous measurement'
+                                          StaticText, 0x10825bac0, {{213.0, 3187.6}, {23.3, 13.3}}, label: '24.6'
+                                          StaticText, 0x10825bc00, {{240.3, 3187.6}, {31.0, 13.3}}, label: 'Dec 4'
+                                          StaticText, 0x10825bd40, {{213.0, 3209.0}, {31.3, 13.3}}, label: 'Today'
+                                          StaticText, 0x10825be80, {{248.3, 3209.0}, {52.3, 26.3}}, label: 'Dec 12 at 12:00 AM'
+                                          StaticText, 0x112ec4000, {{0.0, 0.0}, {0.0, 0.0}}
+                                        Button, 0x112ec4140, {{34.0, 3286.8}, {156.7, 20.3}}, identifier: 'wellness-add-body-record', label: 'Add Body Record'
+                                          StaticText, 0x112ec4280, {{34.0, 3286.8}, {156.7, 20.3}}, label: 'Add Body Record'
+                                          Image, 0x112ec43c0, {{34.0, 3290.0}, {14.0, 14.0}}, identifier: 'plus', label: 'Add'
+                                        Image, 0x112ec4500, {{34.0, 3372.0}, {8.7, 12.7}}, identifier: 'applewatch', label: 'Apple Watch'
+                                        StaticText, 0x112ec4640, {{48.0, 3371.1}, {84.7, 14.3}}, label: 'Watch Posture'
+                                        StaticText, 0x112ec4780, {{60.0, 3397.6}, {161.0, 19.3}}, label: 'Apple Watch required'
+                                        Image, 0x112ec48c0, {{32.3, 3413.0}, {19.3, 21.0}}, identifier: 'applewatch.slash', label: 'Apple Watch With A Diagonal Slash'
+                                        StaticText, 0x112ec4a00, {{60.0, 3419.0}, {253.7, 30.3}}, label: 'Pair an Apple Watch to monitor your posture throughout the day.'
+                                        StaticText, 0x112ec4b40, {{34.0, 3501.3}, {171.3, 18.0}}, label: 'Posture Assessment'
+                                        StaticText, 0x112ec4c80, {{160.0, 3573.1}, {161.7, 20.3}}, label: 'Record your posture'
+                                        StaticText, 0x112ec4dc0, {{160.0, 3601.5}, {184.3, 30.3}}, label: 'Use a photo or realtime analysis to get started.'
+                                        StaticText, 0x112ec4f00, {{33.3, 3685.6}, {305.3, 30.3}}, label: 'Photo assessments and Watch records are shown separately.'
+                                        Button, 0x112ec5040, {{32.0, 3728.0}, {155.0, 44.0}}, identifier: 'wellness-button-posture-capture', label: 'Capture'
+                                          Image, 0x112ec5180, {{77.0, 3744.3}, {14.7, 11.3}}, identifier: 'camera.fill', label: 'Camera'
+                                          StaticText, 0x112ec52c0, {{96.8, 3742.8}, {46.7, 14.3}}, label: 'Capture'
+                                        Button, 0x112ec5400, {{195.0, 3728.0}, {155.0, 44.0}}, identifier: 'wellness-button-posture-realtime', label: 'Realtime'
+                                          Image, 0x112ec5540, {{238.3, 3743.0}, {14.3, 14.0}}, identifier: 'figure.walk.motion', label: 'Figure Walking With Motion Lines'
+                                          StaticText, 0x112ec5680, {{257.8, 3742.8}, {50.3, 14.3}}, label: 'Realtime'
+                                      Other, 0x112ec57c0, {{433.0, 82.0}, {30.0, 537.0}}, label: 'Vertical scroll bar, 7 pages', value: 0%
+                                        Other, 0x112ec5900, {{460.0, 85.0}, {3.0, 242.3}}
+                                      Other, 0x112ec5a40, {{433.0, 82.0}, {30.0, 537.0}}, label: 'Vertical scroll bar, 7 pages', value: 0%
+                                        Other, 0x112ec5b80, {{460.0, 85.0}, {3.0, 242.3}}
+                                    Button, 0x112ec5cc0, {{161.0, 198.0}, {60.0, 24.0}}, identifier: 'wave-refresh-test-trigger', label: 'Trigger Refresh', value: 0
+                                    Other, 0x112ec5e00, {{191.0, 363.0}, {0.0, 0.0}}
+                Other, 0x112ec5f40, {{0.0, 0.0}, {466.0, 678.0}}
+                  Toolbar, 0x112ec6080, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x112ec61c0, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x112ec6300, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x112ec6440, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x112ec6580, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x112ec66c0, {{394.0, 174.0}, {48.0, 100.0}}
+                              Other, 0x112ec6800, {{394.0, 174.0}, {48.0, 48.0}}
+                                Other, 0x112ec6940, {{399.0, 179.0}, {38.0, 38.0}}
+                                  Other, 0x112ec6a80, {{399.0, 179.0}, {38.0, 38.0}}
+                                    Button, 0x112ec6bc0, {{399.0, 179.0}, {38.0, 38.0}}, identifier: 'wellness-compare-metrics', label: 'Compare Metrics'
+                              Other, 0x112ec6d00, {{394.0, 226.0}, {48.0, 48.0}}
+                                Other, 0x112ec6e40, {{399.0, 232.0}, {38.0, 36.0}}
+                                  Other, 0x112ec6f80, {{399.0, 232.0}, {38.0, 36.0}}
+                                    Other, 0x112ec70c0, {{399.0, 232.0}, {38.0, 36.0}}
+                                      Other, 0x112ec7200, {{399.0, 232.0}, {38.0, 36.0}}
+                                        Button, 0x112ec7340, {{405.3, 232.0}, {25.3, 36.0}}, identifier: 'wellness-toolbar-add', label: 'Add record'
+                                          Button, 0x112ec7480, {{405.3, 232.0}, {25.3, 36.0}}
+                                            Image, 0x112ec75c0, {{409.0, 241.0}, {18.0, 18.0}}, identifier: 'plus', label: 'Add'
+                        Other, 0x112ec7700, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x112ec7840, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x112ec7980, {{394.0, 442.0}, {48.0, 212.0}}
+                              Other, 0x112ec7ac0, {{394.0, 442.0}, {48.0, 212.0}}
+                                Other, 0x112ec7c00, {{394.0, 442.0}, {48.0, 212.0}}
+                                  Other, 0x112ec7d40, {{394.0, 442.0}, {48.0, 212.0}}
+                                    Other, 0x112ec7e80, {{394.0, 442.0}, {48.0, 212.0}}
+                                      Other, 0x112ec0000, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x112ec0140, {{394.0, 442.0}, {44.0, 58.0}}
+                                        Other, 0x112ec0280, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Button, 0x112ec03c0, {{396.0, 444.0}, {44.0, 58.0}}, identifier: 'tab-today', label: 'Today'
+                                            Image, 0x112ec0500, {{405.3, 456.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: 'Heart on a text clipboard, filled'
+                                          Button, 0x112ec0640, {{396.0, 494.0}, {44.0, 58.0}}, identifier: 'tab-activity', label: 'Activity'
+                                            Image, 0x112ec0780, {{406.3, 507.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: 'Flame'
+                                          Button, 0x112ec08c0, {{396.0, 544.0}, {44.0, 58.0}}, identifier: 'tab-wellness', label: 'Wellness', Selected
+                                            Image, 0x112ec0a00, {{403.7, 560.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: 'Leaf'
+                                          Button, 0x112ec0b40, {{396.0, 594.0}, {44.0, 58.0}}, identifier: 'tab-life', label: 'Life'
+                                            Image, 0x112ec0c80, {{402.0, 609.3}, {32.0, 27.3}}, identifier: 'checklist', label: 'Checklist with checkmarks'
+                                        Other, 0x112ec0dc0, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x112ec0f00, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Other, 0x112ec1040, {{394.0, 442.0}, {48.0, 212.0}}
+                                            Other, 0x112ec1180, {{394.0, 442.0}, {48.0, 212.0}}
+                                              Other, 0x112ec12c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                                Other, 0x112ec1400, {{394.0, 442.0}, {48.0, 212.0}}
+                                              Other, 0x112ec1540, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x112ec1680, {{396.0, 544.0}, {44.0, 58.0}}
+                                          Other, 0x112ec17c0, {{396.0, 544.0}, {44.0, 58.0}}
+                                            Other, 0x112ec1900, {{396.0, 544.0}, {44.0, 58.0}}
+                                            Other, 0x112ec1a40, {{396.0, 544.0}, {44.0, 58.0}}
+                                              Other, 0x112ec1b80, {{396.0, 544.0}, {44.0, 58.0}}
+                                                Other, 0x112ec1cc0, {{396.0, 544.0}, {44.0, 58.0}}
+                                                  Other, 0x112ec1e00, {{396.0, 544.0}, {44.0, 58.0}}
+                                                Other, 0x112ec1f40, {{396.0, 544.0}, {44.0, 58.0}}
+                                              Other, 0x112ec2080, {{396.0, 544.0}, {44.0, 58.0}}
+              Other, 0x112ec21c0, {{191.0, 322.0}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x112ecfe80, pid: 4494, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x112ec2300, pid: 4494, label: 'DUNE'
+  }

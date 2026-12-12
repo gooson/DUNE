@@ -1,0 +1,75 @@
+Attributes: Application, 0x115650a00, pid: 89788, label: 'DUNE'
+Element subtree:
+ →Application, 0x115650a00, pid: 89788, label: 'DUNE'
+    Window (Main), 0x115650b40, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x115650c80, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x115650dc0, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x115650f00, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x115651040, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x115651180, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x1156512c0, {{0.0, 0.0}, {440.0, 956.0}}
+                Other, 0x115651400, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x115651540, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x115651680, {{0.0, 0.0}, {440.0, 956.0}}
+                      Other, 0x1156517c0, {{0.0, 0.0}, {440.0, 956.0}}
+                        Other, 0x115651900, {{0.0, 0.0}, {440.0, 956.0}}
+                          Other, 0x115651a40, {{0.0, 0.0}, {440.0, 956.0}}
+                            Other, 0x115651b80, {{0.0, 0.0}, {440.0, 956.0}}
+                              Other, 0x115651cc0, {{0.0, 0.0}, {440.0, 956.0}}
+                                Other, 0x115651e00, {{0.0, 0.0}, {440.0, 956.0}}
+                                  Other, 0x115651f40, {{0.0, 0.0}, {440.0, 956.0}}
+                                    Other, 0x115652080, {{0.0, 0.0}, {440.0, 956.0}}
+                                      Other, 0x1156521c0, {{0.0, 0.0}, {440.0, 956.0}}
+                                        NavigationBar, 0x115652300, {{0.0, 62.0}, {440.0, 54.0}}, identifier: 'Theme Preview'
+                                          Button, 0x115652440, {{20.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Themes'
+                                          StaticText, 0x115652580, {{159.0, 73.7}, {122.0, 20.7}}, label: 'Theme Preview'
+                                        Other, 0x1156526c0, {{0.0, 0.0}, {440.0, 956.0}}
+                                          Other, 0x115652800, {{0.0, 0.0}, {440.0, 956.0}}
+                                            Other, 0x115652940, {{0.0, 0.0}, {440.0, 956.0}}
+                                              Other, 0x115652a80, {{0.0, 0.0}, {440.0, 956.0}}
+                                                ScrollView, 0x115652bc0, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'settings-theme-preview-scroll'
+                                                  Other, 0x115652d00, {{0.0, 0.0}, {440.0, 956.0}}
+                                                    Other, 0x115652e40, {{0.0, 0.0}, {440.0, 156.0}}
+                                                  Other, 0x115652f80, {{0.0, 0.0}, {440.0, 956.0}}
+                                                  Other, 0x1156530c0, {{0.0, 116.0}, {440.0, 544.7}}
+                                                    StaticText, 0x115653200, {{16.0, 132.0}, {113.3, 26.3}}, label: 'Red Breath'
+                                                    Other, 0x115653340, {{16.0, 174.3}, {408.0, 48.0}}, label: 'Today preview appearance'
+                                                      Button, 0x115653480, {{20.0, 178.3}, {198.0, 40.0}}, identifier: 'settings-preview-light', label: 'Light appearance', Selected
+                                                        Image, 0x1156535c0, {{44.7, 190.0}, {16.7, 16.7}}, identifier: 'sun.max', label: 'Brightness Higher'
+                                                        StaticText, 0x115653700, {{44.7, 189.3}, {150.2, 18.0}}, label: 'Light appearance'
+                                                      Button, 0x115653840, {{251.3, 189.3}, {140.8, 18.0}}, identifier: 'settings-preview-dark', label: 'Dark appearance'
+                                                        StaticText, 0x115653980, {{251.3, 189.3}, {140.8, 18.0}}, label: 'Dark appearance'
+                                                        Image, 0x115653ac0, {{251.3, 190.7}, {15.0, 15.0}}, identifier: 'moon', label: 'Do Not Disturb'
+                                                    Other, 0x115653c00, {{-31.0, 236.7}, {479.3, 340.0}}, identifier: 'settings-theme-sample', label: 'Today preview with sample data'
+                                                      Image, 0x115653d40, {{-31.0, 238.3}, {479.3, 338.3}}
+                                                      Image, 0x115653e80, {{16.0, 236.7}, {408.0, 163.3}}
+                                                      StaticText, 0x1073fe1c0, {{32.0, 348.7}, {78.7, 33.7}}, label: 'Today'
+                                                      StaticText, 0x1073fcf00, {{32.0, 414.3}, {70.3, 14.3}}, label: 'Sample data'
+                                                      Other, 0x1073ff700, {{32.0, 444.7}, {376.0, 116.0}}
+                                                      StaticText, 0x1073ffd40, {{148.0, 481.5}, {77.0, 20.3}}, label: 'Condition'
+                                                      StaticText, 0x1073ffe80, {{75.7, 489.5}, {28.7, 26.3}}, label: '84'
+                                                      StaticText, 0x1073fd900, {{148.0, 505.8}, {37.3, 18.0}}, label: 'Good'
+                                                    Button, 0x1073fed00, {{16.0, 592.7}, {408.0, 52.0}}, identifier: 'settings-theme-apply', label: 'Apply this theme'
+                                                  Other, 0x1073fd180, {{407.0, 116.0}, {30.0, 757.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                    Other, 0x1073ff0c0, {{434.0, 331.3}, {3.0, 538.7}}
+                                                  Other, 0x1073fef80, {{407.0, 116.0}, {30.0, 757.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                    Other, 0x1073fe440, {{434.0, 331.3}, {3.0, 538.7}}
+                                        Toolbar, 0x1073fd7c0, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                          Other, 0x1073fda40, {{0.0, 0.0}, {440.0, 956.0}}
+                                Toolbar, 0x1073fdcc0, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                  Other, 0x1073fd040, {{0.0, 0.0}, {440.0, 956.0}}
+                            Other, 0x1073fe940, {{0.0, 0.0}, {440.0, 956.0}}
+                              Other, 0x1073fe300, {{0.0, 0.0}, {440.0, 956.0}}
+                Other, 0x1073fe580, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x1073fe080, {{0.0, 873.0}, {440.0, 83.0}}
+                    Other, 0x1073ff5c0, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x1073fe6c0, {{0.0, 873.0}, {440.0, 83.0}}
+              Other, 0x1073fe800, {{0.0, 62.0}, {440.0, 860.0}}
+              Other, 0x1073fd2c0, {{220.0, 492.0}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x115650a00, pid: 89788, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x1073fc8c0, pid: 89788, label: 'DUNE'
+  }

@@ -2,6 +2,18 @@ import AVFoundation
 import SwiftUI
 import UIKit
 
+private struct ArtistTabPlaybackVisibleKey: EnvironmentKey {
+    static let defaultValue = true
+}
+
+extension EnvironmentValues {
+    /// A retained tab or a pushed route may still have a mounted root backdrop.
+    var artistTabPlaybackVisible: Bool {
+        get { self[ArtistTabPlaybackVisibleKey.self] }
+        set { self[ArtistTabPlaybackVisibleKey.self] = newValue }
+    }
+}
+
 struct ArtistThemeBackground: View {
     enum Placement { case tab, detail, sheet }
 
@@ -11,6 +23,8 @@ struct ArtistThemeBackground: View {
     @Environment(\.colorScheme) private var scheme
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.waveReducedMotion) private var reducedMotion
+    @Environment(\.wavePreset) private var tabPreset
+    @Environment(\.artistTabPlaybackVisible) private var tabPlaybackVisible
     @State private var visible = false
     @State private var lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
     @State private var oneShotConsumed = false
@@ -21,6 +35,10 @@ struct ArtistThemeBackground: View {
 
     var body: some View {
         let ground = edition.ground(for: scheme)
+        let stencil = edition.theme == .redBreath
+        let preset = tabPreset
+        let artwork = edition.artwork(for: preset, scheme: scheme)
+        let placementAllowsMotion = stencil ? placement == .tab && tabPlaybackVisible : placement != .sheet
         GeometryReader { proxy in
             let maximum: CGFloat = switch placement {
             case .tab: 228
@@ -28,19 +46,20 @@ struct ArtistThemeBackground: View {
             case .sheet: 132
             }
             let height = min(proxy.size.height, maximum, max(118, proxy.size.width * 0.47))
-            let art = edition.artworkLayout(in: CGSize(width: proxy.size.width, height: height))
+            let art = edition.artworkLayout(in: CGSize(width: proxy.size.width, height: height), preset: preset)
             ZStack(alignment: .top) {
                 ground
                 ZStack {
-                    if let image = edition.poster {
+                    if let image = artwork.poster {
                         Image(uiImage: image).resizable().scaledToFill()
                             .frame(width: art.size.width, height: art.size.height).clipped()
                             .offset(art.offset)
                     }
                     // A sheet can share the window with a still-visible animated tab.
-                    if placement != .sheet && (!edition.playsOnce || !oneShotConsumed)
-                        && Self.playsMotion(visible: visible, phase: scenePhase, reduced: reducedMotion, lowPower: lowPower) {
-                        ArtistMotionPlayer(url: edition.movieURL, playsOnce: edition.playsOnce)
+                    if placementAllowsMotion, (!edition.playsOnce || !oneShotConsumed),
+                       Self.playsMotion(visible: visible, phase: scenePhase, reduced: reducedMotion, lowPower: lowPower),
+                       let movieURL = artwork.movieURL {
+                        ArtistMotionPlayer(url: movieURL, playsOnce: edition.playsOnce)
                             .frame(width: art.size.width, height: art.size.height)
                             .offset(art.offset)
                     }
@@ -63,7 +82,13 @@ struct ArtistThemeBackground: View {
                     ], startPoint: .top, endPoint: .bottom)
                 }
                 .overlay {
-                    if edition.playsOnce && scheme == .light && placement != .sheet {
+                    if stencil {
+                        LinearGradient(stops: [
+                            .init(color: ground.opacity(0.90), location: 0.04),
+                            .init(color: ground.opacity(0.63), location: 0.43),
+                            .init(color: .clear, location: 0.81)
+                        ], startPoint: .leading, endPoint: .trailing)
+                    } else if edition.playsOnce && scheme == .light && placement != .sheet {
                         // The large navigation title crosses the darkest part of both paintings.
                         LinearGradient(stops: [
                             .init(color: .clear, location: 0.41),

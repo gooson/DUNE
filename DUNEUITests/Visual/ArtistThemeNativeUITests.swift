@@ -19,6 +19,9 @@ final class ArtistThemeNativeUITests: ActivityExerciseSeededUITestBaseCase {
     func testQuietHandDark() { captureMaritimeDark("quietHand") }
     func testCrimsonWakeLayouts() throws { try captureMaritimeLayouts("crimsonWake") }
     func testQuietHandLayouts() throws { try captureMaritimeLayouts("quietHand") }
+    func testRedBreathSelectionPersistsAfterRelaunch() { verifyRedBreathSelectionPersists() }
+    func testRedBreathLightRoots() throws { try captureRedBreathRoots(style: "light") }
+    func testRedBreathDarkRoots() throws { try captureRedBreathRoots(style: "dark") }
     func testSakuraCalmDuoLight() throws { try captureTheme("sakuraCalm", styles: ["light"]) }
     func testSakuraCalmDuoDark() throws { try captureTheme("sakuraCalm", styles: ["dark"]) }
 
@@ -261,6 +264,70 @@ final class ArtistThemeNativeUITests: ActivityExerciseSeededUITestBaseCase {
             "-morningBriefingDisabled", "YES"
         ]
         return configuration
+    }
+
+    private func verifyRedBreathSelectionPersists() {
+        var configuration = themeLaunchConfiguration("desertWarm", style: "light")
+        launchApp(with: configuration)
+        XCTAssertTrue(app.hasPrimaryNavigation(timeout: 15))
+        dismissIconConfirmation()
+        navigateToSettings()
+        openSettingsCategory(AXID.settingsSectionAppearance)
+        let row = "settings-theme-redBreath"
+        let gallery = app.scrollViews[AXID.settingsThemeGallery].firstMatch
+        XCTAssertTrue(app.revealFullyVisible(row, in: gallery, maxMoves: 20))
+        let choice = app.buttons[row].firstMatch
+        XCTAssertEqual(choice.label, "Red Breath")
+        XCTAssertFalse(choice.isSelected)
+        choice.auditTap()
+        let apply = app.buttons[AXID.settingsThemeApply].firstMatch
+        XCTAssertTrue(apply.waitForExistence(timeout: 5) && apply.isEnabled)
+        captureThemeScreen("Artist redBreath light preview")
+        apply.auditTap()
+        dismissIconConfirmation()
+        XCTAssertTrue(app.revealFullyVisible(row, in: gallery, maxMoves: 20))
+        XCTAssertTrue(choice.isSelected)
+        captureThemeScreen("Artist redBreath light selected settings")
+
+        configuration.resetState = false
+        configuration.shouldSeedMockData = false
+        configuration.scenario = nil
+        configuration.additionalArguments = [
+            "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+            "-morningBriefingDisabled", "YES"
+        ]
+        launchApp(with: configuration)
+        XCTAssertTrue(app.hasPrimaryNavigation(timeout: 15))
+        dismissIconConfirmation()
+        navigateToSettings()
+        openSettingsCategory(AXID.settingsSectionAppearance)
+        let restoredGallery = app.scrollViews[AXID.settingsThemeGallery].firstMatch
+        XCTAssertTrue(app.revealFullyVisible(row, in: restoredGallery, maxMoves: 20))
+        XCTAssertTrue(app.buttons[row].firstMatch.isSelected, "Red Breath must persist without a theme override")
+        captureThemeScreen("Artist redBreath light selected after relaunch")
+    }
+
+    private func captureRedBreathRoots(style: String) throws {
+        guard VisualAudit.isEnabled else { throw XCTSkip("Red Breath captures require a visual audit plan") }
+        launchApp(with: themeLaunchConfiguration("redBreath", style: style))
+        reassertDuoOpenLandscapeIfNeeded()
+        XCTAssertTrue(app.hasPrimaryNavigation(timeout: 15))
+        dismissIconConfirmation()
+        let prefix = "Artist redBreath \(style)"
+        navigateToDashboard()
+        capture("T03", showing: AXID.dashboardHeroCondition, prefix: prefix)
+        open(AXID.dashboardHeroCondition)
+        capture("T04", showing: AXID.conditionScoreDetailScreen, prefix: prefix)
+        goBack(to: AXID.dashboardHeroCondition)
+        navigateToActivity()
+        capture("A01", showing: AXID.activityHeroReadiness, prefix: prefix)
+        open(AXID.activityHeroReadiness)
+        capture("A02", showing: AXID.activityTrainingReadinessDetailScreen, prefix: prefix)
+        goBack(to: AXID.activityHeroReadiness)
+        navigateToWellness()
+        capture("H01", showing: AXID.wellnessHeroScore, prefix: prefix)
+        navigateToLife()
+        capture("L01", showing: AXID.lifeHeroProgress, prefix: prefix)
     }
 
     /// Exercises the real Settings choice, then relaunches without the seeder or a forced theme.

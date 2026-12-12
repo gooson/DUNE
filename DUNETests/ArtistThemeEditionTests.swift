@@ -79,7 +79,7 @@ struct ArtistThemeEditionTests {
         return nil
     }
 
-    @Test(arguments: [AppTheme.arcticDawn, .crimsonWake, .quietHand])
+    @Test(arguments: [AppTheme.arcticDawn, .crimsonWake, .quietHand, .redBreath])
     func artworkPlaysSilentlyAndRespectsItsEndBehavior(_ theme: AppTheme) async throws {
         let edition = try #require(ArtistThemeEdition.forTheme(theme))
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
@@ -119,6 +119,14 @@ struct ArtistThemeEditionTests {
             }
             #expect(player.timeControlStatus == .paused)
             #expect(abs(player.currentTime().seconds - duration.seconds) < 0.08)
+        } else if theme == .redBreath {
+            let initialItem = try #require(player.currentItem)
+            while ContinuousClock.now < deadline
+                && (player.currentItem === initialItem || player.currentTime().seconds <= 0) {
+                try await Task.sleep(for: .milliseconds(20))
+            }
+            #expect(player.currentItem != nil && player.currentItem !== initialItem)
+            #expect(player.currentTime().seconds > 0)
         }
     }
 
@@ -148,7 +156,9 @@ struct ArtistThemeEditionTests {
     @Test func eachInstalledEditionHasAReadableStillAndSilentLoop() async throws {
         let folder = try #require(Bundle.main.url(forResource: "ArtistEditions", withExtension: nil))
         let files = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
-        let keys = Set(files.filter { ["json", "jpg", "mp4"].contains($0.pathExtension) }
+        let keys = Set(files.filter {
+            ["json", "jpg", "mp4"].contains($0.pathExtension) && !$0.lastPathComponent.hasPrefix("redBreath-")
+        }
             .map { $0.deletingPathExtension().lastPathComponent })
         for name in keys.sorted() {
             let theme = try #require(AppTheme(rawValue: name))
@@ -163,6 +173,30 @@ struct ArtistThemeEditionTests {
             #expect(audio.isEmpty)
             #expect(duration.seconds >= (edition.playsOnce ? 1.15 : 3))
             if edition.playsOnce { #expect(duration.seconds <= 1.3) }
+        }
+    }
+
+    @Test func redBreathResolvesASeparateSilentLoopForEveryTabAndAppearance() async throws {
+        let edition = try #require(ArtistThemeEdition.forTheme(.redBreath))
+        #expect(!edition.playsOnce)
+        let tabs: [(WavePreset, String)] = [
+            (.today, "redBreath"), (.train, "redBreath-activity"),
+            (.wellness, "redBreath-wellness"), (.life, "redBreath-life")
+        ]
+        for (tab, name) in tabs {
+            for scheme in [ColorScheme.light, .dark] {
+                let expected = name + (scheme == .dark ? "-dark" : "")
+                let artwork = edition.artwork(for: tab, scheme: scheme)
+                let movieURL = try #require(artwork.movieURL)
+                let poster = try #require(artwork.poster)
+                #expect(artwork.posterURL.lastPathComponent == expected + ".jpg")
+                #expect(movieURL.lastPathComponent == expected + ".mp4")
+                #expect(abs(poster.size.width / poster.size.height - 2.5) < 0.01)
+                let asset = AVURLAsset(url: movieURL)
+                #expect(try await asset.loadTracks(withMediaType: .audio).isEmpty)
+                #expect(try await asset.loadTracks(withMediaType: .video).count == 1)
+                #expect(try await asset.load(.duration).seconds >= 2.6)
+            }
         }
     }
 
