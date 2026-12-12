@@ -70,106 +70,220 @@ struct WellnessRecordCoverage: Sendable {
 }
 
 struct WellnessBodyAgeExperiment: Sendable {
-    static let dayCount = 7
+    static let dayCount = 14
+    static let ageRange = 18...120
+
+    // Only summaries travel with an enabled health mirror. No birthday or raw heart-rate samples.
+    struct Supplement: Codable, Equatable, Sendable {
+        let age: Int?
+        let activity: [Activity]
+        let peakVO2: Double?
+    }
+
+    struct Activity: Codable, Equatable, Sendable {
+        let date: Date
+        let steps: Double?
+        let watchHours: Int
+        let zoneMinutes: Int?
+        var runMinutes: Int? = nil
+        var stairMinutes: Int? = nil
+        var strengthMinutes: Int? = nil
+        var fallbackMinutes: Int? = nil
+    }
 
     struct Day: Sendable, Identifiable {
         var id: Date { date }
         let date: Date
-        let steps: Double?
-        let watchHeartRateHours: Int?
+        let restingBPM: Double?
+        let sleepMinutes: Double?
+        let activity: Activity?
 
-        var usableSteps: Double? {
-            guard let steps, (1...200_000).contains(steps) else { return nil }
-            return steps
+        var hasCoverage: Bool { (10...25).contains(activity?.watchHours ?? 0) }
+        // Context only. Walking can contribute to heart-rate zones and must not be counted twice.
+        var steps: Double? {
+            guard hasCoverage, let value = activity?.steps, (1...200_000).contains(value) else { return nil }
+            return value
+        }
+        var zoneMinutes: Double? {
+            let hasCardio = (activity?.runMinutes ?? 0) > 0 || (activity?.stairMinutes ?? 0) > 0
+            guard hasCardio || (hasCoverage && restingBPM != nil), let value = activity?.zoneMinutes,
+                  (0...3_000).contains(value) else { return nil }
+            return Double(value)
+        }
+
+        var strengthMinutes: Double? {
+            guard let value = activity?.strengthMinutes, (1...1_500).contains(value) else { return nil }
+            return Double(value)
+        }
+
+        init(date: Date, restingBPM: Double?, sleepMinutes: Double?, activity: Activity? = nil) {
+            self.date = date
+            // Conservative input validity limits for the beta. Avoid counting nap-only records as nights.
+            self.restingBPM = restingBPM.flatMap { (30...120).contains($0) ? $0 : nil }
+            self.sleepMinutes = sleepMinutes.flatMap { (180...840).contains($0) ? $0 : nil }
+            self.activity = activity?.date == date ? activity : nil
         }
     }
 
-    struct Model: Sendable {
-        static let ageRange = 20...84
-        let intercept: Double
-        let ageWeight: Double
-        let stepMaxWeight: Double
-        let stepSDWeight: Double
-        let minimumWatchHours: Int
+    struct Workout: Sendable {
+        enum Kind: Int, Sendable { case run, fastRun, stairs, strength }
+        let kind: Kind
+        let start: Date
+        let duration: TimeInterval
+        var pauses: [DateInterval] = []
+        var end: Date? = nil
 
-        init?(configuration: String) {
-            let fields = configuration.split(separator: ",", omittingEmptySubsequences: false)
-            guard fields.count == 5,
-                  let intercept = Double(fields[0]), intercept.isFinite,
-                  let ageWeight = Double(fields[1]), ageWeight.isFinite,
-                  let stepMaxWeight = Double(fields[2]), stepMaxWeight.isFinite,
-                  let stepSDWeight = Double(fields[3]), stepSDWeight.isFinite,
-                  let minimumWatchHours = Int(fields[4]), (1...24).contains(minimumWatchHours)
-            else { return nil }
-            self.intercept = intercept
-            self.ageWeight = ageWeight
-            self.stepMaxWeight = stepMaxWeight
-            self.stepSDWeight = stepSDWeight
-            self.minimumWatchHours = minimumWatchHours
+        // Keep a single activity per clock minute across overlapping apps and midnight.
+        func merge(into days: inout [Date: WatchDay], window: DateInterval, calendar: Calendar) {
+            guard (60...86_400).contains(duration), start < window.end,
+                  start >= window.start.addingTimeInterval(-86_400) else { return }
+            var remaining = Int(duration / 60)
+            var date = start
+            let end = min(window.end, self.end ?? start.addingTimeInterval(86_400))
+            while remaining > 0 && date.addingTimeInterval(60) <= end {
+                if let pause = pauses.first(where: { $0.start < date.addingTimeInterval(60) && $0.end > date }) {
+                    date = pause.end
+                    continue
+                }
+                if date >= window.start {
+                    let day = calendar.startOfDay(for: date)
+                    days[day, default: .init()].record(kind: kind, at: date)
+                }
+                date = date.addingTimeInterval(60)
+                remaining -= 1
+            }
+        }
+    }
+
+    struct WatchDay: Sendable {
+        private var training = [Int: Workout.Kind]()
+
+        mutating func record(kind: Workout.Kind, at date: Date) {
+            let minute = Int(floor(date.timeIntervalSinceReferenceDate / 60))
+            if let previous = training[minute], previous.rawValue >= kind.rawValue { return }
+            training[minute] = kind
         }
 
-        func estimate(age: Int, days: [Day]) -> Int? {
-            guard Self.ageRange.contains(age), days.count == WellnessBodyAgeExperiment.dayCount,
-                  Set(days.map(\.date)).count == days.count,
-                  days.allSatisfy({ ($0.watchHeartRateHours ?? 0) >= minimumWatchHours })
-            else { return nil }
-            let counts = days.compactMap(\.usableSteps)
-            guard counts.count == days.count, let maximum = counts.max() else { return nil }
-            let mean = counts.reduce(0, +) / Double(counts.count)
-            let variance = counts.reduce(0) { $0 + ($1 - mean) * ($1 - mean) } / Double(counts.count - 1)
-            let value = (intercept + ageWeight * Double(age) + stepMaxWeight * maximum
-                         + stepSDWeight * variance.squareRoot()).rounded()
-            guard value.isFinite, value > 0, value < 150 else { return nil }
-            return Int(value)
+        private var hours = Set<Date>()
+        private var minutes = [Int: (sum: Double, count: Int)]()
+        var hourCount: Int { hours.count }
+
+        mutating func record(bpm: Double, at date: Date, calendar: Calendar) {
+            guard (20...300).contains(bpm), let hour = calendar.dateInterval(of: .hour, for: date)?.start else { return }
+            hours.insert(hour)
+            let minute = Int(floor(date.timeIntervalSinceReferenceDate / 60))
+            var bucket = minutes[minute] ?? (0, 0)
+            bucket.sum += bpm
+            bucket.count += 1
+            minutes[minute] = bucket
         }
+
+        // Prefer measured reserve zones. When pulse is missing only a recorded workout can fill a gap.
+        func activity(date: Date, age: Int?, restingBPM: Double?, steps: Double?) -> Activity {
+            let run = training.values.filter { $0 == .run || $0 == .fastRun }.count
+            let stairs = training.values.filter { $0 == .stairs }.count
+            let strength = training.values.filter { $0 == .strength }.count
+            var zones = 0
+            var fallback = 0
+            var measured = false
+            for minute in Set(minutes.keys).union(training.keys) {
+                let kind = training[minute]
+                if kind == .strength { continue }
+                guard kind != nil || hourCount >= 10 else { continue }
+                if let bucket = minutes[minute], let age, let restingBPM,
+                   ageRange.contains(age), 220 - Double(age) > restingBPM {
+                    measured = true
+                    let reserve = 220 - Double(age) - restingBPM
+                    let bpm = bucket.sum / Double(bucket.count)
+                    if bpm >= restingBPM + 0.6 * reserve { zones += 2 }
+                    else if bpm >= restingBPM + 0.4 * reserve { zones += 1 }
+                } else if let kind {
+                    zones += kind == .fastRun ? 2 : 1
+                    fallback += 1
+                }
+            }
+            return Activity(date: date, steps: steps, watchHours: hourCount,
+                            zoneMinutes: measured || fallback > 0 ? zones : nil,
+                            runMinutes: run, stairMinutes: stairs, strengthMinutes: strength,
+                            fallbackMinutes: fallback)
+        }
+    }
+
+    enum Metric: CaseIterable, Sendable {
+        case restingHeartRate, sleep, zones, strength
+
+        // Wearable terms of Esmaeilpour et al., doi:10.1038/s41746-026-03433-4, eqs 8–9.
+        // Unit weights in this beta, without the study cohort's covariance adjustment.
+        func years(for value: Double) -> Double {
+            switch self {
+            case .restingHeartRate:
+                return max(0, min(value, 80) - 60) / 10 * log(1.08) / 0.1
+                    + max(0, value - 80) / 10 * log(1.33) / 0.1
+            case .sleep:
+                let hours = value / 60
+                return (max(0, 6 - hours) * log(1.20) + max(0, hours - 9) * log(1.34)) / 0.1
+            case .strength:
+                // DUNE interpolates to the aerobic-adjusted HR for 90–119 min/week, PMID 42230125.
+                return min(1, max(0, value) / 90) * log(0.87) / 0.1
+            case .zones:
+                let knots: [(Double, Double)] = [(115, 1), (245, 0.76), (418, 0.71), (500, 0.68)]
+                for (a, b) in zip(knots, knots.dropFirst()) where value < b.0 {
+                    let fraction = max(0, (value - a.0) / (b.0 - a.0))
+                    return (log(a.1) + fraction * (log(b.1) - log(a.1))) / 0.1
+                }
+                return log(0.68) / 0.1
+            }
+        }
+    }
+
+    struct Factor: Sendable, Identifiable {
+        let id: Metric
+        let count: Int
+        let value: Double
+        var years: Double { id.years(for: value) }
     }
 
     let chronologicalAge: Int?
     let days: [Day]
+    let peakVO2: Double?
+    let factors: [Factor]
     let estimate: Int?
-    let minimumWatchHours: Int?
-    let inputReadFailed: Bool
-    let stepReadFailed: Bool
-
-    init(
-        chronologicalAge: Int?,
-        days: [Day],
-        model: Model? = nil,
-        stepReadFailed: Bool = false,
-        watchReadFailed: Bool = false
-    ) {
-        self.chronologicalAge = chronologicalAge
-        self.days = days
-        self.minimumWatchHours = model?.minimumWatchHours
-        self.stepReadFailed = stepReadFailed
-        self.inputReadFailed = stepReadFailed || (model != nil && watchReadFailed)
-        if inputReadFailed {
-            estimate = nil
-        } else if let model {
-            estimate = chronologicalAge.flatMap { model.estimate(age: $0, days: days) }
-        } else {
-            estimate = Self.stepReferenceAge(days: days)
-        }
+    var isPartial: Bool {
+        [.restingHeartRate, .sleep, .zones].contains { metric in
+            !factors.contains { $0.id == metric && $0.count == Self.dayCount }
+        } || days.contains { ($0.activity?.fallbackMinutes ?? 0) > 0 }
     }
 
-    // Pooled daily step means from Japan's 2019 National Health and Nutrition Survey, Figure 36.
-    private static let stepReferences: [(age: Int, steps: Double)] = [
-        (30, 7_415), (50, 7_249), (65, 6_290), (75, 4_591)
-    ]
-
-    private static func stepReferenceAge(days: [Day]) -> Int? {
-        let steps = days.compactMap(\.usableSteps)
-        guard steps.count == dayCount, days.count == dayCount, Set(days.map(\.date)).count == dayCount else {
-            return nil
+    init(chronologicalAge: Int?, days: [Day], peakVO2: Double? = nil) {
+        self.chronologicalAge = chronologicalAge
+        self.days = days
+        self.peakVO2 = peakVO2.flatMap { (10...90).contains($0) ? $0 : nil }
+        guard days.count <= Self.dayCount, Set(days.map(\.date)).count == days.count else {
+            factors = []
+            estimate = nil
+            return
         }
-        let average = steps.reduce(0, +) / Double(dayCount)
-        for (higher, lower) in zip(stepReferences, stepReferences.dropFirst()) {
-            if average >= lower.steps {
-                let fraction = max(0, (higher.steps - average) / (higher.steps - lower.steps))
-                return Int((Double(higher.age) + fraction * Double(lower.age - higher.age)).rounded())
-            }
+        func factor(_ metric: Metric, _ values: [Double], weekly: Bool = false) -> Factor? {
+            guard !values.isEmpty else { return nil }
+            // Observed training over two weeks. Never extrapolate one training day to seven.
+            let divisor = weekly ? 2.0 : Double(values.count)
+            return Factor(id: metric, count: values.count, value: values.reduce(0, +) / divisor)
         }
-        return stepReferences.last?.age
+        let physiology = [
+            factor(.restingHeartRate, days.compactMap(\.restingBPM)),
+            factor(.sleep, days.compactMap(\.sleepMinutes))
+        ].compactMap { $0 }
+        // Activity alone never produces an age. Exclude steps because we cannot adjust for overlap with zones.
+        factors = physiology + [
+            factor(.zones, days.compactMap(\.zoneMinutes), weekly: true),
+            factor(.strength, days.compactMap(\.strengthMinutes), weekly: true)
+        ].compactMap { $0 }
+        guard let age = chronologicalAge, Self.ageRange.contains(age), !physiology.isEmpty else {
+            estimate = nil
+            return
+        }
+        let adjusted = Double(age) + factors.reduce(0) { $0 + $1.years }
+        estimate = Int(max(18, adjusted).rounded())
     }
 
     static func age(from birth: DateComponents, on date: Date, timeZone: TimeZone) -> Int? {
@@ -188,5 +302,5 @@ struct WellnessBodyAgeExperiment: Sendable {
 
 struct WellnessBodyAgeResearchAccess: Sendable {
     let load: @Sendable () async -> WellnessBodyAgeExperiment
-    let requestBirthDateAccess: @Sendable () async throws -> Void
+    let requestBirthDateAccess: (@Sendable () async throws -> Void)?
 }

@@ -72,6 +72,7 @@ struct SharedHealthSnapshot: Sendable {
         let isHistorical: Bool
     }
 
+    var bodyAgeSupplement: WellnessBodyAgeExperiment.Supplement? = nil
     var todaySteps: Double? = nil
     var todayExerciseMinutes: Double? = nil
     /// Most recent exercise within 7 days (for Mac fallback when todayExerciseMinutes is nil)
@@ -96,7 +97,7 @@ struct SharedHealthSnapshot: Sendable {
 
     var rhrCollection14Day: [(date: Date, average: Double)] {
         let calendar = Calendar.current
-        let cutoff = calendar.date(byAdding: .day, value: -14, to: fetchedAt) ?? fetchedAt
+        let cutoff = calendar.date(byAdding: .day, value: -14, to: calendar.startOfDay(for: fetchedAt)) ?? fetchedAt
         return rhrCollection
             .filter { $0.date >= cutoff }
             .map { (date: $0.date, average: $0.average) }
