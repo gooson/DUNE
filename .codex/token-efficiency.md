@@ -79,6 +79,8 @@ python3 scripts/codex-pipeline.py report
 ```
 
 - `run`은 명령을 한 번 실행하고 파일 로그·짧은 결과를 반환한다. 기다리는 동안 원래 도구 session을 사용하며 별도 로그 polling을 하지 않는다. worktree lock으로 동시 실행을 거부한다. 이미 유효한 성공이 있으면 재실행도 거부하므로 `check`를 사용한다.
+- 원래 도구 핸들을 이어받을 수 없으면 `python3 scripts/codex-pipeline.py follow <검증 ID> --timeout <초>`를 한 번 실행한다. 같은 시도에 대해 상태가 바뀔 때만 JSON을 출력한다. `simulator_lock`은 대기 위치, runner 진입, 경과 초, 병행 슬롯을 표시한다. `runner-starting` 이후 빌드와 XCTest 상태는 기존 runner 로그가 증명한다. `follow`의 timeout은 조회 종료이며 실행 중인 검증을 중단하지 않는다. 최종 증거 재사용 여부는 `check`로 확인한다.
+- 병행 대기 예산이 60초를 넘어야 하면 시작 전에 `DUNE_SIM_TEST_LOCK_WAIT_SECONDS`를 정한다. 표준 watchdog의 전체 한도에는 대기가 포함되므로 두 값을 함께 산정한다. 슬롯 대기는 같은 명령에서 이어지며, 막힌 상태를 확인하려고 새 runner를 띄우지 않는다.
 - `--timeout <초>`로 제한하고 timeout/interrupt를 성공과 구분한다. 자동 재시도는 하지 않는다. 실패 후 재실행에는 `--retry-cause`, `--remediation`, `--retry-evidence <worktree 내 파일>`과 내용 또는 context 변화가 필요하다. 스크립트가 원인 해소를 의미적으로 판단하지 않으므로 실행자가 근거를 확인한다. 같은 ID의 실패 이력을 phase/turn 전환으로 지우지 않는다.
 - wrapper가 강제 종료되어 running이 남으면 실제 남은 프로세스를 확인한 뒤 `recover <ID> --reason <확인 근거>`로 interrupted 상태를 기록한다. 활성 lock 또는 기록된 process group이 살아 있거나 liveness를 확인할 수 없으면 복구를 거부한다. 이 명령은 알 수 없는 PID를 종료하지 않으며 성공 증거를 만들지 않는다.
 - 해결되지 않은 실패는 최대 1회만 재시도한다. 성공으로 원인 해소가 확인된 뒤의 새 실패는 새 한도를 적용한다. HEAD/index/receipt 모드만 바뀐 것은 내용 변경 근거로 인정하지 않는다. 성공을 대체하는 새 성공이 저장되면 이전 성공 로그는 정리하되 실패 로그와 시도 메타데이터는 보존한다.
@@ -87,6 +89,12 @@ python3 scripts/codex-pipeline.py report
 - `phase <이름> skipped --reason <근거>`는 정당한 면제 기록에만 사용한다. `report`/`status`에서 stale 증거는 재사용 불가다. 외부 상태·ignored 파일은 context와 별도 확인이 필요하다.
 - fingerprint는 안전을 위해 worktree 전체를 포함한다. `--scope`는 설명/일치 조건이며 의존성 추론이나 부분 hash 옵션이 아니다. 문서만 추가해도 기존 증거는 stale이 된다. 리뷰의 영향 밖 변경이라면 기존 findings와 이후 diff를 사람이/agent가 재확인한 근거 파일을 작성하고 해당 관점의 review 기록을 새로 등록한다. 이 절차는 기존 검토를 다시 전부 수행하라는 뜻이 아니며, 오래된 자동 테스트 receipt를 임의로 갱신하는 데 사용하지 않는다.
 - 문서를 실제 읽은 뒤 `doc remember`로 hash를 기록한다. `doc check`는 변경 유무만 확인하며 원문 이해를 증명하지 않는다. 내용이 컨텍스트에서 사라졌다면 다시 읽는다. 별도의 원문 복제본이나 자동 축약본을 source of truth로 만들지 않는다.
+
+## 병행 PR의 통합과 원격 조회
+
+- 준비된 PR은 동일한 실제 원격 base와 각 PR의 head SHA를 고정한다. 담당자가 그 스냅샷의 변경 파일 목록을 조회하고 겹치는 후보를 찾는다. 두 head가 실제 로컬 커밋임을 확인한 후 `git merge-tree --write-tree --name-only --no-messages <head-a> <head-b>`를 실행한다. 출력 첫 줄에 트리 OID가 있고 종료 0이면 충돌 없음, 종료 1이며 충돌 경로가 있으면 실제 충돌이다. 진단 오류나 트리 OID가 없는 결과는 판정 불가다. Git은 계산한 객체를 저장할 수 있으며, 가상 병합은 브랜치와 작업 트리를 갱신하지 않는다.
+- 충돌이 재현된 PR은 먼저 들어갈 PR이 머지된 뒤 최신 base와 다음 PR head를 다시 대조한다. 최종 커밋에 필요한 검사만 실행하고, 이전 증거는 현재 소스와 환경에서 유효한 경우 재사용한다. 로컬 가상 병합 결과는 원격 머지 가능 상태나 CI 통과를 증명하지 않는다.
+- 같은 단계의 원격 ref·PR 상태·검사 조회는 도구 권한 범위가 같은 경우에 묶는다. 대기 중에는 최종 head의 CI를 한 담당자가 이어서 관찰한다. 원격 base/head의 변경, 실제 쓰기 직전 검증, 권한 범위 차이는 새 조회의 근거다. 쓰기 승인과 거절 사유를 그대로 보존한다.
 
 ## 실행 전 lock 대기의 명시적 감사
 
@@ -142,7 +150,7 @@ shasum -a 256 .codex-checks/lock-audit/provenance.md
 
 - `attempt_hash`는 Python `hashlib.sha256(json.dumps(attempt, sort_keys=True, separators=(",", ":")).encode()).hexdigest()`다. 원본 record의 해당 attempt 전체를 사용한다. 감사 근거에는 실제 검토한 호출·환경·당시 소스와 exact 로그 판정을 남긴다. 확인하지 않은 항목에 단순히 “verified”를 넣지 않는다. 별도 근거 파일을 최소 한 개 연결한다.
 - 허용되는 소스 묶음은 `scripts/codex-pipeline.py`의 `LOCK_SOURCE_PROFILES`에 커밋과 함께 기록한 `scripts/test-ui.sh`, sourced shell helpers, command deadline, simulator lock helper의 내용/mode다. 전체 source closure의 digest를 코드에 고정한다. historical revision과 현재 파일 모두 허용된 closure여야 한다. 새 runner 버전은 별도 검토 전까지 보수적으로 거부한다.
-- 직접 `scripts/test-ui.sh` argv만 허용한다. shell/env wrapper, dry-run/cleanup, 다른 runner는 제외한다. exit 2와 동일한 before/after 및 content fingerprint, 정확히 한 줄인 `Simulator test lock: repository|worktree simulator test lock remained busy for <seconds>s` 출력과 원본 hash를 함께 확인한다. 추가 출력, timeout/unknown exit, 누락·변조·symlink 로그나 source는 거부한다.
+- 직접 `scripts/test-ui.sh` argv만 허용한다. shell/env wrapper, dry-run/cleanup, 다른 runner는 제외한다. exit 2와 동일한 before/after 및 content fingerprint, 정확히 한 줄인 `Simulator test lock: <scope> simulator test lock remained busy for <seconds>s` 출력과 원본 hash를 함께 확인한다. `scope`는 `repository`, `worktree`, 또는 병행 슬롯이 있는 것으로 검토된 소스의 `parallel slot`이다. 추가 출력, timeout/unknown exit, 누락·변조·symlink 로그나 source는 거부한다.
 
 ```sh
 python3 scripts/codex-pipeline.py defer-lock existing-ui-check --audit-file .codex-checks/lock-audit/audit.json

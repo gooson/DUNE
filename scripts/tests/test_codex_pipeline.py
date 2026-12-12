@@ -57,6 +57,51 @@ class PipelineTests(unittest.TestCase):
         key = hashlib.sha256(ident.encode()).hexdigest()[:24]
         return json.loads((self.root / ".codex-checks" / "pipeline" / f"check-{key}.json").read_text())
 
+    def test_follow_waits_on_one_attempt_and_leaves_receipts_intact(self):
+        self.prepare_lock_fixture()
+        release = self.store / "release-fixture"
+        command = [sys.executable, "scripts/lib/simulator-test-lock.py", str(self.root), "--",
+                   sys.executable, "-c", "import time,sys; from pathlib import Path\n"
+                   "while not Path(sys.argv[1]).exists(): time.sleep(.02)\nraise SystemExit(7)",
+                   str(release)]
+        env = {**os.environ, "DUNE_SIM_TEST_LOCK_WAIT_SECONDS": "0"}
+        args = self.verify_args(command=command)
+        args[args.index("--"):args.index("--")] = ["--timeout", "10"]
+        with subprocess.Popen([sys.executable, "scripts/codex-pipeline.py", *args],
+                              cwd=self.root, env=env, stdout=subprocess.DEVNULL,
+                              stderr=subprocess.DEVNULL) as runner:
+            deadline = time.monotonic() + 5
+            while not any(json.loads(path.read_text())["stage"] == "runner-starting"
+                          for path in self.store.glob("lock-*.json")):
+                if time.monotonic() >= deadline:
+                    self.fail("runner did not publish lock status")
+                time.sleep(.02)
+            observer_timeout = self.cli("follow", "unit", "--timeout", "0.1")
+            self.assertEqual(observer_timeout.returncode, 124)
+            self.assertEqual(self.state()["attempts"][-1]["status"], "running")
+            with subprocess.Popen([sys.executable, "scripts/codex-pipeline.py", "follow", "unit", "--timeout", "5"],
+                                  cwd=self.root, text=True, stdout=subprocess.PIPE,
+                                  stderr=subprocess.PIPE) as observer:
+                first = json.loads(observer.stdout.readline())
+                release.touch()
+                stdout, stderr = observer.communicate(timeout=6)
+            self.assertEqual(runner.wait(timeout=5), 1)
+        self.assertEqual(observer.returncode, 1, stderr)
+        last = json.loads(stdout)
+        self.assertEqual(first["status"], "running")
+        self.assertEqual(first["simulator_lock"]["stage"], "runner-starting")
+        self.assertEqual(last["log"], first["log"])
+        self.assertEqual(last["status"], "failed")
+        self.assertEqual(last["exit_code"], 7)
+        self.assertEqual(self.cli("report").returncode, 0)
+
+    def test_follow_can_read_terminal_success(self):
+        result = self.cli(*self.verify_args())
+        self.assertEqual(result.returncode, 0, result.stderr)
+        follow = self.cli("follow", "unit", "--timeout", "1")
+        self.assertEqual(follow.returncode, 0, follow.stderr)
+        self.assertEqual(json.loads(follow.stdout)["status"], "success")
+
     def test_run_rejects_invalid_existing_check_history_before_launch(self):
         initial = self.cli(*self.verify_args())
         self.assertEqual(initial.returncode, 0, initial.stderr)

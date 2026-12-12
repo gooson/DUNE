@@ -197,6 +197,7 @@ LOCK_SOURCES = (
     "scripts/lib/simulator-worktree.sh", "scripts/lib/xcodebuild-resources.sh",
     "scripts/lib/command-deadline.py", "scripts/lib/simulator-test-lock.py",
 )
+PARALLEL_LOCK_SOURCE_PROFILE = "7a9bb40a81382c57b7cac49a2e3958be03fe6fed789d2213efa44436f12f18ab"
 LOCK_SOURCE_PROFILES = {
     "90cbfa3a0ddf8cbd59be62a6f6483251e6f0a2830df5d27ca76563a0b98552dd",  # a9d4cecc
     "9fd7c67ef0bee58702eb920ee49621730fc6fda7a7a65f7c13dc792260b8ea21",  # 9a21f364
@@ -206,6 +207,7 @@ LOCK_SOURCE_PROFILES = {
     "3b469a90c1f102b5463d55d6fa9508e4e9d48a76a61f813dbb611b0e5afb784e",  # iOS UI runner option values
     "24f80ed5489daa89bb7abd8b0a7c4f2f67aacaf259b89cbe32a4462f815784c7",  # simulator boot confirmation
     "278af38d045b16bbd1185ec6ca4459c02f318c2a353ef2ef90c1718af39aab17",  # reviewed UI runner at 2b046fcc3 and deadline diagnostics at ba9cf213e
+    PARALLEL_LOCK_SOURCE_PROFILE,
 }
 
 
@@ -290,7 +292,8 @@ def validate_lock_deferral(root, store, record, entry):
         raise ValueError("invalid lock attempt log path")
     if not log.is_file() or CHECK.file_hash(log) != attempt.get("log_hash"):
         raise ValueError("lock attempt log missing or changed")
-    if not re.fullmatch(rb"Simulator test lock: (?:repository|worktree) simulator test lock remained busy for (?:0|[1-9][0-9]*)(?:\.[0-9]+)?s\n", log.read_bytes()):
+    busy = re.fullmatch(rb"Simulator test lock: (repository|worktree|parallel slot) simulator test lock remained busy for (?:0|[1-9][0-9]*)(?:\.[0-9]+)?s\n", log.read_bytes())
+    if not busy:
         raise ValueError("lock attempt is not an exclusive pre-start busy message")
     audit_path = document_path(root, entry["audit"]["file"])
     if CHECK.file_hash(audit_path) != entry["audit"]["hash"]:
@@ -314,7 +317,9 @@ def validate_lock_deferral(root, store, record, entry):
             raise ValueError("lock audit provenance evidence changed")
     if not isinstance(audit.get("source_revision"), str):
         raise ValueError("lock audit source commit missing")
-    lock_source_profile(root, audit["source_revision"])
+    source_profile = lock_source_profile(root, audit["source_revision"])
+    if busy[1] == b"parallel slot" and source_profile != PARALLEL_LOCK_SOURCE_PROFILE:
+        raise ValueError("lock source predates the parallel slot pool")
     lock_source_profile(root)
     return attempt
 
@@ -351,6 +356,46 @@ def defer_lock(root, store, args):
     write_json(path, record)
     print(f"deferred (operator-attested; not test success): {args.id}; original attempt unchanged")
     return 1
+
+
+def lock_status_path(store, check_id, log_name):
+    if not re.fullmatch(rf"check-{key_for(check_id)}-[0-9a-f]{{32}}\.log", log_name):
+        raise ValueError("invalid check log name")
+    return safe_path(store / f"lock-{Path(log_name).stem}.json")
+
+
+def follow_check(store, check_id, timeout):
+    path = store / f"check-{key_for(check_id)}.json"
+    record = read_json(path, {})
+    if record.get("id") != check_id:
+        raise ValueError("no named check to follow")
+    log_name = latest_check_attempt(record)["log"]
+    lock_status = lock_status_path(store, check_id, log_name)
+    deadline = time.monotonic() + timeout
+    previous = None
+    while True:
+        record = read_json(path, {})
+        if record.get("id") != check_id:
+            raise ValueError("check history disappeared while following")
+        attempt = next((a for a in record["attempts"] if a.get("log") == log_name), None)
+        if attempt is None or attempt.get("status") not in CHECK_STATUSES:
+            raise ValueError("check attempt disappeared or is invalid")
+        lock = read_json(lock_status, {})
+        state = {"id": check_id, "log": log_name, "status": attempt["status"]}
+        if lock:
+            state["simulator_lock"] = lock
+        if attempt["status"] != "running":
+            state.update(exit_code=attempt.get("exit_code"), reason=attempt.get("reason"))
+        if state != previous:
+            print(json.dumps(state, sort_keys=True), flush=True)
+            previous = state
+        if attempt["status"] != "running":
+            return 0 if attempt["status"] == "success" else 1
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            print(f"follow deadline reached; check may still be running: {check_id}", file=sys.stderr)
+            return 124
+        time.sleep(min(1, remaining))
 
 
 def run_check(root, store, args):
@@ -421,8 +466,10 @@ def run_check(root, store, args):
             previous[sig] = signal.signal(sig, interrupt)
         with log_path.open("wb") as log:
             try:
+                env = {**os.environ, "DUNE_SIM_TEST_LOCK_STATUS_FILE":
+                       str(lock_status_path(store, args.id, log_name))}
                 process = subprocess.Popen(args.command, cwd=root, stdout=log,
-                                           stderr=subprocess.STDOUT, start_new_session=True)
+                                           stderr=subprocess.STDOUT, start_new_session=True, env=env)
             except OSError as error:
                 status, exit_code = "failed", None
                 attempt["reason"] = f"Could not start verification command: {error}"
@@ -619,6 +666,9 @@ def main():
     sub.add_parser("report")
     item = sub.add_parser("status")
     item.add_argument("id", nargs="?")
+    item = sub.add_parser("follow")
+    item.add_argument("id")
+    item.add_argument("--timeout", type=float, default=1200)
     item = sub.add_parser("doc")
     item.add_argument("operation", choices=("remember", "check"))
     item.add_argument("path")
@@ -634,6 +684,11 @@ def main():
     try:
         root = CHECK.repo_root()
         store = store_for(root)
+        if args.action == "follow":
+            if not math.isfinite(args.timeout) or args.timeout <= 0:
+                raise ValueError("follow timeout must be positive and finite")
+            # Read atomically replaced progress while run holds the store lock.
+            return follow_check(store, args.id, args.timeout)
         with lock_store(store, exclusive=args.action in ("run", "phase", "recover", "defer-lock") or
                         (args.action == "doc" and args.operation == "remember")):
             if args.action in ("run", "check"):
