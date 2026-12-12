@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-12",
   "app_contract": "app-contract.md",
   "themes": [
     {
@@ -1094,6 +1094,18 @@
         "layout": "../layout-map/watch-incline-compact-proposal.md",
         "status": "native-captured-targeted",
         "actual": "../phone-design-map/actual/watch-incline-compact-2026-12-01/index.html"
+      }
+    },
+    {
+      "id": "watch-rest-adjustment",
+      "name": "Watch 세트 휴식 시간 조절",
+      "title": "S09 · 길게 눌러 조절과 10초 버튼 상시 표시",
+      "file": "dune-watch-rest-adjustment.html",
+      "detail": "40mm·46mm 비율에서 30초 연장, 10초 단위 조절과 진행 중 카운트다운을 체험하는 브라우저 시안. 길게 누르기 방식이 선택됐다.",
+      "implementation": {
+        "layout": "../layout-map/watch-rest-adjustment-proposal.md",
+        "status": "native-captured-targeted",
+        "actual": "../phone-design-map/actual/watch-rest-adjustment-2026-12-12/index.html"
       }
     },
     {
