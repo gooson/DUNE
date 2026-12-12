@@ -17,15 +17,11 @@ struct RestTimerView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.appTheme) private var theme
 
-    /// Maximum total rest duration (including +30s additions).
-    private static let maxDurationSeconds = 600
     /// Seconds before end to play warning haptic.
     private static let warningThresholdSeconds: TimeInterval = 10
 
-    /// The absolute time when the timer should finish.
-    @State private var targetDate: Date = .distantFuture
-    /// Total seconds for progress calculation.
-    @State private var totalSeconds: Int = 0
+    @State private var countdown: WatchRestCountdown?
+    @State private var isAdjustingTime = false
     /// Mutated each tick to force SwiftUI re-render.
     @State private var tick: Int = 0
     /// The running countdown task (cancelled on disappear).
@@ -101,7 +97,7 @@ struct RestTimerView: View {
             if let estimatedRPE {
                 adjustedRPE = estimatedRPE
             }
-            if targetDate == .distantFuture {
+            if countdown == nil {
                 startCountdown()
             } else if remainingSeconds == 0 {
                 timerFinished()
@@ -142,43 +138,127 @@ struct RestTimerView: View {
             }
             .frame(width: ringSize, height: ringSize)
 
-            HStack(spacing: DS.Spacing.xs) {
-                Button {
-                    addTime(30)
-                } label: {
-                    Text("+30s")
-                        .font(.caption2.weight(.semibold))
-                        .frame(minWidth: 46, maxWidth: .infinity, minHeight: 44)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .background(.quaternary, in: RoundedRectangle(cornerRadius: DS.Radius.md))
-                .disabled(totalSeconds + 30 > Self.maxDurationSeconds)
-                .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.restTimerAddTimeButton)
-
-                rpeButton
-
-                Button {
-                    didFinish = true
-                    let total = TimeInterval(totalSeconds)
-                    cancelCountdown()
-                    onSkip(total)
-                } label: {
-                    Text("Skip")
-                        .font(.caption2.weight(.semibold))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.75)
-                        .frame(minWidth: 50, maxWidth: .infinity, minHeight: 44)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .foregroundStyle(isLuminanceReduced ? Color.primary : Color.black)
-                .background(isLuminanceReduced ? Color.clear : theme.metricActivity,
-                            in: RoundedRectangle(cornerRadius: DS.Radius.md))
-                .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.restTimerSkipButton)
+            if isAdjustingTime {
+                restAdjustmentRow
+            } else {
+                restActions
             }
         }
         .padding(.horizontal, DS.Spacing.xs)
+    }
+
+    private var restActions: some View {
+        HStack(spacing: DS.Spacing.xs) {
+            quickRestAction
+            rpeButton
+
+            Button {
+                didFinish = true
+                let total = timerTotal
+                cancelCountdown()
+                onSkip(total)
+            } label: {
+                Text("Skip")
+                    .font(.caption2.weight(.semibold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+                    .frame(minWidth: 50, maxWidth: .infinity, minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(isLuminanceReduced ? Color.primary : Color.black)
+            .background(isLuminanceReduced ? Color.clear : theme.metricActivity,
+                        in: RoundedRectangle(cornerRadius: DS.Radius.md))
+            .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.restTimerSkipButton)
+        }
+    }
+
+    private var quickRestAction: some View {
+        let canExtend = countdown?.canAdjust(.extend, at: .now) == true
+        return Button {
+            if canExtend {
+                adjustTime(.extend)
+            } else {
+                isAdjustingTime = true
+            }
+        } label: {
+            VStack(spacing: 0) {
+                if canExtend {
+                    Text("+30s")
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
+                    Text("Hold to Adjust")
+                        .font(DS.Typography.tinyLabel)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                } else {
+                    Text("Adjust Rest Time")
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.8)
+                }
+            }
+            .font(.caption2.weight(.semibold))
+            .multilineTextAlignment(.center)
+            .frame(minWidth: 46, maxWidth: .infinity, minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(RestAdjustmentButtonStyle { isAdjustingTime = true })
+        .background(.quaternary, in: RoundedRectangle(cornerRadius: DS.Radius.md))
+        .accessibilityLabel(canExtend ? Text("Increase Rest by 30 Seconds") : Text("Adjust Rest Time"))
+        .accessibilityActions {
+            if canExtend {
+                Button("Adjust Rest Time") { isAdjustingTime = true }
+            }
+        }
+        .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.restTimerAddTimeButton)
+    }
+
+    private var restAdjustmentRow: some View {
+        HStack(spacing: DS.Spacing.xs) {
+            adjustmentButton("−10s", accessibilityLabel: "Decrease Rest by 10 Seconds",
+                             identifier: WatchWorkoutSurfaceAccessibility.restTimerDecreaseTimeButton,
+                             adjustment: .decrease)
+            adjustmentButton("+10s", accessibilityLabel: "Increase Rest by 10 Seconds",
+                             identifier: WatchWorkoutSurfaceAccessibility.restTimerIncreaseTimeButton,
+                             adjustment: .increase)
+            Button {
+                isAdjustingTime = false
+            } label: {
+                adjustmentLabel("Done")
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(isLuminanceReduced ? Color.primary : Color.black)
+            .background(isLuminanceReduced ? Color.clear : theme.metricActivity,
+                        in: RoundedRectangle(cornerRadius: DS.Radius.md))
+            .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.restTimerAdjustmentDoneButton)
+        }
+    }
+
+    private func adjustmentButton(
+        _ title: LocalizedStringKey,
+        accessibilityLabel: LocalizedStringKey,
+        identifier: String,
+        adjustment: WatchRestCountdown.Adjustment
+    ) -> some View {
+        Button {
+            adjustTime(adjustment)
+        } label: {
+            adjustmentLabel(title)
+        }
+        .buttonStyle(.plain)
+        .background(.quaternary, in: RoundedRectangle(cornerRadius: DS.Radius.md))
+        .disabled(countdown?.canAdjust(adjustment, at: .now) != true)
+        .accessibilityLabel(Text(accessibilityLabel))
+        .accessibilityIdentifier(identifier)
+    }
+
+    private func adjustmentLabel(_ title: LocalizedStringKey) -> some View {
+        Text(title)
+            .font(.caption2.weight(.semibold))
+            .lineLimit(1)
+            .minimumScaleFactor(0.75)
+            .frame(minWidth: 44, maxWidth: .infinity, minHeight: 44)
+            .contentShape(Rectangle())
     }
 
     private var heartRateLabel: some View {
@@ -346,13 +426,16 @@ struct RestTimerView: View {
     private var remainingSeconds: Int {
         // `tick` dependency ensures SwiftUI re-evaluates on each tick
         _ = tick
-        let remaining = Int(targetDate.timeIntervalSinceNow.rounded(.up))
-        return Swift.max(remaining, 0)
+        return Int(countdown?.remaining(at: .now).rounded(.up) ?? 0)
     }
 
     private var progress: Double {
-        guard totalSeconds > 0 else { return 0 }
-        return Double(remainingSeconds) / Double(totalSeconds)
+        guard let countdown, countdown.totalSeconds > 0 else { return 0 }
+        return Double(remainingSeconds) / Double(countdown.totalSeconds)
+    }
+
+    private var timerTotal: TimeInterval {
+        TimeInterval(countdown?.totalSeconds ?? 0)
     }
 
     private var timeString: String {
@@ -365,9 +448,7 @@ struct RestTimerView: View {
     // MARK: - Countdown
 
     private func startCountdown() {
-        let total = Int(min(max(duration, 0), TimeInterval(Self.maxDurationSeconds)))
-        totalSeconds = total
-        targetDate = Date().addingTimeInterval(TimeInterval(total))
+        countdown = WatchRestCountdown(duration: duration, startedAt: .now)
 
         didPlayWarning = false
         didFinish = false
@@ -381,7 +462,7 @@ struct RestTimerView: View {
                 // Mutate @State to force view update
                 tick += 1
 
-                let remaining = targetDate.timeIntervalSinceNow
+                let remaining = countdown?.remaining(at: .now) ?? 0
                 // Warning haptic (fires once per countdown)
                 if remaining <= Self.warningThresholdSeconds, remaining > 0, !didPlayWarning {
                     didPlayWarning = true
@@ -401,12 +482,10 @@ struct RestTimerView: View {
         countdownTask = nil
     }
 
-    private func addTime(_ seconds: Int) {
-        // P3: Cap total duration to prevent overflow
-        let newTotal = totalSeconds + seconds
-        guard newTotal <= Self.maxDurationSeconds else { return }
-        targetDate = targetDate.addingTimeInterval(TimeInterval(seconds))
-        totalSeconds = newTotal
+    private func adjustTime(_ adjustment: WatchRestCountdown.Adjustment) {
+        guard !didFinish, workoutManager.isActive,
+              countdown?.adjust(adjustment, at: .now) == true else { return }
+        WKInterfaceDevice.current().play(.click)
     }
 
     private func timerFinished() {
@@ -417,9 +496,63 @@ struct RestTimerView: View {
             return
         }
         didFinish = true
-        let total = TimeInterval(totalSeconds)
+        let total = timerTotal
         cancelCountdown()
         WKInterfaceDevice.current().play(.notification)
         onComplete(total)
+    }
+}
+
+private struct RestAdjustmentButtonStyle: PrimitiveButtonStyle {
+    let onLongPress: () -> Void
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .gesture(
+                LongPressGesture(minimumDuration: 0.5)
+                    .exclusively(before: TapGesture())
+                    .onEnded { gesture in
+                        switch gesture {
+                        case .first(true): onLongPress()
+                        case .second: configuration.trigger()
+                        case .first(false): break
+                        }
+                    }
+            )
+            .accessibilityAction { configuration.trigger() }
+    }
+}
+
+// Derive the deadline from the same total that is recorded for the completed set.
+struct WatchRestCountdown {
+    enum Adjustment: Int {
+        case decrease = -10
+        case increase = 10
+        case extend = 30
+    }
+
+    private static let maxSeconds = 600
+    private let startedAt: Date
+    private(set) var totalSeconds: Int
+
+    init(duration: TimeInterval, startedAt: Date) {
+        self.startedAt = startedAt
+        totalSeconds = duration.isFinite ? Int(min(max(duration, 0), Double(Self.maxSeconds))) : 0
+    }
+
+    func remaining(at now: Date) -> TimeInterval {
+        let elapsed = max(0, now.timeIntervalSince(startedAt))
+        return max(0, TimeInterval(totalSeconds) - elapsed)
+    }
+
+    func canAdjust(_ adjustment: Adjustment, at now: Date) -> Bool {
+        remaining(at: now) > TimeInterval(max(0, -adjustment.rawValue))
+            && totalSeconds + adjustment.rawValue <= Self.maxSeconds
+    }
+
+    mutating func adjust(_ adjustment: Adjustment, at now: Date) -> Bool {
+        guard canAdjust(adjustment, at: now) else { return false }
+        totalSeconds += adjustment.rawValue
+        return true
     }
 }
