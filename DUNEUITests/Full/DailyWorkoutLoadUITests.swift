@@ -41,6 +41,7 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
         static let status = "activity-workout-load-status"
         static let range = "activity-workout-load-range"
         static let evidenceLink = "activity-workout-load-evidence-link"
+        static let evidenceContributionsLink = "activity-workout-load-evidence-contributions-link"
         static let contributionsLink = "activity-workout-load-contributions-link"
         static let evidenceTitle = "activity-workout-load-evidence-title"
         static let contributionsTitle = "activity-workout-load-contributions-title"
@@ -72,7 +73,7 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
                       "Native detail must expose \(titleID)")
     }
 
-    private func returnToSummary(from titleID: String) {
+    private func goBack(from titleID: String, to destinationID: String = ID.card) {
         let railBack = app.buttons["BackButton"].firstMatch
         let navigationBack = app.navigationBars.buttons.firstMatch
         let back = railBack.exists && railBack.isHittable ? railBack : navigationBack
@@ -80,8 +81,8 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
                       "Native Back must remain available on \(titleID)")
         back.tap()
         XCTAssertTrue(element(titleID).waitForNonExistence(timeout: 5))
-        XCTAssertTrue(element(ID.card).waitForExistence(timeout: 8),
-                      "Back must return to Activity's workout-load summary")
+        XCTAssertTrue(element(destinationID).waitForExistence(timeout: 8),
+                      "Back must return to the previous Activity screen")
     }
 
     private func capture(_ name: String) {
@@ -105,14 +106,14 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
                       "Evidence must explain the historical baseline")
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(ID.baseline, maxSwipes: 6))
         capture("A22 Today workout load range evidence")
-        returnToSummary(from: ID.evidenceTitle)
 
-        open(ID.contributionsLink, expecting: ID.contributionsTitle)
+        open(ID.evidenceContributionsLink, expecting: ID.contributionsTitle)
         XCTAssertTrue(element(ID.contribution("walk")).waitForExistence(timeout: 5))
         XCTAssertTrue(element(ID.contribution("stairs")).waitForExistence(timeout: 5))
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(ID.contribution("stairs"), maxSwipes: 6))
         capture("A23 Today workout load contributions")
-        returnToSummary(from: ID.contributionsTitle)
+        goBack(from: ID.contributionsTitle, to: ID.evidenceTitle)
+        goBack(from: ID.evidenceTitle)
     }
 
     func testMaximumAccessibilityKeepsEvidenceAndContributionsReachable() {
@@ -120,7 +121,7 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
         open(ID.evidenceLink, expecting: ID.evidenceTitle)
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(ID.baseline, maxSwipes: 10))
         capture("A22 Workout load maximum accessibility")
-        returnToSummary(from: ID.evidenceTitle)
+        goBack(from: ID.evidenceTitle)
         open(ID.contributionsLink, expecting: ID.contributionsTitle)
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(ID.contribution("stairs"), maxSwipes: 10))
         capture("A23 Workout contributions maximum accessibility")
