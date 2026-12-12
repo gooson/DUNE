@@ -97,6 +97,14 @@ private struct WorkoutPlanTicket: View {
                 }
                 .frame(width: proxy.size.width, height: proxy.size.height)
                 .clipped()
+                .overlay(alignment: family == .systemSmall ? .bottom : .trailing) {
+                    if WidgetDS.isRedBreath {
+                        Rectangle()
+                            .fill(WidgetDS.themeAccent)
+                            .frame(width: family == .systemSmall ? nil : 2,
+                                   height: family == .systemSmall ? 2 : nil)
+                    }
+                }
             }
             .accessibilityHidden(true)
         }

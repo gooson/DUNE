@@ -1,0 +1,264 @@
+Attributes: Application, 0x110dec000, pid: 6389, label: 'DUNE'
+Element subtree:
+ →Application, 0x110dec000, pid: 6389, label: 'DUNE'
+    Window, 0x110dec140, {{0.0, -0.0}, {951.0, 669.0}}
+      Other, 0x110dec280, {{0.0, -0.0}, {951.0, 669.0}}
+      Other, 0x110dec3c0, {{0.0, -0.0}, {951.0, 669.0}}
+        Other, 0x110dedb80, {{0.0, -0.0}, {951.0, 669.0}}
+          Other, 0x110dedcc0, {{0.0, -0.0}, {951.0, 669.0}}
+            Other, 0x110dede00, {{0.0, -0.0}, {951.0, 669.0}}
+              Other, 0x110dedf40, {{0.0, -0.0}, {867.0, 635.0}}
+              Other, 0x110dee080, {{0.0, -0.0}, {951.0, 669.0}}
+                Other, 0x110dee1c0, {{0.0, -0.0}, {951.0, 669.0}}
+                  Other, 0x110dee300, {{0.0, -0.0}, {951.0, 669.0}}
+                    Other, 0x110dee440, {{0.0, -0.0}, {951.0, 669.0}}
+                      Other, 0x110dee580, {{0.0, -0.0}, {951.0, 669.0}}
+                        Other, 0x110dee6c0, {{0.0, -0.0}, {951.0, 669.0}}
+                          Other, 0x110dee800, {{0.0, -0.0}, {951.0, 669.0}}
+                            NavigationBar, 0x110dee940, {{0.0, 24.0}, {951.0, 58.0}}, identifier: 'Training Readiness'
+                              StaticText, 0x110deea80, {{20.0, 31.0}, {247.7, 34.0}}, label: 'Training Readiness'
+                            Toolbar, 0x110deebc0, {{0.0, -0.0}, {951.0, 669.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x110deed00, {{0.0, -0.0}, {951.0, 669.0}}
+                            Other, 0x110deee40, {{0.0, -0.0}, {951.0, 669.0}}
+                              Other, 0x110deef80, {{0.0, -0.0}, {951.0, 669.0}}
+                                Other, 0x110def0c0, {{0.0, -0.0}, {951.0, 669.0}}
+                                  Other, 0x110def200, {{0.0, -0.0}, {951.0, 669.0}}
+                                    Image, 0x110def340, {{0.0, -91.7}, {951.0, 760.7}}
+                                    ScrollView, 0x110def480, {{0.0, -0.0}, {951.0, 669.0}}, identifier: 'activity-training-readiness-detail-screen'
+                                      Other, 0x110def5c0, {{0.0, -0.0}, {951.0, 669.0}}
+                                        Other, 0x110def700, {{0.0, -0.0}, {951.0, 122.0}}
+                                      Other, 0x110def840, {{0.0, -0.0}, {951.0, 669.0}}
+                                      Other, 0x110def980, {{0.0, 82.0}, {867.0, 2554.3}}
+                                        Other, 0x110defac0, {{117.7, 106.0}, {632.0, 503.0}}, identifier: 'training-readiness-detail-hero'
+                                          Other, 0x110defc00, {{117.7, 106.0}, {632.0, 503.0}}
+                                          Image, 0x110defd40, {{139.0, 127.3}, {11.3, 18.0}}, identifier: 'training-readiness-detail-status-icon', label: 'Moderate'
+                                          StaticText, 0x110defe80, {{160.3, 127.3}, {84.0, 18.0}}, label: 'READINESS'
+                                          Other, 0x11156fc00, {{137.7, 162.7}, {104.0, 104.0}}, identifier: 'training-readiness-detail-hero-ring', label: 'Training readiness 72, Moderate'
+                                            StaticText, 0x11156f840, {{166.5, 193.2}, {46.3, 43.0}}, label: '72'
+                                          StaticText, 0x11156f340, {{257.7, 189.7}, {88.3, 24.0}}, identifier: 'training-readiness-detail-status', label: 'Moderate'
+                                          StaticText, 0x11156f200, {{257.7, 221.7}, {154.0, 18.0}}, label: 'Normal training is fine.'
+                                          StaticText, 0x11156f480, {{137.7, 282.7}, {101.7, 14.3}}, identifier: 'training-readiness-detail-evaluation-date', label: 'Dec 12 at 2:32 PM'
+                                          StaticText, 0x11156f0c0, {{137.7, 321.0}, {135.7, 18.0}}, label: 'Score Composition'
+                                          StaticText, 0x11156f5c0, {{647.7, 325.0}, {82.0, 13.3}}, label: 'Each out of 100'
+                                          StaticText, 0x11156f700, {{137.7, 354.0}, {592.0, 28.0}}, identifier: 'training-readiness-detail-factor-hrv', label: 'HRV Variability, 30%, 54'
+                                            Image, 0x11156fe80, {{141.7, 357.0}, {12.0, 12.3}}, identifier: 'waveform.path.ecg', label: 'Ecg Waveform Path'
+                                            StaticText, 0x11156fd40, {{165.7, 354.0}, {101.0, 18.0}}, label: 'HRV Variability'
+                                            StaticText, 0x11156f980, {{676.0, 355.8}, {26.3, 14.3}}, label: '30%'
+                                            StaticText, 0x11156fac0, {{710.3, 354.0}, {19.3, 18.0}}, label: '54'
+                                            Other, 0x102bd7d40, {{137.7, 376.0}, {592.0, 6.0}}
+                                          StaticText, 0x102bd4000, {{137.7, 404.0}, {592.0, 28.0}}, identifier: 'training-readiness-detail-factor-sleep', label: 'Sleep Quality, 25%, 82'
+                                            Image, 0x105dd8000, {{142.3, 406.3}, {11.3, 13.7}}, identifier: 'moon.zzz.fill', label: 'Snooze'
+                                            StaticText, 0x105dd8140, {{165.7, 404.0}, {90.7, 18.0}}, label: 'Sleep Quality'
+                                            StaticText, 0x105dd8280, {{676.3, 405.8}, {26.0, 14.3}}, label: '25%'
+                                            StaticText, 0x105dd83c0, {{710.3, 404.0}, {19.3, 18.0}}, label: '82'
+                                            Other, 0x105dd8500, {{137.7, 426.0}, {592.0, 6.0}}
+                                          StaticText, 0x105dd8640, {{137.7, 454.0}, {592.0, 28.0}}, identifier: 'training-readiness-detail-factor-rhr', label: 'Resting Heart Rate, 20%, 82'
+                                            Image, 0x105dd8780, {{142.0, 457.7}, {11.7, 11.0}}, identifier: 'heart.fill', label: 'Love'
+                                            StaticText, 0x105dd88c0, {{165.7, 454.0}, {128.7, 18.0}}, label: 'Resting Heart Rate'
+                                            StaticText, 0x105dd8a00, {{676.3, 455.8}, {26.0, 14.3}}, label: '20%'
+                                            StaticText, 0x105dd8b40, {{710.3, 454.0}, {19.3, 18.0}}, label: '82'
+                                            Other, 0x105dd8c80, {{137.7, 476.0}, {592.0, 6.0}}
+                                          StaticText, 0x105dd8dc0, {{137.7, 504.0}, {592.0, 28.0}}, identifier: 'training-readiness-detail-factor-recovery', label: 'Recovery Status, 15%, 91'
+                                            Image, 0x105dd8f00, {{142.7, 506.0}, {10.0, 14.3}}, identifier: 'heart.text.clipboard', label: 'Heart On A Text Clipboard'
+                                            StaticText, 0x105dd9040, {{165.7, 504.0}, {111.7, 18.0}}, label: 'Recovery Status'
+                                            StaticText, 0x105dd9180, {{678.0, 505.8}, {24.3, 14.3}}, label: '15%'
+                                            StaticText, 0x105dd92c0, {{710.3, 504.0}, {19.3, 18.0}}, label: '91'
+                                            Other, 0x105dd9400, {{137.7, 526.0}, {592.0, 6.0}}
+                                          StaticText, 0x105dd9540, {{137.7, 554.0}, {592.0, 28.0}}, identifier: 'training-readiness-detail-factor-trend', label: 'Trend Bonus, 10%, 55'
+                                            Image, 0x105dd9680, {{141.3, 557.7}, {12.7, 11.0}}, identifier: 'chart.line.uptrend.xyaxis', label: 'Chart Line'
+                                            StaticText, 0x105dd97c0, {{165.7, 554.0}, {86.3, 18.0}}, label: 'Trend Bonus'
+                                            StaticText, 0x105dd9900, {{678.0, 555.8}, {24.3, 14.3}}, label: '10%'
+                                            StaticText, 0x105dd9a40, {{710.3, 554.0}, {19.3, 18.0}}, label: '55'
+                                            Other, 0x105dd9b80, {{137.7, 576.0}, {592.0, 6.0}}
+                                        Other, 0x105dd9cc0, {{117.7, 633.0}, {632.0, 130.3}}, identifier: 'training-readiness-score-bands', label: 'Readiness 72, Moderate'
+                                          Other, 0x105dd9e00, {{117.7, 633.0}, {632.0, 130.3}}
+                                          StaticText, 0x105dd9f40, {{137.7, 653.0}, {81.7, 20.3}}, label: 'Readiness'
+                                          StaticText, 0x105dda080, {{241.0, 701.3}, {27.7, 13.3}}, label: '0–39'
+                                          StaticText, 0x105dda1c0, {{415.3, 701.3}, {34.7, 13.3}}, label: '40–59'
+                                          StaticText, 0x105dda300, {{534.5, 701.3}, {34.7, 13.3}}, label: '60–79'
+                                          StaticText, 0x105dda440, {{650.2, 701.3}, {41.7, 13.3}}, label: '80–100'
+                                          StaticText, 0x105dda580, {{231.5, 716.7}, {46.7, 13.3}}, label: 'Rest Day'
+                                          StaticText, 0x105dda6c0, {{398.2, 716.7}, {69.0, 13.3}}, label: 'Light Activity'
+                                          StaticText, 0x105dda800, {{526.7, 716.7}, {50.3, 13.3}}, label: 'Moderate'
+                                          StaticText, 0x105dda940, {{633.4, 716.7}, {75.3, 13.3}}, label: 'Ready to Train'
+                                        StaticText, 0x105ddaa80, {{137.7, 807.3}, {136.0, 18.0}}, label: 'Time-of-day Effect'
+                                        StaticText, 0x105ddabc0, {{137.7, 833.3}, {120.7, 14.3}}, label: 'Current adjustment 0'
+                                        StaticText, 0x105ddad00, {{185.7, 856.9}, {47.3, 13.3}}, label: 'Night'
+                                        StaticText, 0x105ddae40, {{325.3, 856.0}, {67.3, 13.6}}, label: 'Morning'
+                                        StaticText, 0x105ddaf80, {{485.0, 856.7}, {48.5, 13.3}}, label: 'Noon'
+                                        StaticText, 0x105ddb0c0, {{626.3, 856.0}, {65.3, 13.6}}, label: 'Evening'
+                                        StaticText, 0x105ddb200, {{200.7, 872.2}, {16.0, 14.3}}, label: '78'
+                                        StaticText, 0x105ddb340, {{350.7, 872.7}, {16.0, 14.3}}, label: '75'
+                                        StaticText, 0x105ddb480, {{500.7, 872.0}, {16.0, 14.3}}, label: '72'
+                                        StaticText, 0x105ddb5c0, {{650.7, 872.7}, {16.0, 14.3}}, label: '69'
+                                        Other, 0x105ddb700, {{117.7, 931.0}, {632.0, 742.3}}, identifier: 'training-readiness-detail-trend-card'
+                                          Other, 0x105ddb840, {{117.7, 931.0}, {632.0, 742.3}}
+                                          SegmentedControl, 0x105ddb980, {{137.7, 951.0}, {592.0, 31.0}}, identifier: 'training-readiness-period-picker'
+                                            Button, 0x105ddbac0, {{137.7, 951.0}, {118.4, 32.0}}, label: 'D'
+                                            Button, 0x105ddbc00, {{256.1, 951.0}, {118.4, 32.0}}, label: 'W', Selected
+                                            Button, 0x105ddbd40, {{374.5, 951.0}, {118.4, 32.0}}, label: 'M'
+                                            Button, 0x105ddbe80, {{492.9, 951.0}, {118.4, 32.0}}, label: '6M'
+                                            Button, 0x110df4000, {{611.3, 951.0}, {118.4, 32.0}}, label: 'Y'
+                                          StaticText, 0x110df4140, {{137.7, 1000.2}, {83.3, 18.0}}, identifier: 'score-detail-chart-visible-range', label: '12/6 – 12/12'
+                                          Button, 0x110df4280, {{671.0, 1002.0}, {50.7, 14.3}}, identifier: 'score-chart-trend-toggle', label: 'Trend'
+                                            Image, 0x110df43c0, {{671.0, 1003.7}, {12.7, 11.0}}, identifier: 'chart.line.uptrend.xyaxis', label: 'Chart Line'
+                                            StaticText, 0x110df4500, {{689.0, 1002.0}, {32.7, 14.3}}, label: 'Trend'
+                                          Other, 0x110df4640, {{137.7, 1106.3}, {592.0, 220.0}}, identifier: 'trainingreadiness-chart-trend'
+                                            Other, 0x110df4780, {{137.7, 1106.3}, {592.0, 220.0}}, identifier: 'trainingreadiness-chart-trend'
+                                            Other, 0x110df48c0, {{137.7, 1106.3}, {592.0, 220.0}}, identifier: 'trainingreadiness-chart-trend', label: 'none'
+                                            Other, 0x110df4a00, {{137.7, 1106.3}, {592.0, 220.0}}, identifier: 'trainingreadiness-chart-trend', label: 'trend-endpoints:none'
+                                            ScrollView, 0x110df4b40, {{156.7, 1106.3}, {573.0, 202.0}}, identifier: 'trainingreadiness-chart-trend'
+                                              Other, 0x110df4c80, {{-2135.3, 1106.3}, {2865.0, 202.0}}
+                                                Other, 0x110df4dc0, {{-2758.3, 1056.3}, {4111.0, 302.0}}
+                                                  Other, 0x110df4f00, {{-2135.3, 1114.3}, {573.0, 186.0}}, label: 'Nov 8, 2026 at 12 AM to Nov 15, 2026 at 12 AM', value: 51.1 to 52, increa...
+                                                  Other, 0x110df5040, {{-1562.3, 1114.3}, {573.0, 186.0}}, label: 'Nov 15, 2026 at 12 AM to Nov 22, 2026 at 12 AM', value: starts at 51, vari...
+                                                  Other, 0x110df5180, {{-989.3, 1114.3}, {573.0, 186.0}}, label: 'Nov 22, 2026 at 12 AM to Nov 29, 2026 at 12 AM', value: 49.9 to 65.6, incr...
+                                                  Other, 0x110df52c0, {{-416.3, 1114.3}, {573.0, 186.0}}, label: 'Nov 29, 2026 at 12 AM to Dec 6, 2026 at 12 AM', value: starts at 64.7, va...
+                                                  Other, 0x110df5400, {{156.7, 1114.3}, {573.0, 186.0}}, label: 'Dec 6, 2026 at 12 AM to Dec 13, 2026 at 12 AM', value: starts at 70.2, va...
+                                                  Other, 0x110df5540, {{-2135.3, 1275.2}, {2865.0, 1.0}}, value: 50
+                                          Other, 0x110df5680, {{137.7, 1412.3}, {288.0, 95.7}}
+                                          StaticText, 0x110df57c0, {{441.7, 1412.3}, {73.3, 18.0}}, label: 'Highlights'
+                                          StaticText, 0x110df5900, {{157.7, 1432.3}, {93.0, 14.3}}, label: 'Period Summary'
+                                          Other, 0x110df5a40, {{441.7, 1438.3}, {288.0, 66.3}}
+                                          StaticText, 0x110df5b80, {{157.7, 1454.7}, {19.3, 13.3}}, label: 'Avg'
+                                          StaticText, 0x110df5cc0, {{209.8, 1454.7}, {19.0, 13.3}}, label: 'Min'
+                                          StaticText, 0x110df5e00, {{261.7, 1454.7}, {21.7, 13.3}}, label: 'Max'
+                                          StaticText, 0x110df5f40, {{493.7, 1454.3}, {49.0, 14.3}}, label: 'Best day'
+                                          StaticText, 0x110df6080, {{158.0, 1470.0}, {18.7, 18.0}}, label: '76'
+                                          StaticText, 0x110df61c0, {{209.3, 1470.0}, {20.0, 18.0}}, label: '66'
+                                          StaticText, 0x110df6300, {{263.7, 1470.0}, {17.7, 18.0}}, label: '81'
+                                          Image, 0x110df6440, {{369.0, 1467.3}, {8.0, 8.0}}, identifier: 'arrow.up.right', label: 'Up-Right Diagonal Arrow'
+                                          StaticText, 0x110df6580, {{380.3, 1464.7}, {25.3, 13.3}}, label: '25%'
+                                          Image, 0x110df66c0, {{461.3, 1463.0}, {17.0, 17.0}}, identifier: 'arrow.up.circle.fill', label: 'Arrow Up Circle'
+                                          StaticText, 0x110df6800, {{493.7, 1470.7}, {16.7, 18.0}}, label: '81'
+                                          StaticText, 0x110df6940, {{675.0, 1464.3}, {38.7, 14.3}}, label: 'Dec 12'
+                                          Other, 0x110df6a80, {{441.7, 1512.7}, {288.0, 66.3}}
+                                          StaticText, 0x110df6bc0, {{493.7, 1528.7}, {63.7, 14.3}}, label: 'Lowest day'
+                                          Image, 0x110df6d00, {{461.3, 1537.3}, {17.0, 17.0}}, identifier: 'arrow.down.circle.fill', label: 'Arrow Down Circle'
+                                          StaticText, 0x110df6e40, {{493.7, 1545.0}, {19.3, 18.0}}, label: '66'
+                                          StaticText, 0x110df6f80, {{681.0, 1538.7}, {32.7, 14.3}}, label: 'Dec 7'
+                                          Other, 0x110df70c0, {{441.7, 1587.0}, {288.0, 66.3}}
+                                          StaticText, 0x110df7200, {{493.7, 1603.0}, {67.3, 14.3}}, label: 'Trending up'
+                                          Image, 0x110df7340, {{460.7, 1612.3}, {18.0, 15.7}}, identifier: 'chart.line.uptrend.xyaxis', label: 'Chart Line'
+                                          StaticText, 0x110df7480, {{493.7, 1619.3}, {16.7, 18.0}}, label: '10'
+                                          StaticText, 0x110df75c0, {{675.0, 1613.0}, {38.7, 14.3}}, label: 'Dec 12'
+                                        Other, 0x110df7700, {{117.7, 1697.3}, {632.0, 170.0}}, identifier: 'training-readiness-subscore-hrv'
+                                          StaticText, 0x110df7840, {{129.7, 1709.3}, {31.3, 18.0}}, label: 'HRV'
+                                          StaticText, 0x110df7980, {{679.0, 1711.2}, {58.7, 14.3}}, label: 'Avg 75 ms'
+                                          Other, 0x110df7ac0, {{129.7, 1735.3}, {608.0, 120.0}}, identifier: 'subscore-trend-plot'
+                                            Other, 0x110df7c00, {{129.7, 1735.3}, {84.3, 102.0}}, label: 'Dec 6, 2026 at 12 AM to Dec 7, 2026 at 12 AM', value: 73.3 to 73.3, 2 va...
+                                            Other, 0x110df7d40, {{214.0, 1735.3}, {84.3, 102.0}}, label: 'Dec 7, 2026 at 12 AM to Dec 8, 2026 at 12 AM', value: 72.45 to 72.45, 2 ...
+                                            Other, 0x110df7e80, {{298.2, 1735.3}, {84.3, 102.0}}, label: 'Dec 8, 2026 at 12 AM to Dec 9, 2026 at 12 AM', value: 78.6 to 78.6, 2 va...
+                                            Other, 0x110df8000, {{382.5, 1735.3}, {84.3, 102.0}}, label: 'Dec 9, 2026 at 12 AM to Dec 10, 2026 at 12 AM', value: 77.75 to 77.75, 2 ...
+                                            Other, 0x110df8140, {{466.8, 1735.3}, {84.3, 102.0}}, label: 'Dec 10, 2026 at 12 AM to Dec 11, 2026 at 12 AM', value: 76.9 to 76.9, 2 va...
+                                            Other, 0x110df8280, {{551.1, 1735.3}, {84.3, 102.0}}, label: 'Dec 11, 2026 at 12 AM to Dec 12, 2026 at 12 AM', value: 76.05 to 76.05, 2 ...
+                                            Other, 0x110df83c0, {{635.4, 1735.3}, {84.3, 102.0}}, label: 'Dec 12, 2026 at 12 AM to Dec 13, 2026 at 12 AM', value: 75.2 to 75.2, 2 va...
+                                          Other, 0x110df8500, {{129.7, 1735.3}, {608.0, 120.0}}, identifier: 'subscore-trend-plot'
+                                        Other, 0x110df8640, {{117.7, 1891.3}, {632.0, 170.0}}, identifier: 'training-readiness-subscore-rhr'
+                                          StaticText, 0x110df8780, {{129.7, 1903.3}, {134.3, 18.0}}, label: 'Resting Heart Rate'
+                                          StaticText, 0x110df88c0, {{670.0, 1905.2}, {67.7, 14.3}}, label: 'Avg 52 bpm'
+                                          Other, 0x110df8a00, {{129.7, 1929.3}, {608.0, 120.0}}, identifier: 'subscore-trend-plot'
+                                            Other, 0x110df8b40, {{129.7, 1929.3}, {84.1, 102.0}}, label: 'Dec 6, 2026 at 12 AM to Dec 7, 2026 at 12 AM', value: 53.6 to 53.6, 2 va...
+                                            Other, 0x110df8c80, {{213.8, 1929.3}, {84.1, 102.0}}, label: 'Dec 7, 2026 at 12 AM to Dec 8, 2026 at 12 AM', value: 55 to 55, 2 values
+                                            Other, 0x110df8dc0, {{298.0, 1929.3}, {84.1, 102.0}}, label: 'Dec 8, 2026 at 12 AM to Dec 9, 2026 at 12 AM', value: 53.4 to 53.4, 2 va...
+                                            Other, 0x110df8f00, {{382.1, 1929.3}, {84.1, 102.0}}, label: 'Dec 9, 2026 at 12 AM to Dec 10, 2026 at 12 AM', value: 51.8 to 51.8, 2 va...
+                                            Other, 0x110df9040, {{466.2, 1929.3}, {84.1, 102.0}}, label: 'Dec 10, 2026 at 12 AM to Dec 11, 2026 at 12 AM', value: 53.2 to 53.2, 2 va...
+                                            Other, 0x110df9180, {{550.4, 1929.3}, {84.1, 102.0}}, label: 'Dec 11, 2026 at 12 AM to Dec 12, 2026 at 12 AM', value: 51.6 to 51.6, 2 va...
+                                            Other, 0x110df92c0, {{634.5, 1929.3}, {84.1, 102.0}}, label: 'Dec 12, 2026 at 12 AM to Dec 13, 2026 at 12 AM', value: 50 to 50, 2 values
+                                          Other, 0x110df9400, {{129.7, 1929.3}, {608.0, 120.0}}, identifier: 'subscore-trend-plot'
+                                        Other, 0x110df9540, {{117.7, 2085.3}, {632.0, 170.0}}, identifier: 'training-readiness-subscore-sleep'
+                                          StaticText, 0x110df9680, {{129.7, 2097.3}, {105.7, 18.0}}, label: 'Sleep Duration'
+                                          StaticText, 0x110df97c0, {{675.7, 2099.2}, {62.0, 14.3}}, label: 'Avg 7.4 hrs'
+                                          Other, 0x110df9900, {{129.7, 2123.3}, {608.0, 120.0}}, identifier: 'subscore-trend-plot'
+                                            Other, 0x110df9a40, {{129.7, 2123.3}, {83.9, 102.0}}, label: 'Dec 6, 2026 at 12 AM to Dec 7, 2026 at 12 AM', value: 7.35 to 7.35, 2 va...
+                                            Other, 0x110df9b80, {{213.5, 2123.3}, {83.9, 102.0}}, label: 'Dec 7, 2026 at 12 AM to Dec 8, 2026 at 12 AM', value: 7.15 to 7.15, 2 va...
+                                            Other, 0x110df9cc0, {{297.4, 2123.3}, {83.9, 102.0}}, label: 'Dec 8, 2026 at 12 AM to Dec 9, 2026 at 12 AM', value: 7.1 to 7.1, 2 values
+                                            Other, 0x110df9e00, {{381.2, 2123.3}, {83.9, 102.0}}, label: 'Dec 9, 2026 at 12 AM to Dec 10, 2026 at 12 AM', value: 7.3 to 7.3, 2 values
+                                            Other, 0x110df9f40, {{465.1, 2123.3}, {83.9, 102.0}}, label: 'Dec 10, 2026 at 12 AM to Dec 11, 2026 at 12 AM', value: 7.5 to 7.5, 2 values
+                                            Other, 0x110dfa080, {{549.0, 2123.3}, {83.9, 102.0}}, label: 'Dec 11, 2026 at 12 AM to Dec 12, 2026 at 12 AM', value: 7.7 to 7.7, 2 values
+                                            Other, 0x110dfa1c0, {{632.8, 2123.3}, {83.9, 102.0}}, label: 'Dec 12, 2026 at 12 AM to Dec 13, 2026 at 12 AM', value: 7.9 to 7.9, 2 values
+                                          Other, 0x110dfa300, {{129.7, 2123.3}, {608.0, 120.0}}, identifier: 'subscore-trend-plot'
+                                        Other, 0x110dfa440, {{117.7, 2279.3}, {632.0, 172.0}}, identifier: 'score-composition-card'
+                                          StaticText, 0x110dfa580, {{129.7, 2291.3}, {135.7, 18.0}}, label: 'Score Composition'
+                                          StaticText, 0x110dfa6c0, {{129.7, 2317.3}, {608.0, 18.0}}, label: 'HRV Variability, 30%, 54'
+                                            StaticText, 0x110dfa800, {{129.7, 2317.3}, {101.0, 18.0}}, label: 'HRV Variability'
+                                            StaticText, 0x110dfa940, {{603.3, 2319.2}, {26.3, 14.3}}, label: '30%'
+                                            StaticText, 0x110dfaa80, {{722.0, 2319.2}, {15.7, 14.3}}, label: '54'
+                                          StaticText, 0x110dfabc0, {{129.7, 2343.3}, {608.0, 18.0}}, label: 'Sleep Quality, 25%, 82'
+                                            StaticText, 0x110dfad00, {{129.7, 2343.3}, {90.7, 18.0}}, label: 'Sleep Quality'
+                                            StaticText, 0x110dfae40, {{603.7, 2345.2}, {26.0, 14.3}}, label: '25%'
+                                            StaticText, 0x110dfaf80, {{722.0, 2345.2}, {15.7, 14.3}}, label: '82'
+                                          StaticText, 0x110dfb0c0, {{129.7, 2369.3}, {608.0, 18.0}}, label: 'Resting Heart Rate, 20%, 82'
+                                            StaticText, 0x110dfb200, {{129.7, 2369.3}, {128.7, 18.0}}, label: 'Resting Heart Rate'
+                                            StaticText, 0x110dfb340, {{603.7, 2371.2}, {26.0, 14.3}}, label: '20%'
+                                            StaticText, 0x110dfb480, {{722.0, 2371.2}, {15.7, 14.3}}, label: '82'
+                                          StaticText, 0x110dfb5c0, {{129.7, 2395.3}, {608.0, 18.0}}, label: 'Recovery Status, 15%, 91'
+                                            StaticText, 0x110dfb700, {{129.7, 2395.3}, {111.7, 18.0}}, label: 'Recovery Status'
+                                            StaticText, 0x110dfb840, {{605.3, 2397.2}, {24.3, 14.3}}, label: '15%'
+                                            StaticText, 0x110dfb980, {{722.0, 2397.2}, {15.7, 14.3}}, label: '91'
+                                          StaticText, 0x110dfbac0, {{129.7, 2421.3}, {608.0, 18.0}}, label: 'Trend Bonus, 10%, 55'
+                                            StaticText, 0x110dfbc00, {{129.7, 2421.3}, {86.3, 18.0}}, label: 'Trend Bonus'
+                                            StaticText, 0x110dfbd40, {{605.3, 2423.2}, {24.3, 14.3}}, label: '10%'
+                                            StaticText, 0x110dfbe80, {{722.0, 2423.2}, {15.7, 14.3}}, label: '55'
+                                        Image, 0x110df0000, {{139.7, 2498.3}, {22.3, 12.3}}, identifier: 'function', label: 'Function'
+                                        StaticText, 0x110df0140, {{172.0, 2495.3}, {139.0, 18.0}}, label: 'Calculation Method'
+                                        StaticText, 0x110df0280, {{149.7, 2525.3}, {474.0, 14.3}}, label: 'Final score = HRV(30%) + RHR(20%) + Sleep(25%) + Recovery(15%) + Trend(10%).'
+                                        StaticText, 0x110df03c0, {{149.7, 2551.7}, {327.3, 14.3}}, label: 'Each component is normalized to 0-100 before weighting.'
+                                        StaticText, 0x110df0500, {{149.7, 2578.0}, {489.0, 14.3}}, label: 'HRV/RHR are compared against your personal baseline; positive trend increases score.'
+                                      Other, 0x110df0640, {{918.0, 82.0}, {30.0, 532.0}}, label: 'Vertical scroll bar, 5 pages', value: 0%
+                                        Other, 0x110df0780, {{945.0, 390.0}, {3.0, 225.3}}
+                                      Other, 0x110df08c0, {{918.0, 82.0}, {30.0, 532.0}}, label: 'Vertical scroll bar, 5 pages', value: 0%
+                                        Other, 0x110df0a00, {{945.0, 390.0}, {3.0, 225.3}}
+                Other, 0x110df0b40, {{0.0, -0.0}, {951.0, 669.0}}
+                  Toolbar, 0x110df0c80, {{0.0, -0.0}, {951.0, 669.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x110df0dc0, {{0.0, -0.0}, {951.0, 669.0}}
+                      Other, 0x110df0f00, {{0.0, -0.0}, {951.0, 669.0}}
+                        Other, 0x110df1040, {{0.0, -0.0}, {951.0, 669.0}}
+                          Other, 0x110df1180, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x110df12c0, {{879.0, 124.0}, {48.0, 48.0}}
+                              Other, 0x110df1400, {{879.0, 124.0}, {48.0, 48.0}}
+                                Other, 0x110df1540, {{884.0, 129.0}, {38.0, 38.0}}
+                                  Other, 0x110df1680, {{884.0, 129.0}, {38.0, 38.0}}
+                                    Button, 0x110df17c0, {{884.0, 129.0}, {38.0, 38.0}}, identifier: 'BackButton'
+                        Other, 0x110df1900, {{0.0, -0.0}, {951.0, 669.0}}
+                          Other, 0x110df1a40, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x110df1b80, {{879.0, 433.0}, {48.0, 212.0}}
+                              Other, 0x110df1cc0, {{879.0, 433.0}, {48.0, 212.0}}
+                                Other, 0x110df1e00, {{879.0, 433.0}, {48.0, 212.0}}
+                                  Other, 0x110df1f40, {{879.0, 433.0}, {48.0, 212.0}}
+                                    Other, 0x110df2080, {{879.0, 433.0}, {48.0, 212.0}}
+                                      Other, 0x110df21c0, {{879.0, 433.0}, {48.0, 212.0}}
+                                        Other, 0x110df2300, {{879.0, 433.0}, {44.0, 58.0}}
+                                        Other, 0x110df2440, {{879.0, 433.0}, {48.0, 212.0}}
+                                          Button, 0x110df2580, {{881.0, 435.0}, {44.0, 58.0}}, identifier: 'tab-today', label: 'Today'
+                                            Image, 0x110df26c0, {{890.3, 447.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: 'Heart on a text clipboard, filled'
+                                          Button, 0x110df2800, {{881.0, 485.0}, {44.0, 58.0}}, identifier: 'tab-activity', label: 'Activity', Selected
+                                            Image, 0x110df2940, {{891.3, 498.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: 'Flame'
+                                          Button, 0x110df2a80, {{881.0, 535.0}, {44.0, 58.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                                            Image, 0x110df2bc0, {{888.7, 551.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: 'Leaf'
+                                          Button, 0x110df2d00, {{881.0, 585.0}, {44.0, 58.0}}, identifier: 'tab-life', label: 'Life'
+                                            Image, 0x110df2e40, {{887.0, 600.3}, {32.0, 27.3}}, identifier: 'checklist', label: 'Checklist with checkmarks'
+                                        Other, 0x110df2f80, {{879.0, 433.0}, {48.0, 212.0}}
+                                        Other, 0x110df30c0, {{879.0, 433.0}, {48.0, 212.0}}
+                                          Other, 0x110df3200, {{879.0, 433.0}, {48.0, 212.0}}
+                                            Other, 0x110df3340, {{879.0, 433.0}, {48.0, 212.0}}
+                                              Other, 0x110df3480, {{879.0, 433.0}, {48.0, 212.0}}
+                                                Other, 0x110df35c0, {{879.0, 433.0}, {48.0, 212.0}}
+                                              Other, 0x110df3700, {{879.0, 433.0}, {48.0, 212.0}}
+                                        Other, 0x110df3840, {{881.0, 485.0}, {44.0, 58.0}}
+                                          Other, 0x110df3980, {{881.0, 485.0}, {44.0, 58.0}}
+                                            Other, 0x110df3ac0, {{881.0, 485.0}, {44.0, 58.0}}
+                                            Other, 0x110df3c00, {{881.0, 485.0}, {44.0, 58.0}}
+                                              Other, 0x110df3d40, {{881.0, 485.0}, {44.0, 58.0}}
+                                                Other, 0x110df3e80, {{881.0, 485.0}, {44.0, 58.0}}
+                                                  Other, 0x111570000, {{881.0, 485.0}, {44.0, 58.0}}
+                                                Other, 0x111570140, {{881.0, 485.0}, {44.0, 58.0}}
+                                              Other, 0x111570280, {{881.0, 485.0}, {44.0, 58.0}}
+              Other, 0x1115703c0, {{433.5, 317.5}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x110dec000, pid: 6389, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x111570500, pid: 6389, label: 'DUNE'
+  }

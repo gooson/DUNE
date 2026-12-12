@@ -1077,6 +1077,9 @@
         }
       }
     },
+    "%@ of 28 days measured" : {
+      "extractionState" : "manual"
+    },
     "%@ of 100" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1139,6 +1142,9 @@
           }
         }
       }
+    },
+    "%@ paired days" : {
+      "extractionState" : "manual"
     },
     "%@ percent" : {
       "extractionState" : "manual",
@@ -1276,6 +1282,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ 세트"
+          }
+        }
+      }
+    },
+    "%@ sets · %@ reps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ sets · %2$@ reps"
           }
         }
       }
@@ -9582,6 +9599,23 @@
         }
       }
     },
+    "Below One Floor" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1階未満"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1층 미만"
+          }
+        }
+      }
+    },
     "Below personal range" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14941,6 +14975,23 @@
         }
       }
     },
+    "Console Floors" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "マシンの階数"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계기판 층수"
+          }
+        }
+      }
+    },
     "Consult a professional if pain persists" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -15517,6 +15568,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동 데이터를 불러올 수 없습니다"
+          }
+        }
+      }
+    },
+    "Could not save floors" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "階数を保存できませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "층수를 저장하지 못했어요."
           }
         }
       }
@@ -19157,6 +19225,23 @@
         }
       }
     },
+    "Edit Floors" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "階数を編集"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "층수 수정"
+          }
+        }
+      }
+    },
     "Edit Habit" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -19988,6 +20073,23 @@
         }
       }
     },
+    "Enter Floors" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "階数を入力"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "층수 입력"
+          }
+        }
+      }
+    },
     "Enter the recovery key saved with this backup. Restoration stops if the file conflicts with existing records." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -20246,6 +20348,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "추정 상승고도"
+          }
+        }
+      }
+    },
+    "Estimated Floors" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推定階数"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추정 층수"
           }
         }
       }
@@ -36020,6 +36139,23 @@
         }
       }
     },
+    "No floors recorded" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "階数の記録なし"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "층수 기록 없음"
+          }
+        }
+      }
+    },
     "No guides matched %@." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -44798,6 +44934,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "반복 주기"
+          }
+        }
+      }
+    },
+    "Red Breath" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Red Breath"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "紅の息吹"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "붉은 호흡"
           }
         }
       }
@@ -61804,6 +61963,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "워치 미리 알림 시간"
+          }
+        }
+      }
+    },
+    "Watch steps · 16 per floor" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watchの歩数 · 16段で1階"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch 걸음 기준 · 16칸당 1층"
           }
         }
       }

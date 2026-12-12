@@ -32,6 +32,7 @@ struct DashboardView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.appTheme) private var theme
+    @Environment(\.artistTabPlaybackVisible) private var artistTabPlaybackVisible
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
     private let library: ExerciseLibraryQuerying = ExerciseLibraryService.shared
@@ -183,6 +184,8 @@ struct DashboardView: View {
         .environment(\.weatherAtmosphere, cachedWeatherAtmosphere)
         .backgroundPreferenceValue(TabHeroFramePreferenceKey.self) { heroFrame in
             TabWaveBackground()
+                .environment(\.artistTabPlaybackVisible, artistTabPlaybackVisible
+                    && !showsDatePicker && !isShowingPinnedEditor && !isShowingBriefing && templateNudgeToSave == nil)
                 .environment(\.tabHeroStartLineInset, heroFrame.map(TabHeroStartLine.inset(for:)))
         }
         .navigationDestination(for: ConditionScore.self) { score in

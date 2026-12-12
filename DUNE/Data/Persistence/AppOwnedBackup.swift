@@ -48,7 +48,7 @@ enum AppOwnedBackup {
     private static let driveChoices = [
         DriveChoice(defaultsKey: AppTheme.storageKey, values: [
             AppTheme.desertWarm, .oceanCool, .forestGreen, .sakuraCalm, .arcticDawn, .solarPop,
-            .contourAtlas, .waterLilies, .patisserie, .crimsonWake, .quietHand,
+            .contourAtlas, .waterLilies, .patisserie, .crimsonWake, .quietHand, .redBreath,
         ].map(\.rawValue)),
         DriveChoice(defaultsKey: AppIconStyle.storageKey, values: [AppIconStyle.interleave, .ocean, .flow].map(\.rawValue)),
         DriveChoice(defaultsKey: Settings.unitKey, values: [WeightUnit.kg, .lb].map(\.rawValue)),
@@ -540,6 +540,8 @@ enum AppOwnedBackup {
           .init("averageCadenceStepsPerMinute", \.averageCadenceStepsPerMinute),
           .init("elevationGainMeters", \.elevationGainMeters),
           .init("floorsAscended", \.floorsAscended),
+          .init("stairFloorEstimate", \.stairFloorEstimate),
+          .init("stairFloorCorrectionData", \.stairFloorCorrectionData),
           .init("cardioMachineLevelAverage", \.cardioMachineLevelAverage),
           .init("cardioMachineLevelMax", \.cardioMachineLevelMax),
           .init("cardioMachineLevelChangesData", \.cardioMachineLevelChangesData),

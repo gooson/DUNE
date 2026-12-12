@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>붉은 호흡 · 원화 5안</title>
+<style>
+  :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; background: #e9e3d8; color: #24211e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { width: min(100% - 40px, 1160px); margin: auto; padding-bottom: 24px; }
+  header { display: flex; gap: 18px; flex-wrap: wrap; align-items: baseline; justify-content: space-between; padding: 11px 0 21px; border-bottom: 1px solid #c4bbae; }
+  .brand { margin: 0 0 12px; color: #695e53; font-weight: 750; font-size: 13px; }
+  h1 { margin: 0; font-size: clamp(32px, 5vw, 61px); line-height: 1.02; letter-spacing: -.07em; }
+  a { color: #982a23; text-underline-offset: 4px; }
+  .back { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 700; }
+  .artwork-grid { --gap: 22px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--gap); margin-top: 20px; }
+  figure { margin: 0; }
+  figure:last-child { grid-column: 1 / -1; width: calc((100% - var(--gap)) / 2); justify-self: center; }
+  figure a { display: block; background: #c9baaa; border: 1px solid #b4a596; box-shadow: 4px 5px 0 #33271b1a; }
+  figure a:focus-visible, summary:focus-visible, .back:focus-visible { outline: 2px solid #a22d24; outline-offset: 4px; }
+  img { display: block; width: 100%; height: auto; }
+  figcaption { display: flex; align-items: baseline; gap: 8px; margin-top: 9px; }
+  figcaption span { color: #9c2d24; font-size: 14px; font-weight: 800; }
+  figcaption strong { font-size: 18px; letter-spacing: -.03em; }
+  details { margin-top: 22px; color: #564c42; border-top: 1px solid #c4bbae; padding-top: 10px; font-size: 13px; line-height: 1.55; }
+  summary { width: fit-content; min-height: 30px; cursor: pointer; }
+  details li { margin-bottom: 8px; }
+  @media (max-width: 600px) {
+    main { width: calc(100% - 28px); }
+    header { gap: 0 16px; padding-bottom: 8px; }
+    .artwork-grid { grid-template-columns: 1fr; }
+    figure:last-child { grid-column: auto; width: auto; }
+    figcaption strong { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><p class="brand">DUNE · 붉은 호흡</p><h1>스텐실 원화 5안</h1></div>
+    <a class="back" href="red-breath-direction.html">붉은 호흡 테마 시안</a>
+  </header>
+  <div class="artwork-grid">
+    <figure>
+      <a href="assets/red-breath/artwork/finish-line.jpg" aria-label="나만의 결승선 원화 열기"><img src="assets/red-breath/artwork/finish-line.jpg" width="1600" height="640" alt="주홍 리본을 끊으며 뛰어오르는 러너"></a>
+      <figcaption><span>1</span><strong>나만의 결승선</strong></figcaption>
+    </figure>
+    <figure>
+      <a href="assets/red-breath/artwork/lift.jpg" aria-label="벽을 들어 올리다 원화 열기"><img src="assets/red-breath/artwork/lift.jpg" width="1600" height="640" alt="붉은 원판이 달린 바벨로 스쿼트하는 사람"></a>
+      <figcaption><span>2</span><strong>벽을 들어 올리다</strong></figcaption>
+    </figure>
+    <figure>
+      <a href="assets/red-breath/artwork/next-step.jpg" aria-label="다음 칸을 그리다 원화 열기"><img src="assets/red-breath/artwork/next-step.jpg" width="1600" height="640" alt="벽에 붉은 계단 한 칸을 그려 올리는 사람"></a>
+      <figcaption><span>3</span><strong>다음 칸을 그리다</strong></figcaption>
+    </figure>
+    <figure>
+      <a href="assets/red-breath/artwork/cycle.jpg" aria-label="길을 긋는 바퀴 원화 열기"><img src="assets/red-breath/artwork/cycle.jpg" width="1600" height="640" alt="젖은 콘크리트 벽에서 붉은 물보라를 남기는 자전거"></a>
+      <figcaption><span>4</span><strong>길을 긋는 바퀴</strong></figcaption>
+    </figure>
+    <figure>
+      <a href="assets/red-breath/artwork/rest.jpg" aria-label="벽을 치료하는 날 원화 열기"><img src="assets/red-breath/artwork/rest.jpg" width="1600" height="640" alt="갈라진 벽에 커다란 붉은 밴드를 붙이는 러너"></a>
+      <figcaption><span>5</span><strong>벽을 치료하는 날</strong></figcaption>
+    </figure>
+  </div>
+  <details>
+    <summary>생성 프롬프트 · ImageGen</summary>
+    <p lang="en">A single original British urban spray-stencil mural for the DUNE wellness app's Red Breath art direction. Cinematic extra-wide landscape 2.5:1, edge to edge. Photograph the artwork square-on: the surface is tactile, lightly weathered warm gray plaster, with the stencil cutouts almost black and exactly one vermilion color accent. Aim for exceptional editorial composition, instantly legible bold silhouettes, raw sprayed edges, believable wear and quiet humor. No signage, captions, logos, typography, frame, app UI, multiple panels, passersby, or street furniture unless specified. Entire subject and its important visual joke stay inside the right 59% of the image and fully in frame. The left 37% is consistently quiet pale concrete for a header to be added later. Keep the artwork specific to the following original scene.</p>
+    <ol lang="en">
+      <li><b>나만의 결승선</b> Scene 1, 'A Finish Line of Your Own': an adult sprinter with a supple, realistic leaping stride tears through a narrow freestanding vermilion paper finisher ribbon. The ribbon starts low and ragged at the left ankle, sweeps and curls into the right half and snaps under the runner's forward hand. Capture the exact moment the two snapped ends separate like a split brushstroke. No crowd, no buildings, no actual lane graphics, no other paint colors. Oblique athletic movement, felt stencil cutouts rather than a photographic athlete.</li>
+      <li><b>벽을 들어 올리다</b> Scene 2, 'Lift the Wall': an adult weightlifter in a deep, well-balanced barbell front squat seen at a three-quarter angle, with one giant rough scarlet disk on the side of the bar closest to the viewer. The disk should look like a single red punctuation mark, halfway between a metal weight plate and red paint pressed into the concrete. A small chip in the wall under one grounded shoe. Low and broad stable silhouette, clear anatomy, elbows pointed forward, horizontal bar, muscular legs but dignified natural person. Make the red disk the only chromatic focus. The proportions and shape should differ from running.</li>
+      <li><b>다음 칸을 그리다</b> Scene 3, 'Paint the Next Step': side-on adult climber in simple clothes on three ascending black stencil steps at the right of the composition. The steps are graphic painted stair outlines on the wall, not real stairs. They have stopped on the top black step and reach up with a stubby paint roller to create one new red horizontal tread at the next level. The impossible staircase grows from the act itself. Restrained surreal conceptual art, witty and generous negative space, visual accents sharply distinct from a runner. Black spray flecks and faint hairline plaster cracks, one red newly painted step only.</li>
+      <li><b>길을 긋는 바퀴</b> Scene 4, 'The Moving Lane': an adult rider leaned low over a vintage track bicycle in side profile heading to the right. Ink-black stencil of rider and frame. Both wheels are recognizably round and mechanically plausible, behind the rider a single ripped vermilion brush stroke from the rear wheel is painted across an erased faded lane line. Short red speckles kicked up by the tire, no red elsewhere. Wet mottled plaster that suggests a rainy ride, while keeping the left open and pale. A very low, wide, fast silhouette and clean thin bike geometry.</li>
+      <li><b>벽을 치료하는 날</b> Scene 5, 'Repair Day': an adult runner in trainers sitting quietly on a low concrete curb at the right, both feet on the ground, leaning forward. Instead of their knee, they are pressing a large rough red first-aid bandage over a genuine long diagonal crack in the wall beside them; a single red adhesive strip with sparse stencil perforations clearly bridges both sides of the crack. An intimate, thoughtful and lightly amusing recovery image. Stencil body dark and very grounded, protective hands, no motion trails. The scene reads instantly as a quiet repair, not injury or a hospital.</li>
+    </ol>
+  </details>
+</main>
+</body>
+</html>

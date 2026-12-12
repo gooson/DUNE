@@ -25,7 +25,7 @@ struct MediumWidgetView: View {
                                 WidgetScoreNumber(score: focus.score)
                                 Text(focus.statusLabel)
                                     .font(.caption.weight(.semibold))
-                                    .foregroundStyle(WidgetDS.themeAccent)
+                                    .foregroundStyle(focus.focusStatusColor)
                                     .lineLimit(1)
                             }
                             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)

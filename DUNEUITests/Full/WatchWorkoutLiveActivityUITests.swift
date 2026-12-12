@@ -265,16 +265,32 @@ final class WatchWorkoutLiveActivityUITests: UITestBaseCase {
 final class SystemWidgetDesignTests: UITestBaseCase {
     override var shouldSeedMockData: Bool { true }
     override var additionalLaunchArguments: [String] {
+        Self.widgetLaunchArguments(theme: "desertWarm")
+    }
+
+    nonisolated private static func widgetLaunchArguments(theme: String) -> [String] {
         [
-            "--ui-test-theme", "desertWarm", "--ui-test-style", "light",
+            "--ui-test-theme", theme, "--ui-test-style", "light",
             "-AppleLanguages", "(en)", "-AppleLocale", "en_US"
         ]
     }
 
     func testSystemDUNETodayWidgetFamilies() throws {
+        try captureSystemWidgets()
+    }
+
+    func testRedBreathSystemWidgetFamilies() throws {
+        var configuration = launchConfiguration
+        configuration.additionalArguments = Self.widgetLaunchArguments(theme: "redBreath")
+        launchApp(with: configuration)
+        try captureSystemWidgets()
+    }
+
+    private func captureSystemWidgets() throws {
         // WidgetKit gallery uses its own preview snapshot. Score calculation in
         // unrelated tabs is not a prerequisite for inspecting that native host.
         XCTAssertTrue(app.hasPrimaryNavigation(timeout: 8))
+        dismissIconConfirmation()
 
         XCUIDevice.shared.press(.home)
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")

@@ -1105,6 +1105,17 @@
       "detail": "40mm 거리 화면 V1 한 줄과 V2 구간 막대 비교. 가변 존 수·일시 정지·미수신 예시. 2026-11-06 사용자 V2 승인, 실제 Watch 검증은 화면맵에 별도 기록."
     },
     {
+      "id": "workout-metric-recording",
+      "name": "운동 지표 기록",
+      "title": "천국의 계단 층수와 유사 종목 · Watch 진행·종료 및 iPhone 상세",
+      "file": "dune-workout-metric-recording.html",
+      "detail": "8종의 미수신·수신과 천국의 계단 자동 층수 추정·수정·동기화 상태를 보여주는 2026-12-12 브라우저 시안이다.",
+      "implementation": {
+        "layout": "../layout-map/workout-metric-recording-proposal.md",
+        "status": "proposal"
+      }
+    },
+    {
       "id": "watch-incline-compact",
       "name": "Watch 운동 중 경사도",
       "title": "실내 달리기 거리 화면 · 경사도와 심박 존 한 화면 배치",
@@ -1720,6 +1731,35 @@
         "layout": "../layout-map/app-icon-settings.md",
         "actual_captures": "../phone-design-map/actual/app-icon-2026-11-16/index.html",
         "status": "native-implemented-iphone-ipad-focused-validation"
+      }
+    },
+    {
+      "id": "red-breath-direction",
+      "name": "붉은 호흡",
+      "title": "Red Breath",
+      "file": "red-breath-direction.html",
+      "motif": "콘크리트 위의 결승선 리본, 바벨 원판, 밴드, 계단 스텐실",
+      "motion": "Today의 리본을 따라 주홍빛이 흐르고, Activity 원판의 중심에서 주홍빛이 퍼진다. Wellness 밴드의 색이 맥동하고 Life 계단에 페인트가 차오른다. 선택한 탭에서 계속 반복하고 동작 줄이기에서는 정지한다.",
+      "detail": "뱅크시의 거리 스텐실에서 영감을 받은 네 가지 상단 원화. iPhone 네 탭의 라이트·다크와 홈 화면 위젯 3종의 소형·중형, Watch 홈·전체 운동·운동 중의 40mm·46mm, DUNE 실행 컴플리케이션을 보여 주는 브라우저 시안.",
+      "colors": [
+        "#e9e3d8",
+        "#242421",
+        "#df422f"
+      ],
+      "implementation": {
+        "layout": "../layout-map/README.md#red-breath",
+        "actual_captures": "../phone-design-map/actual/red-breath-2026-12-12/index.html",
+        "status": "native-implemented-targeted-validation"
+      }
+    },
+    {
+      "id": "red-breath-artwork",
+      "name": "붉은 호흡 원화 5안",
+      "title": "Red Breath · Stencil artwork",
+      "file": "red-breath-artwork.html",
+      "detail": "결승선, 바벨, 계단, 자전거, 회복을 검은 스텐실과 주홍색으로 그린 원화 후보. 다섯 이미지를 같은 크기로 비교하고 각 원화를 열 수 있다.",
+      "implementation": {
+        "status": "artwork-proposal"
       }
     },
     {
