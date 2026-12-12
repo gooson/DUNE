@@ -61,6 +61,7 @@ OVERLAY_HINTS = {
     "exercise-session-detail-scroll": "W27",
     "notification-message-detail-screen": "T12",
     "notification-destination-unavailable-screen": "T13",
+    "notification-badge-reveal-title": "T26",
     "activity-fatigue-info-sheet": "A14",
     "activity-muscle-detail-popover-sheet": "A13",
     "activity-fatigue-algorithm-sheet": "A15",
@@ -470,6 +471,13 @@ def render_portal() -> None:
                    if preview_image.exists() else '<div class="pending">캡처 대기</div>')
         entries.append(f'<a class="card" href="{device}/index.html">{preview}<div class="meta">'
                        f'<strong>{label}</strong><span>{count} / {applicable_count(ROWS, device)} 화면</span></div></a>')
+    badge_gallery = "badge-reveal-2026-12-12"
+    if (HERE / "actual" / badge_gallery / "index.html").is_file():
+        entries.append(
+            f'<a class="card" href="{badge_gallery}/index.html">'
+            f'<img src="{badge_gallery}/images/iphone.png" alt="T26 새 배지 획득 실제 캡처">'
+            '<div class="meta"><strong>T26 새 배지 획득</strong><span>배지 공개와 개인 기록 이동</span></div></a>'
+        )
     watch_index = HERE / "actual" / "watch" / "capture-index.json"
     watch_count = len(json.loads(watch_index.read_text()).get("captured", {})) if watch_index.exists() else 0
     watch_preview = "watch/images/S01.png" if (HERE / "actual" / "watch" / "images" / "S01.png").exists() else "../../watch-workout/watch-workout-design.png"
@@ -505,6 +513,9 @@ def render_portal() -> None:
     watch_incline_gallery = "watch-incline-compact-2026-12-01/index.html"
     watch_incline_link = (f'<p><a href="{watch_incline_gallery}">Watch 실내 달리기 경사도 · 40mm·46mm 실제 화면</a></p>'
                           if (HERE / "actual" / watch_incline_gallery).is_file() else '')
+    wellness_coverage_gallery = "wellness-record-coverage-2026-12-12/index.html"
+    wellness_coverage_link = (f'<p><a href="{wellness_coverage_gallery}">웰니스 기록 범위 · H01·H15·H16 실제 화면</a></p>'
+                              if (HERE / "actual" / wellness_coverage_gallery).is_file() else '')
     stair_floor_gallery = "stair-floors-2026-12-12/index.html"
     stair_floor_link = (f'<p><a href="{stair_floor_gallery}">천국의 계단 · 추정과 계기판 층수 실제 화면</a></p>'
                         if (HERE / "actual" / stair_floor_gallery).is_file() else '')
@@ -542,7 +553,7 @@ def render_portal() -> None:
             '<p><a href="../../full-redesign-map/review/hero-dark-surface-contrast-2026-10-19/index.html" style="color:#e8bf94">SAKURA·CONTOUR·WATER LILIES Today 카드 대비 수정 후 실제 캡처 →</a></p>'
             '<p><a href="../../full-redesign-map/review/duo-four-tab-hero-rings-2026-10-22/index.html" style="color:#e8bf94">전용 Duo 접힘·펼침 4탭 링 최신 실제 화면 16장 →</a></p>'
             '<p><a href="../../full-redesign-map/review/life-hero-narrative-2026-10-22/index.html" style="color:#e8bf94">Life 히어로 정보 중복 해소 후 5개 기기 조건·큰 글씨 실제 화면 15장 →</a></p>'
-            + stair_floor_link + watch_face_link + watch_incline_link + treadmill_link + artist_link + pending_html
+            + wellness_coverage_link + stair_floor_link + watch_face_link + watch_incline_link + treadmill_link + artist_link + pending_html
             + '<div class="grid">' + ''.join(entries) + '</div></main></html>')
     (HERE / "actual" / "index.html").write_text(html)
     render_watch_gallery()

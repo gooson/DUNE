@@ -532,7 +532,7 @@ enum WorkoutMilestoneMetric: String, Codable, Sendable, Hashable {
 }
 
 /// Captures the highest milestone reached by a workout for one metric.
-struct WorkoutMilestoneAchievement: Sendable, Hashable {
+struct WorkoutMilestoneAchievement: Codable, Sendable, Hashable {
     let metric: WorkoutMilestoneMetric
     let tier: Int
     let threshold: Double

@@ -72,6 +72,19 @@ final class WatchWorkoutMenuUITests: WatchUITestBaseCase {
         app.terminate()
     }
 
+    func testGymKitMenuOpensSystemConnectionSteps() throws {
+        openWorkoutMenu()
+        let gymKit = try scrollToButton("watch-menu-gymkit")
+        addScreenshotAttachment(named: "watch-gymkit-workout-menu-entry")
+        gymKit.tap()
+        let steps = app.descendants(matching: .any)["watch-gymkit-steps"].firstMatch
+        XCTAssertTrue(steps.waitForExistence(timeout: 5))
+        addScreenshotAttachment(named: "watch-gymkit-system-connection-steps")
+        app.scrollViews.firstMatch.swipeUp()
+        XCTAssertTrue(app.descendants(matching: .any)["watch-gymkit-finish"].firstMatch.waitForExistence(timeout: 5))
+        addScreenshotAttachment(named: "watch-gymkit-system-workout-finish")
+    }
+
     private func scrollToButton(_ identifier: String) throws -> XCUIElement {
         let button = app.buttons[identifier].firstMatch
         // SwiftUI exposes watchOS List as a collection or table. Preparation
