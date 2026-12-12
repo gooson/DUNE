@@ -1,0 +1,118 @@
+Attributes: Application, 0x10735e6c0, pid: 40902, label: 'DUNE'
+Element subtree:
+ →Application, 0x10735e6c0, pid: 40902, label: 'DUNE'
+    Window (Main), 0x10735e800, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10735ea80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10735ebc0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10735ed00, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10735ee40, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10735ef80, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10735f0c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10735f200, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10735f340, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10735f480, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10735f5c0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x10735f700, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10735fc00, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x10735fd40, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Record Evidence'
+                              Button, 0x10735fe80, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Cumulative Stress'
+                              StaticText, 0x10735f840, {{134.3, 73.7}, {133.0, 20.7}}, label: 'Record Evidence'
+                            Other, 0x10735fac0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10735f980, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x10735e940, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x107370000, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Image, 0x107370140, {{-35.3, 0.0}, {472.7, 874.0}}
+                                    ScrollView, 0x107370280, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x1073703c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x107370500, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x107370640, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x107370780, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x1073708c0, {{0.0, 116.0}, {402.0, 635.7}}
+                                        StaticText, 0x107370a00, {{16.0, 132.0}, {127.7, 24.0}}, identifier: 'stress-day-evidence-title', label: '13:00 – 14:00'
+                                        StaticText, 0x107370b40, {{32.0, 188.0}, {99.0, 20.3}}, label: 'Saved Score'
+                                        StaticText, 0x107370c80, {{32.0, 216.3}, {97.7, 26.3}}, label: '49 points'
+                                        StaticText, 0x107370dc0, {{32.0, 250.7}, {338.0, 18.0}}, label: 'Saved Hour, 13:00 – 14:00'
+                                          StaticText, 0x107370f00, {{32.0, 250.7}, {79.7, 18.0}}, label: 'Saved Hour'
+                                          StaticText, 0x107371040, {{280.3, 250.7}, {89.7, 18.0}}, label: '13:00 – 14:00'
+                                        StaticText, 0x107371180, {{32.0, 276.7}, {338.0, 18.0}}, label: 'Score Source, DUNE Score History'
+                                          StaticText, 0x1073712c0, {{32.0, 276.7}, {92.0, 18.0}}, label: 'Score Source'
+                                          StaticText, 0x107371400, {{232.0, 276.7}, {138.0, 18.0}}, label: 'DUNE Score History'
+                                        StaticText, 0x107371540, {{32.0, 302.7}, {338.0, 18.0}}, label: 'Exact Evaluation Time, Not Available'
+                                          StaticText, 0x107371680, {{32.0, 302.7}, {150.0, 18.0}}, label: 'Exact Evaluation Time'
+                                          StaticText, 0x1073717c0, {{280.7, 302.7}, {89.3, 18.0}}, label: 'Not Available'
+                                        StaticText, 0x107371900, {{32.0, 337.0}, {321.0, 38.0}}, label: 'The rolling score reflects HRV variability, sleep regularity, and training load.'
+                                        StaticText, 0x107371a40, {{32.0, 383.0}, {287.0, 38.0}}, label: 'Individual samples used for this score are unavailable.'
+                                        StaticText, 0x107371b80, {{32.0, 469.0}, {250.0, 20.3}}, label: 'Reference Records in This Hour'
+                                        StaticText, 0x107371cc0, {{32.0, 497.3}, {338.0, 18.0}}, identifier: 'stress-day-evidence-hrv', label: 'HRV, 42 ms'
+                                          StaticText, 0x107371e00, {{32.0, 497.3}, {30.3, 18.0}}, label: 'HRV'
+                                          StaticText, 0x107371f40, {{327.3, 497.3}, {42.7, 18.0}}, label: '42 ms'
+                                        StaticText, 0x107372080, {{32.0, 523.3}, {338.0, 18.0}}, identifier: 'stress-day-evidence-measured', label: 'Measured At, 13:04'
+                                          StaticText, 0x1073721c0, {{32.0, 523.3}, {86.7, 18.0}}, label: 'Measured At'
+                                          StaticText, 0x107372300, {{331.0, 523.3}, {39.0, 18.0}}, label: '13:04'
+                                        StaticText, 0x107372440, {{32.0, 549.3}, {338.0, 18.0}}, identifier: 'stress-day-evidence-source', label: 'Source App, Apple Watch'
+                                          StaticText, 0x107372580, {{32.0, 549.3}, {80.0, 18.0}}, label: 'Source App'
+                                          StaticText, 0x1073726c0, {{282.7, 549.3}, {87.3, 18.0}}, label: 'Apple Watch'
+                                        StaticText, 0x107372800, {{32.0, 575.3}, {338.0, 18.0}}, identifier: 'stress-day-evidence-device', label: 'Measurement Device, Apple Watch'
+                                          StaticText, 0x107372940, {{32.0, 575.3}, {144.7, 18.0}}, label: 'Measurement Device'
+                                          StaticText, 0x107372a80, {{282.7, 575.3}, {87.3, 18.0}}, label: 'Apple Watch'
+                                        StaticText, 0x107372bc0, {{32.0, 601.3}, {338.0, 18.0}}, identifier: 'stress-day-evidence-received', label: 'Received At, Not Available'
+                                          StaticText, 0x107372d00, {{32.0, 601.3}, {81.3, 18.0}}, label: 'Received At'
+                                          StaticText, 0x107372e40, {{280.7, 601.3}, {89.3, 18.0}}, label: 'Not Available'
+                                        StaticText, 0x107372f80, {{32.0, 635.7}, {97.7, 18.0}}, label: 'Outdoor Walk'
+                                        StaticText, 0x1073730c0, {{32.0, 657.7}, {338.0, 18.0}}, label: 'Workout Started, 13 Dec at 12:50'
+                                          StaticText, 0x107373200, {{32.0, 657.7}, {112.3, 18.0}}, label: 'Workout Started'
+                                          StaticText, 0x107373340, {{263.3, 657.7}, {106.7, 18.0}}, label: '13 Dec at 12:50'
+                                        StaticText, 0x107373480, {{32.0, 679.7}, {338.0, 18.0}}, label: 'Workout Ended, 13 Dec at 13:21'
+                                          StaticText, 0x1073735c0, {{32.0, 679.7}, {105.3, 18.0}}, label: 'Workout Ended'
+                                          StaticText, 0x107373700, {{266.0, 679.7}, {104.0, 18.0}}, label: '13 Dec at 13:21'
+                                        StaticText, 0x107373840, {{32.0, 701.7}, {338.0, 18.0}}, label: 'Source App, Apple Watch'
+                                          StaticText, 0x107373980, {{32.0, 701.7}, {80.0, 18.0}}, label: 'Source App'
+                                          StaticText, 0x107373ac0, {{282.7, 701.7}, {87.3, 18.0}}, label: 'Apple Watch'
+                                      Other, 0x107373c00, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x107373d40, {{396.0, 158.3}, {3.0, 629.7}}
+                                      Other, 0x107373e80, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x11107c000, {{396.0, 158.3}, {3.0, 629.7}}
+                            Toolbar, 0x11107c140, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x11107c280, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x11107c3c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x11107c500, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x11107c640, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x11107c780, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x11107c8c0, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x11107ca00, {{21.0, 791.0}, {95.0, 54.0}}
+                          Other, 0x11107cb40, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x11107cc80, {{25.0, 795.0}, {95.0, 54.0}}, identifier: 'tab-today', label: 'Today', Selected
+                              Image, 0x11107cdc0, {{60.0, 798.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: 'Heart on a text clipboard, filled'
+                            Button, 0x11107cf00, {{110.7, 795.0}, {95.0, 54.0}}, identifier: 'tab-activity', label: 'Activity'
+                              Image, 0x11107d040, {{146.7, 799.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: 'Flame'
+                            Button, 0x11107d180, {{196.3, 795.0}, {95.0, 54.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                              Image, 0x11107d2c0, {{229.7, 802.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: 'Leaf'
+                            Button, 0x11107d400, {{282.0, 795.0}, {95.0, 54.0}}, identifier: 'tab-life', label: 'Life'
+                              Image, 0x11107d540, {{313.7, 801.3}, {32.0, 27.3}}, identifier: 'checklist', label: 'Checklist with checkmarks'
+                          Other, 0x11107d680, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x11107d7c0, {{25.0, 795.0}, {95.0, 54.0}}
+                            Other, 0x11107d900, {{25.0, 795.0}, {95.0, 54.0}}
+                              Other, 0x11107da40, {{25.0, 795.0}, {95.0, 54.0}}
+                              Other, 0x11107db80, {{25.0, 795.0}, {95.0, 54.0}}
+                                Other, 0x11107dcc0, {{25.0, 795.0}, {95.0, 54.0}}
+                                  Other, 0x11107de00, {{25.0, 795.0}, {95.0, 54.0}}
+                                    Other, 0x11107df40, {{25.0, 795.0}, {95.0, 54.0}}
+                                  Other, 0x11107e080, {{25.0, 795.0}, {95.0, 54.0}}
+                                Other, 0x11107e1c0, {{25.0, 795.0}, {95.0, 54.0}}
+                    Other, 0x11107e300, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x11107e440, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x11107e580, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x11107e6c0, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x11107e800, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x11107e940, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x11107ea80, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x11107ebc0, {{0.0, 791.0}, {402.0, 83.0}}
+              Other, 0x11107ed00, {{0.0, 62.0}, {402.0, 778.0}}
+              Other, 0x11107ee40, {{201.0, 451.0}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x10735e6c0, pid: 40902, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x11107ef80, pid: 40902, label: 'DUNE'
+  }

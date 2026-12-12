@@ -1,0 +1,218 @@
+Attributes: Application, 0x1061bf200, pid: 39049, label: 'DUNE'
+Element subtree:
+ →Application, 0x1061bf200, pid: 39049, label: 'DUNE'
+    Window (Main), 0x1061bea80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1061bd040, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1061bf0c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1061bef80, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1061bee40, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1061bed00, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1061bf840, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1061bf700, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1061bf5c0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1061bebc0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1061bf340, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x1061bcdc0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x1061bcb40, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x1061bcc80, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Cumulative Stress'
+                              Button, 0x110b6e080, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Today'
+                              StaticText, 0x110b6df40, {{128.7, 73.7}, {144.7, 20.7}}, label: 'Cumulative Stress'
+                            Other, 0x110b6fe80, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x110b6fd40, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x110b6f840, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x110b6f980, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Image, 0x110b6fc00, {{-35.3, 0.0}, {472.7, 874.0}}
+                                    ScrollView, 0x110b6fac0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'cumulative-stress-detail-screen'
+                                      Other, 0x1061d2440, {{0.0, -524.0}, {402.0, 2663.0}}
+                                        StaticText, 0x1061d1b80, {{37.3, -488.0}, {154.7, 18.0}}, label: 'Cumulative Stress'
+                                        Other, 0x1061d1e00, {{36.0, -454.0}, {104.0, 104.0}}, identifier: 'stress-detail-hero-ring', label: 'Stress score 42, Moderate'
+                                          StaticText, 0x1061d1cc0, {{64.8, -423.5}, {46.3, 43.0}}, label: '42'
+                                        StaticText, 0x1061d0c80, {{156.0, -447.0}, {88.3, 24.0}}, identifier: 'stress-detail-hero-status', label: 'Moderate'
+                                        StaticText, 0x1061d2bc0, {{156.0, -415.0}, {200.7, 58.0}}, label: 'Stress is at a manageable level. Monitor your sleep and recovery.'
+                                        StaticText, 0x1061d2580, {{36.0, -334.0}, {72.3, 14.3}}, label: 'Last 30 days'
+                                        StaticText, 0x1061d2d00, {{36.0, -317.6}, {147.0, 14.3}}, label: 'Evaluated 13 Dec at 01:56'
+                                        StaticText, 0x1061d3e80, {{32.0, -247.3}, {175.0, 20.3}}, label: 'Saved Scores by Time'
+                                        StaticText, 0x1061d3d40, {{32.0, -219.0}, {39.0, 14.3}}, label: '13 Dec'
+                                        StaticText, 0x1061d3c00, {{32.0, -196.6}, {258.0, 15.7}}, label: 'Hourly records of the rolling 30-day score.'
+                                        Button, 0x1061d3ac0, {{32.0, -173.0}, {44.0, 44.0}}, identifier: 'stress-day-previous', label: 'Previous 6 Hours'
+                                        StaticText, 0x1061d3980, {{151.5, -160.0}, {99.0, 18.0}}, identifier: 'stress-day-period', label: '12:00 – 18:00'
+                                        Button, 0x1061d3840, {{326.0, -173.0}, {44.0, 44.0}}, identifier: 'stress-day-next', label: 'Next 6 Hours'
+                                        Other, 0x1061d3700, {{51.0, -105.7}, {319.0, 172.0}}, identifier: 'stress-day-chart', label: 'Saved Scores and Workouts', value: Use Select Time to...
+                                        Other, 0x1061d35c0, {{32.0, -105.7}, {338.0, 190.0}}
+                                          Other, 0x1061d3480, {{77.6, -105.7}, {26.6, 172.0}}, label: '13 Dec 2026 at 12:30 to 13 Dec 2026 at 13:00', value: 46 to 46, 2 values
+                                          Other, 0x1061d3340, {{104.2, -105.7}, {53.2, 172.0}}, label: '13 Dec 2026 at 13:00 to 13 Dec 2026 at 14:00, 31.4 to 55'
+                                          Other, 0x1061d3200, {{130.8, -105.7}, {26.6, 172.0}}, label: '13 Dec 2026 at 13:30 to 13 Dec 2026 at 14:00', value: 49 the entire time...
+                                          Other, 0x1061d2f80, {{183.9, -105.7}, {26.6, 172.0}}, label: '13 Dec 2026 at 14:30 to 13 Dec 2026 at 15:00', value: 48 to 48, 2 values
+                                          Other, 0x1061d30c0, {{51.0, 49.3}, {319.0, 17.1}}, label: '13 Dec 2026 at 12:00 to 13 Dec 2026 at 18:00, 31.4 to 33.7'
+                                          Other, 0x1061d2e40, {{95.3, 49.3}, {27.5, 17.1}}, label: '13 Dec 2026 at 12:50 to 13 Dec 2026 at 13:21, 31.4 to 33.7'
+                                          Other, 0x1061d2a80, {{104.2, 49.3}, {18.6, 17.1}}, label: '13 Dec 2026 at 13:00 to 13 Dec 2026 at 13:21, 31.4 to 33.7'
+                                        StaticText, 0x1061d2940, {{33.3, 92.4}, {109.0, 14.3}}, label: 'No Saved Score'
+                                        StaticText, 0x1061d2800, {{155.7, 92.4}, {116.3, 14.3}}, label: 'Workout Records'
+                                        Button, 0x102e97840, {{32.0, 114.7}, {338.0, 44.0}}, identifier: 'stress-day-entry', label: 'Select Time', value: 13:00 – 14:00
+                                          Button, 0x110b64000, {{32.0, 114.7}, {338.0, 44.0}}
+                                            StaticText, 0x110b64140, {{32.0, 127.7}, {84.3, 18.0}}, label: 'Select Time'
+                                            Image, 0x110b64280, {{357.3, 129.0}, {10.7, 15.3}}, identifier: 'chevron.up.chevron.down', label: 'Up And Down Chevrons'
+                                        StaticText, 0x110b643c0, {{32.0, 202.7}, {113.7, 20.3}}, label: 'Selected Time'
+                                        StaticText, 0x110b64500, {{32.0, 231.0}, {99.0, 18.0}}, identifier: 'stress-day-selection', label: '13:00 – 14:00'
+                                        StaticText, 0x110b64640, {{32.0, 257.0}, {97.7, 26.3}}, identifier: 'stress-day-selected-score', label: '49 points'
+                                        StaticText, 0x110b64780, {{32.0, 291.4}, {104.0, 30.7}}, identifier: 'stress-day-latest', label: 'Latest Saved Hour, 14:00 – 15:00'
+                                          StaticText, 0x110b648c0, {{32.0, 291.4}, {104.0, 14.3}}, label: 'Latest Saved Hour'
+                                          StaticText, 0x110b64a00, {{32.0, 307.7}, {78.0, 14.3}}, label: '14:00 – 15:00'
+                                        StaticText, 0x110b64b40, {{32.0, 338.4}, {159.0, 18.0}}, label: 'Overlapping Workouts'
+                                        StaticText, 0x110b64c80, {{32.0, 364.4}, {97.7, 18.0}}, identifier: 'stress-day-workout', label: 'Outdoor Walk'
+                                        StaticText, 0x110b64dc0, {{32.0, 384.4}, {76.7, 15.7}}, label: '12:50 – 13:21'
+                                        StaticText, 0x110b64f00, {{32.0, 402.0}, {131.3, 15.7}}, label: 'Overlap: 13:00 – 13:21'
+                                        Button, 0x110b65040, {{32.0, 425.7}, {338.0, 44.0}}, identifier: 'stress-day-evidence-link', label: 'Record Evidence'
+                                          StaticText, 0x110b65180, {{32.0, 425.7}, {338.0, 44.0}}, label: 'Record Evidence'
+                                          Image, 0x110b652c0, {{158.0, 443.3}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                        StaticText, 0x110b65400, {{16.0, 505.7}, {370.0, 122.3}}, label: 'Stress Insight, Stress is within normal range, Maintain your current routine. Pay attention to sleep consistency to keep stress from climbing further.'
+                                          StaticText, 0x110b65540, {{16.0, 505.7}, {98.7, 18.0}}, label: 'Stress Insight'
+                                          Other, 0x110b65680, {{16.0, 531.7}, {370.0, 96.3}}
+                                          Image, 0x110b657c0, {{33.0, 545.7}, {22.0, 22.0}}, identifier: 'exclamationmark.circle', label: 'Error'
+                                          StaticText, 0x110b65900, {{72.0, 543.7}, {203.0, 18.0}}, label: 'Stress is within normal range'
+                                          StaticText, 0x110b65a40, {{72.0, 569.7}, {268.7, 46.3}}, label: 'Maintain your current routine. Pay attention to sleep consistency to keep stress from climbing further.'
+                                        StaticText, 0x110b65b80, {{32.0, 664.0}, {147.3, 18.0}}, label: 'Contributing Factors'
+                                        Image, 0x110b65cc0, {{32.0, 698.0}, {36.0, 36.0}}, identifier: 'stress-contribution-icon-hrvVariability', label: 'Ecg Waveform Path'
+                                        StaticText, 0x110b65e00, {{80.0, 702.7}, {106.3, 18.0}}, label: 'HRV Variability'
+                                        StaticText, 0x110b65f40, {{344.7, 698.0}, {25.3, 24.0}}, identifier: 'stress-contribution-score-hrvVariability', label: '40'
+                                        StaticText, 0x110b66080, {{80.0, 726.0}, {112.0, 14.3}}, label: 'Recent HRV pattern'
+                                        ProgressIndicator, 0x110b661c0, {{32.0, 748.3}, {338.0, 4.0}}, identifier: 'stress-contribution-progress-hrvVariability', label: 'HRV Variability', value: 40 of 100
+                                          ProgressIndicator, 0x110b66300, {{32.0, 738.3}, {338.0, 24.0}}, value: 40%
+                                        StaticText, 0x110b66440, {{32.0, 760.4}, {73.3, 14.3}}, identifier: 'stress-contribution-weight-hrvVariability', label: '40% applied'
+                                        Image, 0x110b66580, {{32.0, 807.0}, {36.0, 36.0}}, identifier: 'stress-contribution-icon-sleepConsistency', label: 'Do Not Disturb'
+                                        StaticText, 0x110b666c0, {{80.0, 811.7}, {132.7, 18.0}}, label: 'Sleep Consistency'
+                                        StaticText, 0x110b66800, {{344.7, 807.0}, {25.3, 24.0}}, identifier: 'stress-contribution-score-sleepConsistency', label: '46'
+                                        StaticText, 0x110b66940, {{80.0, 835.0}, {144.3, 14.3}}, label: 'Recent sleep consistency'
+                                        ProgressIndicator, 0x110b66a80, {{32.0, 857.3}, {338.0, 4.0}}, identifier: 'stress-contribution-progress-sleepConsistency', label: 'Sleep Consistency', value: 46 of 100
+                                          ProgressIndicator, 0x110b66bc0, {{32.0, 847.3}, {338.0, 24.0}}, value: 46%
+                                        StaticText, 0x110b66d00, {{32.0, 869.4}, {73.0, 14.3}}, identifier: 'stress-contribution-weight-sleepConsistency', label: '35% applied'
+                                        Image, 0x110b66e40, {{32.0, 916.0}, {36.0, 36.0}}, identifier: 'stress-contribution-icon-activityLoad', label: 'Running'
+                                        StaticText, 0x110b66f80, {{80.0, 920.7}, {93.0, 18.0}}, label: 'Activity Load'
+                                        StaticText, 0x110b670c0, {{344.7, 916.0}, {25.3, 24.0}}, identifier: 'stress-contribution-score-activityLoad', label: '38'
+                                        StaticText, 0x110b67200, {{80.0, 944.0}, {113.3, 14.3}}, label: 'Recent training load'
+                                        ProgressIndicator, 0x110b67340, {{32.0, 966.3}, {338.0, 4.0}}, identifier: 'stress-contribution-progress-activityLoad', label: 'Activity Load', value: 38 of 100
+                                          ProgressIndicator, 0x110b67480, {{32.0, 956.3}, {338.0, 24.0}}, value: 38%
+                                        StaticText, 0x110b675c0, {{32.0, 978.4}, {72.7, 14.3}}, identifier: 'stress-contribution-weight-activityLoad', label: '25% applied'
+                                        StaticText, 0x110b67700, {{28.0, 1040.7}, {94.7, 18.0}}, label: 'Stress Levels'
+                                        StaticText, 0x110b67840, {{31.7, 1068.7}, {330.0, 50.3}}, label: 'Low, 0–29, Your body is well-recovered. A great time to push for challenging workouts or goals.'
+                                          Image, 0x110b67980, {{31.7, 1070.0}, {17.0, 17.0}}, identifier: 'checkmark.circle', label: 'Selected', Selected
+                                          StaticText, 0x110b67ac0, {{60.0, 1068.7}, {28.3, 18.0}}, label: 'Low'
+                                          StaticText, 0x110b67c00, {{92.3, 1071.0}, {27.3, 13.3}}, label: '0–29'
+                                          StaticText, 0x110b67d40, {{60.0, 1088.7}, {301.7, 30.3}}, label: 'Your body is well-recovered. A great time to push for challenging workouts or goals.'
+                                        StaticText, 0x110b67e80, {{31.7, 1131.0}, {339.7, 50.3}}, label: 'Moderate, 30–54, Current, Normal stress levels. Maintain your regular routine and keep up good sleep habits.'
+                                          Image, 0x1061d4000, {{31.7, 1132.3}, {17.0, 17.0}}, identifier: 'exclamationmark.circle', label: 'Error'
+                                          StaticText, 0x1061d4140, {{60.0, 1131.0}, {70.3, 18.0}}, label: 'Moderate'
+                                          StaticText, 0x1061d4280, {{134.3, 1133.4}, {34.7, 13.3}}, label: '30–54'
+                                          StaticText, 0x1061d43c0, {{177.0, 1133.4}, {42.0, 13.3}}, label: 'Current'
+                                          StaticText, 0x1061d4500, {{60.0, 1151.0}, {311.3, 30.3}}, label: 'Normal stress levels. Maintain your regular routine and keep up good sleep habits.'
+                                        StaticText, 0x1061d4640, {{31.3, 1193.4}, {341.0, 50.3}}, label: 'Elevated, 55–74, Stress is building up. Prioritize recovery, improve sleep consistency, and consider lighter training.'
+                                          Image, 0x1061d4780, {{31.3, 1194.7}, {17.7, 16.0}}, identifier: 'exclamationmark.triangle', label: 'Warning'
+                                          StaticText, 0x1061d48c0, {{60.0, 1193.4}, {60.3, 18.0}}, label: 'Elevated'
+                                          StaticText, 0x1061d4a00, {{124.3, 1195.7}, {33.3, 13.3}}, label: '55–74'
+                                          StaticText, 0x1061d4b40, {{60.0, 1213.4}, {312.3, 30.3}}, label: 'Stress is building up. Prioritize recovery, improve sleep consistency, and consider lighter training.'
+                                        StaticText, 0x1061d4c80, {{31.3, 1255.7}, {330.0, 50.3}}, label: 'High, 75–100, High accumulated stress. Focus on rest, reduce training intensity, and ensure consistent sleep timing.'
+                                          Image, 0x1061d4dc0, {{31.3, 1257.0}, {17.7, 16.0}}, identifier: 'exclamationmark.triangle.fill', label: 'Warning'
+                                          StaticText, 0x1061d4f00, {{60.0, 1255.7}, {33.0, 18.0}}, label: 'High'
+                                          StaticText, 0x1061d5040, {{97.0, 1258.0}, {39.0, 13.3}}, label: '75–100'
+                                          StaticText, 0x1061d5180, {{60.0, 1275.7}, {301.3, 30.3}}, label: 'High accumulated stress. Focus on rest, reduce training intensity, and ensure consistent sleep timing.'
+                                        Other, 0x1061d52c0, {{16.0, 1340.0}, {370.0, 493.0}}, identifier: 'stress-trend-card'
+                                          Other, 0x1061d5400, {{16.0, 1340.0}, {370.0, 493.0}}
+                                          Button, 0x1061d5540, {{297.0, 1356.0}, {73.0, 44.0}}, identifier: 'score-chart-trend-toggle', label: 'Trend', value: Off
+                                            StaticText, 0x1061d5680, {{297.0, 1356.0}, {73.0, 44.0}}, label: 'Trend'
+                                            Image, 0x1061d57c0, {{306.3, 1372.0}, {13.0, 11.3}}, identifier: 'chart.line.uptrend.xyaxis', label: 'Chart Line'
+                                          StaticText, 0x1061d5900, {{34.0, 1369.0}, {201.3, 18.0}}, label: 'Cumulative Stress Trend'
+                                          Image, 0x1061d5a40, {{34.0, 1370.7}, {16.3, 14.3}}, identifier: 'chart.xyaxis.line', label: 'Xy Axis With A Trend Line'
+                                          SegmentedControl, 0x1061d5b80, {{32.0, 1412.0}, {338.0, 31.0}}, identifier: 'stress-period-picker'
+                                            Button, 0x1061d5cc0, {{32.0, 1412.0}, {67.6, 32.0}}, label: 'D'
+                                            Button, 0x1061d5e00, {{99.6, 1412.0}, {67.6, 32.0}}, label: 'W'
+                                            Button, 0x1061d5f40, {{167.2, 1412.0}, {67.6, 32.0}}, label: 'M', Selected
+                                            Button, 0x1061d6080, {{234.8, 1412.0}, {67.6, 32.0}}, label: '6M'
+                                            Button, 0x1061d61c0, {{302.4, 1412.0}, {67.6, 32.0}}, label: 'Y'
+                                          Button, 0x1061d6300, {{32.0, 1455.0}, {44.0, 44.0}}, identifier: 'stress-period-previous', label: 'Previous period'
+                                          Button, 0x1061d6440, {{326.0, 1455.0}, {44.0, 44.0}}, identifier: 'stress-period-next', label: 'Next period', Disabled
+                                          StaticText, 0x1061d6580, {{126.3, 1468.0}, {149.3, 18.0}}, identifier: 'score-detail-chart-visible-range', label: '13 Nov – 13 Dec 2026'
+                                          Other, 0x1061d66c0, {{32.0, 1511.0}, {338.0, 220.0}}
+                                          Other, 0x1061d6800, {{32.0, 1511.0}, {338.0, 220.0}}, identifier: 'chart-selection-probe', label: 'none'
+                                          Other, 0x1061d6940, {{32.0, 1511.0}, {338.0, 220.0}}, identifier: 'chart-trend-probe', label: 'trend-endpoints:none'
+                                          Other, 0x1061d6a80, {{32.0, 1511.0}, {338.0, 220.0}}, identifier: 'detail-chart-surface', label: 'Cumulative Stress Detail Chart', value: 13 Nov – 13 Dec 2026
+                                          Other, 0x1061d6bc0, {{32.0, 1511.0}, {338.0, 220.0}}, identifier: 'stress-history-probe', label: 'visible-points:1'
+                                          ScrollView, 0x1061d6d00, {{51.0, 1511.0}, {319.0, 202.0}}
+                                            Other, 0x1061d6e40, {{-906.0, 1511.0}, {1276.0, 202.0}}
+                                              Other, 0x1061d6f80, {{-1255.0, 1190.0}, {1974.0, 573.0}}
+                                                Other, 0x1061d70c0, {{-906.0, 1247.5}, {1276.0, 1.0}}, value: 50
+                                                Other, 0x1061d7200, {{225.9, 1519.0}, {144.1, 186.0}}, label: '30 Nov 2026 to 14 Dec 2026', value: 42 to 42, 2 values
+                                          Other, 0x1061d7340, {{32.0, 1755.4}, {258.7, 61.7}}, identifier: 'stress-visible-summary'
+                                            StaticText, 0x1061d7480, {{32.0, 1755.4}, {93.0, 14.3}}, label: 'Period Summary'
+                                            StaticText, 0x1061d75c0, {{32.0, 1777.7}, {19.3, 13.3}}, label: 'Avg'
+                                            StaticText, 0x1061d7700, {{148.7, 1777.7}, {19.0, 13.3}}, label: 'Min'
+                                            StaticText, 0x1061d7840, {{265.3, 1777.7}, {21.7, 13.3}}, label: 'Max'
+                                            StaticText, 0x1061d7980, {{32.0, 1793.0}, {25.3, 24.0}}, identifier: 'stress-summary-average', label: '42'
+                                            StaticText, 0x1061d7ac0, {{148.7, 1793.0}, {25.3, 24.0}}, identifier: 'stress-summary-min', label: '42'
+                                            StaticText, 0x1061d7c00, {{265.3, 1793.0}, {25.3, 24.0}}, identifier: 'stress-summary-max', label: '42'
+                                        StaticText, 0x1061d7d40, {{16.0, 1853.0}, {73.3, 18.0}}, label: 'Highlights'
+                                        Image, 0x1061d7e80, {{29.3, 1892.3}, {17.0, 17.0}}, identifier: 'arrow.up.circle.fill', label: 'Arrow Up Circle'
+                                        StaticText, 0x1061e0000, {{59.7, 1891.9}, {101.7, 18.0}}, label: 'Most stressed'
+                                        StaticText, 0x1061e0140, {{354.7, 1891.9}, {19.3, 18.0}}, label: '42'
+                                        StaticText, 0x1061e0280, {{28.0, 1918.7}, {39.0, 14.3}}, label: '13 Dec'
+                                        Image, 0x1061e03c0, {{29.3, 1966.3}, {17.0, 17.0}}, identifier: 'arrow.down.circle.fill', label: 'Arrow Down Circle'
+                                        StaticText, 0x1061e0500, {{59.7, 1965.9}, {104.7, 18.0}}, label: 'Least stressed'
+                                        StaticText, 0x1061e0640, {{354.7, 1965.9}, {19.3, 18.0}}, label: '42'
+                                        StaticText, 0x1061e0780, {{28.0, 1992.7}, {39.0, 14.3}}, label: '13 Dec'
+                                        Button, 0x1061e08c0, {{32.0, 2055.0}, {338.0, 52.0}}, identifier: 'stress-score-explainer', label: 'How Stress Score Works'
+                                          StaticText, 0x1061e0a00, {{32.0, 2055.0}, {338.0, 52.0}}, identifier: 'stress-score-explainer', label: 'How Stress Score Works'
+                                          Image, 0x1061e0b40, {{33.3, 2073.3}, {15.3, 15.3}}, identifier: 'info.circle.fill', label: 'Info'
+                                          Image, 0x1061e0c80, {{362.3, 2075.0}, {7.0, 12.0}}, identifier: 'collapsed'
+                                      Other, 0x1061e0dc0, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x1061e0f00, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x1061e1040, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x1061e1180, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x1061e12c0, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x1061e1400, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x1061e1540, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 4 pages', value: 32%
+                                        Other, 0x1061e1680, {{396.0, 268.7}, {3.0, 204.3}}
+                                      Other, 0x1061e17c0, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 4 pages', value: 32%
+                                        Other, 0x1061e1900, {{396.0, 268.7}, {3.0, 204.3}}
+                            Toolbar, 0x1061e1a40, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x1061e1b80, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1061e1cc0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1061e1e00, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x1061e1f40, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x1061e2080, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x1061e21c0, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x1061e2300, {{21.0, 791.0}, {95.0, 54.0}}
+                          Other, 0x1061e2440, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x1061e2580, {{25.0, 795.0}, {95.0, 54.0}}, identifier: 'tab-today', label: 'Today', Selected
+                              Image, 0x1061e26c0, {{60.0, 798.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: 'Heart on a text clipboard, filled'
+                            Button, 0x1061e2800, {{110.7, 795.0}, {95.0, 54.0}}, identifier: 'tab-activity', label: 'Activity'
+                              Image, 0x1061e2940, {{146.7, 799.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: 'Flame'
+                            Button, 0x1061e2a80, {{196.3, 795.0}, {95.0, 54.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                              Image, 0x1061e2bc0, {{229.7, 802.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: 'Leaf'
+                            Button, 0x1061e2d00, {{282.0, 795.0}, {95.0, 54.0}}, identifier: 'tab-life', label: 'Life'
+                              Image, 0x1061e2e40, {{313.7, 801.3}, {32.0, 27.3}}, identifier: 'checklist', label: 'Checklist with checkmarks'
+                          Other, 0x1061e2f80, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x1061e30c0, {{25.0, 795.0}, {95.0, 54.0}}
+                            Other, 0x1061e3200, {{25.0, 795.0}, {95.0, 54.0}}
+                              Other, 0x1061e3340, {{25.0, 795.0}, {95.0, 54.0}}
+                              Other, 0x1061e3480, {{25.0, 795.0}, {95.0, 54.0}}
+                                Other, 0x1061e35c0, {{25.0, 795.0}, {95.0, 54.0}}
+                                  Other, 0x1061e3700, {{25.0, 795.0}, {95.0, 54.0}}
+                                    Other, 0x1061e3840, {{25.0, 795.0}, {95.0, 54.0}}
+                                  Other, 0x1061e3980, {{25.0, 795.0}, {95.0, 54.0}}
+                                Other, 0x1061e3ac0, {{25.0, 795.0}, {95.0, 54.0}}
+                    Other, 0x1061e3c00, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x1061e3d40, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x1061e3e80, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x110b70000, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x110b70140, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x110b70280, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x110b703c0, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x110b70500, {{0.0, 791.0}, {402.0, 83.0}}
+              Other, 0x110b70640, {{0.0, 62.0}, {402.0, 778.0}}
+              Other, 0x110b70780, {{201.0, 451.0}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x1061bf200, pid: 39049, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x110b708c0, pid: 39049, label: 'DUNE'
+  }

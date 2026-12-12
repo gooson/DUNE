@@ -1,7 +1,7 @@
 ---
 topic: cumulative-stress-time-context
 date: 2026-12-13
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - docs/solutions/architecture/2026-11-02-cumulative-stress-detail-redesign.md
