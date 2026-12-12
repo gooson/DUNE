@@ -228,7 +228,8 @@ enum TestDataSeeder {
             flightsClimbed: 9,
             milestoneDistance: .fiveK,
             isPersonalRecord: true,
-            personalRecordTypes: [.fastestPace]
+            personalRecordTypes: [.fastestPace],
+            isGymKitWorkout: ProcessInfo.processInfo.arguments.contains("--ui-gymkit-workout-fixture")
         )
     }
 
