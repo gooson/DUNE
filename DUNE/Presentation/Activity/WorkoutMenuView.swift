@@ -46,6 +46,7 @@ struct WorkoutMenuView: View {
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                     }
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("workout-menu-today")
@@ -103,6 +104,7 @@ struct WorkoutMenuView: View {
             }
             .frame(minHeight: 44)
         }
+        .contentShape(Rectangle())
     }
 
     private var todayPlan: some View {

@@ -31,13 +31,15 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
             }
         }
         navigateToActivity()
+        if VisualAudit.isEnabled { dismissIconConfirmation() }
         XCTAssertTrue(app.waitAndTapToolbarAction("activity-workout-menu"))
         XCTAssertTrue(app.buttons["workout-menu-today"].firstMatch.waitForExistence(timeout: 8))
         for id in ["workout-menu-week", "workout-menu-time", "workout-menu-history"] {
             XCTAssertTrue(app.buttons[id].firstMatch.exists, "Workout menu keeps all four routes")
         }
         captureW15Calendar("workout-menu-overview")
-        app.buttons["workout-menu-history"].firstMatch.auditTap()
+        let historyLink = app.buttons["workout-menu-history"].firstMatch
+        historyLink.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).auditTap()
         XCTAssertTrue(app.descendants(matching: .any)["workout-menu-history-screen"].firstMatch
             .waitForExistence(timeout: 8))
         let recentRow = app.buttons.matching(NSPredicate(

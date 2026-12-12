@@ -92,9 +92,9 @@ final class WellnessVitalSourceUITests: SeededUITestBaseCase {
         for _ in 0..<6 {
             let displacement: CGFloat
             if lastRow.frame.maxY > bottom {
-                displacement = -min(190, lastRow.frame.maxY - bottom + 16)
+                displacement = -max(64, min(190, lastRow.frame.maxY - bottom + 16))
             } else if heading.frame.minY < top {
-                displacement = min(190, top - heading.frame.minY + 12)
+                displacement = max(64, min(190, top - heading.frame.minY + 12))
             } else {
                 break
             }
