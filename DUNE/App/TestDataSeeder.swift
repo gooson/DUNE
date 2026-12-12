@@ -1194,6 +1194,51 @@ enum TestDataSeeder {
         ]
 
         if scenario == .notificationRoutingSeeded {
+            if ProcessInfo.processInfo.arguments.contains("--ui-notification-badge-reveal-fixture") {
+                // Use the production reward evaluator so the reveal snapshot and the
+                // Personal Records destination describe the same running workout.
+                let bundleID = Bundle.main.bundleIdentifier ?? "com.dailve"
+                UserDefaults.standard.removeObject(forKey: "\(bundleID).personalRecords.\(WorkoutActivityType.running.rawValue)")
+                let workout = WorkoutSummary(
+                    id: "ui-test-badge-reveal-running",
+                    type: "running",
+                    activityType: .running,
+                    duration: 1_800,
+                    calories: nil,
+                    distance: 6_200,
+                    date: referenceDate.addingTimeInterval(-60),
+                    isFromThisApp: false,
+                    averagePace: 282
+                )
+                let newPRTypes = PersonalRecordStore.shared.updateIfNewRecords(workout)
+                let outcome = PersonalRecordStore.shared.evaluateReward(for: workout, newPRTypes: newPRTypes)
+                assert(outcome.unlockedBadges.contains {
+                    if case let .personalRecord(.fastestPace, value) = $0.kind { return value == 282 }
+                    return false
+                })
+                insights.insert(contentsOf: [
+                    HealthInsight(
+                        type: .workoutPR,
+                        title: "New Badge Unlocked",
+                        body: "Running personal record badges unlocked.",
+                        severity: .celebration,
+                        date: referenceDate,
+                        route: NotificationRoute(
+                            destination: .activityPersonalRecords,
+                            workoutID: nil,
+                            badgeAwards: outcome.unlockedBadges
+                        )
+                    ),
+                    HealthInsight(
+                        type: .workoutPR,
+                        title: "Legacy Personal Records Fixture",
+                        body: "Open the existing Personal Records destination.",
+                        severity: .celebration,
+                        date: referenceDate.addingTimeInterval(-1),
+                        route: .activityPersonalRecords
+                    )
+                ], at: 0)
+            }
             if ProcessInfo.processInfo.arguments.contains("--ui-design-map-notification-details") {
                 insights.insert(contentsOf: [
                     HealthInsight(

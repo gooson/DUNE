@@ -1,0 +1,113 @@
+@preconcurrency import XCTest
+
+@MainActor
+final class NotificationBadgeRevealUITests: SeededUITestBaseCase {
+    override var uiScenario: LaunchScenario? { .notificationRoutingSeeded }
+
+    override var additionalLaunchArguments: [String] {
+        [
+            "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+            "--ui-notification-badge-reveal-fixture",
+            "--ui-test-theme", "crimsonWake", "--ui-test-style", "dark"
+        ]
+    }
+
+    func testSeededRunningBadgeRevealReplayAndRecordsAction() {
+        openNotifications()
+        openRow("New Badge Unlocked")
+
+        let title = element("notification-badge-reveal-title")
+        XCTAssertTrue(title.waitForExistence(timeout: 10), "Badge notification should open the reveal")
+        XCTAssertTrue(title.label.contains("Badge"))
+        let badgeName = element("notification-badge-reveal-name")
+        let badgeValue = element("notification-badge-reveal-value")
+        XCTAssertTrue(badgeName.waitForExistence(timeout: 5))
+        XCTAssertTrue(badgeValue.waitForExistence(timeout: 5))
+
+        // The evaluator can unlock a milestone and several PRs together. Find
+        // the exact pace award instead of relying on the award sort order.
+        var foundPace = badgeName.label.contains("Fastest Pace")
+        for _ in 0..<6 where !foundPace {
+            let next = app.buttons["notification-badge-reveal-next"].firstMatch
+            XCTAssertTrue(next.waitForExistence(timeout: 3) && next.isEnabled)
+            next.tap()
+            foundPace = badgeName.label.contains("Fastest Pace")
+        }
+        XCTAssertTrue(foundPace, "The reveal should include the running fastest-pace award")
+        XCTAssertTrue(badgeValue.label.contains("4'42"), "282 seconds per km should display as 4'42\" /km")
+        addScreenshotAttachment(named: "T16-badge-reveal")
+        VisualAudit.capture("T16-badge-reveal")
+
+        let replay = app.buttons["notification-badge-reveal-replay"].firstMatch
+        XCTAssertTrue(replay.waitForExistence(timeout: 3))
+        replay.tap()
+        XCTAssertTrue(badgeName.waitForExistence(timeout: 5), "Replay should keep the reveal open")
+
+        let close = app.buttons["notification-badge-reveal-close"].firstMatch
+        XCTAssertTrue(close.waitForExistence(timeout: 3))
+        close.tap()
+        XCTAssertTrue(element(AXID.notificationHubScreen).waitForExistence(timeout: 5),
+                      "Close should return to the notification inbox")
+        XCTAssertTrue(title.waitForNonExistence(timeout: 5))
+
+        openRow("New Badge Unlocked")
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        let records = app.buttons["notification-badge-reveal-records"].firstMatch
+        XCTAssertTrue(records.waitForExistence(timeout: 3))
+        records.tap()
+        XCTAssertTrue(element("activity-personal-records-detail-screen").waitForExistence(timeout: 10),
+                      "Records action should open the existing Personal Records screen")
+        addScreenshotAttachment(named: "T16-badge-record")
+        VisualAudit.capture("T16-badge-record")
+    }
+
+    func testMultipleAwardsNavigateBothDirections() {
+        openNotifications()
+        openRow("New Badge Unlocked")
+
+        let name = element("notification-badge-reveal-name")
+        XCTAssertTrue(name.waitForExistence(timeout: 10))
+        let first = name.label
+        let next = app.buttons["notification-badge-reveal-next"].firstMatch
+        XCTAssertTrue(next.waitForExistence(timeout: 3) && next.isEnabled)
+        next.tap()
+        XCTAssertNotEqual(name.label, first, "Next should show a different earned badge")
+
+        let previous = app.buttons["notification-badge-reveal-previous"].firstMatch
+        XCTAssertTrue(previous.waitForExistence(timeout: 3) && previous.isEnabled)
+        previous.tap()
+        XCTAssertEqual(name.label, first, "Previous should return to the first earned badge")
+    }
+
+    func testLegacyPersonalRecordsRouteSkipsReveal() {
+        openNotifications()
+        openRow("Legacy Personal Records Fixture")
+
+        XCTAssertTrue(element("activity-personal-records-detail-screen").waitForExistence(timeout: 10))
+        XCTAssertFalse(element("notification-badge-reveal-title").exists,
+                       "An older notification without award snapshots should use its existing route")
+    }
+
+    private func element(_ identifier: String) -> XCUIElement {
+        app.descendants(matching: .any)[identifier].firstMatch
+    }
+
+    private func openNotifications() {
+        navigateToDashboard()
+        let briefingDismiss = app.buttons[AXID.dashboardMorningBriefingDismiss].firstMatch
+        if briefingDismiss.waitForExistence(timeout: 2) { briefingDismiss.tap() }
+        let bell = app.buttons[AXID.dashboardToolbarNotifications].firstMatch
+        XCTAssertTrue(bell.waitForExistence(timeout: 10))
+        bell.tap()
+        XCTAssertTrue(element(AXID.notificationHubScreen).waitForExistence(timeout: 8))
+    }
+
+    private func openRow(_ title: String) {
+        let row = app.staticTexts[title].firstMatch
+        let inbox = element(AXID.notificationHubScreen)
+        for _ in 0..<12 where !row.exists || !row.isHittable { inbox.swipeUp() }
+        XCTAssertTrue(row.waitForExistence(timeout: 5) && row.isHittable,
+                      "Seeded notification row should be visible: \(title)")
+        row.tap()
+    }
+}
