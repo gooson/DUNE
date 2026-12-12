@@ -28,10 +28,8 @@ final class ActivityViewModel {
     private(set) var recommendationContext: WorkoutRecommendationContext
 
     // New data for redesigned Activity tab
-    enum ReadinessEvidenceState { case sufficient, partial, none }
     var trainingReadiness: TrainingReadiness?
-    private(set) var readinessEvidenceState: ReadinessEvidenceState = .none
-    private(set) var readinessAvailableSources: [String] = []
+    private(set) var readinessRecordProgress: CalculateTrainingReadinessUseCase.RecordProgress?
     private(set) var readinessHistory: [WeeklyHeroTrendPoint] = []
     private(set) var readinessSleepAvailable = false
     private(set) var readinessRecoveryAvailable = false
@@ -757,7 +755,7 @@ final class ActivityViewModel {
         ]
     }
 
-    func loadActivityData(records: [ExerciseRecord] = []) async {
+    func loadActivityData(records: [ExerciseRecord] = [], canReadHealth: Bool = true) async {
         let sourceReadStartedAt = Date()
         let sourceCalendar = Calendar.current
         let requestID = beginLoadRequest()
@@ -775,27 +773,32 @@ final class ActivityViewModel {
         // hide a newer in-flight refresh.
         defer { finishLoadRequest(requestID) }
 
+        let supportsHealthKit = healthKitManager.isAvailable
+        let canFetchSharedSnapshot = canReadHealth || !supportsHealthKit
         #if DEBUG
-        // Keep the recorded-volume UI regression independent of device HealthKit data.
-        let healthKitAvailable = healthKitManager.isAvailable
-            && UITestSeedScenario.current() != .fatigueRegression
+        // Keep seeded readiness and recorded-volume fixtures independent of device HealthKit data.
+        let usesReadinessProgressFixture = ProcessInfo.processInfo.arguments.contains("--ui-readiness-record-progress")
+        let canQueryHealthKit = supportsHealthKit && canReadHealth
+            && UITestSeedScenario.current() != .fatigueRegression && !usesReadinessProgressFixture
         #else
-        let healthKitAvailable = healthKitManager.isAvailable
+        let canQueryHealthKit = supportsHealthKit && canReadHealth
         #endif
-        isMirroredReadOnlyMode = !healthKitAvailable
-        async let sharedSnapshotTask: SharedHealthSnapshot? = sharedHealthDataService?.fetchSnapshot()
+        isMirroredReadOnlyMode = !supportsHealthKit
+        async let sharedSnapshotTask: SharedHealthSnapshot? = canFetchSharedSnapshot
+            ? sharedHealthDataService?.fetchSnapshot()
+            : nil
 
         // Independent queries start immediately while the shared snapshot resolves.
-        async let exerciseTask = safeExerciseFetch(canQueryHealthKit: healthKitAvailable)
-        async let stepsTask = safeStepsFetch(canQueryHealthKit: healthKitAvailable)
-        async let workoutsTask = safeWorkoutsFetch(canQueryHealthKit: healthKitAvailable)
+        async let exerciseTask = safeExerciseFetch(canQueryHealthKit: canQueryHealthKit)
+        async let stepsTask = safeStepsFetch(canQueryHealthKit: canQueryHealthKit)
+        async let workoutsTask = safeWorkoutsFetch(canQueryHealthKit: canQueryHealthKit)
         async let mixWorkoutsTask = safeExerciseMixWorkoutsFetch(
-            canQueryHealthKit: healthKitAvailable, reference: sourceReadStartedAt, calendar: sourceCalendar
+            canQueryHealthKit: canQueryHealthKit, reference: sourceReadStartedAt, calendar: sourceCalendar
         )
         let sharedSnapshot = await sharedSnapshotTask
-        async let sleepTask = safeSleepFetch(snapshot: sharedSnapshot, canQueryHealthKit: healthKitAvailable)
-        async let readinessTask = safeReadinessFetch(snapshot: sharedSnapshot, canQueryHealthKit: healthKitAvailable)
-        async let sleepDailyTask = safeSleepDailyFetch(snapshot: sharedSnapshot, canQueryHealthKit: healthKitAvailable)
+        async let sleepTask = safeSleepFetch(snapshot: sharedSnapshot, canQueryHealthKit: canQueryHealthKit)
+        async let readinessTask = safeReadinessFetch(snapshot: sharedSnapshot, canQueryHealthKit: canQueryHealthKit)
+        async let sleepDailyTask = safeSleepDailyFetch(snapshot: sharedSnapshot, canQueryHealthKit: canQueryHealthKit)
         let mixWorkoutsResult = await mixWorkoutsTask
         let mixStart = sourceCalendar.date(
             byAdding: .day, value: -27, to: sourceCalendar.startOfDay(for: sourceReadStartedAt)
@@ -805,7 +808,7 @@ final class ActivityViewModel {
             snapshot: sharedSnapshot,
             workouts: mixWorkouts,
             workoutFetchFailed: mixWorkoutsResult.didFail,
-            canQueryHealthKit: healthKitAvailable
+            canQueryHealthKit: canQueryHealthKit
         )
 
         let (exerciseResult, stepsResult, workoutsResult, loadResult, sleepOutcome, readinessResult, sleepDailyResult) = await (
@@ -861,7 +864,7 @@ final class ActivityViewModel {
         )
 
         // Report partial failures (Correction #25)
-        if healthKitAvailable {
+        if canQueryHealthKit {
             let failedCount = [
                 exerciseResult.weeklyData.isEmpty && exerciseResult.todayMetric == nil,
                 stepsResult.weeklyData.isEmpty && stepsResult.todayMetric == nil,
@@ -892,33 +895,23 @@ final class ActivityViewModel {
             sleep: readinessSleep,
             fatigueStates: fatigueStates
         )
-        trainingReadiness = readinessUseCase.execute(input: readinessInput)
-        let hasValidHRV = readinessResult.hrvSamples.contains { $0.value > 0 && $0.value <= 500 && $0.value.isFinite }
-        let hasValidRHR = readinessResult.restingHeartRate.map { (20...300).contains($0.value) && $0.value.isFinite } ?? false
-        let hasValidSleep = readinessSleep.map { $0.totalSleepMinutes > 0 && $0.totalSleepMinutes <= 1440 } ?? false
-        let hasRecovery = fatigueStates.contains { $0.lastTrainedDate != nil }
-        readinessAvailableSources = [
-            hasValidHRV ? String(localized: "HRV") : nil,
-            hasValidRHR ? String(localized: "Resting Heart Rate") : nil,
-            hasValidSleep ? String(localized: "Sleep") : nil,
-            hasRecovery ? String(localized: "Recovery") : nil
-        ].compactMap { $0 }
-        if trainingReadiness != nil {
-            readinessEvidenceState = .sufficient
-        } else {
-            readinessEvidenceState = readinessAvailableSources.isEmpty ? .none : .partial
+        let readinessEvaluation = readinessUseCase.evaluate(input: readinessInput)
+        let hasConclusiveReadiness = readinessResult.isConclusive && sleepOutcome.isConclusive
+        trainingReadiness = readinessEvaluation.readiness
+        readinessRecordProgress = hasConclusiveReadiness ? readinessEvaluation.progress : nil
+        readinessSleepAvailable = readinessEvaluation.progress.hasRecentSleep
+        readinessRecoveryAvailable = readinessEvaluation.progress.hasWorkout
+        if trainingReadiness != nil || hasConclusiveReadiness {
+            WidgetDataWriter.writeReadinessScore(trainingReadiness, sourceReadStartedAt: sourceReadStartedAt)
         }
         dailyLoadRecovery = nil
         if let readiness = trainingReadiness, let readinessSleep,
-           readiness.measurementDates != nil, !readiness.isCalibrating, hasValidSleep {
+           readiness.measurementDates != nil, !readiness.isCalibrating, readinessEvaluation.progress.hasRecentSleep {
             dailyLoadRecovery = .init(
                 score: readiness.score, evaluatedAt: readiness.evaluationDate,
                 sleepMinutes: readinessSleep.totalSleepMinutes, sleepDate: readinessSleep.date
             )
         }
-        readinessSleepAvailable = hasValidSleep
-        readinessRecoveryAvailable = hasRecovery
-        WidgetDataWriter.writeReadinessScore(trainingReadiness, sourceReadStartedAt: sourceReadStartedAt)
 
         // Persist hourly score snapshot for sparkline tracking
         if let service = scoreRefreshService, let readiness = trainingReadiness {
@@ -928,8 +921,7 @@ final class ActivityViewModel {
                 readinessScore: readiness.score
             )
             await service.loadTodaySparklines()
-        } else if readinessResult.isConclusive && sleepOutcome.isConclusive,
-                  let service = scoreRefreshService {
+        } else if hasConclusiveReadiness, let service = scoreRefreshService {
             await service.invalidateCurrentReadinessSnapshot()
         }
         readinessSparkline = scoreRefreshService?.readinessSparkline ?? .empty
