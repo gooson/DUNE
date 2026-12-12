@@ -57,6 +57,81 @@ class PipelineTests(unittest.TestCase):
         key = hashlib.sha256(ident.encode()).hexdigest()[:24]
         return json.loads((self.root / ".codex-checks" / "pipeline" / f"check-{key}.json").read_text())
 
+    def test_follow_waits_on_one_attempt_and_leaves_receipts_intact(self):
+        self.prepare_lock_fixture()
+        release = self.store / "release-fixture"
+        command = [sys.executable, "scripts/lib/simulator-test-lock.py", str(self.root), "--",
+                   sys.executable, "-c", "import time,sys; from pathlib import Path\n"
+                   "while not Path(sys.argv[1]).exists(): time.sleep(.02)\nraise SystemExit(7)",
+                   str(release)]
+        env = {**os.environ, "DUNE_SIM_TEST_LOCK_WAIT_SECONDS": "0"}
+        args = self.verify_args(command=command)
+        args[args.index("--"):args.index("--")] = ["--timeout", "10"]
+        with subprocess.Popen([sys.executable, "scripts/codex-pipeline.py", *args],
+                              cwd=self.root, env=env, stdout=subprocess.DEVNULL,
+                              stderr=subprocess.DEVNULL) as runner:
+            deadline = time.monotonic() + 5
+            while not any(json.loads(path.read_text())["stage"] == "runner-starting"
+                          for path in self.store.glob("lock-*.json")):
+                if time.monotonic() >= deadline:
+                    self.fail("runner did not publish lock status")
+                time.sleep(.02)
+            observer_timeout = self.cli("follow", "unit", "--timeout", "0.1")
+            self.assertEqual(observer_timeout.returncode, 124)
+            self.assertEqual(self.state()["attempts"][-1]["status"], "running")
+            with subprocess.Popen([sys.executable, "scripts/codex-pipeline.py", "follow", "unit", "--timeout", "5"],
+                                  cwd=self.root, text=True, stdout=subprocess.PIPE,
+                                  stderr=subprocess.PIPE) as observer:
+                first = json.loads(observer.stdout.readline())
+                release.touch()
+                stdout, stderr = observer.communicate(timeout=6)
+            self.assertEqual(runner.wait(timeout=5), 1)
+        self.assertEqual(observer.returncode, 1, stderr)
+        last = json.loads(stdout)
+        self.assertEqual(first["status"], "running")
+        self.assertEqual(first["simulator_lock"]["stage"], "runner-starting")
+        self.assertEqual(last["log"], first["log"])
+        self.assertEqual(last["status"], "failed")
+        self.assertEqual(last["exit_code"], 7)
+        self.assertEqual(self.cli("report").returncode, 0)
+
+    def test_follow_can_read_terminal_success(self):
+        result = self.cli(*self.verify_args())
+        self.assertEqual(result.returncode, 0, result.stderr)
+        follow = self.cli("follow", "unit", "--timeout", "1")
+        self.assertEqual(follow.returncode, 0, follow.stderr)
+        self.assertEqual(json.loads(follow.stdout)["status"], "success")
+
+    def test_follow_can_pin_attempt_across_later_run(self):
+        first = self.cli(*self.verify_args())
+        original = self.state()["attempts"][0]["log"]
+        self.assertIn(f"started: unit; log: {original}", first.stdout)
+        later = self.cli(*self.verify_args(context="new input",
+                         command=[sys.executable, "-c", "raise SystemExit(7)"]))
+        self.assertEqual(later.returncode, 1, later.stderr)
+        latest = self.cli("follow", "unit")
+        pinned = self.cli("follow", "unit", "--attempt", original)
+        self.assertEqual(json.loads(latest.stdout)["status"], "failed")
+        self.assertEqual(pinned.returncode, 0, pinned.stderr)
+        self.assertEqual(json.loads(pinned.stdout)["log"], original)
+        missing = self.cli("follow", "unit", "--attempt", original.rsplit("-", 1)[0] + "-" + "0" * 32 + ".log")
+        self.assertIn("attempt disappeared", missing.stderr)
+
+    def test_disconnected_start_output_does_not_leave_a_running_attempt(self):
+        reader, writer = os.pipe()
+        os.close(reader)
+        try:
+            result = subprocess.run([sys.executable, "scripts/codex-pipeline.py", *self.verify_args()],
+                                    cwd=self.root, stdout=writer, stderr=subprocess.PIPE, timeout=5)
+        finally:
+            os.close(writer)
+        self.assertNotEqual(result.returncode, 0)
+        attempt = self.state()["attempts"][-1]
+        self.assertEqual(attempt["status"], "failed")
+        self.assertNotIn("child_pgid", attempt)
+        next_check = self.cli(*self.verify_args(ident="fresh"))
+        self.assertEqual(next_check.returncode, 0, next_check.stderr)
+
     def test_run_rejects_invalid_existing_check_history_before_launch(self):
         initial = self.cli(*self.verify_args())
         self.assertEqual(initial.returncode, 0, initial.stderr)
@@ -160,13 +235,13 @@ class PipelineTests(unittest.TestCase):
             path.unlink(missing_ok=True)
             worktree_path.unlink(missing_ok=True)
 
-    def archived_lock_attempt(self, number=1):
+    def archived_lock_attempt(self, number=1, scope="repository"):
         # Synthetic archived receipt, with the same strict shape as the real
         # busy-lock fixture. Negative tests vary one independently checked field.
         p = self.pipeline
         fingerprint = p.CHECK.fingerprint(self.root, True)
         log = f"check-{p.key_for('unit')}-{number:032x}.log"
-        output = b"Simulator test lock: repository simulator test lock remained busy for 0s\n"
+        output = f"Simulator test lock: {scope} simulator test lock remained busy for 0s\n".encode()
         (self.store / log).write_bytes(output)
         return {"status": "failed", "exit_code": 2, "command": self.lock_command,
                 "context": "fixture", "scope": "unit", "content_only": True,
@@ -364,10 +439,11 @@ class PipelineTests(unittest.TestCase):
         failures = [self.archived_lock_attempt(1), self.archived_lock_attempt(2)]
         for failure in failures:
             failure["exit_code"] = 124
-        deferred = self.archived_lock_attempt(3)
+        deferred = self.archived_lock_attempt(3, scope="parallel slot")
         self.save_lock_history([*failures, deferred])
         self.write_lock_audit(deferred)
-        self.classify_lock()
+        classified = self.classify_lock()
+        self.assertIn("deferred (operator-attested", classified.stdout, classified.stderr)
         result = self.busy_lock_run(context="changed", retry=True)
         self.assertIn("retry limit reached", result.stderr)
         self.assertEqual(self.state()["attempts"], [*failures, deferred])
@@ -414,6 +490,11 @@ class PipelineTests(unittest.TestCase):
         result = self.classify_lock()
         self.assertEqual(result.returncode, 1)
         self.assertIn("deferred (operator-attested", result.stdout, result.stderr)
+        incompatible = self.archived_lock_attempt(2, scope="parallel slot")
+        self.save_lock_history([incompatible])
+        self.write_lock_audit(incompatible)
+        self.assertIn("source predates the parallel slot pool", self.classify_lock().stderr)
+        self.assertNotIn("lock_deferrals", self.state())
 
     def test_unknown_historical_source_is_rejected_even_if_current_source_is_reviewed(self):
         self.prepare_lock_fixture()
