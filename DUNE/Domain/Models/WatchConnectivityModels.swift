@@ -1,5 +1,40 @@
 import Foundation
 
+/// Transient running feedback for the phone currently playing audio into headphones.
+struct WatchRunningVoiceCue: Codable, Sendable {
+    static let messageKey = "runningVoiceCue"
+    static let cancelKey = "cancelRunningVoiceCue"
+    static let acceptedKey = "runningVoiceCueAccepted"
+    static let lifetime: TimeInterval = 4
+    private static let clockSkewAllowance: TimeInterval = 1
+    static let cancellationLifetime = lifetime + clockSkewAllowance
+
+    let id: UUID
+    let text: String
+    let language: String
+    let volume: Float
+    let sentAt: Date
+
+    func canPlay(at now: Date) -> Bool {
+        let age = now.timeIntervalSince(sentAt)
+        return (-Self.clockSkewAllowance...Self.lifetime).contains(age) && !text.isEmpty && text.utf8.count <= 512
+            && ["en-US", "ko-KR", "ja-JP"].contains(language) && volume > 0 && volume <= 1
+    }
+}
+
+struct WatchRunningVoiceCancellations {
+    private var expirations: [UUID: Date] = [:]
+
+    mutating func record(_ id: UUID, at now: Date) {
+        expirations = expirations.filter { $0.value > now }
+        expirations[id] = now.addingTimeInterval(WatchRunningVoiceCue.cancellationLifetime)
+    }
+
+    func contains(_ id: UUID, at now: Date) -> Bool {
+        expirations[id].map { $0 > now } ?? false
+    }
+}
+
 /// Workout state sent from iPhone to Watch for live session UI.
 struct WatchWorkoutState: Codable, Sendable {
     let exerciseName: String

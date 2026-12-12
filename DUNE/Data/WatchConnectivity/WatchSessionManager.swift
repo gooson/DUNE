@@ -1,7 +1,8 @@
+import AVFoundation
 import Foundation
-@preconcurrency import WatchConnectivity
 import Observation
 import SwiftData
+@preconcurrency import WatchConnectivity
 
 /// Manages WatchConnectivity session for syncing workout data with Apple Watch
 @Observable
@@ -32,6 +33,9 @@ final class WatchSessionManager: NSObject {
     /// Terminal state is independent of HealthKit mirroring and record synchronization.
     var onWorkoutEnded: ((WatchWorkoutSnapshot) -> Void)?
     private var workoutLifecycleOrdering = WatchWorkoutLifecycleOrdering()
+    @ObservationIgnored private lazy var runningVoiceSpeaker = AVRunningVoiceSpeaker()
+    @ObservationIgnored private var playingRunningVoiceID: UUID?
+    @ObservationIgnored private var runningVoiceCancellations = WatchRunningVoiceCancellations()
 
     /// Serializes delegate message handling — cancel-before-spawn
     /// Last template snapshot pushed to Watch (used to respond to pull-requests).
@@ -59,6 +63,27 @@ final class WatchSessionManager: NSObject {
         let session = WCSession.default
         session.delegate = self
         session.activate()
+    }
+
+    private func playRunningVoice(_ cue: WatchRunningVoiceCue, onFinish: @escaping @MainActor () -> Void) -> Bool {
+        let now = Date()
+        guard !runningVoiceCancellations.contains(cue.id, at: now),
+              playingRunningVoiceID == nil, cue.canPlay(at: now),
+              AVAudioSession.sharedInstance().isOtherAudioPlaying else { return false }
+        let started = runningVoiceSpeaker.play(
+            cue.text, language: cue.language, volume: cue.volume, requiresHeadphones: true
+        ) { [weak self] in
+            self?.playingRunningVoiceID = nil
+            onFinish()
+        }
+        if started { playingRunningVoiceID = cue.id }
+        return started
+    }
+
+    private func cancelRunningVoice(_ id: UUID) {
+        runningVoiceCancellations.record(id, at: Date())
+        guard playingRunningVoiceID == id else { return }
+        runningVoiceSpeaker.stop(notifyCompletion: true)
     }
 
     /// Full snapshots are independently mergeable; data delivery survives disconnection.
@@ -538,6 +563,10 @@ extension WatchSessionManager: WCSessionDelegate {
     }
 
     nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
+        if let value = message[WatchRunningVoiceCue.cancelKey] as? String, let id = UUID(uuidString: value) {
+            Task { @MainActor in cancelRunningVoice(id) }
+            return
+        }
         let messageCopy = ParsedWatchIncomingMessage(from: message)
         Task { @MainActor in
             handleDecodedMessage(messageCopy)
@@ -547,8 +576,18 @@ extension WatchSessionManager: WCSessionDelegate {
     nonisolated func session(
         _ session: WCSession,
         didReceiveMessage message: [String: Any],
-        replyHandler: @escaping ([String: Any]) -> Void
+        replyHandler: @escaping @Sendable ([String: Any]) -> Void
     ) {
+        if let data = message[WatchRunningVoiceCue.messageKey] as? Data {
+            let cue = data.count <= 2_048 ? try? JSONDecoder().decode(WatchRunningVoiceCue.self, from: data) : nil
+            Task { @MainActor in
+                if let cue, playRunningVoice(cue, onFinish: {
+                    replyHandler([WatchRunningVoiceCue.acceptedKey: true])
+                }) { return }
+                replyHandler([WatchRunningVoiceCue.acceptedKey: false])
+            }
+            return
+        }
         let messageCopy = ParsedWatchIncomingMessage(from: message)
         replyHandler(["status": "received"])
         Task { @MainActor in

@@ -151,6 +151,46 @@ struct RunningVoiceFeedbackTests {
         #expect(feedback.message(for: .tooSlow) == "Speed up. You are slower than your target pace.")
     }
 
+    @Test("A kilometer uses the distance speaker while workout events stay local")
+    func kilometerUsesDistanceSpeaker() {
+        let (feedback, speaker) = makeFeedback()
+        feedback.announce(event: .started)
+        speaker.finish()
+        feedback.processProgress(distanceMeters: 990, activeElapsed: 297)
+        #expect(speaker.distanceMessages.isEmpty)
+        feedback.processProgress(distanceMeters: 1_010, activeElapsed: 303)
+        #expect(speaker.distanceMessages == [
+            "Split 1,000 meters. Time 5 minutes 0 seconds. Pace 5 minutes 0 seconds per kilometer."
+        ])
+    }
+
+    @Test("Expired, future-dated, and muted cues cannot be played on the phone",
+          arguments: [(0.0, Float(1), true), (5.0, 1, false), (-2.0, 1, false), (0.0, 0, false)])
+    func phoneCueEligibility(age: TimeInterval, volume: Float, shouldPlay: Bool) throws {
+        let sentAt = Date(timeIntervalSince1970: 1_000)
+        let cue = WatchRunningVoiceCue(
+            id: UUID(), text: "Split 1,000 meters.", language: "en-US", volume: volume, sentAt: sentAt
+        )
+        let received = try JSONDecoder().decode(WatchRunningVoiceCue.self, from: JSONEncoder().encode(cue))
+        #expect(received.id == cue.id)
+        #expect(received.canPlay(at: sentAt.addingTimeInterval(age)) == shouldPlay)
+    }
+
+    @Test("A later cancellation does not allow an older cancelled request to replay")
+    func keepsOverlappingPhoneCueCancellations() {
+        let now = Date(timeIntervalSince1970: 1_000)
+        let first = UUID()
+        let second = UUID()
+        var cancellations = WatchRunningVoiceCancellations()
+        cancellations.record(first, at: now)
+        cancellations.record(second, at: now.addingTimeInterval(2))
+
+        #expect(cancellations.contains(first, at: now.addingTimeInterval(3)))
+        #expect(cancellations.contains(second, at: now.addingTimeInterval(3)))
+        #expect(!cancellations.contains(first, at: now.addingTimeInterval(6)))
+        #expect(cancellations.contains(second, at: now.addingTimeInterval(6)))
+    }
+
     @Test("Audible feedback restarts pace readiness without losing split progress", arguments: [false, true])
     func unmutingRestartsPaceAlerts(useVolume: Bool) {
         let (feedback, speaker) = makeFeedback()
@@ -181,6 +221,7 @@ struct RunningVoiceFeedbackTests {
 @MainActor
 private final class MockRunningVoiceSpeaker: RunningVoiceSpeaking {
     var messages: [String] = []
+    var distanceMessages: [String] = []
     var volumes: [Float] = []
     var stopCount = 0
     private var completion: (@MainActor () -> Void)?
@@ -189,6 +230,11 @@ private final class MockRunningVoiceSpeaker: RunningVoiceSpeaking {
         messages.append(text)
         volumes.append(volume)
         completion = onFinish
+    }
+
+    func speakDistance(_ text: String, language: String, volume: Float, onFinish: @escaping @MainActor () -> Void) {
+        distanceMessages.append(text)
+        speak(text, language: language, volume: volume, onFinish: onFinish)
     }
 
     func stop() {

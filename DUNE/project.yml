@@ -147,6 +147,8 @@ targets:
         group: Shared
       - path: ../Shared/WatchWorkoutSnapshot.swift
         group: Shared
+      - path: ../Shared/AVRunningVoiceSpeaker.swift
+        group: Shared
       # Shared Widget Data
       - path: ../Shared/WorkoutLiveActivityPreferences.swift
         group: Shared
@@ -208,6 +210,8 @@ targets:
     type: application
     platform: watchOS
     sources:
+      - path: ../Shared/AVRunningVoiceSpeaker.swift
+        group: Shared
       - path: ../Shared/PersistentStoreRecoveryView.swift
       - path: ../Shared/TreadmillInclineViews.swift
       - path: ../DUNEWatch
@@ -331,11 +335,8 @@ targets:
     sources:
       - path: ../DUNEWidget
       - path: Domain/Models/WorkoutPlanAdjustment.swift
-        group: DUNE/Domain/Models
       - path: Domain/Models/WorkoutMenuRoutine.swift
-        group: DUNE/Domain/Models
       - path: Domain/Models/WeeklyWorkoutPlan.swift
-        group: DUNE/Domain/Models
       - path: ../Shared/Resources/Localizable.xcstrings
         group: Shared
       # Shared Colors
