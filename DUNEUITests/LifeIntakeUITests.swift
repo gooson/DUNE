@@ -82,7 +82,7 @@ final class LifeIntakeUITests: UITestBaseCase {
         addScreenshotAttachment(named: "life-design-map-intake-undone")
     }
 
-    func testDeleteFromHistorySheetAndRestore() {
+    func testCancelDeletionThenConfirmAndRestoreIntake() {
         openIntake()
         reveal("life-intake-add").tap()
         XCTAssertTrue(app.fillTextInput("life-intake-amount", with: "250"))
@@ -100,10 +100,15 @@ final class LifeIntakeUITests: UITestBaseCase {
         let confirmation = app.alerts.firstMatch
         XCTAssertTrue(confirmation.waitForExistence(timeout: 5))
         addScreenshotAttachment(named: "life-design-map-intake-delete")
+        confirmation.buttons["Cancel"].tap()
+        XCTAssertTrue(delete.waitForExistence(timeout: 5),
+                      "Cancel should keep the entry open for editing")
+        delete.tap()
+        XCTAssertTrue(confirmation.waitForExistence(timeout: 5))
         confirmation.buttons["Delete intake"].tap()
         XCTAssertTrue(element("life-intake-history-list").waitForExistence(timeout: 5))
         XCTAssertFalse(row.exists)
-        element("life-intake-undo").tap()
+        reveal("life-intake-undo").tap()
         XCTAssertTrue(row.waitForExistence(timeout: 5))
     }
 
