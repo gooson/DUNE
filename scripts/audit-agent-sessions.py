@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -22,12 +23,20 @@ from typing import Any, Iterator
 
 
 FIELDS = ("input", "cached", "cache_write", "output", "reasoning", "total", "uncached")
+DIMENSIONS = ("provider", "model", "project", "role", "effort")
 LARGE_OUTPUT_CHARS = 20_000
 TRUNCATION_MARKERS = ("truncated", "output limit", "chars truncated")
 FRACTIONAL_TIMESTAMP = re.compile(
     r"([0-9]{4}-[0-9]{2}-[0-9]{2}[T ][0-9]{2}:[0-9]{2}:[0-9]{2})"
     r"\.([0-9]+)([+-].+)"
 )
+ROLLOUT_ID = re.compile(r"^rollout-.+?([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})\.jsonl(?:\.zst)?$")
+WRAPPED_PROCESS_WAIT = re.compile(
+    r"\s*(?:// @exec:[^\n]*\n\s*)?(?:text\(|const (\w+)\s*=\s*)?"
+    r"await tools\.write_stdin\((\{[^{}]*\})\)"
+    r"(?:\)|\s*;\s*text\(\1(?:\.output)?\))?\s*;?\s*"
+)
+ESCALATION_SIGNAL = re.compile(r"""(?<![\w.])sandbox_permissions["']?\s*:\s*["']require_escalated["']""")
 
 
 def timestamp(value: Any) -> datetime | None:
@@ -52,6 +61,19 @@ def timestamp(value: Any) -> datetime | None:
 
 def number(value: Any) -> int:
     return value if isinstance(value, int) and not isinstance(value, bool) and value >= 0 else 0
+
+
+def identifier(value: Any) -> str | None:
+    return value if isinstance(value, str) and value else None
+
+
+def dict_payload(value: Any) -> dict[str, Any]:
+    if isinstance(value, str):
+        try:
+            value = json.loads(value)
+        except ValueError:
+            return {}
+    return value if isinstance(value, dict) else {}
 
 
 def codex_usage(raw: dict[str, Any]) -> dict[str, int]:
@@ -133,8 +155,8 @@ def jsonl_lines(path: Path) -> Iterator[tuple[int, str]]:
 def session_row(provider: str, path: Path) -> dict[str, Any]:
     return {"provider": provider, "session_id": path.stem.replace(".jsonl", ""),
             "source": str(path), "first_line": None, "model": "unknown", "project": "unknown",
-            "role": "unknown", "tokens": blank_usage(), "events": Counter(),
-            "usage_breakdown": {dimension: {} for dimension in ("provider", "model", "project", "role")},
+            "role": "unknown", "effort": "unknown", "tokens": blank_usage(), "events": Counter(),
+            "usage_breakdown": {dimension: {} for dimension in DIMENSIONS},
             "tool_calls": Counter(), "tool_output_proxy": {"count": 0, "bytes": 0,
             "large_count": 0, "truncation_marker_count": 0}, "usage_records": 0}
 
@@ -152,6 +174,63 @@ def in_window(when: datetime | None, start: datetime, end: datetime) -> bool:
     return when is not None and start <= when < end
 
 
+def wait_target(name: str, args: Any) -> tuple[str, str] | None:
+    if name == "exec" and isinstance(args, str):
+        wrapper = WRAPPED_PROCESS_WAIT.fullmatch(args)
+        if not wrapper:
+            return None
+        name = "write_stdin"
+        args = re.sub(r'([{,]\s*)(session_id|chars|yield_time_ms|max_output_tokens)\s*:', r'\1"\2":', wrapper[2])
+    values = dict_payload(args)
+    if name == "wait" and not values.get("terminate"):
+        cell_id = identifier(values.get("cell_id"))
+        return ("cell", cell_id) if cell_id else None
+    if name == "write_stdin" and values.get("chars", "") == "":
+        process_id = number(values.get("session_id"))
+        return ("process", str(process_id)) if process_id else None
+    return None
+
+
+def wait_observation(value: Any, target: tuple[str, str]) -> tuple[str, bytes | None]:
+    kind, target_id = target
+    if isinstance(value, list):
+        if not value or not all(isinstance(block, dict) and isinstance(block.get("text"), str) for block in value):
+            return "unknown", None
+        header = value[0]["text"].partition("\n")[0]
+        if kind == "process" and len(value) == 2 and header.startswith("Script completed"):
+            value = value[1]["text"]
+        else:
+            value = "\n".join(block["text"] for block in value)
+    if not isinstance(value, str):
+        return "unknown", None
+    header, _, rest = value.partition("\n")
+    if header.startswith("Script failed"):
+        return "failed", None
+    if header.startswith("Script timed out"):
+        return "timeout", None
+    if kind == "cell":
+        if header.startswith("Script completed"):
+            return "completed", None
+        if header != f"Script running with cell ID {target_id}":
+            return "unknown", None
+        rest = re.sub(r"^Wall time: [0-9.]+ seconds\n", "", rest, count=1)
+    else:
+        result = dict_payload(value)
+        process_id = result.get("session_id")
+        if process_id is not None and str(process_id) != target_id:
+            return "unknown", None
+        code = result.get("exit_code")
+        if isinstance(code, int) and not isinstance(code, bool):
+            if code == 124:
+                return "timeout", None
+            return ("completed" if code == 0 else "failed"), None
+        if str(process_id) != target_id or code is not None or "output" not in result:
+            return "unknown", None
+        rest = json.dumps({k: v for k, v in result.items() if k not in {"wall_time_seconds", "chunk_id"}},
+                          sort_keys=True)
+    return "running", hashlib.sha256(rest.encode("utf-8")).digest()
+
+
 def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -> dict[str, Any]:
     paths = [("codex", p) for folder in (codex_root / "sessions", codex_root / "archived_sessions")
              if folder.exists() for p in folder.rglob("*.jsonl*") if p.name.endswith((".jsonl", ".jsonl.zst"))]
@@ -163,7 +242,8 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                                 "events_without_timestamp": 0, "usage_events_without_timestamp": 0,
                                 "usage_without_supported_fields": 0, "usage_missing_response_id": 0,
                                 "modern_usage_records": 0, "legacy_usage_records": 0,
-                                "claude_usage_messages": 0}
+                                "claude_usage_messages": 0, "codex_foreign_session_meta": 0,
+                                "codex_inherited_events": 0, "codex_foreign_usage_records": 0}
     rows: list[dict[str, Any]] = []
     codex_responses: dict[str, tuple[datetime, dict[str, Any], dict[str, int], int, dict[str, str], str]] = {}
     claude_messages: dict[str, tuple[datetime, dict[str, Any], dict[str, int], int, dict[str, str]]] = {}
@@ -179,9 +259,21 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
     seen_events: set[tuple[str, str, str]] = set()
     seen_tools: set[tuple[str, str]] = set()
     seen_tool_outputs: set[tuple[str, str]] = set()
+    turn_projects: dict[str, tuple[str, str] | None] = {}
+    guardian_parents: dict[tuple[str, str], str] = {}
+    guardian_usage: dict[tuple[str, str], dict[str, int]] = {}
+    escalation_signals: Counter[tuple[str, str]] = Counter()
+    waits: dict[str, Counter[str]] = defaultdict(Counter)
     for provider, path in paths:
         row = session_row(provider, path)
         rows.append(row)
+        filename_id = ROLLOUT_ID.fullmatch(path.name) if provider == "codex" else None
+        owner_id = filename_id[1] if filename_id else None
+        if owner_id:
+            row["session_id"] = owner_id
+        inherited_until = 0
+        wait_calls: dict[str, tuple[str, str, tuple[str, str]]] = {}
+        last_wait: dict[tuple[str, tuple[str, str]], bytes] = {}
         current_turn = "unknown"
         session_in_window = False
         try:
@@ -194,6 +286,31 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                 if not isinstance(event, dict):
                     coverage["malformed_lines"] += 1
                     continue
+                kind = event.get("type")
+                payload = event.get("payload")
+                if not isinstance(payload, dict):
+                    payload = {}
+                if provider == "codex":
+                    if kind == "session_meta":
+                        meta_id = identifier(payload.get("id")) or identifier(payload.get("session_id"))
+                        if meta_id and owner_id and meta_id != owner_id:
+                            coverage["codex_foreign_session_meta"] += 1
+                            continue
+                        owner_id = owner_id or meta_id
+                        if owner_id:
+                            row["session_id"] = owner_id
+                        inherited_until = max(inherited_until, number(payload.get("subagent_history_start_ordinal")))
+                    else:
+                        ordinal = event.get("ordinal")
+                        if not isinstance(ordinal, int) or isinstance(ordinal, bool) or ordinal < 0:
+                            ordinal = line_no - 1
+                        if ordinal < inherited_until:
+                            coverage["codex_inherited_events"] += 1
+                            continue
+                        usage_owner = identifier(payload.get("thread_id")) if kind == "token_usage_record" else None
+                        if owner_id and usage_owner and usage_owner != owner_id:
+                            coverage["codex_foreign_usage_records"] += 1
+                            continue
                 when = timestamp(event.get("timestamp"))
                 if when is None:
                     coverage["events_without_timestamp"] += 1
@@ -208,19 +325,19 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                 session_in_window |= current
                 if current and row["first_line"] is None:
                     row["first_line"] = line_no
-                kind = event.get("type")
-                payload = event.get("payload") or {}
-                if not isinstance(payload, dict):
-                    payload = {}
                 if provider == "codex":
                     if kind == "session_meta":
-                        row["session_id"] = str(payload.get("id") or payload.get("session_id") or row["session_id"])
                         row["project"] = project_for(str(payload.get("cwd") or ""))
                         row["role"] = codex_role(payload)
                     elif kind == "turn_context":
                         row["model"] = str(payload.get("model") or row["model"])
+                        row["effort"] = identifier(payload.get("effort")) or "unknown"
                         row["project"] = project_for(str(payload.get("cwd") or ""))
                         current_turn = str(payload.get("turn_id") or current_turn)
+                        if when < end and current_turn != "unknown":
+                            existing = turn_projects.get(current_turn, (row["session_id"], row["project"]))
+                            turn_projects[current_turn] = (row["session_id"], row["project"]) if (
+                                existing and existing[0] == row["session_id"]) else None
                     elif kind == "token_usage_record":
                         usage = payload.get("usage")
                         response_id = payload.get("response_id")
@@ -235,7 +352,8 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                             elif current and response_id not in earlier_codex_ids:
                                 previous = codex_responses.get(response_id)
                                 if previous is None or when < previous[0]:
-                                    metadata = {key: row[key] for key in ("provider", "model", "project", "role")}
+                                    metadata = {key: row[key] for key in DIMENSIONS}
+                                    metadata["model"] = identifier(payload.get("model")) or metadata["model"]
                                     codex_responses[response_id] = (when, row, codex_usage(usage), line_no, metadata, turn_id)
                         else:
                             coverage["usage_missing_response_id"] += 1
@@ -246,7 +364,7 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                             counter = info.get("total_token_usage") if isinstance(info, dict) else None
                             if isinstance(counter, dict):
                                 observed = codex_usage(counter)
-                                metadata = {key: row[key] for key in ("provider", "model", "project", "role")}
+                                metadata = {key: row[key] for key in DIMENSIONS}
                                 signature = tuple(observed[field] for field in FIELDS)
                                 if when < start:
                                     key = row["session_id"]
@@ -262,6 +380,10 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                             attribution = payload.get("turn_attribution") or {}
                             if isinstance(attribution, dict) and attribution.get("turn_trigger") == "guardian_review":
                                 row["role"] = "guardian"
+                                parent_turn = identifier(attribution.get("parent_turn_id"))
+                                review_turn = identifier(payload.get("turn_id"))
+                                if parent_turn and review_turn and when < end:
+                                    guardian_parents[(row["session_id"], review_turn)] = parent_turn
                         if current and subtype in ("task_started", "task_complete", "turn_aborted"):
                             if subtype == "turn_aborted":
                                 turn_id = str(payload.get("turn_id") or payload.get("root_turn_id") or f"{path}:{line_no}")
@@ -287,12 +409,35 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                             identity = (row["session_id"], str(payload.get("call_id") or payload.get("id") or f"{path}:{line_no}"))
                             if identity not in seen_tools:
                                 seen_tools.add(identity)
-                                row["tool_calls"][str(payload.get("name") or "unknown")] += 1
+                                name = str(payload.get("name") or "unknown")
+                                row["tool_calls"][name] += 1
+                                args = payload.get("arguments") if subtype == "function_call" else payload.get("input")
+                                if name in {"exec", "exec_command"} and isinstance(args, str) and ESCALATION_SIGNAL.search(args):
+                                    escalation_signals[(row["session_id"], current_turn)] += 1
+                                target = wait_target(name, args) if name in {"exec", "wait", "write_stdin"} else None
+                                if target and current_turn != "unknown":
+                                    wait_calls[identity[1]] = (row["project"], current_turn, target)
+                                    waits[row["project"]]["eligible_calls"] += 1
+                                elif name == "exec" and isinstance(args, str) and "tools.write_stdin(" in args:
+                                    waits[row["project"]]["unclassified_process_wrapper_calls"] += 1
                         elif subtype in ("function_call_output", "custom_tool_call_output"):
                             identity = (row["session_id"], str(payload.get("call_id") or payload.get("id") or f"{path}:{line_no}"))
                             if identity not in seen_tool_outputs:
                                 seen_tool_outputs.add(identity)
-                                tool_output(row, payload.get("output") or "")
+                                output = payload.get("output") or ""
+                                tool_output(row, output)
+                                wait = wait_calls.pop(identity[1], None)
+                                if wait:
+                                    project, turn, target = wait
+                                    key = (turn, target)
+                                    metrics = waits[project]
+                                    metrics["matched_results"] += 1
+                                    outcome, digest = wait_observation(output, target)
+                                    metrics[f"{outcome}_results"] += 1
+                                    previous = last_wait.pop(key, None)
+                                    if digest is not None:
+                                        metrics["unchanged_running_results"] += int(digest == previous)
+                                        last_wait[key] = digest
                 else:
                     cwd = str(event.get("cwd") or "")
                     if cwd:
@@ -316,7 +461,7 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                             elif key not in earlier_claude_ids:
                                 if current or key in claude_messages:
                                     normalized = claude_usage(usage)
-                                    metadata = {name: row[name] for name in ("provider", "model", "project", "role")}
+                                    metadata = {name: row[name] for name in DIMENSIONS}
                                     existing = claude_messages.get(key)
                                     if existing is None:
                                         claude_messages[key] = (when, row, normalized, line_no, metadata)
@@ -399,13 +544,15 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                     claude_messages[key] = (earliest, owner, combined, first_line, metadata)
             except (OSError, UnicodeError) as error:
                 coverage["read_errors"].append({"source": str(path), "error": str(error)[:200]})
-    for when, row, usage, line_no, metadata, _turn_id in codex_responses.values():
+    for when, row, usage, line_no, metadata, turn_id in codex_responses.values():
         if in_window(when, start, end):
             add_usage(row["tokens"], usage)
             usage_items.append((row, usage, metadata))
             coverage["modern_usage_records"] += 1
             row["usage_records"] += 1
             row["first_line"] = row["first_line"] or line_no
+            if metadata["role"] == "guardian" and turn_id != "unknown":
+                add_usage(guardian_usage.setdefault((row["session_id"], turn_id), blank_usage()), usage)
     previous_legacy: dict[str, dict[str, int]] = {
         session_id: baseline[2] for session_id, baseline in legacy_baselines.items()
     }
@@ -428,6 +575,8 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
             coverage["legacy_usage_records"] += 1
             row["usage_records"] += 1
             row["first_line"] = row["first_line"] or line_no
+            if metadata["role"] == "guardian" and turn_id != "unknown":
+                add_usage(guardian_usage.setdefault((row["session_id"], turn_id), blank_usage()), usage)
     for when, row, usage, line_no, metadata in claude_messages.values():
         if in_window(when, start, end):
             add_usage(row["tokens"], usage)
@@ -436,14 +585,15 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
             row["usage_records"] += 1
             row["first_line"] = row["first_line"] or line_no
     groups: dict[str, dict[str, dict[str, int]]] = {dimension: defaultdict(blank_usage)
-                                                    for dimension in ("provider", "model", "project", "role")}
+                                                    for dimension in (*DIMENSIONS, "model_effort")}
     event_counts: Counter[str] = Counter()
     calls: Counter[str] = Counter()
     output_proxy = {"count": 0, "bytes": 0, "large_count": 0, "truncation_marker_count": 0}
     for row, usage, metadata in usage_items:
+        metadata = {**metadata, "model_effort": f"{metadata['model']} / {metadata['effort']}"}
         for dimension in groups:
             add_usage(groups[dimension][metadata[dimension]], usage)
-            bucket = row["usage_breakdown"][dimension].setdefault(metadata[dimension], blank_usage())
+            bucket = row["usage_breakdown"].setdefault(dimension, {}).setdefault(metadata[dimension], blank_usage())
             add_usage(bucket, usage)
     for row in rows:
         event_counts.update(row["events"])
@@ -463,15 +613,39 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
     coverage["sessions_by_provider"] = dict(Counter(provider for provider, _ in sessions))
     coverage["sessions_with_known_usage"] = len(known_sessions)
     coverage["sessions_without_known_usage"] = coverage["sessions_in_window"] - coverage["sessions_with_known_usage"]
+    parent_reviews: dict[tuple[str, str], dict[str, Any]] = {}
+    unlinked_reviews = 0
+    for review, usage in guardian_usage.items():
+        parent_id = guardian_parents.get(review)
+        parent = turn_projects.get(parent_id) if parent_id else None
+        if not parent:
+            unlinked_reviews += 1
+            continue
+        thread_id, project = parent
+        parent_key = (thread_id, parent_id)
+        parent_row = parent_reviews.setdefault(parent_key, {
+            "parent_turn_id": parent_id, "parent_session_id": thread_id, "project": project,
+            "review_turns": 0, "escalation_call_signals": escalation_signals[parent_key], "review_tokens": blank_usage(),
+        })
+        parent_row["review_turns"] += 1
+        add_usage(parent_row["review_tokens"], usage)
+    for metrics in waits.values():
+        metrics["unmatched_calls"] = metrics["eligible_calls"] - metrics["matched_results"]
     return {"window": {"start": start.isoformat(), "end_exclusive": end.isoformat()},
             "coverage": coverage, "tokens": totals,
             "metric_definitions": {"uncached": "input excluding cached reads and cache writes; Claude input includes all three categories",
                                    "reasoning": "subset of output, not additional tokens",
                                    "session_model_project_role": "last observed metadata; use usage_breakdown for token attribution",
+                                   "workflow_wait": "matched in-window tool calls and results, with explicit target and running state",
+                                   "workflow_approval": "parent turn attribution; escalation signals are not per-action review links",
                                    "tool_output_proxy": "UTF-8 bytes of serialized locally recorded output, including image payloads"},
             "groups": {dimension: dict(sorted(values.items())) for dimension, values in groups.items()},
             "event_counts": dict(event_counts), "tool_calls": dict(calls),
             "tool_output_proxy": output_proxy,
+            "workflow": {"waiting_by_project": dict(waits), "approval_reviews_unlinked": unlinked_reviews,
+                         "approval_reviews_by_parent": sorted(parent_reviews.values(), key=lambda parent: (
+                             -(parent["review_tokens"]["input"] - parent["review_tokens"]["cached"]
+                               + parent["review_tokens"]["output"]), parent["parent_turn_id"]))},
             "sessions": [compact_row(row) for row in rows if row["in_window"]],
             "top_sessions": [compact_row(row) for row in sorted(rows, key=lambda item: item["tokens"]["total"], reverse=True)[:15]
                              if row["usage_records"] or row["events"]]}
