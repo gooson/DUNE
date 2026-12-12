@@ -59,15 +59,17 @@ struct CardioStartSheet: View {
                 }
             }
             .navigationDestination(item: $selectedOutdoor) { isOutdoor in
-                CardioSessionView(
-                    exercise: exercise,
-                    activityType: activityType,
-                    isOutdoor: isOutdoor,
-                    initialIncline: isOutdoor ? nil : initialIncline,
-                    stairProgram: stairProgram,
-                    onRecordSaved: onRecordSaved,
-                    onComplete: { dismiss() }
-                )
+                WorkoutHealthAccessGate(workoutName: exercise.localizedName) {
+                    CardioSessionView(
+                        exercise: exercise,
+                        activityType: activityType,
+                        isOutdoor: isOutdoor,
+                        initialIncline: isOutdoor ? nil : initialIncline,
+                        stairProgram: stairProgram,
+                        onRecordSaved: onRecordSaved,
+                        onComplete: { dismiss() }
+                    )
+                }
             }
         }
     }

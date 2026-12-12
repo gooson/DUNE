@@ -7,6 +7,8 @@ status: in-progress
 
 # DUNE 레이아웃 맵
 
+A01·A22·A23 [오늘 운동량](today-workout-load.md)은 Activity 요약과 범위 근거, 운동별 기여의 상태와 화면 이동을 정한다.
+
 <a id="red-breath"></a>
 
 2026-12-12 [붉은 호흡의 iPhone 네 탭](../theme-map/themes/red-breath-direction.html)은 고유 원화와 반복 모션을 사용한다. 그림의 핵심을 제목 오른쪽에 두고 하단을 본문 배경색으로 연결한다. 제목·점수·그래프는 같은 위치에서 읽을 수 있다.

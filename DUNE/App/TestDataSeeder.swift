@@ -75,6 +75,15 @@ enum TestDataSeeder {
             }
         }
 
+        if ProcessInfo.processInfo.arguments.contains("--ui-readiness-record-progress") {
+            seedSharedHealthSnapshot(into: context, snapshot: readinessRecordProgressSnapshot())
+            do {
+                try context.save()
+            } catch {
+                assertionFailure("Failed to save readiness record-progress fixture: \(error)")
+            }
+        }
+
         switch scenario {
         case .empty:
             return
@@ -119,6 +128,7 @@ enum TestDataSeeder {
             CloudSyncPreferenceStore.storageKey,
             NearbyWorkoutTransfer.preferenceKey,
             "hasRequestedHealthKitAuthorization",
+            WorkoutHealthAccessPreference.skippedOfferKey,
             "hasRequestedNotificationAuthorization",
             AppTheme.storageKey,
             SimulatorAdvancedMockDataModeStore.storageKey,
@@ -989,8 +999,8 @@ enum TestDataSeeder {
     }
 
     @MainActor
-    private static func seedSharedHealthSnapshot(into context: ModelContext) {
-        guard let snapshot = sharedHealthSnapshot(for: .defaultSeeded, fetchedAt: Date()) else { return }
+    private static func seedSharedHealthSnapshot(into context: ModelContext, snapshot: SharedHealthSnapshot? = nil) {
+        guard let snapshot = snapshot ?? sharedHealthSnapshot(for: .defaultSeeded, fetchedAt: Date()) else { return }
         let payload = HealthSnapshotMirrorMapper.makePayload(from: snapshot)
         guard let payloadJSON = try? HealthSnapshotMirrorMapper.encode(payload) else { return }
 
@@ -1326,6 +1336,28 @@ enum TestDataSeeder {
             at: 1
         )
         return insights
+    }
+
+    private static func readinessRecordProgressSnapshot() -> SharedHealthSnapshot {
+        let now = Date()
+        let calendar = Calendar.current
+        let days = (0..<5).compactMap { calendar.date(byAdding: .day, value: -$0, to: now) }
+        return SharedHealthSnapshot(
+            hrvSamples: days.prefix(3).map { HRVSample(value: 54, date: $0) },
+            todayRHR: 60,
+            yesterdayRHR: 60,
+            latestRHR: nil,
+            rhrCollection: days.map { (date: $0, min: 59, max: 61, average: 60) },
+            todaySleepStages: [],
+            yesterdaySleepStages: [],
+            latestSleepStages: nil,
+            sleepDailyDurations: [],
+            conditionScore: nil,
+            baselineStatus: nil,
+            recentConditionScores: [],
+            failedSources: [],
+            fetchedAt: now
+        )
     }
 
     private static func makeSharedHealthSnapshot(fetchedAt: Date) -> SharedHealthSnapshot {

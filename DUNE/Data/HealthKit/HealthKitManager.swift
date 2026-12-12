@@ -78,16 +78,33 @@ actor HealthKitManager: HealthKitManaging {
         HKHealthStore.isHealthDataAvailable()
     }
 
+    private let standardShareTypes: Set<HKSampleType> = [
+        HKQuantityType(.activeEnergyBurned),
+        HKQuantityType(.distanceWalkingRunning),
+        HKQuantityType.workoutType(),
+        HKSeriesType.workoutRoute(),
+        HKCategoryType(.mindfulSession),
+    ]
+
+    private var standardReadTypes: Set<HKObjectType> {
+        readTypes.union([HKObjectType.workoutType()])
+    }
+
     func requestAuthorization() async throws {
-        try await requestAuthorization(
-            toShare: [
-                HKQuantityType(.activeEnergyBurned),
-                HKQuantityType(.distanceWalkingRunning),
-                HKQuantityType.workoutType(),
-                HKSeriesType.workoutRoute(),
-                HKCategoryType(.mindfulSession),
-            ]
-        )
+        try await requestAuthorization(toShare: standardShareTypes)
+    }
+
+    func requestWorkoutContextAuthorization() async throws -> Bool {
+        try await requestAuthorization(toShare: standardShareTypes, refreshAccessWindow: false)
+        return store.authorizationStatus(for: .workoutType()) == .sharingAuthorized
+    }
+
+    func needsAuthorizationRequest() async throws -> Bool {
+        guard isAvailable else { return false }
+        return try await store.statusForAuthorizationRequest(
+            toShare: standardShareTypes,
+            read: standardReadTypes
+        ) == .shouldRequest
     }
 
     func requestBodyCompositionWriteAuthorization() async throws {
@@ -100,7 +117,10 @@ actor HealthKitManager: HealthKitManaging {
         )
     }
 
-    private func requestAuthorization(toShare shareTypes: Set<HKSampleType>) async throws {
+    private func requestAuthorization(
+        toShare shareTypes: Set<HKSampleType>,
+        refreshAccessWindow: Bool = true
+    ) async throws {
         guard isAvailable else {
             logger.error("HealthKit not available on this device")
             throw HealthKitError.notAvailable
@@ -108,9 +128,9 @@ actor HealthKitManager: HealthKitManaging {
         do {
             try await store.requestAuthorization(
                 toShare: shareTypes,
-                read: readTypes.union([HKObjectType.workoutType()])
+                read: standardReadTypes
             )
-            _ = await refreshLimitedReadAccessWindow()
+            if refreshAccessWindow { _ = await refreshLimitedReadAccessWindow() }
             logger.info("HealthKit authorization requested successfully")
         } catch {
             logger.error("HealthKit authorization failed: \(error.localizedDescription)")
@@ -251,6 +271,11 @@ actor HealthKitManager: HealthKitManaging {
         }
 #endif
         return accessWindow.limitedStartDate(for: type.identifier)
+    }
+
+    func currentLimitedWorkoutReadStartDate() async throws -> Date? {
+        let type = HKObjectType.workoutType()
+        return try await store.earliestAuthorizedSampleDate(for: [type])[type]
     }
 
     func pointSampleQueryStart(for type: HKObjectType, intendedStart: Date) -> Date {

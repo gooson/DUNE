@@ -5,6 +5,7 @@ struct DailyDigestNotificationView: View {
     @State private var viewModel: DashboardViewModel
     @State private var hasLoaded = false
     @State private var showsFullSummary = false
+    @Environment(\.requestWorkoutHealthAccess) private var requestWorkoutHealthAccess
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -28,7 +29,14 @@ struct DailyDigestNotificationView: View {
     var body: some View {
         ScrollView {
             Group {
-                if hasFailedHealthKitAuthorization {
+                if let requestWorkoutHealthAccess {
+                    VStack(spacing: DS.Spacing.md) {
+                        Text("Connect Apple Health to see your daily metrics.")
+                        Text("You can choose which activity, sleep, body, and vital records DUNE can access.")
+                            .foregroundStyle(.secondary)
+                        AppleHealthConnectionButton(request: requestWorkoutHealthAccess)
+                    }
+                } else if hasFailedHealthKitAuthorization {
                     EmptyStateView(
                         icon: "heart.text.clipboard",
                         title: "Health Data Unavailable",

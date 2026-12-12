@@ -153,6 +153,9 @@ struct WorkoutSummary: Identifiable, Codable, Sendable {
     let heartRateAvg: Double?
     let heartRateMax: Double?
     let heartRateMin: Double?
+    let heartRateZoneSeconds: [TimeInterval]?
+    let endedAt: Date?
+    let workoutSourceName: String?
     let averagePace: Double?        // seconds per kilometer (running/walking)
     let averageSpeed: Double?       // meters per second (cycling etc.)
     let elevationAscended: Double?  // meters
@@ -162,6 +165,8 @@ struct WorkoutSummary: Identifiable, Codable, Sendable {
     let weatherHumidity: Double?    // 0-100 percent
     let isIndoor: Bool?
     let effortScore: Double?        // 1-10 (user-rated or estimated)
+    /// Fallback fetched only for the Today workout load estimate.
+    var dailyLoadEffortScore: Double? = nil
     let stepCount: Double?
     let flightsClimbed: Double?     // floors (from barometric altimeter)
 
@@ -179,6 +184,8 @@ struct WorkoutSummary: Identifiable, Codable, Sendable {
         isGymKitWorkout: Bool? = nil,
         strengthArchive: WorkoutStrengthArchive? = nil,
         heartRateAvg: Double? = nil, heartRateMax: Double? = nil, heartRateMin: Double? = nil,
+        heartRateZoneSeconds: [TimeInterval]? = nil, endedAt: Date? = nil,
+        workoutSourceName: String? = nil,
         averagePace: Double? = nil, averageSpeed: Double? = nil,
         elevationAscended: Double? = nil,
         treadmillIncline: TreadmillIncline? = nil,
@@ -205,6 +212,9 @@ struct WorkoutSummary: Identifiable, Codable, Sendable {
         self.heartRateAvg = heartRateAvg
         self.heartRateMax = heartRateMax
         self.heartRateMin = heartRateMin
+        self.heartRateZoneSeconds = heartRateZoneSeconds
+        self.endedAt = endedAt
+        self.workoutSourceName = workoutSourceName
         self.averagePace = averagePace
         self.averageSpeed = averageSpeed
         self.elevationAscended = elevationAscended
