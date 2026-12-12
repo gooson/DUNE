@@ -17,4 +17,4 @@ The approved browser prototype is a simulation with synthetic intake. The app en
 - 직접 입력과 내역은 44pt 이상으로 두고 카페인 행에 최근 시각, 개인 상한 및 초과 여부를 표시한다. 미설정 문구는 생략한다. L14·L15·L16의 기존 편집과 비교 경로를 유지한다.
 - Watch H06은 버튼 사이를 8pt 띄우고 수량과 단위를 한 줄로 묶는다. 합계를 수신하기 전에는 확인 상태를 알린다. H07에서 저장 제목, 양과 시각, 52pt 되돌리기가 백업 경고 위에 보이는지 40mm와 46mm에서 확인한다.
 
-[실제 앱 화면과 검증 범위](../phone-design-map/actual/life-intake-2026-12-13/index.html)
+[물 기록 전후와 되돌리기 실제 화면](../phone-design-map/actual/water-visual-2026-12-13/index.html) · [기존 입력·이력·설정 화면](../phone-design-map/actual/life-intake-2026-12-13/index.html)
