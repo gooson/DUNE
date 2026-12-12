@@ -1,0 +1,153 @@
+{
+  "profile": "ipad",
+  "sourceRevision": "41267418a",
+  "device": {
+    "architecture": "arm64",
+    "deviceId": "FAF9ABCF-E2B1-4AFF-8C7F-3CF3B576DD08",
+    "deviceName": "iPad Pro 13-inch (M5)-wt-red-breath-theme-worktrees-3c95ff460a0b",
+    "modelName": "iPad Pro 13-inch (M5)",
+    "osBuildNumber": "24B8117",
+    "osVersion": "27.2",
+    "platform": "iOS Simulator"
+  },
+  "testResult": {
+    "passed": 2,
+    "failed": 0
+  },
+  "batchFailedTests": 0,
+  "resultBundle": "Test-DUNEUITests-2026.12.12_14-09-23-+0900.xcresult",
+  "captures": [
+    {
+      "file": "dark-A01.png",
+      "label": "A01 · dark",
+      "test": "ArtistThemeNativeUITests/testRedBreathDarkRoots()",
+      "attachment": "screen-0-2064x2752-Artist redBreath dark A01_0_48CD8A76-1C5A-42E5-B24D-8CAA883AC0B3.png",
+      "sha256": "10e0ab5fbfdf2b6ee9d4d9e3e1c46709acb196301246a8e6d83340a4b5bccddc",
+      "accessibility": {
+        "file": "dark-A01.txt",
+        "sha256": "5161038c3e840ae99e645fe48973f1fb8de857e997ee46532ff03e70baf2b353"
+      }
+    },
+    {
+      "file": "dark-A02.png",
+      "label": "A02 · dark",
+      "test": "ArtistThemeNativeUITests/testRedBreathDarkRoots()",
+      "attachment": "screen-0-2064x2752-Artist redBreath dark A02_0_E7BD52D2-DFA5-41F6-A340-7522641A80B5.png",
+      "sha256": "6c226a3b4adeb566a186a802ca7ea3bbafc3e15220deb18252b6a21199dfc7be",
+      "accessibility": {
+        "file": "dark-A02.txt",
+        "sha256": "297331c9dff8c077d25f60722c7b14efa8ab16b5abd4467704534b1e496e6a57"
+      }
+    },
+    {
+      "file": "dark-H01.png",
+      "label": "H01 · dark",
+      "test": "ArtistThemeNativeUITests/testRedBreathDarkRoots()",
+      "attachment": "screen-0-2064x2752-Artist redBreath dark H01_0_81B2115A-F069-4E98-9AB6-0B1CC45E8731.png",
+      "sha256": "d9b54e1f2d2992f434995f587c1a04899dc67b3366a771d20cccc4d72224d1b0",
+      "accessibility": {
+        "file": "dark-H01.txt",
+        "sha256": "059a4279cf57a5ce101b8768356d1904199b4d905666c2dfea61656ad0d6b789"
+      }
+    },
+    {
+      "file": "dark-L01.png",
+      "label": "L01 · dark",
+      "test": "ArtistThemeNativeUITests/testRedBreathDarkRoots()",
+      "attachment": "screen-0-2064x2752-Artist redBreath dark L01_0_0751F397-BCC0-49C1-90ED-3F8C7EFCD745.png",
+      "sha256": "45ace6b39bc31e2a817739170e0016a57537b0e46463ce26aa76d36773b4b1e2",
+      "accessibility": {
+        "file": "dark-L01.txt",
+        "sha256": "1718fb8eb4a44dc85df674cfb060d7bec9da00caa7e897e6c657bc098cc31ac2"
+      }
+    },
+    {
+      "file": "dark-T03.png",
+      "label": "T03 · dark",
+      "test": "ArtistThemeNativeUITests/testRedBreathDarkRoots()",
+      "attachment": "screen-0-2064x2752-Artist redBreath dark T03_0_45F07319-1661-4B3D-8699-9F0DAD86645D.png",
+      "sha256": "403f6a4057edd4d4ee1723b616f96fa6ff28eed950bf8d4609c81cd7bf32509d",
+      "accessibility": {
+        "file": "dark-T03.txt",
+        "sha256": "8a3110b057d9826dd7c30112f196f2a1b14b84b5e0cc219f5923994ca5065325"
+      }
+    },
+    {
+      "file": "dark-T04.png",
+      "label": "T04 · dark",
+      "test": "ArtistThemeNativeUITests/testRedBreathDarkRoots()",
+      "attachment": "screen-0-2064x2752-Artist redBreath dark T04_0_55FC33CC-AE5A-4F33-9D75-0C93EEE55EE4.png",
+      "sha256": "7664706897408eede93b3abbbe586a17e554aa0fdad759b1340c62fe146a6daa",
+      "accessibility": {
+        "file": "dark-T04.txt",
+        "sha256": "39a520d407d7dbb7c4e8870e0f0b830546175c91e97777b3d18dd7436dcc9190"
+      }
+    },
+    {
+      "file": "light-A01.png",
+      "label": "A01 · light",
+      "test": "ArtistThemeNativeUITests/testRedBreathLightRoots()",
+      "attachment": "screen-0-2064x2752-Artist redBreath light A01_0_0CB9C520-AE18-47D6-BC3C-0F8DB390864B.png",
+      "sha256": "47ab7d736890389395d2a974b9c0210e87802137e43307a70c161da7a9a48395",
+      "accessibility": {
+        "file": "light-A01.txt",
+        "sha256": "875dee8400e5654b68058a8b56d834e7e4a18e9f4c3bf54860d63d13e4ca3316"
+      }
+    },
+    {
+      "file": "light-A02.png",
+      "label": "A02 · light",
+      "test": "ArtistThemeNativeUITests/testRedBreathLightRoots()",
+      "attachment": "screen-0-2064x2752-Artist redBreath light A02_0_0A233BD0-3381-4DC9-8625-2F0586E7C8AB.png",
+      "sha256": "607bcfb001d7b01283a7dbe7621e9c15c24203c652cd7100d7c7c9d1dc834cda",
+      "accessibility": {
+        "file": "light-A02.txt",
+        "sha256": "f98ac35f0783e8dc70b5313977edfb5a65c5a2a34744bae5eb62da245dd96b1e"
+      }
+    },
+    {
+      "file": "light-H01.png",
+      "label": "H01 · light",
+      "test": "ArtistThemeNativeUITests/testRedBreathLightRoots()",
+      "attachment": "screen-0-2064x2752-Artist redBreath light H01_0_ADC92CC5-1409-4202-BFE1-FEEE9EAD9C57.png",
+      "sha256": "3618843fc7ee90b5162fff08b6defa281a89650f0651dcc53bff596ed01472c2",
+      "accessibility": {
+        "file": "light-H01.txt",
+        "sha256": "88b371cc7cfc37def1b2333a232104f645fe4462a71bf1a3799ed71df13053a9"
+      }
+    },
+    {
+      "file": "light-L01.png",
+      "label": "L01 · light",
+      "test": "ArtistThemeNativeUITests/testRedBreathLightRoots()",
+      "attachment": "screen-0-2064x2752-Artist redBreath light L01_0_73BB672B-D5B2-46D3-A3AB-F52705C58476.png",
+      "sha256": "8118cc54a5ef3653f5e4364db1d7c10eb328d97c604902c898844750da5c7342",
+      "accessibility": {
+        "file": "light-L01.txt",
+        "sha256": "38fb10329383811cbba2904e414a4fa6804b3658a75216b93a5d48b815fd1cee"
+      }
+    },
+    {
+      "file": "light-T03.png",
+      "label": "T03 · light",
+      "test": "ArtistThemeNativeUITests/testRedBreathLightRoots()",
+      "attachment": "screen-0-2064x2752-Artist redBreath light T03_0_039FEB94-5E91-41AB-9C9F-BD7B9B03291E.png",
+      "sha256": "4783b556ac183fdff71b93a03b0c2cde88d94e96baa3fbaa08ed3d16fc91e773",
+      "accessibility": {
+        "file": "light-T03.txt",
+        "sha256": "ccb0714bdae7a4d53751e76d7d4ecc71f9793fe35ab0e29f33127454105cb6d6"
+      }
+    },
+    {
+      "file": "light-T04.png",
+      "label": "T04 · light",
+      "test": "ArtistThemeNativeUITests/testRedBreathLightRoots()",
+      "attachment": "screen-0-2064x2752-Artist redBreath light T04_0_07CC96DD-77EB-4662-88C3-D05FEA6F38D2.png",
+      "sha256": "92236f6b8dd053acbd5d384513883fe76e72ca953ba4dec350ce9184cc39ea7f",
+      "accessibility": {
+        "file": "light-T04.txt",
+        "sha256": "8e39ba763d8a97c90ab66fd8ba29a268bcfc5c58f12ab69cdd857e5cb4ab61fd"
+      }
+    }
+  ]
+}

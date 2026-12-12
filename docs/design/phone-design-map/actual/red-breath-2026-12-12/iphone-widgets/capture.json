@@ -1,0 +1,70 @@
+{
+  "profile": "iphone-widgets",
+  "sourceRevision": "d1093b3cb",
+  "device": {
+    "architecture": "arm64",
+    "deviceId": "AE8D5A56-0AF8-4FD5-B22A-FA49F9E0E066",
+    "deviceName": "iPhone 18 Pro Max-wt-red-breath-theme-worktrees-3c95ff460a0b",
+    "modelName": "iPhone 18 Pro Max",
+    "osBuildNumber": "24B8117",
+    "osVersion": "27.2",
+    "platform": "iOS Simulator"
+  },
+  "testResult": {
+    "passed": 1,
+    "failed": 0
+  },
+  "batchFailedTests": 0,
+  "resultBundle": "Test-DUNEUITests-2026.12.12_14-23-32-+0900.xcresult",
+  "captures": [
+    {
+      "file": "widget-plan-medium.png",
+      "label": "Plan · medium",
+      "test": "SystemWidgetDesignTests/testRedBreathSystemWidgetFamilies()",
+      "attachment": "DUNE Plan system widget medium gallery_0_8EBD2AA4-6352-492A-AF78-83BF48C3452F.png",
+      "sha256": "1290bd3a7af88fe81692ab5b2784a4c5ecd0dd33c87f8ccd0936c303a3d49c5c"
+    },
+    {
+      "file": "widget-plan-small.png",
+      "label": "Plan · small",
+      "test": "SystemWidgetDesignTests/testRedBreathSystemWidgetFamilies()",
+      "attachment": "DUNE Plan system widget small gallery_0_D1C8D5A9-D7EE-43D7-8483-16634AC331D6.png",
+      "sha256": "b8eb632ee0fd85b9ba498d813475e57774f80206f68a1fdd96873cabb50efdeb"
+    },
+    {
+      "file": "widget-score-medium.png",
+      "label": "Score · medium",
+      "test": "SystemWidgetDesignTests/testRedBreathSystemWidgetFamilies()",
+      "attachment": "DUNE Score system widget medium gallery_0_2775451E-FDC1-4D5F-AC9F-7B4D4487DB2C.png",
+      "sha256": "2cf0c90ea9177b00dc07151f3e873a3c97870d925c74f92abf7640c2fdc91e1e"
+    },
+    {
+      "file": "widget-score-small.png",
+      "label": "Score · small",
+      "test": "SystemWidgetDesignTests/testRedBreathSystemWidgetFamilies()",
+      "attachment": "DUNE Score system widget small gallery_0_0E8F14AE-1A11-4ECB-A2B6-9676FA2A3532.png",
+      "sha256": "54aa132a59152c6f696d175fa5155065d0ce0827224bdf550beeaf2e18fe92df"
+    },
+    {
+      "file": "widget-today-large.png",
+      "label": "Today · large",
+      "test": "SystemWidgetDesignTests/testRedBreathSystemWidgetFamilies()",
+      "attachment": "DUNE Today system widget large gallery_0_7EDCE9F9-DE29-4FA5-82D1-97AE162199ED.png",
+      "sha256": "48fb2d3cd612929c88cd20e1f186d75ab2433fe44ccaa34b97407ff7cae57932"
+    },
+    {
+      "file": "widget-today-medium.png",
+      "label": "Today · medium",
+      "test": "SystemWidgetDesignTests/testRedBreathSystemWidgetFamilies()",
+      "attachment": "DUNE Today system widget medium gallery_0_1C4690B6-CF60-422D-B4B3-27A77770B44A.png",
+      "sha256": "fa20f5126762433dcbe0fd5b399bff5a63e4352754f9d8f95d80b3abc748df80"
+    },
+    {
+      "file": "widget-today-small.png",
+      "label": "Today · small",
+      "test": "SystemWidgetDesignTests/testRedBreathSystemWidgetFamilies()",
+      "attachment": "DUNE Today system widget small gallery_0_1F133F84-CA32-4056-95A2-7198A2B89D08.png",
+      "sha256": "2d0986f877e921883e59743be9a6a0776a57615f61e66945d35ef9da45f5779a"
+    }
+  ]
+}

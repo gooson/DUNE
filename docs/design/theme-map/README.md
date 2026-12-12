@@ -7,6 +7,8 @@ status: in-progress
 
 # DUNE 테마 맵
 
+2026-12-12 붉은 호흡을 앱 테마로 추가했다. 네 탭의 원화는 활성 탭에서 무음으로 반복하고, 상세 화면과 시트에는 현재 탭의 정지 원화를 표시한다. 위젯과 Watch의 홈·운동 목록도 정지 원화를 쓴다. [실제 화면과 검증 출처](../phone-design-map/actual/red-breath-2026-12-12/index.html)
+
 2026-12-12 [붉은 호흡 원화 5안](themes/red-breath-artwork.html)을 보존했다. 같은 콘크리트·검은 스텐실·주홍 팔레트로 결승선, 바벨, 계단, 자전거, 회복 장면을 비교한다.
 
 2026-12-12 붉은 호흡 시안에 [홈 화면 위젯](themes/red-breath-direction.html#widgets)과 [Apple Watch](themes/red-breath-direction.html#watch)를 추가했다. 위젯 세 종류의 소형·중형, Watch 홈·전체 운동·운동 중의 40mm·46mm 비율과 DUNE 실행 컴플리케이션을 볼 수 있다. [배치 기준](../layout-map/red-breath-widgets-watch.md)
