@@ -1,0 +1,127 @@
+{
+  "revision": "325db8394f17cf6e7184280ba464c52430ed5980",
+  "fixture": "synthetic",
+  "screens": [
+    {
+      "device": "iPhone 18 Pro",
+      "screen": "T28",
+      "description": "원본에서 복귀한 선택 구간",
+      "image": "iphone-18-pro/t28-today-energy-after-source-back.png",
+      "test": "TodayEnergyUITests/testEnergyEstimatePeriodsInputsAndSourceRoundTrip()",
+      "result": "Test-DUNEUITests-2026.12.13_05-11-22-+0900.xcresult",
+      "revision": "325db8394f17cf6e7184280ba464c52430ed5980",
+      "pixelWidth": 1206,
+      "pixelHeight": 2622
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "screen": "T25",
+      "description": "수면 원본",
+      "image": "iphone-18-pro/t25-today-energy-sleep-record.png",
+      "test": "TodayEnergyUITests/testEnergyEstimatePeriodsInputsAndSourceRoundTrip()",
+      "result": "Test-DUNEUITests-2026.12.13_05-11-22-+0900.xcresult",
+      "revision": "325db8394f17cf6e7184280ba464c52430ed5980",
+      "pixelWidth": 1206,
+      "pixelHeight": 2622
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "screen": "T29",
+      "description": "전체 입력 상태",
+      "image": "iphone-18-pro/t29-today-energy-all-inputs.png",
+      "test": "TodayEnergyUITests/testEnergyEstimatePeriodsInputsAndSourceRoundTrip()",
+      "result": "Test-DUNEUITests-2026.12.13_05-11-22-+0900.xcresult",
+      "revision": "325db8394f17cf6e7184280ba464c52430ed5980",
+      "pixelWidth": 1206,
+      "pixelHeight": 2622
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "screen": "T28",
+      "description": "스크롤한 구간의 관측 기록",
+      "image": "iphone-18-pro/t28-today-energy-selected-records.png",
+      "test": "TodayEnergyUITests/testEnergyEstimatePeriodsInputsAndSourceRoundTrip()",
+      "result": "Test-DUNEUITests-2026.12.13_05-11-22-+0900.xcresult",
+      "revision": "325db8394f17cf6e7184280ba464c52430ed5980",
+      "pixelWidth": 1206,
+      "pixelHeight": 2622
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "screen": "T28",
+      "description": "잔량 흐름과 선택 구간",
+      "image": "iphone-18-pro/t28-today-energy-afternoon.png",
+      "test": "TodayEnergyUITests/testEnergyEstimatePeriodsInputsAndSourceRoundTrip()",
+      "result": "Test-DUNEUITests-2026.12.13_05-11-22-+0900.xcresult",
+      "revision": "325db8394f17cf6e7184280ba464c52430ed5980",
+      "pixelWidth": 1206,
+      "pixelHeight": 2622
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "screen": "T03",
+      "description": "Today의 에너지 잔량 카드",
+      "image": "iphone-18-pro/t03-today-energy-preview.png",
+      "test": "TodayEnergyUITests/testEnergyEstimatePeriodsInputsAndSourceRoundTrip()",
+      "result": "Test-DUNEUITests-2026.12.13_05-11-22-+0900.xcresult",
+      "revision": "325db8394f17cf6e7184280ba464c52430ed5980",
+      "pixelWidth": 1206,
+      "pixelHeight": 2622
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "screen": "T28",
+      "description": "추정값이 없는 운영 표시",
+      "image": "iphone-18-pro/t28-today-energy-records-without-estimate.png",
+      "test": "TodayEnergyUITests/testNoEstimateStillShowsRecordedTimeline()",
+      "result": "Test-DUNEUITests-2026.12.13_05-11-22-+0900.xcresult",
+      "revision": "325db8394f17cf6e7184280ba464c52430ed5980",
+      "pixelWidth": 1206,
+      "pixelHeight": 2622
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "screen": "T03",
+      "description": "운영 상태의 에너지 잔량 카드",
+      "image": "iphone-18-pro/t03-today-energy-no-estimate.png",
+      "test": "TodayEnergyUITests/testNoEstimateStillShowsRecordedTimeline()",
+      "result": "Test-DUNEUITests-2026.12.13_05-11-22-+0900.xcresult",
+      "revision": "325db8394f17cf6e7184280ba464c52430ed5980",
+      "pixelWidth": 1206,
+      "pixelHeight": 2622
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "screen": "T29",
+      "description": "부분 조회의 입력 상태",
+      "image": "iphone-18-pro/t29-today-energy-partial-inputs.png",
+      "test": "TodayEnergyUITests/testPartialFixtureKeepsLastEstimateAndMarksGap()",
+      "result": "Test-DUNEUITests-2026.12.13_05-11-22-+0900.xcresult",
+      "revision": "325db8394f17cf6e7184280ba464c52430ed5980",
+      "pixelWidth": 1206,
+      "pixelHeight": 2622
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "screen": "T28",
+      "description": "추정 공백과 마지막 추정치",
+      "image": "iphone-18-pro/t28-today-energy-partial-interval.png",
+      "test": "TodayEnergyUITests/testPartialFixtureKeepsLastEstimateAndMarksGap()",
+      "result": "Test-DUNEUITests-2026.12.13_05-11-22-+0900.xcresult",
+      "revision": "325db8394f17cf6e7184280ba464c52430ed5980",
+      "pixelWidth": 1206,
+      "pixelHeight": 2622
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "screen": "T21",
+      "description": "날짜를 선택한 Today 요약",
+      "image": "iphone-18-pro/t22-today-past-preview.png",
+      "test": "TodayTimelineUITests/testPastDateUsesExistingPickerAndKeepsDate()",
+      "result": "Test-DUNEUITests-2026.12.13_05-11-22-+0900.xcresult",
+      "revision": "325db8394f17cf6e7184280ba464c52430ed5980",
+      "pixelWidth": 1206,
+      "pixelHeight": 2622
+    }
+  ]
+}
