@@ -691,14 +691,13 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
 
         let watchSteps = app.descendants(matching: .any)["workout-gymkit-watch-steps"].firstMatch
         let iPhoneSteps = app.descendants(matching: .any)["workout-gymkit-iphone-steps"].firstMatch
-        let recordNote = app.descendants(matching: .any)["workout-gymkit-record-note"].firstMatch
         XCTAssertTrue(watchSteps.waitForExistence(timeout: 5))
         XCTAssertTrue(iPhoneSteps.waitForExistence(timeout: 5))
         XCTAssertTrue(app.descendants(matching: .any)["workout-gymkit-iphone-finish"].firstMatch.waitForExistence(timeout: 5))
         captureWorkoutMenu("GymKit iPhone and Watch connection guidance")
         let guide = app.collectionViews.firstMatch
         XCTAssertTrue(app.revealFullyVisible("workout-gymkit-watch-finish", in: guide))
-        XCTAssertTrue(recordNote.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.revealFullyVisible("workout-gymkit-record-note", in: guide))
         captureWorkoutMenu("GymKit workout finish and record guidance")
     }
 
