@@ -33,13 +33,13 @@ final class CumulativeStressDayUITests: SeededUITestBaseCase {
         XCTAssertTrue(next.waitForExistence(timeout: 5))
         XCTAssertTrue(latest.waitForExistence(timeout: 10), "The latest saved interval must be identified")
         XCTAssertTrue(selection.waitForExistence(timeout: 10))
-        XCTAssertTrue(waitForLabel(selection, containing: "13:00"), "The fixture should initially select 13:00")
+        XCTAssertTrue(waitForSelectedHour(selection, startingAt: "13:00"), "The fixture should initially select 13:00")
         XCTAssertTrue(score.waitForExistence(timeout: 10))
         XCTAssertTrue(waitForLabel(score, containing: "49"), "13:00 must show its stored 49-point score")
         XCTAssertTrue(workout.waitForExistence(timeout: 5))
         XCTAssertTrue(waitForLabel(workout, containing: "Outdoor Walk"),
                       "The 12:50–13:21 walk overlaps 13:00")
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("stress-day-chart", maxSwipes: 8))
+        XCTAssertTrue(revealPlot(chart, in: detail))
         VisualAudit.capture("T05 hourly score and workout chart")
         captureSelectedArea("T05 selected 13 and overlapping walk", visibleID: "stress-day-workout")
 
@@ -63,22 +63,22 @@ final class CumulativeStressDayUITests: SeededUITestBaseCase {
         XCTAssertTrue(back.exists && back.isHittable, "Evidence must have a usable Back control")
         back.auditTap()
         XCTAssertTrue(detail.waitForExistence(timeout: 8))
-        XCTAssertTrue(waitForLabel(selection, containing: "13:00"),
+        XCTAssertTrue(waitForSelectedHour(selection, startingAt: "13:00"),
                       "Returning from evidence must preserve the selected hour")
         XCTAssertTrue(waitForLabel(score, containing: "49"))
         captureSelectedArea("T05 restored 13 selection after evidence", visibleID: "stress-day-selected-score")
 
         selectHour(14)
-        XCTAssertTrue(waitForLabel(selection, containing: "14:00"))
+        XCTAssertTrue(waitForSelectedHour(selection, startingAt: "14:00"))
         XCTAssertTrue(score.waitForExistence(timeout: 5))
         XCTAssertTrue(waitForLabel(score, containing: "48"), "14:00 must show its distinct stored score")
 
         // The AX surface covers the plot itself. The 15:00 bin center in the
         // fixture's 12:00–18:00 window is 3.5 / 6 across that surface.
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("stress-day-chart", maxSwipes: 8))
+        XCTAssertTrue(revealPlot(chart, in: detail), "The complete plot must be visible for the coordinate tap")
         chart.coordinate(withNormalizedOffset: CGVector(dx: 3.5 / 6, dy: 0.5)).auditTap()
-        XCTAssertTrue(waitForLabel(selection, containing: "15:00"),
-                      "Direct chart selection must use the same hour state as the menu")
+        XCTAssertTrue(waitForSelectedHour(selection, startingAt: "15:00"),
+                      "Direct chart selection must start at 15:00. Actual: \(selection.label); chart: \(chart.frame)")
         XCTAssertTrue(score.waitForNonExistence(timeout: 5), "An empty saved hour must not invent a score")
         captureSelectedArea("T05 15 saved-score gap", visibleID: "stress-day-selection")
 
@@ -87,12 +87,39 @@ final class CumulativeStressDayUITests: SeededUITestBaseCase {
         previous.auditTap()
         XCTAssertTrue(waitForLabelChange(period, from: latePeriod), "Previous must expose the morning window")
         selectHour(9)
-        XCTAssertTrue(waitForLabel(selection, containing: "09:00"))
+        XCTAssertTrue(waitForSelectedHour(selection, startingAt: "09:00"))
         XCTAssertTrue(score.waitForNonExistence(timeout: 5), "Morning HRV alone must not imply a saved score")
         XCTAssertTrue(workout.waitForExistence(timeout: 5))
         XCTAssertTrue(waitForLabel(workout, containing: "Outdoor Run"),
                       "The morning run must share the hour axis")
         captureSelectedArea("T05 09 HRV-only gap and outdoor run", visibleID: "stress-day-workout")
+    }
+
+    private func revealPlot(_ plot: XCUIElement, in scroll: XCUIElement) -> Bool {
+        for attempt in 0...6 {
+            guard plot.exists, scroll.exists else { return false }
+            let viewport = scroll.frame
+            let navigation = app.navigationBars.firstMatch
+            let navigationBottom = navigation.exists ? navigation.frame.maxY : viewport.minY
+            let tabBar = app.tabBars.firstMatch
+            let bottom = tabBar.exists ? min(tabBar.frame.minY, viewport.maxY) : viewport.maxY
+            let top = max(navigationBottom, viewport.minY)
+            let frame = plot.frame
+            if frame.minY >= top && frame.maxY <= bottom { return true }
+            guard attempt < 6 else { return false }
+            let movesUp = frame.maxY > bottom
+            let start = scroll.coordinate(withNormalizedOffset: CGVector(dx: 0.55, dy: movesUp ? 0.71 : 0.40))
+            let end = scroll.coordinate(withNormalizedOffset: CGVector(dx: 0.55, dy: movesUp ? 0.48 : 0.63))
+            start.press(forDuration: 0.05, thenDragTo: end)
+        }
+        return false
+    }
+
+    private func waitForSelectedHour(_ element: XCUIElement, startingAt time: String) -> Bool {
+        let selected = XCTNSPredicateExpectation(
+            predicate: NSPredicate { _, _ in element.exists && element.label.hasPrefix(time) }, object: element
+        )
+        return XCTWaiter.wait(for: [selected], timeout: 5) == .completed
     }
 
     private func waitForLabelChange(_ element: XCUIElement, from previous: String) -> Bool {

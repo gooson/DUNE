@@ -126,19 +126,41 @@ struct CumulativeStressDayChart: View {
                     }
                 }
             }
-            Color.clear
-                .contentShape(Rectangle())
-                .gesture(SpatialTapGesture().onEnded { tap in
-                    guard (0..<frame.width).contains(tap.location.x),
-                          let date: Date = proxy.value(atX: tap.location.x),
-                          let hour = hours.first(where: { date >= $0.id && date < $0.interval.end }) else { return }
-                    select(hour)
-                })
             ChartUITestSurface(
                 identifier: "stress-day-chart",
                 label: String(localized: "Saved Scores and Workouts"),
                 value: String(localized: "Use Select Time to read a saved hour.")
             )
+            .allowsHitTesting(false)
+            if let score = selected.score,
+               let x = proxy.position(forX: selected.midpoint),
+               let y = proxy.position(forY: score) {
+                Text(score.formattedWithSeparator())
+                    .font(.caption2.monospacedDigit().weight(.semibold))
+                    .padding(.horizontal, DS.Spacing.xs)
+                    .padding(.vertical, DS.Spacing.xxs)
+                    .background(DS.Color.cardBackground, in: Capsule())
+                    .fixedSize()
+                    .position(x: x, y: max(y - 13, 0))
+                    .accessibilityHidden(true)
+                    .allowsHitTesting(false)
+            }
+            // Use the same plot positions as the marks for native tap targets, including DST hours.
+            ForEach(hours) { hour in
+                if let start = proxy.position(forX: hour.interval.start),
+                   let end = proxy.position(forX: hour.interval.end), end > start {
+                    Button {
+                        select(hour)
+                    } label: {
+                        Rectangle().fill(.clear)
+                            .frame(width: end - start, height: frame.height)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .position(x: (start + end) / 2, y: frame.height / 2)
+                    .accessibilityHidden(true)
+                }
+            }
         }
     }
 }

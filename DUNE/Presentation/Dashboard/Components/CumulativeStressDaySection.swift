@@ -91,8 +91,11 @@ struct CumulativeStressDaySection: View {
 
     @ViewBuilder private var legendLabels: some View {
         Label("No Saved Score", systemImage: "line.diagonal")
-        Label("Workout Records", systemImage: "minus")
-            .foregroundStyle(DS.Color.activity)
+        Label {
+            Text("Workout Records")
+        } icon: {
+            Image(systemName: "minus").foregroundStyle(DS.Color.activity)
+        }
     }
 
     private func pageButton(_ direction: Int, day: CumulativeStressDay) -> some View {
@@ -210,7 +213,6 @@ struct CumulativeStressDaySection: View {
                 VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
                     Text(verbatim: workout.name)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(DS.Color.activity)
                         .accessibilityIdentifier("stress-day-workout")
                     Text(verbatim: intervalLabel(workout.interval))
                     if let overlap = CumulativeStressDay.overlap(workout.interval, hour.interval) {
@@ -242,6 +244,7 @@ struct CumulativeStressDaySection: View {
                 .hour().minute().timeZone(.specificName(.short))
             return interval.start.formatted(style) + " – " + interval.end.formatted(style)
         }
+        formatter.dateStyle = .none
         formatter.timeStyle = .short
         return formatter.string(from: interval.start, to: interval.end)
     }
