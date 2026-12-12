@@ -5,12 +5,17 @@ protocol WorkoutQuerying: Sendable {
     func latestWorkoutDate(before date: Date, excludingIDs: Set<String>) async throws -> Date?
     func fetchWorkouts(days: Int) async throws -> [WorkoutSummary]
     func fetchWorkouts(start: Date, end: Date) async throws -> [WorkoutSummary]
+    func fetchActivityWorkouts(start: Date, end: Date) async throws -> [WorkoutSummary]
     func fetchWorkouts(start: Date, end: Date, limit: Int) async throws -> [WorkoutSummary]
     func fetchArchivedWorkouts(recordIDs: Set<UUID>, excludingIDs: Set<String>) async throws -> [WorkoutSummary]
 }
 
 extension WorkoutQuerying {
     var isReminderHealthDataAvailable: Bool { true }
+
+    func fetchActivityWorkouts(start: Date, end: Date) async throws -> [WorkoutSummary] {
+        try await fetchWorkouts(start: start, end: end)
+    }
 
     func fetchArchivedWorkouts(recordIDs: Set<UUID>, excludingIDs: Set<String>) async throws -> [WorkoutSummary] {
         []
@@ -98,6 +103,16 @@ struct WorkoutQueryService: WorkoutQuerying, Sendable {
     }
 
     func fetchWorkouts(start: Date, end: Date) async throws -> [WorkoutSummary] {
+        try await fetchWorkouts(start: start, end: end, includeDailyLoadDetails: false)
+    }
+
+    func fetchActivityWorkouts(start: Date, end: Date) async throws -> [WorkoutSummary] {
+        try await fetchWorkouts(start: start, end: end, includeDailyLoadDetails: true)
+    }
+
+    private func fetchWorkouts(
+        start: Date, end: Date, includeDailyLoadDetails: Bool
+    ) async throws -> [WorkoutSummary] {
         if let mockData = SimulatorAdvancedMockDataProvider.current() {
             return mockData.workoutSummaries(start: start, end: end)
         }
@@ -117,9 +132,39 @@ struct WorkoutQueryService: WorkoutQuerying, Sendable {
 
         let workouts = try await manager.execute(descriptor)
 
-        return workouts.map { workout in
-            toSummary(workout)
+        let summaries = workouts.map { toSummary($0, includeDailyLoadDetails: includeDailyLoadDetails) }
+        guard includeDailyLoadDetails else { return summaries }
+        return await addingWorkoutEffort(to: summaries, workouts: workouts)
+    }
+
+    private func addingWorkoutEffort(
+        to summaries: [WorkoutSummary], workouts: [HKWorkout]
+    ) async -> [WorkoutSummary] {
+        var result = summaries
+        let indices = summaries.indices.filter { index in
+            let summary = summaries[index]
+            let input = DailyWorkoutLoadService.Workout(
+                id: summary.id, name: summary.type, startedAt: summary.date, duration: summary.duration,
+                zoneSeconds: summary.heartRateZoneSeconds, averageHeartRate: summary.heartRateAvg
+            )
+            return DailyWorkoutLoadService.contribution(input).source == .missingIntensity
         }
+        let effort = EffortScoreService(manager: manager)
+        let batchSize = 4
+        for start in stride(from: 0, to: indices.count, by: batchSize) {
+            guard !Task.isCancelled else { break }
+            let batch = indices[start..<min(start + batchSize, indices.count)]
+            await withTaskGroup(of: (Int, Double?).self) { tasks in
+                for index in batch {
+                    let workout = workouts[index]
+                    tasks.addTask { (index, await effort.availableEffortScore(for: workout)) }
+                }
+                for await (index, score) in tasks {
+                    result[index].dailyLoadEffortScore = score
+                }
+            }
+        }
+        return result
     }
 
     func fetchWorkouts(start: Date, end: Date, limit: Int) async throws -> [WorkoutSummary] {
@@ -181,6 +226,10 @@ struct WorkoutQueryService: WorkoutQuerying, Sendable {
     // MARK: - HKWorkout → WorkoutSummary
 
     func toSummary(_ workout: HKWorkout) -> WorkoutSummary {
+        toSummary(workout, includeDailyLoadDetails: false)
+    }
+
+    private func toSummary(_ workout: HKWorkout, includeDailyLoadDetails: Bool) -> WorkoutSummary {
         let activityType = WorkoutActivityType(healthKit: workout.workoutActivityType)
 
         // Calories
@@ -241,6 +290,9 @@ struct WorkoutQueryService: WorkoutQuerying, Sendable {
             heartRateAvg: hrAvg,
             heartRateMax: hrMax,
             heartRateMin: hrMin,
+            heartRateZoneSeconds: includeDailyLoadDetails ? recordedZoneSeconds(for: workout) : nil,
+            endedAt: includeDailyLoadDetails ? workout.endDate : nil,
+            workoutSourceName: includeDailyLoadDetails ? workout.sourceRevision.source.name : nil,
             averagePace: paceAndSpeed.pace,
             averageSpeed: paceAndSpeed.speed,
             elevationAscended: elevation,
@@ -256,6 +308,11 @@ struct WorkoutQueryService: WorkoutQuerying, Sendable {
     }
 
     // MARK: - Extraction helpers
+
+    private func recordedZoneSeconds(for workout: HKWorkout) -> [TimeInterval]? {
+        guard let group = workout.zoneGroup(for: HKQuantityType(.heartRate)) else { return nil }
+        return WorkoutZoneDistribution(group: group).zones.map(\.durationSeconds)
+    }
 
     private func extractDistance(_ workout: HKWorkout) -> Double? {
         // Try walking/running first (most common) — max 500km per workout

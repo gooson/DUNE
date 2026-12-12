@@ -897,6 +897,23 @@
         }
       }
     },
+    "%@ load points" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "負荷%@ポイント"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "부하 %@점"
+          }
+        }
+      }
+    },
     "%@ m" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1073,6 +1090,23 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ of %2$@ days"
+          }
+        }
+      }
+    },
+    "%@ of %@ workout days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "必要な記録%2$@日のうち%1$@日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "필요한 운동 기록 %2$@일 중 %1$@일"
           }
         }
       }
@@ -1333,6 +1367,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ 촬영 사진"
+          }
+        }
+      }
+    },
+    "%@ workout days in the previous 28 days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "過去28日間で負荷を確認できた日数：%@日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 28일 중 운동량을 확인한 날 %@일"
           }
         }
       }
@@ -5144,6 +5195,23 @@
         }
       }
     },
+    "Above the suggested range" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推奨範囲を上回っています"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "권장 범위보다 높아요"
+          }
+        }
+      }
+    },
     "Accumulated stress is building. Consider extra recovery time." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7171,6 +7239,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "건강 앱에 저장한 운동은 Apple 건강의 iCloud 설정에 따라 동기화됩니다."
+          }
+        }
+      }
+    },
+    "Apple Health workout access is unconfirmed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appleヘルスケアのワークアウト記録を確認できません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple 건강의 운동 기록을 확인하지 못했어요"
+          }
+        }
+      }
+    },
+    "Apple Health workouts are unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appleヘルスケアのワークアウト記録を利用できません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple 건강의 운동 기록을 사용할 수 없어요"
           }
         }
       }
@@ -9629,6 +9731,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "개인 범위 미만"
+          }
+        }
+      }
+    },
+    "Below the suggested range" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推奨範囲を下回っています"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "권장 범위보다 낮아요"
           }
         }
       }
@@ -13227,6 +13346,23 @@
         }
       }
     },
+    "Collecting workout history" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウト履歴を収集中です"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 운동 기록을 모으는 중이에요"
+          }
+        }
+      }
+    },
     "Colors follow the selected theme." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -15694,6 +15830,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 기기의 백업 목록을 불러오지 못했습니다."
+          }
+        }
+      }
+    },
+    "Couldn't load workout records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウト記録を読み込めませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 기록을 불러오지 못했어요"
           }
         }
       }
@@ -20267,6 +20420,40 @@
         }
       }
     },
+    "Estimated from average heart rate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平均心拍数から推定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "평균 심박으로 추정"
+          }
+        }
+      }
+    },
+    "Estimated from saved effort" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録した自覚的運動強度から推定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장된 체감 강도로 추정"
+          }
+        }
+      }
+    },
     "Estimated Time" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -20306,6 +20493,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "최대 심박수를 %lldbpm으로 가정한 추정치입니다."
+          }
+        }
+      }
+    },
+    "Estimated workout load" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録から推定した運動負荷"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 기록으로 추정한 부하"
           }
         }
       }
@@ -20550,6 +20754,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "초과 수면"
+          }
+        }
+      }
+    },
+    "Excluded · no heart rate or effort" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "集計対象外・心拍数と自覚的運動強度なし"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "미반영 · 심박과 체감 강도 없음"
+          }
+        }
+      }
+    },
+    "Excluded · no workout time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "集計対象外・運動時間なし"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "미반영 · 운동 시간 없음"
           }
         }
       }
@@ -27889,6 +28127,23 @@
         }
       }
     },
+    "In the suggested range" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推奨範囲に入っています"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "권장 범위 안에 있어요"
+          }
+        }
+      }
+    },
     "Inbox is all caught up" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -28414,6 +28669,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "강도 · %@%%"
+          }
+        }
+      }
+    },
+    "Intensity data is missing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "運動強度の記録がありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 강도 기록이 없어요"
           }
         }
       }
@@ -31164,6 +31436,40 @@
         }
       }
     },
+    "Load points" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "負荷ポイント"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "부하 점수"
+          }
+        }
+      }
+    },
+    "Load points combine workout time and intensity." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "運動時間と強度から負荷ポイントを算出します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 시간과 강도를 반영한 점수예요."
+          }
+        }
+      }
+    },
     "Load units are estimated from HealthKit workout duration and distance." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -31359,6 +31665,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "훈련 데이터 로딩 중..."
+          }
+        }
+      }
+    },
+    "Loading workout records…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウト記録を読み込み中…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 기록을 불러오는 중이에요"
           }
         }
       }
@@ -33979,6 +34302,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "최근 운동이 피로도에 더 많이 기여"
+          }
+        }
+      }
+    },
+    "More workout days needed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトの記録日数が足りません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 기록을 더 모아야 해요"
           }
         }
       }
@@ -37761,6 +38101,23 @@
         }
       }
     },
+    "No workouts recorded today" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日のワークアウト記録はありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 기록된 운동이 없어요"
+          }
+        }
+      }
+    },
     "NO₂" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -40625,6 +40982,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "개인 기록 리뉴얼"
+          }
+        }
+      }
+    },
+    "Personal workout baseline" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "個人の運動基準値"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "개인 운동 기준선"
           }
         }
       }
@@ -44279,6 +44653,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@부터 %@까지 기록된 건강 정보예요."
+          }
+        }
+      }
+    },
+    "Recorded heart rate zones" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録された心拍数ゾーン"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록된 심박 구간"
           }
         }
       }
@@ -51629,6 +52020,23 @@
         }
       }
     },
+    "Sleep used for readiness" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "準備度に反映した睡眠"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "준비도에 반영된 수면"
+          }
+        }
+      }
+    },
     "Sleep was %@ min longer than your recent average." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -52418,6 +52826,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "사용할 수 없는 종목이 있어요. 다른 운동을 선택하세요."
+          }
+        }
+      }
+    },
+    "Some workout load is missing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "負荷を確認できた記録のみを集計しています"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동량이 확인된 기록만 더했어요"
           }
         }
       }
@@ -54690,6 +55115,57 @@
         }
       }
     },
+    "Suggested range" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推奨範囲"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "권장 범위"
+          }
+        }
+      }
+    },
+    "Suggested Range" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推奨範囲の根拠"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "권장 범위 근거"
+          }
+        }
+      }
+    },
+    "Suggested range pending" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推奨範囲の算出待ち"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "권장 범위 산출 대기"
+          }
+        }
+      }
+    },
     "Suggested Routines" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -55824,6 +56300,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "정적을 가르는 손"
+          }
+        }
+      }
+    },
+    "The range uses the previous 28 days of workouts with intensity data. Today's readiness can lower the range." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "過去28日間の運動強度の記録を使用します。今日の準備度に応じて範囲が下がる場合があります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 28일의 운동 강도 기록을 바탕으로 계산해요. 오늘 준비도에 따라 범위가 낮아질 수 있어요."
+          }
+        }
+      }
+    },
+    "The range uses today's measured readiness and sleep." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推奨範囲には今日の準備度と睡眠の測定値を使用します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 준비도와 수면 측정값을 범위 계산에 사용해요."
           }
         }
       }
@@ -57767,6 +58277,23 @@
         }
       }
     },
+    "Today's load" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日の累計"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 누적"
+          }
+        }
+      }
+    },
     "Today's Plan" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -58003,6 +58530,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "오늘의 운동"
+          }
+        }
+      }
+    },
+    "Today's Workout Load" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日の運動負荷"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 운동량"
           }
         }
       }
@@ -61798,6 +62342,23 @@
         }
       }
     },
+    "Waiting for readiness and sleep" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "準備度と睡眠の記録を待っています"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "준비도와 수면 기록을 기다리고 있어요"
+          }
+        }
+      }
+    },
     "Waiting for the first live update." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -64224,6 +64785,23 @@
         }
       }
     },
+    "Workout Contributions" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウト別の内訳"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동별 기여"
+          }
+        }
+      }
+    },
     "Workout count before, during, and after injury (14-day windows)" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -64939,6 +65517,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동 시간"
+          }
+        }
+      }
+    },
+    "Workout time is missing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "運動時間の記録がありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 시간 기록이 없어요"
           }
         }
       }

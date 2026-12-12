@@ -89,6 +89,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-12-12 [오늘 운동량 실제 화면 19장](actual/today-workout-load-2026-12-12/index.html)을 등록했다. 일반 iPhone·iPad·Duo 접힘·펼침에서 A01 요약, A22 권장 범위와 근거, A23 운동별 기여 및 Activity로 복귀를 확인했다. 일반 iPhone에서는 기준선 부족, 운동 강도 누락, 0건, 부분 합계, 조회 실패 및 붉은 항적 다크의 한국어 최대 글씨도 확인했다. Duo는 실행 전후 외부 LCD와 내부 LCD-1의 활성 상태를 확인했다.
+
 2026-12-12 [웰니스 기록 범위 실제 화면 16장](actual/wellness-record-coverage-2026-12-12/index.html)을 등록했다. iPhone·iPad·Duo 접힘·펼침의 H01 진입 행, H15 기록 범위와 일부 조회 실패, H16 수면 측정 내역을 합성 데이터로 확인했다. Duo는 실행 전후에 활성 LCD와 LCD-1을 조회하고 실제 PNG 및 접근성 자료로 확인했다.
 
 2026-12-12 [GymKit 실제 화면](actual/gymkit-2026-12-12/index.html)에 iPhone·iPad·Watch와 전용 Duo의 접힘·펼침 캡처를 보존했다. 운동 메뉴, 연결 안내, W28의 GymKit 출처 표시 여부를 합성 운동 기록으로 확인했다. Duo의 활성 패널을 검사 전후에 확인했고, 펼침은 내부 패널에서 직접 캡처했다.

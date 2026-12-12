@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUNE · 오늘 운동량</title>
+<style>
+:root{color-scheme:dark;--paper:#12100e;--phone:#1e1715;--surface:#2c211e;--text:#fff3e8;--muted:#d3bcb0;--edge:#543a33;--today:#ffbd8b;--range:#f8aa99;--sleep:#d9bafb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#37231d,transparent 36rem),var(--paper);color:var(--text);font:15px/1.52 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}
+main{max-width:1480px;margin:auto;padding:clamp(18px,4vw,60px)}h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,5vw,64px);letter-spacing:-.055em;line-height:1.1}h2{font-size:26px;letter-spacing:-.035em;line-height:1.2}h3{font-size:16px}a,button{color:inherit}button{font:inherit;background:none;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--today);outline-offset:3px}.intro{margin:12px 0 22px;color:var(--muted);max-width:58ch}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 26px}.controls button{padding:9px 13px;min-height:44px;border:1px solid var(--edge);border-radius:12px}.controls button[aria-pressed=true]{color:var(--today);border-color:var(--today)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}.phone{min-width:0;display:flex;flex-direction:column;position:relative;isolation:isolate;min-height:550px;border:1px solid var(--edge);border-radius:30px;overflow:hidden;background:linear-gradient(172deg,#4b2721 0,#251a17 23%,var(--phone) 49%);padding:17px}.phone:target{border-color:var(--today);box-shadow:0 0 0 2px var(--today)}.bar-top{display:flex;align-items:center;justify-content:space-between;min-height:44px;color:var(--muted);font-size:12px}.back{color:var(--today);display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.phone header{margin:8px 0 19px}.phone header p{font-size:13px;color:var(--muted);margin-top:4px}.card{background:var(--surface);border:1px solid var(--edge);border-radius:18px;padding:15px}.eyebrow{font-size:13px;color:var(--muted)}.number{font-size:53px;line-height:1.12;font-weight:750;letter-spacing:-.065em;font-variant-numeric:tabular-nums;color:var(--today);margin-top:3px}.number small{color:var(--muted);font-size:15px;letter-spacing:0;padding-left:6px;font-weight:500}.range-text{color:var(--range);font-weight:650;margin-top:2px}.gauge{height:14px;position:relative;background:#594039;border-radius:10px;margin-top:21px}.fill,.band,.cursor{position:absolute;height:100%;border-radius:12px}.fill{background:#d78154;left:0;width:var(--value)}.band{left:var(--lower);width:var(--band);background:repeating-linear-gradient(135deg,#ffc6b8 0 3px,#ac594d 3px 6px);border:1px solid #ffc6b8}.cursor{left:var(--value);width:4px;height:24px;top:-5px;background:#fff0df;transform:translateX(-2px);box-shadow:0 0 0 2px #32201d}.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:7px}.legend{display:flex;gap:13px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:12px}.legend b{color:var(--today)}.legend strong{color:var(--range)}.nav-row{display:flex;align-items:center;justify-content:space-between;min-height:48px;border-bottom:1px solid var(--edge);text-decoration:none;gap:9px}.nav-row span:last-child{color:var(--today);font-size:20px}.nav-row:hover,.back:hover{text-decoration:underline}.nav{margin-top:9px}.tabbar{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:auto;padding:13px 3px 2px;font-size:11px;color:var(--muted);border-top:1px solid var(--edge)}.tabbar span{display:grid;justify-items:center;gap:2px}.tabbar b{font-size:18px;line-height:1;font-weight:500}.tabbar [aria-current]{color:var(--today);font-weight:700}.spacer{height:19px}.factor,.entry{display:flex;align-items:flex-start;justify-content:space-between;gap:9px;padding:13px 0;border-bottom:1px solid var(--edge)}.factor:last-child,.entry:last-child{border-bottom:0}.factor:first-child,.entry:first-child{padding-top:0}.factor p,.entry p,.status-copy,.foot{font-size:13px;color:var(--muted)}.factor output,.entry output{white-space:nowrap;font-weight:700;color:var(--today);font-variant-numeric:tabular-nums}.factor.sleep output{color:var(--sleep)}.mini{margin-top:7px;height:6px;border-radius:8px;background:#5b3d34;overflow:hidden}.mini b{display:block;background:var(--today);height:100%;width:var(--share)}.entry>div{flex:1}.foot{margin-top:12px}.progress{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:17px}.progress i{height:8px;background:#5d4138;border-radius:8px}.progress i.hit{background:var(--today)}.status-copy{margin-top:7px}.subcard{margin-top:12px}.strip{color:var(--muted);margin:20px 0 0;font-size:13px}.strip a{color:var(--today)}.strip a:hover{text-decoration:none}
+@media(prefers-color-scheme:light){:root:not([data-mode=dark]){color-scheme:light;--paper:#f8eee5;--phone:#fff8f1;--surface:#fff4ea;--text:#3c231e;--muted:#685049;--edge:#d1a99c;--today:#943918;--range:#8c352a;--sleep:#69459c}:root:not([data-mode=dark]) body{background:radial-gradient(ellipse at 15% 0%,#efc3ad,transparent 36rem),var(--paper)}:root:not([data-mode=dark]) .phone{background:linear-gradient(172deg,#efc1b0 0,#f8e5d9 25%,var(--phone) 49%)}}
+@media(max-width:370px){.factor,.entry{flex-wrap:wrap}.phone{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+<h1>오늘 운동량</h1>
+<p class="intro">오늘 쌓인 운동 부하와 개인 권장 범위를 한 눈금에 표시합니다. 값과 운동은 합성 예시입니다.</p>
+<div class="controls" aria-label="합성 기록 상태">
+<button type="button" data-scenario="ready" aria-pressed="true">기록 충분</button>
+<button type="button" data-scenario="short" aria-pressed="false">기준선 부족</button>
+<button type="button" data-scenario="nohr" aria-pressed="false">심박 미수신</button>
+<button type="button" data-scenario="zero" aria-pressed="false">운동 0건 확인</button>
+<button type="button" data-scenario="partial" aria-pressed="false">일부 기록 누락</button>
+<button type="button" data-scenario="unknown" aria-pressed="false">기록 조회 불가</button>
+</div>
+<div class="grid">
+<section class="phone" id="summary" aria-labelledby="summary-title">
+<div class="bar-top"><span>Activity</span><span>12월 12일</span></div>
+<header><h2 id="summary-title">오늘 운동량</h2><p id="summary-caption">오늘 완료한 운동 2건</p></header>
+<div class="card" id="summary-card" aria-live="polite"></div>
+<nav class="nav" aria-label="운동량 상세"><a class="nav-row" href="#evidence" id="evidence-link"><span>권장 범위 근거</span><span aria-hidden="true">›</span></a><a class="nav-row" href="#contributions"><span>오늘 운동별 기여</span><span aria-hidden="true">›</span></a></nav>
+<div class="spacer"></div>
+<div class="tabbar" aria-label="기본 탭 바"><span><b aria-hidden="true">◉</b>Today</span><span aria-current="page"><b aria-hidden="true">◒</b>Activity</span><span><b aria-hidden="true">♡</b>Wellness</span><span><b aria-hidden="true">▤</b>Life</span></div>
+</section>
+<section class="phone" id="evidence" aria-labelledby="evidence-title">
+<div class="bar-top"><a href="#summary" class="back">‹ 오늘 운동량</a><span>Activity</span></div>
+<header><h2 id="evidence-title">권장 범위 근거</h2><p id="evidence-caption">오늘 권장 범위 · 48–68점</p></header>
+<div class="card" id="evidence-card"></div>
+<p class="foot">오늘 준비도에 반영된 수면을 함께 표시합니다.</p>
+<a class="nav-row" href="#contributions"><span>오늘 운동별 기여</span><span aria-hidden="true">›</span></a>
+</section>
+<section class="phone" id="contributions" aria-labelledby="contributions-title">
+<div class="bar-top"><a href="#summary" class="back">‹ 오늘 운동량</a><span>Activity</span></div>
+<header><h2 id="contributions-title">운동별 기여</h2><p id="contrib-caption">두 운동에서 42점</p></header>
+<div class="card" id="contrib-card"></div>
+</section>
+<section class="phone" id="waiting" aria-labelledby="waiting-title">
+<div class="bar-top"><a href="#summary" class="back">‹ 오늘 운동량</a><span>Activity</span></div>
+<header><h2 id="waiting-title">권장 범위 산출 대기</h2><p>이전 운동 기록</p></header>
+<div class="card" id="waiting-card"></div>
+<div class="card subcard"><div class="eyebrow">오늘까지 확인한 운동량</div><div id="waiting-total" class="number">42<small>점</small></div><a class="nav-row" href="#contributions"><span>오늘 운동별 기여</span><span aria-hidden="true">›</span></a></div>
+</section>
+</div>
+<p class="strip">화면 순서 <a href="#summary">Activity의 오늘 운동량</a> → <a href="#evidence">범위 근거</a> → <a href="#contributions">운동별 기여</a> · <a href="#waiting">산출 대기</a></p>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+const scenarios={
+ ready:{value:42,range:true,count:'오늘 완료한 운동 2건',summary:'권장 범위 시작까지 6점',entries:['walk','stairs']},
+ short:{value:42,count:'오늘 완료한 운동 2건',summary:'이전 운동 기록을 모으는 중',entries:['walk','stairs']},
+ nohr:{value:null,range:true,count:'심박을 확인하지 못한 운동 2건',summary:'심박 기록이 없어 오늘 운동량을 산출할 수 없어요.',entries:['walkMissing','stairsMissing']},
+ zero:{value:0,range:true,count:'오늘 확인된 운동 0건',summary:'오늘 완료한 운동이 없어요.',entries:[]},
+ partial:{value:18,range:true,count:'운동 2건 중 1건 반영',summary:'확인한 운동만 합산했어요.',entries:['walk','stairsMissing']},
+ unknown:{value:null,count:'운동 기록 조회 불가',summary:'운동 기록을 다시 불러와 주세요.',entries:[]}
+};
+const workouts={
+ walk:['09:22','빠른 걷기','18분 · 심박 구간 · Apple Watch','+18',43],
+ stairs:['13:42','계단 오르기','12분 · 심박 구간 · Apple Watch','+24',57],
+ walkMissing:['09:22','빠른 걷기','18분 · 심박 기록 없음','미반영',0],
+ stairsMissing:['13:42','계단 오르기','12분 · 심박 기록 없음','미반영',0]
+};
+function show(key){
+ const state=scenarios[key];
+ document.querySelectorAll('[data-scenario]').forEach(button=>button.setAttribute('aria-pressed',button.dataset.scenario===key));
+ byId('summary-caption').textContent=state.count;
+ byId('summary-card').innerHTML=`<div class="eyebrow">${key==='partial'?'확인한 누적':'오늘 누적'}</div><div class="number">${state.value===null?'—':state.value+'<small>점</small>'}</div><p class="range-text">${state.range?'권장 48–68점':'권장 범위 산출 대기'}</p>${state.range?`<div class="gauge" role="img" aria-label="권장 48에서 68점, 오늘 누적 ${state.value===null?'산출 불가':state.value+'점'}" style="--value:${(state.value??0)/80*100}%;--lower:60%;--band:25%">${state.value===null?'':'<div class="fill"></div>'}<div class="band"></div>${state.value===null?'':'<div class="cursor"></div>'}</div><div class="ticks"><span>0</span><span>40</span><span>80점</span></div><div class="legend"><b>│ 누적 표식</b><strong>▧ 권장 범위</strong></div>`:''}<p class="status-copy">${state.summary}</p>`;
+ byId('evidence-link').href=state.range?'#evidence':'#waiting';
+ byId('evidence-caption').textContent=state.range?'오늘 권장 범위 · 48–68점':'권장 범위 산출 대기';
+ byId('evidence-card').innerHTML=state.range?`<div class="factor"><div><h3>개인 운동 기준선</h3><p>이전 28일 · 운동량이 확인된 12일</p></div><output>58점</output></div><div class="factor"><div><h3>오늘 운동 준비도</h3><p>오늘 권장 범위에 반영</p></div><output>72점</output></div><div class="factor sleep"><div><h3>어젯밤 수면</h3><p>오늘 준비도에 사용 · 07:14 종료</p></div><output>7시간 12분</output></div>`:`<h3>${key==='unknown'?'운동 기록을 확인할 수 없어요':'이전 운동 기록이 더 필요해요'}</h3><p class="status-copy">${key==='unknown'?'기록을 불러온 뒤 범위를 확인할 수 있어요.':'운동량이 확인된 날이 7일 모이면 범위를 확인할 수 있어요.'}</p>`;
+ byId('contrib-caption').textContent=state.value===null?state.count:key==='partial'?'확인한 합계 18점':`오늘 누적 ${state.value}점`;
+ byId('contrib-card').innerHTML=state.entries.length?state.entries.map(entry=>{const [time,name,source,value,share]=workouts[entry];return `<div class="entry"><div><div class="eyebrow">${time}</div><h3>${name}</h3><p>${source}</p>${share?`<div class="mini" aria-hidden="true"><b style="--share:${share}%"></b></div>`:''}</div><output>${value}</output></div>`}).join(''):`<p>${state.summary}</p>`;
+ byId('waiting-card').innerHTML=key==='unknown'?'<h3>운동 기록을 확인할 수 없어요</h3><p class="status-copy">기록 조회 상태를 확인하고 다시 시도해 주세요.</p>':`<h3>이전 운동 기록이 더 필요해요</h3><div class="progress" role="img" aria-label="7일 중 4일 확인">${Array.from({length:7},(_,i)=>`<i class="${i<4?'hit':''}"></i>`).join('')}</div><p class="status-copy">최근 28일 중 운동량이 확인된 날 4 / 7일</p>`;
+ byId('waiting-total').innerHTML=state.value===null?'—':state.value+'<small>점</small>';
+}
+document.querySelectorAll('[data-scenario]').forEach(button=>button.addEventListener('click',()=>show(button.dataset.scenario)));
+show('ready');
+</script>
+</body>
+</html>

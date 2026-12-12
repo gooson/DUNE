@@ -253,6 +253,11 @@ actor HealthKitManager: HealthKitManaging {
         return accessWindow.limitedStartDate(for: type.identifier)
     }
 
+    func currentLimitedWorkoutReadStartDate() async throws -> Date? {
+        let type = HKObjectType.workoutType()
+        return try await store.earliestAuthorizedSampleDate(for: [type])[type]
+    }
+
     func pointSampleQueryStart(for type: HKObjectType, intendedStart: Date) -> Date {
         accessWindow.pointSampleQueryStart(for: type.identifier, intendedStart: intendedStart)
     }
