@@ -4,7 +4,7 @@
 /// intervals and a fixed clock through --uitest-night-sleep-scenario.
 @MainActor
 class NightSleepFixtureUITestBaseCase: SeededUITestBaseCase {
-    var nightSleepScenario: String { "full" }
+    nonisolated var nightSleepScenario: String { "full" }
 
     override var initialTabSelectionArgument: String? { "wellness" }
 
@@ -109,11 +109,14 @@ final class NightSleepFullFlowUITests: NightSleepFixtureUITestBaseCase {
         XCTAssertNotEqual(bedtime.label, originalBedtime, "Bedtime should follow the saved wake target")
         let savedWake = wake.label
         let savedBedtime = bedtime.label
+        waitForReadyReminderToggle()
+        let savedReminder = status.label
 
         goBackToLastNight()
         openTonightPlan()
         XCTAssertEqual(app.descendants(matching: .any)["nightly-plan-wake"].firstMatch.label, savedWake)
         XCTAssertEqual(app.descendants(matching: .any)["nightly-plan-bedtime"].firstMatch.label, savedBedtime)
+        XCTAssertEqual(app.descendants(matching: .any)["nightly-plan-reminder-status"].firstMatch.label, savedReminder)
         addScreenshotAttachment(named: "H18-nightly-plan-saved-revisit")
     }
 
@@ -126,7 +129,7 @@ final class NightSleepFullFlowUITests: NightSleepFixtureUITestBaseCase {
 
 @MainActor
 final class NightSleepAggregateUITests: NightSleepFixtureUITestBaseCase {
-    override var nightSleepScenario: String { "aggregate" }
+    nonisolated override var nightSleepScenario: String { "aggregate" }
 
     func testAggregateOnlyHasNoInventedStages() {
         openLastNight()
@@ -138,7 +141,7 @@ final class NightSleepAggregateUITests: NightSleepFixtureUITestBaseCase {
 
 @MainActor
 final class NightSleepScarceUITests: NightSleepFixtureUITestBaseCase {
-    override var nightSleepScenario: String { "scarce" }
+    nonisolated override var nightSleepScenario: String { "scarce" }
 
     func testScarceRecordExplainsMissingTimeline() {
         openLastNight()
@@ -150,7 +153,7 @@ final class NightSleepScarceUITests: NightSleepFixtureUITestBaseCase {
 
 @MainActor
 final class NightSleepBlockedUITests: NightSleepFixtureUITestBaseCase {
-    override var nightSleepScenario: String { "blocked" }
+    nonisolated override var nightSleepScenario: String { "blocked" }
 
     func testDeniedNotificationKeepsPlanReadable() {
         openLastNight()

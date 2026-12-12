@@ -5,6 +5,8 @@ enum NightSleepFlowFixture {
         case full, aggregate, scarce, blocked
     }
 
+    @MainActor static var pendingReminder: Date?
+
     static var scenario: Scenario? {
         #if DEBUG && targetEnvironment(simulator)
         let args = ProcessInfo.processInfo.arguments

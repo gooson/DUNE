@@ -23,7 +23,6 @@ struct NightlyBedtimePlanView: View {
     @State private var isChangingReminder = false
     @State private var reminderFailed = false
     @State private var context: SleepDeficitAnalysis?
-    @State private var simulatedPending: Date?
 
     private let reminder = NightlyBedtimeReminder()
 
@@ -306,7 +305,7 @@ struct NightlyBedtimePlanView: View {
         if NightSleepFlowFixture.scenario == .blocked {
             reminderStatus = .permissionDenied
         } else if NightSleepFlowFixture.scenario != nil {
-            reminderStatus = simulatedPending.map(NightlyBedtimeReminder.Status.pending) ?? .notScheduled
+            reminderStatus = NightSleepFlowFixture.pendingReminder.map(NightlyBedtimeReminder.Status.pending) ?? .notScheduled
         } else {
             let status = await reminder.status()
             if !isChangingReminder { reminderStatus = status }
@@ -322,7 +321,7 @@ struct NightlyBedtimePlanView: View {
             defer { isChangingReminder = false }
             now = NightSleepFlowFixture.now ?? .now
             if NightSleepFlowFixture.scenario != nil {
-                simulatedPending = enabled ? schedule?.reminder : nil
+                NightSleepFlowFixture.pendingReminder = enabled ? schedule?.reminder : nil
                 await refreshReminder()
                 return
             }
