@@ -2,12 +2,106 @@
   "version": "1.0.0",
   "features": [
     {
+      "id": "redBreathTheme",
+      "titleKey": "Red Breath",
+      "summaryKey": "Each tab opens onto a different warm red scene.",
+      "symbolName": "paintpalette.fill",
+      "area": "settings",
+      "pathKey": "Open Settings, then Appearance, then Red Breath.",
+      "media": [
+        {
+          "assetName": "WhatsNew/RedBreathToday",
+          "captionKey": "A ribbon marks the finish line in Today.",
+          "altKey": "Today screen with a red ribbon behind the condition card"
+        },
+        {
+          "assetName": "WhatsNew/RedBreathActivity",
+          "captionKey": "Activity shows a barbell plate scene.",
+          "altKey": "Activity screen with red barbell plates behind the content"
+        }
+      ],
+      "isFeatured": true,
+      "videoResource": "redBreath"
+    },
+    {
+      "id": "stairFloorEstimate",
+      "titleKey": "Stair Floor Estimate",
+      "summaryKey": "Watch estimates floors from your steps. You can replace the estimate with the machine count in your workout record.",
+      "symbolName": "figure.stair.stepper",
+      "area": "watch",
+      "pathKey": "Open a stair machine workout on Watch, or its record in Activity on iPhone.",
+      "media": [
+        {
+          "assetName": "WhatsNew/StairFloorWatch",
+          "captionKey": "See estimated floors during the Watch workout.",
+          "altKey": "Apple Watch workout screen showing an estimate of 80 floors"
+        },
+        {
+          "assetName": "WhatsNew/StairFloorEditor",
+          "captionKey": "Enter the floor count shown on the machine.",
+          "altKey": "iPhone workout record with a floor count editor"
+        },
+        {
+          "assetName": "WhatsNew/StairFloorCorrected",
+          "captionKey": "The saved record shows the entered floor count.",
+          "altKey": "iPhone workout record showing the saved machine value of 82 floors"
+        }
+      ]
+    },
+    {
+      "id": "watchRestAdjustment",
+      "titleKey": "Adjust Rest on Apple Watch",
+      "summaryKey": "Touch and hold the +30-second button to adjust remaining rest in 10-second steps.",
+      "symbolName": "timer",
+      "area": "watch",
+      "pathKey": "On Watch, finish a strength set and touch and hold +30 seconds on the rest timer.",
+      "media": [
+        {
+          "assetName": "WhatsNew/WatchRestDefault",
+          "captionKey": "Touch and hold +30 seconds to open adjustment.",
+          "altKey": "Apple Watch rest timer with a +30 seconds button"
+        },
+        {
+          "assetName": "WhatsNew/WatchRestAdjustment",
+          "captionKey": "Adjust the remaining rest in 10-second steps.",
+          "altKey": "Apple Watch rest timer with minus 10 seconds, plus 10 seconds, and Done controls"
+        }
+      ]
+    },
+    {
+      "id": "dayTimeline",
+      "titleKey": "Day Timeline",
+      "summaryKey": "See sleep, workouts, habits, and plans on the same day. Tap a workout to open its record.",
+      "symbolName": "list.bullet.rectangle",
+      "area": "today",
+      "pathKey": "Open Today, then Day Records, then View Day Timeline.",
+      "media": [
+        {
+          "assetName": "WhatsNew/DayTimeline",
+          "captionKey": "Review sleep, workouts, habits, and plans in time order.",
+          "altKey": "Today timeline listing sleep, exercise, habits, and plans"
+        },
+        {
+          "assetName": "WhatsNew/DayTimelineWorkout",
+          "captionKey": "Open a workout row to review its details.",
+          "altKey": "Workout detail opened from the Today timeline"
+        }
+      ]
+    },
+    {
       "id": "conditionScore",
       "titleKey": "Condition Score",
       "summaryKey": "Check your HRV and resting heart rate to see how ready your body is each day.",
       "symbolName": "heart.text.square.fill",
       "area": "today",
-      "pathKey": "Open the condition card in Today."
+      "pathKey": "Open the condition card in Today.",
+      "media": [
+        {
+          "assetName": "WhatsNew/ConditionScoreDetail",
+          "captionKey": "See the score alongside HRV and resting heart rate.",
+          "altKey": "Condition detail showing the current score, HRV, and resting heart rate"
+        }
+      ]
     },
     {
       "id": "siriHealthQueries",
@@ -71,7 +165,19 @@
       "summaryKey": "View a recorded route on the map. When sharing it, you can hide the areas around the start and finish.",
       "symbolName": "map",
       "area": "activity",
-      "pathKey": "Open a recorded outdoor workout in Activity and select its route."
+      "pathKey": "Open a recorded outdoor workout in Activity and select its route.",
+      "media": [
+        {
+          "assetName": "WhatsNew/OutdoorRouteDetail",
+          "captionKey": "Review the saved route on a map.",
+          "altKey": "Outdoor workout detail with a recorded route map"
+        },
+        {
+          "assetName": "WhatsNew/OutdoorRoutePrivateShare",
+          "captionKey": "Hide the areas near the start and finish when sharing.",
+          "altKey": "Route sharing preview with the start and finish areas hidden"
+        }
+      ]
     },
     {
       "id": "treadmillIncline",
@@ -131,7 +237,7 @@
     },
     {
       "id": "artistThemes",
-      "titleKey": "Nine Artist Themes",
+      "titleKey": "Artist Themes",
       "summaryKey": "Choose a theme for your health screens and change the app icon in Settings.",
       "symbolName": "paintpalette",
       "area": "settings",
