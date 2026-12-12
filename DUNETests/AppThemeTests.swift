@@ -19,6 +19,7 @@ struct AppThemeTests {
         #expect(AppTheme.patisserie.rawValue == "patisserie")
         #expect(AppTheme.crimsonWake.rawValue == "crimsonWake")
         #expect(AppTheme.quietHand.rawValue == "quietHand")
+        #expect(AppTheme.redBreath.rawValue == "redBreath")
     }
 
     @Test("Codable round-trip preserves identity")
@@ -32,7 +33,7 @@ struct AppThemeTests {
 
     @Test("CaseIterable includes all themes")
     func allCases() {
-        #expect(AppTheme.allCases.count == 11)
+        #expect(AppTheme.allCases.count == 12)
         #expect(AppTheme.allCases.contains(.desertWarm))
         #expect(AppTheme.allCases.contains(.oceanCool))
         #expect(AppTheme.allCases.contains(.forestGreen))
@@ -44,6 +45,7 @@ struct AppThemeTests {
         #expect(AppTheme.allCases.contains(.patisserie))
         #expect(AppTheme.allCases.contains(.crimsonWake))
         #expect(AppTheme.allCases.contains(.quietHand))
+        #expect(AppTheme.allCases.contains(.redBreath))
     }
 
     @Test("Init from unknown rawValue returns nil")
@@ -58,6 +60,7 @@ struct AppThemeTests {
         #expect(AppTheme.resolvedTheme(fromPersistedRawValue: "articDawn") == .arcticDawn)
         #expect(AppTheme.resolvedTheme(fromPersistedRawValue: " arcticDawn ") == .arcticDawn)
         #expect(AppTheme.normalizedRawValue(fromPersistedRawValue: "articDawn") == AppTheme.arcticDawn.rawValue)
+        #expect(AppTheme.resolvedTheme(fromPersistedRawValue: " redBreath ") == .redBreath)
     }
 
     @Test("Asset prefix mapping is stable for each theme")
@@ -73,11 +76,12 @@ struct AppThemeTests {
         #expect(AppTheme.patisserie.assetPrefix == "Patisserie")
         #expect(AppTheme.crimsonWake.assetPrefix == "CrimsonWake")
         #expect(AppTheme.quietHand.assetPrefix == "QuietHand")
+        #expect(AppTheme.redBreath.assetPrefix == "RedBreath")
     }
 
     @Test("usesGlassBorder returns true for glass-border themes")
     func glassBorderThemes() {
-        let glassThemes: [AppTheme] = [.sakuraCalm, .arcticDawn, .solarPop, .waterLilies, .patisserie, .crimsonWake, .quietHand]
+        let glassThemes: [AppTheme] = [.sakuraCalm, .arcticDawn, .solarPop, .waterLilies, .patisserie, .crimsonWake, .quietHand, .redBreath]
         let plainThemes: [AppTheme] = [.desertWarm, .oceanCool, .forestGreen, .contourAtlas]
 
         for theme in glassThemes {

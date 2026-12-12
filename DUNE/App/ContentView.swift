@@ -307,6 +307,7 @@ struct ContentView: View {
                 }
                 .environment(\.wavePreset, .today)
                 .environment(\.waveColor, selectedTheme.tabTodayColor)
+                .environment(\.artistTabPlaybackVisible, selectedSection == .today && todayNavPath.isEmpty)
             } label: {
                 Label { Text(verbatim: AppSection.today.title) } icon: { Image(systemName: AppSection.today.icon) }
                     .accessibilityIdentifier("tab-today")
@@ -331,6 +332,7 @@ struct ContentView: View {
                 }
                 .environment(\.wavePreset, .train)
                 .environment(\.waveColor, selectedTheme.tabTrainColor)
+                .environment(\.artistTabPlaybackVisible, selectedSection == .train && trainNavPath.isEmpty)
             } label: {
                 Label { Text(verbatim: AppSection.train.title) } icon: { Image(systemName: AppSection.train.icon) }
                     .accessibilityIdentifier("tab-activity")
@@ -350,6 +352,7 @@ struct ContentView: View {
                 }
                 .environment(\.wavePreset, .wellness)
                 .environment(\.waveColor, selectedTheme.tabWellnessColor)
+                .environment(\.artistTabPlaybackVisible, selectedSection == .wellness && wellnessNavPath.isEmpty)
             } label: {
                 Label { Text(verbatim: AppSection.wellness.title) } icon: { Image(systemName: AppSection.wellness.icon) }
                     .accessibilityIdentifier("tab-wellness")
@@ -392,6 +395,7 @@ struct ContentView: View {
                 }
                 .environment(\.wavePreset, .life)
                 .environment(\.waveColor, selectedTheme.tabLifeColor)
+                .environment(\.artistTabPlaybackVisible, selectedSection == .life && lifeNavPath.isEmpty)
             } label: {
                 Label { Text(verbatim: AppSection.life.title) } icon: { Image(systemName: AppSection.life.icon) }
                     .accessibilityIdentifier("tab-life")
