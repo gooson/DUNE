@@ -57,6 +57,12 @@ struct IntakeSummary: Equatable, Sendable {
     var caffeine: Int?
     var lastCaffeineAt: Date?
 
+    /// Keep the actual ratio for text even when the glass has reached its rim.
+    func waterProgress(goal: Int?) -> Double? {
+        guard let water, let goal, goal > 0 else { return nil }
+        return Double(water) / Double(goal)
+    }
+
     init(records: [IntakeRecord]) {
         let included = records.filter { $0.inclusion == .included }
         let water = included.filter { $0.kind == .water }
