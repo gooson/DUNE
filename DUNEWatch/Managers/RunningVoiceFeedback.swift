@@ -4,6 +4,7 @@ import Observation
 @MainActor
 protocol RunningVoiceSpeaking: AnyObject {
     func speak(_ text: String, language: String, volume: Float, onFinish: @escaping @MainActor () -> Void)
+    func speakDistance(_ text: String, language: String, volume: Float, onFinish: @escaping @MainActor () -> Void)
     func stop()
 }
 
@@ -141,12 +142,17 @@ final class RunningVoiceFeedback {
         isSpeaking = true
         speechGeneration += 1
         let generation = speechGeneration
-        speaker.speak(text, language: language, volume: Float(settings.volume)) { [weak self] in
+        let onFinish: @MainActor () -> Void = { [weak self] in
             guard let self, self.speechGeneration == generation else { return }
             self.isSpeaking = false
             guard let pending = self.pendingProgress else { return }
             self.pendingProgress = nil
             self.announce(event: pending)
+        }
+        if case .split = event {
+            speaker.speakDistance(text, language: language, volume: Float(settings.volume), onFinish: onFinish)
+        } else {
+            speaker.speak(text, language: language, volume: Float(settings.volume), onFinish: onFinish)
         }
     }
 

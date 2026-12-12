@@ -95,6 +95,37 @@ final class WatchConnectivityManager: NSObject {
     var isReachable: Bool {
         WCSession.isSupported() ? WCSession.default.isReachable : false
     }
+
+    func requestRunningVoice(
+        _ cue: WatchRunningVoiceCue, completion: @escaping @MainActor @Sendable (Bool) -> Void
+    ) -> Bool {
+        guard WCSession.isSupported(), WCSession.default.activationState == .activated, isReachable,
+              let data = try? JSONEncoder().encode(cue) else { return false }
+        WCSession.default.sendMessage(
+            [WatchRunningVoiceCue.messageKey: data],
+            replyHandler: { @Sendable reply in
+                let accepted = reply[WatchRunningVoiceCue.acceptedKey] as? Bool ?? false
+                Task { @MainActor in completion(accepted) }
+            },
+            errorHandler: { @Sendable error in
+                // A failed reply does not establish that playback failed on the phone.
+                let code = (error as? WCError)?.code
+                let mayHavePlayed = code != .notReachable && code != .sessionNotActivated
+                Task { @MainActor in completion(mayHavePlayed) }
+            }
+        )
+        return true
+    }
+
+    func cancelRunningVoice(_ id: UUID) {
+        guard WCSession.isSupported(), WCSession.default.activationState == .activated, isReachable else { return }
+        WCSession.default.sendMessage(
+            [WatchRunningVoiceCue.cancelKey: id.uuidString],
+            replyHandler: nil,
+            errorHandler: nil
+        )
+    }
+
     private var lastReachability = false
     private var expectedExerciseLibraryDigest: String?
     private var appliedExerciseLibraryDigest: String?
