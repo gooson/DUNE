@@ -107,4 +107,45 @@ final class LifeIntakeUITests: UITestBaseCase {
         XCTAssertTrue(row.waitForExistence(timeout: 5))
     }
 
+    func testCaffeineTimeSelectionAndDailyCard() throws {
+        if ProcessInfo.processInfo.environment["DUNE_VISUAL_AUDIT_FOLD"] == "1" {
+            VisualAudit.capture("FOLD:openFlat L01 before opening intake")
+        }
+        openIntake()
+        reveal("life-intake-add").tap()
+
+        let kind = app.segmentedControls["life-intake-kind"].firstMatch
+        let caffeine = kind.buttons["Caffeine"]
+        XCTAssertTrue(caffeine.waitForExistence(timeout: 5))
+        caffeine.tap()
+
+        let time = app.segmentedControls["life-intake-time-mode"].firstMatch
+        XCTAssertTrue(time.buttons["Earlier"].exists)
+        time.buttons["Earlier"].tap()
+        XCTAssertTrue(element("life-intake-datetime").waitForExistence(timeout: 5))
+        VisualAudit.capture("L14 caffeine earlier time form")
+        addScreenshotAttachment(named: "life-design-map-intake-caffeine-earlier")
+        time.buttons["Now"].tap()
+
+        XCTAssertTrue(app.fillTextInput("life-intake-amount", with: "75"))
+        _ = app.dismissKeyboardIfPresent()
+        let save = app.buttons["life-intake-save"].firstMatch
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        save.tap()
+
+        let card = reveal("life-intake-caffeine")
+        XCTAssertTrue(card.label.contains("75"))
+        XCTAssertTrue(card.label.contains("Last at"))
+        VisualAudit.capture("L01 saved caffeine total and last time")
+        addScreenshotAttachment(named: "life-design-map-intake-caffeine-saved")
+
+        reveal("life-intake-history").tap()
+        let row = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "life-intake-record-")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        XCTAssertTrue(row.label.contains("Caffeine"))
+        XCTAssertTrue(row.label.contains("75"))
+        XCTAssertTrue(row.label.contains("iPhone"))
+        VisualAudit.capture("L15 caffeine amount time and source")
+        addScreenshotAttachment(named: "life-design-map-intake-caffeine-history")
+    }
 }
