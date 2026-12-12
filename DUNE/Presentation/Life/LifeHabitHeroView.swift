@@ -37,7 +37,7 @@ struct LifeHabitHeroView: View {
             if total == 0 {
                 Text("No habits today")
                     .font(.title3.weight(.semibold))
-                    .frame(maxWidth: .infinity, minHeight: 104, alignment: .leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             } else if theme == .forestGreen && edition == nil && !dynamicTypeSize.isAccessibilitySize {
                 ViewThatFits(in: .horizontal) {
                     HStack(spacing: DS.Spacing.xl) {
