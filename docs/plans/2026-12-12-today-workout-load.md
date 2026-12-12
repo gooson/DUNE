@@ -26,8 +26,8 @@ Activity shows training readiness and a cumulative training-load chart. The char
 
 1. Domain service and targeted unit coverage in `DUNE/Domain/Services/DailyWorkoutLoadService.swift` and `DUNETests/DailyWorkoutLoadServiceTests.swift`. Cover exact dates, source priority, partial/missing/observed empty, readiness, and historical sufficiency.
 2. Adapt `WorkoutSummary`, `WorkoutQueryService`, and `ActivityViewModel` with the existing HealthKit and SwiftData query paths. Cover duplicate identities and prove the shared query still serves current consumers.
-3. Add Activity route and views, en/ko/ja catalog entries, A01/A21/A22 map entries, and the interactive study. Add the focused end-to-end tests in `DUNEUITests/Full/DailyWorkoutLoadUITests.swift`.
-4. Capture actual A01, A21, A22 in the impacted iPhone, iPad and Duo configurations. Register exact build, device and fixture sources in the actual map. Record the outcome in a compound solution and verify the final diff, remote PR and gate.
+3. Add Activity route and views, en/ko/ja catalog entries, A01/A22/A23 map entries, and the interactive study. Add the focused end-to-end tests in `DUNEUITests/Full/DailyWorkoutLoadUITests.swift`.
+4. Capture actual A01, A22, A23 in the impacted iPhone, iPad and Duo configurations. Register exact build, device and fixture sources in the actual map. Record the outcome in a compound solution and verify the final diff, remote PR and gate.
 
 ## Risks and verification
 

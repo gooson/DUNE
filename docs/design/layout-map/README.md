@@ -7,7 +7,7 @@ status: in-progress
 
 # DUNE 레이아웃 맵
 
-A01·A21·A22 [오늘 운동량](today-workout-load.md)은 Activity 요약과 범위 근거, 운동별 기여의 상태와 화면 이동을 정한다.
+A01·A22·A23 [오늘 운동량](today-workout-load.md)은 Activity 요약과 범위 근거, 운동별 기여의 상태와 화면 이동을 정한다.
 
 2026-12-06 [최근 추가 화면 12종 재설계](recent-screen-redesign.md)는 Today·Wellness 섹션과 운동·습관의 상세 상태를 다시 배치한다.
 
@@ -216,7 +216,7 @@ Life Flow를 실제 앱에 반영했다. [검증 보고](../../reviews/2026-10-2
 
 - [A20 추천 장비 설정](activity-recommendation-equipment-a20.html): 기존 SVG·토글·저장을 보존한 네이티브 개편. 4개 기기 상태와 큰 글씨 5/5 검증 및 실제 비교 캡처 검토 완료.
 
-- [A21 보상 설명](activity-reward-explanation-a21.html): 기존 아이콘·시스템 시트와 계산을 보존한 개편. 개편 선택 검사6/6과 원본 iPhone1/1을 각각 검증하고 실제 전후 비교에 연결했다.
+- [A22 보상 설명](activity-reward-explanation-a21.html): 기존 아이콘·시스템 시트와 계산을 보존한 개편. 개편 선택 검사6/6과 원본 iPhone1/1을 각각 검증하고 실제 전후 비교에 연결했다.
 
 H05 구현 검증: iPhone·iPad·Duo 접힘·펼침의 기존 검사 5건과 실제 PNG/AX 18쌍을 확인했다. [실제 화면과 검증 한계](../full-redesign-map/review/h05-body-record-native-2026-11-05/index.html)는 시안과 별도이며 첫 iPad 실패 1건도 보존한다.
 

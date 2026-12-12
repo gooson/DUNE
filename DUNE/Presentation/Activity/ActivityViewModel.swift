@@ -1278,12 +1278,18 @@ final class ActivityViewModel {
         }
         let start = DailyWorkoutLoadService.historyStart(reference: reference, calendar: calendar)
         do {
-            let workouts = try await workoutService.fetchWorkouts(start: start, end: reference)
+            let workouts = try await workoutService.fetchActivityWorkouts(start: start, end: reference)
             guard canQueryHealthKit else { return .init(workouts: workouts, visibility: .unavailable) }
-            let limitedStart = await healthKitManager.limitedWorkoutReadStartDate()
             let today = calendar.startOfDay(for: reference)
-            let queryShowsExternalRecords = workouts.contains { !$0.isFromThisApp }
-            let observed = limitedStart.map { $0 <= today } ?? queryShowsExternalRecords
+            let queryShowsPriorExternalRecords = workouts.contains { !$0.isFromThisApp && $0.date < today }
+            let observed: Bool
+            if queryShowsPriorExternalRecords {
+                observed = true
+            } else if let limitedStart = try? await healthKitManager.currentLimitedWorkoutReadStartDate() {
+                observed = limitedStart <= today
+            } else {
+                observed = workouts.contains { !$0.isFromThisApp }
+            }
             return .init(workouts: workouts, visibility: observed ? .observed : .unconfirmed)
         } catch {
             AppLogger.ui.error("Exercise mix workout fetch failed: \(error.localizedDescription)")

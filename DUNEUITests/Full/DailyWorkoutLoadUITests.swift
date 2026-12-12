@@ -89,16 +89,16 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
         XCTAssertTrue(element(ID.baseline).waitForExistence(timeout: 5),
                       "Evidence must explain the historical baseline")
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(ID.baseline, maxSwipes: 6))
-        VisualAudit.capture("A21 Today workout load range evidence")
-        addScreenshotAttachment(named: "A21 Today workout load range evidence")
+        VisualAudit.capture("A22 Today workout load range evidence")
+        addScreenshotAttachment(named: "A22 Today workout load range evidence")
         returnToSummary(from: ID.evidenceTitle)
 
         open(ID.contributionsLink, expecting: ID.contributionsTitle)
         XCTAssertTrue(element(ID.contribution("walk")).waitForExistence(timeout: 5))
         XCTAssertTrue(element(ID.contribution("stairs")).waitForExistence(timeout: 5))
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(ID.contribution("stairs"), maxSwipes: 6))
-        VisualAudit.capture("A22 Today workout load contributions")
-        addScreenshotAttachment(named: "A22 Today workout load contributions")
+        VisualAudit.capture("A23 Today workout load contributions")
+        addScreenshotAttachment(named: "A23 Today workout load contributions")
         returnToSummary(from: ID.contributionsTitle)
     }
 
@@ -109,6 +109,7 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
         XCTAssertTrue(baseline.waitForExistence(timeout: 5),
                       "Short history must explain progress toward the seven-day minimum")
         XCTAssertTrue(baseline.label.contains("More workout days needed"))
+        addScreenshotAttachment(named: "A22 Workout load waiting for baseline")
     }
 
     func testMissingHeartRateDisclosesUnavailableContributions() {
@@ -118,6 +119,7 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
         XCTAssertTrue(element(ID.contribution("walk")).waitForExistence(timeout: 5),
                       "A workout without heart rate must remain visible in the breakdown")
         XCTAssertTrue(element(ID.contribution("stairs")).waitForExistence(timeout: 5))
+        addScreenshotAttachment(named: "A23 Workout load missing heart rate")
     }
 
     func testObservedEmptyShowsZero() {
@@ -125,11 +127,13 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
         XCTAssertEqual(element(ID.value).label, "0",
                       "Observed empty workout visibility may display zero")
         XCTAssertEqual(element(ID.status).label, "No workouts recorded today")
+        addScreenshotAttachment(named: "A01 Workout load observed zero")
     }
 
     func testPartialCoverageKeepsKnownWorkout() {
         showSummary()
         XCTAssertEqual(element(ID.status).label, "Some workout load is missing")
+        addScreenshotAttachment(named: "A01 Workout load partial")
         open(ID.contributionsLink, expecting: ID.contributionsTitle)
         XCTAssertTrue(element(ID.contribution("walk")).waitForExistence(timeout: 5),
                       "The known workout must remain visible in a partial sum")
@@ -142,6 +146,7 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
         XCTAssertEqual(element(ID.status).label, "Couldn't load workout records")
         XCTAssertEqual(element(ID.value).label, "—",
                        "A failed HealthKit query cannot claim an observed zero")
+        addScreenshotAttachment(named: "A01 Workout load query error")
         open(ID.evidenceLink, expecting: ID.evidenceTitle)
     }
 }
