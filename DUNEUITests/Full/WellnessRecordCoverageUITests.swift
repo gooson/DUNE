@@ -77,7 +77,8 @@ final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
         let date = element("wellness-record-coverage-record-date")
         XCTAssertTrue(date.waitForExistence(timeout: 10))
         let yesterday = Calendar.current.date(byAdding: .day, value: -1, to: .now)!
-        XCTAssertEqual(date.label, yesterday.formatted(date: .abbreviated, time: .omitted),
+        let expectedDate = yesterday.formatted(.dateTime.year().month(.abbreviated).day().locale(Locale(identifier: "en_US")))
+        XCTAssertEqual(date.label, expectedDate,
                        "The latest completed seeded sleep record should show yesterday's absolute date")
         VisualAudit.capture("H16 wellness record coverage sleep detail")
 
