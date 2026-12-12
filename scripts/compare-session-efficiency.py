@@ -67,7 +67,8 @@ def complete_span(row: dict[str, Any], window: tuple[datetime, datetime]) -> boo
 
 
 def arm_result(arm: Any, by_session: dict[str, list[dict[str, Any]]], used_sessions: set[str],
-               reviews_by_parent: Counter[str], window: tuple[datetime, datetime], effort: str) -> dict[str, Any]:
+               reviews_by_parent: Counter[str], window: tuple[datetime, datetime],
+               effort: str) -> tuple[dict[str, Any], set[str]]:
     if not isinstance(arm, dict):
         raise ValueError("each arm must be an object")
     session_ids = arm.get("sessions")
@@ -114,7 +115,17 @@ def arm_result(arm: Any, by_session: dict[str, list[dict[str, Any]]], used_sessi
             "expected_model_effort": expected, "expected_observed_in_primary_session": expected_observed,
             "complete_observed_session_span": complete, "terminal_task_evidence": terminal,
             "required_checks_passed": arm["required_checks_passed"], "unresolved_p1_p2": unresolved,
-            "rework_count": rework, "elapsed_seconds": elapsed}
+            "rework_count": rework, "elapsed_seconds": elapsed}, set(session_ids)
+
+
+def unlisted_subagents(session_ids: set[str], children: dict[str, set[str]]) -> set[str]:
+    seen = set(session_ids)
+    pending = list(session_ids)
+    while pending:
+        missing = children.get(pending.pop(), set()) - seen
+        seen.update(missing)
+        pending.extend(missing)
+    return seen - session_ids
 
 
 def compare(audit: Any, manifest: Any) -> dict[str, Any]:
@@ -127,9 +138,6 @@ def compare(audit: Any, manifest: Any) -> dict[str, Any]:
     end = as_time(window.get("end_exclusive")) if isinstance(window, dict) else None
     if start is None or end is None or start >= end:
         raise ValueError("audit window must have ordered timezone-aware bounds")
-    coverage = audit.get("coverage")
-    complete_scan = (isinstance(coverage, dict) and coverage.get("read_errors") == []
-                     and coverage.get("malformed_lines") == 0 and coverage.get("usage_events_without_timestamp") == 0)
     by_session: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for row in sessions:
         if isinstance(row, dict) and row.get("provider") == "codex" and isinstance(row.get("session_id"), str):
@@ -137,6 +145,23 @@ def compare(audit: Any, manifest: Any) -> dict[str, Any]:
     workflow = audit.get("workflow")
     if not isinstance(workflow, dict) or not isinstance(workflow.get("approval_reviews_by_parent"), list):
         raise ValueError("audit is missing parent-linked approval review data")
+    gaps_by_session = workflow.get("codex_evidence_gaps_by_session")
+    unattributed_gaps = workflow.get("codex_unattributed_evidence_gaps")
+    incomplete_reviews = workflow.get("approval_reviews_incomplete_parent_sessions")
+    links = workflow.get("codex_subagent_links")
+    if (not isinstance(gaps_by_session, dict) or not isinstance(unattributed_gaps, dict)
+            or not isinstance(incomplete_reviews, list) or not isinstance(links, list)):
+        raise ValueError("audit is missing Codex session linkage or evidence-gap data; generate a new audit")
+    if not all(isinstance(parent, str) and parent for parent in incomplete_reviews):
+        raise ValueError("an incomplete approval review is missing a parent session ID")
+    incomplete_sessions = {session for session, gaps in gaps_by_session.items() if gaps} | set(incomplete_reviews)
+    children: dict[str, set[str]] = defaultdict(set)
+    for link in links:
+        parent = link.get("parent_session_id") if isinstance(link, dict) else None
+        child = link.get("child_session_id") if isinstance(link, dict) else None
+        if not isinstance(parent, str) or not parent or not isinstance(child, str) or not child:
+            raise ValueError("subagent link must identify a parent and child session")
+        children[parent].add(child)
     unlinked_reviews = nonnegative(workflow.get("approval_reviews_unlinked"), "approval_reviews_unlinked")
     reviews_by_parent: Counter[str] = Counter()
     for review in workflow["approval_reviews_by_parent"]:
@@ -150,13 +175,19 @@ def compare(audit: Any, manifest: Any) -> dict[str, Any]:
     results = []
     quality_regressions = 0
     incomplete_pairs = 0
+    complete_scan = not unattributed_gaps
     for pair in pairs:
         pair_id = pair.get("id") if isinstance(pair, dict) else None
         if not isinstance(pair_id, str) or not pair_id or pair_id in pair_ids:
             raise ValueError("pair IDs must be unique nonempty strings")
         pair_ids.add(pair_id)
-        high = arm_result(pair.get("high"), by_session, used_sessions, reviews_by_parent, (start, end), "high")
-        medium = arm_result(pair.get("medium"), by_session, used_sessions, reviews_by_parent, (start, end), "medium")
+        high, high_ids = arm_result(pair.get("high"), by_session, used_sessions, reviews_by_parent, (start, end), "high")
+        medium, medium_ids = arm_result(pair.get("medium"), by_session, used_sessions, reviews_by_parent,
+                                         (start, end), "medium")
+        for arm, session_ids in ((high, high_ids), (medium, medium_ids)):
+            arm["unlisted_linked_subagent_sessions"] = len(unlisted_subagents(session_ids, children))
+            arm["sessions_with_audit_evidence_gaps"] = len(session_ids & incomplete_sessions)
+            complete_scan &= not arm["sessions_with_audit_evidence_gaps"]
         if high["fresh_tokens"] <= 0:
             raise ValueError("a paired High baseline must have positive fresh token usage")
         saved = Fraction(high["fresh_tokens"] - medium["fresh_tokens"], high["fresh_tokens"])
@@ -167,7 +198,9 @@ def compare(audit: Any, manifest: Any) -> dict[str, Any]:
         quality_regressions += int(regressed)
         missing_evidence = any(not arm["complete_observed_session_span"]
                                or not arm["terminal_task_evidence"]
-                               or not arm["expected_observed_in_primary_session"] for arm in (high, medium))
+                               or not arm["expected_observed_in_primary_session"]
+                               or arm["unlisted_linked_subagent_sessions"]
+                               or arm["sessions_with_audit_evidence_gaps"] for arm in (high, medium))
         incomplete_pairs += int(missing_evidence)
         results.append({"id": pair_id, "high": high, "medium": medium,
                         "fresh_token_saving": float(saved), "quality_regression": regressed,
@@ -182,7 +215,7 @@ def compare(audit: Any, manifest: Any) -> dict[str, Any]:
     elif len(results) < MIN_PAIRS:
         decision = "collect_more"
     elif midpoint is not None and midpoint >= TARGET and bounds is not None and bounds[0] > 0:
-        decision = "meets_pilot_criteria"
+        decision = "ready_for_manual_review"
     else:
         decision = "hold_cost"
     return {"decision": decision, "matched_pairs": len(results), "minimum_pairs": MIN_PAIRS,
@@ -191,6 +224,7 @@ def compare(audit: Any, manifest: Any) -> dict[str, Any]:
             "median_saving_interval_95": [float(bound) for bound in bounds] if bounds is not None else None,
             "unlinked_review_turns_in_audit": unlinked_reviews,
             "complete_audit_scan": complete_scan,
+            "quality_evidence": "manifest_attestation",
             "pairs_with_incomplete_evidence": incomplete_pairs,
             "pairs_with_quality_regression": quality_regressions, "pairs": results}
 
