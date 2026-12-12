@@ -1,0 +1,81 @@
+{
+  "runtime": "iOS 27.2 / iPadOS 27.2",
+  "fixture": "Synthetic Today date history",
+  "profiles": {
+    "iphone": {
+      "device": "iPhone 18 Pro",
+      "status": "captured"
+    },
+    "ipad": {
+      "device": "iPad Pro 13형",
+      "status": "pending",
+      "screens": [
+        "T03",
+        "T20",
+        "T21"
+      ]
+    },
+    "duo-folded": {
+      "device": "Duo 접힘",
+      "status": "pending",
+      "screens": [
+        "T03",
+        "T20",
+        "T21"
+      ]
+    },
+    "duo-unfolded": {
+      "device": "Duo 펼침",
+      "status": "pending",
+      "screens": [
+        "T03",
+        "T20",
+        "T21"
+      ]
+    }
+  },
+  "captures": [
+    {
+      "profile": "iphone",
+      "screen": "T03",
+      "state": "T03-return",
+      "image": "iphone-T03-return.png",
+      "test_revision": "576ffb8c6",
+      "simulator_udid": "A2FA8F89-8651-462D-8FB9-5A39C71F852D",
+      "test": "TodayDateHistoryUITests/testHistoricalFullDayOpensDatedConditionAndReturnsToToday()",
+      "run": "Test-DUNEUITests-2026.12.13_05-59-36-+0900.xcresult",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "4636d0e9a0a01cc8347fe18bab528feed0000ddb4275e9a701dee2ac772d05c0",
+      "recorded_utc": "2026-12-12T21:03:49.205000+00:00"
+    },
+    {
+      "profile": "iphone",
+      "screen": "T20",
+      "state": "T20-calendar",
+      "image": "iphone-T20-calendar.png",
+      "test_revision": "576ffb8c6",
+      "simulator_udid": "A2FA8F89-8651-462D-8FB9-5A39C71F852D",
+      "test": "TodayDateHistoryUITests/testHistoricalFullDayOpensDatedConditionAndReturnsToToday()",
+      "run": "Test-DUNEUITests-2026.12.13_05-59-36-+0900.xcresult",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "8935e831827db243af7ce49db9f8c555221adc6953058846b2160519e2b12eb0",
+      "recorded_utc": "2026-12-12T21:03:25.768000+00:00"
+    },
+    {
+      "profile": "iphone",
+      "screen": "T21",
+      "state": "T21-history",
+      "image": "iphone-T21-history.png",
+      "test_revision": "576ffb8c6",
+      "simulator_udid": "A2FA8F89-8651-462D-8FB9-5A39C71F852D",
+      "test": "TodayDateHistoryUITests/testHistoricalFullDayOpensDatedConditionAndReturnsToToday()",
+      "run": "Test-DUNEUITests-2026.12.13_05-59-36-+0900.xcresult",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "dbc282ed49be1af6498472cfee9636249e77057960ee45291426939e85cb5002",
+      "recorded_utc": "2026-12-12T21:03:33.967000+00:00"
+    }
+  ]
+}
