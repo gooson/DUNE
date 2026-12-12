@@ -55,9 +55,17 @@ struct NightSleepDetailView: View {
     @Environment(\.calendar) private var calendar
     @Environment(\.scenePhase) private var phase
     @State private var wakeDay = Calendar.current.startOfDay(for: NightSleepFlowFixture.now ?? .now)
-    @State private var lastLoadedDay: Date?
+    @State private var refreshRevision = 0
+    @State private var lastLoad: LoadIdentity?
     @State private var state = LoadState.loading
     @State private var selected: NightSleepTimeline.Segment.ID?
+
+    private struct LoadIdentity: Equatable {
+        let day: Date
+        let revision: Int
+    }
+
+    private var loadIdentity: LoadIdentity { .init(day: wakeDay, revision: refreshRevision) }
 
     var body: some View {
         ScrollView {
@@ -114,11 +122,14 @@ struct NightSleepDetailView: View {
         }
         .englishNavigationTitle("Last Night’s Sleep")
         .accessibilityIdentifier("night-sleep-screen")
-        .task(id: wakeDay) {
-            if lastLoadedDay != wakeDay { await load() }
+        .task(id: loadIdentity) {
+            if lastLoad != loadIdentity { await load() }
         }
         .onChange(of: phase) { _, value in
-            if value == .active { updateWakeDay() }
+            if value == .active {
+                updateWakeDay()
+                refreshRevision += 1
+            }
         }
         .onReceive(NotificationCenter.default.mainThreadPublisher(for: .NSCalendarDayChanged)) { _ in
             updateWakeDay()
@@ -133,9 +144,12 @@ struct NightSleepDetailView: View {
     }
 
     private func load() async {
-        let loadingDay = wakeDay
-        state = .loading
-        selected = nil
+        let request = loadIdentity
+        let loadingDay = request.day
+        if lastLoad?.day != loadingDay {
+            state = .loading
+            selected = nil
+        }
         do {
             let stages: [SleepStage]
             if let fixture = NightSleepFlowFixture.scenario {
@@ -144,14 +158,16 @@ struct NightSleepDetailView: View {
                 stages = try await SleepQueryService(manager: .shared).fetchSleepStages(for: loadingDay)
             }
             try Task.checkCancellation()
-            guard wakeDay == loadingDay else { return }
-            lastLoadedDay = loadingDay
+            guard request == loadIdentity else { return }
+            lastLoad = request
             if let timeline = NightSleepTimeline.primary(stages: stages) {
                 if timeline.segments.allSatisfy({ $0.stage == .unspecified }) {
                     state = .totalOnly(timeline.sleepDuration)
                 } else {
-                    selected = timeline.segments.filter { $0.stage == .awake }
-                        .max { $0.duration < $1.duration }?.id ?? timeline.segments.first?.id
+                    if !timeline.segments.contains(where: { $0.id == selected }) {
+                        selected = timeline.segments.filter { $0.stage == .awake }
+                            .max { $0.duration < $1.duration }?.id ?? timeline.segments.first?.id
+                    }
                     state = .timeline(timeline)
                 }
             } else if NightSleepFlowFixture.scenario == nil,
@@ -165,7 +181,7 @@ struct NightSleepDetailView: View {
         } catch is CancellationError {
             return
         } catch {
-            guard wakeDay == loadingDay else { return }
+            guard request == loadIdentity else { return }
             AppLogger.healthKit.warning("Night sleep stages could not be loaded")
             state = .failed
         }
@@ -407,6 +423,10 @@ private struct NightSleepHypnogram: View {
                                 })
                         }
                     }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Sleep Stage Timeline")
+                    .accessibilityHint("Choose an interval using the menu below.")
+                    .accessibilityIdentifier("night-sleep-stage-chart")
                     HStack {
                         Text(timeline.start, format: .dateTime.hour().minute())
                         Spacer(minLength: 0)
@@ -418,10 +438,6 @@ private struct NightSleepHypnogram: View {
                 .frame(minWidth: 28)
             }
         }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Sleep Stage Timeline")
-        .accessibilityHint("Choose an interval using the menu below.")
-        .accessibilityIdentifier("night-sleep-stage-chart")
     }
 
     private func x(for date: Date, width: CGFloat) -> CGFloat {

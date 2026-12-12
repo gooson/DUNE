@@ -52,16 +52,22 @@ final class NightSleepFullFlowUITests: NightSleepFixtureUITestBaseCase {
         addScreenshotAttachment(named: "H01-night-sleep-entry-full")
 
         openLastNight()
-        XCTAssertTrue(app.descendants(matching: .any)["night-sleep-stage-chart"].firstMatch.waitForExistence(timeout: 5))
+        let chart = app.descendants(matching: .any)["night-sleep-stage-chart"].firstMatch
+        XCTAssertTrue(chart.waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["night-sleep-segment-picker"].firstMatch.waitForExistence(timeout: 5))
         addScreenshotAttachment(named: "H17-night-sleep-full")
+
+        // Fixture offsets 131...156 of 429 minutes are REM, the second of six lanes.
+        let firstREM = CGVector(dx: 143.5 / 429, dy: 1.5 / 6)
+        chart.coordinate(withNormalizedOffset: firstREM).auditTap()
+        let selected = app.descendants(matching: .any)["night-sleep-selected-record"].firstMatch
+        XCTAssertTrue(selected.waitForExistence(timeout: 5))
+        XCTAssertTrue(selected.label.contains("REM"))
 
         app.buttons["night-sleep-segment-picker"].firstMatch.auditTap()
         let gap = app.buttons["night-sleep-gap-option"].firstMatch
         XCTAssertTrue(gap.waitForExistence(timeout: 5))
         gap.auditTap()
-        let selected = app.descendants(matching: .any)["night-sleep-selected-record"].firstMatch
-        XCTAssertTrue(selected.waitForExistence(timeout: 5))
         XCTAssertTrue(selected.label.contains("Recording Gap"))
         XCTAssertTrue(selected.label.contains("No samples received"))
         addScreenshotAttachment(named: "H17-night-sleep-selected-gap")
