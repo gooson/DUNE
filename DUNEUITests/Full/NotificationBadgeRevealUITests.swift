@@ -145,41 +145,49 @@ final class NotificationBadgeRevealUITests: SeededUITestBaseCase {
 
     private func configureSystemReduceMotion(_ enabled: Bool) throws {
         let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
+        let toggle = openReduceMotionSwitch(in: settings)
+        let originalValue = String(describing: try XCTUnwrap(toggle.value))
+        XCTAssertTrue(["0", "1"].contains(originalValue))
+        let original = originalValue == "1"
+        if original != enabled {
+            addTeardownBlock { @MainActor [self] () async throws in
+                // A fresh Settings session delivers the tap after the app's foreground transition.
+                let restoredToggle = openReduceMotionSwitch(in: settings)
+                setReduceMotionSwitch(restoredToggle, enabled: original)
+            }
+        }
+        setReduceMotionSwitch(toggle, enabled: enabled)
+        let matchesSetting = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            MainActor.assumeIsolated { UIAccessibility.isReduceMotionEnabled == enabled }
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [matchesSetting], timeout: 5), .completed,
+                       "UIKit should report Reduce Motion as \(enabled)")
+        app.activate()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
+    }
+
+    private func openReduceMotionSwitch(in settings: XCUIApplication) -> XCUIElement {
         settings.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         settings.launch()
         for name in ["Accessibility", "Motion"] {
             XCTAssertTrue(settings.scrollToHittableElementIfNeeded(name, maxSwipes: 6, timeoutPerCheck: 0.3))
             settings.staticTexts[name].firstMatch.tap()
         }
-
-        let toggle = settings.switches["Reduce Motion"].firstMatch
+        let toggle = settings.switches["REDUCE_MOTION"].firstMatch
         XCTAssertTrue(toggle.waitForExistence(timeout: 5))
-        let original = String(describing: try XCTUnwrap(toggle.value))
-        XCTAssertTrue(["0", "1"].contains(original), "Unexpected Reduce Motion switch value: \(original)")
-        if original != (enabled ? "1" : "0") {
-            addTeardownBlock { @MainActor [self] () async throws in
-                settings.activate()
-                setSystemReduceMotion(original == "1", using: toggle)
-            }
-        }
-        setSystemReduceMotion(enabled, using: toggle)
-        app.activate()
-        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
+        return toggle
     }
 
-    private func setSystemReduceMotion(_ enabled: Bool, using toggle: XCUIElement) {
+    private func setReduceMotionSwitch(_ toggle: XCUIElement, enabled: Bool) {
         let expectedValue = enabled ? "1" : "0"
         if toggle.value.map({ String(describing: $0) }) != expectedValue {
             toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
         }
-        let matchesSetting = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
-            MainActor.assumeIsolated {
-                UIAccessibility.isReduceMotionEnabled == enabled
-                    && toggle.value.map { String(describing: $0) } == expectedValue
-            }
+        let matches = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            MainActor.assumeIsolated { toggle.value.map { String(describing: $0) } == expectedValue }
         }, object: nil)
-        XCTAssertEqual(XCTWaiter.wait(for: [matchesSetting], timeout: 5), .completed,
-                       "Settings and UIKit should both report Reduce Motion as \(enabled)")
+        XCTAssertEqual(XCTWaiter.wait(for: [matches], timeout: 5), .completed,
+                       "Settings should report Reduce Motion as \(enabled)")
     }
 
     private func waitForNameChange(_ element: XCUIElement, from label: String) {
