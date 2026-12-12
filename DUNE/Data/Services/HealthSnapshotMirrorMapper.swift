@@ -65,6 +65,7 @@ enum HealthSnapshotMirrorMapper {
         let recentScores: [ScorePoint]
 
         // Activity/Body fields (Optional for backward compatibility)
+        var bodyAgeSupplement: WellnessBodyAgeExperiment.Supplement? = nil
         var todaySteps: Double? = nil
         var todayExerciseMinutes: Double? = nil
         var recentExercise: ExercisePoint? = nil
@@ -116,6 +117,7 @@ enum HealthSnapshotMirrorMapper {
             baselineReady: snapshot.baselineStatus?.isReady,
             baselineProgress: snapshot.baselineStatus?.progress,
             recentScores: recentScores,
+            bodyAgeSupplement: snapshot.bodyAgeSupplement,
             todaySteps: snapshot.todaySteps,
             todayExerciseMinutes: snapshot.todayExerciseMinutes,
             recentExercise: snapshot.recentExercise.map {
@@ -210,6 +212,7 @@ enum HealthSnapshotMirrorMapper {
             yesterdaySleepStages: yesterdayStages,
             latestSleepStages: latestSleepStages,
             sleepDailyDurations: sleepDailyDurations,
+            bodyAgeSupplement: payload.bodyAgeSupplement,
             todaySteps: payload.todaySteps,
             todayExerciseMinutes: payload.todayExerciseMinutes,
             recentExercise: payload.recentExercise.map {

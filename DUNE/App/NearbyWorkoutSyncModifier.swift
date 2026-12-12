@@ -38,8 +38,15 @@ struct NearbyWorkoutSyncModifier: ViewModifier {
             })
         } else if HKHealthStore.isHealthDataAvailable() {
             transfer.startPublishing { request in
-                let snapshot = request.includesHealthSnapshot
-                    ? HealthSnapshotMirrorMapper.makePayload(from: await healthService.fetchSnapshot()) : nil
+                let snapshot: HealthSnapshotMirrorMapper.Payload?
+                if request.includesHealthSnapshot {
+                    let health = await WellnessRecordCoverageLoader.withBodyAgeSupplement(
+                        healthService.fetchSnapshot(), container: modelContext.container
+                    )
+                    snapshot = HealthSnapshotMirrorMapper.makePayload(from: health)
+                } else {
+                    snapshot = nil
+                }
                 let locations = try savedLocations()
                 return try await NearbyWorkoutHistory.capture(request: request, savedLocations: locations.values,
                                                               locationEditDates: locations.dates, healthSnapshot: snapshot)

@@ -121,7 +121,8 @@ def write_registry(root: Path, records: list[dict[str, str]]) -> None:
 
 def run_simctl(*args: str, capture_output: bool = False) -> subprocess.CompletedProcess:
     inherited = []
-    for name in ("DUNE_SIM_TEST_LOCK_FD", "DUNE_SIM_TEST_WORKTREE_LOCK_FD"):
+    for name in ("DUNE_SIM_TEST_LOCK_FD", "DUNE_SIM_TEST_WORKTREE_LOCK_FD",
+                 "DUNE_SIM_TEST_SLOT_LOCK_FD"):
         value = os.environ.get(name)
         if value is None:
             continue

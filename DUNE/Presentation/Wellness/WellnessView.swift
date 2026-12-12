@@ -92,7 +92,10 @@ struct WellnessView: View {
                         if !hasSummaryData {
                             if viewModel.isMirroredReadOnlyMode {
                                 CloudSyncWaitingView {
-                                    Task { viewModel.loadData() }
+                                    Task {
+                                        viewModel.loadData()
+                                        if let bodyAgeResearch { await bodyAgeSession.refresh(bodyAgeResearch.load) }
+                                    }
                                 }
                             } else {
                                 EmptyStateView(
@@ -114,9 +117,8 @@ struct WellnessView: View {
                             refreshGeneration: vitalSourceRefreshGeneration
                         )
 
-                        if !viewModel.isMirroredReadOnlyMode {
-                            recordCoverageLink
-                        }
+                        // Mirrored health records are sufficient for a read-only estimate on Mac.
+                        recordCoverageLink
 
                         WellnessSleepSummaryCard(
                             sleepTrend: recentSleepForNightPlan,
@@ -183,6 +185,10 @@ struct WellnessView: View {
         .task(id: refreshSignal) {
             guard let bodyAgeResearch else { return }
             await bodyAgeSession.refresh(bodyAgeResearch.load)
+        }
+        .onReceive(NotificationCenter.default.mainThreadPublisher(for: NearbyWorkoutCache.didChange)) { _ in
+            guard viewModel.isMirroredReadOnlyMode, let bodyAgeResearch else { return }
+            Task { await bodyAgeSession.refresh(bodyAgeResearch.load) }
         }
         .backgroundPreferenceValue(TabHeroFramePreferenceKey.self) { heroFrame in
             TabWaveBackground()
@@ -409,8 +415,9 @@ struct WellnessView: View {
             }
         }
         .waveRefreshable {
-            vitalSourceRefreshGeneration += 1
+            await MainActor.run { vitalSourceRefreshGeneration += 1 }
             await viewModel.performRefresh()
+            if let bodyAgeResearch { await bodyAgeSession.refresh(bodyAgeResearch.load) }
         }
         .task(id: refreshSignal) {
             viewModel.loadData()

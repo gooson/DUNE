@@ -6,10 +6,14 @@ actor MirroringSharedHealthDataService: SharedHealthDataService {
     private let baseService: SharedHealthDataService
     private let mirrorStore: HealthSnapshotMirroring
 
+    private let enrich: @Sendable (SharedHealthSnapshot) async -> SharedHealthSnapshot
+
     init(
         baseService: SharedHealthDataService,
-        mirrorStore: HealthSnapshotMirroring
+        mirrorStore: HealthSnapshotMirroring,
+        enrich: @escaping @Sendable (SharedHealthSnapshot) async -> SharedHealthSnapshot = { $0 }
     ) {
+        self.enrich = enrich
         self.baseService = baseService
         self.mirrorStore = mirrorStore
     }
@@ -23,8 +27,11 @@ actor MirroringSharedHealthDataService: SharedHealthDataService {
         // Read the current choice on every fetch, including toggles in an active scene.
         guard mirrorStore.isEnabled else { return (await baseService.fetchSnapshot(), nil) }
         let snapshot = await baseService.fetchSnapshot()
-        let mirrorWrite = Task(priority: .utility) { [mirrorStore] in
-            await mirrorStore.persist(snapshot: snapshot)
+        let mirrorWrite = Task(priority: .utility) { [mirrorStore, enrich] in
+            guard mirrorStore.isEnabled else { return }
+            let enriched = await enrich(snapshot)
+            guard mirrorStore.isEnabled else { return }
+            await mirrorStore.persist(snapshot: enriched)
         }
         return (snapshot, mirrorWrite)
     }

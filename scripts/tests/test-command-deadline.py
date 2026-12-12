@@ -78,24 +78,31 @@ class CommandDeadlineTests(unittest.TestCase):
                     )
                     self.assertEqual(result.returncode, 128 + sig, result.stderr)
 
-    def test_nested_deadline_preserves_both_repository_lock_descriptors(self) -> None:
+    def test_nested_deadline_preserves_repository_and_parallel_lock_descriptors(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             repo = Path(directory) / "repo"
             repo.mkdir()
             subprocess.run(["git", "init", "-q", str(repo)], check=True,
                            capture_output=True)
-            environment = os.environ.copy()
-            environment["DUNE_SIM_TEST_LOCK_SCOPE"] = "repository"
-            environment.pop("DUNE_SIM_TEST_LOCK_FD", None)
-            environment.pop("DUNE_SIM_TEST_WORKTREE_LOCK_FD", None)
-            result = subprocess.run(
-                [sys.executable, str(SCRIPT), "--seconds", "5", "--",
-                 sys.executable, str(LOCK), str(repo), "--",
-                 sys.executable, str(SCRIPT), "--seconds", "3", "--",
-                 sys.executable, str(LOCK), str(repo), "--verify"],
-                env=environment, capture_output=True, text=True, timeout=8,
-            )
-            self.assertEqual(result.returncode, 0, result.stderr)
+            subprocess.run(["git", "-C", str(repo), "-c", "user.name=Test", "-c",
+                            "user.email=test@example.com", "commit", "--allow-empty", "-qm", "initial"],
+                           check=True, capture_output=True)
+            linked = repo.with_name("linked")
+            subprocess.run(["git", "-C", str(repo), "worktree", "add", "--detach", "-q", str(linked)],
+                           check=True, capture_output=True)
+            for scope, root in (("repository", repo), ("worktree", linked)):
+                with self.subTest(scope=scope):
+                    environment = {**os.environ, "DUNE_SIM_TEST_LOCK_SCOPE": scope}
+                    for suffix in ("LOCK_FD", "WORKTREE_LOCK_FD", "SLOT_LOCK_FD", "SLOT"):
+                        environment.pop(f"DUNE_SIM_TEST_{suffix}", None)
+                    result = subprocess.run(
+                        [sys.executable, str(SCRIPT), "--seconds", "5", "--",
+                         sys.executable, str(LOCK), str(root), "--",
+                         sys.executable, str(SCRIPT), "--seconds", "3", "--",
+                         sys.executable, str(LOCK), str(root), "--verify"],
+                        env=environment, capture_output=True, text=True, timeout=8,
+                    )
+                    self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_duplicate_and_invalid_inherited_lock_descriptors(self) -> None:
         with tempfile.TemporaryFile() as file:

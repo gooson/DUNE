@@ -128,7 +128,7 @@ SwiftUI View와 인라인 프레젠테이션 **132개**를 화면 단위로 대�
 | H12 | 수면 부족 설명 | 수면 카드 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Sleep/SleepDebtInfoSheet.swift:4` |
 | H13 | 중간 각성 설명 | 수면 상세 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Sleep/Components/WASOInfoSheet.swift:4` |
 | H14 | 심박 회복 설명 | 운동·웰니스 지표 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Shared/Extensions/HeartRateRecovery+View.swift:67` |
-| H15 | 웰니스 기록 범위 | 측정 기록 아래 | push | 28일 수면 기록 분포 | 읽기 폭 중앙 정렬 | 외부·내부 같은 순서 | `DUNE/Presentation/Wellness/WellnessRecordCoverageView.swift` |
+| H15 | 웰니스 기록 범위 | 신체 나이 카드 | push · sheet | 신체 나이 계산 방법·근거와 28일 수면 기록 분포 | 읽기 폭 중앙 정렬 | 외부·내부 같은 순서 | `DUNE/Presentation/Wellness/WellnessRecordCoverageView.swift` |
 | H16 | 지표 측정 내역 | H15 지표 행 | push | 기록·출처 목록 | 읽기 폭 중앙 정렬 | 외부·내부 같은 순서 | `DUNE/Presentation/Wellness/WellnessRecordCoverageView.swift` |
 | H17 | 지난밤 수면 | H01 최근 수면 | push | 단계·시각·구간 선택 | 읽기 폭 중앙 정렬 | 외부·내부 같은 순서 | `DUNE/Presentation/Sleep/NightSleepDetailView.swift:44` |
 | H18 | 오늘 밤 계획 | H01 최근 수면·H17 | push | 수면 목표·취침·알림 | 읽기 폭 중앙 정렬 | 외부·내부 같은 순서 | `DUNE/Presentation/Sleep/NightlyBedtimePlanView.swift:10` |
