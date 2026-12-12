@@ -334,7 +334,7 @@ struct DashboardView: View {
 
     private var displayedDateAccessibilityValue: Text {
         if let selectedDay, let date = calendar.date(from: selectedDay) {
-            return Text(date, format: .dateTime.month(.abbreviated).day())
+            return Text(date, format: .dateTime.year().month(.abbreviated).day())
         }
         return Text(verbatim: "Today")
     }

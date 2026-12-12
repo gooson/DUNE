@@ -439,21 +439,12 @@ final class TodayDateHistoryUITests: SeededUITestBaseCase {
                        "Calendar accessibility must describe the displayed day")
     }
 
-    private func shortDate(_ date: Date) -> String {
+    private func formattedDate(_ date: Date, template: String) -> String {
         let formatter = DateFormatter()
         formatter.calendar = Calendar(identifier: .gregorian)
         formatter.timeZone = Calendar.current.timeZone
         formatter.locale = Locale(identifier: "en_US")
-        formatter.setLocalizedDateFormatFromTemplate("MMMd")
-        return formatter.string(from: date)
-    }
-
-    private func fullDate(_ date: Date) -> String {
-        let formatter = DateFormatter()
-        formatter.calendar = Calendar(identifier: .gregorian)
-        formatter.timeZone = Calendar.current.timeZone
-        formatter.locale = Locale(identifier: "en_US")
-        formatter.setLocalizedDateFormatFromTemplate("yMMMMd")
+        formatter.setLocalizedDateFormatFromTemplate(template)
         return formatter.string(from: date)
     }
 
@@ -507,9 +498,9 @@ final class TodayDateHistoryUITests: SeededUITestBaseCase {
         captureDateState("TodayDate-navigation-today-red-breath-dark")
         let yesterday = localDay(1)
         selectDay(yesterday, recorded: true)
-        assertTodayNavigation(dateValue: shortDate(yesterday))
+        assertTodayNavigation(dateValue: formattedDate(yesterday, template: "yMMMd"))
         let historyHeading = app.staticTexts.matching(
-            NSPredicate(format: "label CONTAINS %@", fullDate(yesterday))
+            NSPredicate(format: "label CONTAINS %@", formattedDate(yesterday, template: "yMMMMd"))
         ).firstMatch
         XCTAssertTrue(historyHeading.waitForExistence(timeout: 5),
                       "The history heading should identify the same day as the calendar")

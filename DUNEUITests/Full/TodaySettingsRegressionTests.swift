@@ -63,13 +63,13 @@ final class TodaySettingsRegressionTests: SeededUITestBaseCase {
         let refreshTrigger = app.buttons[AXID.waveRefreshTestTrigger].firstMatch
         XCTAssertTrue(refreshTrigger.waitForExistence(timeout: 5))
         let initialRefreshCount = try XCTUnwrap(Int(refreshTrigger.value as? String ?? ""))
-        addScreenshotAttachment(named: "Today manual return initial")
+        captureNavigationScrollState("Today manual return initial")
 
         for _ in 0..<8 where hero.frame.intersects(scrollView.frame) {
             scrollView.swipeUp()
         }
         XCTAssertFalse(hero.frame.intersects(scrollView.frame), "Scroll far enough to move the hero off-screen")
-        addScreenshotAttachment(named: "Today manual return scrolled away")
+        captureNavigationScrollState("Today manual return scrolled away")
 
         // Move the content down in bounded steps. The final step uses only the
         // remaining distance so this gesture does not cross the refresh threshold.
@@ -95,7 +95,7 @@ final class TodaySettingsRegressionTests: SeededUITestBaseCase {
         )
         XCTAssertEqual(XCTWaiter.wait(for: [settledAtTop], timeout: 5), .completed,
                        "Manual scrolling should return the hero to its original top position")
-        addScreenshotAttachment(named: "Today manual return settled")
+        captureNavigationScrollState("Today manual return settled")
 
         for _ in 0..<3 {
             let start = scrollView.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35))
@@ -122,6 +122,14 @@ final class TodaySettingsRegressionTests: SeededUITestBaseCase {
             app.descendants(matching: .any)[AXID.conditionScoreDetailScreen].firstMatch.waitForExistence(timeout: 5),
             "The condition hero should remain interactive after repeated top pulls"
         )
+    }
+
+    private func captureNavigationScrollState(_ name: String) {
+        if VisualAudit.isEnabled {
+            VisualAudit.capture(name)
+        } else {
+            addScreenshotAttachment(named: name)
+        }
     }
 
     func testRepeatedFullSwipesAtTopSettleConditionHero() throws {
