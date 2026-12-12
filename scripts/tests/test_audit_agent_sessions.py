@@ -213,6 +213,30 @@ class AuditAgentSessionsTests(unittest.TestCase):
                 self.assertEqual(result["tokens"]["total"], 0)
                 self.assertEqual(result["coverage"]["legacy_usage_records"], 0)
 
+    def test_observed_span_includes_owned_events_in_out_of_window_copies(self):
+        write_lines(self.codex / "archived_sessions/old.jsonl", [
+            codex_event("2026-09-30T23:00:00Z", "session_meta", {"id": "continued"}),
+        ])
+        write_lines(self.codex / "sessions/in-window.jsonl", [
+            codex_event("2026-10-01T01:00:00Z", "session_meta", {"id": "continued"}),
+            codex_event("2026-10-01T01:00:00Z", "turn_context", {"effort": "medium", "model": "first"}),
+            codex_event("2026-10-01T01:00:01Z", "token_usage_record", {
+                "response_id": "response", "usage": {"input_tokens": 10}}),
+            codex_event("2026-10-01T01:00:02Z", "event_msg", {"type": "task_complete", "turn_id": "closed"}),
+        ])
+        write_lines(self.codex / "sessions/later.jsonl", [
+            codex_event("2026-10-22T01:00:00Z", "session_meta", {"id": "continued"}),
+            codex_event("2026-10-22T01:00:00Z", "event_msg", {"type": "task_started", "turn_id": "new"}),
+        ])
+        report = self.audit()
+        self.assertEqual(len(report["sessions"]), 1)
+        self.assertEqual(report["sessions"][0]["observed_event_span"], {
+            "first": "2026-09-30T23:00:00+00:00", "last": "2026-10-22T01:00:00+00:00",
+        })
+        self.assertEqual(report["tokens"]["total"], 10)
+        self.assertEqual(report["sessions"][0]["last_observed_task_event"], "task_started")
+        self.assertEqual(report["sessions"][0]["first_observed_usage_model_effort"], "first / medium")
+
     def test_fork_owns_usage_after_inherited_history(self):
         when = "2026-10-03T00:00:00Z"
         parent_id = "00000000-0000-0000-0000-000000000001"

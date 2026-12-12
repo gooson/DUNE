@@ -245,12 +245,15 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                                 "claude_usage_messages": 0, "codex_foreign_session_meta": 0,
                                 "codex_inherited_events": 0, "codex_foreign_usage_records": 0}
     rows: list[dict[str, Any]] = []
+    observed_spans: dict[tuple[str, str], tuple[datetime, datetime]] = {}
+    last_task_events: dict[str, tuple[datetime, int, str]] = {}
+    first_usage_models: dict[str, tuple[datetime, str]] = {}
     codex_responses: dict[str, tuple[datetime, dict[str, Any], dict[str, int], int, dict[str, str], str]] = {}
     claude_messages: dict[str, tuple[datetime, dict[str, Any], dict[str, int], int, dict[str, str]]] = {}
     legacy_records: list[tuple[datetime, dict[str, Any], dict[str, int], int, dict[str, str], str, tuple[int, ...], str]] = []
     legacy_baselines: dict[str, tuple[datetime, int, dict[str, int]]] = {}
     modern_turns: set[tuple[str, str]] = set()
-    usage_items: list[tuple[dict[str, Any], dict[str, int], dict[str, str]]] = []
+    usage_items: list[tuple[datetime, dict[str, Any], dict[str, int], dict[str, str]]] = []
     seen_legacy: set[tuple[str, str, datetime, tuple[int, ...], str]] = set()
     earlier_codex_ids: set[str] = set()
     earlier_claude_ids: set[str] = set()
@@ -276,6 +279,7 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
         last_wait: dict[tuple[str, tuple[str, str]], bytes] = {}
         current_turn = "unknown"
         session_in_window = False
+        first_observed = last_observed = None
         try:
             for line_no, line in jsonl_lines(path):
                 try:
@@ -322,10 +326,17 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
                         coverage["usage_events_without_timestamp"] += 1
                     continue
                 current = in_window(when, start, end)
+                first_observed = min(first_observed, when) if first_observed is not None else when
+                last_observed = max(last_observed, when) if last_observed is not None else when
                 session_in_window |= current
                 if current and row["first_line"] is None:
                     row["first_line"] = line_no
                 if provider == "codex":
+                    if kind == "event_msg" and payload.get("type") in ("task_started", "task_complete", "turn_aborted"):
+                        session_id = row["session_id"]
+                        task_event = (when, line_no, payload["type"])
+                        if session_id not in last_task_events or task_event[:2] > last_task_events[session_id][:2]:
+                            last_task_events[session_id] = task_event
                     if kind == "session_meta":
                         row["project"] = project_for(str(payload.get("cwd") or ""))
                         row["role"] = codex_role(payload)
@@ -512,6 +523,10 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
         else:
             coverage["files_scanned"] += 1
         row["in_window"] = session_in_window
+        if first_observed is not None and last_observed is not None:
+            session_key = (provider, row["session_id"])
+            first, last = observed_spans.get(session_key, (first_observed, last_observed))
+            observed_spans[session_key] = (min(first, first_observed), max(last, last_observed))
     if claude_messages:
         # A later partial block can be scanned before its in-window archive copy.
         eligible_ids = claude_messages.keys()
@@ -547,7 +562,7 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
     for when, row, usage, line_no, metadata, turn_id in codex_responses.values():
         if in_window(when, start, end):
             add_usage(row["tokens"], usage)
-            usage_items.append((row, usage, metadata))
+            usage_items.append((when, row, usage, metadata))
             coverage["modern_usage_records"] += 1
             row["usage_records"] += 1
             row["first_line"] = row["first_line"] or line_no
@@ -571,7 +586,7 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
         previous_legacy[row["session_id"]] = observed
         if in_window(when, start, end) and usage["total"] and (row["session_id"], turn_id) not in modern_turns:
             add_usage(row["tokens"], usage)
-            usage_items.append((row, usage, metadata))
+            usage_items.append((when, row, usage, metadata))
             coverage["legacy_usage_records"] += 1
             row["usage_records"] += 1
             row["first_line"] = row["first_line"] or line_no
@@ -580,7 +595,7 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
     for when, row, usage, line_no, metadata in claude_messages.values():
         if in_window(when, start, end):
             add_usage(row["tokens"], usage)
-            usage_items.append((row, usage, metadata))
+            usage_items.append((when, row, usage, metadata))
             coverage["claude_usage_messages"] += 1
             row["usage_records"] += 1
             row["first_line"] = row["first_line"] or line_no
@@ -589,8 +604,12 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
     event_counts: Counter[str] = Counter()
     calls: Counter[str] = Counter()
     output_proxy = {"count": 0, "bytes": 0, "large_count": 0, "truncation_marker_count": 0}
-    for row, usage, metadata in usage_items:
+    for when, row, usage, metadata in usage_items:
         metadata = {**metadata, "model_effort": f"{metadata['model']} / {metadata['effort']}"}
+        if row["provider"] == "codex":
+            first_usage = first_usage_models.get(row["session_id"])
+            if first_usage is None or when < first_usage[0]:
+                first_usage_models[row["session_id"]] = (when, metadata["model_effort"])
         for dimension in groups:
             add_usage(groups[dimension][metadata[dimension]], usage)
             bucket = row["usage_breakdown"].setdefault(dimension, {}).setdefault(metadata[dimension], blank_usage())
@@ -604,7 +623,13 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
     for usage in groups["provider"].values():
         add_usage(totals, usage)
     def compact_row(row: dict[str, Any]) -> dict[str, Any]:
+        span = observed_spans.get((row["provider"], row["session_id"]))
+        task_event = last_task_events.get(row["session_id"]) if row["provider"] == "codex" else None
+        first_usage = first_usage_models.get(row["session_id"]) if row["provider"] == "codex" else None
         return {**row, "events": dict(row["events"]), "tool_calls": dict(row["tool_calls"]),
+                "observed_event_span": {"first": span[0].isoformat(), "last": span[1].isoformat()} if span else None,
+                "last_observed_task_event": task_event[2] if task_event else None,
+                "first_observed_usage_model_effort": first_usage[1] if first_usage else None,
                 "last_observed_model": row["model"], "last_observed_project": row["project"],
                 "last_observed_role": row["role"]}
     sessions = {(row["provider"], row["session_id"]) for row in rows if row["in_window"]}
@@ -636,6 +661,9 @@ def audit(start: datetime, end: datetime, codex_root: Path, claude_root: Path) -
             "metric_definitions": {"uncached": "input excluding cached reads and cache writes; Claude input includes all three categories",
                                    "reasoning": "subset of output, not additional tokens",
                                    "session_model_project_role": "last observed metadata; use usage_breakdown for token attribution",
+                                   "observed_event_span": "first and last owned events across discovered copies, including outside the audit window",
+                                   "last_observed_task_event": "latest owned Codex task start, completion, or abort across discovered copies",
+                                   "first_observed_usage_model_effort": "model and effort of the earliest counted Codex usage in the window",
                                    "workflow_wait": "matched in-window tool calls and results, with explicit target and running state",
                                    "workflow_approval": "parent turn attribution; escalation signals are not per-action review links",
                                    "tool_output_proxy": "UTF-8 bytes of serialized locally recorded output, including image payloads"},
