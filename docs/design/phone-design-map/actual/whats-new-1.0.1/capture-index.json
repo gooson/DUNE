@@ -208,6 +208,114 @@
         ]
       },
       "sha256": "9bafb07794394de9d83ba89e66ace6525f6abb37c54a0b56c05e50119737c916"
+    },
+    {
+      "file": "phone-S05-body-age.png",
+      "device": "iPhone 18 Pro",
+      "title": "iPhone 18 Pro · 신체 나이 카드",
+      "base": "de5ce2217",
+      "source": {
+        "bundle": "Test-DUNEUITests-2026.12.13_06-21-22-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testBodyAgeAnnouncementShowsFourteenDayEstimateAndRecords()",
+        "attachment": "S05 Body Age_0_8EB96B7E-C9A5-4337-8842-E906A9355195.png"
+      },
+      "sha256": "fda654f6146cbcaa1fba0f29a22360069ff71dad3c147cdb4b970c35cdfe0e49"
+    },
+    {
+      "file": "phone-S06-body-age.png",
+      "device": "iPhone 18 Pro",
+      "title": "iPhone 18 Pro · 신체 나이 상세",
+      "base": "de5ce2217",
+      "source": {
+        "bundle": "Test-DUNEUITests-2026.12.13_06-21-22-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testBodyAgeAnnouncementShowsFourteenDayEstimateAndRecords()",
+        "attachment": "S06 Body Age_0_9B0F0A21-64FB-4BE8-98C1-50822EEDF9B3.png"
+      },
+      "sha256": "6e97f7e95b7d1dff54665846bfb6a679fec86972c3a4c70a1da61836d316141e"
+    },
+    {
+      "file": "ipad-S05-body-age.png",
+      "device": "iPad Pro 13형",
+      "title": "iPad Pro 13형 · 신체 나이 카드",
+      "base": "de5ce2217",
+      "source": {
+        "bundle": "Test-DUNEUITests-2026.12.13_06-25-08-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testBodyAgeAnnouncementShowsFourteenDayEstimateAndRecords()",
+        "attachment": "S05 Body Age_0_569A45F3-9A0A-4DBD-BB92-FAD753E53F89.png"
+      },
+      "sha256": "8962b4fac57b3c2f3f552145244a265268f1bbafc4b612aa548f2bf22573bb4a"
+    },
+    {
+      "file": "ipad-S06-body-age.png",
+      "device": "iPad Pro 13형",
+      "title": "iPad Pro 13형 · 신체 나이 상세",
+      "base": "de5ce2217",
+      "source": {
+        "bundle": "Test-DUNEUITests-2026.12.13_06-25-08-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testBodyAgeAnnouncementShowsFourteenDayEstimateAndRecords()",
+        "attachment": "S06 Body Age_0_6BFA8174-094B-45AA-8683-358B8984881C.png"
+      },
+      "sha256": "d8f968e28d3f50c299aa78bb83d895b105484c71f320520632ba834c35a6bd16"
+    },
+    {
+      "file": "duo-folded-S05-body-age.png",
+      "device": "Duo 접힘",
+      "title": "Duo 접힘 · 신체 나이 카드",
+      "base": "de5ce2217",
+      "source": {
+        "bundle": "Test-DUNEUITests-2026.12.13_06-33-22-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testBodyAgeAnnouncementShowsFourteenDayEstimateAndRecords()",
+        "activeDisplay": [
+          1
+        ],
+        "checkpoint": "008-1398x2034.png"
+      },
+      "sha256": "d70274d96289187feed49c278d9c70b3d2460e2607ffcaea39cbc39a48b2c920"
+    },
+    {
+      "file": "duo-open-S05-body-age.png",
+      "device": "Duo 펼침",
+      "title": "Duo 펼침 · 신체 나이 카드",
+      "base": "de5ce2217",
+      "source": {
+        "bundle": "Test-DUNEUITests-2026.12.13_06-33-22-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testBodyAgeAnnouncementShowsFourteenDayEstimateAndRecords()",
+        "activeDisplay": [
+          3
+        ],
+        "checkpoint": "011-2007x2853.png"
+      },
+      "sha256": "631e6814aa6290e65b3a622b82843a88f55417a136302659c1623212d0db1146"
+    },
+    {
+      "file": "duo-open-S06-body-age.png",
+      "device": "Duo 펼침",
+      "title": "Duo 펼침 · 신체 나이 상세",
+      "base": "de5ce2217",
+      "source": {
+        "bundle": "Test-DUNEUITests-2026.12.13_06-33-22-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testBodyAgeAnnouncementShowsFourteenDayEstimateAndRecords()",
+        "activeDisplay": [
+          3
+        ],
+        "checkpoint": "012-2007x2853.png"
+      },
+      "sha256": "447f80cee733809dc46ff02ac6af9d98f80d32a2e7fbf904f0a9fd7fae7d7d66"
+    },
+    {
+      "file": "duo-folded-S06-body-age.png",
+      "device": "Duo 접힘",
+      "title": "Duo 접힘 · 신체 나이 상세",
+      "base": "de5ce2217",
+      "source": {
+        "bundle": "Test-DUNEUITests-2026.12.13_06-33-22-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testBodyAgeAnnouncementShowsFourteenDayEstimateAndRecords()",
+        "activeDisplay": [
+          1
+        ],
+        "checkpoint": "013-1398x2034.png"
+      },
+      "sha256": "58a51b862b2519638c106eeedf79bf6447de961f4b5cf54dfed1cfebc467dd06"
     }
   ]
 }

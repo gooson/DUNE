@@ -473,6 +473,49 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
     }
 
+    func testBodyAgeAnnouncementShowsFourteenDayEstimateAndRecords() throws {
+        openSettingsForAudit()
+        openManualReleaseFromSettings()
+        let featureID = "bodyAgeBeta"
+        let row = AXID.whatsNewRow(featureID)
+        let fold = ProcessInfo.processInfo.environment["DUNE_VISUAL_AUDIT_FOLD"] == "1"
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(row))
+        if fold {
+            VisualAudit.capture("FOLD:closed S05 Body Age")
+            VisualAudit.capture("FOLD:openFlat S05 Body Age")
+            reassertDuoOpenLandscapeIfNeeded()
+            XCTAssertTrue(app.scrollToHittableElementIfNeeded(row))
+            // The upper part of the card can sit behind the toolbar after reflow.
+            let card = app.buttons[row].firstMatch
+            let visible = card.frame.intersection(app.windows.firstMatch.frame)
+            XCTAssertGreaterThan(visible.height, 0)
+            VisualAudit.capture("S05 Body Age after reflow")
+            card.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.65)).tap()
+        } else {
+            addScreenshotAttachment(named: "S05 Body Age")
+            app.descendants(matching: .any)[row].firstMatch.tap()
+        }
+        let detail = app.scrollViews["whatsnew-detail-\(featureID)"].firstMatch
+        XCTAssertTrue(detail.waitForExistence(timeout: 5))
+        let period = NSPredicate(format: "label CONTAINS %@", "14 full days")
+        XCTAssertTrue(detail.staticTexts.matching(period).firstMatch.waitForExistence(timeout: 5))
+        if fold {
+            VisualAudit.capture("S06 Body Age")
+            VisualAudit.capture("FOLD:closed S06 Body Age")
+        } else {
+            addScreenshotAttachment(named: "S06 Body Age")
+        }
+        for step in ["hero", "step-2"] {
+            let artwork = AXID.whatsNewArtwork(featureID, style: step)
+            XCTAssertTrue(app.scrollToHittableElementIfNeeded(artwork))
+            app.buttons[artwork].firstMatch.tap()
+            let done = app.buttons["whatsnew-image-done"].firstMatch
+            XCTAssertTrue(done.waitForExistence(timeout: 5))
+            done.tap()
+            XCTAssertTrue(done.waitForNonExistence(timeout: 5))
+        }
+    }
+
     func testManualReleaseListOpensFeatureAndReturns() throws {
         openSettingsForAudit()
         openManualReleaseFromSettings()

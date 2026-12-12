@@ -54,8 +54,8 @@
     {
       "id": "bodyAgeBeta",
       "titleKey": "Body Age (Beta)",
-      "summaryKey": "With enough records, see an estimate based on your last seven days of steps.",
-      "symbolName": "figure.walk",
+      "summaryKey": "See how resting heart rate, sleep and exercise over the last 14 full days affect this wellness estimate.",
+      "symbolName": "heart.text.square",
       "area": "wellness",
       "pathKey": "In Wellness, tap the Body Age card.",
       "platformKey": "iPhone · iPad",
@@ -64,12 +64,12 @@
         {
           "assetName": "WhatsNew/BodyAgeEstimate",
           "captionKey": "Compare the estimate with your age.",
-          "altKey": "Body Age card with an estimate of 35 and an actual age of 40"
+          "altKey": "Body Age estimate of 39 with four contributing factors"
         },
         {
-          "assetName": "WhatsNew/BodyAgeSteps",
-          "captionKey": "Expand Records Used for Estimate to see daily steps.",
-          "altKey": "Daily step counts included in the estimate"
+          "assetName": "WhatsNew/BodyAgeRecords",
+          "captionKey": "Expand Records Used for Estimate to check the daily readings.",
+          "altKey": "Expanded list of daily heart rate, sleep and exercise records"
         }
       ]
     },

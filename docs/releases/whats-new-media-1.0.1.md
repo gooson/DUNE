@@ -1,6 +1,6 @@
 # 1.0.1 새 소식
 
-기준은 2026-12-13 원격 main `805d7c87c1b6dc58f1a9ad6b95fc72be04cc1671`다. [1.0.1 카탈로그](../../DUNE/Data/Resources/whats-new/1.0.1.json)에 제목, 설명, 기기, 경로, 사진 순서와 대체 텍스트를 등록했다. 수분 섭취가 대표 카드다. [1.0.0](whats-new-media-1.0.0.md)의 기능은 같은 ID를 유지하고 최근 변경 표시를 뺐다.
+기준은 2026-12-13 원격 main `de5ce2217d080eb312304d21ff22ea16c1854da5`다. [1.0.1 카탈로그](../../DUNE/Data/Resources/whats-new/1.0.1.json)에 제목, 설명, 기기, 경로, 사진 순서와 대체 텍스트를 등록했다. 수분 섭취가 대표 카드다. [1.0.0](whats-new-media-1.0.0.md)의 기능은 같은 ID를 유지하고 최근 변경 표시를 뺐다.
 
 ## 노출과 회귀 검사
 
@@ -16,7 +16,7 @@
 |---|---|---|
 | life-quick-water · #1147 #1152 | 라이프 750mL, Watch 빠른 기록과 iPhone 전송 대기 · 영어 | [water-visual-2026-12-13](../design/phone-design-map/actual/water-visual-2026-12-13/index.html) · iphone-water-750.png, watch-quick-entry.png, watch-250-confirmation.png |
 | nightlySleepPlan · #1148 | H17 구간 선택, H18 알림 꺼짐 · iPhone 영어 | [nightly-sleep-flow-2026-12-13](../design/phone-design-map/actual/nightly-sleep-flow-2026-12-13/index.html) · iphone-h17-night-sleep-full.png, iphone-h18-nightly-plan-normal.png |
-| bodyAgeBeta · #1151 #1153 | H15 일반 빌드 추정치와 계산 기록 · iPhone 영어 | [wellness-body-age-beta-2026-12-13](../design/phone-design-map/actual/wellness-body-age-beta-2026-12-13/standard-build.html) · standard-iphone-h15-ready.png, standard-iphone-h15-evidence-ready.png |
+| bodyAgeBeta · #1151 #1153 #1158 #1159 | H15 지난 14일 추정치와 계산 기록 · iPhone 영어 | [wellness-body-age-sources-2026-12-13](../design/phone-design-map/actual/wellness-body-age-sources-2026-12-13/index.html) · iPhone-h15-ready.png, iPhone-h15-evidence-ready.png |
 | stressContext · #1149 | T05 시간 선택과 T27 기록 근거 · iPhone 영어 | [cumulative-stress-time-context-2026-12-13](../design/phone-design-map/actual/cumulative-stress-time-context-2026-12-13/index.html) · iphone/overlap.png, iphone/evidence.png |
 | workoutShareCard · #1146 | W28 달리기, W28P 위치와 심박수 제외 · iPhone 한국어 | [workout-share-editions-2026-12-12](../design/phone-design-map/actual/workout-share-editions-2026-12-12/index.html) · phone-W28.png, phone-W28P.png |
 | caffeineHistory · #1147 | 이전 시각 선택과 75mg 저장 내역 · iPhone 영어 | [life-intake-2026-12-13](../design/phone-design-map/actual/life-intake-2026-12-13/index.html) · iphone-caffeine-earlier.png, iphone-caffeine-history.png |
@@ -61,7 +61,11 @@ Watch의 저장 화면은 iPhone 수신 대기까지 보여 준다. 실제 페�
 
 ## 화면 검수
 
-[실제 화면 17장](../design/phone-design-map/actual/whats-new-1.0.1/index.html)에는 대표 카드, 기존 공지, 상세, 큰 글씨 화면을 구분해 담았다. 1.0.1에는 대표 1개, 최근 변경 6개, 기존 21개가 있다. 사진은 총 51장이다.
+[실제 화면 25장](../design/phone-design-map/actual/whats-new-1.0.1/index.html)에는 대표 카드, 기존 공지, 상세, 큰 글씨 화면을 구분해 담았다. 1.0.1에는 대표 1개, 최근 변경 6개, 기존 21개가 있다. 사진은 총 51장이다.
 
 - 805d7c87c 기준에서 iPhone과 iPad의 오늘 → 알림 → 새 소식 진입과 수분 섭취 상세, 설정에서 들어간 기존 알림 카드와 사진 상세가 통과했다. Duo는 접힘 목록 → 펼침 목록 → 상세 → 접힘 상세 → 뒤로 가기를 확인했다. 활성 화면 ID는 1 → 3 → 1이었다.
 - 운동 기구 추가 전 d5e58754d 기준에서 iPhone 최대 글씨와 읽음 처리, 근육 지도, 위젯, 수면 부채 사진 상세도 통과했다. 모든 카드의 화면을 개별적으로 열어 본 것은 아니다.
+
+- de5ce2217 기준으로 신체 나이 공지를 14일 기준으로 교체했다. iPhone, iPad, Duo의 카드와 상세 8장을 추가했다. 세 기기에서 설명과 두 사진의 확대 및 닫기를 검사했고 단위 검사 14건도 통과했다.
+- 첫 Duo 검사에서 펼침 직후 다른 카드가 열렸다. 방향을 다시 확인하고 재배치된 신체 나이 카드의 보이는 본문을 누른 검사에서 상세 진입, 접힘 복귀와 사진 검증이 통과했다. 앱의 입력 처리 코드는 바꾸지 않았다.
+- 이후 통합한 #1155의 에너지 추정 예시는 Debug 전용이므로 공지에서 제외했다.
