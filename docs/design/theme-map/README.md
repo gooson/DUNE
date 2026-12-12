@@ -7,6 +7,8 @@ status: in-progress
 
 # DUNE 테마 맵
 
+2026-12-12 [운동 공유 시안](themes/workout-share-editions.html)에서 기록 카드와 경로 포스터를 Dune과 Contour로 비교한다. [배치와 공개 범위](../layout-map/workout-share-editions.md)
+
 2026-12-12 [GymKit 운동 기구 연결](themes/dune-gym-equipment.html)은 iPhone·Watch 근접 감지와 저장된 운동의 출처 상태를 보여 주는 시안이다. [DUNE 화면 배치](../layout-map/gym-equipment-proposal.md)에서 앱 안내·기록 상세를 확인할 수 있다.
 
 2026-12-12 붉은 호흡을 앱 테마로 추가했다. 네 탭의 원화는 활성 탭에서 무음으로 반복하고, 상세 화면과 시트에는 현재 탭의 정지 원화를 표시한다. 위젯과 Watch의 홈·운동 목록도 정지 원화를 쓴다. [실제 화면과 검증 출처](../phone-design-map/actual/red-breath-2026-12-12/index.html)

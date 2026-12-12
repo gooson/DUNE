@@ -5,12 +5,21 @@ import SwiftData
 struct CardioAtlasSection: View {
     private enum Destination: Identifiable {
         case share
+        case editions
+
+        var isSharing: Bool {
+            switch self {
+            case .share, .editions: true
+            case .journey, .passport: false
+            }
+        }
         case journey(CardioAtlasProgress)
         case passport(CardioAtlasProgress)
 
         var id: String {
             switch self {
             case .share: "share"
+            case .editions: "editions"
             case .journey: "journey"
             case .passport: "passport"
             }
@@ -18,6 +27,7 @@ struct CardioAtlasSection: View {
     }
 
     let session: CardioAtlasSession
+    let shareMetrics: CardioShareMetrics
     let localRecordID: UUID?
     let healthKitWorkoutID: String?
     let allowsUnresolvedLocation: Bool
@@ -53,9 +63,11 @@ struct CardioAtlasSection: View {
 
     private let onRouteChange: (([WorkoutRoutePoint]) -> Void)?
 
-    init(session: CardioAtlasSession, localRecordID: UUID? = nil, healthKitWorkoutID: String? = nil,
+    init(session: CardioAtlasSession, shareMetrics: CardioShareMetrics = .init(),
+         localRecordID: UUID? = nil, healthKitWorkoutID: String? = nil,
          allowsUnresolvedLocation: Bool = true, onRouteChange: (([WorkoutRoutePoint]) -> Void)? = nil) {
         self.session = session
+        self.shareMetrics = shareMetrics
         self.allowsUnresolvedLocation = allowsUnresolvedLocation
         self.onRouteChange = onRouteChange
         self.localRecordID = localRecordID
@@ -195,11 +207,21 @@ struct CardioAtlasSection: View {
             locationRevision += 1
         }
 #endif
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    destination = .editions
+                } label: {
+                    Label("Share", systemImage: "square.and.arrow.up")
+                }
+                .accessibilityIdentifier("edition-open")
+            }
+        }
         .sheet(isPresented: $showPlacePicker) {
             CardioAtlasPlacePicker(initialPlace: displayLocation.place, onSave: savePlace)
         }
         .sheet(item: $destination) { destination in
-            if case .share = destination {
+            if destination.isSharing {
                 destinationNavigation(destination)
                     .presentationSizing(.page)
                     .presentationDetents([.large])
@@ -228,6 +250,14 @@ struct CardioAtlasSection: View {
     @ViewBuilder
     private func destinationContent(_ destination: Destination) -> some View {
         switch destination {
+        case .editions:
+            CardioEditionShareView(
+                session: session,
+                metrics: shareMetrics.resolved(
+                    for: session, linkedWorkout: workouts.first { $0.id == healthKitWorkoutID }
+                ),
+                location: displayLocation
+            )
         case .share:
             CardioAtlasShareView(
                 session: session,
