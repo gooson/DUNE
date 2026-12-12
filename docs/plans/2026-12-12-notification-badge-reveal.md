@@ -1,7 +1,7 @@
 ---
 topic: notification-badge-reveal
 date: 2026-12-12
-status: approved
+status: implemented
 confidence: high
 related_solutions: [2026-03-08-notification-hub-local-push-for-rewards, 2026-03-29-badge-unlock-logic-connection]
 related_brainstorms: [2026-03-03-workout-reward-system]
@@ -34,3 +34,7 @@ related_brainstorms: [2026-03-03-workout-reward-system]
 - 관련 unit은 WorkoutRewardStoreTests, NotificationInboxStoreTests, EvaluateHealthInsightUseCaseTests, NotificationPresentationPlannerStandaloneTests의 관련 분기를 실행한다. iOS UI는 신규 NotificationBadgeRevealUITests에서 알림함·시스템 응답·여러 배지·레거시·큰 글씨를 확인한다. 시뮬레이터를 탭과 분리된 작업 전용으로 사용한다.
 - T11에서 진입하는 T26 배지 공개와 개인 기록 진입을 iPhone 기본 크기와 대표 큰 화면에서 확인하고, 영향받는 iPad와 Duo 접힘·펼침 실제 캡처를 수집한다. 기기·상태별 증거를 확인하기 전에는 머지하지 않는다. Watch의 UI 변경은 없다.
 - 주요 위험은 중복 배지와 오래된 알림의 잘못된 수치, cover 닫힘과 push의 경쟁이다. 저장 시점 snapshot과 dismiss 완료 콜백으로 각각 방지한다.
+
+## 실행 결과
+
+iOS 단위 57건, iPhone UI 6건과 iPad UI 1건이 통과했다. T26의 iPhone 기본·동작 줄이기와 iPad 캡처, T16 iPhone 캡처는 [실제 화면](../design/phone-design-map/actual/badge-reveal-2026-12-12/index.html)에 보존했다. Duo의 기존 전용 복제본과 새 전용 기기에서 런타임 데이터 마이그레이션이 실패해 두 자세를 미검증으로 남겼다.
