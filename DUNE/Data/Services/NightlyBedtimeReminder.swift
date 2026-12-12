@@ -67,16 +67,16 @@ final class NightlyBedtimeReminder {
     }
 
     private let scheduler: NightlyBedtimeNotificationScheduling
-    private let calendar: Calendar
+    private let calendarOverride: Calendar?
     private let now: () -> Date
 
     init(
         scheduler: NightlyBedtimeNotificationScheduling = UserNotificationCenterNightlyBedtimeScheduler(),
-        calendar: Calendar = .current,
+        calendar: Calendar? = nil,
         now: @escaping () -> Date = Date.init
     ) {
         self.scheduler = scheduler
-        self.calendar = calendar
+        calendarOverride = calendar
         self.now = now
     }
 
@@ -112,7 +112,7 @@ final class NightlyBedtimeReminder {
 
     /// Replaces only this plan's pending reminder. A past reminder remains unscheduled.
     func schedule(plan: NightlyBedtimePlan, title: String, body: String) async -> ScheduleResult {
-        guard let planSchedule = plan.schedule(now: now(), calendar: calendar) else {
+        guard let planSchedule = plan.schedule(now: now(), calendar: calendarOverride ?? .current) else {
             return .invalidPlan
         }
 
@@ -127,12 +127,15 @@ final class NightlyBedtimeReminder {
         case .authorized: break
         }
 
-        var components = calendar.dateComponents(
+        // Express the computed instant unambiguously during a repeated local hour.
+        var triggerCalendar = Calendar(identifier: .gregorian)
+        triggerCalendar.timeZone = .gmt
+        var components = triggerCalendar.dateComponents(
             [.year, .month, .day, .hour, .minute, .second],
             from: planSchedule.reminder
         )
-        components.calendar = calendar
-        components.timeZone = calendar.timeZone
+        components.calendar = triggerCalendar
+        components.timeZone = triggerCalendar.timeZone
 
         let content = UNMutableNotificationContent()
         content.title = title
@@ -150,7 +153,9 @@ final class NightlyBedtimeReminder {
             try await scheduler.add(request)
             guard let saved = await scheduler.pendingRequest(identifier: Self.requestIdentifier),
                   let savedDate = (saved.trigger as? UNCalendarNotificationTrigger)?.nextTriggerDate(),
-                  savedDate > now() else {
+                  savedDate > now(),
+                  abs(savedDate.timeIntervalSince(planSchedule.reminder)) < 1 else {
+                cancel()
                 return .failed("The reminder could not be verified.")
             }
             return .scheduled(savedDate)

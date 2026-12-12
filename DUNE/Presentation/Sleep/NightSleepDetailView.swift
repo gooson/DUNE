@@ -53,6 +53,9 @@ struct NightSleepDetailView: View {
     }
 
     @Environment(\.calendar) private var calendar
+    @Environment(\.scenePhase) private var phase
+    @State private var wakeDay = Calendar.current.startOfDay(for: NightSleepFlowFixture.now ?? .now)
+    @State private var lastLoadedDay: Date?
     @State private var state = LoadState.loading
     @State private var selected: NightSleepTimeline.Segment.ID?
 
@@ -77,8 +80,13 @@ struct NightSleepDetailView: View {
                     .accessibilityIdentifier("night-sleep-total-only")
                 case .empty:
                     StandardCard {
-                        Text("There’s no sleep record for last night yet.")
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                            Text("There’s no sleep record for last night yet.")
+                            Text("Check your sleep records and DUNE’s access in Apple Health.")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     .accessibilityIdentifier("night-sleep-empty")
                 case .failed:
@@ -106,23 +114,39 @@ struct NightSleepDetailView: View {
         }
         .englishNavigationTitle("Last Night’s Sleep")
         .accessibilityIdentifier("night-sleep-screen")
-        .task {
-            if case .loading = state { await load() }
+        .task(id: wakeDay) {
+            if lastLoadedDay != wakeDay { await load() }
+        }
+        .onChange(of: phase) { _, value in
+            if value == .active { updateWakeDay() }
+        }
+        .onReceive(NotificationCenter.default.mainThreadPublisher(for: .NSCalendarDayChanged)) { _ in
+            updateWakeDay()
+        }
+        .onReceive(NotificationCenter.default.mainThreadPublisher(for: .NSSystemTimeZoneDidChange)) { _ in
+            updateWakeDay()
         }
     }
 
+    private func updateWakeDay() {
+        wakeDay = calendar.startOfDay(for: NightSleepFlowFixture.now ?? .now)
+    }
+
     private func load() async {
+        let loadingDay = wakeDay
         state = .loading
-        let wakeDay = NightSleepFlowFixture.now ?? .now
+        selected = nil
         do {
             let stages: [SleepStage]
             if let fixture = NightSleepFlowFixture.scenario {
-                stages = NightSleepFlowFixture.stages(scenario: fixture, day: wakeDay, calendar: calendar)
+                stages = NightSleepFlowFixture.stages(scenario: fixture, day: loadingDay, calendar: calendar)
             } else {
-                stages = try await SleepQueryService(manager: .shared).fetchSleepStages(for: wakeDay)
+                stages = try await SleepQueryService(manager: .shared).fetchSleepStages(for: loadingDay)
             }
             try Task.checkCancellation()
-            if let timeline = NightSleepTimeline(stages: stages) {
+            guard wakeDay == loadingDay else { return }
+            lastLoadedDay = loadingDay
+            if let timeline = NightSleepTimeline.primary(stages: stages) {
                 if timeline.segments.allSatisfy({ $0.stage == .unspecified }) {
                     state = .totalOnly(timeline.sleepDuration)
                 } else {
@@ -132,7 +156,7 @@ struct NightSleepDetailView: View {
                 }
             } else if NightSleepFlowFixture.scenario == nil,
                       let total = recentSleep.first(where: {
-                          calendar.isDate($0.date, inSameDayAs: wakeDay) && $0.minutes.isFinite && $0.minutes > 0
+                          calendar.isDate($0.date, inSameDayAs: loadingDay) && $0.minutes.isFinite && $0.minutes > 0
                       }) {
                 state = .totalOnly(total.minutes * 60)
             } else {
@@ -141,6 +165,7 @@ struct NightSleepDetailView: View {
         } catch is CancellationError {
             return
         } catch {
+            guard wakeDay == loadingDay else { return }
             AppLogger.healthKit.warning("Night sleep stages could not be loaded")
             state = .failed
         }
@@ -378,7 +403,7 @@ private struct NightSleepHypnogram: View {
                             Rectangle().fill(.clear)
                                 .contentShape(Rectangle())
                                 .gesture(SpatialTapGesture().onEnded { value in
-                                    select(at: value.location.x, width: geometry.size.width)
+                                    select(at: value.location, width: geometry.size.width)
                                 })
                         }
                     }
@@ -403,12 +428,17 @@ private struct NightSleepHypnogram: View {
         width * date.timeIntervalSince(timeline.start) / timeline.end.timeIntervalSince(timeline.start)
     }
 
-    private func select(at point: CGFloat, width: CGFloat) {
-        guard width > 0, point >= 0 else { return }
-        let fraction = min(point / width, 1)
-        let date = timeline.start.addingTimeInterval(fraction * timeline.end.timeIntervalSince(timeline.start))
-        selected = timeline.segments.first { $0.start <= date && date < $0.end }?.id
-            ?? timeline.segments.last?.id
+    private func select(at point: CGPoint, width: CGFloat) {
+        guard width > 0, point.x >= 0, point.x <= width, point.y >= 0,
+              let lane = NightSleepLane(rawValue: Int(point.y / laneHeight)) else { return }
+        let date = timeline.start.addingTimeInterval(
+            (point.x / width) * timeline.end.timeIntervalSince(timeline.start)
+        )
+        if let segment = timeline.segments.first(where: {
+            $0.start <= date && date < $0.end && NightSleepLane(stage: $0.stage) == lane
+        }) {
+            selected = segment.id
+        }
     }
 
     private func paint(_ context: GraphicsContext, size: CGSize) {

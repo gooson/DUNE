@@ -91,6 +91,36 @@ struct NightSleepTimeline: Sendable {
         end = last.end
     }
 
+    /// Treat long unrecorded pauses as a boundary between sleep episodes.
+    /// Measured awakenings stay inside the episode, regardless of duration.
+    static func primary(stages: [SleepStage]) -> Self? {
+        guard let overnight = Self(stages: stages) else { return nil }
+        let separation: TimeInterval = 90 * 60
+        var episodes: [[Segment]] = [[]]
+        for segment in overnight.segments {
+            if segment.stage == nil, segment.duration > separation {
+                episodes.append([])
+            } else {
+                episodes[episodes.count - 1].append(segment)
+            }
+        }
+        return episodes.compactMap { segments -> Self? in
+            let isSleep: (Segment) -> Bool = { $0.stage != nil && $0.stage != .awake }
+            guard let first = segments.firstIndex(where: isSleep),
+                  let last = segments.lastIndex(where: isSleep) else { return nil }
+            return Self(segments: Array(segments[first...last]))
+        }.max { lhs, rhs in
+            if lhs.sleepDuration == rhs.sleepDuration { return lhs.end < rhs.end }
+            return lhs.sleepDuration < rhs.sleepDuration
+        }
+    }
+
+    private init(segments: [Segment]) {
+        self.segments = segments
+        start = segments[0].start
+        end = segments[segments.count - 1].end
+    }
+
     private static func priority(_ stage: SleepStage.Stage) -> Int {
         switch stage {
         case .awake: 3

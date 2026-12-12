@@ -85,6 +85,23 @@ struct NightSleepTimelineTests {
         #expect(forward.sleepDuration == 40 * 60)
     }
 
+    @Test("Primary night excludes isolated naps and awake bookends")
+    func primaryNight() throws {
+        let timeline = try #require(NightSleepTimeline.primary(stages: [
+            sample(.unspecified, -300, -280),
+            sample(.awake, -5, 0),
+            sample(.core, 0, 120),
+            sample(.awake, 120, 225),
+            sample(.rem, 225, 285),
+            sample(.awake, 285, 300)
+        ]))
+
+        #expect(timeline.start == at(0))
+        #expect(timeline.end == at(285))
+        #expect(timeline.segments.map(\.stage) == [.core, .awake, .rem])
+        #expect(timeline.sleepDuration == 180 * 60)
+    }
+
     @Test("Awake-only data keeps an honest zero sleep total")
     func awakeOnly() throws {
         let timeline = try #require(NightSleepTimeline(stages: [sample(.awake, 0, 5)]))

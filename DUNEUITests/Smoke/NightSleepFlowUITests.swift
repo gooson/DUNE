@@ -59,7 +59,8 @@ final class NightSleepFullFlowUITests: NightSleepFixtureUITestBaseCase {
         gap.auditTap()
         let selected = app.descendants(matching: .any)["night-sleep-selected-record"].firstMatch
         XCTAssertTrue(selected.waitForExistence(timeout: 5))
-        XCTAssertFalse(selected.label.isEmpty)
+        XCTAssertTrue(selected.label.contains("Recording Gap"))
+        XCTAssertTrue(selected.label.contains("No samples received"))
         addScreenshotAttachment(named: "H17-night-sleep-selected-gap")
 
         openTonightPlan()
@@ -76,10 +77,13 @@ final class NightSleepFullFlowUITests: NightSleepFixtureUITestBaseCase {
         let initialStatus = status.label
         XCTAssertTrue(app.setSwitch("nightly-plan-reminder-toggle", to: true))
         XCTAssertNotEqual(status.label, initialStatus, "Enabling the reminder should show its scheduled status")
+        waitForReadyReminderToggle()
         XCTAssertTrue(app.setSwitch("nightly-plan-reminder-toggle", to: false))
         XCTAssertEqual(status.label, initialStatus, "Turning off the reminder should restore the unscheduled state")
+        waitForReadyReminderToggle()
         XCTAssertTrue(app.setSwitch("nightly-plan-reminder-toggle", to: true))
 
+        waitForReadyReminderToggle()
         let edit = app.buttons["nightly-plan-edit"].firstMatch
         XCTAssertTrue(edit.waitForExistence(timeout: 5))
         edit.auditTap()
@@ -111,6 +115,12 @@ final class NightSleepFullFlowUITests: NightSleepFixtureUITestBaseCase {
         XCTAssertEqual(app.descendants(matching: .any)["nightly-plan-wake"].firstMatch.label, savedWake)
         XCTAssertEqual(app.descendants(matching: .any)["nightly-plan-bedtime"].firstMatch.label, savedBedtime)
         addScreenshotAttachment(named: "H18-nightly-plan-saved-revisit")
+    }
+
+    private func waitForReadyReminderToggle() {
+        let toggle = app.switches["nightly-plan-reminder-toggle"].firstMatch
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true"), object: toggle)
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 5), .completed)
     }
 }
 

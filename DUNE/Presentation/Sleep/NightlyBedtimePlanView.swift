@@ -1,12 +1,18 @@
 import SwiftUI
 import OSLog
 
+enum NightlyBedtimePlanPreferences {
+    static let wakeKey = "com.raftel.dailve.nightlyPlanWakeMinutes"
+    static let sleepKey = "com.raftel.dailve.nightlyPlanSleepMinutes"
+    static let leadKey = "com.raftel.dailve.nightlyPlanLeadMinutes"
+}
+
 struct NightlyBedtimePlanView: View {
     let recentSleep: [SleepDailySample]
 
-    @AppStorage("com.raftel.dailve.nightlyPlanWakeMinutes") private var customWake = -1
-    @AppStorage("com.raftel.dailve.nightlyPlanSleepMinutes") private var sleepMinutes = 450
-    @AppStorage("com.raftel.dailve.nightlyPlanLeadMinutes") private var leadMinutes = 30
+    @AppStorage(NightlyBedtimePlanPreferences.wakeKey) private var customWake = -1
+    @AppStorage(NightlyBedtimePlanPreferences.sleepKey) private var sleepMinutes = NightlyBedtimePlan().sleepMinutes
+    @AppStorage(NightlyBedtimePlanPreferences.leadKey) private var leadMinutes = NightlyBedtimePlan().leadMinutes
     @Environment(\.calendar) private var calendar
     @Environment(\.scenePhase) private var phase
     @Environment(\.openURL) private var openURL
@@ -33,9 +39,9 @@ struct NightlyBedtimePlanView: View {
         preference.schedule(now: now, calendar: calendar)
     }
 
-    private var isScheduled: Bool {
-        guard case .pending(let date) = reminderStatus, let schedule else { return false }
-        return abs(date.timeIntervalSince(schedule.reminder)) < 1
+    private var pendingDate: Date? {
+        guard case .pending(let date) = reminderStatus else { return nil }
+        return date
     }
 
     var body: some View {
@@ -61,7 +67,7 @@ struct NightlyBedtimePlanView: View {
                 hasCustomWake: customWake >= 0,
                 now: now
             ) { edited, isCustom in
-                let reschedule = isScheduled
+                let reschedule = pendingDate != nil
                 customWake = isCustom ? edited.wakeMinutes : -1
                 sleepMinutes = edited.sleepMinutes
                 leadMinutes = edited.leadMinutes
@@ -78,6 +84,12 @@ struct NightlyBedtimePlanView: View {
                 await refreshReminder()
             }
         }
+        .onReceive(NotificationCenter.default.mainThreadPublisher(for: .NSCalendarDayChanged)) { _ in
+            Task { await refreshPlan() }
+        }
+        .onReceive(NotificationCenter.default.mainThreadPublisher(for: .NSSystemTimeZoneDidChange)) { _ in
+            Task { await refreshPlan() }
+        }
     }
 
     private var planCard: some View {
@@ -93,13 +105,15 @@ struct NightlyBedtimePlanView: View {
                         .foregroundStyle(.secondary)
                 }
                 if let schedule {
-                    let layout = dynamicType.isAccessibilitySize
-                        ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.sm))
-                        : AnyLayout(HStackLayout(alignment: .top, spacing: DS.Spacing.sm))
-                    layout {
-                        planStep("Wind-Down", date: schedule.reminder, icon: "bell", id: "nightly-plan-wind-down")
-                        planStep("Bedtime", date: schedule.bedtime, icon: "moon", id: "nightly-plan-bedtime")
-                        planStep("Wake Goal", date: schedule.wake, icon: "sunrise", id: "nightly-plan-wake")
+                    ViewThatFits(in: .horizontal) {
+                        if !dynamicType.isAccessibilitySize {
+                            HStack(alignment: .top, spacing: DS.Spacing.sm) {
+                                planSteps(schedule, fitWidth: true)
+                            }
+                        }
+                        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                            planSteps(schedule, fitWidth: false)
+                        }
                     }
                 } else {
                     Text("The plan times are unavailable.")
@@ -132,6 +146,16 @@ struct NightlyBedtimePlanView: View {
         }
     }
 
+    private func planSteps(_ schedule: NightlyBedtimePlan.Schedule, fitWidth: Bool) -> some View {
+        Group {
+            planStep("Wind-Down", date: schedule.reminder, icon: "bell", id: "nightly-plan-wind-down")
+            planStep("Bedtime", date: schedule.bedtime, icon: "moon", id: "nightly-plan-bedtime")
+            planStep("Wake Goal", date: schedule.wake, icon: "sunrise", id: "nightly-plan-wake")
+        }
+        .fixedSize(horizontal: fitWidth, vertical: false)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
     private func planStep(_ title: LocalizedStringKey, date: Date, icon: String, id: String) -> some View {
         VStack(alignment: .leading, spacing: DS.Spacing.xs) {
             Label(title, systemImage: icon)
@@ -156,19 +180,20 @@ struct NightlyBedtimePlanView: View {
     private var reminderCard: some View {
         StandardCard {
             VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                Toggle(isOn: Binding(get: { isScheduled }, set: requestReminder(_:))) {
+                Toggle(isOn: Binding(get: { pendingDate != nil }, set: requestReminder(_:))) {
                     Text("Tonight’s Wind-Down Reminder").font(.headline)
                 }
-                .disabled(isChangingReminder || permissionDenied || schedule == nil ||
-                          (!isScheduled && schedule.map { $0.reminder <= now } == true))
+                .disabled(isChangingReminder || permissionDenied ||
+                          (pendingDate == nil && (schedule?.reminder ?? .distantPast) <= now))
                 .accessibilityIdentifier("nightly-plan-reminder-toggle")
                 Label {
                     Text(reminderDescription)
-                        .accessibilityIdentifier("nightly-plan-reminder-status")
                 } icon: {
-                    Image(systemName: isScheduled ? "checkmark.circle" : "info.circle")
+                    Image(systemName: pendingDate != nil ? "checkmark.circle" : "info.circle")
                         .accessibilityHidden(true)
                 }
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("nightly-plan-reminder-status")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
 
@@ -194,12 +219,15 @@ struct NightlyBedtimePlanView: View {
         if isChangingReminder { return String(localized: "Updating reminder…") }
         if permissionDenied { return String(localized: "Notifications are turned off in Settings.") }
         if reminderFailed { return String(localized: "Couldn’t schedule the reminder. Try turning it on again.") }
-        if isScheduled, let schedule {
-            let date = schedule.reminder.formatted(.dateTime.month(.abbreviated).day().hour().minute())
+        if let pendingDate {
+            let date = pendingDate.formatted(.dateTime.month(.abbreviated).day().hour().minute())
             return String(localized: "Scheduled for \(date)")
         }
         if let schedule, schedule.reminder <= now {
             return String(localized: "The reminder time has passed. Change your plan to pick a later time.")
+        }
+        if case .permissionRequired = reminderStatus {
+            return String(localized: "Turn on the reminder to allow notifications.")
         }
         return String(localized: "Reminder Off")
     }
@@ -224,7 +252,7 @@ struct NightlyBedtimePlanView: View {
                             .foregroundStyle(.secondary)
                             .accessibilityIdentifier("nightly-plan-insufficient-context")
                     }
-                    Text("Recent sleep and sleep debt are shown for context. Your goal sets the plan times.")
+                    Text("Sleep debt is measured against your recent average. Your goal sets the plan times.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -266,6 +294,11 @@ struct NightlyBedtimePlanView: View {
     private func duration(_ minutes: Int) -> String {
         if minutes < 60 { return String(localized: "\(minutes) min") }
         return String(localized: "\(minutes / 60)h \(minutes % 60)min")
+    }
+
+    private func refreshPlan() async {
+        await refreshReminder()
+        await loadContext()
     }
 
     private func refreshReminder() async {
