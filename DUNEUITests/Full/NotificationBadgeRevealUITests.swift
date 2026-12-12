@@ -13,7 +13,10 @@ final class NotificationBadgeRevealUITests: SeededUITestBaseCase {
         ]
     }
 
-    func testSeededRunningBadgeRevealReplayAndRecordsAction() {
+    func testSeededRunningBadgeRevealReplayAndRecordsAction() throws {
+        if UIAccessibility.isReduceMotionEnabled {
+            try configureSystemReduceMotion(false)
+        }
         let checksFold = ProcessInfo.processInfo.environment["DUNE_VISUAL_AUDIT_FOLD"] == "1"
         if checksFold { VisualAudit.capture("FOLD:closed before badge reveal") }
         openNotifications()
@@ -130,7 +133,17 @@ final class NotificationBadgeRevealUITests: SeededUITestBaseCase {
         XCTAssertTrue(element("activity-personal-records-detail-screen").waitForExistence(timeout: 10))
     }
 
-    func testSystemReduceMotionKeepsBadgeStatic() {
+    func testSystemReduceMotionKeepsBadgeStatic() throws {
+        try configureSystemReduceMotion(true)
+        openNotifications()
+        openRow("New Badge Unlocked")
+        XCTAssertTrue(element("notification-badge-reveal-name").waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["notification-badge-reveal-replay"].exists)
+        XCTAssertTrue(app.buttons["notification-badge-reveal-records"].isHittable)
+        addScreenshotAttachment(named: "T26-badge-reduce-motion")
+    }
+
+    private func configureSystemReduceMotion(_ enabled: Bool) throws {
         let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
         settings.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         settings.launch()
@@ -141,28 +154,32 @@ final class NotificationBadgeRevealUITests: SeededUITestBaseCase {
 
         let toggle = settings.switches["Reduce Motion"].firstMatch
         XCTAssertTrue(toggle.waitForExistence(timeout: 5))
-        if !UIAccessibility.isReduceMotionEnabled {
-            let control = toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5))
-            addTeardownBlock { @MainActor () async throws in
-                if UIAccessibility.isReduceMotionEnabled {
-                    settings.activate()
-                    control.tap()
-                }
+        let original = String(describing: try XCTUnwrap(toggle.value))
+        XCTAssertTrue(["0", "1"].contains(original), "Unexpected Reduce Motion switch value: \(original)")
+        if original != (enabled ? "1" : "0") {
+            addTeardownBlock { @MainActor [self] () async throws in
+                settings.activate()
+                setSystemReduceMotion(original == "1", using: toggle)
             }
-            control.tap()
         }
-        let reduced = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
-            MainActor.assumeIsolated { UIAccessibility.isReduceMotionEnabled }
-        }, object: nil)
-        XCTAssertEqual(XCTWaiter().wait(for: [reduced], timeout: 5), .completed)
+        setSystemReduceMotion(enabled, using: toggle)
         app.activate()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
+    }
 
-        openNotifications()
-        openRow("New Badge Unlocked")
-        XCTAssertTrue(element("notification-badge-reveal-name").waitForExistence(timeout: 10))
-        XCTAssertFalse(app.buttons["notification-badge-reveal-replay"].exists)
-        XCTAssertTrue(app.buttons["notification-badge-reveal-records"].isHittable)
-        addScreenshotAttachment(named: "T26-badge-reduce-motion")
+    private func setSystemReduceMotion(_ enabled: Bool, using toggle: XCUIElement) {
+        let expectedValue = enabled ? "1" : "0"
+        if toggle.value.map({ String(describing: $0) }) != expectedValue {
+            toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        }
+        let matchesSetting = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            MainActor.assumeIsolated {
+                UIAccessibility.isReduceMotionEnabled == enabled
+                    && toggle.value.map { String(describing: $0) } == expectedValue
+            }
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [matchesSetting], timeout: 5), .completed,
+                       "Settings and UIKit should both report Reduce Motion as \(enabled)")
     }
 
     private func waitForNameChange(_ element: XCUIElement, from label: String) {
