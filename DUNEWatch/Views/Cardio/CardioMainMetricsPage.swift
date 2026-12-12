@@ -253,7 +253,7 @@ struct CardioMainMetricsPage: View {
                         case .last: Text("Last machine value")
                         case .awaiting: Text("Waiting for machine")
                         }
-                    case .disconnected: Text("Machine disconnected")
+                    case .disconnected: Text("Disconnected")
                     case .unavailable: Text("Machine unavailable")
                     }
                 }
@@ -265,7 +265,7 @@ struct CardioMainMetricsPage: View {
             }
             .font(.caption2)
             .foregroundStyle(.secondary)
-            .lineLimit(2)
+            .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("watch-machine-connection-status")

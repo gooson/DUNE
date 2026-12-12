@@ -3,8 +3,10 @@
 /// The seeded lookup represents a confirmed imported workout without a DUNE record.
 @MainActor
 final class GymKitRecheckUITests: ActivityExerciseSeededUITestBaseCase {
+    private let fixtureWorkoutID = UUID().uuidString
+
     override var additionalLaunchArguments: [String] {
-        ["--gymkit-recheck-fixture", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        ["--gymkit-recheck-fixture", fixtureWorkoutID, "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
     }
 
     func testCheckAgainOpensImportedStairWorkoutAndSavesConsoleFloors() {
@@ -21,10 +23,11 @@ final class GymKitRecheckUITests: ActivityExerciseSeededUITestBaseCase {
         let pending = app.descendants(matching: .any)["workout-gymkit-pending"].firstMatch
         XCTAssertTrue(app.revealFullyVisible("workout-gymkit-pending", in: guide))
         addScreenshotAttachment(named: "GymKit check again pending")
+        VisualAudit.capture("GymKit equipment pending")
         XCTAssertTrue(app.revealFullyVisible("workout-gymkit-recheck", in: guide))
         app.buttons["workout-gymkit-recheck"].firstMatch.auditTap()
 
-        let workoutID = "workout-gymkit-record-F7000000-0000-4000-8000-000000000028"
+        let workoutID = "workout-gymkit-record-\(fixtureWorkoutID)"
         let row = app.descendants(matching: .any)[workoutID].firstMatch
         XCTAssertTrue(app.revealFullyVisible(workoutID, in: guide))
         XCTAssertFalse(pending.exists)
@@ -56,5 +59,6 @@ final class GymKitRecheckUITests: ActivityExerciseSeededUITestBaseCase {
         XCTAssertTrue(floorCount.waitForExistence(timeout: 5))
         XCTAssertTrue(floorCount.label.contains("52"), floorCount.label)
         addScreenshotAttachment(named: "W28 imported stair floor correction")
+        VisualAudit.capture("W28 equipment floors saved")
     }
 }

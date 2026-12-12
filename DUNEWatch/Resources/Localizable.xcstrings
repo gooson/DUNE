@@ -2523,6 +2523,29 @@
         }
       }
     },
+    "Disconnected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disconnected"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "機器との接続が切れました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기구 연결 끊김"
+          }
+        }
+      }
+    },
     "Dismiss Without Saving" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4372,29 +4395,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기구 연결됨"
-          }
-        }
-      }
-    },
-    "Machine disconnected" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Machine disconnected"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "機器との接続が切れました"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "기구 연결 끊김"
           }
         }
       }

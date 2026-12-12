@@ -115,8 +115,11 @@ struct GymKitGuideView: View {
 
     private func queryWorkouts(start: Date, end: Date) async throws -> [WorkoutSummary] {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("--gymkit-recheck-fixture") {
-            return [.init(id: "F7000000-0000-4000-8000-000000000028", type: "Stair Climber",
+        let arguments = ProcessInfo.processInfo.arguments
+        if let index = arguments.firstIndex(of: "--gymkit-recheck-fixture"),
+           arguments.indices.contains(index + 1),
+           let workoutID = UUID(uuidString: arguments[index + 1]) {
+            return [.init(id: workoutID.uuidString, type: "Stair Climber",
                           activityType: .stairClimbing, duration: 1_200, calories: 190, distance: nil,
                           date: end.addingTimeInterval(-1_800), isGymKitWorkout: true)]
         }

@@ -90,7 +90,10 @@ struct FitnessMachineWatchWorkoutView: View {
                     lastFloors = floors
                     lastContextUpdate = now
                 }
-            } else if activeStart != nil, !connection.isWatchWorkoutActive {
+            } else if let activeStart,
+                      !connection.isWatchWorkoutActive || connection.watchWorkoutStartedAt.map({
+                          WatchFitnessMachineWorkout.isSameSession($0, activeStart)
+                      }) != true {
                 break
             }
             do { try await Task.sleep(for: .seconds(2)) } catch { return }

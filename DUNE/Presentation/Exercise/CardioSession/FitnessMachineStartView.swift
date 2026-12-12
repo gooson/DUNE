@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Starts the existing phone cardio workout or attaches equipment to a Watch workout.
 struct FitnessMachineStartView: View {
@@ -42,7 +43,10 @@ struct FitnessMachineStartView: View {
             }
             Section {
                 if equipment.connectionState == .connected {
-                    Button("Start on iPhone") { destination = .phoneWithEquipment }
+                    Button(UIDevice.current.userInterfaceIdiom == .pad
+                           ? LocalizedStringKey("Start Workout") : "Start on iPhone") {
+                        destination = .phoneWithEquipment
+                    }
                         .accessibilityIdentifier("fitness-machine-start-phone")
                     if watch.isPaired && watch.isWatchAppInstalled {
                         Button("Use Apple Watch") { destination = .watch }

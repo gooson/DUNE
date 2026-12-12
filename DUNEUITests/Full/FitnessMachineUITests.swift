@@ -15,6 +15,7 @@ final class FitnessMachineUITests: ActivityExerciseSeededUITestBaseCase {
         XCTAssertTrue(device.label.contains("FTMS Test Climber"))
         XCTAssertFalse(app.buttons["fitness-machine-start-phone"].firstMatch.exists)
         addScreenshotAttachment(named: "Bluetooth equipment discovered")
+        VisualAudit.capture("W23 Bluetooth equipment discovered")
 
         device.auditTap()
         let start = app.buttons["fitness-machine-start-phone"].firstMatch
@@ -44,6 +45,7 @@ final class FitnessMachineUITests: ActivityExerciseSeededUITestBaseCase {
         XCTAssertTrue(app.descendants(matching: .any)["fitness-machine-live-stale"].firstMatch
             .waitForExistence(timeout: 5), "A disconnected machine must show that its floor reading is stale")
         addScreenshotAttachment(named: "Bluetooth equipment disconnected stale floors")
+        VisualAudit.capture("W24 Bluetooth equipment disconnected")
 
         reconnect.auditTap()
         XCTAssertTrue(reconnect.waitForNonExistence(timeout: 5))
