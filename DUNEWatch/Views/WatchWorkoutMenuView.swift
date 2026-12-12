@@ -157,6 +157,13 @@ struct WatchWorkoutMenuView: View {
             }
 
             Section("Workout") {
+                NavigationLink {
+                    gymKitGuide
+                } label: {
+                    Label("GymKit", systemImage: "wave.3.right")
+                }
+                .accessibilityIdentifier("watch-menu-gymkit")
+
                 NavigationLink("Weekly Plan") { WatchWeekPlanView() }
                     .accessibilityIdentifier("watch-menu-week")
                 NavigationLink(value: WatchRoute.recentWorkouts) {
@@ -185,6 +192,22 @@ struct WatchWorkoutMenuView: View {
         .alert("Could not save", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
             Button("OK") { errorMessage = nil }
         } message: { Text(errorMessage ?? "") }
+    }
+
+    private var gymKitGuide: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: DS.Spacing.md) {
+                Text("Turn on Detect Gym Equipment in Settings → Workout.")
+                    .accessibilityIdentifier("watch-gymkit-steps")
+                Text("Hold your watch near the reader until it taps and plays a tone.")
+                Text("Use Start and Stop on the machine to begin and end the workout.")
+                    .accessibilityIdentifier("watch-gymkit-finish")
+            }
+            .font(.footnote)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, DS.Spacing.xs)
+        }
+        .navigationTitle("GymKit")
     }
 
     private func setMinutes(_ value: Int) {

@@ -3,6 +3,15 @@ import HealthKit
 struct VitalSample: Sendable {
     let value: Double
     let date: Date
+    let sourceName: String?
+    let deviceName: String?
+
+    init(value: Double, date: Date, sourceName: String? = nil, deviceName: String? = nil) {
+        self.value = value
+        self.date = date
+        self.sourceName = sourceName
+        self.deviceName = deviceName
+    }
 }
 
 protocol VitalsQuerying: Sendable {
@@ -233,7 +242,7 @@ struct VitalsQueryService: VitalsQuerying, Sendable {
             type: .vo2Max,
             unit: Self.vo2MaxUnit,
             start: start, end: end,
-            validRange: Self.vo2MaxRange
+            validRange: Self.vo2MaxRange, includeSource: true
         )
     }
 
@@ -347,7 +356,8 @@ struct VitalsQueryService: VitalsQuerying, Sendable {
         unit: HKUnit,
         start: Date,
         end: Date,
-        validRange: ClosedRange<Double>
+        validRange: ClosedRange<Double>,
+        includeSource: Bool = false
     ) async throws -> [VitalSample] {
         guard start < end else { return [] }
         let quantityType = HKQuantityType(identifier)
@@ -370,7 +380,12 @@ struct VitalsQueryService: VitalsQuerying, Sendable {
         return samples.compactMap { sample in
             let value = sample.quantity.doubleValue(for: unit)
             guard validRange.contains(value) else { return nil }
-            return VitalSample(value: value, date: sample.endDate)
+            return VitalSample(
+                value: value,
+                date: sample.endDate,
+                sourceName: includeSource ? sample.sourceRevision.source.name : nil,
+                deviceName: includeSource ? sample.device?.name : nil
+            )
         }
     }
 }

@@ -810,6 +810,26 @@ struct ActivityViewModelTests {
         #expect(requestedDays.contains(30))
     }
 
+    @Test("Workout load fallback effort stays out of the existing training load chart")
+    func dailyWorkoutEffortDoesNotChangeTrainingLoad() async throws {
+        let calendar = Calendar.current
+        let workoutDate = try #require(calendar.date(byAdding: .day, value: -1, to: Date()))
+        var workout = WorkoutSummary(
+            id: "daily-only-effort", type: "Walking", activityType: .walking,
+            duration: 900, calories: nil, distance: nil, date: workoutDate
+        )
+        workout.dailyLoadEffortScore = 6
+        let vm = makeViewModel(workoutService: MockWorkoutService(workouts: [workout]))
+
+        await vm.loadActivityData()
+        let day = try #require(vm.trainingLoadData.first {
+            calendar.isDate($0.date, inSameDayAs: workoutDate)
+        })
+
+        #expect(day.load == 0)
+        #expect(day.source == nil)
+    }
+
     // MARK: - Personal Records (Unified)
 
     @Test("manual cardio fallback appears in unified personal records")
@@ -1092,5 +1112,49 @@ struct ActivityViewModelTests {
             mismatches.isEmpty,
             "Found localized format strings with reordered placeholders but no positional specifiers:\n\(mismatches.joined(separator: "\n"))"
         )
+    }
+}
+
+extension ActivityViewModelTests {
+    @Test
+    func workoutLoadUsesOneContributionPerLinkedRecordAndKeepsTheBetterEvidence() throws {
+        let now = Date()
+        let linked = ExerciseRecord(
+            date: now, exerciseType: "Walking", duration: 1200,
+            healthKitWorkoutID: "linked", rpe: 8
+        )
+        let legacy = ExerciseRecord(date: now, exerciseType: "Running", duration: 1500, rpe: 7)
+        let local = ExerciseRecord(date: now, exerciseType: "Walking", duration: 1800, rpe: 5)
+        let removed = ExerciseRecord(
+            date: now, exerciseType: "Walking", duration: 600,
+            healthKitWorkoutID: "removed", rpe: 5
+        )
+        var ratedWorkout = WorkoutSummary(
+            id: "effort", type: "Walking", activityType: .walking,
+            duration: 900, calories: nil, distance: nil, date: now
+        )
+        ratedWorkout.dailyLoadEffortScore = 6
+        let summaries: [WorkoutSummary] = [
+            .init(id: "linked", type: "Walking", activityType: .walking,
+                  duration: 1200, calories: nil, distance: nil, date: now, heartRateAvg: 155),
+            .init(id: "running", type: "Running", activityType: .running,
+                  duration: 1500, calories: nil, distance: nil, date: now, isFromThisApp: true),
+            .init(id: "removed", type: "Walking", activityType: .walking,
+                  duration: 600, calories: nil, distance: nil, date: now, heartRateAvg: 155),
+            ratedWorkout
+        ]
+
+        let inputs = ActivityViewModel().dailyLoadInputs(
+            records: [linked, legacy, local, removed], healthWorkouts: summaries + [summaries[0]],
+            tombstones: ["removed"]
+        )
+        let measured = try #require(inputs.first { $0.id == "linked" })
+        let mirroredRunning = try #require(inputs.first { $0.id == "running" })
+        let rated = try #require(inputs.first { $0.id == "effort" })
+        #expect(inputs.count == 4)
+        #expect(DailyWorkoutLoadService.contribution(rated).load == 9)
+        #expect(DailyWorkoutLoadService.contribution(measured).source == .averageHeartRate)
+        #expect(DailyWorkoutLoadService.contribution(mirroredRunning).load == 17.5)
+        #expect(inputs.contains { $0.id == "record-\(local.id.uuidString)" })
     }
 }

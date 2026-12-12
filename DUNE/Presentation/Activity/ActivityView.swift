@@ -68,6 +68,10 @@ struct NotificationActivityDestination: Identifiable, Hashable {
             "exercise-mix-\(requestID)"
         case .trainingReadiness:
             "training-readiness-\(requestID)"
+        case .workoutLoadEvidence:
+            "workout-load-evidence-\(requestID)"
+        case .workoutLoadContributions:
+            "workout-load-contributions-\(requestID)"
         case .weeklyStats:
             "weekly-stats-\(requestID)"
         case .injuryRisk:
@@ -240,7 +244,7 @@ struct ActivityView: View {
                             .frame(maxWidth: .infinity, minHeight: 100)
                     } else {
                         themeReadinessPreview
-
+                        DailyWorkoutLoadCard(snapshot: viewModel.dailyWorkoutLoad)
                         activityFlowContent
                     }
                 }
@@ -413,8 +417,12 @@ struct ActivityView: View {
                 }
             }
         }
-        // Keep heavy HealthKit reload tied to coordinator/manual refresh only.
-        // SwiftData sync churn should update derived UI state without cancel/restart storms.
+        // SwiftData sync churn should update derived state without restarting HealthKit queries.
+        .onReceive(NotificationCenter.default.mainThreadPublisher(for: .NSCalendarDayChanged)) { _ in
+            Task {
+                await viewModel.loadActivityData(records: recentRecords, canReadHealth: canLoadHealthKitData)
+            }
+        }
         .task(id: LoadTrigger(refreshSignal: refreshSignal, canReadHealth: canLoadHealthKitData)) {
             hasCompletedWidgetReadinessLoad = false
             await viewModel.loadActivityData(records: recentRecords, canReadHealth: canLoadHealthKitData)
@@ -1239,6 +1247,10 @@ struct ActivityView: View {
                 readiness: viewModel.trainingReadiness,
                 scoreRefreshService: scoreRefreshService
             )
+        case .workoutLoadEvidence:
+            DailyWorkoutLoadEvidenceView(snapshot: viewModel.dailyWorkoutLoad)
+        case .workoutLoadContributions:
+            DailyWorkoutLoadContributionsView(snapshot: viewModel.dailyWorkoutLoad)
         case .weeklyStats:
             WeeklyStatsDetailView()
         case .injuryRisk:

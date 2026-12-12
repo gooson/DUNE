@@ -7,6 +7,8 @@ status: in-progress
 
 # DUNE 레이아웃 맵
 
+A01·A22·A23 [오늘 운동량](today-workout-load.md)은 Activity 요약과 범위 근거, 운동별 기여의 상태와 화면 이동을 정한다.
+
 <a id="red-breath"></a>
 
 2026-12-12 [붉은 호흡의 iPhone 네 탭](../theme-map/themes/red-breath-direction.html)은 고유 원화와 반복 모션을 사용한다. 그림의 핵심을 제목 오른쪽에 두고 하단을 본문 배경색으로 연결한다. 제목·점수·그래프는 같은 위치에서 읽을 수 있다.
@@ -118,6 +120,7 @@ Life의 링 옆에는 현재 진행 상태를 설명하는 문장을 둔다. 히
 | Today 하단 읽기 위계 | [회복·스트레스·요약 V2](today-reading-proposal.md) · [원본 대비 시안](../theme-map/themes/dune-today-reading.html) |
 | Today T03 요약 · 본문 더 보기 선택 후 | [세부 배치·펼침 기준](digest-read-more-refinement.md) · [핵심 먼저·한 문장 먼저·지표 행 비교](digest-read-more-refinement.html) |
 | Today 알림함·새로운 소식 | [알림함 배치·상태·목적지](notification-inbox-proposal.md) · [시안의 종 아이콘](../theme-map/themes/dune-final-four-tab.html) |
+| Today T11 → T16 새 배지 획득 | [전체 화면 공개 시안](notification-badge-reveal-t16.md) |
 | Activity A03 근육 지도 상세 · A04 진입 | [2D 선택·3D 진입 비활성화 계약](activity-muscle-map-detail-a04.md) |
 | Activity 운동 구성 상세 | [근력·유산소와 부위별 구성 배치](exercise-mix-detail-proposal.md) · [4탭 시안](../theme-map/themes/dune-final-four-tab.html) |
 | Activity·Wellness·Life 기록 진입 | [상단 추가 버튼·메뉴 배치](record-entry-navigation.md) · [4탭 시안](../theme-map/themes/dune-final-four-tab.html) |
@@ -130,6 +133,8 @@ Life의 링 옆에는 현재 진행 상태를 설명하는 문장을 둔다. 히
 | Watch C10·F07 · iPhone W25·W27·W28 운동 지표 기록 | [층수와 종목별 지표 배치](workout-metric-recording-proposal.md) · [상태별 시안](../theme-map/themes/dune-workout-metric-recording.html) |
 
 새 화면 맵에는 화면 ID, 대상 기기·상태, 정보 순서, 행동 경로, 빈 상태와 접근성 전환을 명시한다.
+
+운동 메뉴의 [GymKit 안내와 W28 운동 출처](gym-equipment-proposal.md)는 iPhone·Watch의 근접 감지 절차와 저장된 운동 출처 표시를 설명한다.
 
 ## 세 맵의 역할
 

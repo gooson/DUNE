@@ -232,6 +232,27 @@ struct WorkoutRewardStoreTests {
         #expect(!store.hasUnlockedBadge(for: WorkoutActivityType.running.rawValue))
     }
 
+    @Test("Badge snapshots include only newly unlocked types and capture their workout values")
+    func badgeSnapshotsReflectNewUnlocks() {
+        let store = makeRewardStore()
+        let first = makeWorkout(id: "first", distance: 3_000, duration: 900)
+        let initial = store.evaluateReward(for: first, newPRTypes: [.longestDistance])
+        #expect(initial.unlockedBadges == [
+            .init(activityType: .running, kind: .personalRecord(.longestDistance, value: 3_000)),
+        ])
+
+        let next = makeWorkout(id: "next", distance: 5_400)
+        let outcome = store.evaluateReward(for: next, newPRTypes: [.longestDistance, .fastestPace])
+        let milestone = WorkoutMilestoneAchievement(
+            metric: .distanceMeters, tier: 1, threshold: 5_000, achievedValue: 5_400
+        )
+        #expect(outcome.unlockedBadges == [
+            .init(activityType: .running, kind: .milestone(milestone)),
+            .init(activityType: .running, kind: .personalRecord(.fastestPace, value: 320)),
+        ])
+        #expect(store.evaluateReward(for: next, newPRTypes: [.longestDistance, .fastestPace]).unlockedBadges.isEmpty)
+    }
+
     @Test("Reward evaluation is idempotent for duplicate workout callbacks")
     func rewardEvaluationIdempotent() {
         let store = makeRewardStore()

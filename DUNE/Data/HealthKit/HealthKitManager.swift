@@ -47,6 +47,7 @@ actor HealthKitManager: HealthKitManaging {
         HKQuantityType(.restingHeartRate),
         HKQuantityType(.heartRate),
         HKQuantityType(.stepCount),
+        HKQuantityType(.flightsClimbed),
         HKCategoryType(.sleepAnalysis),
         HKQuantityType(.activeEnergyBurned),
         HKQuantityType(.distanceWalkingRunning),
@@ -270,6 +271,11 @@ actor HealthKitManager: HealthKitManaging {
         }
 #endif
         return accessWindow.limitedStartDate(for: type.identifier)
+    }
+
+    func currentLimitedWorkoutReadStartDate() async throws -> Date? {
+        let type = HKObjectType.workoutType()
+        return try await store.earliestAuthorizedSampleDate(for: [type])[type]
     }
 
     func pointSampleQueryStart(for type: HKObjectType, intendedStart: Date) -> Date {

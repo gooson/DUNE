@@ -7,6 +7,8 @@ status: in-progress
 
 # DUNE 테마 맵
 
+2026-12-12 [GymKit 운동 기구 연결](themes/dune-gym-equipment.html)은 iPhone·Watch 근접 감지와 저장된 운동의 출처 상태를 보여 주는 시안이다. [DUNE 화면 배치](../layout-map/gym-equipment-proposal.md)에서 앱 안내·기록 상세를 확인할 수 있다.
+
 2026-12-12 붉은 호흡을 앱 테마로 추가했다. 네 탭의 원화는 활성 탭에서 무음으로 반복하고, 상세 화면과 시트에는 현재 탭의 정지 원화를 표시한다. 위젯과 Watch의 홈·운동 목록도 정지 원화를 쓴다. [실제 화면과 검증 출처](../phone-design-map/actual/red-breath-2026-12-12/index.html)
 
 2026-12-12 [붉은 호흡 원화 5안](themes/red-breath-artwork.html)을 보존했다. 같은 콘크리트·검은 스텐실·주홍 팔레트로 결승선, 바벨, 계단, 자전거, 회복 장면을 비교한다.
@@ -137,6 +139,10 @@ Small 위젯의 세 점수 링과 하단 상태·시각은 카드 전체 높이�
 2026-10-31 [A08 부상 위험 상세 DUNE 표현 제안](themes/dune-injury-risk-detail-a08.html)은 기존 단계 아이콘·색, 불투명 점수 히어로와 요인/권장 행동 위계를 밝음·어두움으로 해석한 정적 시안이다. 수치는 실제 평가가 아니며 [A08 배치 계약](../layout-map/activity-injury-risk-detail-a08.html) 및 네이티브 캡처와 구분한다.
 
 2026-10-31 [A09 주간 운동 보고서 DUNE 표현 제안](themes/dune-weekly-report-detail-a09.html)은 원본 보고서 아이콘, 기간·실제 값·조건부 문장과 하이라이트를 불투명 히어로에 배치한 밝음·어두움 정적 시안이다. 수치/웹 기호는 실제 앱 캡처가 아니며 [A09 배치 계약](../layout-map/activity-weekly-report-detail-a09.html)과 구분한다.
+
+## 오늘 운동량 · 2026-12-12
+
+[요약·근거·기여·산출 대기 시안](themes/dune-today-workout-load.html)은 누적 표식과 권장 띠를 같은 축에서 표시한다. 합성 기록 여섯 상태를 선택할 수 있다. [레이아웃 계약](../layout-map/today-workout-load.md)
 
 ## 갱신 방법
 
