@@ -33,6 +33,14 @@ class NightSleepFixtureUITestBaseCase: SeededUITestBaseCase {
         XCTAssertTrue(app.descendants(matching: .any)["nightly-plan-screen"].firstMatch.waitForExistence(timeout: 8))
     }
 
+    func captureNightScreen(named name: String) {
+        if VisualAudit.isEnabled {
+            VisualAudit.capture(name)
+        } else {
+            addScreenshotAttachment(named: name)
+        }
+    }
+
     func goBackToLastNight() {
         let floating = app.buttons["BackButton"].firstMatch
         let back = floating.exists && floating.isHittable
@@ -52,13 +60,13 @@ final class NightSleepFullFlowUITests: NightSleepFixtureUITestBaseCase {
         let latestSleep = app.staticTexts["wellness-sleep-latest"].firstMatch
         XCTAssertTrue(latestSleep.waitForExistence(timeout: 5))
         XCTAssertTrue(latestSleep.label.contains("6h 42min"))
-        addScreenshotAttachment(named: "H01-night-sleep-entry-full")
+        captureNightScreen(named: "H01-night-sleep-entry-full")
 
         openLastNight()
         let chart = app.descendants(matching: .any)["night-sleep-stage-chart"].firstMatch
         XCTAssertTrue(chart.waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["night-sleep-segment-picker"].firstMatch.waitForExistence(timeout: 5))
-        addScreenshotAttachment(named: "H17-night-sleep-full")
+        captureNightScreen(named: "H17-night-sleep-full")
 
         // Fixture offsets 131...156 of 429 minutes are REM, the second of six lanes.
         let firstREM = CGVector(dx: 143.5 / 429, dy: 1.5 / 6)
@@ -73,7 +81,7 @@ final class NightSleepFullFlowUITests: NightSleepFixtureUITestBaseCase {
         gap.auditTap()
         XCTAssertTrue(selected.label.contains("Recording Gap"))
         XCTAssertTrue(selected.label.contains("No samples received"))
-        addScreenshotAttachment(named: "H17-night-sleep-selected-gap")
+        captureNightScreen(named: "H17-night-sleep-selected-gap")
 
         openTonightPlan()
         let bedtime = app.descendants(matching: .any)["nightly-plan-bedtime"].firstMatch
@@ -84,7 +92,7 @@ final class NightSleepFullFlowUITests: NightSleepFixtureUITestBaseCase {
         XCTAssertTrue(status.waitForExistence(timeout: 5))
         let originalBedtime = bedtime.label
         let originalWake = wake.label
-        addScreenshotAttachment(named: "H18-nightly-plan-normal")
+        captureNightScreen(named: "H18-nightly-plan-normal")
 
         let initialStatus = status.label
         XCTAssertTrue(app.setSwitch("nightly-plan-reminder-toggle", to: true))
@@ -112,7 +120,7 @@ final class NightSleepFullFlowUITests: NightSleepFixtureUITestBaseCase {
         let sixtyMinutes = app.buttons["nightly-plan-lead-60"].firstMatch
         XCTAssertTrue(sixtyMinutes.waitForExistence(timeout: 5))
         sixtyMinutes.auditTap()
-        addScreenshotAttachment(named: "H18-nightly-plan-edit-custom")
+        captureNightScreen(named: "H18-nightly-plan-edit-custom")
         let save = app.buttons["nightly-plan-save"].firstMatch
         XCTAssertTrue(save.waitForExistence(timeout: 5))
         save.auditTap()
@@ -129,7 +137,7 @@ final class NightSleepFullFlowUITests: NightSleepFixtureUITestBaseCase {
         XCTAssertEqual(app.descendants(matching: .any)["nightly-plan-wake"].firstMatch.label, savedWake)
         XCTAssertEqual(app.descendants(matching: .any)["nightly-plan-bedtime"].firstMatch.label, savedBedtime)
         XCTAssertEqual(app.descendants(matching: .any)["nightly-plan-reminder-status"].firstMatch.label, savedReminder)
-        addScreenshotAttachment(named: "H18-nightly-plan-saved-revisit")
+        captureNightScreen(named: "H18-nightly-plan-saved-revisit")
     }
 
     func testSavedPlanReturnsUsingPlatformBack() {
@@ -155,7 +163,7 @@ final class NightSleepFullFlowUITests: NightSleepFixtureUITestBaseCase {
         XCTAssertFalse(plan.exists && plan.isHittable)
         openTonightPlan()
         XCTAssertEqual(wake.label, updatedWake)
-        addScreenshotAttachment(named: "H18-nightly-plan-saved-revisit")
+        captureNightScreen(named: "H18-nightly-plan-saved-revisit")
     }
 
     private func waitForReadyReminderToggle() {
@@ -173,7 +181,7 @@ final class NightSleepAggregateUITests: NightSleepFixtureUITestBaseCase {
         openLastNight()
         XCTAssertTrue(app.descendants(matching: .any)["night-sleep-total-only"].firstMatch.waitForExistence(timeout: 5))
         XCTAssertFalse(app.descendants(matching: .any)["night-sleep-stage-chart"].firstMatch.exists)
-        addScreenshotAttachment(named: "H17-night-sleep-aggregate-only")
+        captureNightScreen(named: "H17-night-sleep-aggregate-only")
     }
 }
 
@@ -185,7 +193,7 @@ final class NightSleepScarceUITests: NightSleepFixtureUITestBaseCase {
         openLastNight()
         XCTAssertTrue(app.descendants(matching: .any)["night-sleep-empty"].firstMatch.waitForExistence(timeout: 5))
         XCTAssertFalse(app.descendants(matching: .any)["night-sleep-stage-chart"].firstMatch.exists)
-        addScreenshotAttachment(named: "H17-night-sleep-scarce")
+        captureNightScreen(named: "H17-night-sleep-scarce")
     }
 }
 
@@ -204,6 +212,6 @@ final class NightSleepBlockedUITests: NightSleepFixtureUITestBaseCase {
         let reminder = app.switches["nightly-plan-reminder-toggle"].firstMatch
         XCTAssertTrue(reminder.waitForExistence(timeout: 5))
         XCTAssertFalse(reminder.isEnabled)
-        addScreenshotAttachment(named: "H18-nightly-plan-permission-blocked")
+        captureNightScreen(named: "H18-nightly-plan-permission-blocked")
     }
 }
