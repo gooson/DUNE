@@ -42,7 +42,7 @@ private struct TodayTimelinePreview<Between: View>: View {
             TodayEnergyCard(example: example) {
                 timelineContent { timeline, partial in
                     TodayEnergyView(window: window, example: example, timeline: timeline, healthStatus: health.status,
-                                    localDataPartial: partial, canReadHealth: canReadHealth)
+                                    localDataPartial: partial, canReadHealth: canReadHealth, calendar: calendar)
                 }
             }
         }

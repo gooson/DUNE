@@ -64,6 +64,8 @@ final class TodayEnergyUITests: SeededUITestBaseCase {
 
         tap("today-energy-period-night")
         XCTAssertTrue(selection.label.localizedCaseInsensitiveContains("night"))
+        let evening = app.buttons["today-energy-record-workout-health-D1600000-0000-4000-8000-000000000051"].firstMatch
+        XCTAssertTrue(evening.waitForExistence(timeout: 8), "The previous-evening workout is available in Night")
         tap("today-energy-period-morning")
         XCTAssertTrue(selection.label.localizedCaseInsensitiveContains("morning"))
         XCTAssertFalse(app.buttons["today-energy-period-evening"].firstMatch.exists,

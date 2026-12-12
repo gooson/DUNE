@@ -12,6 +12,7 @@ struct TodayEnergyExample {
 
     let points: [Point]
     let samples: [HRVSample]
+    let eveningWorkouts: [WorkoutSummary]
     let gap: DateInterval?
 
     var latest: Point? { points.last }
@@ -49,9 +50,15 @@ struct TodayEnergyExample {
             Point(date: gapEnd, percent: 59, segment: partial ? 1 : 0),
             Point(date: last, percent: 58, segment: partial ? 1 : 0)
         ]
+        let eveningStart = window.interval.start.addingTimeInterval(30 * 60)
+        let eveningWorkout = WorkoutSummary(id: "D1600000-0000-4000-8000-000000000051",
+                                            type: "Walking", activityType: .walking, duration: 600,
+                                            calories: nil, distance: nil, date: eveningStart,
+                                            endedAt: eveningStart.addingTimeInterval(600))
         return Self(
             points: points.filter { window.contains(start: $0.date, end: $0.date) },
             samples: [HRVSample(value: 44, date: morning)],
+            eveningWorkouts: [eveningWorkout],
             gap: partial ? DateInterval(start: gapStart, end: gapEnd) : nil
         )
         #else

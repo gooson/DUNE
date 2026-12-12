@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 
 struct TodayEnergyCard<Destination: View>: View {
@@ -111,6 +112,24 @@ struct TodayEnergyView: View {
     @State private var selectedID: TodayEnergyWindow.Period.ID?
     @State private var samples: [HRVSample] = []
     @State private var signalStatus: SignalStatus = .loading
+    @State private var eveningHealth = WorkoutCalendarActualsModel()
+    @Query private var eveningLocal: [ExerciseRecord]
+    private let calendar: Calendar
+
+    init(window: TodayEnergyWindow, example: TodayEnergyExample?, timeline: TodayTimeline,
+         healthStatus: TodayTimelineHealth.Status, localDataPartial: Bool, canReadHealth: Bool,
+         calendar: Calendar) {
+        self.window = window
+        self.example = example
+        self.timeline = timeline
+        self.healthStatus = healthStatus
+        self.localDataPartial = localDataPartial
+        self.canReadHealth = canReadHealth
+        self.calendar = calendar
+        let start = window.interval.start
+        let end = window.midnight
+        _eveningLocal = Query(filter: #Predicate<ExerciseRecord> { $0.date >= start && $0.date < end })
+    }
 
     private enum SignalStatus: Equatable {
         case loading, loaded, unavailable
@@ -121,10 +140,13 @@ struct TodayEnergyView: View {
         let canReadHealth: Bool
     }
 
-    private var recordsAreLoading: Bool { healthStatus == .loading || signalStatus == .loading }
+    private var recordsAreLoading: Bool {
+        healthStatus == .loading || signalStatus == .loading || eveningHealth.isLoading
+    }
 
     private var recordsArePartial: Bool {
         localDataPartial || healthStatus != .loaded || signalStatus == .unavailable
+            || eveningHealth.errorMessage != nil || _eveningLocal.fetchError != nil
     }
 
     private var period: TodayEnergyWindow.Period? {
@@ -132,11 +154,22 @@ struct TodayEnergyView: View {
     }
 
     private var observations: [TodayEnergyObservation] {
-        timeline.timed.compactMap { row in
+        (eveningTimeline.timed + timeline.timed).compactMap { row in
             guard let item = TodayEnergyObservation(row: row),
                   window.contains(start: item.start, end: item.end) else { return nil }
             return item
         }
+    }
+
+    private var eveningInterval: DateInterval {
+        DateInterval(start: window.interval.start, end: window.midnight)
+    }
+
+    private var eveningTimeline: TodayTimeline {
+        TodayTimeline(interval: eveningInterval, calendar: calendar, now: window.interval.end,
+                      sleep: [], records: eveningLocal, workouts: example?.eveningWorkouts ?? (canReadHealth ? eveningHealth.workouts : []),
+                      plan: WeeklyWorkoutPlan(), templates: [], habitLogs: [],
+                      tombstones: DeletedWorkoutTombstoneStore.shared.tombstonedIDs)
     }
 
     var body: some View {
@@ -162,6 +195,14 @@ struct TodayEnergyView: View {
         .englishNavigationTitle("Energy Balance")
         .navigationBarTitleDisplayMode(.inline)
         .task(id: SignalRequest(day: window.midnight, canReadHealth: canReadHealth)) { await loadSignals() }
+        .task(id: SignalRequest(day: window.midnight, canReadHealth: canReadHealth)) {
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("--uitesting") { return }
+            #endif
+            guard canReadHealth, HealthKitManager.shared.isAvailable else { return }
+            await eveningHealth.load(interval: eveningInterval,
+                                     tombstonedIDs: DeletedWorkoutTombstoneStore.shared.tombstonedIDs)
+        }
     }
 
     private var chartCard: some View {
