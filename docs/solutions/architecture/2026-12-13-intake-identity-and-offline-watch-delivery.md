@@ -51,4 +51,12 @@ Life에서 오늘 마신 물과 카페인을 확인해요. Watch 홈에서 **섭
 
 iPhone의 목표와 상한은 **Life → 빠른 기록 → 목표·상한**에서 설정해요. Watch에서는 저장 뒤 **되돌리기**를 눌러 마지막 입력을 취소할 수 있어요. 연결이 끊기면 Watch에 먼저 저장하고 iPhone 전송 상태를 알려줘요.
 
-The Watch quick options and confirmation, and the iPad goal screen provide the approved start and result images using synthetic records. See the [native gallery and capture provenance](../../design/phone-design-map/actual/life-intake-2026-12-13/index.html). Leave the in-app announcement pending until the release version, corrected iPhone run, open Duo viewport and physical paired delivery are verified.
+The Watch quick options and confirmation, and the iPad goal screen provide the approved start and result images using synthetic records. See the [native gallery and capture provenance](../../design/phone-design-map/actual/life-intake-2026-12-13/index.html). Leave the in-app announcement pending until the release version and physical paired delivery are verified.
+
+## Native verification follow-up
+
+The standard iOS runner and the lock helper retained the pre-start exclusion when the latest test-plan checks and watchdog diagnostics changed. Reviewing and pinning the exact runner closure restored the lock audit. Its contract tests passed and the historical retry was recorded as an operator-attested pre-start deferral with the original attempt unchanged. The old iPhone clone was then absent from CoreSimulator and its full target suite could not start. The new caffeine timestamp scenario was run separately on an owned iPhone 18 Pro and an owned Duo.
+
+Both scenarios passed. On the unfolded Duo, the host applied the hinge event after app launch and verified active LCD-1 before releasing the capture checkpoint. It checked the same display after the run. Genuine guest PNGs show time selection, the updated 75 mg total and the recorded device source on the Duo inner display. The first retry failed when a task-local helper expected checkpoint 1. The helper was corrected to use the emitted sequence, and the earlier failure remains in the receipt.
+
+Physical background delivery still requires an iPhone and its paired Watch. A physical iPad can validate the Life screens and iPad source labeling.

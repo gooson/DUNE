@@ -99,6 +99,69 @@
       "test": "LifeIntakeUITests/testSelectedDateSummaryAndEmptyGoalAreVisible()",
       "result_bundle": "Test-DUNEUITests-2026.12.12_23-59-32-+0900.xcresult",
       "attachment": "life-design-map-intake-empty-summary_0_0AA645D2-8EA4-4311-A928-0C7DE8013D33.png"
+    },
+    {
+      "file": "iphone-caffeine-earlier.png",
+      "screen": "L14",
+      "device": "iPhone 18 Pro",
+      "locale": "en_US",
+      "source_revision": "9d8e505b8",
+      "test": "LifeIntakeUITests/testCaffeineTimeSelectionAndDailyCard()",
+      "result_bundle": "Test-DUNEUITests-2026.12.13_00-20-56-+0900.xcresult",
+      "attachment": "life-design-map-intake-caffeine-earlier_0_DDC068A8-F66A-4DFA-B14A-A77363600C13.png"
+    },
+    {
+      "file": "iphone-caffeine-saved.png",
+      "screen": "L01",
+      "device": "iPhone 18 Pro",
+      "locale": "en_US",
+      "source_revision": "9d8e505b8",
+      "test": "LifeIntakeUITests/testCaffeineTimeSelectionAndDailyCard()",
+      "result_bundle": "Test-DUNEUITests-2026.12.13_00-20-56-+0900.xcresult",
+      "attachment": "life-design-map-intake-caffeine-saved_0_E8DB64C9-FB8A-455E-873B-2337FE726019.png"
+    },
+    {
+      "file": "iphone-caffeine-history.png",
+      "screen": "L15",
+      "device": "iPhone 18 Pro",
+      "locale": "en_US",
+      "source_revision": "9d8e505b8",
+      "test": "LifeIntakeUITests/testCaffeineTimeSelectionAndDailyCard()",
+      "result_bundle": "Test-DUNEUITests-2026.12.13_00-20-56-+0900.xcresult",
+      "attachment": "life-design-map-intake-caffeine-history_0_B45BA635-1FD0-4C73-A09B-243FAB3A7F4A.png"
+    },
+    {
+      "file": "duo-open-caffeine-earlier.png",
+      "screen": "L14",
+      "device": "iPhone Duo · 펼침",
+      "locale": "en_US",
+      "source_revision": "9d8e505b8",
+      "test": "LifeIntakeUITests/testCaffeineTimeSelectionAndDailyCard()",
+      "result_bundle": "Test-DUNEUITests-2026.12.13_00-28-48-+0900.xcresult",
+      "attachment": "DUNE_VISUAL_AUDIT_READY L14 caffeine earlier time form",
+      "capture_method": "simctl guest PNG from the active LCD-1"
+    },
+    {
+      "file": "duo-open-caffeine-saved.png",
+      "screen": "L01",
+      "device": "iPhone Duo · 펼침",
+      "locale": "en_US",
+      "source_revision": "9d8e505b8",
+      "test": "LifeIntakeUITests/testCaffeineTimeSelectionAndDailyCard()",
+      "result_bundle": "Test-DUNEUITests-2026.12.13_00-28-48-+0900.xcresult",
+      "attachment": "DUNE_VISUAL_AUDIT_READY L01 saved caffeine total and last time",
+      "capture_method": "simctl guest PNG from the active LCD-1"
+    },
+    {
+      "file": "duo-open-caffeine-history.png",
+      "screen": "L15",
+      "device": "iPhone Duo · 펼침",
+      "locale": "en_US",
+      "source_revision": "9d8e505b8",
+      "test": "LifeIntakeUITests/testCaffeineTimeSelectionAndDailyCard()",
+      "result_bundle": "Test-DUNEUITests-2026.12.13_00-28-48-+0900.xcresult",
+      "attachment": "DUNE_VISUAL_AUDIT_READY L15 caffeine amount time and source",
+      "capture_method": "simctl guest PNG from the active LCD-1"
     }
   ],
   "scope": [
@@ -108,17 +171,6 @@
   ],
   "missing": [
     {
-      "device": "regular iPhone",
-      "screens": [
-        "L01",
-        "L14",
-        "L15",
-        "L16",
-        "L17"
-      ],
-      "reason": "The post-fix test never started because of the shared simulator lock. The runner source is outside the existing lock-audit allowlist."
-    },
-    {
       "device": "Paired physical iPhone and Watch",
       "screens": [
         "H07"
@@ -126,12 +178,12 @@
       "reason": "WatchConnectivity background delivery requires paired physical devices."
     },
     {
-      "device": "iPhone Duo open",
+      "device": "regular iPhone",
       "screens": [
-        "L01",
-        "L16"
+        "L16",
+        "L17"
       ],
-      "reason": "The first attempt stopped at the shared lock. On the recovery attempt the unfold command returned but LCD remained active and LCD-1 stayed inactive, so XCTest did not start."
+      "reason": "The new iPhone run passed L01, L14 and L15. Exact original iPhone suite remains blocked after the removed clone prevented launch; native comparison and goals are not claimed for this iPhone run."
     }
   ]
 }
