@@ -1541,6 +1541,7 @@
 		EFB2F85F383ACB5C58399BCA /* ScoreTimeOfDayAdjustment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D1A4B50882A112883805F5 /* ScoreTimeOfDayAdjustment.swift */; };
 		EFD930603186C9FBE72557FE /* HabitComparisonRecords.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6FA200E99C599F0B28FDECF /* HabitComparisonRecords.swift */; };
 		F00AA3DE8AB3BFE7DCDC1490 /* NocturnalVitalsSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFDCFBF2BF3F6DEB666E3FCD /* NocturnalVitalsSnapshot.swift */; };
+		F048BC0F488FF199E17C8E53 /* WatchRestCountdownTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 838E804513DD1AC66A02BBE6 /* WatchRestCountdownTests.swift */; };
 		F078EDC10008BBBEA62FDE3C /* ScoreContribution.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46EF849C02D1DA6C830471C9 /* ScoreContribution.swift */; };
 		F0C4F8E02A623B461094DDA5 /* PostureMetric+View.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5655C1886A8DE32F4963E19E /* PostureMetric+View.swift */; };
 		F0D7A4319882DBE8D694576C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = EE76F950F611DA61F47C7D22 /* PrivacyInfo.xcprivacy */; };
@@ -2439,6 +2440,7 @@
 		833DF3665BDF19ED42CC07F2 /* PersonalRecordsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalRecordsSection.swift; sourceTree = "<group>"; };
 		8367527FBA8F543CC3C7C503 /* CalculateAverageBedtimeUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalculateAverageBedtimeUseCase.swift; sourceTree = "<group>"; };
 		838B47C6FE23FBC8ABF9E504 /* RewardProgressSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RewardProgressSection.swift; sourceTree = "<group>"; };
+		838E804513DD1AC66A02BBE6 /* WatchRestCountdownTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchRestCountdownTests.swift; sourceTree = "<group>"; };
 		83B02D7AA7049A7EDBD59AB4 /* TodayMetricCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayMetricCard.swift; sourceTree = "<group>"; };
 		842F26316E4F1A770FB04F82 /* ConsistencyDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsistencyDetailViewModel.swift; sourceTree = "<group>"; };
 		847585087F21B95D5E185401 /* TodayPinnedMetricsStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayPinnedMetricsStoreTests.swift; sourceTree = "<group>"; };
@@ -3258,6 +3260,7 @@
 				E7EDCAD36A209B96AAD8A75F /* WatchHRZoneTests.swift */,
 				817CA990C629A95CC2FDA761 /* WatchLibrarySyncRequestPolicyTests.swift */,
 				F973800A224B23C9C4203031 /* WatchPostureMonitorTests.swift */,
+				838E804513DD1AC66A02BBE6 /* WatchRestCountdownTests.swift */,
 				0B173D17D2ABC6B0139BEB52 /* WatchRPEEstimatorTests.swift */,
 				198E0083EC92E5CE47A3978C /* WatchSetInputPolicyTests.swift */,
 				16B13053BDC8FD39B68B9AC2 /* WatchWorkoutRecordBuilderTests.swift */,
@@ -7057,6 +7060,7 @@
 				271DC2AD68798AFCD9906F57 /* WatchLibrarySyncRequestPolicyTests.swift in Sources */,
 				51B457CC3C22199C1C417F7B /* WatchPostureMonitorTests.swift in Sources */,
 				08A04C6B1FEF0F3D52DDB2DC /* WatchRPEEstimatorTests.swift in Sources */,
+				F048BC0F488FF199E17C8E53 /* WatchRestCountdownTests.swift in Sources */,
 				F3A97A85E5927E62E6BA2A79 /* WatchSetInputPolicyTests.swift in Sources */,
 				BA90DB4E789E42EDCEB85B94 /* WatchWorkoutRecordBuilderTests.swift in Sources */,
 				8C296903DC47BE5F27BF0C80 /* WatchWorkoutSurfaceAccessibilityTests.swift in Sources */,

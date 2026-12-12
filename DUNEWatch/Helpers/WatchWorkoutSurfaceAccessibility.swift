@@ -54,6 +54,9 @@ enum WatchWorkoutSurfaceAccessibility {
     static let restTimerScreen = "watch-rest-timer-screen"
     static let restTimerCountdown = "watch-rest-timer-countdown"
     static let restTimerAddTimeButton = "watch-rest-timer-add-time"
+    static let restTimerDecreaseTimeButton = "watch-rest-timer-decrease-time"
+    static let restTimerIncreaseTimeButton = "watch-rest-timer-increase-time"
+    static let restTimerAdjustmentDoneButton = "watch-rest-timer-adjustment-done"
     static let restTimerEndButton = "watch-rest-timer-end"
     static let restTimerSkipButton = "watch-rest-timer-skip"
 

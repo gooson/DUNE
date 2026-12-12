@@ -2565,6 +2565,23 @@
         }
       }
     },
+    "%lld of %lld days needed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "必要な%2$lld日のうち%1$lld日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기준 %2$lld일 중 %1$lld일"
+          }
+        }
+      }
+    },
     "%lld of %lld habits done — keep going!" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -12139,6 +12156,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "오늘 이전 날짜를 선택해 주세요"
+          }
+        }
+      }
+    },
+    "Choose a day" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日付を選択"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "날짜 선택"
           }
         }
       }
@@ -32286,6 +32320,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "측정 근거"
+          }
+        }
+      }
+    },
+    "Measurement records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정 기록"
           }
         }
       }
@@ -56720,6 +56771,23 @@
     },
     "Time-of-day Effect" : {
       "extractionState" : "manual"
+    },
+    "Timed Records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "時刻順の記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시간순 기록"
+          }
+        }
+      }
     },
     "Timeline" : {
       "extractionState" : "manual",

@@ -8,7 +8,7 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         configuration.additionalArguments += [
             "--ui-reset-weekly-workout-plan", "--ui-w15-calendar-fixture",
             "-AppleLanguages", "(en)", "-AppleLocale", "en_US"
-        ]
+        ] + VisualAudit.crimsonWakeArguments
         launchApp(with: configuration)
         let isPad = UIDevice.current.userInterfaceIdiom == .pad
         defer { if isPad { XCUIDevice.shared.orientation = .portrait } }
@@ -21,17 +21,35 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
             XCTAssertEqual(XCTWaiter.wait(for: [landscape], timeout: 8), .completed)
         }
         func returnFromDetail(to title: String) {
-            if isPad {
-                let back = app.navigationBars.buttons.matching(identifier: "BackButton")
-                    .matching(NSPredicate(format: "label == %@", title)).firstMatch
-                XCTAssertTrue(back.waitForExistence(timeout: 5), "Missing Back button to \(title)")
-                back.auditTap()
-            } else {
-                app.navigationBars.buttons.firstMatch.auditTap()
+            let backButtons = app.buttons.matching(identifier: "BackButton").allElementsBoundByIndex
+            let visible = backButtons.filter(\.isHittable)
+            let back = visible.first { $0.label == title }
+                ?? visible.first
+                ?? app.navigationBars.buttons.firstMatch
+            guard back.waitForExistence(timeout: 5), back.isHittable else {
+                XCTFail("Missing Back button to \(title)")
+                return
             }
+            back.auditTap()
         }
         navigateToActivity()
+        if VisualAudit.isEnabled { dismissIconConfirmation() }
         XCTAssertTrue(app.waitAndTapToolbarAction("activity-workout-menu"))
+        XCTAssertTrue(app.buttons["workout-menu-today"].firstMatch.waitForExistence(timeout: 8))
+        for id in ["workout-menu-week", "workout-menu-time", "workout-menu-history"] {
+            XCTAssertTrue(app.buttons[id].firstMatch.exists, "Workout menu keeps all four routes")
+        }
+        captureW15Calendar("workout-menu-overview")
+        let historyLink = app.buttons["workout-menu-history"].firstMatch
+        historyLink.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).auditTap()
+        XCTAssertTrue(app.descendants(matching: .any)["workout-menu-history-screen"].firstMatch
+            .waitForExistence(timeout: 8))
+        let recentRow = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@", "activity-recent-workout-"
+        )).firstMatch
+        XCTAssertTrue(recentRow.waitForExistence(timeout: 8), "Seeded workouts appear in dated history")
+        captureW15Calendar("workout-menu-recent-records")
+        returnFromDetail(to: "Workout Menu")
         XCTAssertTrue(app.waitAndTap("workout-menu-week"))
         XCTAssertTrue(app.descendants(matching: .any)["weekly-workout-plan"].firstMatch.waitForExistence(timeout: 8))
 
@@ -58,6 +76,7 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         let restDayRecordID = "A1500000-0000-4000-8000-000000000013"
         let detailsScroll = app.scrollViews["weekly-plan-template-list"].firstMatch
         XCTAssertTrue(detailsScroll.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["calendar-selected-date"].firstMatch.exists)
         if isPad {
             XCTAssertLessThan(todayButton.frame.maxX, detailsScroll.frame.minX,
                               "Landscape iPad should show the calendar alongside the selected day's details.")
@@ -166,6 +185,10 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
     }
 
     private func captureW15Calendar(_ name: String) {
+        if VisualAudit.isEnabled {
+            VisualAudit.capture(name)
+            return
+        }
         let isPad = UIDevice.current.userInterfaceIdiom == .pad
         let device = isPad ? "iPad" : "iPhone"
         // App-only screenshots can crop the right edge of a rotated iPad window.

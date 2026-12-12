@@ -130,6 +130,7 @@ related_solutions:
 | S15 | 맨몸 + 추가 중량 | `SetInputSheet` |
 | S16 | 심박 미측정 | `RestTimerView` |
 | S17 | 라운드형 운동 | `MetricsView` |
+| S18 | 휴식 시간 10초 조절 | `RestTimerView` |
 | C01 | 달리기 메인 | `CardioMainMetricsPage` |
 | C02 | 기계 운동 메인 | `CardioMainMetricsPage` |
 | C03 | 심박 구간 | `CardioHRZonePage` |

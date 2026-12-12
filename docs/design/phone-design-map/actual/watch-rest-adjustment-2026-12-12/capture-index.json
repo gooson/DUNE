@@ -1,0 +1,50 @@
+[
+  {
+    "device": "Apple Watch SE 3 (40mm)",
+    "watchOS": "27.2",
+    "locale": "ko_KR",
+    "resultBundle": "Test-DUNEWatchUITests-2026.12.12_13-27-35-+0900.xcresult",
+    "passedTests": 2,
+    "captures": [
+      {
+        "screen": "S09",
+        "file": "../watch/images/S09.png",
+        "test": "WatchSetRPEEntryUITests/testRestTimerShortTapAndLongPressAdjustment()",
+        "attachment": "watch-design-map-S09_0_658E0C48-4EEF-45FC-A6E1-217206F33A03.png",
+        "sha256": "65013de3daabca8b145c18170bda9d9927166ea56d162230d568a531253b209e"
+      },
+      {
+        "screen": "S18",
+        "file": "../watch/images/S18.png",
+        "test": "WatchSetRPEEntryUITests/testRestTimerShortTapAndLongPressAdjustment()",
+        "attachment": "watch-design-map-S18_0_7584DBB5-083A-45CC-9167-1B4EBFF36DF8.png",
+        "sha256": "1dfb32090158738a32fa491d17b34d8d93f859777b8c6f31f36cfbbfb1338476"
+      }
+    ],
+    "sourceRevision": "25a6faca48fb936e7441fac72865575154677cce"
+  },
+  {
+    "device": "Apple Watch Series 12 (46mm)",
+    "watchOS": "27.2",
+    "locale": "ko_KR",
+    "resultBundle": "Test-DUNEWatchUITests-2026.12.12_13-45-55-+0900.xcresult",
+    "passedTests": 1,
+    "captures": [
+      {
+        "screen": "S09",
+        "file": "46mm-default.png",
+        "test": "WatchSetRPEEntryUITests/testRestTimerShortTapAndLongPressAdjustment()",
+        "attachment": "watch-design-map-S09_0_86EA9077-9380-4408-BF50-04843D7B3DF6.png",
+        "sha256": "08fb886768e705f854fc3839d4a075f9ed6d4cd76307ea1bb7873c3716650c3e"
+      },
+      {
+        "screen": "S18",
+        "file": "46mm-adjustment.png",
+        "test": "WatchSetRPEEntryUITests/testRestTimerShortTapAndLongPressAdjustment()",
+        "attachment": "watch-design-map-S18_0_D7E2DD50-A50D-4A66-B201-1C81FE442C9A.png",
+        "sha256": "7f90f4148152809f3cdeb13e51823cf3c9152dedb6df43ead61ace1954b68f00"
+      }
+    ],
+    "sourceRevision": "939236833dccc3d22e3e7054bb33f25d33fccbc2"
+  }
+]

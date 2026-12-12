@@ -213,6 +213,10 @@ Codex는 아래 allow list를 Claude와 동일 기준으로 취급합니다(단,
 - 기존 PNG를 새 화면의 증거로 재사용하지 않습니다. 캡처할 수 없으면 갱신되지 않은 화면 ID와 이유를 결과에 명시하고 완료된 캡처로 표시하지 않습니다. 실행 절차는 [디자인맵 유지 방법](docs/design/phone-design-map/README.md)의 「화면 수정 시 갱신」을 따릅니다.
 - Codex의 UI 검증 범위 판정과 디자인맵 갱신 의무는 별개입니다. 세부 게이트는 `.codex/skill-compat.md`를 따릅니다. `.claude/**` 원본은 변경하지 않습니다.
 
+## 신규 화면 디자인 검수
+
+- 신규 화면과 주요 섹션을 설계하거나 검토할 때 [화면 설계 기준과 구현 전후 확인](docs/design/layout-map/recent-screen-redesign.md#화면-설계-기준)을 적용한다. 변경한 화면에서 핵심 값·상태·행동이 읽히고, 선택한 테마가 상세까지 이어지는지 정상·누락 등 영향 상태의 시안과 실제 캡처에서 확인한다. 적용 범위는 변경된 화면과 사용자 경로에 맞춘다.
+
 ## Theme Map Sync
 
 - 테마 방향 시안의 색·배경·능선·링·그래프·움직임·화면별 표현을 변경하거나 새 테마를 추가하면 같은 작업에서 [테마 맵](docs/design/theme-map/index.html)의 보존본, `manifest.json`, README를 갱신하고 `python3 docs/design/theme-map/build-theme-map.py`를 실행합니다.

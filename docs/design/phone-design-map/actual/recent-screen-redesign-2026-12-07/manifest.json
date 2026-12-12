@@ -1,0 +1,944 @@
+{
+  "runtime": "iOS 27.2",
+  "theme": "crimsonWake/dark",
+  "language": "en",
+  "fixture": "XCTest synthetic data",
+  "profiles": {
+    "iphone": {
+      "device": "iPhone 18 Pro Max",
+      "selected_tests_passed": [
+        "ActivityExerciseRegressionTests/testW15CalendarShowsPlansActualsRestAndMonthNavigation",
+        "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples",
+        "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday",
+        "TodayTimelineUITests/testTodayPreviewAndDatedTimeline",
+        "WellnessVitalSourceUITests/testCurrentHRVRangeSourceAndBack",
+        "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes"
+      ],
+      "captures": [
+        {
+          "screen": "W15",
+          "title": "휴식일의 운동 기록",
+          "png": "iphone/calendar-rest.png",
+          "pixels": [
+            1320,
+            2868
+          ],
+          "sha256": "5df8d7315ff09027ffa863dd1f82c2086ec95c14e574012b06f01755bb8f82f0",
+          "test": "ActivityExerciseRegressionTests/testW15CalendarShowsPlansActualsRestAndMonthNavigation",
+          "checkpoint": "W15 rest day with separately recorded workout",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-37-19-+0900.xcresult"
+        },
+        {
+          "screen": "W15",
+          "title": "훈련 캘린더",
+          "png": "iphone/calendar.png",
+          "pixels": [
+            1320,
+            2868
+          ],
+          "sha256": "bafc4d33343752c67a3e55a9724f5929cb618a101dc7c45db4e8f2cd5bd7ad23",
+          "test": "ActivityExerciseRegressionTests/testW15CalendarShowsPlansActualsRestAndMonthNavigation",
+          "checkpoint": "tap workout-menu-week",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-37-19-+0900.xcresult"
+        },
+        {
+          "screen": "WorkoutMenuView.recentHistory",
+          "title": "최근 운동",
+          "png": "iphone/history.png",
+          "pixels": [
+            1320,
+            2868
+          ],
+          "sha256": "a5166c17593f04afa94a6d42c4e8c2eecbecca4e710c42228488897d2267f177",
+          "test": "ActivityExerciseRegressionTests/testW15CalendarShowsPlansActualsRestAndMonthNavigation",
+          "checkpoint": "workout-menu-recent-records",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-37-19-+0900.xcresult"
+        },
+        {
+          "screen": "WorkoutMenuView",
+          "title": "운동 메뉴",
+          "png": "iphone/menu.png",
+          "pixels": [
+            1320,
+            2868
+          ],
+          "sha256": "bbd11bba04a63e1396d0fefeba4cf333e0104ea1bcc609f367f3fbb582abdcb6",
+          "test": "ActivityExerciseRegressionTests/testW15CalendarShowsPlansActualsRestAndMonthNavigation",
+          "checkpoint": "workout-menu-overview",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-37-19-+0900.xcresult"
+        },
+        {
+          "screen": "L11",
+          "title": "습관 비교 표본 부족",
+          "png": "iphone/comparison-shortage.png",
+          "pixels": [
+            1320,
+            2868
+          ],
+          "sha256": "64b71b4f50caf07b3aa0d39a8de25ed23512ca352e311db1380afa780fb45756",
+          "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples",
+          "checkpoint": "L11-Habit-comparison-insufficient",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-37-19-+0900.xcresult"
+        },
+        {
+          "screen": "L11",
+          "title": "두 그룹의 수면 평균",
+          "png": "iphone/comparison-ready.png",
+          "pixels": [
+            1320,
+            2868
+          ],
+          "sha256": "95a6c4ec9f4bb9040ad6b2b29ad19c2693fb4bf4d533bab96ac1f45e3fb7eb7e",
+          "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples",
+          "checkpoint": "L11-Habit-comparison-sleep",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-37-19-+0900.xcresult"
+        },
+        {
+          "screen": "L10",
+          "title": "습관 비교 설정",
+          "png": "iphone/comparison-setup.png",
+          "pixels": [
+            1320,
+            2868
+          ],
+          "sha256": "5894b79a4ee08e3c8c4f07b05a31ab25d0e2fdea64413a62441fb80f3553f48f",
+          "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples",
+          "checkpoint": "L10-Habit-comparison-settings",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-37-19-+0900.xcresult"
+        },
+        {
+          "screen": "T22",
+          "title": "측정 근거",
+          "png": "iphone/evidence.png",
+          "pixels": [
+            1320,
+            2868
+          ],
+          "sha256": "0ffa89a0149a846dce5917454992d91e314305220d23244fb98910f89c81fdcb",
+          "test": "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday",
+          "checkpoint": "T22-today-brief-evidence",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-37-19-+0900.xcresult"
+        },
+        {
+          "screen": "T03",
+          "title": "Today 하루 브리핑",
+          "png": "iphone/today.png",
+          "pixels": [
+            1320,
+            2868
+          ],
+          "sha256": "d307b659887bac6613137c48a5bb4e52afde2af7ba59bb75ded0d6850afe234e",
+          "test": "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday",
+          "checkpoint": "T03-today-brief-measured",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-37-19-+0900.xcresult"
+        },
+        {
+          "screen": "T24",
+          "title": "하루 타임라인",
+          "png": "iphone/timeline.png",
+          "pixels": [
+            1320,
+            2868
+          ],
+          "sha256": "78193a790abe9371018bd881e4758b9c4643562259918eeb66390fe6ea1784d4",
+          "test": "TodayTimelineUITests/testTodayPreviewAndDatedTimeline",
+          "checkpoint": "T21-Today-timeline-timed-records",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-37-19-+0900.xcresult"
+        },
+        {
+          "screen": "VitalSource.hrv",
+          "title": "HRV 상세",
+          "png": "iphone/hrv.png",
+          "pixels": [
+            1320,
+            2868
+          ],
+          "sha256": "aa4b626f430830c23355011eb5a4673b8948b0cfad11c1a1e466935c60ed602f",
+          "test": "WellnessVitalSourceUITests/testCurrentHRVRangeSourceAndBack",
+          "checkpoint": "H01-vital-source-HRV-current-range",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-37-19-+0900.xcresult"
+        },
+        {
+          "screen": "H01",
+          "title": "Wellness 측정 기록",
+          "png": "iphone/wellness.png",
+          "pixels": [
+            1320,
+            2868
+          ],
+          "sha256": "2a2690c2d3fba77d6c9f7706337a1ff2415c7408a22aa3fb970c0f9d9ab91002",
+          "test": "WellnessVitalSourceUITests/testCurrentHRVRangeSourceAndBack",
+          "checkpoint": "H01-vital-source-current-Wellness-rows",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-37-19-+0900.xcresult"
+        },
+        {
+          "screen": "VitalSource.sleep",
+          "title": "수면 상세",
+          "png": "iphone/sleep.png",
+          "pixels": [
+            1320,
+            2868
+          ],
+          "sha256": "8ddbfbb52cbef2747340caf121ee1681d0d4cac657ad619ac7e7eb8a12865ddb",
+          "test": "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes",
+          "checkpoint": "H01-vital-source-sleep-current-range",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-37-19-+0900.xcresult"
+        },
+        {
+          "screen": "VitalSource.sleep",
+          "title": "측정 없는 날 선택",
+          "png": "iphone/sleep-gap.png",
+          "pixels": [
+            1320,
+            2868
+          ],
+          "sha256": "790360d8d6915a27d224c4adfe84df297d6520968f7cfe80d198024f58349137",
+          "test": "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes",
+          "checkpoint": "H01-vital-source-sleep-missing-day",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-37-19-+0900.xcresult"
+        },
+        {
+          "screen": "VitalSource.rhr",
+          "title": "안정시 심박수 상세",
+          "png": "iphone/rhr.png",
+          "pixels": [
+            1320,
+            2868
+          ],
+          "sha256": "4429c762867913fcab99162ac7629a6e2b875f593364cd939ae43ff99487e019",
+          "test": "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes",
+          "checkpoint": "H01-vital-source-rhr-current-range",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-37-19-+0900.xcresult"
+        }
+      ],
+      "missing": []
+    },
+    "ipad": {
+      "device": "iPad Pro 13형 (M5)",
+      "selected_tests_passed": [
+        "ActivityExerciseRegressionTests/testW15CalendarShowsPlansActualsRestAndMonthNavigation",
+        "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples",
+        "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday",
+        "TodayTimelineUITests/testTodayPreviewAndDatedTimeline",
+        "WellnessVitalSourceUITests/testCurrentHRVRangeSourceAndBack",
+        "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes"
+      ],
+      "captures": [
+        {
+          "screen": "L11",
+          "title": "습관 비교 표본 부족",
+          "png": "ipad/comparison-shortage.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "e30e9643472b441132541e4d1d3b8d64819baef28d05e1061df9b80b83f83efa",
+          "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples",
+          "checkpoint": "tap life-comparison-view-result",
+          "source_revision": "bafd723bc",
+          "xcresult": "Test-DUNEUITests-2026.12.07_01-04-47-+0900.xcresult"
+        },
+        {
+          "screen": "L11",
+          "title": "두 그룹의 수면 평균",
+          "png": "ipad/comparison-ready.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "c2a988457baf4965d667d801a01120dca9e8ffe518f9b69ebcaa5cb267989393",
+          "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples",
+          "checkpoint": "tap life-comparison-view-result",
+          "source_revision": "bafd723bc",
+          "xcresult": "Test-DUNEUITests-2026.12.07_01-04-47-+0900.xcresult"
+        },
+        {
+          "screen": "L10",
+          "title": "습관 비교 설정",
+          "png": "ipad/comparison-setup.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "0cf7d974d8068680b811f93bfd5a610bfdbbb0070c44b0d231ca009af9ab1fd5",
+          "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples",
+          "checkpoint": "tap life-weekly-report-habit-comparison",
+          "source_revision": "bafd723bc",
+          "xcresult": "Test-DUNEUITests-2026.12.07_01-04-47-+0900.xcresult"
+        },
+        {
+          "screen": "T22",
+          "title": "측정 근거",
+          "png": "ipad/evidence.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "23f062b365f0479b2739927aaf138f22acea9ca8536d488387754fd1de1cf418",
+          "test": "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday",
+          "checkpoint": "T22-today-brief-evidence",
+          "source_revision": "bafd723bc",
+          "xcresult": "Test-DUNEUITests-2026.12.07_01-04-47-+0900.xcresult"
+        },
+        {
+          "screen": "T03",
+          "title": "Today 하루 브리핑",
+          "png": "ipad/today.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "29580873b824082ae6a17a0ed26f307af049cd71ec65a15d7974b612c4b880cb",
+          "test": "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday",
+          "checkpoint": "T03-today-brief-measured",
+          "source_revision": "bafd723bc",
+          "xcresult": "Test-DUNEUITests-2026.12.07_01-04-47-+0900.xcresult"
+        },
+        {
+          "screen": "T24",
+          "title": "하루 타임라인",
+          "png": "ipad/timeline.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "ba622d89109999787907d5d2fbad3264ae4e6600dc486aeb2859d63478d7574a",
+          "test": "TodayTimelineUITests/testTodayPreviewAndDatedTimeline",
+          "checkpoint": "T21-Today-timeline-timed-records",
+          "source_revision": "bafd723bc",
+          "xcresult": "Test-DUNEUITests-2026.12.07_01-04-47-+0900.xcresult"
+        },
+        {
+          "screen": "VitalSource.sleep",
+          "title": "수면 상세",
+          "png": "ipad/sleep.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "7bc4f5274816676b522e1c427bd8ee15a3f00632c3d2eb95cd4e852c54481ecb",
+          "test": "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes",
+          "checkpoint": "H01-vital-source-sleep-current-range",
+          "source_revision": "bafd723bc",
+          "xcresult": "Test-DUNEUITests-2026.12.07_01-04-47-+0900.xcresult"
+        },
+        {
+          "screen": "VitalSource.sleep",
+          "title": "측정 없는 날 선택",
+          "png": "ipad/sleep-gap.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "8f7e062844c1a4032e45de0123f4f8f4acb506cd1178eb119c73d4f8dfee2508",
+          "test": "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes",
+          "checkpoint": "H01-vital-source-sleep-missing-day",
+          "source_revision": "bafd723bc",
+          "xcresult": "Test-DUNEUITests-2026.12.07_01-04-47-+0900.xcresult"
+        },
+        {
+          "screen": "VitalSource.rhr",
+          "title": "안정시 심박수 상세",
+          "png": "ipad/rhr.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "dc9de1cc4849a3ca8de7c50f61c908d1f3bceebdf72d45ccc6ed2a95b48ce9d3",
+          "test": "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes",
+          "checkpoint": "H01-vital-source-rhr-current-range",
+          "source_revision": "bafd723bc",
+          "xcresult": "Test-DUNEUITests-2026.12.07_01-04-47-+0900.xcresult"
+        },
+        {
+          "screen": "VitalSource.hrv",
+          "title": "HRV 상세",
+          "png": "ipad/hrv.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "6cb76df955cffa08a88ba9899d1d31a7fa1f7876240127ad329dace0334838cb",
+          "test": "WellnessVitalSourceUITests/testCurrentHRVRangeSourceAndBack",
+          "checkpoint": "H01-vital-source-HRV-current-range",
+          "source_revision": "bafd723bc",
+          "xcresult": "Test-DUNEUITests-2026.12.12_12-55-35-+0900.xcresult"
+        },
+        {
+          "screen": "H01",
+          "title": "Wellness 측정 기록",
+          "png": "ipad/wellness.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "9d87fc80cc1f2e9d8f8f4f9ddf2381aac776395e70b3d663eb16ac2e1559c054",
+          "test": "WellnessVitalSourceUITests/testCurrentHRVRangeSourceAndBack",
+          "checkpoint": "H01-vital-source-current-Wellness-rows",
+          "source_revision": "bafd723bc",
+          "xcresult": "Test-DUNEUITests-2026.12.12_12-55-35-+0900.xcresult"
+        },
+        {
+          "screen": "W15",
+          "title": "휴식일의 운동 기록",
+          "png": "ipad/calendar-rest.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "9f405c4cf2bb8ed8139ba2965397207bbe35c44f34a3f7c8f23fa1dd80fe9aa7",
+          "test": "ActivityExerciseRegressionTests/testW15CalendarShowsPlansActualsRestAndMonthNavigation",
+          "checkpoint": "W15 rest day with separately recorded workout",
+          "source_revision": "ff2cade1b",
+          "xcresult": "Test-DUNEUITests-2026.12.12_12-58-34-+0900.xcresult"
+        },
+        {
+          "screen": "W15",
+          "title": "훈련 캘린더",
+          "png": "ipad/calendar.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "caa86764a7fadd15cfd4f71a43529c690fdea0c6fc9ad138d6d2704045003bfc",
+          "test": "ActivityExerciseRegressionTests/testW15CalendarShowsPlansActualsRestAndMonthNavigation",
+          "checkpoint": "tap workout-menu-week",
+          "source_revision": "ff2cade1b",
+          "xcresult": "Test-DUNEUITests-2026.12.12_12-58-34-+0900.xcresult"
+        },
+        {
+          "screen": "WorkoutMenuView.recentHistory",
+          "title": "최근 운동",
+          "png": "ipad/history.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "bc094ba36306efe139af4b28938de3b7d0347b72895f3239667824a80428bc86",
+          "test": "ActivityExerciseRegressionTests/testW15CalendarShowsPlansActualsRestAndMonthNavigation",
+          "checkpoint": "workout-menu-recent-records",
+          "source_revision": "ff2cade1b",
+          "xcresult": "Test-DUNEUITests-2026.12.12_12-58-34-+0900.xcresult"
+        },
+        {
+          "screen": "WorkoutMenuView",
+          "title": "운동 메뉴",
+          "png": "ipad/menu.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "03c88ff0cba3ceb6df3b5ace4c6559dfa868817c2c5a8b6d66b5ff1025360a94",
+          "test": "ActivityExerciseRegressionTests/testW15CalendarShowsPlansActualsRestAndMonthNavigation",
+          "checkpoint": "workout-menu-overview",
+          "source_revision": "ff2cade1b",
+          "xcresult": "Test-DUNEUITests-2026.12.12_12-58-34-+0900.xcresult"
+        }
+      ],
+      "missing": []
+    },
+    "duo-folded": {
+      "device": "iPhone Duo 접힘",
+      "selected_tests_passed": [
+        "ActivityExerciseRegressionTests/testW15CalendarShowsPlansActualsRestAndMonthNavigation",
+        "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples",
+        "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday",
+        "TodayTimelineUITests/testTodayPreviewAndDatedTimeline",
+        "WellnessVitalSourceUITests/testCurrentHRVRangeSourceAndBack",
+        "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes"
+      ],
+      "captures": [
+        {
+          "screen": "L10",
+          "title": "습관 비교 설정",
+          "png": "duo-folded/comparison-setup.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "4c6047965eed8994914507fb758da508d182146634356e5e5c4627aee80a1d95",
+          "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples",
+          "checkpoint": "L10-Habit-comparison-settings",
+          "source_revision": "ff2cade1b",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-03-08-+0900.xcresult"
+        },
+        {
+          "screen": "L11",
+          "title": "두 그룹의 수면 평균",
+          "png": "duo-folded/comparison-ready.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "676b4ba5b4306dd4124f0120d922ff5f190c407794e61bf6afce1a4c346011f2",
+          "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples",
+          "checkpoint": "L11-Habit-comparison-sleep",
+          "source_revision": "ff2cade1b",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-03-08-+0900.xcresult"
+        },
+        {
+          "screen": "L11",
+          "title": "습관 비교 표본 부족",
+          "png": "duo-folded/comparison-shortage.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "1edad4829a7a0290041411a35bc3c8095c2e5b3ea53fce730b8a7b4bcfa93fe8",
+          "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples",
+          "checkpoint": "L11-Habit-comparison-insufficient",
+          "source_revision": "ff2cade1b",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-03-08-+0900.xcresult"
+        },
+        {
+          "screen": "T03",
+          "title": "Today 하루 브리핑",
+          "png": "duo-folded/today.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "be1ceb1dd27caaf53ed2d65056c4b3953e6ca7c9d07c09a8f4b27ce22c9fbc05",
+          "test": "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday",
+          "checkpoint": "T03-today-brief-measured",
+          "source_revision": "ff2cade1b",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-03-08-+0900.xcresult"
+        },
+        {
+          "screen": "T22",
+          "title": "측정 근거",
+          "png": "duo-folded/evidence.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "2da304675b56fcc1333a2e871b593d584ba1433dd692f7e7141d6351a0f6c647",
+          "test": "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday",
+          "checkpoint": "T22-today-brief-evidence",
+          "source_revision": "ff2cade1b",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-03-08-+0900.xcresult"
+        },
+        {
+          "screen": "T24",
+          "title": "하루 타임라인",
+          "png": "duo-folded/timeline.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "d749f5e5c73c324cdf9369db28d8810c287bae208d35db8f0b768cb9575d36e1",
+          "test": "TodayTimelineUITests/testTodayPreviewAndDatedTimeline",
+          "checkpoint": "T21-Today-timeline-timed-records",
+          "source_revision": "ff2cade1b",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-03-08-+0900.xcresult"
+        },
+        {
+          "screen": "H01",
+          "title": "Wellness 측정 기록",
+          "png": "duo-folded/wellness.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "7747c59e25a41fb0ee0beed4a0a27e87afda0633154af97b1342b21bdcb5a221",
+          "test": "WellnessVitalSourceUITests/testCurrentHRVRangeSourceAndBack",
+          "checkpoint": "H01-vital-source-current-Wellness-rows",
+          "source_revision": "ff2cade1b",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-03-08-+0900.xcresult"
+        },
+        {
+          "screen": "VitalSource.hrv",
+          "title": "HRV 상세",
+          "png": "duo-folded/hrv.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "f7432cb98b9d5700396d66a015eca89a9beb7fa142920f4d63d298a30cc59372",
+          "test": "WellnessVitalSourceUITests/testCurrentHRVRangeSourceAndBack",
+          "checkpoint": "H01-vital-source-HRV-current-range",
+          "source_revision": "ff2cade1b",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-03-08-+0900.xcresult"
+        },
+        {
+          "screen": "VitalSource.rhr",
+          "title": "안정시 심박수 상세",
+          "png": "duo-folded/rhr.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "09bebc6ca0427d5e5764af015c4888cef46e4d2f0056a34bea2cc2d0af34ce52",
+          "test": "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes",
+          "checkpoint": "H01-vital-source-rhr-current-range",
+          "source_revision": "ff2cade1b",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-03-08-+0900.xcresult"
+        },
+        {
+          "screen": "VitalSource.sleep",
+          "title": "측정 없는 날 선택",
+          "png": "duo-folded/sleep-gap.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "461a0742d51611ebeacb08c01470560b0e6bfcef5a9de28b816fa1e9fd014e17",
+          "test": "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes",
+          "checkpoint": "H01-vital-source-sleep-missing-day",
+          "source_revision": "ff2cade1b",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-03-08-+0900.xcresult"
+        },
+        {
+          "screen": "VitalSource.sleep",
+          "title": "수면 상세",
+          "png": "duo-folded/sleep.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "a26d9b4e57c5182e4fa01f19b0f12724281b588e241934cc4693e4b33ab34cec",
+          "test": "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes",
+          "checkpoint": "H01-vital-source-sleep-current-range",
+          "source_revision": "ff2cade1b",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-03-08-+0900.xcresult"
+        },
+        {
+          "screen": "WorkoutMenuView",
+          "title": "운동 메뉴",
+          "png": "duo-folded/menu.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "e79d127795740aebe24434e1006d8a083c1a6f23fed9e2fc8b54ccca0d13c683",
+          "test": "ActivityExerciseRegressionTests/testW15CalendarShowsPlansActualsRestAndMonthNavigation",
+          "checkpoint": "workout-menu-overview",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-11-00-+0900.xcresult"
+        },
+        {
+          "screen": "WorkoutMenuView.recentHistory",
+          "title": "최근 운동",
+          "png": "duo-folded/history.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "72511713c0629190d19444d7fd1aaf23ae05e1579ce301ef270bda4311ac72f7",
+          "test": "ActivityExerciseRegressionTests/testW15CalendarShowsPlansActualsRestAndMonthNavigation",
+          "checkpoint": "workout-menu-recent-records",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-11-00-+0900.xcresult"
+        },
+        {
+          "screen": "W15",
+          "title": "훈련 캘린더",
+          "png": "duo-folded/calendar.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "980774eab3a36240ea04b864179025a25173a57fb09c31d68fc1c36a4a705275",
+          "test": "ActivityExerciseRegressionTests/testW15CalendarShowsPlansActualsRestAndMonthNavigation",
+          "checkpoint": "tap workout-menu-week",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-11-00-+0900.xcresult"
+        },
+        {
+          "screen": "W15",
+          "title": "휴식일의 운동 기록",
+          "png": "duo-folded/calendar-rest.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "e6ed9a9d59b9c50110eb049e44afad916d092953bc0030b4b1f0fb8d908ae9e8",
+          "test": "ActivityExerciseRegressionTests/testW15CalendarShowsPlansActualsRestAndMonthNavigation",
+          "checkpoint": "W15 rest day with separately recorded workout",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-11-00-+0900.xcresult"
+        }
+      ],
+      "missing": [],
+      "active_display": {
+        "before": {
+          "displayId": 1,
+          "name": "LCD",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "currentOrientation": "rot0"
+        },
+        "after": {
+          "displayId": 1,
+          "name": "LCD",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "currentOrientation": "rot0"
+        }
+      }
+    },
+    "duo-unfolded": {
+      "device": "iPhone Duo 펼침",
+      "selected_tests_passed": [
+        "ActivityExerciseRegressionTests/testW15CalendarShowsPlansActualsRestAndMonthNavigation",
+        "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples",
+        "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday",
+        "TodayTimelineUITests/testTodayPreviewAndDatedTimeline",
+        "WellnessVitalSourceUITests/testCurrentHRVRangeSourceAndBack",
+        "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes"
+      ],
+      "captures": [
+        {
+          "screen": "WorkoutMenuView",
+          "title": "운동 메뉴",
+          "png": "duo-unfolded/menu.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "bddf1d0c3910c43060918e17200ea16fb6ecd840b43a37ca640d14efc5f99e49",
+          "test": "ActivityExerciseRegressionTests/testW15CalendarShowsPlansActualsRestAndMonthNavigation",
+          "checkpoint": "workout-menu-overview",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-17-33-+0900.xcresult"
+        },
+        {
+          "screen": "WorkoutMenuView.recentHistory",
+          "title": "최근 운동",
+          "png": "duo-unfolded/history.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "934e188e5dd388093fb9725d216062e0e0a8dcbd806ce87a9aab81037090aeef",
+          "test": "ActivityExerciseRegressionTests/testW15CalendarShowsPlansActualsRestAndMonthNavigation",
+          "checkpoint": "workout-menu-recent-records",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-17-33-+0900.xcresult"
+        },
+        {
+          "screen": "W15",
+          "title": "훈련 캘린더",
+          "png": "duo-unfolded/calendar.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "56816a4e74eab202fb8a9188ccbece54d481597c933b2b89663b85b319c72bdc",
+          "test": "ActivityExerciseRegressionTests/testW15CalendarShowsPlansActualsRestAndMonthNavigation",
+          "checkpoint": "tap workout-menu-week",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-17-33-+0900.xcresult"
+        },
+        {
+          "screen": "W15",
+          "title": "휴식일의 운동 기록",
+          "png": "duo-unfolded/calendar-rest.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "faa7cd65b09fd498822c1968d86ce1b880e8d8699833d468fee6b9a89693ba20",
+          "test": "ActivityExerciseRegressionTests/testW15CalendarShowsPlansActualsRestAndMonthNavigation",
+          "checkpoint": "W15 rest day with separately recorded workout",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-17-33-+0900.xcresult"
+        },
+        {
+          "screen": "L10",
+          "title": "습관 비교 설정",
+          "png": "duo-unfolded/comparison-setup.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "266fa4d362977587ab8a3b18bf1c686c97fa8511124c6e218d4cb0c5c2cad684",
+          "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples",
+          "checkpoint": "L10-Habit-comparison-settings",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-17-33-+0900.xcresult"
+        },
+        {
+          "screen": "L11",
+          "title": "두 그룹의 수면 평균",
+          "png": "duo-unfolded/comparison-ready.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "768e55aa47dbefc0f05ee14f452b7aac829fabc30ce35c70cb02b2f0e43c2dfd",
+          "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples",
+          "checkpoint": "L11-Habit-comparison-sleep",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-17-33-+0900.xcresult"
+        },
+        {
+          "screen": "L11",
+          "title": "습관 비교 표본 부족",
+          "png": "duo-unfolded/comparison-shortage.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "d18c53776c0e2c07455803a2f33e49b2aa61e2de3603fa44fc800f6da8bc9a88",
+          "test": "HabitComparisonUITests/testComparisonShowsPairedDatesAndInsufficientSamples",
+          "checkpoint": "L11-Habit-comparison-insufficient",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-17-33-+0900.xcresult"
+        },
+        {
+          "screen": "T03",
+          "title": "Today 하루 브리핑",
+          "png": "duo-unfolded/today.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "71a23afe2df8f025ee3fbfe0e8c571de720a9ee23d87cc93daff89263c10f97e",
+          "test": "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday",
+          "checkpoint": "T03-today-brief-measured",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-17-33-+0900.xcresult"
+        },
+        {
+          "screen": "T22",
+          "title": "측정 근거",
+          "png": "duo-unfolded/evidence.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "86c65fa477a385a004997703438be0b99f60475a287d25234c11594df36bad04",
+          "test": "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday",
+          "checkpoint": "T22-today-brief-evidence",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-17-33-+0900.xcresult"
+        },
+        {
+          "screen": "T24",
+          "title": "하루 타임라인",
+          "png": "duo-unfolded/timeline.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "7806b4c5957933c18040899e7bb20b18a51c869698d03303ceb2be24872ed67b",
+          "test": "TodayTimelineUITests/testTodayPreviewAndDatedTimeline",
+          "checkpoint": "T21-Today-timeline-timed-records",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-17-33-+0900.xcresult"
+        },
+        {
+          "screen": "H01",
+          "title": "Wellness 측정 기록",
+          "png": "duo-unfolded/wellness.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "7da21dd8cae287eb33afcc770aeaa8c2871affc2a38ddc246c0cc44169865001",
+          "test": "WellnessVitalSourceUITests/testCurrentHRVRangeSourceAndBack",
+          "checkpoint": "H01-vital-source-current-Wellness-rows",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-17-33-+0900.xcresult"
+        },
+        {
+          "screen": "VitalSource.hrv",
+          "title": "HRV 상세",
+          "png": "duo-unfolded/hrv.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "ee4fa38dce9c412a56949b6c71921136a73b7954182742477b631caadc05a7fa",
+          "test": "WellnessVitalSourceUITests/testCurrentHRVRangeSourceAndBack",
+          "checkpoint": "H01-vital-source-HRV-current-range",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-17-33-+0900.xcresult"
+        },
+        {
+          "screen": "VitalSource.rhr",
+          "title": "안정시 심박수 상세",
+          "png": "duo-unfolded/rhr.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "dbdcf8297597e529bbdb44fd6fa9fb4056856b5940918fbad7ce1813c2061c32",
+          "test": "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes",
+          "checkpoint": "H01-vital-source-rhr-current-range",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-17-33-+0900.xcresult"
+        },
+        {
+          "screen": "VitalSource.sleep",
+          "title": "측정 없는 날 선택",
+          "png": "duo-unfolded/sleep-gap.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "22e2c3841b7790f4d38ad498607c316997802a047f37af095568a7ce62318965",
+          "test": "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes",
+          "checkpoint": "H01-vital-source-sleep-missing-day",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-17-33-+0900.xcresult"
+        },
+        {
+          "screen": "VitalSource.sleep",
+          "title": "수면 상세",
+          "png": "duo-unfolded/sleep.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "8fce820879c1aab1f976527423d2287901a0f0cbd79897bff64ffca1d8c6aa29",
+          "test": "WellnessVitalSourceUITests/testCurrentRHRAndSleepRoutes",
+          "checkpoint": "H01-vital-source-sleep-current-range",
+          "source_revision": "8c7835963",
+          "xcresult": "Test-DUNEUITests-2026.12.12_13-17-33-+0900.xcresult"
+        }
+      ],
+      "missing": [],
+      "active_display": {
+        "before": {
+          "displayId": 3,
+          "name": "LCD-1",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "currentOrientation": "rot90"
+        },
+        "after": {
+          "displayId": 3,
+          "name": "LCD-1",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "currentOrientation": "rot90"
+        }
+      }
+    }
+  }
+}

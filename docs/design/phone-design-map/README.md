@@ -9,6 +9,8 @@ status: in-progress
 
 # DUNE 전체 디자인맵
 
+2026-12-12 [최근 추가 화면 12종 재설계](actual/recent-screen-redesign-2026-12-07/index.html)를 추가했다. 전용 시뮬레이터에서 새로 촬영한 붉은 항적 다크 테마의 합성 기록 갤러리다. iPhone 18 Pro Max 15장 · iPad Pro 13형 (M5) 15장 · iPhone Duo 접힘 15장 · iPhone Duo 펼침 15장. 화면별 출처와 미확인 범위를 갤러리에 기록했다.
+
 2026-12-03 [운동 메뉴 iPhone·Watch 실제 화면 19장](actual/workout-menu-flow-2026-12-03/index.html)을 추가했다. 오늘 탭 진입, 한국어 주간 계획의 휴식일, 28분 입력과 25분 계단 운동 선택, 운동 준비·오늘 계획 저장·재실행 후 유지, 계단 운동의 실제 레벨 2 기록과 재진입 상세를 통과한 선택 UI 캡처로 확인했다. Watch 46mm의 가능한 시간 27→28분, 기본 두 결과에서 전체 보기, 계획 추가·운동 준비·기존 운동 화면과 백업 안내가 있는 별도 진입 화면을 선택 UI 3/3 통과 원본으로 연결했다. 일반 흐름 7장에는 백업 안내가 없다. 최종 재촬영에서 12월 3일 계획 추가 완료 문구도 화면에 읽히게 표시됐다. 전체 결과 PNG는 스크롤한 한 화면만, 운동 준비 PNG는 몸 상태 질문의 윗부분만 보여 아래 내용은 이 캡처의 직접 증거가 아니다. iPad·Duo는 새 실제 캡처 대기다. [흐름 시안](../layout-map/workout-menu-flow.html)과 실제 화면을 구분한다.
 
 2026-12-01 [두 항해 테마의 실제 화면 등록 상태](actual/maritime-theme-2026-12-01/index.html)를 추가했다. iPhone 18 Pro에서 두 테마의 S01 라이트·다크와 재진입, T03·T04 라이트·다크, A01·H01·L01 라이트의 캡처 20개 상태와 중복을 제거한 실제 PNG 19개를 등록했다. 초기 소스 `401faa993`의 지정 UI 검사 4/4와 대비 수정 후 `e476c004e`의 루트 검사 2/2 통과 영수증을 구분해 보존했다. 수정 전 라이트 T03·T04 원본은 임시 출처에 보존하고 실제 화면 갤러리에서는 수정 후 캡처로 교체했다. [iPad Pro 13-inch (M5) 라이트 실제 화면](actual/maritime-theme-2026-12-01/ipad/index.html)은 수정 후 소스 `e476c004e`의 두 테마 × S01·T03·T04·A01·H01·L01 원본 PNG 12개와 지정 검사 2/2 통과 영수증, 선택 상태·Today·상세 AX 근거를 담는다. 갤러리는 작은 JPEG을 보여주고 원본 PNG에 연결한다. [Watch Home·All Exercises·Workout 여섯 장](actual/maritime-theme-2026-12-01/watch/index.html)은 `111f0acf5`의 정리된 백업 fixture 재촬영이며 지정 검사 4/4 통과와 가림 없는 화면을 확인했다. [Duo 접힘 활성 LCD 열두 장](actual/maritime-theme-2026-12-01/duo-folded/index.html)과 [펼침 활성 LCD-1 열두 장](actual/maritime-theme-2026-12-01/duo-unfolded/index.html)은 `9b141d7fa`에서 각각 전후 활성 화면 readback과 호스트 원본 PNG·AX를 보존하고 지정 검사 2/2씩 통과했다. 숫자 힌지 각도 readback은 사용할 수 없어 요청 0°·180°와 관측 활성 화면을 구분한다. iPhone 다크 A01·H01·L01은 새 캡처 대기이며 단발 움직임의 시간·저전력·동작 줄이기 및 측정 대비는 이 실행의 증거가 아니다. [11개 테마 브라우저 시안](../theme-map/themes/artist-editions.html)과 기존 아홉 테마의 PNG는 새 앱 화면의 증거가 아니다.
@@ -86,6 +88,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 [T26 새 배지 획득과 T16 개인 기록 실제 화면](actual/badge-reveal-2026-12-12/index.html)에서 캡처 기기·테스트·출처를 확인할 수 있다.
 
 ## 화면 수정 시 갱신
+
+2026-12-12 [Watch 세트 휴식 시간 조절](actual/watch-rest-adjustment-2026-12-12/index.html)의 40mm·46mm 한국어 기본 글씨 화면을 등록했다. 실제 세트 완료 후 +30초 탭, 길게 누르기, ±10초 조절, 카운트다운 지속과 만료 후 다음 세트 진입을 확인했다. S09 기본, S18 조절 행과 S10·S16 RPE 캡처를 갱신했다.
 
 2026-12-06 [Today 하루 타임라인 실제 화면](actual/today-timeline-2026-12-06/index.html)에 T03·T21·T24·T25·W27·W28의 통과 캡처 56장을 등록했다. 일반 iPhone·iPad·Duo 펼침에서 Apple 건강 백업 경고를 펼친 채 날짜 선택과 과거 타임라인 진입을 확인했다. Duo 펼침에서는 실제로 스크롤한 뒤 운동 상세에서 돌아와 같은 날짜와 행 위치를 유지했다. 이전 실패의 화면과 기기별 캡처 출처는 갤러리에 남겼다.
 
