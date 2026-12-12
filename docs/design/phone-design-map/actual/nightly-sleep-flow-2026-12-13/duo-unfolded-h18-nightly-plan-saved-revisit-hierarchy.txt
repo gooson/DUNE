@@ -1,0 +1,123 @@
+Attributes: Application, 0x115bf3480, pid: 18222, label: 'DUNE'
+Element subtree:
+ →Application, 0x115bf3480, pid: 18222, label: 'DUNE'
+    Window, 0x115bf2a80, {{0.0, -0.0}, {951.0, 669.0}}
+      Other, 0x115bf3340, {{0.0, -0.0}, {951.0, 669.0}}
+      Other, 0x115bf2d00, {{0.0, -0.0}, {951.0, 669.0}}
+        Other, 0x115bf2bc0, {{0.0, -0.0}, {951.0, 669.0}}
+          Other, 0x115bf2e40, {{0.0, -0.0}, {951.0, 669.0}}
+            Other, 0x115bf3ac0, {{0.0, -0.0}, {951.0, 669.0}}
+              Other, 0x115bf35c0, {{0.0, -0.0}, {867.0, 635.0}}
+              Other, 0x115bf2f80, {{0.0, -0.0}, {951.0, 669.0}}
+                Other, 0x115bf3200, {{0.0, -0.0}, {951.0, 669.0}}
+                  Other, 0x115bf3e80, {{0.0, -0.0}, {951.0, 669.0}}
+                    Other, 0x115bf3d40, {{0.0, -0.0}, {951.0, 669.0}}
+                      Other, 0x115bf3840, {{0.0, -0.0}, {951.0, 669.0}}
+                        Other, 0x115bf3700, {{0.0, -0.0}, {951.0, 669.0}}
+                          Other, 0x115bf30c0, {{0.0, -0.0}, {951.0, 669.0}}
+                            NavigationBar, 0x115bf3980, {{0.0, 24.0}, {951.0, 58.0}}, identifier: 'Tonight’s Plan'
+                              StaticText, 0x115bf3c00, {{20.0, 31.0}, {181.0, 34.0}}, label: 'Tonight’s Plan'
+                            Toolbar, 0x1157d0f00, {{0.0, -0.0}, {951.0, 669.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x1157d1180, {{0.0, -0.0}, {951.0, 669.0}}
+                            Other, 0x1157d12c0, {{0.0, -0.0}, {951.0, 669.0}}
+                              Other, 0x1157d1040, {{0.0, -0.0}, {951.0, 669.0}}
+                                Other, 0x1157d1a40, {{0.0, -0.0}, {951.0, 669.0}}
+                                  Other, 0x1157d3200, {{0.0, -0.0}, {951.0, 669.0}}
+                                    Image, 0x115be7200, {{0.0, -91.7}, {951.0, 760.7}}, identifier: 'nightly-plan-screen'
+                                    ScrollView, 0x115be4000, {{0.0, -0.0}, {951.0, 669.0}}, identifier: 'nightly-plan-screen'
+                                      Other, 0x115be4140, {{0.0, -0.0}, {951.0, 669.0}}
+                                        Other, 0x115bf8000, {{0.0, -0.0}, {951.0, 122.0}}
+                                      Other, 0x115bf8140, {{0.0, -0.0}, {951.0, 669.0}}
+                                      Other, 0x115bf8280, {{0.0, 82.0}, {867.0, 520.7}}
+                                        StaticText, 0x115bf83c0, {{113.5, 118.0}, {85.0, 20.3}}, label: 'Sleep Goal'
+                                        StaticText, 0x115bf8500, {{113.5, 142.3}, {153.0, 40.7}}, label: '7h 30min'
+                                        StaticText, 0x115bf8640, {{113.5, 187.0}, {460.7, 18.0}}, label: 'Your sleep goal sets the time between bedtime and your wake goal.'
+                                        StaticText, 0x115bf8780, {{113.5, 217.0}, {90.5, 65.0}}, identifier: 'nightly-plan-wind-down', label: 'Wind-Down, 10:45 PM, Dec 13'
+                                          Image, 0x115bf88c0, {{115.0, 226.0}, {11.7, 12.3}}, identifier: 'bell', label: 'Notifications'
+                                          StaticText, 0x115bf8a00, {{115.0, 225.0}, {88.8, 14.3}}, label: 'Wind-Down'
+                                          StaticText, 0x115bf8b40, {{113.5, 243.4}, {75.7, 20.3}}, label: '10:45 PM'
+                                          StaticText, 0x115bf8c80, {{113.5, 267.7}, {39.0, 14.3}}, label: 'Dec 13'
+                                        StaticText, 0x115bf8dc0, {{329.5, 217.0}, {75.8, 65.4}}, identifier: 'nightly-plan-bedtime', label: 'Bedtime, 11:45 PM, Dec 13'
+                                          StaticText, 0x115bf8f00, {{330.7, 225.4}, {68.8, 14.3}}, label: 'Bedtime'
+                                          Image, 0x115bf9040, {{330.7, 226.0}, {12.0, 12.3}}, identifier: 'moon', label: 'Do Not Disturb'
+                                          StaticText, 0x115bf9180, {{329.5, 243.7}, {75.7, 20.3}}, label: '11:45 PM'
+                                          StaticText, 0x115bf92c0, {{329.5, 268.0}, {39.0, 14.3}}, label: 'Dec 13'
+                                        StaticText, 0x115bf9400, {{545.5, 217.0}, {87.5, 67.0}}, identifier: 'nightly-plan-wake', label: 'Wake Goal, 7:15 AM, Dec 14'
+                                          StaticText, 0x115bf9540, {{546.3, 225.4}, {86.5, 15.0}}, label: 'Wake Goal'
+                                          Image, 0x115bf9680, {{546.3, 226.0}, {17.0, 14.3}}, identifier: 'sunrise', label: 'Sunrise'
+                                          StaticText, 0x115bf97c0, {{545.5, 245.3}, {65.7, 20.3}}, label: '7:15 AM'
+                                          StaticText, 0x115bf9900, {{545.5, 269.6}, {39.0, 14.3}}, label: 'Dec 14'
+                                        Button, 0x115bf9a40, {{113.7, 308.3}, {640.0, 44.0}}, identifier: 'nightly-plan-edit', label: 'Edit Bedtime Plan, Custom Wake Goal'
+                                          StaticText, 0x115bf9b80, {{113.5, 313.1}, {126.0, 18.0}}, label: 'Edit Bedtime Plan'
+                                          Image, 0x115bf9cc0, {{746.3, 324.3}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x115bf9e00, {{113.5, 333.1}, {107.0, 14.3}}, label: 'Custom Wake Goal'
+                                        Switch, 0x115bf9f40, {{113.5, 408.3}, {640.2, 28.0}}, identifier: 'nightly-plan-reminder-toggle', label: 'Tonight’s Wind-Down Reminder', value: 1
+                                          StaticText, 0x115bfa080, {{113.5, 412.1}, {251.7, 20.3}}, label: 'Tonight’s Wind-Down Reminder'
+                                          Switch, 0x115bfa1c0, {{692.7, 408.3}, {63.0, 28.0}}, value: 1
+                                        StaticText, 0x115bfa300, {{115.0, 444.3}, {254.8, 18.0}}, identifier: 'nightly-plan-reminder-status', label: 'Scheduled for Dec 13 at 10:45 PM'
+                                          Image, 0x115bfa440, {{115.0, 446.0}, {15.0, 15.0}}, identifier: 'checkmark.circle', label: 'Selected', Selected
+                                          StaticText, 0x115bfa580, {{115.0, 444.3}, {254.8, 18.0}}, label: 'Scheduled for Dec 13 at 10:45 PM'
+                                        StaticText, 0x115bfa6c0, {{113.5, 470.4}, {412.0, 14.3}}, label: 'Your usual bedtime and Apple Watch reminders are managed in Settings.'
+                                        Button, 0x115bfa800, {{113.7, 540.7}, {640.0, 26.0}}, identifier: 'nightly-plan-context', label: 'Sleep Records and Plan'
+                                          StaticText, 0x115bfa940, {{113.7, 540.7}, {640.0, 26.0}}, label: 'Sleep Records and Plan'
+                                          Image, 0x115bfaa80, {{746.0, 547.7}, {7.0, 12.0}}, identifier: 'collapsed'
+                                      Other, 0x115bfabc0, {{918.0, 82.0}, {30.0, 532.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x115bfad00, {{945.0, 117.3}, {3.0, 498.0}}
+                                      Other, 0x115bfae40, {{918.0, 82.0}, {30.0, 532.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x115bfaf80, {{945.0, 117.3}, {3.0, 498.0}}
+                Other, 0x115bfb0c0, {{0.0, -0.0}, {951.0, 669.0}}
+                  Toolbar, 0x115bfb200, {{0.0, -0.0}, {951.0, 669.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x115bfb340, {{0.0, -0.0}, {951.0, 669.0}}
+                      Other, 0x115bfb480, {{0.0, -0.0}, {951.0, 669.0}}
+                        Other, 0x115bfb5c0, {{0.0, -0.0}, {951.0, 669.0}}
+                          Other, 0x115bfb700, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x115bfb840, {{879.0, 124.0}, {48.0, 48.0}}
+                              Other, 0x115bfb980, {{879.0, 124.0}, {48.0, 48.0}}
+                                Other, 0x115bfbac0, {{884.0, 129.0}, {38.0, 38.0}}
+                                  Other, 0x115bfbc00, {{884.0, 129.0}, {38.0, 38.0}}
+                                    Button, 0x115bfbd40, {{884.0, 129.0}, {38.0, 38.0}}, identifier: 'BackButton'
+                        Other, 0x115bfbe80, {{0.0, -0.0}, {951.0, 669.0}}
+                          Other, 0x1156e4000, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x1156e4140, {{879.0, 433.0}, {48.0, 212.0}}
+                              Other, 0x1156e4280, {{879.0, 433.0}, {48.0, 212.0}}
+                                Other, 0x1156e43c0, {{879.0, 433.0}, {48.0, 212.0}}
+                                  Other, 0x1156e4500, {{879.0, 433.0}, {48.0, 212.0}}
+                                    Other, 0x1156e4640, {{879.0, 433.0}, {48.0, 212.0}}
+                                      Other, 0x1156e4780, {{879.0, 433.0}, {48.0, 212.0}}
+                                        Other, 0x1156e48c0, {{879.0, 433.0}, {44.0, 58.0}}
+                                        Other, 0x1156e4a00, {{879.0, 433.0}, {48.0, 212.0}}
+                                          Button, 0x1156e4b40, {{881.0, 435.0}, {44.0, 58.0}}, identifier: 'tab-today', label: 'Today'
+                                            Image, 0x1156e4c80, {{890.3, 447.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: 'Heart on a text clipboard, filled'
+                                          Button, 0x1156e4dc0, {{881.0, 485.0}, {44.0, 58.0}}, identifier: 'tab-activity', label: 'Activity'
+                                            Image, 0x1156e4f00, {{891.3, 498.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: 'Flame'
+                                          Button, 0x1156e5040, {{881.0, 535.0}, {44.0, 58.0}}, identifier: 'tab-wellness', label: 'Wellness', Selected
+                                            Image, 0x1156e5180, {{888.7, 551.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: 'Leaf'
+                                          Button, 0x1156e52c0, {{881.0, 585.0}, {44.0, 58.0}}, identifier: 'tab-life', label: 'Life'
+                                            Image, 0x1156e5400, {{887.0, 600.3}, {32.0, 27.3}}, identifier: 'checklist', label: 'Checklist with checkmarks'
+                                        Other, 0x1156e5540, {{879.0, 433.0}, {48.0, 212.0}}
+                                        Other, 0x1156e5680, {{879.0, 433.0}, {48.0, 212.0}}
+                                          Other, 0x1156e57c0, {{879.0, 433.0}, {48.0, 212.0}}
+                                            Other, 0x1156e5900, {{879.0, 433.0}, {48.0, 212.0}}
+                                              Other, 0x1156e5a40, {{879.0, 433.0}, {48.0, 212.0}}
+                                                Other, 0x1156e5b80, {{879.0, 433.0}, {48.0, 212.0}}
+                                              Other, 0x1156e5cc0, {{879.0, 433.0}, {48.0, 212.0}}
+                                        Other, 0x1156e5e00, {{881.0, 535.0}, {44.0, 58.0}}
+                                          Other, 0x1156e5f40, {{881.0, 535.0}, {44.0, 58.0}}
+                                            Other, 0x1156e6080, {{881.0, 535.0}, {44.0, 58.0}}
+                                            Other, 0x1156e61c0, {{881.0, 535.0}, {44.0, 58.0}}
+                                              Other, 0x1156e6300, {{881.0, 535.0}, {44.0, 58.0}}
+                                                Other, 0x1156e6440, {{881.0, 535.0}, {44.0, 58.0}}
+                                                  Other, 0x1156e6580, {{881.0, 535.0}, {44.0, 58.0}}
+                                                Other, 0x1156e66c0, {{881.0, 535.0}, {44.0, 58.0}}
+                                              Other, 0x1156e6800, {{881.0, 535.0}, {44.0, 58.0}}
+              Other, 0x1156e6940, {{433.5, 317.5}, {0.0, 0.0}}
+    Window, 0x1156e6a80, {{0.0, -0.0}, {951.0, 669.0}}
+      Other, 0x1156e6bc0, {{0.0, -0.0}, {951.0, 669.0}}
+        Other, 0x1156e6d00, {{0.0, -0.0}, {951.0, 669.0}}
+Path to element:
+ →Application, 0x115bf3480, pid: 18222, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x1156e6e40, pid: 18222, label: 'DUNE'
+  }

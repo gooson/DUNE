@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>DUNE · 지난밤과 오늘 밤</title>
+<style>html{color-scheme:light dark;background:light-dark(#faf6f7,#1b1820)}body{margin:0}</style>
+</head>
+<body>
+<div id="dune-sleep-review" class="viz-dotted-background" lang="ko">
+  <div class="sr-skip" aria-live="polite" id="ds-announcement"></div>
+  <header class="review-head">
+    <div>
+      <p class="editorial-label">DUNE <span aria-hidden="true">/</span> Wellness</p>
+      <h1>지난밤과 오늘 밤</h1>
+      <p class="review-summary">지난밤 기록을 보고 오늘 밤 취침 시간을 정해요.</p>
+    </div>
+    <label class="appearance">화면 테마
+      <select id="ds-appearance"><option value="dark">어두움</option><option value="light">밝음</option></select>
+    </label>
+  </header>
+
+  <div class="review-grid">
+    <aside class="review-side" aria-label="시안 이동 및 상태">
+      <nav class="route-menu" aria-label="화면 미리보기">
+        <button type="button" data-jump="wellness">Wellness</button>
+        <button type="button" data-jump="night">지난밤</button>
+        <button type="button" data-jump="plan">오늘 밤</button>
+      </nav>
+      <div class="fixtures">
+        <p><strong>시안 상태</strong> <span>합성 기록</span></p>
+        <label for="ds-records">수면 기록</label>
+        <select id="ds-records">
+          <option value="full">단계·각성·공백</option>
+          <option value="aggregate">단계 없음</option>
+          <option value="scarce">기록 부족</option>
+        </select>
+        <label for="ds-permission">iOS 알림 권한</label>
+        <select id="ds-permission">
+          <option value="allowed">허용</option>
+          <option value="blocked">권한 꺼짐</option>
+        </select>
+      </div>
+      <details class="notes">
+        <summary>현재 앱과 달라지는 점</summary>
+        <dl>
+          <dt>지난밤 상세</dt>
+          <dd>최근 수면·측정 상세 경로에서 단계 타임라인을 열고, 선택한 구간과 각성 요약을 함께 읽어요. 구간별 기기 출처 표시는 데이터를 화면까지 전달하는 경로가 필요해요.</dd>
+          <dt>필요량과 수면 부채</dt>
+          <dd>현재의 수면 부채·회복 예상과 수면 질 예측은 각각 유지해요. 이 시안의 필요량은 예시 값이에요.</dd>
+          <dt>취침 준비 알림</dt>
+          <dd>현재 일반 알림은 최근 평균 취침 시각과 미리 알림 간격을 사용해요. 기상 목표에 맞춰 일정을 예약하고 결과를 표시하는 건 추가할 경로예요.</dd>
+        </dl>
+      </details>
+    </aside>
+
+    <section class="product" data-tone="dark" aria-label="DUNE 수면 앱 시안">
+      <div class="contours" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="product-top">
+        <button type="button" class="back" id="ds-back" aria-label="Wellness로 돌아가기"><span aria-hidden="true">‹</span> <span id="ds-back-label">Wellness</span></button>
+        <span class="prototype-sign"><span aria-hidden="true"></span> 합성 기록</span>
+      </div>
+      <section id="ds-wellness" class="screen" aria-labelledby="ds-wellness-title" hidden></section>
+      <section id="ds-night" class="screen" aria-labelledby="ds-night-title"></section>
+      <section id="ds-plan" class="screen" aria-labelledby="ds-plan-title" hidden></section>
+
+      <dialog id="ds-editor" class="editor" aria-labelledby="ds-editor-title">
+        <form id="ds-edit-form">
+          <div class="dialog-top"><div><p class="minor">오늘 밤 계획</p><h2 id="ds-editor-title">기상 목표 변경</h2></div><button type="button" class="round" data-action="close" aria-label="닫기">×</button></div>
+          <fieldset class="wake-mode">
+            <legend>기상 목표</legend>
+            <label><input type="radio" name="wake-mode" value="default" checked> 기본 예시 <strong>06:45</strong></label>
+            <label><input type="radio" name="wake-mode" value="custom"> 개인 설정</label>
+          </fieldset>
+          <label class="input-row" for="ds-wake">개인 기상 시각 <input id="ds-wake" type="time" value="07:15" required></label>
+          <label class="input-row" for="ds-lead">미리 알림 간격
+            <select id="ds-lead">
+              <option value="30">30분 전</option><option value="60">1시간 전</option><option value="120">2시간 전</option>
+            </select>
+          </label>
+          <p id="ds-draft" class="draft" aria-live="polite"></p>
+          <footer class="editor-actions"><button type="button" class="small-button" data-action="close">취소</button><button type="submit" class="small-button confirm">계획 저장</button></footer>
+        </form>
+      </dialog>
+    </section>
+  </div>
+</div>
+<style>
+#dune-sleep-review{--board-text:light-dark(#292635,#f3eef7);--board-muted:light-dark(#635b6b,#c3b7cd);--board-rule:light-dark(#d9cedc,#66596b);--board-control:light-dark(#fffafd,#292331);--board-active:light-dark(#6b4276,#dfb3e9);box-sizing:border-box;max-width:990px;margin-inline:auto;text-align:left;word-break:keep-all;color-scheme:light dark;color:var(--board-text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;padding:clamp(8px,2.8vw,26px)}
+#dune-sleep-review *,#dune-sleep-review *::before,#dune-sleep-review *::after{box-sizing:border-box}
+#dune-sleep-review [hidden]{display:none!important}
+#dune-sleep-review :is(h1,h2,h3,p,dl,dd,figure){margin:0}
+#dune-sleep-review :is(button,input,select){font:inherit;color:inherit}
+#dune-sleep-review :is(button,select,summary){touch-action:manipulation}
+#dune-sleep-review button{background:none;border:0;padding:0;text-align:left}
+#dune-sleep-review button:focus-visible,#dune-sleep-review a:focus-visible,#dune-sleep-review select:focus-visible,#dune-sleep-review input:focus-visible,#dune-sleep-review summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#dune-sleep-review .sr-skip{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#dune-sleep-review .review-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:22px}
+#dune-sleep-review .editorial-label{color:var(--board-active);font-size:.77rem;letter-spacing:.11em;font-weight:720;margin-bottom:4px}
+#dune-sleep-review .editorial-label span{margin-inline:4px;opacity:.7}
+#dune-sleep-review .review-head h1{font-size:clamp(1.65rem,4.8vw,2.8rem);font-weight:760;line-height:1.18;letter-spacing:-.061em}
+#dune-sleep-review .review-summary{font-size:.88rem;margin-top:8px;color:var(--board-muted)}
+#dune-sleep-review .appearance{display:grid;gap:4px;font-size:.75rem;color:var(--board-muted);flex:none}
+#dune-sleep-review select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:right 11px center,right 7px center;background-size:4px 4px;background-repeat:no-repeat}
+#dune-sleep-review .review-head select,#dune-sleep-review .review-side select{border:1px solid var(--board-rule);border-radius:9px;background-color:var(--board-control);color:var(--board-text);padding:7px 22px 7px 8px;min-height:44px;max-width:100%;font-size:.84rem}
+#dune-sleep-review .review-grid{display:grid;grid-template-columns:minmax(155px,185px) minmax(0,1fr);gap:22px;align-items:start}
+#dune-sleep-review .route-menu{display:grid;border-top:1px solid var(--board-rule);border-bottom:1px solid var(--board-rule);padding-block:5px}
+#dune-sleep-review .route-menu button{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:620;color:var(--board-muted)}
+#dune-sleep-review .route-menu button::before{content:'';width:12px;height:2px;background:transparent}
+#dune-sleep-review .route-menu button[aria-current="page"]{color:var(--board-active)}
+#dune-sleep-review .route-menu button[aria-current="page"]::before{background:currentColor}
+#dune-sleep-review .fixtures{display:grid;gap:5px;margin-top:20px}
+#dune-sleep-review .fixtures p{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#dune-sleep-review .fixtures p span{color:var(--board-muted);font-size:.71rem}
+#dune-sleep-review .fixtures label{color:var(--board-muted);font-size:.75rem;margin-top:6px}
+#dune-sleep-review .notes{margin-top:20px;border-top:1px solid var(--board-rule);font-size:.8rem}
+#dune-sleep-review .notes summary{padding-block:12px;min-height:44px;font-weight:650}
+#dune-sleep-review .notes dt{font-weight:680;margin-top:9px}
+#dune-sleep-review .notes dd{color:var(--board-muted);margin-top:3px;line-height:1.55}
+
+#dune-sleep-review .product{
+  --bg:#17131f;--deep:#14111c;--card:#231d30;--card-layer:#2b2339;--ink:#fbf3f6;--secondary:#d0c3d8;--rule:#55475f;--accent:#e6ac83;--sleep:#c8b5fb;
+  --core:#9d87e6;--deep-stage:#8766d9;--rem:#75bed4;--awake:#f0aa80;--unknown:#a8a4c2;--gap:#aaa0b5;
+  --haze:#45293b;--ridge-a:#9a5e4a;--ridge-b:#613d56;--ridge-c:#31253e;
+  position:relative;isolation:isolate;min-width:0;overflow:hidden;border:1px solid var(--rule);border-radius:26px;
+  color-scheme:dark;color:var(--ink);background:linear-gradient(166deg,var(--haze),var(--bg) 232px,var(--deep));
+  box-shadow:0 10px 30px #17101c29;font-size:.93rem
+}
+#dune-sleep-review .product[data-tone="light"]{
+  --bg:#faf1e9;--deep:#f5e9e5;--card:#fffaf7;--card-layer:#f1e7f0;--ink:#2c2032;--secondary:#65546a;--rule:#dbccd9;--accent:#884121;--sleep:#54358e;
+  --core:#7457bd;--deep-stage:#5635ae;--rem:#28758e;--awake:#a7562f;--unknown:#6c647f;--gap:#766579;
+  --haze:#f3d3bf;--ridge-a:#d79066;--ridge-b:#d1a9ba;--ridge-c:#ebc6ae;color-scheme:light
+}
+#dune-sleep-review .contours{position:absolute;z-index:-1;pointer-events:none;overflow:hidden;mask-image:linear-gradient(#000 2%,#000 55%,transparent 98%);inset:0 0 auto;height:188px}
+#dune-sleep-review .contours span{position:absolute;width:135%;height:155px;right:-63%;top:24px;transform:rotate(-13deg);border-radius:50% 0 0 0;border-top:1px solid color-mix(in srgb,var(--accent) 55%,transparent);background:linear-gradient(160deg,var(--ridge-a),transparent 58%);opacity:.59}
+#dune-sleep-review .contours span:nth-child(2){top:47px;right:-43%;width:114%;transform:rotate(-8deg);background:linear-gradient(160deg,var(--ridge-b),transparent 67%)}
+#dune-sleep-review .contours span:nth-child(3){top:70px;right:-71%;width:154%;transform:rotate(-17deg);background:linear-gradient(160deg,var(--ridge-c),transparent 60%);opacity:.8}
+#dune-sleep-review .product-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:55px;padding-inline:clamp(14px,4vw,28px)}
+#dune-sleep-review .back{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-size:.85rem;font-weight:625;color:var(--ink)}
+#dune-sleep-review .back span:first-child{font-size:1.55rem;line-height:1}
+#dune-sleep-review .prototype-sign{display:flex;align-items:center;gap:6px;color:var(--secondary);font-size:.73rem;margin-left:auto}
+#dune-sleep-review .prototype-sign span{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+#dune-sleep-review .screen{display:grid;gap:13px;padding:0 clamp(14px,4vw,28px) clamp(16px,4vw,28px);min-width:0}
+#dune-sleep-review .screen-title{padding-bottom:2px}
+#dune-sleep-review .screen-title .context{color:var(--accent);font-size:.77rem;font-weight:670;margin-bottom:4px}
+#dune-sleep-review .screen-title h2{font-size:clamp(1.7rem,5.8vw,2.33rem);letter-spacing:-.065em;font-weight:760;line-height:1.16;overflow-wrap:anywhere}
+#dune-sleep-review .screen-title>p:last-child{color:var(--secondary);font-size:.84rem;margin-top:6px}
+#dune-sleep-review .surface{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:clamp(12px,2.4vw,20px);min-width:0}
+#dune-sleep-review .surface h3{font-size:1.02rem;font-weight:690;letter-spacing:-.025em;line-height:1.3}
+#dune-sleep-review .minor{color:var(--secondary);font-size:.78rem}
+#dune-sleep-review .num{font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.032em}
+#dune-sleep-review .big-value{font-size:clamp(1.6rem,5vw,2.65rem);font-weight:725;line-height:1.04;white-space:nowrap}
+#dune-sleep-review .big-value .unit{font-size:.52em;letter-spacing:-.03em;margin-right:.38em;font-weight:640}
+#dune-sleep-review .chart-card{background:linear-gradient(152deg,var(--card-layer),var(--card) 48%)}
+#dune-sleep-review .chart-head{display:flex;justify-content:space-between;align-items:start;gap:9px;flex-wrap:wrap}
+#dune-sleep-review .chart-head .big-value{color:var(--sleep);margin-top:5px}
+#dune-sleep-review .chart-head .interval{font-size:.77rem;color:var(--secondary);align-self:end;padding-bottom:1px}
+#dune-sleep-review .stage-title{display:flex;gap:6px 12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:18px}
+#dune-sleep-review .stage-title p{color:var(--secondary);font-size:.72rem}
+#dune-sleep-review .hypnogram{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 8px;margin-top:9px}
+#dune-sleep-review .stage-labels,#dune-sleep-review .plot{display:grid;grid-template-rows:repeat(6,30px);min-width:0;align-items:stretch}
+#dune-sleep-review .stage-labels>span{display:flex;align-items:center;font-size:.73rem;font-weight:630;color:var(--secondary);white-space:nowrap}
+#dune-sleep-review .plot{position:relative;border-inline:1px solid var(--rule);background:color-mix(in srgb,var(--deep) 68%,transparent);touch-action:pan-y}
+#dune-sleep-review .track{position:relative;border-block-end:1px solid color-mix(in srgb,var(--rule) 62%,transparent)}
+#dune-sleep-review .track:nth-of-type(even){background:color-mix(in srgb,var(--card-layer) 46%,transparent)}
+#dune-sleep-review .shade,#dune-sleep-review .guide,#dune-sleep-review .segment{position:absolute}
+#dune-sleep-review .shade,#dune-sleep-review .guide{pointer-events:none}
+#dune-sleep-review .guide{z-index:1;top:0;bottom:0;left:var(--left);border-left:1px solid color-mix(in srgb,var(--rule) 90%,transparent)}
+#dune-sleep-review .guide.midnight{border-left:1px dashed var(--secondary)}
+#dune-sleep-review .midnight-label{grid-column:2;display:block;font-size:.71rem;color:var(--secondary);margin-left:5.13%;line-height:1.25;padding-bottom:5px;white-space:nowrap}
+#dune-sleep-review .shade{z-index:1;top:0;bottom:0;left:var(--left);width:var(--width)}
+#dune-sleep-review .shade.gap{background:repeating-linear-gradient(131deg,transparent 0 4px,color-mix(in srgb,var(--gap) 41%,transparent) 4px 5px)}
+#dune-sleep-review .shade.selected{background:color-mix(in srgb,var(--accent) 24%,transparent);border-inline:1px solid var(--accent)}
+#dune-sleep-review .segment{z-index:2;top:7px;bottom:7px;left:var(--left);width:var(--width);background:var(--stage-color);border-radius:3px}
+#dune-sleep-review .segment.gap{background:repeating-linear-gradient(130deg,transparent 0 3px,var(--gap) 3px 4px);border-bottom:1px dashed var(--gap);border-radius:0}
+#dune-sleep-review .segment.unspecified{background:repeating-linear-gradient(90deg,var(--unknown) 0 2px,transparent 2px 4px);border-radius:1px}
+#dune-sleep-review .segment.is-active{outline:1px solid var(--ink);outline-offset:2px;z-index:3}
+#dune-sleep-review .tick-labels{position:relative;grid-column:2;margin-top:5px;height:19px;font-size:.73rem;color:var(--secondary);font-variant-numeric:tabular-nums}
+#dune-sleep-review .tick-labels span{position:absolute;left:var(--left);transform:translateX(-50%)}
+#dune-sleep-review .tick-labels span:first-child{transform:none}
+#dune-sleep-review .tick-labels span:last-child{transform:translateX(-100%)}
+#dune-sleep-review .segment-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:9px}
+#dune-sleep-review .segment-controls label{font-size:.76rem;color:var(--secondary)}
+#dune-sleep-review .segment-controls select,#dune-sleep-review .editor :is(select,input[type=time]){min-height:44px;min-width:0;max-width:100%;padding:5px 8px;border:1px solid var(--rule);border-radius:9px;background-color:var(--card-layer);font-size:.86rem}
+#dune-sleep-review .segment-controls select,#dune-sleep-review .editor select{padding-right:22px}
+#dune-sleep-review .selected-record{display:flex;align-items:center;justify-content:space-between;gap:7px 12px;flex-wrap:wrap;padding:9px 11px;margin-top:7px;border-radius:10px;background:var(--card-layer)}
+#dune-sleep-review .selected-record b{display:block;font-size:.97rem;color:var(--ink)}
+#dune-sleep-review .selected-record small{font-size:.73rem;color:var(--secondary)}
+#dune-sleep-review .selected-record .elapsed{color:var(--accent);font-size:1.12rem;font-weight:710}
+#dune-sleep-review .stage-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 9px;margin:11px 0 0}
+#dune-sleep-review .stage-totals div{display:grid;grid-template-columns:8px minmax(0,1fr);gap:2px 5px;align-items:center;border-top:1px solid var(--rule);padding-top:6px}
+#dune-sleep-review .stage-totals dt{grid-column:2;color:var(--secondary);font-size:.74rem;overflow-wrap:anywhere}
+#dune-sleep-review .stage-totals dd{grid-column:2;font-size:.89rem;font-weight:670;font-variant-numeric:tabular-nums}
+#dune-sleep-review .stage-totals .key{grid-row:1;grid-column:1;width:7px;height:7px;border-radius:2px;background:var(--stage-color)}
+#dune-sleep-review .stage-totals .key.gap,#dune-sleep-review .stage-totals .key.unspecified{background:repeating-linear-gradient(125deg,var(--stage-color) 0 1px,transparent 1px 3px)}
+#dune-sleep-review .explain{margin-top:9px!important;color:var(--secondary);font-size:.74rem}
+#dune-sleep-review .row-link{display:flex;gap:10px;align-items:center;justify-content:space-between;width:100%;min-height:44px}
+#dune-sleep-review .row-link b,#dune-sleep-review .row-link small{display:block}
+#dune-sleep-review .row-link small{font-size:.76rem;color:var(--secondary);margin-top:3px}
+#dune-sleep-review .chevron{color:var(--accent);font-size:1.4rem;line-height:1}
+#dune-sleep-review .inline-action{min-height:44px;color:var(--accent);font-size:.83rem;font-weight:690;text-decoration:underline;text-underline-offset:3px}
+#dune-sleep-review .group-top{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+#dune-sleep-review .short-copy{margin-top:5px!important;color:var(--secondary);font-size:.84rem}
+#dune-sleep-review .split-details{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:8px}
+#dune-sleep-review .split-details span{display:block;color:var(--secondary);font-size:.75rem}
+#dune-sleep-review .split-details b{font-size:1.02rem}
+#dune-sleep-review .metric{color:var(--sleep);font-weight:730;font-size:clamp(1.5rem,4.4vw,2.1rem);line-height:1.13;margin-top:7px!important}
+#dune-sleep-review .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;list-style:none;margin:14px 0 0;padding:0}
+#dune-sleep-review .week li{display:grid;gap:4px;text-align:center;justify-items:center;color:var(--secondary);font-size:.72rem}
+#dune-sleep-review .week .bar{border-bottom:1px solid var(--rule);width:100%;height:48px;position:relative}
+#dune-sleep-review .week .bar i{display:block;position:absolute;bottom:0;left:calc(50% - 8px);height:var(--height);width:16px;border-radius:3px 3px 0 0;background:var(--core);opacity:.75}
+#dune-sleep-review .week li:last-child i{opacity:1;background:var(--sleep)}
+#dune-sleep-review .product-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);padding-top:9px;color:var(--secondary);text-align:center;font-size:.73rem}
+#dune-sleep-review .product-tabs b{color:var(--accent)}
+#dune-sleep-review .plan-hero .big-value{color:var(--sleep);margin:6px 0}
+#dune-sleep-review .plan-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;list-style:none;margin:16px 0 0;padding:0}
+#dune-sleep-review .plan-rail li{position:relative;min-width:0;padding-top:14px;border-top:2px solid var(--rule)}
+#dune-sleep-review .plan-rail li:nth-child(n+2){border-top-color:var(--core)}
+#dune-sleep-review .plan-rail li::before{position:absolute;content:'';top:-5px;left:0;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--card)}
+#dune-sleep-review .plan-rail li:nth-child(n+2)::before{background:var(--core)}
+#dune-sleep-review .plan-rail .step-name{color:var(--secondary);font-size:.74rem;display:block;overflow-wrap:anywhere}
+#dune-sleep-review .plan-rail .step-time{display:block;font-size:clamp(1.1rem,4.5vw,1.75rem);font-weight:735;line-height:1.22;padding-block:2px}
+#dune-sleep-review .plan-rail .step-date{display:block;color:var(--secondary);font-size:.72rem;overflow-wrap:anywhere}
+#dune-sleep-review .plan-mode{margin-top:12px;padding-top:4px;border-top:1px solid var(--rule)}
+#dune-sleep-review .plan-mode .row-link small{margin-top:0}
+#dune-sleep-review .permission-status{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 10px}
+#dune-sleep-review .permission-status .short-copy{grid-column:1/-1}
+#dune-sleep-review .switch-hit{width:60px;min-height:44px;display:flex;align-items:center;justify-content:flex-end}
+#dune-sleep-review .switch-track{width:47px;height:26px;border-radius:20px;background:var(--card-layer);border:1px solid var(--secondary);display:flex;align-items:center;padding:3px}
+#dune-sleep-review .switch-track::after{content:'';width:18px;height:18px;background:var(--secondary);border-radius:50%}
+#dune-sleep-review .switch-hit[aria-checked="true"] .switch-track{background:var(--accent);border-color:var(--accent);justify-content:flex-end}
+#dune-sleep-review .switch-hit[aria-checked="true"] .switch-track::after{background:var(--deep)}
+#dune-sleep-review .switch-hit:disabled{opacity:.54}
+#dune-sleep-review .basis{border-top:1px solid var(--rule);padding-top:5px}
+#dune-sleep-review .basis summary{min-height:44px;padding-top:10px;font-weight:680}
+#dune-sleep-review .basis dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:6px;font-size:.83rem}
+#dune-sleep-review .basis dd{font-weight:650;text-align:right;max-width:13em}
+#dune-sleep-review .basis dt,#dune-sleep-review .basis .explain{color:var(--secondary)}
+#dune-sleep-review .editor{margin:auto;position:fixed;max-width:530px;width:calc(100% - 26px);color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:20px;padding:clamp(13px,3vw,22px);box-shadow:0 12px 32px #100c1850}
+#dune-sleep-review .editor::backdrop{background:#120d18a6}
+#dune-sleep-review .dialog-top{display:flex;justify-content:space-between;gap:12px;align-items:start;margin-bottom:12px}
+#dune-sleep-review .dialog-top h2{font-size:1.35rem;line-height:1.2;margin-top:3px}
+#dune-sleep-review .round{min-width:44px;min-height:44px;text-align:center;font-size:1.45rem}
+#dune-sleep-review .wake-mode{border:0;margin:0 0 7px;padding:0;display:flex;gap:3px 16px;flex-wrap:wrap}
+#dune-sleep-review .wake-mode legend{color:var(--secondary);font-size:.8rem;margin-bottom:1px;padding:0}
+#dune-sleep-review .wake-mode label{display:flex;align-items:center;gap:5px;min-height:44px;flex-wrap:wrap}
+#dune-sleep-review .wake-mode input{margin:0 4px 0 0;accent-color:var(--accent)}
+#dune-sleep-review .input-row{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;border-top:1px solid var(--rule);padding:7px 0;font-size:.86rem}
+#dune-sleep-review .input-row :disabled{opacity:.55}
+#dune-sleep-review .draft{color:var(--sleep);margin-top:8px!important;font-size:.83rem}
+#dune-sleep-review .editor-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:13px;flex-wrap:wrap}
+#dune-sleep-review .small-button{min-height:44px;padding:6px 13px;border:1px solid var(--rule);border-radius:8px;text-align:center;font-weight:665}
+#dune-sleep-review .small-button.confirm{background:var(--accent);color:var(--deep);border-color:var(--accent)}
+#dune-sleep-review .status{color:var(--accent);padding:7px 0 1px;font-size:.82rem;font-weight:650}
+@media(max-width:620px){
+  #dune-sleep-review .review-head{margin-bottom:12px;align-items:start}
+  #dune-sleep-review .review-grid{display:flex;flex-direction:column;gap:10px}
+  #dune-sleep-review .review-side{display:contents}
+  #dune-sleep-review .route-menu{display:flex;gap:10px 16px;flex-wrap:wrap;justify-content:start;order:0;width:100%;padding:0}
+  #dune-sleep-review .route-menu button{gap:4px;font-size:.86rem}
+  #dune-sleep-review .route-menu button::before{width:8px}
+  #dune-sleep-review .product{width:100%;order:1;border-radius:18px}
+  #dune-sleep-review .fixtures{order:2;width:100%;margin-top:2px;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:5px 10px}
+  #dune-sleep-review .fixtures p{grid-column:1/-1}
+  #dune-sleep-review .fixtures label{margin:0}
+  #dune-sleep-review .notes{order:3;width:100%;margin-top:0}
+}
+@media(max-width:370px){
+  #dune-sleep-review .review-summary{font-size:.8rem}
+  #dune-sleep-review .review-head select{padding-left:5px}
+  #dune-sleep-review .product-top,#dune-sleep-review .screen{padding-inline:11px}
+  #dune-sleep-review .surface{padding:11px}
+  #dune-sleep-review .plan-rail .step-date{font-size:.68rem}
+}
+</style>
+<script>
+(() => {
+  const root = document.getElementById('dune-sleep-review');
+  const get = name => root.querySelector('#ds-' + name);
+  const routes = ['wellness', 'night', 'plan'];
+  const routeNames = {wellness: 'Wellness', night: '지난밤', plan: '오늘 밤 계획'};
+  const categories = {
+    awake: {label:'각성', color:'awake'}, rem: {label:'REM', color:'rem'}, core: {label:'코어', color:'core'},
+    deep: {label:'깊은 수면', color:'deep-stage'}, unspecified: {label:'미분류 수면', color:'unknown'}, gap: {label:'기록 공백', color:'gap'}
+  };
+  const night = [
+    [0,34,'core'],[34,87,'deep'],[87,126,'core'],[126,131,'awake'],[131,156,'rem'],[156,199,'core'],
+    [199,216,'deep'],[216,224,'core'],[224,236,'awake'],[236,267,'core'],[267,277,'gap'],[277,308,'rem'],
+    [308,338,'core'],[338,350,'unspecified'],[350,376,'rem'],[376,401,'core'],[401,413,'rem'],[413,429,'core']
+  ].map(([start,end,stage]) => ({start,end,stage,duration:end-start}));
+  const normalWeek = [435,480,null,420,445,460,402];
+  const baselineDays = [460,460,460,460,460,455,453];
+  const displayDates = [7,8,9,10,11,12,13];
+  const keys = Object.keys(categories);
+  const totalWindow = night.at(-1).end;
+  const firstMinute = 23 * 60 + 38;
+  const totalFor = stage => night.filter(segment => segment.stage === stage).reduce((total, segment) => total + segment.duration, 0);
+  const observedSleep = totalWindow - totalFor('awake') - totalFor('gap');
+  const awakeEvents = night.filter(segment => segment.stage === 'awake');
+  const longest = awakeEvents.reduce((best, next) => next.duration > best.duration ? next : best);
+  const defaultSelection = night.indexOf(longest);
+  const defaultWake = '06:45';
+  const defaultCustomWake = '07:15';
+  const editor = get('editor');
+  const appearance = get('appearance');
+  const records = get('records');
+  const permission = get('permission');
+  const modeInputs = Array.from(editor.querySelectorAll('input[name="wake-mode"]'));
+  const wakeInput = get('wake');
+  const leadInput = get('lead');
+  const product = root.querySelector('.product');
+  const defaults = {
+    route:'night', planBack:'night', scenario:'full', permission:'allowed', tone:'dark',
+    selection:defaultSelection, wakeMode:'default', customWake:defaultCustomWake, lead:30, enabled:false
+  };
+  let state = {...defaults};
+  let message = '';
+  let editorOpener;
+
+  const validTime = value => typeof value === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
+  function hydrate(snapshot) {
+    if (!snapshot) return;
+    const value = {...snapshot.privateContent, ...snapshot.modelContent};
+    state = {
+      route: routes.includes(value.route) ? value.route : defaults.route,
+      planBack: ['wellness','night'].includes(value.planBack) ? value.planBack : defaults.planBack,
+      scenario: ['full','aggregate','scarce'].includes(value.scenario) ? value.scenario : defaults.scenario,
+      permission: value.permission === 'blocked' ? 'blocked' : defaults.permission,
+      tone: value.tone === 'light' ? 'light' : defaults.tone,
+      selection: Number.isInteger(value.selection) && value.selection >= 0 && value.selection < night.length ? value.selection : defaultSelection,
+      wakeMode: value.wakeMode === 'custom' ? 'custom' : 'default',
+      customWake: validTime(value.customWake) ? value.customWake : defaultCustomWake,
+      lead: [30,60,120].includes(value.lead) ? value.lead : defaults.lead,
+      enabled: value.enabled === true
+    };
+  }
+
+  function remember() {
+    const {scenario, permission:access, wakeMode, customWake, lead, enabled, ...view} = state;
+    window.openai?.setWidgetState?.({
+      modelContent:{scenario,permission:access,wakeMode,customWake,lead,enabled},privateContent:view
+    })?.catch(() => {});
+  }
+
+  const pad = number => String(number).padStart(2,'0');
+  const clock = value => {
+    const minute = ((value % 1440) + 1440) % 1440;
+    return pad(Math.floor(minute / 60)) + ':' + pad(minute % 60);
+  };
+  const span = mins => mins < 60 ? mins + '분' : Math.floor(mins / 60) + '시간 ' + pad(mins % 60) + '분';
+  const digits = mins => {
+    const parts = mins >= 60 ? [Math.floor(mins/60),pad(mins%60)] : [mins];
+    return parts.length === 2 ? `${parts[0]}<span class="unit">시간</span>${parts[1]}<span class="unit">분</span>` : `${mins}<span class="unit">분</span>`;
+  };
+  const when = offset => clock(firstMinute + offset);
+  const segmentDay = offset => (firstMinute + offset < 1440 ? '12월 12일' : '12월 13일');
+  const pct = offset => (offset / totalWindow * 100).toFixed(5) + '%';
+  const chevron = '<span class="chevron" aria-hidden="true">›</span>';
+  const title = (route, heading, context, description = '') => `<div class="screen-title"><p class="context">${context}</p><h2 id="ds-${route}-title">${heading}</h2>${description ? `<p>${description}</p>` : ''}</div>`;
+  const weekFor = () => state.scenario === 'scarce' ? [null,null,null,null,null,460,null] : normalWeek;
+  const average = values => Math.round(values.reduce((a,b) => a+b,0) / values.length);
+  const need = () => state.scenario === 'scarce' ? 450 : 475;
+  function debt() {
+    const valid = normalWeek.filter(Boolean);
+    const reference = average([...baselineDays, ...valid]);
+    return valid.reduce((minutes, day) => minutes + Math.max(0, reference - day), 0);
+  }
+  function planFor(wakeTime, lead) {
+    const [hour, minute] = wakeTime.split(':').map(Number);
+    const wake = 1440 + hour * 60 + minute;
+    const bed = wake - need();
+    return {wake, bed, alert:bed-lead};
+  }
+  const planDate = value => '12월 ' + (13 + Math.floor(value/1440)) + '일';
+  const fullTime = value => planDate(value) + ' ' + clock(value);
+  const savedWake = () => state.wakeMode === 'custom' ? state.customWake : defaultWake;
+  const ready = () => state.enabled && state.permission === 'allowed';
+  const rangeFor = segment => when(segment.start) + '–' + when(segment.end);
+  const spokenRange = segment => segmentDay(segment.start) + ' ' + when(segment.start) + '–' +
+    (segmentDay(segment.start) === segmentDay(segment.end) ? '' : segmentDay(segment.end) + ' ') + when(segment.end);
+
+  function quickPlan() {
+    const plan = planFor(savedWake(),state.lead);
+    const status = ready() ? ' · 준비 알림 ' + clock(plan.alert) : '';
+    return `<div class="surface"><button type="button" class="row-link" data-action="plan"><span><b>오늘 밤 계획</b><small>취침 제안 ${fullTime(plan.bed)}${status}</small></span>${chevron}</button></div>`;
+  }
+
+  function wellnessContent() {
+    const days = weekFor();
+    const valid = days.filter(Boolean);
+    const last = days.findLastIndex(Boolean);
+    const duration = days[last];
+    return title('wellness','Wellness','12월 13일 일요일') +
+      `<div class="surface">
+        <div class="group-top"><h3>최근 수면</h3><span class="minor">최근 7일 · ${valid.length}일 기록</span></div>
+        <p class="metric num">${span(duration)}</p>
+        <p class="short-copy">12월 ${displayDates[last]}일 기상 기준${valid.length > 1 ? ' · 7일 평균 ' + span(average(valid)) : ''}</p>
+        <ul class="week" aria-label="최근 7일 수면 기록">${days.map((minutes,i) => `<li aria-label="12월 ${displayDates[i]}일, ${minutes ? span(minutes) : '기록 없음'}"><span class="bar" aria-hidden="true">${minutes ? `<i style="--height:${minutes/600*100}%"></i>` : ''}</span><span aria-hidden="true">${displayDates[i]}일</span></li>`).join('')}</ul>
+        <p class="explain">기록이 없는 날은 비워 둬요.</p>
+        <button type="button" class="row-link" data-action="night"><span><b>지난밤 상세</b><small>${state.scenario === 'full' ? '수면 단계와 각성 기록' : state.scenario === 'aggregate' ? '수면 시간 기록 · 단계 없음' : '12월 13일 · 수면 기록 없음'}</small></span>${chevron}</button>
+      </div>` + quickPlan() +
+      '<div class="product-tabs" aria-label="탭 위치"><span>Today</span><span>Activity</span><b>Wellness</b><span>Life</span></div>';
+  }
+
+  function segmentMark(segment) {
+    const index = night.indexOf(segment);
+    return `<span class="segment ${segment.stage}" data-segment="${index}" style="--left:${pct(segment.start)};--width:${pct(segment.duration)};--stage-color:var(--${categories[segment.stage].color})"></span>`;
+  }
+
+  function fullChart() {
+    const ticks = [[0,'23:38'],[22,'00:00'],[142,'02:00'],[262,'04:00'],[429,'06:47']];
+    return `<section class="surface chart-card" aria-labelledby="ds-chart-title">
+      <div class="chart-head"><div><h3 id="ds-chart-title">실제 수면</h3><div class="big-value num" aria-label="${span(observedSleep)}">${digits(observedSleep)}</div></div><p class="interval">잠든 시각 23:38 → 기상 06:47</p></div>
+      <div class="stage-title"><h3 id="ds-stage-title">수면 단계 타임라인</h3><p>차트나 목록에서 구간 선택</p></div>
+      <figure class="hypnogram" aria-labelledby="ds-stage-title" aria-describedby="ds-chart-key">
+        <span class="midnight-label" aria-hidden="true">00:00 · 자정</span>
+        <div class="stage-labels" aria-hidden="true">${keys.map(key => `<span>${categories[key].label}</span>`).join('')}</div>
+        <div class="plot" id="ds-plot" aria-hidden="true">
+          ${keys.map(key => `<div class="track">${night.filter(segment => segment.stage === key).map(segmentMark).join('')}</div>`).join('')}
+          ${ticks.slice(1,-1).map(([offset]) => `<span class="guide ${offset===22?'midnight':''}" style="--left:${pct(offset)}"></span>`).join('')}
+          ${night.filter(segment => segment.stage === 'gap').map(segment => `<span class="shade gap" style="--left:${pct(segment.start)};--width:${pct(segment.duration)}"></span>`).join('')}
+          <span id="ds-shade" class="shade selected"></span>
+        </div>
+        <div class="tick-labels" aria-hidden="true">${ticks.filter(([offset]) => offset !== 22).map(([offset,label]) => `<span style="--left:${pct(offset)}">${label}</span>`).join('')}</div>
+      </figure>
+      <div class="segment-controls"><label for="ds-pick">시간대별 기록</label><select id="ds-pick">${night.map((segment,index) => `<option value="${index}">${rangeFor(segment)} · ${categories[segment.stage].label}</option>`).join('')}</select></div>
+      <div class="selected-record" id="ds-selected" aria-live="polite" aria-atomic="true"></div>
+      <dl class="stage-totals" aria-label="단계별 합계">${['core','deep','rem','unspecified','awake','gap'].map(key => `<div><span class="key ${key}" aria-hidden="true" style="--stage-color:var(--${categories[key].color})"></span><dt>${categories[key].label}</dt><dd>${span(totalFor(key))}</dd></div>`).join('')}</dl>
+      <p class="explain" id="ds-chart-key">전체 구간 ${span(totalWindow)}. 각성과 기록 공백은 실제 수면 시간에서 제외돼요. 미분류 수면은 잠든 기록이 있어 포함해요.</p>
+    </section>`;
+  }
+
+  function nightContent() {
+    const hasStages = state.scenario === 'full';
+    const limited = state.scenario === 'aggregate';
+    const context = hasStages ? '12월 12일 밤 → 13일 아침' : '12월 13일 기상일 기준';
+    let detail;
+    if (hasStages) {
+      detail = fullChart() + `<section class="surface">
+        <h3>각성 요약</h3><p class="short-copy">잠든 뒤 기록된 5분 이상 각성</p>
+        <div class="split-details"><div><span>횟수</span><b>${awakeEvents.length}회</b></div><div><span>총 각성</span><b>${span(totalFor('awake'))}</b></div><div><span>가장 긴 각성</span><b>${span(longest.duration)}</b></div></div>
+        <button type="button" class="inline-action" data-action="longest">가장 긴 각성 구간 보기</button>
+      </section>`;
+    } else if (limited) {
+      detail = `<section class="surface"><h3>수면 시간</h3><p class="metric num">${span(observedSleep)}</p><p class="short-copy">총 수면 시간만 있어요. 단계와 각성 시각은 이 기록에서 확인할 수 없어요.</p><p class="explain">출처 · Apple 건강의 수면 시간 예시</p></section>`;
+    } else {
+      detail = '<section class="surface"><h3>지난밤 수면 기록이 없어요</h3><p class="short-copy">마지막 기록은 12월 12일이에요. 오늘 밤 계획은 기본 목표로 미리 볼 수 있어요.</p></section>';
+    }
+    return title('night','지난밤 수면',context) + detail + quickPlan();
+  }
+
+  function railItem(label, minute, caption) {
+    return `<li><span class="step-name">${label}</span><time class="step-time num" datetime="2026-12-${13 + Math.floor(minute/1440)}T${clock(minute)}">${clock(minute)}</time><span class="step-date">${planDate(minute)}</span>${caption ? '<span class="step-date">' + caption + '</span>' : ''}</li>`;
+  }
+
+  function planContent() {
+    const plan = planFor(savedWake(),state.lead);
+    const scarce = state.scenario === 'scarce';
+    const denied = state.permission === 'blocked';
+    const active = ready();
+    const valid = weekFor().filter(Boolean);
+    return title('plan','오늘 밤 계획','12월 13일 밤 → 14일 기상') +
+      `<section class="surface plan-hero">
+        <div class="group-top"><h3>${scarce ? '기본 수면 목표' : '필요 수면'}</h3><span class="minor">${scarce ? '기록 부족 · 기본 예시' : '계획에 쓰는 예시 값'}</span></div>
+        <div class="big-value num" aria-label="${span(need())}">${digits(need())}</div>
+        <p class="short-copy">${scarce ? '수면 필요량을 제안할 기록이 부족해 기본 목표로 시간을 계산해요.' : '기상 목표에서 이 시간을 빼면 취침 시각이 나와요.'}</p>
+        <ol class="plan-rail" aria-label="오늘 밤 계획 순서">
+          ${railItem('준비 알림',plan.alert,active?'예약 예시':denied?'권한 꺼짐':'알림 꺼짐')}
+          ${railItem('취침 제안',plan.bed,'')}
+          ${railItem('기상 목표',plan.wake,'')}
+        </ol>
+        <div class="plan-mode"><button type="button" class="row-link" data-action="edit"><span><b>기상 목표 변경</b><small>${state.wakeMode === 'custom' ? '개인 설정' : '기본 예시'} · ${clock(plan.wake)} · ${span(state.lead)} 전 알림</small></span>${chevron}</button></div>
+        ${message ? `<p class="status">${message}</p>` : ''}
+      </section>
+      <section class="surface permission-status" aria-label="취침 준비 알림 설정">
+        <h3>취침 준비 알림</h3>
+        <button type="button" class="switch-hit" role="switch" aria-label="취침 준비 알림" aria-checked="${active}" data-action="toggle" ${denied ? 'disabled' : ''}><span class="switch-track" aria-hidden="true"></span></button>
+        <p class="short-copy">${denied ? 'iOS 알림 권한이 꺼져 있어요. 권한을 허용하면 계획 알림을 켤 수 있어요.' : active ? fullTime(plan.alert) + ' · 미리 알림 예약 예시' : '알림이 꺼져 있어요. 켜면 ' + fullTime(plan.alert) + '에 준비 알림이 와요.'}</p>
+        ${denied ? '<button type="button" class="inline-action" data-action="permission">알림 권한 보기</button>' : ''}
+      </section>
+      <details class="basis" id="ds-basis">
+        <summary>계획과 수면 기록</summary>
+        <dl><dt>최근 7일 수면</dt><dd>${valid.length}일 기록</dd>
+        <dt>최근 7일 평균</dt><dd>${valid.length > 1 ? span(average(valid)) : '기록 부족'}</dd>
+        <dt>수면 부채</dt><dd>${scarce ? '기록 부족' : span(debt()) + ' · 예시'}</dd>
+        <dt>필요 수면</dt><dd>${scarce ? '제안 없음' : span(need()) + ' · 예시 값'}</dd></dl>
+        <p class="explain">DUNE의 수면 부채는 최근 14일 평균에 못 미친 지난 7일의 시간을 합산해요. 회복 예상과 수면 질 예측은 별도로 읽어요. 필요 수면은 이 시안에서 정해 둔 예시 값이에요.</p>
+      </details>`;
+  }
+
+  function setSelection(index, focus = false) {
+    const segment = night[index];
+    const shade = get('shade');
+    const picker = get('pick');
+    if (!segment || !shade || !picker) return;
+    state.selection = index;
+    shade.style.setProperty('--left',pct(segment.start));
+    shade.style.setProperty('--width',pct(segment.duration));
+    get('plot').querySelectorAll('[data-segment]').forEach(mark => mark.classList.toggle('is-active',Number(mark.dataset.segment) === index));
+    picker.value = String(index);
+    const source = segment.stage === 'gap' ? '출처 · 수신된 샘플 없음' :
+      segment.stage === 'unspecified' ? '출처 · Apple 건강 · 단계가 없는 수면 샘플' : '출처 · Apple Watch 예시';
+    get('selected').innerHTML = `<span><b>${categories[segment.stage].label} · ${spokenRange(segment)}</b><small>${source}</small></span><span class="elapsed num">${span(segment.duration)}</span>`;
+    if (focus) picker.focus();
+  }
+
+  function render() {
+    const dependencies = {wellness:wellnessContent,night:nightContent,plan:planContent};
+    const basisOpen = get('basis')?.open;
+    [appearance.value,records.value,permission.value,product.dataset.tone] = [state.tone,state.scenario,state.permission,state.tone];
+    for (const route of routes) {
+      const view = get(route);
+      view.hidden = route !== state.route;
+      if (!view.hidden) view.innerHTML = dependencies[route]();
+      else view.replaceChildren();
+    }
+    if (state.route === 'night' && state.scenario === 'full') setSelection(state.selection);
+    if (state.route === 'plan' && basisOpen) get('basis').open = true;
+    const back = state.route === 'plan' ? state.planBack : 'wellness';
+    get('back').hidden = state.route === 'wellness';
+    get('back-label').textContent = routeNames[back];
+    get('back').setAttribute('aria-label',routeNames[back] + '으로 돌아가기');
+    root.querySelectorAll('[data-jump]').forEach(control => {
+      if (control.dataset.jump === state.route) control.setAttribute('aria-current','page');
+      else control.removeAttribute('aria-current');
+    });
+  }
+
+  function announce(text) {
+    get('announcement').textContent = text;
+  }
+
+  function visit(route, origin = '') {
+    if (state.route === route) return;
+    const previous = state.route;
+    if (route === 'plan') state.planBack = state.route === 'wellness' ? 'wellness' : 'night';
+    state.route = route;
+    message = '';
+    render();
+    announce(routeNames[route] + ' 화면');
+    if (origin === 'product') {
+      const focus = route === 'wellness' ? get('wellness').querySelector('[data-action=' + previous + ']') : get('back');
+      focus?.focus({preventScroll:true});
+      product.scrollIntoView({block:'nearest'});
+    }
+    remember();
+  }
+
+  function previewDraft() {
+    const custom = modeInputs[1].checked;
+    wakeInput.disabled = !custom;
+    const wake = custom ? wakeInput.value : defaultWake;
+    if (!validTime(wake)) {
+      get('draft').textContent = '개인 기상 시각을 입력해 주세요.';
+      return;
+    }
+    const draft = planFor(wake,Number(leadInput.value));
+    get('draft').textContent = '취침 ' + fullTime(draft.bed) + ' · 준비 알림 ' + fullTime(draft.alert);
+  }
+
+  function openEditor(control) {
+    editorOpener = control;
+    modeInputs[0].checked = state.wakeMode === 'default';
+    modeInputs[1].checked = state.wakeMode === 'custom';
+    wakeInput.value = state.customWake;
+    leadInput.value = String(state.lead);
+    previewDraft();
+    editor.showModal();
+  }
+
+  function setPermission(next) {
+    state.permission = next;
+    if (next === 'blocked') state.enabled = false;
+    message = '';
+    render();
+    announce(next === 'blocked' ? '알림 권한이 꺼져 있어요.' : '알림 권한 허용. 준비 알림을 켤 수 있어요.');
+    remember();
+  }
+
+  root.addEventListener('click', event => {
+    const jump = event.target.closest('[data-jump]');
+    if (jump) { visit(jump.dataset.jump); return; }
+    if (event.target.closest('#ds-back')) {
+      visit(state.route === 'plan' ? state.planBack : 'wellness','product');
+      return;
+    }
+    const mark = event.target.closest('[data-segment]');
+    const plot = event.target.closest('#ds-plot');
+    if (plot) {
+      const box = plot.getBoundingClientRect();
+      const position = (event.clientX-box.left)/box.width*totalWindow;
+      const index = mark ? Number(mark.dataset.segment) : night.findIndex(segment => position >= segment.start && position < segment.end);
+      if (index >= 0) {setSelection(index);remember();}
+      return;
+    }
+    const control = event.target.closest('[data-action]');
+    if (!control) return;
+    const action = control.dataset.action;
+    if (action === 'night' || action === 'plan') visit(action,'product');
+    if (action === 'edit') openEditor(control);
+    if (action === 'close') editor.close();
+    if (action === 'longest') {setSelection(defaultSelection,true);remember();}
+    if (action === 'permission') {
+      permission.focus();
+      permission.scrollIntoView({block:'nearest'});
+      announce('시안에서 iOS 알림 권한을 변경할 수 있어요.');
+    }
+    if (action === 'toggle' && state.permission === 'allowed') {
+      state.enabled = !state.enabled;
+      message = state.enabled ? '준비 알림을 켰어요 · 예약 예시' : '준비 알림을 끄고 예약을 취소했어요.';
+      render();
+      get('plan').querySelector('[data-action="toggle"]').focus({preventScroll:true});
+      announce(message);
+      remember();
+    }
+  });
+
+  root.addEventListener('change', event => {
+    const target = event.target;
+    if (target === appearance) {state.tone = target.value; product.dataset.tone = state.tone; remember();}
+    if (target === records) {
+      state.scenario = target.value;
+      state.selection = defaultSelection;
+      message = '';
+      render();
+      announce(target.selectedOptions[0].textContent + ' 상태');
+      remember();
+    }
+    if (target === permission) setPermission(target.value);
+    if (target === get('pick')) {setSelection(Number(target.value));remember();}
+  });
+  editor.addEventListener('input',previewDraft);
+  editor.addEventListener('change',previewDraft);
+  editor.addEventListener('close',() => {if (editorOpener?.isConnected) editorOpener.focus({preventScroll:true});});
+  get('edit-form').addEventListener('submit',event => {
+    event.preventDefault();
+    state.wakeMode = modeInputs[1].checked ? 'custom' : 'default';
+    if (validTime(wakeInput.value)) state.customWake = wakeInput.value;
+    state.lead = Number(leadInput.value);
+    message = ready() ? '계획과 준비 알림 시간을 갱신했어요.' : '새 기상 목표를 계획에 반영했어요.';
+    editor.close();
+    render();
+    get('plan').querySelector('[data-action="edit"]').focus({preventScroll:true});
+    announce(message);
+    remember();
+  });
+
+  hydrate(window.openai?.widgetState);
+  render();
+  window.addEventListener('openai:set_globals',event => {
+    if (event.detail?.globals?.widgetState && !editor.open) {
+      const prior = JSON.stringify(state);
+      hydrate(event.detail.globals.widgetState);
+      if (JSON.stringify(state) !== prior) render();
+    }
+  });
+})();
+</script>
+</body>
+</html>

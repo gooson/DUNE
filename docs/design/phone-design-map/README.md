@@ -91,6 +91,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-12-13 [지난밤 수면과 오늘 밤 계획 실제 화면 28장](actual/nightly-sleep-flow-2026-12-13/index.html)을 등록했다. iPhone, iPad, Duo 접힘·펼침에서 H01·H17–H19의 진입, 구간 선택, 계획 편집과 저장을 확인했다. Duo 펼침 화면은 테스트 체크포인트에 맞춰 활성 내부 패널에서 직접 캡처했다.
+
 2026-12-12 [W27·W28 운동 이미지 공유 · iPhone·iPad·Duo 접힘·펼침 실제 화면 41장](actual/workout-share-editions-2026-12-12/index.html)을 등록했다. 합성 기록으로 설정과 공개 범위 변경을 확인했다.
 
 2026-12-12 [오늘 운동량 실제 화면 19장](actual/today-workout-load-2026-12-12/index.html)을 등록했다. 일반 iPhone·iPad·Duo 접힘·펼침에서 A01 요약, A22 권장 범위와 근거, A23 운동별 기여 및 Activity로 복귀를 확인했다. 일반 iPhone에서는 기준선 부족, 운동 강도 누락, 0건, 부분 합계, 조회 실패 및 붉은 항적 다크의 한국어 최대 글씨도 확인했다. Duo는 실행 전후 외부 LCD와 내부 LCD-1의 활성 상태를 확인했다.

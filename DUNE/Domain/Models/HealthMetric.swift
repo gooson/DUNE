@@ -42,6 +42,22 @@ struct SleepStage: Sendable {
     let duration: TimeInterval
     let startDate: Date
     let endDate: Date
+    /// The HealthKit source whose interval was retained after deduplication.
+    let sourceName: String?
+
+    init(
+        stage: Stage,
+        duration: TimeInterval,
+        startDate: Date,
+        endDate: Date,
+        sourceName: String? = nil
+    ) {
+        self.stage = stage
+        self.duration = duration
+        self.startDate = startDate
+        self.endDate = endDate
+        self.sourceName = sourceName
+    }
 
     enum Stage: String, Sendable {
         case awake
