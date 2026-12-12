@@ -20592,19 +20592,19 @@
         }
       }
     },
-    "DUNE uses 40% and 60% of heart rate reserve. Without a heart rate reading, a stair or running minute counts once, or twice for runs at 130–300 steps per minute." : {
+    "DUNE uses %@ and %@ of heart rate reserve. Without a heart rate reading, a stair or running minute counts once, or twice for runs at 130–300 steps per minute." : {
       "extractionState" : "manual",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "予備心拍数の40%以上を中強度、60%以上を高強度とします。心拍記録のない階段運動とランニングは等倍で、毎分130〜300歩のランニングは2倍で数えます。"
+            "value" : "予備心拍数の%@以上を中強度、%@以上を高強度とします。心拍記録のない階段運動とランニングは等倍で、毎分130〜300歩のランニングは2倍で数えます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "예비 심박수의 40%부터 중강도, 60%부터 고강도로 봅니다. 심박 기록이 없는 계단 운동과 러닝은 1분씩, 그중 분당 130~300보로 달린 시간은 2배로 계산합니다."
+            "value" : "예비 심박수의 %@부터 중강도, %@부터 고강도로 봅니다. 심박 기록이 없는 계단 운동과 러닝은 1분씩, 그중 분당 130~300보로 달린 시간은 2배로 계산합니다."
           }
         }
       }

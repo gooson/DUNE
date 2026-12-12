@@ -432,7 +432,7 @@ private struct BodyAgeMethodView: View {
                                 Text(metric.explanation)
                                     .accessibilityIdentifier("wellness-body-age-rule-\(metric)")
                                 if metric == .zones {
-                                    Text("DUNE uses 40% and 60% of heart rate reserve. Without a heart rate reading, a stair or running minute counts once, or twice for runs at 130–300 steps per minute.")
+                                    Text("DUNE uses \(0.4.formatted(.percent)) and \(0.6.formatted(.percent)) of heart rate reserve. Without a heart rate reading, a stair or running minute counts once, or twice for runs at 130–300 steps per minute.")
                                     Text("DUNE counts strength sessions separately. Daily step totals and peak VO₂ max do not change the estimate.")
                                 }
                             }
