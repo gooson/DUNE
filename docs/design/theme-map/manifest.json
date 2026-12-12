@@ -1169,6 +1169,17 @@
       }
     },
     {
+      "id": "gym-equipment-ftms-proposal",
+      "name": "운동 기구 연결 원본 시안",
+      "title": "GymKit과 Bluetooth FTMS",
+      "file": "dune-gym-equipment-ftms-proposal.html",
+      "detail": "기구 검색·연결·끊김·재연결과 GymKit 기록 대기·층수 보충을 비교한다.",
+      "implementation": {
+        "layout": "../layout-map/gym-equipment-proposal.md",
+        "status": "proposal"
+      }
+    },
+    {
       "id": "watch-incline-compact",
       "name": "Watch 운동 중 경사도",
       "title": "실내 달리기 거리 화면 · 경사도와 심박 존 한 화면 배치",
