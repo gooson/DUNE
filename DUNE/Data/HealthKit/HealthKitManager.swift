@@ -252,6 +252,10 @@ actor HealthKitManager: HealthKitManaging {
         return accessWindow.limitedStartDate(for: type.identifier)
     }
 
+    func limitedWorkoutReadStartDate() -> Date? {
+        limitedReadStartDate(for: HKObjectType.workoutType())
+    }
+
     func pointSampleQueryStart(for type: HKObjectType, intendedStart: Date) -> Date {
         accessWindow.pointSampleQueryStart(for: type.identifier, intendedStart: intendedStart)
     }

@@ -1079,3 +1079,39 @@ struct ActivityViewModelTests {
         )
     }
 }
+
+extension ActivityViewModelTests {
+    @Test
+    func workoutLoadUsesOneContributionPerLinkedRecordAndKeepsTheBetterEvidence() throws {
+        let now = Date()
+        let linked = ExerciseRecord(
+            date: now, exerciseType: "Walking", duration: 1200,
+            healthKitWorkoutID: "linked", rpe: 8
+        )
+        let legacy = ExerciseRecord(date: now, exerciseType: "Running", duration: 1500, rpe: 7)
+        let local = ExerciseRecord(date: now, exerciseType: "Walking", duration: 1800, rpe: 5)
+        let removed = ExerciseRecord(
+            date: now, exerciseType: "Walking", duration: 600,
+            healthKitWorkoutID: "removed", rpe: 5
+        )
+        let summaries: [WorkoutSummary] = [
+            .init(id: "linked", type: "Walking", activityType: .walking,
+                  duration: 1200, calories: nil, distance: nil, date: now, heartRateAvg: 155),
+            .init(id: "running", type: "Running", activityType: .running,
+                  duration: 1500, calories: nil, distance: nil, date: now, isFromThisApp: true),
+            .init(id: "removed", type: "Walking", activityType: .walking,
+                  duration: 600, calories: nil, distance: nil, date: now, heartRateAvg: 155)
+        ]
+
+        let inputs = ActivityViewModel().dailyLoadInputs(
+            records: [linked, legacy, local, removed], healthWorkouts: summaries + [summaries[0]],
+            tombstones: ["removed"]
+        )
+        let measured = try #require(inputs.first { $0.id == "linked" })
+        let mirroredRunning = try #require(inputs.first { $0.id == "running" })
+        #expect(inputs.count == 3)
+        #expect(DailyWorkoutLoadService.contribution(measured).source == .averageHeartRate)
+        #expect(DailyWorkoutLoadService.contribution(mirroredRunning).load == 17.5)
+        #expect(inputs.contains { $0.id == "record-\(local.id.uuidString)" })
+    }
+}

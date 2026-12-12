@@ -151,6 +151,8 @@ struct WorkoutSummary: Identifiable, Codable, Sendable {
     let heartRateAvg: Double?
     let heartRateMax: Double?
     let heartRateMin: Double?
+    let heartRateZoneSeconds: [TimeInterval]?
+    let endedAt: Date?
     let averagePace: Double?        // seconds per kilometer (running/walking)
     let averageSpeed: Double?       // meters per second (cycling etc.)
     let elevationAscended: Double?  // meters
@@ -176,6 +178,7 @@ struct WorkoutSummary: Identifiable, Codable, Sendable {
         isFromThisApp: Bool = false,
         strengthArchive: WorkoutStrengthArchive? = nil,
         heartRateAvg: Double? = nil, heartRateMax: Double? = nil, heartRateMin: Double? = nil,
+        heartRateZoneSeconds: [TimeInterval]? = nil, endedAt: Date? = nil,
         averagePace: Double? = nil, averageSpeed: Double? = nil,
         elevationAscended: Double? = nil,
         treadmillIncline: TreadmillIncline? = nil,
@@ -201,6 +204,8 @@ struct WorkoutSummary: Identifiable, Codable, Sendable {
         self.heartRateAvg = heartRateAvg
         self.heartRateMax = heartRateMax
         self.heartRateMin = heartRateMin
+        self.heartRateZoneSeconds = heartRateZoneSeconds
+        self.endedAt = endedAt
         self.averagePace = averagePace
         self.averageSpeed = averageSpeed
         self.elevationAscended = elevationAscended

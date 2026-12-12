@@ -29,6 +29,7 @@ enum DailyWorkoutLoadService {
         var zoneSeconds: [TimeInterval]? = nil
         var averageHeartRate: Double? = nil
         var effort: Double? = nil
+        var endedAt: Date? = nil
     }
 
     struct Contribution: Identifiable, Sendable {
@@ -86,7 +87,10 @@ enum DailyWorkoutLoadService {
     ) -> Snapshot {
         let today = calendar.startOfDay(for: reference)
         let start = historyStart(reference: reference, calendar: calendar)
-        let available = workouts.filter { start <= $0.startedAt && $0.startedAt <= reference }
+        let available = workouts.filter { workout in
+            start <= workout.startedAt && workout.startedAt <= reference
+                && (workout.endedAt.map { end in workout.startedAt <= end && end <= reference } ?? true)
+        }
         let daily = Dictionary(grouping: available) { calendar.startOfDay(for: $0.startedAt) }
         let contributions = (daily[today] ?? []).sorted {
             if $0.startedAt == $1.startedAt { return $0.id < $1.id }

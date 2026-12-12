@@ -237,6 +237,10 @@ struct WorkoutQueryService: WorkoutQuerying, Sendable {
             heartRateAvg: hrAvg,
             heartRateMax: hrMax,
             heartRateMin: hrMin,
+            heartRateZoneSeconds: workout.zoneGroup(for: HKQuantityType(.heartRate)).map {
+                WorkoutZoneDistribution(group: $0).zones.map(\.durationSeconds)
+            },
+            endedAt: workout.endDate,
             averagePace: paceAndSpeed.pace,
             averageSpeed: paceAndSpeed.speed,
             elevationAscended: elevation,
