@@ -64,12 +64,14 @@ struct ExerciseStartView: View {
                 }
             }
             .navigationDestination(isPresented: $showSession) {
-                WorkoutSessionView(
-                    exercise: exercise,
-                    defaultSetCount: templateEntry?.defaultSets,
-                    templateEntry: templateEntry,
-                    onRecordSaved: onRecordSaved
-                )
+                WorkoutHealthAccessGate(workoutName: exercise.localizedName) {
+                    WorkoutSessionView(
+                        exercise: exercise,
+                        defaultSetCount: templateEntry?.defaultSets,
+                        templateEntry: templateEntry,
+                        onRecordSaved: onRecordSaved
+                    )
+                }
             }
         }
     }

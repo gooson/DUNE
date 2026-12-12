@@ -89,7 +89,9 @@ struct ExerciseView: View {
                 )
             }
             .navigationDestination(item: $compoundConfig) { config in
-                CompoundWorkoutView(config: config)
+                WorkoutHealthAccessGate(workoutName: String(localized: "Compound Workout")) {
+                    CompoundWorkoutView(config: config)
+                }
             }
             .task {
                 completionCoordinator.retry()

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>첫 운동 · Apple 건강 실제 앱 화면</title>
+<style>
+  body { margin: 0; background: #101819; color: #f5f2eb; font: 16px/1.55 -apple-system, sans-serif; }
+  main { max-width: 74rem; margin: auto; padding: 1.5rem; }
+  a { color: #efca9f; }
+  .screens { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.25rem; }
+  figure { margin: 0; }
+  img { display: block; max-width: min(100%, 24rem); height: auto; }
+  figcaption { margin: .5rem 0; }
+</style>
+</head>
+<body><main>
+<h1>첫 운동과 Apple 건강</h1>
+<p>2026-12-12 · 전용 시뮬레이터에서 합성 데이터로 캡처한 DUNE 화면.</p>
+<h2>iPhone 18 Pro · iOS 27.2</h2>
+<div class="screens">
+  <figure><a href="W23-iphone-cardio-connection.png"><img src="W23-iphone-cardio-connection.png" alt="러닝 모드를 선택한 직후 Apple 건강 연결과 연결 없이 시작이 표시된 화면" width="1206" height="2622"></a><figcaption>W23 · 실내 러닝을 시작하기 전 연결 선택</figcaption></figure>
+  <figure><a href="W05-iphone-strength-connection.png"><img src="W05-iphone-strength-connection.png" alt="근력 운동 시작 전 연결 제안" width="1206" height="2622"></a><figcaption>근력 운동 시작 전 연결 제안</figcaption></figure>
+  <figure><a href="W05-iphone-strength-confirmed.png"><img src="W05-iphone-strength-confirmed.png" alt="권한 화면에서 돌아온 뒤 명시적으로 시작" width="1206" height="2622"></a><figcaption>권한 화면에서 돌아온 뒤 명시적으로 시작</figcaption></figure>
+  <figure><a href="W05-iphone-strength-local-only.png"><img src="W05-iphone-strength-local-only.png" alt="운동 쓰기 권한이 없을 때 DUNE에 기록" width="1206" height="2622"></a><figcaption>운동 쓰기 권한이 없을 때 DUNE에 기록</figcaption></figure>
+  <figure><a href="W06-iphone-strength-skipped.png"><img src="W06-iphone-strength-skipped.png" alt="연결을 건너뛴 뒤 근력 운동 세션" width="1206" height="2622"></a><figcaption>연결을 건너뛴 뒤 근력 운동 세션</figcaption></figure>
+  <figure><a href="A01-iphone-connect.png"><img src="A01-iphone-connect.png" alt="준비도 카드의 연결 선택" width="1206" height="2622"></a><figcaption>준비도 카드의 연결 선택</figcaption></figure>
+  <figure><a href="A01-iphone-record-progress.png"><img src="A01-iphone-record-progress.png" alt="심박변이도 3일, 안정 시 심박수 5일과 수면 1회 안내" width="1206" height="2622"></a><figcaption>심박변이도 3일, 안정 시 심박수 5일과 수면 1회 안내</figcaption></figure>
+  <figure><a href="A01-iphone-no-workout.png"><img src="A01-iphone-no-workout.png" alt="심박 기록은 있으나 수면과 운동 기록이 필요한 상태" width="1206" height="2622"></a><figcaption>심박 기록은 있으나 수면과 운동 기록이 필요한 상태</figcaption></figure></div>
+<p>W23 출처는 <code>WorkoutHealthAccessUITests/testCardioWorkoutShowsOfferAfterModeSelection</code> 통과 첨부와 앱 커밋 <code>bbe9e3e74</code>입니다. 연결 결과는 테스트에서 주입합니다.</p>
+<p>A01과 W05·W06은 앱 커밋 <code>d2da88a35</code>의 iPhone 재검사 5건에서 캡처했습니다. XCTest는 합성 권한 응답으로 허용·거부 후 DUNE의 동작을 확인합니다. A01 연결 선택 화면 상단의 HealthKit 경고는 시뮬레이터의 조회 상태입니다.</p>
+<h2>iPad Pro 13형 (M5) · iPadOS 27.2</h2>
+<div class="screens">
+  <figure><a href="A01-ipad-record-progress.png"><img src="A01-ipad-record-progress.png" alt="iPad의 심박변이도 3일과 안정 시 심박수 5일 진행 상태, 수면 안내" width="2064" height="2752"></a><figcaption>A01 · 준비도 기록 진행</figcaption></figure>
+  <figure><a href="A01-ipad-no-workout.png"><img src="A01-ipad-no-workout.png" alt="iPad 준비도에 수면과 운동 기록이 필요한 상태" width="2064" height="2752"></a><figcaption>A01 · 수면과 운동 기록 필요</figcaption></figure>
+  <figure><a href="W05-ipad-strength-connection.png"><img src="W05-ipad-strength-connection.png" alt="iPad에서 근력 운동 시작 전 Apple 건강 연결 제안" width="2064" height="2752"></a><figcaption>W05 · 근력 운동 시작 전 연결 선택</figcaption></figure>
+  <figure><a href="W06-ipad-strength-skipped.png"><img src="W06-ipad-strength-skipped.png" alt="iPad에서 Apple 건강 연결을 건너뛴 뒤 시작한 운동" width="2064" height="2752"></a><figcaption>W06 · 연결 없이 시작한 운동</figcaption></figure>
+</div>
+<p>출처는 앱 커밋 <code>24a28237c</code>에서 통과한 <code>ActivityFlowUITests/testReadinessEvidenceStatesCapturePartialAndEmpty</code>와 <code>WorkoutHealthAccessUITests/testStrengthWorkoutCanStartWithoutConnecting</code>의 XCTest 첨부입니다.</p>
+<h2>Apple Watch Series 12 (46mm) · watchOS 27.2</h2>
+<div class="screens">
+  <figure><a href="P04-watch-stair-start.png"><img src="P04-watch-stair-start.png" alt="Watch에서 계단 운동 레벨과 실내 시작 버튼" width="416" height="496"></a><figcaption>P04 · Watch에서 운동 시작</figcaption></figure>
+  <figure><a href="C14-watch-running-active.png"><img src="C14-watch-running-active.png" alt="Watch에서 진행 중인 러닝의 거리와 심박수" width="416" height="496"></a><figcaption>C14 · 진행 중인 러닝</figcaption></figure>
+  <figure><a href="F07-watch-stair-summary.png"><img src="F07-watch-stair-summary.png" alt="Watch에서 운동 완료와 저장됨이 표시되는 계단 운동 요약" width="416" height="496"></a><figcaption>F07 · 종료 후 계단 운동 요약</figcaption></figure>
+  <figure><a href="S09-watch-strength-rest.png"><img src="S09-watch-strength-rest.png" alt="Watch에서 근력 운동 첫 세트 후 휴식 타이머" width="416" height="496"></a><figcaption>S09 · 근력 운동 세트 후 휴식</figcaption></figure>
+</div>
+<p>출처는 <code>24a28237c</code>에서 통과한 Watch XCTest 3건입니다. 계단 운동의 시작과 종료, 실내 달리기 시작과 일시 정지, 근력 운동 시작과 세트 후 휴식을 확인했습니다. Watch 시뮬레이터는 앱 자체의 운동 흐름을 실행하며 시스템의 HealthKit 권한 시트는 생략합니다.</p>
+<h2>iPhone Duo · iOS 27.2</h2>
+<h3>접힘 · LCD</h3>
+<div class="screens">
+  <figure><a href="A01-duo-folded-record-progress.png"><img src="A01-duo-folded-record-progress.png" alt="Duo 접힘 · 준비도 기록 진행" width="1398" height="2034"></a><figcaption>A01 · 준비도 기록 진행</figcaption></figure>
+  <figure><a href="A01-duo-folded-no-workout.png"><img src="A01-duo-folded-no-workout.png" alt="Duo 접힘 · 수면과 운동 기록 필요" width="1398" height="2034"></a><figcaption>A01 · 수면과 운동 기록 필요</figcaption></figure>
+  <figure><a href="W05-duo-folded-strength-connection.png"><img src="W05-duo-folded-strength-connection.png" alt="Duo 접힘 · 근력 운동 시작 전 연결 선택" width="1398" height="2034"></a><figcaption>W05 · 근력 운동 시작 전 연결 선택</figcaption></figure>
+  <figure><a href="W06-duo-folded-strength-skipped.png"><img src="W06-duo-folded-strength-skipped.png" alt="Duo 접힘 · 연결 없이 시작한 운동" width="1398" height="2034"></a><figcaption>W06 · 연결 없이 시작한 운동</figcaption></figure>
+</div>
+<h3>펼침 · LCD-1</h3>
+<div class="screens">
+  <figure><a href="A01-duo-unfolded-record-progress.png"><img src="A01-duo-unfolded-record-progress.png" alt="Duo 펼침 · 준비도 기록 진행" width="2853" height="2007"></a><figcaption>A01 · 준비도 기록 진행</figcaption></figure>
+  <figure><a href="A01-duo-unfolded-no-workout.png"><img src="A01-duo-unfolded-no-workout.png" alt="Duo 펼침 · 수면과 운동 기록 필요" width="2853" height="2007"></a><figcaption>A01 · 수면과 운동 기록 필요</figcaption></figure>
+  <figure><a href="W05-duo-unfolded-strength-connection.png"><img src="W05-duo-unfolded-strength-connection.png" alt="Duo 펼침 · 근력 운동 시작 전 연결 선택" width="2853" height="2007"></a><figcaption>W05 · 근력 운동 시작 전 연결 선택</figcaption></figure>
+  <figure><a href="W06-duo-unfolded-strength-skipped.png"><img src="W06-duo-unfolded-strength-skipped.png" alt="Duo 펼침 · 연결 없이 시작한 운동" width="2853" height="2007"></a><figcaption>W06 · 연결 없이 시작한 운동</figcaption></figure>
+</div>
+<p>접힘은 앱 커밋 <code>24a28237c</code>의 XCTest 2건에서 외부 LCD를 확인했습니다. 펼침은 최신 main 통합 앱 커밋 <code>b0788bfe1</code>의 XCTest 2건을 실행하며 내부 LCD-1에서 직접 캡처했습니다. 각 실행 전후에 활성 화면을 확인했습니다.</p>
+<p>T03·T10·W16·W21의 새 캡처는 이 갤러리에 포함되어 있지 않습니다.</p>
+</main></body>
+</html>

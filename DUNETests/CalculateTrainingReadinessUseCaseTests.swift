@@ -76,6 +76,33 @@ struct CalculateTrainingReadinessUseCaseTests {
         )
     }
 
+    @Test("One recent sleep record satisfies the sleep requirement")
+    func oneRecentSleepRecordSatisfiesRequirement() {
+        let input = makeDefaultInput(sleepDaysAgo: 7)
+        let progress = sut.evaluate(input: input).progress
+
+        #expect(progress.hasRecentSleep)
+        #expect(!progress.needsHeartRateBaseline)
+        #expect(progress.hasWorkout)
+        #expect(sut.execute(input: input) != nil)
+    }
+
+    @Test("Each heart metric counts its own valid days")
+    func recordedHeartDaysAreCountedIndependently() {
+        let input = makeDefaultInput(
+            hrvValues: [60, 55, .infinity, 0, 51, 500],
+            rhrBaseline: [61, 62, 60, 0, .infinity],
+            sleepDaysAgo: 8
+        )
+        let progress = sut.evaluate(input: input).progress
+
+        #expect(progress.hrvDays == 4)
+        #expect(progress.restingHeartRateDays == 3)
+        #expect(progress.needsHeartRateBaseline)
+        #expect(!progress.hasRecentSleep)
+        #expect(sut.execute(input: input) == nil)
+    }
+
     // MARK: - Basic Execution
 
     @Test("Returns valid score with sufficient data")

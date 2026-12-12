@@ -19,6 +19,7 @@ final class ActivityViewModel {
     var todayExercise: HealthMetric?
     var todaySteps: HealthMetric?
     var trainingLoadData: [TrainingLoadDataPoint] = []
+    private(set) var dailyWorkoutLoad: DailyWorkoutLoadService.Snapshot?
     var isLoading = false
     var errorMessage: String?
     private(set) var isMirroredReadOnlyMode = false
@@ -27,10 +28,8 @@ final class ActivityViewModel {
     private(set) var recommendationContext: WorkoutRecommendationContext
 
     // New data for redesigned Activity tab
-    enum ReadinessEvidenceState { case sufficient, partial, none }
     var trainingReadiness: TrainingReadiness?
-    private(set) var readinessEvidenceState: ReadinessEvidenceState = .none
-    private(set) var readinessAvailableSources: [String] = []
+    private(set) var readinessRecordProgress: CalculateTrainingReadinessUseCase.RecordProgress?
     private(set) var readinessHistory: [WeeklyHeroTrendPoint] = []
     private(set) var readinessSleepAvailable = false
     private(set) var readinessRecoveryAvailable = false
@@ -124,6 +123,8 @@ final class ActivityViewModel {
     private var healthKitOnlySnapshots: [ExerciseRecordSnapshot] = []
     private var exerciseMixWorkouts: [WorkoutSummary] = []
     private var exerciseMixSourceDidFail = false
+    private var dailyLoadWorkoutSource: ExerciseMixWorkoutResult?
+    private var dailyLoadRecovery: DailyWorkoutLoadService.Recovery?
     private var weeklyReportRequestID = 0
     @ObservationIgnored
     private var localizedExerciseNameLookup: [String: String] = [:]
@@ -547,6 +548,7 @@ final class ActivityViewModel {
         workoutStreak = WorkoutStreakService.calculate(from: streakEntries + hkStreakEntries)
 
         rebuildExerciseMix()
+        rebuildDailyWorkoutLoad()
 
         // Weekly Stats
         rebuildWeeklyStats()
@@ -753,8 +755,9 @@ final class ActivityViewModel {
         ]
     }
 
-    func loadActivityData(records: [ExerciseRecord] = []) async {
+    func loadActivityData(records: [ExerciseRecord] = [], canReadHealth: Bool = true) async {
         let sourceReadStartedAt = Date()
+        let sourceCalendar = Calendar.current
         let requestID = beginLoadRequest()
         isLoading = true
         errorMessage = nil
@@ -770,31 +773,42 @@ final class ActivityViewModel {
         // hide a newer in-flight refresh.
         defer { finishLoadRequest(requestID) }
 
+        let supportsHealthKit = healthKitManager.isAvailable
+        let canFetchSharedSnapshot = canReadHealth || !supportsHealthKit
         #if DEBUG
-        // Keep the recorded-volume UI regression independent of device HealthKit data.
-        let healthKitAvailable = healthKitManager.isAvailable
-            && UITestSeedScenario.current() != .fatigueRegression
+        // Keep seeded readiness and recorded-volume fixtures independent of device HealthKit data.
+        let usesReadinessProgressFixture = ProcessInfo.processInfo.arguments.contains("--ui-readiness-record-progress")
+        let canQueryHealthKit = supportsHealthKit && canReadHealth
+            && UITestSeedScenario.current() != .fatigueRegression && !usesReadinessProgressFixture
         #else
-        let healthKitAvailable = healthKitManager.isAvailable
+        let canQueryHealthKit = supportsHealthKit && canReadHealth
         #endif
-        isMirroredReadOnlyMode = !healthKitAvailable
-        async let sharedSnapshotTask: SharedHealthSnapshot? = sharedHealthDataService?.fetchSnapshot()
+        isMirroredReadOnlyMode = !supportsHealthKit
+        async let sharedSnapshotTask: SharedHealthSnapshot? = canFetchSharedSnapshot
+            ? sharedHealthDataService?.fetchSnapshot()
+            : nil
 
         // Independent queries start immediately while the shared snapshot resolves.
-        async let exerciseTask = safeExerciseFetch(canQueryHealthKit: healthKitAvailable)
-        async let stepsTask = safeStepsFetch(canQueryHealthKit: healthKitAvailable)
-        async let workoutsTask = safeWorkoutsFetch(canQueryHealthKit: healthKitAvailable)
-        async let mixWorkoutsTask = safeExerciseMixWorkoutsFetch(canQueryHealthKit: healthKitAvailable)
+        async let exerciseTask = safeExerciseFetch(canQueryHealthKit: canQueryHealthKit)
+        async let stepsTask = safeStepsFetch(canQueryHealthKit: canQueryHealthKit)
+        async let workoutsTask = safeWorkoutsFetch(canQueryHealthKit: canQueryHealthKit)
+        async let mixWorkoutsTask = safeExerciseMixWorkoutsFetch(
+            canQueryHealthKit: canQueryHealthKit, reference: sourceReadStartedAt, calendar: sourceCalendar
+        )
         let sharedSnapshot = await sharedSnapshotTask
-        async let sleepTask = safeSleepFetch(snapshot: sharedSnapshot, canQueryHealthKit: healthKitAvailable)
-        async let readinessTask = safeReadinessFetch(snapshot: sharedSnapshot, canQueryHealthKit: healthKitAvailable)
-        async let sleepDailyTask = safeSleepDailyFetch(snapshot: sharedSnapshot, canQueryHealthKit: healthKitAvailable)
+        async let sleepTask = safeSleepFetch(snapshot: sharedSnapshot, canQueryHealthKit: canQueryHealthKit)
+        async let readinessTask = safeReadinessFetch(snapshot: sharedSnapshot, canQueryHealthKit: canQueryHealthKit)
+        async let sleepDailyTask = safeSleepDailyFetch(snapshot: sharedSnapshot, canQueryHealthKit: canQueryHealthKit)
         let mixWorkoutsResult = await mixWorkoutsTask
+        let mixStart = sourceCalendar.date(
+            byAdding: .day, value: -27, to: sourceCalendar.startOfDay(for: sourceReadStartedAt)
+        ).map { sourceCalendar.startOfDay(for: $0) } ?? sourceReadStartedAt
+        let mixWorkouts = mixWorkoutsResult.workouts.filter { $0.date >= mixStart }
         async let trainingLoadTask = safeTrainingLoadFetch(
             snapshot: sharedSnapshot,
-            workouts: mixWorkoutsResult.workouts,
+            workouts: mixWorkouts,
             workoutFetchFailed: mixWorkoutsResult.didFail,
-            canQueryHealthKit: healthKitAvailable
+            canQueryHealthKit: canQueryHealthKit
         )
 
         let (exerciseResult, stepsResult, workoutsResult, loadResult, sleepOutcome, readinessResult, sleepDailyResult) = await (
@@ -809,7 +823,8 @@ final class ActivityViewModel {
         weeklySteps = stepsResult.weeklyData
         todaySteps = stepsResult.todayMetric
         recentWorkouts = workoutsResult
-        exerciseMixWorkouts = mixWorkoutsResult.workouts
+        exerciseMixWorkouts = mixWorkouts
+        dailyLoadWorkoutSource = mixWorkoutsResult
         exerciseMixSourceDidFail = mixWorkoutsResult.didFail
         #if DEBUG
         let scenario = UITestSeedScenario.current()
@@ -849,7 +864,7 @@ final class ActivityViewModel {
         )
 
         // Report partial failures (Correction #25)
-        if healthKitAvailable {
+        if canQueryHealthKit {
             let failedCount = [
                 exerciseResult.weeklyData.isEmpty && exerciseResult.todayMetric == nil,
                 stepsResult.weeklyData.isEmpty && stepsResult.todayMetric == nil,
@@ -880,25 +895,23 @@ final class ActivityViewModel {
             sleep: readinessSleep,
             fatigueStates: fatigueStates
         )
-        trainingReadiness = readinessUseCase.execute(input: readinessInput)
-        let hasValidHRV = readinessResult.hrvSamples.contains { $0.value > 0 && $0.value <= 500 && $0.value.isFinite }
-        let hasValidRHR = readinessResult.restingHeartRate.map { (20...300).contains($0.value) && $0.value.isFinite } ?? false
-        let hasValidSleep = readinessSleep.map { $0.totalSleepMinutes > 0 && $0.totalSleepMinutes <= 1440 } ?? false
-        let hasRecovery = fatigueStates.contains { $0.lastTrainedDate != nil }
-        readinessAvailableSources = [
-            hasValidHRV ? String(localized: "HRV") : nil,
-            hasValidRHR ? String(localized: "Resting Heart Rate") : nil,
-            hasValidSleep ? String(localized: "Sleep") : nil,
-            hasRecovery ? String(localized: "Recovery") : nil
-        ].compactMap { $0 }
-        if trainingReadiness != nil {
-            readinessEvidenceState = .sufficient
-        } else {
-            readinessEvidenceState = readinessAvailableSources.isEmpty ? .none : .partial
+        let readinessEvaluation = readinessUseCase.evaluate(input: readinessInput)
+        let hasConclusiveReadiness = readinessResult.isConclusive && sleepOutcome.isConclusive
+        trainingReadiness = readinessEvaluation.readiness
+        readinessRecordProgress = hasConclusiveReadiness ? readinessEvaluation.progress : nil
+        readinessSleepAvailable = readinessEvaluation.progress.hasRecentSleep
+        readinessRecoveryAvailable = readinessEvaluation.progress.hasWorkout
+        if trainingReadiness != nil || hasConclusiveReadiness {
+            WidgetDataWriter.writeReadinessScore(trainingReadiness, sourceReadStartedAt: sourceReadStartedAt)
         }
-        readinessSleepAvailable = hasValidSleep
-        readinessRecoveryAvailable = hasRecovery
-        WidgetDataWriter.writeReadinessScore(trainingReadiness, sourceReadStartedAt: sourceReadStartedAt)
+        dailyLoadRecovery = nil
+        if let readiness = trainingReadiness, let readinessSleep,
+           readiness.measurementDates != nil, !readiness.isCalibrating, readinessEvaluation.progress.hasRecentSleep {
+            dailyLoadRecovery = .init(
+                score: readiness.score, evaluatedAt: readiness.evaluationDate,
+                sleepMinutes: readinessSleep.totalSleepMinutes, sleepDate: readinessSleep.date
+            )
+        }
 
         // Persist hourly score snapshot for sparkline tracking
         if let service = scoreRefreshService, let readiness = trainingReadiness {
@@ -908,8 +921,7 @@ final class ActivityViewModel {
                 readinessScore: readiness.score
             )
             await service.loadTodaySparklines()
-        } else if readinessResult.isConclusive && sleepOutcome.isConclusive,
-                  let service = scoreRefreshService {
+        } else if hasConclusiveReadiness, let service = scoreRefreshService {
             await service.invalidateCurrentReadinessSnapshot()
         }
         readinessSparkline = scoreRefreshService?.readinessSparkline ?? .empty
@@ -1247,21 +1259,144 @@ final class ActivityViewModel {
 
     private struct ExerciseMixWorkoutResult: Sendable {
         let workouts: [WorkoutSummary]
-        let didFail: Bool
+        let visibility: DailyWorkoutLoadService.Visibility
+        let reference: Date
+        let timeZone: TimeZone
+
+        init(workouts: [WorkoutSummary], visibility: DailyWorkoutLoadService.Visibility, reference: Date, calendar: Calendar) {
+            self.workouts = workouts
+            self.visibility = visibility
+            self.reference = reference
+            self.timeZone = calendar.timeZone
+        }
+
+        var didFail: Bool { visibility == .failed }
     }
 
-    private func safeExerciseMixWorkoutsFetch(canQueryHealthKit: Bool) async -> ExerciseMixWorkoutResult {
-        guard canQueryHealthKit || ProcessInfo.processInfo.isiOSAppOnMac else { return .init(workouts: [], didFail: false) }
-        let today = Calendar.current.startOfDay(for: Date())
-        guard let start = Calendar.current.date(byAdding: .day, value: -27, to: today) else {
-            return .init(workouts: [], didFail: true)
+    private func safeExerciseMixWorkoutsFetch(
+        canQueryHealthKit: Bool, reference: Date, calendar: Calendar
+    ) async -> ExerciseMixWorkoutResult {
+        guard canQueryHealthKit || ProcessInfo.processInfo.isiOSAppOnMac else {
+            return .init(workouts: [], visibility: .unavailable, reference: reference, calendar: calendar)
         }
+        let start = DailyWorkoutLoadService.historyStart(reference: reference, calendar: calendar)
         do {
-            return .init(workouts: try await workoutService.fetchWorkouts(start: start, end: Date()), didFail: false)
+            let workouts = try await workoutService.fetchActivityWorkouts(start: start, end: reference)
+            guard canQueryHealthKit else { return .init(workouts: workouts, visibility: .unavailable, reference: reference, calendar: calendar) }
+            let today = calendar.startOfDay(for: reference)
+            let queryShowsPriorExternalRecords = workouts.contains { !$0.isFromThisApp && $0.date < today }
+            let observed: Bool
+            if queryShowsPriorExternalRecords {
+                observed = true
+            } else if let limitedStart = try? await healthKitManager.currentLimitedWorkoutReadStartDate() {
+                observed = limitedStart <= today
+            } else {
+                observed = workouts.contains { !$0.isFromThisApp }
+            }
+            return .init(workouts: workouts, visibility: observed ? .observed : .unconfirmed, reference: reference, calendar: calendar)
         } catch {
             AppLogger.ui.error("Exercise mix workout fetch failed: \(error.localizedDescription)")
-            return .init(workouts: [], didFail: true)
+            return .init(workouts: [], visibility: .failed, reference: reference, calendar: calendar)
         }
+    }
+
+    private func rebuildDailyWorkoutLoad() {
+        #if DEBUG
+        if let fixture = TestDataSeeder.dailyWorkoutLoadFixture() {
+            dailyWorkoutLoad = fixture
+            return
+        }
+        #endif
+        guard let source = dailyLoadWorkoutSource else { return }
+        let reference = Date()
+        let calendar = Calendar.current
+        let sourceIsCurrent = calendar.timeZone == source.timeZone
+            && calendar.isDate(source.reference, inSameDayAs: reference)
+        let start = DailyWorkoutLoadService.historyStart(reference: reference, calendar: calendar)
+        let records = manualRecordsCache.filter { start <= $0.date && $0.date <= reference }
+        let workouts = dailyLoadInputs(
+            records: records, healthWorkouts: sourceIsCurrent ? source.workouts : [],
+            tombstones: DeletedWorkoutTombstoneStore.shared.tombstonedIDs
+        )
+        dailyWorkoutLoad = DailyWorkoutLoadService.estimate(
+            workouts: workouts, visibility: sourceIsCurrent ? source.visibility : .unconfirmed,
+            recovery: dailyLoadRecovery, reference: reference, calendar: calendar
+        )
+    }
+
+    func dailyLoadInputs(
+        records: [ExerciseRecord], healthWorkouts: [WorkoutSummary], tombstones: Set<String>
+    ) -> [DailyWorkoutLoadService.Workout] {
+        let health = Dictionary(healthWorkouts.lazy.filter {
+            !tombstones.contains($0.id) && !$0.id.isEmpty
+                && !($0.strengthArchive.map { tombstones.contains("record-\($0.recordID.uuidString)") } ?? false)
+        }.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        let locals = records.filter {
+            $0.hasMeaningfulContent && !tombstones.contains("record-\($0.id.uuidString)")
+                && !($0.healthKitWorkoutID.map(tombstones.contains) ?? false)
+        }
+        let archived = Dictionary(health.values.sorted { $0.id < $1.id }.compactMap { summary in
+            summary.strengthArchive.map { ($0.recordID, summary.id) }
+        }, uniquingKeysWith: { first, _ in first })
+        var matched: [String: [ExerciseRecord]] = [:]
+        var standalone: [ExerciseRecord] = []
+        for record in locals {
+            let exact = record.healthKitWorkoutID.flatMap { health[$0]?.id } ?? archived[record.id]
+            let legacy: String?
+            if exact == nil, record.healthKitWorkoutID?.isEmpty != false {
+                // Limit the no-ID fallback to the nearest plausible DUNE mirror.
+                legacy = health.values.lazy.filter {
+                    $0.isFromThisApp && abs($0.date.timeIntervalSince(record.date)) < 120
+                        && [$0].filteringAppDuplicates(against: [record]).isEmpty
+                }.min {
+                    let first = abs($0.date.timeIntervalSince(record.date))
+                    let second = abs($1.date.timeIntervalSince(record.date))
+                    return first == second ? $0.id < $1.id : first < second
+                }?.id
+            } else {
+                legacy = nil
+            }
+            if let id = exact ?? legacy {
+                matched[id, default: []].append(record)
+            } else {
+                standalone.append(record)
+            }
+        }
+        let imported = health.values.map { workout in
+            let localRecords = matched[workout.id] ?? []
+            return DailyWorkoutLoadService.Workout(
+                id: workout.id,
+                name: localizedExerciseName(workout.type),
+                startedAt: workout.date,
+                duration: (workout.duration > 0 && workout.duration <= 86_400)
+                    ? workout.duration : localRecords.compactMap { resolveManualDurationSeconds(for: $0) }.max(),
+                zoneSeconds: workout.heartRateZoneSeconds,
+                averageHeartRate: workout.heartRateAvg,
+                effort: validDailyLoadEffort(workout.effortScore)
+                    ?? validDailyLoadEffort(workout.dailyLoadEffortScore)
+                    ?? localRecords.compactMap { record in validDailyLoadEffort(record.rpe.map(Double.init)) }.max(),
+                endedAt: workout.endedAt,
+                originName: workout.workoutSourceName ?? (workout.isFromThisApp ? "DUNE" : nil)
+            )
+        }
+        // A missing HealthKit copy may have several DUNE rows linked to one workout.
+        let unmirrored = Dictionary(grouping: standalone) { record in
+            if let link = record.healthKitWorkoutID, !link.isEmpty { return link }
+            return "record-\(record.id.uuidString)"
+        }.compactMap { id, records -> DailyWorkoutLoadService.Workout? in
+            guard let first = records.min(by: { $0.date < $1.date }) else { return nil }
+            return DailyWorkoutLoadService.Workout(
+                id: id, name: localizedExerciseName(first.exerciseType), startedAt: first.date,
+                duration: records.compactMap { resolveManualDurationSeconds(for: $0) }.max(),
+                effort: records.compactMap { record in validDailyLoadEffort(record.rpe.map(Double.init)) }.max(),
+                originName: "DUNE"
+            )
+        }
+        return imported + unmirrored
+    }
+
+    private func validDailyLoadEffort(_ effort: Double?) -> Double? {
+        effort.flatMap { (1...10).contains($0) ? $0 : nil }
     }
 
     // MARK: - Training Load (28-day)

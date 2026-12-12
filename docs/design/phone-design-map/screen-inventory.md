@@ -7,7 +7,7 @@ status: draft
 
 # 폰 계열 전체 화면 인벤토리
 
-SwiftUI View와 인라인 프레젠테이션 **124개**를 화면 단위로 대조한다. W17·W18은 소스에 남아 있지만 현재 앱에서 호출하는 곳이 없어 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
+SwiftUI View와 인라인 프레젠테이션 **126개**를 화면 단위로 대조한다. W17·W18은 소스에 남아 있지만 현재 앱에서 호출하는 곳이 없어 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
 
 ## 시작 · 오늘 · 알림 (26)
 
@@ -40,7 +40,7 @@ SwiftUI View와 인라인 프레젠테이션 **124개**를 화면 단위로 대�
 | T25 | 하루 기록 원본 | 타임라인 행 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/TodayTimelineView.swift:297` |
 | T26 | 새 배지 획득 | 알림함·시스템 배지 알림 | cover | 전체 화면 · 한 열 | 중앙 메달 · 가용 높이로 제한 | 접힘 한 열 → 펼침 크기 제한 | `DUNE/Presentation/Dashboard/WorkoutBadgeRevealView.swift:3` |
 
-## 활동 · 분석 (20)
+## 활동 · 분석 (22)
 
 | ID | 화면 | 진입 | 표시 방식 | 일반 iPhone | iPad | Duo | 코드 |
 |---|---|---|---|---|---|---|---|
@@ -64,6 +64,8 @@ SwiftUI View와 인라인 프레젠테이션 **124개**를 화면 단위로 대�
 | A18 | 일관성 설명 | 활동 카드 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Activity/Components/ConsistencyInfoSheet.swift:4` |
 | A19 | 운동 구성 설명 | 활동 카드 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Activity/Components/ExerciseMixInfoSheet.swift:4` |
 | A20 | 추천 장비 정보 | 추천 운동 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Activity/Components/SuggestedWorkoutSection.swift:601` |
+| A22 | 권장 운동량 범위 | 활동 오늘 운동량 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/DailyWorkoutLoadView.swift:165` |
+| A23 | 운동별 기여 | 활동 오늘 운동량·권장 범위 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/DailyWorkoutLoadView.swift:269` |
 
 ## 운동 · 계획 · 기록 (33)
 

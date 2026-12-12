@@ -30,6 +30,14 @@ struct EffortScoreService: Sendable {
         return user ?? estimated
     }
 
+    /// Looks up the fallback for an already fetched workout, without another workout query.
+    func availableEffortScore(for workout: HKWorkout) async -> Double? {
+        if let rated = try? await fetchEffort(type: HKQuantityType(.workoutEffortScore), workout: workout) {
+            return rated
+        }
+        return try? await fetchEffort(type: HKQuantityType(.estimatedWorkoutEffortScore), workout: workout)
+    }
+
     enum EffortScoreError: LocalizedError {
         case invalidScore(Double)
         case invalidWorkoutID(String)

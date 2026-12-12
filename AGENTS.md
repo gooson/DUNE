@@ -163,6 +163,8 @@ A skill is a set of local instructions to follow that is stored in a `SKILL.md` 
 - 머지 관측 hook은 `.codex/skill-compat.md`의 **머지 관측 후 정리 hook**을 따릅니다. 활성 채팅 소유권을 Git·프로세스 상태만으로 증명할 수 없어 자동 실행은 후보를 조회·기록만 합니다. worktree·브랜치·소유 simulator/DerivedData의 실제 삭제는 소유자가 해당 채팅의 종료를 확인한 명시적 수동 `--apply` 또는 `/ship`·`/cleanup`에서만 수행합니다. 설치·갱신은 공용 hook 사본과 설정에 영향을 주므로 별도 검증 전 현재 `dune.autoCleanupMerged=false`를 유지합니다.
 - agent별 모델/추론/edit policy/memory source는 `.codex/agent-map.md` 를 canonical source로 사용합니다.
 - 모델 분담과 토큰 절감 실행은 `.codex/skill-compat.md`의 공통 정책을 따릅니다. 위임 시 `.codex/agent-map.md`의 모델을 실제 호출 인자로 전달하며, 테스트/검증 재사용 시에만 `.codex/token-efficiency.md`를 읽습니다. 문서 배정은 현재 작업이나 앱 전역 모델을 자동 변경하지 않습니다.
+- 장시간 검증은 실행 담당자 한 명이 기존 실행 세션과 결과 receipt를 추적합니다. 별도 진단이 필요하면 첫 원인과 달라진 상태만 읽고, 새 모델 호출로 시각·로그·프로세스 조회를 연달아 반복하지 않습니다. 단계 전환 때 현재 source·환경으로 유효한 증거의 경로와 selector를 인계합니다.
+- 토큰 감사를 요청받으면 [DUNE 절감 실험 기준](docs/plans/2026-12-12-session-efficiency-pilot.md)을 사용합니다. 권한 확장 신호와 자동 검토의 부모 턴 연결은 중복 후보 탐색에 사용하고, 개별 동작의 승인 근거는 실제 도구 계약과 권한 범위에서 확인합니다.
 - `.claude/agents/*.md` 또는 핵심 skill 목록이 바뀌면 Codex adapter 문서를 함께 갱신하고 `python3 scripts/check-codex-claude-parity.py` 로 drift를 검사합니다.
 
 ## Permission Parity (`.claude/settings.local.json`)

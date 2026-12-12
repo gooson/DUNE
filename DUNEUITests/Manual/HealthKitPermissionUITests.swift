@@ -1,10 +1,7 @@
 @preconcurrency import XCTest
 
-/// UI test that launches the app, lets the first screen render, and auto-accepts
-/// deferred HealthKit / notification permission dialogs.
-/// Run this test once on a fresh simulator before running unit tests to ensure
-/// HealthKit authorization is granted. Without this, HealthKit queries in unit tests
-/// may fail with authorization errors.
+/// Manual permission test. HealthKit access is requested from the contextual
+/// readiness action after the app has opened, not during launch.
 ///
 /// Usage:
 ///   xcodebuild test -project Dailve/Dailve.xcodeproj -scheme DailveUITests \
@@ -63,7 +60,7 @@ final class HealthKitPermissionUITests: XCTestCase {
         XCTAssertTrue(granted.waitForExistence(timeout: 12), "HealthKit did not grant workout write permission.")
     }
 
-    /// Automatically handles HealthKit and other system permission dialogs.
+    /// Requests Apple Health from Readiness and handles the system permission sheet.
     /// The interruption monitor intercepts system alerts (HealthKit auth sheet,
     /// notification permission, etc.) and taps the appropriate accept button.
     func testGrantHealthKitPermission() throws {
@@ -96,6 +93,13 @@ final class HealthKitPermissionUITests: XCTestCase {
         handleCloudSyncConsentIfNeeded()
         handleAutomaticWhatsNewIfNeeded()
         waitForDashboardSurface()
+        let activity = app.descendants(matching: .any)["tab-activity"].firstMatch
+        XCTAssertTrue(activity.waitForExistence(timeout: 5))
+        activity.tap()
+        let connect = app.buttons["health-data-connect"].firstMatch
+        XCTAssertTrue(connect.waitForExistence(timeout: 15),
+                      "Readiness should offer the explicit Apple Health action")
+        connect.tap()
         handleHealthKitSheetIfNeeded()
         dismissNotificationAlertIfNeeded()
 

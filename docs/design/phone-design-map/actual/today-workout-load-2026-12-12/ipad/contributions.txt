@@ -1,0 +1,80 @@
+Optional(Attributes: Application, 0x1033b1a40, pid: 45163, label: 'DUNE'
+Element subtree:
+ →Application, 0x1033b1a40, pid: 45163, label: 'DUNE'
+    Window (Main), 0x1033b1900, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x1033b1e00, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x1033b17c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x1033b12c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x1033b1040, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x1033b1540, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x1033b0c80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x1033b1180, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x1033b2300, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x1033b1b80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x1033b1f40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        Other, 0x1033b2440, {{0.0, 0.0}, {1032.0, 1376.0}}
+                          Other, 0x1033b26c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                            NavigationBar, 0x1033b2a80, {{0.0, 96.0}, {1032.0, 108.0}}, identifier: 'Workout Contributions'
+                              Button, 0x1033b2d00, {{10.0, 96.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Suggested Range'
+                              StaticText, 0x1033b2e40, {{426.0, 161.5}, {180.0, 21.0}}, label: 'Workout Contributions'
+                            Other, 0x1033b2f80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                              Other, 0x1033b3980, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                Other, 0x1033b3c00, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                  Other, 0x1033b3700, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                    Image, 0x1033b3480, {{0.0, -108.0}, {1032.0, 1484.0}}
+                                    ScrollView, 0x1033b0500, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                      Other, 0x1033b3e80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                        Other, 0x1033b35c0, {{0.0, 0.0}, {1032.0, 244.0}}
+                                      Other, 0x1033b3200, {{0.0, 0.0}, {1032.0, 1376.0}}
+                                      Other, 0x1033b3840, {{0.0, 204.0}, {1032.0, 433.5}}
+                                        StaticText, 0x1033b2080, {{182.0, 220.0}, {359.0, 41.0}}, identifier: 'activity-workout-load-contributions-title', label: 'Workout Contributions'
+                                        StaticText, 0x1033b2800, {{182.0, 277.0}, {158.0, 18.0}}, label: 'In the suggested range'
+                                        StaticText, 0x1033b0b40, {{202.0, 331.0}, {628.0, 107.0}}, identifier: 'activity-workout-load-contribution-walk', label: '9:00 AM, Walking, 18 load points, 30 min, Recorded heart rate zones, Apple Watch'
+                                          StaticText, 0x1033b1400, {{202.0, 331.0}, {47.0, 14.5}}, label: '9:00 AM'
+                                          StaticText, 0x1033b2580, {{202.0, 349.5}, {63.5, 20.5}}, label: 'Walking'
+                                          StaticText, 0x1033b3d40, {{716.5, 349.5}, {113.5, 20.5}}, label: '18 load points'
+                                          StaticText, 0x1033b2940, {{202.0, 374.0}, {42.0, 16.0}}, label: '30 min'
+                                          StaticText, 0x1033b3340, {{202.0, 394.0}, {160.5, 16.0}}, label: 'Recorded heart rate zones'
+                                          StaticText, 0x1033b2bc0, {{202.0, 414.0}, {77.0, 16.0}}, label: 'Apple Watch'
+                                          ProgressIndicator, 0x1033b30c0, {{202.0, 434.0}, {628.0, 4.0}}, value: 43%
+                                            ProgressIndicator, 0x1033b0780, {{202.0, 424.0}, {628.0, 24.0}}, value: 43%
+                                        StaticText, 0x10327f480, {{202.0, 462.5}, {628.0, 107.0}}, identifier: 'activity-workout-load-contribution-stairs', label: '1:00 PM, Stair Climber, 24 load points, 30 min, Recorded heart rate zones, Apple Watch'
+                                          StaticText, 0x10327f980, {{202.0, 462.5}, {44.5, 14.5}}, label: '1:00 PM'
+                                          StaticText, 0x10327d040, {{202.0, 481.0}, {104.0, 20.5}}, label: 'Stair Climber'
+                                          StaticText, 0x10327f340, {{716.5, 481.0}, {113.5, 20.5}}, label: '24 load points'
+                                          StaticText, 0x10327f840, {{202.0, 505.5}, {42.0, 16.0}}, label: '30 min'
+                                          StaticText, 0x10327c8c0, {{202.0, 525.5}, {160.5, 16.0}}, label: 'Recorded heart rate zones'
+                                          StaticText, 0x10327f700, {{202.0, 545.5}, {77.0, 16.0}}, label: 'Apple Watch'
+                                          ProgressIndicator, 0x10327fac0, {{202.0, 565.5}, {628.0, 4.0}}, value: 57%
+                                            ProgressIndicator, 0x10327f200, {{202.0, 555.5}, {628.0, 24.0}}, value: 57%
+                                        StaticText, 0x1126f97c0, {{182.0, 605.5}, {292.5, 16.0}}, label: 'Load points combine workout time and intensity.'
+                                      Other, 0x1126f9e00, {{999.0, 204.0}, {30.0, 1140.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x1126fa080, {{1026.0, 925.5}, {3.0, 420.0}}
+                                      Other, 0x1126fa1c0, {{999.0, 204.0}, {30.0, 1140.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x1126f9900, {{1026.0, 925.5}, {3.0, 420.0}}
+                            Toolbar, 0x1126f9a40, {{0.0, 0.0}, {1032.0, 1376.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x1126f9b80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x1126f9cc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x1126fa300, {{0.0, 32.0}, {1032.0, 44.0}}
+                    Button, 0x1126fa440, {{321.5, 36.0}, {56.0, 36.0}}, identifier: 'ToggleSideBar', label: 'Toggle sidebar'
+                    Button, 0x1126fa580, {{377.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today'
+                      Button, 0x1126fa6c0, {{377.5, 36.0}, {79.0, 36.0}}, identifier: 'tab-today', label: 'Today'
+                    Button, 0x1126fa800, {{456.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity', Selected
+                      Button, 0x1126fad00, {{456.5, 36.0}, {91.0, 36.0}}, identifier: 'tab-activity', label: 'Activity', Selected
+                    Button, 0x1126fb480, {{547.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                      Button, 0x1126f8280, {{547.5, 36.0}, {102.0, 36.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                    Button, 0x1126f83c0, {{649.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life'
+                      Button, 0x1126f8640, {{649.5, 36.0}, {61.0, 36.0}}, identifier: 'tab-life', label: 'Life'
+              Other, 0x1126fbd40, {{0.0, 32.0}, {1032.0, 1324.0}}
+              Other, 0x1126fbe80, {{516.0, 694.0}, {0.0, 0.0}}
+    Window, 0x1126fbac0, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x1126fbc00, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x1126f8b40, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x1033b1a40, pid: 45163, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x1126fb700, pid: 45163, label: 'DUNE'
+  }
+)
