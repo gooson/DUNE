@@ -77,6 +77,9 @@ struct WellnessBodyAgeExperimentTests {
         #expect(model.estimate(age: 40, days: days(steps: Array(repeating: 7_000, count: 7), hours: 9)) == nil)
         #expect(model.estimate(age: 40, days: days(steps: [nil, 1, 1, 1, 1, 1, 1])) == nil)
         #expect(model.estimate(age: 40, days: days(steps: [0, 1, 1, 1, 1, 1, 1])) == nil)
+        #expect(model.estimate(age: 40, days: days(steps: [200_000, 1, 1, 1, 1, 1, 1])) == 38)
+        #expect(model.estimate(age: 40, days: days(steps: [200_001, 1, 1, 1, 1, 1, 1])) == nil)
+        #expect(model.estimate(age: 40, days: days(steps: [.infinity, 1, 1, 1, 1, 1, 1])) == nil)
         #expect(WellnessBodyAgeExperiment.Model(configuration: "nan,1,0,0,10") == nil)
         #expect(WellnessBodyAgeExperiment.Model(configuration: "-2,1,0,0,25") == nil)
     }

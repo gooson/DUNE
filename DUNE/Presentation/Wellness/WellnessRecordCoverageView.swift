@@ -160,7 +160,7 @@ struct WellnessRecordCoverageView: View {
                 VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
                     Text(day.date, format: .dateTime.month().day())
                         .font(.subheadline.weight(.semibold))
-                    if let steps = day.steps.flatMap({ Int(exactly: $0.rounded()) }) {
+                    if let steps = day.usableSteps.map({ Int($0.rounded()) }) {
                         Text("\(steps) recorded steps")
                     }
                     if let hours = day.watchHeartRateHours {
@@ -180,8 +180,8 @@ struct WellnessRecordCoverageView: View {
         _ day: WellnessBodyAgeExperiment.Day, result: WellnessBodyAgeExperiment
     ) -> LocalizedStringKey {
         if result.estimate != nil { return "Used for Estimate" }
-        if result.stepReadFailed { return "Step records unavailable" }
-        guard let steps = day.steps, steps.isFinite, steps > 0 else { return "Step Record Missing" }
+        if result.stepReadFailed || (day.steps != nil && day.usableSteps == nil) { return "Step records unavailable" }
+        guard day.usableSteps != nil else { return "Step Record Missing" }
         guard let hours = day.watchHeartRateHours else { return "Watch readings unavailable" }
         if let minimum = result.minimumWatchHours, hours < minimum { return "Too Few Watch Readings" }
         return "Records Available"

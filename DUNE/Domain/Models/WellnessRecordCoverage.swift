@@ -77,6 +77,11 @@ struct WellnessBodyAgeExperiment: Sendable {
         let date: Date
         let steps: Double?
         let watchHeartRateHours: Int?
+
+        var usableSteps: Double? {
+            guard let steps, (1...200_000).contains(steps) else { return nil }
+            return steps
+        }
     }
 
     struct Model: Sendable {
@@ -108,10 +113,8 @@ struct WellnessBodyAgeExperiment: Sendable {
                   Set(days.map(\.date)).count == days.count,
                   days.allSatisfy({ ($0.watchHeartRateHours ?? 0) >= minimumWatchHours })
             else { return nil }
-            let counts = days.compactMap(\.steps)
-            guard counts.count == days.count, counts.allSatisfy({ $0.isFinite && $0 > 0 }),
-                  let maximum = counts.max()
-            else { return nil }
+            let counts = days.compactMap(\.usableSteps)
+            guard counts.count == days.count, let maximum = counts.max() else { return nil }
             let mean = counts.reduce(0, +) / Double(counts.count)
             let variance = counts.reduce(0) { $0 + ($1 - mean) * ($1 - mean) } / Double(counts.count - 1)
             let value = (intercept + ageWeight * Double(age) + stepMaxWeight * maximum
