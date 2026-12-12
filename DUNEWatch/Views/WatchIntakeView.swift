@@ -67,6 +67,7 @@ struct WatchIntakeView: View {
                     .frame(maxWidth: .infinity, minHeight: 44)
             }
             .accessibilityIdentifier("watch-intake-custom")
+            summaryDetails
 
             if store.failedCount > 0 {
                 Text("iPhone transfer failed")
@@ -83,7 +84,6 @@ struct WatchIntakeView: View {
 
     private var totals: some View {
         let summary = store.summary(on: today)
-        let goals = store.goals(on: today)
         return VStack(alignment: .leading, spacing: 3) {
             Text("Today")
                 .font(.footnote.weight(.semibold))
@@ -98,6 +98,16 @@ struct WatchIntakeView: View {
                 Spacer(minLength: 4)
                 Text(summary.caffeine.map { "\($0.formatted()) mg" } ?? "—")
             }
+        }
+        .font(.footnote)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("watch-intake-summary")
+    }
+
+    private var summaryDetails: some View {
+        let summary = store.summary(on: today)
+        let goals = store.goals(on: today)
+        return VStack(alignment: .leading, spacing: 3) {
             if let water = summary.water, let goal = goals.water, goal > 0 {
                 ProgressView(value: min(Double(water) / Double(goal), 1))
                     .tint(.cyan)
@@ -117,9 +127,6 @@ struct WatchIntakeView: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .font(.footnote)
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("watch-intake-summary")
     }
 
     private func preset(_ kind: IntakeKind, amount: Int, title: LocalizedStringKey, id: String) -> some View {
@@ -265,6 +272,7 @@ struct WatchIntakeView: View {
     }
 
     private func save(kind: IntakeKind, amount: Int, at date: Date) {
+        guard page != .confirmation else { return }
         guard IntakeRecord.amountRange.contains(amount) else {
             errorMessage = String(localized: "Check the intake amount")
             return

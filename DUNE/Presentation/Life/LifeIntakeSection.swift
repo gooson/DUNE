@@ -9,6 +9,7 @@ struct LifeIntakeSection: View {
     @State private var store = IntakePhoneStore.shared
     @State private var isPresenting = false
     @State private var page: Page = .history
+    @State private var addFromHistory = false
     @State private var kind: IntakeKind = .water
     @State private var amountInput = ""
     @State private var consumedAt = Date()
@@ -119,7 +120,14 @@ struct LifeIntakeSection: View {
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
-                            Button("Close") { isPresenting = false }
+                            if canReturnToHistory {
+                                Button("Back") {
+                                    errorMessage = nil
+                                    page = .history
+                                }
+                            } else {
+                                Button("Close") { isPresenting = false }
+                            }
                         }
                     }
             }
@@ -239,6 +247,14 @@ struct LifeIntakeSection: View {
             goalsPage
         case .compare(let candidateID):
             comparisonPage(candidateID: candidateID)
+        }
+    }
+
+    private var canReturnToHistory: Bool {
+        switch page {
+        case .form(let id): id != nil || addFromHistory
+        case .compare: true
+        default: false
         }
     }
 
@@ -568,6 +584,11 @@ struct LifeIntakeSection: View {
     }
 
     private func openAdd() {
+        if case .history = page {
+            addFromHistory = isPresenting
+        } else {
+            addFromHistory = false
+        }
         kind = .water
         amountInput = ""
         useNow = Calendar.current.isDateInToday(selectedDate)

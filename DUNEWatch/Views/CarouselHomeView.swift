@@ -118,7 +118,8 @@ struct CarouselHomeView: View {
             NavigationLink(value: WatchRoute.intake) {
                 Label("Log Intake", systemImage: "drop.fill")
                     .font(.system(.footnote, weight: .semibold))
-                    .frame(maxWidth: .infinity, minHeight: 40)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .contentShape(Rectangle())
             }
             .accessibilityIdentifier("watch-intake-open")
             .buttonStyle(.bordered)
