@@ -69,6 +69,15 @@ struct WellnessSleepSummaryCard: View {
                     header(showsChevron: false)
                 }
                 content()
+                Divider()
+                NightSleepNavigationRow(
+                    destination: .detail, title: "Last Night’s Sleep", icon: "waveform.path",
+                    identifier: "wellness-night-sleep-link"
+                )
+                NightSleepNavigationRow(
+                    destination: .plan, title: "Tonight’s Plan", icon: "moon.stars",
+                    identifier: "wellness-nightly-plan-link"
+                )
             }
         }
     }

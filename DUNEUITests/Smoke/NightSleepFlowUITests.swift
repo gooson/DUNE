@@ -1,0 +1,158 @@
+@preconcurrency import XCTest
+
+/// Deterministic H01 → H17 → H18 routes. The app provides synthetic HealthKit
+/// intervals and a fixed clock through --uitest-night-sleep-scenario.
+@MainActor
+class NightSleepFixtureUITestBaseCase: SeededUITestBaseCase {
+    var nightSleepScenario: String { "full" }
+
+    override var initialTabSelectionArgument: String? { "wellness" }
+
+    override var additionalLaunchArguments: [String] {
+        [
+            "--uitest-night-sleep-scenario", nightSleepScenario,
+            "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+            "-morningBriefingDisabled", "YES"
+        ]
+    }
+
+    func openLastNight() {
+        navigateToWellness()
+        let link = app.buttons["wellness-night-sleep-link"].firstMatch
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-night-sleep-link", maxSwipes: 10))
+        XCTAssertTrue(link.waitForExistence(timeout: 5))
+        link.auditTap()
+        XCTAssertTrue(app.descendants(matching: .any)["night-sleep-screen"].firstMatch.waitForExistence(timeout: 8))
+    }
+
+    func openTonightPlan() {
+        let link = app.buttons["night-sleep-plan-link"].firstMatch
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("night-sleep-plan-link", maxSwipes: 8))
+        XCTAssertTrue(link.waitForExistence(timeout: 5))
+        link.auditTap()
+        XCTAssertTrue(app.descendants(matching: .any)["nightly-plan-screen"].firstMatch.waitForExistence(timeout: 8))
+    }
+
+    func goBackToLastNight() {
+        let back = app.navigationBars.buttons.element(boundBy: 0)
+        XCTAssertTrue(back.waitForExistence(timeout: 5))
+        back.auditTap()
+        XCTAssertTrue(app.descendants(matching: .any)["night-sleep-screen"].firstMatch.waitForExistence(timeout: 5))
+    }
+}
+
+@MainActor
+final class NightSleepFullFlowUITests: NightSleepFixtureUITestBaseCase {
+    func testSelectedGapAndTonightPlanEditSaveRevisit() {
+        navigateToWellness()
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-night-sleep-link", maxSwipes: 10))
+        addScreenshotAttachment(named: "H01-night-sleep-entry-full")
+
+        openLastNight()
+        XCTAssertTrue(app.descendants(matching: .any)["night-sleep-stage-chart"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["night-sleep-segment-picker"].firstMatch.waitForExistence(timeout: 5))
+        addScreenshotAttachment(named: "H17-night-sleep-full")
+
+        app.buttons["night-sleep-segment-picker"].firstMatch.auditTap()
+        let gap = app.buttons["night-sleep-gap-option"].firstMatch
+        XCTAssertTrue(gap.waitForExistence(timeout: 5))
+        gap.auditTap()
+        let selected = app.descendants(matching: .any)["night-sleep-selected-record"].firstMatch
+        XCTAssertTrue(selected.waitForExistence(timeout: 5))
+        XCTAssertFalse(selected.label.isEmpty)
+        addScreenshotAttachment(named: "H17-night-sleep-selected-gap")
+
+        openTonightPlan()
+        let bedtime = app.descendants(matching: .any)["nightly-plan-bedtime"].firstMatch
+        let wake = app.descendants(matching: .any)["nightly-plan-wake"].firstMatch
+        let status = app.descendants(matching: .any)["nightly-plan-reminder-status"].firstMatch
+        XCTAssertTrue(bedtime.waitForExistence(timeout: 5))
+        XCTAssertTrue(wake.waitForExistence(timeout: 5))
+        XCTAssertTrue(status.waitForExistence(timeout: 5))
+        let originalBedtime = bedtime.label
+        let originalWake = wake.label
+        addScreenshotAttachment(named: "H18-nightly-plan-normal")
+
+        let initialStatus = status.label
+        XCTAssertTrue(app.setSwitch("nightly-plan-reminder-toggle", to: true))
+        XCTAssertNotEqual(status.label, initialStatus, "Enabling the reminder should show its scheduled status")
+        XCTAssertTrue(app.setSwitch("nightly-plan-reminder-toggle", to: false))
+        XCTAssertEqual(status.label, initialStatus, "Turning off the reminder should restore the unscheduled state")
+        XCTAssertTrue(app.setSwitch("nightly-plan-reminder-toggle", to: true))
+
+        let edit = app.buttons["nightly-plan-edit"].firstMatch
+        XCTAssertTrue(edit.waitForExistence(timeout: 5))
+        edit.auditTap()
+        XCTAssertTrue(app.descendants(matching: .any)["nightly-plan-editor"].firstMatch.waitForExistence(timeout: 5))
+        let mode = app.segmentedControls["nightly-plan-wake-mode"].firstMatch
+        XCTAssertTrue(mode.waitForExistence(timeout: 5))
+        let custom = mode.buttons.element(boundBy: 1)
+        XCTAssertTrue(custom.waitForExistence(timeout: 5))
+        custom.auditTap()
+        XCTAssertTrue(app.datePickers["nightly-plan-wake-time"].firstMatch.waitForExistence(timeout: 5))
+        let lead = app.buttons["nightly-plan-lead-time"].firstMatch
+        XCTAssertTrue(lead.waitForExistence(timeout: 5))
+        lead.auditTap()
+        let sixtyMinutes = app.buttons["nightly-plan-lead-60"].firstMatch
+        XCTAssertTrue(sixtyMinutes.waitForExistence(timeout: 5))
+        sixtyMinutes.auditTap()
+        addScreenshotAttachment(named: "H18-nightly-plan-edit-custom")
+        let save = app.buttons["nightly-plan-save"].firstMatch
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        save.auditTap()
+        XCTAssertTrue(app.descendants(matching: .any)["nightly-plan-screen"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertNotEqual(wake.label, originalWake, "Custom wake time should change the displayed plan")
+        XCTAssertNotEqual(bedtime.label, originalBedtime, "Bedtime should follow the saved wake target")
+        let savedWake = wake.label
+        let savedBedtime = bedtime.label
+
+        goBackToLastNight()
+        openTonightPlan()
+        XCTAssertEqual(app.descendants(matching: .any)["nightly-plan-wake"].firstMatch.label, savedWake)
+        XCTAssertEqual(app.descendants(matching: .any)["nightly-plan-bedtime"].firstMatch.label, savedBedtime)
+        addScreenshotAttachment(named: "H18-nightly-plan-saved-revisit")
+    }
+}
+
+@MainActor
+final class NightSleepAggregateUITests: NightSleepFixtureUITestBaseCase {
+    override var nightSleepScenario: String { "aggregate" }
+
+    func testAggregateOnlyHasNoInventedStages() {
+        openLastNight()
+        XCTAssertTrue(app.descendants(matching: .any)["night-sleep-total-only"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.descendants(matching: .any)["night-sleep-stage-chart"].firstMatch.exists)
+        addScreenshotAttachment(named: "H17-night-sleep-aggregate-only")
+    }
+}
+
+@MainActor
+final class NightSleepScarceUITests: NightSleepFixtureUITestBaseCase {
+    override var nightSleepScenario: String { "scarce" }
+
+    func testScarceRecordExplainsMissingTimeline() {
+        openLastNight()
+        XCTAssertTrue(app.descendants(matching: .any)["night-sleep-empty"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.descendants(matching: .any)["night-sleep-stage-chart"].firstMatch.exists)
+        addScreenshotAttachment(named: "H17-night-sleep-scarce")
+    }
+}
+
+@MainActor
+final class NightSleepBlockedUITests: NightSleepFixtureUITestBaseCase {
+    override var nightSleepScenario: String { "blocked" }
+
+    func testDeniedNotificationKeepsPlanReadable() {
+        openLastNight()
+        openTonightPlan()
+        XCTAssertTrue(app.descendants(matching: .any)["nightly-plan-bedtime"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["nightly-plan-wake"].firstMatch.waitForExistence(timeout: 5))
+        let status = app.descendants(matching: .any)["nightly-plan-reminder-status"].firstMatch
+        XCTAssertTrue(status.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["nightly-plan-notification-settings"].firstMatch.waitForExistence(timeout: 5))
+        let reminder = app.switches["nightly-plan-reminder-toggle"].firstMatch
+        XCTAssertTrue(reminder.waitForExistence(timeout: 5))
+        XCTAssertFalse(reminder.isEnabled)
+        addScreenshotAttachment(named: "H18-nightly-plan-permission-blocked")
+    }
+}

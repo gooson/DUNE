@@ -131,12 +131,10 @@ struct WellnessView: View {
                             .accessibilityIdentifier("wellness-record-coverage-link")
                         }
 
-                        if hasSummaryData {
-                            WellnessSleepSummaryCard(
-                                sleepTrend: viewModel.sleepDetailTrend,
-                                sleepMetric: sleepMetric
-                            )
-                        }
+                        WellnessSleepSummaryCard(
+                            sleepTrend: viewModel.sleepDetailTrend,
+                            sleepMetric: sleepMetric
+                        )
 
                         // Independent local records remain available without HealthKit metrics.
                         WellnessInjuryBannerView(
@@ -402,6 +400,12 @@ struct WellnessView: View {
                 }
                 .detailStatusSurface()
                 .englishNavigationTitle("Wellness Score")
+            }
+        }
+        .navigationDestination(for: NightSleepDestination.self) { destination in
+            switch destination {
+            case .detail: NightSleepDetailView(recentSleep: viewModel.sleepDetailTrend)
+            case .plan: NightlyBedtimePlanView(recentSleep: viewModel.sleepDetailTrend)
             }
         }
         .navigationDestination(for: SleepPredictionDestination.self) { _ in
