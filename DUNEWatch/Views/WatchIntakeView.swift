@@ -43,14 +43,14 @@ struct WatchIntakeView: View {
     }
 
     private var quickContent: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 5) {
             totals
 
-            HStack(spacing: 6) {
+            HStack(spacing: 5) {
                 preset(.water, amount: 250, title: "250 mL", id: "watch-intake-water-250")
                 preset(.water, amount: 500, title: "500 mL", id: "watch-intake-water-500")
             }
-            HStack(spacing: 6) {
+            HStack(spacing: 5) {
                 preset(.caffeine, amount: 50, title: "50 mg", id: "watch-intake-caffeine-50")
                 preset(.caffeine, amount: 100, title: "100 mg", id: "watch-intake-caffeine-100")
             }
@@ -84,24 +84,29 @@ struct WatchIntakeView: View {
 
     private var totals: some View {
         let summary = store.summary(on: today)
-        return VStack(alignment: .leading, spacing: 3) {
-            Text("Today")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(.secondary)
-            HStack {
-                Text("Water")
-                Spacer(minLength: 4)
-                Text(summary.water.map { "\($0.formatted()) mL" } ?? "—")
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) {
+                Text("Today").foregroundStyle(.secondary)
+                Spacer(minLength: 1)
+                totalValues(summary)
             }
-            HStack {
-                Text("Caffeine")
-                Spacer(minLength: 4)
-                Text(summary.caffeine.map { "\($0.formatted()) mg" } ?? "—")
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Today").foregroundStyle(.secondary)
+                totalValues(summary)
             }
         }
-        .font(.footnote)
+        .font(.caption2.weight(.semibold))
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("watch-intake-summary")
+    }
+
+    private func totalValues(_ summary: IntakeSummary) -> some View {
+        HStack(spacing: 6) {
+            Label(summary.water.map { "\($0.formatted()) mL" } ?? "—", systemImage: "drop.fill")
+                .foregroundStyle(.cyan)
+            Label(summary.caffeine.map { "\($0.formatted()) mg" } ?? "—", systemImage: "cup.and.saucer.fill")
+                .foregroundStyle(.white)
+        }
     }
 
     private var summaryDetails: some View {
@@ -140,14 +145,17 @@ struct WatchIntakeView: View {
                     .font(.headline)
                     .minimumScaleFactor(0.8)
             }
-            .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+            .padding(.horizontal, 8)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .foregroundStyle(kind == .water ? Color.cyan : Color.white)
+            .background((kind == .water ? Color.cyan : Color.brown).opacity(0.23), in: RoundedRectangle(cornerRadius: 13))
+            .contentShape(Rectangle())
         }
         .accessibilityIdentifier(id)
         .accessibilityLabel(kind == .water
             ? String(localized: "Record water now") + ", " + String(amount) + " mL"
             : String(localized: "Record caffeine now") + ", " + String(amount) + " mg")
-        .buttonStyle(.bordered)
-        .tint(kind == .water ? .cyan : .brown)
+        .buttonStyle(.plain)
     }
 
     private var customContent: some View {
@@ -202,22 +210,26 @@ struct WatchIntakeView: View {
     }
 
     private var confirmationContent: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 4) {
             if let record = savedRecord {
-                Label(undone ? "Intake removed" : "Saved on Watch", systemImage: undone ? "arrow.uturn.backward" : "checkmark.circle.fill")
+                Label(undone ? "Intake removed" : "Saved on Watch",
+                      systemImage: undone ? "arrow.uturn.backward" : "checkmark.circle.fill")
                     .font(.headline)
                     .accessibilityIdentifier("watch-intake-confirmation")
-                Text(record.kind == .water ? "Water" : "Caffeine")
-                    .font(.footnote)
+                HStack(spacing: 5) {
+                    Text(record.kind == .water ? "Water" : "Caffeine")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Text("\(record.amount.formatted()) \(record.kind.unit)")
+                        .font(.headline)
+                }
+                Text(record.consumedAt.formatted(date: Calendar.current.isDateInToday(record.consumedAt) ? .omitted : .abbreviated,
+                                                 time: .shortened))
+                    .font(.caption2)
                     .foregroundStyle(.secondary)
-                Text("\(record.amount.formatted()) \(record.kind == .water ? "mL" : "mg")")
-                    .font(.title3.bold())
-                Text(record.consumedAt.formatted(date: .abbreviated, time: .shortened))
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-
                 deliveryLabel(for: record)
-                totals
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
 
                 if !undone {
                     Button("Undo Intake") {
@@ -234,6 +246,14 @@ struct WatchIntakeView: View {
                 }
 
                 if store.failedCount > 0 { retryButton }
+
+                Button("Quick Options") {
+                    errorMessage = nil
+                    page = .quick
+                }
+                .frame(maxWidth: .infinity, minHeight: 44)
+
+                totals
             }
 
             if let errorMessage {
@@ -242,12 +262,6 @@ struct WatchIntakeView: View {
                     .foregroundStyle(.orange)
                     .accessibilityIdentifier("watch-intake-error")
             }
-
-            Button("Quick Options") {
-                errorMessage = nil
-                page = .quick
-            }
-            .frame(maxWidth: .infinity, minHeight: 44)
         }
     }
 

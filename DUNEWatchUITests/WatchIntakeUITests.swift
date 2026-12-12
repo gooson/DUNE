@@ -20,6 +20,9 @@ final class WatchIntakeUITests: WatchUITestBaseCase {
         XCTAssertTrue(summary.waitForExistence(timeout: 5), "Today’s intake summary should open")
         let water = app.buttons["watch-intake-water-250"].firstMatch
         XCTAssertTrue(water.waitForExistence(timeout: 5))
+        XCTAssertTrue(water.isHittable)
+        XCTAssertTrue(app.buttons["watch-intake-caffeine-50"].firstMatch.isHittable,
+                      "Caffeine should also be in reach without scrolling")
         addScreenshotAttachment(named: "watch-design-map-intake-quick-entry")
         water.tap()
 
