@@ -9,11 +9,13 @@ struct WorkoutBadgeRevealView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var selection = 0
     @State private var playback = 0
-    @AccessibilityFocusState private var badgeNameFocused: Bool
+    @State private var showsSummary = false
+    @AccessibilityFocusState private var focusedBadgeIndex: Int?
 
     var body: some View {
         GeometryReader { geometry in
-            let diameter = min(geometry.size.width * 0.90, geometry.size.height * 0.51, 510)
+            let contentWidth = max(0, geometry.size.width - DS.Spacing.lg * 2)
+            let diameter = min(contentWidth, geometry.size.width * 0.90, geometry.size.height * 0.51, 510)
             ScrollView {
                 VStack(spacing: DS.Spacing.md) {
                     header
@@ -36,7 +38,6 @@ struct WorkoutBadgeRevealView: View {
         }
         .preferredColorScheme(.dark)
         .accessibilityAction(.escape, onClose)
-        .task { badgeNameFocused = true }
     }
 
     private var header: some View {
@@ -79,7 +80,7 @@ struct WorkoutBadgeRevealView: View {
                         }
                 } else {
                     DetailWaveBackground()
-                        .environment(\.colorScheme, .dark)
+                        .environment(\.waveAnimationEnabled, false)
                         .opacity(0.40)
                 }
             }
@@ -98,7 +99,7 @@ struct WorkoutBadgeRevealView: View {
                 .multilineTextAlignment(.center)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("notification-badge-reveal-name")
-                .accessibilityFocused($badgeNameFocused)
+                .accessibilityFocused($focusedBadgeIndex, equals: selection)
             if let value = award.displayValue {
                 value
                     .font(.title.bold().monospacedDigit())
@@ -108,6 +109,22 @@ struct WorkoutBadgeRevealView: View {
         }
         .foregroundStyle(.primary)
         .fixedSize(horizontal: false, vertical: true)
+        .opacity(showsSummary || reduceMotion ? 1 : 0)
+        .offset(y: showsSummary || reduceMotion ? 0 : DS.Spacing.sm)
+        .task(id: playback) {
+            if reduceMotion {
+                showsSummary = true
+            } else {
+                withTransaction(Transaction(animation: nil)) { showsSummary = false }
+                do {
+                    try await Task.sleep(for: .milliseconds(720))
+                } catch {
+                    return
+                }
+                withAnimation(.easeOut(duration: 0.44)) { showsSummary = true }
+            }
+            focusedBadgeIndex = selection
+        }
     }
 
     private var actions: some View {
@@ -156,7 +173,6 @@ struct WorkoutBadgeRevealView: View {
         Button {
             selection += step
             playback += 1
-            badgeNameFocused = true
         } label: {
             Image(systemName: symbol)
                 .frame(width: 44, height: 44)
@@ -185,7 +201,7 @@ private extension WorkoutBadgeAward {
         switch kind {
         case .personalRecord(.fastestPace, _): activityType.iconName
         case .personalRecord(let type, _): type.iconName
-        case .milestone: activityType.iconName
+        case .milestone: "flag.checkered.circle.fill"
         }
     }
 

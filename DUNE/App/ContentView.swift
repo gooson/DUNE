@@ -35,6 +35,9 @@ enum NotificationPresentationPlanner {
             guard let workoutID = route.workoutID, !workoutID.isEmpty else { return nil }
             return .openWorkoutInActivity(workoutID: workoutID)
         case .activityPersonalRecords:
+            if let awards = route.badgeAwards, !awards.isEmpty {
+                return .openNotificationHub
+            }
             return .push(.personalRecords(requestID: requestID))
         case .notificationHub:
             return .openNotificationHub

@@ -30,7 +30,9 @@ final class NotificationBadgeRevealUITests: SeededUITestBaseCase {
         for _ in 0..<6 where !foundPace {
             let next = app.buttons["notification-badge-reveal-next"].firstMatch
             XCTAssertTrue(next.waitForExistence(timeout: 3) && next.isEnabled)
+            let previousName = badgeName.label
             next.tap()
+            waitForNameChange(badgeName, from: previousName)
             foundPace = badgeName.label.contains("Fastest Pace")
         }
         XCTAssertTrue(foundPace, "The reveal should include the running fastest-pace award")
@@ -71,11 +73,13 @@ final class NotificationBadgeRevealUITests: SeededUITestBaseCase {
         let next = app.buttons["notification-badge-reveal-next"].firstMatch
         XCTAssertTrue(next.waitForExistence(timeout: 3) && next.isEnabled)
         next.tap()
-        XCTAssertNotEqual(name.label, first, "Next should show a different earned badge")
+        waitForNameChange(name, from: first)
 
         let previous = app.buttons["notification-badge-reveal-previous"].firstMatch
         XCTAssertTrue(previous.waitForExistence(timeout: 3) && previous.isEnabled)
+        let nextName = name.label
         previous.tap()
+        waitForNameChange(name, from: nextName)
         XCTAssertEqual(name.label, first, "Previous should return to the first earned badge")
     }
 
@@ -86,6 +90,43 @@ final class NotificationBadgeRevealUITests: SeededUITestBaseCase {
         XCTAssertTrue(element("activity-personal-records-detail-screen").waitForExistence(timeout: 10))
         XCTAssertFalse(element("notification-badge-reveal-title").exists,
                        "An older notification without award snapshots should use its existing route")
+    }
+
+    func testSystemResponseOpensRevealAndClosesToInbox() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments += ["--ui-open-notification-title", "New Badge Unlocked"]
+        launchApp(with: configuration)
+
+        let title = element("notification-badge-reveal-title")
+        XCTAssertTrue(title.waitForExistence(timeout: 15))
+        app.buttons["notification-badge-reveal-close"].firstMatch.tap()
+        XCTAssertTrue(element(AXID.notificationHubScreen).waitForExistence(timeout: 5))
+    }
+
+    func testLargestTextKeepsRecordsActionReachable() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments += [
+            "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"
+        ]
+        launchApp(with: configuration)
+        openNotifications()
+        openRow("New Badge Unlocked")
+
+        let name = element("notification-badge-reveal-name")
+        XCTAssertTrue(name.waitForExistence(timeout: 10))
+        let records = app.buttons["notification-badge-reveal-records"].firstMatch
+        let reveal = app.scrollViews.firstMatch
+        for _ in 0..<4 where !records.isHittable { reveal.swipeUp() }
+        XCTAssertTrue(records.isHittable, "Largest Dynamic Type must keep the records action reachable")
+        records.tap()
+        XCTAssertTrue(element("activity-personal-records-detail-screen").waitForExistence(timeout: 10))
+    }
+
+    private func waitForNameChange(_ element: XCUIElement, from label: String) {
+        let changed = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "exists == true AND label != %@", label), object: element
+        )
+        XCTAssertEqual(XCTWaiter().wait(for: [changed], timeout: 5), .completed)
     }
 
     private func element(_ identifier: String) -> XCUIElement {

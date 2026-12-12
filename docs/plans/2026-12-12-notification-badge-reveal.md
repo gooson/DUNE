@@ -15,7 +15,7 @@ related_brainstorms: [2026-03-03-workout-reward-system]
 
 ## 접근
 
-배지 판정 시 추가한 키와 획득 기록을 같은 보상 결과에 담아 알림 라우트의 optional 데이터로 저장한다. PR 기록값은 같은 workout에서 기존 기록 값 추출을 재사용하고 마일스톤은 판정에서 나온 기준을 표시한다. 알림 문구나 최신 최고 기록으로 배지를 추정하는 대안은 번역과 후속 최고 기록 갱신 때문에 사용하지 않는다. 알림당 한 건, 대표 이벤트 우선순위, 로컬 읽음 처리를 유지한다.
+배지 판정 시 추가한 키와 획득 기록을 같은 보상 결과에 담아 알림 라우트의 optional 데이터로 저장한다. PR 기록값은 같은 workout에서 기존 기록 값 추출을 재사용하고 마일스톤은 판정에서 나온 기준을 표시한다. 알림 문구나 최신 최고 기록으로 배지를 추정하는 대안은 번역과 후속 최고 기록 갱신 때문에 사용하지 않는다. 알림당 한 건, 대표 이벤트 우선순위, 로컬 읽음 처리를 유지한다. 시스템 알림은 저장된 항목을 T11 알림함에 전달해 같은 전체 화면을 연다.
 
 ## 영향 파일과 구현 단계
 
@@ -31,6 +31,6 @@ related_brainstorms: [2026-03-03-workout-reward-system]
 - 식별 정보가 없는 기존 알림은 현재 개인 기록 진입을 유지한다. 새 알림의 배지 목록에 이미 획득한 키는 넣지 않는다.
 - 값이 누락되면 배지 종류는 보여 주고 값은 생략한다. 같은 운동에서 마일스톤과 PR 배지를 함께 얻으면 각각 한 장씩 보여 준다.
 - 기존 알림 대표가 레벨 상승인 경우 기존 레벨 상승 동작을 유지한다. 시스템 알림 fallback payload에는 건강 기록값을 추가하지 않는다.
-- 관련 unit은 PersonalRecordStoreTests, NotificationInboxStoreTests, BackgroundNotificationEvaluatorTests의 변경 분기만 실행한다. iOS UI는 신규 NotificationBadgeRevealUITests의 두 흐름으로 제한한다. 시뮬레이터를 탭과 분리된 작업 전용으로 사용한다.
-- T11에서 진입하는 T16 배지 공개와 개인 기록 진입을 iPhone 기본 크기와 대표 큰 화면에서 확인하고, 영향받는 iPad와 Duo 접힘·펼침 실제 캡처를 수집한다. 기기·상태별 증거를 확인하기 전에는 머지하지 않는다. Watch의 UI 변경은 없다.
+- 관련 unit은 WorkoutRewardStoreTests, NotificationInboxStoreTests, EvaluateHealthInsightUseCaseTests, NotificationPresentationPlannerStandaloneTests의 관련 분기를 실행한다. iOS UI는 신규 NotificationBadgeRevealUITests에서 알림함·시스템 응답·여러 배지·레거시·큰 글씨를 확인한다. 시뮬레이터를 탭과 분리된 작업 전용으로 사용한다.
+- T11에서 진입하는 T26 배지 공개와 개인 기록 진입을 iPhone 기본 크기와 대표 큰 화면에서 확인하고, 영향받는 iPad와 Duo 접힘·펼침 실제 캡처를 수집한다. 기기·상태별 증거를 확인하기 전에는 머지하지 않는다. Watch의 UI 변경은 없다.
 - 주요 위험은 중복 배지와 오래된 알림의 잘못된 수치, cover 닫힘과 push의 경쟁이다. 저장 시점 snapshot과 dismiss 완료 콜백으로 각각 방지한다.
