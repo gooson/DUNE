@@ -235,7 +235,7 @@ struct WorkoutRewardStoreTests {
     @Test("Badge snapshots include only newly unlocked types and capture their workout values")
     func badgeSnapshotsReflectNewUnlocks() {
         let store = makeRewardStore()
-        let first = makeWorkout(id: "first", distance: 3_000)
+        let first = makeWorkout(id: "first", distance: 3_000, duration: 900)
         let initial = store.evaluateReward(for: first, newPRTypes: [.longestDistance])
         #expect(initial.unlockedBadges == [
             .init(activityType: .running, kind: .personalRecord(.longestDistance, value: 3_000)),

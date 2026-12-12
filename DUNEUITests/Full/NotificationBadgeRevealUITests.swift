@@ -1,4 +1,5 @@
 @preconcurrency import XCTest
+import UIKit
 
 @MainActor
 final class NotificationBadgeRevealUITests: SeededUITestBaseCase {
@@ -13,6 +14,8 @@ final class NotificationBadgeRevealUITests: SeededUITestBaseCase {
     }
 
     func testSeededRunningBadgeRevealReplayAndRecordsAction() {
+        let checksFold = ProcessInfo.processInfo.environment["DUNE_VISUAL_AUDIT_FOLD"] == "1"
+        if checksFold { VisualAudit.capture("FOLD:closed before badge reveal") }
         openNotifications()
         openRow("New Badge Unlocked")
 
@@ -37,8 +40,13 @@ final class NotificationBadgeRevealUITests: SeededUITestBaseCase {
         }
         XCTAssertTrue(foundPace, "The reveal should include the running fastest-pace award")
         XCTAssertTrue(badgeValue.label.contains("4'42"), "282 seconds per km should display as 4'42\" /km")
-        addScreenshotAttachment(named: "T16-badge-reveal")
-        VisualAudit.capture("T16-badge-reveal")
+        addScreenshotAttachment(named: "T26-badge-reveal")
+        VisualAudit.capture("T26 badge reveal")
+        if checksFold {
+            VisualAudit.capture("FOLD:openFlat T26 badge reveal")
+            XCTAssertTrue(badgeName.waitForExistence(timeout: 5))
+            XCTAssertTrue(badgeValue.label.contains("4'42"))
+        }
 
         let replay = app.buttons["notification-badge-reveal-replay"].firstMatch
         XCTAssertTrue(replay.waitForExistence(timeout: 3))
@@ -60,7 +68,7 @@ final class NotificationBadgeRevealUITests: SeededUITestBaseCase {
         XCTAssertTrue(element("activity-personal-records-detail-screen").waitForExistence(timeout: 10),
                       "Records action should open the existing Personal Records screen")
         addScreenshotAttachment(named: "T16-badge-record")
-        VisualAudit.capture("T16-badge-record")
+        VisualAudit.capture("T16 badge record")
     }
 
     func testMultipleAwardsNavigateBothDirections() {
@@ -120,6 +128,41 @@ final class NotificationBadgeRevealUITests: SeededUITestBaseCase {
         XCTAssertTrue(records.isHittable, "Largest Dynamic Type must keep the records action reachable")
         records.tap()
         XCTAssertTrue(element("activity-personal-records-detail-screen").waitForExistence(timeout: 10))
+    }
+
+    func testSystemReduceMotionKeepsBadgeStatic() {
+        let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
+        settings.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        settings.launch()
+        for name in ["Accessibility", "Motion"] {
+            XCTAssertTrue(settings.scrollToHittableElementIfNeeded(name, maxSwipes: 6, timeoutPerCheck: 0.3))
+            settings.staticTexts[name].firstMatch.tap()
+        }
+
+        let toggle = settings.switches["Reduce Motion"].firstMatch
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        if !UIAccessibility.isReduceMotionEnabled {
+            let control = toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5))
+            addTeardownBlock { @MainActor () async throws in
+                if UIAccessibility.isReduceMotionEnabled {
+                    settings.activate()
+                    control.tap()
+                }
+            }
+            control.tap()
+        }
+        let reduced = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            MainActor.assumeIsolated { UIAccessibility.isReduceMotionEnabled }
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter().wait(for: [reduced], timeout: 5), .completed)
+        app.activate()
+
+        openNotifications()
+        openRow("New Badge Unlocked")
+        XCTAssertTrue(element("notification-badge-reveal-name").waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["notification-badge-reveal-replay"].exists)
+        XCTAssertTrue(app.buttons["notification-badge-reveal-records"].isHittable)
+        addScreenshotAttachment(named: "T26-badge-reduce-motion")
     }
 
     private func waitForNameChange(_ element: XCUIElement, from label: String) {
