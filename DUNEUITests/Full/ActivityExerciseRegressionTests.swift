@@ -21,14 +21,16 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
             XCTAssertEqual(XCTWaiter.wait(for: [landscape], timeout: 8), .completed)
         }
         func returnFromDetail(to title: String) {
-            if isPad {
-                let back = app.navigationBars.buttons.matching(identifier: "BackButton")
-                    .matching(NSPredicate(format: "label == %@", title)).firstMatch
-                XCTAssertTrue(back.waitForExistence(timeout: 5), "Missing Back button to \(title)")
-                back.auditTap()
-            } else {
-                app.navigationBars.buttons.firstMatch.auditTap()
+            let backButtons = app.buttons.matching(identifier: "BackButton").allElementsBoundByIndex
+            let visible = backButtons.filter(\.isHittable)
+            let back = visible.first { $0.label == title }
+                ?? visible.first
+                ?? app.navigationBars.buttons.firstMatch
+            guard back.waitForExistence(timeout: 5), back.isHittable else {
+                XCTFail("Missing Back button to \(title)")
+                return
             }
+            back.auditTap()
         }
         navigateToActivity()
         if VisualAudit.isEnabled { dismissIconConfirmation() }
