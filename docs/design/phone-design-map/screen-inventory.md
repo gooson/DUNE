@@ -141,7 +141,7 @@ SwiftUI View와 인라인 프레젠테이션 **126개**를 화면 단위로 대�
 | P07 | 자세 대칭 상세 | 자세 기록 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Posture/PostureSymmetryView.swift:4` |
 | P08 | 자세 전후 비교 | 자세 이력 | push | 상세 push · 한 열 | 적응형 두 pane | 접힘 후 pane 재배치 | `DUNE/Presentation/Posture/PostureComparisonView.swift:3` |
 
-## 라이프 · 습관 (13)
+## 라이프 · 습관 (17)
 
 | ID | 화면 | 진입 | 표시 방식 | 일반 iPhone | iPad | Duo | 코드 |
 |---|---|---|---|---|---|---|---|
@@ -158,6 +158,10 @@ SwiftUI View와 인라인 프레젠테이션 **126개**를 화면 단위로 대�
 | L11 | 습관 비교 결과 | 습관 비교 설정 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Life/HabitComparisonView.swift:116` |
 | L12 | 비교한 날짜 | 습관 비교 결과 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Life/HabitComparisonView.swift:281` |
 | L13 | 비교에 사용한 기록 | 비교한 날짜 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Life/HabitComparisonView.swift:319` |
+| L14 | 섭취 추가·수정 | Life 빠른 기록·이력 | sheet | 양과 시각 폼 | 중앙 시트 | 외부·내부 시트 | `DUNE/Presentation/Life/LifeIntakeSection.swift` |
+| L15 | 섭취 이력 | Life 빠른 기록 | sheet | 날짜별 목록 | 중앙 시트 | 외부·내부 시트 | `DUNE/Presentation/Life/LifeIntakeSection.swift` |
+| L16 | 물 목표와 카페인 상한 | Life 빠른 기록 | sheet | 목표와 상한 폼 | 중앙 시트 | 외부·내부 시트 | `DUNE/Presentation/Life/LifeIntakeSection.swift` |
+| L17 | 겹치는 섭취 비교 | Life 빠른 기록·섭취 이력 | sheet | 섭취 시각·양·출처 | 중앙 시트 | 외부·내부 시트 | `DUNE/Presentation/Life/LifeIntakeSection.swift` |
 
 ## 설정 · 기타 (8)
 

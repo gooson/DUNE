@@ -11,3 +11,5 @@ The approved browser prototype is a simulation with synthetic intake. The app en
 | Watch manual input and transfer | Enter quantity and date/time separately. Confirm local persistence and show waiting, delivered or failed transfer with retry when available. |
 
 Use the selected theme and semantic metric colors, visible units, and 44-point interactive rows. At large text sizes, values reflow. Empty records and unset limits have their own labels. Watch data has a pending state until the phone's receipt.
+
+[실제 앱 화면과 검증 범위](../phone-design-map/actual/life-intake-2026-12-13/index.html)
