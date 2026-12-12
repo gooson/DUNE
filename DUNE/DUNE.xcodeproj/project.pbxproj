@@ -150,6 +150,7 @@
 		145163EBE1762AB86EA8E2FA /* WorkoutSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3A3002AC391150B107AEF40 /* WorkoutSessionView.swift */; };
 		146F7C6D47E5CC482FF9E90C /* LifeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D321C9FD4ACCEAC91CF2FA0 /* LifeViewModel.swift */; };
 		1492DD3E52ADF5786348C6AE /* BodyCompositionViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D843DE1D4098676C47A9B23 /* BodyCompositionViewModelTests.swift */; };
+		14ACD1414BDAD1C4AC8D1171 /* 1.0.1.json in Resources */ = {isa = PBXBuildFile; fileRef = FD23DDDF64052B5CF0861351 /* 1.0.1.json */; };
 		14B13B70DF4016EB4425D824 /* ActiveRecoveryCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2595F1921594E0A2307D33CC /* ActiveRecoveryCard.swift */; };
 		14C4CA62D0153C8B6A750B84 /* AppOwnedBackup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69B11851AE1B3A579996894D /* AppOwnedBackup.swift */; };
 		15034F715ED3064BF173FACD /* Date+Validation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71684C2603805EAE1DB7A36C /* Date+Validation.swift */; };
@@ -3209,6 +3210,7 @@
 		FC77291CE5DF4997B8008345 /* WidgetScoreProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetScoreProvider.swift; sourceTree = "<group>"; };
 		FCB9DFA9C12FE3BBF452D401 /* RealtimeScoreBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RealtimeScoreBadge.swift; sourceTree = "<group>"; };
 		FD1F293988ACCA2CC6728759 /* InjuryStatisticsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InjuryStatisticsService.swift; sourceTree = "<group>"; };
+		FD23DDDF64052B5CF0861351 /* 1.0.1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = 1.0.1.json; sourceTree = "<group>"; };
 		FD517D366B81E1A6DFF4225E /* OneRMAnalysisSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneRMAnalysisSection.swift; sourceTree = "<group>"; };
 		FDB15B72B5A36F47B6BA65A4 /* AdaptivePaneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdaptivePaneView.swift; sourceTree = "<group>"; };
 		FDDD791DB65222E8420AB7E3 /* InjuryRiskAssessment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InjuryRiskAssessment.swift; sourceTree = "<group>"; };
@@ -3629,6 +3631,7 @@
 				E138D71BB120D6665B85D8E7 /* 0.8.0.json */,
 				0331A21431CBA284F7A9CCAB /* 0.9.0.json */,
 				A4BC77D07C96EDC938E1A140 /* 1.0.0.json */,
+				FD23DDDF64052B5CF0861351 /* 1.0.1.json */,
 				3B86E4DA2F54DAF3728251E2 /* catalog.json */,
 			);
 			path = "whats-new";
@@ -5946,6 +5949,7 @@
 				6B7EA7A287318F11EFFEB9CF /* 0.8.0.json in Resources */,
 				CF80BC7757AEA2512E0132A8 /* 0.9.0.json in Resources */,
 				D32A0EC975789A8C0C097433 /* 1.0.0.json in Resources */,
+				14ACD1414BDAD1C4AC8D1171 /* 1.0.1.json in Resources */,
 				4C08DB14D8DB36B5531EEC91 /* AppShortcuts.xcstrings in Resources */,
 				72B1C7C698C09A6AAB9009C3 /* ArtistEditions in Resources */,
 				3D95DBEFE4CEC05E6A55412F /* Assets.xcassets in Resources */,
@@ -7808,7 +7812,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.raftel.dailve.widget;
 				PRODUCT_NAME = DUNEWidget;
 				SDKROOT = iphoneos;
@@ -7844,7 +7848,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.raftel.dailve;
 				PRODUCT_NAME = DUNE;
 				SDKROOT = iphoneos;
@@ -7919,7 +7923,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.raftel.dailve.watchkitapp.widget;
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
@@ -8060,7 +8064,7 @@
 				INFOPLIST_KEY_NSMotionUsageDescription = "DUNE uses motion data to monitor your daily posture and walking patterns.";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.raftel.dailve;
 				LM_SKIP_METADATA_EXTRACTION = YES;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.raftel.dailve.watchkitapp;
 				PRODUCT_NAME = DUNEWatch;
 				SDKROOT = watchos;
@@ -8085,7 +8089,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.raftel.dailve.vision.widgets;
 				PRODUCT_NAME = DUNEVisionWidgets;
 				SDKROOT = xros;
@@ -8113,7 +8117,7 @@
 				INFOPLIST_KEY_NSMotionUsageDescription = "DUNE uses motion data to monitor your daily posture and walking patterns.";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.raftel.dailve;
 				LM_SKIP_METADATA_EXTRACTION = YES;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.raftel.dailve.watchkitapp;
 				PRODUCT_NAME = DUNEWatch;
 				SDKROOT = watchos;
@@ -8145,7 +8149,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.raftel.dailve.vision;
 				PRODUCT_NAME = DUNEVision;
 				SDKROOT = xros;
@@ -8266,7 +8270,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.raftel.dailve.vision;
 				PRODUCT_NAME = DUNEVision;
 				SDKROOT = xros;
@@ -8290,7 +8294,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.raftel.dailve.vision.widgets;
 				PRODUCT_NAME = DUNEVisionWidgets;
 				SDKROOT = xros;
@@ -8315,7 +8319,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.raftel.dailve.watchkitapp.widget;
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
@@ -8340,7 +8344,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.raftel.dailve.widget;
 				PRODUCT_NAME = DUNEWidget;
 				SDKROOT = iphoneos;
@@ -8394,7 +8398,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.raftel.dailve;
 				PRODUCT_NAME = DUNE;
 				SDKROOT = iphoneos;

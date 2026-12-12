@@ -1,5 +1,7 @@
 # What’s New 1.0.0 media provenance
 
+The [additional 24 screenshots](whats-new-media-1.0.1.md#기존-공지의-사진-전환) cover all 15 previously text-only entries in this release. The original six visual features are documented below.
+
 The feature order and media order follow `docs/design/layout-map/whats-new-visual-proposal.html` (2026-12-12). Source PNGs are preserved in the design map. App assets are JPEG exports made with `sips`, maximum dimension 1400 px, quality 78. The two Day Timeline exports remove the unrelated Apple Health backup warning visible above the timeline.
 
 These are captures of the app running in dedicated simulators. The stair, timeline, and route records use test or synthetic data; the images do not represent a user’s personal health records. The route coordinates are opt-in examples. The Red Breath and rest timer captures are also simulator captures.

@@ -8,7 +8,7 @@ struct WhatsNewManagerTests {
     @Test("The first public release includes features from every app area")
     func firstPublicRelease() throws {
         let manager = WhatsNewManager.shared
-        let release = try #require(manager.latestRelease)
+        let release = try #require(manager.currentRelease(for: "1.0.0"))
 
         #expect(release.version == "1.0.0")
         #expect(Set(release.features.map(\.area)) == Set(WhatsNewArea.allCases))
@@ -24,24 +24,24 @@ struct WhatsNewManagerTests {
         }
     }
 
-    @Test("Public catalog has one release and excludes prerelease versions")
-    func singlePublicRelease() throws {
+    @Test("Public catalog lists the current patch first and excludes prerelease versions")
+    func publicReleases() throws {
         let url = try #require(Bundle.main.url(forResource: "catalog", withExtension: "json"))
         let catalog = try JSONDecoder().decode(WhatsNewCatalogIndex.self, from: Data(contentsOf: url))
-        #expect(catalog.releases.map(\.version) == ["1.0.0"])
+        #expect(catalog.releases.map(\.version) == ["1.0.1", "1.0.0"])
         #expect(WhatsNewManager.shared.currentRelease(for: "0.9.0") == nil)
     }
 
     @Test("Two-component app version resolves to the public release, without matching unrelated patches")
     func matchesPublicVersion() throws {
         let manager = WhatsNewManager.shared
-        let version = manager.currentAppVersion()
-        let release = try #require(manager.currentRelease(for: version))
-
+        let release = try #require(manager.currentRelease(for: "1.0"))
         #expect(release.version == "1.0.0")
-        #expect(manager.currentRelease(for: "1.0") == release)
         #expect(manager.currentRelease(for: "1.0.0") == release)
-        #expect(manager.currentRelease(for: "1.0.1") == nil)
+        let patch = try #require(manager.currentRelease(for: manager.currentAppVersion()))
+        #expect(patch.version == "1.0.1")
+        #expect(patch == manager.latestRelease)
+        #expect(manager.currentRelease(for: "1.0.2") == nil)
         #expect(manager.currentRelease(for: "1..0") == nil)
     }
 
@@ -77,27 +77,21 @@ struct WhatsNewManagerTests {
     func bundledAnnouncementMedia() throws {
         let release = try #require(WhatsNewManager.shared.latestRelease)
         let featured = release.features.filter(\.isFeatured)
-        #expect(featured.map(\.id) == ["redBreathTheme"])
+        #expect(featured.map(\.id) == ["life-quick-water"])
         #expect(release.features.filter(\.isRecent).map(\.id) ==
-                ["redBreathTheme", "stairFloorEstimate", "watchRestAdjustment", "dayTimeline"])
+                ["life-quick-water", "nightlySleepPlan", "bodyAgeBeta", "stressContext", "workoutShareCard", "caffeineHistory",
+                 "equipmentFloors"])
+        #expect(Set(release.features.map(\.id)).count == release.features.count)
+        let previous = try #require(WhatsNewManager.shared.currentRelease(for: "1.0.0"))
+        #expect(Set(release.features.map(\.id)).isSuperset(of: previous.features.map(\.id)))
 
-        // The original text-only entries stay available until replacement captures are reviewed.
-        let originalTextOnlyIDs: Set<String> = [
-            "siriHealthQueries", "notifications", "widgets", "exerciseLogging", "trainingReadiness",
-            "muscleMap", "personalRecordsRevamp", "treadmillIncline", "advancedSleepAnalysis", "sleepDebt",
-            "postureAssessment", "habits", "watchWorkoutLiveActivity", "encryptedRecordBackup", "artistThemes"
-        ]
-        let requiredHighlightIDs: Set<String> = [
-            "redBreathTheme", "stairFloorEstimate", "watchRestAdjustment", "dayTimeline", "conditionScore",
-            "cardioRouteSharing"
-        ]
-        #expect(Set(release.features.filter { !$0.media.isEmpty }.map(\.id)).isSuperset(of: requiredHighlightIDs))
-
-        for feature in release.features {
-            if !originalTextOnlyIDs.contains(feature.id) {
-                #expect(!feature.media.isEmpty, "Missing visual evidence for \(feature.id)")
-                #expect(feature.platform?.isEmpty == false, "Missing supported devices for \(feature.id)")
-            }
+        #expect(previous.features.filter(\.isFeatured).map(\.id) == ["redBreathTheme"])
+        #expect(previous.features.count == 21)
+        #expect(release.features.count == 28)
+        for feature in previous.features + release.features {
+            #expect(!feature.media.isEmpty, "Missing visual evidence for \(feature.id)")
+            #expect(feature.platform?.isEmpty == false, "Missing supported devices for \(feature.id)")
+            #expect(feature.path?.isEmpty == false)
             for media in feature.media {
                 #expect(UIImage(named: media.assetName) != nil, "Missing bundle image \(media.assetName)")
                 #expect(!media.captionKey.isEmpty && !media.altKey.isEmpty)
@@ -108,7 +102,7 @@ struct WhatsNewManagerTests {
                 #expect(bundled != nil, "Missing bundle video \(name)")
             }
         }
-        #expect(featured.first?.videoResource == "redBreath")
+        #expect(release.features.first { $0.id == "redBreathTheme" }?.videoResource == "redBreath")
     }
 
 }
