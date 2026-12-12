@@ -771,8 +771,10 @@ final class ActivityViewModel {
         let supportsHealthKit = healthKitManager.isAvailable
         let canFetchSharedSnapshot = canReadHealth || !supportsHealthKit
         #if DEBUG
-        // Keep the recorded-volume UI regression independent of device HealthKit data.
-        let canQueryHealthKit = supportsHealthKit && canReadHealth && UITestSeedScenario.current() != .fatigueRegression
+        // Keep seeded readiness and recorded-volume fixtures independent of device HealthKit data.
+        let usesReadinessProgressFixture = ProcessInfo.processInfo.arguments.contains("--ui-readiness-record-progress")
+        let canQueryHealthKit = supportsHealthKit && canReadHealth
+            && UITestSeedScenario.current() != .fatigueRegression && !usesReadinessProgressFixture
         #else
         let canQueryHealthKit = supportsHealthKit && canReadHealth
         #endif

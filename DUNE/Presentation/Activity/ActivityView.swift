@@ -568,6 +568,7 @@ struct ActivityView: View {
         } currentValueLabel: {
             Text("\(available.formattedWithSeparator) / \(target.formattedWithSeparator) days")
         }
+        .tint(readinessInk.opacity(0.76))
     }
 
     private var readinessEdition: ArtistThemeEdition? { ArtistThemeEdition.forTheme(theme) }
@@ -643,6 +644,7 @@ struct ActivityView: View {
 
             if viewModel.trainingReadiness == nil, !viewModel.isLoading, let requestWorkoutHealthAccess {
                 AppleHealthConnectionButton(request: requestWorkoutHealthAccess)
+                    .tint(readinessInk)
             }
 
             if let readiness = viewModel.trainingReadiness {

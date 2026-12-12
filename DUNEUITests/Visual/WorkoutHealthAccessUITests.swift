@@ -66,7 +66,18 @@ final class WorkoutHealthAccessUITests: UITestBaseCase {
     }
 
     private func openWorkoutPreparation(exerciseID: String, search: String) {
-        openPickerExercise(exerciseID: exerciseID, search: search)
+        openPickerSearch(search)
+        let done = app.buttons["picker-search-done"].firstMatch
+        XCTAssertTrue(done.waitForExistence(timeout: 5))
+        done.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5))
+
+        let detail = app.buttons["picker-detail-\(exerciseID)"].firstMatch
+        XCTAssertTrue(detail.waitForExistence(timeout: 5) && detail.isHittable)
+        detail.tap()
+        let detailStart = app.buttons[AXID.exerciseDetailStart].firstMatch
+        XCTAssertTrue(detailStart.waitForExistence(timeout: 8))
+        detailStart.tap()
         XCTAssertTrue(element("exercise-start-screen").waitForExistence(timeout: 10))
         let start = app.buttons["exercise-start-button"].firstMatch
         XCTAssertTrue(start.waitForExistence(timeout: 5))
@@ -74,6 +85,13 @@ final class WorkoutHealthAccessUITests: UITestBaseCase {
     }
 
     private func openPickerExercise(exerciseID: String, search: String) {
+        openPickerSearch(search)
+        let row = app.buttons["picker-row-\(exerciseID)"].firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 10))
+        row.tap()
+    }
+
+    private func openPickerSearch(_ search: String) {
         navigateToActivity()
         let add = app.buttons["activity-toolbar-add"].firstMatch
         XCTAssertTrue(add.waitForExistence(timeout: 10))
@@ -83,9 +101,6 @@ final class WorkoutHealthAccessUITests: UITestBaseCase {
         XCTAssertTrue(searchField.waitForExistence(timeout: 5))
         searchField.tap()
         searchField.typeText(search)
-        let row = app.buttons["picker-row-\(exerciseID)"].firstMatch
-        XCTAssertTrue(row.waitForExistence(timeout: 10))
-        row.tap()
     }
 
     private func assertOfferVisible() {
