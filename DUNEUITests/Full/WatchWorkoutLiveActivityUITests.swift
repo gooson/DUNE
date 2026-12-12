@@ -265,10 +265,10 @@ final class WatchWorkoutLiveActivityUITests: UITestBaseCase {
 final class SystemWidgetDesignTests: UITestBaseCase {
     override var shouldSeedMockData: Bool { true }
     override var additionalLaunchArguments: [String] {
-        widgetLaunchArguments(theme: "desertWarm")
+        Self.widgetLaunchArguments(theme: "desertWarm")
     }
 
-    private func widgetLaunchArguments(theme: String) -> [String] {
+    nonisolated private static func widgetLaunchArguments(theme: String) -> [String] {
         [
             "--ui-test-theme", theme, "--ui-test-style", "light",
             "-AppleLanguages", "(en)", "-AppleLocale", "en_US"
@@ -281,7 +281,7 @@ final class SystemWidgetDesignTests: UITestBaseCase {
 
     func testRedBreathSystemWidgetFamilies() throws {
         var configuration = launchConfiguration
-        configuration.additionalArguments = widgetLaunchArguments(theme: "redBreath")
+        configuration.additionalArguments = Self.widgetLaunchArguments(theme: "redBreath")
         launchApp(with: configuration)
         try captureSystemWidgets()
     }
