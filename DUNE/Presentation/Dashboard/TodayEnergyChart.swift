@@ -98,7 +98,18 @@ struct TodayEnergyChart: View {
         .chartXScale(domain: window.interval.start...window.interval.end)
         .chartYScale(domain: -34...(example == nil ? 0 : 100))
         .chartYAxis {
-            if example != nil { AxisMarks(values: [0, 50, 100]) }
+            if example != nil {
+                AxisMarks(values: [0, 50, 100]) { value in
+                    AxisGridLine()
+                    AxisTick()
+                    AxisValueLabel {
+                        if let percent = value.as(Int.self) {
+                            Text(percent, format: .number)
+                                .foregroundStyle(Color.primary.opacity(0.8))
+                        }
+                    }
+                }
+            }
         }
         .chartXAxis {
             AxisMarks(values: [window.midnight]) { value in
@@ -124,7 +135,7 @@ struct TodayEnergyMiniTrend: View {
         Chart(example.points) { point in
             LineMark(x: .value("Time", point.date), y: .value("Estimate", point.percent),
                      series: .value("Segment", point.segment))
-            .foregroundStyle(DS.Color.hrv)
+            .foregroundStyle(Color.accentColor)
             .lineStyle(StrokeStyle(lineWidth: 2, lineCap: .round))
         }
         .chartYScale(domain: 0...100)
