@@ -7,9 +7,9 @@ status: draft
 
 # 폰 계열 전체 화면 인벤토리
 
-SwiftUI View와 인라인 프레젠테이션 **134개**를 화면 단위로 대조한다. W17·W18은 소스에 남아 있지만 현재 앱에서 호출하는 곳이 없어 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
+SwiftUI View와 인라인 프레젠테이션 **132개**를 화면 단위로 대조한다. W17·W18은 소스에 남아 있지만 현재 앱에서 호출하는 곳이 없어 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
 
-## 시작 · 오늘 · 알림 (27)
+## 시작 · 오늘 · 알림 (29)
 
 | ID | 화면 | 진입 | 표시 방식 | 일반 iPhone | iPad | Duo | 코드 |
 |---|---|---|---|---|---|---|---|
@@ -40,6 +40,8 @@ SwiftUI View와 인라인 프레젠테이션 **134개**를 화면 단위로 대�
 | T25 | 하루 기록 원본 | 타임라인 행 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/TodayTimelineView.swift:297` |
 | T26 | 새 배지 획득 | 알림함·시스템 배지 알림 | cover | 전체 화면 · 한 열 | 중앙 메달 · 가용 높이로 제한 | 접힘 한 열 → 펼침 크기 제한 | `DUNE/Presentation/Dashboard/WorkoutBadgeRevealView.swift:3` |
 | T27 | 누적 스트레스 기록 근거 | 누적 스트레스의 시간 선택 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/Components/CumulativeStressDayEvidence.swift:3` |
+| T28 | 에너지 잔량 | 오늘 에너지 카드 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/TodayEnergyView.swift:107` |
+| T29 | 에너지 입력 상태 | 에너지 잔량 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/TodayEnergyView.swift:403` |
 
 ## 활동 · 분석 (22)
 
