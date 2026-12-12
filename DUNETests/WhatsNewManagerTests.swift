@@ -54,6 +54,8 @@ struct WhatsNewManagerTests {
         #expect(feature.screenshotAsset == nil)
         #expect(feature.media.isEmpty)
         #expect(!feature.isFeatured)
+        #expect(!feature.isRecent)
+        #expect(feature.platformKey == nil)
         #expect(feature.videoResource == nil)
     }
 
@@ -63,7 +65,7 @@ struct WhatsNewManagerTests {
             id: "test", titleKey: "Title", summaryKey: "Summary", symbolName: "star", area: .today,
             screenshotAsset: "WhatsNew/1.0.0/test", pathKey: "Tap the bell in Today.",
             media: [WhatsNewMedia(assetName: "WhatsNew/1.0.0/test", captionKey: "Caption", altKey: "Description")],
-            isFeatured: true, videoResource: "preview"
+            isFeatured: true, isRecent: true, platformKey: "iPhone", videoResource: "preview"
         )
         let restored = try JSONDecoder().decode(WhatsNewFeatureItem.self, from: JSONEncoder().encode(feature))
 
@@ -76,6 +78,8 @@ struct WhatsNewManagerTests {
         let release = try #require(WhatsNewManager.shared.latestRelease)
         let featured = release.features.filter(\.isFeatured)
         #expect(featured.map(\.id) == ["redBreathTheme"])
+        #expect(release.features.filter(\.isRecent).map(\.id) ==
+                ["redBreathTheme", "stairFloorEstimate", "watchRestAdjustment", "dayTimeline"])
 
         // The original text-only entries stay available until replacement captures are reviewed.
         let originalTextOnlyIDs: Set<String> = [
@@ -92,6 +96,7 @@ struct WhatsNewManagerTests {
         for feature in release.features {
             if !originalTextOnlyIDs.contains(feature.id) {
                 #expect(!feature.media.isEmpty, "Missing visual evidence for \(feature.id)")
+                #expect(feature.platform?.isEmpty == false, "Missing supported devices for \(feature.id)")
             }
             for media in feature.media {
                 #expect(UIImage(named: media.assetName) != nil, "Missing bundle image \(media.assetName)")

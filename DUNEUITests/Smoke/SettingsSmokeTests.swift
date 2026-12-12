@@ -528,6 +528,12 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(featureRowID, maxSwipes: 12),
                       "S05 featured release card stays reachable")
         XCTAssertTrue(feature.isHittable, "S05 featured release card can be opened")
+        let captureDuo = ProcessInfo.processInfo.environment["DUNE_VISUAL_AUDIT_FOLD"] == "1"
+        if captureDuo {
+            VisualAudit.capture("FOLD:closed S05 featured release card")
+            VisualAudit.capture("FOLD:openFlat S05 featured release card")
+            reassertDuoOpenLandscapeIfNeeded()
+        }
         VisualAudit.capture("S05 featured release card")
         feature.auditTap()
 
@@ -537,6 +543,15 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(heroID, maxSwipes: 8),
                       "S06 first feature artwork remains reachable")
         VisualAudit.capture("S06 featured artwork hero")
+        if captureDuo {
+            VisualAudit.capture("FOLD:closed S06 featured artwork hero")
+        }
+
+        app.buttons[heroID].firstMatch.auditTap()
+        let imageDone = app.buttons["whatsnew-image-done"].firstMatch
+        XCTAssertTrue(imageDone.waitForExistence(timeout: 5), "The original capture opens at full size")
+        imageDone.auditTap()
+        XCTAssertTrue(imageDone.waitForNonExistence(timeout: 5), "Done returns to the feature detail")
 
         let stepTwoID = AXID.whatsNewArtwork(featureID, style: "step-2")
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(stepTwoID, maxSwipes: 12),

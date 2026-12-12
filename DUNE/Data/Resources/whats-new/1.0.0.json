@@ -21,7 +21,9 @@
         }
       ],
       "isFeatured": true,
-      "videoResource": "redBreath"
+      "videoResource": "redBreath",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true
     },
     {
       "id": "stairFloorEstimate",
@@ -46,7 +48,9 @@
           "captionKey": "The saved record shows the entered floor count.",
           "altKey": "iPhone workout record showing the saved machine value of 82 floors"
         }
-      ]
+      ],
+      "platformKey": "Apple Watch · iPhone",
+      "isRecent": true
     },
     {
       "id": "watchRestAdjustment",
@@ -66,7 +70,9 @@
           "captionKey": "Adjust the remaining rest in 10-second steps.",
           "altKey": "Apple Watch rest timer with minus 10 seconds, plus 10 seconds, and Done controls"
         }
-      ]
+      ],
+      "platformKey": "Apple Watch",
+      "isRecent": true
     },
     {
       "id": "dayTimeline",
@@ -86,7 +92,9 @@
           "captionKey": "Open a workout row to review its details.",
           "altKey": "Workout detail opened from the Today timeline"
         }
-      ]
+      ],
+      "platformKey": "iPhone · iPad",
+      "isRecent": true
     },
     {
       "id": "conditionScore",
@@ -101,7 +109,8 @@
           "captionKey": "See the score alongside HRV and resting heart rate.",
           "altKey": "Condition detail showing the current score, HRV, and resting heart rate"
         }
-      ]
+      ],
+      "platformKey": "iPhone · iPad"
     },
     {
       "id": "siriHealthQueries",
@@ -177,7 +186,8 @@
           "captionKey": "Hide the areas near the start and finish when sharing.",
           "altKey": "Route sharing preview with the start and finish areas hidden"
         }
-      ]
+      ],
+      "platformKey": "iPhone · iPad"
     },
     {
       "id": "treadmillIncline",
