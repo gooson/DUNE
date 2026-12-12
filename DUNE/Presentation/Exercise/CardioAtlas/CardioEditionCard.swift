@@ -84,11 +84,10 @@ struct CardioEditionCard: View {
             ZStack(alignment: .topTrailing) {
                 palette.background
                 if isPoster {
-                    Circle()
-                        .fill(palette.glow)
-                        .frame(width: 260, height: 260)
-                        .blur(radius: 66)
-                        .offset(x: 100, y: -140)
+                    RadialGradient(
+                        colors: [palette.glow.opacity(0.48), .clear],
+                        center: .topTrailing, startRadius: 8, endRadius: 310
+                    )
                 }
             }
             .frame(width: Self.size.width, height: Self.size.height)
@@ -138,7 +137,7 @@ struct CardioEditionCard: View {
     private var distance: some View {
         HStack(alignment: .firstTextBaseline, spacing: 3) {
             Text(verbatim: distanceValue)
-                .font(.system(size: 82, weight: isPoster ? .regular : .bold,
+                .font(.system(size: 82, weight: .bold,
                               design: isPoster ? .serif : .rounded))
                 .tracking(-5)
                 .minimumScaleFactor(0.55)

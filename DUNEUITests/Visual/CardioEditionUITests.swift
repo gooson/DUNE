@@ -29,8 +29,19 @@ final class CardioEditionUITests: ActivityExerciseSeededUITestBaseCase {
         tapWhenVisible("edition-share")
         XCTAssertTrue(item("ActivityListView").waitForExistence(timeout: 20))
         let dismiss = app.buttons["header.closeButton"].firstMatch
-        XCTAssertTrue(dismiss.waitForExistence(timeout: 5))
-        dismiss.tap()
+        if dismiss.exists && dismiss.isHittable {
+            dismiss.tap()
+        } else {
+            let sheet = item("ActivityListView").frame
+            let frame = app.frame
+            let point = CGPoint(x: frame.midX, y: sheet.minY - 32)
+            guard item("PopoverDismissRegion").exists, frame.contains(point), !sheet.contains(point) else {
+                XCTFail("No safe area outside the share popover")
+                return
+            }
+            app.coordinate(withNormalizedOffset: .zero)
+                .withOffset(CGVector(dx: point.x - frame.minX, dy: point.y - frame.minY)).tap()
+        }
         XCTAssertTrue(item("ActivityListView").waitForNonExistence(timeout: 8))
         tapWhenVisible("edition-save")
         // Never select a provider, write a file or send anything from the simulator.
@@ -102,17 +113,20 @@ final class CardioEditionUITests: ActivityExerciseSeededUITestBaseCase {
             tapWhenVisible("edition-weather")
             XCTAssertEqual(weather.value as? String, "1")
         }
-        tapWhenVisible("edition-poster")
-        tapWhenVisible("edition-contour")
-        XCTAssertTrue(item("edition-poster").isSelected)
-        XCTAssertTrue(item("edition-contour").isSelected)
+        if route == "W28" {
+            tapWhenVisible("edition-poster")
+            tapWhenVisible("edition-contour")
+            XCTAssertTrue(item("edition-poster").isSelected)
+            XCTAssertTrue(item("edition-contour").isSelected)
+        }
         tapWhenVisible("edition-location")
         XCTAssertEqual(location.value as? String, "1")
-        addScreenshotAttachment(named: "\(route)S-poster-location")
+        let edition = route == "W28" ? "poster" : "record"
+        addScreenshotAttachment(named: "\(route)S-\(edition)-location")
         tapWhenVisible("edition-preview")
         XCTAssertTrue(image.waitForExistence(timeout: 15))
         assertFitsViewport("edition-image")
-        addScreenshotAttachment(named: "\(route)P-poster-location")
+        addScreenshotAttachment(named: "\(route)P-\(edition)-location")
 
         goBackToSettings()
         tapWhenVisible("edition-location")

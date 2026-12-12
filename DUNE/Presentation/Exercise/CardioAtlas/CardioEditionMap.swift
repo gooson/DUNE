@@ -17,8 +17,9 @@ enum CardioEditionMap {
         let options = MKMapSnapshotter.Options()
         options.size = CGSize(width: 720, height: 478)
         options.scale = 1
-        options.mapType = .mutedStandard
-        options.showsBuildings = false
+        let configuration = MKStandardMapConfiguration(elevationStyle: .flat, emphasisStyle: .muted)
+        configuration.pointOfInterestFilter = .excludingAll
+        options.preferredConfiguration = configuration
         options.traitCollection = UITraitCollection(userInterfaceStyle: layout == .poster ? .dark : .light)
         options.region = CardioAtlasRouteGeometry.region(
             for: segments,
@@ -50,16 +51,32 @@ enum CardioEditionMap {
             let graphics = context.cgContext
             paper.setFill()
             graphics.fill(CGRect(origin: .zero, size: size))
-            tile.image.draw(in: CGRect(origin: .zero, size: size), blendMode: .normal,
-                            alpha: isPoster ? 0.48 : 0.59)
-
-            // The bundled edition art joins the print surface to the real map tiles.
+            let bounds = CGRect(origin: .zero, size: size)
+            // Keep luminance detail from the road network but use the edition's pigments.
             if let art = ArtistThemeEdition.forTheme(theme)?.artwork(for: .today,
                             scheme: isPoster ? .dark : .light).poster {
                 let rect = aspectFillRect(image: art.size, canvas: size)
-                art.draw(in: rect, blendMode: .softLight, alpha: isPoster ? 0.58 : 0.38)
+                art.draw(in: rect, blendMode: .normal, alpha: isPoster ? 0.60 : 0.85)
+                if isPoster {
+                    let tint = UIColor(named: prefix + "Glow") ?? paper
+                    graphics.setBlendMode(.multiply)
+                    graphics.setFillColor(tint.cgColor)
+                    graphics.fill(bounds)
+                    graphics.setBlendMode(.normal)
+                }
+            }
+            tile.image.draw(in: bounds, blendMode: isPoster ? .screen : .multiply, alpha: isPoster ? 0.54 : 0.78)
+
+            // The image meets the card surface without a hard tile edge.
+            let colors = [paper.cgColor, paper.withAlphaComponent(0).cgColor,
+                          paper.withAlphaComponent(0).cgColor, paper.cgColor] as CFArray
+            if let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(),
+                                         colors: colors, locations: [0, 0.18, 0.82, 1]) {
+                graphics.drawLinearGradient(gradient, start: .zero,
+                                            end: CGPoint(x: 0, y: size.height), options: [])
             }
 
+            // Draw the protected route last so the feathered tile edges never obscure it.
             graphics.setLineCap(.round)
             graphics.setLineJoin(.round)
             for segment in segments {
@@ -74,21 +91,12 @@ enum CardioEditionMap {
                 }
                 graphics.addPath(path.cgPath)
                 graphics.setStrokeColor(casing.cgColor)
-                graphics.setLineWidth(12)
+                graphics.setLineWidth(14)
                 graphics.strokePath()
                 graphics.addPath(path.cgPath)
                 graphics.setStrokeColor(route.cgColor)
-                graphics.setLineWidth(6)
+                graphics.setLineWidth(7)
                 graphics.strokePath()
-            }
-
-            // The image meets the card surface without a hard tile edge.
-            let colors = [paper.cgColor, paper.withAlphaComponent(0).cgColor,
-                          paper.withAlphaComponent(0).cgColor, paper.cgColor] as CFArray
-            if let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(),
-                                         colors: colors, locations: [0, 0.18, 0.82, 1]) {
-                graphics.drawLinearGradient(gradient, start: .zero,
-                                            end: CGPoint(x: 0, y: size.height), options: [])
             }
         }
     }
