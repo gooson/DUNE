@@ -43,6 +43,12 @@ related_solutions:
 - iPhone 17 전용 시뮬레이터의 `DUNEUITests/DailyWorkoutLoadUITests` 표준 실행은 최초와 조건부 재시도 모두 저장소 잠금 대기 60초에서 끝났다. XCTest가 시작되지 않았다. 일반 iPhone, iPad, Duo 접힘·펼침에서 A01·A22·A23의 새 캡처는 대기 상태다.
 - [레이아웃 및 조작 시안](../../design/layout-map/today-workout-load.md)에서 합성 기록 상태와 이동을 확인할 수 있다. [초안 PR #1138](https://github.com/gooson/DUNE/pull/1138)
 
+## 리뷰 후속 검증
+
+- `306957a57`에서 오늘 운동 부하용 보완 강도를 기존 훈련 부하의 강도 필드와 분리했다. `ActivityViewModelTests`와 `DailyWorkoutLoadServiceTests`의 단위 테스트 35개가 통과했다. 새 회귀 테스트는 보완 강도만 있는 과거 운동이 기존 훈련 부하를 바꾸지 않는지 확인한다.
+- 전용 iPad Pro 13-inch에서 `DailyWorkoutLoadUITests/testReadySummaryEvidenceAndContributions`의 첫 실행은 테스트 코드의 actor 격리 오류로 컴파일 단계에서 멈췄다. `7dd4e51ca`로 수정한 뒤 `DUNEUITests`의 `build-for-testing`은 성공했다. 표준 실행 재시도는 저장소 공용 잠금 대기 60초에서 끝나 XCTest가 시작되지 않았다.
+- Duo 실행도 공용 잠금 확인 단계에서 보류했다. 일반 iPhone, iPad, Duo 접힘·펼침의 A01·A22·A23 실제 캡처는 대기 상태다. PR은 초안으로 유지했다.
+
 ## 확인한 설계 원칙
 
 운동 기여의 강도가 비어 있다는 사실과 운동 기록의 읽기 범위가 불명확하다는 사실은 별개다. 합계 상태와 범위 근거에 각각 남겨야 사용자가 수치의 범위를 읽을 수 있다.
