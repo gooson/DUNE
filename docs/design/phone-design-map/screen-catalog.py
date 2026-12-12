@@ -106,6 +106,9 @@ GROUPS = {
         "HeartRateRecoveryInfoSheet|심박 회복 설명|운동·웰니스 지표|sheet|심박 변화/기준/설명",
         "WellnessRecordCoverageView|웰니스 기록 범위|측정 기록 아래|push|28일 수면 기록/지표별 일수",
         "WellnessRecordCoverageDetail|지표 측정 내역|H15 지표 행|push|측정 날짜/값/출처",
+        "NightSleepDetailView|지난밤 수면|H01 최근 수면|push|수면 시간/단계 타임라인/선택 구간",
+        "NightlyBedtimePlanView|오늘 밤 계획|H01 최근 수면·H17|push|수면 목표/일정/준비 알림",
+        "NightlyBedtimeEditor|취침 계획 편집|H18 계획 변경|sheet|기상 목표/미리 알림 간격/저장",
     ],
     "자세 · 촬영": [
         "PostureCaptureView|자세 촬영|웰니스·자세 이력|cover|촬영 안내/전면·측면/결과",

@@ -170,7 +170,8 @@ struct SleepQueryService: SleepQuerying, Sendable {
                     stage: stage,
                     duration: sample.endDate.timeIntervalSince(sample.startDate),
                     startDate: sample.startDate,
-                    endDate: sample.endDate
+                    endDate: sample.endDate,
+                    sourceName: sample.sourceRevision.source.name
                 )
             )
         }
@@ -194,7 +195,8 @@ struct SleepQueryService: SleepQuerying, Sendable {
                         stage: stage,
                         duration: duration,
                         startDate: start,
-                        endDate: end
+                        endDate: end,
+                        sourceName: sample.sourceRevision.source.name
                     )
                 ))
             }
