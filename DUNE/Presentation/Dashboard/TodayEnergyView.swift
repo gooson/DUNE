@@ -187,7 +187,7 @@ struct TodayEnergyView: View {
                         openInputs()
                     } label: {
                         HStack(spacing: DS.Spacing.xs) {
-                            Text("Input Status")
+                            Text(recordsAreLoading ? "Loading Health Records" : "Input Status")
                             Image(systemName: "chevron.forward")
                                 .font(.caption.weight(.semibold))
                                 .accessibilityHidden(true)
@@ -197,6 +197,7 @@ struct TodayEnergyView: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
+                    .disabled(recordsAreLoading)
                     .accessibilityIdentifier("today-energy-inputs")
                 }
                 HeroCard(tintColor: .accentColor) {
@@ -436,6 +437,7 @@ private struct TodayEnergyInputStatusView: View {
     }
 }
 
+@MainActor
 private struct TodayEnergyRecordLinks {
     let healthStatus: TodayTimelineHealth.Status
     let showsExample: Bool
