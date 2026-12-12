@@ -123,6 +123,7 @@ struct TodayEnergyChart: View {
             }
         }
         .frame(height: example == nil ? 106 : 200)
+        .clipped()
         .accessibilityLabel(example == nil ? "Recorded Timeline" : "Example Energy Timeline")
         .accessibilityIdentifier("today-energy-chart")
     }
@@ -142,6 +143,7 @@ struct TodayEnergyMiniTrend: View {
         .chartXAxis(.hidden)
         .chartYAxis(.hidden)
         .frame(height: 34)
+        .clipped()
         .accessibilityHidden(true)
     }
 }
