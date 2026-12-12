@@ -204,6 +204,10 @@ class StringCatalogFormattingTests(unittest.TestCase):
     @unittest.skipUnless(shutil.which("xcrun"), "Xcode tools required")
     def test_integer_labels_extract_the_translated_catalog_keys(self):
         cases = (
+            ("DUNE/Presentation/Life/WaterIntakeHero.swift",
+             CATALOGS[0], "Log %lld mL of water now", "Log %@ mL of water now"),
+            ("DUNE/Presentation/Life/WaterIntakeHero.swift",
+             CATALOGS[0], "Choose time for %lld mL of water", "Choose time for %@ mL of water"),
             ("DUNE/Presentation/Wellness/Components/WellnessSleepSummaryCard.swift",
              CATALOGS[0], "Recorded %lld of 7 nights", "Recorded %@ of 7 nights"),
             ("DUNEWatch/Views/Cardio/Components/HRZoneBar.swift",

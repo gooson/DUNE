@@ -104,7 +104,9 @@ struct WaterIntakeHero: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(isToday ? Text("Log \(amount) mL of water now") : Text("Choose time for \(amount) mL of water"))
+        .accessibilityLabel(isToday
+            ? Text("Log \(amount, specifier: "%lld") mL of water now")
+            : Text("Choose time for \(amount, specifier: "%lld") mL of water"))
         .accessibilityIdentifier("life-intake-water-\(amount)")
     }
 
