@@ -301,12 +301,13 @@ final class SettingsSmokeTests: UITestBaseCase {
     func testWhatsNewNotificationsDetailShowsArtwork() throws {
         openReleaseFromSettings()
 
-        _ = app.scrollToElementIfNeeded(AXID.whatsNewRow("notifications"))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.whatsNewRow("notifications"), maxSwipes: 18))
         let notificationsRow = app.descendants(matching: .any)[AXID.whatsNewRow("notifications")].firstMatch
         XCTAssertTrue(
             notificationsRow.waitForExistence(timeout: 5),
             "Notifications row should exist in What's New"
         )
+        addScreenshotAttachment(named: "S05 Today visual cards")
         notificationsRow.tap()
 
         let notificationsDetail = app.descendants(matching: .any)["whatsnew-detail-notifications"].firstMatch
@@ -320,12 +321,13 @@ final class SettingsSmokeTests: UITestBaseCase {
             artwork.waitForExistence(timeout: 5),
             "Notifications detail should show hero artwork"
         )
+        addScreenshotAttachment(named: "S06 Notifications screenshot")
     }
 
     func testWhatsNewSleepDebtDetailExists() throws {
         openReleaseFromSettings()
 
-        _ = app.scrollToElementIfNeeded(AXID.whatsNewRow("sleepDebt"))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.whatsNewRow("sleepDebt"), maxSwipes: 18))
         let sleepDebtRow = app.descendants(matching: .any)[AXID.whatsNewRow("sleepDebt")].firstMatch
         XCTAssertTrue(
             sleepDebtRow.waitForExistence(timeout: 5),
@@ -349,7 +351,7 @@ final class SettingsSmokeTests: UITestBaseCase {
     func testWhatsNewWidgetDetailExists() throws {
         openReleaseFromSettings()
 
-        _ = app.scrollToElementIfNeeded(AXID.whatsNewRow("widgets"))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.whatsNewRow("widgets"), maxSwipes: 18))
         let widgetsRow = app.descendants(matching: .any)[AXID.whatsNewRow("widgets")].firstMatch
         XCTAssertTrue(
             widgetsRow.waitForExistence(timeout: 5),
@@ -373,7 +375,7 @@ final class SettingsSmokeTests: UITestBaseCase {
     func testWhatsNewMuscleMapDetailExists() throws {
         openReleaseFromSettings()
 
-        _ = app.scrollToElementIfNeeded(AXID.whatsNewRow("muscleMap"))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.whatsNewRow("muscleMap"), maxSwipes: 18))
         let muscleMapRow = app.descendants(matching: .any)[AXID.whatsNewRow("muscleMap")].firstMatch
         XCTAssertTrue(
             muscleMapRow.waitForExistence(timeout: 5),
@@ -475,12 +477,12 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         openSettingsForAudit()
         openManualReleaseFromSettings()
         let release = app.scrollViews[AXID.whatsNewScreen].firstMatch
-        XCTAssertTrue(release.staticTexts["1.0.0"].firstMatch.waitForExistence(timeout: 5),
+        XCTAssertTrue(release.staticTexts["1.0.1"].firstMatch.waitForExistence(timeout: 5),
                       "Current manual release retains its catalog version")
-        let feature = app.descendants(matching: .any)[AXID.whatsNewRow("conditionScore")].firstMatch
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.whatsNewRow("conditionScore"), maxSwipes: 8),
+        let feature = app.descendants(matching: .any)[AXID.whatsNewRow("life-quick-water")].firstMatch
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.whatsNewRow("life-quick-water"), maxSwipes: 8),
                       "Current release feature stays reachable")
-        XCTAssertTrue(feature.label.contains("Condition Score"), "Feature keeps its supplied title")
+        XCTAssertTrue(feature.label.contains("Water at a glance"), "Feature keeps its supplied title")
         let captureDuo = ProcessInfo.processInfo.environment["DUNE_VISUAL_AUDIT_FOLD"] == "1"
         if captureDuo {
             VisualAudit.capture("FOLD:closed S05 release list")
@@ -490,9 +492,9 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         VisualAudit.capture("S05 manual release list")
         feature.auditTap()
 
-        let detail = app.scrollViews["whatsnew-detail-conditionScore"].firstMatch
+        let detail = app.scrollViews["whatsnew-detail-life-quick-water"].firstMatch
         XCTAssertTrue(detail.waitForExistence(timeout: 5), "Manual release opens its feature detail")
-        XCTAssertTrue(app.descendants(matching: .any)[AXID.whatsNewArtwork("conditionScore", style: "hero")]
+        XCTAssertTrue(app.descendants(matching: .any)[AXID.whatsNewArtwork("life-quick-water", style: "hero")]
             .firstMatch.waitForExistence(timeout: 5), "Original feature artwork remains")
         XCTAssertFalse(app.buttons["whatsnew-close-button"].exists,
                        "Manual release uses native Back instead of Done")
@@ -503,7 +505,7 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
 
         let detailBack = captureDuo
             ? app.buttons["BackButton"].firstMatch
-            : app.navigationBars["Condition Score"].buttons["BackButton"].firstMatch
+            : app.navigationBars["Water at a glance"].buttons["BackButton"].firstMatch
         XCTAssertTrue(detailBack.waitForExistence(timeout: 5) && detailBack.isHittable,
                       "Feature detail keeps native Back")
         detailBack.auditTap()
@@ -525,7 +527,7 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         let featureID = "redBreathTheme"
         let featureRowID = AXID.whatsNewRow(featureID)
         let feature = app.descendants(matching: .any)[featureRowID].firstMatch
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded(featureRowID, maxSwipes: 12),
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(featureRowID, maxSwipes: 30),
                       "S05 featured release card stays reachable")
         XCTAssertTrue(feature.isHittable, "S05 featured release card can be opened")
         let captureDuo = ProcessInfo.processInfo.environment["DUNE_VISUAL_AUDIT_FOLD"] == "1"
@@ -610,36 +612,38 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         openManualReleaseFromSettings()
         let window = app.windows.firstMatch.frame
         let release = app.scrollViews[AXID.whatsNewScreen].firstMatch
-        let version = release.staticTexts["1.0.0"].firstMatch
+        let version = release.staticTexts["1.0.1"].firstMatch
         XCTAssertTrue(version.waitForExistence(timeout: 5), "S05 MAX shows the catalog version")
         XCTAssertGreaterThan(version.frame.width, 0)
         XCTAssertLessThanOrEqual(version.frame.maxX, window.maxX - 4,
                                  "S05 MAX version stays inside the window")
         VisualAudit.capture("S05 MAX version header")
 
-        let feature = app.descendants(matching: .any)[AXID.whatsNewRow("conditionScore")].firstMatch
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.whatsNewRow("conditionScore"), maxSwipes: 8),
+        let feature = app.descendants(matching: .any)[AXID.whatsNewRow("life-quick-water")].firstMatch
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.whatsNewRow("life-quick-water"), maxSwipes: 8),
                       "S05 MAX feature row remains reachable")
-        XCTAssertTrue(feature.label.contains("Condition Score"), "S05 MAX keeps the full feature title")
+        XCTAssertTrue(feature.label.contains("Water at a glance"), "S05 MAX keeps the full feature title")
         XCTAssertLessThanOrEqual(feature.frame.maxX, window.maxX - 4)
+        addScreenshotAttachment(named: "S05 MAX feature row")
         VisualAudit.capture("S05 MAX feature row")
         feature.auditTap()
 
-        let detail = app.scrollViews["whatsnew-detail-conditionScore"].firstMatch
+        let detail = app.scrollViews["whatsnew-detail-life-quick-water"].firstMatch
         XCTAssertTrue(detail.waitForExistence(timeout: 5), "S06 MAX feature detail opens")
-        let title = detail.staticTexts["Condition Score"].firstMatch
-        let summary = detail.staticTexts["Check your HRV and resting heart rate to see how ready your body is each day."].firstMatch
+        let title = detail.staticTexts["Water at a glance"].firstMatch
+        let summary = detail.staticTexts["The glass fills as you log water. Set a daily goal to see your progress."].firstMatch
         XCTAssertTrue(title.waitForExistence(timeout: 5) && summary.waitForExistence(timeout: 5),
                       "S06 MAX retains its supplied title and summary")
         XCTAssertLessThanOrEqual(title.frame.maxX, window.maxX - 4)
         XCTAssertLessThanOrEqual(summary.frame.maxX, window.maxX - 4)
-        XCTAssertTrue(detail.staticTexts["1.0.0"].firstMatch.exists,
+        XCTAssertTrue(detail.staticTexts["1.0.1"].firstMatch.exists,
                       "S06 MAX retains the supplied version badge")
         VisualAudit.capture("S06 MAX feature header")
         for _ in 0..<4 where !summary.isHittable { detail.swipeUp() }
         XCTAssertTrue(summary.isHittable, "S06 MAX summary remains readable by scrolling")
+        addScreenshotAttachment(named: "S06 MAX readable summary")
         VisualAudit.capture("S06 MAX readable summary")
-        let back = app.navigationBars["Condition Score"].buttons["BackButton"].firstMatch
+        let back = app.navigationBars["Water at a glance"].buttons["BackButton"].firstMatch
         XCTAssertTrue(back.waitForExistence(timeout: 5) && back.isHittable,
                       "S06 MAX native Back stays reachable")
     }

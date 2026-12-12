@@ -118,15 +118,36 @@
       "summaryKey": "Ask Siri about last night's sleep or this week's workouts.",
       "symbolName": "waveform",
       "area": "today",
-      "pathKey": "Ask Siri on your iPhone, or run a DUNE health query in Shortcuts."
+      "pathKey": "Ask Siri on your iPhone, or run a DUNE health query in Shortcuts.",
+      "media": [
+        {
+          "assetName": "WhatsNew/SiriSleep",
+          "captionKey": "Choose a period to see sleep totals.",
+          "altKey": "Sleep query with total time and a breakdown by stage"
+        },
+        {
+          "assetName": "WhatsNew/SiriWorkouts",
+          "captionKey": "Switch to Workout Summary to see distance and time.",
+          "altKey": "Workout query with three records over 30 days"
+        }
+      ],
+      "platformKey": "iPhone"
     },
     {
       "id": "notifications",
       "titleKey": "Notifications",
-      "summaryKey": "Review unread insights and jump back into important updates any time.",
+      "summaryKey": "Find health updates and release news in separate tabs.",
       "symbolName": "bell.badge.fill",
       "area": "today",
-      "pathKey": "Tap the bell in Today."
+      "pathKey": "Tap the bell in Today.",
+      "media": [
+        {
+          "assetName": "WhatsNew/NotificationDetail",
+          "captionKey": "Tap a health notification to see its details.",
+          "altKey": "Body composition notification showing BMI and body fat percentage"
+        }
+      ],
+      "platformKey": "iPhone · iPad"
     },
     {
       "id": "widgets",
@@ -134,23 +155,52 @@
       "summaryKey": "Add DUNE widgets to your Home Screen and glance at your key scores without opening the app.",
       "symbolName": "square.grid.2x2.fill",
       "area": "today",
-      "pathKey": "Add a DUNE widget from the Home Screen widget gallery."
+      "pathKey": "Add a DUNE widget from the Home Screen widget gallery.",
+      "media": [
+        {
+          "assetName": "WhatsNew/TodayWidget",
+          "captionKey": "Check today’s scores on the Home Screen.",
+          "altKey": "Large Today widget with wellness, condition and training readiness scores"
+        }
+      ],
+      "platformKey": "iPhone · iPad"
     },
     {
       "id": "exerciseLogging",
       "titleKey": "Exercise Logging",
-      "summaryKey": "Log sets, reps, and weight with custom exercises, draft recovery, and search filters.",
+      "summaryKey": "See your last workout while logging each set.",
       "symbolName": "dumbbell.fill",
       "area": "activity",
-      "pathKey": "Open Activity and tap the add button to choose an exercise."
+      "pathKey": "Open Activity and tap the add button to choose an exercise.",
+      "media": [
+        {
+          "assetName": "WhatsNew/QuickExercise",
+          "captionKey": "Search by name or pick a recent exercise.",
+          "altKey": "Quick Start with a search field and recent exercises"
+        },
+        {
+          "assetName": "WhatsNew/StrengthSet",
+          "captionKey": "Adjust the weight and reps, then complete the set.",
+          "altKey": "Bench press set with weight and repetition controls"
+        }
+      ],
+      "platformKey": "iPhone · iPad"
     },
     {
       "id": "trainingReadiness",
       "titleKey": "Training Readiness",
-      "summaryKey": "Open recovery details, weekly stats, and suggestions built around your recent training.",
+      "summaryKey": "See how your recent sleep and heart rate readings contribute to today’s score.",
       "symbolName": "figure.strengthtraining.traditional",
       "area": "activity",
-      "pathKey": "Open the training readiness card in Activity."
+      "pathKey": "Open the training readiness card in Activity.",
+      "media": [
+        {
+          "assetName": "WhatsNew/ReadinessFactors",
+          "captionKey": "Compare the contributions of sleep and recovery.",
+          "altKey": "Training readiness score of 72 with five contributing factors"
+        }
+      ],
+      "platformKey": "iPhone · iPad"
     },
     {
       "id": "muscleMap",
@@ -158,15 +208,31 @@
       "summaryKey": "See which muscle groups are recovered, overloaded, or ready on an interactive body map.",
       "symbolName": "figure.stand",
       "area": "activity",
-      "pathKey": "Open the muscle map in Activity."
+      "pathKey": "Open the muscle map in Activity.",
+      "media": [
+        {
+          "assetName": "WhatsNew/RecoveryMap",
+          "captionKey": "Use the color scale to compare muscle groups.",
+          "altKey": "Front and back muscle maps with a recovery scale"
+        }
+      ],
+      "platformKey": "iPhone · iPad"
     },
     {
       "id": "personalRecordsRevamp",
-      "titleKey": "Personal Records Revamp",
-      "summaryKey": "Track 1RM, rep-max, and volume PRs with sparkline charts, delta badges, reward tiers, confetti celebrations, and shareable cards.",
+      "titleKey": "Personal Records",
+      "summaryKey": "Compare your best performance with earlier workouts.",
       "symbolName": "trophy.fill",
       "area": "activity",
-      "pathKey": "Open Personal Records in Activity."
+      "pathKey": "Open Personal Records in Activity.",
+      "media": [
+        {
+          "assetName": "WhatsNew/RunningBest",
+          "captionKey": "Select a period to follow your pace over time.",
+          "altKey": "Fastest running pace above a six-month history chart"
+        }
+      ],
+      "platformKey": "iPhone · iPad"
     },
     {
       "id": "cardioRouteSharing",
@@ -195,15 +261,41 @@
       "summaryKey": "Log incline during indoor walks and runs and see it in your workout history.",
       "symbolName": "figure.walk",
       "area": "activity",
-      "pathKey": "Start an indoor walk or run and enter incline in the workout controls."
+      "pathKey": "Start an indoor walk or run and enter incline in the workout controls.",
+      "media": [
+        {
+          "assetName": "WhatsNew/InclineControl",
+          "captionKey": "Tap the incline value when the treadmill grade changes.",
+          "altKey": "Indoor run with treadmill incline set to 10 percent"
+        },
+        {
+          "assetName": "WhatsNew/InclineWatch",
+          "captionKey": "On Watch, adjust the percentage and confirm.",
+          "altKey": "Watch incline editor with minus and plus buttons"
+        }
+      ],
+      "platformKey": "Apple Watch · iPhone"
     },
     {
       "id": "advancedSleepAnalysis",
-      "titleKey": "Advanced Sleep Analysis",
-      "summaryKey": "Five-axis sleep scoring with breathing disturbance tracking, nocturnal vitals, WASO analysis, and sleep-exercise correlation insights.",
+      "titleKey": "Sleep over the week",
+      "summaryKey": "Compare the last seven nights with your usual sleep range.",
       "symbolName": "moon.stars.fill",
       "area": "wellness",
-      "pathKey": "Open Sleep in Wellness to review your records."
+      "pathKey": "Open Sleep in Wellness to review your records.",
+      "media": [
+        {
+          "assetName": "WhatsNew/SleepWeek",
+          "captionKey": "Choose a day to see how long you slept.",
+          "altKey": "Seven-day sleep chart and personal range"
+        },
+        {
+          "assetName": "WhatsNew/SleepMissing",
+          "captionKey": "Blank days have no readings.",
+          "altKey": "Selected Wednesday with no sleep reading"
+        }
+      ],
+      "platformKey": "iPhone · iPad"
     },
     {
       "id": "sleepDebt",
@@ -211,23 +303,62 @@
       "summaryKey": "Spot your weekly sleep debt and compare recent rest against your baseline.",
       "symbolName": "moon.zzz.fill",
       "area": "today",
-      "pathKey": "Open Sleep in Wellness to review your records."
+      "pathKey": "Open Sleep in Wellness to review your records.",
+      "media": [
+        {
+          "assetName": "WhatsNew/DebtGauge",
+          "captionKey": "Tap the info button next to Sleep Debt.",
+          "altKey": "Sleep debt gauge showing a three-hour deficit"
+        },
+        {
+          "assetName": "WhatsNew/DebtGuide",
+          "captionKey": "Check how your baseline is calculated.",
+          "altKey": "Sleep debt explanation with baseline and severity levels"
+        }
+      ],
+      "platformKey": "iPhone · iPad"
     },
     {
       "id": "postureAssessment",
       "titleKey": "Posture Analysis",
-      "summaryKey": "Capture a photo and get AI-powered posture scoring with plumb-line overlay, symmetry comparison, trend tracking, and PDF reports.",
+      "summaryKey": "See shoulder and hip alignment in your photos and compare past results.",
       "symbolName": "figure.stand.line.dotted.figure.stand",
       "area": "wellness",
-      "pathKey": "Open Wellness and choose Posture Assessment."
+      "pathKey": "Open Wellness and choose Posture Assessment.",
+      "media": [
+        {
+          "assetName": "WhatsNew/PostureResults",
+          "captionKey": "Review the front and side assessments.",
+          "altKey": "Sample posture score and alignment measurements"
+        },
+        {
+          "assetName": "WhatsNew/PostureHistory",
+          "captionKey": "Compare scores across saved assessments.",
+          "altKey": "Posture history with two assessments"
+        }
+      ],
+      "platformKey": "iPhone · iPad"
     },
     {
       "id": "habits",
       "titleKey": "My Habits",
-      "summaryKey": "Track daily habits and keep auto achievements moving with your routine.",
+      "summaryKey": "Track daily habits and compare your progress week by week.",
       "symbolName": "checklist.checked",
       "area": "life",
-      "pathKey": "Open Life to view or manage your habits."
+      "pathKey": "Open Life to view or manage your habits.",
+      "media": [
+        {
+          "assetName": "WhatsNew/HabitCreate",
+          "captionKey": "Give your habit a name and an icon.",
+          "altKey": "New habit form with name field and icon choices"
+        },
+        {
+          "assetName": "WhatsNew/HabitWeekly",
+          "captionKey": "Check your completion rate in the weekly report.",
+          "altKey": "Weekly completion rates by habit"
+        }
+      ],
+      "platformKey": "iPhone · iPad"
     },
     {
       "id": "watchWorkoutLiveActivity",
@@ -235,7 +366,15 @@
       "summaryKey": "Start a workout on Apple Watch and check elapsed time or heart rate on your iPhone Lock Screen.",
       "symbolName": "applewatch",
       "area": "watch",
-      "pathKey": "Start a workout in DUNE on Apple Watch and check the paired iPhone Lock Screen."
+      "pathKey": "Start a workout in DUNE on Apple Watch and check the paired iPhone Lock Screen.",
+      "media": [
+        {
+          "assetName": "WhatsNew/LiveRun",
+          "captionKey": "Check your time and distance without unlocking iPhone.",
+          "altKey": "Outdoor run Live Activity showing time, heart rate, calories and distance"
+        }
+      ],
+      "platformKey": "Apple Watch · iPhone"
     },
     {
       "id": "encryptedRecordBackup",
@@ -243,15 +382,41 @@
       "summaryKey": "Save a copy of your DUNE records and keep the recovery key separately.",
       "symbolName": "lock.document",
       "area": "settings",
-      "pathKey": "Open Settings, then Data & Privacy, then Encrypted Backup File."
+      "pathKey": "Open Settings, then Data & Privacy, then Encrypted Backup File.",
+      "media": [
+        {
+          "assetName": "WhatsNew/BackupOptions",
+          "captionKey": "Choose where to save your backup.",
+          "altKey": "Options to export or restore an encrypted backup"
+        },
+        {
+          "assetName": "WhatsNew/BackupKey",
+          "captionKey": "Keep the recovery key separate from the file.",
+          "altKey": "Recovery key storage screen with the key hidden"
+        }
+      ],
+      "platformKey": "iPhone · iPad"
     },
     {
       "id": "artistThemes",
       "titleKey": "Artist Themes",
-      "summaryKey": "Choose a theme for your health screens and change the app icon in Settings.",
+      "summaryKey": "Preview colors and artwork before choosing a theme.",
       "symbolName": "paintpalette",
       "area": "settings",
-      "pathKey": "Open Settings and choose a theme under Appearance."
+      "pathKey": "Open Settings and choose a theme under Appearance.",
+      "media": [
+        {
+          "assetName": "WhatsNew/OceanPreview",
+          "captionKey": "Preview the theme in light or dark mode.",
+          "altKey": "Ocean Cool preview in dark mode"
+        },
+        {
+          "assetName": "WhatsNew/OceanToday",
+          "captionKey": "Return to Today to see your theme.",
+          "altKey": "Today with an ocean wave behind the condition score"
+        }
+      ],
+      "platformKey": "iPhone · iPad"
     }
   ]
 }

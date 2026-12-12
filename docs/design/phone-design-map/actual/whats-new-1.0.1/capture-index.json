@@ -1,0 +1,213 @@
+{
+  "version": "1.0.1",
+  "build": "1",
+  "runtime": "iOS 27.2",
+  "base": "805d7c87c",
+  "maximumTextBase": "d5e58754d",
+  "captures": [
+    {
+      "file": "phone-T11.png",
+      "device": "iPhone 18 Pro",
+      "title": "알림함의 읽지 않은 새 소식",
+      "source": {
+        "bundle": "Test-DUNEUITests-2026.12.13_05-27-21-+0900.xcresult",
+        "attachment": "T11 current release in News_0_BA0B41C9-6911-47CB-BD82-94AA9E773D43.png",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()"
+      },
+      "sha256": "56f1f7ec21b486e2d67558e41ce6c4def9ef70af83d17dc3a9f085aedcb0e62f"
+    },
+    {
+      "file": "phone-S05.png",
+      "device": "iPhone 18 Pro",
+      "title": "대표 카드와 최근 변경",
+      "source": {
+        "bundle": "Test-DUNEUITests-2026.12.13_05-27-21-+0900.xcresult",
+        "attachment": "S05 public release_0_44722C80-A179-4037-BB16-17F7D9E2B03C.png",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()"
+      },
+      "sha256": "3cd667abd698056784df50c85783ffbd4ac7bd503e86121e86489c24680ea958"
+    },
+    {
+      "file": "phone-S06.png",
+      "device": "iPhone 18 Pro",
+      "title": "수분 섭취와 Watch 기록",
+      "source": {
+        "bundle": "Test-DUNEUITests-2026.12.13_05-27-21-+0900.xcresult",
+        "attachment": "S06 public release feature_0_48DCE299-30EB-4F2C-97A7-DF8DB5850271.png",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()"
+      },
+      "sha256": "915955029e9595bfb18d53aa8b20a5e89ddf0508c54adffd1fd6c9a2179440e8"
+    },
+    {
+      "file": "phone-S05-today.png",
+      "device": "iPhone 18 Pro",
+      "title": "오늘 · 기존 기능의 사진 카드",
+      "source": {
+        "bundle": "Test-DUNEUITests-2026.12.13_05-27-21-+0900.xcresult",
+        "attachment": "S05 Today visual cards_0_DB2D85F0-9707-469C-B9E1-B74522594B69.png",
+        "test": "SettingsSmokeTests/testWhatsNewNotificationsDetailShowsArtwork()"
+      },
+      "sha256": "bcc4b5a20eeef2333339bd7f5bb41bb057bb6dfcae8f09930f7132dfbf3100fa"
+    },
+    {
+      "file": "phone-S06-notifications.png",
+      "device": "iPhone 18 Pro",
+      "title": "알림 · 화면과 사용법",
+      "source": {
+        "bundle": "Test-DUNEUITests-2026.12.13_05-27-21-+0900.xcresult",
+        "attachment": "S06 Notifications screenshot_0_2205D789-314F-4AD9-9104-0683CFE67CFA.png",
+        "test": "SettingsSmokeTests/testWhatsNewNotificationsDetailShowsArtwork()"
+      },
+      "sha256": "0dec310aa554758bdedaec72a3344718f0de44b98aaeee89e8be164c6a19f2b1"
+    },
+    {
+      "file": "ipad-T11.png",
+      "device": "iPad Pro 13형",
+      "title": "알림함의 읽지 않은 새 소식",
+      "source": {
+        "bundle": "Test-DUNEUITests-2026.12.13_05-29-23-+0900.xcresult",
+        "attachment": "T11 current release in News_0_23BD82CE-FEAA-464A-8A7E-3F4B1160A103.png",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()"
+      },
+      "sha256": "4b95e2056b6d33421544f837e18a23d4ea551f81fcbacf203d2f922ea70c8b00"
+    },
+    {
+      "file": "ipad-S05.png",
+      "device": "iPad Pro 13형",
+      "title": "대표 카드와 최근 변경",
+      "source": {
+        "bundle": "Test-DUNEUITests-2026.12.13_05-29-23-+0900.xcresult",
+        "attachment": "S05 public release_0_026A406A-D6A1-4886-B1D5-13AA20507F0D.png",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()"
+      },
+      "sha256": "13f685b1eea5689c869aa4390202f299df35961f6c88f6682d02200a4b8465f2"
+    },
+    {
+      "file": "ipad-S06.png",
+      "device": "iPad Pro 13형",
+      "title": "수분 섭취와 Watch 기록",
+      "source": {
+        "bundle": "Test-DUNEUITests-2026.12.13_05-29-23-+0900.xcresult",
+        "attachment": "S06 public release feature_0_D6A522ED-8936-4492-A188-35F921004692.png",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()"
+      },
+      "sha256": "c98c9fd920d6d1517e622604e3608b196ce8c0af81b92f2c83706929fa5268b5"
+    },
+    {
+      "file": "ipad-S05-today.png",
+      "device": "iPad Pro 13형",
+      "title": "오늘 · 기존 기능의 사진 카드",
+      "source": {
+        "bundle": "Test-DUNEUITests-2026.12.13_05-29-23-+0900.xcresult",
+        "attachment": "S05 Today visual cards_0_62F79022-CC9E-45CB-A08C-E616E7B8D767.png",
+        "test": "SettingsSmokeTests/testWhatsNewNotificationsDetailShowsArtwork()"
+      },
+      "sha256": "dc6466dc0f036c9ea04ba13795d7e4d2cdbb7694732833b8a90f6f7746794824"
+    },
+    {
+      "file": "ipad-S06-notifications.png",
+      "device": "iPad Pro 13형",
+      "title": "알림 · 화면과 사용법",
+      "source": {
+        "bundle": "Test-DUNEUITests-2026.12.13_05-29-23-+0900.xcresult",
+        "attachment": "S06 Notifications screenshot_0_DD1F9E8A-BD2B-44FD-82C8-9BA56654E0A1.png",
+        "test": "SettingsSmokeTests/testWhatsNewNotificationsDetailShowsArtwork()"
+      },
+      "sha256": "8e9158a64a1c85416437a1620857554192f89d7e391dda3924db2b0bb9834b7f"
+    },
+    {
+      "file": "phone-S05-max.png",
+      "device": "iPhone 18 Pro · 최대 글씨",
+      "title": "최대 글씨 · 목록",
+      "source": {
+        "bundle": "Test-DUNEUITests-2026.12.13_04-49-08-+0900.xcresult",
+        "attachment": "S05 MAX feature row_0_7E7C9A61-D7DE-4182-8BEF-0738752C474E.png",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListAndDetailAtMaximumAccessibilitySize()"
+      },
+      "sha256": "9586a640998e86d27e40df349db1bf0caa14ef40716433c48159889fdfa66b98"
+    },
+    {
+      "file": "phone-S06-max.png",
+      "device": "iPhone 18 Pro · 최대 글씨",
+      "title": "최대 글씨 · 대표 카드 설명",
+      "source": {
+        "bundle": "Test-DUNEUITests-2026.12.13_04-49-08-+0900.xcresult",
+        "attachment": "S06 MAX readable summary_0_3EE41E1E-710F-4A04-AA35-B8180D489CED.png",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListAndDetailAtMaximumAccessibilitySize()"
+      },
+      "sha256": "366ebfd7cb08e2059c3f0ff7ba6d33d4468b604d53f91b26136ca1f5485813f9"
+    },
+    {
+      "file": "duo-folded-T11.png",
+      "device": "iPhone Duo",
+      "title": "접힘 · 알림함",
+      "source": {
+        "bundle": "Test-DUNEUITests-2026.12.13_05-23-36-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListOpensFeatureAndReturns",
+        "checkpoint": "006-1398x2034.png",
+        "viewport": "466 × 678"
+      },
+      "sha256": "1e0eebc3aac8f92d8d2924ab4d4f4a922b68aa1b9de09ffbe616d3cab6b5d466"
+    },
+    {
+      "file": "duo-folded-S05.png",
+      "device": "iPhone Duo",
+      "title": "접힘 · 목록",
+      "source": {
+        "bundle": "Test-DUNEUITests-2026.12.13_05-23-36-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListOpensFeatureAndReturns",
+        "checkpoint": "008-1398x2034.png",
+        "viewport": "466 × 678",
+        "activeDisplay": [
+          1
+        ]
+      },
+      "sha256": "f5164b9cee97ffc1e37f4b81990d73bc05d505b31568c21b9a89fe18d2d340ed"
+    },
+    {
+      "file": "duo-open-S05.png",
+      "device": "iPhone Duo",
+      "title": "펼침 · 목록",
+      "source": {
+        "bundle": "Test-DUNEUITests-2026.12.13_05-23-36-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListOpensFeatureAndReturns",
+        "checkpoint": "011-2007x2853.png",
+        "viewport": "951 × 669",
+        "activeDisplay": [
+          3
+        ]
+      },
+      "sha256": "b4064ec9a522d932c771431c97443835dcd92bd46f0c04a225170c346afed7fa"
+    },
+    {
+      "file": "duo-open-S06.png",
+      "device": "iPhone Duo",
+      "title": "펼침 · 수분 섭취 상세",
+      "source": {
+        "bundle": "Test-DUNEUITests-2026.12.13_05-23-36-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListOpensFeatureAndReturns",
+        "checkpoint": "013-2007x2853.png",
+        "viewport": "951 × 669",
+        "activeDisplay": [
+          3
+        ]
+      },
+      "sha256": "440ba89ef0d8435731860675099ecf4529248653cd3e08eb4ab96134d8949b4f"
+    },
+    {
+      "file": "duo-folded-S06.png",
+      "device": "iPhone Duo",
+      "title": "접힘 · 수분 섭취 상세",
+      "source": {
+        "bundle": "Test-DUNEUITests-2026.12.13_05-23-36-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListOpensFeatureAndReturns",
+        "checkpoint": "014-1398x2034.png",
+        "viewport": "466 × 678",
+        "activeDisplay": [
+          1
+        ]
+      },
+      "sha256": "9bafb07794394de9d83ba89e66ace6525f6abb37c54a0b56c05e50119737c916"
+    }
+  ]
+}

@@ -26,20 +26,15 @@ struct WhatsNewView: View {
                 }
 
                 let remaining = release.features.filter { $0.id != featured?.id }
-                let highlights = remaining.filter { !$0.media.isEmpty }
-                let recent = highlights.filter(\.isRecent)
-                let otherHighlights = highlights.filter { !$0.isRecent }
+                let recent = remaining.filter(\.isRecent)
                 if !recent.isEmpty {
-                    visualSection("Recently updated", features: recent)
-                }
-                if !otherHighlights.isEmpty {
-                    visualSection(recent.isEmpty ? "Highlights" : "Also in this release", features: otherHighlights)
+                    visualSection(String(localized: "Recently updated"), features: recent)
                 }
 
-                let featuresByArea = Dictionary(grouping: remaining.filter(\.media.isEmpty), by: \.area)
+                let featuresByArea = Dictionary(grouping: remaining.filter { !$0.isRecent }, by: \.area)
                 ForEach(WhatsNewArea.allCases, id: \.self) { area in
                     if let features = featuresByArea[area] {
-                        featureSection(area: area, features: features)
+                        visualSection(area.badgeTitle, features: features)
                     }
                 }
             }
@@ -75,7 +70,7 @@ struct WhatsNewView: View {
 
     // MARK: - Release Section
 
-    private func visualSection(_ title: LocalizedStringKey, features: [WhatsNewFeatureItem]) -> some View {
+    private func visualSection(_ title: String, features: [WhatsNewFeatureItem]) -> some View {
         let size: GridItem.Size = dynamicTypeSize.isAccessibilitySize ? .flexible() : .adaptive(minimum: 256)
         return VStack(alignment: .leading, spacing: DS.Spacing.md) {
             Text(title)
@@ -86,20 +81,6 @@ struct WhatsNewView: View {
                     featureLink(for: feature) {
                         WhatsNewVisualCard(feature: feature, isFeatured: false)
                     }
-                }
-            }
-        }
-    }
-
-    private func featureSection(area: WhatsNewArea, features: [WhatsNewFeatureItem]) -> some View {
-        VStack(alignment: .leading, spacing: DS.Spacing.md) {
-            Text(area.badgeTitle)
-                .font(DS.Typography.sectionTitle)
-                .accessibilityAddTraits(.isHeader)
-
-            ForEach(features) { feature in
-                featureLink(for: feature) {
-                    WhatsNewFeatureRow(feature: feature)
                 }
             }
         }
@@ -269,54 +250,6 @@ private struct WhatsNewVisualCard: View {
         }
         .padding(isFeatured ? DS.Spacing.lg : DS.Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
-    }
-}
-
-// MARK: - Feature Row
-
-private struct WhatsNewFeatureRow: View {
-    let feature: WhatsNewFeatureItem
-
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
-    private var tintColor: Color {
-        WhatsNewStyle.tintColor(for: feature.area)
-    }
-
-    var body: some View {
-        let rowLayout = dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.md))
-            : AnyLayout(HStackLayout(alignment: .top, spacing: DS.Spacing.md))
-        return rowLayout {
-            Image(systemName: feature.symbolName)
-                .font(.system(size: 20, weight: .semibold))
-                .foregroundStyle(.white)
-                .frame(width: 40, height: 40)
-                .background(
-                    tintColor.gradient,
-                    in: RoundedRectangle(cornerRadius: DS.Radius.md, style: .continuous)
-                )
-                .accessibilityHidden(true)
-
-            VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                Text(feature.title)
-                    .font(.headline)
-                    .fixedSize(horizontal: false, vertical: true)
-
-                Text(feature.summary)
-                    .font(.subheadline)
-                    .foregroundStyle(DS.Color.textSecondary)
-                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 3)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .padding(DS.Spacing.md)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.xl, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: DS.Radius.xl, style: .continuous)
-                .strokeBorder(.white.opacity(DS.Opacity.light))
-        )
-        .accessibilityElement(children: .combine)
     }
 }
 

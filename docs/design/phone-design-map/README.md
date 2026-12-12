@@ -9,6 +9,8 @@ status: in-progress
 
 # DUNE 전체 디자인맵
 
+2026-12-13 [1.0.1 새 소식](actual/whats-new-1.0.1/index.html)에 T11 알림함, S05 대표 카드와 기존 오늘 항목, S06 수분 섭취와 알림 상세를 등록했다.
+
 2026-12-12 [S05·S06 새 소식 실제 화면](actual/whats-new-visual-2026-12-12/index.html)에 iPhone·iPad 목록과 상세, Duo 접힘·펼침 목록과 펼침 상세를 등록했다. Today 인스펙터 수정 후 Duo 접힘 복귀 직후의 상세·사진·영상을 추가했다. 건강 Q&A는 Duo 접힘의 일반 글씨, iPhone과 Duo 펼침의 최대 글씨에서 실제 앱 화면을 확인했다. 수정 전 팝오버 화면도 기록에 남겼다.
 
 2026-12-12 [최근 추가 화면 12종 재설계](actual/recent-screen-redesign-2026-12-07/index.html)를 추가했다. 전용 시뮬레이터에서 새로 촬영한 붉은 항적 다크 테마의 합성 기록 갤러리다. iPhone 18 Pro Max 15장 · iPad Pro 13형 (M5) 15장 · iPhone Duo 접힘 15장 · iPhone Duo 펼침 15장. 화면별 출처와 미확인 범위를 갤러리에 기록했다.
