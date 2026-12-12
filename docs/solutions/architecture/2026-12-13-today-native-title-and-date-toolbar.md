@@ -55,3 +55,5 @@ Dashboard가 `.principal` 배치의 버튼에 날짜와 제목을 모두 넣고 
 ## Verification
 
 표준 iOS Simulator 빌드 및 문자열 카탈로그 검사 13개가 통과했다. iPhone 4개, iPad 1개, Duo 접힘·펼침 각 1개로 중복을 제외한 XCTest 7개가 통과했다. iPhone의 Today 제목 접근성 높이는 40.7 → 20.7 → 40.7pt였으며 달력 원점은 x20, y66pt로 유지됐다. Duo에서는 시스템 레일의 달력과 활성 LCD·LCD-1을 확인했다. [T03·T20·T21 원본 16장과 실행 출처](../../design/phone-design-map/actual/today-navigation-2026-12-13/index.html)
+
+원격 main `1b69a4d14`의 Today 에너지·브리핑 배치를 통합한 뒤 날짜 탐색 네 기기와 iPhone 스크롤을 다시 검사해 5개가 통과했다. 갤러리의 16장은 통합 빌드 `fa6dbcab7`에서 다시 저장한 화면이다.
