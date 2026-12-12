@@ -45,4 +45,4 @@ related_solutions:
 
 ## 검증
 
-iOS 단위 테스트 57건과 iPhone UI 6건, iPad UI 1건이 통과했다. [실제 화면과 캡처 출처](../../design/phone-design-map/actual/badge-reveal-2026-12-12/index.html)에 iPhone 기본·동작 줄이기·개인 기록과 iPad 배지 공개를 등록했다. Duo 접힘·펼침은 Xcode 27.2 전용 런타임의 데이터 마이그레이션 실패 이후 재개 조건을 캡처 인덱스에 기록했다.
+iOS 단위 67건, iPhone UI 6개 고유 시나리오, iPad UI 1건, Duo UI 1건이 통과했다. iPhone의 일반 동작과 동작 줄이기는 기기 설정을 확인한 뒤 각각 재실행했다. Duo는 접힘·펼침의 활성 디스플레이, 네이티브 캡처, 접근성 계층으로 확인했다. [실제 화면과 캡처 출처](../../design/phone-design-map/actual/badge-reveal-2026-12-12/index.html)에 흐름별 캡처와 앞선 실행에서 발생한 실패를 보존했다.

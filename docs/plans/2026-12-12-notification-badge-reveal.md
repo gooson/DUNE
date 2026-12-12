@@ -37,4 +37,6 @@ related_brainstorms: [2026-03-03-workout-reward-system]
 
 ## 실행 결과
 
-iOS 단위 57건, iPhone UI 6건과 iPad UI 1건이 통과했다. T26의 iPhone 기본·동작 줄이기와 iPad 캡처, T16 iPhone 캡처는 [실제 화면](../design/phone-design-map/actual/badge-reveal-2026-12-12/index.html)에 보존했다. Duo의 기존 전용 복제본과 새 전용 기기에서 런타임 데이터 마이그레이션이 실패해 두 자세를 미검증으로 남겼다.
+최신 main을 반영한 앱 소스에서 iOS 단위 67건, iPhone UI 6개 고유 시나리오, iPad UI 1건, Duo UI 1건을 확인했다. iPhone 첫 실행 5/6에서는 전용 기기의 동작 줄이기가 켜져 있었다. 첫 수정에서 배지 재생·T16 이동과 정지 화면을 확인했고, 설정 복원은 Settings를 새로 열고 스위치 값을 조회하도록 보완해 관련 두 테스트를 다시 통과했다.
+
+Duo는 초기 런타임 실패를 기록한 뒤 앱을 기동하고, 실행 중 외부 LCD(1)와 내부 LCD-1(3)의 활성 상태를 각각 확인했다. XCTest는 접힌 배지에서 펼친 배지로 이동해 동일 기록값과 T16을 확인했다. 각 기기의 [실제 캡처와 출처](../design/phone-design-map/actual/badge-reveal-2026-12-12/index.html)를 갱신했다.
