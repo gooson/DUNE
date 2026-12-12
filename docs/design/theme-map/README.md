@@ -7,7 +7,7 @@ status: in-progress
 
 # DUNE 테마 맵
 
-2026-12-12 [Watch 세트 휴식 시간 조절](themes/dune-watch-rest-adjustment.html)은 40mm·46mm 비율로 두 방식의 타이머와 조작 행을 비교한다. 길게 누르기 방식이 선택됐다. [레이아웃 기준](../layout-map/watch-rest-adjustment-proposal.md)
+2026-12-12 [Watch 세트 휴식 시간 조절](themes/dune-watch-rest-adjustment.html)은 40mm·46mm 비율로 두 방식의 타이머와 조작 행을 비교한다. 길게 누르기 방식을 [Watch 앱에 적용하고 실제 화면을 캡처했다](../phone-design-map/actual/watch-rest-adjustment-2026-12-12/index.html). [레이아웃 기준](../layout-map/watch-rest-adjustment-proposal.md)
 
 2026-12-01 [Watch 운동 중 경사도 시안](themes/dune-watch-incline-compact.html)은 거리 위 버튼과 심박 아래 버튼을 비교한다. 40mm·46mm 비율과 경사도 편집을 체험할 수 있다. [레이아웃 기준](../layout-map/watch-incline-compact-proposal.md)은 사용자가 선택한 A안을 설명한다. [40mm·46mm 실제 화면](../phone-design-map/actual/watch-incline-compact-2026-12-01/index.html)을 함께 볼 수 있다.
 

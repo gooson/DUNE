@@ -1,7 +1,7 @@
 ---
 topic: watch-rest-adjustment
 date: 2026-12-12
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - docs/solutions/general/2026-10-14-watch-rest-timer-rpe-layout.md
