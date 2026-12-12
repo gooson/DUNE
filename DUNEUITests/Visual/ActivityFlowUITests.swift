@@ -205,7 +205,7 @@ final class ActivityFlowUITests: SeededUITestBaseCase {
             XCTAssertTrue(evidence.label.contains("One sleep record from the last seven days is needed"))
             XCTAssertEqual(evidence.label.contains("A workout record is needed"), expectsWorkoutRecord,
                            "The empty state needs a workout record; the partial state already has one")
-            addScreenshotAttachment(named: "A01-readiness-evidence-\(state)")
+            capture("A01-readiness-evidence-\(state)")
         }
     }
 

@@ -13,12 +13,12 @@ final class WorkoutHealthAccessUITests: UITestBaseCase {
     func testStrengthWorkoutCanStartWithoutConnecting() {
         openWorkoutPreparation(exerciseID: "barbell-bench-press", search: "Bench Press")
         assertOfferVisible()
-        addScreenshotAttachment(named: "Workout Health strength offer")
+        capture("Workout Health strength offer")
 
         app.buttons["workout-health-skip"].firstMatch.tap()
         XCTAssertTrue(element("workout-session-screen").waitForExistence(timeout: 10))
         XCTAssertFalse(element("workout-health-preparation").exists)
-        addScreenshotAttachment(named: "Workout Health strength skipped")
+        capture("Workout Health strength skipped")
     }
 
     func testStrengthWorkoutConnectionRequiresStartConfirmation() {
@@ -108,6 +108,14 @@ final class WorkoutHealthAccessUITests: UITestBaseCase {
         XCTAssertTrue(app.buttons["workout-health-connect"].firstMatch.exists)
         XCTAssertTrue(app.buttons["workout-health-skip"].firstMatch.exists)
         XCTAssertFalse(app.buttons["workout-health-start"].firstMatch.exists)
+    }
+
+    private func capture(_ name: String) {
+        if VisualAudit.isEnabled {
+            VisualAudit.capture(name)
+        } else {
+            addScreenshotAttachment(named: name)
+        }
     }
 
     private func element(_ identifier: String) -> XCUIElement {
