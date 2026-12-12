@@ -19,7 +19,7 @@ struct LifeIntakeSection: View {
 
     // Carry the initial values in the presentation itself, including on the first sheet opening.
     @Observable
-    private final class FormDraft {
+    fileprivate final class FormDraft {
         let id: UUID?
         let returnToHistory: Bool
         var kind: IntakeKind
