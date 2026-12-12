@@ -5,7 +5,8 @@
 @MainActor
 final class CardioEditionUITests: ActivityExerciseSeededUITestBaseCase {
     override var additionalLaunchArguments: [String] {
-        ["--ui-cardio-atlas-fixture", "--ui-cardio-detail-fixture",
+        ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR", "--ui-edition-location",
+         "--ui-cardio-atlas-fixture", "--ui-cardio-detail-fixture",
          "-morningBriefingDisabled", "YES"]
     }
 
@@ -130,7 +131,8 @@ final class CardioEditionUITests: ActivityExerciseSeededUITestBaseCase {
     }
 
     private func goBackToSettings() {
-        let back = app.buttons["BackButton"].firstMatch
+        let back = app.buttons.matching(identifier: "BackButton").allElementsBoundByIndex
+            .last(where: { $0.isHittable }) ?? app.navigationBars.buttons.firstMatch
         XCTAssertTrue(back.waitForExistence(timeout: 5) && back.isHittable)
         back.tap()
         XCTAssertTrue(item("edition-preview").waitForExistence(timeout: 8))
