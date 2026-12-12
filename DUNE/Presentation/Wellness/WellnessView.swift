@@ -102,6 +102,31 @@ struct WellnessView: View {
                             refreshGeneration: vitalSourceRefreshGeneration
                         )
 
+                        if !viewModel.isMirroredReadOnlyMode {
+                            NavigationLink {
+                                WellnessRecordCoverageView()
+                            } label: {
+                                StandardCard {
+                                    HStack(spacing: DS.Spacing.md) {
+                                        Image(systemName: "calendar")
+                                            .foregroundStyle(DS.Color.sleep)
+                                            .accessibilityHidden(true)
+                                        Text("Record Coverage")
+                                            .font(.subheadline.weight(.semibold))
+                                        Spacer(minLength: 0)
+                                        Image(systemName: "chevron.right")
+                                            .font(.footnote.weight(.semibold))
+                                            .foregroundStyle(.secondary)
+                                            .accessibilityHidden(true)
+                                    }
+                                    .frame(minHeight: 44)
+                                    .contentShape(Rectangle())
+                                }
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("wellness-record-coverage-link")
+                        }
+
                         if hasSummaryData {
                             WellnessSleepSummaryCard(
                                 sleepTrend: viewModel.sleepDetailTrend,
