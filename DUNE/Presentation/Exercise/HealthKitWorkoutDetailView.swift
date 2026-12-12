@@ -97,6 +97,7 @@ struct HealthKitWorkoutDetailView: View {
                             ? StairMachineFloorCount.validMeasurement(workout.flightsClimbed) ?? record?.floorsAscended
                             : record?.floorsAscended ?? workout.flightsClimbed,
                         isStairMachine: workout.activityType == .stairClimbing,
+                        confirmedHealthKitFloors: workout.isGymKitWorkout == true ? workout.flightsClimbed : nil,
                         heartRateAverage: viewModel.heartRateAverage(for: workout),
                         heartRateSamples: viewModel.heartRateSummary?.samples ?? [], route: cardioRoute, viewportWidth: width
                     ) {
