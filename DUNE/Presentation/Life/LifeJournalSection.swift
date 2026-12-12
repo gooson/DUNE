@@ -78,6 +78,8 @@ struct LifeJournalSection: View {
                 .background(.thinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.lg))
             }
 
+            LifeIntakeSection(selectedDate: $selectedDate)
+
             automaticRecords
         }
         .frame(maxWidth: .infinity, alignment: .leading)

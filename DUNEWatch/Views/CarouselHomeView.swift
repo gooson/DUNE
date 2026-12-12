@@ -107,13 +107,24 @@ struct CarouselHomeView: View {
         Group {
             if cards.isEmpty {
                 emptyState
-                    .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeEmptyState)
+                    .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeRoot)
             } else {
                 carousel
-                    .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeCarousel)
+                    .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeRoot)
             }
         }
         .background { WatchWaveBackground() }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            NavigationLink(value: WatchRoute.intake) {
+                Label("Log Intake", systemImage: "drop.fill")
+                    .font(.system(.footnote, weight: .semibold))
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .accessibilityIdentifier("watch-intake-open")
+            .buttonStyle(.bordered)
+            .padding(.horizontal, DS.Spacing.lg)
+        }
         .navigationTitle("DUNE")
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
@@ -136,7 +147,6 @@ struct CarouselHomeView: View {
                 .buttonStyle(.plain)
             }
         }
-        .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeRoot)
         .onAppear {
             updateTemplateContentKey()
             rebuildCards()

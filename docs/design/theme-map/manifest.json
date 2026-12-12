@@ -1135,6 +1135,17 @@
       }
     },
     {
+      "id": "workout-share-editions",
+      "name": "운동 이미지 공유",
+      "title": "기록 카드와 경로 포스터",
+      "file": "workout-share-editions.html",
+      "detail": "Dune 사구와 Contour 등고선을 공개 지도와 비공개 원화에 적용한 브라우저 시안이다.",
+      "implementation": {
+        "layout": "../layout-map/workout-share-editions.md",
+        "status": "proposal"
+      }
+    },
+    {
       "id": "gym-equipment",
       "name": "GymKit 운동 기구 연결",
       "title": "iPhone·Watch 근접 감지와 운동 기록 출처",

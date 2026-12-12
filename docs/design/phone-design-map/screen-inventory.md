@@ -7,7 +7,7 @@ status: draft
 
 # 폰 계열 전체 화면 인벤토리
 
-SwiftUI View와 인라인 프레젠테이션 **126개**를 화면 단위로 대조한다. W17·W18은 소스에 남아 있지만 현재 앱에서 호출하는 곳이 없어 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
+SwiftUI View와 인라인 프레젠테이션 **129개**를 화면 단위로 대조한다. W17·W18은 소스에 남아 있지만 현재 앱에서 호출하는 곳이 없어 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
 
 ## 시작 · 오늘 · 알림 (26)
 
@@ -107,7 +107,7 @@ SwiftUI View와 인라인 프레젠테이션 **126개**를 화면 단위로 대�
 | W32 | 운동 분석 시트 | 운동 중 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Exercise/WorkoutSessionView.swift` |
 | W33 | 운동 이름 편집 | 운동 기록 상세 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Exercise/HealthKitWorkoutDetailView.swift` |
 
-## 웰니스 · 수면 · 신체 (16)
+## 웰니스 · 수면 · 신체 (19)
 
 | ID | 화면 | 진입 | 표시 방식 | 일반 iPhone | iPad | Duo | 코드 |
 |---|---|---|---|---|---|---|---|
@@ -127,6 +127,9 @@ SwiftUI View와 인라인 프레젠테이션 **126개**를 화면 단위로 대�
 | H14 | 심박 회복 설명 | 운동·웰니스 지표 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Shared/Extensions/HeartRateRecovery+View.swift:67` |
 | H15 | 웰니스 기록 범위 | 측정 기록 아래 | push | 28일 수면 기록 분포 | 읽기 폭 중앙 정렬 | 외부·내부 같은 순서 | `DUNE/Presentation/Wellness/WellnessRecordCoverageView.swift` |
 | H16 | 지표 측정 내역 | H15 지표 행 | push | 기록·출처 목록 | 읽기 폭 중앙 정렬 | 외부·내부 같은 순서 | `DUNE/Presentation/Wellness/WellnessRecordCoverageView.swift` |
+| H17 | 지난밤 수면 | H01 최근 수면 | push | 단계·시각·구간 선택 | 읽기 폭 중앙 정렬 | 외부·내부 같은 순서 | `DUNE/Presentation/Sleep/NightSleepDetailView.swift:44` |
+| H18 | 오늘 밤 계획 | H01 최근 수면·H17 | push | 수면 목표·취침·알림 | 읽기 폭 중앙 정렬 | 외부·내부 같은 순서 | `DUNE/Presentation/Sleep/NightlyBedtimePlanView.swift:10` |
+| H19 | 취침 계획 편집 | H18 계획 변경 | sheet | 기상 목표·알림 간격·저장 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Sleep/NightlyBedtimePlanView.swift:370` |
 
 ## 자세 · 촬영 (8)
 
@@ -141,7 +144,7 @@ SwiftUI View와 인라인 프레젠테이션 **126개**를 화면 단위로 대�
 | P07 | 자세 대칭 상세 | 자세 기록 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Posture/PostureSymmetryView.swift:4` |
 | P08 | 자세 전후 비교 | 자세 이력 | push | 상세 push · 한 열 | 적응형 두 pane | 접힘 후 pane 재배치 | `DUNE/Presentation/Posture/PostureComparisonView.swift:3` |
 
-## 라이프 · 습관 (13)
+## 라이프 · 습관 (17)
 
 | ID | 화면 | 진입 | 표시 방식 | 일반 iPhone | iPad | Duo | 코드 |
 |---|---|---|---|---|---|---|---|
@@ -158,6 +161,10 @@ SwiftUI View와 인라인 프레젠테이션 **126개**를 화면 단위로 대�
 | L11 | 습관 비교 결과 | 습관 비교 설정 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Life/HabitComparisonView.swift:116` |
 | L12 | 비교한 날짜 | 습관 비교 결과 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Life/HabitComparisonView.swift:281` |
 | L13 | 비교에 사용한 기록 | 비교한 날짜 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Life/HabitComparisonView.swift:319` |
+| L14 | 섭취 추가·수정 | Life 빠른 기록·이력 | sheet | 양과 시각 폼 | 중앙 시트 | 외부·내부 시트 | `DUNE/Presentation/Life/LifeIntakeSection.swift` |
+| L15 | 섭취 이력 | Life 빠른 기록 | sheet | 날짜별 목록 | 중앙 시트 | 외부·내부 시트 | `DUNE/Presentation/Life/LifeIntakeSection.swift` |
+| L16 | 물 목표와 카페인 상한 | Life 빠른 기록 | sheet | 목표와 상한 폼 | 중앙 시트 | 외부·내부 시트 | `DUNE/Presentation/Life/LifeIntakeSection.swift` |
+| L17 | 겹치는 섭취 비교 | Life 빠른 기록·섭취 이력 | sheet | 섭취 시각·양·출처 | 중앙 시트 | 외부·내부 시트 | `DUNE/Presentation/Life/LifeIntakeSection.swift` |
 
 ## 설정 · 기타 (8)
 

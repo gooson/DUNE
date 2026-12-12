@@ -110,6 +110,12 @@ struct HealthKitWorkoutDetailView: View {
                             duration: workout.duration, distanceMeters: workout.distance,
                             isIndoor: workout.isIndoor
                         ),
+                        shareMetrics: CardioShareMetrics(
+                            pace: workout.averagePace, heartRate: viewModel.heartRateAverage(for: workout),
+                            weather: CardioShareMetrics.recordedWeather(
+                                temperature: workout.weatherTemperature, condition: workout.weatherCondition
+                            )
+                        ),
                         localRecordID: record?.id ?? workout.strengthArchive?.recordID,
                         healthKitWorkoutID: workout.id,
                         allowsUnresolvedLocation: linkedRecords.isEmpty,
