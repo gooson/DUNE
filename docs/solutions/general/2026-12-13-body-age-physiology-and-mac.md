@@ -68,7 +68,7 @@ Z는 구간 내부에서 로그값을 선형 보간하고 양 끝에선 고정�
 | 강도 245분, 웨이트 없음, 심박 90, 수면 5시간 | 46.470 | 46세 |
 | 강도 245분, 웨이트 없음, 걸음 수만 1–200,000보 중 11개 값으로 교체 | 40.256 | 전부 40세 |
 
-Mac에서 합성 데이터를 사용해 SwiftData 저장·재조회, 과거 형식 복원, 생일·일광절약시간·자정, 중복과 일시 정지, 강도 구간 경계, 포화, 누락과 비동기 응답 순서, SwiftUI 요약과 기여도 렌더링을 검사했다. 계산의 재현성과 화면 컴포넌트를 검사한 결과다. 실제 개인 기록의 기기 간 전송, 앱 창을 통한 탐색, 임상 타당성은 별도 검증이 필요하다.
+Mac에서 합성 데이터를 사용해 SwiftData 저장·재조회, 과거 형식 복원, 생일·일광절약시간·자정, 중복과 일시 정지, 강도 구간 경계, 포화, 누락과 비동기 응답 순서, SwiftUI 요약과 기여도 렌더링을 검사했다. 계산의 재현성과 화면 컴포넌트를 검사한 결과다. 개인 기록의 기기 간 전송과 임상 타당성은 별도 검증이 필요하다.
 
 ## 후속 검증 설계
 
@@ -84,6 +84,17 @@ Mac에서 합성 데이터를 사용해 SwiftData 저장·재조회, 과거 형�
 
 ### 근거 화면 검증
 
-Mac에서 iPad용 앱의 서명 없는 빌드가 성공했다. Mac 앱 창에서 개인 기록이 보이는지는 확인하지 않았다. iPhone 18 Pro와 iPad Pro 13형(M5) 시뮬레이터에서 합성 기록으로 `WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail`과 `testBodyAgeBetaShowsKnownAgeAndEvidenceWithoutAnEstimate`를 실행해 총 4건이 통과했다. [H01·H15 실제 화면 18장](../../design/phone-design-map/actual/wellness-body-age-sources-2026-12-13/index.html)에서 추정 가능·기록 부족 상태와 근거 화면을 확인했다. 앱에서 외부 브라우저로 이동하는 동작은 검사하지 않았다.
+Mac에서 iPad용 앱의 서명 없는 빌드가 성공했다. Mac 앱 창에서 개인 기록이 보이는지는 확인하지 않았다. iPhone 18 Pro와 iPad Pro 13형(M5) 시뮬레이터에서 합성 기록으로 `WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail`과 `testBodyAgeBetaShowsKnownAgeAndEvidenceWithoutAnEstimate`를 실행해 총 4건이 통과했다. [H01·H15 실제 화면 39장](../../design/phone-design-map/actual/wellness-body-age-sources-2026-12-13/index.html)에서 추정 가능·기록 부족 상태와 근거 화면을 확인했다. 앱에서 외부 브라우저로 이동하는 동작은 검사하지 않았다.
 
-Duo 접힘에서는 근거 화면을 스크롤한 뒤 도구 막대가 숨겨져 완료 버튼을 누르는 테스트가 실패했다. 버튼이 다시 보일 때까지 위로 스크롤하도록 테스트를 수정했다. 이후 전용 시뮬레이터의 활성 패널이 없었고 저장소 실행권도 다른 작업에서 사용 중이어서 수정 후 검증하지 못했다. Duo 펼침은 실행하지 않았다. 전용 기기의 활성 패널과 실행권을 확인한 뒤 두 상태에서 H01·H15를 다시 확인하고 디자인맵을 갱신해야 한다.
+Duo 접힘에서 스크롤 후 도구 막대가 숨겨져 완료 버튼을 탭하지 못했다. 버튼이 보일 때까지 위로 스크롤하도록 테스트를 수정했다. 전용 기기의 활성 패널을 확인한 뒤 두 테스트를 접힘과 펼침에서 각각 실행했고, 네 건 모두 건너뛰기 없이 통과했다. 두 상태 모두 원문 4개를 찾고 근거 화면을 닫은 뒤 날짜별 기록까지 확인했다.
+
+| 조건 | 실행 전후 활성 패널 | 앱 창 크기(pt) | 실제 PNG(px) | H01·H15 |
+|---|---|---|---|---|
+| 접힘 | LCD · rot0 | 466 × 678 | 1398 × 2034 | 9장 |
+| 펼침 | LCD-1 · rot90 | 951 × 669 | 2853 × 2007 | 9장 |
+
+힌지 각도 숫자 조회는 지원되지 않아 전환 명령 후 활성 패널, 접근성 창 크기와 원본 PNG 크기를 대조했다. [캡처별 검증 정보](../../design/phone-design-map/actual/wellness-body-age-sources-2026-12-13/captures.json)에 기록했다.
+
+### Mac에서 확인한 한국어 화면
+
+별도 번들 ID로 개발 서명한 iPad 앱을 Mac에서 백그라운드로 실행했다. 검증용 앱은 메모리 SwiftData에 합성 기록을 저장했다. 계정 권한이 없는 검증용 앱에서 CloudKit 조회가 실패해 해당 앱에서만 계정 조회를 껐다. 실제 서비스의 미러 읽기와 계산 코드를 거쳐 만 43세와 추정 39세가 반환됐고, 두 값이 [웰니스 카드](../../design/phone-design-map/actual/wellness-body-age-sources-2026-12-13/Mac-h01-ready.png)와 [상세](../../design/phone-design-map/actual/wellness-body-age-sources-2026-12-13/Mac-h15-ready.png)에 함께 표시됐다. [계산 방법과 근거](../../design/phone-design-map/actual/wellness-body-age-sources-2026-12-13/Mac-h15-method-ready.png) 시트도 확인했다. 각 화면은 앱에서 프로그래밍 방식으로 열어 실제 창을 2048 × 1536 픽셀로 캡처했다. Mac에서 직접 탭하거나 개인 계정으로 기기 간 수신을 검사하지 않았다. 사용 중인 앱의 포커스를 유지했고 검증용 앱은 종료했다.

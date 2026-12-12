@@ -467,6 +467,900 @@
       "locale": "en-US",
       "data": "Synthetic",
       "build": "Debug"
+    },
+    {
+      "configuration": "Duo-folded",
+      "screen": "H01",
+      "state": "ready",
+      "file": "Duo-folded-h01-ready.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "source_revision": "f086a989540357c95da341554f5bf8c7ac91d869",
+      "active_display": "LCD",
+      "checkpoint": {
+        "sequence": 2,
+        "action": "DUNE_VISUAL_AUDIT_READY H01 wellness body age beta ready [DUNEUITests/WellnessRecordCoverageUITests.swift:199] DEADLINE=1797108411.6373549",
+        "elapsed_seconds": 0.538,
+        "acknowledged": true,
+        "valid_evidence": true,
+        "error": null
+      },
+      "sha256": "85fe85a7efbd5398dd7aeba7c8d08a4682bc231bfa83523de8f50dc8e1745aee",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "build": "Debug",
+      "display_before": {
+        "name": "LCD",
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "currentOrientation": "rot0",
+        "active": true
+      },
+      "display_after": {
+        "name": "LCD",
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "currentOrientation": "rot0",
+        "active": true
+      },
+      "viewport": [
+        466.0,
+        678.0
+      ],
+      "test": "DUNEUITests/WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail"
+    },
+    {
+      "configuration": "Duo-folded",
+      "screen": "H15",
+      "state": "ready",
+      "file": "Duo-folded-h15-ready.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "source_revision": "f086a989540357c95da341554f5bf8c7ac91d869",
+      "active_display": "LCD",
+      "checkpoint": {
+        "sequence": 3,
+        "action": "DUNE_VISUAL_AUDIT_READY H15 wellness body age beta ready [DUNEUITests/WellnessRecordCoverageUITests.swift:205] DEADLINE=1797108418.798105",
+        "elapsed_seconds": 0.555,
+        "acknowledged": true,
+        "valid_evidence": true,
+        "error": null
+      },
+      "sha256": "b3a7b6b17293142b508194f84d93606a6e823f4b76a69f60d6c9db1776c75c1a",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "build": "Debug",
+      "display_before": {
+        "name": "LCD",
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "currentOrientation": "rot0",
+        "active": true
+      },
+      "display_after": {
+        "name": "LCD",
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "currentOrientation": "rot0",
+        "active": true
+      },
+      "viewport": [
+        466.0,
+        678.0
+      ],
+      "test": "DUNEUITests/WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail"
+    },
+    {
+      "configuration": "Duo-folded",
+      "screen": "H15",
+      "state": "method-ready",
+      "file": "Duo-folded-h15-method-ready.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "source_revision": "f086a989540357c95da341554f5bf8c7ac91d869",
+      "active_display": "LCD",
+      "checkpoint": {
+        "sequence": 4,
+        "action": "DUNE_VISUAL_AUDIT_READY H15 wellness body age beta method-ready [DUNEUITests/WellnessRecordCoverageUITests.swift:164] DEADLINE=1797108426.115947",
+        "elapsed_seconds": 0.528,
+        "acknowledged": true,
+        "valid_evidence": true,
+        "error": null
+      },
+      "sha256": "68237c0960d455c29bb9a5a266c402f98d9afd8b02cc7d5418b9e853cc363c41",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "build": "Debug",
+      "display_before": {
+        "name": "LCD",
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "currentOrientation": "rot0",
+        "active": true
+      },
+      "display_after": {
+        "name": "LCD",
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "currentOrientation": "rot0",
+        "active": true
+      },
+      "viewport": [
+        466.0,
+        678.0
+      ],
+      "test": "DUNEUITests/WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail"
+    },
+    {
+      "configuration": "Duo-folded",
+      "screen": "H15",
+      "state": "sources-ready",
+      "file": "Duo-folded-h15-sources-ready.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "source_revision": "f086a989540357c95da341554f5bf8c7ac91d869",
+      "active_display": "LCD",
+      "checkpoint": {
+        "sequence": 5,
+        "action": "DUNE_VISUAL_AUDIT_READY H15 wellness body age beta sources-ready [DUNEUITests/WellnessRecordCoverageUITests.swift:179] DEADLINE=1797108432.589377",
+        "elapsed_seconds": 0.513,
+        "acknowledged": true,
+        "valid_evidence": true,
+        "error": null
+      },
+      "sha256": "62c77f4f325f82248c3e859364ac325eb5751d7b96339e92251fe0d497341bc8",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "build": "Debug",
+      "display_before": {
+        "name": "LCD",
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "currentOrientation": "rot0",
+        "active": true
+      },
+      "display_after": {
+        "name": "LCD",
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "currentOrientation": "rot0",
+        "active": true
+      },
+      "viewport": [
+        466.0,
+        678.0
+      ],
+      "test": "DUNEUITests/WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail"
+    },
+    {
+      "configuration": "Duo-folded",
+      "screen": "H15",
+      "state": "evidence-ready",
+      "file": "Duo-folded-h15-evidence-ready.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "source_revision": "f086a989540357c95da341554f5bf8c7ac91d869",
+      "active_display": "LCD",
+      "checkpoint": {
+        "sequence": 6,
+        "action": "DUNE_VISUAL_AUDIT_READY H15 wellness body age beta evidence-ready [DUNEUITests/WellnessRecordCoverageUITests.swift:213] DEADLINE=1797108445.200602",
+        "elapsed_seconds": 0.532,
+        "acknowledged": true,
+        "valid_evidence": true,
+        "error": null
+      },
+      "sha256": "69e21312b3a63da52c5323b3c49d7465d299cea1e204910b468167e48815ea91",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "build": "Debug",
+      "display_before": {
+        "name": "LCD",
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "currentOrientation": "rot0",
+        "active": true
+      },
+      "display_after": {
+        "name": "LCD",
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "currentOrientation": "rot0",
+        "active": true
+      },
+      "viewport": [
+        466.0,
+        678.0
+      ],
+      "test": "DUNEUITests/WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail"
+    },
+    {
+      "configuration": "Duo-folded",
+      "screen": "H01",
+      "state": "sparse",
+      "file": "Duo-folded-h01-sparse.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "source_revision": "f086a989540357c95da341554f5bf8c7ac91d869",
+      "active_display": "LCD",
+      "checkpoint": {
+        "sequence": 9,
+        "action": "DUNE_VISUAL_AUDIT_READY H01 wellness body age beta sparse [DUNEUITests/WellnessRecordCoverageUITests.swift:228] DEADLINE=1797108479.243623",
+        "elapsed_seconds": 0.525,
+        "acknowledged": true,
+        "valid_evidence": true,
+        "error": null
+      },
+      "sha256": "dec044e544ba7323d5430c2ab57eaf67c1ba7a65618a32298c718e88987e7e2f",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "build": "Debug",
+      "display_before": {
+        "name": "LCD",
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "currentOrientation": "rot0",
+        "active": true
+      },
+      "display_after": {
+        "name": "LCD",
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "currentOrientation": "rot0",
+        "active": true
+      },
+      "viewport": [
+        466.0,
+        678.0
+      ],
+      "test": "DUNEUITests/WellnessRecordCoverageUITests/testBodyAgeBetaShowsKnownAgeAndEvidenceWithoutAnEstimate"
+    },
+    {
+      "configuration": "Duo-folded",
+      "screen": "H15",
+      "state": "sparse",
+      "file": "Duo-folded-h15-sparse.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "source_revision": "f086a989540357c95da341554f5bf8c7ac91d869",
+      "active_display": "LCD",
+      "checkpoint": {
+        "sequence": 10,
+        "action": "DUNE_VISUAL_AUDIT_READY H15 wellness body age beta sparse [DUNEUITests/WellnessRecordCoverageUITests.swift:235] DEADLINE=1797108486.394417",
+        "elapsed_seconds": 0.57,
+        "acknowledged": true,
+        "valid_evidence": true,
+        "error": null
+      },
+      "sha256": "adbe9a79b5869551c1e7a5d0d13e3da4e532ca1e3cbab46fff6f8851d9f5daf8",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "build": "Debug",
+      "display_before": {
+        "name": "LCD",
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "currentOrientation": "rot0",
+        "active": true
+      },
+      "display_after": {
+        "name": "LCD",
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "currentOrientation": "rot0",
+        "active": true
+      },
+      "viewport": [
+        466.0,
+        678.0
+      ],
+      "test": "DUNEUITests/WellnessRecordCoverageUITests/testBodyAgeBetaShowsKnownAgeAndEvidenceWithoutAnEstimate"
+    },
+    {
+      "configuration": "Duo-folded",
+      "screen": "H15",
+      "state": "method-sparse",
+      "file": "Duo-folded-h15-method-sparse.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "source_revision": "f086a989540357c95da341554f5bf8c7ac91d869",
+      "active_display": "LCD",
+      "checkpoint": {
+        "sequence": 11,
+        "action": "DUNE_VISUAL_AUDIT_READY H15 wellness body age beta method-sparse [DUNEUITests/WellnessRecordCoverageUITests.swift:164] DEADLINE=1797108492.460452",
+        "elapsed_seconds": 0.53,
+        "acknowledged": true,
+        "valid_evidence": true,
+        "error": null
+      },
+      "sha256": "cf74c06b8a9d2a44ca4df2ed3c0b863ddcb56498b2fe5d2e33e93de8671c2a5f",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "build": "Debug",
+      "display_before": {
+        "name": "LCD",
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "currentOrientation": "rot0",
+        "active": true
+      },
+      "display_after": {
+        "name": "LCD",
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "currentOrientation": "rot0",
+        "active": true
+      },
+      "viewport": [
+        466.0,
+        678.0
+      ],
+      "test": "DUNEUITests/WellnessRecordCoverageUITests/testBodyAgeBetaShowsKnownAgeAndEvidenceWithoutAnEstimate"
+    },
+    {
+      "configuration": "Duo-folded",
+      "screen": "H15",
+      "state": "evidence-sparse",
+      "file": "Duo-folded-h15-evidence-sparse.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "source_revision": "f086a989540357c95da341554f5bf8c7ac91d869",
+      "active_display": "LCD",
+      "checkpoint": {
+        "sequence": 12,
+        "action": "DUNE_VISUAL_AUDIT_READY H15 wellness body age beta evidence-sparse [DUNEUITests/WellnessRecordCoverageUITests.swift:243] DEADLINE=1797108508.961505",
+        "elapsed_seconds": 0.636,
+        "acknowledged": true,
+        "valid_evidence": true,
+        "error": null
+      },
+      "sha256": "470929f0c01b821b46759f497e78db49214dce4e5c675e27ca9f4f112f0056c1",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "build": "Debug",
+      "display_before": {
+        "name": "LCD",
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "currentOrientation": "rot0",
+        "active": true
+      },
+      "display_after": {
+        "name": "LCD",
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "currentOrientation": "rot0",
+        "active": true
+      },
+      "viewport": [
+        466.0,
+        678.0
+      ],
+      "test": "DUNEUITests/WellnessRecordCoverageUITests/testBodyAgeBetaShowsKnownAgeAndEvidenceWithoutAnEstimate"
+    },
+    {
+      "configuration": "Duo-unfolded",
+      "screen": "H01",
+      "state": "ready",
+      "file": "Duo-unfolded-h01-ready.png",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "source_revision": "f086a989540357c95da341554f5bf8c7ac91d869",
+      "active_display": "LCD-1",
+      "checkpoint": {
+        "sequence": 2,
+        "action": "DUNE_VISUAL_AUDIT_READY H01 wellness body age beta ready [DUNEUITests/WellnessRecordCoverageUITests.swift:199] DEADLINE=1797108551.096633",
+        "elapsed_seconds": 0.678,
+        "acknowledged": true,
+        "valid_evidence": true,
+        "error": null
+      },
+      "sha256": "9a0fee8898d4a28dcdbc35f658b77e2b09db41ab6f60c7487c80cda791887403",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "build": "Debug",
+      "display_before": {
+        "name": "LCD-1",
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90",
+        "active": true
+      },
+      "display_after": {
+        "name": "LCD-1",
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90",
+        "active": true
+      },
+      "viewport": [
+        951.0,
+        669.0
+      ],
+      "test": "DUNEUITests/WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail"
+    },
+    {
+      "configuration": "Duo-unfolded",
+      "screen": "H15",
+      "state": "ready",
+      "file": "Duo-unfolded-h15-ready.png",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "source_revision": "f086a989540357c95da341554f5bf8c7ac91d869",
+      "active_display": "LCD-1",
+      "checkpoint": {
+        "sequence": 3,
+        "action": "DUNE_VISUAL_AUDIT_READY H15 wellness body age beta ready [DUNEUITests/WellnessRecordCoverageUITests.swift:205] DEADLINE=1797108558.394799",
+        "elapsed_seconds": 0.633,
+        "acknowledged": true,
+        "valid_evidence": true,
+        "error": null
+      },
+      "sha256": "ea05022a59896b2f06204c6e8a5fea248f6391d78df0e4f671c286c2e956207b",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "build": "Debug",
+      "display_before": {
+        "name": "LCD-1",
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90",
+        "active": true
+      },
+      "display_after": {
+        "name": "LCD-1",
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90",
+        "active": true
+      },
+      "viewport": [
+        951.0,
+        669.0
+      ],
+      "test": "DUNEUITests/WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail"
+    },
+    {
+      "configuration": "Duo-unfolded",
+      "screen": "H15",
+      "state": "method-ready",
+      "file": "Duo-unfolded-h15-method-ready.png",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "source_revision": "f086a989540357c95da341554f5bf8c7ac91d869",
+      "active_display": "LCD-1",
+      "checkpoint": {
+        "sequence": 4,
+        "action": "DUNE_VISUAL_AUDIT_READY H15 wellness body age beta method-ready [DUNEUITests/WellnessRecordCoverageUITests.swift:164] DEADLINE=1797108565.9322171",
+        "elapsed_seconds": 0.575,
+        "acknowledged": true,
+        "valid_evidence": true,
+        "error": null
+      },
+      "sha256": "9326ada28ffda18f65fe3f7279173c5ab4722678a0b37c93537900ecda89eca8",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "build": "Debug",
+      "display_before": {
+        "name": "LCD-1",
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90",
+        "active": true
+      },
+      "display_after": {
+        "name": "LCD-1",
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90",
+        "active": true
+      },
+      "viewport": [
+        951.0,
+        669.0
+      ],
+      "test": "DUNEUITests/WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail"
+    },
+    {
+      "configuration": "Duo-unfolded",
+      "screen": "H15",
+      "state": "sources-ready",
+      "file": "Duo-unfolded-h15-sources-ready.png",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "source_revision": "f086a989540357c95da341554f5bf8c7ac91d869",
+      "active_display": "LCD-1",
+      "checkpoint": {
+        "sequence": 5,
+        "action": "DUNE_VISUAL_AUDIT_READY H15 wellness body age beta sources-ready [DUNEUITests/WellnessRecordCoverageUITests.swift:179] DEADLINE=1797108571.7324119",
+        "elapsed_seconds": 0.581,
+        "acknowledged": true,
+        "valid_evidence": true,
+        "error": null
+      },
+      "sha256": "c02accb90e3c7340a35cc2bad2e5fe13072e26cb04e82e40eb7a493f91b7ad1c",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "build": "Debug",
+      "display_before": {
+        "name": "LCD-1",
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90",
+        "active": true
+      },
+      "display_after": {
+        "name": "LCD-1",
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90",
+        "active": true
+      },
+      "viewport": [
+        951.0,
+        669.0
+      ],
+      "test": "DUNEUITests/WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail"
+    },
+    {
+      "configuration": "Duo-unfolded",
+      "screen": "H15",
+      "state": "evidence-ready",
+      "file": "Duo-unfolded-h15-evidence-ready.png",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "source_revision": "f086a989540357c95da341554f5bf8c7ac91d869",
+      "active_display": "LCD-1",
+      "checkpoint": {
+        "sequence": 6,
+        "action": "DUNE_VISUAL_AUDIT_READY H15 wellness body age beta evidence-ready [DUNEUITests/WellnessRecordCoverageUITests.swift:213] DEADLINE=1797108581.2773762",
+        "elapsed_seconds": 0.592,
+        "acknowledged": true,
+        "valid_evidence": true,
+        "error": null
+      },
+      "sha256": "4cea61912c29c60100ed3f8270e5b11b74b6b771594b16d086326762b9aa7155",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "build": "Debug",
+      "display_before": {
+        "name": "LCD-1",
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90",
+        "active": true
+      },
+      "display_after": {
+        "name": "LCD-1",
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90",
+        "active": true
+      },
+      "viewport": [
+        951.0,
+        669.0
+      ],
+      "test": "DUNEUITests/WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail"
+    },
+    {
+      "configuration": "Duo-unfolded",
+      "screen": "H01",
+      "state": "sparse",
+      "file": "Duo-unfolded-h01-sparse.png",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "source_revision": "f086a989540357c95da341554f5bf8c7ac91d869",
+      "active_display": "LCD-1",
+      "checkpoint": {
+        "sequence": 9,
+        "action": "DUNE_VISUAL_AUDIT_READY H01 wellness body age beta sparse [DUNEUITests/WellnessRecordCoverageUITests.swift:228] DEADLINE=1797108613.1887388",
+        "elapsed_seconds": 0.588,
+        "acknowledged": true,
+        "valid_evidence": true,
+        "error": null
+      },
+      "sha256": "19cf7d7e44973b5a29cdff68c78b280486f51d7ad3d88273ba6ee41d82bebd5a",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "build": "Debug",
+      "display_before": {
+        "name": "LCD-1",
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90",
+        "active": true
+      },
+      "display_after": {
+        "name": "LCD-1",
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90",
+        "active": true
+      },
+      "viewport": [
+        951.0,
+        669.0
+      ],
+      "test": "DUNEUITests/WellnessRecordCoverageUITests/testBodyAgeBetaShowsKnownAgeAndEvidenceWithoutAnEstimate"
+    },
+    {
+      "configuration": "Duo-unfolded",
+      "screen": "H15",
+      "state": "sparse",
+      "file": "Duo-unfolded-h15-sparse.png",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "source_revision": "f086a989540357c95da341554f5bf8c7ac91d869",
+      "active_display": "LCD-1",
+      "checkpoint": {
+        "sequence": 10,
+        "action": "DUNE_VISUAL_AUDIT_READY H15 wellness body age beta sparse [DUNEUITests/WellnessRecordCoverageUITests.swift:235] DEADLINE=1797108620.304658",
+        "elapsed_seconds": 0.594,
+        "acknowledged": true,
+        "valid_evidence": true,
+        "error": null
+      },
+      "sha256": "ef12a88c7f5b3dcb6786ce437cc67042cbf2eaee845d31f3408836774a1b9b92",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "build": "Debug",
+      "display_before": {
+        "name": "LCD-1",
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90",
+        "active": true
+      },
+      "display_after": {
+        "name": "LCD-1",
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90",
+        "active": true
+      },
+      "viewport": [
+        951.0,
+        669.0
+      ],
+      "test": "DUNEUITests/WellnessRecordCoverageUITests/testBodyAgeBetaShowsKnownAgeAndEvidenceWithoutAnEstimate"
+    },
+    {
+      "configuration": "Duo-unfolded",
+      "screen": "H15",
+      "state": "method-sparse",
+      "file": "Duo-unfolded-h15-method-sparse.png",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "source_revision": "f086a989540357c95da341554f5bf8c7ac91d869",
+      "active_display": "LCD-1",
+      "checkpoint": {
+        "sequence": 11,
+        "action": "DUNE_VISUAL_AUDIT_READY H15 wellness body age beta method-sparse [DUNEUITests/WellnessRecordCoverageUITests.swift:164] DEADLINE=1797108626.410059",
+        "elapsed_seconds": 0.568,
+        "acknowledged": true,
+        "valid_evidence": true,
+        "error": null
+      },
+      "sha256": "caa7a1332a44fbda04adaa4b01aabdc626b432804575b4c3c8548294911a75d1",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "build": "Debug",
+      "display_before": {
+        "name": "LCD-1",
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90",
+        "active": true
+      },
+      "display_after": {
+        "name": "LCD-1",
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90",
+        "active": true
+      },
+      "viewport": [
+        951.0,
+        669.0
+      ],
+      "test": "DUNEUITests/WellnessRecordCoverageUITests/testBodyAgeBetaShowsKnownAgeAndEvidenceWithoutAnEstimate"
+    },
+    {
+      "configuration": "Duo-unfolded",
+      "screen": "H15",
+      "state": "evidence-sparse",
+      "file": "Duo-unfolded-h15-evidence-sparse.png",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "source_revision": "f086a989540357c95da341554f5bf8c7ac91d869",
+      "active_display": "LCD-1",
+      "checkpoint": {
+        "sequence": 12,
+        "action": "DUNE_VISUAL_AUDIT_READY H15 wellness body age beta evidence-sparse [DUNEUITests/WellnessRecordCoverageUITests.swift:243] DEADLINE=1797108639.504679",
+        "elapsed_seconds": 0.573,
+        "acknowledged": true,
+        "valid_evidence": true,
+        "error": null
+      },
+      "sha256": "5c5f2d3d0b3efaf9d3b674f56c02d851845a28823896c1b3b78430f7d9d5b777",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "build": "Debug",
+      "display_before": {
+        "name": "LCD-1",
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90",
+        "active": true
+      },
+      "display_after": {
+        "name": "LCD-1",
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90",
+        "active": true
+      },
+      "viewport": [
+        951.0,
+        669.0
+      ],
+      "test": "DUNEUITests/WellnessRecordCoverageUITests/testBodyAgeBetaShowsKnownAgeAndEvidenceWithoutAnEstimate"
+    },
+    {
+      "configuration": "Mac",
+      "screen": "H01",
+      "state": "ready",
+      "file": "Mac-h01-ready.png",
+      "pixels": [
+        2048,
+        1536
+      ],
+      "source_revision": "f086a989540357c95da341554f5bf8c7ac91d869",
+      "build": "Signed Debug, isolated Designed for iPad verification app",
+      "locale": "ko-KR",
+      "data": "Synthetic in-memory SwiftData mirror, CloudKit account lookup disabled",
+      "capture": "Programmatic navigation and UIWindow.drawHierarchy on Mac",
+      "sha256": "5652c641aa0b13752e40366ed0837e974dc1f1ccba6dcff3dca71f1a9c2e49a2"
+    },
+    {
+      "configuration": "Mac",
+      "screen": "H15",
+      "state": "ready",
+      "file": "Mac-h15-ready.png",
+      "pixels": [
+        2048,
+        1536
+      ],
+      "source_revision": "f086a989540357c95da341554f5bf8c7ac91d869",
+      "build": "Signed Debug, isolated Designed for iPad verification app",
+      "locale": "ko-KR",
+      "data": "Synthetic in-memory SwiftData mirror, CloudKit account lookup disabled",
+      "capture": "Programmatic navigation and UIWindow.drawHierarchy on Mac",
+      "sha256": "6930ee39afeedef440674ab8cdd50431cfa6eba64bd1c41783df40e1b73aef98"
+    },
+    {
+      "configuration": "Mac",
+      "screen": "H15",
+      "state": "method-ready",
+      "file": "Mac-h15-method-ready.png",
+      "pixels": [
+        2048,
+        1536
+      ],
+      "source_revision": "f086a989540357c95da341554f5bf8c7ac91d869",
+      "build": "Signed Debug, isolated Designed for iPad verification app",
+      "locale": "ko-KR",
+      "data": "Synthetic in-memory SwiftData mirror, CloudKit account lookup disabled",
+      "capture": "Programmatic navigation and UIWindow.drawHierarchy on Mac",
+      "sha256": "d6f46bfc30bc2781704fee0331dbafa869f9c5ce9304702dac348e317f4f5087"
     }
   ]
 }
