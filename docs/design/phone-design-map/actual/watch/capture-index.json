@@ -17,16 +17,16 @@
     "C02": {
       "file": "C02.png",
       "test": "WatchWorkoutFlowSmokeTests/testStairTimeFirstMetricsShowsPersonalizedHeartRateZone()",
-      "device": "Apple Watch SE 3 (40mm)",
-      "timestamp": 1794589911.522,
-      "resultBundle": "Test-DUNEWatchUITests-2026.11.14_02-10-05-+0900.xcresult",
-      "source_revision": "7fc2db200f8a97efcab2adf68a135c051326f81d",
-      "device_udid": "A11886D2-F5F9-4CC6-BE82-F8E9112FD01E",
-      "sha256": "243a63ad6b73f5d0ff5c5fe22988fe0b9e52e72dd747994ee49bd607c89e4e68",
+      "device": "Apple Watch Series 12 (46mm)",
+      "timestamp": 1797052750.317,
+      "resultBundle": "Test-DUNEWatchUITests-2026.12.12_14-17-50-+0900.xcresult",
+      "source_revision": "b52d9df31037a0a1b9aa5f5ca895db011228fd9e",
+      "device_udid": "635FD949-436E-4C7D-B505-5E26C124F48F",
+      "sha256": "675fd93f8741c4e615707358f9daf3a1236bd29d3c2d6c6b2ff750e787fb83d8",
       "current_verification": "passed",
-      "provenance": "2026-11-14 · 40mm 기본 글씨 · 시간 우선 현재 존 통합 · 추가 승인1회, 관련 UI3/3 통과",
-      "source_json": "../../../full-redesign-map/review/notification-cardio-2026-11-14/manifest.json",
-      "source_record": "captures.9"
+      "provenance": "2026-12-12 · Watch 계단 층수 관련 UI 3/3 통과",
+      "source_json": "../stair-floors-2026-12-12/captures.json",
+      "source_record": "captured.3"
     },
     "C03": {
       "file": "C03.png",
@@ -89,9 +89,16 @@
     "C10": {
       "file": "C10.png",
       "test": "WatchWorkoutFlowSmokeTests/testStairWorkoutContinuesWithoutPromptDesignMap()",
-      "device": "Apple Watch SE 3 (40mm)",
-      "timestamp": 1793148305.738,
-      "resultBundle": "Test-DUNEWatchUITests-2026.10.28_09-42-20-+0900.xcresult"
+      "device": "Apple Watch Series 12 (46mm)",
+      "timestamp": 1797052776.083,
+      "resultBundle": "Test-DUNEWatchUITests-2026.12.12_14-17-50-+0900.xcresult",
+      "source_revision": "b52d9df31037a0a1b9aa5f5ca895db011228fd9e",
+      "device_udid": "635FD949-436E-4C7D-B505-5E26C124F48F",
+      "sha256": "ccecff00a4829818980ab1c9c64284f12fd4691bc51c76b559887740e6298ac0",
+      "current_verification": "passed",
+      "provenance": "2026-12-12 · Watch 계단 층수 관련 UI 3/3 통과",
+      "source_json": "../stair-floors-2026-12-12/captures.json",
+      "source_record": "captured.4"
     },
     "C11": {
       "file": "C11.png",
@@ -305,18 +312,17 @@
     },
     "F07": {
       "file": "F07.png",
-      "test": "WatchResponsiveWorkoutLayoutTests/testStairClimberRecallsFinalLevelAfterRelaunch()",
-      "device": "Apple Watch SE 3 (44mm)",
-      "timestamp": 1796184471.449,
-      "resultBundle": "Test-DUNEWatchUITests-2026.12.02_13-05-52-+0900.xcresult",
-      "locale": "ko_KR",
-      "sha256": "85fddd6248414c0d015227e263418ed5612d3cd536b9e8a5e5e37a89267c4e6a",
+      "test": "WatchWorkoutFlowSmokeTests/testStairFloorEstimateAppearsDuringWorkoutAndInSummary()",
+      "device": "Apple Watch Series 12 (46mm)",
+      "timestamp": 1797052718.712,
+      "resultBundle": "Test-DUNEWatchUITests-2026.12.12_14-17-50-+0900.xcresult",
+      "source_revision": "b52d9df31037a0a1b9aa5f5ca895db011228fd9e",
+      "device_udid": "635FD949-436E-4C7D-B505-5E26C124F48F",
+      "sha256": "d8394f87ede3507bd247c6de709df57a6f283dfa1de51bf6eb61bd4df74fb529",
       "current_verification": "passed",
-      "simulator_udid": "2DEB8F97-E965-4B93-AB83-A6B5A301B4A5",
-      "source_revision": "91651ab401a615a44dbe237d7a402255ff33a607",
-      "source_worktree_dirty": true,
-      "runtime": "watchOS 27.2",
-      "text_size": "system default"
+      "provenance": "2026-12-12 · Watch 계단 층수 관련 UI 3/3 통과",
+      "source_json": "../stair-floors-2026-12-12/captures.json",
+      "source_record": "captured.1"
     },
     "G01": {
       "file": "G01.png",
