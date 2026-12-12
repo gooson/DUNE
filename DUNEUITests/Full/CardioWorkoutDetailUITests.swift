@@ -134,6 +134,36 @@ final class CardioWorkoutDetailUITests: ActivityExerciseSeededUITestBaseCase {
         VisualAudit.capture("W28 running splits accessibility text")
     }
 
+    func testStairFloorEstimateCanBeCorrectedFromLinkedDetail() throws {
+        var configuration = launchConfiguration
+        configuration.additionalArguments.append("--ui-cardio-stair-floor-fixture")
+        launchApp(with: configuration)
+        try waitForInitialScreenReady()
+        try openWorkout(stairs, detail: "exercise-session-detail-scroll")
+
+        let floorCount = item("cardio-detail-stair-floor-count")
+        try reveal(floorCount, in: detailScroll, maxSwipes: 8)
+        XCTAssertTrue(floorCount.label.contains("80"), "Expected 80 estimated floors: \(floorCount.label)")
+        addScreenshotAttachment(named: "W27-stairs-floor-estimate")
+        VisualAudit.capture("W27 stairs floor estimate")
+
+        try tapVisible("cardio-detail-stair-floor-edit")
+        let input = app.textFields["cardio-stair-floor-input"].firstMatch
+        XCTAssertTrue(input.waitForExistence(timeout: 5))
+        input.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        addScreenshotAttachment(named: "W27-stairs-floor-editor")
+        VisualAudit.capture("W27 stairs floor editor")
+        let existing = input.value as? String ?? ""
+        input.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: existing.count) + "82")
+        try tapVisible("cardio-stair-floor-save")
+
+        XCTAssertTrue(floorCount.waitForExistence(timeout: 5))
+        XCTAssertTrue(floorCount.label.contains("82"), "Expected corrected 82 floors: \(floorCount.label)")
+        addScreenshotAttachment(named: "W27-stairs-floor-corrected")
+        VisualAudit.capture("W27 stairs floor corrected")
+    }
+
     private func openWorkout(_ workout: String, detail: String = "healthkit-workout-detail-screen") throws {
         navigateToActivity()
         try tapVisible(AXID.activityRecentSeeAll, maxSwipes: 24)

@@ -15,6 +15,8 @@ status: in-progress
 
 2026-12-12 [붉은 호흡 · Red Breath](themes/red-breath-direction.html)은 뱅크시의 거리 스텐실에서 영감을 받은 브라우저 시안이다. Today는 결승선 리본, Activity는 바벨 원판, Wellness는 벽을 보수하는 밴드, Life는 새로 그린 계단을 쓴다. 선택한 탭에서 각 장면의 주홍색이 계속 반복해서 움직이고, 동작 줄이기에서는 완성된 정지 원화를 보여준다. 점수 링은 라이트·다크에서 상태색을 유지한다. [4탭 레이아웃과 배열 기준](../layout-map/README.md#red-breath)
 
+2026-12-12 [운동 지표 기록 시안](themes/dune-workout-metric-recording.html)은 천국의 계단을 포함한 운동 8종을 Watch 진행·종료 및 iPhone 상세에서 비교한다. Watch 걸음에 따른 계단 층수 자동 추정, 계기판 값 수정, 기록 미수신·수신·전송 중 상태와 Watch 40mm·46mm 비율을 확인할 수 있다. [배치와 기록 계약](../layout-map/workout-metric-recording-proposal.md)
+
 2026-12-06 [최근 추가 화면 12종 시안](themes/dune-recent-screen-redesign.html)은 붉은 항적과 DUNE 기본 테마에서 화면별 표현 강도, 밝기, 글씨 크기와 주요 상태를 확인한다. [배치 및 검수 기준](../layout-map/recent-screen-redesign.md)에서 첨부 12장과의 대응을 확인할 수 있다. [12종 실제 앱 화면과 기기별 검증](../phone-design-map/actual/recent-screen-redesign-2026-12-07/index.html)
 
 2026-12-12 [Watch 세트 휴식 시간 조절](themes/dune-watch-rest-adjustment.html)은 40mm·46mm 비율로 두 방식의 타이머와 조작 행을 비교한다. 길게 누르기 방식을 [Watch 앱에 적용하고 실제 화면을 캡처했다](../phone-design-map/actual/watch-rest-adjustment-2026-12-12/index.html). [레이아웃 기준](../layout-map/watch-rest-adjustment-proposal.md)

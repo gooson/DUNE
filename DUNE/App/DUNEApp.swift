@@ -962,6 +962,23 @@ struct DUNEApp: App {
     }
 
     @MainActor
+    @discardableResult
+    private static func applyWatchStairFloors(_ update: WatchWorkoutUpdate, to record: ExerciseRecord) -> Bool {
+        let machineID = WorkoutActivityType.stairClimbing.rawValue
+        let recordType = record.exerciseDefinitionID ?? record.exerciseType
+        guard update.exerciseID == machineID,
+              recordType == machineID || recordType == "stair-climber" || recordType == WorkoutActivityType.stairClimbing.typeName,
+              let cardio = update.cardio else { return false }
+        if record.stairFloorEstimate == nil {
+            record.stairFloorEstimate = StairMachineFloorCount.validEstimate(cardio.stairFloorEstimate)
+        }
+        if let correction = cardio.stairFloorCorrection, correction.isNewer(than: record.stairFloorCorrection) {
+            record.stairFloorCorrection = correction
+        }
+        return true
+    }
+
+    @MainActor
     static func persistWatchCompletion(_ update: WatchWorkoutUpdate, includesEffortEdit: Bool,
                                        context: ModelContext, tombstones: DeletedWorkoutTombstoneStore) -> Bool {
         let library = ExerciseLibraryService.shared
@@ -976,6 +993,7 @@ struct DUNEApp: App {
                         existing.rpe = update.rpe
                         existing.effortSourceRaw = update.effortSourceRaw
                     }
+                    applyWatchStairFloors(update, to: existing)
                     try PendingWorkoutReflection.promote(to: existing, in: context)
                     if context.hasChanges { try context.save() }
                     return true
@@ -984,7 +1002,10 @@ struct DUNEApp: App {
             if let hkID = update.healthKitWorkoutID {
                 var query = FetchDescriptor<ExerciseRecord>(predicate: #Predicate { $0.healthKitWorkoutID == hkID })
                 query.fetchLimit = 1
-                if try !context.fetch(query).isEmpty {
+                if let existing = try context.fetch(query).first {
+                    if applyWatchStairFloors(update, to: existing), context.hasChanges {
+                        try context.save()
+                    }
                     // One HealthKit workout can contain several independent strength records.
                     // A draft created from its archive identifies the missing sibling exactly.
                     guard let recordID = update.recordID else { return true }
@@ -1048,6 +1069,7 @@ struct DUNEApp: App {
         )
 
         if let id = update.recordID { record.id = id }
+        applyWatchStairFloors(update, to: record)
         var workoutSets: [WorkoutSet] = []
         for setData in update.completedSets where setData.isCompleted {
             let set = WorkoutSet(
