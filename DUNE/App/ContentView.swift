@@ -252,6 +252,11 @@ struct ContentView: View {
         )
     }
 
+    private func artistTabPlaybackVisible(_ section: AppSection, path: NavigationPath) -> Bool {
+        selectedSection == section && path.isEmpty
+            && healthQueryNavigation.route == nil && !isShowingLaunchPostureCapture
+    }
+
     var body: some View {
         TabView(selection: tabSelection) {
             Tab(value: AppSection.today) {
@@ -307,7 +312,8 @@ struct ContentView: View {
                 }
                 .environment(\.wavePreset, .today)
                 .environment(\.waveColor, selectedTheme.tabTodayColor)
-                .environment(\.artistTabPlaybackVisible, selectedSection == .today && todayNavPath.isEmpty)
+                .environment(\.artistTabPlaybackVisible, artistTabPlaybackVisible(.today, path: todayNavPath)
+                             && !isShowingDashboardHealthDataQA)
             } label: {
                 Label { Text(verbatim: AppSection.today.title) } icon: { Image(systemName: AppSection.today.icon) }
                     .accessibilityIdentifier("tab-today")
@@ -332,7 +338,7 @@ struct ContentView: View {
                 }
                 .environment(\.wavePreset, .train)
                 .environment(\.waveColor, selectedTheme.tabTrainColor)
-                .environment(\.artistTabPlaybackVisible, selectedSection == .train && trainNavPath.isEmpty)
+                .environment(\.artistTabPlaybackVisible, artistTabPlaybackVisible(.train, path: trainNavPath))
             } label: {
                 Label { Text(verbatim: AppSection.train.title) } icon: { Image(systemName: AppSection.train.icon) }
                     .accessibilityIdentifier("tab-activity")
@@ -352,7 +358,7 @@ struct ContentView: View {
                 }
                 .environment(\.wavePreset, .wellness)
                 .environment(\.waveColor, selectedTheme.tabWellnessColor)
-                .environment(\.artistTabPlaybackVisible, selectedSection == .wellness && wellnessNavPath.isEmpty)
+                .environment(\.artistTabPlaybackVisible, artistTabPlaybackVisible(.wellness, path: wellnessNavPath))
             } label: {
                 Label { Text(verbatim: AppSection.wellness.title) } icon: { Image(systemName: AppSection.wellness.icon) }
                     .accessibilityIdentifier("tab-wellness")
@@ -395,7 +401,8 @@ struct ContentView: View {
                 }
                 .environment(\.wavePreset, .life)
                 .environment(\.waveColor, selectedTheme.tabLifeColor)
-                .environment(\.artistTabPlaybackVisible, selectedSection == .life && lifeNavPath.isEmpty)
+                .environment(\.artistTabPlaybackVisible, artistTabPlaybackVisible(.life, path: lifeNavPath)
+                             && lifeHistorySelection == nil)
             } label: {
                 Label { Text(verbatim: AppSection.life.title) } icon: { Image(systemName: AppSection.life.icon) }
                     .accessibilityIdentifier("tab-life")

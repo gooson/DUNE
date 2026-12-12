@@ -6,7 +6,6 @@ import WatchKit
 /// Cardio:   Flat horizontal pages; running starts on distance with controls one right swipe away.
 struct SessionPagingView: View {
     let isCardioMode: Bool
-    @Environment(\.appTheme) private var theme
 
     var body: some View {
         Group {
@@ -14,11 +13,6 @@ struct SessionPagingView: View {
                 CardioSessionPagingView()
             } else {
                 StrengthSessionPagingView()
-            }
-        }
-        .background {
-            if theme == .redBreath {
-                WatchWaveBackground()
             }
         }
         .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.sessionPagingRoot)

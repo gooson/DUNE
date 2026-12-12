@@ -36,7 +36,7 @@ struct ArtistThemeBackground: View {
     var body: some View {
         let ground = edition.ground(for: scheme)
         let stencil = edition.theme == .redBreath
-        let preset: WavePreset = placement == .tab ? tabPreset : .today
+        let preset = tabPreset
         let artwork = edition.artwork(for: preset, scheme: scheme)
         let placementAllowsMotion = stencil ? placement == .tab && tabPlaybackVisible : placement != .sheet
         GeometryReader { proxy in

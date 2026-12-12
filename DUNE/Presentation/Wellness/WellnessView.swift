@@ -12,6 +12,7 @@ struct WellnessView: View {
     @State private var vitalSourceRefreshGeneration = 0
     @Environment(\.modelContext) private var modelContext
     @Environment(\.appTheme) private var theme
+    @Environment(\.artistTabPlaybackVisible) private var artistTabPlaybackVisible
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -168,6 +169,10 @@ struct WellnessView: View {
         }
         .backgroundPreferenceValue(TabHeroFramePreferenceKey.self) { heroFrame in
             TabWaveBackground()
+                .environment(\.artistTabPlaybackVisible, artistTabPlaybackVisible
+                    && !isShowingComparison && !bodyViewModel.isShowingAddSheet && !bodyViewModel.isShowingEditSheet
+                    && !injuryViewModel.isShowingAddSheet && !injuryViewModel.isShowingEditSheet
+                    && !isShowingPostureCapture && !isShowingRealtimePosture)
                 .environment(\.tabHeroStartLineInset, heroFrame.map(TabHeroStartLine.inset(for:)))
         }
         .sheet(isPresented: $isShowingComparison) {
