@@ -139,10 +139,10 @@ extension ActivityPersonalRecord.Kind {
     }
 }
 
-extension ActivityPersonalRecord {
+extension ActivityPersonalRecord.Kind {
     /// Formatted primary value text for display.
-    var formattedValue: String {
-        switch kind {
+    func formattedValue(_ value: Double) -> String {
+        switch self {
         case .estimated1RM, .repMax, .strengthWeight, .sessionVolume:
             return value.formattedWithSeparator()
         case .fastestPace:
@@ -161,6 +161,10 @@ extension ActivityPersonalRecord {
             return value.formattedWithSeparator()
         }
     }
+}
+
+extension ActivityPersonalRecord {
+    var formattedValue: String { kind.formattedValue(value) }
 
     /// Presentation-safe localized title for workout-type records.
     /// Falls back to the original title for custom/manual exercise names.

@@ -174,6 +174,8 @@ struct NotificationHubView: View {
     @State private var release: WhatsNewInboxRelease?
     @State private var filter: Filter
     @State private var destination: HubDestination?
+    @State private var badgePresentation: BadgePresentation?
+    @State private var pendingBadgeRecordsItemID: String?
     @State private var showDeleteAllConfirmation = false
     @State private var animatedIDs: Set<String> = []
     @State private var handledNavigationRequestID: Int?
@@ -199,6 +201,11 @@ struct NotificationHubView: View {
         self.requestedItemID = requestedItemID
         self.navigationRequestID = navigationRequestID
         _filter = State(initialValue: initialFilter)
+    }
+
+    private struct BadgePresentation: Identifiable {
+        let id: String
+        let awards: [WorkoutBadgeAward]
     }
 
     private enum HubDestination: Hashable, Identifiable {
@@ -262,6 +269,14 @@ struct NotificationHubView: View {
             Button("Cancel", role: .cancel) { }
         } message: {
             Text("This action removes every notification from your inbox.")
+        }
+        .fullScreenCover(item: $badgePresentation, onDismiss: openBadgeRecordsIfRequested) { presentation in
+            WorkoutBadgeRevealView(awards: presentation.awards) {
+                badgePresentation = nil
+            } onViewRecords: {
+                pendingBadgeRecordsItemID = presentation.id
+                badgePresentation = nil
+            }
         }
         .navigationDestination(item: $destination) { target in
             switch target {
@@ -560,13 +575,20 @@ struct NotificationHubView: View {
         release = WhatsNewInboxRelease.current()
     }
 
+    private func openBadgeRecordsIfRequested() {
+        guard let itemID = pendingBadgeRecordsItemID else { return }
+        pendingBadgeRecordsItemID = nil
+        destination = .personalRecords(itemID: itemID)
+    }
+
     private func handleTap(on item: NotificationInboxItem) {
         if ProcessInfo.processInfo.arguments.contains("--ui-design-map-notification-details"),
            item.title == "Unavailable Route Fixture" {
             destination = .unavailable(itemID: item.id)
             return
         }
-        let route = inboxManager.resolvedRoute(for: item)?.destination
+        let resolvedRoute = inboxManager.resolvedRoute(for: item)
+        let route = resolvedRoute?.destination
         if route == .workoutDetail || route == .lifeChecklist {
             if inboxManager.open(itemID: item.id) == nil {
                 destination = .unavailable(itemID: item.id)
@@ -581,7 +603,11 @@ struct NotificationHubView: View {
 
         switch route {
         case .activityPersonalRecords:
-            destination = .personalRecords(itemID: opened.id)
+            if item.insightType == .workoutPR, let awards = resolvedRoute?.badgeAwards, !awards.isEmpty {
+                badgePresentation = BadgePresentation(id: opened.id, awards: awards)
+            } else {
+                destination = .personalRecords(itemID: opened.id)
+            }
         case .sleepDetail:
             destination = .sleepDetail(itemID: opened.id)
         case .postureAssessment:
