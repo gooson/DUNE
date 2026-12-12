@@ -245,6 +245,8 @@ targets:
       - path: Domain/Models/WorkoutMode.swift
       - path: Domain/Models/AppTheme.swift
       - path: Domain/Models/WatchConnectivityModels.swift
+      - path: Domain/Models/IntakeLedger.swift
+      - path: Data/Persistence/IntakeStore.swift
       - path: Domain/Models/WorkoutMirrorRetryPolicy.swift
       - path: ../Shared/WatchWorkoutSnapshot.swift
         group: Shared

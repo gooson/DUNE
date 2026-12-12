@@ -79,6 +79,40 @@
         }
       }
     },
+    "· Excluded from total" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "・合計から除外"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "· 합계 제외"
+          }
+        }
+      }
+    },
+    "· Pending comparison" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "・比較待ち"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "· 비교 대기"
+          }
+        }
+      }
+    },
     "(%@)" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5354,6 +5388,23 @@
         }
       }
     },
+    "Above your limit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定した上限を超過"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 상한 초과"
+          }
+        }
+      }
+    },
     "Accumulated stress is building. Consider extra recovery time." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6066,6 +6117,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "부상 추가"
+          }
+        }
+      }
+    },
+    "Add intake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摂取を追加"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "섭취 추가"
           }
         }
       }
@@ -6987,6 +7055,23 @@
         }
       }
     },
+    "Amount" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "量"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "양"
+          }
+        }
+      }
+    },
     "Amount entry" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7822,6 +7907,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 테마 적용"
+          }
+        }
+      }
+    },
+    "Apply to totals" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "合計に反映"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "합계에 반영"
           }
         }
       }
@@ -11079,6 +11181,23 @@
         }
       }
     },
+    "Both records remain in history." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "両方の記録が履歴に残ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "두 기록 모두 이력에 남아요."
+          }
+        }
+      }
+    },
     "Bottom" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -11493,6 +11612,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "리듬"
+          }
+        }
+      }
+    },
+    "Caffeine" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カフェイン"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카페인"
+          }
+        }
+      }
+    },
+    "Caffeine amount" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カフェイン量"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카페인 함량"
+          }
+        }
+      }
+    },
+    "Caffeine limit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カフェインの上限"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카페인 상한"
           }
         }
       }
@@ -12388,6 +12558,23 @@
         }
       }
     },
+    "Change undone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "変更を元に戻しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "변경을 되돌렸어요"
+          }
+        }
+      }
+    },
     "Change: %@ %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -12407,6 +12594,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "변화: %1$@ %2$@"
+          }
+        }
+      }
+    },
+    "Changes apply from today." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "変更した設定は今日から適用されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "변경한 설정은 오늘부터 적용돼요."
           }
         }
       }
@@ -12995,6 +13199,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "설정에서 건강 화면에 적용할 테마를 고르고 앱 아이콘도 바꿀 수 있어요."
+          }
+        }
+      }
+    },
+    "Choose a time that is not in the future." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在以前の時刻を選んでください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "현재 또는 이전 시각을 선택하세요."
           }
         }
       }
@@ -13952,6 +14173,23 @@
         }
       }
     },
+    "Compare intake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摂取記録を比較"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "섭취 기록 비교"
+          }
+        }
+      }
+    },
     "Compare Metrics" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13971,6 +14209,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "지표 비교"
+          }
+        }
+      }
+    },
+    "Compare nearby records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "近い時刻の記録を比較"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가까운 시각의 기록 비교"
           }
         }
       }
@@ -14028,6 +14283,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이번 달 운동 횟수를 목표와 비교해요"
+          }
+        }
+      }
+    },
+    "Compare time, amount, and source. Select each record to include in totals." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "時刻・量・記録元を比べ、合計に含める記録を選んでください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시각·양·출처를 비교하고 합계에 넣을 기록을 선택하세요."
           }
         }
       }
@@ -14170,6 +14442,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "비교 기간"
+          }
+        }
+      }
+    },
+    "Comparison unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比較する記録がありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비교할 기록이 없어요"
           }
         }
       }
@@ -15973,6 +16262,23 @@
         }
       }
     },
+    "Could not delete intake." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摂取記録を削除できませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "섭취 기록을 삭제할 수 없어요."
+          }
+        }
+      }
+    },
     "Could not detect body pose clearly. Please try again in better lighting" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16121,6 +16427,23 @@
         }
       }
     },
+    "Could not load intake records." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摂取記録を読み込めませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "섭취 기록을 불러올 수 없어요."
+          }
+        }
+      }
+    },
     "Could not load readings" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16246,6 +16569,23 @@
         }
       }
     },
+    "Could not save intake." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摂取記録を保存できませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "섭취 기록을 저장할 수 없어요."
+          }
+        }
+      }
+    },
     "Could not save place" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16265,6 +16605,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "장소를 저장하지 못했어요"
+          }
+        }
+      }
+    },
+    "Could not save settings." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定を保存できませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정을 저장할 수 없어요."
           }
         }
       }
@@ -16396,6 +16753,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동 메모를 저장하지 못했어요"
+          }
+        }
+      }
+    },
+    "Could not undo change." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "変更を元に戻せませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "변경을 되돌릴 수 없어요."
+          }
+        }
+      }
+    },
+    "Could not update totals." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "合計を更新できませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "합계를 갱신할 수 없어요."
           }
         }
       }
@@ -17535,6 +17926,23 @@
         }
       }
     },
+    "Daily caffeine limit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1日のカフェイン上限"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하루 카페인 상한"
+          }
+        }
+      }
+    },
     "Daily completions" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -17712,6 +18120,23 @@
         }
       }
     },
+    "Daily water goal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1日の水の目標"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하루 물 목표"
+          }
+        }
+      }
+    },
     "Dance" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -17839,6 +18264,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "날짜 및 시간"
+          }
+        }
+      }
+    },
+    "Date and time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摂取日時"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "섭취 날짜와 시각"
           }
         }
       }
@@ -18432,6 +18874,23 @@
         }
       }
     },
+    "Delete intake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摂取記録を削除"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "섭취 기록 삭제"
+          }
+        }
+      }
+    },
     "Delete Record?" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -18445,6 +18904,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기록을 삭제할까요?"
+          }
+        }
+      }
+    },
+    "Delete this intake?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この摂取記録を削除しますか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 섭취 기록을 삭제할까요?"
           }
         }
       }
@@ -19683,6 +20159,23 @@
         }
       }
     },
+    "Earlier" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "別の時刻"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다른 시각"
+          }
+        }
+      }
+    },
     "Earlier health data is outside this app's access. Trends use only available data." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -19992,6 +20485,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "부상 편집"
+          }
+        }
+      }
+    },
+    "Edit intake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摂取記録を編集"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "섭취 기록 수정"
           }
         }
       }
@@ -20738,6 +21248,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "총합을 입력하면 다음 예정일을 확인할 수 있어요."
+          }
+        }
+      }
+    },
+    "Enter a value from 1 to 9,999 or leave it blank." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1〜9,999の値を入力するか、空欄にしてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1~9,999 사이의 값을 입력하거나 비워 두세요."
+          }
+        }
+      }
+    },
+    "Enter an amount from 1 to 9,999." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1〜9,999の量を入力してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1~9,999 사이의 양을 입력하세요."
           }
         }
       }
@@ -24711,6 +25255,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "목표 10,000걸음"
+          }
+        }
+      }
+    },
+    "Goals & limit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目標・上限"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "목표·상한"
+          }
+        }
+      }
+    },
+    "Goals and limit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目標と上限"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "목표와 상한"
           }
         }
       }
@@ -29036,6 +29614,23 @@
         }
       }
     },
+    "Include in totals" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "合計に含める"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "합계에 넣기"
+          }
+        }
+      }
+    },
     "Include Journey" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -29457,6 +30052,108 @@
         }
       }
     },
+    "Intake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摂取記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "섭취 기록"
+          }
+        }
+      }
+    },
+    "Intake deleted" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摂取記録を削除しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "섭취 기록을 삭제했어요"
+          }
+        }
+      }
+    },
+    "Intake history" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摂取履歴"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "섭취 기록"
+          }
+        }
+      }
+    },
+    "Intake saved" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摂取記録を保存しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "섭취 기록을 저장했어요"
+          }
+        }
+      }
+    },
+    "Intake time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摂取時刻"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "섭취 시각"
+          }
+        }
+      }
+    },
+    "Intake updated" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摂取記録を更新しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "섭취 기록을 수정했어요"
+          }
+        }
+      }
+    },
     "Intense" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -29659,6 +30356,10 @@
         }
       }
     },
+    "iPad" : {
+      "extractionState" : "manual",
+      "shouldTranslate" : false
+    },
     "iPad Support" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -29678,6 +30379,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iPad 지원"
+          }
+        }
+      }
+    },
+    "iPhone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone"
           }
         }
       }
@@ -30781,6 +31499,23 @@
         }
       }
     },
+    "Last at" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最後の摂取"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "마지막 섭취"
+          }
+        }
+      }
+    },
     "Last measured" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -31455,6 +32190,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "가장 스트레스 낮은 날"
+          }
+        }
+      }
+    },
+    "Leave blank to remove the goal." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空欄にすると目標を解除します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비워 두면 목표를 지워요."
           }
         }
       }
@@ -34198,6 +34950,9 @@
         }
       }
     },
+    "mg" : {
+      "extractionState" : "manual"
+    },
     "Middle %@ of measured days in the last 28 days" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -34584,6 +35339,9 @@
           }
         }
       }
+    },
+    "mL" : {
+      "extractionState" : "manual"
     },
     "Mock Data" : {
       "extractionState" : "manual",
@@ -36006,6 +36764,23 @@
         }
       }
     },
+    "Needs a decision" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "確認が必要"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "확인 필요"
+          }
+        }
+      }
+    },
     "Needs Improvement" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -36975,6 +37750,23 @@
         }
       }
     },
+    "No caffeine recorded" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カフェインの記録なし"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카페인 섭취 기록 없음"
+          }
+        }
+      }
+    },
     "No cardio records in this period." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -37794,6 +38586,23 @@
         }
       }
     },
+    "No intake recorded for this day." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択した日の摂取記録はありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택한 날에 섭취 기록이 없어요."
+          }
+        }
+      }
+    },
     "No load detected" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -37978,6 +38787,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 기간에 측정된 페이스가 없어요. 기간을 늘려 보세요."
+          }
+        }
+      }
+    },
+    "No personal limit set" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "個人の上限は未設定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "개인 상한 미설정"
           }
         }
       }
@@ -38818,6 +39644,23 @@
         }
       }
     },
+    "No water goal set" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "水の目標は未設定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "물 목표 미설정"
+          }
+        }
+      }
+    },
     "No Wellness Data" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -39519,6 +40362,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "알림이 도착하면 여기에 표시됩니다."
+          }
+        }
+      }
+    },
+    "Now" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금"
           }
         }
       }
@@ -41979,6 +42839,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "개인 최고"
+          }
+        }
+      }
+    },
+    "Personal limit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "個人の上限"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "개인 상한"
           }
         }
       }
@@ -45255,6 +46132,23 @@
         }
       }
     },
+    "Recent intake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近の摂取"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 섭취"
+          }
+        }
+      }
+    },
     "Recent records" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -46205,6 +47099,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기록은 개인 iCloud 컨테이너에 보관됩니다."
+          }
+        }
+      }
+    },
+    "Records excluded from totals remain in history." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "合計から除外した記録も履歴に残ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "합계에서 제외한 기록도 이력에 남아요."
           }
         }
       }
@@ -49278,6 +50189,23 @@
         }
       }
     },
+    "Save changes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "変更を保存"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "변경 저장"
+          }
+        }
+      }
+    },
     "Save completed sets and move to next exercise?" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -49308,6 +50236,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이미지 저장"
+          }
+        }
+      }
+    },
+    "Save intake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摂取を保存"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "섭취 저장"
           }
         }
       }
@@ -49359,6 +50304,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "회고 저장"
+          }
+        }
+      }
+    },
+    "Save settings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定を保存"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정 저장"
           }
         }
       }
@@ -51251,6 +52213,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "설정"
+          }
+        }
+      }
+    },
+    "Settings saved" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定を保存しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정을 저장했어요"
           }
         }
       }
@@ -58197,6 +59176,23 @@
         }
       }
     },
+    "The time when you save this record." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存時の時刻で記録します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장할 때의 시각으로 기록해요."
+          }
+        }
+      }
+    },
     "The WASO Score (0–100) reflects how uninterrupted your sleep was. Less time awake means a higher score. This score contributes %@ to your overall Sleep Score." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -58797,6 +59793,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "선택한 기간에 실제로 수행한 세트의 무게예요. 1회 최대 중량 추정치는 아니에요."
+          }
+        }
+      }
+    },
+    "This is your own limit. You can still record intake above it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分で決める目安です。超えても摂取量を記録できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "직접 정한 기준이에요. 넘겨도 섭취량을 기록할 수 있어요."
           }
         }
       }
@@ -60643,6 +61656,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "총 WASO"
+          }
+        }
+      }
+    },
+    "Totals updated" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "合計を更新しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "합계를 갱신했어요"
           }
         }
       }
@@ -63446,6 +64476,23 @@
         }
       }
     },
+    "View history" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "履歴を見る"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록 보기"
+          }
+        }
+      }
+    },
     "View Personal Records" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -64646,6 +65693,40 @@
         }
       }
     },
+    "Water amount" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "水の量"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "물의 양"
+          }
+        }
+      }
+    },
+    "Water and Caffeine" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "水分とカフェイン"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수분과 카페인"
+          }
+        }
+      }
+    },
     "Water Fitness" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -64659,6 +65740,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "수중 피트니스"
+          }
+        }
+      }
+    },
+    "Water goal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "水の目標"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "물 목표"
+          }
+        }
+      }
+    },
+    "Water goal progress" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "水の目標達成率"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "물 목표 진행률"
           }
         }
       }
@@ -67820,6 +68935,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "선호 운동을 이 기기의 빠른 시작에만 보관할 수 있습니다."
+          }
+        }
+      }
+    },
+    "You can undo this change." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この変更は元に戻せます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 변경은 되돌릴 수 있어요."
           }
         }
       }
