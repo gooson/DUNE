@@ -59,6 +59,10 @@ struct WellnessView: View {
         viewModel.wellnessScore != nil || !viewModel.physicalCards.isEmpty || !viewModel.activeCards.isEmpty
     }
 
+    private var recentSleepForNightPlan: [SleepDailySample] {
+        NightSleepFlowFixture.recentSleep ?? viewModel.sleepDetailTrend
+    }
+
     private var sleepMetric: HealthMetric? {
         comparisonMetrics.first { $0.category == .sleep }
     }
@@ -114,12 +118,10 @@ struct WellnessView: View {
                             recordCoverageLink
                         }
 
-                        if hasSummaryData {
-                            WellnessSleepSummaryCard(
-                                sleepTrend: viewModel.sleepDetailTrend,
-                                sleepMetric: sleepMetric
-                            )
-                        }
+                        WellnessSleepSummaryCard(
+                            sleepTrend: recentSleepForNightPlan,
+                            sleepMetric: sleepMetric
+                        )
 
                         // Independent local records remain available without HealthKit metrics.
                         WellnessInjuryBannerView(
@@ -389,6 +391,12 @@ struct WellnessView: View {
                 }
                 .detailStatusSurface()
                 .englishNavigationTitle("Wellness Score")
+            }
+        }
+        .navigationDestination(for: NightSleepDestination.self) { destination in
+            switch destination {
+            case .detail: NightSleepDetailView(recentSleep: recentSleepForNightPlan)
+            case .plan: NightlyBedtimePlanView(recentSleep: recentSleepForNightPlan)
             }
         }
         .navigationDestination(for: SleepPredictionDestination.self) { _ in
