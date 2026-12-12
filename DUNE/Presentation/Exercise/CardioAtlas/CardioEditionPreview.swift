@@ -41,9 +41,19 @@ struct CardioEditionPreview: View {
                         .scaledToFit()
                         .accessibilityLabel(input.card(map: nil).spokenSummary)
                         .accessibilityIdentifier("edition-image")
-                    Text(locationStatus)
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
+                    if missingMap {
+                        Label(locationStatus, systemImage: "exclamationmark.triangle")
+                            .font(.subheadline.weight(.semibold))
+                        Button("Try again") {
+                            self.image = nil
+                            retry += 1
+                        }
+                        .buttonStyle(.bordered)
+                    } else {
+                        Text(locationStatus)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
                     actions(image)
                 }
                 .frame(maxWidth: CardioEditionCard.size.width)
@@ -52,7 +62,6 @@ struct CardioEditionPreview: View {
             } else if failed {
                 ContentUnavailableView {
                     Label("Image unavailable", systemImage: "photo")
-
                 } actions: {
                     Button("Try again") { retry += 1 }
                 }
@@ -101,9 +110,10 @@ struct CardioEditionPreview: View {
             : AnyLayout(HStackLayout(spacing: DS.Spacing.sm))
         return layout {
             Button { saving = true } label: {
-                Text("Save Image").frame(minHeight: 34)
+                Label("Save Image", systemImage: "folder").frame(minHeight: 34)
             }
             .buttonStyle(.bordered)
+            .accessibilityHint("Choose where to save the PNG in Files.")
             .accessibilityIdentifier("edition-save")
             ShareLink(
                 item: EditionPNG(image: image),

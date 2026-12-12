@@ -49,6 +49,46 @@ struct CardioEditionTests {
         #expect(source.route.count == 11)
     }
 
+    @Test func mapAndPlaceNeedPublishedLocation() throws {
+        let samples = (0..<4_000).compactMap { index in
+            WorkoutRoutePoint(
+                latitude: 37 + Double(index) / 100_000, longitude: 127,
+                timestamp: session.date.addingTimeInterval(Double(index)), startsNewSegment: index == 2_000
+            )
+        }
+        let place = try #require(WorkoutPlace(latitude: 37, longitude: 127, name: "Private Park", source: .manual))
+        let source = WorkoutLocationPayload(route: samples, place: place)
+        let map = UIGraphicsImageRenderer(size: CGSize(width: 80, height: 50)).image { context in
+            UIColor.systemBlue.setFill()
+            context.fill(CGRect(x: 0, y: 0, width: 80, height: 50))
+        }
+        func input(show: Bool) -> CardioEditionPreview.Input {
+            var options = CardioEditionOptions()
+            options.location = show
+            return CardioEditionPreview.Input(
+                session: session, metrics: .init(), layout: .poster, theme: .contourAtlas,
+                location: options.publishedLocation(source)
+            )
+        }
+        func png(_ selection: CardioEditionPreview.Input, map: UIImage?) throws -> Data {
+            try #require(CardioEditionPreview.render(selection, map: map, locale: Locale(identifier: "ko"))?.pngData())
+        }
+        let hidden = input(show: false)
+        let visible = input(show: true)
+        let points = WorkoutLocationPayload.normalizedRoute(visible.location.route, limit: 720)
+        #expect(points.count == 720)
+        #expect(points.filter(\.startsNewSegment).count == 2)
+        #expect(!hidden.card(map: nil).spokenSummary.contains(place.name))
+        #expect(visible.card(map: map).spokenSummary.contains(place.name))
+        let hiddenImage = try png(hidden, map: nil)
+        let offlineImage = try png(visible, map: nil)
+        let unexpectedMap = try png(hidden, map: map)
+        let mapped = try png(visible, map: map)
+        #expect(hiddenImage == unexpectedMap)
+        #expect(offlineImage != hiddenImage)
+        #expect(mapped != offlineImage)
+    }
+
     @Test func rendersBothPrintsInEachPaletteWithoutLocation() async throws {
         var unique = Set<Data>()
         for layout in [CardioShareLayout.record, .poster] {

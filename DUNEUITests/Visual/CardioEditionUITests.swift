@@ -21,6 +21,25 @@ final class CardioEditionUITests: ActivityExerciseSeededUITestBaseCase {
         verifyEdition(route: "W28")
     }
 
+    func testShareAndSaveDestinations() {
+        openWorkout(row: "exercise-row-running", detail: "exercise-session-detail-scroll")
+        tapWhenVisible("edition-open")
+        tapWhenVisible("edition-preview")
+        XCTAssertTrue(item("edition-image").waitForExistence(timeout: 12))
+        tapWhenVisible("edition-share")
+        XCTAssertTrue(item("ActivityListView").waitForExistence(timeout: 20))
+        let dismiss = app.buttons["header.closeButton"].firstMatch
+        XCTAssertTrue(dismiss.waitForExistence(timeout: 5))
+        dismiss.tap()
+        XCTAssertTrue(item("ActivityListView").waitForNonExistence(timeout: 8))
+        tapWhenVisible("edition-save")
+        // Never select a provider, write a file or send anything from the simulator.
+        let cancel = app.buttons.matching(NSPredicate(format: "label IN %@", ["Cancel", "취소", "キャンセル"])).firstMatch
+        XCTAssertTrue(cancel.waitForExistence(timeout: 15))
+        cancel.tap()
+        XCTAssertTrue(item("edition-image").waitForExistence(timeout: 8))
+    }
+
     private func openWorkout(row: String, detail: String) {
         navigateToActivity()
         tapWhenVisible(AXID.activityRecentSeeAll, maxSwipes: 20)
