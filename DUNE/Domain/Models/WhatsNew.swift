@@ -15,6 +15,15 @@ enum WhatsNewArea: String, CaseIterable, Codable, Hashable, Sendable {
     }
 }
 
+struct WhatsNewMedia: Codable, Hashable, Sendable {
+    let assetName: String
+    let captionKey: String
+    let altKey: String
+
+    var caption: String { String(localized: String.LocalizationValue(captionKey)) }
+    var altText: String { String(localized: String.LocalizationValue(altKey)) }
+}
+
 struct WhatsNewFeatureItem: Codable, Identifiable, Hashable, Sendable {
     let id: String
     let titleKey: String
@@ -23,20 +32,30 @@ struct WhatsNewFeatureItem: Codable, Identifiable, Hashable, Sendable {
     let area: WhatsNewArea
     let screenshotAsset: String?
     let pathKey: String?
+    let media: [WhatsNewMedia]
+    let isFeatured: Bool
+    let isRecent: Bool
+    let platformKey: String?
+    let videoResource: String?
     let title: String
     let summary: String
+
+    var platform: String? { platformKey.map { String(localized: String.LocalizationValue($0)) } }
 
     var path: String? {
         pathKey.map { String(localized: String.LocalizationValue($0)) }
     }
 
     enum CodingKeys: String, CodingKey {
-        case id, titleKey, summaryKey, symbolName, area, screenshotAsset, pathKey
+        case id, titleKey, summaryKey, symbolName, area, screenshotAsset, pathKey, media
+        case isFeatured, isRecent, platformKey, videoResource
     }
 
     init(
         id: String, titleKey: String, summaryKey: String, symbolName: String,
-        area: WhatsNewArea, screenshotAsset: String? = nil, pathKey: String? = nil
+        area: WhatsNewArea, screenshotAsset: String? = nil, pathKey: String? = nil,
+        media: [WhatsNewMedia] = [], isFeatured: Bool = false, isRecent: Bool = false,
+        platformKey: String? = nil, videoResource: String? = nil
     ) {
         self.id = id
         self.titleKey = titleKey
@@ -45,6 +64,11 @@ struct WhatsNewFeatureItem: Codable, Identifiable, Hashable, Sendable {
         self.area = area
         self.screenshotAsset = screenshotAsset
         self.pathKey = pathKey
+        self.media = media
+        self.isFeatured = isFeatured
+        self.isRecent = isRecent
+        self.platformKey = platformKey
+        self.videoResource = videoResource
         self.title = String(localized: String.LocalizationValue(titleKey))
         self.summary = String(localized: String.LocalizationValue(summaryKey))
     }
@@ -58,6 +82,11 @@ struct WhatsNewFeatureItem: Codable, Identifiable, Hashable, Sendable {
         area = try container.decode(WhatsNewArea.self, forKey: .area)
         screenshotAsset = try container.decodeIfPresent(String.self, forKey: .screenshotAsset)
         pathKey = try container.decodeIfPresent(String.self, forKey: .pathKey)
+        media = try container.decodeIfPresent([WhatsNewMedia].self, forKey: .media) ?? []
+        isFeatured = try container.decodeIfPresent(Bool.self, forKey: .isFeatured) ?? false
+        isRecent = try container.decodeIfPresent(Bool.self, forKey: .isRecent) ?? false
+        platformKey = try container.decodeIfPresent(String.self, forKey: .platformKey)
+        videoResource = try container.decodeIfPresent(String.self, forKey: .videoResource)
         title = String(localized: String.LocalizationValue(titleKey))
         summary = String(localized: String.LocalizationValue(summaryKey))
     }
@@ -71,6 +100,11 @@ struct WhatsNewFeatureItem: Codable, Identifiable, Hashable, Sendable {
         try container.encode(area, forKey: .area)
         try container.encodeIfPresent(screenshotAsset, forKey: .screenshotAsset)
         try container.encodeIfPresent(pathKey, forKey: .pathKey)
+        if !media.isEmpty { try container.encode(media, forKey: .media) }
+        if isFeatured { try container.encode(isFeatured, forKey: .isFeatured) }
+        if isRecent { try container.encode(isRecent, forKey: .isRecent) }
+        try container.encodeIfPresent(platformKey, forKey: .platformKey)
+        try container.encodeIfPresent(videoResource, forKey: .videoResource)
     }
 }
 

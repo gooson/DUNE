@@ -16,10 +16,17 @@ final class DesignMapAdditionalRoutesTests: SeededUITestBaseCase {
     }
 
     func testHealthDataQAAtMaximumAccessibilitySize() throws {
+        let captureDuo = ProcessInfo.processInfo.environment["DUNE_VISUAL_AUDIT_FOLD"] == "1"
+        if captureDuo {
+            VisualAudit.capture("FOLD:openFlat T17 Health Q&A entry")
+        }
         try openHealthQA(availableFixture: true, maximumAX: true)
         try assertAvailableHealthQA(checkDraft: false)
         try openHealthQA(availableFixture: false, maximumAX: true)
         try assertUnavailableHealthQA()
+        if captureDuo {
+            VisualAudit.capture("FOLD:closed T17 returned to Today")
+        }
     }
 
     private func openHealthQA(availableFixture: Bool, maximumAX: Bool) throws {

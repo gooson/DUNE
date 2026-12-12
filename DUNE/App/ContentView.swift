@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 enum NotificationPresentationDestination: Hashable {
     case personalRecords(requestID: Int)
@@ -236,6 +237,30 @@ struct ContentView: View {
         }
     }
 
+    @ViewBuilder
+    private func dashboardHealthQAPresentation<Content: View>(
+        @ViewBuilder content: () -> Content
+    ) -> some View {
+        // On Duo, the inspector split view can turn a closed column into an
+        // empty form sheet when the window returns to compact width.
+        if UIDevice.current.userInterfaceIdiom == .phone {
+            content()
+                .sheet(isPresented: $isShowingDashboardHealthDataQA) {
+                    dashboardInspector
+                }
+        } else {
+            // Keep the inspector outside the navigation stack so its insets
+            // do not feed back into the dashboard scroll view.
+            content()
+                .inspector(isPresented: Binding(
+                    get: { isShowingDashboardHealthDataQA },
+                    set: { if !$0 { isShowingDashboardHealthDataQA = false } }
+                )) {
+                    dashboardInspector
+                }
+        }
+    }
+
     private func makeHealthDataQAViewModel() -> HealthDataQAViewModel {
         #if DEBUG
         let arguments = ProcessInfo.processInfo.arguments
@@ -263,55 +288,44 @@ struct ContentView: View {
     var body: some View {
         TabView(selection: tabSelection) {
             Tab(value: AppSection.today) {
-                NavigationStack(path: $todayNavPath) {
-                    DashboardView(
-                        sharedHealthDataService: sharedHealthDataService,
-                        scoreRefreshService: scoreRefreshService,
-                        scrollToTopSignal: todayScrollToTopSignal,
-                        refreshSignal: refreshSignal,
-                        notificationHubSignal: notificationHubSignal,
-                        notificationHubIsActive: notificationHubSignal > 0 && !todayNavPath.isEmpty,
-                        onOpenNotifications: openNotificationHubManually,
-                        onOpenActivity: {
-                            trainNavPath = NavigationPath()
-                            selectedSection = .train
-                        },
-                        onOpenWellness: {
-                            wellnessNavPath = NavigationPath()
-                            selectedSection = .wellness
-                        },
-                        onLogWeight: {
-                            wellnessNavPath = NavigationPath()
-                            weightEntrySignal += 1
-                            selectedSection = .wellness
-                        },
-                        onInspectMetric: { metric in
-                            isShowingDashboardHealthDataQA = false
-                            todayNavPath.append(metric)
-                        },
-                        onOpenHealthDataQA: {
-                            isShowingDashboardHealthDataQA = true
-                        },
-                        launchExperienceReady: launchExperienceReady,
-                        canLoadHealthKitData: canLoadHealthKitData,
-                        hasFailedHealthKitAuthorization: hasFailedHealthKitAuthorization
-                    )
-                    .navigationDestination(for: NotificationPresentationDestination.self) { destination in
-                        notificationDestinationView(for: destination)
-                    }
-                }
-                // Keep the inspector outside the navigation stack. Attaching its
-                // host to the root ScrollView feeds large-title inset changes back
-                // into scrolling, even while the inspector is closed.
-                .inspector(isPresented: Binding(
-                    get: { isShowingDashboardHealthDataQA },
-                    set: { isPresented in
-                        if !isPresented {
-                            isShowingDashboardHealthDataQA = false
+                dashboardHealthQAPresentation {
+                    NavigationStack(path: $todayNavPath) {
+                        DashboardView(
+                            sharedHealthDataService: sharedHealthDataService,
+                            scoreRefreshService: scoreRefreshService,
+                            scrollToTopSignal: todayScrollToTopSignal,
+                            refreshSignal: refreshSignal,
+                            notificationHubSignal: notificationHubSignal,
+                            notificationHubIsActive: notificationHubSignal > 0 && !todayNavPath.isEmpty,
+                            onOpenNotifications: openNotificationHubManually,
+                            onOpenActivity: {
+                                trainNavPath = NavigationPath()
+                                selectedSection = .train
+                            },
+                            onOpenWellness: {
+                                wellnessNavPath = NavigationPath()
+                                selectedSection = .wellness
+                            },
+                            onLogWeight: {
+                                wellnessNavPath = NavigationPath()
+                                weightEntrySignal += 1
+                                selectedSection = .wellness
+                            },
+                            onInspectMetric: { metric in
+                                isShowingDashboardHealthDataQA = false
+                                todayNavPath.append(metric)
+                            },
+                            onOpenHealthDataQA: {
+                                isShowingDashboardHealthDataQA = true
+                            },
+                            launchExperienceReady: launchExperienceReady,
+                            canLoadHealthKitData: canLoadHealthKitData,
+                            hasFailedHealthKitAuthorization: hasFailedHealthKitAuthorization
+                        )
+                        .navigationDestination(for: NotificationPresentationDestination.self) { destination in
+                            notificationDestinationView(for: destination)
                         }
                     }
-                )) {
-                    dashboardInspector
                 }
                 .environment(\.wavePreset, .today)
                 .environment(\.waveColor, selectedTheme.tabTodayColor)
