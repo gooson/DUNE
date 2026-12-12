@@ -128,6 +128,7 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
 
     func testShortHistoryExplainsMissingBaseline() {
         showSummary()
+        XCTAssertEqual(element(ID.range).label, "Suggested range pending")
         open(ID.evidenceLink, expecting: ID.evidenceTitle)
         let baseline = element(ID.baseline)
         XCTAssertTrue(baseline.waitForExistence(timeout: 5),

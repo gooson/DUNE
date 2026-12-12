@@ -39,6 +39,10 @@ struct DailyWorkoutLoadCard: View {
                             .accessibilityIdentifier("activity-workout-load-range")
                         WorkoutLoadGauge(range: range, total: snapshot?.total.value, palette: palette)
                     }
+                } else if snapshot != nil {
+                    Text("Suggested range pending")
+                        .font(.subheadline.weight(.semibold))
+                        .accessibilityIdentifier("activity-workout-load-range")
                 }
 
                 Text(WorkoutLoadDisplay.status(snapshot))
