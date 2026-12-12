@@ -1,7 +1,7 @@
 ---
 topic: Integrated nightly sleep and bedtime planning
 date: 2026-12-13
-status: approved
+status: implemented
 confidence: medium
 related_solutions:
   - docs/solutions/healthkit/2026-12-05-wellness-sleep-source-intervals.md
