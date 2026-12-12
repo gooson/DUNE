@@ -646,3 +646,89 @@ extension WorkoutActivityType {
         }
     }
 }
+
+/// Completed floors in a stair machine session, with the origin of the displayed value.
+enum StairMachineFloorCount: Equatable, Sendable {
+    case measured(Double)
+    case estimated(Int)
+    case console(Int)
+
+    static let stepsPerFloor = 16
+
+    static func estimate(steps: Int) -> Int? {
+        guard (1..<200_000).contains(steps) else { return nil }
+        return steps / stepsPerFloor
+    }
+
+    static func validMeasurement(_ value: Double?) -> Double? {
+        value.flatMap { $0.isFinite && $0 >= 1 && $0 < 10_000 ? $0 : nil }
+    }
+
+    static func validEstimate(_ value: Int?) -> Int? {
+        value.flatMap { (0..<(200_000 / stepsPerFloor)).contains($0) ? $0 : nil }
+    }
+
+    static func resolve(
+        measured: Double?,
+        estimate: Int?,
+        correction: StairMachineFloorCorrection?
+    ) -> Self? {
+        if let correction, correction.isValid { return .console(correction.floors) }
+        if let measured = validMeasurement(measured) { return .measured(measured) }
+        return validEstimate(estimate).map(Self.estimated)
+    }
+}
+
+struct StairMachineFloorCorrection: Codable, Equatable, Sendable {
+    let floors: Int
+    let editedAt: Date
+
+    var isValid: Bool {
+        (1...9_999).contains(floors) && editedAt.timeIntervalSinceReferenceDate.isFinite
+    }
+
+    func isNewer(than existing: Self?) -> Bool {
+        guard isValid else { return false }
+        guard let existing, existing.isValid else { return true }
+        if editedAt == existing.editedAt { return floors > existing.floors }
+        return editedAt > existing.editedAt
+    }
+}
+
+/// The live builder reports cumulative steps. Subtract changes across known pauses.
+struct StairMachineStepCounter: Codable, Sendable {
+    private(set) var activeSteps = 0
+    private var pausedSteps = 0
+    private var pauseBaseline: Int?
+    private var valid = true
+    private(set) var hasTrackedPause = false
+
+    var estimatedFloors: Int? {
+        valid ? StairMachineFloorCount.estimate(steps: activeSteps) : nil
+    }
+
+    mutating func update(total: Int) {
+        guard valid, pauseBaseline == nil, (0..<200_000).contains(total) else { return }
+        activeSteps = max(activeSteps, total - pausedSteps)
+    }
+
+    mutating func pause(total: Int) {
+        update(total: total)
+        pauseBaseline = total
+    }
+
+    mutating func resume(total: Int) {
+        guard let pauseBaseline else { return }
+        self.pauseBaseline = nil
+        hasTrackedPause = true
+        guard total >= pauseBaseline else {
+            valid = false
+            return
+        }
+        pausedSteps += total - pauseBaseline
+    }
+
+    mutating func invalidate() {
+        valid = false
+    }
+}
