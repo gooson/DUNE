@@ -5,8 +5,8 @@
 final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
     override var initialTabSelectionArgument: String? { "train" }
 
-    private var fixture: String {
-        switch name {
+    override var additionalLaunchArguments: [String] {
+        let fixture = switch name {
         case let test where test.contains("testShortHistory"):
             "short"
         case let test where test.contains("testMissingHeartRate"):
@@ -20,9 +20,6 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
         default:
             "ready"
         }
-    }
-
-    override var additionalLaunchArguments: [String] {
         let maximumText = name.contains("testMaximumAccessibility")
         let defaults = ["-AppleLanguages", maximumText ? "(ko)" : "(en)",
                         "-AppleLocale", maximumText ? "ko_KR" : "en_US",
