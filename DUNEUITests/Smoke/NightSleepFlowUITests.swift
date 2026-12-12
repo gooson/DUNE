@@ -34,8 +34,11 @@ class NightSleepFixtureUITestBaseCase: SeededUITestBaseCase {
     }
 
     func goBackToLastNight() {
-        let back = app.navigationBars.buttons.element(boundBy: 0)
+        let floating = app.buttons["BackButton"].firstMatch
+        let back = floating.exists && floating.isHittable
+            ? floating : app.navigationBars.buttons.element(boundBy: 0)
         XCTAssertTrue(back.waitForExistence(timeout: 5))
+        XCTAssertTrue(back.isHittable)
         back.auditTap()
         XCTAssertTrue(app.descendants(matching: .any)["night-sleep-screen"].firstMatch.waitForExistence(timeout: 5))
     }
@@ -126,6 +129,32 @@ final class NightSleepFullFlowUITests: NightSleepFixtureUITestBaseCase {
         XCTAssertEqual(app.descendants(matching: .any)["nightly-plan-wake"].firstMatch.label, savedWake)
         XCTAssertEqual(app.descendants(matching: .any)["nightly-plan-bedtime"].firstMatch.label, savedBedtime)
         XCTAssertEqual(app.descendants(matching: .any)["nightly-plan-reminder-status"].firstMatch.label, savedReminder)
+        addScreenshotAttachment(named: "H18-nightly-plan-saved-revisit")
+    }
+
+    func testSavedPlanReturnsUsingPlatformBack() {
+        openLastNight()
+        openTonightPlan()
+        let wake = app.descendants(matching: .any)["nightly-plan-wake"].firstMatch
+        XCTAssertTrue(wake.waitForExistence(timeout: 5))
+        let initialWake = wake.label
+        let edit = app.buttons["nightly-plan-edit"].firstMatch
+        XCTAssertTrue(edit.waitForExistence(timeout: 5))
+        edit.auditTap()
+        let custom = app.segmentedControls["nightly-plan-wake-mode"].buttons.element(boundBy: 1)
+        XCTAssertTrue(custom.waitForExistence(timeout: 5))
+        custom.auditTap()
+        let save = app.buttons["nightly-plan-save"].firstMatch
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        save.auditTap()
+        let plan = app.descendants(matching: .any)["nightly-plan-screen"].firstMatch
+        XCTAssertTrue(plan.waitForExistence(timeout: 5))
+        let updatedWake = wake.label
+        XCTAssertNotEqual(updatedWake, initialWake)
+        goBackToLastNight()
+        XCTAssertFalse(plan.exists && plan.isHittable)
+        openTonightPlan()
+        XCTAssertEqual(wake.label, updatedWake)
         addScreenshotAttachment(named: "H18-nightly-plan-saved-revisit")
     }
 
