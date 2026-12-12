@@ -65,7 +65,7 @@ final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
         assertRecordedRow("rhr")
         assertRecordedRow("steps")
         assertRow("vo2max", contains: "No readings")
-        VisualAudit.capture("H08 wellness record coverage forming")
+        VisualAudit.capture("H15 wellness record coverage forming")
 
         let sleep = row("sleep")
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-record-coverage-metric-sleep", maxSwipes: 8))
@@ -73,13 +73,13 @@ final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
         XCTAssertTrue(element("wellness-record-coverage-detail").waitForExistence(timeout: 10))
         let source = element("wellness-record-coverage-record-source")
         XCTAssertTrue(source.waitForExistence(timeout: 10))
-        XCTAssertTrue(source.label.contains("Apple Watch"), "Sleep record should name its device")
+        XCTAssertTrue(source.label.contains("Apple Watch") && source.label.contains("Apple Health"), "Sleep record should name its device and source")
         let date = element("wellness-record-coverage-record-date")
         XCTAssertTrue(date.waitForExistence(timeout: 10))
         let yesterday = Calendar.current.date(byAdding: .day, value: -1, to: .now)!
         XCTAssertEqual(date.label, yesterday.formatted(date: .abbreviated, time: .omitted),
                        "The latest completed seeded sleep record should show yesterday's absolute date")
-        VisualAudit.capture("H09 wellness record coverage sleep detail")
+        VisualAudit.capture("H16 wellness record coverage sleep detail")
 
         goBack()
         XCTAssertTrue(element("wellness-record-coverage-scroll").waitForExistence(timeout: 8))
@@ -100,6 +100,6 @@ final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
                        "A query failure must not look like an absent record")
         XCTAssertFalse(row("vo2max").label.localizedCaseInsensitiveContains("Could not load"),
                        "An absent record must not look like a query failure")
-        VisualAudit.capture("H08 wellness record coverage partial")
+        VisualAudit.capture("H15 wellness record coverage partial")
     }
 }

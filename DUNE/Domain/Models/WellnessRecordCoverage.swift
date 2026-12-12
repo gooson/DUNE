@@ -47,6 +47,11 @@ struct WellnessRecordCoverage: Sendable {
             self = .records(days)
         }
 
+        var isUnavailable: Bool {
+            if case .unavailable = self { return true }
+            return false
+        }
+
         var readings: [Reading] {
             guard case .records(let days) = self else { return [] }
             return days.sorted { $0.key > $1.key }.map(\.value)

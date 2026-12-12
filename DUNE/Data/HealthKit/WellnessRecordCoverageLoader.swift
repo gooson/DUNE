@@ -45,7 +45,9 @@ enum WellnessRecordCoverageLoader {
             let lastInstant = Date(timeIntervalSinceReferenceDate: window.end.timeIntervalSinceReferenceDate.nextDown)
             let days = try await VitalSourceLoader.fetch(metric == .sleep ? .sleep : .rhr, now: lastInstant)
             return days.map { day in
-                let sources = day.adopted.map { $0.device ?? $0.source }
+                let sources = day.adopted.map { record in
+                    [record.device, record.source].compactMap { $0 }.joined(separator: " · ")
+                }
                 return .init(day: day.day, measuredAt: day.measuredAt, value: day.value, sources: Array(Set(sources)).sorted())
             }
         case .steps:
