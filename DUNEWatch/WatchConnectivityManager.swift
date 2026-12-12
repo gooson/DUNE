@@ -431,8 +431,39 @@ final class WatchConnectivityManager: NSObject {
     /// `didReceiveApplicationContext` only fires on *new* updates,
     /// so we must read the cached context after activation completes.
     private func loadCachedContext() {
-        let parsed = ParsedWatchContext(from: WCSession.default.receivedApplicationContext)
+        let context = WCSession.default.receivedApplicationContext
+        let parsed = ParsedWatchContext(from: context)
         handleParsedContext(parsed)
+        if let data = context[IntakeConnectivityKey.snapshot] as? Data { receiveIntakeSnapshot(data) }
+    }
+
+    func flushIntakeCommands(includeFailed: Bool = false) {
+        guard WCSession.isSupported() else { return }
+        let session = WCSession.default
+        guard session.activationState == .activated else { return }
+        let pendingIDs = Set(session.outstandingUserInfoTransfers.compactMap {
+            $0.userInfo["intakeCommandID"] as? String
+        })
+        let store = WatchIntakeStore.shared
+        for command in store.commandsToSend(includeFailed: includeFailed) {
+            let id = command.id.uuidString
+            guard !pendingIDs.contains(id), let data = try? JSONEncoder().encode(command) else { continue }
+            session.transferUserInfo([IntakeConnectivityKey.command: data, "intakeCommandID": id])
+            store.markEnqueued(command.id)
+        }
+    }
+
+    func requestIntakeSnapshot() {
+        guard WCSession.isSupported(), WCSession.default.activationState == .activated, WCSession.default.isReachable else {
+            return
+        }
+        WCSession.default.sendMessage([IntakeConnectivityKey.refresh: true], replyHandler: nil, errorHandler: nil)
+    }
+
+    private func receiveIntakeSnapshot(_ data: Data) {
+        if let snapshot = try? JSONDecoder().decode(IntakeSnapshot.self, from: data) {
+            WatchIntakeStore.shared.receive(snapshot)
+        }
     }
 
     /// Notify iPhone that a workout has started on Watch.
@@ -662,6 +693,7 @@ extension WatchConnectivityManager: WCSessionDelegate {
                 lastReachability = session.isReachable
                 syncStatus = .syncing
                 loadCachedContext()
+                flushIntakeCommands()
                 do { transferWeeklyWorkoutPlan(try WeeklyWorkoutPlanStore.shared.encodedPlan()) }
                 catch { Self.logger.error("Could not encode workout plan: \(error.localizedDescription, privacy: .public)") }
                 flushWorkoutCompletions()
@@ -680,6 +712,8 @@ extension WatchConnectivityManager: WCSessionDelegate {
         Task { @MainActor in
             observeReachability(reachable)
             if reachable {
+                flushIntakeCommands()
+                requestIntakeSnapshot()
                 flushWorkoutCompletions()
                 do { transferWeeklyWorkoutPlan(try WeeklyWorkoutPlanStore.shared.encodedPlan()) }
                 catch { Self.logger.error("Could not encode workout plan: \(error.localizedDescription, privacy: .public)") }
@@ -722,7 +756,21 @@ extension WatchConnectivityManager: WCSessionDelegate {
         }
     }
 
+    nonisolated func session(_ session: WCSession, didFinish userInfoTransfer: WCSessionUserInfoTransfer, error: Error?) {
+        guard error != nil, let data = userInfoTransfer.userInfo[IntakeConnectivityKey.command] as? Data,
+              let command = try? JSONDecoder().decode(IntakeCommand.self, from: data) else { return }
+        Task { @MainActor in WatchIntakeStore.shared.markFailed(command.id) }
+    }
+
     nonisolated func session(_ session: WCSession, didReceiveUserInfo userInfo: [String: Any]) {
+        if let data = userInfo[IntakeConnectivityKey.receipt] as? Data {
+            Task { @MainActor in
+                if let receipt = try? JSONDecoder().decode(IntakeReceipt.self, from: data) {
+                    WatchIntakeStore.shared.receive(receipt)
+                }
+            }
+            return
+        }
         let parsed = ParsedWatchMessage(from: userInfo)
         Task { @MainActor in
             handleParsedMessage(parsed)
@@ -731,8 +779,10 @@ extension WatchConnectivityManager: WCSessionDelegate {
 
     nonisolated func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String: Any]) {
         let parsed = ParsedWatchContext(from: applicationContext)
+        let intake = applicationContext[IntakeConnectivityKey.snapshot] as? Data
         Task { @MainActor in
             handleParsedContext(parsed)
+            if let intake { receiveIntakeSnapshot(intake) }
         }
     }
 }

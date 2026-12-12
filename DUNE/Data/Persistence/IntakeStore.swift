@@ -1,0 +1,304 @@
+import Foundation
+import Observation
+
+private struct IntakeStateFile<State: Codable> {
+    let url: URL?
+
+    init(_ name: String) {
+#if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("--ui-test-intake") {
+            url = nil
+            return
+        }
+#endif
+        url = URL.applicationSupportDirectory
+            .appending(path: "Intake", directoryHint: .isDirectory)
+            .appending(path: name)
+    }
+
+    func load(defaultValue: State) throws -> State {
+        guard let url else { return defaultValue }
+        do {
+            return try JSONDecoder().decode(State.self, from: Data(contentsOf: url))
+        } catch CocoaError.fileReadNoSuchFile {
+            return defaultValue
+        }
+    }
+
+    func save(_ state: State) throws {
+        guard let url else { return }
+        try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try JSONEncoder().encode(state).write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+    }
+}
+
+#if os(iOS)
+@MainActor @Observable
+final class IntakePhoneStore {
+    static let shared = IntakePhoneStore()
+
+    private let file = IntakeStateFile<IntakeLedger>("phone-v1.json")
+    private var ledger = IntakeLedger()
+    private var loadingFailed = false
+    private var undo: (revision: Int, before: IntakeLedger)?
+    var canUndo: Bool { undo?.revision == ledger.revision }
+
+    private init() {
+        do { ledger = try file.load(defaultValue: ledger) }
+        catch { loadingFailed = true }
+    }
+
+    func records(on day: Date) -> [IntakeRecord] { ledger.records(on: day) }
+    func goals(on day: Date) -> IntakeGoals { ledger.goals(on: day) }
+    func candidatePairs(on day: Date) -> [IntakeCandidatePair] { ledger.candidatePairs(on: day) }
+
+    @discardableResult
+    func save(id: UUID? = nil, kind: IntakeKind, amount: Int, consumedAt: Date) throws -> IntakeRecord {
+        var next = ledger
+        var record = IntakeRecord(kind: kind, amount: amount, consumedAt: consumedAt, source: .phone)
+        if let id {
+            guard var existing = next.records[id] else { throw IntakeError.missingRecord }
+            existing.kind = kind
+            existing.amount = amount
+            existing.consumedAt = consumedAt
+            record = existing
+        }
+        try record.validate(now: .now)
+        if id == nil { next.insert(record) }
+        else { next.update(record) }
+        try commitUserChange(next)
+        return ledger.records[record.id] ?? record
+    }
+
+    func delete(id: UUID) throws {
+        guard ledger.records[id] != nil else { throw IntakeError.missingRecord }
+        var next = ledger
+        next.remove(id: id)
+        try commitUserChange(next)
+    }
+
+    func undoLastChange() throws {
+        guard let undo, canUndo else { throw IntakeError.missingRecord }
+        var restored = undo.before
+        restored.processedCommands.formUnion(ledger.processedCommands)
+        try commit(restored)
+        self.undo = nil
+        WatchSessionManager.shared.publishIntakeSnapshot()
+    }
+
+    func setGoals(_ goals: IntakeGoals) throws {
+        var next = ledger
+        try next.setGoals(goals, at: .now)
+        try commitUserChange(next)
+    }
+
+    func resolve(_ pair: IntakeCandidatePair, include: Set<UUID>) throws {
+        var next = ledger
+        try next.resolve(pair, include: include)
+        try commitUserChange(next)
+    }
+
+    func snapshot() -> IntakeSnapshot? {
+        guard !loadingFailed else { return nil }
+        return IntakeSnapshot(ledger: ledger, now: .now)
+    }
+
+    func receive(_ command: IntakeCommand) throws {
+        var next = ledger
+        try next.receive(command, now: .now)
+        try commit(next)
+    }
+
+    private func commitUserChange(_ next: IntakeLedger) throws {
+        let previous = ledger
+        try commit(next)
+        if previous.revision != ledger.revision {
+            undo = (ledger.revision, previous)
+            WatchSessionManager.shared.publishIntakeSnapshot()
+        }
+    }
+
+    private func commit(_ next: IntakeLedger) throws {
+        if loadingFailed {
+            ledger = try file.load(defaultValue: ledger)
+            loadingFailed = false
+            throw IntakeError.storageUnavailable
+        }
+        guard next != ledger else { return }
+        var next = next
+        next.revision = ledger.revision + 1
+        try file.save(next)
+        ledger = next
+    }
+}
+#endif
+
+#if os(watchOS)
+private struct WatchIntakeOperation: Codable, Equatable {
+    let command: IntakeCommand
+    var failed = false
+}
+
+private struct WatchIntakeState: Codable, Equatable {
+    var snapshot: IntakeSnapshot?
+    var pending: [WatchIntakeOperation] = []
+}
+
+@MainActor @Observable
+final class WatchIntakeStore {
+    static let shared = WatchIntakeStore()
+
+    private let file = IntakeStateFile<WatchIntakeState>("watch-v1.json")
+    private var state = WatchIntakeState()
+    private var loadingFailed = false
+    var pendingCount: Int { state.pending.count }
+    var failedCount: Int { state.pending.count(where: \.failed) }
+
+    private init() {
+        do { state = try file.load(defaultValue: state) }
+        catch { loadingFailed = true }
+    }
+
+    func hasSnapshot(on day: Date) -> Bool { state.snapshot?.covers(day) == true }
+
+    func goals(on day: Date) -> IntakeGoals {
+        guard let snapshot = state.snapshot, snapshot.covers(day),
+              let end = Calendar.current.dateInterval(of: .day, for: day)?.end else {
+            return IntakeGoals()
+        }
+        return snapshot.goals.last(where: { $0.date < end })?.goals ?? IntakeGoals()
+    }
+
+    func summary(on day: Date) -> IntakeSummary {
+        let records = projectedRecords().values.filter { Calendar.current.isDate($0.consumedAt, inSameDayAs: day) }
+        return IntakeSummary(records: records)
+    }
+
+    @discardableResult
+    func save(kind: IntakeKind, amount: Int, consumedAt: Date) throws -> IntakeRecord {
+        let record = IntakeRecord(kind: kind, amount: amount, consumedAt: consumedAt, source: .watch)
+        try record.validate(now: .now)
+        try enqueue(IntakeCommand(action: .create, record: record))
+        return record
+    }
+
+    func undo(id: UUID) throws {
+        guard let record = projectedRecords()[id], record.source == .watch else { throw IntakeError.missingRecord }
+        try enqueue(IntakeCommand(action: .delete, record: record))
+    }
+
+    func status(for id: UUID) -> IntakeDelivery {
+        if let operation = state.pending.last(where: { $0.command.record.id == id }) {
+            return operation.failed ? .failed : .waiting
+        }
+        if state.snapshot?.records.first(where: { $0.id == id })?.inclusion == .pending { return .review }
+        return .delivered
+    }
+
+    func retry() {
+        refresh(skipFailed: false)
+    }
+
+    func refresh() {
+        refresh(skipFailed: true)
+    }
+
+    func commandsToSend(includeFailed: Bool) -> [IntakeCommand] {
+        guard !loadingFailed else { return [] }
+        return state.pending.filter { includeFailed || !$0.failed }.map(\.command)
+    }
+
+    func markFailed(_ id: UUID) {
+        setFailure(true, for: id)
+    }
+
+    func markEnqueued(_ id: UUID) {
+        setFailure(false, for: id)
+    }
+
+    func receive(_ snapshot: IntakeSnapshot) {
+        var next = state
+        apply(snapshot, to: &next)
+        if next != state { persistCallback(next) }
+    }
+
+    func receive(_ receipt: IntakeReceipt) {
+        guard let snapshot = receipt.snapshot else {
+            markFailed(receipt.commandID)
+            return
+        }
+        var next = state
+        apply(snapshot, to: &next)
+        next.pending.removeAll { $0.command.id == receipt.commandID }
+        if next != state { persistCallback(next) }
+    }
+
+    private func refresh(skipFailed: Bool) {
+        loadIfNecessary()
+        WatchConnectivityManager.shared.flushIntakeCommands(includeFailed: !skipFailed)
+        WatchConnectivityManager.shared.requestIntakeSnapshot()
+    }
+
+    private func enqueue(_ command: IntakeCommand) throws {
+        loadIfNecessary()
+        var next = state
+        next.pending.append(WatchIntakeOperation(command: command))
+        try commit(next)
+        WatchConnectivityManager.shared.flushIntakeCommands()
+    }
+
+    private func projectedRecords() -> [UUID: IntakeRecord] {
+        var records: [UUID: IntakeRecord] = [:]
+        for record in state.snapshot?.records ?? [] { records[record.id] = record }
+        for operation in state.pending {
+            let record = operation.command.record
+            switch operation.command.action {
+            case .create:
+                if records[record.id] == nil { records[record.id] = record }
+            case .delete:
+                records.removeValue(forKey: record.id)
+            }
+        }
+        return records
+    }
+
+    private func apply(_ snapshot: IntakeSnapshot, to state: inout WatchIntakeState) {
+        if let current = state.snapshot {
+            if snapshot.ledgerID == current.ledgerID {
+                guard (snapshot.revision, snapshot.generatedAt) >= (current.revision, current.generatedAt) else { return }
+            } else {
+                guard snapshot.generatedAt >= current.generatedAt else { return }
+            }
+        }
+        state.snapshot = snapshot
+    }
+
+    private func setFailure(_ failed: Bool, for id: UUID) {
+        var next = state
+        guard let index = next.pending.firstIndex(where: { $0.command.id == id }),
+              next.pending[index].failed != failed else { return }
+        next.pending[index].failed = failed
+        persistCallback(next)
+    }
+
+    private func loadIfNecessary() {
+        guard loadingFailed else { return }
+        do {
+            state = try file.load(defaultValue: state)
+            loadingFailed = false
+        } catch { return }
+    }
+
+    private func persistCallback(_ next: WatchIntakeState) {
+        do { try commit(next) }
+        catch { return }
+    }
+
+    private func commit(_ next: WatchIntakeState) throws {
+        guard !loadingFailed else { throw IntakeError.storageUnavailable }
+        try file.save(next)
+        state = next
+    }
+}
+#endif
+
