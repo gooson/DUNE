@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUNE · Watch 세트 휴식 시간 조절</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; color-scheme: light dark; color: light-dark(#24241d, #f0eee9); background: light-dark(#faf8f3, #151715); font: 16px/1.55 system-ui, sans-serif; }
+  main { margin-inline: auto; max-width: 760px; padding: 32px 14px; }
+  h1 { margin: 0; font-size: clamp(23px, 5vw, 32px); }
+  header p { margin: 4px 0 20px; }
+  .dr-review-bar, .dr-review-bar [role="group"] { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+  .dr-review-bar button, .dr-review-bar select { min-height: 44px; padding: 4px 10px; border: 1px solid light-dark(#bbb9ae, #6b736a); border-radius: 8px; font: inherit; }
+  .dr-review-bar button[aria-pressed="true"] { color: #fff; background: #36573a; border-color: #36573a; }
+  .dr-review-bar label { display: flex; align-items: center; gap: 6px; }
+  .dr-page-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+  .dr-page-links a { color: light-dark(#325b36, #a8cfa7); }
+  .dr-stage { margin-block: 14px; border-radius: 24px; background-image: radial-gradient(light-dark(#dedacf, #3d443d) 0.75px, transparent 0.75px); background-size: 14px 14px; }
+</style>
+<style id="dr-product-styles">
+  #dune-rest-adjustment {
+    --dr-stage-height: 424px;
+    font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+  #dune-rest-adjustment [hidden] { display: none !important; }
+  #dune-rest-adjustment .dr-variant {
+    min-block-size: var(--dr-stage-height);
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    padding-block: 13px 36px;
+  }
+  #dune-rest-adjustment .dr-watch {
+    --dr-u: 1.42px;
+    --dr-screen: #08090a;
+    --dr-button: #242626;
+    --dr-text: #fafafa;
+    --dr-muted: #b7babc;
+    --dr-activity: #81a77a;
+    --dr-heart: #ed7060;
+    inline-size: calc(172 * var(--dr-u));
+    max-inline-size: 100%;
+    aspect-ratio: 172 / 207;
+    border: 1px solid #515650;
+    border-radius: calc(40 * var(--dr-u));
+    padding: calc(4 * var(--dr-u));
+    background: #171b19;
+    box-shadow: inset 0 0 0 2px #292e2a, 0 10px 23px #0004;
+  }
+  #dune-rest-adjustment .dr-watch[data-size="46"] {
+    inline-size: calc(218 * var(--dr-u));
+    aspect-ratio: 218 / 258;
+  }
+  #dune-rest-adjustment .dr-watch,
+  #dune-rest-adjustment .dr-watch *,
+  #dune-rest-adjustment .dr-watch *::before,
+  #dune-rest-adjustment .dr-watch *::after { box-sizing: border-box; }
+  #dune-rest-adjustment .dr-screen {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: calc(5 * var(--dr-u));
+    block-size: 100%;
+    padding: calc(8 * var(--dr-u)) calc(8 * var(--dr-u)) calc(14 * var(--dr-u));
+    overflow: hidden;
+    color: var(--dr-text);
+    background: var(--dr-screen);
+    border-radius: calc(34 * var(--dr-u));
+    text-align: center;
+    font-size: calc(11 * var(--dr-u));
+    line-height: 1.15;
+  }
+  #dune-rest-adjustment .dr-chrome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-inline: calc(4 * var(--dr-u));
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    font-size: calc(14 * var(--dr-u));
+  }
+  #dune-rest-adjustment .dr-watch button {
+    min-block-size: calc(44 * var(--dr-u));
+    border: 0;
+    border-radius: calc(12 * var(--dr-u));
+    padding: 0 calc(2 * var(--dr-u));
+    font: inherit;
+    font-weight: 650;
+    color: inherit;
+    background: var(--dr-button);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #dune-rest-adjustment .dr-watch button:active { filter: brightness(1.27); }
+  #dune-rest-adjustment .dr-watch button:disabled { color: var(--dr-muted); opacity: .48; }
+  #dune-rest-adjustment .dr-watch .dr-end {
+    display: grid;
+    place-items: start;
+    padding: 0;
+    min-block-size: calc(29 * var(--dr-u));
+    min-inline-size: calc(44 * var(--dr-u));
+    background: transparent;
+  }
+  #dune-rest-adjustment .dr-end span {
+    display: grid;
+    place-items: center;
+    inline-size: calc(28 * var(--dr-u));
+    aspect-ratio: 1;
+    color: #651611;
+    background: #d79b72;
+    border-radius: 50%;
+    font-size: calc(20 * var(--dr-u));
+    line-height: 1;
+  }
+  #dune-rest-adjustment .dr-ring-space {
+    display: grid;
+    place-items: center;
+    container-type: size;
+  }
+  #dune-rest-adjustment .dr-ring {
+    inline-size: min(100cqw, 100cqh, calc(136 * var(--dr-u)));
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+  }
+  #dune-rest-adjustment .dr-ring > * { grid-area: 1 / 1; }
+  #dune-rest-adjustment .dr-ring svg { display: block; inline-size: 100%; block-size: 100%; }
+  #dune-rest-adjustment .dr-ring circle { fill: none; stroke-width: 7; }
+  #dune-rest-adjustment .dr-track { stroke: #2a3527; }
+  #dune-rest-adjustment .dr-arc {
+    stroke: var(--dr-activity);
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: center;
+    transition: stroke-dasharray .2s ease-out;
+  }
+  #dune-rest-adjustment .dr-reading { display: grid; gap: calc(4 * var(--dr-u)); }
+  #dune-rest-adjustment .dr-count {
+    display: block;
+    font-family: ui-rounded, -apple-system, system-ui, sans-serif;
+    font-weight: 750;
+    font-size: clamp(25px, 33cqh, calc(36 * var(--dr-u)));
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  #dune-rest-adjustment .dr-direct .dr-count { font-size: clamp(21px, 32cqh, calc(28 * var(--dr-u))); }
+  #dune-rest-adjustment .dr-heart { color: var(--dr-heart); font-weight: 650; white-space: nowrap; }
+  #dune-rest-adjustment .dr-watch[data-changed="true"] .dr-count { color: var(--dr-activity); }
+  #dune-rest-adjustment .dr-actions { display: grid; gap: calc(4 * var(--dr-u)); }
+  #dune-rest-adjustment .dr-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(4 * var(--dr-u));
+  }
+  #dune-rest-adjustment .dr-direct .dr-precision { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #dune-rest-adjustment .dr-watch .dr-primary { background: var(--dr-activity); color: #111b12; }
+  #dune-rest-adjustment .dr-watch [data-action="more"] {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  #dune-rest-adjustment .dr-watch [data-ready="true"] { box-shadow: inset 0 0 0 2px var(--dr-activity); }
+  #dune-rest-adjustment .dr-short-label { display: block; }
+  #dune-rest-adjustment .dr-sub {
+    display: block;
+    margin-block-start: calc(2 * var(--dr-u));
+    color: var(--dr-muted);
+    font-size: calc(8 * var(--dr-u));
+    font-weight: 500;
+  }
+  #dune-rest-adjustment .dr-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    align-content: center;
+    gap: calc(5 * var(--dr-u));
+    background: var(--dr-screen);
+    padding: calc(12 * var(--dr-u));
+  }
+  #dune-rest-adjustment .dr-overlay h3, #dune-rest-adjustment .dr-overlay p { margin: 0; }
+  #dune-rest-adjustment .dr-rpe-value { font-size: calc(25 * var(--dr-u)); font-variant-numeric: tabular-nums; }
+  #dune-rest-adjustment .dr-overlay .dr-row { align-items: center; }
+  #dune-rest-adjustment .dr-replay {
+    position: absolute;
+    inset-block-end: 1px;
+    min-block-size: 32px;
+    font: inherit;
+  }
+  #dune-rest-adjustment .dr-announcement {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #dune-rest-adjustment .dr-arc { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Watch 세트 휴식 시간 조절</h1>
+    <p>브라우저 시안 · 1:25에서 시작</p>
+  </header>
+  <div class="dr-review-bar" aria-label="시안 비교">
+    <div role="group" aria-label="조절 방식">
+      <button type="button" data-dr-variant="hold" aria-pressed="true">길게 눌러 조절</button>
+      <button type="button" data-dr-variant="direct" aria-pressed="false">10초 버튼 상시 표시</button>
+    </div>
+    <label>Watch 크기
+      <select id="dr-case-size">
+        <option value="40">40 mm</option>
+        <option value="46">46 mm</option>
+      </select>
+    </label>
+  </div>
+  <div id="dune-rest-adjustment">
+    <div class="dr-stage" aria-label="휴식 시간 조절 시안" data-previous-label="이전 시안" data-next-label="다음 시안">
+      <section class="dr-variant" data-kind="hold" data-variant="길게 눌러 조절" aria-label="길게 눌러 조절"></section>
+      <section class="dr-variant dr-direct" data-kind="direct" data-variant="10초 버튼 상시 표시" aria-label="10초 버튼 상시 표시" hidden></section>
+    </div>
+    <template id="dr-watch-template">
+      <div class="dr-watch" data-size="40" role="group" aria-label="DUNE Watch 휴식 화면">
+        <div class="dr-screen">
+          <div class="dr-chrome">
+            <button type="button" class="dr-end cursor-interaction" data-action="end" aria-label="운동 종료"><span aria-hidden="true">×</span></button>
+            <time aria-hidden="true">13:24</time>
+          </div>
+          <div class="dr-ring-space">
+            <div class="dr-ring">
+              <svg aria-hidden="true" viewBox="0 0 100 100">
+                <circle class="dr-track" cx="50" cy="50" r="45"></circle>
+                <circle class="dr-arc" cx="50" cy="50" r="45" pathLength="100" stroke-dasharray="94.44 100"></circle>
+              </svg>
+              <div class="dr-reading">
+                <span class="dr-count" role="timer" aria-label="남은 휴식 시간">1:25</span>
+                <span class="dr-heart" aria-label="심박수 측정값 없음"><span aria-hidden="true">♥ --</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="dr-actions">
+            <div class="dr-row dr-precision" aria-label="10초 단위 조절" hidden>
+              <button type="button" class="cursor-interaction" data-action="minus" aria-label="휴식 10초 줄이기">−10초</button>
+              <button type="button" class="cursor-interaction" data-action="plus" aria-label="휴식 10초 연장">+10초</button>
+              <button type="button" class="dr-primary cursor-interaction" data-action="done">완료</button>
+            </div>
+            <div class="dr-row dr-default">
+              <button type="button" class="cursor-interaction" data-action="more">
+                <span class="dr-short-label">+30초</span><span class="dr-sub">길게 조절</span>
+              </button>
+              <button type="button" class="cursor-interaction" data-action="rpe" aria-label="RPE 기록">
+                <span class="dr-sub">RPE</span><span class="dr-short-label">기록</span>
+              </button>
+              <button type="button" class="dr-primary cursor-interaction" data-action="skip">건너뛰기</button>
+            </div>
+          </div>
+          <div class="dr-overlay" data-layer="rpe" role="group" aria-label="RPE 기록" hidden>
+            <h3>RPE 기록</h3>
+            <div class="dr-row">
+              <button type="button" class="cursor-interaction" data-action="rpe-less" aria-label="RPE 낮추기">−</button>
+              <output class="dr-rpe-value">8</output>
+              <button type="button" class="cursor-interaction" data-action="rpe-more" aria-label="RPE 높이기">+</button>
+            </div>
+            <button type="button" class="dr-primary cursor-interaction" data-action="rpe-save">RPE 확인</button>
+            <button type="button" class="cursor-interaction" data-action="rpe-cancel">닫기</button>
+          </div>
+          <div class="dr-overlay" data-layer="end" role="group" aria-label="운동 종료 확인" hidden>
+            <h3>운동을 종료할까요?</h3>
+            <button type="button" class="cursor-interaction" data-action="end-confirm">운동 종료</button>
+            <button type="button" class="cursor-interaction" data-action="end-cancel">계속 운동</button>
+          </div>
+          <div class="dr-overlay" data-layer="finished" hidden>
+            <h3 class="dr-result-title"></h3>
+            <p class="dr-result-detail"></p>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="dr-replay cursor-interaction" data-action="replay" hidden>다시 보기</button>
+      <span class="dr-announcement" role="status"></span>
+    </template>
+  </div>
+  <footer class="dr-page-links">
+    <a href="../../layout-map/watch-rest-adjustment-proposal.md">화면 배치와 동작 기준</a>
+    <a href="../../phone-design-map/actual/watch/images/S09.png">현재 Watch 화면</a>
+  </footer>
+</main>
+<script id="dr-product-script">
+(() => {
+  const root = document.getElementById("dune-rest-adjustment");
+  const template = root.querySelector("#dr-watch-template");
+  const initialRemaining = 85;
+  const initialTotal = 90;
+  const maxTotal = 600;
+  const minRPE = 6;
+  const maxRPE = 10;
+  const holdDelay = 500;
+  const steps = { minus: -10, plus: 10, more: 30 };
+
+  for (const variant of root.querySelectorAll(".dr-variant")) {
+    variant.append(template.content.cloneNode(true));
+    const isHold = variant.dataset.kind === "hold";
+    const find = (selector) => variant.querySelector(selector);
+    const button = (action) => find(`[data-action="${action}"]`);
+    const watch = find(".dr-watch");
+    const chrome = find(".dr-chrome");
+    const ring = find(".dr-ring-space");
+    const actions = find(".dr-actions");
+    const more = button("more");
+    const hint = more.querySelector(".dr-sub");
+    const count = find(".dr-count");
+    const arc = find(".dr-arc");
+    const precision = find(".dr-precision");
+    const basic = find(".dr-default");
+    const announcement = find(".dr-announcement");
+    const layers = [...variant.querySelectorAll("[data-layer]")];
+    let total = initialTotal;
+    let deadline = null;
+    let ticker;
+    let flash;
+    let adjusting = false;
+    let layer = "";
+    let outcome = "";
+    let rpe = 8;
+    let recordedRPE = null;
+
+    button("done").hidden = !isHold;
+    if (isHold) {
+      more.setAttribute("aria-keyshortcuts", "ArrowDown");
+    }
+
+    const remaining = () => deadline === null
+      ? initialRemaining
+      : Math.max(0, Math.ceil((deadline - performance.now()) / 1000));
+
+    function render() {
+      const seconds = remaining();
+      const time = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+      count.textContent = time;
+      arc.setAttribute("stroke-dasharray", `${100 * seconds / total} 100`);
+      button("minus").disabled = seconds <= 10;
+      button("plus").disabled = total + 10 > maxTotal;
+      more.disabled = !isHold && total + 30 > maxTotal;
+      const quickAdd = total + 30 <= maxTotal;
+      more.querySelector(".dr-short-label").textContent = isHold && !quickAdd ? "시간 조절" : "+30초";
+      hint.hidden = !isHold || !quickAdd;
+      more.setAttribute("aria-label", isHold && !quickAdd ? "휴식 시간 조절"
+        : isHold ? "휴식 30초 연장. 길게 누르거나 아래 화살표로 시간 조절" : "휴식 30초 연장");
+      precision.hidden = isHold && !adjusting;
+      basic.hidden = isHold && adjusting;
+      for (const overlay of layers) overlay.hidden = overlay.dataset.layer !== layer;
+      for (const surface of [chrome, ring, actions]) surface.inert = Boolean(layer);
+      button("replay").hidden = !outcome;
+      find(".dr-rpe-value").textContent = rpe;
+      button("rpe-less").disabled = rpe <= minRPE;
+      button("rpe-more").disabled = rpe >= maxRPE;
+    }
+
+    function finish(title, detail) {
+      clearInterval(ticker);
+      outcome = title;
+      layer = "finished";
+      find(".dr-result-title").textContent = title;
+      const resultDetail = find(".dr-result-detail");
+      resultDetail.textContent = detail;
+      resultDetail.hidden = !detail;
+      announcement.textContent = [title, detail].filter(Boolean).join(". ");
+      render();
+    }
+
+    function changeTime(delta) {
+      const seconds = remaining();
+      if (!seconds || seconds + delta <= 0 || total + delta > maxTotal) return;
+      if (deadline === null) {
+        deadline = performance.now() + initialRemaining * 1000;
+        ticker = setInterval(() => {
+          if (remaining() === 0 && layer !== "rpe") finish("휴식 종료", "다음 세트");
+          else render();
+        }, 200);
+      }
+      deadline += delta * 1000;
+      total += delta;
+      watch.dataset.changed = "true";
+      clearTimeout(flash);
+      flash = setTimeout(() => { delete watch.dataset.changed; }, 420);
+      render();
+      announcement.textContent = `${Math.abs(delta)}초 ${delta > 0 ? "연장" : "감소"}. 남은 휴식 ${count.textContent}`;
+    }
+
+    function showAdjusting() {
+      if (layer || outcome) return;
+      adjusting = true;
+      render();
+      [button("plus"), button("minus"), button("done")].find((control) => !control.disabled).focus();
+    }
+
+    function showLayer(next, focusAction) {
+      layer = next;
+      render();
+      button(focusAction).focus();
+    }
+
+    function replay() {
+      clearInterval(ticker);
+      deadline = null;
+      total = initialTotal;
+      adjusting = false;
+      outcome = "";
+      rpe = 8;
+      recordedRPE = null;
+      button("rpe").querySelector(".dr-short-label").textContent = "기록";
+      button("rpe").setAttribute("aria-label", "RPE 기록");
+      showLayer("", "more");
+    }
+
+    const onAction = {
+      more() {
+        if (total + 30 <= maxTotal) changeTime(steps.more);
+        else if (isHold) showAdjusting();
+      },
+      minus() { changeTime(steps.minus); },
+      plus() { changeTime(steps.plus); },
+      done() { adjusting = false; showLayer("", "more"); },
+      skip() { finish("휴식 건너뜀", "다음 세트"); },
+      end() { showLayer("end", "end-cancel"); },
+      "end-confirm"() { finish("운동 종료", ""); },
+      "end-cancel"() { showLayer("", "end"); },
+      rpe() { rpe = recordedRPE ?? 8; showLayer("rpe", "rpe-save"); },
+      "rpe-less"() { rpe = Math.max(minRPE, rpe - 0.5); render(); },
+      "rpe-more"() { rpe = Math.min(maxRPE, rpe + 0.5); render(); },
+      "rpe-save"() {
+        recordedRPE = rpe;
+        button("rpe").querySelector(".dr-short-label").textContent = rpe;
+        button("rpe").setAttribute("aria-label", `RPE ${rpe}`);
+        onAction["rpe-cancel"]();
+      },
+      "rpe-cancel"() {
+        if (remaining() === 0) finish("휴식 종료", "다음 세트");
+        else showLayer("", "rpe");
+      },
+      replay
+    };
+
+    let press;
+    let ignorePointerClick = false;
+    let holdFeedback;
+    function clearPress() {
+      clearTimeout(holdFeedback);
+      delete more.dataset.ready;
+      press = undefined;
+    }
+
+    if (isHold) {
+      more.addEventListener("pointerdown", (event) => {
+        if (!event.isPrimary || event.button !== 0) return;
+        ignorePointerClick = false;
+        press = { id: event.pointerId, x: event.clientX, y: event.clientY, start: performance.now() };
+        more.setPointerCapture(event.pointerId);
+        holdFeedback = setTimeout(() => { more.dataset.ready = "true"; }, holdDelay);
+      });
+      more.addEventListener("pointermove", (event) => {
+        if (press?.id !== event.pointerId) return;
+        if (Math.hypot(event.clientX - press.x, event.clientY - press.y) > 12) {
+          ignorePointerClick = true;
+          clearPress();
+        }
+      });
+      more.addEventListener("pointerup", (event) => {
+        if (press?.id !== event.pointerId) return;
+        const held = performance.now() - press.start >= holdDelay;
+        clearPress();
+        if (held) {
+          ignorePointerClick = true;
+          showAdjusting();
+        }
+      });
+      more.addEventListener("pointercancel", clearPress);
+      more.addEventListener("lostpointercapture", clearPress);
+      more.addEventListener("contextmenu", (event) => {
+        event.preventDefault();
+        if (!press) showAdjusting();
+      });
+      more.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          showAdjusting();
+        }
+      });
+    }
+
+    variant.addEventListener("click", (event) => {
+      const action = event.target.closest("button[data-action]")?.dataset.action;
+      if (action === "more" && event.detail && ignorePointerClick) return;
+      if (action) onAction[action]();
+    });
+
+    render();
+    if (globalThis.Tweak) {
+      const preview = { size: "40" };
+      const tweak = new Tweak({ container: watch, onChange: () => { watch.dataset.size = preview.size; } });
+      tweak.addSelect(preview, "size", {
+        label: "Watch 크기",
+        options: [{ label: "40 mm", value: "40" }, { label: "46 mm", value: "46" }]
+      });
+    }
+  }
+})();
+</script>
+<script>
+(() => {
+  const buttons = [...document.querySelectorAll("[data-dr-variant]")];
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      for (const choice of buttons) choice.setAttribute("aria-pressed", String(choice === button));
+      for (const variant of document.querySelectorAll(".dr-variant")) {
+        variant.hidden = variant.dataset.kind !== button.dataset.drVariant;
+      }
+    });
+  }
+  document.getElementById("dr-case-size").addEventListener("change", (event) => {
+    for (const watch of document.querySelectorAll(".dr-watch")) watch.dataset.size = event.target.value;
+  });
+})();
+</script>
+</body>
+</html>

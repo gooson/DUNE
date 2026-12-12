@@ -7,6 +7,8 @@ status: in-progress
 
 # DUNE 레이아웃 맵
 
+2026-12-06 [최근 추가 화면 12종 재설계](recent-screen-redesign.md)는 Today·Wellness 섹션과 운동·습관의 상세 상태를 다시 배치한다.
+
 2026-12-01 [두 항해 테마의 원화·정보 배치 기준](maritime-theme-editions.md)을 추가했다. 붉은 항적과 정적을 가르는 손의 제목 뒤 초점, 건강 정보 의미색, 단발 움직임과 정지 상태, 기기별 크롭을 정한다. 기존 아홉 테마의 배치 기록은 당시 기준으로 아래에 보존한다. 실제 캡처는 별도 등록 전까지 미완료다.
 
 2026-11-19 아홉 테마에서 T03·A01·H01·L01의 그림은 화면 제목 뒤에 놓인다. 점수와 그래프는 카드의 전체 내용 폭을 사용한다. 컨디션 T04, 운동 준비도 A02, 가져온 운동 기록 W28, 웰니스 점수 H02, 관측 수면 T06, 습관 주간 보고서 L08도 같은 위계와 짧은 그림 배경을 따른다. [네 탭과 공통 상세 시안](../theme-map/themes/artist-editions.html) · [앱 적용 맵](../theme-map/app-contract.md)
@@ -251,6 +253,8 @@ H05 구현 검증: iPhone·iPad·Duo 접힘·펼침의 기존 검사 5건과 실
 2026-11-06 L06: [실제 선택 화면·출처](../full-redesign-map/review/l06-habit-history-detail-2026-11-06/index.html). 관련 메서드·기기 범위다.
 
 2026-11-06 [Watch 러닝 거리·시간·현재 존 시안](watch-running-zone-proposal.md)을 추가했다. [V1/V2 비교](../theme-map/themes/dune-watch-running-zone.html)는 V2 승인된 브라우저 제안이며 Watch 앱 실제 캡처가 아니다.
+
+2026-12-12 [Watch 세트 휴식 시간 조절](watch-rest-adjustment-proposal.md)은 사용자가 선택한 길게 누르기 방식과 10초 버튼 상시 표시 방식을 함께 보존한다.
 
 2026-11-06 L07: [실제 선택 화면·출처](../full-redesign-map/review/l07-habit-heatmap-2026-11-06/index.html). 관련 메서드·기기 범위다.
 

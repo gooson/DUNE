@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import plistlib
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest import mock
@@ -68,6 +69,30 @@ class UIHostStateTests(unittest.TestCase):
             with self.subTest(expected=expected, root=root):
                 self.assertEqual(host_state.parse_host_lock(plistlib.dumps(root), 503), expected)
         self.assertEqual(host_state.parse_host_lock(b"invalid plist", 503), "unknown")
+
+    def test_cli_writes_receipt_when_lock_probe_returns_truncated_xml(self) -> None:
+        truncated = plistlib.dumps({"IOConsoleUsers": [self.console_user(503, True)]})
+        truncated = truncated.removesuffix(b"</plist>\n")
+
+        with tempfile.TemporaryDirectory() as directory:
+            for runner in ("ios", "watch"):
+                with self.subTest(runner=runner):
+                    output = Path(directory) / f"{runner}.log.host.json"
+                    argv = [str(SCRIPT), "--runner", runner, "--output", str(output)]
+                    probe = subprocess.CompletedProcess([], 0, truncated, b"")
+                    with mock.patch.object(sys, "argv", argv), \
+                         mock.patch.object(host_state, "caller_launch_manager", return_value="Aqua"), \
+                         mock.patch.object(host_state, "console_user_session", return_value="yes"), \
+                         mock.patch.object(host_state.subprocess, "run", return_value=probe), \
+                         mock.patch("builtins.print"):
+                        self.assertEqual(host_state.main(), 0)
+
+                    result = json.loads(output.read_text())
+                    self.assertEqual(result["schema"], "ui-host-state-v1")
+                    self.assertEqual(result["runner"], runner)
+                    self.assertEqual(result["host_locked"], "unknown")
+                    self.assertEqual(result["caller_launch_manager"], "Aqua")
+                    self.assertEqual(result["console_user_session"], "yes")
 
     def test_receipt_does_not_infer_lock_sleep_or_permission(self) -> None:
         with mock.patch.object(host_state, "caller_launch_manager", return_value="Aqua"), \

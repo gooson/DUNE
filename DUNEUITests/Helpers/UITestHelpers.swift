@@ -18,6 +18,10 @@ enum VisualAudit {
         ProcessInfo.processInfo.environment["DUNE_VISUAL_AUDIT"] == "1"
     }
 
+    static var crimsonWakeArguments: [String] {
+        isEnabled ? ["--ui-test-theme", "crimsonWake", "--ui-test-style", "dark"] : []
+    }
+
     static func capture(_ action: String, file: String = #fileID, line: UInt = #line) {
         guard isEnabled else { return }
         // Navigation and keyboard transitions can outlive XCTest's idle signal.

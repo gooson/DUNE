@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-12",
   "app_contract": "app-contract.md",
   "themes": [
     {
@@ -228,6 +228,26 @@
     }
   ],
   "studies": [
+    {
+      "id": "recent-screen-redesign",
+      "name": "최근 추가 화면 12종",
+      "title": "Today · Activity · Wellness · Life",
+      "file": "dune-recent-screen-redesign.html",
+      "detail": "첨부 12장 기반 시안. 붉은 항적과 기본 테마의 밝음·어두움, 표현 강도, 큰 글씨, 주요 상태와 연결 동선을 비교한다. SwiftUI 적용본과 기기별 실제 캡처는 레이아웃 맵에서 확인한다.",
+      "motif": "항해 원화는 제목 뒤, 각 화면의 실제 값·상태·일정을 시각 중심에 배치",
+      "motion": "정지 원화와 조작 가능한 차트·캘린더·비교 상태",
+      "colors": [
+        "#101D27",
+        "#F4B6A6",
+        "#EDC587",
+        "#CBBCF7"
+      ],
+      "implementation": {
+        "layout": "../layout-map/recent-screen-redesign.md",
+        "status": "implemented",
+        "actual": "../phone-design-map/actual/recent-screen-redesign-2026-12-07/index.html"
+      }
+    },
     {
       "id": "condition-detail-redesign",
       "name": "컨디션 상세 개편",
@@ -1094,6 +1114,18 @@
         "layout": "../layout-map/watch-incline-compact-proposal.md",
         "status": "native-captured-targeted",
         "actual": "../phone-design-map/actual/watch-incline-compact-2026-12-01/index.html"
+      }
+    },
+    {
+      "id": "watch-rest-adjustment",
+      "name": "Watch 세트 휴식 시간 조절",
+      "title": "S09 · 길게 눌러 조절과 10초 버튼 상시 표시",
+      "file": "dune-watch-rest-adjustment.html",
+      "detail": "40mm·46mm 비율에서 30초 연장, 10초 단위 조절과 진행 중 카운트다운을 체험하는 브라우저 시안. 길게 누르기 방식이 선택됐다.",
+      "implementation": {
+        "layout": "../layout-map/watch-rest-adjustment-proposal.md",
+        "status": "native-captured-targeted",
+        "actual": "../phone-design-map/actual/watch-rest-adjustment-2026-12-12/index.html"
       }
     },
     {
