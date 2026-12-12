@@ -205,6 +205,13 @@ struct HealthKitWorkoutDetailView: View {
                     Text(workout.date, style: .time)
                         .font(.caption)
                         .foregroundStyle(DS.Color.textSecondary)
+
+                    if workout.isGymKitWorkout == true {
+                        Label("GymKit Workout", systemImage: "checkmark.circle")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(DS.Color.textSecondary)
+                            .accessibilityIdentifier("workout-detail-gymkit-source")
+                    }
                 }
 
                 if !dynamicTypeSize.isAccessibilitySize { Spacer() }
