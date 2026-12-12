@@ -1,7 +1,7 @@
 ---
 topic: wellness-body-age-beta
 date: 2026-12-13
-status: approved
+status: implemented
 confidence: medium
 related_solutions:
   - docs/solutions/general/2026-12-12-wellness-record-coverage.md
@@ -37,3 +37,11 @@ related_brainstorms: []
 - 실기기에서는 충전·탈착 구간을 별도로 기록하고, 실제 활동량 감소와 표본 누락을 구별할 수 있는지 확인한다. 애플워치 추정값의 오차와 주간 재현성은 실사용 기록과 기준 지표가 필요하다.
 - 건강 접근이 거부됐다는 사실을 빈 결과에서 추정하지 않는다. 개발 빌드 외에는 기존 H01/H15의 제품 경로를 유지한다.
 - 사용자에게 일반 배포 공지는 연구 단계에서 보류한다. 실험 환경에서 화면과 검증 경로를 확인한다.
+
+## 실행 결과
+
+- 일반 iOS 디버그 빌드와 문자열 카탈로그 검사가 통과했다.
+- 새 단위 테스트 5개와 기존 기록 범위 단위 테스트 3개를 통과했다.
+- iPhone, iPad, Duo 접힘·펼침의 Beta 화면 검증 8개와 [실제 앱 캡처 24장](../design/phone-design-map/actual/wellness-body-age-beta-2026-12-13/index.html)을 확인했다. 캡처는 합성 데이터의 개발 빌드다.
+- 활성 화면과 viewport로 Duo 자세별 앱 배치를 확인했다. 실제 Apple Watch 기록의 반복 측정과 후보 모델의 이용 조건 확인은 남아 있다.
+- [연구 빌드 실행 방법과 해결 과정](../solutions/general/2026-12-13-body-age-beta-record-evidence.md)을 남겼다.
