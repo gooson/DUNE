@@ -106,6 +106,7 @@ struct TodayEnergyChart: View {
                 AxisValueLabel {
                     if let date = value.as(Date.self) {
                         Text(date, format: .dateTime.hour().minute())
+                            .foregroundStyle(Color.primary.opacity(0.8))
                     }
                 }
             }
@@ -113,5 +114,23 @@ struct TodayEnergyChart: View {
         .frame(height: example == nil ? 106 : 200)
         .accessibilityLabel(example == nil ? "Recorded Timeline" : "Example Energy Timeline")
         .accessibilityIdentifier("today-energy-chart")
+    }
+}
+
+struct TodayEnergyMiniTrend: View {
+    let example: TodayEnergyExample
+
+    var body: some View {
+        Chart(example.points) { point in
+            LineMark(x: .value("Time", point.date), y: .value("Estimate", point.percent),
+                     series: .value("Segment", point.segment))
+            .foregroundStyle(DS.Color.hrv)
+            .lineStyle(StrokeStyle(lineWidth: 2, lineCap: .round))
+        }
+        .chartYScale(domain: 0...100)
+        .chartXAxis(.hidden)
+        .chartYAxis(.hidden)
+        .frame(height: 34)
+        .accessibilityHidden(true)
     }
 }

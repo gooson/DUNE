@@ -61,6 +61,12 @@ final class TodayEnergyUITests: SeededUITestBaseCase {
         XCTAssertTrue(selection.label.localizedCaseInsensitiveContains("afternoon"),
                       "The fixture's 14:00 clock should select the afternoon interval")
         capture("T27-Today-energy-afternoon")
+        let scroll = app.scrollViews["today-energy-scroll"].firstMatch
+        XCTAssertTrue(scroll.waitForExistence(timeout: 5))
+        scroll.swipeUp()
+        let workout = element("today-energy-record-workout-health-D1600000-0000-4000-8000-000000000041")
+        XCTAssertTrue(workout.exists && workout.isHittable)
+        capture("T27-Today-energy-selected-records")
 
         tap("today-energy-period-night")
         XCTAssertTrue(selection.label.localizedCaseInsensitiveContains("night"))

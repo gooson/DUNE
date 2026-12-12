@@ -27,6 +27,9 @@ struct TodayEnergyCard<Destination: View>: View {
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("today-energy-open")
                 TodayEnergyReadout(point: example?.latest)
+                if let example {
+                    TodayEnergyMiniTrend(example: example)
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -35,6 +38,7 @@ struct TodayEnergyCard<Destination: View>: View {
 
 private struct TodayEnergyReadout: View {
     let point: TodayEnergyExample.Point?
+    var isDetail = false
 
     var body: some View {
         HStack(alignment: .center, spacing: DS.Spacing.sm) {
@@ -64,7 +68,7 @@ private struct TodayEnergyReadout: View {
                         }
                     }
                     .accessibilityElement(children: .combine)
-                    Text("Example Estimate").foregroundStyle(.secondary)
+                    Text("Example Estimate").foregroundStyle(Color.primary.opacity(0.8))
                 } else {
                     Text("Energy Estimate Not Yet Offered")
                         .multilineTextAlignment(.trailing)
@@ -94,7 +98,7 @@ private struct TodayEnergyReadout: View {
                     }
                 }
             }
-            .frame(width: 92, height: 28)
+            .frame(width: isDetail ? 100 : 92, height: isDetail ? 30 : 28)
             Capsule().fill(DS.Color.hrv.opacity(point == nil ? 0.5 : 1)).frame(width: 4, height: 10)
         }
     }
@@ -202,16 +206,18 @@ struct TodayEnergyView: View {
                 }
                 HeroCard(tintColor: .accentColor) {
                     VStack(alignment: .leading, spacing: DS.Spacing.md) {
-                        TodayEnergyReadout(point: example?.latest)
+                        TodayEnergyReadout(point: example?.latest, isDetail: true)
                         chartCard
                     }
                 }
                 selectionCard
             }
             .padding(DS.Spacing.lg)
+            .padding(.bottom, DS.Spacing.xl)
             .frame(maxWidth: DS.Layout.rootContentMaxWidth)
             .frame(maxWidth: .infinity)
         }
+        .accessibilityIdentifier("today-energy-scroll")
         .background { DetailWaveBackground() }
         .englishNavigationTitle("Energy Balance")
         .navigationBarTitleDisplayMode(.inline)
@@ -238,17 +244,30 @@ struct TodayEnergyView: View {
             if example == nil {
                 Text("Explore the records available for this day.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.primary.opacity(0.8))
             }
 
             TodayEnergyChart(window: window, period: period, observations: observations,
                              samples: samples, example: example)
             HStack(spacing: DS.Spacing.sm) {
-                Text("Sleep").foregroundStyle(DS.Color.sleep)
-                Text("Workout").foregroundStyle(DS.Color.activity)
-                Text("HRV").foregroundStyle(.secondary)
+                Label {
+                    Text("Sleep")
+                } icon: {
+                    Capsule().fill(DS.Color.sleep).frame(width: 13, height: 5)
+                }
+                Label {
+                    Text("Workout")
+                } icon: {
+                    RoundedRectangle(cornerRadius: 1).fill(DS.Color.activity).frame(width: 7, height: 7)
+                }
+                Label {
+                    Text("HRV")
+                } icon: {
+                    Rectangle().fill(Color.primary.opacity(0.75)).frame(width: 5, height: 5).rotationEffect(.degrees(45))
+                }
             }
             .font(.caption)
+            .foregroundStyle(Color.primary.opacity(0.8))
             LazyVGrid(columns: [GridItem(.adaptive(minimum: dynamicTypeSize.isAccessibilitySize ? 210 : 75))],
                       alignment: .leading, spacing: DS.Spacing.xs) {
                 ForEach(window.periods) { candidate in
@@ -284,18 +303,18 @@ struct TodayEnergyView: View {
                     Self.dateRange(period.interval)
                     if example?.showsGap(in: period.interval) == true {
                         Text("Estimate Gap")
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.primary.opacity(0.8))
                             .accessibilityIdentifier("today-energy-gap")
                     }
                     let matching = observations.filter { period.contains(start: $0.start, end: $0.end) }
                     let sample = latestSignal(in: period.interval)
                     if matching.isEmpty && sample == nil {
                         if recordsAreLoading {
-                            Text("Loading Health Records").foregroundStyle(.secondary)
+                            Text("Loading Health Records").foregroundStyle(Color.primary.opacity(0.8))
                         } else if recordsArePartial {
-                            Text("Some Records Are Unavailable").foregroundStyle(.secondary)
+                            Text("Some Records Are Unavailable").foregroundStyle(Color.primary.opacity(0.8))
                         } else {
-                            Text("No Records in This Period").foregroundStyle(.secondary)
+                            Text("No Records in This Period").foregroundStyle(Color.primary.opacity(0.8))
                         }
                     }
                     ForEach(matching) { record in links.sourceLink(record.row) }
@@ -303,7 +322,7 @@ struct TodayEnergyView: View {
                     if example != nil, !matching.isEmpty || sample != nil {
                         Text("Records and example estimates share a timeline.")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.primary.opacity(0.8))
                     }
                 }
             }
@@ -342,7 +361,7 @@ struct TodayEnergyView: View {
             Text(interval.end, format: .dateTime.month(.abbreviated).day().hour().minute())
         }
         .font(.caption)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(Color.primary.opacity(0.8))
     }
 
     private func latestSignal(in interval: DateInterval) -> HRVSample? {
@@ -408,20 +427,20 @@ private struct TodayEnergyInputStatusView: View {
                         Text("Sleep").font(.headline)
                         ForEach(sleep) { links.sourceLink($0) }
                         if sleep.isEmpty && !showsLoading {
-                            Text("No Sleep Records").foregroundStyle(.secondary)
+                            Text("No Sleep Records").foregroundStyle(Color.primary.opacity(0.8))
                         }
                         Divider()
                         Text("Workout").font(.headline)
                         ForEach(workouts) { links.sourceLink($0) }
                         if workouts.isEmpty && !showsLoading {
-                            Text("No Workout Records").foregroundStyle(.secondary)
+                            Text("No Workout Records").foregroundStyle(Color.primary.opacity(0.8))
                         }
                         Divider()
                         Text("HRV").font(.headline)
                         if let signal {
                             links.signalLink(signal)
                         } else if showsMissingSignal {
-                            Text("No HRV Records").foregroundStyle(.secondary)
+                            Text("No HRV Records").foregroundStyle(Color.primary.opacity(0.8))
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -461,7 +480,7 @@ private struct TodayEnergyRecordLinks {
                         } else {
                             Text(workout.date, format: .dateTime.hour().minute())
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Color.primary.opacity(0.8))
                         }
                     case .habit, .plan:
                         EmptyView()
@@ -483,7 +502,7 @@ private struct TodayEnergyRecordLinks {
                             Text(Int(sample.value.rounded()).formattedWithSeparator + " ms")
                         }
                         Text(sample.date, format: .dateTime.month(.abbreviated).day().hour().minute())
-                        Text(showsExample ? "Example Record" : "Apple Health").foregroundStyle(.secondary)
+                        Text(showsExample ? "Example Record" : "Apple Health").foregroundStyle(Color.primary.opacity(0.8))
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
@@ -499,7 +518,7 @@ private struct TodayEnergyRecordLinks {
                 VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
                     Text("HRV")
                     Text(sample.date, format: .dateTime.hour().minute())
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.primary.opacity(0.8))
                         .font(.caption)
                 }
             }
