@@ -13,10 +13,10 @@
           "attachment": "GymKit iPhone and Watch connection guidance_0_7DD4DF6F-141C-40F4-82CE-EF888817F3DE.png"
         },
         {
-          "title": "운동 메뉴 · GymKit",
-          "image": "iphone-workout-menu.png",
-          "test": "ActivityExerciseRegressionTests/testGymKitWorkoutMenuShowsBothSystemConnectionPaths()",
-          "attachment": "GymKit workout menu entry_0_8F9DDCB5-71CD-4105-8C3F-E5B10C3AA8FD.png"
+          "title": "W28 · GymKit 출처 표시",
+          "image": "iphone-w28-gymkit.png",
+          "test": "ActivityExerciseRegressionTests/testGymKitWorkoutSourceAppearsOnlyForSeededGymKitRecord()",
+          "attachment": "W28 GymKit workout source_0_83EB5A45-E659-40D1-95B9-FFD08A1AFB6A.png"
         },
         {
           "title": "W28 · 출처를 확인할 수 없는 운동",
@@ -25,10 +25,89 @@
           "attachment": "W28 workout without GymKit source_0_96B6B7C3-6745-4553-8233-7A38D1020161.png"
         },
         {
+          "title": "운동 메뉴 · GymKit",
+          "image": "iphone-workout-menu.png",
+          "test": "ActivityExerciseRegressionTests/testGymKitWorkoutMenuShowsBothSystemConnectionPaths()",
+          "attachment": "GymKit workout menu entry_0_8F9DDCB5-71CD-4105-8C3F-E5B10C3AA8FD.png"
+        }
+      ]
+    },
+    "watch": {
+      "label": "Apple Watch Series 12 46mm · watchOS 27.2",
+      "source_revision": "d97bbf9eabe61213b7f69615a93890223e81eaa9",
+      "result_bundle": "Test-DUNEWatchUITests-2026.12.12_15-57-39-+0900.xcresult",
+      "captures": [
+        {
+          "title": "Watch GymKit 감지 안내",
+          "image": "watch-gymkit-guide.png",
+          "test": "WatchWorkoutMenuUITests/testGymKitMenuOpensSystemConnectionSteps()",
+          "attachment": "watch-gymkit-system-connection-steps_0_E694205F-E6B2-4560-A492-D22247EE0403.png"
+        },
+        {
+          "title": "Watch 운동 메뉴 · GymKit",
+          "image": "watch-workout-menu.png",
+          "test": "WatchWorkoutMenuUITests/testGymKitMenuOpensSystemConnectionSteps()",
+          "attachment": "watch-gymkit-workout-menu-entry_0_019E82EC-1B1B-447F-B906-BFB7B7E0E6FC.png"
+        },
+        {
+          "title": "Watch 운동 종료 안내",
+          "image": "watch-gymkit-finish.png",
+          "test": "WatchWorkoutMenuUITests/testGymKitMenuOpensSystemConnectionSteps()",
+          "attachment": "watch-gymkit-system-workout-finish_0_E4795B28-81DB-4DA9-A4C8-08DD69005E5B.png"
+        }
+      ]
+    },
+    "ipad": {
+      "label": "iPad Pro 13형 (M5) · iPadOS 27.2",
+      "source_revision": "d97bbf9eabe61213b7f69615a93890223e81eaa9",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_16-00-24-+0900.xcresult",
+      "captures": [
+        {
+          "title": "GymKit 감지 안내",
+          "image": "ipad-gymkit-guide.png",
+          "test": "ActivityExerciseRegressionTests/testGymKitWorkoutMenuShowsBothSystemConnectionPaths()",
+          "attachment": "GymKit iPhone and Watch connection guidance_0_B2AF7DBE-1E32-4BB9-8061-238BF00A659F.png"
+        },
+        {
           "title": "W28 · GymKit 출처 표시",
-          "image": "iphone-w28-gymkit.png",
+          "image": "ipad-w28-gymkit.png",
           "test": "ActivityExerciseRegressionTests/testGymKitWorkoutSourceAppearsOnlyForSeededGymKitRecord()",
-          "attachment": "W28 GymKit workout source_0_83EB5A45-E659-40D1-95B9-FFD08A1AFB6A.png"
+          "attachment": "W28 GymKit workout source_0_0317C1B3-52DE-4534-98CB-622B835CBC81.png"
+        },
+        {
+          "title": "W28 · 출처를 확인할 수 없는 운동",
+          "image": "ipad-w28-standard.png",
+          "test": "ActivityExerciseRegressionTests/testGymKitWorkoutSourceAppearsOnlyForSeededGymKitRecord()",
+          "attachment": "W28 workout without GymKit source_0_327AFB15-2041-47AD-B024-2472AFF7D4DC.png"
+        },
+        {
+          "title": "운동 메뉴 · GymKit",
+          "image": "ipad-workout-menu.png",
+          "test": "ActivityExerciseRegressionTests/testGymKitWorkoutMenuShowsBothSystemConnectionPaths()",
+          "attachment": "GymKit workout menu entry_0_BF0E7BBF-FBF8-482B-8BEA-31F34DBF488A.png"
+        }
+      ]
+    },
+    "duo": {
+      "label": "iPhone Duo 접힘 · 외부 LCD",
+      "source_revision": "d97bbf9ea",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_16-07-07-+0900.xcresult",
+      "captures": [
+        {
+          "title": "W28 · GymKit 출처 표시",
+          "image": "duo-w28-gymkit.png",
+          "test": "ActivityExerciseRegressionTests/testGymKitWorkoutSourceAppearsOnlyForSeededGymKitRecord()",
+          "attachment": "W28 GymKit workout source_0_A372B1A7-9E71-4B36-B2E4-7031FF8DF63B.png",
+          "source_revision": "d97bbf9ea",
+          "result_bundle": "Test-DUNEUITests-2026.12.12_16-07-07-+0900.xcresult"
+        },
+        {
+          "title": "W28 · 출처를 확인할 수 없는 운동",
+          "image": "duo-w28-standard.png",
+          "test": "ActivityExerciseRegressionTests/testGymKitWorkoutSourceAppearsOnlyForSeededGymKitRecord()",
+          "attachment": "W28 workout without GymKit source_0_9C17D8F2-2B5C-4B9C-8F82-88C042F84CDA.png",
+          "source_revision": "d97bbf9ea",
+          "result_bundle": "Test-DUNEUITests-2026.12.12_16-07-07-+0900.xcresult"
         }
       ]
     }

@@ -540,6 +540,8 @@ enum AppOwnedBackup {
           .init("averageCadenceStepsPerMinute", \.averageCadenceStepsPerMinute),
           .init("elevationGainMeters", \.elevationGainMeters),
           .init("floorsAscended", \.floorsAscended),
+          .init("stairFloorEstimate", \.stairFloorEstimate),
+          .init("stairFloorCorrectionData", \.stairFloorCorrectionData),
           .init("cardioMachineLevelAverage", \.cardioMachineLevelAverage),
           .init("cardioMachineLevelMax", \.cardioMachineLevelMax),
           .init("cardioMachineLevelChangesData", \.cardioMachineLevelChangesData),

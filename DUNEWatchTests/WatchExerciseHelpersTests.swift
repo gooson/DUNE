@@ -496,6 +496,24 @@ struct WatchExerciseHelpersTests {
         #expect(try restored.pending().keys.sorted() == [other.uuidString])
     }
 
+    @MainActor
+    @Test("Floor-only delivery does not resubmit effort and retains a pending effort edit")
+    func floorCorrectionOutbox() throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let id = UUID()
+        let queue = WatchCompletionOutbox(directory: directory)
+        try queue.enqueue(id, includesEffortEdit: false)
+        let floorTicket = try #require(queue.pending()[id.uuidString])
+        #expect(!WatchCompletionOutbox.includesEffortEdit(ticket: floorTicket))
+        try queue.enqueue(id)
+        try queue.enqueue(id, includesEffortEdit: false)
+        let pendingEffort = try #require(queue.pending()[id.uuidString])
+        #expect(WatchCompletionOutbox.includesEffortEdit(ticket: pendingEffort))
+        try queue.acknowledge(recordID: id.uuidString, ticket: floorTicket)
+        #expect(try queue.pending()[id.uuidString] == pendingEffort)
+    }
+
     @Test("An authoritative phone snapshot removes stale Watch templates including the last template")
     func templateSnapshotRemovesDeletedRoutine() {
         let local = WorkoutTemplate(name: "Removed", exerciseEntries: [entry()])

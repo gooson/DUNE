@@ -1,5 +1,6 @@
 import Charts
 import OSLog
+import SwiftData
 import SwiftUI
 
 struct CardioWorkoutDetailSection<HeartRate: View>: View {
@@ -12,6 +13,7 @@ struct CardioWorkoutDetailSection<HeartRate: View>: View {
     let speed: Double?
     let elevation: Double?
     let floors: Double?
+    let isStairMachine: Bool
     let heartRateAverage: Double?
     let heartRateSamples: [HeartRateSample]
     let route: [WorkoutRoutePoint]
@@ -20,6 +22,11 @@ struct CardioWorkoutDetailSection<HeartRate: View>: View {
 
     @AppStorage private var storedFirst: String
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.workoutRecordIsReadOnly) private var isReadOnly
+    @State private var isEditingFloors = false
+    @State private var floorText = ""
+    @State private var floorSaveFailed = false
     @State private var detail = CardioWorkoutDetail()
     @State private var segments: [CardioWorkoutDetail.Segment] = []
     @State private var isExpanded = false
@@ -30,6 +37,7 @@ struct CardioWorkoutDetailSection<HeartRate: View>: View {
     init(
         sport: CardioDetailSport, workoutID: String?, record: ExerciseRecord?, workoutDate: Date,
         duration: TimeInterval, pace: Double?, speed: Double?, elevation: Double?, floors: Double?,
+        isStairMachine: Bool = false,
         heartRateAverage: Double?, heartRateSamples: [HeartRateSample], route: [WorkoutRoutePoint],
         viewportWidth: CGFloat,
         @ViewBuilder heartRate: @escaping () -> HeartRate
@@ -43,6 +51,7 @@ struct CardioWorkoutDetailSection<HeartRate: View>: View {
         self.speed = speed
         self.elevation = elevation
         self.floors = floors
+        self.isStairMachine = isStairMachine
         self.heartRateAverage = heartRateAverage
         self.heartRateSamples = heartRateSamples
         self.route = route
@@ -69,7 +78,9 @@ struct CardioWorkoutDetailSection<HeartRate: View>: View {
                         .font(.caption)
                         .foregroundStyle(DS.Color.textSecondary)
                 }
-                if sport == .stairs, let value = positive(floors) {
+                if isStairMachine {
+                    stairFloorRows
+                } else if sport == .stairs, let value = positive(floors) {
                     metricRow("Floors Climbed", value: value.formattedWithSeparator(fractionDigits: 0))
                 }
                 ForEach(order, id: \.self) { metric in
@@ -123,6 +134,33 @@ struct CardioWorkoutDetailSection<HeartRate: View>: View {
                 chart(metric)
             }
         }
+        .sheet(isPresented: $isEditingFloors) {
+            NavigationStack {
+                Form {
+                    TextField("Floors Climbed", text: $floorText)
+                        .keyboardType(.numberPad)
+                        .accessibilityIdentifier("cardio-stair-floor-input")
+                    if floorSaveFailed {
+                        Text("Could not save floors")
+                            .foregroundStyle(DS.Color.negative)
+                    }
+                }
+                .navigationTitle("Console Floors")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Cancel") { isEditingFloors = false }
+                            .accessibilityIdentifier("cardio-stair-floor-cancel")
+                    }
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Save") { saveFloorCorrection() }
+                            .disabled(validFloorInput == nil)
+                            .accessibilityIdentifier("cardio-stair-floor-save")
+                    }
+                }
+            }
+            .presentationDetents([.medium, .large])
+        }
         .sheet(isPresented: $isEditing) {
             CardioMetricOrderEditor(sport: sport, storedFirst: $storedFirst)
         }
@@ -131,6 +169,65 @@ struct CardioWorkoutDetailSection<HeartRate: View>: View {
         }
         .onChange(of: route) { rebuildSegments() }
         .onChange(of: heartRateSamples.last?.date) { rebuildSegments() }
+    }
+
+    @ViewBuilder
+    private var stairFloorRows: some View {
+        let count = StairMachineFloorCount.resolve(
+            measured: floors,
+            estimate: record?.stairFloorEstimate,
+            correction: record?.stairFloorCorrection
+        )
+        switch count {
+        case .measured(let value):
+            stairFloorRow("Floors Climbed", value: value.formattedWithSeparator(fractionDigits: 0))
+        case .estimated(let value):
+            stairFloorRow(
+                "Estimated Floors",
+                value: value == 0 ? String(localized: "Below One Floor") : "≈\(value.formattedWithSeparator)"
+            )
+            Text("Watch steps · 16 per floor")
+                .font(.caption)
+                .foregroundStyle(DS.Color.textSecondary)
+        case .console(let value):
+            stairFloorRow("Console Floors", value: value.formattedWithSeparator)
+        case nil:
+            stairFloorRow("Floors Climbed", value: String(localized: "No floors recorded"))
+        }
+        if let record, !isReadOnly {
+            Button {
+                floorText = record.stairFloorCorrection.map { String($0.floors) } ?? ""
+                floorSaveFailed = false
+                isEditingFloors = true
+            } label: {
+                Text(count == nil ? LocalizedStringKey("Enter Floors") : LocalizedStringKey("Edit Floors"))
+                    .frame(minHeight: 44)
+            }
+            .accessibilityIdentifier("cardio-detail-stair-floor-edit")
+        }
+    }
+
+    private func stairFloorRow(_ label: LocalizedStringKey, value: String) -> some View {
+        metricRow(label, value: value, identifier: "cardio-detail-stair-floor-count")
+    }
+
+    private var validFloorInput: Int? {
+        guard let value = Int(floorText.trimmingCharacters(in: .whitespacesAndNewlines)),
+              (1...9_999).contains(value) else { return nil }
+        return value
+    }
+
+    private func saveFloorCorrection() {
+        guard let value = validFloorInput, let record, !isReadOnly else { return }
+        let previous = record.stairFloorCorrection
+        record.stairFloorCorrection = StairMachineFloorCorrection(floors: value, editedAt: .now)
+        do {
+            try modelContext.save()
+            isEditingFloors = false
+        } catch {
+            record.stairFloorCorrection = previous
+            floorSaveFailed = true
+        }
     }
 
     @ViewBuilder
@@ -162,7 +259,9 @@ struct CardioWorkoutDetailSection<HeartRate: View>: View {
         }
     }
 
-    private func metricRow(_ title: LocalizedStringKey, value: String, metric: CardioDetailMetric? = nil) -> some View {
+    private func metricRow(
+        _ title: LocalizedStringKey, value: String, metric: CardioDetailMetric? = nil, identifier: String? = nil
+    ) -> some View {
         let layout = dynamicTypeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.xxs))
             : AnyLayout(HStackLayout(spacing: DS.Spacing.sm))
@@ -173,7 +272,7 @@ struct CardioWorkoutDetailSection<HeartRate: View>: View {
         }
         .font(.subheadline)
         .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("cardio-detail-metric-\(metric?.rawValue ?? "additional")")
+        .accessibilityIdentifier(identifier ?? "cardio-detail-metric-\(metric?.rawValue ?? "additional")")
     }
 
     @ViewBuilder
