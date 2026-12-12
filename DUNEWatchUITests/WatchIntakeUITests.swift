@@ -47,6 +47,9 @@ final class WatchIntakeUITests: WatchUITestBaseCase {
         XCTAssertTrue(confirmation.waitForExistence(timeout: 5), "Local save should show a confirmation")
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "250 mL")).firstMatch.exists,
                       "Confirmation should identify the recorded amount")
+        let delivery = app.descendants(matching: .any)["watch-intake-delivery"].firstMatch
+        XCTAssertTrue(delivery.waitForExistence(timeout: 5))
+        XCTAssertLessThanOrEqual(delivery.frame.maxY, backup.frame.minY)
         addScreenshotAttachment(named: "watch-design-map-intake-250-confirmation")
 
         let undo = app.buttons["watch-intake-undo"].firstMatch
@@ -57,6 +60,13 @@ final class WatchIntakeUITests: WatchUITestBaseCase {
         undo.tap()
         XCTAssertTrue(confirmation.waitForExistence(timeout: 5))
         XCTAssertFalse(undo.exists, "Undo should no longer be offered for an undone entry")
+        let options = app.buttons["watch-intake-quick-options"].firstMatch
+        XCTAssertTrue(options.waitForExistence(timeout: 5))
+        XCTAssertTrue(options.isHittable)
+        XCTAssertLessThanOrEqual(delivery.frame.maxY, backup.frame.minY)
+        XCTAssertLessThanOrEqual(options.frame.maxY, backup.frame.minY)
         addScreenshotAttachment(named: "watch-design-map-intake-undone")
+        options.tap()
+        XCTAssertTrue(water.waitForExistence(timeout: 5))
     }
 }

@@ -20,20 +20,8 @@ struct WatchIntakeView: View {
     @State private var today = Date()
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 10) {
-                switch page {
-                case .quick:
-                    quickContent
-                case .custom:
-                    customContent
-                case .confirmation:
-                    confirmationContent
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 8)
-            .padding(.bottom, 12)
+        GeometryReader { viewport in
+            content(compact: viewport.size.width < 180)
         }
         .navigationTitle(page == .custom ? "Custom Intake" : "Intake")
         .onAppear {
@@ -42,8 +30,27 @@ struct WatchIntakeView: View {
         }
     }
 
+    private func content(compact: Bool) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 10) {
+                switch page {
+                case .quick:
+                    quickContent
+                case .custom:
+                    customContent
+                case .confirmation:
+                    confirmationContent(compact: compact)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 8)
+            .padding(.bottom, 12)
+        }
+    }
+
     private var quickContent: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        let summary = store.summary(on: today)
+        return VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
                 preset(.water, amount: 250, title: "250 mL", id: "watch-intake-water-250")
                 preset(.water, amount: 500, title: "500 mL", id: "watch-intake-water-500")
@@ -53,9 +60,9 @@ struct WatchIntakeView: View {
                 preset(.caffeine, amount: 100, title: "100 mg", id: "watch-intake-caffeine-100")
             }
 
-            totals
+            totals(summary)
                 .padding(.top, 16)
-            summaryDetails
+            summaryDetails(summary)
 
             Button {
                 selectedKind = .water
@@ -83,9 +90,8 @@ struct WatchIntakeView: View {
         }
     }
 
-    private var totals: some View {
-        let summary = store.summary(on: today)
-        return VStack(alignment: .leading, spacing: 3) {
+    private func totals(_ summary: IntakeSummary) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
             if summary.water != nil || summary.caffeine != nil {
                 Text("Today").foregroundStyle(.secondary)
                 ViewThatFits(in: .horizontal) {
@@ -117,8 +123,7 @@ struct WatchIntakeView: View {
         }
     }
 
-    private var summaryDetails: some View {
-        let summary = store.summary(on: today)
+    private func summaryDetails(_ summary: IntakeSummary) -> some View {
         let goals = store.goals(on: today)
         return VStack(alignment: .leading, spacing: 3) {
             if let water = summary.water, let goal = goals.water,
@@ -214,12 +219,12 @@ struct WatchIntakeView: View {
         }
     }
 
-    private var confirmationContent: some View {
-        VStack(alignment: .leading, spacing: 4) {
+    private func confirmationContent(compact: Bool) -> some View {
+        VStack(alignment: .leading, spacing: compact ? 1 : 4) {
             if let record = savedRecord {
                 Label(undone ? "Intake removed" : "Saved on Watch",
                       systemImage: undone ? "arrow.uturn.backward" : "checkmark.circle.fill")
-                    .font(.subheadline.weight(.semibold))
+                    .font((compact ? Font.caption2 : .subheadline).weight(.semibold))
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
                     .accessibilityIdentifier("watch-intake-confirmation")
@@ -227,7 +232,8 @@ struct WatchIntakeView: View {
                     date: Calendar.current.isDateInToday(record.consumedAt) ? .omitted : .abbreviated,
                     time: .shortened
                 )
-                let amount = Text("\(record.amount.formatted()) \(record.kind.unit)").font(.headline)
+                let amount = Text("\(record.amount.formatted()) \(record.kind.unit)")
+                    .font(compact ? .footnote.bold() : .headline)
                 let time = Text(timestamp).font(.caption2).foregroundStyle(.secondary)
                 ViewThatFits(in: .horizontal) {
                     HStack(spacing: 5) {
@@ -240,6 +246,13 @@ struct WatchIntakeView: View {
                         time
                     }
                 }
+
+                deliveryLabel(for: record)
+                    .font(.caption2)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+                    .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("watch-intake-delivery")
 
                 if !undone {
                     Button {
@@ -260,18 +273,22 @@ struct WatchIntakeView: View {
                     .accessibilityIdentifier("watch-intake-undo")
                 }
 
-                deliveryLabel(for: record)
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
                 if store.failedCount > 0 { retryButton }
 
-                Button("Quick Options") {
+                Button {
                     errorMessage = nil
                     page = .quick
+                } label: {
+                    Text("Quick Options")
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .background(.cyan.opacity(0.23), in: RoundedRectangle(cornerRadius: 15))
+                        .contentShape(Rectangle())
                 }
-                .frame(maxWidth: .infinity, minHeight: 44)
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("watch-intake-quick-options")
+                .padding(.top, undone ? 0 : 12)
 
-                totals
+                totals(store.summary(on: today))
             }
 
             if let errorMessage {
