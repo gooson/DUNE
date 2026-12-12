@@ -154,28 +154,67 @@ final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
         VisualAudit.capture("H15 wellness record coverage partial")
     }
 
+    private func checkBodyAgeMethod(sparse: Bool) {
+        let button = "wellness-body-age-method"
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(button, maxSwipes: 5))
+        element(button).tap()
+        let scroll = element("wellness-body-age-method-scroll")
+        XCTAssertTrue(scroll.waitForExistence(timeout: 5))
+        assertAgeLabel("wellness-body-age-rule-restingHeartRate", contains: "60 bpm")
+        VisualAudit.capture(sparse ? "H15 wellness body age beta method-sparse" : "H15 wellness body age beta method-ready")
+
+        let strength = element("wellness-body-age-rule-strength")
+        for _ in 0..<5 where !strength.isHittable {
+            scroll.swipeUp()
+        }
+        assertAgeLabel("wellness-body-age-rule-strength", contains: "1.4 years")
+        let lastSource = element("wellness-body-age-source-cadence")
+        for _ in 0..<5 where !lastSource.isHittable {
+            scroll.swipeUp()
+        }
+        for source in ["health", "strength", "zones", "cadence"] {
+            XCTAssertTrue(element("wellness-body-age-source-\(source)").exists)
+        }
+        XCTAssertTrue(lastSource.isHittable)
+        if !sparse { VisualAudit.capture("H15 wellness body age beta sources-ready") }
+        // A folded Duo hides the sheet toolbar while scrolling toward the references.
+        let done = element("wellness-body-age-method-done")
+        for _ in 0..<5 where !done.exists || !done.isHittable {
+            scroll.swipeDown()
+        }
+        XCTAssertTrue(done.waitForExistence(timeout: 5))
+        done.tap()
+        XCTAssertTrue(scroll.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(element(button).exists)
+    }
+
     func testBodyAgeBetaShowsBothAgesInEntryAndDetail() {
         launchBodyAgeFixture("ready")
         let link = coverageLink()
         revealBodyAgeCard(link)
         assertAgeLabel("wellness-body-age-entry-beta", contains: "Beta", within: link)
-        assertAgeLabel("wellness-body-age-entry-estimate", contains: "35", within: link)
-        assertAgeLabel("wellness-body-age-entry-estimate", contains: "Step-Based Estimate", within: link)
-        assertAgeLabel("wellness-body-age-entry-chronological", contains: "40", within: link)
+        assertAgeLabel("wellness-body-age-entry-estimate", contains: "39", within: link)
+        assertAgeLabel("wellness-body-age-entry-estimate", contains: "Estimate", within: link)
+        assertAgeLabel("wellness-body-age-entry-chronological", contains: "43", within: link)
         VisualAudit.capture("H01 wellness body age beta ready")
 
         enterCoverage(from: link)
         assertAgeLabel("wellness-body-age-detail-beta", contains: "Beta")
-        assertAgeLabel("wellness-body-age-detail-estimate", contains: "35")
-        assertAgeLabel("wellness-body-age-detail-chronological", contains: "40")
+        assertAgeLabel("wellness-body-age-detail-estimate", contains: "39")
+        assertAgeLabel("wellness-body-age-detail-chronological", contains: "43")
         VisualAudit.capture("H15 wellness body age beta ready")
+        assertAgeLabel("wellness-body-age-factor-strength", contains: "1.4")
+        checkBodyAgeMethod(sparse: false)
+        XCTAssertFalse(element("wellness-body-age-factor-steps").exists)
+        assertAgeLabel("wellness-body-age-factor-zones", contains: "2.7")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-body-age-evidence", maxSwipes: 6))
         element("wellness-body-age-evidence").tap()
         assertAgeLabel("wellness-body-age-evidence-row-0", contains: "Used for Estimate")
         VisualAudit.capture("H15 wellness body age beta evidence-ready")
 
         goBack()
         XCTAssertTrue(link.waitForExistence(timeout: 8))
-        assertAgeLabel("wellness-body-age-entry-estimate", contains: "35", within: link)
+        assertAgeLabel("wellness-body-age-entry-estimate", contains: "39", within: link)
     }
 
     func testBodyAgeBetaShowsKnownAgeAndEvidenceWithoutAnEstimate() {
@@ -183,23 +222,24 @@ final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
         let link = coverageLink()
         revealBodyAgeCard(link)
         assertAgeLabel("wellness-body-age-entry-beta", contains: "Beta", within: link)
-        assertAgeLabel("wellness-body-age-entry-chronological", contains: "40", within: link)
+        assertAgeLabel("wellness-body-age-entry-chronological", contains: "43", within: link)
         XCTAssertFalse(element("wellness-body-age-entry-estimate").exists)
-        XCTAssertFalse(link.label.contains("35"))
+        XCTAssertFalse(link.label.contains("39"))
         VisualAudit.capture("H01 wellness body age beta sparse")
 
         enterCoverage(from: link)
         assertAgeLabel("wellness-body-age-detail-beta", contains: "Beta")
-        assertAgeLabel("wellness-body-age-detail-chronological", contains: "40")
+        assertAgeLabel("wellness-body-age-detail-chronological", contains: "43")
         XCTAssertTrue(element("wellness-body-age-detail-pending").waitForExistence(timeout: 5))
         XCTAssertFalse(element("wellness-body-age-detail-estimate").exists)
         VisualAudit.capture("H15 wellness body age beta sparse")
 
+        checkBodyAgeMethod(sparse: true)
         let evidence = element("wellness-body-age-evidence")
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-body-age-evidence", maxSwipes: 6))
         evidence.tap()
         XCTAssertTrue(element("wellness-body-age-evidence-row-0").waitForExistence(timeout: 5))
-        assertAgeLabel("wellness-body-age-evidence-row-1", contains: "Step Record Missing")
+        assertAgeLabel("wellness-body-age-evidence-row-1", contains: "No resting heart rate or sleep record")
         VisualAudit.capture("H15 wellness body age beta evidence-sparse")
     }
 }

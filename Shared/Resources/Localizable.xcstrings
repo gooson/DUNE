@@ -374,6 +374,23 @@
         }
       }
     },
+    "%@ · %lld days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %lld日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %lld일"
+          }
+        }
+      }
+    },
     "%@ · %lld min" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1486,7 +1503,21 @@
       }
     },
     "%@ years" : {
-      "extractionState" : "manual"
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@歳"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@세"
+          }
+        }
+      }
     },
     "%@-Day Average" : {
       "extractionState" : "manual"
@@ -2591,6 +2622,23 @@
         }
       }
     },
+    "%lld min estimated without heart rate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "心拍記録なしで推定した時間 %lld分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "심박 기록 없이 강도를 추정한 시간 %lld분"
+          }
+        }
+      }
+    },
     "%lld minutes" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3208,6 +3256,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "읽지 않은 알림 %lld개"
+          }
+        }
+      }
+    },
+    "%lld weighted minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "強度換算%lld分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "강도 반영 %lld분"
           }
         }
       }
@@ -5221,6 +5286,23 @@
         }
       }
     },
+    "A recent resting heart rate or sleep record is needed." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近の安静時心拍数または睡眠の記録が必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 안정 시 심박수 또는 수면 기록이 필요합니다."
+          }
+        }
+      }
+    },
     "A recent resting heart rate record is needed." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5274,6 +5356,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "짧은 가이드 호흡 리듬은 보통이거나 약간 부담된 회복 상태를 부드럽게 정리해 줘요."
+          }
+        }
+      }
+    },
+    "A study compared 90–119 minutes a week with no strength training. DUNE scales the adjustment up to about −1.4 years at 90 minutes. Heavier weights add no extra credit." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "研究では週90〜119分の筋トレをした集団と、しなかった集団を比較しました。DUNEでは週90分まで時間に比例して最大約1.4歳を引きます。負荷の重さは加味しません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연구에서는 주 90~119분 근력운동을 한 집단과 하지 않은 집단을 비교했습니다. DUNE은 주 90분까지 시간에 비례해 최대 약 1.4세를 뺍니다. 중량은 따로 반영하지 않습니다."
           }
         }
       }
@@ -7909,6 +8008,23 @@
         }
       }
     },
+    "Apply Age" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "年齢を適用"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "나이 적용"
+          }
+        }
+      }
+    },
     "Apply group" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9026,6 +9142,23 @@
         }
       }
     },
+    "Average sleep of 6 to 9 hours adds nothing. Each hour below that range adds about 1.8 years and each hour above adds about 2.9." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平均6〜9時間では変化しません。6時間を下回る1時間ごとに約1.8歳、9時間を上回る1時間ごとに約2.9歳を加えます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "평균 6~9시간은 나이에 영향을 주지 않습니다. 6시간보다 1시간 짧을 때마다 약 1.8세, 9시간보다 1시간 길 때마다 약 2.9세를 더합니다."
+          }
+        }
+      }
+    },
     "Avg" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9948,6 +10081,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "현재 등록 습관 기준"
+          }
+        }
+      }
+    },
+    "Based on the last 14 completed days. This beta estimate is for wellness only." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日を除く直近14日間の記録に基づく、健康管理の参考用のベータ推定値です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘을 제외한 최근 14일 기록으로 계산한 건강 참고용 베타 추정치입니다."
           }
         }
       }
@@ -11808,6 +11958,23 @@
         }
       }
     },
+    "Calculation and Sources" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "計算方法と根拠"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계산 방법과 근거"
+          }
+        }
+      }
+    },
     "Calculation Method" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13568,7 +13735,7 @@
       }
     },
     "Choose time for %@ mL of water" : {
-
+      "extractionState" : "manual"
     },
     "Choose time for %lld mL of water" : {
       "extractionState" : "manual",
@@ -18168,6 +18335,23 @@
         }
       }
     },
+    "Daily averages use recorded days. Training totals include only observed minutes over two weeks." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "心拍数と睡眠は記録のある日の平均で、運動時間は2週間で確認できた記録のみを集計します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "심박수와 수면은 기록이 있는 날의 평균이며, 운동 시간은 2주간 확인된 기록만 합산합니다."
+          }
+        }
+      }
+    },
     "Daily Breakdown" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -18295,6 +18479,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "최근 90일간 일별 습관 완료 현황"
+          }
+        }
+      }
+    },
+    "Daily steps do not change your age. Running cadence helps estimate intensity when heart rate is missing." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1日の歩数は年齢に反映しません。ランニング中の心拍記録がない場合は、1分あたりの歩数で強度を推定します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하루 걸음 수는 나이에 반영하지 않습니다. 러닝 중 심박 기록이 비면 분당 걸음 수로 강도를 추정합니다."
           }
         }
       }
@@ -20013,6 +20214,40 @@
         }
       }
     },
+    "DUNE adds the adjustments to your chronological age, rounds once and sets a minimum of 18. The values shown here are rounded separately." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "実年齢に各項目の値を加えて四捨五入します。下限は18歳です。各表示値は個別に丸めるため、合計と少し異なる場合があります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "만 나이에 각 항목의 값을 더한 뒤 반올림합니다. 최솟값은 18세입니다. 항목별 표시값은 따로 반올림해 합계와 조금 다를 수 있습니다."
+          }
+        }
+      }
+    },
+    "DUNE counts strength sessions separately. Daily step totals and peak VO₂ max do not change the estimate." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "筋トレの時間はこの項目から除外します。1日の総歩数とVO₂ maxの最高記録は参考値です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "근력운동 시간은 이 항목에서 제외합니다. 하루 총걸음 수와 VO₂max 최고 기록은 참고용입니다."
+          }
+        }
+      }
+    },
     "DUNE is fetching condition and sleep context for this space." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -20146,6 +20381,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "오늘의 DUNE"
+          }
+        }
+      }
+    },
+    "DUNE uses 40% and 60% of heart rate reserve. Without a heart rate reading, a stair or running minute counts once, or twice for runs at 130–300 steps per minute." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "予備心拍数の40%以上を中強度、60%以上を高強度とします。心拍記録のない階段運動とランニングは等倍で、毎分130〜300歩のランニングは2倍で数えます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "예비 심박수의 40%부터 중강도, 60%부터 고강도로 봅니다. 심박 기록이 없는 계단 운동과 러닝은 1분씩, 그중 분당 130~300보로 달린 시간은 2배로 계산합니다."
           }
         }
       }
@@ -21637,6 +21889,23 @@
         }
       }
     },
+    "Enter age in details" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "詳細で年齢を入力"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "상세 화면에서 나이 입력"
+          }
+        }
+      }
+    },
     "Enter an amount from 1 to 9,999." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -21804,6 +22073,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동 메모의 단어를 입력해 기록을 검색하세요."
+          }
+        }
+      }
+    },
+    "Enter your age for this session if your synced records have no age." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同期した記録に年齢がない場合は、今回のみ使用する満年齢を入力してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "동기화된 기록에 나이가 없으면 만 나이를 입력하세요. 입력한 나이는 이번 세션에서만 사용합니다."
           }
         }
       }
@@ -22137,6 +22423,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "최대 심박수를 %lldbpm으로 가정한 추정치입니다."
+          }
+        }
+      }
+    },
+    "Estimated weekly zone minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "週間心拍ゾーン時間の推定値"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "주간 심박 구간 활동 시간 추정치"
           }
         }
       }
@@ -27861,6 +28164,40 @@
         }
       }
     },
+    "Heart rate zones · Fitbit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "心拍ゾーンの計算方法 · Fitbit"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "심박 구간 계산법 · Fitbit"
+          }
+        }
+      }
+    },
+    "Heart rate, sleep and activity · npj Digital Medicine" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "心拍数・睡眠・活動量の研究 · npj Digital Medicine"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "심박수·수면·활동량 연구 · npj Digital Medicine"
+          }
+        }
+      }
+    },
     "Heavy ball for explosive full-body power exercises" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -28994,6 +29331,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "지금 몸 상태는 어떤가요?"
+          }
+        }
+      }
+    },
+    "How DUNE estimates body age" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "身体年齢の計算方法"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "신체 나이는 어떻게 계산하나요?"
           }
         }
       }
@@ -34230,7 +34584,7 @@
       }
     },
     "Log %@ mL of water now" : {
-
+      "extractionState" : "manual"
     },
     "Log %lld mL of water now" : {
       "extractionState" : "manual",
@@ -36368,6 +36722,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "중강도"
+          }
+        }
+      }
+    },
+    "Moderate minutes count once and vigorous minutes twice. The adjustment starts above 115 weighted minutes a week and stops at 500." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "中強度は1分、高強度は1分を2分として数えます。週の換算時間が115分を超えると推定年齢が下がり、500分で下げ止まります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "중강도 1분은 1분, 고강도 1분은 2분으로 계산합니다. 주간 환산 시간이 115분을 넘으면 추정 나이가 줄고, 500분부터는 더 줄지 않습니다."
           }
         }
       }
@@ -40072,6 +40443,23 @@
         }
       }
     },
+    "No resting heart rate or sleep record" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安静時心拍数と睡眠の記録なし"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "안정 시 심박수와 수면 기록 없음"
+          }
+        }
+      }
+    },
     "No reward events yet. Complete workouts and hit milestones to build your timeline." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -41115,6 +41503,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "수면 기록 부족"
+          }
+        }
+      }
+    },
+    "Not included in this estimate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今回の計算には未反映"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이번 계산에 미반영"
           }
         }
       }
@@ -43500,6 +43905,23 @@
         }
       }
     },
+    "Partial Estimate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一部の記録による推定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "부분 추정"
+          }
+        }
+      }
+    },
     "Participant %lld" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -43736,6 +44158,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "최고 컨디션"
+          }
+        }
+      }
+    },
+    "Peak VO₂ max (for reference only)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最大酸素摂取量の最高記録（計算対象外）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최대산소섭취량 최고 기록 (계산에서 제외)"
           }
         }
       }
@@ -49721,6 +50160,23 @@
         }
       }
     },
+    "Research and methods" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "参考論文と測定基準"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "참고 논문과 측정 기준"
+          }
+        }
+      }
+    },
     "Research model unavailable" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -50568,6 +51024,23 @@
         }
       }
     },
+    "Review Health Records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "健康記録を確認"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "건강 기록 확인"
+          }
+        }
+      }
+    },
     "Review sleep, workouts, habits, and plans in time order." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -51348,6 +51821,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "달리기"
+          }
+        }
+      }
+    },
+    "Running · %lld min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ランニング · %lld分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "러닝 · %lld분"
           }
         }
       }
@@ -57925,6 +58415,23 @@
         }
       }
     },
+    "Stairs · %lld min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "階段運動 · %lld分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계단 운동 · %lld분"
+          }
+        }
+      }
+    },
     "Stand facing the camera with your full body visible. Keep your arms relaxed at your sides." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -59013,6 +59520,23 @@
         }
       }
     },
+    "Strength · %lld min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "筋トレ · %lld分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "근력운동 · %lld분"
+          }
+        }
+      }
+    },
     "Strength 3x / week" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -59112,6 +59636,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "근력 분할"
+          }
+        }
+      }
+    },
+    "Strength training · PubMed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "筋トレ時間の研究 · PubMed"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "근력운동 시간 연구 · PubMed"
           }
         }
       }
@@ -60532,6 +61073,23 @@
         }
       }
     },
+    "The adjustment starts above an average of 60 bpm and rises faster above 80 bpm." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平均が60 bpmを超えると推定年齢が上がり、80 bpmを超えると上がり幅が大きくなります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "평균이 60bpm을 넘으면 추정 나이가 늘고, 80bpm을 넘는 구간부터 더 빠르게 늘어납니다."
+          }
+        }
+      }
+    },
     "The amount is added to this day's total." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -60591,6 +61149,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "백업 내용이 이 기기의 기록과 충돌해 복원을 중단했습니다. 기존 기록은 그대로입니다."
+          }
+        }
+      }
+    },
+    "The cadence study measured walking. Using its threshold for running is a DUNE assumption." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ケイデンスの研究対象は歩行です。その基準をランニングにも適用するのはDUNE独自の仮定です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "분당 걸음 수 연구는 걷기를 대상으로 했습니다. 이 기준을 러닝에도 적용한 것은 DUNE의 가정입니다."
           }
         }
       }
@@ -61101,6 +61676,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "공유 운동 보고서에는 운동 통계만 포함돼요. 신체 측정값과 개인 메모는 제외돼요."
+          }
+        }
+      }
+    },
+    "The studies describe groups of people. DUNE’s conversion to years is experimental and cannot predict your lifespan." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "研究で観察された集団の傾向をDUNEが年齢に換算したベータ版の推定値です。個人の寿命は予測できません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연구에서 관찰한 집단의 경향을 DUNE이 나이로 환산한 베타 추정치입니다. 개인의 수명을 예측할 수는 없습니다."
           }
         }
       }
@@ -66952,6 +67544,23 @@
         }
       }
     },
+    "Vigorous minutes count twice. Runs and stair workouts fill gaps in heart rate. Strength time counts separately. Weekly totals use two weeks of records." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "高強度の時間は2倍に換算します。心拍記録のない区間はランニングや階段運動の記録で補い、筋トレは別に集計します。週間時間は2週間の平均です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "고강도 활동은 시간을 두 배로 환산합니다. 심박 기록이 없는 구간은 러닝·계단 운동 기록으로 보완하고 웨이트는 별도로 계산합니다. 주간 시간은 2주 기록의 평균입니다."
+          }
+        }
+      }
+    },
     "Violet × Mint" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -67613,6 +68222,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "걷기"
+          }
+        }
+      }
+    },
+    "Walking cadence · CADENCE-Adults" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "歩行ケイデンスの研究 · CADENCE-Adults"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "분당 걸음 수 연구 · CADENCE-Adults"
           }
         }
       }
@@ -68817,6 +69443,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이번 주 수면 부족"
+          }
+        }
+      }
+    },
+    "Weekly strength training" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "週間筋力トレーニング時間"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "주간 근력운동 시간"
           }
         }
       }
