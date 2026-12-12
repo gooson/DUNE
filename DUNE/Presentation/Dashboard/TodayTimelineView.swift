@@ -1,81 +1,108 @@
 import SwiftUI
 
-struct TodayTimelineEntry: View {
+struct TodayTimelineEntry<Between: View>: View {
     let day: Date
     let canReadHealth: Bool
     let revision: Int
     let templates: [WorkoutTemplate]
     let sharedHealthService: (any SharedHealthDataService)?
+    @ViewBuilder let between: () -> Between
 
     @Environment(\.calendar) private var calendar
 
     var body: some View {
         if let interval = calendar.dateInterval(of: .day, for: day) {
             TodayTimelinePreview(interval: interval, calendar: calendar, canReadHealth: canReadHealth,
-                                 revision: revision, templates: templates, sharedHealthService: sharedHealthService)
+                                 revision: revision, templates: templates, sharedHealthService: sharedHealthService,
+                                 between: between)
                 .id(interval.start)
         }
     }
 }
 
-private struct TodayTimelinePreview: View {
+private struct TodayTimelinePreview<Between: View>: View {
     let interval: DateInterval
     let calendar: Calendar
     let canReadHealth: Bool
     let revision: Int
     let templates: [WorkoutTemplate]
     let sharedHealthService: (any SharedHealthDataService)?
+    @ViewBuilder let between: () -> Between
 
     @State private var store = WeeklyWorkoutPlanStore.shared
     @State private var health = TodayTimelineHealth()
 
     var body: some View {
+        if let window = TodayEnergyWindow(
+            day: interval.start,
+            now: TodayEnergyExample.displayNow(DashboardClock.now(), for: interval.start, calendar: calendar),
+            calendar: calendar
+        ) {
+            let example = TodayEnergyExample.make(window: window, calendar: calendar)
+            TodayEnergyCard(example: example) {
+                timelineContent { timeline, partial in
+                    TodayEnergyView(window: window, example: example, timeline: timeline, healthStatus: health.status,
+                                    localDataPartial: partial, canReadHealth: canReadHealth)
+                }
+            }
+        }
+        between()
+        timelineContent { timeline, partial in
+            timelineCard(timeline, partial: partial)
+        }
+    }
+
+    private func timelineContent<Content: View>(
+        @ViewBuilder _ content: @escaping (TodayTimeline, Bool) -> Content
+    ) -> some View {
         TodayTimelineData(interval: interval, calendar: calendar, canReadHealth: canReadHealth,
                           revision: revision, templates: templates, store: store, health: health,
-                          sharedHealthService: sharedHealthService) { timeline, partial in
-            StandardCard {
-                VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                    Text("Day Timeline").font(.headline).accessibilityAddTraits(.isHeader)
-                    ForEach(timeline.recent) { row in
-                        TodayTimelineRowLabel(row: row, showsDisclosure: false, healthStatus: health.status)
-                    }
-                    if let next = timeline.nextPlan {
-                        VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
-                            Text("Next on the Plan").font(.caption.weight(.medium)).foregroundStyle(.secondary)
-                            Text(next.title)
-                            Text(next.date, format: .dateTime.month(.abbreviated).day())
-                                .font(.caption).foregroundStyle(.secondary)
-                        }
-                    }
-                    if health.status != .loaded || partial || timeline.recent.isEmpty {
-                        TodayTimelineStatus(status: health.status, localDataPartial: partial,
-                                            isEmpty: timeline.timed.isEmpty && timeline.untimed.isEmpty)
-                    }
-                    Divider()
-                    NavigationLink {
-                        TodayTimelineData(interval: interval, calendar: calendar, canReadHealth: canReadHealth,
-                                          revision: revision, templates: templates, store: store, health: health,
-                                          sharedHealthService: sharedHealthService) { timeline, partial in
-                            TodayTimelineView(day: interval.start, timeline: timeline, healthStatus: health.status,
-                                              localDataPartial: partial)
-                        }
-                    } label: {
-                        HStack(spacing: DS.Spacing.sm) {
-                            Text("View Day Timeline")
-                            Spacer(minLength: 0)
-                            Image(systemName: "chevron.forward")
-                                .font(.caption.weight(.semibold))
-                                .accessibilityHidden(true)
-                        }
-                        .font(.subheadline.weight(.semibold))
-                        .frame(minHeight: 44)
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("today-timeline-open")
+                          sharedHealthService: sharedHealthService, content: content)
+    }
+
+    private func timelineCard(_ timeline: TodayTimeline, partial: Bool) -> some View {
+        StandardCard {
+            VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                Text("Day Timeline").font(.headline).accessibilityAddTraits(.isHeader)
+                ForEach(timeline.recent) { row in
+                    TodayTimelineRowLabel(row: row, showsDisclosure: false, healthStatus: health.status)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
+                if let next = timeline.nextPlan {
+                    VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                        Text("Next on the Plan").font(.caption.weight(.medium)).foregroundStyle(.secondary)
+                        Text(next.title)
+                        Text(next.date, format: .dateTime.month(.abbreviated).day())
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+                if health.status != .loaded || partial || timeline.recent.isEmpty {
+                    TodayTimelineStatus(status: health.status, localDataPartial: partial,
+                                        isEmpty: timeline.timed.isEmpty && timeline.untimed.isEmpty)
+                }
+                Divider()
+                NavigationLink {
+                    TodayTimelineData(interval: interval, calendar: calendar, canReadHealth: canReadHealth,
+                                      revision: revision, templates: templates, store: store, health: health,
+                                      sharedHealthService: sharedHealthService) { timeline, partial in
+                        TodayTimelineView(day: interval.start, timeline: timeline, healthStatus: health.status,
+                                          localDataPartial: partial)
+                    }
+                } label: {
+                    HStack(spacing: DS.Spacing.sm) {
+                        Text("View Day Timeline")
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.forward")
+                            .font(.caption.weight(.semibold))
+                            .accessibilityHidden(true)
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("today-timeline-open")
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 }
@@ -337,7 +364,7 @@ private struct TodayTimelineRowLabel: View {
     }
 }
 
-private struct TodayTimelineRecordView: View {
+struct TodayTimelineRecordView: View {
     let row: TodayTimeline.Row
     let healthStatus: TodayTimelineHealth.Status
 

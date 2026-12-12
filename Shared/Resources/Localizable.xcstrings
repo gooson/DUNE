@@ -18256,6 +18256,23 @@
         }
       }
     },
+    "Daily Sleep Total" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1日の合計睡眠時間"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하루 수면 합계"
+          }
+        }
+      }
+    },
     "Daily total" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -21485,6 +21502,57 @@
         }
       }
     },
+    "Energy Balance" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "エネルギー残量"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "에너지 잔량"
+          }
+        }
+      }
+    },
+    "Energy Estimate Not Yet Offered" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "エネルギー残量の推定はまだ提供していません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "잔량 계산은 아직 제공하지 않아요"
+          }
+        }
+      }
+    },
+    "Energy Timeline" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "残量の推移"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "잔량 흐름"
+          }
+        }
+      }
+    },
     "Enter 0 to clear this date's manual record." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -21901,6 +21969,23 @@
         }
       }
     },
+    "Estimate Gap" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この時間帯の推定値なし"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 구간 추정치 없음"
+          }
+        }
+      }
+    },
     "Estimated 1RM" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -22213,6 +22298,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "메모 원문에서 정확히 일치하는 문구를 검색해요. 의미 기반 검색은 별도의 선택 기능이에요."
+          }
+        }
+      }
+    },
+    "Example Energy Timeline" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "残量の推移の例"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "잔량 흐름 합성 예시"
+          }
+        }
+      }
+    },
+    "Example Estimate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推定値の例"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "합성 예시"
+          }
+        }
+      }
+    },
+    "Example Record" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録の例"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "합성 예시 기록"
           }
         }
       }
@@ -23098,6 +23234,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기록 사이에 긴 공백이 있어도 다양한 건강 지표의 과거 기록을 살펴볼 수 있습니다."
+          }
+        }
+      }
+    },
+    "Explore the records available for this day." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択した日の記録を確認できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 날짜에 확인한 기록을 볼 수 있어요."
           }
         }
       }
@@ -30349,6 +30502,23 @@
         }
       }
     },
+    "Input Status" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "入力データの状況"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "입력 상태"
+          }
+        }
+      }
+    },
     "Input Type" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -31883,6 +32053,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "마지막 기록 %@"
+          }
+        }
+      }
+    },
+    "Last Estimate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最終推定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "마지막 추정"
           }
         }
       }
@@ -33567,6 +33754,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "비교할 기록을 불러오는 중…"
+          }
+        }
+      }
+    },
+    "Loading Health Records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ヘルスケアの記録を読み込み中"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "건강 기록을 불러오고 있어요"
           }
         }
       }
@@ -39078,6 +39282,23 @@
         }
       }
     },
+    "No HRV Records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HRVの記録はありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "확인된 HRV 기록이 없어요"
+          }
+        }
+      }
+    },
     "No HRV/RHR data collected — default applied" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -39647,6 +39868,23 @@
         }
       }
     },
+    "No Records in This Period" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この時間帯の記録はありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 구간에 확인된 기록이 없어요"
+          }
+        }
+      }
+    },
     "No records in this period." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -40002,6 +40240,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "수면 데이터 없음 — 기본값 적용"
+          }
+        }
+      }
+    },
+    "No Sleep Records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠の記録はありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "확인된 수면 기록이 없어요"
           }
         }
       }
@@ -40371,6 +40626,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동 기록 없음"
+          }
+        }
+      }
+    },
+    "No Workout Records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトの記録はありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "확인된 운동 기록이 없어요"
           }
         }
       }
@@ -47722,6 +47994,23 @@
         }
       }
     },
+    "Recorded Timeline" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録のタイムライン"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록 타임라인"
+          }
+        }
+      }
+    },
     "Recorded Weight" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -47804,6 +48093,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기록 공백"
+          }
+        }
+      }
+    },
+    "Records and example estimates share a timeline." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録と推定値の例を同じ時間軸に表示しています。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록과 합성 추정치를 같은 시간축에 표시했어요."
           }
         }
       }
@@ -55195,6 +55501,23 @@
         }
       }
     },
+    "Sleep Record" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠の記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수면 기록"
+          }
+        }
+      }
+    },
     "Sleep record coverage" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -56132,6 +56455,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "일부 건강 데이터를 새로 불러오지 못했어요. 확인 가능한 컨디션 점수를 표시해요."
+          }
+        }
+      }
+    },
+    "Some Records Are Unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一部の記録を確認できません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일부 기록을 확인할 수 없어요"
           }
         }
       }
@@ -65742,6 +66082,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "상세 보기"
+          }
+        }
+      }
+    },
+    "View Energy Timeline" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "残量の推移を見る"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "잔량 흐름 보기"
           }
         }
       }

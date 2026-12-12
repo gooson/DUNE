@@ -1,0 +1,116 @@
+import Charts
+import SwiftUI
+
+struct TodayEnergyObservation: Identifiable {
+    let row: TodayTimeline.Row
+    let start: Date
+    let end: Date
+    let isSleep: Bool
+
+    var id: String { row.id }
+
+    init?(row: TodayTimeline.Row) {
+        switch row.record {
+        case .sleep(let sleep):
+            start = sleep.start
+            end = sleep.end
+            isSleep = true
+        case .workout(let item, _):
+            start = item.date
+            end = item.workout?.endedAt.flatMap { $0 >= item.date ? $0 : nil } ?? item.date
+            isSleep = false
+        case .sleepTotal, .habit, .plan:
+            return nil
+        }
+        self.row = row
+    }
+}
+
+struct TodayEnergyChart: View {
+    let window: TodayEnergyWindow
+    let period: TodayEnergyWindow.Period?
+    let observations: [TodayEnergyObservation]
+    let samples: [HRVSample]
+    let example: TodayEnergyExample?
+
+    private var ticks: [Date] {
+        let all = [window.interval.start, window.midnight, window.interval.end]
+        guard window.interval.end.timeIntervalSince(window.midnight) < 2 * 3600 else { return all }
+        return [window.interval.start, window.midnight]
+    }
+
+    var body: some View {
+        Chart {
+            if let period {
+                RectangleMark(
+                    xStart: .value("Start", period.interval.start),
+                    xEnd: .value("End", period.interval.end),
+                    yStart: .value("Lower", -34),
+                    yEnd: .value("Upper", example == nil ? 0 : 100)
+                )
+                .foregroundStyle(Color.accentColor.opacity(0.12))
+            }
+            RuleMark(x: .value("Midnight", window.midnight))
+                .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
+                .foregroundStyle(.secondary)
+            ForEach(observations) { observation in
+                let lane = observation.isSleep ? -5 : -16
+                let color = observation.isSleep ? DS.Color.sleep : DS.Color.activity
+                let start = max(observation.start, window.interval.start)
+                let end = min(observation.end, window.interval.end)
+                if start == end {
+                    PointMark(x: .value("Record Time", start), y: .value("Lane", lane))
+                        .symbol(.square)
+                        .symbolSize(30)
+                        .foregroundStyle(color)
+                } else {
+                    RectangleMark(
+                        xStart: .value("Start", start),
+                        xEnd: .value("End", end),
+                        yStart: .value("Lower", lane - 2),
+                        yEnd: .value("Upper", lane + 2)
+                    )
+                    .cornerRadius(2)
+                    .foregroundStyle(color.opacity(0.7))
+                }
+            }
+            ForEach(Set(samples.map(\.date)).sorted(), id: \.self) { date in
+                PointMark(x: .value("Record Time", date), y: .value("Lane", -27))
+                    .symbol(.diamond)
+                    .symbolSize(14)
+                    .foregroundStyle(.secondary)
+            }
+            if let example {
+                ForEach(example.points) { point in
+                    LineMark(x: .value("Time", point.date), y: .value("Estimate", point.percent),
+                             series: .value("Segment", point.segment))
+                    .foregroundStyle(Color.accentColor)
+                    .lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round))
+                }
+                if let last = example.latest {
+                    PointMark(x: .value("Time", last.date), y: .value("Estimate", last.percent))
+                        .foregroundStyle(Color.accentColor)
+                        .symbolSize(50)
+                }
+            }
+        }
+        .chartXScale(domain: window.interval.start...window.interval.end)
+        .chartYScale(domain: -34...(example == nil ? 0 : 100))
+        .chartYAxis {
+            if example != nil { AxisMarks(values: [0, 50, 100]) }
+        }
+        .chartXAxis {
+            AxisMarks(values: ticks) { value in
+                AxisTick()
+                AxisValueLabel {
+                    if let date = value.as(Date.self) {
+                        Text(date, format: .dateTime.hour().minute())
+                    }
+                }
+            }
+        }
+        .frame(height: example == nil ? 106 : 200)
+        .accessibilityLabel(example == nil ? "Recorded Timeline" : "Example Energy Timeline")
+        .accessibilityIdentifier("today-energy-chart")
+    }
+}
