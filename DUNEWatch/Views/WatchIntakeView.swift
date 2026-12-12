@@ -61,7 +61,6 @@ struct WatchIntakeView: View {
             }
 
             totals(summary)
-                .padding(.top, 16)
             summaryDetails(summary)
 
             Button {
@@ -107,6 +106,7 @@ struct WatchIntakeView: View {
             }
         }
         .font(.caption2.weight(.semibold))
+        .padding(.top, 16)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("watch-intake-summary")
     }
