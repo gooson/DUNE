@@ -114,6 +114,16 @@ struct CarouselHomeView: View {
             }
         }
         .background { WatchWaveBackground() }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            NavigationLink(value: WatchRoute.intake) {
+                Label("Log Intake", systemImage: "drop.fill")
+                    .font(.system(.footnote, weight: .semibold))
+                    .frame(maxWidth: .infinity, minHeight: 40)
+            }
+            .accessibilityIdentifier("watch-intake-open")
+            .buttonStyle(.bordered)
+            .padding(.horizontal, DS.Spacing.lg)
+        }
         .navigationTitle("DUNE")
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
