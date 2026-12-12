@@ -182,4 +182,3 @@ struct IntakeLedger: Codable, Equatable, Sendable {
         goalChanges.sort { $0.date < $1.date }
     }
 }
-

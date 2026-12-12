@@ -64,4 +64,3 @@ Reusing the habit log would mix day totals and event timestamps and cannot retai
 Use the repository's scoped build and test runners, one heavy execution at a time with worktree-owned devices. Initial UI planning ran on the clean base; rerun against the implementation before selecting tests. Select only the new ledger tests and iPhone/Watch UI classes, including Life add/history/setting behavior and Watch one-tap/undo. Capture the affected Life and Watch states, check other supported form factors that render the changed Life layouts, and confirm catalog formatting before and after the build. Use the Apple Watch Connectivity transfer documentation and the repository's existing settings/app-context merge as references.
 
 Confidence is medium until the offline lifecycle, device timing, native layouts and delivery evidence are verified.
-

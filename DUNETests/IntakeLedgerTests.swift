@@ -117,4 +117,3 @@ struct IntakeLedgerTests {
         IntakeRecord(kind: .water, amount: 250, consumedAt: now.addingTimeInterval(timeOffset), source: .watch)
     }
 }
-
