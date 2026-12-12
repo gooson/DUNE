@@ -32,8 +32,10 @@ struct CumulativeStressDetailView: View {
                         scoreHero.frame(maxWidth: .infinity)
                         insightSection.frame(maxWidth: .infinity)
                     }
+                    CumulativeStressDaySection(scoreRefreshService: scoreRefreshService)
                 } else {
                     scoreHero
+                    CumulativeStressDaySection(scoreRefreshService: scoreRefreshService)
                     insightSection
                 }
                 if !stressScore.contributions.isEmpty {

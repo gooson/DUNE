@@ -43,7 +43,7 @@ struct CumulativeStressDetailHeader: View {
             }
             VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
                 Text("Last \(score.windowDays) days")
-                Text(score.date, format: .dateTime.month(.abbreviated).day().hour().minute())
+                Text("Evaluated \(score.date, format: .dateTime.month(.abbreviated).day().hour().minute())")
             }
             .font(.caption).foregroundStyle(palette.muted)
         }
