@@ -75,7 +75,8 @@ struct ExerciseSessionDetailView: View {
                         },
                         speed: record.duration > 0 ? distanceMeters.map { $0 / record.duration } : nil,
                         elevation: record.treadmillIncline == nil ? record.elevationGainMeters : nil,
-                        floors: record.floorsAscended, heartRateAverage: heartRateSummary?.average,
+                        floors: record.floorsAscended, isStairMachine: resolvedActivityType == .stairClimbing,
+                        heartRateAverage: heartRateSummary?.average,
                         heartRateSamples: heartRateSummary?.samples ?? [], route: cardioRoute, viewportWidth: width
                     ) {
                         heartRateSection

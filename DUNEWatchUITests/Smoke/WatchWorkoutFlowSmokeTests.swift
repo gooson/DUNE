@@ -150,7 +150,8 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
     func testStairWorkoutContinuesWithoutPromptDesignMap() throws {
         launchApp(with: LaunchConfiguration(
             scenario: .responsiveLayout,
-            additionalArguments: ["--ui-watch-home-empty", "--ui-watch-stair-exit-regression"]
+            additionalArguments: ["--ui-watch-home-empty", "--ui-watch-stair-exit-regression",
+                                  "-workoutBackupIncomplete", "NO"]
         ))
         openAllExercises()
         guard let exercise = findQuickStartExercise(identifier: "watch-quickstart-exercise-stair-climber") else {
@@ -170,6 +171,62 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         wait(for: [advanced], timeout: 5)
         XCTAssertFalse(app.staticTexts["계단 운동을 마칠까요?"].firstMatch.exists)
         addScreenshotAttachment(named: "watch-design-map-C10")
+    }
+
+    func testStairFloorEstimateAppearsDuringWorkoutAndInSummary() throws {
+        startStairZoneWorkout(arguments: ["--ui-watch-stair-floor-estimate"])
+
+        let liveCount = app.descendants(matching: .any)["watch-cardio-stair-floor-count"].firstMatch
+        for _ in 0..<3 where !liveCount.exists { app.swipeLeft() }
+        XCTAssertTrue(liveCount.waitForExistence(timeout: 5))
+        XCTAssertTrue(accessibleMetricText(liveCount).contains("80"),
+                      "1280 steps should estimate 80 floors: \(accessibleMetricText(liveCount))")
+        addScreenshotAttachment(named: "watch-stair-floor-live-estimate")
+
+        for _ in 0..<4 { app.swipeRight() }
+        let pauseResume = app.buttons[WatchAXID.sessionControlsPauseResumeButton].firstMatch
+        XCTAssertTrue(tapElement(WatchAXID.sessionControlsPauseResumeButton))
+        XCTAssertEqual(
+            XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "label == %@", "Resume"),
+                object: pauseResume
+            )], timeout: 5),
+            .completed
+        )
+        XCTAssertTrue(tapElement(WatchAXID.sessionControlsEndButton))
+        let endConfirm = app.buttons.matching(
+            NSPredicate(format: "label IN %@", ["End Workout", "운동 종료", "ワークアウトを終了"])
+        ).firstMatch
+        XCTAssertTrue(endConfirm.waitForExistence(timeout: 5))
+        endConfirm.tap()
+        if elementExists(WatchAXID.sessionSummaryEffortSheet, timeout: 5) {
+            XCTAssertTrue(tapElement(WatchAXID.sessionSummaryEffortDoneButton))
+        }
+        XCTAssertTrue(elementExists(WatchAXID.sessionSummaryScreen, timeout: 8))
+
+        let summaryCount = app.descendants(matching: .any)["watch-summary-stair-floor-count"].firstMatch
+        let done = app.buttons[WatchAXID.sessionSummaryDoneButton].firstMatch
+        XCTAssertTrue(done.waitForExistence(timeout: 5))
+        for _ in 0..<5 where !(summaryCount.exists && summaryCount.isHittable
+            && summaryCount.frame.maxY <= done.frame.minY) { app.swipeUp() }
+        XCTAssertTrue(summaryCount.exists && summaryCount.isHittable)
+        XCTAssertLessThanOrEqual(summaryCount.frame.maxY, done.frame.minY,
+                                 "The floor row should clear the fixed Done button")
+        XCTAssertTrue(accessibleMetricText(summaryCount).contains("80"),
+                      "Summary should retain 80 estimated floors: \(accessibleMetricText(summaryCount))")
+        addScreenshotAttachment(named: "watch-stair-floor-summary-estimate")
+
+        let saveStatus = app.staticTexts[WatchAXID.sessionSummarySaveStatus].firstMatch
+        let saved = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "label IN %@", ["Saved", "저장됨", "保存済み"]),
+            object: saveStatus
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [saved], timeout: 15), .completed)
+        let edit = app.buttons["watch-summary-stair-floor-edit"].firstMatch
+        XCTAssertTrue(edit.waitForExistence(timeout: 5))
+        edit.tap()
+        XCTAssertTrue(elementExists("watch-stair-floor-input", timeout: 5))
+        addScreenshotAttachment(named: "watch-stair-floor-editor")
     }
 
     func testCardioAlertDoesNotPauseElapsedTime() throws {
@@ -896,7 +953,8 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
     private func startStairZoneWorkout(arguments: [String]) {
         launchApp(with: LaunchConfiguration(
             scenario: .responsiveLayout,
-            additionalArguments: ["--ui-watch-home-empty", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"] + arguments
+            additionalArguments: ["--ui-watch-home-empty", "-workoutBackupIncomplete", "NO",
+                                  "-AppleLanguages", "(en)", "-AppleLocale", "en_US"] + arguments
         ))
         openAllExercises()
         guard let stair = findQuickStartExercise(identifier: "watch-quickstart-exercise-stair-climber") else {

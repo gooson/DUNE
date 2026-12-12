@@ -267,3 +267,64 @@ struct MilestoneDistanceTests {
         #expect(result == .marathon)
     }
 }
+
+@Suite("Stair machine floor count")
+struct StairMachineFloorCountTests {
+    @Test("Counts whole floors and preserves a distinction between missing and partial floors")
+    func estimatesFloors() {
+        #expect(StairMachineFloorCount.estimate(steps: 0) == nil)
+        #expect(StairMachineFloorCount.estimate(steps: 8) == 0)
+        #expect(StairMachineFloorCount.estimate(steps: 320) == 20)
+        #expect(StairMachineFloorCount.estimate(steps: 1_280) == 80)
+        #expect(StairMachineFloorCount.estimate(steps: 200_000) == nil)
+    }
+
+    @Test("Console correction takes precedence over measurement and estimate")
+    func resolvesSource() {
+        let correction = StairMachineFloorCorrection(floors: 86, editedAt: .now)
+        #expect(StairMachineFloorCount.resolve(measured: 84, estimate: 80, correction: correction) == .console(86))
+        #expect(StairMachineFloorCount.resolve(measured: 84, estimate: 80, correction: nil) == .measured(84))
+        #expect(StairMachineFloorCount.resolve(measured: .nan, estimate: 80, correction: nil) == .estimated(80))
+        #expect(StairMachineFloorCount.resolve(measured: nil, estimate: nil, correction: nil) == nil)
+    }
+
+    @Test("A replayed correction cannot replace a more recent edit")
+    func ordersCorrections() {
+        let timestamp = Date(timeIntervalSinceReferenceDate: 100)
+        let first = StairMachineFloorCorrection(floors: 81, editedAt: timestamp)
+        let second = StairMachineFloorCorrection(floors: 79, editedAt: timestamp.addingTimeInterval(1))
+        #expect(second.isNewer(than: first))
+        #expect(!first.isNewer(than: second))
+        #expect(!second.isNewer(than: second))
+        #expect(!StairMachineFloorCorrection(floors: 0, editedAt: .now).isNewer(than: nil))
+    }
+
+    @Test("Excludes paused steps and ignores stale totals")
+    func excludesPausedSteps() {
+        var counter = StairMachineStepCounter()
+        counter.update(total: 320)
+        counter.pause(total: 320)
+        counter.update(total: 400)
+        #expect(counter.estimatedFloors == 20)
+        counter.resume(total: 400)
+        counter.update(total: 400)
+        #expect(counter.estimatedFloors == 20)
+        counter.update(total: 720)
+        counter.update(total: 480)
+        #expect(counter.estimatedFloors == 40)
+        counter.invalidate()
+        #expect(counter.estimatedFloors == nil)
+    }
+
+    @Test("A paused ending cannot absorb late steps after pause bookkeeping is closed", arguments: [300, 400])
+    func pausedEndPreservesEstimate(lastStepTotal: Int) {
+        var counter = StairMachineStepCounter()
+        counter.update(total: 320)
+        counter.pause(total: 320)
+        counter.endWhilePaused()
+        counter.resume(total: lastStepTotal)
+        counter.update(total: 432)
+        #expect(counter.activeSteps == 320)
+        #expect(counter.estimatedFloors == 20)
+    }
+}

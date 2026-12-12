@@ -482,8 +482,8 @@ final class WatchConnectivityManager: NSObject {
     private let completionOutbox = WatchCompletionOutbox()
 
     /// The Watch database owns the values. The outbox contains only identities and delivery tickets.
-    func queueWorkoutCompletion(recordID: UUID) throws {
-        try completionOutbox.enqueue(recordID)
+    func queueWorkoutCompletion(recordID: UUID, includesEffortEdit: Bool = true) throws {
+        try completionOutbox.enqueue(recordID, includesEffortEdit: includesEffortEdit)
     }
 
     func flushWorkoutCompletions() {
@@ -511,7 +511,11 @@ final class WatchConnectivityManager: NSObject {
                     update.cardio?.place = location?.place
                 }
                 let data = try JSONEncoder().encode(update)
-                session.transferUserInfo(["workoutComplete": data, "completionTicket": ticket])
+                session.transferUserInfo([
+                    "workoutComplete": data,
+                    "completionTicket": ticket,
+                    "includesEffortEdit": WatchCompletionOutbox.includesEffortEdit(ticket: ticket),
+                ])
             } catch {
                 Self.logger.error("Workout transfer pending: \(error.localizedDescription, privacy: .public)")
             }
@@ -1141,9 +1145,18 @@ struct WatchCompletionOutbox {
         }
     }
 
-    func enqueue(_ recordID: UUID) throws {
+    private static let floorCorrectionPrefix = "floor-correction:"
+
+    static func includesEffortEdit(ticket: String) -> Bool {
+        !ticket.hasPrefix(floorCorrectionPrefix)
+    }
+
+    func enqueue(_ recordID: UUID, includesEffortEdit: Bool = true) throws {
         var entries = try pending()
-        entries[recordID.uuidString] = UUID().uuidString
+        let key = recordID.uuidString
+        let existingIncludesEffort = entries[key].map(Self.includesEffortEdit(ticket:)) ?? false
+        let prefix = includesEffortEdit || existingIncludesEffort ? "" : Self.floorCorrectionPrefix
+        entries[key] = prefix + UUID().uuidString
         try write(entries)
     }
 
