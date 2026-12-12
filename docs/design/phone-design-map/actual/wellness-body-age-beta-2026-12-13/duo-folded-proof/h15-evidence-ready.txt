@@ -1,0 +1,189 @@
+Attributes: Application, 0x10a2b3d40, pid: 95199, label: 'DUNE'
+Element subtree:
+ →Application, 0x10a2b3d40, pid: 95199, label: 'DUNE'
+    Window (Main), 0x10a2b3e80, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x10a2b2bc0, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x10a2b2d00, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x10a2b2e40, {{0.0, 0.0}, {466.0, 678.0}}
+          Other, 0x10a2b2f80, {{0.0, 0.0}, {466.0, 678.0}}
+            Other, 0x10a2b3840, {{0.0, 0.0}, {466.0, 678.0}}
+              Other, 0x10a2b3980, {{0.0, 0.0}, {382.0, 644.0}}
+              Other, 0x10a2b3700, {{0.0, 0.0}, {466.0, 678.0}}
+                Other, 0x10a2b2a80, {{0.0, 0.0}, {466.0, 678.0}}
+                  Other, 0x106fb35c0, {{0.0, 0.0}, {466.0, 678.0}}
+                    Other, 0x106fb3200, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x106fb3ac0, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x106fb3340, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x106fb2d00, {{0.0, 0.0}, {466.0, 678.0}}
+                            Toolbar, 0x106fb2bc0, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x106fb2940, {{0.0, 0.0}, {466.0, 678.0}}
+                            NavigationBar, 0x106fb2a80, {{0.0, 24.0}, {466.0, 58.0}}, identifier: 'Record Coverage'
+                              StaticText, 0x106fb30c0, {{20.0, 37.7}, {136.7, 20.7}}, label: 'Record Coverage'
+                            Other, 0x106fb0000, {{0.0, 0.0}, {466.0, 678.0}}
+                              Other, 0x106fb3700, {{0.0, 0.0}, {466.0, 678.0}}
+                                Other, 0x106fb3480, {{0.0, 0.0}, {466.0, 678.0}}
+                                  Other, 0x106fb3c00, {{0.0, 0.0}, {466.0, 678.0}}
+                                    Image, 0x10a294000, {{-13.3, 0.0}, {492.7, 678.0}}
+                                    ScrollView, 0x10a294140, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'wellness-record-coverage-scroll'
+                                      Other, 0x10a294280, {{0.0, 0.0}, {466.0, 678.0}}
+                                        Other, 0x10a2943c0, {{0.0, 0.0}, {466.0, 122.0}}
+                                      Other, 0x10a294500, {{0.0, 0.0}, {466.0, 678.0}}
+                                      Other, 0x10a294640, {{0.0, 82.0}, {382.0, 1488.3}}
+                                        StaticText, 0x10a294780, {{40.0, 122.0}, {128.0, 20.3}}, identifier: 'wellness-body-age-detail-beta', label: 'Body Age, Beta'
+                                          StaticText, 0x10a2948c0, {{40.0, 122.0}, {76.3, 20.3}}, label: 'Body Age'
+                                          StaticText, 0x10a294a00, {{132.3, 125.0}, {27.7, 14.3}}, label: 'Beta'
+                                        StaticText, 0x10a294b40, {{40.0, 150.3}, {171.0, 66.7}}, identifier: 'wellness-body-age-detail-estimate', label: '38 years, Estimate'
+                                          StaticText, 0x10a294c80, {{40.0, 150.3}, {171.0, 50.3}}, label: '38 years'
+                                          StaticText, 0x10a294dc0, {{40.0, 202.7}, {49.0, 14.3}}, label: 'Estimate'
+                                        StaticText, 0x10a294f00, {{223.0, 166.5}, {111.3, 34.5}}, identifier: 'wellness-body-age-detail-chronological', label: 'Chronological Age, 40 years'
+                                          Other, 0x10a295040, {{223.0, 166.7}, {0.3, 34.3}}
+                                          StaticText, 0x10a295180, {{231.0, 166.5}, {103.3, 14.3}}, label: 'Chronological Age'
+                                          StaticText, 0x10a2952c0, {{231.0, 182.8}, {62.0, 18.0}}, label: '40 years'
+                                        StaticText, 0x10a295400, {{40.0, 229.0}, {280.3, 38.0}}, label: 'Estimated from your recent step records and chronological age.'
+                                        Button, 0x10a295540, {{40.0, 279.0}, {302.0, 44.0}}, identifier: 'wellness-body-age-evidence', label: 'Records Used for Estimate', value: Expanded
+                                          StaticText, 0x10a295680, {{40.0, 279.0}, {302.0, 44.0}}, label: 'Records Used for Estimate'
+                                          Image, 0x10a2957c0, {{328.7, 297.7}, {11.7, 6.7}}, identifier: 'chevron.up', label: 'Go Up'
+                                        StaticText, 0x10a295900, {{40.0, 331.0}, {302.0, 33.7}}, label: 'Hours with a heart rate reading from Apple Watch help check coverage.'
+                                        StaticText, 0x10a295a40, {{40.0, 372.7}, {275.7, 33.7}}, label: 'This trial uses days with Watch readings in at least 10 hourly windows.'
+                                        StaticText, 0x10a295b80, {{40.0, 414.3}, {182.3, 71.0}}, identifier: 'wellness-body-age-evidence-row-0', label: 'Dec 6, 6,200 recorded steps, 12 hours with a Watch reading, Used for Estimate'
+                                          StaticText, 0x10a295cc0, {{40.0, 414.3}, {41.7, 18.0}}, label: 'Dec 6'
+                                          StaticText, 0x10a295e00, {{40.0, 434.3}, {130.3, 15.7}}, label: '6,200 recorded steps'
+                                          StaticText, 0x10a295f40, {{40.0, 452.0}, {182.3, 15.7}}, label: '12 hours with a Watch reading'
+                                          StaticText, 0x10a296080, {{40.0, 469.7}, {112.7, 15.7}}, label: 'Used for Estimate'
+                                        StaticText, 0x10a2961c0, {{40.0, 501.7}, {182.3, 71.0}}, identifier: 'wellness-body-age-evidence-row-1', label: 'Dec 7, 7,000 recorded steps, 12 hours with a Watch reading, Used for Estimate'
+                                          StaticText, 0x10a296300, {{40.0, 501.7}, {40.3, 18.0}}, label: 'Dec 7'
+                                          StaticText, 0x10a296440, {{40.0, 521.7}, {128.7, 15.7}}, label: '7,000 recorded steps'
+                                          StaticText, 0x10a296580, {{40.0, 539.3}, {182.3, 15.7}}, label: '12 hours with a Watch reading'
+                                          StaticText, 0x10a2966c0, {{40.0, 557.0}, {112.7, 15.7}}, label: 'Used for Estimate'
+                                        StaticText, 0x10a296800, {{40.0, 589.0}, {182.3, 71.0}}, identifier: 'wellness-body-age-evidence-row-2', label: 'Dec 8, 8,100 recorded steps, 12 hours with a Watch reading, Used for Estimate'
+                                          StaticText, 0x10a296940, {{40.0, 589.0}, {41.7, 18.0}}, label: 'Dec 8'
+                                          StaticText, 0x10a296a80, {{40.0, 609.0}, {128.7, 15.7}}, label: '8,100 recorded steps'
+                                          StaticText, 0x10a296bc0, {{40.0, 626.7}, {182.3, 15.7}}, label: '12 hours with a Watch reading'
+                                          StaticText, 0x10a296d00, {{40.0, 644.3}, {112.7, 15.7}}, label: 'Used for Estimate'
+                                        StaticText, 0x10a296e40, {{40.0, 676.3}, {182.3, 71.0}}, identifier: 'wellness-body-age-evidence-row-3', label: 'Dec 9, 9,000 recorded steps, 12 hours with a Watch reading, Used for Estimate'
+                                          StaticText, 0x10a296f80, {{40.0, 676.3}, {41.7, 18.0}}, label: 'Dec 9'
+                                          StaticText, 0x10a2970c0, {{40.0, 696.3}, {130.3, 15.7}}, label: '9,000 recorded steps'
+                                          StaticText, 0x10a297200, {{40.0, 714.0}, {182.3, 15.7}}, label: '12 hours with a Watch reading'
+                                          StaticText, 0x10a297340, {{40.0, 731.7}, {112.7, 15.7}}, label: 'Used for Estimate'
+                                        StaticText, 0x10a297480, {{40.0, 763.7}, {182.3, 71.0}}, identifier: 'wellness-body-age-evidence-row-4', label: 'Dec 10, 7,600 recorded steps, 12 hours with a Watch reading, Used for Estimate'
+                                          StaticText, 0x10a2975c0, {{40.0, 763.7}, {48.7, 18.0}}, label: 'Dec 10'
+                                          StaticText, 0x10a297700, {{40.0, 783.7}, {128.7, 15.7}}, label: '7,600 recorded steps'
+                                          StaticText, 0x10a297840, {{40.0, 801.3}, {182.3, 15.7}}, label: '12 hours with a Watch reading'
+                                          StaticText, 0x10a297980, {{40.0, 819.0}, {112.7, 15.7}}, label: 'Used for Estimate'
+                                        StaticText, 0x10a297ac0, {{40.0, 851.0}, {182.3, 71.0}}, identifier: 'wellness-body-age-evidence-row-5', label: 'Dec 11, 7,200 recorded steps, 12 hours with a Watch reading, Used for Estimate'
+                                          StaticText, 0x10a297c00, {{40.0, 851.0}, {46.3, 18.0}}, label: 'Dec 11'
+                                          StaticText, 0x10a297d40, {{40.0, 871.0}, {128.7, 15.7}}, label: '7,200 recorded steps'
+                                          StaticText, 0x10a297e80, {{40.0, 888.7}, {182.3, 15.7}}, label: '12 hours with a Watch reading'
+                                          StaticText, 0x10a29c000, {{40.0, 906.3}, {112.7, 15.7}}, label: 'Used for Estimate'
+                                        StaticText, 0x10a29c140, {{40.0, 938.3}, {182.3, 71.0}}, identifier: 'wellness-body-age-evidence-row-6', label: 'Dec 12, 6,500 recorded steps, 12 hours with a Watch reading, Used for Estimate'
+                                          StaticText, 0x10a29c280, {{40.0, 938.3}, {48.3, 18.0}}, label: 'Dec 12'
+                                          StaticText, 0x10a29c3c0, {{40.0, 958.3}, {130.3, 15.7}}, label: '6,500 recorded steps'
+                                          StaticText, 0x10a29c500, {{40.0, 976.0}, {182.3, 15.7}}, label: '12 hours with a Watch reading'
+                                          StaticText, 0x10a29c640, {{40.0, 993.7}, {112.7, 15.7}}, label: 'Used for Estimate'
+                                        StaticText, 0x10a29c780, {{41.7, 1074.7}, {204.7, 21.0}}, label: 'Sleep record coverage'
+                                        StaticText, 0x10a29c8c0, {{40.0, 1108.0}, {22.7, 40.7}}, identifier: 'wellness-record-coverage-observed-days', label: '3'
+                                        StaticText, 0x10a29ca00, {{70.7, 1126.0}, {72.0, 18.0}}, label: 'of 28 days'
+                                        Other, 0x10a29cb40, {{40.0, 1160.7}, {8.3, 16.0}}, label: 'Nov 15', value: No record
+                                        Other, 0x10a29cc80, {{50.3, 1160.7}, {8.0, 16.0}}, label: 'Nov 16', value: No record
+                                        Other, 0x10a29cdc0, {{60.3, 1160.7}, {8.3, 16.0}}, label: 'Nov 17', value: No record
+                                        Other, 0x10a29cf00, {{70.7, 1160.7}, {8.3, 16.0}}, label: 'Nov 18', value: No record
+                                        Other, 0x10a29d040, {{81.0, 1160.7}, {8.0, 16.0}}, label: 'Nov 19', value: No record
+                                        Other, 0x10a29d180, {{91.0, 1160.7}, {8.3, 16.0}}, label: 'Nov 20', value: No record
+                                        Other, 0x10a29d2c0, {{101.3, 1160.7}, {8.0, 16.0}}, label: 'Nov 21', value: No record
+                                        Other, 0x10a29d400, {{117.7, 1160.7}, {8.0, 16.0}}, label: 'Nov 22', value: No record
+                                        Other, 0x10a29d540, {{127.7, 1160.7}, {8.3, 16.0}}, label: 'Nov 23', value: No record
+                                        Other, 0x10a29d680, {{138.0, 1160.7}, {8.0, 16.0}}, label: 'Nov 24', value: No record
+                                        Other, 0x10a29d7c0, {{148.0, 1160.7}, {8.3, 16.0}}, label: 'Nov 25', value: No record
+                                        Other, 0x10a29d900, {{158.3, 1160.7}, {8.3, 16.0}}, label: 'Nov 26', value: No record
+                                        Other, 0x10a29da40, {{168.7, 1160.7}, {8.0, 16.0}}, label: 'Nov 27', value: No record
+                                        Other, 0x10a29db80, {{178.7, 1160.7}, {8.3, 16.0}}, label: 'Nov 28', value: No record
+                                        Other, 0x10a29dcc0, {{195.0, 1160.7}, {8.3, 16.0}}, label: 'Nov 29', value: No record
+                                        Other, 0x10a29de00, {{205.3, 1160.7}, {8.0, 16.0}}, label: 'Nov 30', value: No record
+                                        Other, 0x10a29df40, {{215.3, 1160.7}, {8.3, 16.0}}, label: 'Dec 1', value: No record
+                                        Other, 0x10a29e080, {{225.7, 1160.7}, {8.3, 16.0}}, label: 'Dec 2', value: No record
+                                        Other, 0x10a29e1c0, {{236.0, 1160.7}, {8.0, 16.0}}, label: 'Dec 3', value: No record
+                                        Other, 0x10a29e300, {{246.0, 1160.7}, {8.3, 16.0}}, label: 'Dec 4', value: No record
+                                        Other, 0x10a29e440, {{256.3, 1160.7}, {8.3, 16.0}}, label: 'Dec 5', value: No record
+                                        Other, 0x10a29e580, {{272.7, 1160.7}, {8.0, 16.0}}, label: 'Dec 6', value: No record
+                                        Other, 0x10a29e6c0, {{282.7, 1160.7}, {8.3, 16.0}}, label: 'Dec 7', value: No record
+                                        Other, 0x10a29e800, {{293.0, 1160.7}, {8.0, 16.0}}, label: 'Dec 8', value: Has a record
+                                        Other, 0x10a29e940, {{303.0, 1160.7}, {8.3, 16.0}}, label: 'Dec 9', value: No record
+                                        Other, 0x10a29ea80, {{313.3, 1160.7}, {8.3, 16.0}}, label: 'Dec 10', value: Has a record
+                                        Other, 0x10a29ebc0, {{323.7, 1160.7}, {8.0, 16.0}}, label: 'Dec 11', value: No record
+                                        Other, 0x10a29ed00, {{333.7, 1160.7}, {8.3, 16.0}}, label: 'Dec 12', value: Has a record
+                                        StaticText, 0x10a29ee40, {{40.0, 1230.0}, {198.3, 18.0}}, label: 'Nov 15, 2026 – Dec 12, 2026'
+                                        Button, 0x10a29ef80, {{32.0, 1304.0}, {318.0, 58.3}}, identifier: 'wellness-record-coverage-metric-sleep', label: 'Sleep, 3 of 28 days'
+                                          StaticText, 0x10a29f0c0, {{32.0, 1312.0}, {44.7, 20.3}}, label: 'Sleep'
+                                          Image, 0x10a29f200, {{342.7, 1327.3}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x10a29f340, {{32.0, 1336.3}, {85.3, 18.0}}, label: '3 of 28 days'
+                                        Button, 0x10a29f480, {{32.0, 1362.7}, {318.0, 58.3}}, identifier: 'wellness-record-coverage-metric-rhr', label: 'Resting heart rate, 3 of 28 days'
+                                          StaticText, 0x10a29f5c0, {{32.0, 1370.7}, {142.3, 20.3}}, label: 'Resting heart rate'
+                                          Image, 0x10a29f700, {{342.7, 1386.0}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x10a29f840, {{32.0, 1395.0}, {85.3, 18.0}}, label: '3 of 28 days'
+                                        Button, 0x10a29f980, {{32.0, 1421.3}, {318.0, 58.3}}, identifier: 'wellness-record-coverage-metric-steps', label: 'Steps, 4 of 28 days'
+                                          StaticText, 0x10a29fac0, {{32.0, 1429.3}, {46.0, 20.3}}, label: 'Steps'
+                                          Image, 0x10a29fc00, {{342.7, 1444.7}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x10a29fd40, {{32.0, 1453.7}, {85.7, 18.0}}, label: '4 of 28 days'
+                                        Button, 0x10a29fe80, {{32.0, 1480.0}, {318.0, 58.3}}, identifier: 'wellness-record-coverage-metric-vo2max', label: 'VO₂ max, 1 of 28 days'
+                                          StaticText, 0x10a2a4000, {{32.0, 1488.0}, {67.3, 20.3}}, label: 'VO₂ max'
+                                          Image, 0x10a2a4140, {{342.7, 1503.3}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x10a2a4280, {{32.0, 1512.3}, {83.0, 18.0}}, label: '1 of 28 days'
+                                      Other, 0x10a2a43c0, {{433.0, 82.0}, {30.0, 537.0}}, label: 'Vertical scroll bar, 3 pages', value: 0%
+                                        Other, 0x10a2a4500, {{460.0, 85.0}, {3.0, 392.3}}
+                                      Other, 0x10a2a4640, {{433.0, 82.0}, {30.0, 537.0}}, label: 'Vertical scroll bar, 3 pages', value: 0%
+                                        Other, 0x10a2a4780, {{460.0, 85.0}, {3.0, 392.3}}
+                Other, 0x10a2a48c0, {{0.0, 0.0}, {466.0, 678.0}}
+                  Toolbar, 0x10a2a4a00, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x10a2a4b40, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x10a2a4c80, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x10a2a4dc0, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x10a2a4f00, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x10a2a5040, {{394.0, 174.0}, {48.0, 48.0}}
+                              Other, 0x10a2a5180, {{394.0, 174.0}, {48.0, 48.0}}
+                                Other, 0x10a2a52c0, {{399.0, 179.0}, {38.0, 38.0}}
+                                  Other, 0x10a2a5400, {{399.0, 179.0}, {38.0, 38.0}}
+                                    Button, 0x10a2a5540, {{399.0, 179.0}, {38.0, 38.0}}, identifier: 'BackButton'
+                        Other, 0x10a2a5680, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x10a2a57c0, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x10a2a5900, {{394.0, 442.0}, {48.0, 212.0}}
+                              Other, 0x10a2a5a40, {{394.0, 442.0}, {48.0, 212.0}}
+                                Other, 0x10a2a5b80, {{394.0, 442.0}, {48.0, 212.0}}
+                                  Other, 0x10a2a5cc0, {{394.0, 442.0}, {48.0, 212.0}}
+                                    Other, 0x10a2a5e00, {{394.0, 442.0}, {48.0, 212.0}}
+                                      Other, 0x10a2a5f40, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x10a2a6080, {{394.0, 442.0}, {44.0, 58.0}}
+                                        Other, 0x10a2a61c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Button, 0x10a2a6300, {{396.0, 444.0}, {44.0, 58.0}}, identifier: 'tab-today', label: 'Today'
+                                            Image, 0x10a2a6440, {{405.3, 456.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: 'Heart on a text clipboard, filled'
+                                          Button, 0x10a2a6580, {{396.0, 494.0}, {44.0, 58.0}}, identifier: 'tab-activity', label: 'Activity'
+                                            Image, 0x10a2a66c0, {{406.3, 507.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: 'Flame'
+                                          Button, 0x10a2a6800, {{396.0, 544.0}, {44.0, 58.0}}, identifier: 'tab-wellness', label: 'Wellness', Selected
+                                            Image, 0x10a2a6940, {{403.7, 560.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: 'Leaf'
+                                          Button, 0x10a2a6a80, {{396.0, 594.0}, {44.0, 58.0}}, identifier: 'tab-life', label: 'Life'
+                                            Image, 0x10a2a6bc0, {{402.0, 609.3}, {32.0, 27.3}}, identifier: 'checklist', label: 'Checklist with checkmarks'
+                                        Other, 0x10a2a6d00, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x10a2a6e40, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Other, 0x10a2a6f80, {{394.0, 442.0}, {48.0, 212.0}}
+                                            Other, 0x10a2a70c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                              Other, 0x10a2a7200, {{394.0, 442.0}, {48.0, 212.0}}
+                                                Other, 0x10a2a7340, {{394.0, 442.0}, {48.0, 212.0}}
+                                                  Other, 0x10a2a7480, {{394.0, 442.0}, {48.0, 212.0}}
+                                              Other, 0x10a2a75c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                                Other, 0x10a2a7700, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x10a2a7840, {{396.0, 544.0}, {44.0, 58.0}}
+                                          Other, 0x10a2a7980, {{396.0, 544.0}, {44.0, 58.0}}
+                                            Other, 0x10a2a7ac0, {{396.0, 544.0}, {44.0, 58.0}}
+                                            Other, 0x10a2a7c00, {{396.0, 544.0}, {44.0, 58.0}}
+                                              Other, 0x10a2a7d40, {{396.0, 544.0}, {44.0, 58.0}}
+                                                Other, 0x10a2a7e80, {{396.0, 544.0}, {44.0, 58.0}}
+                                                  Other, 0x10a288000, {{396.0, 544.0}, {44.0, 58.0}}
+                                                Other, 0x10a288140, {{396.0, 544.0}, {44.0, 58.0}}
+                                              Other, 0x10a288280, {{396.0, 544.0}, {44.0, 58.0}}
+              Other, 0x10a2883c0, {{191.0, 322.0}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x10a2b3d40, pid: 95199, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x10a288500, pid: 95199, label: 'DUNE'
+  }

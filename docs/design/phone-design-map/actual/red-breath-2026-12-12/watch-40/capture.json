@@ -1,0 +1,54 @@
+{
+  "profile": "watch-40",
+  "sourceRevision": "9bb7d3954",
+  "device": {
+    "architecture": "arm64",
+    "deviceId": "334E7A75-803E-4FDD-834C-2A05A11CB3F2",
+    "deviceName": "Apple Watch SE 3 (40mm)-wt-red-breath-theme-worktrees-3c95ff460a0b",
+    "modelName": "Apple Watch SE 3",
+    "osBuildNumber": "24S118",
+    "osVersion": "27.2",
+    "platform": "watchOS Simulator"
+  },
+  "testResult": {
+    "passed": 2,
+    "failed": 0
+  },
+  "batchFailedTests": 0,
+  "resultBundle": "Test-DUNEWatchUITests-2026.12.12_14-35-56-+0900.xcresult",
+  "captures": [
+    {
+      "file": "all-exercises.png",
+      "label": "All Exercises",
+      "test": "WatchThemeMatrixUITests/testRedBreathHomeAndExerciseList()",
+      "attachment": "Red Breath Watch All Exercises_0_1B0C5379-4AB4-48F2-9CC3-A52274D20698.png",
+      "sha256": "0d1e321c653e54890f930a37a08d8088dcaa9a17ad2402e58ddba42e285a3645",
+      "accessibility": {
+        "file": "all-exercises.txt",
+        "sha256": "ee67dcc1357137167c176942109162dacc401cfc9522280ce55a5e06ddbde186"
+      }
+    },
+    {
+      "file": "home.png",
+      "label": "Home",
+      "test": "WatchThemeMatrixUITests/testRedBreathHomeAndExerciseList()",
+      "attachment": "Red Breath Watch Home_0_4DE75A65-58C0-4578-B82B-6AF2B893956E.png",
+      "sha256": "88c83f5db9265611565d0b9bed0ce664e790efac46175cf086b149d946be68c5",
+      "accessibility": {
+        "file": "home.txt",
+        "sha256": "94308a29250845a3fa9bcc8e18116a281d0fec06a9526bc8249548e388295895"
+      }
+    },
+    {
+      "file": "workout.png",
+      "label": "Workout",
+      "test": "WatchThemeMatrixUITests/testRedBreathWorkoutTheme()",
+      "attachment": "Red Breath Watch Workout_0_B4CC7F57-D8BE-430B-BFD1-1A974CE605CB.png",
+      "sha256": "8c3b1792a58599daed20f6f548a4ce82d2893a4ff787301a2d314cd5adee8bec",
+      "accessibility": {
+        "file": "workout.txt",
+        "sha256": "d422e3e958e0093ac8bfe5a554e55705e6b1c144b8fd497a763d008cac3bfaaf"
+      }
+    }
+  ]
+}

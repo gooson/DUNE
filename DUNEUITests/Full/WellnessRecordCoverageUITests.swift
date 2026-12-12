@@ -1,0 +1,204 @@
+@preconcurrency import XCTest
+
+@MainActor
+final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
+    override var initialTabSelectionArgument: String? { "wellness" }
+
+    override var additionalLaunchArguments: [String] {
+        ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+    }
+
+    override var additionalLaunchEnvironment: [String: String] {
+        ["DUNE_UI_VITAL_SOURCE": "forming"]
+    }
+
+    private func element(_ identifier: String) -> XCUIElement {
+        app.descendants(matching: .any)[identifier].firstMatch
+    }
+
+    private func row(_ metric: String) -> XCUIElement {
+        element("wellness-record-coverage-metric-\(metric)")
+    }
+
+    private func coverageLink() -> XCUIElement {
+        navigateToWellness()
+        let link = element("wellness-record-coverage-link")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-record-coverage-link", maxSwipes: 10))
+        XCTAssertTrue(link.isHittable)
+        return link
+    }
+
+    private func enterCoverage(from link: XCUIElement) {
+        link.tap()
+        XCTAssertTrue(element("wellness-record-coverage-scroll").waitForExistence(timeout: 10))
+    }
+
+    private func openCoverage() {
+        let link = coverageLink()
+        VisualAudit.capture("H01 wellness record coverage entry")
+        enterCoverage(from: link)
+    }
+
+    private func launchBodyAgeFixture(_ scenario: String) {
+        var configuration = launchConfiguration
+        configuration.additionalEnvironment["DUNE_UI_BODY_AGE"] = scenario
+        launchApp(with: configuration)
+    }
+
+    private func revealBodyAgeCard(_ link: XCUIElement) {
+        let visibleBottom = app.frame.maxY - 84
+        if link.frame.maxY > visibleBottom {
+            let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.72))
+            let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.52))
+            start.press(forDuration: 0.08, thenDragTo: end)
+        }
+        XCTAssertTrue(link.isHittable)
+        XCTAssertLessThanOrEqual(link.frame.maxY, visibleBottom)
+    }
+
+    private func assertAgeLabel(
+        _ identifier: String,
+        contains text: String,
+        within link: XCUIElement? = nil,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
+        let target = element(identifier)
+        if let link, !target.exists {
+            // A NavigationLink can expose its label's children on a single accessibility element.
+            let combinedLabel = [link.label, link.value as? String].compactMap { $0 }.joined(separator: " ")
+            XCTAssertTrue(combinedLabel.localizedCaseInsensitiveContains(text),
+                          "\(identifier) should be announced in the entry, got \(combinedLabel)", file: file, line: line)
+            return
+        }
+        XCTAssertTrue(target.waitForExistence(timeout: 5), "Missing \(identifier)", file: file, line: line)
+        XCTAssertTrue(target.label.localizedCaseInsensitiveContains(text),
+                      "\(identifier) should show \(text), got \(target.label)", file: file, line: line)
+    }
+
+    private func assertRow(_ metric: String, contains text: String, file: StaticString = #filePath, line: UInt = #line) {
+        let target = row(metric)
+        XCTAssertTrue(target.waitForExistence(timeout: 10), "Missing \(metric) row", file: file, line: line)
+        XCTAssertTrue(target.label.localizedCaseInsensitiveContains(text),
+                      "\(metric) should show \(text), got \(target.label)", file: file, line: line)
+    }
+
+    private func assertRecordedRow(_ metric: String, file: StaticString = #filePath, line: UInt = #line) {
+        let target = row(metric)
+        XCTAssertTrue(target.waitForExistence(timeout: 10), "Missing \(metric) row", file: file, line: line)
+        XCTAssertNotNil(target.label.range(of: #"[1-9][0-9]* of 28 days"#, options: .regularExpression),
+                        "\(metric) should report recorded days, got \(target.label)", file: file, line: line)
+    }
+
+    private func goBack() {
+        let back = app.buttons["BackButton"].firstMatch
+        if back.exists && back.isHittable {
+            back.tap()
+        } else {
+            let nativeBack = app.navigationBars.firstMatch.buttons.firstMatch
+            XCTAssertTrue(nativeBack.waitForExistence(timeout: 5))
+            nativeBack.tap()
+        }
+    }
+
+    func testFormingCoverageShowsSparseRecordsAndSleepSource() {
+        openCoverage()
+
+        let observedDays = element("wellness-record-coverage-observed-days")
+        XCTAssertTrue(observedDays.waitForExistence(timeout: 10))
+        XCTAssertTrue(observedDays.label.contains("3"), "Three seeded days should be observed")
+        assertRecordedRow("sleep")
+        assertRecordedRow("rhr")
+        assertRecordedRow("steps")
+        assertRecordedRow("vo2max")
+        VisualAudit.capture("H15 wellness record coverage forming")
+
+        let sleep = row("sleep")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-record-coverage-metric-sleep", maxSwipes: 8))
+        sleep.tap()
+        XCTAssertTrue(element("wellness-record-coverage-detail").waitForExistence(timeout: 10))
+        let source = element("wellness-record-coverage-record-source")
+        XCTAssertTrue(source.waitForExistence(timeout: 10))
+        XCTAssertTrue(source.label.contains("Apple Watch") && source.label.contains("Apple Health"), "Sleep record should name its device and source")
+        let date = element("wellness-record-coverage-record-date")
+        XCTAssertTrue(date.waitForExistence(timeout: 10))
+        let yesterday = Calendar.current.date(byAdding: .day, value: -1, to: .now)!
+        let expectedDate = yesterday.formatted(.dateTime.year().month(.abbreviated).day().locale(Locale(identifier: "en_US")))
+        XCTAssertEqual(date.label, expectedDate,
+                       "The latest completed seeded sleep record should show yesterday's absolute date")
+        VisualAudit.capture("H16 wellness record coverage sleep detail")
+
+        goBack()
+        XCTAssertTrue(element("wellness-record-coverage-scroll").waitForExistence(timeout: 8))
+        XCTAssertTrue(row("sleep").exists)
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-record-coverage-metric-vo2max", maxSwipes: 8))
+        row("vo2max").tap()
+        XCTAssertTrue(element("wellness-record-coverage-record-source").waitForExistence(timeout: 10))
+        XCTAssertTrue(element("wellness-record-coverage-record-source").label.contains("Apple Watch"))
+    }
+
+    func testPartialCoverageDistinguishesFailedAndAbsentMetrics() {
+        var configuration = launchConfiguration
+        configuration.additionalEnvironment["DUNE_UI_VITAL_SOURCE"] = "coverage-partial"
+        launchApp(with: configuration)
+        openCoverage()
+
+        assertRecordedRow("sleep")
+        assertRecordedRow("steps")
+        assertRow("rhr", contains: "Could not load")
+        assertRow("vo2max", contains: "No readings")
+        XCTAssertFalse(row("rhr").label.localizedCaseInsensitiveContains("No readings"),
+                       "A query failure must not look like an absent record")
+        XCTAssertFalse(row("vo2max").label.localizedCaseInsensitiveContains("Could not load"),
+                       "An absent record must not look like a query failure")
+        VisualAudit.capture("H15 wellness record coverage partial")
+    }
+
+    func testBodyAgeBetaShowsBothAgesInEntryAndDetail() {
+        launchBodyAgeFixture("ready")
+        let link = coverageLink()
+        revealBodyAgeCard(link)
+        assertAgeLabel("wellness-body-age-entry-beta", contains: "Beta", within: link)
+        assertAgeLabel("wellness-body-age-entry-estimate", contains: "38", within: link)
+        assertAgeLabel("wellness-body-age-entry-chronological", contains: "40", within: link)
+        VisualAudit.capture("H01 wellness body age beta ready")
+
+        enterCoverage(from: link)
+        assertAgeLabel("wellness-body-age-detail-beta", contains: "Beta")
+        assertAgeLabel("wellness-body-age-detail-estimate", contains: "38")
+        assertAgeLabel("wellness-body-age-detail-chronological", contains: "40")
+        VisualAudit.capture("H15 wellness body age beta ready")
+        element("wellness-body-age-evidence").tap()
+        assertAgeLabel("wellness-body-age-evidence-row-0", contains: "Used for Estimate")
+        VisualAudit.capture("H15 wellness body age beta evidence-ready")
+
+        goBack()
+        XCTAssertTrue(link.waitForExistence(timeout: 8))
+        assertAgeLabel("wellness-body-age-entry-estimate", contains: "38", within: link)
+    }
+
+    func testBodyAgeBetaShowsKnownAgeAndEvidenceWithoutAnEstimate() {
+        launchBodyAgeFixture("sparse")
+        let link = coverageLink()
+        revealBodyAgeCard(link)
+        assertAgeLabel("wellness-body-age-entry-beta", contains: "Beta", within: link)
+        assertAgeLabel("wellness-body-age-entry-chronological", contains: "40", within: link)
+        XCTAssertFalse(element("wellness-body-age-entry-estimate").exists)
+        XCTAssertFalse(link.label.contains("38"))
+        VisualAudit.capture("H01 wellness body age beta sparse")
+
+        enterCoverage(from: link)
+        assertAgeLabel("wellness-body-age-detail-beta", contains: "Beta")
+        assertAgeLabel("wellness-body-age-detail-chronological", contains: "40")
+        XCTAssertTrue(element("wellness-body-age-detail-pending").waitForExistence(timeout: 5))
+        XCTAssertFalse(element("wellness-body-age-detail-estimate").exists)
+        VisualAudit.capture("H15 wellness body age beta sparse")
+
+        let evidence = element("wellness-body-age-evidence")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-body-age-evidence", maxSwipes: 6))
+        evidence.tap()
+        XCTAssertTrue(element("wellness-body-age-evidence-row-0").waitForExistence(timeout: 5))
+        assertAgeLabel("wellness-body-age-evidence-row-1", contains: "Step Record Missing")
+        VisualAudit.capture("H15 wellness body age beta evidence-sparse")
+    }
+}

@@ -87,7 +87,7 @@ enum PersonalRecordService {
         return records
     }
 
-    private static func recordValue(for type: PersonalRecordType, from workout: WorkoutSummary) -> Double? {
+    static func recordValue(for type: PersonalRecordType, from workout: WorkoutSummary) -> Double? {
         switch type {
         case .fastestPace: workout.averagePace
         case .longestDistance: workout.distance

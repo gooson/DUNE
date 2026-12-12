@@ -17,7 +17,7 @@ final class TodayTimelineUITests: SeededUITestBaseCase {
     override var additionalLaunchArguments: [String] {
         ["--ui-today-timeline-fixture", "--ui-reset-weekly-workout-plan",
          "-morningBriefingDisabled", "YES",
-         "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+         "-AppleLanguages", "(en)", "-AppleLocale", "en_US"] + VisualAudit.crimsonWakeArguments
     }
 
     private func element(_ identifier: String) -> XCUIElement {
@@ -92,6 +92,7 @@ final class TodayTimelineUITests: SeededUITestBaseCase {
         let sleep = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "today-timeline-row-sleep-")).firstMatch
         XCTAssertTrue(sleep.waitForExistence(timeout: 10),
                       "The overnight sleep interval belongs to its end day")
+        XCTAssertTrue(element("today-timeline-timed").waitForExistence(timeout: 5))
         XCTAssertTrue(element(Fixture.morning).waitForExistence(timeout: 10))
         XCTAssertTrue(element(Fixture.afternoon).waitForExistence(timeout: 5))
         XCTAssertTrue(element(Fixture.pending).waitForExistence(timeout: 5))
@@ -154,6 +155,7 @@ final class TodayTimelineUITests: SeededUITestBaseCase {
         let untimed = element("today-timeline-untimed")
         XCTAssertTrue(morning.waitForExistence(timeout: 10))
         XCTAssertTrue(afternoon.waitForExistence(timeout: 5))
+        XCTAssertTrue(element("today-timeline-timed").exists)
         XCTAssertTrue(untimed.waitForExistence(timeout: 5))
         XCTAssertTrue(element(Fixture.water).waitForExistence(timeout: 5))
         XCTAssertTrue(element(Fixture.pending).waitForExistence(timeout: 5))

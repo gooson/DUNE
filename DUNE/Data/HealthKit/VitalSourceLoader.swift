@@ -61,7 +61,7 @@ enum VitalSourceLoader {
         let offsets: [Int]
         switch scenario {
         case "current": offsets = (0..<28).filter { $0 % 5 != 3 }
-        case "forming": offsets = [0, 2, 4]
+        case "forming", "coverage-partial": offsets = [0, 2, 4]
         case "stale": offsets = Array(2...15)
         case "today-brief": offsets = Array(0...15)
         case "today-brief-partial": offsets = Array((metric == .hrv ? 1 : 0)...15)

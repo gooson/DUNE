@@ -14,6 +14,27 @@ struct NotificationRoute: Codable, Sendable, Hashable {
 
     let destination: Destination
     let workoutID: String?
+    let badgeAwards: [WorkoutBadgeAward]?
+
+    private enum CodingKeys: String, CodingKey {
+        case destination, workoutID, badgeAwards
+    }
+
+    init(destination: Destination, workoutID: String?, badgeAwards: [WorkoutBadgeAward]? = nil) {
+        self.destination = destination
+        self.workoutID = workoutID
+        let validAwards = badgeAwards?.filter(\.hasValidDisplayValue)
+        self.badgeAwards = validAwards?.isEmpty == false ? validAwards : nil
+    }
+
+    init(from decoder: any Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        let destination = try values.decode(Destination.self, forKey: .destination)
+        let workoutID = try values.decodeIfPresent(String.self, forKey: .workoutID)
+        // A malformed or newer award must not discard the route or unrelated inbox items.
+        let awards = try? values.decodeIfPresent([WorkoutBadgeAward].self, forKey: .badgeAwards)
+        self.init(destination: destination, workoutID: workoutID, badgeAwards: awards)
+    }
 
     static func workoutDetail(workoutID: String) -> NotificationRoute? {
         guard !workoutID.isEmpty else { return nil }

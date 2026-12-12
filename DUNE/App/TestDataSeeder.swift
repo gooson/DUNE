@@ -75,6 +75,15 @@ enum TestDataSeeder {
             }
         }
 
+        if ProcessInfo.processInfo.arguments.contains("--ui-readiness-record-progress") {
+            seedSharedHealthSnapshot(into: context, snapshot: readinessRecordProgressSnapshot())
+            do {
+                try context.save()
+            } catch {
+                assertionFailure("Failed to save readiness record-progress fixture: \(error)")
+            }
+        }
+
         switch scenario {
         case .empty:
             return
@@ -85,15 +94,18 @@ enum TestDataSeeder {
             seedActivityExerciseFixtures(into: context)
             if usesWatchReflectionFixture { seedWatchReflectionFixture(into: context) }
             if ProcessInfo.processInfo.arguments.contains("--ui-cardio-detail-fixture") {
+                let stairFloorFixture = ProcessInfo.processInfo.arguments.contains("--ui-cardio-stair-floor-fixture")
                 let record = ExerciseRecord(
                     date: Date().addingTimeInterval(-600), exerciseType: "Cardio Detail Stairs",
-                    duration: 390, calories: 54, floorsAscended: 18, cardioMachineLevelAverage: 6.5,
+                    duration: 390, calories: 54, floorsAscended: stairFloorFixture ? nil : 18,
+                    cardioMachineLevelAverage: 6.5,
                     cardioMachineLevelMax: 8, cardioMachineLevelChanges: [
                         CardioMachineLevelChange(elapsedSeconds: 0, level: 5),
                         CardioMachineLevelChange(elapsedSeconds: 180, level: 8)
                     ].compactMap { $0 },
                     exerciseDefinitionID: "stair-climber"
                 )
+                if stairFloorFixture { record.stairFloorEstimate = 80 }
                 context.insert(record)
                 do {
                     try context.save()
@@ -116,8 +128,12 @@ enum TestDataSeeder {
             CloudSyncPreferenceStore.storageKey,
             NearbyWorkoutTransfer.preferenceKey,
             "hasRequestedHealthKitAuthorization",
+            WorkoutHealthAccessPreference.skippedOfferKey,
             "hasRequestedNotificationAuthorization",
             AppTheme.storageKey,
+            NightlyBedtimePlanPreferences.wakeKey,
+            NightlyBedtimePlanPreferences.sleepKey,
+            NightlyBedtimePlanPreferences.leadKey,
             SimulatorAdvancedMockDataModeStore.storageKey,
             SimulatorAdvancedMockDataModeStore.referenceDateStorageKey,
             "\(bundleID).notificationInbox.items",
@@ -204,6 +220,7 @@ enum TestDataSeeder {
                                                        exerciseDefinitionID: "barbell-bench-press", sets: [set])
             )
         }
+        let isGymKitWorkout = ProcessInfo.processInfo.arguments.contains("--ui-gymkit-workout-fixture")
         return WorkoutSummary(
             id: workoutID,
             type: "running",
@@ -213,6 +230,7 @@ enum TestDataSeeder {
             distance: 6_200,
             date: date,
             isFromThisApp: false,
+            isGymKitWorkout: isGymKitWorkout ? true : nil,
             heartRateAvg: 148,
             heartRateMax: 171,
             heartRateMin: 98,
@@ -222,7 +240,7 @@ enum TestDataSeeder {
             weatherTemperature: 18,
             weatherCondition: 1,
             weatherHumidity: 46,
-            isIndoor: false,
+            isIndoor: isGymKitWorkout,
             effortScore: 7.5,
             stepCount: 6_540,
             flightsClimbed: 9,
@@ -924,6 +942,15 @@ enum TestDataSeeder {
             payload: WorkoutLocationPayload(isIndoor: false, route: route)
         ))
 
+        // Mock HealthKit IDs are not UUIDs, so route queries cannot resolve them.
+        if ProcessInfo.processInfo.arguments.contains("--ui-edition-location") {
+            let park = WorkoutPlace(latitude: 37.5465, longitude: 127.0415, name: "서울숲", source: .manual)
+            context.insert(WorkoutLocationRecord(
+                healthKitWorkoutID: "mock-workout-running-tempo",
+                payload: WorkoutLocationPayload(isIndoor: false, route: route, place: park)
+            ))
+        }
+
         let elliptical = ExerciseRecord(
             date: now.addingTimeInterval(-3_600), exerciseType: "Atlas Indoor Cardio",
             duration: 1_200, calories: 180, exerciseDefinitionID: "elliptical"
@@ -984,8 +1011,8 @@ enum TestDataSeeder {
     }
 
     @MainActor
-    private static func seedSharedHealthSnapshot(into context: ModelContext) {
-        guard let snapshot = sharedHealthSnapshot(for: .defaultSeeded, fetchedAt: Date()) else { return }
+    private static func seedSharedHealthSnapshot(into context: ModelContext, snapshot: SharedHealthSnapshot? = nil) {
+        guard let snapshot = snapshot ?? sharedHealthSnapshot(for: .defaultSeeded, fetchedAt: Date()) else { return }
         let payload = HealthSnapshotMirrorMapper.makePayload(from: snapshot)
         guard let payloadJSON = try? HealthSnapshotMirrorMapper.encode(payload) else { return }
 
@@ -1194,6 +1221,43 @@ enum TestDataSeeder {
         ]
 
         if scenario == .notificationRoutingSeeded {
+            if ProcessInfo.processInfo.arguments.contains("--ui-notification-badge-reveal-fixture") {
+                // Use the production reward evaluator so the reveal snapshot and the
+                // Personal Records destination describe the same running workout.
+                let bundleID = Bundle.main.bundleIdentifier ?? "com.dailve"
+                UserDefaults.standard.removeObject(forKey: "\(bundleID).personalRecords.\(WorkoutActivityType.running.rawValue)")
+                let workout = WorkoutSummary(
+                    id: "ui-test-badge-reveal-running",
+                    type: "running",
+                    activityType: .running,
+                    duration: 1_128,
+                    calories: nil,
+                    distance: 4_000,
+                    date: referenceDate,
+                    isFromThisApp: false,
+                    averagePace: 282
+                )
+                let newPRTypes = PersonalRecordStore.shared.updateIfNewRecords(workout)
+                let outcome = PersonalRecordStore.shared.evaluateReward(for: workout, newPRTypes: newPRTypes)
+                if let event = outcome.representativeEvent,
+                   let badgeInsight = EvaluateHealthInsightUseCase.evaluateWorkoutReward(
+                       activityName: workout.activityType.typeName,
+                       representativeEvent: event,
+                       unlockedBadges: outcome.unlockedBadges
+                   ) {
+                    insights.insert(badgeInsight, at: 0)
+                }
+                insights.append(
+                    HealthInsight(
+                        type: .workoutPR,
+                        title: "Legacy Personal Records Fixture",
+                        body: "Open the existing Personal Records destination.",
+                        severity: .celebration,
+                        date: referenceDate.addingTimeInterval(-1),
+                        route: .activityPersonalRecords
+                    )
+                )
+            }
             if ProcessInfo.processInfo.arguments.contains("--ui-design-map-notification-details") {
                 insights.insert(contentsOf: [
                     HealthInsight(
@@ -1284,6 +1348,28 @@ enum TestDataSeeder {
             at: 1
         )
         return insights
+    }
+
+    private static func readinessRecordProgressSnapshot() -> SharedHealthSnapshot {
+        let now = Date()
+        let calendar = Calendar.current
+        let days = (0..<5).compactMap { calendar.date(byAdding: .day, value: -$0, to: now) }
+        return SharedHealthSnapshot(
+            hrvSamples: days.prefix(3).map { HRVSample(value: 54, date: $0) },
+            todayRHR: 60,
+            yesterdayRHR: 60,
+            latestRHR: nil,
+            rhrCollection: days.map { (date: $0, min: 59, max: 61, average: 60) },
+            todaySleepStages: [],
+            yesterdaySleepStages: [],
+            latestSleepStages: nil,
+            sleepDailyDurations: [],
+            conditionScore: nil,
+            baselineStatus: nil,
+            recentConditionScores: [],
+            failedSources: [],
+            fetchedAt: now
+        )
     }
 
     private static func makeSharedHealthSnapshot(fetchedAt: Date) -> SharedHealthSnapshot {

@@ -1,5 +1,40 @@
 import Foundation
 
+/// Transient running feedback for the phone currently playing audio into headphones.
+struct WatchRunningVoiceCue: Codable, Sendable {
+    static let messageKey = "runningVoiceCue"
+    static let cancelKey = "cancelRunningVoiceCue"
+    static let acceptedKey = "runningVoiceCueAccepted"
+    static let lifetime: TimeInterval = 4
+    private static let clockSkewAllowance: TimeInterval = 1
+    static let cancellationLifetime = lifetime + clockSkewAllowance
+
+    let id: UUID
+    let text: String
+    let language: String
+    let volume: Float
+    let sentAt: Date
+
+    func canPlay(at now: Date) -> Bool {
+        let age = now.timeIntervalSince(sentAt)
+        return (-Self.clockSkewAllowance...Self.lifetime).contains(age) && !text.isEmpty && text.utf8.count <= 512
+            && ["en-US", "ko-KR", "ja-JP"].contains(language) && volume > 0 && volume <= 1
+    }
+}
+
+struct WatchRunningVoiceCancellations {
+    private var expirations: [UUID: Date] = [:]
+
+    mutating func record(_ id: UUID, at now: Date) {
+        expirations = expirations.filter { $0.value > now }
+        expirations[id] = now.addingTimeInterval(WatchRunningVoiceCue.cancellationLifetime)
+    }
+
+    func contains(_ id: UUID, at now: Date) -> Bool {
+        expirations[id].map { $0 > now } ?? false
+    }
+}
+
 /// Workout state sent from iPhone to Watch for live session UI.
 struct WatchWorkoutState: Codable, Sendable {
     let exerciseName: String
@@ -85,6 +120,8 @@ struct WatchCardioDetails: Codable, Sendable {
     var place: WorkoutPlace?
     var treadmillIncline: TreadmillIncline? = nil
     var elevationGainMeters: Double? = nil
+    var stairFloorEstimate: Int? = nil
+    var stairFloorCorrection: StairMachineFloorCorrection? = nil
 }
 
 struct WatchSetData: Codable, Sendable {
@@ -365,4 +402,82 @@ struct WatchWorkoutTemplateInfo: Codable, Sendable {
     let name: String
     let entries: [TemplateEntry]
     let updatedAt: Date
+}
+
+enum IntakeConnectivityKey {
+    static let refresh = "intakeRefreshV1"
+    static let command = "intakeCommandV1"
+    static let receipt = "intakeReceiptV1"
+    static let snapshot = "intakeSnapshotV1"
+}
+
+struct IntakeCommand: Codable, Equatable, Sendable {
+    enum Action: String, Codable, Sendable { case create, delete }
+
+    var id = UUID()
+    let action: Action
+    let record: IntakeRecord
+}
+
+struct IntakeSnapshot: Codable, Equatable, Sendable {
+    let ledgerID: UUID
+    let revision: Int
+    let generatedAt: Date
+    let start: Date
+    let end: Date
+    let records: [IntakeRecord]
+    let goals: [IntakeGoalChange]
+
+    init(ledger: IntakeLedger, now: Date, calendar: Calendar = .current) {
+        ledgerID = ledger.id
+        revision = ledger.revision
+        generatedAt = now
+        let day = calendar.startOfDay(for: now)
+        let windowStart = calendar.date(byAdding: .day, value: -1, to: day) ?? day
+        let windowEnd = calendar.date(byAdding: .day, value: 1, to: day) ?? now
+        start = windowStart
+        end = windowEnd
+        records = ledger.records.values.filter { $0.consumedAt >= windowStart && $0.consumedAt < windowEnd }
+            .sorted { $0.id.uuidString < $1.id.uuidString }
+        let first = ledger.goalChanges.last(where: { $0.date < windowStart })
+        goals = (first.map { [$0] } ?? []) + ledger.goalChanges.filter { $0.date >= windowStart && $0.date < windowEnd }
+    }
+
+    func covers(_ day: Date, calendar: Calendar = .current) -> Bool {
+        let dayStart = calendar.startOfDay(for: day)
+        return dayStart >= start && dayStart < end
+    }
+}
+
+struct IntakeReceipt: Codable, Equatable, Sendable {
+    let commandID: UUID
+    let snapshot: IntakeSnapshot?
+}
+
+enum IntakeDelivery: Equatable, Sendable {
+    case waiting
+    case delivered
+    case failed
+    case review
+}
+
+extension IntakeLedger {
+    mutating func receive(_ command: IntakeCommand, now: Date) throws {
+        guard command.record.source == .watch else { throw IntakeError.invalidRecord }
+        guard !processedCommands.contains(command.id) else { return }
+        switch command.action {
+        case .create:
+            try command.record.validate(now: now, allowance: 300)
+            var record = command.record
+            record.inclusion = .included
+            record.reviewAgainst = nil
+            insert(record)
+        case .delete:
+            if let existing = records[command.record.id], existing.source != .watch {
+                throw IntakeError.invalidRecord
+            }
+            remove(id: command.record.id)
+        }
+        processedCommands.insert(command.id)
+    }
 }

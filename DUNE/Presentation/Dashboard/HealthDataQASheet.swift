@@ -2,6 +2,7 @@ import SwiftUI
 
 struct HealthDataQASheet: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var viewModel: HealthDataQAViewModel
     @FocusState private var isInputFocused: Bool
 
@@ -36,7 +37,7 @@ struct HealthDataQASheet: View {
                 }
             }
         }
-        .presentationDetents([.medium, .large])
+        .presentationDetents(dynamicTypeSize.isAccessibilitySize ? [.large] : [.medium, .large])
         .onDisappear {
             Task { await viewModel.resetConversation() }
         }

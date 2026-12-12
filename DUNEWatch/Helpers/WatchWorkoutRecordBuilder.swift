@@ -88,7 +88,8 @@ enum WatchWorkoutRecordBuilder {
                 floors: record.floorsAscended, averageLevel: record.cardioMachineLevelAverage,
                 maximumLevel: record.cardioMachineLevelMax, levelChanges: record.cardioMachineLevelChanges,
                 autoIntensity: record.autoIntensityRaw,
-                treadmillIncline: record.treadmillIncline, elevationGainMeters: record.elevationGainMeters
+                treadmillIncline: record.treadmillIncline, elevationGainMeters: record.elevationGainMeters,
+                stairFloorEstimate: record.stairFloorEstimate, stairFloorCorrection: record.stairFloorCorrection
             )
         }
         return update

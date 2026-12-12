@@ -518,6 +518,71 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
                       "Back returns to News in Notifications")
     }
 
+    func testManualFeaturedReleaseArtworkAndVideo() throws {
+        openSettingsForAudit()
+        openManualReleaseFromSettings()
+
+        let featureID = "redBreathTheme"
+        let featureRowID = AXID.whatsNewRow(featureID)
+        let feature = app.descendants(matching: .any)[featureRowID].firstMatch
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(featureRowID, maxSwipes: 12),
+                      "S05 featured release card stays reachable")
+        XCTAssertTrue(feature.isHittable, "S05 featured release card can be opened")
+        let captureDuo = ProcessInfo.processInfo.environment["DUNE_VISUAL_AUDIT_FOLD"] == "1"
+        if captureDuo {
+            VisualAudit.capture("FOLD:closed S05 featured release card")
+            VisualAudit.capture("FOLD:openFlat S05 featured release card")
+            // Audit the native display transition without a separate orientation change.
+        }
+        VisualAudit.capture("S05 featured release card")
+        feature.auditTap()
+
+        let detail = app.scrollViews["whatsnew-detail-\(featureID)"].firstMatch
+        XCTAssertTrue(detail.waitForExistence(timeout: 5), "S06 featured detail opens")
+        let heroID = AXID.whatsNewArtwork(featureID, style: "hero")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(heroID, maxSwipes: 8),
+                      "S06 first feature artwork remains reachable")
+        VisualAudit.capture("S06 featured artwork hero")
+        if captureDuo {
+            VisualAudit.capture("FOLD:closed S06 featured artwork hero")
+            guard detail.exists, app.buttons[heroID].firstMatch.isHittable else {
+                VisualAudit.capture("S06 refolded artwork not hittable")
+                XCTFail("The detail and artwork must remain visible and tappable when the cover display takes over")
+                return
+            }
+        }
+
+        app.buttons[heroID].firstMatch.auditTap()
+        let imageDone = app.buttons["whatsnew-image-done"].firstMatch
+        XCTAssertTrue(imageDone.waitForExistence(timeout: 5), "The original capture opens at full size")
+        imageDone.auditTap()
+        XCTAssertTrue(imageDone.waitForNonExistence(timeout: 5), "Done returns to the feature detail")
+
+        let stepTwoID = AXID.whatsNewArtwork(featureID, style: "step-2")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(stepTwoID, maxSwipes: 12),
+                      "S06 subsequent feature artwork stays reachable")
+        VisualAudit.capture("S06 featured artwork step 2")
+
+        let videoID = "whatsnew-video-\(featureID)"
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(videoID, maxSwipes: 12),
+                      "S06 video action stays reachable")
+        let video = app.buttons[videoID].firstMatch
+        XCTAssertTrue(video.isHittable, "S06 video action can be opened")
+        video.auditTap()
+
+        let done = app.buttons["whatsnew-video-done"].firstMatch
+        XCTAssertTrue(app.navigationBars["Feature video"].firstMatch.waitForExistence(timeout: 5),
+                      "S06 video opens in a native player")
+        XCTAssertTrue(done.waitForExistence(timeout: 5) && done.isHittable,
+                      "S06 native player keeps Done reachable")
+        VisualAudit.capture("S06 featured video player")
+        done.auditTap()
+        XCTAssertTrue(done.waitForNonExistence(timeout: 5),
+                      "Done dismisses the native player")
+        XCTAssertTrue(detail.waitForExistence(timeout: 5),
+                      "Dismissing the video returns to the feature detail")
+    }
+
 
 
     func testAutomaticReleaseDoneAtMaximumAccessibilitySize() throws {

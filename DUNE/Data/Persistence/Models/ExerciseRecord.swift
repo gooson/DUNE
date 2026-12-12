@@ -18,6 +18,9 @@ final class ExerciseRecord {
     var elevationGainMeters: Double?
     /// Floors ascended reported by motion sensors.
     var floorsAscended: Double?
+    /// Session estimate is independent of reported or manually confirmed floors.
+    var stairFloorEstimate: Int?
+    var stairFloorCorrectionData: Data?
     /// Average machine level for non-distance machine cardio sessions.
     var cardioMachineLevelAverage: Double?
     /// Max machine level reached during non-distance machine cardio sessions.
@@ -115,6 +118,16 @@ final class ExerciseRecord {
     }
 
     // MARK: - Computed Accessors
+
+    var stairFloorCorrection: StairMachineFloorCorrection? {
+        get {
+            guard let stairFloorCorrectionData else { return nil }
+            return try? JSONDecoder().decode(StairMachineFloorCorrection.self, from: stairFloorCorrectionData)
+        }
+        set {
+            stairFloorCorrectionData = newValue.flatMap { try? JSONEncoder().encode($0) }
+        }
+    }
 
     var cardioMachineLevelChanges: [CardioMachineLevelChange] {
         guard let cardioMachineLevelChangesData,

@@ -33,13 +33,16 @@ def sources():
 
 def catalog(index):
     rows = []
+    inline_ids = {entry[0] for entry in ACTIVITY_INLINE}
     for (group, definitions), prefix in zip(GROUPS.items(), PREFIXES):
-        for number, raw in enumerate(definitions, 1):
+        candidates = (f"{prefix}{number:02d}" for number in range(1, len(definitions) + len(inline_ids) + 1))
+        available_ids = (identifier for identifier in candidates if identifier not in inline_ids)
+        for identifier, raw in zip(available_ids, definitions):
             view_type, title, parent, kind, anatomy = raw.split("|")
             if view_type not in index:
                 raise ValueError(f"missing SwiftUI View: {view_type}")
             path, line = index[view_type]
-            rows.append(dict(id=f"{prefix}{number:02d}", group=group, title=title,
+            rows.append(dict(id=identifier, group=group, title=title,
                              parent=parent, kind=kind, anatomy=anatomy,
                              type=view_type, source=str(path), line=line))
     # A21 is a real inline sheet property, not a fabricated standalone View.
@@ -56,7 +59,8 @@ def catalog(index):
         row = dict(id=identifier, group="활동 · 분석", title=title, parent=parent,
                    kind=kind, anatomy=anatomy, type=f"RewardProgressSection.{property_name}",
                    source=str(path.relative_to(REPO)), line=body.count("\n", 0, matches[0].start()) + 1)
-        insertion = max(i for i, item in enumerate(rows) if item["group"] == row["group"]) + 1
+        activity_indices = [i for i, item in enumerate(rows) if item["group"] == row["group"]]
+        insertion = next((i for i in activity_indices if rows[i]["id"] > identifier), activity_indices[-1] + 1)
         rows.insert(insertion, row)
     for number, (group, title, filename, parent, kind, anatomy) in enumerate(INLINE, 1):
         matches = list((REPO / "DUNE/Presentation").rglob(filename))
@@ -94,6 +98,9 @@ def device_rule(device, row):
     kind = row["kind"]
     kinds = set(kind.split("/"))
     name = row["type"]
+    if name == "WorkoutBadgeRevealView":
+        return {"regular": "전체 화면 · 한 열", "ipad": "중앙 메달 · 가용 높이로 제한",
+                "duo": "접힘 한 열 → 펼침 크기 제한"}[device]
     if name == "WorkoutInsightsWindowView":
         return "별도 읽기 전용 창" if device == "ipad" else "운동 분석 시트로 대체"
     if kind == "launch":

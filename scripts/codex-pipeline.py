@@ -205,6 +205,7 @@ LOCK_SOURCE_PROFILES = {
     "45f78924052a24ed88bf50423262a5c49e3d8a02078f92a894aaf83fdbc7107e",  # iOS UI runner streaming log status
     "3b469a90c1f102b5463d55d6fa9508e4e9d48a76a61f813dbb611b0e5afb784e",  # iOS UI runner option values
     "24f80ed5489daa89bb7abd8b0a7c4f2f67aacaf259b89cbe32a4462f815784c7",  # simulator boot confirmation
+    "278af38d045b16bbd1185ec6ca4459c02f318c2a353ef2ef90c1718af39aab17",  # reviewed UI runner at 2b046fcc3 and deadline diagnostics at ba9cf213e
 }
 
 

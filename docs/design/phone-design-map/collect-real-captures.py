@@ -61,6 +61,7 @@ OVERLAY_HINTS = {
     "exercise-session-detail-scroll": "W27",
     "notification-message-detail-screen": "T12",
     "notification-destination-unavailable-screen": "T13",
+    "notification-badge-reveal-title": "T26",
     "activity-fatigue-info-sheet": "A14",
     "activity-muscle-detail-popover-sheet": "A13",
     "activity-fatigue-algorithm-sheet": "A15",
@@ -470,6 +471,13 @@ def render_portal() -> None:
                    if preview_image.exists() else '<div class="pending">캡처 대기</div>')
         entries.append(f'<a class="card" href="{device}/index.html">{preview}<div class="meta">'
                        f'<strong>{label}</strong><span>{count} / {applicable_count(ROWS, device)} 화면</span></div></a>')
+    badge_gallery = "badge-reveal-2026-12-12"
+    if (HERE / "actual" / badge_gallery / "index.html").is_file():
+        entries.append(
+            f'<a class="card" href="{badge_gallery}/index.html">'
+            f'<img src="{badge_gallery}/images/iphone.png" alt="T26 새 배지 획득 실제 캡처">'
+            '<div class="meta"><strong>T26 새 배지 획득</strong><span>배지 공개와 개인 기록 이동</span></div></a>'
+        )
     watch_index = HERE / "actual" / "watch" / "capture-index.json"
     watch_count = len(json.loads(watch_index.read_text()).get("captured", {})) if watch_index.exists() else 0
     watch_preview = "watch/images/S01.png" if (HERE / "actual" / "watch" / "images" / "S01.png").exists() else "../../watch-workout/watch-workout-design.png"
@@ -505,6 +513,18 @@ def render_portal() -> None:
     watch_incline_gallery = "watch-incline-compact-2026-12-01/index.html"
     watch_incline_link = (f'<p><a href="{watch_incline_gallery}">Watch 실내 달리기 경사도 · 40mm·46mm 실제 화면</a></p>'
                           if (HERE / "actual" / watch_incline_gallery).is_file() else '')
+    wellness_coverage_gallery = "wellness-record-coverage-2026-12-12/index.html"
+    wellness_coverage_link = (f'<p><a href="{wellness_coverage_gallery}">웰니스 기록 범위 · H01·H15·H16 실제 화면</a></p>'
+                              if (HERE / "actual" / wellness_coverage_gallery).is_file() else '')
+    body_age_beta_gallery = "wellness-body-age-beta-2026-12-13/index.html"
+    body_age_beta_link = (f'<p><a href="{body_age_beta_gallery}">신체 나이 Beta · H01·H15 개발 빌드 실제 화면</a></p>'
+                          if (HERE / "actual" / body_age_beta_gallery).is_file() else '')
+    stair_floor_gallery = "stair-floors-2026-12-12/index.html"
+    stair_floor_link = (f'<p><a href="{stair_floor_gallery}">천국의 계단 · 추정과 계기판 층수 실제 화면</a></p>'
+                        if (HERE / "actual" / stair_floor_gallery).is_file() else '')
+    whats_new_gallery = "whats-new-visual-2026-12-12/index.html"
+    whats_new_link = (f'<p><a href="{whats_new_gallery}">S05·S06 캡처 중심 새 소식 · 실제 화면과 Duo 검증 범위</a></p>'
+                      if (HERE / "actual" / whats_new_gallery).is_file() else '')
     watch_face_gallery = "watch-face-complication/index.html"
     watch_face_link = (f'<p><a href="{watch_face_gallery}">DUNE 워치 페이스 바로가기 실제 화면</a></p>'
                        if (HERE / "actual" / watch_face_gallery).is_file() else '')
@@ -517,7 +537,8 @@ def render_portal() -> None:
             '.card img,.pending{display:block;width:100%;height:400px;object-fit:contain;image-orientation:from-image;background:#0b1112}'
             '.pending{display:grid;place-items:center;color:#91a09d}.meta{display:flex;justify-content:space-between;gap:12px;padding:16px}'
             '.meta span{color:#c9ad8e}</style><main><h1>DUNE · 전체 디자인맵</h1>'
-            '<p><a href="release-0.9.0/index.html">0.9.0 · 새 소식과 공지 상세</a></p>'
+            + whats_new_link
+            + '<p><a href="release-0.9.0/index.html">0.9.0 · 새 소식과 공지 상세</a></p>'
             '<p>iPhone·iPad·Duo의 현재 앱 실제 화면과 Watch 운동 재작업 결과를 한곳에서 확인합니다.</p>'
             '<p><a href="app-icon-2026-11-16/index.html" style="color:#e8bf94">82·71·87 앱 아이콘 선택 · P04·테마 자동색 · 시작 화면 실제 캡처 →</a></p>'
             '<p><a href="../../full-redesign-map/review/daily-summary-reading-2026-10-27/index.html" style="color:#e8bf94">오늘의 요약 · 핵심 먼저 · 관련 기기 통과·새 실제 화면25장 →</a></p>'
@@ -535,7 +556,8 @@ def render_portal() -> None:
             '<p><a href="../../full-redesign-map/review/hero-dark-surface-contrast-2026-10-19/index.html" style="color:#e8bf94">SAKURA·CONTOUR·WATER LILIES Today 카드 대비 수정 후 실제 캡처 →</a></p>'
             '<p><a href="../../full-redesign-map/review/duo-four-tab-hero-rings-2026-10-22/index.html" style="color:#e8bf94">전용 Duo 접힘·펼침 4탭 링 최신 실제 화면 16장 →</a></p>'
             '<p><a href="../../full-redesign-map/review/life-hero-narrative-2026-10-22/index.html" style="color:#e8bf94">Life 히어로 정보 중복 해소 후 5개 기기 조건·큰 글씨 실제 화면 15장 →</a></p>'
-            + watch_face_link + watch_incline_link + treadmill_link + artist_link + pending_html + '<div class="grid">' + ''.join(entries) + '</div></main></html>')
+            + wellness_coverage_link + body_age_beta_link + stair_floor_link + watch_face_link + watch_incline_link + treadmill_link + artist_link + pending_html
+            + '<div class="grid">' + ''.join(entries) + '</div></main></html>')
     (HERE / "actual" / "index.html").write_text(html)
     render_watch_gallery()
     render_comparison()

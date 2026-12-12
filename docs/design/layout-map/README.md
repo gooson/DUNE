@@ -7,6 +7,25 @@ status: in-progress
 
 # DUNE 레이아웃 맵
 
+A01·A22·A23 [오늘 운동량](today-workout-load.md)은 Activity 요약과 범위 근거, 운동별 기여의 상태와 화면 이동을 정한다.
+
+<a id="red-breath"></a>
+
+2026-12-12 [붉은 호흡의 iPhone 네 탭](../theme-map/themes/red-breath-direction.html)은 고유 원화와 반복 모션을 사용한다. 그림의 핵심을 제목 오른쪽에 두고 하단을 본문 배경색으로 연결한다. 제목·점수·그래프는 같은 위치에서 읽을 수 있다.
+
+| 탭 | 원화 | 움직임 |
+|---|---|---|
+| Today · T03 | 나만의 결승선 | 리본의 색이 대각선으로 이동 |
+| Activity · A01 | 벽을 들어 올리다 | 바벨 원판 중심에서 주홍빛이 퍼짐 |
+| Wellness · H01 | 벽을 치료하는 날 | 밴드의 주홍빛이 천천히 짙어졌다 옅어짐 |
+| Life · L01 | 다음 칸을 그리다 | 마지막 계단에 주홍색이 차올랐다 돌아옴 |
+
+선택한 탭에서 계속 왕복하고 동작 줄이기에서는 완성된 원화를 정지 상태로 보여준다. 라이트·다크와 좁은 화면에 같은 정보 배치를 쓴다. 위 동작은 브라우저 시안 범위다.
+
+2026-12-12 [붉은 호흡 · 위젯과 Apple Watch](red-breath-widgets-watch.md)에 정지 원화의 위치와 건강·운동 정보의 대비 기준을 정리했다.
+
+2026-12-06 [최근 추가 화면 12종 재설계](recent-screen-redesign.md)는 Today·Wellness 섹션과 운동·습관의 상세 상태를 다시 배치한다.
+
 2026-12-01 [두 항해 테마의 원화·정보 배치 기준](maritime-theme-editions.md)을 추가했다. 붉은 항적과 정적을 가르는 손의 제목 뒤 초점, 건강 정보 의미색, 단발 움직임과 정지 상태, 기기별 크롭을 정한다. 기존 아홉 테마의 배치 기록은 당시 기준으로 아래에 보존한다. 실제 캡처는 별도 등록 전까지 미완료다.
 
 2026-11-19 아홉 테마에서 T03·A01·H01·L01의 그림은 화면 제목 뒤에 놓인다. 점수와 그래프는 카드의 전체 내용 폭을 사용한다. 컨디션 T04, 운동 준비도 A02, 가져온 운동 기록 W28, 웰니스 점수 H02, 관측 수면 T06, 습관 주간 보고서 L08도 같은 위계와 짧은 그림 배경을 따른다. [네 탭과 공통 상세 시안](../theme-map/themes/artist-editions.html) · [앱 적용 맵](../theme-map/app-contract.md)
@@ -112,9 +131,10 @@ Life의 링 옆에는 현재 진행 상태를 설명하는 문장을 둔다. 히
 | WLA01 Watch 운동 Live Activity | [Watch 운동 Live Activity 맵](watch-workout-live-activity.md) |
 | W25·W27·Watch F07 머신 유산소 레벨 변화 | [머신 유산소 레벨 기록 맵](cardio-level-history.html) |
 | Watch C10·F07 · iPhone W25·W27·W28 운동 지표 기록 | [층수와 종목별 지표 배치](workout-metric-recording-proposal.md) · [상태별 시안](../theme-map/themes/dune-workout-metric-recording.html) |
-| W23·W24·W28 · Watch C10 운동 기구 연결 | [GymKit과 Bluetooth 배치](gym-equipment-proposal.md) · [조작 시안](../theme-map/themes/dune-gym-equipment.html) |
 
 새 화면 맵에는 화면 ID, 대상 기기·상태, 정보 순서, 행동 경로, 빈 상태와 접근성 전환을 명시한다.
+
+운동 메뉴의 [GymKit 안내와 W28 운동 출처](gym-equipment-proposal.md)는 iPhone·Watch의 근접 감지 절차와 저장된 운동 출처 표시를 설명한다.
 
 ## 세 맵의 역할
 
@@ -255,7 +275,7 @@ H05 구현 검증: iPhone·iPad·Duo 접힘·펼침의 기존 검사 5건과 실
 
 2026-11-06 [Watch 러닝 거리·시간·현재 존 시안](watch-running-zone-proposal.md)을 추가했다. [V1/V2 비교](../theme-map/themes/dune-watch-running-zone.html)는 V2 승인된 브라우저 제안이며 Watch 앱 실제 캡처가 아니다.
 
-2026-12-12 [Watch 세트 휴식 시간 조절](watch-rest-adjustment-proposal.md)은 S09의 `+30초`를 길게 눌러 10초 조절을 열거나 `−10초`·`+10초`를 상시 표시하는 두 배치를 제안한다. [체험 시안](../theme-map/themes/dune-watch-rest-adjustment.html)에서 40mm·46mm를 비교한다.
+2026-12-12 [Watch 세트 휴식 시간 조절](watch-rest-adjustment-proposal.md)은 사용자가 선택한 길게 누르기 방식과 10초 버튼 상시 표시 방식을 함께 보존한다.
 
 2026-11-06 L07: [실제 선택 화면·출처](../full-redesign-map/review/l07-habit-heatmap-2026-11-06/index.html). 관련 메서드·기기 범위다.
 
@@ -371,3 +391,5 @@ H05 구현 검증: iPhone·iPad·Duo 접힘·펼침의 기존 검사 5건과 실
 2026-11-03 6차 교정: 사용자가 말한 투톤은 같은 골드의 명도차로 한정하는 뜻이 아니라 서로 다른 컬러도 사용 가능하다는 뜻이다. 같은9개86·87·84·81·82·80·75·74·71을 골드×시안 조합104–112로 다시 비교한다. 이전95–103은 assistant의 명도차 해석 실험으로 구분해 보존한다. 전용 브랜치는 `codex/dune-icon-two-tone-study`이며 최종 팔레트 승인·앱 적용은 아니다.
 
 2026-11-16 [아이콘 설정·시작 화면 배치](../layout-map/app-icon-settings.md): 사용자 선택82·71·87, 기본82/P04와 나머지테마 자동색을 네이티브에 연결한다. 기존 웹 시안·112개 이력은 보존하고 실제 기기 캡처 검증을 별도 기록한다.
+
+2026-12-13 [H17·H18 지난밤 수면과 오늘 밤 계획](night-sleep-flow-h17-h18.md)은 Wellness 진입, 시간축, 알림과 편집 상태의 배치 기준을 정한다.

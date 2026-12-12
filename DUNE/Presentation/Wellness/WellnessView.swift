@@ -10,14 +10,18 @@ struct WellnessView: View {
     @State private var isShowingRealtimePosture = false
     @State private var lastHandledWeightEntrySignal = 0
     @State private var vitalSourceRefreshGeneration = 0
+    @State private var bodyAgeSession = WellnessBodyAgeSession()
     @Environment(\.modelContext) private var modelContext
     @Environment(\.appTheme) private var theme
+    @Environment(\.artistTabPlaybackVisible) private var artistTabPlaybackVisible
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private let scrollToTopSignal: Int
     private let openWeightEntrySignal: Int
+    private let loadRecordCoverage: @Sendable () async throws -> WellnessRecordCoverage
+    private let bodyAgeResearch: WellnessBodyAgeResearchAccess?
 
     private enum ScrollAnchor: Hashable {
         case top
@@ -33,13 +37,17 @@ struct WellnessView: View {
         scoreRefreshService: ScoreRefreshService? = nil,
         scrollToTopSignal: Int = 0,
         refreshSignal: Int = 0,
-        openWeightEntrySignal: Int = 0
+        openWeightEntrySignal: Int = 0,
+        loadRecordCoverage: @escaping @Sendable () async throws -> WellnessRecordCoverage,
+        bodyAgeResearch: WellnessBodyAgeResearchAccess? = nil
     ) {
         _viewModel = State(initialValue: WellnessViewModel(sharedHealthDataService: sharedHealthDataService, scoreRefreshService: scoreRefreshService))
         self.scrollToTopSignal = scrollToTopSignal
         self.refreshSignal = refreshSignal
         self.openWeightEntrySignal = openWeightEntrySignal
         self.scoreRefreshService = scoreRefreshService
+        self.loadRecordCoverage = loadRecordCoverage
+        self.bodyAgeResearch = bodyAgeResearch
     }
 
     private var comparisonMetrics: [HealthMetric] {
@@ -49,6 +57,10 @@ struct WellnessView: View {
 
     private var hasSummaryData: Bool {
         viewModel.wellnessScore != nil || !viewModel.physicalCards.isEmpty || !viewModel.activeCards.isEmpty
+    }
+
+    private var recentSleepForNightPlan: [SleepDailySample] {
+        NightSleepFlowFixture.recentSleep ?? viewModel.sleepDetailTrend
     }
 
     private var sleepMetric: HealthMetric? {
@@ -94,19 +106,21 @@ struct WellnessView: View {
                             .reportTabHeroFrame()
                             .staggeredAppear(index: 0)
 
-                            flowPair {
-                                WellnessSleepSummaryCard(
-                                    sleepTrend: viewModel.sleepDetailTrend,
-                                    sleepMetric: sleepMetric
-                                )
-                            } trailing: {
-                                WellnessSleepPredictionCard(prediction: viewModel.sleepPrediction)
-                            }
+                            WellnessSleepPredictionCard(prediction: viewModel.sleepPrediction)
                         }
 
                         WellnessVitalSourceSummary(
                             refreshSignal: refreshSignal,
                             refreshGeneration: vitalSourceRefreshGeneration
+                        )
+
+                        if !viewModel.isMirroredReadOnlyMode {
+                            recordCoverageLink
+                        }
+
+                        WellnessSleepSummaryCard(
+                            sleepTrend: recentSleepForNightPlan,
+                            sleepMetric: sleepMetric
                         )
 
                         // Independent local records remain available without HealthKit metrics.
@@ -166,8 +180,16 @@ struct WellnessView: View {
                 }
             }
         }
+        .task(id: refreshSignal) {
+            guard let bodyAgeResearch else { return }
+            await bodyAgeSession.refresh(bodyAgeResearch.load)
+        }
         .backgroundPreferenceValue(TabHeroFramePreferenceKey.self) { heroFrame in
             TabWaveBackground()
+                .environment(\.artistTabPlaybackVisible, artistTabPlaybackVisible
+                    && !isShowingComparison && !bodyViewModel.isShowingAddSheet && !bodyViewModel.isShowingEditSheet
+                    && !injuryViewModel.isShowingAddSheet && !injuryViewModel.isShowingEditSheet
+                    && !isShowingPostureCapture && !isShowingRealtimePosture)
                 .environment(\.tabHeroStartLineInset, heroFrame.map(TabHeroStartLine.inset(for:)))
         }
         .sheet(isPresented: $isShowingComparison) {
@@ -371,6 +393,12 @@ struct WellnessView: View {
                 .englishNavigationTitle("Wellness Score")
             }
         }
+        .navigationDestination(for: NightSleepDestination.self) { destination in
+            switch destination {
+            case .detail: NightSleepDetailView(recentSleep: recentSleepForNightPlan)
+            case .plan: NightlyBedtimePlanView(recentSleep: recentSleepForNightPlan)
+            }
+        }
         .navigationDestination(for: SleepPredictionDestination.self) { _ in
             if let prediction = viewModel.sleepPrediction {
                 SleepPredictionDetailView(prediction: prediction)
@@ -394,6 +422,47 @@ struct WellnessView: View {
             openWeightEntryIfNeeded(signal)
         }
         .englishNavigationTitle("Wellness")
+    }
+
+    private var recordCoverageLink: some View {
+        NavigationLink {
+            WellnessRecordCoverageView(
+                loadCoverage: loadRecordCoverage, bodyAgeSession: bodyAgeSession, bodyAgeResearch: bodyAgeResearch
+            )
+        } label: {
+            if bodyAgeResearch != nil {
+                HeroCard(tintColor: DS.Color.body) {
+                    HStack(spacing: DS.Spacing.md) {
+                        WellnessBodyAgeSummary(result: bodyAgeSession.result, placement: .entry)
+                        recordCoverageChevron
+                    }
+                    .contentShape(Rectangle())
+                }
+            } else {
+                StandardCard {
+                    HStack(spacing: DS.Spacing.md) {
+                        Image(systemName: "calendar")
+                            .foregroundStyle(DS.Color.sleep)
+                            .accessibilityHidden(true)
+                        Text("Record Coverage")
+                            .font(.subheadline.weight(.semibold))
+                        Spacer(minLength: 0)
+                        recordCoverageChevron
+                    }
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+                }
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("wellness-record-coverage-link")
+    }
+
+    private var recordCoverageChevron: some View {
+        Image(systemName: "chevron.right")
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(.secondary)
+            .accessibilityHidden(true)
     }
 
     // MARK: - Helpers
@@ -847,7 +916,7 @@ private struct PostureRecordLookupView: View {
 
 #Preview {
     NavigationStack {
-        WellnessView()
+        WellnessView { .init(window: .init(now: .now), histories: [:]) }
     }
     .modelContainer(for: [BodyCompositionRecord.self, InjuryRecord.self], inMemory: true)
 }

@@ -31,6 +31,7 @@ GROUPS = {
         "TodayPlannedWorkoutsView|예정 운동|Today 브리핑/측정 근거|push|날짜/저장된 준비도/루틴·템플릿 처방",
         "TodayTimelineView|하루 타임라인|하루 기록 카드|push|선택 날짜/시간순 기록/시각 없는 계획과 합계/건강 조회 상태",
         "TodayTimelineRecordView|하루 기록 원본|타임라인 행|push|수면 구간/습관 기록/계획 상세",
+        "WorkoutBadgeRevealView|새 배지 획득|알림함·시스템 배지 알림|cover|획득 배지/기록값/개인 기록/다시 보기",
     ],
     "활동 · 분석": [
         "ActivityView|활동|탭|root|준비도/회복 지도/운동 기록",
@@ -53,6 +54,8 @@ GROUPS = {
         "ConsistencyInfoSheet|일관성 설명|활동 카드|sheet|기준/집계/설명",
         "ExerciseMixInfoSheet|운동 구성 설명|활동 카드|sheet|분류/집계/설명",
         "RecommendationEquipmentSheet|추천 장비 정보|추천 운동|sheet|장비/대체/확인",
+        "DailyWorkoutLoadEvidenceView|권장 운동량 범위|활동 오늘 운동량|push|개인 기준선/준비도/수면/기록 대기",
+        "DailyWorkoutLoadContributionsView|운동별 기여|활동 오늘 운동량·권장 범위|push|운동 시각/활동 시간/강도 출처/기여 점수",
     ],
     "운동 · 계획 · 기록": [
         "ExerciseView|운동 목록|활동 최근 운동|push|운동 목록/검색/시작",
@@ -101,6 +104,11 @@ GROUPS = {
         "SleepDebtInfoSheet|수면 부족 설명|수면 카드|sheet|부족 시간/기준/설명",
         "WASOInfoSheet|중간 각성 설명|수면 상세|sheet|각성/기준/설명",
         "HeartRateRecoveryInfoSheet|심박 회복 설명|운동·웰니스 지표|sheet|심박 변화/기준/설명",
+        "WellnessRecordCoverageView|웰니스 기록 범위|측정 기록 아래|push|28일 수면 기록/지표별 일수",
+        "WellnessRecordCoverageDetail|지표 측정 내역|H15 지표 행|push|측정 날짜/값/출처",
+        "NightSleepDetailView|지난밤 수면|H01 최근 수면|push|수면 시간/단계 타임라인/선택 구간",
+        "NightlyBedtimePlanView|오늘 밤 계획|H01 최근 수면·H17|push|수면 목표/일정/준비 알림",
+        "NightlyBedtimeEditor|취침 계획 편집|H18 계획 변경|sheet|기상 목표/미리 알림 간격/저장",
     ],
     "자세 · 촬영": [
         "PostureCaptureView|자세 촬영|웰니스·자세 이력|cover|촬영 안내/전면·측면/결과",

@@ -93,7 +93,10 @@ struct HealthKitWorkoutDetailView: View {
                         duration: workout.duration, pace: workout.averagePace, speed: workout.averageSpeed,
                         elevation: (record?.treadmillIncline ?? workout.treadmillIncline) == nil
                             ? workout.elevationAscended : nil,
-                        floors: record?.floorsAscended ?? workout.flightsClimbed,
+                        floors: workout.activityType == .stairClimbing
+                            ? StairMachineFloorCount.validMeasurement(workout.flightsClimbed) ?? record?.floorsAscended
+                            : record?.floorsAscended ?? workout.flightsClimbed,
+                        isStairMachine: workout.activityType == .stairClimbing,
                         heartRateAverage: viewModel.heartRateAverage(for: workout),
                         heartRateSamples: viewModel.heartRateSummary?.samples ?? [], route: cardioRoute, viewportWidth: width
                     ) {
@@ -106,6 +109,12 @@ struct HealthKitWorkoutDetailView: View {
                             id: workout.id, activityType: workout.activityType, date: workout.date,
                             duration: workout.duration, distanceMeters: workout.distance,
                             isIndoor: workout.isIndoor
+                        ),
+                        shareMetrics: CardioShareMetrics(
+                            pace: workout.averagePace, heartRate: viewModel.heartRateAverage(for: workout),
+                            weather: CardioShareMetrics.recordedWeather(
+                                temperature: workout.weatherTemperature, condition: workout.weatherCondition
+                            )
                         ),
                         localRecordID: record?.id ?? workout.strengthArchive?.recordID,
                         healthKitWorkoutID: workout.id,
@@ -205,6 +214,13 @@ struct HealthKitWorkoutDetailView: View {
                     Text(workout.date, style: .time)
                         .font(.caption)
                         .foregroundStyle(DS.Color.textSecondary)
+
+                    if workout.isGymKitWorkout == true {
+                        Label("GymKit Workout", systemImage: "checkmark.circle")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(DS.Color.textSecondary)
+                            .accessibilityIdentifier("workout-detail-gymkit-source")
+                    }
                 }
 
                 if !dynamicTypeSize.isAccessibilitySize { Spacer() }

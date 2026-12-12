@@ -47,6 +47,7 @@ actor HealthKitManager: HealthKitManaging {
         HKQuantityType(.restingHeartRate),
         HKQuantityType(.heartRate),
         HKQuantityType(.stepCount),
+        HKQuantityType(.flightsClimbed),
         HKCategoryType(.sleepAnalysis),
         HKQuantityType(.activeEnergyBurned),
         HKQuantityType(.distanceWalkingRunning),
@@ -77,16 +78,33 @@ actor HealthKitManager: HealthKitManaging {
         HKHealthStore.isHealthDataAvailable()
     }
 
+    private let standardShareTypes: Set<HKSampleType> = [
+        HKQuantityType(.activeEnergyBurned),
+        HKQuantityType(.distanceWalkingRunning),
+        HKQuantityType.workoutType(),
+        HKSeriesType.workoutRoute(),
+        HKCategoryType(.mindfulSession),
+    ]
+
+    private var standardReadTypes: Set<HKObjectType> {
+        readTypes.union([HKObjectType.workoutType()])
+    }
+
     func requestAuthorization() async throws {
-        try await requestAuthorization(
-            toShare: [
-                HKQuantityType(.activeEnergyBurned),
-                HKQuantityType(.distanceWalkingRunning),
-                HKQuantityType.workoutType(),
-                HKSeriesType.workoutRoute(),
-                HKCategoryType(.mindfulSession),
-            ]
-        )
+        try await requestAuthorization(toShare: standardShareTypes)
+    }
+
+    func requestWorkoutContextAuthorization() async throws -> Bool {
+        try await requestAuthorization(toShare: standardShareTypes, refreshAccessWindow: false)
+        return store.authorizationStatus(for: .workoutType()) == .sharingAuthorized
+    }
+
+    func needsAuthorizationRequest() async throws -> Bool {
+        guard isAvailable else { return false }
+        return try await store.statusForAuthorizationRequest(
+            toShare: standardShareTypes,
+            read: standardReadTypes
+        ) == .shouldRequest
     }
 
     func requestBodyCompositionWriteAuthorization() async throws {
@@ -99,7 +117,10 @@ actor HealthKitManager: HealthKitManaging {
         )
     }
 
-    private func requestAuthorization(toShare shareTypes: Set<HKSampleType>) async throws {
+    private func requestAuthorization(
+        toShare shareTypes: Set<HKSampleType>,
+        refreshAccessWindow: Bool = true
+    ) async throws {
         guard isAvailable else {
             logger.error("HealthKit not available on this device")
             throw HealthKitError.notAvailable
@@ -107,9 +128,9 @@ actor HealthKitManager: HealthKitManaging {
         do {
             try await store.requestAuthorization(
                 toShare: shareTypes,
-                read: readTypes.union([HKObjectType.workoutType()])
+                read: standardReadTypes
             )
-            _ = await refreshLimitedReadAccessWindow()
+            if refreshAccessWindow { _ = await refreshLimitedReadAccessWindow() }
             logger.info("HealthKit authorization requested successfully")
         } catch {
             logger.error("HealthKit authorization failed: \(error.localizedDescription)")
@@ -252,6 +273,11 @@ actor HealthKitManager: HealthKitManaging {
         return accessWindow.limitedStartDate(for: type.identifier)
     }
 
+    func currentLimitedWorkoutReadStartDate() async throws -> Date? {
+        let type = HKObjectType.workoutType()
+        return try await store.earliestAuthorizedSampleDate(for: [type])[type]
+    }
+
     func pointSampleQueryStart(for type: HKObjectType, intendedStart: Date) -> Date {
         accessWindow.pointSampleQueryStart(for: type.identifier, intendedStart: intendedStart)
     }
@@ -382,3 +408,50 @@ enum HealthKitError: Error, LocalizedError {
         }
     }
 }
+
+#if DEBUG
+extension HealthKitManager {
+    func requestBodyAgeBirthDateAccess() async throws {
+        guard isAvailable else { throw HealthKitError.notAvailable }
+        try await store.requestAuthorization(toShare: [], read: [HKCharacteristicType(.dateOfBirth)])
+    }
+
+    func bodyAgeBirthDate() -> DateComponents? {
+        guard isAvailable else { return nil }
+        return try? store.dateOfBirthComponents()
+    }
+
+    func bodyAgeWatchHeartRateHours(start: Date, end: Date, calendar: Calendar) async throws -> [Date: Int] {
+        let heartRate = HKQuantityType(.heartRate)
+        try ensureNotDenied(for: heartRate)
+        let dates = HKQuery.predicateForSamples(withStart: start, end: end, options: .strictStartDate)
+        let bpmUnit = HKUnit.count().unitDivided(by: .minute())
+        var anchor: HKQueryAnchor?
+        var hours: [Date: Set<Date>] = [:]
+
+        for _ in 0..<128 {
+            try Task.checkCancellation()
+            let query = HKAnchoredObjectQueryDescriptor(
+                predicates: [.quantitySample(type: heartRate, predicate: dates)], anchor: anchor, limit: 512
+            )
+            let page = try await query.result(for: store)
+            for sample in page.addedSamples where sample.startDate >= start && sample.startDate < end {
+                guard HeartRateQueryService.isWatchSource(
+                    productType: sample.sourceRevision.productType,
+                    bundleIdentifier: sample.sourceRevision.source.bundleIdentifier
+                ), HeartRateQueryService.validatedSample(
+                    bpm: sample.quantity.doubleValue(for: bpmUnit), date: sample.startDate
+                ) != nil,
+                   let hour = calendar.dateInterval(of: .hour, for: sample.startDate)?.start
+                else { continue }
+                hours[calendar.startOfDay(for: sample.startDate), default: []].insert(hour)
+            }
+            if page.addedSamples.isEmpty && page.deletedObjects.isEmpty { return hours.mapValues(\.count) }
+            anchor = page.newAnchor
+        }
+        throw BodyAgeReadError.pageLimitReached
+    }
+
+    private enum BodyAgeReadError: Error { case pageLimitReached }
+}
+#endif

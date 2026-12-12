@@ -17,13 +17,38 @@ struct WorkoutMenuView: View {
     }
 
     var body: some View {
-        List {
-            Section {
+        ScrollView {
+            VStack(alignment: .leading, spacing: DS.Spacing.md) {
                 NavigationLink {
                     todayPlan
                 } label: {
-                    Label("Today's Plan", systemImage: "calendar.day.timeline.left")
+                    HeroCard(tintColor: DS.Color.activity) {
+                        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                            Label("Today's Plan", systemImage: "calendar.day.timeline.left")
+                                .font(.title3.weight(.bold))
+                            if planStore.plan.isRestDay(on: .now) {
+                                Label("This is a planned rest day.", systemImage: "moon.zzz")
+                                    .font(.subheadline)
+                            } else if todayEntries.isEmpty {
+                                Text("No workout planned yet.")
+                                    .font(.subheadline)
+                            } else {
+                                ForEach(todayEntries.prefix(2)) { entry in
+                                    Text(entry.routine?.title ?? templates.first(where: { $0.id == entry.templateID })?.name
+                                         ?? String(localized: "Template unavailable"))
+                                        .font(.subheadline.weight(.medium))
+                                        .lineLimit(1)
+                                }
+                            }
+                            Image(systemName: "arrow.up.right")
+                                .frame(maxWidth: .infinity, alignment: .trailing)
+                                .accessibilityHidden(true)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
                 .accessibilityIdentifier("workout-menu-today")
 
                 NavigationLink {
@@ -35,27 +60,85 @@ struct WorkoutMenuView: View {
                         onStartTemplate(template, entryID)
                     })
                 } label: {
-                    Label("Weekly Workout Plan", systemImage: "calendar")
+                    menuCard("Weekly Workout Plan", systemImage: "calendar")
                 }
+                .buttonStyle(.plain)
                 .accessibilityIdentifier("workout-menu-week")
 
                 NavigationLink {
                     timeFinder
                 } label: {
-                    Label("Find by Time", systemImage: "clock")
+                    menuCard("Find by Time", systemImage: "clock")
                 }
+                .buttonStyle(.plain)
                 .accessibilityIdentifier("workout-menu-time")
 
                 NavigationLink {
                     recentHistory
                 } label: {
-                    Label("Recent Workouts", systemImage: "clock.arrow.circlepath")
+                    menuCard("Recent Workouts", systemImage: "clock.arrow.circlepath")
                 }
+                .buttonStyle(.plain)
                 .accessibilityIdentifier("workout-menu-history")
+
+                NavigationLink {
+                    gymKitGuide
+                } label: {
+                    menuCard("GymKit", systemImage: "wave.3.right")
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("workout-menu-gymkit")
             }
+            .padding(DS.Spacing.lg)
         }
+        .background { DetailWaveBackground() }
         .navigationTitle("Workout Menu")
         .accessibilityIdentifier("workout-menu-screen")
+    }
+
+    private func menuCard(_ title: LocalizedStringKey, systemImage: String) -> some View {
+        StandardCard {
+            HStack(spacing: DS.Spacing.md) {
+                Image(systemName: systemImage)
+                    .font(.title3)
+                    .foregroundStyle(DS.Color.activity)
+                    .frame(width: 28)
+                Text(title).font(.headline)
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .accessibilityHidden(true)
+            }
+            .frame(minHeight: 44)
+        }
+        .contentShape(Rectangle())
+    }
+
+    private var gymKitGuide: some View {
+        List {
+            Section("iPhone (iOS 27 or later)") {
+                Text("In Fitness, go to Summary → Profile → GymKit and turn on Detect Gym Equipment.")
+                    .accessibilityIdentifier("workout-gymkit-iphone-steps")
+                Text("Hold iPhone near the equipment reader, tap Continue, and choose a workout.")
+                Text("Press Start on the machine. To finish on iPhone, swipe up in Fitness and tap End Workout.")
+                    .accessibilityIdentifier("workout-gymkit-iphone-finish")
+            }
+
+            Section("Apple Watch") {
+                Text("In Settings, open Workout and turn on Detect Gym Equipment.")
+                    .accessibilityIdentifier("workout-gymkit-watch-steps")
+                Text("Hold Apple Watch near the equipment reader until you feel a tap and hear a tone.")
+                Text("Use Start and Stop on the machine to begin and end the workout.")
+                    .accessibilityIdentifier("workout-gymkit-watch-finish")
+            }
+
+            Section {
+                Text("After the workout syncs to Apple Health, look for it in Recent Workouts.")
+                    .accessibilityIdentifier("workout-gymkit-record-note")
+            }
+        }
+        .navigationTitle("GymKit")
     }
 
     private var todayPlan: some View {
@@ -154,10 +237,14 @@ struct WorkoutMenuView: View {
                 limit: 20,
                 showsSeeAllButton: false,
                 rowStyle: .full,
-                preferLocalMetricRecords: true
+                preferLocalMetricRecords: true,
+                groupsByDate: true
             )
             .padding()
+            .frame(maxWidth: DS.Layout.rootContentMaxWidth)
+            .frame(maxWidth: .infinity)
         }
+        .background { DetailWaveBackground() }
         .navigationTitle("Recent Workouts")
         .accessibilityIdentifier("workout-menu-history-screen")
     }

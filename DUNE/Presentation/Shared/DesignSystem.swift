@@ -66,6 +66,7 @@ enum DS {
         static let activityCombat    = SwiftUI.Color("ActivityCombat")    // Terracotta
         static let activitySports    = SwiftUI.Color("ActivitySports")    // Dusk Slate
         static let activityWater     = SwiftUI.Color("ActivityWater")     // Oasis Teal
+        static let waterAction       = SwiftUI.Color("WaterAction")
         static let activityWinter    = SwiftUI.Color("ActivityWinter")    // Twilight
         static let activityOutdoor   = SwiftUI.Color("ActivityOutdoor")   // Desert Sage
         static let activityOther     = SwiftUI.Color("ActivityOther")     // Warm Stone

@@ -42,6 +42,23 @@
         }
       }
     },
+    "%@ %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        }
+      }
+    },
     "%@ bpm" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -104,6 +121,29 @@
         }
       }
     },
+    "%@ mg" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mg"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mg"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mg"
+          }
+        }
+      }
+    },
     "%@ min" : {
       "extractionState" : "manual"
     },
@@ -129,6 +169,46 @@
     },
     "%@ min left" : {
       "extractionState" : "manual"
+    },
+    "%@ mL" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mL"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mL"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mL"
+          }
+        }
+      }
+    },
+    "%@ of %@ mL" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ / %@ mL"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ / %@ mL"
+          }
+        }
+      }
     },
     "%@ reps" : {
       "extractionState" : "manual"
@@ -436,6 +516,23 @@
         }
       }
     },
+    "+10s" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+10秒"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+10초"
+          }
+        }
+      }
+    },
     "+30s" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -458,6 +555,23 @@
     },
     "×%@" : {
       "extractionState" : "manual"
+    },
+    "−10s" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "−10秒"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "−10초"
+          }
+        }
+      }
     },
     "0–1 left" : {
       "extractionState" : "manual",
@@ -642,6 +756,23 @@
         }
       }
     },
+    "50 mg" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "50 mg"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "50 mg"
+          }
+        }
+      }
+    },
     "60 s" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -665,6 +796,40 @@
         }
       }
     },
+    "100 mg" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "100 mg"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "100 mg"
+          }
+        }
+      }
+    },
+    "250 mL" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "250 mL"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "250 mL"
+          }
+        }
+      }
+    },
     "500 m" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -684,6 +849,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "500 m"
+          }
+        }
+      }
+    },
+    "500 mL" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "500 mL"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "500 mL"
           }
         }
       }
@@ -796,6 +978,23 @@
         }
       }
     },
+    "Adjust Rest Time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休憩時間を調整"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시간 조절"
+          }
+        }
+      }
+    },
     "All Exercises" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -894,6 +1093,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "미식축구"
+          }
+        }
+      }
+    },
+    "Amount (mg)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "量 (mg)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "양 (mg)"
+          }
+        }
+      }
+    },
+    "Amount (mL)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "量 (mL)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "양 (mL)"
           }
         }
       }
@@ -1336,6 +1569,23 @@
         }
       }
     },
+    "Below One Floor" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1階未満"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1층 미만"
+          }
+        }
+      }
+    },
     "Bowling" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1424,6 +1674,23 @@
         }
       }
     },
+    "Caffeine" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カフェイン"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카페인"
+          }
+        }
+      }
+    },
     "Calories" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1471,6 +1738,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "유산소"
+          }
+        }
+      }
+    },
+    "Check the intake amount" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摂取量を確認してください"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "섭취량을 확인해 주세요"
+          }
+        }
+      }
+    },
+    "Choose a time in the last 30 days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "過去30日以内の時刻を選んでください"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 30일 안의 시각을 선택해 주세요"
           }
         }
       }
@@ -1600,6 +1901,23 @@
         }
       }
     },
+    "Console Floors" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "マシンの階数"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계기판 층수"
+          }
+        }
+      }
+    },
     "Contour Atlas" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1708,6 +2026,40 @@
         }
       }
     },
+    "Could not save floors" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "階数を保存できませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "층수를 저장하지 못했어요."
+          }
+        }
+      }
+    },
+    "Could not save intake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摂取記録を保存できませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "섭취 기록을 저장하지 못했어요"
+          }
+        }
+      }
+    },
     "Could not start workout. Please try again." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1721,6 +2073,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동을 시작할 수 없습니다. 다시 시도해 주세요."
+          }
+        }
+      }
+    },
+    "Could not undo intake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摂取記録を取り消せませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "섭취 기록을 되돌리지 못했어요"
           }
         }
       }
@@ -1887,6 +2256,40 @@
         }
       }
     },
+    "Custom Amount & Time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "量と時刻を入力"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "양·시각 직접 입력"
+          }
+        }
+      }
+    },
+    "Custom Intake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手動入力"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "직접 입력"
+          }
+        }
+      }
+    },
     "Cycling" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1917,6 +2320,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "댄스"
+          }
+        }
+      }
+    },
+    "Date and time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日付と時刻"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "날짜와 시각"
           }
         }
       }
@@ -1978,6 +2398,23 @@
         }
       }
     },
+    "Decrease Rest by 10 Seconds" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休憩を10秒短縮"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "휴식 10초 줄이기"
+          }
+        }
+      }
+    },
     "Decrease RPE" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2025,6 +2462,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "상세"
+          }
+        }
+      }
+    },
+    "Detecting steps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "歩数を検出中"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "걸음 감지 중"
           }
         }
       }
@@ -2148,6 +2602,23 @@
         }
       }
     },
+    "Earlier time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以前の時刻"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 시각"
+          }
+        }
+      }
+    },
     "Easy run" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2178,6 +2649,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "가벼운 걷기"
+          }
+        }
+      }
+    },
+    "Edit Floors" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "階数を編集"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "층수 수정"
           }
         }
       }
@@ -2472,6 +2960,23 @@
         }
       }
     },
+    "Enter Floors" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "階数を入力"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "층수 입력"
+          }
+        }
+      }
+    },
     "Equestrian" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2548,6 +3053,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "추정 상승고도"
+          }
+        }
+      }
+    },
+    "Estimated Floors" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推定階数"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추정 층수"
           }
         }
       }
@@ -2913,6 +3435,23 @@
         }
       }
     },
+    "GymKit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GymKit"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GymKit"
+          }
+        }
+      }
+    },
     "Gymnastics" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3120,6 +3659,40 @@
         }
       }
     },
+    "Hold to Adjust" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "長押しで調整"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "길게 조절"
+          }
+        }
+      }
+    },
+    "Hold your watch near the reader until it taps and plays a tone." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "振動と通知音があるまで、Apple Watchをリーダーに近づけます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "진동과 알림음이 날 때까지 워치를 리더기 가까이에 대세요."
+          }
+        }
+      }
+    },
     "How do you feel?" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3257,6 +3830,40 @@
         }
       }
     },
+    "Increase Rest by 10 Seconds" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休憩を10秒延長"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "휴식 10초 연장"
+          }
+        }
+      }
+    },
+    "Increase Rest by 30 Seconds" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休憩を30秒延長"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "휴식 30초 연장"
+          }
+        }
+      }
+    },
     "Increase RPE" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3291,6 +3898,40 @@
         }
       }
     },
+    "Intake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摂取記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "섭취 기록"
+          }
+        }
+      }
+    },
+    "Intake removed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録を取り消しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록을 되돌렸어요"
+          }
+        }
+      }
+    },
     "Intervals complete" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3321,6 +3962,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iPhone 연결 안 됨"
+          }
+        }
+      }
+    },
+    "iPhone totals not received yet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneの合計はまだ届いていません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone 합계를 아직 받지 못했어요"
+          }
+        }
+      }
+    },
+    "iPhone transfer failed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneへの送信に失敗"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone 전송 실패"
           }
         }
       }
@@ -3504,6 +4179,23 @@
         }
       }
     },
+    "Last caffeine: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最後のカフェイン: %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "마지막 카페인: %@"
+          }
+        }
+      }
+    },
     "Level" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3574,6 +4266,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "가벼움"
+          }
+        }
+      }
+    },
+    "Log Intake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摂取を記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "섭취 기록"
           }
         }
       }
@@ -3911,6 +4620,23 @@
         }
       }
     },
+    "Needs review on iPhone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneで確認が必要"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone에서 확인 필요"
+          }
+        }
+      }
+    },
     "New readiness data suggests a different workout. Open your plan to review it." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3996,6 +4722,23 @@
         }
       }
     },
+    "No floors recorded" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "階数の記録なし"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "층수 기록 없음"
+          }
+        }
+      }
+    },
     "No heart rate" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4009,6 +4752,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "심박 수신 없음"
+          }
+        }
+      }
+    },
+    "No intake recorded today" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No intake recorded today"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日はまだ記録がありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘은 아직 기록이 없어요"
           }
         }
       }
@@ -4213,6 +4979,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "확인"
+          }
+        }
+      }
+    },
+    "On iPhone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneにも反映済み"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone에도 반영됨"
           }
         }
       }
@@ -4632,6 +5415,23 @@
         }
       }
     },
+    "Quick Options" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クイック記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "빠른 기록"
+          }
+        }
+      }
+    },
     "Racquetball" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4783,6 +5583,23 @@
         }
       }
     },
+    "Record caffeine now" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今すぐカフェインを記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금 카페인 기록"
+          }
+        }
+      }
+    },
     "Record Empty" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4800,6 +5617,23 @@
         }
       }
     },
+    "Record water now" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今すぐ水を記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금 물 기록"
+          }
+        }
+      }
+    },
     "Recovery" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4813,6 +5647,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "회복"
+          }
+        }
+      }
+    },
+    "Red Breath" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Red Breath"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "紅の息吹"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "붉은 호흡"
           }
         }
       }
@@ -5040,6 +5897,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "계획 반영 다시 시도"
+          }
+        }
+      }
+    },
+    "Retry Transfer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "送信を再試行"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전송 다시 시도"
           }
         }
       }
@@ -5315,6 +6189,23 @@
         }
       }
     },
+    "Save Intake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摂取を保存"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "섭취 저장"
+          }
+        }
+      }
+    },
     "Saved" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5334,6 +6225,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "저장됨"
+          }
+        }
+      }
+    },
+    "Saved on Watch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watchに保存しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch에 저장했어요"
           }
         }
       }
@@ -6633,6 +7541,91 @@
         }
       }
     },
+    "Turn on Detect Gym Equipment in Settings → Workout." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「設定」→「ワークアウト」で「ジム機器を検出」をオンにします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정 → 운동에서 ‘운동 기구 감지’를 켜세요."
+          }
+        }
+      }
+    },
+    "Type" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "種類"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "종류"
+          }
+        }
+      }
+    },
+    "Undo Intake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録を取り消す"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록 되돌리기"
+          }
+        }
+      }
+    },
+    "Undo queued for iPhone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取り消しの送信待ち"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "되돌리기 전송 대기"
+          }
+        }
+      }
+    },
+    "Undo synced to iPhone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneにも反映済み"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone에도 반영됨"
+          }
+        }
+      }
+    },
     "Updated %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6720,6 +7713,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "측정값에 따른 추천 적용"
+          }
+        }
+      }
+    },
+    "Use Start and Stop on the machine to begin and end the workout." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "機器の開始ボタンと停止ボタンでワークアウトを開始・終了します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기구의 시작과 중단 버튼으로 운동을 시작하고 끝내세요."
           }
         }
       }
@@ -6827,6 +7837,23 @@
         }
       }
     },
+    "Waiting for iPhone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneへの送信待ち"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone 전송 대기"
+          }
+        }
+      }
+    },
     "Walking" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6861,6 +7888,40 @@
         }
       }
     },
+    "Watch steps · 16 per floor" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watchの歩数 · 16段で1階"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch 걸음 기준 · 16칸당 1층"
+          }
+        }
+      }
+    },
+    "Water" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "水"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "물"
+          }
+        }
+      }
+    },
     "Water Fitness" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6874,6 +7935,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "수중 피트니스"
+          }
+        }
+      }
+    },
+    "Water goal progress" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "水の目標進捗"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "물 목표 진행률"
           }
         }
       }

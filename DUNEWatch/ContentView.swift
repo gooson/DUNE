@@ -11,6 +11,7 @@ enum WatchRoute: Hashable {
     case completedPlan(UUID)
     case workoutAdjustment(UUID)
     case postureSettings
+    case intake
 }
 
 // WorkoutSessionTemplate needs Hashable for navigation value
@@ -90,6 +91,8 @@ struct ContentView: View {
                     WatchWorkoutAdjustmentView(adjustmentID: id)
                 case .postureSettings:
                     PostureMonitorSettingsView()
+                case .intake:
+                    WatchIntakeView()
                 }
             }
         }

@@ -213,6 +213,227 @@ class AuditAgentSessionsTests(unittest.TestCase):
                 self.assertEqual(result["tokens"]["total"], 0)
                 self.assertEqual(result["coverage"]["legacy_usage_records"], 0)
 
+    def test_observed_span_includes_owned_events_in_out_of_window_copies(self):
+        write_lines(self.codex / "archived_sessions/old.jsonl", [
+            codex_event("2026-09-30T23:00:00Z", "session_meta", {"id": "continued"}),
+        ])
+        write_lines(self.codex / "sessions/in-window.jsonl", [
+            codex_event("2026-10-01T01:00:00Z", "session_meta", {"id": "continued"}),
+            codex_event("2026-10-01T01:00:00Z", "turn_context", {"effort": "medium", "model": "first"}),
+            codex_event("2026-10-01T01:00:01Z", "token_usage_record", {
+                "response_id": "response", "usage": {"input_tokens": 10}}),
+            codex_event("2026-10-01T01:00:02Z", "event_msg", {"type": "task_complete", "turn_id": "closed"}),
+        ])
+        write_lines(self.codex / "sessions/later.jsonl", [
+            codex_event("2026-10-22T01:00:00Z", "session_meta", {"id": "continued"}),
+            codex_event("2026-10-22T01:00:00Z", "event_msg", {"type": "task_started", "turn_id": "new"}),
+        ])
+        report = self.audit()
+        self.assertEqual(len(report["sessions"]), 1)
+        self.assertEqual(report["sessions"][0]["observed_event_span"], {
+            "first": "2026-09-30T23:00:00+00:00", "last": "2026-10-22T01:00:00+00:00",
+        })
+        self.assertEqual(report["tokens"]["total"], 10)
+        self.assertEqual(report["sessions"][0]["last_observed_task_event"], "task_started")
+        self.assertEqual(report["sessions"][0]["first_observed_usage_model_effort"], "first / medium")
+
+    def test_pilot_evidence_gaps_and_subagent_links_are_scoped_to_codex_sessions(self):
+        when = "2026-10-02T01:00:00Z"
+        write_lines(self.codex / "sessions/root.jsonl", [
+            codex_event(when, "session_meta", {"id": "root"}),
+            codex_event(when, "event_msg", {"type": "task_complete", "turn_id": "done"}),
+            codex_event(None, "event_msg", {"type": "task_started", "turn_id": "untimed"}),
+        ])
+        write_lines(self.codex / "sessions/child.jsonl", [
+            codex_event("2026-10-23T01:00:00Z", "session_meta", {"id": "child", "source": {
+                "subagent": {"thread_spawn": {"parent_thread_id": "root"}}}}),
+        ])
+        broken_claude = self.claude / "projects" / "broken.jsonl"
+        broken_claude.parent.mkdir(parents=True, exist_ok=True)
+        broken_claude.write_text("not-json\n", encoding="utf-8")
+
+        report = self.audit()
+        self.assertEqual(report["coverage"]["malformed_lines"], 1)
+        self.assertEqual(report["workflow"]["codex_subagent_links"], [
+            {"parent_session_id": "root", "child_session_id": "child"},
+        ])
+        self.assertEqual(report["workflow"]["codex_evidence_gaps_by_session"], {
+            "root": {"untimed_task_events": 1},
+        })
+        self.assertEqual(report["workflow"]["codex_unattributed_evidence_gaps"], {})
+
+    def test_guardian_review_outside_window_marks_only_its_parent_session(self):
+        inside = "2026-10-02T01:00:00Z"
+        outside = "2026-10-22T01:00:00Z"
+        for parent in ("checked", "late"):
+            write_lines(self.codex / f"sessions/{parent}.jsonl", [
+                codex_event(inside, "session_meta", {"id": parent}),
+                codex_event(inside, "turn_context", {"turn_id": f"turn-{parent}"}),
+            ])
+            review = f"review-{parent}"
+            finish = outside if parent == "late" else inside
+            write_lines(self.codex / f"sessions/{review}.jsonl", [
+                codex_event(inside, "session_meta", {"id": review}),
+                codex_event(inside, "event_msg", {"type": "task_started", "turn_id": review,
+                    "turn_attribution": {"turn_trigger": "guardian_review", "parent_turn_id": f"turn-{parent}"}}),
+                codex_event(finish, "token_usage_record", {"turn_id": review, "response_id": review,
+                                                          "usage": {"input_tokens": 10}}),
+                codex_event(finish, "event_msg", {"type": "task_complete", "turn_id": review}),
+            ])
+
+        report = self.audit()
+        workflow = report["workflow"]
+        self.assertEqual(workflow["approval_reviews_incomplete_parent_sessions"], ["late"])
+        self.assertEqual(workflow["approval_reviews_unlinked"], 0)
+        self.assertEqual([row["parent_session_id"] for row in workflow["approval_reviews_by_parent"]], ["checked"])
+
+    def test_billable_subagent_with_unknown_parent_is_an_unattributed_gap(self):
+        when = "2026-10-02T01:00:00Z"
+        write_lines(self.codex / "sessions/subagent.jsonl", [
+            codex_event(when, "session_meta", {"id": "subagent", "thread_source": "subagent"}),
+            codex_event(when, "token_usage_record", {"response_id": "response", "usage": {"input_tokens": 3}}),
+        ])
+
+        report = self.audit()
+        self.assertEqual(report["workflow"]["codex_subagent_links"], [])
+        self.assertEqual(report["workflow"]["codex_unattributed_evidence_gaps"], {
+            "subagent_sessions_without_parent": 1,
+        })
+        self.assertEqual(report["tokens"]["total"], 3)
+
+    def test_fork_owns_usage_after_inherited_history(self):
+        when = "2026-10-03T00:00:00Z"
+        parent_id = "00000000-0000-0000-0000-000000000001"
+        child_id = "00000000-0000-0000-0000-000000000002"
+        parent_meta = codex_event(when, "session_meta", {"id": parent_id, "cwd": "/work/Parent"})
+        parent_response = codex_event(when, "token_usage_record", {
+            "thread_id": parent_id, "response_id": "parent-response", "usage": {"input_tokens": 100}})
+        inherited_count = codex_event(when, "event_msg", {"type": "token_count", "info": {
+            "total_token_usage": {"input_tokens": 130}}})
+        write_lines(self.codex / "sessions/parent.jsonl", [parent_meta, parent_response])
+        write_lines(self.codex / f"archived_sessions/rollout-2026-10-03T00-00-00-{child_id}.jsonl", [
+            codex_event(when, "session_meta", {
+                "id": child_id, "session_id": parent_id, "parent_thread_id": parent_id,
+                "cwd": "/work/Child", "subagent_history_start_ordinal": 4}),
+            parent_meta,
+            parent_response,
+            inherited_count,
+            codex_event(when, "turn_context", {"turn_id": "child-turn", "cwd": "/work/Child",
+                                             "model": "configured-model", "effort": "medium"}),
+            parent_response,
+            codex_event(when, "token_usage_record", {"thread_id": child_id, "session_id": parent_id,
+                "turn_id": "child-turn", "model": "actual-model", "response_id": "child-response",
+                "usage": {"input_tokens": 20}}),
+            codex_event(when, "event_msg", {"type": "token_count", "info": {
+                "total_token_usage": {"input_tokens": 20}}}),
+        ])
+
+        result = self.audit()
+        by_session = {row["session_id"]: row for row in result["sessions"]}
+        self.assertEqual({parent_id, child_id}, set(by_session))
+        self.assertEqual(by_session[parent_id]["tokens"]["total"], 100)
+        self.assertEqual(by_session[child_id]["tokens"]["total"], 20)
+        self.assertEqual(result["groups"]["role"]["subagent"]["total"], 20)
+        self.assertEqual(result["groups"]["model"]["actual-model"]["total"], 20)
+        self.assertEqual(result["groups"]["effort"]["medium"]["total"], 20)
+        self.assertEqual(result["coverage"]["codex_inherited_events"], 2)
+        self.assertEqual(result["coverage"]["codex_foreign_session_meta"], 1)
+        self.assertEqual(result["coverage"]["codex_foreign_usage_records"], 1)
+        self.assertEqual(result["coverage"]["legacy_usage_records"], 0)
+
+    def test_wait_metrics_require_a_target_and_a_matching_running_result(self):
+        when = "2026-10-05T00:00:00Z"
+        events = [codex_event(when, "turn_context", {"turn_id": "turn", "cwd": "/work/DUNE"})]
+        samples = [
+            ("A", "Script running with cell ID A\nWall time: 30 seconds\nOutput:"),
+            ("B", "Script running with cell ID B\nWall time: 30 seconds\nOutput:"),
+            ("A", "Script running with cell ID A\nWall time: 45 seconds\nOutput:"),
+            ("A", "Script running with cell ID A\nWall time: 50 seconds\nOutput: new progress"),
+            ("A", "Script completed"),
+            ("A", "Script running with cell ID A\nWall time: 30 seconds\nOutput: new progress"),
+        ]
+        for index, (target, result) in enumerate(samples):
+            call_id = f"call-{index}"
+            events.extend([
+                codex_event(when, "response_item", {
+                    "type": "function_call", "name": "wait", "call_id": call_id,
+                    "arguments": json.dumps({"cell_id": target})}),
+                codex_event(when, "response_item", {
+                    "type": "function_call_output", "call_id": call_id, "output": [{"type": "text", "text": result}]}),
+            ])
+        write_lines(self.codex / "sessions/waits.jsonl", events)
+
+        waits = self.audit()["workflow"]["waiting_by_project"]["DUNE"]
+        self.assertEqual(waits, {"eligible_calls": 6, "matched_results": 6, "running_results": 5,
+                                 "unchanged_running_results": 1, "completed_results": 1, "unmatched_calls": 0})
+        self.assertEqual(audit_module.wait_target("exec", 'text(await tools.write_stdin({session_id: 42, chars: ""}));'),
+                         ("process", "42"))
+        self.assertIsNone(audit_module.wait_target("exec", 'await tools.write_stdin({session_id: 42, chars: "y"});'))
+        self.assertIsNone(audit_module.wait_target("wait", {"cell_id": "A", "terminate": True}))
+        self.assertEqual(audit_module.wait_observation('{"session_id":42,"exit_code":1}', ("process", "42")),
+                         ("failed", None))
+
+    def test_workflow_accounts_for_wrapped_process_waits_and_missing_results(self):
+        when = "2026-10-05T00:00:00Z"
+        events = [codex_event(when, "turn_context", {"turn_id": "turn", "cwd": "/work/DUNE"})]
+        source = '// @exec: {"yield_time_ms": 1000}\ntext(await tools.write_stdin({session_id: 42, chars: ""}));'
+        for index, response in enumerate((
+            {"session_id": 42, "output": "", "wall_time_seconds": 1},
+            {"session_id": 42, "output": "", "wall_time_seconds": 2},
+            {"exit_code": 124, "output": "deadline"},
+            None,
+        )):
+            call_id = f"wrapped-{index}"
+            events.append(codex_event(when, "response_item", {
+                "type": "custom_tool_call", "name": "exec", "call_id": call_id, "input": source}))
+            if response is not None:
+                events.append(codex_event(when, "response_item", {
+                    "type": "custom_tool_call_output", "call_id": call_id, "output": [
+                        {"type": "text", "text": "Script completed\nWall time: 2 seconds"},
+                        {"type": "text", "text": json.dumps(response)},
+                    ]}))
+        events.append(codex_event(when, "response_item", {
+            "type": "custom_tool_call", "name": "exec", "call_id": "mixed",
+            "input": 'text(await tools.write_stdin({session_id: id})); await tools.exec_command(cmd);'}))
+        write_lines(self.codex / "sessions/wrapped-waits.jsonl", events)
+
+        counts = self.audit()["workflow"]["waiting_by_project"]["DUNE"]
+        self.assertEqual(counts, {"eligible_calls": 4, "matched_results": 3, "running_results": 2,
+                                  "unchanged_running_results": 1, "timeout_results": 1, "unmatched_calls": 1,
+                                  "unclassified_process_wrapper_calls": 1})
+        self.assertEqual(audit_module.wait_target(
+            "exec", 'const result = await tools.write_stdin({session_id: 42}); text(result.output);'),
+            ("process", "42"))
+        self.assertEqual(audit_module.wait_observation("stdout only", ("process", "42")), ("unknown", None))
+
+    def test_approval_usage_is_linked_to_parent_turn_without_assuming_one_call_per_review(self):
+        when = "2026-10-05T00:00:00Z"
+        write_lines(self.codex / "sessions/parent.jsonl", [
+            codex_event(when, "session_meta", {"id": "parent", "cwd": "/work/DUNE"}),
+            codex_event(when, "turn_context", {"turn_id": "origin", "cwd": "/work/DUNE"}),
+            codex_event(when, "response_item", {"type": "function_call", "name": "exec_command", "call_id": "call",
+                "arguments": json.dumps({"cmd": "echo private-command", "sandbox_permissions": "require_escalated"})}),
+        ])
+        events = [codex_event(when, "session_meta", {"id": "review"})]
+        for turn, origin in (("first", "origin"), ("second", "origin"), ("orphan", "missing")):
+            events.extend([
+                codex_event(when, "event_msg", {"type": "task_started", "turn_id": turn,
+                    "turn_attribution": {"turn_trigger": "guardian_review", "parent_turn_id": origin}}),
+                codex_event(when, "token_usage_record", {"turn_id": turn, "response_id": f"response-{turn}",
+                    "usage": {"input_tokens": 20, "cached_input_tokens": 15, "output_tokens": 2}}),
+            ])
+        write_lines(self.codex / "sessions/review.jsonl", events)
+
+        workflow = self.audit()["workflow"]
+        self.assertEqual(workflow["approval_reviews_unlinked"], 1)
+        self.assertEqual(len(workflow["approval_reviews_by_parent"]), 1)
+        parent = workflow["approval_reviews_by_parent"][0]
+        self.assertEqual((parent["parent_session_id"], parent["parent_turn_id"], parent["project"]),
+                         ("parent", "origin", "DUNE"))
+        self.assertEqual((parent["review_turns"], parent["escalation_call_signals"], parent["review_tokens"]["total"]),
+                         (2, 1, 44))
+        self.assertNotIn("private-command", json.dumps(workflow))
+
     def test_legacy_deltas_use_prewindow_baseline_and_ignore_repeats(self):
         def counter(time, value):
             return codex_event(time, "event_msg", {"type": "token_count", "info": {

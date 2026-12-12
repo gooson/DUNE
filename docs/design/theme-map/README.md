@@ -7,11 +7,25 @@ status: in-progress
 
 # DUNE 테마 맵
 
-2026-12-12 [운동 기구 연결 시안](themes/dune-gym-equipment.html)은 천국의 계단을 예시로 GymKit의 운동 종료 후 가져오기와 Bluetooth FTMS의 실시간 연결을 비교한다. iPhone과 Watch의 근접 감지, iPhone의 계속·운동 선택, 저장된 운동의 GymKit 출처 확인·미확인 상태를 볼 수 있다. Bluetooth 연결이 끊겼을 때 마지막 수신값을 표시하고, 층수가 없는 가져오기 기록은 직접 보충할 수 있다. [배치 기준](../layout-map/gym-equipment-proposal.md)
+2026-12-13 [신체 나이 Beta 시안](themes/dune-body-age-beta.html)에서 웰니스 진입점과 기록 범위의 추정값, 기록 부족, 계산 근거를 Dune 라이트·다크로 확인한다. [H01·H15 배치 기준](../layout-map/wellness-record-coverage-h15-h16.md#신체-나이-베타-시안)
+
+2026-12-12 [운동 공유 시안](themes/workout-share-editions.html)에서 기록 카드와 경로 포스터를 Dune과 Contour로 비교한다. [배치와 공개 범위](../layout-map/workout-share-editions.md)
+
+2026-12-12 [GymKit 운동 기구 연결](themes/dune-gym-equipment.html)은 iPhone·Watch 근접 감지와 저장된 운동의 출처 상태를 보여 주는 시안이다. [DUNE 화면 배치](../layout-map/gym-equipment-proposal.md)에서 앱 안내·기록 상세를 확인할 수 있다.
+
+2026-12-12 붉은 호흡을 앱 테마로 추가했다. 네 탭의 원화는 활성 탭에서 무음으로 반복하고, 상세 화면과 시트에는 현재 탭의 정지 원화를 표시한다. 위젯과 Watch의 홈·운동 목록도 정지 원화를 쓴다. [실제 화면과 검증 출처](../phone-design-map/actual/red-breath-2026-12-12/index.html)
+
+2026-12-12 [붉은 호흡 원화 5안](themes/red-breath-artwork.html)을 보존했다. 같은 콘크리트·검은 스텐실·주홍 팔레트로 결승선, 바벨, 계단, 자전거, 회복 장면을 비교한다.
+
+2026-12-12 붉은 호흡 시안에 [홈 화면 위젯](themes/red-breath-direction.html#widgets)과 [Apple Watch](themes/red-breath-direction.html#watch)를 추가했다. 위젯 세 종류의 소형·중형, Watch 홈·전체 운동·운동 중의 40mm·46mm 비율과 DUNE 실행 컴플리케이션을 볼 수 있다. [배치 기준](../layout-map/red-breath-widgets-watch.md)
+
+2026-12-12 [붉은 호흡 · Red Breath](themes/red-breath-direction.html)은 뱅크시의 거리 스텐실에서 영감을 받은 브라우저 시안이다. Today는 결승선 리본, Activity는 바벨 원판, Wellness는 벽을 보수하는 밴드, Life는 새로 그린 계단을 쓴다. 선택한 탭에서 각 장면의 주홍색이 계속 반복해서 움직이고, 동작 줄이기에서는 완성된 정지 원화를 보여준다. 점수 링은 라이트·다크에서 상태색을 유지한다. [4탭 레이아웃과 배열 기준](../layout-map/README.md#red-breath)
 
 2026-12-12 [운동 지표 기록 시안](themes/dune-workout-metric-recording.html)은 천국의 계단을 포함한 운동 8종을 Watch 진행·종료 및 iPhone 상세에서 비교한다. Watch 걸음에 따른 계단 층수 자동 추정, 계기판 값 수정, 기록 미수신·수신·전송 중 상태와 Watch 40mm·46mm 비율을 확인할 수 있다. [배치와 기록 계약](../layout-map/workout-metric-recording-proposal.md)
 
-2026-12-12 [Watch 세트 휴식 시간 조절](themes/dune-watch-rest-adjustment.html)은 S09의 활동색 타이머 링을 기준으로 롱프레스 조절과 10초 버튼 상시 표시를 비교하는 브라우저 시안이다. [화면 배치와 동작 기준](../layout-map/watch-rest-adjustment-proposal.md) · [현재 Watch 실제 화면](../phone-design-map/actual/watch/index.html)
+2026-12-06 [최근 추가 화면 12종 시안](themes/dune-recent-screen-redesign.html)은 붉은 항적과 DUNE 기본 테마에서 화면별 표현 강도, 밝기, 글씨 크기와 주요 상태를 확인한다. [배치 및 검수 기준](../layout-map/recent-screen-redesign.md)에서 첨부 12장과의 대응을 확인할 수 있다. [12종 실제 앱 화면과 기기별 검증](../phone-design-map/actual/recent-screen-redesign-2026-12-07/index.html)
+
+2026-12-12 [Watch 세트 휴식 시간 조절](themes/dune-watch-rest-adjustment.html)은 40mm·46mm 비율로 두 방식의 타이머와 조작 행을 비교한다. 길게 누르기 방식을 [Watch 앱에 적용하고 실제 화면을 캡처했다](../phone-design-map/actual/watch-rest-adjustment-2026-12-12/index.html). [레이아웃 기준](../layout-map/watch-rest-adjustment-proposal.md)
 
 2026-12-01 [Watch 운동 중 경사도 시안](themes/dune-watch-incline-compact.html)은 거리 위 버튼과 심박 아래 버튼을 비교한다. 40mm·46mm 비율과 경사도 편집을 체험할 수 있다. [레이아웃 기준](../layout-map/watch-incline-compact-proposal.md)은 사용자가 선택한 A안을 설명한다. [40mm·46mm 실제 화면](../phone-design-map/actual/watch-incline-compact-2026-12-01/index.html)을 함께 볼 수 있다.
 
@@ -129,6 +143,10 @@ Small 위젯의 세 점수 링과 하단 상태·시각은 카드 전체 높이�
 2026-10-31 [A08 부상 위험 상세 DUNE 표현 제안](themes/dune-injury-risk-detail-a08.html)은 기존 단계 아이콘·색, 불투명 점수 히어로와 요인/권장 행동 위계를 밝음·어두움으로 해석한 정적 시안이다. 수치는 실제 평가가 아니며 [A08 배치 계약](../layout-map/activity-injury-risk-detail-a08.html) 및 네이티브 캡처와 구분한다.
 
 2026-10-31 [A09 주간 운동 보고서 DUNE 표현 제안](themes/dune-weekly-report-detail-a09.html)은 원본 보고서 아이콘, 기간·실제 값·조건부 문장과 하이라이트를 불투명 히어로에 배치한 밝음·어두움 정적 시안이다. 수치/웹 기호는 실제 앱 캡처가 아니며 [A09 배치 계약](../layout-map/activity-weekly-report-detail-a09.html)과 구분한다.
+
+## 오늘 운동량 · 2026-12-12
+
+[요약·근거·기여·산출 대기 시안](themes/dune-today-workout-load.html)은 누적 표식과 권장 띠를 같은 축에서 표시한다. 합성 기록 여섯 상태를 선택할 수 있다. [레이아웃 계약](../layout-map/today-workout-load.md)
 
 ## 갱신 방법
 
@@ -493,3 +511,5 @@ H09 통계 기호: 실제 Duo의 밝은 버튼에서 확인한 2.57:1 대비를 
 2026-11-16 [아이콘 설정·시작 화면 배치](../layout-map/app-icon-settings.md): 사용자 선택82·71·87, 기본82/P04와 나머지테마 자동색을 네이티브에 연결한다. 기존 웹 시안·112개 이력은 보존하고 실제 기기 캡처 검증을 별도 기록한다.
 
 2026-11-16 아이콘 설정 구현을 마쳤다. [새 네이티브 캡처18장](../phone-design-map/actual/app-icon-2026-11-16/index.html)은 iPhone·iPad의 T01·S01·S08을 보여주며 웹 시안과 구분한다. 기본82/P04, 형태71·87 선택과 테마 자동색, 같은 선택을 쓰는 스플래시를 연결했다. 실제 기기 설치·시스템 다크/클리어/틴트 및 Duo 자세는 이 검증에 포함하지 않았다.
+
+2026-12-13 [지난밤 수면과 오늘 밤 계획](themes/dune-integrated-night-sleep.html)은 DUNE의 능선과 수면 보라를 사용한 상호작용 시안이다. 숫자는 합성 예시다.

@@ -75,7 +75,8 @@ struct ExerciseSessionDetailView: View {
                         },
                         speed: record.duration > 0 ? distanceMeters.map { $0 / record.duration } : nil,
                         elevation: record.treadmillIncline == nil ? record.elevationGainMeters : nil,
-                        floors: record.floorsAscended, heartRateAverage: heartRateSummary?.average,
+                        floors: record.floorsAscended, isStairMachine: resolvedActivityType == .stairClimbing,
+                        heartRateAverage: heartRateSummary?.average,
                         heartRateSamples: heartRateSummary?.samples ?? [], route: cardioRoute, viewportWidth: width
                     ) {
                         heartRateSection
@@ -86,6 +87,9 @@ struct ExerciseSessionDetailView: View {
                         session: CardioAtlasSession(
                             id: record.id.uuidString, activityType: resolvedActivityType, date: record.date,
                             duration: record.duration, distanceMeters: record.distance.map { $0 * 1_000 }
+                        ),
+                        shareMetrics: CardioShareMetrics(
+                            pace: record.averagePaceSecondsPerKm, heartRate: heartRateSummary?.average
                         ),
                         localRecordID: record.id,
                         healthKitWorkoutID: record.healthKitWorkoutID,

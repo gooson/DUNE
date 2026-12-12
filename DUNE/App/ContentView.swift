@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 enum NotificationPresentationDestination: Hashable {
     case personalRecords(requestID: Int)
@@ -35,6 +36,9 @@ enum NotificationPresentationPlanner {
             guard let workoutID = route.workoutID, !workoutID.isEmpty else { return nil }
             return .openWorkoutInActivity(workoutID: workoutID)
         case .activityPersonalRecords:
+            if let awards = route.badgeAwards, !awards.isEmpty {
+                return .openNotificationHub
+            }
             return .push(.personalRecords(requestID: requestID))
         case .notificationHub:
             return .openNotificationHub
@@ -233,6 +237,30 @@ struct ContentView: View {
         }
     }
 
+    @ViewBuilder
+    private func dashboardHealthQAPresentation<Content: View>(
+        @ViewBuilder content: () -> Content
+    ) -> some View {
+        // On Duo, the inspector split view can turn a closed column into an
+        // empty form sheet when the window returns to compact width.
+        if UIDevice.current.userInterfaceIdiom == .phone {
+            content()
+                .sheet(isPresented: $isShowingDashboardHealthDataQA) {
+                    dashboardInspector
+                }
+        } else {
+            // Keep the inspector outside the navigation stack so its insets
+            // do not feed back into the dashboard scroll view.
+            content()
+                .inspector(isPresented: Binding(
+                    get: { isShowingDashboardHealthDataQA },
+                    set: { if !$0 { isShowingDashboardHealthDataQA = false } }
+                )) {
+                    dashboardInspector
+                }
+        }
+    }
+
     private func makeHealthDataQAViewModel() -> HealthDataQAViewModel {
         #if DEBUG
         let arguments = ProcessInfo.processInfo.arguments
@@ -252,61 +280,57 @@ struct ContentView: View {
         )
     }
 
+    private func artistTabPlaybackVisible(_ section: AppSection, path: NavigationPath) -> Bool {
+        selectedSection == section && path.isEmpty
+            && healthQueryNavigation.route == nil && !isShowingLaunchPostureCapture
+    }
+
     var body: some View {
         TabView(selection: tabSelection) {
             Tab(value: AppSection.today) {
-                NavigationStack(path: $todayNavPath) {
-                    DashboardView(
-                        sharedHealthDataService: sharedHealthDataService,
-                        scoreRefreshService: scoreRefreshService,
-                        scrollToTopSignal: todayScrollToTopSignal,
-                        refreshSignal: refreshSignal,
-                        notificationHubSignal: notificationHubSignal,
-                        notificationHubIsActive: notificationHubSignal > 0 && !todayNavPath.isEmpty,
-                        onOpenNotifications: openNotificationHubManually,
-                        onOpenActivity: {
-                            trainNavPath = NavigationPath()
-                            selectedSection = .train
-                        },
-                        onOpenWellness: {
-                            wellnessNavPath = NavigationPath()
-                            selectedSection = .wellness
-                        },
-                        onLogWeight: {
-                            wellnessNavPath = NavigationPath()
-                            weightEntrySignal += 1
-                            selectedSection = .wellness
-                        },
-                        onInspectMetric: { metric in
-                            isShowingDashboardHealthDataQA = false
-                            todayNavPath.append(metric)
-                        },
-                        onOpenHealthDataQA: {
-                            isShowingDashboardHealthDataQA = true
-                        },
-                        launchExperienceReady: launchExperienceReady,
-                        canLoadHealthKitData: canLoadHealthKitData,
-                        hasFailedHealthKitAuthorization: hasFailedHealthKitAuthorization
-                    )
-                    .navigationDestination(for: NotificationPresentationDestination.self) { destination in
-                        notificationDestinationView(for: destination)
-                    }
-                }
-                // Keep the inspector outside the navigation stack. Attaching its
-                // host to the root ScrollView feeds large-title inset changes back
-                // into scrolling, even while the inspector is closed.
-                .inspector(isPresented: Binding(
-                    get: { isShowingDashboardHealthDataQA },
-                    set: { isPresented in
-                        if !isPresented {
-                            isShowingDashboardHealthDataQA = false
+                dashboardHealthQAPresentation {
+                    NavigationStack(path: $todayNavPath) {
+                        DashboardView(
+                            sharedHealthDataService: sharedHealthDataService,
+                            scoreRefreshService: scoreRefreshService,
+                            scrollToTopSignal: todayScrollToTopSignal,
+                            refreshSignal: refreshSignal,
+                            notificationHubSignal: notificationHubSignal,
+                            notificationHubIsActive: notificationHubSignal > 0 && !todayNavPath.isEmpty,
+                            onOpenNotifications: openNotificationHubManually,
+                            onOpenActivity: {
+                                trainNavPath = NavigationPath()
+                                selectedSection = .train
+                            },
+                            onOpenWellness: {
+                                wellnessNavPath = NavigationPath()
+                                selectedSection = .wellness
+                            },
+                            onLogWeight: {
+                                wellnessNavPath = NavigationPath()
+                                weightEntrySignal += 1
+                                selectedSection = .wellness
+                            },
+                            onInspectMetric: { metric in
+                                isShowingDashboardHealthDataQA = false
+                                todayNavPath.append(metric)
+                            },
+                            onOpenHealthDataQA: {
+                                isShowingDashboardHealthDataQA = true
+                            },
+                            launchExperienceReady: launchExperienceReady,
+                            canLoadHealthKitData: canLoadHealthKitData,
+                            hasFailedHealthKitAuthorization: hasFailedHealthKitAuthorization
+                        )
+                        .navigationDestination(for: NotificationPresentationDestination.self) { destination in
+                            notificationDestinationView(for: destination)
                         }
                     }
-                )) {
-                    dashboardInspector
                 }
                 .environment(\.wavePreset, .today)
                 .environment(\.waveColor, selectedTheme.tabTodayColor)
+                .environment(\.artistTabPlaybackVisible, artistTabPlaybackVisible(.today, path: todayNavPath)
+                             && !isShowingDashboardHealthDataQA)
             } label: {
                 Label { Text(verbatim: AppSection.today.title) } icon: { Image(systemName: AppSection.today.icon) }
                     .accessibilityIdentifier("tab-today")
@@ -318,6 +342,7 @@ struct ContentView: View {
                         scoreRefreshService: scoreRefreshService,
                         scrollToTopSignal: activityScrollToTopSignal,
                         refreshSignal: refreshSignal,
+                        canLoadHealthKitData: canLoadHealthKitData,
                         notificationWorkoutID: notificationOpenWorkoutID,
                         notificationRouteSignal: notificationRouteSignal,
                         shortcutTemplateID: shortcutTemplateID,
@@ -331,6 +356,7 @@ struct ContentView: View {
                 }
                 .environment(\.wavePreset, .train)
                 .environment(\.waveColor, selectedTheme.tabTrainColor)
+                .environment(\.artistTabPlaybackVisible, artistTabPlaybackVisible(.train, path: trainNavPath))
             } label: {
                 Label { Text(verbatim: AppSection.train.title) } icon: { Image(systemName: AppSection.train.icon) }
                     .accessibilityIdentifier("tab-activity")
@@ -342,7 +368,9 @@ struct ContentView: View {
                         scoreRefreshService: scoreRefreshService,
                         scrollToTopSignal: wellnessScrollToTopSignal,
                         refreshSignal: refreshSignal,
-                        openWeightEntrySignal: weightEntrySignal
+                        openWeightEntrySignal: weightEntrySignal,
+                        loadRecordCoverage: { try await WellnessRecordCoverageLoader.fetch() },
+                        bodyAgeResearch: WellnessRecordCoverageLoader.bodyAgeResearchAccess
                     )
                     .navigationDestination(for: NotificationPresentationDestination.self) { destination in
                         notificationDestinationView(for: destination)
@@ -350,6 +378,7 @@ struct ContentView: View {
                 }
                 .environment(\.wavePreset, .wellness)
                 .environment(\.waveColor, selectedTheme.tabWellnessColor)
+                .environment(\.artistTabPlaybackVisible, artistTabPlaybackVisible(.wellness, path: wellnessNavPath))
             } label: {
                 Label { Text(verbatim: AppSection.wellness.title) } icon: { Image(systemName: AppSection.wellness.icon) }
                     .accessibilityIdentifier("tab-wellness")
@@ -392,6 +421,8 @@ struct ContentView: View {
                 }
                 .environment(\.wavePreset, .life)
                 .environment(\.waveColor, selectedTheme.tabLifeColor)
+                .environment(\.artistTabPlaybackVisible, artistTabPlaybackVisible(.life, path: lifeNavPath)
+                             && lifeHistorySelection == nil)
             } label: {
                 Label { Text(verbatim: AppSection.life.title) } icon: { Image(systemName: AppSection.life.icon) }
                     .accessibilityIdentifier("tab-life")

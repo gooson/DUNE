@@ -1,0 +1,217 @@
+@preconcurrency import XCTest
+
+/// Deterministic H01 → H17 → H18 routes. The app provides synthetic HealthKit
+/// intervals and a fixed clock through --uitest-night-sleep-scenario.
+@MainActor
+class NightSleepFixtureUITestBaseCase: SeededUITestBaseCase {
+    nonisolated var nightSleepScenario: String { "full" }
+
+    override var initialTabSelectionArgument: String? { "wellness" }
+
+    override var additionalLaunchArguments: [String] {
+        [
+            "--uitest-night-sleep-scenario", nightSleepScenario,
+            "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+            "-morningBriefingDisabled", "YES"
+        ]
+    }
+
+    func openLastNight() {
+        navigateToWellness()
+        let link = app.buttons["wellness-night-sleep-link"].firstMatch
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-night-sleep-link", maxSwipes: 10))
+        XCTAssertTrue(link.waitForExistence(timeout: 5))
+        link.auditTap()
+        XCTAssertTrue(app.descendants(matching: .any)["night-sleep-screen"].firstMatch.waitForExistence(timeout: 8))
+    }
+
+    func openTonightPlan() {
+        let link = app.buttons["night-sleep-plan-link"].firstMatch
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("night-sleep-plan-link", maxSwipes: 8))
+        XCTAssertTrue(link.waitForExistence(timeout: 5))
+        link.auditTap()
+        XCTAssertTrue(app.descendants(matching: .any)["nightly-plan-screen"].firstMatch.waitForExistence(timeout: 8))
+    }
+
+    func captureNightScreen(named name: String) {
+        if VisualAudit.isEnabled {
+            VisualAudit.capture(name)
+        } else {
+            addScreenshotAttachment(named: name)
+        }
+    }
+
+    func goBackToLastNight() {
+        let floating = app.buttons["BackButton"].firstMatch
+        let back = floating.exists && floating.isHittable
+            ? floating : app.navigationBars.buttons.element(boundBy: 0)
+        XCTAssertTrue(back.waitForExistence(timeout: 5))
+        XCTAssertTrue(back.isHittable)
+        back.auditTap()
+        XCTAssertTrue(app.descendants(matching: .any)["night-sleep-screen"].firstMatch.waitForExistence(timeout: 5))
+    }
+}
+
+@MainActor
+final class NightSleepFullFlowUITests: NightSleepFixtureUITestBaseCase {
+    func testSelectedGapAndTonightPlanEditSaveRevisit() {
+        navigateToWellness()
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-night-sleep-link", maxSwipes: 10))
+        let latestSleep = app.staticTexts["wellness-sleep-latest"].firstMatch
+        XCTAssertTrue(latestSleep.waitForExistence(timeout: 5))
+        XCTAssertTrue(latestSleep.label.contains("6h 42min"))
+        captureNightScreen(named: "H01-night-sleep-entry-full")
+
+        openLastNight()
+        let chart = app.descendants(matching: .any)["night-sleep-stage-chart"].firstMatch
+        XCTAssertTrue(chart.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["night-sleep-segment-picker"].firstMatch.waitForExistence(timeout: 5))
+        captureNightScreen(named: "H17-night-sleep-full")
+
+        // Fixture offsets 131...156 of 429 minutes are REM, the second of six lanes.
+        let firstREM = CGVector(dx: 143.5 / 429, dy: 1.5 / 6)
+        chart.coordinate(withNormalizedOffset: firstREM).auditTap()
+        let selected = app.descendants(matching: .any)["night-sleep-selected-record"].firstMatch
+        XCTAssertTrue(selected.waitForExistence(timeout: 5))
+        XCTAssertTrue(selected.label.contains("REM"))
+
+        app.buttons["night-sleep-segment-picker"].firstMatch.auditTap()
+        let gap = app.buttons["night-sleep-gap-option"].firstMatch
+        XCTAssertTrue(gap.waitForExistence(timeout: 5))
+        gap.auditTap()
+        XCTAssertTrue(selected.label.contains("Recording Gap"))
+        XCTAssertTrue(selected.label.contains("No samples received"))
+        captureNightScreen(named: "H17-night-sleep-selected-gap")
+
+        openTonightPlan()
+        let bedtime = app.descendants(matching: .any)["nightly-plan-bedtime"].firstMatch
+        let wake = app.descendants(matching: .any)["nightly-plan-wake"].firstMatch
+        let status = app.descendants(matching: .any)["nightly-plan-reminder-status"].firstMatch
+        XCTAssertTrue(bedtime.waitForExistence(timeout: 5))
+        XCTAssertTrue(wake.waitForExistence(timeout: 5))
+        XCTAssertTrue(status.waitForExistence(timeout: 5))
+        let originalBedtime = bedtime.label
+        let originalWake = wake.label
+        captureNightScreen(named: "H18-nightly-plan-normal")
+
+        let initialStatus = status.label
+        XCTAssertTrue(app.setSwitch("nightly-plan-reminder-toggle", to: true))
+        XCTAssertNotEqual(status.label, initialStatus, "Enabling the reminder should show its scheduled status")
+        waitForReadyReminderToggle()
+        XCTAssertTrue(app.setSwitch("nightly-plan-reminder-toggle", to: false))
+        XCTAssertEqual(status.label, initialStatus, "Turning off the reminder should restore the unscheduled state")
+        waitForReadyReminderToggle()
+        XCTAssertTrue(app.setSwitch("nightly-plan-reminder-toggle", to: true))
+
+        waitForReadyReminderToggle()
+        let edit = app.buttons["nightly-plan-edit"].firstMatch
+        XCTAssertTrue(edit.waitForExistence(timeout: 5))
+        edit.auditTap()
+        XCTAssertTrue(app.descendants(matching: .any)["nightly-plan-editor"].firstMatch.waitForExistence(timeout: 5))
+        let mode = app.segmentedControls["nightly-plan-wake-mode"].firstMatch
+        XCTAssertTrue(mode.waitForExistence(timeout: 5))
+        let custom = mode.buttons.element(boundBy: 1)
+        XCTAssertTrue(custom.waitForExistence(timeout: 5))
+        custom.auditTap()
+        XCTAssertTrue(app.datePickers["nightly-plan-wake-time"].firstMatch.waitForExistence(timeout: 5))
+        let lead = app.buttons["nightly-plan-lead-time"].firstMatch
+        XCTAssertTrue(lead.waitForExistence(timeout: 5))
+        lead.auditTap()
+        let sixtyMinutes = app.buttons["nightly-plan-lead-60"].firstMatch
+        XCTAssertTrue(sixtyMinutes.waitForExistence(timeout: 5))
+        sixtyMinutes.auditTap()
+        captureNightScreen(named: "H18-nightly-plan-edit-custom")
+        let save = app.buttons["nightly-plan-save"].firstMatch
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        save.auditTap()
+        XCTAssertTrue(app.descendants(matching: .any)["nightly-plan-screen"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertNotEqual(wake.label, originalWake, "Custom wake time should change the displayed plan")
+        XCTAssertNotEqual(bedtime.label, originalBedtime, "Bedtime should follow the saved wake target")
+        let savedWake = wake.label
+        let savedBedtime = bedtime.label
+        waitForReadyReminderToggle()
+        let savedReminder = status.label
+
+        goBackToLastNight()
+        openTonightPlan()
+        XCTAssertEqual(app.descendants(matching: .any)["nightly-plan-wake"].firstMatch.label, savedWake)
+        XCTAssertEqual(app.descendants(matching: .any)["nightly-plan-bedtime"].firstMatch.label, savedBedtime)
+        XCTAssertEqual(app.descendants(matching: .any)["nightly-plan-reminder-status"].firstMatch.label, savedReminder)
+        captureNightScreen(named: "H18-nightly-plan-saved-revisit")
+    }
+
+    func testSavedPlanReturnsUsingPlatformBack() {
+        openLastNight()
+        openTonightPlan()
+        let wake = app.descendants(matching: .any)["nightly-plan-wake"].firstMatch
+        XCTAssertTrue(wake.waitForExistence(timeout: 5))
+        let initialWake = wake.label
+        let edit = app.buttons["nightly-plan-edit"].firstMatch
+        XCTAssertTrue(edit.waitForExistence(timeout: 5))
+        edit.auditTap()
+        let custom = app.segmentedControls["nightly-plan-wake-mode"].buttons.element(boundBy: 1)
+        XCTAssertTrue(custom.waitForExistence(timeout: 5))
+        custom.auditTap()
+        let save = app.buttons["nightly-plan-save"].firstMatch
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        save.auditTap()
+        let plan = app.descendants(matching: .any)["nightly-plan-screen"].firstMatch
+        XCTAssertTrue(plan.waitForExistence(timeout: 5))
+        let updatedWake = wake.label
+        XCTAssertNotEqual(updatedWake, initialWake)
+        goBackToLastNight()
+        XCTAssertFalse(plan.exists && plan.isHittable)
+        openTonightPlan()
+        XCTAssertEqual(wake.label, updatedWake)
+        captureNightScreen(named: "H18-nightly-plan-saved-revisit")
+    }
+
+    private func waitForReadyReminderToggle() {
+        let toggle = app.switches["nightly-plan-reminder-toggle"].firstMatch
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true"), object: toggle)
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 5), .completed)
+    }
+}
+
+@MainActor
+final class NightSleepAggregateUITests: NightSleepFixtureUITestBaseCase {
+    nonisolated override var nightSleepScenario: String { "aggregate" }
+
+    func testAggregateOnlyHasNoInventedStages() {
+        openLastNight()
+        XCTAssertTrue(app.descendants(matching: .any)["night-sleep-total-only"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.descendants(matching: .any)["night-sleep-stage-chart"].firstMatch.exists)
+        captureNightScreen(named: "H17-night-sleep-aggregate-only")
+    }
+}
+
+@MainActor
+final class NightSleepScarceUITests: NightSleepFixtureUITestBaseCase {
+    nonisolated override var nightSleepScenario: String { "scarce" }
+
+    func testScarceRecordExplainsMissingTimeline() {
+        openLastNight()
+        XCTAssertTrue(app.descendants(matching: .any)["night-sleep-empty"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.descendants(matching: .any)["night-sleep-stage-chart"].firstMatch.exists)
+        captureNightScreen(named: "H17-night-sleep-scarce")
+    }
+}
+
+@MainActor
+final class NightSleepBlockedUITests: NightSleepFixtureUITestBaseCase {
+    nonisolated override var nightSleepScenario: String { "blocked" }
+
+    func testDeniedNotificationKeepsPlanReadable() {
+        openLastNight()
+        openTonightPlan()
+        XCTAssertTrue(app.descendants(matching: .any)["nightly-plan-bedtime"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["nightly-plan-wake"].firstMatch.waitForExistence(timeout: 5))
+        let status = app.descendants(matching: .any)["nightly-plan-reminder-status"].firstMatch
+        XCTAssertTrue(status.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["nightly-plan-notification-settings"].firstMatch.waitForExistence(timeout: 5))
+        let reminder = app.switches["nightly-plan-reminder-toggle"].firstMatch
+        XCTAssertTrue(reminder.waitForExistence(timeout: 5))
+        XCTAssertFalse(reminder.isEnabled)
+        captureNightScreen(named: "H18-nightly-plan-permission-blocked")
+    }
+}

@@ -1,0 +1,141 @@
+Attributes: Application, 0x115bf7840, pid: 18222, label: 'DUNE'
+Element subtree:
+ →Application, 0x115bf7840, pid: 18222, label: 'DUNE'
+    Window, 0x115bf6440, {{0.0, -0.0}, {951.0, 669.0}}
+      Other, 0x115bf4c80, {{0.0, -0.0}, {951.0, 669.0}}
+      Other, 0x115bf4dc0, {{0.0, -0.0}, {951.0, 669.0}}
+        Other, 0x115bf4f00, {{0.0, -0.0}, {951.0, 669.0}}
+          Other, 0x115bf5040, {{0.0, -0.0}, {951.0, 669.0}}
+            Other, 0x115bf5680, {{0.0, -0.0}, {951.0, 669.0}}
+              Other, 0x115bf57c0, {{0.0, -0.0}, {867.0, 635.0}}
+              Other, 0x115bf5900, {{0.0, -0.0}, {951.0, 669.0}}
+                Other, 0x115bf5a40, {{0.0, -0.0}, {951.0, 669.0}}
+                  Other, 0x115bf5cc0, {{0.0, -0.0}, {951.0, 669.0}}
+                    Other, 0x115bf61c0, {{0.0, -0.0}, {951.0, 669.0}}
+                      Other, 0x115bf6e40, {{0.0, -0.0}, {951.0, 669.0}}
+                        Other, 0x115bf66c0, {{0.0, -0.0}, {951.0, 669.0}}
+                          Other, 0x115bf6800, {{0.0, -0.0}, {951.0, 669.0}}
+                            NavigationBar, 0x115bf7ac0, {{0.0, 24.0}, {951.0, 58.0}}, identifier: 'Last Night’s Sleep'
+                              StaticText, 0x115bf7c00, {{20.0, 31.0}, {234.0, 34.0}}, label: 'Last Night’s Sleep'
+                            Toolbar, 0x115bf7980, {{0.0, -0.0}, {951.0, 669.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x115bf6bc0, {{0.0, -0.0}, {951.0, 669.0}}
+                            Other, 0x115bf6a80, {{0.0, -0.0}, {951.0, 669.0}}
+                              Other, 0x115bf6300, {{0.0, -0.0}, {951.0, 669.0}}
+                                Other, 0x115bf6580, {{0.0, -0.0}, {951.0, 669.0}}
+                                  Other, 0x115bf7d40, {{0.0, -0.0}, {951.0, 669.0}}
+                                    Image, 0x115bf6080, {{0.0, -91.7}, {951.0, 760.7}}, identifier: 'night-sleep-screen'
+                                    ScrollView, 0x115bf5e00, {{0.0, -0.0}, {951.0, 669.0}}, identifier: 'night-sleep-screen'
+                                      Other, 0x115bf5f40, {{0.0, -0.0}, {951.0, 669.0}}
+                                        Other, 0x115bf5b80, {{0.0, -0.0}, {951.0, 122.0}}
+                                      Other, 0x115bf5400, {{0.0, -0.0}, {951.0, 669.0}}
+                                      Other, 0x115bf5540, {{0.0, 82.0}, {867.0, 945.3}}
+                                        StaticText, 0x115bf5180, {{113.5, 118.0}, {153.0, 63.0}}, identifier: 'night-sleep-duration', label: 'Recorded Sleep, 6h 42min'
+                                          StaticText, 0x115bf52c0, {{113.5, 118.0}, {125.3, 20.3}}, label: 'Recorded Sleep'
+                                          StaticText, 0x1156cf340, {{113.5, 140.3}, {153.0, 40.7}}, identifier: 'night-sleep-duration', label: '6h 42min'
+                                        StaticText, 0x1156cef80, {{113.5, 193.0}, {136.0, 34.3}}, label: 'Asleep From, Dec 12 at 11:38 PM'
+                                          StaticText, 0x1157cbe80, {{113.5, 193.0}, {70.7, 14.3}}, label: 'Asleep From'
+                                          StaticText, 0x115be7700, {{113.5, 209.3}, {136.0, 18.0}}, label: 'Dec 12 at 11:38 PM'
+                                        StaticText, 0x115be70c0, {{626.2, 193.0}, {127.3, 34.3}}, label: 'Final Wake, Dec 13 at 6:47 AM'
+                                          StaticText, 0x115be6bc0, {{626.2, 193.0}, {60.7, 14.3}}, label: 'Final Wake'
+                                          StaticText, 0x115be7980, {{626.2, 209.3}, {127.3, 18.0}}, label: 'Dec 13 at 6:47 AM'
+                                        StaticText, 0x115be7200, {{113.5, 239.3}, {166.7, 20.3}}, label: 'Sleep Stage Timeline'
+                                        StaticText, 0x115be7340, {{113.5, 271.7}, {49.7, 14.3}}, label: 'Midnight'
+                                        StaticText, 0x115be7480, {{167.2, 271.7}, {54.3, 14.3}}, label: '12:00 AM'
+                                        Other, 0x115be75c0, {{218.3, 290.0}, {535.3, 162.0}}, identifier: 'night-sleep-stage-chart', label: 'Sleep Stage Timeline'
+                                        StaticText, 0x115be6d00, {{218.5, 456.0}, {49.7, 13.3}}, label: '11:38 PM'
+                                        StaticText, 0x115be7c00, {{710.2, 456.0}, {43.3, 13.3}}, label: '6:47 AM'
+                                        Button, 0x115be6e40, {{113.3, 481.3}, {640.3, 44.0}}, identifier: 'night-sleep-segment-picker', label: 'Select a Sleep Interval'
+                                          Button, 0x115be4000, {{113.3, 481.3}, {640.3, 44.0}}
+                                            StaticText, 0x115be43c0, {{113.3, 481.3}, {640.3, 44.0}}, label: 'Select a Sleep Interval'
+                                            Image, 0x115be4140, {{741.0, 495.7}, {10.7, 15.3}}, identifier: 'chevron.up.chevron.down', label: 'Up And Down Chevrons'
+                                        StaticText, 0x115be7ac0, {{113.3, 537.3}, {640.3, 110.3}}, identifier: 'night-sleep-selected-record', label: 'Recording Gap, Dec 13 at 4:05 AM–4:15 AM, 10 min, No samples received in this interval.'
+                                          StaticText, 0x115be7d40, {{125.5, 549.3}, {117.3, 20.3}}, label: 'Recording Gap'
+                                          StaticText, 0x115be7e80, {{125.5, 573.7}, {192.3, 18.0}}, label: 'Dec 13 at 4:05 AM–4:15 AM'
+                                          StaticText, 0x115bf8000, {{125.5, 595.7}, {47.0, 18.0}}, label: '10 min'
+                                          StaticText, 0x115bf8140, {{125.5, 617.7}, {246.3, 18.0}}, label: 'No samples received in this interval.'
+                                        Other, 0x115bf8280, {{113.5, 659.7}, {622.7, 34.3}}
+                                          StaticText, 0x115bf83c0, {{113.5, 659.7}, {49.3, 34.3}}, label: 'Awake, 17 min'
+                                            StaticText, 0x115bf8500, {{113.5, 659.7}, {36.3, 14.3}}, label: 'Awake'
+                                            StaticText, 0x115bf8640, {{113.5, 676.0}, {49.3, 18.0}}, label: '17 min'
+                                          StaticText, 0x115bf8780, {{243.1, 659.7}, {68.0, 34.3}}, label: 'REM, 1h 34min'
+                                            StaticText, 0x115bf88c0, {{243.1, 659.7}, {25.7, 14.3}}, label: 'REM'
+                                            StaticText, 0x115bf8a00, {{243.1, 676.0}, {68.0, 18.0}}, label: '1h 34min'
+                                          StaticText, 0x115bf8b40, {{372.7, 659.7}, {68.0, 34.3}}, label: 'Core, 3h 46min'
+                                            StaticText, 0x115bf8c80, {{372.7, 659.7}, {27.0, 14.3}}, label: 'Core'
+                                            StaticText, 0x115bf8dc0, {{372.7, 676.0}, {68.0, 18.0}}, label: '3h 46min'
+                                          StaticText, 0x115bf8f00, {{502.3, 659.7}, {68.0, 34.3}}, label: 'Deep, 1h 10min'
+                                            StaticText, 0x115bf9040, {{502.3, 659.7}, {30.0, 14.3}}, label: 'Deep'
+                                            StaticText, 0x115bf9180, {{502.3, 676.0}, {68.0, 18.0}}, label: '1h 10min'
+                                          StaticText, 0x115bf92c0, {{631.9, 659.7}, {104.3, 34.3}}, label: 'Unclassified Sleep, 12 min'
+                                            StaticText, 0x115bf9400, {{631.9, 659.7}, {104.3, 14.3}}, label: 'Unclassified Sleep'
+                                            StaticText, 0x115bf9540, {{631.9, 676.0}, {49.3, 18.0}}, label: '12 min'
+                                        StaticText, 0x115bf9680, {{113.5, 761.0}, {640.0, 18.0}}, label: 'Awakenings of at least 5 min, 2'
+                                        StaticText, 0x115bf97c0, {{113.5, 791.0}, {640.0, 18.0}}, label: 'Total Awake, 17 min'
+                                        Button, 0x115bf9900, {{113.5, 832.8}, {640.0, 20.3}}, label: 'Longest Awakening, 12 min'
+                                          StaticText, 0x115bf9a40, {{113.5, 832.8}, {147.3, 20.3}}, label: 'Longest Awakening'
+                                          StaticText, 0x115bf9b80, {{113.5, 832.8}, {640.0, 20.3}}, label: 'Longest Awakening, 12 min'
+                                        StaticText, 0x115bf9cc0, {{113.5, 877.0}, {504.3, 14.3}}, label: 'Recorded sleep includes unclassified sleep. Awake time and recording gaps are separate.'
+                                        Button, 0x115bf9e00, {{113.3, 947.3}, {640.3, 44.0}}, identifier: 'night-sleep-plan-link', label: 'Tonight’s Plan'
+                                          StaticText, 0x115bf9f40, {{113.3, 947.3}, {640.3, 44.0}}, label: 'Tonight’s Plan'
+                                          Image, 0x115bfa080, {{115.3, 961.0}, {15.3, 16.3}}, identifier: 'moon.stars', label: 'Clear Night'
+                                          Image, 0x115bfa1c0, {{746.3, 964.0}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Forward'
+                                      Other, 0x115bfa300, {{918.0, 82.0}, {30.0, 532.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                                        Other, 0x115bfa440, {{945.0, 85.0}, {3.0, 331.7}}
+                                      Other, 0x115bfa580, {{918.0, 82.0}, {30.0, 532.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                                        Other, 0x115bfa6c0, {{945.0, 85.0}, {3.0, 331.7}}
+                Other, 0x115bfa800, {{0.0, -0.0}, {951.0, 669.0}}
+                  Toolbar, 0x115bfa940, {{0.0, -0.0}, {951.0, 669.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x115bfaa80, {{0.0, -0.0}, {951.0, 669.0}}
+                      Other, 0x115bfabc0, {{0.0, -0.0}, {951.0, 669.0}}
+                        Other, 0x115bfad00, {{0.0, -0.0}, {951.0, 669.0}}
+                          Other, 0x115bfae40, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x115bfaf80, {{879.0, 124.0}, {48.0, 48.0}}
+                              Other, 0x115bfb0c0, {{879.0, 124.0}, {48.0, 48.0}}
+                                Other, 0x115bfb200, {{884.0, 129.0}, {38.0, 38.0}}
+                                  Other, 0x115bfb340, {{884.0, 129.0}, {38.0, 38.0}}
+                                    Button, 0x115bfb480, {{884.0, 129.0}, {38.0, 38.0}}, identifier: 'BackButton'
+                        Other, 0x115bfb5c0, {{0.0, -0.0}, {951.0, 669.0}}
+                          Other, 0x115bfb700, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x115bfb840, {{879.0, 433.0}, {48.0, 212.0}}
+                              Other, 0x115bfb980, {{879.0, 433.0}, {48.0, 212.0}}
+                                Other, 0x115bfbac0, {{879.0, 433.0}, {48.0, 212.0}}
+                                  Other, 0x115bfbc00, {{879.0, 433.0}, {48.0, 212.0}}
+                                    Other, 0x115bfbd40, {{879.0, 433.0}, {48.0, 212.0}}
+                                      Other, 0x115bfbe80, {{879.0, 433.0}, {48.0, 212.0}}
+                                        Other, 0x1157d0000, {{879.0, 433.0}, {44.0, 58.0}}
+                                        Other, 0x1157d0140, {{879.0, 433.0}, {48.0, 212.0}}
+                                          Button, 0x1157d0280, {{881.0, 435.0}, {44.0, 58.0}}, identifier: 'tab-today', label: 'Today'
+                                            Image, 0x1157d03c0, {{890.3, 447.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: 'Heart on a text clipboard, filled'
+                                          Button, 0x1157d0500, {{881.0, 485.0}, {44.0, 58.0}}, identifier: 'tab-activity', label: 'Activity'
+                                            Image, 0x1157d0640, {{891.3, 498.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: 'Flame'
+                                          Button, 0x1157d0780, {{881.0, 535.0}, {44.0, 58.0}}, identifier: 'tab-wellness', label: 'Wellness', Selected
+                                            Image, 0x1157d08c0, {{888.7, 551.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: 'Leaf'
+                                          Button, 0x1157d0a00, {{881.0, 585.0}, {44.0, 58.0}}, identifier: 'tab-life', label: 'Life'
+                                            Image, 0x1157d0b40, {{887.0, 600.3}, {32.0, 27.3}}, identifier: 'checklist', label: 'Checklist with checkmarks'
+                                        Other, 0x1157d0c80, {{879.0, 433.0}, {48.0, 212.0}}
+                                        Other, 0x1157d0dc0, {{879.0, 433.0}, {48.0, 212.0}}
+                                          Other, 0x1157d0f00, {{879.0, 433.0}, {48.0, 212.0}}
+                                            Other, 0x1157d1040, {{879.0, 433.0}, {48.0, 212.0}}
+                                              Other, 0x1157d1180, {{879.0, 433.0}, {48.0, 212.0}}
+                                                Other, 0x1157d12c0, {{879.0, 433.0}, {48.0, 212.0}}
+                                              Other, 0x1157d1400, {{879.0, 433.0}, {48.0, 212.0}}
+                                        Other, 0x1157d1540, {{881.0, 535.0}, {44.0, 58.0}}
+                                          Other, 0x1157d1680, {{881.0, 535.0}, {44.0, 58.0}}
+                                            Other, 0x1157d17c0, {{881.0, 535.0}, {44.0, 58.0}}
+                                            Other, 0x1157d1900, {{881.0, 535.0}, {44.0, 58.0}}
+                                              Other, 0x1157d1a40, {{881.0, 535.0}, {44.0, 58.0}}
+                                                Other, 0x1157d1b80, {{881.0, 535.0}, {44.0, 58.0}}
+                                                  Other, 0x1157d1cc0, {{881.0, 535.0}, {44.0, 58.0}}
+                                                Other, 0x1157d1e00, {{881.0, 535.0}, {44.0, 58.0}}
+                                              Other, 0x1157d1f40, {{881.0, 535.0}, {44.0, 58.0}}
+              Other, 0x1157d2080, {{433.5, 317.5}, {0.0, 0.0}}
+    Window, 0x1157d21c0, {{0.0, -0.0}, {951.0, 669.0}}
+      Other, 0x1157d2300, {{0.0, -0.0}, {951.0, 669.0}}
+        Other, 0x1157d2440, {{0.0, -0.0}, {951.0, 669.0}}
+Path to element:
+ →Application, 0x115bf7840, pid: 18222, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x1157d2580, pid: 18222, label: 'DUNE'
+  }

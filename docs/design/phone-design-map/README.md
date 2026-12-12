@@ -9,6 +9,10 @@ status: in-progress
 
 # DUNE 전체 디자인맵
 
+2026-12-12 [S05·S06 새 소식 실제 화면](actual/whats-new-visual-2026-12-12/index.html)에 iPhone·iPad 목록과 상세, Duo 접힘·펼침 목록과 펼침 상세를 등록했다. Today 인스펙터 수정 후 Duo 접힘 복귀 직후의 상세·사진·영상을 추가했다. 건강 Q&A는 Duo 접힘의 일반 글씨, iPhone과 Duo 펼침의 최대 글씨에서 실제 앱 화면을 확인했다. 수정 전 팝오버 화면도 기록에 남겼다.
+
+2026-12-12 [최근 추가 화면 12종 재설계](actual/recent-screen-redesign-2026-12-07/index.html)를 추가했다. 전용 시뮬레이터에서 새로 촬영한 붉은 항적 다크 테마의 합성 기록 갤러리다. iPhone 18 Pro Max 15장 · iPad Pro 13형 (M5) 15장 · iPhone Duo 접힘 15장 · iPhone Duo 펼침 15장. 화면별 출처와 미확인 범위를 갤러리에 기록했다.
+
 2026-12-03 [운동 메뉴 iPhone·Watch 실제 화면 19장](actual/workout-menu-flow-2026-12-03/index.html)을 추가했다. 오늘 탭 진입, 한국어 주간 계획의 휴식일, 28분 입력과 25분 계단 운동 선택, 운동 준비·오늘 계획 저장·재실행 후 유지, 계단 운동의 실제 레벨 2 기록과 재진입 상세를 통과한 선택 UI 캡처로 확인했다. Watch 46mm의 가능한 시간 27→28분, 기본 두 결과에서 전체 보기, 계획 추가·운동 준비·기존 운동 화면과 백업 안내가 있는 별도 진입 화면을 선택 UI 3/3 통과 원본으로 연결했다. 일반 흐름 7장에는 백업 안내가 없다. 최종 재촬영에서 12월 3일 계획 추가 완료 문구도 화면에 읽히게 표시됐다. 전체 결과 PNG는 스크롤한 한 화면만, 운동 준비 PNG는 몸 상태 질문의 윗부분만 보여 아래 내용은 이 캡처의 직접 증거가 아니다. iPad·Duo는 새 실제 캡처 대기다. [흐름 시안](../layout-map/workout-menu-flow.html)과 실제 화면을 구분한다.
 
 2026-12-01 [두 항해 테마의 실제 화면 등록 상태](actual/maritime-theme-2026-12-01/index.html)를 추가했다. iPhone 18 Pro에서 두 테마의 S01 라이트·다크와 재진입, T03·T04 라이트·다크, A01·H01·L01 라이트의 캡처 20개 상태와 중복을 제거한 실제 PNG 19개를 등록했다. 초기 소스 `401faa993`의 지정 UI 검사 4/4와 대비 수정 후 `e476c004e`의 루트 검사 2/2 통과 영수증을 구분해 보존했다. 수정 전 라이트 T03·T04 원본은 임시 출처에 보존하고 실제 화면 갤러리에서는 수정 후 캡처로 교체했다. [iPad Pro 13-inch (M5) 라이트 실제 화면](actual/maritime-theme-2026-12-01/ipad/index.html)은 수정 후 소스 `e476c004e`의 두 테마 × S01·T03·T04·A01·H01·L01 원본 PNG 12개와 지정 검사 2/2 통과 영수증, 선택 상태·Today·상세 AX 근거를 담는다. 갤러리는 작은 JPEG을 보여주고 원본 PNG에 연결한다. [Watch Home·All Exercises·Workout 여섯 장](actual/maritime-theme-2026-12-01/watch/index.html)은 `111f0acf5`의 정리된 백업 fixture 재촬영이며 지정 검사 4/4 통과와 가림 없는 화면을 확인했다. [Duo 접힘 활성 LCD 열두 장](actual/maritime-theme-2026-12-01/duo-folded/index.html)과 [펼침 활성 LCD-1 열두 장](actual/maritime-theme-2026-12-01/duo-unfolded/index.html)은 `9b141d7fa`에서 각각 전후 활성 화면 readback과 호스트 원본 PNG·AX를 보존하고 지정 검사 2/2씩 통과했다. 숫자 힌지 각도 readback은 사용할 수 없어 요청 0°·180°와 관측 활성 화면을 구분한다. iPhone 다크 A01·H01·L01은 새 캡처 대기이며 단발 움직임의 시간·저전력·동작 줄이기 및 측정 대비는 이 실행의 증거가 아니다. [11개 테마 브라우저 시안](../theme-map/themes/artist-editions.html)과 기존 아홉 테마의 PNG는 새 앱 화면의 증거가 아니다.
@@ -83,7 +87,27 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 2026-10-22 컨디션 일간 이력과 히어로 점수 정렬 수정 후, 이 작업의 전용 시뮬레이터에서 일반 iPhone·iPad의 T04와 Duo 접힘의 A01·H01·L01·T04를 새로 캡처했다. 해당 테스트는 각각 1개·1개·4개 통과했다. Duo 접힘 T03은 기존 캡처 테스트의 시작 탭 누락으로 실패했고, 후속 실행은 Xcode가 모든 시뮬레이터 목적지를 인식하지 못해 시작되지 않았다. 사용자 지시로 추가 캡처 검증을 중단하고 이 한계를 기록한다. Duo 접힘 T03과 Duo 펼침 T04는 최신 변경의 캡처로 갱신하지 못했으며, 기존 이미지를 이번 변경의 완료 증거로 사용하지 않는다. `xcodebuild -showdestinations -project DUNE/DUNE.xcodeproj -scheme DUNEUITests`에 전용 Duo가 다시 나타나면 두 화면만 재검증한다.
 
+[T26 새 배지 획득과 T16 개인 기록 실제 화면](actual/badge-reveal-2026-12-12/index.html)에서 캡처 기기·테스트·출처를 확인할 수 있다.
+
 ## 화면 수정 시 갱신
+
+2026-12-13 [물 한 잔 기록하기](actual/water-visual-2026-12-13/index.html)에 실제 앱 화면 30장을 추가했다. L01의 미기록, 목표 유무, 첫 잔, 추가 기록과 되돌리기, L14의 물·카페인 입력, Watch H06·H07의 빠른 기록과 취소를 담았다. 합성 기록으로 iPhone 18 Pro, iPad Pro 13형, Duo 접힘과 펼침, Watch 40mm와 46mm를 확인했다. 펼침은 LCD-1을 확인한 뒤 951×669pt 창에서 직접 촬영한 2853×2007px 원본을 썼다. [촬영 정보](actual/water-visual-2026-12-13/manifest.json)에 테스트, 언어, 소스 커밋, 결과 번들과 원본 출처를 기록했다.
+
+2026-12-13 [신체 나이 Beta 개발 빌드 실제 화면 24장](actual/wellness-body-age-beta-2026-12-13/index.html)을 등록했다. 전용 iPhone, iPad, Duo 접힘·펼침에서 H01 진입점과 H15 상세의 추정값 표시, 기록 부족, 펼친 근거를 합성 자료로 확인했다.
+
+2026-12-13 [지난밤 수면과 오늘 밤 계획 실제 화면 28장](actual/nightly-sleep-flow-2026-12-13/index.html)을 등록했다. iPhone, iPad, Duo 접힘·펼침에서 H01·H17–H19의 진입, 구간 선택, 계획 편집과 저장을 확인했다. Duo 펼침 화면은 테스트 체크포인트에 맞춰 활성 내부 패널에서 직접 캡처했다.
+
+2026-12-12 [W27·W28 운동 이미지 공유 · iPhone·iPad·Duo 접힘·펼침 실제 화면 41장](actual/workout-share-editions-2026-12-12/index.html)을 등록했다. 합성 기록으로 설정과 공개 범위 변경을 확인했다.
+
+2026-12-12 [오늘 운동량 실제 화면 19장](actual/today-workout-load-2026-12-12/index.html)을 등록했다. 일반 iPhone·iPad·Duo 접힘·펼침에서 A01 요약, A22 권장 범위와 근거, A23 운동별 기여 및 Activity로 복귀를 확인했다. 일반 iPhone에서는 기준선 부족, 운동 강도 누락, 0건, 부분 합계, 조회 실패 및 붉은 항적 다크의 한국어 최대 글씨도 확인했다. Duo는 실행 전후 외부 LCD와 내부 LCD-1의 활성 상태를 확인했다.
+
+2026-12-12 [웰니스 기록 범위 실제 화면 16장](actual/wellness-record-coverage-2026-12-12/index.html)을 등록했다. iPhone·iPad·Duo 접힘·펼침의 H01 진입 행, H15 기록 범위와 일부 조회 실패, H16 수면 측정 내역을 합성 데이터로 확인했다. Duo는 실행 전후에 활성 LCD와 LCD-1을 조회하고 실제 PNG 및 접근성 자료로 확인했다.
+
+2026-12-12 [GymKit 실제 화면](actual/gymkit-2026-12-12/index.html)에 iPhone·iPad·Watch와 전용 Duo의 접힘·펼침 캡처를 보존했다. 운동 메뉴, 연결 안내, W28의 GymKit 출처 표시 여부를 합성 운동 기록으로 확인했다. Duo의 활성 패널을 검사 전후에 확인했고, 펼침은 내부 패널에서 직접 캡처했다.
+
+2026-12-12 [붉은 호흡 실제 화면 64장](actual/red-breath-2026-12-12/index.html)을 등록했다. iPhone, iPad, Duo 접힘, Duo 펼침, Watch 46mm, Watch 40mm, WidgetKit에서 전용 시뮬레이터로 촬영한 화면과 출처를 남겼다.
+
+2026-12-12 [Watch 세트 휴식 시간 조절](actual/watch-rest-adjustment-2026-12-12/index.html)의 40mm·46mm 한국어 기본 글씨 화면을 등록했다. 실제 세트 완료 후 +30초 탭, 길게 누르기, ±10초 조절, 카운트다운 지속과 만료 후 다음 세트 진입을 확인했다. S09 기본, S18 조절 행과 S10·S16 RPE 캡처를 갱신했다.
 
 2026-12-06 [Today 하루 타임라인 실제 화면](actual/today-timeline-2026-12-06/index.html)에 T03·T21·T24·T25·W27·W28의 통과 캡처 56장을 등록했다. 일반 iPhone·iPad·Duo 펼침에서 Apple 건강 백업 경고를 펼친 채 날짜 선택과 과거 타임라인 진입을 확인했다. Duo 펼침에서는 실제로 스크롤한 뒤 운동 상세에서 돌아와 같은 날짜와 행 위치를 유지했다. 이전 실패의 화면과 기기별 캡처 출처는 갤러리에 남겼다.
 
@@ -98,6 +122,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 2026-12-05 [Today 날짜 탐색 실제 화면 32장](actual/today-date-2026-12-05/index.html)을 등록했다. iPhone 18 Pro, iPad Pro 13형, Duo 접힘·펼침에서 T03·T04·T20·T21과 W27을 확인했다. 합성 기록으로 운동 시작 시각, 기록 누락, 저장된 0점, 상세 왕복과 오늘 복귀를 검증했다. 캡처마다 XCTest 결과와 앱 코드의 출처가 있으며, Duo는 테스트 전후의 활성 디스플레이도 기록했다.
 
 2026-12-05 [W27·W28 유산소 상세 실제 화면](actual/cardio-details-2026-12-05/index.html)에 계단 레벨, 자전거 구간 조회 오류, 러닝 차트 순서 편집을 등록했다. iPhone 일반·최대 글씨와 iPad·Duo 접힘·펼침의 구간 배치를 포함한다. 갤러리에는 합성 데이터로 촬영한 원본 11장과 기기별 검증 범위를 기록했다.
+
+2026-12-12 [천국의 계단 층수 실제 화면](actual/stair-floors-2026-12-12/index.html)에 새 캡처 21장을 등록했다. Watch C02·C10·F07에서 걸음 감지, 추정 80층, 종료 요약의 버튼 여백과 계기판 입력 화면을 확인했다. iPhone·iPad·Duo 접힘·펼침의 W27·W28에서 추정 80층을 계기판 값 82층으로 저장하는 흐름과 원본 층수 누락 표시를 확인했다. Duo는 테스트 전후 활성 화면을 조회했고, 펼침은 XCTest 체크포인트에서 내부 화면을 직접 캡처했다.
 
 2026-12-01 Watch 실내 달리기에서 경사도를 거리 제목 옆으로 옮긴 뒤 [C14·C15 실제 화면 4장](actual/watch-incline-compact-2026-12-01/index.html)을 등록했다. 40mm 영어와 46mm 한국어에서 스크롤 전 표시를 확인했다. 40mm에서는 거리 수치 상단 터치, 경사도 적용, 종료 후 이력을 함께 검증했다.
 

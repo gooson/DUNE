@@ -32,6 +32,7 @@ struct DashboardView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.appTheme) private var theme
+    @Environment(\.artistTabPlaybackVisible) private var artistTabPlaybackVisible
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
     private let library: ExerciseLibraryQuerying = ExerciseLibraryService.shared
@@ -50,6 +51,7 @@ struct DashboardView: View {
     private let onInspectMetric: (HealthMetric) -> Void
     private let onOpenHealthDataQA: () -> Void
     private let launchExperienceReady: Bool
+    @Environment(\.requestWorkoutHealthAccess) private var requestWorkoutHealthAccess
     private let canLoadHealthKitData: Bool
     private let hasFailedHealthKitAuthorization: Bool
     private let sharedHealthDataService: SharedHealthDataService?
@@ -117,7 +119,8 @@ struct DashboardView: View {
                     DashboardSkeletonView()
                 } else if viewModel.shouldShowSkeleton(
                     canLoadHealthKitData: canLoadHealthKitData,
-                    hasFailedHealthKitAuthorization: hasFailedHealthKitAuthorization
+                    hasFailedHealthKitAuthorization: hasFailedHealthKitAuthorization,
+                    awaitsHealthKitAuthorization: requestWorkoutHealthAccess == nil
                 ) {
                     DashboardSkeletonView()
                 } else if viewModel.sortedMetrics.isEmpty && !viewModel.isLoading {
@@ -181,6 +184,8 @@ struct DashboardView: View {
         .environment(\.weatherAtmosphere, cachedWeatherAtmosphere)
         .backgroundPreferenceValue(TabHeroFramePreferenceKey.self) { heroFrame in
             TabWaveBackground()
+                .environment(\.artistTabPlaybackVisible, artistTabPlaybackVisible
+                    && !showsDatePicker && !isShowingPinnedEditor && !isShowingBriefing && templateNudgeToSave == nil)
                 .environment(\.tabHeroStartLineInset, heroFrame.map(TabHeroStartLine.inset(for:)))
         }
         .navigationDestination(for: ConditionScore.self) { score in

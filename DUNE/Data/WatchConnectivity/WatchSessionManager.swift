@@ -1,7 +1,8 @@
+import AVFoundation
 import Foundation
-@preconcurrency import WatchConnectivity
 import Observation
 import SwiftData
+@preconcurrency import WatchConnectivity
 
 /// Manages WatchConnectivity session for syncing workout data with Apple Watch
 @Observable
@@ -32,6 +33,9 @@ final class WatchSessionManager: NSObject {
     /// Terminal state is independent of HealthKit mirroring and record synchronization.
     var onWorkoutEnded: ((WatchWorkoutSnapshot) -> Void)?
     private var workoutLifecycleOrdering = WatchWorkoutLifecycleOrdering()
+    @ObservationIgnored private lazy var runningVoiceSpeaker = AVRunningVoiceSpeaker()
+    @ObservationIgnored private var playingRunningVoiceID: UUID?
+    @ObservationIgnored private var runningVoiceCancellations = WatchRunningVoiceCancellations()
 
     /// Serializes delegate message handling — cancel-before-spawn
     /// Last template snapshot pushed to Watch (used to respond to pull-requests).
@@ -59,6 +63,27 @@ final class WatchSessionManager: NSObject {
         let session = WCSession.default
         session.delegate = self
         session.activate()
+    }
+
+    private func playRunningVoice(_ cue: WatchRunningVoiceCue, onFinish: @escaping @MainActor () -> Void) -> Bool {
+        let now = Date()
+        guard !runningVoiceCancellations.contains(cue.id, at: now),
+              playingRunningVoiceID == nil, cue.canPlay(at: now),
+              AVAudioSession.sharedInstance().isOtherAudioPlaying else { return false }
+        let started = runningVoiceSpeaker.play(
+            cue.text, language: cue.language, volume: cue.volume, requiresHeadphones: true
+        ) { [weak self] in
+            self?.playingRunningVoiceID = nil
+            onFinish()
+        }
+        if started { playingRunningVoiceID = cue.id }
+        return started
+    }
+
+    private func cancelRunningVoice(_ id: UUID) {
+        runningVoiceCancellations.record(id, at: Date())
+        guard playingRunningVoiceID == id else { return }
+        runningVoiceSpeaker.stop(notifyCompletion: true)
     }
 
     /// Full snapshots are independently mergeable; data delivery survives disconnection.
@@ -436,6 +461,43 @@ final class WatchSessionManager: NSObject {
         return AppTheme.desertWarm.rawValue
     }
 
+    func publishIntakeSnapshot() {
+        guard WCSession.isSupported(), let snapshot = IntakePhoneStore.shared.snapshot() else { return }
+        let session = WCSession.default
+        guard session.activationState == .activated, session.isWatchAppInstalled else { return }
+        publishIntakeSnapshot(snapshot, using: session)
+    }
+
+    private func publishIntakeSnapshot(_ snapshot: IntakeSnapshot, using session: WCSession) {
+        do {
+            var context = session.applicationContext
+            context[IntakeConnectivityKey.snapshot] = try JSONEncoder().encode(snapshot)
+            try session.updateApplicationContext(context)
+        } catch {
+            AppLogger.data.error("Could not publish intake state")
+        }
+    }
+
+    private func receiveIntakeCommand(_ data: Data, using session: WCSession) {
+        guard let command = try? JSONDecoder().decode(IntakeCommand.self, from: data) else { return }
+
+        let snapshot: IntakeSnapshot?
+        do {
+            try IntakePhoneStore.shared.receive(command)
+            snapshot = IntakePhoneStore.shared.snapshot()
+        } catch {
+            snapshot = nil
+            AppLogger.data.error("Could not save a Watch intake operation")
+        }
+
+        guard session.activationState == .activated, session.isWatchAppInstalled else { return }
+        let receipt = IntakeReceipt(commandID: command.id, snapshot: snapshot)
+        if let data = try? JSONEncoder().encode(receipt) {
+            session.transferUserInfo([IntakeConnectivityKey.receipt: data])
+        }
+        if let snapshot { publishIntakeSnapshot(snapshot, using: session) }
+    }
+
     private func updateApplicationContext(
         exerciseLibraryData: Data? = nil,
         exerciseLibraryDigest: String? = nil,
@@ -498,6 +560,7 @@ extension WatchSessionManager: WCSessionDelegate {
             // Auto-sync exercise library to Watch on successful activation
             if activationState == .activated, session.isWatchAppInstalled {
                 loadCachedWatchContext()
+                publishIntakeSnapshot()
                 do { transferWeeklyWorkoutPlan(try WeeklyWorkoutPlanStore.shared.encodedPlan()) }
                 catch { AppLogger.data.error("Could not encode workout plan: \(error.localizedDescription)") }
                 if let registeredModelContainer {
@@ -538,6 +601,14 @@ extension WatchSessionManager: WCSessionDelegate {
     }
 
     nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
+        if message[IntakeConnectivityKey.refresh] as? Bool == true {
+            Task { @MainActor in publishIntakeSnapshot() }
+            return
+        }
+        if let value = message[WatchRunningVoiceCue.cancelKey] as? String, let id = UUID(uuidString: value) {
+            Task { @MainActor in cancelRunningVoice(id) }
+            return
+        }
         let messageCopy = ParsedWatchIncomingMessage(from: message)
         Task { @MainActor in
             handleDecodedMessage(messageCopy)
@@ -547,8 +618,18 @@ extension WatchSessionManager: WCSessionDelegate {
     nonisolated func session(
         _ session: WCSession,
         didReceiveMessage message: [String: Any],
-        replyHandler: @escaping ([String: Any]) -> Void
+        replyHandler: @escaping @Sendable ([String: Any]) -> Void
     ) {
+        if let data = message[WatchRunningVoiceCue.messageKey] as? Data {
+            let cue = data.count <= 2_048 ? try? JSONDecoder().decode(WatchRunningVoiceCue.self, from: data) : nil
+            Task { @MainActor in
+                if let cue, playRunningVoice(cue, onFinish: {
+                    replyHandler([WatchRunningVoiceCue.acceptedKey: true])
+                }) { return }
+                replyHandler([WatchRunningVoiceCue.acceptedKey: false])
+            }
+            return
+        }
         let messageCopy = ParsedWatchIncomingMessage(from: message)
         replyHandler(["status": "received"])
         Task { @MainActor in
@@ -557,6 +638,10 @@ extension WatchSessionManager: WCSessionDelegate {
     }
 
     nonisolated func session(_ session: WCSession, didReceiveUserInfo userInfo: [String: Any]) {
+        if let data = userInfo[IntakeConnectivityKey.command] as? Data {
+            Task { @MainActor in receiveIntakeCommand(data, using: session) }
+            return
+        }
         let messageCopy = ParsedWatchIncomingMessage(from: userInfo)
         Task { @MainActor in
             handleDecodedMessage(messageCopy)
@@ -638,7 +723,8 @@ extension WatchSessionManager {
                 var update = try JSONDecoder().decode(WatchWorkoutUpdate.self, from: data)
                 update = update.validated()
                 receivedWorkoutUpdate = update
-                if onWorkoutReceived?(update, message.completionTicket != nil) == true, let id = update.recordID,
+                let includesEffort = message.completionTicket != nil && message.includesEffortEdit
+                if onWorkoutReceived?(update, includesEffort) == true, let id = update.recordID,
                    let ticket = message.completionTicket {
                     WCSession.default.transferUserInfo(["completedRecordID": id.uuidString, "completionTicket": ticket])
                 }
@@ -677,6 +763,7 @@ extension WatchSessionManager {
 struct ParsedWatchIncomingMessage: Sendable {
     let workoutContext: ParsedWatchIncomingContext
     let completionTicket: String?
+    let includesEffortEdit: Bool
     let workoutCompleteData: Data?
     let setCompletedData: Data?
     let postureSummaryData: Data?
@@ -687,6 +774,7 @@ struct ParsedWatchIncomingMessage: Sendable {
     init(from message: [String: Any]) {
         workoutContext = ParsedWatchIncomingContext(from: message)
         completionTicket = message["completionTicket"] as? String
+        includesEffortEdit = message["includesEffortEdit"] as? Bool ?? true
         workoutCompleteData = message["workoutComplete"] as? Data
         setCompletedData = message["setCompleted"] as? Data
         postureSummaryData = message["postureSummary"] as? Data

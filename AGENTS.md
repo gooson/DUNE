@@ -163,6 +163,8 @@ A skill is a set of local instructions to follow that is stored in a `SKILL.md` 
 - 머지 관측 hook은 `.codex/skill-compat.md`의 **머지 관측 후 정리 hook**을 따릅니다. 활성 채팅 소유권을 Git·프로세스 상태만으로 증명할 수 없어 자동 실행은 후보를 조회·기록만 합니다. worktree·브랜치·소유 simulator/DerivedData의 실제 삭제는 소유자가 해당 채팅의 종료를 확인한 명시적 수동 `--apply` 또는 `/ship`·`/cleanup`에서만 수행합니다. 설치·갱신은 공용 hook 사본과 설정에 영향을 주므로 별도 검증 전 현재 `dune.autoCleanupMerged=false`를 유지합니다.
 - agent별 모델/추론/edit policy/memory source는 `.codex/agent-map.md` 를 canonical source로 사용합니다.
 - 모델 분담과 토큰 절감 실행은 `.codex/skill-compat.md`의 공통 정책을 따릅니다. 위임 시 `.codex/agent-map.md`의 모델을 실제 호출 인자로 전달하며, 테스트/검증 재사용 시에만 `.codex/token-efficiency.md`를 읽습니다. 문서 배정은 현재 작업이나 앱 전역 모델을 자동 변경하지 않습니다.
+- 장시간 검증은 실행 담당자 한 명이 기존 실행 세션과 결과 receipt를 추적합니다. 별도 진단이 필요하면 첫 원인과 달라진 상태만 읽고, 새 모델 호출로 시각·로그·프로세스 조회를 연달아 반복하지 않습니다. 단계 전환 때 현재 source·환경으로 유효한 증거의 경로와 selector를 인계합니다.
+- 토큰 감사를 요청받으면 [DUNE 절감 실험 기준](docs/plans/2026-12-12-session-efficiency-pilot.md)을 사용합니다. 권한 확장 신호와 자동 검토의 부모 턴 연결은 중복 후보 탐색에 사용하고, 개별 동작의 승인 근거는 실제 도구 계약과 권한 범위에서 확인합니다.
 - `.claude/agents/*.md` 또는 핵심 skill 목록이 바뀌면 Codex adapter 문서를 함께 갱신하고 `python3 scripts/check-codex-claude-parity.py` 로 drift를 검사합니다.
 
 ## Permission Parity (`.claude/settings.local.json`)
@@ -213,8 +215,16 @@ Codex는 아래 allow list를 Claude와 동일 기준으로 취급합니다(단,
 - 기존 PNG를 새 화면의 증거로 재사용하지 않습니다. 캡처할 수 없으면 갱신되지 않은 화면 ID와 이유를 결과에 명시하고 완료된 캡처로 표시하지 않습니다. 실행 절차는 [디자인맵 유지 방법](docs/design/phone-design-map/README.md)의 「화면 수정 시 갱신」을 따릅니다.
 - Codex의 UI 검증 범위 판정과 디자인맵 갱신 의무는 별개입니다. 세부 게이트는 `.codex/skill-compat.md`를 따릅니다. `.claude/**` 원본은 변경하지 않습니다.
 
+## 신규 화면 디자인 검수
+
+- 신규 화면과 주요 섹션을 설계하거나 검토할 때 [화면 설계 기준과 구현 전후 확인](docs/design/layout-map/recent-screen-redesign.md#화면-설계-기준)을 적용한다. 변경한 화면에서 핵심 값·상태·행동이 읽히고, 선택한 테마가 상세까지 이어지는지 정상·누락 등 영향 상태의 시안과 실제 캡처에서 확인한다. 적용 범위는 변경된 화면과 사용자 경로에 맞춘다.
+
 ## Theme Map Sync
 
 - 테마 방향 시안의 색·배경·능선·링·그래프·움직임·화면별 표현을 변경하거나 새 테마를 추가하면 같은 작업에서 [테마 맵](docs/design/theme-map/index.html)의 보존본, `manifest.json`, README를 갱신하고 `python3 docs/design/theme-map/build-theme-map.py`를 실행합니다.
 - 대화용 외부 시안 파일만 수정한 채 끝내지 않습니다. 저장소 안의 `docs/design/theme-map/themes/`에 최신 시안을 보존하고 `python3 docs/design/theme-map/build-theme-map.py --check`로 맵 동기화를 확인합니다.
 - 테마 방향 시안은 실제 앱 캡처가 아닙니다. 앱 UI까지 변경한 경우에는 위 Actual Design Map Sync도 별도로 적용합니다.
+
+## 새 기능 공지
+
+- 사용자에게 보이는 기능을 추가할 때 구현 기록이나 릴리스 초안에 공지 대상 여부를 남긴다. 대상이면 실제 앱 캡처 또는 영상, 쉬운 사용법과 시작 경로를 준비하고 [새로운 기능 공지 작성·검수 기준](docs/releases/whats-new-editorial-guide.md)을 적용한다.

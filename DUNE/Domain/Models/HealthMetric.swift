@@ -42,6 +42,22 @@ struct SleepStage: Sendable {
     let duration: TimeInterval
     let startDate: Date
     let endDate: Date
+    /// The HealthKit source whose interval was retained after deduplication.
+    let sourceName: String?
+
+    init(
+        stage: Stage,
+        duration: TimeInterval,
+        startDate: Date,
+        endDate: Date,
+        sourceName: String? = nil
+    ) {
+        self.stage = stage
+        self.duration = duration
+        self.startDate = startDate
+        self.endDate = endDate
+        self.sourceName = sourceName
+    }
 
     enum Stage: String, Sendable {
         case awake
@@ -143,6 +159,8 @@ struct WorkoutSummary: Identifiable, Codable, Sendable {
     let date: Date
     /// Whether this workout was created by this app (resolved at Data layer from HealthKit source metadata).
     let isFromThisApp: Bool
+    /// Present only when Apple Health metadata confirms a GymKit workout.
+    let isGymKitWorkout: Bool?
     /// Completed sets saved by the DUNE workout writer on the originating device.
     let strengthArchive: WorkoutStrengthArchive?
 
@@ -151,6 +169,9 @@ struct WorkoutSummary: Identifiable, Codable, Sendable {
     let heartRateAvg: Double?
     let heartRateMax: Double?
     let heartRateMin: Double?
+    let heartRateZoneSeconds: [TimeInterval]?
+    let endedAt: Date?
+    let workoutSourceName: String?
     let averagePace: Double?        // seconds per kilometer (running/walking)
     let averageSpeed: Double?       // meters per second (cycling etc.)
     let elevationAscended: Double?  // meters
@@ -160,6 +181,8 @@ struct WorkoutSummary: Identifiable, Codable, Sendable {
     let weatherHumidity: Double?    // 0-100 percent
     let isIndoor: Bool?
     let effortScore: Double?        // 1-10 (user-rated or estimated)
+    /// Fallback fetched only for the Today workout load estimate.
+    var dailyLoadEffortScore: Double? = nil
     let stepCount: Double?
     let flightsClimbed: Double?     // floors (from barometric altimeter)
 
@@ -174,8 +197,11 @@ struct WorkoutSummary: Identifiable, Codable, Sendable {
         duration: TimeInterval,
         calories: Double?, distance: Double?, date: Date,
         isFromThisApp: Bool = false,
+        isGymKitWorkout: Bool? = nil,
         strengthArchive: WorkoutStrengthArchive? = nil,
         heartRateAvg: Double? = nil, heartRateMax: Double? = nil, heartRateMin: Double? = nil,
+        heartRateZoneSeconds: [TimeInterval]? = nil, endedAt: Date? = nil,
+        workoutSourceName: String? = nil,
         averagePace: Double? = nil, averageSpeed: Double? = nil,
         elevationAscended: Double? = nil,
         treadmillIncline: TreadmillIncline? = nil,
@@ -198,9 +224,13 @@ struct WorkoutSummary: Identifiable, Codable, Sendable {
         self.date = date
         self.strengthArchive = strengthArchive
         self.isFromThisApp = isFromThisApp
+        self.isGymKitWorkout = isGymKitWorkout
         self.heartRateAvg = heartRateAvg
         self.heartRateMax = heartRateMax
         self.heartRateMin = heartRateMin
+        self.heartRateZoneSeconds = heartRateZoneSeconds
+        self.endedAt = endedAt
+        self.workoutSourceName = workoutSourceName
         self.averagePace = averagePace
         self.averageSpeed = averageSpeed
         self.elevationAscended = elevationAscended

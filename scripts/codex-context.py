@@ -5,6 +5,7 @@ import argparse
 import importlib.util
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -68,28 +69,33 @@ def snapshot(root, base):
     ancestor = merge_base(root, base)
     patches = patch_revisions(ancestor)
     paths = path_inventory(root, patches.values())
-    with tempfile.TemporaryDirectory(prefix="codex-context-build-") as scratch:
-        scratch = Path(scratch)
+    destination = Path(tempfile.mkdtemp(prefix="codex-context-"))
+    try:
         for name, revisions in patches.items():
-            with (scratch / name).open("wb") as output:
+            with (destination / name).open("wb") as output:
                 subprocess.run(["git", "diff", *DIFF_OPTIONS, *revisions, "--"], cwd=root,
                                stdout=output, check=True)
         if before != checks.fingerprint(root):
             raise ValueError("worktree changed during snapshot; do not reuse")
         if merge_base(root, base) != ancestor:
             raise ValueError("merge base changed during snapshot; collect again")
-        destination = Path(tempfile.mkdtemp(prefix="codex-context-"))
-        for name in patches:
-            (scratch / name).replace(destination / name)
-    manifest = {"root": str(root), "base": base, "merge_base": ancestor,
-                "fingerprint": before,
-                **paths,
-                "patches": {name: checks.file_hash(destination / name) for name in patches},
-                "note": "Binary bodies and untracked content require separate inspection. Not review/test evidence."}
-    (destination / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+        manifest = {"root": str(root), "base": base, "merge_base": ancestor,
+                    "fingerprint": before,
+                    **paths,
+                    "patches": {name: checks.file_hash(destination / name) for name in patches},
+                    "note": "Binary bodies and untracked content require separate inspection. Not review/test evidence."}
+        (destination / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+        patch_bytes = sum((destination / name).stat().st_size for name in patches)
+    except BaseException:
+        # An interrupted build can also leave patch contents in the temporary directory.
+        try:
+            shutil.rmtree(destination)
+        except OSError as error:
+            print(f"snapshot cleanup failed for {destination}: {error}", file=sys.stderr)
+        raise
     emit({"snapshot": str(destination), "tracked_paths": len(manifest["paths"]),
           "untracked_paths": len(manifest["untracked_read_separately"]),
-          "patch_bytes": sum((destination / name).stat().st_size for name in patches),
+          "patch_bytes": patch_bytes,
           "note": manifest["note"]})
 
 
