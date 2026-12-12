@@ -249,6 +249,25 @@
       }
     },
     {
+      "id": "today-workout-load",
+      "name": "오늘 운동량",
+      "title": "Activity · A01 · A21 · A22",
+      "file": "dune-today-workout-load.html",
+      "detail": "누적값과 권장 범위, 범위의 근거, 운동별 기여를 합성 기록 여섯 상태로 탐색한다.",
+      "motif": "실선 누적 표식과 빗금 권장 띠",
+      "motion": "상태 전환과 Activity 안의 상세 탐색",
+      "colors": [
+        "#2C211E",
+        "#FFBD8B",
+        "#F8AA99",
+        "#D9BAFB"
+      ],
+      "implementation": {
+        "layout": "../layout-map/today-workout-load.md",
+        "status": "proposal"
+      }
+    },
+    {
       "id": "condition-detail-redesign",
       "name": "컨디션 상세 개편",
       "title": "T04 · Condition Score",
