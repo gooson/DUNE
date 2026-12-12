@@ -94,6 +94,9 @@ def device_rule(device, row):
     kind = row["kind"]
     kinds = set(kind.split("/"))
     name = row["type"]
+    if name == "WorkoutBadgeRevealView":
+        return {"regular": "전체 화면 · 한 열", "ipad": "중앙 메달 · 가용 높이로 제한",
+                "duo": "접힘 한 열 → 펼침 크기 제한"}[device]
     if name == "WorkoutInsightsWindowView":
         return "별도 읽기 전용 창" if device == "ipad" else "운동 분석 시트로 대체"
     if kind == "launch":

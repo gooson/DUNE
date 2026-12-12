@@ -65,6 +65,13 @@ struct NotificationPresentationPlannerStandaloneTests {
         #expect(requestID == 5)
     }
 
+    @Test("System badge notification opens the inbox reveal for its stored item")
+    func badgeAwardsOpenNotificationHub() {
+        let award = WorkoutBadgeAward(activityType: .running, kind: .personalRecord(.fastestPace, value: 282))
+        let route = NotificationRoute(destination: .activityPersonalRecords, workoutID: nil, badgeAwards: [award])
+        #expect(NotificationPresentationPlanner.plan(for: route, requestID: 5) == .openNotificationHub)
+    }
+
     @Test("postureAssessment route pushes assessment on the current tab")
     func postureAssessmentRoute() {
         let plan = NotificationPresentationPlanner.plan(for: .postureAssessment, requestID: 6)

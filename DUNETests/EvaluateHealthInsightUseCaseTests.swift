@@ -336,13 +336,20 @@ struct EvaluateHealthInsightUseCaseTests {
             levelAfterEvent: nil
         )
 
+        let award = WorkoutBadgeAward(
+            activityType: .running,
+            kind: .milestone(.init(metric: .distanceMeters, tier: 2, threshold: 10_000, achievedValue: 10_010))
+        )
         let result = EvaluateHealthInsightUseCase.evaluateWorkoutReward(
             activityName: "Running",
-            representativeEvent: event
+            representativeEvent: event,
+            unlockedBadges: [award]
         )
 
         #expect(result != nil)
         #expect(result?.type == .workoutPR)
+        #expect(result?.route?.destination == .activityPersonalRecords)
+        #expect(result?.route?.badgeAwards == [award])
         #expect(result?.severity == .celebration)
         #expect(result?.title == String(localized: "New Badge Unlocked"))
         #expect(result?.body == String(localized: "Running: 10K"))

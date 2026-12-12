@@ -80,6 +80,14 @@ struct WorkoutMenuView: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("workout-menu-history")
+
+                NavigationLink {
+                    gymKitGuide
+                } label: {
+                    menuCard("GymKit", systemImage: "wave.3.right")
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("workout-menu-gymkit")
             }
             .padding(DS.Spacing.lg)
         }
@@ -105,6 +113,32 @@ struct WorkoutMenuView: View {
             .frame(minHeight: 44)
         }
         .contentShape(Rectangle())
+    }
+
+    private var gymKitGuide: some View {
+        List {
+            Section("iPhone (iOS 27 or later)") {
+                Text("In Fitness, go to Summary → Profile → GymKit and turn on Detect Gym Equipment.")
+                    .accessibilityIdentifier("workout-gymkit-iphone-steps")
+                Text("Hold iPhone near the equipment reader, tap Continue, and choose a workout.")
+                Text("Press Start on the machine. To finish on iPhone, swipe up in Fitness and tap End Workout.")
+                    .accessibilityIdentifier("workout-gymkit-iphone-finish")
+            }
+
+            Section("Apple Watch") {
+                Text("In Settings, open Workout and turn on Detect Gym Equipment.")
+                    .accessibilityIdentifier("workout-gymkit-watch-steps")
+                Text("Hold Apple Watch near the equipment reader until you feel a tap and hear a tone.")
+                Text("Use Start and Stop on the machine to begin and end the workout.")
+                    .accessibilityIdentifier("workout-gymkit-watch-finish")
+            }
+
+            Section {
+                Text("After the workout syncs to Apple Health, look for it in Recent Workouts.")
+                    .accessibilityIdentifier("workout-gymkit-record-note")
+            }
+        }
+        .navigationTitle("GymKit")
     }
 
     private var todayPlan: some View {

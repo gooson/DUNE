@@ -218,8 +218,11 @@ struct WorkoutQueryService: WorkoutQuerying, Sendable {
         // Milestone detection
         let milestone = MilestoneDistance.detect(from: distance)
 
-        let isDUNEWorkout = WorkoutSourceClassifier.isFromAppFamily(
-            sourceBundleIdentifier: workout.sourceRevision.source.bundleIdentifier
+        let sourceBundleIdentifier = workout.sourceRevision.source.bundleIdentifier
+        let isDUNEWorkout = WorkoutSourceClassifier.isFromAppFamily(sourceBundleIdentifier: sourceBundleIdentifier)
+        let isGymKitWorkout = WorkoutSourceClassifier.isGymKitWorkout(
+            sourceBundleIdentifier: sourceBundleIdentifier,
+            metadata: workout.metadata
         )
         return WorkoutSummary(
             id: workout.uuid.uuidString,
@@ -233,6 +236,7 @@ struct WorkoutQueryService: WorkoutQuerying, Sendable {
             distance: distance,
             date: workout.startDate,
             isFromThisApp: isDUNEWorkout,
+            isGymKitWorkout: isGymKitWorkout ? true : nil,
             strengthArchive: WorkoutStrengthArchive.read(from: workout.metadata, isDUNEWorkout: isDUNEWorkout),
             heartRateAvg: hrAvg,
             heartRateMax: hrMax,
