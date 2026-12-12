@@ -68,4 +68,29 @@ final class LifeIntakeUITests: UITestBaseCase {
                        "Undo should remove the newly saved entry from history")
         addScreenshotAttachment(named: "life-design-map-intake-undone")
     }
+
+    func testDeleteFromHistorySheetAndRestore() {
+        openIntake()
+        reveal("life-intake-add").tap()
+        XCTAssertTrue(app.fillTextInput("life-intake-amount", with: "250"))
+        _ = app.dismissKeyboardIfPresent()
+        let save = app.buttons["life-intake-save"].firstMatch
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        save.tap()
+        let row = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "life-intake-record-")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        row.tap()
+        let delete = app.buttons["life-intake-delete"].firstMatch
+        XCTAssertTrue(delete.waitForExistence(timeout: 5))
+        delete.tap()
+        let confirmation = app.alerts.firstMatch
+        XCTAssertTrue(confirmation.waitForExistence(timeout: 5))
+        addScreenshotAttachment(named: "life-design-map-intake-delete")
+        confirmation.buttons["Delete intake"].tap()
+        XCTAssertTrue(element("life-intake-history-list").waitForExistence(timeout: 5))
+        XCTAssertFalse(row.exists)
+        element("life-intake-undo").tap()
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+    }
+
 }

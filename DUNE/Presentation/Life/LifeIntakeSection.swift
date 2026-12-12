@@ -67,13 +67,21 @@ struct LifeIntakeSection: View {
             }
 
             HStack(spacing: DS.Spacing.md) {
-                Button("View history") { open(.history) }
-                    .accessibilityIdentifier("life-intake-history")
+                Button {
+                    open(.history)
+                } label: {
+                    Text("View history")
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .accessibilityIdentifier("life-intake-history")
                 Spacer(minLength: 0)
                 Button {
                     openAdd()
                 } label: {
                     Label("Add intake", systemImage: "plus")
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(DS.Color.tabLife)
@@ -115,27 +123,27 @@ struct LifeIntakeSection: View {
                         }
                     }
             }
-            .presentationDetents([.large])
-        }
-        .alert("Delete this intake?", isPresented: Binding(
-            get: { recordToDelete != nil },
-            set: { if !$0 { recordToDelete = nil } }
-        )) {
-            Button("Delete intake", role: .destructive) {
-                guard let record = recordToDelete else { return }
-                do {
-                    try store.delete(id: record.id)
-                    feedback = String(localized: "Intake deleted")
-                    errorMessage = nil
-                    page = .history
-                } catch {
-                    errorMessage = String(localized: "Could not delete intake.")
+            .alert("Delete this intake?", isPresented: Binding(
+                get: { recordToDelete != nil },
+                set: { if !$0 { recordToDelete = nil } }
+            )) {
+                Button("Delete intake", role: .destructive) {
+                    guard let record = recordToDelete else { return }
+                    do {
+                        try store.delete(id: record.id)
+                        feedback = String(localized: "Intake deleted")
+                        errorMessage = nil
+                        page = .history
+                    } catch {
+                        errorMessage = String(localized: "Could not delete intake.")
+                    }
+                    recordToDelete = nil
                 }
-                recordToDelete = nil
+                Button("Cancel", role: .cancel) { recordToDelete = nil }
+            } message: {
+                Text("You can undo this change.")
             }
-            Button("Cancel", role: .cancel) { recordToDelete = nil }
-        } message: {
-            Text("You can undo this change.")
+            .presentationDetents([.large])
         }
     }
 
@@ -236,10 +244,10 @@ struct LifeIntakeSection: View {
 
     private var navigationTitle: String {
         switch page {
-        case .history: String(localized: "Intake history")
-        case .form(let id): id == nil ? String(localized: "Add intake") : String(localized: "Edit intake")
-        case .goals: String(localized: "Goals and limit")
-        case .compare: String(localized: "Compare intake")
+        case .history: "Intake history"
+        case .form(let id): id == nil ? "Add intake" : "Edit intake"
+        case .goals: "Goals and limit"
+        case .compare: "Compare intake"
         }
     }
 
@@ -299,14 +307,16 @@ struct LifeIntakeSection: View {
     private func recordRow(_ record: IntakeRecord, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.sm) {
-                    Text(record.consumedAt, format: .dateTime.hour().minute())
-                        .monospacedDigit()
-                    Text(record.kind == .water ? String(localized: "Water") : String(localized: "Caffeine"))
-                    Spacer(minLength: 0)
-                    Text(record.amount.formatted())
-                        .monospacedDigit()
-                    Text(record.kind.unit)
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.sm) {
+                        recordTimeAndType(record)
+                        Spacer(minLength: 0)
+                        recordQuantity(record)
+                    }
+                    VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                        recordTimeAndType(record)
+                        recordQuantity(record)
+                    }
                 }
                 .font(.subheadline.weight(.semibold))
                 HStack(spacing: DS.Spacing.xs) {
@@ -326,6 +336,22 @@ struct LifeIntakeSection: View {
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("life-intake-record-\(record.id.uuidString)")
+    }
+
+    private func recordTimeAndType(_ record: IntakeRecord) -> some View {
+        HStack(spacing: DS.Spacing.xs) {
+            Text(record.consumedAt, format: .dateTime.hour().minute())
+                .monospacedDigit()
+            Text(record.kind == .water ? String(localized: "Water") : String(localized: "Caffeine"))
+        }
+    }
+
+    private func recordQuantity(_ record: IntakeRecord) -> some View {
+        HStack(spacing: DS.Spacing.xs) {
+            Text(record.amount.formatted())
+                .monospacedDigit()
+            Text(record.kind.unit)
+        }
     }
 
     private func formPage(id: UUID?) -> some View {
