@@ -24,6 +24,21 @@ enum NightSleepFlowFixture {
         return Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 13, hour: 17))
     }
 
+    static var recentSleep: [SleepDailySample]? {
+        guard let scenario, let now else { return nil }
+        let calendar = Calendar.current
+        let day = calendar.startOfDay(for: now)
+        let minutes: [Double?] = scenario == .scarce
+            ? [nil, nil, nil, nil, nil, 460, nil]
+            : [435, 480, nil, 420, 445, 460, 402]
+        return minutes.enumerated().compactMap { index, duration in
+            guard let duration, let date = calendar.date(byAdding: .day, value: index - 6, to: day) else {
+                return nil
+            }
+            return SleepDailySample(date: date, minutes: duration)
+        }
+    }
+
     static func stages(scenario: Scenario, day: Date, calendar: Calendar) -> [SleepStage] {
         if scenario == .scarce { return [] }
         let start = calendar.startOfDay(for: day).addingTimeInterval(-22 * 60)

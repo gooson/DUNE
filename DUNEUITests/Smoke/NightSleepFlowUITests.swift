@@ -46,6 +46,9 @@ final class NightSleepFullFlowUITests: NightSleepFixtureUITestBaseCase {
     func testSelectedGapAndTonightPlanEditSaveRevisit() {
         navigateToWellness()
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-night-sleep-link", maxSwipes: 10))
+        let latestSleep = app.staticTexts["wellness-sleep-latest"].firstMatch
+        XCTAssertTrue(latestSleep.waitForExistence(timeout: 5))
+        XCTAssertTrue(latestSleep.label.contains("6h 42min"))
         addScreenshotAttachment(named: "H01-night-sleep-entry-full")
 
         openLastNight()

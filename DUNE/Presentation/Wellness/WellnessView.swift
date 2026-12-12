@@ -55,6 +55,10 @@ struct WellnessView: View {
         viewModel.wellnessScore != nil || !viewModel.physicalCards.isEmpty || !viewModel.activeCards.isEmpty
     }
 
+    private var recentSleepForNightPlan: [SleepDailySample] {
+        NightSleepFlowFixture.recentSleep ?? viewModel.sleepDetailTrend
+    }
+
     private var sleepMetric: HealthMetric? {
         comparisonMetrics.first { $0.category == .sleep }
     }
@@ -132,7 +136,7 @@ struct WellnessView: View {
                         }
 
                         WellnessSleepSummaryCard(
-                            sleepTrend: viewModel.sleepDetailTrend,
+                            sleepTrend: recentSleepForNightPlan,
                             sleepMetric: sleepMetric
                         )
 
@@ -404,8 +408,8 @@ struct WellnessView: View {
         }
         .navigationDestination(for: NightSleepDestination.self) { destination in
             switch destination {
-            case .detail: NightSleepDetailView(recentSleep: viewModel.sleepDetailTrend)
-            case .plan: NightlyBedtimePlanView(recentSleep: viewModel.sleepDetailTrend)
+            case .detail: NightSleepDetailView(recentSleep: recentSleepForNightPlan)
+            case .plan: NightlyBedtimePlanView(recentSleep: recentSleepForNightPlan)
             }
         }
         .navigationDestination(for: SleepPredictionDestination.self) { _ in

@@ -14,7 +14,7 @@ struct WellnessSleepSummaryCard: View {
     // Date filtering is based on recorded days, never on array positions or fabricated gaps.
     private var recentSamples: [SleepDailySample] {
         let calendar = Calendar.current
-        let today = calendar.startOfDay(for: .now)
+        let today = calendar.startOfDay(for: NightSleepFlowFixture.now ?? .now)
         guard let firstDay = calendar.date(byAdding: .day, value: -6, to: today),
               let tomorrow = calendar.date(byAdding: .day, value: 1, to: today) else { return [] }
         let valid = sleepTrend.filter { sample in
@@ -35,7 +35,7 @@ struct WellnessSleepSummaryCard: View {
 
     private var recentDays: [Date] {
         let calendar = Calendar.current
-        let today = calendar.startOfDay(for: .now)
+        let today = calendar.startOfDay(for: NightSleepFlowFixture.now ?? .now)
         return (-6...0).compactMap { calendar.date(byAdding: .day, value: $0, to: today) }
     }
 
