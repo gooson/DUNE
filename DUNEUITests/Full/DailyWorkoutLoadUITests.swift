@@ -58,6 +58,9 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
         XCTAssertTrue(element(ID.status).waitForExistence(timeout: 10))
         XCTAssertFalse(element(ID.value).label.isEmpty)
         XCTAssertFalse(element(ID.status).label.isEmpty)
+        let activityScroll = app.scrollViews["activity-root-scroll"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible(ID.status, in: activityScroll),
+                      "Workout load status must clear the tab bar")
     }
 
     private func open(_ linkID: String, expecting titleID: String) {
