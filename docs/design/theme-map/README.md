@@ -7,6 +7,12 @@ status: in-progress
 
 # DUNE 테마 맵
 
+2026-12-12 [붉은 호흡 원화 5안](themes/red-breath-artwork.html)을 보존했다. 같은 콘크리트·검은 스텐실·주홍 팔레트로 결승선, 바벨, 계단, 자전거, 회복 장면을 비교한다.
+
+2026-12-12 붉은 호흡 시안에 [홈 화면 위젯](themes/red-breath-direction.html#widgets)과 [Apple Watch](themes/red-breath-direction.html#watch)를 추가했다. 위젯 세 종류의 소형·중형, Watch 홈·전체 운동·운동 중의 40mm·46mm 비율과 DUNE 실행 컴플리케이션을 볼 수 있다. [배치 기준](../layout-map/red-breath-widgets-watch.md)
+
+2026-12-12 [붉은 호흡 · Red Breath](themes/red-breath-direction.html)은 뱅크시의 거리 스텐실에서 영감을 받은 브라우저 시안이다. Today는 결승선 리본, Activity는 바벨 원판, Wellness는 벽을 보수하는 밴드, Life는 새로 그린 계단을 쓴다. 선택한 탭에서 각 장면의 주홍색이 계속 반복해서 움직이고, 동작 줄이기에서는 완성된 정지 원화를 보여준다. 점수 링은 라이트·다크에서 상태색을 유지한다. [4탭 레이아웃과 배열 기준](../layout-map/README.md#red-breath)
+
 2026-12-01 [Watch 운동 중 경사도 시안](themes/dune-watch-incline-compact.html)은 거리 위 버튼과 심박 아래 버튼을 비교한다. 40mm·46mm 비율과 경사도 편집을 체험할 수 있다. [레이아웃 기준](../layout-map/watch-incline-compact-proposal.md)은 사용자가 선택한 A안을 설명한다. [40mm·46mm 실제 화면](../phone-design-map/actual/watch-incline-compact-2026-12-01/index.html)을 함께 볼 수 있다.
 
 2026-12-01 붉은 항적과 정적을 가르는 손을 [11개 테마 비교](themes/artist-editions.html)의 독립 선택지로 연결했다. [두 방향의 원화 연구](themes/pressure-line-direction.html)는 당시 브라우저 시안으로 보존한다. [앱 적용 계약](app-contract.md)과 [화면 배치 기준](../layout-map/maritime-theme-editions.md)을 함께 따른다. [실제 화면 갤러리](../phone-design-map/actual/maritime-theme-2026-12-01/index.html)에 iPhone S01·T03·T04 라이트·다크, A01·H01·L01 라이트 및 iPad S01·T03·T04·A01·H01·L01 라이트의 실제 화면을 등록했다. Watch Home·All Exercises·Workout의 가림 없는 실제 화면도 등록했다. Duo 접힘 활성 LCD와 펼침 활성 LCD-1의 S01·T03·T04·A01·H01·L01 라이트도 등록했다. iPhone 다크 A01·H01·L01은 캡처 대기다.
