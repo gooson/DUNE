@@ -212,3 +212,43 @@ final class LifeIntakeUITests: UITestBaseCase {
         addScreenshotAttachment(named: "life-design-map-intake-caffeine-history")
     }
 }
+
+@MainActor
+final class LifeIntakeKoreanUITests: UITestBaseCase {
+    override var initialTabSelectionArgument: String? { "life" }
+
+    override var additionalLaunchArguments: [String] {
+        ["--ui-test-intake", "-morningBriefingDisabled", "YES",
+         "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
+    }
+
+    func testKoreanWaterAndCaffeinePresentation() {
+        navigateToLife()
+        XCTAssertTrue(app.scrollToElementIfNeeded("life-intake-summary", maxSwipes: 12))
+        let water = app.descendants(matching: .any)["life-intake-water"].firstMatch
+        func checkWater(_ label: String, screenshot: String) {
+            let condition = NSPredicate(format: "label CONTAINS %@", label)
+            let expected = XCTNSPredicateExpectation(predicate: condition, object: water)
+            XCTAssertEqual(XCTWaiter.wait(for: [expected], timeout: 5), .completed)
+            addScreenshotAttachment(named: "life-design-map-intake-ko-\(screenshot)")
+        }
+        func tap(_ identifier: String) {
+            XCTAssertTrue(app.scrollToHittableElementIfNeeded(identifier, maxSwipes: 12))
+            app.buttons[identifier].firstMatch.tap()
+        }
+
+        XCTAssertTrue(water.waitForExistence(timeout: 5))
+        checkWater("아직 물 기록이 없어요", screenshot: "water-empty")
+        tap("life-intake-water-250")
+        checkWater("250 mL", screenshot: "water-250")
+        tap("life-intake-undo")
+        checkWater("아직 물 기록이 없어요", screenshot: "water-undone")
+
+        tap("life-intake-caffeine-add")
+        let kind = app.segmentedControls["life-intake-kind"].firstMatch
+        XCTAssertTrue(kind.waitForExistence(timeout: 5))
+        XCTAssertTrue(kind.buttons["카페인"].isSelected)
+        XCTAssertTrue(app.staticTexts["mg"].firstMatch.waitForExistence(timeout: 5))
+        addScreenshotAttachment(named: "life-design-map-intake-ko-caffeine-form")
+    }
+}
