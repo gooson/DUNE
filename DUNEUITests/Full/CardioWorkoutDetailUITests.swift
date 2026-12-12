@@ -149,8 +149,9 @@ final class CardioWorkoutDetailUITests: ActivityExerciseSeededUITestBaseCase {
         try tapVisible("cardio-detail-stair-floor-edit")
         let input = app.textFields["cardio-stair-floor-input"].firstMatch
         XCTAssertTrue(input.waitForExistence(timeout: 5))
-        addScreenshotAttachment(named: "W27-stairs-floor-editor")
         input.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        addScreenshotAttachment(named: "W27-stairs-floor-editor")
         let existing = input.value as? String ?? ""
         input.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: existing.count) + "82")
         try tapVisible("cardio-stair-floor-save")

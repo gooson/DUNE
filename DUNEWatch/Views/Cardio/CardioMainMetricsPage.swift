@@ -202,6 +202,8 @@ struct CardioMainMetricsPage: View {
             Text(title)
                 .font(DS.Typography.metricLabel)
                 .foregroundStyle(.secondary)
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+                .minimumScaleFactor(dynamicTypeSize.isAccessibilitySize ? 1 : 0.75)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(title))

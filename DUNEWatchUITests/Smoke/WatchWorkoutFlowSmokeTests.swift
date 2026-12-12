@@ -150,7 +150,8 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
     func testStairWorkoutContinuesWithoutPromptDesignMap() throws {
         launchApp(with: LaunchConfiguration(
             scenario: .responsiveLayout,
-            additionalArguments: ["--ui-watch-home-empty", "--ui-watch-stair-exit-regression"]
+            additionalArguments: ["--ui-watch-home-empty", "--ui-watch-stair-exit-regression",
+                                  "-workoutBackupIncomplete", "NO"]
         ))
         openAllExercises()
         guard let exercise = findQuickStartExercise(identifier: "watch-quickstart-exercise-stair-climber") else {
@@ -195,8 +196,13 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         XCTAssertTrue(elementExists(WatchAXID.sessionSummaryScreen, timeout: 8))
 
         let summaryCount = app.descendants(matching: .any)["watch-summary-stair-floor-count"].firstMatch
-        for _ in 0..<5 where !(summaryCount.exists && summaryCount.isHittable) { app.swipeUp() }
+        let done = app.buttons[WatchAXID.sessionSummaryDoneButton].firstMatch
+        XCTAssertTrue(done.waitForExistence(timeout: 5))
+        for _ in 0..<5 where !(summaryCount.exists && summaryCount.isHittable
+            && summaryCount.frame.maxY <= done.frame.minY) { app.swipeUp() }
         XCTAssertTrue(summaryCount.exists && summaryCount.isHittable)
+        XCTAssertLessThanOrEqual(summaryCount.frame.maxY, done.frame.minY,
+                                 "The floor row should clear the fixed Done button")
         XCTAssertTrue(accessibleMetricText(summaryCount).contains("80"),
                       "Summary should retain 80 estimated floors: \(accessibleMetricText(summaryCount))")
         addScreenshotAttachment(named: "watch-stair-floor-summary-estimate")
@@ -938,7 +944,8 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
     private func startStairZoneWorkout(arguments: [String]) {
         launchApp(with: LaunchConfiguration(
             scenario: .responsiveLayout,
-            additionalArguments: ["--ui-watch-home-empty", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"] + arguments
+            additionalArguments: ["--ui-watch-home-empty", "-workoutBackupIncomplete", "NO",
+                                  "-AppleLanguages", "(en)", "-AppleLocale", "en_US"] + arguments
         ))
         openAllExercises()
         guard let stair = findQuickStartExercise(identifier: "watch-quickstart-exercise-stair-climber") else {

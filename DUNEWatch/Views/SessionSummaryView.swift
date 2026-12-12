@@ -46,7 +46,7 @@ struct SessionSummaryView: View {
     /// Auto-dismiss effort input after a short period of inactivity.
     private let effortInputAutoCloseDelay: Duration = .seconds(12)
 
-    var body: some View {
+    private var summaryScroll: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.md) {
                 HStack(spacing: DS.Spacing.sm) {
@@ -75,6 +75,10 @@ struct SessionSummaryView: View {
                         }
                     }
                     .font(.caption2)
+                }
+
+                if workoutManager.isStairMachineWorkout {
+                    stairFloorSummary
                 }
 
                 VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
@@ -117,10 +121,6 @@ struct SessionSummaryView: View {
                         .foregroundStyle(.orange)
                     Button("Retry Plan Update") { completePlannedEntryIfNeeded() }
                         .accessibilityIdentifier("watch-summary-retry-plan")
-                }
-
-                if workoutManager.isStairMachineWorkout {
-                    stairFloorSummary
                 }
 
                 // Stats grid
@@ -173,24 +173,43 @@ struct SessionSummaryView: View {
             }
             .padding(.horizontal, DS.Spacing.xs)
         }
-        .safeAreaInset(edge: .bottom, spacing: DS.Spacing.lg) {
-            HStack(spacing: DS.Spacing.xs) {
-                if workoutManager.treadmillIncline != nil {
-                    Button {
-                        showInclineHistory = true
-                    } label: {
-                        Label("Incline", systemImage: "mountain.2")
-                            .labelStyle(.iconOnly)
-                            .frame(minWidth: 26, minHeight: 44)
-                    }
-                    .buttonStyle(.bordered)
-                    .accessibilityLabel("Incline History")
-                    .accessibilityIdentifier("watch-incline-history-open")
-                }
-                summaryDoneButton
+    }
+
+    @ViewBuilder
+    private var summaryLayout: some View {
+        if workoutManager.isStairMachineWorkout {
+            VStack(spacing: DS.Spacing.xs) {
+                summaryScroll.clipped()
+                summaryActions
             }
-            .padding(.horizontal, DS.Spacing.xs)
+        } else {
+            summaryScroll.safeAreaInset(edge: .bottom, spacing: DS.Spacing.lg) {
+                summaryActions
+            }
         }
+    }
+
+    private var summaryActions: some View {
+        HStack(spacing: DS.Spacing.xs) {
+            if workoutManager.treadmillIncline != nil {
+                Button {
+                    showInclineHistory = true
+                } label: {
+                    Label("Incline", systemImage: "mountain.2")
+                        .labelStyle(.iconOnly)
+                        .frame(minWidth: 26, minHeight: 44)
+                }
+                .buttonStyle(.bordered)
+                .accessibilityLabel("Incline History")
+                .accessibilityIdentifier("watch-incline-history-open")
+            }
+            summaryDoneButton
+        }
+        .padding(.horizontal, DS.Spacing.xs)
+    }
+
+    var body: some View {
+        summaryLayout
         .background { WatchWaveBackground() }
         .navigationBarBackButtonHidden()
         .accessibilityElement(children: .contain)
@@ -210,7 +229,6 @@ struct SessionSummaryView: View {
                     Button("Save") { saveStairFloorCorrection() }
                         .disabled(stairFloorInput == nil)
                         .accessibilityIdentifier("watch-stair-floor-save")
-                    Button("Cancel") { showStairFloorInput = false }
                 }
                 .padding(.horizontal, DS.Spacing.sm)
             }
