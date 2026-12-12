@@ -30,8 +30,7 @@ struct CardioEditionShareView: View {
                     metric("Workout Weather", value: metrics.weather, enabled: $options.weather, id: "edition-weather")
                     Divider()
                     metric("Average Pace", value: metrics.pace.map {
-                        let seconds = Int($0.rounded())
-                        return String(format: "%d:%02d /km", seconds / 60, seconds % 60)
+                        CardioEditionCard.paceValue($0) + " /km"
                     }, enabled: $options.pace, id: "edition-pace")
                     Divider()
                     metric("Average Heart Rate", value: metrics.heartRate.map {

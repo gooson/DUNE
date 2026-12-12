@@ -103,7 +103,7 @@ struct CardioEditionCard: View {
             distanceValue + " km", String(localized: "Workout Time") + " " + durationValue
         ]
         if let pace = metrics.pace {
-            parts.append(String(localized: "Average Pace") + " " + paceValue(pace) + " /km")
+            parts.append(String(localized: "Average Pace") + " " + Self.paceValue(pace) + " /km")
         }
         if let heart = metrics.heartRate {
             parts.append(String(localized: "Average Heart Rate") + " " + heart.rounded().formatted() + " bpm")
@@ -156,7 +156,7 @@ struct CardioEditionCard: View {
             statistic(durationValue, unit: nil, label: "Workout Time")
             if let pace = metrics.pace, pace.isFinite, pace > 0 {
                 separator
-                statistic(paceValue(pace), unit: "/km", label: "Average Pace")
+                statistic(Self.paceValue(pace), unit: "/km", label: "Average Pace")
             }
             if let heartRate = metrics.heartRate, heartRate.isFinite, heartRate > 0 {
                 separator
@@ -223,7 +223,7 @@ struct CardioEditionCard: View {
         return "\(minutes):\(String(seconds).leftPadded)"
     }
 
-    private func paceValue(_ seconds: Double) -> String {
+    static func paceValue(_ seconds: Double) -> String {
         let rounded = Int(seconds.rounded())
         return "\(rounded / 60):\(String(rounded % 60).leftPadded)"
     }

@@ -11,6 +11,12 @@ struct CardioEditionTests {
         duration: 1_200, distanceMeters: 4_000
     )
 
+    @Test func paceIsIdenticalInSettingsAndPrint() {
+        #expect(CardioEditionCard.paceValue(282) == "4:42")
+        #expect(CardioEditionCard.paceValue(305.3) == "5:05")
+        #expect(CardioEditionCard.paceValue(359.6) == "6:00")
+    }
+
     @Test func onlySelectedMetricsAreIncluded() {
         let metrics = CardioShareMetrics(heartRate: 145, weather: "4 °C").resolved(for: session, linkedWorkout: nil)
         var options = CardioEditionOptions()
