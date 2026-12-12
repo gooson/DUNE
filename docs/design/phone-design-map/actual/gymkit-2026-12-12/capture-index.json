@@ -1,0 +1,36 @@
+{
+  "source": "DUNE XCTest app screenshots",
+  "devices": {
+    "iphone": {
+      "label": "iPhone 18 Pro · iOS 27.2",
+      "source_revision": "ca2d523854f4719e2f1ca6a22b1e6509e7147505",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_15-46-16-+0900.xcresult",
+      "captures": [
+        {
+          "title": "GymKit 감지 안내",
+          "image": "iphone-gymkit-guide.png",
+          "test": "ActivityExerciseRegressionTests/testGymKitWorkoutMenuShowsBothSystemConnectionPaths()",
+          "attachment": "GymKit iPhone and Watch connection guidance_0_7DD4DF6F-141C-40F4-82CE-EF888817F3DE.png"
+        },
+        {
+          "title": "운동 메뉴 · GymKit",
+          "image": "iphone-workout-menu.png",
+          "test": "ActivityExerciseRegressionTests/testGymKitWorkoutMenuShowsBothSystemConnectionPaths()",
+          "attachment": "GymKit workout menu entry_0_8F9DDCB5-71CD-4105-8C3F-E5B10C3AA8FD.png"
+        },
+        {
+          "title": "W28 · 출처를 확인할 수 없는 운동",
+          "image": "iphone-w28-standard.png",
+          "test": "ActivityExerciseRegressionTests/testGymKitWorkoutSourceAppearsOnlyForSeededGymKitRecord()",
+          "attachment": "W28 workout without GymKit source_0_96B6B7C3-6745-4553-8233-7A38D1020161.png"
+        },
+        {
+          "title": "W28 · GymKit 출처 표시",
+          "image": "iphone-w28-gymkit.png",
+          "test": "ActivityExerciseRegressionTests/testGymKitWorkoutSourceAppearsOnlyForSeededGymKitRecord()",
+          "attachment": "W28 GymKit workout source_0_83EB5A45-E659-40D1-95B9-FFD08A1AFB6A.png"
+        }
+      ]
+    }
+  }
+}
