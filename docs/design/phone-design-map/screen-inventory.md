@@ -115,6 +115,8 @@ SwiftUI View와 인라인 프레젠테이션 **121개**를 화면 단위로 대�
 | H05 | 신체 기록 입력·수정 | 웰니스 추가·이력 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/BodyComposition/BodyCompositionFormSheet.swift:3` |
 | H06 | 신체 기록 이력 | 웰니스 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Wellness/BodyHistoryDetailView.swift:4` |
 | H07 | 자세 기록 열기 | 웰니스 최근 자세 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Wellness/WellnessView.swift:801` |
+| H08 | 웰니스 기록 범위 | 측정 기록 아래 | push | 28일 수면 기록 분포 | 읽기 폭 중앙 정렬 | 외부·내부 같은 순서 | `DUNE/Presentation/Wellness/WellnessRecordCoverageView.swift` |
+| H09 | 지표 측정 내역 | H08 지표 행 | push | 기록·출처 목록 | 읽기 폭 중앙 정렬 | 외부·내부 같은 순서 | `DUNE/Presentation/Wellness/WellnessRecordCoverageView.swift` |
 | H08 | 부상 기록 입력·수정 | 웰니스 추가·이력 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Injury/InjuryFormSheet.swift:3` |
 | H09 | 부상 이력 | 웰니스 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Injury/InjuryHistoryView.swift:5` |
 | H10 | 부상 기록 상세 | 부상 이력 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Injury/InjuryHistoryView.swift:238` |
