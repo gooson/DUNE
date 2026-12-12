@@ -736,7 +736,7 @@
       }
     },
     "%@ hours with a Watch reading" : {
-
+      "extractionState" : "manual"
     },
     "%@ improvement on any lift" : {
       "extractionState" : "manual",
@@ -1321,7 +1321,7 @@
       }
     },
     "%@ recorded steps" : {
-
+      "extractionState" : "manual"
     },
     "%@ reps" : {
       "extractionState" : "manual",
@@ -1463,7 +1463,7 @@
       }
     },
     "%@ years" : {
-
+      "extractionState" : "manual"
     },
     "%@-Day Average" : {
       "extractionState" : "manual"
@@ -13544,6 +13544,29 @@
         }
       }
     },
+    "Choose time for %lld mL of water" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose time for %lld mL of water"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "水 %lld mL を飲んだ時刻を選択"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "물 %lld mL 마신 시각 선택"
+          }
+        }
+      }
+    },
     "Choose Where to Save" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -19799,6 +19822,29 @@
         }
       }
     },
+    "Drinking water" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Water"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "水"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "물"
+          }
+        }
+      }
+    },
     "Drive through heels, lock out hips at top" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -25551,6 +25597,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "목표 10,000걸음"
+          }
+        }
+      }
+    },
+    "Goal: %@ mL" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Goal: %@ mL"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目標 %@ mL"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "목표 %@ mL"
           }
         }
       }
@@ -31795,19 +31864,25 @@
         }
       }
     },
-    "Last at" : {
+    "Last at %@" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last at %@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "最後の摂取"
+            "value" : "最終記録 %@"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "마지막 섭취"
+            "value" : "마지막 기록 %@"
           }
         }
       }
@@ -33904,6 +33979,52 @@
         }
       }
     },
+    "Log %lld mL of water now" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Log %lld mL of water now"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "水 %lld mL を今すぐ記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금 물 %lld mL 기록"
+          }
+        }
+      }
+    },
+    "Log caffeine" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Log caffeine"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カフェインを記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카페인 기록"
+          }
+        }
+      }
+    },
     "Log incline during indoor walks and runs and see it in your workout history." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -33980,6 +34101,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동 기록"
+          }
+        }
+      }
+    },
+    "Logged %lld mL of water" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logged %lld mL of water"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "水 %lld mL を記録しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "물 %lld mL를 기록했어요"
           }
         }
       }
@@ -35293,7 +35437,27 @@
       }
     },
     "mg" : {
-      "extractionState" : "manual"
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mg"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mg"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mg"
+          }
+        }
+      }
     },
     "Middle %@ of measured days in the last 28 days" : {
       "extractionState" : "manual",
@@ -35683,7 +35847,27 @@
       }
     },
     "mL" : {
-      "extractionState" : "manual"
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mL"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mL"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mL"
+          }
+        }
+      }
     },
     "Mock Data" : {
       "extractionState" : "manual",
@@ -39133,23 +39317,6 @@
         }
       }
     },
-    "No personal limit set" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "個人の上限は未設定"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "개인 상한 미설정"
-          }
-        }
-      }
-    },
     "No personal records yet." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -40009,19 +40176,25 @@
         }
       }
     },
-    "No water goal set" : {
+    "No water recorded" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No water recorded"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "水の目標は未設定"
+            "value" : "水の記録はまだありません"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "물 목표 미설정"
+            "value" : "아직 물 기록이 없어요"
           }
         }
       }
@@ -43294,19 +43467,25 @@
         }
       }
     },
-    "Personal limit" : {
+    "Personal limit: %@ mg" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personal limit: %@ mg"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "個人の上限"
+            "value" : "自分の上限 %@ mg"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "개인 상한"
+            "value" : "내 상한 %@ mg"
           }
         }
       }
@@ -51046,6 +51225,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "저장됨"
+          }
+        }
+      }
+    },
+    "Saved for comparison" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved for comparison"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "近い時刻の記録と比較できるように保存しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비슷한 기록과 비교할 수 있게 저장했어요"
           }
         }
       }
@@ -60982,7 +61184,7 @@
       }
     },
     "This trial uses days with Watch readings in at least %@ hourly windows." : {
-
+      "extractionState" : "manual"
     },
     "This trial uses days with Watch readings in at least %lld hourly windows." : {
       "extractionState" : "manual",
@@ -66875,19 +67077,25 @@
         }
       }
     },
-    "Water goal progress" : {
+    "Water intake" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Water intake"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "水の目標達成率"
+            "value" : "水分摂取"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "물 목표 진행률"
+            "value" : "수분 섭취"
           }
         }
       }
@@ -66945,6 +67153,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "수상 스포츠"
+          }
+        }
+      }
+    },
+    "Water today" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Water today"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日飲んだ水"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 마신 물"
           }
         }
       }

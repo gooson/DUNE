@@ -25,6 +25,61 @@ final class LifeIntakeUITests: UITestBaseCase {
                       "Intake summary should be in the Life Quick Journal")
     }
 
+    private func waitForWaterLabel(containing expected: String) -> Bool {
+        let water = element("life-intake-water")
+        let condition = NSPredicate(format: "label CONTAINS %@", expected)
+        return XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: condition, object: water)],
+                              timeout: 5) == .completed
+    }
+
+    func testQuickWaterProgressAndUndo() {
+        navigateToLife()
+        if ProcessInfo.processInfo.environment["DUNE_VISUAL_AUDIT_FOLD"] == "1" {
+            VisualAudit.capture("FOLD:openFlat L01 before opening intake")
+        }
+        XCTAssertTrue(app.scrollToElementIfNeeded("life-intake-summary", maxSwipes: 12))
+        let water = element("life-intake-water")
+        XCTAssertTrue(water.waitForExistence(timeout: 5))
+        XCTAssertTrue(water.label.contains("No water recorded"), "Empty water state should be explicit")
+        VisualAudit.capture("L01 empty water and quick actions")
+        addScreenshotAttachment(named: "life-design-map-intake-water-empty")
+
+        reveal("life-intake-goals").tap()
+        XCTAssertTrue(app.textFields["life-intake-water-goal"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.fillTextInput("life-intake-water-goal", with: "2000"))
+        _ = app.dismissKeyboardIfPresent()
+        let save = app.buttons["life-intake-save"].firstMatch
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        save.tap()
+        XCTAssertTrue(waitForWaterLabel(containing: "2,000"), "The goal should appear on the water card")
+
+        let small = reveal("life-intake-water-250")
+        let large = element("life-intake-water-500")
+        XCTAssertTrue(large.waitForExistence(timeout: 5))
+        XCTAssertTrue(small.isHittable && large.isHittable)
+        XCTAssertGreaterThanOrEqual(small.frame.height, 56)
+        XCTAssertGreaterThanOrEqual(large.frame.height, 56)
+        let gap = max(large.frame.minX - small.frame.maxX, large.frame.minY - small.frame.maxY)
+        XCTAssertGreaterThanOrEqual(gap, 9, "Quick water buttons need distinct touch targets")
+        small.tap()
+        XCTAssertTrue(waitForWaterLabel(containing: "250 mL"))
+        XCTAssertTrue(water.label.contains("2,000"))
+        XCTAssertTrue(water.label.contains("13%"), "250 of 2,000 mL should display rounded progress")
+        VisualAudit.capture("L01 water 250 of 2000")
+        addScreenshotAttachment(named: "life-design-map-intake-water-250")
+
+        reveal("life-intake-water-500").tap()
+        XCTAssertTrue(waitForWaterLabel(containing: "750 mL"))
+        XCTAssertTrue(water.label.contains("38%"), "750 of 2,000 mL should display rounded progress")
+        VisualAudit.capture("L01 water 750 of 2000")
+        addScreenshotAttachment(named: "life-design-map-intake-water-750")
+
+        reveal("life-intake-undo").tap()
+        XCTAssertTrue(waitForWaterLabel(containing: "250 mL"), "Undo should remove the latest 500 mL entry")
+        VisualAudit.capture("L01 water after undo")
+        addScreenshotAttachment(named: "life-design-map-intake-water-after-undo")
+    }
+
     func testSelectedDateSummaryAndEmptyGoalAreVisible() throws {
         openIntake()
         XCTAssertTrue(element("life-journal-date").exists,
@@ -49,6 +104,7 @@ final class LifeIntakeUITests: UITestBaseCase {
 
     func testAddWaterHistorySourceAndUndo() throws {
         openIntake()
+        let sourceName = app.isIPadLayout ? "iPad" : "iPhone"
         reveal("life-intake-add").tap()
         XCTAssertTrue(element("life-intake-kind").waitForExistence(timeout: 5))
         XCTAssertTrue(element("life-intake-time-mode").exists)
@@ -70,7 +126,8 @@ final class LifeIntakeUITests: UITestBaseCase {
         let row = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "life-intake-record-")).firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 5), "The saved water entry should appear in history")
         XCTAssertTrue(row.label.contains("250"), "History should show the recorded amount")
-        XCTAssertTrue(row.label.contains("iPhone"), "History should identify the originating device")
+        XCTAssertTrue(row.label.contains(sourceName),
+                      "History should identify the originating device")
         addScreenshotAttachment(named: "life-design-map-intake-history-source")
 
         XCTAssertTrue(element("life-intake-undo").waitForExistence(timeout: 5),
@@ -117,12 +174,13 @@ final class LifeIntakeUITests: UITestBaseCase {
             VisualAudit.capture("FOLD:openFlat L01 before opening intake")
         }
         openIntake()
-        reveal("life-intake-add").tap()
+        let sourceName = app.isIPadLayout ? "iPad" : "iPhone"
+        reveal("life-intake-caffeine-add").tap()
 
         let kind = app.segmentedControls["life-intake-kind"].firstMatch
         let caffeine = kind.buttons["Caffeine"]
         XCTAssertTrue(caffeine.waitForExistence(timeout: 5))
-        caffeine.tap()
+        XCTAssertTrue(caffeine.isSelected, "The caffeine shortcut should open the form in caffeine mode")
 
         let time = app.segmentedControls["life-intake-time-mode"].firstMatch
         XCTAssertTrue(time.buttons["Earlier"].exists)
@@ -149,8 +207,49 @@ final class LifeIntakeUITests: UITestBaseCase {
         XCTAssertTrue(row.waitForExistence(timeout: 5))
         XCTAssertTrue(row.label.contains("Caffeine"))
         XCTAssertTrue(row.label.contains("75"))
-        XCTAssertTrue(row.label.contains("iPhone"))
+        XCTAssertTrue(row.label.contains(sourceName))
         VisualAudit.capture("L15 caffeine amount time and source")
         addScreenshotAttachment(named: "life-design-map-intake-caffeine-history")
+    }
+}
+
+@MainActor
+final class LifeIntakeKoreanUITests: UITestBaseCase {
+    override var initialTabSelectionArgument: String? { "life" }
+
+    override var additionalLaunchArguments: [String] {
+        ["--ui-test-intake", "-morningBriefingDisabled", "YES",
+         "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
+    }
+
+    func testKoreanWaterAndCaffeinePresentation() {
+        navigateToLife()
+        XCTAssertTrue(app.scrollToElementIfNeeded("life-intake-summary", maxSwipes: 12))
+        let water = app.descendants(matching: .any)["life-intake-water"].firstMatch
+        func checkWater(_ label: String, screenshot: String) {
+            let condition = NSPredicate(format: "label CONTAINS %@", label)
+            let expected = XCTNSPredicateExpectation(predicate: condition, object: water)
+            XCTAssertEqual(XCTWaiter.wait(for: [expected], timeout: 5), .completed)
+            addScreenshotAttachment(named: "life-design-map-intake-ko-\(screenshot)")
+        }
+        func tap(_ identifier: String) {
+            XCTAssertTrue(app.scrollToHittableElementIfNeeded(identifier, maxSwipes: 12))
+            app.buttons[identifier].firstMatch.tap()
+        }
+
+        XCTAssertTrue(water.waitForExistence(timeout: 5))
+        checkWater("아직 물 기록이 없어요", screenshot: "water-empty")
+        tap("life-intake-water-250")
+        checkWater("250 mL", screenshot: "water-250")
+        tap("life-intake-undo")
+        checkWater("아직 물 기록이 없어요", screenshot: "water-undone")
+
+        tap("life-intake-caffeine-add")
+        let kind = app.segmentedControls["life-intake-kind"].firstMatch
+        XCTAssertTrue(kind.waitForExistence(timeout: 5))
+        XCTAssertTrue(kind.buttons["물"].exists)
+        XCTAssertTrue(kind.buttons["카페인"].isSelected)
+        XCTAssertTrue(app.staticTexts["mg"].firstMatch.waitForExistence(timeout: 5))
+        addScreenshotAttachment(named: "life-design-map-intake-ko-caffeine-form")
     }
 }
