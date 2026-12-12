@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+import UIKit
 @testable import DUNE
 
 @Suite("Workout share editions")
@@ -46,5 +47,25 @@ struct CardioEditionTests {
         #expect(result.place == place)
         #expect(options.publishedLocation(WorkoutLocationPayload(route: Array(route.prefix(5)))).route.isEmpty)
         #expect(source.route.count == 11)
+    }
+
+    @Test func rendersBothPrintsInEachPaletteWithoutLocation() async throws {
+        var unique = Set<Data>()
+        for layout in [CardioShareLayout.record, .poster] {
+            for theme in [AppTheme.desertWarm, .contourAtlas] {
+                let input = CardioEditionPreview.Input(
+                    session: session, metrics: CardioShareMetrics(pace: 300, heartRate: 145, weather: "4 °C"),
+                    layout: layout, theme: theme, location: WorkoutLocationPayload()
+                )
+                let map = try await CardioEditionMap.snapshot(location: input.location, layout: layout, theme: theme)
+                #expect(map == nil)
+                let image = try #require(CardioEditionPreview.render(input, map: map, locale: Locale(identifier: "ko")))
+                #expect(image.cgImage?.width == 1_080)
+                #expect(image.cgImage?.height == 1_800)
+                let data = try #require(image.pngData())
+                unique.insert(data)
+            }
+        }
+        #expect(unique.count == 4)
     }
 }
