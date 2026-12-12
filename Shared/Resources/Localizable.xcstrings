@@ -2411,6 +2411,23 @@
         }
       }
     },
+    "%lld hours with a Watch reading" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watchの心拍数記録がある時間帯 %lld件"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch 심박 기록이 있는 시간대 %lld개"
+          }
+        }
+      }
+    },
     "%lld kcal" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2947,6 +2964,23 @@
         }
       }
     },
+    "%lld recorded steps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld歩の記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld보 기록"
+          }
+        }
+      }
+    },
     "%lld records" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3177,6 +3211,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동 %lld회"
+          }
+        }
+      }
+    },
+    "%lld years" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld歳"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld세"
           }
         }
       }
@@ -10512,6 +10563,23 @@
         }
       }
     },
+    "Birth date unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生年月日を確認できません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "생년월일을 확인할 수 없어요"
+          }
+        }
+      }
+    },
     "Blood Oxygen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10627,6 +10695,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "신체"
+          }
+        }
+      }
+    },
+    "Body Age" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "身体年齢"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "신체 나이"
           }
         }
       }
@@ -12810,6 +12895,23 @@
         }
       }
     },
+    "Check your birth date and DUNE’s access in Apple Health." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appleヘルスケアで生年月日とDUNEの読み取り権限を確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple 건강에서 생년월일과 DUNE의 읽기 권한을 확인해 주세요."
+          }
+        }
+      }
+    },
     "Check your condition score, coaching, and weather from the Today tab." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13553,6 +13655,23 @@
         }
       }
     },
+    "Chronological Age" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "実年齢"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "만 나이"
+          }
+        }
+      }
+    },
     "Circuit" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14051,6 +14170,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "데이터 수집 중"
+          }
+        }
+      }
+    },
+    "Collecting more records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録を収集中"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록을 더 모으는 중"
           }
         }
       }
@@ -21693,6 +21829,23 @@
         }
       }
     },
+    "Estimate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推定値"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추정값"
+          }
+        }
+      }
+    },
     "Estimated 1RM" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -21803,6 +21956,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "저장된 체감 강도로 추정"
+          }
+        }
+      }
+    },
+    "Estimated from your recent step records and chronological age." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近の歩数と実年齢に基づく推定値です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 걸음 기록과 만 나이를 바탕으로 한 추정값이에요."
           }
         }
       }
@@ -28541,6 +28711,23 @@
         }
       }
     },
+    "Hours with a heart rate reading from Apple Watch help check coverage." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watchの心拍数が記録された時間帯を確認します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watch 심박 기록이 있는 시간대를 확인해요."
+          }
+        }
+      }
+    },
     "How did it feel?" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -35097,7 +35284,7 @@
       }
     },
     "mg" : {
-
+      "extractionState" : "manual"
     },
     "Middle %@ of measured days in the last 28 days" : {
       "extractionState" : "manual",
@@ -35487,7 +35674,7 @@
       }
     },
     "mL" : {
-
+      "extractionState" : "manual"
     },
     "Mock Data" : {
       "extractionState" : "manual",
@@ -42204,6 +42391,23 @@
         }
       }
     },
+    "Outside the research age range" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "研究対象の年齢範囲外です"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연구 대상 나이 범위 밖이에요"
+          }
+        }
+      }
+    },
     "Over %@ of monthly goal reached!" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -45812,6 +46016,23 @@
         }
       }
     },
+    "Read Birth Date" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生年月日を読み込む"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "생년월일 읽기"
+          }
+        }
+      }
+    },
     "Read from Apple Health" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -47422,6 +47643,23 @@
         }
       }
     },
+    "Records Available" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録あり"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록 확인됨"
+          }
+        }
+      }
+    },
     "Records excluded from totals remain in history." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -47435,6 +47673,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "합계에서 제외한 기록도 이력에 남아요."
+          }
+        }
+      }
+    },
+    "Records Used for Estimate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推定に使用した記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계산에 사용한 기록"
           }
         }
       }
@@ -48634,6 +48889,23 @@
         }
       }
     },
+    "Research model unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "研究モデルを接続してください"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연구 모델을 연결해 주세요"
+          }
+        }
+      }
+    },
     "Reset" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -49483,6 +49755,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "수면, 운동, 습관과 계획을 시간순으로 살펴봐요."
+          }
+        }
+      }
+    },
+    "Review Step Records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "歩数記録を確認"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "걸음 기록 확인"
           }
         }
       }
@@ -57463,6 +57752,40 @@
         }
       }
     },
+    "Step Record Missing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "歩数記録が不足"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "걸음 기록 부족"
+          }
+        }
+      }
+    },
+    "Step records unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "歩数記録を読み込めません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "걸음 기록을 불러올 수 없어요"
+          }
+        }
+      }
+    },
     "Step Training" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -60649,6 +60972,23 @@
         }
       }
     },
+    "This trial uses days with Watch readings in at least %lld hourly windows." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この試験では、Watchの心拍数が記録された時間帯が1日に%lld件以上ある日を使用します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이번 실험은 Watch 심박 기록이 있는 시간대가 하루 %lld개 이상인 날을 사용해요."
+          }
+        }
+      }
+    },
     "this week" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -61913,6 +62253,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "오늘 밤 취침 준비 알림"
+          }
+        }
+      }
+    },
+    "Too Few Watch Readings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watchの記録が不足"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch 기록 부족"
           }
         }
       }
@@ -64613,6 +64970,23 @@
         }
       }
     },
+    "Used for Estimate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推定に使用"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계산에 사용"
+          }
+        }
+      }
+    },
     "Using baseline RHR when live heart rate is unavailable." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -66269,6 +66643,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "워치 자세 모니터"
+          }
+        }
+      }
+    },
+    "Watch readings unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watchの記録を読み込めません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch 기록을 불러올 수 없어요"
           }
         }
       }

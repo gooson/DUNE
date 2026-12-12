@@ -36,7 +36,7 @@ const presets = {
   menu: { owner:"activity", name:"운동 메뉴", attach:7, icon:"activity", states:{ normal:"오늘 계획 없음", planned:"오늘 계획 있음", rest:"휴식일" }, direction:"오늘 계획을 대표 카드로 제시하고, 세 가지 탐색 경로를 한 목록에서 선택합니다.", notes:["오늘 계획·주간 계획·시간 탐색·최근 운동", "훈련 캘린더를 같은 테마 표면으로 연결", "예정·미정·휴식을 첫 카드에 반영"] },
   calendar: { owner:"activity", name:"훈련 캘린더", attach:8, icon:"calendar", states:{ normal:"첨부 기준 · 미정인 날", planned:"예정 운동", rest:"휴식일", recorded:"기록이 있는 날" }, direction:"날짜를 고르면 계획과 기록이 같은 화면에서 이어집니다.", notes:["주간·월간 전환, 이전·다음 기간 이동", "운동 추가와 휴식 지정·해제", "계획·실제 기록·휴식에 각자 모양과 색상 부여"] },
   workouts: { owner:"activity", name:"최근 운동", attach:6, icon:"history", states:{normal:"첨부 기준 · 여러 종목", empty:"운동 기록 없음"}, direction:"날짜별로 묶고, 운동 이름과 종목별 성과를 같은 위치에서 읽을 수 있게 정렬했습니다.", notes:["운동 시간·열량과 달리기 페이스·심박", "근력 세트·무게·횟수, 실제 값이 있을 때만", "기록을 누르면 종목별 상세 예시"] },
-  wellness: { owner:"wellness", name:"Wellness 측정 요약", attach:5, icon:"wellness", states:{normal:"첨부 기준 · 모두 측정", missing:"일부 지표 누락", empty:"측정 기록 없음"}, direction:"수면 예측 아래 세 지표를 각각의 색·숫자·상태가 읽히는 요약으로 엽니다.", notes:["HRV·안정시 심박수·수면에서 각각 추세 상세로", "예측에 사용한 기록 접기·펼치기", "목적이 겹친 건강 지표 타일은 한 곳에 배치"] },
+  wellness: { owner:"wellness", name:"Wellness 측정 요약", attach:5, icon:"wellness", states:{normal:"첨부 기준 · 모두 측정", missing:"일부 지표 누락", empty:"측정 기록 없음"}, direction:"수면 예측과 측정 기록 아래에서 신체 나이 Beta로 이어집니다.", notes:["HRV·안정시 심박수·수면에서 각각 추세 상세로", "예측에 사용한 기록 접기·펼치기", "측정 기록 바로 아래 신체 나이 Beta 진입점"] },
   hrv: { owner:"wellness", name:"HRV 측정 상세", attach:4, icon:"wave", states:{normal:"첨부 기준 · 개인 범위 위", gap:"7일 중 측정 빠짐", stale:"오늘 측정 없음", forming:"개인 범위 계산 중", empty:"측정 기록 없음"}, direction:"금색 46 ms와 7일 선 그래프를 개인 범위 띠로 연결합니다.", notes:["19–44 ms 기준과 최신점의 위치 표시", "28일 중 27일 측정 · 선택 날짜별 예시값", "측정 출처 연결"] },
   rhr: { owner:"wellness", name:"안정시 심박수 측정 상세", attach:3, icon:"heart", states:{normal:"첨부 기준 · 개인 범위 안", gap:"7일 중 측정 빠짐", stale:"오늘 측정 없음", forming:"개인 범위 계산 중", empty:"측정 기록 없음"}, direction:"코럴색 61회/분이 개인 범위 하한에 있다는 점을 그래프에서 읽을 수 있습니다.", notes:["축에 표시 단위를 쓰고 측정값 변화가 읽히도록 범위 설정", "개인 범위 61–72회/분과 25/28일 표기", "측정 출처 연결"] },
   sleep: { owner:"wellness", name:"수면 측정 상세", attach:2, icon:"moon", states:{normal:"첨부 기준 · 개인 범위 안", gap:"7일 중 측정 빠짐", stale:"오늘 측정 없음", forming:"개인 범위 계산 중", empty:"측정 기록 없음"}, direction:"보라색 수면 시간과 하루 단위 막대로 각 날짜를 쉽게 훑습니다.", notes:["6시간 42분, 오늘 07:38 표시", "개인 범위 5시간 15분–7시간 20분", "23/28일 기록과 측정 출처 확인"] },
@@ -185,6 +185,16 @@ function wellness() {
     <section class="panel span"><h2 class="section">측정 기록</h2>
       <div class="metrics">${tile("hrv",mode !== "normal")}${tile("rhr",mode === "empty")}${tile("sleep",mode === "empty")}</div>
     </section>
+    <a class="panel link span body-age-entry" href="dune-body-age-beta.html#${mode === "empty" ? "age-sparse" : "age-ready"}">
+      <div class="body-age-content">
+        <strong class="body-age-title">신체 나이 <span class="body-age-beta" lang="en">Beta</span></strong>
+        <div class="body-age-values">
+          ${mode === "empty" ? '<span class="body-age-pending">기록을 더 모으는 중</span>' : '<span class="body-age-estimate" aria-label="추정 신체 나이 38세">38<span>세</span></span>'}
+          <span class="body-age-reference"><span>만 나이</span><strong>40세</strong></span>
+        </div>
+      </div>
+      ${chevron()}
+    </a>
     <section class="panel span"><h2 class="section">다른 건강 지표</h2>
       <div class="split"><div class="stat rhr">${icon("heart")} 심박수<span class="value">${mode === "empty" ? "—" : "72"}<span class="unit">회/분</span></span></div>
       <div class="stat sage">${icon("wave")} 혈중 산소<span class="value">${mode === "empty" ? "—" : "97"}<span class="unit">%</span></span></div></div>

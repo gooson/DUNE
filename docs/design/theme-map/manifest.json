@@ -233,7 +233,7 @@
       "name": "최근 추가 화면 12종",
       "title": "Today · Activity · Wellness · Life",
       "file": "dune-recent-screen-redesign.html",
-      "detail": "첨부 12장 기반 시안. 붉은 항적과 기본 테마의 밝음·어두움, 표현 강도, 큰 글씨, 주요 상태와 연결 동선을 비교한다. SwiftUI 적용본과 기기별 실제 캡처는 레이아웃 맵에서 확인한다.",
+      "detail": "첨부 12장 기반 시안. 붉은 항적과 기본 테마의 밝음·어두움, 표현 강도, 큰 글씨와 주요 상태를 비교한다. Wellness 측정 요약에 신체 나이 Beta 진입점 시안을 포함한다. SwiftUI 적용본과 실제 캡처는 레이아웃 맵에서 확인한다.",
       "motif": "항해 원화는 제목 뒤, 각 화면의 실제 값·상태·일정을 시각 중심에 배치",
       "motion": "정지 원화와 조작 가능한 차트·캘린더·비교 상태",
       "colors": [
@@ -1132,6 +1132,18 @@
       "implementation": {
         "layout": "../layout-map/workout-metric-recording-proposal.md",
         "status": "proposal"
+      }
+    },
+    {
+      "id": "body-age-beta",
+      "name": "신체 나이 Beta",
+      "title": "웰니스 진입점 · 추정값 · 기록 부족 · 계산 근거",
+      "file": "dune-body-age-beta.html",
+      "detail": "웰니스 H01 진입점과 기록 범위 H15에서 신체 나이 Beta 추정값과 만 나이를 함께 표시하고, 7일 계산 근거를 펼치는 Dune 라이트·다크 브라우저 시안이다.",
+      "implementation": {
+        "layout": "../layout-map/wellness-record-coverage-h15-h16.md",
+        "status": "implemented-research",
+        "actual": "../phone-design-map/actual/wellness-body-age-beta-2026-12-13/index.html"
       }
     },
     {

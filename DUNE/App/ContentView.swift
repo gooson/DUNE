@@ -369,7 +369,8 @@ struct ContentView: View {
                         scrollToTopSignal: wellnessScrollToTopSignal,
                         refreshSignal: refreshSignal,
                         openWeightEntrySignal: weightEntrySignal,
-                        loadRecordCoverage: { try await WellnessRecordCoverageLoader.fetch() }
+                        loadRecordCoverage: { try await WellnessRecordCoverageLoader.fetch() },
+                        bodyAgeResearch: WellnessRecordCoverageLoader.bodyAgeResearchAccess
                     )
                     .navigationDestination(for: NotificationPresentationDestination.self) { destination in
                         notificationDestinationView(for: destination)
