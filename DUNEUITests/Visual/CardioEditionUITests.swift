@@ -61,10 +61,26 @@ final class CardioEditionUITests: ActivityExerciseSeededUITestBaseCase {
     }
 
     private func verifyEdition(route: String) {
-        addScreenshotAttachment(named: route)
+        captureEdition(route)
         let open = app.buttons["edition-open"].firstMatch
-        XCTAssertTrue(open.waitForExistence(timeout: 8) && open.isHittable)
-        open.tap()
+        if open.waitForExistence(timeout: 3), open.isHittable {
+            open.tap()
+        } else {
+            // The unfolded Duo moves secondary inspector actions into its rail menu.
+            let more = app.buttons["BottomOverflowBarButtonItem"].firstMatch
+            XCTAssertTrue(more.waitForExistence(timeout: 5) && more.isHittable)
+            more.tap()
+            captureEdition(route + "-overflow")
+            if open.exists && open.isHittable {
+                open.tap()
+            } else {
+                let share = app.descendants(matching: .any).matching(
+                    NSPredicate(format: "label IN %@ AND identifier != %@", ["공유", "Share", "共有"], "cardio-atlas-share")
+                ).allElementsBoundByIndex.first { $0.isHittable }
+                guard let share else { XCTFail("Missing Share in toolbar menu"); return }
+                share.tap()
+            }
+        }
 
         let location = item("edition-location")
         let heart = item("edition-heart")
@@ -91,7 +107,7 @@ final class CardioEditionUITests: ActivityExerciseSeededUITestBaseCase {
         XCTAssertTrue(item("edition-dune").exists)
         XCTAssertTrue(item("edition-contour").exists)
         assertFitsViewport("edition-record")
-        addScreenshotAttachment(named: "\(route)S")
+        captureEdition("\(route)S")
 
         tapWhenVisible("edition-preview")
         let image = item("edition-image")
@@ -99,7 +115,7 @@ final class CardioEditionUITests: ActivityExerciseSeededUITestBaseCase {
         assertFitsViewport("edition-image")
         XCTAssertTrue(item("edition-save").exists)
         XCTAssertTrue(item("edition-share").exists)
-        addScreenshotAttachment(named: "\(route)P")
+        captureEdition("\(route)P")
 
         goBackToSettings()
         XCTAssertEqual(location.value as? String, "0")
@@ -122,11 +138,11 @@ final class CardioEditionUITests: ActivityExerciseSeededUITestBaseCase {
         tapWhenVisible("edition-location")
         XCTAssertEqual(location.value as? String, "1")
         let edition = route == "W28" ? "poster" : "record"
-        addScreenshotAttachment(named: "\(route)S-\(edition)-location")
+        captureEdition("\(route)S-\(edition)-location")
         tapWhenVisible("edition-preview")
         XCTAssertTrue(image.waitForExistence(timeout: 15))
         assertFitsViewport("edition-image")
-        addScreenshotAttachment(named: "\(route)P-\(edition)-location")
+        captureEdition("\(route)P-\(edition)-location")
 
         goBackToSettings()
         tapWhenVisible("edition-location")
@@ -139,16 +155,25 @@ final class CardioEditionUITests: ActivityExerciseSeededUITestBaseCase {
         tapWhenVisible("edition-record")
         XCTAssertTrue(item("edition-dune").isSelected)
         XCTAssertTrue(item("edition-record").isSelected)
-        addScreenshotAttachment(named: "\(route)S-record-heart-private")
+        captureEdition("\(route)S-record-heart-private")
         tapWhenVisible("edition-preview")
         XCTAssertTrue(image.waitForExistence(timeout: 15))
-        addScreenshotAttachment(named: "\(route)P-record-heart-private")
+        captureEdition("\(route)P-record-heart-private")
         goBackToSettings()
 
         let close = app.buttons["cardio-atlas-destination-close"].firstMatch
         XCTAssertTrue(close.waitForExistence(timeout: 5) && close.isHittable)
         close.tap()
-        XCTAssertTrue(open.waitForExistence(timeout: 8), "Close should return to the same workout")
+        XCTAssertTrue(item("edition-preview").waitForNonExistence(timeout: 8))
+        XCTAssertTrue(item("cardio-atlas-section").exists, "Close should return to the same workout")
+    }
+
+    private func captureEdition(_ name: String) {
+        if VisualAudit.isEnabled {
+            VisualAudit.capture(name)
+        } else {
+            addScreenshotAttachment(named: name)
+        }
     }
 
     private func item(_ identifier: String) -> XCUIElement {
