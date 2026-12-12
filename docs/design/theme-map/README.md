@@ -7,6 +7,12 @@ status: in-progress
 
 # DUNE 테마 맵
 
+2026-12-12 [운동 기구 연결 시안](themes/dune-gym-equipment.html)은 천국의 계단을 예시로 GymKit의 운동 종료 후 가져오기와 Bluetooth FTMS의 실시간 연결을 비교한다. iPhone과 Watch의 근접 감지, iPhone의 계속·운동 선택, 저장된 운동의 GymKit 출처 확인·미확인 상태를 볼 수 있다. Bluetooth 연결이 끊겼을 때 마지막 수신값을 표시하고, 층수가 없는 가져오기 기록은 직접 보충할 수 있다. [배치 기준](../layout-map/gym-equipment-proposal.md)
+
+2026-12-12 [운동 지표 기록 시안](themes/dune-workout-metric-recording.html)은 천국의 계단을 포함한 운동 8종을 Watch 진행·종료 및 iPhone 상세에서 비교한다. Watch 걸음에 따른 계단 층수 자동 추정, 계기판 값 수정, 기록 미수신·수신·전송 중 상태와 Watch 40mm·46mm 비율을 확인할 수 있다. [배치와 기록 계약](../layout-map/workout-metric-recording-proposal.md)
+
+2026-12-12 [Watch 세트 휴식 시간 조절](themes/dune-watch-rest-adjustment.html)은 S09의 활동색 타이머 링을 기준으로 롱프레스 조절과 10초 버튼 상시 표시를 비교하는 브라우저 시안이다. [화면 배치와 동작 기준](../layout-map/watch-rest-adjustment-proposal.md) · [현재 Watch 실제 화면](../phone-design-map/actual/watch/index.html)
+
 2026-12-01 [Watch 운동 중 경사도 시안](themes/dune-watch-incline-compact.html)은 거리 위 버튼과 심박 아래 버튼을 비교한다. 40mm·46mm 비율과 경사도 편집을 체험할 수 있다. [레이아웃 기준](../layout-map/watch-incline-compact-proposal.md)은 사용자가 선택한 A안을 설명한다. [40mm·46mm 실제 화면](../phone-design-map/actual/watch-incline-compact-2026-12-01/index.html)을 함께 볼 수 있다.
 
 2026-12-01 붉은 항적과 정적을 가르는 손을 [11개 테마 비교](themes/artist-editions.html)의 독립 선택지로 연결했다. [두 방향의 원화 연구](themes/pressure-line-direction.html)는 당시 브라우저 시안으로 보존한다. [앱 적용 계약](app-contract.md)과 [화면 배치 기준](../layout-map/maritime-theme-editions.md)을 함께 따른다. [실제 화면 갤러리](../phone-design-map/actual/maritime-theme-2026-12-01/index.html)에 iPhone S01·T03·T04 라이트·다크, A01·H01·L01 라이트 및 iPad S01·T03·T04·A01·H01·L01 라이트의 실제 화면을 등록했다. Watch Home·All Exercises·Workout의 가림 없는 실제 화면도 등록했다. Duo 접힘 활성 LCD와 펼침 활성 LCD-1의 S01·T03·T04·A01·H01·L01 라이트도 등록했다. iPhone 다크 A01·H01·L01은 캡처 대기다.

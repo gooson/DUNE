@@ -101,6 +101,7 @@ Life의 링 옆에는 현재 진행 상태를 설명하는 문장을 둔다. 히
 | Today 하단 읽기 위계 | [회복·스트레스·요약 V2](today-reading-proposal.md) · [원본 대비 시안](../theme-map/themes/dune-today-reading.html) |
 | Today T03 요약 · 본문 더 보기 선택 후 | [세부 배치·펼침 기준](digest-read-more-refinement.md) · [핵심 먼저·한 문장 먼저·지표 행 비교](digest-read-more-refinement.html) |
 | Today 알림함·새로운 소식 | [알림함 배치·상태·목적지](notification-inbox-proposal.md) · [시안의 종 아이콘](../theme-map/themes/dune-final-four-tab.html) |
+| Today T11 → T16 새 배지 획득 | [전체 화면 공개 시안](notification-badge-reveal-t16.md) |
 | Activity A03 근육 지도 상세 · A04 진입 | [2D 선택·3D 진입 비활성화 계약](activity-muscle-map-detail-a04.md) |
 | Activity 운동 구성 상세 | [근력·유산소와 부위별 구성 배치](exercise-mix-detail-proposal.md) · [4탭 시안](../theme-map/themes/dune-final-four-tab.html) |
 | Activity·Wellness·Life 기록 진입 | [상단 추가 버튼·메뉴 배치](record-entry-navigation.md) · [4탭 시안](../theme-map/themes/dune-final-four-tab.html) |
@@ -110,6 +111,8 @@ Life의 링 옆에는 현재 진행 상태를 설명하는 문장을 둔다. 히
 | Watch C14·C15 러닝 거리 우선·C16 음성 제어·C17/C18 안내 설정 | [러닝 거리·음성 기준](watch-running-feedback.md) |
 | WLA01 Watch 운동 Live Activity | [Watch 운동 Live Activity 맵](watch-workout-live-activity.md) |
 | W25·W27·Watch F07 머신 유산소 레벨 변화 | [머신 유산소 레벨 기록 맵](cardio-level-history.html) |
+| Watch C10·F07 · iPhone W25·W27·W28 운동 지표 기록 | [층수와 종목별 지표 배치](workout-metric-recording-proposal.md) · [상태별 시안](../theme-map/themes/dune-workout-metric-recording.html) |
+| W23·W24·W28 · Watch C10 운동 기구 연결 | [GymKit과 Bluetooth 배치](gym-equipment-proposal.md) · [조작 시안](../theme-map/themes/dune-gym-equipment.html) |
 
 새 화면 맵에는 화면 ID, 대상 기기·상태, 정보 순서, 행동 경로, 빈 상태와 접근성 전환을 명시한다.
 
@@ -251,6 +254,8 @@ H05 구현 검증: iPhone·iPad·Duo 접힘·펼침의 기존 검사 5건과 실
 2026-11-06 L06: [실제 선택 화면·출처](../full-redesign-map/review/l06-habit-history-detail-2026-11-06/index.html). 관련 메서드·기기 범위다.
 
 2026-11-06 [Watch 러닝 거리·시간·현재 존 시안](watch-running-zone-proposal.md)을 추가했다. [V1/V2 비교](../theme-map/themes/dune-watch-running-zone.html)는 V2 승인된 브라우저 제안이며 Watch 앱 실제 캡처가 아니다.
+
+2026-12-12 [Watch 세트 휴식 시간 조절](watch-rest-adjustment-proposal.md)은 S09의 `+30초`를 길게 눌러 10초 조절을 열거나 `−10초`·`+10초`를 상시 표시하는 두 배치를 제안한다. [체험 시안](../theme-map/themes/dune-watch-rest-adjustment.html)에서 40mm·46mm를 비교한다.
 
 2026-11-06 L07: [실제 선택 화면·출처](../full-redesign-map/review/l07-habit-heatmap-2026-11-06/index.html). 관련 메서드·기기 범위다.
 
