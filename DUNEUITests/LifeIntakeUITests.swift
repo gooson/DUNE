@@ -1,0 +1,71 @@
+@preconcurrency import XCTest
+
+@MainActor
+final class LifeIntakeUITests: UITestBaseCase {
+    override var initialTabSelectionArgument: String? { "life" }
+
+    override var additionalLaunchArguments: [String] {
+        ["--ui-test-intake", "-morningBriefingDisabled", "YES",
+         "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+    }
+
+    private func element(_ identifier: String) -> XCUIElement {
+        app.descendants(matching: .any)[identifier].firstMatch
+    }
+
+    private func reveal(_ identifier: String) -> XCUIElement {
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(identifier, maxSwipes: 12),
+                      "\(identifier) should be reachable in Life")
+        return element(identifier)
+    }
+
+    private func openIntake() {
+        navigateToLife()
+        XCTAssertTrue(app.scrollToElementIfNeeded("life-intake-summary", maxSwipes: 12),
+                      "Intake summary should be in the Life Quick Journal")
+    }
+
+    func testSelectedDateSummaryAndEmptyGoalAreVisible() throws {
+        openIntake()
+        XCTAssertTrue(element("life-journal-date").exists,
+                      "Intake summary should share the Quick Journal selected date")
+        XCTAssertTrue(element("life-intake-summary").exists)
+        addScreenshotAttachment(named: "life-design-map-intake-empty-summary")
+
+        reveal("life-intake-goals").tap()
+        XCTAssertTrue(app.textFields["life-intake-water-goal"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.textFields["life-intake-caffeine-limit"].firstMatch.exists)
+        addScreenshotAttachment(named: "life-design-map-intake-unset-goals")
+    }
+
+    func testAddWaterHistorySourceAndUndo() throws {
+        openIntake()
+        reveal("life-intake-add").tap()
+        XCTAssertTrue(element("life-intake-kind").waitForExistence(timeout: 5))
+        XCTAssertTrue(element("life-intake-time-mode").exists)
+        XCTAssertTrue(app.fillTextInput("life-intake-amount", with: "250"),
+                      "Water quantity should accept millilitres")
+        addScreenshotAttachment(named: "life-design-map-intake-water-form")
+        _ = app.dismissKeyboardIfPresent()
+        let save = app.buttons["life-intake-save"].firstMatch
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        XCTAssertTrue(save.isEnabled)
+        save.tap()
+
+        XCTAssertTrue(element("life-intake-history-list").waitForExistence(timeout: 5))
+        let row = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "life-intake-record-")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5), "The saved water entry should appear in history")
+        XCTAssertTrue(row.label.contains("250"), "History should show the recorded amount")
+        XCTAssertTrue(row.label.contains("iPhone"), "History should identify the originating device")
+        addScreenshotAttachment(named: "life-design-map-intake-water-saved")
+        addScreenshotAttachment(named: "life-design-map-intake-history-source")
+
+        XCTAssertTrue(element("life-intake-undo").waitForExistence(timeout: 5),
+                      "The saved entry should offer undo")
+        element("life-intake-undo").tap()
+        let removed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: row)
+        XCTAssertEqual(XCTWaiter.wait(for: [removed], timeout: 5), .completed,
+                       "Undo should remove the newly saved entry from history")
+        addScreenshotAttachment(named: "life-design-map-intake-undone")
+    }
+}
