@@ -409,7 +409,6 @@ enum HealthKitError: Error, LocalizedError {
     }
 }
 
-#if DEBUG
 extension HealthKitManager {
     func requestBodyAgeBirthDateAccess() async throws {
         guard isAvailable else { throw HealthKitError.notAvailable }
@@ -454,4 +453,3 @@ extension HealthKitManager {
 
     private enum BodyAgeReadError: Error { case pageLimitReached }
 }
-#endif

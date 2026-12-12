@@ -736,7 +736,7 @@
       }
     },
     "%@ hours with a Watch reading" : {
-
+      "extractionState" : "manual"
     },
     "%@ improvement on any lift" : {
       "extractionState" : "manual",
@@ -1321,7 +1321,7 @@
       }
     },
     "%@ recorded steps" : {
-
+      "extractionState" : "manual"
     },
     "%@ reps" : {
       "extractionState" : "manual",
@@ -1463,7 +1463,7 @@
       }
     },
     "%@ years" : {
-
+      "extractionState" : "manual"
     },
     "%@-Day Average" : {
       "extractionState" : "manual"
@@ -14498,6 +14498,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "최근 운동량을 만성 기준치와 비교합니다. 과훈련과 갑작스런 운동 중단 모두 스트레스 축적에 기여합니다."
+          }
+        }
+      }
+    },
+    "Compares your last 7 days of steps with age-group averages from Japan’s 2019 health survey." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直近7日間の歩数を、2019年の日本の健康調査における年代別平均と比較します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 7일 걸음 수를 2019년 일본 건강조사의 연령대별 평균과 비교해요."
           }
         }
       }
@@ -57812,6 +57829,23 @@
         }
       }
     },
+    "Step-Based Estimate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "歩数に基づく推定値"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "걸음 수 기준 추정"
+          }
+        }
+      }
+    },
     "steps" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -60982,7 +61016,7 @@
       }
     },
     "This trial uses days with Watch readings in at least %@ hourly windows." : {
-
+      "extractionState" : "manual"
     },
     "This trial uses days with Watch readings in at least %lld hourly windows." : {
       "extractionState" : "manual",
