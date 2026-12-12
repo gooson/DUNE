@@ -37,6 +37,25 @@ struct LifeIntakeSection: View {
     }
 
     var body: some View {
+        if store.isReadUnavailable {
+            VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                Text("Water and Caffeine")
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
+                Text("Could not load intake records.")
+                    .foregroundStyle(.secondary)
+                Button("Retry") { store.retryRead() }
+                    .frame(minHeight: 44)
+            }
+            .padding(DS.Spacing.lg)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(.thinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.lg))
+        } else {
+            intakeCard
+        }
+    }
+
+    private var intakeCard: some View {
         VStack(alignment: .leading, spacing: DS.Spacing.md) {
             HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.sm) {
                 Text("Water and Caffeine")

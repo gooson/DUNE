@@ -36,6 +36,15 @@ final class LifeIntakeUITests: UITestBaseCase {
         XCTAssertTrue(app.textFields["life-intake-water-goal"].firstMatch.waitForExistence(timeout: 5))
         XCTAssertTrue(app.textFields["life-intake-caffeine-limit"].firstMatch.exists)
         addScreenshotAttachment(named: "life-design-map-intake-unset-goals")
+        XCTAssertTrue(app.fillTextInput("life-intake-water-goal", with: "2000"))
+        _ = app.dismissKeyboardIfPresent()
+        let save = app.buttons["life-intake-save"].firstMatch
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        save.tap()
+        let water = element("life-intake-water")
+        XCTAssertTrue(water.waitForExistence(timeout: 5))
+        XCTAssertTrue(water.label.contains("2,000"))
+        addScreenshotAttachment(named: "life-design-map-intake-water-goal")
     }
 
     func testAddWaterHistorySourceAndUndo() throws {

@@ -42,10 +42,22 @@ final class IntakePhoneStore {
     private var loadingFailed = false
     private var undo: (revision: Int, before: IntakeLedger)?
     var canUndo: Bool { undo?.revision == ledger.revision }
+    var isReadUnavailable: Bool { loadingFailed }
 
     private init() {
         do { ledger = try file.load(defaultValue: ledger) }
         catch { loadingFailed = true }
+    }
+
+    func retryRead() {
+        guard loadingFailed else { return }
+        do {
+            ledger = try file.load(defaultValue: ledger)
+            loadingFailed = false
+            WatchSessionManager.shared.publishIntakeSnapshot()
+        } catch {
+            return
+        }
     }
 
     func records(on day: Date) -> [IntakeRecord] { ledger.records(on: day) }
@@ -119,11 +131,7 @@ final class IntakePhoneStore {
     }
 
     private func commit(_ next: IntakeLedger) throws {
-        if loadingFailed {
-            ledger = try file.load(defaultValue: ledger)
-            loadingFailed = false
-            throw IntakeError.storageUnavailable
-        }
+        guard !loadingFailed else { throw IntakeError.storageUnavailable }
         guard next != ledger else { return }
         var next = next
         next.revision = ledger.revision + 1
