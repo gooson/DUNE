@@ -12,6 +12,12 @@ final class WatchWorkoutMirrorManager: NSObject {
     private var mirrorID: UUID?
     private var isObserving = false
 
+    var stairWorkoutSnapshot: WatchWorkoutSnapshot? {
+        guard session?.workoutConfiguration.activityType == .stairClimbing,
+              let snapshot = activity.snapshot, snapshot.phase != .ended else { return nil }
+        return snapshot
+    }
+
     func refreshLiveActivityPreferences() {
         activity.refreshPreferences()
     }

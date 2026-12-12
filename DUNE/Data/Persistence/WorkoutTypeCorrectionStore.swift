@@ -70,3 +70,50 @@ final class WorkoutTypeCorrectionStore: @unchecked Sendable {
         userDefaults.dictionary(forKey: storageKey) as? [String: String] ?? [:]
     }
 }
+
+/// User-entered console floors for an imported HealthKit workout without a local record.
+/// The HealthKit sample remains untouched; the UUID is the only lookup key.
+final class ImportedStairFloorCorrectionStore: @unchecked Sendable {
+    static let shared = ImportedStairFloorCorrectionStore()
+
+    private let userDefaults: UserDefaults
+    private let storageKey = "workout.imported.stair.floors.v1"
+
+    init(userDefaults: UserDefaults = .standard) {
+        self.userDefaults = userDefaults
+    }
+
+    static func displayCount(
+        confirmedHealthKitFloors: Double? = nil,
+        measured: Double?, estimate: Int? = nil,
+        correction: StairMachineFloorCorrection?, hasLinkedRecord: Bool = false
+    ) -> StairMachineFloorCount? {
+        if let measured = StairMachineFloorCount.validMeasurement(confirmedHealthKitFloors) {
+            return .measured(measured)
+        }
+        return StairMachineFloorCount.resolve(
+            measured: measured,
+            estimate: estimate,
+            correction: hasLinkedRecord || StairMachineFloorCount.validMeasurement(measured) == nil ? correction : nil
+        )
+    }
+
+    func correction(for workoutID: String) -> StairMachineFloorCorrection? {
+        guard let workoutUUID = UUID(uuidString: workoutID),
+              let data = userDefaults.data(forKey: storageKey),
+              let map = try? JSONDecoder().decode([String: StairMachineFloorCorrection].self, from: data),
+              let correction = map[workoutUUID.uuidString], correction.isValid else { return nil }
+        return correction
+    }
+
+    @discardableResult
+    func setCorrection(_ correction: StairMachineFloorCorrection, for workoutID: String) -> Bool {
+        guard let workoutUUID = UUID(uuidString: workoutID), correction.isValid else { return false }
+        var map = userDefaults.data(forKey: storageKey)
+            .flatMap { try? JSONDecoder().decode([String: StairMachineFloorCorrection].self, from: $0) } ?? [:]
+        map[workoutUUID.uuidString] = correction
+        guard let data = try? JSONEncoder().encode(map) else { return false }
+        userDefaults.set(data, forKey: storageKey)
+        return self.correction(for: workoutID) == correction
+    }
+}

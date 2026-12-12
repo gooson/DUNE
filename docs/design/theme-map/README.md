@@ -7,6 +7,8 @@ status: in-progress
 
 # DUNE 테마 맵
 
+2026-12-13 [GymKit·Bluetooth FTMS 원본 시안](themes/dune-gym-equipment-ftms-proposal.html)은 기구 선택, 마지막 층수와 재연결, GymKit 기록 대기와 층수 보충의 브라우저 상태를 보존한다. [화면 배치](../layout-map/gym-equipment-proposal.md)
+
 2026-12-13 [신체 나이 Beta 시안](themes/dune-body-age-beta.html)에서 웰니스 진입점과 기록 범위의 추정값, 기록 부족, 계산 근거를 Dune 라이트·다크로 확인한다. [H01·H15 배치 기준](../layout-map/wellness-record-coverage-h15-h16.md#신체-나이-베타-시안)
 
 2026-12-12 [운동 공유 시안](themes/workout-share-editions.html)에서 기록 카드와 경로 포스터를 Dune과 Contour로 비교한다. [배치와 공개 범위](../layout-map/workout-share-editions.md)
