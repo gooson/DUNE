@@ -224,3 +224,7 @@ Codex는 아래 allow list를 Claude와 동일 기준으로 취급합니다(단,
 - 테마 방향 시안의 색·배경·능선·링·그래프·움직임·화면별 표현을 변경하거나 새 테마를 추가하면 같은 작업에서 [테마 맵](docs/design/theme-map/index.html)의 보존본, `manifest.json`, README를 갱신하고 `python3 docs/design/theme-map/build-theme-map.py`를 실행합니다.
 - 대화용 외부 시안 파일만 수정한 채 끝내지 않습니다. 저장소 안의 `docs/design/theme-map/themes/`에 최신 시안을 보존하고 `python3 docs/design/theme-map/build-theme-map.py --check`로 맵 동기화를 확인합니다.
 - 테마 방향 시안은 실제 앱 캡처가 아닙니다. 앱 UI까지 변경한 경우에는 위 Actual Design Map Sync도 별도로 적용합니다.
+
+## 새 기능 공지
+
+- 사용자에게 보이는 기능을 추가할 때 구현 기록이나 릴리스 초안에 공지 대상 여부를 남긴다. 대상이면 실제 앱 캡처 또는 영상, 쉬운 사용법과 시작 경로를 준비하고 [새로운 기능 공지 작성·검수 기준](docs/releases/whats-new-editorial-guide.md)을 적용한다.

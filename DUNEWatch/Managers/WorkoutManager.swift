@@ -22,7 +22,7 @@ final class WorkoutManager: NSObject {
     }
 
     let healthStore = HKHealthStore()
-    private let runningVoiceFeedback = RunningVoiceFeedback(speaker: AVRunningVoiceSpeaker())
+    private let runningVoiceFeedback = RunningVoiceFeedback(speaker: WatchRunningVoiceSpeaker())
 
     var isRunningVoiceFeedbackEnabled: Bool { runningVoiceFeedback.isEnabled }
 
