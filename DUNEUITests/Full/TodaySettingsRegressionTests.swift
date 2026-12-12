@@ -69,6 +69,7 @@ final class TodaySettingsRegressionTests: SeededUITestBaseCase {
             scrollView.swipeUp()
         }
         XCTAssertFalse(hero.frame.intersects(scrollView.frame), "Scroll far enough to move the hero off-screen")
+        addScreenshotAttachment(named: "Today manual return scrolled away")
 
         // Move the content down in bounded steps. The final step uses only the
         // remaining distance so this gesture does not cross the refresh threshold.
