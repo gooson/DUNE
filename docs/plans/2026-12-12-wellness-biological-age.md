@@ -1,7 +1,7 @@
 ---
 topic: wellness-biological-age
 date: 2026-12-12
-status: approved
+status: implemented
 confidence: high for record coverage, low for numerical estimates with current inputs
 related_solutions:
   - docs/solutions/healthkit/2026-12-05-wellness-sleep-source-intervals.md
@@ -73,3 +73,7 @@ related_brainstorms: []
 | HealthKit 실패가 빈 기록처럼 표시 | 항목별 실패 상태 제공 및 명시적 새로고침. |
 
 기록 범위는 기존 읽기 경로와 재사용 근거가 있어 확신이 높다. 배포 가능한 주간 나이 수치 추정은 입력·모델 적용성에 관한 추가 증거가 필요하다.
+
+## 구현 검증
+
+단위 테스트 3건과 iPhone·iPad·Duo 접힘·펼침 화면 테스트 8건이 통과했다. [실제 캡처 16장](../design/phone-design-map/actual/wellness-record-coverage-2026-12-12/index.html)을 통합 실제 화면 디자인맵에 등록했다.
