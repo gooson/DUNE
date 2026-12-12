@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUNE · Today 내비게이션 시안</title>
+<style>
+  :root { color-scheme: dark; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; color: #f5efe8; background: #151412; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  [hidden] { display: none !important; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible { outline: 2px solid #ffc0ac; outline-offset: 2px; }
+  button:disabled { cursor: default; }
+  .board { max-width: 1284px; margin: auto; padding: 36px 24px 40px; }
+  .intro { margin-bottom: 28px; }
+  .intro h1 { margin: 0 0 8px; font-size: clamp(27px, 4vw, 42px); letter-spacing: -.045em; line-height: 1.17; }
+  .intro p { margin: 0; color: #c0b5aa; font-size: 15px; }
+  .states { display: grid; grid-template-columns: repeat(3, minmax(0, 390px)); gap: 22px; }
+  .state { min-width: 0; margin: 0; }
+  figcaption { margin: 0 0 10px 3px; font-size: 14px; font-weight: 650; color: #e0d4c8; }
+  .phone {
+    --ground: #252321;
+    --accent: #ff8e7f;
+    --ink: #fff9f0;
+    --muted: #c9c1b6;
+    height: 750px; position: relative; isolation: isolate; overflow: hidden;
+    background: var(--ground); color: var(--ink); border-radius: 34px; border: 1px solid #50483f;
+    box-shadow: 0 20px 42px #0004;
+  }
+  .art {
+    position: absolute; inset: 0 0 auto; height: 186px; z-index: -1;
+    background:
+      linear-gradient(180deg, #25232126 0%, transparent 61%, var(--ground) 100%),
+      linear-gradient(90deg, #252321eb 0%, #252321b3 36%, #25232125 81%),
+      url("../../../DUNE/Resources/ArtistEditions/redBreath-dark.jpg") 66% top / auto 100% no-repeat;
+  }
+  .status { position: absolute; inset: 0 0 auto; height: 50px; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; font-size: 16px; font-weight: 650; }
+  .status .island { position: absolute; top: 11px; left: 50%; translate: -50% 0; width: 97px; height: 29px; border-radius: 50px; background: #090908; }
+  .status canvas { color: #fff9f1; }
+  .toolbar {
+    position: absolute; z-index: 2; inset: 50px 0 auto; min-height: 48px; display: grid; grid-template-columns: 1fr auto 1fr;
+    padding: 0 17px; align-items: center; column-gap: 5px;
+  }
+  .phone.compact .toolbar { background: #282522e8; border-bottom: 1px solid #ffffff13; backdrop-filter: blur(15px); }
+  .small-title { grid-column: 2; font-size: 17px; font-weight: 650; opacity: 0; }
+  .compact .small-title { opacity: 1; }
+  .glass {
+    background: linear-gradient(155deg, #ffffff25, #e0d6cc12 65%, #e0d6cc1c);
+    backdrop-filter: blur(11px); border: 1px solid #fff3; box-shadow: inset 0 1px 0 #fff2, 0 3px 9px #0002;
+    border-radius: 28px;
+  }
+  .date-button, .actions button { appearance: none; color: var(--accent); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; }
+  .date-button { grid-column: 1; }
+  .actions { grid-column: 3; justify-self: end; display: flex; }
+  .actions button { border: 0; border-radius: 100%; background: transparent; }
+  .date-button:hover, .actions button:hover { background-color: #ffffff13; }
+  .phone.past .date-button { border-color: #ff9b8890; background-color: #ff8e7f22; }
+  .scroll { position: absolute; inset: 98px 0 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 3px 14px 88px; }
+  .scroll h2 { margin: 0 4px 24px; font-size: 34px; line-height: 1.25; letter-spacing: -.036em; }
+  .glass-card { margin: 0 0 16px; padding: 15px; background: #302c28; border: 1px solid #ffffff24; border-radius: 15px; }
+  .hero { background: linear-gradient(145deg, #3d3d38, #2b2a27); border-color: #f4ede45a; border-radius: 23px; }
+  .eyebrow { font-size: 11px; letter-spacing: .13em; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+  .hero-summary { margin: 12px 0 12px; display: flex; gap: 13px; align-items: center; }
+  .ring { flex: 0 0 90px; height: 90px; border-radius: 50%; display: grid; place-items: center; font-size: 33px; font-weight: 650; position: relative; background: conic-gradient(#f8f0e4 0deg 282deg, #99c8cc 335deg 350deg, #66635c 351deg 360deg); box-shadow: 0 1px 14px #fbf2d926; }
+  .ring::before { content: ""; position: absolute; inset: 6px; border-radius: inherit; background: #2e2d29; }
+  .ring span { position: relative; }
+  .hero-summary strong, .glass-card h3 { font-size: 15px; font-weight: 700; }
+  .hero-summary p { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
+  .trend-label, .metrics, .row, .history-heading { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+  .trend-label { font-size: 11px; }
+  .trend-label span, .chart-time { color: var(--muted); }
+  .chart { display: block; width: 100%; height: 48px; margin: 3px 0 0; }
+  .chart-time { text-align: right; font-size: 10px; }
+  .metrics { margin-top: 10px; padding-top: 10px; border-top: 1px solid #fff2; }
+  .metrics span { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 4px 6px; border: 1px solid #fff2; border-radius: 7px; font-size: 9px; white-space: nowrap; }
+  .metrics b { color: #8fcbda; }
+  .glass-card h3, .glass-card p { margin: 0; }
+  .glass-card small { color: var(--muted); display: block; font-size: 11px; }
+  .brief-value { color: #e5bd80; font-size: 25px; font-weight: 700; line-height: 1.25; margin: 4px 0 8px; }
+  .measure { margin-top: 12px; }
+  .glass-card .card-row { border-top: 1px solid #ffffff17; margin-top: 12px; padding-top: 9px; font-size: 13px; }
+  .history-heading { margin: -5px 1px 10px; gap: 3px 8px; flex-wrap: wrap; }
+  .history-heading h3 { margin: 0; font-size: 19px; letter-spacing: -.035em; }
+  .return-today, .text-action { appearance: none; border: 0; background: transparent; color: var(--accent); min-height: 44px; padding: 0 3px; font-size: 13px; font-weight: 650; }
+  .past-score { font-size: 24px; font-weight: 700; }
+  .row + .row, .row + small { margin-top: 4px; }
+  .tab-bar { position: absolute; z-index: 2; inset: auto 14px 10px; height: 52px; display: grid; grid-template-columns: repeat(4, 1fr); padding: 3px; }
+  .tab { display: grid; place-content: center; justify-items: center; line-height: 1.15; gap: 2px; font-size: 10px; font-weight: 650; }
+  .tab[aria-current] { background: #25211ed4; border-radius: 23px; color: var(--accent); }
+  canvas.icon { display: block; inline-size: 22px; block-size: 22px; color: inherit; }
+  canvas.icon.small { inline-size: 14px; block-size: 14px; }
+  canvas.icon.system { inline-size: 59px; block-size: 18px; }
+  dialog { max-width: none; margin: 0; color: inherit; }
+  .calendar { position: absolute; z-index: 4; inset: auto 0 0; width: 100%; border: 1px solid #60534c; border-bottom: 0; border-radius: 28px 28px 0 0; background: #302b28; padding: 8px 14px 35px; box-shadow: 0 -18px 50px #0004; }
+  .dim { position: absolute; z-index: 3; inset: 0; background: #0007; }
+  .grabber { width: 32px; height: 4px; margin: 0 auto 6px; border-radius: 5px; background: #ededed45; }
+  .sheet-toolbar, .month { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; text-align: center; }
+  .sheet-toolbar { column-gap: 5px; }
+  .sheet-toolbar h3 { margin: 0; font-size: 16px; }
+  .cancel { justify-self: start; }
+  .apply { justify-self: end; white-space: nowrap; }
+  .month { margin: 4px 0; }
+  .month button { display: grid; place-items: center; border: 0; background: none; width: 44px; height: 44px; padding: 0; color: var(--accent); }
+  .month button:last-child { justify-self: end; }
+  .calendar button:disabled { opacity: .31; }
+  .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; grid-auto-rows: minmax(22px, auto); }
+  .weekday { font-size: 11px; color: var(--muted); align-self: start; }
+  .day { border-radius: 24px; border: 1px solid transparent; background: none; height: 44px; font-size: 14px; font-variant-numeric: tabular-nums; position: relative; padding: 0 0 2px; }
+  .day[aria-pressed="true"] { border-color: var(--accent); background: #ff8e7f24; }
+  .day:hover:not(:disabled) { background: #ff8e7f24; }
+  .day[data-recorded]::after, .legend::before { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); content: ""; }
+  .day[data-recorded]::after { position: absolute; bottom: 4px; left: calc(50% - 2.5px); }
+  .legend { display: flex; align-items: center; justify-content: center; gap: 5px; color: var(--muted); font-size: 11px; margin: 10px 0 0; }
+  @media (max-width: 1040px) {
+    .states { grid-template-columns: repeat(2, minmax(0, 390px)); }
+  }
+  @media (max-width: 690px) {
+    .board { padding: 24px 12px; }
+    .states { grid-template-columns: minmax(0, 390px); justify-content: center; gap: 24px; }
+    .intro { max-width: 390px; margin-inline: auto; }
+    .metrics span { font-size: 8px; }
+  }
+</style>
+<main class="board">
+  <header class="intro">
+    <h1>Today 내비게이션 시안</h1>
+    <p>왼쪽 위 달력에서 날짜를 선택하세요. 화면은 예시 데이터로 구성했습니다.</p>
+  </header>
+  <div class="states">
+    <figure class="state" data-state="today"><figcaption>오늘</figcaption></figure>
+    <figure class="state" data-state="calendar"><figcaption>날짜 선택</figcaption></figure>
+    <figure class="state" data-state="past"><figcaption>과거 날짜</figcaption></figure>
+  </div>
+</main>
+<template id="phone">
+  <div class="phone">
+    <div class="art"></div>
+    <div class="status" aria-hidden="true"><span>05:28</span><span class="island"></span><canvas class="icon system" data-icon="system"></canvas></div>
+    <div class="toolbar">
+      <button class="date-button glass" type="button" aria-label="날짜 선택" aria-haspopup="dialog" aria-expanded="false">
+        <canvas class="icon" data-icon="calendar" aria-hidden="true"></canvas>
+      </button>
+      <span class="small-title" aria-hidden="true">Today</span>
+      <div class="actions glass">
+        <button type="button" aria-label="알림" aria-disabled="true"><canvas class="icon" data-icon="bell" aria-hidden="true"></canvas></button>
+        <button type="button" aria-label="설정" aria-disabled="true"><canvas class="icon" data-icon="gear" aria-hidden="true"></canvas></button>
+      </div>
+    </div>
+    <div class="scroll" tabindex="0" aria-label="Today 콘텐츠">
+      <h2>Today</h2>
+      <div class="current-content">
+        <article class="glass-card hero">
+          <div class="eyebrow">CONDITION <canvas class="icon small" data-icon="next" aria-hidden="true"></canvas></div>
+          <div class="hero-summary"><div class="ring"><span>87</span></div><div><strong>좋은 컨디션입니다</strong><p>평소보다 컨디션이 높아요.</p></div></div>
+          <div class="trend-label"><b>컨디션 추세</b><span>24시간</span></div>
+          <canvas class="chart" role="img" aria-label="예시 컨디션 추세"></canvas>
+          <div class="chart-time">12월 12일 06:00 – 12월 13일 05:00</div>
+          <div class="metrics"><span>HRV 14일 평균 대비 <b>+18</b></span><span>RHR 14일 평균 대비 <b>−5</b></span></div>
+        </article>
+        <article class="glass-card">
+          <h3>하루 브리핑</h3><small class="measure">HRV</small><div class="brief-value">54 ms</div>
+          <p class="card-row">측정 근거 ›</p><p class="card-row">예정 운동 ›<small>가벼운 달리기</small></p>
+        </article>
+        <article class="glass-card">
+          <h3>하루 타임라인</h3><small class="measure">다음 일정</small><p>가벼운 달리기</p>
+          <p class="card-row row"><span>하루 타임라인 보기</span><span>›</span></p>
+        </article>
+      </div>
+      <div class="history-content" hidden>
+        <div class="history-heading"><h3 class="selected-date"></h3><button type="button" class="return-today">오늘로 돌아가기</button></div>
+        <article class="glass-card">
+          <div class="row"><h3>컨디션</h3><strong class="past-score" data-values>82</strong><small data-empty>기록 없음</small></div>
+          <small data-values>시간별 스냅샷 · 오후 10시</small>
+        </article>
+        <article class="glass-card">
+          <h3>하루 브리핑</h3><div class="card-row row"><span>수면</span><strong data-values>7시간 24분</strong><small data-empty>기록 없음</small></div>
+        </article>
+        <article class="glass-card">
+          <h3>운동</h3><div class="card-row row" data-values><span>달리기</span><span>›</span></div><small data-values>오후 6:40 · 32분</small><small data-empty>기록 없음</small>
+        </article>
+      </div>
+    </div>
+    <div class="tab-bar glass" aria-label="탭 바">
+      <span class="tab" aria-current="page"><canvas class="icon" data-icon="today" aria-hidden="true"></canvas>Today</span>
+      <span class="tab"><canvas class="icon" data-icon="activity" aria-hidden="true"></canvas>Activity</span>
+      <span class="tab"><canvas class="icon" data-icon="wellness" aria-hidden="true"></canvas>Wellness</span>
+      <span class="tab"><canvas class="icon" data-icon="life" aria-hidden="true"></canvas>Life</span>
+    </div>
+    <div class="dim" hidden></div>
+    <dialog class="calendar" aria-label="날짜 선택">
+      <div class="grabber" aria-hidden="true"></div>
+      <div class="sheet-toolbar">
+        <button type="button" class="text-action cancel">취소</button><h3>날짜 선택</h3>
+        <button type="button" class="text-action apply">선택한 날짜 보기</button>
+      </div>
+      <div class="month">
+        <button type="button" class="previous" aria-label="이전 달"><canvas class="icon small" data-icon="back" aria-hidden="true"></canvas></button>
+        <strong class="month-title"></strong>
+        <button type="button" class="next" aria-label="다음 달"><canvas class="icon small" data-icon="next" aria-hidden="true"></canvas></button>
+      </div>
+      <div class="days"></div>
+      <p class="legend">기록이 있는 날</p>
+    </dialog>
+  </div>
+</template>
+<script>
+  const icons = {
+    calendar: 'M5.5 5.5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2ZM3.5 10h17M8 3v4M16 3v4M7.5 14h1m3 0h1m3 0h1M7.5 17h1m3 0h1m3 0h1',
+    bell: 'M5 17c1.1-1 2-2.7 2-5.6V9a5 5 0 0 1 10 0v2.4c0 2.9.9 4.6 2 5.6ZM10 20a2.2 2.2 0 0 0 4 0M12 2v2',
+    gear: 'M10 3h4l.5 2.5 1.6.8 2.3-1.1 2.7 2.8-1.2 2.2.6 1.6 2.5.6v3.8l-2.5.5-.7 1.6 1.1 2.2-2.7 2.7-2.3-1.1-1.6.6-.5 2.4h-4l-.5-2.4-1.6-.6-2.3 1.1L3 20.5l1.2-2.2-.7-1.6L1 16.2v-3.8l2.5-.6.6-1.6L3 8l2.7-2.8L8 6.3l1.5-.8ZM16 14a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
+    today: 'M7 4H5.5A1.5 1.5 0 0 0 4 5.5v15A1.5 1.5 0 0 0 5.5 22h13a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 18.5 4H17M8 4V2h8v4H8V4ZM8 12h8M8 16h5',
+    activity: 'M12 2c1 5 6.5 5.5 7 11 .6 4.4-2.4 8-7 8s-7.7-3.2-7-7.6C5.6 9 9.5 8 9.4 4.4c1.7 1.2 2.4 2.7 2.6 4.4 1.5-1.7 1-4.1 0-6.8ZM12 13c-2 2.1-2.4 3.1-2.4 4.1 0 1.5 1 2.6 2.4 2.6s2.4-1.1 2.4-2.6c0-1-.4-2-2.4-4.1Z',
+    wellness: 'M20 18C12 18 4 15 4 5c6 3 11-1 14 4 1 2 1 4 1 6M8 10c3 3 5 4 8 5 3 1 4 2 5 5',
+    life: 'M9 6h12M9 12h12M9 18h12M3 6l1.4 1.4L7 4M3 12l1.4 1.4L7 10M3 18l1.4 1.4L7 16',
+    next: 'M9 5l7 7-7 7',
+    back: 'M15 5l-7 7 7 7',
+    system: 'M2 15v-3m4 3V9m4 6V6m4 9V3m6 3a11 11 0 0 1 16 0m-13 3a7.5 7.5 0 0 1 10 0m-7 3a3.5 3.5 0 0 1 4 0m-2 3h.01M42 5h13a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H42a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm16 2v4'
+  };
+  const sampleToday = new Date(2026, 11, 13);
+  const samplePast = new Date(2026, 11, 12);
+  const dayFormat = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short' });
+  const monthFormat = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long' });
+  const sameMonth = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth();
+  const sameDay = (a, b) => sameMonth(a, b) && a.getDate() === b.getDate();
+  const recorded = new Set([1, 2, 4, 6, 8, 9, 10, 12, 13]);
+  const hasRecord = day => sameMonth(day, sampleToday) && recorded.has(day.getDate());
+
+  function drawIcon(canvas) {
+    const key = canvas.dataset.icon;
+    const system = key === 'system';
+    canvas.width = system ? 177 : 72;
+    canvas.height = system ? 54 : 72;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(3, 3);
+    if (key === 'gear') { ctx.translate(1.5, .4); ctx.scale(.86, .86); }
+    ctx.lineWidth = system ? 1.75 : 1.7;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = getComputedStyle(canvas).color;
+    ctx.stroke(new Path2D(icons[key]));
+  }
+
+  function drawChart(canvas) {
+    canvas.width = 840;
+    canvas.height = 132;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(2, 2);
+    ctx.strokeStyle = '#f5ead361';
+    ctx.setLineDash([3, 4]);
+    ctx.stroke(new Path2D('M1 18h418'));
+    ctx.setLineDash([]);
+    ctx.strokeStyle = '#fff4e4';
+    ctx.lineWidth = 2.5;
+    ctx.lineCap = 'round';
+    ctx.stroke(new Path2D('M2 57C30 35 51 14 75 18S109 47 139 43 172 45 194 48 230 53 256 51 296 54 312 42 344 41 365 39 397 50 417 18'));
+  }
+
+  function mount(figure) {
+    figure.append(document.querySelector('#phone').content.cloneNode(true));
+    const phone = figure.querySelector('.phone');
+    const el = (selector) => phone.querySelector(selector);
+    const scroll = el('.scroll');
+    const opener = el('.date-button');
+    const sheet = el('.calendar');
+    const dim = el('.dim');
+    const surface = ['.toolbar', '.scroll', '.tab-bar'].map(el);
+    const days = el('.days');
+    const isCalendar = figure.dataset.state === 'calendar';
+    let shown = figure.dataset.state === 'past' ? samplePast : sampleToday;
+    let draft = shown;
+    let month = shown;
+
+    function updateScreen() {
+      const historical = !sameDay(shown, sampleToday);
+      phone.classList.toggle('past', historical);
+      el('.current-content').hidden = historical;
+      el('.history-content').hidden = !historical;
+      el('.selected-date').textContent = dayFormat.format(shown);
+      const available = hasRecord(shown);
+      phone.querySelectorAll('[data-values]').forEach(node => { node.hidden = !available; });
+      phone.querySelectorAll('[data-empty]').forEach(node => { node.hidden = available; });
+      opener.setAttribute('aria-label', '날짜 선택, ' + (historical ? dayFormat.format(shown) : '오늘'));
+      scroll.scrollTop = 0;
+      phone.classList.remove('compact');
+    }
+
+    function updateCalendar() {
+      el('.month-title').textContent = monthFormat.format(month);
+      el('.next').disabled = sameMonth(month, sampleToday);
+      el('.apply').disabled = !sameMonth(month, draft);
+      const first = new Date(month.getFullYear(), month.getMonth(), 1);
+      const count = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+      days.replaceChildren();
+      for (const weekday of ['일', '월', '화', '수', '목', '금', '토']) {
+        const label = document.createElement('span');
+        label.className = 'weekday';
+        label.textContent = weekday;
+        days.append(label);
+      }
+      for (let offset = 0; offset < first.getDay(); offset++) days.append(document.createElement('span'));
+      for (let number = 1; number <= count; number++) {
+        const day = new Date(month.getFullYear(), month.getMonth(), number);
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'day';
+        button.textContent = number;
+        button.disabled = day > sampleToday;
+        button.setAttribute('aria-pressed', String(sameDay(day, draft)));
+        button.toggleAttribute('data-recorded', hasRecord(day));
+        button.setAttribute('aria-label', dayFormat.format(day) + (hasRecord(day) ? ', 기록 있음' : ''));
+        button.addEventListener('click', () => {
+          draft = day;
+          updateCalendar();
+          days.querySelector('[aria-pressed="true"]').focus();
+        });
+        days.append(button);
+      }
+    }
+
+    function openCalendar({ fromPreview = false } = {}) {
+      draft = fromPreview ? samplePast : shown;
+      month = draft;
+      updateCalendar();
+      sheet.show();
+      dim.hidden = false;
+      surface.forEach(part => { part.inert = true; });
+      opener.setAttribute('aria-expanded', 'true');
+      if (!fromPreview) el('.cancel').focus();
+    }
+
+    function closeCalendar() {
+      sheet.close();
+      dim.hidden = true;
+      surface.forEach(part => { part.inert = false; });
+      opener.setAttribute('aria-expanded', 'false');
+      opener.focus();
+    }
+
+    function moveMonth(offset) {
+      month = new Date(month.getFullYear(), month.getMonth() + offset, 1);
+      updateCalendar();
+      if (document.activeElement === el('.next') && el('.next').disabled) el('.previous').focus();
+    }
+
+    opener.addEventListener('click', () => openCalendar());
+    el('.previous').addEventListener('click', () => moveMonth(-1));
+    el('.next').addEventListener('click', () => moveMonth(1));
+    el('.cancel').addEventListener('click', closeCalendar);
+    dim.addEventListener('click', closeCalendar);
+    sheet.addEventListener('keydown', event => {
+      if (event.key === 'Escape') { event.preventDefault(); closeCalendar(); }
+    });
+    el('.apply').addEventListener('click', () => {
+      shown = draft;
+      updateScreen();
+      closeCalendar();
+    });
+    el('.return-today').addEventListener('click', () => {
+      shown = sampleToday;
+      updateScreen();
+      opener.focus();
+    });
+    scroll.addEventListener('scroll', () => phone.classList.toggle('compact', scroll.scrollTop > 46), { passive: true });
+    updateScreen();
+    if (isCalendar) openCalendar({ fromPreview: true });
+    phone.querySelectorAll('[data-icon]').forEach(drawIcon);
+    drawChart(el('.chart'));
+  }
+
+  document.querySelectorAll('.state').forEach(mount);
+</script>
+</html>

@@ -400,7 +400,8 @@ final class TodayDateHistoryUITests: SeededUITestBaseCase {
     override var initialTabSelectionArgument: String? { "today" }
     override var additionalLaunchArguments: [String] {
         ["--ui-today-date-history-fixture", "-AppleLanguages", "(en)",
-         "-AppleLocale", "en_US", "-morningBriefingDisabled", "YES"]
+         "-AppleLocale", "en_US", "-morningBriefingDisabled", "YES",
+         "--ui-test-theme", "redBreath", "--ui-test-style", "dark"]
     }
 
     private func localDay(_ daysAgo: Int) -> Date {
@@ -424,6 +425,27 @@ final class TodayDateHistoryUITests: SeededUITestBaseCase {
         } else {
             addScreenshotAttachment(named: name)
         }
+    }
+
+    private func assertTodayNavigation(dateValue: String) {
+        let title = app.navigationBars.staticTexts["Today"].firstMatch
+        XCTAssertTrue(title.waitForExistence(timeout: 10),
+                      "Today should be a native navigation title separate from the calendar button")
+
+        let calendarButton = app.buttons["dashboard-date-picker"].firstMatch
+        XCTAssertTrue(calendarButton.waitForExistence(timeout: 5), "Calendar should remain a separate toolbar button")
+        XCTAssertEqual(calendarButton.label, "Select date")
+        XCTAssertEqual(calendarButton.value as? String, dateValue,
+                       "Calendar accessibility must describe the displayed day")
+    }
+
+    private func formattedDate(_ date: Date, template: String) -> String {
+        let formatter = DateFormatter()
+        formatter.calendar = Calendar(identifier: .gregorian)
+        formatter.timeZone = Calendar.current.timeZone
+        formatter.locale = Locale(identifier: "en_US")
+        formatter.setLocalizedDateFormatFromTemplate(template)
+        return formatter.string(from: date)
     }
 
     private func returnFromHistoryDetail() {
@@ -472,8 +494,18 @@ final class TodayDateHistoryUITests: SeededUITestBaseCase {
 
     func testHistoricalFullDayOpensDatedConditionAndReturnsToToday() {
         navigateToDashboard()
+        dismissIconConfirmation()
+        assertTodayNavigation(dateValue: "Today")
+        captureDateState("TodayDate-navigation-today-red-breath-dark")
         let yesterday = localDay(1)
         selectDay(yesterday, recorded: true)
+        assertTodayNavigation(dateValue: formattedDate(yesterday, template: "yMMMd"))
+        let historyHeading = app.staticTexts.matching(
+            NSPredicate(format: "label CONTAINS %@", formattedDate(yesterday, template: "yMMMMd"))
+        ).firstMatch
+        XCTAssertTrue(historyHeading.waitForExistence(timeout: 5),
+                      "The history heading should identify the same day as the calendar")
+        captureDateState("TodayDate-navigation-history-red-breath-dark")
 
         let condition = app.buttons["today-date-condition"].firstMatch
         let workout = app.buttons["today-date-workout-\(yesterdayWorkoutID)"].firstMatch
@@ -508,7 +540,7 @@ final class TodayDateHistoryUITests: SeededUITestBaseCase {
         XCTAssertTrue(returnButton.waitForExistence(timeout: 5))
         returnButton.tap()
         XCTAssertFalse(app.descendants(matching: .any)["today-date-history"].firstMatch.exists)
-        XCTAssertTrue(app.buttons["dashboard-date-picker"].firstMatch.waitForExistence(timeout: 5))
+        assertTodayNavigation(dateValue: "Today")
         captureDateState("TodayDate-return-today")
     }
 

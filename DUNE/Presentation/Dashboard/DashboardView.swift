@@ -289,20 +289,24 @@ struct DashboardView: View {
                 )
             }
         }
-        .navigationTitle(dateTitle)
-        .navigationBarTitleDisplayMode(.inline)
+        .englishNavigationTitle("Today")
+        .navigationBarTitleDisplayMode(.large)
         .toolbar {
-            ToolbarItem(placement: .principal) {
+            ToolbarItem(placement: .topBarLeading) {
                 Button { showsDatePicker = true } label: {
-                    HStack(spacing: DS.Spacing.xs) {
-                        dateTitle.font(.headline)
-                        Image(systemName: "calendar").imageScale(.small)
-                    }
-                    .frame(minHeight: 44)
+                    Image(systemName: "calendar")
+                        .frame(width: 44, height: 44)
+                        .background {
+                            if selectedDay != nil {
+                                Circle()
+                                    .strokeBorder(theme.accentColor.opacity(0.65), lineWidth: 1)
+                                    .background(theme.accentColor.opacity(0.14), in: Circle())
+                            }
+                        }
+                        .contentShape(Circle())
                 }
-                .buttonStyle(.plain)
                 .accessibilityLabel("Select date")
-                .accessibilityValue(dateTitle)
+                .accessibilityValue(displayedDateAccessibilityValue)
                 .accessibilityIdentifier("dashboard-date-picker")
             }
             dashboardToolbarItem
@@ -328,11 +332,11 @@ struct DashboardView: View {
         }
     }
 
-    private var dateTitle: Text {
+    private var displayedDateAccessibilityValue: Text {
         if let selectedDay, let date = calendar.date(from: selectedDay) {
-            return Text(date, format: .dateTime.month(.abbreviated).day())
+            return Text(date, format: .dateTime.year().month(.abbreviated).day())
         }
-        return Text(verbatim: "Today")
+        return Text("Today")
     }
 
     private func refreshDisplayedDay() async {
