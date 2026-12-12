@@ -98,7 +98,9 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
         showSummary()
         XCTAssertTrue(element(ID.range).waitForExistence(timeout: 5),
                       "A calibrated fixture must expose its comparison range")
-        XCTAssertFalse(element(ID.range).label.isEmpty)
+        XCTAssertEqual(element(ID.value).label, "42")
+        XCTAssertEqual(element(ID.range).label, "40.6–42.8")
+        XCTAssertEqual(element(ID.status).label, "In the suggested range")
         capture("A01 Today workout load ready summary")
 
         open(ID.evidenceLink, expecting: ID.evidenceTitle)
@@ -111,6 +113,8 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
         XCTAssertTrue(element(ID.contribution("walk")).waitForExistence(timeout: 5))
         XCTAssertTrue(element(ID.contribution("stairs")).waitForExistence(timeout: 5))
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(ID.contribution("stairs"), maxSwipes: 6))
+        XCTAssertTrue(element(ID.contribution("walk")).label.contains("18 load points"))
+        XCTAssertTrue(element(ID.contribution("stairs")).label.contains("24 load points"))
         capture("A23 Today workout load contributions")
         goBack(from: ID.contributionsTitle, to: ID.evidenceTitle)
         goBack(from: ID.evidenceTitle)

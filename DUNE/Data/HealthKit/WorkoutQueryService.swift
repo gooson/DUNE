@@ -160,7 +160,7 @@ struct WorkoutQueryService: WorkoutQuerying, Sendable {
                     tasks.addTask { (index, await effort.availableEffortScore(for: workout)) }
                 }
                 for await (index, score) in tasks {
-                    result[index].effortScore = score
+                    result[index].dailyLoadEffortScore = score
                 }
             }
         }

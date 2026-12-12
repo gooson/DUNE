@@ -795,6 +795,26 @@ struct ActivityViewModelTests {
         #expect(requestedDays.contains(30))
     }
 
+    @Test("Workout load fallback effort stays out of the existing training load chart")
+    func dailyWorkoutEffortDoesNotChangeTrainingLoad() async throws {
+        let calendar = Calendar.current
+        let workoutDate = try #require(calendar.date(byAdding: .day, value: -1, to: Date()))
+        var workout = WorkoutSummary(
+            id: "daily-only-effort", type: "Walking", activityType: .walking,
+            duration: 900, calories: nil, distance: nil, date: workoutDate
+        )
+        workout.dailyLoadEffortScore = 6
+        let vm = makeViewModel(workoutService: MockWorkoutService(workouts: [workout]))
+
+        await vm.loadActivityData()
+        let day = try #require(vm.trainingLoadData.first {
+            calendar.isDate($0.date, inSameDayAs: workoutDate)
+        })
+
+        #expect(day.load == 0)
+        #expect(day.source == nil)
+    }
+
     // MARK: - Personal Records (Unified)
 
     @Test("manual cardio fallback appears in unified personal records")
@@ -1094,6 +1114,11 @@ extension ActivityViewModelTests {
             date: now, exerciseType: "Walking", duration: 600,
             healthKitWorkoutID: "removed", rpe: 5
         )
+        var ratedWorkout = WorkoutSummary(
+            id: "effort", type: "Walking", activityType: .walking,
+            duration: 900, calories: nil, distance: nil, date: now
+        )
+        ratedWorkout.dailyLoadEffortScore = 6
         let summaries: [WorkoutSummary] = [
             .init(id: "linked", type: "Walking", activityType: .walking,
                   duration: 1200, calories: nil, distance: nil, date: now, heartRateAvg: 155),
@@ -1101,8 +1126,7 @@ extension ActivityViewModelTests {
                   duration: 1500, calories: nil, distance: nil, date: now, isFromThisApp: true),
             .init(id: "removed", type: "Walking", activityType: .walking,
                   duration: 600, calories: nil, distance: nil, date: now, heartRateAvg: 155),
-            .init(id: "effort", type: "Walking", activityType: .walking,
-                  duration: 900, calories: nil, distance: nil, date: now, effortScore: 6)
+            ratedWorkout
         ]
 
         let inputs = ActivityViewModel().dailyLoadInputs(

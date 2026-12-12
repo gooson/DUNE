@@ -162,7 +162,9 @@ struct WorkoutSummary: Identifiable, Codable, Sendable {
     let weatherCondition: Int?      // HKWeatherCondition rawValue
     let weatherHumidity: Double?    // 0-100 percent
     let isIndoor: Bool?
-    var effortScore: Double?        // 1-10 (user-rated or estimated)
+    let effortScore: Double?        // 1-10 (user-rated or estimated)
+    /// Fallback fetched only for the Today workout load estimate.
+    var dailyLoadEffortScore: Double? = nil
     let stepCount: Double?
     let flightsClimbed: Double?     // floors (from barometric altimeter)
 

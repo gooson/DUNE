@@ -1381,6 +1381,7 @@ final class ActivityViewModel {
                 zoneSeconds: workout.heartRateZoneSeconds,
                 averageHeartRate: workout.heartRateAvg,
                 effort: validDailyLoadEffort(workout.effortScore)
+                    ?? validDailyLoadEffort(workout.dailyLoadEffortScore)
                     ?? localRecords.compactMap { record in validDailyLoadEffort(record.rpe.map(Double.init)) }.max(),
                 endedAt: workout.endedAt,
                 originName: workout.workoutSourceName ?? (workout.isFromThisApp ? "DUNE" : nil)
