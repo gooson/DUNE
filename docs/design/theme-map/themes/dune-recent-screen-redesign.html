@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>DUNE · 최근 추가 화면 12종 시안</title>
+  <link rel="stylesheet" href="assets/recent-screen-redesign/styles.css">
+  <script defer src="assets/recent-screen-redesign/prototype.js"></script>
+</head>
+<body>
+  <div class="review">
+    <header class="masthead">
+      <div class="wordmark">DUNE <span>DESIGN REVIEW</span></div>
+      <div class="mast-actions">
+        <a href="../../layout-map/recent-screen-redesign.md">레이아웃·검수 기준</a>
+        <button type="button" data-gallery>12장 한눈에</button>
+      </div>
+    </header>
+    <section class="intro" aria-labelledby="review-title">
+      <div>
+        <div class="edition"><i></i> 붉은 항적</div>
+        <h1 id="review-title">최근 추가 화면 재설계</h1>
+        <p>Today부터 Life까지, 첨부한 12개 화면의 조작 가능한 디자인 시안입니다.</p>
+      </div>
+      <div class="controls" aria-label="시안 표시 설정">
+        <label>표현 <select id="emphasis"><option value="strong">비주얼 강조</option><option value="subtle">기본 표현</option></select></label>
+        <label>테마 <select id="theme"><option value="crimson">붉은 항적</option><option value="desert">DUNE 기본</option></select></label>
+        <label>모드 <select id="mode"><option value="dark">다크</option><option value="light">라이트</option></select></label>
+        <label>크기 <select id="profile"><option value="phone">iPhone</option><option value="wide">넓은 화면</option><option value="large">큰 글씨</option></select></label>
+      </div>
+    </section>
+    <div class="workspace">
+      <nav class="screen-menu" id="screen-menu" aria-label="시안 목록"></nav>
+      <div class="stage" id="stage">
+        <div class="device" id="device" data-owner="today">
+          <div class="status" aria-hidden="true"><span>22:36</span><i></i><span class="signals"><b></b><b></b><b></b><b></b><em></em></span></div>
+          <div class="app-scroll" id="app-scroll"><div id="content"></div></div>
+          <nav class="tabs" id="tabs" aria-label="DUNE 탭"></nav>
+          <div class="home-indicator" aria-hidden="true"></div>
+          <dialog id="preview-dialog"></dialog>
+        </div>
+      </div>
+      <aside class="inspector" aria-label="화면별 디자인과 상태">
+        <div class="inspector-top"><span id="owner-label"></span><span id="attachment"></span></div>
+        <h2 id="screen-name"></h2>
+        <p id="screen-direction"></p>
+        <div class="state-picker">
+          <label for="state">화면 상태</label>
+          <select id="state"></select>
+        </div>
+        <ul id="screen-notes"></ul>
+        <p class="sample">표시값과 버튼 동작은 시안용 예시입니다.</p>
+      </aside>
+    </div>
+    <section id="gallery" class="gallery" aria-label="전체 시안" hidden></section>
+  </div>
+</body>
+</html>

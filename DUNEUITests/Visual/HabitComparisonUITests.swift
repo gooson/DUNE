@@ -5,8 +5,10 @@ final class HabitComparisonUITests: SeededUITestBaseCase {
     override var initialTabSelectionArgument: String? { "life" }
 
     override var additionalLaunchArguments: [String] {
-        ["--ui-habit-comparison-fixture", "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
-         "--ui-test-theme", "desertWarm", "--ui-test-style", "light"]
+        ["--ui-habit-comparison-fixture", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+            + (VisualAudit.isEnabled
+                ? VisualAudit.crimsonWakeArguments
+                : ["--ui-test-theme", "desertWarm", "--ui-test-style", "light"])
     }
 
     func testComparisonShowsPairedDatesAndInsufficientSamples() throws {
@@ -21,6 +23,9 @@ final class HabitComparisonUITests: SeededUITestBaseCase {
         capture("L10-Habit-comparison-settings")
         try tap("life-comparison-view-result")
         XCTAssertTrue(element("life-comparison-difference").waitForExistence(timeout: 12))
+        XCTAssertTrue(element("life-comparison-total-count").exists)
+        XCTAssertTrue(element("life-comparison-threshold-done").exists)
+        XCTAssertTrue(element("life-comparison-threshold-not-done").exists)
         assertCount("done", 5)
         assertCount("not-done", 5)
         try reveal("life-comparison-view-dates")
@@ -71,6 +76,9 @@ final class HabitComparisonUITests: SeededUITestBaseCase {
         XCTAssertTrue(selectedHabit.waitForExistence(timeout: 8))
         XCTAssertEqual(selectedHabit.label, "Evening walk")
         XCTAssertTrue(element("life-comparison-insufficient").waitForExistence(timeout: 8))
+        XCTAssertTrue(element("life-comparison-total-count").exists)
+        XCTAssertTrue(element("life-comparison-threshold-done").exists)
+        XCTAssertTrue(element("life-comparison-threshold-not-done").exists)
         assertCount("done", 0)
         assertCount("not-done", 1)
         XCTAssertFalse(element("life-comparison-difference").exists)

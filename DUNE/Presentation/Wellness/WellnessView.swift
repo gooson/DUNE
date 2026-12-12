@@ -94,20 +94,20 @@ struct WellnessView: View {
                             .reportTabHeroFrame()
                             .staggeredAppear(index: 0)
 
-                            flowPair {
-                                WellnessSleepSummaryCard(
-                                    sleepTrend: viewModel.sleepDetailTrend,
-                                    sleepMetric: sleepMetric
-                                )
-                            } trailing: {
-                                WellnessSleepPredictionCard(prediction: viewModel.sleepPrediction)
-                            }
+                            WellnessSleepPredictionCard(prediction: viewModel.sleepPrediction)
                         }
 
                         WellnessVitalSourceSummary(
                             refreshSignal: refreshSignal,
                             refreshGeneration: vitalSourceRefreshGeneration
                         )
+
+                        if hasSummaryData {
+                            WellnessSleepSummaryCard(
+                                sleepTrend: viewModel.sleepDetailTrend,
+                                sleepMetric: sleepMetric
+                            )
+                        }
 
                         // Independent local records remain available without HealthKit metrics.
                         WellnessInjuryBannerView(
