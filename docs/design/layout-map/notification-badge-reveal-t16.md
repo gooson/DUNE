@@ -22,3 +22,5 @@ iPhone·Duo 접힘은 한 열로 배치한다. iPad·Duo 펼침은 같은 순서
 브라우저 시안은 iPhone 단일 배지를 다룬다. 네이티브 버전은 여러 배지 이동과 시스템 알림 진입을 포함한다.
 
 [알림함 배치](notification-inbox-proposal.md) · [T16 개인 기록 상세](activity-personal-records-detail-a10-t16.html) · [붉은 항적 배치](maritime-theme-editions.md)
+
+[실제 앱 화면과 캡처 출처](../phone-design-map/actual/badge-reveal-2026-12-12/index.html)

@@ -1,0 +1,62 @@
+{
+  "source_revision": "18c8f03c1483e26e4db48c36cdd85776b78138a9",
+  "runtime": "iOS 27.2",
+  "theme": "crimsonWake",
+  "locale": "en_US",
+  "data": "DEBUG notificationRoutingSeeded running workout; 4000 m at 282 sec/km",
+  "captures": [
+    {
+      "name": "iphone",
+      "screen_id": "T26",
+      "label": "iPhone 18 Pro Max · 배지 공개",
+      "test": "NotificationBadgeRevealUITests/testSeededRunningBadgeRevealReplayAndRecordsAction()",
+      "xcresult": "Test-DUNEUITests-2026.12.12_13-31-56-+0900.xcresult",
+      "pixel_width": 1320,
+      "pixel_height": 2868,
+      "sha256": "d0b6c5d942da60b615eff0553a9c41cf0083bf68b1f512d4ff741b3433530b49",
+      "file": "images/iphone.png"
+    },
+    {
+      "name": "iphone-reduced-motion",
+      "screen_id": "T26",
+      "label": "iPhone 18 Pro Max · 동작 줄이기",
+      "test": "NotificationBadgeRevealUITests/testSystemReduceMotionKeepsBadgeStatic()",
+      "xcresult": "Test-DUNEUITests-2026.12.12_13-31-56-+0900.xcresult",
+      "pixel_width": 1320,
+      "pixel_height": 2868,
+      "sha256": "c115ce145f739705db80e00680d98bbf63099294a2b405bb135af1263bc90050",
+      "file": "images/iphone-reduced-motion.png"
+    },
+    {
+      "name": "iphone-personal-records",
+      "screen_id": "T16",
+      "label": "iPhone 18 Pro Max · 개인 기록",
+      "test": "NotificationBadgeRevealUITests/testSeededRunningBadgeRevealReplayAndRecordsAction()",
+      "xcresult": "Test-DUNEUITests-2026.12.12_13-31-56-+0900.xcresult",
+      "pixel_width": 1320,
+      "pixel_height": 2868,
+      "sha256": "6d4bd9cd08739fda3427fedb73313598d27d9d7d3200cf996717e0e502f65398",
+      "file": "images/iphone-personal-records.png"
+    },
+    {
+      "name": "ipad",
+      "screen_id": "T26",
+      "label": "iPad Pro 13-inch (M5) · 배지 공개",
+      "test": "NotificationBadgeRevealUITests/testSeededRunningBadgeRevealReplayAndRecordsAction()",
+      "xcresult": "Test-DUNEUITests-2026.12.12_13-46-17-+0900.xcresult",
+      "pixel_width": 2064,
+      "pixel_height": 2752,
+      "sha256": "e6222a3ed8a400819e027ef137e282044a802826522c087e41e4ce9ead230eb4",
+      "file": "images/ipad.png"
+    }
+  ],
+  "pending": [
+    "Duo 접힘·펼침: Xcode 27.2의 Duo 런타임에서 전용 복제본과 새 기기가 모두 Data Migration Failed로 종료돼 재검증하지 못했다. 초기 실행의 기존 화면은 배지 캡처로 사용하지 않았다. 정상 부팅과 활성 외부·내부 화면 조회가 복구되면 T26을 두 자세에서 확인한다."
+  ],
+  "verification": {
+    "ios_unit_passed": 57,
+    "iphone_ui_passed": 6,
+    "ipad_ui_passed": 1,
+    "duo": "blocked-before-app-by-runtime-migration"
+  }
+}
