@@ -78,6 +78,7 @@ enum WellnessRecordCoverageLoader {
 
 extension WellnessRecordCoverageLoader {
     static var bodyAgeResearchAccess: WellnessBodyAgeResearchAccess? {
+        let model: WellnessBodyAgeExperiment.Model?
         #if DEBUG
         let process = ProcessInfo.processInfo
         if process.arguments.contains("--uitesting"),
@@ -85,15 +86,14 @@ extension WellnessRecordCoverageLoader {
            scenario == "ready" || scenario == "sparse" {
             return .init(load: { bodyAgeFixture(sparse: scenario == "sparse") }, requestBirthDateAccess: {})
         }
-        guard process.environment["DUNE_BODY_AGE_RESEARCH"] == "1" else { return nil }
-        let model = process.environment["DUNE_BODY_AGE_MODEL"].flatMap(WellnessBodyAgeExperiment.Model.init)
+        model = process.environment["DUNE_BODY_AGE_MODEL"].flatMap(WellnessBodyAgeExperiment.Model.init)
+        #else
+        model = nil
+        #endif
         return .init(
             load: { await fetchBodyAge(model: model) },
             requestBirthDateAccess: { try await HealthKitManager.shared.requestBodyAgeBirthDateAccess() }
         )
-        #else
-        return nil
-        #endif
     }
 
     #if DEBUG
@@ -103,12 +103,12 @@ extension WellnessRecordCoverageLoader {
         let days = zip(window.days.suffix(WellnessBodyAgeExperiment.dayCount), steps).enumerated().map { item in
             let missing = sparse && (item.offset == 1 || item.offset == 5)
             return WellnessBodyAgeExperiment.Day(
-                date: item.element.0, steps: missing ? nil : item.element.1, watchHeartRateHours: missing ? 0 : 12
+                date: item.element.0, steps: missing ? nil : item.element.1, watchHeartRateHours: nil
             )
         }
-        let fixtureModel = WellnessBodyAgeExperiment.Model(configuration: "-2,1,0,0,10")
-        return .init(chronologicalAge: 40, days: days, model: fixtureModel)
+        return .init(chronologicalAge: 40, days: days)
     }
+    #endif
 
     private static func fetchBodyAge(model: WellnessBodyAgeExperiment.Model?) async -> WellnessBodyAgeExperiment {
         let now = Date.now
@@ -123,7 +123,7 @@ extension WellnessRecordCoverageLoader {
         async let stepRecords = try? StepsQueryService(manager: manager).fetchStepsCollection(
             start: start, end: window.end, interval: DateComponents(day: 1)
         )
-        async let heartRateHours = try? manager.bodyAgeWatchHeartRateHours(
+        async let heartRateHours = model == nil ? nil : try? manager.bodyAgeWatchHeartRateHours(
             start: start, end: window.end, calendar: window.calendar
         )
         let (steps, hours) = await (stepRecords, heartRateHours)
@@ -135,8 +135,7 @@ extension WellnessRecordCoverageLoader {
         }
         return .init(
             chronologicalAge: age, days: rows, model: model,
-            stepReadFailed: steps == nil, watchReadFailed: hours == nil
+            stepReadFailed: steps == nil, watchReadFailed: model != nil && hours == nil
         )
     }
-    #endif
 }

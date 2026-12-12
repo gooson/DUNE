@@ -159,13 +159,14 @@ final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
         let link = coverageLink()
         revealBodyAgeCard(link)
         assertAgeLabel("wellness-body-age-entry-beta", contains: "Beta", within: link)
-        assertAgeLabel("wellness-body-age-entry-estimate", contains: "38", within: link)
+        assertAgeLabel("wellness-body-age-entry-estimate", contains: "35", within: link)
+        assertAgeLabel("wellness-body-age-entry-estimate", contains: "Step-Based Estimate", within: link)
         assertAgeLabel("wellness-body-age-entry-chronological", contains: "40", within: link)
         VisualAudit.capture("H01 wellness body age beta ready")
 
         enterCoverage(from: link)
         assertAgeLabel("wellness-body-age-detail-beta", contains: "Beta")
-        assertAgeLabel("wellness-body-age-detail-estimate", contains: "38")
+        assertAgeLabel("wellness-body-age-detail-estimate", contains: "35")
         assertAgeLabel("wellness-body-age-detail-chronological", contains: "40")
         VisualAudit.capture("H15 wellness body age beta ready")
         element("wellness-body-age-evidence").tap()
@@ -174,7 +175,7 @@ final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
 
         goBack()
         XCTAssertTrue(link.waitForExistence(timeout: 8))
-        assertAgeLabel("wellness-body-age-entry-estimate", contains: "38", within: link)
+        assertAgeLabel("wellness-body-age-entry-estimate", contains: "35", within: link)
     }
 
     func testBodyAgeBetaShowsKnownAgeAndEvidenceWithoutAnEstimate() {
@@ -184,7 +185,7 @@ final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
         assertAgeLabel("wellness-body-age-entry-beta", contains: "Beta", within: link)
         assertAgeLabel("wellness-body-age-entry-chronological", contains: "40", within: link)
         XCTAssertFalse(element("wellness-body-age-entry-estimate").exists)
-        XCTAssertFalse(link.label.contains("38"))
+        XCTAssertFalse(link.label.contains("35"))
         VisualAudit.capture("H01 wellness body age beta sparse")
 
         enterCoverage(from: link)

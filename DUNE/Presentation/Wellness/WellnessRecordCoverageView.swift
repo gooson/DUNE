@@ -90,8 +90,12 @@ struct WellnessRecordCoverageView: View {
                 WellnessBodyAgeSummary(result: bodyAge, placement: .detail)
 
                 if let bodyAge {
-                    if bodyAge.estimate != nil {
+                    if bodyAge.estimate != nil, bodyAge.minimumWatchHours != nil {
                         Text("Estimated from your recent step records and chronological age.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    } else if bodyAge.estimate != nil {
+                        Text("Compares your last 7 days of steps with age-group averages from Japan’s 2019 health survey.")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
@@ -147,10 +151,10 @@ struct WellnessRecordCoverageView: View {
 
     private func bodyAgeEvidenceRows(_ result: WellnessBodyAgeExperiment) -> some View {
         VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-            Text("Hours with a heart rate reading from Apple Watch help check coverage.")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
             if let minimumHours = result.minimumWatchHours {
+                Text("Hours with a heart rate reading from Apple Watch help check coverage.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
                 Text("This trial uses days with Watch readings in at least \(minimumHours) hourly windows.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
@@ -182,8 +186,10 @@ struct WellnessRecordCoverageView: View {
         if result.estimate != nil { return "Used for Estimate" }
         if result.stepReadFailed || (day.steps != nil && day.usableSteps == nil) { return "Step records unavailable" }
         guard day.usableSteps != nil else { return "Step Record Missing" }
-        guard let hours = day.watchHeartRateHours else { return "Watch readings unavailable" }
-        if let minimum = result.minimumWatchHours, hours < minimum { return "Too Few Watch Readings" }
+        if let minimum = result.minimumWatchHours {
+            guard let hours = day.watchHeartRateHours else { return "Watch readings unavailable" }
+            if hours < minimum { return "Too Few Watch Readings" }
+        }
         return "Records Available"
     }
 
@@ -376,7 +382,8 @@ struct WellnessBodyAgeSummary: View {
                     .font(.system(size: numberSize, weight: .bold, design: .rounded))
                     .monospacedDigit()
                     .foregroundStyle(DS.Color.body)
-                Text("Estimate")
+                let label: LocalizedStringKey = result?.minimumWatchHours == nil ? "Step-Based Estimate" : "Estimate"
+                Text(label)
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -413,9 +420,10 @@ struct WellnessBodyAgeSummary: View {
     private var pendingTitle: LocalizedStringKey {
         guard let result else { return "Loading records" }
         if result.inputReadFailed { return "Could not load" }
-        if !result.modelConfigured { return "Research model unavailable" }
-        guard let age = result.chronologicalAge else { return "Birth date unavailable" }
-        if !WellnessBodyAgeExperiment.Model.ageRange.contains(age) { return "Outside the research age range" }
+        if result.minimumWatchHours != nil {
+            guard let age = result.chronologicalAge else { return "Birth date unavailable" }
+            if !WellnessBodyAgeExperiment.Model.ageRange.contains(age) { return "Outside the research age range" }
+        }
         return "Collecting more records"
     }
 

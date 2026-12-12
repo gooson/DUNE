@@ -110,6 +110,30 @@ struct WorkoutQueryService: WorkoutQuerying, Sendable {
         try await fetchWorkouts(start: start, end: end, includeDailyLoadDetails: true)
     }
 
+    /// Completed workouts that overlap this day, including sessions that began before midnight.
+    func fetchStressContextWorkouts(from start: Date, to end: Date) async throws -> [CumulativeStressDay.Workout] {
+        guard start < end else { return [] }
+        let type = HKObjectType.workoutType()
+        try await manager.ensureNotDenied(for: type)
+        let predicate = HKQuery.predicateForSamples(withStart: start, end: end, options: [])
+        let query = HKSampleQueryDescriptor(
+            predicates: [.workout(predicate)],
+            sortDescriptors: [SortDescriptor(\.startDate, order: .forward)]
+        )
+        return try await manager.execute(query).compactMap { workout in
+            guard workout.startDate < end, workout.endDate > start,
+                  workout.startDate < workout.endDate, workout.endDate <= end else { return nil }
+            let name = HealthKitWorkoutTitle.resolveTitle(
+                metadata: workout.metadata, activityType: WorkoutActivityType(healthKit: workout.workoutActivityType)
+            )
+            return CumulativeStressDay.Workout(
+                id: workout.uuid, name: name,
+                interval: DateInterval(start: workout.startDate, end: workout.endDate),
+                source: workout.sourceRevision.source.name
+            )
+        }
+    }
+
     private func fetchWorkouts(
         start: Date, end: Date, includeDailyLoadDetails: Bool
     ) async throws -> [WorkoutSummary] {

@@ -32,6 +32,7 @@ GROUPS = {
         "TodayTimelineView|하루 타임라인|하루 기록 카드|push|선택 날짜/시간순 기록/시각 없는 계획과 합계/건강 조회 상태",
         "TodayTimelineRecordView|하루 기록 원본|타임라인 행|push|수면 구간/습관 기록/계획 상세",
         "WorkoutBadgeRevealView|새 배지 획득|알림함·시스템 배지 알림|cover|획득 배지/기록값/개인 기록/다시 보기",
+        "CumulativeStressDayEvidence|누적 스트레스 기록 근거|누적 스트레스의 시간 선택|push|저장 구간/시간대 참고 기록/측정 시각/출처",
     ],
     "활동 · 분석": [
         "ActivityView|활동|탭|root|준비도/회복 지도/운동 기록",
