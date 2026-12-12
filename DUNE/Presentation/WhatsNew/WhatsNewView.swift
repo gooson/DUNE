@@ -613,8 +613,11 @@ private struct WhatsNewBadge: View {
             .font(.caption.weight(.semibold))
             .padding(.horizontal, DS.Spacing.sm)
             .padding(.vertical, DS.Spacing.xs)
-            .background(tint.opacity(DS.Opacity.overlay), in: Capsule())
-            .foregroundStyle(tint)
+            .foregroundStyle(.primary)
+            .background(Color(uiColor: .secondarySystemBackground), in: Capsule())
+            .overlay {
+                Capsule().strokeBorder(tint.opacity(DS.Opacity.overlay))
+            }
     }
 }
 
