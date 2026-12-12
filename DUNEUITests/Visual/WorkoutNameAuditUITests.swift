@@ -44,6 +44,22 @@ final class WorkoutNameAuditUITests: ActivityExerciseSeededUITestBaseCase {
         app.descendants(matching: .any)[identifier].firstMatch
     }
 
+    func testImportedMachineWorkoutShowsMissingFloorCount() {
+        navigateToActivity()
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.activityRecentSeeAll, maxSwipes: 20))
+        app.buttons[AXID.activityRecentSeeAll].firstMatch.tap()
+        let row = element("exercise-row-ui-name-audit-machine")
+        XCTAssertTrue(row.waitForExistence(timeout: 10))
+        row.tap()
+
+        XCTAssertTrue(element("healthkit-workout-detail-screen").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("cardio-detail-stair-floor-count", maxSwipes: 8))
+        let floorCount = element("cardio-detail-stair-floor-count")
+        XCTAssertTrue(floorCount.label.contains("층수 기록 없음"))
+        XCTAssertFalse(element("cardio-detail-stair-floor-edit").exists)
+        capture("W28 machine floors unavailable")
+    }
+
     func testManualGenericCodeIsNotRepeatedBelowLocalizedName() {
         navigateToActivity()
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.activityRecentSeeAll, maxSwipes: 20))

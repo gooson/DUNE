@@ -700,15 +700,17 @@ struct StairMachineStepCounter: Codable, Sendable {
     private(set) var activeSteps = 0
     private var pausedSteps = 0
     private var pauseBaseline: Int?
-    private var valid = true
+    private(set) var isValid = true
     private(set) var hasTrackedPause = false
 
+    var isTrackingPause: Bool { pauseBaseline != nil }
+
     var estimatedFloors: Int? {
-        valid ? StairMachineFloorCount.estimate(steps: activeSteps) : nil
+        isValid ? StairMachineFloorCount.estimate(steps: activeSteps) : nil
     }
 
     mutating func update(total: Int) {
-        guard valid, pauseBaseline == nil, (0..<200_000).contains(total) else { return }
+        guard isValid, pauseBaseline == nil, (0..<200_000).contains(total) else { return }
         activeSteps = max(activeSteps, total - pausedSteps)
     }
 
@@ -722,13 +724,13 @@ struct StairMachineStepCounter: Codable, Sendable {
         self.pauseBaseline = nil
         hasTrackedPause = true
         guard total >= pauseBaseline else {
-            valid = false
+            isValid = false
             return
         }
         pausedSteps += total - pauseBaseline
     }
 
     mutating func invalidate() {
-        valid = false
+        isValid = false
     }
 }

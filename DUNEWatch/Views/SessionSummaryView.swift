@@ -196,22 +196,25 @@ struct SessionSummaryView: View {
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.sessionSummaryScreen)
         .sheet(isPresented: $showStairFloorInput) {
-            VStack(spacing: DS.Spacing.sm) {
-                Text("Console Floors")
-                    .font(DS.Typography.tileTitle)
-                TextField("Floors Climbed", text: $stairFloorText)
-                    .accessibilityIdentifier("watch-stair-floor-input")
-                if stairFloorSaveFailed {
-                    Text("Could not save floors")
-                        .font(.caption2)
-                        .foregroundStyle(DS.Color.negative)
+            ScrollView {
+                VStack(spacing: DS.Spacing.sm) {
+                    Text("Console Floors")
+                        .font(DS.Typography.tileTitle)
+                    TextField("Floors Climbed", text: $stairFloorText)
+                        .accessibilityIdentifier("watch-stair-floor-input")
+                    if stairFloorSaveFailed {
+                        Text("Could not save floors")
+                            .font(.caption2)
+                            .foregroundStyle(DS.Color.negative)
+                    }
+                    Button("Save") { saveStairFloorCorrection() }
+                        .disabled(stairFloorInput == nil)
+                        .accessibilityIdentifier("watch-stair-floor-save")
+                    Button("Cancel") { showStairFloorInput = false }
                 }
-                Button("Save") { saveStairFloorCorrection() }
-                    .disabled(stairFloorInput == nil)
-                    .accessibilityIdentifier("watch-stair-floor-save")
-                Button("Cancel") { showStairFloorInput = false }
+                .padding(.horizontal, DS.Spacing.sm)
             }
-            .padding(.horizontal, DS.Spacing.sm)
+            .scrollBounceBehavior(.basedOnSize)
         }
         .sheet(isPresented: $showInclineHistory) {
             if let incline = workoutManager.treadmillIncline {
@@ -358,16 +361,24 @@ struct SessionSummaryView: View {
             estimate: workoutManager.stairFloorEstimate,
             correction: correction
         )
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.xs))
+            : AnyLayout(HStackLayout(spacing: DS.Spacing.xs))
+        let title = count?.watchTitle ?? LocalizedStringKey("Floors Climbed")
+        let value = count?.watchValue ?? String(localized: "No floors recorded")
         return VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-            HStack {
-                Text(count?.watchTitle ?? LocalizedStringKey("Floors Climbed"))
+            layout {
+                Text(title)
                     .font(DS.Typography.metricLabel)
                     .foregroundStyle(.secondary)
-                Spacer()
-                Text(count?.watchValue ?? String(localized: "No floors recorded"))
+                if !dynamicTypeSize.isAccessibilitySize { Spacer() }
+                Text(value)
                     .font(DS.Typography.secondaryMetric)
-                    .accessibilityIdentifier("watch-summary-stair-floor-count")
             }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(title))
+            .accessibilityValue(Text(value))
+            .accessibilityIdentifier("watch-summary-stair-floor-count")
             if case .estimated = count {
                 Text("Watch steps · 16 per floor")
                     .font(.caption2)

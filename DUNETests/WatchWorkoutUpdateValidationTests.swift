@@ -130,22 +130,28 @@ struct WatchWorkoutUpdateValidationTests {
             maximumLevel: 8, levelChanges: [], autoIntensity: nil, stairFloorEstimate: 80
         )
         let estimate = watch
-        func receive(_ update: WatchWorkoutUpdate) throws -> Bool {
+        func receive(_ update: WatchWorkoutUpdate, includesEffortEdit: Bool) throws -> Bool {
             let data = try JSONEncoder().encode(update)
             let decoded = try JSONDecoder().decode(WatchWorkoutUpdate.self, from: data).validated()
-            return DUNEApp.persistWatchCompletion(decoded, includesEffortEdit: true, context: context, tombstones: tombstones)
+            return DUNEApp.persistWatchCompletion(
+                decoded, includesEffortEdit: includesEffortEdit, context: context, tombstones: tombstones
+            )
         }
-        #expect(try receive(estimate))
+        #expect(try receive(estimate, includesEffortEdit: true))
+        let first = try #require(context.fetch(FetchDescriptor<ExerciseRecord>()).first)
+        first.rpe = 7
+        try context.save()
         watch.cardio?.stairFloorCorrection = StairMachineFloorCorrection(
             floors: 83, editedAt: Date(timeIntervalSinceReferenceDate: 100)
         )
-        #expect(try receive(watch))
-        #expect(try receive(estimate))
+        #expect(try receive(watch, includesEffortEdit: false))
+        #expect(try receive(estimate, includesEffortEdit: false))
         let saved = try context.fetch(FetchDescriptor<ExerciseRecord>())
         let record = try #require(saved.first)
         #expect(saved.count == 1)
         #expect(record.stairFloorEstimate == 80)
         #expect(record.stairFloorCorrection?.floors == 83)
+        #expect(record.rpe == 7)
         #expect(record.floorsAscended == nil)
     }
 

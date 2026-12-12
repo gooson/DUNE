@@ -152,6 +152,8 @@ final class WorkoutManager: NSObject {
         return true
     }
 
+    var canEstimateStairFloors: Bool { stairStepCounter.isValid }
+
     var stairFloorEstimate: Int? {
         isStairMachineWorkout ? stairStepCounter.estimatedFloors : nil
     }
@@ -1361,6 +1363,7 @@ final class WorkoutManager: NSObject {
             }
             isSessionEnded = recovered.state == .ended
             isPaused = recovered.state == .paused
+            let knownPausedDuration = pausedDuration
             if let startDate {
                 let now = Date()
                 let elapsed = recoveredBuilder.elapsedTime(at: now)
@@ -1371,7 +1374,8 @@ final class WorkoutManager: NSObject {
             }
             if isStairMachineWorkout {
                 // A recovered pause may have occurred while the app could not sample its boundaries.
-                if isPaused || (pausedDuration > 1 && !stairStepCounter.hasTrackedPause) {
+                if isPaused || stairStepCounter.isTrackingPause || pausedDuration > knownPausedDuration + 1
+                    || (pausedDuration > 1 && !stairStepCounter.hasTrackedPause) {
                     stairStepCounter.invalidate()
                 } else {
                     stairStepCounter.update(total: currentStairStepTotal())
@@ -1510,6 +1514,9 @@ final class WorkoutManager: NSObject {
             }
         }
         isRecoveredSession = !isCardioMode && templateSnapshot == nil
+        if isStairMachineWorkout, recoveredState == .paused || pauseStart != nil || stairStepCounter.isTrackingPause {
+            stairStepCounter.invalidate()
+        }
         switch recoveredState {
         case .paused:
             // Older snapshots did not store pause accounting. Start tracking at recovery.
@@ -1922,6 +1929,19 @@ final class WorkoutManager: NSObject {
         }
     }
 
+    private func reconcileStairFloorStatistics(_ workout: HKWorkout, endedPaused: Bool) {
+        let floors = workout.statistics(for: HKQuantityType(.flightsClimbed))?
+            .sumQuantity()?.doubleValue(for: .count())
+        if let measured = StairMachineFloorCount.validMeasurement(floors) {
+            floorsClimbed = measured
+        }
+        if !endedPaused,
+           let total = workout.statistics(for: HKQuantityType(.stepCount))?
+                .sumQuantity()?.doubleValue(for: .count()), (0..<200_000).contains(total) {
+            stairStepCounter.update(total: Int(total))
+        }
+    }
+
     private func currentStairStepTotal() -> Int {
         let measured = builder?.statistics(for: HKQuantityType(.stepCount))?
             .sumQuantity()?.doubleValue(for: .count())
@@ -2231,7 +2251,8 @@ extension WorkoutManager: HKWorkoutSessionDelegate {
                 let endedWorkoutMode = workoutMode
                 let endedStartDate = startDate
                 if completedDuration == nil { completedDuration = activeElapsedTime(at: date) }
-                if isStairMachineWorkout, !isPaused {
+                let endedPaused = isPaused
+                if isStairMachineWorkout, !endedPaused {
                     stairStepCounter.update(total: currentStairStepTotal())
                 }
                 endPause(at: date, announcesResume: false)
@@ -2273,11 +2294,8 @@ extension WorkoutManager: HKWorkoutSessionDelegate {
                         if session === workoutSession,
                            let workoutID = workout?.uuid.uuidString, !workoutID.isEmpty {
                             healthKitWorkoutUUID = workoutID
-                            if isStairMachineWorkout,
-                               let total = workout?.statistics(for: HKQuantityType(.flightsClimbed))?
-                                    .sumQuantity()?.doubleValue(for: .count()),
-                               let valid = StairMachineFloorCount.validMeasurement(total) {
-                                floorsClimbed = valid
+                            if isStairMachineWorkout, let workout {
+                                reconcileStairFloorStatistics(workout, endedPaused: endedPaused)
                             }
                         }
                         if let workout, !endedRoute.isEmpty {
