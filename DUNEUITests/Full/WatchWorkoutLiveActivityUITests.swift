@@ -290,6 +290,7 @@ final class SystemWidgetDesignTests: UITestBaseCase {
         // WidgetKit gallery uses its own preview snapshot. Score calculation in
         // unrelated tabs is not a prerequisite for inspecting that native host.
         XCTAssertTrue(app.hasPrimaryNavigation(timeout: 8))
+        dismissIconConfirmation()
 
         XCUIDevice.shared.press(.home)
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
