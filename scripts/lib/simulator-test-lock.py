@@ -148,11 +148,10 @@ def publish_status(stage: str, started: float, slot: int | None = None) -> None:
                 temporary.unlink(missing_ok=True)
 
 
-def verify_lock(name: str, path: Path, mode: int = fcntl.LOCK_EX) -> None:
+def inherited_lock(name: str, path: Path) -> int:
     fd = int(os.environ.get(name, ""))
     check_lock_file(fd, path)
-    # The runner owns the inherited open-file description.
-    fcntl.flock(fd, mode | fcntl.LOCK_NB)
+    return fd
 
 
 def main() -> None:
@@ -171,13 +170,20 @@ def main() -> None:
     if sys.argv[2] == "--verify":
         if len(sys.argv) != 3:
             raise ValueError("--verify takes no arguments")
-        verify_lock(WORKTREE_LOCK_FD_ENV, worktree_path)
-        verify_lock(LOCK_FD_ENV, repository_path, repository_mode)
+        worktree_fd = inherited_lock(WORKTREE_LOCK_FD_ENV, worktree_path)
+        repository_fd = inherited_lock(LOCK_FD_ENV, repository_path)
+        slot_fd = None
         if scope == "worktree":
             slot = int(os.environ.get(SLOT_ENV, ""))
-            verify_lock(SLOT_LOCK_FD_ENV, slot_path(repository_path, slot))
+            slot_fd = inherited_lock(SLOT_LOCK_FD_ENV, slot_path(repository_path, slot))
         elif SLOT_LOCK_FD_ENV in os.environ or SLOT_ENV in os.environ:
             raise ValueError("Unexpected inherited simulator slot")
+        # Validate every descriptor before touching any lock. With inherited
+        # open descriptions, a mode change would also affect the owning runner.
+        fcntl.flock(worktree_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if slot_fd is not None:
+            fcntl.flock(slot_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        fcntl.flock(repository_fd, repository_mode | fcntl.LOCK_NB)
         return
 
     if sys.argv[2] != "--" or len(sys.argv) < 4:
@@ -194,25 +200,28 @@ def main() -> None:
             raise ValueError(f"{WAIT_SECONDS_ENV} must be a non-negative number")
         deadline = started + wait_duration
     slot = None
+    slot_fd = None
     try:
         publish_status("waiting-worktree", started)
         worktree_fd = open_lock(worktree_path)
         acquire_lock(worktree_fd, "worktree", wait_seconds, deadline)
-        publish_status("waiting-repository", started)
-        repository_fd = open_lock(repository_path)
-        acquire_lock(repository_fd, "repository", wait_seconds, deadline, repository_mode)
         if scope == "worktree":
             publish_status("waiting-slot", started)
             slot, slot_fd = acquire_slot(repository_path, wait_seconds, deadline)
-            os.set_inheritable(slot_fd, True)
-            os.environ[SLOT_LOCK_FD_ENV] = str(slot_fd)
-            os.environ[SLOT_ENV] = str(slot)
-        else:
-            os.environ.pop(SLOT_LOCK_FD_ENV, None)
-            os.environ.pop(SLOT_ENV, None)
+        publish_status("waiting-repository", started, slot)
+        repository_fd = open_lock(repository_path)
+        acquire_lock(repository_fd, "repository", wait_seconds, deadline, repository_mode)
     except TimeoutError:
         publish_status("lock-timeout", started)
         raise
+    # On a failed acquisition this process exits, releasing any partial locks.
+    if slot_fd is not None:
+        os.set_inheritable(slot_fd, True)
+        os.environ[SLOT_LOCK_FD_ENV] = str(slot_fd)
+        os.environ[SLOT_ENV] = str(slot)
+    else:
+        os.environ.pop(SLOT_LOCK_FD_ENV, None)
+        os.environ.pop(SLOT_ENV, None)
     os.set_inheritable(repository_fd, True)
     os.set_inheritable(worktree_fd, True)
     os.environ[LOCK_FD_ENV] = str(repository_fd)

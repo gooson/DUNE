@@ -102,6 +102,21 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(follow.returncode, 0, follow.stderr)
         self.assertEqual(json.loads(follow.stdout)["status"], "success")
 
+    def test_follow_can_pin_attempt_across_later_run(self):
+        first = self.cli(*self.verify_args())
+        original = self.state()["attempts"][0]["log"]
+        self.assertIn(f"started: unit; log: {original}", first.stdout)
+        later = self.cli(*self.verify_args(context="new input",
+                         command=[sys.executable, "-c", "raise SystemExit(7)"]))
+        self.assertEqual(later.returncode, 1, later.stderr)
+        latest = self.cli("follow", "unit")
+        pinned = self.cli("follow", "unit", "--attempt", original)
+        self.assertEqual(json.loads(latest.stdout)["status"], "failed")
+        self.assertEqual(pinned.returncode, 0, pinned.stderr)
+        self.assertEqual(json.loads(pinned.stdout)["log"], original)
+        missing = self.cli("follow", "unit", "--attempt", original.rsplit("-", 1)[0] + "-" + "0" * 32 + ".log")
+        self.assertIn("attempt disappeared", missing.stderr)
+
     def test_run_rejects_invalid_existing_check_history_before_launch(self):
         initial = self.cli(*self.verify_args())
         self.assertEqual(initial.returncode, 0, initial.stderr)
@@ -205,13 +220,13 @@ class PipelineTests(unittest.TestCase):
             path.unlink(missing_ok=True)
             worktree_path.unlink(missing_ok=True)
 
-    def archived_lock_attempt(self, number=1):
+    def archived_lock_attempt(self, number=1, scope="repository"):
         # Synthetic archived receipt, with the same strict shape as the real
         # busy-lock fixture. Negative tests vary one independently checked field.
         p = self.pipeline
         fingerprint = p.CHECK.fingerprint(self.root, True)
         log = f"check-{p.key_for('unit')}-{number:032x}.log"
-        output = b"Simulator test lock: repository simulator test lock remained busy for 0s\n"
+        output = f"Simulator test lock: {scope} simulator test lock remained busy for 0s\n".encode()
         (self.store / log).write_bytes(output)
         return {"status": "failed", "exit_code": 2, "command": self.lock_command,
                 "context": "fixture", "scope": "unit", "content_only": True,
@@ -409,10 +424,11 @@ class PipelineTests(unittest.TestCase):
         failures = [self.archived_lock_attempt(1), self.archived_lock_attempt(2)]
         for failure in failures:
             failure["exit_code"] = 124
-        deferred = self.archived_lock_attempt(3)
+        deferred = self.archived_lock_attempt(3, scope="parallel slot")
         self.save_lock_history([*failures, deferred])
         self.write_lock_audit(deferred)
-        self.classify_lock()
+        classified = self.classify_lock()
+        self.assertIn("deferred (operator-attested", classified.stdout, classified.stderr)
         result = self.busy_lock_run(context="changed", retry=True)
         self.assertIn("retry limit reached", result.stderr)
         self.assertEqual(self.state()["attempts"], [*failures, deferred])
@@ -459,6 +475,11 @@ class PipelineTests(unittest.TestCase):
         result = self.classify_lock()
         self.assertEqual(result.returncode, 1)
         self.assertIn("deferred (operator-attested", result.stdout, result.stderr)
+        incompatible = self.archived_lock_attempt(2, scope="parallel slot")
+        self.save_lock_history([incompatible])
+        self.write_lock_audit(incompatible)
+        self.assertIn("source predates the parallel slot pool", self.classify_lock().stderr)
+        self.assertNotIn("lock_deferrals", self.state())
 
     def test_unknown_historical_source_is_rejected_even_if_current_source_is_reviewed(self):
         self.prepare_lock_fixture()

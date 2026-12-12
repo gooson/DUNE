@@ -197,7 +197,7 @@ LOCK_SOURCES = (
     "scripts/lib/simulator-worktree.sh", "scripts/lib/xcodebuild-resources.sh",
     "scripts/lib/command-deadline.py", "scripts/lib/simulator-test-lock.py",
 )
-PARALLEL_LOCK_SOURCE_PROFILE = "7a9bb40a81382c57b7cac49a2e3958be03fe6fed789d2213efa44436f12f18ab"
+PARALLEL_LOCK_SOURCE_PROFILE = "546636ba4a6dcddba123a69a066b19e685145d6f2962816953daa328ccee831b"
 LOCK_SOURCE_PROFILES = {
     "90cbfa3a0ddf8cbd59be62a6f6483251e6f0a2830df5d27ca76563a0b98552dd",  # a9d4cecc
     "9fd7c67ef0bee58702eb920ee49621730fc6fda7a7a65f7c13dc792260b8ea21",  # 9a21f364
@@ -364,12 +364,12 @@ def lock_status_path(store, check_id, log_name):
     return safe_path(store / f"lock-{Path(log_name).stem}.json")
 
 
-def follow_check(store, check_id, timeout):
+def follow_check(store, check_id, timeout, attempt_log=None):
     path = store / f"check-{key_for(check_id)}.json"
     record = read_json(path, {})
     if record.get("id") != check_id:
         raise ValueError("no named check to follow")
-    log_name = latest_check_attempt(record)["log"]
+    log_name = attempt_log if attempt_log is not None else latest_check_attempt(record)["log"]
     lock_status = lock_status_path(store, check_id, log_name)
     deadline = time.monotonic() + timeout
     previous = None
@@ -455,6 +455,7 @@ def run_check(root, store, args):
                                        "hash": CHECK.file_hash(evidence)})
     attempts.append(attempt)
     write_json(path, record)
+    print(f"started: {args.id}; log: {log_name}", flush=True)
     process = None
     previous = {}
 
@@ -668,6 +669,7 @@ def main():
     item.add_argument("id", nargs="?")
     item = sub.add_parser("follow")
     item.add_argument("id")
+    item.add_argument("--attempt", metavar="LOG", help="follow this exact log name from run")
     item.add_argument("--timeout", type=float, default=1200)
     item = sub.add_parser("doc")
     item.add_argument("operation", choices=("remember", "check"))
@@ -688,7 +690,7 @@ def main():
             if not math.isfinite(args.timeout) or args.timeout <= 0:
                 raise ValueError("follow timeout must be positive and finite")
             # Read atomically replaced progress while run holds the store lock.
-            return follow_check(store, args.id, args.timeout)
+            return follow_check(store, args.id, args.timeout, args.attempt)
         with lock_store(store, exclusive=args.action in ("run", "phase", "recover", "defer-lock") or
                         (args.action == "doc" and args.operation == "remember")):
             if args.action in ("run", "check"):

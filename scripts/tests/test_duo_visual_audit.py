@@ -298,16 +298,18 @@ class CaptureContracts(unittest.TestCase):
         process.wait.return_value = 0
         popen_mock.return_value = process
         with (self.base / "repository.lock").open("w") as repository_lock, \
-                (self.base / "worktree.lock").open("w") as worktree_lock:
+                (self.base / "worktree.lock").open("w") as worktree_lock, \
+                (self.base / "slot.lock").open("w") as slot_lock:
             with patch.dict(audit.os.environ, {
                 "DUNE_SIM_TEST_LOCK_FD": str(repository_lock.fileno()),
                 "DUNE_SIM_TEST_WORKTREE_LOCK_FD": str(worktree_lock.fileno()),
+                "DUNE_SIM_TEST_SLOT_LOCK_FD": str(slot_lock.fileno()),
             }), \
                     patch.object(audit.sys, "argv", ["duo-visual-audit.py", str(self.output),
                                                    "DEVICE", "all", "fake-runner"]):
                 self.assertEqual(audit.main(), 0)
             self.assertEqual(popen_mock.call_args.kwargs["pass_fds"],
-                             (repository_lock.fileno(), worktree_lock.fileno()))
+                             (repository_lock.fileno(), worktree_lock.fileno(), slot_lock.fileno()))
 
     @patch.object(audit.subprocess, "Popen")
     def test_invalid_inherited_lock_fd_blocks_runner_start(self, popen_mock):
