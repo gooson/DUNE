@@ -184,6 +184,15 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         addScreenshotAttachment(named: "watch-stair-floor-live-estimate")
 
         for _ in 0..<4 { app.swipeRight() }
+        let pauseResume = app.buttons[WatchAXID.sessionControlsPauseResumeButton].firstMatch
+        XCTAssertTrue(tapElement(WatchAXID.sessionControlsPauseResumeButton))
+        XCTAssertEqual(
+            XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "label == %@", "Resume"),
+                object: pauseResume
+            )], timeout: 5),
+            .completed
+        )
         XCTAssertTrue(tapElement(WatchAXID.sessionControlsEndButton))
         let endConfirm = app.buttons.matching(
             NSPredicate(format: "label IN %@", ["End Workout", "운동 종료", "ワークアウトを終了"])
