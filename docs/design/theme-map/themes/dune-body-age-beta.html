@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUNE · 신체 나이 Beta 시안</title>
+<style>
+  :root {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif;
+    color-scheme: light;
+    --canvas: #eee8dd;
+    --screen: #f9f2e3;
+    --surface: #fcf7ec;
+    --ink: #282018;
+    --muted: #625747;
+    --line: #dacbb6;
+    --gold-line: #c8aa79;
+    --gold: #80541f;
+    --badge: #efdfbd;
+    --hero: #f9ebd2;
+    --sleep: #69529b;
+    --sleep-empty: #d9cde9;
+    --dune-a: #eac879;
+    --dune-b: #c99264;
+    --dune-c: #f7dfab;
+    --shadow: #5c422323;
+    --entry-glow: #f0d49e;
+    --ok: #37634d;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --canvas: #191614;
+    --screen: #26201c;
+    --surface: #312923;
+    --ink: #fff2de;
+    --muted: #d4c4ae;
+    --line: #584a3f;
+    --gold-line: #8d6a40;
+    --gold: #f0ca8e;
+    --badge: #524022;
+    --hero: #3c2d22;
+    --sleep: #c1a9f0;
+    --sleep-empty: #57476c;
+    --dune-a: #6b4e2f;
+    --dune-b: #85523e;
+    --dune-c: #4b3828;
+    --shadow: #0005;
+    --entry-glow: #664628;
+    --ok: #a4cbb4;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--canvas); color: var(--ink); }
+  [hidden] { display: none !important; }
+  .board { width: min(100% - 32px, 1382px); margin-inline: auto; padding: 35px 0 28px; }
+  .board-header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 23px; }
+  .path { margin: 0 0 8px; color: var(--gold); font-size: .78rem; font-weight: 730; }
+  h1 { margin: 0; font-size: clamp(1.7rem, 3.6vw, 2.5rem); letter-spacing: -.055em; }
+  .description { color: var(--muted); margin: 8px 0 0; font-size: .84rem; }
+  .emphasis-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold); font-size: .84rem; font-weight: 730; text-underline-offset: 3px; }
+  .theme { display: flex; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 2px; }
+  .theme button { min-height: 44px; min-width: 62px; border: 0; background: transparent; color: var(--muted); padding-inline: 9px; border-radius: 8px; font: inherit; font-size: .8rem; font-weight: 650; cursor: pointer; }
+  .theme button[aria-pressed="true"] { color: var(--ink); background: var(--badge); }
+  .examples { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 19px; }
+  .example { min-width: 0; scroll-margin-block-start: 12px; }
+  .example > h2 { color: var(--muted); font-size: .85rem; margin: 0 0 9px 3px; font-weight: 730; }
+  .phone { position: relative; display: flex; flex-direction: column; height: 690px; isolation: isolate; overflow: hidden; border-radius: 31px; background: var(--screen); border: 1px solid var(--line); box-shadow: 0 14px 26px var(--shadow); }
+  .status-bar, .nav, .tabbar { flex-shrink: 0; }
+  .dunes { height: 142px; position: absolute; z-index: -1; inset: 0 0 auto; pointer-events: none; overflow: hidden; background: linear-gradient(var(--hero), var(--screen)); }
+  .dunes::before, .dunes::after { content: ""; position: absolute; width: 127%; height: 85%; border-radius: 50% 44% 0 0; }
+  .dunes::before { background: var(--dune-b); opacity: .78; top: 64%; left: -27%; transform: rotate(-12deg); }
+  .dunes::after { background: var(--dune-a); top: 63%; right: -53%; transform: rotate(-31deg); box-shadow: 0 -3px 0 var(--dune-c), 0 -7px 0 var(--dune-a); }
+  .status-bar { padding: 12px 22px 0; display: flex; align-items: center; justify-content: space-between; height: 35px; font-size: .76rem; font-weight: 740; }
+  .battery { width: 22px; height: 10px; border: 1px solid var(--muted); border-radius: 3px; padding: 1px; position: relative; }
+  .battery::before { content: ""; display: block; width: 87%; height: 100%; background: var(--ink); border-radius: 1px; }
+  .battery::after { content: ""; position: absolute; width: 2px; height: 4px; background: var(--muted); right: -3px; top: 2px; border-radius: 1px; }
+  .nav { min-height: 51px; display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 5px; align-items: center; padding: 2px 10px 6px; }
+  .nav h3 { text-align: center; font-size: .94rem; margin: 0; }
+  .back { display: grid; place-items: center; height: 44px; width: 44px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); }
+  .back::before { content: ""; border: solid var(--ink); border-width: 0 0 2px 2px; width: 9px; height: 9px; transform: translateX(2px) rotate(45deg); }
+  .content { flex: 1; min-height: 0; overflow: auto; padding: 8px 11px 10px; display: grid; align-content: start; gap: 10px; }
+  .card { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+  .age { background: var(--hero); border-color: var(--gold-line); border-radius: 17px; padding: 14px 14px 0; }
+  .headline { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .headline h4, .sleep h4 { margin: 0; font-size: .95rem; letter-spacing: -.025em; }
+  .badge { color: var(--gold); background: var(--badge); border-radius: 5px; padding: 3px 6px; font-size: .68rem; font-weight: 800; white-space: nowrap; }
+  .entry-status { margin: 0; color: var(--muted); font-size: .8rem; }
+  .entry-status strong { display: block; font-size: 1.5rem; color: var(--ink); font-weight: 780; margin-bottom: 3px; }
+  .prediction-track { height: 5px; border-radius: 5px; background: var(--sleep-empty); margin: 8px 0 11px; }
+  .prediction-track::before { content: ""; display: block; width: 72%; height: 100%; background: var(--sleep); border-radius: inherit; }
+  .records-title { font-size: .83rem; margin: 0 0 7px; color: var(--muted); }
+  .measures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .measure { min-width: 0; display: grid; align-content: start; gap: 5px; padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--screen); }
+  .measure strong { font-size: .73rem; overflow-wrap: anywhere; }
+  .measure span { font-size: .91rem; font-weight: 730; color: var(--gold); }
+  .measure:last-child span { color: var(--sleep); }
+  .entry-link { min-height: 96px; display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--ink); text-decoration: none; background: radial-gradient(ellipse at 9% 115%, var(--entry-glow), var(--hero) 75%); border-color: var(--gold-line); }
+  .entry-title { display: block; font-size: .91rem; font-weight: 760; }
+  .entry-link::after { content: ""; flex: none; width: 8px; height: 8px; margin-right: 3px; border: solid var(--gold); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+  .age-values { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 8px; }
+  .age-reference { display: grid; gap: 2px; padding-inline-start: 10px; border-inline-start: 1px solid var(--gold-line); color: var(--muted); font-size: .73rem; line-height: 1.24; }
+  .age-reference strong { color: var(--ink); font-size: .91rem; font-variant-numeric: tabular-nums; }
+  .estimate { margin: 0; font-size: 2.8rem; font-weight: 780; letter-spacing: -.075em; line-height: 1.04; font-variant-numeric: tabular-nums; }
+  .entry-link .estimate { color: var(--gold); }
+  .estimate span { font-size: 1.2rem; letter-spacing: -.04em; margin-left: 4px; }
+  .pending { margin: 14px 0 4px; font-size: 1.15rem; font-weight: 750; letter-spacing: -.045em; }
+  .basis, .period { color: var(--muted); font-size: .77rem; line-height: 1.45; margin: 7px 0 0; }
+  .period { margin-top: 4px; font-variant-numeric: tabular-nums; }
+  details { border-top: 1px solid var(--gold-line); margin-top: 10px; }
+  summary { min-height: 44px; display: flex; gap: 9px; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; color: var(--gold); font-size: .79rem; font-weight: 750; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ""; flex: none; width: 7px; height: 7px; margin: 0 3px 3px 0; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+  details[open] summary::after { transform: rotate(225deg); margin-top: 6px; }
+  .evidence { padding-bottom: 10px; }
+  .evidence p { margin: 0 0 5px; color: var(--muted); font-size: .73rem; line-height: 1.4; }
+  table { width: 100%; border-collapse: collapse; font-size: .75rem; line-height: 1.4; }
+  th, td { text-align: start; padding: 5px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  tr:last-child td { border-bottom: 0; }
+  th { color: var(--muted); font-weight: 650; }
+  th:last-child, td:last-child { text-align: end; }
+  .used { color: var(--ok); }
+  .unknown td { color: var(--muted); }
+  .sleep-count { margin: 5px 0 8px; font-size: 1.55rem; font-weight: 780; letter-spacing: -.03em; }
+  .sleep-count span { color: var(--muted); font-weight: 550; font-size: .76rem; letter-spacing: 0; }
+  .weeks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .week { display: grid; min-width: 0; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+  .week i { height: 10px; border-radius: 2px; background: var(--sleep); }
+  .week i.absent { background: transparent; border: 1px solid var(--sleep-empty); }
+  .metrics { margin: 0; padding: 1px 12px; list-style: none; }
+  .metrics li { min-height: 44px; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 0; }
+  .metrics li + li { border-top: 1px solid var(--line); }
+  .metrics strong { font-size: .83rem; }
+  .metrics span { color: var(--muted); font-size: .74rem; }
+  .tabbar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 4px; gap: 2px; margin: 0 11px 11px; background: var(--surface); border: 1px solid var(--line); border-radius: 23px; color: var(--muted); }
+  .tabbar span { min-height: 36px; display: grid; place-items: center; text-align: center; font-size: .7rem; font-weight: 650; padding: 4px 1px; }
+  .tabbar .selected { color: var(--gold); border-radius: 18px; background: var(--badge); font-weight: 760; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  @media (max-width: 1180px) {
+    .board { width: min(100% - 28px, 760px); }
+    .examples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 620px) {
+    .board { width: min(100% - 28px, 535px); }
+    .examples { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .phone { height: auto; }
+  }
+  @media (max-width: 350px) {
+    .board { width: calc(100% - 18px); padding-top: 23px; }
+    .phone { border-radius: 23px; }
+    .content { padding-inline: 8px; }
+    .age { padding-inline: 10px; }
+  }
+</style>
+</head>
+<body>
+<main class="board">
+  <header class="board-header">
+    <div>
+      <p class="path">웰니스 › 기록 범위</p>
+      <h1>신체 나이 Beta 시안</h1>
+      <p class="description">화면 구성과 문구를 확인하기 위한 예시 데이터입니다.</p>
+      <a class="emphasis-link" href="dune-recent-screen-redesign.html?emphasis=strong#wellness">비주얼 강조에서 진입점 보기</a>
+    </div>
+    <div class="theme" role="group" aria-label="시안 배경">
+      <button type="button" data-choice="light" aria-pressed="true">라이트</button>
+      <button type="button" data-choice="dark" aria-pressed="false">다크</button>
+    </div>
+  </header>
+  <div class="examples">
+    <article class="example" id="wellness-entry" tabindex="-1">
+      <h2>웰니스 진입점</h2>
+      <div class="phone">
+        <div class="dunes" aria-hidden="true"></div>
+        <div class="status-bar" aria-hidden="true"><span>9:41</span><span class="battery"></span></div>
+        <header class="nav"><span></span><h3>웰니스</h3></header>
+        <div class="content">
+          <section class="card" aria-label="오늘 밤 수면 예측">
+            <p class="entry-status">오늘 밤 수면 예측<strong>72점</strong></p>
+            <div class="prediction-track" aria-hidden="true"></div>
+            <p class="period">수면에 적합한 컨디션</p>
+          </section>
+          <section class="card" aria-labelledby="records-title">
+            <h4 class="records-title" id="records-title">측정 기록</h4>
+            <div class="measures">
+              <div class="measure"><strong>심박 변이도</strong><span>44 ms</span></div>
+              <div class="measure"><strong>안정시 심박수</strong><span>55회/분</span></div>
+              <div class="measure"><strong>수면</strong><span>7시간</span></div>
+            </div>
+          </section>
+          <a class="card entry-link" href="#age-ready">
+            <div>
+              <div class="headline"><span class="entry-title">신체 나이</span><span class="badge" lang="en">Beta</span></div>
+              <div class="age-values">
+                <span class="estimate" aria-label="추정 신체 나이 38세">38<span>세</span></span>
+                <span class="age-reference"><span>만 나이</span><strong>40세</strong></span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="tabbar" aria-label="DUNE 탭 미리보기">
+          <span>투데이</span><span>활동</span><span class="selected" aria-current="page">웰니스</span><span>라이프</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</main>
+<template id="phone">
+  <article class="example">
+    <h2></h2>
+    <div class="phone">
+      <div class="dunes" aria-hidden="true"></div>
+      <div class="status-bar" aria-hidden="true"><span>9:41</span><span class="battery"></span></div>
+      <header class="nav"><a class="back" href="#wellness-entry" aria-label="웰니스로 돌아가기"></a><h3>기록 범위</h3></header>
+      <div class="content">
+        <section class="card age" aria-label="신체 나이 Beta">
+          <div class="headline"><h4>신체 나이</h4><span class="badge" lang="en">Beta</span></div>
+          <div class="age-values">
+            <p class="estimate" aria-label="추정 신체 나이 38세">38<span>세</span></p>
+            <span class="age-reference"><span>만 나이</span><strong>40세</strong></span>
+          </div>
+          <p class="pending" hidden>기록을 더 모으는 중</p>
+          <p class="basis"></p>
+          <p class="period">12월 5일 – 11일</p>
+          <details>
+            <summary>계산에 사용한 기록</summary>
+            <div class="evidence">
+              <p class="evidence-note"></p>
+              <table aria-label="최근 7일 걸음과 계산에 사용한 날짜">
+                <thead><tr><th scope="col">날짜</th><th scope="col">걸음 수</th><th scope="col">계산 반영</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+        <section class="card sleep">
+          <h4>수면 기록 범위</h4>
+          <p class="sleep-count">24<span> / 28일</span></p>
+          <div class="weeks" aria-hidden="true"></div>
+          <p class="period">11월 14일 – 12월 11일</p>
+        </section>
+        <ul class="card metrics" aria-label="지표별 기록 범위">
+          <li><strong>수면</strong><span>24 / 28일</span></li>
+          <li><strong>안정시 심박수</strong><span>22 / 28일</span></li>
+          <li><strong>걸음 수</strong><span>27 / 28일</span></li>
+          <li><strong>최대 산소 섭취량</strong><span>2 / 28일</span></li>
+        </ul>
+      </div>
+      <div class="tabbar" aria-label="DUNE 탭 미리보기">
+        <span>투데이</span><span>활동</span><span class="selected" aria-current="page">웰니스</span><span>라이프</span>
+      </div>
+    </div>
+  </article>
+</template>
+<script>
+  const cases = [
+    { title: "추정값이 있을 때", id: "age-ready" },
+    { title: "기록이 부족할 때", sparse: true, id: "age-sparse" },
+    { title: "계산 근거를 펼쳤을 때", expanded: true }
+  ];
+  const steps = [6200, 7000, 8100, 9000, 7600, 7200, 6500];
+  const number = new Intl.NumberFormat("ko-KR");
+
+  for (const example of cases) {
+    const node = document.querySelector("#phone").content.cloneNode(true);
+    if (example.id) {
+      node.querySelector(".example").id = example.id;
+      node.querySelector(".example").tabIndex = -1;
+    }
+    node.querySelector(".example > h2").textContent = example.title;
+    node.querySelector(".estimate").hidden = Boolean(example.sparse);
+    node.querySelector(".pending").hidden = !example.sparse;
+    node.querySelector(".basis").textContent = example.sparse
+      ? "7일 중 2일은 걸음 기록을 확인하기 어려워요."
+      : "최근 걸음 기록과 만 나이를 바탕으로 한 추정값이에요.";
+    node.querySelector("details").open = Boolean(example.expanded);
+    if (example.sparse) node.querySelector("summary").textContent = "걸음 기록 확인";
+    node.querySelector(".evidence-note").textContent = example.sparse
+      ? "확인된 5일의 기록이에요."
+      : "아래 7일의 걸음 기록을 사용했어요.";
+
+    steps.forEach((value, index) => {
+      const row = node.querySelector("tbody").insertRow();
+      const unavailable = example.sparse && [1, 5].includes(index);
+      row.classList.toggle("unknown", Boolean(unavailable));
+      row.insertCell().textContent = "12월 " + (5 + index) + "일";
+      row.insertCell().textContent = unavailable ? "—" : number.format(value) + "보";
+      const status = row.insertCell();
+      status.textContent = unavailable ? "확인 어려움" : example.sparse ? "대기" : "사용";
+      status.classList.toggle("used", !example.sparse);
+    });
+
+    const weeks = node.querySelector(".weeks");
+    for (let week = 0; week < 4; week++) {
+      const group = document.createElement("div");
+      group.className = "week";
+      for (let day = 0; day < 7; day++) {
+        const marker = document.createElement("i");
+        marker.classList.toggle("absent", [2, 8, 16, 22].includes(week * 7 + day));
+        group.append(marker);
+      }
+      weeks.append(group);
+    }
+    document.querySelector(".examples").append(node);
+  }
+
+  const themeButtons = document.querySelectorAll("[data-choice]");
+  function applyTheme(choice) {
+    document.documentElement.dataset.theme = choice;
+    themeButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.choice === choice)));
+  }
+  themeButtons.forEach(button => button.addEventListener("click", () => applyTheme(button.dataset.choice)));
+  applyTheme(matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+</script>
+</body>
+</html>

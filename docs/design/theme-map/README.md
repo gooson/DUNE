@@ -7,6 +7,8 @@ status: in-progress
 
 # DUNE 테마 맵
 
+2026-12-13 [신체 나이 Beta 시안](themes/dune-body-age-beta.html)에서 웰니스 진입점과 기록 범위의 추정값, 기록 부족, 계산 근거를 Dune 라이트·다크로 확인한다. [H01·H15 배치 기준](../layout-map/wellness-record-coverage-h15-h16.md#신체-나이-베타-시안)
+
 2026-12-12 [운동 공유 시안](themes/workout-share-editions.html)에서 기록 카드와 경로 포스터를 Dune과 Contour로 비교한다. [배치와 공개 범위](../layout-map/workout-share-editions.md)
 
 2026-12-12 [GymKit 운동 기구 연결](themes/dune-gym-equipment.html)은 iPhone·Watch 근접 감지와 저장된 운동의 출처 상태를 보여 주는 시안이다. [DUNE 화면 배치](../layout-map/gym-equipment-proposal.md)에서 앱 안내·기록 상세를 확인할 수 있다.
@@ -509,3 +511,5 @@ H09 통계 기호: 실제 Duo의 밝은 버튼에서 확인한 2.57:1 대비를 
 2026-11-16 [아이콘 설정·시작 화면 배치](../layout-map/app-icon-settings.md): 사용자 선택82·71·87, 기본82/P04와 나머지테마 자동색을 네이티브에 연결한다. 기존 웹 시안·112개 이력은 보존하고 실제 기기 캡처 검증을 별도 기록한다.
 
 2026-11-16 아이콘 설정 구현을 마쳤다. [새 네이티브 캡처18장](../phone-design-map/actual/app-icon-2026-11-16/index.html)은 iPhone·iPad의 T01·S01·S08을 보여주며 웹 시안과 구분한다. 기본82/P04, 형태71·87 선택과 테마 자동색, 같은 선택을 쓰는 스플래시를 연결했다. 실제 기기 설치·시스템 다크/클리어/틴트 및 Duo 자세는 이 검증에 포함하지 않았다.
+
+2026-12-13 [지난밤 수면과 오늘 밤 계획](themes/dune-integrated-night-sleep.html)은 DUNE의 능선과 수면 보라를 사용한 상호작용 시안이다. 숫자는 합성 예시다.
