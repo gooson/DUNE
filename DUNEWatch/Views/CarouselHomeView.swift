@@ -107,10 +107,10 @@ struct CarouselHomeView: View {
         Group {
             if cards.isEmpty {
                 emptyState
-                    .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeEmptyState)
+                    .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeRoot)
             } else {
                 carousel
-                    .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeCarousel)
+                    .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeRoot)
             }
         }
         .background { WatchWaveBackground() }
@@ -147,7 +147,6 @@ struct CarouselHomeView: View {
                 .buttonStyle(.plain)
             }
         }
-        .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeRoot)
         .onAppear {
             updateTemplateContentKey()
             rebuildCards()
