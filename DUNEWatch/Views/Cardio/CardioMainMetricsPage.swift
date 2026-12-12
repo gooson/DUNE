@@ -6,6 +6,7 @@ import WatchKit
 struct CardioMainMetricsPage: View {
     @Environment(WorkoutManager.self) private var workoutManager
     @Environment(\.isLuminanceReduced) private var isLuminanceReduced
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: isLuminanceReduced ? 10 : 1)) { context in
@@ -18,7 +19,9 @@ struct CardioMainMetricsPage: View {
                     elapsedTimeDisplay(now: context.date)
 
                     // Distance + Pace/Speed (medium 2-col)
-                    if workoutManager.supportsMachineLevel {
+                    if workoutManager.isStairMachineWorkout {
+                        stairFloorMetrics
+                    } else if workoutManager.supportsMachineLevel {
                         currentLevelRow
                     } else if profile.showsDistance {
                         distanceRow
@@ -168,6 +171,47 @@ struct CardioMainMetricsPage: View {
     }
 
     // MARK: - Machine Level
+
+    private var stairFloorMetrics: some View {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: DS.Spacing.xs))
+            : AnyLayout(HStackLayout(spacing: DS.Spacing.sm))
+        return VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+            layout {
+                stairFloorMetric
+                if workoutManager.supportsMachineLevel { currentLevelRow }
+            }
+            if case .estimated = workoutManager.stairMachineFloorCount {
+                Text("Watch steps · 16 per floor")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private var stairFloorMetric: some View {
+        let count = workoutManager.stairMachineFloorCount
+        let title = count?.watchTitle ?? LocalizedStringKey("Floors Climbed")
+        let value = count?.watchValue ?? (workoutManager.canEstimateStairFloors
+            ? String(localized: "Detecting steps") : String(localized: "No floors recorded"))
+        return VStack(spacing: DS.Spacing.xxs) {
+            Text(value)
+                .font(DS.Typography.secondaryMetric)
+                .lineLimit(1)
+                .minimumScaleFactor(0.65)
+            Text(title)
+                .font(DS.Typography.metricLabel)
+                .foregroundStyle(.secondary)
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+                .minimumScaleFactor(dynamicTypeSize.isAccessibilitySize ? 1 : 0.75)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(title))
+        .accessibilityValue(Text(value))
+        .accessibilityIdentifier("watch-cardio-stair-floor-count")
+        .frame(maxWidth: .infinity, minHeight: 32)
+        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.md))
+    }
 
     private var currentLevelRow: some View {
         HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.xs) {

@@ -85,15 +85,18 @@ enum TestDataSeeder {
             seedActivityExerciseFixtures(into: context)
             if usesWatchReflectionFixture { seedWatchReflectionFixture(into: context) }
             if ProcessInfo.processInfo.arguments.contains("--ui-cardio-detail-fixture") {
+                let stairFloorFixture = ProcessInfo.processInfo.arguments.contains("--ui-cardio-stair-floor-fixture")
                 let record = ExerciseRecord(
                     date: Date().addingTimeInterval(-600), exerciseType: "Cardio Detail Stairs",
-                    duration: 390, calories: 54, floorsAscended: 18, cardioMachineLevelAverage: 6.5,
+                    duration: 390, calories: 54, floorsAscended: stairFloorFixture ? nil : 18,
+                    cardioMachineLevelAverage: 6.5,
                     cardioMachineLevelMax: 8, cardioMachineLevelChanges: [
                         CardioMachineLevelChange(elapsedSeconds: 0, level: 5),
                         CardioMachineLevelChange(elapsedSeconds: 180, level: 8)
                     ].compactMap { $0 },
                     exerciseDefinitionID: "stair-climber"
                 )
+                if stairFloorFixture { record.stairFloorEstimate = 80 }
                 context.insert(record)
                 do {
                     try context.save()

@@ -638,7 +638,8 @@ extension WatchSessionManager {
                 var update = try JSONDecoder().decode(WatchWorkoutUpdate.self, from: data)
                 update = update.validated()
                 receivedWorkoutUpdate = update
-                if onWorkoutReceived?(update, message.completionTicket != nil) == true, let id = update.recordID,
+                let includesEffort = message.completionTicket != nil && message.includesEffortEdit
+                if onWorkoutReceived?(update, includesEffort) == true, let id = update.recordID,
                    let ticket = message.completionTicket {
                     WCSession.default.transferUserInfo(["completedRecordID": id.uuidString, "completionTicket": ticket])
                 }
@@ -677,6 +678,7 @@ extension WatchSessionManager {
 struct ParsedWatchIncomingMessage: Sendable {
     let workoutContext: ParsedWatchIncomingContext
     let completionTicket: String?
+    let includesEffortEdit: Bool
     let workoutCompleteData: Data?
     let setCompletedData: Data?
     let postureSummaryData: Data?
@@ -687,6 +689,7 @@ struct ParsedWatchIncomingMessage: Sendable {
     init(from message: [String: Any]) {
         workoutContext = ParsedWatchIncomingContext(from: message)
         completionTicket = message["completionTicket"] as? String
+        includesEffortEdit = message["includesEffortEdit"] as? Bool ?? true
         workoutCompleteData = message["workoutComplete"] as? Data
         setCompletedData = message["setCompleted"] as? Data
         postureSummaryData = message["postureSummary"] as? Data

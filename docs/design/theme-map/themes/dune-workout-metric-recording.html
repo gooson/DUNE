@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUNE · 운동 지표 기록 시안</title>
+<style>
+:root{color-scheme:dark;--bg:#141714;--surface:#1c211c;--line:#373e34;--ink:#f5f2e8;--muted:#b8bcaf;--green:#a6cd9c;--sand:#e4c08d;--phone:#faf6ec;--phone-ink:#26261f;--phone-muted:#625e52;--phone-green:#355d3e;--radius:22px}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 80% 0%,#30372a 0,transparent 45rem),var(--bg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+button,input,select{font:inherit}
+button,select{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #d6a34e;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+header,main{max-width:1152px;margin:auto;padding-inline:30px}
+header{padding-top:42px}
+.brand{color:var(--sand);font-size:.78rem;letter-spacing:.24em;font-weight:750}
+h1{font-size:clamp(2rem,5vw,3.35rem);line-height:1.12;margin:12px 0}
+header p{color:var(--muted);margin:12px 0 26px}
+.controls{padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.cases,.states{display:flex;flex-wrap:wrap;gap:8px}
+.choice{color:var(--ink);background:transparent;border:1px solid #464f43;border-radius:10px;padding:7px 12px;min-height:40px;text-align:left}
+.choice[aria-pressed=true]{color:#142217;background:var(--green);border-color:var(--green);font-weight:720}
+.states .choice[aria-pressed=true]{background:#354630;color:#ebf8e8;border-color:#779373}
+.setup{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:14px}
+.setup>span{font-size:.88rem;color:var(--muted)}
+.switch{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:.84rem}
+.switch[hidden]{display:none}
+.switch select{padding:4px 8px;background:#242b23;border:1px solid #51594d;border-radius:6px;color:var(--ink)}
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin:24px 0 20px}
+.about h2{margin:0 0 5px;font-size:1.08rem;color:var(--sand)}
+.about p{margin:0;color:var(--muted)}
+.board{display:grid;grid-template-columns:1fr 1fr minmax(270px,1.13fr);align-items:start;gap:16px;margin-bottom:30px}
+figure{margin:0;padding:16px 10px 20px;min-width:0;border:1px solid var(--line);border-radius:var(--radius);background:#1a1d18}
+figcaption{text-align:center;margin-bottom:14px;font-size:.85rem;font-weight:700;color:var(--muted)}
+.device{margin:auto}
+.watch{width:222px;background:#080908;border:5px solid #454940;border-radius:47px;box-shadow:0 0 0 1px #62655a,0 12px 28px #090b0870;padding:13px 13px 15px;color:#f7f7f2;min-height:258px;--watch-size:1rem}
+body[data-watch="small"] .watch{width:196px;padding-inline:11px;border-radius:40px}
+body[data-type="large"] .device{font-size:1.18rem;--watch-size:1.13rem}
+.time{text-align:right;font-size:.79em;font-weight:650}
+.activity{font-size:.77em;color:#c6ccbf;margin:2px 0 0}
+.elapsed{font-size:2.6em;line-height:1.04;font-weight:760;font-variant-numeric:tabular-nums;color:var(--green);letter-spacing:-.05em;margin:4px 0 8px}
+.metric-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.metric-pair.single{grid-template-columns:1fr}
+.w-cell{border-radius:11px;background:#181b17;text-align:center;padding:5px 4px;min-width:0}
+.w-cell strong{display:block;line-height:1.16;font-size:1.02em;font-variant-numeric:tabular-nums}
+.w-cell span{display:block;font-size:.72em;color:#c2c6ba}
+.zone{margin-top:8px;font-size:.81em;display:flex;align-items:center;gap:5px}
+.zone b{color:#ffad99}
+.zone span{margin-left:auto;color:#c2c6ba;font-size:.9em}
+.zone-track{display:flex;gap:3px;margin:4px 0 5px}
+.zone-track i{height:3px;background:#393c36;border-radius:5px;flex:1}
+.zone-track i:nth-child(3){background:#e88c6f}
+.watch-action{width:100%;min-height:44px;margin-top:5px;color:#f0f6ed;background:#233525;border:0;border-radius:20px;font-size:.81em;font-weight:700}
+.watch-action.primary{color:#102118;background:#a4cf9e}
+.watch-action.secondary{background:#272925}
+.watch-title{font-size:1em;margin:2px 0 7px}
+.watch-note{font-size:.76em;line-height:1.3;margin:5px 0;color:#c3c8bd}
+.watch-input{padding:5px 4px 4px;background:#181b17;border-radius:13px;text-align:center}
+.watch-input input{width:68%;background:#222721;color:#fff;border:1px solid #686d60;border-radius:7px;font-size:1.08em;text-align:center}
+.watch-input label{display:block;font-size:.72em;margin:3px 0}
+.phone{color-scheme:light;width:min(100%,306px);min-height:400px;background:var(--phone);color:var(--phone-ink);border:5px solid #4d4d42;border-radius:34px;padding:12px 13px 16px;overflow:clip;position:relative}
+.phone::before{content:"";position:absolute;top:45px;left:0;right:0;height:120px;background:linear-gradient(155deg,transparent 53%,#e9d3a294 54%,transparent 75%),linear-gradient(12deg,transparent 38%,#e8bd7790 39%,transparent 78%);z-index:0;pointer-events:none}
+.phone>*{position:relative}
+.phone .time{text-align:left;margin:0 0 12px 5px}
+.phone .eyebrow{color:var(--phone-muted);font-size:.69em;margin:2px 0}
+.phone h3{font-size:1.43em;margin:0 0 10px;line-height:1.19;letter-spacing:-.045em}
+.phone-summary{display:flex;gap:10px;flex-wrap:wrap;font-size:.83em;font-weight:710;margin-bottom:13px}
+.phone-summary span{white-space:nowrap}
+.phone-card{background:#fffcf3ed;border:1px solid #e4dccb;border-radius:14px;padding:10px 11px;margin-bottom:8px}
+.phone-card h4{font-size:.85em;margin:0 0 6px}
+.phone-row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #ece4d7;padding:6px 0;font-size:.79em;align-items:baseline}
+.phone-row strong{text-align:right;font-variant-numeric:tabular-nums}
+.phone-row strong.empty{font-weight:550;color:var(--phone-muted)}
+.phone-foot{font-size:.72em;color:var(--phone-muted);margin:3px 0 0}
+.phone-action{min-height:44px;color:var(--phone-green);font-weight:730;font-size:.82em;background:transparent;border:0;padding:2px 0}
+.phone-edit{display:flex;gap:8px;align-items:center;font-size:.82em}
+.phone-edit input{width:88px;padding:6px;border:1px solid #81735f;border-radius:7px;background:#fff;color:#202019}
+.input-note{font-size:.75em;color:#a23d26;margin:4px 0}
+.watch .input-note{color:#ffad99}
+.bottom-note{color:var(--muted);font-size:.85rem;margin-bottom:32px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:900px){.board{grid-template-columns:repeat(2,minmax(225px,1fr))}.board figure:last-child{grid-column:1/-1}}
+@media(max-width:590px){header,main{padding-inline:16px}header{padding-top:25px}.about,.board{grid-template-columns:1fr}.controls{padding:14px}.board figure:last-child{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body data-watch="regular" data-type="normal">
+<header>
+  <div class="brand">DUNE</div>
+  <h1>운동 지표 기록</h1>
+  <p>천국의 계단 층수와 종목별 누락 지표를 살펴보는 iPhone·Apple Watch 시안입니다. 화면의 수치는 예시입니다.</p>
+</header>
+<main>
+  <section class="controls" aria-label="시안 선택">
+    <div id="cases" class="cases" role="group" aria-label="운동 종목"></div>
+    <div class="setup">
+      <div id="states" class="states" role="group" aria-label="기록 상태"></div>
+      <label class="switch">Watch 크기 <select id="watch-size"><option value="regular">46mm</option><option value="small">40mm</option></select></label>
+      <label class="switch">글자 크기 <select id="text-size"><option value="normal">기본</option><option value="large">크게</option></select></label>
+      <label class="switch" id="step-example">Watch 걸음 예시 <select id="step-count"><option value="0">미수신</option><option value="8">8걸음</option><option value="320">320걸음</option><option value="1280" selected>1,280걸음</option></select></label>
+    </div>
+  </section>
+  <section class="about" aria-label="현재 동작과 개선안">
+    <div><h2>현재 동작</h2><p id="observed"></p></div>
+    <div><h2>제안</h2><p id="proposal"></p></div>
+  </section>
+  <section class="board" aria-label="기기별 화면">
+    <figure><figcaption>Watch · 운동 중</figcaption><div class="device watch" id="live"></div></figure>
+    <figure><figcaption>Watch · 운동 종료 요약</figcaption><div class="device watch" id="finish"></div></figure>
+    <figure><figcaption>iPhone · 운동 기록 상세</figcaption><div class="device phone" id="phone"></div></figure>
+  </section>
+  <p class="bottom-note" id="policy"></p>
+</main>
+<script>
+const byId = (id) => document.getElementById(id);
+const studies = {
+  machine: {
+    name: '천국의 계단', elapsed: '24:38', heart: 148, kcal: 218,
+    title: '기구 층수', value: '84층', source: '기구 연동',
+    extra: ['현재 레벨','8'], detail: ['평균 레벨','7.2'], manual: true,
+    observed: 'Watch는 걸음과 층수를 따로 읽습니다. 지금 DUNE은 층수가 들어올 때만 사용하고, 받은 걸음으로 층수를 계산하는 경로가 없습니다.',
+    proposal: '운동을 시작하면 Watch 걸음으로 층수를 추정합니다. 기구 층수가 들어오면 그 값을 사용하고, 끝나면 계기판 값으로 추정치를 수정할 수 있습니다.',
+    policy: '이 시안은 16칸을 1층으로 가정합니다. 운동별 추정치와 직접 입력값은 출처를 붙여 DUNE에 남깁니다.'
+  },
+  stairs: {
+    name: '계단 오르기', elapsed: '12:06', heart: 136, kcal: 86,
+    title: '오른 층수', value: '27층', source: 'HealthKit 운동 통계',
+    extra: ['걸음','648걸음'], detail: ['걸음','648걸음'],
+    observed: '실제 계단과 천국의 계단이 Watch의 러닝 프로필과 iPhone의 계단 상세 분류를 공유합니다.',
+    proposal: '실제 계단은 센서에서 수신된 층수를 표시합니다. 건물 계단에 기구 레벨이나 콘솔 입력을 띄우지 않습니다.',
+    policy: '층수와 걸음은 각각 운동에 연결된 표본이 있을 때 표시합니다.'
+  },
+  treadmill: {
+    name: '러닝머신', elapsed: '30:05', heart: 151, kcal: 246,
+    title: '거리', value: '4.25 km', source: 'HealthKit 운동 통계',
+    extra: ['경사도','5%'], detail: ['추정 상승','213 m'],
+    observed: 'Watch는 거리 표본이 없으면 0.00 km를 표시합니다. 입력 경사도로 계산한 상승량은 실제 센서 고도와 구분이 필요합니다.',
+    proposal: '거리가 들어오면 운동 거리로 표시합니다. 거리와 입력 경사도가 모두 있을 때 계산한 상승량에 ‘추정’을 붙입니다.',
+    policy: '경사도 입력은 거리 수신과 별개입니다. 경사도가 있어도 거리 표본이 없으면 상승량을 계산하지 않습니다.'
+  },
+  bike: {
+    name: '실내 자전거', elapsed: '32:10', heart: 143, kcal: 235,
+    title: '거리', value: '12.4 km', source: 'HealthKit 운동 통계',
+    extra: ['평균 속도','23.1 km/h'], detail: ['평균 속도','23.1 km/h'],
+    observed: 'Watch 메인 카드의 속도는 거리와 세션 경과 시간으로 계산하며, 거리 센서가 없어도 거리 칸은 표시됩니다.',
+    proposal: '거리 미수신과 속도 미수신을 표시하고, 계산한 속도에는 ‘평균’을 붙입니다.',
+    policy: '속도 센서 표본이 있다면 별도의 ‘현재 속도’를 표시할 수 있습니다. 시안의 평균 속도는 활동 시간 기준입니다.'
+  },
+  rowing: {
+    name: '로잉', elapsed: '18:24', heart: 147, kcal: 169,
+    title: '거리', value: '3,800 m', source: 'HealthKit 운동 통계',
+    extra: ['평균 500m','2:25'], detail: ['평균 500m','2:25'],
+    observed: 'Watch는 로잉에 러닝 프로필을 사용합니다. iPhone의 운동 요약은 로잉 전용 거리 유형을 읽지 않습니다.',
+    proposal: '로잉 거리 표본이 있는 운동에서만 거리와 500m 평균 페이스를 보여줍니다.',
+    policy: '로잉 거리 수신은 장비 및 원본 운동에 따라 확인해야 합니다. 시안의 페이스는 활동 시간과 거리로 계산했습니다.'
+  },
+  elliptical: {
+    name: '일립티컬', elapsed: '28:30', heart: 139, kcal: 201,
+    title: '기구 거리', value: '3.2 km', source: '기구 연동',
+    detail: ['평균 심박','139 bpm'],
+    observed: 'Watch는 일립티컬에 러닝 프로필을 사용합니다. 장비 거리가 없는 경우 세션 자체는 시간과 심박으로 남길 수 있습니다.',
+    proposal: '출처가 확인된 기구 거리만 보여줍니다. ‘운동 중’에는 시간과 심박을 중심으로 읽습니다.',
+    policy: '시안의 기구 거리 수신 상태는 조건부 예시입니다. 장비별 전송 여부는 실기기에서 확인해야 합니다.'
+  },
+  swim: {
+    name: '수영', elapsed: '26:49', heart: 129, kcal: 154,
+    title: '거리', value: '1,000 m', source: 'HealthKit 운동 통계',
+    extra: ['평균 100m','2:41'], detail: ['스트로크','476회'],
+    observed: 'Watch 보조 페이지에는 m와 100m 평균 페이스가 있고 메인 페이지는 러닝과 같은 km와 /km를 씁니다. 상세에서 스트로크를 읽는 경로는 확인되지 않았습니다.',
+    proposal: '운동 중 화면과 기록 상세 모두 m와 /100m를 사용합니다. 스트로크 수는 실제 표본이 있을 때만 표시합니다.',
+    policy: '거리 표본이 없어도 별도로 받은 스트로크 수는 기록할 수 있습니다. 미수신 예시는 두 표본이 모두 없는 경우입니다.'
+  },
+  ski: {
+    name: '스키', elapsed: '42:36', heart: 124, kcal: 305,
+    title: '거리', value: '7.6 km', source: 'HealthKit 운동 통계',
+    detail: ['평균 심박','124 bpm'],
+    observed: '스키·휠체어 거리 유형은 Watch 복구 코드에 있지만 실시간 거리 분기와 iPhone 운동 요약에서는 읽지 않습니다.',
+    proposal: '운동 종류에 해당하는 거리만 찾아 진행·복구·운동 상세에 같은 기준으로 표시합니다.',
+    policy: '이 화면은 스키 예시입니다. 휠체어 운동은 휠체어 거리·밀기 횟수를 각자의 단위로 검증합니다.'
+  }
+};
+const states = {estimated:'자동 추정', missing:'미수신', received:'수신됨', entered:'수동 입력', pending:'동기화 중'};
+const assumedStepsPerFloor = 16;
+let current = 'machine';
+let state = 'estimated';
+let editing = '';
+let localFloors = null;
+let dirty = false;
+const watchHeader = () => '<div class="time">09:41</div>';
+const cell = ([label,value]) => `<div class="w-cell"><strong>${value}</strong><span>${label}</span></div>`;
+const pair = (items) => `<div class="metric-pair${items.length === 1 ? ' single' : ''}">${items.map(cell).join('')}</div>`;
+const row = (label, value, empty = false) =>
+  `<div class="phone-row"><span>${label}</span><strong class="${empty ? 'empty' : ''}">${value}</strong></div>`;
+
+function selectedButton(label, selected, attribute, value) {
+  return `<button type="button" class="choice" ${attribute}="${value}" aria-pressed="${selected}">${label}</button>`;
+}
+
+function editor(place) {
+  const isWatch = place === 'watch';
+  const initial = state === 'entered' && localFloors !== null ? localFloors : '';
+  return `<form data-editor="${place}">
+    <div class="${isWatch ? 'watch-input' : 'phone-edit'}">
+      <label for="${place}-floors">계기판 층수</label>
+      <input id="${place}-floors" name="floors" type="text" inputmode="numeric" maxlength="4" value="${initial}" aria-describedby="${place}-error">
+      <span>층</span>
+    </div>
+    <p class="input-note" id="${place}-error" role="alert" hidden>1~9,999층을 입력해 주세요.</p>
+    <button class="${isWatch ? 'watch-action primary' : 'phone-action'}" type="submit">층수 저장</button>
+    <button class="${isWatch ? 'watch-action secondary' : 'phone-action'}" type="button" data-action="cancel">취소</button>
+  </form>`;
+}
+
+function render() {
+  const view = studies[current];
+  const receiving = state === 'received';
+  const pending = state === 'pending';
+  const entered = state === 'entered' || pending;
+  const stepEstimateActive = state === 'estimated';
+  const stepCount = Number(byId('step-count').value);
+  const hasEstimate = stepEstimateActive && stepCount > 0;
+  const completedFloors = Math.floor(stepCount / assumedStepsPerFloor);
+  const estimatedValue = completedFloors > 0 ? `약 ${completedFloors.toLocaleString('ko-KR')}층` : '1층 미만';
+  const phoneHasValue = receiving || state === 'entered' || hasEstimate;
+  const watchHasValue = receiving || entered || hasEstimate;
+  const manualValue = localFloors === null ? '84층' : `${localFloors.toLocaleString('ko-KR')}층`;
+  const value = receiving ? view.value : entered ? manualValue : hasEstimate ? estimatedValue : '—';
+  const metricTitle = hasEstimate ? '추정 층수' : view.title;
+  const valueSource = receiving ? view.source : entered ? '기구 계기판 직접 입력' : 'Watch 걸음 추정 · 16칸/층 가정';
+  const editLabel = entered || hasEstimate ? '층수 수정' : '층수 입력';
+  const liveMetrics = [];
+  if (view.extra && (receiving || current === 'machine' || current === 'treadmill')) liveMetrics.push(view.extra);
+  if (current !== 'elliptical' || receiving) {
+    const liveValue = receiving ? view.value : hasEstimate ? estimatedValue : stepEstimateActive ? '걸음 감지 중' : '미수신';
+    liveMetrics.unshift([metricTitle, liveValue]);
+  }
+
+  byId('cases').innerHTML = Object.entries(studies).map(([key, data]) =>
+    selectedButton(data.name, key === current, 'data-case', key)).join('');
+  const choices = view.manual ? Object.keys(states) : ['missing','received'];
+  byId('states').innerHTML = choices.map(key =>
+    selectedButton(states[key], key === state, 'data-state', key)).join('');
+  byId('step-example').hidden = !stepEstimateActive;
+  byId('observed').textContent = view.observed;
+  byId('proposal').textContent = view.proposal;
+  byId('policy').textContent = view.policy;
+
+  byId('live').innerHTML = `${watchHeader()}<div class="activity">${view.name}</div>
+    <div class="elapsed">${view.elapsed}</div>
+    ${liveMetrics.length ? pair(liveMetrics) : ''}
+    ${hasEstimate ? '<div class="watch-note">Watch 걸음 기준 · 16칸/층 가정</div>' : ''}
+    <div class="zone"><b>♥ ${view.heart} bpm</b><span>존 3</span></div>
+    <div class="zone-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="watch-note">${view.kcal} kcal</div>`;
+
+  byId('finish').innerHTML = `${watchHeader()}<h3 class="watch-title">${editing === 'watch' ? '층수 입력' : '운동 요약'}</h3>
+    ${editing === 'watch' ? editor('watch') : `
+    <div class="activity">${view.name}</div><div class="elapsed">${view.elapsed}</div>
+    ${pair([[metricTitle,watchHasValue ? value : '미기록'],['평균 심박',`${view.heart} bpm`]])}
+    ${entered || hasEstimate ? `<p class="watch-note">${valueSource}</p>` : ''}
+    ${view.manual && !receiving ? `<button class="watch-action" data-action="watch">${editLabel}</button>` : ''}
+    ${pending ? '<p class="watch-note" role="status">iPhone에 전송 중</p>' : ''}`}`;
+
+  const detail = view.detail && (receiving || ['machine','elliptical','ski'].includes(current)) ? row(...view.detail) : '';
+  byId('phone').innerHTML = `<div class="time">09:41</div>
+    <p class="eyebrow">운동 상세 · 12월 12일</p><h3>${view.name}</h3>
+    <div class="phone-summary"><span>${view.elapsed}</span><span>${view.kcal} kcal</span><span>평균 ${view.heart} bpm</span></div>
+    <div class="phone-card">
+      <h4>유산소 지표</h4>
+      ${row(metricTitle, phoneHasValue ? value : pending ? '동기화 중' : '기록 없음', !phoneHasValue)}
+      ${phoneHasValue ? `<p class="phone-foot">${valueSource}</p>` : ''}
+      ${detail}
+      ${editing === 'phone' ? editor('phone') :
+        view.manual && !receiving && !pending ? `<button class="phone-action" data-action="phone">${editLabel}</button>` : ''}
+    </div>
+    ${pending ? '<p class="phone-foot" role="status">Watch에서 입력한 층수를 기다리고 있어요.</p>' : ''}
+    ${dirty && entered && !pending ? '<p class="phone-foot" role="status">층수를 저장했어요.</p>' : ''}`;
+}
+
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  if (button.dataset.case) {
+    current = button.dataset.case;
+    state = current === 'machine' ? 'estimated' : 'missing';
+    editing = '';
+    localFloors = null;
+    dirty = false;
+    render();
+    document.querySelector(`[data-case="${current}"]`).focus();
+  } else if (button.dataset.state) {
+    state = button.dataset.state;
+    if (state === 'entered' && localFloors === null) localFloors = 84;
+    editing = '';
+    dirty = false;
+    render();
+    document.querySelector(`[data-state="${state}"]`).focus();
+  } else if (button.dataset.action === 'cancel') {
+    const place = editing;
+    editing = '';
+    render();
+    document.querySelector(`[data-action="${place}"]`)?.focus();
+  } else if (button.dataset.action) {
+    editing = button.dataset.action;
+    render();
+    byId(`${editing}-floors`).focus();
+  }
+});
+
+document.addEventListener('submit', (event) => {
+  const place = event.target.dataset.editor;
+  if (!place) return;
+  event.preventDefault();
+  const input = byId(`${place}-floors`);
+  const number = input.value.trim();
+  if (!/^[0-9]{1,4}$/.test(number) || Number(number) < 1) {
+    byId(`${place}-error`).hidden = false;
+    input.setAttribute('aria-invalid','true');
+    input.focus();
+    return;
+  }
+  localFloors = Number(number);
+  state = place === 'watch' ? 'pending' : 'entered';
+  editing = '';
+  dirty = true;
+  render();
+  document.querySelector(`[data-state="${state}"]`).focus();
+});
+
+byId('watch-size').addEventListener('change', (event) => { document.body.dataset.watch = event.target.value; });
+byId('text-size').addEventListener('change', (event) => { document.body.dataset.type = event.target.value; });
+byId('step-count').addEventListener('change', render);
+render();
+</script>
+</body>
+</html>

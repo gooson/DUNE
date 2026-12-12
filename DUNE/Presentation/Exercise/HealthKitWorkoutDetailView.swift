@@ -93,7 +93,10 @@ struct HealthKitWorkoutDetailView: View {
                         duration: workout.duration, pace: workout.averagePace, speed: workout.averageSpeed,
                         elevation: (record?.treadmillIncline ?? workout.treadmillIncline) == nil
                             ? workout.elevationAscended : nil,
-                        floors: record?.floorsAscended ?? workout.flightsClimbed,
+                        floors: workout.activityType == .stairClimbing
+                            ? StairMachineFloorCount.validMeasurement(workout.flightsClimbed) ?? record?.floorsAscended
+                            : record?.floorsAscended ?? workout.flightsClimbed,
+                        isStairMachine: workout.activityType == .stairClimbing,
                         heartRateAverage: viewModel.heartRateAverage(for: workout),
                         heartRateSamples: viewModel.heartRateSummary?.samples ?? [], route: cardioRoute, viewportWidth: width
                     ) {
