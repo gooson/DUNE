@@ -33,12 +33,6 @@ struct TodayEnergyChart: View {
     let samples: [HRVSample]
     let example: TodayEnergyExample?
 
-    private var ticks: [Date] {
-        let all = [window.interval.start, window.midnight, window.interval.end]
-        guard window.interval.end.timeIntervalSince(window.midnight) < 2 * 3600 else { return all }
-        return [window.interval.start, window.midnight]
-    }
-
     var body: some View {
         Chart {
             if let period {
@@ -100,7 +94,7 @@ struct TodayEnergyChart: View {
             if example != nil { AxisMarks(values: [0, 50, 100]) }
         }
         .chartXAxis {
-            AxisMarks(values: ticks) { value in
+            AxisMarks(values: [window.midnight]) { value in
                 AxisTick()
                 AxisValueLabel {
                     if let date = value.as(Date.self) {

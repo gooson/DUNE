@@ -55,10 +55,15 @@ struct TodayEnergyExample {
                                             type: "Walking", activityType: .walking, duration: 600,
                                             calories: nil, distance: nil, date: eveningStart,
                                             endedAt: eveningStart.addingTimeInterval(600))
+        let crossingStart = window.interval.start.addingTimeInterval(-10 * 60)
+        let crossingWorkout = WorkoutSummary(id: "D1600000-0000-4000-8000-000000000052",
+                                             type: "Running", activityType: .running, duration: 1_200,
+                                             calories: nil, distance: nil, date: crossingStart,
+                                             endedAt: crossingStart.addingTimeInterval(1_200))
         return Self(
             points: points.filter { window.contains(start: $0.date, end: $0.date) },
             samples: [HRVSample(value: 44, date: morning)],
-            eveningWorkouts: [eveningWorkout],
+            eveningWorkouts: [crossingWorkout, eveningWorkout],
             gap: partial ? DateInterval(start: gapStart, end: gapEnd) : nil
         )
         #else

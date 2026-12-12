@@ -110,6 +110,8 @@ struct TodayEnergyView: View {
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var selectedID: TodayEnergyWindow.Period.ID?
+    @State private var showsInputs = false
+    @State private var inputSnapshot: TodayEnergyInputStatusView?
     @State private var samples: [HRVSample] = []
     @State private var signalStatus: SignalStatus = .loading
     @State private var eveningHealth = WorkoutCalendarActualsModel()
@@ -126,7 +128,8 @@ struct TodayEnergyView: View {
         self.localDataPartial = localDataPartial
         self.canReadHealth = canReadHealth
         self.calendar = calendar
-        let start = window.interval.start
+        // Fetch previous-day starts so a workout underway at the left edge can still appear.
+        let start = calendar.startOfDay(for: window.interval.start)
         let end = window.midnight
         _eveningLocal = Query(filter: #Predicate<ExerciseRecord> { $0.date >= start && $0.date < end })
     }
@@ -162,7 +165,7 @@ struct TodayEnergyView: View {
     }
 
     private var eveningInterval: DateInterval {
-        DateInterval(start: window.interval.start, end: window.midnight)
+        DateInterval(start: calendar.startOfDay(for: window.interval.start), end: window.midnight)
     }
 
     private var eveningTimeline: TodayTimeline {
@@ -175,10 +178,27 @@ struct TodayEnergyView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.lg) {
-                Text(window.midnight, format: .dateTime.year().month(.wide).day().weekday(.wide))
-                    .font(.title2.bold())
-                    .accessibilityAddTraits(.isHeader)
-                    .accessibilityIdentifier("today-energy-detail")
+                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                    Text(window.midnight, format: .dateTime.year().month(.wide).day().weekday(.wide))
+                        .font(.title2.bold())
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityIdentifier("today-energy-detail")
+                    Button {
+                        openInputs()
+                    } label: {
+                        HStack(spacing: DS.Spacing.xs) {
+                            Text("Input Status")
+                            Image(systemName: "chevron.forward")
+                                .font(.caption.weight(.semibold))
+                                .accessibilityHidden(true)
+                        }
+                        .font(.subheadline.weight(.semibold))
+                        .frame(minHeight: 44, alignment: .leading)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("today-energy-inputs")
+                }
                 HeroCard(tintColor: .accentColor) {
                     VStack(alignment: .leading, spacing: DS.Spacing.md) {
                         TodayEnergyReadout(point: example?.latest)
@@ -194,6 +214,9 @@ struct TodayEnergyView: View {
         .background { DetailWaveBackground() }
         .englishNavigationTitle("Energy Balance")
         .navigationBarTitleDisplayMode(.inline)
+        .navigationDestination(isPresented: $showsInputs) {
+            if let inputSnapshot { inputSnapshot }
+        }
         .task(id: SignalRequest(day: window.midnight, canReadHealth: canReadHealth)) { await loadSignals() }
         .task(id: SignalRequest(day: window.midnight, canReadHealth: canReadHealth)) {
             #if DEBUG
@@ -210,7 +233,7 @@ struct TodayEnergyView: View {
             Text(example == nil ? "Recorded Timeline" : "Energy Timeline")
                 .font(.headline)
                 .accessibilityAddTraits(.isHeader)
-            dateRange(window.interval)
+            Self.dateRange(window.interval)
             if example == nil {
                 Text("Explore the records available for this day.")
                     .font(.caption)
@@ -257,7 +280,7 @@ struct TodayEnergyView: View {
                         .font(.headline)
                         .accessibilityAddTraits(.isHeader)
                         .accessibilityIdentifier("today-energy-selection")
-                    dateRange(period.interval)
+                    Self.dateRange(period.interval)
                     if example?.showsGap(in: period.interval) == true {
                         Text("Estimate Gap")
                             .foregroundStyle(.secondary)
@@ -274,156 +297,44 @@ struct TodayEnergyView: View {
                             Text("No Records in This Period").foregroundStyle(.secondary)
                         }
                     }
-                    ForEach(matching) { record in sourceLink(record.row) }
-                    if let sample { signalLink(sample) }
+                    ForEach(matching) { record in links.sourceLink(record.row) }
+                    if let sample { links.signalLink(sample) }
                     if example != nil, !matching.isEmpty || sample != nil {
                         Text("Records and example estimates share a timeline.")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
                 }
-                NavigationLink {
-                    inputs
-                } label: {
-                    rowLabel {
-                        Text("Input Status").font(.subheadline.weight(.semibold))
-                    }
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("today-energy-inputs")
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 
-    private var inputs: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: DS.Spacing.md) {
-                Text("Input Status")
-                    .font(.title2.bold())
-                    .accessibilityAddTraits(.isHeader)
-                    .accessibilityIdentifier("today-energy-input-detail")
-                if recordsAreLoading {
-                    Label("Loading Health Records", systemImage: "clock")
-                } else if recordsArePartial {
-                    Label("Some Records Are Unavailable", systemImage: "exclamationmark.circle")
-                }
-                StandardCard {
-                    VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                        Text("Sleep").font(.headline)
-                        ForEach(observations.filter(\.isSleep)) { sourceLink($0.row) }
-                        ForEach(timeline.untimed.filter { if case .sleepTotal = $0.record { true } else { false } }) {
-                            sourceLink($0)
-                        }
-                        if !observations.contains(where: \.isSleep)
-                            && !timeline.untimed.contains(where: { if case .sleepTotal = $0.record { true } else { false } }) {
-                            Text("No Sleep Records").foregroundStyle(.secondary)
-                        }
-                        Divider()
-                        Text("Workout").font(.headline)
-                        ForEach(observations.filter { !$0.isSleep }) { sourceLink($0.row) }
-                        if !observations.contains(where: { !$0.isSleep }) {
-                            Text("No Workout Records").foregroundStyle(.secondary)
-                        }
-                        Divider()
-                        Text("HRV").font(.headline)
-                        if let last = samples.max(by: { $0.date < $1.date }) {
-                            signalLink(last)
-                        } else if signalStatus == .loaded {
-                            Text("No HRV Records").foregroundStyle(.secondary)
-                        }
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                }
-            }
-            .padding(DS.Spacing.lg)
-            .frame(maxWidth: DS.Layout.rootContentMaxWidth)
-            .frame(maxWidth: .infinity)
-        }
-        .background { DetailWaveBackground() }
-        .englishNavigationTitle("Input Status")
-        .navigationBarTitleDisplayMode(.inline)
+    private func openInputs() {
+        // Resolve SwiftData-backed rows before pushing. The destination has no query dependency.
+        let current = observations
+        inputSnapshot = TodayEnergyInputStatusView(
+            sleep: current.filter(\.isSleep).map(\.row) + sleepTotals,
+            workouts: current.filter { !$0.isSleep }.map(\.row),
+            signal: samples.max { $0.date < $1.date },
+            showsLoading: recordsAreLoading, showsPartial: recordsArePartial,
+            showsMissingSignal: signalStatus == .loaded, links: links
+        )
+        showsInputs = true
     }
 
-    private func sourceLink(_ row: TodayTimeline.Row) -> some View {
-        NavigationLink {
-            TodayTimelineRecordView(row: row, healthStatus: healthStatus)
-        } label: {
-            rowLabel {
-                VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
-                    switch row.record {
-                    case .sleep(let sleep):
-                        Text("Sleep Record")
-                        dateRange(DateInterval(start: sleep.start, end: sleep.end))
-                    case .sleepTotal:
-                        Text("Daily Sleep Total")
-                    case .workout(let workout, _):
-                        Text(workout.displayName)
-                        if let end = workout.workout?.endedAt, end > workout.date {
-                            dateRange(DateInterval(start: workout.date, end: end))
-                        } else {
-                            Text(workout.date, format: .dateTime.hour().minute())
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                    case .habit, .plan:
-                        EmptyView()
-                    }
-                }
-                .accessibilityElement(children: .combine)
-            }
+    private var sleepTotals: [TodayTimeline.Row] {
+        timeline.untimed.filter { row in
+            if case .sleepTotal = row.record { return true }
+            return false
         }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("today-energy-record-" + row.id)
     }
 
-    private func signalLink(_ sample: HRVSample) -> some View {
-        NavigationLink {
-            ScrollView {
-                StandardCard {
-                    VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                        LabeledContent("HRV") {
-                            Text(Int(sample.value.rounded()).formattedWithSeparator + " ms")
-                        }
-                        Text(sample.date, format: .dateTime.month(.abbreviated).day().hour().minute())
-                        Text(example == nil ? "Apple Health" : "Example Record").foregroundStyle(.secondary)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                .padding(DS.Spacing.lg)
-                .frame(maxWidth: DS.Layout.rootContentMaxWidth)
-                .frame(maxWidth: .infinity)
-            }
-            .background { DetailWaveBackground() }
-            .englishNavigationTitle("HRV")
-            .navigationBarTitleDisplayMode(.inline)
-        } label: {
-            rowLabel {
-                VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
-                    Text("HRV")
-                    Text(sample.date, format: .dateTime.hour().minute())
-                        .foregroundStyle(.secondary)
-                        .font(.caption)
-                }
-            }
-        }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("today-energy-record-hrv")
+    private var links: TodayEnergyRecordLinks {
+        TodayEnergyRecordLinks(healthStatus: healthStatus, showsExample: example != nil)
     }
 
-    private func rowLabel<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
-        HStack {
-            content()
-            Spacer(minLength: DS.Spacing.xs)
-            Image(systemName: "chevron.forward")
-                .font(.caption.weight(.semibold))
-                .accessibilityHidden(true)
-        }
-        .frame(minHeight: 44)
-        .contentShape(Rectangle())
-    }
-
-    private func dateRange(_ interval: DateInterval) -> some View {
+    fileprivate static func dateRange(_ interval: DateInterval) -> some View {
         HStack(spacing: DS.Spacing.xs) {
             Text(interval.start, format: .dateTime.month(.abbreviated).day().hour().minute())
             Text(verbatim: "–")
@@ -466,6 +377,145 @@ struct TodayEnergyView: View {
             guard !Task.isCancelled else { return }
             signalStatus = .unavailable
         }
+    }
+}
+
+private struct TodayEnergyInputStatusView: View {
+    let sleep: [TodayTimeline.Row]
+    let workouts: [TodayTimeline.Row]
+    let signal: HRVSample?
+    let showsLoading: Bool
+    let showsPartial: Bool
+    let showsMissingSignal: Bool
+    let links: TodayEnergyRecordLinks
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: DS.Spacing.md) {
+                Text("Input Status")
+                    .font(.title2.bold())
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("today-energy-input-detail")
+
+                if showsLoading {
+                    Label("Loading Health Records", systemImage: "clock")
+                } else if showsPartial {
+                    Label("Some Records Are Unavailable", systemImage: "exclamationmark.circle")
+                }
+                StandardCard {
+                    VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                        Text("Sleep").font(.headline)
+                        ForEach(sleep) { links.sourceLink($0) }
+                        if sleep.isEmpty && !showsLoading {
+                            Text("No Sleep Records").foregroundStyle(.secondary)
+                        }
+                        Divider()
+                        Text("Workout").font(.headline)
+                        ForEach(workouts) { links.sourceLink($0) }
+                        if workouts.isEmpty && !showsLoading {
+                            Text("No Workout Records").foregroundStyle(.secondary)
+                        }
+                        Divider()
+                        Text("HRV").font(.headline)
+                        if let signal {
+                            links.signalLink(signal)
+                        } else if showsMissingSignal {
+                            Text("No HRV Records").foregroundStyle(.secondary)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+            .padding(DS.Spacing.lg)
+            .frame(maxWidth: DS.Layout.rootContentMaxWidth)
+            .frame(maxWidth: .infinity)
+        }
+        .background { DetailWaveBackground() }
+        .englishNavigationTitle("Input Status")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+private struct TodayEnergyRecordLinks {
+    let healthStatus: TodayTimelineHealth.Status
+    let showsExample: Bool
+
+    func sourceLink(_ row: TodayTimeline.Row) -> some View {
+        NavigationLink {
+            TodayTimelineRecordView(row: row, healthStatus: healthStatus)
+        } label: {
+            rowLabel {
+                VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                    switch row.record {
+                    case .sleep(let sleep):
+                        Text("Sleep Record")
+                        TodayEnergyView.dateRange(DateInterval(start: sleep.start, end: sleep.end))
+                    case .sleepTotal:
+                        Text("Daily Sleep Total")
+                    case .workout(let workout, _):
+                        Text(workout.displayName)
+                        if let end = workout.workout?.endedAt, end > workout.date {
+                            TodayEnergyView.dateRange(DateInterval(start: workout.date, end: end))
+                        } else {
+                            Text(workout.date, format: .dateTime.hour().minute())
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    case .habit, .plan:
+                        EmptyView()
+                    }
+                }
+                .accessibilityElement(children: .combine)
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("today-energy-record-" + row.id)
+    }
+
+    func signalLink(_ sample: HRVSample) -> some View {
+        NavigationLink {
+            ScrollView {
+                StandardCard {
+                    VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                        LabeledContent("HRV") {
+                            Text(Int(sample.value.rounded()).formattedWithSeparator + " ms")
+                        }
+                        Text(sample.date, format: .dateTime.month(.abbreviated).day().hour().minute())
+                        Text(showsExample ? "Example Record" : "Apple Health").foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .padding(DS.Spacing.lg)
+                .frame(maxWidth: DS.Layout.rootContentMaxWidth)
+                .frame(maxWidth: .infinity)
+            }
+            .background { DetailWaveBackground() }
+            .englishNavigationTitle("HRV")
+            .navigationBarTitleDisplayMode(.inline)
+        } label: {
+            rowLabel {
+                VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                    Text("HRV")
+                    Text(sample.date, format: .dateTime.hour().minute())
+                        .foregroundStyle(.secondary)
+                        .font(.caption)
+                }
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("today-energy-record-hrv")
+    }
+
+    private func rowLabel<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+        HStack {
+            content()
+            Spacer(minLength: DS.Spacing.xs)
+            Image(systemName: "chevron.forward")
+                .font(.caption.weight(.semibold))
+                .accessibilityHidden(true)
+        }
+        .frame(minHeight: 44)
+        .contentShape(Rectangle())
     }
 }
 

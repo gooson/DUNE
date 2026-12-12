@@ -60,12 +60,14 @@ final class TodayEnergyUITests: SeededUITestBaseCase {
         XCTAssertTrue(selection.waitForExistence(timeout: 5))
         XCTAssertTrue(selection.label.localizedCaseInsensitiveContains("afternoon"),
                       "The fixture's 14:00 clock should select the afternoon interval")
-        capture("T29-Today-energy-afternoon")
+        capture("T27-Today-energy-afternoon")
 
         tap("today-energy-period-night")
         XCTAssertTrue(selection.label.localizedCaseInsensitiveContains("night"))
         let evening = app.buttons["today-energy-record-workout-health-D1600000-0000-4000-8000-000000000051"].firstMatch
         XCTAssertTrue(evening.waitForExistence(timeout: 8), "The previous-evening workout is available in Night")
+        let crossing = app.buttons["today-energy-record-workout-health-D1600000-0000-4000-8000-000000000052"].firstMatch
+        XCTAssertTrue(crossing.waitForExistence(timeout: 8), "A workout crossing the opening boundary is available in Night")
         tap("today-energy-period-morning")
         XCTAssertTrue(selection.label.localizedCaseInsensitiveContains("morning"))
         XCTAssertFalse(app.buttons["today-energy-period-evening"].firstMatch.exists,
@@ -75,7 +77,7 @@ final class TodayEnergyUITests: SeededUITestBaseCase {
 
         tap("today-energy-inputs")
         XCTAssertTrue(element("today-energy-input-detail").waitForExistence(timeout: 8))
-        capture("T30-Today-energy-all-inputs")
+        capture("T28-Today-energy-all-inputs")
         let sleep = app.buttons.matching(
             NSPredicate(format: "identifier BEGINSWITH %@", "today-energy-record-sleep-")
         ).firstMatch
@@ -83,7 +85,7 @@ final class TodayEnergyUITests: SeededUITestBaseCase {
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(sleep.identifier, maxSwipes: 8))
         sleep.auditTap()
         XCTAssertTrue(app.navigationBars["Sleep Record"].waitForExistence(timeout: 8))
-        capture("T30-Today-energy-sleep-record")
+        capture("T25-Today-energy-sleep-record")
 
         back()
         XCTAssertTrue(element("today-energy-input-detail").waitForExistence(timeout: 8))
@@ -91,7 +93,7 @@ final class TodayEnergyUITests: SeededUITestBaseCase {
         XCTAssertTrue(element("today-energy-detail").waitForExistence(timeout: 8))
         XCTAssertTrue(selection.label.localizedCaseInsensitiveContains("afternoon"),
                       "Opening a source must preserve the chosen interval")
-        capture("T29-Today-energy-after-source-back")
+        capture("T27-Today-energy-after-source-back")
         back()
         XCTAssertTrue(element("today-energy-open").waitForExistence(timeout: 8))
     }
@@ -116,10 +118,10 @@ final class TodayEnergyUITests: SeededUITestBaseCase {
         XCTAssertTrue(gap.waitForExistence(timeout: 8),
                       "The missing 12:00–14:00 interval must be identified")
         XCTAssertTrue(gap.label.localizedCaseInsensitiveContains("Estimate Gap"))
-        capture("T29-Today-energy-partial-interval")
+        capture("T27-Today-energy-partial-interval")
         tap("today-energy-inputs")
         XCTAssertTrue(element("today-energy-input-detail").waitForExistence(timeout: 8))
-        capture("T30-Today-energy-partial-inputs")
+        capture("T28-Today-energy-partial-inputs")
     }
     func testNoEstimateStillShowsRecordedTimeline() {
         var configuration = launchConfiguration
@@ -129,7 +131,7 @@ final class TodayEnergyUITests: SeededUITestBaseCase {
         XCTAssertTrue(element("today-energy-unavailable").waitForExistence(timeout: 8))
         XCTAssertFalse(element("today-energy-estimate").exists)
         XCTAssertTrue(element("today-energy-chart").waitForExistence(timeout: 8))
-        capture("T29-Today-energy-records-without-estimate")
+        capture("T27-Today-energy-records-without-estimate")
     }
 
 }
