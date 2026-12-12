@@ -494,6 +494,7 @@ final class TodayDateHistoryUITests: SeededUITestBaseCase {
 
     func testHistoricalFullDayOpensDatedConditionAndReturnsToToday() {
         navigateToDashboard()
+        dismissIconConfirmation()
         assertTodayNavigation(dateValue: "Today")
         captureDateState("TodayDate-navigation-today-red-breath-dark")
         let yesterday = localDay(1)

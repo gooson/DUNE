@@ -98,7 +98,9 @@ final class TodaySettingsRegressionTests: SeededUITestBaseCase {
         captureNavigationScrollState("Today manual return settled")
 
         for _ in 0..<3 {
-            let start = scrollView.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35))
+            // The centered debug-only refresh button can receive short touches at this height.
+            let start = scrollView.coordinate(withNormalizedOffset: CGVector(dx: 0.25, dy: 0.35))
+            XCTAssertFalse(refreshTrigger.frame.contains(start.screenPoint))
             start.press(
                 forDuration: 0.05,
                 thenDragTo: start.withOffset(CGVector(dx: 0, dy: 24)),
