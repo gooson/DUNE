@@ -182,9 +182,9 @@ final class ActivityFlowUITests: SeededUITestBaseCase {
     }
 
     func testReadinessEvidenceStatesCapturePartialAndEmpty() {
-        for (scenario, state, source) in [
-            (LaunchScenario.fatigueRegression, "partial", "Recovery"),
-            (LaunchScenario.empty, "none", nil)
+        for (scenario, state, expectsWorkoutRecord) in [
+            (LaunchScenario.fatigueRegression, "partial", false),
+            (LaunchScenario.empty, "none", true)
         ] {
             var configuration = launchConfiguration
             configuration.scenario = scenario
@@ -199,15 +199,32 @@ final class ActivityFlowUITests: SeededUITestBaseCase {
             XCTAssertTrue(hero.exists)
             XCTAssertFalse(hero.isEnabled, "A score without sufficient measured inputs must not open detail")
             XCTAssertFalse(element("activity-hero-components").exists)
-            if let source {
-                XCTAssertTrue(evidence.label.contains("Available Data"),
-                              "The partial state should name the records that are present")
-                XCTAssertTrue(evidence.label.contains(source))
-            } else {
-                XCTAssertTrue(evidence.label.contains("Need More Data"))
-            }
+            XCTAssertTrue(evidence.label.contains("Heart rate records are needed"),
+                          "The missing baseline should state the next data requirement")
+            XCTAssertEqual(evidence.label.contains("A workout record is needed"), expectsWorkoutRecord,
+                           "The empty state needs a workout record; the partial state already has one")
             addScreenshotAttachment(named: "A01-readiness-evidence-\(state)")
         }
+    }
+
+    func testReadinessMissingRecordsOffersAppleHealthConnection() {
+        var configuration = launchConfiguration
+        configuration.scenario = .empty
+        configuration.additionalArguments += ["--ui-workout-health-offer"]
+        if let languages = configuration.additionalArguments.firstIndex(of: "-AppleLanguages") {
+            configuration.additionalArguments[languages + 1] = "(en)"
+        }
+        launchApp(with: configuration)
+        navigateToActivity()
+
+        let evidence = waitForElement("activity-readiness-evidence-state", timeout: 15)
+        XCTAssertTrue(evidence.label.contains("Connect Apple Health"))
+        let connect = app.buttons["health-data-connect"].firstMatch
+        XCTAssertTrue(connect.waitForExistence(timeout: 5) && connect.isEnabled)
+        addScreenshotAttachment(named: "A01-readiness-Apple-Health-action")
+        connect.tap()
+        XCTAssertTrue(connect.waitForNonExistence(timeout: 5),
+                      "The readiness action should leave after the simulated request completes")
     }
 
     func testPersonalRecordsHeaderTrailingEdgeOpensDetail() {

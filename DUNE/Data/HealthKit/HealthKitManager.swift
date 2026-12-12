@@ -77,16 +77,28 @@ actor HealthKitManager: HealthKitManaging {
         HKHealthStore.isHealthDataAvailable()
     }
 
+    private let standardShareTypes: Set<HKSampleType> = [
+        HKQuantityType(.activeEnergyBurned),
+        HKQuantityType(.distanceWalkingRunning),
+        HKQuantityType.workoutType(),
+        HKSeriesType.workoutRoute(),
+        HKCategoryType(.mindfulSession),
+    ]
+
+    private var standardReadTypes: Set<HKObjectType> {
+        readTypes.union([HKObjectType.workoutType()])
+    }
+
     func requestAuthorization() async throws {
-        try await requestAuthorization(
-            toShare: [
-                HKQuantityType(.activeEnergyBurned),
-                HKQuantityType(.distanceWalkingRunning),
-                HKQuantityType.workoutType(),
-                HKSeriesType.workoutRoute(),
-                HKCategoryType(.mindfulSession),
-            ]
-        )
+        try await requestAuthorization(toShare: standardShareTypes)
+    }
+
+    func needsAuthorizationRequest() async throws -> Bool {
+        guard isAvailable else { return false }
+        return try await store.statusForAuthorizationRequest(
+            toShare: standardShareTypes,
+            read: standardReadTypes
+        ) == .shouldRequest
     }
 
     func requestBodyCompositionWriteAuthorization() async throws {
@@ -107,7 +119,7 @@ actor HealthKitManager: HealthKitManaging {
         do {
             try await store.requestAuthorization(
                 toShare: shareTypes,
-                read: readTypes.union([HKObjectType.workoutType()])
+                read: standardReadTypes
             )
             _ = await refreshLimitedReadAccessWindow()
             logger.info("HealthKit authorization requested successfully")

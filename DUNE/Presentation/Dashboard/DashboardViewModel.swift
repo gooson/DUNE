@@ -225,10 +225,12 @@ final class DashboardViewModel {
 
     func shouldShowSkeleton(
         canLoadHealthKitData: Bool,
-        hasFailedHealthKitAuthorization: Bool
+        hasFailedHealthKitAuthorization: Bool,
+        awaitsHealthKitAuthorization: Bool = true
     ) -> Bool {
-        guard hasLoadedOnce || hasFailedHealthKitAuthorization else { return true }
-        let isAwaitingAuthorization = !canLoadHealthKitData
+        let isUsingDeferredContent = !awaitsHealthKitAuthorization && !canLoadHealthKitData
+        guard hasLoadedOnce || hasFailedHealthKitAuthorization || isUsingDeferredContent else { return true }
+        let isAwaitingAuthorization = awaitsHealthKitAuthorization && !canLoadHealthKitData
             && !hasFailedHealthKitAuthorization
             && !isMirroredReadOnlyMode
         return isAwaitingAuthorization || (isLoading && sortedMetrics.isEmpty)

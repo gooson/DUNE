@@ -31,6 +31,7 @@ final class ActivityViewModel {
     var trainingReadiness: TrainingReadiness?
     private(set) var readinessEvidenceState: ReadinessEvidenceState = .none
     private(set) var readinessAvailableSources: [String] = []
+    private(set) var readinessRecordProgress: CalculateTrainingReadinessUseCase.RecordProgress?
     private(set) var readinessHistory: [WeeklyHeroTrendPoint] = []
     private(set) var readinessSleepAvailable = false
     private(set) var readinessRecoveryAvailable = false
@@ -881,6 +882,9 @@ final class ActivityViewModel {
             fatigueStates: fatigueStates
         )
         trainingReadiness = readinessUseCase.execute(input: readinessInput)
+        readinessRecordProgress = trainingReadiness == nil && readinessResult.isConclusive && sleepOutcome.isConclusive
+            ? CalculateTrainingReadinessUseCase().recordProgress(input: readinessInput)
+            : nil
         let hasValidHRV = readinessResult.hrvSamples.contains { $0.value > 0 && $0.value <= 500 && $0.value.isFinite }
         let hasValidRHR = readinessResult.restingHeartRate.map { (20...300).contains($0.value) && $0.value.isFinite } ?? false
         let hasValidSleep = readinessSleep.map { $0.totalSleepMinutes > 0 && $0.totalSleepMinutes <= 1440 } ?? false

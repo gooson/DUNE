@@ -94,6 +94,7 @@ struct ActivityView: View {
         case template(WorkoutTemplate)
     }
 
+    @Environment(\.requestWorkoutHealthAccess) private var requestWorkoutHealthAccess
     @State private var viewModel: ActivityViewModel
     @State private var weeklyPlanStore = WeeklyWorkoutPlanStore.shared
     @State private var completionCoordinator = WorkoutPlanCompletionCoordinator.shared
@@ -509,6 +510,57 @@ struct ActivityView: View {
         )
     }
 
+    private var readinessMissingRecords: some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+            if requestWorkoutHealthAccess != nil {
+                Text("Connect Apple Health to use heart and sleep records.")
+                    .font(.headline)
+            } else if let progress = viewModel.readinessRecordProgress {
+                if progress.needsHeartRateBaseline {
+                    Text("Heart rate records are needed for each baseline.")
+                        .font(.headline)
+                    readinessBaselineProgress("HRV", days: progress.hrvDays)
+                    readinessBaselineProgress("Resting Heart Rate", days: progress.restingHeartRateDays)
+                }
+                if progress.hrvDays >= CalculateTrainingReadinessUseCase.minimumBaselineDays,
+                   !progress.hasRecentHRV {
+                    Text("A recent HRV record is needed.")
+                }
+                if progress.restingHeartRateDays >= CalculateTrainingReadinessUseCase.minimumBaselineDays,
+                   !progress.hasRecentRestingHeartRate {
+                    Text("A recent resting heart rate record is needed.")
+                }
+                if !progress.hasRecentSleep {
+                    Text("One sleep record from the last seven days is needed.")
+                }
+                if !progress.hasWorkout {
+                    Text("A workout record is needed to estimate muscle recovery.")
+                }
+                if progress.hrvDays == 0, progress.restingHeartRateDays == 0, !progress.hasRecentSleep {
+                    Text("Check DUNE’s access in the Health app if you already have records.")
+                        .font(.footnote)
+                }
+            } else {
+                Text("Could not check readiness records. Pull to refresh.")
+                    .font(.headline)
+            }
+        }
+        .font(.subheadline)
+        .foregroundStyle(readinessInk.opacity(0.82))
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("activity-readiness-evidence-state")
+    }
+
+    private func readinessBaselineProgress(_ label: LocalizedStringKey, days: Int) -> some View {
+        let target = CalculateTrainingReadinessUseCase.minimumBaselineDays
+        let available = min(days, target)
+        return ProgressView(value: Double(available), total: Double(target)) {
+            Text(label)
+        } currentValueLabel: {
+            Text("\(available.formattedWithSeparator) / \(target.formattedWithSeparator) days")
+        }
+    }
+
     private var readinessEdition: ArtistThemeEdition? { ArtistThemeEdition.forTheme(theme) }
 
     private var themeReadinessPreview: some View {
@@ -569,25 +621,7 @@ struct ActivityView: View {
                         ProgressView()
                             .accessibilityLabel("Loading")
                     } else {
-                        if viewModel.readinessEvidenceState == .partial {
-                            VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                                Text("Readiness needs more records")
-                                Text("Available Data")
-                                    .font(.caption)
-                                ForEach(viewModel.readinessAvailableSources, id: \.self) { source in
-                                    Text(verbatim: source).font(.caption)
-                                }
-                            }
-                            .font(.headline)
-                            .foregroundStyle(readinessInk.opacity(0.74))
-                            .accessibilityElement(children: .combine)
-                            .accessibilityIdentifier("activity-readiness-evidence-state")
-                        } else {
-                            Text("Need More Data")
-                                .font(.headline)
-                                .foregroundStyle(readinessInk.opacity(0.74))
-                                .accessibilityIdentifier("activity-readiness-evidence-state")
-                        }
+                        readinessMissingRecords
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -597,6 +631,10 @@ struct ActivityView: View {
             .accessibilityHint("View Readiness Details")
             .buttonStyle(CardNavigationButtonStyle())
             .disabled(viewModel.trainingReadiness == nil)
+
+            if viewModel.trainingReadiness == nil, !viewModel.isLoading, let requestWorkoutHealthAccess {
+                AppleHealthConnectionButton(request: requestWorkoutHealthAccess)
+            }
 
             if let readiness = viewModel.trainingReadiness {
                 ReadinessHeroEvidenceView(

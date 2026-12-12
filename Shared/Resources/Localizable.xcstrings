@@ -379,6 +379,23 @@
         }
       }
     },
+    "%@ / %@ days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ / %2$@日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ / %2$@일"
+          }
+        }
+      }
+    },
     "%@ / 100" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4945,6 +4962,40 @@
         }
       }
     },
+    "A recent HRV record is needed." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近の心拍変動の記録が必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 심박변이도 기록이 필요해요."
+          }
+        }
+      }
+    },
+    "A recent resting heart rate record is needed." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近の安静時心拍数の記録が必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 안정 시 심박수 기록이 필요해요."
+          }
+        }
+      }
+    },
     "A short guided cadence can smooth out a fair or slightly elevated recovery day." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4958,6 +5009,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "짧은 가이드 호흡 리듬은 보통이거나 약간 부담된 회복 상태를 부드럽게 정리해 줘요."
+          }
+        }
+      }
+    },
+    "A workout record is needed to estimate muscle recovery." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "筋肉の回復を推定するにはワークアウトの記録が必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "근육 회복을 계산할 운동 기록이 필요해요."
           }
         }
       }
@@ -11789,6 +11857,23 @@
         }
       }
     },
+    "Check DUNE’s access in the Health app if you already have records." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すでに記録がある場合は、ヘルスケアアプリでDUNEのアクセス許可をご確認ください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이미 기록이 있다면 건강 앱에서 DUNE의 접근 권한을 확인해 주세요."
+          }
+        }
+      }
+    },
     "Check In Before Workout" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14601,6 +14686,57 @@
         }
       }
     },
+    "Connect Apple Health" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appleヘルスケアに接続"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple 건강 연결"
+          }
+        }
+      }
+    },
+    "Connect Apple Health to see your daily metrics." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日の健康指標を見るにはAppleヘルスケアに接続してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘의 건강 지표를 보려면 Apple 건강을 연결해 주세요."
+          }
+        }
+      }
+    },
+    "Connect Apple Health to use heart and sleep records." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "心拍数と睡眠の記録を使うにはAppleヘルスケアに接続してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "심박과 수면 기록을 사용하려면 Apple 건강을 연결해 주세요."
+          }
+        }
+      }
+    },
     "Connect with Friends" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -15091,6 +15227,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "교정 운동"
+          }
+        }
+      }
+    },
+    "Could not check readiness records. Pull to refresh." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "準備度に必要な記録を確認できませんでした。下に引いて更新してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "준비도 기록을 확인하지 못했어요. 아래로 당겨 새로고침해 주세요."
+          }
+        }
+      }
+    },
+    "Could not connect to Apple Health. Try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appleヘルスケアに接続できませんでした。もう一度お試しください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple 건강에 연결하지 못했어요. 다시 시도해 주세요."
           }
         }
       }
@@ -25514,6 +25684,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "심박 오브"
+          }
+        }
+      }
+    },
+    "Heart rate records are needed for each baseline." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2つの心拍指標にそれぞれ基準となる記録が必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "두 심박 지표에 각각 기준 기록이 필요해요."
           }
         }
       }
@@ -38016,6 +38203,23 @@
         }
       }
     },
+    "One sleep record from the last seven days is needed." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近7日間の睡眠記録が1回あれば十分です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 7일 안에 기록한 수면이 한 번 있으면 돼요."
+          }
+        }
+      }
+    },
     "Ongoing" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -47103,6 +47307,23 @@
         }
       }
     },
+    "Save workouts to Apple Health and use heart and sleep records for training readiness." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトをAppleヘルスケアに保存し、心拍数と睡眠の記録からトレーニング準備度を計算します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동을 Apple 건강에 저장하고, 심박과 수면 기록으로 운동 준비도를 계산해요."
+          }
+        }
+      }
+    },
     "Save Your Recovery Key" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -53051,6 +53272,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "컨디션, 날씨, 수면 부채, 알림, 운동, 웰니스, 습관, 테마, Apple Watch 운동까지 한 흐름으로 시작해보세요."
+          }
+        }
+      }
+    },
+    "Start Without Connecting" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接続せずに開始"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연결 없이 시작"
           }
         }
       }
@@ -63999,6 +64237,23 @@
         }
       }
     },
+    "Workout Preparation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトの準備"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 준비"
+          }
+        }
+      }
+    },
     "Workout Recommendations" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -64181,6 +64436,23 @@
         }
       }
     },
+    "Workout saving to Apple Health is off. You can still record in DUNE." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appleヘルスケアにワークアウトを保存できません。DUNEでは引き続き記録できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple 건강에 운동을 저장할 수 없어요. DUNE에서는 계속 기록할 수 있어요."
+          }
+        }
+      }
+    },
     "Workout Settings" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -64251,6 +64523,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동 요약"
+          }
+        }
+      }
+    },
+    "Workout Sync" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトの連携"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 기록 연동"
           }
         }
       }

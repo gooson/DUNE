@@ -592,6 +592,19 @@ struct DashboardViewModelTests {
         #expect(vm.shouldShowSkeleton(canLoadHealthKitData: false, hasFailedHealthKitAuthorization: true) == false)
     }
 
+    @Test("An intentional HealthKit deferral allows the loaded dashboard to show its empty state")
+    func contextualHealthKitDeferralAllowsDashboardContent() async {
+        let vm = makeSkeletonViewModel()
+
+        await vm.loadData(canLoadHealthKitData: false)
+
+        #expect(!vm.shouldShowSkeleton(
+            canLoadHealthKitData: false,
+            hasFailedHealthKitAuthorization: false,
+            awaitsHealthKitAuthorization: false
+        ))
+    }
+
     @Test("Cancelled first load remains uncompleted after its response returns")
     func cancelledFirstLoadKeepsSkeleton() async {
         let sharedService = SuspendingDashboardSharedHealthDataService(

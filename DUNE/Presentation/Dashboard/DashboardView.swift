@@ -50,6 +50,7 @@ struct DashboardView: View {
     private let onInspectMetric: (HealthMetric) -> Void
     private let onOpenHealthDataQA: () -> Void
     private let launchExperienceReady: Bool
+    @Environment(\.requestWorkoutHealthAccess) private var requestWorkoutHealthAccess
     private let canLoadHealthKitData: Bool
     private let hasFailedHealthKitAuthorization: Bool
     private let sharedHealthDataService: SharedHealthDataService?
@@ -117,7 +118,8 @@ struct DashboardView: View {
                     DashboardSkeletonView()
                 } else if viewModel.shouldShowSkeleton(
                     canLoadHealthKitData: canLoadHealthKitData,
-                    hasFailedHealthKitAuthorization: hasFailedHealthKitAuthorization
+                    hasFailedHealthKitAuthorization: hasFailedHealthKitAuthorization,
+                    awaitsHealthKitAuthorization: requestWorkoutHealthAccess == nil
                 ) {
                     DashboardSkeletonView()
                 } else if viewModel.sortedMetrics.isEmpty && !viewModel.isLoading {

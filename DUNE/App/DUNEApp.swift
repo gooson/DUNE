@@ -20,8 +20,8 @@ struct DUNEApp: App {
     @State private var hasSeededMockData = false
     @State private var isLaunchExperienceReady = DUNEApp.shouldBypassLaunchExperienceForTests || DUNEApp.shouldSeedMockData
     @State private var isAdvancingLaunchExperience = false
-    @State private var hasAttemptedHealthKitAuthorizationThisLaunch = false
-    @State private var hasCompletedHealthKitAuthorizationThisLaunch = false
+    @State private var isRequestingWorkoutHealthAccess = false
+    @State private var hasPendingHealthKitRequest = false
     @State private var hasFailedHealthKitAuthorizationThisLaunch = false
 #if DEBUG
     @State private var isUITestAuthorizationDeferred = DUNEApp.isRunningUITests
@@ -29,7 +29,7 @@ struct DUNEApp: App {
     @State private var hasUITestBackgroundedWhileAuthorizationDeferred = false
 #endif
     @State private var hasAttemptedNotificationAuthorizationThisLaunch = false
-    @State private var isRequestingDeferredAuthorizations = false
+    @State private var isRequestingNotificationAuthorization = false
     @State private var hasStartedRuntimeServices = false
     @State private var automaticWhatsNewPresentation: AutomaticWhatsNewPresentation?
     @State private var hasForcedConsentPresentation = false
@@ -535,7 +535,7 @@ struct DUNEApp: App {
                 }
                 await refreshAppRuntimeIfNeeded()
                 await refreshLimitedReadAccessIfNeeded()
-                await requestDeferredAuthorizationsIfNeeded()
+                await requestDeferredNotificationAuthorizationIfNeeded()
             }
         }
         .onReceive(NotificationCenter.default.mainThreadPublisher(for: NSUbiquitousKeyValueStore.didChangeExternallyNotification)) { notification in
@@ -570,6 +570,7 @@ struct DUNEApp: App {
             widgetLinkSignal: widgetLinkSignal,
             hasFailedHealthKitAuthorization: hasFailedHealthKitAuthorizationThisLaunch
         )
+        .environment(\.requestWorkoutHealthAccess, workoutHealthAccessRequest)
         .id(appRuntime.revision)
         .sheet(isPresented: $showConsentSheet) {
             CloudSyncConsentView(isPresented: $showConsentSheet)
@@ -690,16 +691,23 @@ struct DUNEApp: App {
         }
     }
 
-    private var shouldRequestHealthKitAuthorizationAutomatically: Bool {
-        LaunchExperiencePlanner.shouldRequestAuthorization(
-            for: LaunchAuthorizationRequestState(
-                isEligible: HKHealthStore.isHealthDataAvailable(),
-                hasCompletedRequest: hasRequestedHealthKitAuthorization,
-                hasAttemptedThisLaunch: hasAttemptedHealthKitAuthorizationThisLaunch,
-                shouldBypassLaunchExperience: Self.shouldBypassLaunchExperienceForTests,
-                revalidateEachLaunch: true
-            )
-        )
+    private var workoutHealthAccessRequest: (@MainActor () async -> WorkoutHealthAccessResult)? {
+#if DEBUG
+        if Self.isRunningUITests,
+           ProcessInfo.processInfo.arguments.contains("--ui-workout-health-offer") {
+            guard !hasRequestedHealthKitAuthorization else { return nil }
+            return {
+                hasRequestedHealthKitAuthorization = true
+                return .completed(canSaveWorkouts: !ProcessInfo.processInfo.arguments.contains("--ui-deny-workout-write"))
+            }
+        }
+#endif
+        guard HKHealthStore.isHealthDataAvailable(), isLaunchExperienceReady,
+              !Self.shouldBypassLaunchExperienceForTests,
+              !hasRequestedHealthKitAuthorization || hasPendingHealthKitRequest else {
+            return nil
+        }
+        return { await requestWorkoutHealthAccess() }
     }
 
     private var shouldRequestNotificationAuthorizationAutomatically: Bool {
@@ -720,7 +728,7 @@ struct DUNEApp: App {
 
     private var canLoadHealthKitData: Bool {
         let authorizationCompleted = Self.shouldBypassLaunchExperienceForTests
-            || hasCompletedHealthKitAuthorizationThisLaunch
+            || hasRequestedHealthKitAuthorization
 #if DEBUG
         return authorizationCompleted && !isUITestAuthorizationDeferred
 #else
@@ -808,7 +816,7 @@ struct DUNEApp: App {
 
         isLaunchExperienceReady = true
         startRuntimeServicesIfNeeded()
-        Task { await requestDeferredAuthorizationsIfNeeded() }
+        Task { await requestDeferredNotificationAuthorizationIfNeeded() }
     }
 
     @MainActor
@@ -837,7 +845,7 @@ struct DUNEApp: App {
             try? await Task.sleep(nanoseconds: 3_000_000_000) // wait for Watch session
             WatchSessionManager.shared.requestWorkoutBulkSync()
         }
-        if hasCompletedHealthKitAuthorizationThisLaunch {
+        if hasRequestedHealthKitAuthorization {
             appRuntime.observerManager?.startObserving()
         }
         appRuntime.scoreRefreshService.startListening(to: appRuntime.refreshCoordinator)
@@ -854,8 +862,13 @@ struct DUNEApp: App {
     @MainActor
     private func refreshLimitedReadAccessIfNeeded() async {
         guard let appRuntime else { return }
-        guard hasCompletedHealthKitAuthorizationThisLaunch,
+        guard hasRequestedHealthKitAuthorization,
               !Self.shouldBypassLaunchExperienceForTests else { return }
+        if !isRequestingWorkoutHealthAccess,
+           let needsRequest = try? await HealthKitManager.shared.needsAuthorizationRequest(),
+           !isRequestingWorkoutHealthAccess {
+            hasPendingHealthKitRequest = needsRequest
+        }
         let windowChanged = await HealthKitManager.shared.refreshLimitedReadAccessWindow()
         if windowChanged {
             LifeHealthKitWorkouts.shared.invalidateWorkoutHistory(discardCached: true)
@@ -896,59 +909,60 @@ struct DUNEApp: App {
     }
 
     @MainActor
-    private func requestDeferredAuthorizationsIfNeeded() async {
-        guard let appRuntime else { return }
-        guard isLaunchExperienceReady else { return }
-        guard scenePhase == .active else { return }
-        guard !Self.shouldBypassLaunchExperienceForTests else { return }
-        guard !isRequestingDeferredAuthorizations else { return }
-        guard shouldRequestHealthKitAuthorizationAutomatically || shouldRequestNotificationAuthorizationAutomatically else {
-            return
-        }
+    private func requestWorkoutHealthAccess() async -> WorkoutHealthAccessResult {
+        guard let appRuntime, isLaunchExperienceReady, scenePhase == .active,
+              !isRequestingWorkoutHealthAccess else { return .failed }
 
-        isRequestingDeferredAuthorizations = true
-        defer { isRequestingDeferredAuthorizations = false }
+        isRequestingWorkoutHealthAccess = true
+        defer { isRequestingWorkoutHealthAccess = false }
+        do {
+            try await HealthKitManager.shared.requestAuthorization()
+            await invalidateWidgetHistoryIfNeeded()
+            let hadPendingConditionChange = await HealthKitManager.shared.conditionAccessChangePending()
+            let clearedConditionHistory = await invalidateConditionHistoryIfNeeded()
+            await appRuntime.refreshCoordinator.invalidateCacheOnly()
+            let canSaveWorkouts = await HealthKitManager.shared.authorizationStatus(for: .workoutType())
+                == .sharingAuthorized
+            hasRequestedHealthKitAuthorization = true
+            hasPendingHealthKitRequest = false
+            hasFailedHealthKitAuthorizationThisLaunch = false
+            appRuntime.observerManager?.startObserving()
+            if !hadPendingConditionChange || clearedConditionHistory {
+                await appRuntime.refreshCoordinator.forceRefresh()
+            }
+            return .completed(canSaveWorkouts: canSaveWorkouts)
+        } catch {
+            hasFailedHealthKitAuthorizationThisLaunch = true
+            AppLogger.healthKit.error("Contextual HealthKit authorization failed: \(error.localizedDescription)")
+            return .failed
+        }
+    }
+
+    @MainActor
+    private func requestDeferredNotificationAuthorizationIfNeeded() async {
+        guard appRuntime != nil, isLaunchExperienceReady, scenePhase == .active,
+              shouldRequestNotificationAuthorizationAutomatically,
+              !isRequestingNotificationAuthorization else { return }
+
+        isRequestingNotificationAuthorization = true
+        defer { isRequestingNotificationAuthorization = false }
 
         try? await Task.sleep(for: .milliseconds(400))
-        guard scenePhase == .active else { return }
+        guard scenePhase == .active, !Task.isCancelled, !isRequestingWorkoutHealthAccess else { return }
 
-        if shouldRequestHealthKitAuthorizationAutomatically {
-            hasAttemptedHealthKitAuthorizationThisLaunch = true
-            do {
-                try await HealthKitManager.shared.requestAuthorization()
-                hasRequestedHealthKitAuthorization = true
-                await invalidateWidgetHistoryIfNeeded()
-                let hadPendingConditionChange = await HealthKitManager.shared.conditionAccessChangePending()
-                let clearedConditionHistory = await invalidateConditionHistoryIfNeeded()
-                // A persisted flag can outlive device permissions or the requested type set.
-                // Discard snapshots fetched before this launch's authorization completed.
-                await appRuntime.refreshCoordinator.invalidateCacheOnly()
-                hasCompletedHealthKitAuthorizationThisLaunch = true
-                appRuntime.observerManager?.startObserving()
-                if !hadPendingConditionChange || clearedConditionHistory {
-                    await appRuntime.refreshCoordinator.forceRefresh()
-                }
-            } catch {
-                hasFailedHealthKitAuthorizationThisLaunch = true
-                AppLogger.healthKit.error("Deferred HealthKit authorization failed: \(error.localizedDescription)")
+        hasAttemptedNotificationAuthorizationThisLaunch = true
+        do {
+            let granted = try await notificationService.requestAuthorization()
+            hasRequestedNotificationAuthorization = true
+            if granted {
+                NotificationCenter.default.post(name: .habitReminderAuthorizationGranted, object: nil)
+                await BedtimeReminderScheduler.shared.refreshSchedule(force: true)
+                await AppleWatchBedtimeReminderScheduler.shared.refreshSchedule(force: true)
+                await PostureReminderScheduler.shared.refreshSchedule()
+                await DailyDigestScheduler.shared.refreshSchedule()
             }
-        }
-
-        if shouldRequestNotificationAuthorizationAutomatically {
-            hasAttemptedNotificationAuthorizationThisLaunch = true
-            do {
-                let granted = try await notificationService.requestAuthorization()
-                hasRequestedNotificationAuthorization = true
-                if granted {
-                    NotificationCenter.default.post(name: .habitReminderAuthorizationGranted, object: nil)
-                    await BedtimeReminderScheduler.shared.refreshSchedule(force: true)
-                    await AppleWatchBedtimeReminderScheduler.shared.refreshSchedule(force: true)
-                    await PostureReminderScheduler.shared.refreshSchedule()
-                    await DailyDigestScheduler.shared.refreshSchedule()
-                }
-            } catch {
-                AppLogger.notification.error("Deferred notification authorization failed: \(error.localizedDescription)")
-            }
+        } catch {
+            AppLogger.notification.error("Deferred notification authorization failed: \(error.localizedDescription)")
         }
     }
 

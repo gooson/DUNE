@@ -116,6 +116,7 @@ enum TestDataSeeder {
             CloudSyncPreferenceStore.storageKey,
             NearbyWorkoutTransfer.preferenceKey,
             "hasRequestedHealthKitAuthorization",
+            WorkoutHealthAccessPreference.skippedOfferKey,
             "hasRequestedNotificationAuthorization",
             AppTheme.storageKey,
             SimulatorAdvancedMockDataModeStore.storageKey,

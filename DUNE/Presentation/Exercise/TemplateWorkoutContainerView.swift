@@ -62,6 +62,13 @@ struct TemplateWorkoutContainerView: View {
     private var content: some View {
         if showTransition {
             transitionView
+        } else if currentIndex == 0 {
+            WorkoutHealthAccessGate(
+                workoutName: config.templateName,
+                onCancel: { showTransition = true }
+            ) {
+                workoutView
+            }
         } else {
             workoutView
         }
