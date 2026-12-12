@@ -29,9 +29,9 @@ related_solutions:
 
 ## Verification
 
-Watch에서 합성 1,280걸음을 추정 80층으로 표시하고 종료 요약과 계기판 입력 화면을 확인했다. iPhone·iPad의 DUNE 운동 상세에서 82층을 저장했고, Apple 건강에서 가져온 층수 표본 없는 운동은 미기록 문구를 표시했다. [실제 화면과 테스트 출처](../../design/phone-design-map/actual/stair-floors-2026-12-12/index.html)
+Watch에서 합성 1,280걸음을 추정 80층으로 표시하고 종료 요약과 계기판 입력 화면을 확인했다. iPhone·iPad·Duo 접힘·펼침의 DUNE 운동 상세에서 82층을 저장했고, Apple 건강에서 가져온 층수 표본 없는 운동은 미기록 문구를 표시했다. [실제 화면과 테스트 출처](../../design/phone-design-map/actual/stair-floors-2026-12-12/index.html)
 
-Duo 접힘·펼침의 W27·W28은 후속 캡처가 필요하다. 실제 Watch의 기구 운동 중 표본 수집과 짝지은 장치 간 전송은 시뮬레이터와 구분한다.
+Duo 펼침은 테스트 전후 내부 화면을 조회했다. 기본 XCTest 화면 첨부가 비활성 패널을 잡아, 체크포인트에서 활성 화면의 원본을 별도로 수집했다. 실제 Watch의 기구 운동 중 표본 수집과 짝지은 장치 간 전송은 시뮬레이터와 구분한다.
 
 ## Prevention
 

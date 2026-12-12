@@ -337,10 +337,267 @@
         "suggestedHumanReadableName": "W28 machine floors unavailable_0_D4053008-3590-451B-9566-54FDD04EC1F0.png",
         "timestamp": 1797053007.499
       }
+    },
+    {
+      "screen": "W27",
+      "caption": "걸음으로 추정한 80층",
+      "file": "duo-closed-w27-stairs-floor-estimate.png",
+      "device": "iPhone Duo 접힘",
+      "runtime": "iOS 27.2",
+      "locale": "en_US",
+      "source_revision": "d3667a6795a1f783be286b8cf5963e04d2d49e70",
+      "test": "CardioWorkoutDetailUITests/testStairFloorEstimateCanBeCorrectedFromLinkedDetail()",
+      "test_result": "passed",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_14-33-50-+0900.xcresult",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "a8db1714f59f1bebf0d6f7b54753ec206ee029e112a582805d169ebbbe097462",
+      "attachment": {
+        "configurationName": "Full Configuration",
+        "deviceId": "0BAAA165-D0FE-4EAD-AC9C-3ED51D7AB7DE",
+        "deviceName": "iPhone Duo-wt-stair-floor-estimate-worktrees-73ee8adab8eb",
+        "exportedFileName": "004D36C5-F809-4F0C-BE6D-75024B9BED75.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "W27-stairs-floor-estimate_0_EA24FD81-D600-4E88-9926-5A78435DC484.png",
+        "timestamp": 1797053697.417
+      }
+    },
+    {
+      "screen": "W27",
+      "caption": "계기판 층수 입력과 숫자 키패드",
+      "file": "duo-closed-w27-stairs-floor-editor.png",
+      "device": "iPhone Duo 접힘",
+      "runtime": "iOS 27.2",
+      "locale": "en_US",
+      "source_revision": "d3667a6795a1f783be286b8cf5963e04d2d49e70",
+      "test": "CardioWorkoutDetailUITests/testStairFloorEstimateCanBeCorrectedFromLinkedDetail()",
+      "test_result": "passed",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_14-33-50-+0900.xcresult",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "06d0fa81c2b2a113868067767ab565ea86681f986be9fc60ef218a3f9d808eeb",
+      "attachment": {
+        "configurationName": "Full Configuration",
+        "deviceId": "0BAAA165-D0FE-4EAD-AC9C-3ED51D7AB7DE",
+        "deviceName": "iPhone Duo-wt-stair-floor-estimate-worktrees-73ee8adab8eb",
+        "exportedFileName": "A1D954DB-7841-4BC8-AB54-096300F5023F.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "W27-stairs-floor-editor_0_C6567F4B-0A45-42BC-A263-7DDA6D9FF181.png",
+        "timestamp": 1797053702.58
+      }
+    },
+    {
+      "screen": "W27",
+      "caption": "계기판 값 82층 저장 후",
+      "file": "duo-closed-w27-stairs-floor-corrected.png",
+      "device": "iPhone Duo 접힘",
+      "runtime": "iOS 27.2",
+      "locale": "en_US",
+      "source_revision": "d3667a6795a1f783be286b8cf5963e04d2d49e70",
+      "test": "CardioWorkoutDetailUITests/testStairFloorEstimateCanBeCorrectedFromLinkedDetail()",
+      "test_result": "passed",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_14-33-50-+0900.xcresult",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "daa531eaa3b8ba9e7fd31430451a97eb212a0e957dc56d52280ede139faf0099",
+      "attachment": {
+        "configurationName": "Full Configuration",
+        "deviceId": "0BAAA165-D0FE-4EAD-AC9C-3ED51D7AB7DE",
+        "deviceName": "iPhone Duo-wt-stair-floor-estimate-worktrees-73ee8adab8eb",
+        "exportedFileName": "8AEB0F26-E4F3-4F63-8A06-A5B37C705BCC.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "W27-stairs-floor-corrected_0_EF54B1DF-4782-4B5B-A268-5978CEDD2BDE.png",
+        "timestamp": 1797053705.706
+      }
+    },
+    {
+      "screen": "W28",
+      "caption": "층수 표본이 없는 가져오기 기록",
+      "file": "duo-closed-w28-machine-floors-unavailable.png",
+      "device": "iPhone Duo 접힘",
+      "runtime": "iOS 27.2",
+      "locale": "ko_KR",
+      "source_revision": "d3667a6795a1f783be286b8cf5963e04d2d49e70",
+      "test": "WorkoutNameAuditUITests/testImportedMachineWorkoutShowsMissingFloorCount()",
+      "test_result": "passed",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_14-33-50-+0900.xcresult",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "cbf2b486932a6437783d75d6217f2b11f031a231545e7fa6c3a60f4fbc342b78",
+      "attachment": {
+        "configurationName": "Full Configuration",
+        "deviceId": "0BAAA165-D0FE-4EAD-AC9C-3ED51D7AB7DE",
+        "deviceName": "iPhone Duo-wt-stair-floor-estimate-worktrees-73ee8adab8eb",
+        "exportedFileName": "03DB95D2-4FBD-4F21-B900-E71AF4C3333D.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "W28 machine floors unavailable_0_183CF7DB-1BE9-4CD9-82BB-5126309828FA.png",
+        "timestamp": 1797053729.677
+      }
+    },
+    {
+      "screen": "W27",
+      "caption": "걸음으로 추정한 80층",
+      "file": "duo-open-w27-stairs-floor-estimate.png",
+      "device": "iPhone Duo 펼침",
+      "runtime": "iOS 27.2",
+      "locale": "en_US",
+      "source_revision": "1d1a599e34a34900b1c1555153867b510e4c30f2",
+      "test": "CardioWorkoutDetailUITests/testStairFloorEstimateCanBeCorrectedFromLinkedDetail()",
+      "test_result": "passed",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_14-41-38-+0900.xcresult",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "sha256": "e0653811bec4bdde2f49c5878715f3bf1f9ea044a6a2604ae1158764c05dc1ef",
+      "host_capture": {
+        "method": "simctl io screenshot at an XCTest checkpoint",
+        "deviceId": "0BAAA165-D0FE-4EAD-AC9C-3ED51D7AB7DE",
+        "active_display": "LCD-1",
+        "display_id": 3,
+        "original_file": "004-2007x2853.png",
+        "checkpoint": {
+          "sequence": 4,
+          "action": "DUNE_VISUAL_AUDIT_READY W27 stairs floor estimate [DUNEUITests/CardioWorkoutDetailUITests.swift:148] DEADLINE=1797054177.355814",
+          "elapsed_seconds": 1.971,
+          "acknowledged": true,
+          "valid_evidence": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "screen": "W27",
+      "caption": "계기판 층수 입력과 숫자 키패드",
+      "file": "duo-open-w27-stairs-floor-editor.png",
+      "device": "iPhone Duo 펼침",
+      "runtime": "iOS 27.2",
+      "locale": "en_US",
+      "source_revision": "1d1a599e34a34900b1c1555153867b510e4c30f2",
+      "test": "CardioWorkoutDetailUITests/testStairFloorEstimateCanBeCorrectedFromLinkedDetail()",
+      "test_result": "passed",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_14-41-38-+0900.xcresult",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "sha256": "ac88fe9e849e81f3e9677525fd8f220c356e7a76eef3350561ec1d7975f2d788",
+      "host_capture": {
+        "method": "simctl io screenshot at an XCTest checkpoint",
+        "deviceId": "0BAAA165-D0FE-4EAD-AC9C-3ED51D7AB7DE",
+        "active_display": "LCD-1",
+        "display_id": 3,
+        "original_file": "006-2007x2853.png",
+        "checkpoint": {
+          "sequence": 6,
+          "action": "DUNE_VISUAL_AUDIT_READY W27 stairs floor editor [DUNEUITests/CardioWorkoutDetailUITests.swift:156] DEADLINE=1797054188.807368",
+          "elapsed_seconds": 1.948,
+          "acknowledged": true,
+          "valid_evidence": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "screen": "W27",
+      "caption": "계기판 값 82층 저장 후",
+      "file": "duo-open-w27-stairs-floor-corrected.png",
+      "device": "iPhone Duo 펼침",
+      "runtime": "iOS 27.2",
+      "locale": "en_US",
+      "source_revision": "1d1a599e34a34900b1c1555153867b510e4c30f2",
+      "test": "CardioWorkoutDetailUITests/testStairFloorEstimateCanBeCorrectedFromLinkedDetail()",
+      "test_result": "passed",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_14-41-38-+0900.xcresult",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "sha256": "e3b4639680a0b99eabff040e36f7ac77c7989591bd491c45fe7cc81cb59c5ff1",
+      "host_capture": {
+        "method": "simctl io screenshot at an XCTest checkpoint",
+        "deviceId": "0BAAA165-D0FE-4EAD-AC9C-3ED51D7AB7DE",
+        "active_display": "LCD-1",
+        "display_id": 3,
+        "original_file": "008-2007x2853.png",
+        "checkpoint": {
+          "sequence": 8,
+          "action": "DUNE_VISUAL_AUDIT_READY W27 stairs floor corrected [DUNEUITests/CardioWorkoutDetailUITests.swift:164] DEADLINE=1797054198.54943",
+          "elapsed_seconds": 1.977,
+          "acknowledged": true,
+          "valid_evidence": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "screen": "W28",
+      "caption": "층수 표본이 없는 가져오기 기록",
+      "file": "duo-open-w28-machine-floors-unavailable.png",
+      "device": "iPhone Duo 펼침",
+      "runtime": "iOS 27.2",
+      "locale": "ko_KR",
+      "source_revision": "1d1a599e34a34900b1c1555153867b510e4c30f2",
+      "test": "WorkoutNameAuditUITests/testImportedMachineWorkoutShowsMissingFloorCount()",
+      "test_result": "passed",
+      "result_bundle": "Test-DUNEUITests-2026.12.12_14-41-38-+0900.xcresult",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "sha256": "dba2a73bce571742a8a458163c129d4866f161ade2d01c0b0b2951cce940ec69",
+      "host_capture": {
+        "method": "simctl io screenshot at an XCTest checkpoint",
+        "deviceId": "0BAAA165-D0FE-4EAD-AC9C-3ED51D7AB7DE",
+        "active_display": "LCD-1",
+        "display_id": 3,
+        "original_file": "011-2007x2853.png",
+        "checkpoint": {
+          "sequence": 11,
+          "action": "DUNE_VISUAL_AUDIT_READY W28 machine floors unavailable [DUNEUITests/WorkoutNameAuditUITests.swift:61] DEADLINE=1797054229.544417",
+          "elapsed_seconds": 1.982,
+          "acknowledged": true,
+          "valid_evidence": true,
+          "error": null
+        }
+      }
     }
   ],
-  "pending_devices": [
-    "iPhone Duo 접힘",
-    "iPhone Duo 펼침"
-  ]
+  "pending_devices": [],
+  "duo-closed_posture": {
+    "before": {
+      "requested_hinge_degrees": 0.0,
+      "active_display": [
+        "LCD"
+      ]
+    },
+    "after": {
+      "requested_hinge_degrees": 0.0,
+      "active_display": [
+        "LCD"
+      ]
+    }
+  },
+  "duo-open_posture": {
+    "before": {
+      "requested_hinge_degrees": 180.0,
+      "active_display": [
+        "LCD-1"
+      ]
+    },
+    "after": {
+      "requested_hinge_degrees": 180.0,
+      "active_display": [
+        "LCD-1"
+      ]
+    }
+  }
 }
