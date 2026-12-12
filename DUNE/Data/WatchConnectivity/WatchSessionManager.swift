@@ -461,6 +461,43 @@ final class WatchSessionManager: NSObject {
         return AppTheme.desertWarm.rawValue
     }
 
+    func publishIntakeSnapshot() {
+        guard WCSession.isSupported(), let snapshot = IntakePhoneStore.shared.snapshot() else { return }
+        let session = WCSession.default
+        guard session.activationState == .activated, session.isWatchAppInstalled else { return }
+        publishIntakeSnapshot(snapshot, using: session)
+    }
+
+    private func publishIntakeSnapshot(_ snapshot: IntakeSnapshot, using session: WCSession) {
+        do {
+            var context = session.applicationContext
+            context[IntakeConnectivityKey.snapshot] = try JSONEncoder().encode(snapshot)
+            try session.updateApplicationContext(context)
+        } catch {
+            AppLogger.data.error("Could not publish intake state")
+        }
+    }
+
+    private func receiveIntakeCommand(_ data: Data, using session: WCSession) {
+        guard let command = try? JSONDecoder().decode(IntakeCommand.self, from: data) else { return }
+
+        let snapshot: IntakeSnapshot?
+        do {
+            try IntakePhoneStore.shared.receive(command)
+            snapshot = IntakePhoneStore.shared.snapshot()
+        } catch {
+            snapshot = nil
+            AppLogger.data.error("Could not save a Watch intake operation")
+        }
+
+        guard session.activationState == .activated, session.isWatchAppInstalled else { return }
+        let receipt = IntakeReceipt(commandID: command.id, snapshot: snapshot)
+        if let data = try? JSONEncoder().encode(receipt) {
+            session.transferUserInfo([IntakeConnectivityKey.receipt: data])
+        }
+        if let snapshot { publishIntakeSnapshot(snapshot, using: session) }
+    }
+
     private func updateApplicationContext(
         exerciseLibraryData: Data? = nil,
         exerciseLibraryDigest: String? = nil,
@@ -523,6 +560,7 @@ extension WatchSessionManager: WCSessionDelegate {
             // Auto-sync exercise library to Watch on successful activation
             if activationState == .activated, session.isWatchAppInstalled {
                 loadCachedWatchContext()
+                publishIntakeSnapshot()
                 do { transferWeeklyWorkoutPlan(try WeeklyWorkoutPlanStore.shared.encodedPlan()) }
                 catch { AppLogger.data.error("Could not encode workout plan: \(error.localizedDescription)") }
                 if let registeredModelContainer {
@@ -563,6 +601,10 @@ extension WatchSessionManager: WCSessionDelegate {
     }
 
     nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
+        if message[IntakeConnectivityKey.refresh] as? Bool == true {
+            Task { @MainActor in publishIntakeSnapshot() }
+            return
+        }
         if let value = message[WatchRunningVoiceCue.cancelKey] as? String, let id = UUID(uuidString: value) {
             Task { @MainActor in cancelRunningVoice(id) }
             return
@@ -596,6 +638,10 @@ extension WatchSessionManager: WCSessionDelegate {
     }
 
     nonisolated func session(_ session: WCSession, didReceiveUserInfo userInfo: [String: Any]) {
+        if let data = userInfo[IntakeConnectivityKey.command] as? Data {
+            Task { @MainActor in receiveIntakeCommand(data, using: session) }
+            return
+        }
         let messageCopy = ParsedWatchIncomingMessage(from: userInfo)
         Task { @MainActor in
             handleDecodedMessage(messageCopy)
