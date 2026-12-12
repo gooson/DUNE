@@ -156,6 +156,9 @@ private struct WellnessRecordCoverageDetail: View {
                                             .font(.subheadline)
                                             .foregroundStyle(.secondary)
                                     } else {
+                                        Text(reading.measuredAt, format: .dateTime.hour().minute())
+                                            .font(.subheadline)
+                                            .foregroundStyle(.secondary)
                                         Text(ListFormatter.localizedString(byJoining: reading.sources))
                                             .font(.subheadline)
                                             .foregroundStyle(.secondary)
