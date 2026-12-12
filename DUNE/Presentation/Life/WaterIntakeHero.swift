@@ -51,7 +51,7 @@ struct WaterIntakeHero: View {
 
     private var values: some View {
         VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-            Text(isToday ? String(localized: "Water today") : String(localized: "Water"))
+            Text(isToday ? String(localized: "Water today") : String(localized: "Drinking water"))
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(DS.Color.waterAction)
             if let water = summary.water {

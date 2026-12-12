@@ -247,6 +247,7 @@ final class LifeIntakeKoreanUITests: UITestBaseCase {
         tap("life-intake-caffeine-add")
         let kind = app.segmentedControls["life-intake-kind"].firstMatch
         XCTAssertTrue(kind.waitForExistence(timeout: 5))
+        XCTAssertTrue(kind.buttons["물"].exists)
         XCTAssertTrue(kind.buttons["카페인"].isSelected)
         XCTAssertTrue(app.staticTexts["mg"].firstMatch.waitForExistence(timeout: 5))
         addScreenshotAttachment(named: "life-design-map-intake-ko-caffeine-form")

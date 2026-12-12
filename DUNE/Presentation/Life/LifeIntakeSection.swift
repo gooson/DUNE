@@ -361,7 +361,7 @@ struct LifeIntakeSection: View {
         HStack(spacing: DS.Spacing.xs) {
             Text(record.consumedAt, format: .dateTime.hour().minute())
                 .monospacedDigit()
-            Text(record.kind == .water ? String(localized: "Water") : String(localized: "Caffeine"))
+            Text(record.kind == .water ? String(localized: "Drinking water") : String(localized: "Caffeine"))
         }
     }
 
@@ -386,7 +386,7 @@ struct LifeIntakeSection: View {
         return Form {
             Section("Type") {
                 Picker("Type", selection: $draft.kind) {
-                    Text("Water").tag(IntakeKind.water)
+                    Text("Drinking water").tag(IntakeKind.water)
                     Text("Caffeine").tag(IntakeKind.caffeine)
                 }
                 .pickerStyle(.segmented)
@@ -540,7 +540,7 @@ struct LifeIntakeSection: View {
         )) {
             VStack(alignment: .leading) {
                 HStack(spacing: 3) {
-                    Text(record.kind == .water ? String(localized: "Water") : String(localized: "Caffeine"))
+                    Text(record.kind == .water ? String(localized: "Drinking water") : String(localized: "Caffeine"))
                     Text(record.amount.formatted())
                     Text(record.kind.unit)
                 }
