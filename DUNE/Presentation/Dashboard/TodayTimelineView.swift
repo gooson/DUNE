@@ -113,19 +113,28 @@ private struct TodayTimelineView: View {
                     .id("date")
                 TodayTimelineStatus(status: healthStatus, localDataPartial: localDataPartial,
                                     isEmpty: timeline.timed.isEmpty && timeline.untimed.isEmpty)
-                ForEach(timeline.timed) { row in
-                    recordLink(row)
+                if !timeline.timed.isEmpty {
+                    HeroCard(tintColor: DS.Color.sleep) {
+                        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                            Label("Timed Records", systemImage: "clock")
+                                .font(.headline)
+                                .accessibilityAddTraits(.isHeader)
+                                .accessibilityIdentifier("today-timeline-timed")
+                            recordRows(timeline.timed)
+                        }
+                    }
                 }
                 if !timeline.untimed.isEmpty {
-                    Text("Records Without a Time")
-                        .font(.headline)
-                        .accessibilityAddTraits(.isHeader)
-                        .accessibilityIdentifier("today-timeline-untimed")
-                        .padding(.top, DS.Spacing.md)
-                        .id("untimed")
-                    ForEach(timeline.untimed) { row in
-                        recordLink(row)
+                    StandardCard {
+                        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                            Text("Records Without a Time")
+                                .font(.headline)
+                                .accessibilityAddTraits(.isHeader)
+                                .accessibilityIdentifier("today-timeline-untimed")
+                            recordRows(timeline.untimed)
+                        }
                     }
+                    .id("untimed")
                 }
             }
             .scrollTargetLayout()
@@ -161,8 +170,12 @@ private struct TodayTimelineView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    private func recordLink(_ row: TodayTimeline.Row) -> some View {
-        StandardCard {
+    private func recordRows(_ rows: [TodayTimeline.Row]) -> some View {
+        let firstID = rows.first?.id
+        return ForEach(rows) { row in
+            if row.id != firstID {
+                Divider()
+            }
             Button {
                 returnViewport = viewport
                 selectedRecord = row
@@ -170,12 +183,13 @@ private struct TodayTimelineView: View {
             } label: {
                 TodayTimelineRowLabel(row: row, showsDisclosure: true, healthStatus: healthStatus)
                     .frame(minHeight: 44)
+                    .padding(.vertical, DS.Spacing.xs)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("today-timeline-row-" + row.id)
+            .id(row.id)
         }
-        .id(row.id)
     }
 }
 
@@ -226,12 +240,24 @@ private struct TodayTimelineRowLabel: View {
             : AnyLayout(HStackLayout(alignment: .top, spacing: DS.Spacing.md))
         layout {
             if let time = row.time {
-                Text(time, format: .dateTime.hour().minute())
-                    .font(.caption.monospacedDigit())
-                    .foregroundStyle(.secondary)
-                    .fixedSize()
+                HStack(spacing: DS.Spacing.xs) {
+                    Circle()
+                        .fill(tint)
+                        .frame(width: 7, height: 7)
+                        .accessibilityHidden(true)
+                    Text(time, format: .dateTime.hour().minute())
+                        .font(.subheadline.weight(.semibold).monospacedDigit())
+                }
+                .fixedSize()
             }
             HStack(spacing: DS.Spacing.sm) {
+                if row.time == nil {
+                    Image(systemName: symbol)
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(tint)
+                        .frame(width: DS.Spacing.xxl)
+                        .accessibilityHidden(true)
+                }
                 VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
                     row.title.font(.subheadline.weight(.semibold))
                     subtitle.font(.caption).foregroundStyle(.secondary)
@@ -244,6 +270,23 @@ private struct TodayTimelineRowLabel: View {
                         .accessibilityHidden(true)
                 }
             }
+        }
+    }
+
+    private var symbol: String {
+        switch row.record {
+        case .sleep, .sleepTotal: "moon.stars"
+        case .workout: "figure.run"
+        case .habit: "checkmark.circle"
+        case .plan: "calendar"
+        }
+    }
+
+    private var tint: Color {
+        switch row.record {
+        case .sleep, .sleepTotal: DS.Color.sleep
+        case .workout, .plan: DS.Color.activity
+        case .habit: DS.Color.positive
         }
     }
 
