@@ -4,14 +4,21 @@ struct WellnessRecordCoverageView: View {
     private typealias Coverage = WellnessRecordCoverage
 
     let loadCoverage: @Sendable () async throws -> WellnessRecordCoverage
+    @Binding var bodyAge: WellnessBodyAgeExperiment?
+    let bodyAgeResearch: WellnessBodyAgeResearchAccess?
 
     @State private var coverage: Coverage?
     @State private var isLoading = false
     @State private var loadFailed = false
+    @State private var isRequestingBirthDate = false
+    @State private var birthDateRequestFailed = false
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.lg) {
+                if let bodyAgeResearch {
+                    bodyAgeDetail(bodyAgeResearch)
+                }
                 if let coverage {
                     summary(coverage)
                     StandardCard {
@@ -69,7 +76,97 @@ struct WellnessRecordCoverageView: View {
         .task {
             if coverage == nil { await load() }
         }
-        .refreshable { await load() }
+        .refreshable {
+            if let bodyAgeResearch { await refreshBodyAge(bodyAgeResearch) }
+            await load()
+        }
+    }
+
+    private func bodyAgeDetail(_ research: WellnessBodyAgeResearchAccess) -> some View {
+        HeroCard(tintColor: DS.Color.body) {
+            VStack(alignment: .leading, spacing: DS.Spacing.md) {
+                WellnessBodyAgeSummary(result: bodyAge, placement: .detail)
+
+                if let bodyAge {
+                    if bodyAge.estimate != nil {
+                        Text("Estimated from your recent step records and chronological age.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    if bodyAge.chronologicalAge == nil {
+                        Text("Read your birth date from Apple Health to show your chronological age.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                        Button("Read Birth Date") {
+                            Task { await requestBirthDate(research) }
+                        }
+                        .disabled(isRequestingBirthDate)
+                        if birthDateRequestFailed {
+                            Text("Could not load")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    if !bodyAge.days.isEmpty {
+                        bodyAgeEvidence(bodyAge)
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    private func bodyAgeEvidence(_ result: WellnessBodyAgeExperiment) -> some View {
+        DisclosureGroup {
+            VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                Text("Hours with a heart rate reading from Apple Watch help check coverage.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                ForEach(Array(result.days.enumerated()), id: \.element.id) { index, day in
+                    if index > 0 { Divider() }
+                    VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                        Text(day.date, format: .dateTime.month().day())
+                            .font(.subheadline.weight(.semibold))
+                        if let steps = day.steps.flatMap({ Int(exactly: $0.rounded()) }) {
+                            Text("\(steps) recorded steps")
+                        } else {
+                            Text("No readings")
+                        }
+                        if let hours = day.watchHeartRateHours {
+                            Text("\(hours) hours with a Watch reading")
+                        } else {
+                            Text("Watch readings unavailable")
+                        }
+                    }
+                    .font(.footnote)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("wellness-body-age-evidence-row-\(index)")
+                }
+            }
+            .padding(.top, DS.Spacing.sm)
+        } label: {
+            Text(result.estimate == nil ? "Review Step Records" : "Records Used for Estimate")
+                .font(.subheadline.weight(.semibold))
+        }
+        .accessibilityIdentifier("wellness-body-age-evidence")
+    }
+
+    private func requestBirthDate(_ research: WellnessBodyAgeResearchAccess) async {
+        guard !isRequestingBirthDate else { return }
+        isRequestingBirthDate = true
+        defer { isRequestingBirthDate = false }
+        do {
+            try await research.requestBirthDateAccess()
+            await refreshBodyAge(research)
+            birthDateRequestFailed = false
+        } catch {
+            birthDateRequestFailed = true
+        }
+    }
+
+    private func refreshBodyAge(_ research: WellnessBodyAgeResearchAccess) async {
+        let latest = await research.load()
+        if !Task.isCancelled { bodyAge = latest }
     }
 
     private func summary(_ coverage: Coverage) -> some View {
@@ -186,6 +283,91 @@ struct WellnessRecordCoverageView: View {
         } catch {
             loadFailed = coverage == nil
         }
+    }
+}
+
+struct WellnessBodyAgeSummary: View {
+    enum Placement: String {
+        case entry, detail
+    }
+
+    let result: WellnessBodyAgeExperiment?
+    let placement: Placement
+
+    @ScaledMetric(relativeTo: .largeTitle) private var numberSize = 42.0
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+            HStack(spacing: DS.Spacing.sm) {
+                Text("Body Age")
+                    .font(.headline)
+                Text(verbatim: "Beta")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(.primary)
+                    .padding(.horizontal, DS.Spacing.sm)
+                    .padding(.vertical, DS.Spacing.xxs)
+                    .background(DS.Color.body.opacity(0.22), in: RoundedRectangle(cornerRadius: DS.Radius.sm))
+                    .accessibilityIdentifier(identifier("beta"))
+            }
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .center, spacing: DS.Spacing.md) {
+                    estimate
+                    chronologicalAge
+                }
+                VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                    estimate
+                    chronologicalAge
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder private var estimate: some View {
+        if let years = result?.estimate {
+            Text("\(years) years")
+                .font(.system(size: numberSize, weight: .bold, design: .rounded))
+                .monospacedDigit()
+                .foregroundStyle(DS.Color.body)
+                .accessibilityIdentifier(identifier("estimate"))
+        } else {
+            Text(pendingTitle)
+                .font(.subheadline.weight(.semibold))
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier(identifier("pending"))
+        }
+    }
+
+    private var chronologicalAge: some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+            Text("Chronological Age")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            if let years = result?.chronologicalAge {
+                Text("\(years) years")
+                    .font(.subheadline.weight(.semibold))
+                    .monospacedDigit()
+            } else {
+                Text("Unavailable")
+                    .font(.subheadline)
+            }
+        }
+        .padding(.leading, DS.Spacing.sm)
+        .overlay(alignment: .leading) { Divider().accessibilityHidden(true) }
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier(identifier("chronological"))
+    }
+
+    private var pendingTitle: LocalizedStringKey {
+        guard let result else { return "Loading records" }
+        if result.inputReadFailed { return "Could not load" }
+        if !result.modelConfigured { return "Research model unavailable" }
+        if result.chronologicalAge == nil { return "Birth date unavailable" }
+        return "Collecting more records"
+    }
+
+    private func identifier(_ element: String) -> String {
+        "wellness-body-age-\(placement.rawValue)-\(element)"
     }
 }
 

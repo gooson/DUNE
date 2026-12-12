@@ -130,7 +130,9 @@ extension WellnessRecordCoverageLoader {
         let (steps, hours) = await (stepRecords, heartRateHours)
         let stepsByDay = Dictionary((steps ?? []).map { ($0.date, $0.sum) }, uniquingKeysWith: { first, _ in first })
         let rows = days.map { day in
-            WellnessBodyAgeExperiment.Day(date: day, steps: stepsByDay[day], watchHeartRateHours: hours?[day]?.count ?? 0)
+            WellnessBodyAgeExperiment.Day(
+                date: day, steps: stepsByDay[day], watchHeartRateHours: hours.map { $0[day]?.count ?? 0 }
+            )
         }
         return .init(chronologicalAge: age, days: rows, model: model, inputReadFailed: steps == nil || hours == nil)
     }

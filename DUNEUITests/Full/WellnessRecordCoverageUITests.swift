@@ -20,14 +20,49 @@ final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
         element("wellness-record-coverage-metric-\(metric)")
     }
 
-    private func openCoverage() {
+    private func coverageLink() -> XCUIElement {
         navigateToWellness()
         let link = element("wellness-record-coverage-link")
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-record-coverage-link", maxSwipes: 10))
         XCTAssertTrue(link.isHittable)
-        VisualAudit.capture("H01 wellness record coverage entry")
+        return link
+    }
+
+    private func enterCoverage(from link: XCUIElement) {
         link.tap()
         XCTAssertTrue(element("wellness-record-coverage-scroll").waitForExistence(timeout: 10))
+    }
+
+    private func openCoverage() {
+        let link = coverageLink()
+        VisualAudit.capture("H01 wellness record coverage entry")
+        enterCoverage(from: link)
+    }
+
+    private func launchBodyAgeFixture(_ scenario: String) {
+        var configuration = launchConfiguration
+        configuration.additionalEnvironment["DUNE_UI_BODY_AGE"] = scenario
+        launchApp(with: configuration)
+    }
+
+    private func assertAgeLabel(
+        _ identifier: String,
+        contains text: String,
+        within link: XCUIElement? = nil,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
+        let target = element(identifier)
+        if let link, !target.exists {
+            // A NavigationLink can expose its label's children on a single accessibility element.
+            let combinedLabel = [link.label, link.value as? String].compactMap { $0 }.joined(separator: " ")
+            XCTAssertTrue(combinedLabel.localizedCaseInsensitiveContains(text),
+                          "\(identifier) should be announced in the entry, got \(combinedLabel)", file: file, line: line)
+            return
+        }
+        XCTAssertTrue(target.waitForExistence(timeout: 5), "Missing \(identifier)", file: file, line: line)
+        XCTAssertTrue(target.label.localizedCaseInsensitiveContains(text),
+                      "\(identifier) should show \(text), got \(target.label)", file: file, line: line)
     }
 
     private func assertRow(_ metric: String, contains text: String, file: StaticString = #filePath, line: UInt = #line) {
@@ -106,5 +141,46 @@ final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
         XCTAssertFalse(row("vo2max").label.localizedCaseInsensitiveContains("Could not load"),
                        "An absent record must not look like a query failure")
         VisualAudit.capture("H15 wellness record coverage partial")
+    }
+
+    func testBodyAgeBetaShowsBothAgesInEntryAndDetail() {
+        launchBodyAgeFixture("ready")
+        let link = coverageLink()
+        assertAgeLabel("wellness-body-age-entry-beta", contains: "Beta", within: link)
+        assertAgeLabel("wellness-body-age-entry-estimate", contains: "38", within: link)
+        assertAgeLabel("wellness-body-age-entry-chronological", contains: "40", within: link)
+        VisualAudit.capture("H01 wellness body age beta ready")
+
+        enterCoverage(from: link)
+        assertAgeLabel("wellness-body-age-detail-beta", contains: "Beta")
+        assertAgeLabel("wellness-body-age-detail-estimate", contains: "38")
+        assertAgeLabel("wellness-body-age-detail-chronological", contains: "40")
+        VisualAudit.capture("H15 wellness body age beta ready")
+
+        goBack()
+        XCTAssertTrue(link.waitForExistence(timeout: 8))
+        assertAgeLabel("wellness-body-age-entry-estimate", contains: "38", within: link)
+    }
+
+    func testBodyAgeBetaShowsKnownAgeAndEvidenceWithoutAnEstimate() {
+        launchBodyAgeFixture("sparse")
+        let link = coverageLink()
+        assertAgeLabel("wellness-body-age-entry-beta", contains: "Beta", within: link)
+        assertAgeLabel("wellness-body-age-entry-chronological", contains: "40", within: link)
+        XCTAssertFalse(element("wellness-body-age-entry-estimate").exists)
+        XCTAssertFalse(link.label.contains("38"))
+        VisualAudit.capture("H01 wellness body age beta sparse")
+
+        enterCoverage(from: link)
+        assertAgeLabel("wellness-body-age-detail-beta", contains: "Beta")
+        assertAgeLabel("wellness-body-age-detail-chronological", contains: "40")
+        XCTAssertTrue(element("wellness-body-age-detail-pending").waitForExistence(timeout: 5))
+        XCTAssertFalse(element("wellness-body-age-detail-estimate").exists)
+        VisualAudit.capture("H15 wellness body age beta sparse")
+
+        let evidence = element("wellness-body-age-evidence")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-body-age-evidence", maxSwipes: 6))
+        evidence.tap()
+        XCTAssertTrue(element("wellness-body-age-evidence-row-0").waitForExistence(timeout: 5))
     }
 }

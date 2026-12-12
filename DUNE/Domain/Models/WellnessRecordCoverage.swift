@@ -76,7 +76,7 @@ struct WellnessBodyAgeExperiment: Sendable {
         var id: Date { date }
         let date: Date
         let steps: Double?
-        let watchHeartRateHours: Int
+        let watchHeartRateHours: Int?
     }
 
     struct Model: Sendable {
@@ -105,7 +105,7 @@ struct WellnessBodyAgeExperiment: Sendable {
         func estimate(age: Int, days: [Day]) -> Int? {
             guard (20...84).contains(age), days.count == WellnessBodyAgeExperiment.dayCount,
                   Set(days.map(\.date)).count == days.count,
-                  days.allSatisfy({ $0.watchHeartRateHours >= minimumWatchHours })
+                  days.allSatisfy({ ($0.watchHeartRateHours ?? 0) >= minimumWatchHours })
             else { return nil }
             let counts = days.compactMap(\.steps)
             guard counts.count == days.count, counts.allSatisfy({ $0.isFinite && $0 > 0 }),

@@ -10,6 +10,7 @@ struct WellnessView: View {
     @State private var isShowingRealtimePosture = false
     @State private var lastHandledWeightEntrySignal = 0
     @State private var vitalSourceRefreshGeneration = 0
+    @State private var bodyAge: WellnessBodyAgeExperiment?
     @Environment(\.modelContext) private var modelContext
     @Environment(\.appTheme) private var theme
     @Environment(\.artistTabPlaybackVisible) private var artistTabPlaybackVisible
@@ -20,6 +21,7 @@ struct WellnessView: View {
     private let scrollToTopSignal: Int
     private let openWeightEntrySignal: Int
     private let loadRecordCoverage: @Sendable () async throws -> WellnessRecordCoverage
+    private let bodyAgeResearch: WellnessBodyAgeResearchAccess?
 
     private enum ScrollAnchor: Hashable {
         case top
@@ -36,7 +38,8 @@ struct WellnessView: View {
         scrollToTopSignal: Int = 0,
         refreshSignal: Int = 0,
         openWeightEntrySignal: Int = 0,
-        loadRecordCoverage: @escaping @Sendable () async throws -> WellnessRecordCoverage
+        loadRecordCoverage: @escaping @Sendable () async throws -> WellnessRecordCoverage,
+        bodyAgeResearch: WellnessBodyAgeResearchAccess? = nil
     ) {
         _viewModel = State(initialValue: WellnessViewModel(sharedHealthDataService: sharedHealthDataService, scoreRefreshService: scoreRefreshService))
         self.scrollToTopSignal = scrollToTopSignal
@@ -44,6 +47,7 @@ struct WellnessView: View {
         self.openWeightEntrySignal = openWeightEntrySignal
         self.scoreRefreshService = scoreRefreshService
         self.loadRecordCoverage = loadRecordCoverage
+        self.bodyAgeResearch = bodyAgeResearch
     }
 
     private var comparisonMetrics: [HealthMetric] {
@@ -107,28 +111,7 @@ struct WellnessView: View {
                         )
 
                         if !viewModel.isMirroredReadOnlyMode {
-                            NavigationLink {
-                                WellnessRecordCoverageView(loadCoverage: loadRecordCoverage)
-                            } label: {
-                                StandardCard {
-                                    HStack(spacing: DS.Spacing.md) {
-                                        Image(systemName: "calendar")
-                                            .foregroundStyle(DS.Color.sleep)
-                                            .accessibilityHidden(true)
-                                        Text("Record Coverage")
-                                            .font(.subheadline.weight(.semibold))
-                                        Spacer(minLength: 0)
-                                        Image(systemName: "chevron.right")
-                                            .font(.footnote.weight(.semibold))
-                                            .foregroundStyle(.secondary)
-                                            .accessibilityHidden(true)
-                                    }
-                                    .frame(minHeight: 44)
-                                    .contentShape(Rectangle())
-                                }
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("wellness-record-coverage-link")
+                            recordCoverageLink
                         }
 
                         if hasSummaryData {
@@ -194,6 +177,11 @@ struct WellnessView: View {
                     proxy.scrollTo(ScrollAnchor.top, anchor: .top)
                 }
             }
+        }
+        .task(id: refreshSignal) {
+            guard let bodyAgeResearch else { return }
+            let result = await bodyAgeResearch.load()
+            if !Task.isCancelled { bodyAge = result }
         }
         .backgroundPreferenceValue(TabHeroFramePreferenceKey.self) { heroFrame in
             TabWaveBackground()
@@ -427,6 +415,45 @@ struct WellnessView: View {
             openWeightEntryIfNeeded(signal)
         }
         .englishNavigationTitle("Wellness")
+    }
+
+    private var recordCoverageLink: some View {
+        NavigationLink {
+            WellnessRecordCoverageView(loadCoverage: loadRecordCoverage, bodyAge: $bodyAge, bodyAgeResearch: bodyAgeResearch)
+        } label: {
+            if bodyAgeResearch != nil {
+                HeroCard(tintColor: DS.Color.body) {
+                    HStack(spacing: DS.Spacing.md) {
+                        WellnessBodyAgeSummary(result: bodyAge, placement: .entry)
+                        recordCoverageChevron
+                    }
+                    .contentShape(Rectangle())
+                }
+            } else {
+                StandardCard {
+                    HStack(spacing: DS.Spacing.md) {
+                        Image(systemName: "calendar")
+                            .foregroundStyle(DS.Color.sleep)
+                            .accessibilityHidden(true)
+                        Text("Record Coverage")
+                            .font(.subheadline.weight(.semibold))
+                        Spacer(minLength: 0)
+                        recordCoverageChevron
+                    }
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+                }
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("wellness-record-coverage-link")
+    }
+
+    private var recordCoverageChevron: some View {
+        Image(systemName: "chevron.right")
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(.secondary)
+            .accessibilityHidden(true)
     }
 
     // MARK: - Helpers
