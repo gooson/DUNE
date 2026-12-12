@@ -336,7 +336,7 @@ struct DashboardView: View {
         if let selectedDay, let date = calendar.date(from: selectedDay) {
             return Text(date, format: .dateTime.year().month(.abbreviated).day())
         }
-        return Text(verbatim: "Today")
+        return Text("Today")
     }
 
     private func refreshDisplayedDay() async {
