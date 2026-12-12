@@ -1,0 +1,147 @@
+@preconcurrency import XCTest
+
+/// Opt-in synthetic fixtures exercise Activity's workout-load summary and its native detail routes.
+@MainActor
+final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
+    override var initialTabSelectionArgument: String? { "train" }
+
+    private var fixture: String {
+        switch name {
+        case let test where test.contains("testShortHistory"):
+            "short"
+        case let test where test.contains("testMissingHeartRate"):
+            "nohr"
+        case let test where test.contains("testObservedEmpty"):
+            "zero"
+        case let test where test.contains("testPartialCoverage"):
+            "partial"
+        case let test where test.contains("testFailedQuery"):
+            "failed"
+        default:
+            "ready"
+        }
+    }
+
+    override var additionalLaunchArguments: [String] {
+        ["-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+         "-morningBriefingDisabled", "YES",
+         "--uitest-daily-workout-load", fixture]
+    }
+
+    private enum ID {
+        static let card = "activity-workout-load-card"
+        static let value = "activity-workout-load-value"
+        static let status = "activity-workout-load-status"
+        static let range = "activity-workout-load-range"
+        static let evidenceLink = "activity-workout-load-evidence-link"
+        static let contributionsLink = "activity-workout-load-contributions-link"
+        static let evidenceTitle = "activity-workout-load-evidence-title"
+        static let contributionsTitle = "activity-workout-load-contributions-title"
+        static let baseline = "activity-workout-load-baseline"
+        static func contribution(_ id: String) -> String { "activity-workout-load-contribution-\(id)" }
+    }
+
+    private func element(_ id: String) -> XCUIElement {
+        app.descendants(matching: .any)[id].firstMatch
+    }
+
+    private func showSummary() {
+        navigateToActivity()
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(ID.card, maxSwipes: 10),
+                      "Workout load must be reachable below readiness")
+        XCTAssertTrue(element(ID.value).waitForExistence(timeout: 10))
+        XCTAssertTrue(element(ID.status).waitForExistence(timeout: 10))
+        XCTAssertFalse(element(ID.value).label.isEmpty)
+        XCTAssertFalse(element(ID.status).label.isEmpty)
+    }
+
+    private func open(_ linkID: String, expecting titleID: String) {
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(linkID, maxSwipes: 8),
+                      "\(linkID) must be reachable")
+        let link = app.buttons[linkID].firstMatch
+        XCTAssertTrue(link.exists && link.isHittable, "\(linkID) must be an accessible button")
+        link.tap()
+        XCTAssertTrue(element(titleID).waitForExistence(timeout: 10),
+                      "Native detail must expose \(titleID)")
+    }
+
+    private func returnToSummary(from titleID: String) {
+        let railBack = app.buttons["BackButton"].firstMatch
+        let navigationBack = app.navigationBars.buttons.firstMatch
+        let back = railBack.exists && railBack.isHittable ? railBack : navigationBack
+        XCTAssertTrue(back.waitForExistence(timeout: 5) && back.isHittable,
+                      "Native Back must remain available on \(titleID)")
+        back.tap()
+        XCTAssertTrue(element(titleID).waitForNonExistence(timeout: 5))
+        XCTAssertTrue(element(ID.card).waitForExistence(timeout: 8),
+                      "Back must return to Activity's workout-load summary")
+    }
+
+    func testReadySummaryEvidenceAndContributions() {
+        showSummary()
+        XCTAssertTrue(element(ID.range).waitForExistence(timeout: 5),
+                      "A calibrated fixture must expose its comparison range")
+        XCTAssertFalse(element(ID.range).label.isEmpty)
+        VisualAudit.capture("A01 Today workout load ready summary")
+        addScreenshotAttachment(named: "A01 Today workout load ready summary")
+
+        open(ID.evidenceLink, expecting: ID.evidenceTitle)
+        XCTAssertTrue(element(ID.baseline).waitForExistence(timeout: 5),
+                      "Evidence must explain the historical baseline")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(ID.baseline, maxSwipes: 6))
+        VisualAudit.capture("A21 Today workout load range evidence")
+        addScreenshotAttachment(named: "A21 Today workout load range evidence")
+        returnToSummary(from: ID.evidenceTitle)
+
+        open(ID.contributionsLink, expecting: ID.contributionsTitle)
+        XCTAssertTrue(element(ID.contribution("walk")).waitForExistence(timeout: 5))
+        XCTAssertTrue(element(ID.contribution("stairs")).waitForExistence(timeout: 5))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(ID.contribution("stairs"), maxSwipes: 6))
+        VisualAudit.capture("A22 Today workout load contributions")
+        addScreenshotAttachment(named: "A22 Today workout load contributions")
+        returnToSummary(from: ID.contributionsTitle)
+    }
+
+    func testShortHistoryExplainsMissingBaseline() {
+        showSummary()
+        open(ID.evidenceLink, expecting: ID.evidenceTitle)
+        let baseline = element(ID.baseline)
+        XCTAssertTrue(baseline.waitForExistence(timeout: 5),
+                      "Short history must explain progress toward the seven-day minimum")
+        XCTAssertTrue(baseline.label.contains("More workout days needed"))
+    }
+
+    func testMissingHeartRateDisclosesUnavailableContributions() {
+        showSummary()
+        XCTAssertEqual(element(ID.status).label, "Intensity data is missing")
+        open(ID.contributionsLink, expecting: ID.contributionsTitle)
+        XCTAssertTrue(element(ID.contribution("walk")).waitForExistence(timeout: 5),
+                      "A workout without heart rate must remain visible in the breakdown")
+        XCTAssertTrue(element(ID.contribution("stairs")).waitForExistence(timeout: 5))
+    }
+
+    func testObservedEmptyShowsZero() {
+        showSummary()
+        XCTAssertEqual(element(ID.value).label, "0",
+                      "Observed empty workout visibility may display zero")
+        XCTAssertEqual(element(ID.status).label, "No workouts recorded today")
+    }
+
+    func testPartialCoverageKeepsKnownWorkout() {
+        showSummary()
+        XCTAssertEqual(element(ID.status).label, "Some workout load is missing")
+        open(ID.contributionsLink, expecting: ID.contributionsTitle)
+        XCTAssertTrue(element(ID.contribution("walk")).waitForExistence(timeout: 5),
+                      "The known workout must remain visible in a partial sum")
+        XCTAssertTrue(element(ID.contribution("stairs")).waitForExistence(timeout: 5),
+                      "The workout missing a contribution must be disclosed")
+    }
+
+    func testFailedQueryDoesNotClaimObservedZero() {
+        showSummary()
+        XCTAssertEqual(element(ID.status).label, "Couldn't load workout records")
+        XCTAssertEqual(element(ID.value).label, "—",
+                       "A failed HealthKit query cannot claim an observed zero")
+        open(ID.evidenceLink, expecting: ID.evidenceTitle)
+    }
+}

@@ -68,6 +68,10 @@ struct NotificationActivityDestination: Identifiable, Hashable {
             "exercise-mix-\(requestID)"
         case .trainingReadiness:
             "training-readiness-\(requestID)"
+        case .workoutLoadEvidence:
+            "workout-load-evidence-\(requestID)"
+        case .workoutLoadContributions:
+            "workout-load-contributions-\(requestID)"
         case .weeklyStats:
             "weekly-stats-\(requestID)"
         case .injuryRisk:
@@ -230,7 +234,7 @@ struct ActivityView: View {
                             .frame(maxWidth: .infinity, minHeight: 100)
                     } else {
                         themeReadinessPreview
-
+                        DailyWorkoutLoadCard(snapshot: viewModel.dailyWorkoutLoad)
                         activityFlowContent
                     }
                 }
@@ -1184,6 +1188,10 @@ struct ActivityView: View {
                 readiness: viewModel.trainingReadiness,
                 scoreRefreshService: scoreRefreshService
             )
+        case .workoutLoadEvidence:
+            DailyWorkoutLoadEvidenceView(snapshot: viewModel.dailyWorkoutLoad)
+        case .workoutLoadContributions:
+            DailyWorkoutLoadContributionsView(snapshot: viewModel.dailyWorkoutLoad)
         case .weeklyStats:
             WeeklyStatsDetailView()
         case .injuryRisk:

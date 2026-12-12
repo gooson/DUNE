@@ -63,6 +63,8 @@ SwiftUI View와 인라인 프레젠테이션 **121개**를 화면 단위로 대�
 | A18 | 일관성 설명 | 활동 카드 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Activity/Components/ConsistencyInfoSheet.swift:4` |
 | A19 | 운동 구성 설명 | 활동 카드 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Activity/Components/ExerciseMixInfoSheet.swift:4` |
 | A20 | 추천 장비 정보 | 추천 운동 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Activity/Components/SuggestedWorkoutSection.swift:601` |
+| A21 | 권장 운동량 범위 | 활동 오늘 운동량 | push | 한 열 | 최대 폭 한 열 | 접힘·펼침에서 같은 상세 | `DUNE/Presentation/Activity/DailyWorkoutLoadView.swift` |
+| A22 | 운동별 기여 | 활동 오늘 운동량·권장 범위 | push | 시간순 한 열 | 최대 폭 한 열 | 접힘·펼침에서 같은 상세 | `DUNE/Presentation/Activity/DailyWorkoutLoadView.swift` |
 
 ## 운동 · 계획 · 기록 (33)
 
