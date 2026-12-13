@@ -68,18 +68,27 @@ final class DashboardSmokeTests: UITestBaseCase {
 
         let screen = app.descendants(matching: .any)[AXID.whatsNewScreen].firstMatch
         XCTAssertTrue(screen.waitForExistence(timeout: 5), "Release detail should open from the News filter")
-        XCTAssertTrue(app.staticTexts["1.0.1"].firstMatch.exists)
+        XCTAssertTrue(app.staticTexts["1.1.0"].firstMatch.exists)
         XCTAssertFalse(app.staticTexts["0.9.0"].firstMatch.exists)
         captureStoreEvidence("S05 public release")
 
-        let feature = app.descendants(matching: .any)[AXID.whatsNewRow("life-quick-water")].firstMatch
+        let feature = app.descendants(matching: .any)[AXID.whatsNewRow("todayEnergy")].firstMatch
         XCTAssertTrue(feature.waitForExistence(timeout: 5) && feature.isHittable)
         feature.tap()
 
-        let detail = app.descendants(matching: .any)["whatsnew-detail-life-quick-water"].firstMatch
+        let detail = app.descendants(matching: .any)["whatsnew-detail-todayEnergy"].firstMatch
         XCTAssertTrue(detail.waitForExistence(timeout: 5), "The feature shown in the release opens its detail")
         XCTAssertTrue(app.descendants(matching: .any)["whatsnew-feature-path"].firstMatch.exists)
         captureStoreEvidence("S06 public release feature")
+
+        let artwork = AXID.whatsNewArtwork("todayEnergy", style: "hero")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(artwork))
+        app.buttons[artwork].firstMatch.tap()
+        let done = app.buttons["whatsnew-image-done"].firstMatch
+        XCTAssertTrue(done.waitForExistence(timeout: 5), "Feature artwork opens at full size")
+        done.tap()
+        XCTAssertTrue(done.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(detail.exists, "Closing the artwork returns to the feature")
     }
 
     private func captureStoreEvidence(_ name: String) {
