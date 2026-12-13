@@ -109,7 +109,7 @@ struct WatchWorkoutUpdateValidationTests {
     }
 
     @MainActor
-    @Test("Stair floor corrections update one record and before-edit replays preserve the correction")
+    @Test("Stair measurements and corrections update one record and survive older replays")
     func persistsStairFloorCorrection() throws {
         let schema = Schema([ExerciseRecord.self, WorkoutSet.self, PendingWorkoutReflection.self])
         let container = try ModelContainer(for: schema, configurations:
@@ -141,6 +141,11 @@ struct WatchWorkoutUpdateValidationTests {
         let first = try #require(context.fetch(FetchDescriptor<ExerciseRecord>()).first)
         first.rpe = 7
         try context.save()
+        let level = try #require(CardioMachineLevelChange(elapsedSeconds: 0, level: 8))
+        watch.cardio = WatchCardioDetails(
+            distance: nil, steps: 1_280, pace: nil, floors: 150, averageLevel: 8,
+            maximumLevel: 8, levelChanges: [level], autoIntensity: nil, stairFloorEstimate: 80
+        )
         watch.cardio?.stairFloorCorrection = StairMachineFloorCorrection(
             floors: 83, editedAt: Date(timeIntervalSinceReferenceDate: 100)
         )
@@ -152,7 +157,8 @@ struct WatchWorkoutUpdateValidationTests {
         #expect(record.stairFloorEstimate == 80)
         #expect(record.stairFloorCorrection?.floors == 83)
         #expect(record.rpe == 7)
-        #expect(record.floorsAscended == nil)
+        #expect(record.floorsAscended == 150)
+        #expect(record.cardioMachineLevelChanges == [level])
     }
 
     @Test("Watch completions retain distinct record and set identities without HealthKit")

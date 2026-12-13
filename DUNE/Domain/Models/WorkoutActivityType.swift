@@ -651,13 +651,39 @@ extension WorkoutActivityType {
 enum StairMachineFloorCount: Equatable, Sendable {
     case measured(Double)
     case estimated(Int)
+    case levelEstimated(Int)
     case console(Int)
 
     static let stepsPerFloor = 16
+    // Life Fitness PowerMill reference rates for levels 1...20, in steps per minute.
+    private static let powerMillStepRates = [
+        20, 28, 36, 44, 52, 60, 68, 75, 82, 89, 96, 103, 110, 117, 124, 130, 136, 142, 148, 154
+    ]
+    private static let powerMillStepsPerFloor = 16.25
 
     static func estimate(steps: Int) -> Int? {
         guard (1..<200_000).contains(steps) else { return nil }
         return steps / stepsPerFloor
+    }
+
+    static func estimate(levelChanges: [CardioMachineLevelChange], duration: TimeInterval) -> Int? {
+        // Initial Watch events can land a few seconds after collection starts.
+        guard duration.isFinite, duration > 0, let first = levelChanges.first,
+              (0...min(duration, 5)).contains(first.elapsedSeconds) else { return nil }
+        var segmentStart: TimeInterval = 0
+        var totalSteps: Double = 0
+        for index in levelChanges.indices {
+            let change = levelChanges[index]
+            let nextIndex = index + 1
+            let segmentEnd = nextIndex < levelChanges.count ? levelChanges[nextIndex].elapsedSeconds : duration
+            guard (1...powerMillStepRates.count).contains(change.level),
+                  segmentEnd >= change.elapsedSeconds, segmentEnd <= duration else { return nil }
+            totalSteps += (segmentEnd - segmentStart) * Double(powerMillStepRates[change.level - 1]) / 60
+            segmentStart = segmentEnd
+        }
+        let floors = totalSteps / powerMillStepsPerFloor
+        guard floors < Double(200_000 / stepsPerFloor) else { return nil }
+        return Int(floors)
     }
 
     static func validMeasurement(_ value: Double?) -> Double? {
@@ -671,10 +697,12 @@ enum StairMachineFloorCount: Equatable, Sendable {
     static func resolve(
         measured: Double?,
         estimate: Int?,
+        levelEstimate: Int? = nil,
         correction: StairMachineFloorCorrection?
     ) -> Self? {
         if let correction, correction.isValid { return .console(correction.floors) }
         if let measured = validMeasurement(measured) { return .measured(measured) }
+        if let levelEstimate = validEstimate(levelEstimate) { return .levelEstimated(levelEstimate) }
         return validEstimate(estimate).map(Self.estimated)
     }
 }

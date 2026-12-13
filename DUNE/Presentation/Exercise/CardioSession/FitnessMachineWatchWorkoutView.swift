@@ -81,7 +81,7 @@ struct FitnessMachineWatchWorkoutView: View {
                     || floors != lastFloors || now.timeIntervalSince(lastContextUpdate) >= 8
                 connection.sendFitnessMachineWorkout(
                     .init(startedAt: watchStart, updatedAt: now, state: deviceState,
-                          floorStatus: floorStatus, floors: floors),
+                          floorStatus: floorStatus, floors: floors, floorsReceivedAt: reading?.receivedAt),
                     updateContext: updateContext
                 )
                 if updateContext {

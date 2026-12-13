@@ -176,20 +176,25 @@ struct CardioMainMetricsPage: View {
     private func stairFloorMetrics(now: Date) -> some View {
         let machine = fixtureFitnessMachineWorkout(at: now)
             ?? connectivity.fitnessMachineWorkout(for: workoutManager.startDate, at: now)
+        let currentMachineFloors = machine.flatMap { snapshot in
+            snapshot.state == .connected && snapshot.displayFloorStatus(at: now) == .current ? snapshot.floors : nil
+        }
+        let count = workoutManager.stairMachineFloorCount(at: now)
         let layout = dynamicTypeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(spacing: DS.Spacing.xs))
             : AnyLayout(HStackLayout(spacing: DS.Spacing.sm))
         return VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
             layout {
-                stairFloorMetric(machine: machine)
+                stairFloorMetric(machineFloors: currentMachineFloors, count: count)
                 if workoutManager.supportsMachineLevel { currentLevelRow }
+            }
+            if currentMachineFloors == nil, let source = count?.watchEstimateSource {
+                Text(source)
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
             }
             if let machine {
                 fitnessMachineStatus(machine, now: now)
-            } else if case .estimated = workoutManager.stairMachineFloorCount {
-                Text("Watch steps · 16 per floor")
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
             }
         }
     }
@@ -208,14 +213,12 @@ struct CardioMainMetricsPage: View {
 #endif
     }
 
-    private func stairFloorMetric(machine: WatchFitnessMachineWorkout?) -> some View {
-        let count = workoutManager.stairMachineFloorCount
-        let title: LocalizedStringKey = machine == nil
+    private func stairFloorMetric(machineFloors: Double?, count: StairMachineFloorCount?) -> some View {
+        let title: LocalizedStringKey = machineFloors == nil
             ? (count?.watchTitle ?? LocalizedStringKey("Floors Climbed"))
             : LocalizedStringKey("Machine floors")
-        let value = machine.map { snapshot in
-            snapshot.floors.map { $0.formatted(.number.precision(.fractionLength(0...1))) }
-                ?? String(localized: "Waiting for floors")
+        let value = machineFloors.map {
+            $0.formatted(.number.precision(.fractionLength(0...1)))
         } ?? count?.watchValue ?? (workoutManager.canEstimateStairFloors
             ? String(localized: "Detecting steps") : String(localized: "No floors recorded"))
         return VStack(spacing: DS.Spacing.xxs) {
@@ -250,17 +253,19 @@ struct CardioMainMetricsPage: View {
                     case .connected:
                         switch machine.displayFloorStatus(at: now) {
                         case .current: Text("Machine connected")
-                        case .last: Text("Last machine value")
+                        case .last: Text("Machine updates paused")
                         case .awaiting: Text("Waiting for machine")
                         }
                     case .disconnected: Text("Link lost")
                     case .unavailable: Text("Machine unavailable")
                     }
                 }
-                if machine.floors != nil,
-                   machine.displayFloorStatus(at: now) == .last,
-                   (machine.state != .connected || isStale) {
-                    Text("Last machine value")
+                if let floors = machine.floors, machine.displayFloorStatus(at: now) == .last {
+                    HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.xxs) {
+                        Text("Last machine value")
+                        Text(floors.formatted(.number.precision(.fractionLength(0...1))))
+                            .fixedSize()
+                    }
                 }
             }
             .font(.caption2)

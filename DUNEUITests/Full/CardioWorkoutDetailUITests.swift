@@ -143,7 +143,8 @@ final class CardioWorkoutDetailUITests: ActivityExerciseSeededUITestBaseCase {
 
         let floorCount = item("cardio-detail-stair-floor-count")
         try reveal(floorCount, in: detailScroll, maxSwipes: 8)
-        XCTAssertTrue(floorCount.label.contains("80"), "Expected 80 estimated floors: \(floorCount.label)")
+        XCTAssertTrue(floorCount.label.contains("25"), "Expected 25 level-estimated floors: \(floorCount.label)")
+        XCTAssertTrue(app.staticTexts["Levels · PowerMill reference"].firstMatch.exists)
         addScreenshotAttachment(named: "W27-stairs-floor-estimate")
         VisualAudit.capture("W27 stairs floor estimate")
 

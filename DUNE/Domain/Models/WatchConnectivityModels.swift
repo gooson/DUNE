@@ -21,6 +21,7 @@ struct WatchFitnessMachineWorkout: Codable, Sendable, Equatable {
     let state: ConnectionState
     let floorStatus: FloorStatus
     let floors: Double?
+    var floorsReceivedAt: Date? = nil
 
     func isValid(at now: Date) -> Bool {
         guard startedAt <= updatedAt, updatedAt <= now.addingTimeInterval(5) else { return false }
@@ -48,6 +49,13 @@ struct WatchFitnessMachineWorkout: Codable, Sendable, Equatable {
     func displayFloorStatus(at now: Date) -> FloorStatus {
         if floorStatus == .current, now.timeIntervalSince(updatedAt) > Self.freshnessInterval { return .last }
         return floorStatus
+    }
+
+    func measuredFloors(at end: Date) -> Double? {
+        guard state == .connected, floorStatus == .current, let floorsReceivedAt,
+              floorsReceivedAt >= startedAt,
+              (0...10).contains(end.timeIntervalSince(floorsReceivedAt)) else { return nil }
+        return StairMachineFloorCount.validMeasurement(floors)
     }
 }
 

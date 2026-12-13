@@ -1004,6 +1004,14 @@ struct DUNEApp: App {
         if record.stairFloorEstimate == nil {
             record.stairFloorEstimate = StairMachineFloorCount.validEstimate(cardio.stairFloorEstimate)
         }
+        if StairMachineFloorCount.validMeasurement(record.floorsAscended) == nil,
+           let measured = StairMachineFloorCount.validMeasurement(cardio.floors) {
+            record.floorsAscended = measured
+        }
+        if record.cardioMachineLevelChangesData == nil,
+           StairMachineFloorCount.estimate(levelChanges: cardio.levelChanges, duration: record.duration) != nil {
+            record.cardioMachineLevelChangesData = try? JSONEncoder().encode(cardio.levelChanges)
+        }
         if let correction = cardio.stairFloorCorrection, correction.isNewer(than: record.stairFloorCorrection) {
             record.stairFloorCorrection = correction
         }

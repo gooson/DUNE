@@ -179,8 +179,14 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         let liveCount = app.descendants(matching: .any)["watch-cardio-stair-floor-count"].firstMatch
         for _ in 0..<3 where !liveCount.exists { app.swipeLeft() }
         XCTAssertTrue(liveCount.waitForExistence(timeout: 5))
-        XCTAssertTrue(accessibleMetricText(liveCount).contains("80"),
-                      "1280 steps should estimate 80 floors: \(accessibleMetricText(liveCount))")
+        let elapsed = app.staticTexts["watch-cardio-elapsed-time"].firstMatch
+        let clock = elapsed.label.split(separator: ":").compactMap { Int($0) }
+        XCTAssertEqual(clock.count, 2)
+        let activeSeconds = clock.reduce(0) { $0 * 60 + $1 }
+        let expected = Double(activeSeconds) * 89 / (60 * 16.25)
+        let liveFloors = try XCTUnwrap(Int(accessibleMetricText(liveCount).filter(\.isNumber)))
+        XCTAssertEqual(Double(liveFloors), expected, accuracy: 1)
+        XCTAssertTrue(app.staticTexts["PowerMill levels"].firstMatch.exists)
         addScreenshotAttachment(named: "watch-stair-floor-live-estimate")
 
         for _ in 0..<4 { app.swipeRight() }
@@ -212,8 +218,10 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         XCTAssertTrue(summaryCount.exists && summaryCount.isHittable)
         XCTAssertLessThanOrEqual(summaryCount.frame.maxY, done.frame.minY,
                                  "The floor row should clear the fixed Done button")
-        XCTAssertTrue(accessibleMetricText(summaryCount).contains("80"),
-                      "Summary should retain 80 estimated floors: \(accessibleMetricText(summaryCount))")
+        let summaryFloors = try XCTUnwrap(Int(accessibleMetricText(summaryCount).filter(\.isNumber)))
+        XCTAssertGreaterThanOrEqual(summaryFloors, liveFloors)
+        XCTAssertLessThanOrEqual(summaryFloors, liveFloors + 3)
+        XCTAssertTrue(app.staticTexts["PowerMill levels"].firstMatch.exists)
         addScreenshotAttachment(named: "watch-stair-floor-summary-estimate")
 
         let saveStatus = app.staticTexts[WatchAXID.sessionSummarySaveStatus].firstMatch
@@ -230,19 +238,23 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
     }
 
     func testStairFTMSLastValueKeepsWatchElapsedAndHeartRate() throws {
-        startStairZoneWorkout(arguments: ["--ui-watch-six-zones", "--ui-watch-ftms-disconnected"])
+        startStairZoneWorkout(arguments: [
+            "--ui-watch-six-zones", "--ui-watch-ftms-disconnected", "--ui-watch-stair-floor-estimate"
+        ])
 
         let floors = app.descendants(matching: .any)["watch-cardio-stair-floor-count"].firstMatch
         XCTAssertTrue(floors.waitForExistence(timeout: 5))
         for _ in 0..<3 where !floors.isHittable { app.swipeLeft() }
         XCTAssertTrue(floors.isHittable, "Machine floors should be visible before capture")
-        XCTAssertTrue(accessibleMetricText(floors).contains("52"),
-                      "The current Watch stair workout should show the last machine value")
+        let estimate = try XCTUnwrap(Int(accessibleMetricText(floors).filter(\.isNumber)))
+        XCTAssertTrue((54...59).contains(estimate), "Expected the live 10-minute level estimate")
+        XCTAssertTrue(app.staticTexts["PowerMill levels"].firstMatch.exists)
 
         let status = app.descendants(matching: .any)["watch-machine-connection-status"].firstMatch
         XCTAssertTrue(status.waitForExistence(timeout: 5))
         XCTAssertTrue(status.label.contains("Link lost"))
         XCTAssertTrue(status.label.contains("Last machine value"))
+        XCTAssertTrue(status.label.contains("52"))
         XCTAssertTrue(app.buttons["watch-machine-reconnect"].firstMatch.exists)
 
         let elapsed = app.staticTexts["watch-cardio-elapsed-time"].firstMatch
