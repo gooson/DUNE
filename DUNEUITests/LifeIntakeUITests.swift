@@ -366,7 +366,16 @@ final class LifeIntakeKoreanUITests: UITestBaseCase {
         XCTAssertEqual(back.label, "섭취 내역으로 돌아가기")
         let caffeine = app.segmentedControls["life-intake-kind"].buttons["카페인"].firstMatch
         XCTAssertTrue(caffeine.waitForExistence(timeout: 5))
+        let waterKind = app.segmentedControls["life-intake-kind"].buttons["물"].firstMatch
+        let amount = app.textFields["life-intake-amount"].firstMatch
+        let save = app.buttons["life-intake-save"].firstMatch
+        XCTAssertTrue(app.fillTextInput("life-intake-amount", with: "250", clearExisting: false))
+        app.finishIntakeInput()
         caffeine.tap()
+        XCTAssertFalse(save.isEnabled, "Water volume must never become a caffeine dose")
+        XCTAssertNotEqual(amount.value as? String, "250")
+        VisualAudit.capture("L14 coffee independent empty dose")
+        addScreenshotAttachment(named: "life-coffee-empty-dose")
         let plus = app.buttons["life-intake-coffee-step-plus"].firstMatch
         XCTAssertTrue(plus.waitForExistence(timeout: 5))
         XCTAssertTrue(app.fillTextInput("life-intake-amount", with: "75", clearExisting: false))
@@ -377,6 +386,14 @@ final class LifeIntakeKoreanUITests: UITestBaseCase {
         XCTAssertTrue(app.fillTextInput("life-intake-coffee-volume", with: "300", clearExisting: false))
         app.finishIntakeInput()
         app.includeCoffeeInWater()
+        waterKind.tap()
+        XCTAssertEqual(amount.value as? String, "250")
+        VisualAudit.capture("L14 coffee restored water")
+        addScreenshotAttachment(named: "life-coffee-restored-water")
+        caffeine.tap()
+        XCTAssertEqual(amount.value as? String, "80")
+        XCTAssertEqual(app.textFields["life-intake-coffee-volume"].firstMatch.value as? String, "300")
+        XCTAssertEqual(app.switches["life-intake-coffee-include-water"].firstMatch.value as? String, "1")
         VisualAudit.capture("L14 coffee 80 mg 300 mL")
         addScreenshotAttachment(named: "life-coffee-ko-add")
         app.buttons["life-intake-save"].firstMatch.tap()

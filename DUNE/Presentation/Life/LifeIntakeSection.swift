@@ -29,7 +29,9 @@ struct LifeIntakeSection: View {
         let id: UUID?
         let returnToHistory: Bool
         var kind: IntakeKind
-        var amountInput: String
+        var waterInput: String
+        var caffeineInput: String
+        var amountInput: String { kind == .water ? waterInput : caffeineInput }
         var consumedAt: Date
         var useNow: Bool
         var coffeeName: String
@@ -49,8 +51,9 @@ struct LifeIntakeSection: View {
 
         var snapshot: Snapshot {
             Snapshot(kind: kind, amount: amountInput, consumedAt: consumedAt,
-                     useNow: useNow, name: coffeeName, volume: volumeInput,
-                     includesWater: includesWater)
+                     useNow: useNow, name: kind == .caffeine ? coffeeName : "",
+                     volume: kind == .caffeine ? volumeInput : "",
+                     includesWater: kind == .caffeine && includesWater)
         }
         var isDirty: Bool { snapshot != initial }
 
@@ -68,14 +71,16 @@ struct LifeIntakeSection: View {
              useNow: Bool, returnToHistory: Bool, coffee: CoffeeDetails? = nil) {
             self.id = id
             self.kind = kind
-            self.amountInput = amount.map { String($0) } ?? ""
+            let input = amount.map(String.init) ?? ""
+            waterInput = kind == .water ? input : ""
+            caffeineInput = kind == .caffeine ? input : ""
             self.consumedAt = consumedAt
             self.useNow = useNow
             self.returnToHistory = returnToHistory
             coffeeName = coffee?.name ?? ""
             volumeInput = coffee?.volumeML.map(String.init) ?? ""
             includesWater = coffee?.includesWater ?? false
-            initial = Snapshot(kind: kind, amount: amount.map(String.init) ?? "",
+            initial = Snapshot(kind: kind, amount: input,
                                consumedAt: consumedAt, useNow: useNow,
                                name: coffee?.name ?? "", volume: coffee?.volumeML.map(String.init) ?? "",
                                includesWater: coffee?.includesWater ?? false)
@@ -522,7 +527,7 @@ struct LifeIntakeSection: View {
             if draft.kind == .water {
                 Section("Water amount") {
                     HStack {
-                        TextField("Amount", text: $draft.amountInput)
+                        TextField("Amount", text: $draft.waterInput)
                             .keyboardType(amountKeyboard)
                             .accessibilityIdentifier("life-intake-amount")
                         Text("mL").foregroundStyle(.secondary)
@@ -542,7 +547,7 @@ struct LifeIntakeSection: View {
                         .accessibilityLabel("Decrease caffeine by 5 mg")
                         .accessibilityIdentifier("life-intake-coffee-step-minus")
                         Spacer(minLength: 0)
-                        TextField("—", text: $draft.amountInput)
+                        TextField("—", text: $draft.caffeineInput)
                             .accessibilityLabel("Caffeine amount")
                             .keyboardType(amountKeyboard)
                             .multilineTextAlignment(.trailing)
@@ -577,13 +582,13 @@ struct LifeIntakeSection: View {
                         TextField("Coffee name (optional)", text: $draft.coffeeName)
                             .textInputAutocapitalization(.words)
                             .accessibilityIdentifier("life-intake-coffee-name")
-                        if !store.favorites.isEmpty {
+                        let favorites = store.favorites
+                        if !favorites.isEmpty {
                             Menu {
-                                ForEach(store.favorites.indices, id: \.self) { index in
-                                    let serving = store.favorites[index]
+                                ForEach(favorites, id: \.name) { serving in
                                     Button {
                                         draft.coffeeName = serving.name ?? ""
-                                        draft.amountInput = String(serving.caffeineMG)
+                                        draft.caffeineInput = String(serving.caffeineMG)
                                         draft.volumeInput = serving.volumeML.map(String.init) ?? ""
                                         draft.includesWater = serving.includesWater
                                     } label: {
@@ -947,8 +952,8 @@ struct LifeIntakeSection: View {
     }
 
     private func adjustCaffeine(_ draft: FormDraft, by step: Int) {
-        let current = min(9_999, max(0, Int(draft.amountInput) ?? 0))
-        draft.amountInput = String(min(9_999, max(1, current + step)))
+        let current = min(9_999, max(0, Int(draft.caffeineInput) ?? 0))
+        draft.caffeineInput = String(min(9_999, max(1, current + step)))
     }
 
     private func saveFavorite(_ draft: FormDraft) {
