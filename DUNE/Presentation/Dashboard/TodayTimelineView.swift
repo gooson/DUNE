@@ -33,22 +33,44 @@ private struct TodayTimelinePreview<Between: View>: View {
     @State private var health = TodayTimelineHealth()
 
     var body: some View {
-        if let window = TodayEnergyWindow(
-            day: interval.start,
-            now: TodayEnergyExample.displayNow(DashboardClock.now(), for: interval.start, calendar: calendar),
-            calendar: calendar
-        ) {
-            let example = TodayEnergyExample.make(window: window, calendar: calendar)
-            TodayEnergyCard(example: example) {
-                timelineContent { timeline, partial in
-                    TodayEnergyView(window: window, example: example, timeline: timeline, healthStatus: health.status,
+        timelineContent { timeline, partial in
+            TimelineView(.periodic(from: .now, by: 300)) { _ in
+                if let window = energyWindow {
+                    let example = TodayEnergyExample.make(window: window, calendar: calendar)
+                    TodayEnergyCard(estimate: estimate(for: timeline, in: window, example: example),
+                                    showsExample: example != nil, isLoading: health.status == .loading) {
+                        energyDetail()
+                    }
+                }
+            }
+            between()
+            timelineCard(timeline, partial: partial)
+        }
+    }
+
+    private var energyWindow: TodayEnergyWindow? {
+        TodayEnergyWindow(day: interval.start,
+                          now: TodayEnergyExample.displayNow(DashboardClock.now(), for: interval.start, calendar: calendar),
+                          calendar: calendar)
+    }
+
+    private func estimate(
+        for timeline: TodayTimeline, in window: TodayEnergyWindow, example: TodayEnergyExample?
+    ) -> TodayEnergyEstimate? {
+        example?.estimate ?? (health.status == .loaded ? timeline.energyEstimate(in: window) : nil)
+    }
+
+    private func energyDetail() -> some View {
+        timelineContent { timeline, partial in
+            TimelineView(.periodic(from: .now, by: 300)) { _ in
+                if let window = energyWindow {
+                    let example = TodayEnergyExample.make(window: window, calendar: calendar)
+                    TodayEnergyView(window: window, example: example,
+                                    estimate: estimate(for: timeline, in: window, example: example),
+                                    timeline: timeline, healthStatus: health.status,
                                     localDataPartial: partial, canReadHealth: canReadHealth, calendar: calendar)
                 }
             }
-        }
-        between()
-        timelineContent { timeline, partial in
-            timelineCard(timeline, partial: partial)
         }
     }
 

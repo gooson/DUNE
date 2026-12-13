@@ -105,6 +105,31 @@ final class TodayEnergyUITests: SeededUITestBaseCase {
         XCTAssertTrue(element("today-energy-open").waitForExistence(timeout: 8))
     }
 
+    func testCalculatedEstimateMatchesTodayAndDetail() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments.removeAll { $0 == "--ui-today-energy-fixture" }
+        configuration.shouldSeedMockData = false
+        configuration.additionalArguments.append("--ui-today-energy-calculated")
+        launchApp(with: configuration)
+
+        navigateToDashboard()
+        let open = element("today-energy-open")
+        XCTAssertTrue(open.waitForExistence(timeout: 12))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("today-energy-open", maxSwipes: 8))
+        let todayEstimate = element("today-energy-estimate")
+        XCTAssertTrue(todayEstimate.waitForExistence(timeout: 10))
+        XCTAssertEqual(todayEstimate.label, "63%",
+                       "429 minutes of sleep and 21 minutes of recorded workout should yield 63%")
+        capture("T03-Today-energy-calculated-preview")
+
+        open.auditTap()
+        XCTAssertTrue(element("today-energy-detail").waitForExistence(timeout: 10))
+        let detailEstimate = element("today-energy-estimate")
+        XCTAssertTrue(detailEstimate.waitForExistence(timeout: 10))
+        XCTAssertEqual(detailEstimate.label, "63%")
+        capture("T28-Today-energy-calculated-detail")
+    }
+
     func testPartialFixtureKeepsLastEstimateAndMarksGap() {
         var configuration = launchConfiguration
         configuration.additionalArguments.append("--ui-today-energy-partial")
@@ -133,6 +158,7 @@ final class TodayEnergyUITests: SeededUITestBaseCase {
     func testNoEstimateStillShowsRecordedTimeline() {
         var configuration = launchConfiguration
         configuration.additionalArguments.removeAll { $0 == "--ui-today-energy-fixture" }
+        configuration.additionalArguments.append("--ui-today-energy-missing-sleep")
         launchApp(with: configuration)
         openEnergy()
         XCTAssertTrue(element("today-energy-unavailable").waitForExistence(timeout: 8))

@@ -2,7 +2,9 @@ import SwiftData
 import SwiftUI
 
 struct TodayEnergyCard<Destination: View>: View {
-    let example: TodayEnergyExample?
+    let estimate: TodayEnergyEstimate?
+    let showsExample: Bool
+    let isLoading: Bool
     @ViewBuilder let destination: () -> Destination
 
     var body: some View {
@@ -26,9 +28,9 @@ struct TodayEnergyCard<Destination: View>: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("today-energy-open")
-                TodayEnergyReadout(point: example?.latest)
-                if let example {
-                    TodayEnergyMiniTrend(example: example)
+                TodayEnergyReadout(point: estimate?.latest, showsExample: showsExample, isLoading: isLoading)
+                if let estimate, estimate.points.count > 1 {
+                    TodayEnergyMiniTrend(estimate: estimate)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -37,7 +39,9 @@ struct TodayEnergyCard<Destination: View>: View {
 }
 
 private struct TodayEnergyReadout: View {
-    let point: TodayEnergyExample.Point?
+    let point: TodayEnergyEstimate.Point?
+    let showsExample: Bool
+    let isLoading: Bool
     var isDetail = false
 
     var body: some View {
@@ -68,9 +72,11 @@ private struct TodayEnergyReadout: View {
                         }
                     }
                     .accessibilityElement(children: .combine)
-                    Text("Example Estimate").foregroundStyle(Color.primary.opacity(0.8))
+                    if showsExample {
+                        Text("Example Estimate").foregroundStyle(Color.primary.opacity(0.8))
+                    }
                 } else {
-                    Text("Energy Estimate Not Yet Offered")
+                    Text(isLoading ? "Loading Health Records" : "More Health Records Needed")
                         .multilineTextAlignment(.trailing)
                         .accessibilityIdentifier("today-energy-unavailable")
                 }
@@ -107,6 +113,7 @@ private struct TodayEnergyReadout: View {
 struct TodayEnergyView: View {
     let window: TodayEnergyWindow
     let example: TodayEnergyExample?
+    let estimate: TodayEnergyEstimate?
     let timeline: TodayTimeline
     let healthStatus: TodayTimelineHealth.Status
     let localDataPartial: Bool
@@ -122,11 +129,13 @@ struct TodayEnergyView: View {
     @Query private var eveningLocal: [ExerciseRecord]
     private let calendar: Calendar
 
-    init(window: TodayEnergyWindow, example: TodayEnergyExample?, timeline: TodayTimeline,
+    init(window: TodayEnergyWindow, example: TodayEnergyExample?, estimate: TodayEnergyEstimate?,
+         timeline: TodayTimeline,
          healthStatus: TodayTimelineHealth.Status, localDataPartial: Bool, canReadHealth: Bool,
          calendar: Calendar) {
         self.window = window
         self.example = example
+        self.estimate = estimate
         self.timeline = timeline
         self.healthStatus = healthStatus
         self.localDataPartial = localDataPartial
@@ -206,7 +215,8 @@ struct TodayEnergyView: View {
                 }
                 HeroCard(tintColor: .accentColor) {
                     VStack(alignment: .leading, spacing: DS.Spacing.md) {
-                        TodayEnergyReadout(point: example?.latest, isDetail: true)
+                        TodayEnergyReadout(point: estimate?.latest, showsExample: example != nil,
+                                           isLoading: healthStatus == .loading, isDetail: true)
                         chartCard
                     }
                 }
@@ -237,18 +247,20 @@ struct TodayEnergyView: View {
 
     private var chartCard: some View {
         VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-            Text(example == nil ? "Recorded Timeline" : "Energy Timeline")
+            Text(estimate == nil ? "Recorded Timeline" : "Energy Timeline")
                 .font(.headline)
                 .accessibilityAddTraits(.isHeader)
             Self.dateRange(window.interval)
             if example == nil {
-                Text("Explore the records available for this day.")
+                Text(estimate == nil
+                     ? "A completed sleep record and available workout history are needed for an estimate."
+                     : "Estimated from sleep, time awake, and recorded workouts.")
                     .font(.caption)
                     .foregroundStyle(Color.primary.opacity(0.8))
             }
 
             TodayEnergyChart(window: window, period: period, observations: observations,
-                             samples: samples, example: example)
+                             samples: samples, estimate: estimate)
             HStack(spacing: DS.Spacing.sm) {
                 Label {
                     Text("Sleep")

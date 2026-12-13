@@ -65,7 +65,10 @@ final class TodayTimelineHealth {
                 return
             }
             let day = request.day.start
-            if let previous = calendar.date(byAdding: .day, value: -1, to: day),
+            sleep = []
+            workouts = []
+            if !arguments.contains("--ui-today-energy-missing-sleep"),
+               let previous = calendar.date(byAdding: .day, value: -1, to: day),
                let start = calendar.date(bySettingHour: 23, minute: 38, second: 0, of: previous),
                let end = calendar.date(bySettingHour: 6, minute: 47, second: 0, of: day) {
                 let stage = SleepStage(stage: .core, duration: end.timeIntervalSince(start),
@@ -211,5 +214,24 @@ struct TodayTimelineData<Content: View>: View {
             .task(id: request) {
                 await health.load(request, calendar: calendar, sharedService: sharedHealthService)
             }
+    }
+}
+
+
+extension TodayTimeline {
+    func energyEstimate(in window: TodayEnergyWindow) -> TodayEnergyEstimate? {
+        let sleep = timed.compactMap { row -> CalculateTodayEnergyUseCase.Sleep? in
+            guard case .sleep(let session) = row.record else { return nil }
+            return .init(start: session.start, end: session.end, minutes: session.minutes)
+        }
+        let workouts = timed.compactMap { row -> DateInterval? in
+            guard let observation = TodayEnergyObservation(row: row), !observation.isSleep,
+                  observation.start.timeIntervalSinceReferenceDate.isFinite,
+                  observation.end.timeIntervalSinceReferenceDate.isFinite,
+                  observation.end > observation.start else { return nil }
+            return .init(start: observation.start, end: observation.end)
+        }
+        return CalculateTodayEnergyUseCase.execute(sleep: sleep, workouts: workouts,
+                                                   dayStart: window.midnight, through: window.interval.end)
     }
 }
