@@ -216,6 +216,16 @@ struct TodayTimelineData<Content: View>: View {
         _habitLogs = Query(filter: #Predicate<HabitLog> { log in log.date >= start && log.date < end })
     }
 
+    private var localWorkoutsAvailable: Bool {
+        #if DEBUG
+        let arguments = ProcessInfo.processInfo.arguments
+        if arguments.contains("--uitesting"), arguments.contains("--ui-today-energy-local-incomplete") {
+            return false
+        }
+        #endif
+        return _records.fetchError == nil
+    }
+
     var body: some View {
         let tombstones = DeletedWorkoutTombstoneStore.shared.tombstonedIDs
         let linkedIDs = store.plan.items(on: interval.start, calendar: calendar).flatMap(\.completedRecordIDs)
@@ -223,16 +233,9 @@ struct TodayTimelineData<Content: View>: View {
         let request = TodayTimelineHealth.Request(day: interval, canRead: canReadHealth,
                                                   unresolved: Set(linkedIDs).subtracting(localIDs),
                                                   tombstones: tombstones, revision: revision)
-        var workoutsAvailable = _records.fetchError == nil
-        #if DEBUG
-        let arguments = ProcessInfo.processInfo.arguments
-        if arguments.contains("--uitesting"), arguments.contains("--ui-today-energy-local-incomplete") {
-            workoutsAvailable = false
-        }
-        #endif
         let coverage = TodayTimelineLocalCoverage(
-            isPartial: store.errorMessage != nil || !workoutsAvailable || _habitLogs.fetchError != nil,
-            workoutsAvailable: workoutsAvailable
+            isPartial: store.errorMessage != nil || !localWorkoutsAvailable || _habitLogs.fetchError != nil,
+            workoutsAvailable: localWorkoutsAvailable
         )
         let timeline = TodayTimeline(interval: interval, calendar: calendar, now: DashboardClock.now(),
                                      sleep: health.sleep, sleepTotal: health.sleepTotal, records: records, workouts: health.workouts,
