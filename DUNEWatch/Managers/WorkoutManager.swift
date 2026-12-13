@@ -145,6 +145,7 @@ final class WorkoutManager: NSObject {
 
     /// Total flights (floors) climbed (stair climber mode only).
     private(set) var floorsClimbed: Double = 0
+    private var completedFitnessMachineFloors: Double?
     private var stairStepCounter = StairMachineStepCounter()
 
     var isStairMachineWorkout: Bool {
@@ -158,9 +159,19 @@ final class WorkoutManager: NSObject {
         isStairMachineWorkout ? stairStepCounter.estimatedFloors : nil
     }
 
-    var stairMachineFloorCount: StairMachineFloorCount? {
+    var recordedFloorsClimbed: Double { completedFitnessMachineFloors ?? floorsClimbed }
+
+    func stairMachineFloorCount(at date: Date, correction: StairMachineFloorCorrection? = nil) -> StairMachineFloorCount? {
         guard isStairMachineWorkout else { return nil }
-        return StairMachineFloorCount.resolve(measured: floorsClimbed, estimate: stairFloorEstimate, correction: nil)
+        return StairMachineFloorCount.resolve(
+            measured: recordedFloorsClimbed,
+            estimate: stairFloorEstimate,
+            levelEstimate: StairMachineFloorCount.estimate(
+                levelChanges: machineLevelChanges,
+                duration: completedDuration ?? activeElapsedTime(at: date)
+            ),
+            correction: correction
+        )
     }
     /// Current machine level for non-distance machine cardio sessions.
     private(set) var currentMachineLevel: Int?
@@ -502,6 +513,7 @@ final class WorkoutManager: NSObject {
         self.steps = 0
         self.currentPace = 0
         self.floorsClimbed = 0
+        completedFitnessMachineFloors = nil
         stairStepCounter = StairMachineStepCounter()
         self.currentMachineLevel = nil
         self.averageMachineLevel = nil
@@ -527,6 +539,16 @@ final class WorkoutManager: NSObject {
             if let initialLevel {
                 setMachineLevel(initialLevel)
             }
+#if DEBUG && targetEnvironment(simulator)
+            if ProcessInfo.processInfo.arguments.contains("--ui-watch-stair-floor-estimate"),
+               isStairMachineWorkout, let startDate,
+               let change = CardioMachineLevelChange(elapsedSeconds: 0, level: 10) {
+                self.startDate = startDate.addingTimeInterval(-600)
+                currentMachineLevel = change.level
+                maxMachineLevel = change.level
+                machineLevelChanges = [change]
+            }
+#endif
             fetchTreadmillBodyMassIfNeeded()
         } catch {
             activeStairProgram = nil
@@ -897,6 +919,7 @@ final class WorkoutManager: NSObject {
         stairIntervalCueTask = nil
         stopRouteCapture()
         completedDuration = activeElapsedTime(at: endDate)
+        captureFitnessMachineFloors(at: endDate)
         captureMachineLevelSegment(until: endDate)
         if isStairMachineWorkout, isPaused {
             stairStepCounter.endWhilePaused()
@@ -1240,6 +1263,7 @@ final class WorkoutManager: NSObject {
 
     func reset() {
         stairStepCounter = StairMachineStepCounter()
+        completedFitnessMachineFloors = nil
         // Keep the acknowledgement after clearing the recovery snapshot. A later recovery
         // request may still return this HealthKit session after the summary was dismissed.
         if isSessionEnded, let startDate {
@@ -1932,6 +1956,12 @@ final class WorkoutManager: NSObject {
         }
     }
 
+    private func captureFitnessMachineFloors(at end: Date) {
+        guard isStairMachineWorkout else { return }
+        completedFitnessMachineFloors = WatchConnectivityManager.shared
+            .fitnessMachineWorkout(for: startDate, at: end)?.measuredFloors(at: end)
+    }
+
     private func reconcileStairFloorStatistics(_ workout: HKWorkout) {
         let floors = workout.statistics(for: HKQuantityType(.flightsClimbed))?
             .sumQuantity()?.doubleValue(for: .count())
@@ -2252,7 +2282,10 @@ extension WorkoutManager: HKWorkoutSessionDelegate {
                 let endedBuilder = builder
                 let endedWorkoutMode = workoutMode
                 let endedStartDate = startDate
-                if completedDuration == nil { completedDuration = activeElapsedTime(at: date) }
+                if completedDuration == nil {
+                    completedDuration = activeElapsedTime(at: date)
+                    captureFitnessMachineFloors(at: date)
+                }
                 if isStairMachineWorkout {
                     if isPaused { stairStepCounter.endWhilePaused() }
                     stairStepCounter.update(total: currentStairStepTotal())

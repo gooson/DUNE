@@ -85,7 +85,7 @@ final class ImportedStairFloorCorrectionStore: @unchecked Sendable {
 
     static func displayCount(
         confirmedHealthKitFloors: Double? = nil,
-        measured: Double?, estimate: Int? = nil,
+        measured: Double?, estimate: Int? = nil, levelEstimate: Int? = nil,
         correction: StairMachineFloorCorrection?, hasLinkedRecord: Bool = false
     ) -> StairMachineFloorCount? {
         if let measured = StairMachineFloorCount.validMeasurement(confirmedHealthKitFloors) {
@@ -94,6 +94,7 @@ final class ImportedStairFloorCorrectionStore: @unchecked Sendable {
         return StairMachineFloorCount.resolve(
             measured: measured,
             estimate: estimate,
+            levelEstimate: levelEstimate,
             correction: hasLinkedRecord || StairMachineFloorCount.validMeasurement(measured) == nil ? correction : nil
         )
     }

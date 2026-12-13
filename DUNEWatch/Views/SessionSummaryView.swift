@@ -374,11 +374,7 @@ struct SessionSummaryView: View {
 
     private var stairFloorSummary: some View {
         let correction = savedRecords.first?.stairFloorCorrection
-        let count = StairMachineFloorCount.resolve(
-            measured: workoutManager.floorsClimbed,
-            estimate: workoutManager.stairFloorEstimate,
-            correction: correction
-        )
+        let count = workoutManager.stairMachineFloorCount(at: endDate, correction: correction)
         let layout = dynamicTypeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.xs))
             : AnyLayout(HStackLayout(spacing: DS.Spacing.xs))
@@ -397,8 +393,8 @@ struct SessionSummaryView: View {
             .accessibilityLabel(Text(title))
             .accessibilityValue(Text(value))
             .accessibilityIdentifier("watch-summary-stair-floor-count")
-            if case .estimated = count {
-                Text("Watch steps · 16 per floor")
+            if let source = count?.watchEstimateSource {
+                Text(source)
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }
@@ -892,7 +888,7 @@ struct SessionSummaryView: View {
 
         let steps = workoutManager.steps
         let pace = workoutManager.currentPace
-        let floors = workoutManager.floorsClimbed
+        let floors = workoutManager.recordedFloorsClimbed
         let inclineCalories = workoutManager.treadmillActiveCalories
         let record = ExerciseRecord(
             date: startDate,
@@ -1207,7 +1203,7 @@ extension StairMachineFloorCount {
     var watchTitle: LocalizedStringKey {
         switch self {
         case .measured: "Floors Climbed"
-        case .estimated: "Estimated Floors"
+        case .estimated, .levelEstimated: "Estimated Floors"
         case .console: "Console Floors"
         }
     }
@@ -1215,9 +1211,17 @@ extension StairMachineFloorCount {
     var watchValue: String {
         switch self {
         case .measured(let value): Int(value).formattedWithSeparator
-        case .estimated(0): String(localized: "Below One Floor")
-        case .estimated(let value): "≈\(value.formattedWithSeparator)"
+        case .estimated(0), .levelEstimated(0): String(localized: "Below One Floor")
+        case .estimated(let value), .levelEstimated(let value): "≈\(value.formattedWithSeparator)"
         case .console(let value): value.formattedWithSeparator
+        }
+    }
+
+    var watchEstimateSource: LocalizedStringKey? {
+        switch self {
+        case .estimated: "Watch steps · 16 per floor"
+        case .levelEstimated: "PowerMill levels"
+        case .measured, .console: nil
         }
     }
 }

@@ -279,13 +279,53 @@ struct StairMachineFloorCountTests {
         #expect(StairMachineFloorCount.estimate(steps: 200_000) == nil)
     }
 
+    @Test("Integrates active seconds at each PowerMill level and rounds once")
+    func estimatesFloorsFromLevelHistory() throws {
+        let changes = try [
+            #require(CardioMachineLevelChange(elapsedSeconds: 1, level: 10)),
+            #require(CardioMachineLevelChange(elapsedSeconds: 1_167, level: 9)),
+            #require(CardioMachineLevelChange(elapsedSeconds: 2_323, level: 8)),
+            #require(CardioMachineLevelChange(elapsedSeconds: 2_943, level: 7))
+        ]
+        #expect(StairMachineFloorCount.estimate(levelChanges: changes, duration: 3_000) == 255)
+        #expect(StairMachineFloorCount.estimate(levelChanges: Array(changes.dropFirst()), duration: 3_000) == nil)
+        #expect(StairMachineFloorCount.estimate(levelChanges: changes, duration: 2_900) == nil)
+        #expect(StairMachineFloorCount.estimate(levelChanges: [], duration: 3_000) == nil)
+        #expect(StairMachineFloorCount.estimate(levelChanges: [changes[0]], duration: 5) == 0)
+    }
+
     @Test("Console correction takes precedence over measurement and estimate")
     func resolvesSource() {
         let correction = StairMachineFloorCorrection(floors: 86, editedAt: .now)
         #expect(StairMachineFloorCount.resolve(measured: 84, estimate: 80, correction: correction) == .console(86))
         #expect(StairMachineFloorCount.resolve(measured: 84, estimate: 80, correction: nil) == .measured(84))
         #expect(StairMachineFloorCount.resolve(measured: .nan, estimate: 80, correction: nil) == .estimated(80))
+        #expect(StairMachineFloorCount.resolve(measured: nil, estimate: 80, levelEstimate: 255, correction: nil) == .levelEstimated(255))
+        #expect(StairMachineFloorCount.resolve(measured: 150, estimate: 80, levelEstimate: 255, correction: nil) == .measured(150))
+        #expect(StairMachineFloorCount.resolve(measured: nil, estimate: 80, levelEstimate: 255, correction: correction) == .console(86))
         #expect(StairMachineFloorCount.resolve(measured: nil, estimate: nil, correction: nil) == nil)
+    }
+
+    @Test("Only a current FTMS reading with a fresh device timestamp can be finalized")
+    func finalizesFreshMachineReading() {
+        let start = Date(timeIntervalSinceReferenceDate: 1_000)
+        let readingTime = start.addingTimeInterval(100)
+        let end = readingTime.addingTimeInterval(6)
+        let reading = WatchFitnessMachineWorkout(
+            startedAt: start, updatedAt: end, state: .connected, floorStatus: .current,
+            floors: 150, floorsReceivedAt: readingTime
+        )
+        let disconnected = WatchFitnessMachineWorkout(
+            startedAt: start, updatedAt: end, state: .disconnected, floorStatus: .last,
+            floors: 150, floorsReceivedAt: readingTime
+        )
+        var oldSender = reading
+        oldSender.floorsReceivedAt = nil
+        #expect(reading.measuredFloors(at: end) == 150)
+        #expect(reading.measuredFloors(at: readingTime.addingTimeInterval(11)) == nil)
+        #expect(reading.measuredFloors(at: readingTime.addingTimeInterval(-1)) == nil)
+        #expect(disconnected.measuredFloors(at: end) == nil)
+        #expect(oldSender.measuredFloors(at: end) == nil)
     }
 
     @Test("A replayed correction cannot replace a more recent edit")

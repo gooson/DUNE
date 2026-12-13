@@ -539,6 +539,9 @@ def render_portal() -> None:
     stair_floor_gallery = "stair-floors-2026-12-12/index.html"
     stair_floor_link = (f'<p><a href="{stair_floor_gallery}">천국의 계단 · 추정과 계기판 층수 실제 화면</a></p>'
                         if (HERE / "actual" / stair_floor_gallery).is_file() else '')
+    stair_levels_gallery = "stair-level-floors-2026-12-13/index.html"
+    stair_levels_link = (f'<p><a href="{stair_levels_gallery}">천국의 계단 · 레벨 기반 층수 실제 화면</a></p>'
+                          if (HERE / "actual" / stair_levels_gallery).is_file() else '')
     whats_new_gallery = "whats-new-visual-2026-12-12/index.html"
     whats_new_link = (f'<p><a href="{whats_new_gallery}">S05·S06 캡처 중심 새 소식 · 실제 화면과 Duo 검증 범위</a></p>'
                       if (HERE / "actual" / whats_new_gallery).is_file() else '')
@@ -573,7 +576,8 @@ def render_portal() -> None:
             '<p><a href="../../full-redesign-map/review/hero-dark-surface-contrast-2026-10-19/index.html" style="color:#e8bf94">SAKURA·CONTOUR·WATER LILIES Today 카드 대비 수정 후 실제 캡처 →</a></p>'
             '<p><a href="../../full-redesign-map/review/duo-four-tab-hero-rings-2026-10-22/index.html" style="color:#e8bf94">전용 Duo 접힘·펼침 4탭 링 최신 실제 화면 16장 →</a></p>'
             '<p><a href="../../full-redesign-map/review/life-hero-narrative-2026-10-22/index.html" style="color:#e8bf94">Life 히어로 정보 중복 해소 후 5개 기기 조건·큰 글씨 실제 화면 15장 →</a></p>'
-            + wellness_coverage_link + body_age_sources_link + body_age_beta_link + stair_floor_link + watch_face_link + watch_incline_link + treadmill_link + artist_link + pending_html
+            + wellness_coverage_link + body_age_sources_link + body_age_beta_link + stair_floor_link + stair_levels_link
+            + watch_face_link + watch_incline_link + treadmill_link + artist_link + pending_html
             + '<div class="grid">' + ''.join(entries) + '</div></main></html>')
     (HERE / "actual" / "index.html").write_text(html)
     render_watch_gallery()

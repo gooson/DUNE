@@ -143,7 +143,8 @@ final class CardioWorkoutDetailUITests: ActivityExerciseSeededUITestBaseCase {
 
         let floorCount = item("cardio-detail-stair-floor-count")
         try reveal(floorCount, in: detailScroll, maxSwipes: 8)
-        XCTAssertTrue(floorCount.label.contains("80"), "Expected 80 estimated floors: \(floorCount.label)")
+        XCTAssertTrue(floorCount.label.contains("25"), "Expected 25 level-estimated floors: \(floorCount.label)")
+        XCTAssertTrue(app.staticTexts["Levels · PowerMill reference"].firstMatch.exists)
         addScreenshotAttachment(named: "W27-stairs-floor-estimate")
         VisualAudit.capture("W27 stairs floor estimate")
 
@@ -156,12 +157,28 @@ final class CardioWorkoutDetailUITests: ActivityExerciseSeededUITestBaseCase {
         VisualAudit.capture("W27 stairs floor editor")
         let existing = input.value as? String ?? ""
         input.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: existing.count) + "82")
+        XCTAssertEqual(input.value as? String, "82")
+        let save = app.buttons["cardio-stair-floor-save"].firstMatch
+        XCTAssertTrue(save.isEnabled)
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            XCTAssertTrue(app.keyboards.keys["2"].waitForExistence(timeout: 5))
+            XCTAssertTrue(save.isHittable)
+            addScreenshotAttachment(named: "W27-stairs-floor-ipad-save-visible")
+        }
         try tapVisible("cardio-stair-floor-save")
 
+        XCTAssertTrue(save.waitForNonExistence(timeout: 5))
         XCTAssertTrue(floorCount.waitForExistence(timeout: 5))
         XCTAssertTrue(floorCount.label.contains("82"), "Expected corrected 82 floors: \(floorCount.label)")
         addScreenshotAttachment(named: "W27-stairs-floor-corrected")
         VisualAudit.capture("W27 stairs floor corrected")
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            try closeWorkout()
+            try openRow(stairs, detail: "exercise-session-detail-scroll")
+            try reveal(floorCount, in: detailScroll, maxSwipes: 8)
+            XCTAssertTrue(floorCount.label.contains("82"), "Reopening the workout must show the saved console value")
+            addScreenshotAttachment(named: "W27-stairs-floor-reopened")
+        }
     }
 
     private func openWorkout(_ workout: String, detail: String = "healthkit-workout-detail-screen") throws {
