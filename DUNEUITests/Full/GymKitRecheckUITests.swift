@@ -50,6 +50,7 @@ final class GymKitRecheckUITests: ActivityExerciseSeededUITestBaseCase {
         XCTAssertTrue(floorCount.label.contains("25"), floorCount.label)
         XCTAssertTrue(app.staticTexts["Levels · PowerMill reference"].firstMatch.exists)
         addScreenshotAttachment(named: "W28 linked stair level estimate")
+        VisualAudit.capture("W28 linked stair level estimate")
     }
 
     private func openImportedStairWorkout() -> XCUIElement {
