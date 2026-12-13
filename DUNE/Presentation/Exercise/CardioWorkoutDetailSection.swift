@@ -140,9 +140,16 @@ struct CardioWorkoutDetailSection<HeartRate: View>: View {
         .sheet(isPresented: $isEditingFloors) {
             NavigationStack {
                 Form {
-                    TextField("Floors Climbed", text: $floorText)
-                        .keyboardType(.numberPad)
-                        .accessibilityIdentifier("cardio-stair-floor-input")
+                    if UIDevice.current.userInterfaceIdiom == .pad {
+                        HStack(spacing: DS.Spacing.md) {
+                            stairFloorInput
+                            stairFloorSaveButton
+                                .buttonStyle(.bordered)
+                                .controlSize(.large)
+                        }
+                    } else {
+                        stairFloorInput
+                    }
                     if floorSaveFailed {
                         Text("Could not save floors")
                             .foregroundStyle(DS.Color.negative)
@@ -155,14 +162,14 @@ struct CardioWorkoutDetailSection<HeartRate: View>: View {
                         Button("Cancel") { isEditingFloors = false }
                             .accessibilityIdentifier("cardio-stair-floor-cancel")
                     }
-                    ToolbarItem(placement: .confirmationAction) {
-                        Button("Save") { saveFloorCorrection() }
-                            .disabled(validFloorInput == nil)
-                            .accessibilityIdentifier("cardio-stair-floor-save")
+                    if UIDevice.current.userInterfaceIdiom != .pad {
+                        ToolbarItem(placement: .confirmationAction) {
+                            stairFloorSaveButton
+                        }
                     }
                 }
             }
-            .presentationDetents([.medium, .large])
+            .presentationDetents(UIDevice.current.userInterfaceIdiom == .pad ? [.large] : [.medium, .large])
         }
         .sheet(isPresented: $isEditing) {
             CardioMetricOrderEditor(sport: sport, storedFirst: $storedFirst)
@@ -234,6 +241,18 @@ struct CardioWorkoutDetailSection<HeartRate: View>: View {
         }
         return record != nil || (workoutID.flatMap { UUID(uuidString: $0) } != nil
             && StairMachineFloorCount.validMeasurement(floors) == nil)
+    }
+
+    private var stairFloorInput: some View {
+        TextField("Floors Climbed", text: $floorText)
+            .keyboardType(UIDevice.current.userInterfaceIdiom == .pad ? .numbersAndPunctuation : .numberPad)
+            .accessibilityIdentifier("cardio-stair-floor-input")
+    }
+
+    private var stairFloorSaveButton: some View {
+        Button("Save", action: saveFloorCorrection)
+            .disabled(validFloorInput == nil)
+            .accessibilityIdentifier("cardio-stair-floor-save")
     }
 
     private func saveFloorCorrection() {

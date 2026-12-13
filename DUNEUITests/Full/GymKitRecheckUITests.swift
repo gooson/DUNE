@@ -27,14 +27,31 @@ final class GymKitRecheckUITests: ActivityExerciseSeededUITestBaseCase {
         XCTAssertFalse(save.isEnabled)
         addScreenshotAttachment(named: "W28 imported stair floor editor")
         input.auditTap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
         input.typeText("52")
+        XCTAssertEqual(input.value as? String, "52")
         XCTAssertTrue(save.isEnabled)
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            XCTAssertTrue(app.keyboards.keys["2"].waitForExistence(timeout: 5))
+            XCTAssertTrue(save.isHittable)
+            addScreenshotAttachment(named: "W28 imported stair floor iPad save visible")
+        }
         save.auditTap()
 
+        XCTAssertTrue(save.waitForNonExistence(timeout: 5))
         XCTAssertTrue(floorCount.waitForExistence(timeout: 5))
         XCTAssertTrue(floorCount.label.contains("52"), floorCount.label)
         addScreenshotAttachment(named: "W28 imported stair floor correction")
         VisualAudit.capture("W28 equipment floors saved")
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            app.navigationBars.buttons.firstMatch.auditTap()
+            XCTAssertTrue(detail.waitForNonExistence(timeout: 5))
+            let guide = app.collectionViews["workout-gymkit-guide"].firstMatch
+            _ = openConfirmedWorkout(in: guide)
+            XCTAssertTrue(app.revealFullyVisible("cardio-detail-stair-floor-count", in: detail, maxMoves: 8))
+            XCTAssertTrue(floorCount.label.contains("52"), floorCount.label)
+            addScreenshotAttachment(named: "W28 imported stair floor reopened")
+        }
     }
 
     func testLinkedImportedStairWorkoutUsesLevelHistory() {
@@ -70,10 +87,14 @@ final class GymKitRecheckUITests: ActivityExerciseSeededUITestBaseCase {
         XCTAssertTrue(app.revealFullyVisible("workout-gymkit-recheck", in: guide))
         app.buttons["workout-gymkit-recheck"].firstMatch.auditTap()
 
+        XCTAssertFalse(pending.exists)
+        return openConfirmedWorkout(in: guide)
+    }
+
+    private func openConfirmedWorkout(in guide: XCUIElement) -> XCUIElement {
         let workoutID = "workout-gymkit-record-\(fixtureWorkoutID)"
         let row = app.descendants(matching: .any)[workoutID].firstMatch
         XCTAssertTrue(app.revealFullyVisible(workoutID, in: guide))
-        XCTAssertFalse(pending.exists)
         addScreenshotAttachment(named: "GymKit confirmed imported workout")
         row.auditTap()
 
