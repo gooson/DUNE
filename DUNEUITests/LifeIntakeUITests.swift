@@ -320,13 +320,14 @@ final class LifeIntakeUITests: UITestBaseCase {
         let row = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "life-intake-record-")).firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 5))
         row.tap()
-        XCTAssertTrue(app.fillTextInput("life-intake-amount", with: "95"))
-        app.finishIntakeInput()
+        reveal("life-intake-coffee-step-plus").tap()
+        XCTAssertEqual(app.textFields["life-intake-amount"].firstMatch.value as? String, "90")
         let back = app.buttons["life-intake-sheet-back"].firstMatch
         XCTAssertTrue(back.waitForExistence(timeout: 5))
         back.tap()
         let discard = app.alerts.buttons["life-intake-discard-confirm"].firstMatch
         XCTAssertTrue(discard.waitForExistence(timeout: 5))
+        addScreenshotAttachment(named: "life-coffee-discard")
         discard.tap()
         XCTAssertTrue(element("life-intake-history-list").waitForExistence(timeout: 5),
                       "Back should return to history within the sheet")
@@ -344,8 +345,12 @@ final class LifeIntakeKoreanUITests: UITestBaseCase {
     override var initialTabSelectionArgument: String? { "life" }
 
     override var additionalLaunchArguments: [String] {
-        ["--ui-test-intake", "-morningBriefingDisabled", "YES",
-         "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
+        var arguments = ["--ui-test-intake", "-morningBriefingDisabled", "YES",
+                         "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
+        if name.contains("testKoreanHistoryBackIsNavigationRatherThanBodyPart") {
+            arguments += ["--ui-test-theme", "redBreath", "--ui-test-style", "dark"]
+        }
+        return arguments
     }
 
     func testKoreanHistoryBackIsNavigationRatherThanBodyPart() {
@@ -385,6 +390,12 @@ final class LifeIntakeKoreanUITests: UITestBaseCase {
         XCTAssertEqual(back.label, "섭취 내역으로 돌아가기")
         VisualAudit.capture("L14 coffee edit")
         addScreenshotAttachment(named: "life-coffee-ko-edit")
+        if !fold {
+            app.textFields["life-intake-amount"].firstMatch.tap()
+            XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 3))
+            addScreenshotAttachment(named: "life-coffee-ko-edit-keyboard")
+            app.finishIntakeInput()
+        }
         if fold {
             VisualAudit.capture("FOLD:openFlat L14 coffee edit")
             XCTAssertTrue(back.waitForExistence(timeout: 5))
