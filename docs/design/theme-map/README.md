@@ -7,6 +7,8 @@ status: in-progress
 
 # DUNE 테마 맵
 
+2026-12-13 [Watch 커피와 iPhone 섭취 내역 시안](themes/dune-coffee-intake.html)은 한 잔의 양과 함량, 수분 합산 선택, 기록 수정과 되돌리기를 연결한다. [H06·H07 및 L14·L15 배치](../layout-map/life-intake-watch.md#커피와-섭취-내역-시안) · [커피 기록 실제 화면](../phone-design-map/actual/coffee-intake-2026-12-13/index.html)
+
 2026-12-13 [GymKit·Bluetooth FTMS 원본 시안](themes/dune-gym-equipment-ftms-proposal.html)은 기구 선택, 마지막 층수와 재연결, GymKit 기록 대기와 층수 보충의 브라우저 상태를 보존한다. [화면 배치](../layout-map/gym-equipment-proposal.md)
 
 2026-12-13 [신체 나이 Beta 시안](themes/dune-body-age-beta.html)에서 웰니스 진입점과 기록 범위의 추정값, 기록 부족, 계산 근거를 Dune 라이트·다크로 확인한다. [H01·H15 배치 기준](../layout-map/wellness-record-coverage-h15-h16.md#신체-나이-베타-시안)

@@ -1,0 +1,571 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DUNE · 커피 기록 시안</title><style>body{color-scheme:light dark;background:light-dark(#f7f5f2,#161514);color:light-dark(#282624,#f6f4f2);font:16px/1.6 system-ui;margin:0 auto;padding:20px 8px;max-width:820px}header,footer{margin:0 4%;word-break:keep-all}header small{font-weight:650;letter-spacing:.12em}h1{font-size:26px;letter-spacing:-.04em;margin:0}p{margin:5px 0 12px}footer{font-size:14px} .viz-dotted-background{background-image:radial-gradient(circle,#8883 .8px,transparent .9px);background-size:15px 15px}</style><header><small>DUNE　/　WATCH + IPHONE</small><h1>커피 한 잔 기록하기</h1><p>잔 수는 반 잔씩 조절하고, mL와 mg은 눌러서 따로 바꿀 수 있어요.</p></header>
+<!-- ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ --><script>const glyphs={"signal":[["path",{"d":"M2 20h.01"}],["path",{"d":"M7 20v-4"}],["path",{"d":"M12 20v-8"}],["path",{"d":"M17 20V8"}],["path",{"d":"M22 4v16"}]],"battery-full":[["path",{"d":"M10 10v4"}],["path",{"d":"M14 10v4"}],["path",{"d":"M22 14v-4"}],["path",{"d":"M6 10v4"}],["rect",{"x":"2","y":"6","width":"16","height":"12","rx":"2"}]],"star":[["path",{"d":"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"}]],"coffee":[["path",{"d":"M10 2v2"}],["path",{"d":"M14 2v2"}],["path",{"d":"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"}],["path",{"d":"M6 2v2"}]],"droplet":[["path",{"d":"M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"}]],"chevron-left":[["path",{"d":"m15 18-6-6 6-6"}]],"chevron-down":[["path",{"d":"m6 9 6 6 6-6"}]],"chevron-right":[["path",{"d":"m9 18 6-6-6-6"}]],"plus":[["path",{"d":"M5 12h14"}],["path",{"d":"M12 5v14"}]],"minus":[["path",{"d":"M5 12h14"}]],"clock-3":[["circle",{"cx":"12","cy":"12","r":"10"}],["path",{"d":"M12 6v6h4"}]],"check":[["path",{"d":"M20 6 9 17l-5-5"}]],"trash-2":[["path",{"d":"M10 11v6"}],["path",{"d":"M14 11v6"}],["path",{"d":"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"}],["path",{"d":"M3 6h18"}],["path",{"d":"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"}]],"x":[["path",{"d":"M18 6 6 18"}],["path",{"d":"m6 6 12 12"}]],"circle-check":[["circle",{"cx":"12","cy":"12","r":"10"}],["path",{"d":"m9 12 2 2 4-4"}]]};window.lucide={createIcons:()=>{document.querySelectorAll("[data-lucide]").forEach(el=>{const ns="http://www.w3.org/2000/svg",v=document.createElementNS(ns,"svg");for(const [k,a] of Object.entries({viewBox:"0 0 24 24",fill:"none",stroke:"currentColor","stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true"}))v.setAttribute(k,a);for(const [tag,attrs] of glyphs[el.dataset.lucide]){const part=document.createElementNS(ns,tag);for(const [k,a] of Object.entries(attrs))part.setAttribute(k,a);v.append(part)}el.replaceWith(v)})}}</script>
+<div id="du-coffee" class="viz-dotted-background" lang="ko">
+  <section class="wstage" aria-label="Apple Watch 커피 기록">
+    <div class="case">
+      <div class="crown" aria-hidden="true"></div>
+      <div class="dial"></div>
+    </div>
+    <div class="sizes" role="group" aria-label="시계 크기">
+      <button type="button" data-size="40">40 mm</button>
+      <button type="button" data-size="46" aria-pressed="true">46 mm</button>
+    </div>
+  </section>
+  <section class="phone" aria-label="iPhone 섭취 기록">
+    <div class="status" aria-hidden="true">17:32<span></span><b><i data-lucide="signal"></i><i data-lucide="battery-full"></i></b></div>
+    <div class="sheet"></div>
+  </section>
+  <div class="spoken" aria-live="polite"></div>
+</div>
+<style>
+#du-coffee{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:28px 22px;padding:24px 0;container-type:inline-size;isolation:isolate;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;letter-spacing:-.025em}
+#du-coffee *{box-sizing:border-box}
+#du-coffee .spoken{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#du-coffee :is(button,input,select){font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;margin:0;padding:0;min-width:0}
+#du-coffee button{display:flex;align-items:center;justify-content:center;gap:.33em;white-space:nowrap;min-height:44px;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#du-coffee button:active{filter:brightness(1.35);opacity:.78}
+#du-coffee button:disabled{cursor:default;opacity:.42}
+#du-coffee :is(svg,i[data-lucide]){display:inline-block;flex:none;width:1.24em;height:1.24em;stroke-width:2.2}
+#du-coffee :is(.dial,.phone){color-scheme:dark;--milk:#f8f6f3;--latte:#ffbf87;--aqua:#6bd7f5;--low:#aba8a6;--panel:#2b2a2b;--ink:#231609;color:var(--milk);font-variant-numeric:tabular-nums;line-height:1.15}
+#du-coffee .wstage{display:grid;justify-items:center;align-content:center;gap:22px;width:min(318px,100%);--scale:1.32}
+#du-coffee .case{position:relative;border-radius:59px;padding:10px;background:linear-gradient(130deg,#383737,#aaa7a6 9%,#585855 13%,#201f20 34%,#747271 70%,#282829 87%,#818180);box-shadow:0 12px 24px #0003,inset 0 0 0 1px #161615,inset 0 0 3px 1.5px #ffffffe0;zoom:var(--scale)}
+#du-coffee .case:before{content:"";position:absolute;inset:3px;border-radius:56px;background:#050505;box-shadow:inset 0 0 0 1px #ffffff30,inset 0 2px 2px #ffffff1f}
+#du-coffee .crown{position:absolute;right:-6px;top:56px;height:41px;width:7px;border-radius:2px 4px 4px 2px;box-shadow:0 1px 3px #0007;background:linear-gradient(90deg,#19181899,#ffffff23,#0006),repeating-linear-gradient(#242324 0 1px,#979491 1px 2px)}
+#du-coffee .case:after{content:"";position:absolute;right:-2px;bottom:46px;height:62px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(#222,#888,#2c2c2e)}
+#du-coffee .sizes{display:flex;gap:8px;color:light-dark(#4f4e4b,#dedcdc);font-size:13px;font-weight:500}
+#du-coffee .sizes button{min-width:72px}
+#du-coffee .sizes [aria-pressed=true]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;color:light-dark(#211e1c,#fff)}
+#du-coffee .dial{position:relative;width:208px;height:248px;border-radius:49px;background:radial-gradient(ellipse at 50% -32%,#5d361d 0%,#1b100a 32%,#000 59%);overflow:hidden;font-size:16px;font-weight:570}
+#du-coffee .dial.small{width:162px;height:197px;border-radius:40px;font-size:14px}
+#du-coffee .ws{display:flex;flex-direction:column;justify-content:space-between;height:100%;padding:3px 10px 12px}
+#du-coffee .small .ws{padding:2px 6px 5px}
+#du-coffee .nav,#du-coffee .line,#du-coffee .step,#du-coffee .pair{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#du-coffee .nav{min-height:44px;flex:none}
+#du-coffee .nav time{font-size:.91em;padding-right:8px}
+#du-coffee .nav strong{font-size:1em;letter-spacing:-.045em;display:flex;align-items:center;gap:4px;color:var(--latte)}
+#du-coffee .nav strong svg{width:1.05em}
+#du-coffee .round{border-radius:50%;width:44px;height:44px;background:linear-gradient(150deg,#ffffff34,#ffffff15);box-shadow:inset 0 0 0 1px #ffffff19;flex:none;font-size:20px}
+#du-coffee .dial .nav .round{background:radial-gradient(circle closest-side,#ffffff20 76%,#ffffff33 79%,transparent 82%);box-shadow:none}
+#du-coffee .pill,#du-coffee .option{border-radius:28px;background:#242426;font-weight:590;min-height:44px;flex:1}
+#du-coffee .pill{flex:0 0 auto}
+#du-coffee .warm{color:var(--latte);background:#38281f}
+#du-coffee .cold{color:var(--aqua);background:#102a34}
+#du-coffee .dial .chosen{color:var(--latte);background:#ffc19119;box-shadow:inset 0 0 0 1px #ffcfad1a;font-size:.96em;width:100%;padding:0 8px}
+#du-coffee .dial .chosen svg{width:1em}
+#du-coffee .dial .chosen span,#du-coffee .ellipsis{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#du-coffee .filled svg:first-child{fill:currentColor}
+#du-coffee .dial .step{justify-content:space-between;gap:1px}
+#du-coffee .step .round{color:var(--latte);background:#302622;box-shadow:inset 0 0 0 1px #ffffff0b}
+#du-coffee .amount{font-size:48px;line-height:1.08;font-weight:670;letter-spacing:-.055em;display:flex;align-items:baseline;gap:4px;justify-content:center}
+#du-coffee .amount small{font-size:17px;font-weight:550;letter-spacing:0;color:var(--low)}
+#du-coffee .dial .metrics button{flex:1;border-radius:15px;font-size:1.05em;gap:3px}
+#du-coffee .metrics svg{width:1em}
+#du-coffee .dial .metrics button:first-child{color:var(--aqua)}
+#du-coffee .dial .metrics button:last-child{color:var(--latte)}
+#du-coffee .small .metrics button{font-size:14px}
+#du-coffee .small .metrics svg{display:none}
+#du-coffee .small .amount{font-size:32px}
+#du-coffee .small .amount small{font-size:14px}
+#du-coffee .small .nav time{padding-right:5px}
+#du-coffee .dial .cta{background:linear-gradient(140deg,#ffce9d,#ffad72);color:var(--ink);font-weight:700;border-radius:28px;flex:1.35}
+#du-coffee .dial .slot{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:6px;padding:3px 0 12px}
+#du-coffee .slot button{flex:none;width:100%}
+#du-coffee .dial input{border-radius:18px;background:#242425;padding:0 6px;min-height:44px;text-align:center;width:100%;font-size:17px;font-weight:600}
+#du-coffee .dial input[data-field=number]{background:none;font-size:32px;letter-spacing:-.04em;padding:0}
+#du-coffee .small input[data-field=number]{font-size:21px}
+#du-coffee .dial .notice{text-align:center;color:var(--low);font-size:.9em;line-height:1.32}
+#du-coffee .dial .message{display:grid;justify-items:center;gap:6px;font-size:1.05em;line-height:1.2}
+#du-coffee .message>svg{color:#78e6b4;width:2em;height:2em}
+#du-coffee .phone{width:min(354px,100%);height:620px;background:#090908;position:relative;overflow:hidden;border-radius:48px;box-shadow:0 10px 30px #0002,0 0 0 2px #464444,inset 0 0 0 3px #111;font-size:16px;--coral:#ff8776;--panel:#2b2a2c;--low:#b5b3b4;--latte:#ffc490;--screen:#1b1a1b}
+#du-coffee .status{height:49px;padding:0 29px;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:650;background:linear-gradient(#121111,#211f1f)}
+#du-coffee .status span{background:#000;width:103px;height:28px;border-radius:18px;position:absolute;left:50%;transform:translateX(-50%)}
+#du-coffee .status b{font-size:16px;display:flex;gap:5px}
+#du-coffee .status b svg:last-child{width:24px;height:22px}
+#du-coffee .small .nav .chosen{flex:1;width:auto;padding:0 6px;gap:3px;font-size:13px}
+#du-coffee .small .nav .chosen svg:last-child{display:none}
+#du-coffee .small .nav{gap:1px}
+#du-coffee .small .step .amount{font-size:27px}
+#du-coffee .small .step .amount small{font-size:12px}
+#du-coffee .dial .step .amount{white-space:nowrap}
+#du-coffee .dial .step .fraction{font-size:38px}
+#du-coffee .small .step .fraction{font-size:24px}
+#du-coffee .small .pair .option{font-size:13px}
+#du-coffee .dial .option.cta{flex-grow:1.35}
+#du-coffee .dial .ws>.cta{flex:none;width:95%;align-self:center}
+#du-coffee .dial .pair .notice{min-width:40%;font-size:.82em}
+#du-coffee .dial .metrics .included{background:#123341}
+#du-coffee .dial .metrics.big button{font-size:13px}
+#du-coffee .dial .metrics.big svg{display:none}
+#du-coffee .row .stamp{display:flex;align-items:center;gap:6px}
+#du-coffee .stamp b{font-size:15px;padding:7px 10px;border-radius:12px;background:#ffffff12;font-weight:520}
+#du-coffee .group .dateFields{display:grid;grid-template-columns:1fr;gap:0;justify-items:center}
+#du-coffee .group .dateFields input{width:175px;text-align:center}
+#du-coffee .group .dateFields[hidden]{display:none}
+#du-coffee .group .mlField{display:flex;align-items:center;gap:3px}
+#du-coffee .group .mlField input{width:87px;font-size:16px}
+#du-coffee .phone:after{content:"";position:absolute;bottom:8px;width:108px;height:4px;background:#fff;border-radius:6px;left:50%;transform:translateX(-50%);pointer-events:none}
+#du-coffee .sheet{height:calc(100% - 49px);background:var(--screen);border-radius:35px 35px 0 0;box-shadow:inset 0 1px #ffffff19;display:flex;flex-direction:column;position:relative;overflow:hidden}
+#du-coffee .bar{display:grid;grid-template-columns:44px auto 44px;align-items:center;text-align:center;font-size:17px;min-height:74px;padding:0 16px;font-weight:660;flex:none}
+#du-coffee .bar .round{font-size:19px}
+#du-coffee .bar .primary{background:var(--coral);color:#301008}
+#du-coffee .body{padding:0 16px 30px;overflow:auto;scrollbar-width:none;flex:auto}
+#du-coffee .group{border-radius:24px;overflow:hidden;background:var(--panel);padding:0 14px;margin-bottom:14px}
+#du-coffee .row{display:flex;gap:8px;align-items:center;justify-content:space-between;width:100%;min-height:54px;font-weight:490}
+#du-coffee .row+.row{border-top:1px solid #ffffff15}
+#du-coffee .row>span:first-child{display:flex;align-items:center;gap:8px}
+#du-coffee .row svg{color:var(--low);width:18px}
+#du-coffee .group .row .blue svg{color:var(--aqua)}
+#du-coffee .group .row .bean svg{color:var(--latte)}
+#du-coffee .favs{display:flex;gap:8px;margin:0 0 12px}
+#du-coffee .favs .pill{flex:1;justify-content:space-between;padding:0 16px;font-size:15px;overflow:hidden;background:#ffffff0c}
+#du-coffee .favs .round{font-size:17px}
+#du-coffee .hero{background:radial-gradient(ellipse at top,#49372e,#2e2826 75%);border-radius:26px;padding:15px 16px 9px;text-align:center;margin-bottom:12px}
+#du-coffee .hero .kicker{color:var(--latte);font-size:15px;font-weight:560;display:flex;align-items:center;gap:6px;justify-content:center}
+#du-coffee .hero .step{margin:7px 0}
+#du-coffee .hero .round{background:#ffffff16;color:#fff}
+#du-coffee .hero input{font-size:46px;text-align:center;max-width:100%;font-weight:660;letter-spacing:-.045em}
+#du-coffee .hero .amount{min-width:0;align-items:baseline}
+#du-coffee .scale{height:26px;position:relative;display:flex;justify-content:center;align-items:center;overflow:hidden;touch-action:none;cursor:ew-resize;mask-image:linear-gradient(90deg,transparent,#000 20% 80%,transparent)}
+#du-coffee .scale:after{content:"";width:3px;height:24px;border-radius:3px;background:var(--latte);z-index:1}
+#du-coffee .scale span{position:absolute;width:150%;height:11px;background:repeating-linear-gradient(90deg,#dac1ac90 0 1.5px,transparent 1.5px 8px)}
+#du-coffee .scale span:after{content:"";position:absolute;inset:-3px 0;background:repeating-linear-gradient(90deg,#efd4be 0 1.5px,transparent 1.5px 40px)}
+#du-coffee .row input{min-height:44px;width:74px;text-align:right;font-size:18px}
+#du-coffee input::placeholder{color:#b6b3b4;opacity:1}
+#du-coffee .row input.wide{width:100%;text-align:left;font-size:16px}
+#du-coffee .row input[type=time]{width:100px;font-size:16px}
+#du-coffee .row input[type=date]{width:138px;font-size:14px}
+#du-coffee .toggle{display:block;width:49px;height:29px;background:#555457;border-radius:20px;padding:3px;flex-shrink:0}
+#du-coffee .dial .toggle{zoom:.82}
+#du-coffee .dial .pill[role=switch]{gap:10px}
+#du-coffee .toggle:after{content:"";display:block;width:25px;height:23px;border-radius:14px;background:#fff;box-shadow:0 1px 3px #0004}
+#du-coffee [aria-checked=true] .toggle{background:#33c878}
+#du-coffee [aria-checked=true] .toggle:after{margin-left:auto}
+#du-coffee .sub{color:var(--low);font-size:13px;font-weight:450;line-height:1.4}
+#du-coffee .caption{font-size:13px;color:var(--low);margin:-5px 12px 14px;line-height:1.42;word-break:keep-all}
+#du-coffee .red{color:#ff7973}
+#du-coffee .phone .danger{font-size:15px;margin:0 auto;gap:6px}
+#du-coffee .accent{color:var(--coral)}
+#du-coffee .date{font-size:15px;margin:8px 10px 12px;color:var(--low);font-weight:540}
+#du-coffee .entry{min-height:74px;text-align:left;justify-content:flex-start;font-weight:570}
+#du-coffee .entry .sub{display:block;margin-top:3px}
+#du-coffee .entry .right{text-align:right;margin-left:auto}
+#du-coffee .symbol{display:flex;justify-content:center;align-items:center;border-radius:50%;background:#ffb86a1c;color:var(--latte);width:36px;height:36px;flex:none}
+#du-coffee .symbol svg{color:inherit}
+#du-coffee .toast{border-radius:22px;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:6px 14px;background:#393739;font-size:14px}
+#du-coffee .confirm{position:absolute;inset:0;display:grid;place-items:center;background:#0008;padding:24px;z-index:1}
+#du-coffee .confirm .group{width:100%;padding:18px 18px 10px;text-align:center}
+#du-coffee .confirm button{width:100%;margin-top:6px}
+#du-coffee .blank{display:grid;place-content:center;justify-items:center;gap:18px;height:100%}
+#du-coffee .blank button{padding:0 22px;background:#ffffff12}
+@container (max-width:700px){#du-coffee .wstage{--scale:1.18;width:284px}}
+@container (max-width:659px){#du-coffee .wstage{--scale:1.32;width:100%}#du-coffee .phone{width:min(354px,97%)}}
+@container (max-width:345px){#du-coffee .wstage{--scale:1.2}#du-coffee .body{padding-inline:12px}#du-coffee .phone{font-size:15px}#du-coffee .row input[type=date]{width:121px}#du-coffee .hero input{font-size:38px}}
+</style>
+<script>
+(()=>{
+  const root=document.getElementById('du-coffee')
+  const dial=root.querySelector('.dial'), sheet=root.querySelector('.sheet')
+  const icon=name=>'<i data-lucide="'+name+'" aria-hidden="true"></i>'
+  const btn=(act,html,cls='',label='',attrs='')=>'<button type="button" data-act="'+act+'" class="'+cls+'" '+(label?'aria-label="'+label+'" ':'')+attrs+'>'+html+'</button>'
+  const sym=(act,name,label,cls='',attrs='')=>btn(act,icon(name),'round '+cls,label,attrs)
+  const say=t=>root.querySelector('.spoken').textContent=t
+  const icons=()=>globalThis.lucide?.createIcons({attrs:{width:16,height:16}})
+  const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+  const limit=n=>Math.min(9999,Math.max(1,n))
+  const digits=s=>s.replace(/[^0-9]/g,'').slice(0,4)
+  const valid=n=>Number.isInteger(n)&&n>0&&n<=9999
+  const now='17:32', day='2026-12-13'
+  const item=(name,ml,mg,water=false)=>({name,ml,mg,water})
+  const blank=()=>item('',0,0)
+  const samples=[item('아메리카노',300,80),item('라테',240,65)]
+  let saved=samples.slice(), id=2, records=[{...item('',0,20),time:'17:30',date:day,id:1,source:'iPhone'}]
+  let base={...saved[0]}, cups=1, wt=now, wp='cup', temp=0, include=false, small=false, last=null
+  let page='edit', p={...records[0]}, origin={...p}, undo=null, prompt='', starName='', editingTime=false
+  function serving(){
+    return {...base,ml:Math.round(base.ml*cups),mg:Math.round(base.mg*cups),time:wt,date:day}
+  }
+  function loadCup(r){
+    base={...item(r.name,r.ml,r.mg,r.water)}
+    cups=1
+  }
+  function match(r){
+    return saved.some(s=>['ml','mg','water'].every(k=>s[k]===r[k]))
+  }
+  function favorite(r,name){
+    const f=item(name,r.ml,r.mg,r.water)
+    saved=[f,...saved.filter(s=>s.name!==name)]
+    return f
+  }
+  function info(r){
+    return [r.ml?r.ml+' mL':'',r.mg?r.mg+' mg':''].filter(Boolean).join(' · ')
+  }
+  const nav=(title,back='home')=>'<div class="nav">'+sym(back,'chevron-left','뒤로 가기')+'<strong>'+title+'</strong><time>'+now+'</time></div>'
+  const num=(field,n,label,placeholder='')=>'<input aria-label="'+label+'" data-field="'+field+'" inputmode="numeric" maxlength="4" value="'+(n||'')+'" placeholder="'+placeholder+'">'
+  const timeInput=t=>'<input aria-label="섭취 시각" type="time" data-field="time" max="'+now+'" value="'+t+'">'
+  const step=(v,less,more,min,max)=>'<div class="step">'+sym('less','minus',less,'',min?'disabled':'')+v+sym('more','plus',more,'',max?'disabled':'')+'</div>'
+  const scale=n=>'<div class="scale" aria-hidden="true"><span style="transform:translateX('+(-(n%5)*8)+'px)"></span></div>'
+  const waterLabel='수분 합산<span class="toggle"></span>'
+  const pair=(a,b)=>'<div class="pair">'+a+b+'</div>'
+  const opt=(a,t,c='')=>btn(a,t,'option '+c)
+  function showWatch(){
+    const r=serving()
+    let html=''
+    dial.classList.toggle('small',small)
+    if(wp==='cup'){
+      const choose=btn('choose',icon('star')+'<span>'+safe(base.name||'내 커피')+'</span>'+icon('chevron-down'),'pill chosen '+(match(base)?'filled':''),'내 커피 선택 및 저장')
+      html=(small?'<div class="nav">'+sym('home','chevron-left','섭취 기록으로')+choose+'</div>':nav(icon('coffee')+'커피')+choose)
+        +step('<div class="amount '+(cups%1?'fraction':'')+'">'+cups+'<small>잔</small></div>','반 잔 줄이기','반 잔 늘리기',cups<=.5,cups>=9.5||Math.max(base.ml,base.mg)*(cups+.5)>9999)
+        +'<div class="pair metrics '+(Math.max(r.ml,r.mg)>=1000?'big':'')+'">'+btn('ml',icon('droplet')+(r.ml?r.ml+' mL':'용량 추가'),r.water?'included':'','음료량 조절 및 수분 합산')+btn('mg',icon('coffee')+r.mg+' mg','','카페인 함량 조절')+'</div>'
+        +pair(opt('time',icon('clock-3')+(wt===now?'지금':wt)),opt('log',icon('check')+'기록','cta'))
+    }else if(wp==='home'){
+      html='<div class="nav"><strong>섭취 기록</strong><time>'+now+'</time></div>'+pair(opt('250','250 mL','cold'),opt('500','500 mL','cold'))+opt('cup',icon('coffee')+'커피 조절','warm')+opt('water',icon('droplet')+'물 직접 입력')
+    }else if(wp==='choose'){
+      html=nav('내 커피','cup')+'<div class="slot">'+opt('star',icon('star')+'한 잔 설정 저장','warm')+saved.map((s,i)=>opt('pick'+i,'<span class="ellipsis">'+safe(s.name)+'<br><span class="sub">'+info(s)+'</span></span>')).join('')+'</div>'
+    }else if(wp==='star'){
+      html=nav('즐겨찾기','choose')+'<div class="notice">한 잔 기준 · '+info(base)+'</div><input data-field="name" aria-label="커피 이름" maxlength="9" value="'+safe(starName)+'">'+opt('keep','저장','cta')
+    }else if(['ml','mg','water'].includes(wp)){
+      const mg=wp==='mg', unit=mg?'mg':'mL', by=mg?5:25
+      html=nav(mg?'카페인':wp==='water'?'물':'음료량',wp==='water'?'home':'cup')
+        +step(num('number',temp,unit+' 직접 입력'),by+unit+' 줄이기',by+unit+' 늘리기',temp<=1,temp>=9999)
+        +(wp==='ml'?btn('include',waterLabel,'pill '+(include?'cold':''),'수분 합계에 포함','role="switch" aria-checked="'+include+'"'):scale(temp))
+        +pair('<span class="notice">±'+by+' '+unit+'</span>',opt('apply',icon('check')+(wp==='water'?'기록':'적용'),'cta'))
+    }else if(wp==='time'){
+      html=nav('오늘','cup')+timeInput(wt)+pair(opt('now','지금'),opt('setTime','적용','cta'))
+    }else if(wp==='done'){
+      html='<div class="message" style="margin:auto">'+icon('circle-check')+'<strong>기록 완료</strong>'+info(last)+'<div class="notice">'+last.time+(last.ml&&last.mg?(last.water?' · 수분 포함':' · 수분 제외'):'')+'</div></div>'+pair(opt('undo','되돌리기'),opt('cup','완료','cta'))
+    }
+    dial.innerHTML='<div class="ws">'+html+'</div>'
+    if(dial.querySelector('[data-act=apply]'))dial.querySelector('[data-act=apply]').disabled=!valid(temp)
+    icons()
+  }
+  function saveWatch(r){
+    last={...r,id:id++,source:'Watch',date:day}
+    records.unshift(last)
+    wp='done'
+    if(page==='history'||(page==='edit'&&!changed()&&!prompt))page='history'
+    if(page==='history'||page==='home')showPhone()
+    say(info(last)+' 기록 완료')
+  }
+  function watchAction(a){
+    const diff=a==='less'?-1:1
+    if(['less','more'].includes(a)){
+      if(wp==='cup'){
+        cups=Math.min(9.5,Math.max(.5,cups+diff*.5))
+        say(cups+'잔 '+info(serving()))
+      }else{
+        temp=limit(temp+diff*(wp==='mg'?5:25))
+        say(temp+(wp==='mg'?' mg':' mL'))
+      }
+    }else if(['mg','ml','water'].includes(a)){
+      temp=a==='water'?250:serving()[a]||250
+      include=base.water
+      wp=a
+    }else if(a==='include')include=!include
+    else if(a==='apply'){
+      if(!valid(temp))return
+      if(wp==='water')saveWatch({...item('물',temp,0,true),time:now})
+      else{
+        const r=serving()
+        if(r[wp]!==temp){
+          r[wp]=temp
+          r.name=''
+          loadCup(r)
+        }
+        if(wp==='ml')base.water=include
+        wp='cup'
+      }
+    }else if(a.startsWith('pick')){
+      loadCup(saved[Number(a.slice(4))])
+      wp='cup'
+    }else if(a==='star'){
+      starName='내 커피 '+(saved.length-1)
+      wp='star'
+    }else if(a==='keep'){
+      const name=dial.querySelector('input').value.trim()
+      if(!name)return
+      base=favorite(base,name)
+      wp='cup'
+      if(page==='choose')showPhone()
+    }else if(a==='now'||a==='setTime'){
+      const val=a==='now'?now:dial.querySelector('input').value
+      if(!val||val>now)return
+      wt=val
+      wp='cup'
+    }else if(a==='log')saveWatch(serving())
+    else if(a==='250'||a==='500')saveWatch({...item('물',Number(a),0,true),time:now})
+    else if(a==='undo'){
+      records=records.filter(x=>x.id!==last.id)
+      if(p.id===last.id){page='history';prompt=''}
+      last=null
+      wp='cup'
+      if(page==='history'||page==='home')showPhone()
+      say('기록을 되돌렸어요')
+    }else wp=a
+    if(wp==='cup'&&last){wt=now;cups=1;last=null}
+    showWatch()
+  }
+  const changed=()=>JSON.stringify(p)!==JSON.stringify(origin)
+  const isWater=()=>p.name==='물'&&!p.mg
+  const canSave=()=>valid(isWater()?p.ml:p.mg)&&(!p.water||valid(p.ml))&&p.date>='2026-11-13'&&p.date<=day&&p.time&&(p.date<day||p.time<=now)
+  const bar=(title,left,right='')=>'<div class="bar">'+left+'<span>'+title+'</span>'+right+'</div>'
+  const body=content=>'<div class="body">'+content+'</div>'
+  const group=content=>'<div class="group">'+content+'</div>'
+  const back=sym('back','chevron-left','뒤로 가기')
+  const done=(action,label,enabled=true)=>sym(action,'check',label,'primary',enabled?'':'disabled')
+  const sub=t=>'<span class="sub">'+t+'</span>'
+  function history(){
+    let html='',date=''
+    for(const r of [...records].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time))){
+      if(date!==r.date){
+        if(date)html+='</div>'
+        date=r.date
+        html+='<div class="date">'+Number(date.slice(5,7))+'월 '+Number(date.slice(-2))+'일'+(date===day?' · 오늘':'')+'</div><div class="group">'
+      }
+      html+=btn('edit'+r.id,'<span class="symbol">'+icon(r.mg?'coffee':'droplet')+'</span><span class="ellipsis">'+safe(r.name||'카페인')+sub(r.time+' · '+r.source)+'</span><span class="right">'+(r.mg?r.mg+' mg':r.ml+' mL')+(r.mg&&r.ml?sub(r.ml+' mL'+(r.water?' · 수분 포함':'')):'')+'</span>'+icon('chevron-right'),'row entry')
+    }
+    html+=date?'</div>':'<div class="date">아직 섭취 기록이 없어요.</div>'
+    if(undo)html+='<div class="toast">'+undo.text+btn('revert','되돌리기','accent')+'</div>'
+    return bar('섭취 내역',sym('close','x','닫기'),sym('new','plus','섭취 추가'))+body(html)
+  }
+  function form(){
+    const water=isWater(), field=water?'ml':'mg', n=p[field]
+    const star=match(p)
+    const top=bar(p.id?'섭취 기록 수정':'섭취 추가',back,done('save','기록 저장',canSave()&&changed()))
+    const prefs='<div class="favs">'+btn('choose','<span class="ellipsis">'+safe(p.name||'내 커피 선택')+'</span>'+icon('chevron-down'),'pill')+(water?'':sym('star','star','즐겨찾기 저장','warm '+(star?'filled':''),valid(p.mg)?'':'disabled'))+'</div>'
+    const qty='<div class="amount">'+num(field,n,water?'물 섭취량':'카페인 함량','—')+'<small>'+(water?'mL':'mg')+'</small></div>'
+    const hero='<div class="hero"><div class="kicker">'+icon(water?'droplet':'coffee')+(water?'물 섭취량':'카페인 함량')+'</div>'+step(qty,water?'25 mL 줄이기':'5 mg 줄이기',water?'25 mL 늘리기':'5 mg 늘리기',n<=1,n>=9999)+scale(n)+'</div>'
+    const volume=water?'':group('<label class="row"><span class="blue">'+icon('droplet')+'음료량 (mL)</span><span class="mlField">'+num('ml',p.ml,'음료량','선택 사항')+'</span></label>'+btn('include','<span>수분 합계에 포함</span><span class="toggle"></span>','row','','role="switch" aria-checked="'+p.water+'" '+(p.ml?'':'disabled')))
+    const time=group(btn('date','<span>'+icon('clock-3')+'섭취 시각</span><span class="stamp"><b></b><b></b></span>','row','','aria-expanded="'+editingTime+'"')+'<div class="row dateFields" '+(editingTime?'':'hidden')+'><input type="date" aria-label="섭취 날짜" data-field="date" min="2026-11-13" max="'+day+'" value="'+p.date+'">'+timeInput(p.time)+'</div>')
+    return top+body(prefs+hero+volume+(water?'':'<div class="caption">수분 합산을 켜면 음료량이 수분 기록에 더해져요.</div>')+time+'<div class="caption red" role="alert" hidden></div>'+(p.id?btn('remove',icon('trash-2')+'기록 삭제','red danger'):''))
+  }
+  function updateForm(){
+    const save=sheet.querySelector('[data-act=save]')
+    if(!save)return
+    save.disabled=!canSave()||!changed()
+    const tog=sheet.querySelector('[data-act=include]')
+    if(tog){
+      tog.disabled=!p.ml
+      tog.setAttribute('aria-checked',String(p.water))
+      const star=sheet.querySelector('[data-act=star]')
+      star.disabled=!valid(p.mg)
+      star.classList.toggle('filled',match(p))
+    }
+    const field=sheet.querySelector('.hero input')
+    const n=Number(field.value)
+    field.style.width=Math.max(1.3,String(n).length*.63)+'em'
+    field.style.fontSize=n>999?'33px':''
+    sheet.querySelector('[data-act=less]').disabled=n<=1
+    sheet.querySelector('[data-act=more]').disabled=n>=9999
+    sheet.querySelector('.scale span').style.transform='translateX('+(-(n%5)*8)+'px)'
+    sheet.querySelector('input[type=time]').max=p.date===day?now:'23:59'
+    sheet.querySelector('.stamp b').textContent=p.date===day?'오늘':p.date.slice(5).replace('-','.')
+    sheet.querySelector('.stamp b:last-child').textContent=p.time
+    const error=sheet.querySelector('[role=alert]')
+    error.hidden=!!canSave()||!changed()
+    error.textContent=valid(n)?'최근 30일 안에 마신 시각을 선택하세요.':'1부터 9,999까지 입력하세요.'
+  }
+  function showPhone(){
+    let html
+    if(page==='home'){
+      const today=records.filter(r=>r.date===day)
+      const sum=k=>today.reduce((a,r)=>a+(k==='mg'||r.water?r[k]:0),0)
+      html='<div class="blank"><strong>오늘의 섭취</strong><div>수분 '+(sum('ml')||'—')+' mL　 ·　 카페인 '+(sum('mg')||'—')+' mg</div>'+btn('history','섭취 내역 보기','pill')+'</div>'
+    }else if(page==='history')html=history()
+    else if(page==='choose'){
+      const rows=saved.map((s,i)=>btn('pick'+i,'<span class="bean">'+icon('coffee')+safe(s.name)+'</span>'+sub(info(s)),'row')).join('')
+      html=bar('내 커피',back)+body('<div class="date">한 잔 기준</div>'+group(rows)+group(btn('manual','카페인 직접 입력','row')+btn('water','물 기록','row')))
+    }else if(page==='star'){
+      html=bar('즐겨찾기 저장',back,done('keep','즐겨찾기 저장'))+body('<div class="date">한 잔 기준 · '+info(p)+'</div>'+group('<label class="row"><input class="wide" aria-label="커피 이름" data-field="name" maxlength="9" value="'+safe(starName)+'"></label>')+'<div class="caption">같은 이름으로 저장하면 기존 값을 바꿔요.</div>')
+    }else html=form()
+    sheet.innerHTML=html
+    if(prompt){
+      const del=prompt==='delete'
+      const main=sheet.querySelector('.body')
+      main.inert=true
+      sheet.querySelector('.bar').inert=true
+      sheet.insertAdjacentHTML('beforeend','<div role="alertdialog" aria-modal="true" class="confirm">'+group('<strong>'+(del?'이 기록을 삭제할까요?':'변경사항을 버릴까요?')+'</strong>'+btn('confirm',del?'기록 삭제':'변경사항 버리기','red')+btn('cancel',del?'취소':'계속 수정'))+'</div>')
+    }
+    updateForm()
+    icons()
+  }
+  function phoneAction(a){
+    if(a==='date'){
+      editingTime=!editingTime
+      sheet.querySelector('.dateFields').hidden=!editingTime
+      sheet.querySelector('[data-act=date]').setAttribute('aria-expanded',String(editingTime))
+      if(editingTime)sheet.querySelector('.body').scrollTop=sheet.querySelector('.body').scrollHeight
+      return
+    }
+    if(a==='close')page='home'
+    else if(a==='back'){
+      if(page!=='edit')page='edit'
+      else if(changed())prompt='discard'
+      else page='history'
+    }else if(a==='new'||a.startsWith('edit')){
+      p=a==='new'?{...blank(),date:day,time:now,source:'iPhone'}:{...records.find(r=>r.id===Number(a.slice(4)))}
+      origin={...p}
+      editingTime=false
+      page='edit'
+    }else if(a==='less'||a==='more'){
+      const field=isWater()?'ml':'mg'
+      p[field]=limit(p[field]+(a==='less'?-1:1)*(isWater()?25:5))
+      say(info(p))
+    }else if(a==='include')p.water=!p.water
+    else if(a==='star'){
+      starName=p.name||'내 커피 '+(saved.length-1)
+      page='star'
+    }else if(a==='keep'){
+      const name=sheet.querySelector('input').value.trim()
+      if(!name)return
+      favorite(p,name)
+      p.name=name
+      page='edit'
+      if(wp==='choose'||wp==='cup')showWatch()
+    }else if(a==='water'||a==='manual'||a.startsWith('pick')){
+      Object.assign(p,a==='water'?item('물',250,0,true):a==='manual'?blank():saved[Number(a.slice(4))])
+      page='edit'
+    }else if(a==='save'||a==='confirm'){
+      if(a==='save'&&!canSave())return
+      if(prompt!=='discard'){
+        undo={prev:records.find(r=>r.id===p.id),id:p.id||id++,text:prompt?'기록을 삭제했어요.':p.id?'기록을 수정했어요.':'기록을 추가했어요.'}
+        records=records.filter(r=>r.id!==undo.id)
+        if(!prompt)records.unshift({...p,id:undo.id})
+        if(last?.id===undo.id){last=null;wt=now;cups=1;wp='cup';showWatch()}
+      }
+      prompt=''
+      page='history'
+    }else if(a==='remove')prompt='delete'
+    else if(a==='cancel')prompt=''
+    else if(a==='revert'){
+      records=records.filter(r=>r.id!==undo.id)
+      if(undo.prev)records.unshift(undo.prev)
+      undo=null
+    }else page=a
+    showPhone()
+  }
+  function applySize(size){
+    small=size==='40'
+    root.querySelectorAll('[data-size]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.size===(small?'40':'46'))))
+    showWatch()
+  }
+  root.addEventListener('click',e=>{
+    const b=e.target.closest('button')
+    if(!b||b.disabled)return
+    if(b.dataset.size){
+      applySize(b.dataset.size)
+      window.openai?.setWidgetState?.({modelContent:null,privateContent:{size:b.dataset.size}})?.catch(()=>{})
+    }else{
+      const watch=dial.contains(b)
+      const area=watch?dial:sheet
+      const oldPage=watch?wp:page
+      if(watch)watchAction(b.dataset.act)
+      else phoneAction(b.dataset.act)
+      if(!e.detail){
+        const next=oldPage===(watch?wp:page)&&area.querySelector('[data-act="'+b.dataset.act+'"]:enabled')
+        ;(area.querySelector('.confirm button')||next||area.querySelector('button:enabled'))?.focus({preventScroll:true})
+      }
+    }
+  })
+  root.addEventListener('focusin',e=>{if(e.target.inputMode==='numeric')e.target.select()})
+  root.addEventListener('input',e=>{
+    const el=e.target, key=el.dataset.field
+    if(!key)return
+    if(el.inputMode==='numeric')el.value=digits(el.value)
+    if(key==='name'){
+      starName=el.value
+      el.closest('.ws,.sheet').querySelector('[data-act=keep]').disabled=!starName.trim()
+    }else if(dial.contains(el)){
+      if(key==='number'){
+        temp=Number(el.value)
+        dial.querySelector('[data-act=apply]').disabled=!valid(temp)
+        const ticks=dial.querySelector('.scale span')
+        if(ticks)ticks.style.transform='translateX('+(-(temp%5)*8)+'px)'
+      }else dial.querySelector('[data-act=setTime]').disabled=!el.value||el.value>now
+    }else{
+      p[key]=el.inputMode==='numeric'?Number(el.value):el.value
+      if(key==='ml'&&!p.ml&&!isWater())p.water=false
+      updateForm()
+    }
+  })
+  let drag
+  root.addEventListener('pointerdown',e=>{
+    const track=e.target.closest('.scale')
+    if(!track)return
+    const field=track.parentElement.querySelector('input')
+    drag={track,field,x:e.clientX,start:Number(field.value)}
+    track.setPointerCapture(e.pointerId)
+  })
+  root.addEventListener('pointermove',e=>{
+    if(!drag||!drag.track.hasPointerCapture(e.pointerId))return
+    drag.field.value=limit(drag.start+Math.round((drag.x-e.clientX)/6))
+    drag.field.dispatchEvent(new Event('input',{bubbles:true}))
+  })
+  root.addEventListener('lostpointercapture',()=>{drag=null})
+  dial.addEventListener('wheel',e=>{
+    if(!['mg','ml','water'].includes(wp)||!e.deltaY)return
+    e.preventDefault()
+    temp=limit(temp-Math.sign(e.deltaY))
+    showWatch()
+  },{passive:false})
+  applySize(window.openai?.widgetState?.privateContent?.size)
+  window.addEventListener('openai:set_globals',e=>{
+    const size=e.detail?.globals?.widgetState?.privateContent?.size
+    if(size&&small!==(size==='40'))applySize(size)
+  })
+  showPhone()
+  if(globalThis.Tweak){
+    const design={accent:'#ff8776',coffee:'#ffbf87'}
+    const tweak=new Tweak({container:root,onChange:()=>{
+      root.querySelector('.phone').style.setProperty('--coral',design.accent)
+      dial.style.setProperty('--latte',design.coffee)
+    }})
+    tweak.addColorPicker(design,'accent',{label:'iPhone 강조색'})
+    tweak.addColorPicker(design,'coffee',{label:'Watch 커피 색상'})
+  }
+})()
+</script>
+
+<footer><p>워치에서 커피 이름을 눌러 즐겨찾기를 저장하세요. 음료량에서 수분 합산을 켜면 마신 양이 한 번만 더해져요. 아이폰에서는 ‹ 로 내역을 보고 × 로 닫으면 오늘 합계를 확인할 수 있어요.</p><p>기록과 함량은 시안용 예시입니다. 새로고침하면 초기화됩니다.</p></footer></html>

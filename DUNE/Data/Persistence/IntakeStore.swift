@@ -50,6 +50,19 @@ final class IntakePhoneStore {
     private init() {
         do { ledger = try file.load(defaultValue: ledger) }
         catch { loadingFailed = true }
+#if DEBUG
+        // Only the in-memory UI test ledger may receive synthetic cross-device entries.
+        if file.url == nil, ProcessInfo.processInfo.arguments.contains("--ui-test-coffee-comparison") {
+            let time = Date()
+            let local: IntakeSource = UIDevice.current.userInterfaceIdiom == .pad ? .tablet : .phone
+            for source in [local, .watch] {
+                let coffee = CoffeeDetails(name: nil, volumeML: source == .watch ? 250 : 300,
+                                           includesWater: source != .watch)
+                ledger.insert(IntakeRecord(kind: .caffeine, amount: 80, consumedAt: time,
+                                           source: source, coffee: coffee))
+            }
+        }
+#endif
     }
 
     func retryRead() {
@@ -67,8 +80,19 @@ final class IntakePhoneStore {
     func goals(on day: Date) -> IntakeGoals { ledger.goals(on: day) }
     func candidatePairs(on day: Date) -> [IntakeCandidatePair] { ledger.candidatePairs(on: day) }
 
+    var favorites: [CoffeeServing] { ledger.coffeeFavorites?.map(\.serving) ?? [] }
+
+    func saveFavorite(_ serving: CoffeeServing) throws {
+        var next = ledger
+        next.coffeeFavorites = try CoffeeFavorite(serving, at: .now).merging(into: ledger.coffeeFavorites ?? [])
+        try commit(next)
+        WatchSessionManager.shared.publishIntakeSnapshot()
+    }
+
     @discardableResult
-    func save(id: UUID? = nil, kind: IntakeKind, amount: Int, consumedAt: Date) throws -> IntakeRecord {
+    func save(
+        id: UUID? = nil, kind: IntakeKind, amount: Int, consumedAt: Date, coffee: CoffeeDetails? = nil
+    ) throws -> IntakeRecord {
         var next = ledger
         let source: IntakeSource = UIDevice.current.userInterfaceIdiom == .pad ? .tablet : .phone
         var record = IntakeRecord(kind: kind, amount: amount, consumedAt: consumedAt, source: source)
@@ -79,6 +103,7 @@ final class IntakePhoneStore {
             existing.consumedAt = consumedAt
             record = existing
         }
+        record.coffee = coffee
         try record.validate(now: .now)
         if id == nil { next.insert(record) }
         else { next.update(record) }
@@ -186,9 +211,26 @@ final class WatchIntakeStore {
         return IntakeSummary(records: records)
     }
 
+    var favorites: [CoffeeServing] {
+        var favorites = state.snapshot?.coffeeFavorites ?? []
+        for operation in state.pending {
+            if let favorite = operation.command.favorite {
+                favorites = favorite.merging(into: favorites)
+            }
+        }
+        return favorites.map(\.serving)
+    }
+
+    func saveFavorite(_ serving: CoffeeServing) throws {
+        let favorite = try CoffeeFavorite(serving, at: .now)
+        try enqueue(IntakeCommand(action: .saveFavorite, favorite: favorite))
+    }
+
     @discardableResult
-    func save(kind: IntakeKind, amount: Int, consumedAt: Date) throws -> IntakeRecord {
-        let record = IntakeRecord(kind: kind, amount: amount, consumedAt: consumedAt, source: .watch)
+    func save(
+        kind: IntakeKind, amount: Int, consumedAt: Date, coffee: CoffeeDetails? = nil
+    ) throws -> IntakeRecord {
+        let record = IntakeRecord(kind: kind, amount: amount, consumedAt: consumedAt, source: .watch, coffee: coffee)
         try record.validate(now: .now)
         try enqueue(IntakeCommand(action: .create, record: record))
         return record
@@ -200,7 +242,7 @@ final class WatchIntakeStore {
     }
 
     func status(for id: UUID) -> IntakeDelivery {
-        if let operation = state.pending.last(where: { $0.command.record.id == id }) {
+        if let operation = state.pending.last(where: { $0.command.record?.id == id }) {
             return operation.failed ? .failed : .waiting
         }
         if state.snapshot?.records.first(where: { $0.id == id })?.inclusion == .pending { return .review }
@@ -263,12 +305,14 @@ final class WatchIntakeStore {
         var records: [UUID: IntakeRecord] = [:]
         for record in state.snapshot?.records ?? [] { records[record.id] = record }
         for operation in state.pending {
-            let record = operation.command.record
+            guard let record = operation.command.record else { continue }
             switch operation.command.action {
             case .create:
                 if records[record.id] == nil { records[record.id] = record }
             case .delete:
                 records.removeValue(forKey: record.id)
+            case .saveFavorite:
+                continue
             }
         }
         return records

@@ -467,11 +467,12 @@ enum IntakeConnectivityKey {
 }
 
 struct IntakeCommand: Codable, Equatable, Sendable {
-    enum Action: String, Codable, Sendable { case create, delete }
+    enum Action: String, Codable, Sendable { case create, delete, saveFavorite }
 
     var id = UUID()
     let action: Action
-    let record: IntakeRecord
+    var record: IntakeRecord?
+    var favorite: CoffeeFavorite?
 }
 
 struct IntakeSnapshot: Codable, Equatable, Sendable {
@@ -482,10 +483,12 @@ struct IntakeSnapshot: Codable, Equatable, Sendable {
     let end: Date
     let records: [IntakeRecord]
     let goals: [IntakeGoalChange]
+    let coffeeFavorites: [CoffeeFavorite]?
 
     init(ledger: IntakeLedger, now: Date, calendar: Calendar = .current) {
         ledgerID = ledger.id
         revision = ledger.revision
+        coffeeFavorites = ledger.coffeeFavorites
         generatedAt = now
         let day = calendar.startOfDay(for: now)
         let windowStart = calendar.date(byAdding: .day, value: -1, to: day) ?? day
@@ -518,20 +521,24 @@ enum IntakeDelivery: Equatable, Sendable {
 
 extension IntakeLedger {
     mutating func receive(_ command: IntakeCommand, now: Date) throws {
-        guard command.record.source == .watch else { throw IntakeError.invalidRecord }
         guard !processedCommands.contains(command.id) else { return }
         switch command.action {
         case .create:
-            try command.record.validate(now: now, allowance: 300)
-            var record = command.record
+            guard var record = command.record, record.source == .watch else { throw IntakeError.invalidRecord }
+            try record.validate(now: now, allowance: 300)
             record.inclusion = .included
             record.reviewAgainst = nil
             insert(record)
         case .delete:
-            if let existing = records[command.record.id], existing.source != .watch {
+            guard let record = command.record, record.source == .watch else { throw IntakeError.invalidRecord }
+            if let existing = records[record.id], existing.source != .watch {
                 throw IntakeError.invalidRecord
             }
-            remove(id: command.record.id)
+            remove(id: record.id)
+        case .saveFavorite:
+            guard let favorite = command.favorite else { throw IntakeError.invalidRecord }
+            try favorite.validate(now: now)
+            coffeeFavorites = favorite.merging(into: coffeeFavorites ?? [])
         }
         processedCommands.insert(command.id)
     }

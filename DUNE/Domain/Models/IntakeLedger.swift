@@ -21,6 +21,75 @@ enum IntakeInclusion: String, Codable, Sendable {
     case excluded
 }
 
+/// A caffeine record can carry a drink volume without counting it as water.
+struct CoffeeDetails: Codable, Equatable, Sendable {
+    var name: String?
+    var volumeML: Int?
+    var includesWater: Bool
+
+    var isValid: Bool {
+        if let name {
+            guard !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                  name.count <= 30, name.utf8.count <= 256 else { return false }
+        }
+        guard let volumeML else { return !includesWater }
+        return IntakeRecord.amountRange.contains(volumeML)
+    }
+}
+
+struct CoffeeServing: Codable, Equatable, Sendable {
+    var name: String?
+    var caffeineMG: Int
+    var volumeML: Int?
+    var includesWater: Bool
+
+    var details: CoffeeDetails? {
+        guard name != nil || volumeML != nil || includesWater else { return nil }
+        return CoffeeDetails(name: name, volumeML: volumeML, includesWater: includesWater)
+    }
+
+    /// Always scale from a full serving. Rounding a half serving twice loses odd values.
+    func scaled(halfCups: Int) -> CoffeeServing? {
+        let range = IntakeRecord.amountRange
+        guard (1...2 * range.upperBound).contains(halfCups),
+              range.contains(caffeineMG), details?.isValid != false else { return nil }
+        var result = self
+        result.caffeineMG = (caffeineMG * halfCups + 1) / 2
+        result.volumeML = volumeML.map { ($0 * halfCups + 1) / 2 }
+        guard range.contains(result.caffeineMG), result.details?.isValid != false else { return nil }
+        return result
+    }
+}
+
+struct CoffeeFavorite: Codable, Equatable, Sendable {
+    let serving: CoffeeServing
+    let updatedAt: Date
+
+    init(_ serving: CoffeeServing, at date: Date) throws {
+        var serving = serving
+        serving.name = serving.name?.trimmingCharacters(in: .whitespacesAndNewlines)
+        self.serving = serving
+        updatedAt = date
+        try validate(now: date)
+    }
+
+    func validate(now: Date) throws {
+        guard serving.name != nil, serving.scaled(halfCups: 2) != nil,
+              updatedAt.timeIntervalSince1970.isFinite, updatedAt <= now.addingTimeInterval(300)
+        else { throw IntakeError.invalidRecord }
+    }
+
+    /// Watch retries may arrive out of order. A delayed save must not overwrite a newer recipe.
+    func merging(into favorites: [CoffeeFavorite]) -> [CoffeeFavorite] {
+        if favorites.contains(where: { $0.serving.name == serving.name && $0.updatedAt >= updatedAt }) {
+            return favorites
+        }
+        var result = favorites.filter { $0.serving.name != serving.name }
+        result.insert(self, at: result.firstIndex { $0.updatedAt < updatedAt } ?? result.endIndex)
+        return result
+    }
+}
+
 struct IntakeRecord: Codable, Equatable, Identifiable, Sendable {
     static let amountRange = 1...9_999
 
@@ -31,9 +100,11 @@ struct IntakeRecord: Codable, Equatable, Identifiable, Sendable {
     var source: IntakeSource
     var inclusion: IntakeInclusion = .included
     var reviewAgainst: UUID?
+    var coffee: CoffeeDetails?
 
     func validate(now: Date, allowance: TimeInterval = 0) throws {
         guard Self.amountRange.contains(amount), consumedAt.timeIntervalSince1970.isFinite,
+              coffee == nil || (kind == .caffeine && coffee?.isValid == true),
               consumedAt <= now.addingTimeInterval(allowance),
               consumedAt >= Date(timeIntervalSince1970: -2_208_988_800) else {
             throw IntakeError.invalidRecord
@@ -65,9 +136,12 @@ struct IntakeSummary: Equatable, Sendable {
 
     init(records: [IntakeRecord]) {
         let included = records.filter { $0.inclusion == .included }
-        let water = included.filter { $0.kind == .water }
+        let water = included.compactMap { record -> Int? in
+            if record.kind == .water { return record.amount }
+            return record.coffee?.includesWater == true ? record.coffee?.volumeML : nil
+        }
         let caffeine = included.filter { $0.kind == .caffeine }
-        self.water = water.isEmpty ? nil : water.reduce(0) { $0 + $1.amount }
+        self.water = water.isEmpty ? nil : water.reduce(0, +)
         self.caffeine = caffeine.isEmpty ? nil : caffeine.reduce(0) { $0 + $1.amount }
         lastCaffeineAt = caffeine.map(\.consumedAt).max()
     }
@@ -99,6 +173,7 @@ struct IntakeLedger: Codable, Equatable, Sendable {
     var deleted: Set<UUID> = []
     var processedCommands: Set<UUID> = []
     var goalChanges: [IntakeGoalChange] = []
+    var coffeeFavorites: [CoffeeFavorite]?
 
     func records(on date: Date, calendar: Calendar = .current) -> [IntakeRecord] {
         records.values.filter { calendar.isDate($0.consumedAt, inSameDayAs: date) }
