@@ -1192,6 +1192,18 @@
       }
     },
     {
+      "id": "coffee-intake",
+      "name": "Watch 커피 · iPhone 섭취 내역",
+      "title": "반 잔 단위와 카페인 조절, 수분 합산, 시트 탐색",
+      "file": "dune-coffee-intake.html",
+      "detail": "즐겨찾기와 음료 한 건의 기록·수정·취소를 연결한 브라우저 시안. 음료 수치는 예시다.",
+      "implementation": {
+        "layout": "../layout-map/life-intake-watch.md",
+        "status": "native-captured-targeted",
+        "actual": "../phone-design-map/actual/coffee-intake-2026-12-13/index.html"
+      }
+    },
+    {
       "id": "watch-rest-adjustment",
       "name": "Watch 세트 휴식 시간 조절",
       "title": "S09 · 길게 눌러 조절과 10초 버튼 상시 표시",

@@ -5,6 +5,95 @@ import Testing
 struct IntakeLedgerTests {
     private let now = Date(timeIntervalSince1970: 1_797_529_200)
 
+    private let cup = CoffeeServing(name: "Morning", caffeineMG: 85, volumeML: 275, includesWater: true)
+
+    @Test func scalesFromOneCupAndChecksBothLimits() throws {
+        let half = try #require(cup.scaled(halfCups: 1))
+        #expect(half.caffeineMG == 43)
+        #expect(half.volumeML == 138)
+        #expect(cup.scaled(halfCups: 2) == cup)
+        #expect(cup.scaled(halfCups: 3)?.volumeML == 413)
+        #expect(cup.scaled(halfCups: 73) == nil)
+        #expect(cup.scaled(halfCups: Int.max) == nil)
+        #expect(cup.scaled(halfCups: 0) == nil)
+        var plain = CoffeeServing(name: nil, caffeineMG: 9_999, volumeML: nil, includesWater: false)
+        #expect(plain.details == nil)
+        #expect(plain.scaled(halfCups: 3) == nil)
+        #expect(plain.scaled(halfCups: 1)?.volumeML == nil)
+        plain.includesWater = true
+        #expect(plain.scaled(halfCups: 1) == nil)
+    }
+
+    @Test func volumeIsOptionalAndNeverAddedTwiceOnReplayOrUndo() throws {
+        var ledger = IntakeLedger()
+        var record = IntakeRecord(kind: .caffeine, amount: 85, consumedAt: now, source: .watch, coffee: cup.details)
+        record.coffee?.includesWater = false
+        let command = IntakeCommand(action: .create, record: record)
+        try ledger.receive(command, now: now)
+        #expect(IntakeSummary(records: ledger.records(on: now)).water == nil)
+        record.coffee?.includesWater = true
+        ledger.update(record)
+        try ledger.receive(command, now: now)
+        ledger.insert(IntakeRecord(kind: .water, amount: 250, consumedAt: now, source: .phone))
+        let snapshot = IntakeSnapshot(ledger: ledger, now: now)
+        let decoded = try JSONDecoder().decode(IntakeSnapshot.self, from: JSONEncoder().encode(snapshot))
+        #expect(IntakeSummary(records: decoded.records).water == 525)
+        #expect(IntakeSummary(records: decoded.records).caffeine == 85)
+        try ledger.receive(IntakeCommand(action: .delete, record: record), now: now)
+        let after = IntakeSummary(records: ledger.records(on: now))
+        #expect(after.water == 250)
+        #expect(after.caffeine == nil)
+    }
+
+    @Test func pendingCoffeeContributesNeitherValueUntilReviewed() throws {
+        var ledger = IntakeLedger()
+        let original = IntakeRecord(kind: .caffeine, amount: 85, consumedAt: now, source: .phone)
+        ledger.insert(original)
+        let second = IntakeRecord(kind: .caffeine, amount: 85, consumedAt: now, source: .watch, coffee: cup.details)
+        ledger.insert(second)
+        let pair = try #require(ledger.candidatePairs(on: now).first)
+        #expect(IntakeSummary(records: ledger.records(on: now)).water == nil)
+        try ledger.resolve(pair, include: [second.id])
+        let summary = IntakeSummary(records: ledger.records(on: now))
+        #expect(summary.caffeine == 85)
+        #expect(summary.water == 275)
+    }
+
+    @Test func favoriteIsNotConsumptionAndDelayedRetryPreservesNewestRecipe() throws {
+        var ledger = IntakeLedger()
+        var older = cup
+        older.caffeineMG = 50
+        let first = try CoffeeFavorite(older, at: now.addingTimeInterval(-10))
+        let last = try CoffeeFavorite(cup, at: now)
+        let command = IntakeCommand(action: .saveFavorite, favorite: last)
+        let data = try JSONEncoder().encode(command)
+        try ledger.receive(JSONDecoder().decode(IntakeCommand.self, from: data), now: now)
+        try ledger.receive(IntakeCommand(action: .saveFavorite, favorite: first), now: now)
+        try ledger.receive(command, now: now)
+        #expect(ledger.records.isEmpty)
+        #expect(IntakeSnapshot(ledger: ledger, now: now).coffeeFavorites == [last])
+        older.name = "  "
+        #expect(throws: IntakeError.self) { try CoffeeFavorite(older, at: now) }
+        #expect(throws: IntakeError.self) { try ledger.receive(IntakeCommand(action: .saveFavorite), now: now) }
+    }
+
+    @Test func legacyRecordDecodesAndMalformedCoffeeIsRejected() throws {
+        let old = IntakeRecord(kind: .caffeine, amount: 20, consumedAt: now, source: .phone)
+        let json = try JSONEncoder().encode(old)
+        #expect(!String(decoding: json, as: UTF8.self).contains("coffee"))
+        let restored = try JSONDecoder().decode(IntakeRecord.self, from: json)
+        #expect(restored == old)
+        #expect(IntakeSummary(records: [restored]).water == nil)
+        var bad = old
+        bad.coffee = CoffeeDetails(volumeML: nil, includesWater: true)
+        #expect(throws: IntakeError.self) { try bad.validate(now: now) }
+        bad.coffee?.volumeML = 10_000
+        #expect(throws: IntakeError.self) { try bad.validate(now: now) }
+        bad.coffee = cup.details
+        bad.kind = .water
+        #expect(throws: IntakeError.self) { try bad.validate(now: now) }
+    }
+
     @Test func waterProgressPreservesMissingAndOverGoalStates() {
         #expect(IntakeSummary(records: []).waterProgress(goal: 2_000) == nil)
         let records = IntakeKind.water.presets.map {
