@@ -7,7 +7,7 @@ The approved browser prototype is a simulation with synthetic intake. The app en
 | L01 summary | Date, water hero, 250 / 500 mL quick actions, manual entry and history, caffeine row, pinned habits. Goals and limit open from the header. |
 | Life input and history | Kind, quantity and unit, intake time, then save. The history groups rows by selected day and shows each origin and inclusion state. |
 | Life settings and overlap | The user's water goal and optional caffeine upper limit are independent. Compare nearby independently entered records and select the included entries. |
-| Watch home and quick entry | Open intake from idle home. Show two 52pt water buttons first, two 44pt caffeine buttons next, then today's known totals and custom amount/time. Keep undo near the top of confirmation. |
+| Watch home and quick entry | Open intake from idle home. Show two 52pt water buttons first, a full-width 44pt coffee entry next, then today's known totals and custom amount/time. Keep undo near the top of confirmation. |
 | Watch manual input and transfer | Enter quantity and date/time separately. Confirm local persistence and show waiting, delivered or failed transfer with retry when available. |
 
 ## 수분 중심 배치
@@ -18,3 +18,15 @@ The approved browser prototype is a simulation with synthetic intake. The app en
 - Watch H06은 버튼 사이를 8pt 띄우고 수량과 단위를 한 줄로 묶는다. 합계를 수신하기 전에는 확인 상태를 알린다. H07에서 저장 제목, 양과 시각, 전송 상태, 52pt 되돌리기와 취소 후 빠른 기록으로 돌아가는 버튼이 백업 경고 위에 보이는지 40mm와 46mm에서 확인한다.
 
 [물 기록 전후와 되돌리기 실제 화면](../phone-design-map/actual/water-visual-2026-12-13/index.html) · [기존 입력·이력·설정 화면](../phone-design-map/actual/life-intake-2026-12-13/index.html)
+
+## 커피와 섭취 내역 시안
+
+2026-12-13 [Watch H06·H07과 iPhone L14·L15 연결 시안](../theme-map/themes/dune-coffee-intake.html). [앱에서 촬영한 화면](../phone-design-map/actual/coffee-intake-2026-12-13/index.html)에서 입력과 내역을 확인할 수 있다. 수치는 합성 기록이다.
+
+- H06에서 물과 커피 진입을 나눈다. 커피는 즐겨찾기와 잔 수를 먼저 보여 준다. 반 잔씩 조절하면 한 잔에 저장된 음료량과 카페인 함량을 비례 계산한다. 각 값을 누르면 한 잔 기준으로 바뀐다. 카페인은 5mg씩, 음료량은 25mL씩 조절하고 크라운으로 1단위씩 바꾼다. 처음 사용할 때는 카페인 함량을 확인해야 저장할 수 있다. 음료량만으로 카페인을 추정하지 않는다.
+- 40mm에서는 수치 입력란을 한 줄 전체에 두고 그 아래에 증감 단위를 표시한다. 46mm에서는 수치 입력란 양쪽에 증감 버튼을 둔다. 잔 수와 용량은 우선 표시하고 시각과 기록 버튼은 스크롤로 접근할 수 있다.
+- 수분 합산은 기본으로 끈다. 켜면 마신 음료량을 수분 합계에 한 번 포함한다. 물을 따로 마신 경우만 물로 추가한다. H07의 되돌리기와 L15의 수정·삭제는 한 음료의 두 값을 함께 처리한다.
+- L15는 왼쪽 닫기와 오른쪽 추가를 둔다. 같은 시트 안에서 L14로 이동하면 왼쪽을 시스템 뒤로 가기로 교체하고 오른쪽 완료로 저장한다. 독립적으로 연 추가 화면은 왼쪽 닫기 버튼으로 취소한다. 변경을 버리거나 기록을 삭제하기 전에 확인한다.
+- Duo 접힘에서는 시스템의 오른쪽 도구 막대에 같은 동작을 배치한다. 펼칠 때 편집 중인 값과 화면을 유지한다.
+- 공용 `Back` 키는 근육 부위인 ‘등’으로 유지한다. 탐색에는 시스템 기호와 전용 접근성 이름을 쓴다. 배경의 원화가 제목과 겹치지 않도록 시트는 단색 표면과 테마 강조색을 쓴다.
+- [Apple Sheets](https://developer.apple.com/design/human-interface-guidelines/sheets) · [Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars) · [Icons](https://developer.apple.com/design/human-interface-guidelines/icons)
