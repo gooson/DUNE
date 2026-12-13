@@ -503,6 +503,11 @@ struct LifeIntakeSection: View {
         }
     }
 
+    // Avoid the floating number pad covering other form controls on iPad.
+    private var amountKeyboard: UIKeyboardType {
+        UIDevice.current.userInterfaceIdiom == .pad ? .numbersAndPunctuation : .numberPad
+    }
+
     private func formPage(_ draft: FormDraft) -> some View {
         @Bindable var draft = draft
         return Form {
@@ -518,7 +523,7 @@ struct LifeIntakeSection: View {
                 Section("Water amount") {
                     HStack {
                         TextField("Amount", text: $draft.amountInput)
-                            .keyboardType(.numberPad)
+                            .keyboardType(amountKeyboard)
                             .accessibilityIdentifier("life-intake-amount")
                         Text("mL").foregroundStyle(.secondary)
                     }
@@ -539,7 +544,7 @@ struct LifeIntakeSection: View {
                         Spacer(minLength: 0)
                         TextField("—", text: $draft.amountInput)
                             .accessibilityLabel("Caffeine amount")
-                            .keyboardType(.numberPad)
+                            .keyboardType(amountKeyboard)
                             .multilineTextAlignment(.trailing)
                             .font(.system(.largeTitle, design: .rounded, weight: .bold))
                             .monospacedDigit()
@@ -609,7 +614,7 @@ struct LifeIntakeSection: View {
                             .layoutPriority(1)
                         TextField("Optional", text: $draft.volumeInput)
                             .multilineTextAlignment(.trailing)
-                            .keyboardType(.numberPad)
+                            .keyboardType(amountKeyboard)
                             .onChange(of: draft.volumeInput) { _, value in
                                 if value.isEmpty { draft.includesWater = false }
                             }

@@ -50,6 +50,19 @@ final class IntakePhoneStore {
     private init() {
         do { ledger = try file.load(defaultValue: ledger) }
         catch { loadingFailed = true }
+#if DEBUG
+        // Only the in-memory UI test ledger may receive synthetic cross-device entries.
+        if file.url == nil, ProcessInfo.processInfo.arguments.contains("--ui-test-coffee-comparison") {
+            let time = Date()
+            let local: IntakeSource = UIDevice.current.userInterfaceIdiom == .pad ? .tablet : .phone
+            for source in [local, .watch] {
+                let coffee = CoffeeDetails(name: nil, volumeML: source == .watch ? 250 : 300,
+                                           includesWater: source != .watch)
+                ledger.insert(IntakeRecord(kind: .caffeine, amount: 80, consumedAt: time,
+                                           source: source, coffee: coffee))
+            }
+        }
+#endif
     }
 
     func retryRead() {
