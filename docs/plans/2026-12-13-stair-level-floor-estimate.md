@@ -18,4 +18,7 @@ status: approved
 
 - iOS 선택 단위 검사 16개가 통과했다. `StairMachineFloorCountTests`와 `WatchWorkoutUpdateValidationTests`에서 시간 가중 합산, 출처 우선순위, 만료된 기구 값, 동일 기록 재수신을 확인했다.
 - 전용 시뮬레이터 대상 최종 빌드에서 DUNE과 DUNEWatch를 컴파일했고 문자열 카탈로그 검사를 통과했다.
-- iPhone W27·W28 선택 UI 실행은 `repository simulator test lock remained busy for 60s`로 테스트 시작 전에 종료했다. 저장소 실행권이 다른 작업에 계속 할당돼 iPhone·iPad·Duo W27·W28 및 Watch C10·F07의 새 화면을 수집하지 못했다. 기존 갤러리는 이전 계산 방식의 증거다.
+- 첫 UI 실행은 저장소 실행권 대기에서 멈췄다. 실행권이 풀린 뒤 일반 iPhone과 Duo 접힘·펼침에서 W27·W28 검사를 각각 통과했다. Duo 펼침은 실행 전후 활성 내부 패널 `LCD-1`과 테스트 중 내부 PNG로 확인했다.
+- Watch의 C10 운동 중 추정, F07 종료 및 연결 끊김 시 추정과 마지막 수신값을 확인했다. 마지막 값의 문구는 화면에 들어오도록 줄였고 같은 연결 끊김 검사를 통과했다.
+- iPad W28은 통과했다. W27은 추정 층수와 계기판 숫자 입력을 확인했지만, 원래 실행과 버튼 프레임을 사용한 재시도에서 저장 후 입력 화면이 닫히지 않았다. 계기판 수동 저장은 미확인 상태이며 머지 전 검증 항목으로 남겨둔다.
+- [합성 운동의 실제 앱 화면 및 테스트 출처](../design/phone-design-map/actual/stair-level-floors-2026-12-13/index.html). W28 합성 데이터는 Apple 건강 시간과 연결된 DUNE 레벨 기록의 활동 시간이 다른 조건을 사용한다.
