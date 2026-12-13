@@ -13,3 +13,9 @@ status: approved
 - 검증은 층수 계산·출처 우선순위·FTMS 종료 조건 단위 검사, Watch C10·F07 및 W27·W28 선택 UI 검사와 새 캡처다. 기구 실측과 개인 운동 대조는 사용자 검증으로 남겨둔다. 앱에서 보이는 추정 방식 변경이므로 새 소식 공지 후보다.
 
 [PowerMill 레벨별 속도](https://www.lftechsupport.com/c/document_library/get_file?folderId=4454135&name=DLFE-102707.pdf&p_l_id=1691375#page=20) · [층 환산 기준](https://www.lifefitness.com/en-us/catalog/cardio/stair-climbers-stepper-machines/powermill-climber)
+
+## 검증 결과
+
+- iOS 선택 단위 검사 16개가 통과했다. `StairMachineFloorCountTests`와 `WatchWorkoutUpdateValidationTests`에서 시간 가중 합산, 출처 우선순위, 만료된 기구 값, 동일 기록 재수신을 확인했다.
+- 전용 시뮬레이터 대상 최종 빌드에서 DUNE과 DUNEWatch를 컴파일했고 문자열 카탈로그 검사를 통과했다.
+- iPhone W27·W28 선택 UI 실행은 `repository simulator test lock remained busy for 60s`로 테스트 시작 전에 종료했다. 저장소 실행권이 다른 작업에 계속 할당돼 iPhone·iPad·Duo W27·W28 및 Watch C10·F07의 새 화면을 수집하지 못했다. 기존 갤러리는 이전 계산 방식의 증거다.
