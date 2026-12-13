@@ -102,7 +102,7 @@ struct WatchIntakeView: View {
                     .frame(maxWidth: .infinity, minHeight: 44)
             }
             .buttonStyle(.plain)
-            .foregroundStyle(DS.Color.desertBronze)
+            .foregroundStyle(.primary)
             .background(DS.Color.desertBronze.opacity(0.20), in: Capsule())
             .accessibilityIdentifier("watch-intake-coffee-open")
 
@@ -280,13 +280,16 @@ struct WatchIntakeView: View {
                     .frame(maxWidth: .infinity, minHeight: 44)
             }
             .buttonStyle(.plain)
-            .foregroundStyle(DS.Color.desertBronze)
+            .foregroundStyle(.primary)
             .background(DS.Color.desertBronze.opacity(0.16), in: Capsule())
             .accessibilityIdentifier("watch-intake-favorites")
 
             HStack(spacing: 4) {
                 Button { halfCups = max(1, halfCups - 1) } label: {
-                    Image(systemName: "minus").frame(minWidth: 44, minHeight: 44)
+                    Image(systemName: "minus")
+                        .font(.body.weight(.semibold))
+                        .frame(minWidth: 44, minHeight: 44)
+                        .background(.quaternary, in: Circle())
                 }
                 .disabled(halfCups <= 1 || scaled == nil)
                 .accessibilityLabel("Less coffee")
@@ -295,14 +298,16 @@ struct WatchIntakeView: View {
                 coffeeCupsLabel
                 Spacer(minLength: 0)
                 Button { halfCups = min(20, halfCups + 1) } label: {
-                    Image(systemName: "plus").frame(minWidth: 44, minHeight: 44)
+                    Image(systemName: "plus")
+                        .font(.body.weight(.semibold))
+                        .frame(minWidth: 44, minHeight: 44)
+                        .background(.quaternary, in: Circle())
                 }
                 .disabled(halfCups >= 20 || cup.scaled(halfCups: halfCups + 1) == nil)
                 .accessibilityLabel("More coffee")
                 .accessibilityIdentifier("watch-intake-coffee-more")
             }
             .buttonStyle(.plain)
-            .foregroundStyle(DS.Color.desertBronze)
 
             HStack(spacing: 6) {
                 Button { editCoffee(.volume) } label: {
@@ -324,7 +329,7 @@ struct WatchIntakeView: View {
                     }
                     .frame(maxWidth: .infinity, minHeight: 44)
                 }
-                .foregroundStyle(DS.Color.desertBronze)
+                .foregroundStyle(.primary)
                 .background(DS.Color.desertBronze.opacity(0.12), in: Capsule())
                 .accessibilityIdentifier("watch-intake-coffee-mg")
             }
@@ -347,7 +352,7 @@ struct WatchIntakeView: View {
                 .accessibilityIdentifier("watch-intake-coffee-time")
                 Button("Record") { saveCoffee() }
                     .disabled(scaled == nil)
-                    .tint(DS.Color.desertBronze)
+                    .tint(DS.Color.warmGlow)
                     .accessibilityIdentifier("watch-intake-coffee-save")
             }
             .buttonStyle(.borderedProminent)
@@ -416,18 +421,31 @@ struct WatchIntakeView: View {
 
     private var coffeeValueContent: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(editingValue == .caffeine ? String(localized: "Caffeine per cup") : String(localized: "Drink volume per cup"))
-                .font(.caption.weight(.semibold))
+            HStack(spacing: 4) {
+                Text(editingValue == .caffeine
+                     ? String(localized: "Caffeine per cup")
+                     : String(localized: "Drink volume per cup"))
+                Text(verbatim: editingValue == .caffeine ? "mg" : "mL")
+                    .foregroundStyle(.secondary)
+            }
+            .font(.caption.weight(.semibold))
+            .accessibilityElement(children: .combine)
             HStack(spacing: 6) {
                 Button { adjustNumeric(-valueStep) } label: {
-                    Image(systemName: "minus").frame(minWidth: 44, minHeight: 44)
+                    Image(systemName: "minus")
+                        .font(.body.weight(.semibold))
+                        .frame(minWidth: 44, minHeight: 44)
+                        .background(.quaternary, in: Circle())
                 }
                 .accessibilityIdentifier("watch-intake-value-less")
                 TextField(editingValue == .caffeine ? "mg" : "mL", value: $numericValue, format: .number)
                     .multilineTextAlignment(.center)
                     .accessibilityIdentifier("watch-intake-value-input")
                 Button { adjustNumeric(valueStep) } label: {
-                    Image(systemName: "plus").frame(minWidth: 44, minHeight: 44)
+                    Image(systemName: "plus")
+                        .font(.body.weight(.semibold))
+                        .frame(minWidth: 44, minHeight: 44)
+                        .background(.quaternary, in: Circle())
                 }
                 .accessibilityIdentifier("watch-intake-value-more")
             }
@@ -455,6 +473,7 @@ struct WatchIntakeView: View {
                     .accessibilityIdentifier("watch-intake-volume-clear")
             }
             Button("Cancel") { errorMessage = nil; page = .coffee }
+                .foregroundStyle(.primary)
                 .frame(minHeight: 44)
         }
     }
@@ -489,6 +508,7 @@ struct WatchIntakeView: View {
                 .buttonStyle(.borderedProminent)
                 .accessibilityIdentifier("watch-intake-favorite-confirm")
             Button("Cancel") { errorMessage = nil; page = .coffee }
+                .foregroundStyle(.primary)
                 .frame(minHeight: 44)
         }
     }
