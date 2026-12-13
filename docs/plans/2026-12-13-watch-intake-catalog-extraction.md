@@ -3,7 +3,7 @@ topic: watch-intake-catalog-extraction
 tags: [localization, xcstrings, watchOS, CI]
 date: 2026-12-13
 category: plan
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - ../solutions/general/2026-10-29-string-catalog-build-guards.md
@@ -15,8 +15,8 @@ related_brainstorms: []
 
 ## 배경과 요구사항
 
-- [49020424739](https://github.com/gooson/DUNE/actions/runs/49020424739)는 수분 기록 접근성 키의 미관리 `%@` 항목 두 개 때문에 실패했다. 원격 main 기준 `04ae73575`에 수정 `6cc34d184`가 포함돼 있다.
-- [49025444440](https://github.com/gooson/DUNE/actions/runs/49025444440)와 [49026793225](https://github.com/gooson/DUNE/actions/runs/49026793225)는 심박수 예비량 안내의 리터럴 퍼센트 검사에 걸렸다. 같은 main에 수정 `60647d9c8`가 포함돼 있다.
+- 수분 기록 접근성 키의 미관리 `%@` 항목 두 개 때문에 실패했다. 원격 main 기준 `04ae73575`에 수정 `6cc34d184`가 포함돼 있다. [실행 49020424739](https://github.com/gooson/DUNE/actions/runs/49020424739)
+- 두 실행은 심박수 예비량 안내의 리터럴 퍼센트 검사에 걸렸다. 같은 main에 수정 `60647d9c8`가 포함돼 있다. [실행 49025444440](https://github.com/gooson/DUNE/actions/runs/49025444440), [실행 49026793225](https://github.com/gooson/DUNE/actions/runs/49026793225)
 - 현재 main에서 동일한 CI 검사 중 수동 관리 검사만 선별 재현했다. Watch 커피 화면에서 자동 추출된 빈 `%@` 항목 다섯 개가 검출됐다. 실제 추출기가 다섯 항목 모두를 생성하며 카탈로그에는 번역이 포함된 `%lld` 항목도 있다.
 - Watch 정수 보간의 추출 결과를 기존 번역 키에 맞추고 iOS 빌드의 문자열 검증 게이트를 복구한다.
 
