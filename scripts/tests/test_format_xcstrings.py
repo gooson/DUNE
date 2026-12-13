@@ -203,27 +203,33 @@ class StringCatalogFormattingTests(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("xcrun"), "Xcode tools required")
     def test_integer_labels_extract_the_translated_catalog_keys(self):
+        shared_catalog = CATALOGS[0]
+        watch_catalog = ROOT / "DUNEWatch/Resources/Localizable.xcstrings"
         cases = (
             ("DUNE/Presentation/Life/WaterIntakeHero.swift",
-             CATALOGS[0], "Log %lld mL of water now", "Log %@ mL of water now"),
-            ("DUNE/Presentation/Life/WaterIntakeHero.swift",
-             CATALOGS[0], "Choose time for %lld mL of water", "Choose time for %@ mL of water"),
+             shared_catalog, ("Log %lld mL of water now", "Choose time for %lld mL of water")),
             ("DUNE/Presentation/Wellness/Components/WellnessSleepSummaryCard.swift",
-             CATALOGS[0], "Recorded %lld of 7 nights", "Recorded %@ of 7 nights"),
+             shared_catalog, ("Recorded %lld of 7 nights",)),
             ("DUNEWatch/Views/Cardio/Components/HRZoneBar.swift",
-             ROOT / "DUNEWatch/Resources/Localizable.xcstrings", "Zone %lld of %lld", "Zone %@ of %@"),
+             watch_catalog, ("Zone %lld of %lld",)),
+            ("DUNEWatch/Views/WatchIntakeView.swift", watch_catalog,
+             ("%lld cups", "%lld½ cups", "%lld mg / cup",
+              "%lld mL counted toward water", "%lld mL drink")),
         )
-        for source, catalog, key, duplicate in cases:
+        for source, catalog, keys in cases:
             with self.subTest(source=source), tempfile.TemporaryDirectory() as directory:
                 subprocess.run(["xcrun", "extractLocStrings", "-SwiftUI", "-o", directory, ROOT / source],
                                capture_output=True, check=True)
                 table = Path(directory) / "Localizable.strings"
                 extracted = plistlib.loads(subprocess.check_output(["plutil", "-convert", "xml1", "-o", "-", table]))
-                self.assertIn(key, extracted)
-                self.assertNotIn(duplicate, extracted)
                 strings = json.loads(catalog.read_bytes())["strings"]
-                self.assertEqual(strings[key]["extractionState"], "manual")
-                self.assertNotIn(duplicate, strings)
+                for key in keys:
+                    with self.subTest(key=key):
+                        duplicate = key.replace("%lld", "%@")
+                        self.assertIn(key, extracted.keys())
+                        self.assertNotIn(duplicate, extracted)
+                        self.assertEqual(strings[key]["extractionState"], "manual")
+                        self.assertNotIn(duplicate, strings)
 
     def test_formats_and_checks_without_changing_catalog_values(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
