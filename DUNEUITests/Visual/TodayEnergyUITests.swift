@@ -143,6 +143,42 @@ final class TodayEnergyUITests: SeededUITestBaseCase {
         capture("T28-Today-energy-calculated-detail")
     }
 
+    func testCalculatedEstimateIncludesAppWorkout() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments.removeAll { $0 == "--ui-today-energy-fixture" }
+        configuration.additionalArguments.append("--ui-today-energy-calculated")
+        launchApp(with: configuration)
+
+        navigateToDashboard()
+        let open = element("today-energy-open")
+        XCTAssertTrue(open.waitForExistence(timeout: 12))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("today-energy-open", maxSwipes: 8))
+        let estimate = element("today-energy-estimate")
+        XCTAssertTrue(estimate.waitForExistence(timeout: 10))
+        XCTAssertTrue(estimate.label.contains("57%"),
+                      "The 30-minute app workout should contribute alongside the 21-minute HealthKit fixture")
+        let scroll = app.scrollViews["dashboard-root-scroll"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible("today-energy-estimate", in: scroll, maxMoves: 5))
+        if estimate.frame.maxY > app.windows.firstMatch.frame.maxY - 160 {
+            let from = scroll.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.68))
+            let to = scroll.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.53))
+            from.press(forDuration: 0.06, thenDragTo: to)
+        }
+        capture("T03-Today-energy-calculated-with-local-preview")
+
+        let target = element("today-energy-open")
+        XCTAssertTrue(target.isHittable)
+        target.auditTap()
+        XCTAssertTrue(element("today-energy-detail").waitForExistence(timeout: 10))
+        XCTAssertTrue(element("today-energy-estimate").label.contains("57%"))
+        capture("T28-Today-energy-calculated-with-local-detail")
+        let detailScroll = app.scrollViews["today-energy-scroll"].firstMatch
+        detailScroll.swipeUp()
+        let workout = element("today-energy-record-workout-health-D1600000-0000-4000-8000-000000000041")
+        XCTAssertTrue(workout.exists && workout.isHittable)
+        capture("T28-Today-energy-calculated-local-records")
+    }
+
     func testUnavailableWorkoutRecordsWithholdEstimate() {
         var configuration = launchConfiguration
         configuration.additionalArguments.removeAll { $0 == "--ui-today-energy-fixture" }

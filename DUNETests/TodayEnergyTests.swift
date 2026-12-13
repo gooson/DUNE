@@ -23,6 +23,27 @@ struct TodayEnergyTests {
         #expect(window.contains(start: observation.start, end: observation.end))
     }
 
+    @MainActor
+    @Test("An older workout with only a recorded duration still contributes to the estimate")
+    func undatedWorkoutEndStillContributes() throws {
+        let now = date(2026, 12, 13, 10, in: utc)
+        let day = utc.startOfDay(for: now)
+        let wake = date(2026, 12, 13, 8, in: utc)
+        let start = date(2026, 12, 13, 9, in: utc)
+        let interval = try #require(utc.dateInterval(of: .day, for: day))
+        let window = try #require(TodayEnergyWindow(day: day, now: now, calendar: utc))
+        let workout = WorkoutSummary(id: "recorded-duration", type: "Walking", activityType: .walking,
+                                     duration: 1_800, calories: nil, distance: nil, date: start)
+        let timeline = TodayTimeline(interval: interval, calendar: utc, now: now,
+                                     sleep: [.init(start: day, end: wake, minutes: 480)],
+                                     records: [], workouts: [workout], plan: WeeklyWorkoutPlan(),
+                                     templates: [], habitLogs: [], tombstones: [])
+
+        #expect(timeline.energyEstimate(in: window)?.latest?.percent == 88)
+        let observations = timeline.timed.compactMap(TodayEnergyObservation.init).filter { !$0.isSleep }
+        #expect(observations.first?.end == start)
+    }
+
     @Test("A past day spans the previous 22:00 through the next midnight")
     func completeDay() throws {
         let day = date(2026, 12, 10, 15, in: utc)

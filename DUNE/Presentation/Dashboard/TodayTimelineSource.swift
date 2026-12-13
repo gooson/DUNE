@@ -255,11 +255,20 @@ extension TodayTimeline {
             return .init(start: session.start, end: session.end, minutes: session.minutes)
         }
         let workouts = timed.compactMap { row -> DateInterval? in
-            guard let observation = TodayEnergyObservation(row: row), !observation.isSleep,
-                  observation.start.timeIntervalSinceReferenceDate.isFinite,
-                  observation.end.timeIntervalSinceReferenceDate.isFinite,
-                  observation.end > observation.start else { return nil }
-            return .init(start: observation.start, end: observation.end)
+            guard case .workout(let item, _) = row.record,
+                  let observation = TodayEnergyObservation(row: row),
+                  observation.start.timeIntervalSinceReferenceDate.isFinite else { return nil }
+            if observation.end > observation.start, observation.end.timeIntervalSinceReferenceDate.isFinite {
+                return .init(start: observation.start, end: observation.end)
+            }
+
+            // Older summaries may supply the recorded duration without a timestamped end.
+            // Use it in the estimate without representing that end as an observed event in the chart.
+            let duration = [item.workout?.duration, item.record?.duration]
+                .compactMap { $0 }
+                .first { $0 > 0 && $0 <= 86_400 }
+            guard let duration else { return nil }
+            return .init(start: observation.start, duration: duration)
         }
         return CalculateTodayEnergyUseCase.execute(sleep: sleep, workouts: workouts,
                                                    dayStart: window.midnight, through: window.interval.end)
