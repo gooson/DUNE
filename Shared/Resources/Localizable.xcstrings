@@ -5190,29 +5190,6 @@
         }
       }
     },
-    "A completed sleep record and available workout history are needed for an estimate." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A completed sleep record and available workout history are needed for an estimate."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "睡眠の終了時刻が記録され、ワークアウト履歴を確認できると、残量を推定します。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "수면이 끝난 기록과 운동 기록을 확인할 수 있으면 잔량을 추정해요."
-          }
-        }
-      }
-    },
     "A consistent bedtime improves sleep quality" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8750,6 +8727,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "평가 상세"
+          }
+        }
+      }
+    },
+    "At least 90 minutes of recorded sleep are needed." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At least 90 minutes of recorded sleep are needed."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "90分以上の睡眠記録が必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수면 기록이 90분 이상 필요해요."
           }
         }
       }
@@ -22819,6 +22819,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "에너지 잔량"
+          }
+        }
+      }
+    },
+    "Energy estimate %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energy estimate %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推定エネルギー %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "에너지 추정치 %@"
           }
         }
       }

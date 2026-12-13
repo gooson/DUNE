@@ -33,18 +33,20 @@ private struct TodayTimelinePreview<Between: View>: View {
     @State private var health = TodayTimelineHealth()
 
     var body: some View {
-        timelineContent { timeline, partial in
+        timelineContent { timeline, coverage in
             TimelineView(.periodic(from: .now, by: 300)) { _ in
                 if let window = energyWindow {
                     let example = TodayEnergyExample.make(window: window, calendar: calendar)
-                    TodayEnergyCard(estimate: estimate(for: timeline, in: window, example: example),
-                                    showsExample: example != nil, isLoading: health.status == .loading) {
+                    let availability = availability(for: coverage)
+                    TodayEnergyCard(estimate: estimate(for: timeline, in: window, example: example,
+                                                       availability: availability),
+                                    showsExample: example != nil, availability: availability) {
                         energyDetail()
                     }
                 }
             }
             between()
-            timelineCard(timeline, partial: partial)
+            timelineCard(timeline, partial: coverage.isPartial)
         }
     }
 
@@ -54,28 +56,35 @@ private struct TodayTimelinePreview<Between: View>: View {
                           calendar: calendar)
     }
 
+    private func availability(for coverage: TodayTimelineLocalCoverage) -> TodayEnergyAvailability {
+        TodayEnergyAvailability(healthStatus: health.status, localWorkoutsAvailable: coverage.workoutsAvailable)
+    }
+
     private func estimate(
-        for timeline: TodayTimeline, in window: TodayEnergyWindow, example: TodayEnergyExample?
+        for timeline: TodayTimeline, in window: TodayEnergyWindow, example: TodayEnergyExample?,
+        availability: TodayEnergyAvailability
     ) -> TodayEnergyEstimate? {
-        example?.estimate ?? (health.status == .loaded ? timeline.energyEstimate(in: window) : nil)
+        example?.estimate ?? (availability == .ready ? timeline.energyEstimate(in: window) : nil)
     }
 
     private func energyDetail() -> some View {
-        timelineContent { timeline, partial in
+        timelineContent { timeline, coverage in
             TimelineView(.periodic(from: .now, by: 300)) { _ in
                 if let window = energyWindow {
                     let example = TodayEnergyExample.make(window: window, calendar: calendar)
+                    let availability = availability(for: coverage)
                     TodayEnergyView(window: window, example: example,
-                                    estimate: estimate(for: timeline, in: window, example: example),
-                                    timeline: timeline, healthStatus: health.status,
-                                    localDataPartial: partial, canReadHealth: canReadHealth, calendar: calendar)
+                                    estimate: estimate(for: timeline, in: window, example: example,
+                                                       availability: availability),
+                                    availability: availability, timeline: timeline, healthStatus: health.status,
+                                    localDataPartial: coverage.isPartial, canReadHealth: canReadHealth, calendar: calendar)
                 }
             }
         }
     }
 
     private func timelineContent<Content: View>(
-        @ViewBuilder _ content: @escaping (TodayTimeline, Bool) -> Content
+        @ViewBuilder _ content: @escaping (TodayTimeline, TodayTimelineLocalCoverage) -> Content
     ) -> some View {
         TodayTimelineData(interval: interval, calendar: calendar, canReadHealth: canReadHealth,
                           revision: revision, templates: templates, store: store, health: health,
@@ -105,9 +114,9 @@ private struct TodayTimelinePreview<Between: View>: View {
                 NavigationLink {
                     TodayTimelineData(interval: interval, calendar: calendar, canReadHealth: canReadHealth,
                                       revision: revision, templates: templates, store: store, health: health,
-                                      sharedHealthService: sharedHealthService) { timeline, partial in
+                                      sharedHealthService: sharedHealthService) { timeline, coverage in
                         TodayTimelineView(day: interval.start, timeline: timeline, healthStatus: health.status,
-                                          localDataPartial: partial)
+                                          localDataPartial: coverage.isPartial)
                     }
                 } label: {
                     HStack(spacing: DS.Spacing.sm) {

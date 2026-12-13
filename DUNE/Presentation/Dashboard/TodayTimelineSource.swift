@@ -164,6 +164,23 @@ final class TodayTimelineHealth {
     }
 }
 
+struct TodayTimelineLocalCoverage {
+    let isPartial: Bool
+    let workoutsAvailable: Bool
+}
+
+enum TodayEnergyAvailability: Equatable {
+    case loading, recordsUnavailable, ready
+
+    init(healthStatus: TodayTimelineHealth.Status, localWorkoutsAvailable: Bool) {
+        if healthStatus == .loading {
+            self = .loading
+        } else {
+            self = healthStatus == .loaded && localWorkoutsAvailable ? .ready : .recordsUnavailable
+        }
+    }
+}
+
 struct TodayTimelineData<Content: View>: View {
     let interval: DateInterval
     let canReadHealth: Bool
@@ -172,7 +189,7 @@ struct TodayTimelineData<Content: View>: View {
     let sharedHealthService: (any SharedHealthDataService)?
     let store: WeeklyWorkoutPlanStore
     let health: TodayTimelineHealth
-    let content: (TodayTimeline, Bool) -> Content
+    let content: (TodayTimeline, TodayTimelineLocalCoverage) -> Content
 
     let calendar: Calendar
     @Query private var records: [ExerciseRecord]
@@ -180,7 +197,7 @@ struct TodayTimelineData<Content: View>: View {
 
     init(interval: DateInterval, calendar: Calendar, canReadHealth: Bool, revision: Int, templates: [WorkoutTemplate],
          store: WeeklyWorkoutPlanStore, health: TodayTimelineHealth, sharedHealthService: (any SharedHealthDataService)?,
-         @ViewBuilder content: @escaping (TodayTimeline, Bool) -> Content) {
+         @ViewBuilder content: @escaping (TodayTimeline, TodayTimelineLocalCoverage) -> Content) {
         self.interval = interval
         self.calendar = calendar
         self.canReadHealth = canReadHealth
@@ -206,11 +223,21 @@ struct TodayTimelineData<Content: View>: View {
         let request = TodayTimelineHealth.Request(day: interval, canRead: canReadHealth,
                                                   unresolved: Set(linkedIDs).subtracting(localIDs),
                                                   tombstones: tombstones, revision: revision)
-        let localDataPartial = store.errorMessage != nil || _records.fetchError != nil || _habitLogs.fetchError != nil
+        var workoutsAvailable = _records.fetchError == nil
+        #if DEBUG
+        let arguments = ProcessInfo.processInfo.arguments
+        if arguments.contains("--uitesting"), arguments.contains("--ui-today-energy-local-incomplete") {
+            workoutsAvailable = false
+        }
+        #endif
+        let coverage = TodayTimelineLocalCoverage(
+            isPartial: store.errorMessage != nil || !workoutsAvailable || _habitLogs.fetchError != nil,
+            workoutsAvailable: workoutsAvailable
+        )
         let timeline = TodayTimeline(interval: interval, calendar: calendar, now: DashboardClock.now(),
                                      sleep: health.sleep, sleepTotal: health.sleepTotal, records: records, workouts: health.workouts,
                                      plan: store.plan, templates: templates, habitLogs: habitLogs, tombstones: tombstones)
-        content(timeline, localDataPartial)
+        content(timeline, coverage)
             .task(id: request) {
                 await health.load(request, calendar: calendar, sharedService: sharedHealthService)
             }

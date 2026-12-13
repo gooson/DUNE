@@ -4,7 +4,7 @@ import SwiftUI
 struct TodayEnergyCard<Destination: View>: View {
     let estimate: TodayEnergyEstimate?
     let showsExample: Bool
-    let isLoading: Bool
+    let availability: TodayEnergyAvailability
     @ViewBuilder let destination: () -> Destination
 
     var body: some View {
@@ -28,7 +28,7 @@ struct TodayEnergyCard<Destination: View>: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("today-energy-open")
-                TodayEnergyReadout(point: estimate?.latest, showsExample: showsExample, isLoading: isLoading)
+                TodayEnergyReadout(point: estimate?.latest, showsExample: showsExample, availability: availability)
                 if let estimate, estimate.points.count > 1 {
                     TodayEnergyMiniTrend(estimate: estimate)
                 }
@@ -41,16 +41,27 @@ struct TodayEnergyCard<Destination: View>: View {
 private struct TodayEnergyReadout: View {
     let point: TodayEnergyEstimate.Point?
     let showsExample: Bool
-    let isLoading: Bool
+    let availability: TodayEnergyAvailability
     var isDetail = false
+
+    @Environment(\.locale) private var locale
 
     var body: some View {
         HStack(alignment: .center, spacing: DS.Spacing.sm) {
             if let point {
-                Text(Double(point.percent) / 100, format: .percent.precision(.fractionLength(0)))
-                    .font(.system(.largeTitle, design: .rounded, weight: .bold))
-                    .monospacedDigit()
-                    .accessibilityIdentifier("today-energy-estimate")
+                let formatted = (Double(point.percent) / 100)
+                    .formatted(.percent.precision(.fractionLength(0)).locale(locale))
+                VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                    Text(verbatim: formatted)
+                        .font(.system(.largeTitle, design: .rounded, weight: .bold))
+                        .monospacedDigit()
+                        .accessibilityLabel(Text("Energy estimate \(formatted)"))
+                        .accessibilityIdentifier("today-energy-estimate")
+                    if !showsExample {
+                        Text("Estimate").font(.caption).foregroundStyle(.secondary)
+                            .accessibilityHidden(true)
+                    }
+                }
             } else {
                 Text("—")
                     .font(.system(.largeTitle, design: .rounded, weight: .bold))
@@ -76,12 +87,20 @@ private struct TodayEnergyReadout: View {
                         Text("Example Estimate").foregroundStyle(Color.primary.opacity(0.8))
                     }
                 } else {
-                    Text(isLoading ? "Loading Health Records" : "More Health Records Needed")
+                    Text(missingEstimateLabel)
                         .multilineTextAlignment(.trailing)
                         .accessibilityIdentifier("today-energy-unavailable")
                 }
             }
             .font(.caption)
+        }
+    }
+
+    private var missingEstimateLabel: LocalizedStringKey {
+        switch availability {
+        case .loading: "Loading Health Records"
+        case .recordsUnavailable: "Some Records Are Unavailable"
+        case .ready: "More Health Records Needed"
         }
     }
 
@@ -114,6 +133,7 @@ struct TodayEnergyView: View {
     let window: TodayEnergyWindow
     let example: TodayEnergyExample?
     let estimate: TodayEnergyEstimate?
+    let availability: TodayEnergyAvailability
     let timeline: TodayTimeline
     let healthStatus: TodayTimelineHealth.Status
     let localDataPartial: Bool
@@ -130,12 +150,13 @@ struct TodayEnergyView: View {
     private let calendar: Calendar
 
     init(window: TodayEnergyWindow, example: TodayEnergyExample?, estimate: TodayEnergyEstimate?,
-         timeline: TodayTimeline,
+         availability: TodayEnergyAvailability, timeline: TodayTimeline,
          healthStatus: TodayTimelineHealth.Status, localDataPartial: Bool, canReadHealth: Bool,
          calendar: Calendar) {
         self.window = window
         self.example = example
         self.estimate = estimate
+        self.availability = availability
         self.timeline = timeline
         self.healthStatus = healthStatus
         self.localDataPartial = localDataPartial
@@ -216,7 +237,7 @@ struct TodayEnergyView: View {
                 HeroCard(tintColor: .accentColor) {
                     VStack(alignment: .leading, spacing: DS.Spacing.md) {
                         TodayEnergyReadout(point: estimate?.latest, showsExample: example != nil,
-                                           isLoading: healthStatus == .loading, isDetail: true)
+                                           availability: availability, isDetail: true)
                         chartCard
                     }
                 }
@@ -251,9 +272,9 @@ struct TodayEnergyView: View {
                 .font(.headline)
                 .accessibilityAddTraits(.isHeader)
             Self.dateRange(window.interval)
-            if example == nil {
+            if example == nil, availability == .ready {
                 Text(estimate == nil
-                     ? "A completed sleep record and available workout history are needed for an estimate."
+                     ? "At least 90 minutes of recorded sleep are needed."
                      : "Estimated from sleep, time awake, and recorded workouts.")
                     .font(.caption)
                     .foregroundStyle(Color.primary.opacity(0.8))

@@ -16,6 +16,16 @@ final class TodayEnergyUITests: SeededUITestBaseCase {
         app.descendants(matching: .any)[identifier].firstMatch
     }
 
+    private func assertUnavailable(_ message: String, timeout: TimeInterval = 8) {
+        let unavailable = element("today-energy-unavailable")
+        XCTAssertTrue(unavailable.waitForExistence(timeout: timeout))
+        let ready = NSPredicate(format: "label CONTAINS[c] %@", message)
+        XCTAssertEqual(XCTWaiter.wait(for: [
+            XCTNSPredicateExpectation(predicate: ready, object: unavailable)
+        ], timeout: timeout), .completed)
+        XCTAssertFalse(element("today-energy-estimate").exists)
+    }
+
     private func capture(_ name: String) {
         if VisualAudit.isEnabled { VisualAudit.capture(name) }
         else { addScreenshotAttachment(named: name) }
@@ -109,6 +119,7 @@ final class TodayEnergyUITests: SeededUITestBaseCase {
         var configuration = launchConfiguration
         configuration.additionalArguments.removeAll { $0 == "--ui-today-energy-fixture" }
         configuration.shouldSeedMockData = false
+        configuration.scenario = .empty
         configuration.additionalArguments.append("--ui-today-energy-calculated")
         launchApp(with: configuration)
 
@@ -118,7 +129,8 @@ final class TodayEnergyUITests: SeededUITestBaseCase {
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("today-energy-open", maxSwipes: 8))
         let todayEstimate = element("today-energy-estimate")
         XCTAssertTrue(todayEstimate.waitForExistence(timeout: 10))
-        XCTAssertEqual(todayEstimate.label, "63%",
+        XCTAssertTrue(todayEstimate.label.localizedCaseInsensitiveContains("Energy estimate"))
+        XCTAssertTrue(todayEstimate.label.contains("63%"),
                        "429 minutes of sleep and 21 minutes of recorded workout should yield 63%")
         capture("T03-Today-energy-calculated-preview")
 
@@ -126,8 +138,32 @@ final class TodayEnergyUITests: SeededUITestBaseCase {
         XCTAssertTrue(element("today-energy-detail").waitForExistence(timeout: 10))
         let detailEstimate = element("today-energy-estimate")
         XCTAssertTrue(detailEstimate.waitForExistence(timeout: 10))
-        XCTAssertEqual(detailEstimate.label, "63%")
+        XCTAssertTrue(detailEstimate.label.localizedCaseInsensitiveContains("Energy estimate"))
+        XCTAssertTrue(detailEstimate.label.contains("63%"))
         capture("T28-Today-energy-calculated-detail")
+    }
+
+    func testUnavailableWorkoutRecordsWithholdEstimate() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments.removeAll { $0 == "--ui-today-energy-fixture" }
+        configuration.shouldSeedMockData = false
+        configuration.scenario = .empty
+        configuration.additionalArguments.append(contentsOf: [
+            "--ui-today-energy-calculated", "--ui-today-energy-local-incomplete"
+        ])
+        launchApp(with: configuration)
+
+        navigateToDashboard()
+        let open = element("today-energy-open")
+        XCTAssertTrue(open.waitForExistence(timeout: 12))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("today-energy-open", maxSwipes: 8))
+        assertUnavailable("Some Records Are Unavailable")
+        capture("T03-Today-energy-unavailable-workouts-preview")
+
+        open.auditTap()
+        XCTAssertTrue(element("today-energy-detail").waitForExistence(timeout: 10))
+        assertUnavailable("Some Records Are Unavailable")
+        capture("T28-Today-energy-unavailable-workouts-detail")
     }
 
     func testPartialFixtureKeepsLastEstimateAndMarksGap() {
@@ -158,11 +194,21 @@ final class TodayEnergyUITests: SeededUITestBaseCase {
     func testNoEstimateStillShowsRecordedTimeline() {
         var configuration = launchConfiguration
         configuration.additionalArguments.removeAll { $0 == "--ui-today-energy-fixture" }
+        configuration.shouldSeedMockData = false
+        configuration.scenario = .empty
         configuration.additionalArguments.append("--ui-today-energy-missing-sleep")
         launchApp(with: configuration)
-        openEnergy()
-        XCTAssertTrue(element("today-energy-unavailable").waitForExistence(timeout: 8))
-        XCTAssertFalse(element("today-energy-estimate").exists)
+
+        navigateToDashboard()
+        let open = element("today-energy-open")
+        XCTAssertTrue(open.waitForExistence(timeout: 12))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("today-energy-open", maxSwipes: 8))
+        assertUnavailable("More Health Records Needed")
+        capture("T03-Today-energy-missing-sleep-preview")
+
+        open.auditTap()
+        XCTAssertTrue(element("today-energy-detail").waitForExistence(timeout: 10))
+        assertUnavailable("More Health Records Needed")
         XCTAssertTrue(element("today-energy-chart").waitForExistence(timeout: 8))
         capture("T28-Today-energy-records-without-estimate")
     }
