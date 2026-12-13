@@ -229,31 +229,6 @@
       }
     },
     {
-      "device": "iPad Pro 13-inch (M5)",
-      "runtime": "iPadOS 27.2",
-      "screen": "W27",
-      "caption": "추정 표시 확인 · 이후 계기판 저장은 미확인",
-      "file": "ipad-w27-estimate.png",
-      "source_revision": "75c89a2273fb847f23c4d41ef75617e190a9d43d",
-      "test": "CardioWorkoutDetailUITests/testStairFloorEstimateCanBeCorrectedFromLinkedDetail()",
-      "test_result": "failed at the later Save action",
-      "result_bundle": "Test-DUNEUITests-2026.12.13_18-43-07-+0900.xcresult",
-      "pixels": [
-        2064,
-        2752
-      ],
-      "sha256": "15dd2f9478ef7c23ef9c159667c4f0885bd07c65cc1596eee49c70563129a469",
-      "attachment": {
-        "configurationName": "Design Capture",
-        "deviceId": "6BE0D1B3-F633-4760-BA7A-E57842F4F340",
-        "deviceName": "iPad Pro 13-inch (M5)-wt-DUNE-ios-a72e7338-da8b-4faf-89c0-8a8cbc39b041-ed9800d89284",
-        "exportedFileName": "A4DE7BC2-8F91-4045-AF25-DFD690CD0991.png",
-        "isAssociatedWithFailure": false,
-        "suggestedHumanReadableName": "W27-stairs-floor-estimate_0_EC656274-0077-4CD1-9E77-8DD10628ADB2.png",
-        "timestamp": 1797155063.579
-      }
-    },
-    {
       "device": "iPhone Duo 펼침",
       "runtime": "iOS 27.2",
       "screen": "W27",
@@ -326,6 +301,131 @@
         "acknowledged": true,
         "valid_evidence": true,
         "error": null
+      }
+    },
+    {
+      "device": "iPad Pro 13-inch (M5)",
+      "runtime": "iPadOS 27.2",
+      "screen": "W27",
+      "caption": "레벨 기반 추정 25층과 PowerMill 기준",
+      "file": "ipad-w27-estimate.png",
+      "source_revision": "4111ff713d5e834cb8b36a3a31b290a4ec56772a",
+      "test": "CardioWorkoutDetailUITests/testStairFloorEstimateCanBeCorrectedFromLinkedDetail()",
+      "test_result": "passed",
+      "result_bundle": "Test-DUNEUITests-2026.12.13_19-45-11-+0900.xcresult",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "e81bd8495cebe6fa1db69b3fea6a281a28195cbf107061b9ed22ce1b5a9cc072",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "6BE0D1B3-F633-4760-BA7A-E57842F4F340",
+        "deviceName": "iPad Pro 13-inch (M5)-wt-DUNE-ios-a72e7338-da8b-4faf-89c0-8a8cbc39b041-ed9800d89284",
+        "exportedFileName": "089929CB-A561-46A7-B439-5D4DBD4CC46A.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "W27-stairs-floor-estimate_0_610354E2-0158-4126-872D-49137496E96C.png",
+        "timestamp": 1797158770.227
+      }
+    },
+    {
+      "device": "iPad Pro 13-inch (M5)",
+      "runtime": "iPadOS 27.2",
+      "screen": "W27",
+      "caption": "숫자 키보드를 열어 둔 상태에서 82층 저장",
+      "file": "ipad-w27-save-visible.png",
+      "source_revision": "4111ff713d5e834cb8b36a3a31b290a4ec56772a",
+      "test": "CardioWorkoutDetailUITests/testStairFloorEstimateCanBeCorrectedFromLinkedDetail()",
+      "test_result": "passed",
+      "result_bundle": "Test-DUNEUITests-2026.12.13_19-45-11-+0900.xcresult",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "507e6be9985d8d8665d9a61d0d869e5fde78057c01d727fe2ef2688ef12985cd",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "6BE0D1B3-F633-4760-BA7A-E57842F4F340",
+        "deviceName": "iPad Pro 13-inch (M5)-wt-DUNE-ios-a72e7338-da8b-4faf-89c0-8a8cbc39b041-ed9800d89284",
+        "exportedFileName": "E9B87D26-39BD-4DF0-A749-F8AAB32659B6.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "W27-stairs-floor-ipad-save-visible_0_65FE688F-A5A0-432E-B8AC-96817408282F.png",
+        "timestamp": 1797158781.554
+      }
+    },
+    {
+      "device": "iPad Pro 13-inch (M5)",
+      "runtime": "iPadOS 27.2",
+      "screen": "W27",
+      "caption": "DUNE 운동을 다시 열었을 때 저장된 82층",
+      "file": "ipad-w27-reopened.png",
+      "source_revision": "4111ff713d5e834cb8b36a3a31b290a4ec56772a",
+      "test": "CardioWorkoutDetailUITests/testStairFloorEstimateCanBeCorrectedFromLinkedDetail()",
+      "test_result": "passed",
+      "result_bundle": "Test-DUNEUITests-2026.12.13_19-45-11-+0900.xcresult",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "9e9099bf5843f11d8b1751b0af54bbdc2c43c5d8d7e087389c42fdcfa1e61af9",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "6BE0D1B3-F633-4760-BA7A-E57842F4F340",
+        "deviceName": "iPad Pro 13-inch (M5)-wt-DUNE-ios-a72e7338-da8b-4faf-89c0-8a8cbc39b041-ed9800d89284",
+        "exportedFileName": "CADE4EEE-EF35-4CB7-BA34-3D5350614563.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "W27-stairs-floor-reopened_0_20656E81-64AE-4D31-8E58-0EA6757E3242.png",
+        "timestamp": 1797158798.673
+      }
+    },
+    {
+      "device": "iPad Pro 13-inch (M5)",
+      "runtime": "iPadOS 27.2",
+      "screen": "W28",
+      "caption": "가져온 운동에서 숫자 키보드를 열어 둔 상태로 52층 저장",
+      "file": "ipad-w28-save-visible.png",
+      "source_revision": "4111ff713d5e834cb8b36a3a31b290a4ec56772a",
+      "test": "GymKitRecheckUITests/testCheckAgainOpensImportedStairWorkoutAndSavesConsoleFloors()",
+      "test_result": "passed",
+      "result_bundle": "Test-DUNEUITests-2026.12.13_19-45-11-+0900.xcresult",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "3da9236392347557b45a6d1317bbffaa9edf519ffa7eefe2b882ab1bbe692065",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "6BE0D1B3-F633-4760-BA7A-E57842F4F340",
+        "deviceName": "iPad Pro 13-inch (M5)-wt-DUNE-ios-a72e7338-da8b-4faf-89c0-8a8cbc39b041-ed9800d89284",
+        "exportedFileName": "76314EDB-6F5E-4BBD-B035-3E124955029A.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "W28 imported stair floor iPad save visible_0_1C7FA1A7-1436-4251-984A-79E13C974F92.png",
+        "timestamp": 1797158846.211
+      }
+    },
+    {
+      "device": "iPad Pro 13-inch (M5)",
+      "runtime": "iPadOS 27.2",
+      "screen": "W28",
+      "caption": "가져온 운동을 다시 열었을 때 저장된 52층",
+      "file": "ipad-w28-reopened.png",
+      "source_revision": "4111ff713d5e834cb8b36a3a31b290a4ec56772a",
+      "test": "GymKitRecheckUITests/testCheckAgainOpensImportedStairWorkoutAndSavesConsoleFloors()",
+      "test_result": "passed",
+      "result_bundle": "Test-DUNEUITests-2026.12.13_19-45-11-+0900.xcresult",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "1e325d91e8542f717754589f4b00fd79056b99d956c07c5ebc6dcf6871641169",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "6BE0D1B3-F633-4760-BA7A-E57842F4F340",
+        "deviceName": "iPad Pro 13-inch (M5)-wt-DUNE-ios-a72e7338-da8b-4faf-89c0-8a8cbc39b041-ed9800d89284",
+        "exportedFileName": "0C18617E-F629-4032-90E5-319CE0F993C3.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "W28 imported stair floor reopened_0_39CF109D-5F17-4A23-8EDB-36C0AEE4A674.png",
+        "timestamp": 1797158862.748
       }
     }
   ]
