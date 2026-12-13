@@ -2,20 +2,10 @@ import Foundation
 
 /// Synthetic estimates are reachable only from an explicitly launched Debug UI test.
 struct TodayEnergyExample {
-    struct Point: Identifiable {
-        let date: Date
-        let percent: Int
-        let segment: Int
-
-        var id: Date { date }
-    }
-
-    let points: [Point]
+    let estimate: TodayEnergyEstimate
     let samples: [HRVSample]
     let eveningWorkouts: [WorkoutSummary]
     let gap: DateInterval?
-
-    var latest: Point? { points.last }
 
     func showsGap(in interval: DateInterval) -> Bool {
         gap.map { $0.start < interval.end && $0.end > interval.start } ?? false
@@ -23,7 +13,7 @@ struct TodayEnergyExample {
 
     static func displayNow(_ now: Date, for day: Date, calendar: Calendar) -> Date {
         #if DEBUG
-        if enabled, calendar.isDate(day, inSameDayAs: now),
+        if (enabled || calculatedFixture), calendar.isDate(day, inSameDayAs: now),
            let fixed = calendar.date(bySettingHour: 14, minute: 2, second: 0, of: day) {
             return fixed
         }
@@ -43,12 +33,12 @@ struct TodayEnergyExample {
 
         let partial = ProcessInfo.processInfo.arguments.contains("--ui-today-energy-partial")
         let points = [
-            Point(date: window.interval.start, percent: 33, segment: 0),
-            Point(date: window.midnight, percent: 39, segment: 0),
-            Point(date: morning, percent: 80, segment: 0),
-            Point(date: lateMorning, percent: 67, segment: 0),
-            Point(date: gapEnd, percent: 59, segment: partial ? 1 : 0),
-            Point(date: last, percent: 58, segment: partial ? 1 : 0)
+            TodayEnergyEstimate.Point(date: window.interval.start, percent: 33, segment: 0),
+            TodayEnergyEstimate.Point(date: window.midnight, percent: 39, segment: 0),
+            TodayEnergyEstimate.Point(date: morning, percent: 80, segment: 0),
+            TodayEnergyEstimate.Point(date: lateMorning, percent: 67, segment: 0),
+            TodayEnergyEstimate.Point(date: gapEnd, percent: 59, segment: partial ? 1 : 0),
+            TodayEnergyEstimate.Point(date: last, percent: 58, segment: partial ? 1 : 0)
         ]
         let eveningStart = window.interval.start.addingTimeInterval(30 * 60)
         let eveningWorkout = WorkoutSummary(id: "D1600000-0000-4000-8000-000000000051",
@@ -61,7 +51,9 @@ struct TodayEnergyExample {
                                              calories: nil, distance: nil, date: crossingStart,
                                              endedAt: crossingStart.addingTimeInterval(1_200))
         return Self(
-            points: points.filter { window.contains(start: $0.date, end: $0.date) },
+            estimate: TodayEnergyEstimate(
+                points: points.filter { window.contains(start: $0.date, end: $0.date) }
+            ),
             samples: [HRVSample(value: 44, date: morning)],
             eveningWorkouts: [crossingWorkout, eveningWorkout],
             gap: partial ? DateInterval(start: gapStart, end: gapEnd) : nil
@@ -72,6 +64,11 @@ struct TodayEnergyExample {
     }
 
     #if DEBUG
+    private static var calculatedFixture: Bool {
+        let arguments = ProcessInfo.processInfo.arguments
+        return arguments.contains("--uitesting") && arguments.contains("--ui-today-energy-calculated")
+    }
+
     private static var enabled: Bool {
         let arguments = ProcessInfo.processInfo.arguments
         return arguments.contains("--uitesting") && arguments.contains("--ui-today-energy-fixture")

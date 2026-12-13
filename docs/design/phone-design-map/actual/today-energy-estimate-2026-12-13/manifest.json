@@ -1,0 +1,258 @@
+{
+  "revision": "d391d55c3ced0503b5474c05bb23be931c2694ae",
+  "language": "en",
+  "data": "Synthetic timestamped sleep and workout inputs; calculated states use the production estimator.",
+  "screens": [
+    {
+      "device": "iPhone 18 Pro",
+      "screen": "T03",
+      "description": "Today 배터리 · 건강 앱과 앱 운동 반영",
+      "image": "iphone-18-pro/t03-today-energy-calculated-with-local-preview.png",
+      "pixelWidth": 1206,
+      "pixelHeight": 2622,
+      "test": "TodayEnergyUITests/testCalculatedEstimateIncludesAppWorkout()",
+      "result": "Test-DUNEUITests-2026.12.13_16-32-31-+0900.xcresult",
+      "revision": "d391d55c3ced0503b5474c05bb23be931c2694ae"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "screen": "T28",
+      "description": "운동 두 건을 반영한 추정 상세",
+      "image": "iphone-18-pro/t28-today-energy-calculated-with-local-detail.png",
+      "pixelWidth": 1206,
+      "pixelHeight": 2622,
+      "test": "TodayEnergyUITests/testCalculatedEstimateIncludesAppWorkout()",
+      "result": "Test-DUNEUITests-2026.12.13_16-32-31-+0900.xcresult",
+      "revision": "d391d55c3ced0503b5474c05bb23be931c2694ae"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "screen": "T28",
+      "description": "스크롤한 운동 원본 목록",
+      "image": "iphone-18-pro/t28-today-energy-calculated-local-records.png",
+      "pixelWidth": 1206,
+      "pixelHeight": 2622,
+      "test": "TodayEnergyUITests/testCalculatedEstimateIncludesAppWorkout()",
+      "result": "Test-DUNEUITests-2026.12.13_16-32-31-+0900.xcresult",
+      "revision": "d391d55c3ced0503b5474c05bb23be931c2694ae"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "screen": "T03",
+      "description": "Today 배터리 추정치",
+      "image": "iphone-18-pro/t03-today-energy-calculated-preview.png",
+      "pixelWidth": 1206,
+      "pixelHeight": 2622,
+      "test": "TodayEnergyUITests/testCalculatedEstimateMatchesTodayAndDetail()",
+      "result": "Test-DUNEUITests-2026.12.13_16-16-44-+0900.xcresult",
+      "revision": "6af245e962d9ec6f2bbcaf30534ceb9cb11d4fdd"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "screen": "T28",
+      "description": "에너지 상세와 계산 근거",
+      "image": "iphone-18-pro/t28-today-energy-calculated-detail.png",
+      "pixelWidth": 1206,
+      "pixelHeight": 2622,
+      "test": "TodayEnergyUITests/testCalculatedEstimateMatchesTodayAndDetail()",
+      "result": "Test-DUNEUITests-2026.12.13_16-16-44-+0900.xcresult",
+      "revision": "6af245e962d9ec6f2bbcaf30534ceb9cb11d4fdd"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "screen": "T03",
+      "description": "수면 기록 부족",
+      "image": "iphone-18-pro/t03-today-energy-missing-sleep-preview.png",
+      "pixelWidth": 1206,
+      "pixelHeight": 2622,
+      "test": "TodayEnergyUITests/testNoEstimateStillShowsRecordedTimeline()",
+      "result": "Test-DUNEUITests-2026.12.13_16-16-44-+0900.xcresult",
+      "revision": "6af245e962d9ec6f2bbcaf30534ceb9cb11d4fdd"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "screen": "T28",
+      "description": "수면 기록 부족과 관측 타임라인",
+      "image": "iphone-18-pro/t28-today-energy-records-without-estimate.png",
+      "pixelWidth": 1206,
+      "pixelHeight": 2622,
+      "test": "TodayEnergyUITests/testNoEstimateStillShowsRecordedTimeline()",
+      "result": "Test-DUNEUITests-2026.12.13_16-16-44-+0900.xcresult",
+      "revision": "6af245e962d9ec6f2bbcaf30534ceb9cb11d4fdd"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "screen": "T03",
+      "description": "운동 기록 조회 실패",
+      "image": "iphone-18-pro/t03-today-energy-unavailable-workouts-preview.png",
+      "pixelWidth": 1206,
+      "pixelHeight": 2622,
+      "test": "TodayEnergyUITests/testUnavailableWorkoutRecordsWithholdEstimate()",
+      "result": "Test-DUNEUITests-2026.12.13_16-16-44-+0900.xcresult",
+      "revision": "6af245e962d9ec6f2bbcaf30534ceb9cb11d4fdd"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "screen": "T28",
+      "description": "일부 기록을 읽을 수 없는 상세",
+      "image": "iphone-18-pro/t28-today-energy-unavailable-workouts-detail.png",
+      "pixelWidth": 1206,
+      "pixelHeight": 2622,
+      "test": "TodayEnergyUITests/testUnavailableWorkoutRecordsWithholdEstimate()",
+      "result": "Test-DUNEUITests-2026.12.13_16-16-44-+0900.xcresult",
+      "revision": "6af245e962d9ec6f2bbcaf30534ceb9cb11d4fdd"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "screen": "T21",
+      "description": "이전 날짜 선택 상태",
+      "image": "iphone-18-pro/t21-today-past-preview.png",
+      "pixelWidth": 1206,
+      "pixelHeight": 2622,
+      "test": "TodayTimelineUITests/testPastDateUsesExistingPickerAndKeepsDate()",
+      "result": "Test-DUNEUITests-2026.12.13_16-16-44-+0900.xcresult",
+      "revision": "6af245e962d9ec6f2bbcaf30534ceb9cb11d4fdd"
+    },
+    {
+      "device": "iPad Pro 13-inch (M5)",
+      "screen": "T03",
+      "description": "Today 배터리 추정치",
+      "image": "ipad-pro-13-inch-m5/t03-today-energy-calculated-preview.png",
+      "pixelWidth": 2064,
+      "pixelHeight": 2752,
+      "test": "TodayEnergyUITests/testCalculatedEstimateMatchesTodayAndDetail()",
+      "result": "Test-DUNEUITests-2026.12.13_16-23-05-+0900.xcresult",
+      "revision": "6af245e962d9ec6f2bbcaf30534ceb9cb11d4fdd"
+    },
+    {
+      "device": "iPad Pro 13-inch (M5)",
+      "screen": "T28",
+      "description": "에너지 상세와 계산 근거",
+      "image": "ipad-pro-13-inch-m5/t28-today-energy-calculated-detail.png",
+      "pixelWidth": 2064,
+      "pixelHeight": 2752,
+      "test": "TodayEnergyUITests/testCalculatedEstimateMatchesTodayAndDetail()",
+      "result": "Test-DUNEUITests-2026.12.13_16-23-05-+0900.xcresult",
+      "revision": "6af245e962d9ec6f2bbcaf30534ceb9cb11d4fdd"
+    },
+    {
+      "device": "iPad Pro 13-inch (M5)",
+      "screen": "T03",
+      "description": "수면 기록 부족",
+      "image": "ipad-pro-13-inch-m5/t03-today-energy-missing-sleep-preview.png",
+      "pixelWidth": 2064,
+      "pixelHeight": 2752,
+      "test": "TodayEnergyUITests/testNoEstimateStillShowsRecordedTimeline()",
+      "result": "Test-DUNEUITests-2026.12.13_16-23-05-+0900.xcresult",
+      "revision": "6af245e962d9ec6f2bbcaf30534ceb9cb11d4fdd"
+    },
+    {
+      "device": "iPad Pro 13-inch (M5)",
+      "screen": "T28",
+      "description": "수면 기록 부족과 관측 타임라인",
+      "image": "ipad-pro-13-inch-m5/t28-today-energy-records-without-estimate.png",
+      "pixelWidth": 2064,
+      "pixelHeight": 2752,
+      "test": "TodayEnergyUITests/testNoEstimateStillShowsRecordedTimeline()",
+      "result": "Test-DUNEUITests-2026.12.13_16-23-05-+0900.xcresult",
+      "revision": "6af245e962d9ec6f2bbcaf30534ceb9cb11d4fdd"
+    },
+    {
+      "device": "iPhone Duo folded",
+      "screen": "T03",
+      "description": "Today 배터리 추정치",
+      "image": "iphone-duo-folded/t03-today-energy-calculated-preview.png",
+      "pixelWidth": 1398,
+      "pixelHeight": 2034,
+      "test": "TodayEnergyUITests/testCalculatedEstimateMatchesTodayAndDetail()",
+      "result": "Test-DUNEUITests-2026.12.13_16-25-50-+0900.xcresult",
+      "revision": "6af245e962d9ec6f2bbcaf30534ceb9cb11d4fdd"
+    },
+    {
+      "device": "iPhone Duo folded",
+      "screen": "T28",
+      "description": "에너지 상세와 계산 근거",
+      "image": "iphone-duo-folded/t28-today-energy-calculated-detail.png",
+      "pixelWidth": 1398,
+      "pixelHeight": 2034,
+      "test": "TodayEnergyUITests/testCalculatedEstimateMatchesTodayAndDetail()",
+      "result": "Test-DUNEUITests-2026.12.13_16-25-50-+0900.xcresult",
+      "revision": "6af245e962d9ec6f2bbcaf30534ceb9cb11d4fdd"
+    },
+    {
+      "device": "iPhone Duo folded",
+      "screen": "T03",
+      "description": "수면 기록 부족",
+      "image": "iphone-duo-folded/t03-today-energy-missing-sleep-preview.png",
+      "pixelWidth": 1398,
+      "pixelHeight": 2034,
+      "test": "TodayEnergyUITests/testNoEstimateStillShowsRecordedTimeline()",
+      "result": "Test-DUNEUITests-2026.12.13_16-25-50-+0900.xcresult",
+      "revision": "6af245e962d9ec6f2bbcaf30534ceb9cb11d4fdd"
+    },
+    {
+      "device": "iPhone Duo folded",
+      "screen": "T28",
+      "description": "수면 기록 부족과 관측 타임라인",
+      "image": "iphone-duo-folded/t28-today-energy-records-without-estimate.png",
+      "pixelWidth": 1398,
+      "pixelHeight": 2034,
+      "test": "TodayEnergyUITests/testNoEstimateStillShowsRecordedTimeline()",
+      "result": "Test-DUNEUITests-2026.12.13_16-25-50-+0900.xcresult",
+      "revision": "6af245e962d9ec6f2bbcaf30534ceb9cb11d4fdd"
+    },
+    {
+      "device": "iPhone Duo unfolded",
+      "screen": "T03",
+      "description": "Today 배터리 추정치",
+      "image": "iphone-duo-unfolded/t03-today-energy-calculated-preview.png",
+      "pixelWidth": 2006,
+      "pixelHeight": 2852,
+      "test": "TodayEnergyUITests/testCalculatedEstimateMatchesTodayAndDetail()",
+      "result": "Test-DUNEUITests-2026.12.13_16-27-38-+0900.xcresult",
+      "revision": "6af245e962d9ec6f2bbcaf30534ceb9cb11d4fdd"
+    },
+    {
+      "device": "iPhone Duo unfolded",
+      "screen": "T28",
+      "description": "에너지 상세와 계산 근거",
+      "image": "iphone-duo-unfolded/t28-today-energy-calculated-detail.png",
+      "pixelWidth": 2006,
+      "pixelHeight": 2852,
+      "test": "TodayEnergyUITests/testCalculatedEstimateMatchesTodayAndDetail()",
+      "result": "Test-DUNEUITests-2026.12.13_16-27-38-+0900.xcresult",
+      "revision": "6af245e962d9ec6f2bbcaf30534ceb9cb11d4fdd"
+    },
+    {
+      "device": "iPhone Duo unfolded",
+      "screen": "T03",
+      "description": "수면 기록 부족",
+      "image": "iphone-duo-unfolded/t03-today-energy-missing-sleep-preview.png",
+      "pixelWidth": 2006,
+      "pixelHeight": 2852,
+      "test": "TodayEnergyUITests/testNoEstimateStillShowsRecordedTimeline()",
+      "result": "Test-DUNEUITests-2026.12.13_16-27-38-+0900.xcresult",
+      "revision": "6af245e962d9ec6f2bbcaf30534ceb9cb11d4fdd"
+    },
+    {
+      "device": "iPhone Duo unfolded",
+      "screen": "T28",
+      "description": "수면 기록 부족과 관측 타임라인",
+      "image": "iphone-duo-unfolded/t28-today-energy-records-without-estimate.png",
+      "pixelWidth": 2006,
+      "pixelHeight": 2852,
+      "test": "TodayEnergyUITests/testNoEstimateStillShowsRecordedTimeline()",
+      "result": "Test-DUNEUITests-2026.12.13_16-27-38-+0900.xcresult",
+      "revision": "6af245e962d9ec6f2bbcaf30534ceb9cb11d4fdd"
+    }
+  ],
+  "displays": {
+    "iPhone Duo folded": {
+      "activeAtStartAndEnd": 1
+    },
+    "iPhone Duo unfolded": {
+      "activeAtStartAndEnd": 3
+    }
+  },
+  "captureNotes": "Normal iPhone preview seeds the Today dashboard and includes a 30-minute app workout. The 63% source-isolation fixtures exercise missing or unavailable inputs alongside a separate dashboard fixture state. Duo posture uses active-panel before/after readback."
+}

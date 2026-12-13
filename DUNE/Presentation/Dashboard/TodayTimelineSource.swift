@@ -65,7 +65,10 @@ final class TodayTimelineHealth {
                 return
             }
             let day = request.day.start
-            if let previous = calendar.date(byAdding: .day, value: -1, to: day),
+            sleep = []
+            workouts = []
+            if !arguments.contains("--ui-today-energy-missing-sleep"),
+               let previous = calendar.date(byAdding: .day, value: -1, to: day),
                let start = calendar.date(bySettingHour: 23, minute: 38, second: 0, of: previous),
                let end = calendar.date(bySettingHour: 6, minute: 47, second: 0, of: day) {
                 let stage = SleepStage(stage: .core, duration: end.timeIntervalSince(start),
@@ -161,6 +164,23 @@ final class TodayTimelineHealth {
     }
 }
 
+struct TodayTimelineLocalCoverage {
+    let isPartial: Bool
+    let workoutsAvailable: Bool
+}
+
+enum TodayEnergyAvailability: Equatable {
+    case loading, recordsUnavailable, ready
+
+    init(healthStatus: TodayTimelineHealth.Status, localWorkoutsAvailable: Bool) {
+        if healthStatus == .loading {
+            self = .loading
+        } else {
+            self = healthStatus == .loaded && localWorkoutsAvailable ? .ready : .recordsUnavailable
+        }
+    }
+}
+
 struct TodayTimelineData<Content: View>: View {
     let interval: DateInterval
     let canReadHealth: Bool
@@ -169,7 +189,7 @@ struct TodayTimelineData<Content: View>: View {
     let sharedHealthService: (any SharedHealthDataService)?
     let store: WeeklyWorkoutPlanStore
     let health: TodayTimelineHealth
-    let content: (TodayTimeline, Bool) -> Content
+    let content: (TodayTimeline, TodayTimelineLocalCoverage) -> Content
 
     let calendar: Calendar
     @Query private var records: [ExerciseRecord]
@@ -177,7 +197,7 @@ struct TodayTimelineData<Content: View>: View {
 
     init(interval: DateInterval, calendar: Calendar, canReadHealth: Bool, revision: Int, templates: [WorkoutTemplate],
          store: WeeklyWorkoutPlanStore, health: TodayTimelineHealth, sharedHealthService: (any SharedHealthDataService)?,
-         @ViewBuilder content: @escaping (TodayTimeline, Bool) -> Content) {
+         @ViewBuilder content: @escaping (TodayTimeline, TodayTimelineLocalCoverage) -> Content) {
         self.interval = interval
         self.calendar = calendar
         self.canReadHealth = canReadHealth
@@ -196,6 +216,16 @@ struct TodayTimelineData<Content: View>: View {
         _habitLogs = Query(filter: #Predicate<HabitLog> { log in log.date >= start && log.date < end })
     }
 
+    private var localWorkoutsAvailable: Bool {
+        #if DEBUG
+        let arguments = ProcessInfo.processInfo.arguments
+        if arguments.contains("--uitesting"), arguments.contains("--ui-today-energy-local-incomplete") {
+            return false
+        }
+        #endif
+        return _records.fetchError == nil
+    }
+
     var body: some View {
         let tombstones = DeletedWorkoutTombstoneStore.shared.tombstonedIDs
         let linkedIDs = store.plan.items(on: interval.start, calendar: calendar).flatMap(\.completedRecordIDs)
@@ -203,13 +233,44 @@ struct TodayTimelineData<Content: View>: View {
         let request = TodayTimelineHealth.Request(day: interval, canRead: canReadHealth,
                                                   unresolved: Set(linkedIDs).subtracting(localIDs),
                                                   tombstones: tombstones, revision: revision)
-        let localDataPartial = store.errorMessage != nil || _records.fetchError != nil || _habitLogs.fetchError != nil
+        let coverage = TodayTimelineLocalCoverage(
+            isPartial: store.errorMessage != nil || !localWorkoutsAvailable || _habitLogs.fetchError != nil,
+            workoutsAvailable: localWorkoutsAvailable
+        )
         let timeline = TodayTimeline(interval: interval, calendar: calendar, now: DashboardClock.now(),
                                      sleep: health.sleep, sleepTotal: health.sleepTotal, records: records, workouts: health.workouts,
                                      plan: store.plan, templates: templates, habitLogs: habitLogs, tombstones: tombstones)
-        content(timeline, localDataPartial)
+        content(timeline, coverage)
             .task(id: request) {
                 await health.load(request, calendar: calendar, sharedService: sharedHealthService)
             }
+    }
+}
+
+
+extension TodayTimeline {
+    func energyEstimate(in window: TodayEnergyWindow) -> TodayEnergyEstimate? {
+        let sleep = timed.compactMap { row -> CalculateTodayEnergyUseCase.Sleep? in
+            guard case .sleep(let session) = row.record else { return nil }
+            return .init(start: session.start, end: session.end, minutes: session.minutes)
+        }
+        let workouts = timed.compactMap { row -> DateInterval? in
+            guard case .workout(let item, _) = row.record,
+                  let observation = TodayEnergyObservation(row: row),
+                  observation.start.timeIntervalSinceReferenceDate.isFinite else { return nil }
+            if observation.end > observation.start, observation.end.timeIntervalSinceReferenceDate.isFinite {
+                return .init(start: observation.start, end: observation.end)
+            }
+
+            // Older summaries may supply the recorded duration without a timestamped end.
+            // Use it in the estimate without representing that end as an observed event in the chart.
+            let duration = [item.workout?.duration, item.record?.duration]
+                .compactMap { $0 }
+                .first { $0 > 0 && $0 <= 86_400 }
+            guard let duration else { return nil }
+            return .init(start: observation.start, duration: duration)
+        }
+        return CalculateTodayEnergyUseCase.execute(sleep: sleep, workouts: workouts,
+                                                   dayStart: window.midnight, through: window.interval.end)
     }
 }

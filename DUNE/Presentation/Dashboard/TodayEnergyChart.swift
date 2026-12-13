@@ -38,7 +38,7 @@ struct TodayEnergyChart: View {
     let period: TodayEnergyWindow.Period?
     let observations: [TodayEnergyObservation]
     let samples: [HRVSample]
-    let example: TodayEnergyExample?
+    let estimate: TodayEnergyEstimate?
 
     var body: some View {
         Chart {
@@ -47,7 +47,7 @@ struct TodayEnergyChart: View {
                     xStart: .value("Start", period.interval.start),
                     xEnd: .value("End", period.interval.end),
                     yStart: .value("Lower", -34),
-                    yEnd: .value("Upper", example == nil ? 0 : 100)
+                    yEnd: .value("Upper", estimate == nil ? 0 : 100)
                 )
                 .foregroundStyle(Color.accentColor.opacity(0.12))
             }
@@ -81,14 +81,14 @@ struct TodayEnergyChart: View {
                     .symbolSize(14)
                     .foregroundStyle(.secondary)
             }
-            if let example {
-                ForEach(example.points) { point in
+            if let estimate {
+                ForEach(estimate.points) { point in
                     LineMark(x: .value("Time", point.date), y: .value("Estimate", point.percent),
                              series: .value("Segment", point.segment))
                     .foregroundStyle(Color.accentColor)
                     .lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round))
                 }
-                if let last = example.latest {
+                if let last = estimate.latest {
                     PointMark(x: .value("Time", last.date), y: .value("Estimate", last.percent))
                         .foregroundStyle(Color.accentColor)
                         .symbolSize(50)
@@ -97,9 +97,9 @@ struct TodayEnergyChart: View {
         }
         .chartXScale(domain: window.interval.start...window.interval.end, range: .plotDimension(padding: 2))
         // Reserve space above the top label before clipping the chart bounds.
-        .chartYScale(domain: -34...(example == nil ? 0 : 112))
+        .chartYScale(domain: -34...(estimate == nil ? 0 : 112))
         .chartYAxis {
-            if example != nil {
+            if estimate != nil {
                 AxisMarks(values: [0, 50, 100]) { value in
                     AxisGridLine()
                     AxisTick()
@@ -123,18 +123,18 @@ struct TodayEnergyChart: View {
                 }
             }
         }
-        .frame(height: example == nil ? 106 : 200)
+        .frame(height: estimate == nil ? 106 : 200)
         .clipped()
-        .accessibilityLabel(example == nil ? "Recorded Timeline" : "Example Energy Timeline")
+        .accessibilityLabel(estimate == nil ? "Recorded Timeline" : "Energy Timeline")
         .accessibilityIdentifier("today-energy-chart")
     }
 }
 
 struct TodayEnergyMiniTrend: View {
-    let example: TodayEnergyExample
+    let estimate: TodayEnergyEstimate
 
     var body: some View {
-        Chart(example.points) { point in
+        Chart(estimate.points) { point in
             LineMark(x: .value("Time", point.date), y: .value("Estimate", point.percent),
                      series: .value("Segment", point.segment))
             .foregroundStyle(Color.accentColor)

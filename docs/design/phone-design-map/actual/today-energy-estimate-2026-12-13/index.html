@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today 에너지 잔량 추정 · 실제 화면</title>
+<style>
+body { max-width: 1100px; margin: auto; padding: 24px; background: #fbf7f0; color: #232018; font: 16px/1.55 system-ui; }
+a { color: #69451a; }
+section { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; }
+figure { margin: 0; padding: 12px; border: 1px solid #d4c6b4; border-radius: 12px; }
+img { width: 100%; height: 450px; object-fit: contain; }
+</style>
+<a href="../index.html">통합 실제 화면 디자인맵</a>
+<h1>Today 에너지 잔량 추정</h1>
+<p>전용 시뮬레이터에서 수면과 운동 기록을 공급해 실제 앱의 잔량 계산과 입력 상태를 촬영했다.</p>
+<p>아이폰 정상 Today는 앱 운동까지 반영했다. 입력을 따로 확인하는 화면은 Today의 다른 카드를 비워 둔 검증 조건이다.</p>
+<p><a href="manifest.json">촬영 출처와 테스트</a></p>
+<h2>iPhone 18 Pro</h2>
+<section>
+<figure><a href="iphone-18-pro/t03-today-energy-calculated-with-local-preview.png"><img src="iphone-18-pro/t03-today-energy-calculated-with-local-preview.png" alt="T03 · Today 배터리 · 건강 앱과 앱 운동 반영" loading="lazy"></a><figcaption>T03 · Today 배터리 · 건강 앱과 앱 운동 반영</figcaption></figure>
+<figure><a href="iphone-18-pro/t28-today-energy-calculated-with-local-detail.png"><img src="iphone-18-pro/t28-today-energy-calculated-with-local-detail.png" alt="T28 · 운동 두 건을 반영한 추정 상세" loading="lazy"></a><figcaption>T28 · 운동 두 건을 반영한 추정 상세</figcaption></figure>
+<figure><a href="iphone-18-pro/t28-today-energy-calculated-local-records.png"><img src="iphone-18-pro/t28-today-energy-calculated-local-records.png" alt="T28 · 스크롤한 운동 원본 목록" loading="lazy"></a><figcaption>T28 · 스크롤한 운동 원본 목록</figcaption></figure>
+<figure><a href="iphone-18-pro/t03-today-energy-calculated-preview.png"><img src="iphone-18-pro/t03-today-energy-calculated-preview.png" alt="T03 · Today 배터리 추정치" loading="lazy"></a><figcaption>T03 · Today 배터리 추정치</figcaption></figure>
+<figure><a href="iphone-18-pro/t28-today-energy-calculated-detail.png"><img src="iphone-18-pro/t28-today-energy-calculated-detail.png" alt="T28 · 에너지 상세와 계산 근거" loading="lazy"></a><figcaption>T28 · 에너지 상세와 계산 근거</figcaption></figure>
+<figure><a href="iphone-18-pro/t03-today-energy-missing-sleep-preview.png"><img src="iphone-18-pro/t03-today-energy-missing-sleep-preview.png" alt="T03 · 수면 기록 부족" loading="lazy"></a><figcaption>T03 · 수면 기록 부족</figcaption></figure>
+<figure><a href="iphone-18-pro/t28-today-energy-records-without-estimate.png"><img src="iphone-18-pro/t28-today-energy-records-without-estimate.png" alt="T28 · 수면 기록 부족과 관측 타임라인" loading="lazy"></a><figcaption>T28 · 수면 기록 부족과 관측 타임라인</figcaption></figure>
+<figure><a href="iphone-18-pro/t03-today-energy-unavailable-workouts-preview.png"><img src="iphone-18-pro/t03-today-energy-unavailable-workouts-preview.png" alt="T03 · 운동 기록 조회 실패" loading="lazy"></a><figcaption>T03 · 운동 기록 조회 실패</figcaption></figure>
+<figure><a href="iphone-18-pro/t28-today-energy-unavailable-workouts-detail.png"><img src="iphone-18-pro/t28-today-energy-unavailable-workouts-detail.png" alt="T28 · 일부 기록을 읽을 수 없는 상세" loading="lazy"></a><figcaption>T28 · 일부 기록을 읽을 수 없는 상세</figcaption></figure>
+<figure><a href="iphone-18-pro/t21-today-past-preview.png"><img src="iphone-18-pro/t21-today-past-preview.png" alt="T21 · 이전 날짜 선택 상태" loading="lazy"></a><figcaption>T21 · 이전 날짜 선택 상태</figcaption></figure>
+</section>
+<h2>iPad Pro 13-inch (M5)</h2>
+<section>
+<figure><a href="ipad-pro-13-inch-m5/t03-today-energy-calculated-preview.png"><img src="ipad-pro-13-inch-m5/t03-today-energy-calculated-preview.png" alt="T03 · Today 배터리 추정치" loading="lazy"></a><figcaption>T03 · Today 배터리 추정치</figcaption></figure>
+<figure><a href="ipad-pro-13-inch-m5/t28-today-energy-calculated-detail.png"><img src="ipad-pro-13-inch-m5/t28-today-energy-calculated-detail.png" alt="T28 · 에너지 상세와 계산 근거" loading="lazy"></a><figcaption>T28 · 에너지 상세와 계산 근거</figcaption></figure>
+<figure><a href="ipad-pro-13-inch-m5/t03-today-energy-missing-sleep-preview.png"><img src="ipad-pro-13-inch-m5/t03-today-energy-missing-sleep-preview.png" alt="T03 · 수면 기록 부족" loading="lazy"></a><figcaption>T03 · 수면 기록 부족</figcaption></figure>
+<figure><a href="ipad-pro-13-inch-m5/t28-today-energy-records-without-estimate.png"><img src="ipad-pro-13-inch-m5/t28-today-energy-records-without-estimate.png" alt="T28 · 수면 기록 부족과 관측 타임라인" loading="lazy"></a><figcaption>T28 · 수면 기록 부족과 관측 타임라인</figcaption></figure>
+</section>
+<h2>iPhone Duo folded</h2>
+<section>
+<figure><a href="iphone-duo-folded/t03-today-energy-calculated-preview.png"><img src="iphone-duo-folded/t03-today-energy-calculated-preview.png" alt="T03 · Today 배터리 추정치" loading="lazy"></a><figcaption>T03 · Today 배터리 추정치</figcaption></figure>
+<figure><a href="iphone-duo-folded/t28-today-energy-calculated-detail.png"><img src="iphone-duo-folded/t28-today-energy-calculated-detail.png" alt="T28 · 에너지 상세와 계산 근거" loading="lazy"></a><figcaption>T28 · 에너지 상세와 계산 근거</figcaption></figure>
+<figure><a href="iphone-duo-folded/t03-today-energy-missing-sleep-preview.png"><img src="iphone-duo-folded/t03-today-energy-missing-sleep-preview.png" alt="T03 · 수면 기록 부족" loading="lazy"></a><figcaption>T03 · 수면 기록 부족</figcaption></figure>
+<figure><a href="iphone-duo-folded/t28-today-energy-records-without-estimate.png"><img src="iphone-duo-folded/t28-today-energy-records-without-estimate.png" alt="T28 · 수면 기록 부족과 관측 타임라인" loading="lazy"></a><figcaption>T28 · 수면 기록 부족과 관측 타임라인</figcaption></figure>
+</section>
+<h2>iPhone Duo unfolded</h2>
+<section>
+<figure><a href="iphone-duo-unfolded/t03-today-energy-calculated-preview.png"><img src="iphone-duo-unfolded/t03-today-energy-calculated-preview.png" alt="T03 · Today 배터리 추정치" loading="lazy"></a><figcaption>T03 · Today 배터리 추정치</figcaption></figure>
+<figure><a href="iphone-duo-unfolded/t28-today-energy-calculated-detail.png"><img src="iphone-duo-unfolded/t28-today-energy-calculated-detail.png" alt="T28 · 에너지 상세와 계산 근거" loading="lazy"></a><figcaption>T28 · 에너지 상세와 계산 근거</figcaption></figure>
+<figure><a href="iphone-duo-unfolded/t03-today-energy-missing-sleep-preview.png"><img src="iphone-duo-unfolded/t03-today-energy-missing-sleep-preview.png" alt="T03 · 수면 기록 부족" loading="lazy"></a><figcaption>T03 · 수면 기록 부족</figcaption></figure>
+<figure><a href="iphone-duo-unfolded/t28-today-energy-records-without-estimate.png"><img src="iphone-duo-unfolded/t28-today-energy-records-without-estimate.png" alt="T28 · 수면 기록 부족과 관측 타임라인" loading="lazy"></a><figcaption>T28 · 수면 기록 부족과 관측 타임라인</figcaption></figure>
+</section>
+</html>
