@@ -2,7 +2,7 @@
 tags: [release, whats-new, capture, localization]
 date: 2026-12-13
 category: release
-status: draft
+status: implemented
 ---
 
 # DUNE 1.1.0 새 소식
@@ -73,3 +73,9 @@ status: draft
 | 직접 커밋 | 1.0.1 생성 프로젝트 버전과 문자열 동기화 커밋을 확인했다. 카탈로그는 정식 소스 버전과 번들된 1.1.0 리소스를 함께 갱신한다. |
 
 새 소식은 **오늘 → 알림 → 새 소식**에서 열 수 있다. 설정의 앱 정보에서도 같은 알림함으로 들어간다.
+
+## 1.1.0 검증
+
+- 앱·위젯·Watch 앱·Watch 위젯의 설치 번들에서 `1.1.0 (1)`을 읽었다. 버전별 JSON과 인덱스, 세 언어 번역, 앱에 번들된 사진과 영상, 이전 버전의 조회와 읽음 처리에 관한 단위 검사 14건이 통과했다.
+- iPhone 일반 글씨, iPhone 최대 글씨, iPad, Duo 선택 UI 검사 4건이 통과했다. 최대 글씨의 첫 실행에서 XCTest가 긴 요약을 식별자로 받지 못해 레이블 조건으로 수정하고 해당 검사만 다시 실행했다.
+- Duo는 두 자세에서 알림함·목록·상세를 열고, 접힘 복귀 뒤 뒤로 가기와 펼침 상태의 읽은 공지를 확인했다. 공식 디스플레이 조회에서 접힘의 1번, 펼침의 3번 패널이 활성으로 바뀌었다. [실제 화면 14장](../design/phone-design-map/actual/whats-new-1.1.0/index.html) · [캡처 출처](../design/phone-design-map/actual/whats-new-1.1.0/capture-index.json)
