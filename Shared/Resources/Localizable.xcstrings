@@ -329,11 +329,24 @@
       }
     },
     "%@ · %@ days" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$@ · %2$@ days"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %@日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %@일"
           }
         }
       }
@@ -1069,7 +1082,27 @@
       }
     },
     "%@ min estimated without heart rate" : {
-
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ min estimated without heart rate"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "心拍記録なしで推定した時間 %@分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "심박 기록 없이 강도를 추정한 시간 %@분"
+          }
+        }
+      }
     },
     "%@ mL/kg/min" : {
       "extractionState" : "manual",
@@ -1482,7 +1515,27 @@
       }
     },
     "%@ weighted minutes" : {
-
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ weighted minutes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "強度換算%@分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "강도 반영 %@분"
+          }
+        }
+      }
     },
     "%@ workout days in the previous 28 days" : {
       "extractionState" : "manual",
@@ -54258,7 +54311,27 @@
       }
     },
     "Running · %@ min" : {
-
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Running · %@ min"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ランニング · %@分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "러닝 · %@분"
+          }
+        }
+      }
     },
     "Running · %lld min" : {
       "extractionState" : "manual",
@@ -61345,7 +61418,27 @@
       }
     },
     "Stairs · %@ min" : {
-
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stairs · %@ min"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "階段運動 · %@分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계단 운동 · %@분"
+          }
+        }
+      }
     },
     "Stairs · %lld min" : {
       "extractionState" : "manual",
@@ -62522,7 +62615,27 @@
       }
     },
     "Strength · %@ min" : {
-
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strength · %@ min"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "筋トレ · %@分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "근력운동 · %@분"
+          }
+        }
+      }
     },
     "Strength · %lld min" : {
       "extractionState" : "manual",
