@@ -366,7 +366,7 @@ struct WatchIntakeView: View {
     private var coffeeChooseContent: some View {
         VStack(alignment: .leading, spacing: 6) {
             if coffeeMG > 0 {
-                Text("\(coffeeMG) mg / cup")
+                Text("\(coffeeMG, specifier: "%lld") mg / cup")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -496,11 +496,11 @@ struct WatchIntakeView: View {
             if halfCups == 2 {
                 Text("1 cup")
             } else if halfCups.isMultiple(of: 2) {
-                Text("\(halfCups / 2) cups")
+                Text("\(halfCups / 2, specifier: "%lld") cups")
             } else if halfCups == 1 {
                 Text("½ cup")
             } else {
-                Text("\(halfCups / 2)½ cups")
+                Text("\(halfCups / 2, specifier: "%lld")½ cups")
             }
         }
         .font(.system(.title2, design: .rounded, weight: .bold))
@@ -656,9 +656,9 @@ struct WatchIntakeView: View {
                 if let coffee = record.coffee, let volume = coffee.volumeML {
                     Group {
                         if coffee.includesWater {
-                            Text("\(volume) mL counted toward water")
+                            Text("\(volume, specifier: "%lld") mL counted toward water")
                         } else {
-                            Text("\(volume) mL drink")
+                            Text("\(volume, specifier: "%lld") mL drink")
                         }
                     }
                     .font(.caption2)
