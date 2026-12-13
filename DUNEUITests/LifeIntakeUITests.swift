@@ -445,6 +445,11 @@ final class LifeCoffeeComparisonUITests: UITestBaseCase {
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("life-intake-goals", maxSwipes: 12))
         app.buttons["life-intake-goals"].firstMatch.tap()
         XCTAssertTrue(app.textFields["life-intake-water-goal"].firstMatch.waitForExistence(timeout: 5))
+        let fold = ProcessInfo.processInfo.environment["DUNE_VISUAL_AUDIT_FOLD"] == "1"
+        if fold {
+            VisualAudit.capture("FOLD:closed L16 coffee goals")
+            VisualAudit.capture("FOLD:openFlat L16 coffee goals")
+        }
         addScreenshotAttachment(named: "life-coffee-ko-goals")
         let close = app.buttons["life-intake-sheet-close"].firstMatch
         close.tap()
@@ -452,12 +457,17 @@ final class LifeCoffeeComparisonUITests: UITestBaseCase {
         app.buttons["life-intake-compare"].firstMatch.tap()
         let apply = app.buttons["life-intake-compare-save"].firstMatch
         XCTAssertTrue(apply.waitForExistence(timeout: 5))
+        if fold {
+            VisualAudit.capture("L17 coffee comparison")
+            VisualAudit.capture("FOLD:closed L17 coffee comparison")
+        }
         addScreenshotAttachment(named: "life-coffee-ko-compare")
         let choices = app.switches.matching(NSPredicate(format: "identifier BEGINSWITH %@", "life-intake-include-"))
         XCTAssertTrue(choices.matching(NSPredicate(format: "label CONTAINS '300'")).firstMatch.exists)
         XCTAssertTrue(choices.matching(NSPredicate(format: "label CONTAINS '250'")).firstMatch.exists)
         apply.tap()
         XCTAssertTrue(app.buttons["life-intake-sheet-add"].firstMatch.waitForExistence(timeout: 5))
+        if fold { VisualAudit.capture("L15 coffee excluded") }
         addScreenshotAttachment(named: "life-coffee-ko-excluded")
         close.tap()
         let water = app.descendants(matching: .any)["life-intake-water"].firstMatch
@@ -466,6 +476,10 @@ final class LifeCoffeeComparisonUITests: UITestBaseCase {
         let caffeine = app.descendants(matching: .any)["life-intake-caffeine"].firstMatch
         XCTAssertTrue(caffeine.label.contains("80"))
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("life-intake-history", maxSwipes: 12))
+        if fold {
+            VisualAudit.capture("L01 coffee day totals")
+            VisualAudit.capture("FOLD:openFlat L01 coffee day totals")
+        }
         addScreenshotAttachment(named: "life-coffee-ko-summary")
     }
 }
