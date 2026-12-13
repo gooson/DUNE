@@ -88,8 +88,11 @@ final class WatchIntakeUITests: WatchUITestBaseCase {
         mg.tap()
         app.buttons["watch-intake-value-more"].firstMatch.tap()
         let done = app.buttons["watch-intake-value-done"].firstMatch
+        let input = app.descendants(matching: .any)["watch-intake-value-input"].firstMatch
+        XCTAssertTrue(input.waitForExistence(timeout: 5))
+        XCTAssertGreaterThanOrEqual(input.frame.width, 70, "The editor needs space for four digits and padding")
         addScreenshotAttachment(named: "watch-design-map-H06-coffee-caffeine")
-        if !done.isHittable { app.swipeUp() }
+        if !done.isHittable || done.frame.maxY > app.frame.maxY { app.swipeUp() }
         done.tap()
 
         let ml = app.buttons["watch-intake-coffee-ml"].firstMatch
@@ -101,7 +104,7 @@ final class WatchIntakeUITests: WatchUITestBaseCase {
         if !water.isHittable { app.swipeUp() }
         water.tap()
         addScreenshotAttachment(named: "watch-design-map-H06-coffee-volume")
-        if !done.isHittable { app.swipeUp() }
+        if !done.isHittable || done.frame.maxY > app.frame.maxY { app.swipeUp() }
         done.tap()
         let less = app.buttons["watch-intake-coffee-less"].firstMatch
         if !less.isHittable { app.swipeDown() }
@@ -112,8 +115,10 @@ final class WatchIntakeUITests: WatchUITestBaseCase {
         addScreenshotAttachment(named: "watch-design-map-H06-coffee-half-cup")
 
         let save = app.buttons["watch-intake-coffee-save"].firstMatch
-        if !save.isHittable { app.swipeUp() }
         XCTAssertTrue(save.waitForExistence(timeout: 5))
+        if !save.isHittable || save.frame.maxY > app.frame.maxY { app.swipeUp() }
+        XCTAssertTrue(save.isHittable)
+        addScreenshotAttachment(named: "watch-design-map-H06-coffee-save")
         save.tap()
         XCTAssertTrue(app.descendants(matching: .any)["watch-intake-confirmation"].firstMatch.waitForExistence(timeout: 5))
         let volume = app.staticTexts["watch-intake-coffee-volume-confirmation"].firstMatch

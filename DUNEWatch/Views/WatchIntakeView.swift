@@ -73,7 +73,7 @@ struct WatchIntakeView: View {
                 case .coffeeTime:
                     coffeeTimeContent
                 case .coffeeValue:
-                    coffeeValueContent
+                    coffeeValueContent(compact: compact)
                 case .favoriteName:
                     favoriteNameContent
                 case .confirmation:
@@ -419,8 +419,31 @@ struct WatchIntakeView: View {
         }
     }
 
-    private var coffeeValueContent: some View {
-        VStack(alignment: .leading, spacing: 8) {
+    private var coffeeValueInput: some View {
+        TextField(editingValue == .caffeine ? "mg" : "mL", value: $numericValue,
+                  format: .number.grouping(.never))
+            .multilineTextAlignment(.center)
+            .monospacedDigit()
+            .accessibilityIdentifier("watch-intake-value-input")
+    }
+
+    private func coffeeStepButton(increase: Bool, compact: Bool) -> some View {
+        Button {
+            adjustNumeric(increase ? valueStep : -valueStep)
+        } label: {
+            HStack(spacing: 2) {
+                Image(systemName: increase ? "plus" : "minus")
+                if compact { Text(verbatim: String(valueStep)) }
+            }
+            .font(.body.weight(.semibold))
+            .frame(minWidth: 44, maxWidth: compact ? .infinity : 44, minHeight: 44)
+            .background(.quaternary, in: Capsule())
+        }
+        .accessibilityIdentifier(increase ? "watch-intake-value-more" : "watch-intake-value-less")
+    }
+
+    private func coffeeValueContent(compact: Bool) -> some View {
+        VStack(alignment: .leading, spacing: compact ? 4 : 8) {
             HStack(spacing: 4) {
                 Text(editingValue == .caffeine
                      ? String(localized: "Caffeine per cup")
@@ -430,24 +453,13 @@ struct WatchIntakeView: View {
             }
             .font(.caption.weight(.semibold))
             .accessibilityElement(children: .combine)
-            HStack(spacing: 6) {
-                Button { adjustNumeric(-valueStep) } label: {
-                    Image(systemName: "minus")
-                        .font(.body.weight(.semibold))
-                        .frame(minWidth: 44, minHeight: 44)
-                        .background(.quaternary, in: Circle())
+            VStack(spacing: 4) {
+                if compact { coffeeValueInput }
+                HStack(spacing: 6) {
+                    coffeeStepButton(increase: false, compact: compact)
+                    if !compact { coffeeValueInput }
+                    coffeeStepButton(increase: true, compact: compact)
                 }
-                .accessibilityIdentifier("watch-intake-value-less")
-                TextField(editingValue == .caffeine ? "mg" : "mL", value: $numericValue, format: .number)
-                    .multilineTextAlignment(.center)
-                    .accessibilityIdentifier("watch-intake-value-input")
-                Button { adjustNumeric(valueStep) } label: {
-                    Image(systemName: "plus")
-                        .font(.body.weight(.semibold))
-                        .frame(minWidth: 44, minHeight: 44)
-                        .background(.quaternary, in: Circle())
-                }
-                .accessibilityIdentifier("watch-intake-value-more")
             }
             .buttonStyle(.plain)
             .focusable(true)
