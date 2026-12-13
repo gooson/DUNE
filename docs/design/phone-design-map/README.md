@@ -95,6 +95,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-12-13 [Today 에너지 추정 실제 화면](actual/today-energy-estimate-2026-12-13/index.html)을 등록했다. T03·T28에서 계산값과 수면 기록 부족을 iPhone·iPad·Duo 접힘·펼침으로 확인했다. iPhone에서 운동 기록 조회 실패와 T21 과거 날짜를 확인했다. 앱 운동이 있는 정상 Today에서는 57%가 보인다. Duo는 실행 전후 접힘의 LCD와 펼침의 LCD-1을 확인했다.
+
 2026-12-13 [신체 나이 계산 방법과 근거 · H01·H15 실제 화면 39장](actual/wellness-body-age-sources-2026-12-13/index.html)을 등록했다. iPhone, iPad, Duo 접힘·펼침에서 합성 기록으로 항목별 환산값, 기록 부족, 근거 열기와 닫기, 원문 링크 표시를 확인했다. Mac에서 별도 검증용 iPad 앱으로 촬영한 한국어 카드·상세·근거 화면 3장도 포함한다. [촬영 정보](actual/wellness-body-age-sources-2026-12-13/captures.json)
 
 2026-12-13 [운동 기구 연결 실제 화면](actual/gym-equipment-live-2026-12-13/index.html)에 iPhone·iPad·Duo 접힘과 펼침의 W23·W24·W28과 Watch C10 실제 앱 캡처 24장을 등록했다. FTMS 연결·재연결과 GymKit 조회·계기판 층수 저장은 합성 자료로 확인했다. Duo의 자세별 활성 패널과 XCTest 출처는 갤러리에 기록한다.

@@ -1,7 +1,7 @@
 ---
 title: Today 건강 기록 기반 에너지 추정
 date: 2026-12-13
-status: in-progress
+status: completed
 ---
 
 # Today 에너지 잔량 추정
@@ -27,3 +27,7 @@ status: in-progress
 - 날짜와 시간대는 선택한 날짜의 Calendar 경계를 쓴다. 진행 중인 운동은 현재 시각에서 자르고, 미러에서 날짜만 제공하는 수면 합계에는 시각을 만들지 않는다. HealthKit의 빈 응답은 접근 권한 상태를 단정할 근거가 아니다.
 - 이 검증 범위는 계산과 표시 동작이다. 실제 개인의 피로·회복에 대한 임상 검증 자료는 별도다. [Apple 수면 기록](https://developer.apple.com/documentation/healthkit/hkcategoryvaluesleepanalysis) · [웨어러블 복합 점수 방법론 검토](https://www.degruyterbrill.com/document/doi/10.1515/teb-2025-0001/pdf)
 - 사용자 공지 후보에 포함한다. Today → 에너지 잔량 → 에너지 타임라인이 시작 경로다. 사용할 캡처는 전용 검증 기기의 합성 입력을 사용한다.
+
+## 확인 결과
+
+관련 단위 검사 24개, 종료 시각 누락 회귀 검사, iPhone 에너지·날짜 UI 검사와 iPad·Duo 접힘·펼침의 계산/입력 부족 검증을 통과했다. 건강 앱 운동 입력만 포함한 검증에서는 63%, 앱 운동 30분을 함께 넣으면 57%가 표시됐다. [실제 화면과 검증 출처](../design/phone-design-map/actual/today-energy-estimate-2026-12-13/index.html)
