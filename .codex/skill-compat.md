@@ -103,6 +103,7 @@ Claude skill 문서를 그대로 유지하면서 Codex에서 실행 semantics를
 - Proof Ledger는 별도 파일이 아니라 각 phase 완료 메시지와 최종 summary에 집계한다.
 - review/quality 단계는 공통 위임 정책과 agent-map을 따른다. 각 필수 관점의 판단/결과는 유지한다.
 - Work의 테스트와 Quality 결과를 뒤 phase에서 다시 사용할 때는 `.codex/token-efficiency.md`의 증거 일치 조건을 확인한다. 유효한 동일 검증은 재실행 대신 evidence 경로를 기록한다. 이는 phase 생략이 아니며, 변경/누락된 검증은 실행한다.
+- Work 2.4의 첫 푸시부터 Pre-Ship과 Ship의 모든 원격 쓰기에 [원격 출시 승인 전달](#원격-출시-승인-전달)을 적용한다. 원본의 일반 `git push`와 `git push -u`는 이 절차의 SHA 고정 푸시로 실행한다. Work가 하위 실행에 푸시를 맡길 때도 원래 사용자 호출과 확인된 전송 범위를 함께 전달한다.
 - `/run` 안의 `/work`는 구현/QC까지만 담당하고 Compound/Ship는 parent가 한 번 수행한다. UI 최종 범위는 아래 변경 범위 기반 UI 게이트로 결정한다. 사용자가 요청한 full을 smoke로 대체하지 않는다.
 - `/run` parent가 검증/리뷰 관점별 실행 담당을 한 번 배정한다. Work에서 완료한 전문 검토는 Phase 3.5에서 증거·대상·환경의 유효성을 확인해 재사용하고, 이후 변경으로 영향을 받는 관점만 다시 수행한다. standalone `/work`에도 동일한 핵심 검증·점유 예산을 적용한다.
 - UI 실행권·환경이 막혀도 독립적인 read-only 코드 검토, 로그 분석, 문서 준비까지 전부 중단하지 않는다. UI 게이트는 미완료로 유지하고 선행 검토의 대상 diff·결과를 보존한다. 실행 환경이 복구되면 미검증 selector와 이후 변경분만 이어서 확인하며, 선행 검토를 UI 통과나 Ship 허가로 해석하지 않는다.
@@ -188,10 +189,17 @@ Codex가 iOS·iPadOS·Duo·watchOS의 보이는 화면 배치, 글자, 상태, �
 - 원격 인증/네트워크가 막히면 local merge로 우회하지 않는다.
 - PR 생성 또는 merge 실패 시 복사용 title/body/manual command를 남긴다.
 
+#### 원격 출시 승인 전달
+
+1. 사용자의 실제 `$run`, `$review-ship`, `$ship` 호출이나 구체적인 출시 요청과 [DUNE 승인 범위](../AGENTS.md#dune-원격-출시-승인-범위)를 확인한다. 같은 작업 범위에서는 사용자에게 다시 승인받지 않는다.
+2. 첫 푸시 전 `git remote get-url --push --all origin`으로 실제 푸시 URL이 하나이며 `github.com/gooson/DUNE`을 가리키는지 확인한다. GitHub에서 저장소 이름과 공개 범위를 확인하고, 현재 작업 브랜치, 최신 원격 `main` 기준 전송할 커밋과 변경 파일, 푸시할 SHA를 확인한다. 후속 푸시에서 SHA가 바뀌면 원격에 새로 전송할 커밋과 변경 파일의 공개 가능 여부도 다시 확인한다. 작업 범위 밖 변경이나 공개할 수 없는 데이터가 포함되면 전송 범위를 바로잡은 후 진행한다.
+3. 권한 검토 요청에 원래 사용자 호출, 저장소와 공개 범위, 작업 브랜치와 고정한 SHA, 공개할 변경 내용을 적는다. 확인한 SHA 하나를 같은 이름의 원격 작업 브랜치에 일반 푸시한다. 예시는 `git push --no-follow-tags --recurse-submodules=no origin <SHA>:refs/heads/<작업 브랜치>`이다. 원격 ref의 SHA가 일치하는지 확인하고 첫 푸시의 upstream이 필요하면 해당 로컬 브랜치에 설정한다.
+4. PR 생성·갱신에는 같은 저장소와 작업 브랜치, `main` base를 전달한다. 새 PR과 기존 PR 모두 머지 직전에 head와 base가 `gooson/DUNE` 소속이고 base가 `main`이며, head 브랜치와 SHA가 검증한 작업 브랜치와 커밋인지 대조한다. 모두 일치할 때 PR 번호와 검증한 head SHA를 지정해 일반 머지한다. GitHub CLI를 사용할 때는 `gh pr merge <PR번호> --repo gooson/DUNE --merge --match-head-commit <SHA>`를 사용한다. origin, 대상, head SHA가 바뀌면 해당 항목과 기존 검증의 유효성을 다시 확인한다. 실제 거절은 명령·대상·SHA·사유를 기록하고 거절된 동작은 런타임의 승인 절차를 따른다.
+
 #### Ship의 로컬 정리
 
 - Step 1에서 `git worktree list --porcelain`으로 대상 checkout의 절대 경로, HEAD, 브랜치, primary checkout과 main checkout을 기록한다. 원격 머지가 실패하면 로컬 자원을 보존한다.
-- linked worktree에서는 Step 3을 `gh pr merge <PR번호> --merge`로 실행해 로컬 브랜치 정리를 뒤로 미룬다. 사용자가 지정한 다른 머지 방식은 유지한다. 원격 머지를 확인한 뒤 깨끗한 main checkout에서 `DUNE_AUTO_CLEANUP_RUNNING=1 git pull --ff-only`를 실행하고 해당 PR의 머지 커밋이 main에 포함됐는지 확인한다. 갱신이 실패하면 worktree와 자원을 보존한다.
+- linked worktree에서는 Step 3의 일반 머지를 앞 절의 head SHA 고정 명령으로 실행하고 로컬 브랜치 정리를 뒤로 미룬다. 사용자가 지정한 다른 머지 방식은 유지한다. 원격 머지를 확인한 뒤 깨끗한 main checkout에서 `DUNE_AUTO_CLEANUP_RUNNING=1 git pull --ff-only`를 실행하고 해당 PR의 머지 커밋이 main에 포함됐는지 확인한다. 갱신이 실패하면 worktree와 자원을 보존한다.
 - 이후 아래 **워크트리 종료 절차**를 따른다. linked worktree 내부의 빌드 산출물은 해당 worktree와 함께 제거되므로 main에서 원본 Step 5의 캐시 삭제를 실행하지 않는다. Ship에서 삭제하기로 한 원격 브랜치가 남아 있으면 PR head와 현재 ref가 일치하는지 확인하고 해당 SHA를 lease로 지정해 삭제한다. 원격 ref를 다시 확인하고 갱신된 main에서 Step 6 프로젝트 재생성을 수행한다. primary checkout에서 브랜치만 정리하는 경우 외부 캐시와 primary의 빌드 캐시는 보존한다. primary의 기존 변경이나 `.claude/**`를 자동 커밋하지 않는다.
 
 ### /cleanup
