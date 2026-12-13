@@ -262,7 +262,7 @@ struct CardioMainMetricsPage: View {
                 }
                 if let floors = machine.floors, machine.displayFloorStatus(at: now) == .last {
                     HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.xxs) {
-                        Text("Last machine value")
+                        Text("Last")
                         Text(floors.formatted(.number.precision(.fractionLength(0...1))))
                             .fixedSize()
                     }

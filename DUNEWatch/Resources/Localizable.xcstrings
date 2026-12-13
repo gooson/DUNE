@@ -4185,6 +4185,29 @@
         }
       }
     },
+    "Last" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最終"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "마지막"
+          }
+        }
+      }
+    },
     "Last 30 min" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4215,29 +4238,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "마지막 카페인: %@"
-          }
-        }
-      }
-    },
-    "Last machine value" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Last machine value"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最後に受信した値"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "마지막 수신값"
           }
         }
       }
