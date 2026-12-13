@@ -1,6 +1,29 @@
 @preconcurrency import XCTest
 
 @MainActor
+private extension XCUIApplication {
+    func finishIntakeInput() {
+        guard keyboards.firstMatch.exists else { return }
+        let done = buttons["life-intake-keyboard-done"].firstMatch
+        if done.waitForExistence(timeout: 2), done.isHittable {
+            done.tap()
+        } else {
+            _ = dismissKeyboardIfPresent()
+        }
+        XCTAssertTrue(keyboards.firstMatch.waitForNonExistence(timeout: 3))
+    }
+
+    func includeCoffeeInWater() {
+        let toggle = switches["life-intake-coffee-include-water"].firstMatch
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        let control = toggle.switches.firstMatch
+        (control.exists ? control : toggle).tap()
+        let enabled = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == '1'"), object: toggle)
+        XCTAssertEqual(XCTWaiter.wait(for: [enabled], timeout: 3), .completed)
+    }
+}
+
+@MainActor
 final class LifeIntakeUITests: UITestBaseCase {
     override var initialTabSelectionArgument: String? { "life" }
 
@@ -224,24 +247,22 @@ final class LifeIntakeUITests: UITestBaseCase {
         XCTAssertTrue(kind.waitForExistence(timeout: 5))
         kind.buttons["Caffeine"].tap()
         XCTAssertTrue(reveal("life-intake-amount").exists)
-        XCTAssertTrue(app.fillTextInput("life-intake-amount", with: "125"))
+        XCTAssertTrue(app.fillTextInput("life-intake-amount", with: "125", clearExisting: false))
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 3))
         addScreenshotAttachment(named: "life-design-map-coffee-keyboard")
-        _ = app.dismissKeyboardIfPresent()
+        app.finishIntakeInput()
         XCTAssertTrue(reveal("life-intake-coffee-volume").exists)
-        XCTAssertTrue(app.fillTextInput("life-intake-coffee-volume", with: "300"))
-        _ = app.dismissKeyboardIfPresent()
-        let includeWater = reveal("life-intake-coffee-include-water")
-        XCTAssertTrue(includeWater.isHittable)
-        includeWater.tap()
-        XCTAssertTrue(app.fillTextInput("life-intake-coffee-name", with: "Test coffee"))
-        _ = app.dismissKeyboardIfPresent()
+        XCTAssertTrue(app.fillTextInput("life-intake-coffee-volume", with: "300", clearExisting: false))
+        app.finishIntakeInput()
+        app.includeCoffeeInWater()
+        XCTAssertTrue(app.fillTextInput("life-intake-coffee-name", with: "Test coffee", clearExisting: false))
+        app.finishIntakeInput()
         reveal("life-intake-coffee-favorite-save").tap()
         XCTAssertTrue(element("life-intake-coffee-favorites").waitForExistence(timeout: 5),
                       "The saved coffee should be available as a favorite")
         XCTAssertTrue(reveal("life-intake-amount").isHittable)
-        XCTAssertTrue(app.fillTextInput("life-intake-amount", with: "140"))
-        _ = app.dismissKeyboardIfPresent()
+        reveal("life-intake-coffee-step-plus").tap()
+        XCTAssertEqual(app.textFields["life-intake-amount"].firstMatch.value as? String, "130")
         reveal("life-intake-coffee-favorites").tap()
         app.buttons["life-intake-coffee-favorite-125"].firstMatch.tap()
         XCTAssertEqual(app.textFields["life-intake-amount"].firstMatch.value as? String, "125",
@@ -266,8 +287,7 @@ final class LifeIntakeUITests: UITestBaseCase {
 
         row.tap()
         XCTAssertTrue(app.textFields["life-intake-amount"].firstMatch.waitForExistence(timeout: 5))
-        XCTAssertTrue(app.fillTextInput("life-intake-amount", with: "130"))
-        _ = app.dismissKeyboardIfPresent()
+        reveal("life-intake-coffee-step-plus").tap()
         XCTAssertTrue(save.waitForExistence(timeout: 5))
         save.tap()
         XCTAssertTrue(element("life-intake-history-list").waitForExistence(timeout: 5))
@@ -287,14 +307,14 @@ final class LifeIntakeUITests: UITestBaseCase {
         XCTAssertTrue(kind.waitForExistence(timeout: 5))
         kind.buttons["Caffeine"].tap()
         XCTAssertTrue(app.fillTextInput("life-intake-amount", with: "85"))
-        _ = app.dismissKeyboardIfPresent()
+        app.finishIntakeInput()
         app.buttons["life-intake-save"].firstMatch.tap()
 
         let row = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "life-intake-record-")).firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 5))
         row.tap()
         XCTAssertTrue(app.fillTextInput("life-intake-amount", with: "95"))
-        _ = app.dismissKeyboardIfPresent()
+        app.finishIntakeInput()
         let back = app.buttons["life-intake-sheet-back"].firstMatch
         XCTAssertTrue(back.waitForExistence(timeout: 5))
         back.tap()
@@ -337,16 +357,14 @@ final class LifeIntakeKoreanUITests: UITestBaseCase {
         caffeine.tap()
         let plus = app.buttons["life-intake-coffee-step-plus"].firstMatch
         XCTAssertTrue(plus.waitForExistence(timeout: 5))
-        plus.tap()
-        XCTAssertEqual(app.textFields["life-intake-amount"].firstMatch.value as? String, "5")
-        XCTAssertTrue(app.fillTextInput("life-intake-amount", with: "80"))
+        XCTAssertTrue(app.fillTextInput("life-intake-amount", with: "75", clearExisting: false))
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 3))
-        _ = app.dismissKeyboardIfPresent()
-        XCTAssertTrue(app.fillTextInput("life-intake-coffee-volume", with: "300"))
-        _ = app.dismissKeyboardIfPresent()
-        let toggle = app.switches["life-intake-coffee-include-water"].firstMatch
-        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
-        toggle.tap()
+        app.finishIntakeInput()
+        plus.tap()
+        XCTAssertEqual(app.textFields["life-intake-amount"].firstMatch.value as? String, "80")
+        XCTAssertTrue(app.fillTextInput("life-intake-coffee-volume", with: "300", clearExisting: false))
+        app.finishIntakeInput()
+        app.includeCoffeeInWater()
         VisualAudit.capture("L14 coffee 80 mg 300 mL")
         addScreenshotAttachment(named: "life-coffee-ko-add")
         app.buttons["life-intake-save"].firstMatch.tap()

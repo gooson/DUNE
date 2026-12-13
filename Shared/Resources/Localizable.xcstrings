@@ -21182,19 +21182,19 @@
         }
       }
     },
-    "Drink volume (optional)" : {
+    "Drink volume" : {
       "extractionState" : "manual",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "飲料の量（任意）"
+            "value" : "飲料の量"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "음료량(선택)"
+            "value" : "음료량"
           }
         }
       }
@@ -45684,6 +45684,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "오늘의 브리핑을 엽니다"
+          }
+        }
+      }
+    },
+    "Optional" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "任意"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택 사항"
           }
         }
       }

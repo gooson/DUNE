@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// The selected-day intake ledger is separate from the existing water habit.
 @MainActor
@@ -20,7 +21,6 @@ struct LifeIntakeSection: View {
     @State private var errorMessage: String?
     @State private var recordToDelete: IntakeRecord?
     @State private var discardDestination: DiscardDestination?
-
     private enum DiscardDestination { case close, history }
 
     // Carry the initial values in the presentation itself, including on the first sheet opening.
@@ -543,6 +543,7 @@ struct LifeIntakeSection: View {
                             .multilineTextAlignment(.trailing)
                             .font(.system(.largeTitle, design: .rounded, weight: .bold))
                             .monospacedDigit()
+                            .frame(maxWidth: 105, minHeight: 44)
                             .accessibilityIdentifier("life-intake-amount")
                         Text("mg").foregroundStyle(.secondary)
                         Spacer(minLength: 0)
@@ -603,7 +604,11 @@ struct LifeIntakeSection: View {
                         .disabled(!canSaveFavorite(draft))
                     }
                     HStack {
-                        TextField("Drink volume (optional)", text: $draft.volumeInput)
+                        Label("Drink volume", systemImage: "drop.fill")
+                            .foregroundStyle(.secondary)
+                            .layoutPriority(1)
+                        TextField("Optional", text: $draft.volumeInput)
+                            .multilineTextAlignment(.trailing)
                             .keyboardType(.numberPad)
                             .onChange(of: draft.volumeInput) { _, value in
                                 if value.isEmpty { draft.includesWater = false }
@@ -627,22 +632,28 @@ struct LifeIntakeSection: View {
                     }
                 }
             }
-            Section("Intake time") {
-                Picker("Time", selection: $draft.useNow) {
-                    Text("Now").tag(true)
-                    Text("Earlier").tag(false)
-                }
-                .pickerStyle(.segmented)
-                .accessibilityIdentifier("life-intake-time-mode")
-                if draft.useNow {
-                    Text("The time when you save this record.")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                } else {
-                    DatePicker("Date and time", selection: $draft.consumedAt,
-                               in: Self.earliestDate...Date(),
-                               displayedComponents: [.date, .hourAndMinute])
-                        .accessibilityIdentifier("life-intake-datetime")
+            if draft.id != nil {
+                DatePicker("Intake time", selection: $draft.consumedAt,
+                           in: Self.earliestDate...Date(), displayedComponents: [.date, .hourAndMinute])
+                    .accessibilityIdentifier("life-intake-datetime")
+            } else {
+                Section("Intake time") {
+                    Picker("Time", selection: $draft.useNow) {
+                        Text("Now").tag(true)
+                        Text("Earlier").tag(false)
+                    }
+                    .pickerStyle(.segmented)
+                    .accessibilityIdentifier("life-intake-time-mode")
+                    if draft.useNow {
+                        Text("The time when you save this record.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    } else {
+                        DatePicker("Date and time", selection: $draft.consumedAt,
+                                   in: Self.earliestDate...Date(),
+                                   displayedComponents: [.date, .hourAndMinute])
+                            .accessibilityIdentifier("life-intake-datetime")
+                    }
                 }
             }
             if let errorMessage {
@@ -659,6 +670,18 @@ struct LifeIntakeSection: View {
                     }
                     .accessibilityIdentifier("life-intake-delete")
                 }
+            }
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("Done") {
+                    // The active text field lives in the presented sheet's responder chain.
+                    UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder),
+                                                    to: nil, from: nil, for: nil)
+                }
+                .accessibilityIdentifier("life-intake-keyboard-done")
             }
         }
         .scrollContentBackground(.hidden)
