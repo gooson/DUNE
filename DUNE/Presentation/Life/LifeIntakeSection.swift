@@ -10,12 +10,18 @@ struct LifeIntakeSection: View {
     @State private var page: Page?
     @State private var waterGoalInput = ""
     @State private var caffeineLimitInput = ""
+    @State private var initialWaterGoalInput = ""
+    @State private var initialCaffeineLimitInput = ""
     @State private var includedIDs = Set<UUID>()
+    @State private var initialIncludedIDs = Set<UUID>()
     @State private var feedback: String?
     @State private var feedbackUndoToken: UUID?
     @State private var feedbackDay: Date?
     @State private var errorMessage: String?
     @State private var recordToDelete: IntakeRecord?
+    @State private var discardDestination: DiscardDestination?
+
+    private enum DiscardDestination { case close, history }
 
     // Carry the initial values in the presentation itself, including on the first sheet opening.
     @Observable
@@ -26,15 +32,53 @@ struct LifeIntakeSection: View {
         var amountInput: String
         var consumedAt: Date
         var useNow: Bool
+        var coffeeName: String
+        var volumeInput: String
+        var includesWater: Bool
+        let initial: Snapshot
+
+        struct Snapshot: Equatable {
+            let kind: IntakeKind
+            let amount: String
+            let consumedAt: Date
+            let useNow: Bool
+            let name: String
+            let volume: String
+            let includesWater: Bool
+        }
+
+        var snapshot: Snapshot {
+            Snapshot(kind: kind, amount: amountInput, consumedAt: consumedAt,
+                     useNow: useNow, name: coffeeName, volume: volumeInput,
+                     includesWater: includesWater)
+        }
+        var isDirty: Bool { snapshot != initial }
+
+        var serving: CoffeeServing? {
+            guard kind == .caffeine, let amount = Int(amountInput) else { return nil }
+            let name = coffeeName.trimmingCharacters(in: .whitespacesAndNewlines)
+            let volume = Int(volumeInput)
+            guard volumeInput.isEmpty || volume != nil else { return nil }
+            let cup = CoffeeServing(name: name.isEmpty ? nil : name, caffeineMG: amount,
+                                    volumeML: volume, includesWater: includesWater)
+            return cup.scaled(halfCups: 2)
+        }
 
         init(id: UUID? = nil, kind: IntakeKind, amount: Int?, consumedAt: Date,
-             useNow: Bool, returnToHistory: Bool) {
+             useNow: Bool, returnToHistory: Bool, coffee: CoffeeDetails? = nil) {
             self.id = id
             self.kind = kind
             self.amountInput = amount.map { String($0) } ?? ""
             self.consumedAt = consumedAt
             self.useNow = useNow
             self.returnToHistory = returnToHistory
+            coffeeName = coffee?.name ?? ""
+            volumeInput = coffee?.volumeML.map(String.init) ?? ""
+            includesWater = coffee?.includesWater ?? false
+            initial = Snapshot(kind: kind, amount: amount.map(String.init) ?? "",
+                               consumedAt: consumedAt, useNow: useNow,
+                               name: coffee?.name ?? "", volume: coffee?.volumeML.map(String.init) ?? "",
+                               includesWater: coffee?.includesWater ?? false)
         }
     }
 
@@ -142,17 +186,43 @@ struct LifeIntakeSection: View {
         .sheet(item: $page) { currentPage in
             NavigationStack {
                 sheetContent(currentPage)
-                    .englishNavigationTitle(navigationTitle(currentPage))
+                    .navigationTitle(navigationTitle(currentPage))
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
                             if canReturnToHistory(from: currentPage) {
-                                Button("Back") {
-                                    errorMessage = nil
-                                    page = .history
+                                Button {
+                                    requestLeave(.history, from: currentPage)
+                                } label: {
+                                    Image(systemName: "chevron.left")
                                 }
+                                .accessibilityLabel("Back to intake history")
+                                .accessibilityIdentifier("life-intake-sheet-back")
                             } else {
-                                Button("Close") { page = nil }
+                                Button {
+                                    requestLeave(.close, from: currentPage)
+                                } label: {
+                                    Image(systemName: "xmark")
+                                }
+                                .accessibilityLabel("Close intake sheet")
+                                .accessibilityIdentifier("life-intake-sheet-close")
+                            }
+                        }
+                        ToolbarItem(placement: .confirmationAction) {
+                            switch currentPage {
+                            case .history:
+                                Button { openAdd() } label: { Image(systemName: "plus") }
+                                    .accessibilityLabel("Add intake")
+                                    .accessibilityIdentifier("life-intake-sheet-add")
+                            case .form(let draft):
+                                Button { save(draft) } label: { Image(systemName: "checkmark") }
+                                    .accessibilityLabel(draft.id == nil
+                                                        ? String(localized: "Save intake")
+                                                        : String(localized: "Save changes"))
+                                    .accessibilityIdentifier("life-intake-save")
+                                    .disabled(!canSave(draft))
+                            default:
+                                EmptyView()
                             }
                         }
                     }
@@ -176,6 +246,24 @@ struct LifeIntakeSection: View {
                 Button("Cancel", role: .cancel) { recordToDelete = nil }
             } message: {
                 Text("You can undo this change.")
+            }
+            .alert("Discard changes?", isPresented: Binding(
+                get: { discardDestination != nil },
+                set: { if !$0 { discardDestination = nil } }
+            )) {
+                Button("Discard changes", role: .destructive) {
+                    let destination = discardDestination
+                    discardDestination = nil
+                    finishLeave(destination)
+                }
+                .accessibilityIdentifier("life-intake-discard-confirm")
+                Button("Keep editing", role: .cancel) { discardDestination = nil }
+            } message: {
+                Text("Your unsaved intake changes will be lost.")
+            }
+            .dismissalConfirmationDialog("Discard changes?", shouldPresent: isDirty(currentPage)) {
+                Button("Discard changes", role: .destructive) { finishLeave(.close) }
+                Button("Keep editing", role: .cancel) {}
             }
             .presentationDetents([.large])
         }
@@ -261,7 +349,34 @@ struct LifeIntakeSection: View {
         }
     }
 
-    private func navigationTitle(_ page: Page) -> String {
+    private func isDirty(_ page: Page) -> Bool {
+        if case .form(let draft) = page { return draft.isDirty }
+        if case .goals = page {
+            return waterGoalInput != initialWaterGoalInput ||
+                   caffeineLimitInput != initialCaffeineLimitInput
+        }
+        if case .compare = page { return includedIDs != initialIncludedIDs }
+        return false
+    }
+
+    private func requestLeave(_ destination: DiscardDestination, from currentPage: Page) {
+        if isDirty(currentPage) {
+            discardDestination = destination
+        } else {
+            finishLeave(destination)
+        }
+    }
+
+    private func finishLeave(_ destination: DiscardDestination?) {
+        errorMessage = nil
+        switch destination {
+        case .close: page = nil
+        case .history: page = .history
+        case nil: break
+        }
+    }
+
+    private func navigationTitle(_ page: Page) -> LocalizedStringKey {
         switch page {
         case .history: "Intake history"
         case .form(let draft): draft.id == nil ? "Add intake" : "Edit intake"
@@ -287,10 +402,10 @@ struct LifeIntakeSection: View {
                             }
                     }
                 }
-            } header: {
-                Text("Intake")
             } footer: {
-                Text("Records excluded from totals remain in history.")
+                if dayRecords.contains(where: { $0.inclusion == .excluded }) {
+                    Text("Records excluded from totals remain in history.")
+                }
             }
 
             if !store.candidatePairs(on: selectedDate).isEmpty {
@@ -308,18 +423,10 @@ struct LifeIntakeSection: View {
                 }
             }
 
-            Section {
-                Button {
-                    openAdd()
-                } label: {
-                    Label("Add intake", systemImage: "plus")
-                }
-                .accessibilityIdentifier("life-intake-history-add")
-            }
             feedbackView
         }
         .scrollContentBackground(.hidden)
-        .background { SheetWaveBackground() }
+        .background(DS.Color.surfacePrimary)
         .accessibilityIdentifier("life-intake-history-list")
     }
 
@@ -361,7 +468,8 @@ struct LifeIntakeSection: View {
         HStack(spacing: DS.Spacing.xs) {
             Text(record.consumedAt, format: .dateTime.hour().minute())
                 .monospacedDigit()
-            Text(record.kind == .water ? String(localized: "Drinking water") : String(localized: "Caffeine"))
+            Text(record.kind == .water ? String(localized: "Drinking water") :
+                 (record.coffee?.name ?? String(localized: "Caffeine")))
         }
     }
 
@@ -374,17 +482,31 @@ struct LifeIntakeSection: View {
     }
 
     private func recordQuantity(_ record: IntakeRecord) -> some View {
-        HStack(spacing: DS.Spacing.xs) {
-            Text(record.amount.formatted())
-                .monospacedDigit()
-            Text(record.kind.unit)
+        VStack(alignment: .trailing, spacing: 2) {
+            HStack(spacing: DS.Spacing.xs) {
+                Text(record.amount.formatted()).monospacedDigit()
+                Text(record.kind.unit)
+            }
+            if let coffee = record.coffee {
+                if let volume = coffee.volumeML {
+                    Text(verbatim: "\(volume.formatted()) mL")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                if coffee.volumeML != nil {
+                    Text(coffee.includesWater ? String(localized: "Included in water") :
+                         String(localized: "Not included in water"))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
         }
     }
 
     private func formPage(_ draft: FormDraft) -> some View {
         @Bindable var draft = draft
         return Form {
-            Section("Type") {
+            Section {
                 Picker("Type", selection: $draft.kind) {
                     Text("Drinking water").tag(IntakeKind.water)
                     Text("Caffeine").tag(IntakeKind.caffeine)
@@ -392,16 +514,118 @@ struct LifeIntakeSection: View {
                 .pickerStyle(.segmented)
                 .accessibilityIdentifier("life-intake-kind")
             }
-            Section {
-                HStack {
-                    TextField("Amount", text: $draft.amountInput)
-                        .keyboardType(.numberPad)
-                        .accessibilityIdentifier("life-intake-amount")
-                    Text(draft.kind.unit)
-                        .foregroundStyle(.secondary)
+            if draft.kind == .water {
+                Section("Water amount") {
+                    HStack {
+                        TextField("Amount", text: $draft.amountInput)
+                            .keyboardType(.numberPad)
+                            .accessibilityIdentifier("life-intake-amount")
+                        Text("mL").foregroundStyle(.secondary)
+                    }
                 }
-            } header: {
-                Text(draft.kind == .water ? String(localized: "Water amount") : String(localized: "Caffeine amount"))
+            }
+            if draft.kind == .caffeine {
+                Section {
+                    HStack(spacing: DS.Spacing.sm) {
+                        Button {
+                            adjustCaffeine(draft, by: -5)
+                        } label: {
+                            Image(systemName: "minus")
+                                .frame(minWidth: 44, minHeight: 44)
+                        }
+                        .buttonStyle(.borderless)
+                        .accessibilityLabel("Decrease caffeine by 5 mg")
+                        .accessibilityIdentifier("life-intake-coffee-step-minus")
+                        Spacer(minLength: 0)
+                        TextField("—", text: $draft.amountInput)
+                            .accessibilityLabel("Caffeine amount")
+                            .keyboardType(.numberPad)
+                            .multilineTextAlignment(.trailing)
+                            .font(.system(.largeTitle, design: .rounded, weight: .bold))
+                            .monospacedDigit()
+                            .accessibilityIdentifier("life-intake-amount")
+                        Text("mg").foregroundStyle(.secondary)
+                        Spacer(minLength: 0)
+                        Button {
+                            adjustCaffeine(draft, by: 5)
+                        } label: {
+                            Image(systemName: "plus")
+                                .frame(minWidth: 44, minHeight: 44)
+                        }
+                        .buttonStyle(.borderless)
+                        .accessibilityLabel("Increase caffeine by 5 mg")
+                        .accessibilityIdentifier("life-intake-coffee-step-plus")
+                    }
+                    .tint(DS.Color.desertBronze)
+                    .listRowBackground(DS.Color.desertBronze.opacity(0.14))
+                } header: {
+                    Label("Caffeine amount", systemImage: "cup.and.saucer.fill")
+                } footer: {
+                    if !draft.amountInput.isEmpty, !IntakeRecord.amountRange.contains(Int(draft.amountInput) ?? 0) {
+                        Text("Enter an amount from 1 to 9,999.")
+                            .foregroundStyle(DS.Color.negative)
+                    }
+                }
+                Section {
+                    HStack {
+                        TextField("Coffee name (optional)", text: $draft.coffeeName)
+                            .textInputAutocapitalization(.words)
+                            .accessibilityIdentifier("life-intake-coffee-name")
+                        if !store.favorites.isEmpty {
+                            Menu {
+                                ForEach(store.favorites.indices, id: \.self) { index in
+                                    let serving = store.favorites[index]
+                                    Button {
+                                        draft.coffeeName = serving.name ?? ""
+                                        draft.amountInput = String(serving.caffeineMG)
+                                        draft.volumeInput = serving.volumeML.map(String.init) ?? ""
+                                        draft.includesWater = serving.includesWater
+                                    } label: {
+                                        Text(serving.name ?? String(localized: "Coffee"))
+                                    }
+                                    .accessibilityIdentifier("life-intake-coffee-favorite-\(serving.caffeineMG)")
+                                }
+                            } label: {
+                                Image(systemName: "chevron.up.chevron.down")
+                                    .frame(minWidth: 44, minHeight: 44)
+                            }
+                            .accessibilityLabel("Favorite coffees")
+                            .accessibilityIdentifier("life-intake-coffee-favorites")
+                        }
+                        Spacer(minLength: 0)
+                        Button { saveFavorite(draft) } label: {
+                            Image(systemName: draft.serving.map { store.favorites.contains($0) } == true ? "star.fill" : "star")
+                                .frame(minWidth: 44, minHeight: 44)
+                        }
+                        .buttonStyle(.borderless)
+                        .accessibilityLabel("Save as favorite")
+                        .accessibilityIdentifier("life-intake-coffee-favorite-save")
+                        .disabled(!canSaveFavorite(draft))
+                    }
+                    HStack {
+                        TextField("Drink volume (optional)", text: $draft.volumeInput)
+                            .keyboardType(.numberPad)
+                            .onChange(of: draft.volumeInput) { _, value in
+                                if value.isEmpty { draft.includesWater = false }
+                            }
+                            .accessibilityIdentifier("life-intake-coffee-volume")
+                        Text("mL").foregroundStyle(.secondary)
+                    }
+                    Toggle("Include drink volume in water total", isOn: $draft.includesWater)
+                        .disabled(draft.volumeInput.isEmpty)
+                        .accessibilityIdentifier("life-intake-coffee-include-water")
+                } header: {
+                    Text("Coffee details")
+                } footer: {
+                    if draft.coffeeName.count > 30 || draft.coffeeName.utf8.count > 256 {
+                        Text("Keep the coffee name within 30 characters.")
+                            .foregroundStyle(DS.Color.negative)
+                    } else if !draft.volumeInput.isEmpty,
+                              !IntakeRecord.amountRange.contains(Int(draft.volumeInput) ?? 0) {
+                        Text("Enter a drink volume from 1 to 9,999 mL.")
+                            .foregroundStyle(DS.Color.negative)
+                    }
+                }
             }
             Section("Intake time") {
                 Picker("Time", selection: $draft.useNow) {
@@ -428,15 +652,8 @@ struct LifeIntakeSection: View {
                         .accessibilityIdentifier("life-intake-error")
                 }
             }
-            Section {
-                Button {
-                    save(draft)
-                } label: {
-                    Text(draft.id == nil ? String(localized: "Save intake") : String(localized: "Save changes"))
-                }
-                .fontWeight(.semibold)
-                .accessibilityIdentifier("life-intake-save")
-                if let id = draft.id, let record = dayRecords.first(where: { $0.id == id }) {
+            if let id = draft.id, let record = dayRecords.first(where: { $0.id == id }) {
+                Section {
                     Button("Delete intake", role: .destructive) {
                         recordToDelete = record
                     }
@@ -445,7 +662,7 @@ struct LifeIntakeSection: View {
             }
         }
         .scrollContentBackground(.hidden)
-        .background { SheetWaveBackground() }
+        .background(DS.Color.surfacePrimary)
     }
 
     private var goalsPage: some View {
@@ -488,7 +705,7 @@ struct LifeIntakeSection: View {
             }
         }
         .scrollContentBackground(.hidden)
-        .background { SheetWaveBackground() }
+        .background(DS.Color.surfacePrimary)
     }
 
     @ViewBuilder
@@ -524,7 +741,7 @@ struct LifeIntakeSection: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .background { SheetWaveBackground() }
+            .background(DS.Color.surfacePrimary)
         } else {
             ContentUnavailableView("Comparison unavailable", systemImage: "square.on.square")
         }
@@ -540,9 +757,17 @@ struct LifeIntakeSection: View {
         )) {
             VStack(alignment: .leading) {
                 HStack(spacing: 3) {
-                    Text(record.kind == .water ? String(localized: "Drinking water") : String(localized: "Caffeine"))
+                    Text(record.kind == .water ? String(localized: "Drinking water") :
+                         (record.coffee?.name ?? String(localized: "Caffeine")))
                     Text(record.amount.formatted())
                     Text(record.kind.unit)
+                }
+                if let coffee = record.coffee, let volume = coffee.volumeML {
+                    Text(verbatim: "\(volume.formatted()) mL")
+                        .font(.caption)
+                    Text(coffee.includesWater ? String(localized: "Included in water") :
+                         String(localized: "Not included in water"))
+                        .font(.caption)
                 }
                 Text(record.consumedAt, format: .dateTime.month().day().hour().minute())
                     .font(.caption)
@@ -635,12 +860,14 @@ struct LifeIntakeSection: View {
     private func openEdit(_ record: IntakeRecord) {
         open(.form(FormDraft(
             id: record.id, kind: record.kind, amount: record.amount,
-            consumedAt: record.consumedAt, useNow: false, returnToHistory: true
+            consumedAt: record.consumedAt, useNow: false, returnToHistory: true,
+            coffee: record.coffee
         )))
     }
 
     private func openComparison(_ pair: IntakeCandidatePair) {
         includedIDs = [pair.original.id]
+        initialIncludedIDs = includedIDs
         open(.compare(pair.id))
     }
 
@@ -648,6 +875,8 @@ struct LifeIntakeSection: View {
         let goals = store.goals(on: Date())
         waterGoalInput = goals.water.map(String.init) ?? ""
         caffeineLimitInput = goals.caffeine.map(String.init) ?? ""
+        initialWaterGoalInput = waterGoalInput
+        initialCaffeineLimitInput = caffeineLimitInput
         open(.goals)
     }
 
@@ -661,14 +890,46 @@ struct LifeIntakeSection: View {
             errorMessage = String(localized: "Choose a time that is not in the future.")
             return
         }
+        guard draft.kind == .water || draft.serving != nil else { return }
+        let coffee = draft.serving?.details
         do {
-            _ = try store.save(id: draft.id, kind: draft.kind, amount: amount, consumedAt: date)
+            _ = try store.save(id: draft.id, kind: draft.kind, amount: amount,
+                               consumedAt: date, coffee: coffee)
             selectedDate = Calendar.current.startOfDay(for: date)
             setFeedback(draft.id == nil ? String(localized: "Intake saved") : String(localized: "Intake updated"))
             errorMessage = nil
             page = draft.returnToHistory ? .history : nil
         } catch {
             errorMessage = String(localized: "Could not save intake.")
+        }
+    }
+
+    private func canSave(_ draft: FormDraft) -> Bool {
+        guard (draft.id == nil || draft.isDirty),
+              let amount = Int(draft.amountInput), IntakeRecord.amountRange.contains(amount),
+              draft.useNow || (draft.consumedAt >= Self.earliestDate && draft.consumedAt <= Date()) else {
+            return false
+        }
+        return draft.kind == .water || draft.serving != nil
+    }
+
+    private func canSaveFavorite(_ draft: FormDraft) -> Bool {
+        guard let serving = draft.serving, serving.name != nil else { return false }
+        return !store.favorites.contains(serving)
+    }
+
+    private func adjustCaffeine(_ draft: FormDraft, by step: Int) {
+        let current = min(9_999, max(0, Int(draft.amountInput) ?? 0))
+        draft.amountInput = String(min(9_999, max(1, current + step)))
+    }
+
+    private func saveFavorite(_ draft: FormDraft) {
+        guard let serving = draft.serving, serving.name != nil else { return }
+        do {
+            try store.saveFavorite(serving)
+            errorMessage = nil
+        } catch {
+            errorMessage = String(localized: "Could not save favorite.")
         }
     }
 

@@ -211,6 +211,105 @@ final class LifeIntakeUITests: UITestBaseCase {
         VisualAudit.capture("L15 caffeine amount time and source")
         addScreenshotAttachment(named: "life-design-map-intake-caffeine-history")
     }
+
+    func testCoffeeDetailsFavoriteHistoryEditAndUndo() {
+        openIntake()
+        reveal("life-intake-history").tap()
+        XCTAssertTrue(element("life-intake-history-list").waitForExistence(timeout: 5))
+        let add = app.buttons["life-intake-sheet-add"].firstMatch
+        XCTAssertTrue(add.waitForExistence(timeout: 5))
+        add.tap()
+
+        let kind = app.segmentedControls["life-intake-kind"].firstMatch
+        XCTAssertTrue(kind.waitForExistence(timeout: 5))
+        kind.buttons["Caffeine"].tap()
+        XCTAssertTrue(reveal("life-intake-amount").exists)
+        XCTAssertTrue(app.fillTextInput("life-intake-amount", with: "125"))
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 3))
+        addScreenshotAttachment(named: "life-design-map-coffee-keyboard")
+        _ = app.dismissKeyboardIfPresent()
+        XCTAssertTrue(reveal("life-intake-coffee-volume").exists)
+        XCTAssertTrue(app.fillTextInput("life-intake-coffee-volume", with: "300"))
+        _ = app.dismissKeyboardIfPresent()
+        let includeWater = reveal("life-intake-coffee-include-water")
+        XCTAssertTrue(includeWater.isHittable)
+        includeWater.tap()
+        XCTAssertTrue(app.fillTextInput("life-intake-coffee-name", with: "Test coffee"))
+        _ = app.dismissKeyboardIfPresent()
+        reveal("life-intake-coffee-favorite-save").tap()
+        XCTAssertTrue(element("life-intake-coffee-favorites").waitForExistence(timeout: 5),
+                      "The saved coffee should be available as a favorite")
+        XCTAssertTrue(reveal("life-intake-amount").isHittable)
+        XCTAssertTrue(app.fillTextInput("life-intake-amount", with: "140"))
+        _ = app.dismissKeyboardIfPresent()
+        reveal("life-intake-coffee-favorites").tap()
+        app.buttons["life-intake-coffee-favorite-125"].firstMatch.tap()
+        XCTAssertEqual(app.textFields["life-intake-amount"].firstMatch.value as? String, "125",
+                       "Selecting a favorite should restore its caffeine amount")
+        XCTAssertEqual(app.textFields["life-intake-coffee-volume"].firstMatch.value as? String, "300",
+                       "Selecting a favorite should restore its drink volume")
+        VisualAudit.capture("L14 coffee custom mg volume water inclusion and favorite")
+        addScreenshotAttachment(named: "life-design-map-intake-coffee-details")
+
+        let save = app.buttons["life-intake-save"].firstMatch
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        XCTAssertTrue(save.isEnabled)
+        save.tap()
+        XCTAssertTrue(element("life-intake-history-list").waitForExistence(timeout: 5))
+        let row = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "life-intake-record-")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        XCTAssertTrue(row.label.contains("125"))
+        XCTAssertTrue(row.label.contains("300"))
+        XCTAssertTrue(row.label.contains("Included in water"))
+        VisualAudit.capture("L15 saved coffee with mg volume and water inclusion")
+        addScreenshotAttachment(named: "life-design-map-intake-coffee-history")
+
+        row.tap()
+        XCTAssertTrue(app.textFields["life-intake-amount"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.fillTextInput("life-intake-amount", with: "130"))
+        _ = app.dismissKeyboardIfPresent()
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        save.tap()
+        XCTAssertTrue(element("life-intake-history-list").waitForExistence(timeout: 5))
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        XCTAssertTrue(row.label.contains("130"), "Editing should replace the coffee amount")
+        reveal("life-intake-undo").tap()
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        XCTAssertTrue(row.label.contains("125"), "Undo should restore the prior coffee amount")
+    }
+
+    func testHistoryBackDiscardsEditedCoffeeWithoutClosingSheet() {
+        openIntake()
+        reveal("life-intake-history").tap()
+        XCTAssertTrue(element("life-intake-history-list").waitForExistence(timeout: 5))
+        app.buttons["life-intake-sheet-add"].firstMatch.tap()
+        let kind = app.segmentedControls["life-intake-kind"].firstMatch
+        XCTAssertTrue(kind.waitForExistence(timeout: 5))
+        kind.buttons["Caffeine"].tap()
+        XCTAssertTrue(app.fillTextInput("life-intake-amount", with: "85"))
+        _ = app.dismissKeyboardIfPresent()
+        app.buttons["life-intake-save"].firstMatch.tap()
+
+        let row = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "life-intake-record-")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        row.tap()
+        XCTAssertTrue(app.fillTextInput("life-intake-amount", with: "95"))
+        _ = app.dismissKeyboardIfPresent()
+        let back = app.buttons["life-intake-sheet-back"].firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 5))
+        back.tap()
+        let discard = app.alerts.buttons["life-intake-discard-confirm"].firstMatch
+        XCTAssertTrue(discard.waitForExistence(timeout: 5))
+        discard.tap()
+        XCTAssertTrue(element("life-intake-history-list").waitForExistence(timeout: 5),
+                      "Back should return to history within the sheet")
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        XCTAssertTrue(row.label.contains("85"), "Discard must preserve the saved record")
+        let close = app.buttons["life-intake-sheet-close"].firstMatch
+        XCTAssertTrue(close.waitForExistence(timeout: 5))
+        close.tap()
+        XCTAssertTrue(element("life-intake-summary").waitForExistence(timeout: 5))
+    }
 }
 
 @MainActor
@@ -220,6 +319,60 @@ final class LifeIntakeKoreanUITests: UITestBaseCase {
     override var additionalLaunchArguments: [String] {
         ["--ui-test-intake", "-morningBriefingDisabled", "YES",
          "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
+    }
+
+    func testKoreanHistoryBackIsNavigationRatherThanBodyPart() {
+        navigateToLife()
+        let fold = ProcessInfo.processInfo.environment["DUNE_VISUAL_AUDIT_FOLD"] == "1"
+        if fold { VisualAudit.capture("FOLD:closed L01 coffee entry") }
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("life-intake-history", maxSwipes: 12))
+        app.buttons["life-intake-history"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["life-intake-sheet-add"].firstMatch.waitForExistence(timeout: 5))
+        app.buttons["life-intake-sheet-add"].firstMatch.tap()
+        let back = app.buttons["life-intake-sheet-back"].firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 5))
+        XCTAssertEqual(back.label, "섭취 내역으로 돌아가기")
+        let caffeine = app.segmentedControls["life-intake-kind"].buttons["카페인"].firstMatch
+        XCTAssertTrue(caffeine.waitForExistence(timeout: 5))
+        caffeine.tap()
+        let plus = app.buttons["life-intake-coffee-step-plus"].firstMatch
+        XCTAssertTrue(plus.waitForExistence(timeout: 5))
+        plus.tap()
+        XCTAssertEqual(app.textFields["life-intake-amount"].firstMatch.value as? String, "5")
+        XCTAssertTrue(app.fillTextInput("life-intake-amount", with: "80"))
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 3))
+        _ = app.dismissKeyboardIfPresent()
+        XCTAssertTrue(app.fillTextInput("life-intake-coffee-volume", with: "300"))
+        _ = app.dismissKeyboardIfPresent()
+        let toggle = app.switches["life-intake-coffee-include-water"].firstMatch
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        toggle.tap()
+        VisualAudit.capture("L14 coffee 80 mg 300 mL")
+        addScreenshotAttachment(named: "life-coffee-ko-add")
+        app.buttons["life-intake-save"].firstMatch.tap()
+        let row = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "life-intake-record-")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        XCTAssertTrue(row.label.contains("80") && row.label.contains("300") && row.label.contains("수분에 포함"))
+        VisualAudit.capture("L15 coffee history")
+        addScreenshotAttachment(named: "life-coffee-ko-history")
+        row.tap()
+        XCTAssertTrue(back.waitForExistence(timeout: 5))
+        XCTAssertEqual(back.label, "섭취 내역으로 돌아가기")
+        VisualAudit.capture("L14 coffee edit")
+        addScreenshotAttachment(named: "life-coffee-ko-edit")
+        if fold {
+            VisualAudit.capture("FOLD:openFlat L14 coffee edit")
+            XCTAssertTrue(back.waitForExistence(timeout: 5))
+            XCTAssertEqual(app.textFields["life-intake-amount"].firstMatch.value as? String, "80")
+        }
+        back.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["life-intake-history-list"].firstMatch
+            .waitForExistence(timeout: 5))
+        if fold { VisualAudit.capture("L15 unfolded coffee history") }
+        app.buttons["life-intake-sheet-close"].firstMatch.tap()
+        let water = app.descendants(matching: .any)["life-intake-water"].firstMatch
+        XCTAssertTrue(water.waitForExistence(timeout: 5))
+        XCTAssertTrue(water.label.contains("300"))
     }
 
     func testKoreanWaterAndCaffeinePresentation() {
