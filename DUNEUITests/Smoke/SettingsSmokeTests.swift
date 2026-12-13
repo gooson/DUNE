@@ -518,7 +518,8 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
 
     func testManualReleaseListOpensFeatureAndReturns() throws {
         openSettingsForAudit()
-        openManualReleaseFromSettings()
+        let captureDuo = ProcessInfo.processInfo.environment["DUNE_VISUAL_AUDIT_FOLD"] == "1"
+        openManualReleaseFromSettings(captureFoldedNews: captureDuo)
         let release = app.scrollViews[AXID.whatsNewScreen].firstMatch
         XCTAssertTrue(release.staticTexts["1.1.0"].firstMatch.waitForExistence(timeout: 5),
                       "Current manual release retains its catalog version")
@@ -526,7 +527,6 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.whatsNewRow("todayEnergy"), maxSwipes: 8),
                       "Current release feature stays reachable")
         XCTAssertTrue(feature.label.contains("Energy through the day"), "Feature keeps its supplied title")
-        let captureDuo = ProcessInfo.processInfo.environment["DUNE_VISUAL_AUDIT_FOLD"] == "1"
         if captureDuo {
             VisualAudit.capture("FOLD:closed S05 release list")
             VisualAudit.capture("FOLD:openFlat S05 release list")
@@ -561,6 +561,11 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         releaseBack.auditTap()
         XCTAssertTrue(app.descendants(matching: .any)[AXID.notificationHubScreen].firstMatch.waitForExistence(timeout: 5),
                       "Back returns to News in Notifications")
+        if captureDuo {
+            VisualAudit.capture("FOLD:openFlat T11 current release after Back")
+            XCTAssertTrue(app.buttons[AXID.notificationsNewsRelease].firstMatch.waitForExistence(timeout: 5),
+                          "News keeps the 1.1.0 release after unfolding")
+        }
     }
 
     func testManualFeaturedReleaseArtworkAndVideo() throws {
@@ -674,7 +679,8 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         let detail = app.scrollViews["whatsnew-detail-todayEnergy"].firstMatch
         XCTAssertTrue(detail.waitForExistence(timeout: 5), "S06 MAX feature detail opens")
         let title = detail.staticTexts["Energy through the day"].firstMatch
-        let summary = detail.staticTexts["See how your energy estimate changes after waking, based on recorded sleep and workouts. When records are missing, you can still see what was recorded."].firstMatch
+        let summaryText = "See how your energy estimate changes after waking, based on recorded sleep and workouts. When records are missing, you can still see what was recorded."
+        let summary = detail.staticTexts.matching(NSPredicate(format: "label == %@", summaryText)).firstMatch
         XCTAssertTrue(title.waitForExistence(timeout: 5) && summary.waitForExistence(timeout: 5),
                       "S06 MAX retains its supplied title and summary")
         XCTAssertLessThanOrEqual(title.frame.maxX, window.maxX - 4)
@@ -712,7 +718,7 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
                       "Settings opens from Today")
     }
 
-    private func openManualReleaseFromSettings() {
+    private func openManualReleaseFromSettings(captureFoldedNews: Bool = false) {
         openSettingsCategory(AXID.settingsHubAbout)
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.settingsRowWhatsNew, maxSwipes: 12),
                       "What's New stays reachable in Settings")
@@ -726,7 +732,7 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
                       "Settings opens the News filter")
         let release = app.buttons[AXID.notificationsNewsRelease].firstMatch
         XCTAssertTrue(release.waitForExistence(timeout: 5), "Current release is available")
-        VisualAudit.capture("T11 current release in News")
+        VisualAudit.capture(captureFoldedNews ? "FOLD:closed T11 current release in News" : "T11 current release in News")
         release.auditTap()
         XCTAssertTrue(app.scrollViews[AXID.whatsNewScreen].firstMatch.waitForExistence(timeout: 5),
                       "Manual release opens from News")
