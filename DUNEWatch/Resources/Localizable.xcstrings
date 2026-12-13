@@ -275,6 +275,23 @@
     "%@min" : {
       "extractionState" : "manual"
     },
+    "%lld cups" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld杯"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld잔"
+          }
+        }
+      }
+    },
     "%lld exercise" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -305,6 +322,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld종목"
+          }
+        }
+      }
+    },
+    "%lld mg" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldmg"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldmg"
+          }
+        }
+      }
+    },
+    "%lld mg / cup" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1杯あたり%lld mg"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한 잔당 %lld mg"
           }
         }
       }
@@ -356,6 +407,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld분 남음"
+          }
+        }
+      }
+    },
+    "%lld mL" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldmL"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldmL"
+          }
+        }
+      }
+    },
+    "%lld mL counted toward water" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldmLを水分に加算"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldmL를 수분에 합산"
+          }
+        }
+      }
+    },
+    "%lld mL drink" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "飲料%lldmL"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음료 %lldmL"
           }
         }
       }
@@ -441,6 +543,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld세트 · %lld분"
+          }
+        }
+      }
+    },
+    "%lld½ cups" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld杯半"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld잔 반"
           }
         }
       }
@@ -586,6 +705,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "0–1회 남음"
+          }
+        }
+      }
+    },
+    "1 cup" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1杯"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1잔"
           }
         }
       }
@@ -870,6 +1006,23 @@
         }
       }
     },
+    "½ cup" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "半杯"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "반 잔"
+          }
+        }
+      }
+    },
     "Add another set or move on?" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -883,6 +1036,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "세트를 추가할까요, 다음으로 넘어갈까요?"
+          }
+        }
+      }
+    },
+    "Add mg" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カフェイン入力"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카페인 입력"
+          }
+        }
+      }
+    },
+    "Add mL" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "飲料量を追加"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음료량 추가"
           }
         }
       }
@@ -1691,6 +1878,23 @@
         }
       }
     },
+    "Caffeine per cup" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1杯あたりのカフェイン"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "잔당 카페인"
+          }
+        }
+      }
+    },
     "Calories" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1738,6 +1942,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "유산소"
+          }
+        }
+      }
+    },
+    "Check the coffee amount" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コーヒーの量を確認してください"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "커피 양을 확인해 주세요"
           }
         }
       }
@@ -1840,6 +2061,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "닫기"
+          }
+        }
+      }
+    },
+    "Coffee" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コーヒー"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "커피"
           }
         }
       }
@@ -2049,6 +2287,23 @@
         }
       }
     },
+    "Could not save favorite" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "お気に入りを保存できませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "즐겨찾기를 저장하지 못했어요"
+          }
+        }
+      }
+    },
     "Could not save floors" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2147,6 +2402,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "횟수"
+          }
+        }
+      }
+    },
+    "Count toward water" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "水分に加算"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수분에 합산"
           }
         }
       }
@@ -2591,6 +2863,23 @@
         }
       }
     },
+    "Drink volume per cup" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1杯あたりの飲料量"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "잔당 음료량"
+          }
+        }
+      }
+    },
     "DUNE" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2966,6 +3255,23 @@
         }
       }
     },
+    "Enter a favorite name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "お気に入りの名前を入力してください"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "즐겨찾기 이름을 입력해 주세요"
+          }
+        }
+      }
+    },
     "Enter a whole number greater than 0." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3127,6 +3433,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "지방 연소"
+          }
+        }
+      }
+    },
+    "Favorite name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "お気に入りの名前"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "즐겨찾기 이름"
           }
         }
       }
@@ -4242,6 +4565,23 @@
         }
       }
     },
+    "Less coffee" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コーヒーを半杯減らす"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "커피 반 잔 줄이기"
+          }
+        }
+      }
+    },
     "Level" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4690,6 +5030,23 @@
         }
       }
     },
+    "More coffee" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コーヒーを半杯増やす"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "커피 반 잔 늘리기"
+          }
+        }
+      }
+    },
     "Mountaineering" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4760,6 +5117,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이동이 감지됐어요."
+          }
+        }
+      }
+    },
+    "My coffee" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "マイコーヒー"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 커피"
           }
         }
       }
@@ -5025,6 +5399,23 @@
         }
       }
     },
+    "No volume" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "飲料量なし"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음료량 없음"
+          }
+        }
+      }
+    },
     "No workout fits this time." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5106,6 +5497,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "선택 안 함"
+          }
+        }
+      }
+    },
+    "Now" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금"
           }
         }
       }
@@ -6373,6 +6781,23 @@
         }
       }
     },
+    "Save Favorite" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "お気に入りを保存"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "즐겨찾기 저장"
+          }
+        }
+      }
+    },
     "Save Intake" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6386,6 +6811,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "섭취 저장"
+          }
+        }
+      }
+    },
+    "Save One Cup" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1杯分を保存"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한 잔 기준 저장"
           }
         }
       }
@@ -7931,6 +8373,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "조정안 적용"
+          }
+        }
+      }
+    },
+    "Use This Time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この時刻を使用"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 시각 사용"
+          }
+        }
+      }
+    },
+    "Use up to 30 characters" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30文字以内で入力してください"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30자 이내로 입력해 주세요"
           }
         }
       }

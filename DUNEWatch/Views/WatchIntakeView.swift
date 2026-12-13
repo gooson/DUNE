@@ -5,7 +5,17 @@ struct WatchIntakeView: View {
     private enum Page {
         case quick
         case custom
+        case coffee
+        case coffeeChoose
+        case coffeeTime
+        case coffeeValue
+        case favoriteName
         case confirmation
+    }
+
+    private enum CoffeeValue {
+        case caffeine
+        case volume
     }
 
     @State private var store = WatchIntakeStore.shared
@@ -18,12 +28,30 @@ struct WatchIntakeView: View {
     @State private var undone = false
     @State private var errorMessage: String?
     @State private var today = Date()
+    @State private var coffeeName = ""
+    @State private var coffeeMG = 0
+    @State private var coffeeML: Int?
+    @State private var coffeeIncludesWater = false
+    @State private var halfCups = 2
+    @State private var editingValue: CoffeeValue = .caffeine
+    @State private var numericValue = 100
+    @State private var draftIncludesWater = false
+    @State private var favoriteName = ""
+    @FocusState private var isCrownFocused: Bool
+
+    private var title: LocalizedStringKey {
+        switch page {
+        case .quick, .confirmation: "Intake"
+        case .custom: "Custom Intake"
+        default: "Coffee"
+        }
+    }
 
     var body: some View {
         GeometryReader { viewport in
             content(compact: viewport.size.width < 180)
         }
-        .navigationTitle(page == .custom ? "Custom Intake" : "Intake")
+        .navigationTitle(title)
         .onAppear {
             today = Date()
             store.refresh()
@@ -38,6 +66,16 @@ struct WatchIntakeView: View {
                     quickContent
                 case .custom:
                     customContent
+                case .coffee:
+                    coffeeContent
+                case .coffeeChoose:
+                    coffeeChooseContent
+                case .coffeeTime:
+                    coffeeTimeContent
+                case .coffeeValue:
+                    coffeeValueContent
+                case .favoriteName:
+                    favoriteNameContent
                 case .confirmation:
                     confirmationContent(compact: compact)
                 }
@@ -46,6 +84,7 @@ struct WatchIntakeView: View {
             .padding(.horizontal, 8)
             .padding(.bottom, 12)
         }
+        .id(page)
     }
 
     private var quickContent: some View {
@@ -55,10 +94,17 @@ struct WatchIntakeView: View {
                 preset(.water, amount: 250, title: "250 mL", id: "watch-intake-water-250")
                 preset(.water, amount: 500, title: "500 mL", id: "watch-intake-water-500")
             }
-            HStack(spacing: 8) {
-                preset(.caffeine, amount: 50, title: "50 mg", id: "watch-intake-caffeine-50")
-                preset(.caffeine, amount: 100, title: "100 mg", id: "watch-intake-caffeine-100")
+            Button {
+                resetCoffee()
+                page = .coffee
+            } label: {
+                Label("Coffee", systemImage: "cup.and.saucer.fill")
+                    .frame(maxWidth: .infinity, minHeight: 44)
             }
+            .buttonStyle(.plain)
+            .foregroundStyle(DS.Color.desertBronze)
+            .background(DS.Color.desertBronze.opacity(0.20), in: Capsule())
+            .accessibilityIdentifier("watch-intake-coffee-open")
 
             totals(summary)
             summaryDetails(summary)
@@ -170,14 +216,16 @@ struct WatchIntakeView: View {
 
     private var customContent: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Picker("Type", selection: $selectedKind) {
-                Text("Water").tag(IntakeKind.water)
-                Text("Caffeine").tag(IntakeKind.caffeine)
+            HStack(spacing: 8) {
+                Button("Water") { selectCustom(.water) }
+                    .tint(selectedKind == .water ? .cyan : .gray)
+                    .accessibilityIdentifier("watch-intake-custom-water")
+                Button("Caffeine") { selectCustom(.caffeine) }
+                    .tint(selectedKind == .caffeine ? .brown : .gray)
+                    .accessibilityIdentifier("watch-intake-custom-caffeine")
             }
-            .onChange(of: selectedKind) { _, newKind in
-                amount = newKind == .water ? 250 : 50
-                errorMessage = nil
-            }
+            .buttonStyle(.bordered)
+            .frame(minHeight: 44)
 
             TextField(selectedKind == .water ? "Amount (mL)" : "Amount (mg)", value: $amount, format: .number)
                 .accessibilityIdentifier("watch-intake-amount")
@@ -219,6 +267,332 @@ struct WatchIntakeView: View {
         }
     }
 
+    private var coffeeContent: some View {
+        let cup = coffeeServing()
+        let scaled = cup.scaled(halfCups: halfCups)
+        return VStack(alignment: .leading, spacing: 4) {
+            Button {
+                page = .coffeeChoose
+            } label: {
+                Label(coffeeName.isEmpty ? String(localized: "My coffee") : coffeeName,
+                      systemImage: store.favorites.contains(cup) ? "star.fill" : "star")
+                    .lineLimit(1)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(DS.Color.desertBronze)
+            .background(DS.Color.desertBronze.opacity(0.16), in: Capsule())
+            .accessibilityIdentifier("watch-intake-favorites")
+
+            HStack(spacing: 4) {
+                Button { halfCups = max(1, halfCups - 1) } label: {
+                    Image(systemName: "minus").frame(minWidth: 44, minHeight: 44)
+                }
+                .disabled(halfCups <= 1 || scaled == nil)
+                .accessibilityLabel("Less coffee")
+                .accessibilityIdentifier("watch-intake-coffee-less")
+                Spacer(minLength: 0)
+                coffeeCupsLabel
+                Spacer(minLength: 0)
+                Button { halfCups = min(20, halfCups + 1) } label: {
+                    Image(systemName: "plus").frame(minWidth: 44, minHeight: 44)
+                }
+                .disabled(halfCups >= 20 || cup.scaled(halfCups: halfCups + 1) == nil)
+                .accessibilityLabel("More coffee")
+                .accessibilityIdentifier("watch-intake-coffee-more")
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(DS.Color.desertBronze)
+
+            HStack(spacing: 6) {
+                Button { editCoffee(.volume) } label: {
+                    Group {
+                        if let volume = scaled?.volumeML ?? coffeeML {
+                            Text("\(volume) mL")
+                        }
+                        else { Text("Add mL") }
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .foregroundStyle(.cyan)
+                .background(Color.cyan.opacity(coffeeIncludesWater ? 0.22 : 0.08), in: Capsule())
+                .accessibilityIdentifier("watch-intake-coffee-ml")
+                Button { editCoffee(.caffeine) } label: {
+                    Group {
+                        if let scaled { Text("\(scaled.caffeineMG) mg") }
+                        else { Text("Add mg") }
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .foregroundStyle(DS.Color.desertBronze)
+                .background(DS.Color.desertBronze.opacity(0.12), in: Capsule())
+                .accessibilityIdentifier("watch-intake-coffee-mg")
+            }
+            .font(.footnote.weight(.semibold))
+            .minimumScaleFactor(0.76)
+            .lineLimit(1)
+            .buttonStyle(.plain)
+
+            HStack(spacing: 8) {
+                Button {
+                    page = .coffeeTime
+                } label: {
+                    Label(usesPastTime ? consumedAt.formatted(date: .omitted, time: .shortened) : String(localized: "Now"),
+                          systemImage: "clock")
+                        .lineLimit(1)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .buttonStyle(.plain)
+                .background(Color.secondary.opacity(0.20), in: Capsule())
+                .accessibilityIdentifier("watch-intake-coffee-time")
+                Button("Record") { saveCoffee() }
+                    .disabled(scaled == nil)
+                    .tint(DS.Color.desertBronze)
+                    .accessibilityIdentifier("watch-intake-coffee-save")
+            }
+            .buttonStyle(.borderedProminent)
+
+            if let errorMessage { errorLabel(errorMessage) }
+            Button("Quick Options") { page = .quick; errorMessage = nil }
+                .frame(minHeight: 44)
+        }
+    }
+
+    private var coffeeChooseContent: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            if coffeeMG > 0 {
+                Text("\(coffeeMG) mg / cup")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            Button("Save One Cup") {
+                favoriteName = coffeeName
+                page = .favoriteName
+            }
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .disabled(coffeeMG == 0)
+            .accessibilityIdentifier("watch-intake-coffee-favorite-save")
+            ForEach(Array(store.favorites.enumerated()), id: \.offset) { index, serving in
+                Button {
+                    selectFavorite(serving)
+                    page = .coffee
+                } label: {
+                    VStack(alignment: .leading) {
+                        Text(serving.name ?? String(localized: "Coffee"))
+                        Text("\(serving.caffeineMG) mg")
+                            .font(.caption2).foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                }
+                .accessibilityIdentifier("watch-intake-favorite-\(index)")
+            }
+            Button("Coffee") { page = .coffee }
+                .frame(minHeight: 44)
+        }
+    }
+
+    private var coffeeTimeContent: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Button("Now") {
+                usesPastTime = false
+                consumedAt = Date()
+                page = .coffee
+            }
+            .frame(maxWidth: .infinity, minHeight: 44)
+            DatePicker("Earlier time", selection: $consumedAt,
+                       in: (Calendar.current.date(byAdding: .day, value: -30, to: today) ?? today)...Date(),
+                       displayedComponents: [.date, .hourAndMinute])
+                .accessibilityIdentifier("watch-intake-time")
+            Button("Use This Time") {
+                usesPastTime = true
+                page = .coffee
+            }
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .buttonStyle(.borderedProminent)
+            Button("Coffee") { page = .coffee }
+                .frame(minHeight: 44)
+        }
+    }
+
+    private var coffeeValueContent: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(editingValue == .caffeine ? String(localized: "Caffeine per cup") : String(localized: "Drink volume per cup"))
+                .font(.caption.weight(.semibold))
+            HStack(spacing: 6) {
+                Button { adjustNumeric(-valueStep) } label: {
+                    Image(systemName: "minus").frame(minWidth: 44, minHeight: 44)
+                }
+                .accessibilityIdentifier("watch-intake-value-less")
+                TextField(editingValue == .caffeine ? "mg" : "mL", value: $numericValue, format: .number)
+                    .multilineTextAlignment(.center)
+                    .accessibilityIdentifier("watch-intake-value-input")
+                Button { adjustNumeric(valueStep) } label: {
+                    Image(systemName: "plus").frame(minWidth: 44, minHeight: 44)
+                }
+                .accessibilityIdentifier("watch-intake-value-more")
+            }
+            .buttonStyle(.plain)
+            .focusable(true)
+            .focused($isCrownFocused)
+            .digitalCrownRotation(
+                Binding(get: { Double(numericValue) }, set: { numericValue = Int($0.rounded()) }),
+                from: 1, through: 9_999, by: 1, sensitivity: .medium,
+                isContinuous: false, isHapticFeedbackEnabled: true
+            )
+            .onAppear { isCrownFocused = true }
+            if editingValue == .volume {
+                Toggle("Count toward water", isOn: $draftIncludesWater)
+                    .accessibilityIdentifier("watch-intake-coffee-water")
+            }
+            if let errorMessage { errorLabel(errorMessage) }
+            Button("Done") { commitCoffeeValue() }
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .buttonStyle(.borderedProminent)
+                .accessibilityIdentifier("watch-intake-value-done")
+            if editingValue == .volume, coffeeML != nil {
+                Button("No volume") { coffeeML = nil; coffeeIncludesWater = false; page = .coffee }
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("watch-intake-volume-clear")
+            }
+            Button("Cancel") { errorMessage = nil; page = .coffee }
+                .frame(minHeight: 44)
+        }
+    }
+
+    @ViewBuilder
+    private var coffeeCupsLabel: some View {
+        Group {
+            if halfCups == 2 {
+                Text("1 cup")
+            } else if halfCups.isMultiple(of: 2) {
+                Text("\(halfCups / 2) cups")
+            } else if halfCups == 1 {
+                Text("½ cup")
+            } else {
+                Text("\(halfCups / 2)½ cups")
+            }
+        }
+        .font(.system(.title2, design: .rounded, weight: .bold))
+        .foregroundStyle(.primary)
+        .minimumScaleFactor(0.6)
+        .lineLimit(1)
+        .accessibilityIdentifier("watch-intake-coffee-cups")
+    }
+
+    private var favoriteNameContent: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            TextField("Favorite name", text: $favoriteName)
+                .accessibilityIdentifier("watch-intake-favorite-name")
+            if let errorMessage { errorLabel(errorMessage) }
+            Button("Save Favorite") { saveFavorite() }
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .buttonStyle(.borderedProminent)
+                .accessibilityIdentifier("watch-intake-favorite-confirm")
+            Button("Cancel") { errorMessage = nil; page = .coffee }
+                .frame(minHeight: 44)
+        }
+    }
+
+    private func errorLabel(_ message: String) -> some View {
+        Text(message).font(.footnote).foregroundStyle(.orange)
+            .accessibilityIdentifier("watch-intake-error")
+    }
+
+    private var valueStep: Int { editingValue == .caffeine ? 5 : 25 }
+
+    private func selectCustom(_ kind: IntakeKind) {
+        selectedKind = kind
+        amount = kind == .water ? 250 : 50
+        errorMessage = nil
+    }
+
+    private func resetCoffee() {
+        coffeeName = ""
+        coffeeMG = 0
+        coffeeML = nil
+        coffeeIncludesWater = false
+        halfCups = 2
+        if let first = store.favorites.first { selectFavorite(first) }
+        consumedAt = Date()
+        usesPastTime = false
+        errorMessage = nil
+    }
+
+    private func selectFavorite(_ serving: CoffeeServing) {
+        coffeeName = serving.name ?? ""
+        coffeeMG = serving.caffeineMG
+        coffeeML = serving.volumeML
+        coffeeIncludesWater = serving.includesWater
+        halfCups = 2
+        errorMessage = nil
+    }
+
+    private func editCoffee(_ value: CoffeeValue) {
+        editingValue = value
+        numericValue = value == .caffeine ? (coffeeMG == 0 ? 100 : coffeeMG) : (coffeeML ?? 250)
+        draftIncludesWater = coffeeIncludesWater
+        errorMessage = nil
+        page = .coffeeValue
+    }
+
+    private func adjustNumeric(_ delta: Int) {
+        numericValue = max(1, min(9_999, max(1, min(9_999, numericValue)) + delta))
+    }
+
+    private func commitCoffeeValue() {
+        guard IntakeRecord.amountRange.contains(numericValue) else {
+            errorMessage = String(localized: "Check the intake amount")
+            return
+        }
+        if editingValue == .caffeine {
+            coffeeMG = numericValue
+        } else {
+            coffeeML = numericValue
+            coffeeIncludesWater = draftIncludesWater
+        }
+        if coffeeServing().scaled(halfCups: halfCups) == nil { halfCups = 2 }
+        errorMessage = nil
+        page = .coffee
+    }
+
+    private func coffeeServing() -> CoffeeServing {
+        CoffeeServing(name: coffeeName.isEmpty ? nil : coffeeName,
+                      caffeineMG: coffeeMG, volumeML: coffeeML,
+                      includesWater: coffeeIncludesWater)
+    }
+
+    private func saveFavorite() {
+        let name = favoriteName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty else {
+            errorMessage = String(localized: "Enter a favorite name")
+            return
+        }
+        guard name.count <= 30, name.utf8.count <= 256 else {
+            errorMessage = String(localized: "Use up to 30 characters")
+            return
+        }
+        do {
+            let serving = CoffeeServing(name: name, caffeineMG: coffeeMG,
+                                        volumeML: coffeeML, includesWater: coffeeIncludesWater)
+            try store.saveFavorite(serving)
+            coffeeName = name
+            errorMessage = nil
+            page = .coffee
+        } catch {
+            errorMessage = String(localized: "Could not save favorite")
+        }
+    }
+
+    private func saveCoffee() {
+        guard let scaled = coffeeServing().scaled(halfCups: halfCups) else {
+            errorMessage = String(localized: "Check the coffee amount")
+            return
+        }
+        save(kind: .caffeine, amount: scaled.caffeineMG,
+             at: usesPastTime ? consumedAt : Date(),
+             coffee: scaled.details)
+    }
+
     private func confirmationContent(compact: Bool) -> some View {
         VStack(alignment: .leading, spacing: compact ? 1 : 4) {
             if let record = savedRecord {
@@ -245,6 +619,18 @@ struct WatchIntakeView: View {
                         amount
                         time
                     }
+                }
+
+                if let coffee = record.coffee, let volume = coffee.volumeML {
+                    Group {
+                        if coffee.includesWater {
+                            Text("\(volume) mL counted toward water")
+                        } else {
+                            Text("\(volume) mL drink")
+                        }
+                    }
+                    .font(.caption2)
+                    .accessibilityIdentifier("watch-intake-coffee-volume-confirmation")
                 }
 
                 deliveryLabel(for: record)
@@ -320,7 +706,7 @@ struct WatchIntakeView: View {
             .accessibilityIdentifier("watch-intake-retry")
     }
 
-    private func save(kind: IntakeKind, amount: Int, at date: Date) {
+    private func save(kind: IntakeKind, amount: Int, at date: Date, coffee: CoffeeDetails? = nil) {
         guard page != .confirmation else { return }
         guard IntakeRecord.amountRange.contains(amount) else {
             errorMessage = String(localized: "Check the intake amount")
@@ -331,7 +717,7 @@ struct WatchIntakeView: View {
             return
         }
         do {
-            savedRecord = try store.save(kind: kind, amount: amount, consumedAt: date)
+            savedRecord = try store.save(kind: kind, amount: amount, consumedAt: date, coffee: coffee)
             undone = false
             errorMessage = nil
             today = Date()
