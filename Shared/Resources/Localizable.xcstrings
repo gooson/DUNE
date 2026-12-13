@@ -328,6 +328,16 @@
         }
       }
     },
+    "%@ · %@ days" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@ days"
+          }
+        }
+      }
+    },
     "%@ · %@ set" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1058,6 +1068,9 @@
         }
       }
     },
+    "%@ min estimated without heart rate" : {
+
+    },
     "%@ mL/kg/min" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1467,6 +1480,9 @@
           }
         }
       }
+    },
+    "%@ weighted minutes" : {
+
     },
     "%@ workout days in the previous 28 days" : {
       "extractionState" : "manual",
@@ -54241,6 +54257,9 @@
         }
       }
     },
+    "Running · %@ min" : {
+
+    },
     "Running · %lld min" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -61325,6 +61344,9 @@
         }
       }
     },
+    "Stairs · %@ min" : {
+
+    },
     "Stairs · %lld min" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -62498,6 +62520,9 @@
           }
         }
       }
+    },
+    "Strength · %@ min" : {
+
     },
     "Strength · %lld min" : {
       "extractionState" : "manual",
