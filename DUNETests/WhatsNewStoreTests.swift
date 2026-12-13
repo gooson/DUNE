@@ -92,15 +92,15 @@ struct WhatsNewStoreTests {
         #expect(WhatsNewInboxRelease.current(manager: manager, store: store, version: "1.0", build: "1")?.isUnread == false)
     }
 
-    @Test("A patch with the same build number appears once in News")
-    func patchInbox() throws {
+    @Test("The current release stays unread after earlier releases with the same build number")
+    func currentReleaseInbox() throws {
         let store = WhatsNewStore(defaults: makeDefaults(suffix: #function))
-        store.markOpened(version: "1.0.0", build: "1")
-        let item = try #require(WhatsNewInboxRelease.current(store: store, version: "1.0.1", build: "1"))
+        store.markOpened(version: "1.0.1", build: "1")
+        let item = try #require(WhatsNewInboxRelease.current(store: store, version: "1.1.0", build: "1"))
         #expect(item.isUnread)
-        #expect(item.release.version == "1.0.1")
+        #expect(item.release.version == "1.1.0")
         store.markOpened(version: item.release.version, build: item.build)
-        #expect(WhatsNewInboxRelease.current(store: store, version: "1.0.1", build: "1")?.isUnread == false)
+        #expect(WhatsNewInboxRelease.current(store: store, version: "1.1.0", build: "1")?.isUnread == false)
     }
 
     private func makeDefaults(suffix: String) -> UserDefaults {

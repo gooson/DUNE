@@ -24,11 +24,11 @@ struct WhatsNewManagerTests {
         }
     }
 
-    @Test("Public catalog lists the current patch first and excludes prerelease versions")
+    @Test("Public catalog lists the current release first and excludes prerelease versions")
     func publicReleases() throws {
         let url = try #require(Bundle.main.url(forResource: "catalog", withExtension: "json"))
         let catalog = try JSONDecoder().decode(WhatsNewCatalogIndex.self, from: Data(contentsOf: url))
-        #expect(catalog.releases.map(\.version) == ["1.0.1", "1.0.0"])
+        #expect(catalog.releases.map(\.version) == ["1.1.0", "1.0.1", "1.0.0"])
         #expect(WhatsNewManager.shared.currentRelease(for: "0.9.0") == nil)
     }
 
@@ -38,10 +38,13 @@ struct WhatsNewManagerTests {
         let release = try #require(manager.currentRelease(for: "1.0"))
         #expect(release.version == "1.0.0")
         #expect(manager.currentRelease(for: "1.0.0") == release)
-        let patch = try #require(manager.currentRelease(for: manager.currentAppVersion()))
-        #expect(patch.version == "1.0.1")
-        #expect(patch == manager.latestRelease)
+        #expect(manager.currentRelease(for: "1.0.1")?.version == "1.0.1")
+        let current = try #require(manager.currentRelease(for: manager.currentAppVersion()))
+        #expect(current.version == "1.1.0")
+        #expect(current == manager.latestRelease)
+        #expect(manager.currentRelease(for: "1.1") == current)
         #expect(manager.currentRelease(for: "1.0.2") == nil)
+        #expect(manager.currentRelease(for: "1.1.1") == nil)
         #expect(manager.currentRelease(for: "1..0") == nil)
     }
 
@@ -77,18 +80,24 @@ struct WhatsNewManagerTests {
     func bundledAnnouncementMedia() throws {
         let release = try #require(WhatsNewManager.shared.latestRelease)
         let featured = release.features.filter(\.isFeatured)
-        #expect(featured.map(\.id) == ["life-quick-water"])
+        #expect(featured.map(\.id) == ["todayEnergy"])
         #expect(release.features.filter(\.isRecent).map(\.id) ==
-                ["life-quick-water", "nightlySleepPlan", "bodyAgeBeta", "stressContext", "workoutShareCard", "caffeineHistory",
-                 "equipmentFloors"])
+                ["todayEnergy", "todayDateHistory", "todayDailyBrief", "dayTimeline", "stressContext",
+                 "dailyWorkoutLoad", "workoutMenuUpdates", "workoutCalendar", "workoutNotes", "cardioSegments",
+                 "workoutShareCard", "workoutHealthAccess", "equipmentFloors", "stairFloorEstimate", "treadmillIncline",
+                 "watchRestAdjustment", "watchComplication", "watchRunningAudio", "vitalSources", "bodyAgeBeta",
+                 "wellnessRecordCoverage", "nightlySleepPlan", "life-quick-water", "coffeeIntake", "caffeineHistory",
+                 "habitPastRecords", "habitComparison", "widgets", "notifications", "redBreathTheme", "maritimeThemes",
+                 "recentScreenUpdates"])
         #expect(Set(release.features.map(\.id)).count == release.features.count)
         let previous = try #require(WhatsNewManager.shared.currentRelease(for: "1.0.0"))
-        #expect(Set(release.features.map(\.id)).isSuperset(of: previous.features.map(\.id)))
+        let patch = try #require(WhatsNewManager.shared.currentRelease(for: "1.0.1"))
+        #expect(Set(release.features.map(\.id)).isSuperset(of: patch.features.map(\.id)))
 
         #expect(previous.features.filter(\.isFeatured).map(\.id) == ["redBreathTheme"])
         #expect(previous.features.count == 21)
-        #expect(release.features.count == 28)
-        for feature in previous.features + release.features {
+        #expect(patch.features.count == 28)
+        for feature in previous.features + patch.features + release.features {
             #expect(!feature.media.isEmpty, "Missing visual evidence for \(feature.id)")
             #expect(feature.platform?.isEmpty == false, "Missing supported devices for \(feature.id)")
             #expect(feature.path?.isEmpty == false)

@@ -518,15 +518,15 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
 
     func testManualReleaseListOpensFeatureAndReturns() throws {
         openSettingsForAudit()
-        openManualReleaseFromSettings()
-        let release = app.scrollViews[AXID.whatsNewScreen].firstMatch
-        XCTAssertTrue(release.staticTexts["1.0.1"].firstMatch.waitForExistence(timeout: 5),
-                      "Current manual release retains its catalog version")
-        let feature = app.descendants(matching: .any)[AXID.whatsNewRow("life-quick-water")].firstMatch
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.whatsNewRow("life-quick-water"), maxSwipes: 8),
-                      "Current release feature stays reachable")
-        XCTAssertTrue(feature.label.contains("Water at a glance"), "Feature keeps its supplied title")
         let captureDuo = ProcessInfo.processInfo.environment["DUNE_VISUAL_AUDIT_FOLD"] == "1"
+        openManualReleaseFromSettings(captureFoldedNews: captureDuo)
+        let release = app.scrollViews[AXID.whatsNewScreen].firstMatch
+        XCTAssertTrue(release.staticTexts["1.1.0"].firstMatch.waitForExistence(timeout: 5),
+                      "Current manual release retains its catalog version")
+        let feature = app.descendants(matching: .any)[AXID.whatsNewRow("todayEnergy")].firstMatch
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.whatsNewRow("todayEnergy"), maxSwipes: 8),
+                      "Current release feature stays reachable")
+        XCTAssertTrue(feature.label.contains("Energy through the day"), "Feature keeps its supplied title")
         if captureDuo {
             VisualAudit.capture("FOLD:closed S05 release list")
             VisualAudit.capture("FOLD:openFlat S05 release list")
@@ -535,9 +535,9 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         VisualAudit.capture("S05 manual release list")
         feature.auditTap()
 
-        let detail = app.scrollViews["whatsnew-detail-life-quick-water"].firstMatch
+        let detail = app.scrollViews["whatsnew-detail-todayEnergy"].firstMatch
         XCTAssertTrue(detail.waitForExistence(timeout: 5), "Manual release opens its feature detail")
-        XCTAssertTrue(app.descendants(matching: .any)[AXID.whatsNewArtwork("life-quick-water", style: "hero")]
+        XCTAssertTrue(app.descendants(matching: .any)[AXID.whatsNewArtwork("todayEnergy", style: "hero")]
             .firstMatch.waitForExistence(timeout: 5), "Original feature artwork remains")
         XCTAssertFalse(app.buttons["whatsnew-close-button"].exists,
                        "Manual release uses native Back instead of Done")
@@ -548,7 +548,7 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
 
         let detailBack = captureDuo
             ? app.buttons["BackButton"].firstMatch
-            : app.navigationBars["Water at a glance"].buttons["BackButton"].firstMatch
+            : app.navigationBars["Energy through the day"].buttons["BackButton"].firstMatch
         XCTAssertTrue(detailBack.waitForExistence(timeout: 5) && detailBack.isHittable,
                       "Feature detail keeps native Back")
         detailBack.auditTap()
@@ -561,6 +561,11 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         releaseBack.auditTap()
         XCTAssertTrue(app.descendants(matching: .any)[AXID.notificationHubScreen].firstMatch.waitForExistence(timeout: 5),
                       "Back returns to News in Notifications")
+        if captureDuo {
+            VisualAudit.capture("FOLD:openFlat T11 current release after Back")
+            XCTAssertTrue(app.buttons[AXID.notificationsNewsRelease].firstMatch.waitForExistence(timeout: 5),
+                          "News keeps the 1.1.0 release after unfolding")
+        }
     }
 
     func testManualFeaturedReleaseArtworkAndVideo() throws {
@@ -655,38 +660,39 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         openManualReleaseFromSettings()
         let window = app.windows.firstMatch.frame
         let release = app.scrollViews[AXID.whatsNewScreen].firstMatch
-        let version = release.staticTexts["1.0.1"].firstMatch
+        let version = release.staticTexts["1.1.0"].firstMatch
         XCTAssertTrue(version.waitForExistence(timeout: 5), "S05 MAX shows the catalog version")
         XCTAssertGreaterThan(version.frame.width, 0)
         XCTAssertLessThanOrEqual(version.frame.maxX, window.maxX - 4,
                                  "S05 MAX version stays inside the window")
         VisualAudit.capture("S05 MAX version header")
 
-        let feature = app.descendants(matching: .any)[AXID.whatsNewRow("life-quick-water")].firstMatch
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.whatsNewRow("life-quick-water"), maxSwipes: 8),
+        let feature = app.descendants(matching: .any)[AXID.whatsNewRow("todayEnergy")].firstMatch
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.whatsNewRow("todayEnergy"), maxSwipes: 8),
                       "S05 MAX feature row remains reachable")
-        XCTAssertTrue(feature.label.contains("Water at a glance"), "S05 MAX keeps the full feature title")
+        XCTAssertTrue(feature.label.contains("Energy through the day"), "S05 MAX keeps the full feature title")
         XCTAssertLessThanOrEqual(feature.frame.maxX, window.maxX - 4)
         addScreenshotAttachment(named: "S05 MAX feature row")
         VisualAudit.capture("S05 MAX feature row")
         feature.auditTap()
 
-        let detail = app.scrollViews["whatsnew-detail-life-quick-water"].firstMatch
+        let detail = app.scrollViews["whatsnew-detail-todayEnergy"].firstMatch
         XCTAssertTrue(detail.waitForExistence(timeout: 5), "S06 MAX feature detail opens")
-        let title = detail.staticTexts["Water at a glance"].firstMatch
-        let summary = detail.staticTexts["The glass fills as you log water. Set a daily goal to see your progress."].firstMatch
+        let title = detail.staticTexts["Energy through the day"].firstMatch
+        let summaryText = "See how your energy estimate changes after waking, based on recorded sleep and workouts. When records are missing, you can still see what was recorded."
+        let summary = detail.staticTexts.matching(NSPredicate(format: "label == %@", summaryText)).firstMatch
         XCTAssertTrue(title.waitForExistence(timeout: 5) && summary.waitForExistence(timeout: 5),
                       "S06 MAX retains its supplied title and summary")
         XCTAssertLessThanOrEqual(title.frame.maxX, window.maxX - 4)
         XCTAssertLessThanOrEqual(summary.frame.maxX, window.maxX - 4)
-        XCTAssertTrue(detail.staticTexts["1.0.1"].firstMatch.exists,
+        XCTAssertTrue(detail.staticTexts["1.1.0"].firstMatch.exists,
                       "S06 MAX retains the supplied version badge")
         VisualAudit.capture("S06 MAX feature header")
         for _ in 0..<4 where !summary.isHittable { detail.swipeUp() }
         XCTAssertTrue(summary.isHittable, "S06 MAX summary remains readable by scrolling")
         addScreenshotAttachment(named: "S06 MAX readable summary")
         VisualAudit.capture("S06 MAX readable summary")
-        let back = app.navigationBars["Water at a glance"].buttons["BackButton"].firstMatch
+        let back = app.navigationBars["Energy through the day"].buttons["BackButton"].firstMatch
         XCTAssertTrue(back.waitForExistence(timeout: 5) && back.isHittable,
                       "S06 MAX native Back stays reachable")
     }
@@ -712,7 +718,7 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
                       "Settings opens from Today")
     }
 
-    private func openManualReleaseFromSettings() {
+    private func openManualReleaseFromSettings(captureFoldedNews: Bool = false) {
         openSettingsCategory(AXID.settingsHubAbout)
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.settingsRowWhatsNew, maxSwipes: 12),
                       "What's New stays reachable in Settings")
@@ -726,7 +732,7 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
                       "Settings opens the News filter")
         let release = app.buttons[AXID.notificationsNewsRelease].firstMatch
         XCTAssertTrue(release.waitForExistence(timeout: 5), "Current release is available")
-        VisualAudit.capture("T11 current release in News")
+        VisualAudit.capture(captureFoldedNews ? "FOLD:closed T11 current release in News" : "T11 current release in News")
         release.auditTap()
         XCTAssertTrue(app.scrollViews[AXID.whatsNewScreen].firstMatch.waitForExistence(timeout: 5),
                       "Manual release opens from News")

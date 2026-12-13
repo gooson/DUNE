@@ -1,0 +1,940 @@
+{
+  "version": "1.1.0",
+  "features": [
+    {
+      "id": "todayEnergy",
+      "titleKey": "Energy through the day",
+      "summaryKey": "See how your energy estimate changes after waking, based on recorded sleep and workouts. When records are missing, you can still see what was recorded.",
+      "symbolName": "battery.75percent",
+      "area": "today",
+      "pathKey": "In Today, open View Energy Timeline. Choose a time range or open Input Status to see the records behind the estimate.",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/EnergyEstimate",
+          "captionKey": "Open the timeline from the energy card.",
+          "altKey": "Today showing an estimated energy percentage and a timeline button"
+        },
+        {
+          "assetName": "WhatsNew/EnergyTimeline",
+          "captionKey": "Choose a time range to see the estimate alongside your records.",
+          "altKey": "Energy timeline with an estimate graph, time ranges, and sleep and workout records"
+        }
+      ],
+      "isFeatured": true
+    },
+    {
+      "id": "todayDateHistory",
+      "titleKey": "Revisit an earlier day",
+      "summaryKey": "Pick a date to see the condition and records available for that day. The date stays in the toolbar as you scroll.",
+      "symbolName": "calendar",
+      "area": "today",
+      "pathKey": "Tap the date in the Today toolbar, then choose a day from the calendar.",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/TodayDatePicker",
+          "captionKey": "Use the calendar to choose an earlier day.",
+          "altKey": "Today calendar picker opened from the date toolbar"
+        },
+        {
+          "assetName": "WhatsNew/TodayDateHistory",
+          "captionKey": "The toolbar shows the day you are viewing.",
+          "altKey": "Today showing an earlier date and that day's record summary"
+        }
+      ]
+    },
+    {
+      "id": "todayDailyBrief",
+      "titleKey": "Read your daily brief",
+      "summaryKey": "See a brief based on the selected day's records and review the evidence and suggested plan separately.",
+      "symbolName": "list.clipboard",
+      "area": "today",
+      "pathKey": "Open the daily brief in Today and choose its evidence or plan.",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/DailyBriefEvidence",
+          "captionKey": "Open the evidence to review the measurements used for the day.",
+          "altKey": "Daily brief evidence with the selected day's measurements"
+        }
+      ]
+    },
+    {
+      "id": "dayTimeline",
+      "titleKey": "Day Timeline",
+      "summaryKey": "See sleep, workouts, habits, and plans on the same day. Tap a workout to open its record.",
+      "symbolName": "list.bullet.rectangle",
+      "area": "today",
+      "pathKey": "Open Today, then Day Records, then View Day Timeline.",
+      "media": [
+        {
+          "assetName": "WhatsNew/DayTimeline",
+          "captionKey": "Review sleep, workouts, habits, and plans in time order.",
+          "altKey": "Today timeline listing sleep, exercise, habits, and plans"
+        },
+        {
+          "assetName": "WhatsNew/DayTimelineWorkout",
+          "captionKey": "Open a workout row to review its details.",
+          "altKey": "Workout detail opened from the Today timeline"
+        }
+      ],
+      "platformKey": "iPhone · iPad",
+      "isRecent": true
+    },
+    {
+      "id": "stressContext",
+      "titleKey": "Stress by hour",
+      "summaryKey": "See which workouts overlapped a saved score and which records are available for that hour.",
+      "symbolName": "waveform.path.ecg",
+      "area": "today",
+      "pathKey": "Open Cumulative Stress in Today and select a time.",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/StressHour",
+          "captionKey": "Check the workout times below the score.",
+          "altKey": "An outdoor walk overlaps the selected hour from 1 to 2 PM"
+        },
+        {
+          "assetName": "WhatsNew/StressEvidence",
+          "captionKey": "Open Record Evidence to check sources and missing details.",
+          "altKey": "Saved score with HRV and workout reference records"
+        }
+      ]
+    },
+    {
+      "id": "dailyWorkoutLoad",
+      "titleKey": "See today's workout load",
+      "summaryKey": "Compare today's measured workout load with your suggested range. See how each workout contributes and which records lack intensity data.",
+      "symbolName": "chart.bar.xaxis",
+      "area": "activity",
+      "pathKey": "From Activity, open Today's Workout Load, then open the range or workout contributions.",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/WorkoutLoadRange",
+          "captionKey": "Open the range to see the basis for today's target.",
+          "altKey": "Workout load detail showing a suggested range and its evidence"
+        },
+        {
+          "assetName": "WhatsNew/WorkoutLoadContributions",
+          "captionKey": "Check the contribution and data status of each workout.",
+          "altKey": "Workout-by-workout contribution list with intensity data status"
+        }
+      ]
+    },
+    {
+      "id": "workoutMenuUpdates",
+      "titleKey": "Find and prepare a workout",
+      "summaryKey": "Browse workouts by available time, open a suggested session, and return to your saved record. On Apple Watch, preview a workout before you start.",
+      "symbolName": "figure.strengthtraining.traditional",
+      "area": "activity",
+      "pathKey": "In Activity, open the workout menu. On Apple Watch, choose a workout to open its preview.",
+      "platformKey": "iPhone · iPad · Apple Watch",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/WorkoutMenu",
+          "captionKey": "Open the workout menu to browse your options.",
+          "altKey": "Workout menu with workout choices and preparation options"
+        },
+        {
+          "assetName": "WhatsNew/WatchWorkoutPreview",
+          "captionKey": "Review the chosen workout before starting on Apple Watch.",
+          "altKey": "Apple Watch preview for the selected workout"
+        }
+      ]
+    },
+    {
+      "id": "workoutCalendar",
+      "titleKey": "Plans and workouts on one calendar",
+      "summaryKey": "See planned sessions, rest days, and saved workouts for a date. Open the completed record from a linked plan.",
+      "symbolName": "calendar.badge.checkmark",
+      "area": "activity",
+      "pathKey": "In Activity, open Workout Calendar and choose a date or a linked workout.",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/WorkoutCalendar",
+          "captionKey": "Choose a date to check the day's plan and records.",
+          "altKey": "Workout calendar with a selected day and its workout information"
+        }
+      ]
+    },
+    {
+      "id": "workoutNotes",
+      "titleKey": "Keep exercise notes and reflections",
+      "summaryKey": "Keep a reusable note for the next time you do an exercise. Write a separate reflection for the workout you just finished.",
+      "symbolName": "note.text",
+      "area": "activity",
+      "pathKey": "Open an exercise note during workout preparation, or add a reflection after finishing a workout on iPhone or Apple Watch.",
+      "platformKey": "iPhone · iPad · Apple Watch",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/ExerciseNote",
+          "captionKey": "Save a note you want to see next time you do this exercise.",
+          "altKey": "Workout preparation showing a saved reusable exercise note"
+        },
+        {
+          "assetName": "WhatsNew/WorkoutReflection",
+          "captionKey": "Open the completed workout to review its reflection.",
+          "altKey": "Completed workout detail with separate exercise notes and reflection"
+        }
+      ]
+    },
+    {
+      "id": "cardioSegments",
+      "titleKey": "Running splits and intervals",
+      "summaryKey": "Review available splits and intervals in your running record, with recorded pace and heart rate where available.",
+      "symbolName": "figure.run",
+      "area": "activity",
+      "pathKey": "Open a running workout in Activity, then choose Splits or Intervals when available.",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/RunningSplits",
+          "captionKey": "Review the pace for each recorded split.",
+          "altKey": "Running details with a table of recorded splits"
+        }
+      ]
+    },
+    {
+      "id": "workoutShareCard",
+      "titleKey": "Customize workout cards",
+      "summaryKey": "Choose whether to include heart rate and location before sharing a workout image.",
+      "symbolName": "square.and.arrow.up",
+      "area": "activity",
+      "pathKey": "Open a recorded run in Activity and tap Share.",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/RunShare",
+          "captionKey": "Use the share button above the workout metrics.",
+          "altKey": "Run details with a share button in the upper right"
+        },
+        {
+          "assetName": "WhatsNew/RunPreview",
+          "captionKey": "Check the preview before saving or sharing.",
+          "altKey": "Running card with distance, time and pace, without location or heart rate"
+        }
+      ]
+    },
+    {
+      "id": "workoutHealthAccess",
+      "titleKey": "Connect Apple Health when you start",
+      "summaryKey": "Choose whether to connect Apple Health when a workout needs access. Supported workouts can still be recorded locally if you skip the connection.",
+      "symbolName": "heart.text.square",
+      "area": "activity",
+      "pathKey": "Start an eligible workout from Activity and follow the Apple Health connection prompt when it appears.",
+      "platformKey": "iPhone · iPad · Apple Watch",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/WorkoutHealthPrompt",
+          "captionKey": "Choose Apple Health access at workout preparation.",
+          "altKey": "Strength workout preparation with an Apple Health connection choice"
+        }
+      ]
+    },
+    {
+      "id": "equipmentFloors",
+      "titleKey": "Floors from connected equipment",
+      "summaryKey": "Compatible Bluetooth equipment can provide floor counts, and saved workout details identify the recorded source. GymKit connections are shown when the system confirms them.",
+      "symbolName": "figure.stair.stepper",
+      "area": "activity",
+      "pathKey": "From the workout menu, open equipment connection. After the workout, check the floor source in the saved record.",
+      "platformKey": "iPhone · iPad · Apple Watch",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/EquipmentConnection",
+          "captionKey": "Choose compatible equipment when it appears nearby.",
+          "altKey": "Workout connection screen showing discovered fitness equipment"
+        },
+        {
+          "assetName": "WhatsNew/EquipmentFloorSource",
+          "captionKey": "Check the saved floor count and where it came from.",
+          "altKey": "Saved stair workout with its floor count and source"
+        }
+      ]
+    },
+    {
+      "id": "stairFloorEstimate",
+      "titleKey": "Stair floors with the recorded level",
+      "summaryKey": "See the estimated floors from your stair workout, incorporating level changes when recorded. You can enter a machine reading if you have it, and Apple Watch remembers the last valid level.",
+      "symbolName": "stairs",
+      "area": "watch",
+      "pathKey": "Open a stair workout in Activity to see or edit floors, or check the summary after finishing on Apple Watch.",
+      "platformKey": "iPhone · iPad · Apple Watch",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/StairLevelEstimate",
+          "captionKey": "Check how the workout's floors were obtained in its details.",
+          "altKey": "Completed stair workout detail showing estimated floors"
+        },
+        {
+          "assetName": "WhatsNew/WatchStairEstimate",
+          "captionKey": "Review the floor estimate after ending a stair workout.",
+          "altKey": "Apple Watch stair workout summary showing estimated floors"
+        }
+      ]
+    },
+    {
+      "id": "treadmillIncline",
+      "titleKey": "Treadmill incline at a glance",
+      "summaryKey": "Apple Watch shows the incline on the distance screen of a supported treadmill workout, with editing close at hand.",
+      "symbolName": "figure.walk",
+      "area": "activity",
+      "pathKey": "Start a supported treadmill workout on Apple Watch, then open the distance screen and tap the incline.",
+      "platformKey": "Apple Watch",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/WatchInclineMetrics",
+          "captionKey": "Check the incline on the distance screen during the workout.",
+          "altKey": "Apple Watch treadmill distance screen with the incline value"
+        },
+        {
+          "assetName": "WhatsNew/WatchInclinePaused",
+          "captionKey": "See the incline while the workout is paused.",
+          "altKey": "Paused treadmill workout displaying incline on Apple Watch"
+        }
+      ]
+    },
+    {
+      "id": "watchRestAdjustment",
+      "titleKey": "Adjust Rest on Apple Watch",
+      "summaryKey": "Touch and hold the +30-second button to adjust remaining rest in 10-second steps.",
+      "symbolName": "timer",
+      "area": "watch",
+      "pathKey": "On Watch, finish a strength set and touch and hold +30 seconds on the rest timer.",
+      "media": [
+        {
+          "assetName": "WhatsNew/WatchRestDefault",
+          "captionKey": "Touch and hold +30 seconds to open adjustment.",
+          "altKey": "Apple Watch rest timer with a +30 seconds button"
+        },
+        {
+          "assetName": "WhatsNew/WatchRestAdjustment",
+          "captionKey": "Adjust the remaining rest in 10-second steps.",
+          "altKey": "Apple Watch rest timer with minus 10 seconds, plus 10 seconds, and Done controls"
+        }
+      ],
+      "platformKey": "Apple Watch",
+      "isRecent": true
+    },
+    {
+      "id": "watchComplication",
+      "titleKey": "Open DUNE from your watch face",
+      "summaryKey": "Add the DUNE logo complication to a compatible watch face for a shortcut to the app.",
+      "symbolName": "applewatch",
+      "area": "watch",
+      "pathKey": "Edit a compatible Apple Watch face, choose a complication slot, then select DUNE.",
+      "platformKey": "Apple Watch",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/WatchFaceDune",
+          "captionKey": "Choose a supported slot, such as an Infograph corner.",
+          "altKey": "DUNE logo complication in the corner of an Infograph watch face"
+        }
+      ]
+    },
+    {
+      "id": "watchRunningAudio",
+      "titleKey": "Running cues on iPhone headphones",
+      "summaryKey": "Distance announcements from an Apple Watch run can play through your iPhone headphones while the iPhone plays media and your Watch is connected.",
+      "symbolName": "headphones",
+      "area": "watch",
+      "pathKey": "Start a run on Apple Watch and turn on Voice Feedback in workout controls. Play media on the paired iPhone with headphones connected.",
+      "platformKey": "iPhone · Apple Watch",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/WatchRunningCue",
+          "captionKey": "Start recording your run in DUNE on Apple Watch.",
+          "altKey": "Active running workout screen on Apple Watch"
+        }
+      ]
+    },
+    {
+      "id": "vitalSources",
+      "titleKey": "Find the source of your vitals",
+      "summaryKey": "Review sources for heart rate variability, resting heart rate, and sleep. Your personal range appears once enough recent days have readings.",
+      "symbolName": "waveform.path.ecg",
+      "area": "wellness",
+      "pathKey": "In Wellness, open a supported metric and choose its sources or personal range.",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/VitalSources",
+          "captionKey": "Open a metric's sources to see where its records came from.",
+          "altKey": "Heart rate variability sources and recent readings"
+        },
+        {
+          "assetName": "WhatsNew/VitalRange",
+          "captionKey": "Compare the latest reading with your usual range when enough data is available.",
+          "altKey": "Personal heart rate variability range and the latest recorded value"
+        }
+      ]
+    },
+    {
+      "id": "bodyAgeBeta",
+      "titleKey": "Body Age (Beta)",
+      "summaryKey": "See how resting heart rate, sleep and exercise over the last 14 full days affect this wellness estimate.",
+      "symbolName": "heart.text.square",
+      "area": "wellness",
+      "pathKey": "In Wellness, tap the Body Age card. On a compatible Mac, open the iPad app to view the records already available there.",
+      "platformKey": "iPhone · iPad · Mac (iPad app)",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/BodyAgeEstimate",
+          "captionKey": "Compare the estimate with your age.",
+          "altKey": "Body Age estimate of 39 with four contributing factors"
+        },
+        {
+          "assetName": "WhatsNew/BodyAgeRecords",
+          "captionKey": "Expand Records Used for Estimate to check the daily readings.",
+          "altKey": "Expanded list of daily heart rate, sleep and exercise records"
+        },
+        {
+          "assetName": "WhatsNew/BodyAgeMacEvidence",
+          "captionKey": "On Mac, open Calculation and Sources to see how the estimate was made.",
+          "altKey": "Body Age calculation and sources in DUNE for iPad on Mac"
+        }
+      ]
+    },
+    {
+      "id": "wellnessRecordCoverage",
+      "titleKey": "See which wellness records are available",
+      "summaryKey": "See which inputs were available and open the underlying sleep measurements. Missing records and records that could not be read have separate statuses.",
+      "symbolName": "checklist",
+      "area": "wellness",
+      "pathKey": "In Wellness, open Body Age, review the record evidence, and select sleep if available.",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/WellnessCoverage",
+          "captionKey": "Open sleep records to review the underlying measurements.",
+          "altKey": "Wellness sleep detail showing the available measurements"
+        }
+      ]
+    },
+    {
+      "id": "nightlySleepPlan",
+      "titleKey": "Last night and tonight",
+      "summaryKey": "Review sleep stages when available, then plan bedtime around your wake goal.",
+      "symbolName": "bed.double.fill",
+      "area": "wellness",
+      "pathKey": "Open Last Night’s Sleep or Tonight’s Plan in Wellness.",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/SleepInterval",
+          "captionKey": "Select an interval to check its duration and source.",
+          "altKey": "Sleep timeline with a 12-minute awake interval selected"
+        },
+        {
+          "assetName": "WhatsNew/TonightPlan",
+          "captionKey": "Edit bedtime or turn on tonight’s wind-down reminder.",
+          "altKey": "Sleep goal, bedtime, wake goal and reminder switch"
+        }
+      ]
+    },
+    {
+      "id": "life-quick-water",
+      "titleKey": "Water at a glance",
+      "summaryKey": "The glass fills as you log water. Set a daily goal to see your progress.",
+      "symbolName": "drop.fill",
+      "area": "life",
+      "pathKey": "Open Water intake in Life, or Intake on a paired Apple Watch.",
+      "platformKey": "iPhone · iPad · Apple Watch",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/WaterGlass",
+          "captionKey": "Tap 250 mL or 500 mL to add a drink.",
+          "altKey": "Water card showing 750 mL of a 2,000 mL goal"
+        },
+        {
+          "assetName": "WhatsNew/IntakeQuick",
+          "captionKey": "On Watch, choose a water or caffeine amount.",
+          "altKey": "Watch buttons for water in milliliters and caffeine in milligrams"
+        },
+        {
+          "assetName": "WhatsNew/IntakePending",
+          "captionKey": "While waiting for iPhone, the entry stays on Watch.",
+          "altKey": "Watch shows 250 mL saved locally and an Undo button"
+        }
+      ]
+    },
+    {
+      "id": "coffeeIntake",
+      "titleKey": "Log coffee by the cup",
+      "summaryKey": "Save your usual coffee as a favorite and record caffeine and drink volume together. You choose whether the drink counts toward your water goal.",
+      "symbolName": "cup.and.saucer.fill",
+      "area": "life",
+      "pathKey": "In Life, open Quick Log, then Log Caffeine. On a paired Apple Watch, open Intake and choose Coffee.",
+      "platformKey": "iPhone · iPad · Apple Watch",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/CoffeeEditor",
+          "captionKey": "Enter caffeine and drink volume, then choose whether to count the drink as water.",
+          "altKey": "Coffee entry form with caffeine, drink volume, and water inclusion controls"
+        },
+        {
+          "assetName": "WhatsNew/CoffeeHalfCup",
+          "captionKey": "On Apple Watch, use minus to record half a cup.",
+          "altKey": "Apple Watch coffee editor with a half-cup serving selected"
+        }
+      ]
+    },
+    {
+      "id": "caffeineHistory",
+      "titleKey": "Log caffeine for an earlier time",
+      "summaryKey": "If you missed a drink, enter the amount in milligrams and the time you had it.",
+      "symbolName": "cup.and.saucer.fill",
+      "area": "life",
+      "pathKey": "In Life, tap Manual entry and choose Caffeine.",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/CaffeineTime",
+          "captionKey": "Choose the date and time you had your drink.",
+          "altKey": "Caffeine form with date and time controls"
+        },
+        {
+          "assetName": "WhatsNew/CaffeineSaved",
+          "captionKey": "Check the saved amount in your intake history.",
+          "altKey": "Intake history showing 75 mg of caffeine and an Undo button"
+        }
+      ]
+    },
+    {
+      "id": "habitPastRecords",
+      "titleKey": "Fill in a past habit record",
+      "summaryKey": "Add or correct a past habit entry. See which totals came from Apple Health and which amounts you recorded in DUNE.",
+      "symbolName": "calendar.badge.plus",
+      "area": "life",
+      "pathKey": "In Life, open a habit's history and select the date you want to edit.",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/PastHabitRecord",
+          "captionKey": "Review the day's total and its sources before adding a record.",
+          "altKey": "Past habit total with its recorded sources"
+        }
+      ]
+    },
+    {
+      "id": "habitComparison",
+      "titleKey": "Compare a habit with sleep or condition",
+      "summaryKey": "Compare days you completed a habit with other recorded days. Open the dates and input records behind each group when enough data is available.",
+      "symbolName": "chart.bar",
+      "area": "life",
+      "pathKey": "In Life, open a habit's weekly view and select Compare.",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/HabitComparison",
+          "captionKey": "Choose sleep or condition to compare the two groups of days.",
+          "altKey": "Habit comparison with two date groups and their observed averages"
+        }
+      ]
+    },
+    {
+      "id": "widgets",
+      "titleKey": "Redesigned Home Screen widgets",
+      "summaryKey": "See recent score trends and workout plans from your Home Screen. Open a score's history or the workout plan from a supported widget.",
+      "symbolName": "square.grid.2x2",
+      "area": "today",
+      "pathKey": "Edit the Home Screen, add a DUNE widget, then choose the Today, score, or workout plan widget.",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/ScoreWidget",
+          "captionKey": "Add a score widget to follow recent changes.",
+          "altKey": "Medium DUNE score widget with recent trends"
+        },
+        {
+          "assetName": "WhatsNew/WorkoutPlanWidget",
+          "captionKey": "Use the workout plan widget to see what's scheduled.",
+          "altKey": "Medium DUNE widget showing the day's planned workout"
+        }
+      ]
+    },
+    {
+      "id": "notifications",
+      "titleKey": "Reveal a badge from Notifications",
+      "summaryKey": "Open an achievement notification to see the badge you earned and the related personal record.",
+      "symbolName": "bell.badge",
+      "area": "today",
+      "pathKey": "Open Notifications in Today, then choose an achievement notification.",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/NotificationBadgeReveal",
+          "captionKey": "Tap the achievement to reveal the earned badge.",
+          "altKey": "An earned achievement badge displayed from a notification"
+        }
+      ]
+    },
+    {
+      "id": "redBreathTheme",
+      "titleKey": "Red Breath",
+      "summaryKey": "Each tab opens onto a different warm red scene.",
+      "symbolName": "paintpalette.fill",
+      "area": "settings",
+      "pathKey": "Open Settings, then Appearance, then Red Breath.",
+      "media": [
+        {
+          "assetName": "WhatsNew/RedBreathToday",
+          "captionKey": "A ribbon marks the finish line in Today.",
+          "altKey": "Today screen with a red ribbon behind the condition card"
+        },
+        {
+          "assetName": "WhatsNew/RedBreathActivity",
+          "captionKey": "Activity shows a barbell plate scene.",
+          "altKey": "Activity screen with red barbell plates behind the content"
+        }
+      ],
+      "videoResource": "redBreath",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true
+    },
+    {
+      "id": "maritimeThemes",
+      "titleKey": "Two maritime themes",
+      "summaryKey": "Choose Crimson Wake or The Quiet Hand for a different scene across your tabs, with matching looks for Apple Watch and widgets.",
+      "symbolName": "water.waves",
+      "area": "settings",
+      "pathKey": "Open Settings, then Appearance, and select Crimson Wake or The Quiet Hand.",
+      "platformKey": "iPhone · iPad · Apple Watch",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/CrimsonWake",
+          "captionKey": "Preview how Crimson Wake looks in Today.",
+          "altKey": "Today with Crimson Wake's red maritime artwork"
+        },
+        {
+          "assetName": "WhatsNew/QuietHand",
+          "captionKey": "Switch to The Quiet Hand to see its scene.",
+          "altKey": "Today with The Quiet Hand's maritime artwork"
+        }
+      ]
+    },
+    {
+      "id": "recentScreenUpdates",
+      "titleKey": "Clearer details and visual release notes",
+      "summaryKey": "Today, workout, sleep, and habit views make records and missing data easier to find. News includes real app images you can open for a closer look.",
+      "symbolName": "rectangle.on.rectangle",
+      "area": "settings",
+      "pathKey": "Use the tabs to open record details. To see release notes, open Notifications from Today, then News.",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/SleepRecordGap",
+          "captionKey": "Sleep detail marks when records are missing.",
+          "altKey": "Sleep detail indicating missing data in part of the record"
+        },
+        {
+          "assetName": "WhatsNew/NewsVisuals",
+          "captionKey": "Open a feature's photo to inspect the screen.",
+          "altKey": "Earlier What's New detail showing a feature screenshot and its instructions"
+        }
+      ]
+    },
+    {
+      "id": "conditionScore",
+      "titleKey": "Condition Score",
+      "summaryKey": "Check your HRV and resting heart rate to see how ready your body is each day.",
+      "symbolName": "heart.text.square.fill",
+      "area": "today",
+      "pathKey": "Open the condition card in Today.",
+      "media": [
+        {
+          "assetName": "WhatsNew/ConditionScoreDetail",
+          "captionKey": "See the score alongside HRV and resting heart rate.",
+          "altKey": "Condition detail showing the current score, HRV, and resting heart rate"
+        }
+      ],
+      "platformKey": "iPhone · iPad"
+    },
+    {
+      "id": "siriHealthQueries",
+      "titleKey": "Ask Siri About Your Records",
+      "summaryKey": "Ask Siri about last night's sleep or this week's workouts.",
+      "symbolName": "waveform",
+      "area": "today",
+      "pathKey": "Ask Siri on your iPhone, or run a DUNE health query in Shortcuts.",
+      "media": [
+        {
+          "assetName": "WhatsNew/SiriSleep",
+          "captionKey": "Choose a period to see sleep totals.",
+          "altKey": "Sleep query with total time and a breakdown by stage"
+        },
+        {
+          "assetName": "WhatsNew/SiriWorkouts",
+          "captionKey": "Switch to Workout Summary to see distance and time.",
+          "altKey": "Workout query with three records over 30 days"
+        }
+      ],
+      "platformKey": "iPhone"
+    },
+    {
+      "id": "exerciseLogging",
+      "titleKey": "Exercise Logging",
+      "summaryKey": "See your last workout while logging each set.",
+      "symbolName": "dumbbell.fill",
+      "area": "activity",
+      "pathKey": "Open Activity and tap the add button to choose an exercise.",
+      "media": [
+        {
+          "assetName": "WhatsNew/QuickExercise",
+          "captionKey": "Search by name or pick a recent exercise.",
+          "altKey": "Quick Start with a search field and recent exercises"
+        },
+        {
+          "assetName": "WhatsNew/StrengthSet",
+          "captionKey": "Adjust the weight and reps, then complete the set.",
+          "altKey": "Bench press set with weight and repetition controls"
+        }
+      ],
+      "platformKey": "iPhone · iPad"
+    },
+    {
+      "id": "trainingReadiness",
+      "titleKey": "Training Readiness",
+      "summaryKey": "See how your recent sleep and heart rate readings contribute to today’s score.",
+      "symbolName": "figure.strengthtraining.traditional",
+      "area": "activity",
+      "pathKey": "Open the training readiness card in Activity.",
+      "media": [
+        {
+          "assetName": "WhatsNew/ReadinessFactors",
+          "captionKey": "Compare the contributions of sleep and recovery.",
+          "altKey": "Training readiness score of 72 with five contributing factors"
+        }
+      ],
+      "platformKey": "iPhone · iPad"
+    },
+    {
+      "id": "muscleMap",
+      "titleKey": "Muscle Map",
+      "summaryKey": "See which muscle groups are recovered, overloaded, or ready on an interactive body map.",
+      "symbolName": "figure.stand",
+      "area": "activity",
+      "pathKey": "Open the muscle map in Activity.",
+      "media": [
+        {
+          "assetName": "WhatsNew/RecoveryMap",
+          "captionKey": "Use the color scale to compare muscle groups.",
+          "altKey": "Front and back muscle maps with a recovery scale"
+        }
+      ],
+      "platformKey": "iPhone · iPad"
+    },
+    {
+      "id": "personalRecordsRevamp",
+      "titleKey": "Personal Records",
+      "summaryKey": "Compare your best performance with earlier workouts.",
+      "symbolName": "trophy.fill",
+      "area": "activity",
+      "pathKey": "Open Personal Records in Activity.",
+      "media": [
+        {
+          "assetName": "WhatsNew/RunningBest",
+          "captionKey": "Select a period to follow your pace over time.",
+          "altKey": "Fastest running pace above a six-month history chart"
+        }
+      ],
+      "platformKey": "iPhone · iPad"
+    },
+    {
+      "id": "cardioRouteSharing",
+      "titleKey": "Outdoor Workout Routes",
+      "summaryKey": "When you share a route poster with location enabled, the first and last 300 m stay hidden.",
+      "symbolName": "map",
+      "area": "activity",
+      "pathKey": "In Activity, open an outdoor run with a route and tap Share.",
+      "media": [
+        {
+          "assetName": "WhatsNew/OutdoorRouteDetail",
+          "captionKey": "Review the saved route on a map.",
+          "altKey": "Outdoor workout detail with a recorded route map"
+        },
+        {
+          "assetName": "WhatsNew/RoutePrivacy",
+          "captionKey": "Choose Route Poster and check Share Location before previewing.",
+          "altKey": "Route poster settings with location on and heart rate off"
+        }
+      ],
+      "platformKey": "iPhone · iPad"
+    },
+    {
+      "id": "advancedSleepAnalysis",
+      "titleKey": "Sleep over the week",
+      "summaryKey": "Compare the last seven nights with your usual sleep range.",
+      "symbolName": "moon.stars.fill",
+      "area": "wellness",
+      "pathKey": "Open Sleep in Wellness to review your records.",
+      "media": [
+        {
+          "assetName": "WhatsNew/SleepWeek",
+          "captionKey": "Choose a day to see how long you slept.",
+          "altKey": "Seven-day sleep chart and personal range"
+        },
+        {
+          "assetName": "WhatsNew/SleepMissing",
+          "captionKey": "Blank days have no readings.",
+          "altKey": "Selected Wednesday with no sleep reading"
+        }
+      ],
+      "platformKey": "iPhone · iPad"
+    },
+    {
+      "id": "sleepDebt",
+      "titleKey": "Sleep Debt",
+      "summaryKey": "Spot your weekly sleep debt and compare recent rest against your baseline.",
+      "symbolName": "moon.zzz.fill",
+      "area": "today",
+      "pathKey": "Open Sleep in Wellness to review your records.",
+      "media": [
+        {
+          "assetName": "WhatsNew/DebtGauge",
+          "captionKey": "Tap the info button next to Sleep Debt.",
+          "altKey": "Sleep debt gauge showing a three-hour deficit"
+        },
+        {
+          "assetName": "WhatsNew/DebtGuide",
+          "captionKey": "Check how your baseline is calculated.",
+          "altKey": "Sleep debt explanation with baseline and severity levels"
+        }
+      ],
+      "platformKey": "iPhone · iPad"
+    },
+    {
+      "id": "postureAssessment",
+      "titleKey": "Posture Analysis",
+      "summaryKey": "See shoulder and hip alignment in your photos and compare past results.",
+      "symbolName": "figure.stand.line.dotted.figure.stand",
+      "area": "wellness",
+      "pathKey": "Open Wellness and choose Posture Assessment.",
+      "media": [
+        {
+          "assetName": "WhatsNew/PostureResults",
+          "captionKey": "Review the front and side assessments.",
+          "altKey": "Sample posture score and alignment measurements"
+        },
+        {
+          "assetName": "WhatsNew/PostureHistory",
+          "captionKey": "Compare scores across saved assessments.",
+          "altKey": "Posture history with two assessments"
+        }
+      ],
+      "platformKey": "iPhone · iPad"
+    },
+    {
+      "id": "habits",
+      "titleKey": "My Habits",
+      "summaryKey": "Track daily habits and compare your progress week by week.",
+      "symbolName": "checklist.checked",
+      "area": "life",
+      "pathKey": "Open Life to view or manage your habits.",
+      "media": [
+        {
+          "assetName": "WhatsNew/HabitCreate",
+          "captionKey": "Give your habit a name and an icon.",
+          "altKey": "New habit form with name field and icon choices"
+        },
+        {
+          "assetName": "WhatsNew/HabitWeekly",
+          "captionKey": "Check your completion rate in the weekly report.",
+          "altKey": "Weekly completion rates by habit"
+        }
+      ],
+      "platformKey": "iPhone · iPad"
+    },
+    {
+      "id": "watchWorkoutLiveActivity",
+      "titleKey": "Watch Workouts on the Lock Screen",
+      "summaryKey": "Start a workout on Apple Watch and check elapsed time or heart rate on your iPhone Lock Screen.",
+      "symbolName": "applewatch",
+      "area": "watch",
+      "pathKey": "Start a workout in DUNE on Apple Watch and check the paired iPhone Lock Screen.",
+      "media": [
+        {
+          "assetName": "WhatsNew/LiveRun",
+          "captionKey": "Check your time and distance without unlocking iPhone.",
+          "altKey": "Outdoor run Live Activity showing time, heart rate, calories and distance"
+        }
+      ],
+      "platformKey": "Apple Watch · iPhone"
+    },
+    {
+      "id": "encryptedRecordBackup",
+      "titleKey": "Encrypted Backup File",
+      "summaryKey": "Save a copy of your DUNE records and keep the recovery key separately.",
+      "symbolName": "lock.document",
+      "area": "settings",
+      "pathKey": "Open Settings, then Data & Privacy, then Encrypted Backup File.",
+      "media": [
+        {
+          "assetName": "WhatsNew/BackupOptions",
+          "captionKey": "Choose where to save your backup.",
+          "altKey": "Options to export or restore an encrypted backup"
+        },
+        {
+          "assetName": "WhatsNew/BackupKey",
+          "captionKey": "Keep the recovery key separate from the file.",
+          "altKey": "Recovery key storage screen with the key hidden"
+        }
+      ],
+      "platformKey": "iPhone · iPad"
+    },
+    {
+      "id": "artistThemes",
+      "titleKey": "Artist Themes",
+      "summaryKey": "Preview colors and artwork before choosing a theme.",
+      "symbolName": "paintpalette",
+      "area": "settings",
+      "pathKey": "Open Settings and choose a theme under Appearance.",
+      "media": [
+        {
+          "assetName": "WhatsNew/OceanPreview",
+          "captionKey": "Preview the theme in light or dark mode.",
+          "altKey": "Ocean Cool preview in dark mode"
+        },
+        {
+          "assetName": "WhatsNew/OceanToday",
+          "captionKey": "Return to Today to see your theme.",
+          "altKey": "Today with an ocean wave behind the condition score"
+        }
+      ],
+      "platformKey": "iPhone · iPad"
+    }
+  ]
+}

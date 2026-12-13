@@ -1,0 +1,189 @@
+{
+  "version": "1.1.0",
+  "build": "1",
+  "runtime": "iOS 27.2",
+  "captures": [
+    {
+      "file": "phone-S06.png",
+      "device": "iPhone 18 Pro",
+      "screen": "S06",
+      "title": "하루 에너지 잔량 상세",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.13_23-12-18-+0900.xcresult",
+        "attachment": "screen-0-1206x2622-S06 public release feature_0_0EFFE6C1-F0EC-490D-ADB8-4BFFDAEC044C.png",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "sourceRevision": "47334a8232c8baed55b6137cd887c7256d7e5d8f"
+      },
+      "sha256": "febb6f7387fa45777a781c6ba74f71f14f5d9f8109047e27fc9efc47bd5d7a5a"
+    },
+    {
+      "file": "phone-S05.png",
+      "device": "iPhone 18 Pro",
+      "screen": "S05",
+      "title": "대표 카드와 최근 변경 목록",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.13_23-12-18-+0900.xcresult",
+        "attachment": "screen-0-1206x2622-S05 public release_0_BF4842C7-CB41-4FBD-B0E8-F078E1672E31.png",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "sourceRevision": "47334a8232c8baed55b6137cd887c7256d7e5d8f"
+      },
+      "sha256": "a351f9a58cad053dfc7a323dd0626b9aabacf0f3267e77bcbeb0ea9c56c31248"
+    },
+    {
+      "file": "phone-T11.png",
+      "device": "iPhone 18 Pro",
+      "screen": "T11",
+      "title": "알림함의 1.1.0 새 소식",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.13_23-12-18-+0900.xcresult",
+        "attachment": "screen-0-1206x2622-T11 current release in News_0_E2B43380-5722-41D9-B1E1-AA6901F9CA70.png",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "sourceRevision": "47334a8232c8baed55b6137cd887c7256d7e5d8f"
+      },
+      "sha256": "e62c8d1bd788ec04ffb8e44ea83fca836d7fb06c955ba6adc4a78c71bb81af02"
+    },
+    {
+      "file": "phone-S06-max.png",
+      "device": "iPhone 18 Pro",
+      "screen": "S06",
+      "title": "최대 글씨의 에너지 요약",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.13_23-17-54-+0900.xcresult",
+        "attachment": "screen-0-1206x2622-S06 MAX readable summary_0_C8834813-ED1A-44F1-AA7F-DCFC1ACB8120.png",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListAndDetailAtMaximumAccessibilitySize()",
+        "sourceRevision": "8acaa2e91a0ff48d4a521be0ce99bd9ed5108fa1"
+      },
+      "sha256": "40bbcf7201aa08b4aa137b0b6b151177eccd4531c987b55390a4df5f5fbcd601"
+    },
+    {
+      "file": "phone-S05-max.png",
+      "device": "iPhone 18 Pro",
+      "screen": "S05",
+      "title": "최대 글씨의 1.1.0 버전 헤더",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.13_23-17-54-+0900.xcresult",
+        "attachment": "screen-0-1206x2622-S05 MAX version header_0_7F6C1100-4C03-4726-9BEA-8A3AFBCF7D0D.png",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListAndDetailAtMaximumAccessibilitySize()",
+        "sourceRevision": "8acaa2e91a0ff48d4a521be0ce99bd9ed5108fa1"
+      },
+      "sha256": "b3ba30468afb972bc8bae3dc495542384bc028fad34a005c37c826796a1cbd72"
+    },
+    {
+      "file": "ipad-S06.png",
+      "device": "iPad Pro 13형 (M5)",
+      "screen": "S06",
+      "title": "하루 에너지 잔량 상세",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.13_23-19-48-+0900.xcresult",
+        "attachment": "screen-0-2064x2752-S06 public release feature_0_1DD22FA8-B717-4664-B07F-0F5A6B0192C3.png",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "sourceRevision": "8acaa2e91a0ff48d4a521be0ce99bd9ed5108fa1"
+      },
+      "sha256": "767f70991e98144d68e444854df40c0fb5166ecd91ee44ab606a86cc2c004d26"
+    },
+    {
+      "file": "ipad-S05.png",
+      "device": "iPad Pro 13형 (M5)",
+      "screen": "S05",
+      "title": "대표 카드와 최근 변경 목록",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.13_23-19-48-+0900.xcresult",
+        "attachment": "screen-0-2064x2752-S05 public release_0_9012BA48-72F0-4268-BDFE-BA6AA8C433C9.png",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "sourceRevision": "8acaa2e91a0ff48d4a521be0ce99bd9ed5108fa1"
+      },
+      "sha256": "b8d4e18ab34ba0012babef5ef38f9a1e9ec2dbfa90157049ec0a0bfd9b2debcc"
+    },
+    {
+      "file": "ipad-T11.png",
+      "device": "iPad Pro 13형 (M5)",
+      "screen": "T11",
+      "title": "알림함의 1.1.0 새 소식",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.13_23-19-48-+0900.xcresult",
+        "attachment": "screen-0-2064x2752-T11 current release in News_0_5D4672A3-90C2-422B-87BE-7B3768CDE18A.png",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "sourceRevision": "8acaa2e91a0ff48d4a521be0ce99bd9ed5108fa1"
+      },
+      "sha256": "6d52101b68f1482ab2368e69893078eb460a040c9345f4d88f8f4f9cfc830caa"
+    },
+    {
+      "file": "duo-folded-T11.png",
+      "device": "Duo 접힘",
+      "screen": "T11",
+      "title": "알림함의 1.1.0 새 소식",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.13_23-21-50-+0900.xcresult",
+        "checkpoint": "FOLD:closed T11 current release in News",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListOpensFeatureAndReturns",
+        "activeDisplayID": 1
+      },
+      "sha256": "f9df49040a44372cfdf0c1bab16895c2480d287e2de7a8a2ad00c8f035141e8b"
+    },
+    {
+      "file": "duo-folded-S05.png",
+      "device": "Duo 접힘",
+      "screen": "S05",
+      "title": "대표 카드와 최근 변경 목록",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.13_23-21-50-+0900.xcresult",
+        "checkpoint": "FOLD:closed S05 release list",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListOpensFeatureAndReturns",
+        "activeDisplayID": 1
+      },
+      "sha256": "670f83d036a0d4fd714b9a9609e8282f7c267c777938a5976769578d943b28ce"
+    },
+    {
+      "file": "duo-open-S05.png",
+      "device": "Duo 펼침",
+      "screen": "S05",
+      "title": "대표 카드와 최근 변경 목록",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.13_23-21-50-+0900.xcresult",
+        "checkpoint": "FOLD:openFlat S05 release list",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListOpensFeatureAndReturns",
+        "activeDisplayID": 3
+      },
+      "sha256": "1697b9fdf42e7c10d37da48db94ebbbed420a6f705d15538c48e83e3e223f22f"
+    },
+    {
+      "file": "duo-open-S06.png",
+      "device": "Duo 펼침",
+      "screen": "S06",
+      "title": "하루 에너지 잔량 상세",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.13_23-21-50-+0900.xcresult",
+        "checkpoint": "S06 manual feature detail",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListOpensFeatureAndReturns"
+      },
+      "sha256": "7a2273f59db3adc73b11ac073b0b65e66033c6a63d0e013e0cd04190f64b0b91"
+    },
+    {
+      "file": "duo-folded-S06.png",
+      "device": "Duo 접힘",
+      "screen": "S06",
+      "title": "하루 에너지 잔량 상세",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.13_23-21-50-+0900.xcresult",
+        "checkpoint": "FOLD:closed S06 feature detail",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListOpensFeatureAndReturns",
+        "activeDisplayID": 1
+      },
+      "sha256": "2ae292ea4b68f3b1c6d91ce9af512981a781f330b1e1231dedec6da47cfb78db"
+    },
+    {
+      "file": "duo-open-T11-read.png",
+      "device": "Duo 펼침",
+      "screen": "T11",
+      "title": "상세에서 돌아온 뒤의 새 소식",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.13_23-21-50-+0900.xcresult",
+        "checkpoint": "FOLD:openFlat T11 current release after Back",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListOpensFeatureAndReturns",
+        "activeDisplayID": 3
+      },
+      "sha256": "f29d24a4f806268732ff062736223fc9a9bff6e9e0df736b1697b27305621609"
+    }
+  ],
+  "sourceRevision": "8acaa2e91a0ff48d4a521be0ce99bd9ed5108fa1"
+}
