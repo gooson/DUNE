@@ -167,13 +167,11 @@ struct VitalSourceQueryService: Sendable {
         let limitedStart = await manager.limitedReadStartDate(for: sleepType)
         if let firstWindow = SleepQueryService.sleepQueryWindow(for: firstDay, calendar: calendar),
            limitedStart.map({ $0 < firstWindow.start }) ?? true {
-            let asleep: [HKCategoryValueSleepAnalysis] = [.asleepUnspecified, .asleepCore, .asleepDeep, .asleepREM]
-            let olderPredicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
-                HKQuery.predicateForSamples(withStart: limitedStart, end: firstWindow.start, options: []),
-                NSPredicate(format: "%K IN %@", HKPredicateKeyPathCategoryValue, asleep.map(\.rawValue))
-            ])
             let olderQuery = HKSampleQueryDescriptor(
-                predicates: [.categorySample(type: sleepType, predicate: olderPredicate)],
+                predicates: [.categorySample(
+                    type: sleepType,
+                    predicate: Self.historicalSleepPredicate(start: limitedStart, end: firstWindow.start)
+                )],
                 sortDescriptors: [SortDescriptor(\.startDate, order: .reverse)],
                 limit: 1
             )
@@ -192,6 +190,14 @@ struct VitalSourceQueryService: Sendable {
             }
         }
         return days
+    }
+
+    static func historicalSleepPredicate(start: Date?, end: Date) -> NSPredicate {
+        NSCompoundPredicate(andPredicateWithSubpredicates: [
+            HKQuery.predicateForSamples(withStart: start, end: end, options: []),
+            // HealthKit raises an Objective-C exception for an IN comparison on category values.
+            HKCategoryValueSleepAnalysis.predicateForSamples(equalTo: HKCategoryValueSleepAnalysis.allAsleepValues)
+        ])
     }
 
     static func precedesAsLatestMeasurement(_ lhs: QuantityCandidate, _ rhs: QuantityCandidate) -> Bool {
