@@ -1,5 +1,37 @@
 @preconcurrency import XCTest
 
+@MainActor
+final class WellnessFirstLaunchSmokeTests: XCTestCase {
+    func testWellnessOpensBeforeAppleHealthConnection() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        // Use the real permission and HealthKit read paths with an empty app store.
+        app.launchArguments = [
+            "--healthkit-permission-uitest", "--ui-reset",
+            "--ui-test-style", "dark", "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR",
+            // Treat iCloud setup as complete without writing to an account's sync preferences.
+            "-hasShownCloudSyncConsent", "YES", "-isCloudSyncEnabled", "NO",
+            "-hasRequestedNotificationAuthorization", "YES"
+        ]
+        app.launch()
+
+        app.navigateToTab("Activity")
+        XCTAssertTrue(app.buttons["health-data-connect"].firstMatch.waitForExistence(timeout: 10))
+        app.navigateToTab("Life")
+        XCTAssertTrue(app.navigationBars["Life"].waitForExistence(timeout: 5))
+        app.navigateToTab("Wellness")
+
+        XCTAssertTrue(app.navigationBars["Wellness"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["wellness-record-coverage-link"].firstMatch.waitForExistence(timeout: 10))
+        XCTAssertEqual(app.state, .runningForeground)
+
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "Wellness before Apple Health connection"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+    }
+}
+
 /// Smoke tests for the Wellness tab.
 /// Verifies key UI elements exist and the screen renders without crashing.
 @MainActor

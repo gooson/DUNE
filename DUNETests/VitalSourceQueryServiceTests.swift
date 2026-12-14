@@ -63,6 +63,30 @@ struct VitalSourceQueryServiceTests {
         #expect(overlapping.first?.1 == oneHour)
     }
 
+    @Test("HealthKit accepts the historical sleep predicate and matches only asleep stages before the cutoff")
+    func historicalSleepPredicateIsAccepted() {
+        let cutoff = Date(timeIntervalSince1970: 1_798_000_000)
+        let predicate = VitalSourceQueryService.historicalSleepPredicate(start: nil, end: cutoff)
+        let sleepType = HKCategoryType(.sleepAnalysis)
+        let descriptor = HKQueryDescriptor(sampleType: sleepType, predicate: predicate)
+        #expect(descriptor.sampleType == sleepType)
+
+        func matches(_ stage: HKCategoryValueSleepAnalysis, start: Date) -> Bool {
+            predicate.evaluate(with: [
+                HKPredicateKeyPathCategoryValue: stage.rawValue,
+                "startDate": start
+            ])
+        }
+
+        let earlier = cutoff.addingTimeInterval(-3_600)
+        for stage: HKCategoryValueSleepAnalysis in [.asleepUnspecified, .asleepCore, .asleepDeep, .asleepREM] {
+            #expect(matches(stage, start: earlier))
+        }
+        #expect(!matches(.awake, start: earlier))
+        #expect(!matches(.inBed, start: earlier))
+        #expect(!matches(.asleepCore, start: cutoff))
+    }
+
     @Test("Historical late-wake stages remain on one complete wake day")
     func historicalLateWakeDay() throws {
         var calendar = Calendar(identifier: .gregorian)
