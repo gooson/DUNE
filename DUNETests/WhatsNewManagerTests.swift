@@ -44,7 +44,8 @@ struct WhatsNewManagerTests {
         #expect(current == manager.latestRelease)
         #expect(manager.currentRelease(for: "1.1") == current)
         #expect(manager.currentRelease(for: "1.0.2") == nil)
-        #expect(manager.currentRelease(for: "1.1.1") == nil)
+        #expect(manager.currentRelease(for: "1.1.1") == current)
+        #expect(manager.currentRelease(for: "1.1.2") == nil)
         #expect(manager.currentRelease(for: "1..0") == nil)
     }
 

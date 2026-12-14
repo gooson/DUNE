@@ -7,11 +7,13 @@ final class WhatsNewManager: Sendable {
     static let shared = WhatsNewManager()
 
     private let releases: [WhatsNewReleaseData]
+    private let versionAliases: [String: String]
 
     init(bundle: Bundle = .main) {
         guard let catalogURL = bundle.url(forResource: "catalog", withExtension: "json") else {
             AppLogger.data.error("[WhatsNew] catalog.json not found in bundle")
             releases = []
+            versionAliases = [:]
             return
         }
 
@@ -23,6 +25,7 @@ final class WhatsNewManager: Sendable {
         } catch {
             AppLogger.data.error("[WhatsNew] Failed to decode catalog.json: \(error)")
             releases = []
+            versionAliases = [:]
             return
         }
 
@@ -51,11 +54,13 @@ final class WhatsNewManager: Sendable {
         }
 
         releases = loaded
+        versionAliases = catalogIndex.versionAliases ?? [:]
     }
 
     /// Test-only initializer with pre-built releases.
     init(releases: [WhatsNewReleaseData]) {
         self.releases = releases
+        versionAliases = [:]
     }
 
     func currentAppVersion(bundle: Bundle = .main) -> String {
@@ -80,5 +85,6 @@ final class WhatsNewManager: Sendable {
     func currentRelease(for version: String) -> WhatsNewReleaseData? {
         releases.first { $0.version == version }
             ?? releases.first { expandedVersion($0.version) == expandedVersion(version) }
+            ?? versionAliases[version].flatMap { alias in releases.first { $0.version == alias } }
     }
 }
