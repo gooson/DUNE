@@ -5,7 +5,7 @@ import SwiftUI
 struct CarouselRoutineCardView: View {
     let name: String
     let entries: [TemplateEntry]
-    let showsStartButton: Bool
+    let compact: Bool
 
     @Environment(\.appTheme) private var theme
     @Environment(WatchConnectivityManager.self) private var connectivity
@@ -19,59 +19,53 @@ struct CarouselRoutineCardView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+        VStack(alignment: .leading, spacing: compact ? DS.Spacing.xxs : DS.Spacing.sm) {
             Text("ROUTINE")
-                .font(DS.Typography.metricLabel)
+                .font(compact ? .caption2 : DS.Typography.metricLabel)
                 .foregroundStyle(theme.accentColor)
 
-            VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                HStack(spacing: DS.Spacing.md) {
+            VStack(alignment: .leading, spacing: compact ? DS.Spacing.xxs : DS.Spacing.sm) {
+                HStack(spacing: compact ? DS.Spacing.sm : DS.Spacing.md) {
                     if let first = entries.first {
                         WorkoutExerciseIcon(
                             exerciseID: first.exerciseDefinitionID,
                             name: first.exerciseName,
                             inputType: connectivity.exerciseInfo(for: first.exerciseDefinitionID)?.inputType ?? first.inputTypeRaw,
                             equipment: first.equipment,
-                            size: 32
+                            size: compact ? 24 : 32
                         )
-                        .padding(DS.Spacing.xs)
+                        .padding(compact ? DS.Spacing.xxs : DS.Spacing.xs)
                         .background(.quaternary, in: RoundedRectangle(cornerRadius: DS.Radius.sm))
                     }
                     Text(name)
-                        .font(DS.Typography.exerciseName)
+                        .font(compact ? .subheadline.weight(.semibold) : DS.Typography.exerciseName)
                         .lineLimit(2)
                         .minimumScaleFactor(0.85)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
 
                 Text(metaLabel)
-                    .font(DS.Typography.metricLabel)
+                    .font(compact ? .caption2 : DS.Typography.metricLabel)
                     .foregroundStyle(.secondary)
-                    .lineLimit(2)
+                    .lineLimit(compact ? 1 : 2)
+                    .minimumScaleFactor(compact ? 0.8 : 1)
 
                 if let first = entries.first {
                     Divider()
                     Text(first.exerciseName)
-                        .font(DS.Typography.tileSubtitle)
+                        .font(compact ? .footnote : DS.Typography.tileSubtitle)
                         .lineLimit(1)
                         .foregroundStyle(.secondary)
                 }
             }
-            .padding(DS.Spacing.md)
+            .padding(.horizontal, compact ? DS.Spacing.sm : DS.Spacing.md)
+            .padding(.vertical, compact ? DS.Spacing.xxs : DS.Spacing.sm)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(.thinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.lg))
 
-            Label("Start", systemImage: "play.fill")
-                .font(DS.Typography.tileSubtitle)
-                .frame(maxWidth: .infinity, minHeight: 44)
-                .foregroundStyle(theme.accentColor)
-                .background(theme.accentColor.opacity(DS.Opacity.border), in: Capsule())
-                .opacity(showsStartButton ? 1 : 0)
-                .accessibilityHidden(!showsStartButton)
-                .animation(.easeOut(duration: 0.2), value: showsStartButton)
         }
-        .padding(.horizontal, DS.Spacing.lg)
-        .padding(.vertical, DS.Spacing.xs)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
     }
 }

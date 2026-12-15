@@ -23,6 +23,27 @@ struct WatchExerciseHelpersTests {
         #expect(result.inputTypeRaw == "setsReps")
         #expect(result.defaultSets == old.defaultSets)
     }
+    @Test("Single stair exercise uses floors for both home start and preview")
+    func cardioStartResolvesOfflineStairMachine() {
+        var stairs = entry(exerciseID: "stair-climber", name: "Stair Climber")
+        stairs.inputTypeRaw = "duration"
+        let configuration = WatchCardioStartConfiguration(entries: [stairs], exercise: nil)
+        #expect(configuration?.activityType == .stairClimbing)
+        #expect(configuration?.secondaryUnit == .floors)
+    }
+
+    @Test("A cardio start follows live metadata and keeps strength routines on the strength route")
+    func cardioStartUsesCurrentProfileAndRequiresOneEntry() {
+        let row = entry(exerciseID: "rowing", name: "Rowing")
+        let synced = exercise(id: "rowing", inputType: "duration", cardioSecondaryUnit: CardioSecondaryUnit.timeOnly.rawValue)
+        let configuration = WatchCardioStartConfiguration(entries: [row], exercise: synced)
+        #expect(configuration?.activityType == .rowing)
+        #expect(configuration?.secondaryUnit == .timeOnly)
+        #expect(configuration?.supportsOutdoor == false)
+        #expect(WatchCardioStartConfiguration(entries: [row, entry()], exercise: synced) == nil)
+        #expect(WatchCardioStartConfiguration(entries: [entry(exerciseID: "walking-lunge", name: "Walking Lunge")], exercise: nil) == nil)
+    }
+
     private func exercise(
         id: String,
         name: String = "Bench Press",

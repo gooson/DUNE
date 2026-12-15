@@ -24,7 +24,7 @@ struct WorkoutManagerMachineLevelTests {
         let last = try #require(CardioMachineLevelChange(elapsedSeconds: 60, level: 8))
 
         func recalledLevel() throws -> Int? {
-            try WorkoutPreviewView.lastStairClimberLevel(in: ModelContext(container))
+            try lastWatchStairClimberLevel(in: ModelContext(container))
         }
         #expect(try recalledLevel() == nil)
         let libraryRecord = ExerciseRecord(date: yesterday.addingTimeInterval(-86_400), exerciseType: "stair-climber",

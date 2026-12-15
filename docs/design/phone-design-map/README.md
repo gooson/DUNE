@@ -101,6 +101,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 2026-12-16 [신체 나이 Beta 계산 근거 실제 화면 47장](actual/wellness-body-age-evidence-2026-12-16/index.html)을 등록했다. 일반 iPhone에서 정상·부분 산출·기록 부족·조회 실패를 확인했다. iPad와 Duo 접힘·펼침에서는 정상·부분 산출의 H01·H15 및 계산 시트를 확인했다. Duo는 테스트 전후의 활성 외부 LCD와 내부 LCD-1 및 원본 픽셀을 대조했다. 기기별 결과와 합성 데이터 캡처 출처는 [촬영 정보](actual/wellness-body-age-evidence-2026-12-16/captures.json)에 있다.
 
+2026-12-16 [Watch 운동 홈과 섭취 기록](actual/watch-home-intake-2026-12-16/index.html)을 새 앱에서 캡처했다. 40mm H01은 붉은 호흡 테마에서 루틴, 상단 섭취 아이콘과 시작 버튼을 확인했다. 46mm는 H01–H03, C10, H06·H07, S18의 캡처와 자동 테스트 출처를 남겼다. 40mm의 H02–H03과 H06·H07은 이번 캡처에 포함되지 않았다.
+
 2026-12-13 [커피 한 잔 기록하기](actual/coffee-intake-2026-12-13/index.html)는 H06·H07과 L14·L15의 커피 조절, 수분 합산과 내역 탐색 화면을 담았다. 원본 PNG와 테스트 출처는 해당 폴더의 manifest.json에서 확인한다.
 
 2026-12-13 [Today 에너지 추정 실제 화면](actual/today-energy-estimate-2026-12-13/index.html)을 등록했다. T03·T28에서 계산값과 수면 기록 부족을 iPhone·iPad·Duo 접힘·펼침으로 확인했다. iPhone에서 운동 기록 조회 실패와 T21 과거 날짜를 확인했다. 앱 운동이 있는 정상 Today에서는 57%가 보인다. Duo는 실행 전후 접힘의 LCD와 펼침의 LCD-1을 확인했다.

@@ -179,7 +179,7 @@ struct RestTimerView: View {
             if canExtend {
                 adjustTime(.extend)
             } else {
-                isAdjustingTime = true
+                openRestAdjustment()
             }
         } label: {
             VStack(spacing: 0) {
@@ -202,12 +202,12 @@ struct RestTimerView: View {
             .frame(minWidth: 46, maxWidth: .infinity, minHeight: 44)
             .contentShape(Rectangle())
         }
-        .buttonStyle(RestAdjustmentButtonStyle { isAdjustingTime = true })
+        .buttonStyle(RestAdjustmentButtonStyle(onLongPress: openRestAdjustment))
         .background(.quaternary, in: RoundedRectangle(cornerRadius: DS.Radius.md))
         .accessibilityLabel(canExtend ? Text("Increase Rest by 30 Seconds") : Text("Adjust Rest Time"))
         .accessibilityActions {
             if canExtend {
-                Button("Adjust Rest Time") { isAdjustingTime = true }
+                Button("Adjust Rest Time", action: openRestAdjustment)
             }
         }
         .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.restTimerAddTimeButton)
@@ -485,6 +485,13 @@ struct RestTimerView: View {
     private func adjustTime(_ adjustment: WatchRestCountdown.Adjustment) {
         guard !didFinish, workoutManager.isActive,
               countdown?.adjust(adjustment, at: .now) == true else { return }
+        WKInterfaceDevice.current().play(.click)
+    }
+
+    private func openRestAdjustment() {
+        guard !isAdjustingTime, !didFinish, workoutManager.isActive,
+              let countdown, countdown.remaining(at: .now) > 0 else { return }
+        isAdjustingTime = true
         WKInterfaceDevice.current().play(.click)
     }
 

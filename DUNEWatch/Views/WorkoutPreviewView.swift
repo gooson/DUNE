@@ -41,8 +41,8 @@ struct WorkoutPreviewView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            if let cardioType = resolvedCardioType {
-                cardioStartContent(activityType: cardioType)
+            if let cardioConfiguration {
+                cardioStartContent(configuration: cardioConfiguration)
             } else {
                 strengthStartContent
             }
@@ -52,7 +52,7 @@ struct WorkoutPreviewView: View {
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.workoutPreviewScreen)
         .toolbar {
-            if resolvedCardioType == nil && reorderedEntries.count > 1 {
+            if cardioConfiguration == nil && reorderedEntries.count > 1 {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         isReordering.toggle()
@@ -70,47 +70,18 @@ struct WorkoutPreviewView: View {
 
     // MARK: - Cardio Type Resolution
 
-    /// Returns the WorkoutActivityType if this is a single-exercise cardio workout.
-    /// Uses Domain-level `resolveCardioActivity` with inputType guard to avoid
-    /// false positives such as `walking-lunge` being interpreted as walking cardio.
-    private var resolvedCardioType: WorkoutActivityType? {
-        guard snapshot.entries.count == 1 else { return nil }
-        let entry = snapshot.entries[0]
-        let inputType = resolvedInputType(for: entry)
-        return WorkoutActivityType.resolveCardioActivity(
-            from: entry.exerciseDefinitionID,
-            name: entry.exerciseName,
-            inputTypeRaw: inputType
+    private var cardioConfiguration: WatchCardioStartConfiguration? {
+        WatchCardioStartConfiguration(
+            entries: snapshot.entries,
+            exercise: snapshot.entries.first.flatMap { connectivity.exerciseInfo(for: $0.exerciseDefinitionID) }
         )
-    }
-
-    private var resolvedCardioSecondaryUnit: CardioSecondaryUnit? {
-        guard snapshot.entries.count == 1 else { return nil }
-        let entry = snapshot.entries[0]
-        guard let rawValue = resolvedCardioSecondaryUnitRaw(for: entry) else {
-            return nil
-        }
-        return CardioSecondaryUnit(rawValue: rawValue)
-    }
-
-    /// Resolves input type from the synced watch library, then falls back to
-    /// persisted template metadata so custom cardio still launches correctly.
-    private func resolvedInputType(for entry: TemplateEntry) -> String? {
-        TemplateExerciseProfile.normalizedInputTypeRaw(
-            connectivity.exerciseInfo(for: entry.exerciseDefinitionID)?.inputType ?? entry.inputTypeRaw
-        )
-    }
-
-    private func resolvedCardioSecondaryUnitRaw(for entry: TemplateEntry) -> String? {
-        connectivity.exerciseInfo(for: entry.exerciseDefinitionID)?.cardioSecondaryUnit
-            ?? entry.cardioSecondaryUnitRaw
     }
 
     // MARK: - Cardio Start
 
-    private func cardioStartContent(activityType: WorkoutActivityType) -> some View {
-        let cardioUnit = resolvedCardioSecondaryUnit ?? fallbackCardioSecondaryUnit(for: activityType)
-        let supportsOutdoor = cardioUnit?.usesDistanceField == true && cardioUnit?.isIndoorOnly != true
+    private func cardioStartContent(configuration: WatchCardioStartConfiguration) -> some View {
+        let activityType = configuration.activityType
+        let cardioUnit = configuration.secondaryUnit
 
         return VStack(spacing: DS.Spacing.sm) {
             ScrollView {
@@ -129,7 +100,7 @@ struct WorkoutPreviewView: View {
                             .onAppear {
                                 guard activityType == .stairClimbing, !didLoadStairClimberLevel else { return }
                                 didLoadStairClimberLevel = true
-                                if let savedLevel = try? Self.lastStairClimberLevel(in: modelContext) {
+                                if let savedLevel = try? lastWatchStairClimberLevel(in: modelContext) {
                                     selectedLevel = savedLevel
                                 }
                             }
@@ -146,7 +117,7 @@ struct WorkoutPreviewView: View {
             cardioActionButtons(
                 activityType: activityType,
                 cardioUnit: cardioUnit,
-                supportsOutdoor: supportsOutdoor
+                supportsOutdoor: configuration.supportsOutdoor
             )
             .padding(.horizontal, DS.Spacing.lg)
             .padding(.bottom, DS.Spacing.xs)
@@ -296,50 +267,7 @@ struct WorkoutPreviewView: View {
         }
     }
 
-    private func fallbackCardioSecondaryUnit(for activityType: WorkoutActivityType) -> CardioSecondaryUnit? {
-        switch activityType {
-        case .swimming, .rowing:
-            return .meters
-        case .stairClimbing, .stairStepper:
-            return .floors
-        case .jumpRope:
-            return .count
-        case .elliptical, .stepTraining, .mixedCardio, .crossTraining, .highIntensityIntervalTraining:
-            return .timeOnly
-        default:
-            return activityType.isDistanceBased ? .km : nil
-        }
-    }
-
     // MARK: - Machine Level Picker
-
-    static func lastStairClimberLevel(in context: ModelContext) throws -> Int? {
-        // Watch saves the activity ID; imported library records can carry the exercise definition ID.
-        let watchID = WorkoutActivityType.stairClimbing.rawValue
-        let libraryID = "stair-climber"
-        let definitionIDs: [String?] = [watchID, libraryID]
-        let legacyNames = [watchID, libraryID, WorkoutActivityType.stairClimbing.typeName]
-        let matchesStairClimber = #Predicate<ExerciseRecord> { record in
-            record.cardioMachineLevelChangesData != nil &&
-            (definitionIDs.contains(record.exerciseDefinitionID) ||
-             (record.exerciseDefinitionID == nil && legacyNames.contains(record.exerciseType)))
-        }
-        var descriptor = FetchDescriptor(
-            predicate: matchesStairClimber,
-            sortBy: [SortDescriptor(\.date, order: .reverse), SortDescriptor(\.createdAt, order: .reverse)]
-        )
-        descriptor.includePendingChanges = false
-        let pageSize = 8
-        descriptor.fetchLimit = pageSize
-        while true {
-            let records = try context.fetch(descriptor)
-            for record in records {
-                if let level = record.cardioMachineLevelChanges.last?.level { return level }
-            }
-            guard records.count == pageSize else { return nil }
-            descriptor.fetchOffset = (descriptor.fetchOffset ?? 0) + pageSize
-        }
-    }
 
     private func machineLevelPicker(range: ClosedRange<Int>) -> some View {
         HStack(spacing: DS.Spacing.sm) {
@@ -414,12 +342,16 @@ struct WorkoutPreviewView: View {
                     }
                     Section {
                         ForEach(Array(reorderedEntries.enumerated()), id: \.element.id) { index, entry in
+                            let resolvedEntry = resolvedWatchEntry(
+                                entry,
+                                exercise: connectivity.exerciseInfo(for: entry.exerciseDefinitionID)
+                            )
                             VStack(spacing: DS.Spacing.xs) {
                                 HStack(spacing: DS.Spacing.sm) {
                                     WorkoutExerciseIcon(
                                         exerciseID: entry.exerciseDefinitionID,
                                         name: entry.exerciseName,
-                                        inputType: resolvedInputType(for: entry),
+                                        inputType: resolvedEntry.inputTypeRaw,
                                         equipment: entry.equipment,
                                         size: 24
                                     )
@@ -432,14 +364,14 @@ struct WorkoutPreviewView: View {
                                             .lineLimit(2)
 
                                         let profile = TemplateExerciseProfile(
-                                            inputTypeRaw: resolvedInputType(for: entry),
-                                            cardioSecondaryUnitRaw: resolvedCardioSecondaryUnitRaw(for: entry)
+                                            inputTypeRaw: resolvedEntry.inputTypeRaw,
+                                            cardioSecondaryUnitRaw: resolvedEntry.cardioSecondaryUnitRaw
                                         )
 
                                         HStack(spacing: DS.Spacing.xs) {
                                             if profile.showsStrengthDefaultsEditor {
                                                 Text("\(entry.defaultSets)\u{00d7}\(entry.defaultReps)")
-                                                if resolvedInputType(for: entry) != ExerciseInputType.roundsBased.rawValue,
+                                                if resolvedEntry.inputTypeRaw != ExerciseInputType.roundsBased.rawValue,
                                                    let kg = entry.defaultWeightKg, kg > 0 {
                                                     Text("\u{00b7} \(kg, specifier: "%.1f")kg")
                                                 }

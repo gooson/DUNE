@@ -1,6 +1,6 @@
 # Life and Watch intake
 
-The approved browser prototype is a simulation with synthetic intake. The app entry points are the Life Quick Journal below its hero (L01) and the idle Watch home above the exercise card (H01). The Life title and device navigation retain the existing theme and tab hierarchy.
+The approved browser prototype is a simulation with synthetic intake. The app entry points are the Life Quick Journal below its hero (L01) and the water-drop button in the idle Watch home toolbar (H01). The Life title and device navigation retain the existing theme and tab hierarchy.
 
 | Surface | Reading order and actions |
 |---|---|
