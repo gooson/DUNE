@@ -169,6 +169,7 @@ struct CarouselHomeView: View {
                 } else {
                     Color.clear
                         .frame(maxWidth: .infinity)
+                        .frame(height: 44)
                         .overlay {
                             homeTitle
                                 .fixedSize()
