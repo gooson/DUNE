@@ -114,23 +114,44 @@ struct CarouselHomeView: View {
     private var compactCard: Bool { narrowDisplay && !dynamicTypeSize.isAccessibilitySize }
 
     var body: some View {
-        VStack(spacing: 0) {
-            homeHeader
-            Group {
-                if cards.isEmpty {
-                    emptyState
-                        .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeRoot)
-                } else {
-                    carousel
-                        .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeRoot)
-                }
+        Group {
+            if cards.isEmpty {
+                emptyState
+                    .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeRoot)
+            } else {
+                carousel
+                    .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeRoot)
             }
         }
-        .padding(.top, DS.Spacing.lg + DS.Spacing.xxs)
-        .ignoresSafeArea(.container, edges: .top)
         .background { WatchWaveBackground() }
-        .navigationTitle("")
-        .toolbarVisibility(.hidden, for: .navigationBar)
+        .overlay(alignment: .topTrailing) {
+            homeHeaderLink(
+                .postureSettings,
+                symbol: "gearshape",
+                label: "Posture Monitoring",
+                identifier: "watch-home-posture-settings"
+            )
+            .padding(.trailing, DS.Spacing.sm)
+        }
+        .navigationTitle("DUNE")
+        .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                homeHeaderLink(
+                    .workoutMenu,
+                    symbol: "calendar.badge.clock",
+                    label: "Workout Menu",
+                    identifier: "watch-workout-menu-open"
+                )
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                homeHeaderLink(
+                    .intake,
+                    symbol: "drop.fill",
+                    label: "Log Intake",
+                    identifier: "watch-intake-open"
+                )
+            }
+        }
         .alert("Workout", isPresented: Binding(
             get: { startError != nil },
             set: { if !$0 { startError = nil } }
@@ -153,58 +174,6 @@ struct CarouselHomeView: View {
         .onChange(of: connectivity.workoutTemplates.count) { _, _ in updateTemplateContentKey() }
         .onChange(of: connectivity.workoutTemplates.map(\.updatedAt)) { _, _ in updateTemplateContentKey() }
         .onChange(of: exerciseLibrarySnapshot) { _, _ in rebuildCards() }
-    }
-
-    private var homeHeader: some View {
-        VStack(spacing: 0) {
-            HStack(spacing: 0) {
-                homeHeaderLink(
-                    .workoutMenu,
-                    symbol: "calendar.badge.clock",
-                    label: "Workout Menu",
-                    identifier: "watch-workout-menu-open"
-                )
-
-                if dynamicTypeSize.isAccessibilitySize {
-                    Spacer(minLength: 0)
-                } else {
-                    Color.clear
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 44)
-                        .overlay {
-                            homeTitle
-                                .fixedSize()
-                                .allowsHitTesting(false)
-                        }
-                }
-
-                homeHeaderLink(
-                    .intake,
-                    symbol: "drop.fill",
-                    label: "Log Intake",
-                    identifier: "watch-intake-open"
-                )
-
-                homeHeaderLink(
-                    .postureSettings,
-                    symbol: "gearshape",
-                    label: "Posture Monitoring",
-                    identifier: "watch-home-posture-settings"
-                )
-            }
-            .padding(.horizontal, narrowDisplay ? 0 : DS.Spacing.sm)
-
-            if dynamicTypeSize.isAccessibilitySize {
-                homeTitle
-            }
-        }
-    }
-
-    private var homeTitle: some View {
-        Text(verbatim: "DUNE")
-            .font(compactCard ? .caption : .headline)
-            .foregroundStyle(.secondary)
-            .accessibilityAddTraits(.isHeader)
     }
 
     private func homeHeaderLink(
