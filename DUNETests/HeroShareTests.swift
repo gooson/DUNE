@@ -70,4 +70,18 @@ struct HeroShareTests {
         let qr = detector.features(in: CIImage(cgImage: cgImage)).compactMap { $0 as? CIQRCodeFeature }
         #expect(qr.map(\.messageString) == [HeroShareRenderer.storeURL])
     }
+
+    @Test("Date and selected theme change the rendered poster")
+    func exportUsesDateAndTheme() throws {
+        let snapshot = HeroShareSnapshot.condition(.init(score: 80, date: day))
+        let locale = Locale(identifier: "en_US")
+        let original = try #require(HeroShareRenderer.render(snapshot, format: .feed, theme: .desertWarm,
+                                                              scheme: .light, showsDate: false, locale: locale)?.pngData())
+        let dated = try #require(HeroShareRenderer.render(snapshot, format: .feed, theme: .desertWarm,
+                                                           scheme: .light, showsDate: true, locale: locale)?.pngData())
+        let ocean = try #require(HeroShareRenderer.render(snapshot, format: .feed, theme: .oceanCool,
+                                                           scheme: .light, showsDate: false, locale: locale)?.pngData())
+        #expect(original != dated)
+        #expect(original != ocean)
+    }
 }

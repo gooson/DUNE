@@ -46,6 +46,12 @@ final class HeroShareUITests: SeededUITestBaseCase {
         XCTAssertTrue(element("hero-share-preview").waitForNonExistence(timeout: 5))
     }
 
+    private func waitForImageValue(_ fragment: String) {
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value CONTAINS %@", fragment),
+                                               object: element("hero-share-image"))
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 10), .completed)
+    }
+
     func testTodayEnergyAndConditionSharePreviews() {
         navigateToDashboard()
         openPreview("energy", root: "today-energy")
@@ -53,8 +59,7 @@ final class HeroShareUITests: SeededUITestBaseCase {
         XCTAssertTrue(story.waitForExistence(timeout: 5))
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("hero-share-format", maxSwipes: 6))
         story.auditTap()
-        XCTAssertTrue(element("hero-share-image").waitForExistence(timeout: 10),
-                      "Story format should render another image")
+        waitForImageValue("Story 9:16")
 
         let date = app.switches["hero-share-date"].firstMatch
         XCTAssertTrue(date.waitForExistence(timeout: 5))
@@ -62,13 +67,15 @@ final class HeroShareUITests: SeededUITestBaseCase {
         let oldDateValue = date.value as? String
         date.auditTap()
         XCTAssertNotEqual(date.value as? String, oldDateValue)
-        XCTAssertTrue(element("hero-share-image").waitForExistence(timeout: 10))
+        let dated = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value MATCHES %@", ".*20[0-9]{2}.*"),
+                                               object: element("hero-share-image"))
+        XCTAssertEqual(XCTWaiter.wait(for: [dated], timeout: 10), .completed)
 
         let dark = app.buttons["Dark appearance"].firstMatch
         XCTAssertTrue(dark.waitForExistence(timeout: 5))
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("hero-share-appearance", maxSwipes: 6))
         dark.auditTap()
-        XCTAssertTrue(element("hero-share-image").waitForExistence(timeout: 10))
+        waitForImageValue("Dark appearance")
 
         let theme = element("hero-share-theme")
         XCTAssertTrue(theme.waitForExistence(timeout: 5))
@@ -77,8 +84,8 @@ final class HeroShareUITests: SeededUITestBaseCase {
         let ocean = app.buttons["Ocean Cool"].firstMatch
         XCTAssertTrue(ocean.waitForExistence(timeout: 5))
         ocean.auditTap()
-        XCTAssertTrue(element("hero-share-image").waitForExistence(timeout: 10))
-        capture("hero-share-energy-story-ocean-dark-no-date")
+        waitForImageValue("Ocean Cool")
+        capture("hero-share-energy-story-ocean-dark-date")
         closePreview()
         openPreview("condition", root: "today-condition")
         closePreview()
@@ -101,6 +108,7 @@ final class HeroShareUITests: SeededUITestBaseCase {
     func testEnergyShareOpensSystemSheetAndCancels() {
         navigateToDashboard()
         openPreview("energy", root: "today-energy")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("hero-share-send", maxSwipes: 6))
         app.buttons["hero-share-send"].firstMatch.auditTap()
 
         let shareSheet = element("ActivityListView")

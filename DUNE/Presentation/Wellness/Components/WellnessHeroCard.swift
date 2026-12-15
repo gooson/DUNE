@@ -19,14 +19,13 @@ struct WellnessHeroCard: View {
             if let score {
                 if isWide {
                     HStack(alignment: .top, spacing: DS.Spacing.xxl) {
-                        scoreLink(score).frame(maxWidth: .infinity, alignment: .leading)
+                        scoreWithShare(score)
                         evidence(score).frame(maxWidth: .infinity, alignment: .leading)
                     }
                 } else {
-                    scoreLink(score)
+                    scoreWithShare(score)
                     evidence(score)
                 }
-                HeroShareButton(snapshot: HeroShareSnapshot.wellness(score), tint: ink)
             } else {
                 Text(verbatim: "WELLNESS")
                     .font(.caption.weight(.semibold))
@@ -76,6 +75,13 @@ struct WellnessHeroCard: View {
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: DS.Radius.xxl))
+    }
+
+    private func scoreWithShare(_ score: WellnessScore) -> some View {
+        HStack(alignment: .top, spacing: DS.Spacing.xs) {
+            scoreLink(score).frame(maxWidth: .infinity, alignment: .leading)
+            HeroShareButton(snapshot: .wellness(score), tint: ink)
+        }
     }
 
     private func scoreLink(_ score: WellnessScore) -> some View {

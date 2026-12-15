@@ -139,4 +139,11 @@ enum HeroShareFormat: String, CaseIterable, Sendable {
     case feed, story
 
     var size: CGSize { CGSize(width: 360, height: self == .feed ? 450 : 640) }
+
+    var label: LocalizedStringResource {
+        switch self {
+        case .feed: "Feed 4:5"
+        case .story: "Story 9:16"
+        }
+    }
 }

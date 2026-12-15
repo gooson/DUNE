@@ -41,6 +41,13 @@ struct HeroSharePreview: View {
         case light, dark
 
         var scheme: ColorScheme { self == .dark ? .dark : .light }
+
+        var label: LocalizedStringResource {
+            switch self {
+            case .light: "Light appearance"
+            case .dark: "Dark appearance"
+            }
+        }
     }
 
     private struct Request: Equatable {
@@ -95,7 +102,7 @@ struct HeroSharePreview: View {
                 .padding(DS.Spacing.lg)
                 .frame(maxWidth: .infinity)
             }
-            .navigationTitle("Image Preview")
+            .navigationTitle(Text(snapshot.metric.title))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -106,8 +113,12 @@ struct HeroSharePreview: View {
             .accessibilityIdentifier("hero-share-preview")
             .task(id: request) {
                 result = nil
-                await Task.yield()
-                guard !Task.isCancelled else { return }
+                do {
+                    // Coalesce quick changes before the render starts on the main actor.
+                    try await Task.sleep(for: .milliseconds(120))
+                } catch {
+                    return
+                }
                 let image = HeroShareRenderer.render(snapshot, format: request.format, theme: request.theme,
                                                      scheme: request.appearance.scheme, showsDate: request.showsDate,
                                                      locale: request.locale)
@@ -126,7 +137,7 @@ struct HeroSharePreview: View {
                     .frame(maxHeight: 340)
                     .clipShape(RoundedRectangle(cornerRadius: DS.Radius.sm))
                     .accessibilityLabel(Text(snapshot.metric.title))
-                    .accessibilityValue(snapshot.value.formatted())
+                    .accessibilityValue(Text(verbatim: accessibilityDescription(for: request)))
                     .accessibilityIdentifier("hero-share-image")
             } else {
                 ContentUnavailableView {
@@ -141,11 +152,27 @@ struct HeroSharePreview: View {
         }
     }
 
+    private func accessibilityDescription(for request: Request) -> String {
+        let quantity: String
+        if let total = snapshot.total {
+            quantity = "\(snapshot.value.formatted()) / \(total.formatted())"
+        } else {
+            quantity = (Double(snapshot.value) / 100).formatted(.percent.locale(request.locale))
+        }
+        var details = [quantity, String(localized: request.format.label), request.theme.displayName,
+                       String(localized: request.appearance.label)]
+        if request.showsDate {
+            details.append(snapshot.date.formatted(.dateTime.year().month(.abbreviated).day().locale(request.locale)))
+        }
+        return details.joined(separator: ", ")
+    }
+
     private var options: some View {
         VStack(spacing: DS.Spacing.md) {
             Picker("Image format", selection: $format) {
-                Text("Feed 4:5").tag(HeroShareFormat.feed)
-                Text("Story 9:16").tag(HeroShareFormat.story)
+                ForEach(HeroShareFormat.allCases, id: \.self) { format in
+                    Text(format.label).tag(format)
+                }
             }
             .pickerStyle(.segmented)
             .accessibilityIdentifier("hero-share-format")
@@ -160,8 +187,8 @@ struct HeroSharePreview: View {
                 .accessibilityIdentifier("hero-share-theme")
             }
             Picker("Appearance", selection: $appearance) {
-                Text("Light appearance").tag(Appearance.light)
-                Text("Dark appearance").tag(Appearance.dark)
+                Text(Appearance.light.label).tag(Appearance.light)
+                Text(Appearance.dark.label).tag(Appearance.dark)
             }
             .pickerStyle(.segmented)
             .accessibilityIdentifier("hero-share-appearance")
@@ -176,7 +203,7 @@ struct HeroSharePreview: View {
             ShareLink(item: EditionPNG(image: image),
                       preview: SharePreview(String(localized: snapshot.metric.title), image: Image(uiImage: image))) {
                 Label("Share Image", systemImage: "square.and.arrow.up")
-                    .frame(maxWidth: .infinity, minHeight: 34)
+                    .frame(maxWidth: .infinity, minHeight: 44)
             }
             .buttonStyle(.borderedProminent)
             .accessibilityIdentifier("hero-share-send")

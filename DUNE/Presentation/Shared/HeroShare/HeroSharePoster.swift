@@ -32,9 +32,17 @@ struct HeroSharePoster: View {
                 endPoint: isStory ? .center : .bottom
             )
             .frame(height: isStory ? 390 : 275)
+            LinearGradient(stops: [.init(color: ground.opacity(0.85), location: 0),
+                                   .init(color: ground.opacity(0.80), location: 0.45),
+                                   .init(color: .clear, location: 0.84)],
+                           startPoint: .leading, endPoint: .trailing)
+                .mask {
+                    LinearGradient(colors: [.black, .black, .clear], startPoint: .top, endPoint: .bottom)
+                }
+                .frame(height: panelTop + 20)
 
             brand
-                .position(x: 82, y: isStory ? 102 : 33)
+                .position(x: isStory ? 100 : 92, y: isStory ? 102 : 33)
 
             VStack(alignment: .leading, spacing: 3) {
                 HStack(alignment: .firstTextBaseline, spacing: 10) {
@@ -67,7 +75,7 @@ struct HeroSharePoster: View {
                 }
             }
             .foregroundStyle(ink)
-            .frame(width: 315, alignment: .leading)
+            .frame(width: isStory ? 300 : 315, alignment: .leading)
             .position(x: 180, y: isStory ? 246 : 141)
 
             if snapshot.evidence != .none || showsDate || snapshot.isExample {
@@ -77,7 +85,7 @@ struct HeroSharePoster: View {
             }
 
             footer
-                .position(x: 180, y: isStory ? 536 : 393)
+                .position(x: 180, y: isStory ? 528 : 393)
         }
         .frame(width: size.width, height: size.height)
         .clipped()
