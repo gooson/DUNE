@@ -35,10 +35,11 @@ struct WatchExerciseHelpersTests {
     @Test("A cardio start follows live metadata and keeps strength routines on the strength route")
     func cardioStartUsesCurrentProfileAndRequiresOneEntry() {
         let row = entry(exerciseID: "rowing", name: "Rowing")
-        let synced = exercise(id: "rowing", inputType: "duration", cardioSecondaryUnit: "timeOnly")
+        let synced = exercise(id: "rowing", inputType: "duration", cardioSecondaryUnit: CardioSecondaryUnit.timeOnly.rawValue)
         let configuration = WatchCardioStartConfiguration(entries: [row], exercise: synced)
         #expect(configuration?.activityType == .rowing)
         #expect(configuration?.secondaryUnit == .timeOnly)
+        #expect(configuration?.supportsOutdoor == false)
         #expect(WatchCardioStartConfiguration(entries: [row, entry()], exercise: synced) == nil)
         #expect(WatchCardioStartConfiguration(entries: [entry(exerciseID: "walking-lunge", name: "Walking Lunge")], exercise: nil) == nil)
     }
