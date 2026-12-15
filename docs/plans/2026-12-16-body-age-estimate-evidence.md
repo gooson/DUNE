@@ -1,7 +1,7 @@
 ---
 topic: Body age estimate evidence
 date: 2026-12-16
-status: approved
+status: implemented
 confidence: high
 related_solutions: [2026-12-13-body-age-beta-record-evidence, 2026-12-13-body-age-physiology-and-mac]
 ---
@@ -30,3 +30,7 @@ Wellness H01과 H15에서 같은 DUNE 추정값·만 나이·완료된 14일과 
 - `WellnessRecordCoverageTests`에서 기본 산출, 부분·부족, 입력 분리, 실패와 제한 상태, 세션 세대 폐기를 표적으로 확인한다.
 - `WellnessRecordCoverageUITests`의 기존 진입·상세·시트 테스트를 확장한다. 정상·부분·부족·조회 실패·이력 제한의 합성 데이터를 사용한다.
 - 같은 워크트리의 소유 백그라운드 기기에서 한 번에 하나씩 실행한다. 실제 UI의 H01, H15, 계산 방법 시트 캡처를 수집하며 Duo 자세는 조회와 이미지로 확인한다. Unit/UI의 빌드 증거를 재사용하고 카탈로그 포맷·manual을 변경 전후와 빌드 후 확인한다.
+
+## 검증 결과
+
+최종 앱 소스에서 단위 테스트 16건과 범위 내 실제 UI 검사 10건이 통과했다. 기기별 화면과 원본 출처는 [통합 실제 화면 디자인맵](../design/phone-design-map/actual/wellness-body-age-evidence-2026-12-16/index.html)에 연결했다. 권한 축소 후 이전 읽기를 폐기하는 동작은 합성 단위 테스트에서 검증했다.
