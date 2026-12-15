@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import WatchKit
 
 // MARK: - Carousel Card Model
 
@@ -81,10 +82,14 @@ struct CarouselCard: Identifiable, Hashable {
 struct CarouselHomeView: View {
     @Query(sort: \WorkoutTemplate.updatedAt, order: .reverse) private var templates: [WorkoutTemplate]
     @Environment(WatchConnectivityManager.self) private var connectivity
+    @Environment(WorkoutManager.self) private var workoutManager
+    @Environment(\.modelContext) private var modelContext
     @Environment(\.appTheme) private var theme
 
     @State private var cards: [CarouselCard] = []
     @State private var isCarouselScrolling = false
+    @State private var startingCardID: String?
+    @State private var startError: String?
     /// Content-aware invalidation key (Correction #87).
     @State private var templateContentKey: Int = 0
     private var exerciseLibrarySnapshot: [String] {
@@ -114,17 +119,6 @@ struct CarouselHomeView: View {
             }
         }
         .background { WatchWaveBackground() }
-        .safeAreaInset(edge: .top, spacing: 0) {
-            NavigationLink(value: WatchRoute.intake) {
-                Label("Log Intake", systemImage: "drop.fill")
-                    .font(.system(.footnote, weight: .semibold))
-                    .frame(maxWidth: .infinity, minHeight: 44)
-                    .contentShape(Rectangle())
-            }
-            .accessibilityIdentifier("watch-intake-open")
-            .buttonStyle(.bordered)
-            .padding(.horizontal, DS.Spacing.lg)
-        }
         .navigationTitle("DUNE")
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
@@ -136,7 +130,15 @@ struct CarouselHomeView: View {
                 .accessibilityIdentifier("watch-workout-menu-open")
                 .buttonStyle(.plain)
             }
-            ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                NavigationLink(value: WatchRoute.intake) {
+                    Image(systemName: "drop.fill")
+                        .frame(minWidth: 44, minHeight: 44)
+                }
+                .accessibilityLabel("Log Intake")
+                .accessibilityIdentifier("watch-intake-open")
+                .buttonStyle(.plain)
+
                 NavigationLink(value: WatchRoute.postureSettings) {
                     Image(systemName: "gearshape")
                         .font(.system(size: 17))
@@ -146,6 +148,14 @@ struct CarouselHomeView: View {
                 .accessibilityIdentifier("watch-home-posture-settings")
                 .buttonStyle(.plain)
             }
+        }
+        .alert("Workout", isPresented: Binding(
+            get: { startError != nil },
+            set: { if !$0 { startError = nil } }
+        )) {
+            Button("OK", role: .cancel) { startError = nil }
+        } message: {
+            Text(startError ?? "")
         }
         .onAppear {
             updateTemplateContentKey()
@@ -211,30 +221,19 @@ struct CarouselHomeView: View {
     private func cardContent(for card: CarouselCard) -> some View {
         switch card.content {
         case .exercise(let exercise, let snapshot, let daysAgo):
-            NavigationLink(value: WatchRoute.workoutPreview(snapshot)) {
+            workoutCard(card, snapshot: snapshot) {
                 ExerciseCardView(
                     exercise: exercise,
                     sectionLabel: card.section.label,
                     sectionColor: card.section.color(for: theme),
-                    daysAgo: daysAgo,
-                    showsStartButton: !isCarouselScrolling
+                    daysAgo: daysAgo
                 )
             }
-            .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeCard(card.id))
-            .buttonStyle(.plain)
 
         case .routine(let name, let entries):
-            NavigationLink(value: WatchRoute.workoutPreview(
-                WorkoutSessionTemplate(name: name, entries: entries)
-            )) {
-                CarouselRoutineCardView(
-                    name: name,
-                    entries: entries,
-                    showsStartButton: !isCarouselScrolling
-                )
+            workoutCard(card, snapshot: WorkoutSessionTemplate(name: name, entries: entries)) {
+                CarouselRoutineCardView(name: name, entries: entries)
             }
-            .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeCard(card.id))
-            .buttonStyle(.plain)
 
         case .allExercises:
             NavigationLink(value: WatchRoute.quickStartAll) {
@@ -242,6 +241,99 @@ struct CarouselHomeView: View {
             }
             .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeAllExercisesCard)
             .buttonStyle(.plain)
+        }
+    }
+
+    private func workoutCard<Details: View>(
+        _ card: CarouselCard,
+        snapshot: WorkoutSessionTemplate,
+        @ViewBuilder details: () -> Details
+    ) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+            NavigationLink(value: WatchRoute.workoutPreview(snapshot), label: details)
+                .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeCard(card.id))
+                .buttonStyle(.plain)
+                .disabled(startingCardID != nil)
+
+            Button {
+                startWorkout(snapshot, cardID: card.id)
+            } label: {
+                Label {
+                    Text("Start")
+                } icon: {
+                    if startingCardID == card.id {
+                        ProgressView()
+                    } else {
+                        Image(systemName: "play.fill")
+                    }
+                }
+                .font(DS.Typography.tileSubtitle)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .foregroundStyle(theme.accentColor)
+                .background(theme.accentColor.opacity(DS.Opacity.border), in: Capsule())
+                .contentShape(Capsule())
+            }
+            .buttonStyle(.plain)
+            .disabled(startingCardID != nil)
+            .opacity(isCarouselScrolling ? 0 : 1)
+            .allowsHitTesting(!isCarouselScrolling)
+            .accessibilityHidden(isCarouselScrolling)
+            .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeStart(card.id))
+            .animation(.easeOut(duration: 0.2), value: isCarouselScrolling)
+        }
+        .padding(.horizontal, DS.Spacing.lg)
+        .padding(.vertical, DS.Spacing.xs)
+    }
+
+    private func startWorkout(_ snapshot: WorkoutSessionTemplate, cardID: String) {
+        guard startingCardID == nil, !isCarouselScrolling, !workoutManager.isActive else { return }
+        startingCardID = cardID
+        Task {
+            defer { startingCardID = nil }
+            do {
+                try await workoutManager.requestAuthorization()
+                guard !workoutManager.isActive else { return }
+
+                if let cardio = WatchCardioStartConfiguration(
+                    entries: snapshot.entries,
+                    exercise: snapshot.entries.first.flatMap { connectivity.exerciseInfo(for: $0.exerciseDefinitionID) }
+                ) {
+                    let level: Int?
+                    if cardio.secondaryUnit?.supportsMachineLevel == true {
+                        level = cardio.activityType == .stairClimbing
+                            ? (try? WorkoutPreviewView.lastStairClimberLevel(in: modelContext)) ?? 5
+                            : 5
+                    } else {
+                        level = nil
+                    }
+                    try await workoutManager.startCardioSession(
+                        activityType: cardio.activityType,
+                        isOutdoor: false,
+                        secondaryUnit: cardio.secondaryUnit,
+                        initialLevel: level,
+                        stairProgram: snapshot.routine?.stairProgram,
+                        menuRoutine: snapshot.routine,
+                        planEntryID: snapshot.planEntryID
+                    )
+                } else {
+                    let entries = snapshot.entries.map {
+                        resolvedWatchEntry($0, exercise: connectivity.exerciseInfo(for: $0.exerciseDefinitionID))
+                    }
+                    try await workoutManager.startQuickWorkout(with: WorkoutSessionTemplate(
+                        name: snapshot.name,
+                        entries: entries,
+                        procedureSetsByExerciseID: snapshot.procedureSetsByExerciseID,
+                        routine: snapshot.routine,
+                        planEntryID: snapshot.planEntryID
+                    ))
+                }
+                WKInterfaceDevice.current().play(.success)
+            } catch {
+                let description = (error as? WorkoutStartupError)?.errorDescription
+                startError = description.flatMap { $0.isEmpty ? nil : $0 }
+                    ?? String(localized: "Could not start workout. Please try again.")
+                WKInterfaceDevice.current().play(.failure)
+            }
         }
     }
 

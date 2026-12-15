@@ -41,8 +41,8 @@ struct WorkoutPreviewView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            if let cardioType = resolvedCardioType {
-                cardioStartContent(activityType: cardioType)
+            if let cardioConfiguration {
+                cardioStartContent(activityType: cardioConfiguration.activityType, cardioUnit: cardioConfiguration.secondaryUnit)
             } else {
                 strengthStartContent
             }
@@ -52,7 +52,7 @@ struct WorkoutPreviewView: View {
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.workoutPreviewScreen)
         .toolbar {
-            if resolvedCardioType == nil && reorderedEntries.count > 1 {
+            if cardioConfiguration == nil && reorderedEntries.count > 1 {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         isReordering.toggle()
@@ -70,46 +70,16 @@ struct WorkoutPreviewView: View {
 
     // MARK: - Cardio Type Resolution
 
-    /// Returns the WorkoutActivityType if this is a single-exercise cardio workout.
-    /// Uses Domain-level `resolveCardioActivity` with inputType guard to avoid
-    /// false positives such as `walking-lunge` being interpreted as walking cardio.
-    private var resolvedCardioType: WorkoutActivityType? {
-        guard snapshot.entries.count == 1 else { return nil }
-        let entry = snapshot.entries[0]
-        let inputType = resolvedInputType(for: entry)
-        return WorkoutActivityType.resolveCardioActivity(
-            from: entry.exerciseDefinitionID,
-            name: entry.exerciseName,
-            inputTypeRaw: inputType
+    private var cardioConfiguration: WatchCardioStartConfiguration? {
+        WatchCardioStartConfiguration(
+            entries: snapshot.entries,
+            exercise: snapshot.entries.first.flatMap { connectivity.exerciseInfo(for: $0.exerciseDefinitionID) }
         )
-    }
-
-    private var resolvedCardioSecondaryUnit: CardioSecondaryUnit? {
-        guard snapshot.entries.count == 1 else { return nil }
-        let entry = snapshot.entries[0]
-        guard let rawValue = resolvedCardioSecondaryUnitRaw(for: entry) else {
-            return nil
-        }
-        return CardioSecondaryUnit(rawValue: rawValue)
-    }
-
-    /// Resolves input type from the synced watch library, then falls back to
-    /// persisted template metadata so custom cardio still launches correctly.
-    private func resolvedInputType(for entry: TemplateEntry) -> String? {
-        TemplateExerciseProfile.normalizedInputTypeRaw(
-            connectivity.exerciseInfo(for: entry.exerciseDefinitionID)?.inputType ?? entry.inputTypeRaw
-        )
-    }
-
-    private func resolvedCardioSecondaryUnitRaw(for entry: TemplateEntry) -> String? {
-        connectivity.exerciseInfo(for: entry.exerciseDefinitionID)?.cardioSecondaryUnit
-            ?? entry.cardioSecondaryUnitRaw
     }
 
     // MARK: - Cardio Start
 
-    private func cardioStartContent(activityType: WorkoutActivityType) -> some View {
-        let cardioUnit = resolvedCardioSecondaryUnit ?? fallbackCardioSecondaryUnit(for: activityType)
+    private func cardioStartContent(activityType: WorkoutActivityType, cardioUnit: CardioSecondaryUnit?) -> some View {
         let supportsOutdoor = cardioUnit?.usesDistanceField == true && cardioUnit?.isIndoorOnly != true
 
         return VStack(spacing: DS.Spacing.sm) {
@@ -293,21 +263,6 @@ struct WorkoutPreviewView: View {
                 presentStartError(error)
                 WKInterfaceDevice.current().play(.failure)
             }
-        }
-    }
-
-    private func fallbackCardioSecondaryUnit(for activityType: WorkoutActivityType) -> CardioSecondaryUnit? {
-        switch activityType {
-        case .swimming, .rowing:
-            return .meters
-        case .stairClimbing, .stairStepper:
-            return .floors
-        case .jumpRope:
-            return .count
-        case .elliptical, .stepTraining, .mixedCardio, .crossTraining, .highIntensityIntervalTraining:
-            return .timeOnly
-        default:
-            return activityType.isDistanceBased ? .km : nil
         }
     }
 

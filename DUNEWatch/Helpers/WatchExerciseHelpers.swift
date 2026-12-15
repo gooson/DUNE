@@ -9,6 +9,41 @@ func resolvedWatchEntry(_ entry: TemplateEntry, exercise: WatchExerciseInfo?) ->
     return resolved
 }
 
+/// Resolves the same single-exercise cardio setup for the preview and the home Start button.
+struct WatchCardioStartConfiguration {
+    let activityType: WorkoutActivityType
+    let secondaryUnit: CardioSecondaryUnit?
+
+    init?(entries: [TemplateEntry], exercise: WatchExerciseInfo?) {
+        guard entries.count == 1, let first = entries.first else { return nil }
+        let entry = resolvedWatchEntry(first, exercise: exercise)
+        guard let activityType = WorkoutActivityType.resolveCardioActivity(
+            from: entry.exerciseDefinitionID,
+            name: entry.exerciseName,
+            inputTypeRaw: entry.inputTypeRaw
+        ) else { return nil }
+
+        self.activityType = activityType
+        secondaryUnit = entry.cardioSecondaryUnitRaw.flatMap(CardioSecondaryUnit.init(rawValue:))
+            ?? Self.fallbackSecondaryUnit(for: activityType)
+    }
+
+    private static func fallbackSecondaryUnit(for activityType: WorkoutActivityType) -> CardioSecondaryUnit? {
+        switch activityType {
+        case .swimming, .rowing:
+            return .meters
+        case .stairClimbing, .stairStepper:
+            return .floors
+        case .jumpRope:
+            return .count
+        case .elliptical, .stepTraining, .mixedCardio, .crossTraining, .highIntensityIntervalTraining:
+            return .timeOnly
+        default:
+            return activityType.isDistanceBased ? .km : nil
+        }
+    }
+}
+
 // MARK: - Shared Exercise Helpers
 // Used by CarouselHomeView and QuickStartAllExercisesView.
 // Extracted per Correction #37/#167 to prevent drift between copies.

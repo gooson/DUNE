@@ -18,6 +18,14 @@ final class WatchIntakeUITests: WatchUITestBaseCase {
         let open = app.buttons["watch-intake-open"].firstMatch
         XCTAssertTrue(open.waitForExistence(timeout: 8), "Intake entry should be on the idle home")
         XCTAssertTrue(open.isHittable, "Intake entry should be usable without scrolling")
+        let menu = app.buttons["watch-workout-menu-open"].firstMatch
+        let settings = app.buttons["watch-home-posture-settings"].firstMatch
+        XCTAssertTrue(menu.waitForExistence(timeout: 5), "Workout menu should remain in the home toolbar")
+        XCTAssertTrue(settings.waitForExistence(timeout: 5), "Settings should remain in the home toolbar")
+        XCTAssertTrue(menu.isHittable)
+        XCTAssertTrue(settings.isHittable)
+        XCTAssertFalse(open.frame.intersects(menu.frame))
+        XCTAssertFalse(open.frame.intersects(settings.frame))
         let backup = app.buttons["workout-backup-incomplete"].firstMatch
         XCTAssertTrue(backup.waitForExistence(timeout: 5), "The backup warning fixture should be visible")
         XCTAssertFalse(open.frame.intersects(backup.frame), "Backup warning must leave the intake entry usable")
