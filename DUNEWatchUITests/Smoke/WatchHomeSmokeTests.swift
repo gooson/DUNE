@@ -81,8 +81,10 @@ final class WatchHomeSmokeTests: WatchUITestBaseCase {
     func testHomeStartControlsDesignMap() throws {
         launchApp(with: LaunchConfiguration(scenario: .responsiveLayout,
                                            additionalArguments: ["--ui-watch-design-routine"]))
-        XCTAssertTrue(app.buttons["watch-home-start-routine-00000000-0000-4000-8000-000000000001"]
-            .firstMatch.waitForExistence(timeout: 5))
+        let routineStart = app.buttons["watch-home-start-routine-00000000-0000-4000-8000-000000000001"].firstMatch
+        XCTAssertTrue(routineStart.waitForExistence(timeout: 5))
+        XCTAssertTrue(routineStart.isHittable)
+        XCTAssertTrue(app.frame.contains(routineStart.frame), "Routine Start must fit in the initial viewport")
         addScreenshotAttachment(named: "watch-design-map-H01-direct-start")
 
         launchApp(with: LaunchConfiguration(scenario: .defaultSeeded,

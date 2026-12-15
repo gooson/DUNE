@@ -59,7 +59,7 @@ struct CarouselRoutineCardView: View {
                 }
             }
             .padding(.horizontal, compact ? DS.Spacing.sm : DS.Spacing.md)
-            .padding(.vertical, compact ? DS.Spacing.xxs : DS.Spacing.md)
+            .padding(.vertical, compact ? DS.Spacing.xxs : DS.Spacing.sm)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(.thinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.lg))
 

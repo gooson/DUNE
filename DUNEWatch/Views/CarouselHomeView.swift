@@ -126,6 +126,8 @@ struct CarouselHomeView: View {
                 }
             }
         }
+        .padding(.top, DS.Spacing.lg + DS.Spacing.xxs)
+        .ignoresSafeArea(.container, edges: .top)
         .background { WatchWaveBackground() }
         .navigationTitle("")
         .alert("Workout", isPresented: Binding(
@@ -165,10 +167,13 @@ struct CarouselHomeView: View {
                 if dynamicTypeSize.isAccessibilitySize {
                     Spacer(minLength: 0)
                 } else {
-                    homeTitle
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.75)
+                    Color.clear
                         .frame(maxWidth: .infinity)
+                        .overlay {
+                            homeTitle
+                                .fixedSize()
+                                .allowsHitTesting(false)
+                        }
                 }
 
                 homeHeaderLink(
@@ -208,7 +213,7 @@ struct CarouselHomeView: View {
     ) -> some View {
         NavigationLink(value: route) {
             Image(systemName: symbol)
-                .font(.body)
+                .font(.subheadline)
                 .frame(width: 44, height: 44)
                 .foregroundStyle(theme.accentColor)
                 .contentShape(Rectangle())
@@ -299,7 +304,7 @@ struct CarouselHomeView: View {
             entries: snapshot.entries,
             exercise: snapshot.entries.first.flatMap { connectivity.exerciseInfo(for: $0.exerciseDefinitionID) }
         )
-        return VStack(alignment: .leading, spacing: compactCard ? DS.Spacing.xxs : DS.Spacing.sm) {
+        return VStack(alignment: .leading, spacing: compactCard ? DS.Spacing.xxs : DS.Spacing.xs) {
             NavigationLink(value: WatchRoute.workoutPreview(snapshot), label: details)
                 .accessibilityHint("Workout Details")
                 .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeCard(card.id))
