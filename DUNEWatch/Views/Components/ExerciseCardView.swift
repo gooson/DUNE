@@ -29,42 +29,43 @@ struct ExerciseCardView: View {
     @Environment(\.appTheme) private var theme
 
     var body: some View {
-        VStack(alignment: .leading, spacing: compact ? DS.Spacing.xs : DS.Spacing.sm) {
+        VStack(alignment: .leading, spacing: compact ? DS.Spacing.xxs : DS.Spacing.sm) {
             Text(sectionLabel)
-                .font(DS.Typography.metricLabel)
+                .font(compact ? .caption2 : DS.Typography.metricLabel)
                 .foregroundStyle(sectionColor)
 
-            VStack(alignment: .leading, spacing: compact ? DS.Spacing.xs : DS.Spacing.sm) {
-                HStack(spacing: DS.Spacing.md) {
+            VStack(alignment: .leading, spacing: compact ? DS.Spacing.xxs : DS.Spacing.sm) {
+                HStack(spacing: compact ? DS.Spacing.sm : DS.Spacing.md) {
                     WorkoutExerciseIcon(
                         exerciseID: exercise.id,
                         name: exercise.name,
                         inputType: exercise.inputType,
                         equipment: exercise.equipment,
-                        size: compact ? 26 : 32
+                        size: compact ? 24 : 32
                     )
-                    .padding(DS.Spacing.xs)
+                    .padding(compact ? DS.Spacing.xxs : DS.Spacing.xs)
                     .background(.quaternary, in: RoundedRectangle(cornerRadius: DS.Radius.sm))
 
                     Text(exercise.name)
-                        .font(DS.Typography.exerciseName)
+                        .font(compact ? .headline : DS.Typography.exerciseName)
                         .lineLimit(2)
                         .minimumScaleFactor(0.85)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
 
                 Text(subtitle)
-                    .font(DS.Typography.tileSubtitle)
+                    .font(compact ? .footnote : DS.Typography.tileSubtitle)
                     .foregroundStyle(.secondary)
                     .lineLimit(2)
 
                 if let daysAgo {
                     Text(daysAgo)
-                        .font(DS.Typography.metricLabel)
+                        .font(compact ? .caption2 : DS.Typography.metricLabel)
                         .foregroundStyle(.secondary)
                 }
             }
-            .padding(compact ? DS.Spacing.sm : DS.Spacing.md)
+            .padding(.horizontal, compact ? DS.Spacing.sm : DS.Spacing.md)
+            .padding(.vertical, compact ? DS.Spacing.xs : DS.Spacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(.thinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.lg))
 

@@ -115,11 +115,8 @@ struct CarouselHomeView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            if narrowDisplay {
-                Text(verbatim: "DUNE")
-                    .font(.headline)
-                    .foregroundStyle(.secondary)
-                    .accessibilityAddTraits(.isHeader)
+            if narrowDisplay && !compactCard {
+                homeTitle
             }
             Group {
                 if cards.isEmpty {
@@ -132,6 +129,13 @@ struct CarouselHomeView: View {
             }
         }
         .background { WatchWaveBackground() }
+        .overlay(alignment: .top) {
+            if compactCard {
+                homeTitle
+                    .offset(y: -DS.Spacing.lg)
+                    .allowsHitTesting(false)
+            }
+        }
         .navigationTitle(narrowDisplay ? "" : "DUNE")
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
@@ -189,6 +193,13 @@ struct CarouselHomeView: View {
         .onChange(of: connectivity.workoutTemplates.count) { _, _ in updateTemplateContentKey() }
         .onChange(of: connectivity.workoutTemplates.map(\.updatedAt)) { _, _ in updateTemplateContentKey() }
         .onChange(of: exerciseLibrarySnapshot) { _, _ in rebuildCards() }
+    }
+
+    private var homeTitle: some View {
+        Text(verbatim: "DUNE")
+            .font(compactCard ? .caption : .headline)
+            .foregroundStyle(.secondary)
+            .accessibilityAddTraits(.isHeader)
     }
 
     /// Computes a content-aware hash of all templates (Correction #87).
@@ -307,7 +318,7 @@ struct CarouselHomeView: View {
             .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeStart(card.id))
             .animation(.easeOut(duration: 0.2), value: isCarouselScrolling)
         }
-        .padding(.horizontal, DS.Spacing.lg)
+        .padding(.horizontal, compactCard ? DS.Spacing.md : DS.Spacing.lg)
         .padding(.vertical, compactCard ? 0 : DS.Spacing.xs)
     }
 
