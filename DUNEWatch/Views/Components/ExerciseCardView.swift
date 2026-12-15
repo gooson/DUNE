@@ -11,7 +11,13 @@ struct ExerciseCardView: View {
 
     private let subtitle: String
 
-    init(exercise: WatchExerciseInfo, sectionLabel: String, sectionColor: Color, daysAgo: String?) {
+    init(
+        exercise: WatchExerciseInfo,
+        sectionLabel: String,
+        sectionColor: Color,
+        daysAgo: String?,
+        compact: Bool
+    ) {
         self.exercise = exercise
         self.sectionLabel = sectionLabel
         self.sectionColor = sectionColor
