@@ -1,5 +1,6 @@
 import Foundation
 import HealthKit
+import OSLog
 import SwiftData
 
 enum WellnessRecordCoverageLoader {
@@ -10,11 +11,13 @@ enum WellnessRecordCoverageLoader {
         if usesMirror, let service {
             return coverage(from: await service.fetchSnapshot(), window: window)
         }
+        let limitedStarts = try await readBoundaries(window: window)
+        let incompleteSleepDays = sleepDaysCrossingBoundary(limitedStarts[.sleep], in: window)
         return try await withThrowingTaskGroup(of: (Coverage.Metric, Coverage.History).self) { group in
             for metric in Coverage.Metric.allCases {
                 group.addTask {
                     do {
-                        let readings = try await fetch(metric, window: window)
+                        let readings = try await fetch(metric, window: window, boundary: limitedStarts[metric])
                         try Task.checkCancellation()
                         return (metric, .init(readings: readings, window: window))
                     } catch {
@@ -28,11 +31,40 @@ enum WellnessRecordCoverageLoader {
                 histories[metric] = history
             }
             try Task.checkCancellation()
-            return Coverage(window: window, histories: histories)
+            return Coverage(window: window, histories: histories, limitedStarts: limitedStarts,
+                            checkedAt: .now, incompleteSleepDays: incompleteSleepDays)
         }
     }
 
-    private static func fetch(_ metric: Coverage.Metric, window: Coverage.Window) async throws -> [Coverage.Reading] {
+    private static func readBoundaries(window: Coverage.Window) async throws -> [Coverage.Metric: Date] {
+        #if DEBUG
+        let process = ProcessInfo.processInfo
+        if process.arguments.contains("--uitesting"), let scenario = process.environment["DUNE_UI_VITAL_SOURCE"] {
+            guard scenario == "coverage-limited",
+                  let day = window.days.dropLast(2).last,
+                  let boundary = window.calendar.date(bySettingHour: 9, minute: 0, second: 0, of: day)
+            else { return [:] }
+            return [.sleep: boundary, .rhr: boundary, .steps: boundary]
+        }
+        #endif
+        guard HealthKitManager.shared.isAvailable else { return [:] }
+        do {
+            return try await HealthKitManager.shared.wellnessCoverageReadBoundaries()
+        } catch {
+            AppLogger.healthKit.notice("Could not confirm Wellness record history boundaries")
+            throw error
+        }
+    }
+
+    static func sleepDaysCrossingBoundary(_ boundary: Date?, in window: Coverage.Window) -> Set<Date> {
+        guard let boundary else { return [] }
+        return Set(window.days.filter { day in
+            guard let interval = SleepQueryService.sleepQueryWindow(for: day, calendar: window.calendar) else { return false }
+            return interval.start < boundary && boundary < interval.primaryEnd
+        })
+    }
+
+    private static func fetch(_ metric: Coverage.Metric, window: Coverage.Window, boundary: Date?) async throws -> [Coverage.Reading] {
         #if DEBUG
         let process = ProcessInfo.processInfo
         if process.arguments.contains("--uitesting"), let scenario = process.environment["DUNE_UI_VITAL_SOURCE"] {
@@ -43,7 +75,7 @@ enum WellnessRecordCoverageLoader {
                 }
             }
             if metric == .vo2max {
-                guard scenario == "forming" else { return [] }
+                guard scenario == "forming" || scenario == "coverage-limited" else { return [] }
                 return [.init(day: window.lastDay, measuredAt: window.lastDay, value: 38.5,
                               sources: ["Apple Watch · Apple Health"])]
             }
@@ -61,15 +93,20 @@ enum WellnessRecordCoverageLoader {
                 let sources = day.adopted.map { record in
                     [record.device, record.source].compactMap { $0 }.joined(separator: " · ")
                 }
-                return .init(day: day.day, measuredAt: day.measuredAt, value: day.value, sources: Array(Set(sources)).sorted())
+                return .init(day: day.day, measuredAt: day.measuredAt, value: day.value,
+                             sources: Array(Set(sources)).sorted(), vitalDay: day)
             }
         case .steps:
+            let start = window.firstCompleteDay(from: boundary)
+            guard start < window.end else { return [] }
             let steps = try await StepsQueryService(manager: .shared).fetchStepsCollection(
-                start: window.start, end: window.end, interval: DateComponents(day: 1)
+                start: start, end: window.end, interval: DateComponents(day: 1)
             )
             return steps.map { .init(day: $0.date, measuredAt: $0.date, value: $0.sum, sources: []) }
         case .vo2max:
-            let samples = try await VitalsQueryService(manager: .shared).fetchVO2MaxHistory(start: window.start, end: window.end)
+            let start = max(window.start, boundary ?? window.start)
+            guard start < window.end else { return [] }
+            let samples = try await VitalsQueryService(manager: .shared).fetchVO2MaxHistory(start: start, end: window.end)
             return samples.map { sample in
                 let source = [sample.deviceName, sample.sourceName].compactMap { $0 }.joined(separator: " · ")
                 return .init(day: sample.date, measuredAt: sample.date, value: sample.value,
