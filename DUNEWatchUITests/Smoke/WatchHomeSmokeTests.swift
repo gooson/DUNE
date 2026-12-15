@@ -60,6 +60,24 @@ final class WatchHomeSmokeTests: WatchUITestBaseCase {
         addScreenshotAttachment(named: "watch-home-direct-strength-running")
     }
 
+    func testStairCardStartsDirectly() throws {
+        launchApp(with: LaunchConfiguration(scenario: .responsiveLayout,
+                                           additionalArguments: ["-workoutBackupIncomplete", "NO"]))
+        let start = app.buttons["watch-home-start-preferred-stair-climber"].firstMatch
+        for _ in 0..<8 {
+            if start.exists, start.isHittable, app.frame.contains(CGPoint(x: start.frame.midX, y: start.frame.midY)) {
+                break
+            }
+            app.swipeUp()
+        }
+        XCTAssertTrue(start.exists && start.isHittable && app.frame.contains(CGPoint(x: start.frame.midX, y: start.frame.midY)))
+        start.tap()
+        XCTAssertTrue(app.staticTexts["watch-cardio-elapsed-time"].firstMatch.waitForExistence(timeout: 8))
+        XCTAssertTrue(elementExists(WatchAXID.cardioLevelValue))
+        XCTAssertFalse(app.descendants(matching: .any)[WatchAXID.workoutPreviewScreen].firstMatch.exists)
+        addScreenshotAttachment(named: "watch-home-direct-stair-running")
+    }
+
     func testHomeStartControlsDesignMap() throws {
         launchApp(with: LaunchConfiguration(scenario: .responsiveLayout,
                                            additionalArguments: ["--ui-watch-design-routine"]))

@@ -42,7 +42,7 @@ struct WorkoutPreviewView: View {
     var body: some View {
         VStack(spacing: 0) {
             if let cardioConfiguration {
-                cardioStartContent(activityType: cardioConfiguration.activityType, cardioUnit: cardioConfiguration.secondaryUnit)
+                cardioStartContent(configuration: cardioConfiguration)
             } else {
                 strengthStartContent
             }
@@ -79,8 +79,9 @@ struct WorkoutPreviewView: View {
 
     // MARK: - Cardio Start
 
-    private func cardioStartContent(activityType: WorkoutActivityType, cardioUnit: CardioSecondaryUnit?) -> some View {
-        let supportsOutdoor = cardioUnit?.usesDistanceField == true && cardioUnit?.isIndoorOnly != true
+    private func cardioStartContent(configuration: WatchCardioStartConfiguration) -> some View {
+        let activityType = configuration.activityType
+        let cardioUnit = configuration.secondaryUnit
 
         return VStack(spacing: DS.Spacing.sm) {
             ScrollView {
@@ -116,7 +117,7 @@ struct WorkoutPreviewView: View {
             cardioActionButtons(
                 activityType: activityType,
                 cardioUnit: cardioUnit,
-                supportsOutdoor: supportsOutdoor
+                supportsOutdoor: configuration.supportsOutdoor
             )
             .padding(.horizontal, DS.Spacing.lg)
             .padding(.bottom, DS.Spacing.xs)
@@ -369,12 +370,16 @@ struct WorkoutPreviewView: View {
                     }
                     Section {
                         ForEach(Array(reorderedEntries.enumerated()), id: \.element.id) { index, entry in
+                            let resolvedEntry = resolvedWatchEntry(
+                                entry,
+                                exercise: connectivity.exerciseInfo(for: entry.exerciseDefinitionID)
+                            )
                             VStack(spacing: DS.Spacing.xs) {
                                 HStack(spacing: DS.Spacing.sm) {
                                     WorkoutExerciseIcon(
                                         exerciseID: entry.exerciseDefinitionID,
                                         name: entry.exerciseName,
-                                        inputType: resolvedInputType(for: entry),
+                                        inputType: resolvedEntry.inputTypeRaw,
                                         equipment: entry.equipment,
                                         size: 24
                                     )
@@ -387,14 +392,14 @@ struct WorkoutPreviewView: View {
                                             .lineLimit(2)
 
                                         let profile = TemplateExerciseProfile(
-                                            inputTypeRaw: resolvedInputType(for: entry),
-                                            cardioSecondaryUnitRaw: resolvedCardioSecondaryUnitRaw(for: entry)
+                                            inputTypeRaw: resolvedEntry.inputTypeRaw,
+                                            cardioSecondaryUnitRaw: resolvedEntry.cardioSecondaryUnitRaw
                                         )
 
                                         HStack(spacing: DS.Spacing.xs) {
                                             if profile.showsStrengthDefaultsEditor {
                                                 Text("\(entry.defaultSets)\u{00d7}\(entry.defaultReps)")
-                                                if resolvedInputType(for: entry) != ExerciseInputType.roundsBased.rawValue,
+                                                if resolvedEntry.inputTypeRaw != ExerciseInputType.roundsBased.rawValue,
                                                    let kg = entry.defaultWeightKg, kg > 0 {
                                                     Text("\u{00b7} \(kg, specifier: "%.1f")kg")
                                                 }

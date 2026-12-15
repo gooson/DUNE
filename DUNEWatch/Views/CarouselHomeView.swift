@@ -145,6 +145,7 @@ struct CarouselHomeView: View {
                         .foregroundStyle(.secondary)
                         .frame(minWidth: 44, minHeight: 44)
                 }
+                .accessibilityLabel("Posture Monitoring")
                 .accessibilityIdentifier("watch-home-posture-settings")
                 .buttonStyle(.plain)
             }
@@ -249,14 +250,19 @@ struct CarouselHomeView: View {
         snapshot: WorkoutSessionTemplate,
         @ViewBuilder details: () -> Details
     ) -> some View {
-        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+        let cardio = WatchCardioStartConfiguration(
+            entries: snapshot.entries,
+            exercise: snapshot.entries.first.flatMap { connectivity.exerciseInfo(for: $0.exerciseDefinitionID) }
+        )
+        return VStack(alignment: .leading, spacing: DS.Spacing.sm) {
             NavigationLink(value: WatchRoute.workoutPreview(snapshot), label: details)
+                .accessibilityHint("Workout Details")
                 .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeCard(card.id))
                 .buttonStyle(.plain)
                 .disabled(startingCardID != nil)
 
             Button {
-                startWorkout(snapshot, cardID: card.id)
+                startWorkout(snapshot, cardID: card.id, cardio: cardio)
             } label: {
                 Label {
                     Text("Start")
@@ -278,6 +284,8 @@ struct CarouselHomeView: View {
             .opacity(isCarouselScrolling ? 0 : 1)
             .allowsHitTesting(!isCarouselScrolling)
             .accessibilityHidden(isCarouselScrolling)
+            .accessibilityValue(Text(verbatim: snapshot.name))
+            .accessibilityHint(cardio?.supportsOutdoor == true ? Text("Indoor") : Text(""))
             .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeStart(card.id))
             .animation(.easeOut(duration: 0.2), value: isCarouselScrolling)
         }
@@ -285,7 +293,11 @@ struct CarouselHomeView: View {
         .padding(.vertical, DS.Spacing.xs)
     }
 
-    private func startWorkout(_ snapshot: WorkoutSessionTemplate, cardID: String) {
+    private func startWorkout(
+        _ snapshot: WorkoutSessionTemplate,
+        cardID: String,
+        cardio: WatchCardioStartConfiguration?
+    ) {
         guard startingCardID == nil, !isCarouselScrolling, !workoutManager.isActive else { return }
         startingCardID = cardID
         Task {
@@ -294,10 +306,7 @@ struct CarouselHomeView: View {
                 try await workoutManager.requestAuthorization()
                 guard !workoutManager.isActive else { return }
 
-                if let cardio = WatchCardioStartConfiguration(
-                    entries: snapshot.entries,
-                    exercise: snapshot.entries.first.flatMap { connectivity.exerciseInfo(for: $0.exerciseDefinitionID) }
-                ) {
+                if let cardio {
                     let level: Int?
                     if cardio.secondaryUnit?.supportsMachineLevel == true {
                         level = cardio.activityType == .stairClimbing

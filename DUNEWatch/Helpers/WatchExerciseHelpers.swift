@@ -14,6 +14,10 @@ struct WatchCardioStartConfiguration {
     let activityType: WorkoutActivityType
     let secondaryUnit: CardioSecondaryUnit?
 
+    var supportsOutdoor: Bool {
+        secondaryUnit?.usesDistanceField == true && secondaryUnit?.isIndoorOnly != true
+    }
+
     init?(entries: [TemplateEntry], exercise: WatchExerciseInfo?) {
         guard entries.count == 1, let first = entries.first else { return nil }
         let entry = resolvedWatchEntry(first, exercise: exercise)
