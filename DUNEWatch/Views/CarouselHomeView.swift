@@ -309,12 +309,19 @@ struct CarouselHomeView: View {
                 if let cardio {
                     let level: Int?
                     if cardio.secondaryUnit?.supportsMachineLevel == true {
-                        level = cardio.activityType == .stairClimbing
-                            ? (try? WorkoutPreviewView.lastStairClimberLevel(in: modelContext)) ?? 5
-                            : 5
+                        if cardio.activityType == .stairClimbing {
+                            // Resolve stored history using a context created on the background task.
+                            let savedLevel = await Task.detached(priority: .userInitiated) { [container = modelContext.container] in
+                                try? lastWatchStairClimberLevel(in: ModelContext(container))
+                            }.value
+                            level = savedLevel ?? 5
+                        } else {
+                            level = 5
+                        }
                     } else {
                         level = nil
                     }
+                    guard !workoutManager.isActive else { return }
                     try await workoutManager.startCardioSession(
                         activityType: cardio.activityType,
                         isOutdoor: false,

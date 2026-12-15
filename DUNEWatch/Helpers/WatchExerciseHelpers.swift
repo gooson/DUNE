@@ -1,4 +1,5 @@
 import Foundation
+import SwiftData
 
 /// Use the same current metadata for preview and the actual session, including legacy templates.
 func resolvedWatchEntry(_ entry: TemplateEntry, exercise: WatchExerciseInfo?) -> TemplateEntry {
@@ -45,6 +46,34 @@ struct WatchCardioStartConfiguration {
         default:
             return activityType.isDistanceBased ? .km : nil
         }
+    }
+}
+
+func lastWatchStairClimberLevel(in context: ModelContext) throws -> Int? {
+    // Watch saves the activity ID; imported library records can carry the exercise definition ID.
+    let watchID = WorkoutActivityType.stairClimbing.rawValue
+    let libraryID = "stair-climber"
+    let definitionIDs: [String?] = [watchID, libraryID]
+    let legacyNames = [watchID, libraryID, WorkoutActivityType.stairClimbing.typeName]
+    let matchesStairClimber = #Predicate<ExerciseRecord> { record in
+        record.cardioMachineLevelChangesData != nil &&
+        (definitionIDs.contains(record.exerciseDefinitionID) ||
+         (record.exerciseDefinitionID == nil && legacyNames.contains(record.exerciseType)))
+    }
+    var descriptor = FetchDescriptor(
+        predicate: matchesStairClimber,
+        sortBy: [SortDescriptor(\.date, order: .reverse), SortDescriptor(\.createdAt, order: .reverse)]
+    )
+    descriptor.includePendingChanges = false
+    let pageSize = 8
+    descriptor.fetchLimit = pageSize
+    while true {
+        let records = try context.fetch(descriptor)
+        for record in records {
+            if let level = record.cardioMachineLevelChanges.last?.level { return level }
+        }
+        guard records.count == pageSize else { return nil }
+        descriptor.fetchOffset = (descriptor.fetchOffset ?? 0) + pageSize
     }
 }
 
