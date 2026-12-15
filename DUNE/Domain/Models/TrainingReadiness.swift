@@ -9,6 +9,52 @@ struct TrainingReadiness: Sendable, Hashable {
     let timeOfDayAdjustment: Double
     let evaluationDate: Date
     let measurementDates: MeasurementDates?
+    let factorEvidence: FactorEvidence?
+
+    enum Factor: String, CaseIterable, Identifiable, Sendable {
+        case hrv, sleep, rhr, recovery, trend
+
+        var id: String { rawValue }
+
+        var weight: Int {
+            switch self {
+            case .hrv: 30
+            case .sleep: 25
+            case .rhr: 20
+            case .recovery: 15
+            case .trend: 10
+            }
+        }
+    }
+
+    struct FactorEvidence: Sendable, Hashable {
+        struct Reading: Sendable, Hashable {
+            let date: Date
+            let value: Double
+        }
+
+        struct PersonalBaseline: Sendable, Hashable {
+            let value: Double?
+            let dayCount: Int
+            let period: ClosedRange<Date>?
+        }
+
+        struct Sleep: Sendable, Hashable {
+            let durationMinutes: Double
+            let deepRatio: Double?
+            let remRatio: Double?
+            let date: Date
+        }
+
+        let hrv: Reading
+        let hrvBaseline: PersonalBaseline
+        let restingHeartRate: Reading
+        let restingHeartRateHasSampleTime: Bool
+        let restingHeartRateBaseline: PersonalBaseline
+        let sleep: Sleep
+        let latestWorkoutDate: Date?
+        let hrvTrend: [Reading]
+    }
 
     enum Status: String, Sendable, CaseIterable {
         case ready
@@ -23,6 +69,16 @@ struct TrainingReadiness: Sendable, Hashable {
         let sleepScore: Int
         let fatigueScore: Int
         let trendBonus: Int
+
+        subscript(factor: Factor) -> Int {
+            switch factor {
+            case .hrv: hrvScore
+            case .sleep: sleepScore
+            case .rhr: rhrScore
+            case .recovery: fatigueScore
+            case .trend: trendBonus
+            }
+        }
     }
 
     struct MeasurementDates: Sendable, Hashable {
@@ -83,7 +139,8 @@ struct TrainingReadiness: Sendable, Hashable {
         isCalibrating: Bool = false,
         timeOfDayAdjustment: Double = 0,
         evaluationDate: Date = .now,
-        measurementDates: MeasurementDates? = nil
+        measurementDates: MeasurementDates? = nil,
+        factorEvidence: FactorEvidence? = nil
     ) {
         self.score = max(0, min(100, score))
         self.components = components
@@ -91,6 +148,7 @@ struct TrainingReadiness: Sendable, Hashable {
         self.timeOfDayAdjustment = timeOfDayAdjustment
         self.evaluationDate = evaluationDate
         self.measurementDates = measurementDates
+        self.factorEvidence = factorEvidence
 
         switch self.score {
         case 80...100: self.status = .ready
