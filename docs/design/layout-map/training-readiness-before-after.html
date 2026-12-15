@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUNE · 운동 준비도 전후 비교</title>
+<style>
+:root{color-scheme:light;--page:#eee9df;--paper:#fffaf0;--ink:#251d17;--muted:#67584a;--accent:#8e4f28;--outline:#d3c2ae;--after:#f3dfc5;font:100%/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink)}
+a{color:var(--accent);text-underline-offset:.24em}
+:is(a,button):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3,p,figure,dd{margin:0}
+h1,h2,h3{line-height:1.2;letter-spacing:-.04em}
+.wrap{width:min(100% - 36px,968px);margin-inline:auto}
+header{border-bottom:1px solid var(--outline)}
+header .wrap{min-height:62px;display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;padding-block:8px}
+.brand{color:var(--ink);font-weight:850;font-size:.88rem;letter-spacing:.2em;text-decoration:none}
+header nav,.jump{display:flex;gap:8px 18px;flex-wrap:wrap}
+header nav a,.jump a{display:inline-grid;align-items:center;min-height:44px;font-size:.88rem;font-weight:680}
+.intro{padding-block:30px 20px}
+.intro h1{font-size:clamp(2rem,5.4vw,3.7rem)}
+.intro p{max-width:54ch;margin-top:10px;font-size:1rem;color:var(--muted)}
+.jump{margin-top:10px}
+.change{border-top:1px solid var(--outline);padding-block:24px 29px;scroll-margin-top:0}
+.change h2{font-size:clamp(1.4rem,3vw,2.1rem)}
+.change .intro-line{margin-top:8px;color:var(--muted);font-size:.94rem}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin-top:14px}
+.column{display:flex;flex-direction:column;min-width:0;border:1px solid var(--outline);border-radius:19px;background:var(--paper);overflow:hidden}
+.column figcaption{padding:13px 16px}
+.column h3{font-size:.98rem}
+.column figcaption p{font-size:.86rem;color:var(--muted);margin-top:4px}
+.after figcaption{background:var(--after)}
+.screen{display:grid;place-items:start center;background:#e5dac7;padding:14px;flex:1}
+.screen a{display:block;width:min(100%,368px)}
+img,iframe{width:min(100%,368px);display:block;border:1px solid #ad967a;border-radius:13px;background:#fbf5e7}
+.screen a img{width:100%;height:auto}
+iframe{height:auto;aspect-ratio:390 / 844}
+.panel-switch{display:none}
+.samples{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;border:1px solid var(--outline);background:var(--outline);border-radius:12px;overflow:hidden;margin:16px 0 0}
+.samples div{padding:10px;background:var(--paper);overflow-wrap:anywhere}
+.samples dt{font-size:.84rem;font-weight:740}
+.samples dd{font-size:.79rem;color:var(--muted);margin-top:3px}
+footer{border-top:1px solid var(--outline);padding-block:16px 30px;color:var(--muted);font-size:.85rem}
+@media(max-width:680px){
+  .wrap{width:min(100% - 24px,968px)}
+  .change{padding-block:19px 25px}
+  .compare{display:block;margin-top:8px}
+  .change[data-view=before] .after,.change[data-view=after] .before{display:none}
+  .panel-switch{display:flex;gap:10px;margin-top:9px}
+  .panel-switch button{border:0;border-bottom:2px solid transparent;background:transparent;padding:6px 8px;color:var(--muted);font:inherit;font-size:.88rem;min-height:44px;cursor:pointer}
+  .panel-switch button[aria-pressed=true]{border-color:var(--accent);font-weight:740;color:var(--accent)}
+  .screen{padding:8px}
+  .samples{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html#activity">DUNE</a>
+    <nav aria-label="관련 자료">
+      <a href="training-readiness-evidence-proposal.html">조작형 시안</a>
+      <a href="training-readiness-evidence-contract.md">배치·상태 계약</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <h1>준비도 점수에서 기록까지</h1>
+    <p>운동 준비도 상세의 요인 행에서 점수에 쓰인 기록을 바로 열어볼 수 있는 시안입니다.</p>
+    <p>왼쪽은 기존 iPhone 캡처, 오른쪽은 조작할 수 있는 시안입니다. 시안에는 합성 기록을 사용했어요.</p>
+    <nav class="jump" aria-label="비교 화면 이동">
+      <a href="#a02">준비도 상세</a>
+      <a href="#a01">Activity 진입</a>
+    </nav>
+  </div>
+  <section class="change" id="a02" data-view="after" aria-labelledby="a02-title">
+    <h2 id="a02-title">준비도 상세에서 요인별 기록 열기</h2>
+    <p class="intro-line">시안의 HRV·수면·안정 시 심박수·근육 피로·HRV 추세 행을 눌러 기록을 확인할 수 있어요.</p>
+    <div class="panel-switch" role="group" aria-label="준비도 상세 전후 선택">
+      <button type="button" data-view="before" aria-pressed="false">현행</button>
+      <button type="button" data-view="after" aria-pressed="true">변경 시안</button>
+    </div>
+    <div class="compare">
+      <figure class="column before">
+        <figcaption><h3>현행</h3><p>요인별 점수와 가중치</p></figcaption>
+        <div class="screen">
+          <a href="../phone-design-map/actual/artist-themes/desertWarm/regular/light/A02.png">
+            <img src="../phone-design-map/actual/artist-themes/desertWarm/regular/light/A02.png" alt="현행 준비도 상세. 계산 날짜와 시각, 요인별 점수와 가중치가 표시됩니다.">
+          </a>
+        </div>
+      </figure>
+      <figure class="column after">
+        <figcaption><h3>변경 시안</h3><p>요인 행에서 사용한 기록 열기</p></figcaption>
+        <div class="screen"><iframe title="변경 시안 A02 준비도 상세와 요인별 기록" src="training-readiness-evidence-proposal.html?compare=a02"></iframe></div>
+      </figure>
+    </div>
+    <dl class="samples" aria-label="요인별로 추가 공개되는 근거">
+      <div><dt>HRV · 30%</dt><dd>최근 기록일 평균과 개인 기준</dd></div>
+      <div><dt>수면 · 25%</dt><dd>수면 길이·단계와 요약 날짜</dd></div>
+      <div><dt>안정 시 심박수 · 20%</dt><dd>사용한 값과 개인 평균</dd></div>
+      <div><dt>근육 피로 · 15%</dt><dd>운동 기록으로 추정한 회복과 근육 지도</dd></div>
+      <div><dt>HRV 추세 · 10%</dt><dd>계산에 쓰인 최근 7개 기록일</dd></div>
+    </dl>
+  </section>
+  <section class="change" id="a01" data-view="after" aria-labelledby="a01-title">
+    <h2 id="a01-title">Activity에서 준비도 열기</h2>
+    <p class="intro-line">점수와 사용한 기록의 날짜를 확인하고 준비도 카드를 눌러 상세로 이동합니다.</p>
+    <div class="panel-switch" role="group" aria-label="Activity 카드 전후 선택">
+      <button type="button" data-view="before" aria-pressed="false">현행</button>
+      <button type="button" data-view="after" aria-pressed="true">변경 시안</button>
+    </div>
+    <div class="compare">
+      <figure class="column before">
+        <figcaption><h3>현행 · 실제 앱</h3><p>준비도 점수와 사용한 세 가지 기록의 날짜</p></figcaption>
+        <div class="screen">
+          <a href="../phone-design-map/actual/activity-readiness-dates-2026-11-29/iphone-18-pro.png">
+            <img src="../phone-design-map/actual/activity-readiness-dates-2026-11-29/iphone-18-pro.png" alt="현행 Activity 카드. 점수 71 아래에서 HRV, 안정 시 심박수, 수면의 기록 날짜를 확인할 수 있습니다.">
+          </a>
+        </div>
+      </figure>
+      <figure class="column after">
+        <figcaption><h3>진입 시안</h3><p>준비도 카드에서 상세 열기</p></figcaption>
+        <div class="screen"><iframe title="변경 시안 A01 Activity 카드" src="training-readiness-evidence-proposal.html?compare=a01"></iframe></div>
+      </figure>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">기존 0–100 점수, 가중치와 추세를 그대로 사용하는 화면 제안입니다.</div></footer>
+<script>
+document.querySelectorAll('.panel-switch button').forEach((button) => {
+  button.addEventListener('click', () => {
+    const section = button.closest('.change');
+    section.dataset.view = button.dataset.view;
+    section.querySelectorAll('.panel-switch button').forEach((choice) => {
+      choice.setAttribute('aria-pressed', String(choice === button));
+    });
+  });
+});
+</script>
+</body>
+</html>
