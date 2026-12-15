@@ -5,29 +5,36 @@ struct TodayEnergyCard<Destination: View>: View {
     let estimate: TodayEnergyEstimate?
     let showsExample: Bool
     let availability: TodayEnergyAvailability
+    let day: Date
     @ViewBuilder let destination: () -> Destination
 
     var body: some View {
         HeroCard(tintColor: .accentColor) {
             VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                NavigationLink {
-                    destination()
-                } label: {
-                    HStack {
-                        Text("Energy Balance").font(.headline)
-                        Spacer(minLength: DS.Spacing.xs)
-                        Text("View Energy Timeline")
-                            .font(.caption.weight(.semibold))
-                            .multilineTextAlignment(.trailing)
-                        Image(systemName: "chevron.forward")
-                            .font(.caption.weight(.semibold))
-                            .accessibilityHidden(true)
+                HStack(spacing: DS.Spacing.xs) {
+                    NavigationLink {
+                        destination()
+                    } label: {
+                        HStack {
+                            Text("Energy Balance").font(.headline)
+                            Spacer(minLength: DS.Spacing.xs)
+                            Text("View Energy Timeline")
+                                .font(.caption.weight(.semibold))
+                                .multilineTextAlignment(.trailing)
+                            Image(systemName: "chevron.forward")
+                                .font(.caption.weight(.semibold))
+                                .accessibilityHidden(true)
+                        }
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
                     }
-                    .frame(minHeight: 44)
-                    .contentShape(Rectangle())
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("today-energy-open")
+                    if let estimate,
+                       let snapshot = HeroShareSnapshot.energy(estimate, day: day, isExample: showsExample) {
+                        HeroShareButton(snapshot: snapshot)
+                    }
                 }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("today-energy-open")
                 TodayEnergyReadout(point: estimate?.latest, showsExample: showsExample, availability: availability)
                 if let estimate, estimate.points.count > 1 {
                     TodayEnergyMiniTrend(estimate: estimate)

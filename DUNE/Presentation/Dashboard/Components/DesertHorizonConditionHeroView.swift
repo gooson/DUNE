@@ -24,24 +24,33 @@ struct DesertHorizonConditionHeroView: View {
     private var ink: Color { palette.ink }
 
     var body: some View {
-        NavigationLink(value: score) {
-            VStack(alignment: .leading, spacing: 12) {
-                titleRow
-                header
-                trend
-                if !trendBadges.isEmpty {
-                    Rectangle()
-                        .fill(isDesert ? Color(red: 0.412, green: 0.341, blue: 0.278) : gold.opacity(0.25))
-                        .frame(height: 1)
-                    evidence
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 8) {
+                NavigationLink(value: score) {
+                    titleRow
+                        .contentShape(Rectangle())
                 }
+                .buttonStyle(CardNavigationButtonStyle())
+                .accessibilityIdentifier("dashboard-hero-condition")
+                .accessibilityHint("View Details")
+                HeroShareButton(snapshot: HeroShareSnapshot.condition(score, recent: recentScores), tint: ink)
             }
-            .contentShape(Rectangle())
-            .padding(16)
+            NavigationLink(value: score) {
+                VStack(alignment: .leading, spacing: 12) {
+                    header
+                    trend
+                    if !trendBadges.isEmpty {
+                        Rectangle()
+                            .fill(isDesert ? Color(red: 0.412, green: 0.341, blue: 0.278) : gold.opacity(0.25))
+                            .frame(height: 1)
+                        evidence
+                    }
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(CardNavigationButtonStyle())
         }
-        .buttonStyle(CardNavigationButtonStyle())
-        .accessibilityIdentifier("dashboard-hero-condition")
-        .accessibilityHint("View Details")
+        .padding(16)
         .background {
             if let edition = ArtistThemeEdition.forTheme(theme) {
                 ArtistCardSurface(edition: edition, cornerRadius: 25, isScoreSurface: true)

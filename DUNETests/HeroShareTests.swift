@@ -1,0 +1,73 @@
+import CoreImage
+import Foundation
+import SwiftUI
+import Testing
+import UIKit
+@testable import DUNE
+
+@Suite("Hero share snapshots and artwork")
+@MainActor
+struct HeroShareTests {
+    private let day = Date(timeIntervalSince1970: 1_700_000_000)
+
+    @Test("Valid zero values can be shared and empty habits cannot")
+    func habitsBounds() {
+        #expect(HeroShareSnapshot.habits(completed: 3, total: 0, day: day) == nil)
+        #expect(HeroShareSnapshot.habits(completed: 0, total: 5, day: day)?.value == 0)
+        #expect(HeroShareSnapshot.habits(completed: 9, total: 5, day: day)?.value == 5)
+    }
+
+    @Test("Energy retains the estimate day and separates discontinuous points")
+    func privacySafeEnergyTrend() throws {
+        let estimate = TodayEnergyEstimate(points: [
+            .init(date: day, percent: 80, segment: 0),
+            .init(date: day.addingTimeInterval(60), percent: 60, segment: 0),
+            .init(date: day.addingTimeInterval(120), percent: 0, segment: 1),
+        ])
+        let snapshot = try #require(HeroShareSnapshot.energy(estimate, day: day, isExample: true))
+        #expect(snapshot.value == 0)
+        #expect(snapshot.date == day)
+        #expect(snapshot.isExample)
+        #expect(snapshot.evidence == .trend([
+            .init(position: 0, value: 80, segment: 0),
+            .init(position: 0.5, value: 60, segment: 0),
+            .init(position: 1, value: 0, segment: 1),
+        ]))
+        #expect(HeroShareSnapshot.energy(.init(points: []), day: day) == nil)
+    }
+
+    @Test("Condition omits a later day and leaves a missing day open")
+    func conditionCalendarGap() {
+        let calendar = Calendar(identifier: .gregorian)
+        let prior = day.addingTimeInterval(-2 * 86_400)
+        let later = day.addingTimeInterval(86_400)
+        let snapshot = HeroShareSnapshot.condition(
+            .init(score: 80, date: day),
+            recent: [.init(score: 42, date: prior), .init(score: 99, date: later)], calendar: calendar
+        )
+        #expect(snapshot.evidence == .trend([
+            .init(position: 4.0 / 6, value: 42, segment: 0),
+            .init(position: 1, value: 80, segment: 1),
+        ]))
+    }
+
+    @Test("Wellness contains component names for present values only")
+    func wellnessAvailableComponents() {
+        let snapshot = HeroShareSnapshot.wellness(.init(score: 40, conditionScore: 0, postureScore: 90))
+        #expect(snapshot.evidence == .components([.condition, .posture]))
+    }
+
+    @Test("Feed and story keep exact dimensions and the App Store QR on the rendered poster", arguments: HeroShareFormat.allCases)
+    func renderDimensionsAndQR(_ format: HeroShareFormat) throws {
+        let snapshot = try #require(HeroShareSnapshot.habits(completed: 4, total: 5, day: day))
+        let image = try #require(HeroShareRenderer.render(snapshot, format: format, theme: .redBreath,
+                                                          scheme: .dark, showsDate: false, locale: Locale(identifier: "ko_KR")))
+        let cgImage = try #require(image.cgImage)
+        #expect(cgImage.width == 1080)
+        #expect(cgImage.height == (format == .feed ? 1350 : 1920))
+        let detector = try #require(CIDetector(ofType: CIDetectorTypeQRCode, context: nil,
+                                               options: [CIDetectorAccuracy: CIDetectorAccuracyHigh]))
+        let qr = detector.features(in: CIImage(cgImage: cgImage)).compactMap { $0 as? CIQRCodeFeature }
+        #expect(qr.map(\.messageString) == [HeroShareRenderer.storeURL])
+    }
+}

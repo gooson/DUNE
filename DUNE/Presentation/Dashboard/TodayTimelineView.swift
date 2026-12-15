@@ -40,7 +40,8 @@ private struct TodayTimelinePreview<Between: View>: View {
                     let availability = availability(for: coverage)
                     TodayEnergyCard(estimate: estimate(for: timeline, in: window, example: example,
                                                        availability: availability),
-                                    showsExample: example != nil, availability: availability) {
+                                    showsExample: example != nil, availability: availability,
+                                    day: interval.start) {
                         energyDetail()
                     }
                 }

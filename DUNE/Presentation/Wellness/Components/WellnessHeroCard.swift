@@ -26,6 +26,7 @@ struct WellnessHeroCard: View {
                     scoreLink(score)
                     evidence(score)
                 }
+                HeroShareButton(snapshot: HeroShareSnapshot.wellness(score), tint: ink)
             } else {
                 Text(verbatim: "WELLNESS")
                     .font(.caption.weight(.semibold))

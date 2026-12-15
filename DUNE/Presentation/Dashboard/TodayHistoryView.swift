@@ -21,24 +21,28 @@ struct TodayHistoryView: View {
                 StandardCard {
                     VStack(alignment: .leading, spacing: DS.Spacing.md) {
                         if let score = history.scores[day] {
-                            NavigationLink {
-                                ConditionScoreDetailView(score: score, scoreRefreshService: scoreRefreshService,
-                                                         initialPeriod: .day, historicalDay: day)
-                            } label: {
-                                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                                    LabeledContent("Condition") { Text(score.score, format: .number).font(.title.bold()) }
-                                    HStack {
-                                        Text("Hourly snapshot")
-                                        Text(score.date, format: .dateTime.hour())
-                                        Spacer()
-                                        Image(systemName: "chevron.forward").accessibilityHidden(true)
+                            HStack(spacing: DS.Spacing.xs) {
+                                NavigationLink {
+                                    ConditionScoreDetailView(score: score, scoreRefreshService: scoreRefreshService,
+                                                             initialPeriod: .day, historicalDay: day)
+                                } label: {
+                                    VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                                        LabeledContent("Condition") { Text(score.score, format: .number).font(.title.bold()) }
+                                        HStack {
+                                            Text("Hourly snapshot")
+                                            Text(score.date, format: .dateTime.hour())
+                                            Spacer()
+                                            Image(systemName: "chevron.forward").accessibilityHidden(true)
+                                        }
+                                        .font(.caption).foregroundStyle(.secondary)
                                     }
-                                    .font(.caption).foregroundStyle(.secondary)
+                                    .contentShape(Rectangle())
                                 }
-                                .contentShape(Rectangle())
+                                .buttonStyle(.plain)
+                                .accessibilityIdentifier("today-date-condition")
+                                let snapshot = HeroShareSnapshot.condition(score)
+                                HeroShareButton(snapshot: snapshot)
                             }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("today-date-condition")
                         } else {
                             LabeledContent("Condition") { missing(history.scoresUnavailable) }
                                 .accessibilityIdentifier("today-date-condition-missing")
