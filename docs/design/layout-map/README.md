@@ -7,6 +7,8 @@ status: in-progress
 
 # DUNE 레이아웃 맵
 
+[히어로 카드 이미지 공유 시안](social-share-cards.html)은 에너지 잔량·컨디션·운동 준비도·웰니스·오늘의 습관을 12개 앱 테마와 피드·스토리 비율로 보여 준다. [선정 기준과 공유 흐름](../../brainstorms/2026-12-15-social-share-cards.md)은 지표와 기능을 보여 주는 그래픽, App Store QR·링크, 날짜 옵션과 데이터 상태를 정리한다. 시안의 값은 예시다.
+
 A01·A22·A23 [오늘 운동량](today-workout-load.md)은 Activity 요약과 범위 근거, 운동별 기여의 상태와 화면 이동을 정한다.
 
 <a id="red-breath"></a>

@@ -5,6 +5,7 @@ struct LifeHabitHeroView: View {
     let completedCount: Int
     let totalCount: Int
     let progresses: [HabitProgress]
+    let day: Date
 
     @Environment(\.appTheme) private var theme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -32,6 +33,9 @@ struct LifeHabitHeroView: View {
                 Text("Today")
                     .font(.subheadline)
                     .foregroundStyle(muted)
+                if let snapshot = HeroShareSnapshot.habits(completed: completed, total: total, day: day) {
+                    HeroShareButton(snapshot: snapshot, tint: ink)
+                }
             }
 
             if total == 0 {

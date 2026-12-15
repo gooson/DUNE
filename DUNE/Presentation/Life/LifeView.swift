@@ -881,7 +881,8 @@ private struct HabitListQueryView: View {
         LifeHabitHeroView(
             completedCount: viewModel.completedCount,
             totalCount: viewModel.totalActiveCount,
-            progresses: viewModel.todayHabitProgresses
+            progresses: viewModel.todayHabitProgresses,
+            day: Date()
         )
     }
 

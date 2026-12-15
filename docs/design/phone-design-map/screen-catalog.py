@@ -146,6 +146,8 @@ GROUPS = {
         "WhatsNewView|새 소식|오늘·설정·앱 시작|push/sheet|버전/변경 사항/상세",
         "WhatsNewFeatureDetailView|새 기능 상세|새 소식|push|기능/설명/닫기",
         "WorkoutInsightsWindowView|운동 분석 별도 창|iPad 운동 중|window|주간 통계/읽기 전용/닫기",
+        "AppIconPickerView|앱 아이콘 선택|설정 → 외관 → 앱 아이콘|push|앱 아이콘/시작 화면 미리보기",
+        "HeroSharePreview|히어로 카드 이미지 미리보기|오늘·활동·웰니스·라이프 카드|sheet|이미지/비율/테마/밝기/날짜/공유",
     ],
 }
 
