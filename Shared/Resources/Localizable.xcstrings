@@ -12860,6 +12860,23 @@
         }
       }
     },
+    "Calculated today at %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日%@に計算"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 %@에 계산"
+          }
+        }
+      }
+    },
     "Calculation and Sources" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -22628,23 +22645,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "만 나이에 각 항목의 값을 더한 뒤 반올림합니다. 최솟값은 18세입니다. 항목별 표시값은 따로 반올림해 합계와 조금 다를 수 있습니다."
-          }
-        }
-      }
-    },
-    "DUNE and workouts imported from Apple Health" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DUNEのワークアウト記録とAppleヘルスケアから取り込んだワークアウト"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DUNE 운동 기록과 Apple 건강에서 가져온 운동"
           }
         }
       }
@@ -53068,6 +53068,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "준비도 기록이 더 필요해요"
+          }
+        }
+      }
+    },
+    "Readiness Record Period" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "準備度に使用した記録日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "준비도에 사용한 기록 날짜"
           }
         }
       }

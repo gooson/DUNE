@@ -338,7 +338,7 @@ private struct A02ReadinessDetailHero: View {
                 }
             }
 
-            Text("Calculated \(readiness.evaluationDate.formatted(.dateTime.month(.abbreviated).day().hour().minute()))")
+            evaluationTime
                 .font(.caption)
                 .foregroundStyle(palette.muted)
                 .accessibilityIdentifier("training-readiness-detail-evaluation-date")
@@ -396,6 +396,14 @@ private struct A02ReadinessDetailHero: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("training-readiness-detail-hero")
+    }
+
+    private var evaluationTime: Text {
+        let date = readiness.evaluationDate
+        if Calendar.current.isDateInToday(date) {
+            return Text("Calculated today at \(date.formatted(.dateTime.hour().minute()))")
+        }
+        return Text("Calculated \(date.formatted(.dateTime.month(.abbreviated).day().hour().minute()))")
     }
 
     private var status: some View {
@@ -572,7 +580,7 @@ private struct TrainingReadinessFactorSheet: View {
                         Divider()
                         evidenceRow("Record Source") {
                             if factor == .recovery {
-                                Text("DUNE and workouts imported from Apple Health")
+                                Text("Workout Records")
                             } else {
                                 Text("Apple Health")
                             }
@@ -720,7 +728,7 @@ private struct TrainingReadinessFactorSheet: View {
     private var recordLink: some View {
         if let category = factor.historyCategory {
             NavigationLink {
-                AllDataView(category: category)
+                AllDataView(category: category, readinessRecordPeriod: recordPeriod)
             } label: {
                 Label("View Metric Records", systemImage: "list.bullet")
                     .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
@@ -737,6 +745,20 @@ private struct TrainingReadinessFactorSheet: View {
             .buttonStyle(.bordered)
             .accessibilityIdentifier("readiness-factor-records")
         }
+    }
+
+    private var recordPeriod: String? {
+        let date: Date
+        switch factor {
+        case .hrv: date = evidence.hrv.date
+        case .rhr: date = evidence.restingHeartRate.date
+        case .sleep: date = evidence.sleep.date
+        case .recovery: return nil
+        case .trend:
+            guard let first = evidence.hrvTrend.first, let last = evidence.hrvTrend.last else { return nil }
+            return dateRange(first.date...last.date)
+        }
+        return date.formatted(.dateTime.month(.abbreviated).day())
     }
 
     private func dateRange(_ range: ClosedRange<Date>) -> String {

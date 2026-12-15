@@ -29,6 +29,7 @@ final class ActivityViewModel {
 
     // New data for redesigned Activity tab
     var trainingReadiness: TrainingReadiness?
+    private(set) var readinessFatigueStates: [MuscleFatigueState] = []
     private(set) var readinessRecordProgress: CalculateTrainingReadinessUseCase.RecordProgress?
     private(set) var readinessHistory: [WeeklyHeroTrendPoint] = []
     private(set) var readinessSleepAvailable = false
@@ -901,6 +902,7 @@ final class ActivityViewModel {
         )
         let readinessEvaluation = readinessUseCase.evaluate(input: readinessInput)
         let hasConclusiveReadiness = readinessResult.isConclusive && sleepOutcome.isConclusive
+        readinessFatigueStates = readinessEvaluation.readiness == nil ? [] : fatigueStates
         trainingReadiness = readinessEvaluation.readiness
         readinessRecordProgress = hasConclusiveReadiness ? readinessEvaluation.progress : nil
         readinessSleepAvailable = readinessEvaluation.progress.hasRecentSleep
