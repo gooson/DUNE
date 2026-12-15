@@ -84,6 +84,7 @@ struct CarouselHomeView: View {
     @Environment(WatchConnectivityManager.self) private var connectivity
     @Environment(WorkoutManager.self) private var workoutManager
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.appTheme) private var theme
 
     @State private var cards: [CarouselCard] = []
@@ -108,18 +109,30 @@ struct CarouselHomeView: View {
     private let popularLimit = 20
     private let recentLimit = 20
 
+    private var narrowDisplay: Bool { WKInterfaceDevice.current().screenBounds.width < 180 }
+
+    private var compactCard: Bool { narrowDisplay && !dynamicTypeSize.isAccessibilitySize }
+
     var body: some View {
-        Group {
-            if cards.isEmpty {
-                emptyState
-                    .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeRoot)
-            } else {
-                carousel
-                    .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeRoot)
+        VStack(spacing: 0) {
+            if narrowDisplay {
+                Text(verbatim: "DUNE")
+                    .font(.headline)
+                    .foregroundStyle(.secondary)
+                    .accessibilityAddTraits(.isHeader)
+            }
+            Group {
+                if cards.isEmpty {
+                    emptyState
+                        .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeRoot)
+                } else {
+                    carousel
+                        .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeRoot)
+                }
             }
         }
         .background { WatchWaveBackground() }
-        .navigationTitle("DUNE")
+        .navigationTitle(narrowDisplay ? "" : "DUNE")
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
                 NavigationLink(value: WatchRoute.workoutMenu) {
@@ -231,13 +244,14 @@ struct CarouselHomeView: View {
                     exercise: exercise,
                     sectionLabel: card.section.label,
                     sectionColor: card.section.color(for: theme),
-                    daysAgo: daysAgo
+                    daysAgo: daysAgo,
+                    compact: compactCard
                 )
             }
 
         case .routine(let name, let entries):
             workoutCard(card, snapshot: WorkoutSessionTemplate(name: name, entries: entries)) {
-                CarouselRoutineCardView(name: name, entries: entries)
+                CarouselRoutineCardView(name: name, entries: entries, compact: compactCard)
             }
 
         case .allExercises:
@@ -258,7 +272,7 @@ struct CarouselHomeView: View {
             entries: snapshot.entries,
             exercise: snapshot.entries.first.flatMap { connectivity.exerciseInfo(for: $0.exerciseDefinitionID) }
         )
-        return VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+        return VStack(alignment: .leading, spacing: compactCard ? DS.Spacing.xs : DS.Spacing.sm) {
             NavigationLink(value: WatchRoute.workoutPreview(snapshot), label: details)
                 .accessibilityHint("Workout Details")
                 .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeCard(card.id))
@@ -294,7 +308,7 @@ struct CarouselHomeView: View {
             .animation(.easeOut(duration: 0.2), value: isCarouselScrolling)
         }
         .padding(.horizontal, DS.Spacing.lg)
-        .padding(.vertical, DS.Spacing.xs)
+        .padding(.vertical, compactCard ? 0 : DS.Spacing.xs)
     }
 
     private func startWorkout(

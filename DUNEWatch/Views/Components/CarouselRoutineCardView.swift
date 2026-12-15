@@ -5,6 +5,7 @@ import SwiftUI
 struct CarouselRoutineCardView: View {
     let name: String
     let entries: [TemplateEntry]
+    let compact: Bool
 
     @Environment(\.appTheme) private var theme
     @Environment(WatchConnectivityManager.self) private var connectivity
@@ -18,12 +19,12 @@ struct CarouselRoutineCardView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+        VStack(alignment: .leading, spacing: compact ? DS.Spacing.xs : DS.Spacing.sm) {
             Text("ROUTINE")
                 .font(DS.Typography.metricLabel)
                 .foregroundStyle(theme.accentColor)
 
-            VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+            VStack(alignment: .leading, spacing: compact ? DS.Spacing.xs : DS.Spacing.sm) {
                 HStack(spacing: DS.Spacing.md) {
                     if let first = entries.first {
                         WorkoutExerciseIcon(
@@ -31,7 +32,7 @@ struct CarouselRoutineCardView: View {
                             name: first.exerciseName,
                             inputType: connectivity.exerciseInfo(for: first.exerciseDefinitionID)?.inputType ?? first.inputTypeRaw,
                             equipment: first.equipment,
-                            size: 32
+                            size: compact ? 26 : 32
                         )
                         .padding(DS.Spacing.xs)
                         .background(.quaternary, in: RoundedRectangle(cornerRadius: DS.Radius.sm))
@@ -46,7 +47,8 @@ struct CarouselRoutineCardView: View {
                 Text(metaLabel)
                     .font(DS.Typography.metricLabel)
                     .foregroundStyle(.secondary)
-                    .lineLimit(2)
+                    .lineLimit(compact ? 1 : 2)
+                    .minimumScaleFactor(compact ? 0.8 : 1)
 
                 if let first = entries.first {
                     Divider()
@@ -56,7 +58,7 @@ struct CarouselRoutineCardView: View {
                         .foregroundStyle(.secondary)
                 }
             }
-            .padding(DS.Spacing.md)
+            .padding(compact ? DS.Spacing.sm : DS.Spacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(.thinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.lg))
 

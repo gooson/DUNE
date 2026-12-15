@@ -7,6 +7,7 @@ struct ExerciseCardView: View {
     let sectionLabel: String
     let sectionColor: Color
     let daysAgo: String?
+    let compact: Bool
 
     private let subtitle: String
 
@@ -15,25 +16,26 @@ struct ExerciseCardView: View {
         self.sectionLabel = sectionLabel
         self.sectionColor = sectionColor
         self.daysAgo = daysAgo
+        self.compact = compact
         self.subtitle = exerciseSubtitle(for: exercise)
     }
 
     @Environment(\.appTheme) private var theme
 
     var body: some View {
-        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+        VStack(alignment: .leading, spacing: compact ? DS.Spacing.xs : DS.Spacing.sm) {
             Text(sectionLabel)
                 .font(DS.Typography.metricLabel)
                 .foregroundStyle(sectionColor)
 
-            VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+            VStack(alignment: .leading, spacing: compact ? DS.Spacing.xs : DS.Spacing.sm) {
                 HStack(spacing: DS.Spacing.md) {
                     WorkoutExerciseIcon(
                         exerciseID: exercise.id,
                         name: exercise.name,
                         inputType: exercise.inputType,
                         equipment: exercise.equipment,
-                        size: 32
+                        size: compact ? 26 : 32
                     )
                     .padding(DS.Spacing.xs)
                     .background(.quaternary, in: RoundedRectangle(cornerRadius: DS.Radius.sm))
@@ -56,7 +58,7 @@ struct ExerciseCardView: View {
                         .foregroundStyle(.secondary)
                 }
             }
-            .padding(DS.Spacing.md)
+            .padding(compact ? DS.Spacing.sm : DS.Spacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(.thinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.lg))
 
