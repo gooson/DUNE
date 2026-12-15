@@ -107,22 +107,20 @@
     "A02": {
       "row_id": "A02",
       "evidence": "activity-training-readiness-detail-screen",
-      "test": "DUNEUITests/TrainingReadinessDetailRedesignTests/testSeededReadinessNormalScreenAndCapture",
-      "action": "A02 seeded normal text detail top",
-      "timestamp": 1793633071.996,
+      "test": "DUNEUITests/TrainingReadinessDetailRedesignTests/testSeededFactorEvidenceSheetsAndMetricRecords",
+      "action": "A02 seeded readiness evidence detail top",
+      "timestamp": 1797365458.246,
       "timestamp_kind": "native-XCTest-attachment",
-      "image": "04BEF07F-7E3E-482C-837A-74D8DAD50635.png",
-      "screen": "A02 seeded normal text detail top",
+      "image": "A77B3E6B-D22B-4151-B4A3-65D7F6FF24CD.png",
+      "screen": "A02 seeded readiness evidence detail top",
       "file": "A02.png",
-      "source_revision": "2ea9688d2ffa330c25ba95a6bfaefe983c61fbfb",
+      "source_revision": "f2327ae8dc22ae720617e130ae4d5afb4c83d0c1",
       "source_worktree_dirty": false,
-      "device_udid": "FE28FBA0-48FE-45C8-A634-44B543624787",
-      "sha256": "bb151f0c56f88309d231bcd7d2c248fbb928998acc0bb54c56c9e4643254c90f",
-      "source_json": "../../../full-redesign-map/review/a02-training-readiness-native-2026-11-03/evidence.json",
-      "source_record": "pairs.A02.regular.after",
+      "device_udid": "25C38DD6-C0E2-4F91-A8B4-F4D7B86741BF",
+      "sha256": "1e9b89c79c688f8f5e0d17b9c84f423f36fb119248c9a94806a7bacb0e0c7f97",
+      "source_json": "../activity-readiness-factor-evidence-2026-12-16/evidence.json",
+      "source_record": "devices.regular.captures.detail",
       "fixture_type": "seeded-readiness-actual-calculation",
-      "capture_scope": "Normal initial detail viewport: all five actual factors visible; Night+6. Lower chart not simultaneously visible. Native Back returns Activity and detail disappears.",
-      "back_exercised": true,
       "pose_readback_verified": false
     },
     "A12": {
@@ -2069,11 +2067,9 @@
   },
   "unmatched": [],
   "collection_note": "기존 인덱스의 기준 커밋은 역사적 묶음이다. 갱신한 개별 화면에는 source_revision/device_id/test를 별도로 기록한다. 다른 PNG를 이번 디자인 변경의 최신 검증으로 표시하지 않는다.",
-  "last_refresh_revision": "eeb20208ff3926e5ac291643fc2db23e20689ac7",
+  "last_refresh_revision": "824e9ddb5dc18ae0982da8c268db77849fe6fd5d",
   "last_refresh_screens": [
-    "W07",
-    "W21",
-    "W22"
+    "A02"
   ],
-  "last_refresh_note": "2026-11-30 · iPhone 17 · 운동 중 휴식, 복합 세션과 다음 운동 시작. 캡처별 커밋과 XCTest 결과를 기록."
+  "last_refresh_note": "Readiness factor evidence detail and five sheets in the feature gallery."
 }

@@ -1,7 +1,7 @@
 ---
 topic: 운동 준비도 요인별 근거
 date: 2026-12-16
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - ../solutions/architecture/2026-11-03-readiness-detail-factor-and-trend-layout.md
@@ -19,7 +19,7 @@ related_solutions:
 | 단계 | 파일 | 작업 |
 | --- | --- | --- |
 | 1 | `TrainingReadiness.swift`, `CalculateTrainingReadinessUseCase.swift`, `ActivityViewModel.swift` | 같은 계산에서 검증한 입력과 계산 기준을 점수에 함께 반환한다. RHR 조회 분기에 따라 실제 표본 시각 유무를 보존한다. |
-| 2 | `TrainingReadinessDetailView.swift`, Activity 경로, Shared 문자열 카탈로그 | 요인 행의 기존 위계와 색을 사용해 시트를 연다. 기존 기록 목록과 근육 지도에 연결한다. 집계가 다른 목록에는 원래 날짜나 기간을 근거 화면에 표시한다. |
+| 2 | `TrainingReadinessDetailView.swift`, Activity 경로, 기존 지표 목록, Shared 문자열 카탈로그 | 요인 행의 기존 위계와 색을 사용해 시트를 연다. 기존 기록 목록과 근육 지도에 연결한다. 집계가 다른 목록에는 원래 날짜나 기간을 근거 화면에 표시한다. |
 | 3 | `CalculateTrainingReadinessUseCaseTests.swift`, `TrainingReadinessDetailRedesignTests.swift`, 실제 디자인맵 | 수치와 입력 정합성, 다섯 요인의 화면 및 기록 진입, 날짜·표본 시각 경계를 확인한다. |
 
 계산 후 근거를 다시 조회하면 다른 데이터가 사용될 수 있다. 기존 계산기의 필터와 기준 집계를 재사용하고, 근거는 앱 메모리에 둔다. 상세 차트는 기존 조회 흐름을 사용한다. RHR의 당일 값에는 날짜만 표시하고 실제 표본 시각을 보존한 fallback만 시각을 함께 표시한다. 이력 제한은 실제로 확인할 수 있는 경우에만 명시한다. 누락, 기준일 미달, 실패에는 기존 A01의 점수 및 상태 계약을 적용한다.

@@ -1,6 +1,6 @@
 # A01·A02 운동 준비도 계산 근거
 
-[현행 화면과 변경 시안 비교](training-readiness-before-after.html) · [조작형 한국어 시안](training-readiness-evidence-proposal.html) · 기준 main [`2af0d46a`](https://github.com/gooson/DUNE/tree/2af0d46abf570f5ae9204cc5929bbe4b642848ce)
+[현행 화면과 변경 시안 비교](training-readiness-before-after.html) · [조작형 한국어 시안](training-readiness-evidence-proposal.html) · [A02 실제 앱 화면](../phone-design-map/actual/activity-readiness-factor-evidence-2026-12-16/index.html) · 기준 main [`2af0d46a`](https://github.com/gooson/DUNE/tree/2af0d46abf570f5ae9204cc5929bbe4b642848ce)
 
 통합 설계 1B의 검토안이다. 시안의 점수·기록·제한 시작일은 합성 데이터다. 기존 화면 기준은 [A01 레이아웃](index.html#activity), [A02 레이아웃](training-readiness-detail-a02.html), [테마맵 적용 기준](../theme-map/app-contract.md), [A01 날짜 표시 실제 화면](../phone-design-map/actual/activity-readiness-dates-2026-11-29/iphone-18-pro.png)과 [A02 실제 화면](../phone-design-map/actual/artist-themes/desertWarm/regular/dark/A02.png)을 참조했다.
 
@@ -52,3 +52,7 @@ A02 일간 차트는 저장된 준비도 스냅샷이다. 주·월·6개월·연
 - 합성 입력을 기존 식으로 별도 검산했다. 정상 가중 합 80.1점에 +3을 적용해 83점, 이력 일부 제한 가중 합 71.5점에 0을 적용해 72점이다. 브라우저에서 두 점수와 다섯 구성 점수를 대조했다. 수집 중·입력 누락·갱신 실패 예시에서는 점수와 A02 진입이 숨겨졌다.
 - 별도의 전후 비교 화면은 1170px에서 나란히 열리는 두 패널과 A01에서 A02로 이동하는 링크를 확인했다. 320px와 390px에서 현행·변경 전환을 클릭과 키보드로 확인했다. 비교 화면에 삽입된 A02에서도 다섯 요인과 기록 연결을 열었다.
 - iPhone 시안의 개정본에서 A01에는 기록 날짜만 표시되고 A02 기존 날짜 위치에 계산 시각이 표시되는 것을 확인했다. 다섯 요인 시트는 상세 화면과 폭이 일치하고 화면 아래쪽에 놓였다. 라이트·다크에서 앱 원화, 스크롤, 고정 탭과 시트를 함께 확인했다.
+
+## 실제 앱 확인
+
+전용 iPhone 18 Pro, iPad Pro 11형, Duo 외부·내부에서 A02와 다섯 요인 시트를 확인했다. 수면 단계 비율을 정수로 표시하는 검사를 네 화면에서 별도로 통과했다. 캡처는 밝은 모드·영어 앱과 합성 시드를 사용했다. Duo는 실행 전후 활성 디스플레이를 대조했으며, 내부 화면의 표시 방향을 보정한 경우 원본도 함께 보존했다. [실제 화면과 출처](../phone-design-map/actual/activity-readiness-factor-evidence-2026-12-16/index.html)
