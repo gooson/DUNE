@@ -7,7 +7,9 @@ struct WellnessRecordCoverageView: View {
     let bodyAgeSession: WellnessBodyAgeSession
     let bodyAgeResearch: WellnessBodyAgeResearchAccess?
 
+    @Environment(\.scenePhase) private var scenePhase
     @State private var coverage: Coverage?
+    @State private var coverageLoadID = UUID()
     @State private var isLoading = false
     @State private var loadFailed = false
     @State private var enteredAge = ""
@@ -29,7 +31,7 @@ struct WellnessRecordCoverageView: View {
                             ForEach(Coverage.Metric.allCases, id: \.self) { metric in
                                 if metric != .sleep { Divider().accessibilityHidden(true) }
                                 NavigationLink {
-                                    WellnessRecordCoverageDetail(metric: metric, history: coverage[metric], window: coverage.window)
+                                    WellnessRecordCoverageDetail(metric: metric, coverage: $coverage, unavailable: loadFailed)
                                 } label: {
                                     HStack(spacing: DS.Spacing.md) {
                                         VStack(alignment: .leading, spacing: DS.Spacing.xs) {
@@ -76,9 +78,19 @@ struct WellnessRecordCoverageView: View {
         .background { DetailWaveBackground() }
         .englishNavigationTitle("Record Coverage")
         .navigationBarTitleDisplayMode(.inline)
-        .task {
-            if bodyAgeSession.result == nil, let bodyAgeResearch { await bodyAgeSession.refresh(bodyAgeResearch.load) }
+        .task(id: scenePhase) {
+            guard scenePhase == .active else { return }
+            if let bodyAgeResearch { await bodyAgeSession.resume(bodyAgeResearch) }
             if coverage == nil { await load() }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .background {
+                bodyAgeSession.suspend()
+                coverageLoadID = UUID()
+                coverage = nil
+                isLoading = false
+                loadFailed = false
+            }
         }
         .onReceive(NotificationCenter.default.mainThreadPublisher(for: NearbyWorkoutCache.didChange)) { _ in
             guard let bodyAgeResearch, bodyAgeResearch.requestBirthDateAccess == nil else { return }
@@ -100,19 +112,8 @@ struct WellnessRecordCoverageView: View {
                 WellnessBodyAgeSummary(result: bodyAge, placement: .detail)
 
                 if let bodyAge {
-                    if bodyAge.estimate != nil {
-                        Text("Based on the last 14 completed days. This beta estimate is for wellness only.")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                        ForEach(bodyAge.factors) { factor in
-                            BodyAgeFactorRow(factor: factor)
-                        }
-                        if bodyAge.isPartial {
-                            Text("Daily averages use recorded days. Training totals include only observed minutes over two weeks.")
-                                .font(.footnote)
-                                .foregroundStyle(.secondary)
-                        }
-                    } else if bodyAge.days.allSatisfy({ $0.restingBPM == nil && $0.sleepMinutes == nil }) {
+                    if bodyAge.estimate == nil, !bodyAge.hasFailedReads,
+                       bodyAge.days.allSatisfy({ $0.restingBPM == nil && $0.sleepMinutes == nil }) {
                         Text("A recent resting heart rate or sleep record is needed.")
                             .font(.subheadline)
                     }
@@ -163,15 +164,15 @@ struct WellnessRecordCoverageView: View {
                     .buttonStyle(.plain)
                     .foregroundStyle(DS.Color.body)
                     .accessibilityIdentifier("wellness-body-age-method")
-                    .sheet(isPresented: $showsAgeMethod) {
-                        BodyAgeMethodView(result: bodyAge)
-                    }
                     if !bodyAge.days.isEmpty {
                         bodyAgeEvidence(bodyAge)
                     }
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .sheet(isPresented: $showsAgeMethod) {
+            BodyAgeMethodView(session: bodyAgeSession)
         }
     }
 
@@ -221,17 +222,18 @@ struct WellnessRecordCoverageView: View {
                     if let minutes = day.sleepMinutes {
                         Text(verbatim: Coverage.Metric.sleep.formatted(minutes))
                     }
-                    if let steps = day.steps { Text("\(Int(steps.rounded())) recorded steps") }
                     if let zones = day.zoneMinutes { Text("\(Int(zones)) weighted minutes") }
-                    if let run = day.activity?.runMinutes, run > 0 { Text("Running · \(run) min") }
-                    if let stairs = day.activity?.stairMinutes, stairs > 0 { Text("Stairs · \(stairs) min") }
-                    if let strength = day.activity?.strengthMinutes, strength > 0 { Text("Strength · \(strength) min") }
-                    if let fallback = day.activity?.fallbackMinutes, fallback > 0 {
-                        Text("\(fallback) min estimated without heart rate")
+                    if let strength = day.strengthMinutes { Text("Strength · \(Int(strength)) min") }
+                    if day.zoneMinutes != nil {
+                        if let measured = day.activity?.measuredZoneMinutes {
+                            Text("Heart rate · \(measured) weighted min")
+                        }
+                        if let fallback = day.activity?.fallbackMinutes, fallback > 0 {
+                            Text("\(fallback) min estimated without heart rate")
+                        }
                     }
-                    if let hours = day.activity?.watchHours, hours > 0 { Text("\(hours) hours with a Watch reading") }
                     if day.restingBPM == nil && day.sleepMinutes == nil && day.zoneMinutes == nil && day.strengthMinutes == nil {
-                        Text("No resting heart rate or sleep record")
+                        Text(result.hasFailedReads ? "Could not check all records" : "No eligible records")
                     } else if result.estimate != nil {
                         Text("Used for Estimate").fontWeight(.semibold)
                     }
@@ -249,7 +251,7 @@ struct WellnessRecordCoverageView: View {
         defer { isRequestingBirthDate = false }
         do {
             try await research.requestBirthDateAccess?()
-            await bodyAgeSession.refresh(research.load)
+            await bodyAgeSession.refresh(research.loadAfterPermissionChange ?? research.load)
             birthDateRequestFailed = false
         } catch {
             birthDateRequestFailed = true
@@ -359,15 +361,21 @@ struct WellnessRecordCoverageView: View {
     }
 
     private func load() async {
-        guard !isLoading else { return }
+        guard scenePhase == .active, !Task.isCancelled, !isLoading else { return }
+        let id = UUID()
+        coverageLoadID = id
         isLoading = true
-        defer { isLoading = false }
         do {
             let loaded = try await loadCoverage()
+            guard coverageLoadID == id else { return }
+            isLoading = false
             guard !Task.isCancelled else { return }
             coverage = loaded
             loadFailed = false
         } catch {
+            guard coverageLoadID == id else { return }
+            isLoading = false
+            guard !Task.isCancelled else { return }
             loadFailed = coverage == nil
         }
     }
@@ -398,7 +406,7 @@ private extension WellnessBodyAgeExperiment.Metric {
 }
 
 private struct BodyAgeMethodView: View {
-    let result: WellnessBodyAgeExperiment
+    let session: WellnessBodyAgeSession
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -410,6 +418,16 @@ private struct BodyAgeMethodView: View {
                             Text("How DUNE estimates body age")
                                 .font(.headline)
                                 .accessibilityAddTraits(.isHeader)
+                            if let result = session.result {
+                                BodyAgeObservationWindow(result: result)
+                                Text("Record Coverage shows 28 completed days.")
+                                    .foregroundStyle(.secondary)
+                                if result.historyCheckFailed {
+                                    Text("Could not check history availability").foregroundStyle(.secondary)
+                                }
+                            } else {
+                                Text("Loading records").foregroundStyle(.secondary)
+                            }
                             Text("DUNE adds the adjustments to your chronological age, rounds once and sets a minimum of 18. The values shown here are rounded separately.")
                             Text("The studies describe groups of people. DUNE’s conversion to years is experimental and cannot predict your lifespan.")
                                 .foregroundStyle(.secondary)
@@ -421,13 +439,10 @@ private struct BodyAgeMethodView: View {
                                 .foregroundStyle(.secondary)
                             ForEach(WellnessBodyAgeExperiment.Metric.allCases, id: \.self) { metric in
                                 Divider()
-                                if let factor = result.factors.first(where: { $0.id == metric }), result.estimate != nil {
-                                    BodyAgeFactorRow(factor: factor)
+                                if let result = session.result {
+                                    BodyAgeInputRow(result: result, metric: metric, compact: false)
                                 } else {
-                                    VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
-                                        Text(metric.title).font(.headline)
-                                        Text("Not included in this estimate").font(.caption).foregroundStyle(.secondary)
-                                    }
+                                    Text(metric.title).font(.headline)
                                 }
                                 Text(metric.explanation)
                                     .accessibilityIdentifier("wellness-body-age-rule-\(metric)")
@@ -436,6 +451,13 @@ private struct BodyAgeMethodView: View {
                                     Text("DUNE counts strength sessions separately. Daily step totals and peak VO₂ max do not change the estimate.")
                                 }
                             }
+                        }
+                    }
+                    StandardCard {
+                        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                            Text("Comparing periods").font(.headline).accessibilityAddTraits(.isHeader)
+                            Text("A different mix of records can change the estimate. DUNE needs comparable inputs from both periods to show a change.")
+                            Text("Only the current calculation is available here.").foregroundStyle(.secondary)
                         }
                     }
                     StandardCard {
@@ -513,24 +535,123 @@ private struct BodyAgeFactorRow: View {
     }
 }
 
+private struct BodyAgeObservationWindow: View {
+    let result: WellnessBodyAgeExperiment
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+            Text("14 completed days")
+            if let window = result.window, let lastDay = Calendar.current.date(byAdding: .day, value: -1, to: window.end) {
+                let format = Date.FormatStyle.dateTime.month(.abbreviated).day()
+                Text("\(window.start.formatted(format)) – \(lastDay.formatted(format))")
+            }
+        }
+        .font(.footnote)
+        .foregroundStyle(.secondary)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("wellness-body-age-observation-window")
+    }
+}
+
+private struct BodyAgeInputRow: View {
+    let result: WellnessBodyAgeExperiment
+    let metric: WellnessBodyAgeExperiment.Metric
+    let compact: Bool
+
+    var body: some View {
+        let factor = result.usedFactor(metric)
+        let available = result.factors.first { $0.id == metric }
+        let read = result.reads[metric]
+        let boundary = applicableBoundary(read?.limitedStart)
+        let workoutBoundary = applicableBoundary(read?.workoutLimitedStart)
+        VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+            if let factor, !compact {
+                BodyAgeFactorRow(factor: factor)
+            } else {
+                Text(metric.title).font(.footnote.weight(.medium))
+                if let factor {
+                    Text("\(factor.count) days used").foregroundStyle(.secondary)
+                } else if let available {
+                    Text("\(available.count) days available").foregroundStyle(.secondary)
+                } else {
+                    Text("Not included in this estimate").foregroundStyle(.secondary)
+                }
+            }
+            if read?.failed == true {
+                Text("Could not check all records").foregroundStyle(.secondary)
+            } else if available == nil, boundary == nil, workoutBoundary == nil, !compact {
+                Text("No eligible records").foregroundStyle(.secondary)
+            }
+            if let boundary {
+                let label: LocalizedStringKey = metric == .zones
+                    ? "Heart rate history from \(boundary)"
+                    : "History available from \(boundary)"
+                Text(label)
+                    .foregroundStyle(.secondary)
+            }
+            if let workoutBoundary {
+                Text("Workout history from \(workoutBoundary)").foregroundStyle(.secondary)
+            }
+            if metric == .zones, available != nil, !compact {
+                if let measured = result.measuredZoneMinutes {
+                    Text("Heart rate · \(measured) weighted min").foregroundStyle(.secondary)
+                }
+                if result.fallbackMinutes > 0 {
+                    Text("\(result.fallbackMinutes) min estimated without heart rate").foregroundStyle(.secondary)
+                }
+                if result.measuredZoneMinutes == nil, result.fallbackMinutes == 0 {
+                    Text("Heart rate breakdown unavailable").foregroundStyle(.secondary)
+                }
+            }
+        }
+        .font(.caption)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("wellness-body-age-input-\(metric)")
+    }
+
+    private func applicableBoundary(_ date: Date?) -> String? {
+        guard let date, let window = result.window, date > window.start else { return nil }
+        return date.formatted(.dateTime.month(.abbreviated).day().year())
+    }
+}
+
 @MainActor @Observable
 final class WellnessBodyAgeSession {
     private(set) var result: WellnessBodyAgeExperiment?
     private var refreshID = UUID()
+    private var isSuspended = false
     private(set) var manualAge: Int?
 
     func applyAge(_ age: Int) {
         guard WellnessBodyAgeExperiment.ageRange.contains(age), let result,
               result.chronologicalAge == nil || manualAge != nil else { return }
         manualAge = age
-        self.result = .init(chronologicalAge: age, days: result.days, peakVO2: result.peakVO2)
+        self.result = result.applyingAge(age)
     }
 
-    func refresh(_ load: @Sendable () async -> WellnessBodyAgeExperiment) async {
+    func suspend() {
+        isSuspended = true
+        refreshID = UUID()
+        result = nil
+    }
+
+    func resume(_ access: WellnessBodyAgeResearchAccess) async {
+        if isSuspended {
+            await refresh(access.loadAfterPermissionChange ?? access.load, resuming: true)
+        } else if result == nil {
+            await refresh(access.load)
+        }
+    }
+
+    func refresh(_ load: @Sendable () async -> WellnessBodyAgeExperiment, resuming: Bool = false) async {
+        guard !Task.isCancelled, resuming || !isSuspended else { return }
         let id = UUID()
         refreshID = id
+        result = nil
         let latest = await load()
         guard !Task.isCancelled, refreshID == id else { return }
+        if resuming { isSuspended = false }
         if latest.chronologicalAge != nil { manualAge = nil }
         result = latest
         if let manualAge { applyAge(manualAge) }
@@ -546,6 +667,8 @@ struct WellnessBodyAgeSummary: View {
     let placement: Placement
 
     @ScaledMetric(relativeTo: .largeTitle) private var numberSize = 42.0
+    @ScaledMetric(relativeTo: .caption) private var minimumInputWidth = 112.0
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: DS.Spacing.sm) {
@@ -571,8 +694,35 @@ struct WellnessBodyAgeSummary: View {
                     chronologicalAge
                 }
             }
+            if let result {
+                BodyAgeObservationWindow(result: result)
+                if placement == .entry && !dynamicTypeSize.isAccessibilitySize {
+                    ViewThatFits(in: .horizontal) {
+                        LazyVGrid(columns: [
+                            GridItem(.flexible(minimum: minimumInputWidth), alignment: .topLeading),
+                            GridItem(.flexible(minimum: minimumInputWidth), alignment: .topLeading)
+                        ], alignment: .leading) {
+                            inputs(result)
+                        }
+                        .frame(minWidth: 2 * minimumInputWidth + DS.Spacing.md)
+                        stackedInputs(result)
+                    }
+                } else {
+                    stackedInputs(result)
+                }
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func stackedInputs(_ result: WellnessBodyAgeExperiment) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.sm) { inputs(result) }
+    }
+
+    private func inputs(_ result: WellnessBodyAgeExperiment) -> some View {
+        ForEach(WellnessBodyAgeExperiment.Metric.allCases, id: \.self) { metric in
+            BodyAgeInputRow(result: result, metric: metric, compact: placement == .entry)
+        }
     }
 
     @ViewBuilder private var estimate: some View {
@@ -582,7 +732,7 @@ struct WellnessBodyAgeSummary: View {
                     .font(.system(size: numberSize, weight: .bold, design: .rounded))
                     .monospacedDigit()
                     .foregroundStyle(DS.Color.body)
-                let label: LocalizedStringKey = result?.isPartial == true ? "Partial Estimate" : "Estimate"
+                let label: LocalizedStringKey = result?.isPartial == true ? "Partial DUNE Estimate" : "DUNE Estimate"
                 Text(label)
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -619,6 +769,9 @@ struct WellnessBodyAgeSummary: View {
 
     private var pendingTitle: LocalizedStringKey {
         guard let result else { return "Loading records" }
+        if result.hasFailedReads && result.factors.allSatisfy({ $0.id != .restingHeartRate && $0.id != .sleep }) {
+            return "Could not check all records"
+        }
         guard let age = result.chronologicalAge else { return "Enter age in details" }
         if !WellnessBodyAgeExperiment.ageRange.contains(age) { return "Outside the research age range" }
         return "Collecting more records"
@@ -631,12 +784,28 @@ struct WellnessBodyAgeSummary: View {
 
 private struct WellnessRecordCoverageDetail: View {
     let metric: WellnessRecordCoverage.Metric
-    let history: WellnessRecordCoverage.History
-    let window: WellnessRecordCoverage.Window
+    @Binding var coverage: WellnessRecordCoverage?
+    let unavailable: Bool
 
     var body: some View {
+        Group {
+            if let coverage {
+                records(history: coverage[metric], window: coverage.window)
+            } else if unavailable {
+                Text("Could not load")
+            } else {
+                ProgressView()
+            }
+        }
+        .accessibilityIdentifier("wellness-record-coverage-detail")
+        .background { DetailWaveBackground() }
+        .englishNavigationTitle("Record Details")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func records(history: WellnessRecordCoverage.History, window: WellnessRecordCoverage.Window) -> some View {
         let readings = history.readings
-        ScrollView {
+        return ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.lg) {
                 VStack(alignment: .leading, spacing: DS.Spacing.xs) {
                     Text(metric.title).font(DS.Typography.sectionTitle)
@@ -683,10 +852,6 @@ private struct WellnessRecordCoverageDetail: View {
             .frame(maxWidth: 620)
             .frame(maxWidth: .infinity)
         }
-        .accessibilityIdentifier("wellness-record-coverage-detail")
-        .background { DetailWaveBackground() }
-        .englishNavigationTitle("Record Details")
-        .navigationBarTitleDisplayMode(.inline)
     }
 }
 

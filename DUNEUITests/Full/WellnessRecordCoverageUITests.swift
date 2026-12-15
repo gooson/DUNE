@@ -47,7 +47,7 @@ final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
 
     private func revealBodyAgeCard(_ link: XCUIElement) {
         let visibleBottom = app.frame.maxY - 84
-        if link.frame.maxY > visibleBottom {
+        for _ in 0..<3 where link.frame.maxY > visibleBottom {
             let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.72))
             let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.52))
             start.press(forDuration: 0.08, thenDragTo: end)
@@ -239,7 +239,56 @@ final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-body-age-evidence", maxSwipes: 6))
         evidence.tap()
         XCTAssertTrue(element("wellness-body-age-evidence-row-0").waitForExistence(timeout: 5))
-        assertAgeLabel("wellness-body-age-evidence-row-1", contains: "No resting heart rate or sleep record")
+        assertAgeLabel("wellness-body-age-evidence-row-1", contains: "No eligible records")
         VisualAudit.capture("H15 wellness body age beta evidence-sparse")
+    }
+
+    func testBodyAgePartialEvidenceIdentifiesLimitedHistoryAndFallbackMinutes() {
+        launchBodyAgeFixture("partial")
+        let link = coverageLink()
+        revealBodyAgeCard(link)
+        assertAgeLabel("wellness-body-age-entry-estimate", contains: "Partial DUNE Estimate", within: link)
+        VisualAudit.capture("H01 wellness body age beta partial")
+
+        enterCoverage(from: link)
+        assertAgeLabel("wellness-body-age-observation-window", contains: "14 completed days")
+        assertAgeLabel("wellness-body-age-factor-restingHeartRate", contains: "5 days")
+        VisualAudit.capture("H15 wellness body age beta partial")
+        let method = "wellness-body-age-method"
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(method, maxSwipes: 8))
+        element(method).tap()
+        let scroll = element("wellness-body-age-method-scroll")
+        XCTAssertTrue(scroll.waitForExistence(timeout: 5))
+        VisualAudit.capture("H15 wellness body age beta method-partial")
+        let limited = app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH %@", "History available from")).firstMatch
+        let fallback = app.staticTexts["5 min estimated without heart rate"].firstMatch
+        for _ in 0..<6 where !limited.isHittable { scroll.swipeUp() }
+        XCTAssertTrue(limited.isHittable)
+        VisualAudit.capture("H15 wellness body age beta history-limited")
+        for _ in 0..<6 where !fallback.isHittable { scroll.swipeUp() }
+        XCTAssertTrue(fallback.isHittable)
+        VisualAudit.capture("H15 wellness body age beta fallback")
+    }
+
+    func testBodyAgeFailedReadRemainsDistinctFromMissingRecords() {
+        launchBodyAgeFixture("failed")
+        let link = coverageLink()
+        revealBodyAgeCard(link)
+        assertAgeLabel("wellness-body-age-entry-pending", contains: "Could not check all records", within: link)
+        VisualAudit.capture("H01 wellness body age beta failed")
+
+        enterCoverage(from: link)
+        assertAgeLabel("wellness-body-age-detail-pending", contains: "Could not check all records")
+        XCTAssertFalse(element("wellness-body-age-detail-estimate").exists)
+        VisualAudit.capture("H15 wellness body age beta failed")
+        let method = "wellness-body-age-method"
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(method, maxSwipes: 8))
+        element(method).tap()
+        let scroll = element("wellness-body-age-method-scroll")
+        XCTAssertTrue(scroll.waitForExistence(timeout: 5))
+        let failure = app.staticTexts["Could not check all records"].firstMatch
+        for _ in 0..<6 where !failure.isHittable { scroll.swipeUp() }
+        XCTAssertTrue(failure.isHittable)
+        VisualAudit.capture("H15 wellness body age beta method-failed")
     }
 }

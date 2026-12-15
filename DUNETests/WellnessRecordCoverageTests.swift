@@ -124,6 +124,33 @@ struct WellnessBodyAgeExperimentTests {
         #expect(Model(chronologicalAge: 43, days: days(steps: nil, bpm: nil, sleep: 300)).estimate == 45)
     }
 
+    @Test func evidenceUsesTheSameInputsAsTheEstimate() throws {
+        let window = DateInterval(start: now, duration: 14 * 86_400)
+        let start = now.addingTimeInterval(2 * 86_400)
+        let recorded = Model.Day(date: start, restingBPM: 60, sleepMinutes: nil,
+                                 activity: .init(date: start, steps: nil, watchHours: 10, zoneMinutes: 7,
+                                                 fallbackMinutes: 3, measuredZoneMinutes: 4))
+        let excluded = Model.Day(date: now, restingBPM: nil, sleepMinutes: nil,
+                                 activity: .init(date: now, steps: nil, watchHours: 5, zoneMinutes: 8,
+                                                 fallbackMinutes: 8, measuredZoneMinutes: 0))
+        let result = Model(chronologicalAge: nil, days: [recorded, excluded], window: window, reads: [
+            .sleep: .init(failed: true), .restingHeartRate: .init(limitedStart: start)
+        ])
+        #expect(result.usedFactor(.restingHeartRate) == nil)
+        let estimated = result.applyingAge(43)
+        #expect(estimated.estimate == 43 && estimated.isPartial)
+        #expect(estimated.usedFactor(.restingHeartRate)?.count == 1)
+        #expect(estimated.usedFactor(.zones)?.value == 3.5)
+        #expect(estimated.usedFactor(.sleep) == nil && estimated.hasFailedReads)
+        #expect(estimated.reads[.restingHeartRate]?.limitedStart == start)
+        #expect(estimated.window == window)
+        #expect(estimated.measuredZoneMinutes == 4 && estimated.fallbackMinutes == 3)
+        let activity = try #require(recorded.activity)
+        let bytes = try JSONEncoder().encode(activity)
+        let mirrored = try JSONDecoder().decode(Model.Activity.self, from: bytes)
+        #expect(mirrored.zoneMinutes == activity.zoneMinutes && mirrored.measuredZoneMinutes == nil)
+    }
+
     @Test func reserveZonesRespectMinuteBoundariesAndGaps() {
         var watch = Model.WatchDay()
         let start = Date(timeIntervalSince1970: 1_800_000_000)
@@ -277,6 +304,70 @@ struct WellnessBodyAgeExperimentTests {
         markStarted.finish()
         await first.value
         #expect(session.result?.chronologicalAge == 40)
+    }
+
+    @MainActor @Test func invalidatedReadCannotRestoreEvidenceAfterBackgrounding() async {
+        let session = WellnessBodyAgeSession()
+        let result = Model(chronologicalAge: 43, days: days())
+        await session.refresh { result }
+        let (started, markStarted) = AsyncStream<Void>.makeStream()
+        let (continueReading, resumeRead) = AsyncStream<Void>.makeStream()
+        let read = Task {
+            await session.refresh {
+                var iterator = continueReading.makeAsyncIterator()
+                markStarted.yield(())
+                _ = await iterator.next()
+                return result
+            }
+        }
+        var start = started.makeAsyncIterator()
+        _ = await start.next()
+        session.suspend()
+        #expect(session.result == nil)
+        resumeRead.finish()
+        markStarted.finish()
+        await read.value
+        #expect(session.result == nil)
+        await session.refresh { result }
+        #expect(session.result == nil)
+        await session.resume(.init(
+            load: { result }, requestBirthDateAccess: nil,
+            loadAfterPermissionChange: { .init(chronologicalAge: 43, days: []) }
+        ))
+        #expect(session.result?.estimate == nil)
+        #expect(session.result?.usedFactor(.restingHeartRate) == nil)
+    }
+
+    @MainActor @Test func cancelledResumeStillRequiresFreshPermissionRead() async {
+        let session = WellnessBodyAgeSession()
+        let (started, markStarted) = AsyncStream<Void>.makeStream()
+        let (pending, release) = AsyncStream<Void>.makeStream()
+        session.suspend()
+        let resume = Task {
+            await session.resume(.init(
+                load: { .init(chronologicalAge: 40, days: []) },
+                requestBirthDateAccess: nil,
+                loadAfterPermissionChange: {
+                    var waiter = pending.makeAsyncIterator()
+                    markStarted.yield(())
+                    _ = await waiter.next()
+                    return .init(chronologicalAge: 41, days: [])
+                }
+            ))
+        }
+        var start = started.makeAsyncIterator()
+        _ = await start.next()
+        resume.cancel()
+        release.finish()
+        markStarted.finish()
+        await resume.value
+        #expect(session.result == nil)
+        await session.resume(.init(
+            load: { .init(chronologicalAge: 40, days: []) },
+            requestBirthDateAccess: nil,
+            loadAfterPermissionChange: { .init(chronologicalAge: 42, days: []) }
+        ))
+        #expect(session.result?.chronologicalAge == 42)
     }
 
     @Test func calculatesAgeOnlyFromValidBirthDates() throws {

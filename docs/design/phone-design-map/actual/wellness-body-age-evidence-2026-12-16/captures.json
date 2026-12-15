@@ -1,0 +1,1182 @@
+{
+  "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+  "platforms": {
+    "iPhone": {
+      "tests": {
+        "executed": 4,
+        "passed": 4,
+        "skipped": 0,
+        "failed": 0
+      },
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-26-18-+0900.xcresult"
+    },
+    "iPad": {
+      "tests": {
+        "executed": 2,
+        "passed": 2,
+        "skipped": 0,
+        "failed": 0
+      },
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-33-08-+0900.xcresult"
+    },
+    "Duo-folded": {
+      "tests": {
+        "executed": 2,
+        "passed": 2,
+        "skipped": 0,
+        "failed": 0
+      },
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-36-30-+0900.xcresult",
+      "display_readback": {
+        "before": {
+          "name": "LCD",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "bounds": [
+            [
+              0,
+              0
+            ],
+            [
+              1398,
+              2034
+            ]
+          ],
+          "currentOrientation": "rot0",
+          "pointScale": 3
+        },
+        "after": {
+          "name": "LCD",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "bounds": [
+            [
+              0,
+              0
+            ],
+            [
+              1398,
+              2034
+            ]
+          ],
+          "currentOrientation": "rot0",
+          "pointScale": 3
+        }
+      },
+      "device": "4D0C4657-16ED-4A7A-BA3F-67157B5FBC97",
+      "hinge_degrees": null
+    },
+    "Duo-unfolded": {
+      "tests": {
+        "executed": 2,
+        "passed": 2,
+        "skipped": 0,
+        "failed": 0
+      },
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-40-16-+0900.xcresult",
+      "display_readback": {
+        "before": {
+          "name": "LCD-1",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "bounds": [
+            [
+              0,
+              0
+            ],
+            [
+              2007,
+              2853
+            ]
+          ],
+          "currentOrientation": "rot90",
+          "pointScale": 3
+        },
+        "after": {
+          "name": "LCD-1",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "bounds": [
+            [
+              0,
+              0
+            ],
+            [
+              2007,
+              2853
+            ]
+          ],
+          "currentOrientation": "rot90",
+          "pointScale": 3
+        }
+      },
+      "device": "4D0C4657-16ED-4A7A-BA3F-67157B5FBC97",
+      "hinge_degrees": null
+    }
+  },
+  "captured": [
+    {
+      "configuration": "iPhone",
+      "screen": "H15",
+      "state": "evidence-ready",
+      "file": "iPhone-h15-evidence-ready.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "638dcaa355324db56da594dc3789825fc5cee0f6a79cdb56bd2e03f8bcc797a4",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-26-18-+0900.xcresult",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "BF6454AC-D02C-4937-9E89-65F48720F059",
+        "deviceName": "iPhone 18 Pro Max-wt-DUNE-4276-edc2118e8e5e",
+        "exportedFileName": "5D5279C1-3B2E-42DF-85F3-623EDD1E2D59.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "screen-0-1320x2868-H15 wellness body age beta evidence-ready_0_F12993C6-BF89-4A20-ACDE-4856A5D8BF7B.png",
+        "timestamp": 1797352197.751
+      }
+    },
+    {
+      "configuration": "iPhone",
+      "screen": "H15",
+      "state": "sources-ready",
+      "file": "iPhone-h15-sources-ready.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "09571b220888e7584625b69036c928d39776e16a149ea0040130f4e3fa9b9254",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-26-18-+0900.xcresult",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "BF6454AC-D02C-4937-9E89-65F48720F059",
+        "deviceName": "iPhone 18 Pro Max-wt-DUNE-4276-edc2118e8e5e",
+        "exportedFileName": "1ACAB69E-8609-4928-BE6D-260A802D425D.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "screen-0-1320x2868-H15 wellness body age beta sources-ready_0_B19BB000-C9EB-4D4F-A0AC-8444124DBB40.png",
+        "timestamp": 1797352188.845
+      }
+    },
+    {
+      "configuration": "iPhone",
+      "screen": "H15",
+      "state": "method-ready",
+      "file": "iPhone-h15-method-ready.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "1a39f8ec0caefab3935fdfb24ec1c07ba7f6c13b4158c45cf63984b1108b1b5a",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-26-18-+0900.xcresult",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "BF6454AC-D02C-4937-9E89-65F48720F059",
+        "deviceName": "iPhone 18 Pro Max-wt-DUNE-4276-edc2118e8e5e",
+        "exportedFileName": "FC228BF7-0AF9-4BB9-8131-7D598270A3A7.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "screen-0-1320x2868-H15 wellness body age beta method-ready_0_86F1EAD9-3694-43C1-96CC-1C8C689055EE.png",
+        "timestamp": 1797352182.598
+      }
+    },
+    {
+      "configuration": "iPhone",
+      "screen": "H15",
+      "state": "ready",
+      "file": "iPhone-h15-ready.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "e1c7ede12a0edee154d781272ef39c862898731bd94221d1ce7872f32901e1c2",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-26-18-+0900.xcresult",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "BF6454AC-D02C-4937-9E89-65F48720F059",
+        "deviceName": "iPhone 18 Pro Max-wt-DUNE-4276-edc2118e8e5e",
+        "exportedFileName": "85FF9E19-888F-4104-8819-74FC1AD6D750.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "screen-0-1320x2868-H15 wellness body age beta ready_0_0F0661F4-4641-4007-9712-DD5E40FD9EBC.png",
+        "timestamp": 1797352175.722
+      }
+    },
+    {
+      "configuration": "iPhone",
+      "screen": "H01",
+      "state": "ready",
+      "file": "iPhone-h01-ready.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "adbcc3256275f93ac18f9ab3206874faae739b52d2be3404ad1f35718ddeea3e",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-26-18-+0900.xcresult",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "BF6454AC-D02C-4937-9E89-65F48720F059",
+        "deviceName": "iPhone 18 Pro Max-wt-DUNE-4276-edc2118e8e5e",
+        "exportedFileName": "E41F0D02-EF4B-4423-AE88-E9C16907A234.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "screen-0-1320x2868-H01 wellness body age beta ready_0_CC7F8682-9C98-4103-9982-8E8A67882550.png",
+        "timestamp": 1797352169.143
+      }
+    },
+    {
+      "configuration": "iPhone",
+      "screen": "H15",
+      "state": "evidence-sparse",
+      "file": "iPhone-h15-evidence-sparse.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "5d1cc8c49064cdd54264deb6dc88ceb684356e1ebc02077a71a40b727a904b72",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsKnownAgeAndEvidenceWithoutAnEstimate()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-26-18-+0900.xcresult",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "BF6454AC-D02C-4937-9E89-65F48720F059",
+        "deviceName": "iPhone 18 Pro Max-wt-DUNE-4276-edc2118e8e5e",
+        "exportedFileName": "8D442A5A-89A0-4DD8-BD94-3C87B43346AC.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "screen-0-1320x2868-H15 wellness body age beta evidence-sparse_0_F842F7A7-19E0-4260-AB0F-C741E1A545F0.png",
+        "timestamp": 1797352255.908
+      }
+    },
+    {
+      "configuration": "iPhone",
+      "screen": "H15",
+      "state": "method-sparse",
+      "file": "iPhone-h15-method-sparse.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "287ff0239676f4a9a11f0ba1f2e9270808fdded9a6ba20dde949fc5b5ec7185b",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsKnownAgeAndEvidenceWithoutAnEstimate()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-26-18-+0900.xcresult",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "BF6454AC-D02C-4937-9E89-65F48720F059",
+        "deviceName": "iPhone 18 Pro Max-wt-DUNE-4276-edc2118e8e5e",
+        "exportedFileName": "66176CCE-C0DD-4AF7-9EB2-373C6D517F43.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "screen-0-1320x2868-H15 wellness body age beta method-sparse_0_BBF4BD6A-0DBE-4987-AC8E-2240996909CB.png",
+        "timestamp": 1797352242.352
+      }
+    },
+    {
+      "configuration": "iPhone",
+      "screen": "H15",
+      "state": "sparse",
+      "file": "iPhone-h15-sparse.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "c1e4b8f96a7f1fac840f0c80190db2c56fd83bf483824a7e8a6d35f755048c63",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsKnownAgeAndEvidenceWithoutAnEstimate()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-26-18-+0900.xcresult",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "BF6454AC-D02C-4937-9E89-65F48720F059",
+        "deviceName": "iPhone 18 Pro Max-wt-DUNE-4276-edc2118e8e5e",
+        "exportedFileName": "E118A109-D93F-4838-AEC8-584234B6D744.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "screen-0-1320x2868-H15 wellness body age beta sparse_0_E3927842-B4E7-4B2F-901D-04397AE8F066.png",
+        "timestamp": 1797352236.746
+      }
+    },
+    {
+      "configuration": "iPhone",
+      "screen": "H01",
+      "state": "sparse",
+      "file": "iPhone-h01-sparse.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "f025ac464b89355c0be5a754d5e2afe4a825adc79c132689cebe73381f125788",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsKnownAgeAndEvidenceWithoutAnEstimate()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-26-18-+0900.xcresult",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "BF6454AC-D02C-4937-9E89-65F48720F059",
+        "deviceName": "iPhone 18 Pro Max-wt-DUNE-4276-edc2118e8e5e",
+        "exportedFileName": "0CAC8B77-90E8-4F07-9DE2-7BD4E7B904B6.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "screen-0-1320x2868-H01 wellness body age beta sparse_0_ED8487DC-BBAE-413D-A1BA-39E2A38F2196.png",
+        "timestamp": 1797352230.146
+      }
+    },
+    {
+      "configuration": "iPhone",
+      "screen": "H15",
+      "state": "method-failed",
+      "file": "iPhone-h15-method-failed.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "7064d8675f1ad7bff3511d60f8a38320f05831b5bfb1a1efab3ea4829e27e024",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeFailedReadRemainsDistinctFromMissingRecords()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-26-18-+0900.xcresult",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "BF6454AC-D02C-4937-9E89-65F48720F059",
+        "deviceName": "iPhone 18 Pro Max-wt-DUNE-4276-edc2118e8e5e",
+        "exportedFileName": "FB03BF0E-3902-492A-962A-30927E461025.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "screen-0-1320x2868-H15 wellness body age beta method-failed_0_F3A4CD99-AE17-4BE5-93F4-E1C2898C8C03.png",
+        "timestamp": 1797352291.28
+      }
+    },
+    {
+      "configuration": "iPhone",
+      "screen": "H15",
+      "state": "failed",
+      "file": "iPhone-h15-failed.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "28bfdae84a46322118eebf19067f24bbef804d74f4011dc9a72a8cd2e7f6d4a7",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeFailedReadRemainsDistinctFromMissingRecords()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-26-18-+0900.xcresult",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "BF6454AC-D02C-4937-9E89-65F48720F059",
+        "deviceName": "iPhone 18 Pro Max-wt-DUNE-4276-edc2118e8e5e",
+        "exportedFileName": "D8ED359D-8D3B-49B5-B257-7AAB26BA8A00.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "screen-0-1320x2868-H15 wellness body age beta failed_0_8CD2A645-4F96-47AC-805F-ABB7A38FFA90.png",
+        "timestamp": 1797352286.467
+      }
+    },
+    {
+      "configuration": "iPhone",
+      "screen": "H01",
+      "state": "failed",
+      "file": "iPhone-h01-failed.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "93327945b9269119443adf36f661f7b2aa7f2a6cf098e29a327e54d59b32959c",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeFailedReadRemainsDistinctFromMissingRecords()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-26-18-+0900.xcresult",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "BF6454AC-D02C-4937-9E89-65F48720F059",
+        "deviceName": "iPhone 18 Pro Max-wt-DUNE-4276-edc2118e8e5e",
+        "exportedFileName": "CBF09E15-2ABD-44DF-9313-10987B96267D.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "screen-0-1320x2868-H01 wellness body age beta failed_0_6C1D0D54-0B6B-47BD-9BD0-D26AADA05D62.png",
+        "timestamp": 1797352282.131
+      }
+    },
+    {
+      "configuration": "iPhone",
+      "screen": "H15",
+      "state": "fallback",
+      "file": "iPhone-h15-fallback.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "b734255ec968d9de16d42e7019226d0ad5b77c34cdd707ef676217b495e4bea4",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgePartialEvidenceIdentifiesLimitedHistoryAndFallbackMinutes()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-26-18-+0900.xcresult",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "BF6454AC-D02C-4937-9E89-65F48720F059",
+        "deviceName": "iPhone 18 Pro Max-wt-DUNE-4276-edc2118e8e5e",
+        "exportedFileName": "CBF0AD96-1938-4DE6-AB59-FD1FCF5F04D1.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "screen-0-1320x2868-H15 wellness body age beta fallback_0_A3BE5880-7B25-48FC-8585-695D9D29AA38.png",
+        "timestamp": 1797352330.755
+      }
+    },
+    {
+      "configuration": "iPhone",
+      "screen": "H15",
+      "state": "history-limited",
+      "file": "iPhone-h15-history-limited.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "b734255ec968d9de16d42e7019226d0ad5b77c34cdd707ef676217b495e4bea4",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgePartialEvidenceIdentifiesLimitedHistoryAndFallbackMinutes()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-26-18-+0900.xcresult",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "BF6454AC-D02C-4937-9E89-65F48720F059",
+        "deviceName": "iPhone 18 Pro Max-wt-DUNE-4276-edc2118e8e5e",
+        "exportedFileName": "5DAE4612-940D-4473-9963-20D7B3653989.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "screen-0-1320x2868-H15 wellness body age beta history-limited_0_9729D141-073B-4113-A7D7-36D0F3DC1CE7.png",
+        "timestamp": 1797352329.138
+      }
+    },
+    {
+      "configuration": "iPhone",
+      "screen": "H15",
+      "state": "method-partial",
+      "file": "iPhone-h15-method-partial.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "b734255ec968d9de16d42e7019226d0ad5b77c34cdd707ef676217b495e4bea4",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgePartialEvidenceIdentifiesLimitedHistoryAndFallbackMinutes()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-26-18-+0900.xcresult",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "BF6454AC-D02C-4937-9E89-65F48720F059",
+        "deviceName": "iPhone 18 Pro Max-wt-DUNE-4276-edc2118e8e5e",
+        "exportedFileName": "7B3A1260-F25A-4A72-B25C-D091E85E96F8.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "screen-0-1320x2868-H15 wellness body age beta method-partial_0_38B35A9A-187C-46BD-AAF1-40977CD34F4F.png",
+        "timestamp": 1797352327.53
+      }
+    },
+    {
+      "configuration": "iPhone",
+      "screen": "H15",
+      "state": "partial",
+      "file": "iPhone-h15-partial.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "b00c767ef435b68b1981829b5ba955eb47a1a28b3846888c148276a061733a72",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgePartialEvidenceIdentifiesLimitedHistoryAndFallbackMinutes()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-26-18-+0900.xcresult",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "BF6454AC-D02C-4937-9E89-65F48720F059",
+        "deviceName": "iPhone 18 Pro Max-wt-DUNE-4276-edc2118e8e5e",
+        "exportedFileName": "E9052B1B-D6E6-4244-AAA3-1494C0A843A0.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "screen-0-1320x2868-H15 wellness body age beta partial_0_3F26B6DF-55D6-4413-BFFA-E1952CE7B3CE.png",
+        "timestamp": 1797352323.104
+      }
+    },
+    {
+      "configuration": "iPhone",
+      "screen": "H01",
+      "state": "partial",
+      "file": "iPhone-h01-partial.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "3650867044329cfe22580baf6d4b6f4d2087dacdac97c01ae0895b33e5a5ca95",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgePartialEvidenceIdentifiesLimitedHistoryAndFallbackMinutes()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-26-18-+0900.xcresult",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "BF6454AC-D02C-4937-9E89-65F48720F059",
+        "deviceName": "iPhone 18 Pro Max-wt-DUNE-4276-edc2118e8e5e",
+        "exportedFileName": "F73876CB-50B3-460B-A4B0-132133C04BA6.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "screen-0-1320x2868-H01 wellness body age beta partial_0_7A26A0F6-2E25-4EE5-BC46-69B1439D2116.png",
+        "timestamp": 1797352317.641
+      }
+    },
+    {
+      "configuration": "iPad",
+      "screen": "H15",
+      "state": "evidence-ready",
+      "file": "iPad-h15-evidence-ready.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "486660092465c388a40c15e33df61d3c1f283f2ba7b516c501c447cbacf6fae8",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-33-08-+0900.xcresult",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "6FC0D999-0272-46FE-9915-599B5B7A776D",
+        "deviceName": "iPad Pro 13-inch (M5)-wt-DUNE-4276-edc2118e8e5e",
+        "exportedFileName": "CD30C390-CED5-4D3D-858F-91EAB5D3668E.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "screen-0-2064x2752-H15 wellness body age beta evidence-ready_0_90C517A3-4AAC-4EAA-8715-CCEF015D7974.png",
+        "timestamp": 1797352488.047
+      }
+    },
+    {
+      "configuration": "iPad",
+      "screen": "H15",
+      "state": "sources-ready",
+      "file": "iPad-h15-sources-ready.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "2f2c381fbec4b5198a407b72ec53ee3cdaa6ad9b7a42d8aa836bc6aa9c847ff9",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-33-08-+0900.xcresult",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "6FC0D999-0272-46FE-9915-599B5B7A776D",
+        "deviceName": "iPad Pro 13-inch (M5)-wt-DUNE-4276-edc2118e8e5e",
+        "exportedFileName": "25836451-AAF9-498F-AF97-BDDA5AB01E4C.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "screen-0-2064x2752-H15 wellness body age beta sources-ready_0_B20117DF-31B5-4E7E-AB31-23CB8B807EE3.png",
+        "timestamp": 1797352478.769
+      }
+    },
+    {
+      "configuration": "iPad",
+      "screen": "H15",
+      "state": "method-ready",
+      "file": "iPad-h15-method-ready.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "5f07a260e6b39c6f0890781d38c19cbf36298f6e10757c8db0e58a32695ddc91",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-33-08-+0900.xcresult",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "6FC0D999-0272-46FE-9915-599B5B7A776D",
+        "deviceName": "iPad Pro 13-inch (M5)-wt-DUNE-4276-edc2118e8e5e",
+        "exportedFileName": "E9AB61F6-D814-4960-8D06-C2F50119D669.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "screen-0-2064x2752-H15 wellness body age beta method-ready_0_97B70907-9F07-4306-AF63-2EC447F1D1EB.png",
+        "timestamp": 1797352471.245
+      }
+    },
+    {
+      "configuration": "iPad",
+      "screen": "H15",
+      "state": "ready",
+      "file": "iPad-h15-ready.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "d3b8540f250ee7448ef70f12a31ea0f7e6408bbe699a39a2b80d4d0ebabc8296",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-33-08-+0900.xcresult",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "6FC0D999-0272-46FE-9915-599B5B7A776D",
+        "deviceName": "iPad Pro 13-inch (M5)-wt-DUNE-4276-edc2118e8e5e",
+        "exportedFileName": "ED2D4A7A-8FF3-4B52-832C-4015FB28A443.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "screen-0-2064x2752-H15 wellness body age beta ready_0_31F12125-3D7E-45FF-8968-B286029C3C5F.png",
+        "timestamp": 1797352464.311
+      }
+    },
+    {
+      "configuration": "iPad",
+      "screen": "H01",
+      "state": "ready",
+      "file": "iPad-h01-ready.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "b1ca160a0961db16fee84c5827eab9275fb965387f05182433d71446c01a759e",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-33-08-+0900.xcresult",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "6FC0D999-0272-46FE-9915-599B5B7A776D",
+        "deviceName": "iPad Pro 13-inch (M5)-wt-DUNE-4276-edc2118e8e5e",
+        "exportedFileName": "A8F92D7F-501E-4DCA-ADD1-9343F032877E.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "screen-0-2064x2752-H01 wellness body age beta ready_0_C0022475-210D-426B-B2A5-AB6BA0232349.png",
+        "timestamp": 1797352457.649
+      }
+    },
+    {
+      "configuration": "iPad",
+      "screen": "H15",
+      "state": "comparison-partial",
+      "file": "iPad-h15-comparison-partial.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "d8d53b725ec8cac9a004b07a616688b418f051712a31a3d54d886cb7edcf0ae3",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgePartialEvidenceIdentifiesLimitedHistoryAndFallbackMinutes()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-33-08-+0900.xcresult",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "6FC0D999-0272-46FE-9915-599B5B7A776D",
+        "deviceName": "iPad Pro 13-inch (M5)-wt-DUNE-4276-edc2118e8e5e",
+        "exportedFileName": "F1DB5866-6E8B-42BC-861E-A01C670A25A1.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "screen-0-2064x2752-H15 wellness body age beta fallback_0_CB6BA374-8340-422F-B98E-07DF794B290E.png",
+        "timestamp": 1797352530.093
+      }
+    },
+    {
+      "configuration": "iPad",
+      "screen": "H15",
+      "state": "history-limited",
+      "file": "iPad-h15-history-limited.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "359047b0415a4a598baa4f816bcb7d1fb8624d218277210504ac4bf6d614d831",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgePartialEvidenceIdentifiesLimitedHistoryAndFallbackMinutes()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-33-08-+0900.xcresult",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "6FC0D999-0272-46FE-9915-599B5B7A776D",
+        "deviceName": "iPad Pro 13-inch (M5)-wt-DUNE-4276-edc2118e8e5e",
+        "exportedFileName": "6109E82A-2541-429F-BD2A-2F145BB730CB.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "screen-0-2064x2752-H15 wellness body age beta history-limited_0_E4E7BC0F-00A3-428E-98A9-705129863BA0.png",
+        "timestamp": 1797352525.734
+      }
+    },
+    {
+      "configuration": "iPad",
+      "screen": "H15",
+      "state": "method-partial",
+      "file": "iPad-h15-method-partial.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "359047b0415a4a598baa4f816bcb7d1fb8624d218277210504ac4bf6d614d831",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgePartialEvidenceIdentifiesLimitedHistoryAndFallbackMinutes()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-33-08-+0900.xcresult",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "6FC0D999-0272-46FE-9915-599B5B7A776D",
+        "deviceName": "iPad Pro 13-inch (M5)-wt-DUNE-4276-edc2118e8e5e",
+        "exportedFileName": "4596E48D-5A4F-49BE-A7DF-89F8D1D84394.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "screen-0-2064x2752-H15 wellness body age beta method-partial_0_2CFD03D9-43F6-4462-AEC9-696DA567A556.png",
+        "timestamp": 1797352524.105
+      }
+    },
+    {
+      "configuration": "iPad",
+      "screen": "H15",
+      "state": "partial",
+      "file": "iPad-h15-partial.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "e2fe7acde9124ca8d6d6ab92ba6372b477c8d63cf44fe6e07ec75beb629289b6",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgePartialEvidenceIdentifiesLimitedHistoryAndFallbackMinutes()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-33-08-+0900.xcresult",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "6FC0D999-0272-46FE-9915-599B5B7A776D",
+        "deviceName": "iPad Pro 13-inch (M5)-wt-DUNE-4276-edc2118e8e5e",
+        "exportedFileName": "57FEC0BB-D11A-476B-8CC4-8AFECE25D0B2.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "screen-0-2064x2752-H15 wellness body age beta partial_0_E3D3E14A-A26E-4706-9321-8511A5DDA011.png",
+        "timestamp": 1797352519.685
+      }
+    },
+    {
+      "configuration": "iPad",
+      "screen": "H01",
+      "state": "partial",
+      "file": "iPad-h01-partial.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "sha256": "24793edae0cc042d4651b29622d3358fe915f82515648172737a6dbe85fe7c9e",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgePartialEvidenceIdentifiesLimitedHistoryAndFallbackMinutes()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-33-08-+0900.xcresult",
+      "attachment": {
+        "configurationName": "Design Capture",
+        "deviceId": "6FC0D999-0272-46FE-9915-599B5B7A776D",
+        "deviceName": "iPad Pro 13-inch (M5)-wt-DUNE-4276-edc2118e8e5e",
+        "exportedFileName": "2A2D1A3D-81D0-4543-BB5B-73372F17744F.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "screen-0-2064x2752-H01 wellness body age beta partial_0_2A5932D8-486D-4975-94DE-7CE5B3CE64C8.png",
+        "timestamp": 1797352514.259
+      }
+    },
+    {
+      "configuration": "Duo-folded",
+      "screen": "H01",
+      "state": "ready",
+      "file": "Duo-folded-h01-ready.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "41a15c4c192e1b17f0ee8e0e5762f7d725f224b380079de705559dece5f9857d",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-36-30-+0900.xcresult",
+      "checkpoint": 2,
+      "capture": "simctl native active display",
+      "display": "LCD"
+    },
+    {
+      "configuration": "Duo-folded",
+      "screen": "H15",
+      "state": "ready",
+      "file": "Duo-folded-h15-ready.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "976863927584b2a3ebf453846779cc3e5a06f24a769ce1c83cd329a2f012fc46",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-36-30-+0900.xcresult",
+      "checkpoint": 3,
+      "capture": "simctl native active display",
+      "display": "LCD"
+    },
+    {
+      "configuration": "Duo-folded",
+      "screen": "H15",
+      "state": "method-ready",
+      "file": "Duo-folded-h15-method-ready.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "14201f1f217527ec752d02d758ad6ff076cbede95c3f7c17bbf782f3826da678",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-36-30-+0900.xcresult",
+      "checkpoint": 4,
+      "capture": "simctl native active display",
+      "display": "LCD"
+    },
+    {
+      "configuration": "Duo-folded",
+      "screen": "H15",
+      "state": "sources-ready",
+      "file": "Duo-folded-h15-sources-ready.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "41a3a8f4252a52e8de0efeb90012db36aeff493647deba802f041931ae364274",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-36-30-+0900.xcresult",
+      "checkpoint": 5,
+      "capture": "simctl native active display",
+      "display": "LCD"
+    },
+    {
+      "configuration": "Duo-folded",
+      "screen": "H15",
+      "state": "evidence-ready",
+      "file": "Duo-folded-h15-evidence-ready.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "540ba557dfc4c8f5f48374bfc40448cd222da43f5ff9a440a71ac215e18ac951",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-36-30-+0900.xcresult",
+      "checkpoint": 6,
+      "capture": "simctl native active display",
+      "display": "LCD"
+    },
+    {
+      "configuration": "Duo-folded",
+      "screen": "H01",
+      "state": "partial",
+      "file": "Duo-folded-h01-partial.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "ef9da89e921368d7d15ea5339dfed244c0561f9601782febaefa6d84438b4e14",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgePartialEvidenceIdentifiesLimitedHistoryAndFallbackMinutes()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-36-30-+0900.xcresult",
+      "checkpoint": 9,
+      "capture": "simctl native active display",
+      "display": "LCD"
+    },
+    {
+      "configuration": "Duo-folded",
+      "screen": "H15",
+      "state": "partial",
+      "file": "Duo-folded-h15-partial.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "9de53b62f50bdfcd90f52b3d6478d873f4cb7ea5fb700a06f90aa015c02c67f2",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgePartialEvidenceIdentifiesLimitedHistoryAndFallbackMinutes()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-36-30-+0900.xcresult",
+      "checkpoint": 10,
+      "capture": "simctl native active display",
+      "display": "LCD"
+    },
+    {
+      "configuration": "Duo-folded",
+      "screen": "H15",
+      "state": "method-partial",
+      "file": "Duo-folded-h15-method-partial.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "b7a06a411e9699529e24ad334996a5fb009c6574e3316611d3e26c6577c00221",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgePartialEvidenceIdentifiesLimitedHistoryAndFallbackMinutes()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-36-30-+0900.xcresult",
+      "checkpoint": 11,
+      "capture": "simctl native active display",
+      "display": "LCD"
+    },
+    {
+      "configuration": "Duo-folded",
+      "screen": "H15",
+      "state": "history-limited",
+      "file": "Duo-folded-h15-history-limited.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "b7a06a411e9699529e24ad334996a5fb009c6574e3316611d3e26c6577c00221",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgePartialEvidenceIdentifiesLimitedHistoryAndFallbackMinutes()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-36-30-+0900.xcresult",
+      "checkpoint": 12,
+      "capture": "simctl native active display",
+      "display": "LCD"
+    },
+    {
+      "configuration": "Duo-folded",
+      "screen": "H15",
+      "state": "fallback",
+      "file": "Duo-folded-h15-fallback.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "3ab7b71afa3f5c795712d64c5265d62fdf3f4a23a9a0a1fd943b7d20dbaaaf1f",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgePartialEvidenceIdentifiesLimitedHistoryAndFallbackMinutes()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-36-30-+0900.xcresult",
+      "checkpoint": 13,
+      "capture": "simctl native active display",
+      "display": "LCD"
+    },
+    {
+      "configuration": "Duo-unfolded",
+      "screen": "H01",
+      "state": "ready",
+      "file": "Duo-unfolded-h01-ready.png",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "sha256": "76201a9cf39468346e4a5dd114e21e1c16bcb739ebdccf4bce821b1e30878168",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-40-16-+0900.xcresult",
+      "checkpoint": 2,
+      "capture": "simctl native active display",
+      "display": "LCD-1"
+    },
+    {
+      "configuration": "Duo-unfolded",
+      "screen": "H15",
+      "state": "ready",
+      "file": "Duo-unfolded-h15-ready.png",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "sha256": "8172906cf234a030f44a607659b2230bfed49c151789aca65364a2ed478f16bc",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-40-16-+0900.xcresult",
+      "checkpoint": 3,
+      "capture": "simctl native active display",
+      "display": "LCD-1"
+    },
+    {
+      "configuration": "Duo-unfolded",
+      "screen": "H15",
+      "state": "method-ready",
+      "file": "Duo-unfolded-h15-method-ready.png",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "sha256": "6ac3c4f45cc3f58c52b0e2b1f6b014bbb682a299a1c1cc83328f2175454d24be",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-40-16-+0900.xcresult",
+      "checkpoint": 4,
+      "capture": "simctl native active display",
+      "display": "LCD-1"
+    },
+    {
+      "configuration": "Duo-unfolded",
+      "screen": "H15",
+      "state": "sources-ready",
+      "file": "Duo-unfolded-h15-sources-ready.png",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "sha256": "442972824fadf964e9b8ae144f81c33c443dde23c80311f7be54c2a2201ac7e3",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-40-16-+0900.xcresult",
+      "checkpoint": 5,
+      "capture": "simctl native active display",
+      "display": "LCD-1"
+    },
+    {
+      "configuration": "Duo-unfolded",
+      "screen": "H15",
+      "state": "evidence-ready",
+      "file": "Duo-unfolded-h15-evidence-ready.png",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "sha256": "a399e9757175d913cf365ee45351f952b5e6b6667c105dbbcce6687c732d2850",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-40-16-+0900.xcresult",
+      "checkpoint": 6,
+      "capture": "simctl native active display",
+      "display": "LCD-1"
+    },
+    {
+      "configuration": "Duo-unfolded",
+      "screen": "H01",
+      "state": "partial",
+      "file": "Duo-unfolded-h01-partial.png",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "sha256": "5708ba8d552b7aa153bfaa654be3c1a6e1543a7637938196d451ff4828da75f3",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgePartialEvidenceIdentifiesLimitedHistoryAndFallbackMinutes()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-40-16-+0900.xcresult",
+      "checkpoint": 9,
+      "capture": "simctl native active display",
+      "display": "LCD-1"
+    },
+    {
+      "configuration": "Duo-unfolded",
+      "screen": "H15",
+      "state": "partial",
+      "file": "Duo-unfolded-h15-partial.png",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "sha256": "0961b475a47d9e19654360ebec8fdda27997bda45a1cbfa4dc8a9a7ed7a8ea5b",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgePartialEvidenceIdentifiesLimitedHistoryAndFallbackMinutes()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-40-16-+0900.xcresult",
+      "checkpoint": 10,
+      "capture": "simctl native active display",
+      "display": "LCD-1"
+    },
+    {
+      "configuration": "Duo-unfolded",
+      "screen": "H15",
+      "state": "method-partial",
+      "file": "Duo-unfolded-h15-method-partial.png",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "sha256": "0341f8379481bb294578c8a9575c9267de99d10d479119eccd81ba61751d5a72",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgePartialEvidenceIdentifiesLimitedHistoryAndFallbackMinutes()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-40-16-+0900.xcresult",
+      "checkpoint": 11,
+      "capture": "simctl native active display",
+      "display": "LCD-1"
+    },
+    {
+      "configuration": "Duo-unfolded",
+      "screen": "H15",
+      "state": "history-limited",
+      "file": "Duo-unfolded-h15-history-limited.png",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "sha256": "0341f8379481bb294578c8a9575c9267de99d10d479119eccd81ba61751d5a72",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgePartialEvidenceIdentifiesLimitedHistoryAndFallbackMinutes()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-40-16-+0900.xcresult",
+      "checkpoint": 12,
+      "capture": "simctl native active display",
+      "display": "LCD-1"
+    },
+    {
+      "configuration": "Duo-unfolded",
+      "screen": "H15",
+      "state": "comparison-partial",
+      "file": "Duo-unfolded-h15-comparison-partial.png",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "sha256": "6da4110b2c17671dc9cd97ec356d920135d98d23d9a553ec6203779f9a65901b",
+      "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+      "locale": "en-US",
+      "data": "Synthetic",
+      "test": "WellnessRecordCoverageUITests/testBodyAgePartialEvidenceIdentifiesLimitedHistoryAndFallbackMinutes()",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_01-40-16-+0900.xcresult",
+      "checkpoint": 13,
+      "capture": "simctl native active display",
+      "display": "LCD-1"
+    }
+  ]
+}

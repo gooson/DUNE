@@ -451,5 +451,19 @@ extension HealthKitManager {
         throw BodyAgeReadError.pageLimitReached
     }
 
+    func bodyAgeReadBoundaries() async throws -> [WellnessBodyAgeExperiment.Metric: WellnessBodyAgeExperiment.ReadEvidence] {
+        let rhr = HKQuantityType(.restingHeartRate)
+        let sleep = HKCategoryType(.sleepAnalysis)
+        let pulse = HKQuantityType(.heartRate)
+        let workouts = HKObjectType.workoutType()
+        let dates = try await store.earliestAuthorizedSampleDate(for: [rhr, sleep, pulse, workouts])
+        return [
+            .restingHeartRate: .init(limitedStart: dates[rhr]),
+            .sleep: .init(limitedStart: dates[sleep]),
+            .zones: .init(limitedStart: dates[pulse], workoutLimitedStart: dates[workouts]),
+            .strength: .init(limitedStart: dates[workouts])
+        ]
+    }
+
     private enum BodyAgeReadError: Error { case pageLimitReached }
 }

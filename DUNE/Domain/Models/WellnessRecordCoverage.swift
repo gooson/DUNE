@@ -89,6 +89,12 @@ struct WellnessBodyAgeExperiment: Sendable {
         var stairMinutes: Int? = nil
         var strengthMinutes: Int? = nil
         var fallbackMinutes: Int? = nil
+        // Local evidence for this calculation. Older and mirrored summaries omit it.
+        var measuredZoneMinutes: Int? = nil
+
+        private enum CodingKeys: String, CodingKey {
+            case date, steps, watchHours, zoneMinutes, runMinutes, stairMinutes, strengthMinutes, fallbackMinutes
+        }
     }
 
     struct Day: Sendable, Identifiable {
@@ -184,6 +190,7 @@ struct WellnessBodyAgeExperiment: Sendable {
             let stairs = training.values.filter { $0 == .stairs }.count
             let strength = training.values.filter { $0 == .strength }.count
             var zones = 0
+            var measuredZones = 0
             var fallback = 0
             var measured = false
             for minute in Set(minutes.keys).union(training.keys) {
@@ -195,17 +202,17 @@ struct WellnessBodyAgeExperiment: Sendable {
                     measured = true
                     let reserve = 220 - Double(age) - restingBPM
                     let bpm = bucket.sum / Double(bucket.count)
-                    if bpm >= restingBPM + 0.6 * reserve { zones += 2 }
-                    else if bpm >= restingBPM + 0.4 * reserve { zones += 1 }
+                    if bpm >= restingBPM + 0.6 * reserve { measuredZones += 2 }
+                    else if bpm >= restingBPM + 0.4 * reserve { measuredZones += 1 }
                 } else if let kind {
                     zones += kind == .fastRun ? 2 : 1
                     fallback += 1
                 }
             }
             return Activity(date: date, steps: steps, watchHours: hourCount,
-                            zoneMinutes: measured || fallback > 0 ? zones : nil,
+                            zoneMinutes: measured || fallback > 0 ? measuredZones + zones : nil,
                             runMinutes: run, stairMinutes: stairs, strengthMinutes: strength,
-                            fallbackMinutes: fallback)
+                            fallbackMinutes: fallback, measuredZoneMinutes: measured ? measuredZones : nil)
         }
     }
 
@@ -243,21 +250,52 @@ struct WellnessBodyAgeExperiment: Sendable {
         var years: Double { id.years(for: value) }
     }
 
+    struct ReadEvidence: Sendable {
+        var failed = false
+        var limitedStart: Date?
+        var workoutLimitedStart: Date?
+    }
+
     let chronologicalAge: Int?
     let days: [Day]
     let peakVO2: Double?
     let factors: [Factor]
     let estimate: Int?
+    let window: DateInterval?
+    let reads: [Metric: ReadEvidence]
+    let historyCheckFailed: Bool
+
+    func usedFactor(_ metric: Metric) -> Factor? {
+        guard estimate != nil else { return nil }
+        return factors.first { $0.id == metric }
+    }
+
+    var hasFailedReads: Bool { reads.values.contains(where: \.failed) }
+
+    var measuredZoneMinutes: Int? {
+        let values = days.filter { $0.zoneMinutes != nil }.compactMap { $0.activity?.measuredZoneMinutes }
+        return values.isEmpty ? nil : values.reduce(0, +)
+    }
+
+    var fallbackMinutes: Int {
+        days.filter { $0.zoneMinutes != nil }.compactMap { $0.activity?.fallbackMinutes }.reduce(0, +)
+    }
     var isPartial: Bool {
         [.restingHeartRate, .sleep, .zones].contains { metric in
             !factors.contains { $0.id == metric && $0.count == Self.dayCount }
         } || days.contains { ($0.activity?.fallbackMinutes ?? 0) > 0 }
     }
 
-    init(chronologicalAge: Int?, days: [Day], peakVO2: Double? = nil) {
+    init(
+        chronologicalAge: Int?, days: [Day], peakVO2: Double? = nil,
+        window: DateInterval? = nil, reads: [Metric: ReadEvidence] = [:], historyCheckFailed: Bool = false
+    ) {
         self.chronologicalAge = chronologicalAge
         self.days = days
         self.peakVO2 = peakVO2.flatMap { (10...90).contains($0) ? $0 : nil }
+        self.window = window
+        self.reads = reads
+        self.historyCheckFailed = historyCheckFailed
         guard days.count <= Self.dayCount, Set(days.map(\.date)).count == days.count else {
             factors = []
             estimate = nil
@@ -286,6 +324,11 @@ struct WellnessBodyAgeExperiment: Sendable {
         estimate = Int(max(18, adjusted).rounded())
     }
 
+    func applyingAge(_ age: Int) -> Self {
+        .init(chronologicalAge: age, days: days, peakVO2: peakVO2, window: window, reads: reads,
+              historyCheckFailed: historyCheckFailed)
+    }
+
     static func age(from birth: DateComponents, on date: Date, timeZone: TimeZone) -> Int? {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = timeZone
@@ -303,4 +346,5 @@ struct WellnessBodyAgeExperiment: Sendable {
 struct WellnessBodyAgeResearchAccess: Sendable {
     let load: @Sendable () async -> WellnessBodyAgeExperiment
     let requestBirthDateAccess: (@Sendable () async throws -> Void)?
+    var loadAfterPermissionChange: (@Sendable () async -> WellnessBodyAgeExperiment)? = nil
 }
