@@ -2378,6 +2378,41 @@
         }
       }
     },
+    "%lld days available" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day available"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days available"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld日分の記録あり"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld일 기록 있음"
+          }
+        }
+      }
+    },
     "%lld days per week" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -18604,6 +18639,23 @@
         }
       }
     },
+    "Could not check history availability" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "確認できる履歴の期間を取得できませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "조회할 수 있는 기간을 확인할 수 없어요"
+          }
+        }
+      }
+    },
     "Could not check readiness records. Pull to refresh." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -31199,6 +31251,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "실측 심박수와 대체 운동분을 구분할 수 없어요"
+          }
+        }
+      }
+    },
+    "Heart rate history from %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "心拍数は%@以降の記録を確認できます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "심박수 기록은 %@부터 볼 수 있어요"
           }
         }
       }
@@ -64163,23 +64232,6 @@
         }
       }
     },
-    "Some records available from %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "一部の記録は%@以降を確認できます"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "일부 기록은 %@부터 볼 수 있어요"
-          }
-        }
-      }
-    },
     "Some records could not be loaded." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -78896,6 +78948,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동 생성은 지원되는 Apple Intelligence 기기에서 사용할 수 있습니다."
+          }
+        }
+      }
+    },
+    "Workout history from %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトは%@以降の記録を確認できます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 기록은 %@부터 볼 수 있어요"
           }
         }
       }

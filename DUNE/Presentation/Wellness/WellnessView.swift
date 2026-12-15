@@ -187,11 +187,10 @@ struct WellnessView: View {
             guard scenePhase == .active, let bodyAgeResearch else { return }
             await bodyAgeSession.refresh(bodyAgeResearch.load)
         }
-        .onChange(of: scenePhase) { oldPhase, newPhase in
-            if newPhase == .background { bodyAgeSession.invalidate() }
-            if newPhase == .active, oldPhase == .background || bodyAgeSession.result == nil,
-               let bodyAgeResearch {
-                Task { await bodyAgeSession.refresh(bodyAgeResearch.load) }
+        .onChange(of: scenePhase) { _, newPhase in
+            if newPhase == .background { bodyAgeSession.suspend() }
+            if newPhase == .active, let bodyAgeResearch {
+                Task { await bodyAgeSession.resume(bodyAgeResearch) }
             }
         }
         .onReceive(NotificationCenter.default.mainThreadPublisher(for: NearbyWorkoutCache.didChange)) { _ in

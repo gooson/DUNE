@@ -322,13 +322,18 @@ struct WellnessBodyAgeExperimentTests {
         }
         var start = started.makeAsyncIterator()
         _ = await start.next()
-        session.invalidate()
+        session.suspend()
         #expect(session.result == nil)
         resumeRead.finish()
         markStarted.finish()
         await read.value
         #expect(session.result == nil)
-        await session.refresh { .init(chronologicalAge: 43, days: []) }
+        await session.refresh { result }
+        #expect(session.result == nil)
+        await session.resume(.init(
+            load: { result }, requestBirthDateAccess: nil,
+            loadAfterPermissionChange: { .init(chronologicalAge: 43, days: []) }
+        ))
         #expect(session.result?.estimate == nil)
         #expect(session.result?.usedFactor(.restingHeartRate) == nil)
     }

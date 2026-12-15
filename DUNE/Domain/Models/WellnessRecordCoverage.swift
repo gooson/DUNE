@@ -253,6 +253,7 @@ struct WellnessBodyAgeExperiment: Sendable {
     struct ReadEvidence: Sendable {
         var failed = false
         var limitedStart: Date?
+        var workoutLimitedStart: Date?
     }
 
     let chronologicalAge: Int?
@@ -262,6 +263,7 @@ struct WellnessBodyAgeExperiment: Sendable {
     let estimate: Int?
     let window: DateInterval?
     let reads: [Metric: ReadEvidence]
+    let historyCheckFailed: Bool
 
     func usedFactor(_ metric: Metric) -> Factor? {
         guard estimate != nil else { return nil }
@@ -286,13 +288,14 @@ struct WellnessBodyAgeExperiment: Sendable {
 
     init(
         chronologicalAge: Int?, days: [Day], peakVO2: Double? = nil,
-        window: DateInterval? = nil, reads: [Metric: ReadEvidence] = [:]
+        window: DateInterval? = nil, reads: [Metric: ReadEvidence] = [:], historyCheckFailed: Bool = false
     ) {
         self.chronologicalAge = chronologicalAge
         self.days = days
         self.peakVO2 = peakVO2.flatMap { (10...90).contains($0) ? $0 : nil }
         self.window = window
         self.reads = reads
+        self.historyCheckFailed = historyCheckFailed
         guard days.count <= Self.dayCount, Set(days.map(\.date)).count == days.count else {
             factors = []
             estimate = nil
@@ -322,7 +325,8 @@ struct WellnessBodyAgeExperiment: Sendable {
     }
 
     func applyingAge(_ age: Int) -> Self {
-        .init(chronologicalAge: age, days: days, peakVO2: peakVO2, window: window, reads: reads)
+        .init(chronologicalAge: age, days: days, peakVO2: peakVO2, window: window, reads: reads,
+              historyCheckFailed: historyCheckFailed)
     }
 
     static func age(from birth: DateComponents, on date: Date, timeZone: TimeZone) -> Int? {
@@ -342,4 +346,5 @@ struct WellnessBodyAgeExperiment: Sendable {
 struct WellnessBodyAgeResearchAccess: Sendable {
     let load: @Sendable () async -> WellnessBodyAgeExperiment
     let requestBirthDateAccess: (@Sendable () async throws -> Void)?
+    var loadAfterPermissionChange: (@Sendable () async -> WellnessBodyAgeExperiment)? = nil
 }

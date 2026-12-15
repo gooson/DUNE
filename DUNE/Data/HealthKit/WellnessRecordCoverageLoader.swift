@@ -127,24 +127,30 @@ extension WellnessRecordCoverageLoader {
                 return bodyAge(from: snapshot, now: .now)
             }, requestBirthDateAccess: nil)
         }
-        return .init(load: {
-            let now = Date.now
-            let window = ageWindow(Coverage.Window(now: now))
-            guard let service else { return failedBodyAge(window: window) }
-            // A new read must not reuse a pre-Settings snapshot, even if HealthKit
-            // reports no explicit boundary (it does not report a read denial).
-            await service.invalidateCache()
-            async let snapshotRead = service.fetchSnapshot()
-            let boundaries = try? await HealthKitManager.shared.bodyAgeLimitedReadStarts()
-            var snapshot = await snapshotRead
-            let supplement = await loadSupplement(snapshot, container: container)
-            snapshot.bodyAgeSupplement = supplement.value
-            let reads = bodyAgeReads(snapshot: snapshot, boundaries: boundaries ?? [:], failures: supplement.failures)
-            return bodyAge(from: snapshot, now: now, reads: reads)
-        }, requestBirthDateAccess: {
-            try await HealthKitManager.shared.requestBodyAgeBirthDateAccess()
-            await service?.invalidateCache()
-        })
+        let load: @Sendable () async -> BodyAge = {
+            await nativeBodyAge(service: service, container: container)
+        }
+        return .init(
+            load: load,
+            requestBirthDateAccess: { try await HealthKitManager.shared.requestBodyAgeBirthDateAccess() },
+            loadAfterPermissionChange: {
+                // HealthKit also represents denied reads as absent records. Re-read
+                // on return even when the explicit history boundary has not changed.
+                await service?.invalidateCache()
+                return await load()
+            }
+        )
+    }
+
+    private static func nativeBodyAge(service: SharedHealthDataService?, container: ModelContainer) async -> BodyAge {
+        guard let service else { return failedBodyAge(window: ageWindow(Coverage.Window(now: .now))) }
+        async let snapshotRead = service.fetchSnapshot()
+        let boundaries = try? await HealthKitManager.shared.bodyAgeReadBoundaries()
+        var snapshot = await snapshotRead
+        let supplement = await loadSupplement(snapshot, container: container)
+        snapshot.bodyAgeSupplement = supplement.value
+        let reads = bodyAgeReads(snapshot: snapshot, boundaries: boundaries ?? [:], failures: supplement.failures)
+        return bodyAge(from: snapshot, now: .now, reads: reads, historyCheckFailed: boundaries == nil)
     }
 
     private static func ageWindow(_ coverage: Coverage.Window) -> DateInterval? {
@@ -158,7 +164,7 @@ extension WellnessRecordCoverageLoader {
     }
 
     private static func bodyAgeReads(
-        snapshot: SharedHealthSnapshot, boundaries: [BodyAge.Metric: Date], failures: Set<BodyAge.Metric>
+        snapshot: SharedHealthSnapshot, boundaries: [BodyAge.Metric: BodyAge.ReadEvidence], failures: Set<BodyAge.Metric>
     ) -> [BodyAge.Metric: BodyAge.ReadEvidence] {
         var failures = failures
         if !snapshot.failedSources.isDisjoint(with: [.rhrCollection, .latestRHR, .yesterdayRHR]) {
@@ -168,7 +174,9 @@ extension WellnessRecordCoverageLoader {
             failures.insert(.sleep)
         }
         return Dictionary(uniqueKeysWithValues: BodyAge.Metric.allCases.map {
-            ($0, .init(failed: failures.contains($0), limitedStart: boundaries[$0]))
+            var evidence = boundaries[$0] ?? .init()
+            evidence.failed = failures.contains($0)
+            return ($0, evidence)
         })
     }
 
@@ -200,7 +208,7 @@ extension WellnessRecordCoverageLoader {
 
     static func bodyAge(
         from snapshot: SharedHealthSnapshot, now: Date, calendar: Calendar = .current,
-        reads: [BodyAge.Metric: BodyAge.ReadEvidence]? = nil
+        reads: [BodyAge.Metric: BodyAge.ReadEvidence]? = nil, historyCheckFailed: Bool = false
     ) -> BodyAge {
         let window = Coverage.Window(now: now, calendar: calendar)
         let records = coverage(from: snapshot, window: window)
@@ -221,7 +229,8 @@ extension WellnessRecordCoverageLoader {
         let age = supplement?.age.flatMap { BodyAge.ageRange.contains($0) ? $0 : nil }
         return .init(
             chronologicalAge: days.isEmpty ? nil : age, days: days, peakVO2: sameDay ? supplement?.peakVO2 : nil,
-            window: ageWindow(window), reads: reads ?? bodyAgeReads(snapshot: snapshot, boundaries: [:], failures: [])
+            window: ageWindow(window), reads: reads ?? bodyAgeReads(snapshot: snapshot, boundaries: [:], failures: []),
+            historyCheckFailed: historyCheckFailed
         )
     }
 
