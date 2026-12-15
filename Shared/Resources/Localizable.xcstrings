@@ -2522,6 +2522,40 @@
         }
       }
     },
+    "%lld days with HRV records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HRVの記録 %lld日分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HRV 기록 %lld일"
+          }
+        }
+      }
+    },
+    "%lld days with records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録 %lld日分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록 %lld일"
+          }
+        }
+      }
+    },
     "%lld elevated nights in 30 days" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5387,6 +5421,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "선택한 건강 점수를 한눈에 확인하세요."
+          }
+        }
+      }
+    },
+    "A lower reading relative to your usual resting heart rate raises this score." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直近の値が普段の安静時心拍数より低いほど、このスコアは高くなります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 값이 평소 안정 시 심박수보다 낮을수록 이 점수가 높아져요."
           }
         }
       }
@@ -12769,6 +12820,23 @@
         }
       }
     },
+    "Calculated %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@に計算"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@에 계산"
+          }
+        }
+      }
+    },
     "Calculated from records" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -12792,6 +12860,23 @@
         }
       }
     },
+    "Calculated today at %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日%@に計算"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 %@에 계산"
+          }
+        }
+      }
+    },
     "Calculation and Sources" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -12805,6 +12890,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "계산 방법과 근거"
+          }
+        }
+      }
+    },
+    "Calculation Basis" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "計算の基準"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계산 기준"
           }
         }
       }
@@ -16531,6 +16633,23 @@
         }
       }
     },
+    "Compares your latest daily average with your usual HRV and how much it varies." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直近の日平均を普段のHRVと比較し、普段の変動幅も反映します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 하루 평균을 평소 HRV와 비교해요. 평소 변동 폭도 반영해요."
+          }
+        }
+      }
+    },
     "Comparing %@ on %@ with %@." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -18373,6 +18492,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기여 요소"
+          }
+        }
+      }
+    },
+    "Contribution to Readiness" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "準備度への反映"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "점수 반영"
           }
         }
       }
@@ -21264,6 +21400,23 @@
         }
       }
     },
+    "Deep %@ and REM %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "深い睡眠 %@・レム睡眠 %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "깊은 수면 %@ · 렘수면 %@"
+          }
+        }
+      }
+    },
     "Deep Breathing" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -21294,6 +21447,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "깊은 수면"
+          }
+        }
+      }
+    },
+    "Deep sleep %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "深い睡眠 %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "깊은 수면 %@"
           }
         }
       }
@@ -25056,6 +25226,23 @@
         }
       }
     },
+    "Estimated Recovery" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回復の推定スコア"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "회복 추정 점수"
+          }
+        }
+      }
+    },
     "Estimated Time" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -26928,6 +27115,23 @@
         }
       }
     },
+    "Fatigue by muscle and time since training" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部位ごとの疲労と前回の運動時点"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "부위별 피로와 마지막 운동 시점"
+          }
+        }
+      }
+    },
     "Fatigue Calculation" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -26958,6 +27162,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "피로가 쌓이고 있습니다"
+          }
+        }
+      }
+    },
+    "Fatigue in recently trained muscles has more weight." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近使った部位の疲労をより大きく反映します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근에 사용한 부위의 피로를 더 크게 반영해요."
           }
         }
       }
@@ -27512,6 +27733,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동 완료"
+          }
+        }
+      }
+    },
+    "First and Last Daily Averages" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "初日と最終日の日平均"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "첫날과 마지막 날의 평균"
           }
         }
       }
@@ -31342,6 +31580,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "심박변이도"
+          }
+        }
+      }
+    },
+    "Heart Rate Variability (HRV)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "心拍変動（HRV）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "심박 변이도 (HRV)"
           }
         }
       }
@@ -41514,6 +41769,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "가장 최근에 저장한 점수"
+          }
+        }
+      }
+    },
+    "Most recent workout %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直近のワークアウト %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 운동일 %@"
           }
         }
       }
@@ -52800,6 +53072,23 @@
         }
       }
     },
+    "Readiness Record Period" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "準備度に使用した記録日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "준비도에 사용한 기록 날짜"
+          }
+        }
+      }
+    },
     "Readiness Trend" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -53764,6 +54053,23 @@
         }
       }
     },
+    "Record Source" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録の出所"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록 출처"
+          }
+        }
+      }
+    },
     "Record strength and cardio workouts to track your PRs." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -54223,6 +54529,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기록 타임라인"
+          }
+        }
+      }
+    },
+    "Recorded Value" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録値"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록값"
           }
         }
       }
@@ -55029,6 +55352,23 @@
         }
       }
     },
+    "Reference duration %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "基準の睡眠時間 %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기준 수면 시간 %@"
+          }
+        }
+      }
+    },
     "Reference Records in This Hour" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -55216,6 +55556,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "REM 수면"
+          }
+        }
+      }
+    },
+    "REM sleep %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "レム睡眠 %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "렘수면 %@"
           }
         }
       }
@@ -62882,6 +63239,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "수면 시간"
+          }
+        }
+      }
+    },
+    "Sleep duration and the shares of deep and REM sleep affect this score." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠時間と深い睡眠・レム睡眠の割合を反映します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "총 수면 시간과 깊은 수면·렘수면의 비중을 반영해요."
           }
         }
       }
@@ -74451,6 +74825,23 @@
         }
       }
     },
+    "Uses the direction of your recent daily HRV averages." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近のHRVの日平均の上昇・下降傾向を反映します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 기록의 하루 평균이 오르거나 내리는 흐름을 반영해요."
+          }
+        }
+      }
+    },
     "Using baseline RHR when live heart rate is unavailable." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -75049,6 +75440,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기록 보기"
+          }
+        }
+      }
+    },
+    "View Metric Records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録を見る"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록 보기"
+          }
+        }
+      }
+    },
+    "View Muscle Map" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "筋肉マップを見る"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "근육 지도 보기"
           }
         }
       }

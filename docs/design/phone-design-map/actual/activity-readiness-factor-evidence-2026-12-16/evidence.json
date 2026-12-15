@@ -1,0 +1,382 @@
+{
+  "source_revision": "f2327ae8dc22ae720617e130ae4d5afb4c83d0c1",
+  "test": "DUNEUITests/TrainingReadinessDetailRedesignTests/testSeededFactorEvidenceSheetsAndMetricRecords",
+  "locale": "en_US",
+  "appearance": "light",
+  "fixture": "seeded-readiness-actual-calculation",
+  "devices": {
+    "regular": {
+      "label": "iPhone 18 Pro",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_05-09-55-+0900.xcresult",
+      "test_revision": "f2327ae8dc22ae720617e130ae4d5afb4c83d0c1",
+      "captures": {
+        "detail": {
+          "file": "regular/detail.png",
+          "action": "A02 seeded readiness evidence detail top",
+          "timestamp": 1797365458.246,
+          "original_file": "A77B3E6B-D22B-4151-B4A3-65D7F6FF24CD.png",
+          "sha256": "1e9b89c79c688f8f5e0d17b9c84f423f36fb119248c9a94806a7bacb0e0c7f97",
+          "size": [
+            1206,
+            2622
+          ],
+          "source_revision": "f2327ae8dc22ae720617e130ae4d5afb4c83d0c1"
+        },
+        "hrv": {
+          "file": "regular/hrv.png",
+          "action": "A02 seeded readiness factor hrv",
+          "timestamp": 1797365465.702,
+          "original_file": "F01461A0-674F-484E-AD87-A977765E26B8.png",
+          "sha256": "7d884325f5c67ade5a6bed5c9a2045606e8162b498b06342b3804def4d7e4125",
+          "size": [
+            1206,
+            2622
+          ],
+          "source_revision": "f2327ae8dc22ae720617e130ae4d5afb4c83d0c1"
+        },
+        "sleep": {
+          "file": "regular/sleep.png",
+          "action": "A02 seeded readiness sleep stage shares",
+          "timestamp": 1797366813.783,
+          "original_file": "CF04CF19-7403-40E9-AA73-941C46BBE4B8.png",
+          "sha256": "20a152fed9f489d4d80b40d6a18f3cd45523afefdb578d88fff19bfdaafe87a4",
+          "size": [
+            1206,
+            2622
+          ],
+          "test": "TrainingReadinessDetailRedesignTests/testSleepEvidenceRoundsStageSharesAndCapture()",
+          "source_revision": "d27667c5428ac4f9c54652a78c7095fb0fe0a74f",
+          "result_bundle": "Test-DUNEUITests-2026.12.16_05-32-31-+0900.xcresult"
+        },
+        "rhr": {
+          "file": "regular/rhr.png",
+          "action": "A02 seeded readiness factor rhr",
+          "timestamp": 1797365506.362,
+          "original_file": "2724BBF7-E498-4A2B-8861-8296E5CBD5FE.png",
+          "sha256": "b5b32b6b4f08d89cd5f75cd8a7180dc17ceb9fcee048cb08f7a851ee58fefbd5",
+          "size": [
+            1206,
+            2622
+          ],
+          "source_revision": "f2327ae8dc22ae720617e130ae4d5afb4c83d0c1"
+        },
+        "recovery": {
+          "file": "regular/recovery.png",
+          "action": "A02 seeded readiness factor recovery",
+          "timestamp": 1797365528.027,
+          "original_file": "111B7C59-74BD-44EB-ACA8-80993E95A789.png",
+          "sha256": "d31e96954ce79f8a016b5f75ea94339ff9193ddcb5df616cb7cbded27a54f2fd",
+          "size": [
+            1206,
+            2622
+          ],
+          "source_revision": "f2327ae8dc22ae720617e130ae4d5afb4c83d0c1"
+        },
+        "trend": {
+          "file": "regular/trend.png",
+          "action": "A02 seeded readiness factor trend",
+          "timestamp": 1797365546.847,
+          "original_file": "7A6BDD2D-A39E-4841-B380-A79B8D415DB8.png",
+          "sha256": "efe7876b2729a81b0b7a0913988e862b36d16eeeaa12eec0f315f604bc5a8820",
+          "size": [
+            1206,
+            2622
+          ],
+          "source_revision": "f2327ae8dc22ae720617e130ae4d5afb4c83d0c1"
+        }
+      },
+      "device_udid": "25C38DD6-C0E2-4F91-A8B4-F4D7B86741BF"
+    },
+    "ipad": {
+      "label": "iPad Pro 11형",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_05-13-34-+0900.xcresult",
+      "test_revision": "f2327ae8dc22ae720617e130ae4d5afb4c83d0c1",
+      "captures": {
+        "detail": {
+          "file": "ipad/detail.png",
+          "action": "A02 seeded readiness evidence detail top",
+          "timestamp": 1797365677.167,
+          "original_file": "30E7641B-9C51-4AC3-8041-B2508D1C084B.png",
+          "sha256": "5280ace37f4221410a5218686a1c9f191c05e5db69d63d0f6908dc18ef35f405",
+          "size": [
+            1668,
+            2420
+          ],
+          "source_revision": "f2327ae8dc22ae720617e130ae4d5afb4c83d0c1"
+        },
+        "hrv": {
+          "file": "ipad/hrv.png",
+          "action": "A02 seeded readiness factor hrv",
+          "timestamp": 1797365684.78,
+          "original_file": "BB35CA8B-E150-4036-8CCF-8D4D85DB6516.png",
+          "sha256": "4bfe53933af40969b44e640ffa999e5ac7c2e0d963b20280fc90efde9edceb89",
+          "size": [
+            1668,
+            2420
+          ],
+          "source_revision": "f2327ae8dc22ae720617e130ae4d5afb4c83d0c1"
+        },
+        "sleep": {
+          "file": "ipad/sleep.png",
+          "action": "A02 seeded readiness sleep stage shares",
+          "timestamp": 1797367386.145,
+          "original_file": "0FF42782-1D7C-4A47-90AF-CEA327790DD1.png",
+          "sha256": "744e1c94a41a93f13196163e080b93a288d8c11fe03b78c69580da9235726f01",
+          "size": [
+            1668,
+            2420
+          ],
+          "test": "TrainingReadinessDetailRedesignTests/testSleepEvidenceRoundsStageSharesAndCapture()",
+          "source_revision": "d27667c5428ac4f9c54652a78c7095fb0fe0a74f",
+          "result_bundle": "Test-DUNEUITests-2026.12.16_05-42-02-+0900.xcresult"
+        },
+        "rhr": {
+          "file": "ipad/rhr.png",
+          "action": "A02 seeded readiness factor rhr",
+          "timestamp": 1797365723.526,
+          "original_file": "2381EB50-5975-45EE-9F8D-EF2193D2E9CB.png",
+          "sha256": "2b751890de3f06f0868932bd5014f67a3cafb032eec536b2256b7d9c9adfacee",
+          "size": [
+            1668,
+            2420
+          ],
+          "source_revision": "f2327ae8dc22ae720617e130ae4d5afb4c83d0c1"
+        },
+        "recovery": {
+          "file": "ipad/recovery.png",
+          "action": "A02 seeded readiness factor recovery",
+          "timestamp": 1797365742.302,
+          "original_file": "ABC49E57-1064-4DAC-82E4-E32B0F7D7516.png",
+          "sha256": "7605757a21ccf03eee1cdbe38f47e50d619b6c60b9f45ba5a89d7ff80e976a65",
+          "size": [
+            1668,
+            2420
+          ],
+          "source_revision": "f2327ae8dc22ae720617e130ae4d5afb4c83d0c1"
+        },
+        "trend": {
+          "file": "ipad/trend.png",
+          "action": "A02 seeded readiness factor trend",
+          "timestamp": 1797365761.033,
+          "original_file": "A2368C8B-7013-4E75-BF02-25AB9F3332CE.png",
+          "sha256": "eb41dea2662457d5fb0730bfe2a54784553963b199f24dbce01c7f400fd9f7a6",
+          "size": [
+            1668,
+            2420
+          ],
+          "source_revision": "f2327ae8dc22ae720617e130ae4d5afb4c83d0c1"
+        }
+      },
+      "device_udid": "AE2F4503-39AC-4768-9A32-8D8996A906D9"
+    },
+    "duo": {
+      "label": "iPhone Duo 외부 화면",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_05-23-15-+0900.xcresult",
+      "test_revision": "824e9ddb5dc18ae0982da8c268db77849fe6fd5d",
+      "captures": {
+        "detail": {
+          "file": "duo/detail.png",
+          "action": "A02 seeded readiness evidence detail top",
+          "timestamp": 1797366221.923,
+          "original_file": "665A5CD3-189A-42B3-B27F-FE5163059A84.png",
+          "sha256": "8ad479abd8d0c02bd64d53ca73603a740bc1614b4d5209388e285ba3e96c4200",
+          "size": [
+            1398,
+            2034
+          ],
+          "source_revision": "f2327ae8dc22ae720617e130ae4d5afb4c83d0c1"
+        },
+        "hrv": {
+          "file": "duo/hrv.png",
+          "action": "A02 seeded readiness factor hrv",
+          "timestamp": 1797366229.499,
+          "original_file": "A428E7D2-D0A5-48CB-96E9-3A08E41D0609.png",
+          "sha256": "ab0f025ef17d24db1d2730f47a6382262933adf155a4c16e1db8d997e78150eb",
+          "size": [
+            1398,
+            2034
+          ],
+          "source_revision": "f2327ae8dc22ae720617e130ae4d5afb4c83d0c1"
+        },
+        "sleep": {
+          "file": "duo/sleep.png",
+          "action": "A02 seeded readiness sleep stage shares",
+          "timestamp": 1797367618.92,
+          "original_file": "92EA16F8-D4C6-4469-BF1A-F71473FC3627.png",
+          "sha256": "c4a1e69aca61a2567862bc8ca54b8b7d306ad047ec00f67dd9b86f192b8c8ce8",
+          "size": [
+            1398,
+            2034
+          ],
+          "test": "TrainingReadinessDetailRedesignTests/testSleepEvidenceRoundsStageSharesAndCapture()",
+          "source_revision": "d27667c5428ac4f9c54652a78c7095fb0fe0a74f",
+          "result_bundle": "Test-DUNEUITests-2026.12.16_05-45-48-+0900.xcresult"
+        },
+        "rhr": {
+          "file": "duo/rhr.png",
+          "action": "A02 seeded readiness factor rhr",
+          "timestamp": 1797366273.772,
+          "original_file": "87971FB8-CBDB-400A-B521-D7F331AFAD66.png",
+          "sha256": "7755e60d5fc1d3f2f5af3ffce4699d3c16101a89bf865f354a31c870b8f907d3",
+          "size": [
+            1398,
+            2034
+          ],
+          "source_revision": "f2327ae8dc22ae720617e130ae4d5afb4c83d0c1"
+        },
+        "recovery": {
+          "file": "duo/recovery.png",
+          "action": "A02 seeded readiness factor recovery",
+          "timestamp": 1797366295.919,
+          "original_file": "D8AA178A-0BE5-4E39-9F1F-C5B50A95A4C3.png",
+          "sha256": "667eb48e79fe875a6dca81485cb54eb689a976c0b5f676f9c0b89fd674784003",
+          "size": [
+            1398,
+            2034
+          ],
+          "source_revision": "f2327ae8dc22ae720617e130ae4d5afb4c83d0c1"
+        },
+        "trend": {
+          "file": "duo/trend.png",
+          "action": "A02 seeded readiness factor trend",
+          "timestamp": 1797366318.226,
+          "original_file": "BA06ECB5-A8D8-467F-8748-1FBB82B36A04.png",
+          "sha256": "3d67590bfe208b6d3b8651ab48d440c297fff5b05ef72fdf30bf5c9bac6f90e5",
+          "size": [
+            1398,
+            2034
+          ],
+          "source_revision": "f2327ae8dc22ae720617e130ae4d5afb4c83d0c1"
+        }
+      },
+      "before_display": "LCD",
+      "before_native_size": [
+        1398,
+        2034
+      ],
+      "after_display": "LCD",
+      "after_native_size": [
+        1398,
+        2034
+      ],
+      "requested_hinge_angle": 0,
+      "numeric_angle_verified": false,
+      "device_udid": "78854151-BB29-4D88-8F35-053E760BC335"
+    },
+    "duo-open": {
+      "label": "iPhone Duo 내부 화면",
+      "result_bundle": "Test-DUNEUITests-2026.12.16_05-26-48-+0900.xcresult",
+      "test_revision": "824e9ddb5dc18ae0982da8c268db77849fe6fd5d",
+      "captures": {
+        "detail": {
+          "file": "duo-open/detail.png",
+          "action": "A02 seeded readiness evidence detail top",
+          "timestamp": 1797366430.87,
+          "original_file": "C34B34CC-5504-4FFE-92C5-A0AF97EFDADF.png",
+          "sha256": "fe80157c61f751087b938cb95994906091d5d5f43b7bfa7745b6318d8b92ef1d",
+          "size": [
+            2852,
+            2006
+          ],
+          "source_revision": "f2327ae8dc22ae720617e130ae4d5afb4c83d0c1",
+          "raw_file": "duo-open/native/detail.png",
+          "raw_sha256": "24eef5663845c54f32d0ce83d10e78279ae4661eaf80a8b23122202bf1aaceac",
+          "display_rotation_clockwise": 90
+        },
+        "hrv": {
+          "file": "duo-open/hrv.png",
+          "action": "A02 seeded readiness factor hrv",
+          "timestamp": 1797366438.603,
+          "original_file": "E3EB502F-03EF-4117-8293-98B873AD2808.png",
+          "sha256": "47bbbd50f6a4fa62050af91b6f1f9ea64db117000e0ff53182502b571740baef",
+          "size": [
+            2852,
+            2006
+          ],
+          "source_revision": "f2327ae8dc22ae720617e130ae4d5afb4c83d0c1",
+          "raw_file": "duo-open/native/hrv.png",
+          "raw_sha256": "c45bd1715d1e2a063c27961ea4fa12717187bfea31dae3bef7758287891f1b22",
+          "display_rotation_clockwise": 90
+        },
+        "sleep": {
+          "file": "duo-open/sleep.png",
+          "action": "A02 seeded readiness sleep stage shares",
+          "timestamp": 1797367854.022,
+          "original_file": "AB6DAD42-1616-4A9B-B482-4E897A6F247A.png",
+          "sha256": "fc3ecaff63c2bf9c04e674fbb627ec7b835cc8072ccf54b353a12a659828b204",
+          "size": [
+            2852,
+            2006
+          ],
+          "test": "TrainingReadinessDetailRedesignTests/testSleepEvidenceRoundsStageSharesAndCapture()",
+          "source_revision": "d27667c5428ac4f9c54652a78c7095fb0fe0a74f",
+          "result_bundle": "Test-DUNEUITests-2026.12.16_05-50-25-+0900.xcresult",
+          "raw_file": "duo-open/native/sleep.png",
+          "raw_sha256": "a5b64f98f48001bf89d8cdb8c8e989aad7c11842512cdf7484fd9904fa61dccf",
+          "display_rotation_clockwise": 90
+        },
+        "rhr": {
+          "file": "duo-open/rhr.png",
+          "action": "A02 seeded readiness factor rhr",
+          "timestamp": 1797366483.338,
+          "original_file": "2422CEDC-C730-418C-83C6-50A5164BC54E.png",
+          "sha256": "1a96344bd082f383ffd169a33b951c7f5d551ca9404bb5305f86abf536452d11",
+          "size": [
+            2852,
+            2006
+          ],
+          "source_revision": "f2327ae8dc22ae720617e130ae4d5afb4c83d0c1",
+          "raw_file": "duo-open/native/rhr.png",
+          "raw_sha256": "7a417e2f97f2fc4fdc824f5baa2d2846e9613147dd9d84cf2e72c6c96cbe6e3f",
+          "display_rotation_clockwise": 90
+        },
+        "recovery": {
+          "file": "duo-open/recovery.png",
+          "action": "A02 seeded readiness factor recovery",
+          "timestamp": 1797366505.674,
+          "original_file": "AE9C8AB6-61CA-4C4A-8D99-23C13DFF2B6B.png",
+          "sha256": "e0017207b70fdb12c60f7001c6a03bce9a370c9c9a567b14b7cf57381975ed3f",
+          "size": [
+            2852,
+            2006
+          ],
+          "source_revision": "f2327ae8dc22ae720617e130ae4d5afb4c83d0c1",
+          "raw_file": "duo-open/native/recovery.png",
+          "raw_sha256": "940005a811cf25d9ae05ff12d6fba940b9909ab82416a8c110a12580eb3f39c9",
+          "display_rotation_clockwise": 90
+        },
+        "trend": {
+          "file": "duo-open/trend.png",
+          "action": "A02 seeded readiness factor trend",
+          "timestamp": 1797366528.112,
+          "original_file": "6194A99A-4DE4-4F70-8491-22D2496635DE.png",
+          "sha256": "e0d3da1499b4844b3c16ee00ff16099e2faf992c40090909fd7d0eaa789dcde6",
+          "size": [
+            2852,
+            2006
+          ],
+          "source_revision": "f2327ae8dc22ae720617e130ae4d5afb4c83d0c1",
+          "raw_file": "duo-open/native/trend.png",
+          "raw_sha256": "843346dfe4dcf22b48d00b62c8b75cc0da9bdb461a839dda04a6e1468ef43e12",
+          "display_rotation_clockwise": 90
+        }
+      },
+      "before_display": "LCD-1",
+      "before_native_size": [
+        2007,
+        2853
+      ],
+      "after_display": "LCD-1",
+      "after_native_size": [
+        2007,
+        2853
+      ],
+      "requested_hinge_angle": 180,
+      "numeric_angle_verified": false,
+      "device_udid": "78854151-BB29-4D88-8F35-053E760BC335"
+    }
+  },
+  "pending_devices": [],
+  "sleep_display_revision": "d27667c5428ac4f9c54652a78c7095fb0fe0a74f",
+  "sleep_display_capture_pending": []
+}

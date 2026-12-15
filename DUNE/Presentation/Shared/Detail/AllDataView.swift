@@ -3,6 +3,7 @@ import SwiftUI
 /// Shows all historical data for a metric category, grouped by date.
 struct AllDataView: View {
     let category: HealthMetric.Category
+    var readinessRecordPeriod: String?
 
     @State private var viewModel = AllDataViewModel()
     @Environment(\.appTheme) private var theme
@@ -17,6 +18,12 @@ struct AllDataView: View {
             header
                 .listRowSeparator(.hidden)
                 .listRowBackground(Color.clear)
+
+            if let readinessRecordPeriod {
+                LabeledContent("Readiness Record Period", value: readinessRecordPeriod)
+                    .font(.subheadline)
+                    .accessibilityIdentifier("readiness-history-period")
+            }
 
             if viewModel.limitedHistoryStartDate != nil {
                 LimitedHealthHistoryNotice()

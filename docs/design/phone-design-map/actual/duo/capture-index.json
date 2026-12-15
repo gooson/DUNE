@@ -972,28 +972,21 @@
     "A02": {
       "row_id": "A02",
       "evidence": "activity-training-readiness-detail-screen",
-      "test": "DUNEUITests/TrainingReadinessDetailRedesignTests/testSeededReadinessNormalScreenAndCapture",
-      "action": "DUNE_VISUAL_AUDIT_READY A02 seeded normal text detail top [DUNEUITests/TrainingReadinessDetailRedesignTests.swift:29] DEADLINE=1793631988.457851",
-      "timestamp": 1793631960.632207,
-      "timestamp_kind": "paired-host PNG filesystem mtime; strict checkpoint handshake",
-      "image": "003-1398x2034.png",
-      "screen": "DUNE_VISUAL_AUDIT_READY A02 seeded normal text detail top [DUNEUITests/TrainingReadinessDetailRedesignTests.swift:29] DEADLINE=1793631988.457851",
+      "test": "DUNEUITests/TrainingReadinessDetailRedesignTests/testSeededFactorEvidenceSheetsAndMetricRecords",
+      "action": "A02 seeded readiness evidence detail top",
+      "timestamp": 1797366221.923,
+      "timestamp_kind": "native-XCTest-attachment",
+      "image": "665A5CD3-189A-42B3-B27F-FE5163059A84.png",
+      "screen": "A02 seeded readiness evidence detail top",
       "file": "A02.png",
-      "source_revision": "2ea9688d2ffa330c25ba95a6bfaefe983c61fbfb",
+      "source_revision": "f2327ae8dc22ae720617e130ae4d5afb4c83d0c1",
       "source_worktree_dirty": false,
-      "device_udid": "32445145-0527-492A-88DA-BEE75911299E",
-      "sha256": "8f590173e9e38dfd50e9cb442670e433884a69ad874ac85c3ca2e9036529be27",
-      "source_json": "../../../full-redesign-map/review/a02-training-readiness-native-2026-11-03/evidence.json",
-      "source_record": "pairs.A02.duo.after",
+      "device_udid": "78854151-BB29-4D88-8F35-053E760BC335",
+      "sha256": "8ad479abd8d0c02bd64d53ca73603a740bc1614b4d5209388e285ba3e96c4200",
+      "source_json": "../activity-readiness-factor-evidence-2026-12-16/evidence.json",
+      "source_record": "devices.duo.captures.detail",
       "fixture_type": "seeded-readiness-actual-calculation",
-      "capture_scope": "Normal initial detail viewport. Below-screen chart/subtrends not simultaneously visible; normal native route/period/composition/Back assertions passed.",
-      "back_exercised": true,
-      "pose_readback_verified": true,
-      "angle_before": 0,
-      "angle_after": 0,
-      "active_display": "LCD",
-      "strict_ack_count": 5,
-      "pose_proof_kind": "collector-before-and-after"
+      "pose_readback_verified": true
     },
     "A12": {
       "row_id": "A12",
@@ -2028,11 +2021,9 @@
   },
   "unmatched": [],
   "collection_note": "기존 인덱스의 기준 커밋은 역사적 묶음이다. 갱신한 개별 화면에는 source_revision/device_id/test를 별도로 기록한다. 다른 PNG를 이번 디자인 변경의 최신 검증으로 표시하지 않는다.",
-  "last_refresh_revision": "e3351a83db85ed42e9eed854c982f222668107f8",
+  "last_refresh_revision": "824e9ddb5dc18ae0982da8c268db77849fe6fd5d",
   "last_refresh_screens": [
-    "W07",
-    "W21",
-    "W22"
+    "A02"
   ],
-  "last_refresh_note": "2026-11-30 · 세트 휴식과 복합 운동 전환을 해당 기기에서 확인했습니다."
+  "last_refresh_note": "Readiness factor evidence detail and five sheets in the feature gallery."
 }

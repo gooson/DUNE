@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>DUNE · 운동 준비도 계산 근거</title>
+<style>
+:root{
+  color-scheme:light;
+  --page:#ebe5da;--surface:#f8f0de;--paper:#fbf6ea;--ink:#241e18;--muted:#64564a;--line:#dacbb7;
+  --soft:#eee3d1;--accent:#874a26;--shadow:#37251826;--chrome:#faf4e6d9;--tab-plate:#eee4d2;
+  --hero:#564431;--hero-deep:#47372a;--hero-ink:#fff6e8;--hero-muted:#e6d7c5;
+  --gold:#eac087;--hrv:#e2b578;--rhr:#ed9383;--sleep:#b5a0df;--fatigue:#a4c294;--trend:#bbce90;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+}
+html[data-theme=dark]{
+  color-scheme:dark;
+  --page:#1c1917;--surface:#26201d;--paper:#302821;--ink:#fbf0e1;--muted:#d1bfae;--line:#58493d;
+  --soft:#3d3027;--accent:#f0bd85;--shadow:#0007;--chrome:#312720e7;--tab-plate:#41342b;
+  --hero:#513d2d;--hero-deep:#392b22;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-size:1rem;line-height:1.45}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,h3{line-height:1.18;letter-spacing:-.035em}
+a{color:var(--accent);text-underline-offset:.22em}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:is(button,select,a,summary,input):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero :is(button,summary,a):focus-visible{outline-color:#ffe0ae}
+[hidden]{display:none!important}
+.wrap{max-width:890px;margin:auto;padding-inline:22px}
+.mast{border-bottom:1px solid var(--line)}
+.mast .wrap{min-height:56px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-size:.88rem;font-weight:830;letter-spacing:.21em}
+.mark{display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;width:31px;height:31px;color:var(--accent)}
+.mode{display:flex;align-items:center;gap:8px;min-height:44px;font-size:.86rem;padding:0 8px;border-radius:8px}
+.mode:hover,.action:hover,summary:hover{background:var(--soft)}
+.mode-indicator{width:28px;height:16px;border-radius:20px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);position:relative}
+.mode-indicator::before{content:"";position:absolute;top:3px;left:3px;width:10px;height:10px;border-radius:50%;background:var(--muted)}
+.mode[aria-pressed=true] .mode-indicator::before{left:15px;background:var(--accent)}
+.intro{padding-block:23px 20px}
+.intro h1{font-size:clamp(1.8rem,4.4vw,2.7rem);font-weight:780}
+.intro p{color:var(--muted);font-size:.85rem;margin-top:6px}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin-top:13px}
+.control{display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px;font-size:.85rem;font-weight:650}
+select{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:6px 9px;min-height:44px;max-width:100%}
+.control-links{display:flex;flex-wrap:wrap;gap:5px 15px;font-size:.85rem}
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,390px));justify-content:center;align-items:start;gap:22px;padding-bottom:30px}
+.preview{position:relative;isolation:isolate;min-width:0;height:min(820px,92dvh);min-height:560px;border:1px solid #b7a48d;border-radius:31px;background:var(--surface);overflow:hidden;box-shadow:0 12px 30px var(--shadow)}
+.status-bar{position:absolute;z-index:2;top:0;left:0;right:0;height:44px;display:flex;align-items:center;justify-content:space-between;padding:2px 25px 0 34px;color:var(--ink);background:linear-gradient(180deg,var(--surface) 57%,transparent);font-size:.92rem;font-weight:750;pointer-events:none}
+.status-icons{width:61px;height:14px;display:block}
+.app-scroll{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:92px}
+.app-scroll::-webkit-scrollbar{display:none}
+.screenhead{position:relative;isolation:isolate;min-height:153px;padding:50px 16px 13px;display:flex;flex-direction:column;align-items:start;justify-content:end;gap:9px}
+.screenhead::before,.screenhead::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.screenhead::before{background:url('../../../DUNE/Resources/ArtistEditions/desertWarm.jpg') center bottom/100% auto no-repeat}
+.screenhead::after{background:linear-gradient(0deg,var(--surface),transparent 34%);opacity:.97}
+html[data-theme=dark] .screenhead::before{opacity:.53;filter:brightness(.66) saturate(.87)}
+.screenhead h2{font-size:clamp(1.74rem,6vw,2rem);font-weight:770}
+.screenhead .back,.screenhead .plus{background:var(--chrome);border:1px solid #8d694632;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;padding:0;backdrop-filter:blur(9px)}
+.screenhead .plus{align-self:end;color:var(--accent)}
+.screenhead .back .icon,.screenhead .plus .icon{width:23px;height:23px}
+.screen{padding:0 15px 12px}
+.hero{color:var(--hero-ink);padding:15px 17px;background:radial-gradient(ellipse 105% 79% at 112% 118%,#775d42 0%,transparent 85%),linear-gradient(145deg,var(--hero),var(--hero-deep));border:1px solid #8f6d4c9c;border-radius:21px}
+.hero-title,.score-block,.rowtop,.spread{display:flex;align-items:center;gap:8px}
+.hero-title{font-size:.82rem;font-weight:680;letter-spacing:.07em}
+.hero-entry{position:relative}
+.hero-entry .hero-title :is(button,a)::after{content:"";position:absolute;inset:0;border-radius:8px}
+.hero-title :is(button,a){padding:0;text-align:left;width:100%;min-height:44px;font-weight:inherit;letter-spacing:inherit;border-radius:6px;display:flex;align-items:center;gap:5px;color:inherit;text-decoration:none}
+.hero-title .icon{width:16px;height:16px}
+.hero-title .chevron{width:13px;height:13px}
+.icon{flex:none;width:19px;height:19px;vertical-align:middle}
+.chevron{margin-left:auto}
+.score-block{gap:16px;margin-block:11px 12px}
+.score-block strong{display:block;font-size:1.18rem;font-weight:720}
+.score-block p,.micro{font-size:.78rem;color:var(--hero-muted)}
+.score-block p{margin-top:2px}
+.ring{position:relative;display:grid;place-items:center;flex:none;width:104px;aspect-ratio:1;border-radius:50%}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring b{font-size:2.25rem;font-variant-numeric:tabular-nums;letter-spacing:-.04em;line-height:1;font-weight:740}
+.eval{font-size:.77rem;color:var(--hero-muted);font-variant-numeric:tabular-nums}
+.hero-divider{border-top:1px solid #fff4e323;margin-top:13px;padding-top:10px}
+.dates{display:flex;gap:6px 15px;flex-wrap:wrap;margin-top:4px}
+.dates dt{color:var(--hero-muted);font-size:.69rem}
+.dates dd{font-weight:640;font-size:.79rem}
+.mini-factors{display:grid;gap:6px;margin-top:12px}
+.mini{display:grid;grid-template-columns:minmax(3rem,auto) minmax(0,1fr) auto;align-items:center;gap:9px;font-size:.76rem}
+.mini b{min-width:3rem;text-align:right}
+.track{height:5px;background:#fff4e333;border-radius:10px;overflow:hidden}
+.track i{display:block;width:var(--value);height:100%;background:var(--factor,var(--gold));border-radius:10px}
+.spread{justify-content:space-between;flex-wrap:wrap}
+.factor-heading{margin-top:15px}
+.factor-title{font-size:.92rem}
+.factors{margin-top:4px}
+.factor{width:100%;display:grid;gap:5px;min-height:46px;text-align:left;padding:5px 0;border-radius:4px}
+.factor:hover,.hero-title :is(button,a):hover{background:#fff4e30e}
+.factor .rowtop{gap:7px;flex-wrap:wrap}
+.factor .icon:first-child{width:15px;height:15px;color:var(--factor)}
+.factor b{font-size:.88rem;font-weight:560;margin-right:auto}
+.factor .amount{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;font-size:.78rem}
+.factor .amount strong{font-variant-numeric:tabular-nums;min-width:1.35em;text-align:right;font-size:.92rem}
+.factor .amount .icon{width:12px;height:12px;color:var(--hero-muted)}
+.card{margin-top:11px;padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--paper)}
+.card h3{font-size:1rem}
+.supporting{font-size:.81rem;color:var(--muted);margin-top:5px}
+.flag{padding:10px 12px;margin-bottom:9px;border:1px solid var(--line);background:var(--paper);border-radius:12px}
+.flag strong{display:block;font-size:.87rem}
+.flag p{font-size:.8rem;color:var(--muted);margin-top:2px}
+.notice{padding-block:8px 3px}
+.notice strong{font-size:1.06rem}
+.notice p,.notice li{color:var(--hero-muted);font-size:.85rem}
+.notice p{margin-top:5px}
+.notice ul{padding-left:1.1em;margin-bottom:0}
+.baseline-progress{display:grid;gap:8px;margin-top:12px}
+.baseline-progress label{font-size:.81rem;display:block}
+progress{width:100%;height:7px;accent-color:var(--gold)}
+.action{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;min-height:44px;font-weight:660;font-size:.9rem;padding:6px 9px;border-radius:8px;color:var(--accent)}
+.hero .action{color:var(--hero-ink);background:#fff4e31a;margin-top:11px}
+.hero summary{color:var(--hero-ink);padding-left:0}
+.hero summary:hover{background:#fff4e314}
+summary{min-height:44px;padding:10px 5px;cursor:pointer;border-radius:6px;font-weight:660;font-size:.83rem}
+.scale,.hours{display:grid;gap:4px}
+.scale{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hours{grid-template-columns:repeat(auto-fit,minmax(min(100%,3.2rem),1fr));margin-top:5px}
+.scale div,.hours div{font-size:.68rem;color:var(--muted);padding:4px 2px;text-align:center}
+.scale b,.hours b{display:block;color:var(--ink);font-variant-numeric:tabular-nums}
+.scale .selected,.hours .selected{background:var(--soft);border-radius:6px}
+.bands{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2px;position:relative;margin:10px 2px 5px}
+.bands span{height:7px;border-radius:5px}
+.bands span:nth-child(1){background:#c76251}
+.bands span:nth-child(2){background:#cca44a}
+.bands span:nth-child(3){background:#75a474}
+.bands span:nth-child(4){background:#459779}
+.bands::after{content:"";position:absolute;left:var(--marker);top:50%;width:10px;height:10px;border-radius:50%;background:var(--ink);border:1px solid var(--paper);transform:translate(-50%,-50%)}
+.periods{display:flex;flex-wrap:wrap;gap:2px;margin-bottom:7px;background:var(--soft);border-radius:11px;padding:2px}
+.periods button{min-height:44px;flex:1 1 35px;padding:3px 4px;border-radius:8px;font-size:.77rem}
+.periods button[aria-pressed=true]{color:var(--accent);background:var(--paper);font-weight:760}
+.check{display:inline-flex;align-items:center;gap:3px;min-height:44px;font-size:.81rem}
+.check input{accent-color:var(--accent)}
+.graph{display:block;width:100%;height:auto;max-height:160px;margin-top:4px;overflow:visible;color:var(--accent)}
+.hero .graph{color:var(--gold)}
+.graph text{font-size:12px;fill:var(--muted);font-family:inherit}
+.hero .graph text{fill:var(--hero-muted)}
+.graph .gridline{stroke:var(--line)}
+.hero .graph .gridline{stroke:#fff4e33b}
+.subtrends{display:grid;gap:8px;margin-top:8px}
+.subtrend{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,1fr);align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:8px}
+.subtrend .graph{margin-top:0;max-height:52px;color:var(--accent)}
+.bottom{position:absolute;z-index:2;left:11px;right:11px;bottom:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:3px;border:1px solid #916d4240;border-radius:32px;background:var(--chrome);box-shadow:0 5px 14px #5135221f;backdrop-filter:blur(18px)}
+.bottom span{min-width:0;text-align:center;color:var(--ink);font-size:.65rem;padding:5px 0 4px}
+.bottom .icon{display:block;margin:0 auto 1px;width:23px;height:23px}
+.bottom [aria-current]{color:var(--accent);background:var(--tab-plate);border-radius:28px;font-weight:750}
+.home-indicator{position:absolute;z-index:3;left:33%;right:33%;bottom:5px;height:3px;border-radius:5px;background:var(--ink);opacity:.76}
+.preview.sheet-open::after{content:"";position:absolute;z-index:4;inset:0;background:#1e150b68;pointer-events:none}
+dialog{position:fixed;inset:auto;left:var(--sheet-left,0px);bottom:var(--sheet-bottom,0px);width:var(--sheet-width,100%);max-width:none;height:auto;max-height:var(--sheet-height,85dvh);margin:0;padding:0;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-bottom:0;border-radius:25px 25px 0 0;box-shadow:0 -8px 30px #1309093a;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:transparent}
+.sheet{padding:8px 17px 15px}
+.grabber{background:var(--muted);opacity:.4;width:34px;height:4px;border-radius:5px;margin:0 auto 10px}
+.sheethead{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;margin-bottom:9px}
+.sheethead h2{font-size:1.4rem}
+.close,.record-back{display:grid;place-items:center;border-radius:50%;width:44px;height:44px;flex:none;background:var(--soft);color:var(--ink);padding:0}
+.close .icon{width:17px;height:17px}
+.evidence-value{background:var(--paper);padding:12px 12px 10px;border:1px solid var(--line);border-radius:14px}
+.evidence-value .metric-label,.evidence-value .value-detail{font-size:.79rem;color:var(--muted)}
+.evidence-value strong{display:block;font-size:1.85rem;letter-spacing:-.045em;line-height:1.2;margin:3px 0 2px}
+.sleep-stage-bar{display:flex;min-height:7px;gap:2px;border-radius:4px;overflow:hidden;margin:9px 0 6px}
+.sleep-stage-bar span:first-child{background:#7260a1}
+.sleep-stage-bar span:nth-child(2){background:#ab85c1}
+.sleep-stage-bar span:last-child{background:#cec6dd}
+.evidence-value .graph{max-height:45px;margin:8px 0 0;color:var(--accent)}
+.meta{margin-top:6px}
+.meta>div,.records li{display:grid;grid-template-columns:minmax(4.5rem,1fr) minmax(0,2.18fr);gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.82rem}
+.meta dt{color:var(--muted)}
+.role{font-size:.84rem;margin-top:11px}
+.records{padding:0 13px;margin:0;list-style:none;border:1px solid var(--line);border-radius:13px;background:var(--paper)}
+.records li:last-child{border-bottom:0}
+.record-nav{margin-top:10px;width:100%;padding:6px 11px;border:1px solid var(--line);background:var(--paper);border-radius:11px}
+.sheet .flag{margin:10px 0 0}
+.record-date{font-size:.82rem;color:var(--muted);margin:3px 0 10px}
+html[data-comparison] :is(.mast,.intro){display:none}
+html[data-comparison] .board{display:block;padding:0;max-width:none}
+html[data-comparison] .preview{border:0;border-radius:0;box-shadow:none;height:100dvh;min-height:0}
+html[data-comparison=a01] #detail,html[data-comparison=a02] #activity{display:none}
+@media(max-width:740px){
+  .wrap{padding-inline:12px}
+  .intro{padding-block:16px 12px}
+  .board{display:block}
+  .board[data-screen=activity] #detail,.board[data-screen=detail] #activity{display:none}
+  .preview{max-width:440px;margin:auto}
+}
+@media(max-width:360px){
+  .hero,.sheet{padding-inline:11px}
+  .screen{padding-inline:11px}
+  .ring{width:87px}
+  .ring b{font-size:1.95rem}
+  .score-block{gap:10px}
+  .dates{column-gap:9px}
+}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <div class="brand"><span class="mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 16c4 0 7-7 10-7 3 0 4 4 10 4M2 19c5 0 8-4 11-4s5 3 9 2"/></svg></span>DUNE</div>
+    <button class="mode" id="theme" type="button" aria-pressed="false"><span class="mode-indicator" aria-hidden="true"></span>다크 모드</button>
+  </div>
+</header>
+<div class="intro wrap">
+  <h1>운동 준비도 계산 근거</h1>
+  <p>iPhone 시안 · 합성 데이터</p>
+  <div class="controls">
+    <label class="control">예시 상태
+      <select id="scenario">
+        <option value="normal">정상</option>
+        <option value="collecting">개인 기준 수집 중</option>
+        <option value="missing">필수 입력 누락</option>
+        <option value="limited">이력 일부 제한</option>
+        <option value="pending">갱신 지연</option>
+        <option value="failed">갱신 실패</option>
+      </select>
+    </label>
+    <div class="control-links">
+      <a class="contract" href="training-readiness-before-after.html">전후 비교</a>
+      <a class="contract" href="training-readiness-evidence-contract.md">배치·상태 계약</a>
+    </div>
+  </div>
+</div>
+<main class="board wrap" data-screen="activity" aria-label="운동 준비도 화면 시안">
+  <section class="preview" id="activity" aria-labelledby="activity-title"></section>
+  <section class="preview" id="detail" aria-labelledby="detail-title"></section>
+</main>
+<dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+<script>
+const $ = (selector, root = document) => root.querySelector(selector);
+const format = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 2 });
+const fixed = (value) => format.format(value);
+const icons = {
+  hrv: '<path d="M2 12h5l2-5 4 11 3-6h6"/>',
+  rhr: '<path d="M20.8 5.8c-2.2-2.1-6-1.7-8.8 1.2C9.2 4.1 5.4 3.7 3.2 5.8c-2.2 2.1-2.2 5.5 0 7.7L12 22l8.8-8.5c2.2-2.2 2.2-5.6 0-7.7Z"/>',
+  sleep: '<path d="M20 15.3A8.6 8.6 0 0 1 8.7 4 8.8 8.8 0 1 0 20 15.3Z"/><path d="M16 4v6m-3-3h6"/>',
+  fatigue: '<path d="m6 5 13 13M3 10l7-7m4 18 7-7M5 12l7-7m0 14 7-7"/>',
+  trend: '<path d="m3 16 6-5 4 3 7-8m-6 0h6v6M3 22h18"/>',
+  arrow: '<path d="m9 5 7 7-7 7"/>',
+  back: '<path d="m15 5-7 7 7 7"/>',
+  calendar: '<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4m8-4v4M4 11h16m-11 5h5"/>',
+  activity: '<path d="M12 2c-1 5 6 6 6 13a6 6 0 1 1-12 0c0-3 2-5 4-6-.4 2 .5 3 2 4 2-3 1-6 0-11Z"/>',
+  list: '<path d="M9 6h12M9 12h12M9 18h12M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  leaf: '<path d="M19 19C8 20 4 14 4 6c7 1 13-1 15 7 1 4-1 5-4 1l-6-3"/>'
+};
+const icon = (name, extra = '') => `<svg class="icon ${extra}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
+const factors = [
+  { id:'hrv', name:'심박 변이도 (HRV)', weight:30 },
+  { id:'sleep', name:'수면', weight:25 },
+  { id:'rhr', name:'안정 시 심박수', weight:20 },
+  { id:'fatigue', name:'근육 피로', weight:15 },
+  { id:'trend', name:'HRV 추세', weight:10 }
+];
+const normal = {
+  clock:'09:42', calculated:'오늘 오전 9:42에 계산', hour:9, hrvDays:[3,4,5,7,8,9,10,11,12,13,14,15,16],
+  hrv:[40,43,42,44,42,45,45,46,47,46,49,51,56],
+  rhrDays:[3,4,5,6,8,9,10,12,13,14,15,16], rhr:[59,56,56,58,55,59,56,57,55,55,56,55],
+  resting:{ value:54, day:16 }, sleep:{ day:16, minutes:458, deep:18, rem:22 },
+  fatigue:{ value:82, lastDays:[15,14] }
+};
+const cases = {
+  normal,
+  collecting:{ ...normal, hrvDays:normal.hrvDays.slice(-4), hrv:normal.hrv.slice(-4), rhrDays:normal.rhrDays.slice(-5), rhr:normal.rhr.slice(-5) },
+  missing:{ ...normal, sleep:null, fatigue:null },
+  limited:{ ...normal, clock:'13:05', calculated:'오늘 오후 1:05에 계산', hour:13,
+    hrvDays:[8,9,10,11,12,13,14,15], hrv:[42,45,45,46,47,46,49,51],
+    rhrDays:[8,9,10,12,13,14,15], rhr:[55,59,56,57,55,55,56],
+    resting:{value:56,day:15,time:'07:26'}, sleep:{day:15,minutes:458,deep:18,rem:22}
+  },
+  pending:normal,
+  failed:null
+};
+const periods = [{id:'day',label:'일'}, {id:'week',label:'주'}, {id:'month',label:'월'}, {id:'half',label:'6개월'}, {id:'year',label:'년'}];
+const comparison = new URLSearchParams(location.search).get('compare');
+if (['a01','a02'].includes(comparison)) document.documentElement.dataset.comparison = comparison;
+let scenario = 'normal';
+let activeScreen = comparison === 'a02' ? 'detail' : 'activity';
+let period = 'week';
+let trendOn = false;
+let evidence = null;
+let chartExpanded = false;
+const sheet = $('#sheet');
+const board = $('.board');
+const avg = (values) => values.reduce((total, value) => total + value, 0) / values.length;
+const sd = (values) => Math.sqrt(avg(values.map((value) => (value - avg(values)) ** 2)));
+const bounded = (value) => Math.round(Math.max(0, Math.min(100,value)));
+const sleepDuration = (minutes) => `${Math.floor(minutes / 60)}시간 ${minutes % 60}분`;
+const day = (number) => `12월 ${number}일`;
+const timeAdjustment = (hour) => hour < 6 ? 6 : hour < 11 ? 3 : hour < 17 ? 0 : hour < 22 ? -3 : -1;
+function scoreOf(data) {
+  if (!data || data.hrv.length < 7 || data.rhr.length < 7 || !data.sleep || !data.fatigue) return null;
+  const logs = data.hrv.map(Math.log);
+  const recent = data.hrv.slice(-7);
+  const mid = (recent.length - 1) / 2;
+  const slope = recent.reduce((sum, value, i) => sum + (i-mid) * value, 0)
+    / recent.reduce((sum, _, i) => sum + (i-mid) ** 2, 0);
+  const bonus = (ratio) => ratio >= 20 ? 5 : ratio < 10 ? -5 : 0;
+  const parts = {
+    hrv:bounded(50 + 15 * (logs.at(-1) - avg(logs)) / Math.max(sd(logs), .05)),
+    rhr:bounded(50 + 15 * (avg(data.rhr) - data.resting.value) / Math.max(sd(data.rhr), 1)),
+    sleep:bounded(Math.min(data.sleep.minutes / 450, 1.3) * 70 + bonus(data.sleep.deep) + bonus(data.sleep.rem)),
+    fatigue:data.fatigue.value,
+    trend:bounded(50 + 1000 * slope / avg(recent))
+  };
+  const weighted = factors.reduce((sum, factor) => sum + parts[factor.id] * factor.weight, 0) / 100;
+  const adjustment = timeAdjustment(data.hour);
+  return { parts, weighted, adjustment, total:bounded(weighted + adjustment) };
+}
+const signed = (value) => value > 0 ? `+${fixed(value)}` : fixed(value);
+const statusOf = (score) => score >= 80 ? '훈련 가능' : score >= 60 ? '보통' : score >= 40 ? '가벼운 활동' : '휴식일';
+const current = () => cases[scenario];
+const currentScore = () => scoreOf(current());
+const describe = (data, id) => {
+  if (id === 'hrv') return {
+    value:`${data.hrv.at(-1)} ms`, subtitle:'하루 평균', date:day(data.hrvDays.at(-1)),
+    basis:`${Math.round(Math.exp(avg(data.hrv.map(Math.log))))} ms`,
+    window:`${day(data.hrvDays[0])}~${data.hrvDays.at(-1)}일 · 기록 ${data.hrv.length}일`,
+    source:'Apple 건강 · 심박 변이도(SDNN)',
+    role:'최근 하루 평균을 평소 값과 변동 폭에 비교해요.',
+    destination:'심박 변이도 기록', action:'HRV 기록 보기',
+    rows:data.hrvDays.slice(-5).map((date,i) => [day(date),`${data.hrv.at(i-5)} ms · 일평균`]).reverse()
+  };
+  if (id === 'rhr') return {
+    value:`${data.resting.value} bpm`, subtitle:'계산에 사용한 안정 시 심박수',
+    date:`${day(data.resting.day)}${data.resting.time ? ' '+data.resting.time : ''}`,
+    basis:`평소 평균 ${Math.round(avg(data.rhr))} bpm`,
+    window:`${day(data.rhrDays[0])}~${data.rhrDays.at(-1)}일 · 기록 ${data.rhr.length}일`,
+    source:'Apple 건강 · 안정 시 심박수',
+    role:'최근 값이 평소보다 낮을수록 구성 점수가 높아져요. 개인 기준에는 하루 평균을 사용해요.',
+    destination:'안정 시 심박수 기록', action:'심박수 기록 보기',
+    rows:data.rhrDays.slice(-5).map((date,i) => [day(date),`${data.rhr.at(i-5)} bpm · 일평균`]).reverse()
+  };
+  if (id === 'sleep') return {
+    value:sleepDuration(data.sleep.minutes), subtitle:'총 수면 시간',
+    date:day(data.sleep.day), basis:'공통 기준 7시간 30분',
+    source:'Apple 건강 · 수면 단계',
+    role:'수면 길이와 깊은 수면·REM 수면의 비중을 반영해요.',
+    destination:'수면 기록', action:'수면 기록 보기',
+    rows:[['총 수면 시간',sleepDuration(data.sleep.minutes)], ['깊은 수면',`${data.sleep.deep}%`], ['REM 수면',`${data.sleep.rem}%`]]
+  };
+  if (id === 'fatigue') return {
+    value:`${data.fatigue.value}점`, subtitle:'운동 기록으로 추정한 회복 점수',
+    date:`최근 운동일 · ${day(data.fatigue.lastDays[0])}`, basis:'부위별 피로와 마지막 운동 시점',
+    source:'DUNE에 기록한 운동과 Apple 건강에서 가져온 운동',
+    role:'최근에 사용한 부위의 피로를 더 크게 반영해요.',
+    destination:'근육 지도', action:'근육 지도 보기',
+    rows:[['가슴',`마지막 운동일 · ${day(data.fatigue.lastDays[0])}`],['등',`마지막 운동일 · ${day(data.fatigue.lastDays[1])}`]]
+  };
+  const dates = data.hrvDays.slice(-7);
+  const values = data.hrv.slice(-7);
+  return {
+    value:`${values[0]} → ${values.at(-1)} ms`, subtitle:'첫날과 마지막 날의 HRV 평균',
+    date:`${day(dates[0])}~${dates.at(-1)}일 · 기록이 있는 7일`,
+    basis:`사용한 기록의 평균 ${Math.round(avg(values))} ms`,
+    source:'Apple 건강 · 심박 변이도(SDNN)',
+    role:'최근 기록일 7개에서 하루 평균이 오르거나 내리는 흐름을 반영해요.',
+    destination:'심박 변이도 기록', action:'사용한 HRV 기록 보기',
+    rows:dates.map((date,i) => [day(date),`${values[i]} ms · 일평균`])
+  };
+};
+
+function ring(calc, suffix) {
+  return `<div class="ring" aria-label="100점 중 ${calc.total}점" role="img">
+    <svg viewBox="0 0 104 104" aria-hidden="true"><defs>
+      <linearGradient id="ring-${suffix}" x1="0" x2="1" y1="1" y2="0">
+        <stop stop-color="#fff2cc"/><stop offset=".72" stop-color="#e9bc7d"/><stop offset="1" stop-color="#b58b63"/>
+      </linearGradient></defs>
+      <circle cx="52" cy="52" r="46" fill="none" stroke="#fff4e33b" stroke-width="7"/>
+      <circle cx="52" cy="52" r="46" pathLength="100" transform="rotate(-90 52 52)" fill="none" stroke="url(#ring-${suffix})" stroke-width="7" stroke-linecap="round" stroke-dasharray="${calc.total} 100"/>
+    </svg><div aria-hidden="true"><b>${calc.total}</b></div></div>`;
+}
+function scoreBlock(data, calc, screen) {
+  return `<div class="score-block">${ring(calc,screen)}
+    <div><strong>${statusOf(calc.total)}</strong><p>${calc.total >= 80 ? '회복 지표가 고르게 높아요.' : '일반 훈련이 적절합니다.'}</p></div>
+    </div>${screen === 'a02' ? `<p class="eval">${data.calculated}</p>` : ''}`;
+}
+
+function chrome() {
+  return `<div class="status-bar" aria-hidden="true"><span>${scenario === 'limited' ? '13:18' : '10:18'}</span>
+    <svg class="status-icons" viewBox="0 0 66 15" fill="currentColor"><rect x="1" y="9" width="3" height="4" rx="1"/><rect x="6" y="7" width="3" height="6" rx="1"/><rect x="11" y="5" width="3" height="8" rx="1"/><rect x="16" y="2" width="3" height="11" rx="1"/><path d="M25 5c5-4 11-4 16 0l-1.6 1.6c-4-3.2-8.8-3.2-12.8 0L25 5Zm3.2 3.1c3-2.5 6.6-2.5 9.6 0l-1.5 1.5c-2-1.5-4.6-1.5-6.6 0l-1.5-1.5ZM31 11a3.3 3.3 0 0 1 4 0l-2 2Z"/><rect x="46" y="3" width="15" height="9" rx="2.3" fill="none" stroke="currentColor"/><rect x="47.5" y="4.5" width="12" height="6" rx="1.3"/><path d="M62 6h1.4v3H62z"/></svg></div>`;
+}
+function tabBar() {
+  return `<div class="bottom" aria-label="Activity가 선택된 기존 탭">
+    <span>${icon('calendar')}Today</span><span aria-current="page">${icon('activity')}Activity</span><span>${icon('leaf')}Wellness</span><span>${icon('list')}Life</span></div>
+    <div class="home-indicator" aria-hidden="true"></div>`;
+}
+const intervals = {
+  day:{range:'12월 16일',end:['06:00','11:00'], values:[67,69,null,72,70], title:'저장된 당일 준비도'},
+  week:{range:'12월 10일~16일',end:['12.10','12.16'], values:[63,61,65,null,62,66,72], title:'기록 기반 추정 추세'},
+  month:{range:'11월 17일~12월 16일',end:['11.17','12.16'], values:[55,59,61,null,60,64,72], title:'기록 기반 추정 추세'},
+  half:{range:'7월~12월',end:['7월','12월'], values:[null,null,59,64,61,67], title:'기록 기반 추정 추세'},
+  year:{range:'1월~12월',end:['1월','12월'], values:[null,null,null,null,null,null,63,61,59,64,61,67], title:'기록 기반 추정 추세'}
+};
+function graph(values, labels, options = {}) {
+  const { axis = true, trend = false } = options;
+  const startX = axis ? 32 : 5;
+  const endX = 348;
+  const ymin = axis ? 0 : Math.min(...values.filter((v) => v !== null)) - 1;
+  const ymax = axis ? 100 : Math.max(...values.filter((v) => v !== null)) + 1;
+  const point = (v,i) => [startX + i * (endX-startX)/(values.length-1), 10 + (ymax-v)/(ymax-ymin)*98];
+  let path = '', penDown = false;
+  values.forEach((value,i) => {
+    if (value === null) {penDown = false;return;}
+    path += (penDown ? 'L' : 'M') + point(value,i).join(' ');
+    penDown = true;
+  });
+  const dots = values.map((value,i) => {
+    if (value === null) return '';
+    const [x,y] = point(value,i);
+    return `<circle cx="${x}" cy="${y}" r="${axis ? 3 : 2.5}" fill="currentColor"/>`;
+  }).join('');
+  const grid = axis ? [100,50,0].map((v) => {
+    const y = point(v,0)[1];
+    return `<path class="gridline" d="M${startX} ${y}H${endX}" fill="none"/><text x="1" y="${y+4}">${v}</text>`;
+  }).join('') : '';
+  let regression = '';
+  if (trend) {
+    const entries = values.flatMap((value,index) => value === null ? [] : [[index,value]]);
+    const xMean = avg(entries.map(([x]) => x));
+    const yMean = avg(entries.map(([,y]) => y));
+    const slope = entries.reduce((sum,[x,y]) => sum + (x-xMean)*(y-yMean),0)
+      / entries.reduce((sum,[x]) => sum + (x-xMean)**2,0);
+    const first = entries[0][0], last = entries.at(-1)[0];
+    regression = `<path d="M${point(yMean+(first-xMean)*slope,first).join(' ')} L${point(yMean+(last-xMean)*slope,last).join(' ')}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  }
+  return `<svg class="graph" viewBox="0 0 362 ${axis ? 134 : 116}" role="img" aria-label="${labels.join('부터 ')} · ${values.map((v) => v === null ? '기록 없음' : fixed(v)).join(', ')}">
+    ${grid}${regression}<path d="${path}" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round"/>${dots}
+    ${axis ? `<text x="${startX}" y="128">${labels[0]}</text><text x="${endX}" y="128" text-anchor="end">${labels[1]}</text>` : ''}</svg>`;
+}
+function readinessNotice(data) {
+  if (scenario === 'collecting') return `<div class="notice"><strong>개인 기준을 만드는 중이에요</strong>
+    <p>HRV와 안정 시 심박수 기록이 각각 7일 필요해요.</p><div class="baseline-progress">
+    <label>HRV · ${data.hrv.length}/7일 <progress value="${data.hrv.length}" max="7"></progress></label>
+    <label>안정 시 심박수 · ${data.rhr.length}/7일 <progress value="${data.rhr.length}" max="7"></progress></label></div></div>`;
+  if (scenario === 'missing') return `<div class="notice"><strong>수면과 운동 기록이 필요해요</strong>
+    <ul><li>최근 7일 이내의 수면 기록</li><li>부위별 회복을 추정할 운동 기록</li></ul></div>`;
+  return `<div class="notice" role="status"><strong>준비도를 불러오지 못했어요</strong>
+    <button class="action" data-action="retry" type="button">다시 시도</button></div>`;
+}
+function availability() {
+  if (scenario === 'limited') return `<div class="flag"><strong>12월 8일 이후 기록을 사용했어요</strong>
+    <p>HRV 8일 · 안정 시 심박수 7일</p></div>`;
+  if (scenario === 'pending') return `<div class="flag" role="status"><strong>새 기록을 확인하는 중이에요</strong>
+    <p>마지막으로 계산한 준비도를 표시하고 있어요.</p></div>`;
+  return '';
+}
+function renderActivity() {
+  const data = current(), calc = currentScore();
+  const dayMarks = calc ? [
+    ['HRV',day(data.hrvDays.at(-1))], ['안정 시 심박수',day(data.resting.day)], ['수면',day(data.sleep.day)]
+  ] : [];
+  const mini = calc ? [['hrv','HRV'],['sleep','수면'],['fatigue','회복']].map(([id,label]) =>
+    `<div class="mini"><span>${label}</span><div class="track" aria-hidden="true" style="--value:${calc.parts[id]}%"><i></i></div><b>${calc.parts[id]}<span class="micro">/100</span></b></div>`
+  ).join('') : '';
+  $('#activity').innerHTML = `${chrome()}<div class="app-scroll"><header class="screenhead"><span class="plus" aria-hidden="true">${icon('plus')}</span><h2 id="activity-title">Activity</h2></header>
+    <div class="screen">${availability()}<section class="hero" aria-label="운동 준비도 카드">
+    ${calc ? `
+      <div class="hero-entry"><div class="hero-title">${comparison === 'a01'
+        ? `<a href="training-readiness-before-after.html#a02" target="_parent" aria-label="운동 준비도 상세">READINESS ${icon('arrow')}</a>`
+        : `<button id="open-detail" data-action="detail" type="button" aria-label="운동 준비도 상세">READINESS ${icon('arrow')}</button>`}</div>
+      ${scoreBlock(data,calc,'a01')}</div>
+      <div class="hero-divider"><div class="micro">사용한 기록 날짜</div>
+      <dl class="dates">${dayMarks.map(([name,value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl>
+      <div class="mini-factors" aria-label="구성 점수">${mini}</div></div>
+      <details id="a01-trend" class="hero-divider" ${chartExpanded ? 'open' : ''}>
+        <summary>준비도 변화와 근거</summary>
+        <p class="micro">최근 7일에 저장한 DUNE 준비도</p>
+        ${graph([66,68,69,null,64,68,calc.total],['12.10','12.16'])}
+      </details>` : `<div class="hero-title">${icon('activity')} 운동 준비도</div>${readinessNotice(data)}`}
+    </section>
+    <section class="card"><h3>근육 지도</h3><div class="spread"><p class="supporting">부위별 회복 상태</p><p class="supporting">회복 · 세트</p></div></section></div></div>${tabBar()}`;
+  $('#a01-trend')?.addEventListener('toggle', (event) => {chartExpanded = event.target.open;});
+}
+function factorRows(calc) {
+  return factors.map(({id,name,weight}) => `<button class="factor" id="factor-${id}" type="button" data-factor="${id}" aria-haspopup="dialog" style="--factor:var(--${id})">
+    <span class="rowtop">${icon(id)}<b>${name}</b>
+      <span class="amount"><span class="micro" aria-label="가중치 ${weight}퍼센트">${weight}%</span>
+      <strong aria-label="구성 점수 ${calc.parts[id]}점">${calc.parts[id]}</strong>${icon('arrow')}</span></span>
+    <span class="track" aria-hidden="true" style="--value:${calc.parts[id]}%"><i></i></span>
+  </button>`).join('');
+}
+function renderDetail() {
+  const data = current(), calc = currentScore();
+  $('#detail').innerHTML = `${chrome()}<div class="app-scroll"><header class="screenhead">
+    ${calc ? comparison === 'a02'
+      ? `<a href="training-readiness-before-after.html#a01" target="_parent" class="back" aria-label="Activity로 돌아가기">${icon('back')}</a>`
+      : `<button class="back" data-action="activity" type="button" aria-label="Activity로 돌아가기">${icon('back')}</button>` : ''}
+    <h2 id="detail-title" tabindex="-1">운동 준비도</h2></header>
+    <div class="screen">${calc ? `${availability()}<section class="hero" aria-label="점수와 다섯 가지 계산 요인">
+      <div class="hero-title">${icon('activity')} READINESS</div>${scoreBlock(data,calc,'a02')}
+      <div class="factor-heading"><div class="spread"><h3 class="factor-title">점수 구성</h3><span class="micro">각 100점 기준</span></div>
+      <div class="factors">${factorRows(calc)}</div></div></section>
+      <section class="card"><h3>준비도 구간</h3>
+        <div class="bands" aria-hidden="true" style="--marker:${calc.total}%"><span></span><span></span><span></span><span></span></div>
+        <div class="scale">${[['0–39','휴식일'],['40–59','가벼운 활동'],['60–79','보통'],['80–100','훈련 가능']].map(([range,label]) =>
+          `<div ${label === statusOf(calc.total) ? 'class="selected" aria-current="true"' : ''}><b>${range}</b>${label}</div>`).join('')}</div>
+      </section>
+      <section class="card"><div class="spread"><h3>시간대 조정</h3><strong>${signed(calc.adjustment)}점</strong></div>
+        <p class="supporting">DUNE이 계산한 시각을 기준으로 반영해요.</p>
+        <div class="hours" aria-label="시간대별 조정값">
+          ${[['00–06시',6],['06–11시',3],['11–17시',0],['17–22시',-3],['22–24시',-1]].map(([label,value]) =>
+            `<div ${value === calc.adjustment ? 'class="selected" aria-current="true"' : ''}>${label}<b>${signed(value)}</b></div>`).join('')}
+        </div></section>
+      <section class="card" id="readiness-trend"></section>
+      <section class="card"><h3>계산 방법</h3><p class="supporting">각 구성 점수 × 가중치의 합에 시간대 조정을 더해요. 0~100점 범위로 제한한 뒤 반올림해요.</p>
+      <p class="supporting">가중 합 ${fixed(calc.weighted)}점 · 시간대 ${signed(calc.adjustment)}점 · 준비도 <strong>${calc.total}점</strong></p></section>
+      ` : '<div class="card"><h3>준비도 상세</h3><p class="supporting">점수가 계산되면 요인별 근거를 볼 수 있어요.</p></div>'}</div></div>${tabBar()}`;
+  if (calc) renderTrend();
+}
+function renderTrend() {
+  const sample = intervals[period], data = current();
+  const values = scenario === 'limited' && period !== 'day' ?
+    sample.values.map((v,i) => period === 'week' ? v : i >= sample.values.length-2 ? v : null) : sample.values;
+  const series = period === 'day' ? values.map((value,i) => i === values.length - 1 ? currentScore().total : value) : values;
+  const recorded = series.filter((v) => v !== null);
+  const endpoints = period === 'day' ? [sample.end[0], data.clock] : sample.end;
+  const unit = period === 'half' || period === 'year' ? '월 구간' : '관측점';
+  const rhr = data.rhr.slice(-7), hrv = data.hrv.slice(-7);
+  const sub = period === 'day' ? '' : `<details><summary>지표별 추세</summary><div class="subtrends">
+    <div class="subtrend"><span>HRV · ms</span>${graph(hrv,['최근 HRV 기록','최신'],{axis:false})}</div>
+    <div class="subtrend"><span>안정 시 심박수 · bpm</span>${graph(rhr,['최근 일별 평균','최신'],{axis:false})}</div>
+    <div class="subtrend"><span>수면 시간 · h</span>${graph([7.1,7.3,null,7.5,7.2,data.sleep.minutes / 60],['최근 수면 기록','최신'],{axis:false})}</div>
+    </div></details>`;
+  $('#readiness-trend').innerHTML = `<div class="periods" role="group" aria-label="추세 기간">
+    ${periods.map(({id,label}) => `<button type="button" data-period="${id}" aria-pressed="${id === period}">${label}</button>`).join('')}</div>
+    <div class="spread"><h3>${sample.range}</h3><label class="check"><input id="trend-toggle" type="checkbox" ${trendOn ? 'checked' : ''}>추세선</label></div>
+    <p class="supporting">${sample.title}${period === 'day' ? '' : ' · HRV·안정 시 심박수·수면'}</p>
+    ${graph(series,endpoints,{trend:trendOn})}
+    <p class="supporting">평균 ${Math.round(avg(recorded))}점 · ${unit} ${recorded.length}개</p>${sub}`;
+}
+function setScreen(target, moveFocus = true) {
+  activeScreen = target;
+  board.dataset.screen = target;
+  if (!moveFocus) return;
+  if (target === 'detail') $('#detail-title').focus();
+  else $('#open-detail')?.focus();
+}
+function render() {
+  renderActivity();
+  renderDetail();
+  if (!currentScore()) setScreen('activity',false);
+  else board.dataset.screen = activeScreen;
+}
+function placeSheet() {
+  const frame = $('#detail').getBoundingClientRect();
+  const bottom = Math.min(frame.bottom,innerHeight);
+  const height = bottom - Math.max(frame.top,0);
+  sheet.style.setProperty('--sheet-left', `${frame.left}px`);
+  sheet.style.setProperty('--sheet-width', `${frame.width}px`);
+  sheet.style.setProperty('--sheet-bottom', `${innerHeight-bottom}px`);
+  sheet.style.setProperty('--sheet-height', `${Math.max(0,height-38)}px`);
+}
+function evidenceGraphic(id, data) {
+  if (id === 'sleep') {
+    const { deep,rem } = data.sleep;
+    return `<div class="sleep-stage-bar" aria-hidden="true"><span style="width:${deep}%"></span><span style="width:${rem}%"></span><span style="width:${100-deep-rem}%"></span></div>
+      <p class="value-detail">깊은 수면 ${deep}% · REM 수면 ${rem}%</p>`;
+  }
+  if (id === 'trend') {
+    const dates = data.hrvDays.slice(-7);
+    return graph(data.hrv.slice(-7),[day(dates[0]),day(dates.at(-1))],{axis:false});
+  }
+  return '';
+}
+function showEvidence(id, records = false) {
+  const factor = factors.find((item) => item.id === id);
+  const data = current(), calc = currentScore();
+  const detail = describe(data,id);
+  const contribution = fixed(calc.parts[id] * factor.weight / 100);
+  const header = `<div class="sheethead">
+    ${records ? `<button class="record-back" type="button" data-action="factor-return" aria-label="계산 근거로 돌아가기">${icon('back')}</button>` : ''}
+    <h2 id="sheet-title" tabindex="-1">${records ? detail.destination : factor.name}</h2>
+    <button class="close" type="button" data-action="close" aria-label="닫기">${icon('close')}</button></div>`;
+  const body = records ? `<p class="record-date">${id === 'fatigue' ? '최근 운동일' : detail.date}</p><ul class="records" aria-label="${detail.destination}">
+      ${detail.rows.map(([name,value]) => `<li><span>${name}</span><strong>${value}</strong></li>`).join('')}</ul>` :
+    `<div class="evidence-value"><p class="metric-label">${detail.subtitle}</p><strong>${detail.value}</strong><p class="value-detail">${detail.date}</p>${evidenceGraphic(id,data)}</div>
+      <dl class="meta">
+      <div><dt>${['hrv','rhr'].includes(id) ? '개인 기준' : '계산 기준'}</dt><dd>${detail.basis}${detail.window ? `<br><span class="supporting">${detail.window}</span>` : ''}</dd></div>
+      <div><dt>기록 출처</dt><dd>${detail.source}</dd></div>
+      <div><dt>점수 반영</dt><dd><strong>${contribution}점</strong> <span class="supporting">· ${calc.parts[id]}점 × ${factor.weight}%</span></dd></div></dl>
+      <p class="role">${detail.role}</p>
+      ${scenario === 'limited' && ['hrv','rhr','trend'].includes(id) ? '<p class="supporting">12월 8일부터 읽을 수 있는 심장 건강 기록을 사용했어요.</p>' : ''}
+      <button type="button" data-action="records" class="action record-nav">${detail.action} ${icon('arrow')}</button>`;
+  sheet.innerHTML = `<div class="sheet"><div class="grabber" aria-hidden="true"></div>${header}${body}</div>`;
+  evidence = id;
+  placeSheet();
+  if (!sheet.open) {
+    $('#detail').classList.add('sheet-open');
+    sheet.showModal();
+  }
+  sheet.scrollTop = 0;
+  $('#sheet-title').focus({preventScroll:true});
+}
+sheet.addEventListener('close', () => {
+  $('#detail').classList.remove('sheet-open');
+  if (evidence) $(`#factor-${evidence}`)?.focus();
+  evidence = null;
+});
+for (const eventName of ['scroll','resize']) {
+  window.addEventListener(eventName, () => { if (sheet.open) placeSheet(); }, {passive:true});
+}
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  if (button.dataset.factor) showEvidence(button.dataset.factor);
+  if (button.dataset.period) {
+    period = button.dataset.period;
+    renderTrend();
+    $(`[data-period="${period}"]`).focus();
+  }
+  switch (button.dataset.action) {
+    case 'detail': setScreen('detail'); break;
+    case 'activity': setScreen('activity'); break;
+    case 'close': sheet.close(); break;
+    case 'records': showEvidence(evidence,true); break;
+    case 'factor-return': showEvidence(evidence); break;
+    case 'retry': {
+      scenario = 'normal';
+      $('#scenario').value = scenario;
+      render();
+      $('#open-detail').focus();
+      break;
+    }
+  }
+});
+$('#scenario').addEventListener('change', (event) => {
+  scenario = event.target.value;
+  period = 'week';
+  trendOn = false;
+  chartExpanded = false;
+  render();
+});
+document.addEventListener('change', (event) => {
+  if (event.target.id !== 'trend-toggle') return;
+  trendOn = event.target.checked;
+  renderTrend();
+  $('#trend-toggle').focus();
+});
+const setTheme = (dark) => {
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  $('#theme').setAttribute('aria-pressed', String(dark));
+};
+$('#theme').addEventListener('click', () => setTheme(document.documentElement.dataset.theme !== 'dark'));
+render();
+</script>
+</body>
+</html>

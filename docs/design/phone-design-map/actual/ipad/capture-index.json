@@ -1069,22 +1069,20 @@
     "A02": {
       "row_id": "A02",
       "evidence": "activity-training-readiness-detail-screen",
-      "test": "DUNEUITests/TrainingReadinessDetailRedesignTests/testSeededReadinessNormalScreenAndCapture",
-      "action": "A02 seeded normal text detail top",
-      "timestamp": 1793413608.057,
+      "test": "DUNEUITests/TrainingReadinessDetailRedesignTests/testSeededFactorEvidenceSheetsAndMetricRecords",
+      "action": "A02 seeded readiness evidence detail top",
+      "timestamp": 1797365677.167,
       "timestamp_kind": "native-XCTest-attachment",
-      "image": "09C07A32-344E-4B71-9001-D8935CDEFA7A.png",
-      "screen": "A02 seeded normal text detail top",
+      "image": "30E7641B-9C51-4AC3-8041-B2508D1C084B.png",
+      "screen": "A02 seeded readiness evidence detail top",
       "file": "A02.png",
-      "source_revision": "2379cf08",
+      "source_revision": "f2327ae8dc22ae720617e130ae4d5afb4c83d0c1",
       "source_worktree_dirty": false,
-      "device_udid": "C8B44B9E-4C42-4CB0-845E-0F5E7C74F162",
-      "sha256": "bf3a9eae6dd994f258ef66f293fe405aa7d94986fd2a0813cdd5b6578d917885",
-      "source_json": "../../../full-redesign-map/review/a02-training-readiness-native-2026-11-03/evidence.json",
-      "source_record": "pairs.A02.ipad.after",
+      "device_udid": "AE2F4503-39AC-4768-9A32-8D8996A906D9",
+      "sha256": "5280ace37f4221410a5218686a1c9f191c05e5db69d63d0f6908dc18ef35f405",
+      "source_json": "../activity-readiness-factor-evidence-2026-12-16/evidence.json",
+      "source_record": "devices.ipad.captures.detail",
       "fixture_type": "seeded-readiness-actual-calculation",
-      "capture_scope": "Normal initial detail viewport. Below-screen chart/subtrends not simultaneously visible; normal native route/period/composition/Back assertions passed.",
-      "back_exercised": true,
       "pose_readback_verified": false
     },
     "A12": {
@@ -2131,11 +2129,9 @@
   },
   "unmatched": [],
   "collection_note": "기존 인덱스의 기준 커밋은 역사적 묶음이다. 갱신한 개별 화면에는 source_revision/device_id/test를 별도로 기록한다. 다른 PNG를 이번 디자인 변경의 최신 검증으로 표시하지 않는다.",
-  "last_refresh_revision": "b644b50562b66c089fe8c4da6e4b44a5d24f4deb",
+  "last_refresh_revision": "824e9ddb5dc18ae0982da8c268db77849fe6fd5d",
   "last_refresh_screens": [
-    "W07",
-    "W21",
-    "W22"
+    "A02"
   ],
-  "last_refresh_note": "2026-11-30 · 세트 휴식과 복합 운동 전환을 해당 기기에서 확인했습니다."
+  "last_refresh_note": "Readiness factor evidence detail and five sheets in the feature gallery."
 }
