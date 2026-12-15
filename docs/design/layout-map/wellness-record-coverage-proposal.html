@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUNE 웰니스 · 기록 범위와 출처</title>
+<style>
+:root {
+  color-scheme: light;
+  --outside: #ebe4d8; --screen: #f7efe1; --card: #fff9ed; --inset: #f3eadc;
+  --text: #261f18; --muted: #675b4d; --border: #d8cab5; --rule: #e4d8c7;
+  --accent: #80501f; --gold: #a4662c; --gold-wash: #f0e0c5;
+  --sky: #f9eccc; --ridge: #e6b46d; --ridge-near: #c7875f;
+  --sleep: #645098; --rhr: #984738; --steps: #2d655f; --vo2: #4e683e;
+  --marker: #887967; --warn: #8a4c32; --shadow: #4e38211a;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --outside: #171413; --screen: #211b19; --card: #2d2521; --inset: #362c27;
+  --text: #fff1dd; --muted: #d4bfaa; --border: #665243; --rule: #544338;
+  --accent: #f1c887; --gold: #ecba74; --gold-wash: #4b3826;
+  --sky: #33231e; --ridge: #865438; --ridge-near: #654037;
+  --sleep: #cbb6f3; --rhr: #ffafa2; --steps: #91cfc5; --vo2: #b2cf9e;
+  --marker: #b6a292; --warn: #ffc2a0; --shadow: #08050342;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--outside); color: var(--text); font: 1rem/1.48 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; word-break: keep-all; }
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3, p, dl, dd, ol { margin: 0; }
+h1, h2, h3 { line-height: 1.22; text-wrap: pretty; }
+p, dd { overflow-wrap: anywhere; }
+small, .small { font-size: .84rem; }
+.muted { color: var(--muted); }
+.numbers { font-variant-numeric: tabular-nums; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.board { max-width: 1120px; margin: 0 auto; padding: 40px 24px; display: grid; grid-template-columns: minmax(230px, 290px) minmax(0, 1fr); gap: 44px; align-items: start; }
+.studio { display: grid; gap: 24px; margin-top: 14px; min-width: 0; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--accent); font-size: .80rem; font-weight: 750; letter-spacing: .05em; }
+.brand b { letter-spacing: .18em; }
+.studio h1 { font-size: clamp(1.65rem, 3.25vw, 2.75rem); letter-spacing: -.045em; margin: 12px 0; }
+.studio .intro { max-width: 22em; }
+.controls { display: grid; gap: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+.controls label { font-size: .84rem; font-weight: 700; }
+.controls select, .theme-toggle { width: 100%; min-height: 44px; border: 1px solid var(--border); border-radius: 10px; background: var(--inset); }
+.controls select { padding-inline: 10px; }
+.theme-toggle { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; text-align: left; }
+.theme-toggle strong { color: var(--accent); }
+.score-example { grid-column: 1 / -1; min-height: 44px; border: 0; background: transparent; color: var(--accent); padding: 6px 0; text-align: left; font-size: .86rem; font-weight: 700; }
+.screen {
+  --metric: var(--sleep);
+  position: relative; isolation: isolate; width: 100%; max-width: 660px; min-width: 0;
+  margin-inline: auto; border: 1px solid var(--border); border-radius: 26px; overflow: clip;
+  background: var(--screen); box-shadow: 0 12px 36px var(--shadow);
+}
+.screen[data-metric="rhr"] { --metric: var(--rhr); }
+.screen[data-metric="steps"] { --metric: var(--steps); }
+.screen[data-metric="vo2"] { --metric: var(--vo2); }
+.screen[data-view="home"] { max-width: 440px; }
+.dunes { position: absolute; z-index: -1; inset: 0 0 auto; height: 188px; overflow: hidden; pointer-events: none; background: linear-gradient(170deg, var(--sky), transparent 95%); mask-image: linear-gradient(#000 54%, transparent); }
+.dunes::before, .dunes::after { position: absolute; content: ""; }
+.dunes::before { inset: 0; background: linear-gradient(160deg, var(--ridge-near), var(--ridge) 85%); opacity: .62; clip-path: polygon(0 63%, 10% 62%, 20% 64%, 30% 65%, 39% 61%, 47% 55%, 55% 49%, 63% 47%, 71% 49%, 79% 52%, 87% 51%, 94% 45%, 100% 39%, 100% 100%, 0 100%); }
+.dunes::after { inset: 0; background: linear-gradient(153deg, var(--sky), var(--ridge) 56%, var(--ridge-near)); clip-path: polygon(0 70%, 10% 69%, 20% 71%, 30% 74%, 40% 75%, 50% 73%, 60% 68%, 70% 61%, 78% 54%, 85% 45%, 92% 34%, 97% 24%, 100% 17%, 100% 100%, 0 100%); }
+.nav { display: grid; grid-template-columns: minmax(44px, 1fr) auto minmax(44px, 1fr); align-items: center; min-height: 62px; padding: 4px 16px; gap: 4px; text-align: center; }
+.nav h2 { font-size: 1.1rem; }
+.back { justify-self: start; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--border); background: var(--card); }
+.chevron { width: .53em; height: .53em; border-top: .12em solid currentColor; border-right: .12em solid currentColor; transform: rotate(45deg); display: inline-block; flex: none; }
+.back .chevron { transform: rotate(-135deg); margin-left: 4px; font-size: 1.3rem; }
+.content { display: grid; gap: 12px; padding: 8px 16px 22px; }
+.card { border-radius: 16px; background: var(--card); border: 1px solid var(--border); padding: 16px; min-width: 0; }
+.card h3 { font-size: 1.04rem; }
+.beta-card { background: linear-gradient(115deg, var(--card), color-mix(in srgb, var(--card) 76%, var(--gold-wash))); }
+.beta-title { font-size: 1.04rem; font-weight: 700; }
+.beta { margin-left: 5px; padding: 3px 7px; border-radius: 7px; background: var(--gold-wash); font-size: .72rem; font-weight: 750; vertical-align: middle; }
+.beta-values { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.beta-values strong { color: var(--accent); font-size: 1.8rem; letter-spacing: -.04em; }
+.beta-entry { text-align: left; }
+.home-nav { position: relative; display: grid; place-items: center; min-height: 64px; padding-inline: 76px; }
+.home-nav h2 { font-size: 1.12rem; font-weight: 680; }
+.native-toolbar {
+  position: absolute; right: 16px; display: flex; align-items: center; gap: 13px; padding: 8px 10px;
+  color: var(--accent); border: 1px solid var(--border); border-radius: 32px;
+  background: color-mix(in srgb, var(--card) 74%, transparent); box-shadow: inset 0 1px 1px #ffffff35;
+}
+.symbol {
+  position: relative; flex: none; display: inline-block; overflow: hidden;
+  width: var(--size, 20px); height: var(--size, 20px);
+}
+.symbol img { position: absolute; top: 0; left: calc(-100% * var(--symbol)); width: 1000%; height: 100%; max-width: none; }
+.symbol-wave { --symbol: 0; }
+.symbol-heart { --symbol: 1; }
+.symbol-moon { --symbol: 2; }
+.symbol-calendar { --symbol: 3; }
+.symbol-chart { --symbol: 4; }
+.symbol-plus { --symbol: 5; }
+.symbol-today { --symbol: 6; }
+.symbol-flame { --symbol: 7; }
+.symbol-leaf { --symbol: 8; }
+.symbol-life { --symbol: 9; }
+.native-toolbar img, .history-entry img, .native-tabs .active img, .vital .symbol-wave img { filter: invert(31%) sepia(59%) saturate(653%) hue-rotate(349deg); }
+.vital .symbol-heart img { filter: invert(35%) sepia(39%) saturate(1150%) hue-rotate(328deg); }
+.vital .symbol-moon img { filter: invert(35%) sepia(27%) saturate(1322%) hue-rotate(226deg); }
+.measurement-title img { filter: invert(36%) sepia(29%) saturate(569%) hue-rotate(53deg); }
+:root[data-theme="dark"] .symbol img { filter: invert(91%) sepia(17%) saturate(400%) hue-rotate(338deg); }
+.native-toolbar .symbol { --size: 24px; }
+.home-content { gap: 20px; padding: 8px 16px 16px; }
+.measurements { display: grid; gap: 12px; }
+.measurement-title { display: flex; align-items: center; gap: 7px; color: var(--muted); }
+.measurement-title::before { content: ""; width: 2px; height: 13px; border-radius: 2px; background: var(--border); }
+.vital-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.vital {
+  display: grid; align-content: start; gap: 4px; min-width: 0; min-height: 111px; padding: 11px 9px;
+  background: color-mix(in srgb, var(--tone) 8%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--tone) 24%, var(--card)); border-radius: 12px;
+}
+.vital-title { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px; margin: 0; font-size: .89rem; font-weight: 680; line-height: 1.23; }
+.vital-title .symbol { --size: 18px; }
+.vital-title .chevron { font-size: .75rem; }
+.vital strong { color: var(--tone); font-size: 1.21rem; line-height: 1.16; font-variant-numeric: tabular-nums; }
+.vital-status { font-size: .76rem; }
+.vital time { color: var(--muted); font-size: .69rem; }
+.history-entry {
+  display: grid; grid-template-columns: 24px minmax(0, 1fr) 12px; align-items: center;
+  gap: 9px; min-height: 50px; width: 100%; padding: 7px 10px; border-radius: 11px;
+  text-align: left; font-size: .94rem; font-weight: 680; background: var(--inset);
+  border: 1px solid var(--border);
+}
+.history-entry .symbol { --size: 22px; }
+.history-entry .chevron { color: var(--muted); }
+.history-entry:hover { background: var(--gold-wash); }
+.beta-entry, .age-detail { display: grid; gap: 10px; border-radius: 20px; padding: 16px 18px; }
+.beta-entry { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.beta-entry > .chevron { grid-column: 2; grid-row: 1 / 3; color: var(--muted); }
+.age-estimate, .age-reference { display: grid; gap: 3px; }
+.age-estimate strong { color: var(--gold); font-size: 2.5rem; line-height: 1; }
+.age-reference { padding-left: 12px; border-left: 1px solid var(--border); }
+.age-reference b { font-size: 1.05rem; }
+.age-evidence { border-top: 1px solid var(--rule); }
+.age-evidence summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; color: var(--accent); font-size: .9rem; font-weight: 700; cursor: pointer; }
+.age-evidence summary::-webkit-details-marker { display: none; }
+.age-evidence summary .chevron { transform: rotate(135deg); }
+.age-evidence[open] summary .chevron { transform: rotate(-45deg); }
+.age-factors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 10px; gap: 8px 12px; font-size: .84rem; }
+.native-tabs {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px;
+  margin: 0 18px 16px; padding: 5px; border: 1px solid var(--border); border-radius: 34px;
+  background: color-mix(in srgb, var(--card) 85%, var(--screen)); box-shadow: 0 3px 12px var(--shadow), inset 0 1px #ffffff35;
+}
+.native-tabs span { display: grid; place-items: center; padding: 3px 0; min-height: 48px; font-size: .75rem; font-weight: 650; }
+.native-tabs .active { border-radius: 26px; background: var(--inset); color: var(--accent); }
+.native-tabs .symbol { --size: 26px; }
+.metric-switch { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); padding: 0; margin: 0; gap: 4px; }
+.metric-switch button { width: 100%; font-size: .86rem; font-weight: 700; min-height: 44px; padding: 5px; border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--muted); }
+.metric-switch [aria-pressed="true"] { color: var(--metric); border-color: var(--border); background: var(--inset); }
+.panel { display: grid; gap: 12px; }
+.range-facts, .source-facts { display: grid; gap: 8px; }
+.fact { display: grid; align-items: baseline; grid-template-columns: minmax(6.5em, 1fr) minmax(0, 2fr); gap: 4px 10px; font-size: .87rem; }
+.fact dt { color: var(--muted); }
+.fact dd { font-weight: 640; }
+.panel-top { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
+.record-total { color: var(--metric); font-weight: 750; font-size: .89rem; }
+.record-total strong { font-size: 1.55rem; line-height: 1; letter-spacing: -.04em; }
+.calendar { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 2px; }
+.day {
+  min-width: 0; min-height: 44px; display: grid; place-items: center; align-content: center; gap: 3px;
+  padding: 3px 0; background: var(--inset); border: 1px solid transparent; border-radius: 7px;
+  font-size: .795rem; line-height: 1; font-variant-numeric: tabular-nums;
+}
+.day .month { font-size: .67rem; letter-spacing: -.025em; }
+.day[aria-pressed="true"] { background: var(--card); border-color: var(--metric); box-shadow: inset 0 0 0 1px var(--metric); font-weight: 780; }
+.day[data-status="limited"], .day[data-status="error"], .day[data-status="pending"] { color: var(--muted); }
+.day[data-status="limited"] { background: color-mix(in srgb, var(--inset) 55%, var(--card)); }
+.mark { display: inline-block; width: 9px; height: 9px; border-radius: 2px; position: relative; flex: none; vertical-align: middle; }
+.mark[data-kind="record"] { background: var(--metric); }
+.mark[data-kind="empty"] { border: 1px solid var(--marker); }
+.mark[data-kind="limited"]::before, .mark[data-kind="limited"]::after { content: ""; position: absolute; top: 4px; left: 0; width: 9px; height: 1px; background: var(--marker); transform: rotate(45deg); }
+.mark[data-kind="limited"]::after { transform: rotate(-45deg); }
+.mark[data-kind="partial"] { border: 1px solid var(--metric); background: linear-gradient(135deg, transparent 50%, var(--metric) 51%); }
+.mark[data-kind="pending"] { border: 1px dashed var(--warn); border-radius: 50%; }
+.mark[data-kind="error"]::before { content: "!"; position: absolute; inset: -2px 0 0; font-size: 12px; line-height: 1; font-weight: 800; color: var(--warn); text-align: center; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 13px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; font-size: .75rem; }
+.day-detail { border-top: 1px solid var(--rule); padding-top: 10px; display: grid; gap: 4px; }
+.day-detail .date { font-size: .84rem; color: var(--muted); }
+.day-detail strong { font-size: 1.12rem; }
+.action {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left;
+  border: 0; background: transparent; color: var(--accent); min-height: 44px; padding: 8px 0;
+  font-weight: 730; width: 100%;
+}
+.actions { display: grid; }
+.actions .action + .action { border-top: 1px solid var(--rule); }
+.detail-heading { margin: 0 2px; display: grid; gap: 3px; }
+.detail-heading h3 { font-size: 1.5rem; letter-spacing: -.03em; }
+.detail-value { font-weight: 780; font-size: 1.5rem; letter-spacing: -.025em; }
+.record-list { list-style: none; margin: 0; padding: 0; }
+.record-list li + li { border-top: 1px solid var(--rule); }
+.record-list button { border: 0; width: 100%; min-height: 50px; background: transparent; padding: 7px 0; display: grid; grid-template-columns: minmax(0, 1fr) auto 10px; align-items: center; gap: 4px 10px; text-align: left; }
+.record-list button[aria-current="date"] { color: var(--metric); font-weight: 740; }
+.record-day { display: grid; gap: 2px; }
+.record-day small { font-weight: 500; }
+@media (max-width: 760px) {
+  .board { max-width: 676px; padding: 16px 8px; grid-template-columns: 1fr; gap: 12px; }
+  .studio { margin: 0 4px; gap: 10px; }
+  .studio h1 { margin: 5px 0 2px; }
+  .studio .intro { display: none; }
+  .controls { grid-template-columns: minmax(0, 1fr) minmax(0, 105px); padding: 6px 8px; gap: 4px 8px; }
+  .controls label { grid-column: 1 / -1; }
+  .theme-toggle { padding-inline: 7px; font-size: .79rem; }
+  .screen { border-radius: 20px; }
+  .nav { min-height: 56px; padding-inline: 10px; }
+  .content { padding: 4px 10px 14px; }
+  .card { padding: 12px; }
+}
+@media (max-width: 480px) {
+  .metric-switch { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 365px) {
+  .content { padding-inline: 7px; }
+  .card { padding-inline: 9px; }
+  .fact { grid-template-columns: minmax(0,1fr) minmax(0,1.7fr); gap: 4px 6px; }
+  .record-list button { grid-template-columns: minmax(0,1fr) 10px; }
+  .record-list button strong { grid-column: 1; grid-row: 2; }
+  .record-list button .chevron { grid-column: 2; grid-row: 1 / 3; }
+}
+</style>
+</head>
+<body>
+<main class="board">
+  <aside class="studio" aria-label="시안 설정">
+    <header>
+      <p class="brand"><b>DUNE</b> · 합성 데이터 시안</p>
+      <h1>기록 범위와 출처</h1>
+      <p class="intro muted">웰니스의 측정 기록에서 28일 기록 범위를 열어 보세요.</p>
+    </header>
+    <div class="controls">
+      <label for="scenario">시연 상태</label>
+      <select id="scenario">
+        <option value="normal">정상 조회</option>
+        <option value="empty">조회 후 기록 없는 날</option>
+        <option value="limited" selected>이력 제한과 날짜 경계</option>
+        <option value="pending">새 기록 확인 중</option>
+        <option value="delay">조회 지연</option>
+        <option value="error">선택한 지표 조회 실패</option>
+      </select>
+      <button id="theme" class="theme-toggle" type="button" aria-label="어두운 테마" aria-pressed="false"><span>테마</span><strong>밝게</strong></button>
+      <button id="score-example" class="score-example" type="button">점수와 집계가 다른 경우 보기 <span aria-hidden="true">↗</span></button>
+    </div>
+  </aside>
+  <section id="screen" class="screen" aria-label="웰니스 시안" data-metric="sleep">
+    <div class="dunes" aria-hidden="true"></div>
+    <div id="app"></div>
+  </section>
+  <div id="announcement" class="sr" role="status" aria-atomic="true"></div>
+</main>
+<script>
+"use strict";
+
+const metrics = {
+  sleep: {
+    name: "수면", boundary: [17, "12:00"], missing: [0, 3, 8, 11, 14, 21, 26],
+    dateBasis: "기상일"
+  },
+  rhr: {
+    name: "안정 시 심박수", boundary: [19, "12:00"], missing: [1, 2, 5, 10, 14, 18, 22, 26],
+    dateBasis: "측정일"
+  },
+  steps: {
+    name: "걸음 수", boundary: [15, "09:00"], missing: [3, 8, 18, 26],
+    dateBasis: "집계일"
+  },
+  vo2: {
+    name: "VO₂ max", boundary: [21, "14:00"], recorded: [5, 11, 18, 21, 27],
+    dateBasis: "측정일"
+  }
+};
+
+const dates = Array.from({length: 28}, (_, index) => new Date(Date.UTC(2026, 10, 18 + index)));
+const fullDate = new Intl.DateTimeFormat("ko", {timeZone: "UTC", month: "long", day: "numeric"});
+const date = day => fullDate.format(dates[day]);
+const range = "11월 18일–12월 15일";
+const initialState = {view: "home", entry: "measurements", metric: "sleep", day: 27, scenario: "limited", failedMetric: null, depth: 0};
+const labels = {record: "기록 있음", empty: "기록 없음", limited: "조회 범위 밖", partial: "하루 일부만 조회", pending: "확인 중", error: "조회 실패"};
+const scenarioDay = {normal: 27, empty: 26, pending: 27, delay: 27, error: 27};
+const app = document.querySelector("#app");
+const screen = document.querySelector("#screen");
+const scenario = document.querySelector("#scenario");
+const theme = document.querySelector("#theme");
+const announcement = document.querySelector("#announcement");
+let state = {...initialState};
+let retryTimer;
+let nextPreview;
+
+function rawReading(metric, day) {
+  const config = metrics[metric];
+  const hasSample = config.recorded ? config.recorded.includes(day) : !config.missing.includes(day);
+  if (!hasSample) return null;
+
+  if (metric === "sleep") {
+    const minutes = day === 27 ? 432 : 392 + ((day * 11) % 51);
+    const reading = {value: `${Math.floor(minutes / 60)}시간 ${minutes % 60}분`, time: "06:42", window: `${date(day - 1)} 23:18–${date(day)} 06:42`, device: "Apple Watch", source: "Apple 건강"};
+    if (day === 27) {
+      reading.receivedAt = "12월 15일 07:12";
+      reading.overlap = {value: "7시간 9분", window: "12월 14일 23:16–12월 15일 06:45", source: "Sleep App"};
+    }
+    return reading;
+  }
+  if (metric === "rhr") {
+    const manual = day === 24;
+    return {value: `${day === 27 ? 61 : 57 + (day % 8)} bpm`, time: day === 19 ? "12:00" : "07:48", device: manual ? "" : "Apple Watch", source: manual ? "Apple 건강 · 수동 입력" : "Apple 건강"};
+  }
+  if (metric === "steps") {
+    const total = day === 27 ? 8426 : 5370 + ((day * 739) % 4200);
+    return {value: `${total.toLocaleString("ko-KR")}걸음`, source: "Apple 건강 일별 집계"};
+  }
+  return {value: day === 27 ? "38.5 mL/kg/min" : "38.1 mL/kg/min", time: day === 21 ? "16:20" : "17:26", device: day === 18 ? "" : "Apple Watch", source: day === 18 ? "Polar Flow" : "Apple 건강"};
+}
+
+function currentBoundary(metric) {
+  return state.scenario === "limited" ? metrics[metric].boundary : null;
+}
+
+function entry(metric, day) {
+  if (state.scenario === "error" && metric === state.failedMetric) return {kind: "error"};
+  if (state.scenario === "retry" && metric === state.failedMetric) return {kind: "pending"};
+  if (["pending", "delay"].includes(state.scenario) && day === 27) return {kind: "pending"};
+  const boundary = currentBoundary(metric);
+  if (boundary && day < boundary[0]) return {kind: "limited"};
+  const reading = rawReading(metric, day);
+  if (boundary && day === boundary[0]) {
+    const eligible = reading && ["rhr", "vo2"].includes(metric) && reading.time >= boundary[1];
+    return {kind: "partial", reading: eligible ? reading : null};
+  }
+  return {kind: reading ? "record" : "empty", reading};
+}
+
+function checkedAt() {
+  if (["error", "retry"].includes(state.scenario) && state.metric === state.failedMetric) return "—";
+  if (state.scenario === "delay" || state.scenario === "pending") return "12월 16일 07:10";
+  if (state.scenario === "arrived") return "12월 16일 07:36";
+  return "12월 16일 07:20";
+}
+
+function fact(label, value) {
+  return `<div class="fact"><dt>${label}</dt><dd>${value}</dd></div>`;
+}
+
+function sourceSummary(reading) {
+  return [reading.device, reading.source].filter(Boolean).join(" · ");
+}
+
+function mark(kind) {
+  return `<i class="mark" aria-hidden="true" data-kind="${kind}"></i>`;
+}
+
+function action(name, id, extra = "") {
+  return `<button type="button" class="action" id="${id}" data-action="${id}" ${extra}>${name}<i class="chevron" aria-hidden="true"></i></button>`;
+}
+
+function nav(title, backLabel = "") {
+  const back = backLabel ? '<button class="back" type="button" id="back" data-action="back" aria-label="' + backLabel + '"><i class="chevron" aria-hidden="true"></i></button>' : "<span></span>";
+  return `<header class="nav">${back}<h2 id="app-title" tabindex="-1">${title}</h2><span></span></header>`;
+}
+
+function beta(entryCard) {
+  const title = '신체 나이 <span class="beta" lang="en">Beta</span>';
+  const values = `<span class="beta-values">
+    <span class="age-estimate"><strong>39세</strong><span class="small muted">DUNE 추정</span></span>
+    <span class="age-reference"><span class="small muted">만 나이</span><b>43세</b></span>
+  </span>`;
+  if (entryCard) return `<button class="card beta-card beta-entry" type="button" id="open-body-age" data-action="open-body-age" aria-label="신체 나이 Beta, DUNE 추정 39세, 만 나이 43세, 상세 보기">
+    <span class="beta-title">${title}</span>
+    ${values}
+    <i class="chevron" aria-hidden="true"></i>
+  </button>`;
+  return `<section class="card beta-card age-detail" aria-labelledby="age-title">
+    <h3 id="age-title">${title}</h3>${values}
+    <details class="age-evidence" ${state.ageEvidenceOpen ? "open" : ""}>
+      <summary>계산에 사용한 기록<i class="chevron" aria-hidden="true"></i></summary>
+      <p class="small muted">12월 2일–15일 · 완료된 14일</p>
+      <dl class="age-factors">
+        <div><dt>안정 시 심박수</dt><dd class="muted">14일 사용</dd></div>
+        <div><dt>수면</dt><dd class="muted">14일 사용</dd></div>
+        <div><dt>주간 심박 구간 운동</dt><dd class="muted">14일 사용</dd></div>
+        <div><dt>주간 근력 운동</dt><dd class="muted">4일 사용</dd></div>
+      </dl>
+    </details>
+  </section>`;
+}
+
+function symbol(name) {
+  return `<i class="symbol symbol-${name}" aria-hidden="true"><img src="assets/wellness-coverage-comparison/home-symbols.png" alt="" draggable="false"></i>`;
+}
+
+function measurement(title, value, tone, icon) {
+  return `<article class="vital" style="--tone:var(--${tone})">
+    <h4 class="vital-title">${symbol(icon)}<span>${title}</span><i class="chevron" aria-hidden="true"></i></h4>
+    <strong>${value}</strong>
+    <p class="vital-status">개인 범위를 계산 중이에요</p>
+    <time datetime="2026-12-16T01:29">12월 16일 01:29</time>
+  </article>`;
+}
+
+function home() {
+  return `<header class="home-nav">
+    <h2 id="app-title" tabindex="-1" lang="en">Wellness</h2>
+    <div class="native-toolbar" aria-hidden="true">${symbol("chart")}${symbol("plus")}</div>
+  </header>
+  <div class="content home-content">
+    <section class="card measurements" aria-labelledby="measurement-title">
+      <h3 class="measurement-title" id="measurement-title">${symbol("wave")}측정 기록</h3>
+      <div class="vital-grid">
+        ${measurement("HRV", "44 ms", "gold", "wave")}
+        ${measurement("안정 시 심박수", "55 bpm", "rhr", "heart")}
+        ${measurement("수면", "7시간 0분", "sleep", "moon")}
+      </div>
+      <button type="button" id="open-coverage" data-action="open-coverage" class="history-entry">
+        ${symbol("calendar")}<span>28일 기록 범위</span><i class="chevron" aria-hidden="true"></i>
+      </button>
+    </section>
+    ${beta(true)}
+  </div>
+  <div class="native-tabs" aria-hidden="true" lang="en">
+    <span>${symbol("today")}Today</span><span>${symbol("flame")}Activity</span>
+    <span class="active">${symbol("leaf")}Wellness</span><span>${symbol("life")}Life</span>
+  </div>`;
+}
+
+function calendar() {
+  const days = dates.map((day, index) => {
+    const selected = index === state.day;
+    const {kind, reading} = entry(state.metric, index);
+    const partialValue = kind === "partial" && reading ? ", 기록 있음" : "";
+    const monthDay = (index === 0 || day.getUTCDate() === 1)
+      ? `<span class="month">${day.getUTCMonth() + 1}/${day.getUTCDate()}</span>` : day.getUTCDate();
+    return `<button type="button" class="day" id="day-${index}" data-day="${index}" data-status="${kind}"
+      tabindex="${selected ? 0 : -1}" aria-pressed="${selected}" aria-label="${date(index)}, ${labels[kind]}${partialValue}">${monthDay}${mark(kind)}</button>`;
+  });
+  return `<div class="calendar" role="group" aria-label="28일 날짜 선택, 방향키로 이동">${days.join("")}</div>`;
+}
+
+function selectedDay() {
+  const config = metrics[state.metric];
+  const {kind, reading} = entry(state.metric, state.day);
+  const start = currentBoundary(state.metric);
+  const boundary = start ? `${date(start[0])} ${start[1]}` : "";
+  const delayed = state.scenario === "delay";
+  const descriptions = {
+    limited: `${config.name}은 ${boundary}부터 조회할 수 있어요.`,
+    partial: {
+      sleep: "이력 경계가 수면 구간에 걸칠 수 있어 이 날의 수면 합계를 표시할 수 없어요.",
+      rhr: "이력 시작 시각 이후의 측정값을 표시해요.",
+      steps: "이력 경계 이후만 조회할 수 있어 이 날의 걸음 수 합계를 표시할 수 없어요.",
+      vo2: "이력 시작 시각 이후의 측정값을 표시해요."
+    }[state.metric]
+  };
+  const titles = {
+    ...labels,
+    empty: "조회된 기록 없음",
+    pending: delayed ? "새 기록 조회 지연" : "새 기록 확인 중",
+    error: "기록을 불러오지 못했어요"
+  };
+  const dateHeading = `<p class="date">${config.dateBasis} · ${date(state.day)}</p>`;
+  const record = reading ? `<strong>${reading.value}</strong>` : `<strong>${titles[kind]}</strong>`;
+  let handoff = "";
+  if (reading) handoff = action("이 날짜의 측정 내역", "open-detail");
+  if ((kind === "pending" && delayed) || kind === "error") handoff = action("다시 시도", "retry");
+  const canOpenList = kind !== "error" && !(state.scenario === "retry" && state.metric === state.failedMetric);
+  return `<div class="day-detail" id="selected-day">
+    ${dateHeading}${record}
+    ${descriptions[kind] ? `<p class="small muted">${descriptions[kind]}</p>` : ""}
+    <div class="actions">${handoff}${canOpenList ? action("지표 기록 목록", "open-list") : ""}</div>
+  </div>`;
+}
+
+function coverage() {
+  const config = metrics[state.metric];
+  const boundary = currentBoundary(state.metric);
+  const states = dates.map((_, day) => entry(state.metric, day));
+  const count = states.filter(({reading}) => reading).length;
+  const error = states[0].kind === "error";
+  const retrying = states.every(item => item.kind === "pending");
+  const knownRange = boundary
+    ? `${date(boundary[0])} ${boundary[1]}–12월 15일`
+    : error ? "확인할 수 없어요" : "시작 경계 확인 안 됨";
+  const legend = ["record", "empty", "limited", "partial", "pending", "error"]
+    .filter(kind => states.some(item => item.kind === kind))
+    .map(kind => `<span>${mark(kind)}${labels[kind]}</span>`).join("");
+  const metricSwitch = Object.entries(metrics).map(([key, item]) => `<li><button type="button" id="metric-${key}" data-metric-key="${key}" aria-pressed="${state.metric === key}">${item.name}</button></li>`).join("");
+  const fromBodyAge = state.entry === "body-age";
+  return nav(fromBodyAge ? "기록 범위" : "28일 기록 범위", "웰니스로 돌아가기") + `<div class="content">
+    ${fromBodyAge ? beta(false) : ""}
+    <section class="card panel" aria-labelledby="calendar-title">
+      <ul class="metric-switch" aria-label="기록 지표">${metricSwitch}</ul>
+      <div class="panel-top">
+        <h3 id="calendar-title">${config.name} 기록</h3>
+        <p class="record-total">기록일 <strong class="numbers">${error || retrying ? "—" : count + "일"}</strong></p>
+      </div>
+      <dl class="range-facts">
+        ${fact("조회 요청 기간", range + " · 28일")}
+        ${fact("확인된 조회 범위", knownRange)}
+        ${boundary ? fact("이력 범위 확인", "HealthKit · " + config.name) : ""}
+      </dl>
+      ${calendar()}
+      <div class="legend" aria-label="날짜 표시 안내">${legend}</div>
+      ${selectedDay()}
+      ${!error && !retrying ? `<p class="small muted">마지막 조회 성공 · ${checkedAt()}${state.scenario === "arrived" ? " · 최신 조회 반영" : ""}</p>` : ""}
+    </section>
+  </div>`;
+}
+
+function detail(listOnly) {
+  const config = metrics[state.metric];
+  const target = entry(state.metric, state.day).reading;
+  const readings = dates.map((_, day) => ({day, reading: entry(state.metric, day).reading})).filter(item => item.reading).reverse();
+  const rows = readings.map(({day, reading}) => `<li><button type="button" class="record-row" id="record-${day}" data-record="${day}" ${state.day === day && (!state.fromScore || state.listSelection) ? 'aria-current="date"' : ""}>
+    <span class="record-day"><span>${date(day)}</span><small class="muted">${sourceSummary(reading)}</small></span><strong>${reading.value}</strong><i class="chevron" aria-hidden="true"></i>
+  </button></li>`).join("");
+  return nav("측정 내역", state.fromScore ? "시안으로 돌아가기" : "기록 범위로 돌아가기") + `<div class="content">
+    <header class="detail-heading">
+      <h3>${config.name}</h3>
+      <p class="small muted">${range} · ${config.dateBasis} 기준</p>
+      ${state.fromScore ? '<p class="small muted">12월 15일 점수와 같은 집계로 확인된 기록이 없어 지표 기록을 열었어요.</p>' : ""}
+    </header>
+    ${!listOnly && target ? `<section class="card panel">
+      <p class="small muted">${config.dateBasis} · ${date(state.day)}</p>
+      <h3 class="detail-value">${target.value}</h3>
+      <p class="small muted">${sourceSummary(target)}</p>
+      ${action("측정 출처", "open-source")}
+    </section>` : ""}
+    <section class="card panel">
+      <h3>지표 기록</h3>
+      ${rows ? `<ol class="record-list">${rows}</ol>` : '<p class="muted">이 기간에 조회된 기록이 없어요.</p>'}
+    </section>
+  </div>`;
+}
+
+function source() {
+  const config = metrics[state.metric];
+  const reading = entry(state.metric, state.day).reading;
+  const sleep = state.metric === "sleep";
+  const steps = state.metric === "steps";
+  const sourceFacts = [
+    fact(config.dateBasis, date(state.day)),
+    sleep ? fact("수면 구간", reading.window) : "",
+    !sleep && reading.time ? fact("측정 시각", `${date(state.day)} ${reading.time}`) : "",
+    steps ? fact("집계 기간", "00:00–다음 날 00:00 직전") : "",
+    reading.device ? fact("기기", reading.device) : "",
+    fact(steps ? "집계 출처" : "기록 출처", reading.source),
+    reading.receivedAt ? fact("기록 수신 시각", reading.receivedAt) : "",
+    fact("마지막 조회 성공", checkedAt())
+  ].join("");
+  return nav("측정 출처", "측정 내역으로 돌아가기") + `<div class="content">
+    <header class="detail-heading"><h3>${config.name}</h3></header>
+    <section class="card panel">
+      ${reading.overlap ? '<p class="small muted">일별 값에 사용한 기록</p>' : ""}
+      <h3 class="detail-value">${reading.value}</h3>
+      <dl class="source-facts">${sourceFacts}</dl>
+      ${sleep ? '<p class="small muted">수면은 깬 날에 표시해요. 수면 시간에는 잠들어 있던 구간만 더해요.</p>' : ""}
+      ${steps ? '<p class="small muted">이 일별 합계의 개별 기기와 앱은 확인할 수 없어요.</p>' : ""}
+    </section>
+    ${reading.overlap ? `<section class="card panel">
+      <h3>겹친 기록</h3>
+      <dl class="source-facts">${fact("수면 시간", reading.overlap.value)}${fact("수면 구간", reading.overlap.window)}${fact("기록 출처", reading.overlap.source)}</dl>
+    </section>` : ""}
+  </div>`;
+}
+
+function render(focusId = "") {
+  screen.dataset.metric = state.metric;
+  screen.dataset.view = state.view;
+  if (state.view === "home") app.innerHTML = home();
+  if (state.view === "coverage") app.innerHTML = coverage();
+  if (state.view === "detail" || state.view === "list") app.innerHTML = detail(state.view === "list");
+  if (state.view === "source") app.innerHTML = source();
+  if (!["arrived", "retry"].includes(state.scenario)) scenario.value = state.scenario;
+  if (focusId) document.getElementById(focusId)?.focus({preventScroll: true});
+}
+
+function locationFor(view) {
+  return "#h-" + view;
+}
+
+function update(fields, focusId, announce = false) {
+  state = {...state, ...fields};
+  render(focusId);
+  if (announce) {
+    const {kind, reading} = entry(state.metric, state.day);
+    announcement.textContent = `${metrics[state.metric].name}, ${date(state.day)}, ${labels[kind]}${reading ? ", " + reading.value : ""}`;
+  }
+}
+
+function open(view, returnFocus, fields = {}) {
+  history.replaceState({...state, returnFocus, scroll: window.scrollY}, "", locationFor(state.view));
+  state = {...state, ...fields, view, returnFocus: "", scroll: 0, depth: state.depth + 1};
+  history.pushState(state, "", locationFor(view));
+  render("app-title");
+  window.scrollTo(0, 0);
+}
+
+function retry() {
+  clearTimeout(retryTimer);
+  const failed = state.scenario === "error";
+  update({scenario: failed ? "retry" : "pending"}, "app-title", true);
+  retryTimer = setTimeout(() => {
+    const needsFocus = state.view === "coverage" && document.activeElement.id === "app-title";
+    update({scenario: "arrived"}, needsFocus ? `day-${state.day}` : "", true);
+  }, 650);
+}
+
+function back() {
+  if (state.view === "coverage" && !state.enteredFromHome) {
+    update({view: "home", depth: 0}, "open-coverage");
+    history.replaceState(state, "", locationFor(state.view));
+    window.scrollTo(0, 0);
+    return;
+  }
+  history.back();
+}
+
+function begin() {
+  history.scrollRestoration = "manual";
+  if (location.hash === locationFor("coverage")) state = {...state, view: "coverage", depth: 1};
+  history.replaceState(state, "", locationFor(state.view));
+  render();
+}
+
+window.addEventListener("popstate", event => {
+  const previous = state;
+  state = {...initialState, ...event.state};
+  state.scenario = previous.scenario;
+  state.failedMetric = previous.failedMetric;
+  if (state.view === "coverage" && !previous.fromScore && state.depth < previous.depth) {
+    if (state.day !== previous.day) state.returnFocus = `day-${previous.day}`;
+    state.day = previous.day;
+  }
+  if (state.view === "source" && !entry(state.metric, state.day).reading) {
+    state.view = "list";
+    state.returnFocus = "";
+  }
+  history.replaceState(state, "", locationFor(state.view));
+  render(state.returnFocus || "app-title");
+  window.scrollTo(0, state.scroll || 0);
+  const focused = document.activeElement;
+  if (focused.id && !["app-title", "open-list"].includes(focused.id)) focused.scrollIntoView({block: "nearest"});
+  if (nextPreview && state.view === "coverage") {
+    const preview = nextPreview;
+    nextPreview = undefined;
+    preview();
+  }
+});
+
+function applyScenario(choice) {
+  const day = choice === "limited" ? metrics[state.metric].boundary[0] : scenarioDay[choice];
+  update({scenario: choice, failedMetric: choice === "error" ? state.metric : null, day}, "", true);
+}
+
+function fromCoverage(preview) {
+  if (state.depth > 1) {
+    nextPreview = preview;
+    history.go(1 - state.depth);
+    return;
+  }
+  if (state.view === "home") open("coverage", "open-coverage", {enteredFromHome: true, entry: "measurements"});
+  preview();
+}
+
+scenario.addEventListener("change", () => {
+  clearTimeout(retryTimer);
+  const choice = scenario.value;
+  fromCoverage(() => applyScenario(choice));
+});
+
+document.getElementById("score-example").addEventListener("click", () => {
+  fromCoverage(() => open("list", "score-example", {fromScore: true, listSelection: false}));
+});
+
+theme.addEventListener("click", () => {
+  const dark = theme.getAttribute("aria-pressed") !== "true";
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  theme.setAttribute("aria-pressed", String(dark));
+  theme.querySelector("strong").textContent = dark ? "어둡게" : "밝게";
+});
+
+app.addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  const {metricKey, day, record, action: name} = button.dataset;
+  if (metricKey !== undefined) {
+    update({metric: metricKey}, button.id, true);
+    return;
+  }
+  if (day !== undefined) {
+    update({day: Number(day)}, button.id, true);
+    return;
+  }
+  if (record !== undefined) {
+    update({day: Number(record), listSelection: true}, button.id);
+    open("source", button.id);
+    return;
+  }
+  switch (name) {
+    case "back": back(); break;
+    case "open-coverage": open("coverage", name, {enteredFromHome: true, entry: "measurements"}); break;
+    case "open-body-age": open("coverage", name, {enteredFromHome: true, entry: "body-age"}); break;
+    case "open-detail": open("detail", name); break;
+    case "open-list": open("list", name); break;
+    case "open-source": open("source", name); break;
+    case "retry": retry(); break;
+  }
+});
+
+app.addEventListener("keydown", event => {
+  if (event.target.dataset.day === undefined) return;
+  const step = {ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, Home: -28, End: 28}[event.key];
+  if (step === undefined) return;
+  event.preventDefault();
+  const day = Math.max(0, Math.min(27, state.day + step));
+  update({day}, `day-${day}`, true);
+  document.activeElement.scrollIntoView({block: "nearest"});
+});
+
+app.addEventListener("toggle", event => {
+  if (event.target.matches(".age-evidence")) state.ageEvidenceOpen = event.target.open;
+}, true);
+
+begin();
+</script>
+</body>
+</html>
