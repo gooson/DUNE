@@ -115,9 +115,7 @@ struct CarouselHomeView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            if narrowDisplay && !compactCard {
-                homeTitle
-            }
+            homeHeader
             Group {
                 if cards.isEmpty {
                     emptyState
@@ -129,48 +127,7 @@ struct CarouselHomeView: View {
             }
         }
         .background { WatchWaveBackground() }
-        .overlay(alignment: .top) {
-            if compactCard {
-                homeTitle
-                    .offset(y: -DS.Spacing.lg)
-                    .allowsHitTesting(false)
-            }
-        }
-        .navigationTitle(narrowDisplay ? "" : "DUNE")
-        .toolbar {
-            ToolbarItem(placement: .topBarLeading) {
-                NavigationLink(value: WatchRoute.workoutMenu) {
-                    Image(systemName: "calendar.badge.clock")
-                        .frame(minWidth: 44, minHeight: 44)
-                }
-                .accessibilityLabel("Workout Menu")
-                .accessibilityIdentifier("watch-workout-menu-open")
-                .buttonStyle(.plain)
-            }
-            // watchOS only shows one native item per side. Keep the two links in one item.
-            ToolbarItem(placement: .topBarTrailing) {
-                HStack(spacing: 0) {
-                    NavigationLink(value: WatchRoute.intake) {
-                        Image(systemName: "drop.fill")
-                            .frame(minWidth: 44, minHeight: 44)
-                    }
-                    .accessibilityLabel("Log Intake")
-                    .accessibilityIdentifier("watch-intake-open")
-                    .buttonStyle(.plain)
-
-                    NavigationLink(value: WatchRoute.postureSettings) {
-                        Image(systemName: "gearshape")
-                            .font(.system(size: 17))
-                            .foregroundStyle(.secondary)
-                            .frame(minWidth: 44, minHeight: 44)
-                    }
-                    .accessibilityLabel("Posture Monitoring")
-                    .accessibilityIdentifier("watch-home-posture-settings")
-                    .buttonStyle(.plain)
-                }
-                .fixedSize(horizontal: true, vertical: false)
-            }
-        }
+        .navigationTitle("")
         .alert("Workout", isPresented: Binding(
             get: { startError != nil },
             set: { if !$0 { startError = nil } }
@@ -195,11 +152,70 @@ struct CarouselHomeView: View {
         .onChange(of: exerciseLibrarySnapshot) { _, _ in rebuildCards() }
     }
 
+    private var homeHeader: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 0) {
+                homeHeaderLink(
+                    .workoutMenu,
+                    symbol: "calendar.badge.clock",
+                    label: "Workout Menu",
+                    identifier: "watch-workout-menu-open"
+                )
+
+                if dynamicTypeSize.isAccessibilitySize {
+                    Spacer(minLength: 0)
+                } else {
+                    homeTitle
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
+                        .frame(maxWidth: .infinity)
+                }
+
+                homeHeaderLink(
+                    .intake,
+                    symbol: "drop.fill",
+                    label: "Log Intake",
+                    identifier: "watch-intake-open"
+                )
+
+                homeHeaderLink(
+                    .postureSettings,
+                    symbol: "gearshape",
+                    label: "Posture Monitoring",
+                    identifier: "watch-home-posture-settings"
+                )
+            }
+            .padding(.horizontal, narrowDisplay ? 0 : DS.Spacing.sm)
+
+            if dynamicTypeSize.isAccessibilitySize {
+                homeTitle
+            }
+        }
+    }
+
     private var homeTitle: some View {
         Text(verbatim: "DUNE")
             .font(compactCard ? .caption : .headline)
             .foregroundStyle(.secondary)
             .accessibilityAddTraits(.isHeader)
+    }
+
+    private func homeHeaderLink(
+        _ route: WatchRoute,
+        symbol: String,
+        label: LocalizedStringKey,
+        identifier: String
+    ) -> some View {
+        NavigationLink(value: route) {
+            Image(systemName: symbol)
+                .font(.body)
+                .frame(width: 44, height: 44)
+                .foregroundStyle(theme.accentColor)
+                .contentShape(Rectangle())
+        }
+        .accessibilityLabel(Text(label))
+        .accessibilityIdentifier(identifier)
+        .buttonStyle(.plain)
     }
 
     /// Computes a content-aware hash of all templates (Correction #87).
