@@ -49,7 +49,8 @@ struct WellnessRecordCoverage: Sendable {
                 let day = window.calendar.startOfDay(for: reading.day)
                 guard window.includes(day), window.includes(reading.measuredAt) else { continue }
                 if let existing = days[day], existing.measuredAt >= reading.measuredAt { continue }
-                days[day] = reading
+                days[day] = Reading(day: day, measuredAt: reading.measuredAt, value: reading.value,
+                                    sources: reading.sources, vitalDay: reading.vitalDay)
             }
             self = .records(days)
         }

@@ -164,6 +164,13 @@ final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
         row("vo2max").tap()
         XCTAssertTrue(day(27).isSelected, "Changing metric should preserve the selected day")
         XCTAssertTrue(element("wellness-record-coverage-selected-detail").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-record-coverage-selected-detail", maxSwipes: 8))
+        element("wellness-record-coverage-selected-detail").tap()
+        XCTAssertTrue(element("wellness-record-coverage-sources-link").waitForExistence(timeout: 10))
+        element("wellness-record-coverage-sources-link").tap()
+        XCTAssertTrue(element("wellness-record-coverage-sources").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "38.5")).firstMatch.waitForExistence(timeout: 5))
+        VisualAudit.capture("H16 wellness VO2 max measurement source")
     }
 
     func testLimitedHistoryDistinguishesExcludedPartialAndCompleteDays() {

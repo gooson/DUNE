@@ -80,7 +80,7 @@ struct WellnessRecordCoverageTests {
         let older = try #require(calendar.date(byAdding: .day, value: -1, to: window.start))
         let readings: [WellnessRecordCoverage.Reading] = [
             .init(day: window.start, measuredAt: window.start, value: 56, sources: ["Older source"]),
-            .init(day: window.start, measuredAt: window.start.addingTimeInterval(60), value: 53, sources: ["Newer source"]),
+            .init(day: window.start.addingTimeInterval(60), measuredAt: window.start.addingTimeInterval(60), value: 53, sources: ["Newer source"]),
             .init(day: window.lastDay, measuredAt: window.lastDay, value: .infinity, sources: []),
             .init(day: older, measuredAt: older, value: 52, sources: []),
             .init(day: window.end, measuredAt: window.end, value: 51, sources: []),
@@ -89,6 +89,8 @@ struct WellnessRecordCoverageTests {
         let history = WellnessRecordCoverage.History(readings: readings, window: window)
         #expect(history.readings.map(\.value) == [53])
         #expect(history.readings.flatMap(\.sources) == ["Newer source"])
+        #expect(history.readings.first?.day == window.start)
+        #expect(history.readings.first?.measuredAt == window.start.addingTimeInterval(60))
         #expect(history.hasReading(on: window.start))
         #expect(!history.hasReading(on: window.lastDay))
     }

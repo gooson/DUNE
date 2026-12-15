@@ -467,7 +467,7 @@ struct WellnessRecordCoverageView: View {
             isLoading = false
             guard !Task.isCancelled else { return }
             coverage = loaded
-            if selectedDay.map(loaded.window.includes) != true { selectedDay = loaded.window.lastDay }
+            if selectedDay.map(loaded.window.days.contains) != true { selectedDay = loaded.window.lastDay }
             loadFailed = false
         } catch {
             guard coverageLoadID == id else { return }

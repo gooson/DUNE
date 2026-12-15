@@ -76,7 +76,8 @@ enum WellnessRecordCoverageLoader {
             }
             if metric == .vo2max {
                 guard scenario == "forming" || scenario == "coverage-limited" else { return [] }
-                return [.init(day: window.lastDay, measuredAt: window.lastDay, value: 38.5,
+                let measurement = window.lastDay.addingTimeInterval(13 * 3600)
+                return [.init(day: measurement, measuredAt: measurement, value: 38.5,
                               sources: ["Apple Watch · Apple Health"])]
             }
         }
