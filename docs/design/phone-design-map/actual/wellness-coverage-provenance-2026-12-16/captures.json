@@ -1,0 +1,561 @@
+{
+  "fixture_data": "synthetic",
+  "locale": "en_US",
+  "simulator_runtime": "iOS 27.2",
+  "before_reference": {
+    "source_revision": "7eeed8882f70c0eeb3f3eebd051582b666608584",
+    "file": "../wellness-body-age-evidence-2026-12-16/iPhone-h01-ready.png"
+  },
+  "devices": [
+    {
+      "name": "iPhone 18 Pro Max",
+      "runs": [
+        {
+          "source_revision": "a424c81086b19630470de319e1b29c2592af4adb",
+          "tests_passed": 7,
+          "result_bundle": "Test-DUNEUITests-2026.12.16_05-33-51-+0900.xcresult"
+        },
+        {
+          "source_revision": "e167b894828b4aad1303caca931efbf81b3dec8a",
+          "tests_passed": 1,
+          "result_bundle": "Test-DUNEUITests-2026.12.16_05-47-05-+0900.xcresult"
+        }
+      ],
+      "screens": [
+        {
+          "file": "iPhone-final-h01-entry.png",
+          "state": "H01 wellness measurement record coverage entry",
+          "attachment": "D5E1EDEE-BD7A-4363-8056-59C676B687A3.png",
+          "test": "WellnessRecordCoverageUITests/testFormingCoverageShowsSparseRecordsAndSleepSource()",
+          "timestamp": 1797367781.184,
+          "screen": "h01-entry",
+          "source_revision": "e167b894828b4aad1303caca931efbf81b3dec8a",
+          "pixel_size": [
+            1320,
+            2868
+          ]
+        },
+        {
+          "file": "iPhone-h01-body-age.png",
+          "state": "H01 wellness body age beta ready",
+          "attachment": "F6A8AADC-FF73-497C-8C15-6810174968B6.png",
+          "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail()",
+          "timestamp": 1797367007.116,
+          "screen": "h01-body-age",
+          "source_revision": "a424c81086b19630470de319e1b29c2592af4adb",
+          "pixel_size": [
+            1320,
+            2868
+          ]
+        },
+        {
+          "file": "iPhone-final-h15-coverage.png",
+          "state": "H15 wellness record coverage forming",
+          "attachment": "FB300808-08BD-4C32-99D2-4D7D4799F87B.png",
+          "test": "WellnessRecordCoverageUITests/testFormingCoverageShowsSparseRecordsAndSleepSource()",
+          "timestamp": 1797367790.33,
+          "screen": "h15-coverage",
+          "source_revision": "e167b894828b4aad1303caca931efbf81b3dec8a",
+          "pixel_size": [
+            1320,
+            2868
+          ]
+        },
+        {
+          "file": "iPhone-final-h16-detail.png",
+          "state": "H16 wellness record coverage sleep detail",
+          "attachment": "47EBFC57-09F7-4928-A54D-E621BE0D44C9.png",
+          "test": "WellnessRecordCoverageUITests/testFormingCoverageShowsSparseRecordsAndSleepSource()",
+          "timestamp": 1797367800.486,
+          "screen": "h16-detail",
+          "source_revision": "e167b894828b4aad1303caca931efbf81b3dec8a",
+          "pixel_size": [
+            1320,
+            2868
+          ]
+        },
+        {
+          "file": "iPhone-final-h16-sources.png",
+          "state": "H16 wellness record coverage sources",
+          "attachment": "3B706255-6654-4840-A506-E33555DA40E2.png",
+          "test": "WellnessRecordCoverageUITests/testFormingCoverageShowsSparseRecordsAndSleepSource()",
+          "timestamp": 1797367804.697,
+          "screen": "h16-sources",
+          "source_revision": "e167b894828b4aad1303caca931efbf81b3dec8a",
+          "pixel_size": [
+            1320,
+            2868
+          ]
+        },
+        {
+          "file": "iPhone-final-h16-vo2-source.png",
+          "state": "H16 wellness VO2 max measurement source",
+          "attachment": "DC9E6FD3-6C81-45AC-8803-356D4031CFBD.png",
+          "test": "WellnessRecordCoverageUITests/testFormingCoverageShowsSparseRecordsAndSleepSource()",
+          "timestamp": 1797367818.286,
+          "screen": "h16-vo2-source",
+          "source_revision": "e167b894828b4aad1303caca931efbf81b3dec8a",
+          "pixel_size": [
+            1320,
+            2868
+          ]
+        },
+        {
+          "file": "iPhone-h01-body-age-sparse.png",
+          "state": "H01 wellness body age beta sparse",
+          "attachment": "442D1C94-605C-4390-AB4F-3BB939F6E928.png",
+          "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsKnownAgeAndEvidenceWithoutAnEstimate()",
+          "timestamp": 1797367068.756,
+          "screen": "h01-body-age-sparse",
+          "source_revision": "a424c81086b19630470de319e1b29c2592af4adb",
+          "pixel_size": [
+            1320,
+            2868
+          ]
+        },
+        {
+          "file": "iPhone-h15-boundary.png",
+          "state": "H15 wellness sleep history boundary",
+          "attachment": "9866ED6A-EDF7-43BE-A0C6-D5FFE8E8B26E.png",
+          "test": "WellnessRecordCoverageUITests/testLimitedHistoryDistinguishesExcludedPartialAndCompleteDays()",
+          "timestamp": 1797367243.761,
+          "screen": "h15-boundary",
+          "source_revision": "a424c81086b19630470de319e1b29c2592af4adb",
+          "pixel_size": [
+            1320,
+            2868
+          ]
+        },
+        {
+          "file": "iPhone-h15-excluded.png",
+          "state": "H15 wellness excluded day",
+          "attachment": "65A5F78B-79BA-48B2-BF2F-5B5EE5D4B98D.png",
+          "test": "WellnessRecordCoverageUITests/testLimitedHistoryDistinguishesExcludedPartialAndCompleteDays()",
+          "timestamp": 1797367248.031,
+          "screen": "h15-excluded",
+          "source_revision": "a424c81086b19630470de319e1b29c2592af4adb",
+          "pixel_size": [
+            1320,
+            2868
+          ]
+        },
+        {
+          "file": "iPhone-h15-partial.png",
+          "state": "H15 wellness partial day",
+          "attachment": "BA92FD39-D7B3-4F56-8CC2-B43D45CA16E2.png",
+          "test": "WellnessRecordCoverageUITests/testLimitedHistoryDistinguishesExcludedPartialAndCompleteDays()",
+          "timestamp": 1797367251.208,
+          "screen": "h15-partial",
+          "source_revision": "a424c81086b19630470de319e1b29c2592af4adb",
+          "pixel_size": [
+            1320,
+            2868
+          ]
+        },
+        {
+          "file": "iPhone-h15-steps-boundary.png",
+          "state": "H15 wellness steps history boundary",
+          "attachment": "34D8AEBB-7BF7-4487-B3F3-8692B63CF7A9.png",
+          "test": "WellnessRecordCoverageUITests/testLimitedHistoryDistinguishesExcludedPartialAndCompleteDays()",
+          "timestamp": 1797367258.878,
+          "screen": "h15-steps-boundary",
+          "source_revision": "a424c81086b19630470de319e1b29c2592af4adb",
+          "pixel_size": [
+            1320,
+            2868
+          ]
+        },
+        {
+          "file": "iPhone-h15-failed-metric.png",
+          "state": "H15 wellness record coverage partial",
+          "attachment": "BC43A071-4DED-4ADB-9044-661ECCED47E1.png",
+          "test": "WellnessRecordCoverageUITests/testPartialCoverageDistinguishesFailedAndAbsentMetrics()",
+          "timestamp": 1797367288.124,
+          "screen": "h15-failed-metric",
+          "source_revision": "a424c81086b19630470de319e1b29c2592af4adb",
+          "pixel_size": [
+            1320,
+            2868
+          ]
+        },
+        {
+          "file": "iPhone-h16-list.png",
+          "state": "H16 wellness record list from partial day",
+          "attachment": "2BF3C3FE-97F9-45EA-9AD1-BEAA8FD24530.png",
+          "test": "WellnessRecordCoverageUITests/testLimitedHistoryDistinguishesExcludedPartialAndCompleteDays()",
+          "timestamp": 1797367254.035,
+          "screen": "h16-list",
+          "source_revision": "a424c81086b19630470de319e1b29c2592af4adb",
+          "pixel_size": [
+            1320,
+            2868
+          ]
+        },
+        {
+          "file": "iPhone-h15-body-age.png",
+          "state": "H15 wellness body age beta ready",
+          "attachment": "DEF7DEA0-CC16-42F6-BC0C-DCC0C0D4D9DC.png",
+          "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail()",
+          "timestamp": 1797367015.015,
+          "screen": "h15-body-age",
+          "source_revision": "a424c81086b19630470de319e1b29c2592af4adb",
+          "pixel_size": [
+            1320,
+            2868
+          ]
+        }
+      ]
+    },
+    {
+      "name": "iPad Pro 13-inch (M5)",
+      "runs": [
+        {
+          "source_revision": "e167b894828b4aad1303caca931efbf81b3dec8a",
+          "tests_passed": 2,
+          "result_bundle": "Test-DUNEUITests-2026.12.16_05-51-22-+0900.xcresult"
+        }
+      ],
+      "screens": [
+        {
+          "file": "iPad-h01-entry.png",
+          "state": "H01 wellness measurement record coverage entry",
+          "attachment": "329506E9-ABBB-4998-8D45-E1E57CA10358.png",
+          "test": "WellnessRecordCoverageUITests/testFormingCoverageShowsSparseRecordsAndSleepSource()",
+          "timestamp": 1797367996.548,
+          "screen": "h01-entry",
+          "source_revision": "e167b894828b4aad1303caca931efbf81b3dec8a",
+          "pixel_size": [
+            2064,
+            2752
+          ]
+        },
+        {
+          "file": "iPad-h01-body-age.png",
+          "state": "H01 wellness body age beta ready",
+          "attachment": "E6B11D0F-D900-4CFA-AB36-5E7F73F40919.png",
+          "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail()",
+          "timestamp": 1797367949.365,
+          "screen": "h01-body-age",
+          "source_revision": "e167b894828b4aad1303caca931efbf81b3dec8a",
+          "pixel_size": [
+            2064,
+            2752
+          ]
+        },
+        {
+          "file": "iPad-h15-coverage.png",
+          "state": "H15 wellness record coverage forming",
+          "attachment": "55C93862-793B-4745-B7DE-D43796887215.png",
+          "test": "WellnessRecordCoverageUITests/testFormingCoverageShowsSparseRecordsAndSleepSource()",
+          "timestamp": 1797368005.435,
+          "screen": "h15-coverage",
+          "source_revision": "e167b894828b4aad1303caca931efbf81b3dec8a",
+          "pixel_size": [
+            2064,
+            2752
+          ]
+        },
+        {
+          "file": "iPad-h16-detail.png",
+          "state": "H16 wellness record coverage sleep detail",
+          "attachment": "8B8D7F44-1713-4727-9D16-01AB73805A67.png",
+          "test": "WellnessRecordCoverageUITests/testFormingCoverageShowsSparseRecordsAndSleepSource()",
+          "timestamp": 1797368015.439,
+          "screen": "h16-detail",
+          "source_revision": "e167b894828b4aad1303caca931efbf81b3dec8a",
+          "pixel_size": [
+            2064,
+            2752
+          ]
+        },
+        {
+          "file": "iPad-h16-sources.png",
+          "state": "H16 wellness record coverage sources",
+          "attachment": "EC4216A2-F734-43B7-81F7-BC2A8CC90766.png",
+          "test": "WellnessRecordCoverageUITests/testFormingCoverageShowsSparseRecordsAndSleepSource()",
+          "timestamp": 1797368019.618,
+          "screen": "h16-sources",
+          "source_revision": "e167b894828b4aad1303caca931efbf81b3dec8a",
+          "pixel_size": [
+            2064,
+            2752
+          ]
+        },
+        {
+          "file": "iPad-h16-vo2-source.png",
+          "state": "H16 wellness VO2 max measurement source",
+          "attachment": "3B774B1B-7659-4560-9A37-DD3C74A85E5B.png",
+          "test": "WellnessRecordCoverageUITests/testFormingCoverageShowsSparseRecordsAndSleepSource()",
+          "timestamp": 1797368033.214,
+          "screen": "h16-vo2-source",
+          "source_revision": "e167b894828b4aad1303caca931efbf81b3dec8a",
+          "pixel_size": [
+            2064,
+            2752
+          ]
+        },
+        {
+          "file": "iPad-h15-body-age.png",
+          "state": "H15 wellness body age beta ready",
+          "attachment": "B9CD5010-A0F6-4E62-B019-8D9D1E65BCA7.png",
+          "test": "WellnessRecordCoverageUITests/testBodyAgeBetaShowsBothAgesInEntryAndDetail()",
+          "timestamp": 1797367957.233,
+          "screen": "h15-body-age",
+          "source_revision": "e167b894828b4aad1303caca931efbf81b3dec8a",
+          "pixel_size": [
+            2064,
+            2752
+          ]
+        }
+      ]
+    },
+    {
+      "name": "iPhone Duo 접힘",
+      "runs": [
+        {
+          "source_revision": "e167b894828b4aad1303caca931efbf81b3dec8a",
+          "result_bundle": "Test-DUNEUITests-2026.12.16_05-55-39-+0900.xcresult",
+          "tests_passed": 2,
+          "display_readback": {
+            "before": {
+              "name": "LCD",
+              "nativeSize": [
+                1398,
+                2034
+              ],
+              "bounds": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1398,
+                  2034
+                ]
+              ],
+              "currentOrientation": "rot0",
+              "pointScale": 3
+            },
+            "after": {
+              "name": "LCD",
+              "nativeSize": [
+                1398,
+                2034
+              ],
+              "bounds": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1398,
+                  2034
+                ]
+              ],
+              "currentOrientation": "rot0",
+              "pointScale": 3
+            }
+          }
+        }
+      ],
+      "screens": [
+        {
+          "file": "Duo-folded-h01-entry.png",
+          "state": "DUNE_VISUAL_AUDIT_READY H01 wellness measurement record coverage entry [DUNEUITests/WellnessRecordCoverageUITests.swift:38]",
+          "checkpoint": 9,
+          "accessibility_hierarchy": true,
+          "screen": "h01-entry",
+          "source_revision": "e167b894828b4aad1303caca931efbf81b3dec8a",
+          "pixel_size": [
+            1398,
+            2034
+          ]
+        },
+        {
+          "file": "Duo-folded-h01-body-age.png",
+          "state": "DUNE_VISUAL_AUDIT_READY H01 wellness body age beta ready [DUNEUITests/WellnessRecordCoverageUITests.swift:267]",
+          "checkpoint": 2,
+          "accessibility_hierarchy": true,
+          "screen": "h01-body-age",
+          "source_revision": "e167b894828b4aad1303caca931efbf81b3dec8a",
+          "pixel_size": [
+            1398,
+            2034
+          ]
+        },
+        {
+          "file": "Duo-folded-h15-coverage.png",
+          "state": "DUNE_VISUAL_AUDIT_READY H15 wellness record coverage forming [DUNEUITests/WellnessRecordCoverageUITests.swift:133]",
+          "checkpoint": 10,
+          "accessibility_hierarchy": true,
+          "screen": "h15-coverage",
+          "source_revision": "e167b894828b4aad1303caca931efbf81b3dec8a",
+          "pixel_size": [
+            1398,
+            2034
+          ]
+        },
+        {
+          "file": "Duo-folded-h16-detail.png",
+          "state": "DUNE_VISUAL_AUDIT_READY H16 wellness record coverage sleep detail [DUNEUITests/WellnessRecordCoverageUITests.swift:150]",
+          "checkpoint": 11,
+          "accessibility_hierarchy": true,
+          "screen": "h16-detail",
+          "source_revision": "e167b894828b4aad1303caca931efbf81b3dec8a",
+          "pixel_size": [
+            1398,
+            2034
+          ]
+        },
+        {
+          "file": "Duo-folded-h16-sources.png",
+          "state": "DUNE_VISUAL_AUDIT_READY H16 wellness record coverage sources [DUNEUITests/WellnessRecordCoverageUITests.swift:156]",
+          "checkpoint": 12,
+          "accessibility_hierarchy": true,
+          "screen": "h16-sources",
+          "source_revision": "e167b894828b4aad1303caca931efbf81b3dec8a",
+          "pixel_size": [
+            1398,
+            2034
+          ]
+        },
+        {
+          "file": "Duo-folded-h16-vo2-source.png",
+          "state": "DUNE_VISUAL_AUDIT_READY H16 wellness VO2 max measurement source [DUNEUITests/WellnessRecordCoverageUITests.swift:173]",
+          "checkpoint": 13,
+          "accessibility_hierarchy": true,
+          "screen": "h16-vo2-source",
+          "source_revision": "e167b894828b4aad1303caca931efbf81b3dec8a",
+          "pixel_size": [
+            1398,
+            2034
+          ]
+        }
+      ]
+    },
+    {
+      "name": "iPhone Duo 펼침",
+      "runs": [
+        {
+          "source_revision": "e167b894828b4aad1303caca931efbf81b3dec8a",
+          "result_bundle": "Test-DUNEUITests-2026.12.16_05-59-17-+0900.xcresult",
+          "tests_passed": 2,
+          "display_readback": {
+            "before": {
+              "name": "LCD-1",
+              "nativeSize": [
+                2007,
+                2853
+              ],
+              "bounds": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2007,
+                  2853
+                ]
+              ],
+              "currentOrientation": "rot90",
+              "pointScale": 3
+            },
+            "after": {
+              "name": "LCD-1",
+              "nativeSize": [
+                2007,
+                2853
+              ],
+              "bounds": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2007,
+                  2853
+                ]
+              ],
+              "currentOrientation": "rot90",
+              "pointScale": 3
+            }
+          }
+        }
+      ],
+      "screens": [
+        {
+          "file": "Duo-unfolded-h01-entry.png",
+          "state": "DUNE_VISUAL_AUDIT_READY H01 wellness measurement record coverage entry [DUNEUITests/WellnessRecordCoverageUITests.swift:38]",
+          "checkpoint": 9,
+          "accessibility_hierarchy": true,
+          "screen": "h01-entry",
+          "source_revision": "e167b894828b4aad1303caca931efbf81b3dec8a",
+          "pixel_size": [
+            2853,
+            2007
+          ]
+        },
+        {
+          "file": "Duo-unfolded-h01-body-age.png",
+          "state": "DUNE_VISUAL_AUDIT_READY H01 wellness body age beta ready [DUNEUITests/WellnessRecordCoverageUITests.swift:267]",
+          "checkpoint": 2,
+          "accessibility_hierarchy": true,
+          "screen": "h01-body-age",
+          "source_revision": "e167b894828b4aad1303caca931efbf81b3dec8a",
+          "pixel_size": [
+            2853,
+            2007
+          ]
+        },
+        {
+          "file": "Duo-unfolded-h15-coverage.png",
+          "state": "DUNE_VISUAL_AUDIT_READY H15 wellness record coverage forming [DUNEUITests/WellnessRecordCoverageUITests.swift:133]",
+          "checkpoint": 10,
+          "accessibility_hierarchy": true,
+          "screen": "h15-coverage",
+          "source_revision": "e167b894828b4aad1303caca931efbf81b3dec8a",
+          "pixel_size": [
+            2853,
+            2007
+          ]
+        },
+        {
+          "file": "Duo-unfolded-h16-detail.png",
+          "state": "DUNE_VISUAL_AUDIT_READY H16 wellness record coverage sleep detail [DUNEUITests/WellnessRecordCoverageUITests.swift:150]",
+          "checkpoint": 11,
+          "accessibility_hierarchy": true,
+          "screen": "h16-detail",
+          "source_revision": "e167b894828b4aad1303caca931efbf81b3dec8a",
+          "pixel_size": [
+            2853,
+            2007
+          ]
+        },
+        {
+          "file": "Duo-unfolded-h16-sources.png",
+          "state": "DUNE_VISUAL_AUDIT_READY H16 wellness record coverage sources [DUNEUITests/WellnessRecordCoverageUITests.swift:156]",
+          "checkpoint": 12,
+          "accessibility_hierarchy": true,
+          "screen": "h16-sources",
+          "source_revision": "e167b894828b4aad1303caca931efbf81b3dec8a",
+          "pixel_size": [
+            2853,
+            2007
+          ]
+        },
+        {
+          "file": "Duo-unfolded-h16-vo2-source.png",
+          "state": "DUNE_VISUAL_AUDIT_READY H16 wellness VO2 max measurement source [DUNEUITests/WellnessRecordCoverageUITests.swift:173]",
+          "checkpoint": 13,
+          "accessibility_hierarchy": true,
+          "screen": "h16-vo2-source",
+          "source_revision": "e167b894828b4aad1303caca931efbf81b3dec8a",
+          "pixel_size": [
+            2853,
+            2007
+          ]
+        }
+      ]
+    }
+  ]
+}

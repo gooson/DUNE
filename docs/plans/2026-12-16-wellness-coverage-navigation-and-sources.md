@@ -2,12 +2,12 @@
 tags: [wellness, healthkit, coverage, provenance]
 date: 2026-12-16
 category: plan
-status: approved
+status: implemented
 ---
 
 # 웰니스 28일 기록 범위와 측정 출처
 
-[승인 시안과 화면 계약](../design/layout-map/wellness-record-coverage-proposal.md) · [전후 비교](../design/layout-map/wellness-record-coverage-comparison.html)
+[승인 시안과 화면 계약](../design/layout-map/wellness-record-coverage-proposal.md) · [실제 앱 전후 화면](../design/phone-design-map/actual/wellness-coverage-provenance-2026-12-16/index.html)
 
 ## 목표
 
@@ -39,8 +39,13 @@ H01 측정 기록에서 기록 범위를 직접 연다. 신체 나이 Beta에는
 
 ## 테스트 전략과 위험
 
-- `WellnessRecordCoverageTests`와 `HealthDataAccessWindowTests`에서 날짜의 양끝과 유형별 경계를 확인한다. 기상일, 하루 중간 제한, 실패과 정상 빈 결과, 미러의 경계 미확인 상태를 포함한다.
+- `WellnessRecordCoverageTests`와 `HealthDataAccessWindowTests`에서 날짜의 양끝과 유형별 경계를 확인한다. 기상일, 하루 중간 제한, 실패와 정상 빈 결과, 경계를 확인할 수 없는 상태를 포함한다.
 - `WellnessRecordCoverageUITests`의 직접 진입·날짜 선택·출처·복귀·실패·Beta 정상/미수집 selector를 리뷰 후 확정한다. 폰에서 흐름을 먼저 확인하고, iPad 및 Duo 접힘·펼침에는 영향받은 화면을 순차 검증한다. Watch 자체 화면이나 건강 모델 산식은 변경 대상이 아니다.
 - 백그라운드에서 이력 경계가 바뀔 때 이전 해석이 노출되지 않도록 새 세션 조회 전 기존 값을 비우고 오래된 응답을 폐기한다. 일반 조회가 진행 중일 때는 이미 확인된 범위 안의 성공값만 유지한다.
 - 지역 달력으로 하루 경계를 계산한다. 데이터가 없는 날은 0 또는 권한 거부로 표시하지 않는다. 걸음 수는 Apple 건강 일별 집계로 표시한다.
 - Xcode 자동 문자열 추출, 한국어 날짜/단위, 큰 글씨, 새 UI ID와 실제 캡처가 완료 검증에 포함된다.
+
+## 검증 결과
+
+- iOS 빌드와 단위 테스트 30개가 통과했다. iPhone에서 전체 대상 클래스 7개, 자정이 아닌 VO₂ max 보정 뒤 iPhone 1개, iPad 2개, Duo 접힘·펼침 2개씩 통과했다. 캡처는 영어 앱 UI와 합성 기록을 사용했다. 한·일 번역은 문자열 카탈로그를 검사했으며 실기기 HealthKit 설정과 Mac 미러는 이번 화면 실행에 포함되지 않았다.
+- 기본 글씨의 앱 내비게이션과 배치를 확인했다. 큰 글씨 경로의 날짜 메뉴와 선택 상태는 코드 검토에 포함했다. [기기·상태별 실제 화면](../design/phone-design-map/actual/wellness-coverage-provenance-2026-12-16/index.html)
