@@ -130,6 +130,7 @@ struct CarouselHomeView: View {
         .ignoresSafeArea(.container, edges: .top)
         .background { WatchWaveBackground() }
         .navigationTitle("")
+        .toolbarVisibility(.hidden, for: .navigationBar)
         .alert("Workout", isPresented: Binding(
             get: { startError != nil },
             set: { if !$0 { startError = nil } }
