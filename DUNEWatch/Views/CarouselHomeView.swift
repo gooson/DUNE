@@ -130,24 +130,28 @@ struct CarouselHomeView: View {
                 .accessibilityIdentifier("watch-workout-menu-open")
                 .buttonStyle(.plain)
             }
-            ToolbarItemGroup(placement: .topBarTrailing) {
-                NavigationLink(value: WatchRoute.intake) {
-                    Image(systemName: "drop.fill")
-                        .frame(minWidth: 44, minHeight: 44)
-                }
-                .accessibilityLabel("Log Intake")
-                .accessibilityIdentifier("watch-intake-open")
-                .buttonStyle(.plain)
+            // watchOS only shows one native item per side. Keep the two links in one item.
+            ToolbarItem(placement: .topBarTrailing) {
+                HStack(spacing: 0) {
+                    NavigationLink(value: WatchRoute.intake) {
+                        Image(systemName: "drop.fill")
+                            .frame(minWidth: 44, minHeight: 44)
+                    }
+                    .accessibilityLabel("Log Intake")
+                    .accessibilityIdentifier("watch-intake-open")
+                    .buttonStyle(.plain)
 
-                NavigationLink(value: WatchRoute.postureSettings) {
-                    Image(systemName: "gearshape")
-                        .font(.system(size: 17))
-                        .foregroundStyle(.secondary)
-                        .frame(minWidth: 44, minHeight: 44)
+                    NavigationLink(value: WatchRoute.postureSettings) {
+                        Image(systemName: "gearshape")
+                            .font(.system(size: 17))
+                            .foregroundStyle(.secondary)
+                            .frame(minWidth: 44, minHeight: 44)
+                    }
+                    .accessibilityLabel("Posture Monitoring")
+                    .accessibilityIdentifier("watch-home-posture-settings")
+                    .buttonStyle(.plain)
                 }
-                .accessibilityLabel("Posture Monitoring")
-                .accessibilityIdentifier("watch-home-posture-settings")
-                .buttonStyle(.plain)
+                .fixedSize(horizontal: true, vertical: false)
             }
         }
         .alert("Workout", isPresented: Binding(

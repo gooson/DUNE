@@ -73,7 +73,7 @@ final class WatchHomeSmokeTests: WatchUITestBaseCase {
         XCTAssertTrue(start.exists && start.isHittable && app.frame.contains(CGPoint(x: start.frame.midX, y: start.frame.midY)))
         start.tap()
         XCTAssertTrue(app.staticTexts["watch-cardio-elapsed-time"].firstMatch.waitForExistence(timeout: 8))
-        XCTAssertTrue(elementExists(WatchAXID.cardioLevelValue))
+        XCTAssertTrue(elementExists("watch-cardio-machine-level"), "The main metrics should show the restored or default stair level")
         XCTAssertFalse(app.descendants(matching: .any)[WatchAXID.workoutPreviewScreen].firstMatch.exists)
         addScreenshotAttachment(named: "watch-home-direct-stair-running")
     }
