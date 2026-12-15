@@ -16,6 +16,10 @@ final class HeroShareUITests: SeededUITestBaseCase {
     }
 
     private func capture(_ name: String) {
+        if VisualAudit.isEnabled {
+            VisualAudit.capture(name)
+            return
+        }
         let hierarchy = XCTAttachment(string: app.debugDescription)
         hierarchy.name = "AX-" + name
         hierarchy.lifetime = .keepAlways
@@ -133,6 +137,25 @@ final class HeroShareUITests: SeededUITestBaseCase {
         capture("hero-share-energy-past-date")
         closePreview()
         XCTAssertTrue(element("today-date-history").exists)
+    }
+
+    func testCalculatedEnergyPosterMatchesToday() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments.removeAll { $0 == "--ui-today-energy-fixture" }
+        configuration.additionalArguments.append("--ui-today-energy-calculated")
+        configuration.shouldSeedMockData = false
+        configuration.scenario = .empty
+        launchApp(with: configuration)
+
+        navigateToDashboard()
+        let estimate = element("today-energy-estimate")
+        XCTAssertTrue(estimate.waitForExistence(timeout: 12))
+        XCTAssertTrue(estimate.label.contains("63%"))
+        openPreview("energy", root: "today-calculated")
+        waitForImageValue("63%")
+        XCTAssertFalse((element("hero-share-image").value as? String ?? "").contains("Example Estimate"))
+        capture("hero-share-energy-calculated-preview")
+        closePreview()
     }
 
     func testEnergyShareOpensSystemSheetAndCancels() {

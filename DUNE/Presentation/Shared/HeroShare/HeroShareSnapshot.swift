@@ -71,6 +71,7 @@ struct HeroShareSnapshot: Equatable, Sendable {
     let date: Date
     let evidence: Evidence
     var isExample = false
+    var isCalibrating = false
 
     static func energy(_ estimate: TodayEnergyEstimate, day: Date, isExample: Bool = false) -> Self? {
         guard let first = estimate.points.first, let last = estimate.latest else { return nil }
@@ -115,7 +116,8 @@ struct HeroShareSnapshot: Equatable, Sendable {
         if recoveryAvailable { components.append(.muscleFatigue) }
         if readiness.components.trendBonus != 0 { components.append(.trend) }
         return Self(metric: .readiness, value: readiness.score, total: 100, date: readiness.evaluationDate,
-                    evidence: components.isEmpty ? .none : .components(components))
+                    evidence: components.isEmpty ? .none : .components(components),
+                    isCalibrating: readiness.isCalibrating)
     }
 
     static func wellness(_ score: WellnessScore) -> Self {

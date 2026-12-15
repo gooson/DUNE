@@ -161,6 +161,8 @@ struct HeroSharePreview: View {
         }
         var details = [quantity, String(localized: request.format.label), request.theme.displayName,
                        String(localized: request.appearance.label)]
+        if snapshot.isCalibrating { details.append(String(localized: "Calibrating")) }
+        if snapshot.isExample { details.append(String(localized: "Example Estimate")) }
         if request.showsDate {
             details.append(snapshot.date.formatted(.dateTime.year().month(.abbreviated).day().locale(request.locale)))
         }

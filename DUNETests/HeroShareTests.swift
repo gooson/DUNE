@@ -57,6 +57,17 @@ struct HeroShareTests {
         #expect(snapshot.evidence == .components([.condition, .posture]))
     }
 
+    @Test("Readiness keeps the calibration state and omits unavailable baseline inputs")
+    func readinessDuringCalibration() {
+        let readiness = TrainingReadiness(score: 67, components: .init(hrvScore: 50, rhrScore: 50, sleepScore: 88,
+                                                                       fatigueScore: 70, trendBonus: 0),
+                                           isCalibrating: true, evaluationDate: day)
+        let snapshot = HeroShareSnapshot.readiness(readiness, sleepAvailable: true, recoveryAvailable: false)
+        #expect(snapshot.isCalibrating)
+        #expect(snapshot.evidence == .components([.sleep]))
+        #expect(snapshot.date == day)
+    }
+
     @Test("Feed and story keep exact dimensions and the App Store QR on the rendered poster", arguments: HeroShareFormat.allCases)
     func renderDimensionsAndQR(_ format: HeroShareFormat) throws {
         let snapshot = try #require(HeroShareSnapshot.habits(completed: 4, total: 5, day: day))

@@ -26,12 +26,6 @@ struct HeroSharePoster: View {
         ZStack(alignment: .topLeading) {
             ground
             artwork
-            LinearGradient(
-                colors: [ground.opacity(0.68), ground.opacity(0.12), ground],
-                startPoint: .top,
-                endPoint: isStory ? .center : .bottom
-            )
-            .frame(height: isStory ? 390 : 275)
             LinearGradient(stops: [.init(color: ground.opacity(0.85), location: 0),
                                    .init(color: ground.opacity(0.80), location: 0.45),
                                    .init(color: .clear, location: 0.84)],
@@ -52,6 +46,9 @@ struct HeroSharePoster: View {
                         .minimumScaleFactor(0.8)
                     if snapshot.metric == .energy {
                         Text("Estimate")
+                            .font(.system(size: 10, weight: .medium))
+                    } else if snapshot.isCalibrating {
+                        Text("Calibrating")
                             .font(.system(size: 10, weight: .medium))
                     }
                 }
@@ -101,6 +98,13 @@ struct HeroSharePoster: View {
                 .scaledToFill()
                 .frame(width: size.width, height: isStory ? 385 : 278)
                 .clipped()
+                .mask {
+                    LinearGradient(stops: [.init(color: isStory ? .clear : .black, location: 0),
+                                           .init(color: .black, location: 0.16),
+                                           .init(color: .black, location: 0.62),
+                                           .init(color: .clear, location: 1)],
+                                   startPoint: .top, endPoint: .bottom)
+                }
                 .offset(y: isStory ? 50 : 0)
         }
     }
@@ -143,7 +147,7 @@ struct HeroSharePoster: View {
         case .trend(let points):
             VStack(alignment: .leading, spacing: 9) {
                 if snapshot.metric == .energy {
-                    Text("Energy Timeline")
+                    Text("Based on sleep, time awake, and workouts")
                 } else {
                     Text("Recent Condition Scores")
                 }
