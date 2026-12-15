@@ -681,16 +681,17 @@ private struct TrainingReadinessFactorSheet: View {
             evidenceRow("Calculation Basis") {
                 Text("Reference duration \(duration(CalculateTrainingReadinessUseCase.sleepTargetHours * 60))")
                 if let deep = evidence.sleep.deepRatio, let rem = evidence.sleep.remRatio {
-                    Text("Deep \(deep.formatted(.percent)) and REM \(rem.formatted(.percent))")
+                    Text("Deep \(stagePercentage(deep)) and REM \(stagePercentage(rem))")
                         .foregroundStyle(.secondary)
                 } else if let deep = evidence.sleep.deepRatio {
-                    Text("Deep sleep \(deep.formatted(.percent))")
+                    Text("Deep sleep \(stagePercentage(deep))")
                         .foregroundStyle(.secondary)
                 } else if let rem = evidence.sleep.remRatio {
-                    Text("REM sleep \(rem.formatted(.percent))")
+                    Text("REM sleep \(stagePercentage(rem))")
                         .foregroundStyle(.secondary)
                 }
             }
+            .accessibilityIdentifier("readiness-factor-sleep-basis")
         case .recovery:
             evidenceRow("Calculation Basis") { Text("Fatigue by muscle and time since training") }
         case .trend:
@@ -775,5 +776,9 @@ private struct TrainingReadinessFactorSheet: View {
 
     private func duration(_ minutes: Double) -> String {
         Duration.seconds((minutes * 60).rounded()).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated))
+    }
+
+    private func stagePercentage(_ ratio: Double) -> String {
+        ratio.formatted(.percent.precision(.fractionLength(0)))
     }
 }

@@ -155,6 +155,17 @@ final class TrainingReadinessDetailRedesignTests: ActivityExerciseSeededUITestBa
         }
     }
 
+    func testSleepEvidenceRoundsStageSharesAndCapture() {
+        openDetail()
+        let sheet = openFactorSheet("sleep")
+        let basis = sheet.descendants(matching: .any)["readiness-factor-sleep-basis"].firstMatch
+        XCTAssertTrue(basis.waitForExistence(timeout: 5))
+        XCTAssertTrue(basis.label.contains("Deep 22% and REM 24%"), "Sleep stage shares should use whole percentages")
+        let name = "A02 seeded readiness sleep stage shares"
+        addScreenshotAttachment(named: name)
+        VisualAudit.capture(name)
+    }
+
     func testFivePeriodsTrendAndSourceSubtrends() {
         openDetail()
         let trendCard = app.descendants(matching: .any)["training-readiness-detail-trend-card"].firstMatch
