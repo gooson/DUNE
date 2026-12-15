@@ -137,8 +137,15 @@ final class TrainingReadinessDetailRedesignTests: ActivityExerciseSeededUITestBa
                 XCTAssertTrue(app.descendants(matching: .any)["readiness-history-period"].firstMatch.exists,
                               "\(id) history must show the period used for the readiness score")
             }
-            let back = app.navigationBars[title].firstMatch.buttons.firstMatch
-            XCTAssertTrue(back.exists && back.isHittable, "\(id) records must return to the factor sheet")
+            let navigation = app.navigationBars[title].firstMatch
+            let nativeBack = navigation.buttons.firstMatch
+            let railBack = app.buttons.matching(identifier: "BackButton").allElementsBoundByIndex.first { button in
+                button.isHittable && button.frame.intersects(navigation.frame)
+            }
+            guard let back = nativeBack.exists && nativeBack.isHittable ? nativeBack : railBack else {
+                XCTFail("\(id) records must return to the factor sheet")
+                return
+            }
             back.auditTap()
 
             let close = app.buttons["readiness-factor-close"].firstMatch
