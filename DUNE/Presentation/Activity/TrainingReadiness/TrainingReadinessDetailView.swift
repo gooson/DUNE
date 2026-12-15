@@ -8,14 +8,22 @@ import SwiftUI
 struct TrainingReadinessDetailView: View {
     let readiness: TrainingReadiness?
     let scoreRefreshService: ScoreRefreshService?
+    let fatigueStates: [MuscleFatigueState]
 
     @State private var viewModel: TrainingReadinessDetailViewModel
+    @State private var selectedFactor: TrainingReadiness.Factor?
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-    init(readiness: TrainingReadiness?, scoreRefreshService: ScoreRefreshService? = nil, initialPeriod: TimePeriod = .week) {
+    init(
+        readiness: TrainingReadiness?,
+        scoreRefreshService: ScoreRefreshService? = nil,
+        initialPeriod: TimePeriod = .week,
+        fatigueStates: [MuscleFatigueState] = []
+    ) {
         self.readiness = readiness
         self.scoreRefreshService = scoreRefreshService
+        self.fatigueStates = fatigueStates
         _viewModel = State(initialValue: TrainingReadinessDetailViewModel(
             scoreRefreshService: scoreRefreshService,
             initialPeriod: initialPeriod
@@ -113,6 +121,15 @@ struct TrainingReadinessDetailView: View {
         .accessibilityIdentifier("activity-training-readiness-detail-screen")
         .background { DetailWaveBackground() }
         .englishNavigationTitle("Training Readiness")
+        .sheet(item: $selectedFactor) { factor in
+            if let readiness, let evidence = readiness.factorEvidence {
+                TrainingReadinessFactorSheet(
+                    factor: factor, score: readiness.components[factor], evidence: evidence,
+                    fatigueStates: fatigueStates
+                )
+            }
+        }
+        .onChange(of: readiness?.evaluationDate) { selectedFactor = nil }
         .task(id: readiness) {
             viewModel.configure(readiness: readiness)
             await viewModel.loadData()
@@ -122,7 +139,7 @@ struct TrainingReadinessDetailView: View {
     // MARK: - Subviews
 
     private func scoreHero(_ readiness: TrainingReadiness) -> some View {
-        A02ReadinessDetailHero(readiness: readiness)
+        A02ReadinessDetailHero(readiness: readiness) { selectedFactor = $0 }
     }
 
     private func trendCard(_ readiness: TrainingReadiness) -> some View {
@@ -277,6 +294,7 @@ struct TrainingReadinessDetailView: View {
 /// A02 owns its score presentation so the shared detail hero keeps its other consumers.
 private struct A02ReadinessDetailHero: View {
     let readiness: TrainingReadiness
+    let onSelectFactor: (TrainingReadiness.Factor) -> Void
 
     @Environment(\.appTheme) private var theme
     @Environment(\.colorScheme) private var colorScheme
@@ -320,7 +338,7 @@ private struct A02ReadinessDetailHero: View {
                 }
             }
 
-            Text(readiness.evaluationDate, format: .dateTime.month(.abbreviated).day().hour().minute())
+            evaluationTime
                 .font(.caption)
                 .foregroundStyle(palette.muted)
                 .accessibilityIdentifier("training-readiness-detail-evaluation-date")
@@ -345,8 +363,18 @@ private struct A02ReadinessDetailHero: View {
                         .font(.caption2)
                         .foregroundStyle(palette.muted)
                 }
-                ForEach(factors) { factor in
-                    factorRow(factor)
+                ForEach(TrainingReadiness.Factor.allCases) { factor in
+                    if readiness.factorEvidence != nil {
+                        Button { onSelectFactor(factor) } label: {
+                            factorRow(factor, disclosure: true)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("training-readiness-detail-factor-\(factor.id)")
+                    } else {
+                        factorRow(factor, disclosure: false)
+                            .accessibilityIdentifier("training-readiness-detail-factor-\(factor.id)")
+                    }
                 }
             }
             .padding(.top, DS.Spacing.sm)
@@ -370,6 +398,14 @@ private struct A02ReadinessDetailHero: View {
         .accessibilityIdentifier("training-readiness-detail-hero")
     }
 
+    private var evaluationTime: Text {
+        let date = readiness.evaluationDate
+        if Calendar.current.isDateInToday(date) {
+            return Text("Calculated today at \(date.formatted(.dateTime.hour().minute()))")
+        }
+        return Text("Calculated \(date.formatted(.dateTime.month(.abbreviated).day().hour().minute()))")
+    }
+
     private var status: some View {
         VStack(alignment: .leading, spacing: DS.Spacing.sm) {
             Text(readiness.status.label)
@@ -384,51 +420,31 @@ private struct A02ReadinessDetailHero: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private struct Factor: Identifiable {
-        let id: String
-        let title: LocalizedStringKey
-        let icon: String
-        let score: Int
-        let weight: String
-        let color: Color
-    }
-
-    private var factors: [Factor] {
-        [
-            .init(id: "hrv", title: "HRV Variability", icon: "waveform.path.ecg",
-                  score: readiness.components.hrvScore, weight: "30%", color: DS.Color.hrv),
-            .init(id: "sleep", title: "Sleep Quality", icon: "moon.zzz.fill",
-                  score: readiness.components.sleepScore, weight: "25%", color: DS.Color.sleep),
-            .init(id: "rhr", title: "Resting Heart Rate", icon: "heart.fill",
-                  score: readiness.components.rhrScore, weight: "20%", color: DS.Color.heartRate),
-            .init(id: "recovery", title: "Recovery Status", icon: "heart.text.clipboard",
-                  score: readiness.components.fatigueScore, weight: "15%", color: DS.Color.activity),
-            .init(id: "trend", title: "Trend Bonus", icon: "chart.line.uptrend.xyaxis",
-                  score: readiness.components.trendBonus, weight: "10%", color: DS.Color.fitness)
-        ]
-    }
-
-    private func factorRow(_ factor: Factor) -> some View {
-        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+    private func factorRow(_ factor: TrainingReadiness.Factor, disclosure: Bool) -> some View {
+        let weight = (Double(factor.weight) / 100).formatted(.percent)
+        let score = readiness.components[factor]
+        return VStack(alignment: .leading, spacing: DS.Spacing.xs) {
             if dynamicTypeSize.isAccessibilitySize {
                 VStack(alignment: .leading, spacing: DS.Spacing.xs) {
                     factorTitle(factor)
                     HStack(spacing: DS.Spacing.sm) {
-                        Text(factor.weight)
+                        Text(weight)
                             .font(.caption)
                             .foregroundStyle(palette.muted)
                         Spacer(minLength: DS.Spacing.sm)
-                        factorScore(factor)
+                        factorScore(score)
+                        if disclosure { factorChevron }
                     }
                 }
             } else {
                 HStack(spacing: DS.Spacing.sm) {
                     factorTitle(factor)
                     Spacer(minLength: DS.Spacing.sm)
-                    Text(factor.weight)
+                    Text(weight)
                         .font(.caption)
                         .foregroundStyle(palette.muted)
-                    factorScore(factor)
+                    factorScore(score)
+                    if disclosure { factorChevron }
                 }
             }
 
@@ -438,18 +454,24 @@ private struct A02ReadinessDetailHero: View {
                     .overlay(alignment: .leading) {
                         Capsule()
                             .fill(factor.color)
-                            .frame(width: geometry.size.width * CGFloat(max(0, min(100, factor.score))) / 100)
+                            .frame(width: geometry.size.width * CGFloat(max(0, min(100, score))) / 100)
                     }
             }
             .frame(height: 6)
             .accessibilityHidden(true)
         }
-        .frame(minHeight: dynamicTypeSize.isAccessibilitySize ? 62 : 42)
+        .frame(minHeight: dynamicTypeSize.isAccessibilitySize ? 62 : 44)
         .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("training-readiness-detail-factor-\(factor.id)")
     }
 
-    private func factorTitle(_ factor: Factor) -> some View {
+    private var factorChevron: some View {
+        Image(systemName: "chevron.forward")
+            .font(.caption2.weight(.semibold))
+            .foregroundStyle(palette.muted)
+            .accessibilityHidden(true)
+    }
+
+    private func factorTitle(_ factor: TrainingReadiness.Factor) -> some View {
         HStack(spacing: DS.Spacing.sm) {
             Image(systemName: factor.icon)
                 .font(dynamicTypeSize.isAccessibilitySize ? .system(size: 16, weight: .medium) : .caption)
@@ -464,9 +486,299 @@ private struct A02ReadinessDetailHero: View {
         }
     }
 
-    private func factorScore(_ factor: Factor) -> some View {
-        Text(factor.score.formatted())
+    private func factorScore(_ score: Int) -> some View {
+        Text(score.formattedWithSeparator)
             .font(.subheadline.weight(.semibold).monospacedDigit())
             .foregroundStyle(palette.ink)
+    }
+}
+
+private extension TrainingReadiness.Factor {
+    var title: LocalizedStringKey {
+        switch self {
+        case .hrv: "HRV Variability"
+        case .sleep: "Sleep Quality"
+        case .rhr: "Resting Heart Rate"
+        case .recovery: "Recovery Status"
+        case .trend: "Trend Bonus"
+        }
+    }
+
+    var icon: String {
+        switch self {
+        case .hrv: "waveform.path.ecg"
+        case .sleep: "moon.zzz.fill"
+        case .rhr: "heart.fill"
+        case .recovery: "heart.text.clipboard"
+        case .trend: "chart.line.uptrend.xyaxis"
+        }
+    }
+
+    var color: Color {
+        switch self {
+        case .hrv: DS.Color.hrv
+        case .sleep: DS.Color.sleep
+        case .rhr: DS.Color.heartRate
+        case .recovery: DS.Color.activity
+        case .trend: DS.Color.fitness
+        }
+    }
+
+    var historyCategory: HealthMetric.Category? {
+        switch self {
+        case .hrv, .trend: .hrv
+        case .rhr: .rhr
+        case .sleep: .sleep
+        case .recovery: nil
+        }
+    }
+
+    var evidenceTitle: LocalizedStringKey {
+        switch self {
+        case .hrv: "Heart Rate Variability (HRV)"
+        case .rhr: "Resting Heart Rate"
+        case .sleep: "Sleep"
+        case .recovery: "Muscle Fatigue"
+        case .trend: "HRV Trend"
+        }
+    }
+
+    var role: LocalizedStringKey {
+        switch self {
+        case .hrv: "Compares your latest daily average with your usual HRV and how much it varies."
+        case .rhr: "A lower reading relative to your usual resting heart rate raises this score."
+        case .sleep: "Sleep duration and the shares of deep and REM sleep affect this score."
+        case .recovery: "Fatigue in recently trained muscles has more weight."
+        case .trend: "Uses the direction of your recent daily HRV averages."
+        }
+    }
+}
+
+private struct TrainingReadinessFactorSheet: View {
+    let factor: TrainingReadiness.Factor
+    let score: Int
+    let evidence: TrainingReadiness.FactorEvidence
+    let fatigueStates: [MuscleFatigueState]
+
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: DS.Spacing.lg) {
+                    StandardCard {
+                        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                            metric
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .accessibilityElement(children: .combine)
+                        .accessibilityIdentifier("readiness-factor-measurement")
+                    }
+                    VStack(alignment: .leading, spacing: DS.Spacing.md) {
+                        basis
+                        Divider()
+                        evidenceRow("Record Source") {
+                            if factor == .recovery {
+                                Text("Workout Records")
+                            } else {
+                                Text("Apple Health")
+                            }
+                        }
+                        Divider()
+                        evidenceRow("Contribution to Readiness") {
+                            let contribution = Double(score * factor.weight) / 100
+                            Text("\(contribution.formatted(.number.precision(.fractionLength(0...2)))) points")
+                                .fontWeight(.semibold)
+                            Text(verbatim: "\(score.formattedWithSeparator) × \((Double(factor.weight) / 100).formatted(.percent))")
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    Text(factor.role)
+                        .font(.subheadline)
+                        .fixedSize(horizontal: false, vertical: true)
+                    recordLink
+                }
+                .padding(DS.Spacing.lg)
+                .frame(maxWidth: 560)
+                .frame(maxWidth: .infinity)
+            }
+            .accessibilityIdentifier("readiness-factor-sheet-\(factor.id)")
+            .background { SheetWaveBackground() }
+            .navigationTitle(factor.evidenceTitle)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Close") { dismiss() }
+                        .accessibilityIdentifier("readiness-factor-close")
+                }
+            }
+        }
+        .presentationDetents(dynamicTypeSize.isAccessibilitySize ? [.large] : [.fraction(0.66), .large])
+        .presentationContentInteraction(.scrolls)
+        .presentationDragIndicator(.visible)
+    }
+
+    @ViewBuilder
+    private var metric: some View {
+        switch factor {
+        case .hrv:
+            metricValue("Daily Average", value: milliseconds(evidence.hrv.value))
+            recordDate(evidence.hrv.date)
+        case .rhr:
+            metricValue("Recorded Value", value: beatsPerMinute(evidence.restingHeartRate.value))
+            if evidence.restingHeartRateHasSampleTime {
+                Text(evidence.restingHeartRate.date, format: .dateTime.month(.abbreviated).day().hour().minute())
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            } else {
+                recordDate(evidence.restingHeartRate.date)
+            }
+        case .sleep:
+            metricValue("Total Sleep", value: duration(evidence.sleep.durationMinutes))
+            recordDate(evidence.sleep.date)
+        case .recovery:
+            metricValue("Estimated Recovery", value: String(localized: "\(score.formattedWithSeparator) points"))
+            if let date = evidence.latestWorkoutDate {
+                Text("Most recent workout \(date.formatted(.dateTime.month(.abbreviated).day()))")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        case .trend:
+            if let first = evidence.hrvTrend.first, let last = evidence.hrvTrend.last {
+                metricValue("First and Last Daily Averages", value: milliseconds(first.value) + " → " + milliseconds(last.value))
+                Text(dateRange(first.date...last.date))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private func metricValue(_ label: LocalizedStringKey, value: String) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+            Text(label)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            Text(value)
+                .font(.title.bold().monospacedDigit())
+        }
+    }
+
+    private func recordDate(_ date: Date) -> some View {
+        Text(date, format: .dateTime.month(.abbreviated).day())
+            .font(.caption)
+            .foregroundStyle(.secondary)
+    }
+
+    @ViewBuilder
+    private var basis: some View {
+        switch factor {
+        case .hrv:
+            baseline(evidence.hrvBaseline, format: milliseconds)
+        case .rhr:
+            baseline(evidence.restingHeartRateBaseline, format: beatsPerMinute)
+        case .sleep:
+            evidenceRow("Calculation Basis") {
+                Text("Reference duration \(duration(CalculateTrainingReadinessUseCase.sleepTargetHours * 60))")
+                if let deep = evidence.sleep.deepRatio, let rem = evidence.sleep.remRatio {
+                    Text("Deep \(stagePercentage(deep)) and REM \(stagePercentage(rem))")
+                        .foregroundStyle(.secondary)
+                } else if let deep = evidence.sleep.deepRatio {
+                    Text("Deep sleep \(stagePercentage(deep))")
+                        .foregroundStyle(.secondary)
+                } else if let rem = evidence.sleep.remRatio {
+                    Text("REM sleep \(stagePercentage(rem))")
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .accessibilityIdentifier("readiness-factor-sleep-basis")
+        case .recovery:
+            evidenceRow("Calculation Basis") { Text("Fatigue by muscle and time since training") }
+        case .trend:
+            evidenceRow("Calculation Basis") {
+                Text("\(evidence.hrvTrend.count) days with HRV records")
+            }
+        }
+    }
+
+    private func baseline(_ baseline: TrainingReadiness.FactorEvidence.PersonalBaseline, format: (Double) -> String) -> some View {
+        evidenceRow("Personal Baseline") {
+            if let value = baseline.value { Text(format(value)) }
+            Text("\(baseline.dayCount) days with records")
+                .foregroundStyle(.secondary)
+            if let period = baseline.period {
+                Text(dateRange(period))
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private func evidenceRow<Content: View>(_ label: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+            Text(label)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.secondary)
+            content()
+                .font(.subheadline)
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder
+    private var recordLink: some View {
+        if let category = factor.historyCategory {
+            NavigationLink {
+                AllDataView(category: category, readinessRecordPeriod: recordPeriod)
+            } label: {
+                Label("View Metric Records", systemImage: "list.bullet")
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier("readiness-factor-records")
+        } else if !fatigueStates.isEmpty {
+            NavigationLink {
+                MuscleMapDetailView(fatigueStates: fatigueStates)
+            } label: {
+                Label("View Muscle Map", systemImage: "figure.mixed.cardio")
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier("readiness-factor-records")
+        }
+    }
+
+    private var recordPeriod: String? {
+        let date: Date
+        switch factor {
+        case .hrv: date = evidence.hrv.date
+        case .rhr: date = evidence.restingHeartRate.date
+        case .sleep: date = evidence.sleep.date
+        case .recovery: return nil
+        case .trend:
+            guard let first = evidence.hrvTrend.first, let last = evidence.hrvTrend.last else { return nil }
+            return dateRange(first.date...last.date)
+        }
+        return date.formatted(.dateTime.month(.abbreviated).day())
+    }
+
+    private func dateRange(_ range: ClosedRange<Date>) -> String {
+        Date.IntervalFormatStyle(date: .abbreviated, time: .omitted).format(range.lowerBound..<range.upperBound)
+    }
+
+    private func milliseconds(_ value: Double) -> String {
+        "\(value.formattedWithSeparator()) ms"
+    }
+
+    private func beatsPerMinute(_ value: Double) -> String {
+        "\(value.formattedWithSeparator()) bpm"
+    }
+
+    private func duration(_ minutes: Double) -> String {
+        Duration.seconds((minutes * 60).rounded()).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated))
+    }
+
+    private func stagePercentage(_ ratio: Double) -> String {
+        ratio.formatted(.percent.precision(.fractionLength(0)))
     }
 }

@@ -10,6 +10,40 @@ struct CalculateTrainingReadinessUseCaseTests {
 
     // MARK: - Helpers
 
+    @Test("Published factors retain the exact validated inputs and baseline ranges")
+    func factorEvidenceMatchesPublishedScore() throws {
+        let periodStart = try #require(calendar.date(byAdding: .day, value: -10, to: referenceDate))
+        var input = makeDefaultInput(
+            hrvValues: [55, 50, 48, 48, 47, 45, 44, 42, 40, 39],
+            todayRHR: 57,
+            rhrBaseline: Array(repeating: 60, count: 8) + [.nan, 999],
+            sleepMinutes: 458,
+            deepSleepRatio: nil,
+            remSleepRatio: 0.22,
+            rhrDaysAgo: 1
+        )
+        input.restingHeartRateHasSampleTime = true
+        input.restingHeartRateBaselinePeriod = periodStart...referenceDate
+        let readiness = try #require(sut.execute(input: input))
+        let evidence = try #require(readiness.factorEvidence)
+
+        #expect(evidence.hrv.value == 55)
+        #expect(evidence.hrv.date == readiness.measurementDates?.hrv)
+        #expect(evidence.hrvBaseline.dayCount == 10)
+        #expect(evidence.hrvTrend.map(\.value) == [44, 45, 47, 48, 48, 50, 55])
+        #expect(evidence.restingHeartRate.value == 57)
+        #expect(evidence.restingHeartRate.date == readiness.measurementDates?.restingHeartRate)
+        #expect(evidence.restingHeartRateHasSampleTime)
+        #expect(evidence.restingHeartRateBaseline.value == 60)
+        #expect(evidence.restingHeartRateBaseline.dayCount == 8)
+        #expect(evidence.restingHeartRateBaseline.period == periodStart...referenceDate)
+        #expect(evidence.sleep.durationMinutes == 458)
+        #expect(evidence.sleep.deepRatio == nil)
+        #expect(evidence.sleep.remRatio == 0.22)
+        #expect(evidence.latestWorkoutDate == input.fatigueStates.first?.lastTrainedDate)
+        #expect(TrainingReadiness.Factor.allCases.reduce(0) { $0 + $1.weight } == 100)
+    }
+
     private func makeHRVSamples(values: [Double], startingDaysAgo: Int = 0) -> [HRVSample] {
         values.enumerated().map { index, value in
             HRVSample(

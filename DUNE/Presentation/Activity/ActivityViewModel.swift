@@ -29,6 +29,7 @@ final class ActivityViewModel {
 
     // New data for redesigned Activity tab
     var trainingReadiness: TrainingReadiness?
+    private(set) var readinessFatigueStates: [MuscleFatigueState] = []
     private(set) var readinessRecordProgress: CalculateTrainingReadinessUseCase.RecordProgress?
     private(set) var readinessHistory: [WeeklyHeroTrendPoint] = []
     private(set) var readinessSleepAvailable = false
@@ -888,15 +889,20 @@ final class ActivityViewModel {
 
         // Compute Training Readiness Score
         let readinessSleep = sleepOutcome.readinessSummary
+        let baselineDates = readinessResult.rhrCollection.map(\.date)
+        let rhrPeriod = baselineDates.min().flatMap { start in baselineDates.max().map { start...$0 } }
         let readinessInput = CalculateTrainingReadinessUseCase.Input(
             hrvSamples: readinessResult.hrvSamples,
             restingHeartRate: readinessResult.restingHeartRate,
             rhrBaseline: readinessResult.rhrBaseline,
             sleep: readinessSleep,
-            fatigueStates: fatigueStates
+            fatigueStates: fatigueStates,
+            restingHeartRateHasSampleTime: readinessResult.restingHeartRateHasSampleTime,
+            restingHeartRateBaselinePeriod: rhrPeriod
         )
         let readinessEvaluation = readinessUseCase.evaluate(input: readinessInput)
         let hasConclusiveReadiness = readinessResult.isConclusive && sleepOutcome.isConclusive
+        readinessFatigueStates = readinessEvaluation.readiness == nil ? [] : fatigueStates
         trainingReadiness = readinessEvaluation.readiness
         readinessRecordProgress = hasConclusiveReadiness ? readinessEvaluation.progress : nil
         readinessSleepAvailable = readinessEvaluation.progress.hasRecentSleep
@@ -1578,6 +1584,7 @@ final class ActivityViewModel {
         let rhrBaseline: [Double]
         let rhrCollection: [(date: Date, average: Double)]
         let isConclusive: Bool
+        var restingHeartRateHasSampleTime = false
     }
 
     private func safeReadinessFetch(
@@ -1614,7 +1621,8 @@ final class ActivityViewModel {
                 restingHeartRate: restingHeartRate,
                 rhrBaseline: rhrBaseline,
                 rhrCollection: validRHRCollection,
-                isConclusive: isConclusive
+                isConclusive: isConclusive,
+                restingHeartRateHasSampleTime: snapshot.effectiveRHR?.isHistorical == true
             )
         }
 
@@ -1685,7 +1693,8 @@ final class ActivityViewModel {
                 restingHeartRate: restingHeartRate,
                 rhrBaseline: rhrBaseline,
                 rhrCollection: validRHRCollection,
-                isConclusive: isConclusive
+                isConclusive: isConclusive,
+                restingHeartRateHasSampleTime: today.value == nil && restingHeartRate != nil
             )
         } catch {
             AppLogger.ui.error("Readiness fetch failed: \(error.localizedDescription)")
