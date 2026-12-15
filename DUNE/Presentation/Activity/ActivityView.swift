@@ -363,7 +363,8 @@ struct ActivityView: View {
             TrainingReadinessDetailView(
                 readiness: viewModel.trainingReadiness,
                 scoreRefreshService: scoreRefreshService,
-                initialPeriod: route.week ? .week : .day
+                initialPeriod: route.week ? .week : .day,
+                fatigueStates: viewModel.fatigueStates
             )
         }
         .navigationDestination(for: WidgetPlanRoute.self) { _ in
@@ -1253,7 +1254,8 @@ struct ActivityView: View {
         case .trainingReadiness:
             TrainingReadinessDetailView(
                 readiness: viewModel.trainingReadiness,
-                scoreRefreshService: scoreRefreshService
+                scoreRefreshService: scoreRefreshService,
+                fatigueStates: viewModel.fatigueStates
             )
         case .workoutLoadEvidence:
             DailyWorkoutLoadEvidenceView(snapshot: viewModel.dailyWorkoutLoad)

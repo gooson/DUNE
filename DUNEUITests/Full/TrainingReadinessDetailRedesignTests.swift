@@ -103,6 +103,46 @@ final class TrainingReadinessDetailRedesignTests: ActivityExerciseSeededUITestBa
         addScreenshotAttachment(named: "A02 actual readiness score and five contributions")
     }
 
+    func testSeededFactorEvidenceSheetsAndMetricRecords() {
+        openDetail()
+        let calculationDate = detailScreen.descendants(matching: .any)["training-readiness-detail-evaluation-date"]
+            .firstMatch
+        XCTAssertTrue(calculationDate.waitForExistence(timeout: 10), "Readiness must show when it was calculated")
+        XCTAssertTrue(calculationDate.label.contains(":"), "The calculation date must include the time")
+        addScreenshotAttachment(named: "A02 seeded readiness evidence detail top")
+        VisualAudit.capture("A02 seeded readiness evidence detail top")
+
+        for (id, heading) in [
+            ("hrv", "Daily Average"),
+            ("sleep", "Total Sleep"),
+            ("rhr", "Recorded Value"),
+            ("recovery", "Estimated Recovery"),
+            ("trend", "First and Last Daily Averages")
+        ] {
+            let sheet = openFactorSheet(id)
+            let measurement = sheet.descendants(matching: .any)["readiness-factor-measurement"].firstMatch
+            XCTAssertTrue(measurement.waitForExistence(timeout: 5), "\(id) must show its measurement")
+            XCTAssertTrue(measurement.label.contains(heading) && measurement.label.contains(where: \.isNumber),
+                          "\(id) must show the seeded value and its meaning")
+
+            let captureName = "A02 seeded readiness factor \(id)"
+            addScreenshotAttachment(named: captureName)
+            VisualAudit.capture(captureName)
+
+            let close = app.buttons["readiness-factor-close"].firstMatch
+            XCTAssertTrue(close.waitForExistence(timeout: 5) && close.isHittable, "\(id) must offer Close")
+            close.auditTap()
+            XCTAssertTrue(sheet.waitForNonExistence(timeout: 5), "Close must dismiss the \(id) sheet")
+        }
+
+        let hrvSheet = openFactorSheet("hrv")
+        let records = hrvSheet.descendants(matching: .any)["readiness-factor-records"].firstMatch
+        XCTAssertTrue(revealWhole(records, in: hrvSheet) && records.isHittable, "HRV records must be reachable")
+        records.auditTap()
+        XCTAssertTrue(app.descendants(matching: .any)["all-data-screen-hrv"].firstMatch.waitForExistence(timeout: 10),
+                      "HRV evidence must open the existing HRV records screen")
+    }
+
     func testFivePeriodsTrendAndSourceSubtrends() {
         openDetail()
         let trendCard = app.descendants(matching: .any)["training-readiness-detail-trend-card"].firstMatch
@@ -235,6 +275,15 @@ final class TrainingReadinessDetailRedesignTests: ActivityExerciseSeededUITestBa
         XCTAssertTrue(hero.waitForExistence(timeout: 15) && hero.isHittable)
         hero.auditTap()
         XCTAssertTrue(detailScreen.waitForExistence(timeout: 10))
+    }
+
+    private func openFactorSheet(_ id: String) -> XCUIElement {
+        let row = detailScreen.buttons["training-readiness-detail-factor-\(id)"].firstMatch
+        XCTAssertTrue(revealWhole(row, in: detailScreen) && row.isHittable, "\(id) must be a tappable factor")
+        row.auditTap()
+        let sheet = app.scrollViews["readiness-factor-sheet-\(id)"].firstMatch
+        XCTAssertTrue(sheet.waitForExistence(timeout: 8), "\(id) must open its evidence sheet")
+        return sheet
     }
 
     private var factors: [(id: String, title: String, weight: String)] {
