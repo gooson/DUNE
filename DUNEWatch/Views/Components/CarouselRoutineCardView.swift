@@ -38,7 +38,7 @@ struct CarouselRoutineCardView: View {
                         .background(.quaternary, in: RoundedRectangle(cornerRadius: DS.Radius.sm))
                     }
                     Text(name)
-                        .font(compact ? .headline : DS.Typography.exerciseName)
+                        .font(compact ? .subheadline.weight(.semibold) : DS.Typography.exerciseName)
                         .lineLimit(2)
                         .minimumScaleFactor(0.85)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -59,7 +59,7 @@ struct CarouselRoutineCardView: View {
                 }
             }
             .padding(.horizontal, compact ? DS.Spacing.sm : DS.Spacing.md)
-            .padding(.vertical, compact ? DS.Spacing.xs : DS.Spacing.md)
+            .padding(.vertical, compact ? DS.Spacing.xxs : DS.Spacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(.thinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.lg))
 

@@ -283,7 +283,7 @@ struct CarouselHomeView: View {
             entries: snapshot.entries,
             exercise: snapshot.entries.first.flatMap { connectivity.exerciseInfo(for: $0.exerciseDefinitionID) }
         )
-        return VStack(alignment: .leading, spacing: compactCard ? DS.Spacing.xs : DS.Spacing.sm) {
+        return VStack(alignment: .leading, spacing: compactCard ? DS.Spacing.xxs : DS.Spacing.sm) {
             NavigationLink(value: WatchRoute.workoutPreview(snapshot), label: details)
                 .accessibilityHint("Workout Details")
                 .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeCard(card.id))
