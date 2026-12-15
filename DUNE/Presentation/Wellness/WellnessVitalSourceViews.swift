@@ -2,9 +2,10 @@ import Charts
 import SwiftUI
 
 // This route is deliberately separate from HealthMetric so the existing metric history stays available.
-struct WellnessVitalSourceSummary: View {
+struct WellnessVitalSourceSummary<Footer: View>: View {
     let refreshSignal: Int
     let refreshGeneration: Int
+    @ViewBuilder let footer: () -> Footer
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.horizontalSizeClass) private var sizeClass
 
@@ -16,6 +17,7 @@ struct WellnessVitalSourceSummary: View {
                     VitalSourceSummaryRow(metric: metric, refresh: .init(signal: refreshSignal, generation: refreshGeneration))
                 }
             }
+            footer()
         }
     }
 }
@@ -452,16 +454,39 @@ private struct VitalSourceWeekChart: View {
 struct WellnessVitalSourceDetailsView: View {
     let metric: VitalSourceMetric
     let day: VitalSourceDay?
+    var checkedAt: Date? = nil
+    var dateBasis: LocalizedStringKey? = nil
 
     var body: some View {
         List {
             if let day {
-                Section(day.day.formatted(date: .abbreviated, time: .omitted)) {
+                if let dateBasis {
+                    Section {
+                        Text(metric.formatted(day.value)).font(DS.Typography.sectionTitle)
+                        if let checkedAt {
+                            Text("Last checked \(checkedAt.formatted(date: .abbreviated, time: .shortened))")
+                                .font(.caption)
+                                .foregroundStyle(DS.Color.textSecondary)
+                        }
+                    } header: {
+                        VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                            Text(dateBasis)
+                            Text(day.day, format: .dateTime.year().month(.abbreviated).day())
+                        }
+                    }
+                }
+                Section {
                     ForEach(day.adopted.indices, id: \.self) { index in
                         recordRow(day.adopted[index], adopted: true)
                     }
                     ForEach(day.overlaps.indices, id: \.self) { index in
                         recordRow(day.overlaps[index], adopted: false)
+                    }
+                } header: {
+                    if dateBasis == nil {
+                        Text(day.day, format: .dateTime.year().month(.abbreviated).day())
+                    } else {
+                        Text("Measurement sources")
                     }
                 }
             } else {

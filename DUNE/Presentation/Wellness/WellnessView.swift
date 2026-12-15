@@ -116,10 +116,13 @@ struct WellnessView: View {
                         WellnessVitalSourceSummary(
                             refreshSignal: refreshSignal,
                             refreshGeneration: vitalSourceRefreshGeneration
-                        )
+                        ) {
+                            measurementCoverageLink
+                        }
 
-                        // Mirrored health records are sufficient for a read-only estimate on Mac.
-                        recordCoverageLink
+                        if let bodyAgeResearch {
+                            bodyAgeLink(bodyAgeResearch)
+                        }
 
                         WellnessSleepSummaryCard(
                             sleepTrend: recentSleepForNightPlan,
@@ -439,34 +442,43 @@ struct WellnessView: View {
         .englishNavigationTitle("Wellness")
     }
 
-    private var recordCoverageLink: some View {
+    private var measurementCoverageLink: some View {
         NavigationLink {
             WellnessRecordCoverageView(
-                loadCoverage: loadRecordCoverage, bodyAgeSession: bodyAgeSession, bodyAgeResearch: bodyAgeResearch
+                loadCoverage: loadRecordCoverage, bodyAgeSession: bodyAgeSession, bodyAgeResearch: nil
             )
         } label: {
-            if bodyAgeResearch != nil {
-                HeroCard(tintColor: DS.Color.body) {
-                    HStack(spacing: DS.Spacing.md) {
-                        WellnessBodyAgeSummary(result: bodyAgeSession.result, placement: .entry)
-                        recordCoverageChevron
-                    }
-                    .contentShape(Rectangle())
+            HStack(spacing: DS.Spacing.md) {
+                Image(systemName: "calendar")
+                    .foregroundStyle(DS.Color.body)
+                    .accessibilityHidden(true)
+                Text("28-Day Record Coverage")
+                    .font(.subheadline.weight(.semibold))
+                Spacer(minLength: 0)
+                recordCoverageChevron
+            }
+            .padding(.horizontal, DS.Spacing.md)
+            .padding(.vertical, DS.Spacing.xs)
+            .frame(minHeight: 44)
+            .background(DS.Color.body.opacity(0.10), in: RoundedRectangle(cornerRadius: DS.Radius.md))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("wellness-measurement-record-coverage-link")
+    }
+
+    private func bodyAgeLink(_ research: WellnessBodyAgeResearchAccess) -> some View {
+        NavigationLink {
+            WellnessRecordCoverageView(
+                loadCoverage: loadRecordCoverage, bodyAgeSession: bodyAgeSession, bodyAgeResearch: research
+            )
+        } label: {
+            HeroCard(tintColor: DS.Color.body) {
+                HStack(spacing: DS.Spacing.md) {
+                    WellnessBodyAgeSummary(result: bodyAgeSession.result, placement: .entry)
+                    recordCoverageChevron
                 }
-            } else {
-                StandardCard {
-                    HStack(spacing: DS.Spacing.md) {
-                        Image(systemName: "calendar")
-                            .foregroundStyle(DS.Color.sleep)
-                            .accessibilityHidden(true)
-                        Text("Record Coverage")
-                            .font(.subheadline.weight(.semibold))
-                        Spacer(minLength: 0)
-                        recordCoverageChevron
-                    }
-                    .frame(minHeight: 44)
-                    .contentShape(Rectangle())
-                }
+                .contentShape(Rectangle())
             }
         }
         .buttonStyle(.plain)

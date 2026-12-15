@@ -12,6 +12,10 @@ struct WellnessRecordCoverageView: View {
     @State private var coverageLoadID = UUID()
     @State private var isLoading = false
     @State private var loadFailed = false
+    @State private var isDelayed = false
+    @State private var metric = Coverage.Metric.sleep
+    @State private var selectedDay: Date?
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var enteredAge = ""
     @State private var isRequestingBirthDate = false
     @State private var birthDateRequestFailed = false
@@ -26,36 +30,9 @@ struct WellnessRecordCoverageView: View {
                 }
                 if let coverage {
                     summary(coverage)
-                    StandardCard {
-                        VStack(alignment: .leading, spacing: 0) {
-                            ForEach(Coverage.Metric.allCases, id: \.self) { metric in
-                                if metric != .sleep { Divider().accessibilityHidden(true) }
-                                NavigationLink {
-                                    WellnessRecordCoverageDetail(metric: metric, coverage: $coverage, unavailable: loadFailed)
-                                } label: {
-                                    HStack(spacing: DS.Spacing.md) {
-                                        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                                            Text(metric.title).font(.headline)
-                                            Text(coverage[metric].summary).font(.subheadline).foregroundStyle(.secondary)
-                                        }
-                                        Spacer(minLength: 0)
-                                        Image(systemName: "chevron.right")
-                                            .font(.footnote.weight(.semibold))
-                                            .foregroundStyle(.secondary)
-                                            .accessibilityHidden(true)
-                                    }
-                                    .padding(.vertical, DS.Spacing.sm)
-                                    .frame(minHeight: 44)
-                                    .contentShape(Rectangle())
-                                }
-                                .buttonStyle(.plain)
-                                .accessibilityIdentifier("wellness-record-coverage-metric-\(metric.rawValue)")
-                            }
-                        }
-                    }
-                    if coverage.histories.values.contains(where: \.isUnavailable) {
-                        retryButton
-                    }
+                    if isLoading { loadingRecords }
+                    if loadFailed { Text("Could not load").font(.subheadline) }
+                    if loadFailed || coverage[metric].isUnavailable { retryButton }
                 } else if loadFailed {
                     StandardCard {
                         VStack(alignment: .leading, spacing: DS.Spacing.sm) {
@@ -65,9 +42,7 @@ struct WellnessRecordCoverageView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                     }
                 } else {
-                    ProgressView("Loading records")
-                        .frame(maxWidth: .infinity)
-                        .padding()
+                    loadingRecords.frame(maxWidth: .infinity).padding()
                 }
             }
             .padding(DS.Spacing.lg)
@@ -76,8 +51,18 @@ struct WellnessRecordCoverageView: View {
         }
         .accessibilityIdentifier("wellness-record-coverage-scroll")
         .background { DetailWaveBackground() }
-        .englishNavigationTitle("Record Coverage")
+        .englishNavigationTitle(bodyAgeResearch == nil ? "28-Day Record Coverage" : "Record Coverage")
         .navigationBarTitleDisplayMode(.inline)
+        .task(id: coverageLoadID) {
+            guard isLoading else { return }
+            let loadID = coverageLoadID
+            do {
+                try await Task.sleep(for: .seconds(3))
+                if loadID == coverageLoadID, isLoading, !Task.isCancelled { isDelayed = true }
+            } catch {
+                return
+            }
+        }
         .task(id: scenePhase) {
             guard scenePhase == .active else { return }
             if let bodyAgeResearch { await bodyAgeSession.resume(bodyAgeResearch) }
@@ -85,17 +70,15 @@ struct WellnessRecordCoverageView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .background {
-                bodyAgeSession.suspend()
-                coverageLoadID = UUID()
-                coverage = nil
-                isLoading = false
-                loadFailed = false
+                if bodyAgeResearch != nil { bodyAgeSession.suspend() }
+                invalidateCoverage()
             }
         }
         .onReceive(NotificationCenter.default.mainThreadPublisher(for: NearbyWorkoutCache.didChange)) { _ in
-            guard let bodyAgeResearch, bodyAgeResearch.requestBirthDateAccess == nil else { return }
             Task {
-                await bodyAgeSession.refresh(bodyAgeResearch.load)
+                if let bodyAgeResearch, bodyAgeResearch.requestBirthDateAccess == nil {
+                    await bodyAgeSession.refresh(bodyAgeResearch.load)
+                }
                 await load()
             }
         }
@@ -259,87 +242,200 @@ struct WellnessRecordCoverageView: View {
     }
 
     private func summary(_ coverage: Coverage) -> some View {
-        HeroCard(tintColor: DS.Color.sleep) {
+        let day = selectedDay ?? coverage.window.lastDay
+        let history = coverage[metric]
+        return StandardCard {
             VStack(alignment: .leading, spacing: DS.Spacing.md) {
-                Label("Sleep record coverage", systemImage: "moon.zzz")
-                    .font(.headline)
-                switch coverage[.sleep] {
-                case .unavailable:
-                    Text("Could not load")
-                        .font(DS.Typography.sectionTitle)
-                case .records(let days):
-                    ViewThatFits(in: .horizontal) {
-                        HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.sm) {
-                            observedDays(days.count)
-                            dayLimit
-                        }
-                        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                            observedDays(days.count)
-                            dayLimit
-                        }
+                metricPicker(coverage)
+                HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.sm) {
+                    Text(metric.title).font(.headline)
+                    Spacer(minLength: 0)
+                    if !history.isUnavailable {
+                        Text("\(history.readings.count) of 28 days")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(metric.tint)
+                            .accessibilityIdentifier("wellness-record-coverage-observed-days")
                     }
-                    availabilityStrip(coverage.window.days, history: coverage[.sleep])
                 }
-                Text(verbatim: coverage.window.displayRange)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                    Label {
+                        Text("Requested period: \(coverage.window.displayRange)")
+                    } icon: {
+                        Image(systemName: "calendar").accessibilityHidden(true)
+                    }
+                    if let boundary = coverage.limitedStarts[metric] {
+                        Text("History available from \(boundary.formatted(date: .abbreviated, time: .shortened))")
+                            .accessibilityIdentifier("wellness-record-coverage-boundary")
+                    } else {
+                        Text("History start unconfirmed")
+                    }
+                }
+                .font(.subheadline)
+                .foregroundStyle(DS.Color.textSecondary)
+                if !history.isUnavailable {
+                    calendar(coverage)
+                    legend(coverage)
+                    Divider().accessibilityHidden(true)
+                    selectedDayCard(day, in: coverage)
+                    if let checkedAt = coverage.checkedAt {
+                        Text("Last checked \(checkedAt.formatted(date: .abbreviated, time: .shortened))")
+                            .font(.caption)
+                            .foregroundStyle(DS.Color.textSecondary)
+                    }
+                } else {
+                    Text("Could not load").font(.subheadline)
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 
-    private func availabilityStrip(_ dates: [Date], history: Coverage.History) -> some View {
-        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-            HStack(alignment: .top, spacing: DS.Spacing.sm) {
-                ForEach(Array(stride(from: 0, to: dates.count, by: 7)), id: \.self) { start in
-                    VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                        HStack(spacing: DS.Spacing.xxs) {
-                            ForEach(dates[start..<min(start + 7, dates.count)], id: \.self) { day in
-                                let recorded = history.hasReading(on: day)
-                                dayMark(recorded: recorded)
-                                    .accessibilityLabel(Text(day, format: .dateTime.month().day()))
-                                    .accessibilityValue(recorded ? Text("Has a record") : Text("No record"))
-                            }
-                        }
-                        Text(dates[start], format: .dateTime.month(.defaultDigits).day())
-                            .font(.caption2)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.75)
-                            .foregroundStyle(.secondary)
-                            .accessibilityHidden(true)
+    private func metricPicker(_ coverage: Coverage) -> some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: dynamicTypeSize.isAccessibilitySize ? 230 : 130), spacing: DS.Spacing.sm)], spacing: DS.Spacing.sm) {
+            ForEach(Coverage.Metric.allCases, id: \.self) { candidate in
+                Button {
+                    metric = candidate
+                } label: {
+                    VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                        Text(candidate.title).font(.subheadline.weight(.semibold))
+                        Text(coverage[candidate].summary)
+                            .font(.caption)
+                            .foregroundStyle(DS.Color.textSecondary)
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(DS.Spacing.sm)
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .background(candidate == metric ? candidate.tint.opacity(0.12) : .clear,
+                                in: RoundedRectangle(cornerRadius: DS.Radius.sm))
+                    .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(candidate == metric ? .isSelected : [])
+                .accessibilityIdentifier("wellness-record-coverage-metric-\(candidate.rawValue)")
             }
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: DS.Spacing.lg) { stripLegend }
-                VStack(alignment: .leading, spacing: DS.Spacing.xs) { stripLegend }
-            }
-            .font(.caption)
-            .foregroundStyle(.secondary)
-            .accessibilityHidden(true)
         }
-    }
-
-    private func dayMark(recorded: Bool) -> some View {
-        let shape = RoundedRectangle(cornerRadius: DS.Spacing.xxs)
-        return shape
-            .fill(recorded ? DS.Color.sleep : Color.clear)
-            .overlay { shape.strokeBorder(recorded ? Color.clear : Color.secondary.opacity(0.5)) }
-            .frame(height: DS.Spacing.lg)
-            .accessibilityElement()
     }
 
     @ViewBuilder
-    private var stripLegend: some View {
-        HStack(spacing: DS.Spacing.xs) {
-            dayMark(recorded: true).frame(width: DS.Spacing.sm)
-            Text("Has a record")
+    private func calendar(_ coverage: Coverage) -> some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            let currentDay = selectedDay ?? coverage.window.lastDay
+            Menu {
+                ForEach(coverage.window.days.indices.reversed(), id: \.self) { index in
+                    let day = coverage.window.days[index]
+                    let status = coverage.dayStatus(for: metric, on: day)
+                    Button {
+                        selectedDay = day
+                    } label: {
+                        Label {
+                            Text(day, format: .dateTime.month().day())
+                        } icon: {
+                            Image(systemName: status.icon)
+                        }
+                    }
+                    .accessibilityValue(Text(status.title))
+                    .accessibilityAddTraits((selectedDay ?? coverage.window.lastDay) == day ? .isSelected : [])
+                    .accessibilityIdentifier("wellness-record-coverage-day-\(index)")
+                }
+            } label: {
+                Label {
+                    VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                        Text(currentDay, format: .dateTime.month().day())
+                        Text(coverage.dayStatus(for: metric, on: currentDay).title).font(.subheadline)
+                    }
+                } icon: {
+                    Image(systemName: "calendar")
+                }
+                .frame(minHeight: 44)
+                .accessibilityHint(Text("Choose a day"))
+            }
+        } else {
+            ViewThatFits(in: .horizontal) {
+                dayGrid(coverage, columns: 7).frame(minWidth: 308)
+                dayGrid(coverage, columns: 4)
+            }
         }
-        HStack(spacing: DS.Spacing.xs) {
-            dayMark(recorded: false).frame(width: DS.Spacing.sm)
-            Text("No record")
+    }
+
+    private func dayGrid(_ coverage: Coverage, columns: Int) -> some View {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: columns), spacing: DS.Spacing.xxs) {
+            ForEach(coverage.window.days.indices, id: \.self) { index in
+                let day = coverage.window.days[index]
+                let status = coverage.dayStatus(for: metric, on: day)
+                let selected = (selectedDay ?? coverage.window.lastDay) == day
+                Button {
+                    selectedDay = day
+                } label: {
+                    VStack(spacing: DS.Spacing.xxs) {
+                        Text(day, format: index == 0 || coverage.window.calendar.component(.day, from: day) == 1
+                             ? .dateTime.month(.defaultDigits).day() : .dateTime.day())
+                            .font(.caption.monospacedDigit())
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.75)
+                        Image(systemName: status.icon)
+                            .font(.caption2)
+                            .foregroundStyle(status.hasRecord ? metric.tint : DS.Color.textSecondary)
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .background(selected ? metric.tint.opacity(0.16) : .clear,
+                                in: RoundedRectangle(cornerRadius: DS.Radius.sm))
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text(day, format: .dateTime.month().day()))
+                .accessibilityValue(Text(status.title))
+                .accessibilityAddTraits(selected ? .isSelected : [])
+                .accessibilityIdentifier("wellness-record-coverage-day-\(index)")
+            }
         }
+    }
+
+    private func legend(_ coverage: Coverage) -> some View {
+        let visible = Set(coverage.window.days.map { coverage.dayStatus(for: metric, on: $0) })
+        return LazyVGrid(columns: [GridItem(.adaptive(minimum: 130), alignment: .leading)], alignment: .leading, spacing: DS.Spacing.sm) {
+            ForEach(Coverage.DayStatus.allCases.filter { visible.contains($0) }, id: \.self) { status in
+                Label(status.title, systemImage: status.icon)
+                    .foregroundStyle(status.hasRecord ? metric.tint : DS.Color.textSecondary)
+            }
+        }
+        .font(.caption)
+        .accessibilityHidden(true)
+    }
+
+    private func selectedDayCard(_ day: Date, in coverage: Coverage) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+            Text(day, format: .dateTime.year().month(.abbreviated).day())
+                .font(.subheadline).foregroundStyle(DS.Color.textSecondary)
+            if let reading = coverage[metric].reading(on: day) {
+                Text(verbatim: metric.formatted(reading.value)).font(.headline)
+                if coverage.dayStatus(for: metric, on: day) == .recordedInPartialDay {
+                    Text("Part of this day is readable").font(.caption)
+                }
+                coverageDetailLink("View This Record", day: day, identifier: "wellness-record-coverage-selected-detail")
+            } else {
+                Text(coverage.dayStatus(for: metric, on: day).title)
+                    .font(.headline)
+            }
+            coverageDetailLink("View Record List", day: nil, identifier: "wellness-record-coverage-record-list")
+        }
+    }
+
+    private func coverageDetailLink(_ title: LocalizedStringKey, day: Date?, identifier: String) -> some View {
+        NavigationLink {
+            WellnessRecordCoverageDetail(metric: metric, requestedDay: day, selectedDay: $selectedDay, coverage: $coverage,
+                                         loadFailed: $loadFailed, retry: { Task { await load() } }, invalidate: invalidateCoverage)
+        } label: {
+            HStack {
+                Text(title).font(.subheadline.weight(.semibold))
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").font(.caption).accessibilityHidden(true)
+            }
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(metric.tint)
+        .accessibilityIdentifier(identifier)
     }
 
     private var retryButton: some View {
@@ -347,23 +443,23 @@ struct WellnessRecordCoverageView: View {
             .disabled(isLoading)
     }
 
-    private func observedDays(_ count: Int) -> some View {
-        Text(count, format: .number)
-            .font(DS.Typography.heroScore)
-            .monospacedDigit()
-            .accessibilityIdentifier("wellness-record-coverage-observed-days")
+    private var loadingRecords: some View {
+        let title: LocalizedStringKey = isDelayed ? "Checking records is taking longer" : "Loading records"
+        return ProgressView(title)
     }
 
-    private var dayLimit: some View {
-        Text("of 28 days")
-            .font(.subheadline)
-            .foregroundStyle(.secondary)
+    private func invalidateCoverage() {
+        coverageLoadID = UUID()
+        coverage = nil
+        isLoading = false
+        loadFailed = false
     }
 
     private func load() async {
         guard scenePhase == .active, !Task.isCancelled, !isLoading else { return }
         let id = UUID()
         coverageLoadID = id
+        isDelayed = false
         isLoading = true
         do {
             let loaded = try await loadCoverage()
@@ -371,12 +467,14 @@ struct WellnessRecordCoverageView: View {
             isLoading = false
             guard !Task.isCancelled else { return }
             coverage = loaded
+            if selectedDay.map(loaded.window.includes) != true { selectedDay = loaded.window.lastDay }
             loadFailed = false
         } catch {
             guard coverageLoadID == id else { return }
             isLoading = false
             guard !Task.isCancelled else { return }
-            loadFailed = coverage == nil
+            coverage = nil
+            loadFailed = true
         }
     }
 }
@@ -667,8 +765,6 @@ struct WellnessBodyAgeSummary: View {
     let placement: Placement
 
     @ScaledMetric(relativeTo: .largeTitle) private var numberSize = 42.0
-    @ScaledMetric(relativeTo: .caption) private var minimumInputWidth = 112.0
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: DS.Spacing.sm) {
@@ -694,35 +790,16 @@ struct WellnessBodyAgeSummary: View {
                     chronologicalAge
                 }
             }
-            if let result {
+            if placement == .detail, let result {
                 BodyAgeObservationWindow(result: result)
-                if placement == .entry && !dynamicTypeSize.isAccessibilitySize {
-                    ViewThatFits(in: .horizontal) {
-                        LazyVGrid(columns: [
-                            GridItem(.flexible(minimum: minimumInputWidth), alignment: .topLeading),
-                            GridItem(.flexible(minimum: minimumInputWidth), alignment: .topLeading)
-                        ], alignment: .leading) {
-                            inputs(result)
-                        }
-                        .frame(minWidth: 2 * minimumInputWidth + DS.Spacing.md)
-                        stackedInputs(result)
+                VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                    ForEach(WellnessBodyAgeExperiment.Metric.allCases, id: \.self) { metric in
+                        BodyAgeInputRow(result: result, metric: metric, compact: false)
                     }
-                } else {
-                    stackedInputs(result)
                 }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    private func stackedInputs(_ result: WellnessBodyAgeExperiment) -> some View {
-        VStack(alignment: .leading, spacing: DS.Spacing.sm) { inputs(result) }
-    }
-
-    private func inputs(_ result: WellnessBodyAgeExperiment) -> some View {
-        ForEach(WellnessBodyAgeExperiment.Metric.allCases, id: \.self) { metric in
-            BodyAgeInputRow(result: result, metric: metric, compact: placement == .entry)
-        }
     }
 
     @ViewBuilder private var estimate: some View {
@@ -783,74 +860,237 @@ struct WellnessBodyAgeSummary: View {
 }
 
 private struct WellnessRecordCoverageDetail: View {
-    let metric: WellnessRecordCoverage.Metric
-    @Binding var coverage: WellnessRecordCoverage?
-    let unavailable: Bool
+    typealias Coverage = WellnessRecordCoverage
+
+    let metric: Coverage.Metric
+    let requestedDay: Date?
+    @Binding var selectedDay: Date?
+    @Binding var coverage: Coverage?
+    @Binding var loadFailed: Bool
+    let retry: () -> Void
+    let invalidate: () -> Void
 
     var body: some View {
-        Group {
-            if let coverage {
-                records(history: coverage[metric], window: coverage.window)
-            } else if unavailable {
-                Text("Could not load")
-            } else {
-                ProgressView()
-            }
-        }
-        .accessibilityIdentifier("wellness-record-coverage-detail")
-        .background { DetailWaveBackground() }
-        .englishNavigationTitle("Record Details")
-        .navigationBarTitleDisplayMode(.inline)
-    }
-
-    private func records(history: WellnessRecordCoverage.History, window: WellnessRecordCoverage.Window) -> some View {
-        let readings = history.readings
-        return ScrollView {
+        ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.lg) {
-                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                    Text(metric.title).font(DS.Typography.sectionTitle)
-                    Text(verbatim: window.displayRange).font(.subheadline).foregroundStyle(.secondary)
-                }
-                StandardCard {
-                    VStack(alignment: .leading, spacing: DS.Spacing.md) {
-                        if readings.isEmpty {
-                            Text(history.summary)
-                        } else {
-                            ForEach(readings, id: \.day) { reading in
-                                if reading.day != readings.first?.day { Divider().accessibilityHidden(true) }
-                                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                                    Text(reading.day, format: .dateTime.year().month(.abbreviated).day())
-                                        .font(.subheadline)
-                                        .foregroundStyle(.secondary)
-                                        .accessibilityIdentifier("wellness-record-coverage-record-date")
-                                    Text(verbatim: metric.formatted(reading.value))
-                                        .font(.headline)
-                                    if reading.sources.isEmpty {
-                                        Text("Read from Apple Health")
-                                            .font(.subheadline)
-                                            .foregroundStyle(.secondary)
-                                    } else {
-                                        if metric == .rhr {
-                                            Text(reading.measuredAt, format: .dateTime.hour().minute())
-                                                .font(.subheadline)
-                                                .foregroundStyle(.secondary)
-                                        }
-                                        Text(ListFormatter.localizedString(byJoining: reading.sources))
-                                            .font(.subheadline)
-                                            .foregroundStyle(.secondary)
-                                            .accessibilityIdentifier("wellness-record-coverage-record-source")
-                                    }
+                if let coverage {
+                    heading(coverage)
+                    if let requestedDay, let reading = coverage[metric].reading(on: requestedDay) {
+                        StandardCard {
+                            VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                                recordSummary(reading, selected: true)
+                                sourceLink(for: reading.day) {
+                                    Label("Measurement sources", systemImage: "info.circle")
+                                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                                 }
-                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .accessibilityIdentifier("wellness-record-coverage-sources-link")
                             }
                         }
+                    } else if let selectedDay, coverage[metric].reading(on: selectedDay) == nil,
+                              !coverage[metric].isUnavailable {
+                        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                            Text(selectedDay, format: .dateTime.month().day())
+                            Text(coverage.dayStatus(for: metric, on: selectedDay).title)
+                                .foregroundStyle(DS.Color.textSecondary)
+                        }
+                        .font(.subheadline)
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    if coverage[metric].isUnavailable {
+                        WellnessCoverageLoadFailure(retry: retry)
+                    } else {
+                        recordList(coverage[metric])
+                    }
+                } else if loadFailed {
+                    WellnessCoverageLoadFailure(retry: retry)
+                } else {
+                    ProgressView("Loading records")
                 }
             }
             .padding(DS.Spacing.lg)
             .frame(maxWidth: 620)
             .frame(maxWidth: .infinity)
+        }
+        .accessibilityIdentifier("wellness-record-coverage-detail")
+        .background { DetailWaveBackground() }
+        .modifier(WellnessCoverageDestinationLifecycle(needsLoad: coverage == nil && !loadFailed,
+                                                       reload: retry, invalidate: invalidate))
+        .englishNavigationTitle("Record Details")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func heading(_ coverage: Coverage) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+            Text(metric.title).font(DS.Typography.sectionTitle)
+            Text(verbatim: coverage.window.displayRange)
+                .font(.subheadline)
+                .foregroundStyle(DS.Color.textSecondary)
+        }
+    }
+
+    private func recordList(_ history: Coverage.History) -> some View {
+        StandardCard {
+            VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                let readings = history.readings
+                if readings.isEmpty {
+                    Text(history.summary)
+                }
+                ForEach(readings, id: \.day) { reading in
+                    if reading.day != readings.first?.day { Divider().accessibilityHidden(true) }
+                    sourceLink(for: reading.day) {
+                        HStack {
+                            recordSummary(reading, selected: false)
+                            Spacer(minLength: 0)
+                            Image(systemName: "chevron.right").font(.caption).accessibilityHidden(true)
+                        }
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                    }
+                    .accessibilityAddTraits(selectedDay == reading.day ? .isSelected : [])
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    private func recordSummary(_ reading: Coverage.Reading, selected: Bool) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+            if selected { Text(metric.dateBasis).font(.caption).foregroundStyle(DS.Color.textSecondary) }
+            Text(reading.day, format: .dateTime.year().month(.abbreviated).day())
+                .font(.subheadline)
+                .foregroundStyle(DS.Color.textSecondary)
+                .accessibilityIdentifier("wellness-record-coverage-record-date")
+            Text(verbatim: metric.formatted(reading.value)).font(.headline)
+            metric.sourceLabel(for: reading)
+                .font(.subheadline)
+                .foregroundStyle(DS.Color.textSecondary)
+                .accessibilityIdentifier("wellness-record-coverage-record-source")
+        }
+    }
+
+    private func sourceLink<Label: View>(for day: Date, @ViewBuilder label: () -> Label) -> some View {
+        NavigationLink {
+            WellnessRecordCoverageSources(metric: metric, day: day, coverage: $coverage, loadFailed: $loadFailed,
+                                          retry: retry, invalidate: invalidate)
+                .onAppear { selectedDay = day }
+        } label: {
+            label()
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+private struct WellnessRecordCoverageSources: View {
+    let metric: WellnessRecordCoverage.Metric
+    let day: Date
+    @Binding var coverage: WellnessRecordCoverage?
+    @Binding var loadFailed: Bool
+    let retry: () -> Void
+    let invalidate: () -> Void
+
+    var body: some View {
+        Group {
+            if let coverage, let reading = coverage[metric].reading(on: day) {
+                if let evidence = reading.vitalDay, let vital = metric.vitalMetric {
+                    WellnessVitalSourceDetailsView(metric: vital, day: evidence, checkedAt: coverage.checkedAt,
+                                                   dateBasis: metric.dateBasis)
+                } else {
+                    sourceDetails(reading, checkedAt: coverage.checkedAt)
+                }
+            } else if loadFailed || coverage?[metric].isUnavailable == true {
+                WellnessCoverageLoadFailure(retry: retry)
+            } else if coverage == nil {
+                ProgressView("Loading records")
+            } else {
+                ContentUnavailableView("No readings yet", systemImage: "calendar")
+            }
+        }
+        .accessibilityIdentifier("wellness-record-coverage-sources")
+        .background { DetailWaveBackground() }
+        .modifier(WellnessCoverageDestinationLifecycle(needsLoad: coverage == nil && !loadFailed,
+                                                       reload: retry, invalidate: invalidate))
+        .englishNavigationTitle("Measurement Sources")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func sourceDetails(_ reading: WellnessRecordCoverage.Reading, checkedAt: Date?) -> some View {
+        ScrollView {
+            StandardCard {
+                VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                    Text(metric.title).font(.headline)
+                    Text(verbatim: metric.formatted(reading.value)).font(DS.Typography.sectionTitle)
+                    Text(metric.dateBasis).font(.caption).foregroundStyle(DS.Color.textSecondary)
+                    Text(reading.day, format: .dateTime.year().month(.abbreviated).day())
+                    if metric == .steps {
+                        Text("Midnight to midnight").font(.subheadline)
+                    } else if metric == .vo2max {
+                        Text("Measured at \(reading.measuredAt.formatted(date: .abbreviated, time: .shortened))")
+                    }
+                    metric.sourceLabel(for: reading)
+                    if let checkedAt {
+                        Text("Last checked \(checkedAt.formatted(date: .abbreviated, time: .shortened))")
+                            .font(.caption)
+                            .foregroundStyle(DS.Color.textSecondary)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .padding(DS.Spacing.lg)
+            .frame(maxWidth: 620)
+            .frame(maxWidth: .infinity)
+        }
+    }
+}
+
+private struct WellnessCoverageDestinationLifecycle: ViewModifier {
+    @Environment(\.scenePhase) private var scenePhase
+    let needsLoad: Bool
+    let reload: () -> Void
+    let invalidate: () -> Void
+
+    func body(content: Content) -> some View {
+        content
+            .task(id: scenePhase) {
+                if scenePhase == .active, needsLoad { reload() }
+            }
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .background { invalidate() }
+            }
+    }
+}
+
+private struct WellnessCoverageLoadFailure: View {
+    let retry: () -> Void
+
+    var body: some View {
+        ContentUnavailableView {
+            Label("Could not load", systemImage: "calendar")
+        } actions: {
+            Button("Try again", action: retry)
+        }
+    }
+}
+
+private extension WellnessRecordCoverage.DayStatus {
+    var hasRecord: Bool { self == .recorded || self == .recordedInPartialDay }
+
+    var title: LocalizedStringKey {
+        switch self {
+        case .recorded: "Has a record"
+        case .recordedInPartialDay: "Record in the readable part of the day"
+        case .empty: "No record"
+        case .outsideHistory: "Outside readable history"
+        case .partialDay: "Part of this day is readable"
+        case .unavailable: "Could not load"
+        }
+    }
+
+    var icon: String {
+        switch self {
+        case .recorded: "square.fill"
+        case .empty: "square"
+        case .outsideHistory: "xmark"
+        case .recordedInPartialDay, .partialDay: "square.lefthalf.filled"
+        case .unavailable: "exclamationmark"
         }
     }
 }
@@ -879,6 +1119,37 @@ private extension WellnessRecordCoverage.Metric {
         case .steps: "Steps"
         case .vo2max: "VO₂ max"
         }
+    }
+
+    var tint: Color {
+        switch self {
+        case .sleep: DS.Color.sleep
+        case .rhr: DS.Color.rhr
+        case .steps: DS.Color.steps
+        case .vo2max: DS.Color.fitness
+        }
+    }
+
+    var dateBasis: LocalizedStringKey {
+        switch self {
+        case .sleep: "Wake date"
+        case .steps: "Daily total date"
+        case .rhr, .vo2max: "Measurement date"
+        }
+    }
+
+    var vitalMetric: VitalSourceMetric? {
+        switch self {
+        case .sleep: .sleep
+        case .rhr: .rhr
+        case .steps, .vo2max: nil
+        }
+    }
+
+    func sourceLabel(for reading: WellnessRecordCoverage.Reading) -> Text {
+        if self == .steps { return Text("Apple Health Daily Total") }
+        if reading.sources.isEmpty { return Text("Source unavailable") }
+        return Text(verbatim: ListFormatter.localizedString(byJoining: reading.sources))
     }
 
     func formatted(_ value: Double) -> String {

@@ -20,10 +20,10 @@ final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
         element("wellness-record-coverage-metric-\(metric)")
     }
 
-    private func coverageLink() -> XCUIElement {
+    private func coverageLink(_ identifier: String) -> XCUIElement {
         navigateToWellness()
-        let link = element("wellness-record-coverage-link")
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-record-coverage-link", maxSwipes: 10))
+        let link = element(identifier)
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(identifier, maxSwipes: 10))
         XCTAssertTrue(link.isHittable)
         return link
     }
@@ -34,9 +34,28 @@ final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
     }
 
     private func openCoverage() {
-        let link = coverageLink()
-        VisualAudit.capture("H01 wellness record coverage entry")
+        let link = coverageLink("wellness-measurement-record-coverage-link")
+        VisualAudit.capture("H01 wellness measurement record coverage entry")
         enterCoverage(from: link)
+    }
+
+    private func day(_ index: Int) -> XCUIElement {
+        element("wellness-record-coverage-day-\(index)")
+    }
+
+    private func selectDay(_ index: Int) {
+        let identifier = "wellness-record-coverage-day-\(index)"
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(identifier, maxSwipes: 8))
+        day(index).tap()
+        XCTAssertTrue(day(index).isSelected, "Day \(index) should expose its selection to accessibility")
+    }
+
+    private func assertDayState(_ index: Int, contains state: String) {
+        let target = day(index)
+        XCTAssertTrue(target.waitForExistence(timeout: 10))
+        let value = target.value as? String ?? ""
+        XCTAssertTrue(value.localizedCaseInsensitiveContains(state),
+                      "Day \(index) should announce \(state), got \(value)")
     }
 
     private func launchBodyAgeFixture(_ scenario: String) {
@@ -113,9 +132,11 @@ final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
         assertRecordedRow("vo2max")
         VisualAudit.capture("H15 wellness record coverage forming")
 
-        let sleep = row("sleep")
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-record-coverage-metric-sleep", maxSwipes: 8))
-        sleep.tap()
+        row("sleep").tap()
+        selectDay(27)
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-record-coverage-selected-detail", maxSwipes: 8))
+        element("wellness-record-coverage-selected-detail").tap()
         XCTAssertTrue(element("wellness-record-coverage-detail").waitForExistence(timeout: 10))
         let source = element("wellness-record-coverage-record-source")
         XCTAssertTrue(source.waitForExistence(timeout: 10))
@@ -128,13 +149,51 @@ final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
                        "The latest completed seeded sleep record should show yesterday's absolute date")
         VisualAudit.capture("H16 wellness record coverage sleep detail")
 
+        let sourcesLink = element("wellness-record-coverage-sources-link")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-record-coverage-sources-link", maxSwipes: 8))
+        sourcesLink.tap()
+        XCTAssertTrue(element("wellness-record-coverage-sources").waitForExistence(timeout: 10))
+        VisualAudit.capture("H16 wellness record coverage sources")
+        goBack()
+        XCTAssertTrue(element("wellness-record-coverage-detail").waitForExistence(timeout: 8))
+
         goBack()
         XCTAssertTrue(element("wellness-record-coverage-scroll").waitForExistence(timeout: 8))
-        XCTAssertTrue(row("sleep").exists)
+        XCTAssertTrue(day(27).isSelected, "Returning from H16 should preserve the selected day")
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-record-coverage-metric-vo2max", maxSwipes: 8))
         row("vo2max").tap()
-        XCTAssertTrue(element("wellness-record-coverage-record-source").waitForExistence(timeout: 10))
-        XCTAssertTrue(element("wellness-record-coverage-record-source").label.contains("Apple Watch"))
+        XCTAssertTrue(day(27).isSelected, "Changing metric should preserve the selected day")
+        XCTAssertTrue(element("wellness-record-coverage-selected-detail").waitForExistence(timeout: 10))
+    }
+
+    func testLimitedHistoryDistinguishesExcludedPartialAndCompleteDays() {
+        var configuration = launchConfiguration
+        configuration.additionalEnvironment["DUNE_UI_VITAL_SOURCE"] = "coverage-limited"
+        launchApp(with: configuration)
+        openCoverage()
+
+        row("sleep").tap()
+        assertDayState(24, contains: "Outside readable history")
+        assertDayState(25, contains: "Part of this day is readable")
+        assertDayState(27, contains: "Has a record")
+        VisualAudit.capture("H15 wellness sleep history boundary")
+        selectDay(24)
+        XCTAssertFalse(element("wellness-record-coverage-selected-detail").exists)
+        XCTAssertTrue(element("wellness-record-coverage-record-list").waitForExistence(timeout: 5))
+        VisualAudit.capture("H15 wellness excluded day")
+        selectDay(25)
+        XCTAssertFalse(element("wellness-record-coverage-selected-detail").exists)
+        VisualAudit.capture("H15 wellness partial day")
+        element("wellness-record-coverage-record-list").tap()
+        XCTAssertTrue(element("wellness-record-coverage-detail").waitForExistence(timeout: 10))
+        VisualAudit.capture("H16 wellness record list from partial day")
+        goBack()
+        XCTAssertTrue(day(25).isSelected)
+
+        row("steps").tap()
+        assertDayState(25, contains: "Part of this day is readable")
+        assertDayState(26, contains: "Has a record")
+        VisualAudit.capture("H15 wellness steps history boundary")
     }
 
     func testPartialCoverageDistinguishesFailedAndAbsentMetrics() {
@@ -190,18 +249,21 @@ final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
 
     func testBodyAgeBetaShowsBothAgesInEntryAndDetail() {
         launchBodyAgeFixture("ready")
-        let link = coverageLink()
+        let link = coverageLink("wellness-record-coverage-link")
         revealBodyAgeCard(link)
         assertAgeLabel("wellness-body-age-entry-beta", contains: "Beta", within: link)
         assertAgeLabel("wellness-body-age-entry-estimate", contains: "39", within: link)
         assertAgeLabel("wellness-body-age-entry-estimate", contains: "Estimate", within: link)
         assertAgeLabel("wellness-body-age-entry-chronological", contains: "43", within: link)
+        XCTAssertFalse(element("wellness-body-age-evidence").exists,
+                       "H01 should keep the Beta entry compact; calculation evidence belongs in its detail")
         VisualAudit.capture("H01 wellness body age beta ready")
 
         enterCoverage(from: link)
         assertAgeLabel("wellness-body-age-detail-beta", contains: "Beta")
         assertAgeLabel("wellness-body-age-detail-estimate", contains: "39")
         assertAgeLabel("wellness-body-age-detail-chronological", contains: "43")
+        XCTAssertTrue(element("wellness-body-age-observation-window").waitForExistence(timeout: 5))
         VisualAudit.capture("H15 wellness body age beta ready")
         assertAgeLabel("wellness-body-age-factor-strength", contains: "1.4")
         checkBodyAgeMethod(sparse: false)
@@ -219,7 +281,7 @@ final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
 
     func testBodyAgeBetaShowsKnownAgeAndEvidenceWithoutAnEstimate() {
         launchBodyAgeFixture("sparse")
-        let link = coverageLink()
+        let link = coverageLink("wellness-record-coverage-link")
         revealBodyAgeCard(link)
         assertAgeLabel("wellness-body-age-entry-beta", contains: "Beta", within: link)
         assertAgeLabel("wellness-body-age-entry-chronological", contains: "43", within: link)
@@ -245,7 +307,7 @@ final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
 
     func testBodyAgePartialEvidenceIdentifiesLimitedHistoryAndFallbackMinutes() {
         launchBodyAgeFixture("partial")
-        let link = coverageLink()
+        let link = coverageLink("wellness-record-coverage-link")
         revealBodyAgeCard(link)
         assertAgeLabel("wellness-body-age-entry-estimate", contains: "Partial DUNE Estimate", within: link)
         VisualAudit.capture("H01 wellness body age beta partial")
@@ -272,7 +334,7 @@ final class WellnessRecordCoverageUITests: SeededUITestBaseCase {
 
     func testBodyAgeFailedReadRemainsDistinctFromMissingRecords() {
         launchBodyAgeFixture("failed")
-        let link = coverageLink()
+        let link = coverageLink("wellness-record-coverage-link")
         revealBodyAgeCard(link)
         assertAgeLabel("wellness-body-age-entry-pending", contains: "Could not check all records", within: link)
         VisualAudit.capture("H01 wellness body age beta failed")
