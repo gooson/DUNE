@@ -9,6 +9,8 @@ status: in-progress
 
 # DUNE 전체 디자인맵
 
+2026-12-16 [히어로 카드 이미지 공유 실제 화면](actual/hero-share-2026-12-15/index.html)을 추가했다. 오늘·활동·웰니스·라이프의 공유 진입과 S09 공통 미리보기를 합성 기록으로 캡처했다. 각 PNG의 기기, 테스트와 소스 커밋은 갤러리에서 확인한다.
+
 2026-12-13 [Today 에너지 잔량 실제 화면](actual/today-energy-bank-2026-12-13/index.html)을 추가했다. 합성 기록으로 검증한 iPhone 18 Pro, iPad Pro 13형(M5), iPhone Duo 펼침과 Duo 접힘 일부의 대상 화면을 포함한다. 잔량 예시는 Debug 전용이며 미추정 상태에서도 기록 시간축과 원본을 열 수 있다. [화면 배치](../layout-map/today-energy-bank.md)와 앱 캡처를 함께 확인할 수 있다.
 
 2026-12-13 [1.1.0 새 소식](actual/whats-new-1.1.0/index.html)에 iPhone·iPad·Duo 접힘과 펼침의 T11·S05·S06 실제 화면 14장을 등록했다. iPhone 최대 글씨에서 에너지 요약과 뒤로 가기를 확인했다. Duo는 공식 활성 디스플레이 조회와 해당 패널의 PNG를 확인했다.

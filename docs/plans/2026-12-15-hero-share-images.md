@@ -1,7 +1,7 @@
 ---
 topic: Hero card share images
 date: 2026-12-15
-status: approved
+status: implemented
 confidence: medium
 related_solutions:
   - docs/solutions/general/2026-03-08-share-image-renderer-proposed-size.md

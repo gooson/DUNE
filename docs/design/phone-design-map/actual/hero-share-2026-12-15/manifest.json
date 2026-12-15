@@ -1,0 +1,786 @@
+{
+  "fixture": "synthetic",
+  "language": "en-US",
+  "devices": [
+    {
+      "device": "iphone",
+      "name": "iPhone 18 Pro",
+      "captures": [
+        {
+          "screen": "T03",
+          "label": "오늘 · 컨디션",
+          "file": "iphone/today-condition-root.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "5cb499d7ac99a8affcf61c2e9d1ae64f608ec932cf9ff96d677ae897d96981c8"
+        },
+        {
+          "screen": "T03",
+          "label": "오늘 · 에너지 잔량",
+          "file": "iphone/today-energy-root.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "28e278e32987fb8047c136364d15be9deab419bf16b8e6a1200e8cabaae29908"
+        },
+        {
+          "screen": "T03",
+          "label": "오늘 · 에너지 잔량 계산 없음",
+          "file": "iphone/today-energy-unavailable.png",
+          "source_revision": "c06feaa27dfe0658ad7e7f0a1fde31e81286942d",
+          "test": "HeroShareUITests/testMissingEnergyHasNoShareEntry()",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "b4c1fb7ef95bbd3b25e8f8f69138a0a37bae51d35827a414571352ae225d7148"
+        },
+        {
+          "screen": "T21",
+          "label": "오늘 · 이전 날짜",
+          "file": "iphone/today-history-root.png",
+          "source_revision": "c06feaa27dfe0658ad7e7f0a1fde31e81286942d",
+          "test": "HeroShareUITests/testPastEnergySharesSelectedDate()",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "b7dcb3745869ac019a2049fc01ba0e2e841b1ed22012127a1cff59311856bddc"
+        },
+        {
+          "screen": "A01",
+          "label": "활동 · 운동 준비도",
+          "file": "iphone/activity-root.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "0f7e8766d6cc21080a6e42a283f0f84569f18ca1d479204767028d6796060f33"
+        },
+        {
+          "screen": "H01",
+          "label": "웰니스 · 점수",
+          "file": "iphone/wellness-root.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "2f5b092ccd0b7bbabee5a760acf2be61077e2d275450a5adb6fdab2ded9d138b"
+        },
+        {
+          "screen": "L01",
+          "label": "라이프 · 오늘의 습관",
+          "file": "iphone/life-root.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "0593b04a6f49b93ab15fc6dfffbc60f8d498d84f2eb1f9fb6e30477a661e5ce9"
+        },
+        {
+          "screen": "T03",
+          "label": "오늘 · 실제 추정 경로",
+          "file": "iphone/today-calculated-root.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testCalculatedEnergyPosterMatchesToday()",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "1ad463efedcf7a4a202efaf6ec328c6816c9a5fadc8167402b5369eb4da57c75"
+        },
+        {
+          "screen": "S09",
+          "label": "에너지 잔량 · 계산 결과 피드",
+          "file": "iphone/energy-calculated-preview.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testCalculatedEnergyPosterMatchesToday()",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "6ad6261c9b252e826c28d91f20dabec7b4101cbb4feb4cc8b99854b07d47175e"
+        },
+        {
+          "screen": "S09",
+          "label": "에너지 잔량 · 피드",
+          "file": "iphone/energy-preview.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "4992ed0de1b28d73b9ca80c940a1744c2fe9175efd08ded16ffd8a4aa5add09f"
+        },
+        {
+          "screen": "S09",
+          "label": "에너지 잔량 · 오션 다크 스토리",
+          "file": "iphone/energy-story-ocean-dark-date.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "d2a70ce929bb75367ed2473f14284fea683eac158bae26cfe5510255fcf27d9d"
+        },
+        {
+          "screen": "S09",
+          "label": "에너지 잔량 · 이전 날짜 포함",
+          "file": "iphone/energy-past-date.png",
+          "source_revision": "c06feaa27dfe0658ad7e7f0a1fde31e81286942d",
+          "test": "HeroShareUITests/testPastEnergySharesSelectedDate()",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "24c1718854d08a5f174bf92fb9a5eb8265fe182540e62dd7ca1c9ac67cc91cb5"
+        },
+        {
+          "screen": "S09",
+          "label": "컨디션 · 피드",
+          "file": "iphone/condition-preview.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "e01c61e11a73543fd7cd6469189fff04fca6efc88498972eeb7cd27b458e2039"
+        },
+        {
+          "screen": "S09",
+          "label": "운동 준비도 · 피드",
+          "file": "iphone/readiness-preview.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "d8553a89c92a68a09e8fc50caff959375f637b45eadbdb9b07e00250dbf02021"
+        },
+        {
+          "screen": "S09",
+          "label": "웰니스 · 피드",
+          "file": "iphone/wellness-preview.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "d2e5a5c57bb1f7748c75ec30e3af87403ebfee33dfd37abaa128fe7dd6fd7361"
+        },
+        {
+          "screen": "S09",
+          "label": "오늘의 습관 · 피드",
+          "file": "iphone/habits-preview.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "b9cea8466d4766a241af91499fce525476fad460d5d656440f0a7b3d1de94b43"
+        },
+        {
+          "screen": "S09",
+          "label": "시스템 공유 시트",
+          "file": "iphone/system-sheet.png",
+          "source_revision": "c06feaa27dfe0658ad7e7f0a1fde31e81286942d",
+          "test": "HeroShareUITests/testEnergyShareOpensSystemSheetAndCancels()",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "14608d36fa2511d546fd18c24d45585fc5f9a7bbf465e4ea6fb0648c8277e6ea"
+        }
+      ]
+    },
+    {
+      "device": "ipad",
+      "name": "iPad Pro 13형 (M5)",
+      "captures": [
+        {
+          "screen": "T03",
+          "label": "오늘 · 컨디션",
+          "file": "ipad/today-condition-root.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "2e0afc237d3364c5c0c152c16eb4f30287ecc71985aac66222e4ce49493526bd"
+        },
+        {
+          "screen": "T03",
+          "label": "오늘 · 에너지 잔량",
+          "file": "ipad/today-energy-root.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "c01bda13e77f2c4df20a7bf5c5229cc8e875839c9bfd475cf5086b83777eacca"
+        },
+        {
+          "screen": "T21",
+          "label": "오늘 · 이전 날짜",
+          "file": "ipad/today-history-root.png",
+          "source_revision": "c06feaa27dfe0658ad7e7f0a1fde31e81286942d",
+          "test": "HeroShareUITests/testPastEnergySharesSelectedDate()",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "0b1b96495b0a166f670eff58731b1afa96a242640ddd1c842420483eeca53745"
+        },
+        {
+          "screen": "A01",
+          "label": "활동 · 운동 준비도",
+          "file": "ipad/activity-root.png",
+          "source_revision": "c06feaa27dfe0658ad7e7f0a1fde31e81286942d",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "dde1a8bcde0e88835d5bd2f1fb2d49762655904a187613353bc73e935a9a21c5"
+        },
+        {
+          "screen": "H01",
+          "label": "웰니스 · 점수",
+          "file": "ipad/wellness-root.png",
+          "source_revision": "c06feaa27dfe0658ad7e7f0a1fde31e81286942d",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "d0da2ab432e1cd0ed07959fd4f237f643e71ea2d9bc2379a683f0f4334c7d4a4"
+        },
+        {
+          "screen": "L01",
+          "label": "라이프 · 오늘의 습관",
+          "file": "ipad/life-root.png",
+          "source_revision": "c06feaa27dfe0658ad7e7f0a1fde31e81286942d",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "ebc9e52140092140807e799ec9eed03acf716c337e3a8ccfc13a8c3a1464d99c"
+        },
+        {
+          "screen": "T03",
+          "label": "오늘 · 실제 추정 경로",
+          "file": "ipad/today-calculated-root.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testCalculatedEnergyPosterMatchesToday()",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "43412d8e55723d3cd96aba6c89b9fc4f22aaf3d572fa2463cd563d7592e479c4"
+        },
+        {
+          "screen": "S09",
+          "label": "에너지 잔량 · 계산 결과 피드",
+          "file": "ipad/energy-calculated-preview.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testCalculatedEnergyPosterMatchesToday()",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "7c42de42b22d0f4df84b2517cd01763fa143f514b0a10ed2b1c9f3a81283eb0e"
+        },
+        {
+          "screen": "S09",
+          "label": "에너지 잔량 · 피드",
+          "file": "ipad/energy-preview.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "79c58480e3dec3a6f67e9a886922d9d24da85faf9dc7c03317605da38465498a"
+        },
+        {
+          "screen": "S09",
+          "label": "에너지 잔량 · 오션 다크 스토리",
+          "file": "ipad/energy-story-ocean-dark-date.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "8fc247d6862865c7d27139e2c2f9a73ad04e8d35408563eb51dfdc8e34db3743"
+        },
+        {
+          "screen": "S09",
+          "label": "에너지 잔량 · 이전 날짜 포함",
+          "file": "ipad/energy-past-date.png",
+          "source_revision": "c06feaa27dfe0658ad7e7f0a1fde31e81286942d",
+          "test": "HeroShareUITests/testPastEnergySharesSelectedDate()",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "7dfa2980bb28c6de443a9dd23ca08311c5468eb1521ef6993f4e78d00ac43411"
+        },
+        {
+          "screen": "S09",
+          "label": "컨디션 · 피드",
+          "file": "ipad/condition-preview.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "14262dc6c5216f1b17e8f334901cb493bded44e47bb11570aa3eaf7d845ce7fb"
+        },
+        {
+          "screen": "S09",
+          "label": "운동 준비도 · 피드",
+          "file": "ipad/readiness-preview.png",
+          "source_revision": "c06feaa27dfe0658ad7e7f0a1fde31e81286942d",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "cdac595933385fbb45bd520ecd7a392e05f41e17ae1612fb39c0569a664eac2c"
+        },
+        {
+          "screen": "S09",
+          "label": "웰니스 · 피드",
+          "file": "ipad/wellness-preview.png",
+          "source_revision": "c06feaa27dfe0658ad7e7f0a1fde31e81286942d",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "a2650ea4c113594a204b16ad0ce3c7fea78b9b140027e853591b084d4e90e4f0"
+        },
+        {
+          "screen": "S09",
+          "label": "오늘의 습관 · 피드",
+          "file": "ipad/habits-preview.png",
+          "source_revision": "c06feaa27dfe0658ad7e7f0a1fde31e81286942d",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "c3d65ee2bf27b981572db88f48b640369a5eb9596320504230fb63f6c25b97f8"
+        },
+        {
+          "screen": "S09",
+          "label": "시스템 공유 시트",
+          "file": "ipad/system-sheet.png",
+          "source_revision": "c06feaa27dfe0658ad7e7f0a1fde31e81286942d",
+          "test": "HeroShareUITests/testEnergyShareOpensSystemSheetAndCancels()",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "009bbb3dc79686eb5f7f59b979402aea9e7ca1d657efedbf03eb72934f9dddb5"
+        }
+      ]
+    },
+    {
+      "device": "duo",
+      "name": "iPhone Duo 접힘",
+      "captures": [
+        {
+          "screen": "T03",
+          "label": "오늘 · 컨디션",
+          "file": "duo/today-condition-root.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "4160a114043ed74d1a351cf69aacd7dbae7c4db2828421833a6a8c4b973e5ce2"
+        },
+        {
+          "screen": "T03",
+          "label": "오늘 · 에너지 잔량",
+          "file": "duo/today-energy-root.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "3512a34231ffb79cbb1468cd274751948e94c36a0eae10b6dda9ab58c6a0ac3e"
+        },
+        {
+          "screen": "T21",
+          "label": "오늘 · 이전 날짜",
+          "file": "duo/today-history-root.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testPastEnergySharesSelectedDate()",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "8f50c318a2482ba6c450be891245a72016188a30a600aa2752d9a2b1830addfa"
+        },
+        {
+          "screen": "A01",
+          "label": "활동 · 운동 준비도",
+          "file": "duo/activity-root.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "e1001a9cbb76a866c6c76c0900f73c01682b23ae2dd9de0df976038bb57cf8d9"
+        },
+        {
+          "screen": "H01",
+          "label": "웰니스 · 점수",
+          "file": "duo/wellness-root.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "7b78a4a5b4b1519567d359c3d44b83ba4cfa7fe9089ca459c6aff0f79acbdf5a"
+        },
+        {
+          "screen": "L01",
+          "label": "라이프 · 오늘의 습관",
+          "file": "duo/life-root.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "49a38c19710d5cf2eb94052d09b59eaebcc38f7c31a688548f9dbf9b6c85f492"
+        },
+        {
+          "screen": "T03",
+          "label": "오늘 · 실제 추정 경로",
+          "file": "duo/today-calculated-root.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testCalculatedEnergyPosterMatchesToday()",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "f47189ba9bad4c3d518ef8d0b2797334af5afc0a729ee2a98b3a037d6558d0f2"
+        },
+        {
+          "screen": "S09",
+          "label": "에너지 잔량 · 계산 결과 피드",
+          "file": "duo/energy-calculated-preview.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testCalculatedEnergyPosterMatchesToday()",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "7db31e9bbf20d40ff4ce1b9b22d76a6a0617cc0c26a02a72f1164d9a27ff8cc8"
+        },
+        {
+          "screen": "S09",
+          "label": "에너지 잔량 · 피드",
+          "file": "duo/energy-preview.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "a8e96886c452fd1d7d354c9629af343f0d6d5571a24b1b2a6368e2c3511764c6"
+        },
+        {
+          "screen": "S09",
+          "label": "에너지 잔량 · 오션 다크 스토리",
+          "file": "duo/energy-story-ocean-dark-date.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "6f769939a76738449ecbff12c288f4a907c0c4945cd9d171bdde54cf56f71249"
+        },
+        {
+          "screen": "S09",
+          "label": "에너지 잔량 · 이전 날짜 포함",
+          "file": "duo/energy-past-date.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testPastEnergySharesSelectedDate()",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "00f83c8e028edd4129f46ddc1bdb2bcb7379b935a6d67b940357ad15047971b1"
+        },
+        {
+          "screen": "S09",
+          "label": "컨디션 · 피드",
+          "file": "duo/condition-preview.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "50533f06cfedcc5cb3876e00a23cd6eddc04008b8a281b8f2be1e17dde901b96"
+        },
+        {
+          "screen": "S09",
+          "label": "운동 준비도 · 피드",
+          "file": "duo/readiness-preview.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "3c78f10e86f1681ceac108ce2d07636f2cd6f25798bbe0895f4d1b9657bbdcd2"
+        },
+        {
+          "screen": "S09",
+          "label": "웰니스 · 피드",
+          "file": "duo/wellness-preview.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "4f2fe9705f819e639c908c51e7943553414661ba35a2b235637bff58ee452012"
+        },
+        {
+          "screen": "S09",
+          "label": "오늘의 습관 · 피드",
+          "file": "duo/habits-preview.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "44bdde48767774048b9c7083ece75e38d0126e2990ced2cb0a90f91961f42c3f"
+        }
+      ]
+    },
+    {
+      "device": "duo-open",
+      "name": "iPhone Duo 펼침",
+      "captures": [
+        {
+          "screen": "T03",
+          "label": "오늘 · 컨디션",
+          "file": "duo-open/today-condition-root.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "9d6afb437938de7eb00211ad5e9730183d9de4d9235652b51699fbec0d407b7e"
+        },
+        {
+          "screen": "T03",
+          "label": "오늘 · 에너지 잔량",
+          "file": "duo-open/today-energy-root.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "e67997d3a7f59455edd3b7814a351ac95355020b92ff561c281851823f19c59a"
+        },
+        {
+          "screen": "T21",
+          "label": "오늘 · 이전 날짜",
+          "file": "duo-open/today-history-root.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testPastEnergySharesSelectedDate()",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "229200de077ebd55a58a4437b20e97fca7f4829f8b1fe7277bbe583f4d4a1f8c"
+        },
+        {
+          "screen": "A01",
+          "label": "활동 · 운동 준비도",
+          "file": "duo-open/activity-root.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "0c78f0decbf2bee92b3025f8dfc721dd92fddbe5412d348a7e122f5db777488f"
+        },
+        {
+          "screen": "H01",
+          "label": "웰니스 · 점수",
+          "file": "duo-open/wellness-root.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "f0b76a47621501e5290938a5c38ba72c9610c2d73ecda284dc41da937aa2a099"
+        },
+        {
+          "screen": "L01",
+          "label": "라이프 · 오늘의 습관",
+          "file": "duo-open/life-root.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "a70f9398a6a9c0ed8353d0c04a8ea6ca1d9893a6ea57c255912f10d4a3b45084"
+        },
+        {
+          "screen": "T03",
+          "label": "오늘 · 실제 추정 경로",
+          "file": "duo-open/today-calculated-root.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testCalculatedEnergyPosterMatchesToday()",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "069a4275fc5f2b374f8ce0d4b6a5220ae1382cd4bf06802311a4dd587010ee94"
+        },
+        {
+          "screen": "S09",
+          "label": "에너지 잔량 · 계산 결과 피드",
+          "file": "duo-open/energy-calculated-preview.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testCalculatedEnergyPosterMatchesToday()",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "29a67d474b9d41b7cf7d2606e4cf42649c7a3925267e00b9bc573200f2004739"
+        },
+        {
+          "screen": "S09",
+          "label": "에너지 잔량 · 피드",
+          "file": "duo-open/energy-preview.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "dfac6728b24af82c958739cd8fa8397cd158509c0b9aa5e67d654b6f2879a1b9"
+        },
+        {
+          "screen": "S09",
+          "label": "에너지 잔량 · 오션 다크 스토리",
+          "file": "duo-open/energy-story-ocean-dark-date.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "849467bcbf3762284ee2e7d2a52336e61308faf9a32b7f600fbbc790ce676f7a"
+        },
+        {
+          "screen": "S09",
+          "label": "에너지 잔량 · 이전 날짜 포함",
+          "file": "duo-open/energy-past-date.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testPastEnergySharesSelectedDate()",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "a359eb6c0e7566a5b6576b2caf6d5e7d28a54f416e17c93f652a35d02b86e066"
+        },
+        {
+          "screen": "S09",
+          "label": "컨디션 · 피드",
+          "file": "duo-open/condition-preview.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "43a7f2961e979d527ef7dbbec585697ce22b2ba56da7987a8767be44183ea553"
+        },
+        {
+          "screen": "S09",
+          "label": "운동 준비도 · 피드",
+          "file": "duo-open/readiness-preview.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "5a86b576e76781b6b64404382c82a7ae6f92b093a65dca05c9cdf3058d3dc723"
+        },
+        {
+          "screen": "S09",
+          "label": "웰니스 · 피드",
+          "file": "duo-open/wellness-preview.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "fcdf39bc64ce1cbd91c8423821aa7303997d57b922f48ec39cba7a808320b3d0"
+        },
+        {
+          "screen": "S09",
+          "label": "오늘의 습관 · 피드",
+          "file": "duo-open/habits-preview.png",
+          "source_revision": "6bca67975b2f470a9749fe461c1c21c8ddfa962e",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "598bfab3cadebd7cd77f6d8d6f6fc97b6b755c11e513119073e1954d05af4778"
+        }
+      ]
+    }
+  ]
+}
