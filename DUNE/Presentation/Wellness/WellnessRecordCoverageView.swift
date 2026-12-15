@@ -78,18 +78,18 @@ struct WellnessRecordCoverageView: View {
         .background { DetailWaveBackground() }
         .englishNavigationTitle("Record Coverage")
         .navigationBarTitleDisplayMode(.inline)
-        .task {
-            if bodyAgeSession.result == nil, let bodyAgeResearch { await bodyAgeSession.refresh(bodyAgeResearch.load) }
+        .task(id: scenePhase) {
+            guard scenePhase == .active else { return }
+            if let bodyAgeResearch { await bodyAgeSession.resume(bodyAgeResearch) }
             if coverage == nil { await load() }
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .background {
+                bodyAgeSession.suspend()
                 coverageLoadID = UUID()
                 coverage = nil
                 isLoading = false
                 loadFailed = false
-            } else if phase == .active, coverage == nil {
-                Task { await load() }
             }
         }
         .onReceive(NotificationCenter.default.mainThreadPublisher(for: NearbyWorkoutCache.didChange)) { _ in
@@ -361,7 +361,7 @@ struct WellnessRecordCoverageView: View {
     }
 
     private func load() async {
-        guard scenePhase == .active, !isLoading else { return }
+        guard scenePhase == .active, !Task.isCancelled, !isLoading else { return }
         let id = UUID()
         coverageLoadID = id
         isLoading = true
@@ -571,11 +571,10 @@ private struct BodyAgeInputRow: View {
                 Text(metric.title).font(.footnote.weight(.medium))
                 if let factor {
                     Text("\(factor.count) days used").foregroundStyle(.secondary)
+                } else if let available {
+                    Text("\(available.count) days available").foregroundStyle(.secondary)
                 } else {
                     Text("Not included in this estimate").foregroundStyle(.secondary)
-                    if let available {
-                        Text("\(available.count) days available").foregroundStyle(.secondary)
-                    }
                 }
             }
             if read?.failed == true {
@@ -646,14 +645,13 @@ final class WellnessBodyAgeSession {
     }
 
     func refresh(_ load: @Sendable () async -> WellnessBodyAgeExperiment, resuming: Bool = false) async {
-        guard resuming || !isSuspended else { return }
+        guard !Task.isCancelled, resuming || !isSuspended else { return }
         let id = UUID()
         refreshID = id
         result = nil
         let latest = await load()
-        guard refreshID == id else { return }
+        guard !Task.isCancelled, refreshID == id else { return }
         if resuming { isSuspended = false }
-        guard !Task.isCancelled else { return }
         if latest.chronologicalAge != nil { manualAge = nil }
         result = latest
         if let manualAge { applyAge(manualAge) }

@@ -184,14 +184,15 @@ struct WellnessView: View {
             }
         }
         .task(id: refreshSignal) {
-            guard scenePhase == .active, let bodyAgeResearch else { return }
+            guard scenePhase == .active, let bodyAgeResearch, bodyAgeSession.result != nil else { return }
             await bodyAgeSession.refresh(bodyAgeResearch.load)
         }
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase == .background { bodyAgeSession.suspend() }
-            if newPhase == .active, let bodyAgeResearch {
-                Task { await bodyAgeSession.resume(bodyAgeResearch) }
-            }
+        }
+        .task(id: scenePhase) {
+            guard scenePhase == .active, let bodyAgeResearch else { return }
+            await bodyAgeSession.resume(bodyAgeResearch)
         }
         .onReceive(NotificationCenter.default.mainThreadPublisher(for: NearbyWorkoutCache.didChange)) { _ in
             guard viewModel.isMirroredReadOnlyMode, let bodyAgeResearch else { return }

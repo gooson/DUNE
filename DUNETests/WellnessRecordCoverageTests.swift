@@ -338,6 +338,38 @@ struct WellnessBodyAgeExperimentTests {
         #expect(session.result?.usedFactor(.restingHeartRate) == nil)
     }
 
+    @MainActor @Test func cancelledResumeStillRequiresFreshPermissionRead() async {
+        let session = WellnessBodyAgeSession()
+        let (started, markStarted) = AsyncStream<Void>.makeStream()
+        let (pending, release) = AsyncStream<Void>.makeStream()
+        session.suspend()
+        let resume = Task {
+            await session.resume(.init(
+                load: { .init(chronologicalAge: 40, days: []) },
+                requestBirthDateAccess: nil,
+                loadAfterPermissionChange: {
+                    var waiter = pending.makeAsyncIterator()
+                    markStarted.yield(())
+                    _ = await waiter.next()
+                    return .init(chronologicalAge: 41, days: [])
+                }
+            ))
+        }
+        var start = started.makeAsyncIterator()
+        _ = await start.next()
+        resume.cancel()
+        release.finish()
+        markStarted.finish()
+        await resume.value
+        #expect(session.result == nil)
+        await session.resume(.init(
+            load: { .init(chronologicalAge: 40, days: []) },
+            requestBirthDateAccess: nil,
+            loadAfterPermissionChange: { .init(chronologicalAge: 42, days: []) }
+        ))
+        #expect(session.result?.chronologicalAge == 42)
+    }
+
     @Test func calculatesAgeOnlyFromValidBirthDates() throws {
         let zone = try #require(TimeZone(identifier: "Asia/Seoul"))
         var calendar = Calendar(identifier: .gregorian)
