@@ -11,6 +11,10 @@ enum WatchWorkoutSurfaceAccessibility {
         "watch-home-card-\(cardID)"
     }
 
+    static func homeStart(_ cardID: String) -> String {
+        "watch-home-start-\(cardID)"
+    }
+
     static let quickStartScreen = "watch-quickstart-screen"
     static let quickStartList = "watch-quickstart-list"
     static let quickStartEmpty = "watch-quickstart-empty"

@@ -1,4 +1,5 @@
 import Foundation
+import SwiftData
 
 /// Use the same current metadata for preview and the actual session, including legacy templates.
 func resolvedWatchEntry(_ entry: TemplateEntry, exercise: WatchExerciseInfo?) -> TemplateEntry {
@@ -7,6 +8,73 @@ func resolvedWatchEntry(_ entry: TemplateEntry, exercise: WatchExerciseInfo?) ->
     resolved.cardioSecondaryUnitRaw = exercise?.cardioSecondaryUnit ?? entry.cardioSecondaryUnitRaw
     resolved.equipment = exercise?.equipment ?? entry.equipment
     return resolved
+}
+
+/// Resolves the same single-exercise cardio setup for the preview and the home Start button.
+struct WatchCardioStartConfiguration {
+    let activityType: WorkoutActivityType
+    let secondaryUnit: CardioSecondaryUnit?
+
+    var supportsOutdoor: Bool {
+        secondaryUnit?.usesDistanceField == true && secondaryUnit?.isIndoorOnly != true
+    }
+
+    init?(entries: [TemplateEntry], exercise: WatchExerciseInfo?) {
+        guard entries.count == 1, let first = entries.first else { return nil }
+        let entry = resolvedWatchEntry(first, exercise: exercise)
+        guard let activityType = WorkoutActivityType.resolveCardioActivity(
+            from: entry.exerciseDefinitionID,
+            name: entry.exerciseName,
+            inputTypeRaw: entry.inputTypeRaw
+        ) else { return nil }
+
+        self.activityType = activityType
+        secondaryUnit = entry.cardioSecondaryUnitRaw.flatMap(CardioSecondaryUnit.init(rawValue:))
+            ?? Self.fallbackSecondaryUnit(for: activityType)
+    }
+
+    private static func fallbackSecondaryUnit(for activityType: WorkoutActivityType) -> CardioSecondaryUnit? {
+        switch activityType {
+        case .swimming, .rowing:
+            return .meters
+        case .stairClimbing, .stairStepper:
+            return .floors
+        case .jumpRope:
+            return .count
+        case .elliptical, .stepTraining, .mixedCardio, .crossTraining, .highIntensityIntervalTraining:
+            return .timeOnly
+        default:
+            return activityType.isDistanceBased ? .km : nil
+        }
+    }
+}
+
+func lastWatchStairClimberLevel(in context: ModelContext) throws -> Int? {
+    // Watch saves the activity ID; imported library records can carry the exercise definition ID.
+    let watchID = WorkoutActivityType.stairClimbing.rawValue
+    let libraryID = "stair-climber"
+    let definitionIDs: [String?] = [watchID, libraryID]
+    let legacyNames = [watchID, libraryID, WorkoutActivityType.stairClimbing.typeName]
+    let matchesStairClimber = #Predicate<ExerciseRecord> { record in
+        record.cardioMachineLevelChangesData != nil &&
+        (definitionIDs.contains(record.exerciseDefinitionID) ||
+         (record.exerciseDefinitionID == nil && legacyNames.contains(record.exerciseType)))
+    }
+    var descriptor = FetchDescriptor(
+        predicate: matchesStairClimber,
+        sortBy: [SortDescriptor(\.date, order: .reverse), SortDescriptor(\.createdAt, order: .reverse)]
+    )
+    descriptor.includePendingChanges = false
+    let pageSize = 8
+    descriptor.fetchLimit = pageSize
+    while true {
+        let records = try context.fetch(descriptor)
+        for record in records {
+            if let level = record.cardioMachineLevelChanges.last?.level { return level }
+        }
+        guard records.count == pageSize else { return nil }
+        descriptor.fetchOffset = (descriptor.fetchOffset ?? 0) + pageSize
+    }
 }
 
 // MARK: - Shared Exercise Helpers
