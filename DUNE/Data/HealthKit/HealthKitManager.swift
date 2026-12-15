@@ -278,6 +278,15 @@ actor HealthKitManager: HealthKitManaging {
         return try await store.earliestAuthorizedSampleDate(for: [type])[type]
     }
 
+    func wellnessCoverageReadBoundaries() async throws -> [WellnessRecordCoverage.Metric: Date] {
+        let types: [WellnessRecordCoverage.Metric: HKSampleType] = [
+            .sleep: HKCategoryType(.sleepAnalysis), .rhr: HKQuantityType(.restingHeartRate),
+            .steps: HKQuantityType(.stepCount), .vo2max: HKQuantityType(.vo2Max)
+        ]
+        let dates = try await store.earliestAuthorizedSampleDate(for: Set(types.values.map { $0 as HKObjectType }))
+        return types.reduce(into: [:]) { result, pair in result[pair.key] = dates[pair.value] }
+    }
+
     func pointSampleQueryStart(for type: HKObjectType, intendedStart: Date) -> Date {
         accessWindow.pointSampleQueryStart(for: type.identifier, intendedStart: intendedStart)
     }

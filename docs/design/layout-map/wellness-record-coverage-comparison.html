@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUNE 웰니스 · 기록 범위와 출처 전후 비교</title>
+<style>
+:root {
+  color-scheme: light;
+  --background: #ece5d9; --surface: #faf5ec; --text: #282018;
+  --secondary: #605346; --line: #d8c9b5; --accent: #784a1e;
+  --tint: #eee0cc; --after: #675294; --after-tint: #eee6f5;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--background); color: var(--text);
+  font: 1rem/1.5 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  word-break: keep-all;
+}
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { line-height: 1.2; text-wrap: pretty; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+button { color: inherit; font: inherit; cursor: pointer; }
+main { max-width: 1056px; margin: 0 auto; padding: 34px 22px 42px; }
+.heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 20px; }
+.brand { color: var(--accent); font-size: .79rem; font-weight: 760; letter-spacing: .12em; }
+h1 { margin: 6px 0; font-size: clamp(1.7rem, 4vw, 2.65rem); letter-spacing: -.045em; }
+.links { line-height: 1.8; font-size: .87rem; font-weight: 650; }
+.links a + a { margin-left: 12px; }
+.context { margin-top: 6px; font-size: .87rem; color: var(--secondary); }
+.tabs {
+  display: flex; flex-wrap: wrap; gap: 6px; margin: 20px 0 10px; padding: 4px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+}
+.tabs button {
+  flex: 1 1 0; min-height: 44px; min-width: 0; padding: 4px 6px;
+  border: 1px solid transparent; border-radius: 8px; background: transparent;
+  color: var(--secondary); font-size: .92rem; font-weight: 720;
+}
+.tabs [aria-pressed="true"] { color: var(--accent); background: var(--tint); border-color: var(--line); }
+.scene h2 { margin: 16px 0 12px; font-size: 1.25rem; letter-spacing: -.025em; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; align-items: start; }
+.comparison-column { display: grid; gap: 12px; min-width: 0; }
+.side {
+  min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 18px;
+  background: var(--surface);
+}
+.side-after { border-color: #cbbddc; }
+.caption { display: grid; gap: 5px; max-width: 422px; margin-inline: auto; }
+.caption p { font-size: .88rem; color: var(--secondary); }
+.caption .stage { color: var(--accent); font-size: .77rem; font-weight: 750; }
+.side-after .caption .stage { color: var(--after); }
+.caption h3 { font-size: 1.05rem; }
+.panel-img {
+  width: 100%; max-width: 422px; margin: 11px auto 0; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 11px; background: #f7efe1;
+}
+.side-after .panel-img { border-color: #d4c7de; }
+.panel-img img { display: block; width: 100%; height: auto; }
+.clip { aspect-ratio: var(--ratio); }
+.clip img { margin-top: var(--offset); }
+.note { max-width: 422px; margin: 9px auto 0; font-size: .79rem; color: var(--secondary); }
+.date-guide { border-radius: 14px; border: 1px solid var(--line); padding: 14px; }
+.date-guide h3 { max-width: 422px; margin-inline: auto; font-size: 1rem; }
+.date-guide dl { display: grid; max-width: 422px; margin: 10px auto 0; }
+.date-guide dl div { display: grid; grid-template-columns: 6em minmax(0,1fr); gap: 8px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--line); }
+.date-guide dt { color: var(--after); font-weight: 720; }
+.date-guide dd { margin: 0; color: var(--secondary); font-size: .86rem; }
+@media (min-width: 740px) {
+  .caption { min-height: 94px; align-content: start; }
+}
+@media (max-width: 739px) {
+  main { max-width: 540px; padding: 17px 12px 26px; }
+  .pair { grid-template-columns: 1fr; }
+  .tabs { margin-top: 12px; }
+  .tabs button { font-size: .82rem; }
+  .side { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="heading">
+      <div><p class="brand">DUNE · 웰니스</p><h1>기록 범위와 출처, 전후 비교</h1></div>
+      <p class="links"><a href="../phone-design-map/actual/wellness-coverage-provenance-2026-12-16/index.html">실제 앱 전후 화면</a><a href="wellness-record-coverage-proposal.html">직접 조작해 보기</a><a href="wellness-record-coverage-proposal.md">화면 계약</a></p>
+    </div>
+    <p class="context">웰니스 진입 화면은 같은 예시로 비교합니다. 기록 범위와 상세의 기존 화면은 앱 캡처를 사용해 날짜와 수치가 다를 수 있습니다.</p>
+  </header>
+
+  <nav class="tabs" aria-label="비교할 화면">
+    <button type="button" id="home-control" data-scene="home" aria-controls="home" aria-pressed="true">웰니스 진입</button>
+    <button type="button" id="coverage-control" data-scene="coverage" aria-controls="coverage" aria-pressed="false">28일 기록 범위</button>
+    <button type="button" id="detail-control" data-scene="detail" aria-controls="detail" aria-pressed="false">날짜별 측정 내역</button>
+    <button type="button" id="source-control" data-scene="source" aria-controls="source" aria-pressed="false">측정 출처</button>
+  </nav>
+
+  <section class="scene" id="home" aria-labelledby="home-title">
+    <h2 id="home-title">측정 기록에서 28일 기록 범위 바로 열기</h2>
+    <div class="pair">
+      <figure class="side">
+        <figcaption class="caption">
+          <p class="stage">기존 · H01 배치 재현</p>
+          <h3>신체 나이 Beta 카드에서 진입</h3>
+          <p>신체 나이 카드에 계산 기간과 사용 지표까지 표시합니다.</p>
+        </figcaption>
+        <div class="panel-img"><img src="assets/wellness-coverage-comparison/home-before.png" alt="기존 웰니스의 신체 나이 Beta 카드. 추정 나이와 만 나이 아래에 계산 기간과 네 지표가 표시됨."></div>
+        <p class="note"><a href="../phone-design-map/actual/wellness-body-age-evidence-2026-12-16/iPhone-h01-ready.png">기준 iPhone 실제 화면</a></p>
+      </figure>
+      <figure class="side side-after">
+        <figcaption class="caption">
+          <p class="stage">개선 · H01 브라우저 시안</p>
+          <h3>측정 기록에 ‘28일 기록 범위’ 추가</h3>
+          <p>측정 기록 아래 한 줄에서 날짜별 기록을 엽니다. 신체 나이 카드에는 추정 나이와 만 나이를 표시합니다.</p>
+        </figcaption>
+        <div class="panel-img"><img src="assets/wellness-coverage-comparison/home-after.png" alt="개선 웰니스 배치. 측정 기록에 28일 기록 범위 행이 있고, 신체 나이 Beta 카드에는 DUNE 추정 39세와 만 나이 43세가 표시됨."></div>
+        <p class="note"><a href="wellness-record-coverage-proposal.html">새 입구 직접 눌러 보기</a></p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="scene" id="coverage" aria-labelledby="coverage-title" hidden>
+    <h2 id="coverage-title">기록이 비어 있는 이유를 날짜마다 확인</h2>
+    <div class="pair">
+      <div class="comparison-column">
+        <figure class="side">
+          <figcaption class="caption">
+            <p class="stage">기존 · H15 실제 앱</p>
+            <h3>수면 기록일 수와 28일 분포</h3>
+            <p>수면 기록이 들어온 날을 요약합니다. 지표별 내역은 아래 목록에서 엽니다.</p>
+          </figcaption>
+          <div class="panel-img clip" style="--ratio: 1320 / 720; --offset: -141.6%;">
+            <img src="../phone-design-map/actual/wellness-body-age-evidence-2026-12-16/iPhone-h15-ready.png" alt="신체 나이 카드 아래 수면 기록 범위. 28일 중 3일에만 보라색 표시가 있음.">
+          </div>
+          <p class="note">12월 16일 iPhone 캡처 · 신체 나이 아래 <a href="../phone-design-map/actual/wellness-body-age-evidence-2026-12-16/iPhone-h15-ready.png">전체 화면</a></p>
+        </figure>
+        <aside class="date-guide" aria-label="개선안의 날짜 예시">
+          <h3>기존 빈 칸을 개선안의 예시로 읽어 보면</h3>
+          <dl>
+            <div><dt>× 12월 4일</dt><dd>이력 시작일 전이라 조회 범위 밖</dd></div>
+            <div><dt>◩ 12월 5일</dt><dd>정오 이전 이력을 확인할 수 없어 수면 합계 보류</dd></div>
+            <div><dt>□ 12월 14일</dt><dd>조회한 범위 안에서 수면 기록 없음</dd></div>
+          </dl>
+        </aside>
+      </div>
+      <figure class="side side-after">
+        <figcaption class="caption">
+          <p class="stage">개선 · H15 브라우저 시안</p>
+          <h3>지표별 조회 범위와 선택 날짜</h3>
+          <p>요청한 28일과 확인된 범위를 따로 표시합니다. 날짜를 눌러 빈 날과 이력 제한을 구분합니다.</p>
+        </figcaption>
+        <div class="panel-img"><img src="assets/wellness-coverage-comparison/coverage.png" alt="네 지표 선택과 28개 날짜. 사선 교차 표시는 12월 5일 경계 이전, 빈 사각형은 조회 후 기록 없음. 12월 15일이 선택됨."></div>
+        <p class="note">수면 예시 · 12월 5일 12:00부터 조회 가능 · 8일에 기록</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="scene" id="detail" aria-labelledby="detail-title" hidden>
+    <h2 id="detail-title">선택한 날의 기록을 먼저 확인</h2>
+    <div class="pair">
+      <figure class="side">
+        <figcaption class="caption">
+          <p class="stage">기존 · H16 실제 앱</p>
+          <h3>지표별 기록을 날짜순으로 탐색</h3>
+          <p>측정일, 값, 기기와 앱을 각 행에서 읽을 수 있습니다.</p>
+        </figcaption>
+        <div class="panel-img clip" style="--ratio: 1206 / 1290; --offset: -11.6%;">
+          <img src="../phone-design-map/actual/wellness-record-coverage-2026-12-12/iPhone-h16-sleep-detail.png" alt="기존 수면 측정 내역. 12월 11일, 9일, 7일의 수면 시간과 Apple Watch 및 Apple Health가 같은 형식으로 표시됨.">
+        </div>
+        <p class="note">12월 12일 iPhone 캡처 · <a href="../phone-design-map/actual/wellness-record-coverage-2026-12-12/iPhone-h16-sleep-detail.png">전체 화면</a></p>
+      </figure>
+      <figure class="side side-after">
+        <figcaption class="caption">
+          <p class="stage">개선 · H16 브라우저 시안</p>
+          <h3>선택한 날짜의 값과 출처를 먼저 표시</h3>
+          <p>12월 12일을 선택한 상태로 엽니다. 전체 기록 목록에서는 날짜와 출처를 계속 훑을 수 있습니다.</p>
+        </figcaption>
+        <div class="panel-img"><img src="assets/wellness-coverage-comparison/detail.png" alt="윗 카드에 선택한 12월 12일 수면값, Apple Watch와 Apple 건강, 측정 출처 버튼이 있음. 아래 목록은 최신순."></div>
+        <p class="note">점수와 날짜·집계가 일치하지 않으면 지표 기록 목록으로 연결</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="scene" id="source" aria-labelledby="source-title" hidden>
+    <h2 id="source-title">측정, 기록 수신, 마지막 조회 시각을 따로 표시</h2>
+    <div class="pair">
+      <figure class="side">
+        <figcaption class="caption">
+          <p class="stage">기존 · 바이탈 출처 실제 앱</p>
+          <h3>채택된 기록과 겹친 기록</h3>
+          <p>기존 바이탈 상세에서 수면 구간, 기기·앱, 확인 가능한 수신 시각을 봅니다.</p>
+        </figcaption>
+        <div class="panel-img clip" style="--ratio: 1206 / 1450; --offset: -11.6%;">
+          <img src="../phone-design-map/actual/wellness-vital-source-2026-12-05/iphone/H01-vital-source-sleep-current-sources.png" alt="기존 바이탈 측정 출처. 12월 5일 채택 기록과 겹친 기록을 나누고 수신 시각을 표시함.">
+        </div>
+        <p class="note">12월 5일 iPhone 캡처 · H01 바이탈 경로의 <a href="../phone-design-map/actual/wellness-vital-source-2026-12-05/iphone/H01-vital-source-sleep-current-sources.png">전체 화면</a></p>
+      </figure>
+      <figure class="side side-after">
+        <figcaption class="caption">
+          <p class="stage">개선 · H16에서 이어지는 출처 시안</p>
+          <h3>선택 날짜를 이어받아 시간의 의미를 구분</h3>
+          <p>기상일과 전날부터 이어진 수면 구간을 따로 읽고, 기록이 들어온 시각과 앱이 조회한 시각을 확인합니다.</p>
+        </figcaption>
+        <div class="panel-img"><img src="assets/wellness-coverage-comparison/source.png" alt="12월 15일 기상일, 전날 밤부터의 수면 구간, 기록 수신 시각과 마지막 조회 성공 시각이 각각 표시됨. 아래에는 겹친 기록."></div>
+        <p class="note">뒤로 가면 H16과 H15의 선택 날짜와 지표를 유지</p>
+      </figure>
+    </div>
+  </section>
+</main>
+<script>
+"use strict";
+const sceneButtons = [...document.querySelectorAll("[data-scene]")];
+
+function selectScene(id) {
+  const selected = sceneButtons.some(button => button.dataset.scene === id) ? id : "home";
+  for (const button of sceneButtons) {
+    const active = button.dataset.scene === selected;
+    button.setAttribute("aria-pressed", String(active));
+    document.getElementById(button.dataset.scene).hidden = !active;
+  }
+}
+
+for (const button of sceneButtons) {
+  button.addEventListener("click", () => {
+    const id = button.dataset.scene;
+    history.replaceState(null, "", "#" + id);
+    selectScene(id);
+  });
+}
+window.addEventListener("hashchange", () => selectScene(location.hash.slice(1)));
+selectScene(location.hash.slice(1));
+</script>
+</body>
+</html>

@@ -5,6 +5,57 @@ import Testing
 
 @Suite("Wellness record coverage")
 struct WellnessRecordCoverageTests {
+    @Test("A partial boundary keeps point readings and withholds incomplete daily totals")
+    func limitedHistorySeparatesUnknownPartialEmptyAndRecordedDays() throws {
+        let window = WellnessRecordCoverage.Window(now: .now)
+        let boundaryDay = try #require(window.days.dropLast(2).last)
+        let boundary = try #require(window.calendar.date(bySettingHour: 12, minute: 0, second: 0, of: boundaryDay))
+        let point = WellnessRecordCoverage.Reading(day: boundaryDay, measuredAt: boundary, value: 61, sources: ["Watch"])
+        let steps = WellnessRecordCoverage.Reading(day: boundaryDay, measuredAt: boundaryDay, value: 4200, sources: [])
+        let result = WellnessRecordCoverage(window: window, histories: [
+            .rhr: .init(readings: [point], window: window),
+            .steps: .init(readings: [steps], window: window),
+            .sleep: .unavailable,
+            .vo2max: .records([:])
+        ], limitedStarts: [.rhr: boundary, .steps: boundary])
+
+        #expect(result.dayStatus(for: .rhr, on: window.start) == .outsideHistory)
+        #expect(result.dayStatus(for: .rhr, on: boundaryDay) == .recordedInPartialDay)
+        #expect(result[.rhr].reading(on: boundaryDay)?.measuredAt == boundary)
+        #expect(result.dayStatus(for: .steps, on: boundaryDay) == .partialDay)
+        #expect(result[.steps].reading(on: boundaryDay) == nil)
+        #expect(result.dayStatus(for: .steps, on: window.lastDay) == .empty)
+        #expect(result.dayStatus(for: .sleep, on: window.lastDay) == .unavailable)
+        #expect(result.dayStatus(for: .vo2max, on: window.start) == .empty)
+    }
+
+    @Test("Sleep retains exact provenance only for a complete night, even across midnight")
+    func sleepProvenanceRespectsBoundaryAndWakeDate() throws {
+        let window = WellnessRecordCoverage.Window(now: .now)
+        let boundaryDay = try #require(window.days.dropLast(2).last)
+        let partialDay = try #require(window.days.dropLast().last)
+        let boundary = try #require(window.calendar.date(bySettingHour: 23, minute: 0, second: 0, of: boundaryDay))
+        let completeStart = try #require(window.calendar.date(bySettingHour: 23, minute: 0, second: 0, of: partialDay))
+        func reading(day: Date, start: Date) throws -> WellnessRecordCoverage.Reading {
+            let end = try #require(window.calendar.date(bySettingHour: 6, minute: 0, second: 0, of: day))
+            let record = VitalSourceRecord(source: "Apple Health", device: "Watch", value: 420,
+                                           start: start, end: end, receivedAt: nil)
+            let source = VitalSourceDay(day: day, value: 420, measuredAt: end, adopted: [record], overlaps: [])
+            return .init(day: day, measuredAt: end, value: 420, sources: ["Watch"], vitalDay: source)
+        }
+        let firstVisibleStage = try #require(window.calendar.date(byAdding: .minute, value: 30, to: boundary))
+        let incomplete = try reading(day: partialDay, start: firstVisibleStage)
+        let complete = try reading(day: window.lastDay, start: completeStart)
+        let clippedDays = WellnessRecordCoverageLoader.sleepDaysCrossingBoundary(boundary, in: window)
+        let result = WellnessRecordCoverage(window: window, histories: [
+            .sleep: .init(readings: [incomplete, complete], window: window)
+        ], limitedStarts: [.sleep: boundary], incompleteSleepDays: clippedDays)
+
+        #expect(result.dayStatus(for: .sleep, on: partialDay) == .partialDay)
+        #expect(result[.sleep].reading(on: partialDay) == nil)
+        #expect(result[.sleep].reading(on: window.lastDay)?.vitalDay?.adopted.first?.start == completeStart)
+    }
+
     private var calendar: Calendar {
         var value = Calendar(identifier: .gregorian)
         value.timeZone = TimeZone(identifier: "America/Los_Angeles")!
@@ -29,7 +80,7 @@ struct WellnessRecordCoverageTests {
         let older = try #require(calendar.date(byAdding: .day, value: -1, to: window.start))
         let readings: [WellnessRecordCoverage.Reading] = [
             .init(day: window.start, measuredAt: window.start, value: 56, sources: ["Older source"]),
-            .init(day: window.start, measuredAt: window.start.addingTimeInterval(60), value: 53, sources: ["Newer source"]),
+            .init(day: window.start.addingTimeInterval(60), measuredAt: window.start.addingTimeInterval(60), value: 53, sources: ["Newer source"]),
             .init(day: window.lastDay, measuredAt: window.lastDay, value: .infinity, sources: []),
             .init(day: older, measuredAt: older, value: 52, sources: []),
             .init(day: window.end, measuredAt: window.end, value: 51, sources: []),
@@ -38,6 +89,8 @@ struct WellnessRecordCoverageTests {
         let history = WellnessRecordCoverage.History(readings: readings, window: window)
         #expect(history.readings.map(\.value) == [53])
         #expect(history.readings.flatMap(\.sources) == ["Newer source"])
+        #expect(history.readings.first?.day == window.start)
+        #expect(history.readings.first?.measuredAt == window.start.addingTimeInterval(60))
         #expect(history.hasReading(on: window.start))
         #expect(!history.hasReading(on: window.lastDay))
     }

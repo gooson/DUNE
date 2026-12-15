@@ -22,7 +22,7 @@ final class WellnessFirstLaunchSmokeTests: XCTestCase {
         app.navigateToTab("Wellness")
 
         XCTAssertTrue(app.navigationBars["Wellness"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.buttons["wellness-record-coverage-link"].firstMatch.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["wellness-measurement-record-coverage-link"].firstMatch.waitForExistence(timeout: 10))
         XCTAssertEqual(app.state, .runningForeground)
 
         let screenshot = XCTAttachment(screenshot: app.screenshot())

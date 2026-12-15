@@ -10,6 +10,7 @@ struct WellnessRecordCoverage: Sendable {
         let measuredAt: Date
         let value: Double
         let sources: [String]
+        var vitalDay: VitalSourceDay? = nil
     }
 
     struct Window: Sendable {
@@ -30,6 +31,12 @@ struct WellnessRecordCoverage: Sendable {
         }
 
         func includes(_ date: Date) -> Bool { date >= start && date < end }
+
+        func firstCompleteDay(from boundary: Date?) -> Date {
+            guard let boundary, boundary > start else { return start }
+            let day = calendar.startOfDay(for: boundary)
+            return boundary == day ? day : (calendar.date(byAdding: .day, value: 1, to: day) ?? end)
+        }
     }
 
     enum History: Sendable {
@@ -42,7 +49,8 @@ struct WellnessRecordCoverage: Sendable {
                 let day = window.calendar.startOfDay(for: reading.day)
                 guard window.includes(day), window.includes(reading.measuredAt) else { continue }
                 if let existing = days[day], existing.measuredAt >= reading.measuredAt { continue }
-                days[day] = reading
+                days[day] = Reading(day: day, measuredAt: reading.measuredAt, value: reading.value,
+                                    sources: reading.sources, vitalDay: reading.vitalDay)
             }
             self = .records(days)
         }
@@ -58,15 +66,83 @@ struct WellnessRecordCoverage: Sendable {
         }
 
         func hasReading(on day: Date) -> Bool {
-            guard case .records(let days) = self else { return false }
-            return days[day] != nil
+            reading(on: day) != nil
         }
+
+        func reading(on day: Date) -> Reading? {
+            guard case .records(let days) = self else { return nil }
+            return days[day]
+        }
+    }
+
+    enum DayStatus: CaseIterable, Hashable {
+        case recorded, recordedInPartialDay, empty, outsideHistory, partialDay, unavailable
     }
 
     let window: Window
     let histories: [Metric: History]
+    let limitedStarts: [Metric: Date]
+    let checkedAt: Date?
+    private let incompleteSleepDays: Set<Date>
+
+    init(
+        window: Window, histories: [Metric: History], limitedStarts: [Metric: Date] = [:],
+        checkedAt: Date? = nil, incompleteSleepDays: Set<Date> = []
+    ) {
+        self.window = window
+        self.limitedStarts = limitedStarts
+        self.checkedAt = checkedAt
+        var filtered = histories
+        var incompleteSleepDays = incompleteSleepDays
+        for (metric, boundary) in limitedStarts {
+            guard let history = histories[metric], !history.isUnavailable else { continue }
+            let readable: [Reading] = history.readings.compactMap { reading in
+                guard reading.measuredAt >= boundary else { return nil }
+                switch metric {
+                case .steps: return reading.day >= window.firstCompleteDay(from: boundary) ? reading : nil
+                case .sleep:
+                    // A session clipped at the authorization boundary cannot represent a complete night.
+                    guard !incompleteSleepDays.contains(reading.day),
+                          reading.day > window.calendar.startOfDay(for: boundary),
+                          let vitalDay = reading.vitalDay, !vitalDay.adopted.isEmpty,
+                          vitalDay.adopted.allSatisfy({ $0.start > boundary }) else {
+                        incompleteSleepDays.insert(reading.day)
+                        return nil
+                    }
+                    var sanitized = reading
+                    sanitized.vitalDay = .init(day: vitalDay.day, value: vitalDay.value, measuredAt: vitalDay.measuredAt,
+                                               adopted: vitalDay.adopted, overlaps: vitalDay.overlaps.filter { $0.start >= boundary })
+                    return sanitized
+                case .rhr, .vo2max:
+                    guard reading.day >= window.calendar.startOfDay(for: boundary) else { return nil }
+                    guard let vitalDay = reading.vitalDay else { return reading }
+                    guard vitalDay.adopted.allSatisfy({ $0.start >= boundary }) else { return nil }
+                    var sanitized = reading
+                    sanitized.vitalDay = .init(day: vitalDay.day, value: vitalDay.value, measuredAt: vitalDay.measuredAt,
+                                               adopted: vitalDay.adopted, overlaps: vitalDay.overlaps.filter { $0.start >= boundary })
+                    return sanitized
+                }
+            }
+            filtered[metric] = .init(readings: readable, window: window)
+        }
+        self.histories = filtered
+        self.incompleteSleepDays = incompleteSleepDays
+    }
 
     subscript(metric: Metric) -> History { histories[metric] ?? .unavailable }
+
+    func dayStatus(for metric: Metric, on day: Date) -> DayStatus {
+        guard !self[metric].isUnavailable else { return .unavailable }
+        if let boundary = limitedStarts[metric] {
+            let boundaryDay = window.calendar.startOfDay(for: boundary)
+            if day < boundaryDay { return .outsideHistory }
+            if day == boundaryDay, boundary > day || metric == .sleep {
+                return self[metric].hasReading(on: day) ? .recordedInPartialDay : .partialDay
+            }
+        }
+        if metric == .sleep, incompleteSleepDays.contains(day) { return .partialDay }
+        return self[metric].hasReading(on: day) ? .recorded : .empty
+    }
 }
 
 struct WellnessBodyAgeExperiment: Sendable {
