@@ -2452,6 +2452,41 @@
         }
       }
     },
+    "%lld days used" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day used"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days used"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld日分を反映"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld일 반영"
+          }
+        }
+      }
+    },
     "%lld elevated nights in 30 days" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4619,6 +4654,23 @@
     "12 Weeks" : {
       "extractionState" : "manual"
     },
+    "14 completed days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完了した14日間"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완료된 14일"
+          }
+        }
+      }
+    },
     "14d avg" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5226,6 +5278,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "20분 이상 운동한 기록이 하나라도 있는 날을 세어요."
+          }
+        }
+      }
+    },
+    "A different mix of records can change the estimate. DUNE needs comparable inputs from both periods to show a change." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使った指標や記録日数が変わると推定値も変わることがあります。比較には両方の期間で同等の条件の記録が必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "반영된 지표나 기록 일수가 달라지면 추정값도 달라질 수 있어요. 비교하려면 두 기간에 비슷한 조건의 기록이 필요해요."
           }
         }
       }
@@ -16461,6 +16530,23 @@
         }
       }
     },
+    "Comparing periods" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "期間を比較するには"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기간을 비교하려면"
+          }
+        }
+      }
+    },
     "Comparison date: %@." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -18474,6 +18560,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "교정 운동"
+          }
+        }
+      }
+    },
+    "Could not check all records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一部の記録を確認できませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일부 기록을 확인할 수 없어요"
           }
         }
       }
@@ -22337,6 +22440,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "근력운동 시간은 이 항목에서 제외합니다. 하루 총걸음 수와 VO₂max 최고 기록은 참고용입니다."
+          }
+        }
+      }
+    },
+    "DUNE Estimate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DUNEの推定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DUNE 추정"
           }
         }
       }
@@ -31049,6 +31169,40 @@
         }
       }
     },
+    "Heart rate · %lld weighted min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "実測心拍数・加重%lld分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "실측 심박수 · 가중 %lld분"
+          }
+        }
+      }
+    },
+    "Heart rate breakdown unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "実測心拍数と運動で補った時間の内訳を確認できません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "실측 심박수와 대체 운동분을 구분할 수 없어요"
+          }
+        }
+      }
+    },
     "Heart Rate Orb" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -31903,6 +32057,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기록"
+          }
+        }
+      }
+    },
+    "History available from %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@以降の記録を確認できます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@부터 기록을 볼 수 있어요"
           }
         }
       }
@@ -43493,6 +43664,23 @@
         }
       }
     },
+    "No eligible records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "計算に使える記録がありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계산에 쓸 수 있는 기록이 없어요"
+          }
+        }
+      }
+    },
     "No Equipment Found" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -46401,6 +46589,23 @@
         }
       }
     },
+    "Only the current calculation is available here." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在の推定値の根拠を確認できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금은 현재 추정값의 근거를 확인할 수 있어요."
+          }
+        }
+      }
+    },
     "Only the first matching records are displayed." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -48722,6 +48927,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "부분 평가 — 전체 결과를 위해 양쪽 촬영을 완료하세요"
+          }
+        }
+      }
+    },
+    "Partial DUNE Estimate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DUNEの推定・一部の記録を反映"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DUNE 추정 · 일부 기록 반영"
           }
         }
       }
@@ -53292,6 +53514,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기록 범위"
+          }
+        }
+      }
+    },
+    "Record Coverage shows 28 completed days." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録範囲には完了した28日間が表示されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록 범위에서는 완료된 28일을 보여줘요."
           }
         }
       }
@@ -63920,6 +64159,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "일부 기록을 확인할 수 없어요"
+          }
+        }
+      }
+    },
+    "Some records available from %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一部の記録は%@以降を確認できます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일부 기록은 %@부터 볼 수 있어요"
           }
         }
       }

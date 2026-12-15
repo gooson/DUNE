@@ -11,6 +11,7 @@ struct WellnessView: View {
     @State private var lastHandledWeightEntrySignal = 0
     @State private var vitalSourceRefreshGeneration = 0
     @State private var bodyAgeSession = WellnessBodyAgeSession()
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(\.modelContext) private var modelContext
     @Environment(\.appTheme) private var theme
     @Environment(\.artistTabPlaybackVisible) private var artistTabPlaybackVisible
@@ -183,8 +184,15 @@ struct WellnessView: View {
             }
         }
         .task(id: refreshSignal) {
-            guard let bodyAgeResearch else { return }
+            guard scenePhase == .active, let bodyAgeResearch else { return }
             await bodyAgeSession.refresh(bodyAgeResearch.load)
+        }
+        .onChange(of: scenePhase) { oldPhase, newPhase in
+            if newPhase == .background { bodyAgeSession.invalidate() }
+            if newPhase == .active, oldPhase == .background || bodyAgeSession.result == nil,
+               let bodyAgeResearch {
+                Task { await bodyAgeSession.refresh(bodyAgeResearch.load) }
+            }
         }
         .onReceive(NotificationCenter.default.mainThreadPublisher(for: NearbyWorkoutCache.didChange)) { _ in
             guard viewModel.isMirroredReadOnlyMode, let bodyAgeResearch else { return }

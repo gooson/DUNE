@@ -95,19 +95,27 @@ extension WellnessRecordCoverageLoader {
         #if DEBUG
         let process = ProcessInfo.processInfo
         if process.arguments.contains("--uitesting"),
-           let scenario = process.environment["DUNE_UI_BODY_AGE"],
-           scenario == "ready" || scenario == "sparse" {
+           let scenario = process.environment["DUNE_UI_BODY_AGE"] {
             return .init(load: {
-                let dates = Coverage.Window(now: .now).days.suffix(BodyAge.dayCount)
+                let coverage = Coverage.Window(now: .now)
+                let dates = coverage.days.suffix(BodyAge.dayCount)
+                let ready = scenario == "ready"
+                let partial = scenario == "partial"
                 let days = dates.enumerated().map { index, date in
                     BodyAge.Day(
-                        date: date, restingBPM: scenario == "ready" ? 60 : nil,
-                        sleepMinutes: scenario == "ready" ? 420 : nil,
+                        date: date, restingBPM: ready || (partial && index >= 9) ? 60 : nil,
+                        sleepMinutes: ready ? 420 : nil,
                         activity: .init(date: date, steps: 7_057, watchHours: 14, zoneMinutes: 35,
-                                        strengthMinutes: scenario == "ready" && index < 4 ? 45 : nil)
+                                        runMinutes: partial && index == 13 ? 5 : nil,
+                                        strengthMinutes: ready && index < 4 ? 45 : nil,
+                                        fallbackMinutes: partial && index == 13 ? 5 : nil,
+                                        measuredZoneMinutes: ready ? 35 : nil)
                     )
                 }
-                return BodyAge(chronologicalAge: 43, days: days)
+                var reads: [BodyAge.Metric: BodyAge.ReadEvidence] = [:]
+                if scenario == "failed" { reads[.sleep] = .init(failed: true) }
+                if partial { reads[.restingHeartRate] = .init(limitedStart: dates.suffix(5).first) }
+                return BodyAge(chronologicalAge: 43, days: days, window: ageWindow(coverage), reads: reads)
             }, requestBirthDateAccess: nil)
         }
         #endif
@@ -120,12 +128,47 @@ extension WellnessRecordCoverageLoader {
             }, requestBirthDateAccess: nil)
         }
         return .init(load: {
-            guard let service else { return .init(chronologicalAge: nil, days: []) }
-            let snapshot = await withBodyAgeSupplement(service.fetchSnapshot(), container: container)
-            return bodyAge(from: snapshot, now: .now)
+            let now = Date.now
+            let window = ageWindow(Coverage.Window(now: now))
+            guard let service else { return failedBodyAge(window: window) }
+            // A new read must not reuse a pre-Settings snapshot, even if HealthKit
+            // reports no explicit boundary (it does not report a read denial).
+            await service.invalidateCache()
+            async let snapshotRead = service.fetchSnapshot()
+            let boundaries = try? await HealthKitManager.shared.bodyAgeLimitedReadStarts()
+            var snapshot = await snapshotRead
+            let supplement = await loadSupplement(snapshot, container: container)
+            snapshot.bodyAgeSupplement = supplement.value
+            let reads = bodyAgeReads(snapshot: snapshot, boundaries: boundaries ?? [:], failures: supplement.failures)
+            return bodyAge(from: snapshot, now: now, reads: reads)
         }, requestBirthDateAccess: {
             try await HealthKitManager.shared.requestBodyAgeBirthDateAccess()
             await service?.invalidateCache()
+        })
+    }
+
+    private static func ageWindow(_ coverage: Coverage.Window) -> DateInterval? {
+        guard let start = coverage.days.suffix(BodyAge.dayCount).first else { return nil }
+        return DateInterval(start: start, end: coverage.end)
+    }
+
+    private static func failedBodyAge(window: DateInterval?) -> BodyAge {
+        let reads = Dictionary(uniqueKeysWithValues: BodyAge.Metric.allCases.map { ($0, BodyAge.ReadEvidence(failed: true)) })
+        return .init(chronologicalAge: nil, days: [], window: window, reads: reads)
+    }
+
+    private static func bodyAgeReads(
+        snapshot: SharedHealthSnapshot, boundaries: [BodyAge.Metric: Date], failures: Set<BodyAge.Metric>
+    ) -> [BodyAge.Metric: BodyAge.ReadEvidence] {
+        var failures = failures
+        if !snapshot.failedSources.isDisjoint(with: [.rhrCollection, .latestRHR, .yesterdayRHR]) {
+            failures.insert(.restingHeartRate)
+        }
+        if !snapshot.failedSources.isDisjoint(with: [.sleepDailyDurations, .yesterdaySleepStages]) {
+            failures.insert(.sleep)
+        }
+        return Dictionary(uniqueKeysWithValues: BodyAge.Metric.allCases.map {
+            ($0, .init(failed: failures.contains($0), limitedStart: boundaries[$0]))
         })
     }
 
@@ -155,7 +198,10 @@ extension WellnessRecordCoverageLoader {
         ])
     }
 
-    static func bodyAge(from snapshot: SharedHealthSnapshot, now: Date, calendar: Calendar = .current) -> BodyAge {
+    static func bodyAge(
+        from snapshot: SharedHealthSnapshot, now: Date, calendar: Calendar = .current,
+        reads: [BodyAge.Metric: BodyAge.ReadEvidence]? = nil
+    ) -> BodyAge {
         let window = Coverage.Window(now: now, calendar: calendar)
         let records = coverage(from: snapshot, window: window)
         let supplement = snapshot.bodyAgeSupplement
@@ -173,7 +219,10 @@ extension WellnessRecordCoverageLoader {
         }
         let sameDay = calendar.isDate(snapshot.fetchedAt, inSameDayAs: now)
         let age = supplement?.age.flatMap { BodyAge.ageRange.contains($0) ? $0 : nil }
-        return .init(chronologicalAge: days.isEmpty ? nil : age, days: days, peakVO2: sameDay ? supplement?.peakVO2 : nil)
+        return .init(
+            chronologicalAge: days.isEmpty ? nil : age, days: days, peakVO2: sameDay ? supplement?.peakVO2 : nil,
+            window: ageWindow(window), reads: reads ?? bodyAgeReads(snapshot: snapshot, boundaries: [:], failures: [])
+        )
     }
 
     private static let supplements = BodyAgeSupplementCache()
@@ -182,24 +231,31 @@ extension WellnessRecordCoverageLoader {
         _ snapshot: SharedHealthSnapshot, container: ModelContainer
     ) async -> SharedHealthSnapshot {
         if snapshot.bodyAgeSupplement != nil { return snapshot }
+        var copy = snapshot
+        copy.bodyAgeSupplement = await loadSupplement(snapshot, container: container).value
+        return copy
+    }
+
+    private static func loadSupplement(_ snapshot: SharedHealthSnapshot, container: ModelContainer) async -> BodyAgeSupplementCache.Read {
         let birth = usesMirror ? nil : await HealthKitManager.shared.bodyAgeBirthDate()
         let age = birth.flatMap { BodyAge.age(from: $0, on: snapshot.fetchedAt, timeZone: .current) }
-        var copy = snapshot
-        copy.bodyAgeSupplement = await supplements.load(
-            snapshot: snapshot, age: age, container: container, mirrored: usesMirror
-        )
-        return copy
+        return await supplements.load(snapshot: snapshot, age: age, container: container, mirrored: usesMirror)
     }
 }
 
 // Coalesce on-screen, nearby and background reads for the same source snapshot.
 private actor BodyAgeSupplementCache {
     typealias BodyAge = WellnessBodyAgeExperiment
-    private var current: (date: Date, age: Int?, container: ObjectIdentifier, task: Task<BodyAge.Supplement, Never>)?
+    struct Read: Sendable {
+        let value: BodyAge.Supplement
+        let failures: Set<BodyAge.Metric>
+    }
+
+    private var current: (date: Date, age: Int?, container: ObjectIdentifier, task: Task<Read, Never>)?
 
     func load(
         snapshot: SharedHealthSnapshot, age: Int?, container: ModelContainer, mirrored: Bool
-    ) async -> BodyAge.Supplement {
+    ) async -> Read {
         let identity = ObjectIdentifier(container)
         if !mirrored, let current, current.date == snapshot.fetchedAt, current.age == age,
            current.container == identity { return await current.task.value }
@@ -220,7 +276,7 @@ private actor BodyAgeSupplementCache {
             let local = Self.localWorkouts(window: window, container: container)
             let (counts, pulse, vo2, sessions) = await (steps, watch, oxygen, workouts)
             var readings = pulse ?? [:]
-            for workout in (sessions ?? []) + local {
+            for workout in (sessions ?? []) + (local ?? []) {
                 workout.merge(into: &readings, window: window, calendar: calendar)
             }
             let activity = days.map { day in
@@ -230,20 +286,23 @@ private actor BodyAgeSupplementCache {
                 )
             }
             let peak = vo2?.filter { $0.date >= start && $0.date < end }.map(\.value).max()
-            return BodyAge.Supplement(age: age, activity: activity, peakVO2: peak)
+            var failures = Set<BodyAge.Metric>()
+            if !mirrored && age != nil && pulse == nil { failures.insert(.zones) }
+            if sessions == nil || local == nil { failures.formUnion([.zones, .strength]) }
+            return Read(value: .init(age: age, activity: activity, peakVO2: peak), failures: failures)
         }
         if !mirrored { current = (snapshot.fetchedAt, age, identity, task) }
         return await task.value
     }
 
-    private static func localWorkouts(window: DateInterval, container: ModelContainer) -> [BodyAge.Workout] {
+    private static func localWorkouts(window: DateInterval, container: ModelContainer) -> [BodyAge.Workout]? {
         let start = window.start.addingTimeInterval(-86_400)
         let end = window.end
         let context = ModelContext(container)
         let query = FetchDescriptor<ExerciseRecord>(predicate: #Predicate {
             $0.date >= start && $0.date < end && !$0.isFromHealthKit
         })
-        return ((try? context.fetch(query)) ?? []).compactMap { record in
+        return (try? context.fetch(query))?.compactMap { record in
             guard record.healthKitWorkoutID == nil else { return nil }
             let hasReps = record.completedSets.contains { ($0.reps ?? 0) > 0 }
             let type: WorkoutActivityType? = hasReps ? .traditionalStrengthTraining : .resolveCardioActivity(
