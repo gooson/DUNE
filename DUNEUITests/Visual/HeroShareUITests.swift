@@ -105,6 +105,36 @@ final class HeroShareUITests: SeededUITestBaseCase {
         closePreview()
     }
 
+    func testPastEnergySharesSelectedDate() throws {
+        navigateToDashboard()
+        let today = Date()
+        let calendar = Calendar.current
+        let yesterday = try XCTUnwrap(calendar.date(byAdding: .day, value: -1, to: calendar.startOfDay(for: today)))
+        let picker = app.buttons["dashboard-date-picker"].firstMatch
+        XCTAssertTrue(picker.waitForExistence(timeout: 10))
+        picker.auditTap()
+        if !calendar.isDate(yesterday, equalTo: today, toGranularity: .month) {
+            app.buttons["today-date-previous-month"].firstMatch.auditTap()
+        }
+        var keyFormat = Date.ISO8601FormatStyle().year().month().day()
+        keyFormat.timeZone = calendar.timeZone
+        let day = app.buttons["today-date-day-" + yesterday.formatted(keyFormat)].firstMatch
+        XCTAssertTrue(day.waitForExistence(timeout: 5))
+        day.auditTap()
+        app.buttons["today-date-apply"].firstMatch.auditTap()
+        XCTAssertTrue(element("today-date-history").waitForExistence(timeout: 10))
+
+        openPreview("energy", root: "today-history")
+        let date = app.switches["hero-share-date"].firstMatch
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("hero-share-date", maxSwipes: 6))
+        date.auditTap()
+        let label = yesterday.formatted(.dateTime.year().month(.abbreviated).day().locale(Locale(identifier: "en_US")))
+        waitForImageValue(label)
+        capture("hero-share-energy-past-date")
+        closePreview()
+        XCTAssertTrue(element("today-date-history").exists)
+    }
+
     func testEnergyShareOpensSystemSheetAndCancels() {
         navigateToDashboard()
         openPreview("energy", root: "today-energy")
