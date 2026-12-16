@@ -20,6 +20,13 @@ struct MuscleMapEvidenceTests {
               weightKg: weight, reps: reps)
     }
 
+    @Test("The iOS app excludes the retired 3D anatomy model")
+    func iosBundleExcludes3DAnatomyModel() {
+        let appBundle = Bundle(for: MuscleMapDetailViewModel.self)
+        #expect(appBundle.bundleIdentifier == "com.raftel.dailve")
+        #expect(appBundle.url(forResource: "muscle_body", withExtension: "usdz") == nil)
+    }
+
     @Test("seven calendar days include the start and today, excluding older and future")
     func periodBoundary() {
         let now = calendar.date(from: DateComponents(year: 2026, month: 12, day: 16, hour: 12))!
