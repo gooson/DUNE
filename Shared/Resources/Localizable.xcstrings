@@ -49175,6 +49175,23 @@
         }
       }
     },
+    "Overnight HRV was %lld ms. It was below your usual range on at least two of the last three nights." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "昨夜のHRVは%lld msでした。直近3晩のうち少なくとも2晩、普段の範囲を下回りました。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지난밤 HRV는 %lld ms였어요. 최근 사흘 중 이틀 이상 평소 범위보다 낮았어요."
+          }
+        }
+      }
+    },
     "Overnight Vitals" : {
       "extractionState" : "manual",
       "localizations" : {

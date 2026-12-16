@@ -196,6 +196,15 @@ struct NotificationHubMetricResolverTests {
         #expect(metric?.value == 37)
     }
 
+    @Test("Nightly HRV alert opens the measured SDNN, not the number of nights")
+    func parseNightlyHRVValue() {
+        let insight = EvaluateHealthInsightUseCase.nightlyHRVAlert(value: 38, date: .now)
+        let item = makeItem(insightType: insight.type, body: insight.body)
+        let metric = NotificationHubMetricResolver.metric(for: item)
+        #expect(metric?.category == .hrv)
+        #expect(metric?.value == 38)
+    }
+
     @Test("Metric parsing supports comma decimal for weight")
     func parseWeightDecimalComma() {
         let item = makeItem(
