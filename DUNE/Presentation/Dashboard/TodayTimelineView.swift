@@ -6,7 +6,9 @@ struct TodayTimelineEntry<Between: View>: View {
     let revision: Int
     let templates: [WorkoutTemplate]
     let sharedHealthService: (any SharedHealthDataService)?
-    @ViewBuilder let between: () -> Between
+    let includesInsight: Bool
+    let showsEnergy: Bool
+    @ViewBuilder let between: ([TodayInsight.Workout], Bool, Bool) -> Between
 
     @Environment(\.calendar) private var calendar
 
@@ -14,7 +16,7 @@ struct TodayTimelineEntry<Between: View>: View {
         if let interval = calendar.dateInterval(of: .day, for: day) {
             TodayTimelinePreview(interval: interval, calendar: calendar, canReadHealth: canReadHealth,
                                  revision: revision, templates: templates, sharedHealthService: sharedHealthService,
-                                 between: between)
+                                 includesInsight: includesInsight, showsEnergy: showsEnergy, between: between)
                 .id(interval.start)
         }
     }
@@ -27,7 +29,9 @@ private struct TodayTimelinePreview<Between: View>: View {
     let revision: Int
     let templates: [WorkoutTemplate]
     let sharedHealthService: (any SharedHealthDataService)?
-    @ViewBuilder let between: () -> Between
+    let includesInsight: Bool
+    let showsEnergy: Bool
+    @ViewBuilder let between: ([TodayInsight.Workout], Bool, Bool) -> Between
 
     @State private var store = WeeklyWorkoutPlanStore.shared
     @State private var health = TodayTimelineHealth()
@@ -35,7 +39,7 @@ private struct TodayTimelinePreview<Between: View>: View {
     var body: some View {
         timelineContent { timeline, coverage in
             TimelineView(.periodic(from: .now, by: 300)) { _ in
-                if let window = energyWindow {
+                if showsEnergy, let window = energyWindow {
                     let example = TodayEnergyExample.make(window: window, calendar: calendar)
                     let availability = availability(for: coverage)
                     TodayEnergyCard(estimate: estimate(for: timeline, in: window, example: example,
@@ -46,8 +50,26 @@ private struct TodayTimelinePreview<Between: View>: View {
                     }
                 }
             }
-            between()
+            between(insightWorkouts(from: timeline), !coverage.workoutsAvailable || health.status != .loaded,
+                    health.status == .loading)
             timelineCard(timeline, partial: coverage.isPartial)
+        }
+    }
+
+    private func insightWorkouts(from timeline: TodayTimeline) -> [TodayInsight.Workout] {
+        guard includesInsight else { return [] }
+        return timeline.insightWorkoutCandidates.map { item in
+            let duration = (item.workout?.duration ?? item.record?.duration).flatMap {
+                (0 < $0 && $0 <= 86_400) ? $0 : nil
+            }
+            let distance = (item.workout?.distance ?? item.record?.distance).flatMap {
+                (0 < $0 && $0 <= 1_000_000) ? $0 : nil
+            }
+            let estimatedEnd = item.workout == nil ? duration.map { item.date.addingTimeInterval($0) } : nil
+            let source = item.workout.map { $0.workoutSourceName ?? String(localized: "Apple Health") } ?? "DUNE"
+            return TodayInsight.Workout(id: item.id, title: item.displayName, start: item.date,
+                                        end: item.workout?.endedAt ?? estimatedEnd, duration: duration,
+                                        distance: distance, source: source, estimatesEnd: estimatedEnd != nil)
         }
     }
 
@@ -89,7 +111,8 @@ private struct TodayTimelinePreview<Between: View>: View {
     ) -> some View {
         TodayTimelineData(interval: interval, calendar: calendar, canReadHealth: canReadHealth,
                           revision: revision, templates: templates, store: store, health: health,
-                          sharedHealthService: sharedHealthService, content: content)
+                          sharedHealthService: sharedHealthService, includesPreviousWorkouts: includesInsight,
+                          content: content)
     }
 
     private func timelineCard(_ timeline: TodayTimeline, partial: Bool) -> some View {
@@ -115,7 +138,8 @@ private struct TodayTimelinePreview<Between: View>: View {
                 NavigationLink {
                     TodayTimelineData(interval: interval, calendar: calendar, canReadHealth: canReadHealth,
                                       revision: revision, templates: templates, store: store, health: health,
-                                      sharedHealthService: sharedHealthService) { timeline, coverage in
+                                      sharedHealthService: sharedHealthService,
+                                      includesPreviousWorkouts: includesInsight) { timeline, coverage in
                         TodayTimelineView(day: interval.start, timeline: timeline, healthStatus: health.status,
                                           localDataPartial: coverage.isPartial)
                     }
