@@ -146,7 +146,9 @@ final class ActivityMuscleMapRegressionTests: ActivityExerciseSeededUITestBaseCa
 
         let map = app.scrollViews["musclemap-detail-map-scroll"].firstMatch
         XCTAssertTrue(map.waitForExistence(timeout: 10), "The regular map pane must exist")
-        let sets = map.buttons["a03-map-mode-1"].firstMatch
+        let sets = map.buttons.matching(NSPredicate(
+            format: "identifier == %@ AND label == %@", "activity-muscle-map-mode", "Sets"
+        )).firstMatch
         XCTAssertTrue(sets.waitForExistence(timeout: 5) && sets.isHittable)
         sets.auditTap()
         let legend = map.descendants(matching: .any)["activity-muscle-map-legend-sets"].firstMatch
