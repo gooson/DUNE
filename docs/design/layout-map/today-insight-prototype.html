@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>DUNE · 오늘 인사이트 시안</title>
+<style>
+body { margin: 0; }
+body > #dune-insight-preview { min-block-size: 100vh; }
+</style>
+</head>
+<body>
+<section id="dune-insight-preview" aria-label="DUNE 오늘 인사이트 시안" lang="ko">
+<style>
+#dune-insight-preview {
+  color-scheme: light dark;
+  --canvas: light-dark(#ece5d9, #111014);
+  --screen: light-dark(#faf7ef, #171417);
+  --surface: light-dark(#fffcf7, #211d20);
+  --ink: light-dark(#27211b, #faf0e1);
+  --muted: light-dark(#675b51, #c8b8a7);
+  --line: light-dark(#ded3c5, #4e4142);
+  --accent: light-dark(#88451e, #f2bb85);
+  --accent-surface: light-dark(#f5e6d4, #382724);
+  --dune-ridge: light-dark(#d9ad78, #79432f);
+  --sleep: light-dark(#584484, #cdbaef);
+  --activity: light-dark(#216149, #8de0b4);
+  --heart: light-dark(#924c42, #ffb4a8);
+  --soft-shadow: light-dark(#41261614, #0005);
+  --chassis: light-dark(#302a28, #272225);
+  --chassis-edge: light-dark(#887973, #847973);
+  background: var(--canvas);
+  color: var(--ink);
+  font: 1rem/1.52 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  padding: clamp(.45rem, 2.5vw, 1.5rem);
+  text-align: start;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#dune-insight-preview[data-appearance="light"] { color-scheme: light; }
+#dune-insight-preview[data-appearance="dark"] { color-scheme: dark; }
+#dune-insight-preview[data-text="large"] { font-size: 1.5rem; }
+#dune-insight-preview *, #dune-insight-preview *::before, #dune-insight-preview *::after { box-sizing: border-box; }
+#dune-insight-preview [hidden] { display: none !important; }
+#dune-insight-preview h1, #dune-insight-preview h2, #dune-insight-preview h3, #dune-insight-preview p, #dune-insight-preview dl, #dune-insight-preview dd { margin: 0; }
+#dune-insight-preview button, #dune-insight-preview select { font: inherit; }
+#dune-insight-preview button, #dune-insight-preview select {
+  color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  border-radius: .75rem; min-block-size: 44px; padding: .4em .75em;
+}
+#dune-insight-preview :is(button, select, summary):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+#dune-insight-preview .sr-only {
+  position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; clip-path: inset(50%); overflow: hidden;
+}
+#dune-insight-preview .studio { max-inline-size: 25.5625rem; margin-inline: auto; }
+#dune-insight-preview .masthead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem .75rem; margin-block: .1rem .55rem; }
+#dune-insight-preview .masthead h1 { font-size: 1.15em; font-weight: 760; letter-spacing: -.045em; }
+#dune-insight-preview .preview-label { color: var(--muted); font-size: .8em; }
+#dune-insight-preview .layout { display: grid; gap: .68rem; }
+#dune-insight-preview .controls {
+  min-inline-size: 0; padding: .65rem .15rem .05rem; display: grid; gap: .48rem;
+}
+#dune-insight-preview .control { display: grid; gap: .22em; min-inline-size: 0; font-size: .86em; font-weight: 650; }
+#dune-insight-preview .control select { inline-size: 100%; min-inline-size: 0; font-weight: 500; }
+#dune-insight-preview .personalization {
+  display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .6rem; padding: .45rem .15rem .1rem;
+}
+#dune-insight-preview .phone {
+  min-inline-size: 0; padding: 6px; background: var(--chassis);
+  border: 1px solid var(--chassis-edge); border-radius: 2.65rem;
+  box-shadow: 0 16px 32px var(--soft-shadow), inset 0 0 0 1px color-mix(in srgb, var(--chassis-edge) 52%, transparent);
+}
+#dune-insight-preview .screen {
+  min-inline-size: 0; isolation: isolate; overflow: clip;
+  background: var(--screen); border: 1px solid var(--line); border-radius: 2.2rem;
+  --padding: .87rem;
+}
+#dune-insight-preview .status-bar {
+  display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: .35rem;
+  padding: .65rem 1.3rem .4rem; background: var(--accent-surface); color: var(--ink);
+  font-size: .7rem; font-weight: 770; font-variant-numeric: tabular-nums;
+}
+#dune-insight-preview .sensor { inline-size: 5.65rem; block-size: 1.38rem; border-radius: 999px; background: #171316; }
+#dune-insight-preview .status-indicators { display: flex; justify-self: end; align-items: end; gap: .37rem; }
+#dune-insight-preview .signal {
+  inline-size: .84rem; block-size: .57rem; background: currentColor;
+  clip-path: polygon(0 100%,0 72%,21% 72%,21% 51%,43% 51%,43% 30%,68% 30%,68% 0,94% 0,94% 100%);
+}
+#dune-insight-preview .battery { inline-size: 1.05rem; block-size: .55rem; border: 1px solid currentColor; border-radius: 3px; padding: 1px; }
+#dune-insight-preview .battery::after { content: ""; display: block; inline-size: 81%; block-size: 100%; border-radius: 1px; background: currentColor; }
+#dune-insight-preview .home-indicator {
+  inline-size: 6rem; block-size: .24rem; border-radius: 999px; background: var(--ink);
+  margin: .5rem auto .6rem; opacity: .68;
+}
+#dune-insight-preview .app-banner {
+  position: relative; z-index: 0; overflow: hidden;
+  padding: .55rem var(--padding) .8rem;
+  background: linear-gradient(158deg, var(--accent-surface), var(--screen) 88%);
+}
+#dune-insight-preview .app-banner::before, #dune-insight-preview .app-banner::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inline-size: 92%; block-size: 6rem; right: -15%; bottom: -4.2rem; border-radius: 50% 52% 0 0;
+  background: linear-gradient(170deg, color-mix(in srgb, var(--dune-ridge) 55%, transparent), transparent 65%);
+  border-top: 1px solid color-mix(in srgb, var(--dune-ridge) 48%, transparent);
+  transform: rotate(-13deg);
+}
+#dune-insight-preview .app-banner::after { transform: rotate(8deg); right: 14%; bottom: -4.4rem; opacity: .55; }
+#dune-insight-preview .app-banner h2 { font-size: 2.05em; line-height: 1.13; letter-spacing: -.055em; }
+#dune-insight-preview .app-top, #dune-insight-preview .date-line, #dune-insight-preview .card-top, #dune-insight-preview .inline-pair {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: .6rem; row-gap: .32rem;
+}
+#dune-insight-preview .date-line { margin-block-start: .44rem; }
+#dune-insight-preview .date-picker { background: var(--surface); max-inline-size: 100%; font-size: .78em; }
+#dune-insight-preview .back { margin-block-end: .6rem; }
+#dune-insight-preview .body { padding: 0 var(--padding) var(--padding); display: grid; gap: .75rem; }
+#dune-insight-preview .context { display: grid; gap: .4rem; }
+#dune-insight-preview .context-line {
+  display: flex; gap: .4rem .65rem; align-items: center; flex-wrap: wrap;
+  border: 1px solid var(--line); border-radius: .8rem; padding: .42em .58em;
+  background: var(--surface); min-inline-size: 0;
+}
+#dune-insight-preview .context-line strong { font-size: 1.07em; font-variant-numeric: tabular-nums; }
+#dune-insight-preview .context-ring {
+  display: grid; place-items: center; flex: none; inline-size: 2.5rem; block-size: 2.5rem;
+  border: 3px solid var(--line); border-block-start-color: var(--accent); border-inline-end-color: var(--accent);
+  border-radius: 50%; color: var(--accent);
+}
+#dune-insight-preview .caption { color: var(--muted); font-size: .82em; }
+#dune-insight-preview .insight {
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--metric) 28%, var(--line));
+  border-radius: 1.25rem; box-shadow: 0 8px 20px var(--soft-shadow);
+  padding: .8rem;
+}
+#dune-insight-preview [data-tone="sleep"] {
+  --metric: var(--sleep); --stage-start: light-dark(#30204e, #211731); --stage-end: light-dark(#473569, #44315d);
+  --stage-ink: #fcf5ff; --stage-soft: #e5d6ff; --art: #ccb8f6;
+}
+#dune-insight-preview [data-tone="activity"] {
+  --metric: var(--activity); --stage-start: light-dark(#112f2b, #102725); --stage-end: light-dark(#214c3c, #244c40);
+  --stage-ink: #f0fff6; --stage-soft: #bfefd5; --art: #9be2bb;
+}
+#dune-insight-preview [data-tone="neutral"] {
+  --metric: var(--accent); --stage-start: light-dark(#432a28, #302025); --stage-end: light-dark(#674438, #56383b);
+  --stage-ink: #fff5ef; --stage-soft: #ffdbc8; --art: #fbc092;
+}
+#dune-insight-preview .insight h3, #dune-insight-preview .evidence-card h3 { font-size: 1.18em; line-height: 1.2; letter-spacing: -.035em; }
+#dune-insight-preview .stamp { color: var(--muted); font-size: .78em; font-weight: 650; font-variant-numeric: tabular-nums; }
+#dune-insight-preview .insight .card-top { padding: .14rem .16rem .58rem; }
+#dune-insight-preview .lead {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: .88rem .88rem .95rem; border-radius: .86rem;
+  color: var(--stage-ink);
+  background:
+    radial-gradient(ellipse at 100% 0, color-mix(in srgb, var(--art) 21%, transparent), transparent 73%),
+    linear-gradient(150deg, var(--stage-start), var(--stage-end));
+}
+#dune-insight-preview .lead-label { color: var(--stage-soft); font-weight: 720; font-size: .86em; }
+#dune-insight-preview .key-value {
+  line-height: 1.05; letter-spacing: -.065em; font-size: 3.35em;
+  font-weight: 780; font-variant-numeric: tabular-nums;
+}
+#dune-insight-preview .lead .key-value { margin-block: .12em .16em; }
+#dune-insight-preview .key-value.status { font-size: 1.58em; letter-spacing: -.05em; line-height: 1.2; }
+#dune-insight-preview .key-value .unit { font-size: .46em; letter-spacing: -.025em; margin-inline-start: .13em; }
+#dune-insight-preview .reason { font-size: .9em; font-weight: 560; }
+#dune-insight-preview .reason strong { font-weight: 790; color: var(--stage-soft); }
+#dune-insight-preview .secondary { color: var(--stage-soft); font-size: .8em; }
+#dune-insight-preview .lead .secondary { margin-block-start: .4em; }
+#dune-insight-preview .lead-art {
+  position: absolute; z-index: -1; pointer-events: none;
+  inset-block-start: -.5rem; inset-inline-end: -.3rem; inline-size: 6.5rem; block-size: 6.5rem;
+  color: var(--art);
+}
+#dune-insight-preview .lead-art.moon {
+  opacity: .67; border-radius: 50%;
+  background:
+    radial-gradient(circle at 77% 27%, currentColor 1.1px, transparent 1.6px),
+    radial-gradient(circle at 83% 52%, currentColor 1.5px, transparent 2px),
+    radial-gradient(circle at 25% 38%, currentColor 1px, transparent 1.6px),
+    radial-gradient(circle, transparent 54%, color-mix(in srgb, currentColor 35%, transparent) 55% 56%, transparent 57%);
+}
+#dune-insight-preview .lead-art.moon::before {
+  content: ""; position: absolute; inset: 24% 24% 30% 32%; border-radius: 50%;
+  box-shadow: inset .67rem -.39rem 0 currentColor; transform: rotate(-25deg);
+}
+#dune-insight-preview .lead-art.track-art {
+  inset-block-start: -.4rem; inset-inline-end: -1.65rem;
+  background: repeating-radial-gradient(ellipse at 110% 5%, transparent 0 .68rem, currentColor .7rem .75rem);
+  transform: rotate(26deg); opacity: .32;
+  mask-image: linear-gradient(95deg, transparent 0, #000 63%);
+}
+#dune-insight-preview .lead-art.sunset {
+  inset-inline-end: .1rem;
+  background:
+    radial-gradient(ellipse 65% 17% at 78% 72%, transparent 48%, currentColor 49% 51%, transparent 52%),
+    radial-gradient(ellipse 70% 21% at 50% 79%, transparent 48%, currentColor 49% 51%, transparent 52%),
+    radial-gradient(circle at 57% 41%, currentColor 0 19%, transparent 20%);
+  opacity: .54;
+}
+#dune-insight-preview .lead-art.signal-art {
+  opacity: .53; border-radius: 50%;
+  background:
+    radial-gradient(circle, currentColor 0 4%, transparent 5%),
+    repeating-radial-gradient(circle, transparent 0 .7rem, currentColor .72rem .77rem);
+  mask-image: radial-gradient(circle, #000 0, transparent 68%);
+}
+#dune-insight-preview .marks { display: grid; gap: .48em; margin-block: .68em .72em; padding-inline: .13rem; }
+#dune-insight-preview .mark-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .19em .5em; align-items: baseline; font-size: .8em; }
+#dune-insight-preview .mark-row strong { font-variant-numeric: tabular-nums; }
+#dune-insight-preview .track { grid-column: 1 / -1; display: block; background: color-mix(in srgb, var(--metric) 13%, var(--surface)); border-radius: 999px; block-size: .49rem; }
+#dune-insight-preview .fill { display: block; block-size: 100%; background: var(--metric); border-radius: inherit; }
+#dune-insight-preview .reference .fill { opacity: .58; }
+#dune-insight-preview .composition { display: flex; overflow: hidden; gap: 2px; block-size: .62rem; }
+#dune-insight-preview .composition > .fill { border-radius: 0; }
+#dune-insight-preview .composition > .fill:nth-child(2), #dune-insight-preview .mark-row.reference .dot { opacity: .56; }
+#dune-insight-preview .dot { display: inline-block; inline-size: .5em; block-size: .5em; margin-inline-end: .4em; border-radius: 50%; background: var(--metric); vertical-align: .08em; }
+#dune-insight-preview .actions { display: grid; gap: .38rem; margin-block-start: .7rem; }
+#dune-insight-preview button.action {
+  font-size: .88em; font-weight: 740; border-color: color-mix(in srgb, var(--metric) 36%, var(--line));
+  background: color-mix(in srgb, var(--metric) 8%, var(--surface));
+  display: flex; align-items: center; justify-content: space-between; text-align: start;
+}
+#dune-insight-preview .actions .retry { color: var(--accent); --metric: var(--accent); }
+#dune-insight-preview .actions [aria-disabled="true"] { opacity: .69; }
+#dune-insight-preview .chevron { margin-inline-start: .65em; color: var(--metric, var(--accent)); }
+#dune-insight-preview .plan { border-top: 1px solid var(--line); margin-block-start: .8rem; padding-block-start: .57rem; }
+#dune-insight-preview .timeline { display: grid; gap: .2em; padding: .1em 0 .4em; }
+#dune-insight-preview .timeline strong { font-size: .92em; }
+#dune-insight-preview .evidence-card {
+  padding: .9rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface);
+  display: grid; gap: .38em; min-inline-size: 0;
+}
+#dune-insight-preview .evidence-card[data-tone="sleep"] { border-block-start: 3px solid var(--sleep); }
+#dune-insight-preview .evidence-card[data-tone="activity"] { border-block-start: 3px solid var(--activity); }
+#dune-insight-preview .evidence-card[data-tone="neutral"] { border-block-start: 3px solid var(--accent); }
+#dune-insight-preview .detail-lead .key-value { font-size: 2.5em; }
+#dune-insight-preview .facts { min-inline-size: 0; }
+#dune-insight-preview .fact {
+  display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: .65em;
+  align-items: start; padding: .42em 0; border-bottom: 1px solid var(--line);
+}
+#dune-insight-preview .fact:last-child { border: 0; }
+#dune-insight-preview .fact dt { color: var(--muted); font-size: .83em; }
+#dune-insight-preview .fact dd { text-align: end; font-size: .86em; font-weight: 610; font-variant-numeric: tabular-nums; }
+#dune-insight-preview .tabs {
+  border: 1px solid var(--line); border-radius: 1.5rem; background: var(--surface); color: var(--ink);
+  list-style: none; margin: .1rem .65rem 0; padding: .18rem; display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr)); gap: .14rem; font-size: .69em;
+}
+#dune-insight-preview .tabs li { display: grid; justify-items: center; align-content: center; padding: .26rem .08rem; text-align: center; }
+#dune-insight-preview .tabs [aria-current] { color: var(--accent); background: var(--accent-surface); border-radius: 1.25rem; font-weight: 760; }
+#dune-insight-preview .tab-mark { font-size: 1.05rem; line-height: 1.1; min-block-size: 1.16rem; }
+#dune-insight-preview .tab-mark.fire { inline-size: .78rem; background: currentColor; border-radius: 55% 45% 55% 45%; clip-path: polygon(60% 0,69% 29%,99% 55%,100% 100%,0 100%,3% 58%,33% 69%,32% 32%); }
+#dune-insight-preview .tab-mark.leaf { inline-size: .8rem; min-block-size: .82rem; margin: .16rem 0; background: currentColor; border-radius: 0 70%; transform: rotate(-15deg); }
+#dune-insight-preview[data-text="large"] .fact { grid-template-columns: 1fr; gap: .1em; }
+#dune-insight-preview[data-text="large"] .fact dd { text-align: start; }
+#dune-insight-preview[data-text="large"] .mark-row { grid-template-columns: minmax(0,1fr); gap: .12em; }
+#dune-insight-preview[data-text="large"] .lead-art { opacity: .2; }
+#dune-insight-preview[data-text="large"] .key-value { font-size: 2.3em; }
+#dune-insight-preview[data-text="large"] .key-value.status { font-size: 1.38em; }
+#dune-insight-preview[data-text="large"] .context-ring { border: 0; inline-size: auto; block-size: auto; }
+#dune-insight-preview[data-text="large"] .tabs { grid-template-columns: repeat(2,minmax(0,1fr)); border-radius: 1rem; }
+@media (max-width: 350px) {
+  #dune-insight-preview .screen { --padding: .7rem; }
+  #dune-insight-preview[data-text="large"] .personalization { grid-template-columns: 1fr; }
+}
+</style>
+<div class="studio">
+  <header class="masthead">
+    <h1>오늘 인사이트 · iPhone</h1>
+    <p class="preview-label">합성 예시 데이터</p>
+  </header>
+  <div class="layout">
+    <aside class="controls" aria-label="시안 조작">
+      <label class="control">상황
+        <select id="di-scene">
+          <optgroup label="오늘">
+            <option value="morning">아침 · 지난밤 수면</option>
+            <option value="pending">운동 직후 · 수신 대기</option>
+            <option value="workout">운동 후 · 기록 수신</option>
+            <option value="evening">저녁 · 활동 요약</option>
+            <option value="partial">일부 기록 부족</option>
+            <option value="error">조회 실패</option>
+          </optgroup>
+          <optgroup label="과거 날짜">
+            <option value="history">12월 14일 · 기록 있음</option>
+            <option value="history-missing">12월 13일 · 기록 없음</option>
+          </optgroup>
+        </select>
+      </label>
+      <button id="di-receive" type="button" hidden>운동 기록 수신</button>
+    </aside>
+    <div class="phone">
+      <div class="screen" aria-label="DUNE Today iPhone 미리보기">
+        <div class="status-bar" aria-hidden="true">
+          <span>9:41</span><span class="sensor"></span>
+          <span class="status-indicators"><span class="signal"></span><span class="battery"></span></span>
+        </div>
+        <section id="di-home" aria-labelledby="di-home-title">
+          <header class="app-banner">
+            <div class="app-top">
+              <h2 id="di-home-title">Today</h2>
+              <label><span class="sr-only">조회 날짜</span>
+                <select class="date-picker" id="di-date">
+                  <option value="today">오늘</option>
+                  <option value="history">12월 14일</option>
+                  <option value="history-missing">12월 13일</option>
+                </select>
+              </label>
+            </div>
+            <div class="date-line">
+              <p class="caption" id="di-home-day"></p>
+              <button type="button" class="date-picker" id="di-today" hidden>오늘로 돌아가기</button>
+            </div>
+          </header>
+          <div class="body">
+            <div class="context" id="di-context" aria-label="인사이트 위의 기존 화면"></div>
+            <section class="insight" id="di-card" aria-labelledby="di-title">
+              <div class="card-top">
+                <h3 id="di-title">오늘 인사이트</h3>
+                <p class="stamp" id="di-stamp"></p>
+              </div>
+              <div class="lead" id="di-lead" aria-live="polite"></div>
+              <div class="marks" id="di-marks"></div>
+              <div class="actions">
+                <button class="action retry" id="di-retry" type="button" hidden>다시 시도</button>
+                <button class="action" id="di-evidence-link" type="button">측정 근거<span class="chevron" aria-hidden="true">›</span></button>
+              </div>
+              <p id="di-plan" class="caption plan"></p>
+            </section>
+            <div id="di-timeline" class="timeline"></div>
+          </div>
+          <ul class="tabs" aria-label="탭 배치 예시">
+            <li aria-current="page"><span class="tab-mark" aria-hidden="true">♥</span>Today</li>
+            <li><span class="tab-mark fire" aria-hidden="true"></span>Activity</li>
+            <li><span class="tab-mark leaf" aria-hidden="true"></span>Wellness</li>
+            <li><span class="tab-mark" aria-hidden="true">☷</span>Life</li>
+          </ul>
+        </section>
+        <section id="di-detail" aria-labelledby="di-detail-title" hidden>
+          <header class="app-banner">
+            <button type="button" class="back" id="di-back"><span aria-hidden="true">‹</span> Today로 돌아가기</button>
+            <h2 id="di-detail-title">측정 근거</h2>
+            <div class="date-line">
+              <p class="caption" id="di-detail-day"></p>
+              <p class="stamp" id="di-detail-stamp"></p>
+            </div>
+          </header>
+          <div class="body" id="di-detail-body"></div>
+        </section>
+        <div class="home-indicator" aria-hidden="true"></div>
+      </div>
+    </div>
+    <aside class="personalization" aria-label="시안 표시 설정">
+      <label class="control">화면 모드
+        <select id="di-theme">
+          <option value="auto">시스템</option>
+          <option value="light">라이트</option>
+          <option value="dark">다크</option>
+        </select>
+      </label>
+      <label class="control">글씨 크기
+        <select id="di-text">
+          <option value="normal">기본</option>
+          <option value="large">큰 글씨</option>
+        </select>
+      </label>
+    </aside>
+  </div>
+</div>
+<script>
+(() => {
+  const preview = document.getElementById('dune-insight-preview');
+  const byId = (name) => preview.querySelector('#di-' + name);
+  const scene = byId('scene');
+  const date = byId('date');
+  const home = byId('home');
+  const detail = byId('detail');
+  const evidenceLink = byId('evidence-link');
+  const retry = byId('retry');
+  const today = '2026년 12월 16일 수요일';
+  const sleep = {
+    title: '지난밤 수면',
+    tone: 'sleep',
+    rows: [
+      ['채택 출처', 'Apple Watch · 건강 앱'],
+      ['수면 구간', '12월 15일 23:27 ~ 12월 16일 07:12'],
+      ['총 수면 시간', '7시간 12분'],
+      ['비교 기간', '12월 2일 ~ 12월 15일'],
+      ['평균에 포함된 날', '14일 중 10일'],
+      ['기록한 날의 평균', '6시간 48분']
+    ]
+  };
+  const vitals = {
+    title: '수면 외 측정',
+    rows: [['안정시 심박수', '56 bpm · 07:09'], ['안정시 심박수 출처', 'Apple Watch · 건강 앱'],
+      ['안정시 심박수 개인 범위', '54–61 bpm'], ['심박 변이도 (HRV)', '아직 기록 없음']]
+  };
+  const workout = {
+    title: '실외 달리기',
+    tone: 'activity',
+    rows: [
+      ['운동 출처', 'Apple Watch · 건강 앱'],
+      ['운동 시간대', '12:10 ~ 12:42'],
+      ['운동 시간', '32분'],
+      ['거리', '4.8 km'],
+      ['기록 수신', '12:46']
+    ]
+  };
+  const scenarios = {
+    morning: {
+      day: today, stamp: '08:10 기준', tone: 'sleep', art: 'moon', label: '지난밤 수면',
+      value: '7<span class="unit">시간</span> 12<span class="unit">분</span>',
+      reason: '이전 14일 중 기록이 있는 10일의 평균보다 <strong>24분</strong> 길어요.',
+      note: '안정시 심박수 56 bpm · 07:09',
+      marks: [['지난밤', '7시간 12분', 432], ['기록한 날 평균', '6시간 48분', 408]], scale: 480,
+      cards: [sleep, vitals]
+    },
+    pending: {
+      day: today, stamp: '12:43 조회', tone: 'activity', art: 'signal-art', label: '운동 종료 · 12:42',
+      status: '운동 기록 확인 중', reason: '운동 시간과 거리를 확인하고 있어요.',
+      cards: [{title: '수신 대기 중인 운동', tone: 'activity', rows: [
+        ['운동 종료 신호', '12:42 · DUNE'],
+        ['운동 기록', '수신 대기'],
+        ['운동 시간과 거리', '기록 수신 후 표시']
+      ]}, sleep, vitals]
+    },
+    workout: {
+      day: today, stamp: '12:47 기준', tone: 'activity', art: 'track-art', label: '실외 달리기 · 12:42 종료',
+      value: '32<span class="unit">분</span>', reason: '<strong>4.8 km</strong>',
+      note: '12:46에 운동 기록을 받았어요.',
+      cards: [workout, sleep, vitals]
+    },
+    evening: {
+      day: today, stamp: '20:35 기준', tone: 'activity', art: 'sunset', label: '오늘 기록한 운동 · 2건',
+      value: '50<span class="unit">분</span>', reason: '걸음 수 <strong>8,426걸음</strong>',
+      note: '오늘 00:00부터 20:35까지 확인한 기록이에요.',
+      marks: [['실외 달리기', '32분', 32], ['걷기', '18분', 18]], scale: 50, stacked: true,
+      cards: [{title: '오늘 활동', tone: 'activity', rows: [
+        ['조회 범위', '12월 16일 00:00 ~ 20:35'],
+        ['확인된 운동 합계', '2건 · 50분'],
+        ['실외 달리기', '12:10 ~ 12:42 · 32분'],
+        ['걷기', '18:06 ~ 18:24 · 18분'],
+        ['운동 출처', '건강 앱 · 중복 제외'],
+        ['걸음 수', '8,426걸음 · 건강 앱 일별 집계']
+      ]}, sleep, vitals]
+    },
+    partial: {
+      day: today, stamp: '08:10 기준', tone: 'sleep', art: 'moon', label: '지난밤 수면',
+      value: '7<span class="unit">시간</span> 12<span class="unit">분</span>',
+      reason: '이전 14일에 비교할 수면 기록이 없어요.',
+      note: '심박 변이도(HRV)는 아직 기록이 없어요.',
+      cards: [{title: '지난밤 수면', tone: 'sleep', rows: [
+        ...sleep.rows.slice(0, 4), ['비교 기준', '이전 14일에 비교 가능 기록 없음']
+      ]}, vitals]
+    },
+    error: {
+      day: today, stamp: '08:10 조회', tone: 'neutral',
+      status: '기록을 불러오지 못했어요',
+      cards: [{title: '조회 결과', tone: 'neutral', rows: [
+        ['조회 시도', '12월 16일 08:10'],
+        ['수면 · 심박 기록', '불러오지 못했어요']
+      ]}]
+    },
+    retrying: {
+      day: today, stamp: '', tone: 'neutral', status: '기록을 불러오는 중이에요',
+      cards: [{title: '조회 결과', tone: 'neutral', rows: [
+        ['수면 · 심박 기록', '불러오는 중']
+      ]}]
+    },
+    history: {
+      archived: true, day: '2026년 12월 14일 월요일', stamp: '12월 14일 하루 기준', tone: 'sleep', art: 'moon',
+      title: '12월 14일 기록', label: '12월 14일에 끝난 수면',
+      value: '6<span class="unit">시간</span> 40<span class="unit">분</span>',
+      reason: '이전 14일 중 기록이 있는 9일의 평균보다 <strong>16분</strong> 짧아요.',
+      marks: [['선택일', '6시간 40분', 400], ['기록한 날 평균', '6시간 56분', 416]], scale: 480,
+      cards: [{title: '선택일 수면', tone: 'sleep', rows: [
+        ['계산 기준 시각', '12월 15일 00:00 · 선택일 종료'],
+        ['조회 범위', '12월 14일 하루'],
+        ['채택 출처', 'Apple Watch · 건강 앱'],
+        ['수면 구간', '12월 13일 23:46 ~ 12월 14일 06:56'],
+        ['총 수면 시간', '6시간 40분'],
+        ['비교 기간', '11월 30일 ~ 12월 13일'],
+        ['평균에 포함된 날', '14일 중 9일'],
+        ['기록한 날의 평균', '6시간 56분']
+      ]}, {title: '수면 외 측정', rows: [
+        ['안정시 심박수', '59 bpm · 06:53'], ['안정시 심박수 출처', 'Apple Watch · 건강 앱'],
+        ['안정시 심박수 개인 범위', '55–62 bpm'], ['심박 변이도 (HRV)', '이 날짜에 기록 없음']
+      ]}]
+    },
+    'history-missing': {
+      archived: true, day: '2026년 12월 13일 일요일', stamp: '12월 13일 하루 기준', tone: 'neutral',
+      title: '12월 13일 기록', status: '이 날짜에 확인된 기록이 없어요',
+      cards: [{title: '선택일 조회 결과', tone: 'neutral', rows: [
+        ['계산 기준 시각', '12월 14일 00:00 · 선택일 종료'],
+        ['조회 범위', '12월 13일 하루'],
+        ['수면', '기록 없음'],
+        ['안정시 심박수', '기록 없음'],
+        ['심박 변이도 (HRV)', '기록 없음']
+      ]}]
+    }
+  };
+
+  let selected = 'morning';
+  let liveScene = 'morning';
+  let request = 0;
+  let returnScroll = 0;
+
+  function artFor(state) {
+    return state.art ? `<span class="lead-art ${state.art}" aria-hidden="true"></span>` : '';
+  }
+
+  function renderDetail(snapshot) {
+    byId('detail-day').textContent = snapshot.day;
+    byId('detail-stamp').textContent = snapshot.stamp;
+    const highlight = snapshot.value ? `
+      <div class="lead detail-lead" data-tone="${snapshot.tone}">
+        ${artFor(snapshot)}
+        <p class="lead-label">${snapshot.label}</p>
+        <p class="key-value">${snapshot.value}</p>
+      </div>` : '';
+    byId('detail-body').innerHTML = highlight + snapshot.cards.map((card) => `
+      <section class="evidence-card" data-tone="${card.tone || ''}">
+        <h3>${card.title}</h3>
+        <dl class="facts">
+          ${card.rows.map(([label, value]) => `<div class="fact"><dt>${label}</dt><dd>${value}</dd></div>`).join('')}
+        </dl>
+      </section>`).join('');
+  }
+
+  function renderMarks(state) {
+    const marks = byId('marks');
+    marks.hidden = !state.marks;
+    marks.innerHTML = '';
+    if (!state.marks) return;
+
+    const track = (amount) => `<span class="track" aria-hidden="true">
+      <span class="fill" style="inline-size: ${amount / state.scale * 100}%"></span>
+    </span>`;
+    const stack = state.stacked ? `<div class="track composition" aria-hidden="true">
+      ${state.marks.map(([, , amount]) => `<span class="fill" style="flex: ${amount}"></span>`).join('')}
+    </div>` : '';
+    marks.innerHTML = stack + state.marks.map(([label, value, amount], index) => `
+      <div class="mark-row${index ? ' reference' : ''}">
+        <span>${state.stacked ? '<span class="dot" aria-hidden="true"></span>' : ''}${label}</span><strong>${value}</strong>
+        ${state.stacked ? '' : track(amount)}
+      </div>`).join('');
+  }
+
+  function renderHome() {
+    const state = scenarios[selected];
+    const past = !!state.archived;
+    const missingDay = selected === 'history-missing';
+    const evening = selected === 'evening';
+    scene.value = selected === 'retrying' ? 'error' : selected;
+    date.value = past ? selected : 'today';
+    byId('home-day').textContent = state.day;
+    byId('today').hidden = !past;
+    byId('receive').hidden = selected !== 'pending';
+    byId('card').dataset.tone = state.tone;
+    byId('title').textContent = state.title || '오늘 인사이트';
+    byId('stamp').textContent = state.stamp;
+    byId('context').innerHTML = past
+      ? `<div class="context-line"><span>컨디션</span><strong>${missingDay ? '저장 기록 없음' : '76점'}</strong>
+           ${missingDay ? '' : '<span class="caption">22:00에 저장</span>'}</div>`
+      : `<div class="context-line"><strong class="context-ring">82</strong><span>컨디션</span></div>
+         <div class="context-line"><span>에너지 잔량</span><strong>${evening ? '31%' : '74%'}</strong>
+           <span class="caption">${evening ? '20:25' : '08:00'} 추정</span></div>`;
+    byId('lead').innerHTML = `
+      ${artFor(state)}
+      ${state.label ? `<p class="lead-label">${state.label}</p>` : ''}
+      <p class="key-value${state.status ? ' status' : ''}">${state.status || state.value}</p>
+      ${state.reason ? `<p class="reason">${state.reason}</p>` : ''}
+      ${state.note ? `<p class="secondary">${state.note}</p>` : ''}`;
+    renderMarks(state);
+    const loading = selected === 'retrying';
+    retry.hidden = selected !== 'error' && !loading;
+    retry.setAttribute('aria-disabled', String(loading));
+    retry.textContent = loading ? '불러오는 중' : '다시 시도';
+    evidenceLink.setAttribute('aria-disabled', String(loading));
+    byId('plan').textContent = past
+      ? (missingDay ? '예정된 운동이 없어요' : '예정 운동 · 걷기')
+      : (selected === 'workout' || evening ? '예정한 운동을 마쳤어요' : '예정 운동 · 실외 달리기');
+    byId('timeline').innerHTML = past
+      ? `<strong>운동 기록</strong><p class="caption">${missingDay ? '기록 없음' : '걷기 · 25분'}</p>`
+      : '<strong>하루 타임라인</strong>';
+  }
+
+  function selectScene(next, focusTarget) {
+    request += 1;
+    selected = next;
+    if (!scenarios[next].archived) liveScene = next;
+    if (!detail.hidden) showHome();
+    renderHome();
+    if (focusTarget) focusTarget.focus({ preventScroll: true });
+  }
+
+  function showHome() {
+    const wasDetail = !detail.hidden;
+    detail.hidden = true;
+    home.hidden = false;
+    if (wasDetail) {
+      evidenceLink.focus({ preventScroll: true });
+      window.scrollTo(0, returnScroll);
+    }
+  }
+
+  scene.addEventListener('change', () => selectScene(scene.value, scene));
+  date.addEventListener('change', () => selectScene(date.value === 'today' ? liveScene : date.value));
+  byId('today').addEventListener('click', () => selectScene(liveScene, date));
+  byId('receive').addEventListener('click', () => selectScene('workout', scene));
+  byId('theme').addEventListener('change', (event) => { preview.dataset.appearance = event.target.value; });
+  byId('text').addEventListener('change', (event) => { preview.dataset.text = event.target.value; });
+  evidenceLink.addEventListener('click', () => {
+    if (selected === 'retrying') return;
+    returnScroll = window.scrollY;
+    renderDetail(scenarios[selected]);
+    home.hidden = true;
+    detail.hidden = false;
+    byId('back').focus();
+  });
+  byId('back').addEventListener('click', showHome);
+  detail.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') showHome();
+  });
+  retry.addEventListener('click', () => {
+    if (selected !== 'error') return;
+    const expected = ++request;
+    selected = 'retrying';
+    renderHome();
+    setTimeout(() => {
+      if (request !== expected) return;
+      const restoreFocus = document.activeElement === retry;
+      selected = 'morning';
+      liveScene = selected;
+      renderHome();
+      if (restoreFocus) evidenceLink.focus({ preventScroll: true });
+    }, 650);
+  });
+  renderHome();
+})();
+</script>
+</section>
+</body>
+</html>
