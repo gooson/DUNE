@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "app_contract": "app-contract.md",
   "themes": [
     {
@@ -363,6 +363,17 @@
         "layout": "../layout-map/activity-muscle-map-detail-a03.html",
         "status": "native-verified",
         "actual": "../phone-design-map/actual/a03-muscle-recovery-volume-2026-12-16/index.html"
+      }
+    },
+    {
+      "id": "muscle-map-refresh-a03",
+      "name": "A03 · 근육 지도 상세 재배치",
+      "title": "Muscle Map · Compact Evidence",
+      "file": "dune-muscle-map-refresh-a03.html",
+      "detail": "승인한 Astra iPhone 시안. 앞뒤 지도와 회복을 한 표면에 두고, 원본 세트가 없는 경우에도 확인된 운동과 시간을 표시한다. 합성 기록을 사용한다.",
+      "implementation": {
+        "layout": "../layout-map/activity-muscle-map-detail-a03.html",
+        "status": "planned"
       }
     },
     {
