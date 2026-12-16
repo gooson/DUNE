@@ -33,6 +33,19 @@ final class TabThemePreferencesUITests: SeededUITestBaseCase {
         XCTAssertEqual(lifeComesFirst, expected)
     }
 
+    private func dismissThemeIconConfirmations() {
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let alert = springboard.alerts.firstMatch
+        // An existing icon confirmation can be replaced by a late theme update.
+        for _ in 0..<3 {
+            guard alert.waitForExistence(timeout: 2), alert.buttons.count == 1 else { return }
+            let confirmation = alert.buttons.firstMatch
+            guard ["OK", "확인"].contains(confirmation.label), confirmation.isHittable else { return }
+            confirmation.tap()
+            if alert.waitForNonExistence(timeout: 2) { return }
+        }
+    }
+
     private func openLayout() {
         navigateToSettings()
         tap("settings-tab-layout")
@@ -143,7 +156,7 @@ final class TabThemePreferencesUITests: SeededUITestBaseCase {
         XCTAssertFalse(theme.isSelected, "Preview cancellation must preserve the current theme")
         theme.auditTap()
         tap(AXID.settingsThemeApply)
-        dismissIconConfirmation()
+        dismissThemeIconConfirmations()
         _ = waitForElement(AXID.dashboardHeroCondition)
         addScreenshotAttachment(named: "T03-contour-applied-today")
         tap(AXID.dashboardHeroCondition)
