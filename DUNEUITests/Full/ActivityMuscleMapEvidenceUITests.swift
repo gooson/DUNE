@@ -12,6 +12,7 @@ final class ActivityMuscleMapEvidenceUITests: SeededUITestBaseCase {
     func testRecordedVolumeDrillsIntoOriginalSetsAndPreservesSelection() {
         openMuscleMap()
         addScreenshotAttachment(named: "A03 common normal muscle map")
+        VisualAudit.capture("A03 common normal muscle map")
 
         selectMuscle("chest")
         selectFourteenDays()
@@ -23,6 +24,7 @@ final class ActivityMuscleMapEvidenceUITests: SeededUITestBaseCase {
         XCTAssertTrue(workout.waitForExistence(timeout: 10), "The original chest workout should be listed")
         reveal(workout)
         addScreenshotAttachment(named: "A03 common chest recorded volume 14 days")
+        VisualAudit.capture("A03 common chest recorded volume 14 days")
         workout.tap()
 
         XCTAssertTrue(element("a03-set-record").waitForExistence(timeout: 10),
@@ -30,6 +32,7 @@ final class ActivityMuscleMapEvidenceUITests: SeededUITestBaseCase {
         XCTAssertTrue(element("a03-set-totals").waitForExistence(timeout: 5),
                       "The detail must show set totals")
         addScreenshotAttachment(named: "A03 common original chest set record")
+        VisualAudit.capture("A03 common original chest set record")
 
         let back = app.navigationBars.buttons.element(boundBy: 0)
         XCTAssertTrue(back.waitForExistence(timeout: 5), "Back to muscle map should be available")
@@ -56,10 +59,12 @@ final class ActivityMuscleMapEvidenceUITests: SeededUITestBaseCase {
                       "A weightless original workout must remain visible")
         reveal(workout)
         addScreenshotAttachment(named: "A03 iPhone unweighted recorded volume")
+        VisualAudit.capture("A03 iPhone unweighted recorded volume")
         workout.tap()
         XCTAssertTrue(element("a03-set-record").waitForExistence(timeout: 10))
         XCTAssertTrue(element("a03-set-totals").waitForExistence(timeout: 5))
         addScreenshotAttachment(named: "A03 iPhone original unweighted set record")
+        VisualAudit.capture("A03 iPhone original unweighted set record")
 
         let back = app.navigationBars.buttons.element(boundBy: 0)
         XCTAssertTrue(back.waitForExistence(timeout: 5))
@@ -70,10 +75,12 @@ final class ActivityMuscleMapEvidenceUITests: SeededUITestBaseCase {
                       "A mapped workout should remain discoverable even when original sets are missing")
         reveal(workout)
         addScreenshotAttachment(named: "A03 iPhone no original workout")
+        VisualAudit.capture("A03 iPhone no original workout")
         workout.tap()
         XCTAssertTrue(element("a03-original-unavailable").waitForExistence(timeout: 5),
                       "The detail must explain that the original set records are unavailable")
         addScreenshotAttachment(named: "A03 iPhone original sets unavailable detail")
+        VisualAudit.capture("A03 iPhone original sets unavailable detail")
     }
 
     func testQuadricepsOriginalSetTotalsMatchNormalMapEvidence() {
@@ -86,6 +93,7 @@ final class ActivityMuscleMapEvidenceUITests: SeededUITestBaseCase {
         XCTAssertTrue(workout.waitForExistence(timeout: 10))
         reveal(workout)
         addScreenshotAttachment(named: "A03 common quadriceps recorded volume")
+        VisualAudit.capture("A03 common quadriceps recorded volume")
         workout.tap()
         let totals = element("a03-set-totals")
         XCTAssertTrue(totals.waitForExistence(timeout: 10))
@@ -95,6 +103,7 @@ final class ActivityMuscleMapEvidenceUITests: SeededUITestBaseCase {
         XCTAssertTrue(totals.label.contains("2,320") || totalText.waitForExistence(timeout: 5),
                       "80 kg × (10 + 10 + 9) must equal 2,320 kg")
         addScreenshotAttachment(named: "A03 common quadriceps original 2320 kg sets")
+        VisualAudit.capture("A03 common quadriceps original 2320 kg sets")
     }
 
     private func openMuscleMap() {
@@ -107,7 +116,7 @@ final class ActivityMuscleMapEvidenceUITests: SeededUITestBaseCase {
     private func selectMuscle(_ rawValue: String) {
         let picker = app.buttons["a03-muscle-picker"].firstMatch
         XCTAssertTrue(picker.waitForExistence(timeout: 10))
-        reveal(picker)
+        reveal(picker, inMapPane: true)
         picker.tap()
         let option = app.buttons["a03-muscle-option-\(rawValue)"].firstMatch
         XCTAssertTrue(option.waitForExistence(timeout: 5), "Missing muscle menu option: \(rawValue)")
@@ -123,9 +132,10 @@ final class ActivityMuscleMapEvidenceUITests: SeededUITestBaseCase {
 
     /// A03's volume controls live in the secondary pane on iPad; the map pane
     /// never moves while revealing a row or control there.
-    private func reveal(_ target: XCUIElement) {
+    private func reveal(_ target: XCUIElement, inMapPane: Bool = false) {
         let summary = app.scrollViews["musclemap-detail-summary-scroll"].firstMatch
-        let scroll = summary.exists ? summary : app.scrollViews["musclemap-detail-map-scroll"].firstMatch
+        let map = app.scrollViews["musclemap-detail-map-scroll"].firstMatch
+        let scroll = inMapPane ? map : (summary.exists ? summary : map)
         XCTAssertTrue(app.revealFullyVisible(target.identifier, in: scroll, maxMoves: 12),
                       "A03 control must fit in its own scroll viewport: \(target.identifier)")
     }

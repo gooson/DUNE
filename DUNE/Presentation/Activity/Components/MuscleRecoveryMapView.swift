@@ -9,6 +9,7 @@ struct MuscleRecoveryMapView: View {
     var recoverySummaryStates: [MuscleFatigueState]? = nil
     var modeSelection: Binding<MapMode>? = nil
     var selectedMuscle: MuscleGroup? = nil
+    var showsUnrecordedSets = false
     let onMuscleSelected: (MuscleGroup) -> Void
 
     // MARK: - Mode
@@ -38,10 +39,18 @@ struct MuscleRecoveryMapView: View {
             headerSection
             bodyDiagramSection
             if selectedMuscle != nil {
-                Text(subtitle)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                    Text(subtitle)
+                    if selectedMode == .recovery || showsUnrecordedSets {
+                        Label("Gray areas have insufficient records", systemImage: "circle.dotted")
+                    }
+                    if selectedMode == .volume {
+                        Text("Weekly sets are adjusted for supporting muscles.")
+                    }
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
         .animation(.easeInOut(duration: 0.3), value: selectedMode)
@@ -204,6 +213,7 @@ struct MuscleRecoveryMapView: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(Text(part.muscle.displayName))
+                    .accessibilityValue(muscleValue(state: byMuscle[part.muscle]))
                     .accessibilityAddTraits(selectedMuscle == part.muscle ? .isSelected : [])
                     .accessibilityIdentifier(
                         "musclemap-body-\(isFront ? "front" : "back")-\(part.muscle.rawValue)"
@@ -240,8 +250,25 @@ struct MuscleRecoveryMapView: View {
             let level = state?.fatigueLevel ?? .noData
             return (level.color(for: colorScheme), level.strokeColor(for: colorScheme))
         case .volume:
-            let intensity = VolumeIntensity.from(sets: state?.weeklyVolume ?? 0)
+            let sets = state?.weeklyVolume ?? 0
+            if showsUnrecordedSets && sets == 0 {
+                return (FatigueLevel.noData.color(for: colorScheme), FatigueLevel.noData.strokeColor(for: colorScheme))
+            }
+            let intensity = VolumeIntensity.from(sets: sets)
             return (intensity.color, intensity.strokeColor)
+        }
+    }
+
+    private func muscleValue(state: MuscleFatigueState?) -> String {
+        switch selectedMode {
+        case .recovery:
+            (state?.fatigueLevel ?? .noData).displayName
+        case .volume:
+            if showsUnrecordedSets && (state?.weeklyVolume ?? 0) == 0 {
+                String(localized: "No Data")
+            } else {
+                String(localized: "\(state?.weeklyVolume ?? 0) sets")
+            }
         }
     }
 }

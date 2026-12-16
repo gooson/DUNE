@@ -388,50 +388,77 @@ final class ActivityViewModel {
     }
 
     private func rebuildMuscleMapEvidence() {
-        let localIDs = Set(manualRecordsCache.map(\.id))
-        let linkedHKIDs = Set(manualRecordsCache.compactMap(\.healthKitWorkoutID))
+        let tombstones = DeletedWorkoutTombstoneStore.shared.tombstonedIDs
         let calendar = Calendar.current
         let now = Date()
         let start = calendar.date(byAdding: .day, value: -27, to: calendar.startOfDay(for: now)) ?? now
-        var records = manualRecordsCache.filter { $0.date >= start && $0.date <= now }.map { record -> MuscleMapEvidence.Record in
-            let definition = record.exerciseDefinitionID.flatMap { library.exercise(byID: $0) }
-            let sets = (record.sets ?? []).sorted { $0.setNumber < $1.setNumber }.map { set in
-                MuscleMapEvidence.Set(id: set.id.uuidString, number: set.setNumber, type: set.setType,
-                                      isCompleted: set.isCompleted, weightKg: set.weight, reps: set.reps)
-            }
-            return MuscleMapEvidence.Record(
-                sourceID: "record-\(record.id.uuidString)", date: record.date,
-                exerciseName: definition?.localizedName ?? localizedExerciseName(record.exerciseType),
-                primaryMuscles: record.primaryMuscles.isEmpty ? (definition?.primaryMuscles ?? []) : record.primaryMuscles,
-                secondaryMuscles: record.primaryMuscles.isEmpty ? (definition?.secondaryMuscles ?? []) : record.secondaryMuscles,
-                sets: sets, origin: .local, hasOriginalSets: !sets.isEmpty,
-                durationMinutes: record.duration > 0 ? record.duration / 60 : nil,
-                storedVolumeKg: record.completedSets.trainingVolume(),
-                isBodyweightExercise: (record.equipment ?? definition?.equipment) == .bodyweight)
+        let visibleLocals = manualRecordsCache.filter {
+            $0.date >= start && $0.date <= now &&
+                !tombstones.contains("record-\($0.id.uuidString)") &&
+                !($0.healthKitWorkoutID.map(tombstones.contains) ?? false)
         }
-        var workoutsByID = Dictionary(uniqueKeysWithValues: exerciseMixWorkouts.map { ($0.id, $0) })
-        for workout in recentWorkouts where workoutsByID[workout.id] == nil ||
-            (workoutsByID[workout.id]?.strengthArchive == nil && workout.strengthArchive != nil) {
+        let localIDs = Set(visibleLocals.map(\.id))
+        let linkedHKIDs = Set(visibleLocals.compactMap(\.healthKitWorkoutID))
+
+        // The two HealthKit queries can overlap. Preserve the copy with original sets.
+        var workoutsByID: [String: WorkoutSummary] = [:]
+        for workout in exerciseMixWorkouts + recentWorkouts {
+            guard !workout.id.isEmpty, workout.date >= start, workout.date <= now,
+                  !tombstones.contains(workout.id),
+                  !(workout.strengthArchive.map { tombstones.contains("record-\($0.recordID.uuidString)") } ?? false)
+            else { continue }
+            if let existing = workoutsByID[workout.id],
+               existing.strengthArchive != nil || workout.strengthArchive == nil { continue }
             workoutsByID[workout.id] = workout
         }
+        let archivedByRecordID = Dictionary(workoutsByID.values.compactMap { workout in
+            workout.strengthArchive.map { ($0.recordID, workout) }
+        }, uniquingKeysWith: { first, _ in first })
         var libraryByName: [String: ExerciseDefinition] = [:]
         for definition in library.allExercises() {
             libraryByName[definition.name.lowercased()] = definition
             libraryByName[definition.localizedName.lowercased()] = definition
         }
-        for workout in workoutsByID.values where workout.date >= start && workout.date <= now {
-            if linkedHKIDs.contains(workout.id) || hasMatchingRecord(for: workout) { continue }
-            if let archive = workout.strengthArchive, localIDs.contains(archive.recordID) { continue }
-            let definition = workout.strengthArchive?.exerciseDefinitionID.flatMap { library.exercise(byID: $0) }
-                ?? libraryByName[workout.type.lowercased()]
-            let sets = workout.strengthArchive?.sets.map { entry in
+        func originalSets(_ archive: WorkoutStrengthArchive) -> [MuscleMapEvidence.Set] {
+            archive.sets.map { entry in
                 MuscleMapEvidence.Set(id: entry.id.uuidString, number: entry.number,
                                       type: SetType(rawValue: entry.type) ?? .working, isCompleted: true,
                                       weightKg: entry.weight, reps: entry.reps)
-            } ?? []
+            }
+        }
+        var records = visibleLocals.map { record -> MuscleMapEvidence.Record in
+            let definition = record.exerciseDefinitionID.flatMap { library.exercise(byID: $0) }
+            let localSets = (record.sets ?? []).sorted { $0.setNumber < $1.setNumber }.map { set in
+                MuscleMapEvidence.Set(id: set.id.uuidString, number: set.setNumber, type: set.setType,
+                                      isCompleted: set.isCompleted, weightKg: set.weight, reps: set.reps)
+            }
+            let archived = !record.hasSetData ? archivedByRecordID[record.id]?.strengthArchive : nil
+            let sets = archived.map(originalSets) ?? localSets
+            return MuscleMapEvidence.Record(
+                sourceID: "record-\(record.id.uuidString)", date: record.date,
+                exerciseName: definition?.localizedName ?? localizedExerciseName(record.exerciseType),
+                primaryMuscles: record.primaryMuscles.isEmpty ? (definition?.primaryMuscles ?? []) : record.primaryMuscles,
+                secondaryMuscles: record.primaryMuscles.isEmpty ? (definition?.secondaryMuscles ?? []) : record.secondaryMuscles,
+                sets: sets, origin: archived == nil ? .local : .healthKit, hasOriginalSets: !sets.isEmpty,
+                durationMinutes: record.duration > 0 ? record.duration / 60 : nil,
+                storedVolumeKg: archived == nil ? record.completedSets.trainingVolume() : nil,
+                isBodyweightExercise: (record.equipment ?? definition?.equipment) == .bodyweight)
+        }
+        for workout in workoutsByID.values {
+            let archivedRecordIsVisible = workout.strengthArchive.map { localIDs.contains($0.recordID) } ?? false
+            if archivedRecordIsVisible { continue }
+            if linkedHKIDs.contains(workout.id), workout.strengthArchive == nil { continue }
+            if workout.isFromThisApp && workout.strengthArchive == nil && visibleLocals.contains(where: {
+                $0.healthKitWorkoutID == nil &&
+                    $0.exerciseType.caseInsensitiveCompare(workout.type) == .orderedSame &&
+                    abs($0.date.timeIntervalSince(workout.date)) < 120
+            }) { continue }
+            let definition = workout.strengthArchive?.exerciseDefinitionID.flatMap { library.exercise(byID: $0) }
+                ?? libraryByName[workout.type.lowercased()]
+            let sets = workout.strengthArchive.map(originalSets) ?? []
             records.append(MuscleMapEvidence.Record(
-                sourceID: workout.id,
-                date: workout.date, exerciseName: definition?.localizedName ?? workout.type,
+                sourceID: workout.id, date: workout.date,
+                exerciseName: definition?.localizedName ?? workout.type,
                 primaryMuscles: definition?.primaryMuscles ?? workout.activityType.primaryMuscles,
                 secondaryMuscles: definition?.secondaryMuscles ?? workout.activityType.secondaryMuscles,
                 sets: sets, origin: .healthKit, hasOriginalSets: !sets.isEmpty,

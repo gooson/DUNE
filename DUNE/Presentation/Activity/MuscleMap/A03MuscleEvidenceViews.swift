@@ -221,9 +221,12 @@ struct A03RecordedVolumeCard: View {
         } else if summary.reps > 0 {
             Text("\(summary.reps) reps").font(DS.Typography.cardScore.monospacedDigit())
         }
-        Text("\(summary.completedSetCount) sets completed")
-            .font(.subheadline.weight(.medium))
-            .foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+            Text("\(summary.completedSetCount) sets completed")
+            if weighted && summary.reps > 0 { Text("\(summary.reps) reps") }
+        }
+        .font(.subheadline.weight(.medium))
+        .foregroundStyle(.secondary)
     }
 
     private func volumeChart(_ daily: [MuscleMapEvidence.Day], weighted: Bool) -> some View {
@@ -237,6 +240,7 @@ struct A03RecordedVolumeCard: View {
         .chartXAxis { AxisMarks(values: .automatic(desiredCount: days == 7 ? 7 : 4)) }
         .chartYAxis { AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) }
         .frame(height: dynamicTypeSize.isAccessibilitySize ? 150 : 110)
+        .clipped()
         .accessibilityLabel(weighted ? Text("Training Volume by Day") : Text("Reps by Day"))
     }
 
