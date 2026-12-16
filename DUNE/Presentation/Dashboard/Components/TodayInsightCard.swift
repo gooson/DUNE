@@ -27,146 +27,180 @@ struct TodayInsightSnapshot {
         guard case .activity(let activity) = focus else { return false }
         return !activityLoading && activity.partial && activity.workouts.isEmpty && activity.steps == nil
     }
+
+    var hasReading: Bool {
+        switch focus {
+        case .sleep:
+            sleepMinutes != nil || evidence.restingHeartRate.reading != nil || evidence.hrv.reading != nil
+        case .pending: false
+        case .workout: true
+        case .activity(let activity): !activity.workouts.isEmpty || activity.steps != nil
+        }
+    }
+
+    var combinesMissingSleepAndHRV: Bool {
+        guard !historical, canReadHealth, case .missing = evidence.sleep, case .missing = evidence.hrv else {
+            return false
+        }
+        return true
+    }
 }
 
 struct TodayInsightHighlight: View {
     let snapshot: TodayInsightSnapshot
 
     @Environment(\.appTheme) private var theme
+    @Environment(\.colorScheme) private var colorScheme
+
+    private var style: InsightStyle { InsightStyle(theme: theme, colorScheme: colorScheme) }
 
     var body: some View {
         switch snapshot.focus {
         case .sleep:
             sleepHighlight
         case .pending(let completion):
-            TodayInsightSpotlight(tint: theme.metricActivity, symbol: "waveform.path") {
+            InsightLead(symbol: "clock", tint: theme.metricActivity, isStatus: true) {
                 Text("Checking workout record")
-                    .font(DS.Typography.sectionTitle)
+                    .fontWeight(.medium)
                     .accessibilityIdentifier("today-insight-pending")
                 LabeledContent("Workout ended") {
                     Text(completion.end, format: .dateTime.hour().minute())
                 }
-                .font(.subheadline)
+                .font(.footnote)
+                .foregroundStyle(style.supportingText)
             }
         case .workout(let workout):
-            TodayInsightSpotlight(tint: theme.metricActivity, symbol: "figure.run") {
+            InsightLead(symbol: "figure.run", tint: theme.metricActivity) {
                 Text(verbatim: workout.title)
-                    .font(.subheadline.weight(.semibold))
                     .accessibilityIdentifier("today-insight-workout")
-                if let duration = workout.duration, duration.isFinite, duration > 0 {
+                let duration = workout.duration.flatMap { $0.isFinite && $0 > 0 ? $0 : nil }
+                if let duration {
                     Text(insightDuration(duration))
-                        .font(DS.Typography.heroScore.monospacedDigit())
+                        .font(DS.Typography.cardScore.monospacedDigit())
                 }
                 if let distance = workout.distance, distance.isFinite, distance > 0 {
                     Text(insightDistance(distance))
-                        .font(.subheadline.weight(.semibold))
+                        .font(duration == nil ? DS.Typography.cardScore.monospacedDigit() : .subheadline)
                 }
-                if let end = workout.end {
-                    LabeledContent(workout.estimatesEnd ? LocalizedStringKey("Estimated workout end") : "Workout ended") {
-                        Text(end, format: .dateTime.hour().minute())
-                    }
-                    .font(.caption)
+            }
+            if let end = workout.end {
+                LabeledContent(workout.estimatesEnd ? LocalizedStringKey("Estimated workout end") : "Workout ended") {
+                    Text(end, format: .dateTime.hour().minute())
                 }
+                .font(.footnote)
+                .foregroundStyle(style.supportingText)
             }
         case .activity(let activity):
-            TodayInsightSpotlight(tint: theme.metricActivity, symbol: "sun.horizon") {
-                Text("Today’s activity")
-                    .font(.subheadline.weight(.semibold))
-                    .accessibilityIdentifier("today-insight-activity")
-                if let duration = activity.totalDuration {
-                    Text(insightDuration(duration))
-                        .font(DS.Typography.heroScore.monospacedDigit())
-                }
-                if !activity.workouts.isEmpty {
-                    Text("Workouts: \(activity.workouts.count.formatted())")
-                        .font(.subheadline)
-                }
-                if let steps = activity.steps {
-                    let count = steps.formatted(.number.precision(.fractionLength(0)))
-                    Text("\(count) steps")
-                        .font(activity.totalDuration == nil ? DS.Typography.cardScore : .subheadline.weight(.semibold))
-                }
-                if !snapshot.canReadHealth, activity.workouts.isEmpty {
+            activityHighlight(activity)
+        }
+    }
+
+    @ViewBuilder
+    private func activityHighlight(_ activity: TodayInsight.Activity) -> some View {
+        let stepsOnly = activity.workouts.isEmpty && activity.steps != nil
+        InsightLead(symbol: stepsOnly ? "figure.walk" : "sun.horizon",
+                    tint: stepsOnly ? theme.metricSteps : theme.metricActivity, isStatus: !snapshot.hasReading) {
+            Text("Today’s activity")
+                .fontWeight(.semibold)
+                .accessibilityIdentifier("today-insight-activity")
+            if let duration = activity.totalDuration {
+                Text(insightDuration(duration))
+                    .font(DS.Typography.cardScore.monospacedDigit())
+            }
+            if !activity.workouts.isEmpty {
+                Text("Workouts: \(activity.workouts.count.formatted())")
+                    .font(.subheadline)
+            }
+            if let steps = activity.steps {
+                let count = steps.formatted(.number.precision(.fractionLength(0)))
+                Text("\(count) steps")
+                    .font(activity.totalDuration == nil ? DS.Typography.cardScore.monospacedDigit() : .subheadline)
+            }
+            if !snapshot.hasReading {
+                if !snapshot.canReadHealth {
                     Text("Health data unavailable")
-                        .font(.subheadline)
-                } else if snapshot.activityLoading, activity.workouts.isEmpty, activity.steps == nil {
+                } else if snapshot.activityLoading {
                     Text("Checking activity records")
-                        .font(.subheadline)
                 } else if snapshot.activityUnavailable {
                     Text("Activity records could not be loaded.")
-                        .font(.subheadline)
-                } else if activity.partial {
-                    Text("Shows activity records that could be confirmed.")
-                        .font(.caption)
-                } else if activity.workouts.isEmpty, activity.steps == nil {
-                    Text("No activity records yet today.")
-                        .font(.subheadline)
-                }
-            }
-        }
-    }
-
-    private var sleepHighlight: some View {
-        TodayInsightSpotlight(tint: snapshot.sleepMinutes == nil ? theme.sandColor : theme.metricSleep,
-                              symbol: snapshot.sleepMinutes == nil ? "waveform.path" : "moon.stars.fill") {
-            if let sleep = snapshot.sleepMinutes {
-                Text(snapshot.historical ? LocalizedStringKey("Sleep on this date") : "Last night’s sleep")
-                    .font(.subheadline.weight(.semibold))
-                Text(VitalSourceMetric.sleep.formatted(sleep))
-                    .font(DS.Typography.heroScore.monospacedDigit())
-                    .accessibilityIdentifier(snapshot.historical ? "today-date-sleep" : "today-brief-sleep")
-                if let comparison = snapshot.evidence.sleepComparison {
-                    TodayBriefEvidenceView.sleepInterpretation(comparison)
-                        .font(.subheadline)
-                        .accessibilityIdentifier("today-brief-sleep-interpretation")
-                    Text("Nights measured: \(comparison.measuredDays.formatted())")
-                        .font(.caption)
-                } else if snapshot.evidence.sleep.reading != nil {
-                    Text("No earlier sleep records to compare.")
-                        .font(.subheadline)
                 } else {
-                    Text("Measurement sources unavailable")
-                        .font(.subheadline)
+                    Text("No activity records yet today.")
                 }
-            } else if snapshot.failed {
-                Text("Records could not be loaded.")
-                    .font(DS.Typography.sectionTitle)
-                    .accessibilityIdentifier("today-insight-error")
-            } else if let rhr = snapshot.evidence.restingHeartRate.reading {
-                Text(VitalSourceMetric.rhr.title)
-                    .font(.subheadline.weight(.semibold))
-                Text(VitalSourceMetric.rhr.formatted(rhr.value))
-                    .font(DS.Typography.heroScore.monospacedDigit())
-                noSleepStatus
-                    .font(.caption)
-                    .accessibilityIdentifier("today-date-sleep")
-            } else if let hrv = snapshot.evidence.hrv.reading {
-                Text(VitalSourceMetric.hrv.title)
-                    .font(.subheadline.weight(.semibold))
-                Text(VitalSourceMetric.hrv.formatted(hrv.value))
-                    .font(DS.Typography.heroScore.monospacedDigit())
-                noSleepStatus
-                    .font(.caption)
-                    .accessibilityIdentifier("today-date-sleep")
+            }
+        }
+        if snapshot.hasReading, activity.partial {
+            Text("Shows activity records that could be confirmed.")
+                .font(.footnote)
+                .foregroundStyle(style.supportingText)
+        }
+    }
+
+    @ViewBuilder
+    private var sleepHighlight: some View {
+        if let sleep = snapshot.sleepMinutes {
+            InsightLead(symbol: VitalSourceMetric.sleep.symbolName, tint: theme.metricSleep) {
+                Text(snapshot.historical ? LocalizedStringKey("Sleep on this date") : "Last night’s sleep")
+                Text(VitalSourceMetric.sleep.formatted(sleep))
+                    .font(DS.Typography.cardScore.monospacedDigit())
+                    .accessibilityIdentifier(snapshot.historical ? "today-date-sleep" : "today-brief-sleep")
+            }
+            if let comparison = snapshot.evidence.sleepComparison {
+                TodayBriefEvidenceView.sleepInterpretation(comparison)
+                    .font(.subheadline)
+                    .accessibilityIdentifier("today-brief-sleep-interpretation")
+            } else if snapshot.evidence.sleep.reading != nil {
+                Text("No earlier sleep records to compare.")
+                    .font(.subheadline)
             } else {
+                Text("Measurement sources unavailable")
+                    .font(.subheadline)
+            }
+        } else if snapshot.failed {
+            InsightLead(symbol: "exclamationmark.circle", tint: style.accent, isStatus: true) {
+                Text("Records could not be loaded.")
+                    .accessibilityIdentifier("today-insight-error")
+            }
+        } else if let rhr = snapshot.evidence.restingHeartRate.reading {
+            fallbackReading(.rhr, value: rhr.value, tint: theme.metricRHR)
+        } else if let hrv = snapshot.evidence.hrv.reading {
+            fallbackReading(.hrv, value: hrv.value, tint: theme.metricHRV)
+        } else {
+            InsightLead(symbol: VitalSourceMetric.sleep.symbolName, tint: theme.metricSleep, isStatus: true) {
                 noSleepStatus
-                    .font(DS.Typography.sectionTitle)
                     .accessibilityIdentifier("today-date-sleep")
             }
         }
     }
 
-    private var noSleepStatus: Text {
+    @ViewBuilder
+    private func fallbackReading(_ metric: VitalSourceMetric, value: Double, tint: Color) -> some View {
+        InsightLead(symbol: metric.symbolName, tint: tint) {
+            Text(metric.title)
+            Text(metric.formatted(value))
+                .font(DS.Typography.cardScore.monospacedDigit())
+        }
+        noSleepStatus
+            .font(.footnote)
+            .foregroundStyle(style.supportingText)
+            .accessibilityIdentifier("today-date-sleep")
+    }
+
+    @ViewBuilder
+    private var noSleepStatus: some View {
         switch snapshot.historicalSleep {
-        case .readFailed: Text("Unable to load data.")
+        case .readFailed: Text("Sleep could not be loaded.")
         case .noHealthAccess: Text("Health data unavailable")
         default:
             if !snapshot.canReadHealth {
                 Text("Health data unavailable")
             } else if case .unavailable = snapshot.evidence.sleep {
                 Text("Sleep could not be loaded.")
+            } else if snapshot.historical {
+                LabeledContent(VitalSourceMetric.sleep.title) { Text("No record") }
+            } else if snapshot.combinesMissingSleepAndHRV {
+                Text("No sleep or HRV readings yet today.")
             } else {
-                Text(snapshot.historical ? LocalizedStringKey("No record") : "No sleep record")
+                Text("No sleep record yet today.")
             }
         }
     }
@@ -177,11 +211,19 @@ struct TodayInsightSleepBars: View {
     let comparison: TodayBriefEvidence.SleepComparison
     let historical: Bool
 
+    @Environment(\.appTheme) private var theme
+    @Environment(\.colorScheme) private var colorScheme
+
+    private var style: InsightStyle { InsightStyle(theme: theme, colorScheme: colorScheme) }
+
     var body: some View {
         let scale = max(1, minutes, comparison.averageMinutes)
         VStack(alignment: .leading, spacing: DS.Spacing.xs) {
             row(historical ? "Sleep on this date" : "Last night’s sleep", minutes: minutes, scale: scale, muted: false)
             row("Recent sleep average", minutes: comparison.averageMinutes, scale: scale, muted: true)
+            Text("Nights measured: \(comparison.measuredDays.formatted())")
+                .font(.caption)
+                .foregroundStyle(style.supportingText)
         }
     }
 
@@ -195,7 +237,7 @@ struct TodayInsightSleepBars: View {
             }
             .font(.caption)
             ProgressView(value: minutes, total: scale)
-                .tint(DS.Color.sleep.opacity(muted ? 0.64 : 1))
+                .tint(style.mark(theme.metricSleep).opacity(muted ? 0.64 : 1))
                 .accessibilityHidden(true)
         }
     }
@@ -204,7 +246,11 @@ struct TodayInsightSleepBars: View {
 struct TodayInsightActivityBars: View {
     let activity: TodayInsight.Activity
 
+    @Environment(\.appTheme) private var theme
+    @Environment(\.colorScheme) private var colorScheme
+
     var body: some View {
+        let tint = InsightStyle(theme: theme, colorScheme: colorScheme).mark(theme.metricActivity)
         let durations = activity.workouts.filter { ($0.duration ?? 0) > 0 && $0.duration?.isFinite == true }
         if let total = activity.totalDuration, !durations.isEmpty {
             VStack(alignment: .leading, spacing: DS.Spacing.xs) {
@@ -212,7 +258,7 @@ struct TodayInsightActivityBars: View {
                     HStack(spacing: 0) {
                         ForEach(Array(durations.enumerated()), id: \.element.id) { index, workout in
                             Rectangle()
-                                .fill(DS.Color.activity.opacity(index.isMultiple(of: 2) ? 1 : 0.48))
+                                .fill(tint.opacity(index.isMultiple(of: 2) ? 1 : 0.48))
                                 .frame(width: geometry.size.width * ((workout.duration ?? 0) / total))
                         }
                     }
@@ -229,7 +275,7 @@ struct TodayInsightActivityBars: View {
                         } label: {
                             HStack(spacing: DS.Spacing.xs) {
                                 Circle()
-                                    .fill(DS.Color.activity.opacity(index.isMultiple(of: 2) ? 1 : 0.48))
+                                    .fill(tint.opacity(index.isMultiple(of: 2) ? 1 : 0.48))
                                     .frame(width: DS.Spacing.xs, height: DS.Spacing.xs)
                                     .accessibilityHidden(true)
                                 Text(verbatim: workout.title)
@@ -261,6 +307,7 @@ struct TodayInsightEvidenceHeader: View {
             .accessibilityIdentifier("today-insight-evidence-cutoff")
         }
 
+        Divider()
         switch snapshot.focus {
         case .sleep:
             if snapshot.failed {
@@ -270,9 +317,7 @@ struct TodayInsightEvidenceHeader: View {
             TodayInsightHighlight(snapshot: snapshot)
         case .workout(let workout):
             TodayInsightHighlight(snapshot: snapshot)
-            StandardCard {
-                TodayInsightWorkoutFacts(workout: workout, showsSummary: false)
-            }
+            TodayInsightWorkoutFacts(workout: workout, showsSummary: false)
         case .activity(let activity):
             TodayInsightHighlight(snapshot: snapshot)
             if let steps = activity.steps {
@@ -280,9 +325,8 @@ struct TodayInsightEvidenceHeader: View {
                 LabeledContent("Apple Health") { Text("\(count) steps") }
             }
             ForEach(activity.workouts) { workout in
-                StandardCard {
-                    TodayInsightWorkoutFacts(workout: workout)
-                }
+                Divider()
+                TodayInsightWorkoutFacts(workout: workout)
             }
         }
     }
@@ -313,32 +357,6 @@ private struct TodayInsightWorkoutFacts: View {
         }
         .font(.subheadline)
         .frame(maxWidth: .infinity, alignment: .leading)
-    }
-}
-
-private struct TodayInsightSpotlight<Content: View>: View {
-    let tint: Color
-    let symbol: String
-    @ViewBuilder let content: () -> Content
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: DS.Spacing.xs, content: content)
-            .fixedSize(horizontal: false, vertical: true)
-            .padding(DS.Spacing.md)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .foregroundStyle(.white)
-            .background(alignment: .topTrailing) {
-                ZStack(alignment: .topTrailing) {
-                    LinearGradient(colors: [.black, .black.opacity(0.62)], startPoint: .bottomLeading, endPoint: .topTrailing)
-                        .background(tint)
-                    Image(systemName: symbol)
-                        .font(.system(size: 47, weight: .regular))
-                        .foregroundStyle(.white.opacity(0.15))
-                        .padding(DS.Spacing.sm)
-                        .accessibilityHidden(true)
-                }
-                .clipShape(RoundedRectangle(cornerRadius: DS.Radius.md))
-            }
     }
 }
 

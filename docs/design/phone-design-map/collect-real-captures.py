@@ -545,6 +545,11 @@ def render_portal() -> None:
     today_insight_gallery = "today-insight-2026-12-16/index.html"
     today_insight_link = (f'<p><a href="{today_insight_gallery}">오늘 인사이트 · T03·T21·T22 실제 화면</a></p>'
                           if (HERE / "actual" / today_insight_gallery).is_file() else '')
+    today_insight_theme_gallery = "today-insight-theme-2026-12-17/index.html"
+    today_insight_theme_link = (
+        f'<p><a href="{today_insight_theme_gallery}">오늘 인사이트 · 12개 테마의 실제 화면</a></p>'
+        if (HERE / "actual" / today_insight_theme_gallery).is_file() else ''
+    )
     today_navigation_gallery = "today-navigation-2026-12-13/index.html"
     today_navigation_link = (f'<p><a href="{today_navigation_gallery}">Today 큰 제목과 달력 버튼 · T03·T20·T21 실제 화면</a></p>'
                              if (HERE / "actual" / today_navigation_gallery).is_file() else '')
@@ -569,7 +574,7 @@ def render_portal() -> None:
             '.card img,.pending{display:block;width:100%;height:400px;object-fit:contain;image-orientation:from-image;background:#0b1112}'
             '.pending{display:grid;place-items:center;color:#91a09d}.meta{display:flex;justify-content:space-between;gap:12px;padding:16px}'
             '.meta span{color:#c9ad8e}</style><main><h1>DUNE · 전체 디자인맵</h1>'
-            + hero_share_link + today_insight_link + today_navigation_link + gym_equipment_live_link + whats_new_link
+            + hero_share_link + today_insight_theme_link + today_insight_link + today_navigation_link + gym_equipment_live_link + whats_new_link
             + '<p><a href="release-0.9.0/index.html">0.9.0 · 새 소식과 공지 상세</a></p>'
             '<p>iPhone·iPad·Duo의 현재 앱 실제 화면과 Watch 운동 재작업 결과를 한곳에서 확인합니다.</p>'
             '<p><a href="app-icon-2026-11-16/index.html" style="color:#e8bf94">82·71·87 앱 아이콘 선택 · P04·테마 자동색 · 시작 화면 실제 캡처 →</a></p>'

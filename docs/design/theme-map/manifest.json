@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "app_contract": "app-contract.md",
   "themes": [
     {
@@ -1861,6 +1861,13 @@
         "actual": "../phone-design-map/actual/home-screen-widgets-2026-12-01/index.html",
         "status": "implemented-targeted-verification"
       }
+    },
+    {
+      "id": "today-insight-appearance",
+      "name": "오늘 인사이트와 측정 근거",
+      "title": "12개 테마의 공통 카드 표현",
+      "file": "today-insight-appearance.html",
+      "detail": "T03·T21·T22에서 테마별 표면과 글자색을 이어서 사용한다. iPhone 라이트·다크 실제 앱 화면에서 수면 기록과 자정 직후의 빈 상태를 비교한다."
     },
     {
       "id": "integrated-night-sleep",

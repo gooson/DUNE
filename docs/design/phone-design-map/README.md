@@ -99,6 +99,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-12-17 [오늘 인사이트의 테마별 실제 화면](actual/today-insight-theme-2026-12-17/index.html)을 등록했다. iPhone에서 앱 테마 12종의 라이트·다크로 수면 값이 있는 아침과 오늘 기록이 비어 있는 00:20을 대조했다. 측정 근거는 라이트의 수면 기록과 다크의 빈 상태에서도 열어 확인했다. iPad와 Duo 접힘·펼침에서도 과거 날짜와 저녁 활동의 T03·T21·T22를 확인했다. [공통 테마 요소](../theme-map/themes/today-insight-appearance.html)와 [합성 기록의 캡처 출처](actual/today-insight-theme-2026-12-17/manifest.json)를 함께 볼 수 있다.
+
 2026-12-16 [오늘 인사이트 T03·T21·T22 실제 화면](actual/today-insight-2026-12-16/index.html)을 등록했다. 전용 iPhone 18 Pro, iPad Pro, Duo 외부·내부 화면에서 합성 기록을 사용했다. 각 화면에는 캡처한 테스트와 소스 커밋을 기록했다.
 
 2026-12-16 [T11 야간 HRV 변화 알림 실제 화면 4장](actual/nightly-hrv-2026-12-16/index.html)을 등록했다. iPhone, iPad, Duo 접힘·펼침에서 합성 38 ms 알림의 값과 최근 사흘의 변화 안내, HRV 상세 진입 표시를 확인했다. Duo는 XCTest 전후에 활성 패널을 대조했다. 기기별 테스트·원본 출처는 [캡처 정보](actual/nightly-hrv-2026-12-16/captures.json)에 있다.
