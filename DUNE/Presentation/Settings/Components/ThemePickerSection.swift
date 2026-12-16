@@ -167,7 +167,6 @@ struct SettingsThemePreview: View {
 
                 ThemeTabSample(theme: theme, tab: $previewTab, showingDetail: $showingDetail)
                     .environment(\.colorScheme, colorScheme)
-                    .accessibilityIdentifier("settings-theme-sample")
 
                 applyButton
             }
@@ -357,6 +356,7 @@ private struct ThemeTabSample: View {
                                 .accessibilityHidden(true)
                         }
                         .frame(maxWidth: .infinity, minHeight: 46)
+                        .contentShape(Rectangle())
                         .foregroundStyle(tab == candidate ? theme.accentColor : .secondary)
                     }
                     .buttonStyle(.plain)
@@ -371,6 +371,7 @@ private struct ThemeTabSample: View {
                 Text("Sample data")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("settings-theme-sample")
                 if showingDetail {
                     Button {
                         showingDetail = false
@@ -442,6 +443,8 @@ private struct ThemeTabSample: View {
                     Image(systemName: "chevron.right")
                 }
                 .font(.subheadline.weight(.semibold))
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
                 .foregroundStyle(theme.accentColor)
             }
             .accessibilityIdentifier("settings-preview-detail-open")
@@ -452,6 +455,7 @@ private struct ThemeTabSample: View {
         StandardCard(padding: DS.Spacing.lg) {
             VStack(alignment: .leading, spacing: DS.Spacing.md) {
                 Text(tab.metric).font(.headline)
+                    .accessibilityIdentifier("settings-preview-detail")
                 Text(verbatim: "\(tab.score)\(tab == .life ? "/3" : "")")
                     .font(.largeTitle.weight(.bold).monospacedDigit())
                     .foregroundStyle(theme.accentColor)
@@ -470,6 +474,5 @@ private struct ThemeTabSample: View {
                 }
             }
         }
-        .accessibilityIdentifier("settings-preview-detail")
     }
 }

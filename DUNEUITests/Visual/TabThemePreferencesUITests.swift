@@ -18,9 +18,14 @@ final class TabThemePreferencesUITests: SeededUITestBaseCase {
         element.auditTap()
     }
 
+    private func nativeTab(_ title: String) -> XCUIElement {
+        let tabBar = app.tabBars.firstMatch
+        return tabBar.exists ? tabBar.buttons[title].firstMatch : app.buttons[title].firstMatch
+    }
+
     private func assertLifePrecedesWellness(_ expected: Bool) {
-        let life = control("tab-life")
-        let wellness = control("tab-wellness")
+        let life = nativeTab("Life")
+        let wellness = nativeTab("Wellness")
         XCTAssertTrue(life.waitForExistence(timeout: 5) && wellness.exists)
         let dx = life.frame.midX - wellness.frame.midX
         let dy = life.frame.midY - wellness.frame.midY
@@ -50,11 +55,11 @@ final class TabThemePreferencesUITests: SeededUITestBaseCase {
         tap("settings-tab-layout-hide-train")
         tap("settings-tab-layout-save")
         _ = waitForElement(AXID.dashboardHeroCondition)
-        XCTAssertFalse(control("tab-activity").exists, "Saving a hidden active tab should return to Today")
+        XCTAssertFalse(nativeTab("Activity").exists, "Saving a hidden active tab should return to Today")
         assertLifePrecedesWellness(true)
         addScreenshotAttachment(named: "T03-tab-layout-saved-today")
         tap("settings-tab-layout-undo")
-        XCTAssertTrue(control("tab-activity").waitForExistence(timeout: 5), "Undo restores visibility")
+        XCTAssertTrue(nativeTab("Activity").waitForExistence(timeout: 5), "Undo restores visibility")
         _ = waitForElement(AXID.activityHeroReadiness)
         assertLifePrecedesWellness(false)
         addScreenshotAttachment(named: "A01-tab-layout-undo-activity")
@@ -66,7 +71,7 @@ final class TabThemePreferencesUITests: SeededUITestBaseCase {
         addScreenshotAttachment(named: "S01-tab-layout-today-only-draft")
         tap("settings-tab-layout-save")
         _ = waitForElement(AXID.dashboardHeroCondition)
-        XCTAssertFalse(control("tab-activity").exists)
+        XCTAssertFalse(nativeTab("Activity").exists)
         // Opening a URL relaunches through LaunchServices. Keep the saved layout.
         app.launchArguments = launchConfiguration.launchArguments.filter { $0 != "--ui-reset" && $0 != "--seed-mock" }
         for (url, screen) in [
@@ -101,7 +106,7 @@ final class TabThemePreferencesUITests: SeededUITestBaseCase {
         tap("settings-tab-layout")
         tap("settings-tab-layout-reset")
         tap("settings-tab-layout-save")
-        XCTAssertTrue(control("tab-activity").waitForExistence(timeout: 5), "Saving Reset restores optional shortcuts")
+        XCTAssertTrue(nativeTab("Activity").waitForExistence(timeout: 5), "Saving Reset restores optional shortcuts")
     }
 
     func testThemePreviewCancelAndApplyContourAtlas() {
