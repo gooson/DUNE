@@ -37,15 +37,25 @@ struct A03MuscleRecoveryCard: View {
                 }
             }
             if !contributions.isEmpty {
-                DisclosureGroup(isExpanded: $showsEvidence) {
-                    evidenceRows
+                Button {
+                    showsEvidence.toggle()
                 } label: {
-                    Label("Recovery Evidence", systemImage: "list.bullet")
-                        .font(.subheadline.weight(.semibold))
-                        .frame(minHeight: 44)
+                    HStack(spacing: DS.Spacing.sm) {
+                        Label("Recovery Evidence", systemImage: "list.bullet")
+                        Spacer(minLength: 0)
+                        Image(systemName: showsEvidence ? "chevron.up" : "chevron.down")
+                            .font(.caption)
+                            .accessibilityHidden(true)
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(palette.ink)
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
                 }
-                .tint(palette.ink)
+                .buttonStyle(.plain)
+                .accessibilityValue(showsEvidence ? Text("Expanded") : Text("Collapsed"))
                 .accessibilityIdentifier("a03-recovery-evidence")
+                if showsEvidence { evidenceRows }
             }
         }
         .onChange(of: muscle) { showsEvidence = false }
@@ -162,6 +172,7 @@ struct A03RecordedVolumeCard: View {
                         .background {
                             if days == value { Capsule().fill(.primary.opacity(0.10)) }
                         }
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(Text("\(value) days"))
@@ -301,6 +312,9 @@ struct A03WorkoutRecordView: View {
                 StandardCard(padding: DS.Spacing.md) {
                     VStack(alignment: .leading, spacing: DS.Spacing.sm) {
                         Text("Original Sets").font(.headline).accessibilityAddTraits(.isHeader)
+                        Text(record.origin == .healthKit ? "Apple Health" : "DUNE Workout Record")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
                         if record.hasOriginalSets {
                             if record.isBodyweight {
                                 Text("Bodyweight Workout").font(.caption).foregroundStyle(.secondary)

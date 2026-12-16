@@ -28,6 +28,7 @@ struct MuscleRecoveryMapView: View {
 
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var mode: MapMode = .recovery
     @State private var showingRecoveryInfoSheet = false
     @State private var showingVolumeInfoSheet = false
@@ -224,8 +225,12 @@ struct MuscleRecoveryMapView: View {
             .offset(x: centerOffsetX)
         }
         .aspectRatio(aspectRatio, contentMode: .fit)
-        .frame(maxHeight: isExpanded ? 400 : 240)
+        .frame(maxHeight: isExpanded ? expandedDiagramHeight : 240)
         .clipped()
+    }
+
+    private var expandedDiagramHeight: CGFloat {
+        selectedMuscle != nil && sizeClass != .regular ? 328 : 400
     }
 
     // MARK: - Legend

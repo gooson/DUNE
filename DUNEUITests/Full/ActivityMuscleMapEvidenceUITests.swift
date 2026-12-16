@@ -85,7 +85,7 @@ final class ActivityMuscleMapEvidenceUITests: SeededUITestBaseCase {
 
     func testQuadricepsOriginalSetTotalsMatchNormalMapEvidence() {
         openMuscleMap()
-        selectMuscle("quadriceps")
+        XCTAssertTrue(app.buttons["a03-muscle-picker"].firstMatch.label.contains("Quads"))
         selectFourteenDays()
         let workout = app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH %@", "a03-volume-workout-"))
@@ -118,7 +118,10 @@ final class ActivityMuscleMapEvidenceUITests: SeededUITestBaseCase {
         XCTAssertTrue(picker.waitForExistence(timeout: 10))
         reveal(picker, inMapPane: true)
         picker.tap()
-        let option = app.buttons["a03-muscle-option-\(rawValue)"].firstMatch
+        let labels = ["chest": "Chest", "shoulders": "Shoulders", "calves": "Calves"]
+        let option = app.buttons.matching(NSPredicate(
+            format: "identifier == %@ OR label == %@", "a03-muscle-option-\(rawValue)", labels[rawValue] ?? rawValue
+        )).firstMatch
         XCTAssertTrue(option.waitForExistence(timeout: 5), "Missing muscle menu option: \(rawValue)")
         option.tap()
     }
@@ -134,7 +137,9 @@ final class ActivityMuscleMapEvidenceUITests: SeededUITestBaseCase {
     /// never moves while revealing a row or control there.
     private func reveal(_ target: XCUIElement, inMapPane: Bool = false) {
         let summary = app.scrollViews["musclemap-detail-summary-scroll"].firstMatch
-        let map = app.scrollViews["musclemap-detail-map-scroll"].firstMatch
+        let mapPane = app.scrollViews["musclemap-detail-map-scroll"].firstMatch
+        let compactMap = app.scrollViews[AXID.activityMuscleMapDetailScreen].firstMatch
+        let map = mapPane.exists ? mapPane : compactMap
         let scroll = inMapPane ? map : (summary.exists ? summary : map)
         XCTAssertTrue(app.revealFullyVisible(target.identifier, in: scroll, maxMoves: 12),
                       "A03 control must fit in its own scroll viewport: \(target.identifier)")

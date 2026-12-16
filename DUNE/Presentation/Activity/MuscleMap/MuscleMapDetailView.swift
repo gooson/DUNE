@@ -31,6 +31,7 @@ struct MuscleMapDetailView: View {
 
     var body: some View {
         paneLayout
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("activity-musclemap-detail-screen")
         .background { DetailWaveBackground() }
         .englishNavigationTitle("Muscle Map")
