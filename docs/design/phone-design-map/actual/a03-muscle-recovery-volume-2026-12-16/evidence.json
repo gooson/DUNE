@@ -6,7 +6,8 @@
     "regular": {
       "label": "iPhone 17 Pro Max",
       "result_bundles": [
-        "Test-DUNEUITests-2026.12.16_13-17-37-+0900.xcresult"
+        "Test-DUNEUITests-2026.12.16_13-17-37-+0900.xcresult",
+        "Test-DUNEUITests-2026.12.16_13-50-26-+0900.xcresult"
       ],
       "captures": {
         "quadriceps-original": {
@@ -152,6 +153,22 @@
           "attachment": "A03 iPhone unweighted recorded volume_0_263159EA-37C5-4120-A1E6-7C57E74E565C.png",
           "timestamp": 1797394898.179,
           "result_bundle": "Test-DUNEUITests-2026.12.16_13-17-37-+0900.xcresult"
+        },
+        "recovery-evidence": {
+          "file": "regular/recovery-evidence.png",
+          "title": "가슴 · 펼친 회복 추정 근거",
+          "action": "A03 expanded recovery evidence",
+          "sha256": "3d12ed52048c03fcaa213dfd1b7327738a5f2d4271aaf86cf7ccf20b9681ccd7",
+          "pixels": [
+            1320,
+            2868
+          ],
+          "source_revision": "a2c64bb4dc5402662696fb8524eb703388630b89",
+          "test": "ActivityMuscleMapEvidenceUITests/testRecordedVolumeDrillsIntoOriginalSetsAndPreservesSelection()",
+          "capture_kind": "XCTest native PNG",
+          "attachment": "A03 expanded recovery evidence_0_E03F6049-EBA4-4257-82B5-225D3644E4E4.png",
+          "timestamp": 1797396726.76,
+          "result_bundle": "Test-DUNEUITests-2026.12.16_13-50-26-+0900.xcresult"
         }
       }
     },
@@ -313,5 +330,8 @@
         }
       }
     }
+  },
+  "additional_source_revisions": {
+    "a2c64bb4dc5402662696fb8524eb703388630b89": "iPhone expanded recovery evidence after localized share fix"
   }
 }
