@@ -168,6 +168,9 @@ struct ContentView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.modelContext) private var modelContext
     @AppStorage(AppTheme.storageKey) private var selectedTheme: AppTheme = .desertWarm
+    @AppStorage(TabLayout.storageKey) private var storedTabLayout = TabLayout.standard.storedValue
+    @State private var settingsSection: AppSection?
+    @State private var tabLayoutChange: TabLayoutChange?
     @State private var selectedSection: AppSection
     @State private var todayScrollToTopSignal = 0
     @State private var activityScrollToTopSignal = 0
@@ -287,153 +290,267 @@ struct ContentView: View {
             && healthQueryNavigation.route == nil && !isShowingLaunchPostureCapture
     }
 
-    var body: some View {
-        TabView(selection: tabSelection) {
-            Tab(value: AppSection.today) {
-                dashboardHealthQAPresentation {
-                    NavigationStack(path: $todayNavPath) {
-                        DashboardView(
-                            sharedHealthDataService: sharedHealthDataService,
-                            scoreRefreshService: scoreRefreshService,
-                            scrollToTopSignal: todayScrollToTopSignal,
-                            refreshSignal: refreshSignal,
-                            notificationHubSignal: notificationHubSignal,
-                            notificationHubIsActive: notificationHubSignal > 0 && !todayNavPath.isEmpty,
-                            onOpenNotifications: openNotificationHubManually,
-                            onOpenActivity: {
-                                trainNavPath = NavigationPath()
-                                selectedSection = .train
-                            },
-                            onOpenWellness: {
-                                wellnessNavPath = NavigationPath()
-                                selectedSection = .wellness
-                            },
-                            onLogWeight: {
-                                wellnessNavPath = NavigationPath()
-                                weightEntrySignal += 1
-                                selectedSection = .wellness
-                            },
-                            onInspectMetric: { metric in
-                                isShowingDashboardHealthDataQA = false
-                                todayNavPath.append(metric)
-                            },
-                            onOpenHealthDataQA: {
-                                isShowingDashboardHealthDataQA = true
-                            },
-                            launchExperienceReady: launchExperienceReady,
-                            canLoadHealthKitData: canLoadHealthKitData,
-                            hasFailedHealthKitAuthorization: hasFailedHealthKitAuthorization
-                        )
-                        .navigationDestination(for: NotificationPresentationDestination.self) { destination in
-                            notificationDestinationView(for: destination)
-                        }
-                    }
-                }
-                .environment(\.wavePreset, .today)
-                .environment(\.waveColor, selectedTheme.tabTodayColor)
-                .environment(\.artistTabPlaybackVisible, artistTabPlaybackVisible(.today, path: todayNavPath)
-                             && !isShowingDashboardHealthDataQA)
-            } label: {
-                Label { Text(verbatim: AppSection.today.title) } icon: { Image(systemName: AppSection.today.icon) }
-                    .accessibilityIdentifier("tab-today")
-            }
-            Tab(value: AppSection.train) {
-                NavigationStack(path: $trainNavPath) {
-                    ActivityView(
-                        sharedHealthDataService: sharedHealthDataService,
-                        scoreRefreshService: scoreRefreshService,
-                        scrollToTopSignal: activityScrollToTopSignal,
-                        refreshSignal: refreshSignal,
-                        canLoadHealthKitData: canLoadHealthKitData,
-                        notificationWorkoutID: notificationOpenWorkoutID,
-                        notificationRouteSignal: notificationRouteSignal,
-                        shortcutTemplateID: shortcutTemplateID,
-                        shortcutTemplateSignal: shortcutTemplateSignal,
-                        widgetReadinessRequestSignal: widgetReadinessRequestSignal,
-                        onWidgetReadinessReady: openPendingWidgetReadiness
-                    )
-                    .navigationDestination(for: NotificationPresentationDestination.self) { destination in
-                        notificationDestinationView(for: destination)
-                    }
-                }
-                .environment(\.wavePreset, .train)
-                .environment(\.waveColor, selectedTheme.tabTrainColor)
-                .environment(\.artistTabPlaybackVisible, artistTabPlaybackVisible(.train, path: trainNavPath))
-            } label: {
-                Label { Text(verbatim: AppSection.train.title) } icon: { Image(systemName: AppSection.train.icon) }
-                    .accessibilityIdentifier("tab-activity")
-            }
-            Tab(value: AppSection.wellness) {
-                NavigationStack(path: $wellnessNavPath) {
-                    WellnessView(
-                        sharedHealthDataService: sharedHealthDataService,
-                        scoreRefreshService: scoreRefreshService,
-                        scrollToTopSignal: wellnessScrollToTopSignal,
-                        refreshSignal: refreshSignal,
-                        openWeightEntrySignal: weightEntrySignal,
-                        loadRecordCoverage: { [sharedHealthDataService] in
-                            try await WellnessRecordCoverageLoader.fetch(service: sharedHealthDataService)
-                        },
-                        bodyAgeResearch: WellnessRecordCoverageLoader.bodyAgeResearchAccess(
-                            service: sharedHealthDataService, container: modelContext.container
-                        )
-                    )
-                    .navigationDestination(for: NotificationPresentationDestination.self) { destination in
-                        notificationDestinationView(for: destination)
-                    }
-                }
-                .environment(\.wavePreset, .wellness)
-                .environment(\.waveColor, selectedTheme.tabWellnessColor)
-                .environment(\.artistTabPlaybackVisible, artistTabPlaybackVisible(.wellness, path: wellnessNavPath))
-            } label: {
-                Label { Text(verbatim: AppSection.wellness.title) } icon: { Image(systemName: AppSection.wellness.icon) }
-                    .accessibilityIdentifier("tab-wellness")
-            }
-            Tab(value: AppSection.life) {
-                NavigationStack(path: $lifeNavPath) {
-                    LifeView(
-                        historySelection: $lifeHistorySelection,
-                        scrollToTopSignal: lifeScrollToTopSignal,
-                        refreshSignal: refreshSignal,
-                        checklistSignal: lifeChecklistSignal,
-                        canLoadHealthKitData: canLoadHealthKitData
-                    )
-                    .navigationDestination(for: NotificationPresentationDestination.self) { destination in
-                        notificationDestinationView(for: destination)
-                    }
-                    .navigationDestination(for: LifeRoute.self) { route in
-                        switch route {
-                        case .habitManagement:
-                            HabitManagementView()
-                        }
-                    }
-                }
-                // Match Today: keep the inspector host outside the navigation stack
-                // so its safe-area changes do not feed back into root scrolling.
-                .inspector(isPresented: Binding(
-                    get: { lifeHistorySelection != nil },
-                    set: { if !$0 { lifeHistorySelection = nil } }
-                )) {
-                    if let selection = lifeHistorySelection {
-                        HabitHistorySheet(
-                            habitName: selection.habitName,
-                            iconCategory: selection.iconCategory,
-                            habitType: selection.habitType,
-                            entries: selection.entries,
-                            onAddPastRecord: selection.onAddPastRecord
-                        )
-                        .inspectorColumnWidth(min: 300, ideal: 360, max: 460)
-                    }
-                }
-                .environment(\.wavePreset, .life)
-                .environment(\.waveColor, selectedTheme.tabLifeColor)
-                .environment(\.artistTabPlaybackVisible, artistTabPlaybackVisible(.life, path: lifeNavPath)
-                             && lifeHistorySelection == nil)
-            } label: {
-                Label { Text(verbatim: AppSection.life.title) } icon: { Image(systemName: AppSection.life.icon) }
-                    .accessibilityIdentifier("tab-life")
+    private var tabLayout: TabLayout {
+        TabLayout(storedValue: storedTabLayout)
+    }
+
+    private var settingsView: some View {
+        SettingsView(
+            sharedHealthDataService: sharedHealthDataService,
+            canLoadHealthKitData: canLoadHealthKitData,
+            hasFailedHealthKitAuthorization: hasFailedHealthKitAuthorization
+        )
+    }
+
+    private var settingsActions: TabSettingsActions {
+        TabSettingsActions(
+            layout: tabLayout,
+            section: selectedSection,
+            openSettings: { settingsSection = selectedSection },
+            saveLayout: saveTabLayout,
+            openHidden: { openSettingsDestination($0) },
+            finishTheme: { openSettingsDestination(.today) }
+        )
+    }
+
+    private func closeSettings() {
+        // Root settings has its own presentation binding. The Notification Hub
+        // can also present Settings inside that section's existing path.
+        if settingsSection != nil {
+            settingsSection = nil
+        } else {
+            switch selectedSection {
+            case .today: todayNavPath = NavigationPath()
+            case .train: trainNavPath = NavigationPath()
+            case .wellness: wellnessNavPath = NavigationPath()
+            case .life: lifeNavPath = NavigationPath()
             }
         }
+    }
+
+    private func openSettingsDestination(_ section: AppSection) {
+        closeSettings()
+        tabLayoutChange = nil
+        selectedSection = section
+    }
+
+    private func saveTabLayout(_ layout: TabLayout) {
+        let previous = tabLayout
+        let previousSection = selectedSection
+        closeSettings()
+        let destination = layout.shortcut(for: previousSection)
+        selectedSection = destination
+        storedTabLayout = layout.storedValue
+        tabLayoutChange = TabLayoutChange(previous: previous, applied: layout, section: previousSection, moved: destination != previousSection)
+    }
+
+    private func undoTabLayoutChange(_ change: TabLayoutChange) {
+        guard tabLayout == change.applied else {
+            tabLayoutChange = nil
+            return
+        }
+        storedTabLayout = change.previous.storedValue
+        selectedSection = change.section
+        tabLayoutChange = nil
+    }
+
+    @ViewBuilder
+    private func sectionRoot(_ section: AppSection) -> some View {
+        switch section {
+        case .today: todayRoot
+        case .train: trainRoot
+        case .wellness: wellnessRoot
+        case .life: lifeRoot
+        }
+    }
+
+    private func rootForShortcut(_ shortcut: AppSection) -> AppSection {
+        // The pinned native slot can host an explicitly opened hidden section.
+        // This preserves the actual section's stack, including widget destinations.
+        if shortcut == .today, tabLayout.hidden.contains(selectedSection) {
+            return selectedSection
+        }
+        return shortcut
+    }
+
+    @ViewBuilder
+    private func tabLayoutNotice(for shortcut: AppSection) -> some View {
+        if shortcut == tabLayout.shortcut(for: selectedSection), settingsSection == nil,
+           let change = tabLayoutChange, tabLayout == change.applied {
+            HStack(spacing: DS.Spacing.md) {
+                Text(change.moved ? "Tab layout saved. You’re on Today." : "Tab layout saved.")
+                    .font(.footnote)
+                Spacer(minLength: 0)
+                Button("Undo") { undoTabLayoutChange(change) }
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("settings-tab-layout-undo")
+                Button { tabLayoutChange = nil } label: {
+                    Image(systemName: "xmark")
+                        .frame(minWidth: 44, minHeight: 44)
+                }
+                .accessibilityLabel(Text("Dismiss"))
+            }
+            .padding(.horizontal, DS.Spacing.md)
+            .background(.regularMaterial, in: .rect(cornerRadius: DS.Radius.md))
+            .padding(.horizontal, DS.Spacing.md)
+        }
+    }
+
+    private var todayRoot: some View {
+        dashboardHealthQAPresentation {
+            NavigationStack(path: $todayNavPath) {
+                DashboardView(
+                    sharedHealthDataService: sharedHealthDataService,
+                    scoreRefreshService: scoreRefreshService,
+                    scrollToTopSignal: todayScrollToTopSignal,
+                    refreshSignal: refreshSignal,
+                    notificationHubSignal: notificationHubSignal,
+                    notificationHubIsActive: notificationHubSignal > 0 && !todayNavPath.isEmpty,
+                    onOpenNotifications: openNotificationHubManually,
+                    onOpenActivity: {
+                        trainNavPath = NavigationPath()
+                        selectedSection = .train
+                    },
+                    onOpenWellness: {
+                        wellnessNavPath = NavigationPath()
+                        selectedSection = .wellness
+                    },
+                    onLogWeight: {
+                        wellnessNavPath = NavigationPath()
+                        weightEntrySignal += 1
+                        selectedSection = .wellness
+                    },
+                    onInspectMetric: { metric in
+                        isShowingDashboardHealthDataQA = false
+                        todayNavPath.append(metric)
+                    },
+                    onOpenHealthDataQA: {
+                        isShowingDashboardHealthDataQA = true
+                    },
+                    launchExperienceReady: launchExperienceReady,
+                    canLoadHealthKitData: canLoadHealthKitData,
+                    hasFailedHealthKitAuthorization: hasFailedHealthKitAuthorization
+                )
+                .modifier(SettingsTabDestination(section: .today, selection: $settingsSection) { settingsView })
+                .navigationDestination(for: NotificationPresentationDestination.self) { destination in
+                    notificationDestinationView(for: destination)
+                }
+            }
+        }
+        .environment(\.wavePreset, .today)
+        .environment(\.waveColor, selectedTheme.tabTodayColor)
+        .environment(\.artistTabPlaybackVisible, artistTabPlaybackVisible(.today, path: todayNavPath)
+                     && !isShowingDashboardHealthDataQA)
+    }
+
+    private var trainRoot: some View {
+        NavigationStack(path: $trainNavPath) {
+            ActivityView(
+                sharedHealthDataService: sharedHealthDataService,
+                scoreRefreshService: scoreRefreshService,
+                scrollToTopSignal: activityScrollToTopSignal,
+                refreshSignal: refreshSignal,
+                canLoadHealthKitData: canLoadHealthKitData,
+                notificationWorkoutID: notificationOpenWorkoutID,
+                notificationRouteSignal: notificationRouteSignal,
+                shortcutTemplateID: shortcutTemplateID,
+                shortcutTemplateSignal: shortcutTemplateSignal,
+                widgetReadinessRequestSignal: widgetReadinessRequestSignal,
+                onWidgetReadinessReady: openPendingWidgetReadiness
+            )
+            .modifier(SettingsTabDestination(section: .train, selection: $settingsSection) { settingsView })
+            .navigationDestination(for: NotificationPresentationDestination.self) { destination in
+                notificationDestinationView(for: destination)
+            }
+        }
+        .environment(\.wavePreset, .train)
+        .environment(\.waveColor, selectedTheme.tabTrainColor)
+        .environment(\.artistTabPlaybackVisible, artistTabPlaybackVisible(.train, path: trainNavPath))
+    }
+
+    private var wellnessRoot: some View {
+        NavigationStack(path: $wellnessNavPath) {
+            WellnessView(
+                sharedHealthDataService: sharedHealthDataService,
+                scoreRefreshService: scoreRefreshService,
+                scrollToTopSignal: wellnessScrollToTopSignal,
+                refreshSignal: refreshSignal,
+                openWeightEntrySignal: weightEntrySignal,
+                loadRecordCoverage: { [sharedHealthDataService] in
+                    try await WellnessRecordCoverageLoader.fetch(service: sharedHealthDataService)
+                },
+                bodyAgeResearch: WellnessRecordCoverageLoader.bodyAgeResearchAccess(
+                    service: sharedHealthDataService, container: modelContext.container
+                )
+            )
+            .modifier(SettingsTabDestination(section: .wellness, selection: $settingsSection) { settingsView })
+            .navigationDestination(for: NotificationPresentationDestination.self) { destination in
+                notificationDestinationView(for: destination)
+            }
+        }
+        .environment(\.wavePreset, .wellness)
+        .environment(\.waveColor, selectedTheme.tabWellnessColor)
+        .environment(\.artistTabPlaybackVisible, artistTabPlaybackVisible(.wellness, path: wellnessNavPath))
+    }
+
+    private var lifeRoot: some View {
+        NavigationStack(path: $lifeNavPath) {
+            LifeView(
+                historySelection: $lifeHistorySelection,
+                scrollToTopSignal: lifeScrollToTopSignal,
+                refreshSignal: refreshSignal,
+                checklistSignal: lifeChecklistSignal,
+                canLoadHealthKitData: canLoadHealthKitData
+            )
+            .modifier(SettingsTabDestination(section: .life, selection: $settingsSection) { settingsView })
+            .navigationDestination(for: NotificationPresentationDestination.self) { destination in
+                notificationDestinationView(for: destination)
+            }
+            .navigationDestination(for: LifeRoute.self) { route in
+                switch route {
+                case .habitManagement:
+                    HabitManagementView()
+                }
+            }
+        }
+        // Match Today: keep the inspector host outside the navigation stack
+        // so its safe-area changes do not feed back into root scrolling.
+        .inspector(isPresented: Binding(
+            get: { lifeHistorySelection != nil },
+            set: { if !$0 { lifeHistorySelection = nil } }
+        )) {
+            if let selection = lifeHistorySelection {
+                HabitHistorySheet(
+                    habitName: selection.habitName,
+                    iconCategory: selection.iconCategory,
+                    habitType: selection.habitType,
+                    entries: selection.entries,
+                    onAddPastRecord: selection.onAddPastRecord
+                )
+                .inspectorColumnWidth(min: 300, ideal: 360, max: 460)
+            }
+        }
+        .environment(\.wavePreset, .life)
+        .environment(\.waveColor, selectedTheme.tabLifeColor)
+        .environment(\.artistTabPlaybackVisible, artistTabPlaybackVisible(.life, path: lifeNavPath)
+                     && lifeHistorySelection == nil)
+    }
+
+    var body: some View {
+        TabView(selection: tabSelection) {
+            ForEach(tabLayout.visible) { shortcut in
+                Tab(value: shortcut) {
+                    sectionRoot(rootForShortcut(shortcut))
+                        .safeAreaInset(edge: .bottom, spacing: 0) {
+                            tabLayoutNotice(for: shortcut)
+                        }
+                } label: {
+                    Label { Text(verbatim: shortcut.title) } icon: { Image(systemName: shortcut.icon) }
+                        .accessibilityIdentifier(shortcut.tabAccessibilityIdentifier)
+                }
+            }
+        }
+        .environment(\.tabSettingsActions, settingsActions)
         .environment(\.appTheme, selectedTheme)
         .environment(\.workoutCalendarRefreshSignal, refreshSignal)
         .tint(selectedTheme.accentColor)
@@ -566,7 +683,7 @@ struct ContentView: View {
 
     private var tabSelection: Binding<AppSection> {
         Binding(
-            get: { selectedSection },
+            get: { tabLayout.shortcut(for: selectedSection) },
             set: { newValue in
                 if selectedSection == newValue {
                     switch newValue {
@@ -853,3 +970,38 @@ private actor UITestHealthDataQAService: HealthDataQuestionAnswering {
     func resetConversation() async {}
 }
 #endif
+
+private struct TabLayoutChange {
+    let previous: TabLayout
+    let applied: TabLayout
+    let section: AppSection
+    let moved: Bool
+}
+
+private struct SettingsTabDestination<Destination: View>: ViewModifier {
+    let section: AppSection
+    @Binding var selection: AppSection?
+    @ViewBuilder var destination: () -> Destination
+
+    func body(content: Content) -> some View {
+        content
+            .toolbar {
+                if section != .today {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            selection = section
+                        } label: {
+                            Image(systemName: "gearshape")
+                                .frame(minWidth: 44, minHeight: 44)
+                        }
+                        .accessibilityLabel(Text("Settings"))
+                        .accessibilityIdentifier("app-tab-toolbar-settings")
+                    }
+                }
+            }
+            .navigationDestination(isPresented: Binding(
+                get: { selection == section },
+                set: { if !$0 && selection == section { selection = nil } }
+            ), destination: destination)
+    }
+}

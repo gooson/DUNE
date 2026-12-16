@@ -138,6 +138,8 @@ struct SettingsThemePreview: View {
     @AppStorage(AppTheme.storageKey) private var selectedTheme: AppTheme = .desertWarm
     @Environment(\.colorScheme) private var systemColorScheme
     @State private var previewColorScheme: ColorScheme?
+    @State private var previewTab: ThemeSampleTab = .today
+    @State private var showingDetail = false
 
     private var colorScheme: ColorScheme { previewColorScheme ?? systemColorScheme }
 
@@ -159,10 +161,12 @@ struct SettingsThemePreview: View {
                 .accessibilityElement(children: .contain)
                 .accessibilityLabel("Today preview appearance")
 
-                ThemeTodaySample(theme: theme)
+                Text("Preview appearance only. Applying a theme follows the system appearance.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+
+                ThemeTabSample(theme: theme, tab: $previewTab, showingDetail: $showingDetail)
                     .environment(\.colorScheme, colorScheme)
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("Today preview with sample data")
                     .accessibilityIdentifier("settings-theme-sample")
 
                 applyButton
@@ -232,6 +236,7 @@ struct SettingsThemePreview: View {
 private struct ThemePoster: View {
     let theme: AppTheme
     var cornerRadius: CGFloat = DS.Radius.md
+    var preset: WavePreset = .today
     @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
@@ -239,8 +244,8 @@ private struct ThemePoster: View {
             ZStack {
                 theme.accentColor
                 if let edition = ArtistThemeEdition.forTheme(theme),
-                   let poster = edition.artwork(for: .today, scheme: colorScheme).poster {
-                    let art = edition.artworkLayout(in: proxy.size)
+                   let poster = edition.artwork(for: preset, scheme: colorScheme).poster {
+                    let art = edition.artworkLayout(in: proxy.size, preset: preset)
                     Image(uiImage: poster)
                         .resizable()
                         .scaledToFill()
@@ -256,16 +261,81 @@ private struct ThemePoster: View {
     }
 }
 
-/// Native Today components with fixed example values and no HealthKit reads.
-private struct ThemeTodaySample: View {
+/// Fixed examples keep the preview independent of HealthKit and saved navigation.
+private enum ThemeSampleTab: String, CaseIterable, Identifiable {
+    case today, activity, wellness, life
+
+    var id: String { rawValue }
+    var title: LocalizedStringKey {
+        switch self {
+        case .today: "Today"
+        case .activity: "Activity"
+        case .wellness: "Wellness"
+        case .life: "Life"
+        }
+    }
+    var symbol: String {
+        switch self {
+        case .today: "heart.text.square"
+        case .activity: "figure.run"
+        case .wellness: "leaf"
+        case .life: "checklist"
+        }
+    }
+    var preset: WavePreset {
+        switch self {
+        case .today: .today
+        case .activity: .train
+        case .wellness: .wellness
+        case .life: .life
+        }
+    }
+    var score: Int {
+        switch self {
+        case .today: 84
+        case .activity: 76
+        case .wellness: 88
+        case .life: 2
+        }
+    }
+    var metric: LocalizedStringKey {
+        switch self {
+        case .today: "Condition"
+        case .activity: "Workout readiness"
+        case .wellness: "Wellness score"
+        case .life: "Habits completed"
+        }
+    }
+    var values: [CGFloat] {
+        switch self {
+        case .today: [64, 72, 69, 81, 74, 79, 84]
+        case .activity: [71, 78, 74, 82, 80, 69, 76]
+        case .wellness: [74, 75, 80, 79, 85, 87, 88]
+        case .life: [3, 2, 1, 3, 2, 3, 2]
+        }
+    }
+}
+
+private struct ThemeTabSample: View {
     let theme: AppTheme
+    @Binding var tab: ThemeSampleTab
+    @Binding var showingDetail: Bool
+
+    private var tint: Color {
+        switch tab {
+        case .today: theme.tabTodayColor
+        case .activity: theme.tabTrainColor
+        case .wellness: theme.tabWellnessColor
+        case .life: theme.tabLifeColor
+        }
+    }
 
     var body: some View {
         VStack(spacing: 0) {
-            ThemePoster(theme: theme, cornerRadius: 0)
-                .frame(height: 160)
+            ThemePoster(theme: theme, cornerRadius: 0, preset: tab.preset)
+                .frame(height: 145)
                 .overlay(alignment: .bottomLeading) {
-                    Text("Today")
+                    Text(tab.title)
                         .font(.title.weight(.bold))
                         .foregroundStyle(theme == .redBreath ? Color.primary : .white)
                         .shadow(color: theme == .redBreath ? .clear : .black.opacity(0.55), radius: 4)
@@ -273,32 +343,50 @@ private struct ThemeTodaySample: View {
                 }
                 .accessibilityHidden(true)
 
-            VStack(alignment: .leading, spacing: DS.Spacing.lg) {
+            VStack(alignment: .leading, spacing: DS.Spacing.md) {
                 Text("Sample data")
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                StandardCard(padding: DS.Spacing.lg) {
-                    HStack(spacing: DS.Spacing.lg) {
-                        ZStack {
-                            ProgressRingView(progress: 0.84, ringColor: theme.scoreGood, lineWidth: 7, size: 84)
-                            Text(verbatim: "84")
-                                .font(.title2.weight(.bold).monospacedDigit())
-                        }
-                        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                            Text("Condition").font(.headline)
-                            Text("Good").font(.subheadline).foregroundStyle(.secondary)
-                        }
-                        Spacer(minLength: 0)
+                if showingDetail {
+                    Button {
+                        showingDetail = false
+                    } label: {
+                        Label("Back to preview", systemImage: "chevron.left")
                     }
+                    .accessibilityIdentifier("settings-preview-detail-back")
+                    sampleDetail
+                } else {
+                    sampleSummary
                 }
             }
             .padding(DS.Spacing.lg)
             .frame(maxWidth: .infinity, alignment: .leading)
+
+            HStack(spacing: DS.Spacing.xs) {
+                ForEach(ThemeSampleTab.allCases) { candidate in
+                    Button {
+                        tab = candidate
+                        showingDetail = false
+                    } label: {
+                        VStack(spacing: DS.Spacing.xs) {
+                            Image(systemName: candidate.symbol)
+                            Text(candidate.title).font(.caption2)
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 46)
+                        .foregroundStyle(tab == candidate ? theme.accentColor : .secondary)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(tab == candidate ? .isSelected : [])
+                    .accessibilityIdentifier("settings-preview-tab-\(candidate.rawValue)")
+                }
+            }
+            .padding(.horizontal, DS.Spacing.sm)
+            .background(Color(uiColor: .secondarySystemGroupedBackground))
         }
         .background { TabWaveBackground() }
         .clipShape(RoundedRectangle(cornerRadius: DS.Radius.lg))
         .environment(\.appTheme, theme)
-        .environment(\.wavePreset, .today)
+        .environment(\.wavePreset, tab.preset)
         .environment(\.weatherAtmosphere, .default)
         .environment(\.waveAnimationEnabled, false)
         .environment(\.scenePhase, .inactive)
@@ -306,5 +394,77 @@ private struct ThemeTodaySample: View {
             $0.animation = nil
             $0.disablesAnimations = true
         }
+    }
+
+    private var sampleSummary: some View {
+        VStack(spacing: DS.Spacing.md) {
+            StandardCard(padding: DS.Spacing.lg) {
+                HStack(spacing: DS.Spacing.lg) {
+                    ZStack {
+                        ProgressRingView(progress: Double(tab.score) / (tab == .life ? 3 : 100), ringColor: tint, lineWidth: 7, size: 76)
+                        Text(verbatim: "\(tab.score)\(tab == .life ? "/3" : "")")
+                            .font(.title3.weight(.bold).monospacedDigit())
+                    }
+                    VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                        Text(tab.metric).font(.headline)
+                        Text(tab == .life ? "Two of three" : "Good")
+                            .font(.subheadline).foregroundStyle(.secondary)
+                    }
+                    Spacer(minLength: 0)
+                }
+            }
+            StandardCard(padding: DS.Spacing.md) {
+                VStack(alignment: .leading, spacing: DS.Spacing.md) {
+                    Text("Last 7 days").font(.subheadline.weight(.semibold))
+                    HStack(alignment: .bottom, spacing: DS.Spacing.sm) {
+                        ForEach(Array(tab.values.enumerated()), id: \.offset) { day in
+                            RoundedRectangle(cornerRadius: 3)
+                                .fill(tint.gradient)
+                                .frame(maxWidth: .infinity)
+                                .frame(height: max(8, day.element / (tab == .life ? 3 : 100) * 64))
+                        }
+                    }
+                    .frame(height: 68, alignment: .bottom)
+                    .accessibilityLabel("Seven day sample chart")
+                }
+            }
+            Button {
+                showingDetail = true
+            } label: {
+                HStack {
+                    Text("View sample detail")
+                    Spacer()
+                    Image(systemName: "chevron.right")
+                }
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(theme.accentColor)
+            }
+            .accessibilityIdentifier("settings-preview-detail-open")
+        }
+    }
+
+    private var sampleDetail: some View {
+        StandardCard(padding: DS.Spacing.lg) {
+            VStack(alignment: .leading, spacing: DS.Spacing.md) {
+                Text(tab.metric).font(.headline)
+                Text(verbatim: "\(tab.score)\(tab == .life ? "/3" : "")")
+                    .font(.largeTitle.weight(.bold).monospacedDigit())
+                    .foregroundStyle(theme.accentColor)
+                Text("Example record for theme preview")
+                    .font(.subheadline).foregroundStyle(.secondary)
+                Divider()
+                Text("Last 7 days").font(.subheadline.weight(.semibold))
+                ForEach(Array(tab.values.enumerated()), id: \.offset) { day in
+                    HStack {
+                        Text("Day \(day.offset + 1)")
+                        Spacer()
+                        Text(verbatim: "\(Int(day.element))")
+                            .monospacedDigit()
+                    }
+                    .font(.subheadline)
+                }
+            }
+        }
+        .accessibilityIdentifier("settings-preview-detail")
     }
 }
