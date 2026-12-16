@@ -315,6 +315,18 @@ actor HealthKitManager: HealthKitManaging {
         }
     }
 
+    /// Compare a bounded history window without reloading unchanged samples.
+    /// The archived cursor keeps the HealthKit anchor inside this actor.
+    func historyChanges<S: HKSample>(
+        matching predicate: HKSamplePredicate<S>, after cursor: Data?
+    ) async throws -> (cursor: Data, changed: Bool) {
+        let anchor = try cursor.flatMap { try NSKeyedUnarchiver.unarchivedObject(ofClass: HKQueryAnchor.self, from: $0) }
+        let query = HKAnchoredObjectQueryDescriptor(predicates: [predicate], anchor: anchor)
+        let result = try await query.result(for: store)
+        let next = try NSKeyedArchiver.archivedData(withRootObject: result.newAnchor, requiringSecureCoding: true)
+        return (next, anchor == nil || !result.addedSamples.isEmpty || !result.deletedObjects.isEmpty)
+    }
+
     /// Keep non-Sendable HealthKit result and anchor values inside this actor.
     func archivedWorkouts(recordIDs: Set<UUID>, excludingIDs: Set<String>) async throws -> [WorkoutSummary] {
         let metadataPredicate = HKQuery.predicateForObjects(withMetadataKey: WorkoutStrengthArchive.metadataKey)

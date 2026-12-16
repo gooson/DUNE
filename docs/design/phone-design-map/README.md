@@ -101,6 +101,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 2026-12-16 [오늘 인사이트 T03·T21·T22 실제 화면](actual/today-insight-2026-12-16/index.html)을 등록했다. 전용 iPhone 18 Pro, iPad Pro, Duo 외부·내부 화면에서 합성 기록을 사용했다. 각 화면에는 캡처한 테스트와 소스 커밋을 기록했다.
 
+2026-12-16 [T11 야간 HRV 변화 알림 실제 화면 4장](actual/nightly-hrv-2026-12-16/index.html)을 등록했다. iPhone, iPad, Duo 접힘·펼침에서 합성 38 ms 알림의 값과 최근 사흘의 변화 안내, HRV 상세 진입 표시를 확인했다. Duo는 XCTest 전후에 활성 패널을 대조했다. 기기별 테스트·원본 출처는 [캡처 정보](actual/nightly-hrv-2026-12-16/captures.json)에 있다.
+
 2026-12-16 [웰니스 28일 기록 범위 실제 화면 33장](actual/wellness-coverage-provenance-2026-12-16/index.html)을 등록했다. H01의 측정 기록 진입과 신체 나이 요약, H15의 지표별 날짜 선택, H16의 같은 날 측정값과 출처를 확인했다. iPhone에서 범위 밖 날짜, 하루 중 일부만 조회할 수 있는 날짜, 기록 부족과 조회 실패를 추가로 확인했다. iPad와 Duo 접힘·펼침은 정상 탐색과 신체 나이 진입을 검증했다. [테스트와 활성 화면 정보](actual/wellness-coverage-provenance-2026-12-16/captures.json)
 
 2026-12-16 [신체 나이 Beta 계산 근거 실제 화면 47장](actual/wellness-body-age-evidence-2026-12-16/index.html)을 등록했다. 일반 iPhone에서 정상·부분 산출·기록 부족·조회 실패를 확인했다. iPad와 Duo 접힘·펼침에서는 정상·부분 산출의 H01·H15 및 계산 시트를 확인했다. Duo는 테스트 전후의 활성 외부 LCD와 내부 LCD-1 및 원본 픽셀을 대조했다. 기기별 결과와 합성 데이터 캡처 출처는 [촬영 정보](actual/wellness-body-age-evidence-2026-12-16/captures.json)에 있다.

@@ -1224,6 +1224,9 @@ enum TestDataSeeder {
         ]
 
         if scenario == .notificationRoutingSeeded {
+            if ProcessInfo.processInfo.arguments.contains("--ui-design-map-nightly-hrv") {
+                insights.insert(EvaluateHealthInsightUseCase.nightlyHRVAlert(value: 38, date: now), at: 0)
+            }
             if ProcessInfo.processInfo.arguments.contains("--ui-notification-badge-reveal-fixture") {
                 // Use the production reward evaluator so the reveal snapshot and the
                 // Personal Records destination describe the same running workout.

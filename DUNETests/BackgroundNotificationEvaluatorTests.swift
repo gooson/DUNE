@@ -80,6 +80,106 @@ private actor SleepNotificationDeliverySpy: NotificationService {
     func send(_ insight: HealthInsight, replacingIdentifier: String) async { insights.append(insight) }
 }
 
+private actor NightlyHRVQueryStub: NightlyHRVQuerying {
+    var nights: [EvaluateNightlyHRVAlertUseCase.Night] = []
+    private(set) var queries = 0
+
+    func setNights(_ nights: [EvaluateNightlyHRVAlertUseCase.Night]) { self.nights = nights }
+
+    func fetchNights(through now: Date, calendar: Calendar) async throws -> [EvaluateNightlyHRVAlertUseCase.Night] {
+        queries += 1
+        return nights
+    }
+}
+
+@Suite("Nightly HRV observer delivery")
+struct NightlyHRVObserverTests {
+    private struct RefreshStub: AppRefreshCoordinating {
+        func requestRefresh(source: RefreshSource) async -> Bool { false }
+        func forceRefresh() async {}
+        func invalidateCacheOnly() async {}
+        func makeRefreshStream() async -> AsyncStream<RefreshSource> { AsyncStream { $0.finish() } }
+    }
+
+    @Test("Either sync order delivers once after an empty or partial first batch", arguments: [true, false], [true, false])
+    func observerSyncOrder(sleepFirst: Bool, firstBatchHasNormalMedian: Bool) async throws {
+        let name = "hrv-observer-\(UUID())"
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .gmt
+        let now = Date(timeIntervalSince1970: 1_735_722_000)
+        let today = calendar.startOfDay(for: now)
+        let settings = NotificationSettingsStore(defaults: defaults)
+        settings.setEnabled(false, for: .sleepDebt)
+        let query = NightlyHRVQueryStub()
+        let delivery = SleepNotificationDeliverySpy()
+        let evaluator = BackgroundNotificationEvaluator(
+            store: HKHealthStore(), notificationService: delivery, settingsStore: settings,
+            throttleStore: NotificationThrottleStore(defaults: defaults, calendar: calendar), nightlyHRVQuery: query
+        )
+        let sleep = HKCategoryType(.sleepAnalysis)
+        let hrv = HKQuantityType(.heartRateVariabilitySDNN)
+        let stream = EvaluateNightlyHRVAlertUseCase.Stream(source: "watch", device: "first")
+        let nights = (-30...0).map { offset in
+            EvaluateNightlyHRVAlertUseCase.Night(day: calendar.date(byAdding: .day, value: offset, to: today)!,
+                                                 stream: stream, value: offset >= -1 ? 38 : 50)
+        }
+        if firstBatchHasNormalMedian {
+            await query.setNights(Array(nights.dropLast()) + [.init(day: today, stream: stream, value: 50)])
+        }
+        await evaluator.evaluateAndNotify(sampleType: sleepFirst ? sleep : hrv, now: now)
+        #expect(await delivery.insights.isEmpty)
+
+        await query.setNights(nights)
+        await evaluator.evaluateAndNotify(sampleType: sleepFirst ? hrv : sleep, now: now)
+        async let sleepUpdate: Void = evaluator.evaluateAndNotify(sampleType: sleep, now: now)
+        async let hrvUpdate: Void = evaluator.evaluateAndNotify(sampleType: hrv, now: now)
+        _ = await (sleepUpdate, hrvUpdate)
+        let sent = await delivery.insights
+        #expect(sent.count == 1)
+        #expect(sent.first?.type == .hrvAnomaly)
+        #expect(sent.first?.body.contains("38 ms") == true)
+        #expect(await query.queries == 2)
+
+        settings.setEnabled(false, for: .hrvAnomaly)
+        await evaluator.evaluateAndNotify(sampleType: hrv, now: now.addingTimeInterval(86_400))
+        #expect(await query.queries == 2)
+    }
+
+    @Test("Foreground catches a now-settled night without another HealthKit callback")
+    @MainActor
+    func foregroundRechecksSettledNight() async throws {
+        let name = "hrv-foreground-\(UUID())"
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .gmt
+        let now = Date(timeIntervalSince1970: 1_735_722_000)
+        let settings = NotificationSettingsStore(defaults: defaults)
+        let query = NightlyHRVQueryStub()
+        let delivery = SleepNotificationDeliverySpy()
+        let store = HKHealthStore()
+        let evaluator = BackgroundNotificationEvaluator(
+            store: store, notificationService: delivery, settingsStore: settings,
+            throttleStore: NotificationThrottleStore(defaults: defaults, calendar: calendar), nightlyHRVQuery: query
+        )
+        let observer = HealthKitObserverManager(store: store, coordinator: RefreshStub(), notificationEvaluator: evaluator)
+        await evaluator.evaluateAndNotify(sampleType: HKQuantityType(.heartRateVariabilitySDNN), now: now)
+        #expect(await delivery.insights.isEmpty)
+
+        let today = calendar.startOfDay(for: now)
+        let stream = EvaluateNightlyHRVAlertUseCase.Stream(source: "watch", device: "first")
+        await query.setNights((-30...0).map { offset in
+            .init(day: calendar.date(byAdding: .day, value: offset, to: today)!, stream: stream, value: offset >= -1 ? 38 : 50)
+        })
+        let settled = now.addingTimeInterval(DetectNapsUseCase.sleepSessionGap + 1)
+        await observer.recheckNightlyHRV(now: settled)
+        await observer.recheckNightlyHRV(now: settled)
+        #expect(await delivery.insights.count == 1)
+    }
+}
+
 @Suite("Sleep notification full-night query")
 struct SleepNotificationResolverTests {
     @Test("Full-night total replaces an earlier partial batch in sleep debt analysis")
@@ -120,12 +220,14 @@ struct SleepNotificationResolverTests {
         let suite = "sleep-notification-\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
+        let settings = NotificationSettingsStore(defaults: defaults)
+        settings.setEnabled(false, for: .hrvAnomaly)
         let service = NotificationSleepServiceStub(totalMinutes: 480)
         let delivery = SleepNotificationDeliverySpy()
         let evaluator = BackgroundNotificationEvaluator(
             store: HKHealthStore(),
             notificationService: delivery,
-            settingsStore: NotificationSettingsStore(defaults: defaults),
+            settingsStore: settings,
             throttleStore: NotificationThrottleStore(defaults: defaults),
             sleepService: service
         )

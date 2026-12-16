@@ -65,6 +65,8 @@ struct DetectNapsUseCase: NapDetecting, Sendable {
         var stages: [SleepStage]
     }
 
+    static let sleepSessionGap: TimeInterval = 30 * 60
+
     /// A gap of more than 30 minutes separates two sleep sessions.
     static func sleepSessions(from stages: [SleepStage]) -> [SleepSession] {
         let asleep = stages.filter { $0.stage != .awake }.sorted { $0.startDate < $1.startDate }
@@ -74,7 +76,7 @@ struct DetectNapsUseCase: NapDetecting, Sendable {
         var current = SleepSession(start: first.startDate, end: first.endDate, stages: [first])
 
         for stage in asleep.dropFirst() {
-            if stage.startDate.timeIntervalSince(current.end) > 30 * 60 {
+            if stage.startDate.timeIntervalSince(current.end) > sleepSessionGap {
                 sessions.append(current)
                 current = SleepSession(start: stage.startDate, end: stage.endDate, stages: [stage])
             } else {

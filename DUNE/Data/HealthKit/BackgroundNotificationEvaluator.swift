@@ -75,6 +75,7 @@ final class BackgroundNotificationEvaluator: Sendable {
     private let anchorStore: HealthKitAnchorStore
     private let stepGoalResolver: StepGoalResolver
     private let sleepResolver: SleepNotificationResolver
+    private let nightlyHRVResolver: NightlyHRVNotificationResolver
 
     init(
         store: HKHealthStore,
@@ -84,7 +85,8 @@ final class BackgroundNotificationEvaluator: Sendable {
         anchorStore: HealthKitAnchorStore = .shared,
         stepsService: StepsQuerying? = nil,
         sleepService: SleepQuerying? = nil,
-        healthKitManager: HealthKitManager = .shared
+        healthKitManager: HealthKitManager = .shared,
+        nightlyHRVQuery: (any NightlyHRVQuerying)? = nil
     ) {
         self.store = store
         self.notificationService = notificationService
@@ -97,12 +99,32 @@ final class BackgroundNotificationEvaluator: Sendable {
         self.stepGoalResolver = StepGoalResolver(
             stepsService: stepsService ?? StepsQueryService(manager: healthKitManager)
         )
+        self.nightlyHRVResolver = NightlyHRVNotificationResolver(
+            query: nightlyHRVQuery ?? NightlyHRVQueryService(manager: healthKitManager),
+            settings: settingsStore,
+            throttle: throttleStore,
+            delivery: notificationService
+        )
     }
 
     private static let mergedBodyCompositionNotificationID = "com.dune.bodyComposition.merged"
 
     /// Called from HKObserverQuery callback. Fetches new samples and evaluates for notifications.
-    func evaluateAndNotify(sampleType: HKSampleType) async {
+    func evaluateAndNotify(sampleType: HKSampleType, now: Date = Date()) async {
+        if sampleType == HKQuantityType(.heartRateVariabilitySDNN) {
+            await nightlyHRVResolver.evaluate(now: now)
+            return
+        }
+        if sampleType == HKCategoryType(.sleepAnalysis) {
+            async let hrv: Void = nightlyHRVResolver.evaluate(now: now)
+            await evaluateOtherNotification(sampleType: sampleType)
+            await hrv
+            return
+        }
+        await evaluateOtherNotification(sampleType: sampleType)
+    }
+
+    private func evaluateOtherNotification(sampleType: HKSampleType) async {
         let insightType = mapToInsightType(sampleType)
         guard let insightType else { return }
 
@@ -212,8 +234,6 @@ final class BackgroundNotificationEvaluator: Sendable {
         insightType: HealthInsight.InsightType
     ) async -> HealthInsight? {
         switch insightType {
-        case .hrvAnomaly:
-            return evaluateHRVSamples(samples)
         case .rhrAnomaly:
             return evaluateRHRSamples(samples)
         case .sleepComplete, .sleepDebt:
@@ -228,31 +248,12 @@ final class BackgroundNotificationEvaluator: Sendable {
             return evaluateBMISamples(samples)
         case .workoutPR:
             return evaluateWorkoutSamples(samples)
-        case .lifeChecklistReminder:
-            return nil
-        case .postureReminder:
-            return nil
-        case .dailyDigest:
+        case .hrvAnomaly, .lifeChecklistReminder, .postureReminder, .dailyDigest:
             return nil
         }
     }
 
     // MARK: - Type-specific Evaluation
-
-    private func evaluateHRVSamples(_ samples: [HKSample]) -> HealthInsight? {
-        guard let latest = samples.compactMap({ $0 as? HKQuantitySample }).last else { return nil }
-        let value = latest.quantity.doubleValue(for: .secondUnit(with: .milli))
-        guard value > 0, value <= 500 else { return nil }
-
-        // Load cached baseline from UserDefaults (populated by foreground refresh)
-        let baseline = loadCachedBaseline(for: .hrvAnomaly)
-        guard !baseline.isEmpty else { return nil }
-
-        return EvaluateHealthInsightUseCase.evaluateHRV(
-            todayValue: value,
-            recentDailyAverages: baseline
-        )
-    }
 
     private func evaluateRHRSamples(_ samples: [HKSample]) -> HealthInsight? {
         guard let latest = samples.compactMap({ $0 as? HKQuantitySample }).last else { return nil }
@@ -433,7 +434,6 @@ final class BackgroundNotificationEvaluator: Sendable {
 
     private func mapToInsightType(_ sampleType: HKSampleType) -> HealthInsight.InsightType? {
         switch sampleType {
-        case HKQuantityType(.heartRateVariabilitySDNN): .hrvAnomaly
         case HKQuantityType(.restingHeartRate): .rhrAnomaly
         case HKCategoryType(.sleepAnalysis): .sleepDebt
         case HKQuantityType(.stepCount): .stepGoal
@@ -453,7 +453,7 @@ final class BackgroundNotificationEvaluator: Sendable {
         static let sleepDurations = (Bundle.main.bundleIdentifier ?? "com.dailve") + ".notificationSleepDurations"
     }
 
-    /// Loads cached 7-day daily averages for HRV or RHR baseline comparison.
+    /// Loads cached daily averages for RHR baseline comparison.
     /// Populated by `cacheBaseline(for:values:)` during foreground data loading.
     private func loadCachedBaseline(for type: HealthInsight.InsightType) -> [Double] {
         let key = CacheKeys.baselinePrefix + type.rawValue
