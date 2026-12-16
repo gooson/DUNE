@@ -51,6 +51,14 @@ final class TabThemePreferencesUITests: SeededUITestBaseCase {
         }
     }
 
+    private func capturePreferences(_ name: String) {
+        if VisualAudit.isEnabled {
+            VisualAudit.capture(name)
+        } else {
+            addScreenshotAttachment(named: name)
+        }
+    }
+
     private func openLayout() {
         navigateToSettings()
         tap("settings-tab-layout")
@@ -64,7 +72,7 @@ final class TabThemePreferencesUITests: SeededUITestBaseCase {
         tap("settings-tab-layout")
         tap("settings-tab-layout-up-life")
         tap("settings-tab-layout-hide-train")
-        addScreenshotAttachment(named: "S01-tab-layout-draft")
+        capturePreferences("S01-tab-layout-draft")
         tap("settings-tab-layout-cancel")
 
         tap("settings-tab-layout")
@@ -75,18 +83,18 @@ final class TabThemePreferencesUITests: SeededUITestBaseCase {
         _ = waitForElement(AXID.dashboardHeroCondition)
         XCTAssertFalse(nativeTab("Activity").exists, "Saving a hidden active tab should return to Today")
         assertLifePrecedesWellness(true)
-        addScreenshotAttachment(named: "T03-tab-layout-saved-today")
+        capturePreferences("T03-tab-layout-saved-today")
         tap("settings-tab-layout-undo")
         XCTAssertTrue(nativeTab("Activity").waitForExistence(timeout: 5), "Undo restores visibility")
         _ = waitForElement(AXID.activityHeroReadiness)
         assertLifePrecedesWellness(false)
-        addScreenshotAttachment(named: "A01-tab-layout-undo-activity")
+        capturePreferences("A01-tab-layout-undo-activity")
     }
 
     func testAllOptionalTabsHiddenRemainReachableFromSettings() {
         openLayout()
         for section in ["train", "wellness", "life"] { tap("settings-tab-layout-hide-\(section)") }
-        addScreenshotAttachment(named: "S01-tab-layout-today-only-draft")
+        capturePreferences("S01-tab-layout-today-only-draft")
         tap("settings-tab-layout-save")
         _ = waitForElement(AXID.dashboardHeroCondition)
         XCTAssertFalse(nativeTab("Activity").exists)
@@ -108,7 +116,7 @@ final class TabThemePreferencesUITests: SeededUITestBaseCase {
         ] {
             tap("settings-hidden-tab-\(section)")
             _ = waitForElement(root)
-            addScreenshotAttachment(named: "\(phase)-hidden-route-\(section)")
+            capturePreferences("\(phase)-hidden-route-\(section)")
             if section == "train" {
                 tap("app-hidden-tab-return")
                 _ = waitForElement(AXID.dashboardHeroCondition)
@@ -138,45 +146,45 @@ final class TabThemePreferencesUITests: SeededUITestBaseCase {
         theme.auditTap()
         tap(AXID.settingsPreviewLight)
         _ = waitForElement("settings-theme-sample")
-        addScreenshotAttachment(named: "S01-contour-preview-light")
+        capturePreferences("S01-contour-preview-light")
         for (section, phase) in [
             ("today", "T03"), ("activity", "A01"),
             ("wellness", "H01"), ("life", "L01")
         ] {
             tap("settings-preview-tab-\(section)")
             _ = waitForElement("settings-theme-sample")
-            addScreenshotAttachment(named: "\(phase)-contour-preview-light")
+            capturePreferences("\(phase)-contour-preview-light")
             tap("settings-preview-detail-open")
             _ = waitForElement("settings-preview-detail")
-            addScreenshotAttachment(named: "\(phase)-contour-preview-detail-light")
+            capturePreferences("\(phase)-contour-preview-detail-light")
             tap("settings-preview-detail-back", direction: .down)
         }
         tap(AXID.settingsPreviewDark, direction: .down)
-        addScreenshotAttachment(named: "S01-contour-preview-dark")
+        capturePreferences("S01-contour-preview-dark")
         tap("settings-preview-tab-life", direction: .down)
         tap("settings-preview-detail-open")
         _ = waitForElement("settings-preview-detail")
-        addScreenshotAttachment(named: "L01-contour-preview-detail-dark")
+        capturePreferences("L01-contour-preview-detail-dark")
         settingsBackButton.auditTap()
         XCTAssertFalse(theme.isSelected, "Preview cancellation must preserve the current theme")
         theme.auditTap()
         tap(AXID.settingsThemeApply)
         dismissThemeIconConfirmations()
         _ = waitForElement(AXID.dashboardHeroCondition)
-        addScreenshotAttachment(named: "T03-contour-applied-today")
+        capturePreferences("T03-contour-applied-today")
         tap(AXID.dashboardHeroCondition)
         _ = waitForElement(AXID.conditionScoreDetailScreen)
-        addScreenshotAttachment(named: "T04-contour-applied-condition-detail")
+        capturePreferences("T04-contour-applied-condition-detail")
         settingsBackButton.auditTap()
         navigateToActivity()
         _ = waitForElement(AXID.activityHeroReadiness)
-        addScreenshotAttachment(named: "A01-contour-applied-root")
+        capturePreferences("A01-contour-applied-root")
         navigateToWellness()
         _ = waitForElement(AXID.wellnessHeroScore)
-        addScreenshotAttachment(named: "H01-contour-applied-root")
+        capturePreferences("H01-contour-applied-root")
         navigateToLife()
         _ = waitForElement(AXID.lifeHeroProgress)
-        addScreenshotAttachment(named: "L01-contour-applied-root")
+        capturePreferences("L01-contour-applied-root")
         navigateToSettings()
         openSettingsCategory(AXID.settingsSectionAppearance)
         XCTAssertTrue(app.revealFullyVisible(candidate, in: app.scrollViews[AXID.settingsThemeGallery].firstMatch, maxMoves: 20))
