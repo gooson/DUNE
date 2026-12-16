@@ -1,0 +1,139 @@
+@preconcurrency import XCTest
+
+/// Device-local tab layout and theme preview flows. Each test starts from the reset UI fixture.
+@MainActor
+final class TabThemePreferencesUITests: UITestBaseCase {
+    private func control(_ id: String) -> XCUIElement {
+        let button = app.buttons[id].firstMatch
+        return button.exists ? button : app.descendants(matching: .any)[id].firstMatch
+    }
+
+    private func tap(_ id: String) {
+        let element = control(id)
+        XCTAssertTrue(element.waitForExistence(timeout: 5), "Missing \(id)")
+        if !element.isHittable { _ = app.scrollToHittableElementIfNeeded(id, maxSwipes: 8) }
+        XCTAssertTrue(element.isHittable, "Cannot tap \(id)")
+        element.auditTap()
+    }
+
+    private func openLayout() {
+        navigateToSettings()
+        tap("settings-tab-layout")
+        XCTAssertTrue(control("settings-tab-layout-save").waitForExistence(timeout: 5))
+    }
+
+    func testTabLayoutDraftCancelResetSaveAndUndo() {
+        navigateToActivity()
+        _ = waitForElement(AXID.activityHeroReadiness)
+        tap("app-tab-toolbar-settings")
+        tap("settings-tab-layout")
+        tap("settings-tab-layout-up-life")
+        tap("settings-tab-layout-hide-train")
+        addScreenshotAttachment(named: "S01-tab-layout-draft")
+        tap("settings-tab-layout-cancel")
+
+        tap("settings-tab-layout")
+        XCTAssertTrue(control("settings-tab-layout-hide-train").waitForExistence(timeout: 5), "Cancel should discard hidden Activity")
+        tap("settings-tab-layout-up-life")
+        tap("settings-tab-layout-hide-train")
+        tap("settings-tab-layout-save")
+        _ = waitForElement(AXID.dashboardHeroCondition)
+        XCTAssertFalse(app.tabBars.buttons["Activity"].exists, "Saving a hidden active tab should return to Today")
+        let life = app.tabBars.buttons["Life"].firstMatch
+        let wellness = app.tabBars.buttons["Wellness"].firstMatch
+        if life.exists && wellness.exists {
+            XCTAssertLessThan(life.frame.minX, wellness.frame.minX, "Saved order should place Life before Wellness")
+        }
+        addScreenshotAttachment(named: "T03-tab-layout-saved-today")
+        tap("settings-tab-layout-undo")
+        XCTAssertTrue(app.tabBars.buttons["Activity"].waitForExistence(timeout: 5), "Undo restores visibility")
+        _ = waitForElement(AXID.activityHeroReadiness)
+        if life.exists && wellness.exists {
+            XCTAssertGreaterThan(life.frame.minX, wellness.frame.minX, "Undo restores the original order")
+        }
+        addScreenshotAttachment(named: "A01-tab-layout-undo-activity")
+    }
+
+    func testAllOptionalTabsHiddenRemainReachableFromSettings() {
+        openLayout()
+        for section in ["train", "wellness", "life"] { tap("settings-tab-layout-hide-\(section)") }
+        addScreenshotAttachment(named: "S01-tab-layout-today-only-draft")
+        tap("settings-tab-layout-save")
+        _ = waitForElement(AXID.dashboardHeroCondition)
+        navigateToSettings()
+        for (section, root, phase) in [
+            ("train", AXID.activityHeroReadiness, "A01"),
+            ("wellness", AXID.wellnessHeroScore, "H01"),
+            ("life", AXID.lifeHeroProgress, "L01")
+        ] {
+            tap("settings-hidden-tab-\(section)")
+            _ = waitForElement(root)
+            addScreenshotAttachment(named: "\(phase)-hidden-route-\(section)")
+            tap("app-tab-toolbar-settings")
+        }
+        tap("settings-tab-layout")
+        tap("settings-tab-layout-reset")
+        tap("settings-tab-layout-cancel")
+        XCTAssertTrue(control("settings-hidden-tab-train").waitForExistence(timeout: 5), "Reset must not change saved shortcuts before Save")
+        tap("settings-tab-layout")
+        tap("settings-tab-layout-reset")
+        tap("settings-tab-layout-save")
+        XCTAssertTrue(app.tabBars.buttons["Activity"].waitForExistence(timeout: 5), "Saving Reset restores optional shortcuts")
+    }
+
+    func testThemePreviewCancelAndApplyContourAtlas() {
+        navigateToSettings()
+        openSettingsCategory(AXID.settingsSectionAppearance)
+        let gallery = app.scrollViews[AXID.settingsThemeGallery].firstMatch
+        let candidate = "settings-theme-contourAtlas"
+        XCTAssertTrue(app.revealFullyVisible(candidate, in: gallery, maxMoves: 20))
+        let theme = app.buttons[candidate].firstMatch
+        XCTAssertFalse(theme.isSelected)
+        theme.auditTap()
+        tap(AXID.settingsPreviewLight)
+        _ = waitForElement("settings-theme-sample")
+        addScreenshotAttachment(named: "S01-contour-preview-light")
+        for (section, phase) in [
+            ("today", "T03"), ("activity", "A01"),
+            ("wellness", "H01"), ("life", "L01")
+        ] {
+            tap("settings-preview-tab-\(section)")
+            _ = waitForElement("settings-theme-sample")
+            addScreenshotAttachment(named: "\(phase)-contour-preview-light")
+            tap("settings-preview-detail-open")
+            _ = waitForElement("settings-preview-detail")
+            addScreenshotAttachment(named: "\(phase)-contour-preview-detail-light")
+            tap("settings-preview-detail-back")
+        }
+        tap(AXID.settingsPreviewDark)
+        addScreenshotAttachment(named: "S01-contour-preview-dark")
+        tap("settings-preview-tab-life")
+        tap("settings-preview-detail-open")
+        _ = waitForElement("settings-preview-detail")
+        addScreenshotAttachment(named: "L01-contour-preview-detail-dark")
+        settingsBackButton.auditTap()
+        XCTAssertFalse(theme.isSelected, "Preview cancellation must preserve the current theme")
+        theme.auditTap()
+        tap(AXID.settingsThemeApply)
+        dismissIconConfirmation()
+        _ = waitForElement(AXID.dashboardHeroCondition)
+        addScreenshotAttachment(named: "T03-contour-applied-today")
+        tap(AXID.dashboardHeroCondition)
+        _ = waitForElement(AXID.conditionScoreDetailScreen)
+        addScreenshotAttachment(named: "T04-contour-applied-condition-detail")
+        settingsBackButton.auditTap()
+        navigateToActivity()
+        _ = waitForElement(AXID.activityHeroReadiness)
+        addScreenshotAttachment(named: "A01-contour-applied-root")
+        navigateToWellness()
+        _ = waitForElement(AXID.wellnessHeroScore)
+        addScreenshotAttachment(named: "H01-contour-applied-root")
+        navigateToLife()
+        _ = waitForElement(AXID.lifeHeroProgress)
+        addScreenshotAttachment(named: "L01-contour-applied-root")
+        navigateToSettings()
+        openSettingsCategory(AXID.settingsSectionAppearance)
+        XCTAssertTrue(app.revealFullyVisible(candidate, in: app.scrollViews[AXID.settingsThemeGallery].firstMatch, maxMoves: 20))
+        XCTAssertTrue(app.buttons[candidate].firstMatch.isSelected)
+    }
+}
