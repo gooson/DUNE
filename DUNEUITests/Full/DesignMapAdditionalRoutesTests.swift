@@ -320,6 +320,26 @@ final class DesignMapNotificationDetailTests: SeededUITestBaseCase {
         ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "--ui-design-map-notification-details"]
     }
 
+    func testNightlyHRVNotificationInbox() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments.append("--ui-design-map-nightly-hrv")
+        launchApp(with: configuration)
+        navigateToDashboard()
+        let briefingDismiss = app.buttons[AXID.dashboardMorningBriefingDismiss].firstMatch
+        if briefingDismiss.exists { briefingDismiss.auditTap() }
+        let notifications = app.descendants(matching: .any)[AXID.dashboardToolbarNotifications].firstMatch
+        XCTAssertTrue(notifications.waitForExistence(timeout: 10))
+        notifications.auditTap()
+        let inbox = app.descendants(matching: .any)[AXID.notificationHubScreen].firstMatch
+        XCTAssertTrue(inbox.waitForExistence(timeout: 8))
+        let title = app.staticTexts["HRV Change Detected"].firstMatch
+        let body = app.staticTexts["Overnight HRV was 38 ms. It was below your usual range on at least two of the last three nights."].firstMatch
+        for _ in 0..<6 where !body.isHittable { inbox.swipeUp() }
+        XCTAssertTrue(title.exists)
+        XCTAssertTrue(body.isHittable)
+        VisualAudit.capture("T11 overnight HRV notification")
+    }
+
     func testBodyCompositionNotificationDetail() throws {
         openNotificationDetail(title: bodyCompositionTitle,
                                screen: "notification-message-detail-screen")

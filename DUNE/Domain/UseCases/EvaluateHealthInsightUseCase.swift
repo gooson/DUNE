@@ -7,43 +7,18 @@ enum EvaluateHealthInsightUseCase: Sendable {
     // MARK: - Configuration
 
     private enum Thresholds {
-        static let hrvDeviationPercent = 0.20   // ±20% from 7-day mean
         static let rhrDeviationPercent = 0.15   // ±15% from 7-day mean
         static let minimumBaselineDays = 7
         static let stepGoal = 10_000.0
     }
 
-    // MARK: - HRV Anomaly
-
-    /// Evaluates if a new HRV value deviates significantly from the 7-day baseline.
-    /// - Parameters:
-    ///   - todayValue: Today's HRV (ms SDNN).
-    ///   - recentDailyAverages: Past daily averages (oldest-first), at least 7 entries.
-    /// - Returns: An insight if anomaly detected, nil otherwise.
-    static func evaluateHRV(
-        todayValue: Double,
-        recentDailyAverages: [Double]
-    ) -> HealthInsight? {
-        guard todayValue > 0, todayValue.isFinite else { return nil }
-        guard recentDailyAverages.count >= Thresholds.minimumBaselineDays else { return nil }
-
-        let baseline = recentDailyAverages.reduce(0, +) / Double(recentDailyAverages.count)
-        guard baseline > 0 else { return nil }
-
-        let deviation = (todayValue - baseline) / baseline
-        guard abs(deviation) >= Thresholds.hrvDeviationPercent else { return nil }
-
-        let percentText = formatPercent(abs(deviation))
-        let direction = deviation > 0
-            ? String(localized: "higher than usual")
-            : String(localized: "lower than usual")
-
-        return HealthInsight(
+    static func nightlyHRVAlert(value: Double, date: Date) -> HealthInsight {
+        HealthInsight(
             type: .hrvAnomaly,
             title: String(localized: "HRV Change Detected"),
-            body: String(localized: "Today's HRV \(Int(todayValue))ms — \(percentText) \(direction)"),
+            body: String(localized: "Overnight HRV was \(Int(value.rounded())) ms. It was below your usual range on at least two of the last three nights."),
             severity: .attention,
-            date: Date()
+            date: date
         )
     }
 

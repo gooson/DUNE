@@ -101,7 +101,7 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 2026-12-16 [오늘 인사이트 T03·T21·T22 실제 화면](actual/today-insight-2026-12-16/index.html)을 등록했다. 전용 iPhone 18 Pro, iPad Pro, Duo 외부·내부 화면에서 합성 기록을 사용했다. 각 화면에는 캡처한 테스트와 소스 커밋을 기록했다.
 
-2026-12-16 [A03 근육 지도와 운동 원본 세트](actual/a03-muscle-recovery-volume-2026-12-16/index.html)에서 iPhone, iPad와 Duo 접힘·펼침의 근육 선택, 14일 볼륨, 원본 세트 및 돌아가기를 확인했다. 일반 iPhone의 중량 미기록과 원본 세트 없음 상태, 기기별 캡처 출처를 함께 남겼다.
+2026-12-16 [T11 야간 HRV 변화 알림 실제 화면 4장](actual/nightly-hrv-2026-12-16/index.html)을 등록했다. iPhone, iPad, Duo 접힘·펼침에서 합성 38 ms 알림의 값과 최근 사흘의 변화 안내, HRV 상세 진입 표시를 확인했다. Duo는 XCTest 전후에 활성 패널을 대조했다. 기기별 테스트·원본 출처는 [캡처 정보](actual/nightly-hrv-2026-12-16/captures.json)에 있다.
 
 2026-12-16 [웰니스 28일 기록 범위 실제 화면 33장](actual/wellness-coverage-provenance-2026-12-16/index.html)을 등록했다. H01의 측정 기록 진입과 신체 나이 요약, H15의 지표별 날짜 선택, H16의 같은 날 측정값과 출처를 확인했다. iPhone에서 범위 밖 날짜, 하루 중 일부만 조회할 수 있는 날짜, 기록 부족과 조회 실패를 추가로 확인했다. iPad와 Duo 접힘·펼침은 정상 탐색과 신체 나이 진입을 검증했다. [테스트와 활성 화면 정보](actual/wellness-coverage-provenance-2026-12-16/captures.json)
 
@@ -224,6 +224,10 @@ python3 docs/design/phone-design-map/refresh-actual-screen.py watch S16 <Watch-U
 위 명령은 각 `capture-index.json`의 테스트 출처를 사용해 해당 UI 테스트 하나를 실행하고, 새 PNG를 수집해 갤러리·보드·[통합 포털](actual/index.html)을 갱신한다. `--dry-run`으로 실행 명령만 먼저 확인할 수 있다. Duo는 먼저 목적 자세로 전환해야 하며, 명령이 실행 전후 `devicectl device info displays`에서 활성 외부/내부 화면을 확인한다. 새 테스트 파일을 추가했다면 프로젝트를 재생성한 뒤 실행한다. 테스트 출처가 없는 화면은 진입 경로와 캡처 테스트를 마련한다. 여러 상태를 한 흐름에서 캡처해야 할 때는 `run-and-collect-group.sh`의 관련 그룹만 실행한다. 이 스크립트는 테스트가 실패하면 캡처 추출 여부와 무관하게 실패로 종료한다.
 
 완료 전에 새 PNG의 화면 내용과 글자 크기·잘림·겹침을 확인하고, 수정된 화면 ID의 캡처 시간이 이전보다 새로운지 확인한다. 화면 수가 바뀌면 이 문서의 기기별 개수도 고친다. 테스트 통과만으로 화면 갱신을 완료했다고 보지 않는다. 해당 상태를 열 수 없거나 시뮬레이터가 막히면 기존 이미지를 새 구현의 증거로 제시하지 않고 미갱신 화면 ID와 기기, 원인, 재개 조건을 작업 결과에 남긴다. 다른 화면까지 일괄 재캡처하지 않는다.
+
+### A03 근육 지도 상세
+
+2026-12-16 [A03 근육 지도와 운동 원본 세트](actual/a03-muscle-recovery-volume-2026-12-16/index.html)에서 iPhone, iPad와 Duo 접힘·펼침의 근육 선택, 14일 볼륨, 원본 세트 및 돌아가기를 확인했다. 일반 iPhone의 중량 미기록과 원본 세트 없음 상태, 기기별 캡처 출처를 함께 남겼다.
 
 ## 수집과 대조
 

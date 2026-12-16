@@ -1,0 +1,116 @@
+[
+  {
+    "file": "phone-T11.png",
+    "screen": "T11",
+    "device": "iPhone 18 Pro",
+    "device_id": "12CC9A2E-DE56-4CC1-84FE-182025113B7C",
+    "runtime": "iOS 27.2",
+    "pixels": [
+      1206,
+      2622
+    ],
+    "captured_at": "2026-12-16T04:39:44.001000+00:00",
+    "source_revision": "8521585d7b4dda2367c0b5490c3dba7dd2d5a852",
+    "selector": "DUNEUITests/DesignMapNotificationDetailTests/testNightlyHRVNotificationInbox",
+    "xcresult": "Test-DUNEUITests-2026.12.16_13-36-43-+0900.xcresult",
+    "capture_source": "screen-0-1206x2622-T11 overnight HRV notification_0_CD677C8D-0A8A-43B0-8373-2F4CFD132033.png",
+    "sha256": "5be62dd0c595811acd37649444f6e7a01306aec37fb6ea8fdd2b5f1129bb70ea"
+  },
+  {
+    "file": "ipad-T11.png",
+    "screen": "T11",
+    "device": "iPad Pro 13형 (M5)",
+    "device_id": "A38A9F26-0E9A-4B71-B784-0C91CCA0737D",
+    "runtime": "iOS 27.2",
+    "pixels": [
+      2064,
+      2752
+    ],
+    "captured_at": "2026-12-16T04:44:09.533000+00:00",
+    "source_revision": "8521585d7b4dda2367c0b5490c3dba7dd2d5a852",
+    "selector": "DUNEUITests/DesignMapNotificationDetailTests/testNightlyHRVNotificationInbox",
+    "xcresult": "Test-DUNEUITests-2026.12.16_13-42-55-+0900.xcresult",
+    "capture_source": "screen-0-2064x2752-T11 overnight HRV notification_0_47D88B20-91CB-4980-A1DE-7CC48C704941.png",
+    "sha256": "e424de477e9c0bd4b92df2086a67754bf9d63c66992caa1999edb64b03ca8e2e"
+  },
+  {
+    "file": "duo-closed-T11.png",
+    "screen": "T11",
+    "device": "Duo 접힘",
+    "device_id": "4B7DD5BE-836C-4B9E-8851-AC95B72AE1B2",
+    "runtime": "iOS 27.2",
+    "pixels": [
+      1398,
+      2034
+    ],
+    "captured_at": "2026-12-16T04:48:40.865836+00:00",
+    "source_revision": "fc9bb3b49e3ddd78abfe381089889a1b88fd63d5",
+    "selector": "DUNEUITests/DesignMapNotificationDetailTests/testNightlyHRVNotificationInbox",
+    "xcresult": "Test-DUNEUITests-2026.12.16_13-48-01-+0900.xcresult",
+    "capture_source": "DUNE_VISUAL_AUDIT_READY T11 overnight HRV notification [DUNEUITests/DesignMapAdditionalRoutesTests.swift:340]",
+    "sha256": "22cee3243ade8ef1f1006663cc744dcb87b88edb449b7f3c5bc36195678276ae",
+    "active_display_id": 1,
+    "active_panel": "LCD",
+    "active_display_check": "devicectl device info displays before and after XCTest",
+    "display_before": {
+      "name": "LCD",
+      "active": true,
+      "displayId": 1,
+      "nativeSize": [
+        1398,
+        2034
+      ],
+      "currentOrientation": "rot0"
+    },
+    "display_after": {
+      "name": "LCD",
+      "active": true,
+      "displayId": 1,
+      "nativeSize": [
+        1398,
+        2034
+      ],
+      "currentOrientation": "rot0"
+    }
+  },
+  {
+    "file": "duo-open-T11.png",
+    "screen": "T11",
+    "device": "Duo 펼침",
+    "device_id": "4B7DD5BE-836C-4B9E-8851-AC95B72AE1B2",
+    "runtime": "iOS 27.2",
+    "pixels": [
+      2853,
+      2007
+    ],
+    "captured_at": "2026-12-16T04:49:51.780317+00:00",
+    "source_revision": "fc9bb3b49e3ddd78abfe381089889a1b88fd63d5",
+    "selector": "DUNEUITests/DesignMapNotificationDetailTests/testNightlyHRVNotificationInbox",
+    "xcresult": "Test-DUNEUITests-2026.12.16_13-49-16-+0900.xcresult",
+    "capture_source": "DUNE_VISUAL_AUDIT_READY T11 overnight HRV notification [DUNEUITests/DesignMapAdditionalRoutesTests.swift:340]",
+    "sha256": "89cfe221bea84a5d4b53723654a9e6781b211afdeb0e16eb186a09d7c8fe8ffb",
+    "active_display_id": 3,
+    "active_panel": "LCD-1",
+    "active_display_check": "devicectl device info displays before and after XCTest",
+    "display_before": {
+      "name": "LCD-1",
+      "active": true,
+      "displayId": 3,
+      "nativeSize": [
+        2007,
+        2853
+      ],
+      "currentOrientation": "rot90"
+    },
+    "display_after": {
+      "name": "LCD-1",
+      "active": true,
+      "displayId": 3,
+      "nativeSize": [
+        2007,
+        2853
+      ],
+      "currentOrientation": "rot90"
+    }
+  }
+]

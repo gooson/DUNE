@@ -7,6 +7,8 @@ status: implemented
 
 # HealthKit Background Notification System
 
+HRV는 [야간 HRV 변화 알림](../../plans/2026-12-16-nightly-hrv-notifications.md)의 수면 기반 개인 하한과 168시간 발송 간격을 사용한다. 수면과 HRV 양쪽의 HealthKit 갱신에서 평가하며, 하락 상태를 발송 시각과 함께 영속화한다.
+
 ## Problem
 
 백그라운드 상태에서 HealthKit에 새 데이터가 기록되면 사용자에게 알림을 전송해야 한다.

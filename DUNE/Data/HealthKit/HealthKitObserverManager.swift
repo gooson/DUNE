@@ -83,6 +83,12 @@ final class HealthKitObserverManager {
         }
     }
 
+    /// A later foreground session can recheck sleep that was still settling
+    /// when the final HealthKit update arrived.
+    func recheckNightlyHRV(now: Date = Date()) async {
+        await notificationEvaluator?.evaluateAndNotify(sampleType: HKQuantityType(.heartRateVariabilitySDNN), now: now)
+    }
+
     /// Stops all observer queries. Call on dealloc or explicit cleanup.
     func stopObserving() {
         for query in queries {

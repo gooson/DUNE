@@ -1,14 +1,14 @@
 import Foundation
 
 /// Tracks when the last notification was sent per insight type to prevent notification fatigue.
-/// Health data types: max once per calendar day.
+/// Health data types: max once per calendar day, except nightly HRV.
 /// Workout PR: no throttle (every PR triggers a notification).
 final class NotificationThrottleStore: @unchecked Sendable {
     static let shared = NotificationThrottleStore()
 
     private let defaults: UserDefaults
     private let keyPrefix: String
-    private let calendar: Calendar
+    let calendar: Calendar
     private let dailyBudgetLimit: Int
     private let dedupWindowSeconds: TimeInterval
     private let bodyCompositionMergeWindowSeconds: TimeInterval
@@ -23,6 +23,7 @@ final class NotificationThrottleStore: @unchecked Sendable {
         static let dedupPrefix = "dedup."
         static let bodyCompositionLastSentSuffix = "bodyCompositionLastSent"
         static let bodyCompositionBufferSuffix = "bodyCompositionBuffer"
+        static let nightlyHRV = "nightlyHRV"
     }
 
     init(
@@ -87,7 +88,48 @@ final class NotificationThrottleStore: @unchecked Sendable {
         queue.sync {
             let key = keyPrefix + type.rawValue
             defaults.removeObject(forKey: key)
+            if type == .hrvAnomaly { defaults.removeObject(forKey: keyPrefix + Keys.nightlyHRV) }
         }
+    }
+
+    // Evaluate through the cooldown so recovery and suppressed episodes are also
+    // recorded. Only a new, eligible episode claims a delivery slot.
+    func claimNightlyHRVAlert(nights: [EvaluateNightlyHRVAlertUseCase.Night], now: Date) -> Double? {
+        queue.sync {
+            let today = calendar.startOfDay(for: now)
+            var state = nightlyHRVStateLocked()
+            guard state.episode.map({ $0.beganOn < today }) ?? true,
+                  let evaluation = EvaluateNightlyHRVAlertUseCase.evaluate(
+                      nights: nights, activeEpisode: state.episode, today: today, calendar: calendar
+                  ) else { return nil }
+
+            let alertValue = canSendTypeLocked(for: .hrvAnomaly, now: now) ? evaluation.alertValue : nil
+            guard state.episode != evaluation.episode || alertValue != nil else { return nil }
+            state.episode = evaluation.episode
+            if alertValue != nil { state.lastSentAt = now }
+            guard let data = try? JSONEncoder().encode(state) else { return nil }
+            defaults.set(data, forKey: keyPrefix + Keys.nightlyHRV)
+            return alertValue
+        }
+    }
+
+    func hasClaimedNightlyHRVEpisode(now: Date) -> Bool {
+        queue.sync {
+            nightlyHRVStateLocked().episode.map { $0.beganOn >= calendar.startOfDay(for: now) } ?? false
+        }
+    }
+
+    private struct NightlyHRVState: Codable {
+        var episode: EvaluateNightlyHRVAlertUseCase.Episode?
+        var lastSentAt: Date?
+    }
+
+    private func nightlyHRVStateLocked() -> NightlyHRVState {
+        if let data = defaults.data(forKey: keyPrefix + Keys.nightlyHRV),
+           let state = try? JSONDecoder().decode(NightlyHRVState.self, from: data) {
+            return state
+        }
+        return NightlyHRVState()
     }
 
     // MARK: - Type Throttle
@@ -97,7 +139,13 @@ final class NotificationThrottleStore: @unchecked Sendable {
         if type == .workoutPR { return true }
 
         let key = keyPrefix + type.rawValue
-        guard let lastDate = defaults.object(forKey: key) as? Date else {
+        let lastDate = defaults.object(forKey: key) as? Date
+        if type == .hrvAnomaly {
+            // Respect a recent send made by the previous daily policy on upgrade.
+            let lastHRVSend = [lastDate, nightlyHRVStateLocked().lastSentAt].compactMap { $0 }.max()
+            return lastHRVSend.map { now.timeIntervalSince($0) >= EvaluateNightlyHRVAlertUseCase.minimumSendInterval } ?? true
+        }
+        guard let lastDate else {
             return true  // Never sent before
         }
 
