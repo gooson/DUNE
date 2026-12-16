@@ -1,7 +1,7 @@
 ---
 topic: A03 근육 회복과 실제 훈련 볼륨
 date: 2026-12-16
-status: approved
+status: implemented
 confidence: medium
 related_solutions: [2026-09-26-fatigue-volume-double-counting.md, 2026-02-27-muscle-map-volume-mode-integration.md, 2026-12-16-training-readiness-factor-evidence.md]
 related_brainstorms: [2026-02-27-muscle-map-detail-view.md]
@@ -62,4 +62,4 @@ related_brainstorms: [2026-02-27-muscle-map-detail-view.md]
 
 ## 신뢰도
 
-중간. 원본 기록과 피로 계산의 입력은 확인했다. 통합 경로와 네 가지 화면 폭의 증거는 실제 앱 검증에서 확보한다.
+회복 계산과 세트 집계의 단위 테스트, iPhone·iPad·Duo 접힘·펼침의 앱 실행에서 구현을 확인했다. [실제 앱 캡처](../design/phone-design-map/actual/a03-muscle-recovery-volume-2026-12-16/index.html)

@@ -1,0 +1,317 @@
+{
+  "source_revision": "01285aeaccaa2ecfc6a745df0552a94bc3044f0c",
+  "locale": "en_US",
+  "fixture": "fatigueRegression + --ui-a03-volume-evidence (합성 기록)",
+  "devices": {
+    "regular": {
+      "label": "iPhone 17 Pro Max",
+      "result_bundles": [
+        "Test-DUNEUITests-2026.12.16_13-17-37-+0900.xcresult"
+      ],
+      "captures": {
+        "quadriceps-original": {
+          "file": "regular/quadriceps-original.png",
+          "title": "레그 프레스 · 2,320 kg 원본",
+          "action": "A03 common quadriceps original 2320 kg sets",
+          "sha256": "38e53d3d82279fa88b394b9f4ee7199c27609c21b7b9a18d17a20c90b8cbe8b5",
+          "pixels": [
+            1320,
+            2868
+          ],
+          "source_revision": "01285aeaccaa2ecfc6a745df0552a94bc3044f0c",
+          "test": "ActivityMuscleMapEvidenceUITests/testQuadricepsOriginalSetTotalsMatchNormalMapEvidence()",
+          "capture_kind": "XCTest native PNG",
+          "attachment": "A03 common quadriceps original 2320 kg sets_0_1D8465D0-B4F0-4870-9CE1-1C2E5228CAE5.png",
+          "timestamp": 1797394825.769,
+          "result_bundle": "Test-DUNEUITests-2026.12.16_13-17-37-+0900.xcresult"
+        },
+        "quadriceps-volume": {
+          "file": "regular/quadriceps-volume.png",
+          "title": "대퇴사두 · 실제 볼륨",
+          "action": "A03 common quadriceps recorded volume",
+          "sha256": "c5676accdba9cc53e8dbeff94a8960ba4c0b8cbe88868d98bebf70f09bd9b40e",
+          "pixels": [
+            1320,
+            2868
+          ],
+          "source_revision": "01285aeaccaa2ecfc6a745df0552a94bc3044f0c",
+          "test": "ActivityMuscleMapEvidenceUITests/testQuadricepsOriginalSetTotalsMatchNormalMapEvidence()",
+          "capture_kind": "XCTest native PNG",
+          "attachment": "A03 common quadriceps recorded volume_0_1AC7C66A-D02F-47F9-97FF-C5B98EC7AC42.png",
+          "timestamp": 1797394823.651,
+          "result_bundle": "Test-DUNEUITests-2026.12.16_13-17-37-+0900.xcresult"
+        },
+        "original": {
+          "file": "regular/original.png",
+          "title": "가슴 · 원본 세트",
+          "action": "A03 common original chest set record",
+          "sha256": "67f733aebee5a0d20427fd025166753977d2c1cb16460c44db2c9529c6bf0242",
+          "pixels": [
+            1320,
+            2868
+          ],
+          "source_revision": "01285aeaccaa2ecfc6a745df0552a94bc3044f0c",
+          "test": "ActivityMuscleMapEvidenceUITests/testRecordedVolumeDrillsIntoOriginalSetsAndPreservesSelection()",
+          "capture_kind": "XCTest native PNG",
+          "attachment": "A03 common original chest set record_0_BD707C80-1DD2-4789-B508-BB0D2D2552D1.png",
+          "timestamp": 1797394858.798,
+          "result_bundle": "Test-DUNEUITests-2026.12.16_13-17-37-+0900.xcresult"
+        },
+        "volume": {
+          "file": "regular/volume.png",
+          "title": "가슴 · 14일 실제 볼륨",
+          "action": "A03 common chest recorded volume 14 days",
+          "sha256": "5dae09614108e694edd280e205566199677ad624964d6634a7c17904ffbdd269",
+          "pixels": [
+            1320,
+            2868
+          ],
+          "source_revision": "01285aeaccaa2ecfc6a745df0552a94bc3044f0c",
+          "test": "ActivityMuscleMapEvidenceUITests/testRecordedVolumeDrillsIntoOriginalSetsAndPreservesSelection()",
+          "capture_kind": "XCTest native PNG",
+          "attachment": "A03 common chest recorded volume 14 days_0_CB9C5834-0067-44E2-8EBA-7739D2C4A16D.png",
+          "timestamp": 1797394855.564,
+          "result_bundle": "Test-DUNEUITests-2026.12.16_13-17-37-+0900.xcresult"
+        },
+        "map": {
+          "file": "regular/map.png",
+          "title": "근육 지도",
+          "action": "A03 common normal muscle map",
+          "sha256": "0a53d3761d083854afabbee23b81e7f42cc57d69a8381ba4e4ee7505a91ff80a",
+          "pixels": [
+            1320,
+            2868
+          ],
+          "source_revision": "01285aeaccaa2ecfc6a745df0552a94bc3044f0c",
+          "test": "ActivityMuscleMapEvidenceUITests/testRecordedVolumeDrillsIntoOriginalSetsAndPreservesSelection()",
+          "capture_kind": "XCTest native PNG",
+          "attachment": "A03 common normal muscle map_0_43DF6A41-A9FE-444B-803B-ED6560842FA0.png",
+          "timestamp": 1797394836.769,
+          "result_bundle": "Test-DUNEUITests-2026.12.16_13-17-37-+0900.xcresult"
+        },
+        "no-original-detail": {
+          "file": "regular/no-original-detail.png",
+          "title": "원본 세트를 조회할 수 없는 운동",
+          "action": "A03 iPhone original sets unavailable detail",
+          "sha256": "6a29cf311d65957aec9d32964e484d564eb930b7a4f99e3abafd6b1960b7e2a7",
+          "pixels": [
+            1320,
+            2868
+          ],
+          "source_revision": "01285aeaccaa2ecfc6a745df0552a94bc3044f0c",
+          "test": "ActivityMuscleMapEvidenceUITests/testRecordedVolumeShowsUnweightedAndNoOriginalStates()",
+          "capture_kind": "XCTest native PNG",
+          "attachment": "A03 iPhone original sets unavailable detail_0_5234D451-2F26-4ABB-BDE3-0D2CB3645AD8.png",
+          "timestamp": 1797394920.999,
+          "result_bundle": "Test-DUNEUITests-2026.12.16_13-17-37-+0900.xcresult"
+        },
+        "no-original-volume": {
+          "file": "regular/no-original-volume.png",
+          "title": "원본 세트가 없는 운동 · 기간 집계",
+          "action": "A03 iPhone no original workout",
+          "sha256": "14b92dd99237bf4130a4fcad181a41f3ecb4b3d06c5c5b6494e2ada7b11990cf",
+          "pixels": [
+            1320,
+            2868
+          ],
+          "source_revision": "01285aeaccaa2ecfc6a745df0552a94bc3044f0c",
+          "test": "ActivityMuscleMapEvidenceUITests/testRecordedVolumeShowsUnweightedAndNoOriginalStates()",
+          "capture_kind": "XCTest native PNG",
+          "attachment": "A03 iPhone no original workout_0_DAEA7061-80A3-4664-8799-AA6782199504.png",
+          "timestamp": 1797394919.037,
+          "result_bundle": "Test-DUNEUITests-2026.12.16_13-17-37-+0900.xcresult"
+        },
+        "unweighted-original": {
+          "file": "regular/unweighted-original.png",
+          "title": "중량이 없는 운동 · 원본 세트",
+          "action": "A03 iPhone original unweighted set record",
+          "sha256": "8c4e7851a4d701aeebcc184544ea2612dfd4a78e81779172141ca4161518a7a5",
+          "pixels": [
+            1320,
+            2868
+          ],
+          "source_revision": "01285aeaccaa2ecfc6a745df0552a94bc3044f0c",
+          "test": "ActivityMuscleMapEvidenceUITests/testRecordedVolumeShowsUnweightedAndNoOriginalStates()",
+          "capture_kind": "XCTest native PNG",
+          "attachment": "A03 iPhone original unweighted set record_0_F4131F5E-3B04-4206-BC45-9769E9172229.png",
+          "timestamp": 1797394901.348,
+          "result_bundle": "Test-DUNEUITests-2026.12.16_13-17-37-+0900.xcresult"
+        },
+        "unweighted-volume": {
+          "file": "regular/unweighted-volume.png",
+          "title": "중량이 없는 운동 · 기간 합계",
+          "action": "A03 iPhone unweighted recorded volume",
+          "sha256": "e8896513a4496d4ec0e2859dd7b569920c7fbe96dde4db2cab560514598ea7f2",
+          "pixels": [
+            1320,
+            2868
+          ],
+          "source_revision": "01285aeaccaa2ecfc6a745df0552a94bc3044f0c",
+          "test": "ActivityMuscleMapEvidenceUITests/testRecordedVolumeShowsUnweightedAndNoOriginalStates()",
+          "capture_kind": "XCTest native PNG",
+          "attachment": "A03 iPhone unweighted recorded volume_0_263159EA-37C5-4120-A1E6-7C57E74E565C.png",
+          "timestamp": 1797394898.179,
+          "result_bundle": "Test-DUNEUITests-2026.12.16_13-17-37-+0900.xcresult"
+        }
+      }
+    },
+    "ipad": {
+      "label": "iPad Pro 13형",
+      "result_bundles": [
+        "Test-DUNEUITests-2026.12.16_13-24-53-+0900.xcresult"
+      ],
+      "captures": {
+        "original": {
+          "file": "ipad/original.png",
+          "title": "가슴 · 원본 세트",
+          "action": "A03 common original chest set record",
+          "sha256": "befdfdbe18931740e6b2763ff95e6d10d8f207c81223e630d96cfc29e546eaf6",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "source_revision": "01285aeaccaa2ecfc6a745df0552a94bc3044f0c",
+          "test": "ActivityMuscleMapEvidenceUITests/testRecordedVolumeDrillsIntoOriginalSetsAndPreservesSelection()",
+          "capture_kind": "XCTest native PNG",
+          "attachment": "A03 common original chest set record_0_709B45FC-02CB-4071-8FCE-B55E9EDC577F.png",
+          "timestamp": 1797395153.514,
+          "result_bundle": "Test-DUNEUITests-2026.12.16_13-24-53-+0900.xcresult"
+        },
+        "volume": {
+          "file": "ipad/volume.png",
+          "title": "가슴 · 14일 실제 볼륨",
+          "action": "A03 common chest recorded volume 14 days",
+          "sha256": "66157de789b83130926c5acc99c2df66c198867576cf341882d2293d3fb924f5",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "source_revision": "01285aeaccaa2ecfc6a745df0552a94bc3044f0c",
+          "test": "ActivityMuscleMapEvidenceUITests/testRecordedVolumeDrillsIntoOriginalSetsAndPreservesSelection()",
+          "capture_kind": "XCTest native PNG",
+          "attachment": "A03 common chest recorded volume 14 days_0_6E98ED50-D7EB-4439-9F85-75DAA0F18ACF.png",
+          "timestamp": 1797395150.278,
+          "result_bundle": "Test-DUNEUITests-2026.12.16_13-24-53-+0900.xcresult"
+        },
+        "map": {
+          "file": "ipad/map.png",
+          "title": "근육 지도",
+          "action": "A03 common normal muscle map",
+          "sha256": "dd3009cefffd76a35c13a897b3349ce06834b1359bd3cbb946cfdfebcb410d52",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "source_revision": "01285aeaccaa2ecfc6a745df0552a94bc3044f0c",
+          "test": "ActivityMuscleMapEvidenceUITests/testRecordedVolumeDrillsIntoOriginalSetsAndPreservesSelection()",
+          "capture_kind": "XCTest native PNG",
+          "attachment": "A03 common normal muscle map_0_CC803281-031F-48BC-9FCC-0BE7A4810D37.png",
+          "timestamp": 1797395131.95,
+          "result_bundle": "Test-DUNEUITests-2026.12.16_13-24-53-+0900.xcresult"
+        }
+      }
+    },
+    "duo": {
+      "label": "iPhone Duo 접힘",
+      "active_display_before_and_after": "LCD",
+      "captures": {
+        "map": {
+          "file": "duo/map.png",
+          "title": "근육 지도",
+          "action": "A03 common normal muscle map",
+          "sha256": "cc0dd77f92086cffd4cc3c1fa16015868c1dd016ea18021fe5d436030b649605",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "source_revision": "01285aeaccaa2ecfc6a745df0552a94bc3044f0c",
+          "test": "ActivityMuscleMapEvidenceUITests/testRecordedVolumeDrillsIntoOriginalSetsAndPreservesSelection",
+          "capture_kind": "guest PNG at XCTest viewport checkpoint",
+          "active_display": "LCD",
+          "checkpoint": "DUNE_VISUAL_AUDIT_READY A03 common normal muscle map [DUNEUITests/ActivityMuscleMapEvidenceUITests.swift:15] DEADLINE=1797395358.487663"
+        },
+        "volume": {
+          "file": "duo/volume.png",
+          "title": "가슴 · 14일 실제 볼륨",
+          "action": "A03 common chest recorded volume 14 days",
+          "sha256": "b8d2b29eca86aa7ad90e612afe9b1c057a9d696e4af5ae522ec2754636df49c1",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "source_revision": "01285aeaccaa2ecfc6a745df0552a94bc3044f0c",
+          "test": "ActivityMuscleMapEvidenceUITests/testRecordedVolumeDrillsIntoOriginalSetsAndPreservesSelection",
+          "capture_kind": "guest PNG at XCTest viewport checkpoint",
+          "active_display": "LCD",
+          "checkpoint": "DUNE_VISUAL_AUDIT_READY A03 common chest recorded volume 14 days [DUNEUITests/ActivityMuscleMapEvidenceUITests.swift:27] DEADLINE=1797395381.885548"
+        },
+        "original": {
+          "file": "duo/original.png",
+          "title": "가슴 · 원본 세트",
+          "action": "A03 common original chest set record",
+          "sha256": "8707986a4c18c1192cd7d16804c7e690055d585c89b3d4bf2f79d8717113b2d5",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "source_revision": "01285aeaccaa2ecfc6a745df0552a94bc3044f0c",
+          "test": "ActivityMuscleMapEvidenceUITests/testRecordedVolumeDrillsIntoOriginalSetsAndPreservesSelection",
+          "capture_kind": "guest PNG at XCTest viewport checkpoint",
+          "active_display": "LCD",
+          "checkpoint": "DUNE_VISUAL_AUDIT_READY A03 common original chest set record [DUNEUITests/ActivityMuscleMapEvidenceUITests.swift:35] DEADLINE=1797395388.111495"
+        }
+      }
+    },
+    "duo-open": {
+      "label": "iPhone Duo 펼침",
+      "active_display_before_and_after": "LCD-1",
+      "captures": {
+        "map": {
+          "file": "duo-open/map.png",
+          "title": "근육 지도",
+          "action": "A03 common normal muscle map",
+          "sha256": "266429ea5f58aff48e8d37ab265aff7918617cdda06d9b7bb8e3ca3b56468466",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "source_revision": "01285aeaccaa2ecfc6a745df0552a94bc3044f0c",
+          "test": "ActivityMuscleMapEvidenceUITests/testRecordedVolumeDrillsIntoOriginalSetsAndPreservesSelection",
+          "capture_kind": "guest PNG at XCTest viewport checkpoint",
+          "active_display": "LCD-1",
+          "checkpoint": "DUNE_VISUAL_AUDIT_READY A03 common normal muscle map [DUNEUITests/ActivityMuscleMapEvidenceUITests.swift:15] DEADLINE=1797395457.6056929"
+        },
+        "volume": {
+          "file": "duo-open/volume.png",
+          "title": "가슴 · 14일 실제 볼륨",
+          "action": "A03 common chest recorded volume 14 days",
+          "sha256": "924b84f5d6a19e4b0fe55ff74db50fa173f642c78528c2278519baa1fb23dc97",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "source_revision": "01285aeaccaa2ecfc6a745df0552a94bc3044f0c",
+          "test": "ActivityMuscleMapEvidenceUITests/testRecordedVolumeDrillsIntoOriginalSetsAndPreservesSelection",
+          "capture_kind": "guest PNG at XCTest viewport checkpoint",
+          "active_display": "LCD-1",
+          "checkpoint": "DUNE_VISUAL_AUDIT_READY A03 common chest recorded volume 14 days [DUNEUITests/ActivityMuscleMapEvidenceUITests.swift:27] DEADLINE=1797395477.7377548"
+        },
+        "original": {
+          "file": "duo-open/original.png",
+          "title": "가슴 · 원본 세트",
+          "action": "A03 common original chest set record",
+          "sha256": "9e990680134fa520080761a2dd77faefaf6b514a394413ff827eecd0cbacf34c",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "source_revision": "01285aeaccaa2ecfc6a745df0552a94bc3044f0c",
+          "test": "ActivityMuscleMapEvidenceUITests/testRecordedVolumeDrillsIntoOriginalSetsAndPreservesSelection",
+          "capture_kind": "guest PNG at XCTest viewport checkpoint",
+          "active_display": "LCD-1",
+          "checkpoint": "DUNE_VISUAL_AUDIT_READY A03 common original chest set record [DUNEUITests/ActivityMuscleMapEvidenceUITests.swift:35] DEADLINE=1797395484.0879622"
+        }
+      }
+    }
+  }
+}

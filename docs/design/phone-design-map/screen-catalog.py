@@ -59,6 +59,7 @@ GROUPS = {
         "RecommendationEquipmentSheet|추천 장비 정보|추천 운동|sheet|장비/대체/확인",
         "DailyWorkoutLoadEvidenceView|권장 운동량 범위|활동 오늘 운동량|push|개인 기준선/준비도/수면/기록 대기",
         "DailyWorkoutLoadContributionsView|운동별 기여|활동 오늘 운동량·권장 범위|push|운동 시각/활동 시간/강도 출처/기여 점수",
+        "A03WorkoutRecordView|운동 원본 세트|A03 근육 지도 · 운동별 기록|push|세트 유형/중량/반복/합계/출처",
     ],
     "운동 · 계획 · 기록": [
         "ExerciseView|운동 목록|활동 최근 운동|push|운동 목록/검색/시작",
