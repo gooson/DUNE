@@ -18,6 +18,10 @@ enum AppSection: String, CaseIterable, Identifiable {
         }
     }
 
+    var tabAccessibilityIdentifier: String {
+        "tab-\(self == .train ? "activity" : rawValue)"
+    }
+
     var icon: String {
         switch self {
         case .today: "heart.text.clipboard"

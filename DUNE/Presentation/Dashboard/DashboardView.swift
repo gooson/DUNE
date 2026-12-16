@@ -58,6 +58,7 @@ struct DashboardView: View {
     private let sharedHealthDataService: SharedHealthDataService?
     private let scoreRefreshService: ScoreRefreshService?
     @State private var showSettings = false
+    @Environment(\.tabSettingsActions) private var tabSettingsActions
     @State private var cachedWeatherAtmosphere: WeatherAtmosphere = .default
     // Coaching properties are mutated asynchronously by enhanceCoachingTask.
     // Caching in @State breaks the observation tracking during NavigationStack layout,
@@ -813,7 +814,11 @@ struct DashboardView: View {
                 .accessibilityIdentifier("dashboard-toolbar-notifications")
 
                 Button {
-                    showSettings = true
+                    if let tabSettingsActions {
+                        tabSettingsActions.openSettings()
+                    } else {
+                        showSettings = true
+                    }
                 } label: {
                     Image(systemName: "gearshape")
                         .frame(width: 44, height: 44)

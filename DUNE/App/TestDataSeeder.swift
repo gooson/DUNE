@@ -134,6 +134,7 @@ enum TestDataSeeder {
             WorkoutHealthAccessPreference.skippedOfferKey,
             "hasRequestedNotificationAuthorization",
             AppTheme.storageKey,
+            TabLayout.storageKey,
             NightlyBedtimePlanPreferences.wakeKey,
             NightlyBedtimePlanPreferences.sleepKey,
             NightlyBedtimePlanPreferences.leadKey,
