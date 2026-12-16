@@ -336,26 +336,6 @@ private struct ThemeTabSample: View {
                 }
                 .accessibilityHidden(true)
 
-            VStack(alignment: .leading, spacing: DS.Spacing.md) {
-                Text("Sample data")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                if showingDetail {
-                    Button {
-                        showingDetail = false
-                    } label: {
-                        Label("Back to preview", systemImage: "chevron.left")
-                            .frame(minHeight: 44)
-                    }
-                    .accessibilityIdentifier("settings-preview-detail-back")
-                    sampleDetail
-                } else {
-                    sampleSummary
-                }
-            }
-            .padding(DS.Spacing.lg)
-            .frame(maxWidth: .infinity, alignment: .leading)
-
             let chooser = typeSize.isAccessibilitySize
                 ? AnyLayout(VStackLayout(spacing: DS.Spacing.xs))
                 : AnyLayout(HStackLayout(spacing: DS.Spacing.xxs))
@@ -386,6 +366,27 @@ private struct ThemeTabSample: View {
             }
             .padding(.horizontal, DS.Spacing.sm)
             .background(Color(uiColor: .secondarySystemGroupedBackground))
+
+            VStack(alignment: .leading, spacing: DS.Spacing.md) {
+                Text("Sample data")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                if showingDetail {
+                    Button {
+                        showingDetail = false
+                    } label: {
+                        Label("Back to preview", systemImage: "chevron.left")
+                            .frame(minHeight: 44)
+                    }
+                    .accessibilityIdentifier("settings-preview-detail-back")
+                    sampleDetail
+                } else {
+                    sampleSummary
+                }
+            }
+            .padding(DS.Spacing.lg)
+            .frame(maxWidth: .infinity, alignment: .leading)
+
         }
         .background { TabWaveBackground() }
         .clipShape(RoundedRectangle(cornerRadius: DS.Radius.lg))

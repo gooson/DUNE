@@ -8,12 +8,24 @@ final class TabThemePreferencesUITests: SeededUITestBaseCase {
         return button.exists ? button : app.descendants(matching: .any)[id].firstMatch
     }
 
-    private func tap(_ id: String) {
+    private func tap(_ id: String, direction: ScrollDirection = .up) {
         let element = control(id)
+        if !element.exists || !element.isHittable {
+            _ = app.scrollToHittableElementIfNeeded(id, maxSwipes: 5, direction: direction)
+        }
         XCTAssertTrue(element.waitForExistence(timeout: 5), "Missing \(id)")
-        if !element.isHittable { _ = app.scrollToHittableElementIfNeeded(id, maxSwipes: 8) }
         XCTAssertTrue(element.isHittable, "Cannot tap \(id)")
         element.auditTap()
+    }
+
+    private func assertLifePrecedesWellness(_ expected: Bool) {
+        let life = control("tab-life")
+        let wellness = control("tab-wellness")
+        XCTAssertTrue(life.waitForExistence(timeout: 5) && wellness.exists)
+        let dx = life.frame.midX - wellness.frame.midX
+        let dy = life.frame.midY - wellness.frame.midY
+        let lifeComesFirst = abs(dx) > abs(dy) ? dx < 0 : dy < 0
+        XCTAssertEqual(lifeComesFirst, expected)
     }
 
     private func openLayout() {
@@ -38,19 +50,13 @@ final class TabThemePreferencesUITests: SeededUITestBaseCase {
         tap("settings-tab-layout-hide-train")
         tap("settings-tab-layout-save")
         _ = waitForElement(AXID.dashboardHeroCondition)
-        XCTAssertFalse(app.tabBars.buttons["Activity"].exists, "Saving a hidden active tab should return to Today")
-        let life = app.tabBars.buttons["Life"].firstMatch
-        let wellness = app.tabBars.buttons["Wellness"].firstMatch
-        if life.exists && wellness.exists {
-            XCTAssertLessThan(life.frame.minX, wellness.frame.minX, "Saved order should place Life before Wellness")
-        }
+        XCTAssertFalse(control("tab-activity").exists, "Saving a hidden active tab should return to Today")
+        assertLifePrecedesWellness(true)
         addScreenshotAttachment(named: "T03-tab-layout-saved-today")
         tap("settings-tab-layout-undo")
-        XCTAssertTrue(app.tabBars.buttons["Activity"].waitForExistence(timeout: 5), "Undo restores visibility")
+        XCTAssertTrue(control("tab-activity").waitForExistence(timeout: 5), "Undo restores visibility")
         _ = waitForElement(AXID.activityHeroReadiness)
-        if life.exists && wellness.exists {
-            XCTAssertGreaterThan(life.frame.minX, wellness.frame.minX, "Undo restores the original order")
-        }
+        assertLifePrecedesWellness(false)
         addScreenshotAttachment(named: "A01-tab-layout-undo-activity")
     }
 
@@ -60,6 +66,9 @@ final class TabThemePreferencesUITests: SeededUITestBaseCase {
         addScreenshotAttachment(named: "S01-tab-layout-today-only-draft")
         tap("settings-tab-layout-save")
         _ = waitForElement(AXID.dashboardHeroCondition)
+        XCTAssertFalse(control("tab-activity").exists)
+        // Opening a URL relaunches through LaunchServices. Keep the saved layout.
+        app.launchArguments = launchConfiguration.launchArguments.filter { $0 != "--ui-reset" && $0 != "--seed-mock" }
         for (url, screen) in [
             ("dune://widget/plan", "weekly-workout-plan"),
             ("dune://widget/score/wellness?period=week", "wellness-score-detail-screen"),
@@ -92,7 +101,7 @@ final class TabThemePreferencesUITests: SeededUITestBaseCase {
         tap("settings-tab-layout")
         tap("settings-tab-layout-reset")
         tap("settings-tab-layout-save")
-        XCTAssertTrue(app.tabBars.buttons["Activity"].waitForExistence(timeout: 5), "Saving Reset restores optional shortcuts")
+        XCTAssertTrue(control("tab-activity").waitForExistence(timeout: 5), "Saving Reset restores optional shortcuts")
     }
 
     func testThemePreviewCancelAndApplyContourAtlas() {
@@ -117,11 +126,11 @@ final class TabThemePreferencesUITests: SeededUITestBaseCase {
             tap("settings-preview-detail-open")
             _ = waitForElement("settings-preview-detail")
             addScreenshotAttachment(named: "\(phase)-contour-preview-detail-light")
-            tap("settings-preview-detail-back")
+            tap("settings-preview-detail-back", direction: .down)
         }
-        tap(AXID.settingsPreviewDark)
+        tap(AXID.settingsPreviewDark, direction: .down)
         addScreenshotAttachment(named: "S01-contour-preview-dark")
-        tap("settings-preview-tab-life")
+        tap("settings-preview-tab-life", direction: .down)
         tap("settings-preview-detail-open")
         _ = waitForElement("settings-preview-detail")
         addScreenshotAttachment(named: "L01-contour-preview-detail-dark")
