@@ -25,6 +25,7 @@ final class ActivityViewModel {
     private(set) var isMirroredReadOnlyMode = false
     var workoutSuggestion: WorkoutSuggestion?
     var fatigueStates: [MuscleFatigueState] = []
+    private(set) var muscleMapEvidence = MuscleMapEvidence(records: [], availability: .unavailable, recoveryCalculatedAt: nil)
     private(set) var recommendationContext: WorkoutRecommendationContext
 
     // New data for redesigned Activity tab
@@ -226,6 +227,7 @@ final class ActivityViewModel {
         manualRecordsCache = records
         exerciseRecordSnapshots = records.map { buildExerciseRecordSnapshot(from: $0) }
         recomputeFatigueAndSuggestion()
+        rebuildMuscleMapEvidence()
         recomputeDerivedStats()
     }
 
@@ -262,6 +264,7 @@ final class ActivityViewModel {
         manualRecordsCache = records
         exerciseRecordSnapshots = snapshots
         recomputeFatigueAndSuggestion()
+        rebuildMuscleMapEvidence()
         recomputeDerivedStats()
     }
 
@@ -289,6 +292,7 @@ final class ActivityViewModel {
 
         return ExerciseRecordSnapshot(
             date: record.date,
+            sourceID: "record-\(record.id.uuidString)",
             exerciseDefinitionID: record.exerciseDefinitionID,
             exerciseName: definition?.localizedName ?? definition?.name ?? localizedExerciseName(record.exerciseType),
             primaryMuscles: primary,
@@ -325,6 +329,7 @@ final class ActivityViewModel {
                 guard !workout.activityType.primaryMuscles.isEmpty else { continue }
                 healthKitSnapshots.append(ExerciseRecordSnapshot(
                     date: workout.date,
+                    sourceID: workout.id,
                     exerciseName: workout.activityType.rawValue.capitalized,
                     primaryMuscles: workout.activityType.primaryMuscles,
                     secondaryMuscles: workout.activityType.secondaryMuscles,
@@ -341,6 +346,7 @@ final class ActivityViewModel {
                 if let definition = libraryByName[exerciseName.lowercased()] {
                     healthKitSnapshots.append(ExerciseRecordSnapshot(
                         date: workout.date,
+                        sourceID: workout.id,
                         exerciseDefinitionID: definition.id,
                         exerciseName: definition.localizedName,
                         primaryMuscles: definition.primaryMuscles,
@@ -353,6 +359,7 @@ final class ActivityViewModel {
                     // Fallback to activityType muscles if library lookup fails
                     healthKitSnapshots.append(ExerciseRecordSnapshot(
                         date: workout.date,
+                        sourceID: workout.id,
                         exerciseName: exerciseName,
                         primaryMuscles: workout.activityType.primaryMuscles,
                         secondaryMuscles: workout.activityType.secondaryMuscles,
@@ -378,6 +385,65 @@ final class ActivityViewModel {
             library: library,
             constraints: recommendationConstraints
         )
+    }
+
+    private func rebuildMuscleMapEvidence() {
+        let localIDs = Set(manualRecordsCache.map(\.id))
+        let linkedHKIDs = Set(manualRecordsCache.compactMap(\.healthKitWorkoutID))
+        let calendar = Calendar.current
+        let now = Date()
+        let start = calendar.date(byAdding: .day, value: -27, to: calendar.startOfDay(for: now)) ?? now
+        var records = manualRecordsCache.filter { $0.date >= start && $0.date <= now }.map { record -> MuscleMapEvidence.Record in
+            let definition = record.exerciseDefinitionID.flatMap { library.exercise(byID: $0) }
+            let sets = (record.sets ?? []).sorted { $0.setNumber < $1.setNumber }.map { set in
+                MuscleMapEvidence.Set(id: set.id.uuidString, number: set.setNumber, type: set.setType,
+                                      isCompleted: set.isCompleted, weightKg: set.weight, reps: set.reps)
+            }
+            return MuscleMapEvidence.Record(
+                sourceID: "record-\(record.id.uuidString)", date: record.date,
+                exerciseName: definition?.localizedName ?? localizedExerciseName(record.exerciseType),
+                primaryMuscles: record.primaryMuscles.isEmpty ? (definition?.primaryMuscles ?? []) : record.primaryMuscles,
+                secondaryMuscles: record.primaryMuscles.isEmpty ? (definition?.secondaryMuscles ?? []) : record.secondaryMuscles,
+                sets: sets, origin: .local, hasOriginalSets: !sets.isEmpty,
+                durationMinutes: record.duration > 0 ? record.duration / 60 : nil,
+                storedVolumeKg: record.completedSets.trainingVolume(),
+                isBodyweightExercise: (record.equipment ?? definition?.equipment) == .bodyweight)
+        }
+        var workoutsByID = Dictionary(uniqueKeysWithValues: exerciseMixWorkouts.map { ($0.id, $0) })
+        for workout in recentWorkouts where workoutsByID[workout.id] == nil ||
+            (workoutsByID[workout.id]?.strengthArchive == nil && workout.strengthArchive != nil) {
+            workoutsByID[workout.id] = workout
+        }
+        var libraryByName: [String: ExerciseDefinition] = [:]
+        for definition in library.allExercises() {
+            libraryByName[definition.name.lowercased()] = definition
+            libraryByName[definition.localizedName.lowercased()] = definition
+        }
+        for workout in workoutsByID.values where workout.date >= start && workout.date <= now {
+            if linkedHKIDs.contains(workout.id) || hasMatchingRecord(for: workout) { continue }
+            if let archive = workout.strengthArchive, localIDs.contains(archive.recordID) { continue }
+            let definition = workout.strengthArchive?.exerciseDefinitionID.flatMap { library.exercise(byID: $0) }
+                ?? libraryByName[workout.type.lowercased()]
+            let sets = workout.strengthArchive?.sets.map { entry in
+                MuscleMapEvidence.Set(id: entry.id.uuidString, number: entry.number,
+                                      type: SetType(rawValue: entry.type) ?? .working, isCompleted: true,
+                                      weightKg: entry.weight, reps: entry.reps)
+            } ?? []
+            records.append(MuscleMapEvidence.Record(
+                sourceID: workout.id,
+                date: workout.date, exerciseName: definition?.localizedName ?? workout.type,
+                primaryMuscles: definition?.primaryMuscles ?? workout.activityType.primaryMuscles,
+                secondaryMuscles: definition?.secondaryMuscles ?? workout.activityType.secondaryMuscles,
+                sets: sets, origin: .healthKit, hasOriginalSets: !sets.isEmpty,
+                durationMinutes: workout.duration > 0 ? workout.duration / 60 : nil,
+                isBodyweightExercise: definition?.equipment == .bodyweight))
+        }
+        let visibility = dailyLoadWorkoutSource?.visibility
+        let availability: MuscleMapEvidence.Availability = exerciseMixSourceDidFail ? .unavailable
+            : visibility == .observed ? .available : .partial
+        muscleMapEvidence = MuscleMapEvidence(
+            records: records, availability: availability,
+            recoveryCalculatedAt: fatigueStates.first?.compoundScore?.calculatedAt)
     }
 
     /// Whether an ExerciseRecord matches this HKWorkout by date proximity (±2 min) and exercise type.
@@ -881,6 +947,7 @@ final class ActivityViewModel {
 
         // Recompute fatigue with newly fetched HealthKit workouts + recovery modifiers
         recomputeFatigueAndSuggestion()
+        rebuildMuscleMapEvidence()
 
         // Store 14-day raw data for Training Readiness detail
         hrvDailyAverages = computeHRVDailyAverages(from: readinessResult.hrvSamples)

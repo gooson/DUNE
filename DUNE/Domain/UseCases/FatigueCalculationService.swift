@@ -106,6 +106,7 @@ struct FatigueCalculationService: FatigueCalculating, Sendable {
             totalDecayedLoad += decayedLoad
             contributions.append(WorkoutContribution(
                 date: record.date,
+                sourceID: record.sourceID,
                 exerciseName: record.exerciseName,
                 rawLoad: rawLoad,
                 decayedLoad: decayedLoad
@@ -135,6 +136,7 @@ struct FatigueCalculationService: FatigueCalculating, Sendable {
 
         return CompoundFatigueScore(
             muscle: muscle,
+            calculatedAt: referenceDate,
             normalizedScore: normalizedScore,
             level: level,
             breakdown: breakdown

@@ -3,6 +3,7 @@ import Foundation
 /// Per-muscle compound fatigue score combining workout load, sleep, and HRV modifiers.
 struct CompoundFatigueScore: Sendable {
     let muscle: MuscleGroup
+    var calculatedAt: Date? = nil
     /// Normalized fatigue score: 0.0 (fully recovered) to 1.0 (overtrained).
     let normalizedScore: Double
     let level: FatigueLevel
@@ -28,6 +29,7 @@ struct FatigueBreakdown: Sendable {
 struct WorkoutContribution: Sendable, Identifiable {
     let id = UUID()
     let date: Date
+    let sourceID: String?
     let exerciseName: String?
     /// Raw load before time decay.
     let rawLoad: Double
