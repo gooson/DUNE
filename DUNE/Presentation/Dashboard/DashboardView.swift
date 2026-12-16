@@ -124,36 +124,8 @@ struct DashboardView: View {
                     awaitsHealthKitAuthorization: requestWorkoutHealthAccess == nil
                 ) {
                     DashboardSkeletonView()
-                } else if viewModel.sortedMetrics.isEmpty && !viewModel.isLoading {
-                    todayDailyBrief(workouts: [], activityPartial: true)
-                    if viewModel.errorMessage != nil {
-                        errorSection
-                    } else if viewModel.isMirroredReadOnlyMode {
-                        CloudSyncWaitingView {
-                            Task { await loadDashboard() }
-                        }
-                    } else {
-                        if hasFailedHealthKitAuthorization {
-                            EmptyStateView(
-                                icon: "heart.text.clipboard",
-                                title: "Health Access Needed",
-                                message: "Allow Health access in Settings to see your daily metrics.",
-                                actionTitle: "Open Settings",
-                                action: openSettings
-                            )
-                        } else {
-                            EmptyStateView(
-                                icon: "heart.text.clipboard",
-                                title: "No Measurements Yet",
-                                message: "Your health trends will appear after measurements are available.",
-                                actionTitle: "View Activity",
-                                action: onOpenActivity
-                            )
-                            .accessibilityElement(children: .contain)
-                            .accessibilityIdentifier("dashboard-empty-state")
-                        }
-                    }
-                    timelineEntry(on: DashboardClock.now())
+                } else if !hasDashboardMetrics && !viewModel.isLoading {
+                    timelineEntry(on: DashboardClock.now(), includesBriefing: true, showsEmptyDashboardState: true)
                 } else {
                     dashboardUpperContent
                     dashboardLowerContent
@@ -355,13 +327,55 @@ struct DashboardView: View {
         timelineRevision += 1
     }
 
-    private func timelineEntry(on day: Date, includesBriefing: Bool = false) -> some View {
+    private var hasDashboardMetrics: Bool {
+        #if DEBUG
+        let arguments = ProcessInfo.processInfo.arguments
+        if arguments.contains("--uitesting"), arguments.contains("--ui-today-insight-empty-dashboard") {
+            return false
+        }
+        #endif
+        return !viewModel.sortedMetrics.isEmpty
+    }
+
+    private func timelineEntry(on day: Date, includesBriefing: Bool = false, showsEmptyDashboardState: Bool = false) -> some View {
         TodayTimelineEntry(day: day, canReadHealth: canLoadHealthKitData, revision: timelineRevision, templates: templates,
                            sharedHealthService: sharedHealthDataService,
-                           includesInsight: includesBriefing) { workouts, activityPartial, activityLoading in
+                           includesInsight: includesBriefing, showsEnergy: !showsEmptyDashboardState) { workouts, activityPartial, activityLoading in
             if includesBriefing {
                 todayDailyBrief(workouts: workouts, activityPartial: activityPartial, activityLoading: activityLoading)
             }
+            if showsEmptyDashboardState {
+                emptyDashboardState
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var emptyDashboardState: some View {
+        if viewModel.errorMessage != nil {
+            errorSection
+        } else if viewModel.isMirroredReadOnlyMode {
+            CloudSyncWaitingView {
+                Task { await loadDashboard() }
+            }
+        } else if hasFailedHealthKitAuthorization {
+            EmptyStateView(
+                icon: "heart.text.clipboard",
+                title: "Health Access Needed",
+                message: "Allow Health access in Settings to see your daily metrics.",
+                actionTitle: "Open Settings",
+                action: openSettings
+            )
+        } else {
+            EmptyStateView(
+                icon: "heart.text.clipboard",
+                title: "No Measurements Yet",
+                message: "Your health trends will appear after measurements are available.",
+                actionTitle: "View Activity",
+                action: onOpenActivity
+            )
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("dashboard-empty-state")
         }
     }
 

@@ -95,6 +95,18 @@ final class TodayInsightUITests: SeededUITestBaseCase {
         capture("T22-today-insight-retried")
     }
 
+    func testWorkoutInsightRemainsAvailableWithoutDashboardMetrics() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments.append("--ui-today-insight-empty-dashboard")
+        launchApp(with: configuration)
+
+        XCTAssertTrue(element("today-insight-workout").waitForExistence(timeout: 12))
+        XCTAssertTrue(element("dashboard-empty-state").exists)
+        capture("T03-today-insight-workout-without-metrics")
+        openEvidence()
+        capture("T22-today-insight-workout-without-metrics")
+    }
+
     func testLargestTextKeepsEvidenceReachable() {
         var configuration = launchConfiguration
         configuration.additionalArguments += [

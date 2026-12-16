@@ -7,6 +7,7 @@ struct TodayTimelineEntry<Between: View>: View {
     let templates: [WorkoutTemplate]
     let sharedHealthService: (any SharedHealthDataService)?
     let includesInsight: Bool
+    let showsEnergy: Bool
     @ViewBuilder let between: ([TodayInsight.Workout], Bool, Bool) -> Between
 
     @Environment(\.calendar) private var calendar
@@ -15,7 +16,7 @@ struct TodayTimelineEntry<Between: View>: View {
         if let interval = calendar.dateInterval(of: .day, for: day) {
             TodayTimelinePreview(interval: interval, calendar: calendar, canReadHealth: canReadHealth,
                                  revision: revision, templates: templates, sharedHealthService: sharedHealthService,
-                                 includesInsight: includesInsight, between: between)
+                                 includesInsight: includesInsight, showsEnergy: showsEnergy, between: between)
                 .id(interval.start)
         }
     }
@@ -29,6 +30,7 @@ private struct TodayTimelinePreview<Between: View>: View {
     let templates: [WorkoutTemplate]
     let sharedHealthService: (any SharedHealthDataService)?
     let includesInsight: Bool
+    let showsEnergy: Bool
     @ViewBuilder let between: ([TodayInsight.Workout], Bool, Bool) -> Between
 
     @State private var store = WeeklyWorkoutPlanStore.shared
@@ -37,7 +39,7 @@ private struct TodayTimelinePreview<Between: View>: View {
     var body: some View {
         timelineContent { timeline, coverage in
             TimelineView(.periodic(from: .now, by: 300)) { _ in
-                if let window = energyWindow {
+                if showsEnergy, let window = energyWindow {
                     let example = TodayEnergyExample.make(window: window, calendar: calendar)
                     let availability = availability(for: coverage)
                     TodayEnergyCard(estimate: estimate(for: timeline, in: window, example: example,
