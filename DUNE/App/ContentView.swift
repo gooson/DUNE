@@ -341,7 +341,9 @@ struct ContentView: View {
         let destination = layout.shortcut(for: previousSection)
         selectedSection = destination
         storedTabLayout = layout.storedValue
-        tabLayoutChange = TabLayoutChange(previous: previous, applied: layout, section: previousSection, moved: destination != previousSection)
+        let change = TabLayoutChange(previous: previous, applied: layout, section: previousSection, moved: destination != previousSection)
+        tabLayoutChange = change
+        AccessibilityNotification.Announcement(String(localized: change.message)).post()
     }
 
     private func undoTabLayoutChange(_ change: TabLayoutChange) {
@@ -375,10 +377,21 @@ struct ContentView: View {
 
     @ViewBuilder
     private func tabLayoutNotice(for shortcut: AppSection) -> some View {
-        if shortcut == tabLayout.shortcut(for: selectedSection), settingsSection == nil,
-           let change = tabLayoutChange, tabLayout == change.applied {
+        if shortcut == .today, tabLayout.hidden.contains(selectedSection), settingsSection == nil {
+            HStack(spacing: DS.Spacing.sm) {
+                Text("Hidden Tab").font(.footnote).foregroundStyle(.secondary)
+                Spacer(minLength: DS.Spacing.xxs)
+                Button("Back to Today") { selectedSection = .today }
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("app-hidden-tab-return")
+            }
+            .padding(.horizontal, DS.Spacing.md)
+            .background(.regularMaterial, in: .rect(cornerRadius: DS.Radius.md))
+            .padding(.horizontal, DS.Spacing.md)
+        } else if shortcut == tabLayout.shortcut(for: selectedSection), settingsSection == nil,
+                  let change = tabLayoutChange, tabLayout == change.applied {
             HStack(spacing: DS.Spacing.md) {
-                Text(change.moved ? "Tab layout saved. You’re on Today." : "Tab layout saved.")
+                Text(change.message)
                     .font(.footnote)
                 Spacer(minLength: 0)
                 Button("Undo") { undoTabLayoutChange(change) }
@@ -976,6 +989,10 @@ private struct TabLayoutChange {
     let applied: TabLayout
     let section: AppSection
     let moved: Bool
+
+    var message: LocalizedStringResource {
+        moved ? "Tab layout saved. You’re on Today." : "Tab layout saved."
+    }
 }
 
 private struct SettingsTabDestination<Destination: View>: ViewModifier {

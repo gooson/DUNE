@@ -285,7 +285,9 @@ final class ArtistThemeNativeUITests: ActivityExerciseSeededUITestBaseCase {
         captureThemeScreen("Artist redBreath light preview")
         apply.auditTap()
         dismissIconConfirmation()
-        XCTAssertTrue(app.revealFullyVisible(row, in: gallery, maxMoves: 20))
+        navigateToSettings()
+        openSettingsCategory(AXID.settingsSectionAppearance)
+        XCTAssertTrue(app.revealFullyVisible(row, in: app.scrollViews[AXID.settingsThemeGallery].firstMatch, maxMoves: 20))
         XCTAssertTrue(choice.isSelected)
         captureThemeScreen("Artist redBreath light selected settings")
 
@@ -359,7 +361,9 @@ final class ArtistThemeNativeUITests: ActivityExerciseSeededUITestBaseCase {
         captureThemeScreen("Maritime \(theme) preview")
         apply.auditTap()
         dismissIconConfirmation()
-        XCTAssertTrue(app.revealFullyVisible(identifier, in: gallery, maxMoves: 20))
+        navigateToSettings()
+        openSettingsCategory(AXID.settingsSectionAppearance)
+        XCTAssertTrue(app.revealFullyVisible(identifier, in: app.scrollViews[AXID.settingsThemeGallery].firstMatch, maxMoves: 20))
         XCTAssertTrue(app.buttons[identifier].firstMatch.isSelected)
         captureThemeScreen("Maritime \(theme) selected settings")
 

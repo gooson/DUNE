@@ -283,7 +283,6 @@ private struct SettingsHome: View {
                 .font(.headline)
                 .accessibilityAddTraits(.isHeader)
             menuRow(.tabs, id: "tabs", title: "Edit Tabs", subtitle: nil, symbol: "rectangle.bottomthird.inset.filled")
-                .accessibilityIdentifier("settings-tab-layout")
             if !actions.layout.hidden.isEmpty {
                 Text("Hidden Tabs")
                     .font(.subheadline.weight(.semibold))
@@ -346,7 +345,7 @@ private struct SettingsHome: View {
         }
         .background(selected == route ? theme.accentColor.opacity(0.10) : .clear)
         .accessibilityAddTraits(selected == route ? .isSelected : [])
-        .accessibilityIdentifier("settings-hub-\(id)")
+        .accessibilityIdentifier(route == .tabs ? "settings-tab-layout" : "settings-hub-\(id)")
     }
 }
 

@@ -126,6 +126,8 @@ final class SettingsSmokeTests: UITestBaseCase {
         XCTAssertTrue(app.descendants(matching: .any)[AXID.settingsThemeApply].firstMatch.waitForExistence(timeout: 5))
         app.descendants(matching: .any)[AXID.settingsThemeApply].firstMatch.auditTap()
         dismissIconConfirmation()
+        navigateToSettings()
+        openSettingsCategory(AXID.settingsSectionAppearance)
         XCTAssertTrue(app.buttons[themeID].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons[themeID].isSelected, "Apply should save the chosen theme")
 

@@ -34,14 +34,16 @@ final class ContourThemeTests: SeededUITestBaseCase {
         let applyDesert = app.descendants(matching: .any)[AXID.settingsThemeApply].firstMatch
         XCTAssertTrue(applyDesert.waitForExistence(timeout: 5))
         applyDesert.auditTap()
-        XCTAssertTrue(desert.isSelected)
+        openSettings()
+        XCTAssertTrue(themeButton("desertWarm", direction: .down).isSelected)
 
         let contour = themeButton("contourAtlas")
         contour.tap()
         let applyTheme = app.descendants(matching: .any)[AXID.settingsThemeApply].firstMatch
         XCTAssertTrue(applyTheme.waitForExistence(timeout: 5))
         applyTheme.auditTap()
-        XCTAssertTrue(contour.isSelected)
+        openSettings()
+        XCTAssertTrue(themeButton("contourAtlas").isSelected)
 
         app.terminate()
         // No reset or theme override: verify the user's persisted selection.

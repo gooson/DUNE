@@ -8,7 +8,6 @@ struct TabLayoutEditor: View {
 
     @State private var draft: TabLayout
     @Environment(\.appTheme) private var theme
-    @Environment(\.dynamicTypeSize) private var typeSize
 
     init(current: TabLayout, active: AppSection, onCancel: @escaping () -> Void, onSave: @escaping (TabLayout) -> Void) {
         self.current = current
@@ -101,25 +100,35 @@ struct TabLayoutEditor: View {
     }
 
     private func visibleRow(_ section: AppSection) -> some View {
-        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout())
-        return layout {
-            sectionLabel(section)
-            if !typeSize.isAccessibilitySize { Spacer(minLength: DS.Spacing.xxs) }
-            if section == .today {
-                Text("Fixed First").font(.footnote).foregroundStyle(.secondary)
-            } else {
-                HStack(spacing: 0) {
-                    moveButton(section, offset: -1)
-                    moveButton(section, offset: 1)
-                    Button("Hide Tab") { draft.hide(section) }
-                        .font(.subheadline)
-                        .frame(minWidth: 44, minHeight: 44)
-                        .accessibilityLabel(Text("Hide \(section.title)"))
-                        .accessibilityIdentifier("settings-tab-layout-hide-\(section.rawValue)")
-                }
+        ViewThatFits(in: .horizontal) {
+            HStack {
+                sectionLabel(section)
+                Spacer(minLength: DS.Spacing.xxs)
+                rowActions(section)
+            }
+            VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                sectionLabel(section)
+                rowActions(section)
             }
         }
-        .frame(minHeight: 48, alignment: .leading)
+        .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+    }
+
+    @ViewBuilder
+    private func rowActions(_ section: AppSection) -> some View {
+        if section == .today {
+            Text("Fixed First").font(.footnote).foregroundStyle(.secondary)
+        } else {
+            HStack(spacing: 0) {
+                moveButton(section, offset: -1)
+                moveButton(section, offset: 1)
+                Button("Hide Tab") { draft.hide(section) }
+                    .font(.subheadline)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .accessibilityLabel(Text("Hide \(section.title)"))
+                    .accessibilityIdentifier("settings-tab-layout-hide-\(section.rawValue)")
+            }
+        }
     }
 
     private func moveButton(_ section: AppSection, offset: Int) -> some View {
@@ -138,7 +147,6 @@ struct TabLayoutEditor: View {
         Label {
             Text(verbatim: section.title)
                 .font(.body.weight(.medium))
-                .fixedSize()
         } icon: {
             Image(systemName: section.icon)
                 .foregroundStyle(theme.accentColor)

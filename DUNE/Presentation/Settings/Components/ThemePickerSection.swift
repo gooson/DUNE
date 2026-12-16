@@ -159,7 +159,7 @@ struct SettingsThemePreview: View {
                 .padding(DS.Spacing.xs)
                 .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: DS.Radius.md))
                 .accessibilityElement(children: .contain)
-                .accessibilityLabel("Today preview appearance")
+                .accessibilityLabel("Preview appearance")
 
                 Text("Preview appearance only. Applying a theme follows the system appearance.")
                     .font(.caption)
@@ -217,7 +217,7 @@ struct SettingsThemePreview: View {
         } label: {
             Label(title, systemImage: symbol)
                 .font(.subheadline.weight(isSelected ? .semibold : .regular))
-                .frame(maxWidth: .infinity, minHeight: 40)
+                .frame(maxWidth: .infinity, minHeight: 44)
                 .foregroundStyle(isSelected ? Color.primary : Color.secondary)
                 .background {
                     if isSelected {
@@ -266,20 +266,12 @@ private enum ThemeSampleTab: String, CaseIterable, Identifiable {
     case today, activity, wellness, life
 
     var id: String { rawValue }
-    var title: LocalizedStringKey {
+    var section: AppSection {
         switch self {
-        case .today: "Today"
-        case .activity: "Activity"
-        case .wellness: "Wellness"
-        case .life: "Life"
-        }
-    }
-    var symbol: String {
-        switch self {
-        case .today: "heart.text.square"
-        case .activity: "figure.run"
-        case .wellness: "leaf"
-        case .life: "checklist"
+        case .today: .today
+        case .activity: .train
+        case .wellness: .wellness
+        case .life: .life
         }
     }
     var preset: WavePreset {
@@ -320,6 +312,7 @@ private struct ThemeTabSample: View {
     let theme: AppTheme
     @Binding var tab: ThemeSampleTab
     @Binding var showingDetail: Bool
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var tint: Color {
         switch tab {
@@ -335,7 +328,7 @@ private struct ThemeTabSample: View {
             ThemePoster(theme: theme, cornerRadius: 0, preset: tab.preset)
                 .frame(height: 145)
                 .overlay(alignment: .bottomLeading) {
-                    Text(tab.title)
+                    Text(verbatim: tab.section.title)
                         .font(.title.weight(.bold))
                         .foregroundStyle(theme == .redBreath ? Color.primary : .white)
                         .shadow(color: theme == .redBreath ? .clear : .black.opacity(0.55), radius: 4)
@@ -352,6 +345,7 @@ private struct ThemeTabSample: View {
                         showingDetail = false
                     } label: {
                         Label("Back to preview", systemImage: "chevron.left")
+                            .frame(minHeight: 44)
                     }
                     .accessibilityIdentifier("settings-preview-detail-back")
                     sampleDetail
@@ -362,15 +356,25 @@ private struct ThemeTabSample: View {
             .padding(DS.Spacing.lg)
             .frame(maxWidth: .infinity, alignment: .leading)
 
-            HStack(spacing: DS.Spacing.xs) {
+            let chooser = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(spacing: DS.Spacing.xs))
+                : AnyLayout(HStackLayout(spacing: DS.Spacing.xxs))
+            chooser {
                 ForEach(ThemeSampleTab.allCases) { candidate in
                     Button {
                         tab = candidate
                         showingDetail = false
                     } label: {
                         VStack(spacing: DS.Spacing.xs) {
-                            Image(systemName: candidate.symbol)
-                            Text(candidate.title).font(.caption2)
+                            Image(systemName: candidate.section.icon)
+                            Text(verbatim: candidate.section.title)
+                                .font(.caption)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.8)
+                            Capsule()
+                                .fill(tab == candidate ? theme.accentColor : .clear)
+                                .frame(width: 13, height: 2)
+                                .accessibilityHidden(true)
                         }
                         .frame(maxWidth: .infinity, minHeight: 46)
                         .foregroundStyle(tab == candidate ? theme.accentColor : .secondary)

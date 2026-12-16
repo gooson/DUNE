@@ -34,7 +34,7 @@ final class AppIconSettingsUITests: SeededUITestBaseCase {
         openIconPicker()
         XCTAssertTrue(app.buttons["settings-app-icon-flow"].isSelected)
         selectSettingsTheme("forestGreen")
-        dismissIconConfirmation()
+        navigateToSettings()
         openSettingsCategory(AXID.settingsRowAppIcon)
         reveal("launch-brand-flow-forestGreen")
         XCTAssertTrue(app.images["launch-brand-flow-forestGreen"].waitForExistence(timeout: 8))
@@ -56,7 +56,10 @@ final class AppIconSettingsUITests: SeededUITestBaseCase {
         XCTAssertTrue(apply.waitForExistence(timeout: 5))
         apply.auditTap()
         dismissIconConfirmation()
-        XCTAssertTrue(theme.isSelected)
+        navigateToSettings()
+        openSettingsCategory(AXID.settingsSectionAppearance)
+        reveal(identifier)
+        XCTAssertTrue(app.buttons[identifier].firstMatch.isSelected)
 
         var configuration = launchConfiguration
         configuration.resetState = false

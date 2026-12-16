@@ -2,7 +2,7 @@
 
 /// Device-local tab layout and theme preview flows. Each test starts from the reset UI fixture.
 @MainActor
-final class TabThemePreferencesUITests: UITestBaseCase {
+final class TabThemePreferencesUITests: SeededUITestBaseCase {
     private func control(_ id: String) -> XCUIElement {
         let button = app.buttons[id].firstMatch
         return button.exists ? button : app.descendants(matching: .any)[id].firstMatch
@@ -69,7 +69,13 @@ final class TabThemePreferencesUITests: UITestBaseCase {
             tap("settings-hidden-tab-\(section)")
             _ = waitForElement(root)
             addScreenshotAttachment(named: "\(phase)-hidden-route-\(section)")
-            tap("app-tab-toolbar-settings")
+            if section == "train" {
+                tap("app-hidden-tab-return")
+                _ = waitForElement(AXID.dashboardHeroCondition)
+                navigateToSettings()
+            } else {
+                tap("app-tab-toolbar-settings")
+            }
         }
         tap("settings-tab-layout")
         tap("settings-tab-layout-reset")
