@@ -1,0 +1,1042 @@
+{
+  "date": "2026-12-16",
+  "fixture": "synthetic",
+  "devices": [
+    {
+      "id": "iphone",
+      "title": "iPhone 18 Pro",
+      "captures": [
+        {
+          "screen": "S01",
+          "title": "탭 숨김·순서 편집과 저장 후 배치",
+          "png": "iphone/s01-tab-layout-draft.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "b4a712b06d31f93416548eab82001b656c4fad07b37c7b098e7c72680004bc7a",
+          "test": "TabThemePreferencesUITests/testTabLayoutDraftCancelResetSaveAndUndo()",
+          "checkpoint": "S01-tab-layout-draft",
+          "source_revision": "569c739e6d6affb5b1595d3fcb55cab41fc7a905",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-46-54-+0900.xcresult",
+          "capture_device": "iPhone 18 Pro-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        },
+        {
+          "screen": "S01",
+          "title": "Today만 표시하는 탭 배치",
+          "png": "iphone/s01-tab-layout-today-only-draft.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "89f327d9bc8173b0205650f317a006b4b1ab664a77cd7d0e7c82ec9409c51452",
+          "test": "TabThemePreferencesUITests/testAllOptionalTabsHiddenRemainReachableFromSettings()",
+          "checkpoint": "S01-tab-layout-today-only-draft",
+          "source_revision": "569c739e6d6affb5b1595d3fcb55cab41fc7a905",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-46-54-+0900.xcresult",
+          "capture_device": "iPhone 18 Pro-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        },
+        {
+          "screen": "T03",
+          "title": "활성 탭을 숨겨 Today로 이동",
+          "png": "iphone/t03-tab-layout-saved-today.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "c663dac00629f5f81bb2fd08cdcda804dbca7b65891e3852c598b9b1fa2b32dd",
+          "test": "TabThemePreferencesUITests/testTabLayoutDraftCancelResetSaveAndUndo()",
+          "checkpoint": "T03-tab-layout-saved-today",
+          "source_revision": "569c739e6d6affb5b1595d3fcb55cab41fc7a905",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-46-54-+0900.xcresult",
+          "capture_device": "iPhone 18 Pro-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        },
+        {
+          "screen": "A01",
+          "title": "실행 취소 후 Activity와 탭 배치 복원",
+          "png": "iphone/a01-tab-layout-undo-activity.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "2c51f1391313443a7ee1694f435848d80d362bcb1584b3a57b132ebbe5151d9d",
+          "test": "TabThemePreferencesUITests/testTabLayoutDraftCancelResetSaveAndUndo()",
+          "checkpoint": "A01-tab-layout-undo-activity",
+          "source_revision": "569c739e6d6affb5b1595d3fcb55cab41fc7a905",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-46-54-+0900.xcresult",
+          "capture_device": "iPhone 18 Pro-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        },
+        {
+          "screen": "A01",
+          "title": "설정에서 숨긴 Activity 열기",
+          "png": "iphone/a01-hidden-route-train.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "7e8ff9b73beb655a741184bb1a3eb39f37b7426fb9c142581425d121d5b29bb8",
+          "test": "TabThemePreferencesUITests/testAllOptionalTabsHiddenRemainReachableFromSettings()",
+          "checkpoint": "A01-hidden-route-train",
+          "source_revision": "569c739e6d6affb5b1595d3fcb55cab41fc7a905",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-46-54-+0900.xcresult",
+          "capture_device": "iPhone 18 Pro-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        },
+        {
+          "screen": "H01",
+          "title": "설정에서 숨긴 Wellness 열기",
+          "png": "iphone/h01-hidden-route-wellness.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "5ea751c43cef99bb4f20d8c2fad062337e5346e5491fa19b586cb675438007cf",
+          "test": "TabThemePreferencesUITests/testAllOptionalTabsHiddenRemainReachableFromSettings()",
+          "checkpoint": "H01-hidden-route-wellness",
+          "source_revision": "569c739e6d6affb5b1595d3fcb55cab41fc7a905",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-46-54-+0900.xcresult",
+          "capture_device": "iPhone 18 Pro-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        },
+        {
+          "screen": "L01",
+          "title": "설정에서 숨긴 Life 열기",
+          "png": "iphone/l01-hidden-route-life.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "8f5daa859f70bc3926a5597e65881d2f2f7fa48a65f823f4557f27651a758da9",
+          "test": "TabThemePreferencesUITests/testAllOptionalTabsHiddenRemainReachableFromSettings()",
+          "checkpoint": "L01-hidden-route-life",
+          "source_revision": "569c739e6d6affb5b1595d3fcb55cab41fc7a905",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-46-54-+0900.xcresult",
+          "capture_device": "iPhone 18 Pro-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        },
+        {
+          "screen": "S01",
+          "title": "Contour Atlas 밝은 미리보기",
+          "png": "iphone/s01-contour-preview-light.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "fbec0b315553ce796cb9483671881088d6b49245a8dc0df15fd6ec0a6d972094",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "S01-contour-preview-light",
+          "source_revision": "518bea32e0b9c1d15a4f874c9f9e631e6be38b51",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-52-21-+0900.xcresult",
+          "capture_device": "iPhone 18 Pro-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        },
+        {
+          "screen": "S01",
+          "title": "Contour Atlas 어두운 미리보기",
+          "png": "iphone/s01-contour-preview-dark.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "3b86ad4c881426a031a49f70df235af0cc89bf281bd96a742aad3cdad446d0a6",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "S01-contour-preview-dark",
+          "source_revision": "518bea32e0b9c1d15a4f874c9f9e631e6be38b51",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-52-21-+0900.xcresult",
+          "capture_device": "iPhone 18 Pro-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        },
+        {
+          "screen": "S01",
+          "title": "Life의 어두운 상세 예시",
+          "png": "iphone/l01-contour-preview-detail-dark.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "511ececa4898d8f49c7229fef965e152883bc7b0be104d28cd054a9ec2eb3dbf",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "L01-contour-preview-detail-dark",
+          "source_revision": "518bea32e0b9c1d15a4f874c9f9e631e6be38b51",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-52-21-+0900.xcresult",
+          "capture_device": "iPhone 18 Pro-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        },
+        {
+          "screen": "T03",
+          "title": "Today에 적용된 Contour Atlas",
+          "png": "iphone/t03-contour-applied-today.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "8e4171587b5d6034334a47ad213f6095c83b28308ec13333eb43aebbaf284c33",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "T03-contour-applied-today",
+          "source_revision": "518bea32e0b9c1d15a4f874c9f9e631e6be38b51",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-52-21-+0900.xcresult",
+          "capture_device": "iPhone 18 Pro-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        },
+        {
+          "screen": "T04",
+          "title": "컨디션 상세에 적용된 Contour Atlas",
+          "png": "iphone/t04-contour-applied-condition-detail.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "6e8294cac83603c6fc876d3c99ae370572405f4ca09e3a05d4748e415b098622",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "T04-contour-applied-condition-detail",
+          "source_revision": "518bea32e0b9c1d15a4f874c9f9e631e6be38b51",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-52-21-+0900.xcresult",
+          "capture_device": "iPhone 18 Pro-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        },
+        {
+          "screen": "A01",
+          "title": "Activity에 적용된 Contour Atlas",
+          "png": "iphone/a01-contour-applied-root.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "45c07f1ce925341d38dc7b5a52749325963a7274a2e8cacb0222d3518540893d",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "A01-contour-applied-root",
+          "source_revision": "518bea32e0b9c1d15a4f874c9f9e631e6be38b51",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-52-21-+0900.xcresult",
+          "capture_device": "iPhone 18 Pro-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        },
+        {
+          "screen": "H01",
+          "title": "Wellness에 적용된 Contour Atlas",
+          "png": "iphone/h01-contour-applied-root.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "91bc125debd973c35a30d00edcc3e94936527dee16592783290cccd064f32054",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "H01-contour-applied-root",
+          "source_revision": "518bea32e0b9c1d15a4f874c9f9e631e6be38b51",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-52-21-+0900.xcresult",
+          "capture_device": "iPhone 18 Pro-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        },
+        {
+          "screen": "L01",
+          "title": "Life에 적용된 Contour Atlas",
+          "png": "iphone/l01-contour-applied-root.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "f4acd877c7ecfe5af31bb209231bb07c97935e846cab7cfe27c245a0adfa3ae7",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "L01-contour-applied-root",
+          "source_revision": "518bea32e0b9c1d15a4f874c9f9e631e6be38b51",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-52-21-+0900.xcresult",
+          "capture_device": "iPhone 18 Pro-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        }
+      ]
+    },
+    {
+      "id": "ipad",
+      "title": "iPad Pro 13형 (M5)",
+      "captures": [
+        {
+          "screen": "S01",
+          "title": "탭 숨김·순서 편집과 저장 후 배치",
+          "png": "ipad/s01-tab-layout-draft.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "7558d0dde461f07e1331088e39c1cb201946d8aa709e8d7c1acf61973f29ccc3",
+          "test": "TabThemePreferencesUITests/testTabLayoutDraftCancelResetSaveAndUndo()",
+          "checkpoint": "S01-tab-layout-draft",
+          "source_revision": "569c739e6d6affb5b1595d3fcb55cab41fc7a905",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-41-24-+0900.xcresult",
+          "capture_device": "iPad Pro 13-inch (M5)-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration",
+          "verified_export_manifest_sha256": "3b6e37d2b03dde452c0451eaf108b786c7ccac98c75680507dc0de358933543c",
+          "verified_test_log_sha256": "53223ec9a876b1f2ffac38c86366f37ce7ebd541eb2d09b746abac8fd6eb1e30"
+        },
+        {
+          "screen": "S01",
+          "title": "Today만 표시하는 탭 배치",
+          "png": "ipad/s01-tab-layout-today-only-draft.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "88f62b2d60e859f11307ccb71fe69743e5956e509d8980c666527b942acbdcd3",
+          "test": "TabThemePreferencesUITests/testAllOptionalTabsHiddenRemainReachableFromSettings()",
+          "checkpoint": "S01-tab-layout-today-only-draft",
+          "source_revision": "569c739e6d6affb5b1595d3fcb55cab41fc7a905",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-41-24-+0900.xcresult",
+          "capture_device": "iPad Pro 13-inch (M5)-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration",
+          "verified_export_manifest_sha256": "3b6e37d2b03dde452c0451eaf108b786c7ccac98c75680507dc0de358933543c",
+          "verified_test_log_sha256": "53223ec9a876b1f2ffac38c86366f37ce7ebd541eb2d09b746abac8fd6eb1e30"
+        },
+        {
+          "screen": "T03",
+          "title": "활성 탭을 숨겨 Today로 이동",
+          "png": "ipad/t03-tab-layout-saved-today.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "5fc76e960e8ff166a3f7513458d0f89f5ae11e83262b80fc3f6e02b18b4a914f",
+          "test": "TabThemePreferencesUITests/testTabLayoutDraftCancelResetSaveAndUndo()",
+          "checkpoint": "T03-tab-layout-saved-today",
+          "source_revision": "569c739e6d6affb5b1595d3fcb55cab41fc7a905",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-41-24-+0900.xcresult",
+          "capture_device": "iPad Pro 13-inch (M5)-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration",
+          "verified_export_manifest_sha256": "3b6e37d2b03dde452c0451eaf108b786c7ccac98c75680507dc0de358933543c",
+          "verified_test_log_sha256": "53223ec9a876b1f2ffac38c86366f37ce7ebd541eb2d09b746abac8fd6eb1e30"
+        },
+        {
+          "screen": "A01",
+          "title": "실행 취소 후 Activity와 탭 배치 복원",
+          "png": "ipad/a01-tab-layout-undo-activity.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "c076c7d8b479647f6900e009b2ce988d65c0378076a70efe81a380ae4be9d9e6",
+          "test": "TabThemePreferencesUITests/testTabLayoutDraftCancelResetSaveAndUndo()",
+          "checkpoint": "A01-tab-layout-undo-activity",
+          "source_revision": "569c739e6d6affb5b1595d3fcb55cab41fc7a905",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-41-24-+0900.xcresult",
+          "capture_device": "iPad Pro 13-inch (M5)-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration",
+          "verified_export_manifest_sha256": "3b6e37d2b03dde452c0451eaf108b786c7ccac98c75680507dc0de358933543c",
+          "verified_test_log_sha256": "53223ec9a876b1f2ffac38c86366f37ce7ebd541eb2d09b746abac8fd6eb1e30"
+        },
+        {
+          "screen": "A01",
+          "title": "설정에서 숨긴 Activity 열기",
+          "png": "ipad/a01-hidden-route-train.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "696f89d44aedd716b8508cb3eab3064549f18403be187d15736a5b172acd16df",
+          "test": "TabThemePreferencesUITests/testAllOptionalTabsHiddenRemainReachableFromSettings()",
+          "checkpoint": "A01-hidden-route-train",
+          "source_revision": "569c739e6d6affb5b1595d3fcb55cab41fc7a905",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-41-24-+0900.xcresult",
+          "capture_device": "iPad Pro 13-inch (M5)-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration",
+          "verified_export_manifest_sha256": "3b6e37d2b03dde452c0451eaf108b786c7ccac98c75680507dc0de358933543c",
+          "verified_test_log_sha256": "53223ec9a876b1f2ffac38c86366f37ce7ebd541eb2d09b746abac8fd6eb1e30"
+        },
+        {
+          "screen": "H01",
+          "title": "설정에서 숨긴 Wellness 열기",
+          "png": "ipad/h01-hidden-route-wellness.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "71702ef1242bfe9f89dc09f48237d7be498306f3e3a31cefe6675636a948e24d",
+          "test": "TabThemePreferencesUITests/testAllOptionalTabsHiddenRemainReachableFromSettings()",
+          "checkpoint": "H01-hidden-route-wellness",
+          "source_revision": "569c739e6d6affb5b1595d3fcb55cab41fc7a905",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-41-24-+0900.xcresult",
+          "capture_device": "iPad Pro 13-inch (M5)-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration",
+          "verified_export_manifest_sha256": "3b6e37d2b03dde452c0451eaf108b786c7ccac98c75680507dc0de358933543c",
+          "verified_test_log_sha256": "53223ec9a876b1f2ffac38c86366f37ce7ebd541eb2d09b746abac8fd6eb1e30"
+        },
+        {
+          "screen": "L01",
+          "title": "설정에서 숨긴 Life 열기",
+          "png": "ipad/l01-hidden-route-life.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "79a10ac9521f85a6a36e53482f9d38cf6506284a5dc27ab428a251f04aa9e8de",
+          "test": "TabThemePreferencesUITests/testAllOptionalTabsHiddenRemainReachableFromSettings()",
+          "checkpoint": "L01-hidden-route-life",
+          "source_revision": "569c739e6d6affb5b1595d3fcb55cab41fc7a905",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-41-24-+0900.xcresult",
+          "capture_device": "iPad Pro 13-inch (M5)-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration",
+          "verified_export_manifest_sha256": "3b6e37d2b03dde452c0451eaf108b786c7ccac98c75680507dc0de358933543c",
+          "verified_test_log_sha256": "53223ec9a876b1f2ffac38c86366f37ce7ebd541eb2d09b746abac8fd6eb1e30"
+        },
+        {
+          "screen": "S01",
+          "title": "Contour Atlas 밝은 미리보기",
+          "png": "ipad/s01-contour-preview-light.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "71d08232c2e22c217086ebc1e40025c0ce9a92aac2cb9ae549f95feceb8f5aff",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "S01-contour-preview-light",
+          "source_revision": "569c739e6d6affb5b1595d3fcb55cab41fc7a905",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-41-24-+0900.xcresult",
+          "capture_device": "iPad Pro 13-inch (M5)-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration",
+          "verified_export_manifest_sha256": "3b6e37d2b03dde452c0451eaf108b786c7ccac98c75680507dc0de358933543c",
+          "verified_test_log_sha256": "53223ec9a876b1f2ffac38c86366f37ce7ebd541eb2d09b746abac8fd6eb1e30"
+        },
+        {
+          "screen": "S01",
+          "title": "Contour Atlas 어두운 미리보기",
+          "png": "ipad/s01-contour-preview-dark.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "133565ae58a596255565ab6d254b369727b4940290f7196ce4ddcc6662a69e22",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "S01-contour-preview-dark",
+          "source_revision": "569c739e6d6affb5b1595d3fcb55cab41fc7a905",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-41-24-+0900.xcresult",
+          "capture_device": "iPad Pro 13-inch (M5)-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration",
+          "verified_export_manifest_sha256": "3b6e37d2b03dde452c0451eaf108b786c7ccac98c75680507dc0de358933543c",
+          "verified_test_log_sha256": "53223ec9a876b1f2ffac38c86366f37ce7ebd541eb2d09b746abac8fd6eb1e30"
+        },
+        {
+          "screen": "S01",
+          "title": "Life의 어두운 상세 예시",
+          "png": "ipad/l01-contour-preview-detail-dark.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "fefa6fb8fa55325948d0f5352fd456f928b2a741987512f0a9057a126bb6877d",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "L01-contour-preview-detail-dark",
+          "source_revision": "569c739e6d6affb5b1595d3fcb55cab41fc7a905",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-41-24-+0900.xcresult",
+          "capture_device": "iPad Pro 13-inch (M5)-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration",
+          "verified_export_manifest_sha256": "3b6e37d2b03dde452c0451eaf108b786c7ccac98c75680507dc0de358933543c",
+          "verified_test_log_sha256": "53223ec9a876b1f2ffac38c86366f37ce7ebd541eb2d09b746abac8fd6eb1e30"
+        },
+        {
+          "screen": "T03",
+          "title": "Today에 적용된 Contour Atlas",
+          "png": "ipad/t03-contour-applied-today.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "86b65e82efa6d87c48bf1ef931ac351fd89eae94619e1cc7ddcb3515489f57e8",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "T03-contour-applied-today",
+          "source_revision": "569c739e6d6affb5b1595d3fcb55cab41fc7a905",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-41-24-+0900.xcresult",
+          "capture_device": "iPad Pro 13-inch (M5)-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration",
+          "verified_export_manifest_sha256": "3b6e37d2b03dde452c0451eaf108b786c7ccac98c75680507dc0de358933543c",
+          "verified_test_log_sha256": "53223ec9a876b1f2ffac38c86366f37ce7ebd541eb2d09b746abac8fd6eb1e30"
+        },
+        {
+          "screen": "T04",
+          "title": "컨디션 상세에 적용된 Contour Atlas",
+          "png": "ipad/t04-contour-applied-condition-detail.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "7d6d73f4c56b2b3795927c983bf564d3dbee30c5fa4f6a8315eea17c2c6a2bb0",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "T04-contour-applied-condition-detail",
+          "source_revision": "569c739e6d6affb5b1595d3fcb55cab41fc7a905",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-41-24-+0900.xcresult",
+          "capture_device": "iPad Pro 13-inch (M5)-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration",
+          "verified_export_manifest_sha256": "3b6e37d2b03dde452c0451eaf108b786c7ccac98c75680507dc0de358933543c",
+          "verified_test_log_sha256": "53223ec9a876b1f2ffac38c86366f37ce7ebd541eb2d09b746abac8fd6eb1e30"
+        },
+        {
+          "screen": "A01",
+          "title": "Activity에 적용된 Contour Atlas",
+          "png": "ipad/a01-contour-applied-root.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "2efeefa779d1dc468aa25362da196d2ef49ecd3251b6d62766de12be9f3ce7d0",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "A01-contour-applied-root",
+          "source_revision": "569c739e6d6affb5b1595d3fcb55cab41fc7a905",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-41-24-+0900.xcresult",
+          "capture_device": "iPad Pro 13-inch (M5)-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration",
+          "verified_export_manifest_sha256": "3b6e37d2b03dde452c0451eaf108b786c7ccac98c75680507dc0de358933543c",
+          "verified_test_log_sha256": "53223ec9a876b1f2ffac38c86366f37ce7ebd541eb2d09b746abac8fd6eb1e30"
+        },
+        {
+          "screen": "H01",
+          "title": "Wellness에 적용된 Contour Atlas",
+          "png": "ipad/h01-contour-applied-root.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "b2c3d0684ede17b3145999e2aba1b5c705ff0bc9d56f5734d45c41b33a1678bb",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "H01-contour-applied-root",
+          "source_revision": "569c739e6d6affb5b1595d3fcb55cab41fc7a905",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-41-24-+0900.xcresult",
+          "capture_device": "iPad Pro 13-inch (M5)-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration",
+          "verified_export_manifest_sha256": "3b6e37d2b03dde452c0451eaf108b786c7ccac98c75680507dc0de358933543c",
+          "verified_test_log_sha256": "53223ec9a876b1f2ffac38c86366f37ce7ebd541eb2d09b746abac8fd6eb1e30"
+        },
+        {
+          "screen": "L01",
+          "title": "Life에 적용된 Contour Atlas",
+          "png": "ipad/l01-contour-applied-root.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "a86210179ec77c06e278e197968b7f5319fd1104f5da03e0fd4b9bf211578ddb",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "L01-contour-applied-root",
+          "source_revision": "569c739e6d6affb5b1595d3fcb55cab41fc7a905",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-41-24-+0900.xcresult",
+          "capture_device": "iPad Pro 13-inch (M5)-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration",
+          "verified_export_manifest_sha256": "3b6e37d2b03dde452c0451eaf108b786c7ccac98c75680507dc0de358933543c",
+          "verified_test_log_sha256": "53223ec9a876b1f2ffac38c86366f37ce7ebd541eb2d09b746abac8fd6eb1e30"
+        }
+      ]
+    },
+    {
+      "id": "duo-folded",
+      "title": "iPhone Duo · 접힘",
+      "captures": [
+        {
+          "screen": "S01",
+          "title": "탭 숨김·순서 편집과 저장 후 배치",
+          "png": "duo-folded/s01-tab-layout-draft.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "dc2b77ba3cf7f5b9b0e2ed037b8191546ea6939ff81303b2eefaf619febbfa3c",
+          "test": "TabThemePreferencesUITests/testTabLayoutDraftCancelResetSaveAndUndo()",
+          "checkpoint": "S01-tab-layout-draft",
+          "source_revision": "518bea32e0b9c1d15a4f874c9f9e631e6be38b51",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-54-44-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        },
+        {
+          "screen": "S01",
+          "title": "Today만 표시하는 탭 배치",
+          "png": "duo-folded/s01-tab-layout-today-only-draft.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "8687c526e87eea91ddc3d49ff2e0e93ceb0589db8fc2323455c3f35e127f0752",
+          "test": "TabThemePreferencesUITests/testAllOptionalTabsHiddenRemainReachableFromSettings()",
+          "checkpoint": "S01-tab-layout-today-only-draft",
+          "source_revision": "518bea32e0b9c1d15a4f874c9f9e631e6be38b51",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-54-44-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        },
+        {
+          "screen": "T03",
+          "title": "활성 탭을 숨겨 Today로 이동",
+          "png": "duo-folded/t03-tab-layout-saved-today.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "b32300aada5f099ccf13275e0093dc6bc064495613644dc7e786fac5907c8363",
+          "test": "TabThemePreferencesUITests/testTabLayoutDraftCancelResetSaveAndUndo()",
+          "checkpoint": "T03-tab-layout-saved-today",
+          "source_revision": "518bea32e0b9c1d15a4f874c9f9e631e6be38b51",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-54-44-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        },
+        {
+          "screen": "A01",
+          "title": "실행 취소 후 Activity와 탭 배치 복원",
+          "png": "duo-folded/a01-tab-layout-undo-activity.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "e1b9592a8b75c0787c49970e9abcfc897c5c4c17b983d857bf2bce17ad3ee5b2",
+          "test": "TabThemePreferencesUITests/testTabLayoutDraftCancelResetSaveAndUndo()",
+          "checkpoint": "A01-tab-layout-undo-activity",
+          "source_revision": "518bea32e0b9c1d15a4f874c9f9e631e6be38b51",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-54-44-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        },
+        {
+          "screen": "A01",
+          "title": "설정에서 숨긴 Activity 열기",
+          "png": "duo-folded/a01-hidden-route-train.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "fb71abe30e77abc82aafcd6be61c58e506d5d095d0ebfbd298309fc9b660b12b",
+          "test": "TabThemePreferencesUITests/testAllOptionalTabsHiddenRemainReachableFromSettings()",
+          "checkpoint": "A01-hidden-route-train",
+          "source_revision": "518bea32e0b9c1d15a4f874c9f9e631e6be38b51",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-54-44-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        },
+        {
+          "screen": "H01",
+          "title": "설정에서 숨긴 Wellness 열기",
+          "png": "duo-folded/h01-hidden-route-wellness.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "75487d0e3673747f515f8947c460f7c4aec080373c3c6aac898478360c95ac0f",
+          "test": "TabThemePreferencesUITests/testAllOptionalTabsHiddenRemainReachableFromSettings()",
+          "checkpoint": "H01-hidden-route-wellness",
+          "source_revision": "518bea32e0b9c1d15a4f874c9f9e631e6be38b51",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-54-44-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        },
+        {
+          "screen": "L01",
+          "title": "설정에서 숨긴 Life 열기",
+          "png": "duo-folded/l01-hidden-route-life.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "12fb45e110efda5e6d0c739c8a1d0fbde46e8bb5886c64738ec4aea49d6bbb04",
+          "test": "TabThemePreferencesUITests/testAllOptionalTabsHiddenRemainReachableFromSettings()",
+          "checkpoint": "L01-hidden-route-life",
+          "source_revision": "518bea32e0b9c1d15a4f874c9f9e631e6be38b51",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-54-44-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        },
+        {
+          "screen": "S01",
+          "title": "Contour Atlas 밝은 미리보기",
+          "png": "duo-folded/s01-contour-preview-light.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "0d1d5581ac1d0782ed2dc96292f184659fade34f7ae9dcaa6cbc5f677fc92f55",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "S01-contour-preview-light",
+          "source_revision": "518bea32e0b9c1d15a4f874c9f9e631e6be38b51",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-54-44-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        },
+        {
+          "screen": "S01",
+          "title": "Contour Atlas 어두운 미리보기",
+          "png": "duo-folded/s01-contour-preview-dark.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "8fd360bd3af85b11d84bca320ec0f2e5fdda588bbfcf3b60e48f95880b71575a",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "S01-contour-preview-dark",
+          "source_revision": "518bea32e0b9c1d15a4f874c9f9e631e6be38b51",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-54-44-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        },
+        {
+          "screen": "S01",
+          "title": "Life의 어두운 상세 예시",
+          "png": "duo-folded/l01-contour-preview-detail-dark.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "8eb35fc40aff3d6fc65477b56b68a83652cb5b8f44fc36bb14a5daeadd48af92",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "L01-contour-preview-detail-dark",
+          "source_revision": "518bea32e0b9c1d15a4f874c9f9e631e6be38b51",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-54-44-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        },
+        {
+          "screen": "T03",
+          "title": "Today에 적용된 Contour Atlas",
+          "png": "duo-folded/t03-contour-applied-today.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "fcb321e449f33d93bb77ab269c6ca5bf5fe7df7a584ff7947f196e29d75c09e0",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "T03-contour-applied-today",
+          "source_revision": "518bea32e0b9c1d15a4f874c9f9e631e6be38b51",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-54-44-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        },
+        {
+          "screen": "T04",
+          "title": "컨디션 상세에 적용된 Contour Atlas",
+          "png": "duo-folded/t04-contour-applied-condition-detail.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "c555e7f0d539a2bb89e62d3df33dbbc030700bc58728727642e4a1384c935b1a",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "T04-contour-applied-condition-detail",
+          "source_revision": "518bea32e0b9c1d15a4f874c9f9e631e6be38b51",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-54-44-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        },
+        {
+          "screen": "A01",
+          "title": "Activity에 적용된 Contour Atlas",
+          "png": "duo-folded/a01-contour-applied-root.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "98b60810a16b9fa043d95fa4256c962bbd5adf6c9f22f50943a0dfd816de9f26",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "A01-contour-applied-root",
+          "source_revision": "518bea32e0b9c1d15a4f874c9f9e631e6be38b51",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-54-44-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        },
+        {
+          "screen": "H01",
+          "title": "Wellness에 적용된 Contour Atlas",
+          "png": "duo-folded/h01-contour-applied-root.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "09e324fc6ed19c6cb4989c9530fb83113bfef88cb538ce0090cc40c5b795fc9a",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "H01-contour-applied-root",
+          "source_revision": "518bea32e0b9c1d15a4f874c9f9e631e6be38b51",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-54-44-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        },
+        {
+          "screen": "L01",
+          "title": "Life에 적용된 Contour Atlas",
+          "png": "duo-folded/l01-contour-applied-root.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "b3d256286dd80267e4d0670087f9b5c042223809dddf1f734b45154e287b5302",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "L01-contour-applied-root",
+          "source_revision": "518bea32e0b9c1d15a4f874c9f9e631e6be38b51",
+          "xcresult": "Test-DUNEUITests-2026.12.16_23-54-44-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Full Configuration"
+        }
+      ],
+      "panel": "LCD",
+      "orientation": "rot0",
+      "physical_posture": "duo-folded"
+    },
+    {
+      "id": "duo-open",
+      "title": "iPhone Duo · 펼침",
+      "captures": [
+        {
+          "screen": "S01",
+          "title": "탭 숨김·순서 편집과 저장 후 배치",
+          "png": "duo-open/s01-tab-layout-draft.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "ac638deb1bdc4a4a52f07b5d4d9c291f98323cdbb705e61d3a3fbdb346e453dd",
+          "test": "TabThemePreferencesUITests/testTabLayoutDraftCancelResetSaveAndUndo()",
+          "checkpoint": "S01-tab-layout-draft",
+          "source_revision": "84c3cfc57e75d5389593d2c3d4d0ca6e9a05468d",
+          "xcresult": "Test-DUNEUITests-2026.12.17_00-07-19-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Duo Audit",
+          "capture_method": "CoreSimulator active display at XCTest checkpoint"
+        },
+        {
+          "screen": "S01",
+          "title": "Today만 표시하는 탭 배치",
+          "png": "duo-open/s01-tab-layout-today-only-draft.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "341d4e1cbf930b361d2ea788d20518e254c5150e57f52862785b42a2d543e209",
+          "test": "TabThemePreferencesUITests/testAllOptionalTabsHiddenRemainReachableFromSettings()",
+          "checkpoint": "S01-tab-layout-today-only-draft",
+          "source_revision": "84c3cfc57e75d5389593d2c3d4d0ca6e9a05468d",
+          "xcresult": "Test-DUNEUITests-2026.12.17_00-07-19-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Duo Audit",
+          "capture_method": "CoreSimulator active display at XCTest checkpoint"
+        },
+        {
+          "screen": "T03",
+          "title": "활성 탭을 숨겨 Today로 이동",
+          "png": "duo-open/t03-tab-layout-saved-today.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "312c80d7c6a967e94f2155c095eef8072411365eb07e3aa918d9f16097fc6277",
+          "test": "TabThemePreferencesUITests/testTabLayoutDraftCancelResetSaveAndUndo()",
+          "checkpoint": "T03-tab-layout-saved-today",
+          "source_revision": "84c3cfc57e75d5389593d2c3d4d0ca6e9a05468d",
+          "xcresult": "Test-DUNEUITests-2026.12.17_00-07-19-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Duo Audit",
+          "capture_method": "CoreSimulator active display at XCTest checkpoint"
+        },
+        {
+          "screen": "A01",
+          "title": "실행 취소 후 Activity와 탭 배치 복원",
+          "png": "duo-open/a01-tab-layout-undo-activity.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "3c43c0cf52e6af219096eef222ba9e943bd8cc1a2106aae75842630e8aa38632",
+          "test": "TabThemePreferencesUITests/testTabLayoutDraftCancelResetSaveAndUndo()",
+          "checkpoint": "A01-tab-layout-undo-activity",
+          "source_revision": "84c3cfc57e75d5389593d2c3d4d0ca6e9a05468d",
+          "xcresult": "Test-DUNEUITests-2026.12.17_00-07-19-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Duo Audit",
+          "capture_method": "CoreSimulator active display at XCTest checkpoint"
+        },
+        {
+          "screen": "A01",
+          "title": "설정에서 숨긴 Activity 열기",
+          "png": "duo-open/a01-hidden-route-train.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "8b5ef79f55b0074896facd609e81b61ad8ac851a7828d1893462a8a9f10d72b7",
+          "test": "TabThemePreferencesUITests/testAllOptionalTabsHiddenRemainReachableFromSettings()",
+          "checkpoint": "A01-hidden-route-train",
+          "source_revision": "84c3cfc57e75d5389593d2c3d4d0ca6e9a05468d",
+          "xcresult": "Test-DUNEUITests-2026.12.17_00-07-19-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Duo Audit",
+          "capture_method": "CoreSimulator active display at XCTest checkpoint"
+        },
+        {
+          "screen": "H01",
+          "title": "설정에서 숨긴 Wellness 열기",
+          "png": "duo-open/h01-hidden-route-wellness.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "f2656affec9982c75caf071f36f16f9890b67207e0315ffd3407cb4de4dc04f7",
+          "test": "TabThemePreferencesUITests/testAllOptionalTabsHiddenRemainReachableFromSettings()",
+          "checkpoint": "H01-hidden-route-wellness",
+          "source_revision": "84c3cfc57e75d5389593d2c3d4d0ca6e9a05468d",
+          "xcresult": "Test-DUNEUITests-2026.12.17_00-07-19-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Duo Audit",
+          "capture_method": "CoreSimulator active display at XCTest checkpoint"
+        },
+        {
+          "screen": "L01",
+          "title": "설정에서 숨긴 Life 열기",
+          "png": "duo-open/l01-hidden-route-life.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "159f89be68e7508d19535e045d27b51279d2d6aa39aa7eedbb6cdfde8d5b0fab",
+          "test": "TabThemePreferencesUITests/testAllOptionalTabsHiddenRemainReachableFromSettings()",
+          "checkpoint": "L01-hidden-route-life",
+          "source_revision": "84c3cfc57e75d5389593d2c3d4d0ca6e9a05468d",
+          "xcresult": "Test-DUNEUITests-2026.12.17_00-07-19-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Duo Audit",
+          "capture_method": "CoreSimulator active display at XCTest checkpoint"
+        },
+        {
+          "screen": "S01",
+          "title": "Contour Atlas 밝은 미리보기",
+          "png": "duo-open/s01-contour-preview-light.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "03c0d542c6a7cebae776cc457f9e6d8228c321e6b4d41de28b33e665026b132e",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "S01-contour-preview-light",
+          "source_revision": "84c3cfc57e75d5389593d2c3d4d0ca6e9a05468d",
+          "xcresult": "Test-DUNEUITests-2026.12.17_00-07-19-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Duo Audit",
+          "capture_method": "CoreSimulator active display at XCTest checkpoint"
+        },
+        {
+          "screen": "S01",
+          "title": "Contour Atlas 어두운 미리보기",
+          "png": "duo-open/s01-contour-preview-dark.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "6be2b833fc528a2f4c4c1fa36cf64f929db267fc2a26010bd9e437174b1ded6d",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "S01-contour-preview-dark",
+          "source_revision": "84c3cfc57e75d5389593d2c3d4d0ca6e9a05468d",
+          "xcresult": "Test-DUNEUITests-2026.12.17_00-07-19-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Duo Audit",
+          "capture_method": "CoreSimulator active display at XCTest checkpoint"
+        },
+        {
+          "screen": "S01",
+          "title": "Life의 어두운 상세 예시",
+          "png": "duo-open/l01-contour-preview-detail-dark.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "406e8e71f6ed4fa224f247a78a4e81f837afc2c50d10776aa0bc1d9519f14cbf",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "L01-contour-preview-detail-dark",
+          "source_revision": "84c3cfc57e75d5389593d2c3d4d0ca6e9a05468d",
+          "xcresult": "Test-DUNEUITests-2026.12.17_00-07-19-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Duo Audit",
+          "capture_method": "CoreSimulator active display at XCTest checkpoint"
+        },
+        {
+          "screen": "T03",
+          "title": "Today에 적용된 Contour Atlas",
+          "png": "duo-open/t03-contour-applied-today.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "20a6d47cfe40c1e6521b8a864bc138e784f66710bb51d08c5d77caa9bdca3b79",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "T03-contour-applied-today",
+          "source_revision": "84c3cfc57e75d5389593d2c3d4d0ca6e9a05468d",
+          "xcresult": "Test-DUNEUITests-2026.12.17_00-07-19-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Duo Audit",
+          "capture_method": "CoreSimulator active display at XCTest checkpoint"
+        },
+        {
+          "screen": "T04",
+          "title": "컨디션 상세에 적용된 Contour Atlas",
+          "png": "duo-open/t04-contour-applied-condition-detail.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "bfada556241b193fb95418c0c924e55cfb0cc9d76d265305891eb88d0c3380cf",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "T04-contour-applied-condition-detail",
+          "source_revision": "84c3cfc57e75d5389593d2c3d4d0ca6e9a05468d",
+          "xcresult": "Test-DUNEUITests-2026.12.17_00-07-19-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Duo Audit",
+          "capture_method": "CoreSimulator active display at XCTest checkpoint"
+        },
+        {
+          "screen": "A01",
+          "title": "Activity에 적용된 Contour Atlas",
+          "png": "duo-open/a01-contour-applied-root.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "0d1a1d6789aee7f0c073b4fb1d42e672bfaf5f677dce56b8579ba4d15051e09e",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "A01-contour-applied-root",
+          "source_revision": "84c3cfc57e75d5389593d2c3d4d0ca6e9a05468d",
+          "xcresult": "Test-DUNEUITests-2026.12.17_00-07-19-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Duo Audit",
+          "capture_method": "CoreSimulator active display at XCTest checkpoint"
+        },
+        {
+          "screen": "H01",
+          "title": "Wellness에 적용된 Contour Atlas",
+          "png": "duo-open/h01-contour-applied-root.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "c05c442009aca59d95b52ca6f2307b689c7fb65f3f40cec0f424e9bd0dbe9f6e",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "H01-contour-applied-root",
+          "source_revision": "84c3cfc57e75d5389593d2c3d4d0ca6e9a05468d",
+          "xcresult": "Test-DUNEUITests-2026.12.17_00-07-19-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Duo Audit",
+          "capture_method": "CoreSimulator active display at XCTest checkpoint"
+        },
+        {
+          "screen": "L01",
+          "title": "Life에 적용된 Contour Atlas",
+          "png": "duo-open/l01-contour-applied-root.png",
+          "pixels": [
+            2853,
+            2007
+          ],
+          "sha256": "95fd63a981fdd20845c61b9ed497057dbf7de24d849c625bafa4b49349970253",
+          "test": "TabThemePreferencesUITests/testThemePreviewCancelAndApplyContourAtlas()",
+          "checkpoint": "L01-contour-applied-root",
+          "source_revision": "84c3cfc57e75d5389593d2c3d4d0ca6e9a05468d",
+          "xcresult": "Test-DUNEUITests-2026.12.17_00-07-19-+0900.xcresult",
+          "capture_device": "iPhone 17-wt-DUNE-tab-theme-preferences-7ab51f7e7d4c",
+          "capture_configuration": "Duo Audit",
+          "capture_method": "CoreSimulator active display at XCTest checkpoint"
+        }
+      ],
+      "panel": "LCD-1",
+      "orientation": "rot90",
+      "physical_posture": "duo-open"
+    }
+  ],
+  "pending": []
+}

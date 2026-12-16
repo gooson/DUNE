@@ -1,7 +1,7 @@
 ---
 topic: tab-theme-preferences
 date: 2026-12-16
-status: approved
+status: implemented
 confidence: medium
 related_solutions:
   - docs/solutions/architecture/2026-02-27-tabbar-tint-ios26-sidebaradaptable.md

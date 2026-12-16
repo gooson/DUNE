@@ -99,6 +99,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-12-16 [탭 구성과 테마 미리보기 실제 화면](actual/tab-theme-preferences-2026-12-16/index.html)에 합성 기록으로 캡처한 날짜·기기·상태와 원본 출처를 등록했다.
+
 2026-12-16 [오늘 인사이트 T03·T21·T22 실제 화면](actual/today-insight-2026-12-16/index.html)을 등록했다. 전용 iPhone 18 Pro, iPad Pro, Duo 외부·내부 화면에서 합성 기록을 사용했다. 각 화면에는 캡처한 테스트와 소스 커밋을 기록했다.
 
 2026-12-16 [T11 야간 HRV 변화 알림 실제 화면 4장](actual/nightly-hrv-2026-12-16/index.html)을 등록했다. iPhone, iPad, Duo 접힘·펼침에서 합성 38 ms 알림의 값과 최근 사흘의 변화 안내, HRV 상세 진입 표시를 확인했다. Duo는 XCTest 전후에 활성 패널을 대조했다. 기기별 테스트·원본 출처는 [캡처 정보](actual/nightly-hrv-2026-12-16/captures.json)에 있다.
