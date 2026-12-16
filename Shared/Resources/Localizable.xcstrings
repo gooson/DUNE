@@ -533,6 +533,16 @@
         }
       }
     },
+    "%@ × %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ × %2$@"
+          }
+        }
+      }
+    },
     "%@ × %lld" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -723,6 +733,18 @@
           }
         }
       }
+    },
+    "%@ days available" : {
+
+    },
+    "%@ days used" : {
+
+    },
+    "%@ days with HRV records" : {
+
+    },
+    "%@ days with records" : {
+
     },
     "%@ Detail" : {
       "extractionState" : "manual",
@@ -1262,6 +1284,9 @@
         }
       }
     },
+    "%@ of 28 days" : {
+
+    },
     "%@ of 28 days measured" : {
       "extractionState" : "manual"
     },
@@ -1507,6 +1532,9 @@
           }
         }
       }
+    },
+    "%@ sets completed" : {
+
     },
     "%@ sets have no primary muscle data and are excluded from these percentages." : {
       "extractionState" : "manual"
@@ -2007,6 +2035,9 @@
           }
         }
       }
+    },
+    "%@d" : {
+
     },
     "%@d ago" : {
       "extractionState" : "manual",
@@ -31833,6 +31864,9 @@
         }
       }
     },
+    "Heart rate · %@ weighted min" : {
+
+    },
     "Heart rate · %lld weighted min" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -36643,6 +36677,9 @@
     },
     "L" : {
       "extractionState" : "manual"
+    },
+    "L%@ / L10" : {
+
     },
     "L%lld / L10" : {
       "extractionState" : "manual",
