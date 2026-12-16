@@ -10,6 +10,7 @@ struct MuscleRecoveryMapView: View {
     var modeSelection: Binding<MapMode>? = nil
     var selectedMuscle: MuscleGroup? = nil
     var showsUnrecordedSets = false
+    var detailRecovery: A03MuscleRecoveryCard? = nil
     let onMuscleSelected: (MuscleGroup) -> Void
 
     // MARK: - Mode
@@ -38,7 +39,22 @@ struct MuscleRecoveryMapView: View {
     var body: some View {
         VStack(spacing: DS.Spacing.md) {
             headerSection
-            bodyDiagramSection
+            if let detailRecovery {
+                if dynamicTypeSize >= .xxLarge {
+                    detailRecovery
+                    bodyDiagramSection
+                } else {
+                    HStack(alignment: .top, spacing: DS.Spacing.sm) {
+                        detailRecovery
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        bodyDiagramSection
+                            .frame(maxWidth: .infinity)
+                    }
+                }
+                detailRecovery.expandedEvidence
+            } else {
+                bodyDiagramSection
+            }
             if selectedMuscle != nil {
                 VStack(alignment: .leading, spacing: DS.Spacing.xs) {
                     Text(subtitle)
@@ -91,14 +107,38 @@ struct MuscleRecoveryMapView: View {
             Spacer()
             }
 
-            Picker("Mode", selection: modeSelection ?? $mode) {
-                ForEach(MapMode.allCases, id: \.rawValue) { m in
-                    Text(m.label).tag(m)
+            if detailRecovery != nil {
+                HStack(spacing: DS.Spacing.sm) {
+                    ForEach(MapMode.allCases, id: \.rawValue) { candidate in
+                        Button {
+                            (modeSelection ?? $mode).wrappedValue = candidate
+                        } label: {
+                            VStack(spacing: 4) {
+                                Text(candidate.label)
+                                    .font(.subheadline.weight(selectedMode == candidate ? .semibold : .regular))
+                                Rectangle()
+                                    .fill(selectedMode == candidate ? Color.primary : Color.clear)
+                                    .frame(height: 2)
+                            }
+                            .fixedSize(horizontal: true, vertical: false)
+                            .frame(minHeight: 44)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(selectedMode == candidate ? .isSelected : [])
+                        .accessibilityIdentifier("a03-map-mode-\(candidate.rawValue)")
+                    }
                 }
+                .accessibilityIdentifier("activity-muscle-map-mode")
+            } else {
+                Picker("Mode", selection: modeSelection ?? $mode) {
+                    ForEach(MapMode.allCases, id: \.rawValue) { m in
+                        Text(m.label).tag(m)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .accessibilityIdentifier("activity-muscle-map-mode")
+                .frame(maxWidth: dynamicTypeSize >= .xxLarge ? .infinity : 160)
             }
-            .pickerStyle(.segmented)
-            .accessibilityIdentifier("activity-muscle-map-mode")
-            .frame(maxWidth: dynamicTypeSize >= .xxLarge ? .infinity : 160)
         }
         .sheet(isPresented: $showingRecoveryInfoSheet) {
             FatigueAlgorithmSheet()
@@ -153,11 +193,11 @@ struct MuscleRecoveryMapView: View {
     // MARK: - Body Diagram
 
     private var bodyDiagramSection: some View {
-        let maxDiagramWidth: CGFloat = isExpanded ? 220 : 120
+        let maxDiagramWidth: CGFloat = detailRecovery == nil || sizeClass == .regular ? (isExpanded ? 220 : 120) : 120
         let byMuscle = Dictionary(fatigueStates.map { ($0.muscle, $0) }, uniquingKeysWith: { _, last in last })
 
         return VStack(spacing: DS.Spacing.sm) {
-            HStack(spacing: DS.Spacing.sm) {
+            HStack(spacing: detailRecovery == nil ? DS.Spacing.sm : DS.Spacing.xxs) {
                 ForEach([true, false], id: \.self) { isFront in
                     VStack(spacing: DS.Spacing.xs) {
                         if selectedMuscle != nil {
@@ -173,7 +213,7 @@ struct MuscleRecoveryMapView: View {
             }
             .frame(maxWidth: .infinity, alignment: .center)
 
-            legendRow
+            if detailRecovery == nil || sizeClass == .regular || dynamicTypeSize >= .xxLarge { legendRow }
         }
     }
 
@@ -230,7 +270,8 @@ struct MuscleRecoveryMapView: View {
     }
 
     private var expandedDiagramHeight: CGFloat {
-        selectedMuscle != nil && sizeClass != .regular ? 328 : 400
+        if detailRecovery != nil && dynamicTypeSize < .xxLarge && sizeClass != .regular { return 220 }
+        return selectedMuscle != nil && sizeClass != .regular ? 328 : 400
     }
 
     // MARK: - Legend

@@ -534,6 +534,7 @@
       }
     },
     "%@ × %@" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -735,16 +736,16 @@
       }
     },
     "%@ days available" : {
-
+      "extractionState" : "manual"
     },
     "%@ days used" : {
-
+      "extractionState" : "manual"
     },
     "%@ days with HRV records" : {
-
+      "extractionState" : "manual"
     },
     "%@ days with records" : {
-
+      "extractionState" : "manual"
     },
     "%@ Detail" : {
       "extractionState" : "manual",
@@ -1285,7 +1286,7 @@
       }
     },
     "%@ of 28 days" : {
-
+      "extractionState" : "manual"
     },
     "%@ of 28 days measured" : {
       "extractionState" : "manual"
@@ -1534,7 +1535,21 @@
       }
     },
     "%@ sets completed" : {
-
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完了 %@セット"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완료 %@세트"
+          }
+        }
+      }
     },
     "%@ sets have no primary muscle data and are excluded from these percentages." : {
       "extractionState" : "manual"
@@ -1612,6 +1627,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "강도 반영 %@분"
+          }
+        }
+      }
+    },
+    "%@ with recorded time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "時間の記録がある分 %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시간 기록 %@"
           }
         }
       }
@@ -2037,7 +2069,21 @@
       }
     },
     "%@d" : {
-
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@일"
+          }
+        }
+      }
     },
     "%@d ago" : {
       "extractionState" : "manual",
@@ -7518,6 +7564,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "모든 요소"
+          }
+        }
+      }
+    },
+    "All Muscle Analysis" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全筋肉の分析"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전체 근육 분석"
           }
         }
       }
@@ -31984,7 +32047,7 @@
       }
     },
     "Heart rate · %@ weighted min" : {
-
+      "extractionState" : "manual"
     },
     "Heart rate · %lld weighted min" : {
       "extractionState" : "manual",
@@ -36866,7 +36929,21 @@
       "extractionState" : "manual"
     },
     "L%@ / L10" : {
-
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L%@ / L10"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L%@ / L10"
+          }
+        }
+      }
     },
     "L%lld / L10" : {
       "extractionState" : "manual",
@@ -56079,6 +56156,23 @@
         }
       }
     },
+    "Recovery Estimate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回復の推定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "회복 추정"
+          }
+        }
+      }
+    },
     "Recovery Evidence" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -63277,6 +63371,23 @@
         }
       }
     },
+    "Show %lld more" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あと%lld件を表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld건 더 보기"
+          }
+        }
+      }
+    },
     "Show a daily briefing with your condition, recovery insights, and recommendations when you first open the app each morning." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -63376,6 +63487,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동 접기"
+          }
+        }
+      }
+    },
+    "Show Less" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "折りたたむ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "접기"
           }
         }
       }
@@ -81578,6 +81706,23 @@
         }
       }
     },
+    "Workout records could not be loaded." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "運動記録を読み込めませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 기록을 불러오지 못했어요."
+          }
+        }
+      }
+    },
     "Workout Records Could Not Load" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -82164,6 +82309,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "근육 미지정 운동"
+          }
+        }
+      }
+    },
+    "Workouts without a muscle group (%lld)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "筋肉グループ未指定の運動（%lld件）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "근육 미지정 운동 (%lld건)"
           }
         }
       }

@@ -13,7 +13,9 @@ struct MuscleMapDetailView: View {
     @State private var showing3DMap = false
     @State private var selected3DMuscle: MuscleGroup?
     @State private var mapMode: MuscleRecoveryMapView.MapMode = .recovery
-    @State private var volumeDays = 7
+    @State private var volumeDays = 14
+    @State private var showsRecoveryEvidence = false
+    @State private var showsAllAnalysis = false
     @State private var originalWorkout: MuscleMapEvidence.Record?
 
     // Temporary A04 availability gate; retain the 3D destination for a later release.
@@ -51,6 +53,8 @@ struct MuscleMapDetailView: View {
         .task(id: evidence?.recoveryCalculatedAt) {
             viewModel.loadData(fatigueStates: fatigueStates)
         }
+        .onChange(of: viewModel.selectedMuscle) { _, _ in showsRecoveryEvidence = false }
+        .onChange(of: mapMode) { _, _ in showsRecoveryEvidence = false }
     }
 
     @ViewBuilder
@@ -67,10 +71,6 @@ struct MuscleMapDetailView: View {
             VStack(spacing: 0) {
                 ScrollView {
                     VStack(spacing: 0) {
-                        if let evidence {
-                            selectedRecovery(evidence)
-                                .padding(.horizontal, DS.Spacing.lg)
-                        }
                         mapContent
                         summaryContent
                     }
@@ -86,24 +86,13 @@ struct MuscleMapDetailView: View {
                 recoveryHeader
             }
 
-            // Preserve the real front/back SVG, mode selector, info sheets and legends.
-            StandardCard(padding: DS.Spacing.md) {
-                MuscleRecoveryMapView(
-                    fatigueStates: fatigueStates,
-                    isExpanded: true,
-                    recoverySummaryStates: observedRecoveryStates,
-                    modeSelection: $mapMode,
-                    selectedMuscle: evidence == nil ? nil : selectedMuscle,
-                    showsUnrecordedSets: evidence.map { $0.availability(for: 7) != .available } ?? false,
-                    onMuscleSelected: { muscle in
-                        withAnimation(reduceMotion ? nil : DS.Animation.snappy) {
-                            let clearsSelection = evidence == nil && viewModel.selectedMuscle == muscle
-                            viewModel.selectedMuscle = clearsSelection ? nil : muscle
-                        }
-                        selected3DMuscle = muscle
-                        if is3DMuscleMapEntryAvailable && sizeClass != .regular { showing3DMap = true }
-                    }
-                )
+            // The evidence route presents status and the original selectable SVGs together.
+            Group {
+                if evidence != nil {
+                    A03TrainingHero { _ in mapView }
+                } else {
+                    StandardCard(padding: DS.Spacing.md) { mapView }
+                }
             }
 
             Button {
@@ -120,10 +109,29 @@ struct MuscleMapDetailView: View {
         .frame(maxWidth: .infinity)
     }
 
+    private var mapView: some View {
+        MuscleRecoveryMapView(
+            fatigueStates: fatigueStates,
+            isExpanded: true,
+            recoverySummaryStates: observedRecoveryStates,
+            modeSelection: $mapMode,
+            selectedMuscle: evidence == nil ? nil : selectedMuscle,
+            showsUnrecordedSets: evidence.map { $0.availability(for: 7) != .available } ?? false,
+            detailRecovery: evidence.map(selectedRecovery),
+            onMuscleSelected: { muscle in
+                withAnimation(reduceMotion ? nil : DS.Animation.snappy) {
+                    let clearsSelection = evidence == nil && viewModel.selectedMuscle == muscle
+                    viewModel.selectedMuscle = clearsSelection ? nil : muscle
+                }
+                selected3DMuscle = muscle
+                if is3DMuscleMapEntryAvailable && sizeClass != .regular { showing3DMap = true }
+            }
+        )
+    }
+
     private var summaryContent: some View {
         VStack(alignment: .leading, spacing: DS.Spacing.xl) {
             if let evidence {
-                if sizeClass == .regular { selectedRecovery(evidence) }
                 A03RecordedVolumeCard(
                     muscle: selectedMuscle,
                     evidence: evidence,
@@ -134,7 +142,38 @@ struct MuscleMapDetailView: View {
                 recoveryHeader
             }
 
-            // Keep the original in-depth calculation and exercise suggestions accessible.
+            if evidence != nil {
+                Button {
+                    withAnimation(reduceMotion ? nil : DS.Animation.snappy) { showsAllAnalysis.toggle() }
+                } label: {
+                    HStack {
+                        Text("All Muscle Analysis")
+                            .font(.headline)
+                        Spacer()
+                        Image(systemName: showsAllAnalysis ? "chevron.up" : "chevron.down")
+                            .accessibilityHidden(true)
+                    }
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("a03-analysis")
+                .accessibilityValue(showsAllAnalysis ? Text("Expanded") : Text("Collapsed"))
+            }
+
+            if evidence == nil || showsAllAnalysis {
+                detailedAnalysis
+            }
+        }
+        .padding(.horizontal, DS.Spacing.lg)
+        .padding(.vertical, DS.Spacing.lg)
+        .frame(maxWidth: 680)
+        .frame(maxWidth: .infinity)
+    }
+
+    private var detailedAnalysis: some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.xl) {
+            // Keep the original calculation and exercise suggestions accessible.
             if let muscle = viewModel.selectedMuscle {
                 MuscleDetailPopover(
                     muscle: muscle,
@@ -189,19 +228,17 @@ struct MuscleMapDetailView: View {
             }
             .accessibilityIdentifier("musclemap-detail-recovery-section")
         }
-        .padding(.horizontal, DS.Spacing.lg)
-        .padding(.vertical, DS.Spacing.lg)
-        .frame(maxWidth: 680)
-        .frame(maxWidth: .infinity)
     }
 
     private var selectedMuscle: MuscleGroup { viewModel.selectedMuscle ?? .quadriceps }
 
-    private func selectedRecovery(_ evidence: MuscleMapEvidence) -> some View {
+    private func selectedRecovery(_ evidence: MuscleMapEvidence) -> A03MuscleRecoveryCard {
         A03MuscleRecoveryCard(
             muscle: selectedMuscle,
             fatigue: fatigueStates.last { $0.muscle == selectedMuscle },
             evidence: evidence,
+            showsEvidence: $showsRecoveryEvidence,
+            weeklyMode: mapMode == .volume,
             openRecord: { originalWorkout = $0 }
         )
     }

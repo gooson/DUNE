@@ -5,32 +5,52 @@ struct A03MuscleRecoveryCard: View {
     let muscle: MuscleGroup
     let fatigue: MuscleFatigueState?
     let evidence: MuscleMapEvidence
+    @Binding var showsEvidence: Bool
+    var weeklyMode = false
     let openRecord: (MuscleMapEvidence.Record) -> Void
 
-    @State private var showsEvidence = false
+    @Environment(\.appTheme) private var theme
+    @Environment(\.colorScheme) private var colorScheme
 
     private var level: FatigueLevel { fatigue?.fatigueLevel ?? .noData }
     private var contributions: [WorkoutContribution] { fatigue?.compoundScore?.breakdown.workoutContributions ?? [] }
 
     var body: some View {
-        A03TrainingHero { palette in
-            Text("\(muscle.displayName) · Recovery Estimate")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(palette.heroHighlight)
-                .accessibilityIdentifier("musclemap-detail-header")
-            if level == .noData {
-                Text("Not enough recent records")
-                    .font(.title2.bold())
+        let palette = ScoreHeroPalette(theme: theme, colorScheme: colorScheme)
+        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+            status(palette)
+        }
+    }
+
+    @ViewBuilder
+    var expandedEvidence: some View {
+        if showsEvidence, !weeklyMode, !contributions.isEmpty { evidenceRows }
+    }
+
+    @ViewBuilder
+    private func status(_ palette: ScoreHeroPalette) -> some View {
+        (weeklyMode ? Text("Weekly Volume") : Text("Recovery Estimate"))
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(palette.muted)
+            .accessibilityIdentifier("musclemap-detail-header")
+        if weeklyMode {
+            if let sets = fatigue?.weeklyVolume, sets > 0 {
+                Text("\(sets) sets").font(.title2.bold().monospacedDigit())
+            } else if evidence.availability(for: 7) == .available {
+                Text("0 completed sets").font(.headline)
             } else {
-                ViewThatFits(in: .horizontal) {
-                    HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.sm) { recoveryLevel }
-                    VStack(alignment: .leading, spacing: DS.Spacing.xs) { recoveryLevel }
-                }
-                if let date = fatigue?.lastTrainedDate {
-                    Text("Last workout \(date.formatted(.dateTime.month().day().hour().minute()))")
-                        .font(.subheadline)
-                        .foregroundStyle(palette.muted)
-                }
+                Text("Not enough recent records").font(.headline)
+            }
+        } else {
+            if level == .noData {
+                Text("Not enough recent records").font(.headline)
+            } else {
+                Text(level.displayName)
+                    .font(.title2.bold())
+                    .foregroundStyle(palette.ink)
+                Text("L\(level.rawValue, specifier: "%lld") / L10")
+                    .font(.subheadline.weight(.semibold).monospacedDigit())
+                    .foregroundStyle(palette.muted)
                 if let updated = evidence.recoveryCalculatedAt {
                     Text("Updated \(updated.formatted(.dateTime.month().day().hour().minute()))")
                         .font(.caption)
@@ -41,33 +61,21 @@ struct A03MuscleRecoveryCard: View {
                 Button {
                     showsEvidence.toggle()
                 } label: {
-                    HStack(spacing: DS.Spacing.sm) {
-                        Label("Recovery Evidence", systemImage: "list.bullet")
-                        Spacer(minLength: 0)
+                    HStack(spacing: DS.Spacing.xs) {
+                        Text("Recovery Evidence")
                         Image(systemName: showsEvidence ? "chevron.up" : "chevron.down")
-                            .font(.caption)
-                            .accessibilityHidden(true)
+                            .font(.caption).accessibilityHidden(true)
                     }
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(palette.ink)
+                    .foregroundStyle(palette.heroHighlight)
                     .frame(minHeight: 44)
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityValue(showsEvidence ? Text("Expanded") : Text("Collapsed"))
                 .accessibilityIdentifier("a03-recovery-evidence")
-                if showsEvidence { evidenceRows }
             }
         }
-        .onChange(of: muscle) { showsEvidence = false }
-    }
-
-    @ViewBuilder
-    private var recoveryLevel: some View {
-        Text(level.displayName)
-            .font(.title2.bold())
-        Text("L\(level.rawValue) / L10")
-            .font(.subheadline.weight(.semibold).monospacedDigit())
     }
 
     private var evidenceRows: some View {
@@ -122,6 +130,10 @@ struct A03RecordedVolumeCard: View {
     @Environment(\.appTheme) private var theme
     @Environment(\.calendar) private var calendar
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @State private var showsMore = false
+    @State private var showsUnmapped = false
+
+    private let visibleRecordCount = 3
 
     private var unit: WeightUnit { WeightUnit(rawValue: weightUnitRaw) ?? .kg }
 
@@ -130,29 +142,44 @@ struct A03RecordedVolumeCard: View {
         StandardCard(padding: DS.Spacing.md) {
             VStack(alignment: .leading, spacing: DS.Spacing.md) {
                 ViewThatFits(in: .horizontal) {
-                    HStack { heading; Spacer(minLength: DS.Spacing.sm); periods }
-                    VStack(alignment: .leading, spacing: DS.Spacing.sm) { heading; periods }
+                    HStack { heading.fixedSize(); Spacer(minLength: DS.Spacing.sm); periods.fixedSize() }
+                    VStack(alignment: .leading, spacing: DS.Spacing.xs) { heading; periods }
                 }
-                if let start = summary.daily.first?.date, let end = summary.daily.last?.date {
-                    Text((start..<end).formatted(.interval.month().day()))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                HStack(spacing: DS.Spacing.xs) {
+                    Text(muscle.displayName)
+                    if let start = summary.daily.first?.date, let end = summary.daily.last?.date {
+                        Text("·").accessibilityHidden(true)
+                        Text((start..<end).formatted(.interval.month().day()))
+                    }
                 }
+                .font(.caption)
+                .foregroundStyle(.secondary)
                 totals(summary)
                 if !summary.records.isEmpty {
-                    Text("Workout Records")
-                        .font(.subheadline.weight(.semibold))
-                        .accessibilityAddTraits(.isHeader)
-                    recordRows(summary.records, mapped: true)
+                    Divider().accessibilityHidden(true)
+                    workoutSummary(summary)
+                    recordRows(Array(summary.records.prefix(showsMore ? summary.records.count : visibleRecordCount)))
+                    if summary.records.count > visibleRecordCount {
+                        disclosure(
+                            showsMore ? Text("Show Less") : Text("Show \(summary.records.count - visibleRecordCount, specifier: "%lld") more"),
+                            isExpanded: $showsMore, id: "a03-volume-more"
+                        )
+                    }
                 }
                 if !summary.unmappedRecords.isEmpty {
-                    Text("Workouts Without a Muscle Group").font(.subheadline.weight(.semibold))
-                    recordRows(summary.unmappedRecords, mapped: false)
+                    Divider().accessibilityHidden(true)
+                    disclosure(
+                        Text("Workouts without a muscle group (\(summary.unmappedRecords.count, specifier: "%lld"))"),
+                        isExpanded: $showsUnmapped, id: "a03-unmapped"
+                    )
+                    if showsUnmapped { recordRows(summary.unmappedRecords) }
                 }
             }
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("a03-recorded-volume")
+        .onChange(of: days) { resetDisclosures() }
+        .onChange(of: muscle) { resetDisclosures() }
     }
 
     private var heading: some View {
@@ -167,17 +194,23 @@ struct A03RecordedVolumeCard: View {
                 Button {
                     days = value
                 } label: {
-                    Text("\(value)d")
-                        .font(.caption.weight(.semibold))
-                        .padding(.horizontal, DS.Spacing.sm)
+                    Text("\(value, specifier: "%lld")d")
+                        .font(.subheadline.weight(days == value ? .bold : .medium))
+                        .foregroundStyle(days == value ? .primary : .secondary)
+                        .padding(.horizontal, DS.Spacing.xs)
                         .frame(minWidth: 44, minHeight: 44)
-                        .background {
-                            if days == value { Capsule().fill(.primary.opacity(0.10)) }
+                        .overlay(alignment: .bottom) {
+                            if days == value {
+                                Capsule()
+                                    .fill(theme.accentColor)
+                                    .frame(width: 24, height: 3)
+                                    .accessibilityHidden(true)
+                            }
                         }
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(Text("\(value) days"))
+                .accessibilityLabel(Text("\(value, specifier: "%lld") days"))
                 .accessibilityAddTraits(days == value ? .isSelected : [])
                 .accessibilityIdentifier("a03-volume-period-\(value)")
             }
@@ -202,29 +235,90 @@ struct A03RecordedVolumeCard: View {
             Text("Completed warmups count. The same workout can appear under more than one muscle.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
-        } else if missingOriginal {
-            Label("Original sets unavailable", systemImage: "list.bullet.clipboard")
-                .foregroundStyle(.secondary)
-        } else if !summary.unmappedRecords.isEmpty {
-            Text("Some workouts have no muscle group and are excluded from this total.")
-                .foregroundStyle(.secondary)
-        } else if summary.availability == .available {
-            Text("0 completed sets").foregroundStyle(.secondary)
-        }
-        if missingOriginal && summary.completedSetCount > 0 {
-            Text("Some workouts have no original sets.").font(.footnote).foregroundStyle(.secondary)
-        }
-        if summary.availability != .available {
-            Group {
-                if summary.completedSetCount > 0 {
-                    Text("Some workout records could not be read.")
-                } else {
-                    Text("Workout records could not be fully read.")
-                }
+            if missingOriginal {
+                Text("Some workouts have no original sets.").font(.footnote).foregroundStyle(.secondary)
             }
-            .font(.footnote)
-            .foregroundStyle(.secondary)
+            if summary.availability != .available {
+                Text("Some workout records could not be read.").font(.footnote).foregroundStyle(.secondary)
+            }
+        } else if missingOriginal {
+            volumeStatus(
+                "Original sets unavailable",
+                note: summary.availability == .available ? nil : "Workout records could not be fully read.",
+                id: "a03-volume-no-original"
+            )
+        } else if summary.availability == .unavailable {
+            volumeStatus("Workout records could not be loaded.", note: nil, id: "a03-volume-unavailable")
+        } else if summary.availability == .partial {
+            volumeStatus("Workout records could not be fully read.", note: nil, id: "a03-volume-unavailable")
+        } else {
+            Text("0 completed sets").font(.headline)
         }
+    }
+
+    private func volumeStatus(_ title: LocalizedStringKey, note: LocalizedStringKey?, id: String) -> some View {
+        HStack(alignment: .top, spacing: DS.Spacing.sm) {
+            recordIcon("list.bullet.clipboard", tint: .secondary)
+            VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                Text(title)
+                    .font(.headline)
+                    .accessibilityIdentifier(id)
+                if let note { Text(note).font(.footnote).foregroundStyle(.secondary) }
+            }
+        }
+    }
+
+    private func workoutSummary(_ summary: MuscleMapEvidence.Summary) -> some View {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.xs))
+            : AnyLayout(HStackLayout(spacing: DS.Spacing.sm))
+        return layout {
+            HStack(spacing: DS.Spacing.xs) {
+                Text("Workout Records")
+                Text(summary.records.count, format: .number).monospacedDigit()
+            }
+            .font(.subheadline.weight(.semibold))
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isHeader)
+            .accessibilityIdentifier("a03-workout-summary")
+
+            if let duration = summary.workoutDuration {
+                if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: 0) }
+                Group {
+                    if duration.isPartial {
+                        Text("\(durationText(duration.seconds)) with recorded time")
+                    } else {
+                        Text(durationText(duration.seconds))
+                    }
+                }
+                .font(.footnote).monospacedDigit().foregroundStyle(.secondary)
+                .accessibilityIdentifier("a03-workout-duration")
+            }
+        }
+    }
+
+    private func disclosure(_ title: Text, isExpanded: Binding<Bool>, id: String) -> some View {
+        Button {
+            isExpanded.wrappedValue.toggle()
+        } label: {
+            HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.sm) {
+                title
+                Spacer(minLength: 0)
+                Image(systemName: isExpanded.wrappedValue ? "chevron.up" : "chevron.down")
+                    .font(.caption.weight(.semibold)).accessibilityHidden(true)
+            }
+            .font(.subheadline.weight(.semibold))
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityValue(isExpanded.wrappedValue ? Text("Expanded") : Text("Collapsed"))
+        .accessibilityIdentifier(id)
+    }
+
+    private func resetDisclosures() {
+        showsMore = false
+        showsUnmapped = false
     }
 
     @ViewBuilder
@@ -235,7 +329,7 @@ struct A03RecordedVolumeCard: View {
             Text("\(summary.reps) reps").font(DS.Typography.cardScore.monospacedDigit())
         }
         VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
-            Text("\(summary.completedSetCount) sets completed")
+            Text("\(summary.completedSetCount, specifier: "%lld") sets completed")
             if weighted && summary.reps > 0 { Text("\(summary.reps) reps") }
         }
         .font(.subheadline.weight(.medium))
@@ -258,31 +352,58 @@ struct A03RecordedVolumeCard: View {
         .accessibilityLabel(weighted ? Text("Training Volume by Day") : Text("Reps by Day"))
     }
 
-    private func recordRows(_ records: [MuscleMapEvidence.Record], mapped: Bool) -> some View {
-        ForEach(records, id: \.sourceID) { record in
-            Divider().accessibilityHidden(true)
+    private func recordRows(_ records: [MuscleMapEvidence.Record]) -> some View {
+        ForEach(Array(records.enumerated()), id: \.element.sourceID) { index, record in
+            if index > 0 { Divider().accessibilityHidden(true) }
             Button { openRecord(record) } label: {
+                let layout = dynamicTypeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.xs))
+                    : AnyLayout(HStackLayout(spacing: DS.Spacing.sm))
                 HStack(spacing: DS.Spacing.sm) {
-                    VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
-                        Text(record.exerciseName).font(.subheadline.weight(.semibold))
-                        Text(record.date, format: .dateTime.month().day().hour().minute()).font(.caption)
-                        if mapped { Text(record.roleLabel(for: muscle)).font(.caption) }
-                        if !record.hasOriginalSets { Text("Original sets unavailable").font(.caption) }
+                    recordIcon(
+                        (record.activityType ?? .other).iconName,
+                        tint: record.activityType == .walking ? DS.Color.positive : theme.accentColor
+                    )
+                    layout {
+                        VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                            Text(record.exerciseName).font(.subheadline.weight(.semibold))
+                            Text(record.date, format: .dateTime.month().day().hour().minute())
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                        if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: 0) }
+                        recordValue(record)
+                            .font(.subheadline.weight(.semibold)).monospacedDigit()
                     }
-                    Spacer(minLength: 0)
-                    if let volume = record.volumeKg {
-                        Text(unit.volumeText(volume)).font(.subheadline.weight(.semibold).monospacedDigit())
-                    } else if record.reps > 0 {
-                        Text("\(record.reps) reps").font(.subheadline.weight(.semibold))
-                    }
-                    Image(systemName: "chevron.forward").font(.caption).foregroundStyle(.secondary).accessibilityHidden(true)
+                    Image(systemName: "chevron.forward")
+                        .font(.caption).foregroundStyle(.secondary).accessibilityHidden(true)
                 }
                 .frame(minHeight: 44)
+                .padding(.vertical, DS.Spacing.xxs)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("a03-volume-workout-\(record.sourceID)")
         }
+    }
+
+    @ViewBuilder
+    private func recordValue(_ record: MuscleMapEvidence.Record) -> some View {
+        if let volume = record.volumeKg {
+            Text(unit.volumeText(volume))
+        } else if record.reps > 0 {
+            Text("\(record.reps) reps")
+        } else if let seconds = record.recordedDurationSeconds {
+            Text(durationText(seconds))
+        }
+    }
+
+    private func recordIcon(_ symbol: String, tint: Color) -> some View {
+        Image(systemName: symbol)
+            .font(.title3)
+            .foregroundStyle(tint)
+            .frame(width: 36, height: 36)
+            .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: DS.Radius.md))
+            .accessibilityHidden(true)
     }
 }
 
@@ -307,8 +428,8 @@ struct A03WorkoutRecordView: View {
                         Text(unit.volumeText(volume)).font(DS.Typography.heroScore.monospacedDigit())
                     } else if record.reps > 0 {
                         Text("\(record.reps) reps").font(DS.Typography.heroScore.monospacedDigit())
-                    } else if let duration = record.durationMinutes {
-                        Text(Duration.seconds(duration * 60).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated)))
+                    } else if let seconds = record.recordedDurationSeconds {
+                        Text(durationText(seconds))
                             .font(DS.Typography.heroScore.monospacedDigit())
                     }
                 }
@@ -392,7 +513,7 @@ struct A03WorkoutRecordView: View {
     }
 }
 
-private struct A03TrainingHero<Content: View>: View {
+struct A03TrainingHero<Content: View>: View {
     @Environment(\.appTheme) private var theme
     @Environment(\.colorScheme) private var colorScheme
     @ViewBuilder let content: (ScoreHeroPalette) -> Content
@@ -422,6 +543,15 @@ private struct A03TrainingHero<Content: View>: View {
                 .overlay { shape.strokeBorder(palette.border) }
                 .accessibilityHidden(true)
         }
+    }
+}
+
+private func durationText(_ seconds: Double) -> String {
+    let duration = Duration.seconds(seconds)
+    return if duration < .seconds(60) {
+        duration.formatted(.units(allowed: [.seconds], width: .abbreviated))
+    } else {
+        duration.formatted(.units(allowed: [.hours, .minutes], width: .abbreviated))
     }
 }
 
