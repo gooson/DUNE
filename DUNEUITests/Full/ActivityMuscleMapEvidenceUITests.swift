@@ -34,9 +34,7 @@ final class ActivityMuscleMapEvidenceUITests: SeededUITestBaseCase {
         addScreenshotAttachment(named: "A03 common original chest set record")
         VisualAudit.capture("A03 common original chest set record")
 
-        let back = app.navigationBars.buttons.element(boundBy: 0)
-        XCTAssertTrue(back.waitForExistence(timeout: 5), "Back to muscle map should be available")
-        back.tap()
+        returnToMuscleMap()
         XCTAssertTrue(element("a03-recorded-volume").waitForExistence(timeout: 10))
         XCTAssertTrue(app.buttons["a03-volume-period-14"].firstMatch.isSelected,
                       "Returning from a workout must keep the 14-day period")
@@ -74,9 +72,7 @@ final class ActivityMuscleMapEvidenceUITests: SeededUITestBaseCase {
         addScreenshotAttachment(named: "A03 iPhone original unweighted set record")
         VisualAudit.capture("A03 iPhone original unweighted set record")
 
-        let back = app.navigationBars.buttons.element(boundBy: 0)
-        XCTAssertTrue(back.waitForExistence(timeout: 5))
-        back.tap()
+        returnToMuscleMap()
         selectMuscle("calves")
         XCTAssertTrue(element("a03-recorded-volume").waitForExistence(timeout: 10))
         XCTAssertTrue(workout.waitForExistence(timeout: 5),
@@ -132,6 +128,14 @@ final class ActivityMuscleMapEvidenceUITests: SeededUITestBaseCase {
         )).firstMatch
         XCTAssertTrue(option.waitForExistence(timeout: 5), "Missing muscle menu option: \(rawValue)")
         option.tap()
+    }
+
+    private func returnToMuscleMap() {
+        let nativeBack = app.navigationBars.buttons.element(boundBy: 0)
+        let back = nativeBack.exists ? nativeBack : app.buttons["BackButton"].firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 5) && back.isHittable,
+                      "Back to muscle map must be available in the active navigation layout")
+        back.tap()
     }
 
     private func selectFourteenDays() {
