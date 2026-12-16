@@ -20,6 +20,8 @@ final class WatchSessionManager: NSObject {
     private(set) var isWatchAppInstalled = false
     private(set) var isWatchWorkoutActive = false
     private(set) var watchWorkoutStartedAt: Date?
+    /// Validated terminal signal for the current app process; never persisted as a workout.
+    private(set) var latestEndedWorkout: WatchWorkoutSnapshot?
     private(set) var fitnessMachineReconnectRequest: WatchFitnessMachineReconnectRequest?
     private(set) var activeWatchWorkoutTemplateName: String?
 
@@ -695,6 +697,9 @@ extension WatchSessionManager {
     private func handleDecodedContext(_ context: ParsedWatchIncomingContext) {
         receiveWeeklyWorkoutPlan(context.weeklyWorkoutPlanData)
         if let snapshot = context.watchWorkoutEndedSnapshot {
+            if (latestEndedWorkout?.updatedAt ?? .distantPast) <= snapshot.updatedAt {
+                latestEndedWorkout = snapshot
+            }
             onWorkoutEnded?(snapshot)
         }
         if let isActive = context.watchWorkoutActive {

@@ -10,6 +10,7 @@ final class TodayTimelineHealth {
 
     struct Request: Hashable {
         let day: DateInterval
+        let workoutInterval: DateInterval
         let canRead: Bool
         let unresolved: Set<UUID>
         let tombstones: Set<String>
@@ -54,7 +55,8 @@ final class TodayTimelineHealth {
 
         #if DEBUG
         let arguments = ProcessInfo.processInfo.arguments
-        if arguments.contains("--uitesting"), arguments.contains("--ui-today-timeline-fixture") {
+        if arguments.contains("--uitesting"),
+           arguments.contains("--ui-today-timeline-fixture") || arguments.contains("--ui-today-insight-fixture") {
             if arguments.contains("--ui-today-timeline-health-pending") {
                 status = .loading
                 return
@@ -78,10 +80,23 @@ final class TodayTimelineHealth {
             if arguments.contains("--ui-today-timeline-health-partial") {
                 status = .partial
             } else {
-                if let walk = calendar.date(bySettingHour: 13, minute: 12, second: 0, of: day) {
-                    workouts = [WorkoutSummary(id: "D1600000-0000-4000-8000-000000000041", type: "Walking",
-                                               activityType: .walking, duration: 1_260, calories: 79, distance: 1_500,
-                                               date: walk, endedAt: walk.addingTimeInterval(1_260))]
+                let insightFixture = arguments.contains("--ui-today-insight-fixture")
+                let hour = insightFixture ? 12 : 13
+                let minute = insightFixture ? 10 : 12
+                if let walk = calendar.date(bySettingHour: hour, minute: minute, second: 0, of: day),
+                   !(insightFixture && arguments.contains("--ui-today-insight-pending")) {
+                    let duration: TimeInterval = insightFixture ? 1_920 : 1_260
+                    workouts = [WorkoutSummary(id: "D1600000-0000-4000-8000-000000000041",
+                                               type: insightFixture ? "Running" : "Walking",
+                                               activityType: insightFixture ? .running : .walking, duration: duration,
+                                               calories: 79, distance: insightFixture ? 4_800 : 1_500,
+                                               date: walk, endedAt: walk.addingTimeInterval(duration))]
+                    if insightFixture, calendar.component(.hour, from: DashboardClock.now()) >= 20,
+                       let evening = calendar.date(bySettingHour: 18, minute: 6, second: 0, of: day) {
+                        workouts.append(WorkoutSummary(id: "D1600000-0000-4000-8000-000000000042", type: "Walking",
+                                                       activityType: .walking, duration: 1_080, calories: nil, distance: nil,
+                                                       date: evening, endedAt: evening.addingTimeInterval(1_080)))
+                    }
                 }
                 status = .loaded
             }
@@ -106,7 +121,7 @@ final class TodayTimelineHealth {
         async let stages = Self.fetchSleep(on: request.day.start, calendar: calendar,
                                           sharedService: sharedService, canQueryHealthKit: healthKitAvailable)
         if healthKitAvailable || ProcessInfo.processInfo.isiOSAppOnMac {
-            await actuals.load(interval: request.day, unresolvedRecordIDs: request.unresolved,
+            await actuals.load(interval: request.workoutInterval, unresolvedRecordIDs: request.unresolved,
                                tombstonedIDs: request.tombstones)
         }
         let sleepResult = await stages
@@ -189,6 +204,7 @@ struct TodayTimelineData<Content: View>: View {
     let sharedHealthService: (any SharedHealthDataService)?
     let store: WeeklyWorkoutPlanStore
     let health: TodayTimelineHealth
+    let workoutInterval: DateInterval
     let content: (TodayTimeline, TodayTimelineLocalCoverage) -> Content
 
     let calendar: Calendar
@@ -197,6 +213,7 @@ struct TodayTimelineData<Content: View>: View {
 
     init(interval: DateInterval, calendar: Calendar, canReadHealth: Bool, revision: Int, templates: [WorkoutTemplate],
          store: WeeklyWorkoutPlanStore, health: TodayTimelineHealth, sharedHealthService: (any SharedHealthDataService)?,
+         includesPreviousWorkouts: Bool = false,
          @ViewBuilder content: @escaping (TodayTimeline, TodayTimelineLocalCoverage) -> Content) {
         self.interval = interval
         self.calendar = calendar
@@ -209,9 +226,11 @@ struct TodayTimelineData<Content: View>: View {
         self.content = content
         let start = interval.start
         let end = interval.end
+        let workoutStart = includesPreviousWorkouts ? calendar.date(byAdding: .day, value: -1, to: start) ?? start : start
+        workoutInterval = DateInterval(start: workoutStart, end: end)
         let linkedIDs = store.plan.items(on: start, calendar: calendar).flatMap(\.completedRecordIDs)
         _records = Query(filter: #Predicate<ExerciseRecord> { record in
-            (record.date >= start && record.date < end) || linkedIDs.contains(record.id)
+            (record.date >= workoutStart && record.date < end) || linkedIDs.contains(record.id)
         })
         _habitLogs = Query(filter: #Predicate<HabitLog> { log in log.date >= start && log.date < end })
     }
@@ -230,7 +249,7 @@ struct TodayTimelineData<Content: View>: View {
         let tombstones = DeletedWorkoutTombstoneStore.shared.tombstonedIDs
         let linkedIDs = store.plan.items(on: interval.start, calendar: calendar).flatMap(\.completedRecordIDs)
         let localIDs = Set(records.filter(\.hasMeaningfulContent).map(\.id))
-        let request = TodayTimelineHealth.Request(day: interval, canRead: canReadHealth,
+        let request = TodayTimelineHealth.Request(day: interval, workoutInterval: workoutInterval, canRead: canReadHealth,
                                                   unresolved: Set(linkedIDs).subtracting(localIDs),
                                                   tombstones: tombstones, revision: revision)
         let coverage = TodayTimelineLocalCoverage(
@@ -239,7 +258,8 @@ struct TodayTimelineData<Content: View>: View {
         )
         let timeline = TodayTimeline(interval: interval, calendar: calendar, now: DashboardClock.now(),
                                      sleep: health.sleep, sleepTotal: health.sleepTotal, records: records, workouts: health.workouts,
-                                     plan: store.plan, templates: templates, habitLogs: habitLogs, tombstones: tombstones)
+                                     plan: store.plan, templates: templates, habitLogs: habitLogs, tombstones: tombstones,
+                                     includesPreviousWorkouts: workoutInterval.start < interval.start)
         content(timeline, coverage)
             .task(id: request) {
                 await health.load(request, calendar: calendar, sharedService: sharedHealthService)

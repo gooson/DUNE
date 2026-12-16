@@ -5,7 +5,7 @@ final class TodayBriefUITests: SeededUITestBaseCase {
     override var initialTabSelectionArgument: String? { "today" }
 
     override var additionalLaunchArguments: [String] {
-        ["--ui-today-brief-fixture", "--ui-reset-weekly-workout-plan",
+        ["--ui-today-brief-fixture", "--ui-reset-weekly-workout-plan", "--ui-dashboard-hour", "8",
          "-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-morningBriefingDisabled", "YES"] + VisualAudit.crimsonWakeArguments
     }
 
