@@ -10,6 +10,7 @@ struct DashboardView: View {
     @State private var selectedHistory: TodayHistory?
     @State private var historyRevision = 0
     @State private var timelineRevision = 0
+    private var watchSession: WatchSessionManager { .shared }
     @State private var showsDatePicker = false
     @State private var isShowingPinnedEditor = false
     @State private var showsAllWorkoutTypes = false
@@ -123,36 +124,8 @@ struct DashboardView: View {
                     awaitsHealthKitAuthorization: requestWorkoutHealthAccess == nil
                 ) {
                     DashboardSkeletonView()
-                } else if viewModel.sortedMetrics.isEmpty && !viewModel.isLoading {
-                    todayDailyBrief
-                    if viewModel.errorMessage != nil {
-                        errorSection
-                    } else if viewModel.isMirroredReadOnlyMode {
-                        CloudSyncWaitingView {
-                            Task { await loadDashboard() }
-                        }
-                    } else {
-                        if hasFailedHealthKitAuthorization {
-                            EmptyStateView(
-                                icon: "heart.text.clipboard",
-                                title: "Health Access Needed",
-                                message: "Allow Health access in Settings to see your daily metrics.",
-                                actionTitle: "Open Settings",
-                                action: openSettings
-                            )
-                        } else {
-                            EmptyStateView(
-                                icon: "heart.text.clipboard",
-                                title: "No Measurements Yet",
-                                message: "Your health trends will appear after measurements are available.",
-                                actionTitle: "View Activity",
-                                action: onOpenActivity
-                            )
-                            .accessibilityElement(children: .contain)
-                            .accessibilityIdentifier("dashboard-empty-state")
-                        }
-                    }
-                    timelineEntry(on: DashboardClock.now())
+                } else if !hasDashboardMetrics && !viewModel.isLoading {
+                    timelineEntry(on: DashboardClock.now(), includesBriefing: true, showsEmptyDashboardState: true)
                 } else {
                     dashboardUpperContent
                     dashboardLowerContent
@@ -174,6 +147,10 @@ struct DashboardView: View {
         .onChange(of: refreshSignal) { _, _ in
             timelineRevision += 1
             reloadSelectedHistory()
+            todayBriefRevision += 1
+        }
+        .onChange(of: watchSession.latestEndedWorkout) { _, _ in
+            timelineRevision += 1
             todayBriefRevision += 1
         }
         .onChange(of: scrollToTopSignal) { _, _ in
@@ -350,12 +327,55 @@ struct DashboardView: View {
         timelineRevision += 1
     }
 
-    private func timelineEntry(on day: Date, includesBriefing: Bool = false) -> some View {
+    private var hasDashboardMetrics: Bool {
+        #if DEBUG
+        let arguments = ProcessInfo.processInfo.arguments
+        if arguments.contains("--uitesting"), arguments.contains("--ui-today-insight-empty-dashboard") {
+            return false
+        }
+        #endif
+        return !viewModel.sortedMetrics.isEmpty
+    }
+
+    private func timelineEntry(on day: Date, includesBriefing: Bool = false, showsEmptyDashboardState: Bool = false) -> some View {
         TodayTimelineEntry(day: day, canReadHealth: canLoadHealthKitData, revision: timelineRevision, templates: templates,
-                           sharedHealthService: sharedHealthDataService) {
+                           sharedHealthService: sharedHealthDataService,
+                           includesInsight: includesBriefing, showsEnergy: !showsEmptyDashboardState) { workouts, activityPartial, activityLoading in
             if includesBriefing {
-                todayDailyBrief
+                todayDailyBrief(workouts: workouts, activityPartial: activityPartial, activityLoading: activityLoading)
             }
+            if showsEmptyDashboardState {
+                emptyDashboardState
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var emptyDashboardState: some View {
+        if viewModel.errorMessage != nil {
+            errorSection
+        } else if viewModel.isMirroredReadOnlyMode {
+            CloudSyncWaitingView {
+                Task { await loadDashboard() }
+            }
+        } else if hasFailedHealthKitAuthorization {
+            EmptyStateView(
+                icon: "heart.text.clipboard",
+                title: "Health Access Needed",
+                message: "Allow Health access in Settings to see your daily metrics.",
+                actionTitle: "Open Settings",
+                action: openSettings
+            )
+        } else {
+            EmptyStateView(
+                icon: "heart.text.clipboard",
+                title: "No Measurements Yet",
+                message: "Your health trends will appear after measurements are available.",
+                actionTitle: "View Activity",
+                action: onOpenActivity
+            )
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("dashboard-empty-state")
         }
     }
 
@@ -373,9 +393,26 @@ struct DashboardView: View {
     private static let errorBannerTransition: AnyTransition =
         .opacity.combined(with: .move(edge: .top))
 
-    private var todayDailyBrief: some View {
+    private func todayDailyBrief(workouts: [TodayInsight.Workout], activityPartial: Bool,
+                                 activityLoading: Bool = false) -> some View {
         let day = calendar.startOfDay(for: todayBriefDate)
-        return TodayDailyBriefView(day: day, canReadHealth: canLoadHealthKitData, revision: todayBriefRevision)
+        let ended = watchSession.latestEndedWorkout
+        var completion: TodayInsight.Completion? = ended.flatMap { snapshot in
+            guard snapshot.phase == .ended, snapshot.isValid,
+                  calendar.isDate(snapshot.updatedAt, inSameDayAs: day) else { return nil }
+            return .init(start: snapshot.startedAt, end: snapshot.updatedAt)
+        }
+        #if DEBUG
+        let arguments = ProcessInfo.processInfo.arguments
+        if arguments.contains("--uitesting"), arguments.contains("--ui-today-insight-fixture"),
+           arguments.contains("--ui-today-insight-pending"),
+           let start = calendar.date(bySettingHour: 12, minute: 10, second: 0, of: day) {
+            completion = .init(start: start, end: start.addingTimeInterval(1_920))
+        }
+        #endif
+        return TodayDailyBriefView(day: day, canReadHealth: canLoadHealthKitData, revision: todayBriefRevision,
+                                   workouts: workouts, completion: completion, activityPartial: activityPartial,
+                                   activityLoading: activityLoading, retryActivity: { timelineRevision += 1 })
             .id(day)
     }
 

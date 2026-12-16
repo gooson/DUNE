@@ -5,7 +5,7 @@ final class TodayBriefUITests: SeededUITestBaseCase {
     override var initialTabSelectionArgument: String? { "today" }
 
     override var additionalLaunchArguments: [String] {
-        ["--ui-today-brief-fixture", "--ui-reset-weekly-workout-plan",
+        ["--ui-today-brief-fixture", "--ui-reset-weekly-workout-plan", "--ui-dashboard-hour", "8",
          "-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-morningBriefingDisabled", "YES"] + VisualAudit.crimsonWakeArguments
     }
 
@@ -146,7 +146,7 @@ final class TodayBriefUITests: SeededUITestBaseCase {
         XCTAssertTrue(dayButton.waitForExistence(timeout: 8))
         dayButton.tap()
         app.buttons["today-date-apply"].firstMatch.tap()
-        formatter.dateFormat = "MMM d"
+        formatter.setLocalizedDateFormatFromTemplate("yMMMd")
         let dateTitle = formatter.string(from: yesterday)
         XCTAssertTrue(picker.waitForExistence(timeout: 8))
         XCTAssertEqual(picker.value as? String, dateTitle)
@@ -164,6 +164,7 @@ final class TodayBriefUITests: SeededUITestBaseCase {
         assertDate(yesterday, on: "today-brief-evidence-date")
         let sleepSource = element("today-brief-source-sleep")
         XCTAssertEqual(sleepSource.value as? String, "7h 20min")
+        capture("T22-today-brief-history")
         tapRow("today-brief-source-sleep")
         XCTAssertTrue(element("vital-source-adopted").waitForExistence(timeout: 8))
         nativeBack()

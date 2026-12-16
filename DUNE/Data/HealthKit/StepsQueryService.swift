@@ -40,6 +40,28 @@ struct StepsQueryService: StepsQuerying, Sendable {
         return statistics?.sumQuantity()?.doubleValue(for: .count())
     }
 
+    /// A bounded read for a selected day's insight. Nil means that no confirmed
+    /// step total is available for the requested coverage.
+    func fetchSteps(in interval: DateInterval) async throws -> Double? {
+        guard interval.start < interval.end else { return nil }
+        if let mockData = SimulatorAdvancedMockDataProvider.current() {
+            let day = Calendar.current.dateInterval(of: .day, for: interval.start)
+            guard day?.start == interval.start, day?.end == interval.end else { return nil }
+            return mockData.steps(for: interval.start)
+        }
+        guard manager.isAvailable else { throw HealthKitError.notAvailable }
+        try await manager.ensureNotDenied(for: HKQuantityType(.stepCount))
+        let predicate = HKQuery.predicateForSamples(
+            withStart: interval.start, end: interval.end, options: [.strictStartDate, .strictEndDate]
+        )
+        let descriptor = HKStatisticsQueryDescriptor(
+            predicate: .quantitySample(type: HKQuantityType(.stepCount), predicate: predicate),
+            options: .cumulativeSum
+        )
+        let statistics = try await manager.executeStatistics(descriptor)
+        return statistics?.sumQuantity()?.doubleValue(for: .count())
+    }
+
     func fetchLatestSteps(withinDays days: Int) async throws -> (value: Double, date: Date)? {
         if let mockData = SimulatorAdvancedMockDataProvider.current() {
             return mockData.latestSteps(withinDays: days)

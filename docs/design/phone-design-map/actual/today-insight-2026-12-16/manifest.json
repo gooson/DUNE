@@ -1,0 +1,496 @@
+{
+  "date": "2026-12-16",
+  "fixture": "synthetic",
+  "devices": [
+    {
+      "id": "iphone",
+      "title": "iPhone 18 Pro",
+      "captures": [
+        {
+          "screen": "T03",
+          "title": "T03 · 지난밤 수면과 14일 비교",
+          "png": "iphone/t03-today-brief-measured.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "0268eb6e8912af90e33c94ae728525d7e298f9d45a08ae9e47b8761e9e63305f",
+          "test": "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday()",
+          "checkpoint": "T03-today-brief-measured",
+          "source_revision": "9ffaeb14fdda1feb42fe586fe7859fe7dc13d934",
+          "xcresult": "Test-DUNEUITests-2026.12.16_13-12-47-+0900.xcresult",
+          "capture_display_index": 0
+        },
+        {
+          "screen": "T03",
+          "title": "T03 · 일부 측정 기록 없음",
+          "png": "iphone/t03-today-brief-partial-empty-plan.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "50381d67e8e8844451d1ebdc0540c303e6b7defbb5f9d87707a494cbc4fa8576",
+          "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()",
+          "checkpoint": "T03-today-brief-partial-empty-plan",
+          "source_revision": "9ffaeb14fdda1feb42fe586fe7859fe7dc13d934",
+          "xcresult": "Test-DUNEUITests-2026.12.16_13-12-47-+0900.xcresult",
+          "capture_display_index": 0
+        },
+        {
+          "screen": "T03",
+          "title": "T03 · 종료 신호 수신, 운동 확인 중",
+          "png": "iphone/t03-today-insight-workout-pending.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "73d4558038017a62b1c43f5992305177619fb8d051fd2283c78a494bc064c1d8",
+          "test": "TodayInsightUITests/testWorkoutPendingThenConfirmedEvidence()",
+          "checkpoint": "T03-today-insight-workout-pending",
+          "source_revision": "9ffaeb14fdda1feb42fe586fe7859fe7dc13d934",
+          "xcresult": "Test-DUNEUITests-2026.12.16_13-12-47-+0900.xcresult",
+          "capture_display_index": 0
+        },
+        {
+          "screen": "T03",
+          "title": "T03 · 운동 기록 수신",
+          "png": "iphone/t03-today-insight-workout-confirmed.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "a5befaa8f11e5009e6704f4cb01b6f2e146ef1f75786d910769c8067f02c433b",
+          "test": "TodayInsightUITests/testWorkoutPendingThenConfirmedEvidence()",
+          "checkpoint": "T03-today-insight-workout-confirmed",
+          "source_revision": "9ffaeb14fdda1feb42fe586fe7859fe7dc13d934",
+          "xcresult": "Test-DUNEUITests-2026.12.16_13-12-47-+0900.xcresult",
+          "capture_display_index": 0
+        },
+        {
+          "screen": "T03",
+          "title": "T03 · 저녁 활동",
+          "png": "iphone/t03-today-insight-evening-activity.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "ef823e701adfe75001630b404d1fbe4426e618b21c392bb31d674ce7e8a979de",
+          "test": "TodayInsightUITests/testEveningActivityAndEvidence()",
+          "checkpoint": "T03-today-insight-evening-activity",
+          "source_revision": "9ffaeb14fdda1feb42fe586fe7859fe7dc13d934",
+          "xcresult": "Test-DUNEUITests-2026.12.16_13-12-47-+0900.xcresult",
+          "capture_display_index": 0
+        },
+        {
+          "screen": "T03",
+          "title": "T03 · 조회 실패와 다시 시도",
+          "png": "iphone/t03-today-insight-query-failed.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "931d12477a10d573ed8be8e0f737bbfdbe0fb32f811d0838e075d2a7d2072189",
+          "test": "TodayInsightUITests/testFailedInsightCanRetry()",
+          "checkpoint": "T03-today-insight-query-failed",
+          "source_revision": "9ffaeb14fdda1feb42fe586fe7859fe7dc13d934",
+          "xcresult": "Test-DUNEUITests-2026.12.16_13-12-47-+0900.xcresult",
+          "capture_display_index": 0
+        },
+        {
+          "screen": "T21",
+          "title": "T21 · 선택일 기록",
+          "png": "iphone/t21-today-brief-history.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "ce0ad4749c549fe0a1606ef3734bb28fb82aade6553e67a7bcc74c987be8b3ad",
+          "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()",
+          "checkpoint": "T21-today-brief-history",
+          "source_revision": "9ffaeb14fdda1feb42fe586fe7859fe7dc13d934",
+          "xcresult": "Test-DUNEUITests-2026.12.16_13-12-47-+0900.xcresult",
+          "capture_display_index": 0
+        },
+        {
+          "screen": "T22",
+          "title": "T22 · 수면의 측정 근거",
+          "png": "iphone/t22-today-brief-evidence.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "50b9d3ae92409ea4e3052f3234f976c639d2e7d088d27ea5d55fe455f248700c",
+          "test": "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday()",
+          "checkpoint": "T22-today-brief-evidence",
+          "source_revision": "9ffaeb14fdda1feb42fe586fe7859fe7dc13d934",
+          "xcresult": "Test-DUNEUITests-2026.12.16_13-12-47-+0900.xcresult",
+          "capture_display_index": 0
+        },
+        {
+          "screen": "T22",
+          "title": "T22 · 선택일 수면 근거",
+          "png": "iphone/t22-today-brief-history.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "ba1d45e9814802077da71b79b433638b2089f28783ddad2f462189226006ad93",
+          "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()",
+          "checkpoint": "T22-today-brief-history",
+          "source_revision": "9ffaeb14fdda1feb42fe586fe7859fe7dc13d934",
+          "xcresult": "Test-DUNEUITests-2026.12.16_13-12-47-+0900.xcresult",
+          "capture_display_index": 0
+        },
+        {
+          "screen": "T22",
+          "title": "T22 · 일부 기록 없음",
+          "png": "iphone/t22-today-brief-partial.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "14ddd3f5693fcbc3148348b88477f2b0767f31958523cfcd57eccd3327fdde68",
+          "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()",
+          "checkpoint": "T22-today-brief-partial",
+          "source_revision": "9ffaeb14fdda1feb42fe586fe7859fe7dc13d934",
+          "xcresult": "Test-DUNEUITests-2026.12.16_13-12-47-+0900.xcresult",
+          "capture_display_index": 0
+        },
+        {
+          "screen": "T22",
+          "title": "T22 · 운동 기록 수신 대기",
+          "png": "iphone/t22-today-insight-workout-pending.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "34b76c6d3f04927627b2a1f30018939566c0ddc8383f14385254c85c3a3975f7",
+          "test": "TodayInsightUITests/testWorkoutPendingThenConfirmedEvidence()",
+          "checkpoint": "T22-today-insight-workout-pending",
+          "source_revision": "9ffaeb14fdda1feb42fe586fe7859fe7dc13d934",
+          "xcresult": "Test-DUNEUITests-2026.12.16_13-12-47-+0900.xcresult",
+          "capture_display_index": 0
+        },
+        {
+          "screen": "T22",
+          "title": "T22 · 운동의 측정 근거",
+          "png": "iphone/t22-today-insight-workout-confirmed.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "7c343c52533fd25a4049f2c1eaaacd96e357b42cf42e4be388f24ada7db81b96",
+          "test": "TodayInsightUITests/testWorkoutPendingThenConfirmedEvidence()",
+          "checkpoint": "T22-today-insight-workout-confirmed",
+          "source_revision": "9ffaeb14fdda1feb42fe586fe7859fe7dc13d934",
+          "xcresult": "Test-DUNEUITests-2026.12.16_13-12-47-+0900.xcresult",
+          "capture_display_index": 0
+        },
+        {
+          "screen": "T03",
+          "title": "T03 · 최대 글씨에서 운동 기록",
+          "png": "iphone/t03-today-insight-largest-text.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "2271b4de9f9f63e480907736528537ad9b0d5e0349bc16f01766b77dac40a756",
+          "test": "TodayInsightUITests/testLargestTextKeepsEvidenceReachable()",
+          "checkpoint": "T03-today-insight-largest-text",
+          "source_revision": "9ffaeb14fdda1feb42fe586fe7859fe7dc13d934",
+          "xcresult": "Test-DUNEUITests-2026.12.16_13-12-47-+0900.xcresult",
+          "capture_display_index": 0
+        },
+        {
+          "screen": "T03",
+          "title": "T03 · 건강 지표가 비어 있을 때 확인된 운동",
+          "png": "iphone/t03-today-insight-workout-without-metrics.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "c92f465dd72c540b4cff8d90a5cd0bd19d2d33bb0b84c9ce6f7e7a6f3a06904c",
+          "test": "TodayInsightUITests/testWorkoutInsightRemainsAvailableWithoutDashboardMetrics()",
+          "checkpoint": "T03-today-insight-workout-without-metrics",
+          "source_revision": "409499b049e84be35b4ccbfee1e161fc582f3fb2",
+          "xcresult": "Test-DUNEUITests-2026.12.16_13-26-17-+0900.xcresult",
+          "capture_display_index": 0
+        },
+        {
+          "screen": "T22",
+          "title": "T22 · 건강 지표가 비어 있을 때 운동 근거",
+          "png": "iphone/t22-today-insight-workout-without-metrics.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "9369e6fe6d9948d0059fd5e08819a2b0af188d3b9be7445c94e29ec6bf2233df",
+          "test": "TodayInsightUITests/testWorkoutInsightRemainsAvailableWithoutDashboardMetrics()",
+          "checkpoint": "T22-today-insight-workout-without-metrics",
+          "source_revision": "409499b049e84be35b4ccbfee1e161fc582f3fb2",
+          "xcresult": "Test-DUNEUITests-2026.12.16_13-26-17-+0900.xcresult",
+          "capture_display_index": 0
+        },
+        {
+          "screen": "T22",
+          "title": "T22 · 최대 글씨에서 측정 근거",
+          "png": "iphone/t22-today-insight-largest-text.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "eec5d134b7b75e152001b0be310fac158e0dd46d2ffb21ebbfe95c41cc13bcb6",
+          "test": "TodayInsightUITests/testLargestTextKeepsEvidenceReachable()",
+          "checkpoint": "T22-today-insight-largest-text",
+          "source_revision": "9ffaeb14fdda1feb42fe586fe7859fe7dc13d934",
+          "xcresult": "Test-DUNEUITests-2026.12.16_13-12-47-+0900.xcresult",
+          "capture_display_index": 0
+        },
+        {
+          "screen": "T22",
+          "title": "T22 · 저녁 활동의 측정 근거",
+          "png": "iphone/t22-today-insight-evening-activity.png",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "sha256": "c803b3f320c838854bb37772f95c1e2d348d4420c76507a093a48ed52d23dca1",
+          "test": "TodayInsightUITests/testEveningActivityAndEvidence()",
+          "checkpoint": "T22-today-insight-evening-activity",
+          "source_revision": "9ffaeb14fdda1feb42fe586fe7859fe7dc13d934",
+          "xcresult": "Test-DUNEUITests-2026.12.16_13-12-47-+0900.xcresult",
+          "capture_display_index": 0
+        }
+      ]
+    },
+    {
+      "id": "ipad",
+      "title": "iPad Pro 13형 (M5)",
+      "captures": [
+        {
+          "screen": "T03",
+          "title": "T03 · 저녁 활동",
+          "png": "ipad/t03-today-insight-evening-activity.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "b9608f8df2a3c70d73bd6fb604aaebb3b2dff914adebba943a25ea695eb0e190",
+          "test": "TodayInsightUITests/testEveningActivityAndEvidence()",
+          "checkpoint": "T03-today-insight-evening-activity",
+          "source_revision": "9ffaeb14fdda1feb42fe586fe7859fe7dc13d934",
+          "xcresult": "Test-DUNEUITests-2026.12.16_13-22-41-+0900.xcresult",
+          "capture_display_index": 0
+        },
+        {
+          "screen": "T21",
+          "title": "T21 · 선택일 기록",
+          "png": "ipad/t21-today-brief-history.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "fbe9de8a3ba173dd29e2d4096861d4639dee9ed9bf68e65c0c6124cfba89e997",
+          "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()",
+          "checkpoint": "T21-today-brief-history",
+          "source_revision": "9ffaeb14fdda1feb42fe586fe7859fe7dc13d934",
+          "xcresult": "Test-DUNEUITests-2026.12.16_13-22-41-+0900.xcresult",
+          "capture_display_index": 0
+        },
+        {
+          "screen": "T22",
+          "title": "T22 · 선택일 수면 근거",
+          "png": "ipad/t22-today-brief-history.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "5f362ddabd371231338548e3dfd30bd9919e0791eaf460e341a1638dd073444e",
+          "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()",
+          "checkpoint": "T22-today-brief-history",
+          "source_revision": "9ffaeb14fdda1feb42fe586fe7859fe7dc13d934",
+          "xcresult": "Test-DUNEUITests-2026.12.16_13-22-41-+0900.xcresult",
+          "capture_display_index": 0
+        },
+        {
+          "screen": "T22",
+          "title": "T22 · 저녁 활동의 측정 근거",
+          "png": "ipad/t22-today-insight-evening-activity.png",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "sha256": "a224e3d0a5d129e7a8c685227a452f689b58bb403aafce4b6e69629bbe320df5",
+          "test": "TodayInsightUITests/testEveningActivityAndEvidence()",
+          "checkpoint": "T22-today-insight-evening-activity",
+          "source_revision": "9ffaeb14fdda1feb42fe586fe7859fe7dc13d934",
+          "xcresult": "Test-DUNEUITests-2026.12.16_13-22-41-+0900.xcresult",
+          "capture_display_index": 0
+        }
+      ]
+    },
+    {
+      "id": "duo-folded",
+      "title": "iPhone Duo · 외부 LCD",
+      "captures": [
+        {
+          "screen": "T03",
+          "title": "T03 · 저녁 활동",
+          "png": "duo-folded/t03-today-insight-evening-activity.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "9d313cbe8d593b8504e291f280f860b0aa79c7a1700b0a2f3579cab7fe43d359",
+          "test": "TodayInsightUITests/testEveningActivityAndEvidence()",
+          "checkpoint": "T03-today-insight-evening-activity",
+          "source_revision": "5c6d04007029f62c78f6132be71acd504d5d68d1",
+          "xcresult": "Test-DUNEUITests-2026.12.16_13-01-46-+0900.xcresult",
+          "capture_display_index": 0
+        },
+        {
+          "screen": "T21",
+          "title": "T21 · 선택일 기록",
+          "png": "duo-folded/t21-today-brief-history.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "8462afb059bcbeec4739694492d4ba178f1ea35edea283f5f2cc1d5aa03219b7",
+          "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()",
+          "checkpoint": "T21-today-brief-history",
+          "source_revision": "a8dc47c008265dfd70b80c548f765c9e5125989a",
+          "xcresult": "Test-DUNEUITests-2026.12.16_13-10-14-+0900.xcresult",
+          "capture_display_index": 0
+        },
+        {
+          "screen": "T22",
+          "title": "T22 · 선택일 수면 근거",
+          "png": "duo-folded/t22-today-brief-history.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "6b7682d7d78f3ec286ff6b88dced5d8695f054055225980e30ca0003ca5ff0a9",
+          "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()",
+          "checkpoint": "T22-today-brief-history",
+          "source_revision": "a8dc47c008265dfd70b80c548f765c9e5125989a",
+          "xcresult": "Test-DUNEUITests-2026.12.16_13-10-14-+0900.xcresult",
+          "capture_display_index": 0
+        },
+        {
+          "screen": "T22",
+          "title": "T22 · 저녁 활동의 측정 근거",
+          "png": "duo-folded/t22-today-insight-evening-activity.png",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "sha256": "67a89d7bd75e206558e733a511b22317bbc55da2752bb4114a058354a89ecaed",
+          "test": "TodayInsightUITests/testEveningActivityAndEvidence()",
+          "checkpoint": "T22-today-insight-evening-activity",
+          "source_revision": "5c6d04007029f62c78f6132be71acd504d5d68d1",
+          "xcresult": "Test-DUNEUITests-2026.12.16_13-01-46-+0900.xcresult",
+          "capture_display_index": 0
+        }
+      ],
+      "activeDisplayEvidence": [
+        {
+          "activeDisplay": "LCD",
+          "orientation": "rot0",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "state": "duo-initial"
+        }
+      ]
+    },
+    {
+      "id": "duo-open",
+      "title": "iPhone Duo · 내부 LCD-1",
+      "captures": [
+        {
+          "screen": "T03",
+          "title": "T03 · 저녁 활동",
+          "png": "duo-open/t03-today-insight-evening-activity.png",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "sha256": "5c2336da10be2c1020dff24a1946ac3fa737a1ceed29c9be6a32b1181990ad39",
+          "test": "TodayInsightUITests/testEveningActivityAndEvidence()",
+          "checkpoint": "T03-today-insight-evening-activity",
+          "source_revision": "409499b049e84be35b4ccbfee1e161fc582f3fb2",
+          "xcresult": "Test-DUNEUITests-2026.12.16_13-39-49-+0900.xcresult",
+          "capture_display_index": 1
+        },
+        {
+          "screen": "T21",
+          "title": "T21 · 선택일 기록",
+          "png": "duo-open/t21-today-brief-history.png",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "sha256": "b7723b29ba259afa0c7e4a46a50582fcc622fef43960e6af19ed98d2c023a8fa",
+          "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()",
+          "checkpoint": "T21-today-brief-history",
+          "source_revision": "409499b049e84be35b4ccbfee1e161fc582f3fb2",
+          "xcresult": "Test-DUNEUITests-2026.12.16_13-39-49-+0900.xcresult",
+          "capture_display_index": 1
+        },
+        {
+          "screen": "T22",
+          "title": "T22 · 선택일 수면 근거",
+          "png": "duo-open/t22-today-brief-history.png",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "sha256": "34f1730f5449b62764f25dfd0e35fbd6429fc177f9668b7a376ac331afaa0851",
+          "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()",
+          "checkpoint": "T22-today-brief-history",
+          "source_revision": "409499b049e84be35b4ccbfee1e161fc582f3fb2",
+          "xcresult": "Test-DUNEUITests-2026.12.16_13-39-49-+0900.xcresult",
+          "capture_display_index": 1
+        },
+        {
+          "screen": "T22",
+          "title": "T22 · 저녁 활동의 측정 근거",
+          "png": "duo-open/t22-today-insight-evening-activity.png",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "sha256": "caef3da4f870f52a6113cc460163c44fe007d940c70282bdd7478279f971a61e",
+          "test": "TodayInsightUITests/testEveningActivityAndEvidence()",
+          "checkpoint": "T22-today-insight-evening-activity",
+          "source_revision": "409499b049e84be35b4ccbfee1e161fc582f3fb2",
+          "xcresult": "Test-DUNEUITests-2026.12.16_13-39-49-+0900.xcresult",
+          "capture_display_index": 1
+        }
+      ],
+      "activeDisplayEvidence": [
+        {
+          "activeDisplay": "LCD-1",
+          "orientation": "rot90",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "state": "duo-open-before"
+        },
+        {
+          "activeDisplay": "LCD-1",
+          "orientation": "rot90",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "state": "duo-open-final"
+        }
+      ]
+    }
+  ]
+}

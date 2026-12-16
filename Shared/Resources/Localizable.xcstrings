@@ -1477,6 +1477,23 @@
     "%@ sets have no primary muscle data and are excluded from these percentages." : {
       "extractionState" : "manual"
     },
+    "%@ steps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@歩"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@걸음"
+          }
+        }
+      }
+    },
     "%@ steps today." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6153,6 +6170,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "활동 맵"
+          }
+        }
+      }
+    },
+    "Activity records could not be loaded." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アクティビティ記録を読み込めませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "활동 기록을 불러오지 못했어요."
           }
         }
       }
@@ -14489,6 +14523,40 @@
         }
       }
     },
+    "Checked at %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@に確認"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 조회"
+          }
+        }
+      }
+    },
+    "Checking activity records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アクティビティ記録を確認中"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "활동 기록 확인 중"
+          }
+        }
+      }
+    },
     "Checking Apple Health workouts…" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14565,6 +14633,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기록 조회가 지연되고 있어요"
+          }
+        }
+      }
+    },
+    "Checking workout record" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウト記録を確認中"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 기록 확인 중"
           }
         }
       }
@@ -24342,6 +24427,23 @@
         }
       }
     },
+    "End of selected day" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択日の終了時点"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택일 종료 기준"
+          }
+        }
+      }
+    },
     "End Template" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -25367,6 +25469,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "주간 심박 구간 활동 시간 추정치"
+          }
+        }
+      }
+    },
+    "Estimated workout end" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトの推定終了"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 종료 추정"
           }
         }
       }
@@ -36895,6 +37014,23 @@
         }
       }
     },
+    "Last night’s sleep" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "昨夜の睡眠"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지난밤 수면"
+          }
+        }
+      }
+    },
     "Last Night’s Sleep" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -43532,6 +43668,23 @@
         }
       }
     },
+    "No activity records yet today." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日のアクティビティ記録はまだありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘은 아직 활동 기록이 없어요."
+          }
+        }
+      }
+    },
     "No Alcohol" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -44137,6 +44290,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 기간에 같은 운동의 이전 기록이 없어요."
+          }
+        }
+      }
+    },
+    "No earlier sleep records to compare." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比較できる過去の睡眠記録がありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비교할 이전 수면 기록이 없어요."
           }
         }
       }
@@ -45532,6 +45702,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "수면 데이터 없음 — 기본값 적용"
+          }
+        }
+      }
+    },
+    "No sleep record" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠記録なし"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수면 기록 없음"
           }
         }
       }
@@ -53772,6 +53959,23 @@
         }
       }
     },
+    "Recent sleep average" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近の睡眠の平均"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 수면 평균"
+          }
+        }
+      }
+    },
     "Recent Sleep Average" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -54897,6 +55101,23 @@
         }
       }
     },
+    "Records could not be loaded." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録を読み込めませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록을 불러오지 못했어요."
+          }
+        }
+      }
+    },
     "Records excluded from totals remain in history." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -54910,6 +55131,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "합계에서 제외한 기록도 이력에 남아요."
+          }
+        }
+      }
+    },
+    "Records for %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@の記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 기록"
+          }
+        }
+      }
+    },
+    "Records through" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録の確認時刻"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록 확인 범위"
           }
         }
       }
@@ -62491,6 +62746,23 @@
         }
       }
     },
+    "Shows activity records that could be confirmed." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "確認できたアクティビティ記録を表示しています。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "확인한 활동 기록만 표시해요."
+          }
+        }
+      }
+    },
     "Shows relative frequency as a percentage (%)" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -63122,6 +63394,23 @@
         }
       }
     },
+    "Sleep could not be loaded." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠記録を読み込めませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수면 기록을 불러오지 못했어요."
+          }
+        }
+      }
+    },
     "Sleep Debt" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -63671,6 +63960,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "수면 보정"
+          }
+        }
+      }
+    },
+    "Sleep on this date" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この日の睡眠"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 날짜의 수면"
           }
         }
       }
@@ -70770,6 +71076,23 @@
         }
       }
     },
+    "Through %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@までの記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@까지 확인"
+          }
+        }
+      }
+    },
     "Thu" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -71137,6 +71460,23 @@
         }
       }
     },
+    "Today Insight" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日のインサイト"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 인사이트"
+          }
+        }
+      }
+    },
     "Today is a great day for indoor strength training or a home workout." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -71459,6 +71799,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "오늘, 운동, 수면, 습관 화면에서 기록과 누락 상태를 더 쉽게 확인해요. 새 소식에서는 실제 앱 사진을 크게 열어 볼 수 있어요."
+          }
+        }
+      }
+    },
+    "Today’s activity" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日のアクティビティ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 활동"
           }
         }
       }
@@ -79592,6 +79949,23 @@
         }
       }
     },
+    "Workout ended" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウト終了"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 종료"
+          }
+        }
+      }
+    },
     "Workout Ended" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -80278,6 +80652,23 @@
         }
       }
     },
+    "Workout started" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウト開始"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 시작"
+          }
+        }
+      }
+    },
     "Workout Started" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -80631,6 +81022,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld분 이내 운동"
+          }
+        }
+      }
+    },
+    "Workouts: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウト%@件"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 %@건"
           }
         }
       }
