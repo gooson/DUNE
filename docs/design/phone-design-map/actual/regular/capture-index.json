@@ -91,14 +91,14 @@
       "test": "ActivityMuscleMapEvidenceUITests/testRecordedVolumeDrillsIntoOriginalSetsAndPreservesSelection()",
       "action": "A03 common normal muscle map",
       "file": "A03.png",
-      "source_revision": "01285aeaccaa2ecfc6a745df0552a94bc3044f0c",
+      "source_revision": "4e46b7b149dc584fc12e90c27ec368e37e12ba92",
       "capture_kind": "XCTest native PNG",
       "native_dimensions": [
         1320,
         2868
       ],
-      "sha256": "0a53d3761d083854afabbee23b81e7f42cc57d69a8381ba4e4ee7505a91ff80a",
-      "source_json": "../a03-muscle-recovery-volume-2026-12-16/evidence.json",
+      "sha256": "9660256fa4a2ad735cb6cad0f2682769af554873fbd6174b8f8dfef82498c3aa",
+      "source_json": "../a03-muscle-map-refresh-2026-12-17/evidence.json",
       "source_record": "devices.regular.captures.map"
     },
     "A02": {
@@ -2067,14 +2067,14 @@
       "test": "ActivityMuscleMapEvidenceUITests/testRecordedVolumeDrillsIntoOriginalSetsAndPreservesSelection()",
       "action": "A03 common original chest set record",
       "file": "A24.png",
-      "source_revision": "01285aeaccaa2ecfc6a745df0552a94bc3044f0c",
+      "source_revision": "4e46b7b149dc584fc12e90c27ec368e37e12ba92",
       "capture_kind": "XCTest native PNG",
       "native_dimensions": [
         1320,
         2868
       ],
-      "sha256": "67f733aebee5a0d20427fd025166753977d2c1cb16460c44db2c9529c6bf0242",
-      "source_json": "../a03-muscle-recovery-volume-2026-12-16/evidence.json",
+      "sha256": "b8d93c875edac8abde6be8f5135a356d5ee2c08b11fcb6fa323d5e41515caf4d",
+      "source_json": "../a03-muscle-map-refresh-2026-12-17/evidence.json",
       "source_record": "devices.regular.captures.original"
     }
   },

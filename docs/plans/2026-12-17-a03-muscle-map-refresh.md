@@ -1,7 +1,7 @@
 ---
 topic: A03 근육 지도 상세 시각 개편
 date: 2026-12-17
-status: approved
+status: implemented
 confidence: high
 related_solutions: [2026-12-16-a03-muscle-volume-evidence.md, 2026-11-03-muscle-recovery-observed-population-and-compact-scroll.md]
 related_brainstorms: [2026-02-27-muscle-map-detail-view.md]

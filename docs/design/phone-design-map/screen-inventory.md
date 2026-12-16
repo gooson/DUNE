@@ -69,7 +69,7 @@ SwiftUI View와 인라인 프레젠테이션 **138개**를 화면 단위로 대�
 | A20 | 추천 장비 정보 | 추천 운동 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Activity/Components/SuggestedWorkoutSection.swift:601` |
 | A22 | 권장 운동량 범위 | 활동 오늘 운동량 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/DailyWorkoutLoadView.swift:165` |
 | A23 | 운동별 기여 | 활동 오늘 운동량·권장 범위 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/DailyWorkoutLoadView.swift:269` |
-| A24 | 운동 원본 세트 | A03 근육 지도 · 운동별 기록 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/MuscleMap/A03MuscleEvidenceViews.swift:287` |
+| A24 | 운동 원본 세트 | A03 근육 지도 · 운동별 기록 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/MuscleMap/A03MuscleEvidenceViews.swift:422` |
 
 ## 운동 · 계획 · 기록 (33)
 
