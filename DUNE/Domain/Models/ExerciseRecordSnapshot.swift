@@ -16,6 +16,7 @@ struct SetSnapshot: Sendable {
 /// Lightweight snapshot of an exercise/workout record without SwiftData dependency.
 struct ExerciseRecordSnapshot: Sendable {
     let date: Date
+    let sourceID: String?
     let exerciseDefinitionID: String?
     let exerciseName: String?
     let primaryMuscles: [MuscleGroup]
@@ -34,6 +35,7 @@ struct ExerciseRecordSnapshot: Sendable {
 
     init(
         date: Date,
+        sourceID: String? = nil,
         exerciseDefinitionID: String? = nil,
         exerciseName: String? = nil,
         primaryMuscles: [MuscleGroup],
@@ -46,6 +48,7 @@ struct ExerciseRecordSnapshot: Sendable {
         completedSetSnapshots: [SetSnapshot] = []
     ) {
         self.date = date
+        self.sourceID = sourceID
         self.exerciseDefinitionID = exerciseDefinitionID
         self.exerciseName = exerciseName
         self.primaryMuscles = primaryMuscles

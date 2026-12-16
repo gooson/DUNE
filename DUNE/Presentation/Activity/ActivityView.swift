@@ -1234,7 +1234,10 @@ struct ActivityView: View {
     private func activityDetailView(for destination: ActivityDetailDestination) -> some View {
         switch destination {
         case .muscleMap:
-            MuscleMapDetailView(fatigueStates: viewModel.fatigueStates)
+            MuscleMapDetailView(
+                fatigueStates: viewModel.fatigueStates,
+                evidence: viewModel.muscleMapEvidence
+            )
         case .muscleMap3D:
             MuscleMap3DView(fatigueStates: viewModel.fatigueStates, highlightedMuscle: nil)
         case .personalRecords(let preselectedKind):

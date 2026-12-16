@@ -8,6 +8,8 @@ struct MuscleRecoveryMapView: View {
     var isExpanded: Bool = false
     var recoverySummaryStates: [MuscleFatigueState]? = nil
     var modeSelection: Binding<MapMode>? = nil
+    var selectedMuscle: MuscleGroup? = nil
+    var showsUnrecordedSets = false
     let onMuscleSelected: (MuscleGroup) -> Void
 
     // MARK: - Mode
@@ -26,12 +28,10 @@ struct MuscleRecoveryMapView: View {
 
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @State private var fatigueByMuscle: [MuscleGroup: MuscleFatigueState] = [:]
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var mode: MapMode = .recovery
     @State private var showingRecoveryInfoSheet = false
     @State private var showingVolumeInfoSheet = false
-    @State private var recoveredCount = 0
-    @State private var trainedCount = 0
 
     private var selectedMode: MapMode { modeSelection?.wrappedValue ?? mode }
 
@@ -39,16 +39,22 @@ struct MuscleRecoveryMapView: View {
         VStack(spacing: DS.Spacing.md) {
             headerSection
             bodyDiagramSection
+            if selectedMuscle != nil {
+                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                    Text(subtitle)
+                    if selectedMode == .recovery || showsUnrecordedSets {
+                        Label("Gray areas have insufficient records", systemImage: "circle.dotted")
+                    }
+                    if selectedMode == .volume {
+                        Text("Weekly sets are adjusted for supporting muscles.")
+                    }
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
         }
         .animation(.easeInOut(duration: 0.3), value: selectedMode)
-        .onAppear { rebuildFatigueIndex() }
-        .onChange(of: fatigueStates.count) { _, _ in rebuildFatigueIndex() }
-    }
-
-    private func rebuildFatigueIndex() {
-        fatigueByMuscle = Dictionary(uniqueKeysWithValues: fatigueStates.map { ($0.muscle, $0) })
-        recoveredCount = fatigueStates.filter(\.isRecovered).count
-        trainedCount = fatigueStates.filter { $0.weeklyVolume > 0 }.count
     }
 
     // MARK: - Header
@@ -59,10 +65,14 @@ struct MuscleRecoveryMapView: View {
             : AnyLayout(HStackLayout(spacing: DS.Spacing.sm))
         return layout {
             HStack {
-            Text(subtitle)
-                .font(.caption)
-                .foregroundStyle(DS.Color.textSecondary)
-                .contentTransition(.numericText())
+            if let selectedMuscle {
+                musclePicker(selectedMuscle)
+            } else {
+                Text(subtitle)
+                    .font(.caption)
+                    .foregroundStyle(DS.Color.textSecondary)
+                    .contentTransition(.numericText())
+            }
 
             Button {
                 switch selectedMode {
@@ -103,27 +113,63 @@ struct MuscleRecoveryMapView: View {
         case .recovery:
             let states = recoverySummaryStates ?? fatigueStates
             let total = states.count
-            let ready = recoverySummaryStates.map { $0.filter(\.isRecovered).count } ?? recoveredCount
+            let ready = states.filter(\.isRecovered).count
             guard total > 0 else { return String(localized: "Start training to track recovery") }
             if ready == total { return String(localized: "All \(total) muscle groups ready") }
             return String(localized: "\(ready)/\(total) muscle groups ready")
         case .volume:
+            let trainedCount = fatigueStates.filter { $0.weeklyVolume > 0 }.count
             guard trainedCount > 0 else { return String(localized: "Start recording workouts to see volume") }
             return String(localized: "\(trainedCount) muscles trained this week")
         }
+    }
+
+    private func musclePicker(_ selected: MuscleGroup) -> some View {
+        Menu {
+            ForEach(MuscleGroup.allCases) { muscle in
+                Button {
+                    onMuscleSelected(muscle)
+                } label: {
+                    if selected == muscle {
+                        Label(muscle.displayName, systemImage: "checkmark")
+                    } else {
+                        Text(muscle.displayName)
+                    }
+                }
+                .accessibilityIdentifier("a03-muscle-option-\(muscle.rawValue)")
+            }
+        } label: {
+            HStack(spacing: DS.Spacing.xs) {
+                Text(selected.displayName).font(.subheadline.weight(.semibold))
+                Image(systemName: "chevron.down").font(.caption).accessibilityHidden(true)
+            }
+            .frame(minHeight: 44)
+        }
+        .tint(.primary)
+        .accessibilityValue(selected.displayName)
+        .accessibilityIdentifier("a03-muscle-picker")
     }
 
     // MARK: - Body Diagram
 
     private var bodyDiagramSection: some View {
         let maxDiagramWidth: CGFloat = isExpanded ? 220 : 120
+        let byMuscle = Dictionary(fatigueStates.map { ($0.muscle, $0) }, uniquingKeysWith: { _, last in last })
 
         return VStack(spacing: DS.Spacing.sm) {
             HStack(spacing: DS.Spacing.sm) {
-                bodyDiagram(isFront: true)
+                ForEach([true, false], id: \.self) { isFront in
+                    VStack(spacing: DS.Spacing.xs) {
+                        if selectedMuscle != nil {
+                            Text(isFront ? "Front View" : "Back View")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .accessibilityHidden(true)
+                        }
+                        bodyDiagram(isFront: isFront, byMuscle: byMuscle)
+                    }
                     .frame(maxWidth: maxDiagramWidth)
-                bodyDiagram(isFront: false)
-                    .frame(maxWidth: maxDiagramWidth)
+                }
             }
             .frame(maxWidth: .infinity, alignment: .center)
 
@@ -131,7 +177,7 @@ struct MuscleRecoveryMapView: View {
         }
     }
 
-    private func bodyDiagram(isFront: Bool) -> some View {
+    private func bodyDiagram(isFront: Bool, byMuscle: [MuscleGroup: MuscleFatigueState]) -> some View {
         let parts = isFront ? MuscleMapData.svgFrontParts : MuscleMapData.svgBackParts
         let outlineShape = isFront ? MuscleMapData.frontOutlineShape : MuscleMapData.backOutlineShape
         // Original renders at 200x400 (1:2 aspect)
@@ -156,16 +202,20 @@ struct MuscleRecoveryMapView: View {
                     Button {
                         onMuscleSelected(part.muscle)
                     } label: {
-                        let colors = muscleColors(for: part.muscle)
+                        let colors = muscleColors(state: byMuscle[part.muscle])
+                        let isSelected = selectedMuscle == part.muscle
                         part.shape
                             .fill(colors.fill)
                             .overlay {
                                 part.shape
-                                    .stroke(colors.stroke, lineWidth: 0.5)
+                                    .stroke(isSelected ? Color.primary : colors.stroke, lineWidth: isSelected ? 2 : 0.5)
                             }
                             .frame(width: size.width, height: size.height)
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(Text(part.muscle.displayName))
+                    .accessibilityValue(muscleValue(state: byMuscle[part.muscle]))
+                    .accessibilityAddTraits(selectedMuscle == part.muscle ? .isSelected : [])
                     .accessibilityIdentifier(
                         "musclemap-body-\(isFront ? "front" : "back")-\(part.muscle.rawValue)"
                     )
@@ -175,8 +225,12 @@ struct MuscleRecoveryMapView: View {
             .offset(x: centerOffsetX)
         }
         .aspectRatio(aspectRatio, contentMode: .fit)
-        .frame(maxHeight: isExpanded ? 400 : 240)
+        .frame(maxHeight: isExpanded ? expandedDiagramHeight : 240)
         .clipped()
+    }
+
+    private var expandedDiagramHeight: CGFloat {
+        selectedMuscle != nil && sizeClass != .regular ? 328 : 400
     }
 
     // MARK: - Legend
@@ -195,29 +249,31 @@ struct MuscleRecoveryMapView: View {
 
     // MARK: - Colors (mode-dependent)
 
-    private func muscleColors(for muscle: MuscleGroup) -> (fill: Color, stroke: Color) {
+    private func muscleColors(state: MuscleFatigueState?) -> (fill: Color, stroke: Color) {
         switch selectedMode {
         case .recovery:
-            return (recoveryColor(for: muscle), recoveryStrokeColor(for: muscle))
+            let level = state?.fatigueLevel ?? .noData
+            return (level.color(for: colorScheme), level.strokeColor(for: colorScheme))
         case .volume:
-            let intensity = VolumeIntensity.from(sets: fatigueByMuscle[muscle]?.weeklyVolume ?? 0)
+            let sets = state?.weeklyVolume ?? 0
+            if showsUnrecordedSets && sets == 0 {
+                return (FatigueLevel.noData.color(for: colorScheme), FatigueLevel.noData.strokeColor(for: colorScheme))
+            }
+            let intensity = VolumeIntensity.from(sets: sets)
             return (intensity.color, intensity.strokeColor)
         }
     }
 
-    // Recovery colors (existing logic)
-
-    private func recoveryColor(for muscle: MuscleGroup) -> Color {
-        guard let state = fatigueByMuscle[muscle] else {
-            return FatigueLevel.noData.color(for: colorScheme)
+    private func muscleValue(state: MuscleFatigueState?) -> String {
+        switch selectedMode {
+        case .recovery:
+            (state?.fatigueLevel ?? .noData).displayName
+        case .volume:
+            if showsUnrecordedSets && (state?.weeklyVolume ?? 0) == 0 {
+                String(localized: "No Data")
+            } else {
+                String(localized: "\(state?.weeklyVolume ?? 0) sets")
+            }
         }
-        return state.fatigueLevel.color(for: colorScheme)
-    }
-
-    private func recoveryStrokeColor(for muscle: MuscleGroup) -> Color {
-        guard let state = fatigueByMuscle[muscle] else {
-            return FatigueLevel.noData.strokeColor(for: colorScheme)
-        }
-        return state.fatigueLevel.strokeColor(for: colorScheme)
     }
 }

@@ -1127,21 +1127,18 @@
     "A03": {
       "row_id": "A03",
       "evidence": "activity-musclemap-detail-screen",
-      "test": "DUNEUITests/ActivityMuscleMapRegressionTests/testMuscleMapDetailKeeps2DSelectionWith3DEntryDisabled",
-      "action": "DUNE_VISUAL_AUDIT_READY A03 default map with disabled 3D entry [DUNEUITests/ActivityMuscleMapRegressionTests.swift:67] DEADLINE=1793642335.688987",
-      "timestamp": 1793642306.4290972,
-      "timestamp_kind": "host-file-mtime",
-      "capture_kind": "paired-host active display",
-      "image": "002-2007x2853.png",
-      "screen": "DUNE_VISUAL_AUDIT_READY A03 default map with disabled 3D entry [DUNEUITests/ActivityMuscleMapRegressionTests.swift:67] DEADLINE=1793642335.688987",
+      "test": "ActivityMuscleMapEvidenceUITests/testRecordedVolumeDrillsIntoOriginalSetsAndPreservesSelection",
+      "action": "A03 common normal muscle map",
       "file": "A03.png",
-      "source_revision": "fef79bbf61eeb3e49c6dcf512c91c6647d1619a2",
-      "source_worktree_dirty": false,
-      "device_udid": "526C873B-9361-459E-86EF-8A986F409F88",
-      "sha256": "90215091e79090b76968b5f95edc211fc7a3e0040f4ae74104fff20a593ed4a2",
-      "source_json": "../../../full-redesign-map/review/a03-muscle-recovery-map-native-2026-11-03/evidence.json",
-      "source_record": "records.duo-open.after",
-      "capture_scope": "A03 2D map; selected/calculation and Back supplemental"
+      "source_revision": "01285aeaccaa2ecfc6a745df0552a94bc3044f0c",
+      "capture_kind": "guest PNG at XCTest viewport checkpoint",
+      "native_dimensions": [
+        2853,
+        2007
+      ],
+      "sha256": "266429ea5f58aff48e8d37ab265aff7918617cdda06d9b7bb8e3ca3b56468466",
+      "source_json": "../a03-muscle-recovery-volume-2026-12-16/evidence.json",
+      "source_record": "devices.duo-open.captures.map"
     },
     "A02": {
       "row_id": "A02",
@@ -1866,6 +1863,22 @@
       "timestamp_kind": "checkpoint-ready",
       "active_display_id": 3,
       "host_checkpoint": 7
+    },
+    "A24": {
+      "row_id": "A24",
+      "evidence": "a03-set-record",
+      "test": "ActivityMuscleMapEvidenceUITests/testRecordedVolumeDrillsIntoOriginalSetsAndPreservesSelection",
+      "action": "A03 common original chest set record",
+      "file": "A24.png",
+      "source_revision": "01285aeaccaa2ecfc6a745df0552a94bc3044f0c",
+      "capture_kind": "guest PNG at XCTest viewport checkpoint",
+      "native_dimensions": [
+        2853,
+        2007
+      ],
+      "sha256": "9e990680134fa520080761a2dd77faefaf6b514a394413ff827eecd0cbacf34c",
+      "source_json": "../a03-muscle-recovery-volume-2026-12-16/evidence.json",
+      "source_record": "devices.duo-open.captures.original"
     }
   },
   "unmatched": [],

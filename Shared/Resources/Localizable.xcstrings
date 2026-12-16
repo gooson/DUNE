@@ -431,6 +431,23 @@
         }
       }
     },
+    "%@ · Recovery Estimate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@・回復の推定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · 회복 추정"
+          }
+        }
+      }
+    },
     "%@ (%@)" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -512,6 +529,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ %@"
+          }
+        }
+      }
+    },
+    "%@ × %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ × %lld回"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ × %lld회"
           }
         }
       }
@@ -3376,6 +3410,23 @@
         }
       }
     },
+    "%lld sets completed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完了 %lldセット"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완료 %lld세트"
+          }
+        }
+      }
+    },
     "%lld sets have no primary muscle data and are excluded from these percentages." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3663,6 +3714,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld°C — 러닝이나 산책에 완벽한 조건입니다."
+          }
+        }
+      }
+    },
+    "%lldd" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld일"
           }
         }
       }
@@ -4033,6 +4101,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "약%lld분"
+          }
+        }
+      }
+    },
+    "0 completed sets" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完了 0セット"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완료 0세트"
           }
         }
       }
@@ -10319,6 +10404,23 @@
         }
       }
     },
+    "Back View" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "背面"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "뒷면"
+          }
+        }
+      }
+    },
     "Back-supported squat machine. Targets quadriceps" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -12301,6 +12403,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "맨몸 스쿼트"
+          }
+        }
+      }
+    },
+    "Bodyweight Workout" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自重トレーニング"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "맨몸 운동"
           }
         }
       }
@@ -17502,6 +17621,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "완료한 근력 세트"
+          }
+        }
+      }
+    },
+    "Completed warmups are included." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完了したウォームアップも含みます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완료한 워밍업도 포함해요."
+          }
+        }
+      }
+    },
+    "Completed warmups count. The same workout can appear under more than one muscle." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完了したウォームアップも含みます。同じ運動が複数の筋群に表示されることがあります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완료한 워밍업도 포함해요. 여러 부위에서 같은 운동이 보일 수 있어요."
           }
         }
       }
@@ -23055,6 +23208,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "DUNE 운동표"
+          }
+        }
+      }
+    },
+    "DUNE Workout Record" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DUNEの運動記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DUNE 운동 기록"
           }
         }
       }
@@ -30165,6 +30335,23 @@
         }
       }
     },
+    "Gray areas have insufficient records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "灰色は記録が不足している部位です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "회색은 기록 부족을 뜻해요."
+          }
+        }
+      }
+    },
     "Gray muscles have not been trained this week" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -34740,6 +34927,23 @@
         }
       }
     },
+    "Incomplete" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未完了"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "미완료"
+          }
+        }
+      }
+    },
     "Increase %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -36440,6 +36644,23 @@
     "L" : {
       "extractionState" : "manual"
     },
+    "L%lld / L10" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L%lld / L10"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L%lld / L10"
+          }
+        }
+      }
+    },
     "Lacrosse" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -37273,6 +37494,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "지난 주"
+          }
+        }
+      }
+    },
+    "Last workout %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最後の運動 %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 운동 %@"
           }
         }
       }
@@ -46479,6 +46717,23 @@
         }
       }
     },
+    "Not enough recent records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近の記録が不足"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 기록 부족"
+          }
+        }
+      }
+    },
     "Not Enough Sleep Records" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -48835,6 +49090,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "원래 계획"
+          }
+        }
+      }
+    },
+    "Original Sets" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "元のセット記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원본 세트"
+          }
+        }
+      }
+    },
+    "Original sets unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "元のセット記録なし"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원본 세트 없음"
           }
         }
       }
@@ -52294,6 +52583,23 @@
         }
       }
     },
+    "Primary Muscle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主働筋"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "주동근"
+          }
+        }
+      }
+    },
     "Primary muscles" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -52370,6 +52676,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "주동근은 동작의 주요 타겟이에요. 보조근은 함께 활성화되어 보조해요."
+          }
+        }
+      }
+    },
+    "Primary muscles: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主働筋 %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "주동근 %@"
           }
         }
       }
@@ -54079,6 +54402,23 @@
         }
       }
     },
+    "Recent workout load and elapsed time inform this estimate. Supporting muscles contribute %@ of the workout load." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近の運動負荷と経過時間を反映します。補助筋には運動負荷の%@を反映します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 운동 부하와 경과 시간을 반영해요. 보조근에는 운동 부하의 %@를 반영해요."
+          }
+        }
+      }
+    },
     "Recent Workouts" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -54941,6 +55281,23 @@
         }
       }
     },
+    "Recorded Training Volume" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録されたトレーニング量"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "실제 훈련 볼륨"
+          }
+        }
+      }
+    },
     "Recorded Value" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -55375,6 +55732,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "회복 저하 — RHR이 기준선보다 높아요"
+          }
+        }
+      }
+    },
+    "Recovery Evidence" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推定の根拠"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추정 근거"
           }
         }
       }
@@ -56429,6 +56803,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "횟수"
+          }
+        }
+      }
+    },
+    "Reps by Day" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日別の回数"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일별 반복 횟수"
           }
         }
       }
@@ -61702,6 +62093,23 @@
         }
       }
     },
+    "Sets without a recorded weight or rep count are excluded from the weight total." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重量と回数の両方が記録されたセットを重量合計に含めます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "중량과 반복 횟수가 모두 기록된 세트만 중량 합계에 포함해요."
+          }
+        }
+      }
+    },
     "Settings" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -65315,6 +65723,57 @@
         }
       }
     },
+    "Some workout records could not be read." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一部の運動記録を確認できません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일부 운동 기록을 확인할 수 없어요."
+          }
+        }
+      }
+    },
+    "Some workouts have no muscle group and are excluded from this total." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "筋群が設定されていない運動は部位別の合計から除外します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "근육이 지정되지 않은 운동은 부위별 합계에서 제외해요."
+          }
+        }
+      }
+    },
+    "Some workouts have no original sets." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一部の運動に元のセット記録がありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일부 운동에는 원본 세트가 없어요."
+          }
+        }
+      }
+    },
     "Something Went Wrong" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -68276,6 +68735,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "딥스 지지대. 가슴과 삼두근 타겟"
+          }
+        }
+      }
+    },
+    "Supporting Muscle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "補助筋"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보조근"
+          }
+        }
+      }
+    },
+    "Supporting muscles: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "補助筋 %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보조근 %@"
           }
         }
       }
@@ -73557,6 +74050,23 @@
         }
       }
     },
+    "Training Volume by Day" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日別トレーニング量"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일별 훈련 볼륨"
+          }
+        }
+      }
+    },
     "Training volume declining" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -78360,6 +78870,23 @@
         }
       }
     },
+    "Weekly sets are adjusted for supporting muscles." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "週間セット数には補助筋への換算が含まれます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "주간 세트 수는 보조근 반영 기준으로 환산한 값이에요."
+          }
+        }
+      }
+    },
     "Weekly Sleep Deficit" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -78624,6 +79151,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "무게는 0~%lld%@ 사이여야 합니다"
+          }
+        }
+      }
+    },
+    "Weight not recorded" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重量の記録なし"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "중량 미기록"
           }
         }
       }
@@ -80413,6 +80957,23 @@
         }
       }
     },
+    "Workout Record" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "運動記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 기록"
+          }
+        }
+      }
+    },
     "Workout records" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -80449,6 +81010,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동 기록"
+          }
+        }
+      }
+    },
+    "Workout records could not be fully read." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべての運動記録を確認できません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 기록을 모두 확인할 수 없어요."
           }
         }
       }
@@ -81022,6 +81600,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld분 이내 운동"
+          }
+        }
+      }
+    },
+    "Workouts Without a Muscle Group" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "筋群が未設定の運動"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "근육 미지정 운동"
           }
         }
       }

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-16",
   "app_contract": "app-contract.md",
   "themes": [
     {
@@ -351,6 +351,18 @@
       "implementation": {
         "layout": "../layout-map/activity-muscle-map-detail-a03.html",
         "status": "native-source-prepared-runtime-validation-pending"
+      }
+    },
+    {
+      "id": "muscle-recovery-volume-a03",
+      "name": "A03 · 근육 회복과 실제 훈련 볼륨",
+      "title": "Muscle Map · Workout Set Evidence",
+      "file": "dune-muscle-recovery-volume-a03.html",
+      "detail": "승인된 iPhone 조작 시안. 앞뒤 지도, 회복 추정 근거, 7·14·28일 볼륨, 원본 세트와 복귀를 합성 기록으로 연결한다.",
+      "implementation": {
+        "layout": "../layout-map/activity-muscle-map-detail-a03.html",
+        "status": "native-verified",
+        "actual": "../phone-design-map/actual/a03-muscle-recovery-volume-2026-12-16/index.html"
       }
     },
     {

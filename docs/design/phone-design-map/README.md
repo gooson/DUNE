@@ -225,6 +225,10 @@ python3 docs/design/phone-design-map/refresh-actual-screen.py watch S16 <Watch-U
 
 완료 전에 새 PNG의 화면 내용과 글자 크기·잘림·겹침을 확인하고, 수정된 화면 ID의 캡처 시간이 이전보다 새로운지 확인한다. 화면 수가 바뀌면 이 문서의 기기별 개수도 고친다. 테스트 통과만으로 화면 갱신을 완료했다고 보지 않는다. 해당 상태를 열 수 없거나 시뮬레이터가 막히면 기존 이미지를 새 구현의 증거로 제시하지 않고 미갱신 화면 ID와 기기, 원인, 재개 조건을 작업 결과에 남긴다. 다른 화면까지 일괄 재캡처하지 않는다.
 
+### A03 근육 지도 상세
+
+2026-12-16 [A03 근육 지도와 운동 원본 세트](actual/a03-muscle-recovery-volume-2026-12-16/index.html)에서 iPhone, iPad와 Duo 접힘·펼침의 근육 선택, 14일 볼륨, 원본 세트 및 돌아가기를 확인했다. 일반 iPhone의 중량 미기록과 원본 세트 없음 상태, 기기별 캡처 출처를 함께 남겼다.
+
 ## 수집과 대조
 
 1. `python3 docs/design/phone-design-map/build-phone-design-maps.py`로 SwiftUI 화면 타입과 프레젠테이션 대상을 대조하고 인벤토리를 갱신한다. 이 스크립트는 더 이상 도식 화면을 생성하지 않는다.
