@@ -10,16 +10,11 @@ struct MuscleMapDetailView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var viewModel = MuscleMapDetailViewModel()
-    @State private var showing3DMap = false
-    @State private var selected3DMuscle: MuscleGroup?
     @State private var mapMode: MuscleRecoveryMapView.MapMode = .recovery
     @State private var volumeDays = 14
     @State private var showsRecoveryEvidence = false
     @State private var showsAllAnalysis = false
     @State private var originalWorkout: MuscleMapEvidence.Record?
-
-    // Temporary A04 availability gate; retain the 3D destination for a later release.
-    private let is3DMuscleMapEntryAvailable = false
 
     init(
         fatigueStates: [MuscleFatigueState],
@@ -38,12 +33,6 @@ struct MuscleMapDetailView: View {
         .background { DetailWaveBackground() }
         .englishNavigationTitle("Muscle Map")
         .navigationBarTitleDisplayMode(.inline)
-        .navigationDestination(isPresented: $showing3DMap) {
-            MuscleMap3DView(
-                fatigueStates: fatigueStates,
-                highlightedMuscle: selected3DMuscle
-            )
-        }
         .navigationDestination(isPresented: Binding(
             get: { originalWorkout != nil },
             set: { if !$0 { originalWorkout = nil } }
@@ -94,15 +83,6 @@ struct MuscleMapDetailView: View {
                     StandardCard(padding: DS.Spacing.md) { mapView }
                 }
             }
-
-            Button {
-                showing3DMap = true
-            } label: {
-                Label("3D Muscle Map", systemImage: "cube")
-            }
-            .buttonStyle(.bordered)
-            .disabled(!is3DMuscleMapEntryAvailable)
-            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(DS.Spacing.lg)
         .frame(maxWidth: 680)
@@ -123,8 +103,6 @@ struct MuscleMapDetailView: View {
                     let clearsSelection = evidence == nil && viewModel.selectedMuscle == muscle
                     viewModel.selectedMuscle = clearsSelection ? nil : muscle
                 }
-                selected3DMuscle = muscle
-                if is3DMuscleMapEntryAvailable && sizeClass != .regular { showing3DMap = true }
             }
         )
     }

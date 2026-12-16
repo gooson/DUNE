@@ -248,7 +248,7 @@ final class ActivityMuscleMapRegressionTests: ActivityExerciseSeededUITestBaseCa
         VisualAudit.capture("A03 regular full-body first viewport")
     }
 
-    func testMuscleMapDetailKeeps2DSelectionWith3DEntryDisabled() throws {
+    func testMuscleMapDetailKeeps2DSelectionWithout3DEntry() throws {
         var configuration = launchConfiguration
         configuration.additionalArguments += ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
         launchApp(with: configuration)
@@ -256,10 +256,7 @@ final class ActivityMuscleMapRegressionTests: ActivityExerciseSeededUITestBaseCa
 
         let entryLabels = ["3D Muscle Map", "3D 근육맵", "3Dマッスルマップ"]
         let open3D = app.buttons.matching(NSPredicate(format: "label IN %@", entryLabels)).firstMatch
-        XCTAssertTrue(open3D.waitForExistence(timeout: 5), "The original 3D entry should remain visible")
-        XCTAssertFalse(open3D.isEnabled, "A04 should disable the original 3D entry")
-        addScreenshotAttachment(named: "A03 default map with disabled 3D entry")
-        VisualAudit.capture("A03 default map with disabled 3D entry")
+        XCTAssertFalse(open3D.exists, "The 2D map should hide the retired 3D entry")
 
         tapFrontChestMuscle()
 
@@ -268,23 +265,7 @@ final class ActivityMuscleMapRegressionTests: ActivityExerciseSeededUITestBaseCa
         let screen3D = app.descendants(matching: .any)[AXID.activityMuscleMap3DScreen].firstMatch
         XCTAssertTrue(detailScreen.exists, "Muscle selection should remain on the 2D detail screen")
         XCTAssertFalse(screen3D.exists, "Muscle selection should not open the 3D viewer")
-        let primaryScroll = app.scrollViews.firstMatch
-        let visibleMap = primaryScroll.frame.intersection(app.windows.firstMatch.frame)
-        for _ in 0..<8 {
-            let entryFrame = open3D.frame
-            if visibleMap.contains(entryFrame) { break }
-            // A single compact scroll also contains the summary. Reveal the entry in either
-            // direction with a short drag so a long swipe cannot repeatedly overshoot it.
-            let start = primaryScroll.coordinate(withNormalizedOffset: CGVector(dx: 0.4, dy: 0.5))
-            let end = primaryScroll.coordinate(withNormalizedOffset: CGVector(
-                dx: 0.4, dy: entryFrame.minY < visibleMap.minY ? 0.7 : 0.3
-            ))
-            start.press(forDuration: 0.1, thenDragTo: end)
-        }
-        XCTAssertTrue(visibleMap.contains(open3D.frame), "The disabled 3D entry should remain visible on the map")
-        XCTAssertFalse(open3D.isEnabled, "Selecting a 2D muscle should not enable the 3D entry")
-        addScreenshotAttachment(named: "A03 2D muscle selection and disabled 3D entry")
-        VisualAudit.capture("A03 2D muscle selection and disabled 3D entry")
+        XCTAssertFalse(open3D.exists, "Selecting a muscle should keep the 3D entry hidden")
 
         openMuscleAnalysis()
         XCTAssertTrue(inlineDetail.waitForExistence(timeout: 5), "Selected muscle detail should appear inline")
@@ -528,12 +509,8 @@ final class ActivityMuscleMapRegressionTests: ActivityExerciseSeededUITestBaseCa
 
         let entryLabels = ["3D Muscle Map", "3D 근육맵", "3Dマッスルマップ"]
         let open3D = app.buttons.matching(NSPredicate(format: "label IN %@", entryLabels)).firstMatch
-        guard open3D.waitForExistence(timeout: 5) else {
-            XCTFail("The original 3D entry should exist")
-            return
-        }
-        if !open3D.isEnabled {
-            throw XCTSkip("The original 3D entry is disabled for A04")
+        guard open3D.exists, open3D.isEnabled else {
+            throw XCTSkip("The 3D viewer has no public entry from the 2D map")
         }
 
         tapFrontChestMuscle()

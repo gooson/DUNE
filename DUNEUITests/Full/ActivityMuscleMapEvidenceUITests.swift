@@ -192,6 +192,8 @@ final class ActivityMuscleMapEvidenceUITests: SeededUITestBaseCase {
 
     func testKoreanLargeTextKeepsVolumeAndControlsReachable() {
         launchKoreanDark(largeText: true)
+        let retiredEntry = app.buttons["3D 근육맵"].firstMatch
+        XCTAssertFalse(retiredEntry.exists)
         let period = app.buttons["a03-volume-period-14"].firstMatch
         XCTAssertTrue(period.waitForExistence(timeout: 10) && period.isSelected)
         reveal(period)
