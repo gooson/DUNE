@@ -538,6 +538,7 @@ struct DUNEApp: App {
                 await refreshAppRuntimeIfNeeded()
                 await refreshLimitedReadAccessIfNeeded()
                 await requestDeferredNotificationAuthorizationIfNeeded()
+                await recheckNightlyHRVIfReady()
             }
         }
         .onReceive(NotificationCenter.default.mainThreadPublisher(for: NSUbiquitousKeyValueStore.didChangeExternallyNotification)) { notification in
@@ -850,6 +851,7 @@ struct DUNEApp: App {
         }
         if hasRequestedHealthKitAuthorization {
             appRuntime.observerManager?.startObserving()
+            Task { await recheckNightlyHRVIfReady() }
         }
         appRuntime.scoreRefreshService.startListening(to: appRuntime.refreshCoordinator)
         Task {
@@ -860,6 +862,13 @@ struct DUNEApp: App {
         }
         scheduleWorkoutTitleBackfill()
         backfillHealthKitWorkoutIDs()
+    }
+
+    @MainActor
+    private func recheckNightlyHRVIfReady() async {
+        guard !Self.shouldBypassLaunchExperienceForTests, hasRequestedHealthKitAuthorization,
+              isLaunchExperienceReady, scenePhase == .active else { return }
+        await appRuntime?.observerManager?.recheckNightlyHRV()
     }
 
     @MainActor

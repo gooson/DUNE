@@ -107,6 +107,30 @@ struct NightlyHRVAlertTests {
         #expect(result.alertValue == nil)
     }
 
+    @Test("A partial recovery on the latest night cannot prematurely end a persisted decline")
+    func sameDayRecoveryCorrection() throws {
+        let name = "hrv-recovery-\(UUID())"
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        let store = fixture.store(defaults)
+        let baseline = fixture.baseline() + [fixture.night(-1, 37), fixture.night(0, 37)]
+        #expect(store.claimNightlyHRVAlert(nights: baseline, now: fixture.day(0)) == 37)
+        let partialRecovery = baseline + [fixture.night(6, 50), fixture.night(7, 50)]
+        #expect(store.claimNightlyHRVAlert(nights: partialRecovery, now: fixture.day(7)) == nil)
+        let corrected = baseline + [fixture.night(6, 50), fixture.night(7, 37), fixture.night(8, 37)]
+        #expect(fixture.store(defaults).claimNightlyHRVAlert(nights: corrected, now: fixture.day(8)) == nil)
+    }
+
+    @Test("Baseline snapshots are reused only when both streams and the authorized window match", arguments: [true, false], [true, false])
+    func baselineCacheInvalidation(sleepChanged: Bool, hrvChanged: Bool) {
+        let window = NightlyHRVQueryService.HistoryWindow(sleepStart: fixture.day(-30), hrvStart: fixture.day(-30), end: fixture.day(-2))
+        let snapshot = NightlyHRVQueryService.BaselineSnapshot(window: window, sleepCursor: Data(), hrvCursor: Data(), nights: fixture.baseline())
+        let result = snapshot.reusableNights(in: window, sleepChanged: sleepChanged, hrvChanged: hrvChanged)
+        #expect((result == nil) == (sleepChanged || hrvChanged))
+        let restricted = NightlyHRVQueryService.HistoryWindow(sleepStart: fixture.day(-29), hrvStart: fixture.day(-30), end: fixture.day(-2))
+        #expect(snapshot.reusableNights(in: restricted, sleepChanged: false, hrvChanged: false) == nil)
+    }
+
     @Test("A recovered episode can notify again at exactly 168 elapsed hours", arguments: [-1.0, 0.0])
     func elapsedCooldown(secondOffset: TimeInterval) throws {
         let name = "hrv-interval-\(UUID())"
@@ -158,6 +182,32 @@ struct NightlyHRVAlertTests {
         #expect(result.count == 2)
         #expect(result.first { $0.stream == fixture.stream }?.value == 50)
         #expect(result.first { $0.stream == fixture.otherStream }?.value == 80)
+    }
+
+    @Test("A partial low night waits for the sleep session gap before using its median")
+    func unsettledNightCanReceiveNormalSamples() throws {
+        let day = fixture.day(0)
+        func time(_ minutes: Double) -> Date { day.addingTimeInterval(minutes * 60) }
+        func sleep(endingAt end: Double) -> VitalSourceDay {
+            let record = VitalSourceRecord(source: "watch", device: nil, value: end + 120,
+                                           start: time(-120), end: time(end), receivedAt: nil)
+            return VitalSourceDay(day: day, value: end + 120, measuredAt: time(end), adopted: [record], overlaps: [])
+        }
+        let firstBatch = time(370).addingTimeInterval(-DetectNapsUseCase.sleepSessionGap)
+        #expect(NightlyHRVQueryService.sleepIntervals(for: sleep(endingAt: 360), through: firstBatch, calendar: fixture.calendar) == nil)
+
+        let settledBatch = time(520).addingTimeInterval(-DetectNapsUseCase.sleepSessionGap)
+        let night = try #require(NightlyHRVQueryService.sleepIntervals(
+            for: sleep(endingAt: 480), through: settledBatch, calendar: fixture.calendar
+        ))
+        let samples = [(330.0, 35.0), (395, 54), (420, 55)].map { minute, value in
+            NightlyHRVQueryService.Sample(start: time(minute), end: time(minute + 1), value: value, stream: fixture.stream)
+        }
+        let measurements = NightlyHRVQueryService.nightlyMedians(sleep: [night], samples: samples)
+        #expect(measurements.first?.value == 54)
+        let evaluation = Policy.evaluate(nights: fixture.baseline() + [fixture.night(-1, 38)] + measurements,
+                                        activeEpisode: nil, today: day, calendar: fixture.calendar)
+        #expect(evaluation?.alertValue == nil)
     }
 }
 

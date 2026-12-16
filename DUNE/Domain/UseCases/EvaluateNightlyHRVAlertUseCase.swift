@@ -60,16 +60,18 @@ enum EvaluateNightlyHRVAlertUseCase {
 
         var recoveredOn: Date?
         if let activeEpisode {
+            // The current night can still change as Watch records arrive in batches.
+            let previousNights = days.dropFirst()
             let activeValues = byStream[activeEpisode.stream] ?? [:]
             recoveredOn = recoveryDay(
-                after: activeEpisode.beganOn, in: days, values: activeValues, lowerBound: activeEpisode.lowerBound
+                after: activeEpisode.beganOn, in: previousNights, values: activeValues, lowerBound: activeEpisode.lowerBound
             )
             // A replacement device must establish its own baseline and show recovery
             // before it can report a new episode. Missing nights do not end one.
             if recoveredOn == nil, let selected,
                !days.prefix(3).contains(where: { activeValues[$0] != nil }) {
                 recoveredOn = recoveryDay(
-                    after: activeEpisode.beganOn, in: days, values: selected.values, lowerBound: selected.lowerBound
+                    after: activeEpisode.beganOn, in: previousNights, values: selected.values, lowerBound: selected.lowerBound
                 )
             }
             if recoveredOn == nil {
@@ -94,7 +96,7 @@ enum EvaluateNightlyHRVAlertUseCase {
     }
 
     private static func recoveryDay(
-        after beganOn: Date, in days: [Date], values: [Date: Double], lowerBound: Double
+        after beganOn: Date, in days: ArraySlice<Date>, values: [Date: Double], lowerBound: Double
     ) -> Date? {
         zip(days, days.dropFirst()).first { recent, earlier in
             guard earlier > beganOn, let first = values[earlier], let second = values[recent] else { return false }

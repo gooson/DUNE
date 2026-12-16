@@ -5,7 +5,7 @@ protocol NightlyHRVQuerying: Sendable {
     func fetchNights(through now: Date, calendar: Calendar) async throws -> [EvaluateNightlyHRVAlertUseCase.Night]
 }
 
-struct NightlyHRVQueryService: NightlyHRVQuerying {
+actor NightlyHRVQueryService: NightlyHRVQuerying {
     struct Sample: Sendable {
         let start: Date
         let end: Date
@@ -13,32 +13,90 @@ struct NightlyHRVQueryService: NightlyHRVQuerying {
         let stream: EvaluateNightlyHRVAlertUseCase.Stream
     }
 
-    let manager: HealthKitManager
+    private let manager: HealthKitManager
+    private var history: BaselineSnapshot?
+
+    struct HistoryWindow: Equatable {
+        let sleepStart: Date
+        let hrvStart: Date
+        let end: Date
+    }
+
+    struct BaselineSnapshot {
+        let window: HistoryWindow
+        let sleepCursor: Data
+        let hrvCursor: Data
+        let nights: [EvaluateNightlyHRVAlertUseCase.Night]
+
+        func reusableNights(in window: HistoryWindow, sleepChanged: Bool, hrvChanged: Bool) -> [EvaluateNightlyHRVAlertUseCase.Night]? {
+            self.window == window && !sleepChanged && !hrvChanged ? nights : nil
+        }
+    }
+
+    init(manager: HealthKitManager) {
+        self.manager = manager
+    }
 
     func fetchNights(through now: Date, calendar: Calendar) async throws -> [EvaluateNightlyHRVAlertUseCase.Night] {
         guard manager.isAvailable else { return [] }
         let today = calendar.startOfDay(for: now)
-        guard let firstDay = calendar.date(byAdding: .day, value: 1 - EvaluateNightlyHRVAlertUseCase.historyDays, to: today) else {
+        guard let firstDay = calendar.date(byAdding: .day, value: 1 - EvaluateNightlyHRVAlertUseCase.historyDays, to: today),
+              let recentStart = calendar.date(byAdding: .day, value: -2, to: today) else {
             return []
         }
         let sleep = SleepQueryService(manager: manager)
-        // Avoid looking up a month of history on each HRV update before the latest
-        // sleep record has arrived. Either HealthKit observer can wake this path.
-        let currentSleep = try await sleep.fetchVitalSourceDays(start: today, end: now, calendar: calendar)
-        let currentNights = currentSleep.compactMap { Self.sleepIntervals(for: $0, through: now, calendar: calendar) }
-        guard let current = currentNights.first,
-              let firstInterval = current.intervals.first, let lastInterval = current.intervals.last else { return [] }
-        let recentSamples = try await fetchSamples(from: firstInterval.start, to: lastInterval.end)
-        let latest = Self.nightlyMedians(sleep: [current], samples: recentSamples)
-        guard !latest.isEmpty else { return [] }
+        // The decision window is read again on every observer update so a partial
+        // sync cannot hide a later HRV or sleep correction.
+        let recentSleep = try await sleep.fetchVitalSourceDays(start: recentStart, end: now, calendar: calendar)
+        let recent = recentSleep.compactMap { day in
+            // Do not finish a night inside the same gap that joins two sleep segments.
+            let cutoff = day.day == today ? now.addingTimeInterval(-DetectNapsUseCase.sleepSessionGap) : now
+            return Self.sleepIntervals(for: day, through: cutoff, calendar: calendar)
+        }
+        guard recent.last?.day == today else { return [] }
+        let latest = try await medians(in: recent)
+        guard latest.contains(where: { $0.day == today }) else { return [] }
 
-        let historySleep = try await sleep.fetchVitalSourceDays(start: firstDay, end: today, calendar: calendar)
-        // Yesterday's wake day can extend past noon, but never into today's night.
-        let history = historySleep.compactMap { Self.sleepIntervals(for: $0, through: today, calendar: calendar) }
-        guard let start = history.first?.intervals.first?.start,
-              let end = history.last?.intervals.last?.end else { return latest }
-        let historicalSamples = try await fetchSamples(from: start, to: end)
-        return Self.nightlyMedians(sleep: history, samples: historicalSamples) + latest
+        let baseline = try await baselineNights(sleep: sleep, start: firstDay, end: recentStart, calendar: calendar)
+        return baseline + latest
+    }
+
+    private func baselineNights(
+        sleep: SleepQueryService, start: Date, end: Date, calendar: Calendar
+    ) async throws -> [EvaluateNightlyHRVAlertUseCase.Night] {
+        let sleepType = HKCategoryType(.sleepAnalysis)
+        let hrvType = HKQuantityType(.heartRateVariabilitySDNN)
+        let contextDay = calendar.date(byAdding: .day, value: -1, to: start) ?? start
+        guard let contextStart = SleepQueryService.sleepQueryWindow(for: contextDay, calendar: calendar)?.start else { return [] }
+        let sleepStart = await manager.limitedReadStartDate(for: sleepType) ?? contextStart
+        let hrvStart = await manager.pointSampleQueryStart(for: hrvType, intendedStart: contextStart)
+        let window = HistoryWindow(sleepStart: max(sleepStart, contextStart), hrvStart: hrvStart, end: end)
+        guard window.sleepStart < end, window.hrvStart < end else {
+            history = nil
+            return []
+        }
+        let previous = history.flatMap { $0.window == window ? $0 : nil }
+        let sleepDates = HKQuery.predicateForSamples(withStart: window.sleepStart, end: end, options: [])
+        let hrvDates = HKQuery.predicateForSamples(withStart: window.hrvStart, end: end, options: [.strictStartDate, .strictEndDate])
+        async let sleepUpdate = manager.historyChanges(matching: .categorySample(type: sleepType, predicate: sleepDates), after: previous?.sleepCursor)
+        async let hrvUpdate = manager.historyChanges(matching: .quantitySample(type: hrvType, predicate: hrvDates), after: previous?.hrvCursor)
+        let (sleepChanges, hrvChanges) = try await (sleepUpdate, hrvUpdate)
+
+        let nights: [EvaluateNightlyHRVAlertUseCase.Night]
+        if let unchanged = previous?.reusableNights(in: window, sleepChanged: sleepChanges.changed, hrvChanged: hrvChanges.changed) {
+            nights = unchanged
+        } else {
+            let days = try await sleep.fetchVitalSourceDays(start: start, end: end, calendar: calendar)
+            nights = try await medians(in: days.compactMap { Self.sleepIntervals(for: $0, through: end, calendar: calendar) })
+        }
+        history = BaselineSnapshot(window: window, sleepCursor: sleepChanges.cursor, hrvCursor: hrvChanges.cursor, nights: nights)
+        return nights
+    }
+
+    private func medians(in sleep: [SleepIntervals]) async throws -> [EvaluateNightlyHRVAlertUseCase.Night] {
+        guard let start = sleep.first?.intervals.first?.start,
+              let end = sleep.last?.intervals.last?.end else { return [] }
+        return Self.nightlyMedians(sleep: sleep, samples: try await fetchSamples(from: start, to: end))
     }
 
     private func fetchSamples(from start: Date, to end: Date) async throws -> [Sample] {
@@ -132,7 +190,7 @@ actor NightlyHRVNotificationResolver {
     }
 
     func evaluate(now: Date) async {
-        guard settings.isEnabled(for: .hrvAnomaly), !throttle.hasEvaluatedNightlyHRV(now: now) else { return }
+        guard settings.isEnabled(for: .hrvAnomaly), !throttle.hasClaimedNightlyHRVEpisode(now: now) else { return }
         if evaluating {
             pendingUpdate = max(now, pendingUpdate ?? now)
             return
@@ -148,7 +206,7 @@ actor NightlyHRVNotificationResolver {
     }
 
     private func evaluateOnce(now: Date) async {
-        guard !throttle.hasEvaluatedNightlyHRV(now: now), await delivery.isAuthorized() else { return }
+        guard !throttle.hasClaimedNightlyHRVEpisode(now: now), await delivery.isAuthorized() else { return }
         do {
             let nights = try await query.fetchNights(through: now, calendar: throttle.calendar)
             guard settings.isEnabled(for: .hrvAnomaly),

@@ -98,14 +98,14 @@ final class NotificationThrottleStore: @unchecked Sendable {
         queue.sync {
             let today = calendar.startOfDay(for: now)
             var state = nightlyHRVStateLocked()
-            guard state.evaluatedOn.map({ $0 < today }) ?? true,
+            guard state.episode.map({ $0.beganOn < today }) ?? true,
                   let evaluation = EvaluateNightlyHRVAlertUseCase.evaluate(
                       nights: nights, activeEpisode: state.episode, today: today, calendar: calendar
                   ) else { return nil }
 
             let alertValue = canSendTypeLocked(for: .hrvAnomaly, now: now) ? evaluation.alertValue : nil
+            guard state.episode != evaluation.episode || alertValue != nil else { return nil }
             state.episode = evaluation.episode
-            state.evaluatedOn = today
             if alertValue != nil { state.lastSentAt = now }
             guard let data = try? JSONEncoder().encode(state) else { return nil }
             defaults.set(data, forKey: keyPrefix + Keys.nightlyHRV)
@@ -113,15 +113,14 @@ final class NotificationThrottleStore: @unchecked Sendable {
         }
     }
 
-    func hasEvaluatedNightlyHRV(now: Date) -> Bool {
+    func hasClaimedNightlyHRVEpisode(now: Date) -> Bool {
         queue.sync {
-            nightlyHRVStateLocked().evaluatedOn.map { $0 >= calendar.startOfDay(for: now) } ?? false
+            nightlyHRVStateLocked().episode.map { $0.beganOn >= calendar.startOfDay(for: now) } ?? false
         }
     }
 
     private struct NightlyHRVState: Codable {
         var episode: EvaluateNightlyHRVAlertUseCase.Episode?
-        var evaluatedOn: Date?
         var lastSentAt: Date?
     }
 

@@ -94,8 +94,15 @@ private actor NightlyHRVQueryStub: NightlyHRVQuerying {
 
 @Suite("Nightly HRV observer delivery")
 struct NightlyHRVObserverTests {
-    @Test("Either sync order delivers once even with overlapping HealthKit callbacks", arguments: [true, false])
-    func observerSyncOrder(sleepFirst: Bool) async throws {
+    private struct RefreshStub: AppRefreshCoordinating {
+        func requestRefresh(source: RefreshSource) async -> Bool { false }
+        func forceRefresh() async {}
+        func invalidateCacheOnly() async {}
+        func makeRefreshStream() async -> AsyncStream<RefreshSource> { AsyncStream { $0.finish() } }
+    }
+
+    @Test("Either sync order delivers once after an empty or partial first batch", arguments: [true, false], [true, false])
+    func observerSyncOrder(sleepFirst: Bool, firstBatchHasNormalMedian: Bool) async throws {
         let name = "hrv-observer-\(UUID())"
         let defaults = try #require(UserDefaults(suiteName: name))
         defer { defaults.removePersistentDomain(forName: name) }
@@ -113,14 +120,17 @@ struct NightlyHRVObserverTests {
         )
         let sleep = HKCategoryType(.sleepAnalysis)
         let hrv = HKQuantityType(.heartRateVariabilitySDNN)
-        await evaluator.evaluateAndNotify(sampleType: sleepFirst ? sleep : hrv, now: now)
-        #expect(await delivery.insights.isEmpty)
-
         let stream = EvaluateNightlyHRVAlertUseCase.Stream(source: "watch", device: "first")
         let nights = (-30...0).map { offset in
             EvaluateNightlyHRVAlertUseCase.Night(day: calendar.date(byAdding: .day, value: offset, to: today)!,
                                                  stream: stream, value: offset >= -1 ? 38 : 50)
         }
+        if firstBatchHasNormalMedian {
+            await query.setNights(Array(nights.dropLast()) + [.init(day: today, stream: stream, value: 50)])
+        }
+        await evaluator.evaluateAndNotify(sampleType: sleepFirst ? sleep : hrv, now: now)
+        #expect(await delivery.insights.isEmpty)
+
         await query.setNights(nights)
         await evaluator.evaluateAndNotify(sampleType: sleepFirst ? hrv : sleep, now: now)
         async let sleepUpdate: Void = evaluator.evaluateAndNotify(sampleType: sleep, now: now)
@@ -135,6 +145,38 @@ struct NightlyHRVObserverTests {
         settings.setEnabled(false, for: .hrvAnomaly)
         await evaluator.evaluateAndNotify(sampleType: hrv, now: now.addingTimeInterval(86_400))
         #expect(await query.queries == 2)
+    }
+
+    @Test("Foreground catches a now-settled night without another HealthKit callback")
+    @MainActor
+    func foregroundRechecksSettledNight() async throws {
+        let name = "hrv-foreground-\(UUID())"
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .gmt
+        let now = Date(timeIntervalSince1970: 1_735_722_000)
+        let settings = NotificationSettingsStore(defaults: defaults)
+        let query = NightlyHRVQueryStub()
+        let delivery = SleepNotificationDeliverySpy()
+        let store = HKHealthStore()
+        let evaluator = BackgroundNotificationEvaluator(
+            store: store, notificationService: delivery, settingsStore: settings,
+            throttleStore: NotificationThrottleStore(defaults: defaults, calendar: calendar), nightlyHRVQuery: query
+        )
+        let observer = HealthKitObserverManager(store: store, coordinator: RefreshStub(), notificationEvaluator: evaluator)
+        await evaluator.evaluateAndNotify(sampleType: HKQuantityType(.heartRateVariabilitySDNN), now: now)
+        #expect(await delivery.insights.isEmpty)
+
+        let today = calendar.startOfDay(for: now)
+        let stream = EvaluateNightlyHRVAlertUseCase.Stream(source: "watch", device: "first")
+        await query.setNights((-30...0).map { offset in
+            .init(day: calendar.date(byAdding: .day, value: offset, to: today)!, stream: stream, value: offset >= -1 ? 38 : 50)
+        })
+        let settled = now.addingTimeInterval(DetectNapsUseCase.sleepSessionGap + 1)
+        await observer.recheckNightlyHRV(now: settled)
+        await observer.recheckNightlyHRV(now: settled)
+        #expect(await delivery.insights.count == 1)
     }
 }
 
