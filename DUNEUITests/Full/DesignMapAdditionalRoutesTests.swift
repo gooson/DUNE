@@ -337,14 +337,7 @@ final class DesignMapNotificationDetailTests: SeededUITestBaseCase {
         for _ in 0..<6 where !body.isHittable { inbox.swipeUp() }
         XCTAssertTrue(title.exists)
         XCTAssertTrue(body.isHittable)
-        if ProcessInfo.processInfo.environment["DUNE_VISUAL_AUDIT_FOLD"] == "1" {
-            VisualAudit.capture("FOLD:closed T11 overnight HRV notification")
-            XCTAssertTrue(body.isHittable)
-            VisualAudit.capture("FOLD:openFlat T11 overnight HRV notification")
-            XCTAssertTrue(body.isHittable)
-        } else {
-            VisualAudit.capture("T11 overnight HRV notification")
-        }
+        VisualAudit.capture("T11 overnight HRV notification")
     }
 
     func testBodyCompositionNotificationDetail() throws {
