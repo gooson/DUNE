@@ -70,4 +70,81 @@ struct MuscleMapEvidenceTests {
         #expect(result.unmappedRecords.map(\.sourceID) == ["unmapped"])
         #expect(result.availability == .partial)
     }
+
+    @MainActor
+    @Test("duplicate HealthKit sessions sharing one archived record count original sets once")
+    func duplicateArchiveRecord() {
+        let archiveID = UUID()
+        let workoutDate = Date().addingTimeInterval(-3600)
+        let archive = archivedLegPress(recordID: archiveID)
+        let first = archivedWorkout(id: "synthetic-hk-1", date: workoutDate, archive: archive)
+        let second = archivedWorkout(id: "synthetic-hk-2", date: workoutDate, archive: archive)
+        let viewModel = ActivityViewModel()
+        viewModel.recentWorkouts = [first, second]
+        viewModel.updateSuggestion(records: [])
+
+        let summary = viewModel.muscleMapEvidence.summary(for: .quadriceps, days: 7)
+        #expect(summary.records.count == 1)
+        #expect(summary.volumeKg == 800)
+        #expect(summary.completedSetCount == 1)
+    }
+
+    @MainActor
+    @Test("a linked local record without sets uses its HealthKit archive")
+    func emptyLocalUsesArchive() throws {
+        let archiveID = UUID()
+        let workoutDate = Date().addingTimeInterval(-3600)
+        let archive = archivedLegPress(recordID: archiveID)
+        let workout = archivedWorkout(id: "synthetic-hk-linked", date: workoutDate, archive: archive)
+        let local = ExerciseRecord(date: workoutDate, exerciseType: "Leg Press",
+                                   healthKitWorkoutID: workout.id,
+                                   exerciseDefinitionID: "leg-press")
+        local.id = archiveID
+        let viewModel = ActivityViewModel()
+        viewModel.recentWorkouts = [workout]
+        viewModel.updateSuggestion(records: [local])
+
+        let summary = viewModel.muscleMapEvidence.summary(for: .quadriceps, days: 7)
+        #expect(summary.records.count == 1)
+        let record = try #require(summary.records.first)
+        #expect(record.sourceID == "record-\(archiveID.uuidString)")
+        #expect(record.origin == .healthKit)
+        #expect(summary.volumeKg == 800)
+    }
+
+    private func archivedLegPress(recordID: UUID) -> WorkoutStrengthArchive {
+        let entry = WorkoutStrengthArchive.SetEntry(
+            id: UUID(), number: 1, type: SetType.working.rawValue,
+            weight: 80, reps: 10, duration: nil, distance: nil,
+            intensity: nil, restDuration: nil, rpe: nil,
+            plannedReps: nil, rpeSource: nil)
+        return WorkoutStrengthArchive(recordID: recordID,
+                                      exerciseDefinitionID: "leg-press", sets: [entry])
+    }
+
+    private func archivedWorkout(id: String, date: Date, archive: WorkoutStrengthArchive) -> WorkoutSummary {
+        WorkoutSummary(id: id, type: "Leg Press", activityType: .traditionalStrengthTraining,
+                       duration: 600, calories: nil, distance: nil, date: date,
+                       isFromThisApp: true, strengthArchive: archive)
+    }
+
+    @Test("coverage is complete only for the selected calendar period")
+    func periodCoverage() {
+        let now = calendar.date(from: DateComponents(year: 2026, month: 12, day: 16, hour: 12))!
+        let sevenStart = calendar.date(byAdding: .day, value: -6, to: calendar.startOfDay(for: now))!
+        let evidence = MuscleMapEvidence(records: [], availability: .available,
+            recoveryCalculatedAt: nil, authorizedCoverageStart: sevenStart, coverageQueriedAt: now)
+        #expect(evidence.availability(for: 7, referenceDate: now, calendar: calendar) == .available)
+        #expect(evidence.summary(for: .chest, days: 7, referenceDate: now, calendar: calendar).availability == .available)
+        #expect(evidence.availability(for: 14, referenceDate: now, calendar: calendar) == .partial)
+        #expect(evidence.availability(for: 28, referenceDate: now, calendar: calendar) == .partial)
+    }
+
+    @Test("an empty query without read coverage cannot establish zero workouts")
+    func noAuthorizedCoverage() {
+        let now = Date()
+        let evidence = MuscleMapEvidence(records: [], availability: .available, recoveryCalculatedAt: nil)
+        #expect(evidence.availability(for: 7, referenceDate: now) == .partial)
+        #expect(evidence.summary(for: .chest, days: 7, referenceDate: now).availability == .partial)
+    }
 }

@@ -251,6 +251,7 @@ struct A03RecordedVolumeCard: View {
         .chartXAxis { AxisMarks(values: .automatic(desiredCount: days == 7 ? 7 : 4)) }
         .chartYAxis { AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) }
         .frame(height: dynamicTypeSize.isAccessibilitySize ? 150 : 110)
+        .padding(.vertical, DS.Spacing.sm)
         .clipped()
         .accessibilityLabel(weighted ? Text("Training Volume by Day") : Text("Reps by Day"))
     }

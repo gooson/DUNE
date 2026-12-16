@@ -94,7 +94,7 @@ struct MuscleMapDetailView: View {
                     recoverySummaryStates: observedRecoveryStates,
                     modeSelection: $mapMode,
                     selectedMuscle: evidence == nil ? nil : selectedMuscle,
-                    showsUnrecordedSets: evidence.map { $0.availability != .available } ?? false,
+                    showsUnrecordedSets: evidence.map { $0.availability(for: 7) != .available } ?? false,
                     onMuscleSelected: { muscle in
                         withAnimation(reduceMotion ? nil : DS.Animation.snappy) {
                             let clearsSelection = evidence == nil && viewModel.selectedMuscle == muscle

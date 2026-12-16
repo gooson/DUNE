@@ -444,7 +444,10 @@ final class ActivityViewModel {
                 storedVolumeKg: archived == nil ? record.completedSets.trainingVolume() : nil,
                 isBodyweightExercise: (record.equipment ?? definition?.equipment) == .bodyweight)
         }
-        for workout in workoutsByID.values {
+        var seenArchivedRecordIDs = Set<UUID>()
+        for workout in workoutsByID.values.sorted(by: { $0.id < $1.id }) {
+            if let archive = workout.strengthArchive,
+               !seenArchivedRecordIDs.insert(archive.recordID).inserted { continue }
             let archivedRecordIsVisible = workout.strengthArchive.map { localIDs.contains($0.recordID) } ?? false
             if archivedRecordIsVisible { continue }
             if linkedHKIDs.contains(workout.id), workout.strengthArchive == nil { continue }
@@ -466,11 +469,13 @@ final class ActivityViewModel {
                 isBodyweightExercise: definition?.equipment == .bodyweight))
         }
         let visibility = dailyLoadWorkoutSource?.visibility
-        let availability: MuscleMapEvidence.Availability = exerciseMixSourceDidFail ? .unavailable
-            : visibility == .observed ? .available : .partial
+        let availability: MuscleMapEvidence.Availability = exerciseMixSourceDidFail && recentWorkouts.isEmpty
+            ? .unavailable : visibility == .observed ? .available : .partial
         muscleMapEvidence = MuscleMapEvidence(
             records: records, availability: availability,
-            recoveryCalculatedAt: fatigueStates.first?.compoundScore?.calculatedAt)
+            recoveryCalculatedAt: fatigueStates.first?.compoundScore?.calculatedAt,
+            authorizedCoverageStart: dailyLoadWorkoutSource?.evidenceCoverageStart,
+            coverageQueriedAt: dailyLoadWorkoutSource?.reference)
     }
 
     /// Whether an ExerciseRecord matches this HKWorkout by date proximity (±2 min) and exercise type.
@@ -1362,12 +1367,15 @@ final class ActivityViewModel {
         let visibility: DailyWorkoutLoadService.Visibility
         let reference: Date
         let timeZone: TimeZone
+        let evidenceCoverageStart: Date?
 
-        init(workouts: [WorkoutSummary], visibility: DailyWorkoutLoadService.Visibility, reference: Date, calendar: Calendar) {
+        init(workouts: [WorkoutSummary], visibility: DailyWorkoutLoadService.Visibility,
+             reference: Date, calendar: Calendar, evidenceCoverageStart: Date? = nil) {
             self.workouts = workouts
             self.visibility = visibility
             self.reference = reference
             self.timeZone = calendar.timeZone
+            self.evidenceCoverageStart = evidenceCoverageStart
         }
 
         var didFail: Bool { visibility == .failed }
@@ -1385,15 +1393,28 @@ final class ActivityViewModel {
             guard canQueryHealthKit else { return .init(workouts: workouts, visibility: .unavailable, reference: reference, calendar: calendar) }
             let today = calendar.startOfDay(for: reference)
             let queryShowsPriorExternalRecords = workouts.contains { !$0.isFromThisApp && $0.date < today }
+            let limitedStart: Date?
+            let coverageStart: Date?
+            do {
+                limitedStart = try await healthKitManager.currentLimitedWorkoutReadStartDate()
+                // A successful empty authorization lookup does not identify full access.
+                // An external sample provides a conservative lower bound for observed coverage.
+                coverageStart = limitedStart ?? workouts.lazy.filter { !$0.isFromThisApp }.map(\.date).min()
+            } catch {
+                limitedStart = nil
+                coverageStart = nil
+                AppLogger.ui.error("Workout read coverage lookup failed")
+            }
             let observed: Bool
             if queryShowsPriorExternalRecords {
                 observed = true
-            } else if let limitedStart = try? await healthKitManager.currentLimitedWorkoutReadStartDate() {
+            } else if let limitedStart {
                 observed = limitedStart <= today
             } else {
                 observed = workouts.contains { !$0.isFromThisApp }
             }
-            return .init(workouts: workouts, visibility: observed ? .observed : .unconfirmed, reference: reference, calendar: calendar)
+            return .init(workouts: workouts, visibility: observed ? .observed : .unconfirmed,
+                         reference: reference, calendar: calendar, evidenceCoverageStart: coverageStart)
         } catch {
             AppLogger.ui.error("Exercise mix workout fetch failed: \(error.localizedDescription)")
             return .init(workouts: [], visibility: .failed, reference: reference, calendar: calendar)

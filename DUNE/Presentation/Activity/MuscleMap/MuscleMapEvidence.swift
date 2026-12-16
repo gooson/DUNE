@@ -70,6 +70,20 @@ struct MuscleMapEvidence {
     let records: [Record]
     let availability: Availability
     let recoveryCalculatedAt: Date?
+    /// Earliest day confirmed by a successful HealthKit query and read coverage evidence.
+    var authorizedCoverageStart: Date? = nil
+    var coverageQueriedAt: Date? = nil
+
+    func availability(for days: Int, referenceDate: Date = Date(), calendar: Calendar = .current) -> Availability {
+        guard availability != .unavailable else { return .unavailable }
+        let count = [7, 14, 28].contains(days) ? days : 7
+        let today = calendar.startOfDay(for: referenceDate)
+        let start = calendar.date(byAdding: .day, value: 1 - count, to: today) ?? today
+        guard let authorizedCoverageStart, let coverageQueriedAt,
+              calendar.isDate(coverageQueriedAt, inSameDayAs: referenceDate),
+              authorizedCoverageStart <= start else { return .partial }
+        return .available
+    }
 
     func summary(for muscle: MuscleGroup, days: Int, referenceDate: Date = Date(), calendar: Calendar = .current) -> Summary {
         let count = [7, 14, 28].contains(days) ? days : 7
@@ -93,6 +107,7 @@ struct MuscleMapEvidence {
                        completedSetCount: selected.reduce(0) { $0 + $1.completedSetCount },
                        reps: selected.reduce(0) { $0 + $1.reps }, daily: buckets,
                        records: selected.sorted { $0.date > $1.date },
-                       unmappedRecords: unmapped.sorted { $0.date > $1.date }, availability: availability)
+                       unmappedRecords: unmapped.sorted { $0.date > $1.date },
+                       availability: availability(for: count, referenceDate: referenceDate, calendar: calendar))
     }
 }
