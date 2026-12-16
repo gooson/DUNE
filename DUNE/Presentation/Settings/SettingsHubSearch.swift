@@ -41,6 +41,7 @@ enum SettingsHubSearchIndex {
 
         var result: [SettingsHubSearchEntry] = [
             item("theme", theme, appearance, .gallery),
+            item("tabs", LocalizedStringResource("Edit Tabs"), LocalizedStringResource("Tab Layout"), .tabs),
             item("app-icon", LocalizedStringResource("App Icon"), appearance, .icons),
             item("workout", workout, workout, .workout, aliases: ["Workout Settings"]),
             item("rest-time", LocalizedStringResource("Rest Time"), workout, .workout),

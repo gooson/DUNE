@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum SettingsHubRoute: Hashable, Identifiable {
-    case home, search, gallery, preview(AppTheme), icons
+    case home, search, gallery, preview(AppTheme), icons, tabs
     case workout, exerciseDefaults, preferredExercises, liveActivity
     case alerts, healthAlerts, bedtime, otherAlerts, privacy, about, news, mockData
 
@@ -14,6 +14,7 @@ enum SettingsHubRoute: Hashable, Identifiable {
         case .gallery: "Themes"
         case .preview: "Theme Preview"
         case .icons: "App Icon"
+        case .tabs: "Edit Tabs"
         case .workout: "Workout Settings"
         case .exerciseDefaults: "Exercise Defaults"
         case .preferredExercises: "Preferred Exercises"
@@ -65,6 +66,7 @@ struct SettingsView: View {
     }
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.tabSettingsActions) private var tabSettingsActions
     @State private var pushed: SettingsHubRoute?
     @State private var columnHistory: [SettingsHubRoute] = []
     @State private var searchQuery = ""
@@ -101,7 +103,8 @@ struct SettingsView: View {
                 } else if page == .home {
                     home(selection: nil) { pushed = $0 }
                 } else {
-                    destination(page, onOpen: { pushed = $0 }, onFinish: {
+                    destination(page, onOpen: { pushed = $0 }, onCancel: { dismiss() },
+                                preservesGalleryAfterApply: didApplySearchResult != nil, onFinish: {
                         didApplySearchResult?()
                         dismiss()
                     })
@@ -149,7 +152,9 @@ struct SettingsView: View {
             }
             .padding(.horizontal, DS.Spacing.lg)
             .frame(minHeight: 48)
-            destination(route, onOpen: { columnHistory.append($0) }, onFinish: {
+            destination(route, onOpen: { columnHistory.append($0) }, onCancel: {
+                if !columnHistory.isEmpty { columnHistory.removeLast() }
+            }, preservesGalleryAfterApply: columnHistory.contains(.search) || didApplySearchResult != nil, onFinish: {
                 selectColumn(.gallery)
             })
             .id(route)
@@ -161,13 +166,30 @@ struct SettingsView: View {
     private func destination(
         _ route: SettingsHubRoute,
         onOpen: @escaping (SettingsHubRoute) -> Void,
+        onCancel: @escaping () -> Void,
+        preservesGalleryAfterApply: Bool,
         onFinish: @escaping () -> Void
     ) -> some View {
         switch route {
         case .gallery:
             ThemeGalleryView { onOpen(.preview($0)) }
         case .preview(let theme):
-            SettingsThemePreview(theme: theme, onApply: onFinish)
+            SettingsThemePreview(theme: theme, onApply: {
+                if let tabSettingsActions, !preservesGalleryAfterApply {
+                    tabSettingsActions.finishTheme()
+                } else {
+                    onFinish()
+                }
+            })
+        case .tabs:
+            if let tabSettingsActions {
+                TabLayoutEditor(
+                    current: tabSettingsActions.layout,
+                    active: tabSettingsActions.section,
+                    onCancel: onCancel,
+                    onSave: tabSettingsActions.saveLayout
+                )
+            }
         case .search:
             SettingsHubSearchView(query: $searchQuery, onOpen: onOpen)
         case .icons:
@@ -190,6 +212,7 @@ private struct SettingsHome: View {
     @Environment(\.appTheme) private var theme
     @AppStorage(AppIconStyle.storageKey) private var icon: AppIconStyle = .defaultStyle
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.tabSettingsActions) private var tabSettingsActions
 
     var body: some View {
         ScrollView {
@@ -225,6 +248,9 @@ private struct SettingsHome: View {
                     .contentShape(Rectangle())
                 }
                 .accessibilityIdentifier("settings-row-app-icon")
+                if let tabSettingsActions {
+                    tabSettings(tabSettingsActions)
+                }
                 Divider()
                 VStack(spacing: 0) {
                     menuRow(.workout, id: "workout", title: "Workout Settings", subtitle: "Rest time and exercise defaults", symbol: "dumbbell")
@@ -249,6 +275,43 @@ private struct SettingsHome: View {
         .background(DS.Color.surfacePrimary)
         .buttonStyle(.plain)
         .accessibilityIdentifier("settings-hub-home")
+    }
+
+    private func tabSettings(_ actions: TabSettingsActions) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+            Text("Tab Layout")
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+            menuRow(.tabs, id: "tabs", title: "Edit Tabs", subtitle: nil, symbol: "rectangle.bottomthird.inset.filled")
+            if !actions.layout.hidden.isEmpty {
+                Text("Hidden Tabs")
+                    .font(.subheadline.weight(.semibold))
+                    .accessibilityAddTraits(.isHeader)
+                VStack(spacing: 0) {
+                    ForEach(actions.layout.hidden) { section in
+                        Button { actions.openHidden(section) } label: {
+                            HStack(spacing: DS.Spacing.sm) {
+                                Label {
+                                    Text(verbatim: section.title)
+                                } icon: {
+                                    Image(systemName: section.icon)
+                                        .foregroundStyle(theme.accentColor)
+                                }
+                                Spacer()
+                                chevron
+                            }
+                            .frame(minHeight: 44)
+                            .contentShape(Rectangle())
+                        }
+                        .accessibilityLabel(Text("Open \(section.title)"))
+                        .accessibilityIdentifier("settings-hidden-tab-\(section.rawValue)")
+                    }
+                }
+                .padding(.horizontal, DS.Spacing.md)
+                .background(theme.cardBackground, in: .rect(cornerRadius: DS.Radius.lg))
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var chevron: some View {
@@ -282,7 +345,7 @@ private struct SettingsHome: View {
         }
         .background(selected == route ? theme.accentColor.opacity(0.10) : .clear)
         .accessibilityAddTraits(selected == route ? .isSelected : [])
-        .accessibilityIdentifier("settings-hub-\(id)")
+        .accessibilityIdentifier(route == .tabs ? "settings-tab-layout" : "settings-hub-\(id)")
     }
 }
 
