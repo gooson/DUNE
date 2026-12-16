@@ -62,14 +62,16 @@ final class WaterLiliesThemeTests: SeededUITestBaseCase {
         let applyDesert = app.descendants(matching: .any)[AXID.settingsThemeApply].firstMatch
         XCTAssertTrue(applyDesert.waitForExistence(timeout: 5))
         applyDesert.auditTap()
-        XCTAssertTrue(desert.isSelected)
+        openSettings()
+        XCTAssertTrue(themeButton("desertWarm", direction: .down).isSelected)
 
         let waterLilies = themeButton("waterLilies")
         waterLilies.tap()
         let applyTheme = app.descendants(matching: .any)[AXID.settingsThemeApply].firstMatch
         XCTAssertTrue(applyTheme.waitForExistence(timeout: 5))
         applyTheme.auditTap()
-        XCTAssertTrue(waterLilies.isSelected)
+        openSettings()
+        XCTAssertTrue(themeButton("waterLilies").isSelected)
 
         app.terminate()
         // Omit reset and theme override so this checks the user's saved selection.

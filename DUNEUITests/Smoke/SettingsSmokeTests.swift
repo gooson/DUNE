@@ -126,10 +126,13 @@ final class SettingsSmokeTests: UITestBaseCase {
         XCTAssertTrue(app.descendants(matching: .any)[AXID.settingsThemeApply].firstMatch.waitForExistence(timeout: 5))
         app.descendants(matching: .any)[AXID.settingsThemeApply].firstMatch.auditTap()
         dismissIconConfirmation()
+        navigateToSettings()
+        openSettingsCategory(AXID.settingsSectionAppearance)
         XCTAssertTrue(app.buttons[themeID].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons[themeID].isSelected, "Apply should save the chosen theme")
 
         openSettingsCategory(AXID.settingsRowAppIcon)
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("settings-app-icon-palette"))
         let palette = app.staticTexts["settings-app-icon-palette"]
         XCTAssertTrue(palette.waitForExistence(timeout: 5))
         XCTAssertTrue(["로즈 × 크림", "Rose × Cream", "ローズ × クリーム"].contains(palette.label),
