@@ -11,7 +11,12 @@ final class TabThemePreferencesUITests: SeededUITestBaseCase {
     private func tap(_ id: String, direction: ScrollDirection = .up) {
         let element = control(id)
         if !element.exists || !element.isHittable {
-            _ = app.scrollToHittableElementIfNeeded(id, maxSwipes: 5, direction: direction)
+            let preview = app.scrollViews["settings-theme-preview-scroll"].firstMatch
+            if preview.exists {
+                XCTAssertTrue(app.revealFullyVisible(id, in: preview, maxMoves: 8), "Not visible in preview: \(id)")
+            } else {
+                _ = app.scrollToHittableElementIfNeeded(id, maxSwipes: 5, direction: direction)
+            }
         }
         XCTAssertTrue(element.waitForExistence(timeout: 5), "Missing \(id)")
         XCTAssertTrue(element.isHittable, "Cannot tap \(id)")
