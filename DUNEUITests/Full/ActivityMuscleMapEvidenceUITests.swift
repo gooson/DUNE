@@ -242,7 +242,20 @@ final class ActivityMuscleMapEvidenceUITests: SeededUITestBaseCase {
         let option = app.buttons.matching(NSPredicate(
             format: "identifier == %@ OR label IN %@", "a03-muscle-option-\(rawValue)", labels[rawValue] ?? [rawValue]
         )).firstMatch
-        XCTAssertTrue(option.waitForExistence(timeout: 5), "Missing muscle menu option: \(rawValue)")
+        if !option.isHittable {
+            let menu = app.collectionViews.containing(.button, identifier: "a03-muscle-option-chest").firstMatch
+            if menu.exists {
+                // At accessibility sizes UIKit exposes only the leading rows of its scrollable menu.
+                for _ in 0..<8 where !option.isHittable {
+                    let start = menu.coordinate(withNormalizedOffset: .zero).withOffset(
+                        CGVector(dx: menu.frame.width / 2, dy: 220)
+                    )
+                    start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -160)))
+                }
+            }
+        }
+        XCTAssertTrue(option.waitForExistence(timeout: 5) && option.isHittable,
+                      "Muscle menu option must be reachable: \(rawValue)")
         option.tap()
     }
 

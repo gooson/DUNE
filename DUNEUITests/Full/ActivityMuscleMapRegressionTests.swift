@@ -6,10 +6,14 @@ final class ActivityMuscleMapRegressionTests: ActivityExerciseSeededUITestBaseCa
 
     // MARK: - MuscleMapDetailView Tests
 
+    private var muscleAnalysisScroll: XCUIElement {
+        let summary = app.scrollViews["musclemap-detail-summary-scroll"].firstMatch
+        return summary.exists ? summary : app.scrollViews[AXID.activityMuscleMapDetailScreen].firstMatch
+    }
+
     private func openMuscleAnalysis() {
         let analysis = app.buttons["a03-analysis"].firstMatch
-        let summary = app.scrollViews["musclemap-detail-summary-scroll"].firstMatch
-        let scroll = summary.exists ? summary : app.scrollViews["musclemap-detail-map-scroll"].firstMatch
+        let scroll = muscleAnalysisScroll
         XCTAssertTrue(analysis.waitForExistence(timeout: 5))
         XCTAssertTrue(app.revealFullyVisible(analysis.identifier, in: scroll, maxMoves: 12))
         analysis.tap()
@@ -285,9 +289,7 @@ final class ActivityMuscleMapRegressionTests: ActivityExerciseSeededUITestBaseCa
         let calculation = app.buttons["activity-muscle-detail-calculation"].firstMatch
         XCTAssertTrue(calculation.waitForExistence(timeout: 5),
                       "The selected muscle should retain its calculation button accessibility ID")
-        let summaryScroll = app.scrollViews["musclemap-detail-summary-scroll"].firstMatch
-        let compactScroll = app.scrollViews["musclemap-detail-map-scroll"].firstMatch
-        let detailScroll = summaryScroll.exists ? summaryScroll : compactScroll
+        let detailScroll = muscleAnalysisScroll
         XCTAssertTrue(detailScroll.waitForExistence(timeout: 5), "The selected muscle's actual pane should exist")
         XCTAssertTrue(detailScroll.descendants(matching: .any)["musclemap-detail-selected-muscle"].firstMatch.exists,
                       "The selected detail should belong to the chosen pane")
