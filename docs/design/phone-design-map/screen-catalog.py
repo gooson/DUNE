@@ -40,7 +40,7 @@ GROUPS = {
         "ActivityView|활동|탭|root|준비도/회복 지도/운동 기록",
         "TrainingReadinessDetailView|운동 준비도|활동 점수|push|점수/하위 점수/추세",
         "MuscleMapDetailView|근육 회복 지도|활동 회복 카드|push|근육 지도/회복/부위 선택",
-        "MuscleMap3DView|3D 근육 지도|활동·근육 상세|push|3D 모델/부위/레이어",
+        "MuscleMap3DView|3D 근육 지도|이전 iOS 근육 상세|push|3D 모델/부위/레이어",
         "WeeklyStatsDetailView|주간 운동 통계|활동 통계|push|주간 합계/차트/비교",
         "TrainingVolumeDetailView|훈련 볼륨|활동 볼륨|push|기간/볼륨/종류",
         "ExerciseTypeDetailView|운동 종류 상세|훈련 볼륨|push|종류/추세/운동 목록",

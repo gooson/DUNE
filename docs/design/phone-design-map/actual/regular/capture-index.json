@@ -91,14 +91,14 @@
       "test": "ActivityMuscleMapEvidenceUITests/testRecordedVolumeDrillsIntoOriginalSetsAndPreservesSelection()",
       "action": "A03 common normal muscle map",
       "file": "A03.png",
-      "source_revision": "01285aeaccaa2ecfc6a745df0552a94bc3044f0c",
+      "source_revision": "9aeb38c9ccddd0ffe97b11e10f9a22f243216010",
       "capture_kind": "XCTest native PNG",
       "native_dimensions": [
         1320,
         2868
       ],
-      "sha256": "0a53d3761d083854afabbee23b81e7f42cc57d69a8381ba4e4ee7505a91ff80a",
-      "source_json": "../a03-muscle-recovery-volume-2026-12-16/evidence.json",
+      "sha256": "9de37dfbddd082da61e99c945f75c1ac7800c1ec905e49ac2a7e59fb07923792",
+      "source_json": "../a03-muscle-map-refresh-2026-12-17/evidence.json",
       "source_record": "devices.regular.captures.map"
     },
     "A02": {
@@ -1802,16 +1802,6 @@
       "screen": "screen-0-1206x2622-tap workout-weekly-plan-open_0_1876D645-26F4-4212-A2BE-C96F902C7802.png",
       "file": "W15.png"
     },
-    "A04": {
-      "row_id": "A04",
-      "evidence": "test-and-action:before teardown",
-      "test": "ActivityMuscleMapRegressionTests/testMuscleMap3DViewModePickerSwitches()",
-      "action": "before teardown -[ActivityMuscleMapRegressionTests testMuscleMap3DViewModePickerSwitches]",
-      "timestamp": 1792375291.403,
-      "image": "EB731D8A-5F3F-43EA-944C-E4CE7EC29F62.png",
-      "screen": "screen-0-1206x2622-before teardown -[ActivityMuscleMapRegressionTests testMuscleMap3DViewModePickerSwitches]_0_DA8745A2-A893-4137-8F6D-C3D3262355E9.png",
-      "file": "A04.png"
-    },
     "P03": {
       "row_id": "P03",
       "evidence": "2026-11-14 final native PNG/AX promoted from merged P03 review gallery; no new capture on 2026-11-15",
@@ -2067,14 +2057,14 @@
       "test": "ActivityMuscleMapEvidenceUITests/testRecordedVolumeDrillsIntoOriginalSetsAndPreservesSelection()",
       "action": "A03 common original chest set record",
       "file": "A24.png",
-      "source_revision": "01285aeaccaa2ecfc6a745df0552a94bc3044f0c",
+      "source_revision": "9aeb38c9ccddd0ffe97b11e10f9a22f243216010",
       "capture_kind": "XCTest native PNG",
       "native_dimensions": [
         1320,
         2868
       ],
-      "sha256": "67f733aebee5a0d20427fd025166753977d2c1cb16460c44db2c9529c6bf0242",
-      "source_json": "../a03-muscle-recovery-volume-2026-12-16/evidence.json",
+      "sha256": "08a17bf7e09e055cab0cea46ecac17cf6f403d20998aa621e466854952689109",
+      "source_json": "../a03-muscle-map-refresh-2026-12-17/evidence.json",
       "source_record": "devices.regular.captures.original"
     }
   },
@@ -2084,5 +2074,18 @@
   "last_refresh_screens": [
     "A02"
   ],
-  "last_refresh_note": "Readiness factor evidence detail and five sheets in the feature gallery."
+  "last_refresh_note": "Readiness factor evidence detail and five sheets in the feature gallery.",
+  "historical": {
+    "A04": {
+      "row_id": "A04",
+      "evidence": "test-and-action:before teardown",
+      "test": "ActivityMuscleMapRegressionTests/testMuscleMap3DViewModePickerSwitches()",
+      "action": "before teardown -[ActivityMuscleMapRegressionTests testMuscleMap3DViewModePickerSwitches]",
+      "timestamp": 1792375291.403,
+      "image": "EB731D8A-5F3F-43EA-944C-E4CE7EC29F62.png",
+      "screen": "screen-0-1206x2622-before teardown -[ActivityMuscleMapRegressionTests testMuscleMap3DViewModePickerSwitches]_0_DA8745A2-A893-4137-8F6D-C3D3262355E9.png",
+      "file": "A04.png",
+      "status": "retired-ios-route"
+    }
+  }
 }

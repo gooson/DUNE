@@ -34,6 +34,14 @@ struct MuscleMapEvidence {
         let durationMinutes: Double?
         var storedVolumeKg: Double? = nil
         var isBodyweightExercise = false
+        var activityType: WorkoutActivityType? = nil
+
+        var recordedDurationSeconds: Double? {
+            guard let durationMinutes else { return nil }
+            let seconds = durationMinutes * 60
+            guard seconds.isFinite, seconds > 0, seconds < Double(Int64.max) else { return nil }
+            return seconds
+        }
 
         var completedSetCount: Int { sets.filter(\.isCompleted).count }
         var reps: Int { sets.filter(\.isCompleted).compactMap(\.reps).filter { $0 > 0 }.reduce(0, +) }
@@ -65,6 +73,18 @@ struct MuscleMapEvidence {
         let records: [Record]
         let unmappedRecords: [Record]
         let availability: Availability
+
+        var workoutDuration: WorkoutDuration? {
+            let durations = records.compactMap(\.recordedDurationSeconds)
+            let seconds = durations.reduce(0, +)
+            guard seconds > 0, seconds < Double(Int64.max) else { return nil }
+            return WorkoutDuration(seconds: seconds, isPartial: durations.count < records.count)
+        }
+    }
+
+    struct WorkoutDuration {
+        let seconds: Double
+        let isPartial: Bool
     }
 
     let records: [Record]

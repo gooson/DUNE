@@ -7,7 +7,7 @@ status: draft
 
 # 폰 계열 전체 화면 인벤토리
 
-SwiftUI View와 인라인 프레젠테이션 **138개**를 화면 단위로 대조한다. W17·W18은 소스에 남아 있지만 현재 앱에서 호출하는 곳이 없어 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
+SwiftUI View와 인라인 프레젠테이션 **138개**를 화면 단위로 대조한다. A04·W17·W18은 현재 iOS 앱의 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
 
 ## 시작 · 오늘 · 알림 (29)
 
@@ -50,7 +50,7 @@ SwiftUI View와 인라인 프레젠테이션 **138개**를 화면 단위로 대�
 | A01 | 활동 | 탭 | root | 하단 탭 · 한 열 | 사이드바 · 넓은 콘텐츠 | 외부 한 열 → 내부 확장 | `DUNE/Presentation/Activity/ActivityView.swift:83` |
 | A02 | 운동 준비도 | 활동 점수 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/TrainingReadiness/TrainingReadinessDetailView.swift:8` |
 | A03 | 근육 회복 지도 | 활동 회복 카드 | push | 상세 push · 한 열 | 적응형 두 pane | 접힘 후 pane 재배치 | `DUNE/Presentation/Activity/MuscleMap/MuscleMapDetailView.swift:5` |
-| A04 | 3D 근육 지도 | 활동·근육 상세 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/MuscleMap/MuscleMap3DView.swift:5` |
+| A04 | 3D 근육 지도 (현재 진입 경로 없음) | 이전 iOS 근육 상세 | push | iOS 빌드 제외 | iOS 빌드 제외 | iOS 빌드 제외 | `DUNE/Presentation/Activity/MuscleMap/MuscleMap3DView.swift:5` |
 | A05 | 주간 운동 통계 | 활동 통계 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/WeeklyStats/WeeklyStatsDetailView.swift:5` |
 | A06 | 훈련 볼륨 | 활동 볼륨 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/TrainingVolume/TrainingVolumeDetailView.swift:6` |
 | A07 | 운동 종류 상세 | 훈련 볼륨 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/TrainingVolume/ExerciseTypeDetailView.swift:7` |
@@ -69,7 +69,7 @@ SwiftUI View와 인라인 프레젠테이션 **138개**를 화면 단위로 대�
 | A20 | 추천 장비 정보 | 추천 운동 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Activity/Components/SuggestedWorkoutSection.swift:601` |
 | A22 | 권장 운동량 범위 | 활동 오늘 운동량 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/DailyWorkoutLoadView.swift:165` |
 | A23 | 운동별 기여 | 활동 오늘 운동량·권장 범위 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/DailyWorkoutLoadView.swift:269` |
-| A24 | 운동 원본 세트 | A03 근육 지도 · 운동별 기록 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/MuscleMap/A03MuscleEvidenceViews.swift:287` |
+| A24 | 운동 원본 세트 | A03 근육 지도 · 운동별 기록 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/MuscleMap/A03MuscleEvidenceViews.swift:422` |
 
 ## 운동 · 계획 · 기록 (33)
 

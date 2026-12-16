@@ -442,7 +442,9 @@ final class ActivityViewModel {
                 sets: sets, origin: archived == nil ? .local : .healthKit, hasOriginalSets: !sets.isEmpty,
                 durationMinutes: record.duration > 0 ? record.duration / 60 : nil,
                 storedVolumeKg: archived == nil ? record.completedSets.trainingVolume() : nil,
-                isBodyweightExercise: (record.equipment ?? definition?.equipment) == .bodyweight)
+                isBodyweightExercise: (record.equipment ?? definition?.equipment) == .bodyweight,
+                activityType: WorkoutActivityType(rawValue: record.exerciseType)
+                    ?? definition?.resolvedActivityType ?? WorkoutActivityType.infer(from: record.exerciseType))
         }
         var seenArchivedRecordIDs = Set<UUID>()
         for workout in workoutsByID.values.sorted(by: { $0.id < $1.id }) {
@@ -466,7 +468,8 @@ final class ActivityViewModel {
                 secondaryMuscles: definition?.secondaryMuscles ?? workout.activityType.secondaryMuscles,
                 sets: sets, origin: .healthKit, hasOriginalSets: !sets.isEmpty,
                 durationMinutes: workout.duration > 0 ? workout.duration / 60 : nil,
-                isBodyweightExercise: definition?.equipment == .bodyweight))
+                isBodyweightExercise: definition?.equipment == .bodyweight,
+                activityType: workout.activityType))
         }
         let visibility = dailyLoadWorkoutSource?.visibility
         let availability: MuscleMapEvidence.Availability = exerciseMixSourceDidFail && recentWorkouts.isEmpty

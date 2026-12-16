@@ -99,6 +99,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-12-17 [A03 근육 지도 상세](actual/a03-muscle-map-refresh-2026-12-17/index.html)의 iPhone, iPad와 Duo 접힘·펼침에서 지도와 회복 추정, 실제 훈련 볼륨과 원본 세트를 촬영했다. iPhone에서는 붉은 호흡 다크의 원본 세트가 없는 기록과 접힌 목록을 확인했다. 같은 화면에서 한국어 최대 글자 크기의 기간 조절과 펼친 기록까지 확인했다.
+
 2026-12-16 [탭 구성과 테마 미리보기 실제 화면](actual/tab-theme-preferences-2026-12-16/index.html)에 합성 기록으로 캡처한 날짜·기기·상태와 원본 출처를 등록했다.
 
 2026-12-16 [오늘 인사이트 T03·T21·T22 실제 화면](actual/today-insight-2026-12-16/index.html)을 등록했다. 전용 iPhone 18 Pro, iPad Pro, Duo 외부·내부 화면에서 합성 기록을 사용했다. 각 화면에는 캡처한 테스트와 소스 커밋을 기록했다.

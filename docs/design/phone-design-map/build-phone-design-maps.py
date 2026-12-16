@@ -98,6 +98,8 @@ def device_rule(device, row):
     kind = row["kind"]
     kinds = set(kind.split("/"))
     name = row["type"]
+    if row["id"] == "A04":
+        return "iOS 빌드 제외"
     if name == "WorkoutBadgeRevealView":
         return {"regular": "전체 화면 · 한 열", "ipad": "중앙 메달 · 가용 높이로 제한",
                 "duo": "접힘 한 열 → 펼침 크기 제한"}[device]
@@ -133,14 +135,14 @@ def inventory(rows):
              "date: 2026-10-12", "category: plan", "status: draft", "---", "",
              "# 폰 계열 전체 화면 인벤토리", "",
              f"SwiftUI View와 인라인 프레젠테이션 **{len(rows)}개**를 화면 단위로 대조한다. "
-             "W17·W18은 소스에 남아 있지만 현재 앱에서 호출하는 곳이 없어 캡처 대상 수에서 제외한다. "
+             "A04·W17·W18은 현재 iOS 앱의 캡처 대상 수에서 제외한다. "
              "차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.", ""]
     for group in GROUPS:
         group_rows = [r for r in rows if r["group"] == group]
         lines += [f"## {group} ({len(group_rows)})", "", "| ID | 화면 | 진입 | 표시 방식 | 일반 iPhone | iPad | Duo | 코드 |", "|---|---|---|---|---|---|---|---|"]
         for r in group_rows:
             line = f":{r['line']}" if r["line"] else ""
-            route_title = r["title"] + (" (현재 진입 경로 없음)" if r["id"] in {"W17", "W18"} else "")
+            route_title = r["title"] + (" (현재 진입 경로 없음)" if r["id"] in {"A04", "W17", "W18"} else "")
             lines.append(f"| {r['id']} | {route_title} | {r['parent']} | {r['kind']} | "
                          f"{device_rule('regular', r)} | {device_rule('ipad', r)} | {device_rule('duo', r)} | "
                          f"`{r['source']}{line}` |")
@@ -154,7 +156,7 @@ def main():
     rows = catalog(index)
     audit_presentations({r["type"] for r in rows})
     inventory(rows)
-    print(f"Audited {len(rows)} source entries; {len(rows) - 2} have current app routes. Actual images use collect-real-captures.py.")
+    print(f"Audited {len(rows)} source entries; {len(rows) - 3} have current app routes. Actual images use collect-real-captures.py.")
 
 
 if __name__ == "__main__":
