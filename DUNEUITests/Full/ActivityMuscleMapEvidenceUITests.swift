@@ -44,8 +44,16 @@ final class ActivityMuscleMapEvidenceUITests: SeededUITestBaseCase {
                        "Returning from a workout must keep the selected muscle")
         XCTAssertTrue(workout.waitForExistence(timeout: 5),
                       "Returning from a workout must keep the chest selection")
-        XCTAssertTrue(element("a03-recovery-evidence").waitForExistence(timeout: 5),
+        let recoveryEvidence = app.buttons["a03-recovery-evidence"].firstMatch
+        XCTAssertTrue(recoveryEvidence.waitForExistence(timeout: 5),
                       "The recovery explanation remains available")
+        reveal(recoveryEvidence)
+        recoveryEvidence.tap()
+        let contribution = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@", "a03-recovery-workout-"
+        )).firstMatch
+        XCTAssertTrue(contribution.waitForExistence(timeout: 5),
+                      "Recovery evidence should list the recorded workout that contributed")
     }
 
     func testRecordedVolumeShowsUnweightedAndNoOriginalStates() {

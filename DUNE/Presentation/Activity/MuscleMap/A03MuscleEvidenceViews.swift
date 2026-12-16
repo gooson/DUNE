@@ -17,6 +17,7 @@ struct A03MuscleRecoveryCard: View {
             Text("\(muscle.displayName) · Recovery Estimate")
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(palette.heroHighlight)
+                .accessibilityIdentifier("musclemap-detail-header")
             if level == .noData {
                 Text("Not enough recent records")
                     .font(.title2.bold())
@@ -59,7 +60,6 @@ struct A03MuscleRecoveryCard: View {
             }
         }
         .onChange(of: muscle) { showsEvidence = false }
-        .accessibilityIdentifier("musclemap-detail-header")
     }
 
     @ViewBuilder
