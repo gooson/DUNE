@@ -715,6 +715,45 @@ enum TestDataSeeder {
                 return set
             }
         }
+        // A03 UI-only evidence adds two source states without changing the
+        // existing chest regression's dates, weights, or expected fatigue.
+        if ProcessInfo.processInfo.arguments.contains("--ui-a03-volume-evidence") {
+            let quadriceps = ExerciseRecord(
+                date: now.addingTimeInterval(-86_400), exerciseType: "strength",
+                duration: 1_200, exerciseDefinitionID: "leg-press",
+                primaryMuscles: [.quadriceps], equipment: .machine
+            )
+            context.insert(quadriceps)
+            quadriceps.sets = [10, 10, 9].enumerated().map { index, reps in
+                let set = WorkoutSet(setNumber: index + 1, weight: 80,
+                                     reps: reps, isCompleted: true)
+                set.exerciseRecord = quadriceps
+                context.insert(set)
+                return set
+            }
+
+            let unweighted = ExerciseRecord(
+                date: now.addingTimeInterval(-2 * 86_400), exerciseType: "strength",
+                duration: 900, exerciseDefinitionID: "overhead-press",
+                primaryMuscles: [.shoulders], equipment: .dumbbell
+            )
+            context.insert(unweighted)
+            unweighted.sets = [8, 10].enumerated().map { index, reps in
+                let set = WorkoutSet(setNumber: index + 1, weight: nil,
+                                     reps: reps, isCompleted: true)
+                set.exerciseRecord = unweighted
+                context.insert(set)
+                return set
+            }
+
+            let missingOriginal = ExerciseRecord(
+                date: now.addingTimeInterval(-3 * 86_400), exerciseType: "strength",
+                duration: 600, exerciseDefinitionID: "standing-calf-raise",
+                primaryMuscles: [.calves], equipment: .machine
+            )
+            missingOriginal.sets = nil
+            context.insert(missingOriginal)
+        }
         do {
             try context.save()
         } catch {

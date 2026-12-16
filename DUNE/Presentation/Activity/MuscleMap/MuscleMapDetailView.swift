@@ -4,6 +4,7 @@ import SwiftUI
 /// Push-navigated from Activity tab when tapping the muscle map area.
 struct MuscleMapDetailView: View {
     let fatigueStates: [MuscleFatigueState]
+    let evidence: MuscleMapEvidence?
     let library: ExerciseLibraryQuerying
 
     @Environment(\.horizontalSizeClass) private var sizeClass
@@ -12,12 +13,19 @@ struct MuscleMapDetailView: View {
     @State private var showing3DMap = false
     @State private var selected3DMuscle: MuscleGroup?
     @State private var mapMode: MuscleRecoveryMapView.MapMode = .recovery
+    @State private var volumeDays = 7
+    @State private var originalWorkout: MuscleMapEvidence.Record?
 
     // Temporary A04 availability gate; retain the 3D destination for a later release.
     private let is3DMuscleMapEntryAvailable = false
 
-    init(fatigueStates: [MuscleFatigueState], library: ExerciseLibraryQuerying = ExerciseLibraryService.shared) {
+    init(
+        fatigueStates: [MuscleFatigueState],
+        evidence: MuscleMapEvidence? = nil,
+        library: ExerciseLibraryQuerying = ExerciseLibraryService.shared
+    ) {
         self.fatigueStates = fatigueStates
+        self.evidence = evidence
         self.library = library
     }
 
@@ -33,7 +41,13 @@ struct MuscleMapDetailView: View {
                 highlightedMuscle: selected3DMuscle
             )
         }
-        .task {
+        .navigationDestination(isPresented: Binding(
+            get: { originalWorkout != nil },
+            set: { if !$0 { originalWorkout = nil } }
+        )) {
+            if let originalWorkout { A03WorkoutRecordView(record: originalWorkout) }
+        }
+        .task(id: evidence?.recoveryCalculatedAt) {
             viewModel.loadData(fatigueStates: fatigueStates)
         }
     }
@@ -52,6 +66,10 @@ struct MuscleMapDetailView: View {
             VStack(spacing: 0) {
                 ScrollView {
                     VStack(spacing: 0) {
+                        if let evidence {
+                            selectedRecovery(evidence)
+                                .padding(.horizontal, DS.Spacing.lg)
+                        }
                         mapContent
                         summaryContent
                     }
@@ -63,7 +81,7 @@ struct MuscleMapDetailView: View {
 
     private var mapContent: some View {
         VStack(spacing: DS.Spacing.lg) {
-            if sizeClass != .regular {
+            if sizeClass != .regular && evidence == nil {
                 recoveryHeader
             }
 
@@ -74,9 +92,11 @@ struct MuscleMapDetailView: View {
                     isExpanded: true,
                     recoverySummaryStates: observedRecoveryStates,
                     modeSelection: $mapMode,
+                    selectedMuscle: evidence == nil ? nil : selectedMuscle,
                     onMuscleSelected: { muscle in
                         withAnimation(reduceMotion ? nil : DS.Animation.snappy) {
-                            viewModel.selectedMuscle = viewModel.selectedMuscle == muscle ? nil : muscle
+                            let clearsSelection = evidence == nil && viewModel.selectedMuscle == muscle
+                            viewModel.selectedMuscle = clearsSelection ? nil : muscle
                         }
                         selected3DMuscle = muscle
                         if is3DMuscleMapEntryAvailable && sizeClass != .regular { showing3DMap = true }
@@ -100,11 +120,19 @@ struct MuscleMapDetailView: View {
 
     private var summaryContent: some View {
         VStack(alignment: .leading, spacing: DS.Spacing.xl) {
-            if sizeClass == .regular {
+            if let evidence {
+                if sizeClass == .regular { selectedRecovery(evidence) }
+                A03RecordedVolumeCard(
+                    muscle: selectedMuscle,
+                    evidence: evidence,
+                    days: $volumeDays,
+                    openRecord: { originalWorkout = $0 }
+                )
+            } else if sizeClass == .regular {
                 recoveryHeader
             }
 
-            // Selected muscle inline detail
+            // Keep the original in-depth calculation and exercise suggestions accessible.
             if let muscle = viewModel.selectedMuscle {
                 MuscleDetailPopover(
                     muscle: muscle,
@@ -163,6 +191,17 @@ struct MuscleMapDetailView: View {
         .padding(.vertical, DS.Spacing.lg)
         .frame(maxWidth: 680)
         .frame(maxWidth: .infinity)
+    }
+
+    private var selectedMuscle: MuscleGroup { viewModel.selectedMuscle ?? .quadriceps }
+
+    private func selectedRecovery(_ evidence: MuscleMapEvidence) -> some View {
+        A03MuscleRecoveryCard(
+            muscle: selectedMuscle,
+            fatigue: fatigueStates.last { $0.muscle == selectedMuscle },
+            evidence: evidence,
+            openRecord: { originalWorkout = $0 }
+        )
     }
 
     private var observedRecoveryStates: [MuscleFatigueState] {
