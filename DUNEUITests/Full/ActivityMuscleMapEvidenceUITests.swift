@@ -180,31 +180,17 @@ final class ActivityMuscleMapEvidenceUITests: SeededUITestBaseCase {
         VisualAudit.capture("A03 dark full muscle analysis expanded")
     }
 
-    func testKoreanLargeTextKeepsVolumeAndControlsReachable() {
-        func launchKoreanDark(largeText: Bool) {
-            var configuration = launchConfiguration
-            configuration.additionalArguments = [
-                "--ui-a03-volume-evidence", "--ui-a03-compact-records", "--ui-test-theme", "redBreath",
-                "--ui-test-style", "dark", "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"
-            ]
-            if largeText {
-                configuration.additionalArguments += [
-                    "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"
-                ]
-            }
-            launchApp(with: configuration)
-            openMuscleMap()
-            selectMuscle("calves")
-        }
-
-        launchKoreanDark(largeText: false)
+    func testKoreanDarkShowsMapAndCompactVolume() {
+        launchKoreanDark()
         addScreenshotAttachment(named: "A03 Korean dark calf muscle map")
         let summary = element("a03-workout-summary")
         XCTAssertTrue(summary.waitForExistence(timeout: 10))
         reveal(summary)
         XCTAssertTrue(summary.label.contains("운동 기록") && summary.label.contains("4"))
         addScreenshotAttachment(named: "A03 Korean dark calf compact volume")
+    }
 
+    func testKoreanLargeTextKeepsVolumeAndControlsReachable() {
         launchKoreanDark(largeText: true)
         let period = app.buttons["a03-volume-period-14"].firstMatch
         XCTAssertTrue(period.waitForExistence(timeout: 10) && period.isSelected)
@@ -224,6 +210,22 @@ final class ActivityMuscleMapEvidenceUITests: SeededUITestBaseCase {
         reveal(last)
         XCTAssertTrue(last.isHittable && app.windows.firstMatch.frame.contains(last.frame))
         addScreenshotAttachment(named: "A03 Korean dark accessibility workout records")
+    }
+
+    private func launchKoreanDark(largeText: Bool = false) {
+        var configuration = launchConfiguration
+        configuration.additionalArguments = [
+            "--ui-a03-volume-evidence", "--ui-a03-compact-records", "--ui-test-theme", "redBreath",
+            "--ui-test-style", "dark", "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"
+        ]
+        if largeText {
+            configuration.additionalArguments += [
+                "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"
+            ]
+        }
+        launchApp(with: configuration)
+        openMuscleMap()
+        selectMuscle("calves")
     }
 
     private func openMuscleMap() {
