@@ -72,8 +72,10 @@ struct A03MuscleRecoveryCard: View {
 
     private var evidenceRows: some View {
         VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-            Text("Recent workout load and elapsed time inform this estimate. Supporting muscles contribute 40% of the workout load.")
+            let supportingShare = FatigueCalculationService.secondaryEngagement.formatted(.percent)
+            Text("Recent workout load and elapsed time inform this estimate. Supporting muscles contribute \(supportingShare) of the workout load.")
                 .font(.footnote)
+                .accessibilityIdentifier("a03-recovery-evidence-description")
             let bySource = Dictionary(evidence.records.map { ($0.sourceID, $0) }, uniquingKeysWith: { first, _ in first })
             ForEach(contributions) { contribution in
                 if let id = contribution.sourceID, let record = bySource[id] {

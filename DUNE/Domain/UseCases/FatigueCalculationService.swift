@@ -35,7 +35,7 @@ struct FatigueCalculationService: FatigueCalculating, Sendable {
     /// Primary muscle gets full load contribution.
     private let primaryEngagement: Double = 1.0
     /// Secondary muscle gets partial load contribution.
-    private let secondaryEngagement: Double = 0.4
+    static let secondaryEngagement: Double = 0.4
 
     // MARK: - Public API
 
@@ -187,7 +187,7 @@ struct FatigueCalculationService: FatigueCalculating, Sendable {
             return primaryEngagement
         }
         if record.secondaryMuscles.contains(muscle) {
-            return secondaryEngagement
+            return Self.secondaryEngagement
         }
         return 0
     }

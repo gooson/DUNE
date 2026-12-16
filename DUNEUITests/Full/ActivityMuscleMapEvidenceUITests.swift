@@ -52,6 +52,12 @@ final class ActivityMuscleMapEvidenceUITests: SeededUITestBaseCase {
         )).firstMatch
         XCTAssertTrue(contribution.waitForExistence(timeout: 5),
                       "Recovery evidence should list the recorded workout that contributed")
+        let description = app.staticTexts["a03-recovery-evidence-description"].firstMatch
+        XCTAssertTrue(description.waitForExistence(timeout: 5))
+        XCTAssertTrue(description.label.contains("40%"), "The shared fatigue factor should use the current locale")
+        reveal(description)
+        addScreenshotAttachment(named: "A03 expanded recovery evidence")
+        VisualAudit.capture("A03 expanded recovery evidence")
     }
 
     func testRecordedVolumeShowsUnweightedAndNoOriginalStates() {
