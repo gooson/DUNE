@@ -1788,6 +1788,40 @@
         }
       }
     },
+    "%@, back of body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@、体の背面"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, 몸 뒤쪽"
+          }
+        }
+      }
+    },
+    "%@, front of body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@、体の前面"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, 몸 앞쪽"
+          }
+        }
+      }
+    },
     "%@, No record" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10460,6 +10494,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "등 근육"
+          }
+        }
+      }
+    },
+    "Back of Body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "後ろ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "뒤"
           }
         }
       }
@@ -29273,6 +29324,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "앞 무릎"
+          }
+        }
+      }
+    },
+    "Front of Body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앞"
           }
         }
       }

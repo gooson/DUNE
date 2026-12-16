@@ -47,7 +47,7 @@ struct A03MuscleRecoveryCard: View {
             } else {
                 Text(level.displayName)
                     .font(.title2.bold())
-                    .foregroundStyle(palette.ink)
+                    .foregroundStyle(level.color(for: colorScheme))
                 Text("L\(level.rawValue, specifier: "%lld") / L10")
                     .font(.subheadline.weight(.semibold).monospacedDigit())
                     .foregroundStyle(palette.muted)
@@ -158,7 +158,10 @@ struct A03RecordedVolumeCard: View {
                 if !summary.records.isEmpty {
                     Divider().accessibilityHidden(true)
                     workoutSummary(summary)
-                    recordRows(Array(summary.records.prefix(showsMore ? summary.records.count : visibleRecordCount)))
+                    recordRows(
+                        Array(summary.records.prefix(showsMore ? summary.records.count : visibleRecordCount)),
+                        showsSetAvailability: summary.records.contains(where: \.hasOriginalSets)
+                    )
                     if summary.records.count > visibleRecordCount {
                         disclosure(
                             showsMore ? Text("Show Less") : Text("Show \(summary.records.count - visibleRecordCount, specifier: "%lld") more"),
@@ -172,7 +175,10 @@ struct A03RecordedVolumeCard: View {
                         Text("Workouts without a muscle group (\(summary.unmappedRecords.count, specifier: "%lld"))"),
                         isExpanded: $showsUnmapped, id: "a03-unmapped"
                     )
-                    if showsUnmapped { recordRows(summary.unmappedRecords) }
+                    if showsUnmapped {
+                        recordRows(summary.unmappedRecords,
+                                   showsSetAvailability: summary.unmappedRecords.contains(where: \.hasOriginalSets))
+                    }
                 }
             }
         }
@@ -352,7 +358,7 @@ struct A03RecordedVolumeCard: View {
         .accessibilityLabel(weighted ? Text("Training Volume by Day") : Text("Reps by Day"))
     }
 
-    private func recordRows(_ records: [MuscleMapEvidence.Record]) -> some View {
+    private func recordRows(_ records: [MuscleMapEvidence.Record], showsSetAvailability: Bool) -> some View {
         ForEach(Array(records.enumerated()), id: \.element.sourceID) { index, record in
             if index > 0 { Divider().accessibilityHidden(true) }
             Button { openRecord(record) } label: {
@@ -369,6 +375,12 @@ struct A03RecordedVolumeCard: View {
                             Text(record.exerciseName).font(.subheadline.weight(.semibold))
                             Text(record.date, format: .dateTime.month().day().hour().minute())
                                 .font(.caption).foregroundStyle(.secondary)
+                            if record.secondaryMuscles.contains(muscle) && !record.primaryMuscles.contains(muscle) {
+                                Text("Supporting Muscle").font(.caption).foregroundStyle(.secondary)
+                            }
+                            if showsSetAvailability && !record.hasOriginalSets {
+                                Text("Original sets unavailable").font(.caption).foregroundStyle(.secondary)
+                            }
                         }
                         if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: 0) }
                         recordValue(record)

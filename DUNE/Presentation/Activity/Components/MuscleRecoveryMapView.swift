@@ -41,14 +41,16 @@ struct MuscleRecoveryMapView: View {
             headerSection
             if let detailRecovery {
                 if dynamicTypeSize >= .xxLarge {
-                    detailRecovery
-                    bodyDiagramSection
+                    stackedRecovery(detailRecovery)
                 } else {
-                    HStack(alignment: .top, spacing: DS.Spacing.sm) {
-                        detailRecovery
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        bodyDiagramSection
-                            .frame(maxWidth: .infinity)
+                    ViewThatFits(in: .horizontal) {
+                        HStack(alignment: .center, spacing: DS.Spacing.sm) {
+                            recoveryStatus(detailRecovery)
+                                .frame(minWidth: 132, maxWidth: .infinity, alignment: .leading)
+                            bodyDiagramSection
+                                .frame(minWidth: 140, maxWidth: .infinity)
+                        }
+                        stackedRecovery(detailRecovery)
                     }
                 }
                 detailRecovery.expandedEvidence
@@ -71,6 +73,20 @@ struct MuscleRecoveryMapView: View {
             }
         }
         .animation(.easeInOut(duration: 0.3), value: selectedMode)
+    }
+
+    private func stackedRecovery(_ detailRecovery: A03MuscleRecoveryCard) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+            recoveryStatus(detailRecovery)
+            bodyDiagramSection
+        }
+    }
+
+    private func recoveryStatus(_ detailRecovery: A03MuscleRecoveryCard) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+            detailRecovery
+            legendRow
+        }
     }
 
     // MARK: - Header
@@ -201,7 +217,7 @@ struct MuscleRecoveryMapView: View {
                 ForEach([true, false], id: \.self) { isFront in
                     VStack(spacing: DS.Spacing.xs) {
                         if selectedMuscle != nil {
-                            Text(isFront ? "Front View" : "Back View")
+                            (isFront ? Text("Front of Body") : Text("Back of Body"))
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                                 .accessibilityHidden(true)
@@ -213,7 +229,7 @@ struct MuscleRecoveryMapView: View {
             }
             .frame(maxWidth: .infinity, alignment: .center)
 
-            if detailRecovery == nil || sizeClass == .regular || dynamicTypeSize >= .xxLarge { legendRow }
+            if detailRecovery == nil { legendRow }
         }
     }
 
@@ -253,7 +269,7 @@ struct MuscleRecoveryMapView: View {
                             .frame(width: size.width, height: size.height)
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(Text(part.muscle.displayName))
+                    .accessibilityLabel(muscleLabel(part.muscle, isFront: isFront))
                     .accessibilityValue(muscleValue(state: byMuscle[part.muscle]))
                     .accessibilityAddTraits(selectedMuscle == part.muscle ? .isSelected : [])
                     .accessibilityIdentifier(
@@ -267,6 +283,13 @@ struct MuscleRecoveryMapView: View {
         .aspectRatio(aspectRatio, contentMode: .fit)
         .frame(maxHeight: isExpanded ? expandedDiagramHeight : 240)
         .clipped()
+    }
+
+    private func muscleLabel(_ muscle: MuscleGroup, isFront: Bool) -> Text {
+        guard detailRecovery != nil else { return Text(muscle.displayName) }
+        return isFront
+            ? Text("\(muscle.displayName), front of body")
+            : Text("\(muscle.displayName), back of body")
     }
 
     private var expandedDiagramHeight: CGFloat {

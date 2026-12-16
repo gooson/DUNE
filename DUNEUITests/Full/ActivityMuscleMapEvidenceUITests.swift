@@ -153,6 +153,14 @@ final class ActivityMuscleMapEvidenceUITests: SeededUITestBaseCase {
         addScreenshotAttachment(named: "A03 dark calf expanded four records")
         VisualAudit.capture("A03 dark calf expanded four records")
 
+        let lastWorkout = workouts.element(boundBy: 3)
+        reveal(lastWorkout)
+        lastWorkout.tap()
+        XCTAssertTrue(element("a03-original-unavailable").waitForExistence(timeout: 5))
+        returnToMuscleMap()
+        XCTAssertTrue(more.waitForExistence(timeout: 5))
+        XCTAssertEqual(workouts.count, 4, "The disclosure stays expanded when returning from a workout")
+
         let unmapped = app.buttons["a03-unmapped"].firstMatch
         XCTAssertTrue(unmapped.waitForExistence(timeout: 5))
         XCTAssertEqual(unmapped.value as? String, "Collapsed")
