@@ -245,12 +245,14 @@ final class ActivityMuscleMapEvidenceUITests: SeededUITestBaseCase {
         if !option.isHittable {
             let menu = app.collectionViews.containing(.button, identifier: "a03-muscle-option-chest").firstMatch
             if menu.exists {
-                // At accessibility sizes UIKit exposes only the leading rows of its scrollable menu.
+                // UIKit replaces offscreen menu rows. Anchor the drag to the app after measuring the menu once.
+                let frame = menu.frame
+                let start = app.coordinate(withNormalizedOffset: .zero).withOffset(
+                    CGVector(dx: frame.midX, dy: frame.minY + min(frame.height / 3, 220))
+                )
+                let end = start.withOffset(CGVector(dx: 0, dy: -160))
                 for _ in 0..<8 where !option.isHittable {
-                    let start = menu.coordinate(withNormalizedOffset: .zero).withOffset(
-                        CGVector(dx: menu.frame.width / 2, dy: 220)
-                    )
-                    start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -160)))
+                    start.press(forDuration: 0.05, thenDragTo: end)
                 }
             }
         }
