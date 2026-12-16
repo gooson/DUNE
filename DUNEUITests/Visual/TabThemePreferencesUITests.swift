@@ -60,6 +60,14 @@ final class TabThemePreferencesUITests: SeededUITestBaseCase {
         addScreenshotAttachment(named: "S01-tab-layout-today-only-draft")
         tap("settings-tab-layout-save")
         _ = waitForElement(AXID.dashboardHeroCondition)
+        for (url, screen) in [
+            ("dune://widget/plan", "weekly-workout-plan"),
+            ("dune://widget/score/wellness?period=week", "wellness-score-detail-screen"),
+            ("dune://widget/today", "dashboard-root-scroll")
+        ] {
+            app.open(URL(string: url)!)
+            _ = waitForElement(screen, timeout: 30)
+        }
         navigateToSettings()
         for (section, root, phase) in [
             ("train", AXID.activityHeroReadiness, "A01"),
