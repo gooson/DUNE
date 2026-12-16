@@ -6,6 +6,15 @@ final class ActivityMuscleMapRegressionTests: ActivityExerciseSeededUITestBaseCa
 
     // MARK: - MuscleMapDetailView Tests
 
+    private func openMuscleAnalysis() {
+        let analysis = app.buttons["a03-analysis"].firstMatch
+        let summary = app.scrollViews["musclemap-detail-summary-scroll"].firstMatch
+        let scroll = summary.exists ? summary : app.scrollViews["musclemap-detail-map-scroll"].firstMatch
+        XCTAssertTrue(analysis.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.revealFullyVisible(analysis.identifier, in: scroll, maxMoves: 12))
+        analysis.tap()
+    }
+
     func testMuscleMapDetailViewLoads() throws {
         navigateToMuscleMapDetail()
 
@@ -16,6 +25,8 @@ final class ActivityMuscleMapRegressionTests: ActivityExerciseSeededUITestBaseCa
     func testMuscleMapDetailViewShowsVolumeSectionWithSeededData() throws {
         navigateToMuscleMapDetail()
 
+        openMuscleAnalysis()
+
         let volumeSection = app.descendants(matching: .any)[AXID.muscleMapDetailVolumeSection].firstMatch
         XCTAssertTrue(
             volumeSection.waitForExistence(timeout: 10),
@@ -25,6 +36,8 @@ final class ActivityMuscleMapRegressionTests: ActivityExerciseSeededUITestBaseCa
 
     func testMuscleMapDetailViewShowsRecoverySectionWithSeededData() throws {
         navigateToMuscleMapDetail()
+
+        openMuscleAnalysis()
 
         let recoverySection = app.descendants(matching: .any)[AXID.muscleMapDetailRecoverySection].firstMatch
         XCTAssertTrue(
@@ -129,9 +142,7 @@ final class ActivityMuscleMapRegressionTests: ActivityExerciseSeededUITestBaseCa
 
         let map = app.scrollViews["musclemap-detail-map-scroll"].firstMatch
         XCTAssertTrue(map.waitForExistence(timeout: 10), "The regular map pane must exist")
-        let mode = map.segmentedControls["activity-muscle-map-mode"].firstMatch
-        XCTAssertTrue(mode.waitForExistence(timeout: 5))
-        let sets = mode.buttons["Sets"].firstMatch
+        let sets = map.buttons["a03-map-mode-1"].firstMatch
         XCTAssertTrue(sets.waitForExistence(timeout: 5) && sets.isHittable)
         sets.auditTap()
         let legend = map.descendants(matching: .any)["activity-muscle-map-legend-sets"].firstMatch
@@ -218,9 +229,9 @@ final class ActivityMuscleMapRegressionTests: ActivityExerciseSeededUITestBaseCa
         let summaryScroll = app.scrollViews["musclemap-detail-summary-scroll"].firstMatch
         XCTAssertTrue(mapScroll.waitForExistence(timeout: 10) && summaryScroll.waitForExistence(timeout: 10),
                       "Regular Muscle Map should expose both native pane scroll views")
-        let header = summaryScroll.descendants(matching: .any)["musclemap-detail-header"].firstMatch
+        let header = mapScroll.descendants(matching: .any)["musclemap-detail-header"].firstMatch
         XCTAssertTrue(header.waitForExistence(timeout: 5),
-                      "The recovery header should start the secondary pane on regular iPad")
+                      "The recovery header should share the map pane on regular iPad")
         let frontCalves = mapScroll.buttons["musclemap-body-front-calves"].firstMatch
         XCTAssertTrue(frontCalves.waitForExistence(timeout: 5),
                       "The original front calf hit target should remain in the SVG map")
@@ -250,10 +261,6 @@ final class ActivityMuscleMapRegressionTests: ActivityExerciseSeededUITestBaseCa
         let inlineDetail = app.descendants(matching: .any)["musclemap-detail-selected-muscle"].firstMatch
         let screen3D = app.descendants(matching: .any)[AXID.activityMuscleMap3DScreen].firstMatch
         XCTAssertTrue(detailScreen.exists, "Muscle selection should remain on the 2D detail screen")
-        XCTAssertTrue(inlineDetail.waitForExistence(timeout: 5), "Selected muscle detail should appear inline")
-        let calculation = app.buttons["activity-muscle-detail-calculation"].firstMatch
-        XCTAssertTrue(calculation.waitForExistence(timeout: 5),
-                      "The selected muscle should retain its calculation button accessibility ID")
         XCTAssertFalse(screen3D.exists, "Muscle selection should not open the 3D viewer")
         let primaryScroll = app.scrollViews.firstMatch
         let visibleMap = primaryScroll.frame.intersection(app.windows.firstMatch.frame)
@@ -273,6 +280,11 @@ final class ActivityMuscleMapRegressionTests: ActivityExerciseSeededUITestBaseCa
         addScreenshotAttachment(named: "A03 2D muscle selection and disabled 3D entry")
         VisualAudit.capture("A03 2D muscle selection and disabled 3D entry")
 
+        openMuscleAnalysis()
+        XCTAssertTrue(inlineDetail.waitForExistence(timeout: 5), "Selected muscle detail should appear inline")
+        let calculation = app.buttons["activity-muscle-detail-calculation"].firstMatch
+        XCTAssertTrue(calculation.waitForExistence(timeout: 5),
+                      "The selected muscle should retain its calculation button accessibility ID")
         let summaryScroll = app.scrollViews["musclemap-detail-summary-scroll"].firstMatch
         let compactScroll = app.scrollViews["musclemap-detail-map-scroll"].firstMatch
         let detailScroll = summaryScroll.exists ? summaryScroll : compactScroll

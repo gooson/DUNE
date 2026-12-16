@@ -754,6 +754,28 @@ enum TestDataSeeder {
             )
             missingOriginal.sets = nil
             context.insert(missingOriginal)
+
+            // The compact A03 audit exercises the three-row disclosure and
+            // period summary without changing the established volume fixture.
+            if ProcessInfo.processInfo.arguments.contains("--ui-a03-compact-records") {
+                for (index, minutes) in [5.0, 8, 12].enumerated() {
+                    let record = ExerciseRecord(
+                        date: now.addingTimeInterval(-Double(index + 4) * 86_400),
+                        exerciseType: "Walking", duration: minutes * 60,
+                        exerciseDefinitionID: nil,
+                        primaryMuscles: [.calves]
+                    )
+                    record.sets = nil
+                    context.insert(record)
+                }
+                let unmapped = ExerciseRecord(
+                    date: now.addingTimeInterval(-86_400), exerciseType: "walking",
+                    duration: 240, exerciseDefinitionID: nil,
+                    primaryMuscles: [], equipment: nil
+                )
+                unmapped.sets = nil
+                context.insert(unmapped)
+            }
         }
         do {
             try context.save()
