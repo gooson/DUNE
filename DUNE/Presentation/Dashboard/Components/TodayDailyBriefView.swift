@@ -13,126 +13,249 @@ struct TodayDailyBriefView: View {
     let canReadHealth: Bool
     var revision = 0
     var historicalSleep: TodayHistoricalSleep?
+    var workouts: [TodayInsight.Workout] = []
+    var completion: TodayInsight.Completion?
+    var activityPartial = false
+    var activityLoading = false
+    var retryActivity: (() -> Void)?
 
     @Environment(\.calendar) private var calendar
-    @Environment(\.dynamicTypeSize) private var dynamicType
-    @State private var evidence: TodayBriefEvidence?
+    @State private var read: Read?
+    @State private var stepRead: StepRead?
+    @State private var retry = 0
 
-    private struct LoadID: Equatable {
+    private struct Scope: Equatable {
         let day: Date
         let calendar: Calendar
         let canReadHealth: Bool
+    }
+
+    private struct Request: Equatable {
+        let scope: Scope
         let revision: Int
+        let retry: Int
+    }
+
+    private struct StepRequest: Equatable {
+        let read: Request
+        let window: Int
+    }
+
+    private struct Read {
+        let scope: Scope
+        let evidence: TodayBriefEvidence
+        let cutoff: Date
+    }
+
+    private struct StepRead {
+        let scope: Scope
+        let cutoff: Date
+        let value: Double?
+        let failed: Bool
     }
 
     var body: some View {
-        DashboardSupportCard {
-            VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                Text("Daily Brief").font(.headline)
-                    .accessibilityAddTraits(.isHeader)
-                    .accessibilityIdentifier("today-brief-heading")
+        TimelineView(.everyMinute) { _ in
+            let now = DashboardClock.now()
+            let scope = Scope(day: day, calendar: calendar, canReadHealth: canReadHealth)
+            let historical = day < calendar.startOfDay(for: now)
+            let includesSteps = !historical && calendar.component(.hour, from: now) >= 17
+            let request = Request(scope: scope, revision: revision, retry: retry)
+            let seconds = now.timeIntervalSinceReferenceDate
+            let stepRequest = includesSteps && canReadHealth
+                ? StepRequest(read: request, window: Int(seconds / 300)) : nil
+            let current = read.flatMap { $0.scope == scope ? $0 : nil }
+            let steps = includesSteps ? stepRead.flatMap { $0.scope == scope ? $0 : nil } : nil
+            let insight = current.map { snapshot(for: $0, steps: steps, now: now, historical: historical) }
 
-                if let evidence {
-                    summary(evidence)
-                    NavigationLink {
-                        TodayBriefEvidenceView(day: day, evidence: evidence, historicalSleep: historicalSleep)
-                    } label: {
-                        CardNavigationHeader { Label("Measurement evidence", systemImage: "waveform.path.ecg") }
+            DashboardSupportCard {
+                VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                    header(snapshot: insight, historical: historical)
+                    if let insight {
+                        insightSummary(insight)
+                        NavigationLink {
+                            TodayBriefEvidenceView(snapshot: insight)
+                        } label: {
+                            CardNavigationHeader { Label("Measurement evidence", systemImage: "waveform.path.ecg") }
+                                .frame(minHeight: 44)
+                        }
+                        .buttonStyle(CardNavigationButtonStyle())
+                        .accessibilityIdentifier("today-brief-evidence-link")
+                    } else {
+                        ProgressView()
+                            .accessibilityLabel(Text("Loading measurements"))
                     }
-                    .buttonStyle(CardNavigationButtonStyle())
-                    .accessibilityIdentifier("today-brief-evidence-link")
-                } else {
-                    sleepSummary(nil)
-                    ProgressView()
-                        .accessibilityLabel(Text("Loading measurements"))
-                }
 
-                Divider()
-                TodayPlannedWorkoutLink(day: day)
+                    Divider()
+                    TodayPlannedWorkoutLink(day: day)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .task(id: LoadID(day: day, calendar: calendar, canReadHealth: canReadHealth, revision: revision)) {
-            await loadEvidence()
+            .task(id: request) {
+                await load(request, now: now)
+            }
+            .task(id: stepRequest) {
+                guard let stepRequest else { return }
+                await loadSteps(scope: stepRequest.read.scope, cutoff: now)
+            }
         }
     }
 
-    @ViewBuilder
-    private func summary(_ evidence: TodayBriefEvidence) -> some View {
-        if let comparison = evidence.sleepComparison {
-            TodayBriefEvidenceView.sleepInterpretation(comparison)
-                .font(DS.Typography.sectionTitle)
-                .foregroundStyle(.primary)
-                .accessibilityIdentifier("today-brief-sleep-interpretation")
+    private func header(snapshot: TodayInsightSnapshot?, historical: Bool) -> some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .firstTextBaseline) {
+                heading(historical: historical)
+                Spacer(minLength: DS.Spacing.sm)
+                if let snapshot, !historical { cutoff(snapshot) }
+            }
+            VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                heading(historical: historical)
+                if let snapshot, !historical { cutoff(snapshot) }
+            }
         }
-        let metrics = dynamicType.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.sm))
-            : AnyLayout(HStackLayout(alignment: .top, spacing: DS.Spacing.md))
-        metrics {
-            sleepSummary(evidence.sleep.reading)
-            if let rhr = evidence.restingHeartRate.reading {
-                TodayBriefMeasurement(metric: .rhr, value: rhr.value)
+    }
+
+    private func heading(historical: Bool) -> some View {
+        (historical ? Text("Records for \(day.formatted(.dateTime.month(.abbreviated).day()))") : Text("Today Insight"))
+            .font(.headline)
+            .accessibilityAddTraits(.isHeader)
+            .accessibilityIdentifier("today-brief-heading")
+    }
+
+    private func cutoff(_ snapshot: TodayInsightSnapshot) -> some View {
+        let time = snapshot.cutoff.formatted(date: .omitted, time: .shortened)
+        let caption: Text
+        if case .sleep = snapshot.focus {
+            caption = Text("Checked at \(time)")
+        } else {
+            caption = Text("Through \(time)")
+        }
+        return caption
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(.secondary)
+    }
+
+    private func snapshot(for read: Read, steps: StepRead?, now: Date, historical: Bool) -> TodayInsightSnapshot {
+        let partial = activityPartial || !canReadHealth || steps?.failed == true
+        let activityCutoff = steps?.cutoff ?? now
+        var focus = TodayInsight.focus(day: day, now: now, calendar: calendar, workouts: workouts,
+                                      completion: completion, steps: steps?.value, partial: partial)
+        #if DEBUG
+        if isInsightFailureFixture(retry: retry) { focus = .sleep }
+        #endif
+        let cutoff: Date
+        switch focus {
+        case .sleep: cutoff = read.cutoff
+        case .pending, .workout: cutoff = now
+        case .activity:
+            cutoff = activityCutoff
+            focus = .activity(TodayInsight.activity(day: day, asOf: cutoff, calendar: calendar, workouts: workouts,
+                                                    steps: steps?.value, partial: partial))
+        }
+        return TodayInsightSnapshot(day: day, cutoff: cutoff, historical: historical,
+                                    canReadHealth: canReadHealth, evidence: read.evidence,
+                                    historicalSleep: historicalSleep, focus: focus,
+                                    activityLoading: activityLoading || (canReadHealth && steps == nil))
+    }
+
+    @ViewBuilder
+    private func insightSummary(_ snapshot: TodayInsightSnapshot) -> some View {
+        TodayInsightHighlight(snapshot: snapshot)
+        if case .sleep = snapshot.focus {
+            if let sleep = snapshot.evidence.sleep.reading, let comparison = snapshot.evidence.sleepComparison {
+                TodayInsightSleepBars(minutes: sleep.value, comparison: comparison, historical: snapshot.historical)
+            }
+            if snapshot.sleepMinutes != nil, let rhr = snapshot.evidence.restingHeartRate.reading {
+                LabeledContent(VitalSourceMetric.rhr.title, value: VitalSourceMetric.rhr.formatted(rhr.value))
+                    .font(.subheadline)
                     .accessibilityIdentifier("today-brief-rhr")
             }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        if case .missing = evidence.hrv {
-            Text(calendar.isDateInToday(day) ? LocalizedStringKey("No HRV reading yet today") : LocalizedStringKey("No HRV reading on this date"))
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .accessibilityIdentifier("today-brief-hrv-missing")
-        } else if case .unavailable = evidence.hrv {
-            Text("HRV could not be loaded")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .accessibilityIdentifier("today-brief-hrv-unavailable")
-        } else if evidence.sleep.reading == nil && evidence.restingHeartRate.reading == nil,
-                  let hrv = evidence.hrv.reading {
-            TodayBriefMeasurement(metric: .hrv, value: hrv.value)
-        }
-    }
-
-    @ViewBuilder
-    private func sleepSummary(_ reading: VitalSourceDay?) -> some View {
-        if let reading {
-            TodayBriefMeasurement(metric: .sleep, value: reading.value)
-                .accessibilityIdentifier(historicalSleep == nil ? "today-brief-sleep" : "today-date-sleep")
-        } else if let historicalSleep {
-            LabeledContent("Sleep") {
-                switch historicalSleep {
-                case .recorded(let minutes):
-                    Text(VitalSourceMetric.sleep.formatted(minutes))
-                case .noRecord:
-                    Text("No record").foregroundStyle(.secondary)
-                case .noHealthAccess:
-                    Text("Health data unavailable").foregroundStyle(.secondary)
-                case .readFailed:
-                    Text("Unable to load data.").foregroundStyle(.secondary)
-                }
+            if case .missing = snapshot.evidence.hrv, !snapshot.historical, !snapshot.failed {
+                Text("No HRV reading yet today")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("today-brief-hrv-missing")
+            } else if case .unavailable = snapshot.evidence.hrv, !snapshot.failed, snapshot.canReadHealth {
+                Text("HRV could not be loaded")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("today-brief-hrv-unavailable")
             }
-            .accessibilityIdentifier("today-date-sleep")
+        } else if case .activity(let activity) = snapshot.focus {
+            TodayInsightActivityBars(activity: activity)
+        }
+
+        if snapshot.failed || snapshot.canReadHealth && snapshot.activityUnavailable {
+            Button("Retry") {
+                retry += 1
+                retryActivity?()
+            }
+            .buttonStyle(.bordered)
+            .frame(minHeight: 44)
+            .accessibilityIdentifier("today-insight-retry")
         }
     }
 
-    private func loadEvidence() async {
-        if !canReadHealth { evidence = nil }
-        let now = Date.now
-        guard let interval = calendar.dateInterval(of: .day, for: day) else { return }
-        let asOf = min(now, interval.end.addingTimeInterval(-0.001))
-        async let sleep = fetch(.sleep, asOf: asOf)
-        async let hrv = fetch(.hrv, asOf: asOf)
-        async let rhr = fetch(.rhr, asOf: asOf)
-        let result = await TodayBriefEvidence(day: day, asOf: asOf, calendar: calendar, sleep: sleep, hrv: hrv, rhr: rhr)
+    private func load(_ request: Request, now: Date) async {
+        let scope = request.scope
+        guard let interval = scope.calendar.dateInterval(of: .day, for: scope.day) else { return }
+        let cutoff = min(now, interval.end)
+        let asOf = min(cutoff, interval.end.addingTimeInterval(-0.001))
+        let evidence = await loadVitals(scope: scope, asOf: asOf, retry: request.retry)
         guard !Task.isCancelled else { return }
-        evidence = result
+        read = Read(scope: scope, evidence: evidence, cutoff: cutoff)
     }
 
-    private func fetch(_ metric: VitalSourceMetric, asOf: Date) async -> [VitalSourceDay]? {
-        guard canReadHealth else { return nil }
+    private func loadVitals(scope: Scope, asOf: Date, retry: Int) async -> TodayBriefEvidence {
+        #if DEBUG
+        if isInsightFailureFixture(retry: retry) {
+            return TodayBriefEvidence(day: scope.day, asOf: asOf, calendar: scope.calendar, sleep: nil, hrv: nil, rhr: nil)
+        }
+        #endif
+        async let sleep = fetch(.sleep, asOf: asOf, canRead: scope.canReadHealth)
+        async let hrv = fetch(.hrv, asOf: asOf, canRead: scope.canReadHealth)
+        async let rhr = fetch(.rhr, asOf: asOf, canRead: scope.canReadHealth)
+        return await TodayBriefEvidence(day: scope.day, asOf: asOf, calendar: scope.calendar,
+                                        sleep: sleep, hrv: hrv, rhr: rhr)
+    }
+
+    #if DEBUG
+    private func isInsightFailureFixture(retry: Int) -> Bool {
+        let arguments = ProcessInfo.processInfo.arguments
+        return retry == 0 && arguments.contains("--uitesting") && arguments.contains("--ui-today-insight-error")
+    }
+    #endif
+
+    private func loadSteps(scope: Scope, cutoff: Date) async {
+        guard let start = scope.calendar.dateInterval(of: .day, for: scope.day)?.start, cutoff > start else { return }
+        let result: StepRead
+        do {
+            let value = try await activitySteps(in: DateInterval(start: start, end: cutoff))
+            result = StepRead(scope: scope, cutoff: cutoff, value: value, failed: false)
+        } catch {
+            AppLogger.ui.notice("Today insight could not read step totals")
+            result = StepRead(scope: scope, cutoff: cutoff, value: nil, failed: true)
+        }
+        guard !Task.isCancelled else { return }
+        stepRead = result
+    }
+
+    private func activitySteps(in interval: DateInterval) async throws -> Double? {
+        #if DEBUG
+        let arguments = ProcessInfo.processInfo.arguments
+        if arguments.contains("--uitesting"), arguments.contains("--ui-today-insight-fixture") {
+            return 8_426
+        }
+        #endif
+        return try await StepsQueryService(manager: .shared).fetchSteps(in: interval)
+    }
+
+    private func fetch(_ metric: VitalSourceMetric, asOf: Date, canRead: Bool) async -> [VitalSourceDay]? {
+        guard canRead else { return nil }
         do {
             return try await VitalSourceLoader.fetch(metric, now: asOf)
         } catch {
-            AppLogger.ui.error("Today brief could not load \(metric.rawValue, privacy: .public): \(error.localizedDescription)")
+            AppLogger.ui.notice("Today insight could not read \(metric.rawValue, privacy: .public)")
             return nil
         }
     }
@@ -196,6 +319,7 @@ private struct TodayPlannedWorkoutLink: View {
                         }
                     }
                 }
+                .frame(minHeight: 44)
             }
             .buttonStyle(CardNavigationButtonStyle())
             .accessibilityIdentifier("today-brief-planned-link")
@@ -220,9 +344,15 @@ private struct TodayPlannedWorkoutLink: View {
 }
 
 struct TodayBriefEvidenceView: View {
-    let day: Date
-    let evidence: TodayBriefEvidence
-    let historicalSleep: TodayHistoricalSleep?
+    @State private var snapshot: TodayInsightSnapshot
+
+    init(snapshot: TodayInsightSnapshot) {
+        _snapshot = State(initialValue: snapshot)
+    }
+
+    private var day: Date { snapshot.day }
+    private var evidence: TodayBriefEvidence { snapshot.evidence }
+    private var historicalSleep: TodayHistoricalSleep? { snapshot.historicalSleep }
 
     var body: some View {
         ScrollView {
@@ -230,36 +360,11 @@ struct TodayBriefEvidenceView: View {
                 Text(day.formatted(date: .complete, time: .omitted))
                     .font(.headline)
                     .accessibilityIdentifier("today-brief-evidence-date")
-                HeroCard(tintColor: DS.Color.sleep) {
-                    VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                        if let sleep = evidence.sleep.reading {
-                            TodayBriefMeasurement(metric: .sleep, value: sleep.value)
-                            Text(sleep.measuredAt, format: .dateTime.hour().minute())
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                            if let comparison = evidence.sleepComparison {
-                                sleepComparison(comparison, minutes: sleep.value)
-                            }
-                            NavigationLink {
-                                WellnessVitalSourceDetailsView(metric: .sleep, day: sleep)
-                            } label: {
-                                CardNavigationHeader {
-                                    Label("Measurement sources", systemImage: "waveform.path.ecg")
-                                }
-                            }
-                            .buttonStyle(CardNavigationButtonStyle())
-                            .accessibilityValue(Text(VitalSourceMetric.sleep.formatted(sleep.value)))
-                            .accessibilityIdentifier("today-brief-source-sleep")
-                        } else if case .recorded(let minutes) = historicalSleep {
-                            TodayBriefMeasurement(metric: .sleep, value: minutes)
-                            Text("Measurement sources unavailable")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        } else {
-                            evidenceRow(.sleep, source: evidence.sleep)
-                        }
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                TodayInsightEvidenceHeader(snapshot: snapshot)
+                if case .sleep = snapshot.focus {
+                    HeroCard(tintColor: DS.Color.sleep) { sleepEvidence }
+                } else {
+                    StandardCard { sleepEvidence }
                 }
                 StandardCard {
                     VStack(alignment: .leading, spacing: DS.Spacing.sm) {
@@ -282,6 +387,48 @@ struct TodayBriefEvidenceView: View {
         }
         .background { DetailWaveBackground() }
         .englishNavigationTitle("Measurement Evidence")
+    }
+
+    private var sleepEvidence: some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+            if let sleep = evidence.sleep.reading {
+                sleepEvidenceValue(sleep.value)
+                Text(sleep.measuredAt, format: .dateTime.hour().minute())
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                if let comparison = evidence.sleepComparison {
+                    sleepComparison(comparison, minutes: sleep.value)
+                }
+                NavigationLink {
+                    WellnessVitalSourceDetailsView(metric: .sleep, day: sleep)
+                } label: {
+                    CardNavigationHeader {
+                        Label("Measurement sources", systemImage: "waveform.path.ecg")
+                    }
+                }
+                .buttonStyle(CardNavigationButtonStyle())
+                .accessibilityValue(Text(VitalSourceMetric.sleep.formatted(sleep.value)))
+                .accessibilityIdentifier("today-brief-source-sleep")
+            } else if case .recorded(let minutes) = historicalSleep {
+                sleepEvidenceValue(minutes)
+                Text("Measurement sources unavailable")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            } else {
+                evidenceRow(.sleep, source: evidence.sleep)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder
+    private func sleepEvidenceValue(_ minutes: Double) -> some View {
+        if case .sleep = snapshot.focus {
+            TodayBriefMeasurement(metric: .sleep, value: minutes)
+        } else {
+            LabeledContent(VitalSourceMetric.sleep.title, value: VitalSourceMetric.sleep.formatted(minutes))
+                .font(.subheadline)
+        }
     }
 
     private func sleepComparison(_ comparison: TodayBriefEvidence.SleepComparison, minutes: Double) -> some View {

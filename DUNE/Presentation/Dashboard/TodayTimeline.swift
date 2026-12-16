@@ -59,6 +59,7 @@ struct TodayTimeline {
     let timed: [Row]
     let untimed: [Row]
     let nextPlan: Plan?
+    let insightWorkoutCandidates: [WorkoutCalendarActuals.Item]
 
     var recent: [Row] { Array(timed.suffix(2)) }
 
@@ -73,13 +74,20 @@ struct TodayTimeline {
         plan: WeeklyWorkoutPlan,
         templates: [WorkoutTemplate],
         habitLogs: [HabitLog],
-        tombstones: Set<String>
+        tombstones: Set<String>,
+        includesPreviousWorkouts: Bool = false
     ) {
         let day = interval.start
         let plannedRecords = Set(plan.entries.filter { !$0.isDeleted }.flatMap(\.completedRecordIDs))
         let index = Self.workoutIndex(records: records, workouts: workouts, plannedRecords: plannedRecords,
                                       tombstones: tombstones, calendar: calendar)
         let dayWorkouts = index.day(day, plan: plan)
+        if includesPreviousWorkouts, let previousDay = calendar.date(byAdding: .day, value: -1, to: day) {
+            // The model uses the completion time to admit sessions that began before midnight.
+            insightWorkoutCandidates = index.day(previousDay, plan: plan).actual + dayWorkouts.actual
+        } else {
+            insightWorkoutCandidates = dayWorkouts.actual
+        }
         let linkedIDs = Set(dayWorkouts.linkedToday.map(\.id))
         let workoutRows = dayWorkouts.actual.map { workout in
             Row(id: "workout-" + workout.id, time: workout.date,
