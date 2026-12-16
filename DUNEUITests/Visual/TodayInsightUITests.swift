@@ -94,4 +94,18 @@ final class TodayInsightUITests: SeededUITestBaseCase {
         openEvidence()
         capture("T22-today-insight-retried")
     }
+
+    func testLargestTextKeepsEvidenceReachable() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments += [
+            "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"
+        ]
+        launchApp(with: configuration)
+
+        XCTAssertTrue(element("today-insight-workout").waitForExistence(timeout: 12))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("today-brief-evidence-link", maxSwipes: 12))
+        capture("T03-today-insight-largest-text")
+        openEvidence()
+        capture("T22-today-insight-largest-text")
+    }
 }
