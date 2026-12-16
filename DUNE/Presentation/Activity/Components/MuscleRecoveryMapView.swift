@@ -35,6 +35,8 @@ struct MuscleRecoveryMapView: View {
     @State private var showingVolumeInfoSheet = false
 
     private var selectedMode: MapMode { modeSelection?.wrappedValue ?? mode }
+    // The detail card uses an opaque dark surface in every app appearance.
+    private var mapColorScheme: ColorScheme { detailRecovery == nil ? colorScheme : .dark }
 
     var body: some View {
         VStack(spacing: DS.Spacing.md) {
@@ -72,7 +74,14 @@ struct MuscleRecoveryMapView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
+        .environment(\.colorScheme, mapColorScheme)
         .animation(.easeInOut(duration: 0.3), value: selectedMode)
+        .sheet(isPresented: $showingRecoveryInfoSheet) {
+            FatigueAlgorithmSheet()
+        }
+        .sheet(isPresented: $showingVolumeInfoSheet) {
+            VolumeAlgorithmSheet()
+        }
     }
 
     private func stackedRecovery(_ detailRecovery: A03MuscleRecoveryCard) -> some View {
@@ -155,12 +164,6 @@ struct MuscleRecoveryMapView: View {
                 .accessibilityIdentifier("activity-muscle-map-mode")
                 .frame(maxWidth: dynamicTypeSize >= .xxLarge ? .infinity : 160)
             }
-        }
-        .sheet(isPresented: $showingRecoveryInfoSheet) {
-            FatigueAlgorithmSheet()
-        }
-        .sheet(isPresented: $showingVolumeInfoSheet) {
-            VolumeAlgorithmSheet()
         }
     }
 
@@ -317,11 +320,11 @@ struct MuscleRecoveryMapView: View {
         switch selectedMode {
         case .recovery:
             let level = state?.fatigueLevel ?? .noData
-            return (level.color(for: colorScheme), level.strokeColor(for: colorScheme))
+            return (level.color(for: mapColorScheme), level.strokeColor(for: mapColorScheme))
         case .volume:
             let sets = state?.weeklyVolume ?? 0
             if showsUnrecordedSets && sets == 0 {
-                return (FatigueLevel.noData.color(for: colorScheme), FatigueLevel.noData.strokeColor(for: colorScheme))
+                return (FatigueLevel.noData.color(for: mapColorScheme), FatigueLevel.noData.strokeColor(for: mapColorScheme))
             }
             let intensity = VolumeIntensity.from(sets: sets)
             return (intensity.color, intensity.strokeColor)
