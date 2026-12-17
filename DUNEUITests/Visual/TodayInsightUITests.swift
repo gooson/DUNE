@@ -55,10 +55,6 @@ final class TodayInsightUITests: SeededUITestBaseCase {
         XCTAssertFalse(element("today-brief-sleep").exists,
                        "Missing sleep must remain a status, not a zero measurement")
         capture("T03-today-visual-empty-0220-dark-insight")
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("today-timeline-open", maxSwipes: 8))
-        XCTAssertTrue(element("today-timeline-dial-preview").exists)
-        XCTAssertTrue(element("today-timeline-now").exists)
-        capture("T03-today-visual-empty-0220-dark-timeline-preview")
         openEvidence()
         XCTAssertTrue(element("today-insight-evidence-cutoff").exists)
         capture("T22-today-visual-empty-0220-dark-evidence")
@@ -68,6 +64,9 @@ final class TodayInsightUITests: SeededUITestBaseCase {
         XCTAssertTrue(back.waitForExistence(timeout: 5))
         back.tap()
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("today-timeline-open", maxSwipes: 8))
+        XCTAssertTrue(element("today-timeline-dial-preview").exists)
+        XCTAssertTrue(element("today-timeline-now").exists)
+        capture("T03-today-visual-empty-0220-dark-timeline-preview")
         app.buttons["today-timeline-open"].firstMatch.tap()
         XCTAssertTrue(element("today-timeline-empty").waitForExistence(timeout: 10),
                       "02:20 fixture must have no timed or untimed records")
