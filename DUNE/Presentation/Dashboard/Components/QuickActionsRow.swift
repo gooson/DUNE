@@ -101,7 +101,7 @@ struct TodayLifeQuickActions: View {
             if let receipt, receipt.originDay == day,
                let habit = habits.first(where: { $0.id == receipt.habitID }),
                LifeJournalPins.isEligible(habit), receipt.matches(habit, including: dayLogs) {
-                receipt.label(isToday: true) { open(habit, on: receipt.day) }
+                receipt.label(for: habit, isToday: true) { open(habit, on: receipt.day) }
             }
         }
         .sheet(item: $selection) { selection in

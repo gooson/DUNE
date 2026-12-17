@@ -3,22 +3,18 @@ import SwiftUI
 @MainActor
 struct LifeQuickRecordReceipt {
     let habitID: UUID
-    let habitName: String
     let originDay: Date
     let day: Date
-    let valueLabel: String
     let cleared: Bool
     let value: Double
     let explicitNotDone: Bool
 
     init(habit: HabitDefinition, originDay: Date, day: Date, value: Double, explicitNotDone: Bool) {
         habitID = habit.id
-        habitName = habit.name
         self.originDay = originDay
         self.day = day
         self.value = value
         self.explicitNotDone = explicitNotDone
-        valueLabel = LifeQuickRecordSheet.valueLabel(for: habit, value: value, explicitNotDone: explicitNotDone)
         cleared = value == 0 && !explicitNotDone
     }
 
@@ -28,21 +24,25 @@ struct LifeQuickRecordReceipt {
             && current.contains(where: HabitLogResolution.isExplicitlyNotDone) == explicitNotDone
     }
 
-    func label(isToday: Bool = false, open: @escaping () -> Void) -> some View {
+    func label(for habit: HabitDefinition, isToday: Bool = false, open: @escaping () -> Void) -> some View {
         StandardCard {
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: DS.Spacing.md) { receiptText(isToday: isToday); openButton(isToday: isToday, open: open) }
+                HStack(spacing: DS.Spacing.md) {
+                    receiptText(for: habit, isToday: isToday)
+                    openButton(isToday: isToday, open: open)
+                }
                 VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                    receiptText(isToday: isToday)
+                    receiptText(for: habit, isToday: isToday)
                     openButton(isToday: isToday, open: open)
                 }
             }
         }
     }
 
-    private func receiptText(isToday: Bool) -> some View {
-        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-            Text(verbatim: "\(day.formatted(.dateTime.month().day())) · \(habitName) \(valueLabel)")
+    private func receiptText(for habit: HabitDefinition, isToday: Bool) -> some View {
+        let valueLabel = LifeQuickRecordSheet.valueLabel(for: habit, value: value, explicitNotDone: explicitNotDone)
+        return VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+            Text(verbatim: "\(day.formatted(.dateTime.month().day())) · \(habit.name) \(valueLabel)")
                 .font(.subheadline.weight(.semibold))
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier(isToday ? "dashboard-quick-record-receipt" : "life-quick-record-receipt")
