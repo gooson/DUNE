@@ -98,10 +98,6 @@ final class TodayTimelineUITests: SeededUITestBaseCase {
         XCTAssertTrue(app.revealFullyVisible("today-insight-card", in: dashboardScroll))
         XCTAssertTrue(element("today-insight-activity").waitForExistence(timeout: 12))
         capture("T03-today-visual-recorded-2035-light-insight")
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("today-timeline-open", maxSwipes: 8))
-        XCTAssertTrue(element("today-timeline-dial-preview").exists)
-        XCTAssertTrue(element("today-timeline-now").exists)
-        capture("T03-today-visual-recorded-2035-light-timeline-preview")
 
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("today-brief-evidence-link", maxSwipes: 8))
         app.buttons["today-brief-evidence-link"].firstMatch.tap()
@@ -109,6 +105,10 @@ final class TodayTimelineUITests: SeededUITestBaseCase {
         capture("T22-today-visual-recorded-2035-light-evidence")
         goBack()
 
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("today-timeline-open", maxSwipes: 8))
+        XCTAssertTrue(element("today-timeline-dial-preview").exists)
+        XCTAssertTrue(element("today-timeline-now").exists)
+        capture("T03-today-visual-recorded-2035-light-timeline-preview")
         let scroll = openTimeline()
         XCTAssertTrue(element(Fixture.morning).waitForExistence(timeout: 10))
         XCTAssertTrue(element(Fixture.afternoon).waitForExistence(timeout: 5))
