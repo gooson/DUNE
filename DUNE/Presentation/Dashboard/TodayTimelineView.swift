@@ -35,6 +35,7 @@ private struct TodayTimelinePreview<Between: View>: View {
 
     @State private var store = WeeklyWorkoutPlanStore.shared
     @State private var health = TodayTimelineHealth()
+    @Environment(\.dynamicTypeSize) private var dynamicType
 
     var body: some View {
         timelineContent { timeline, coverage in
@@ -118,16 +119,19 @@ private struct TodayTimelinePreview<Between: View>: View {
     private func timelineCard(_ timeline: TodayTimeline, partial: Bool) -> some View {
         StandardCard {
             VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                Text("Day Timeline").font(.headline).accessibilityAddTraits(.isHeader)
-                ForEach(timeline.recent) { row in
-                    TodayTimelineRowLabel(row: row, showsDisclosure: false, healthStatus: health.status)
+                HStack(alignment: .firstTextBaseline) {
+                    Text("Day Timeline").font(.headline).accessibilityAddTraits(.isHeader)
+                    Spacer(minLength: DS.Spacing.xs)
+                    Text(interval.start, format: .dateTime.month(.abbreviated).day())
+                        .font(.caption).foregroundStyle(.secondary)
+                        .accessibilityIdentifier("today-timeline-preview-date")
                 }
-                if let next = timeline.nextPlan {
-                    VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
-                        Text("Next on the Plan").font(.caption.weight(.medium)).foregroundStyle(.secondary)
-                        Text(next.title)
-                        Text(next.date, format: .dateTime.month(.abbreviated).day())
-                            .font(.caption).foregroundStyle(.secondary)
+                if dynamicType.isAccessibilitySize {
+                    timelinePreview(timeline, vertical: true)
+                } else {
+                    ViewThatFits(in: .horizontal) {
+                        timelinePreview(timeline, vertical: false)
+                        timelinePreview(timeline, vertical: true)
                     }
                 }
                 if health.status != .loaded || partial || timeline.recent.isEmpty {
@@ -161,6 +165,31 @@ private struct TodayTimelinePreview<Between: View>: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
+
+    private func timelinePreview(_ timeline: TodayTimeline, vertical: Bool) -> some View {
+        let layout = vertical
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.md))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: DS.Spacing.md))
+        return layout {
+            TodayTimelineDial(day: interval.start, rows: timeline.timed, calendar: calendar)
+                .frame(width: vertical ? 190 : 150, height: vertical ? 190 : 150)
+                .accessibilityIdentifier("today-timeline-dial-preview")
+            VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                ForEach(timeline.recent) { row in
+                    TodayTimelineRowLabel(row: row, showsDisclosure: false, healthStatus: health.status)
+                }
+                if let next = timeline.nextPlan {
+                    VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                        Text("Next on the Plan").font(.caption.weight(.medium)).foregroundStyle(.secondary)
+                        Text(next.title)
+                        Text(next.date, format: .dateTime.month(.abbreviated).day())
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
 }
 
 private struct TodayTimelineView: View {
@@ -170,6 +199,7 @@ private struct TodayTimelineView: View {
     let localDataPartial: Bool
 
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.calendar) private var calendar
     @State private var position = ScrollPosition(idType: String.self)
     @State private var viewport: ScrollGeometry?
     @State private var returnViewport: ScrollGeometry?
@@ -196,6 +226,10 @@ private struct TodayTimelineView: View {
                     .id("date")
                 TodayTimelineStatus(status: healthStatus, localDataPartial: localDataPartial,
                                     isEmpty: timeline.timed.isEmpty && timeline.untimed.isEmpty)
+                TodayTimelineDial(day: day, rows: timeline.timed, calendar: calendar)
+                    .frame(width: 220, height: 220)
+                    .frame(maxWidth: .infinity)
+                    .accessibilityIdentifier("today-timeline-dial-detail")
                 if !timeline.timed.isEmpty {
                     HeroCard(tintColor: DS.Color.sleep) {
                         VStack(alignment: .leading, spacing: DS.Spacing.xs) {
@@ -206,6 +240,10 @@ private struct TodayTimelineView: View {
                             recordRows(timeline.timed)
                         }
                     }
+                }
+                if timeline.timed.isEmpty && !timeline.untimed.isEmpty {
+                    Text("No timed records for this day.")
+                        .font(.footnote).foregroundStyle(.secondary)
                 }
                 if !timeline.untimed.isEmpty {
                     StandardCard {
@@ -272,6 +310,128 @@ private struct TodayTimelineView: View {
             .buttonStyle(.plain)
             .accessibilityIdentifier("today-timeline-row-" + row.id)
             .id(row.id)
+        }
+    }
+}
+
+/// A local wall-clock projection of the same rows used by the list below it.
+/// Calendar components keep the dial aligned to the selected day through DST changes.
+private struct TodayTimelineDial: View {
+    let day: Date
+    let rows: [TodayTimeline.Row]
+    let calendar: Calendar
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 60)) { _ in
+            let now = DashboardClock.now()
+            let isCurrentDay = calendar.isDate(day, inSameDayAs: now)
+            GeometryReader { geometry in
+                let side = min(geometry.size.width, geometry.size.height)
+                ZStack {
+                    Circle()
+                        .fill(DS.Color.cardBackground.opacity(0.65))
+                    Circle()
+                        .strokeBorder(DS.Color.textSecondary.opacity(0.22), lineWidth: 1)
+                    Canvas { context, size in
+                        let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                        let radius = min(size.width, size.height) / 2
+                        for quarter in 0..<96 {
+                            let angle = Double(quarter) * .pi / 48 - .pi / 2
+                            let isHour = quarter.isMultiple(of: 4)
+                            let outer = point(center: center, radius: radius * 0.91, angle: angle)
+                            let inner = point(center: center, radius: radius * (isHour ? 0.82 : 0.87), angle: angle)
+                            var path = Path()
+                            path.move(to: inner)
+                            path.addLine(to: outer)
+                            context.stroke(path, with: .color(DS.Color.textSecondary.opacity(isHour ? 0.7 : 0.35)),
+                                           style: StrokeStyle(lineWidth: isHour ? 1.5 : 0.8, lineCap: .round))
+                        }
+                    }
+                    .accessibilityHidden(true)
+                    ForEach(0..<8, id: \.self) { index in
+                        let angle = Double(index) * .pi / 4 - .pi / 2
+                        Text(["00", "03", "06", "09", "12", "15", "18", "21"][index])
+                            .font(.system(size: side * 0.075, weight: .medium, design: .rounded).monospacedDigit())
+                            .foregroundStyle(.secondary)
+                            .position(point(center: CGPoint(x: side / 2, y: side / 2),
+                                            radius: side * 0.32, angle: angle))
+                            .accessibilityHidden(true)
+                    }
+                    VStack(spacing: 2) {
+                        if isCurrentDay {
+                            Text("Now")
+                                .font(.caption2.weight(.medium))
+                                .foregroundStyle(.secondary)
+                            Text(verbatim: clockTime(now))
+                                .font(.headline.weight(.bold).monospacedDigit())
+                                .accessibilityIdentifier("today-timeline-now")
+                        } else {
+                            Text(day, format: .dateTime.month(.abbreviated))
+                                .font(.caption2.weight(.medium))
+                                .foregroundStyle(.secondary)
+                            Text(day, format: .dateTime.day())
+                                .font(.headline.weight(.bold).monospacedDigit())
+                        }
+                    }
+                    .minimumScaleFactor(0.75)
+                    if isCurrentDay {
+                        let angle = angle(for: now)
+                        let center = CGPoint(x: side / 2, y: side / 2)
+                        let tip = point(center: center, radius: side * 0.44, angle: angle)
+                        Path { hand in
+                            hand.move(to: point(center: center, radius: side * 0.35, angle: angle))
+                            hand.addLine(to: tip)
+                        }
+                        .stroke(.tint, style: StrokeStyle(lineWidth: 2, lineCap: .round))
+                        .accessibilityHidden(true)
+                        Circle().fill(.tint)
+                            .frame(width: side * 0.043, height: side * 0.043)
+                            .padding(3)
+                            .background(.tint.opacity(0.18), in: Circle())
+                            .position(tip)
+                            .accessibilityHidden(true)
+                    }
+                    ForEach(rows) { row in
+                        if let time = row.time {
+                            Circle()
+                                .fill(color(for: row))
+                                .frame(width: max(8, side * 0.055), height: max(8, side * 0.055))
+                                .overlay { Circle().strokeBorder(DS.Color.cardBackground, lineWidth: 1.5) }
+                                .position(point(center: CGPoint(x: side / 2, y: side / 2),
+                                                radius: side * 0.40, angle: angle(for: time)))
+                                .accessibilityLabel(row.title)
+                                .accessibilityIdentifier("today-timeline-marker-" + row.id)
+                        }
+                    }
+                }
+                .frame(width: side, height: side)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+        }
+    }
+
+    private func angle(for date: Date) -> Double {
+        let parts = calendar.dateComponents([.hour, .minute, .second], from: date)
+        let minutes = Double((parts.hour ?? 0) * 60 + (parts.minute ?? 0)) + Double(parts.second ?? 0) / 60
+        return minutes * .pi / 720 - .pi / 2
+    }
+
+    private func clockTime(_ date: Date) -> String {
+        let parts = calendar.dateComponents([.hour, .minute], from: date)
+        let format = IntegerFormatStyle<Int>.number.precision(.integerLength(2))
+        return "\((parts.hour ?? 0).formatted(format)):\((parts.minute ?? 0).formatted(format))"
+    }
+
+    private func point(center: CGPoint, radius: CGFloat, angle: Double) -> CGPoint {
+        CGPoint(x: center.x + radius * CGFloat(cos(angle)),
+                y: center.y + radius * CGFloat(sin(angle)))
+    }
+
+    private func color(for row: TodayTimeline.Row) -> Color {
+        switch row.record {
+        case .sleep, .sleepTotal: DS.Color.sleep
+        case .workout, .plan: DS.Color.activity
+        case .habit: DS.Color.positive
         }
     }
 }

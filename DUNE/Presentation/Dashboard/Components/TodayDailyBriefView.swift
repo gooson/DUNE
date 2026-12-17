@@ -73,30 +73,14 @@ struct TodayDailyBriefView: View {
             let steps = includesSteps ? stepRead.flatMap { $0.scope == scope ? $0 : nil } : nil
             let insight = current.map { snapshot(for: $0, steps: steps, now: now, historical: historical) }
 
-            DashboardSupportCard {
+            let landscape = TodayInsightLandscape(date: insight?.cutoff ?? now, calendar: calendar, historical: historical)
+            TodayInsightHeroCard(landscape: landscape) {
                 VStack(alignment: .leading, spacing: DS.Spacing.sm) {
                     header(snapshot: insight, historical: historical)
                     if let insight {
                         insightSummary(insight)
                         Divider()
-                        NavigationLink {
-                            TodayBriefEvidenceView(snapshot: insight)
-                        } label: {
-                            HStack(spacing: DS.Spacing.sm) {
-                                Text("Measurement evidence")
-                                    .font(.subheadline.weight(.semibold))
-                                    .fixedSize(horizontal: false, vertical: true)
-                                Spacer(minLength: 0)
-                                Image(systemName: "chevron.right")
-                                    .font(.footnote.weight(.semibold))
-                                    .foregroundStyle(style.accent)
-                                    .accessibilityHidden(true)
-                            }
-                            .frame(minHeight: 44)
-                            .contentShape(Rectangle())
-                        }
-                        .buttonStyle(CardNavigationButtonStyle())
-                        .accessibilityIdentifier("today-brief-evidence-link")
+                        evidenceFooter(insight)
                     } else {
                         ProgressView()
                             .accessibilityLabel(Text("Loading measurements"))
@@ -135,7 +119,7 @@ struct TodayDailyBriefView: View {
 
     private func heading(historical: Bool) -> some View {
         (historical ? Text("Records for \(day.formatted(.dateTime.month(.abbreviated).day()))") : Text("Today Insight"))
-            .font(.headline)
+            .font(.title3.weight(.semibold))
             .accessibilityAddTraits(.isHeader)
             .accessibilityIdentifier("today-brief-heading")
     }
@@ -149,8 +133,57 @@ struct TodayDailyBriefView: View {
             caption = Text("Through \(time)")
         }
         return caption
-            .font(.footnote.monospacedDigit())
-            .foregroundStyle(style.supportingText)
+            .font(.footnote.weight(.semibold).monospacedDigit())
+            .padding(.horizontal, DS.Spacing.sm)
+            .padding(.vertical, DS.Spacing.xs)
+            .background(.thickMaterial, in: Capsule())
+    }
+
+    @ViewBuilder
+    private func evidenceFooter(_ snapshot: TodayInsightSnapshot) -> some View {
+        if case .sleep = snapshot.focus, let comparison = snapshot.evidence.sleepComparison {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: DS.Spacing.md) {
+                    interpretation(comparison).fixedSize()
+                    evidenceLink(snapshot).fixedSize(horizontal: true, vertical: false)
+                }
+                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                    interpretation(comparison)
+                    evidenceLink(snapshot)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        } else {
+            evidenceLink(snapshot)
+        }
+    }
+
+    private func interpretation(_ comparison: TodayBriefEvidence.SleepComparison) -> some View {
+        TodayBriefEvidenceView.sleepInterpretation(comparison)
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(style.mark(theme.metricSleep))
+            .accessibilityIdentifier("today-brief-sleep-interpretation")
+    }
+
+    private func evidenceLink(_ snapshot: TodayInsightSnapshot) -> some View {
+        NavigationLink {
+            TodayBriefEvidenceView(snapshot: snapshot)
+        } label: {
+            HStack(spacing: DS.Spacing.sm) {
+                Text("Measurement evidence")
+                    .font(.subheadline.weight(.semibold))
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(style.accent)
+                    .accessibilityHidden(true)
+            }
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(CardNavigationButtonStyle())
+        .accessibilityIdentifier("today-brief-evidence-link")
     }
 
     private func snapshot(for read: Read, steps: StepRead?, now: Date, historical: Bool) -> TodayInsightSnapshot {
@@ -358,6 +391,7 @@ struct TodayBriefEvidenceView: View {
     @Environment(\.appTheme) private var theme
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.calendar) private var calendar
 
     private static let evidenceTitle = "Measurement Evidence"
 
@@ -374,7 +408,7 @@ struct TodayBriefEvidenceView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.md) {
-                DashboardSupportCard {
+                Group {
                     VStack(alignment: .leading, spacing: DS.Spacing.sm) {
                         if dynamicTypeSize.isAccessibilitySize {
                             VStack(alignment: .leading, spacing: 0) {
@@ -392,18 +426,27 @@ struct TodayBriefEvidenceView: View {
                         Text(day.formatted(date: .complete, time: .omitted))
                             .font(.headline)
                             .accessibilityIdentifier("today-brief-evidence-date")
+                    }
+                }
+                TodayInsightHeroCard(landscape: TodayInsightLandscape(date: snapshot.cutoff, calendar: calendar,
+                                                                      historical: snapshot.historical)) {
+                    VStack(alignment: .leading, spacing: DS.Spacing.sm) {
                         TodayInsightEvidenceHeader(snapshot: snapshot)
-                        if isSleepFocus {
-                            sleepEvidence
+                        if isSleepFocus, let sleep = evidence.sleep.reading, let comparison = evidence.sleepComparison {
+                            TodayInsightSleepBars(minutes: sleep.value, comparison: comparison,
+                                                  historical: snapshot.historical)
+                            Self.sleepInterpretation(comparison)
+                                .font(.subheadline.weight(.semibold))
                         }
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                if !isSleepFocus {
-                    StandardCard { sleepEvidence }
+                if case .activity(let activity) = snapshot.focus, !activity.workouts.isEmpty || activity.steps != nil {
+                    StandardCard { TodayInsightActivityEvidence(activity: activity) }
                 }
                 StandardCard {
                     VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                        sleepEvidence
+                        Divider()
                         evidenceRow(.hrv, source: evidence.hrv)
                         Divider()
                         evidenceRow(.rhr, source: evidence.restingHeartRate)
@@ -439,9 +482,6 @@ struct TodayBriefEvidenceView: View {
                 Text(sleep.measuredAt, format: .dateTime.hour().minute())
                     .font(.caption)
                     .foregroundStyle(style.supportingText)
-                if let comparison = evidence.sleepComparison {
-                    sleepComparison(comparison, minutes: sleep.value)
-                }
                 NavigationLink {
                     WellnessVitalSourceDetailsView(metric: .sleep, day: sleep)
                 } label: {
@@ -476,27 +516,6 @@ struct TodayBriefEvidenceView: View {
         } else {
             LabeledContent(VitalSourceMetric.sleep.title, value: VitalSourceMetric.sleep.formatted(minutes))
                 .font(.subheadline)
-        }
-    }
-
-    private func sleepComparison(_ comparison: TodayBriefEvidence.SleepComparison, minutes: Double) -> some View {
-        let average = VitalSourceMetric.sleep.formatted(comparison.averageMinutes)
-        let maximum = max(1, minutes, comparison.averageMinutes)
-        return VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-            ProgressView(value: minutes, total: maximum)
-                .tint(style.mark(theme.metricSleep))
-                .accessibilityHidden(true)
-            Text("Previous 14 days · Average \(average)")
-                .font(.subheadline.weight(.medium))
-                .accessibilityIdentifier("today-brief-sleep-average")
-            ProgressView(value: comparison.averageMinutes, total: maximum)
-                .tint(style.mark(theme.metricSleep).opacity(0.64))
-                .accessibilityHidden(true)
-            Text("Nights measured: \(comparison.measuredDays.formatted())")
-                .font(.caption)
-                .foregroundStyle(style.supportingText)
-            Self.sleepInterpretation(comparison)
-                .font(.subheadline.weight(.semibold))
         }
     }
 
