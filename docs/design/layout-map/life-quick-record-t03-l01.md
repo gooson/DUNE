@@ -2,16 +2,18 @@
 tags: [design, layout, today, life]
 date: 2026-12-17
 category: plan
-status: proposal
+status: implemented
 ---
 
 # Today에서 여는 Life 빠른 기록
+
+[구현한 앱의 실제 화면](../phone-design-map/actual/today-life-quick-record-2026-12-18/index.html)
 
 [실제 화면 기반 조작형 시안](life-quick-record-actual-screen.html) · [상태 흐름 검증용 시안](life-quick-record-prototype.html) · [4탭 레이아웃 맵](index.html) · [DUNE 테마 맵](../theme-map/index.html)
 
 실제 화면 기반 시안은 DUNE 라이트 테마에서 캡처한 제목·지표·탭바를 그대로 사용했다. Today의 실제 ‘Log Weight · Sleep’ 캡슐과 같은 높이·간격으로 ‘독서 · 스트레칭’을 이어 붙였다. 입력 시트는 Life 수량형 시트의 능선·날짜 선택·세그먼트·입력 그룹을 참고해 한국어 독서 상태를 얹었다. ‘현행 보기’를 누르면 변경 요소가 빠진 원본 캡처로 돌아간다. 원본 화면은 촬영 당시 로케일의 문구를 포함한다. [빠른 행동 원본](../phone-design-map/actual/local-time-2026-10-31/images/iphone-t03-local-midnight-insights.png) · [과거 날짜 원본](../phone-design-map/actual/today-energy-bank-2026-12-13/iphone-18-pro/t21-today-past-preview.png) · [Life 수량 시트 원본](../phone-design-map/actual/life-journal-2026-12-05/L01-iphone-water-edit.png)
 
-## 현재와 제안
+## 시안 당시의 현행과 제안
 
 2026-12-17 GitHub에서 조회한 `origin/main`과 독립 워크트리 HEAD는 모두 `174ac8b4a9e4e70348ec50fccf8b3b49abfcef01`이다. 시안의 날짜와 습관은 합성 예시다. 페이지 하단에는 기존 앱 캡처와 출처를 함께 뒀다.
 
@@ -50,3 +52,7 @@ status: proposal
 상태 흐름 검증용 HTML은 비표시 Chromium에서 360·402·1,180px의 밝음·어두움, 기본·큰 글씨를 조합해 배치 98건과 동작 44건을 확인했다. 실제 화면 기반 HTML은 별도로 모바일 폭 320·390·430px에서 현행 전환, 날짜 전달, 합계 수정과 재조회, 고정 편집, 탭 복귀, 저장 실패 후 재시도를 확인했다. 현재 빌드의 한국어 빠른 행동을 새로 캡처하는 XCTest는 저장소 시뮬레이터 잠금 대기 60초에서 종료됐다. 시안의 앱 이미지는 위 저장소 원본이다.
 
 시안 승인 뒤 실제 구현 대상은 T03 빠른 행동과 지표 없는 분기, T21 과거 행동, L01 고정 편집과 기록 시트다. 네이티브 구현 시 영향받는 iPhone, iPad, Duo 접힘·펼침에서 화면과 입력 날짜를 확인하고 같은 작업에서 해당 화면을 실제 디자인맵에 다시 캡처한다. HTML은 폼과 주변 화면의 동작을 설명하는 합성 예시이며 원격 쓰기나 기기 동기화가 없다. [실제 디자인맵 갱신 절차](../phone-design-map/README.md#화면-수정-시-갱신)
+
+## 구현 앱 검증
+
+iPhone에서 오늘과 과거 습관을 저장하고 같은 날짜의 기록을 다시 열었다. 기존 체중 진입, 취소, 고정이 없을 때의 Life 고정 편집, Life의 체크형·시간형 기록을 확인했다. iPad에서 오늘과 과거 저장을 확인했다. Duo 외부·내부 화면에서 한국어 시트와 저장 확인을 확인했고, XCTest 전후의 활성 패널과 앱 캡처 크기를 기록했다. [실제 캡처 14장](../phone-design-map/actual/today-life-quick-record-2026-12-18/index.html)

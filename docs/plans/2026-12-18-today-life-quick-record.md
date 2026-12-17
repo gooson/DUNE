@@ -1,8 +1,8 @@
 ---
 topic: Today에서 Life 빠른 기록
 date: 2026-12-18
-status: approved
-confidence: medium
+status: implemented
+confidence: high
 related_solutions:
   - ../solutions/architecture/2026-10-14-ios27-app-intents-swiftdata-routing.md
 related_brainstorms: []
@@ -58,4 +58,6 @@ related_brainstorms: []
 
 ## 판단
 
-시안과 기존 저장 치환의 근거는 확인했다. 구현에서 주요 검증 대상은 로컬 저장 확인과 탭 사이 같은 날짜의 갱신이다. 공지 대상이다. 시작 경로는 Life에서 수동 습관 고정 후 Today의 해당 습관 버튼이다. 공지 자료에는 구현 후 실제 캡처를 사용한다.
+`LifeLogReplacementTests` 31개와 네이티브 UI 11개를 통과했다. iPhone은 7개, iPad는 2개, Duo는 접힘·펼침 각각 1개를 실행했다. iPhone·iPad에서 과거 30분을 35분으로 수정하고 같은 날짜를 다시 열었다. Duo에서는 한국어 빠른 기록을 저장하고 다시 열었으며 실행 전후 활성 화면을 확인했다. [실제 화면과 테스트 출처](../design/phone-design-map/actual/today-life-quick-record-2026-12-18/index.html)
+
+공지 대상이다. Life에서 수동 습관을 고정한 뒤 Today에서 해당 습관 버튼으로 시작한다. 공지 자료에는 구현한 앱의 실제 캡처를 사용한다. [저장·검증·공지 기록](../solutions/architecture/2026-12-18-today-life-quick-record.md)
