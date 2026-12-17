@@ -6,15 +6,25 @@ import Testing
 struct MuscleMapEvidenceTests {
     private let calendar = Calendar(identifier: .gregorian)
 
-    private func record(_ id: String, _ date: Date, muscles: [MuscleGroup] = [.chest], sets: [MuscleMapEvidence.Set]) -> MuscleMapEvidence.Record {
+    private func record(
+        _ id: String, _ date: Date, muscles: [MuscleGroup] = [.chest],
+        sets: [MuscleMapEvidence.Set], durationMinutes: Double? = nil
+    ) -> MuscleMapEvidence.Record {
         .init(sourceID: id, date: date, exerciseName: id, primaryMuscles: muscles,
               secondaryMuscles: [], sets: sets, origin: .local, hasOriginalSets: !sets.isEmpty,
-              durationMinutes: nil)
+              durationMinutes: durationMinutes)
     }
 
     private func set(_ number: Int, _ weight: Double?, _ reps: Int?, _ completed: Bool = true, _ type: SetType = .working) -> MuscleMapEvidence.Set {
         .init(id: UUID().uuidString, number: number, type: type, isCompleted: completed,
               weightKg: weight, reps: reps)
+    }
+
+    @Test("The iOS app excludes the retired 3D anatomy model")
+    func iosBundleExcludes3DAnatomyModel() {
+        let appBundle = Bundle(for: MuscleMapDetailViewModel.self)
+        #expect(appBundle.bundleIdentifier == "com.raftel.dailve")
+        #expect(appBundle.url(forResource: "muscle_body", withExtension: "usdz") == nil)
     }
 
     @Test("seven calendar days include the start and today, excluding older and future")
@@ -69,6 +79,29 @@ struct MuscleMapEvidenceTests {
         #expect(result.records.first { $0.sourceID == "missing" }?.isBodyweight == false)
         #expect(result.unmappedRecords.map(\.sourceID) == ["unmapped"])
         #expect(result.availability == .partial)
+    }
+
+    @Test("recorded duration uses valid selected workouts and reports missing time")
+    func selectedWorkoutDuration() {
+        let now = calendar.date(from: DateComponents(year: 2026, month: 12, day: 16, hour: 12))!
+        let first = record("first", now, sets: [], durationMinutes: 15)
+        let second = record("second", now, sets: [], durationMinutes: 20)
+        let invalid = record("invalid", now, sets: [], durationMinutes: .infinity)
+        let zero = record("zero", now, sets: [], durationMinutes: 0)
+        let unmapped = record("unmapped", now, muscles: [], sets: [], durationMinutes: 40)
+        let older = record("older", now.addingTimeInterval(-8 * 86_400), sets: [], durationMinutes: 60)
+        let future = record("future", now.addingTimeInterval(1), sets: [], durationMinutes: 60)
+
+        func duration(for records: [MuscleMapEvidence.Record]) -> MuscleMapEvidence.WorkoutDuration? {
+            MuscleMapEvidence(records: records, availability: .available, recoveryCalculatedAt: nil)
+                .summary(for: .chest, days: 7, referenceDate: now, calendar: calendar).workoutDuration
+        }
+
+        let partial = duration(for: [first, second, invalid, zero, unmapped, older, future])
+        #expect(partial?.seconds == 2_100)
+        #expect(partial?.isPartial == true)
+        #expect(duration(for: [first, second, unmapped])?.isPartial == false)
+        #expect(duration(for: [invalid, zero, unmapped]) == nil)
     }
 
     @MainActor

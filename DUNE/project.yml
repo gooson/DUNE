@@ -127,10 +127,14 @@ targets:
         group: DUNE
       - path: Presentation
         group: DUNE
+        excludes:
+          - Activity/MuscleMap/MuscleMap3DView.swift
+          - Shared/Components/MuscleMap3DScene.swift
       - path: Resources
         group: DUNE
         excludes:
           - ArtistEditions
+          - Models/muscle_body.usdz
       - path: Resources/ArtistEditions
         type: folder
         buildPhase: resources
@@ -391,6 +395,8 @@ targets:
     platform: iOS
     sources:
       - path: ../DUNETests
+        excludes:
+          - MuscleMap3DStateTests.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.raftel.dailve.tests

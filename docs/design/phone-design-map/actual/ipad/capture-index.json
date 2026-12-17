@@ -599,16 +599,6 @@
       "current_verification": "normal-captured",
       "actual_angle": null
     },
-    "A04": {
-      "row_id": "A04",
-      "evidence": "activity-musclemap-3d-screen",
-      "test": "ActivityMuscleMapRegressionTests/testMuscleMap3DViewModePickerSwitches()",
-      "action": "tap 3D 근육맵",
-      "timestamp": 1791823106.415,
-      "image": "EA5F85ED-DDA9-4548-97B4-AF713A945D82.png",
-      "screen": "screen-0-2064x2752-tap 3D 근육맵_0_BD654E53-F5E9-4BF8-8218-CE56809DE96B.png",
-      "file": "A04.png"
-    },
     "W10": {
       "row_id": "W10",
       "file": "W10.png",
@@ -1053,14 +1043,14 @@
       "test": "ActivityMuscleMapEvidenceUITests/testRecordedVolumeDrillsIntoOriginalSetsAndPreservesSelection()",
       "action": "A03 common normal muscle map",
       "file": "A03.png",
-      "source_revision": "01285aeaccaa2ecfc6a745df0552a94bc3044f0c",
+      "source_revision": "9aeb38c9ccddd0ffe97b11e10f9a22f243216010",
       "capture_kind": "XCTest native PNG",
       "native_dimensions": [
         2064,
         2752
       ],
-      "sha256": "dd3009cefffd76a35c13a897b3349ce06834b1359bd3cbb946cfdfebcb410d52",
-      "source_json": "../a03-muscle-recovery-volume-2026-12-16/evidence.json",
+      "sha256": "aa2be876e4831102857b33be052f2daa2afb9e6c2e2a830eee4793a3cfae9fc5",
+      "source_json": "../a03-muscle-map-refresh-2026-12-17/evidence.json",
       "source_record": "devices.ipad.captures.map"
     },
     "A02": {
@@ -2129,14 +2119,14 @@
       "test": "ActivityMuscleMapEvidenceUITests/testRecordedVolumeDrillsIntoOriginalSetsAndPreservesSelection()",
       "action": "A03 common original chest set record",
       "file": "A24.png",
-      "source_revision": "01285aeaccaa2ecfc6a745df0552a94bc3044f0c",
+      "source_revision": "9aeb38c9ccddd0ffe97b11e10f9a22f243216010",
       "capture_kind": "XCTest native PNG",
       "native_dimensions": [
         2064,
         2752
       ],
-      "sha256": "befdfdbe18931740e6b2763ff95e6d10d8f207c81223e630d96cfc29e546eaf6",
-      "source_json": "../a03-muscle-recovery-volume-2026-12-16/evidence.json",
+      "sha256": "5b2a213f32c9c5b99f2546c412a474d4a51fef443b76edbef3de957b7aa18a9b",
+      "source_json": "../a03-muscle-map-refresh-2026-12-17/evidence.json",
       "source_record": "devices.ipad.captures.original"
     }
   },
@@ -2146,5 +2136,18 @@
   "last_refresh_screens": [
     "A02"
   ],
-  "last_refresh_note": "Readiness factor evidence detail and five sheets in the feature gallery."
+  "last_refresh_note": "Readiness factor evidence detail and five sheets in the feature gallery.",
+  "historical": {
+    "A04": {
+      "row_id": "A04",
+      "evidence": "activity-musclemap-3d-screen",
+      "test": "ActivityMuscleMapRegressionTests/testMuscleMap3DViewModePickerSwitches()",
+      "action": "tap 3D 근육맵",
+      "timestamp": 1791823106.415,
+      "image": "EA5F85ED-DDA9-4548-97B4-AF713A945D82.png",
+      "screen": "screen-0-2064x2752-tap 3D 근육맵_0_BD654E53-F5E9-4BF8-8218-CE56809DE96B.png",
+      "file": "A04.png",
+      "status": "retired-ios-route"
+    }
+  }
 }

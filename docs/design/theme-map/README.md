@@ -326,6 +326,10 @@ A06 네이티브 소스는 실제 현재·이전 네 지표와 원래 네 기간
 
 [밝음·어두움 보존 시안](themes/dune-training-readiness-detail-a02.html)과 [화면별 배치·데이터 계약](../layout-map/training-readiness-detail-a02.html)을 연결한다. 불투명 히어로·원본 상태 SF Symbol·실제 모델에서 읽을 다섯 계산 구성 점수와 별도 30/25/20/15/10 가중치, 기존 시간 조정·5기간/차트/요약·비-일간 세 원천 추세·계산 설명의 배치 방향이다. 히어로 제목은 기존 번역 키 “Score Composition”을 쓰며 중립 대체 점수를 센서 관측의 증거로 표현하지 않는다. 본문은 중앙 정렬 최대 680pt이며 큰 글씨에서는 요약도 세로로 배치한다. HTML의 75점·요인 수치·차트는 명시적인 설명용 예시다. 원본 iPhone 영어/max-AX와 iPad 영어/max-AX 및 일반 글씨 selector가 통과했다. 일반 글씨 iPhone과 Duo는 미검증이다. 새 네이티브 실제 화면 캡처는 실제 화면맵에 별도로 기록한다.
 
+## A03 근육 지도 상세 재배치 · 2026-12-17
+
+[승인한 Astra iPhone 시안](themes/dune-muscle-map-refresh-a03.html)에 앞뒤 지도와 회복, 기간별 볼륨과 간결한 기록 목록을 배치했다. 상단 예시 기록에서 정상, 원본 세트 없음, 맨몸, 중량 미기록, 0세트, 조회 실패를 비교한다. [실제 앱 캡처](../phone-design-map/actual/a03-muscle-map-refresh-2026-12-17/index.html)에서 기기별 화면을 확인한다.
+
 ## A03 근육 회복과 실제 훈련 볼륨 · 2026-12-16
 
 [iPhone 조작 시안](themes/dune-muscle-recovery-volume-a03.html)에서 근육 선택, 실제 기록 기간, 원본 세트와 뒤로 가기를 확인한다. 밝고 어두운 모드의 예시는 합성 기록이다. 같은 흐름의 [실제 앱 캡처](../phone-design-map/actual/a03-muscle-recovery-volume-2026-12-16/index.html)는 별도 갤러리에 보존한다.

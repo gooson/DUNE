@@ -11,6 +11,8 @@ final class ActivityMuscleMapEvidenceUITests: SeededUITestBaseCase {
 
     func testRecordedVolumeDrillsIntoOriginalSetsAndPreservesSelection() {
         openMuscleMap()
+        XCTAssertTrue(app.buttons["a03-volume-period-14"].firstMatch.isSelected,
+                      "The redesigned map opens on 14 days")
         addScreenshotAttachment(named: "A03 common normal muscle map")
         VisualAudit.capture("A03 common normal muscle map")
 
@@ -45,7 +47,7 @@ final class ActivityMuscleMapEvidenceUITests: SeededUITestBaseCase {
         let recoveryEvidence = app.buttons["a03-recovery-evidence"].firstMatch
         XCTAssertTrue(recoveryEvidence.waitForExistence(timeout: 5),
                       "The recovery explanation remains available")
-        reveal(recoveryEvidence)
+        reveal(recoveryEvidence, inMapPane: true)
         recoveryEvidence.tap()
         let contribution = app.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH %@", "a03-recovery-workout-"
@@ -55,7 +57,7 @@ final class ActivityMuscleMapEvidenceUITests: SeededUITestBaseCase {
         let description = app.staticTexts["a03-recovery-evidence-description"].firstMatch
         XCTAssertTrue(description.waitForExistence(timeout: 5))
         XCTAssertTrue(description.label.contains("40%"), "The shared fatigue factor should use the current locale")
-        reveal(description)
+        reveal(description, inMapPane: true)
         addScreenshotAttachment(named: "A03 expanded recovery evidence")
         VisualAudit.capture("A03 expanded recovery evidence")
     }
@@ -116,9 +118,121 @@ final class ActivityMuscleMapEvidenceUITests: SeededUITestBaseCase {
         VisualAudit.capture("A03 common quadriceps original 2320 kg sets")
     }
 
+    func testDarkCompactRecordsDiscloseRowsAndAnalysis() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments += [
+            "--ui-a03-compact-records", "--ui-test-theme", "redBreath",
+            "--ui-test-style", "dark"
+        ]
+        launchApp(with: configuration)
+        openMuscleMap()
+        selectMuscle("calves")
+
+        XCTAssertTrue(app.buttons["a03-volume-period-14"].firstMatch.isSelected)
+        let summary = element("a03-workout-summary")
+        let duration = element("a03-workout-duration")
+        XCTAssertTrue(summary.waitForExistence(timeout: 10))
+        XCTAssertTrue(summary.label.contains("4"), "Four mapped calf workouts must count without sets")
+        XCTAssertTrue(duration.waitForExistence(timeout: 5))
+        XCTAssertTrue(duration.label.contains("35"), "Only valid mapped durations total 35 minutes")
+        let noOriginal = element("a03-volume-no-original")
+        XCTAssertTrue(noOriginal.waitForExistence(timeout: 5))
+        reveal(noOriginal)
+        addScreenshotAttachment(named: "A03 dark calf compact three records")
+        VisualAudit.capture("A03 dark calf compact three records")
+
+        let workouts = app.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier BEGINSWITH %@", "a03-volume-workout-"
+        ))
+        XCTAssertEqual(workouts.count, 3, "The fourth row begins behind More")
+        let more = app.buttons["a03-volume-more"].firstMatch
+        XCTAssertTrue(more.waitForExistence(timeout: 5))
+        reveal(more)
+        more.tap()
+        XCTAssertEqual(workouts.count, 4)
+        addScreenshotAttachment(named: "A03 dark calf expanded four records")
+        VisualAudit.capture("A03 dark calf expanded four records")
+
+        let lastWorkout = workouts.element(boundBy: 3)
+        reveal(lastWorkout)
+        lastWorkout.tap()
+        XCTAssertTrue(element("a03-original-unavailable").waitForExistence(timeout: 5))
+        returnToMuscleMap()
+        XCTAssertTrue(more.waitForExistence(timeout: 5))
+        XCTAssertEqual(workouts.count, 4, "The disclosure stays expanded when returning from a workout")
+
+        let unmapped = app.buttons["a03-unmapped"].firstMatch
+        XCTAssertTrue(unmapped.waitForExistence(timeout: 5))
+        XCTAssertEqual(unmapped.value as? String, "Collapsed")
+        reveal(unmapped)
+        unmapped.tap()
+        XCTAssertEqual(unmapped.value as? String, "Expanded")
+        addScreenshotAttachment(named: "A03 dark unmapped workout expanded")
+        VisualAudit.capture("A03 dark unmapped workout expanded")
+
+        let analysis = app.buttons["a03-analysis"].firstMatch
+        XCTAssertTrue(analysis.waitForExistence(timeout: 5))
+        XCTAssertEqual(analysis.value as? String, "Collapsed")
+        reveal(analysis)
+        analysis.tap()
+        XCTAssertEqual(analysis.value as? String, "Expanded")
+        addScreenshotAttachment(named: "A03 dark full muscle analysis expanded")
+        VisualAudit.capture("A03 dark full muscle analysis expanded")
+    }
+
+    func testKoreanDarkShowsMapAndCompactVolume() {
+        launchKoreanDark()
+        addScreenshotAttachment(named: "A03 Korean dark calf muscle map")
+        let summary = element("a03-workout-summary")
+        XCTAssertTrue(summary.waitForExistence(timeout: 10))
+        reveal(summary)
+        XCTAssertTrue(summary.label.contains("운동 기록") && summary.label.contains("4"))
+        addScreenshotAttachment(named: "A03 Korean dark calf compact volume")
+    }
+
+    func testKoreanLargeTextKeepsVolumeAndControlsReachable() {
+        launchKoreanDark(largeText: true)
+        let retiredEntry = app.buttons["3D 근육맵"].firstMatch
+        XCTAssertFalse(retiredEntry.exists)
+        let period = app.buttons["a03-volume-period-14"].firstMatch
+        XCTAssertTrue(period.waitForExistence(timeout: 10) && period.isSelected)
+        reveal(period)
+        XCTAssertTrue(app.windows.firstMatch.frame.contains(period.frame))
+        addScreenshotAttachment(named: "A03 Korean dark accessibility period controls")
+        let more = app.buttons["a03-volume-more"].firstMatch
+        XCTAssertTrue(more.waitForExistence(timeout: 10))
+        reveal(more)
+        XCTAssertTrue(more.isHittable && app.windows.firstMatch.frame.contains(more.frame))
+        more.tap()
+        let workouts = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@", "a03-volume-workout-"
+        ))
+        XCTAssertEqual(workouts.count, 4)
+        let last = workouts.element(boundBy: 3)
+        reveal(last)
+        XCTAssertTrue(last.isHittable && app.windows.firstMatch.frame.contains(last.frame))
+        addScreenshotAttachment(named: "A03 Korean dark accessibility workout records")
+    }
+
+    private func launchKoreanDark(largeText: Bool = false) {
+        var configuration = launchConfiguration
+        configuration.additionalArguments = [
+            "--ui-a03-volume-evidence", "--ui-a03-compact-records", "--ui-test-theme", "redBreath",
+            "--ui-test-style", "dark", "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"
+        ]
+        if largeText {
+            configuration.additionalArguments += [
+                "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"
+            ]
+        }
+        launchApp(with: configuration)
+        openMuscleMap()
+        selectMuscle("calves")
+    }
+
     private func openMuscleMap() {
         XCTAssertTrue(element(AXID.activityHeroReadiness).waitForExistence(timeout: 15))
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.activityMuscleMapDetailLink, maxSwipes: 5))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.activityMuscleMapDetailLink, maxSwipes: 10))
         element(AXID.activityMuscleMapDetailLink).tap()
         XCTAssertTrue(element(AXID.activityMuscleMapDetailScreen).waitForExistence(timeout: 10))
     }
@@ -128,11 +242,26 @@ final class ActivityMuscleMapEvidenceUITests: SeededUITestBaseCase {
         XCTAssertTrue(picker.waitForExistence(timeout: 10))
         reveal(picker, inMapPane: true)
         picker.tap()
-        let labels = ["chest": "Chest", "shoulders": "Shoulders", "calves": "Calves"]
+        let labels = ["chest": ["Chest", "가슴"], "shoulders": ["Shoulders", "어깨"], "calves": ["Calves", "종아리"]]
         let option = app.buttons.matching(NSPredicate(
-            format: "identifier == %@ OR label == %@", "a03-muscle-option-\(rawValue)", labels[rawValue] ?? rawValue
+            format: "identifier == %@ OR label IN %@", "a03-muscle-option-\(rawValue)", labels[rawValue] ?? [rawValue]
         )).firstMatch
-        XCTAssertTrue(option.waitForExistence(timeout: 5), "Missing muscle menu option: \(rawValue)")
+        if !option.isHittable {
+            let menu = app.collectionViews.containing(.button, identifier: "a03-muscle-option-chest").firstMatch
+            if menu.exists {
+                // UIKit replaces offscreen menu rows. Anchor the drag to the app after measuring the menu once.
+                let frame = menu.frame
+                let start = app.coordinate(withNormalizedOffset: .zero).withOffset(
+                    CGVector(dx: frame.midX, dy: frame.minY + min(frame.height / 3, 220))
+                )
+                let end = start.withOffset(CGVector(dx: 0, dy: -160))
+                for _ in 0..<8 where !option.isHittable {
+                    start.press(forDuration: 0.05, thenDragTo: end)
+                }
+            }
+        }
+        XCTAssertTrue(option.waitForExistence(timeout: 5) && option.isHittable,
+                      "Muscle menu option must be reachable: \(rawValue)")
         option.tap()
     }
 
