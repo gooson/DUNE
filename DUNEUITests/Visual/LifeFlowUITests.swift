@@ -166,13 +166,39 @@ final class LifeFlowUITests: SeededUITestBaseCase {
         XCTAssertTrue(element("today-date-history").waitForExistence(timeout: 8))
         todayQuickAction(for: quickID).auditTap()
         XCTAssertTrue(element("life-quick-record-hero").waitForExistence(timeout: 5))
-        let date = element("life-quick-record-date")
-        XCTAssertTrue(date.exists)
-        XCTAssertTrue((date.value as? String ?? date.label).contains("\(calendar.component(.day, from: yesterday))"),
-                      "Quick Record should initially show the selected historical day")
-        XCTAssertTrue(revealRecordFormControl("life-quick-record-current-total").exists,
-                      "The seeded yesterday Read total should be visible")
+        XCTAssertTrue(element("life-quick-record-date").exists)
+        let displayFormatter = DateFormatter()
+        displayFormatter.locale = Locale(identifier: "en_US")
+        displayFormatter.calendar = calendar
+        displayFormatter.timeZone = calendar.timeZone
+        displayFormatter.dateStyle = .medium
+        let selectedDayLabel = displayFormatter.string(from: yesterday)
+        let displayedDate = app.staticTexts.matching(NSPredicate(
+            format: "identifier == %@ AND label == %@", "life-quick-record-hero", selectedDayLabel
+        )).firstMatch
+        XCTAssertTrue(displayedDate.waitForExistence(timeout: 5),
+                      "The sheet header should show the selected historical day")
+        XCTAssertEqual(revealRecordFormControl("life-quick-record-current-total").label, "Current total, 30",
+                       "The seeded yesterday Read total should be visible")
         capture("T21-today-quick-record-past-edit")
+
+        let amount = app.textFields["life-quick-record-amount"].firstMatch
+        XCTAssertTrue(amount.waitForExistence(timeout: 5))
+        amount.auditTap()
+        app.typeText("5")
+        let save = app.buttons["life-quick-record-save"].firstMatch
+        let keyboard = app.keyboards.firstMatch
+        if keyboard.exists { restoreJournalSaveToolbar(save, keyboard: keyboard) }
+        save.auditTap()
+        let receipt = element("dashboard-quick-record-receipt")
+        XCTAssertTrue(receipt.waitForExistence(timeout: 5))
+        XCTAssertTrue(receipt.label.contains("Read 35"))
+        XCTAssertTrue(element("today-date-history").exists)
+        capture("T21-today-quick-record-past-saved")
+
+        app.buttons["dashboard-quick-record-open"].firstMatch.auditTap()
+        XCTAssertTrue(displayedDate.waitForExistence(timeout: 5))
+        XCTAssertEqual(revealRecordFormControl("life-quick-record-current-total").label, "Current total, 35")
         app.buttons["life-quick-record-cancel"].firstMatch.auditTap()
         XCTAssertTrue(element("today-date-history").waitForExistence(timeout: 5))
         capture("T21-today-quick-record-past-return")
