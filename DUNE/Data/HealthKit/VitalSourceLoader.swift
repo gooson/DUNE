@@ -64,6 +64,7 @@ enum VitalSourceLoader {
         case "forming", "coverage-partial", "coverage-limited": offsets = [0, 2, 4]
         case "stale": offsets = Array(2...15)
         case "today-brief": offsets = Array(0...15)
+        case "today-brief-empty-today": offsets = Array(1...15)
         case "today-brief-partial": offsets = Array((metric == .hrv ? 1 : 0)...15)
         default: return []
         }

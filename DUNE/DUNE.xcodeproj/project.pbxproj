@@ -14,6 +14,7 @@
 		00C2A71AD09F51FD71954792 /* WorkoutActivityType+DisplayName.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED5BF2E90B70AC0EE54A001A /* WorkoutActivityType+DisplayName.swift */; };
 		01004FB8564810012CF2CE77 /* SleepExerciseCorrelation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1338E40DB4E7F0858B7A825F /* SleepExerciseCorrelation.swift */; };
 		011A8A7C225D77CB9EBD82DB /* DailyWorkoutLoadService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F41878AE8972E83E1D4B74F /* DailyWorkoutLoadService.swift */; };
+		015C250507498202F5AFD325 /* InsightStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = E38704642111F0D01ACB48D0 /* InsightStyle.swift */; };
 		017DEE7F2BD575A637F922DD /* ExerciseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35188BAFF53DD62C3CF9841E /* ExerciseView.swift */; };
 		0184F1305CE3D6ADE862CDD9 /* SleepStage+View.swift in Sources */ = {isa = PBXBuildFile; fileRef = 684322CCA6A4E82FF60FC670 /* SleepStage+View.swift */; };
 		019CE80155869DD14644B217 /* WorkoutActivityTypeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14BBE767CA170E5F308D8DC3 /* WorkoutActivityTypeTests.swift */; };
@@ -3109,6 +3110,7 @@
 		E2CC6CFE1982A86EEF215462 /* GroupActivities.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GroupActivities.framework; path = System/Library/Frameworks/GroupActivities.framework; sourceTree = SDKROOT; };
 		E2FFC6683D687D021BE57607 /* ConditionScoreDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConditionScoreDetailView.swift; sourceTree = "<group>"; };
 		E36420346FA8C392A9FED608 /* WorkoutQueryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutQueryService.swift; sourceTree = "<group>"; };
+		E38704642111F0D01ACB48D0 /* InsightStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightStyle.swift; sourceTree = "<group>"; };
 		E3A3002AC391150B107AEF40 /* WorkoutSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSessionView.swift; sourceTree = "<group>"; };
 		E3A971FA2C5A6F7B790EA4C9 /* WatchWaveBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchWaveBackground.swift; sourceTree = "<group>"; };
 		E3DDB31A0243DFD8BEA530BE /* AppTheme+View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppTheme+View.swift"; sourceTree = "<group>"; };
@@ -4748,6 +4750,7 @@
 				FAA13B622CF21217026F0757 /* HeroScoreCard.swift */,
 				B1F028A1EC1439D13867E8C2 /* HourlySparklineView.swift */,
 				15DC9AFE33CEA1E8EFA52F3C /* InfoSheetHelpers.swift */,
+				E38704642111F0D01ACB48D0 /* InsightStyle.swift */,
 				A44E39455407395D1234BED5 /* LimitedHealthHistoryNotice.swift */,
 				47AB3ABF6BCF6781AD5DC4F2 /* MuscleBodyShape.swift */,
 				37B8B67D8932F2086E6BD3BA /* MuscleMap3DScene.swift */,
@@ -6490,6 +6493,7 @@
 				0206DD3AF60FA45FB94DB1D4 /* InsightCardDismissStore.swift in Sources */,
 				83F65505C4342382B02F93AC /* InsightCardView.swift in Sources */,
 				B7606BBE651EF0032CB60817 /* InsightCategory+View.swift in Sources */,
+				015C250507498202F5AFD325 /* InsightStyle.swift in Sources */,
 				C7A097ED3D1501BBFD476E52 /* IntakeLedger.swift in Sources */,
 				479F44C14B7525B0E7F5866C /* IntakeStore.swift in Sources */,
 				9B7C939085D275B8C08341A9 /* JointMarkerView.swift in Sources */,

@@ -69,6 +69,12 @@ final class TodayTimelineHealth {
             let day = request.day.start
             sleep = []
             workouts = []
+            if calendar.isDateInToday(day),
+               ProcessInfo.processInfo.environment["DUNE_UI_VITAL_SOURCE"] == "today-brief-empty-today" {
+                status = .loaded
+                completedRequest = request
+                return
+            }
             if !arguments.contains("--ui-today-energy-missing-sleep"),
                let previous = calendar.date(byAdding: .day, value: -1, to: day),
                let start = calendar.date(bySettingHour: 23, minute: 38, second: 0, of: previous),
