@@ -67,6 +67,109 @@ final class LifeFlowUITests: SeededUITestBaseCase {
         return quickID
     }
 
+    private func todayQuickAction(for lifeQuickID: String) -> XCUIElement {
+        let id = lifeQuickID.replacingOccurrences(
+            of: "life-journal-quick-", with: "dashboard-quick-action-habit-"
+        )
+        return reveal(id)
+    }
+
+    func testTodayQuickRecordSavesAndReopensWithoutChangingTabs() {
+        navigateToLife()
+        let quickID = pinJournalHabit("Morning Stretch")
+        navigateToDashboard()
+        let action = todayQuickAction(for: quickID)
+        capture("T03-today-quick-record-pinned")
+        action.auditTap()
+
+        XCTAssertTrue(element("life-quick-record-hero").waitForExistence(timeout: 5))
+        XCTAssertTrue(element("life-quick-record-date").exists)
+        revealRecordFormControl("life-quick-record-result")
+        capture("T03-today-quick-record-edit")
+        app.buttons["Did not do"].firstMatch.auditTap()
+        app.buttons["life-quick-record-save"].firstMatch.auditTap()
+
+        let receipt = element("dashboard-quick-record-receipt")
+        XCTAssertTrue(receipt.waitForExistence(timeout: 5))
+        XCTAssertTrue(receipt.label.contains("Morning Stretch"))
+        XCTAssertTrue(receipt.label.contains("Did not do"))
+        XCTAssertTrue(app.buttons["dashboard-date-picker"].firstMatch.exists,
+                      "Saving should leave Today selected")
+        capture("T03-today-quick-record-saved-receipt")
+
+        app.buttons["dashboard-quick-record-open"].firstMatch.auditTap()
+        XCTAssertTrue(element("life-quick-record-hero").waitForExistence(timeout: 5))
+        revealRecordFormControl("life-quick-record-result")
+        let result = app.segmentedControls["life-quick-record-result"].firstMatch
+        XCTAssertTrue(result.buttons["Did not do"].firstMatch.isSelected)
+        capture("T03-today-quick-record-reopened")
+        app.buttons["life-quick-record-cancel"].firstMatch.auditTap()
+        XCTAssertTrue(element("life-quick-record-hero").waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["dashboard-date-picker"].firstMatch.exists)
+    }
+
+    func testTodayQuickRecordCancelDoesNotCreateReceipt() {
+        navigateToLife()
+        let quickID = pinJournalHabit("Morning Stretch")
+        navigateToDashboard()
+        todayQuickAction(for: quickID).auditTap()
+        XCTAssertTrue(element("life-quick-record-hero").waitForExistence(timeout: 5))
+        revealRecordFormControl("life-quick-record-result")
+        app.buttons["Did not do"].firstMatch.auditTap()
+        app.buttons["life-quick-record-cancel"].firstMatch.auditTap()
+        XCTAssertTrue(element("life-quick-record-hero").waitForNonExistence(timeout: 5))
+        XCTAssertFalse(element("dashboard-quick-record-receipt").exists)
+        XCTAssertTrue(app.buttons["dashboard-date-picker"].firstMatch.exists)
+        capture("T03-today-quick-record-cancelled")
+    }
+
+    func testTodayEmptyPinsOpensLifePinEditor() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments.append("--ui-life-journal-reset-pins")
+        launchApp(with: configuration)
+        navigateToDashboard()
+        reveal("dashboard-quick-action-pin-habits").auditTap()
+        XCTAssertTrue(app.buttons["life-journal-pins-save"].firstMatch.waitForExistence(timeout: 5),
+                      "The empty action should open the Life-owned pin editor")
+        capture("L01-today-quick-record-pin-editor")
+    }
+
+    func testPastTodayQuickRecordUsesSelectedDay() {
+        navigateToLife()
+        let quickID = pinJournalHabit("Read")
+        navigateToDashboard()
+        let calendar = Calendar.current
+        let yesterday = calendar.date(byAdding: .day, value: -1, to: calendar.startOfDay(for: Date()))!
+        let picker = app.buttons["dashboard-date-picker"].firstMatch
+        XCTAssertTrue(picker.waitForExistence(timeout: 5))
+        picker.auditTap()
+        if !calendar.isDate(yesterday, equalTo: Date(), toGranularity: .month) {
+            app.buttons["today-date-previous-month"].firstMatch.auditTap()
+        }
+        let formatter = DateFormatter()
+        formatter.calendar = Calendar(identifier: .gregorian)
+        formatter.timeZone = calendar.timeZone
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyy-MM-dd"
+        let day = app.buttons["today-date-day-\(formatter.string(from: yesterday))"].firstMatch
+        XCTAssertTrue(day.waitForExistence(timeout: 5))
+        day.auditTap()
+        app.buttons["today-date-apply"].firstMatch.auditTap()
+        XCTAssertTrue(element("today-date-history").waitForExistence(timeout: 8))
+        todayQuickAction(for: quickID).auditTap()
+        XCTAssertTrue(element("life-quick-record-hero").waitForExistence(timeout: 5))
+        let date = element("life-quick-record-date")
+        XCTAssertTrue(date.exists)
+        XCTAssertTrue((date.value as? String ?? date.label).contains("\(calendar.component(.day, from: yesterday))"),
+                      "Quick Record should initially show the selected historical day")
+        XCTAssertTrue(revealRecordFormControl("life-quick-record-current-total").exists,
+                      "The seeded yesterday Read total should be visible")
+        capture("T21-today-quick-record-past-edit")
+        app.buttons["life-quick-record-cancel"].firstMatch.auditTap()
+        XCTAssertTrue(element("today-date-history").waitForExistence(timeout: 5))
+        capture("T21-today-quick-record-past-return")
+    }
+
     func testJournalPinManagementKeepsSelectionWhenReopened() {
         navigateToLife()
         capture("L01-Life-journal-root-unpinned")
