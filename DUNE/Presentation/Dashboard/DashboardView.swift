@@ -131,7 +131,7 @@ struct DashboardView: View {
                     DashboardSkeletonView()
                 } else if !hasDashboardMetrics && !viewModel.isLoading {
                     timelineEntry(on: DashboardClock.now(), includesBriefing: true, showsEmptyDashboardState: true)
-                    TodayLifeQuickActions(day: DashboardClock.now(), showHeading: true, openLife: onOpenLifeQuickRecord)
+                    todayQuickActions
                 } else {
                     dashboardUpperContent
                     dashboardLowerContent
@@ -611,8 +611,7 @@ struct DashboardView: View {
 
     }
 
-    @ViewBuilder
-    private var dashboardLowerContent: some View {
+    private var todayQuickActions: some View {
         TodayLifeQuickActions(
             day: DashboardClock.now(),
             dashboardActions: [
@@ -629,6 +628,11 @@ struct DashboardView: View {
             ],
             openLife: onOpenLifeQuickRecord
         )
+    }
+
+    @ViewBuilder
+    private var dashboardLowerContent: some View {
+        todayQuickActions
         .staggeredAppear(index: 9)
 
         // Pinned Metrics

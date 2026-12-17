@@ -14,10 +14,11 @@ struct QuickActionsRow: View {
     }
 
     let actions: [Action]
+    let identifier: String
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        Group {
+        VStack(alignment: .leading, spacing: 0) {
             if dynamicTypeSize.isAccessibilitySize {
                 VStack(alignment: .leading, spacing: DS.Spacing.sm) { buttons }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -26,7 +27,8 @@ struct QuickActionsRow: View {
                     .padding(.horizontal, DS.Spacing.xs)
             }
         }
-        .accessibilityIdentifier("dashboard-quick-actions")
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier(identifier)
     }
 
     private var buttons: some View {
@@ -97,7 +99,10 @@ struct TodayLifeQuickActions: View {
                     .font(.headline)
                     .accessibilityAddTraits(.isHeader)
             }
-            QuickActionsRow(actions: dashboardActions + journalActions)
+            QuickActionsRow(
+                actions: dashboardActions + journalActions,
+                identifier: dashboardActions.isEmpty ? "dashboard-quick-journal-actions" : "dashboard-quick-actions"
+            )
             if let receipt, receipt.originDay == day,
                let habit = habits.first(where: { $0.id == receipt.habitID }),
                LifeJournalPins.isEligible(habit), receipt.matches(habit, including: dayLogs) {

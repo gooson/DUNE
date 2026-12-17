@@ -17,7 +17,7 @@ status: proposal
 
 | 화면 | 현행 | 제안 |
 |---|---|---|
-| T03 Today | 하단 `QuickActionsRow`에는 체중 기록과 수면이 있다. 지표가 없는 Today는 이 행을 렌더링하지 않는다. | 기존 체중 기록과 수면 뒤에 고정 습관을 Life 행 순서로 이어 붙인다. 각 캡슐은 기존 `LifeQuickRecordSheet`를 Today 위에 바로 연다. 지표 없는 Today에서는 하루 타임라인 아래에 습관 진입을 붙인다. [빠른 행동](../../../DUNE/Presentation/Dashboard/Components/QuickActionsRow.swift) · [Today 분기](../../../DUNE/Presentation/Dashboard/DashboardView.swift) · [T03 실제 화면](../phone-design-map/actual/today-insight-2026-12-16/index.html) |
+| T03 Today | 하단 `QuickActionsRow`에는 체중 기록과 수면이 있다. 지표가 없는 Today는 이 행을 렌더링하지 않는다. | 기존 체중 기록과 수면 뒤에 고정 습관을 Life 행 순서로 이어 붙인다. 각 캡슐은 기존 `LifeQuickRecordSheet`를 Today 위에 바로 연다. 지표가 없는 Today에서도 타임라인 아래의 같은 빠른 행동 행을 사용한다. [빠른 행동](../../../DUNE/Presentation/Dashboard/Components/QuickActionsRow.swift) · [Today 분기](../../../DUNE/Presentation/Dashboard/DashboardView.swift) · [T03 실제 화면](../phone-design-map/actual/today-insight-2026-12-16/index.html) |
 | T21 과거 Today | 날짜 요약과 하루 타임라인을 렌더링한다. 빠른 행동 행이 없다. | 조회일과 ‘오늘로’ 아래에 습관 캡슐 또는 ‘습관 고정’을 둔다. 실제 화면에서 날짜와 기록 진입을 함께 볼 수 있도록 타임라인 아래였던 첫 배치를 조정했다. 날짜는 Today의 달력에서 선택한다. [Today 날짜 실제 화면](../phone-design-map/actual/today-navigation-2026-12-13/index.html) |
 | L01 Life | 히어로 아래 ‘빠른 기록’의 ‘고정 편집’과 날짜 선택을 사용한다. 고정 ID는 `life.journal.pinnedHabitIDs`에 저장한다. 고정 행은 해당 일의 값으로 기존 시트를 연다. | 같은 고정 목록, 조회 날짜, 입력 시트를 두 진입점에서 사용한다. Today의 ‘습관 고정’은 Life의 기존 편집을 직접 연다. Life 자동 기록과 섭취는 현행 경로를 사용한다. [현행 레이아웃](life-quick-journal.md) · [고정 및 행 소스](../../../DUNE/Presentation/Life/LifeJournalSection.swift) · [L01 실제 화면](../phone-design-map/actual/life-journal-2026-12-05/index.html) |
 
