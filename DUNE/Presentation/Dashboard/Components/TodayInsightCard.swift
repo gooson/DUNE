@@ -119,6 +119,7 @@ struct TodayInsightHighlight: View {
 
     @Environment(\.appTheme) private var theme
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var style: InsightStyle { InsightStyle(theme: theme, colorScheme: colorScheme) }
     private var valueFont: Font { .largeTitle.bold().monospacedDigit() }
@@ -231,6 +232,7 @@ struct TodayInsightHighlight: View {
             lead {
                 noSleepStatus
                     .font(.title3.weight(.semibold))
+                    .padding(.trailing, dynamicTypeSize.isAccessibilitySize ? 0 : 76)
                     .accessibilityIdentifier("today-date-sleep")
             }
         }
@@ -290,34 +292,45 @@ struct TodayInsightSleepBars: View {
 
     var body: some View {
         let scale = max(8 * 60, minutes, comparison.averageMinutes)
+        let selectedDay: LocalizedStringKey = historical ? "Sleep on this date" : "Last night’s sleep"
         VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-            row(historical ? "Sleep on this date" : "Last night’s sleep", minutes: minutes, scale: scale, muted: false)
-            row("Recent sleep average", minutes: comparison.averageMinutes, scale: scale, muted: true)
+            ViewThatFits(in: .horizontal) {
+                Grid(alignment: .leading, horizontalSpacing: DS.Spacing.sm, verticalSpacing: DS.Spacing.sm) {
+                    gridRow(selectedDay, minutes: minutes, scale: scale, muted: false)
+                    gridRow("Recent sleep average", minutes: comparison.averageMinutes, scale: scale, muted: true)
+                }
+                VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                    stackedRow(selectedDay, minutes: minutes, scale: scale, muted: false)
+                    stackedRow("Recent sleep average", minutes: comparison.averageMinutes, scale: scale, muted: true)
+                }
+            }
+            .font(.subheadline)
             Text("Average of \(comparison.measuredDays.formatted()) recorded nights in the previous 14 days")
                 .font(.caption)
                 .foregroundStyle(style.supportingText)
         }
     }
 
-    private func row(_ title: LocalizedStringKey, minutes: Double, scale: Double, muted: Bool) -> some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: DS.Spacing.sm) {
-                Text(title).fixedSize()
-                bar(minutes: minutes, scale: scale, muted: muted)
-                    .frame(minWidth: 52)
-                duration(minutes, average: muted)
-                    .fixedSize()
-            }
-            VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                LabeledContent {
-                    duration(minutes, average: muted)
-                } label: {
-                    Text(title)
-                }
-                bar(minutes: minutes, scale: scale, muted: muted)
-            }
+    private func gridRow(_ title: LocalizedStringKey, minutes: Double, scale: Double, muted: Bool) -> some View {
+        GridRow {
+            Text(title).fixedSize()
+            bar(minutes: minutes, scale: scale, muted: muted)
+                .frame(minWidth: 52)
+            duration(minutes, average: muted)
+                .fixedSize()
+                .gridColumnAlignment(.trailing)
         }
-        .font(.subheadline)
+    }
+
+    private func stackedRow(_ title: LocalizedStringKey, minutes: Double, scale: Double, muted: Bool) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+            LabeledContent {
+                duration(minutes, average: muted)
+            } label: {
+                Text(title)
+            }
+            bar(minutes: minutes, scale: scale, muted: muted)
+        }
     }
 
     private func duration(_ minutes: Double, average: Bool) -> some View {
