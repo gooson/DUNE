@@ -134,7 +134,7 @@ private struct TodayTimelinePreview<Between: View>: View {
                         timelinePreview(timeline, vertical: true)
                     }
                 }
-                if health.status != .loaded || partial || timeline.recent.isEmpty {
+                if health.status != .loaded || partial {
                     TodayTimelineStatus(status: health.status, localDataPartial: partial,
                                         isEmpty: timeline.timed.isEmpty && timeline.untimed.isEmpty)
                 }
@@ -175,6 +175,9 @@ private struct TodayTimelinePreview<Between: View>: View {
                 .frame(width: vertical ? 190 : 150, height: vertical ? 190 : 150)
                 .accessibilityIdentifier("today-timeline-dial-preview")
             VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                if health.status == .loaded, timeline.timed.isEmpty, timeline.untimed.isEmpty, timeline.nextPlan == nil {
+                    TodayTimelineStatus(status: .loaded, localDataPartial: false, isEmpty: true)
+                }
                 ForEach(timeline.recent) { row in
                     TodayTimelineRowLabel(row: row, showsDisclosure: false, healthStatus: health.status)
                 }
@@ -325,6 +328,7 @@ private struct TodayTimelineDial: View {
         TimelineView(.periodic(from: .now, by: 60)) { _ in
             let now = DashboardClock.now()
             let isCurrentDay = calendar.isDate(day, inSameDayAs: now)
+            let packedRows = markerOffsets()
             GeometryReader { geometry in
                 let side = min(geometry.size.width, geometry.size.height)
                 ZStack {
@@ -393,13 +397,17 @@ private struct TodayTimelineDial: View {
                     }
                     ForEach(rows) { row in
                         if let time = row.time {
+                            let offset = packedRows[row.id, default: 0]
                             Circle()
                                 .fill(color(for: row))
                                 .frame(width: max(8, side * 0.055), height: max(8, side * 0.055))
                                 .overlay { Circle().strokeBorder(DS.Color.cardBackground, lineWidth: 1.5) }
                                 .position(point(center: CGPoint(x: side / 2, y: side / 2),
-                                                radius: side * 0.40, angle: angle(for: time)))
+                                                radius: side * (0.42 - Double(offset) * 0.066),
+                                                angle: angle(for: time)))
+                                .accessibilityElement(children: .ignore)
                                 .accessibilityLabel(row.title)
+                                .accessibilityValue(Text(time, format: .dateTime.hour().minute()))
                                 .accessibilityIdentifier("today-timeline-marker-" + row.id)
                         }
                     }
@@ -408,6 +416,20 @@ private struct TodayTimelineDial: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
+    }
+
+    private func markerOffsets() -> [String: Int] {
+        var counts: [Int: Int] = [:]
+        var offsets: [String: Int] = [:]
+        for row in rows {
+            guard let time = row.time else { continue }
+            let parts = calendar.dateComponents([.hour, .minute], from: time)
+            let minute = (parts.hour ?? 0) * 60 + (parts.minute ?? 0)
+            let count = counts[minute, default: 0]
+            offsets[row.id] = min(count, 2)
+            counts[minute] = count + 1
+        }
+        return offsets
     }
 
     private func angle(for date: Date) -> Double {
