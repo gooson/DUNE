@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘 인사이트와 하루 타임라인 · DUNE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#efeee9;color:#252421;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;word-break:keep-all;letter-spacing:0}
+button,select{font:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
+button{border:none;padding:0;background:none;text-align:left}
+button:focus-visible,select:focus-visible{outline:3px solid #558bea;outline-offset:1px}
+button:active{opacity:.65}
+h1,h2,h3,p{margin:0}
+header,main,footer{max-width:940px;margin:auto;padding-inline:22px}
+header{padding-top:32px}
+.brand{font:700 12px system-ui;letter-spacing:.24em;display:flex;gap:12px;align-items:center;color:#863b2e}
+.brand:before{content:'';display:block;width:30px;height:13px;background:currentColor;clip-path:polygon(0 90%,70% 0,100% 100%,90% 100%,67% 29%,22% 90%)}
+.intro,.toolbar,figure>figcaption,.flex,.between,.tools,.segments{display:flex;align-items:center}
+.intro,.toolbar,figure>figcaption,.between{justify-content:space-between;gap:8px}
+.intro{margin:8px 0 20px;flex-wrap:wrap}
+h1{font-size:clamp(22px,4vw,32px);letter-spacing:-.05em}
+.intro p,footer{font-size:14px;color:#615d58}
+.toolbar{flex-wrap:wrap;margin-bottom:24px}
+.tools{gap:10px;flex-wrap:wrap}
+.segments{border:1px solid #d5d2cc;border-radius:16px;background:#e4e2dc;padding:4px}
+.segments button,select{min-height:44px;padding:0 16px;font-weight:600;font-size:14px;border-radius:12px;white-space:nowrap}
+select{background:#faf9f6;border:1px solid #d5d2cc}
+.segments button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #0001}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+figure{margin:0;min-width:0}
+figure>figcaption{padding:0 6px 10px;font-weight:700;font-size:17px}
+figcaption small{font-weight:500;color:#6a625d;font-size:13px}
+footer{padding-block:28px 52px;line-height:1.8}
+.phone{
+ --bg:#262320;--card:#302c28;--line:#ffffff20;--edge:#565049;--fg:#fcf8f0;--muted:#cec7c0;
+ --accent:#ff917c;--sleep:#c2baff;--move:#81dfb5;--habit:#77d7d3;--gold:#efc081;
+ --glass:#534f4bee;--well:#0003;--sub:#ffffff0c;--rim:#ffffff25;--trace:#ffffff52;
+ --halo:#ef8b72;--dial:#221f1c;
+ color:var(--fg);background:var(--bg);border:5px solid #1d1b19;border-radius:52px;
+ box-shadow:0 0 0 1px #a5a299,0 16px 30px -12px #423b3433;
+ position:relative;isolation:isolate;overflow:hidden;container-type:inline-size;
+ height:900px;font-size:15px;line-height:1.34;font-variant-numeric:tabular-nums;
+}
+.light .phone{
+ --bg:#f1ece4;--card:#fffdf8;--edge:#d8d0c7;--line:#34271c22;--fg:#312820;--muted:#655b54;
+ --accent:#a93925;--sleep:#57449e;--move:#176345;--habit:#146662;--gold:#825114;
+ --glass:#fffdf6e6;--well:#50342115;--sub:#5933150d;--rim:#42322118;--trace:#3e29276b;
+ --halo:#f38468;--dial:#f5efe7
+}
+.phone svg{display:block;flex:none}
+.icon{width:1em;height:1em;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.flex{gap:8px}
+.grow{flex:1;min-width:0}
+.muted,.note,.context{color:var(--muted)}
+.accent{color:var(--accent)}
+.sleep{color:var(--sleep)}
+.move{color:var(--move)}
+.habit{color:var(--habit)}
+.gold{color:var(--gold)}
+.note{font-size:13px;font-weight:400}
+.top{position:absolute;inset:0 0 auto;z-index:2;padding:14px 16px 8px;background:linear-gradient(112deg,var(--glass),color-mix(in srgb,var(--bg) 67%,transparent));backdrop-filter:blur(22px);border-bottom:1px solid var(--line)}
+.status{padding:2px 11px 13px 20px;font-weight:650;font-size:17px}
+.status .flex{gap:5px}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:17px}
+.nav>button{justify-self:start}.nav>strong{font-weight:650;text-align:center}
+.nav> :last-child{justify-self:end}
+.pill,.tabs{display:flex;align-items:center;justify-content:center;gap:18px;color:var(--accent);min-height:44px;min-width:48px;border-radius:99px;box-shadow:inset 0 1px 1px var(--rim),0 1px 3px #0001;background:var(--sub);border:1px solid var(--rim);font-size:22px;padding:0 13px}
+.tabs{position:absolute;bottom:14px;left:4%;right:4%;justify-content:space-around;gap:0;padding:4px;background:var(--glass);color:var(--fg);backdrop-filter:blur(16px);box-shadow:0 6px 16px #0002,inset 0 1px 1px var(--rim);pointer-events:none}
+.tabs>span{display:grid;justify-items:center;gap:2px;flex:1;font-size:11px;font-weight:600;padding:5px;border-radius:60px}
+.tabs .icon{font-size:23px;stroke-width:2.1}
+.tabs .active{background:var(--well);color:var(--accent)}
+.scroll{height:100%;overflow-y:auto;scrollbar-width:none;padding:118px 15px 107px;scroll-padding-block:115px 105px}
+.scroll::-webkit-scrollbar{display:none}
+.stack{display:grid;gap:16px}
+.card{border-radius:17px;border:1px solid var(--edge);background:var(--card);padding:16px;overflow:hidden;position:relative}
+.context{border-radius:21px;background:linear-gradient(110deg,var(--card),color-mix(in srgb,var(--card) 92%,var(--fg)));padding:15px 18px}
+.context b,.context strong{color:var(--fg)}
+.context .icon{font-size:19px}
+.context .big{font-size:25px;letter-spacing:-.04em}
+.battery{height:18px;width:73px;border:1.5px solid var(--gold);border-radius:5px;position:relative;padding:2px}
+.battery:after{content:'';position:absolute;left:calc(100% + 3px);top:5px;height:6px;width:2px;background:var(--gold);border-radius:2px}
+.battery i{display:block;background:var(--gold);height:100%;border-radius:2px}
+.battery.empty{border-style:dashed;background:color-mix(in srgb,var(--gold) 8%,transparent)}
+h2{font-size:18px;letter-spacing:-.022em;font-weight:600}
+h3{font-size:16px;letter-spacing:-.025em}
+.open{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;gap:8px;font-weight:600}
+.open>.icon:last-child{color:var(--accent)}
+.open.compact{width:auto;white-space:nowrap}.open:hover,.row:hover{background:var(--sub)}
+.link{border-top:1px solid var(--line);margin-top:10px;padding-top:4px;font-size:14px}
+.card:has(>.link){padding-bottom:8px}
+.plan:only-child{border:none;padding:0}.card:has(>.plan){padding-bottom:9px}
+.plan{padding-top:7px;border-top:1px solid var(--line)}
+.hero{padding:0}
+.art{position:absolute;inset:0 0 auto;height:148px;pointer-events:none}
+.art>svg{width:100%;height:100%}
+.art:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--card) 0%,color-mix(in srgb,var(--card) 92%,transparent) 26%,transparent 74%),linear-gradient(0deg,var(--card),transparent 24%)}
+.hero .inside{position:relative;padding:15px 16px 8px}
+.hero .clock{font-size:13px;color:var(--fg);font-weight:550;background:color-mix(in srgb,var(--card) 92%,transparent);border-radius:12px;padding:3px 9px}
+.lead{margin:15px 0 16px;min-height:78px;display:grid;align-content:center;justify-items:start;gap:5px}
+.lead b{font-size:17px;letter-spacing:-.03em}
+.lead .value{font-size:37px;line-height:1.12;font-weight:700;letter-spacing:-.022em}
+.value em{font-size:.62em;font-style:normal;padding-inline:2px;font-weight:650}
+.lead .cold{font-size:21px;line-height:1.4;letter-spacing:-.04em;font-weight:600;width:65%}
+.stats{display:grid;gap:8px;font-size:14px}
+.stats .item{display:grid;grid-template-columns:56px 1fr 82px;gap:9px;align-items:center}
+.stats .track{height:9px;border-radius:5px;background:var(--sub)}
+.track i{display:block;height:100%;border-radius:inherit;background:currentColor}
+.item b{text-align:right;font-weight:600}
+.stats .note{font-size:13px}
+.split{height:10px;display:flex;gap:3px;border-radius:5px;overflow:hidden}
+.split i:first-child{background:var(--move)}
+.split i:last-child{background:repeating-linear-gradient(120deg,var(--move) 0 3px,transparent 3px 5px)}
+.insight-more{margin-top:11px;display:flex;align-items:center;gap:8px;font-size:14px}
+.dial-wrap{margin:11px 0 4px;display:grid;grid-template-columns:44% 1fr;gap:12px;align-items:center}
+.dial{width:100%;height:auto;display:block}
+.events{display:grid;gap:10px}
+.event{display:flex;align-items:flex-start;gap:8px}
+.events .event+.event{padding-top:10px;border-top:1px solid var(--line)}
+.events small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.event b{font-size:15px}
+.event .icon{font-size:17px;margin-top:2px}
+.events .empty{font-size:16px;font-weight:600;margin-bottom:6px}
+.events .note{line-height:1.5}
+.bars{height:56px;display:flex;align-items:flex-end;gap:12px;border-block:1px solid var(--line);margin-top:10px}
+.bars i{background:var(--sleep);width:100%;border-radius:4px 4px 0 0;opacity:.64}
+.legacy{border-radius:13px}
+.legacy .event{align-items:center;padding:8px 0}
+.legacy .event .icon{width:34px;height:34px;padding:7px;background:var(--sub);border-radius:99px}
+.legacy .value{font-size:27px;display:block}
+.legacy .link{margin-top:11px}
+.legacy .plan{margin-top:8px}
+.day{font-size:20px;font-weight:700;padding-inline:3px}
+.row{display:flex;gap:10px;align-items:center;text-align:left;width:100%;min-height:58px;padding:11px 0}
+.row+.row{border-top:1px solid var(--line)}
+.row .icon{font-size:20px}
+.row>.icon:last-child{font-size:14px;color:var(--muted)}
+.row .note{display:block;margin-top:3px}
+.detail-plot{max-width:222px;margin:4px auto 12px}
+.detail-plot .dial{width:100%}
+.sheet h3{margin-bottom:8px}
+.sheet .between{padding:11px 0}
+.sheet .between+.between{border-top:1px solid var(--line)}
+.sheet .between b{text-align:right}
+.history{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line)}
+.history button{min-height:44px;font-size:14px;color:var(--accent);font-weight:600}
+@container (max-width:354px){
+ .scroll{padding-inline:10px}.card:not(.hero),.hero .inside{padding-inline:12px}
+ .lead .value{font-size:31px}.lead .cold{font-size:18px}
+ .event b{font-size:14px}.dial-wrap{gap:8px}
+ .events .event{gap:4px}.events .event .icon{font-size:14px}
+ .stats .item{grid-template-columns:52px 1fr 78px;gap:5px}
+  .top{padding-inline:12px}.pill{gap:9px;padding:0 10px}
+ .row{flex-wrap:wrap}.note{font-size:12px}
+ .art{height:150px}
+}
+@media(max-width:812px){
+ main{grid-template-columns:minmax(0,440px);justify-content:center}
+ header,footer{max-width:484px}header{padding-top:18px}
+ .segments button,select{padding:0 10px}
+}
+@media(max-width:465px){
+ header,main,footer{padding-inline:8px}.phone{border-width:2px;border-radius:36px}
+ .intro{margin-bottom:12px}.toolbar{margin-bottom:14px}.tools{gap:6px}
+ .segments button,select{font-size:13px;padding:0 9px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">DUNE &nbsp; / &nbsp; TODAY</div>
+ <div class="intro"><h1>오늘 인사이트와 하루 타임라인</h1><p>iPhone 시안 · 모든 기록과 시각은 예시예요.</p></div>
+ <div class="toolbar">
+  <div class="segments" aria-label="비교 방식" role="group">
+   <button data-mode="pair">새벽과 아침</button>
+   <button data-mode="compare">현재와 시안</button>
+   <button data-mode="detail">상세 비교</button>
+  </div>
+  <div class="tools">
+   <select id="state" aria-label="예시 상황">
+    <option value="dawn">새벽 · 기록 없음</option>
+    <option value="morning">아침 · 수면 비교</option>
+    <option value="partial">오전 · 일부 기록</option>
+    <option value="evening">저녁 · 운동 두 건</option>
+    <option value="history">어제 · 지난 기록</option>
+   </select>
+   <div class="segments" aria-label="화면 모드" role="group">
+    <button data-theme="dark">다크</button>
+    <button data-theme="light">라이트</button>
+   </div>
+  </div>
+ </div>
+</header>
+<main></main>
+<footer>‘측정 근거’와 ‘하루 타임라인 보기’를 눌러 같은 날짜의 상세 화면으로 이동해 보세요. 달력으로 어제와 오늘을 오갈 수 있어요. 에너지 잔량, 회복 &amp; 수면, 하단 탭은 배치 참고용이에요. 현재 화면도 같은 예시 값으로 재구성했어요.</footer>
+<script>
+'use strict';
+const symbols = {
+ calendar:'M3 7h18M7 2v4m10-4v4M5 4h14q2 0 2 2v13q0 2-2 2H5q-2 0-2-2V6q0-2 2-2M8 12h.2M12 12h.2M16 12h.2M8 16h.2M12 16h.2',
+ bell:'M5 10a7 7 0 1 1 14 0v4l2 4H3l2-4Zm4 9q3 5 6 0M12 2v1',
+ gear:'M9 4l1-2h4l1 2 2 1 2-.4 1.8 3-1.3 2.4v3l1.3 2.5-1.8 3-2-.4-2 1L14 22h-4l-1-2.9-2-1-2 .4-1.8-3L4.5 13v-3L3.2 7.6 5 4.6 7 5Zm7 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
+ right:'M9 5l7 7-7 7',back:'M15 4l-8 8 8 8',
+ today:'M9 5H5Q3 5 3 8v12q0 2 2 2h14q2 0 2-2V8q0-3-2-3h-4M9 4q0-2 3-2t3 2v2H9ZM8 11h8M8 16h6',
+ flame:'M10 22C0 19 3 10 7 7q0 4 3 5c3-3 0-9 0-10 12 6 14 18 4 20q3-4-2-7Q8 19 10 22Z',
+ leaf:'M2 4q5 4 11 3 9 0 8 14Q5 24 2 4Zm6 6 13 11',
+ life:'M3 6l2 2 4-5M3 16l2 2 4-5M13 6h8M13 16h8',
+ bed:'M2 5v15m20-8v8M2 16h20m-20-4h20M5 12V8h5v4m3 0V8h6v4',
+ sleep:'M20 15A9 9 0 0 1 9 3a9.3 9.3 0 1 0 11 12ZM17 2v6m-3-3h6',
+ habit:'M21 12a9 9 0 1 1-9-9q3 0 5 1M8 11l4 4 9-10',
+ move:'M18 4a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0M4 11l4-5 6 2 3 4h4m-7-4-4 6 5 3-1 5M2 19h4l3-3',
+ pulse:'M2 12h5l3-8 4 16 3-8h5',
+ heart:'M12 21Q-2 11 4 5q4-4 8 1 4-5 8-1 6 6-8 16Z',
+ time:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 6v6l4 3'
+};
+function icon(name, color=''){
+ return `<svg class="icon ${color}" aria-hidden="true" viewBox="0 0 24 24"><path d="${symbols[name]}"/></svg>`;
+}
+const right=icon('right'), choose=(action,content,cls='open',label='')=>
+ `<button data-action="${action}" class="${cls}" ${label?'aria-label="'+label+'"':''}>${content}</button>`;
+const options = new URLSearchParams(location.search);
+const stateControl=document.getElementById('state');
+const valid=(key,values,def)=>values.includes(options.get(key))?options.get(key):def;
+let theme=valid('theme',['dark','light'],'dark');
+let mode=valid('mode',['pair','detail','compare'],'pair');
+let state=valid('state',Array.from(stateControl.options,o=>o.value),'morning');
+if(options.has('state')&&!options.has('mode'))mode='compare';
+const records = {
+ sleep:['06:54','sleep','수면 종료','7시간 12분','전날 23:42 시작'],
+ past:['06:30','sleep','수면 종료','6시간 40분','전날 23:50 시작'],
+ walk:['07:25','move','실외 걷기','18분','Apple Health'],
+ read:['09:12','habit','독서','20분','Life'],
+ run:['17:50','move','실외 달리기','32분','계획과 연결됨'],
+ water:['','habit','물 마시기','1.2 L','하루 합계'],
+ plan:['','calendar','하체 운동','예정','시각 미정']
+};
+const samples={
+ dawn:{title:'새벽 · 기록 없음',time:'02:27',events:[],allDay:[]},
+ morning:{title:'아침 · 수면 비교',time:'10:15',events:['sleep','read'],allDay:[],minutes:432,energy:78},
+ partial:{title:'오전 · 일부 기록',time:'10:15',events:['sleep'],allDay:['plan'],minutes:432},
+ evening:{title:'저녁 · 운동 두 건',time:'20:35',events:['sleep','walk','read','run'],allDay:['water'],minutes:432,energy:42},
+ history:{title:'어제 · 지난 기록',time:'10:15',events:['past','read'],allDay:['water'],minutes:400,energy:53}
+};
+function sample(id){
+ return {...samples[id],id,empty:id==='dawn',partial:id==='partial',past:id==='history',evening:id==='evening',
+  date:id==='history'?'10월 8일 목요일':'10월 9일 금요일'};
+}
+const duration=n=>Math.floor(n/60)+'시간 '+(n%60)+'분';
+const minutes=str=>Number(str.split(':')[0])*60+Number(str.split(':')[1]);
+let serial=0;
+// This landscape is illustrative. All comparisons and time marks are drawn separately from sample data.
+function sky(d){
+ const id='sky'+ ++serial, night=d.empty, light=theme==='light';
+ const skyColors=night?
+  (light?['#8079b9','#c2badc','#fce6d3']:['#22203b','#514b83','#ad80a1']):
+  (d.evening?['#58324a','#ec745c','#ffc376']:['#71658e','#ffae95','#ffe4a3']);
+ const ridges=night?['#756f9f','#514d84','#39395e','#28253e','#242232']:
+ (d.evening?['#b3565b','#803749','#6a394b','#472735','#2e2427']:['#c87a84','#976687','#694f76','#443859','#29283c']);
+ const paths=[
+ 'M0 109Q91 116 194 89L217 94Q231 83 237 87L264 78 281 83 302 79 320 65 333 67 339 62 360 73',
+ 'M0 124Q78 89 168 100T292 92Q330 73 360 73',
+ 'M0 106Q98 147 186 105Q214 89 239 97T301 102Q332 98 360 94',
+ 'M0 132Q94 109 179 115T291 111Q329 91 360 88',
+ 'M0 118Q124 98 205 120T360 109'];
+ const stars=Array.from({length:51},(_,i)=>{
+  const x=111+(i*53)%253,y=3+(i*31)%71;
+  return `<circle cx="${x}" cy="${y}" r="${i%6===1?.95:.48}" opacity="${.3+.14*(i%5)}"/>`;
+ }).join('');
+ const orb=night?
+  `<path d="M276 42a21 21 0 1 0 20 27 23 23 0 0 1-20-27" fill="#fff4d8"/>
+  <path fill="#ffefd6" d="M311 46l1.7 5 5 2-5 1.6-1.7 5-1.5-5-5-1.6 5-2ZM242 23l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/>`:
+  '<circle cx="278" cy="72" r="25" fill="#fff4c3"/><path fill="none" stroke="#ffdbaf" opacity=".65" d="M232 59q16-2 50-1M307 71l43-5M182 72l70-3"/>';
+ return `<div class="art" aria-hidden="true"><svg viewBox="0 0 360 148" preserveAspectRatio="none">
+  <defs>
+   <linearGradient id="${id}" x2="0" y2="1">${skyColors.map((c,i)=>`<stop offset="${i*.31}" stop-color="${c}"/>`).join('')}</linearGradient>
+   <radialGradient id="${id}glow"><stop stop-color="${night?'#ddd3ff':'#ffdf9d'}" stop-opacity=".65"/><stop offset="1" stop-color="${night?'#979afc':'#ff9c67'}" stop-opacity="0"/></radialGradient>
+   <filter id="${id}grain"><feTurbulence type="fractalNoise" baseFrequency=".64" numOctaves="3" stitchTiles="stitch"/></filter>
+  </defs>
+  <path fill="url(#${id})" d="M0 0h360v148H0z"/>
+  <circle cx="278" cy="${night?53:72}" r="86" fill="url(#${id}glow)"/>
+  <g fill="#fff7dd">${night?stars:''}</g>
+  ${orb}
+  ${paths.map((p,i)=>`<path d="${p}V150H0Z" fill="${ridges[i]}"/><path d="${p}" stroke="#ffdbbe" opacity=".4" fill="none" stroke-width=".65"/>`).join('')}
+  <g fill="none" stroke="#ffd9c9" opacity=".24" stroke-width=".55">${Array.from({length:9},(_,i)=>`<path d="${paths[3]}" transform="translate(0 ${i*2})"/>`).join('')}</g>
+  <path d="M0 0h360v148H0z" filter="url(#${id}grain)" opacity=".095"/>
+ </svg></div>`;
+}
+function dial(d){
+ const id='clock'+ ++serial, now=minutes(d.time), angle=m=>m/4;
+ const point=(m,r)=>[100+r*Math.sin(m*Math.PI/720),100-r*Math.cos(m*Math.PI/720)];
+ const marks=Array.from({length:96},(_,i)=>`<path transform="rotate(${i*3.75} 100 100)" d="M100 10v${i%4?4:9}" stroke="${i%4?'var(--trace)':'var(--muted)'}" stroke-width="${i%4?1:1.7}"/>`).join('');
+ const labels=Array.from({length:8},(_,i)=>{
+  const [x,y]=point(i*180,63);
+  return `<text x="${x}" y="${y+5}" font-size="15" fill="var(--muted)">${String(i*3).padStart(2,'0')}</text>`;
+ }).join('');
+ const events=d.events.map(key=>{
+  const [t,c]=records[key],m=minutes(t),[x,y]=point(m,86);
+  return `<circle data-record="${key}" data-time="${t}" cx="${x}" cy="${y}" r="5.8" fill="var(--${c})" stroke="var(--dial)" stroke-width="1.6"/>`;
+ }).join('');
+ const nowPointer=d.past?'':`<g transform="rotate(${angle(now)} 100 100)" data-now="${d.time}">
+  <path d="M100 7V25" stroke="var(--accent)" stroke-width="2.5"/>
+  <circle cx="100" cy="12" r="10" fill="var(--accent)" opacity=".18"/><circle cx="100" cy="12" r="4.5" fill="var(--accent)"/>
+ </g>`;
+ return `<svg viewBox="0 0 200 200" class="dial" role="img" aria-label="24시간 시계, ${d.past?'10월 8일':'현재 '+d.time} ${d.events.map(k=>records[k][0]+' '+records[k][2]).join(', ')}">
+  <defs><radialGradient id="${id}"><stop offset=".42" stop-color="var(--dial)"/><stop offset="1" stop-color="var(--card)"/></radialGradient></defs>
+  <circle cx="100" cy="100" r="98" fill="url(#${id})" stroke="var(--rim)"/>
+  ${marks}
+  <g text-anchor="middle" font-weight="550">${labels}
+  <text x="100" y="91" font-size="16" fill="var(--muted)">${d.past?'10월':'현재'}</text>
+  <text x="100" y="117" font-size="25" font-weight="700" fill="var(--fg)">${d.past?'8일':d.time}</text></g>
+  ${nowPointer}${events}
+ </svg>`;
+}
+function plan(d,showEmpty=false){
+ if(d.partial)return choose('plan',icon('calendar','move')+'<span class="grow">예정 운동 · 하체 운동</span>'+right,'open plan');
+ if(!showEmpty)return '';
+ return '<div class="note plan">'+(d.evening?'예정 운동을 마쳤어요.':'예정된 운동이 없어요.')+'</div>';
+}
+function comparison(d){
+ if(d.empty)return '';
+ if(d.partial)return '<p class="note">이전 14일에 비교할 수면 기록이 없어요.<br>오늘 HRV 기록은 아직 없어요.</p>';
+ if(d.evening)return `<div class="stats"><div class="split" aria-label="걷기 18분, 달리기 32분"><i style="flex:18"></i><i style="flex:32"></i></div>
+ <div class="between"><span>걷기 18분</span><span>달리기 32분</span></div></div>`;
+ const bar=(label,value,c)=>`<div class="item ${c}"><span>${label}</span><div class="track"><i style="width:${value/480*100}%"></i></div><b>${duration(value)}</b></div>`;
+ return `<div class="stats">
+  ${bar(d.past?'어제':'지난밤',d.minutes,'sleep')}${bar('평균',408,'muted')}
+  <div class="note">이전 14일 중 수면을 기록한 10일 평균</div>
+ </div>`;
+}
+function insight(d,detail=false){
+ const label=d.past?'10월 8일 기록':'오늘 인사이트';
+ const cutoff=d.past?'하루 기준':d.time+(d.empty?' 조회':' 기준');
+ const lead=d.empty?'<span class="cold">오늘 수면과 HRV 기록이 <span style="white-space:nowrap">아직 없어요.</span></span>':
+  d.evening?'<b>오늘 운동 2건</b><span class="value">50<em>분</em></span>':
+  `<b>${d.past?'이날 수면':'지난밤 수면'}</b><span class="value">${Math.floor(d.minutes/60)}<em>시간</em> ${d.minutes%60}<em>분</em></span>`;
+ const summary=d.empty||d.partial?'':d.evening?'8,426걸음':d.past?'평균보다 8분 짧아요.':'평균보다 24분 길어요.';
+ return `<section class="card hero">${sky(d)}
+  <div class="inside">
+   <div class="between"><h2>${label}</h2><span class="clock">${cutoff}</span></div>
+   <div class="lead">${lead}</div>${comparison(d)}
+   ${detail?(summary?`<div class="insight-more">${summary}</div>`:''):`
+   <div class="between link">${summary?`<b class="${d.evening?'move':'sleep'}">${summary}</b>`:''}
+    ${choose('evidence','측정 근거'+right,'open'+(summary?' compact':''))}
+   </div>${plan(d)}`}
+  </div></section>`;
+}
+function previewEvent(key){
+ const [t,c,name,value]=records[key];
+ return `<div class="event">${icon(c,c)}<div><b>${name}</b><small>${t} · ${value}</small></div></div>`;
+}
+function timeline(d){
+ const recent=d.events.slice(-2).map(previewEvent).join('');
+ return `<section class="card">
+  <div class="between"><h2>하루 타임라인</h2><span class="note">${d.past?'10월 8일':'10월 9일'}</span></div>
+  <div class="dial-wrap">${dial(d)}
+   <div class="events">${recent||'<div><div class="empty">기록이나 일정이 없어요.</div><div class="note">수면과 운동, 습관을 시간순으로 볼 수 있어요.</div></div>'}
+   ${d.partial?'<div class="event">'+icon('calendar','move')+'<div><b>다음 일정</b><small>10월 9일 · 하체 운동</small></div></div>':''}
+   </div>
+  </div>
+  ${choose('timeline','하루 타임라인 보기'+right,'open link')}
+ </section>`;
+}
+function current(d){
+ const lead=d.empty?'오늘 수면과 HRV 기록이 아직 없어요.':d.evening?'오늘 활동<b class="value">50분</b>운동 2건 · 8,426걸음':
+  (d.past?'이날 수면':'지난밤 수면')+'<b class="value">'+duration(d.minutes)+'</b>';
+ const desc=d.empty||d.evening?'':d.partial?'이전 14일에 비교할 수면 기록이 없어요.<br>오늘 HRV 기록은 아직 없어요.':d.past?'평균보다 8분 짧아요.':'평균보다 24분 길어요.';
+ return `<section class="card legacy">
+  <div class="between"><h2>${d.past?'10월 8일 기록':'오늘 인사이트'}</h2><span class="note">${d.past?'':d.time+(d.empty?' 조회':' 기준')}</span></div>
+  <div class="event">${icon(d.evening?'move':'sleep',d.evening?'move':'sleep')}<div>${lead}</div></div>
+  ${desc}${choose('evidence','측정 근거'+right,'open link')}${plan(d,!d.empty)}
+ </section>
+ <section class="card legacy"><h2>하루 타임라인</h2>
+  ${d.empty?'<p class="muted" style="margin-top:10px">이날의 기록이나 일정이 없어요.</p>':d.events.slice(-2).map(k=>recordRow(k,false)).join('')}
+  ${d.partial?'<p class="note">다음 일정<br>하체 운동 · 10월 9일</p>':''}
+  ${choose('timeline','하루 타임라인 보기'+right,'open link')}
+ </section>`;
+}
+function context(d,above){
+ if(above)return `<div class="card context">
+ <div class="between"><b>에너지 잔량</b><div class="flex note">잔량 흐름 보기 ${right}</div></div>
+ <div class="between" style="margin-top:5px"><strong class="big">${d.energy||'—'}</strong>
+ <div class="battery ${d.energy?'':'empty'}">${d.energy?'<i style="width:'+d.energy+'%"></i>':''}</div></div>
+ ${!d.energy?'<div class="note" style="text-align:right">건강 기록이 더 필요해요</div>':''}
+ </div>`;
+ const values=d.partial?[null,null,null,null,null,null,432]:[422,449,386,420,392,400,d.minutes||400];
+ return `<div class="card context">
+ <div class="flex">${icon('bed','sleep')}<strong>회복 &amp; 수면</strong>${right}</div>
+ <div class="between" style="margin:16px 0 6px"><span>지난 수면</span><span class="note">${d.empty?'10월 8일':'10월 9일'}</span></div>
+ <b class="big">${duration(d.minutes||400)}</b>
+ <div class="between note" style="margin-top:12px"><span>수면 기록 (시간)</span><span>${d.empty?'10월 2일 ~ 10월 8일':'10월 3일 ~ 10월 9일'}</span></div>
+ <div class="bars">${values.map(n=>'<i style="height:'+(n?n/6:0)+'%"></i>').join('')}</div>
+ <div class="between note">${(d.empty?'금토일월화수목':'토일월화수목금').split('').map(s=>'<span>'+s+'</span>').join('')}</div>
+ </div>`;
+}
+function recordRow(k,clickable=true){
+ const [t,c,name,value,source]=records[k];
+ const text=`${t?'<b>'+t+'</b>':''}${icon(c,c==='calendar'?'move':c)}
+  <span class="grow"><b>${name}</b><span class="note">${value} · ${source}</span></span>`;
+ return clickable?choose(k,text+right,'row'):'<div class="row">'+text+'</div>';
+}
+function timelineDetail(d){
+ return `<section class="card"><div class="detail-plot">${dial(d)}</div>
+ ${d.empty?'<h3>이날의 기록이나 일정이 없어요.</h3><p class="note">수면, 운동, 습관 기록을 시간순으로 모아 볼 수 있어요.</p>':
+ '<h3>시간순 기록</h3>'+d.events.map(k=>recordRow(k)).join('')}</section>
+ ${d.allDay.length?'<section class="card"><h3>시각 없는 기록</h3>'+d.allDay.map(k=>recordRow(k)).join('')+'</section>':''}`;
+}
+function row(key,name,value,caption,c,symbol){
+ const line=icon(symbol,c)+'<span class="grow"><b>'+name+'</b>'+(caption?'<span class="note">'+caption+'</span>':'')+'</span><b>'+value+'</b>';
+ return key?choose(key,line+right,'row'):'<div class="row">'+line+'</div>';
+}
+function evidence(d){
+ const sleep=d.past?'past':'sleep',has=!d.empty&&!d.partial;
+ return insight(d,true)+(d.evening?`<section class="card"><h3>운동과 걸음 수</h3>
+ ${recordRow('walk')}${recordRow('run')}
+ <p class="note">00:00부터 20:35까지 Apple 건강에서 집계한 걸음 수예요.</p></section>`:'')+
+ `<section class="card"><h3>건강 기록</h3>
+ ${row(d.empty?'':sleep,'수면',d.empty?'기록 없음':duration(d.minutes),d.empty?'':records[sleep][0]+' 종료','sleep','sleep')}
+ ${row(has?'hrv':'','HRV',has?'58 ms':'기록 없음',has?'06:12 측정':'','gold','pulse')}
+ ${row(has?'rest':'','안정 시 심박수',has?'54 bpm':'기록 없음',has?'07:18 측정':'','accent','heart')}
+ ${has?'<p class="note">수면 비교 기간 · '+(d.past?'9월 24일 ~ 10월 7일':'9월 25일 ~ 10월 8일')+'</p>':''}
+ </section><div class="card">${plan(d,true)}</div>`;
+}
+function source(d,k){
+ let pairs=[];
+ if(k==='hrv'||k==='rest')pairs=[['측정값',k==='hrv'?'58 ms':'54 bpm'],['측정 시각',k==='hrv'?'06:12':'07:18'],['출처','Apple Watch']];
+ else if(k==='plan')pairs=[['운동','하체 운동'],['계획 시간','30분'],['운동 구성','스쿼트 · 런지'],['상태','예정']];
+ else{
+  const [t,c,name,value,origin]=records[k];
+  if(c==='sleep')pairs=[['수면 시간',value],['시작',(d.past?'10월 7일 ':'10월 8일 ')+origin.split(' ')[1]],['종료',d.date.slice(0,6)+' '+t],['출처','Apple 건강']];
+  if(c==='move')pairs=[['운동 시간',value],['시작',t],['종료',k==='walk'?'07:43':'18:22'],['출처','Apple 건강'],...(k==='run'?[['운동 계획',origin]]:[])];
+  if(c==='habit')pairs=[[name,value],...(t?[['기록 시각',t]]:[]),['구분',origin]];
+ }
+ return `<section class="card sheet">${pairs.map(([key,val])=>'<div class="between"><span class="muted">'+key+'</span><b>'+val+'</b></div>').join('')}</section>`;
+}
+const statusIcons=`<svg viewBox="0 0 82 15" aria-hidden="true" width="79" fill="currentColor"><path d="M0 9h3v5H0zm5-2h3v7H5zm5-3h3v10h-3zm5-3h3v13h-3zM26 5Q35-3 44 5l-2 2Q35 1 28 7Zm3 4q6-6 12 0l-2 2q-4-4-8 0Zm3 3q3-3 6 0l-3 3Z"/><rect x="52" y="1" width="26" height="13" rx="4" fill="none" stroke="currentColor"/><rect x="54" y="3" width="19" height="9" rx="2"/><path d="M80 5h2v5h-2z"/></svg>`;
+const tabs='<div class="tabs">'+['Today','Activity','Wellness','Life'].map((name,i)=>'<span class="'+(!i?'active':'')+'">'+icon(['today','flame','leaf','life'][i])+name+'</span>').join('')+'</div>';
+const names={home:'Today',timeline:'하루 타임라인',evidence:'측정 근거',plan:'예정 운동',hrv:'HRV',rest:'안정 시 심박수'};
+function paint(figure){
+ const item=figure.stack.at(-1), d=sample(item.id), page=item.page;
+ const root=page==='home', title=names[page]||records[page][2];
+ const history=d.past?'<div class="history"><b>'+d.date+'</b>'+choose('date','오늘로 돌아가기','')+'</div>':'';
+ const home=()=>history+(d.past?'':context(d,true))+(figure.old?current(d):insight(d)+timeline(d))+(d.past?'':context(d,false));
+ const content=root?home():'<div class="day">'+d.date+'</div>'+(page==='timeline'?timelineDetail(d):page==='evidence'?evidence(d):source(d,page));
+ figure.innerHTML=`<figcaption><span>${figure.caption}</span><small>${root?d.title:title}</small></figcaption>
+ <div class="phone">
+ <div class="top">
+ <div class="status between"><span>${d.time}</span>${statusIcons}</div>
+ <div class="nav">${root?choose('date',icon('calendar'),'pill','날짜 변경'):choose('back',icon('back'),'pill','뒤로 가기')}
+ <strong>${title}</strong>${root?'<div class="pill">'+icon('bell')+icon('gear')+'</div>':'<span></span>'}</div>
+ </div>
+ <div class="scroll" tabindex="0" aria-label="${title}"><div class="stack">${content}</div></div>
+ ${tabs}</div>`;
+ figure.querySelector('.scroll').scrollTop=item.y||0;
+}
+function draw(){
+ document.body.className=theme;
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',mode===b.dataset.mode));
+ document.querySelectorAll('[data-theme]').forEach(b=>b.setAttribute('aria-pressed',theme===b.dataset.theme));
+ stateControl.hidden=mode==='pair';stateControl.value=state;
+ const main=document.querySelector('main');
+ main.replaceChildren();
+ const panels=mode==='pair'?[['기록이 없을 때','dawn'],['기록이 쌓이면','morning']]:
+  mode==='compare'?[['현재 배치',state,'home',true],['제안 배치',state]]:
+  [['인사이트 상세',state,'evidence'],['타임라인 상세',state,'timeline']];
+ for(const [caption,id,page='home',old=false] of panels){
+  const figure=document.createElement('figure');
+  figure.caption=caption;figure.old=old;figure.today=id==='history'?'morning':id;
+  figure.stack=[{id,page:'home'}];
+  if(page!=='home')figure.stack.push({id,page});
+  main.append(figure);paint(figure);
+ }
+}
+document.addEventListener('click',e=>{
+ const button=e.target.closest('button');
+ if(!button)return;
+ const {action,mode:nextMode,theme:nextTheme}=button.dataset;
+ if(nextMode){mode=nextMode;draw();return}
+ if(nextTheme){theme=nextTheme;document.body.className=theme;
+  document.querySelectorAll('[data-theme]').forEach(b=>b.setAttribute('aria-pressed',theme===b.dataset.theme));
+  document.querySelectorAll('figure').forEach(f=>{f.stack.at(-1).y=f.querySelector('.scroll').scrollTop;paint(f)});return}
+ const f=button.closest('figure'),cur=f.stack.at(-1);
+ cur.y=f.querySelector('.scroll').scrollTop;
+ if(action==='date')f.stack=[{id:cur.id==='history'?f.today:'history',page:'home'}];
+ else if(action==='back')f.stack.pop();
+ else f.stack.push({id:cur.id,page:action});
+ paint(f);
+ f.querySelector('.scroll').focus({preventScroll:true});
+});
+stateControl.addEventListener('change',()=>{state=stateControl.value;draw()});
+draw();
+</script>
+</body>
+</html>
