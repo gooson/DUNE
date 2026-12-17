@@ -118,6 +118,68 @@ final class TodayInsightUITests: SeededUITestBaseCase {
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("today-brief-evidence-link", maxSwipes: 12))
         capture("T03-today-insight-largest-text")
         openEvidence()
+        let title = element("today-insight-evidence-title")
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        XCTAssertTrue(title.isHittable)
+        XCTAssertEqual(title.label, "Measurement Evidence")
+        if app.windows.firstMatch.frame.width < 500 {
+            XCTAssertGreaterThan(title.frame.height, 70, "The complete title should wrap at the largest size")
+        }
         capture("T22-today-insight-largest-text")
+    }
+
+    func testNaturalThemesLight() throws { try captureThemeMatrix(["desertWarm", "oceanCool", "forestGreen"], style: "light") }
+    func testNaturalThemesDark() throws { try captureThemeMatrix(["desertWarm", "oceanCool", "forestGreen"], style: "dark") }
+    func testSeasonalThemesLight() throws { try captureThemeMatrix(["sakuraCalm", "arcticDawn", "solarPop"], style: "light") }
+    func testSeasonalThemesDark() throws { try captureThemeMatrix(["sakuraCalm", "arcticDawn", "solarPop"], style: "dark") }
+    func testArtistThemesLight() throws { try captureThemeMatrix(["contourAtlas", "waterLilies", "patisserie"], style: "light") }
+    func testArtistThemesDark() throws { try captureThemeMatrix(["contourAtlas", "waterLilies", "patisserie"], style: "dark") }
+    func testMaritimeAndRedThemesLight() throws { try captureThemeMatrix(["crimsonWake", "quietHand", "redBreath"], style: "light") }
+    func testMaritimeAndRedThemesDark() throws { try captureThemeMatrix(["crimsonWake", "quietHand", "redBreath"], style: "dark") }
+
+    private func captureThemeMatrix(_ themes: [String], style: String) throws {
+        try XCTSkipUnless(VisualAudit.isEnabled, "Run with the DesignCapture test plan")
+
+        for theme in themes {
+            captureTheme(theme, style: style, empty: false)
+            captureTheme(theme, style: style, empty: true)
+        }
+    }
+
+    private func captureTheme(_ theme: String, style: String, empty: Bool) {
+        var configuration = launchConfiguration
+        let settings = ["--ui-test-theme": theme, "--ui-test-style": style, "--ui-dashboard-hour": empty ? "0" : "8"]
+        for (option, value) in settings {
+            if let index = configuration.additionalArguments.firstIndex(of: option) {
+                configuration.additionalArguments[index + 1] = value
+            }
+        }
+        if empty {
+            configuration.additionalArguments += ["--ui-dashboard-minute", "20", "--ui-today-brief-no-plan"]
+            configuration.additionalEnvironment["DUNE_UI_VITAL_SOURCE"] = "today-brief-empty-today"
+        }
+        launchApp(with: configuration)
+
+        let state = empty ? "midnight" : "measured"
+        let name = "today-insight-theme-\(theme)-\(style)-\(state)"
+        let scroll = app.scrollViews["dashboard-root-scroll"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible("today-insight-card", in: scroll), name)
+        XCTAssertTrue(element("today-brief-heading").isHittable, name)
+        XCTAssertTrue(element("today-brief-evidence-link").isHittable, name)
+        if empty {
+            let status = element("today-date-sleep")
+            XCTAssertTrue(status.waitForExistence(timeout: 8), name)
+            XCTAssertTrue(status.label.contains("오늘 수면과 HRV 기록이 아직 없어요."), status.label)
+            XCTAssertFalse(element("today-brief-hrv-missing").exists, name)
+            XCTAssertFalse(element("today-brief-no-plan").exists, name)
+        } else {
+            XCTAssertTrue(element("today-brief-sleep").exists, name)
+            XCTAssertTrue(element("today-brief-sleep-interpretation").exists, name)
+        }
+        VisualAudit.capture("T03-\(name)")
+        if empty == (style == "dark") {
+            openEvidence()
+            VisualAudit.capture("T22-\(name)")
+        }
     }
 }

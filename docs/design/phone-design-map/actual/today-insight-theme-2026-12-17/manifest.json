@@ -1,0 +1,2107 @@
+{
+  "date": "2026-12-17",
+  "fixture": "synthetic",
+  "source_base": "2cb80ff1a9450b8b9228d38a2870fd10b06bc923",
+  "app_source": {
+    "standard": {
+      "DUNE/Presentation/Shared/Components/InsightStyle.swift": "eede7a9b5322732e7f2ebbe218336b510162b2780fad2f693fbfb0d8b2a750e9",
+      "DUNE/Presentation/Dashboard/Components/TodayInsightCard.swift": "cdf68f5e130b963e6af45744fb5a0bb080a7e4e9498f1ef4ea2539967bdc7c98",
+      "DUNE/Presentation/Dashboard/Components/TodayDailyBriefView.swift": "d42a3e42d0f22a1286185d15bcf0139a9bdabedf458e19db1da74b68480dd022"
+    },
+    "accessibility-title": {
+      "DUNE/Presentation/Shared/Components/InsightStyle.swift": "eede7a9b5322732e7f2ebbe218336b510162b2780fad2f693fbfb0d8b2a750e9",
+      "DUNE/Presentation/Dashboard/Components/TodayInsightCard.swift": "cdf68f5e130b963e6af45744fb5a0bb080a7e4e9498f1ef4ea2539967bdc7c98",
+      "DUNE/Presentation/Dashboard/Components/TodayDailyBriefView.swift": "23f0c4cfd390404ecbbc2200daaeb554662709dede4bd2d1df8cac3b689e7ab4"
+    }
+  },
+  "themes": {
+    "desertWarm": "DUNE · Desert Horizon",
+    "oceanCool": "OCEAN",
+    "forestGreen": "FOREST",
+    "sakuraCalm": "SAKURA",
+    "arcticDawn": "ARCTIC",
+    "solarPop": "SOLAR",
+    "contourAtlas": "CONTOUR",
+    "waterLilies": "WATER LILIES",
+    "patisserie": "Pâtisserie",
+    "crimsonWake": "붉은 항적",
+    "quietHand": "정적을 가르는 손",
+    "redBreath": "붉은 호흡"
+  },
+  "captures": [
+    {
+      "png": "iphone/t22-today-insight-largest-text.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-largest-text",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testLargestTextKeepsEvidenceReachable()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_01-08-10-+0900.xcresult",
+      "captured_at": 1797437358.427,
+      "case_result_source": "xcresult",
+      "app_source": "accessibility-title",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "7fd64ee06cf121eb5237ea27073b4d72504b2b3a2acd238c519a2e5d349dc343"
+    },
+    {
+      "png": "iphone/t03-today-insight-largest-text.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-largest-text",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testLargestTextKeepsEvidenceReachable()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_01-08-10-+0900.xcresult",
+      "captured_at": 1797437352.684,
+      "case_result_source": "xcresult",
+      "app_source": "accessibility-title",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "113fbc84c79424b872139d05482147cac248343614a5f1e9eaff172ffae47e4e"
+    },
+    {
+      "png": "iphone/t22-today-insight-theme-forestgreen-dark-midnight.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-theme-forestGreen-dark-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testNaturalThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435829.834,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "45929771582c247aaeaa49bceb2c27e3d3e5b8ccac0c22304282b59ca3b1fb76"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-forestgreen-dark-midnight.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-forestGreen-dark-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testNaturalThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435825.492,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "0e41990fa4d942551d5ecf501d176dbf494524b46f29b2a807bd9edf892f00d6"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-forestgreen-dark-measured.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-forestGreen-dark-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testNaturalThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435813.047,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "9b8530757197d447680cb4fba30909001c56c71459ead85d4a5f3bf5829d39e5"
+    },
+    {
+      "png": "iphone/t22-today-insight-theme-oceancool-dark-midnight.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-theme-oceanCool-dark-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testNaturalThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435799.151,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "519ec61bd835b6b001f910d23654e19a934fa1b82244348b4aabfc77c3003d1d"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-oceancool-dark-midnight.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-oceanCool-dark-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testNaturalThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435794.795,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "3ce71d19908998c04fa29f9aea856cdf8b290af14d26b7751825ff110001b2b8"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-oceancool-dark-measured.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-oceanCool-dark-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testNaturalThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435781.916,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "968401176d378649f275eb85cb7e286171686e0505ac3de94b8a30c0ca2ab86c"
+    },
+    {
+      "png": "iphone/t22-today-insight-theme-desertwarm-dark-midnight.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-theme-desertWarm-dark-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testNaturalThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435768.051,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "1da48aa307722b8ce0bc671d90720f64aa8f699f8e19d2cf5c0af55290043139"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-desertwarm-dark-midnight.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-desertWarm-dark-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testNaturalThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435763.729,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "52c9e8136a8a6e0484d7359dc75c6a26ab4bd1a71fa097b01143fbaadf818967"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-desertwarm-dark-measured.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-desertWarm-dark-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testNaturalThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435750.642,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "1c176f2148bdec8f56612b156cca6e44ece107f3b08b26d7683d1dd45c5620bb"
+    },
+    {
+      "png": "iphone/t22-today-insight-theme-patisserie-dark-midnight.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-theme-patisserie-dark-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testArtistThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435627.686,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "0dd4f7c9c8a9c3648c865239c4f152dd424027256cbd54467156caf5c9de9d01"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-patisserie-dark-midnight.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-patisserie-dark-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testArtistThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435623.34,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "396b5b0d0b7a432cfebd76ebce922921741e9d18e5e3d1de15e85a1efd2ed19c"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-patisserie-dark-measured.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-patisserie-dark-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testArtistThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435610.471,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "1b9a5e86055f52a870ba8d7e6bc8e5b1c041990e4834b7e7fee989e85ef088c0"
+    },
+    {
+      "png": "iphone/t22-today-insight-theme-waterlilies-dark-midnight.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-theme-waterLilies-dark-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testArtistThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435596.648,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "a61eeb69750327fae3a1334111feee587af8d25c49045d3e291475cef3ccea30"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-waterlilies-dark-midnight.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-waterLilies-dark-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testArtistThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435592.295,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "98a9848108302050d722841d43a8a82cc2c2ffc78e007e5d15dbedf72aebd641"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-waterlilies-dark-measured.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-waterLilies-dark-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testArtistThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435579.79,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "5ca54c7330e4f31ff51a9a197c208e135a78be9b492880e5c5286cefda5cc496"
+    },
+    {
+      "png": "iphone/t22-today-insight-theme-contouratlas-dark-midnight.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-theme-contourAtlas-dark-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testArtistThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435565.986,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "233a8a764db52a85897c0d8dd83e57912ac42542aea8b6de11003fa8fe1889b8"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-contouratlas-dark-midnight.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-contourAtlas-dark-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testArtistThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435561.613,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "7c83427c1587cbcfdcb0ff4763912ce16937f323c1804a87932827dba00445e5"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-contouratlas-dark-measured.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-contourAtlas-dark-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testArtistThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435549.062,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "1f2e4548adbecd8640684bc2ccbee7c3459524c3ff581653c0c3202838e9a20f"
+    },
+    {
+      "png": "iphone/t22-today-insight-theme-redbreath-dark-midnight.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-theme-redBreath-dark-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testMaritimeAndRedThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435730.291,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "9dd7ece808f92296cec723fee8e2536c82103f01904cdad5db1d9ffdd200df36"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-redbreath-dark-midnight.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-redBreath-dark-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testMaritimeAndRedThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435725.914,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "a94aaee4516806fccdd7b2c905f76cb48345ce2b3f92a47fb009a9f049054429"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-redbreath-dark-measured.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-redBreath-dark-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testMaritimeAndRedThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435712.689,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "ad66fdbc82b6ca1bb1cec187d642bcf614ac6ff3596d1909f41bd484883281ab"
+    },
+    {
+      "png": "iphone/t22-today-insight-theme-quiethand-dark-midnight.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-theme-quietHand-dark-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testMaritimeAndRedThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435698.752,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "bc3078bf56cc540e9c6128c43c9c623d655b3725425c2eba6f9c79f3e962576c"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-quiethand-dark-midnight.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-quietHand-dark-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testMaritimeAndRedThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435694.39,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "c99a1da65f4a0c2b99d1ddf5ef0932ef80d4640ecc487650fd25744d463cc35b"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-quiethand-dark-measured.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-quietHand-dark-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testMaritimeAndRedThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435681.52,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "193f7185462649104fb3983bcb99bf00ccce12b3da8d49dbdde62a57992b7030"
+    },
+    {
+      "png": "iphone/t22-today-insight-theme-crimsonwake-dark-midnight.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-theme-crimsonWake-dark-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testMaritimeAndRedThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435667.68,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "7e2a59be76c8bee1667aac361984a1fbb5df170941b35581fff650458e853659"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-crimsonwake-dark-midnight.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-crimsonWake-dark-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testMaritimeAndRedThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435663.34,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "7fe1408712438d8bd91777240d02e34de2b6a136f3b167a735854379c7599d62"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-crimsonwake-dark-measured.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-crimsonWake-dark-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testMaritimeAndRedThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435650.379,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "593646a25cd5410408aeb793980ece53e1675788cc51ef2124b79f18a266e5ef"
+    },
+    {
+      "png": "iphone/t22-today-insight-theme-solarpop-dark-midnight.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-theme-solarPop-dark-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testSeasonalThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435930.904,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "8192bd49598aac5bf252d5a1147b137cbfe5abc75c2cd93eba105f22f91769f3"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-solarpop-dark-midnight.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-solarPop-dark-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testSeasonalThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435926.574,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "d23b92c49658c55d256bc394c567c2df44171da8d4ecb39a1a854d631d69f093"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-solarpop-dark-measured.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-solarPop-dark-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testSeasonalThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435914.11,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "6470e60447044eff3c9063824630eb98116ce7f9a7dd859dcc0a0a1f014b4aec"
+    },
+    {
+      "png": "iphone/t22-today-insight-theme-arcticdawn-dark-midnight.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-theme-arcticDawn-dark-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testSeasonalThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435900.148,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "aeea1464b853186f3458dfa863241276e7f0a01bb1ea81d3df211e9291376cd8"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-arcticdawn-dark-midnight.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-arcticDawn-dark-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testSeasonalThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435895.783,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "dbb82819e70c22915a90735ea87808f9e5883f0c503df0e6ff57b47b78939b4a"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-arcticdawn-dark-measured.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-arcticDawn-dark-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testSeasonalThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435883.29,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "acced6a86c7d439a618056d62888edc5e02d37a219e9427d5560df75bec9d305"
+    },
+    {
+      "png": "iphone/t22-today-insight-theme-sakuracalm-dark-midnight.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-theme-sakuraCalm-dark-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testSeasonalThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435869.516,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "0dbb2f8d14a64d14cd59799cf28e1f76797f990692014ac7bb1e71cdf17e0e16"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-sakuracalm-dark-midnight.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-sakuraCalm-dark-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testSeasonalThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435865.158,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "4ba3da9c196b2d5858ceac7ba123e04f48c249c2a5f12ac57f9381480d81da0c"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-sakuracalm-dark-measured.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-sakuraCalm-dark-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testSeasonalThemesDark()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-38-27-+0900.xcresult",
+      "captured_at": 1797435852.241,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "04b353ea81afa224a278608e658b57f13bda40c797055e1ef165d34e8067df88"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-patisserie-light-midnight.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-patisserie-light-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testArtistThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436043.813,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "85e46d3b7cd5017d5757db3d9caa7aaa2f764d27d892ae74e0179cce7add49ab"
+    },
+    {
+      "png": "iphone/t22-today-insight-theme-patisserie-light-measured.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-theme-patisserie-light-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testArtistThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436030.936,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "4b5298d7d6fb121fed483a9c87f9d7efcff57065e457dd1060c0dececc67e06a"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-patisserie-light-measured.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-patisserie-light-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testArtistThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436026.416,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "ea09df94470f1cffb02bc86f3a0b9da99b53adfdfc25e4faebf2818391c0ab20"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-waterlilies-light-midnight.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-waterLilies-light-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testArtistThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436012.462,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "56d2823a7aa1a2a3eba37d6d8b03af5eaadbf2c5803b9fdde5d5d9b17e648398"
+    },
+    {
+      "png": "iphone/t22-today-insight-theme-waterlilies-light-measured.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-theme-waterLilies-light-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testArtistThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797435999.67,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "825c2203ce644817663a12bab762740768f3305568bc9d50553c2faa87bdf60c"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-waterlilies-light-measured.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-waterLilies-light-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testArtistThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797435995.116,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "2684b5b5ca4e03b554db759f185e4fc51f24b881f72d4ee80de610d65a60e33a"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-contouratlas-light-midnight.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-contourAtlas-light-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testArtistThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797435981.336,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "5ed259386454b49d2688be46c7f80716e058d97fb909ed2adf99ed1aa11baed1"
+    },
+    {
+      "png": "iphone/t22-today-insight-theme-contouratlas-light-measured.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-theme-contourAtlas-light-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testArtistThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797435968.442,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "94852398eaca31f7e07ec7c8d831c3525957323b85f3cabb60b87611f75010b6"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-contouratlas-light-measured.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-contourAtlas-light-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testArtistThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797435963.849,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "64d5d4d0e0126cb85940dda99db44f15f0c7d3966ea03781b53867d5a9aaf4c7"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-redbreath-light-midnight.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-redBreath-light-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testMaritimeAndRedThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436146.868,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "1d2fdbc11c2dfd350f3fb28dfa1d268561677a348a5a8d8679a27512ea2b6170"
+    },
+    {
+      "png": "iphone/t22-today-insight-theme-redbreath-light-measured.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-theme-redBreath-light-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testMaritimeAndRedThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436133.919,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "2b0d7b3c34d9a9c47dd18272f93dd4801b1eef5d12ef6ef0e8c8ecf8453a2e4b"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-redbreath-light-measured.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-redBreath-light-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testMaritimeAndRedThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436129.403,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "174ad82b83166e4a6120578dae5b60410bdf58fd0864ac417fda26d579352db5"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-quiethand-light-midnight.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-quietHand-light-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testMaritimeAndRedThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436115.444,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "c670952af3a83c6573b21d5b26f6bea3df68691fcdf9c62e362bf56a78b8b0cd"
+    },
+    {
+      "png": "iphone/t22-today-insight-theme-quiethand-light-measured.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-theme-quietHand-light-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testMaritimeAndRedThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436102.58,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "a1d73c801fce1e6075ed74821c355882452fe40efb59a6996bb402254a0efdbb"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-quiethand-light-measured.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-quietHand-light-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testMaritimeAndRedThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436098.024,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "341516b8a9a3691eb418cd4ea439c535b47cbb647ee4b2b613723d2bbe036ec9"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-crimsonwake-light-midnight.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-crimsonWake-light-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testMaritimeAndRedThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436084.238,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "ccb1bfca28aa160f16cb7f76617dce8b60af5d5471663a6f8d6563a20b27eaaa"
+    },
+    {
+      "png": "iphone/t22-today-insight-theme-crimsonwake-light-measured.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-theme-crimsonWake-light-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testMaritimeAndRedThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436071.343,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "c77883ced26e7a8b482c7a9911caa2e7603b113db22d47158397628f68ca8492"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-crimsonwake-light-measured.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-crimsonWake-light-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testMaritimeAndRedThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436066.787,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "0f1d7ce68e9974fe32e5d3242393be375abf588e65674931b95f36dd616fb113"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-forestgreen-light-midnight.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-forestGreen-light-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testNaturalThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436247.134,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "c7d1d390427e8a014d198f9a771371f37b70afe1abda95b9f26f0a457bd000a7"
+    },
+    {
+      "png": "iphone/t22-today-insight-theme-forestgreen-light-measured.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-theme-forestGreen-light-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testNaturalThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436234.722,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "5450a983baa0b4de22740bbd407207dc72a6091763aed30a7132aba7bed4de4d"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-forestgreen-light-measured.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-forestGreen-light-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testNaturalThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436230.124,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "80aebc65095a3979a9403a26cd63a6bbcb5f7fb46b5a693c9d943983194620b6"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-oceancool-light-midnight.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-oceanCool-light-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testNaturalThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436216.217,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "39796b2d89d9d0c2769cc068926022cef7fc00909ba8925a995304d01126f617"
+    },
+    {
+      "png": "iphone/t22-today-insight-theme-oceancool-light-measured.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-theme-oceanCool-light-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testNaturalThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436203.351,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "387eaa176b0b275e548084942c5a9ba17bdf53a51918dd9bd7a1ff2548474a0b"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-oceancool-light-measured.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-oceanCool-light-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testNaturalThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436198.8,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "4b955cbdc3d033fb260f13c1e7f1fc044cbce783a5256814d11e6311656ad082"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-desertwarm-light-midnight.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-desertWarm-light-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testNaturalThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436185.009,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "00dee13728dbaf827c2f4eabd1915c2270ab4074e883d446a31b2b86124f4b07"
+    },
+    {
+      "png": "iphone/t22-today-insight-theme-desertwarm-light-measured.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-theme-desertWarm-light-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testNaturalThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436172.562,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "01fe8fd723e95cb189adc75ac0254c855e080d95c4387b72e74dd5308299b9c0"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-desertwarm-light-measured.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-desertWarm-light-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testNaturalThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436168.062,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "b0a4617da3c8928debb789599d5de7490bf4c3f7cb1e615a8e84c040c716aae0"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-solarpop-light-midnight.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-solarPop-light-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testSeasonalThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436349.19,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "d54c08199a834761b72740b6de1ac2459dc12569fd7d3293a86a73bed2d80613"
+    },
+    {
+      "png": "iphone/t22-today-insight-theme-solarpop-light-measured.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-theme-solarPop-light-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testSeasonalThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436336.329,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "87d4eda0824cec34fc987bfdf8e92a45dee1277f2d2318ec15b03fc32699c514"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-solarpop-light-measured.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-solarPop-light-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testSeasonalThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436331.809,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "7df69d8ee6b17534f096d0f677e1ab507ff337dcda6f5009d932f4d71e5eb677"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-arcticdawn-light-midnight.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-arcticDawn-light-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testSeasonalThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436317.857,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "f7f6897b10a93d065680b0194cc99ce1053ba61e4e61e851973d662a138e75f7"
+    },
+    {
+      "png": "iphone/t22-today-insight-theme-arcticdawn-light-measured.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-theme-arcticDawn-light-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testSeasonalThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436305.406,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "6e7dd8c4ae5154c8f9375bbafc5ad37dbd91ac36026eaa705e77f3690c4025f7"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-arcticdawn-light-measured.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-arcticDawn-light-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testSeasonalThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436300.823,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "1d9a14ef27d4858b33bd132f631e5c4f311cbabff0c4d43d56dee5d9721fbc58"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-sakuracalm-light-midnight.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-sakuraCalm-light-midnight",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testSeasonalThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436287.068,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "07d5c00d82ef249915329f497071544fe7bfffd97543c4bafd0337de1c07db00"
+    },
+    {
+      "png": "iphone/t22-today-insight-theme-sakuracalm-light-measured.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-theme-sakuraCalm-light-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testSeasonalThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436274.558,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "191afb39e09e1ed69fb5d0bc0c94c814b75815019092af5995ef7a225f7845a2"
+    },
+    {
+      "png": "iphone/t03-today-insight-theme-sakuracalm-light-measured.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-theme-sakuraCalm-light-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testSeasonalThemesLight()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-45-37-+0900.xcresult",
+      "captured_at": 1797436270,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "4d810f4f136e40c6a72d80a7424b034ac80803d472337f8c017a4dfe0656236a"
+    },
+    {
+      "png": "iphone/t22-today-brief-hrv-source.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-brief-hrv-source",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-53-14-+0900.xcresult",
+      "captured_at": 1797436427.297,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "aadf5cc796ee87d3243ff30aa10679295db5871d91fd0f29d8bfb334f420eb3f"
+    },
+    {
+      "png": "iphone/t22-today-brief-evidence.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-brief-evidence",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-53-14-+0900.xcresult",
+      "captured_at": 1797436422.99,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "597fe90e4245ef87e0b90860b89737e623339055a2f22f70dfe122b6d259a2c1"
+    },
+    {
+      "png": "iphone/t03-today-brief-measured.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-brief-measured",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayBriefUITests/testMeasuredBriefOpensSourcesAndActualPlanInToday()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-53-14-+0900.xcresult",
+      "captured_at": 1797436418.316,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "f9eea3d21f98659a8987d0f14de74023c9d6dc6d1e167a7c6c4fcc3a09d83dd6"
+    },
+    {
+      "png": "iphone/t22-today-brief-history.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-brief-history",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-53-14-+0900.xcresult",
+      "captured_at": 1797436479.343,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "fc9b3cb7b0f2ce6e10624311504d93fccdf3dbadd20d2b210b88211f316fbdc3"
+    },
+    {
+      "png": "iphone/t21-today-brief-history.png",
+      "device": "iphone",
+      "screen": "T21",
+      "checkpoint": "T21-today-brief-history",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-53-14-+0900.xcresult",
+      "captured_at": 1797436474.87,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "8d030c20dc72b4bc50417d4f95200416a974c392bc695c3e2a7077ef46a127a6"
+    },
+    {
+      "png": "iphone/t22-today-brief-partial.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-brief-partial",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-53-14-+0900.xcresult",
+      "captured_at": 1797436464.144,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "1cf0e0570f448c2d425537b06c9e5ef7982627537148dfae04ce3f039157cb7b"
+    },
+    {
+      "png": "iphone/t03-today-brief-partial-empty-plan.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-brief-partial-empty-plan",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-53-14-+0900.xcresult",
+      "captured_at": 1797436459.639,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "22bb12f3ae79096a4a075670df6ac0921e31387bd43782b4858edabf6a68ee37"
+    },
+    {
+      "png": "iphone/t22-today-insight-evening-activity.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-evening-activity",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testEveningActivityAndEvidence()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-53-14-+0900.xcresult",
+      "captured_at": 1797436523.414,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "915a45d6e3ef3cd6eb013e36392fddbb7bc56449069f527c308fa0cc104f96bd"
+    },
+    {
+      "png": "iphone/t03-today-insight-evening-activity.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-evening-activity",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testEveningActivityAndEvidence()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-53-14-+0900.xcresult",
+      "captured_at": 1797436518.886,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "2491bec814b8b48b6679af98734d53db6195fe4279bf29dff12aab3fc4229a26"
+    },
+    {
+      "png": "iphone/t22-today-insight-retried.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-retried",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testFailedInsightCanRetry()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-53-14-+0900.xcresult",
+      "captured_at": 1797436557.115,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "056ded0276cb595efbd4c096573d2b74a20252301fd082d16d5bc92143b8027f"
+    },
+    {
+      "png": "iphone/t03-today-insight-retried.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-retried",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testFailedInsightCanRetry()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-53-14-+0900.xcresult",
+      "captured_at": 1797436552.619,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "eecc989f269c68d6064212abc8f11a09822833add8f42aeedd0207152a6d00ec"
+    },
+    {
+      "png": "iphone/t03-today-insight-query-failed.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-query-failed",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testFailedInsightCanRetry()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-53-14-+0900.xcresult",
+      "captured_at": 1797436546.517,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "ebabae26e8ee1f30ccc8c53582e192a2caae861ffd65db0f9e0d5435fabfb4f8"
+    },
+    {
+      "png": "iphone/t22-today-insight-workout-without-metrics.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-workout-without-metrics",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testWorkoutInsightRemainsAvailableWithoutDashboardMetrics()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-53-14-+0900.xcresult",
+      "captured_at": 1797436577.992,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "dfc25f7c73bbb4a9148db76d8c5dfd80777ed7d20fe4d91fd86aed46c7c0be35"
+    },
+    {
+      "png": "iphone/t03-today-insight-workout-without-metrics.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-workout-without-metrics",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testWorkoutInsightRemainsAvailableWithoutDashboardMetrics()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-53-14-+0900.xcresult",
+      "captured_at": 1797436573.713,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "e54176e3ff234f7657acbf7c779bac0acdc2baf6fc41e189298f007e93f6e267"
+    },
+    {
+      "png": "iphone/t22-today-insight-workout-confirmed.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-workout-confirmed",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testWorkoutPendingThenConfirmedEvidence()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-53-14-+0900.xcresult",
+      "captured_at": 1797436622.692,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "9db096890f1e2b94e1cb9338b63abedb5ed453f9092bf203707d410b4d8c819a"
+    },
+    {
+      "png": "iphone/t03-today-insight-workout-confirmed.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-workout-confirmed",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testWorkoutPendingThenConfirmedEvidence()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-53-14-+0900.xcresult",
+      "captured_at": 1797436618.174,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "2a12105f25f6737bdda62421338ffa1d8b592b7fcac795c8262f52521bd6a2a2"
+    },
+    {
+      "png": "iphone/t22-today-insight-workout-pending.png",
+      "device": "iphone",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-workout-pending",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testWorkoutPendingThenConfirmedEvidence()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-53-14-+0900.xcresult",
+      "captured_at": 1797436604.7,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "c7cad3206c795f0f8a1f24a2f5927f21eb0fd9fff4921b11f12496d9eec5f733"
+    },
+    {
+      "png": "iphone/t03-today-insight-workout-pending.png",
+      "device": "iphone",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-workout-pending",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testWorkoutPendingThenConfirmedEvidence()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-53-14-+0900.xcresult",
+      "captured_at": 1797436600.21,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "400DADFC-77C6-46BE-943C-224F364543B5",
+      "sha256": "02c169d3dbe752fa5e1e066623fe090afbf66359a17e0fd2eea94f8bccc17657"
+    },
+    {
+      "png": "ipad/t22-today-brief-history.png",
+      "device": "ipad",
+      "screen": "T22",
+      "checkpoint": "T22-today-brief-history",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "capture_display_index": 0,
+      "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-57-28-+0900.xcresult",
+      "captured_at": 1797436728.654,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "17071975-195F-4889-AD7A-69BACBA750D2",
+      "sha256": "e486c17773cc7347d5236b7eb21bae470cabb73627a8500a10835e880608ac9a"
+    },
+    {
+      "png": "ipad/t21-today-brief-history.png",
+      "device": "ipad",
+      "screen": "T21",
+      "checkpoint": "T21-today-brief-history",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "capture_display_index": 0,
+      "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-57-28-+0900.xcresult",
+      "captured_at": 1797436724.013,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "17071975-195F-4889-AD7A-69BACBA750D2",
+      "sha256": "cfb9aa400f4f3463bd4126d2dcb1b7e611f59fcf0d298b312332fe0632feff06"
+    },
+    {
+      "png": "ipad/t22-today-brief-partial.png",
+      "device": "ipad",
+      "screen": "T22",
+      "checkpoint": "T22-today-brief-partial",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "capture_display_index": 0,
+      "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-57-28-+0900.xcresult",
+      "captured_at": 1797436712.713,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "17071975-195F-4889-AD7A-69BACBA750D2",
+      "sha256": "5f25d668437ad8fd0fb1c8a981eaae1023d826bc3a135343f59c0c58642b9fd3"
+    },
+    {
+      "png": "ipad/t03-today-brief-partial-empty-plan.png",
+      "device": "ipad",
+      "screen": "T03",
+      "checkpoint": "T03-today-brief-partial-empty-plan",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "capture_display_index": 0,
+      "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-57-28-+0900.xcresult",
+      "captured_at": 1797436707.811,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "17071975-195F-4889-AD7A-69BACBA750D2",
+      "sha256": "4cc90e30dc715b88c652c5e079f1a2ef1f8097c864d3ebde35930a364ddd3a69"
+    },
+    {
+      "png": "ipad/t22-today-insight-evening-activity.png",
+      "device": "ipad",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-evening-activity",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testEveningActivityAndEvidence()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-57-28-+0900.xcresult",
+      "captured_at": 1797436770.076,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "17071975-195F-4889-AD7A-69BACBA750D2",
+      "sha256": "6a13971275cd9f5bef953ac401e7f17b92a21ec879cb0d6f443194f552bc6ec2"
+    },
+    {
+      "png": "ipad/t03-today-insight-evening-activity.png",
+      "device": "ipad",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-evening-activity",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testEveningActivityAndEvidence()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_00-57-28-+0900.xcresult",
+      "captured_at": 1797436765.361,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "17071975-195F-4889-AD7A-69BACBA750D2",
+      "sha256": "33dfcd42eb51085f824d3def67501d6163cc8486fd185fcef598b989400f8ed0"
+    },
+    {
+      "png": "duo-folded/t22-today-brief-history.png",
+      "device": "duo-folded",
+      "screen": "T22",
+      "checkpoint": "T22-today-brief-history",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "capture_display_index": 0,
+      "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_01-03-08-+0900.xcresult",
+      "captured_at": 1797437066.723,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "EC3BDCBB-2304-42D4-BA38-70B5A78F17E6",
+      "sha256": "b6ce493e4a1310eb2cb0f69908881863b89e221bd005720351725ccaffbdc764"
+    },
+    {
+      "png": "duo-folded/t21-today-brief-history.png",
+      "device": "duo-folded",
+      "screen": "T21",
+      "checkpoint": "T21-today-brief-history",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "capture_display_index": 0,
+      "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_01-03-08-+0900.xcresult",
+      "captured_at": 1797437062.063,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "EC3BDCBB-2304-42D4-BA38-70B5A78F17E6",
+      "sha256": "c19b78df77f49cd9daa941420955f831ed05a6a03f1ee1447242171b9b846194"
+    },
+    {
+      "png": "duo-folded/t22-today-brief-partial.png",
+      "device": "duo-folded",
+      "screen": "T22",
+      "checkpoint": "T22-today-brief-partial",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "capture_display_index": 0,
+      "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_01-03-08-+0900.xcresult",
+      "captured_at": 1797437050.878,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "EC3BDCBB-2304-42D4-BA38-70B5A78F17E6",
+      "sha256": "8e417fd94e89e583f319f5eed3388854edab91268229e6c021cc8804e8b4b813"
+    },
+    {
+      "png": "duo-folded/t03-today-brief-partial-empty-plan.png",
+      "device": "duo-folded",
+      "screen": "T03",
+      "checkpoint": "T03-today-brief-partial-empty-plan",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "capture_display_index": 0,
+      "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_01-03-08-+0900.xcresult",
+      "captured_at": 1797437046.26,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "EC3BDCBB-2304-42D4-BA38-70B5A78F17E6",
+      "sha256": "7b52713c2d6067a738ae0c90288ff61b1bb10888fd05544b7379ef202f48153b"
+    },
+    {
+      "png": "duo-folded/t22-today-insight-evening-activity.png",
+      "device": "duo-folded",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-evening-activity",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testEveningActivityAndEvidence()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_01-03-08-+0900.xcresult",
+      "captured_at": 1797437112.162,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "EC3BDCBB-2304-42D4-BA38-70B5A78F17E6",
+      "sha256": "d4df4fa828bc37405eae36c0a3548b179693dbf7a6707d9f48cc63b8773cc1a4"
+    },
+    {
+      "png": "duo-folded/t03-today-insight-evening-activity.png",
+      "device": "duo-folded",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-evening-activity",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "capture_display_index": 0,
+      "test": "TodayInsightUITests/testEveningActivityAndEvidence()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_01-03-08-+0900.xcresult",
+      "captured_at": 1797437107.51,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "EC3BDCBB-2304-42D4-BA38-70B5A78F17E6",
+      "sha256": "b678952dd93adb256b1b752fb6104c219750b23856c795b8117679c84d69c495"
+    },
+    {
+      "png": "duo-open/t22-today-brief-history.png",
+      "device": "duo-open",
+      "screen": "T22",
+      "checkpoint": "T22-today-brief-history",
+      "pixels": [
+        2006,
+        2852
+      ],
+      "capture_display_index": 1,
+      "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_01-05-26-+0900.xcresult",
+      "captured_at": 1797437175.327,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "EC3BDCBB-2304-42D4-BA38-70B5A78F17E6",
+      "sha256": "ef86f621121cee0561027e65b99ca10048df489180de90524b5afaf285e58463"
+    },
+    {
+      "png": "duo-open/t21-today-brief-history.png",
+      "device": "duo-open",
+      "screen": "T21",
+      "checkpoint": "T21-today-brief-history",
+      "pixels": [
+        2006,
+        2852
+      ],
+      "capture_display_index": 1,
+      "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_01-05-26-+0900.xcresult",
+      "captured_at": 1797437170.675,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "EC3BDCBB-2304-42D4-BA38-70B5A78F17E6",
+      "sha256": "47649009bbcb8515ee1481973add47e24e9178bdf39cee672b3736cf4bff0c78"
+    },
+    {
+      "png": "duo-open/t22-today-brief-partial.png",
+      "device": "duo-open",
+      "screen": "T22",
+      "checkpoint": "T22-today-brief-partial",
+      "pixels": [
+        2006,
+        2852
+      ],
+      "capture_display_index": 1,
+      "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_01-05-26-+0900.xcresult",
+      "captured_at": 1797437159.464,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "EC3BDCBB-2304-42D4-BA38-70B5A78F17E6",
+      "sha256": "9a2d89266b0a81aeddd9bfc2e50dd36481d387c68cec6d8c5fa25b20b0d24f6c"
+    },
+    {
+      "png": "duo-open/t03-today-brief-partial-empty-plan.png",
+      "device": "duo-open",
+      "screen": "T03",
+      "checkpoint": "T03-today-brief-partial-empty-plan",
+      "pixels": [
+        2006,
+        2852
+      ],
+      "capture_display_index": 1,
+      "test": "TodayBriefUITests/testPartialTodayAndPastUseTheirOwnMeasurementsAndPlan()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_01-05-26-+0900.xcresult",
+      "captured_at": 1797437154.831,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "EC3BDCBB-2304-42D4-BA38-70B5A78F17E6",
+      "sha256": "7fb648983449264cbff7a4031fd0c291145342d179a1cc8fa922aa9ff6c1ea82"
+    },
+    {
+      "png": "duo-open/t22-today-insight-evening-activity.png",
+      "device": "duo-open",
+      "screen": "T22",
+      "checkpoint": "T22-today-insight-evening-activity",
+      "pixels": [
+        2006,
+        2852
+      ],
+      "capture_display_index": 1,
+      "test": "TodayInsightUITests/testEveningActivityAndEvidence()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_01-05-26-+0900.xcresult",
+      "captured_at": 1797437221.227,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "EC3BDCBB-2304-42D4-BA38-70B5A78F17E6",
+      "sha256": "52bf25c82794a4c5c869f7da582df8d9be89eaf4a8a2ed6f9c3e501f50f9c9cd"
+    },
+    {
+      "png": "duo-open/t03-today-insight-evening-activity.png",
+      "device": "duo-open",
+      "screen": "T03",
+      "checkpoint": "T03-today-insight-evening-activity",
+      "pixels": [
+        2006,
+        2852
+      ],
+      "capture_display_index": 1,
+      "test": "TodayInsightUITests/testEveningActivityAndEvidence()",
+      "xcresult": "Test-DUNEUITests-2026.12.17_01-05-26-+0900.xcresult",
+      "captured_at": 1797437216.632,
+      "case_result_source": "xcresult",
+      "app_source": "standard",
+      "device_id": "EC3BDCBB-2304-42D4-BA38-70B5A78F17E6",
+      "sha256": "5ed877253ab7ac352e3137c364ea4227e6e773ba86551c227faa3459929a7a0d"
+    }
+  ],
+  "display_readback": {
+    "duo-folded": {
+      "duo-folded-after": [
+        {
+          "active": true,
+          "name": "LCD",
+          "displayId": 1,
+          "currentOrientation": "rot0",
+          "nativeSize": [
+            1398,
+            2034
+          ]
+        },
+        {
+          "active": false,
+          "name": "LCD-1",
+          "displayId": 3,
+          "currentOrientation": "rot90",
+          "nativeSize": [
+            2007,
+            2853
+          ]
+        }
+      ],
+      "duo-folded-before": [
+        {
+          "active": true,
+          "name": "LCD",
+          "displayId": 1,
+          "currentOrientation": "rot0",
+          "nativeSize": [
+            1398,
+            2034
+          ]
+        },
+        {
+          "active": false,
+          "name": "LCD-1",
+          "displayId": 3,
+          "currentOrientation": "rot90",
+          "nativeSize": [
+            2007,
+            2853
+          ]
+        }
+      ]
+    },
+    "duo-open": {
+      "duo-open-after": [
+        {
+          "active": false,
+          "name": "LCD",
+          "displayId": 1,
+          "currentOrientation": "rot0",
+          "nativeSize": [
+            1398,
+            2034
+          ]
+        },
+        {
+          "active": true,
+          "name": "LCD-1",
+          "displayId": 3,
+          "currentOrientation": "rot90",
+          "nativeSize": [
+            2007,
+            2853
+          ]
+        }
+      ],
+      "duo-open-before": [
+        {
+          "active": false,
+          "name": "LCD",
+          "displayId": 1,
+          "currentOrientation": "rot0",
+          "nativeSize": [
+            1398,
+            2034
+          ]
+        },
+        {
+          "active": true,
+          "name": "LCD-1",
+          "displayId": 3,
+          "currentOrientation": "rot90",
+          "nativeSize": [
+            2007,
+            2853
+          ]
+        }
+      ]
+    }
+  }
+}

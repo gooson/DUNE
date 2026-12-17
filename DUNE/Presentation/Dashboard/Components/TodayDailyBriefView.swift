@@ -20,6 +20,11 @@ struct TodayDailyBriefView: View {
     var retryActivity: (() -> Void)?
 
     @Environment(\.calendar) private var calendar
+    @Environment(\.appTheme) private var theme
+    @Environment(\.colorScheme) private var colorScheme
+
+    private var style: InsightStyle { InsightStyle(theme: theme, colorScheme: colorScheme) }
+
     @State private var read: Read?
     @State private var stepRead: StepRead?
     @State private var retry = 0
@@ -73,11 +78,22 @@ struct TodayDailyBriefView: View {
                     header(snapshot: insight, historical: historical)
                     if let insight {
                         insightSummary(insight)
+                        Divider()
                         NavigationLink {
                             TodayBriefEvidenceView(snapshot: insight)
                         } label: {
-                            CardNavigationHeader { Label("Measurement evidence", systemImage: "waveform.path.ecg") }
-                                .frame(minHeight: 44)
+                            HStack(spacing: DS.Spacing.sm) {
+                                Text("Measurement evidence")
+                                    .font(.subheadline.weight(.semibold))
+                                    .fixedSize(horizontal: false, vertical: true)
+                                Spacer(minLength: 0)
+                                Image(systemName: "chevron.right")
+                                    .font(.footnote.weight(.semibold))
+                                    .foregroundStyle(style.accent)
+                                    .accessibilityHidden(true)
+                            }
+                            .frame(minHeight: 44)
+                            .contentShape(Rectangle())
                         }
                         .buttonStyle(CardNavigationButtonStyle())
                         .accessibilityIdentifier("today-brief-evidence-link")
@@ -86,11 +102,13 @@ struct TodayDailyBriefView: View {
                             .accessibilityLabel(Text("Loading measurements"))
                     }
 
-                    Divider()
-                    TodayPlannedWorkoutLink(day: day)
+                    TodayPlannedWorkoutLink(day: day, showsEmptyPlan: insight?.hasReading == true)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .foregroundStyle(style.ink)
             }
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("today-insight-card")
             .task(id: request) {
                 await load(request, now: now)
             }
@@ -131,8 +149,8 @@ struct TodayDailyBriefView: View {
             caption = Text("Through \(time)")
         }
         return caption
-            .font(.caption.weight(.semibold))
-            .foregroundStyle(.secondary)
+            .font(.footnote.monospacedDigit())
+            .foregroundStyle(style.supportingText)
     }
 
     private func snapshot(for read: Read, steps: StepRead?, now: Date, historical: Bool) -> TodayInsightSnapshot {
@@ -170,15 +188,15 @@ struct TodayDailyBriefView: View {
                     .font(.subheadline)
                     .accessibilityIdentifier("today-brief-rhr")
             }
-            if case .missing = snapshot.evidence.hrv, !snapshot.historical, !snapshot.failed {
+            if case .missing = snapshot.evidence.hrv, !snapshot.historical, !snapshot.combinesMissingSleepAndHRV {
                 Text("No HRV reading yet today")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(style.supportingText)
                     .accessibilityIdentifier("today-brief-hrv-missing")
             } else if case .unavailable = snapshot.evidence.hrv, !snapshot.failed, snapshot.canReadHealth {
                 Text("HRV could not be loaded")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(style.supportingText)
                     .accessibilityIdentifier("today-brief-hrv-unavailable")
             }
         } else if case .activity(let activity) = snapshot.focus {
@@ -191,6 +209,7 @@ struct TodayDailyBriefView: View {
                 retryActivity?()
             }
             .buttonStyle(.bordered)
+            .tint(style.accent)
             .frame(minHeight: 44)
             .accessibilityIdentifier("today-insight-retry")
         }
@@ -261,37 +280,27 @@ struct TodayDailyBriefView: View {
     }
 }
 
-private struct TodayBriefMeasurement: View {
-    let metric: VitalSourceMetric
-    let value: Double
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
-            Label(metric.title, systemImage: symbol)
-                .font(.subheadline.weight(.medium))
-            Text(metric.formatted(value))
-                .font(DS.Typography.cardScore)
-                .foregroundStyle(metric.tint)
-                .monospacedDigit()
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .fixedSize(horizontal: false, vertical: true)
-        .accessibilityElement(children: .combine)
-    }
-
-    private var symbol: String {
-        switch metric {
-        case .sleep: "moon.stars"
-        case .rhr: "heart"
-        case .hrv: "waveform.path.ecg"
+private extension VitalSourceMetric {
+    func insightTint(for theme: AppTheme) -> Color {
+        switch self {
+        case .sleep: theme.metricSleep
+        case .rhr: theme.metricRHR
+        case .hrv: theme.metricHRV
         }
     }
 }
 
 private struct TodayPlannedWorkoutLink: View {
     let day: Date
+    var showsEmptyPlan = true
+
+    @Environment(\.appTheme) private var theme
+    @Environment(\.colorScheme) private var colorScheme
 
     @Environment(\.calendar) private var calendar
+
+    private var style: InsightStyle { InsightStyle(theme: theme, colorScheme: colorScheme) }
+
     @State private var planStore = WeeklyWorkoutPlanStore.shared
 
     @ViewBuilder
@@ -301,7 +310,7 @@ private struct TodayPlannedWorkoutLink: View {
             NavigationLink {
                 TodayPlannedWorkoutsView(day: day, calendar: calendar)
             } label: {
-                CardNavigationHeader {
+                CardNavigationHeader(chevronColor: style.accent) {
                     VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
                         Label("Planned Workouts", systemImage: "calendar.day.timeline.left")
                         if planned.count == 1 {
@@ -315,7 +324,7 @@ private struct TodayPlannedWorkoutLink: View {
                                 }
                             }
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(style.supportingText)
                         }
                     }
                 }
@@ -325,19 +334,20 @@ private struct TodayPlannedWorkoutLink: View {
             .accessibilityIdentifier("today-brief-planned-link")
         } else if !planStore.isReadable {
             Text("The workout plan could not be loaded.")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(style.supportingText)
                 .accessibilityIdentifier("today-brief-plan-unavailable")
         } else if planStore.plan.isRestDay(on: day, calendar: calendar) {
             Label("This is a planned rest day.", systemImage: "moon.zzz")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(style.supportingText)
                 .accessibilityIdentifier("today-brief-rest-day")
         } else if planStore.plan.items(on: day, calendar: calendar).contains(where: \.isCompleted) {
             Text("Planned workouts completed")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(style.supportingText)
                 .accessibilityIdentifier("today-brief-plan-completed")
-        } else {
+        } else if showsEmptyPlan {
             Text("No workout planned yet.")
-                .foregroundStyle(.secondary)
+                .font(.footnote)
+                .foregroundStyle(style.supportingText)
                 .accessibilityIdentifier("today-brief-no-plan")
         }
     }
@@ -345,6 +355,13 @@ private struct TodayPlannedWorkoutLink: View {
 
 struct TodayBriefEvidenceView: View {
     @State private var snapshot: TodayInsightSnapshot
+    @Environment(\.appTheme) private var theme
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private static let evidenceTitle = "Measurement Evidence"
+
+    private var style: InsightStyle { InsightStyle(theme: theme, colorScheme: colorScheme) }
 
     init(snapshot: TodayInsightSnapshot) {
         _snapshot = State(initialValue: snapshot)
@@ -357,13 +374,32 @@ struct TodayBriefEvidenceView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.md) {
-                Text(day.formatted(date: .complete, time: .omitted))
-                    .font(.headline)
-                    .accessibilityIdentifier("today-brief-evidence-date")
-                TodayInsightEvidenceHeader(snapshot: snapshot)
-                if case .sleep = snapshot.focus {
-                    HeroCard(tintColor: DS.Color.sleep) { sleepEvidence }
-                } else {
+                DashboardSupportCard {
+                    VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                        if dynamicTypeSize.isAccessibilitySize {
+                            VStack(alignment: .leading, spacing: 0) {
+                                Text(verbatim: "Measurement")
+                                Text(verbatim: "Evidence")
+                            }
+                                .font(.title3.bold())
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.75)
+                                .accessibilityElement(children: .ignore)
+                                .accessibilityLabel(Text(verbatim: Self.evidenceTitle))
+                                .accessibilityAddTraits(.isHeader)
+                                .accessibilityIdentifier("today-insight-evidence-title")
+                        }
+                        Text(day.formatted(date: .complete, time: .omitted))
+                            .font(.headline)
+                            .accessibilityIdentifier("today-brief-evidence-date")
+                        TodayInsightEvidenceHeader(snapshot: snapshot)
+                        if isSleepFocus {
+                            sleepEvidence
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                if !isSleepFocus {
                     StandardCard { sleepEvidence }
                 }
                 StandardCard {
@@ -381,12 +417,19 @@ struct TodayBriefEvidenceView: View {
                 }
                 TodayPlannedWorkoutLink(day: day)
             }
+            .foregroundStyle(style.ink)
             .padding(DS.Spacing.lg)
             .frame(maxWidth: DS.Layout.rootContentMaxWidth)
             .frame(maxWidth: .infinity)
         }
         .background { DetailWaveBackground() }
-        .englishNavigationTitle("Measurement Evidence")
+        .englishNavigationTitle(dynamicTypeSize.isAccessibilitySize ? "" : Self.evidenceTitle)
+        .navigationBarTitleDisplayMode(dynamicTypeSize.isAccessibilitySize ? .inline : .automatic)
+    }
+
+    private var isSleepFocus: Bool {
+        if case .sleep = snapshot.focus { return true }
+        return false
     }
 
     private var sleepEvidence: some View {
@@ -395,14 +438,14 @@ struct TodayBriefEvidenceView: View {
                 sleepEvidenceValue(sleep.value)
                 Text(sleep.measuredAt, format: .dateTime.hour().minute())
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(style.supportingText)
                 if let comparison = evidence.sleepComparison {
                     sleepComparison(comparison, minutes: sleep.value)
                 }
                 NavigationLink {
                     WellnessVitalSourceDetailsView(metric: .sleep, day: sleep)
                 } label: {
-                    CardNavigationHeader {
+                    CardNavigationHeader(chevronColor: style.accent) {
                         Label("Measurement sources", systemImage: "waveform.path.ecg")
                     }
                 }
@@ -413,7 +456,7 @@ struct TodayBriefEvidenceView: View {
                 sleepEvidenceValue(minutes)
                 Text("Measurement sources unavailable")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(style.supportingText)
             } else {
                 evidenceRow(.sleep, source: evidence.sleep)
             }
@@ -424,7 +467,12 @@ struct TodayBriefEvidenceView: View {
     @ViewBuilder
     private func sleepEvidenceValue(_ minutes: Double) -> some View {
         if case .sleep = snapshot.focus {
-            TodayBriefMeasurement(metric: .sleep, value: minutes)
+            InsightLead(symbol: VitalSourceMetric.sleep.symbolName, tint: theme.metricSleep) {
+                Text(VitalSourceMetric.sleep.title)
+                Text(VitalSourceMetric.sleep.formatted(minutes))
+                    .font(DS.Typography.cardScore.monospacedDigit())
+            }
+            .accessibilityElement(children: .combine)
         } else {
             LabeledContent(VitalSourceMetric.sleep.title, value: VitalSourceMetric.sleep.formatted(minutes))
                 .font(.subheadline)
@@ -436,17 +484,17 @@ struct TodayBriefEvidenceView: View {
         let maximum = max(1, minutes, comparison.averageMinutes)
         return VStack(alignment: .leading, spacing: DS.Spacing.xs) {
             ProgressView(value: minutes, total: maximum)
-                .tint(DS.Color.sleep)
+                .tint(style.mark(theme.metricSleep))
                 .accessibilityHidden(true)
             Text("Previous 14 days · Average \(average)")
                 .font(.subheadline.weight(.medium))
                 .accessibilityIdentifier("today-brief-sleep-average")
             ProgressView(value: comparison.averageMinutes, total: maximum)
-                .tint(DS.Color.sleep.opacity(0.6))
+                .tint(style.mark(theme.metricSleep).opacity(0.64))
                 .accessibilityHidden(true)
             Text("Nights measured: \(comparison.measuredDays.formatted())")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(style.supportingText)
             Self.sleepInterpretation(comparison)
                 .font(.subheadline.weight(.semibold))
         }
@@ -469,26 +517,34 @@ struct TodayBriefEvidenceView: View {
             NavigationLink {
                 WellnessVitalSourceDetailsView(metric: metric, day: reading)
             } label: {
-                CardNavigationHeader {
+                CardNavigationHeader(chevronColor: style.accent) {
                     VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
-                        Text(metric.title)
+                        Label {
+                            Text(metric.title)
+                        } icon: {
+                            Image(systemName: metric.symbolName)
+                                .foregroundStyle(style.mark(metric.insightTint(for: theme)))
+                        }
                         Text(metric.formatted(reading.value))
-                            .font(.headline)
-                            .foregroundStyle(metric.tint)
+                            .font(.headline.monospacedDigit())
+                            .foregroundStyle(style.ink)
                         Text(reading.measuredAt, format: .dateTime.hour().minute())
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(style.supportingText)
                     }
                 }
             }
             .buttonStyle(CardNavigationButtonStyle())
             .accessibilityIdentifier("today-brief-source-\(metric.rawValue)")
         case .missing:
-            LabeledContent(metric.title) { Text("No record").foregroundStyle(.secondary) }
+            LabeledContent(metric.title) { Text("No record").foregroundStyle(style.supportingText) }
                 .accessibilityIdentifier("today-brief-source-missing-\(metric.rawValue)")
         case .unavailable:
-            LabeledContent(metric.title) { Text("Unable to load data.").foregroundStyle(.secondary) }
-                .accessibilityIdentifier("today-brief-source-unavailable-\(metric.rawValue)")
+            LabeledContent(metric.title) {
+                Text(snapshot.canReadHealth ? LocalizedStringKey("Unable to load data.") : "Health data unavailable")
+                    .foregroundStyle(style.supportingText)
+            }
+            .accessibilityIdentifier("today-brief-source-unavailable-\(metric.rawValue)")
         }
     }
 }

@@ -403,7 +403,7 @@ enum TestDataSeeder {
         if !recordsOnly { seedBodyCompositionRecords(into: context) }
         seedInjuryRecords(into: context)
         let comparisonOlderOnly = ProcessInfo.processInfo.arguments.contains("--ui-habit-comparison-older-only")
-        seedHabitDefinitions(into: context, includeTodayLog: !comparisonOlderOnly)
+        seedHabitDefinitions(into: context, includeTodayLog: !comparisonOlderOnly && !isMidnightInsightFixture)
         if ProcessInfo.processInfo.arguments.contains("--ui-habit-comparison-fixture") {
             seedHabitComparison(into: context, olderOnly: comparisonOlderOnly)
         }
@@ -1112,6 +1112,7 @@ enum TestDataSeeder {
         ]
 
         for (index, exercise) in exercises.enumerated() {
+            if isMidnightInsightFixture && index == 0 { continue }
             let day = calendar.date(byAdding: .day, value: -index, to: today) ?? today
             // The partial historical day has a precise local workout start;
             // its detail must retain that physical time across navigation.
@@ -1440,9 +1441,14 @@ enum TestDataSeeder {
         )
     }
 
+    private static var isMidnightInsightFixture: Bool {
+        ProcessInfo.processInfo.environment["DUNE_UI_VITAL_SOURCE"] == "today-brief-empty-today"
+    }
+
     private static func makeSharedHealthSnapshot(fetchedAt: Date) -> SharedHealthSnapshot {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: fetchedAt)
+        let midnightInsight = isMidnightInsightFixture
 
         let hourlyConditionHistory = ProcessInfo.processInfo.arguments.contains("--ui-test-condition-hourly-history")
         let hrvSamples: [HRVSample] = (0..<(hourlyConditionHistory ? 22 : 14)).flatMap { offset -> [HRVSample] in
@@ -1516,8 +1522,9 @@ enum TestDataSeeder {
             coreMinutes: 230,
             awakeMinutes: 18
         )
+        let yesterday = calendar.date(byAdding: .day, value: -1, to: today) ?? today
         let yesterdaySleepStages = makeSleepStages(
-            day: calendar.date(byAdding: .day, value: -1, to: today) ?? today,
+            day: yesterday,
             deepMinutes: 88,
             remMinutes: 102,
             coreMinutes: 224,
@@ -1525,15 +1532,15 @@ enum TestDataSeeder {
         )
 
         return SharedHealthSnapshot(
-            hrvSamples: hrvSamples,
-            todayRHR: 54,
+            hrvSamples: midnightInsight ? hrvSamples.filter { $0.date < today } : hrvSamples,
+            todayRHR: midnightInsight ? nil : 54,
             yesterdayRHR: 56,
             latestRHR: nil,
             rhrCollection: rhrCollection,
-            todaySleepStages: todaySleepStages,
+            todaySleepStages: midnightInsight ? [] : todaySleepStages,
             yesterdaySleepStages: yesterdaySleepStages,
-            latestSleepStages: nil,
-            sleepDailyDurations: sleepDailyDurations,
+            latestSleepStages: midnightInsight ? .init(stages: yesterdaySleepStages, date: yesterday) : nil,
+            sleepDailyDurations: midnightInsight ? sleepDailyDurations.filter { $0.date < today } : sleepDailyDurations,
             conditionScore: ConditionScore(score: boundaryScore ?? (conditionComponentDetail == nil ? 84 : 100),
                                            date: today, detail: boundaryScore == nil ? conditionComponentDetail : nil),
             baselineStatus: nil,

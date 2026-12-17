@@ -7,6 +7,8 @@ status: in-progress
 
 # DUNE 테마 맵
 
+2026-12-17 [오늘 인사이트의 공통 테마 요소](themes/today-insight-appearance.html)를 추가했다. Today와 과거 날짜, 측정 근거가 현재 테마의 표면과 글자색을 공유한다. 수면·운동·활동량과 자정 직후의 기록 없음은 같은 위치에서 상태에 맞게 다르게 강조한다. [앱 적용 맵](app-contract.md#오늘-인사이트--t03-t21-t22)
+
 2026-12-13 [Watch 커피와 iPhone 섭취 내역 시안](themes/dune-coffee-intake.html)은 한 잔의 양과 함량, 수분 합산 선택, 기록 수정과 되돌리기를 연결한다. [H06·H07 및 L14·L15 배치](../layout-map/life-intake-watch.md#커피와-섭취-내역-시안) · [커피 기록 실제 화면](../phone-design-map/actual/coffee-intake-2026-12-13/index.html)
 
 2026-12-13 [GymKit·Bluetooth FTMS 원본 시안](themes/dune-gym-equipment-ftms-proposal.html)은 기구 선택, 마지막 층수와 재연결, GymKit 기록 대기와 층수 보충의 브라우저 상태를 보존한다. [화면 배치](../layout-map/gym-equipment-proposal.md)
