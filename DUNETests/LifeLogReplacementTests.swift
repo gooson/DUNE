@@ -1,4 +1,5 @@
 import Foundation
+import SwiftData
 import Testing
 @testable import DUNE
 
@@ -27,6 +28,42 @@ struct LifeLogReplacementTests {
         habit.createdAt = createdAt
         habit.recurringStartConfiguredAt = createdAt
         return habit
+    }
+
+    @Test("Failed quick record save restores the original total and retry writes once")
+    func quickRecordRollbackAndRetry() throws {
+        enum DiskFailure: Error { case unavailable }
+        let now = Date()
+        let priorDay = day(-1, from: now)
+        let container = try ModelContainer(
+            for: HabitDefinition.self, HabitLog.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true)
+        )
+        let context = container.mainContext
+        let habit = habit(createdAt: day(-7, from: now))
+        let vm = LifeViewModel()
+        context.insert(habit)
+        let original = HabitLog(date: priorDay, value: 20)
+        LifeHabitLogSync.insert(original, into: habit)
+        context.insert(original)
+
+        let failure = try #require(vm.prepareLogReplacement(
+            for: habit, value: 30, date: priorDay, referenceDate: now, isPastEntry: true
+        ))
+        #expect(!LifeHabitLogSync.persist(failure, to: habit, in: context, save: { throw DiskFailure.unavailable }))
+        vm.didFinishSaving()
+        let previousLogs = try context.fetch(FetchDescriptor<HabitLog>())
+        #expect(previousLogs.map(\.value) == [20])
+        #expect(habit.logs?.map(\.value) == [20])
+
+        let retry = try #require(vm.prepareLogReplacement(
+            for: habit, value: 30, date: priorDay, referenceDate: now, isPastEntry: true
+        ))
+        #expect(LifeHabitLogSync.persist(retry, to: habit, in: context))
+        vm.didFinishSaving()
+        let reloaded = try ModelContext(container).fetch(FetchDescriptor<HabitLog>())
+        #expect(reloaded.map(\.value) == [30])
+        #expect(reloaded.map(\.date) == [priorDay])
     }
 
     @Test("Invalid total preserves existing logs and save state")

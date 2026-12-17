@@ -121,6 +121,7 @@ Life의 링 옆에는 현재 진행 상태를 설명하는 문장을 둔다. 히
 | 범위 | 맵 |
 |---|---|
 | Today T03·Activity A01·Wellness H01·Life L01 | [4탭 레이아웃 맵](index.html) |
+| Today T03·T21 → Life L01 빠른 기록 | [실제 화면 기반 시안](life-quick-record-actual-screen.html) · [배치와 상태 계약](life-quick-record-t03-l01.md) |
 | Wellness H01 · 적용된 Flow와 보존된 Compact 제안 | [현재 배치](index.html#wellness) · [실제 화면](../full-redesign-map/review/wellness-flow-2026-10-28/index.html) · [원본 시안/계약](wellness-redesign-proposal.md) |
 | DESERT HORIZON 4탭 상세 배치 | [밝음·어두움 시안](../theme-map/themes/dune-final-four-tab.html) · [상세 계약](desert-horizon-final.md) |
 | Today 하단 읽기 위계 | [회복·스트레스·요약 V2](today-reading-proposal.md) · [원본 대비 시안](../theme-map/themes/dune-today-reading.html) |

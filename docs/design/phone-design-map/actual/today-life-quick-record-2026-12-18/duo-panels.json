@@ -1,0 +1,61 @@
+{
+  "probe": "xcrun devicectl device info displays",
+  "panels": {
+    "folded": {
+      "before": {
+        "displayId": 1,
+        "name": "LCD",
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "currentOrientation": "rot0",
+        "backlightState": "activeOn"
+      },
+      "after": {
+        "displayId": 1,
+        "name": "LCD",
+        "nativeSize": [
+          1398,
+          2034
+        ],
+        "currentOrientation": "rot0",
+        "backlightState": "activeOn"
+      },
+      "xcuiPNGSize": [
+        1398,
+        2034
+      ]
+    },
+    "open": {
+      "before": {
+        "displayId": 3,
+        "name": "LCD-1",
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90",
+        "backlightState": "activeOn"
+      },
+      "after": {
+        "displayId": 3,
+        "name": "LCD-1",
+        "nativeSize": [
+          2007,
+          2853
+        ],
+        "currentOrientation": "rot90",
+        "backlightState": "activeOn"
+      },
+      "xcuiPNGSize": [
+        2006,
+        2852
+      ],
+      "xcuiViewportPoints": [
+        951,
+        669
+      ]
+    }
+  }
+}

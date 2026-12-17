@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DUNE · 실제 화면 기반 Life 빠른 기록</title>
+<style>
+  #dune-native-review {
+    color-scheme:light; --paper:#f7efdf; --form:#f9f1e0; --row:#fffdfa; --group:#eeedec;
+    --ink:#1c1814; --muted:#6f665c; --accent:#845233; --line:#d7cab5; --good:#446a4d; --error:#9b3434;
+    width:100%; max-width:730px; margin:0 auto; padding:8px 4px 16px;
+    font:16px/1.45 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+  }
+  #dune-native-review * { box-sizing:border-box }
+  #dune-native-review p,#dune-native-review h1,#dune-native-review h2,#dune-native-review h3 { margin:0 }
+  #dune-native-review button,#dune-native-review input,#dune-native-review select { font:inherit }
+  #dune-native-review button { cursor:var(--cursor-interaction,pointer) }
+  #dune-native-review [hidden] { display:none!important }
+  .native-controls { width:min(100%,440px); margin:0 auto 8px; display:flex; gap:8px; align-items:center; flex-wrap:wrap }
+  .native-controls label { display:flex; gap:6px; align-items:center; flex-wrap:wrap; min-height:44px }
+  .native-controls select,.mode-switch { min-height:44px; border:1px solid var(--border,#bcb4aa); border-radius:10px; color:inherit; background:var(--background,Canvas); padding:5px 9px }
+  .native-note { margin:8px auto 0!important; width:min(100%,440px); font-size:.8rem; line-height:1.45 }
+  .native-phone { margin:0 auto; width:min(100%,440px); aspect-ratio:440 / 956; position:relative; overflow:clip; isolation:isolate; container-type:inline-size; background:#f7efdf; color:var(--ink); border-radius:24px; box-shadow:0 0 0 1px #7a664540 }
+  .native-shot { display:block; inset:0; position:absolute; width:100%; height:100%; object-fit:fill; user-select:none; pointer-events:none }
+  .native-phone[data-screen=past] { background:#f8efda }
+  .native-rows { display:flex; align-items:center; gap:1.82cqw; position:absolute; left:4.55%; right:4.55%; overflow:auto; scrollbar-width:none; white-space:nowrap }
+  .native-rows::-webkit-scrollbar { display:none }
+  .native-rows.today { top:38.6%; left:57.35%; height:4.6%; right:2.2% }
+  .native-rows.past { position:static; margin-top:0.8cqw }
+  .native-capsule { color:#20190f; display:inline-flex; align-items:center; gap:1.1cqw; flex:none; background:#e9dac3; border:0; border-radius:99px; padding:0 2.75cqw; min-height:4.8cqw; height:7.75cqw; font-size:3.43cqw!important; font-weight:520!important; white-space:nowrap; position:relative }
+  .native-capsule::before { content:""; position:absolute; inset:-1cqw 0; }
+  .native-capsule:hover { background:#e2ceb1 }
+  .native-icon { width:3.5cqw; height:3.5cqw; flex:none; display:inline-block; object-fit:contain }
+  .past-actions { position:absolute; top:25.25%; left:4.55%; right:4.55%; min-height:7%; padding:.8cqw 0 0; font-size:3.4cqw; color:var(--ink) }
+  .past-actions .past-label { font-weight:650; }
+  .past-fill { position:absolute; inset:25% 0 auto; height:var(--past-fill); background:#f8f0df }
+  .past-content { position:absolute; inset:0; clip-path:inset(27.45% 0 var(--past-cut) 0); transform:translateY(var(--past-shift)); pointer-events:none }
+  .life-title { position:absolute; top:43.2%; left:0; right:0; padding:0 4.25%; min-height:5%; display:flex; justify-content:space-between; align-items:center; background:#f8f1e4 }
+  .life-title h2 { font-size:4.05cqw; font-weight:700 }
+  .life-title button { color:var(--accent); border:0; background:none; min-height:9cqw; padding:0 1cqw; font-size:3.5cqw!important; font-weight:600!important }
+  .life-date { position:absolute; top:49.1%; left:0; right:0; padding:0 4.25%; min-height:5.5%; display:flex; justify-content:space-between; align-items:center; background:#f8f1e4; font-size:3.85cqw }
+  .life-date select { border:0; border-radius:99px; color:var(--ink); background:#eae3d7; padding:1.25cqw 2.5cqw; min-height:8.7cqw; font-size:3.7cqw; }
+  .life-rows { position:absolute; top:54.65%; left:4.25%; right:4.25%; background:#f8f0e0; padding-bottom:1.4cqw }
+  .life-rows > div { background:#f2ece2; border-radius:3.4cqw; padding:0 3.4cqw }
+  .life-row { width:100%; min-height:13.85cqw; background:none; border:0; color:var(--ink); display:flex; gap:2cqw; align-items:center; text-align:left; padding:1.4cqw 0; font-size:3.6cqw!important }
+  .life-row small,.life-empty { color:var(--muted); font-size:3.4cqw }
+  .life-row .name { flex:1; font-weight:620 }
+  .life-row + .life-row { border-top:1px solid #ddd4c6 }
+  .life-row .native-icon { background:#e8dec8; border-radius:2cqw; padding:1.35cqw; width:7cqw; height:7cqw }
+  .life-content { position:absolute; inset:0; pointer-events:none; clip-path:inset(61.95% 0 var(--life-cut) 0); transform:translateY(var(--life-shift)) }
+  .life-fill { position:absolute; inset:54.6% 0 auto; height:var(--life-fill); background:#f8f0e0 }
+  .receipt-mask { position:absolute; left:0; right:0; height:9.5%; background:#ebdbbf }
+  .native-receipt { position:absolute; left:4.55%; right:4.55%; min-height:8.4%; display:flex; align-items:center; gap:2.5cqw; background:#f6eddb; border:1px solid #d7c6ac; border-radius:3.4cqw; padding:2.4cqw 2.6cqw; color:var(--ink); z-index:2 }
+  .native-receipt > div { min-width:0; flex:1; font-size:3.5cqw; font-weight:650; line-height:1.32 }
+  .native-receipt small { display:block; margin-top:.4cqw; color:var(--muted); font-size:3.1cqw; font-weight:400 }
+  .native-receipt button { flex:none; padding:1.4cqw .5cqw; color:var(--accent); background:none; border:0; min-height:9cqw; font-weight:650; font-size:3.4cqw!important }
+  .today-receipt-photo { position:absolute; inset:0; clip-path:inset(43.7% 0 16.7% 0); transform:translateY(7.9%); pointer-events:none }
+  .native-receipt.today,.receipt-mask.today { top:43.75% }
+  .native-receipt.past { top:32.8%; }
+  .native-receipt.life { top:var(--life-receipt-top); }
+  .native-hotspot { color:transparent; background:transparent; border:0; position:absolute; z-index:3; border-radius:99px }
+  .native-hotspot.today-tab,.native-hotspot.life-tab { top:91.1%; width:22%; height:6.8% }
+  .native-hotspot.today-tab { left:5% }
+  .native-hotspot.life-tab { right:5% }
+  .native-hotspot.return-today { top:21.5%; width:37%; height:3.5%; left:3.8% }
+  .native-dim { position:absolute; inset:0; background:#27201644; z-index:5 }
+  .native-sheet {
+    position:absolute; inset:auto 0 0; z-index:6; width:100%; max-width:none; max-height:92.6%;
+    margin:0; padding:0; border:0; border-radius:8.8cqw 8.8cqw 0 0; background:var(--form); color:var(--ink);
+    font-size:3.85cqw; overflow:auto; overscroll-behavior:contain; min-height:0;
+  }
+  .native-sheet.full { top:7.4%; height:92.6% }
+  .sheet-navigation { position:sticky; top:0; z-index:2; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:1cqw; padding:3.1cqw 3.7cqw 1.6cqw; background:#f9f0dced; min-height:14cqw }
+  .sheet-navigation::before { content:""; position:absolute; width:10cqw; height:.95cqw; border-radius:1cqw; background:#a79c8833; left:45%; top:.75cqw }
+  .sheet-navigation h2 { font-size:4.2cqw; line-height:1.1; letter-spacing:-.025em }
+  .sheet-navigation button { justify-self:start; color:var(--accent); font-weight:600; border-radius:99px; border:1px solid #cdbba149; background:#fffae677; min-height:10cqw; min-width:14.5cqw; padding:.75cqw 2.45cqw; font-size:3.7cqw!important }
+  .sheet-navigation button:last-child { justify-self:end }
+  .sheet-navigation button:disabled { opacity:.5 }
+  .sheet-art { position:relative; height:11.3cqw; overflow:hidden; pointer-events:none; margin-top:-2cqw }
+  .sheet-art img { position:absolute; top:-30.9cqw; left:0; width:100%; }
+  .sheet-body { padding:0 4.25cqw 6cqw; display:grid; gap:6.6cqw; position:relative; margin-top:-2cqw }
+  .sheet-habit { margin:0 4cqw; border:1px solid #e4d4ba; background:#fbf3e2; border-radius:4.7cqw; min-height:23cqw; padding:3.7cqw 4cqw; display:flex; gap:3cqw; align-items:center }
+  .sheet-habit .native-icon { width:11.3cqw; height:11.3cqw; padding:2.6cqw; border-radius:3.2cqw; background:#efe5cc }
+  .sheet-habit h3 { font-size:4.8cqw; font-weight:720; letter-spacing:-.02em; line-height:1.18 }
+  .sheet-habit time { font-size:3.5cqw; color:var(--muted) }
+  .sheet-section { display:grid; gap:2cqw }
+  .sheet-heading { font-size:3.7cqw; font-weight:560; color:var(--muted); padding:0 4.8cqw }
+  .system-group { border-radius:6.1cqw; background:var(--row); padding:2.8cqw 4.8cqw; display:grid; gap:2.65cqw }
+  .form-line { min-height:8.7cqw; display:flex; align-items:center; justify-content:space-between; gap:2cqw }
+  .form-line + .form-line { border-top:1px solid #e9e5de; padding-top:2.1cqw }
+  .form-line select { border:0; border-radius:3.2cqw; color:var(--ink); background:#eeedeb; padding:.8cqw 2.2cqw; max-width:70%; min-height:8.7cqw; font-size:3.8cqw; font-weight:550; }
+  .form-line output { color:var(--muted); font-variant-numeric:tabular-nums }
+  .system-segments { display:flex; background:var(--group); border-radius:99px; padding:.48cqw; gap:.2cqw }
+  .system-segments button { flex:1; border:0; min-width:0; min-height:7.5cqw; color:var(--ink); background:none; border-radius:99px; padding:1.1cqw .7cqw; font-size:3.28cqw!important; font-weight:600!important }
+  .system-segments button[aria-pressed=true] { background:#fff; box-shadow:0 1px 2px #00000014 }
+  .value-input { display:flex; align-items:center; gap:2cqw; font-size:4.2cqw }
+  .value-input input { min-width:0; width:100%; background:none; color:var(--ink); border:0; padding:1cqw 0; min-height:8.5cqw; font-size:4.2cqw }
+  .value-input input::placeholder { color:#82796e }
+  .value-input input:focus-visible { outline:2px solid #946341; outline-offset:1px; border-radius:1cqw }
+  .value-input span { color:var(--muted); font-size:3.9cqw }
+  .sheet-hint { padding:0 4.8cqw; font-size:3.5cqw; color:var(--muted) }
+  .sheet-error { color:var(--error); font-weight:570 }
+  .pin-option { display:flex; width:100%; justify-content:space-between; align-items:center; min-height:11cqw }
+  .pin-option + .pin-option { border-top:1px solid #e9e5de }
+  .pin-option input { accent-color:#a86b40; width:5cqw; height:5cqw }
+  .screen-reader-text { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  @media(prefers-reduced-motion:no-preference) { .native-sheet[open] { animation:slide-in .22s ease-out } @keyframes slide-in { from { transform:translateY(12%) } } }
+</style>
+</head>
+<body>
+<section id="dune-native-review" lang="ko" aria-label="DUNE 실제 화면 기반 빠른 기록 시안">
+  <div class="native-controls">
+    <label>화면
+      <select data-ref="screen-select">
+        <option value="today">Today · 오늘</option>
+        <option value="past">Today · 지난 날짜</option>
+        <option value="life">Life · 고정 편집</option>
+        <option value="empty">고정한 항목 없음</option>
+        <option value="error">저장 실패 예시</option>
+      </select>
+    </label>
+    <button class="mode-switch" type="button" data-ref="mode-switch">현행 보기</button>
+  </div>
+  <div class="native-phone" data-ref="phone" data-screen="today">
+    <img class="native-shot" data-ref="baseline" alt="">
+    <div data-ref="change"></div>
+    <div class="native-dim" data-ref="dimmer" hidden></div>
+    <dialog class="native-sheet" data-ref="sheet" aria-labelledby="dune-native-sheet-title"></dialog>
+  </div>
+  <p class="native-note" data-ref="source"></p>
+  <p class="screen-reader-text" data-ref="announcement" role="status"></p>
+</section>
+<script>
+(() => {
+  const captures = {
+    today: '../phone-design-map/actual/local-time-2026-10-31/images/iphone-t03-local-midnight-insights.png',
+    past: '../phone-design-map/actual/today-energy-bank-2026-12-13/iphone-18-pro/t21-today-past-preview.png',
+    life: '../phone-design-map/actual/life-journal-2026-12-05/L01-iphone-pinned.png',
+    sheet: '../phone-design-map/actual/life-journal-2026-12-05/L01-iphone-water-edit.png'
+  };
+  const icons = {
+    read: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAMKADAAQAAAABAAAAMAAAAAD4/042AAAD70lEQVRoBe1YXWhUVxCeOXeTjS5xRVvElIgJTX/MJjWkaW1FiGgrrfRFmidpMCK+CGqFKkKh970P/pVCi9SUPggqvihEkEhqCyUU20SjoV2NFhJXxUhsND+7997xu4sb2d1716uBi+AZGM49Z+Z8M/PN2UCGSItmQDOgGdAMvMwMcJDiD3Y0vSqUqXNIquA/X4TKFVGGmP8nZafEoOSXPw6mgmC5Pvu3JBaxI3U2cZVyJO4QlWXxSMZYcUoUJ3ceHrgdBK9kAfs2N9QyyWpxpImY3gBgtgCs5dAM9D4UiXOSWP4ybO7e/vPANZx5yqEtjTWWba9hkWZHcR0JLUYC8+FcBk1Dx4AFPEmy0N9MTs+OzsGkJ9jjQ88CftjaXDaRnlhPSm1AkFb4VpcCydqEUsLSLSJHd3UOdgFYcnfwwQc2JdbCvhFna6Gv5Wwl1pvA6AFxJ8fG6ZR5/LJbYJEYhSfH2tqMe8atdjyP3bCtg8YLfTz3TJVM3Ait621alDrTd+ffnF98c+JjITGR0Gc4m5c7f8paCXsDal8WjbK1oaW6//SFFF5bvuDp5ctw7MpHCPY1TpfnWwLumN7D/W8OtNcvcW/s2/r2YjwZN/kPAyIUuEkC9/dOWlOfFBiy26ICFNNuZqrxcn6Gs3ct5SSy/mnjTawfPMNdL9clJLzXNKk430JvvNeVhWfPs2dS2afCSoI+mZJh0NWWBaOvuz/2PCmqCFb3L8yLKEZ0Ol70m/Uq4EVM3jcnXYAvNSEZdAdCIto3jO6ALzUhGXQHQiLaN4zugC81IRl0B0Ii2jeM7oAvNSEZdAdCIto3jO6ALzUhGWbTgZnB1SxznRVOJGDwNCZklzBkGiJHRoTpAWY1Fimeg+gLgFGLUeA7WF8JgHcPPn2Yr15nRXeBNynMETAZw+QBEzuuwQypAbgVAbDIqwAbF3P//dsAO48A5zEfvUDiDKWjc4anqiofmmaPZW5aWjHPiS80IlYNAi5HAquQwHrcj3kEn0DSXQpYGAj3GVw2ZN2Pje46/sekabZGKm6Ox6LOdBUGkrUoqhk4wJJW4ORylFR6tGgylzPOxEMivUi6BQcjGC+eIrZPGHMzvdsPXZ2ecXr8YXbemMr6ub5Evx/sqD9ni1zBvTWs1H+um4gzTKR+A+6vWI/tOHJpAPjYPhGXDOzcQbGrg2Zb/dn4XOlG1z+HuuNId8rXv+xhS4boBj6fCLDyZX9H/TpHuBnT5hHbMrq++uXinXyP0rtvv2iMRSL2+2m2/tzz0z/j7r5cWSsiMe7d9v3lB6Vv51u/a39rYUZFPkW11ZgYXtx5ZOB0vofeaQY0A5oBzcDLzsAjl3Q4JBijp4QAAAAASUVORK5CYII=', stretch: 'data:image/png;base64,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', stairs: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAMKADAAQAAAABAAAAMAAAAAD4/042AAAG0klEQVRoBe1Za2xURRSembu7fUBtt1BSxFCKpZQQBGKhUoNZGnlFKWJSkv7AaCKNkJaHJMIPEwvBkBiBlrUQ0UR/GI2uUkqLEaTtRhARYvsDrCItVYIW+4JSsfu6M36z262726XdvXerMfaQ2zv3zJwz3zlz5pyZhZBxGvfAuAf+0x6g/wT68vJydvZ2UxonJMXE4rpOHbT1xmreMTfAUromh1H2MqGkGKAnEiK6CGVvuyk7fLbiWIdeQxS9CkaSL9j+9DRG2C5C6YsYF+cbSyfgncuIcGUvzbjUdr7NPZKO0frYaAP09FOPskQQmg8dofMkEkHy3Y74BXr0S9lQxXr1BckLJsxgyGcYIXbNlNLUYR1RMsbUAMrpbeCRzzAS4DPGwvYNGzwCY0wNEAb1G0rEecyPBBREA9jU55nxXnMQV8PHmG7i9gs/9Wcsym4F2ERKaDbwmWQWEoJWeZhyuPFAne50OuZpVDpV1gF758UpBlOcWbhJZ31VdY8GZ4cV0WyA5XlLvJKcNE9wJRdhkoZ0MEkIgU1JU6E0FTE+EW+PEOQGpeQ0pbz2TGXtjbAodDC1GkCXbV27CcKvIR1OiWh+Si4jdPZO7jB+ZrPZ1IhkIhikaROveGldGhNkbsTgJRBB5mGldveku9dHgCviIZoMcBk8MkT8OVx68xeEih0VtwHtkcIkBxv6hYIta2VxiwlpMkAxGMxUDBWom0Cyu9Fas4z33XkK7Q9HRiYK0L9heWnhg6HjlmwvSniypCi5qLwI2Soy0mQA59ws6JABvYIKb1ZRJpinEyoyRplapu71XGHFfqCWbc/MKChbuzNBdTXxeNet7l73vqVlRWmj6PF2GyIZFDqGCQEDGI4IAv9ID1HxgLjCs6hgWZIfStjwHeDKjnQ8qULwDT297qSCrYVTCBfrEFqS7yXon2tSPNBDugZZ931pMkAweB9GeLUK0qMYFF9BEiQLKyAnDiUnkFch7L7Cyr2KzhVIt/Nhz3wCRhBR0gmW3WlSrwTx7/OhyQBMjnO9PNuDKOl2qobulduLUt2qS4IPd3i7jlrQWn+o5tyyssKPcYjLwbjpUjyA5Ob/hHLyXr215ge0hy9jwGB/U5MB8Fk7tLdDiRmp8cpZq63LUlqYqyh0JrJROGoVlF9Dh3B71Oo4kyEH47bg24inBTreFQr/tOFg3a/hhEfiaTJgqXmhDVdEu4samJLS641ThZHJ8NmkcJPhTnAtXvW0yr5zR07etuxY8wZzKWdQnd3UEdd05qitL5xcJDxNBuBsI0+XvwdNwJQ+ovI+hFQoOSkVbrdDnix8ZN9f243Waf+3nnfMTqO5q+Z1/un0JOHUuRCAkgJASSctFoo6NzNvTnv7xR+jDpMAXcOaMTEAeXyB4x6fNqCYvjASTxNCZircLTepv84oWBlZhVfMzJvNsvMfudp2oWVgGBoNjJgYkJk3uxiAXzcInuQWpjqjU/kIm/IaUmom0tRQfge+FHwXcKHOz8zL+bn926s3NWAOEtFtgKyYBqI+C62rYcQTCuOLuCKuNlqP12Tmz6ol8lpJaRb6kwdnlnPOwrNy5mNzaM7izO9bL7Y6B/uifvmXOGpBv4CsmMicEqAkBQVuIqFc/nRCZFpssJ7YiwIG48RRsO5I/iA9hPtDqYsa1/kZWt66DeCCw5t/V19U0WbhcTcFgkFharnjSC9F3x7wA29jKIbeohg4PKq2LgMeLSkxYraHASJDzooQ6mCcNNsPf34rEMXqstVxKQmdz6HKbgbfXyvcEKhTFXEqcGy0bZniNFOKsSsTFVWGj3cvIZSaKeNB3pfHYwd1bkYIbQNg/+3tD8i8o6jizYbKE79pBgBBzQbIOzFnfBW8bhkE4MG7We3rvzz4TeRPi1x17UBt2Igq7Ts7yQJISQUbMB35UkcF9s+hyQAJniYll+CAthOK/BeTFrS/s79vd0jlj79SmEQcdBOa8omXPBjRigP4vsmpcR/YKm0uL0/nn6gNkLcm6nFtDAHfj1R5glPS6MeT6ODpHqLMwAr5wBN6iTK6p6Gy+qTXFP9Ane+oDJDg4wGeUbIL8T51cO5+7AMrU2mFvap6KE2mdCRc753qrENVxi2NtBGqWusraoP2h07sXnE4KDKS4BNVZwlyzc4A8HcB/i2TwbQ/lv9pERki36iIVsAb8/C8oHQXxPxHg7sIm0MmxXjw3wIvTYjIAOWBBywYWwzP+8BTgvM7tbpc7gMNR47r/oVZAtFKkRUyxuRG9G1GgIchlRK8vJxonThWchGtgEl1NjipyYzT5XKca04548mxrytP9scKxLiecQ+Me+B/7IG/ANpHPtxMjWqSAAAAAElFTkSuQmCC'
+  };
+  const root = document.getElementById('dune-native-review');
+  const element = name => root.querySelector('[data-ref="' + name + '"]');
+  const phone = element('phone');
+  const sheet = element('sheet');
+  const visual = element('change');
+  const chooser = element('screen-select');
+  const pastDay = '2026-12-12';
+  const today = '2026-12-17';
+  const habits = [
+    {id:'read',name:'독서',unit:'분',max:1440},
+    {id:'stretch',name:'스트레칭'},
+    {id:'stairs',name:'계단 오르기',unit:'회',max:999}
+  ];
+  const records = new Map([[pastDay + '/read',20],[pastDay + '/stairs',2]]);
+  const results = new Map();
+  const getHabit = id => habits.find(habit => habit.id === id);
+  const textDate = date => new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',timeZone:'UTC'}).format(new Date(date+'T12:00:00Z'));
+  const formatted = value => new Intl.NumberFormat('ko-KR',{maximumFractionDigits:2}).format(value);
+  const record = (day,habit) => records.get(day+'/'+habit.id) ?? null;
+  const display = (habit,value) => value === null ? '미기록' : habit.unit ? formatted(value)+habit.unit : value === 'done' ? '완료' : '안 함';
+  let screen = 'today';
+  let lastTodayScreen = 'today';
+  let lifeDay = today;
+  const initialPins = ['read','stretch'];
+  let pins = new Set(initialPins);
+  let proposal = true;
+  let failure = false;
+  let dialog;
+  let opener;
+
+  function icon(habit) {
+    const mark = icons[habit.id];
+    return mark.startsWith('data:') ? '<img class="native-icon" alt="" src="'+mark+'">' : '<span class="native-icon" aria-hidden="true">'+mark+'</span>';
+  }
+
+  const selectedDay = () => screen === 'past' ? pastDay : screen === 'life' ? lifeDay : today;
+
+  function dateOptions(day) {
+    return [today,pastDay].map(date =>
+      `<option value="${date}" ${day===date?'selected':''}>${textDate(date)}</option>`
+    ).join('');
+  }
+
+  function action(habit, life = false) {
+    const value = display(habit,record(selectedDay(),habit));
+    return `<button class="${life ? 'life-row' : 'native-capsule'}" data-open="${habit.id}" aria-label="${textDate(selectedDay())}, ${habit.name}, ${value}">
+      ${icon(habit)}<span class="name">${habit.name}</span>${life ? `<small>${value}　›</small>` : ''}
+    </button>`;
+  }
+
+  function receipt() {
+    const result = results.get(screen);
+    if (!result) return '';
+    const {day,habit,value} = result;
+    const text = value === null ? 'Life 빠른 기록에서 지웠어요.' : 'Life 빠른 기록에 저장했어요.';
+    return `${screen === 'today' ? `<div class="today-receipt-photo" aria-hidden="true"><img class="native-shot" alt="" src="${captures.today}"></div><div class="receipt-mask today"></div>` : ''}
+      <div class="native-receipt ${screen}" aria-label="기록 결과">
+        <div>${textDate(day)} · ${habit.name} ${display(habit,value)}<small>${text}</small></div>
+        <button type="button" data-open="receipt">기록 열기</button>
+      </div>`;
+  }
+
+  function render() {
+    const native = element('baseline');
+    const image = captures[screen];
+    if (native.getAttribute('src') !== image) native.src = image;
+    native.alt = screen === 'life' ? 'Life 상단과 기존 빠른 기록 영역의 실제 앱 캡처' :
+      screen === 'past' ? '과거 날짜의 Today 실제 앱 캡처' : 'Today 하단의 체중 기록과 수면 빠른 행동이 보이는 실제 앱 캡처';
+    phone.dataset.screen = screen;
+    const pinned = habits.filter(habit => pins.has(habit.id));
+    const pinSetup = '<button class="native-capsule" type="button" data-open="setup">＋ 습관 고정</button>';
+    const quick = pinned.length ? pinned.map(habit => action(habit)).join('') : pinSetup;
+    if (!proposal) {
+      visual.innerHTML = '';
+    } else if (screen === 'life') {
+      const hasReceipt = results.has('life');
+      const rowsAdded = (Math.max(1,pinned.length)-1)*6.4;
+      const shift = rowsAdded + (hasReceipt ? 9 : 0);
+      const position = `--life-cut:${10.1+shift}%;--life-shift:${shift}%;--life-fill:${8+shift}%;--life-receipt-top:${62.4+rowsAdded}%`;
+      visual.innerHTML = `<div style="${position}">
+        <div class="life-fill"></div><div class="life-content" aria-hidden="true"><img class="native-shot" src="${image}" alt=""></div>
+        <div class="life-title"><h2>빠른 기록</h2><button type="button" data-open="pins">고정 편집</button></div>
+        <label class="life-date">날짜<select data-life-day>${dateOptions(lifeDay)}</select></label>
+        <div class="life-rows"><div>${pinned.length ? pinned.map(habit => action(habit,true)).join('') : '<p class="life-empty">자주 기록하는 습관을 고정해 보세요.</p>'}</div></div>${receipt()}</div>`;
+    } else if (screen === 'past') {
+      const shift = results.has('past') ? 14.55 : 6.8;
+      visual.innerHTML = `<div style="--past-cut:${10+shift}%;--past-shift:${shift}%;--past-fill:${3+shift}%">
+        <div class="past-fill"></div><div class="past-content" aria-hidden="true"><img class="native-shot" src="${image}" alt=""></div>
+        <section class="past-actions" aria-label="선택일 빠른 기록">
+          <div class="past-label">빠른 기록</div><div class="native-rows past">${quick}</div>
+        </section>${receipt()}</div>`;
+    } else {
+      visual.innerHTML = `<div class="native-rows today" aria-label="Today의 고정 습관">${quick}</div>${receipt()}`;
+    }
+    if (proposal) visual.insertAdjacentHTML('beforeend',
+      '<button class="native-hotspot today-tab" data-tab="today" type="button" aria-label="Today 탭"></button>'+
+      '<button class="native-hotspot life-tab" data-tab="life" type="button" aria-label="Life 탭"></button>'+
+      (screen === 'past' ? '<button class="native-hotspot return-today" data-tab="today-current" type="button" aria-label="오늘로"></button>' : ''));
+    element('mode-switch').textContent = proposal ? '현행 보기' : '시안 보기';
+    const note = {
+      today:'체중 기록·수면이 보이는 실제 캡처 · 2026-10-31',
+      past:'과거 Today 실제 캡처 · 2026-12-13',
+      life:'Life 실제 캡처 · 2026-12-05'
+    }[screen];
+    element('source').textContent = proposal ? '실제 앱 화면 위에 변경안을 합성했습니다. ' + note + '.' : note + '.';
+  }
+
+  function segmented(kind,options,choice) {
+    return `<div class="system-segments" role="group" aria-label="${kind === 'mode' ? '양 입력 방식' : '기록 상태'}">
+      ${options.map(([value,label]) => `<button type="button" data-kind="${kind}" data-value="${value}" aria-pressed="${value===choice}">${label}</button>`).join('')}
+    </div>`;
+  }
+
+  function drawDialog() {
+    const pinsOnly = dialog.type === 'pins';
+    const full = pinsOnly || Boolean(dialog.habit.unit);
+    sheet.classList.toggle('full',full);
+    const header = `<header class="sheet-navigation">
+      <button type="button" data-sheet="cancel">취소</button>
+      <h2 id="dune-native-sheet-title">${pinsOnly ? 'Pinned Habits' : 'Quick Record'}</h2>
+      <button type="button" data-sheet="save">저장</button></header>`;
+    if (pinsOnly) {
+      sheet.innerHTML = header + `<div class="sheet-body" style="margin-top:4cqw"><div class="system-group">
+        ${habits.map(habit => `<label class="pin-option">${habit.name}<input type="checkbox" value="${habit.id}" ${pins.has(habit.id) ? 'checked' : ''}></label>`).join('')}
+        </div></div>`;
+      return;
+    }
+    const {habit, day, status, mode, value} = dialog;
+    const options = habit.unit ? [['amount','양 기록'],['missing','미기록']] : [['done','완료'],['notDone','안 함'],['missing','미기록']];
+    const amount = habit.unit && status === 'amount' ? `<div class="form-line"><span>현재 총합</span><output>${display(habit,value)}</output></div>
+      ${segmented('mode',[['add','추가'],['total','하루 합계 수정']],mode)}
+      <label class="form-line value-input"><input aria-label="${mode === 'total' ? '하루 합계' : '추가할 양'}" placeholder="${mode === 'total' ? '하루 합계' : '추가할 양'}" inputmode="decimal" value="${dialog.amount}"><span>${habit.unit}</span></label>` : '';
+    sheet.innerHTML = header + `<div class="sheet-art" aria-hidden="true"><img src="${captures.sheet}" alt=""></div><div class="sheet-body">
+      <section class="sheet-habit">${icon(habit)}<div><h3>${habit.name}</h3><time datetime="${day}">2026년 ${textDate(day)}</time></div></section>
+      <section class="sheet-section"><h3 class="sheet-heading">기록 날짜</h3><label class="system-group form-line"><span>날짜</span>
+        <select data-sheet="date" aria-label="기록 날짜">${dateOptions(day)}</select>
+      </label></section>
+      <section class="sheet-section"><h3 class="sheet-heading">기록</h3><div class="system-group">${segmented('status',options,status)}${amount}</div>
+        <p class="sheet-hint" data-hint hidden></p><p class="sheet-hint sheet-error" data-error role="alert" hidden></p>
+      </section></div>`;
+    refreshInput();
+  }
+
+  function loadDraft(day) {
+    dialog.day = day;
+    dialog.value = record(day,dialog.habit);
+    dialog.status = dialog.habit.unit ? 'amount' : dialog.value ?? 'missing';
+    dialog.mode = 'add';
+    dialog.amount = '';
+    dialog.failed = false;
+  }
+
+  function targetValue() {
+    const {habit,status,mode,value,amount} = dialog;
+    if (status === 'missing') return null;
+    if (!habit.unit) return status;
+    if (!/^\d*\.?\d+$/.test(amount) || Number(amount) <= 0) return undefined;
+    const total = mode === 'add' ? Number((Number(value ?? 0) + Number(amount)).toPrecision(15)) : Number(amount);
+    return total <= habit.max ? total : undefined;
+  }
+
+  function refreshInput() {
+    const {habit,value,status,amount,failed,pending} = dialog;
+    const next = targetValue();
+    const hint = sheet.querySelector('[data-hint]');
+    const error = sheet.querySelector('[data-error]');
+    let message = '';
+    if (status === 'missing' && value !== null) message = '저장하면 이 날짜의 기록이 지워져요.';
+    else if (habit.unit && next !== undefined && next !== null && next !== value) message = '저장할 하루 합계 ' + display(habit,next);
+    else if (habit.unit && amount && next === undefined) message = '0보다 크고 하루 최대 ' + formatted(habit.max) + habit.unit + ' 이하인 값을 입력해 주세요.';
+    hint.hidden = !message;
+    hint.textContent = message;
+    error.hidden = !failed;
+    error.textContent = failed ? habit.name + ' 기록을 저장하지 못했어요.' : '';
+    const save = sheet.querySelector('[data-sheet=save]');
+    save.disabled = pending || next === undefined || next === value;
+    save.textContent = pending ? '저장 중' : failed ? '다시 시도' : '저장';
+    for (const field of sheet.querySelectorAll('button:not([data-sheet=save]), select, input')) field.disabled = pending;
+  }
+
+  function showDialog(type, trigger, day, habit) {
+    opener = trigger?.dataset.open;
+    dialog = {type,habit,pending:false};
+    if (type === 'record') loadDraft(day);
+    drawDialog();
+    element('dimmer').hidden = false;
+    chooser.parentElement.parentElement.inert = true;
+    visual.inert = true;
+    sheet.show();
+    sheet.querySelector('[data-sheet=cancel]').focus({preventScroll:true});
+  }
+
+  function closeDialog() {
+    if (!dialog || dialog.pending) return;
+    sheet.close();
+    dialog = null;
+    element('dimmer').hidden = true;
+    chooser.parentElement.parentElement.inert = false;
+    visual.inert = false;
+    render();
+    const button = [...visual.querySelectorAll('[data-open]')].find(item => item.dataset.open === opener);
+    (button ?? chooser).focus({preventScroll:true});
+  }
+
+  function saveDialog() {
+    if (dialog.type === 'pins') {
+      pins = new Set([...sheet.querySelectorAll('input:checked')].map(input => input.value));
+      closeDialog();
+      return;
+    }
+    if (dialog.pending) return;
+    const value = targetValue();
+    if (value === undefined || value === dialog.value) return;
+    const {habit,day} = dialog;
+    dialog.pending = true;
+    dialog.failed = false;
+    refreshInput();
+    setTimeout(() => {
+      dialog.pending = false;
+      if (failure) {
+        failure = false;
+        dialog.failed = true;
+        refreshInput();
+        sheet.querySelector('[data-sheet=save]').focus({preventScroll:true});
+        return;
+      }
+      const key = day+'/'+habit.id;
+      if (value === null) records.delete(key);
+      else records.set(key,value);
+      results.set(screen,{day,habit,value});
+      closeDialog();
+      element('announcement').textContent = visual.querySelector('.native-receipt').innerText;
+    },320);
+  }
+
+  visual.addEventListener('click', event => {
+    const tab = event.target.closest('[data-tab]');
+    if (tab) {
+      if (tab.dataset.tab === 'today-current') lastTodayScreen = 'today';
+      screen = tab.dataset.tab === 'life' ? 'life' : lastTodayScreen;
+      chooser.value = screen;
+      render();
+      visual.querySelector('[data-tab='+(screen==='life'?'life':'today')+']')?.focus({preventScroll:true});
+      return;
+    }
+    const trigger = event.target.closest('button[data-open]');
+    if (!trigger || dialog) return;
+    const selected = trigger.dataset.open;
+    if (selected === 'setup') {
+      screen = 'life';
+      render();
+      showDialog('pins',visual.querySelector('[data-open=pins]'));
+    } else if (selected === 'pins') {
+      showDialog('pins',trigger);
+    } else if (selected === 'receipt') {
+      const {day,habit} = results.get(screen);
+      showDialog('record',trigger,day,habit);
+    } else {
+      showDialog('record',trigger,selectedDay(),getHabit(selected));
+    }
+  });
+  visual.addEventListener('change', event => {
+    if (!event.target.hasAttribute('data-life-day')) return;
+    lifeDay = event.target.value;
+    results.delete('life');
+    render();
+    visual.querySelector('[data-life-day]').focus({preventScroll:true});
+  });
+  sheet.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button || !dialog) return;
+    if (button.dataset.sheet === 'cancel') return closeDialog();
+    if (button.dataset.sheet === 'save') return saveDialog();
+    if (button.dataset.kind === 'status') dialog.status = button.dataset.value;
+    if (button.dataset.kind === 'mode') {
+      dialog.mode = button.dataset.value;
+      dialog.amount = dialog.mode === 'total' && dialog.value !== null ? String(dialog.value) : '';
+    }
+    if (button.dataset.kind) {
+      dialog.failed = false;
+      drawDialog();
+      sheet.querySelector('[data-kind='+button.dataset.kind+'][aria-pressed=true]')?.focus({preventScroll:true});
+    }
+  });
+  sheet.addEventListener('change', event => {
+    if (event.target.dataset.sheet !== 'date') return;
+    loadDraft(event.target.value);
+    drawDialog();
+    sheet.querySelector('[data-sheet=date]')?.focus({preventScroll:true});
+  });
+  sheet.addEventListener('input', event => {
+    if (!event.target.closest('.value-input')) return;
+    dialog.amount = event.target.value.trim();
+    dialog.failed = false;
+    refreshInput();
+  });
+  sheet.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeDialog();
+    if (event.key === 'Enter' && !event.isComposing && event.target.closest('.value-input')) sheet.querySelector('[data-sheet=save]').click();
+  });
+  chooser.addEventListener('change', () => {
+    const scenario = chooser.value;
+    screen = scenario === 'past' || scenario === 'error' ? 'past' : scenario === 'life' ? 'life' : 'today';
+    if (screen !== 'life') lastTodayScreen = screen;
+    failure = scenario === 'error';
+    if (scenario === 'empty') {
+      pins.clear();
+      results.delete('today');
+    } else if (!pins.size && chooser.selectedOptions[0].value !== 'life') {
+      pins = new Set(initialPins);
+    }
+    proposal = true;
+    render();
+  });
+  element('mode-switch').addEventListener('click', () => { proposal = !proposal; render(); });
+  render();
+})();
+</script>
+</body>
+</html>

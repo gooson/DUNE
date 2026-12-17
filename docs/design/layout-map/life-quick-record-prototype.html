@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUNE · Life 빠른 기록 시안</title>
+<style>
+  :root {color-scheme:light; --canvas:#f5f1e9; --paper:#fffcf6; --app:#f8f0e1; --card:#fffbf1; --raised:#f1e6d4; --ink:#271d16; --sub:#685749; --line:#d9cbb8; --accent:#794021; --accent-bg:#efdbc1; --good:#325e42; --error:#982f36; --on-accent:#fffaf3; --hero:#3b2d22; --gold:#f0c787; --ridge:#b46946; --sand:#e3ac67; --size:1rem}
+  :root[data-theme="dark"] {color-scheme:dark; --canvas:#161412; --paper:#211d19; --app:#221c17; --card:#302720; --raised:#3b3027; --ink:#fff2e4; --sub:#cdb9a5; --line:#59493a; --accent:#ffd0a1; --accent-bg:#513924; --good:#b5dfb5; --error:#ffb3b1; --on-accent:#2c1910; --hero:#33261c; --gold:#f0c787; --ridge:#905539; --sand:#ac7649}
+  * {box-sizing:border-box}
+  body {margin:0; background:var(--canvas); color:var(--ink); font:1rem/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; overflow-wrap:anywhere}
+  button,input,select {font:inherit; color:inherit}
+  button,select {cursor:pointer}
+  button {border:0;background:none}
+  button:disabled {cursor:default; opacity:.56}
+  button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible {outline:2px solid var(--accent); outline-offset:3px}
+  a {color:var(--accent);text-underline-offset:.18em}
+  h1,h2,h3,p {margin:0}
+  h1,h2,h3 {line-height:1.2;letter-spacing:-.035em}
+  .page {max-width:1150px;margin:auto;padding:32px 24px 64px}
+  .page-header {display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+  .brand {color:var(--accent);font-weight:750;letter-spacing:.14em;font-size:.78rem}
+  h1 {font-size:clamp(1.9rem,5vw,3rem);margin:.22em 0}
+  .intro,.hint,.date-note,figcaption {color:var(--sub)}
+  .intro {max-width:44rem}
+  .stage {display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,300px);gap:28px;align-items:start}
+  .device {max-width:402px;width:100%;margin-inline:auto;position:relative;border:1px solid var(--line);border-radius:29px;background:var(--app);box-shadow:0 20px 58px #21130820;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:min(740px,85svh);min-height:530px;font-size:var(--size)}
+  .device[data-wide] {max-width:760px}
+  .device[data-large] {--size:1.33rem}
+  .app-header {grid-row:1;background:var(--app);display:flex;align-items:center;padding:6px 16px;gap:8px;z-index:1;border-bottom:1px solid var(--line)}
+  .app-scroll {grid-row:2;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+  .screen {position:relative;isolation:isolate;max-width:680px;margin-inline:auto;padding:30px 16px 24px;display:grid;gap:18px}
+  .screen::before,.dialog-body::before {content:"";position:absolute;inset:0 0 auto;height:140px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 92% -60%,var(--sand),transparent 72%),linear-gradient(170deg,color-mix(in srgb,var(--sand) 23%,transparent),transparent 72%)}
+  .ridge {position:absolute;inset:0 0 auto;height:82px;overflow:hidden;pointer-events:none;z-index:-1}
+  .ridge::before,.ridge::after {content:"";position:absolute;right:-12%;width:98%;height:77%;bottom:3%;border-radius:75% 100% 0 0;transform:rotate(-10deg);background:linear-gradient(155deg,transparent 35%,color-mix(in srgb,var(--ridge) 56%,transparent) 70%,var(--sand));mask-image:linear-gradient(0deg,transparent 4%,black 48%)}
+  .ridge::after {right:-26%;height:88%;transform:rotate(-17deg);opacity:.65;background:linear-gradient(155deg,transparent 25%,var(--sand) 75%,var(--ridge))}
+  .screen-heading {font-size:2.1em;margin-bottom:-9px}
+  .card {background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+  .hero {display:flex;gap:16px;align-items:center;background:radial-gradient(ellipse at 105% 0,#876647 0%,transparent 72%),var(--hero);color:#fff1dd;border:0}
+  .hero strong {font-size:1.38em;line-height:1.12}
+  .hero p {font-size:.83em;color:#f1d5b3}
+  .ring {display:grid;place-items:center;flex:none;width:67px;aspect-ratio:1;border-radius:50%;border:5px solid #8a7057;border-top-color:var(--gold);border-right-color:var(--gold);font-size:1.15em;font-weight:750;font-variant-numeric:tabular-nums}
+  .section-header {display:flex;gap:8px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .section-header h3,.context h3 {font-size:1.02em}
+  .quick {display:grid;gap:8px;min-width:0}
+  .chips {display:flex;flex-wrap:wrap;gap:6px}
+  .chip,.plain,.utility,.tabs button,.sheet-head button {min-height:44px;min-width:44px;padding:6px 12px;border-radius:12px;font-weight:650}
+  .chip {display:inline-flex;align-items:center;gap:7px;max-width:100%;text-align:left;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:.86em}
+  .chip.action {color:var(--accent);background:var(--accent-bg);border-color:transparent}
+  .chip.static {opacity:.88}
+  .glyph {display:inline-grid;place-items:center;border-radius:8px;background:var(--accent-bg);color:var(--accent);width:32px;height:32px;flex:none;font-size:1.06em}
+  .chip .glyph {background:none;width:auto;height:auto}
+  .habit-check .glyph {color:var(--good)}
+  .plain {color:var(--accent);padding-inline:8px}
+  .utility {border:1px solid var(--line);background:var(--paper)}
+  .tabs {grid-row:3;background:var(--card);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-around;padding:6px 9px;gap:4px}
+  .tabs > * {flex:1;text-align:center;min-width:65px;color:var(--sub);font-size:.73em}
+  .tabs span {align-self:center}
+  .tabs b {display:block;font-size:1.3em;line-height:1.15}
+  .tabs button[aria-current] {background:var(--accent-bg);color:var(--accent)}
+  .rowlist {padding:0 12px}
+  .habit-row {display:flex;gap:10px;align-items:center;min-height:54px;text-align:left;width:100%;padding:8px 0}
+  .habit-row+.habit-row {border-top:1px solid var(--line)}
+  .habit-row strong {flex:1}
+  .habit-row .value {color:var(--sub);font-size:.84em;text-align:right}
+  .past {display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+  .context p {color:var(--sub);font-size:.85em;margin-top:4px}
+  .receipt {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--good);border-radius:12px;padding:10px 10px 10px 12px}
+  [data-large] .receipt {grid-template-columns:1fr}
+  .receipt small {display:block;color:var(--sub);font-size:.78em}
+  .rail {display:grid;gap:16px}
+  .rail-box {background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:16px;display:grid;gap:10px}
+  .rail-box h2,.evidence h2 {font-size:1.15rem}
+  .rail .hint {font-size:.88rem}
+  .checks {display:grid;gap:5px}
+  .checks label,.pin-row {min-height:44px;display:flex;gap:10px;align-items:center}
+  input[type=checkbox],input[type=radio] {width:1.1em;height:1.1em;margin:0;flex:none;accent-color:var(--accent)}
+  .scenarios {display:flex;gap:7px;flex-wrap:wrap}
+  .scenarios .utility {font-size:.86rem}
+  .evidence {margin-top:32px;border-top:1px solid var(--line);padding-top:18px}
+  .evidence summary {cursor:pointer;color:var(--accent);font-weight:700;padding:8px 0;min-height:44px}
+  .evidence-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(176px,100%),1fr));gap:16px}
+  figure {margin:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px}
+  figure img {display:block;width:100%;max-height:320px;object-fit:contain;object-position:top;margin-bottom:8px}
+  figcaption {font-size:.88rem}
+  dialog {position:fixed;inset:auto;margin:0;border:1px solid var(--line);padding:0;max-width:none;width:var(--dialog-width,380px);left:var(--dialog-left,16px);bottom:var(--dialog-bottom,16px);max-height:var(--dialog-height,80svh);border-radius:23px;background:var(--app);color:var(--ink);box-shadow:0 8px 50px #12090055;font-size:var(--size);overflow:auto;overscroll-behavior:contain}
+  dialog::backdrop {background:#150e0ab0}
+  .sheet-head {position:sticky;top:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px;padding:5px 9px;background:var(--app);border-bottom:1px solid var(--line);z-index:1}
+  .sheet-head h2 {font-size:.93em;text-align:center}
+  .sheet-head button {color:var(--accent);font-size:.86em;padding-inline:8px}
+  .sheet-head [type=submit] {background:var(--accent-bg)}
+  .dialog-body {position:relative;isolation:isolate;display:grid;gap:14px;padding:14px 16px 18px}
+  .subject {display:flex;align-items:center;gap:12px}
+  .subject h3 {font-size:1.16em}
+  .subject p {font-size:.86em;color:var(--sub)}
+  fieldset {min-width:0;border:0;padding:0;margin:0}
+  legend {font-weight:700;margin-bottom:5px;font-size:.9em}
+  .field-label,.current {display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  select,input[type=text] {background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 9px;min-height:44px;max-width:100%}
+  .choices {display:flex;flex-wrap:wrap;gap:4px}
+  .choices label {display:flex;align-items:center;gap:6px;min-height:44px;padding:6px 10px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:.87em}
+  .choices label:has(input:checked) {background:var(--accent-bg);border-color:var(--accent);color:var(--accent);font-weight:700}
+  .amounts {display:grid;gap:8px}
+  .amount-input {display:grid;gap:4px;font-size:.90em}
+  .dialog-body .hint {font-size:.84em}
+  .alert {color:var(--error);font-size:.9em}
+  .pin-row+.pin-row {border-top:1px solid var(--line)}
+  .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;border:0;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+  [hidden] {display:none!important}
+  @media(max-width:740px) {
+    .page {padding:20px 12px 40px}
+    .stage {grid-template-columns:minmax(0,1fr);gap:20px}
+    .device {height: min(720px,86svh)}
+    .page-header {margin-bottom:15px}
+  }
+  @media(max-width:390px) {
+    .receipt {grid-template-columns:1fr}
+    .screen {padding-inline:12px}
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="page-header">
+    <div>
+      <p class="brand">DUNE · 디자인 시안</p>
+      <h1>Life 빠른 기록</h1>
+      <p class="intro">Life에 고정한 습관을 Today에서 선택한 날짜에 기록합니다.</p>
+    </div>
+    <a href="#controls">시안 조작</a>
+  </header>
+  <div class="stage">
+    <section class="device" id="device" aria-label="DUNE 시안 · 합성 예시">
+      <header class="app-header" id="app-header"></header>
+      <div class="app-scroll" id="app-scroll"><div class="screen" id="screen"></div></div>
+      <nav class="tabs" id="tabs" aria-label="DUNE 탭"></nav>
+    </section>
+    <aside class="rail" id="controls" aria-label="합성 예시 조작">
+      <section class="rail-box">
+        <h2>합성 예시 조작</h2>
+        <p class="hint">기록은 이 페이지에서만 바뀝니다. 아래 버튼으로 다시 시작할 수 있어요.</p>
+        <div class="scenarios"><button class="utility" id="example-today">오늘 예시</button><button class="utility" id="example-past">어제 기록 수정</button><button class="utility" id="example-empty">고정 없이 시작</button></div>
+        <div class="checks">
+          <label><input id="dark" type="checkbox">다크 모드</label>
+          <label><input id="large" type="checkbox">큰 글씨</label>
+          <label><input id="wide" type="checkbox">넓은 화면</label>
+          <label><input id="fail-next" type="checkbox">다음 저장 한 번 실패</label>
+        </div>
+      </section>
+      <section class="rail-box">
+        <h2>확인 경로</h2>
+        <p class="hint">‘어제 기록 수정’을 선택한 뒤 ‘독서’의 하루 합계를 바꿔 보세요. 저장 뒤 ‘기록 열기’로 같은 날짜와 값을 확인할 수 있어요.</p>
+        <p class="hint">‘고정 없이 시작’에서는 ‘습관 고정’을 눌러 Life의 고정 편집을 엽니다.</p>
+        <a href="life-quick-record-t03-l01.md">레이아웃과 상태 계약</a>
+      </section>
+    </aside>
+  </div>
+  <details class="evidence" open>
+    <summary>변경 전 · 저장소의 실제 앱 캡처</summary>
+    <div class="evidence-grid">
+      <figure>
+        <a href="../phone-design-map/actual/today-insight-2026-12-16/iphone/t03-today-insight-evening-activity.png"><img loading="lazy" src="../phone-design-map/actual/today-insight-2026-12-16/iphone/t03-today-insight-evening-activity.png" alt="Today의 오늘 인사이트와 하루 타임라인 실제 앱 화면"></a>
+        <figcaption>T03 Today · 12월 16일. 빠른 행동은 하단의 체중 기록과 수면입니다. <a href="../phone-design-map/actual/today-timeline-2026-12-06/iphone/T03-Today-timeline-preview.txt">기존 행 접근성 트리</a></figcaption>
+      </figure>
+      <figure>
+        <a href="../phone-design-map/actual/life-journal-2026-12-05/L01-iphone-pinned.png"><img loading="lazy" src="../phone-design-map/actual/life-journal-2026-12-05/L01-iphone-pinned.png" alt="Life 빠른 기록에서 날짜와 고정한 독서 행이 보이는 실제 앱 화면"></a>
+        <figcaption>L01 Life · 날짜를 고르고 고정한 습관을 엽니다.</figcaption>
+      </figure>
+      <figure>
+        <a href="../phone-design-map/actual/life-journal-2026-12-05/L01-iphone-check-edit.png"><img loading="lazy" src="../phone-design-map/actual/life-journal-2026-12-05/L01-iphone-check-edit.png" alt="Life 빠른 기록 시트에서 날짜와 완료, 안 함, 미기록 선택지가 보이는 실제 앱 화면"></a>
+        <figcaption>L01 빠른 기록 시트 · 습관, 날짜, 값, 저장 순으로 확인합니다.</figcaption>
+      </figure>
+    </div>
+  </details>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
+<script>
+  const $ = id => document.getElementById(id);
+  const today = '2026-12-17';
+  const yesterday = '2026-12-16';
+  const earlier = '2026-12-14';
+  const days = [today, yesterday, earlier];
+  const habits = [
+    {id:'stretch',name:'스트레칭',kind:'check',glyph:'✓',start:earlier},
+    {id:'stairs',name:'계단 오르기',kind:'count',glyph:'↗',unit:'회',max:999,start:yesterday},
+    {id:'read',name:'독서',kind:'duration',glyph:'◫',unit:'분',max:1440,start:earlier}
+  ];
+  const dayFormat = new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',timeZone:'UTC'});
+  const fullFormat = new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'});
+  const amountFormat = new Intl.NumberFormat('ko-KR',{maximumFractionDigits:2});
+  const labelDate = (day, full = false) => (full ? fullFormat : dayFormat).format(new Date(day + 'T12:00:00Z'));
+  const displayDay = day => day === today ? '오늘 · ' + labelDate(day) : labelDate(day);
+  const key = (day, id) => day + '/' + id;
+  const getHabit = id => habits.find(habit => habit.id === id);
+  const device = $('device');
+  const scroll = $('app-scroll');
+  const dialog = $('dialog');
+  let state;
+  let modal;
+  let returnFocusID;
+
+  function reset(day, empty = false, focus = true) {
+    $('fail-next').checked = false;
+    state = {
+      tab:'today', todayDay:day, lifeDay:today,
+      scroll:{today:0,life:0}, pins:new Set(empty ? [] : habits.map(habit => habit.id)),
+      records:new Map([[key(yesterday,'read'),20],[key(yesterday,'stairs'),2],[key(yesterday,'stretch'),'notDone']]),
+      receipts:new Map()
+    };
+    renderRoot();
+    scroll.scrollTop = 0;
+    if (focus) $('screen-title').focus({preventScroll:true});
+  }
+
+  const shownDay = () => state.tab === 'today' ? state.todayDay : state.lifeDay;
+  const originKey = () => key(state.tab, shownDay());
+  const existing = (day,habit) => state.records.get(key(day,habit.id)) ?? null;
+  const findPins = () => habits.filter(habit => state.pins.has(habit.id));
+
+  function recordText(habit, value) {
+    if (value === null) return '미기록';
+    if (habit.kind === 'check') return value === 'done' ? '완료' : '안 함';
+    return amountFormat.format(value) + habit.unit;
+  }
+
+  function glyph(habit) {
+    return '<span class="glyph" aria-hidden="true">' + habit.glyph + '</span>';
+  }
+
+  function receiptHTML() {
+    const receipt = state.receipts.get(originKey());
+    if (!receipt) return '';
+    const {habit, day, value} = receipt;
+    const message = value === null ? 'Life 빠른 기록에서 지웠어요.' : 'Life 빠른 기록에 저장했어요.';
+    return `<aside class="receipt" aria-label="기록 결과">
+      <div><strong>${labelDate(day)} · ${habit.name} ${recordText(habit,value)}</strong><small>${message}</small></div>
+      <button class="plain" id="record-open" data-action="receipt" aria-label="기록 열기 · ${labelDate(day)} ${habit.name}">기록 열기</button>
+    </aside>`;
+  }
+
+  function habitAction(habit, day, life) {
+    const before = day < habit.start;
+    const current = existing(day, habit);
+    const value = before ? '시작 전' : recordText(habit, current);
+    const action = before ? '' : current === null ? ', 기록 추가' : ', 기록 수정';
+    const name = `${labelDate(day)}, ${habit.name}, ${value}${action}`;
+    const content = life
+      ? `<strong>${habit.name}</strong><span class="value">${value}</span><span aria-hidden="true">›</span>`
+      : `<span>${habit.name}${before ? ' · 시작 전' : ''}</span>`;
+    return `<button class="${life ? 'habit-row' : 'chip action'} habit-${habit.kind}" id="habit-${habit.id}"
+      data-action="habit" data-id="${habit.id}" aria-label="${name}" ${before ? 'disabled' : ''}>${glyph(habit)}${content}</button>`;
+  }
+
+  function todayScreen(day) {
+    const current = day === today;
+    const pins = findPins();
+    return `<div class="ridge" aria-hidden="true"></div>
+      <h2 class="screen-heading" id="screen-title" tabindex="-1">Today</h2>
+      ${current
+        ? `<div class="hero card"><span class="ring" aria-hidden="true">82</span>
+             <div><strong>컨디션 82</strong><p>평소 범위</p></div></div>`
+        : `<div class="past"><strong>${labelDate(day,true)}</strong><button class="plain" data-action="return-today">오늘로</button></div>
+           <section class="card context"><h3>이날의 기록</h3><p>수면 7시간 12분</p></section>`}
+      <section class="card context"><h3>하루 타임라인</h3><p>${current ? '오전 7:22 · 기상' : '오후 6:20 · 걷기 24분'}</p></section>
+      <section class="quick" aria-label="${current ? '빠른 행동' : '선택일 빠른 기록'}">
+        <div class="section-header"><h3>${current ? '빠른 행동' : '빠른 기록'}</h3>${!current ? `<span class="date-note">${labelDate(day)}</span>` : ''}</div>
+        <div class="chips">
+          ${current ? '<span class="chip static"><span class="glyph" aria-hidden="true">◉</span>체중 기록</span><span class="chip static"><span class="glyph" aria-hidden="true">☾</span>수면</span>' : ''}
+          ${pins.map(habit => habitAction(habit,day,false)).join('')}
+          ${pins.length ? '' : '<button class="chip action" id="pin-setup" data-action="pin-setup">＋ 습관 고정</button>'}
+        </div>
+        ${receiptHTML()}
+      </section>`;
+  }
+
+  function lifeScreen(day) {
+    const pins = findPins();
+    const completed = habits.filter(habit => {
+      const value = existing(today,habit);
+      return value === 'done' || (habit.kind === 'count' && value >= 3) || (habit.kind === 'duration' && value >= 20);
+    }).length;
+    return `<div class="ridge" aria-hidden="true"></div>
+      <h2 class="screen-heading" id="screen-title" tabindex="-1">Life</h2>
+      <div class="hero card"><span class="ring" aria-hidden="true">${completed}/3</span>
+        <div><strong>오늘의 습관</strong><p>${completed}개 완료 · ${3-completed}개 남음</p></div></div>
+      <section class="quick" id="life-pins" aria-labelledby="life-quick-title">
+        <div class="section-header"><h3 id="life-quick-title">빠른 기록</h3><button class="plain" id="edit-pins" data-action="pin-edit">고정 편집</button></div>
+        <div class="field-label">
+          <label for="life-day">날짜</label>
+          <select id="life-day">${dateOptions(day)}</select>
+        </div>
+        ${pins.length ? `<div class="card rowlist">${pins.map(habit => habitAction(habit,day,true)).join('')}</div>` :
+          '<p class="hint">자주 기록하는 습관을 고정해 보세요.</p>'}
+        ${receiptHTML()}
+      </section>
+      <section class="card context"><h3>자동 기록</h3><p>오후 6:20 · 걷기 24분</p></section>`;
+  }
+
+  function renderRoot() {
+    const day = shownDay();
+    const position = scroll.scrollTop;
+    $('app-header').innerHTML = state.tab === 'today'
+      ? `<button class="plain" id="choose-day" data-action="choose-day" aria-label="날짜 선택, ${displayDay(day)}"><span aria-hidden="true">▦</span> <span>${displayDay(day)}</span></button>`
+      : '';
+    $('app-header').hidden = state.tab !== 'today';
+    $('screen').innerHTML = state.tab === 'today' ? todayScreen(day) : lifeScreen(day);
+    const tab = (id, icon, label) => `<button id="tab-${id}" data-action="tab" data-id="${id}" ${state.tab === id ? 'aria-current="page"' : ''}><b aria-hidden="true">${icon}</b>${label}</button>`;
+    $('tabs').innerHTML = tab('today','◈','Today') + '<span><b aria-hidden="true">♧</b>Activity</span><span><b aria-hidden="true">❧</b>Wellness</span>' + tab('life','☷','Life');
+    scroll.scrollTop = position;
+  }
+
+  function navigate(tab) {
+    if (tab !== state.tab) {
+      state.scroll[state.tab] = scroll.scrollTop;
+      state.tab = tab;
+      renderRoot();
+      scroll.scrollTop = state.scroll[tab];
+    }
+    $('tab-' + tab).focus({preventScroll:true});
+  }
+
+  function setDay(day) {
+    if (state.tab === 'today') state.todayDay = day;
+    else state.lifeDay = day;
+    renderRoot();
+  }
+
+  function dateOptions(day, earliest = earlier) {
+    return days.filter(date => date >= earliest).map(date =>
+      `<option value="${date}" ${date === day ? 'selected' : ''}>${displayDay(date)}</option>`
+    ).join('');
+  }
+
+  function placeDialog() {
+    if (!dialog.open) return;
+    const box = device.getBoundingClientRect();
+    const width = Math.min(470, box.width - 12);
+    const bottom = Math.min(window.innerHeight - 94, Math.max(8, window.innerHeight - box.bottom + 6));
+    dialog.style.setProperty('--size', getComputedStyle(device).getPropertyValue('--size'));
+    dialog.style.setProperty('--dialog-width', width + 'px');
+    dialog.style.setProperty('--dialog-left', box.x + (box.width - width)/2 + 'px');
+    dialog.style.setProperty('--dialog-bottom', bottom + 'px');
+    dialog.style.setProperty('--dialog-height', Math.min(window.innerHeight - bottom - 12, box.height - 12) + 'px');
+  }
+
+  function openModal(draft, focusID) {
+    if (modal) return;
+    modal = draft;
+    returnFocusID = focusID;
+    renderDialog();
+    dialog.showModal();
+    placeDialog();
+    $('dialog-title').focus({preventScroll:true});
+  }
+
+  function closeModal() {
+    if (!modal || modal.pending) return;
+    dialog.close();
+    modal = null;
+    const fallback = state.tab === 'life' ? 'edit-pins' : 'choose-day';
+    ($(returnFocusID) ?? $(fallback)).focus({preventScroll:true});
+  }
+
+  function sheet(title, submit, body) {
+    return `<form id="sheet-form" novalidate>
+      <div class="sheet-head">
+        <button id="sheet-cancel" type="button">취소</button>
+        <h2 id="dialog-title" tabindex="-1">${title}</h2>
+        <button id="sheet-save" type="submit">${submit}</button>
+      </div>
+      <div class="dialog-body">${body}</div>
+    </form>`;
+  }
+
+  function loadRecord(day) {
+    const value = existing(day, modal.habit);
+    Object.assign(modal,{day,value,result:value ?? 'unrecorded',mode:'add',amount:'',failed:false,pending:false});
+    if (modal.habit.kind !== 'check' && value !== null) modal.result = 'amount';
+  }
+
+  function openRecord(habit, day, focusID) {
+    if (modal || day < habit.start || day > today) return;
+    openModal({type:'record',habit,day}, focusID);
+  }
+
+  function radios(name, values, selected) {
+    return `<div class="choices">${values.map(([value,label]) =>
+      `<label><input type="radio" name="${name}" value="${value}" ${selected === value ? 'checked' : ''}>${label}</label>`
+    ).join('')}</div>`;
+  }
+
+  function recordForm() {
+    const {habit,day,value,result,mode} = modal;
+    const check = habit.kind === 'check';
+    const options = check ? [['done','완료'],['notDone','안 함']] : [['amount','양 기록']];
+    options.push(['unrecorded','미기록']);
+    return sheet('Quick Record','저장',`
+      <div class="subject card habit-${habit.kind}">${glyph(habit)}<div><h3>${habit.name}</h3><p>${labelDate(day,true)}</p></div></div>
+      <fieldset><legend>기록 날짜</legend><select id="record-day" aria-label="기록 날짜">${dateOptions(day,habit.start)}</select></fieldset>
+      <fieldset><legend>기록</legend>${radios('result',options,result)}</fieldset>
+      ${check ? '' : `<div class="amounts" id="amounts" ${result !== 'amount' ? 'hidden' : ''}>
+        <p class="current"><span>현재 총합</span><strong>${value === null ? '미기록' : recordText(habit,value)}</strong></p>
+        <fieldset><legend class="sr-only">양 입력 방식</legend>${radios('mode',[['add','추가'],['total','하루 합계 수정']],mode)}</fieldset>
+        <label class="amount-input"><span id="amount-label"></span><input type="text" id="amount" inputmode="decimal" autocomplete="off" aria-describedby="amount-note"></label>
+        <p class="hint" id="amount-note"></p>
+      </div>`}
+      <p class="hint" id="remove-note" ${result === 'unrecorded' && value !== null ? '' : 'hidden'}>저장하면 이 날짜의 기존 기록이 지워져요.</p>
+      <p class="alert" id="save-error" role="alert" hidden></p>
+      <p class="sr-only" id="save-progress" role="status"></p>`);
+  }
+
+  function renderDialog() {
+    if (modal.type === 'date') {
+      dialog.innerHTML = sheet('날짜 선택','보기',`<label class="field-label" for="view-date">조회 날짜
+        <select id="view-date">${dateOptions(shownDay())}</select></label>`);
+    } else if (modal.type === 'pins') {
+      dialog.innerHTML = sheet('Pinned Habits','저장',`<div class="card rowlist">${habits.map(habit =>
+        `<label class="pin-row"><input type="checkbox" name="pin" value="${habit.id}" ${modal.pins.has(habit.id) ? 'checked' : ''}>${habit.name}</label>`
+      ).join('')}</div>`);
+    } else {
+      if (modal.result === undefined) loadRecord(modal.day);
+      dialog.innerHTML = recordForm();
+      syncRecord();
+    }
+  }
+
+  function proposedValue() {
+    const {habit,result,value,amount,mode} = modal;
+    if (result === 'unrecorded') return null;
+    if (habit.kind === 'check') return result;
+    const text = amount.trim();
+    if (!text && mode === 'add') return value ?? undefined;
+    if (!/^\d*\.?\d+$/.test(text) || Number(text) <= 0) return undefined;
+    const total = mode === 'add' ? Number((Number(value ?? 0) + Number(text)).toPrecision(15)) : Number(text);
+    return total <= habit.max ? total : undefined;
+  }
+
+  function syncRecord() {
+    const {habit,result,value,mode,amount,failed,pending} = modal;
+    const next = proposedValue();
+    if ($('amount')) {
+      $('amounts').hidden = result !== 'amount';
+      if ($('amount').value !== amount) $('amount').value = amount;
+      $('amount-label').textContent = (mode === 'add' ? '추가할 양' : '하루 합계') + ' (' + habit.unit + ')';
+      const limit = '하루 합계는 ' + amountFormat.format(habit.max) + habit.unit + '까지 입력할 수 있어요.';
+      const invalid = Boolean(amount.trim() && next === undefined);
+      if (invalid) {
+        $('amount-note').textContent = Number(amount) > 0 ? limit : '0보다 큰 값을 입력해 주세요.';
+        $('amount').setAttribute('aria-invalid','true');
+      } else {
+        $('amount-note').textContent = next != null && next !== value ? '저장할 하루 합계 ' + recordText(habit,next) : '';
+        $('amount').removeAttribute('aria-invalid');
+      }
+    }
+    $('remove-note').hidden = result !== 'unrecorded' || value === null;
+    $('sheet-save').disabled = pending || next === undefined || next === value;
+    $('sheet-save').textContent = pending ? '저장 중' : failed ? '다시 시도' : '저장';
+    $('sheet-cancel').disabled = pending;
+    $('save-error').hidden = !failed;
+    $('save-error').textContent = failed ? habit.name + ' 기록을 저장하지 못했어요.' : '';
+    $('save-progress').textContent = pending ? '저장 중' : '';
+    for (const field of dialog.querySelectorAll('select,input')) field.disabled = pending;
+  }
+
+  function saveRecord() {
+    if (modal.pending) return;
+    const value = proposedValue();
+    if (value === undefined || value === modal.value) return;
+    const {habit,day} = modal;
+    const origin = originKey();
+    const failure = $('fail-next').checked;
+    $('fail-next').checked = false;
+    modal.pending = true;
+    modal.failed = false;
+    syncRecord();
+    window.setTimeout(() => {
+      modal.pending = false;
+      if (failure) {
+        modal.failed = true;
+        syncRecord();
+        $('sheet-save').focus();
+        dialog.scrollTop = dialog.scrollHeight;
+        return;
+      }
+      const target = key(day,habit.id);
+      if (value === null) state.records.delete(target);
+      else state.records.set(target,value);
+      state.receipts.set(origin,{habit,day,value});
+      closeModal();
+      renderRoot();
+      ($(returnFocusID) ?? $('record-open')).focus({preventScroll:true});
+      $('announcement').textContent = $('record-open').closest('aside').textContent.replace('기록 열기','').trim();
+    }, 380);
+  }
+
+  device.addEventListener('click', event => {
+    const button = event.target.closest('button[data-action]');
+    if (!button) return;
+    switch (button.dataset.action) {
+      case 'tab': navigate(button.dataset.id); break;
+      case 'choose-day': openModal({type:'date'},button.id); break;
+      case 'return-today': setDay(today); $('choose-day').focus(); break;
+      case 'habit': openRecord(getHabit(button.dataset.id),shownDay(),button.id); break;
+      case 'pin-setup':
+        navigate('life');
+        $('life-pins').scrollIntoView({block:'nearest'});
+        openModal({type:'pins',pins:new Set(state.pins)},'edit-pins');
+        break;
+      case 'pin-edit': openModal({type:'pins',pins:new Set(state.pins)},button.id); break;
+      case 'receipt': {
+        const {habit,day} = state.receipts.get(originKey());
+        openRecord(habit,day,button.id);
+        break;
+      }
+    }
+  });
+
+  device.addEventListener('change', event => {
+    if (event.target.id === 'life-day') {
+      setDay(event.target.value);
+      $('life-day').focus({preventScroll:true});
+    }
+  });
+
+  dialog.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeModal();
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target.id === 'sheet-cancel') closeModal();
+  });
+  dialog.addEventListener('submit', event => {
+    event.preventDefault();
+    if (modal.type === 'record') return saveRecord();
+    if (modal.type === 'date') setDay($('view-date').value);
+    else {
+      state.pins = new Set([...dialog.querySelectorAll('input[name="pin"]:checked')].map(input => input.value));
+      renderRoot();
+    }
+    closeModal();
+  });
+  dialog.addEventListener('change', event => {
+    if (modal.type !== 'record' || modal.pending) return;
+    const target = event.target;
+    modal.failed = false;
+    if (target.id === 'record-day') {
+      loadRecord(target.value);
+      renderDialog();
+      $('record-day').focus({preventScroll:true});
+      return;
+    }
+    if (target.name === 'result') modal.result = target.value;
+    if (target.name === 'mode') {
+      modal.mode = target.value;
+      modal.amount = modal.mode === 'total' && modal.value !== null ? String(modal.value) : '';
+    }
+    syncRecord();
+  });
+  dialog.addEventListener('input', event => {
+    if (event.target.id !== 'amount' || modal.pending) return;
+    modal.amount = event.target.value;
+    modal.failed = false;
+    syncRecord();
+  });
+  $('example-today').addEventListener('click',() => reset(today));
+  $('example-past').addEventListener('click',() => reset(yesterday));
+  $('example-empty').addEventListener('click',() => reset(today,true));
+  $('dark').addEventListener('change',event => document.documentElement.dataset.theme = event.target.checked ? 'dark' : 'light');
+  $('large').addEventListener('change',event => device.toggleAttribute('data-large',event.target.checked));
+  $('wide').addEventListener('change',event => device.toggleAttribute('data-wide',event.target.checked));
+  window.addEventListener('resize',placeDialog);
+  window.addEventListener('scroll',placeDialog,{passive:true});
+  reset(today,false,false);
+</script>
+</body>
+</html>

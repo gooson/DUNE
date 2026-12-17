@@ -191,6 +191,8 @@ struct ContentView: View {
     @State private var notificationRouteSignal = 0
     @State private var notificationHubSignal = 0
     @State private var lifeChecklistSignal = 0
+    @State private var isShowingLifePinEditor = false
+    @State private var isRequestingNewLifeHabit = false
     @State private var weightEntrySignal = 0
     @State private var pendingWidgetDestination: WidgetLinkDestination?
     @State private var handledWidgetLinkSignal = 0
@@ -433,6 +435,13 @@ struct ContentView: View {
                         weightEntrySignal += 1
                         selectedSection = .wellness
                     },
+                    onOpenLifeQuickRecord: { canPin in
+                        lifeNavPath = NavigationPath()
+                        lifeHistorySelection = nil
+                        selectedSection = .life
+                        isShowingLifePinEditor = canPin
+                        isRequestingNewLifeHabit = !canPin
+                    },
                     onInspectMetric: { metric in
                         isShowingDashboardHealthDataQA = false
                         todayNavPath.append(metric)
@@ -513,7 +522,9 @@ struct ContentView: View {
                 scrollToTopSignal: lifeScrollToTopSignal,
                 refreshSignal: refreshSignal,
                 checklistSignal: lifeChecklistSignal,
-                canLoadHealthKitData: canLoadHealthKitData
+                canLoadHealthKitData: canLoadHealthKitData,
+                isShowingPinEditor: $isShowingLifePinEditor,
+                isRequestingNewHabit: $isRequestingNewLifeHabit
             )
             .modifier(SettingsTabDestination(section: .life, selection: $settingsSection) { settingsView })
             .navigationDestination(for: NotificationPresentationDestination.self) { destination in

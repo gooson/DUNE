@@ -99,6 +99,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-12-18 [Today에서 Life 빠른 기록 실제 화면](actual/today-life-quick-record-2026-12-18/index.html)에 T03 빠른 행동과 저장 확인, T21 과거 날짜 수정과 다시 열기, L01 고정 편집과 기존 Life 입력을 등록했다. iPhone, iPad와 Duo 접힘·펼침의 합성 기록 화면 14장을 보존했다. [촬영 정보](actual/today-life-quick-record-2026-12-18/manifest.json) · [Duo 활성 패널 확인](actual/today-life-quick-record-2026-12-18/duo-panels.json)
+
 2026-12-17 [A03 근육 지도 상세](actual/a03-muscle-map-refresh-2026-12-17/index.html)의 iPhone, iPad와 Duo 접힘·펼침에서 지도와 회복 추정, 실제 훈련 볼륨과 원본 세트를 촬영했다. iPhone에서는 붉은 호흡 다크의 원본 세트가 없는 기록과 접힌 목록을 확인했다. 같은 화면에서 한국어 최대 글자 크기의 기간 조절과 펼친 기록까지 확인했다.
 
 2026-12-16 [탭 구성과 테마 미리보기 실제 화면](actual/tab-theme-preferences-2026-12-16/index.html)에 합성 기록으로 캡처한 날짜·기기·상태와 원본 출처를 등록했다.
