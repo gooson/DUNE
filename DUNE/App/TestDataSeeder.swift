@@ -414,7 +414,7 @@ enum TestDataSeeder {
         }
         if ProcessInfo.processInfo.arguments.contains("--ui-life-journal-fixture") {
             if ProcessInfo.processInfo.arguments.contains("--ui-life-journal-reset-pins") {
-                UserDefaults.standard.removeObject(forKey: LifeJournalSection.pinnedHabitIDsKey)
+                UserDefaults.standard.removeObject(forKey: LifeJournalPins.key)
             }
             seedJournalFixture(into: context)
         }

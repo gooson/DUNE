@@ -8,27 +8,39 @@ struct LifeJournalWorkout: Identifiable {
     let fromHealth: Bool
 }
 
+enum LifeJournalPins {
+    static let key = "life.journal.pinnedHabitIDs"
+
+    static func ids(_ raw: String) -> Set<UUID> {
+        Set(raw.split(separator: ",").compactMap { UUID(uuidString: String($0)) })
+    }
+
+    static func isEligible(_ habit: HabitDefinition) -> Bool {
+        !habit.isArchived && !habit.isAutoLinked && habit.frequency.intervalDays == nil
+    }
+}
+
 /// Selected-day journal for pinned manual habits and read-only workout sources.
 struct LifeJournalSection: View {
     let habits: [HabitDefinition]
     let logs: [HabitLog]
     let workoutsByDay: [Date: [LifeJournalWorkout]]
     let healthStateForDate: (Date) -> LifeHealthKitWorkouts.ReadState
+    @Binding var isSelectingPins: Bool
+    let receipt: LifeQuickRecordReceipt?
     let onRecord: (HabitDefinition, Date) -> Void
+    let onOpenReceipt: (LifeQuickRecordReceipt) -> Void
 
-    static let pinnedHabitIDsKey = "life.journal.pinnedHabitIDs"
-
-    @AppStorage(LifeJournalSection.pinnedHabitIDsKey) private var pinnedHabitIDs = ""
+    @AppStorage(LifeJournalPins.key) private var pinnedHabitIDs = ""
     @State private var selectedDate = Calendar.current.startOfDay(for: Date())
-    @State private var isSelectingPins = false
     @State private var draftPinnedIDs = Set<UUID>()
 
     private var eligibleHabits: [HabitDefinition] {
-        habits.filter { !$0.isArchived && !$0.isAutoLinked && $0.frequency.intervalDays == nil }
+        habits.filter { LifeJournalPins.isEligible($0) }
     }
 
     private var pinnedIDs: Set<UUID> {
-        Set(pinnedHabitIDs.split(separator: ",").compactMap { UUID(uuidString: String($0)) })
+        LifeJournalPins.ids(pinnedHabitIDs)
     }
 
     private var pinnedHabits: [HabitDefinition] {
@@ -50,7 +62,7 @@ struct LifeJournalSection: View {
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("life-journal-heading")
                 Spacer(minLength: DS.Spacing.sm)
-                Button("Pins") { openPinSelector() }
+                Button("Pins") { isSelectingPins = true }
                     .font(.subheadline.weight(.semibold))
                     .padding(.vertical, DS.Spacing.sm)
                     .frame(minHeight: 44)
@@ -80,10 +92,15 @@ struct LifeJournalSection: View {
                 .background(.thinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.lg))
             }
 
+            if let receipt, Calendar.current.isDate(selectedDate, inSameDayAs: receipt.originDay) {
+                receipt.label { onOpenReceipt(receipt) }
+            }
             automaticRecords
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .sheet(isPresented: $isSelectingPins) { pinSelector }
+        .sheet(isPresented: $isSelectingPins) {
+            pinSelector.onAppear { draftPinnedIDs = pinnedIDs }
+        }
     }
 
     private func quickRow(for habit: HabitDefinition, logs: [HabitLog]) -> some View {
@@ -244,11 +261,6 @@ struct LifeJournalSection: View {
         guard duration.isFinite, duration >= 0 else { return "—" }
         return Measurement(value: duration / 60, unit: UnitDuration.minutes)
             .formatted()
-    }
-
-    private func openPinSelector() {
-        draftPinnedIDs = pinnedIDs
-        isSelectingPins = true
     }
 
     private var pinSelector: some View {

@@ -49,6 +49,7 @@ struct DashboardView: View {
     private let onOpenActivity: () -> Void
     private let onOpenWellness: () -> Void
     private let onLogWeight: () -> Void
+    private let onOpenLifeQuickRecord: (Bool) -> Void
     private let onInspectMetric: (HealthMetric) -> Void
     private let onOpenHealthDataQA: () -> Void
     private let launchExperienceReady: Bool
@@ -79,6 +80,7 @@ struct DashboardView: View {
         onOpenActivity: @escaping () -> Void = {},
         onOpenWellness: @escaping () -> Void = {},
         onLogWeight: @escaping () -> Void = {},
+        onOpenLifeQuickRecord: @escaping (Bool) -> Void = { _ in },
         onInspectMetric: @escaping (HealthMetric) -> Void = { _ in },
         onOpenHealthDataQA: @escaping () -> Void = {},
         launchExperienceReady: Bool = true,
@@ -99,6 +101,7 @@ struct DashboardView: View {
         self.onOpenActivity = onOpenActivity
         self.onOpenWellness = onOpenWellness
         self.onLogWeight = onLogWeight
+        self.onOpenLifeQuickRecord = onOpenLifeQuickRecord
         self.onInspectMetric = onInspectMetric
         self.onOpenHealthDataQA = onOpenHealthDataQA
         self.launchExperienceReady = launchExperienceReady
@@ -111,7 +114,8 @@ struct DashboardView: View {
             VStack(spacing: sizeClass == .regular ? DS.Spacing.xxl : DS.Spacing.xl) {
                 if let selectedDay, let day = calendar.date(from: selectedDay) {
                     TodayHistoryView(day: day, canReadHealth: canLoadHealthKitData,
-                                     scoreRefreshService: scoreRefreshService, initialHistory: selectedHistory) {
+                                     scoreRefreshService: scoreRefreshService, initialHistory: selectedHistory,
+                                     openLifeQuickRecord: onOpenLifeQuickRecord) {
                         self.selectedDay = nil
                         selectedHistory = nil
                     }
@@ -127,6 +131,7 @@ struct DashboardView: View {
                     DashboardSkeletonView()
                 } else if !hasDashboardMetrics && !viewModel.isLoading {
                     timelineEntry(on: DashboardClock.now(), includesBriefing: true, showsEmptyDashboardState: true)
+                    TodayLifeQuickActions(day: DashboardClock.now(), showHeading: true, openLife: onOpenLifeQuickRecord)
                 } else {
                     dashboardUpperContent
                     dashboardLowerContent
@@ -608,15 +613,21 @@ struct DashboardView: View {
 
     @ViewBuilder
     private var dashboardLowerContent: some View {
-        QuickActionsRow(
-            onLogWeight: onLogWeight,
-            onOpenSleep: {
-                if let sleepMetric = viewModel.sortedMetrics.first(where: { $0.category == .sleep }) {
-                    openMetric(sleepMetric)
-                } else {
-                    onOpenWellness()
-                }
-            }
+        TodayLifeQuickActions(
+            day: DashboardClock.now(),
+            dashboardActions: [
+                .init(id: "dashboard-quick-action-weight", icon: "scalemass.fill",
+                      label: String(localized: "Log Weight"), color: DS.Color.body, run: onLogWeight),
+                .init(id: "dashboard-quick-action-sleep", icon: "bed.double.fill",
+                      label: String(localized: "Sleep"), color: DS.Color.sleep, run: {
+                          if let sleepMetric = viewModel.sortedMetrics.first(where: { $0.category == .sleep }) {
+                              openMetric(sleepMetric)
+                          } else {
+                              onOpenWellness()
+                          }
+                      })
+            ],
+            openLife: onOpenLifeQuickRecord
         )
         .staggeredAppear(index: 9)
 
