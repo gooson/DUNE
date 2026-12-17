@@ -72,6 +72,7 @@ struct TodayInsightSnapshot {
     let day: Date
     let cutoff: Date
     let historical: Bool
+    let landscape: TodayInsightLandscape
     let canReadHealth: Bool
     let evidence: TodayBriefEvidence
     let historicalSleep: TodayHistoricalSleep?

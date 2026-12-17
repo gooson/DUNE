@@ -73,7 +73,7 @@ struct TodayDailyBriefView: View {
             let steps = includesSteps ? stepRead.flatMap { $0.scope == scope ? $0 : nil } : nil
             let insight = current.map { snapshot(for: $0, steps: steps, now: now, historical: historical) }
 
-            let landscape = TodayInsightLandscape(date: insight?.cutoff ?? now, calendar: calendar, historical: historical)
+            let landscape = insight?.landscape ?? TodayInsightLandscape(date: now, calendar: calendar, historical: historical)
             TodayInsightHeroCard(landscape: landscape) {
                 VStack(alignment: .leading, spacing: DS.Spacing.sm) {
                     header(snapshot: insight, historical: historical)
@@ -204,6 +204,7 @@ struct TodayDailyBriefView: View {
                                                     steps: steps?.value, partial: partial))
         }
         return TodayInsightSnapshot(day: day, cutoff: cutoff, historical: historical,
+                                    landscape: TodayInsightLandscape(date: now, calendar: calendar, historical: historical),
                                     canReadHealth: canReadHealth, evidence: read.evidence,
                                     historicalSleep: historicalSleep, focus: focus,
                                     activityLoading: activityLoading || (canReadHealth && steps == nil))
@@ -391,7 +392,6 @@ struct TodayBriefEvidenceView: View {
     @Environment(\.appTheme) private var theme
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @Environment(\.calendar) private var calendar
 
     private static let evidenceTitle = "Measurement Evidence"
 
@@ -428,8 +428,7 @@ struct TodayBriefEvidenceView: View {
                             .accessibilityIdentifier("today-brief-evidence-date")
                     }
                 }
-                TodayInsightHeroCard(landscape: TodayInsightLandscape(date: snapshot.cutoff, calendar: calendar,
-                                                                      historical: snapshot.historical)) {
+                TodayInsightHeroCard(landscape: snapshot.landscape) {
                     VStack(alignment: .leading, spacing: DS.Spacing.sm) {
                         TodayInsightEvidenceHeader(snapshot: snapshot)
                         if isSleepFocus, let sleep = evidence.sleep.reading, let comparison = evidence.sleepComparison {

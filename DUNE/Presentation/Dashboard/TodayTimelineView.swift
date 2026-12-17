@@ -127,11 +127,11 @@ private struct TodayTimelinePreview<Between: View>: View {
                         .accessibilityIdentifier("today-timeline-preview-date")
                 }
                 if dynamicType.isAccessibilitySize {
-                    timelinePreview(timeline, vertical: true)
+                    timelinePreview(timeline, partial: partial, vertical: true)
                 } else {
                     ViewThatFits(in: .horizontal) {
-                        timelinePreview(timeline, vertical: false)
-                        timelinePreview(timeline, vertical: true)
+                        timelinePreview(timeline, partial: partial, vertical: false)
+                        timelinePreview(timeline, partial: partial, vertical: true)
                     }
                 }
                 if health.status != .loaded || partial {
@@ -166,7 +166,7 @@ private struct TodayTimelinePreview<Between: View>: View {
         }
     }
 
-    private func timelinePreview(_ timeline: TodayTimeline, vertical: Bool) -> some View {
+    private func timelinePreview(_ timeline: TodayTimeline, partial: Bool, vertical: Bool) -> some View {
         let layout = vertical
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.md))
             : AnyLayout(HStackLayout(alignment: .center, spacing: DS.Spacing.md))
@@ -175,7 +175,7 @@ private struct TodayTimelinePreview<Between: View>: View {
                               identifier: "today-timeline-dial-preview")
                 .frame(width: vertical ? 190 : 150, height: vertical ? 190 : 150)
             VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                if health.status == .loaded, timeline.timed.isEmpty, timeline.untimed.isEmpty, timeline.nextPlan == nil {
+                if health.status == .loaded, !partial, timeline.timed.isEmpty, timeline.untimed.isEmpty, timeline.nextPlan == nil {
                     TodayTimelineStatus(status: .loaded, localDataPartial: false, isEmpty: true)
                 }
                 ForEach(timeline.recent) { row in
