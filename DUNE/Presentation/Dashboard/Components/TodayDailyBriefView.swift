@@ -482,6 +482,11 @@ struct TodayBriefEvidenceView: View {
                 Text(sleep.measuredAt, format: .dateTime.hour().minute())
                     .font(.caption)
                     .foregroundStyle(style.supportingText)
+                if !isSleepFocus, let comparison = evidence.sleepComparison {
+                    TodayInsightSleepBars(minutes: sleep.value, comparison: comparison, historical: snapshot.historical)
+                    Self.sleepInterpretation(comparison)
+                        .font(.subheadline.weight(.semibold))
+                }
                 NavigationLink {
                     WellnessVitalSourceDetailsView(metric: .sleep, day: sleep)
                 } label: {

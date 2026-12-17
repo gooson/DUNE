@@ -1469,6 +1469,23 @@
     "%@ recorded steps" : {
       "extractionState" : "manual"
     },
+    "%@ records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@件の記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록 %@건"
+          }
+        }
+      }
+    },
     "%@ reps" : {
       "extractionState" : "manual",
       "localizations" : {

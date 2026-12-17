@@ -171,9 +171,9 @@ private struct TodayTimelinePreview<Between: View>: View {
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.md))
             : AnyLayout(HStackLayout(alignment: .center, spacing: DS.Spacing.md))
         return layout {
-            TodayTimelineDial(day: interval.start, rows: timeline.timed, calendar: calendar)
+            TodayTimelineDial(day: interval.start, rows: timeline.timed, calendar: calendar,
+                              identifier: "today-timeline-dial-preview")
                 .frame(width: vertical ? 190 : 150, height: vertical ? 190 : 150)
-                .accessibilityIdentifier("today-timeline-dial-preview")
             VStack(alignment: .leading, spacing: DS.Spacing.sm) {
                 if health.status == .loaded, timeline.timed.isEmpty, timeline.untimed.isEmpty, timeline.nextPlan == nil {
                     TodayTimelineStatus(status: .loaded, localDataPartial: false, isEmpty: true)
@@ -227,26 +227,26 @@ private struct TodayTimelineView: View {
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("today-timeline-date")
                     .id("date")
-                TodayTimelineStatus(status: healthStatus, localDataPartial: localDataPartial,
-                                    isEmpty: timeline.timed.isEmpty && timeline.untimed.isEmpty)
-                TodayTimelineDial(day: day, rows: timeline.timed, calendar: calendar)
-                    .frame(width: 220, height: 220)
-                    .frame(maxWidth: .infinity)
-                    .accessibilityIdentifier("today-timeline-dial-detail")
-                if !timeline.timed.isEmpty {
-                    HeroCard(tintColor: DS.Color.sleep) {
-                        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                StandardCard {
+                    VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                        TodayTimelineDial(day: day, rows: timeline.timed, calendar: calendar,
+                                          identifier: "today-timeline-dial-detail")
+                            .frame(width: 220, height: 220)
+                            .frame(maxWidth: .infinity)
+                        TodayTimelineStatus(status: healthStatus, localDataPartial: localDataPartial,
+                                            isEmpty: timeline.timed.isEmpty && timeline.untimed.isEmpty)
+                        if !timeline.timed.isEmpty {
                             Label("Timed Records", systemImage: "clock")
                                 .font(.headline)
                                 .accessibilityAddTraits(.isHeader)
                                 .accessibilityIdentifier("today-timeline-timed")
                             recordRows(timeline.timed)
+                        } else if !timeline.untimed.isEmpty {
+                            Text("No timed records for this day.")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
                         }
                     }
-                }
-                if timeline.timed.isEmpty && !timeline.untimed.isEmpty {
-                    Text("No timed records for this day.")
-                        .font(.footnote).foregroundStyle(.secondary)
                 }
                 if !timeline.untimed.isEmpty {
                     StandardCard {
@@ -323,12 +323,22 @@ private struct TodayTimelineDial: View {
     let day: Date
     let rows: [TodayTimeline.Row]
     let calendar: Calendar
+    let identifier: String
+
+    private struct Mark: Identifiable {
+        let row: TodayTimeline.Row
+        let time: Date
+        let slot: Int
+        let count: Int
+
+        var id: String { row.id }
+    }
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 60)) { _ in
             let now = DashboardClock.now()
             let isCurrentDay = calendar.isDate(day, inSameDayAs: now)
-            let packedRows = markerOffsets()
+            let marks = recordMarks()
             GeometryReader { geometry in
                 let side = min(geometry.size.width, geometry.size.height)
                 ZStack {
@@ -366,6 +376,7 @@ private struct TodayTimelineDial: View {
                             Text("Now")
                                 .font(.caption2.weight(.medium))
                                 .foregroundStyle(.secondary)
+                                .accessibilityIdentifier(identifier)
                             Text(verbatim: clockTime(now))
                                 .font(.headline.weight(.bold).monospacedDigit())
                                 .accessibilityIdentifier("today-timeline-now")
@@ -373,6 +384,7 @@ private struct TodayTimelineDial: View {
                             Text(day, format: .dateTime.month(.abbreviated))
                                 .font(.caption2.weight(.medium))
                                 .foregroundStyle(.secondary)
+                                .accessibilityIdentifier(identifier)
                             Text(day, format: .dateTime.day())
                                 .font(.headline.weight(.bold).monospacedDigit())
                         }
@@ -395,20 +407,27 @@ private struct TodayTimelineDial: View {
                             .position(tip)
                             .accessibilityHidden(true)
                     }
-                    ForEach(rows) { row in
-                        if let time = row.time {
-                            let offset = packedRows[row.id, default: 0]
-                            Circle()
-                                .fill(color(for: row))
+                    ForEach(marks) { mark in
+                        let point = point(center: CGPoint(x: side / 2, y: side / 2),
+                                          radius: side * (0.42 - Double(mark.slot) * 0.07),
+                                          angle: angle(for: mark.time))
+                        if mark.count > 1 {
+                            Text(mark.count.formatted())
+                                .font(.system(size: side * 0.05, weight: .bold).monospacedDigit())
+                                .padding(2)
+                                .background(DS.Color.cardBackground, in: Capsule())
+                                .position(point)
+                                .accessibilityLabel(Text("\(mark.count.formatted()) records"))
+                                .accessibilityValue(Text(mark.time, format: .dateTime.hour().minute()))
+                        } else {
+                            Circle().fill(color(for: mark.row))
                                 .frame(width: max(8, side * 0.055), height: max(8, side * 0.055))
                                 .overlay { Circle().strokeBorder(DS.Color.cardBackground, lineWidth: 1.5) }
-                                .position(point(center: CGPoint(x: side / 2, y: side / 2),
-                                                radius: side * (0.42 - Double(offset) * 0.066),
-                                                angle: angle(for: time)))
+                                .position(point)
                                 .accessibilityElement(children: .ignore)
-                                .accessibilityLabel(row.title)
-                                .accessibilityValue(Text(time, format: .dateTime.hour().minute()))
-                                .accessibilityIdentifier("today-timeline-marker-" + row.id)
+                                .accessibilityLabel(mark.row.title)
+                                .accessibilityValue(Text(mark.time, format: .dateTime.hour().minute()))
+                                .accessibilityIdentifier("today-timeline-marker-" + mark.id)
                         }
                     }
                 }
@@ -418,18 +437,18 @@ private struct TodayTimelineDial: View {
         }
     }
 
-    private func markerOffsets() -> [String: Int] {
-        var counts: [Int: Int] = [:]
-        var offsets: [String: Int] = [:]
-        for row in rows {
-            guard let time = row.time else { continue }
-            let parts = calendar.dateComponents([.hour, .minute], from: time)
-            let minute = (parts.hour ?? 0) * 60 + (parts.minute ?? 0)
-            let count = counts[minute, default: 0]
-            offsets[row.id] = min(count, 2)
-            counts[minute] = count + 1
+    private func recordMarks() -> [Mark] {
+        let timed = rows.compactMap { row in row.time.map { (row: row, time: $0) } }
+        let byMinute = Dictionary(grouping: timed) { entry in
+            let parts = calendar.dateComponents([.hour, .minute], from: entry.time)
+            return (parts.hour ?? 0) * 60 + (parts.minute ?? 0)
         }
-        return offsets
+        return byMinute.keys.sorted().flatMap { minute in
+            let group = byMinute[minute, default: []]
+            return group.prefix(3).enumerated().map { slot, entry in
+                Mark(row: entry.row, time: entry.time, slot: slot, count: slot == 2 ? group.count - 2 : 1)
+            }
+        }
     }
 
     private func angle(for date: Date) -> Double {

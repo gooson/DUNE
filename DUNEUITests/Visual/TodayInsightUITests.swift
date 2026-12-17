@@ -20,7 +20,7 @@ final class TodayInsightUITests: SeededUITestBaseCase {
     }
 
     private func capture(_ name: String) {
-        if name.hasPrefix("T03") {
+        if name.hasPrefix("T03"), !name.hasSuffix("timeline-preview") {
             XCTAssertTrue(app.scrollToHittableElementIfNeeded("today-brief-evidence-link", maxSwipes: 8))
         }
         if VisualAudit.isEnabled {
@@ -63,7 +63,8 @@ final class TodayInsightUITests: SeededUITestBaseCase {
         XCTAssertTrue(element("today-insight-evidence-cutoff").exists)
         capture("T22-today-visual-empty-0220-dark-evidence")
 
-        let back = app.navigationBars.buttons.firstMatch
+        let navigationBack = app.navigationBars.buttons.firstMatch
+        let back = navigationBack.exists ? navigationBack : app.buttons["BackButton"].firstMatch
         XCTAssertTrue(back.waitForExistence(timeout: 5))
         back.tap()
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("today-timeline-open", maxSwipes: 8))
@@ -112,6 +113,7 @@ final class TodayInsightUITests: SeededUITestBaseCase {
         XCTAssertFalse(element("today-insight-pending").exists)
         capture("T03-today-insight-evening-activity")
         openEvidence()
+        XCTAssertTrue(element("today-brief-sleep-average").exists)
         capture("T22-today-insight-evening-activity")
     }
 
