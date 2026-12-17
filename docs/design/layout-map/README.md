@@ -96,6 +96,8 @@ Life의 링 옆에는 현재 진행 상태를 설명하는 문장을 둔다. 히
 
 ## 화면별 맵 목록
 
+2026-12-18 [오늘 인사이트와 하루 타임라인 실제 화면](../phone-design-map/actual/today-visual-insight-timeline-2026-12-18/index.html)을 연결했다. [비주얼 시안](today-insight-timeline-visual.html)과 캡처 출처를 구분한다.
+
 2026-12-16 [오늘 인사이트 조작형 시안](today-insight-prototype.html)과 [T03·T21·T22 배치·데이터 계약](today-insight-t03-t22.md)을 추가했다. 합성 기록으로 아침, 운동 기록 수신 전후, 저녁, 누락, 조회 실패, 과거 날짜와 측정 근거 복귀를 탐색한다.
 
 2026-11-21 [설정 허브 승인 시안](settings-hub/index.html)과 [현재 네이티브 배치·이전 42행 Form 기록](settings-s01.html)을 연결했다. 시안은 정적 제안으로 보존하고, 현재 구현의 기기별 화면과 검증 범위는 [신규 실제 화면 맵](../phone-design-map/actual/settings-hub-2026-11-21/index.html)에서 구분해 확인한다. [구조·근거](settings-hub/README.md).

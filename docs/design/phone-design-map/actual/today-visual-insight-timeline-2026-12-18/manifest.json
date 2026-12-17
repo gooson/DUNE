@@ -1,0 +1,786 @@
+{
+  "fixture": "synthetic",
+  "os": "27.3",
+  "captures": [
+    {
+      "device": "iphone",
+      "device_name": "iPhone 18 Pro",
+      "device_id": "7FDD53DE-71F0-4A86-8427-F1EAA99B0893",
+      "screen": "T24",
+      "checkpoint": "T24-today-visual-empty-0220-dark-timeline",
+      "state": "empty",
+      "label": "하루 타임라인 상세",
+      "file": "iphone/t24-today-visual-empty-0220-dark-timeline.png",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "source_commit": "22aef898b",
+      "test": "TodayInsightUITests/testMidnightEmptyInsightAndTimelineInDarkAppearance()",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-20-29-+0900.xcresult",
+      "sha256": "fc4d49a1b569dff1b40672f110638d90660c1dfd15c94b4f0345c75befd63fc5"
+    },
+    {
+      "device": "iphone",
+      "device_name": "iPhone 18 Pro",
+      "device_id": "7FDD53DE-71F0-4A86-8427-F1EAA99B0893",
+      "screen": "T22",
+      "checkpoint": "T22-today-visual-empty-0220-dark-evidence",
+      "state": "empty",
+      "label": "측정 근거",
+      "file": "iphone/t22-today-visual-empty-0220-dark-evidence.png",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "source_commit": "22aef898b",
+      "test": "TodayInsightUITests/testMidnightEmptyInsightAndTimelineInDarkAppearance()",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-20-29-+0900.xcresult",
+      "sha256": "f27287250349c2b8b5955b6b5d7767d68dcbb258957b5961744225c70da26ea7"
+    },
+    {
+      "device": "iphone",
+      "device_name": "iPhone 18 Pro",
+      "device_id": "7FDD53DE-71F0-4A86-8427-F1EAA99B0893",
+      "screen": "T03",
+      "checkpoint": "T03-today-visual-empty-0220-dark-timeline-preview",
+      "state": "empty",
+      "label": "하루 타임라인 미리보기",
+      "file": "iphone/t03-today-visual-empty-0220-dark-timeline-preview.png",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "source_commit": "22aef898b",
+      "test": "TodayInsightUITests/testMidnightEmptyInsightAndTimelineInDarkAppearance()",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-20-29-+0900.xcresult",
+      "sha256": "56218c99944777339adffca2801f5810fc51e6768416d8aae0750c4bc808bb8f"
+    },
+    {
+      "device": "iphone",
+      "device_name": "iPhone 18 Pro",
+      "device_id": "7FDD53DE-71F0-4A86-8427-F1EAA99B0893",
+      "screen": "T03",
+      "checkpoint": "T03-today-visual-empty-0220-dark-insight",
+      "state": "empty",
+      "label": "오늘 인사이트",
+      "file": "iphone/t03-today-visual-empty-0220-dark-insight.png",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "source_commit": "22aef898b",
+      "test": "TodayInsightUITests/testMidnightEmptyInsightAndTimelineInDarkAppearance()",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-20-29-+0900.xcresult",
+      "sha256": "56218c99944777339adffca2801f5810fc51e6768416d8aae0750c4bc808bb8f"
+    },
+    {
+      "device": "iphone",
+      "device_name": "iPhone 18 Pro",
+      "device_id": "7FDD53DE-71F0-4A86-8427-F1EAA99B0893",
+      "screen": "T24",
+      "checkpoint": "T24-today-visual-recorded-2035-light-untimed-plan",
+      "state": "recorded",
+      "label": "시각 없는 계획",
+      "file": "iphone/t24-today-visual-recorded-2035-light-untimed-plan.png",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "source_commit": "22aef898b",
+      "test": "TodayTimelineUITests/testRecordedVisualInsightAndTimelineInLightAppearance()",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-20-29-+0900.xcresult",
+      "sha256": "53a61069d22f5a946dced4ef90ba7d6c6f9dce2637cb972f79180d8ed6dd3812"
+    },
+    {
+      "device": "iphone",
+      "device_name": "iPhone 18 Pro",
+      "device_id": "7FDD53DE-71F0-4A86-8427-F1EAA99B0893",
+      "screen": "T24",
+      "checkpoint": "T24-today-visual-recorded-2035-light-clock-and-records",
+      "state": "recorded",
+      "label": "시계와 시간순 기록",
+      "file": "iphone/t24-today-visual-recorded-2035-light-clock-and-records.png",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "source_commit": "22aef898b",
+      "test": "TodayTimelineUITests/testRecordedVisualInsightAndTimelineInLightAppearance()",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-20-29-+0900.xcresult",
+      "sha256": "591feb59ad2306beac25f0eb86f6a782cf42d564f1a128576490b63f4cef88c0"
+    },
+    {
+      "device": "iphone",
+      "device_name": "iPhone 18 Pro",
+      "device_id": "7FDD53DE-71F0-4A86-8427-F1EAA99B0893",
+      "screen": "T03",
+      "checkpoint": "T03-today-visual-recorded-2035-light-timeline-preview",
+      "state": "recorded",
+      "label": "하루 타임라인 미리보기",
+      "file": "iphone/t03-today-visual-recorded-2035-light-timeline-preview.png",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "source_commit": "22aef898b",
+      "test": "TodayTimelineUITests/testRecordedVisualInsightAndTimelineInLightAppearance()",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-20-29-+0900.xcresult",
+      "sha256": "6039f6a65de7ef41ff56f594cc59c37cf8705b7ec88626de8703a8804c270ccf"
+    },
+    {
+      "device": "iphone",
+      "device_name": "iPhone 18 Pro",
+      "device_id": "7FDD53DE-71F0-4A86-8427-F1EAA99B0893",
+      "screen": "T22",
+      "checkpoint": "T22-today-visual-recorded-2035-light-evidence",
+      "state": "recorded",
+      "label": "측정 근거",
+      "file": "iphone/t22-today-visual-recorded-2035-light-evidence.png",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "source_commit": "22aef898b",
+      "test": "TodayTimelineUITests/testRecordedVisualInsightAndTimelineInLightAppearance()",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-20-29-+0900.xcresult",
+      "sha256": "0e9cdedd8c80388eeab7bead70e9a1fea3f98f946eca826e04671eca1a147c18"
+    },
+    {
+      "device": "iphone",
+      "device_name": "iPhone 18 Pro",
+      "device_id": "7FDD53DE-71F0-4A86-8427-F1EAA99B0893",
+      "screen": "T03",
+      "checkpoint": "T03-today-visual-recorded-2035-light-insight",
+      "state": "recorded",
+      "label": "오늘 인사이트",
+      "file": "iphone/t03-today-visual-recorded-2035-light-insight.png",
+      "pixels": [
+        1206,
+        2622
+      ],
+      "source_commit": "22aef898b",
+      "test": "TodayTimelineUITests/testRecordedVisualInsightAndTimelineInLightAppearance()",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-20-29-+0900.xcresult",
+      "sha256": "15a09903ef637a40269a1a3f8e31994823f8bf3082b9df93bc39edbe87ab90cb"
+    },
+    {
+      "device": "ipad",
+      "device_name": "iPad Pro 13″ (M5)",
+      "device_id": "5ACB5E13-7FDA-46DC-92A2-2EDF19D0C6C5",
+      "screen": "T24",
+      "checkpoint": "T24-today-visual-empty-0220-dark-timeline",
+      "state": "empty",
+      "label": "하루 타임라인 상세",
+      "file": "ipad/t24-today-visual-empty-0220-dark-timeline.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "source_commit": "95cbf7674",
+      "test": "TodayInsightUITests/testMidnightEmptyInsightAndTimelineInDarkAppearance()",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-17-21-+0900.xcresult",
+      "sha256": "5081c6d7634f8d46a4e50b3444feee95f7b3203d971cc413c029dedfdeb11714"
+    },
+    {
+      "device": "ipad",
+      "device_name": "iPad Pro 13″ (M5)",
+      "device_id": "5ACB5E13-7FDA-46DC-92A2-2EDF19D0C6C5",
+      "screen": "T22",
+      "checkpoint": "T22-today-visual-empty-0220-dark-evidence",
+      "state": "empty",
+      "label": "측정 근거",
+      "file": "ipad/t22-today-visual-empty-0220-dark-evidence.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "source_commit": "95cbf7674",
+      "test": "TodayInsightUITests/testMidnightEmptyInsightAndTimelineInDarkAppearance()",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-17-21-+0900.xcresult",
+      "sha256": "b634b0a1cbb2143af63f6d5a2587194dc7b22dd5d9b3cd6fcfa9f3d0df0fd001"
+    },
+    {
+      "device": "ipad",
+      "device_name": "iPad Pro 13″ (M5)",
+      "device_id": "5ACB5E13-7FDA-46DC-92A2-2EDF19D0C6C5",
+      "screen": "T03",
+      "checkpoint": "T03-today-visual-empty-0220-dark-timeline-preview",
+      "state": "empty",
+      "label": "하루 타임라인 미리보기",
+      "file": "ipad/t03-today-visual-empty-0220-dark-timeline-preview.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "source_commit": "95cbf7674",
+      "test": "TodayInsightUITests/testMidnightEmptyInsightAndTimelineInDarkAppearance()",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-17-21-+0900.xcresult",
+      "sha256": "c6cbac3a432e2d4f439c2def1a910ce4bde6e52c870cc8a39e6dfaa91921c8f7"
+    },
+    {
+      "device": "ipad",
+      "device_name": "iPad Pro 13″ (M5)",
+      "device_id": "5ACB5E13-7FDA-46DC-92A2-2EDF19D0C6C5",
+      "screen": "T03",
+      "checkpoint": "T03-today-visual-empty-0220-dark-insight",
+      "state": "empty",
+      "label": "오늘 인사이트",
+      "file": "ipad/t03-today-visual-empty-0220-dark-insight.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "source_commit": "95cbf7674",
+      "test": "TodayInsightUITests/testMidnightEmptyInsightAndTimelineInDarkAppearance()",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-17-21-+0900.xcresult",
+      "sha256": "c6cbac3a432e2d4f439c2def1a910ce4bde6e52c870cc8a39e6dfaa91921c8f7"
+    },
+    {
+      "device": "ipad",
+      "device_name": "iPad Pro 13″ (M5)",
+      "device_id": "5ACB5E13-7FDA-46DC-92A2-2EDF19D0C6C5",
+      "screen": "T24",
+      "checkpoint": "T24-today-visual-recorded-2035-light-untimed-plan",
+      "state": "recorded",
+      "label": "시각 없는 계획",
+      "file": "ipad/t24-today-visual-recorded-2035-light-untimed-plan.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "source_commit": "95cbf7674",
+      "test": "TodayTimelineUITests/testRecordedVisualInsightAndTimelineInLightAppearance()",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-17-21-+0900.xcresult",
+      "sha256": "b50f5b0ef3cad8278fe6566bea0eb05f059e649d190a5395289818935fe03818"
+    },
+    {
+      "device": "ipad",
+      "device_name": "iPad Pro 13″ (M5)",
+      "device_id": "5ACB5E13-7FDA-46DC-92A2-2EDF19D0C6C5",
+      "screen": "T24",
+      "checkpoint": "T24-today-visual-recorded-2035-light-clock-and-records",
+      "state": "recorded",
+      "label": "시계와 시간순 기록",
+      "file": "ipad/t24-today-visual-recorded-2035-light-clock-and-records.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "source_commit": "95cbf7674",
+      "test": "TodayTimelineUITests/testRecordedVisualInsightAndTimelineInLightAppearance()",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-17-21-+0900.xcresult",
+      "sha256": "b50f5b0ef3cad8278fe6566bea0eb05f059e649d190a5395289818935fe03818"
+    },
+    {
+      "device": "ipad",
+      "device_name": "iPad Pro 13″ (M5)",
+      "device_id": "5ACB5E13-7FDA-46DC-92A2-2EDF19D0C6C5",
+      "screen": "T03",
+      "checkpoint": "T03-today-visual-recorded-2035-light-timeline-preview",
+      "state": "recorded",
+      "label": "하루 타임라인 미리보기",
+      "file": "ipad/t03-today-visual-recorded-2035-light-timeline-preview.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "source_commit": "95cbf7674",
+      "test": "TodayTimelineUITests/testRecordedVisualInsightAndTimelineInLightAppearance()",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-17-21-+0900.xcresult",
+      "sha256": "2bd2e310a84e111287ecc8a38b8a347504ec97c8e6e5554ac93a9352a71113ce"
+    },
+    {
+      "device": "ipad",
+      "device_name": "iPad Pro 13″ (M5)",
+      "device_id": "5ACB5E13-7FDA-46DC-92A2-2EDF19D0C6C5",
+      "screen": "T22",
+      "checkpoint": "T22-today-visual-recorded-2035-light-evidence",
+      "state": "recorded",
+      "label": "측정 근거",
+      "file": "ipad/t22-today-visual-recorded-2035-light-evidence.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "source_commit": "95cbf7674",
+      "test": "TodayTimelineUITests/testRecordedVisualInsightAndTimelineInLightAppearance()",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-17-21-+0900.xcresult",
+      "sha256": "7596716aa51640eee3a0db86d625cb962a273ca70a2bffd0a8731221fe051959"
+    },
+    {
+      "device": "ipad",
+      "device_name": "iPad Pro 13″ (M5)",
+      "device_id": "5ACB5E13-7FDA-46DC-92A2-2EDF19D0C6C5",
+      "screen": "T03",
+      "checkpoint": "T03-today-visual-recorded-2035-light-insight",
+      "state": "recorded",
+      "label": "오늘 인사이트",
+      "file": "ipad/t03-today-visual-recorded-2035-light-insight.png",
+      "pixels": [
+        2064,
+        2752
+      ],
+      "source_commit": "95cbf7674",
+      "test": "TodayTimelineUITests/testRecordedVisualInsightAndTimelineInLightAppearance()",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-17-21-+0900.xcresult",
+      "sha256": "f552d575eb341f26fa98c12dc1edce88ea1683f6a380e8a527a3db3b2e467d46"
+    },
+    {
+      "device": "duo-closed",
+      "device_name": "iPhone Duo 접힘",
+      "device_id": "444BB45B-78EE-43AC-ACB4-D3FBCC85AE6D",
+      "screen": "T03",
+      "checkpoint": "T03-today-visual-empty-0220-dark-insight",
+      "state": "empty",
+      "label": "오늘 인사이트",
+      "file": "duo-closed/t03-today-visual-empty-0220-dark-insight.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "source_commit": "d3708f100",
+      "test": "TodayInsightUITests/testMidnightEmptyInsightAndTimelineInDarkAppearance",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-38-37-+0900.xcresult",
+      "sha256": "32d549ea882c39cbd33eb7efb74db8ab3fa6e43ffff98ed4a109724168848e1c",
+      "active_panel": "LCD",
+      "native_size": [
+        1398,
+        2034
+      ],
+      "orientation": "rot0",
+      "capture_sequence": "002"
+    },
+    {
+      "device": "duo-closed",
+      "device_name": "iPhone Duo 접힘",
+      "device_id": "444BB45B-78EE-43AC-ACB4-D3FBCC85AE6D",
+      "screen": "T22",
+      "checkpoint": "T22-today-visual-empty-0220-dark-evidence",
+      "state": "empty",
+      "label": "측정 근거",
+      "file": "duo-closed/t22-today-visual-empty-0220-dark-evidence.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "source_commit": "d3708f100",
+      "test": "TodayInsightUITests/testMidnightEmptyInsightAndTimelineInDarkAppearance",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-38-37-+0900.xcresult",
+      "sha256": "7a4b466faa9884458b95caf548cc0bb1ff2f6542bc1a134db762320079dbc168",
+      "active_panel": "LCD",
+      "native_size": [
+        1398,
+        2034
+      ],
+      "orientation": "rot0",
+      "capture_sequence": "003"
+    },
+    {
+      "device": "duo-closed",
+      "device_name": "iPhone Duo 접힘",
+      "device_id": "444BB45B-78EE-43AC-ACB4-D3FBCC85AE6D",
+      "screen": "T03",
+      "checkpoint": "T03-today-visual-empty-0220-dark-timeline-preview",
+      "state": "empty",
+      "label": "하루 타임라인 미리보기",
+      "file": "duo-closed/t03-today-visual-empty-0220-dark-timeline-preview.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "source_commit": "d3708f100",
+      "test": "TodayInsightUITests/testMidnightEmptyInsightAndTimelineInDarkAppearance",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-38-37-+0900.xcresult",
+      "sha256": "6782243aa0a3c458f319766a82ec07a058dc7bba54d598022b7a5bc21b327fd1",
+      "active_panel": "LCD",
+      "native_size": [
+        1398,
+        2034
+      ],
+      "orientation": "rot0",
+      "capture_sequence": "004"
+    },
+    {
+      "device": "duo-closed",
+      "device_name": "iPhone Duo 접힘",
+      "device_id": "444BB45B-78EE-43AC-ACB4-D3FBCC85AE6D",
+      "screen": "T24",
+      "checkpoint": "T24-today-visual-empty-0220-dark-timeline",
+      "state": "empty",
+      "label": "하루 타임라인 상세",
+      "file": "duo-closed/t24-today-visual-empty-0220-dark-timeline.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "source_commit": "d3708f100",
+      "test": "TodayInsightUITests/testMidnightEmptyInsightAndTimelineInDarkAppearance",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-38-37-+0900.xcresult",
+      "sha256": "060a5fddb687b8de436dbff74d6cb027f0e56accd836e744d49a0a90f522f6f9",
+      "active_panel": "LCD",
+      "native_size": [
+        1398,
+        2034
+      ],
+      "orientation": "rot0",
+      "capture_sequence": "005"
+    },
+    {
+      "device": "duo-closed",
+      "device_name": "iPhone Duo 접힘",
+      "device_id": "444BB45B-78EE-43AC-ACB4-D3FBCC85AE6D",
+      "screen": "T03",
+      "checkpoint": "T03-today-visual-recorded-2035-light-insight",
+      "state": "recorded",
+      "label": "오늘 인사이트",
+      "file": "duo-closed/t03-today-visual-recorded-2035-light-insight.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "source_commit": "d3708f100",
+      "test": "TodayTimelineUITests/testRecordedVisualInsightAndTimelineInLightAppearance",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-38-37-+0900.xcresult",
+      "sha256": "eadf5378a408d3f7ce2bf95a9dd02fc65b6836dc1015a5b8f8339e88943a676d",
+      "active_panel": "LCD",
+      "native_size": [
+        1398,
+        2034
+      ],
+      "orientation": "rot0",
+      "capture_sequence": "008"
+    },
+    {
+      "device": "duo-closed",
+      "device_name": "iPhone Duo 접힘",
+      "device_id": "444BB45B-78EE-43AC-ACB4-D3FBCC85AE6D",
+      "screen": "T22",
+      "checkpoint": "T22-today-visual-recorded-2035-light-evidence",
+      "state": "recorded",
+      "label": "측정 근거",
+      "file": "duo-closed/t22-today-visual-recorded-2035-light-evidence.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "source_commit": "d3708f100",
+      "test": "TodayTimelineUITests/testRecordedVisualInsightAndTimelineInLightAppearance",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-38-37-+0900.xcresult",
+      "sha256": "3fab9fcefe04659263b8d656fb1b1636ebb011f65c87aa17aae73418f7d9c071",
+      "active_panel": "LCD",
+      "native_size": [
+        1398,
+        2034
+      ],
+      "orientation": "rot0",
+      "capture_sequence": "009"
+    },
+    {
+      "device": "duo-closed",
+      "device_name": "iPhone Duo 접힘",
+      "device_id": "444BB45B-78EE-43AC-ACB4-D3FBCC85AE6D",
+      "screen": "T03",
+      "checkpoint": "T03-today-visual-recorded-2035-light-timeline-preview",
+      "state": "recorded",
+      "label": "하루 타임라인 미리보기",
+      "file": "duo-closed/t03-today-visual-recorded-2035-light-timeline-preview.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "source_commit": "d3708f100",
+      "test": "TodayTimelineUITests/testRecordedVisualInsightAndTimelineInLightAppearance",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-38-37-+0900.xcresult",
+      "sha256": "df89dd5161b7235e8db455256e771d5c6a651cc88cc1e7cff8dba1b3332a2816",
+      "active_panel": "LCD",
+      "native_size": [
+        1398,
+        2034
+      ],
+      "orientation": "rot0",
+      "capture_sequence": "011"
+    },
+    {
+      "device": "duo-closed",
+      "device_name": "iPhone Duo 접힘",
+      "device_id": "444BB45B-78EE-43AC-ACB4-D3FBCC85AE6D",
+      "screen": "T24",
+      "checkpoint": "T24-today-visual-recorded-2035-light-clock-and-records",
+      "state": "recorded",
+      "label": "시계와 시간순 기록",
+      "file": "duo-closed/t24-today-visual-recorded-2035-light-clock-and-records.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "source_commit": "d3708f100",
+      "test": "TodayTimelineUITests/testRecordedVisualInsightAndTimelineInLightAppearance",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-38-37-+0900.xcresult",
+      "sha256": "4edb928f0a05a78c096ba12d879951fb40a0aa39ac637272aea878580d76b370",
+      "active_panel": "LCD",
+      "native_size": [
+        1398,
+        2034
+      ],
+      "orientation": "rot0",
+      "capture_sequence": "013"
+    },
+    {
+      "device": "duo-closed",
+      "device_name": "iPhone Duo 접힘",
+      "device_id": "444BB45B-78EE-43AC-ACB4-D3FBCC85AE6D",
+      "screen": "T24",
+      "checkpoint": "T24-today-visual-recorded-2035-light-untimed-plan",
+      "state": "recorded",
+      "label": "시각 없는 계획",
+      "file": "duo-closed/t24-today-visual-recorded-2035-light-untimed-plan.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "source_commit": "d3708f100",
+      "test": "TodayTimelineUITests/testRecordedVisualInsightAndTimelineInLightAppearance",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-38-37-+0900.xcresult",
+      "sha256": "2234a8794e3ca332fb43758207d7bb6f4f171b6b65c038c93884cd230d083abd",
+      "active_panel": "LCD",
+      "native_size": [
+        1398,
+        2034
+      ],
+      "orientation": "rot0",
+      "capture_sequence": "014"
+    },
+    {
+      "device": "duo-open",
+      "device_name": "iPhone Duo 펼침",
+      "device_id": "444BB45B-78EE-43AC-ACB4-D3FBCC85AE6D",
+      "screen": "T03",
+      "checkpoint": "T03-today-visual-empty-0220-dark-insight",
+      "state": "empty",
+      "label": "오늘 인사이트",
+      "file": "duo-open/t03-today-visual-empty-0220-dark-insight.png",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "source_commit": "d3708f100",
+      "test": "TodayInsightUITests/testMidnightEmptyInsightAndTimelineInDarkAppearance",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-41-13-+0900.xcresult",
+      "sha256": "6eb790a29de4537c2d001f89a9fd53957f87f41d1b20f51c1026ef4a82e94683",
+      "active_panel": "LCD-1",
+      "native_size": [
+        2007,
+        2853
+      ],
+      "orientation": "rot90",
+      "capture_sequence": "002"
+    },
+    {
+      "device": "duo-open",
+      "device_name": "iPhone Duo 펼침",
+      "device_id": "444BB45B-78EE-43AC-ACB4-D3FBCC85AE6D",
+      "screen": "T22",
+      "checkpoint": "T22-today-visual-empty-0220-dark-evidence",
+      "state": "empty",
+      "label": "측정 근거",
+      "file": "duo-open/t22-today-visual-empty-0220-dark-evidence.png",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "source_commit": "d3708f100",
+      "test": "TodayInsightUITests/testMidnightEmptyInsightAndTimelineInDarkAppearance",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-41-13-+0900.xcresult",
+      "sha256": "83b7f55ee3a8ac7e5ad9bfd3b2436f825e47bc551878e35e9ce7bf26b57b327d",
+      "active_panel": "LCD-1",
+      "native_size": [
+        2007,
+        2853
+      ],
+      "orientation": "rot90",
+      "capture_sequence": "003"
+    },
+    {
+      "device": "duo-open",
+      "device_name": "iPhone Duo 펼침",
+      "device_id": "444BB45B-78EE-43AC-ACB4-D3FBCC85AE6D",
+      "screen": "T03",
+      "checkpoint": "T03-today-visual-empty-0220-dark-timeline-preview",
+      "state": "empty",
+      "label": "하루 타임라인 미리보기",
+      "file": "duo-open/t03-today-visual-empty-0220-dark-timeline-preview.png",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "source_commit": "d3708f100",
+      "test": "TodayInsightUITests/testMidnightEmptyInsightAndTimelineInDarkAppearance",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-41-13-+0900.xcresult",
+      "sha256": "e3dea1aafe758f2072f90fe1bbadcc972730990d8b9df8d0ad0e100e99cb4137",
+      "active_panel": "LCD-1",
+      "native_size": [
+        2007,
+        2853
+      ],
+      "orientation": "rot90",
+      "capture_sequence": "004"
+    },
+    {
+      "device": "duo-open",
+      "device_name": "iPhone Duo 펼침",
+      "device_id": "444BB45B-78EE-43AC-ACB4-D3FBCC85AE6D",
+      "screen": "T24",
+      "checkpoint": "T24-today-visual-empty-0220-dark-timeline",
+      "state": "empty",
+      "label": "하루 타임라인 상세",
+      "file": "duo-open/t24-today-visual-empty-0220-dark-timeline.png",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "source_commit": "d3708f100",
+      "test": "TodayInsightUITests/testMidnightEmptyInsightAndTimelineInDarkAppearance",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-41-13-+0900.xcresult",
+      "sha256": "6251c61ed91a9a3e105b7ba844f10ccfc2464047fc240db76fe7143292450365",
+      "active_panel": "LCD-1",
+      "native_size": [
+        2007,
+        2853
+      ],
+      "orientation": "rot90",
+      "capture_sequence": "005"
+    },
+    {
+      "device": "duo-open",
+      "device_name": "iPhone Duo 펼침",
+      "device_id": "444BB45B-78EE-43AC-ACB4-D3FBCC85AE6D",
+      "screen": "T03",
+      "checkpoint": "T03-today-visual-recorded-2035-light-insight",
+      "state": "recorded",
+      "label": "오늘 인사이트",
+      "file": "duo-open/t03-today-visual-recorded-2035-light-insight.png",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "source_commit": "d3708f100",
+      "test": "TodayTimelineUITests/testRecordedVisualInsightAndTimelineInLightAppearance",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-41-13-+0900.xcresult",
+      "sha256": "9d20dc73807b3db4005cb9fc9369917ded470947d9c6801289ce44962feea86a",
+      "active_panel": "LCD-1",
+      "native_size": [
+        2007,
+        2853
+      ],
+      "orientation": "rot90",
+      "capture_sequence": "008"
+    },
+    {
+      "device": "duo-open",
+      "device_name": "iPhone Duo 펼침",
+      "device_id": "444BB45B-78EE-43AC-ACB4-D3FBCC85AE6D",
+      "screen": "T22",
+      "checkpoint": "T22-today-visual-recorded-2035-light-evidence",
+      "state": "recorded",
+      "label": "측정 근거",
+      "file": "duo-open/t22-today-visual-recorded-2035-light-evidence.png",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "source_commit": "d3708f100",
+      "test": "TodayTimelineUITests/testRecordedVisualInsightAndTimelineInLightAppearance",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-41-13-+0900.xcresult",
+      "sha256": "a989be6d8286f210de2c9528de4386c2cc5ebddff9d0c54308d9565ba21981e4",
+      "active_panel": "LCD-1",
+      "native_size": [
+        2007,
+        2853
+      ],
+      "orientation": "rot90",
+      "capture_sequence": "009"
+    },
+    {
+      "device": "duo-open",
+      "device_name": "iPhone Duo 펼침",
+      "device_id": "444BB45B-78EE-43AC-ACB4-D3FBCC85AE6D",
+      "screen": "T03",
+      "checkpoint": "T03-today-visual-recorded-2035-light-timeline-preview",
+      "state": "recorded",
+      "label": "하루 타임라인 미리보기",
+      "file": "duo-open/t03-today-visual-recorded-2035-light-timeline-preview.png",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "source_commit": "d3708f100",
+      "test": "TodayTimelineUITests/testRecordedVisualInsightAndTimelineInLightAppearance",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-41-13-+0900.xcresult",
+      "sha256": "cc9eedc0ee00a754776cad30ff2efe656a9cf55822e0731269944833305d69a2",
+      "active_panel": "LCD-1",
+      "native_size": [
+        2007,
+        2853
+      ],
+      "orientation": "rot90",
+      "capture_sequence": "011"
+    },
+    {
+      "device": "duo-open",
+      "device_name": "iPhone Duo 펼침",
+      "device_id": "444BB45B-78EE-43AC-ACB4-D3FBCC85AE6D",
+      "screen": "T24",
+      "checkpoint": "T24-today-visual-recorded-2035-light-clock-and-records",
+      "state": "recorded",
+      "label": "시계와 시간순 기록",
+      "file": "duo-open/t24-today-visual-recorded-2035-light-clock-and-records.png",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "source_commit": "d3708f100",
+      "test": "TodayTimelineUITests/testRecordedVisualInsightAndTimelineInLightAppearance",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-41-13-+0900.xcresult",
+      "sha256": "c2a41cdbee236215ccceacd82b5d05e2755fc2962c670b9c85c17f39d4ada252",
+      "active_panel": "LCD-1",
+      "native_size": [
+        2007,
+        2853
+      ],
+      "orientation": "rot90",
+      "capture_sequence": "013"
+    },
+    {
+      "device": "duo-open",
+      "device_name": "iPhone Duo 펼침",
+      "device_id": "444BB45B-78EE-43AC-ACB4-D3FBCC85AE6D",
+      "screen": "T24",
+      "checkpoint": "T24-today-visual-recorded-2035-light-untimed-plan",
+      "state": "recorded",
+      "label": "시각 없는 계획",
+      "file": "duo-open/t24-today-visual-recorded-2035-light-untimed-plan.png",
+      "pixels": [
+        2853,
+        2007
+      ],
+      "source_commit": "d3708f100",
+      "test": "TodayTimelineUITests/testRecordedVisualInsightAndTimelineInLightAppearance",
+      "xcresult": "Test-DUNEUITests-2026.12.18_03-41-13-+0900.xcresult",
+      "sha256": "d9d3ea306f91646844ef6dceb4c5f0647936a4ea5fe3cec34918b57305bd2c85",
+      "active_panel": "LCD-1",
+      "native_size": [
+        2007,
+        2853
+      ],
+      "orientation": "rot90",
+      "capture_sequence": "014"
+    }
+  ],
+  "passed_targeted_tests": {
+    "iphone": 3,
+    "ipad": 2,
+    "duo-closed": 2,
+    "duo-open": 2
+  }
+}
