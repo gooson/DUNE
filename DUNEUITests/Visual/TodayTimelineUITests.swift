@@ -81,14 +81,14 @@ final class TodayTimelineUITests: SeededUITestBaseCase {
         XCTAssertTrue(app.hasPrimaryNavigation(timeout: 10))
     }
 
-    func testDaytimeVisualInsightAndTimelineInLightAppearance() {
+    func testRecordedVisualInsightAndTimelineInLightAppearance() {
         var configuration = launchConfiguration
         if let index = configuration.additionalArguments.firstIndex(of: "--ui-test-style") {
             configuration.additionalArguments.removeSubrange(index...index + 1)
         }
         configuration.additionalArguments += [
             "--ui-today-brief-fixture", "--ui-today-insight-fixture",
-            "--ui-dashboard-hour", "16", "--ui-dashboard-minute", "20",
+            "--ui-dashboard-hour", "20", "--ui-dashboard-minute", "35",
             "--ui-test-style", "light"
         ]
         configuration.additionalEnvironment["DUNE_UI_VITAL_SOURCE"] = "today-brief"
@@ -96,18 +96,17 @@ final class TodayTimelineUITests: SeededUITestBaseCase {
 
         let dashboardScroll = app.scrollViews["dashboard-root-scroll"].firstMatch
         XCTAssertTrue(app.revealFullyVisible("today-insight-card", in: dashboardScroll))
-        XCTAssertTrue(element("today-brief-sleep").waitForExistence(timeout: 12))
-        XCTAssertTrue(element("today-brief-sleep-interpretation").exists)
-        capture("T03-today-visual-daytime-1620-light-insight")
+        XCTAssertTrue(element("today-insight-activity").waitForExistence(timeout: 12))
+        capture("T03-today-visual-recorded-2035-light-insight")
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("today-timeline-open", maxSwipes: 8))
         XCTAssertTrue(element("today-timeline-dial-preview").exists)
         XCTAssertTrue(element("today-timeline-now").exists)
-        capture("T03-today-visual-daytime-1620-light-timeline-preview")
+        capture("T03-today-visual-recorded-2035-light-timeline-preview")
 
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("today-brief-evidence-link", maxSwipes: 8))
         app.buttons["today-brief-evidence-link"].firstMatch.tap()
         XCTAssertTrue(element("today-insight-evidence-cutoff").waitForExistence(timeout: 8))
-        capture("T22-today-visual-daytime-1620-light-evidence")
+        capture("T22-today-visual-recorded-2035-light-evidence")
         goBack()
 
         let scroll = openTimeline()
@@ -117,9 +116,9 @@ final class TodayTimelineUITests: SeededUITestBaseCase {
         XCTAssertTrue(element("today-timeline-dial-detail").exists)
         XCTAssertTrue(element("today-timeline-now").exists)
         XCTAssertTrue(element("today-timeline-marker-workout-record-D1600000-0000-4000-8000-000000000011").exists)
-        capture("T24-today-visual-daytime-1620-light-clock-and-records")
+        capture("T24-today-visual-recorded-2035-light-clock-and-records")
         XCTAssertTrue(app.revealFullyVisible(Fixture.pending, in: scroll))
-        capture("T24-today-visual-daytime-1620-light-untimed-plan")
+        capture("T24-today-visual-recorded-2035-light-untimed-plan")
     }
 
     func testTodayPreviewAndDatedTimeline() {
