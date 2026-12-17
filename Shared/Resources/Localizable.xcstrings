@@ -1469,6 +1469,23 @@
     "%@ recorded steps" : {
       "extractionState" : "manual"
     },
+    "%@ records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@件の記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록 %@건"
+          }
+        }
+      }
+    },
     "%@ reps" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10000,6 +10017,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "평균 경사도"
+          }
+        }
+      }
+    },
+    "Average of %@ recorded nights in the previous 14 days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "過去14日のうち睡眠を記録した%@日間の平均"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 14일 중 수면을 기록한 %@일 평균"
           }
         }
       }
@@ -46593,6 +46627,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "템플릿 없음"
+          }
+        }
+      }
+    },
+    "No timed records for this day." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この日は時刻のある記録がありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이날 시각이 있는 기록이 없어요."
           }
         }
       }

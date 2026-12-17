@@ -1,9 +1,78 @@
 import SwiftUI
 
+enum TodayInsightLandscape: String {
+    case night = "TodayInsightNight"
+    case morning = "TodayInsightMorning"
+    case evening = "TodayInsightEvening"
+
+    init(date: Date, calendar: Calendar, historical: Bool) {
+        let hour = calendar.component(.hour, from: date)
+        if historical { self = .morning }
+        else if hour < 6 { self = .night }
+        else if hour >= 17 { self = .evening }
+        else { self = .morning }
+    }
+}
+
+/// The approved horizon artwork is decorative. All values and actions remain native views.
+struct TodayInsightHeroCard<Content: View>: View {
+    let landscape: TodayInsightLandscape
+    @ViewBuilder let content: () -> Content
+
+    @Environment(\.appTheme) private var theme
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var radius: CGFloat {
+        if theme == .desertWarm { return 18 }
+        return sizeClass == .regular ? DS.Radius.lg : DS.Radius.md
+    }
+
+    var body: some View {
+        DashboardSupportCard {
+            content()
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(alignment: .topTrailing) {
+                    if !dynamicTypeSize.isAccessibilitySize {
+                        artwork
+                            .padding(.horizontal, -17)
+                            .padding(.top, -17)
+                    }
+                }
+        }
+        .clipShape(RoundedRectangle(cornerRadius: radius))
+    }
+
+    private var artwork: some View {
+        GeometryReader { geometry in
+            Image(landscape.rawValue)
+                .resizable()
+                .frame(width: min(geometry.size.width, 460), height: geometry.size.height)
+                .mask {
+                    LinearGradient(
+                        stops: [.init(color: .clear, location: 0.12), .init(color: .black.opacity(0.12), location: 0.28),
+                                .init(color: .black, location: 0.82)],
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    )
+                }
+                .mask {
+                    LinearGradient(colors: [.black, .black, .black.opacity(0.85), .clear],
+                                   startPoint: .top, endPoint: .bottom)
+                }
+                .frame(maxWidth: .infinity, alignment: .trailing)
+        }
+        .frame(height: 150)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
 struct TodayInsightSnapshot {
     let day: Date
     let cutoff: Date
     let historical: Bool
+    let landscape: TodayInsightLandscape
     let canReadHealth: Bool
     let evidence: TodayBriefEvidence
     let historicalSleep: TodayHistoricalSleep?
@@ -51,8 +120,10 @@ struct TodayInsightHighlight: View {
 
     @Environment(\.appTheme) private var theme
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var style: InsightStyle { InsightStyle(theme: theme, colorScheme: colorScheme) }
+    private var valueFont: Font { .largeTitle.bold().monospacedDigit() }
 
     var body: some View {
         switch snapshot.focus {
@@ -70,17 +141,17 @@ struct TodayInsightHighlight: View {
                 .foregroundStyle(style.supportingText)
             }
         case .workout(let workout):
-            InsightLead(symbol: "figure.run", tint: theme.metricActivity) {
+            lead {
                 Text(verbatim: workout.title)
                     .accessibilityIdentifier("today-insight-workout")
                 let duration = workout.duration.flatMap { $0.isFinite && $0 > 0 ? $0 : nil }
                 if let duration {
                     Text(insightDuration(duration))
-                        .font(DS.Typography.cardScore.monospacedDigit())
+                        .font(valueFont)
                 }
                 if let distance = workout.distance, distance.isFinite, distance > 0 {
                     Text(insightDistance(distance))
-                        .font(duration == nil ? DS.Typography.cardScore.monospacedDigit() : .subheadline)
+                        .font(duration == nil ? valueFont : .subheadline)
                 }
             }
             if let end = workout.end {
@@ -97,15 +168,13 @@ struct TodayInsightHighlight: View {
 
     @ViewBuilder
     private func activityHighlight(_ activity: TodayInsight.Activity) -> some View {
-        let stepsOnly = activity.workouts.isEmpty && activity.steps != nil
-        InsightLead(symbol: stepsOnly ? "figure.walk" : "sun.horizon",
-                    tint: stepsOnly ? theme.metricSteps : theme.metricActivity, isStatus: !snapshot.hasReading) {
+        lead {
             Text("Today’s activity")
                 .fontWeight(.semibold)
                 .accessibilityIdentifier("today-insight-activity")
             if let duration = activity.totalDuration {
                 Text(insightDuration(duration))
-                    .font(DS.Typography.cardScore.monospacedDigit())
+                    .font(valueFont)
             }
             if !activity.workouts.isEmpty {
                 Text("Workouts: \(activity.workouts.count.formatted())")
@@ -114,7 +183,7 @@ struct TodayInsightHighlight: View {
             if let steps = activity.steps {
                 let count = steps.formatted(.number.precision(.fractionLength(0)))
                 Text("\(count) steps")
-                    .font(activity.totalDuration == nil ? DS.Typography.cardScore.monospacedDigit() : .subheadline)
+                    .font(activity.totalDuration == nil ? valueFont : .subheadline)
             }
             if !snapshot.hasReading {
                 if !snapshot.canReadHealth {
@@ -138,20 +207,16 @@ struct TodayInsightHighlight: View {
     @ViewBuilder
     private var sleepHighlight: some View {
         if let sleep = snapshot.sleepMinutes {
-            InsightLead(symbol: VitalSourceMetric.sleep.symbolName, tint: theme.metricSleep) {
+            lead {
                 Text(snapshot.historical ? LocalizedStringKey("Sleep on this date") : "Last night’s sleep")
                 Text(VitalSourceMetric.sleep.formatted(sleep))
-                    .font(DS.Typography.cardScore.monospacedDigit())
+                    .font(valueFont)
                     .accessibilityIdentifier(snapshot.historical ? "today-date-sleep" : "today-brief-sleep")
             }
-            if let comparison = snapshot.evidence.sleepComparison {
-                TodayBriefEvidenceView.sleepInterpretation(comparison)
-                    .font(.subheadline)
-                    .accessibilityIdentifier("today-brief-sleep-interpretation")
-            } else if snapshot.evidence.sleep.reading != nil {
+            if snapshot.evidence.sleep.reading != nil, snapshot.evidence.sleepComparison == nil {
                 Text("No earlier sleep records to compare.")
                     .font(.subheadline)
-            } else {
+            } else if snapshot.evidence.sleep.reading == nil {
                 Text("Measurement sources unavailable")
                     .font(.subheadline)
             }
@@ -165,11 +230,21 @@ struct TodayInsightHighlight: View {
         } else if let hrv = snapshot.evidence.hrv.reading {
             fallbackReading(.hrv, value: hrv.value, tint: theme.metricHRV)
         } else {
-            InsightLead(symbol: VitalSourceMetric.sleep.symbolName, tint: theme.metricSleep, isStatus: true) {
+            lead {
                 noSleepStatus
+                    .font(.title3.weight(.semibold))
+                    .padding(.trailing, dynamicTypeSize.isAccessibilitySize ? 0 : 76)
                     .accessibilityIdentifier("today-date-sleep")
             }
         }
+    }
+
+    private func lead<Content: View>(@ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.xs, content: content)
+            .font(.headline)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.vertical, DS.Spacing.sm)
     }
 
     @ViewBuilder
@@ -217,29 +292,66 @@ struct TodayInsightSleepBars: View {
     private var style: InsightStyle { InsightStyle(theme: theme, colorScheme: colorScheme) }
 
     var body: some View {
-        let scale = max(1, minutes, comparison.averageMinutes)
-        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-            row(historical ? "Sleep on this date" : "Last night’s sleep", minutes: minutes, scale: scale, muted: false)
-            row("Recent sleep average", minutes: comparison.averageMinutes, scale: scale, muted: true)
-            Text("Nights measured: \(comparison.measuredDays.formatted())")
+        let scale = max(8 * 60, minutes, comparison.averageMinutes)
+        let selectedDay: LocalizedStringKey = historical ? "Sleep on this date" : "Last night’s sleep"
+        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+            ViewThatFits(in: .horizontal) {
+                Grid(alignment: .leading, horizontalSpacing: DS.Spacing.sm, verticalSpacing: DS.Spacing.sm) {
+                    gridRow(selectedDay, minutes: minutes, scale: scale, muted: false)
+                    gridRow("Recent sleep average", minutes: comparison.averageMinutes, scale: scale, muted: true)
+                }
+                VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                    stackedRow(selectedDay, minutes: minutes, scale: scale, muted: false)
+                    stackedRow("Recent sleep average", minutes: comparison.averageMinutes, scale: scale, muted: true)
+                }
+            }
+            .font(.subheadline)
+            Text("Average of \(comparison.measuredDays.formatted()) recorded nights in the previous 14 days")
                 .font(.caption)
                 .foregroundStyle(style.supportingText)
         }
     }
 
-    private func row(_ title: LocalizedStringKey, minutes: Double, scale: Double, muted: Bool) -> some View {
-        VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+    private func gridRow(_ title: LocalizedStringKey, minutes: Double, scale: Double, muted: Bool) -> some View {
+        GridRow {
+            Text(title).fixedSize()
+            bar(minutes: minutes, scale: scale, muted: muted)
+                .frame(minWidth: 52)
+            duration(minutes, average: muted)
+                .fixedSize()
+                .gridColumnAlignment(.trailing)
+        }
+    }
+
+    private func stackedRow(_ title: LocalizedStringKey, minutes: Double, scale: Double, muted: Bool) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
             LabeledContent {
-                Text(VitalSourceMetric.sleep.formatted(minutes))
-                    .fontWeight(.semibold)
+                duration(minutes, average: muted)
             } label: {
                 Text(title)
             }
-            .font(.caption)
-            ProgressView(value: minutes, total: scale)
-                .tint(style.mark(theme.metricSleep).opacity(muted ? 0.64 : 1))
-                .accessibilityHidden(true)
+            bar(minutes: minutes, scale: scale, muted: muted)
         }
+    }
+
+    private func duration(_ minutes: Double, average: Bool) -> some View {
+        Text(VitalSourceMetric.sleep.formatted(minutes))
+            .fontWeight(.semibold)
+            .monospacedDigit()
+            .accessibilityIdentifier(average ? "today-brief-sleep-average" : "today-brief-sleep-comparison-value")
+    }
+
+    private func bar(minutes: Double, scale: Double, muted: Bool) -> some View {
+        let tint = muted ? style.supportingText : style.mark(theme.metricSleep)
+        return GeometryReader { geometry in
+            Capsule().fill(style.ink.opacity(0.08))
+                .overlay(alignment: .leading) {
+                    Capsule().fill(tint)
+                        .frame(width: geometry.size.width * min(max(minutes / scale, 0), 1))
+                }
+        }
+        .frame(height: DS.Spacing.sm)
+        .accessibilityHidden(true)
     }
 }
 
@@ -293,6 +405,11 @@ struct TodayInsightEvidenceHeader: View {
     let snapshot: TodayInsightSnapshot
 
     var body: some View {
+        (snapshot.historical
+         ? Text("Records for \(snapshot.day.formatted(.dateTime.month(.abbreviated).day()))")
+         : Text("Today Insight"))
+            .font(.title3.weight(.semibold))
+            .accessibilityAddTraits(.isHeader)
         if snapshot.historical {
             LabeledContent("End of selected day") {
                 Text(snapshot.cutoff, format: .dateTime.month(.abbreviated).day().hour().minute())
@@ -307,19 +424,26 @@ struct TodayInsightEvidenceHeader: View {
             .accessibilityIdentifier("today-insight-evidence-cutoff")
         }
 
-        Divider()
+        TodayInsightHighlight(snapshot: snapshot)
         switch snapshot.focus {
-        case .sleep:
-            if snapshot.failed {
-                TodayInsightHighlight(snapshot: snapshot)
-            }
-        case .pending:
-            TodayInsightHighlight(snapshot: snapshot)
         case .workout(let workout):
-            TodayInsightHighlight(snapshot: snapshot)
             TodayInsightWorkoutFacts(workout: workout, showsSummary: false)
         case .activity(let activity):
-            TodayInsightHighlight(snapshot: snapshot)
+            TodayInsightActivityBars(activity: activity)
+        case .sleep, .pending:
+            EmptyView()
+        }
+    }
+}
+
+struct TodayInsightActivityEvidence: View {
+    let activity: TodayInsight.Activity
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+            Text("Today’s activity")
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
             if let steps = activity.steps {
                 let count = steps.formatted(.number.precision(.fractionLength(0)))
                 LabeledContent("Apple Health") { Text("\(count) steps") }
