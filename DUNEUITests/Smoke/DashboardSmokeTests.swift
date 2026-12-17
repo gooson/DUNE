@@ -68,20 +68,20 @@ final class DashboardSmokeTests: UITestBaseCase {
 
         let screen = app.descendants(matching: .any)[AXID.whatsNewScreen].firstMatch
         XCTAssertTrue(screen.waitForExistence(timeout: 5), "Release detail should open from the News filter")
-        XCTAssertTrue(app.staticTexts["1.1.0"].firstMatch.exists)
+        XCTAssertTrue(app.staticTexts["1.2.0"].firstMatch.exists)
         XCTAssertFalse(app.staticTexts["0.9.0"].firstMatch.exists)
         captureStoreEvidence("S05 public release")
 
-        let feature = app.descendants(matching: .any)[AXID.whatsNewRow("todayEnergy")].firstMatch
+        let feature = app.descendants(matching: .any)[AXID.whatsNewRow("todayDailyBrief")].firstMatch
         XCTAssertTrue(feature.waitForExistence(timeout: 5) && feature.isHittable)
         feature.tap()
 
-        let detail = app.descendants(matching: .any)["whatsnew-detail-todayEnergy"].firstMatch
+        let detail = app.descendants(matching: .any)["whatsnew-detail-todayDailyBrief"].firstMatch
         XCTAssertTrue(detail.waitForExistence(timeout: 5), "The feature shown in the release opens its detail")
         XCTAssertTrue(app.descendants(matching: .any)["whatsnew-feature-path"].firstMatch.exists)
         captureStoreEvidence("S06 public release feature")
 
-        let artwork = AXID.whatsNewArtwork("todayEnergy", style: "hero")
+        let artwork = AXID.whatsNewArtwork("todayDailyBrief", style: "hero")
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(artwork))
         app.buttons[artwork].firstMatch.tap()
         let done = app.buttons["whatsnew-image-done"].firstMatch
