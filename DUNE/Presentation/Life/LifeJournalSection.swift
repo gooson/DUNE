@@ -92,7 +92,9 @@ struct LifeJournalSection: View {
                 .background(.thinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.lg))
             }
 
-            if let receipt, Calendar.current.isDate(selectedDate, inSameDayAs: receipt.originDay) {
+            if let receipt, Calendar.current.isDate(selectedDate, inSameDayAs: receipt.originDay),
+               let habit = eligibleHabits.first(where: { $0.id == receipt.habitID }),
+               receipt.matches(habit, including: logs) {
                 receipt.label { onOpenReceipt(receipt) }
             }
             automaticRecords

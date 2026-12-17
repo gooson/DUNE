@@ -8,6 +8,7 @@ struct QuickActionsRow: View {
         let label: String
         let color: Color
         var accessibilityValue: String = ""
+        var accessibilityHint: String = ""
         var enabled = true
         let run: () -> Void
     }
@@ -21,10 +22,8 @@ struct QuickActionsRow: View {
                 VStack(alignment: .leading, spacing: DS.Spacing.sm) { buttons }
                     .frame(maxWidth: .infinity, alignment: .leading)
             } else {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: DS.Spacing.sm) { buttons }
-                        .padding(.horizontal, DS.Spacing.xs)
-                }
+                FlowLayout(spacing: DS.Spacing.sm) { buttons }
+                    .padding(.horizontal, DS.Spacing.xs)
             }
         }
         .accessibilityIdentifier("dashboard-quick-actions")
@@ -42,6 +41,7 @@ struct QuickActionsRow: View {
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(.primary)
                         .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: dynamicTypeSize.isAccessibilitySize ? nil : 228)
                 }
                 .padding(.horizontal, DS.Spacing.md)
                 .padding(.vertical, DS.Spacing.sm)
@@ -52,6 +52,7 @@ struct QuickActionsRow: View {
             .buttonStyle(.plain)
             .disabled(!action.enabled)
             .accessibilityValue(action.accessibilityValue)
+            .accessibilityHint(action.accessibilityHint)
             .accessibilityIdentifier(action.id)
         }
     }
@@ -66,14 +67,12 @@ struct TodayLifeQuickActions: View {
     let openLife: (Bool) -> Void
 
     @AppStorage(LifeJournalPins.key) private var storedPins = ""
-    @Environment(\.modelContext) private var context
     @Environment(\.appTheme) private var theme
     @Query(filter: #Predicate<HabitDefinition> { !$0.isArchived }, sort: \HabitDefinition.sortOrder)
     private var habits: [HabitDefinition]
     @Query private var dayLogs: [HabitLog]
     @State private var selection: Selection?
     @State private var receipt: LifeQuickRecordReceipt?
-    @State private var viewModel = LifeViewModel()
 
     private struct Selection: Identifiable {
         let habit: HabitDefinition
@@ -101,13 +100,15 @@ struct TodayLifeQuickActions: View {
             QuickActionsRow(actions: dashboardActions + journalActions)
             if let receipt, receipt.originDay == day,
                let habit = habits.first(where: { $0.id == receipt.habitID }),
-               LifeJournalPins.isEligible(habit) {
+               LifeJournalPins.isEligible(habit), receipt.matches(habit, including: dayLogs) {
                 receipt.label(isToday: true) { open(habit, on: receipt.day) }
             }
         }
         .sheet(item: $selection) { selection in
-            LifeQuickRecordSheet(habit: selection.habit, additionalLogs: dayLogs, initialDate: selection.day) { date, value, notDone in
-                save(selection.habit, on: date, value: value, notDone: notDone)
+            TodayHabitRecordEditor(habit: selection.habit, initialDate: selection.day) { date, value, notDone in
+                receipt = LifeQuickRecordReceipt(
+                    habit: selection.habit, originDay: day, day: date, value: value, explicitNotDone: notDone
+                )
             }
         }
     }
@@ -142,6 +143,7 @@ struct TodayLifeQuickActions: View {
                 label: habit.name,
                 color: habit.iconCategory.themeColor(for: theme),
                 accessibilityValue: "\(date), \(status)",
+                accessibilityHint: String(localized: "Open record"),
                 enabled: enabled,
                 run: { open(habit, on: day) }
             )
@@ -156,16 +158,41 @@ struct TodayLifeQuickActions: View {
         selection = Selection(habit: habit, day: date)
     }
 
-    private func save(_ habit: HabitDefinition, on date: Date, value: Double, notDone: Bool) -> Bool {
+}
+
+private struct TodayHabitRecordEditor: View {
+    let habit: HabitDefinition
+    let initialDate: Date
+    let onSaved: (Date, Double, Bool) -> Void
+
+    @Environment(\.modelContext) private var context
+    @Query private var logs: [HabitLog]
+    @State private var viewModel = LifeViewModel()
+
+    init(habit: HabitDefinition, initialDate: Date, onSaved: @escaping (Date, Double, Bool) -> Void) {
+        self.habit = habit
+        self.initialDate = initialDate
+        self.onSaved = onSaved
+        let id = habit.id
+        _logs = Query(filter: #Predicate<HabitLog> { $0.habitDefinition?.id == id && !$0.isAutoCompleted })
+    }
+
+    var body: some View {
+        LifeQuickRecordSheet(habit: habit, additionalLogs: logs, initialDate: initialDate, onSave: save)
+    }
+
+    private func save(date: Date, value: Double, notDone: Bool) -> Bool {
         guard LifeJournalPins.isEligible(habit),
               let change = viewModel.prepareLogReplacement(
                 for: habit, value: value, date: date,
-                isPastEntry: !Calendar.current.isDateInToday(date), additionalLogs: dayLogs, explicitNotDone: notDone
+                isPastEntry: !Calendar.current.isDateInToday(date), additionalLogs: logs, explicitNotDone: notDone
               ) else { return false }
         defer { viewModel.didFinishSaving() }
+        let replacedIDs = Set(change.existingLogs.map(\.id))
+        let remainingLogs = logs.filter { !replacedIDs.contains($0.id) }
         guard LifeHabitLogSync.persist(change, to: habit, in: context) else { return false }
-        viewModel.refreshReminderSchedule(for: habit)
-        receipt = LifeQuickRecordReceipt(habit: habit, originDay: day, day: date, value: value, explicitNotDone: notDone)
+        viewModel.refreshReminderSchedule(for: habit, additionalLogs: remainingLogs)
+        onSaved(date, value, notDone)
         return true
     }
 }

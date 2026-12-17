@@ -8,14 +8,24 @@ struct LifeQuickRecordReceipt {
     let day: Date
     let valueLabel: String
     let cleared: Bool
+    let value: Double
+    let explicitNotDone: Bool
 
     init(habit: HabitDefinition, originDay: Date, day: Date, value: Double, explicitNotDone: Bool) {
         habitID = habit.id
         habitName = habit.name
         self.originDay = originDay
         self.day = day
+        self.value = value
+        self.explicitNotDone = explicitNotDone
         valueLabel = LifeQuickRecordSheet.valueLabel(for: habit, value: value, explicitNotDone: explicitNotDone)
         cleared = value == 0 && !explicitNotDone
+    }
+
+    func matches(_ habit: HabitDefinition, including logs: [HabitLog]) -> Bool {
+        let current = LifeQuickRecordSheet.manualLogs(for: habit, including: logs, on: day)
+        return current.reduce(0) { $0 + $1.value } == value
+            && current.contains(where: HabitLogResolution.isExplicitlyNotDone) == explicitNotDone
     }
 
     func label(isToday: Bool = false, open: @escaping () -> Void) -> some View {
@@ -32,7 +42,7 @@ struct LifeQuickRecordReceipt {
 
     private func receiptText(isToday: Bool) -> some View {
         VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-            Text("\(day.formatted(.dateTime.month().day())) · \(habitName) \(valueLabel)")
+            Text(verbatim: "\(day.formatted(.dateTime.month().day())) · \(habitName) \(valueLabel)")
                 .font(.subheadline.weight(.semibold))
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier(isToday ? "dashboard-quick-record-receipt" : "life-quick-record-receipt")
@@ -63,6 +73,7 @@ struct LifeQuickRecordSheet: View {
     @State private var entryMode: EntryMode = .add
     @State private var amountInput = ""
     @FocusState private var isAmountFocused: Bool
+    @AccessibilityFocusState private var errorFocused: Bool
     @State private var validationError: String?
     @State private var saveFailed = false
     @State private var recordChanged = false
@@ -138,6 +149,8 @@ struct LifeQuickRecordSheet: View {
                                 .font(.caption)
                                 .foregroundStyle(DS.Color.negative)
                                 .accessibilityIdentifier("life-quick-record-error")
+                                .accessibilityFocused($errorFocused)
+                                .id(RecordField.error)
                             if recordChanged {
                                 Button("Reload record") { loadDate() }
                             }
@@ -153,6 +166,13 @@ struct LifeQuickRecordSheet: View {
                         }
                     }
                 }
+                .onChange(of: validationError) { _, error in
+                    guard error != nil else { return }
+                    withAnimation(DS.Animation.standard) {
+                        scroll.scrollTo(RecordField.error, anchor: .bottom)
+                    }
+                    errorFocused = true
+                }
             }
             .englishNavigationTitle("Quick Record")
             .navigationBarTitleDisplayMode(.inline)
@@ -164,7 +184,7 @@ struct LifeQuickRecordSheet: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(saveFailed ? "Try Again" : "Save") { save() }
                         .fontWeight(.semibold)
-                        .disabled(isSaving || recordChanged || earliestDate > latestDate || !LifeJournalPins.isEligible(habit))
+                        .disabled(isSaving || recordChanged || isUnchanged || earliestDate > latestDate || !LifeJournalPins.isEligible(habit))
                         .accessibilityIdentifier("life-quick-record-save")
                 }
             }
@@ -322,8 +342,14 @@ struct LifeQuickRecordSheet: View {
         habit.habitType == .duration ? 1440 : LifeViewModel.maximumCountValue(for: habit.goalUnit)
     }
 
+    private var isUnchanged: Bool {
+        guard result == Self.recordResult(for: existingLogs) else { return false }
+        if habit.habitType == .check || result == .unrecorded { return true }
+        return entryMode == .add ? amountInput.isEmpty : parsedAmount() == existingTotal
+    }
+
     private func save() {
-        guard !isSaving, !recordChanged, earliestDate <= selectedDate, selectedDate <= latestDate,
+        guard !isSaving, !recordChanged, !isUnchanged, earliestDate <= selectedDate, selectedDate <= latestDate,
               LifeJournalPins.isEligible(habit) else { return }
         validationError = nil
         guard baseline == Set(existingLogs.map(LogVersion.init)) else {
@@ -339,10 +365,6 @@ struct LifeQuickRecordSheet: View {
         case .done where habit.habitType == .check:
             value = 1
         case .done:
-            if entryMode == .add && amountInput.isEmpty && existingTotal > 0 {
-                dismiss()
-                return
-            }
             guard let amount = parsedAmount(), amount > 0 else {
                 validationError = String(localized: "Enter an amount greater than 0")
                 return
@@ -357,16 +379,12 @@ struct LifeQuickRecordSheet: View {
             }
         }
 
-        if result == Self.recordResult(for: existingLogs),
-           habit.habitType == .check || result == .unrecorded || value == existingTotal {
-            dismiss()
-            return
-        }
         isSaving = true
         if onSave(selectedDate, value, result == .notDone) {
             dismiss()
         } else {
             isSaving = false
+            isAmountFocused = false
             saveFailed = true
             validationError = String(localized: "Could not save the habit record.")
         }
@@ -386,7 +404,7 @@ struct LifeQuickRecordSheet: View {
         }
     }
 
-    private enum RecordField: Hashable { case amount }
+    private enum RecordField: Hashable { case amount, error }
 
     private enum Result: Hashable {
         case done

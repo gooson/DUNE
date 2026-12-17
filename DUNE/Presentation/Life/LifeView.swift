@@ -1027,6 +1027,8 @@ private struct HabitListQueryView: View {
         let saved = replacement.existingLogs.map {
             SavedLog(date: $0.date, value: $0.value, completedAt: $0.completedAt, memo: $0.memo)
         }
+        let removedIDs = Set(replacement.existingLogs.map(\.id))
+        let remainingLogs = persist ? allLogs(for: habit).filter { !removedIDs.contains($0.id) } : []
         let didApply = withAnimation(DS.Animation.snappy) {
             if persist { return LifeHabitLogSync.persist(replacement, to: habit, in: modelContext) }
             LifeHabitLogSync.apply(replacement, to: habit, in: modelContext)
@@ -1036,7 +1038,11 @@ private struct HabitListQueryView: View {
         guard didApply else { return false }
         undoRecord = UndoRecord(habitID: habit.id, removed: saved,
                                 insertedIDs: Set(replacement.newLog.map { [$0.id] } ?? []), expectedSignature: logSignature(replacement.newLog.map { [$0] } ?? []), date: Calendar.current.startOfDay(for: date))
-        viewModel.refreshReminderSchedule(for: habit, additionalLogs: allLogs(for: habit), todayExerciseExists: todayExerciseExists)
+        viewModel.refreshReminderSchedule(for: habit, additionalLogs: persist ? remainingLogs : allLogs(for: habit),
+                                          todayExerciseExists: todayExerciseExists)
+        // After an explicit save, the @Query change drives recomputation with
+        // current models instead of retaining references to persisted deletes.
+        guard !persist else { return true }
         recalculate()
         let isCompleted = viewModel.habitProgresses.first { $0.id == habit.id }?.isCompleted ?? false
         if !isPastEntry && !showsCompleted && wasCompleted != isCompleted { todayFocused = true }
