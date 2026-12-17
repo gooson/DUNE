@@ -6,6 +6,7 @@ struct TodayHistoryView: View {
     let canReadHealth: Bool
     let scoreRefreshService: ScoreRefreshService?
     let initialHistory: TodayHistory?
+    @Binding var quickRecordReceipt: LifeQuickRecordReceipt?
     let openLifeQuickRecord: (Bool) -> Void
     let returnToToday: () -> Void
     @Environment(\.calendar) private var calendar
@@ -18,7 +19,7 @@ struct TodayHistoryView: View {
                 HStack { heading; Spacer(); todayButton }
                 VStack(alignment: .leading) { heading; todayButton }
             }
-            TodayLifeQuickActions(day: day, showHeading: true, openLife: openLifeQuickRecord)
+            TodayLifeQuickActions(day: day, showHeading: true, receipt: $quickRecordReceipt, openLife: openLifeQuickRecord)
             if let history {
                 StandardCard {
                     VStack(alignment: .leading, spacing: DS.Spacing.md) {

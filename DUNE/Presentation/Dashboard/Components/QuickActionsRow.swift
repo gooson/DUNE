@@ -74,7 +74,7 @@ struct TodayLifeQuickActions: View {
     private var habits: [HabitDefinition]
     @Query private var dayLogs: [HabitLog]
     @State private var selection: Selection?
-    @State private var receipt: LifeQuickRecordReceipt?
+    @Binding private var receipt: LifeQuickRecordReceipt?
 
     private struct Selection: Identifiable {
         let habit: HabitDefinition
@@ -82,10 +82,17 @@ struct TodayLifeQuickActions: View {
         var id: UUID { habit.id }
     }
 
-    init(day: Date, showHeading: Bool = false, dashboardActions: [QuickActionsRow.Action] = [], openLife: @escaping (Bool) -> Void) {
+    init(
+        day: Date,
+        showHeading: Bool = false,
+        dashboardActions: [QuickActionsRow.Action] = [],
+        receipt: Binding<LifeQuickRecordReceipt?>,
+        openLife: @escaping (Bool) -> Void
+    ) {
         self.day = Calendar.current.startOfDay(for: day)
         self.showHeading = showHeading
         self.dashboardActions = dashboardActions
+        _receipt = receipt
         self.openLife = openLife
         let start = self.day
         let end = Calendar.current.date(byAdding: .day, value: 1, to: start) ?? start

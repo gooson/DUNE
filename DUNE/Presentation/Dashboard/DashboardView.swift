@@ -9,6 +9,7 @@ struct DashboardView: View {
     @State private var selectedDay: DateComponents?
     @State private var selectedHistory: TodayHistory?
     @State private var historyRevision = 0
+    @State private var quickRecordReceipt: LifeQuickRecordReceipt?
     @State private var timelineRevision = 0
     private var watchSession: WatchSessionManager { .shared }
     @State private var showsDatePicker = false
@@ -115,6 +116,7 @@ struct DashboardView: View {
                 if let selectedDay, let day = calendar.date(from: selectedDay) {
                     TodayHistoryView(day: day, canReadHealth: canLoadHealthKitData,
                                      scoreRefreshService: scoreRefreshService, initialHistory: selectedHistory,
+                                     quickRecordReceipt: $quickRecordReceipt,
                                      openLifeQuickRecord: onOpenLifeQuickRecord) {
                         self.selectedDay = nil
                         selectedHistory = nil
@@ -626,6 +628,7 @@ struct DashboardView: View {
                           }
                       })
             ],
+            receipt: $quickRecordReceipt,
             openLife: onOpenLifeQuickRecord
         )
     }
