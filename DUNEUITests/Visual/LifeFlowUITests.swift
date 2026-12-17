@@ -75,6 +75,14 @@ final class LifeFlowUITests: SeededUITestBaseCase {
     }
 
     func testTodayQuickRecordSavesAndReopensWithoutChangingTabs() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments = [
+            "-morningBriefingDisabled", "YES",
+            "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR",
+            "--ui-test-theme", "desertWarm", "--ui-test-style", "light",
+            "--ui-hero-rhythm-fixtures", "--ui-life-journal-reset-pins"
+        ]
+        launchApp(with: configuration)
         navigateToLife()
         let quickID = pinJournalHabit("Morning Stretch")
         navigateToDashboard()
@@ -86,13 +94,13 @@ final class LifeFlowUITests: SeededUITestBaseCase {
         XCTAssertTrue(element("life-quick-record-date").exists)
         revealRecordFormControl("life-quick-record-result")
         capture("T03-today-quick-record-edit")
-        app.buttons["Did not do"].firstMatch.auditTap()
+        app.buttons["안 함"].firstMatch.auditTap()
         app.buttons["life-quick-record-save"].firstMatch.auditTap()
 
         let receipt = element("dashboard-quick-record-receipt")
         XCTAssertTrue(receipt.waitForExistence(timeout: 5))
         XCTAssertTrue(receipt.label.contains("Morning Stretch"))
-        XCTAssertTrue(receipt.label.contains("Did not do"))
+        XCTAssertTrue(receipt.label.contains("안 함"))
         XCTAssertTrue(app.buttons["dashboard-date-picker"].firstMatch.exists,
                       "Saving should leave Today selected")
         capture("T03-today-quick-record-saved-receipt")
@@ -101,7 +109,7 @@ final class LifeFlowUITests: SeededUITestBaseCase {
         XCTAssertTrue(element("life-quick-record-hero").waitForExistence(timeout: 5))
         revealRecordFormControl("life-quick-record-result")
         let result = app.segmentedControls["life-quick-record-result"].firstMatch
-        XCTAssertTrue(result.buttons["Did not do"].firstMatch.isSelected)
+        XCTAssertTrue(result.buttons["안 함"].firstMatch.isSelected)
         capture("T03-today-quick-record-reopened")
         app.buttons["life-quick-record-cancel"].firstMatch.auditTap()
         XCTAssertTrue(element("life-quick-record-hero").waitForNonExistence(timeout: 5))
