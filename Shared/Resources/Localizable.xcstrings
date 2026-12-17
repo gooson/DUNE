@@ -21627,7 +21627,21 @@
       }
     },
     "Day %@" : {
-
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@日目"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@일 차"
+          }
+        }
+      }
     },
     "Day %lld" : {
       "extractionState" : "manual",
