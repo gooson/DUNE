@@ -25,7 +25,7 @@ REPO = next(path for path in HERE.parents if (path / "DUNE").is_dir())
 DEVICE_LABELS = {"regular": "일반 iPhone", "ipad": "iPad", "duo": "iPhone Duo · 외부 화면",
                  "duo-open": "iPhone Duo · 내부 화면"}
 IPAD_ONLY = {"S07"}  # A separate workout insights window exists only on iPad.
-UNROUTED = {"W17", "W18"}  # TemplateWorkoutView and its reorder sheet have no app call site.
+UNROUTED = {"A04", "W17", "W18"}  # Retired iOS 3D map and unused workout template routes.
 BUILDER = runpy.run_path(str(HERE / "build-phone-design-maps.py"))
 ROWS = BUILDER["catalog"](BUILDER["sources"]())
 SCREEN_PATTERN = re.compile(r"identifier: '([^']*(?:screen|sheet)[^']*)'")

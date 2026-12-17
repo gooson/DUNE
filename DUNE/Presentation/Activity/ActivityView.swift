@@ -58,8 +58,6 @@ struct NotificationActivityDestination: Identifiable, Hashable {
         switch destination {
         case .muscleMap:
             "muscle-map-\(requestID)"
-        case .muscleMap3D:
-            "muscle-map-3d-\(requestID)"
         case .personalRecords:
             "personal-records-\(requestID)-\(destination.hashValue)"
         case .consistency:
@@ -1238,8 +1236,6 @@ struct ActivityView: View {
                 fatigueStates: viewModel.fatigueStates,
                 evidence: viewModel.muscleMapEvidence
             )
-        case .muscleMap3D:
-            MuscleMap3DView(fatigueStates: viewModel.fatigueStates, highlightedMuscle: nil)
         case .personalRecords(let preselectedKind):
             PersonalRecordsDetailView(
                 records: viewModel.personalRecords,
