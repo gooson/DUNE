@@ -37,6 +37,45 @@ final class TodayInsightUITests: SeededUITestBaseCase {
         XCTAssertTrue(element("today-insight-evidence-cutoff").waitForExistence(timeout: 8))
     }
 
+    func testMidnightEmptyInsightAndTimelineInDarkAppearance() {
+        var configuration = launchConfiguration
+        let replacements = ["--ui-dashboard-hour": "2", "--ui-test-style": "dark"]
+        for (option, value) in replacements {
+            if let index = configuration.additionalArguments.firstIndex(of: option) {
+                configuration.additionalArguments[index + 1] = value
+            }
+        }
+        configuration.additionalArguments += ["--ui-dashboard-minute", "20", "--ui-today-brief-no-plan"]
+        configuration.additionalEnvironment["DUNE_UI_VITAL_SOURCE"] = "today-brief-empty-today"
+        launchApp(with: configuration)
+
+        let scroll = app.scrollViews["dashboard-root-scroll"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible("today-insight-card", in: scroll))
+        XCTAssertTrue(element("today-date-sleep").waitForExistence(timeout: 10))
+        XCTAssertFalse(element("today-brief-sleep").exists,
+                       "Missing sleep must remain a status, not a zero measurement")
+        capture("T03-today-visual-empty-0220-dark-insight")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("today-timeline-open", maxSwipes: 8))
+        XCTAssertTrue(element("today-timeline-dial-preview").exists)
+        XCTAssertTrue(element("today-timeline-now").exists)
+        capture("T03-today-visual-empty-0220-dark-timeline-preview")
+        openEvidence()
+        XCTAssertTrue(element("today-insight-evidence-cutoff").exists)
+        capture("T22-today-visual-empty-0220-dark-evidence")
+
+        let back = app.navigationBars.buttons.firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 5))
+        back.tap()
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("today-timeline-open", maxSwipes: 8))
+        app.buttons["today-timeline-open"].firstMatch.tap()
+        XCTAssertTrue(element("today-timeline-empty").waitForExistence(timeout: 10),
+                      "02:20 fixture must have no timed or untimed records")
+        XCTAssertTrue(element("today-timeline-dial-detail").exists)
+        XCTAssertTrue(element("today-timeline-now").exists)
+        XCTAssertFalse(element("today-timeline-timed").exists)
+        capture("T24-today-visual-empty-0220-dark-timeline")
+    }
+
     func testWorkoutPendingThenConfirmedEvidence() {
         var configuration = launchConfiguration
         configuration.additionalArguments.append("--ui-today-insight-pending")
