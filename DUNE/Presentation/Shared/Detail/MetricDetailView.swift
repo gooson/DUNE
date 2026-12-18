@@ -24,9 +24,26 @@ struct MetricDetailView: View {
                     )
                     .staggeredAppear(index: 0)
                 } else {
-                    Text("Recorded period comparison")
-                        .font(DS.Typography.sectionTitle)
-                        .accessibilityIdentifier("trend-historical-heading")
+                    VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                        Text("Recorded period comparison")
+                            .font(DS.Typography.sectionTitle)
+                        if let trendReferenceDate {
+                            Text(trendReferenceDate.formatted(.dateTime.year().month(.abbreviated).day()))
+                                .font(.subheadline)
+                                .foregroundStyle(DS.Color.textSecondary)
+                        }
+                    }
+                    .accessibilityIdentifier("trend-historical-heading")
+                }
+
+                if HealthTrendMetric(category: metric.category) != nil {
+                    NavigationLink {
+                        SettingsDetailView(route: .healthAlerts, onOpen: { _ in })
+                    } label: {
+                        Label("Trend alert settings", systemImage: "bell.badge")
+                            .font(.caption)
+                    }
+                    .accessibilityIdentifier("trend-alert-settings-link")
                 }
 
                 StandardCard {
@@ -67,6 +84,13 @@ struct MetricDetailView: View {
 
                         if viewModel.showTrendComparison, let comparison = viewModel.trendComparison {
                             trendComparisonSummary(comparison)
+                        } else if viewModel.showTrendComparison {
+                            Text(viewModel.isLoading ? String(localized: "Loading comparison…") :
+                                 viewModel.errorMessage == nil ? String(localized: "No comparison records") :
+                                 String(localized: "Comparison unavailable"))
+                                .font(.caption)
+                                .foregroundStyle(DS.Color.textSecondary)
+                                .accessibilityIdentifier("trend-comparison-status")
                         }
 
                         MetricHistorySummary(
@@ -286,12 +310,10 @@ struct MetricDetailView: View {
     // MARK: - Chart Header
 
     private var chartHeader: some View {
-        HStack {
+        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
             Text("History")
                 .font(DS.Typography.sectionTitle)
-
-            Spacer()
-
+            HStack(spacing: DS.Spacing.xs) {
             Button {
                 withAnimation(DS.Animation.snappy) {
                     viewModel.showTrendLine.toggle()
@@ -322,11 +344,7 @@ struct MetricDetailView: View {
             if HealthTrendMetric(category: metric.category) != nil {
                 Button {
                     withAnimation(DS.Animation.snappy) {
-                        viewModel.showTrendComparison.toggle()
-                        if viewModel.showTrendComparison {
-                            viewModel.showTrendLine = false
-                            viewModel.selectedPeriod = .month
-                        }
+                        viewModel.toggleTrendComparison()
                     }
                 } label: {
                     Text("Period averages")
@@ -338,6 +356,7 @@ struct MetricDetailView: View {
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("trend-mode-compare")
                 .sensoryFeedback(.selection, trigger: viewModel.showTrendComparison)
+            }
             }
         }
     }
@@ -382,11 +401,11 @@ struct MetricDetailView: View {
                 trendMeanColumn(title: String(localized: "Previous average"),
                                 count: comparison.baselineCount,
                                 interval: comparison.baselineInterval,
-                                average: comparison.isReady ? comparison.baselineAverage : nil)
+                                average: comparison.isReady ? comparison.baselineAverage : nil, isRecent: false)
                 trendMeanColumn(title: String(localized: "Recent average"),
                                 count: comparison.recentCount,
                                 interval: comparison.recentInterval,
-                                average: comparison.isReady ? comparison.recentAverage : nil)
+                                average: comparison.isReady ? comparison.recentAverage : nil, isRecent: true)
             }
             Divider()
             HStack(spacing: DS.Spacing.sm) {
@@ -418,9 +437,13 @@ struct MetricDetailView: View {
         .accessibilityIdentifier("trend-comparison-summary")
     }
 
-    private func trendMeanColumn(title: String, count: Int, interval: DateInterval, average: Double?) -> some View {
+    private func trendMeanColumn(title: String, count: Int, interval: DateInterval, average: Double?, isRecent: Bool) -> some View {
         VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-            Text(title).font(.caption).foregroundStyle(DS.Color.textSecondary)
+            HStack(spacing: DS.Spacing.xs) {
+                Capsule().fill(isRecent ? metric.category.themeColor : theme.sandColor)
+                    .frame(width: 18, height: 3)
+                Text(title).font(.caption).foregroundStyle(DS.Color.textSecondary)
+            }
             Text(average.map(trendValueString) ?? "—")
                 .font(.headline.monospacedDigit())
             Text("\(count) recorded days")
@@ -441,8 +464,8 @@ struct MetricDetailView: View {
     private func trendComparisonTitle(_ comparison: HealthTrendComparison) -> String {
         guard comparison.isReady else { return String(localized: "Collecting records") }
         switch comparison.direction {
-        case .increase: return String(localized: "Increased for 5 days")
-        case .decrease: return String(localized: "Decreased for 5 days")
+        case .increase: return String(localized: "Above previous average for 5 days")
+        case .decrease: return String(localized: "Below previous average for 5 days")
         case nil: return String(localized: "Similar to previous days")
         }
     }

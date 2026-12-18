@@ -20,7 +20,7 @@ final class HealthTrendUITests: SeededUITestBaseCase {
         let summary = openComparison(category: "hrv")
         XCTAssertTrue(summary.staticTexts["23 recorded days"].exists)
         XCTAssertTrue(summary.staticTexts["5 recorded days"].exists)
-        XCTAssertTrue(summary.staticTexts["Decreased for 5 days"].exists)
+        XCTAssertTrue(summary.staticTexts["Below previous average for 5 days"].exists)
         XCTAssertTrue(summary.staticTexts["Average difference · 13 ms"].exists)
         capture("health-trend-HRV-decrease")
 
@@ -35,7 +35,7 @@ final class HealthTrendUITests: SeededUITestBaseCase {
         let summary = openComparison(category: "hrv")
         XCTAssertTrue(summary.staticTexts["4 recorded days"].exists)
         XCTAssertTrue(summary.staticTexts["Collecting records"].exists)
-        XCTAssertFalse(summary.staticTexts["Decreased for 5 days"].exists)
+        XCTAssertFalse(summary.staticTexts["Below previous average for 5 days"].exists)
         capture("health-trend-HRV-recent-gap")
     }
 
@@ -136,7 +136,7 @@ final class HealthTrendUITests: SeededUITestBaseCase {
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-sleep-summary-card", maxSwipes: 6))
         let badge = app.descendants(matching: .any)["health-trend-summary-sleep"].firstMatch
         XCTAssertTrue(badge.waitForExistence(timeout: 15))
-        XCTAssertTrue(badge.label.contains("Decreased for 5 days"))
+        XCTAssertTrue(badge.label.contains("Below average for 5 days"))
         capture("health-trend-wellness-sleep-summary")
         app.buttons["wellness-hero-sleep"].firstMatch.tap()
         XCTAssertTrue(app.descendants(matching: .any)["metric-detail-screen-sleep"].firstMatch
@@ -157,7 +157,7 @@ final class HealthTrendUITests: SeededUITestBaseCase {
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("dashboard-metric-hrv", maxSwipes: 6))
         let badge = app.descendants(matching: .any)["health-trend-summary-hrv"].firstMatch
         XCTAssertTrue(badge.waitForExistence(timeout: 15))
-        XCTAssertTrue(badge.label.contains("Decreased for 5 days"))
+        XCTAssertTrue(badge.label.contains("Below average for 5 days"))
         capture("health-trend-today-HRV-summary")
         card.tap()
         XCTAssertTrue(app.descendants(matching: .any)["metric-detail-screen-hrv"].firstMatch

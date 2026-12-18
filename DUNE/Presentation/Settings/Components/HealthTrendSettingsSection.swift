@@ -9,6 +9,7 @@ struct HealthTrendSettingsSection: View {
     @State private var selected: [HealthTrendMetric: Bool] = [:]
     @State private var permissionStatus: UNAuthorizationStatus = .notDetermined
     @Environment(\.openURL) private var openURL
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         Section {
@@ -31,6 +32,9 @@ struct HealthTrendSettingsSection: View {
                     .foregroundStyle(.secondary)
                 }
                 if permissionStatus == .denied {
+                    Text("Inbox only")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                     Button("Open notification settings") {
                         if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                     }
@@ -77,6 +81,9 @@ struct HealthTrendSettingsSection: View {
                                   uniquingKeysWith: { _, latest in latest })
         }
         .task { await refreshPermission() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { Task { await refreshPermission() } }
+        }
     }
 
     private func thresholdLabel(for metric: HealthTrendMetric) -> String {

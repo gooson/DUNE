@@ -765,7 +765,7 @@ struct DashboardView: View {
     private func loadDashboard() async {
         viewModel.recentHighRPEStreak = DashboardViewModel.computeHighRPEStreak(from: exerciseRecords)
         await viewModel.loadData(canLoadHealthKitData: canLoadHealthKitData)
-        if canLoadHealthKitData { await viewModel.loadHealthTrendComparisons() }
+        await viewModel.loadHealthTrendComparisons(canLoadHealthKitData: canLoadHealthKitData)
         viewModel.updateYesterdayWorkoutSummary(from: Array(exerciseRecords))
         guard !viewModel.isLoading else { return }
         if !hasAppeared {

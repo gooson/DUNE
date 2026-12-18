@@ -10,9 +10,9 @@ struct HealthTrendSummaryBadge: View {
             HStack(spacing: DS.Spacing.xs) {
                 Image(systemName: direction == .increase ? "arrow.up.right" : "arrow.down.right")
                 if direction == .increase {
-                    Text("Increased for 5 days")
+                    Text("Above average for 5 days")
                 } else {
-                    Text("Decreased for 5 days")
+                    Text("Below average for 5 days")
                 }
                 Text("·")
                 Text(MetricDetailValueFormatter(

@@ -112,10 +112,10 @@ final class DashboardViewModel {
     private(set) var healthTrendComparisons: [HealthMetric.Category: HealthTrendComparison] = [:]
     private var healthTrendQuery: any HealthTrendQuerying = HealthTrendQueryService()
 
-    func loadHealthTrendComparisons() async {
+    func loadHealthTrendComparisons(canLoadHealthKitData: Bool = true) async {
         let arguments = ProcessInfo.processInfo.arguments
         let fixture = arguments.contains("--ui-health-trend-fixture") || arguments.contains("--ui-health-trend-gap")
-        guard (healthKitManager.isAvailable || fixture),
+        guard canLoadHealthKitData, (healthKitManager.isAvailable || fixture),
               !Self.shouldUseSeededUITestFixtures || fixture,
               !arguments.contains("--uitesting") || fixture else {
             healthTrendComparisons = [:]
@@ -273,6 +273,7 @@ final class DashboardViewModel {
         pinnedMetricsStore.save(categories)
         pinnedCategories = pinnedMetricsStore.load()
         invalidateFilteredMetrics()
+        Task { await loadHealthTrendComparisons() }
     }
 
     private func updatePinnedMetrics() {

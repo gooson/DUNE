@@ -5996,6 +5996,23 @@
         }
       }
     },
+    "Above average for 5 days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5日間平均より高めです"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5일째 평균보다 높아요"
+          }
+        }
+      }
+    },
     "Above Moderate — Starting to get hard" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6026,6 +6043,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "개인 범위 초과"
+          }
+        }
+      }
+    },
+    "Above previous average for 5 days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以前の平均を上回る日が5日続きました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 평균보다 높은 날이 5일 이어졌어요"
           }
         }
       }
@@ -11596,6 +11630,23 @@
         }
       }
     },
+    "Below average for 5 days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5日間平均より低めです"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5일째 평균보다 낮아요"
+          }
+        }
+      }
+    },
     "Below Moderate — Slight effort" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -11643,6 +11694,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "개인 범위 미만"
+          }
+        }
+      }
+    },
+    "Below previous average for 5 days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以前の平均を下回る日が5日続きました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 평균보다 낮은 날이 5일 이어졌어요"
           }
         }
       }
@@ -22517,23 +22585,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "카페인 5mg 줄이기"
-          }
-        }
-      }
-    },
-    "Decreased for 5 days" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "5日間低下"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "5일째 감소"
           }
         }
       }
@@ -33612,23 +33663,6 @@
         }
       }
     },
-    "Higher for 5 days" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "5日間高めです"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "5일째 높아요"
-          }
-        }
-      }
-    },
     "Higher numbers mean harder sets" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -36140,6 +36174,23 @@
         }
       }
     },
+    "Inbox only" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリ内通知のみ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림함에서만 확인"
+          }
+        }
+      }
+    },
     "Incline" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -36370,23 +36421,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "카페인 5mg 늘리기"
-          }
-        }
-      }
-    },
-    "Increased for 5 days" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "5日間上昇"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "5일째 증가"
           }
         }
       }
@@ -41373,23 +41407,6 @@
         }
       }
     },
-    "Lower for 5 days" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "5日間低めです"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "5일째 낮아요"
-          }
-        }
-      }
-    },
     "lower than usual" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -45703,6 +45720,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "비교 기록 없음"
+          }
+        }
+      }
+    },
+    "No comparison records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比較できる記録はまだありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비교할 기록이 아직 없어요"
           }
         }
       }
@@ -56192,6 +56226,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "최근 평균은 %1$@ %2$@, 이전 평균은 %3$@ %4$@예요."
+          }
+        }
+      }
+    },
+    "Recent average: %@. Previous average: %@. Change: %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近の平均は%1$@、以前の平均は%2$@、差は%3$@です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 평균은 %1$@, 이전 평균은 %2$@, 차이는 %3$@예요."
           }
         }
       }
@@ -77345,6 +77396,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "추세"
+          }
+        }
+      }
+    },
+    "Trend alert settings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "傾向の変化の通知設定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추세 변화 알림 설정"
           }
         }
       }

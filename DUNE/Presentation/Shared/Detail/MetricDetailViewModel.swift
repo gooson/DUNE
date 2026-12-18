@@ -15,12 +15,13 @@ final class MetricDetailViewModel {
                 loadedHistoryRange = nil
                 clearVisibleSummarySource()
                 resetScrollPosition()
-                triggerReload()
+                if !isConfiguring { triggerReload() }
             }
         }
     }
     var scrollPosition: Date = .now {
         didSet {
+            if isConfiguring { return }
             scheduleHistoryPrefetch()
             scrollDebounceTask?.cancel()
             scrollDebounceTask = Task { @MainActor in
@@ -32,8 +33,21 @@ final class MetricDetailViewModel {
     }
     var showTrendLine: Bool = false
     var showTrendComparison: Bool = false
+
+    func toggleTrendComparison() {
+        showTrendComparison.toggle()
+        guard showTrendComparison else { return }
+        showTrendLine = false
+        if selectedPeriod == .month {
+            resetScrollPosition()
+            invalidateScrollCache()
+        } else {
+            selectedPeriod = .month
+        }
+    }
     private(set) var trendComparison: HealthTrendComparison?
     private var pinnedTrendReferenceDate: Date?
+    private var isConfiguring = false
     var chartData: [ChartDataPoint] = [] {
         didSet {
             invalidateScrollCache()
@@ -128,6 +142,8 @@ final class MetricDetailViewModel {
         trendReferenceDate: Date? = nil,
         preferTrendComparison: Bool = false
     ) {
+        isConfiguring = true
+        defer { isConfiguring = false }
         invalidateReloadRequests()
         cancelHistoryPrefetch()
         scrollDebounceTask?.cancel()
@@ -150,12 +166,12 @@ final class MetricDetailViewModel {
         default:
             self.metricUnit = metricUnit ?? ""
         }
-        resetScrollPosition()
         if (trendReferenceDate != nil || preferTrendComparison), HealthTrendMetric(category: category) != nil {
             selectedPeriod = .month
             showTrendComparison = true
             showTrendLine = false
         }
+        resetScrollPosition()
     }
 
     func loadData(historyNavigation: Bool = false) async {
@@ -276,7 +292,12 @@ final class MetricDetailViewModel {
 
     /// Label showing the currently visible date range, like Health app.
     var visibleRangeLabel: String {
-        selectedPeriod.visibleRangeLabel(from: scrollPosition)
+        if showTrendComparison, let comparison = trendComparison {
+            let lastDay = comparison.recentInterval.end.addingTimeInterval(-1)
+            return comparison.baselineInterval.start.formatted(.dateTime.month(.abbreviated).day()) +
+                " – " + lastDay.formatted(.dateTime.month(.abbreviated).day())
+        }
+        return selectedPeriod.visibleRangeLabel(from: scrollPosition)
     }
 
     /// Public accessor for trend line (respects showTrendLine toggle).
@@ -347,6 +368,12 @@ final class MetricDetailViewModel {
         let calendar = Calendar.current
         let visibleEnd = scrollPosition.addingTimeInterval(selectedPeriod.visibleDomainSeconds)
         let comparisonEnd = min(calendar.startOfDay(for: visibleEnd), calendar.startOfDay(for: source.referenceDate))
+        guard let comparisonStart = calendar.date(byAdding: .day, value: -31, to: comparisonEnd),
+              source.coverage.start <= comparisonStart,
+              source.coverage.end >= comparisonEnd else {
+            trendComparison = nil
+            return
+        }
         let sourceDays = source.points.map { HealthTrendDay(date: $0.date, value: $0.value) }
         let days = metric == .weight
             ? EvaluateHealthTrendUseCase.dailyWeightAverages(sourceDays, calendar: calendar)
@@ -398,6 +425,12 @@ final class MetricDetailViewModel {
 
     /// Resets scroll position to show the current period (latest data at the right edge).
     private func resetScrollPosition() {
+        if selectedPeriod == .month, showTrendComparison,
+           let start = Calendar.current.date(byAdding: .day, value: -31,
+                                             to: Calendar.current.startOfDay(for: historyReferenceDate)) {
+            scrollPosition = start
+            return
+        }
         let range = selectedPeriod.dateRange(offset: 0, referenceDate: historyReferenceDate)
         scrollPosition = range.start
     }
@@ -435,9 +468,14 @@ final class MetricDetailViewModel {
     func stepVisiblePeriod(by direction: Int) {
         guard direction == -1 || direction == 1 else { return }
         guard direction == -1 ? canStepBackward : canStepForward else { return }
-        scrollPosition = scrollPosition.addingTimeInterval(
-            Double(direction) * selectedPeriod.visibleDomainSeconds
-        )
+        if selectedPeriod == .month && showTrendComparison,
+           let stepped = Calendar.current.date(byAdding: .day, value: direction * 31, to: scrollPosition) {
+            scrollPosition = stepped
+        } else {
+            scrollPosition = scrollPosition.addingTimeInterval(
+                Double(direction) * selectedPeriod.visibleDomainSeconds
+            )
+        }
     }
 
     private func historyWindow(around position: Date) -> (start: Date, end: Date) {
