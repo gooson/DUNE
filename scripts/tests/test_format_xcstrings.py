@@ -84,6 +84,25 @@ class StringCatalogFormattingTests(unittest.TestCase):
                     else:
                         self.assertNotEqual(unit["value"], phrase)
 
+    def test_siri_app_name_synonyms_are_longer_than_two_characters(self):
+        for target in ("DUNE", "DUNEWatch"):
+            resources = ROOT / target / "Resources"
+            info = plistlib.loads((resources / "Info.plist").read_bytes())
+            strings = json.loads((resources / "InfoPlist.xcstrings").read_bytes())["strings"]
+            for alias in info["INAlternativeAppNames"]:
+                key = alias["INAlternativeAppName"]
+                for locale in ("en", "ko", "zh-Hans", "zh-Hant", "ja", "es"):
+                    with self.subTest(target=target, alias=key, locale=locale):
+                        value = strings[key]["localizations"][locale]["stringUnit"]["value"]
+                        self.assertGreater(len(value.strip()), 2, value)
+
+    def test_app_targets_declare_exempt_encryption(self):
+        for target in ("DUNE", "DUNEWatch", "DUNEVision"):
+            with self.subTest(target=target):
+                path = ROOT / target / "Resources/Info.plist"
+                info = plistlib.loads(path.read_bytes())
+                self.assertIs(info["ITSAppUsesNonExemptEncryption"], False)
+
     def test_manual_check_rejects_extracted_entries_without_rewriting(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             catalog = Path(temporary_directory) / "InfoPlist.xcstrings"
