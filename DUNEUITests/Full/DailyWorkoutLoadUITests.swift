@@ -175,7 +175,7 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
         XCTAssertEqual(element(ID.value).label, "60")
         XCTAssertEqual(element(ID.range).label, "40.6–42.8")
         let status = element(ID.status).label
-        XCTAssertTrue(status.contains("17.2") && status.contains("above the suggested upper limit"),
+        XCTAssertTrue(status.contains("17.2 points above the suggested upper limit"),
                       "Two zone 5 workouts total 60, which exceeds the 42.8 upper limit by 17.2: \(status)")
         capture("A01 Workout load above suggested range")
     }
@@ -185,7 +185,7 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
         XCTAssertEqual(element(ID.value).label, "12")
         XCTAssertEqual(element(ID.range).label, "40.6–42.8")
         let status = element(ID.status).label
-        XCTAssertTrue(status.contains("28.6") && status.contains("below the suggested lower limit"),
+        XCTAssertTrue(status.contains("28.6 points below the suggested lower limit"),
                       "Two zone 1 workouts total 12, which is below the 40.6 lower limit by 28.6: \(status)")
         capture("A01 Workout load below suggested range")
     }

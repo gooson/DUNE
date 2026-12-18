@@ -521,10 +521,10 @@ private enum WorkoutLoadDisplay {
             return status(snapshot)
         }
         if value < range.lowerBound {
-            return "\(points(range.lowerBound - value)) below the suggested lower limit"
+            return "\(points(range.lowerBound - value)) points below the suggested lower limit"
         }
         if value > range.upperBound {
-            return "\(points(value - range.upperBound)) above the suggested upper limit"
+            return "\(points(value - range.upperBound)) points above the suggested upper limit"
         }
         return status(snapshot)
     }
