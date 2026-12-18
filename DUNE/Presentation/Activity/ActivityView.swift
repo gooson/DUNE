@@ -66,10 +66,8 @@ struct NotificationActivityDestination: Identifiable, Hashable {
             "exercise-mix-\(requestID)"
         case .trainingReadiness:
             "training-readiness-\(requestID)"
-        case .workoutLoadEvidence:
-            "workout-load-evidence-\(requestID)"
-        case .workoutLoadContributions:
-            "workout-load-contributions-\(requestID)"
+        case .workoutLoadDetail:
+            "workout-load-detail-\(requestID)"
         case .weeklyStats:
             "weekly-stats-\(requestID)"
         case .injuryRisk:
@@ -1256,10 +1254,8 @@ struct ActivityView: View {
                 scoreRefreshService: scoreRefreshService,
                 fatigueStates: viewModel.readinessFatigueStates
             )
-        case .workoutLoadEvidence:
-            DailyWorkoutLoadEvidenceView(snapshot: viewModel.dailyWorkoutLoad)
-        case .workoutLoadContributions:
-            DailyWorkoutLoadContributionsView(snapshot: viewModel.dailyWorkoutLoad)
+        case .workoutLoadDetail:
+            DailyWorkoutLoadDetailView(snapshot: viewModel.dailyWorkoutLoad)
         case .weeklyStats:
             WeeklyStatsDetailView()
         case .injuryRisk:
