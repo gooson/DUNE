@@ -1,0 +1,106 @@
+Attributes: Application, 0x108042440, pid: 3846, label: 'DUNE'
+Element subtree:
+ →Application, 0x108042440, pid: 3846, label: 'DUNE'
+    Window (Main), 0x1080403c0, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x108040500, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x108040780, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x1080408c0, {{0.0, 0.0}, {466.0, 678.0}}
+          Other, 0x108040a00, {{0.0, 0.0}, {466.0, 678.0}}
+            Other, 0x108040b40, {{0.0, 0.0}, {466.0, 678.0}}
+              Other, 0x108040dc0, {{0.0, 0.0}, {382.0, 644.0}}
+              Other, 0x108040f00, {{0.0, 0.0}, {466.0, 678.0}}
+                Other, 0x108041040, {{0.0, 0.0}, {466.0, 678.0}}
+                  Other, 0x108041180, {{0.0, 0.0}, {466.0, 678.0}}
+                    Other, 0x1080412c0, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x108041400, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x108041540, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x108041a40, {{0.0, 0.0}, {466.0, 678.0}}
+                            Toolbar, 0x108041b80, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x108041cc0, {{0.0, 0.0}, {466.0, 678.0}}
+                            NavigationBar, 0x108041e00, {{0.0, 24.0}, {466.0, 58.0}}, identifier: 'Suggested Range'
+                              StaticText, 0x108042080, {{20.0, 37.7}, {140.7, 20.7}}, label: 'Suggested Range'
+                            Other, 0x1080421c0, {{0.0, 0.0}, {466.0, 678.0}}
+                              Other, 0x108043d40, {{0.0, 0.0}, {466.0, 678.0}}
+                                Other, 0x108042f80, {{0.0, 0.0}, {466.0, 678.0}}
+                                  Other, 0x108043980, {{0.0, 0.0}, {466.0, 678.0}}
+                                    Image, 0x108043c00, {{-13.3, 0.0}, {492.7, 678.0}}
+                                    ScrollView, 0x108043ac0, {{0.0, 0.0}, {466.0, 678.0}}
+                                      Other, 0x1080435c0, {{0.0, 0.0}, {466.0, 678.0}}
+                                        Other, 0x108043840, {{0.0, 0.0}, {466.0, 122.0}}
+                                      Other, 0x108043700, {{0.0, 0.0}, {466.0, 678.0}}
+                                      Other, 0x108043200, {{0.0, 82.0}, {382.0, 490.3}}
+                                        StaticText, 0x108043480, {{16.0, 98.0}, {279.7, 40.7}}, identifier: 'activity-workout-load-evidence-title', label: 'Suggested Range'
+                                        StaticText, 0x108043340, {{32.0, 170.7}, {141.7, 33.7}}, label: '40.6–42.8'
+                                        StaticText, 0x1080430c0, {{32.0, 212.3}, {88.7, 20.3}}, label: 'Load points'
+                                        StaticText, 0x108042d00, {{32.0, 280.7}, {318.0, 37.7}}, identifier: 'activity-workout-load-baseline', label: 'Personal workout baseline, 47.2, 12 workout days in the previous 28 days'
+                                          StaticText, 0x108042300, {{32.0, 280.7}, {187.7, 18.0}}, label: 'Personal workout baseline'
+                                          StaticText, 0x108042bc0, {{319.3, 280.7}, {30.7, 18.0}}, label: '47.2'
+                                          StaticText, 0x108042a80, {{32.0, 302.7}, {242.0, 15.7}}, label: '12 workout days in the previous 28 days'
+                                        StaticText, 0x108042800, {{32.0, 342.7}, {135.0, 18.0}}, label: 'Training Readiness'
+                                        StaticText, 0x108042940, {{332.0, 342.7}, {18.0, 18.0}}, label: '72'
+                                        StaticText, 0x1080426c0, {{32.0, 385.0}, {176.3, 18.0}}, label: 'Sleep used for readiness'
+                                        StaticText, 0x108042580, {{268.7, 385.0}, {81.3, 18.0}}, label: '7 hr, 12 min'
+                                        StaticText, 0x108041f40, {{32.0, 415.0}, {42.0, 15.7}}, label: 'Dec 18'
+                                        StaticText, 0x108041900, {{16.0, 462.7}, {330.3, 33.7}}, label: 'The range uses the previous 28 days of workouts with intensity data. Today's readiness can lower the range.'
+                                        Button, 0x108041680, {{16.0, 512.3}, {350.0, 44.0}}, identifier: 'activity-workout-load-evidence-contributions-link', label: 'Workout Contributions'
+                                          StaticText, 0x1080417c0, {{16.0, 512.3}, {350.0, 44.0}}, label: 'Workout Contributions'
+                                          Image, 0x108040c80, {{184.3, 530.0}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Forward'
+                                      Other, 0x108040640, {{433.0, 82.0}, {30.0, 537.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x103299cc0, {{460.0, 156.7}, {3.0, 459.3}}
+                                      Other, 0x108048000, {{433.0, 82.0}, {30.0, 537.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x108048140, {{460.0, 156.7}, {3.0, 459.3}}
+                Other, 0x108048280, {{0.0, 0.0}, {466.0, 678.0}}
+                  Toolbar, 0x1080483c0, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x108048500, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x108048640, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x108048780, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x1080488c0, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x108048a00, {{394.0, 174.0}, {48.0, 48.0}}
+                              Other, 0x108048b40, {{394.0, 174.0}, {48.0, 48.0}}
+                                Other, 0x108048c80, {{399.0, 179.0}, {38.0, 38.0}}
+                                  Other, 0x108048dc0, {{399.0, 179.0}, {38.0, 38.0}}
+                                    Button, 0x108048f00, {{399.0, 179.0}, {38.0, 38.0}}, identifier: 'BackButton', label: 'Back'
+                        Other, 0x108049040, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x108049180, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x1080492c0, {{394.0, 442.0}, {48.0, 212.0}}
+                              Other, 0x108049400, {{394.0, 442.0}, {48.0, 212.0}}
+                                Other, 0x108049540, {{394.0, 442.0}, {48.0, 212.0}}
+                                  Other, 0x108049680, {{394.0, 442.0}, {48.0, 212.0}}
+                                    Other, 0x1080497c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                      Other, 0x108049900, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x108049a40, {{394.0, 442.0}, {44.0, 58.0}}
+                                        Other, 0x108049b80, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Button, 0x108049cc0, {{396.0, 444.0}, {44.0, 58.0}}, identifier: 'tab-today', label: 'Today'
+                                            Image, 0x108049e00, {{405.3, 456.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: 'Heart on a text clipboard, filled'
+                                          Button, 0x108049f40, {{396.0, 494.0}, {44.0, 58.0}}, identifier: 'tab-activity', label: 'Activity', Selected
+                                            Image, 0x10804a080, {{406.3, 507.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: 'Flame'
+                                          Button, 0x10804a1c0, {{396.0, 544.0}, {44.0, 58.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                                            Image, 0x10804a300, {{403.7, 560.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: 'Leaf'
+                                          Button, 0x10804a440, {{396.0, 594.0}, {44.0, 58.0}}, identifier: 'tab-life', label: 'Life'
+                                            Image, 0x10804a580, {{402.0, 609.3}, {32.0, 27.3}}, identifier: 'checklist', label: 'Checklist with checkmarks'
+                                        Other, 0x10804a6c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x10804a800, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Other, 0x10804a940, {{394.0, 442.0}, {48.0, 212.0}}
+                                            Other, 0x10804aa80, {{394.0, 442.0}, {48.0, 212.0}}
+                                              Other, 0x10804abc0, {{394.0, 442.0}, {48.0, 212.0}}
+                                                Other, 0x10804ad00, {{394.0, 442.0}, {48.0, 212.0}}
+                                                  Other, 0x10804ae40, {{394.0, 442.0}, {48.0, 212.0}}
+                                              Other, 0x10804af80, {{394.0, 442.0}, {48.0, 212.0}}
+                                                Other, 0x10804b0c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x10804b200, {{396.0, 494.0}, {44.0, 58.0}}
+                                          Other, 0x10804b340, {{396.0, 494.0}, {44.0, 58.0}}
+                                            Other, 0x10804b480, {{396.0, 494.0}, {44.0, 58.0}}
+                                            Other, 0x10804b5c0, {{396.0, 494.0}, {44.0, 58.0}}
+                                              Other, 0x10804b700, {{396.0, 494.0}, {44.0, 58.0}}
+                                                Other, 0x10804b840, {{396.0, 494.0}, {44.0, 58.0}}
+                                                  Other, 0x10804b980, {{396.0, 494.0}, {44.0, 58.0}}
+                                                Other, 0x10804bac0, {{396.0, 494.0}, {44.0, 58.0}}
+                                              Other, 0x10804bc00, {{396.0, 494.0}, {44.0, 58.0}}
+              Other, 0x10804bd40, {{191.0, 322.0}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x108042440, pid: 3846, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x10804be80, pid: 3846, label: 'DUNE'
+  }

@@ -1397,6 +1397,40 @@
         }
       }
     },
+    "%@ points above the suggested upper limit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推奨上限を%@ポイント上回っています"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "권장 상한보다 %@점 높아요"
+          }
+        }
+      }
+    },
+    "%@ points below the suggested lower limit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推奨下限を%@ポイント下回っています"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "권장 하한보다 %@점 낮아요"
+          }
+        }
+      }
+    },
     "%@ progress" : {
       "extractionState" : "manual",
       "localizations" : {

@@ -1,0 +1,537 @@
+Optional(Attributes: Application, 0x10aa8cb40, pid: 98762, label: 'DUNE'
+Element subtree:
+ →Application, 0x10aa8cb40, pid: 98762, label: 'DUNE'
+    Window (Main), 0x10aa8cdc0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10aa8cf00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10aa8d2c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10aa8d400, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10aa8ef80, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10aa8ed00, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10aa8ee40, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10aa8ea80, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10aa8f200, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10aa8fac0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10aa8cc80, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x10aa8e940, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10aa8c140, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x10aa8e1c0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Activity'
+                              Button, 0x10aa8f340, {{20.0, 66.0}, {36.0, 36.0}}, identifier: 'activity-workout-menu', label: '운동 메뉴'
+                              StaticText, 0x10aa8f480, {{164.7, 71.3}, {72.7, 25.3}}, label: 'Activity'
+                              Other, 0x10aa8f5c0, {{265.3, 66.0}, {58.0, 36.0}}
+                                Other, 0x10aa8f700, {{265.3, 66.0}, {58.0, 36.0}}
+                                  Button, 0x10aa8c780, {{265.3, 66.0}, {58.0, 36.0}}, identifier: 'app-tab-toolbar-settings', label: '설정'
+                              Other, 0x10aa8f840, {{339.3, 66.0}, {42.7, 36.0}}
+                                Other, 0x10aa8f980, {{339.3, 66.0}, {42.7, 36.0}}
+                                  Button, 0x10aa8e080, {{339.3, 66.0}, {42.7, 36.0}}, identifier: 'activity-toolbar-add', label: '추가'
+                            Other, 0x10aa8c280, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10aa8fc00, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x10aa8fd40, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x10aa8d900, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Image, 0x10aa8da40, {{-0.3, -60.0}, {402.7, 934.0}}
+                                    ScrollView, 0x10aa8d180, {{-0.3, 0.0}, {402.7, 874.0}}, identifier: 'activity-root-scroll'
+                                      Other, 0x10aa8d7c0, {{-0.3, -1157.0}, {402.7, 18275.7}}
+                                        Button, 0x10aa8c3c0, {{35.7, -1113.0}, {331.0, 397.3}}, identifier: 'activity-hero-readiness', label: 'READINESS, 68, 보통, 일반 훈련 가능 — HRV에 주의가 필요합니다'
+                                          StaticText, 0x10aa8e580, {{35.7, -1113.0}, {331.0, 51.3}}, identifier: 'card-navigation-header', label: 'READINESS'
+                                            StaticText, 0x10aa8f0c0, {{35.7, -1113.0}, {331.0, 51.3}}, identifier: 'activity-hero-heading', label: 'READINESS'
+                                            Image, 0x10aa8c000, {{293.3, -1106.3}, {22.0, 38.0}}, identifier: 'chevron.right', label: '앞으로'
+                                          StaticText, 0x10aa8dcc0, {{35.7, -1043.7}, {77.0, 71.7}}, identifier: 'activity-hero-score-external', label: '68'
+                                          StaticText, 0x10aa8de00, {{35.7, -960.0}, {95.3, 65.7}}, label: '보통'
+                                          StaticText, 0x10aa8df40, {{35.7, -890.3}, {331.0, 174.7}}, label: '일반 훈련 가능 — HRV에 주의가 필요합니다'
+                                        Button, 0x10aa8d040, {{35.7, -697.7}, {44.0, 44.0}}, identifier: 'hero-share-readiness', label: '이미지 공유', value: 훈련 준비도
+                                        Other, 0x10aa8c640, {{35.7, -635.7}, {331.0, 770.7}}, identifier: 'activity-hero-components'
+                                          Other, 0x10aa8e300, {{35.7, -622.7}, {316.0, 385.3}}, identifier: 'activity-readiness-measurement-dates'
+                                            StaticText, 0x10aa8e440, {{35.7, -622.7}, {316.0, 51.3}}, label: '사용한 기록의 날짜'
+                                            StaticText, 0x10aa8e6c0, {{35.7, -567.3}, {177.7, 104.7}}, label: 'HRV, 12월 18일'
+                                              StaticText, 0x10aa8e800, {{35.7, -567.3}, {84.3, 51.3}}, label: 'HRV'
+                                              StaticText, 0x10aa8c8c0, {{35.7, -514.0}, {177.7, 51.3}}, label: '12월 18일'
+                                            StaticText, 0x10aa8c500, {{35.7, -454.7}, {232.7, 104.7}}, label: '안정시 심박수, 12월 18일'
+                                              StaticText, 0x10aa8d680, {{35.7, -454.7}, {232.7, 51.3}}, label: '안정시 심박수'
+                                              StaticText, 0x10aa8ebc0, {{35.7, -401.3}, {177.7, 51.3}}, label: '12월 18일'
+                                            StaticText, 0x10728f840, {{35.7, -342.0}, {177.7, 104.7}}, label: '수면, 12월 18일'
+                                              StaticText, 0x10728ef80, {{35.7, -342.0}, {74.7, 51.3}}, label: '수면'
+                                              StaticText, 0x10728f700, {{35.7, -288.7}, {177.7, 51.3}}, label: '12월 18일'
+                                          StaticText, 0x10728f5c0, {{35.7, -225.3}, {304.7, 102.3}}, label: '구성 점수 · 100점 기준'
+                                          StaticText, 0x10728f480, {{35.7, -111.0}, {331.0, 69.7}}, label: 'HRV, 54, /100'
+                                            StaticText, 0x10728ee40, {{35.7, -107.3}, {84.3, 51.3}}, label: 'HRV'
+                                            StaticText, 0x10728f340, {{216.7, -111.0}, {62.7, 58.7}}, label: '54'
+                                            StaticText, 0x10728f200, {{281.3, -102.3}, {85.3, 48.0}}, label: '/100'
+                                            Other, 0x10728ebc0, {{35.7, -48.3}, {331.0, 7.0}}
+                                          StaticText, 0x1073eebc0, {{35.7, -29.3}, {331.0, 69.7}}, label: '수면, 82, /100'
+                                            StaticText, 0x1073ee940, {{35.7, -25.7}, {74.7, 51.3}}, label: '수면'
+                                            StaticText, 0x1073ecb40, {{216.7, -29.3}, {62.7, 58.7}}, label: '82'
+                                            StaticText, 0x1073ef340, {{281.3, -20.7}, {85.3, 48.0}}, label: '/100'
+                                            Other, 0x1073edb80, {{35.7, 33.3}, {331.0, 7.0}}
+                                          StaticText, 0x1073ef980, {{35.7, 52.3}, {331.0, 69.7}}, label: '회복, 82, /100'
+                                            StaticText, 0x1073ef0c0, {{35.7, 56.0}, {74.7, 51.3}}, label: '회복'
+                                            StaticText, 0x1073ee580, {{216.7, 52.3}, {62.7, 58.7}}, label: '82'
+                                            StaticText, 0x1073efc00, {{281.3, 61.0}, {85.3, 48.0}}, label: '/100'
+                                            Other, 0x1073ee1c0, {{35.7, 115.0}, {331.0, 7.0}}
+                                        Button, 0x1073ee080, {{35.7, 153.0}, {331.0, 102.3}}, identifier: 'activity-hero-history-disclosure', label: '준비도 변화와 근거', value: 접힘
+                                          StaticText, 0x1073ef700, {{35.7, 153.0}, {241.3, 102.3}}, label: '준비도 변화와 근거'
+                                          Image, 0x1073ed540, {{323.3, 193.0}, {38.0, 22.0}}, identifier: 'chevron.down', label: '아래로 이동'
+                                        StaticText, 0x1073ed400, {{37.0, 311.0}, {318.8, 63.7}}, identifier: 'activity-workout-load-card', label: '오늘 운동량'
+                                        StaticText, 0x1073ed2c0, {{31.5, 391.3}, {78.3, 71.7}}, identifier: 'activity-workout-load-value', label: '42'
+                                        StaticText, 0x1073ef5c0, {{31.5, 465.0}, {158.0, 51.3}}, label: '부하 점수'
+                                        StaticText, 0x1073eed00, {{31.5, 524.3}, {158.0, 51.3}}, label: '권장 범위'
+                                        StaticText, 0x1073ef480, {{31.5, 577.7}, {267.3, 65.7}}, identifier: 'activity-workout-load-range', label: '40.6–42.8'
+                                        StaticText, 0x1073eef80, {{31.5, 655.3}, {285.0, 116.7}}, identifier: 'activity-workout-load-status', label: '권장 범위 안에 있어요'
+                                        Button, 0x1073eee40, {{31.7, 883.0}, {339.0, 58.7}}, identifier: 'activity-workout-load-evidence-link', label: '권장 범위 근거'
+                                          StaticText, 0x1073efd40, {{31.7, 883.0}, {339.0, 58.7}}, label: '권장 범위 근거'
+                                          Image, 0x10eca4000, {{318.7, 895.3}, {22.0, 38.0}}, identifier: 'chevron.right', label: '앞으로'
+                                        Button, 0x10eca4140, {{31.7, 942.7}, {339.0, 58.7}}, identifier: 'activity-workout-load-contributions-link', label: '운동별 기여'
+                                          StaticText, 0x10eca4280, {{31.7, 942.7}, {339.0, 58.7}}, label: '운동별 기여'
+                                          Image, 0x10eca43c0, {{266.3, 955.0}, {22.0, 38.0}}, identifier: 'chevron.right', label: '앞으로'
+                                        Other, 0x10eca4500, {{15.7, 1033.3}, {371.0, 614.3}}, identifier: 'activity-section-musclemap'
+                                          Other, 0x10eca4640, {{15.7, 1033.3}, {371.0, 614.3}}
+                                          Button, 0x10eca4780, {{35.7, 1049.3}, {331.0, 62.0}}, identifier: 'activity-musclemap-detail-link', label: '근육 지도'
+                                            Image, 0x10eca48c0, {{47.7, 1053.7}, {22.7, 53.3}}, identifier: 'figure.stand', label: '똑바로 서 있는 사람'
+                                            StaticText, 0x10eca4a00, {{80.2, 1051.0}, {180.0, 58.7}}, label: '근육 지도'
+                                            Image, 0x10eca4b40, {{272.7, 1063.3}, {22.0, 38.0}}, identifier: 'chevron.right', label: '앞으로'
+                                          StaticText, 0x10eca4c80, {{31.5, 1123.3}, {204.3, 153.3}}, label: '모든 13개 근육군 준비 완료'
+                                          Button, 0x10eca4dc0, {{244.0, 1171.0}, {57.7, 57.7}}, identifier: 'activity-muscle-map-algorithm-info', label: '근육 지도 안내'
+                                          SegmentedControl, 0x10eca4f00, {{31.7, 1284.7}, {339.0, 31.0}}, identifier: 'activity-muscle-map-mode'
+                                            Button, 0x10eca5040, {{31.7, 1284.7}, {169.5, 32.0}}, label: '회복', Selected
+                                            Button, 0x10eca5180, {{201.2, 1284.7}, {169.5, 32.0}}, label: '세트'
+                                          Button, 0x10eca52c0, {{108.7, 1377.7}, {56.7, 16.0}}, identifier: 'musclemap-body-front-shoulders', label: '어깨', value: 데이터 없음
+                                          Button, 0x10eca5400, {{118.7, 1380.0}, {36.6, 20.0}}, identifier: 'musclemap-body-front-chest', label: '가슴', value: 완전 회복
+                                          Button, 0x10eca5540, {{123.6, 1373.8}, {26.9, 5.7}}, identifier: 'musclemap-body-front-traps', label: '승모', value: 데이터 없음
+                                          Button, 0x10eca5680, {{236.6, 1378.9}, {56.6, 14.9}}, identifier: 'musclemap-body-back-shoulders', label: '어깨', value: 데이터 없음
+                                          Button, 0x10eca57c0, {{243.5, 1380.9}, {42.8, 15.2}}, identifier: 'musclemap-body-back-lats', label: '광배', value: 데이터 없음
+                                          Button, 0x10eca5900, {{251.3, 1376.7}, {27.3, 29.6}}, identifier: 'musclemap-body-back-traps', label: '승모', value: 데이터 없음
+                                          Button, 0x10eca5a40, {{106.5, 1394.7}, {60.9, 14.9}}, identifier: 'musclemap-body-front-biceps', label: '이두', value: 데이터 없음
+                                          Button, 0x10eca5b80, {{109.7, 1391.2}, {54.7, 22.0}}, identifier: 'musclemap-body-front-triceps', label: '삼두', value: 완전 회복
+                                          Button, 0x10eca5cc0, {{237.0, 1390.7}, {55.9, 12.1}}, identifier: 'musclemap-body-back-triceps', label: '삼두', value: 완전 회복
+                                          Button, 0x10eca5e00, {{97.2, 1410.0}, {79.5, 31.1}}, identifier: 'musclemap-body-front-forearms', label: '전완', value: 데이터 없음
+                                          Button, 0x10eca5f40, {{127.7, 1407.4}, {18.7, 16.4}}, identifier: 'musclemap-body-front-core', label: '코어', value: 충분한 휴식
+                                          Button, 0x10eca6080, {{226.5, 1416.0}, {76.8, 26.0}}, identifier: 'musclemap-body-back-forearms', label: '전완', value: 데이터 없음
+                                          Button, 0x10eca61c0, {{248.1, 1408.1}, {33.6, 25.7}}, identifier: 'musclemap-body-back-back', label: '등', value: 완전 회복
+                                          Button, 0x10eca6300, {{116.9, 1438.0}, {40.3, 45.2}}, identifier: 'musclemap-body-front-quadriceps', label: '대퇴사두', value: 가벼운 피로
+                                          Button, 0x10eca6440, {{246.9, 1432.8}, {36.0, 24.1}}, identifier: 'musclemap-body-back-glutes', label: '둔근', value: 가벼운 피로
+                                          Button, 0x10eca6580, {{247.1, 1453.5}, {35.7, 39.3}}, identifier: 'musclemap-body-back-hamstrings', label: '햄스트링', value: 가벼운 피로
+                                          Button, 0x10eca66c0, {{118.0, 1494.5}, {38.0, 37.6}}, identifier: 'musclemap-body-front-calves', label: '종아리', value: 충분한 휴식
+                                          Button, 0x10eca6800, {{245.9, 1488.5}, {38.1, 30.3}}, identifier: 'musclemap-body-back-calves', label: '종아리', value: 충분한 휴식
+                                          StaticText, 0x10eca6940, {{31.5, 1583.7}, {104.0, 48.0}}, identifier: 'activity-muscle-map-legend-recovery', label: '회복됨'
+                                          StaticText, 0x10eca6a80, {{301.2, 1583.7}, {69.3, 48.0}}, identifier: 'activity-muscle-map-legend-recovery', label: '피로'
+                                        Button, 0x10eca6bc0, {{35.7, 1679.7}, {331.0, 116.7}}, identifier: 'activity-injuryrisk-detail-link', label: '훈련 부담 점검'
+                                          StaticText, 0x10eca6d00, {{97.5, 1679.7}, {190.0, 116.7}}, identifier: 'activity-section-injuryrisk', label: '훈련 부담 점검'
+                                          Image, 0x10eca6e40, {{300.0, 1692.0}, {22.0, 38.0}}, identifier: 'chevron.right', label: '앞으로'
+                                          Image, 0x10eca6f80, {{47.7, 1713.7}, {40.0, 48.3}}, identifier: 'shield.checkered', label: '체크 무늬가 있는 방패'
+                                        Button, 0x10eca70c0, {{31.7, 1808.3}, {339.0, 1117.0}}, identifier: 'activity-injuryrisk-detail-content', label: '3, 낮은 위험, 안전하게 훈련 중이에요 — 계속 이어가세요, 함께 살펴본 훈련 기록, 근력 볼륨, 6,360 kg, 연속 훈련, 3일, 근육 회복, 회복됨, 함께 살펴본 기록이에요. 모든 항목이 부담을 높이는 요인은 아니에요., 1개 활성 부상'
+                                          Other, 0x10eca7200, {{31.7, 1808.3}, {339.0, 1117.0}}
+                                          StaticText, 0x10eca7340, {{47.5, 1824.3}, {37.0, 69.3}}, label: '3'
+                                          StaticText, 0x10eca7480, {{47.5, 1905.7}, {180.0, 58.7}}, label: '낮은 위험'
+                                          StaticText, 0x10eca75c0, {{47.5, 1966.3}, {287.0, 153.3}}, label: '안전하게 훈련 중이에요 — 계속 이어가세요'
+                                          StaticText, 0x10eca7700, {{47.5, 2143.7}, {288.0, 102.3}}, label: '함께 살펴본 훈련 기록'
+                                          StaticText, 0x10eca7840, {{47.5, 2258.0}, {307.2, 119.0}}, label: '근력 볼륨, 6,360 kg'
+                                            StaticText, 0x10eca7980, {{53.0, 2263.0}, {224.2, 51.3}}, label: '근력 볼륨'
+                                            Image, 0x10eca7ac0, {{53.0, 2269.0}, {53.0, 39.3}}, identifier: 'chart.bar.fill', label: '막대 차트'
+                                            StaticText, 0x10eca7c00, {{47.5, 2318.3}, {200.3, 58.7}}, label: '6,360 kg'
+                                          StaticText, 0x10eca7d40, {{47.5, 2389.0}, {307.2, 119.0}}, label: '연속 훈련, 3일'
+                                            StaticText, 0x10eca7e80, {{53.0, 2394.0}, {213.2, 51.3}}, label: '연속 훈련'
+                                            Image, 0x10eca8000, {{53.0, 2400.7}, {42.0, 38.7}}, identifier: 'calendar', label: '캘린더'
+                                            StaticText, 0x10eca8140, {{47.5, 2449.3}, {73.7, 58.7}}, label: '3일'
+                                          StaticText, 0x10eca8280, {{47.5, 2520.0}, {307.2, 122.0}}, label: '근육 회복, 회복됨'
+                                            StaticText, 0x10eca83c0, {{53.0, 2526.6}, {191.2, 51.3}}, label: '근육 회복'
+                                            Image, 0x10eca8500, {{53.0, 2528.7}, {20.0, 47.0}}, identifier: 'figure.stand', label: '똑바로 서 있는 사람'
+                                            StaticText, 0x10eca8640, {{47.5, 2583.3}, {127.3, 58.7}}, label: '회복됨'
+                                          StaticText, 0x10eca8780, {{47.5, 2654.0}, {307.0, 192.0}}, label: '함께 살펴본 기록이에요. 모든 항목이 부담을 높이는 요인은 아니에요.'
+                                          Image, 0x10eca88c0, {{34.0, 2862.3}, {43.0, 43.0}}, identifier: 'bandage', label: '접착 밴드 스트립'
+                                          StaticText, 0x10eca8a00, {{67.5, 2858.0}, {224.0, 51.3}}, label: '1개 활성 부상'
+                                        Image, 0x10eca8b40, {{46.7, 2977.7}, {44.3, 54.7}}, identifier: 'sparkles', label: '반짝반짝'
+                                        StaticText, 0x10eca8c80, {{99.8, 2975.7}, {180.0, 58.7}}, identifier: 'activity-section-suggested', label: '추천 운동'
+                                        Image, 0x10eca8dc0, {{49.0, 3062.7}, {47.0, 47.3}}, identifier: 'magnifyingglass', label: '검색'
+                                        TextField, 0x10eca8f00, {{109.3, 3056.7}, {249.3, 59.0}}, identifier: 'activity-exercise-search', placeholderValue: '운동 검색'
+                                        SegmentedControl, 0x10eca9040, {{47.7, 3147.7}, {307.0, 31.0}}
+                                          Button, 0x10eca9180, {{47.7, 3147.7}, {153.5, 32.0}}, label: '헬스장', Selected
+                                          Button, 0x10eca92c0, {{201.2, 3147.7}, {153.5, 32.0}}, label: '홈트'
+                                        Button, 0x10eca9400, {{47.7, 3186.7}, {307.0, 96.0}}, identifier: 'activity-recommendation-equipment-info', label: '장비, 24개 선택'
+                                          StaticText, 0x10eca9540, {{231.5, 3186.7}, {90.0, 96.0}}, label: '24개 선택'
+                                          StaticText, 0x10eca9680, {{116.2, 3209.0}, {74.7, 51.3}}, label: '장비'
+                                          Image, 0x10eca97c0, {{53.0, 3219.7}, {54.0, 30.3}}, identifier: 'dumbbell.fill', label: '채워진 아령'
+                                          Image, 0x10eca9900, {{333.0, 3217.7}, {19.3, 34.0}}, identifier: 'chevron.right', label: '앞으로'
+                                        StaticText, 0x10eca9a40, {{55.5, 3324.7}, {69.3, 48.0}}, label: '어깨'
+                                        StaticText, 0x10eca9b80, {{144.8, 3324.7}, {69.3, 48.0}}, label: '이두'
+                                        StaticText, 0x10eca9cc0, {{234.2, 3324.7}, {69.3, 48.0}}, label: '전완'
+                                        Button, 0x10eca9e00, {{55.7, 3392.7}, {291.0, 214.7}}, identifier: 'card-navigation-header', label: '인클라인 바벨 벤치프레스, Low weekly volume (0 sets), room for more, 5세트'
+                                          StaticText, 0x10eca9f40, {{55.7, 3392.7}, {170.0, 116.7}}, identifier: 'card-navigation-header', label: '인클라인 바벨 벤치프레스'
+                                            StaticText, 0x10ecaa080, {{55.7, 3392.7}, {170.0, 116.7}}, label: '인클라인 바벨 벤치프레스'
+                                            Image, 0x10ecaa1c0, {{195.3, 3405.0}, {22.0, 38.0}}, identifier: 'chevron.right', label: '앞으로'
+                                          StaticText, 0x10ecaa300, {{245.5, 3398.3}, {101.0, 51.3}}, label: '5세트'
+                                          StaticText, 0x10ecaa440, {{55.5, 3511.3}, {143.0, 96.0}}, label: 'Low weekly volume (0 sets), room for more'
+                                        Button, 0x10ecaa580, {{55.7, 3615.3}, {114.7, 61.3}}, label: '시작'
+                                        Button, 0x10ecaa6c0, {{174.3, 3615.3}, {114.7, 61.3}}, label: '대안'
+                                        Button, 0x10ecaa800, {{140.0, 3681.0}, {206.5, 48.0}}, label: '관심 없음'
+                                          Image, 0x10ecaa940, {{140.0, 3684.0}, {53.7, 42.0}}, identifier: 'eye.slash', label: '가리기'
+                                          StaticText, 0x10ecaaa80, {{199.5, 3681.0}, {147.0, 48.0}}, label: '관심 없음'
+                                        Button, 0x10ecaabc0, {{55.7, 3757.3}, {291.0, 214.7}}, identifier: 'card-navigation-header', label: '바벨 로우, Low weekly volume (0 sets), room for more, 5세트'
+                                          StaticText, 0x10ecaad00, {{55.7, 3757.3}, {170.0, 116.7}}, identifier: 'card-navigation-header', label: '바벨 로우'
+                                            StaticText, 0x10ecaae40, {{55.7, 3757.3}, {170.0, 116.7}}, label: '바벨 로우'
+                                            Image, 0x10ecaaf80, {{163.0, 3769.7}, {22.0, 38.0}}, identifier: 'chevron.right', label: '앞으로'
+                                          StaticText, 0x10ecab0c0, {{245.5, 3763.0}, {101.0, 51.3}}, label: '5세트'
+                                          StaticText, 0x10ecab200, {{55.5, 3876.0}, {143.0, 96.0}}, label: 'Low weekly volume (0 sets), room for more'
+                                        Button, 0x10ecab340, {{55.7, 3980.0}, {114.7, 61.3}}, label: '시작'
+                                        Button, 0x10ecab480, {{174.3, 3980.0}, {114.7, 61.3}}, label: '대안'
+                                        Button, 0x10ecab5c0, {{140.0, 4045.7}, {206.5, 48.0}}, label: '관심 없음'
+                                          Image, 0x10ecab700, {{140.0, 4048.7}, {53.7, 42.0}}, identifier: 'eye.slash', label: '가리기'
+                                          StaticText, 0x10ecab840, {{199.5, 4045.7}, {147.0, 48.0}}, label: '관심 없음'
+                                        Button, 0x10ecab980, {{55.7, 4122.0}, {291.0, 214.7}}, identifier: 'card-navigation-header', label: '스모 데드리프트, Low weekly volume (0 sets), room for more, 5세트'
+                                          StaticText, 0x10ecabac0, {{55.7, 4122.0}, {170.0, 116.7}}, identifier: 'card-navigation-header', label: '스모 데드리프트'
+                                            StaticText, 0x10ecabc00, {{55.7, 4122.0}, {170.0, 116.7}}, label: '스모 데드리프트'
+                                            Image, 0x10ecabd40, {{195.3, 4134.3}, {22.0, 38.0}}, identifier: 'chevron.right', label: '앞으로'
+                                          StaticText, 0x10ecabe80, {{245.5, 4127.7}, {101.0, 51.3}}, label: '5세트'
+                                          StaticText, 0x10ecac000, {{55.5, 4240.7}, {143.0, 96.0}}, label: 'Low weekly volume (0 sets), room for more'
+                                        Button, 0x10ecac140, {{55.7, 4344.7}, {114.7, 61.3}}, label: '시작'
+                                        Button, 0x10ecac280, {{174.3, 4344.7}, {114.7, 61.3}}, label: '대안'
+                                        Button, 0x10ecac3c0, {{140.0, 4410.3}, {206.5, 48.0}}, label: '관심 없음'
+                                          Image, 0x10ecac500, {{140.0, 4413.3}, {53.7, 42.0}}, identifier: 'eye.slash', label: '가리기'
+                                          StaticText, 0x10ecac640, {{199.5, 4410.3}, {147.0, 48.0}}, label: '관심 없음'
+                                        Button, 0x10ecac780, {{55.7, 4486.7}, {291.0, 214.7}}, identifier: 'card-navigation-header', label: '디클라인 바벨 벤치프레스, Compound movement for overall development, 3세트'
+                                          StaticText, 0x10ecac8c0, {{55.7, 4486.7}, {169.7, 116.7}}, identifier: 'card-navigation-header', label: '디클라인 바벨 벤치프레스'
+                                            StaticText, 0x10ecaca00, {{55.7, 4486.7}, {169.7, 116.7}}, label: '디클라인 바벨 벤치프레스'
+                                            Image, 0x10ecacb40, {{195.3, 4499.0}, {22.0, 38.0}}, identifier: 'chevron.right', label: '앞으로'
+                                          StaticText, 0x10ecacc80, {{245.2, 4492.3}, {101.3, 51.3}}, label: '3세트'
+                                          StaticText, 0x10ecacdc0, {{55.5, 4605.3}, {169.0, 96.0}}, label: 'Compound movement for overall development'
+                                        Button, 0x10ecacf00, {{55.7, 4709.3}, {114.7, 61.3}}, label: '시작'
+                                        Button, 0x10ecad040, {{140.0, 4775.0}, {206.5, 48.0}}, label: '관심 없음'
+                                          Image, 0x10ecad180, {{140.0, 4778.0}, {53.7, 42.0}}, identifier: 'eye.slash', label: '가리기'
+                                          StaticText, 0x10ecad2c0, {{199.5, 4775.0}, {147.0, 48.0}}, label: '관심 없음'
+                                        Button, 0x10ecad400, {{31.7, 4857.3}, {339.0, 238.7}}, identifier: 'activity-ai-workout-builder', label: 'AI 운동 빌더, 원하는 운동을 자연어로 설명하면 바로 사용할 수 있는 템플릿이 즉시 생성됩니다.'
+                                          Other, 0x10ecad540, {{31.7, 4857.3}, {339.0, 238.7}}
+                                          StaticText, 0x10ecad680, {{112.7, 4869.3}, {246.0, 116.7}}, identifier: 'card-navigation-header', label: 'AI 운동 빌더'
+                                            StaticText, 0x10ecad7c0, {{112.7, 4869.3}, {246.0, 116.7}}, label: 'AI 운동 빌더'
+                                            Image, 0x10ecad900, {{276.0, 4881.7}, {22.0, 38.0}}, identifier: 'chevron.right', label: '앞으로'
+                                          Image, 0x10ecada40, {{48.3, 4952.0}, {49.3, 49.7}}, identifier: 'wand.and.stars', label: '별이 있는 마술 지팡이'
+                                          StaticText, 0x10ecadb80, {{112.5, 4988.0}, {225.0, 96.0}}, label: '원하는 운동을 자연어로 설명하면 바로 사용할 수 있는 템플릿이 즉시 생성됩니다.'
+                                        Button, 0x10ecadcc0, {{31.5, 5104.0}, {158.0, 51.3}}, label: '전체 운동'
+                                        Button, 0x10ecade00, {{35.7, 5203.3}, {331.0, 58.7}}, identifier: 'activity-recent-seeall', label: '최근 운동'
+                                          Image, 0x10ecadf40, {{41.0, 5208.3}, {54.0, 49.0}}, identifier: 'clock.arrow.circlepath', label: '원형 화살표가 있는 시계'
+                                          StaticText, 0x10ecae080, {{103.2, 5203.3}, {180.0, 58.7}}, identifier: 'activity-section-recent', label: '최근 운동'
+                                          Image, 0x10ecae1c0, {{295.7, 5215.7}, {22.0, 38.0}}, identifier: 'chevron.right', label: '앞으로'
+                                        Button, 0x10ecae300, {{31.7, 5274.0}, {331.0, 549.3}}, identifier: 'activity-recent-workout-5D23FB9C-1063-4A37-83D0-E121FB4161F8', label: '바벨 벤치프레스, (금요일) 오전 12:00, 3 세트 · 60kg · 30 회, 가슴, 삼두, 30분, ~200 kcal'
+                                          Other, 0x10ecae440, {{31.7, 5274.0}, {331.0, 549.3}}
+                                          Image, 0x10ecae580, {{43.7, 5286.0}, {28.0, 28.0}}, label: 'Equipment/equipment.barbell'
+                                          StaticText, 0x10ecae6c0, {{43.5, 5326.0}, {307.0, 58.7}}, label: '바벨 벤치프레스'
+                                          StaticText, 0x10ecae800, {{43.5, 5388.7}, {233.0, 102.3}}, label: '(금요일) 오전 12:00'
+                                          StaticText, 0x10ecae940, {{43.5, 5495.0}, {263.0, 102.3}}, label: '3 세트 · 60kg · 30 회'
+                                          StaticText, 0x10ecaea80, {{47.5, 5602.3}, {57.7, 40.0}}, label: '가슴'
+                                          StaticText, 0x10ecaebc0, {{47.5, 5646.3}, {57.7, 40.0}}, label: '삼두'
+                                          StaticText, 0x10ecaed00, {{43.5, 5699.3}, {103.3, 58.7}}, label: '30분'
+                                          StaticText, 0x10ecaee40, {{43.5, 5760.0}, {186.3, 51.3}}, label: '~200 kcal'
+                                        Button, 0x10ecaef80, {{31.7, 5831.3}, {337.3, 409.0}}, identifier: 'activity-recent-workout-mock-workout-running-tempo', label: 'Tempo Run, Apple 건강에서 가져온 기록, (목요일) 오후 8:38, 평균 심박수: 154 bpm, 평균 심박수: 154 bpm, 달성: 10K, 개인 기록: PR, 48분, 612 kcal'
+                                          Other, 0x10ecaf0c0, {{31.7, 5831.3}, {337.3, 409.0}}
+                                          Image, 0x10ecaf200, {{48.7, 5846.0}, {17.7, 22.7}}, identifier: 'figure.run', label: '달리기'
+                                          StaticText, 0x10ecaf340, {{43.5, 5883.3}, {240.0, 58.7}}, label: 'Tempo Run'
+                                          Image, 0x10ecaf480, {{288.3, 5893.3}, {33.3, 38.7}}, identifier: 'apple.logo', label: 'Apple 건강에서 가져온 기록'
+                                          StaticText, 0x10ecaf5c0, {{43.5, 5946.0}, {171.3, 102.3}}, label: '(목요일) 오후 8:38'
+                                          Image, 0x10ecaf700, {{228.3, 5978.0}, {42.0, 38.7}}, identifier: 'heart.fill', label: '평균 심박수: 154 bpm'
+                                          StaticText, 0x10ecaf840, {{277.5, 5971.5}, {79.3, 51.3}}, label: '평균 심박수: 154 bpm'
+                                          Other, 0x10ecaf980, {{48.3, 6054.3}, {118.2, 48.0}}, label: '달성: 10K'
+                                            Image, 0x10ecafac0, {{48.3, 6055.7}, {39.0, 45.3}}, identifier: 'medal.fill', label: '메달, 채워짐'
+                                            StaticText, 0x10ecafc00, {{95.8, 6054.3}, {70.7, 48.0}}, label: '10K'
+                                          Other, 0x10ecafd40, {{175.7, 6054.3}, {98.8, 48.0}}, label: '개인 기록: PR'
+                                            Image, 0x10ecafe80, {{175.7, 6056.3}, {40.0, 44.0}}, identifier: 'trophy.fill', label: '채워진 트로피 컵'
+                                            StaticText, 0x10eca0000, {{224.5, 6054.3}, {50.0, 48.0}}, label: 'PR'
+                                          StaticText, 0x10eca0140, {{43.5, 6116.3}, {104.0, 58.7}}, label: '48분'
+                                          StaticText, 0x10eca0280, {{43.5, 6177.0}, {153.7, 51.3}}, label: '612 kcal'
+                                        Button, 0x10eca03c0, {{31.7, 6248.3}, {339.0, 66.7}}, identifier: 'activity-recent-earlier', label: '이전 운동'
+                                          StaticText, 0x10eca0500, {{31.7, 6248.3}, {339.0, 66.7}}, label: '이전 운동'
+                                          Image, 0x10eca0640, {{346.7, 6263.0}, {21.7, 37.3}}, identifier: 'collapsed'
+                                        Button, 0x10eca0780, {{35.7, 6363.0}, {269.3, 116.7}}, identifier: 'activity-section-pr', label: '개인 기록'
+                                          StaticText, 0x10eca08c0, {{104.5, 6363.0}, {95.0, 116.7}}, label: '개인 기록'
+                                          Image, 0x10eca0a00, {{212.0, 6375.3}, {22.0, 38.0}}, identifier: 'chevron.right', label: '앞으로'
+                                          Image, 0x10eca0b40, {{47.7, 6395.0}, {47.0, 52.7}}, identifier: 'trophy.fill', label: '채워진 트로피 컵'
+                                        Button, 0x10eca0c80, {{309.0, 6392.7}, {57.7, 57.7}}, identifier: 'activity-pr-info', label: '정보'
+                                        Button, 0x10eca0dc0, {{31.7, 6491.7}, {339.0, 3667.3}}, identifier: 'activity-section-pr-content', label: '레벨 3, 배지 8개, 400포인트, 새 최고 기록, 달리기, 최고 페이스, 4'42", /km, 2026년 12월 17일, Apple 건강, 새 최고 기록, 달리기, 최장 거리, 10.2, km, 2026년 12월 17일, Apple 건강, 새 최고 기록, 달리기, 최장 시간, 48m, 2026년 12월 17일, Apple 건강, 새 최고 기록, 달리기, 최고 칼로리, 612, kcal, 2026년 12월 17일, Apple 건강, 새 최고 기록, 달리기, 최고 고도, 74, m, 2026년 12월 17일, Apple 건강, 새 최고 기록, 사이클, 최장 거리, 34.6, km, 2026년 12월 14일, Apple 건강, 새 최고 기록, 사이클, 최장 시간, 1.5h, 2026년 12월 14일, Apple 건강, 새 최고 기록, 사이클, 최고 칼로리, 801, kcal, 2026년 12월 14일, Apple 건강'
+                                          Other, 0x10eca0f00, {{31.7, 6491.7}, {339.0, 3667.3}}
+                                          StaticText, 0x10eca1040, {{59.3, 6511.7}, {165.8, 51.3}}, label: '레벨 3'
+                                          Image, 0x10eca1180, {{59.3, 6515.3}, {44.0, 44.0}}, identifier: 'star.circle.fill', label: '즐겨찾기'
+                                          Image, 0x10eca12c0, {{52.7, 6574.3}, {37.7, 44.3}}, identifier: 'medal.fill', label: '메달, 채워짐'
+                                          StaticText, 0x10eca1400, {{52.7, 6572.6}, {187.5, 48.0}}, label: '배지 8개'
+                                          StaticText, 0x10eca1540, {{47.5, 6626.0}, {181.3, 48.0}}, label: '400포인트'
+                                          Image, 0x10eca1680, {{52.7, 6683.0}, {51.7, 60.0}}, identifier: 'medal.fill', label: '메달, 채워짐'
+                                          StaticText, 0x10eca17c0, {{152.8, 6694.0}, {189.7, 48.0}}, label: '새 최고 기록'
+                                          StaticText, 0x10eca1900, {{59.5, 6750.0}, {127.3, 58.7}}, label: '달리기'
+                                          StaticText, 0x10eca1a40, {{59.5, 6810.7}, {195.3, 51.3}}, label: '최고 페이스'
+                                          StaticText, 0x10eca1b80, {{59.5, 6870.0}, {121.3, 55.7}}, label: '4'42"'
+                                          StaticText, 0x10eca1cc0, {{59.5, 6927.7}, {68.7, 51.3}}, label: '/km'
+                                          StaticText, 0x10eca1e00, {{59.5, 6996.0}, {223.0, 96.0}}, label: '2026년 12월 17일'
+                                          Image, 0x10eca1f40, {{307.7, 7024.7}, {33.3, 38.7}}, identifier: 'apple.logo', label: 'Apple 건강'
+                                          Image, 0x10eca2080, {{52.7, 7113.0}, {51.7, 60.0}}, identifier: 'medal.fill', label: '메달, 채워짐'
+                                          StaticText, 0x10eca21c0, {{152.8, 7124.0}, {189.7, 48.0}}, label: '새 최고 기록'
+                                          StaticText, 0x10eca2300, {{59.5, 7180.0}, {127.3, 58.7}}, label: '달리기'
+                                          StaticText, 0x10eca2440, {{59.5, 7240.7}, {158.0, 51.3}}, label: '최장 거리'
+                                          StaticText, 0x10eca2580, {{59.5, 7300.0}, {94.3, 55.7}}, label: '10.2'
+                                          StaticText, 0x10eca26c0, {{59.5, 7357.7}, {56.3, 51.3}}, label: 'km'
+                                          Button, 0x10eca2800, {{293.9, 7370.6}, {49.5, 25.5}}, label: '최장 거리 상세 보기'
+                                            Other, 0x10eca2940, {{293.9, 7370.6}, {49.5, 25.5}}
+                                          StaticText, 0x10eca2a80, {{59.5, 7426.0}, {223.0, 96.0}}, label: '2026년 12월 17일'
+                                          Image, 0x10eca2bc0, {{307.7, 7454.7}, {33.3, 38.7}}, identifier: 'apple.logo', label: 'Apple 건강'
+                                          Image, 0x10eca2d00, {{52.7, 7543.3}, {51.7, 60.0}}, identifier: 'medal.fill', label: '메달, 채워짐'
+                                          StaticText, 0x10eca2e40, {{152.8, 7554.4}, {189.7, 48.0}}, label: '새 최고 기록'
+                                          StaticText, 0x10eca2f80, {{59.5, 7610.4}, {127.3, 58.7}}, label: '달리기'
+                                          StaticText, 0x10eca30c0, {{59.5, 7671.0}, {158.0, 51.3}}, label: '최장 시간'
+                                          StaticText, 0x10eca3200, {{59.5, 7730.4}, {108.7, 59.7}}, label: '48m'
+                                          Button, 0x10eca3340, {{293.9, 7801.3}, {49.5, 25.5}}, label: '최장 시간 상세 보기'
+                                            Other, 0x10eca3480, {{293.9, 7801.2}, {49.5, 25.5}}
+                                          StaticText, 0x10eca35c0, {{59.5, 7853.0}, {223.0, 96.0}}, label: '2026년 12월 17일'
+                                          Image, 0x10eca3700, {{307.7, 7881.7}, {33.3, 38.7}}, identifier: 'apple.logo', label: 'Apple 건강'
+                                          Image, 0x10eca3840, {{52.7, 7979.7}, {51.7, 60.0}}, identifier: 'medal.fill', label: '메달, 채워짐'
+                                          StaticText, 0x10eca3980, {{152.8, 7990.7}, {189.7, 48.0}}, label: '새 최고 기록'
+                                          StaticText, 0x10eca3ac0, {{59.5, 8046.7}, {127.3, 58.7}}, label: '달리기'
+                                          StaticText, 0x10eca3c00, {{59.5, 8107.4}, {195.3, 51.3}}, label: '최고 칼로리'
+                                          StaticText, 0x10eca3d40, {{59.5, 8166.7}, {81.7, 55.7}}, label: '612'
+                                          StaticText, 0x10eca3e80, {{59.5, 8224.4}, {73.3, 51.3}}, label: 'kcal'
+                                          Button, 0x10b338000, {{293.9, 8237.2}, {49.5, 25.5}}, label: '최고 칼로리 상세 보기'
+                                            Other, 0x10b338140, {{293.9, 8237.2}, {49.5, 25.5}}
+                                          StaticText, 0x10b338280, {{59.5, 8292.7}, {223.0, 96.0}}, label: '2026년 12월 17일'
+                                          Image, 0x10b3383c0, {{307.7, 8321.3}, {33.3, 38.7}}, identifier: 'apple.logo', label: 'Apple 건강'
+                                          Image, 0x10b338500, {{52.7, 8411.0}, {51.7, 60.0}}, identifier: 'medal.fill', label: '메달, 채워짐'
+                                          StaticText, 0x10b338640, {{152.8, 8422.0}, {189.7, 48.0}}, label: '새 최고 기록'
+                                          StaticText, 0x10b338780, {{59.5, 8478.0}, {127.3, 58.7}}, label: '달리기'
+                                          StaticText, 0x10b3388c0, {{59.5, 8538.7}, {158.0, 51.3}}, label: '최고 고도'
+                                          StaticText, 0x10b338a00, {{59.5, 8598.0}, {55.0, 55.7}}, label: '74'
+                                          StaticText, 0x10b338b40, {{59.5, 8655.7}, {35.0, 51.3}}, label: 'm'
+                                          Button, 0x10b338c80, {{293.9, 8668.6}, {49.5, 25.5}}, label: '최고 고도 상세 보기'
+                                            Other, 0x10b338dc0, {{293.9, 8668.6}, {49.5, 25.5}}
+                                          StaticText, 0x10b338f00, {{59.5, 8724.0}, {223.0, 96.0}}, label: '2026년 12월 17일'
+                                          Image, 0x10b339040, {{307.7, 8752.7}, {33.3, 38.7}}, identifier: 'apple.logo', label: 'Apple 건강'
+                                          Image, 0x10b339180, {{52.7, 8843.3}, {51.7, 60.0}}, identifier: 'medal.fill', label: '메달, 채워짐'
+                                          StaticText, 0x10b3392c0, {{152.8, 8854.4}, {189.7, 48.0}}, label: '새 최고 기록'
+                                          StaticText, 0x10b339400, {{59.5, 8910.4}, {127.3, 58.7}}, label: '사이클'
+                                          StaticText, 0x10b339540, {{59.5, 8971.0}, {158.0, 51.3}}, label: '최장 거리'
+                                          StaticText, 0x10b339680, {{59.5, 9030.4}, {103.0, 55.7}}, label: '34.6'
+                                          StaticText, 0x10b3397c0, {{59.5, 9088.0}, {56.3, 51.3}}, label: 'km'
+                                          Button, 0x10b339900, {{293.9, 9100.9}, {49.5, 25.5}}, label: '최장 거리 상세 보기'
+                                            Other, 0x10b339a40, {{293.9, 9100.9}, {49.5, 25.5}}
+                                          StaticText, 0x10b339b80, {{59.5, 9156.4}, {223.0, 96.0}}, label: '2026년 12월 14일'
+                                          Image, 0x10b339cc0, {{307.7, 9185.0}, {33.3, 38.7}}, identifier: 'apple.logo', label: 'Apple 건강'
+                                          Image, 0x10b339e00, {{52.7, 9278.0}, {51.7, 60.0}}, identifier: 'medal.fill', label: '메달, 채워짐'
+                                          StaticText, 0x10b339f40, {{152.8, 9289.0}, {189.7, 48.0}}, label: '새 최고 기록'
+                                          StaticText, 0x10b33a080, {{59.5, 9345.0}, {127.3, 58.7}}, label: '사이클'
+                                          StaticText, 0x10b33a1c0, {{59.5, 9405.7}, {158.0, 51.3}}, label: '최장 시간'
+                                          StaticText, 0x10b33a300, {{59.5, 9465.0}, {98.7, 59.7}}, label: '1.5h'
+                                          Button, 0x10b33a440, {{293.9, 9535.9}, {49.5, 25.5}}, label: '최장 시간 상세 보기'
+                                            Other, 0x10b33a580, {{293.9, 9535.9}, {49.5, 25.5}}
+                                          StaticText, 0x10b33a6c0, {{59.5, 9587.7}, {223.0, 96.0}}, label: '2026년 12월 14일'
+                                          Image, 0x10b33a800, {{307.7, 9616.3}, {33.3, 38.7}}, identifier: 'apple.logo', label: 'Apple 건강'
+                                          Image, 0x10b33a940, {{52.7, 9714.3}, {51.7, 60.0}}, identifier: 'medal.fill', label: '메달, 채워짐'
+                                          StaticText, 0x10b33aa80, {{152.8, 9725.4}, {189.7, 48.0}}, label: '새 최고 기록'
+                                          StaticText, 0x10b33abc0, {{59.5, 9781.4}, {127.3, 58.7}}, label: '사이클'
+                                          StaticText, 0x10b33ad00, {{59.5, 9842.0}, {195.3, 51.3}}, label: '최고 칼로리'
+                                          StaticText, 0x10b33ae40, {{59.5, 9901.4}, {84.0, 55.7}}, label: '801'
+                                          StaticText, 0x10b33af80, {{59.5, 9959.0}, {73.3, 51.3}}, label: 'kcal'
+                                          Button, 0x10b33b0c0, {{293.9, 9971.9}, {49.5, 25.5}}, label: '최고 칼로리 상세 보기'
+                                            Other, 0x10b33b200, {{293.9, 9971.9}, {49.5, 25.5}}
+                                          StaticText, 0x10b33b340, {{59.5, 10027.4}, {223.0, 96.0}}, label: '2026년 12월 14일'
+                                          Image, 0x10b33b480, {{307.7, 10056.0}, {33.3, 38.7}}, identifier: 'apple.logo', label: 'Apple 건강'
+                                        Button, 0x10b33b5c0, {{35.7, 10272.7}, {331.0, 116.7}}, identifier: 'activity-section-achievement', label: '달성 히스토리'
+                                          StaticText, 0x10b33b700, {{103.5, 10272.7}, {169.7, 116.7}}, label: '달성 히스토리'
+                                          Image, 0x10b33b840, {{285.7, 10285.0}, {22.0, 38.0}}, identifier: 'chevron.right', label: '앞으로'
+                                          Image, 0x10b33b980, {{47.7, 10304.0}, {46.0, 54.0}}, identifier: 'medal.fill', label: '메달, 채워짐'
+                                        Button, 0x10b33bac0, {{31.7, 10401.3}, {339.0, 598.0}}, identifier: 'activity-section-achievement-content', label: '마일스톤 달성, 달리기: 10K, 2026년 12월 17일, 새 배지 획득, 달리기: 10K, 2026년 12월 17일, 레벨 업!, 레벨 3 달성, 2026년 12월 17일'
+                                          Other, 0x10b33bc00, {{31.7, 10401.3}, {339.0, 598.0}}
+                                          Image, 0x10b33bd40, {{35.7, 10420.7}, {40.0, 40.0}}, identifier: 'flag.checkered.circle.fill', label: '채워진 원 안에 있는 체크 무늬 깃발'
+                                          StaticText, 0x10b33be80, {{67.5, 10417.4}, {120.7, 102.3}}, label: '마일스톤 달성'
+                                          StaticText, 0x10ecb0000, {{200.5, 10417.4}, {154.0, 48.0}}, label: '2026년 12월 17일'
+                                          StaticText, 0x10ecb0140, {{67.5, 10521.7}, {121.7, 96.0}}, label: '달리기: 10K'
+                                          Image, 0x10ecb0280, {{36.7, 10629.0}, {37.7, 44.3}}, identifier: 'medal.fill', label: '메달, 채워짐'
+                                          StaticText, 0x10ecb03c0, {{67.5, 10625.7}, {129.7, 102.3}}, label: '새 배지 획득'
+                                          StaticText, 0x10ecb0500, {{234.8, 10625.7}, {119.7, 48.0}}, label: '2026년 12월 17일'
+                                          StaticText, 0x10ecb0640, {{67.5, 10730.0}, {121.7, 96.0}}, label: '달리기: 10K'
+                                          Image, 0x10ecb0780, {{35.7, 10837.3}, {40.0, 40.0}}, identifier: 'star.circle.fill', label: '즐겨찾기'
+                                          StaticText, 0x10ecb08c0, {{67.5, 10834.0}, {134.0, 51.3}}, label: '레벨 업!'
+                                          StaticText, 0x10ecb0a00, {{234.8, 10834.0}, {119.7, 48.0}}, label: '2026년 12월 17일'
+                                          StaticText, 0x10ecb0b40, {{67.5, 10887.4}, {110.7, 96.0}}, label: '레벨 3 달성'
+                                        Button, 0x10ecb0c80, {{35.7, 11047.3}, {331.0, 58.7}}, identifier: 'activity-section-weeklystats', label: '주간 운동'
+                                          Image, 0x10ecb0dc0, {{47.7, 11054.3}, {60.3, 45.0}}, identifier: 'chart.bar.fill', label: '막대 차트'
+                                          StaticText, 0x10ecb0f00, {{117.8, 11047.4}, {180.0, 58.7}}, label: '주간 운동'
+                                          Image, 0x10ecb1040, {{310.3, 11059.7}, {22.0, 38.0}}, identifier: 'chevron.right', label: '앞으로'
+                                        Button, 0x10ecb1180, {{31.7, 11118.0}, {339.0, 889.3}}, identifier: 'activity-section-weeklystats-content', label: '근력 볼륨, 6,360, kg, 칼로리, 2,320, kcal, 소요 시간, 296, 분, 활동 일수, 5, 일'
+                                          Other, 0x10ecb12c0, {{31.7, 11118.0}, {339.0, 216.7}}
+                                          Image, 0x10ecb1400, {{52.3, 11137.7}, {43.3, 44.7}}, identifier: 'scalemass.fill', label: '질량을 재는 저울, 채워짐'
+                                          StaticText, 0x10ecb1540, {{104.2, 11134.4}, {158.0, 51.3}}, label: '근력 볼륨'
+                                          StaticText, 0x10ecb1680, {{47.5, 11194.0}, {165.3, 69.3}}, identifier: 'activity-weekly-stat-value-volume', label: '6,360'
+                                          StaticText, 0x10ecb17c0, {{47.5, 11267.4}, {44.3, 51.3}}, label: 'kg'
+                                          Other, 0x10ecb1900, {{31.7, 11342.7}, {339.0, 216.7}}
+                                          Image, 0x10ecb1a40, {{51.3, 11362.3}, {35.0, 45.7}}, identifier: 'flame.fill', label: '불꽃'
+                                          StaticText, 0x10ecb1b80, {{93.8, 11359.5}, {111.7, 51.3}}, label: '칼로리'
+                                          StaticText, 0x10ecb1cc0, {{47.5, 11419.7}, {158.7, 68.3}}, identifier: 'activity-weekly-stat-value-calories', label: '2,320'
+                                          StaticText, 0x10ecb1e00, {{47.5, 11492.0}, {73.3, 51.3}}, label: 'kcal'
+                                          Other, 0x10ecb1f40, {{31.7, 11567.3}, {339.0, 216.0}}
+                                          Image, 0x10ecb2080, {{51.3, 11587.7}, {43.0, 43.0}}, identifier: 'clock.fill', label: '시계'
+                                          StaticText, 0x10ecb21c0, {{101.8, 11583.4}, {158.0, 51.3}}, label: '소요 시간'
+                                          StaticText, 0x10ecb2300, {{47.5, 11642.7}, {110.7, 69.3}}, identifier: 'activity-weekly-stat-value-duration', label: '296'
+                                          StaticText, 0x10ecb2440, {{47.5, 11716.0}, {37.3, 51.3}}, label: '분'
+                                          Other, 0x10ecb2580, {{31.7, 11791.3}, {339.0, 216.0}}
+                                          Image, 0x10ecb26c0, {{53.0, 11813.7}, {42.0, 38.7}}, identifier: 'calendar', label: '캘린더'
+                                          StaticText, 0x10ecb2800, {{104.2, 11807.4}, {158.0, 51.3}}, label: '활동 일수'
+                                          StaticText, 0x10ecb2940, {{47.5, 11866.7}, {36.7, 69.3}}, identifier: 'activity-weekly-stat-value-activeDays', label: '5'
+                                          StaticText, 0x10ecb2a80, {{47.5, 11940.0}, {37.3, 51.3}}, label: '일'
+                                        Button, 0x10ecb2bc0, {{35.7, 12056.3}, {331.0, 60.0}}, identifier: 'activity-weeklyreport-detail-link', label: '주간 리포트'
+                                          Image, 0x10ecb2d00, {{47.7, 12060.7}, {40.3, 51.3}}, identifier: 'doc.text', label: '일반 텍스트 문서'
+                                          StaticText, 0x10ecb2e40, {{97.8, 12057.0}, {222.3, 58.7}}, identifier: 'activity-section-weeklyreport', label: '주간 리포트'
+                                          Image, 0x10ecb2f80, {{332.7, 12069.3}, {22.0, 38.0}}, identifier: 'chevron.right', label: '앞으로'
+                                        Button, 0x10ecb30c0, {{31.7, 12128.3}, {339.0, 1808.7}}, identifier: 'activity-weeklyreport-detail-content', label: '주간 리포트, 12월 11일, –, 12월 18일, 기간 근력 볼륨, 6,360, kg, 6, 세션, 5, 일수, 296, 총 운동 시간(분), 이번 주에 6번 운동했고, 5일 중 7일을 훈련했어요. 총 296분 동안 6360kg의 운동량을 기록했고, 햄스트링, 등, 둔근이 가장 많이 사용됐어요. 특히 3일 연속 운동을 해서 긍정적인 성과를 냈습니다., 주동근, 햄스트링, 등, 둔근, 3일 연속 운동, 5일 중 7일 훈련'
+                                          Other, 0x10ecb3200, {{31.7, 12128.3}, {339.0, 1808.7}}
+                                          StaticText, 0x10ecb3340, {{47.5, 12144.4}, {222.3, 58.7}}, label: '주간 리포트'
+                                          StaticText, 0x10ecb3480, {{47.5, 12215.0}, {90.7, 102.3}}, label: '12월 11일'
+                                          StaticText, 0x10ecb35c0, {{138.2, 12240.5}, {23.3, 51.3}}, label: '–'
+                                          StaticText, 0x10ecb3700, {{161.5, 12240.5}, {173.3, 51.3}}, label: '12월 18일'
+                                          StaticText, 0x10ecb3840, {{59.5, 12341.4}, {241.7, 51.3}}, label: '기간 근력 볼륨'
+                                          StaticText, 0x10ecb3980, {{59.5, 12396.7}, {167.7, 69.3}}, identifier: 'activity-report-volume-value', label: '6,360'
+                                          StaticText, 0x10ecb3ac0, {{231.2, 12411.0}, {44.3, 51.3}}, label: 'kg'
+                                          StaticText, 0x10ecb3c00, {{47.5, 12490.0}, {35.3, 65.7}}, label: '6'
+                                          StaticText, 0x10ecb3d40, {{47.5, 12557.7}, {74.7, 51.3}}, label: '세션'
+                                          StaticText, 0x10ecb3e80, {{47.5, 12621.0}, {35.3, 65.7}}, label: '5'
+                                          StaticText, 0x10ecb8000, {{47.5, 12688.7}, {74.7, 51.3}}, label: '일수'
+                                          StaticText, 0x10ecb8140, {{47.5, 12752.0}, {105.3, 65.7}}, label: '296'
+                                          StaticText, 0x10ecb8280, {{47.5, 12819.7}, {270.0, 51.3}}, label: '총 운동 시간(분)'
+                                          StaticText, 0x10ecb83c0, {{47.5, 12883.0}, {307.0, 612.3}}, label: '이번 주에 6번 운동했고, 5일 중 7일을 훈련했어요. 총 296분 동안 6360kg의 운동량을 기록했고, 햄스트링, 등, 둔근이 가장 많이 사용됐어요. 특히 3일 연속 운동을 해서 긍정적인 성과를 냈습니다.'
+                                          StaticText, 0x10ecb8500, {{47.5, 13507.4}, {111.7, 51.3}}, label: '주동근'
+                                          StaticText, 0x10ecb8640, {{55.5, 13566.7}, {149.0, 51.3}}, label: '햄스트링'
+                                          StaticText, 0x10ecb8780, {{55.5, 13630.0}, {37.3, 51.3}}, label: '등'
+                                          StaticText, 0x10ecb88c0, {{55.5, 13693.4}, {74.7, 51.3}}, label: '둔근'
+                                          StaticText, 0x10ecb8a00, {{51.3, 13763.3}, {276.8, 51.3}}, label: '3일 연속 운동'
+                                          Image, 0x10ecb8b40, {{51.3, 13764.3}, {35.0, 45.7}}, identifier: 'flame.fill', label: '불꽃'
+                                          StaticText, 0x10ecb8c80, {{53.0, 13818.7}, {244.2, 102.3}}, label: '5일 중 7일 훈련'
+                                          Image, 0x10ecb8dc0, {{53.0, 13825.0}, {54.0, 45.7}}, identifier: 'calendar.badge.checkmark', label: '체크 표시 배지가 있는 캘린더'
+                                        Button, 0x10ecb8f00, {{35.3, 13985.0}, {269.7, 116.7}}, identifier: 'activity-section-consistency', label: '운동 페이스'
+                                          StaticText, 0x10ecb9040, {{94.0, 13985.0}, {127.3, 116.7}}, label: '운동 페이스'
+                                          Image, 0x10ecb9180, {{233.7, 13997.3}, {22.0, 38.0}}, identifier: 'chevron.right', label: '앞으로'
+                                          Image, 0x10ecb92c0, {{45.7, 14017.3}, {40.0, 52.0}}, identifier: 'flame.fill', label: '불꽃'
+                                        Button, 0x10ecb9400, {{309.0, 14014.3}, {57.7, 57.7}}, identifier: 'activity-consistency-info', label: '정보'
+                                        Button, 0x10ecb9540, {{31.3, 14113.7}, {339.3, 458.0}}, identifier: 'activity-section-consistency-content', label: '월 운동일 목표, 5/16, 월 운동일 목표, 현재 연속, 3, 일, 최장 연속, 3, 일', value: 16일 중 5일
+                                          Other, 0x10ecb9680, {{31.3, 14113.7}, {339.3, 458.0}}
+                                          StaticText, 0x10ecb97c0, {{47.3, 14129.7}, {182.0, 116.7}}, label: '월 운동일 목표'
+                                          StaticText, 0x10ecb9900, {{237.3, 14156.3}, {117.3, 63.3}}, label: '5/16'
+                                          Other, 0x10ecb9a40, {{47.3, 14250.3}, {307.3, 10.0}}, label: '월 운동일 목표', value: 16일 중 5일
+                                          StaticText, 0x10ecb9b80, {{47.3, 14285.3}, {158.0, 51.3}}, label: '현재 연속'
+                                          StaticText, 0x10ecb9cc0, {{47.3, 14338.7}, {38.0, 69.3}}, label: '3'
+                                          StaticText, 0x10ecb9e00, {{87.3, 14353.0}, {37.3, 51.3}}, label: '일'
+                                          StaticText, 0x10ecb9f40, {{47.3, 14433.0}, {158.0, 51.3}}, label: '최장 연속'
+                                          StaticText, 0x10ecba080, {{47.3, 14486.3}, {38.0, 69.3}}, label: '3'
+                                          StaticText, 0x10ecba1c0, {{87.3, 14500.7}, {37.3, 51.3}}, label: '일'
+                                        Button, 0x10ecba300, {{35.7, 14619.7}, {331.0, 116.7}}, identifier: 'activity-section-volume', label: '트레이닝 부하'
+                                          StaticText, 0x10ecba440, {{109.2, 14619.7}, {180.0, 116.7}}, label: '트레이닝 부하'
+                                          Image, 0x10ecba580, {{301.7, 14632.0}, {22.0, 38.0}}, identifier: 'chevron.right', label: '앞으로'
+                                          Image, 0x10ecba6c0, {{47.7, 14655.7}, {51.7, 44.3}}, identifier: 'chart.line.uptrend.xyaxis', label: '차트 선'
+                                        Button, 0x10ecba800, {{31.7, 14748.3}, {339.0, 884.3}}, identifier: 'activity-section-volume-content', label: '최근 운동일 · 2026년 12월 17일 합계, 운동 시간, 48, 분, 소모 칼로리, 612, kcal, 최근 28일 훈련 부하'
+                                          Other, 0x10ecba940, {{31.7, 14748.3}, {339.0, 884.3}}
+                                          StaticText, 0x10ecbaa80, {{47.5, 14764.3}, {239.3, 153.3}}, label: '최근 운동일 · 2026년 12월 17일 합계'
+                                          StaticText, 0x10ecbabc0, {{63.3, 14941.7}, {213.5, 51.3}}, label: '운동 시간'
+                                          Image, 0x10ecbad00, {{63.3, 14945.3}, {44.0, 44.0}}, identifier: 'timer', label: '타이머'
+                                          StaticText, 0x10ecbae40, {{59.5, 15001.0}, {61.0, 55.7}}, identifier: 'activity-load-timer-value', label: '48'
+                                          StaticText, 0x10ecbaf80, {{124.5, 15004.4}, {37.3, 51.3}}, label: '분'
+                                          StaticText, 0x10ecbb0c0, {{63.3, 15092.0}, {242.8, 51.3}}, label: '소모 칼로리'
+                                          Image, 0x10ecbb200, {{63.3, 15092.3}, {36.3, 46.7}}, identifier: 'flame.fill', label: '불꽃'
+                                          StaticText, 0x10ecbb340, {{59.5, 15151.3}, {91.7, 55.7}}, identifier: 'activity-load-flame.fill-value', label: '612'
+                                          StaticText, 0x10ecbb480, {{155.2, 15154.7}, {73.3, 51.3}}, label: 'kcal'
+                                          StaticText, 0x10ecbb5c0, {{47.5, 15244.0}, {265.7, 102.3}}, label: '최근 28일 훈련 부하'
+                                          Other, 0x10ecbb700, {{47.7, 15358.3}, {307.0, 258.3}}
+                                            Other, 0x10ecbb840, {{47.7, 15358.3}, {21.9, 206.3}}, label: '2026년 11월 21일 오전 12시에서 2026년 11월 23일 오전 12시 사이', value: 0에서 0 사이, 2개의 값
+                                            Other, 0x10ecbb980, {{69.6, 15358.3}, {21.9, 206.3}}, label: '2026년 11월 23일 오전 12시에서 2026년 11월 25일 오전 12시 사이', value: 4.9에서 0 사이, 2개의 값
+                                            Other, 0x10ecbbac0, {{91.5, 15358.3}, {21.9, 206.3}}, label: '2026년 11월 25일 오전 12시에서 2026년 11월 27일 오전 12시 사이', value: 0에서 0 사이, 2개의 값
+                                            Other, 0x10ecbbc00, {{113.5, 15358.3}, {21.9, 206.3}}, label: '2026년 11월 27일 오전 12시에서 2026년 11월 29일 오전 12시 사이', value: 3.9에서 0 사이, 2개의 값
+                                            Other, 0x10ecbbd40, {{135.4, 15358.3}, {21.9, 206.3}}, label: '2026년 11월 29일 오전 12시에서 2026년 12월 1일 오전 12시 사이', value: 0에서 10 사이, 2개의 값
+                                            Other, 0x10ecbbe80, {{157.3, 15358.3}, {21.9, 206.3}}, label: '2026년 12월 1일 오전 12시에서 2026년 12월 3일 오전 12시 사이', value: 0에서 0 사이, 2개의 값
+                                            Other, 0x10ecbc000, {{179.2, 15358.3}, {21.9, 206.3}}, label: '2026년 12월 3일 오전 12시에서 2026년 12월 5일 오전 12시 사이', value: 5.1에서 0 사이, 2개의 값
+                                            Other, 0x10ecbc140, {{201.2, 15358.3}, {21.9, 206.3}}, label: '2026년 12월 5일 오전 12시에서 2026년 12월 7일 오전 12시 사이', value: 0에서 0 사이, 2개의 값
+                                            Other, 0x10ecbc280, {{223.1, 15358.3}, {21.9, 206.3}}, label: '2026년 12월 7일 오전 12시에서 2026년 12월 9일 오전 12시 사이', value: 16.9에서 0 사이, 2개의 값
+                                            Other, 0x10ecbc3c0, {{245.0, 15358.3}, {21.9, 206.3}}, label: '2026년 12월 9일 오전 12시에서 2026년 12월 11일 오전 12시 사이', value: 0에서 5.1 사이, 2개의 값
+                                            Other, 0x10ecbc500, {{267.0, 15358.3}, {21.9, 206.3}}, label: '2026년 12월 11일 오전 12시에서 2026년 12월 13일 오전 12시 사이', value: 0에서 5.2 사이, 2개의 값
+                                            Other, 0x10ecbc640, {{288.9, 15358.3}, {21.9, 206.3}}, label: '2026년 12월 13일 오전 12시에서 2026년 12월 15일 오전 12시 사이', value: 0에서 11.8 사이, 2개의 값
+                                            Other, 0x10ecbc780, {{310.8, 15358.3}, {21.9, 206.3}}, label: '2026년 12월 15일 오전 12시에서 2026년 12월 17일 오전 12시 사이', value: 0에서 10.4 사이, 2개의 값
+                                            Other, 0x10ecbc8c0, {{332.7, 15358.3}, {21.9, 206.3}}, label: '2026년 12월 17일 오전 12시에서 2026년 12월 19일 오전 12시 사이', value: 6.7에서 0 사이, 2개의 값
+                                        Button, 0x10ecbca00, {{35.7, 15708.0}, {269.3, 116.7}}, identifier: 'activity-section-exercisemix', label: '운동 구성'
+                                          StaticText, 0x10ecbcb40, {{111.2, 15708.0}, {95.0, 116.7}}, label: '운동 구성'
+                                          Image, 0x10ecbcc80, {{218.7, 15720.3}, {22.0, 38.0}}, identifier: 'chevron.right', label: '앞으로'
+                                          Image, 0x10ecbcdc0, {{47.7, 15744.0}, {53.7, 44.3}}, identifier: 'chart.bar.xaxis', label: 'X축이 있는 막대 차트'
+                                        Button, 0x10ecbcf00, {{309.0, 15737.3}, {57.7, 58.0}}, identifier: 'activity-exercise-mix-info', label: '정보'
+                                        Button, 0x10ecbd040, {{31.7, 15836.7}, {339.0, 1250.0}}, identifier: 'activity-section-exercisemix-content', label: '최근 28일 · 운동 기록 수 기준, 근력, 38%, 5 / 13, 유산소, 62%, 8 / 13, 주요 부위 · 완료 세트, 등, 17%, 가슴, 17%, 둔근, 17%, Stair Threshold, 1회, Upper Strength, 1회, 컨벤셔널 데드리프트, 1회, 바벨 스쿼트, 1회, 바벨 벤치프레스, 1회, Lower Strength, 1회'
+                                          Other, 0x10ecbd180, {{31.7, 15836.7}, {339.0, 1250.0}}
+                                          StaticText, 0x10ecbd2c0, {{47.5, 15852.7}, {283.3, 102.3}}, label: '최근 28일 · 운동 기록 수 기준'
+                                          StaticText, 0x10ecbd400, {{53.0, 15963.0}, {144.2, 51.3}}, label: '근력'
+                                          Image, 0x10ecbd540, {{53.0, 15972.7}, {56.3, 32.3}}, identifier: 'dumbbell.fill', label: '채워진 아령'
+                                          StaticText, 0x10ecbd680, {{47.5, 16018.3}, {127.3, 69.3}}, identifier: 'activity-mix-dumbbell.fill-percent', label: '38%'
+                                          StaticText, 0x10ecbd7c0, {{47.5, 16091.7}, {110.0, 51.3}}, label: '5 / 13'
+                                          Image, 0x10ecbd900, {{52.7, 16158.7}, {37.0, 47.7}}, identifier: 'figure.run', label: '달리기'
+                                          StaticText, 0x10ecbda40, {{52.7, 16156.6}, {161.5, 51.3}}, label: '유산소'
+                                          StaticText, 0x10ecbdb80, {{47.5, 16214.0}, {127.3, 69.3}}, identifier: 'activity-mix-figure.run-percent', label: '62%'
+                                          StaticText, 0x10ecbdcc0, {{47.5, 16287.3}, {110.0, 51.3}}, label: '8 / 13'
+                                          Other, 0x10ecbde00, {{47.7, 16346.7}, {307.0, 16.0}}
+                                          StaticText, 0x10ecbdf40, {{47.5, 16379.7}, {251.0, 96.0}}, label: '주요 부위 · 완료 세트'
+                                          StaticText, 0x10ecbe080, {{55.5, 16487.7}, {37.3, 51.3}}, label: '등'
+                                          StaticText, 0x10ecbe1c0, {{96.8, 16487.7}, {90.7, 51.3}}, label: '17%'
+                                          StaticText, 0x10ecbe300, {{55.5, 16551.0}, {74.7, 51.3}}, label: '가슴'
+                                          StaticText, 0x10ecbe440, {{134.2, 16551.0}, {90.7, 51.3}}, label: '17%'
+                                          StaticText, 0x10ecbe580, {{55.5, 16614.3}, {74.7, 51.3}}, label: '둔근'
+                                          StaticText, 0x10ecbe6c0, {{134.2, 16614.3}, {90.7, 51.3}}, label: '17%'
+                                          StaticText, 0x10ecbe800, {{47.5, 16686.7}, {231.3, 51.3}}, label: 'Stair Threshold'
+                                          StaticText, 0x10ecbe940, {{290.8, 16686.7}, {63.7, 51.3}}, label: '1회'
+                                          StaticText, 0x10ecbea80, {{47.5, 16752.0}, {231.0, 51.3}}, label: 'Upper Strength'
+                                          StaticText, 0x10ecbebc0, {{290.8, 16752.0}, {63.7, 51.3}}, label: '1회'
+                                          StaticText, 0x10ecbed00, {{47.5, 16817.3}, {232.3, 51.3}}, label: '컨벤셔널 데드리프트'
+                                          StaticText, 0x10ecbee40, {{290.8, 16817.3}, {63.7, 51.3}}, label: '1회'
+                                          StaticText, 0x10ecbef80, {{47.5, 16882.7}, {195.3, 51.3}}, label: '바벨 스쿼트'
+                                          StaticText, 0x10ecbf0c0, {{290.8, 16882.7}, {63.7, 51.3}}, label: '1회'
+                                          StaticText, 0x10ecbf200, {{47.5, 16948.0}, {232.3, 51.3}}, label: '바벨 벤치프레스'
+                                          StaticText, 0x10ecbf340, {{290.8, 16948.0}, {63.7, 51.3}}, label: '1회'
+                                          StaticText, 0x10ecbf480, {{47.5, 17013.3}, {229.7, 51.3}}, label: 'Lower Strength'
+                                          StaticText, 0x10ecbf5c0, {{290.8, 17013.3}, {63.7, 51.3}}, label: '1회'
+                                      Other, 0x10ecbf700, {{-0.3, 0.0}, {402.7, 874.0}}
+                                        Other, 0x10ecbf840, {{-0.3, 0.0}, {402.7, 156.0}}
+                                        Other, 0x10ecbf980, {{-0.3, 741.0}, {402.7, 133.0}}
+                                      Other, 0x10ecbfac0, {{-0.3, 0.0}, {402.7, 874.0}}
+                                        Other, 0x10ecbfc00, {{-0.3, 0.0}, {402.7, 156.0}}
+                                        Other, 0x10ecbfd40, {{-0.3, 741.0}, {402.7, 133.0}}
+                                      Other, 0x10ecbfe80, {{369.0, 116.0}, {30.0, 675.0}}, label: '수직 스크롤 막대, 28페이지', value: 7%
+                                        Other, 0x10b2d8000, {{396.0, 164.7}, {3.0, 36.0}}
+                                      Other, 0x10b2d8140, {{369.0, 116.0}, {30.0, 675.0}}, label: '수직 스크롤 막대, 28페이지', value: 7%
+                                        Other, 0x10b2d8280, {{396.0, 164.7}, {3.0, 36.0}}
+                                    Button, 0x10b2d83c0, {{171.0, 232.0}, {60.0, 24.0}}, identifier: 'wave-refresh-test-trigger', label: 'Trigger Refresh', value: 0
+                                    Other, 0x10b2d8500, {{201.0, 453.7}, {0.0, 0.0}}
+                            Toolbar, 0x10b2d8640, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: '도구 막대'
+                              Other, 0x10b2d8780, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10b2d88c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10b2d8a00, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x10b2d8b40, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x10b2d8c80, {{0.0, 791.0}, {402.0, 83.0}}, label: '탭 막대'
+                        Other, 0x10b2d8dc0, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x10b2d8f00, {{21.0, 791.0}, {95.0, 54.0}}
+                          Other, 0x10b2d9040, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x10b2d9180, {{25.0, 795.0}, {95.0, 54.0}}, identifier: 'tab-today', label: 'Today'
+                              Image, 0x10b2d92c0, {{60.0, 798.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: '채워진 텍스트 클립보드에 있는 하트'
+                            Button, 0x10b2d9400, {{110.7, 795.0}, {95.0, 54.0}}, identifier: 'tab-activity', label: 'Activity', Selected
+                              Image, 0x10b2d9540, {{146.7, 799.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: '불꽃'
+                            Button, 0x10b2d9680, {{196.3, 795.0}, {95.0, 54.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                              Image, 0x10b2d97c0, {{229.7, 802.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: '나뭇잎'
+                            Button, 0x10b2d9900, {{282.0, 795.0}, {95.0, 54.0}}, identifier: 'tab-life', label: 'Life'
+                              Image, 0x10b2d9a40, {{313.7, 801.3}, {32.0, 27.3}}, identifier: 'checklist', label: '체크 표시가 있는 체크리스트'
+                          Other, 0x10b2d9b80, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x10b2d9cc0, {{110.7, 795.0}, {95.0, 54.0}}
+                            Other, 0x10b2d9e00, {{110.7, 795.0}, {95.0, 54.0}}
+                              Other, 0x10b2d9f40, {{110.7, 795.0}, {95.0, 54.0}}
+                              Other, 0x10b2da080, {{110.7, 795.0}, {95.0, 54.0}}
+                                Other, 0x10b2da1c0, {{110.7, 795.0}, {95.0, 54.0}}
+                                  Other, 0x10b2da300, {{110.7, 795.0}, {95.0, 54.0}}
+                                    Other, 0x10b2da440, {{110.7, 795.0}, {95.0, 54.0}}
+                                  Other, 0x10b2da580, {{110.7, 795.0}, {95.0, 54.0}}
+                                Other, 0x10b2da6c0, {{110.7, 795.0}, {95.0, 54.0}}
+                    Other, 0x10b2da800, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x10b2da940, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x10b2daa80, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x10b2dabc0, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x10b2dad00, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x10b2dae40, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x10b2daf80, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x10b2db0c0, {{0.0, 791.0}, {402.0, 83.0}}
+              Other, 0x10b2db200, {{0.0, 62.0}, {402.0, 778.0}}
+              Other, 0x10b2db340, {{201.0, 451.0}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x10aa8cb40, pid: 98762, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x10b2db480, pid: 98762, label: 'DUNE'
+  }
+)
