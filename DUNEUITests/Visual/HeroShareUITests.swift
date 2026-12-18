@@ -50,6 +50,14 @@ final class HeroShareUITests: SeededUITestBaseCase {
         XCTAssertTrue(element("hero-share-preview").waitForNonExistence(timeout: 5))
     }
 
+    private func goBackFromDetail() {
+        let railBack = app.buttons["BackButton"].firstMatch
+        let navigationBack = app.navigationBars.buttons.firstMatch
+        let back = railBack.exists && railBack.isHittable ? railBack : navigationBack
+        XCTAssertTrue(back.waitForExistence(timeout: 5) && back.isHittable)
+        back.auditTap()
+    }
+
     private func waitForImageValue(_ fragment: String) {
         let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value CONTAINS %@", fragment),
                                                object: element("hero-share-image"))
@@ -139,7 +147,7 @@ final class HeroShareUITests: SeededUITestBaseCase {
         detail.auditTap()
         XCTAssertTrue(element("today-timeline-scroll").waitForExistence(timeout: 8),
                       "The detail link must remain independent from sharing")
-        app.navigationBars.buttons.firstMatch.auditTap()
+        goBackFromDetail()
 
         openPreview("recovery", root: "today-recovery")
         closePreview()
@@ -180,7 +188,7 @@ final class HeroShareUITests: SeededUITestBaseCase {
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-sleep-prediction-detail-link", maxSwipes: 8))
         sleepDetail.auditTap()
         XCTAssertTrue(element("wellness-sleep-prediction-detail-screen").waitForExistence(timeout: 8))
-        app.navigationBars.buttons.firstMatch.auditTap()
+        goBackFromDetail()
 
         openPreview("bodyAge", root: "wellness-body-age")
         waitForImageValue("Partial records")
