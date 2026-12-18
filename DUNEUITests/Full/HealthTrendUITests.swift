@@ -104,13 +104,13 @@ final class HealthTrendUITests: SeededUITestBaseCase {
         openSettingsCategory("settings-link-healthAlerts")
         let master = app.switches["settings-health-trend-enabled"].firstMatch
         XCTAssertTrue(master.waitForExistence(timeout: 8))
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("settings-health-trend-enabled", maxSwipes: 5))
-        if master.value as? String == "1" { master.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap() }
+        XCTAssertTrue(app.revealFullyVisible("settings-health-trend-enabled", in: app.collectionViews.firstMatch))
+        if master.value as? String == "1" { tapSettingsSwitch(master) }
         XCTAssertEqual(master.value as? String, "0")
         XCTAssertFalse(app.switches["settings-health-trend-hrv"].exists)
         capture("health-trend-settings-off")
 
-        master.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        tapSettingsSwitch(master)
         let enabled = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", "1"), object: master)
         XCTAssertEqual(XCTWaiter.wait(for: [enabled], timeout: 5), .completed)
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("settings-health-trend-lock-values"))
@@ -118,8 +118,9 @@ final class HealthTrendUITests: SeededUITestBaseCase {
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("settings-health-trend-hrv"))
         let hrv = app.switches["settings-health-trend-hrv"].firstMatch
         XCTAssertTrue(hrv.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.revealFullyVisible("settings-health-trend-hrv", in: app.collectionViews.firstMatch))
         let initialHRV = hrv.value as? String
-        hrv.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        tapSettingsSwitch(hrv)
         XCTAssertNotEqual(hrv.value as? String, initialHRV)
         capture("health-trend-settings-metric-changed")
     }
@@ -197,5 +198,15 @@ final class HealthTrendUITests: SeededUITestBaseCase {
     private func capture(_ name: String) {
         addScreenshotAttachment(named: name)
         VisualAudit.capture(name)
+    }
+
+    private func tapSettingsSwitch(_ control: XCUIElement) {
+        let viewport = app.windows.firstMatch.frame
+        // The folded Duo's right system controls reserve a trailing 68pt rail.
+        // Its AX switch still reports the full row rather than the inset control.
+        let foldedDuo = viewport.width == 466 && viewport.height == 678
+        let trailingInset: CGFloat = foldedDuo ? 118 : control.frame.width * 0.1
+        let x = 1 - trailingInset / control.frame.width
+        control.coordinate(withNormalizedOffset: CGVector(dx: x, dy: 0.5)).tap()
     }
 }
