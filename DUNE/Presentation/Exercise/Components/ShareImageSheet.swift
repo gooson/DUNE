@@ -1,15 +1,9 @@
 import SwiftUI
 
-struct ShareableImage: Identifiable {
-    let id = UUID()
-    let image: UIImage
-}
-
 /// Frozen share input; every option change rerenders the source record.
 enum SpecializedShareSource {
     case workout(WorkoutShareData, WeightUnit)
     case personalRecord(PRShareData, Color)
-    case legacy(UIImage)
 
     @MainActor
     func render(format: HeroShareFormat, theme: AppTheme, scheme: ColorScheme,
@@ -21,8 +15,6 @@ enum SpecializedShareSource {
         case let .personalRecord(data, color):
             PRShareService.renderPoster(data: data, accentColor: color, format: format,
                                         theme: theme, scheme: scheme, showsDate: showsDate)
-        case let .legacy(image):
-            SpecializedSharePoster.render(card: image, format: format, theme: theme, scheme: scheme)
         }
     }
 }
@@ -48,10 +40,6 @@ struct ShareImageSheet: View {
     init(source: SpecializedShareSource, title: String) {
         self.source = source
         self.title = title
-    }
-
-    init(image: UIImage, title: String) {
-        self.init(source: .legacy(image), title: title)
     }
 
     private var selectionKey: String {
@@ -96,10 +84,8 @@ struct ShareImageSheet: View {
                     }
                     .pickerStyle(.segmented)
                     .accessibilityIdentifier("share-image-appearance")
-                    if case .legacy = source {} else {
-                        Toggle("Show date", isOn: $showsDate)
-                            .accessibilityIdentifier("share-image-date")
-                    }
+                    Toggle("Show date", isOn: $showsDate)
+                        .accessibilityIdentifier("share-image-date")
                     if let result, result.request == request, let rendered = result.image {
                         ShareLink(item: EditionPNG(image: rendered),
                                   preview: SharePreview(title, image: Image(uiImage: rendered))) {

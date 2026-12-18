@@ -113,7 +113,6 @@ struct CompoundWorkoutView: View {
         }
         .sheet(isPresented: $showingShareSheet, onDismiss: { dismiss() }) {
             WorkoutCompletionSheet(
-                shareImage: nil,
                 shareData: shareData,
                 weightUnit: weightUnit,
                 exerciseName: config.mode.displayName,

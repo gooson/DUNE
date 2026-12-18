@@ -123,7 +123,6 @@ struct TemplateWorkoutView: View {
         }
         .sheet(isPresented: $showingCompletionSheet, onDismiss: { dismiss() }) {
             WorkoutCompletionSheet(
-                shareImage: nil,
                 shareData: shareData,
                 weightUnit: weightUnit,
                 exerciseName: config.templateName,
