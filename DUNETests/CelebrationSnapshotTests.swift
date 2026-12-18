@@ -5,8 +5,8 @@ import UserNotifications
 
 private actor CelebrationSubmissionProbe {
     private(set) var identifiers: [String] = []
-    func submit(_ request: UNNotificationRequest) throws {
-        identifiers.append(request.identifier)
+    func submit(identifier: String) throws {
+        identifiers.append(identifier)
         if identifiers.count == 1 { throw CocoaError(.fileWriteUnknown) }
     }
 }
@@ -102,7 +102,7 @@ struct CelebrationSnapshotTests {
         let inbox = NotificationInboxManager(store: NotificationInboxStore(defaults: defaults), badgeUpdater: { _ in })
         let probe = CelebrationSubmissionProbe()
         let service = NotificationServiceImpl(inboxManager: inbox, authorizationCheck: { true },
-                                              submit: { try await probe.submit($0) })
+                                              submit: { try await probe.submit(identifier: $0.identifier) })
         await service.send(.init(type: .stepGoal, title: "Goal", body: "Steps", severity: .celebration,
                                  celebration: snapshot()))
         let identifiers = await probe.identifiers
