@@ -1,12 +1,12 @@
 ---
 tags: [design, layout, activity, ios, ipados, duo]
 date: 2026-12-18
-status: approved
+status: implemented
 ---
 
 # 오늘 운동량 배치
 
-[조작 시안](../theme-map/themes/dune-today-workout-load.html) · [2026-12-18 이전 카드 통합 실제 화면](../phone-design-map/actual/workout-load-integrated-2026-12-18/index.html) · [2026-12-12 초기 실제 화면](../phone-design-map/actual/today-workout-load-2026-12-12/index.html) · [산출 계약](../../plans/2026-12-12-today-workout-load.md)
+[조작 시안](../theme-map/themes/dune-today-workout-load.html) · [정정 시안 실제 화면 27장](../phone-design-map/actual/workout-load-visual-detail-2026-12-18/index.html) · [2026-12-18 이전 카드 통합 실제 화면](../phone-design-map/actual/workout-load-integrated-2026-12-18/index.html) · [2026-12-12 초기 실제 화면](../phone-design-map/actual/today-workout-load-2026-12-12/index.html) · [산출 계약](../../plans/2026-12-12-today-workout-load.md)
 
 | ID | 화면 | 배치와 이동 |
 |---|---|---|

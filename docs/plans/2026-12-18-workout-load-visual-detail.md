@@ -1,7 +1,7 @@
 ---
 topic: 오늘 운동량 비주얼 카드와 통합 상세
 date: 2026-12-18
-status: approved
+status: implemented
 confidence: high
 related_solutions: [docs/solutions/general/2026-12-18-workout-load-integrated-card.md]
 ---
@@ -31,3 +31,7 @@ related_solutions: [docs/solutions/general/2026-12-18-workout-load-integrated-ca
 ## Risks
 
 가로 끝값과 권장 범위 레이블이 좁은 폭·큰 글씨에서 겹치지 않도록 적응형 행을 사용한다. 부분 합계·미확인 상태에서 초과/미달을 확정하지 않는다. 전체 카드 액션은 접근성에서 한 버튼으로 읽히고 두 상세 섹션은 스크롤할 수 있어야 한다.
+
+## Results
+
+일반 iPhone 10/10 및 최대 글씨 검증 보완 1/1, iPad 1/1, Duo 접힘·펼침 각 1/1 통과. 마지막 근거를 온전히 표시하도록 테스트를 보완한 후 네 기기의 대표 selector도 각 1/1 통과(d23ae2f45). [실제 화면 27장과 접근성·활성 패널 증거](../design/phone-design-map/actual/workout-load-visual-detail-2026-12-18/index.html).
