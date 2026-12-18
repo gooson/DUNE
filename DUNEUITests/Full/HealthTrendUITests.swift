@@ -102,8 +102,12 @@ final class HealthTrendUITests: SeededUITestBaseCase {
         navigateToSettings()
         openSettingsCategory("settings-hub-alerts")
         openSettingsCategory("settings-link-healthAlerts")
-        let form = app.collectionViews.containing(.switch, identifier: "HRV Anomaly").firstMatch
-        XCTAssertTrue(form.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.switches["HRV Anomaly"].firstMatch.waitForExistence(timeout: 5))
+        guard let form = app.collectionViews.allElementsBoundByIndex.first(where: {
+            $0.switches["HRV Anomaly"].exists
+        }) else {
+            return XCTFail("Health Alerts form did not open")
+        }
         let master = app.switches["settings-health-trend-enabled"].firstMatch
         XCTAssertTrue(app.revealFullyVisible("settings-health-trend-enabled", in: form))
         if master.value as? String == "1" { tapSettingsSwitch(master) }
