@@ -798,6 +798,9 @@
         }
       }
     },
+    "%@ features" : {
+
+    },
     "%@ higher by %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1500,6 +1503,9 @@
         }
       }
     },
+    "%@ recorded days" : {
+
+    },
     "%@ recorded steps" : {
       "extractionState" : "manual"
     },
@@ -1519,6 +1525,9 @@
           }
         }
       }
+    },
+    "%@ release notes" : {
+
     },
     "%@ reps" : {
       "extractionState" : "manual",
@@ -1795,6 +1804,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, %@"
+          }
+        }
+      }
+    },
+    "%@, %@ release notes" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@ release notes"
           }
         }
       }
