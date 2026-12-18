@@ -718,7 +718,8 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         XCTAssertEqual(release100.value as? String, "Expanded")
         release100.auditTap()
         XCTAssertEqual(release100.value as? String, "Collapsed")
-        let historyBack = app.navigationBars["Previous Versions"].buttons["BackButton"].firstMatch
+        // Duo exposes its floating back button outside the navigation bar.
+        let historyBack = app.buttons["BackButton"].firstMatch
         XCTAssertTrue(historyBack.waitForExistence(timeout: 5))
         historyBack.auditTap()
         XCTAssertTrue(current.waitForExistence(timeout: 5), "Back returns to the current release")
