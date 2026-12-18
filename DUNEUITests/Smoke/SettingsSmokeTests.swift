@@ -684,7 +684,7 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
             .firstMatch.waitForExistence(timeout: 5), "The current release shows its representative feature")
         let count = app.descendants(matching: .any)["whatsnew-current-count"].firstMatch
         XCTAssertTrue(count.waitForExistence(timeout: 5))
-        XCTAssertTrue(count.label.contains("12"), "The current release contains 12 features")
+        XCTAssertTrue(count.label.contains("17"), "The current release contains 17 features")
         VisualAudit.capture("S05 Current release")
         XCTAssertFalse(app.descendants(matching: .any)[AXID.whatsNewRow("sleepDebt")].firstMatch.exists,
                        "An older feature is absent from the current screen")
@@ -749,6 +749,33 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         historyBack.auditTap()
         XCTAssertTrue(current.waitForExistence(timeout: 5), "Back returns to the current release")
         XCTAssertTrue(app.descendants(matching: .any)["whatsnew-current-count"].firstMatch.waitForExistence(timeout: 5))
+    }
+
+    func testLatestReleaseAnnouncements() throws {
+        openSettingsForAudit()
+        openManualReleaseFromSettings()
+
+        let current = app.scrollViews[AXID.whatsNewScreen].firstMatch
+        let count = app.descendants(matching: .any)["whatsnew-current-count"].firstMatch
+        XCTAssertTrue(count.waitForExistence(timeout: 5))
+        XCTAssertTrue(count.label.contains("17"))
+        VisualAudit.capture("S05 Latest release count")
+
+        for featureID in ["healthTrendChanges", "watchCelebrationNotifications", "summaryCardSharing"] {
+            let rowID = AXID.whatsNewRow(featureID)
+            XCTAssertTrue(app.scrollToHittableElementIfNeeded(rowID, maxSwipes: 20),
+                          "The latest announcement is reachable: \(featureID)")
+            VisualAudit.capture("S05 Latest \(featureID)")
+            app.descendants(matching: .any)[rowID].firstMatch.auditTap()
+            let detail = app.scrollViews["whatsnew-detail-\(featureID)"].firstMatch
+            XCTAssertTrue(detail.waitForExistence(timeout: 5))
+            XCTAssertTrue(detail.staticTexts["1.2.0"].firstMatch.waitForExistence(timeout: 5))
+            let artworkID = AXID.whatsNewArtwork(featureID, style: "hero")
+            XCTAssertTrue(app.scrollToHittableElementIfNeeded(artworkID, maxSwipes: 8))
+            VisualAudit.capture("S06 Latest \(featureID)")
+            app.buttons["BackButton"].firstMatch.auditTap()
+            XCTAssertTrue(current.waitForExistence(timeout: 5))
+        }
     }
 
     private func openHistoricalRelease110ForAudit() {
