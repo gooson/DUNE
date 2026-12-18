@@ -148,11 +148,7 @@ final class WatchCelebrationUITests: WatchUITestBaseCase {
             else if content.isHittable { content.swipeUp() }
             else { launcher.swipeUp() }
         }
-        if notificationScroll.exists && notificationScroll.isHittable {
-            notificationScroll.swipeUp(velocity: .slow)
-        } else {
-            scrollNotification()
-        }
+        scrollNotification()
         let firstDetail = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         firstDetail.name = "watch-celebration-system-metrics-first-ko"
         firstDetail.lifetime = .keepAlways
@@ -167,8 +163,13 @@ final class WatchCelebrationUITests: WatchUITestBaseCase {
         // watchOS renders notification actions as collection cells in Carousel's AX tree.
         let systemAction = launcher.cells.matching(predicate).firstMatch
         let appAction = app.cells.matching(predicate).firstMatch
-        for _ in 0..<6 where !systemAction.isHittable && !appAction.isHittable {
+        for _ in 0..<2 where !systemAction.isHittable && !appAction.isHittable {
             scrollNotification()
+        }
+        // On the compact Watch the bottom system toolbar can intercept touch scrolling.
+        // The Digital Crown scrolls the same notification without touching that overlay.
+        for _ in 0..<3 where !systemAction.isHittable && !appAction.isHittable {
+            XCUIDevice.shared.rotateDigitalCrown(delta: 0.8)
         }
         XCTAssertTrue(systemAction.isHittable || appAction.isHittable, "The registered View action must be reachable")
         let detail = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
