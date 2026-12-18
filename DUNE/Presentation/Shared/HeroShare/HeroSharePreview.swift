@@ -143,6 +143,8 @@ struct HeroSharePreview: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
+    @Environment(\.appTheme) private var appTheme
+    @Environment(\.colorScheme) private var colorScheme
     @State private var theme: AppTheme
     @State private var appearance: Appearance
     @State private var format: HeroShareFormat = .feed
@@ -315,6 +317,7 @@ struct HeroSharePreview: View {
                       preview: SharePreview(String(localized: snapshot.metric.title), image: Image(uiImage: image))) {
                 Label("Share Image", systemImage: "square.and.arrow.up")
                     .frame(maxWidth: .infinity, minHeight: 44)
+                    .foregroundStyle(appTheme.prominentButtonForegroundColor(for: colorScheme))
             }
             .buttonStyle(.borderedProminent)
             .accessibilityIdentifier("hero-share-send")
@@ -329,6 +332,7 @@ struct HeroSharePreview: View {
                     Text("Copy App Store link")
                 }
             }
+            .foregroundStyle(appTheme.accentColor)
             .frame(minHeight: 44)
             .accessibilityIdentifier("hero-share-copy-link")
 
