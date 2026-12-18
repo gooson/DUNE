@@ -65,6 +65,18 @@ final class WatchCelebrationUITests: WatchUITestBaseCase {
         addScreenshotAttachment(named: "watch-celebration-alert-fallback-ko")
     }
 
+    func testLargeTextAndReducedMotionRevealKeepsBothMetrics() {
+        relaunchApp(withAdditionalArguments: ["--ui-watch-celebration-accessibility"])
+        let reveal = app.scrollViews["watch.celebration.reveal"].firstMatch
+        XCTAssertTrue(reveal.waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["watch.celebration.replay"].firstMatch.exists)
+        addScreenshotAttachment(named: "watch-celebration-goals-accessibility-ko")
+        let second = app.descendants(matching: .any)["watch.celebration.metric.1"].firstMatch
+        for _ in 0..<6 where !second.isHittable { reveal.swipeUp() }
+        XCTAssertTrue(second.waitForExistence(timeout: 5) && second.isHittable)
+        addScreenshotAttachment(named: "watch-celebration-goals-accessibility-metric-ko")
+    }
+
     func testWorkoutNotificationDoesNotReplaceAnActiveWorkout() {
         var configuration = launchConfiguration
         configuration.additionalArguments = ["--ui-watch-direct-running", "--ui-watch-celebration=goals",

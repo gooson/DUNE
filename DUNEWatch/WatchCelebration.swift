@@ -139,13 +139,16 @@ struct WatchCelebrationNotificationBody: View {
 
 struct WatchCelebrationRevealView: View {
     let snapshot: CelebrationSnapshot
+    var forceReducedMotion = false
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @State private var replay = 0
+    private var reduceMotion: Bool { systemReduceMotion || forceReducedMotion }
     var body: some View {
         ScrollView {
             VStack(spacing: 8) {
-                WatchCelebrationContent(snapshot: snapshot, notification: false, replay: replay)
+                WatchCelebrationContent(snapshot: snapshot, notification: false, replay: replay,
+                                        forceReducedMotion: forceReducedMotion)
                 if !reduceMotion {
                     Button { replay += 1 } label: {
                         Label("Replay", systemImage: "arrow.clockwise")
@@ -171,11 +174,13 @@ private struct WatchCelebrationContent: View {
     let snapshot: CelebrationSnapshot
     let notification: Bool
     let replay: Int
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    var forceReducedMotion = false
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @Environment(\.appTheme) private var theme
     @State private var progress = 0.0
 
     private var gold: Color { theme.accentColor }
+    private var reduceMotion: Bool { systemReduceMotion || forceReducedMotion }
     private var illustrationHeight: CGFloat { notification ? 60 : 78 }
     private var phase: Double { reduceMotion ? 1 : progress }
 

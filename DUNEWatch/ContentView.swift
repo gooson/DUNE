@@ -100,7 +100,7 @@ struct ContentView: View {
                 case .intake:
                     WatchIntakeView()
                 case .celebration(let snapshot):
-                    WatchCelebrationRevealView(snapshot: snapshot)
+                    celebrationReveal(for: snapshot)
                 case .celebrationAlert(let snapshot):
                     ScrollView {
                         WatchCelebrationNotificationBody(snapshot: snapshot,
@@ -193,5 +193,19 @@ struct ContentView: View {
               connectivity.workoutAdjustmentNavigationID == nil,
               let snapshot = celebrationNavigation.consume() else { return }
         navigationPath.append(WatchRoute.celebration(snapshot))
+    }
+
+    @ViewBuilder
+    private func celebrationReveal(for snapshot: CelebrationSnapshot) -> some View {
+#if DEBUG && targetEnvironment(simulator)
+        if ProcessInfo.processInfo.arguments.contains("--ui-watch-celebration-accessibility") {
+            WatchCelebrationRevealView(snapshot: snapshot, forceReducedMotion: true)
+                .dynamicTypeSize(.accessibility3)
+        } else {
+            WatchCelebrationRevealView(snapshot: snapshot)
+        }
+#else
+        WatchCelebrationRevealView(snapshot: snapshot)
+#endif
     }
 }
