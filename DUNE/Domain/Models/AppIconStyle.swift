@@ -1,6 +1,6 @@
 import Foundation
 
-/// The three approved silhouettes. Color is derived from AppTheme.
+/// The three approved Home Screen silhouettes. The launch brand follows AppTheme.
 enum AppIconStyle: String, CaseIterable, Codable, Sendable {
     case interleave
     case ocean
@@ -16,9 +16,4 @@ enum AppIconStyle: String, CaseIterable, Codable, Sendable {
         case .flow: 87
         }
     }
-}
-
-struct AppIconConfiguration: Hashable, Sendable {
-    let style: AppIconStyle
-    let theme: AppTheme
 }

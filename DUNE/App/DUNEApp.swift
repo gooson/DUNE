@@ -507,9 +507,9 @@ struct DUNEApp: App {
         .tint(selectedTheme.accentColor)
         .preferredColorScheme(Self.forcedUITestColorScheme)
         .onAppear { WidgetDataWriter.writeTheme(selectedTheme) }
-        .task(id: AppIconConfiguration(style: selectedIconStyle, theme: selectedTheme)) {
+        .task(id: selectedIconStyle) {
             guard !Self.isRunningUnitTests else { return }
-            await AppIconService.shared.synchronize(AppIconConfiguration(style: selectedIconStyle, theme: selectedTheme))
+            await AppIconService.shared.synchronize(selectedIconStyle)
         }
 #if DEBUG
         .task { await WatchWorkoutActivityPreview.startIfRequested() }
@@ -554,7 +554,7 @@ struct DUNEApp: App {
             guard newPhase == .active else { return }
             Task {
                 if !Self.isRunningUnitTests {
-                    await AppIconService.shared.synchronize(AppIconConfiguration(style: selectedIconStyle, theme: selectedTheme))
+                    await AppIconService.shared.synchronize(selectedIconStyle)
                 }
                 await refreshAppRuntimeIfNeeded()
                 await refreshLimitedReadAccessIfNeeded()
