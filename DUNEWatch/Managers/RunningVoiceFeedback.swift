@@ -36,6 +36,24 @@ final class RunningVoiceFeedback {
     @ObservationIgnored private let cueBundle: Bundle
     @ObservationIgnored private let locale: Locale
     @ObservationIgnored private let language: String
+    @ObservationIgnored private lazy var distanceFormatter: MeasurementFormatter = {
+        let formatter = MeasurementFormatter()
+        formatter.locale = Locale(identifier: language)
+        formatter.unitStyle = .long
+        formatter.unitOptions = .providedUnit
+        formatter.numberFormatter.maximumFractionDigits = 3
+        return formatter
+    }()
+    @ObservationIgnored private lazy var durationFormatter: DateComponentsFormatter = {
+        let formatter = DateComponentsFormatter()
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.locale = Locale(identifier: language)
+        formatter.calendar = calendar
+        formatter.allowedUnits = [.hour, .minute, .second]
+        formatter.unitsStyle = .full
+        formatter.zeroFormattingBehavior = .dropAll
+        return formatter
+    }()
     private var isSpeaking = false
     private var pendingProgress: Event?
     @ObservationIgnored private var tracker: RunningFeedbackTracker
@@ -176,13 +194,19 @@ final class RunningVoiceFeedback {
         case .split(let distance, let duration, let pace):
             guard distance > 0, duration.isFinite, duration > 0, duration <= 86_400,
                   pace.isFinite, pace > 0, pace < 3_600 else { return nil }
-            let splitSeconds = Int(duration.rounded())
-            let paceSeconds = Int(pace.rounded())
-            let splitMinutes = splitSeconds / 60
-            let splitRemainder = splitSeconds % 60
-            let paceMinutes = paceSeconds / 60
-            let paceRemainder = paceSeconds % 60
-            return String(localized: "Split \(distance) meters. Time \(splitMinutes) minutes \(splitRemainder) seconds. Pace \(paceMinutes) minutes \(paceRemainder) seconds per kilometer.", bundle: cueBundle, locale: locale)
+            let measurement = distance >= 1_000
+                ? Measurement(value: Double(distance) / 1_000, unit: UnitLength.kilometers)
+                : Measurement(value: Double(distance), unit: UnitLength.meters)
+            let distanceText = distanceFormatter.string(from: measurement)
+
+            guard let splitTime = durationFormatter.string(from: max(1, duration.rounded())) else { return nil }
+
+            // For a one-kilometer split the pace is identical to the split time.
+            if distance == 1_000 {
+                return String(localized: "\(distanceText) in \(splitTime).", bundle: cueBundle, locale: locale)
+            }
+            guard let paceTime = durationFormatter.string(from: max(1, pace.rounded())) else { return nil }
+            return String(localized: "\(distanceText) in \(splitTime). Pace \(paceTime) per kilometer.", bundle: cueBundle, locale: locale)
         case .tooFast:
             return String(localized: "Slow down. You are faster than your target pace.", bundle: cueBundle, locale: locale)
         case .tooSlow:
