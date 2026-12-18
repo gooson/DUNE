@@ -64,7 +64,7 @@ final class MetricDetailViewModel {
         }
     }
     // Data is bounded at query time for every metric, including weight.
-    var visibleWeightChartData: [ChartDataPoint] { chartData }
+    var visibleWeightChartData: [ChartDataPoint] { trendChartData }
     private var expandingHistoryYDomain = false
     private var hasHistoryYDomain = false
     private(set) var weightYDomain: ClosedRange<Double> = 0...100
@@ -407,6 +407,18 @@ final class MetricDetailViewModel {
         return min(windowEnd, calendar.startOfDay(for: referenceDate))
     }
 
+    /// Prevent observations outside the completed-day comparison from affecting
+    /// the visible line interpolation or bar at the right edge.
+    var trendChartData: [ChartDataPoint] {
+        guard showTrendComparison, let end = trendComparison?.referenceDate else { return chartData }
+        return chartData.filter { $0.date < end }
+    }
+
+    var trendRangeChartData: [RangeDataPoint] {
+        guard showTrendComparison, let end = trendComparison?.referenceDate else { return rangeData }
+        return rangeData.filter { $0.date < end }
+    }
+
     /// Keep dates without an observation empty in the comparison chart. The legacy
     /// chart may fill empty bar slots with zero for its original history display.
     var trendBarChartData: [ChartDataPoint] {
@@ -417,7 +429,9 @@ final class MetricDetailViewModel {
         let daily = EvaluateHealthTrendUseCase.validDailyValues(
             metric: metric, days: source.points.map { .init(date: $0.date, value: $0.value) }, calendar: .current
         )
-        return daily.map { ChartDataPoint(date: $0.key, value: $0.value) }.sorted { $0.date < $1.date }
+        let completedEnd = trendComparison?.referenceDate ?? Calendar.current.startOfDay(for: source.referenceDate)
+        return daily.filter { $0.key < completedEnd }
+            .map { ChartDataPoint(date: $0.key, value: $0.value) }.sorted { $0.date < $1.date }
     }
 
     private func recomputeExerciseTotals() {

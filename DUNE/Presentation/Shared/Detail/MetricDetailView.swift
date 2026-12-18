@@ -481,7 +481,7 @@ struct MetricDetailView: View {
         switch metric.category {
         case .hrv:
             DotLineChartView(
-                data: viewModel.chartData,
+                data: viewModel.trendChartData,
                 baseline: nil,
                 yAxisLabel: "ms",
                 timePeriod: viewModel.selectedPeriod,
@@ -495,7 +495,7 @@ struct MetricDetailView: View {
         case .rhr:
             if !viewModel.rangeData.isEmpty {
                 RangeBarChartView(
-                    data: viewModel.rangeData,
+                    data: viewModel.trendRangeChartData,
                     period: viewModel.selectedPeriod,
                     tintColor: DS.Color.rhr,
                     trendLine: trend,
@@ -505,7 +505,7 @@ struct MetricDetailView: View {
                 )
             } else {
                 DotLineChartView(
-                    data: viewModel.chartData,
+                    data: viewModel.trendChartData,
                     baseline: nil,
                     yAxisLabel: "bpm",
                     timePeriod: viewModel.selectedPeriod,

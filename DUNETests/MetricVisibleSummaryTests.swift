@@ -137,6 +137,28 @@ struct MetricDetailVisibleSummaryTests {
         #expect(vm.trendAverageSegments.isEmpty)
     }
 
+    @Test("Comparison plot excludes the first incomplete day and restores it in ordinary history")
+    func completedDayPlot() async throws {
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: Date())
+        let rows: [(date: Date, average: Double)] = (1...31).compactMap { offset in
+            calendar.date(byAdding: .day, value: -offset, to: today).map {
+                ($0, offset <= 5 ? 39 : 52)
+            }
+        } + [(today, 75)]
+        let vm = MetricDetailViewModel(hrvService: VisibleSummaryHRV(rows: rows),
+                                       historyService: VisibleSummaryHistory())
+        vm.configure(category: .hrv, currentValue: 75, lastUpdated: today,
+                     metricUnit: "ms", preferTrendComparison: true)
+        await vm.loadData()
+        let comparison = try #require(vm.trendComparison)
+        #expect(comparison.referenceDate == today)
+        #expect(vm.chartData.contains { $0.date == today })
+        #expect(!vm.trendChartData.contains { $0.date >= today })
+        vm.toggleTrendComparison()
+        #expect(vm.trendChartData.contains { $0.date == today })
+    }
+
     @Test("History viewport and same-count source replacement update summary while legacy current-period summary stays fixed")
     func publication() async throws {
         let today = Calendar.current.startOfDay(for: Date())
