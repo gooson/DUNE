@@ -544,15 +544,15 @@ enum WorkoutLoadDisplay {
         return value.formattedWithSeparator(fractionDigits: value.rounded() == value ? 0 : 1)
     }
 
-    static func range(_ range: ClosedRange<Double>) -> String {
+    fileprivate static func range(_ range: ClosedRange<Double>) -> String {
         "\(points(range.lowerBound))–\(points(range.upperBound))"
     }
 
-    static func duration(_ seconds: TimeInterval) -> String {
+    fileprivate static func duration(_ seconds: TimeInterval) -> String {
         Duration.seconds(seconds).formatted(.units(allowed: [.hours, .minutes, .seconds], width: .abbreviated, maximumUnitCount: 2))
     }
 
-    static func status(_ snapshot: WorkoutLoad.Snapshot?) -> LocalizedStringKey {
+    fileprivate static func status(_ snapshot: WorkoutLoad.Snapshot?) -> LocalizedStringKey {
         guard let snapshot else { return "Loading workout records…" }
         switch snapshot.total {
         case .complete(let value):
@@ -572,7 +572,7 @@ enum WorkoutLoadDisplay {
         }
     }
 
-    static func summaryStatus(_ snapshot: WorkoutLoad.Snapshot?) -> LocalizedStringKey {
+    fileprivate static func summaryStatus(_ snapshot: WorkoutLoad.Snapshot?) -> LocalizedStringKey {
         guard let snapshot, snapshot.visibility == .observed,
               case .complete(let value) = snapshot.total, let range = snapshot.range else {
             return status(snapshot)
@@ -586,7 +586,7 @@ enum WorkoutLoadDisplay {
         return status(snapshot)
     }
 
-    static func coverage(_ visibility: WorkoutLoad.Visibility) -> LocalizedStringKey? {
+    fileprivate static func coverage(_ visibility: WorkoutLoad.Visibility) -> LocalizedStringKey? {
         switch visibility {
         case .observed: nil
         case .failed: "Couldn't load workout records"
@@ -595,7 +595,7 @@ enum WorkoutLoadDisplay {
         }
     }
 
-    static func source(_ source: WorkoutLoad.Source) -> LocalizedStringKey {
+    fileprivate static func source(_ source: WorkoutLoad.Source) -> LocalizedStringKey {
         switch source {
         case .recordedZones: "Recorded heart rate zones"
         case .averageHeartRate: "Estimated from average heart rate"
