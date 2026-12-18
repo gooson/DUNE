@@ -189,6 +189,14 @@ Codex가 iOS·iPadOS·Duo·watchOS의 보이는 화면 배치, 글자, 상태, �
 - 원격 인증/네트워크가 막히면 local merge로 우회하지 않는다.
 - PR 생성 또는 merge 실패 시 복사용 title/body/manual command를 남긴다.
 
+#### 종료 단계 기록과 재개
+
+- Phase 1에서 local 핵심 검증, 실제 UI/기기·실물 필요 여부, 사용자 지정 원격 검사 조건을 확정한다. 요청이 일반 화면 확인이면 영향받는 전용 simulator로 검증한다. 실제 기기 동기화 등 사용자가 명시한 조건을 별도 실물 검증으로 유지한다. 예약된 시뮬레이터/잠금 실행은 기존 소유권·4슬롯 정책과 동일 runner ID로 이어간다. 대기가 예상되면 해당 검증의 전체 deadline 안에서 충분한 잠금 대기 예산을 먼저 정한다. 계속 실행 중이면 새 runner를 만들지 않고 독립 리뷰·문서 작업 또는 원래 실행의 `follow`를 사용한다.
+- `/run`, `/ship`, `review-ship`의 첫 원격 작업 전과 head 변경 후 `scripts/codex-ship.py begin`으로 예정된 local phase와 사용자 원격 검사 조건을 실제 branch/head에 기록한다. `--optional-ci wait`는 해당 계획의 선택 CI 종료 요구가 있을 때 사용한다. 이미 확정한 로컬 검증으로 충분하고 사용자나 저장소가 선택 CI 완료를 요구하지 않을 때는 `--optional-ci local`을 지정한다. 사용자가 특정 remote 검사 또는 전체 remote CI 성공을 요구하면 `--require-check` 또는 `--require-all-checks`를 적용한다. 원래 요구 조건을 완화하려면 실제 조건 변경과 이유를 기록한다.
+- `observe`는 최신 원격 ref, 같은 PR의 head/base, branch protection 및 해당 SHA의 완전한 check 조회를 바탕으로 상태를 기록한다. `gh` 또는 사용 가능한 GitHub 도구의 읽기 결과를 정규화하는 방법은 [Ship 실행 기록](token-efficiency.md#ship-실행-기록과-재개)을 따른다. 필요한 원격 조회를 할 수 없으면 미확인으로 남긴다. `merge_candidate`는 확인한 로컬 receipt와 검사 조건의 판정 결과이며 실제 GitHub 보호 규칙, 최종 PR 리뷰, 원격 승인 및 SHA 고정 일반 머지의 의무는 계속 적용된다.
+- 실행 중이나 재개 시 `report`로 이전 기록을 확인하고 새 원격 관측을 만든다. 이미 확인된 원격 쓰기, 유효한 local receipt, CI job은 다시 실행하지 않는다. 실제 CI 실패·원인 불명 취소·필수 체크 누락은 해결 전까지 머지 후보가 아니다. 명확한 인프라 미배정/시간 제한을 관측하고 계획의 선택 CI 처리가 허용하는 경우에만 확인된 local 근거로 진행할 수 있다. 선택 CI의 pending/취소를 성공한 테스트로 보고하지 않는다.
+- PR 첨부를 확인한 후 `finalize --step attachment`를 기록한다. 원격 머지 직후 PR 상태를 다시 확인해 `observe`에 merged와 merge SHA를 남긴다. 이후 `main-sync`, `project-regen`, `owned-resources`, `worktree`, `local-branch`, `remote-branch`의 실제 결과를 각각 `finalize`로 기록한다. `Ship` 성공 증거는 실제 PR과 정리 결과이며 마지막 빌드 로그만으로 전체 완료를 기록하지 않는다. `report`는 과거 이력이며 쓰기 전 원격 재조회와 실제 권한 검토는 유지한다.
+
 #### 원격 출시 승인 전달
 
 1. 사용자의 실제 `$run`, `$review-ship`, `$ship` 호출이나 구체적인 출시 요청과 [DUNE 승인 범위](../AGENTS.md#dune-원격-출시-승인-범위)를 확인한다. 같은 작업 범위에서는 사용자에게 다시 승인받지 않는다.
@@ -199,7 +207,7 @@ Codex가 iOS·iPadOS·Duo·watchOS의 보이는 화면 배치, 글자, 상태, �
 #### Ship의 로컬 정리
 
 - Step 1에서 `git worktree list --porcelain`으로 대상 checkout의 절대 경로, HEAD, 브랜치, primary checkout과 main checkout을 기록한다. 원격 머지가 실패하면 로컬 자원을 보존한다.
-- linked worktree에서는 Step 3의 일반 머지를 앞 절의 head SHA 고정 명령으로 실행하고 로컬 브랜치 정리를 뒤로 미룬다. 사용자가 지정한 다른 머지 방식은 유지한다. 원격 머지를 확인한 뒤 깨끗한 main checkout에서 `DUNE_AUTO_CLEANUP_RUNNING=1 git pull --ff-only`를 실행하고 해당 PR의 머지 커밋이 main에 포함됐는지 확인한다. 갱신이 실패하면 worktree와 자원을 보존한다.
+- linked worktree에서는 Step 3의 일반 머지를 앞 절의 head SHA 고정 명령으로 실행하고 로컬 브랜치 정리를 뒤로 미룬다. 사용자가 지정한 다른 머지 방식은 유지한다. 원격 머지를 확인한 뒤 깨끗한 main checkout에서 `DUNE_AUTO_CLEANUP_RUNNING=1 git pull --ff-only`를 실행하고 해당 PR의 머지 커밋이 main에 포함됐는지 확인한다. primary가 기존 변경으로 dirty이면 이를 보존하고 `main-sync`와 필요한 `project-regen`을 deferred로 기록한다. 원격 머지와 `origin/main` 갱신을 확인한 뒤 `codex-ship.py cleanup-check --branch <작업 브랜치>`로 실제 일반 merge의 두 번째 부모가 저장한 head와 일치하고 머지 커밋이 최신 origin/main에 포함되며 소유 대상 ref/checkout이 그대로인지 검증한다. 이 조건과 아래 종료 절차가 모두 충족된 현재 작업의 own linked worktree는 primary를 수정하지 않고 정리할 수 있다. 원격/로컬 proof 또는 소유·잠금·자원 확인이 실패하면 해당 자원과 복구 자료를 보존한다.
 - 이후 아래 **워크트리 종료 절차**를 따른다. linked worktree 내부의 빌드 산출물은 해당 worktree와 함께 제거되므로 main에서 원본 Step 5의 캐시 삭제를 실행하지 않는다. Ship에서 삭제하기로 한 원격 브랜치가 남아 있으면 PR head와 현재 ref가 일치하는지 확인하고 해당 SHA를 lease로 지정해 삭제한다. 원격 ref를 다시 확인하고 갱신된 main에서 Step 6 프로젝트 재생성을 수행한다. primary checkout에서 브랜치만 정리하는 경우 외부 캐시와 primary의 빌드 캐시는 보존한다. primary의 기존 변경이나 `.claude/**`를 자동 커밋하지 않는다.
 
 ### /cleanup
@@ -243,7 +251,7 @@ Codex가 iOS·iPadOS·Duo·watchOS의 보이는 화면 배치, 글자, 상태, �
    ```
 
    시뮬레이터 정리기는 삭제 후 UDID가 사라졌는지 확인한다. 이미 없는 기기와 등록된 기기 없음도 결과에 표시한다. 이름 불일치, 남아 있는 orphan, 잠금 충돌, 캐시 스캔·삭제 실패 또는 `Recovery required`가 발생하면 그 단계에서 멈춘다. 실패한 경로·UDID와 복구 위치를 남기고 worktree 등록부를 보존한다. 전역 시뮬레이터 삭제나 강제 worktree 제거는 사용하지 않는다.
-4. **완료 확인.** `git worktree list --porcelain`과 파일시스템에서 대상 등록과 경로가 모두 사라졌는지 확인한다. 연결됐던 브랜치만 `git branch -d`로 정리하고 남은 ref를 확인한다. 최종 보고에는 PR 머지 상태, worktree·브랜치 상태, 시뮬레이터 삭제·잔여 수, 외부 캐시 삭제·잔여 수를 기록한다. 실패한 조회는 미확인으로 표시하고, 보류된 자원은 식별자나 경로와 이유를 남긴다.
+4. **완료 확인.** `git worktree list --porcelain`과 파일시스템에서 대상 등록과 경로가 모두 사라졌는지 확인한다. 연결됐던 브랜치만 `git branch -d`로 정리하고 남은 ref를 확인한다. dirty primary 때문에 갱신을 보류한 경우 `cleanup-check`로 원격 머지 증거와 로컬 ref를 다시 확인하고 어떤 worktree에도 체크아웃되지 않았음을 검증한다. main이 오래되어 일반 삭제가 거절되면 확인된 동일 ref와 head에 한해 `git update-ref -d <전체 ref> <확인한 head SHA>`로 비교 후 삭제할 수 있다. 추적 설정도 해당 브랜치만 정리하고 나머지 상태는 기록한다. 최종 보고에는 PR 머지 상태, worktree·브랜치 상태, 시뮬레이터 삭제·잔여 수, 외부 캐시 삭제·잔여 수를 기록한다. 실패한 조회는 미확인으로 표시하고, 보류된 자원은 식별자나 경로와 이유를 남긴다.
 
 Codex 앱에서 바로 worktree를 삭제하거나 Git 명령만 실행하면 이 절차가 호출되지 않는다. 앱에서 제거할 때도 먼저 위 절차로 정리한다. 이미 경로가 사라진 worktree의 캐시나 기기는 누락된 소유 증거를 이름으로 대신하지 않고 수동 확인 대상으로 보고한다.
 
