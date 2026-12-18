@@ -1,0 +1,198 @@
+@preconcurrency import XCTest
+
+/// Focused, deterministic checks for the completed-day health trend fixture.
+@MainActor
+final class HealthTrendUITests: SeededUITestBaseCase {
+    override var additionalLaunchArguments: [String] {
+        ["--ui-health-trend-fixture", "--ui-t06-metric", "hrv",
+         "--ui-disable-animations", "-AppleLanguages", "(en)",
+         "-AppleLocale", "en_US", "-morningBriefingDisabled", "YES"]
+    }
+
+    override func waitForInitialScreenReady() throws {
+        guard app.descendants(matching: .any)["metric-detail-screen-hrv"].firstMatch
+            .waitForExistence(timeout: 15) else {
+            throw VisualAudit.unavailable("Health trend HRV fixture did not open")
+        }
+    }
+
+    func testHRVCompletedDaysShowsComparedAveragesAndRestoresTrendLine() {
+        let summary = openComparison(category: "hrv")
+        XCTAssertTrue(summary.staticTexts["23 recorded days"].exists)
+        XCTAssertTrue(summary.staticTexts["5 recorded days"].exists)
+        XCTAssertTrue(summary.staticTexts["Decreased for 5 days"].exists)
+        XCTAssertTrue(summary.staticTexts["Average difference · 13 ms"].exists)
+        capture("health-trend-HRV-decrease")
+
+        app.buttons["trend-mode-compare"].firstMatch.tap()
+        XCTAssertTrue(summary.waitForNonExistence(timeout: 5),
+                      "Tapping period averages again must restore the original chart")
+        capture("health-trend-HRV-chart-restored")
+    }
+
+    func testMissingRecentDayShowsCollectionState() {
+        relaunch(metric: "hrv", gap: true)
+        let summary = openComparison(category: "hrv")
+        XCTAssertTrue(summary.staticTexts["4 recorded days"].exists)
+        XCTAssertTrue(summary.staticTexts["Collecting records"].exists)
+        XCTAssertFalse(summary.staticTexts["Decreased for 5 days"].exists)
+        capture("health-trend-HRV-recent-gap")
+    }
+
+    func testSleepAndRestingHeartRateUseTheirOwnComparison() {
+        for (metric, category, expectedChange) in [
+            ("sleep", "sleep", "Average difference · 1h 40min"),
+            ("rhr", "rhr", "Average difference · 7 bpm")
+        ] {
+            relaunch(metric: metric)
+            let summary = openComparison(category: category)
+            XCTAssertTrue(summary.staticTexts["23 recorded days"].exists, metric)
+            XCTAssertTrue(summary.staticTexts["5 recorded days"].exists, metric)
+            XCTAssertTrue(summary.staticTexts[expectedChange].exists, metric)
+            capture("health-trend-\(metric)-comparison")
+        }
+    }
+
+    func testAlertResponseOpensHistoricalMetricComparison() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments = [
+            "--ui-health-trend-fixture", "--ui-health-trend-alert-fixture",
+            "--ui-open-notification-title", "Health Trend Route Fixture",
+            "--ui-disable-animations", "-AppleLanguages", "(en)",
+            "-AppleLocale", "en_US", "-morningBriefingDisabled", "YES"
+        ]
+        launchApp(with: configuration)
+        let summary = openComparison(category: "sleep", alreadyOpen: true)
+        XCTAssertTrue(summary.staticTexts["23 recorded days"].exists)
+        XCTAssertTrue(summary.staticTexts["5 recorded days"].exists)
+        capture("health-trend-alert-to-sleep-detail")
+    }
+
+    func testInboxTrendRowOpensMetricDetail() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments = [
+            "--ui-health-trend-fixture", "--ui-health-trend-alert-fixture",
+            "--ui-disable-animations", "-AppleLanguages", "(en)",
+            "-AppleLocale", "en_US", "-morningBriefingDisabled", "YES"
+        ]
+        launchApp(with: configuration)
+        navigateToDashboard()
+        app.buttons[AXID.dashboardToolbarNotifications].firstMatch.tap()
+        let hub = app.descendants(matching: .any)[AXID.notificationHubScreen].firstMatch
+        XCTAssertTrue(hub.waitForExistence(timeout: 8))
+        let title = app.staticTexts["Health Trend Route Fixture"].firstMatch
+        for _ in 0..<12 where !title.exists || !title.isHittable { hub.swipeUp() }
+        XCTAssertTrue(title.exists && title.isHittable)
+        capture("health-trend-inbox-row")
+        title.tap()
+        let summary = openComparison(category: "sleep", alreadyOpen: true)
+        XCTAssertTrue(summary.staticTexts["5 recorded days"].exists)
+        capture("health-trend-inbox-to-sleep-detail")
+    }
+
+    func testSettingsMasterAndMetricToggles() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments = [
+            "--ui-health-trend-fixture", "--ui-disable-animations",
+            "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+            "-morningBriefingDisabled", "YES"
+        ]
+        launchApp(with: configuration)
+        navigateToSettings()
+        openSettingsCategory("settings-hub-alerts")
+        openSettingsCategory("settings-link-healthAlerts")
+        let master = app.switches["settings-health-trend-enabled"].firstMatch
+        XCTAssertTrue(master.waitForExistence(timeout: 8))
+        if master.value as? String == "1" { master.tap() }
+        XCTAssertEqual(master.value as? String, "0")
+        XCTAssertFalse(app.switches["settings-health-trend-hrv"].exists)
+        capture("health-trend-settings-off")
+
+        master.tap()
+        XCTAssertEqual(master.value as? String, "1")
+        let hrv = app.switches["settings-health-trend-hrv"].firstMatch
+        XCTAssertTrue(hrv.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.switches["settings-health-trend-lock-values"].exists)
+        let initialHRV = hrv.value as? String
+        if !hrv.isHittable {
+            XCTAssertTrue(app.scrollToHittableElementIfNeeded("settings-health-trend-hrv", maxSwipes: 5))
+        }
+        hrv.tap()
+        XCTAssertNotEqual(hrv.value as? String, initialHRV)
+        capture("health-trend-settings-metric-changed")
+    }
+
+    func testWellnessSleepSummaryLinksToMetricDetail() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments = [
+            "--ui-health-trend-fixture", "--ui-disable-animations",
+            "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+            "-morningBriefingDisabled", "YES"
+        ]
+        launchApp(with: configuration)
+        navigateToWellness()
+        let sleep = app.descendants(matching: .any)["wellness-sleep-summary-card"].firstMatch
+        XCTAssertTrue(sleep.waitForExistence(timeout: 15))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-sleep-summary-card", maxSwipes: 6))
+        let badge = app.descendants(matching: .any)["health-trend-summary-sleep"].firstMatch
+        XCTAssertTrue(badge.waitForExistence(timeout: 15))
+        XCTAssertTrue(badge.label.contains("Decreased for 5 days"))
+        capture("health-trend-wellness-sleep-summary")
+        app.buttons["wellness-hero-sleep"].firstMatch.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["metric-detail-screen-sleep"].firstMatch
+            .waitForExistence(timeout: 10))
+    }
+
+    func testTodayPinnedHRVShowsChangeAndOpensDetail() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments = [
+            "--ui-health-trend-fixture", "--ui-disable-animations",
+            "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+            "-morningBriefingDisabled", "YES"
+        ]
+        launchApp(with: configuration)
+        navigateToDashboard()
+        let card = app.buttons["dashboard-metric-hrv"].firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: 15))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("dashboard-metric-hrv", maxSwipes: 6))
+        let badge = app.descendants(matching: .any)["health-trend-summary-hrv"].firstMatch
+        XCTAssertTrue(badge.waitForExistence(timeout: 15))
+        XCTAssertTrue(badge.label.contains("Decreased for 5 days"))
+        capture("health-trend-today-HRV-summary")
+        card.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["metric-detail-screen-hrv"].firstMatch
+            .waitForExistence(timeout: 10))
+    }
+
+    private func relaunch(metric: String, gap: Bool = false) {
+        var configuration = launchConfiguration
+        configuration.additionalArguments = [
+            "--ui-health-trend-fixture", "--ui-t06-metric", metric,
+            "--ui-disable-animations", "-AppleLanguages", "(en)",
+            "-AppleLocale", "en_US", "-morningBriefingDisabled", "YES"
+        ] + (gap ? ["--ui-health-trend-gap"] : [])
+        launchApp(with: configuration)
+    }
+
+    private func openComparison(category: String, alreadyOpen: Bool = false) -> XCUIElement {
+        let screen = app.scrollViews["metric-detail-screen-\(category)"].firstMatch
+        XCTAssertTrue(screen.waitForExistence(timeout: 15))
+        let loading = app.progressIndicators.firstMatch
+        _ = loading.waitForExistence(timeout: 1)
+        XCTAssertTrue(loading.waitForNonExistence(timeout: 15))
+        if !alreadyOpen {
+            let compare = app.buttons["trend-mode-compare"].firstMatch
+            XCTAssertTrue(compare.waitForExistence(timeout: 10))
+            XCTAssertTrue(app.scrollToHittableElementIfNeeded("trend-mode-compare", maxSwipes: 5))
+            compare.tap()
+        }
+        let summary = app.descendants(matching: .any)["trend-comparison-summary"].firstMatch
+        XCTAssertTrue(summary.waitForExistence(timeout: 10))
+        return summary
+    }
+
+    private func capture(_ name: String) {
+        addScreenshotAttachment(named: name)
+        VisualAudit.capture(name)
+    }
+}
