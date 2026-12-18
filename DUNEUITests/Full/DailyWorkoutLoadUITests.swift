@@ -121,7 +121,10 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
         XCTAssertTrue(element(ID.contribution("stairs")).label.contains("24 load points"))
         capture("A23 Today workout load contributions checkpoint")
         reveal(ID.evidenceTitle, in: scroll)
-        reveal(ID.baseline, in: scroll)
+        XCTAssertTrue(app.revealFullyVisible(ID.baseline, in: scroll),
+                      "The personal baseline must be fully visible in the detail scroll")
+        XCTAssertTrue(app.revealFullyVisible("Sleep used for readiness", in: scroll),
+                      "The last readiness input must be visible before the evidence capture")
         capture("A22 Today workout load evidence checkpoint")
         goBack()
     }
