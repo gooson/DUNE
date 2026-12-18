@@ -1,7 +1,7 @@
 ---
 topic: Watch 성취 알림
 date: 2026-12-18
-status: approved
+status: implemented
 confidence: medium
 related_solutions:
   - docs/solutions/architecture/2026-12-12-notification-badge-award-snapshot.md
@@ -72,3 +72,10 @@ related_brainstorms:
 ## Confidence
 
 중간. Apple 공식 long-look API와 현재 DUNE 보상/걸음·섭취 데이터 경로를 확인했다. 시스템 알림의 실제 시뮬레이터 표현과 오프라인 미러링은 기기 확인이 필요하다. Astra 데이터 계획과 Watch 계획 리뷰를 반영했다.
+
+## Implementation evidence
+
+- 40mm·46mm Watch에서 각각 8개 선택 UI 통과. 시스템 알림 등록·표시·보기 동작, 성취 7종, 큰 글씨·동작 줄이기, 스크롤·재생·닫기 및 진행 중 운동 보호를 확인했다.
+- iPhone 18 Pro, iPad Pro 13형, Duo 접힘과 펼침에서 목표 설정 독립 변경 및 알림 경로의 각 2개 UI 통과. Duo 활성 디스플레이 LCD·LCD-1과 portrait·landscapeRight를 전후 확인했다.
+- 최종 수정 후 영향받는 iOS 핵심 단위 106개와 visionOS 빌드가 통과했다. 5관점 리뷰 및 SwiftUI·Apple UX·앱 품질 리뷰와 실제 UI 검증에서 발견한 P2를 수정했다. 최종 PR 코드 재검토에서 P1/P2 잔존 없음. Watch 시스템 알림의 전환 완료 프레임을 촬영한 별도 선택 테스트도 40mm·46mm 각 1개 통과했다.
+- [실제 화면 갤러리](../design/phone-design-map/actual/watch-celebration-2026-12-18/index.html)와 [해결책](../solutions/architecture/2026-12-18-watch-celebration-notifications.md)에 원본 출처, 처리 정책 및 미확인 범위를 기록했다.

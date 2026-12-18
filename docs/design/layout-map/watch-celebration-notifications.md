@@ -2,12 +2,12 @@
 tags: [design, layout, watch, notification, motion]
 date: 2026-12-18
 category: plan
-status: draft
+status: implemented
 ---
 
 # 손목 위의 성취
 
-[인터랙티브 시안 열기](watch-celebration-notifications.html) · **검토용 초안** · 모든 수치는 합성 예시다. 앱 구현과 기기 캡처는 포함하지 않는다.
+[인터랙티브 시안 열기](watch-celebration-notifications.html) · 승인된 디자인 시안의 모든 수치는 합성 예시다. [실제 앱 검증 화면](../phone-design-map/actual/watch-celebration-2026-12-18/index.html)을 함께 확인할 수 있다.
 
 **추천은 펼친 알림 안에서 한 번 빛나는 능선이다.** 손목을 든 채 앱을 열지 않아도 달성한 일과 수치를 읽을 수 있다. 참고 사진 두 장처럼 같은 알림에서 아래로 스크롤하면 지표마다 실제 값과 목표가 나란히 나온다. DUNE은 앱 아이콘의 두 고리와 사막 능선을 사용한다. 운동 배지는 [iPhone 배지 공개](notification-badge-reveal-t16.md)의 금빛 테두리, 어두운 금속 면과 종목 문양을 따른다.
 
@@ -53,3 +53,9 @@ status: draft
 ## 브라우저 검토
 
 2026-12-18 비표시 WebKit에서 최종 HTML을 검토했다. 1240px 폭에서 6종·40/46mm·기본/큰 글씨·3가지 알림 방식의 조합과 재생·정지·닫기·앱 진입 등을 확인한 417개 검사 항목, 390px 폭에서 6종의 3단계 화면 전환과 가로 넘침을 확인한 72개 검사 항목이 모두 통과했다. 효과의 종료 프레임에서 달성 고리가 닫힌 상태와 금빛 메달을 확인했다. 실제 watchOS 알림 배치 및 애니메이션은 구현 후 검증해야 한다.
+
+## 실제 구현과 검증
+
+Watch의 40mm·46mm에서 7가지 성취 유형의 공개, 스크롤, 재생·닫기, 진행 중 운동 보호, 다른 상세로 복귀, 개인 기록의 실제·이전 값과 향상 폭, 큰 글씨·동작 줄이기 설정을 합성 기록으로 실행했다. 두 기기에서 각각 8개 선택 UI가 통과했다. `UNUserNotificationCenter`로 등록한 시스템 알림을 실제 `WKNotificationScene`이 표시하고 Carousel의 보기 액션에서 앱 공개로 이동하는 것도 확인했다. 좁은 화면에서는 목표·이전 값·향상 폭을 전체 폭에 배치한다.
+
+[실제 화면 갤러리](../phone-design-map/actual/watch-celebration-2026-12-18/index.html)에는 화면별 테스트, 기기, 표시 상태, 소스 커밋 및 원본 해시를 기록했다. WN02의 시스템 알림과 스크롤, WN03의 앱 내 손상 payload 대체 본문, WN04의 앱 공개를 확인했다. WN01은 시스템의 짧게 보기 전환에 의존하며 물리 기기의 iPhone→Watch 미러링과 시스템이 동적 본문을 표시할 수 없는 경우의 기본 화면은 별도 확인 대상으로 남는다. 앱에서 현재 성취의 효과를 재생할 수 있으며 별도 Watch 성취 이력 화면은 설계 범위에 포함되지 않는다.
