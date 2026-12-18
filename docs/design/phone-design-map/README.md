@@ -9,6 +9,8 @@ status: in-progress
 
 # DUNE 전체 디자인맵
 
+2026-12-18 [건강 지표 추세 변화와 알림 실제 화면](actual/health-trend-alerts-2026-12-18/index.html)을 등록했다. 전용 iPhone 18 Pro 12장, iPad Pro 13형(M5) 9장, Duo 접힘 8장, 펼침 8장, 총 37장이다. T03·T06·T11·H01과 S10 설정 상세를 포함하며, 31일 완료 날짜 비교·기록 부족·전체 및 지표별 설정·알림 경로를 합성 기록으로 검증했다. 각 이미지의 소스, 테스트, 기기와 해시는 manifest에 있다. Duo는 공식 활성 LCD와 LCD-1을 전후 확인했으며 펼침 앱 캡처는 원본 회전 메타데이터를 보존했다.
+
 2026-12-16 [히어로 카드 이미지 공유 실제 화면](actual/hero-share-2026-12-15/index.html)을 추가했다. 오늘·활동·웰니스·라이프의 공유 진입과 S09 공통 미리보기를 합성 기록으로 캡처했다. 각 PNG의 기기, 테스트와 소스 커밋은 갤러리에서 확인한다.
 
 2026-12-13 [Today 에너지 잔량 실제 화면](actual/today-energy-bank-2026-12-13/index.html)을 추가했다. 합성 기록으로 검증한 iPhone 18 Pro, iPad Pro 13형(M5), iPhone Duo 펼침과 Duo 접힘 일부의 대상 화면을 포함한다. 잔량 예시는 Debug 전용이며 미추정 상태에서도 기록 시간축과 원본을 열 수 있다. [화면 배치](../layout-map/today-energy-bank.md)와 앱 캡처를 함께 확인할 수 있다.

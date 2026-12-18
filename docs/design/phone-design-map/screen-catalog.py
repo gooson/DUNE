@@ -149,6 +149,7 @@ GROUPS = {
         "WorkoutInsightsWindowView|운동 분석 별도 창|iPad 운동 중|window|주간 통계/읽기 전용/닫기",
         "AppIconPickerView|앱 아이콘 선택|설정 → 외관 → 앱 아이콘|push|앱 아이콘/시작 화면 미리보기",
         "HeroSharePreview|히어로 카드 이미지 미리보기|오늘·활동·웰니스·라이프 카드|sheet|이미지/비율/테마/밝기/날짜/공유",
+        "SettingsDetailView|설정 카테고리 상세|설정 또는 건강 지표 상세|push|건강 알림/지표별 추세 알림/권한",
     ],
 }
 

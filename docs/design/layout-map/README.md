@@ -7,7 +7,7 @@ status: in-progress
 
 # DUNE 레이아웃 맵
 
-[건강 지표 추세 변화와 알림 시안](health-trend-alerts-proposal.html)은 지표 상세의 이전·최근 구간 평균, Today·Wellness의 변화 요약, 알림함과 추세 알림 설정 흐름을 보여 준다. DUNE·OCEAN의 라이트·다크에서 수면·HRV·안정시 심박수·걸음·체중의 변화와 기록 부족을 비교할 수 있다. 예시 기록과 알림 조건으로 구성한 Astra 디자인 시안이다. 2026-12-18 비표시 WebKit에서 1280pt·390pt 폭 각각 32개 상태의 배치와 지표·권한·날짜·알림 진입 동작을 검증했다.
+[건강 지표 추세 변화와 알림 시안](health-trend-alerts-proposal.html)은 지표 상세의 이전·최근 구간 평균, Today·Wellness의 변화 요약, 알림함과 추세 알림 설정 흐름을 보여 준다. DUNE·OCEAN의 라이트·다크에서 수면·HRV·안정시 심박수·걸음·체중의 변화와 기록 부족을 비교할 수 있다. 예시 기록과 알림 조건으로 구성한 Astra 디자인 시안이다. 실제 구현의 기기별 상태는 [건강 지표 추세 변화와 알림 실제 화면](../phone-design-map/actual/health-trend-alerts-2026-12-18/index.html)에서 확인한다. 2026-12-18 비표시 WebKit에서 1280pt·390pt 폭 각각 32개 상태의 배치와 지표·권한·날짜·알림 진입 동작을 검증했다.
 
 [히어로 카드 이미지 공유 시안](social-share-cards.html)은 에너지 잔량·컨디션·운동 준비도·웰니스·오늘의 습관을 12개 앱 테마와 피드·스토리 비율로 보여 준다. [선정 기준과 공유 흐름](../../brainstorms/2026-12-15-social-share-cards.md)은 지표와 기능을 보여 주는 그래픽, App Store QR·링크, 날짜 옵션과 데이터 상태를 정리한다. 시안의 값은 예시다.
 

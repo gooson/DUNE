@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUNE · 건강 지표 추세 변화 실제 화면</title>
+<style>body{background:#131b1a;color:#f3efe6;margin:0;font:16px/1.55 -apple-system,sans-serif}main{max-width:1280px;padding:32px;margin:auto}a{color:#e4cda9}h1{line-height:1.2}h2{margin-top:2em}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:18px}.grid a{color:inherit;background:#25302b;border-radius:14px;overflow:hidden;text-decoration:none}img{display:block;width:100%;height:415px;object-fit:contain;background:#1a2220}span{display:block;padding:10px 14px}small{display:block;color:#c1c8c1}</style>
+<main><a href="../index.html">통합 실제 화면 디자인맵</a><h1>건강 지표의 추세 변화와 알림</h1>
+<p>합성 기록으로 구현된 실제 앱을 실행하고 지정 UI 테스트의 PNG를 보존했다. 비교 기간, 평균·기록 수·변화량, 지표별 알림 설정과 앱 내 알림 경로를 확인한다. 알림 응답은 테스트 payload로 검증했다.</p>
+<p>iPhone 12장, iPad 9장, Duo 접힘 8장과 펼침 8장이다. 접힘은 LCD 활성, 펼침은 LCD-1 활성 및 가로 상태를 공식 readback으로 확인했다. 펼침의 앱 PNG는 원본 2006 × 2852 픽셀과 회전 메타데이터를 유지했다.</p>
+<p><a href="manifest.json">기기·캡처·테스트·소스 커밋</a> · <a href="../../../layout-map/health-trend-alerts-proposal.html">승인 시안</a></p>
+<section><h2>iPhone 18 Pro · 12장</h2><div class="grid">
+<a href="iphone/wellness-sleep-summary.png"><img src="iphone/wellness-sleep-summary.png" alt="H01 · 웰니스 · 수면 변화 요약" loading="lazy"><span>H01 · 웰니스 · 수면 변화 요약<small>1206 × 2622 · f18313544</small></span></a>
+<a href="iphone/settings-metric-changed.png"><img src="iphone/settings-metric-changed.png" alt="S10 · 건강 알림 · 지표별 설정 및 임계값" loading="lazy"><span>S10 · 건강 알림 · 지표별 설정 및 임계값<small>1206 × 2622 · c58d744be</small></span></a>
+<a href="iphone/settings-off.png"><img src="iphone/settings-off.png" alt="S10 · 건강 알림 · 추세 알림 비활성" loading="lazy"><span>S10 · 건강 알림 · 추세 알림 비활성<small>1206 × 2622 · c58d744be</small></span></a>
+<a href="iphone/today-hrv-summary.png"><img src="iphone/today-hrv-summary.png" alt="T03 · 오늘 · HRV 변화 요약" loading="lazy"><span>T03 · 오늘 · HRV 변화 요약<small>1206 × 2622 · f18313544</small></span></a>
+<a href="iphone/alert-to-sleep-detail.png"><img src="iphone/alert-to-sleep-detail.png" alt="T06 · 알림 응답 · 당시 수면 비교 열기" loading="lazy"><span>T06 · 알림 응답 · 당시 수면 비교 열기<small>1206 × 2622 · c58d744be</small></span></a>
+<a href="iphone/hrv-chart-restored.png"><img src="iphone/hrv-chart-restored.png" alt="T06 · HRV · 기존 차트로 복귀" loading="lazy"><span>T06 · HRV · 기존 차트로 복귀<small>1206 × 2622 · c58d744be</small></span></a>
+<a href="iphone/hrv-decrease.png"><img src="iphone/hrv-decrease.png" alt="T06 · HRV · 이전 52ms, 최근 39ms" loading="lazy"><span>T06 · HRV · 이전 52ms, 최근 39ms<small>1206 × 2622 · c58d744be</small></span></a>
+<a href="iphone/hrv-recent-gap.png"><img src="iphone/hrv-recent-gap.png" alt="T06 · HRV · 최근 완료일 기록 부족" loading="lazy"><span>T06 · HRV · 최근 완료일 기록 부족<small>1206 × 2622 · c58d744be</small></span></a>
+<a href="iphone/inbox-to-sleep-detail.png"><img src="iphone/inbox-to-sleep-detail.png" alt="T06 · 알림함 → 당시 수면 비교" loading="lazy"><span>T06 · 알림함 → 당시 수면 비교<small>1206 × 2622 · c58d744be</small></span></a>
+<a href="iphone/rhr-comparison.png"><img src="iphone/rhr-comparison.png" alt="T06 · 안정시 심박 · 구간 평균 증가" loading="lazy"><span>T06 · 안정시 심박 · 구간 평균 증가<small>1206 × 2622 · c58d744be</small></span></a>
+<a href="iphone/sleep-comparison.png"><img src="iphone/sleep-comparison.png" alt="T06 · 수면 · 이전 6시간 20분, 최근 4시간 40분" loading="lazy"><span>T06 · 수면 · 이전 6시간 20분, 최근 4시간 40분<small>1206 × 2622 · c58d744be</small></span></a>
+<a href="iphone/inbox-row.png"><img src="iphone/inbox-row.png" alt="T11 · 건강 추세 알림함" loading="lazy"><span>T11 · 건강 추세 알림함<small>1206 × 2622 · c58d744be</small></span></a>
+</div></section>
+<section><h2>iPad Pro 13형 (M5) · 9장</h2><div class="grid">
+<a href="ipad/wellness-sleep-summary.png"><img src="ipad/wellness-sleep-summary.png" alt="H01 · 웰니스 · 수면 변화 요약" loading="lazy"><span>H01 · 웰니스 · 수면 변화 요약<small>2064 × 2752 · 36364e1fa</small></span></a>
+<a href="ipad/settings-metric-changed.png"><img src="ipad/settings-metric-changed.png" alt="S10 · 건강 알림 · 지표별 설정 및 임계값" loading="lazy"><span>S10 · 건강 알림 · 지표별 설정 및 임계값<small>2064 × 2752 · c58d744be</small></span></a>
+<a href="ipad/settings-off.png"><img src="ipad/settings-off.png" alt="S10 · 건강 알림 · 추세 알림 비활성" loading="lazy"><span>S10 · 건강 알림 · 추세 알림 비활성<small>2064 × 2752 · c58d744be</small></span></a>
+<a href="ipad/today-hrv-summary.png"><img src="ipad/today-hrv-summary.png" alt="T03 · 오늘 · HRV 변화 요약" loading="lazy"><span>T03 · 오늘 · HRV 변화 요약<small>2064 × 2752 · 36364e1fa</small></span></a>
+<a href="ipad/hrv-chart-restored.png"><img src="ipad/hrv-chart-restored.png" alt="T06 · HRV · 기존 차트로 복귀" loading="lazy"><span>T06 · HRV · 기존 차트로 복귀<small>2064 × 2752 · c58d744be</small></span></a>
+<a href="ipad/hrv-decrease.png"><img src="ipad/hrv-decrease.png" alt="T06 · HRV · 이전 52ms, 최근 39ms" loading="lazy"><span>T06 · HRV · 이전 52ms, 최근 39ms<small>2064 × 2752 · c58d744be</small></span></a>
+<a href="ipad/hrv-recent-gap.png"><img src="ipad/hrv-recent-gap.png" alt="T06 · HRV · 최근 완료일 기록 부족" loading="lazy"><span>T06 · HRV · 최근 완료일 기록 부족<small>2064 × 2752 · c58d744be</small></span></a>
+<a href="ipad/inbox-to-sleep-detail.png"><img src="ipad/inbox-to-sleep-detail.png" alt="T06 · 알림함 → 당시 수면 비교" loading="lazy"><span>T06 · 알림함 → 당시 수면 비교<small>2064 × 2752 · c58d744be</small></span></a>
+<a href="ipad/inbox-row.png"><img src="ipad/inbox-row.png" alt="T11 · 건강 추세 알림함" loading="lazy"><span>T11 · 건강 추세 알림함<small>2064 × 2752 · c58d744be</small></span></a>
+</div></section>
+<section><h2>iPhone Duo 접힘 · 8장</h2><div class="grid">
+<a href="duo/wellness-sleep-summary.png"><img src="duo/wellness-sleep-summary.png" alt="H01 · 웰니스 · 수면 변화 요약" loading="lazy"><span>H01 · 웰니스 · 수면 변화 요약<small>1398 × 2034 · f85db9b87</small></span></a>
+<a href="duo/settings-metric-changed.png"><img src="duo/settings-metric-changed.png" alt="S10 · 건강 알림 · 지표별 설정 및 임계값" loading="lazy"><span>S10 · 건강 알림 · 지표별 설정 및 임계값<small>1398 × 2034 · d27aa6214</small></span></a>
+<a href="duo/settings-off.png"><img src="duo/settings-off.png" alt="S10 · 건강 알림 · 추세 알림 비활성" loading="lazy"><span>S10 · 건강 알림 · 추세 알림 비활성<small>1398 × 2034 · d27aa6214</small></span></a>
+<a href="duo/today-hrv-summary.png"><img src="duo/today-hrv-summary.png" alt="T03 · 오늘 · HRV 변화 요약" loading="lazy"><span>T03 · 오늘 · HRV 변화 요약<small>1398 × 2034 · f85db9b87</small></span></a>
+<a href="duo/hrv-chart-restored.png"><img src="duo/hrv-chart-restored.png" alt="T06 · HRV · 기존 차트로 복귀" loading="lazy"><span>T06 · HRV · 기존 차트로 복귀<small>1398 × 2034 · f85db9b87</small></span></a>
+<a href="duo/hrv-decrease.png"><img src="duo/hrv-decrease.png" alt="T06 · HRV · 이전 52ms, 최근 39ms" loading="lazy"><span>T06 · HRV · 이전 52ms, 최근 39ms<small>1398 × 2034 · f85db9b87</small></span></a>
+<a href="duo/inbox-to-sleep-detail.png"><img src="duo/inbox-to-sleep-detail.png" alt="T06 · 알림함 → 당시 수면 비교" loading="lazy"><span>T06 · 알림함 → 당시 수면 비교<small>1398 × 2034 · f85db9b87</small></span></a>
+<a href="duo/inbox-row.png"><img src="duo/inbox-row.png" alt="T11 · 건강 추세 알림함" loading="lazy"><span>T11 · 건강 추세 알림함<small>1398 × 2034 · f85db9b87</small></span></a>
+</div></section>
+<section><h2>iPhone Duo 펼침 · 8장</h2><div class="grid">
+<a href="duo-open/wellness-sleep-summary.png"><img src="duo-open/wellness-sleep-summary.png" alt="H01 · 웰니스 · 수면 변화 요약" loading="lazy"><span>H01 · 웰니스 · 수면 변화 요약<small>2006 × 2852 · d27aa6214</small></span></a>
+<a href="duo-open/settings-metric-changed.png"><img src="duo-open/settings-metric-changed.png" alt="S10 · 건강 알림 · 지표별 설정 및 임계값" loading="lazy"><span>S10 · 건강 알림 · 지표별 설정 및 임계값<small>2006 × 2852 · c58d744be</small></span></a>
+<a href="duo-open/settings-off.png"><img src="duo-open/settings-off.png" alt="S10 · 건강 알림 · 추세 알림 비활성" loading="lazy"><span>S10 · 건강 알림 · 추세 알림 비활성<small>2006 × 2852 · c58d744be</small></span></a>
+<a href="duo-open/today-hrv-summary.png"><img src="duo-open/today-hrv-summary.png" alt="T03 · 오늘 · HRV 변화 요약" loading="lazy"><span>T03 · 오늘 · HRV 변화 요약<small>2006 × 2852 · d27aa6214</small></span></a>
+<a href="duo-open/hrv-chart-restored.png"><img src="duo-open/hrv-chart-restored.png" alt="T06 · HRV · 기존 차트로 복귀" loading="lazy"><span>T06 · HRV · 기존 차트로 복귀<small>2006 × 2852 · d27aa6214</small></span></a>
+<a href="duo-open/hrv-decrease.png"><img src="duo-open/hrv-decrease.png" alt="T06 · HRV · 이전 52ms, 최근 39ms" loading="lazy"><span>T06 · HRV · 이전 52ms, 최근 39ms<small>2006 × 2852 · d27aa6214</small></span></a>
+<a href="duo-open/inbox-to-sleep-detail.png"><img src="duo-open/inbox-to-sleep-detail.png" alt="T06 · 알림함 → 당시 수면 비교" loading="lazy"><span>T06 · 알림함 → 당시 수면 비교<small>2006 × 2852 · d27aa6214</small></span></a>
+<a href="duo-open/inbox-row.png"><img src="duo-open/inbox-row.png" alt="T11 · 건강 추세 알림함" loading="lazy"><span>T11 · 건강 추세 알림함<small>2006 × 2852 · d27aa6214</small></span></a>
+</div></section>
+</main></html>
