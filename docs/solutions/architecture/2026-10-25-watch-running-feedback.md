@@ -56,7 +56,7 @@ related_solutions:
 
 아이폰과 워치에서 같은 음성 선택 정책을 사용한다. 해당 언어에서 사용할 수 있는 음성 중 높은 품질을 우선하고, 품질이 같으면 시스템이 선택한 언어별 기본 음성을 유지한다. 해당 언어의 음성을 사용할 수 없으면 기존 영어 기본 음성을 사용한다. 선택 결과는 언어별로 캐시하고 설치된 음성 목록 변경 시 갱신한다. Siri 전용 음성은 일반 합성 API에서 사용할 수 없다. [Apple 음성 합성 세션](https://developer.apple.com/videos/play/wwdc2020/10022/) · [AVSpeechSynthesisVoiceQuality](https://developer.apple.com/documentation/avfaudio/avspeechsynthesisvoicequality)
 
-macOS에서 실제 안내 생성 코드와 컴파일한 문자열 카탈로그로 en/ko/ja 문구 11개, 연속 1km 안내 2개, 유효하지 않은 페이스 차단을 확인했다. Watch·iPhone 시뮬레이터 SDK 소스 타입 검사를 통과했다. 워치 XCTest 실행은 `xcodegen` 부재와 CoreSimulatorService 접근 오류로 완료하지 못했다. 실기기의 음성 품질과 AirPods 출력은 확인이 필요하다.
+macOS에서 실제 안내 생성 코드와 컴파일한 문자열 카탈로그로 en/ko/ja 문구 11개, 연속 1km 안내 2개, 유효하지 않은 페이스 차단을 확인했다. Watch·iPhone 시뮬레이터 SDK 소스 타입 검사를 통과했다. 후속 리뷰에서 XcodeGen과 전용 watchOS 27.3 시뮬레이터를 확보했으며 음성 피드백·구간 계산·설정 3개 스위트의 단위 테스트 33개와 iOS 시뮬레이터 앱 빌드가 통과했다. 실기기의 음성 품질과 AirPods 출력은 확인이 필요하다.
 
 오디오는 `.playback`·`.voicePrompt`와 duck/다른 spoken audio 중단 옵션을 사용하며, 완료·취소·비활성화 때 세션을 해제해 다른 앱 오디오를 복원한다. 안내 실패는 로그로 남긴다. 워치가 헤드폰으로 미디어를 재생하지 않을 때는 거리 안내를 위한 [아이폰 미디어 재생 경로](2026-12-12-watch-running-iphone-headphones.md)도 확인한다.
 
