@@ -1705,6 +1705,7 @@
 		F9EC297B3F3E6B1CEA7BE58F /* DashboardClock.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3E8A0D223E423E7D14A95ED /* DashboardClock.swift */; };
 		FA32113DC018A45705F4E91F /* WorkoutLocation+Sharing.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC8C52D3C4F0C3E390080108 /* WorkoutLocation+Sharing.swift */; };
 		FA52EA95CAF877BDA52FB59F /* TodaySupportCardsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C8A338FAEF67E283218AF1B /* TodaySupportCardsUITests.swift */; };
+		FA53DC65F6F084F9D07AA87B /* WhatsNewMedia in Resources */ = {isa = PBXBuildFile; fileRef = FC6D11DF87681341422BA1B0 /* WhatsNewMedia */; };
 		FA57C4315226F2F783872381 /* PersistentStoreRecoveryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9451C7C0E054065F5D09EF4 /* PersistentStoreRecoveryView.swift */; };
 		FA5B2BF7019CE284D6CC5134 /* WeatherCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ADB2D06E6CC46717F628F67 /* WeatherCard.swift */; };
 		FA5E55560DEDE1440BAB4727 /* EffortScoreService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A45A83B73D17F3E3C4C1BD94 /* EffortScoreService.swift */; };
@@ -3253,6 +3254,7 @@
 		FC269A9F7C1E4EFD4B865F4D /* WhatsNewArea+View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WhatsNewArea+View.swift"; sourceTree = "<group>"; };
 		FC49923585046FF105F67358 /* UIColor+Blended.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Blended.swift"; sourceTree = "<group>"; };
 		FC64C397B70F931638329838 /* WorkoutLiveActivityPreferencesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutLiveActivityPreferencesTests.swift; sourceTree = "<group>"; };
+		FC6D11DF87681341422BA1B0 /* WhatsNewMedia */ = {isa = PBXFileReference; lastKnownFileType = folder; name = WhatsNewMedia; path = Resources/WhatsNewMedia; sourceTree = SOURCE_ROOT; };
 		FC70E47DE59D39D2CDF61E6B /* StackedVolumeBarChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StackedVolumeBarChartView.swift; sourceTree = "<group>"; };
 		FC73397A6C965F90A40C6BB5 /* ConditionScoreDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConditionScoreDetailViewModel.swift; sourceTree = "<group>"; };
 		FC77291CE5DF4997B8008345 /* WidgetScoreProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetScoreProvider.swift; sourceTree = "<group>"; };
@@ -4010,6 +4012,7 @@
 				70D7D68F6146382FEB5BF00D /* Presentation */,
 				68976695BF058F7436ABCF72 /* Resources */,
 				BC8BC60B22D201E0BEC0717C /* ArtistEditions */,
+				FC6D11DF87681341422BA1B0 /* WhatsNewMedia */,
 			);
 			name = DUNE;
 			sourceTree = "<group>";
@@ -6039,6 +6042,7 @@
 				55D23E8E5759CA07BC32135B /* InfoPlist.xcstrings in Resources */,
 				12B7CC5C9237A51478D8EC2F /* Localizable.xcstrings in Resources */,
 				CEEE79FCF4071043B9F73031 /* PrivacyInfo.xcprivacy in Resources */,
+				FA53DC65F6F084F9D07AA87B /* WhatsNewMedia in Resources */,
 				6203E2D38F61AC07C50F4B9F /* catalog.json in Resources */,
 				2EADE537C1FE726718F8C5E4 /* exercises.json in Resources */,
 			);

@@ -4725,6 +4725,7 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         XCTAssertTrue(app.descendants(matching: .any)[AXID.pickerRootList].firstMatch
             .waitForExistence(timeout: 8), "Exercise picker should open")
         VisualAudit.capture("Exercise picker initial viewport")
+        addScreenshotAttachment(named: "W01 exercise picker equipment icons")
     }
 
     func testVisualAuditSetAssistanceAtNormalText() throws {

@@ -101,7 +101,7 @@ struct WhatsNewManagerTests {
             #expect(feature.platform?.isEmpty == false, "Missing supported devices for \(feature.id)")
             #expect(feature.path?.isEmpty == false)
             for media in feature.media {
-                #expect(UIImage(named: media.assetName) != nil, "Missing bundle image \(media.assetName)")
+                #expect(WhatsNewArtwork.image(named: media.assetName) != nil, "Missing bundle image \(media.assetName)")
                 #expect(!media.captionKey.isEmpty && !media.altKey.isEmpty)
             }
             if let name = feature.videoResource {

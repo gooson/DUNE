@@ -134,8 +134,13 @@ targets:
         group: DUNE
         excludes:
           - ArtistEditions
+          - WhatsNewMedia
           - Models/muscle_body.usdz
       - path: Resources/ArtistEditions
+        type: folder
+        buildPhase: resources
+        group: DUNE
+      - path: Resources/WhatsNewMedia
         type: folder
         buildPhase: resources
         group: DUNE

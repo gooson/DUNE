@@ -476,6 +476,30 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
     }
 
+    func testBundledAnnouncementArtworkOpensEveryStep() throws {
+        openSettingsForAudit()
+        openManualReleaseFromSettings()
+        let featureID = "todayDailyBrief"
+        let rowID = AXID.whatsNewRow(featureID)
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(rowID))
+        VisualAudit.capture("S05 bundled announcement card")
+        app.descendants(matching: .any)[rowID].firstMatch.tap()
+        let detail = app.scrollViews["whatsnew-detail-\(featureID)"].firstMatch
+        XCTAssertTrue(detail.waitForExistence(timeout: 8))
+        for step in ["hero", "step-2"] {
+            let artworkID = AXID.whatsNewArtwork(featureID, style: step)
+            XCTAssertTrue(app.scrollToHittableElementIfNeeded(artworkID))
+            VisualAudit.capture("S06 bundled announcement \(step)")
+            app.buttons[artworkID].firstMatch.tap()
+            let done = app.buttons["whatsnew-image-done"].firstMatch
+            XCTAssertTrue(done.waitForExistence(timeout: 5))
+            VisualAudit.capture("S06 full resolution \(step)")
+            addScreenshotAttachment(named: "S06 full resolution \(step)")
+            done.tap()
+            XCTAssertTrue(done.waitForNonExistence(timeout: 5))
+        }
+    }
+
     func testBodyAgeAnnouncementShowsFourteenDayEstimateAndRecords() throws {
         openSettingsForAudit()
         openManualReleaseFromSettings()
@@ -514,6 +538,7 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
             app.buttons[artwork].firstMatch.tap()
             let done = app.buttons["whatsnew-image-done"].firstMatch
             XCTAssertTrue(done.waitForExistence(timeout: 5))
+            addScreenshotAttachment(named: "S06 Body Age full resolution \(step)")
             done.tap()
             XCTAssertTrue(done.waitForNonExistence(timeout: 5))
         }
