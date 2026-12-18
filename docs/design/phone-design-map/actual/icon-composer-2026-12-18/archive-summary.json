@@ -1,0 +1,145 @@
+{
+  "base_commit": "71618c7ad20f9364e2c941eb561bf682657443e7",
+  "configuration": "Unsigned generic iOS Release. Logical file bytes, MiB = 1048576 bytes. Archive includes dSYMs.",
+  "comparison": [
+    {
+      "item": "app_bundle",
+      "before_bytes": 106599509,
+      "after_bytes": 90867361,
+      "saved_bytes": 15732148,
+      "reduction_percent": 14.758180546591449
+    },
+    {
+      "item": "archive",
+      "before_bytes": 269721741,
+      "after_bytes": 253906289,
+      "saved_bytes": 15815452,
+      "reduction_percent": 5.863617794162169
+    },
+    {
+      "item": "image_media",
+      "before_bytes": 47344688,
+      "after_bytes": 31613344,
+      "saved_bytes": 15731344,
+      "reduction_percent": 33.22726300361299
+    },
+    {
+      "item": "main_asset_catalog",
+      "before_bytes": 37092728,
+      "after_bytes": 21366792,
+      "saved_bytes": 15725936,
+      "reduction_percent": 42.396277782534625
+    },
+    {
+      "item": "home_icon_renditions_including_layers",
+      "before_bytes": 30012380,
+      "after_bytes": 15331492,
+      "saved_bytes": 14680888,
+      "reduction_percent": 48.91610728639315
+    },
+    {
+      "item": "icon_previews",
+      "before_bytes": 1114703,
+      "after_bytes": 82770,
+      "saved_bytes": 1031933,
+      "reduction_percent": 92.57470375517066
+    }
+  ],
+  "before": {
+    "archive": "/private/tmp/dune-icon-composer-audit/archives/before.xcarchive",
+    "version": "1.2.0",
+    "build": "1",
+    "named_icons": 33,
+    "alternate_names": [
+      "AppIcon-flow-arcticDawn",
+      "AppIcon-flow-contourAtlas",
+      "AppIcon-flow-crimsonWake",
+      "AppIcon-flow-desertWarm",
+      "AppIcon-flow-forestGreen",
+      "AppIcon-flow-oceanCool",
+      "AppIcon-flow-patisserie",
+      "AppIcon-flow-quietHand",
+      "AppIcon-flow-sakuraCalm",
+      "AppIcon-flow-solarPop",
+      "AppIcon-flow-waterLilies",
+      "AppIcon-interleave-arcticDawn",
+      "AppIcon-interleave-contourAtlas",
+      "AppIcon-interleave-crimsonWake",
+      "AppIcon-interleave-forestGreen",
+      "AppIcon-interleave-oceanCool",
+      "AppIcon-interleave-patisserie",
+      "AppIcon-interleave-quietHand",
+      "AppIcon-interleave-sakuraCalm",
+      "AppIcon-interleave-solarPop",
+      "AppIcon-interleave-waterLilies",
+      "AppIcon-ocean-arcticDawn",
+      "AppIcon-ocean-contourAtlas",
+      "AppIcon-ocean-crimsonWake",
+      "AppIcon-ocean-desertWarm",
+      "AppIcon-ocean-forestGreen",
+      "AppIcon-ocean-oceanCool",
+      "AppIcon-ocean-patisserie",
+      "AppIcon-ocean-quietHand",
+      "AppIcon-ocean-sakuraCalm",
+      "AppIcon-ocean-solarPop",
+      "AppIcon-ocean-waterLilies"
+    ],
+    "icon_renditions": 66,
+    "icon_stacks": 0,
+    "icon_stack_appearances": {},
+    "icon_previews": 33,
+    "watch_car_sha256": "9aa82f2e02159fbe708fa5118af0748e379bad63274d96a9f6744fcdae15e387",
+    "bytes": {
+      "app_bundle": 106599509,
+      "archive": 269721741,
+      "image_media": 47344688,
+      "main_asset_catalog": 37092728,
+      "home_icon_renditions_including_layers": 30012380,
+      "icon_previews": 1114703
+    }
+  },
+  "after": {
+    "archive": "/private/tmp/dune-icon-composer-audit/archives/after.xcarchive",
+    "version": "1.2.0",
+    "build": "1",
+    "named_icons": 3,
+    "alternate_names": [
+      "AppIcon-flow-desertWarm",
+      "AppIcon-ocean-desertWarm"
+    ],
+    "icon_renditions": 18,
+    "icon_stacks": 9,
+    "icon_stack_appearances": {
+      "AppIcon-ocean-desertWarm": [
+        "ISAppearanceTintable",
+        "UIAppearanceDark",
+        "UIAppearanceLight"
+      ],
+      "AppIcon": [
+        "ISAppearanceTintable",
+        "UIAppearanceDark",
+        "UIAppearanceLight"
+      ],
+      "AppIcon-flow-desertWarm": [
+        "ISAppearanceTintable",
+        "UIAppearanceDark",
+        "UIAppearanceLight"
+      ]
+    },
+    "icon_previews": 3,
+    "watch_car_sha256": "9aa82f2e02159fbe708fa5118af0748e379bad63274d96a9f6744fcdae15e387",
+    "bytes": {
+      "app_bundle": 90867361,
+      "archive": 253906289,
+      "image_media": 31613344,
+      "main_asset_catalog": 21366792,
+      "home_icon_renditions_including_layers": 15331492,
+      "icon_previews": 82770
+    }
+  },
+  "verified": {
+    "heic_hashes_match": 112,
+    "launch_brand_compiled_hashes_match": 33,
+    "watch_assets_car_hash_match": true
+  }
+}

@@ -9,22 +9,22 @@ extension AppIconStyle {
         }
     }
 
-    func previewAssetName(for theme: AppTheme) -> String {
-        "AppIconPreview-\(rawValue)-\(theme.iconAssetTheme.rawValue)"
+    var previewAssetName: String {
+        "AppIconPreview-\(rawValue)-desertWarm"
     }
 
     func launchBrandAssetName(for theme: AppTheme) -> String {
         "LaunchBrand-\(rawValue)-\(theme.iconAssetTheme.rawValue)"
     }
 
-    func alternateIconName(for theme: AppTheme) -> String? {
-        if self == .defaultStyle && theme == .desertWarm { return nil }
-        return "AppIcon-\(rawValue)-\(theme.iconAssetTheme.rawValue)"
+    var alternateIconName: String? {
+        if self == .defaultStyle { return nil }
+        return "AppIcon-\(rawValue)-desertWarm"
     }
 }
 
 extension AppTheme {
-    /// Red Breath keeps the installed icon style using the existing crimson icon assets.
+    /// Red Breath reuses the crimson launch artwork.
     var iconAssetTheme: AppTheme { self == .redBreath ? .crimsonWake : self }
 
     var appIconPaletteName: String {

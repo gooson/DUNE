@@ -14,24 +14,28 @@ struct AppIconStyleTests {
         #expect(AppIconStyle(rawValue: "flow") == .flow)
     }
 
-    @Test("Every style and theme resolves a bundled preview and declared system icon")
+    @Test("Exactly three Home Screen icons and every themed launch brand are bundled")
     @MainActor
     func completeAssetAndBundleContract() throws {
         let icons = try #require(Bundle.main.infoDictionary?["CFBundleIcons"] as? [String: Any])
+        let primary = try #require(icons["CFBundlePrimaryIcon"] as? [String: Any])
         let alternates = try #require(icons["CFBundleAlternateIcons"] as? [String: Any])
         var names = Set<String>()
+        #expect(primary["CFBundleIconName"] as? String == "AppIcon")
         for style in AppIconStyle.allCases {
+            #expect(UIImage(named: style.previewAssetName) != nil)
+            if let name = style.alternateIconName {
+                #expect(alternates[name] != nil, "Missing alternate icon \(name)")
+                names.insert(name)
+            } else {
+                #expect(style == .defaultStyle)
+            }
             for theme in AppTheme.allCases {
-                #expect(UIImage(named: style.previewAssetName(for: theme)) != nil)
-                if let name = style.alternateIconName(for: theme) {
-                    #expect(alternates[name] != nil, "Missing alternate icon \(name)")
-                    names.insert(name)
-                } else {
-                    #expect(style == .interleave && theme == .desertWarm)
-                }
+                #expect(UIImage(named: style.launchBrandAssetName(for: theme)) != nil)
             }
         }
-        #expect(names.count == AppIconStyle.allCases.count * (AppTheme.allCases.count - 1) - 1)
+        #expect(names == ["AppIcon-ocean-desertWarm", "AppIcon-flow-desertWarm"])
+        #expect(Set(alternates.keys) == names)
     }
 
     @Test("Default theme uses P04 while every other theme owns its palette")

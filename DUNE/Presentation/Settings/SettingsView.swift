@@ -231,7 +231,7 @@ private struct SettingsHome: View {
                 SettingsCurrentThemeCard { onOpen(.gallery) }
                 Button { onOpen(.icons) } label: {
                     HStack(spacing: DS.Spacing.md) {
-                        Image(icon.previewAssetName(for: theme))
+                        Image(icon.previewAssetName)
                             .resizable()
                             .frame(width: 32, height: 32)
                             .clipShape(.rect(cornerRadius: DS.Radius.sm))

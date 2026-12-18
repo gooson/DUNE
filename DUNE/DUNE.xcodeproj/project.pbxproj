@@ -29,6 +29,7 @@
 		0281E9D6379E193BD422CD5E /* VisionVoiceWorkoutEntryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07FECB80D756564DC2CC5602 /* VisionVoiceWorkoutEntryViewModel.swift */; };
 		0291ECD1B3140C6F1B057D6F /* CardioAtlasProgressViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F7CBF7173E8574B7BEB7D1E /* CardioAtlasProgressViews.swift */; };
 		02CD56BF8D57A52065BC2485 /* CardioEditionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 642108DD640E8BA0AAFDFD63 /* CardioEditionTests.swift */; };
+		030F375C144DF28245BBA5A7 /* AppIcon-ocean-desertWarm.icon in Resources */ = {isa = PBXBuildFile; fileRef = E0A7BBFBFB3E014C2E54FE1C /* AppIcon-ocean-desertWarm.icon */; };
 		033BDB77FA7F97CC348F8779 /* LifeFlowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1EBF16EA1F9EDE309D36275 /* LifeFlowUITests.swift */; };
 		033CC7820D9FB80B3D02CAF5 /* EvaluateHealthInsightUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA91D3D9CA05777208023A0B /* EvaluateHealthInsightUseCaseTests.swift */; };
 		0351659A6FF8785DE1158E9D /* FTMSClimberDataParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65C5854BD2D11830980505CB /* FTMSClimberDataParser.swift */; };
@@ -99,6 +100,7 @@
 		0B5BA53352A8E9EB77807D60 /* CompoundWorkoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ADAEE42D1125BAB71CF910F /* CompoundWorkoutView.swift */; };
 		0B7280AEC89B20EBFD641C05 /* HealthMetricTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B761D6346ACB47F144210662 /* HealthMetricTests.swift */; };
 		0B77367928EDD775AD33168C /* PostureAssessmentRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60FA7FFA256E26A384CEC6B4 /* PostureAssessmentRecord.swift */; };
+		0BA696BB9323CC16009DE5CE /* AppIcon-flow-desertWarm.icon in Resources */ = {isa = PBXBuildFile; fileRef = 3153CFA08461752AB8A5762B /* AppIcon-flow-desertWarm.icon */; };
 		0BA777438C201BAB4475EBA1 /* SharedHealthSnapshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60A8DC34BCE2A2AB53134075 /* SharedHealthSnapshotTests.swift */; };
 		0C03F6B4A29CE529E49BDD12 /* WeeklyStatsDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BAA54AC14D38D05CF9F91FF /* WeeklyStatsDetailView.swift */; };
 		0C06F1BBC8BB7084FB8F5DF5 /* VisionTrainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57FB73CE3203E69371610190 /* VisionTrainView.swift */; };
@@ -1746,6 +1748,7 @@
 		FA6EBF2BE47BB0911F648141 /* CustomExercise.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A026475D4B838795DE2CD49 /* CustomExercise.swift */; };
 		FA74478A835B4F6E84FB99E4 /* SimulatorAdvancedMockDataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B82D96077AAFB79663E66E76 /* SimulatorAdvancedMockDataTests.swift */; };
 		FA7CE00D1D369E8641FAAD13 /* WhatsNewArea+View.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC269A9F7C1E4EFD4B865F4D /* WhatsNewArea+View.swift */; };
+		FA971E12F5DB62A46119AD3F /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = CB7D4E1A1DD9488F448CC6A9 /* AppIcon.icon */; };
 		FAB1BF10317C5196A2C9F976 /* ConditionDetailRedesignTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0ABFAA42979357846EB3142 /* ConditionDetailRedesignTests.swift */; };
 		FB13AC97683F965EB5B70960 /* UserCategoryManagementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF6E70B961691AE5A4D3B6C9 /* UserCategoryManagementView.swift */; };
 		FB13F30C57406598DCE42AF4 /* HealthKitObserverManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2391A0362E602D6624E35550 /* HealthKitObserverManager.swift */; };
@@ -2167,6 +2170,7 @@
 		30D5ED2C18827B1AE570C9E2 /* WorkoutSettingsStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSettingsStoreTests.swift; sourceTree = "<group>"; };
 		30EF0F73E853034311E3C4EF /* AppRefreshCoordinatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRefreshCoordinatorTests.swift; sourceTree = "<group>"; };
 		30F280646B6DCC2B0639E425 /* WellnessMetricSparkline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellnessMetricSparkline.swift; sourceTree = "<group>"; };
+		3153CFA08461752AB8A5762B /* AppIcon-flow-desertWarm.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; name = "AppIcon-flow-desertWarm.icon"; path = "Resources/AppIcons/AppIcon-flow-desertWarm.icon"; sourceTree = "<group>"; };
 		317AB5F66E8697A6F502B9E0 /* ExerciseTypeDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseTypeDetailViewModel.swift; sourceTree = "<group>"; };
 		3180147EC66E8D552C5950FF /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
 		31BFCE9E40DF9E263F248139 /* WorkoutSet+Summary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WorkoutSet+Summary.swift"; sourceTree = "<group>"; };
@@ -3044,6 +3048,7 @@
 		CB50864805F4D6E860B99E58 /* MuscleMapDetailViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MuscleMapDetailViewModelTests.swift; sourceTree = "<group>"; };
 		CB7323A508B439AFC9547CFD /* HabitAnalyticsServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitAnalyticsServiceTests.swift; sourceTree = "<group>"; };
 		CB7730CCF1A8D434DDAE57FA /* LaunchExperiencePlannerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchExperiencePlannerTests.swift; sourceTree = "<group>"; };
+		CB7D4E1A1DD9488F448CC6A9 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; name = AppIcon.icon; path = Resources/AppIcons/AppIcon.icon; sourceTree = "<group>"; };
 		CBC735FEE35606155D245991 /* EvaluateHealthTrendUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EvaluateHealthTrendUseCase.swift; sourceTree = "<group>"; };
 		CBD579BA72C216FB1E6FF97B /* RPEHelpSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RPEHelpSheet.swift; sourceTree = "<group>"; };
 		CC3214E4FE91E02DBDF0B8C8 /* InsightCardData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightCardData.swift; sourceTree = "<group>"; };
@@ -3152,6 +3157,7 @@
 		DEE1138ACB6D34EE763AB704 /* VisionDashboardWorkspaceViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionDashboardWorkspaceViewModel.swift; sourceTree = "<group>"; };
 		DF7FD5E5DDB26A7C4A655014 /* HealthQueryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthQueryTests.swift; sourceTree = "<group>"; };
 		E00FE00776696981F8FA6BC9 /* LifeHeroTrendTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeHeroTrendTests.swift; sourceTree = "<group>"; };
+		E0A7BBFBFB3E014C2E54FE1C /* AppIcon-ocean-desertWarm.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; name = "AppIcon-ocean-desertWarm.icon"; path = "Resources/AppIcons/AppIcon-ocean-desertWarm.icon"; sourceTree = "<group>"; };
 		E0B1124C57E15A16F5393513 /* WavePreset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WavePreset.swift; sourceTree = "<group>"; };
 		E0CB29EC52EC584C606D46B2 /* InjurySeverity+View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "InjurySeverity+View.swift"; sourceTree = "<group>"; };
 		E0DE7CA132CC12336FCAFA01 /* HeartRateRecovery+View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HeartRateRecovery+View.swift"; sourceTree = "<group>"; };
@@ -4068,6 +4074,7 @@
 			isa = PBXGroup;
 			children = (
 				539D44ACD7D6650CD957499A /* App */,
+				6F6C51A133E027FB93BC2C7C /* AppIcons */,
 				0946F370CE677E297BFE3675 /* Data */,
 				EE9302B32CAEB3FBACC0CA2A /* Domain */,
 				70D7D68F6146382FEB5BF00D /* Presentation */,
@@ -4378,6 +4385,16 @@
 				0C1EAC3D33B4B162F6849C08 /* Info.plist */,
 			);
 			path = Resources;
+			sourceTree = "<group>";
+		};
+		6F6C51A133E027FB93BC2C7C /* AppIcons */ = {
+			isa = PBXGroup;
+			children = (
+				3153CFA08461752AB8A5762B /* AppIcon-flow-desertWarm.icon */,
+				E0A7BBFBFB3E014C2E54FE1C /* AppIcon-ocean-desertWarm.icon */,
+				CB7D4E1A1DD9488F448CC6A9 /* AppIcon.icon */,
+			);
+			name = AppIcons;
 			sourceTree = "<group>";
 		};
 		70D7D68F6146382FEB5BF00D /* Presentation */ = {
@@ -6115,6 +6132,9 @@
 				14ACD1414BDAD1C4AC8D1171 /* 1.0.1.json in Resources */,
 				AD8C10AE6A519DC8930F028A /* 1.1.0.json in Resources */,
 				80542D368F8196F88E01C231 /* 1.2.0.json in Resources */,
+				0BA696BB9323CC16009DE5CE /* AppIcon-flow-desertWarm.icon in Resources */,
+				030F375C144DF28245BBA5A7 /* AppIcon-ocean-desertWarm.icon in Resources */,
+				FA971E12F5DB62A46119AD3F /* AppIcon.icon in Resources */,
 				4C08DB14D8DB36B5531EEC91 /* AppShortcuts.xcstrings in Resources */,
 				72B1C7C698C09A6AAB9009C3 /* ArtistEditions in Resources */,
 				3D95DBEFE4CEC05E6A55412F /* Assets.xcassets in Resources */,
@@ -8048,7 +8068,7 @@
 		147578738865A43B54782205 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-interleave-oceanCool AppIcon-interleave-forestGreen AppIcon-interleave-sakuraCalm AppIcon-interleave-arcticDawn AppIcon-interleave-solarPop AppIcon-interleave-contourAtlas AppIcon-interleave-waterLilies AppIcon-interleave-patisserie AppIcon-interleave-crimsonWake AppIcon-interleave-quietHand AppIcon-ocean-desertWarm AppIcon-ocean-oceanCool AppIcon-ocean-forestGreen AppIcon-ocean-sakuraCalm AppIcon-ocean-arcticDawn AppIcon-ocean-solarPop AppIcon-ocean-contourAtlas AppIcon-ocean-waterLilies AppIcon-ocean-patisserie AppIcon-ocean-crimsonWake AppIcon-ocean-quietHand AppIcon-flow-desertWarm AppIcon-flow-oceanCool AppIcon-flow-forestGreen AppIcon-flow-sakuraCalm AppIcon-flow-arcticDawn AppIcon-flow-solarPop AppIcon-flow-contourAtlas AppIcon-flow-waterLilies AppIcon-flow-patisserie AppIcon-flow-crimsonWake AppIcon-flow-quietHand";
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-ocean-desertWarm AppIcon-flow-desertWarm";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Resources/DUNE.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
@@ -8598,7 +8618,7 @@
 		F765424EA54845FB8677854A /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-interleave-oceanCool AppIcon-interleave-forestGreen AppIcon-interleave-sakuraCalm AppIcon-interleave-arcticDawn AppIcon-interleave-solarPop AppIcon-interleave-contourAtlas AppIcon-interleave-waterLilies AppIcon-interleave-patisserie AppIcon-interleave-crimsonWake AppIcon-interleave-quietHand AppIcon-ocean-desertWarm AppIcon-ocean-oceanCool AppIcon-ocean-forestGreen AppIcon-ocean-sakuraCalm AppIcon-ocean-arcticDawn AppIcon-ocean-solarPop AppIcon-ocean-contourAtlas AppIcon-ocean-waterLilies AppIcon-ocean-patisserie AppIcon-ocean-crimsonWake AppIcon-ocean-quietHand AppIcon-flow-desertWarm AppIcon-flow-oceanCool AppIcon-flow-forestGreen AppIcon-flow-sakuraCalm AppIcon-flow-arcticDawn AppIcon-flow-solarPop AppIcon-flow-contourAtlas AppIcon-flow-waterLilies AppIcon-flow-patisserie AppIcon-flow-crimsonWake AppIcon-flow-quietHand";
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-ocean-desertWarm AppIcon-flow-desertWarm";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Resources/DUNE.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";

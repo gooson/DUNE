@@ -1,0 +1,230 @@
+[
+  {
+    "path": "iphone/S08-choices.png",
+    "title": "iPhone · S08 세 가지 홈 아이콘",
+    "test": "AppIconSettingsUITests/testThreeComposerIconsAppearOnHomeScreen()",
+    "device": "iPhone 18 Pro-wt-DUNE-71ca-55221136ea58",
+    "udid": "D9DACC1F-0797-4FC8-A44D-344635293850",
+    "timestamp": 1797605092.533,
+    "attachment": "app-icon-choices_0_8563C7C5-72B8-4A7D-B4E5-DF13C80443B6.png",
+    "sha256": "6d838c9d265e8159a0c9e59a6ca542798e51f58d0ba4a6bb906194afd6b6f659",
+    "dimensions": [
+      1206,
+      2622
+    ],
+    "source": "XCTest screenshot of passing test case",
+    "implementation_commit": "5bdbaffa5e23e44d1a4e288375c41b70f38cf054"
+  },
+  {
+    "path": "iphone/S08-forest.png",
+    "title": "iPhone · S08 테마별 시작 로고",
+    "test": "AppIconSettingsUITests/testSelectionPersistsWhileThemeUpdatesSplash()",
+    "device": "iPhone 18 Pro-wt-DUNE-71ca-55221136ea58",
+    "udid": "D9DACC1F-0797-4FC8-A44D-344635293850",
+    "timestamp": 1797604944.344,
+    "attachment": "app-icon-flow-forest_0_B4917C6E-DB11-4FAD-8B65-43C6A4FE2D4A.png",
+    "sha256": "642ec021279faa00f5986e2c0629bedd885d5b9f7d08314055b0f5fcb958563a",
+    "dimensions": [
+      1206,
+      2622
+    ],
+    "source": "XCTest screenshot of passing test case",
+    "implementation_commit": "5bdbaffa5e23e44d1a4e288375c41b70f38cf054"
+  },
+  {
+    "path": "iphone/T01-interleave.png",
+    "title": "iPhone · T01 Interleave",
+    "test": "AppIconLaunchUITests/testSplashUsesAllThreeSelectedDesigns()",
+    "device": "iPhone 18 Pro-wt-DUNE-71ca-55221136ea58",
+    "udid": "D9DACC1F-0797-4FC8-A44D-344635293850",
+    "timestamp": 1797604807.553,
+    "attachment": "screen-0-1206x2622-T01 splash interleave-desertWarm_0_9D89BABC-8B10-4BA9-A7FD-640F05E6CE9D.png",
+    "sha256": "8c67c3c5c8b90d7731f7585df5ebbdee166f1f564d1bb57ad70580131ef6236a",
+    "dimensions": [
+      1206,
+      2622
+    ],
+    "source": "XCTest screenshot of passing test case",
+    "implementation_commit": "5bdbaffa5e23e44d1a4e288375c41b70f38cf054"
+  },
+  {
+    "path": "iphone/T01-ocean.png",
+    "title": "iPhone · T01 Ocean Glass",
+    "test": "AppIconLaunchUITests/testSplashUsesAllThreeSelectedDesigns()",
+    "device": "iPhone 18 Pro-wt-DUNE-71ca-55221136ea58",
+    "udid": "D9DACC1F-0797-4FC8-A44D-344635293850",
+    "timestamp": 1797604815.554,
+    "attachment": "screen-0-1206x2622-T01 splash ocean-oceanCool_0_96624DF6-88A7-43E3-AD46-6BD5A753567C.png",
+    "sha256": "8294a09bdbe27913a557cda2d2fc0d074d16b67de2a79a213c7be09b69ad3fb0",
+    "dimensions": [
+      1206,
+      2622
+    ],
+    "source": "XCTest screenshot of passing test case",
+    "implementation_commit": "5bdbaffa5e23e44d1a4e288375c41b70f38cf054"
+  },
+  {
+    "path": "iphone/T01-flow.png",
+    "title": "iPhone · T01 Negative Flow",
+    "test": "AppIconLaunchUITests/testSplashUsesAllThreeSelectedDesigns()",
+    "device": "iPhone 18 Pro-wt-DUNE-71ca-55221136ea58",
+    "udid": "D9DACC1F-0797-4FC8-A44D-344635293850",
+    "timestamp": 1797604823.446,
+    "attachment": "screen-0-1206x2622-T01 splash flow-forestGreen_0_9160F047-5701-4146-983F-EA7448C16F0F.png",
+    "sha256": "e2cd52f4fe9da20d87a5c04a797c20303fc9daec7e680d2da58e3ca4f634868e",
+    "dimensions": [
+      1206,
+      2622
+    ],
+    "source": "XCTest screenshot of passing test case",
+    "implementation_commit": "5bdbaffa5e23e44d1a4e288375c41b70f38cf054"
+  },
+  {
+    "path": "iphone/S01-settings.png",
+    "title": "iPhone · S01 설정",
+    "test": "AppIconSettingsUITests/testSelectionPersistsWhileThemeUpdatesSplash()",
+    "device": "iPhone 18 Pro-wt-DUNE-71ca-55221136ea58",
+    "udid": "D9DACC1F-0797-4FC8-A44D-344635293850",
+    "timestamp": 1797604834.382,
+    "attachment": "screen-0-1206x2622-tap dashboard-toolbar-settings_0_FE6D1D22-EEC7-444A-8993-044E5E9E1DBE.png",
+    "sha256": "fb36f699841e5b28bedb705dc71ca30822b24c5f1f8474ffedbd992df4ca29e9",
+    "dimensions": [
+      1206,
+      2622
+    ],
+    "source": "XCTest screenshot of passing test case",
+    "implementation_commit": "5bdbaffa5e23e44d1a4e288375c41b70f38cf054"
+  },
+  {
+    "path": "ipad/S08-choices.png",
+    "title": "iPad · S08 세 가지 홈 아이콘",
+    "test": "AppIconSettingsUITests/testIconPreviewsAndLaunchBrandRender()",
+    "device": "iPad Pro 13-inch (M5)-wt-DUNE-71ca-55221136ea58",
+    "udid": "7B26D2E3-2751-425F-8FD5-A9EB69ABBBBF",
+    "timestamp": 1797605191.101,
+    "attachment": "screen-0-2064x2752-S08 app icon previews_0_D938E62E-05B3-44DE-870B-10C667293EF5.png",
+    "sha256": "b3b4a3cfb8e5e8be5f3f53aeff8626e6aa80875d8d8fdcc02c8ea96c99a21908",
+    "dimensions": [
+      2064,
+      2752
+    ],
+    "source": "XCTest screenshot of passing test case",
+    "implementation_commit": "5bdbaffa5e23e44d1a4e288375c41b70f38cf054"
+  },
+  {
+    "path": "ipad/S01-settings.png",
+    "title": "iPad · S01 설정",
+    "test": "AppIconSettingsUITests/testIconPreviewsAndLaunchBrandRender()",
+    "device": "iPad Pro 13-inch (M5)-wt-DUNE-71ca-55221136ea58",
+    "udid": "7B26D2E3-2751-425F-8FD5-A9EB69ABBBBF",
+    "timestamp": 1797605186.67,
+    "attachment": "screen-0-2064x2752-tap dashboard-toolbar-settings_0_A892E4C2-5554-42B7-B451-948BA000D959.png",
+    "sha256": "df25f8273ed473dfdab42b2c6283b4ccd538fb13d4ed6657f265c9f181eeb20f",
+    "dimensions": [
+      2064,
+      2752
+    ],
+    "source": "XCTest screenshot of passing test case",
+    "implementation_commit": "5bdbaffa5e23e44d1a4e288375c41b70f38cf054"
+  },
+  {
+    "path": "duo-folded/S08-choices.png",
+    "title": "Duo 접힘 · S08 세 가지 홈 아이콘",
+    "test": "AppIconSettingsUITests/testIconPreviewsAndLaunchBrandRender()",
+    "device": "iPhone Duo",
+    "udid": "6412E8AD-9DD0-4DA5-9EBB-8B96B2208E51",
+    "active_panel": "LCD",
+    "native_panel_size": [
+      1398,
+      2034
+    ],
+    "dimensions": [
+      1398,
+      2034
+    ],
+    "sha256": "4dbd920281a83773d677f9be98b3414401a4711d7546523e506246aaac91a459",
+    "source": "Passing XCTest checkpoint, active display verified before and after",
+    "checkpoint": "DUNE_VISUAL_AUDIT_READY S08 app icon previews [DUNEUITests/AppIconSettingsUITests.swift:17] DEADLINE=1797605544.676495",
+    "implementation_commit": "5bdbaffa5e23e44d1a4e288375c41b70f38cf054"
+  },
+  {
+    "path": "duo-folded/S08-launch.png",
+    "title": "Duo 접힘 · S08 시작 화면",
+    "test": "AppIconSettingsUITests/testIconPreviewsAndLaunchBrandRender()",
+    "device": "iPhone Duo",
+    "udid": "6412E8AD-9DD0-4DA5-9EBB-8B96B2208E51",
+    "active_panel": "LCD",
+    "native_panel_size": [
+      1398,
+      2034
+    ],
+    "dimensions": [
+      1398,
+      2034
+    ],
+    "sha256": "f3e65d62c79534074def80c47cb0c5825105eb9b23bffd332ffda7438ff83ef5",
+    "source": "Passing XCTest checkpoint, active display verified before and after",
+    "checkpoint": "DUNE_VISUAL_AUDIT_READY S08 launch brand preview [DUNEUITests/AppIconSettingsUITests.swift:21] DEADLINE=1797605549.192844",
+    "implementation_commit": "5bdbaffa5e23e44d1a4e288375c41b70f38cf054"
+  },
+  {
+    "path": "duo-folded/S01-settings.png",
+    "title": "Duo 접힘 · S01 설정",
+    "test": "AppIconSettingsUITests/testIconPreviewsAndLaunchBrandRender()",
+    "device": "iPhone Duo",
+    "udid": "6412E8AD-9DD0-4DA5-9EBB-8B96B2208E51",
+    "active_panel": "LCD",
+    "native_panel_size": [
+      1398,
+      2034
+    ],
+    "dimensions": [
+      1398,
+      2034
+    ],
+    "sha256": "a955c4cfdfab6016ff2b36482b3d143e91f1834996a006836dd8743c1d3735b2",
+    "source": "Passing XCTest checkpoint, active display verified before and after",
+    "checkpoint": "DUNE_VISUAL_AUDIT_READY tap dashboard-toolbar-settings [DUNEUITests/UITestHelpers.swift:617] DEADLINE=1797605538.1526241",
+    "implementation_commit": "5bdbaffa5e23e44d1a4e288375c41b70f38cf054"
+  },
+  {
+    "path": "duo-unfolded/S08-choices.png",
+    "title": "Duo 펼침 · S08 세 가지 홈 아이콘",
+    "test": "AppIconSettingsUITests/testIconPreviewsAndLaunchBrandRender()",
+    "device": "iPhone Duo",
+    "udid": "6412E8AD-9DD0-4DA5-9EBB-8B96B2208E51",
+    "active_panel": "LCD-1",
+    "native_panel_size": [
+      2007,
+      2853
+    ],
+    "dimensions": [
+      2853,
+      2007
+    ],
+    "sha256": "9b1a6a1ff3c000e8c38d701d955a19640fe42ee08eb545a106b836ab61c4da2d",
+    "source": "Passing XCTest checkpoint, active display verified before and after",
+    "checkpoint": "DUNE_VISUAL_AUDIT_READY S08 app icon previews [DUNEUITests/AppIconSettingsUITests.swift:17] DEADLINE=1797605585.2031488",
+    "implementation_commit": "5bdbaffa5e23e44d1a4e288375c41b70f38cf054"
+  },
+  {
+    "path": "duo-unfolded/S01-settings.png",
+    "title": "Duo 펼침 · S01 설정",
+    "test": "AppIconSettingsUITests/testIconPreviewsAndLaunchBrandRender()",
+    "device": "iPhone Duo",
+    "udid": "6412E8AD-9DD0-4DA5-9EBB-8B96B2208E51",
+    "active_panel": "LCD-1",
+    "native_panel_size": [
+      2007,
+      2853
+    ],
+    "dimensions": [
+      2853,
+      2007
+    ],
+    "sha256": "443de5901cee2ba1b475f7557f1159aa4a986f67eadcd5e823dad4cb5f334e75",
+    "source": "Passing XCTest checkpoint, active display verified before and after",
+    "checkpoint": "DUNE_VISUAL_AUDIT_READY tap dashboard-toolbar-settings [DUNEUITests/UITestHelpers.swift:617] DEADLINE=1797605578.1173558",
+    "implementation_commit": "5bdbaffa5e23e44d1a4e288375c41b70f38cf054"
+  }
+]
