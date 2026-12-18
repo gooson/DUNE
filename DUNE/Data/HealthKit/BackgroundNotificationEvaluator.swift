@@ -75,6 +75,7 @@ final class BackgroundNotificationEvaluator: Sendable {
     private let anchorStore: HealthKitAnchorStore
     private let stepGoalResolver: StepGoalResolver
     private let sleepResolver: SleepNotificationResolver
+    private let trendResolver: HealthTrendNotificationResolver
     private let nightlyHRVResolver: NightlyHRVNotificationResolver
 
     init(
@@ -86,8 +87,11 @@ final class BackgroundNotificationEvaluator: Sendable {
         stepsService: StepsQuerying? = nil,
         sleepService: SleepQuerying? = nil,
         healthKitManager: HealthKitManager = .shared,
-        nightlyHRVQuery: (any NightlyHRVQuerying)? = nil
+        nightlyHRVQuery: (any NightlyHRVQuerying)? = nil,
+        trendQuery: (any HealthTrendQuerying)? = nil,
+        trendSettings: HealthTrendSettingsStore = .shared
     ) {
+        self.trendResolver = HealthTrendNotificationResolver(query: trendQuery ?? HealthTrendQueryService(manager: healthKitManager), settings: trendSettings, throttle: throttleStore, delivery: notificationService)
         self.store = store
         self.notificationService = notificationService
         self.settingsStore = settingsStore
@@ -109,8 +113,23 @@ final class BackgroundNotificationEvaluator: Sendable {
 
     private static let mergedBodyCompositionNotificationID = "com.dune.bodyComposition.merged"
 
-    /// Called from HKObserverQuery callback. Fetches new samples and evaluates for notifications.
+    /// Rechecks all opt-in metrics at launch/foreground, independently of legacy HRV settings.
+    func recheckHealthNotifications(now: Date = Date()) async {
+        await trendResolver.evaluate(now: now)
+        await nightlyHRVResolver.evaluate(now: now)
+    }
+
+    /// Observer callbacks query only the changed metric; foreground catches all missed updates.
     func evaluateAndNotify(sampleType: HKSampleType, now: Date = Date()) async {
+        let trendMetric: HealthTrendMetric? = switch sampleType {
+        case HKQuantityType(.heartRateVariabilitySDNN): .hrv
+        case HKQuantityType(.restingHeartRate): .restingHeartRate
+        case HKCategoryType(.sleepAnalysis): .sleep
+        case HKQuantityType(.stepCount): .steps
+        case HKQuantityType(.bodyMass): .weight
+        default: nil
+        }
+        if let trendMetric { await trendResolver.evaluate(now: now, metrics: [trendMetric]) }
         if sampleType == HKQuantityType(.heartRateVariabilitySDNN) {
             await nightlyHRVResolver.evaluate(now: now)
             return
@@ -248,7 +267,7 @@ final class BackgroundNotificationEvaluator: Sendable {
             return evaluateBMISamples(samples)
         case .workoutPR:
             return evaluateWorkoutSamples(samples)
-        case .hrvAnomaly, .lifeChecklistReminder, .postureReminder, .dailyDigest:
+        case .hrvAnomaly, .lifeChecklistReminder, .postureReminder, .dailyDigest, .healthTrend:
             return nil
         }
     }

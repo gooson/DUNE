@@ -6,8 +6,16 @@ final class NotificationServiceImpl: NotificationService, @unchecked Sendable {
 
     private let center = UNUserNotificationCenter.current()
     private let inboxManager: NotificationInboxManager
+    private let authorizationCheck: (@Sendable () async -> Bool)?
+    private let submit: (@Sendable (UNNotificationRequest) async throws -> Void)?
+    private let trendSettings: HealthTrendSettingsStore
 
-    init(inboxManager: NotificationInboxManager = .shared) {
+    init(inboxManager: NotificationInboxManager = .shared, trendSettings: HealthTrendSettingsStore = .shared,
+         authorizationCheck: (@Sendable () async -> Bool)? = nil,
+         submit: (@Sendable (UNNotificationRequest) async throws -> Void)? = nil) {
+        self.authorizationCheck = authorizationCheck
+        self.submit = submit
+        self.trendSettings = trendSettings
         self.inboxManager = inboxManager
     }
 
@@ -21,6 +29,7 @@ final class NotificationServiceImpl: NotificationService, @unchecked Sendable {
     }
 
     func isAuthorized() async -> Bool {
+        if let authorizationCheck { return await authorizationCheck() }
         let settings = await center.notificationSettings()
         return settings.authorizationStatus == .authorized
     }
@@ -34,13 +43,20 @@ final class NotificationServiceImpl: NotificationService, @unchecked Sendable {
     }
 
     private func send(_ insight: HealthInsight, identifier: String?) async {
-        guard await isAuthorized() else { return }
-
+        // Trend opt-in controls inbox creation independently of system permission.
+        let isTrend = insight.type == .healthTrend
+        let authorized = await isAuthorized()
+        guard isTrend || authorized else { return }
         let inboxItem = inboxManager.recordSentInsight(insight)
+        guard authorized else { return }
 
         let content = UNMutableNotificationContent()
         content.title = insight.title
         content.body = insight.body
+        if isTrend && !trendSettings.showsValuesOnLockScreen {
+            content.title = String(localized: "Your trend has changed")
+            content.body = String(localized: "Open DUNE to review your recent 5 days.")
+        }
         content.sound = .default
         content.categoryIdentifier = insight.type.rawValue
         content.badge = NSNumber(value: inboxManager.unreadCount())
@@ -53,8 +69,9 @@ final class NotificationServiceImpl: NotificationService, @unchecked Sendable {
         )
 
         do {
-            try await center.add(request)
-            AppLogger.notification.info("[NotificationService] Sent: \(insight.type.rawValue) — \(insight.title)")
+            if let submit { try await submit(request) }
+            else { try await center.add(request) }
+            AppLogger.notification.info("[NotificationService] Sent: \(insight.type.rawValue, privacy: .public) — \(insight.title, privacy: .private)")
         } catch {
             AppLogger.notification.error("[NotificationService] Send failed: \(error.localizedDescription)")
         }

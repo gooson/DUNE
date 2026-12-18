@@ -105,7 +105,7 @@ struct StepsQueryService: StepsQuerying, Sendable {
 
         var results: [(date: Date, sum: Double)] = []
         collection.enumerateStatistics(from: start, to: end) { statistics, _ in
-            if let sum = statistics.sumQuantity()?.doubleValue(for: .count()), sum > 0 {
+            if let sum = statistics.sumQuantity()?.doubleValue(for: .count()), sum >= 0, sum.isFinite {
                 results.append((date: statistics.startDate, sum: sum))
             }
         }

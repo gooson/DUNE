@@ -10,17 +10,22 @@ struct NotificationRoute: Codable, Sendable, Hashable {
         case postureAssessment
         case dailyDigest
         case lifeChecklist
+        case healthTrend
     }
 
     let destination: Destination
     let workoutID: String?
     let badgeAwards: [WorkoutBadgeAward]?
+    let trendMetric: HealthTrendMetric?
+    let trendReferenceDate: Date?
 
     private enum CodingKeys: String, CodingKey {
-        case destination, workoutID, badgeAwards
+        case destination, workoutID, badgeAwards, trendMetric, trendReferenceDate
     }
 
-    init(destination: Destination, workoutID: String?, badgeAwards: [WorkoutBadgeAward]? = nil) {
+    init(destination: Destination, workoutID: String?, badgeAwards: [WorkoutBadgeAward]? = nil, trendMetric: HealthTrendMetric? = nil, trendReferenceDate: Date? = nil) {
+        self.trendMetric = trendMetric
+        self.trendReferenceDate = trendReferenceDate
         self.destination = destination
         self.workoutID = workoutID
         let validAwards = badgeAwards?.filter(\.hasValidDisplayValue)
@@ -33,7 +38,9 @@ struct NotificationRoute: Codable, Sendable, Hashable {
         let workoutID = try values.decodeIfPresent(String.self, forKey: .workoutID)
         // A malformed or newer award must not discard the route or unrelated inbox items.
         let awards = try? values.decodeIfPresent([WorkoutBadgeAward].self, forKey: .badgeAwards)
-        self.init(destination: destination, workoutID: workoutID, badgeAwards: awards)
+        self.init(destination: destination, workoutID: workoutID, badgeAwards: awards,
+                  trendMetric: try? values.decodeIfPresent(HealthTrendMetric.self, forKey: .trendMetric),
+                  trendReferenceDate: try? values.decodeIfPresent(Date.self, forKey: .trendReferenceDate))
     }
 
     static func workoutDetail(workoutID: String) -> NotificationRoute? {
@@ -50,6 +57,10 @@ struct NotificationRoute: Codable, Sendable, Hashable {
     static let sleepDetail = NotificationRoute(destination: .sleepDetail, workoutID: nil)
     static let postureAssessment = NotificationRoute(destination: .postureAssessment, workoutID: nil)
     static let dailyDigest = NotificationRoute(destination: .dailyDigest, workoutID: nil)
+    static func healthTrend(metric: HealthTrendMetric, referenceDate: Date) -> NotificationRoute {
+        NotificationRoute(destination: .healthTrend, workoutID: nil, trendMetric: metric, trendReferenceDate: referenceDate)
+    }
+
     static let lifeChecklist = NotificationRoute(destination: .lifeChecklist, workoutID: nil)
 }
 

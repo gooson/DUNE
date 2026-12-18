@@ -132,9 +132,52 @@ final class NotificationThrottleStore: @unchecked Sendable {
         return NightlyHRVState()
     }
 
+    /// Episode mutation and delivery claim share the existing throttle lock.
+    /// Suppressed episodes are saved too; a restart cannot resend the same change.
+    enum HealthTrendDelivery: Equatable { case none, inboxOnly, deliver }
+
+    func claimHealthTrend(comparison: HealthTrendComparison, days: [HealthTrendDay], now: Date) -> HealthTrendDelivery {
+        queue.sync {
+            let stateKey = keyPrefix + "trend.state." + comparison.metric.rawValue
+            let state = defaults.data(forKey: stateKey).flatMap {
+                try? JSONDecoder().decode(EvaluateHealthTrendAlertUseCase.State.self, from: $0)
+            } ?? .init()
+            let evaluation = EvaluateHealthTrendAlertUseCase.evaluate(comparison: comparison, days: days, state: state, calendar: calendar)
+            guard let data = try? JSONEncoder().encode(evaluation.state) else { return .none }
+            defaults.set(data, forKey: stateKey)
+            guard evaluation.shouldNotify else { return .none }
+            let related = Self.relatedTypes(for: comparison.metric)
+            var lastDates = related.compactMap { defaults.object(forKey: keyPrefix + $0.rawValue) as? Date }
+                + [defaults.object(forKey: keyPrefix + "trend.sent." + comparison.metric.rawValue) as? Date].compactMap { $0 }
+            if comparison.metric == .hrv, let last = nightlyHRVStateLocked().lastSentAt { lastDates.append(last) }
+            // The health policy is metric-specific and also coalesces legacy health alerts.
+            let coalesced = lastDates.contains { calendar.isDate($0, inSameDayAs: now) || now.timeIntervalSince($0) < dedupWindowSeconds }
+            defaults.set(now, forKey: keyPrefix + "trend.sent." + comparison.metric.rawValue)
+            return coalesced ? .inboxOnly : .deliver
+        }
+    }
+
+    private static func relatedTypes(for metric: HealthTrendMetric) -> [HealthInsight.InsightType] {
+        switch metric {
+        case .sleep: [.sleepComplete, .sleepDebt]
+        case .hrv: [.hrvAnomaly]
+        case .restingHeartRate: [.rhrAnomaly]
+        case .steps: [.stepGoal]
+        case .weight: [.weightUpdate]
+        }
+    }
+
     // MARK: - Type Throttle
 
     private func canSendTypeLocked(for type: HealthInsight.InsightType, now: Date) -> Bool {
+        // A trend coalesces related legacy messages without modifying their own
+        // cooldown (notably the separate seven-day nightly HRV interval).
+        for metric in HealthTrendMetric.allCases where Self.relatedTypes(for: metric).contains(type) {
+            if let trendDate = defaults.object(forKey: keyPrefix + "trend.sent." + metric.rawValue) as? Date,
+               calendar.isDate(trendDate, inSameDayAs: now) || now.timeIntervalSince(trendDate) < dedupWindowSeconds {
+                return false
+            }
+        }
         // Workout PRs are never throttled at type level.
         if type == .workoutPR { return true }
 
@@ -318,6 +361,8 @@ final class NotificationThrottleStore: @unchecked Sendable {
                 routeKey = "postureAssessment"
             case .dailyDigest:
                 routeKey = "dailyDigest"
+            case .healthTrend:
+                routeKey = "trend:\(route.trendMetric?.rawValue ?? "-"):\(route.trendReferenceDate?.timeIntervalSince1970 ?? 0)"
             case .lifeChecklist:
                 routeKey = "lifeChecklist"
             }

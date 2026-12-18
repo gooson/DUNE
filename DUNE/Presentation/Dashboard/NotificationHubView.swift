@@ -37,7 +37,7 @@ enum NotificationHubMetricResolver {
             nil
         case .postureReminder:
             nil
-        case .dailyDigest:
+        case .dailyDigest, .healthTrend:
             nil
         }
     }
@@ -209,6 +209,7 @@ struct NotificationHubView: View {
     }
 
     private enum HubDestination: Hashable, Identifiable {
+        case healthTrend(metric: HealthTrendMetric, referenceDate: Date, itemID: String)
         case metric(HealthMetric, itemID: String)
         case settings
         case unavailable(itemID: String)
@@ -220,6 +221,8 @@ struct NotificationHubView: View {
 
         var id: String {
             switch self {
+            case .healthTrend(_, _, let itemID):
+                return "health-trend-\(itemID)"
             case .metric(let metric, let itemID):
                 let category = metric.category
                 return "metric-\(category.rawValue)-\(itemID)"
@@ -280,6 +283,8 @@ struct NotificationHubView: View {
         }
         .navigationDestination(item: $destination) { target in
             switch target {
+            case .healthTrend(let metric, let date, _):
+                MetricDetailView(metric: metric.notificationMetric(referenceDate: date), trendReferenceDate: date)
             case .metric(let metric, _):
                 MetricDetailView(metric: metric)
             case .settings:
@@ -608,6 +613,12 @@ struct NotificationHubView: View {
             } else {
                 destination = .personalRecords(itemID: opened.id)
             }
+        case .healthTrend:
+            if let metric = resolvedRoute?.trendMetric, let date = resolvedRoute?.trendReferenceDate {
+                destination = .healthTrend(metric: metric, referenceDate: date, itemID: opened.id)
+            } else {
+                destination = .unavailable(itemID: opened.id)
+            }
         case .sleepDetail:
             destination = .sleepDetail(itemID: opened.id)
         case .postureAssessment:
@@ -773,7 +784,7 @@ struct NotificationHubView: View {
             DS.Color.tabLife
         case .postureReminder:
             DS.Color.body
-        case .dailyDigest:
+        case .dailyDigest, .healthTrend:
             DS.Color.warmGlow
         }
     }
@@ -956,5 +967,14 @@ private struct NotificationDestinationUnavailableView: View {
 #Preview {
     NavigationStack {
         NotificationHubView()
+    }
+}
+
+
+extension HealthTrendMetric {
+    func notificationMetric(referenceDate: Date) -> HealthMetric {
+        HealthMetric(id: "trend-" + rawValue, name: category.displayName,
+                     value: 0, unit: category.unitLabel, change: nil,
+                     date: referenceDate, category: category, isHistorical: true)
     }
 }
