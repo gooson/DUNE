@@ -53,7 +53,9 @@ final class AppIconSettingsUITests: SeededUITestBaseCase {
             XCTAssertEqual(XCTWaiter.wait(for: [applied], timeout: 90), .completed)
 
             XCUIDevice.shared.press(.home)
-            let icon = springboard.icons["DUNE"].firstMatch
+            let icon = springboard.icons.matching(NSPredicate(
+                format: "label IN %@", ["DUNE", "DUNE 듄", "DUNE デューン"]
+            )).firstMatch
             // SpringBoard can temporarily disable hit testing while replacing its icon.
             // Wait for that transition before navigating away from the current page.
             if !waitForVisibleIcon(icon, timeout: 6) {
