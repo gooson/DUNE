@@ -143,10 +143,6 @@ final class WatchCelebrationUITests: WatchUITestBaseCase {
         for _ in 0..<4 where !secondSystemMetric.isHittable && !secondAppMetric.isHittable {
             if content.isHittable { content.swipeUp() } else { launcher.swipeUp() }
         }
-        let detail = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        detail.name = "watch-celebration-system-metrics-ko"
-        detail.lifetime = .keepAlways
-        add(detail)
         XCTAssertTrue(secondSystemMetric.isHittable || secondAppMetric.isHittable,
                       "Both newly reached goals must be readable in the system notification")
 
@@ -158,6 +154,10 @@ final class WatchCelebrationUITests: WatchUITestBaseCase {
             if content.isHittable { content.swipeUp() } else { launcher.swipeUp() }
         }
         XCTAssertTrue(systemAction.isHittable || appAction.isHittable, "The registered View action must be reachable")
+        let detail = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        detail.name = "watch-celebration-system-metrics-ko"
+        detail.lifetime = .keepAlways
+        add(detail)
         if systemAction.isHittable { systemAction.tap() } else { appAction.tap() }
         XCTAssertTrue(app.scrollViews["watch.celebration.reveal"].firstMatch.waitForExistence(timeout: 10),
                       "Opening a system notification must reveal the originating achievement")

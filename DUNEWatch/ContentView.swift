@@ -114,7 +114,7 @@ struct ContentView: View {
         .environment(workoutManager)
 #if DEBUG && targetEnvironment(simulator)
         .overlay(alignment: .top) {
-            if celebrationNotificationScheduled {
+            if celebrationNotificationScheduled && navigationPath.isEmpty {
                 Text(verbatim: "Scheduled").font(.caption2)
                     .accessibilityIdentifier("watch.celebration.system.scheduled")
             }
