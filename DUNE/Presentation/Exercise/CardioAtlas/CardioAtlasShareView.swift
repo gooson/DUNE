@@ -13,6 +13,10 @@ struct CardioAtlasShareView: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @State private var format: HeroShareFormat = .feed
+    @State private var selectedTheme: AppTheme = .desertWarm
+    @State private var appearance: ColorScheme = .light
+    @State private var showsDate = false
     @State private var style: CardioAtlasShareStyle = .atlas
     @State private var showPlace = false
     @State private var trimEnds = true
@@ -45,7 +49,8 @@ struct CardioAtlasShareView: View {
     }
 
     private var renderKey: String {
-        [style.rawValue, String(showPlace), String(trimEnds), String(includeJourney), String(includePassport),
+        [format.rawValue, String(describing: selectedTheme), String(describing: appearance),
+         String(showsDate), style.rawValue, String(showPlace), String(trimEnds), String(includeJourney), String(includePassport),
          String(location.hashValue), session.id, session.activityType.rawValue,
          String(session.date.timeIntervalSinceReferenceDate), String(session.duration),
          session.distanceMeters.map { String($0) } ?? "", String(describing: session.isIndoor),
@@ -57,20 +62,48 @@ struct CardioAtlasShareView: View {
         ScrollView {
             VStack(spacing: DS.Spacing.xl) {
                 VStack(spacing: DS.Spacing.lg) {
+                    Picker("Format", selection: $format) {
+                        Text("Feed 4:5").tag(HeroShareFormat.feed)
+                        Text("Story 9:16").tag(HeroShareFormat.story)
+                    }
+                    .pickerStyle(.segmented)
+                    LabeledContent("Theme") {
+                        Picker("Theme", selection: $selectedTheme) {
+                            ForEach(AppTheme.allCases, id: \.self) { option in
+                                Text(option.displayNameResource).tag(option)
+                            }
+                        }
+                        .labelsHidden()
+                    }
+                    Picker("Appearance", selection: $appearance) {
+                        Text("Light appearance").tag(ColorScheme.light)
+                        Text("Dark appearance").tag(ColorScheme.dark)
+                    }
+                    .pickerStyle(.segmented)
+                    Toggle("Show date", isOn: $showsDate)
                     stylePicker
 
-                    CardioAtlasShareCard(
-                        session: session,
-                        location: publishedLocation,
-                        style: style,
-                        mapImage: readyRenderKey == renderKey ? mapImage : nil,
-                        snapshotUnavailable: snapshotUnavailable,
-                        locationStatus: locationStatus,
-                        journeySummary: includeJourney ? journeySummary : nil,
-                        passportSummary: includePassport ? passportSummary : nil
-                    )
-                    .frame(maxWidth: 410)
-                    .accessibilityElement(children: .contain)
+                    Group {
+                        if let shareImage, readyRenderKey == renderKey {
+                            Image(uiImage: shareImage)
+                                .resizable()
+                                .scaledToFit()
+                        } else {
+                            CardioAtlasShareCard(
+                                session: session,
+                                location: publishedLocation,
+                                style: style,
+                                mapImage: readyRenderKey == renderKey ? mapImage : nil,
+                                snapshotUnavailable: snapshotUnavailable,
+                                locationStatus: locationStatus,
+                                journeySummary: includeJourney ? journeySummary : nil,
+                                passportSummary: includePassport ? passportSummary : nil,
+                                showsDate: showsDate
+                            )
+                            .frame(maxWidth: 410)
+                            .accessibilityElement(children: .contain)
+                        }
+                    }
                     .accessibilityIdentifier("cardio-atlas-share-preview")
                 }
 
@@ -116,8 +149,8 @@ struct CardioAtlasShareView: View {
                         item: Image(uiImage: shareImage),
                         preview: SharePreview(session.activityType.displayName, image: Image(uiImage: shareImage))
                     ) {
-                        Label("Share image", systemImage: "square.and.arrow.up")
-                            .frame(maxWidth: .infinity)
+                        Label("Share Image", systemImage: "square.and.arrow.up")
+                            .frame(maxWidth: .infinity, minHeight: 44)
                     }
                     .buttonStyle(.borderedProminent)
                     .tint(theme.accentColor)
@@ -144,6 +177,10 @@ struct CardioAtlasShareView: View {
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("cardio-atlas-share-screen")
         .task(id: renderKey) { await renderCard() }
+        .onAppear {
+            selectedTheme = theme
+            appearance = colorScheme
+        }
         .onDisappear { snapshotter?.cancel() }
     }
 
@@ -210,7 +247,7 @@ struct CardioAtlasShareView: View {
             options.size = CGSize(width: 800, height: 500)
             options.scale = 2
             options.mapType = .standard
-            options.traitCollection = UITraitCollection(userInterfaceStyle: colorScheme == .dark ? .dark : .light)
+            options.traitCollection = UITraitCollection(userInterfaceStyle: appearance == .dark ? .dark : .light)
             let current = MKMapSnapshotter(options: options)
             snapshotter = current
             do {
@@ -220,7 +257,7 @@ struct CardioAtlasShareView: View {
                     rendered,
                     location: publicLocation,
                     pace: style == .paceRibbon,
-                    accent: UIColor(theme.accentColor)
+                    accent: UIColor(selectedTheme.accentColor)
                 )
             } catch {
                 guard !Task.isCancelled, renderID == expectedID else { return }
@@ -240,18 +277,21 @@ struct CardioAtlasShareView: View {
             snapshotUnavailable: false,
             locationStatus: locationStatus,
             journeySummary: includeJourney ? journeySummary : nil,
-            passportSummary: includePassport ? passportSummary : nil
+            passportSummary: includePassport ? passportSummary : nil,
+            showsDate: showsDate
         )
         let renderer = ImageRenderer(content: card.frame(width: 400)
-            .environment(\.appTheme, theme)
-            .environment(\.colorScheme, colorScheme)
+            .environment(\.appTheme, selectedTheme)
+            .environment(\.colorScheme, appearance)
             .environment(\.locale, locale)
             .environment(\.dynamicTypeSize, dynamicTypeSize))
         renderer.proposedSize = ProposedViewSize(width: 400, height: nil)
         renderer.scale = max(2, displayScale)
         guard !Task.isCancelled, renderID == expectedID else { return }
-        if let image = renderer.uiImage {
-            shareImage = image
+        if let image = renderer.uiImage,
+           let poster = SpecializedSharePoster.render(card: image, format: format,
+                                                        theme: selectedTheme, scheme: appearance) {
+            shareImage = poster
             readyRenderKey = expectedKey
         } else {
             imageUnavailable = true
@@ -318,6 +358,7 @@ struct CardioAtlasShareCard: View {
     let locationStatus: CardioAtlasShareLocationStatus
     let journeySummary: String?
     let passportSummary: String?
+    var showsDate = true
 
     @Environment(\.appTheme) private var theme
 
@@ -344,9 +385,11 @@ struct CardioAtlasShareCard: View {
                     .font(.caption.weight(.bold))
                     .tracking(3)
                 Spacer()
-                Text(session.date, format: .dateTime.year().month(.abbreviated).day())
-                    .font(.caption)
-                    .foregroundStyle(DS.Color.textSecondary)
+                if showsDate {
+                    Text(session.date, format: .dateTime.year().month(.abbreviated).day())
+                        .font(.caption)
+                        .foregroundStyle(DS.Color.textSecondary)
+                }
             }
 
             Text(session.activityType.displayName)

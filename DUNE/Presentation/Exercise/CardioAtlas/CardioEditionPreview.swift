@@ -11,10 +11,10 @@ struct CardioEditionPreview: View {
         let theme: AppTheme
         let location: WorkoutLocationPayload
 
-        func card(map: UIImage?) -> CardioEditionCard {
+        func card(map: UIImage?, showsDate: Bool = true) -> CardioEditionCard {
             CardioEditionCard(
                 session: session, metrics: metrics, layout: layout, theme: theme,
-                location: location, mapImage: map
+                location: location, mapImage: map, showsDate: showsDate
             )
         }
 
@@ -25,6 +25,8 @@ struct CardioEditionPreview: View {
     let input: Input
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var format: HeroShareFormat = .feed
+    @State private var showsDate = false
     @State private var image: UIImage?
     @State private var failed = false
     @State private var missingMap = false
@@ -36,9 +38,7 @@ struct CardioEditionPreview: View {
         ScrollView {
             if let image {
                 VStack(alignment: .leading, spacing: DS.Spacing.md) {
-                    Image(uiImage: image)
-                        .resizable()
-                        .scaledToFit()
+                    SharePosterImage(image: image, title: input.session.activityType.displayName)
                         .accessibilityLabel(input.card(map: nil).spokenSummary)
                         .accessibilityIdentifier("edition-image")
                     if missingMap {
@@ -54,6 +54,12 @@ struct CardioEditionPreview: View {
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }
+                    Picker("Format", selection: $format) {
+                        Text("Feed 4:5").tag(HeroShareFormat.feed)
+                        Text("Story 9:16").tag(HeroShareFormat.story)
+                    }
+                    .pickerStyle(.segmented)
+                    Toggle("Show date", isOn: $showsDate)
                     actions(image)
                 }
                 .frame(maxWidth: CardioEditionCard.size.width)
@@ -72,7 +78,7 @@ struct CardioEditionPreview: View {
         .navigationTitle("Image Preview")
         .navigationBarTitleDisplayMode(.inline)
         .tint(input.theme.accentColor)
-        .task(id: retry) {
+        .task(id: "\(retry)|\(format.rawValue)|\(showsDate)") {
             failed = false
             let map = try? await CardioEditionMap.snapshot(
                 location: input.location, layout: input.layout, theme: input.theme
@@ -80,7 +86,8 @@ struct CardioEditionPreview: View {
             await Task.yield()
             guard !Task.isCancelled else { return }
             missingMap = !input.location.route.isEmpty && map == nil
-            image = Self.render(input, map: map, locale: locale)
+            image = Self.renderPoster(input, map: map, locale: locale,
+                                      format: format, showsDate: showsDate)
             failed = image == nil
         }
         .fileExporter(isPresented: $saving, item: image.map { EditionPNG(image: $0) },
@@ -110,7 +117,7 @@ struct CardioEditionPreview: View {
             : AnyLayout(HStackLayout(spacing: DS.Spacing.sm))
         return layout {
             Button { saving = true } label: {
-                Label("Save Image", systemImage: "folder").frame(minHeight: 34)
+                Label("Save Image", systemImage: "folder").frame(minHeight: 44)
             }
             .buttonStyle(.bordered)
             .accessibilityHint("Choose where to save the PNG in Files.")
@@ -120,12 +127,27 @@ struct CardioEditionPreview: View {
                 preview: SharePreview(input.session.activityType.displayName, image: Image(uiImage: image))
             ) {
                 Label("Share Image", systemImage: "square.and.arrow.up")
-                    .frame(maxWidth: .infinity, minHeight: 34)
+                    .frame(maxWidth: .infinity, minHeight: 44)
             }
             .buttonStyle(.borderedProminent)
             .accessibilityIdentifier("edition-share")
         }
         .font(.subheadline.weight(.semibold))
+    }
+
+    static func renderPoster(_ input: Input, map: UIImage?, locale: Locale,
+                             format: HeroShareFormat, showsDate: Bool) -> UIImage? {
+        let card = input.card(map: map, showsDate: showsDate)
+        let renderer = ImageRenderer(content: card
+            .environment(\.locale, locale)
+            .environment(\.colorScheme, input.layout == .record ? .light : .dark)
+            .environment(\.dynamicTypeSize, .medium))
+        renderer.proposedSize = ProposedViewSize(CardioEditionCard.size)
+        renderer.scale = 3
+        guard let image = renderer.uiImage else { return nil }
+        return SpecializedSharePoster.render(card: image, format: format,
+                                             theme: input.theme,
+                                             scheme: input.layout == .record ? .light : .dark)
     }
 
     static func render(_ input: Input, map: UIImage?, locale: Locale) -> UIImage? {

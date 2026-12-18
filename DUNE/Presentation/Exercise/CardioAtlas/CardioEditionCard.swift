@@ -12,6 +12,7 @@ struct CardioEditionCard: View {
     let theme: AppTheme
     let location: WorkoutLocationPayload
     let mapImage: UIImage?
+    var showsDate = true
 
     private var isContour: Bool { theme == .contourAtlas }
     private var isPoster: Bool { layout == .poster }
@@ -124,9 +125,11 @@ struct CardioEditionCard: View {
             .font(.system(size: 14, weight: .bold))
             .foregroundStyle(palette.accent)
             Spacer()
-            Text(session.date, format: .dateTime.year().month().day())
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(palette.subtle)
+            if showsDate {
+                Text(session.date, format: .dateTime.year().month().day())
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(palette.subtle)
+            }
         }
         .padding(.bottom, 17)
         .background(alignment: .bottom) { palette.rule.frame(height: 1) }

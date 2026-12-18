@@ -5,7 +5,7 @@ import Charts
 struct ExerciseHistoryView: View {
     @State private var viewModel: ExerciseHistoryViewModel
     @State private var oneRMAnalysis: OneRMAnalysis?
-    @State private var shareImage: UIImage?
+    @State private var shareData: WorkoutShareData?
     @State private var recordToDelete: ExerciseRecord?
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -64,11 +64,14 @@ struct ExerciseHistoryView: View {
             viewModel.loadHistory(from: exerciseRecords)
             updateOneRMAnalysis()
         }
-        .sheet(item: Binding(
-            get: { shareImage.map { ShareableImage(image: $0) } },
-            set: { if $0 == nil { shareImage = nil } }
-        )) { shareable in
-            ShareImageSheet(image: shareable.image, title: "\(exerciseName) Workout")
+        .sheet(isPresented: Binding(
+            get: { shareData != nil },
+            set: { if !$0 { shareData = nil } }
+        )) {
+            if let shareData {
+                ShareImageSheet(source: .workout(shareData, weightUnit),
+                                title: "\(exerciseName) Workout")
+            }
                 .presentationDetents(dynamicTypeSize.isAccessibilitySize ? [.large] : [.medium])
         }
         .confirmDeleteRecord($recordToDelete, context: modelContext)
@@ -263,50 +266,58 @@ struct ExerciseHistoryView: View {
     }
 
     private func sessionRow(_ session: ExerciseHistoryViewModel.SessionSummary) -> some View {
-        NavigationLink {
-            if let record = recordByID[session.id] {
-                ExerciseSessionDetailView(record: record, showHistoryLink: false)
-            } else {
-                ContentUnavailableView("Record not found", systemImage: "exclamationmark.triangle")
-                    .detailStatusSurface()
-            }
-        } label: {
-            HStack {
-                VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
-                    Text(session.date, style: .date)
-                        .font(.subheadline.weight(.medium))
-                    HStack(spacing: DS.Spacing.xs) {
-                        Text("\(session.setCount.formattedWithSeparator) sets")
-                        if let maxW = session.maxWeight {
-                            Text("\u{00B7}")
-                            Text("\(formattedWeight(maxW)) \(weightUnit.displayName)")
+        HStack(spacing: DS.Spacing.xs) {
+            NavigationLink {
+                if let record = recordByID[session.id] {
+                    ExerciseSessionDetailView(record: record, showHistoryLink: false)
+                } else {
+                    ContentUnavailableView("Record not found", systemImage: "exclamationmark.triangle")
+                        .detailStatusSurface()
+                }
+            } label: {
+                HStack {
+                    VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                        Text(session.date, style: .date)
+                            .font(.subheadline.weight(.medium))
+                        HStack(spacing: DS.Spacing.xs) {
+                            Text("\(session.setCount.formattedWithSeparator) sets")
+                            if let maxW = session.maxWeight {
+                                Text("\u{00B7}")
+                                Text("\(formattedWeight(maxW)) \(weightUnit.displayName)")
+                            }
+                            if session.totalReps > 0 {
+                                Text("\u{00B7}")
+                                Text("\(session.totalReps.formattedWithSeparator) reps")
+                            }
                         }
-                        if session.totalReps > 0 {
-                            Text("\u{00B7}")
-                            Text("\(session.totalReps.formattedWithSeparator) reps")
+                        .font(.caption)
+                        .foregroundStyle(DS.Color.textSecondary)
+                    }
+
+                    Spacer()
+
+                    if let oneRM = session.estimatedOneRM {
+                        VStack(alignment: .trailing, spacing: DS.Spacing.xxs) {
+                            Text("1RM")
+                                .font(.caption2)
+                                .foregroundStyle(.tertiary)
+                            Text(formattedWeight(oneRM))
+                                .font(.caption.weight(.medium))
+                                .foregroundStyle(DS.Color.activity)
                         }
                     }
-                    .font(.caption)
-                    .foregroundStyle(DS.Color.textSecondary)
                 }
-
-                Spacer()
-
-                if let oneRM = session.estimatedOneRM {
-                    VStack(alignment: .trailing, spacing: DS.Spacing.xxs) {
-                        Text("1RM")
-                            .font(.caption2)
-                            .foregroundStyle(.tertiary)
-                        Text(formattedWeight(oneRM))
-                            .font(.caption.weight(.medium))
-                            .foregroundStyle(DS.Color.activity)
-                    }
-                }
+                .padding(DS.Spacing.md)
+                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.sm))
             }
-            .padding(DS.Spacing.md)
-            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.sm))
+            .buttonStyle(.plain)
+            Button { shareSession(session) } label: {
+                ShareCardIcon(tint: DS.Color.activity)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Share Image")
+            .accessibilityIdentifier("exercise-history-share-\(session.id)")
         }
-        .buttonStyle(.plain)
         .contextMenu {
             Button {
                 shareSession(session)
@@ -345,7 +356,7 @@ struct ExerciseHistoryView: View {
             nil
         }
         let data = WorkoutShareService.buildShareData(from: input, personalBest: pbString)
-        shareImage = WorkoutShareService.renderShareImage(data: data, weightUnit: weightUnit)
+        shareData = data
     }
 
     // MARK: - Record Index

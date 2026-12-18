@@ -320,9 +320,10 @@ struct CardioAtlasSection: View {
             Button {
                 destination = .share
             } label: {
-                Label("Share", systemImage: "square.and.arrow.up")
-                    .frame(maxWidth: dynamicTypeSize.isAccessibilitySize ? .infinity : nil, alignment: .leading)
+                ShareCardIcon(tint: theme.accentColor)
             }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Share Image")
             .accessibilityIdentifier("cardio-atlas-share")
         }
         .font(.subheadline)

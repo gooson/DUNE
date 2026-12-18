@@ -16,6 +16,7 @@ struct PRShareData: Sendable {
 struct PRShareCard: View {
     let data: PRShareData
     let accentColor: Color
+    var showsDate = true
 
     private var formattedDate: String {
         data.date.formatted(.dateTime.month(.abbreviated).day().year())
@@ -121,9 +122,11 @@ struct PRShareCard: View {
 
     private var footer: some View {
         HStack {
-            Text(formattedDate)
-                .font(.caption)
-                .foregroundStyle(.white.opacity(0.5))
+            if showsDate {
+                Text(formattedDate)
+                    .font(.caption)
+                    .foregroundStyle(.white.opacity(0.5))
+            }
 
             Spacer()
 

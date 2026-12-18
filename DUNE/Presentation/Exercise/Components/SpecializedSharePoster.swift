@@ -1,0 +1,37 @@
+import SwiftUI
+import UIKit
+
+/// Frames a freshly rendered specialized card without cropping its metrics or route.
+@MainActor
+enum SpecializedSharePoster {
+    static func render(card: UIImage, format: HeroShareFormat, theme: AppTheme,
+                       scheme: ColorScheme) -> UIImage? {
+        let size = CGSize(width: 1080, height: format == .feed ? 1350 : 1920)
+        guard card.size.width > 0, card.size.height > 0 else { return nil }
+        let formatSettings = UIGraphicsImageRendererFormat()
+        formatSettings.scale = 1
+        formatSettings.opaque = true
+        let renderer = UIGraphicsImageRenderer(size: size, format: formatSettings)
+        return renderer.image { context in
+            let canvas = context.cgContext
+            let edition = ArtistThemeEdition.forTheme(theme)
+            let base = edition.map { UIColor($0.ground(for: scheme)) }
+                ?? (scheme == .dark ? UIColor.darkGray : UIColor.systemBackground)
+            base.setFill()
+            canvas.fill(CGRect(origin: .zero, size: size))
+            (edition.map { UIColor($0.accent(for: scheme)) }
+                ?? UIColor(theme.accentColor)).setFill()
+            canvas.fill(CGRect(x: 0, y: 0, width: size.width, height: 12))
+            let horizontalInset: CGFloat = 84
+            let verticalInset: CGFloat = format == .feed ? 145 : 265
+            let available = CGSize(width: size.width - horizontalInset * 2,
+                                   height: size.height - verticalInset * 2)
+            let scale = min(available.width / card.size.width, available.height / card.size.height)
+            let imageSize = CGSize(width: card.size.width * scale, height: card.size.height * scale)
+            let rect = CGRect(x: (size.width - imageSize.width) / 2,
+                              y: (size.height - imageSize.height) / 2,
+                              width: imageSize.width, height: imageSize.height)
+            card.draw(in: rect)
+        }
+    }
+}

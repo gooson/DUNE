@@ -25,6 +25,7 @@ struct WorkoutShareData: Sendable {
 struct WorkoutShareCard: View {
     let data: WorkoutShareData
     let weightUnit: WeightUnit
+    var showsDate = true
 
     private var formattedDate: String {
         data.date.formatted(.dateTime.month(.abbreviated).day().year())
@@ -92,9 +93,11 @@ struct WorkoutShareCard: View {
                 Text(data.exerciseName)
                     .font(.title3.weight(.bold))
                     .foregroundStyle(.white)
-                Text(formattedDate)
-                    .font(.caption)
-                    .foregroundStyle(.white.opacity(0.6))
+                if showsDate {
+                    Text(formattedDate)
+                        .font(.caption)
+                        .foregroundStyle(.white.opacity(0.6))
+                }
             }
 
             Spacer()

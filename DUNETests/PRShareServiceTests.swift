@@ -21,6 +21,27 @@ struct PRShareServiceTests {
         )
     }
 
+    @Test("social PR posters have exact feed and story pixels")
+    func socialPosterDimensions() {
+        for (format, height) in [(HeroShareFormat.feed, 1350), (.story, 1920)] {
+            let image = PRShareService.renderPoster(
+                data: sampleData(), accentColor: .yellow, format: format,
+                theme: .desertWarm, scheme: .dark, showsDate: false)
+            #expect(image?.cgImage?.width == 1080)
+            #expect(image?.cgImage?.height == height)
+        }
+    }
+
+    @Test("date opt-in changes PR poster pixels")
+    func socialPosterDateChoice() {
+        let data = sampleData()
+        let hidden = PRShareService.renderPoster(data: data, accentColor: .yellow,
+            format: .feed, theme: .desertWarm, scheme: .light, showsDate: false)
+        let visible = PRShareService.renderPoster(data: data, accentColor: .yellow,
+            format: .feed, theme: .desertWarm, scheme: .light, showsDate: true)
+        #expect(hidden?.pngData() != visible?.pngData())
+    }
+
     @Test("renders non-nil image with valid dimensions")
     func renderValidImage() {
         let data = sampleData()
