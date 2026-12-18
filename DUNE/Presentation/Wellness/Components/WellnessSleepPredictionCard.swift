@@ -31,10 +31,6 @@ struct WellnessSleepPredictionCard: View {
                     }
                     .buttonStyle(CardNavigationButtonStyle())
                     .accessibilityIdentifier("wellness-sleep-prediction-detail-link")
-                    HStack {
-                        Spacer(minLength: 0)
-                        HeroShareButton(snapshot: .tonightSleep(prediction, day: .now), tint: ink)
-                    }
                     if !prediction.factors.isEmpty {
                         Button {
                             withAnimation(DS.Animation.standard) { showsFactors.toggle() }
@@ -62,6 +58,7 @@ struct WellnessSleepPredictionCard: View {
                             }
                         }
                     }
+                    HeroShareFooter(snapshot: .tonightSleep(prediction, day: .now), tint: ink)
                 } else {
                     Text("Tonight's Sleep")
                         .accessibilityIdentifier("wellness-sleep-prediction-card")

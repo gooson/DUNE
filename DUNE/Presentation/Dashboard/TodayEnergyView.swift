@@ -37,10 +37,7 @@ struct TodayEnergyCard<Destination: View>: View {
                 }
                 if let estimate,
                    let snapshot = HeroShareSnapshot.energy(estimate, day: day, isExample: showsExample) {
-                    HStack {
-                        Spacer(minLength: 0)
-                        HeroShareButton(snapshot: snapshot)
-                    }
+                    HeroShareFooter(snapshot: snapshot)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)

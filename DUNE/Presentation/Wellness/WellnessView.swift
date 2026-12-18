@@ -488,7 +488,7 @@ struct WellnessView: View {
                 .accessibilityIdentifier("wellness-record-coverage-link")
                 if let result = bodyAgeSession.result,
                    let snapshot = HeroShareSnapshot.bodyAge(result, day: .now) {
-                    HeroShareButton(snapshot: snapshot, tint: DS.Color.body)
+                    HeroShareFooter(snapshot: snapshot, tint: .primary)
                 }
             }
         }

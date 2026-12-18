@@ -26,8 +26,8 @@ struct DailyWorkoutLoadCard: View {
                 summaryCard.accessibilityIdentifier("activity-workout-load-card")
             }
             if let snapshot, let share = HeroShareSnapshot.workoutLoad(snapshot, day: .now) {
-                HeroShareButton(snapshot: share, tint: palette.ink)
-                    .padding(.trailing, DS.Spacing.lg)
+                HeroShareFooter(snapshot: share, tint: palette.ink)
+                    .padding(.horizontal, DS.Spacing.lg)
                     .padding(.bottom, DS.Spacing.sm)
             }
         }

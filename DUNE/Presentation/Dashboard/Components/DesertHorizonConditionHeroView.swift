@@ -48,10 +48,7 @@ struct DesertHorizonConditionHeroView: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(CardNavigationButtonStyle())
-            HStack {
-                Spacer(minLength: 0)
-                HeroShareButton(snapshot: HeroShareSnapshot.condition(score, recent: recentScores), tint: ink)
-            }
+            HeroShareFooter(snapshot: HeroShareSnapshot.condition(score, recent: recentScores), tint: ink)
         }
         .padding(16)
         .background {

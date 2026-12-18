@@ -1,5 +1,6 @@
 import Testing
 import UIKit
+import SwiftUI
 @testable import DUNE
 
 @Suite("PRShareService")
@@ -40,6 +41,18 @@ struct PRShareServiceTests {
         let visible = PRShareService.renderPoster(data: data, accentColor: .yellow,
             format: .feed, theme: .desertWarm, scheme: .light, showsDate: true)
         #expect(hidden?.pngData() != visible?.pngData())
+    }
+
+    @Test("poster theme changes the PR card itself")
+    func posterCardPaletteChanges() {
+        let data = sampleData()
+        let desert = ImageRenderer(content: PRShareCard(data: data, accentColor: .yellow, showsDate: false,
+            socialStyle: .init(theme: .desertWarm, scheme: .light)))
+        let ocean = ImageRenderer(content: PRShareCard(data: data, accentColor: .yellow, showsDate: false,
+            socialStyle: .init(theme: .oceanCool, scheme: .light)))
+        desert.proposedSize = .init(width: 360, height: 350)
+        ocean.proposedSize = .init(width: 360, height: 350)
+        #expect(desert.uiImage?.pngData() != ocean.uiImage?.pngData())
     }
 
     @Test("renders non-nil image with valid dimensions")

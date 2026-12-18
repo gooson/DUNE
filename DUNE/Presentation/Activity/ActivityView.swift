@@ -697,14 +697,11 @@ struct ActivityView: View {
 
             }
             if let readiness = viewModel.trainingReadiness {
-                HStack {
-                    Spacer(minLength: 0)
-                    HeroShareButton(snapshot: HeroShareSnapshot.readiness(
-                        readiness,
-                        sleepAvailable: viewModel.readinessSleepAvailable,
-                        recoveryAvailable: viewModel.readinessRecoveryAvailable
-                    ), tint: readinessInk)
-                }
+                HeroShareFooter(snapshot: HeroShareSnapshot.readiness(
+                    readiness,
+                    sleepAvailable: viewModel.readinessSleepAvailable,
+                    recoveryAvailable: viewModel.readinessRecoveryAvailable
+                ), tint: readinessInk)
             }
         }
         .padding(20)

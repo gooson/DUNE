@@ -26,6 +26,12 @@ struct WorkoutShareCard: View {
     let data: WorkoutShareData
     let weightUnit: WeightUnit
     var showsDate = true
+    var socialStyle: SocialShareCardStyle? = nil
+
+    private var primaryInk: Color { socialStyle?.ink ?? .white }
+    private var secondaryInk: Color { socialStyle?.ink.opacity(0.70) ?? .white.opacity(0.7) }
+    private var quietInk: Color { socialStyle?.ink.opacity(0.58) ?? .white.opacity(0.5) }
+    private var accentInk: Color { socialStyle?.accent ?? ShareCardPalette.accent }
 
     private var formattedDate: String {
         data.date.formatted(.dateTime.month(.abbreviated).day().year())
@@ -50,7 +56,7 @@ struct WorkoutShareCard: View {
 
             // Divider
             Rectangle()
-                .fill(.white.opacity(0.15))
+                .fill(socialStyle?.ink.opacity(0.18) ?? .white.opacity(0.15))
                 .frame(height: 1)
 
             // Sets summary
@@ -60,7 +66,7 @@ struct WorkoutShareCard: View {
 
             // Divider
             Rectangle()
-                .fill(.white.opacity(0.15))
+                .fill(socialStyle?.ink.opacity(0.18) ?? .white.opacity(0.15))
                 .frame(height: 1)
 
             // Footer stats
@@ -73,11 +79,13 @@ struct WorkoutShareCard: View {
                 .padding(.bottom, 16)
         }
         .frame(width: 360)
-        .background(ShareCardPalette.backgroundGradient)
+        .background {
+            if let socialStyle { socialStyle.background } else { ShareCardPalette.backgroundGradient }
+        }
         .clipShape(RoundedRectangle(cornerRadius: 20))
         .overlay(
             RoundedRectangle(cornerRadius: 20)
-                .stroke(.white.opacity(0.1), lineWidth: 1)
+                .stroke(socialStyle?.ink.opacity(0.16) ?? .white.opacity(0.1), lineWidth: 1)
         )
     }
 
@@ -87,16 +95,16 @@ struct WorkoutShareCard: View {
         HStack(spacing: 12) {
             Image(systemName: data.exerciseIcon)
                 .font(.title2)
-                .foregroundStyle(ShareCardPalette.accent)
+                .foregroundStyle(accentInk)
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(data.exerciseName)
                     .font(.title3.weight(.bold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(primaryInk)
                 if showsDate {
                     Text(formattedDate)
                         .font(.caption)
-                        .foregroundStyle(.white.opacity(0.6))
+                        .foregroundStyle(secondaryInk)
                 }
             }
 
@@ -133,7 +141,7 @@ struct WorkoutShareCard: View {
                     .frame(alignment: .trailing)
             }
             .font(.system(size: 9, weight: .bold))
-            .foregroundStyle(.white.opacity(0.4))
+            .foregroundStyle(quietInk)
 
             ForEach(Array(data.sets.prefix(8).enumerated()), id: \.offset) { index, set in
                 setRow(set, index: index)
@@ -142,7 +150,7 @@ struct WorkoutShareCard: View {
             if data.sets.count > 8 {
                 Text("+\((data.sets.count - 8).formattedWithSeparator) more sets")
                     .font(.caption2)
-                    .foregroundStyle(.white.opacity(0.4))
+                    .foregroundStyle(quietInk)
             }
         }
     }
@@ -151,20 +159,20 @@ struct WorkoutShareCard: View {
         HStack {
             Text("\(set.setNumber)")
                 .frame(width: 30, alignment: .leading)
-                .foregroundStyle(.white.opacity(0.7))
+                .foregroundStyle(secondaryInk)
 
             Text(set.setType.shortLabel)
                 .font(.system(size: 10, weight: .medium))
                 .padding(.horizontal, 6)
                 .padding(.vertical, 2)
                 .background(setTypeColor(set.setType).opacity(0.2), in: Capsule())
-                .foregroundStyle(setTypeColor(set.setType))
+                .foregroundStyle(socialStyle?.ink ?? setTypeColor(set.setType))
                 .frame(width: 50, alignment: .leading)
 
             Spacer()
 
             Text(setDetail(set))
-                .foregroundStyle(.white)
+                .foregroundStyle(primaryInk)
         }
         .font(.system(size: 13, weight: .medium, design: .monospaced))
     }
@@ -192,7 +200,7 @@ struct WorkoutShareCard: View {
     private func setTypeColor(_ type: SetType) -> Color {
         switch type {
         case .warmup: .yellow
-        case .working: ShareCardPalette.accent
+        case .working: accentInk
         case .drop: .cyan
         case .failure: .red
         }
@@ -242,13 +250,13 @@ struct WorkoutShareCard: View {
         VStack(spacing: 4) {
             Image(systemName: icon)
                 .font(.caption2)
-                .foregroundStyle(.white.opacity(0.5))
+                .foregroundStyle(quietInk)
             Text(value)
                 .font(.system(size: 18, weight: .bold, design: .rounded))
-                .foregroundStyle(.white)
+                .foregroundStyle(primaryInk)
             Text(label)
                 .font(.system(size: 10))
-                .foregroundStyle(.white.opacity(0.5))
+                .foregroundStyle(quietInk)
         }
     }
 
@@ -258,10 +266,10 @@ struct WorkoutShareCard: View {
         HStack(spacing: 4) {
             Image(systemName: "heart.fill")
                 .font(.system(size: 8))
-                .foregroundStyle(ShareCardPalette.accent)
+                .foregroundStyle(accentInk)
             Text("DUNE")
                 .font(.system(size: 10, weight: .semibold))
-                .foregroundStyle(.white.opacity(0.3))
+                .foregroundStyle(quietInk)
         }
     }
 }
@@ -280,3 +288,30 @@ private enum ShareCardPalette {
 }
 
 // SetType.shortLabel is defined in ExerciseCategory+View.swift
+
+/// Poster-only palette. Legacy standalone share cards keep their original fixed dark appearance.
+@MainActor
+struct SocialShareCardStyle {
+    let theme: AppTheme
+    let scheme: ColorScheme
+
+    private var edition: ArtistThemeEdition? { ArtistThemeEdition.forTheme(theme) }
+    var ink: Color { edition?.ink(for: scheme) ?? (scheme == .dark ? .white : .black) }
+    var accent: Color { edition?.accent(for: scheme) ?? theme.accentColor }
+    private var surface: Color {
+        edition?.surface(for: scheme) ?? (scheme == .dark ? Color(red: 0.11, green: 0.12, blue: 0.14)
+                                                       : Color(red: 0.96, green: 0.95, blue: 0.92))
+    }
+    var background: some View {
+        ZStack(alignment: .topTrailing) {
+            surface
+            Circle()
+                .fill(accent.opacity(scheme == .dark ? 0.16 : 0.10))
+                .frame(width: 205, height: 205)
+                .offset(x: 75, y: -95)
+            LinearGradient(colors: [.clear, accent.opacity(0.07)],
+                           startPoint: .topLeading, endPoint: .bottomTrailing)
+        }
+        .clipped()
+    }
+}

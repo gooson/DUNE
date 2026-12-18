@@ -1,5 +1,6 @@
 import Foundation
 import UIKit
+import SwiftUI
 import Testing
 @testable import DUNE
 
@@ -27,6 +28,18 @@ struct WorkoutShareServiceTests {
         let visible = WorkoutShareService.renderPoster(data: data, weightUnit: .kg,
             format: .feed, theme: .desertWarm, scheme: .light, showsDate: true)
         #expect(hidden?.pngData() != visible?.pngData())
+    }
+
+    @Test("poster theme changes the workout card itself")
+    func posterCardPaletteChanges() {
+        let data = WorkoutShareService.buildShareData(from: makeInput())
+        let light = ImageRenderer(content: WorkoutShareCard(data: data, weightUnit: .kg, showsDate: false,
+            socialStyle: .init(theme: .desertWarm, scheme: .light)))
+        let dark = ImageRenderer(content: WorkoutShareCard(data: data, weightUnit: .kg, showsDate: false,
+            socialStyle: .init(theme: .desertWarm, scheme: .dark)))
+        light.proposedSize = .init(width: 360, height: 400)
+        dark.proposedSize = .init(width: 360, height: 400)
+        #expect(light.uiImage?.pngData() != dark.uiImage?.pngData())
     }
 
     // MARK: - buildShareData

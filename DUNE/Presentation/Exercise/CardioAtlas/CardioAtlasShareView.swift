@@ -85,9 +85,7 @@ struct CardioAtlasShareView: View {
 
                     Group {
                         if let shareImage, readyRenderKey == renderKey {
-                            Image(uiImage: shareImage)
-                                .resizable()
-                                .scaledToFit()
+                            SharePosterImage(image: shareImage, title: session.activityType.displayName)
                         } else {
                             CardioAtlasShareCard(
                                 session: session,
@@ -146,7 +144,7 @@ struct CardioAtlasShareView: View {
                 }
                 if let shareImage, readyRenderKey == renderKey {
                     ShareLink(
-                        item: Image(uiImage: shareImage),
+                        item: EditionPNG(image: shareImage),
                         preview: SharePreview(session.activityType.displayName, image: Image(uiImage: shareImage))
                     ) {
                         Label("Share Image", systemImage: "square.and.arrow.up")

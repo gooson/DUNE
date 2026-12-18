@@ -24,14 +24,28 @@ enum SpecializedSharePoster {
             canvas.fill(CGRect(x: 0, y: 0, width: size.width, height: 12))
             let horizontalInset: CGFloat = 84
             let verticalInset: CGFloat = format == .feed ? 145 : 265
+            let qrCode = UIImage(named: "HeroShareStoreQR")
+            let footerHeight: CGFloat = qrCode == nil ? 0 : 116
             let available = CGSize(width: size.width - horizontalInset * 2,
-                                   height: size.height - verticalInset * 2)
+                                   height: size.height - verticalInset * 2 - footerHeight)
             let scale = min(available.width / card.size.width, available.height / card.size.height)
             let imageSize = CGSize(width: card.size.width * scale, height: card.size.height * scale)
             let rect = CGRect(x: (size.width - imageSize.width) / 2,
-                              y: (size.height - imageSize.height) / 2,
+                              y: verticalInset + (available.height - imageSize.height) / 2,
                               width: imageSize.width, height: imageSize.height)
             card.draw(in: rect)
+            if let qrCode {
+                let footerY = size.height - verticalInset - 100
+                let ink = edition.map { UIColor($0.ink(for: scheme)) }
+                    ?? (scheme == .dark ? UIColor.white : UIColor.black)
+                let label = NSAttributedString(string: String(localized: "DUNE on the App Store"), attributes: [
+                    .font: UIFont.systemFont(ofSize: 31, weight: .semibold),
+                    .foregroundColor: ink,
+                ])
+                label.draw(at: CGPoint(x: horizontalInset, y: footerY + 30))
+                canvas.interpolationQuality = .none
+                qrCode.draw(in: CGRect(x: size.width - horizontalInset - 100, y: footerY, width: 100, height: 100))
+            }
         }
     }
 }

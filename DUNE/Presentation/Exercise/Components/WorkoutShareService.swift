@@ -38,7 +38,8 @@ enum WorkoutShareService {
     static func renderPoster(data: WorkoutShareData, weightUnit: WeightUnit,
                              format: HeroShareFormat, theme: AppTheme,
                              scheme: ColorScheme, showsDate: Bool) -> UIImage? {
-        let card = WorkoutShareCard(data: data, weightUnit: weightUnit, showsDate: showsDate)
+        let card = WorkoutShareCard(data: data, weightUnit: weightUnit, showsDate: showsDate,
+                                    socialStyle: .init(theme: theme, scheme: scheme))
             .frame(width: renderWidth)
             .fixedSize(horizontal: false, vertical: true)
         let measured = UIHostingController(rootView: card).sizeThatFits(

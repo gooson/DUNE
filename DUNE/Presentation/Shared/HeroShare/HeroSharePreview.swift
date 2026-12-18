@@ -53,6 +53,19 @@ struct SharePosterImage: View {
     }
 }
 
+struct HeroShareFooter: View {
+    let snapshot: HeroShareSnapshot
+    var tint: Color = .primary
+
+    var body: some View {
+        VStack(alignment: .trailing, spacing: DS.Spacing.xs) {
+            Rectangle().fill(tint.opacity(0.16)).frame(height: 1)
+            HeroShareButton(snapshot: snapshot, tint: tint)
+        }
+        .frame(maxWidth: .infinity, alignment: .trailing)
+    }
+}
+
 struct HeroShareButton: View {
     let snapshot: HeroShareSnapshot
     var tint: Color = .primary
@@ -215,6 +228,31 @@ struct HeroSharePreview: View {
         if snapshot.isExample { details.append(String(localized: "Example Estimate")) }
         if let status = snapshot.status { details.append(status) }
         if snapshot.isPartial { details.append(String(localized: "Partial records")) }
+        if let note = snapshot.footerNote { details.append(note) }
+        switch snapshot.evidence {
+        case .facts(let facts):
+            details += facts.prefix(4).map { "\($0.title), \($0.value)" }
+        case .components(let components):
+            details += components.map { String(localized: $0.title) }
+        case .timeline(let events):
+            for event in events.prefix(6) {
+                var eventDetails = [event.title]
+                if let status = event.status { eventDetails.append(status) }
+                if request.showsEventTimes, let time = event.time {
+                    eventDetails.append(time.formatted(.dateTime.hour().minute().locale(request.locale)))
+                }
+                details.append(eventDetails.joined(separator: ", "))
+            }
+        case .bars(let minutes):
+            details.append(String(localized: "Sleep History (hours)"))
+            details += minutes.map { minutes in
+                minutes.map { Double($0).hoursMinutesFormatted } ?? String(localized: "No data")
+            }
+        case .range(let lower, let upper, _, _):
+            details.append(String(localized: "Suggested range") + " " + lower.formatted() + "–" + upper.formatted())
+        case .trend, .habits, .meter, .none:
+            break
+        }
         if request.showsEventTimes { details.append(String(localized: "Show event times")) }
         if request.showsDate {
             details.append(snapshot.date.formatted(.dateTime.year().month(.abbreviated).day().locale(request.locale)))

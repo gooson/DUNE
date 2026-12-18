@@ -39,7 +39,8 @@ enum PRShareService {
     static func renderPoster(data: PRShareData, accentColor: Color,
                              format: HeroShareFormat, theme: AppTheme,
                              scheme: ColorScheme, showsDate: Bool) -> UIImage? {
-        let card = PRShareCard(data: data, accentColor: accentColor, showsDate: showsDate)
+        let card = PRShareCard(data: data, accentColor: accentColor, showsDate: showsDate,
+                               socialStyle: .init(theme: theme, scheme: scheme))
             .frame(width: renderWidth)
             .fixedSize(horizontal: false, vertical: true)
         let measured = UIHostingController(rootView: card).sizeThatFits(

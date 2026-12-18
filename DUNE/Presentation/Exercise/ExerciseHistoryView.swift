@@ -71,8 +71,8 @@ struct ExerciseHistoryView: View {
             if let shareData {
                 ShareImageSheet(source: .workout(shareData, weightUnit),
                                 title: "\(exerciseName) Workout")
+                    .presentationDetents([.large])
             }
-                .presentationDetents(dynamicTypeSize.isAccessibilitySize ? [.large] : [.medium])
         }
         .confirmDeleteRecord($recordToDelete, context: modelContext)
         .background {

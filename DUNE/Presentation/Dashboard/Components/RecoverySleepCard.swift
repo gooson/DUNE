@@ -22,10 +22,7 @@ struct RecoverySleepCard: View {
                     insightRows
                     if let share = HeroShareSnapshot.recovery(sleepMetric: sleepMetric, deficit: sleepDeficit,
                                                                day: day ?? sleepMetric?.date ?? deficitDate) {
-                        HStack {
-                            Spacer(minLength: 0)
-                            HeroShareButton(snapshot: share)
-                        }
+                        HeroShareFooter(snapshot: share)
                     }
                 }
             }

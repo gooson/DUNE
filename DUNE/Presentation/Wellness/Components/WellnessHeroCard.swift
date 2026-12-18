@@ -26,10 +26,7 @@ struct WellnessHeroCard: View {
                     scoreLink(score)
                     evidence(score)
                 }
-                HStack {
-                    Spacer(minLength: 0)
-                    HeroShareButton(snapshot: .wellness(score), tint: ink)
-                }
+                HeroShareFooter(snapshot: .wellness(score), tint: ink)
             } else {
                 Text(verbatim: "WELLNESS")
                     .font(.caption.weight(.semibold))

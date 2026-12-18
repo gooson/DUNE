@@ -205,6 +205,7 @@ final class HeroShareUITests: SeededUITestBaseCase {
         pr.auditTap()
         XCTAssertTrue(element("share-image-sheet").waitForExistence(timeout: 10))
         XCTAssertTrue(element("share-image-preview").waitForExistence(timeout: 10))
+        XCTAssertEqual(app.switches["share-image-date"].firstMatch.value as? String, "0")
         capture("share-personal-record-preview")
 
         // Relaunch to keep the second seeded route independent of the PR sheet state.
@@ -232,6 +233,7 @@ final class HeroShareUITests: SeededUITestBaseCase {
         workoutShare.auditTap()
         XCTAssertTrue(element("share-image-sheet").waitForExistence(timeout: 10))
         XCTAssertTrue(element("share-image-preview").waitForExistence(timeout: 10))
+        XCTAssertEqual(app.switches["share-image-date"].firstMatch.value as? String, "0")
         capture("share-workout-history-preview")
     }
 
@@ -253,6 +255,7 @@ final class HeroShareUITests: SeededUITestBaseCase {
         app.buttons["cardio-atlas-share"].firstMatch.auditTap()
         XCTAssertTrue(element("cardio-atlas-share-screen").waitForExistence(timeout: 10))
         XCTAssertTrue(element("cardio-atlas-share-preview").waitForExistence(timeout: 10))
+        XCTAssertTrue(element("cardio-atlas-share-action").waitForExistence(timeout: 15))
         capture("share-cardio-atlas-preview")
     }
 

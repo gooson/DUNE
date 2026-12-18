@@ -163,10 +163,7 @@ private struct TodayTimelinePreview<Between: View>: View {
                 .accessibilityIdentifier("today-timeline-open")
                 if health.status == .loaded,
                    let share = HeroShareSnapshot.todayTimeline(timeline, day: interval.start, isPartial: partial) {
-                    HStack {
-                        Spacer(minLength: 0)
-                        HeroShareButton(snapshot: share)
-                    }
+                    HeroShareFooter(snapshot: share)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)

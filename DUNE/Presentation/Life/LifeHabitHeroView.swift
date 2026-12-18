@@ -60,10 +60,7 @@ struct LifeHabitHeroView: View {
                 }
             }
             if let snapshot = HeroShareSnapshot.habits(completed: completed, total: total, day: day) {
-                HStack {
-                    Spacer(minLength: 0)
-                    HeroShareButton(snapshot: snapshot, tint: ink)
-                }
+                HeroShareFooter(snapshot: snapshot, tint: ink)
             }
         }
         .padding(.bottom, theme == .oceanCool && edition == nil ? 36 : 0)

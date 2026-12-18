@@ -44,10 +44,7 @@ struct TodayHistoryView: View {
                                 .buttonStyle(.plain)
                                 .accessibilityIdentifier("today-date-condition")
                                 let snapshot = HeroShareSnapshot.condition(score)
-                                HStack {
-                                    Spacer(minLength: 0)
-                                    HeroShareButton(snapshot: snapshot)
-                                }
+                                HeroShareFooter(snapshot: snapshot)
                             }
                         } else {
                             LabeledContent("Condition") { missing(history.scoresUnavailable) }
