@@ -1,6 +1,15 @@
 import Foundation
 import Testing
+import UserNotifications
 @testable import DUNE
+
+private actor CelebrationSubmissionProbe {
+    private(set) var identifiers: [String] = []
+    func submit(_ request: UNNotificationRequest) throws {
+        identifiers.append(request.identifier)
+        if identifiers.count == 1 { throw CocoaError(.fileWriteUnknown) }
+    }
+}
 
 @Suite("CelebrationSnapshot")
 struct CelebrationSnapshotTests {
@@ -85,5 +94,20 @@ struct CelebrationSnapshotTests {
         #expect(store.unreadCount() == 1)
         _ = manager.openLocally(itemID: item.id)
         #expect(store.unreadCount() == 0)
+    }
+
+    @Test("Transient notification submission retries the same ID without duplicating inbox history")
+    func submissionRetry() async throws {
+        let defaults = try #require(UserDefaults(suiteName: "CelebrationRetryTests.\(UUID().uuidString)"))
+        let inbox = NotificationInboxManager(store: NotificationInboxStore(defaults: defaults), badgeUpdater: { _ in })
+        let probe = CelebrationSubmissionProbe()
+        let service = NotificationServiceImpl(inboxManager: inbox, authorizationCheck: { true },
+                                              submit: { try await probe.submit($0) })
+        await service.send(.init(type: .stepGoal, title: "Goal", body: "Steps", severity: .celebration,
+                                 celebration: snapshot()))
+        let identifiers = await probe.identifiers
+        #expect(identifiers.count == 2)
+        #expect(Set(identifiers).count == 1)
+        #expect(inbox.items().count == 1)
     }
 }

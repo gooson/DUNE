@@ -24,6 +24,17 @@ struct WatchCelebrationTests {
         #expect(WatchCelebrationCategory.snapshot(from: content) == nil)
     }
 
+    @Test func foregroundCelebrationShowsBannerAndPreservesOtherBehavior() {
+        let content = UNMutableNotificationContent()
+        content.categoryIdentifier = "stepGoal"
+        content.userInfo = [CelebrationSnapshot.userInfoKey: snapshot().encoded()!.base64EncodedString()]
+        #expect(WatchPlanNotificationDelegate.foregroundOptions(for: content) == [.banner, .sound])
+        content.userInfo = [:]
+        #expect(WatchPlanNotificationDelegate.foregroundOptions(for: content).isEmpty)
+        content.userInfo = ["workoutPlanAdjustmentID": UUID().uuidString]
+        #expect(WatchPlanNotificationDelegate.foregroundOptions(for: content) == [.banner, .sound])
+    }
+
     @MainActor @Test func queueConsumesOnlyOnce() {
         let queue = WatchCelebrationNavigation()
         queue.enqueue(snapshot())

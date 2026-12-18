@@ -77,11 +77,24 @@ final class NotificationServiceImpl: NotificationService, @unchecked Sendable {
         )
 
         do {
-            if let submit { try await submit(request) }
-            else { try await center.add(request) }
+            try await submitRequest(request)
             AppLogger.notification.info("[NotificationService] Sent: \(insight.type.rawValue, privacy: .public) — \(insight.title, privacy: .private)")
         } catch {
             AppLogger.notification.error("[NotificationService] Send failed: \(error.localizedDescription)")
+            guard insight.celebration != nil, await isAuthorized() else { return }
+            // Retry the same request ID and inbox item once; re-evaluating a claimed
+            // goal could otherwise create a second history entry or duplicate alert.
+            do {
+                try await submitRequest(request)
+                AppLogger.notification.info("[NotificationService] Celebration submission recovered")
+            } catch {
+                AppLogger.notification.error("[NotificationService] Celebration retry failed: \(error.localizedDescription, privacy: .private)")
+            }
         }
+    }
+
+    private func submitRequest(_ request: UNNotificationRequest) async throws {
+        if let submit { try await submit(request) }
+        else { try await center.add(request) }
     }
 }

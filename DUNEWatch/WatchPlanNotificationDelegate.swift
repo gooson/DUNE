@@ -21,7 +21,14 @@ final class WatchPlanNotificationDelegate: NSObject, UNUserNotificationCenterDel
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
                                 withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
-        // Other notifications keep their existing default foreground presentation.
-        completionHandler(notification.request.content.userInfo["workoutPlanAdjustmentID"] == nil ? [] : [.banner, .sound])
+        completionHandler(Self.foregroundOptions(for: notification.request.content))
+    }
+
+    static func foregroundOptions(for content: UNNotificationContent) -> UNNotificationPresentationOptions {
+        // The user controls whether to open the alert; routing itself waits until the workout is idle.
+        if content.userInfo["workoutPlanAdjustmentID"] != nil || WatchCelebrationCategory.snapshot(from: content) != nil {
+            return [.banner, .sound]
+        }
+        return []
     }
 }
