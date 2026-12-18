@@ -1,0 +1,392 @@
+{
+  "version": "1.2.0",
+  "build": "1",
+  "runtime": "iOS and iPadOS 27.3",
+  "baseRevision": "d4506d5a501eb5adf01e49cae49ec5624125ac17",
+  "sourceWorktreeDirty": true,
+  "releaseCatalogSHA256": "114983d8478bd23fc74390499c0447b19e8d8b2d592c55c2e545b82c57e78dd0",
+  "captures": [
+    {
+      "file": "phone-T11.png",
+      "device": "iPhone 17",
+      "screen": "T11",
+      "title": "알림함의 1.2.0 새 소식",
+      "language": "ko",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "629444c8194a3106c7e161253360d1bbc6d419b0f4ee55c7a1482609ec04343c",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_04-24-37-+0900.xcresult",
+        "attachment": "screen-0-1206x2622-T11 current release in News_0_450A82FC-D57B-4C94-9034-E4571E11FCEA.png",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "deviceID": "09DD64E5-B356-4587-AA6C-53AC96CEAF2E"
+      }
+    },
+    {
+      "file": "phone-S05.png",
+      "device": "iPhone 17",
+      "screen": "S05",
+      "title": "1.2.0 목록과 대표 카드",
+      "language": "ko",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "250ce2a5347b1c8f099b47428e31b90e544e380de055d1d1d618a8dc7e2807b7",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_04-24-37-+0900.xcresult",
+        "attachment": "screen-0-1206x2622-S05 public release_0_99A96BF8-CD55-4D1A-AF2C-4512F4EBC344.png",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "deviceID": "09DD64E5-B356-4587-AA6C-53AC96CEAF2E"
+      }
+    },
+    {
+      "file": "phone-S06.png",
+      "device": "iPhone 17",
+      "screen": "S06",
+      "title": "오늘 인사이트 상세",
+      "language": "ko",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "cb029c0d9bfe25a0446139c867e32b42110b79b5b8485ed3c45354e0269c02fe",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_04-24-37-+0900.xcresult",
+        "attachment": "screen-0-1206x2622-S06 public release feature_0_12FF10F6-2844-4CAD-8881-4FB7D98AAFB0.png",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "deviceID": "09DD64E5-B356-4587-AA6C-53AC96CEAF2E"
+      }
+    },
+    {
+      "file": "phone-S05-max.png",
+      "device": "iPhone 17",
+      "screen": "S05",
+      "title": "최대 글씨의 1.2.0 목록",
+      "language": "en",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "260798c4f0d1bba67fcaf49af103d6eb4c8a451960abf16c4e8096d185d0def3",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_04-24-37-+0900.xcresult",
+        "attachment": "screen-0-1206x2622-S05 MAX version header_0_4E285C26-53FF-4B89-9ADD-B9CF496DC3BA.png",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListAndDetailAtMaximumAccessibilitySize()",
+        "deviceID": "09DD64E5-B356-4587-AA6C-53AC96CEAF2E"
+      }
+    },
+    {
+      "file": "phone-S06-max.png",
+      "device": "iPhone 17",
+      "screen": "S06",
+      "title": "최대 글씨의 오늘 인사이트 요약",
+      "language": "en",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "122a217890ae48d4426465cc2e158147f909d23a08b99df5e7a987d8c5ff73be",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_04-24-37-+0900.xcresult",
+        "attachment": "screen-0-1206x2622-S06 MAX readable summary_0_1E780D42-C0A7-403E-A171-03D1A73C04E6.png",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListAndDetailAtMaximumAccessibilitySize()",
+        "deviceID": "09DD64E5-B356-4587-AA6C-53AC96CEAF2E"
+      }
+    },
+    {
+      "file": "ipad-T11.png",
+      "device": "iPad Pro 13형 (M5)",
+      "screen": "T11",
+      "title": "알림함의 1.2.0 새 소식",
+      "language": "ko",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "bc7b18f6d11825c7062c5644073bdf50e23c6395bc9ba25bb888eceb9f6d87f8",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_04-28-59-+0900.xcresult",
+        "attachment": "screen-0-2064x2752-T11 current release in News_0_8950BB5D-70C3-481F-A73E-708936A0D76E.png",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "deviceID": "AE432433-CC6F-4B42-8B80-692AFD46E139"
+      }
+    },
+    {
+      "file": "ipad-S05.png",
+      "device": "iPad Pro 13형 (M5)",
+      "screen": "S05",
+      "title": "1.2.0 목록과 대표 카드",
+      "language": "ko",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "44ecaa8c9dbb4926ec57a271b4fb5ddb14da711d0dd753286bf06b810bbad180",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_04-28-59-+0900.xcresult",
+        "attachment": "screen-0-2064x2752-S05 public release_0_581E9D6A-A716-4BD9-8D46-604961122C55.png",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "deviceID": "AE432433-CC6F-4B42-8B80-692AFD46E139"
+      }
+    },
+    {
+      "file": "ipad-S06.png",
+      "device": "iPad Pro 13형 (M5)",
+      "screen": "S06",
+      "title": "오늘 인사이트 상세",
+      "language": "ko",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "fe5ad814b27a8f0e0d3b2ab86c2dde0e9e178f9057a2c18b9b7a46afa855c9b5",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_04-28-59-+0900.xcresult",
+        "attachment": "screen-0-2064x2752-S06 public release feature_0_1B32FC32-C44D-4B64-8AD2-BA1BF6379DCB.png",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "deviceID": "AE432433-CC6F-4B42-8B80-692AFD46E139"
+      }
+    },
+    {
+      "file": "ipad-S05-max.png",
+      "device": "iPad Pro 13형 (M5)",
+      "screen": "S05",
+      "title": "최대 글씨의 1.2.0 목록",
+      "language": "en",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "55a7fa25460e5ad73dcc2d6dfbc7615a38cac7fe863bdf188e4122abb27f8c6c",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_04-28-59-+0900.xcresult",
+        "attachment": "screen-0-2064x2752-S05 MAX version header_0_F0766686-5199-4092-A3B1-1BA7EB5901C7.png",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListAndDetailAtMaximumAccessibilitySize()",
+        "deviceID": "AE432433-CC6F-4B42-8B80-692AFD46E139"
+      }
+    },
+    {
+      "file": "ipad-S06-max.png",
+      "device": "iPad Pro 13형 (M5)",
+      "screen": "S06",
+      "title": "최대 글씨의 오늘 인사이트 요약",
+      "language": "en",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "d43759c77f74156cd292305028a9b76d838baf61360a42ef7d43aa471fb86aec",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_04-28-59-+0900.xcresult",
+        "attachment": "screen-0-2064x2752-S06 MAX readable summary_0_EEACF313-1083-4716-A58A-1FDA2A6EC952.png",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListAndDetailAtMaximumAccessibilitySize()",
+        "deviceID": "AE432433-CC6F-4B42-8B80-692AFD46E139"
+      }
+    },
+    {
+      "file": "duo-close-T11.png",
+      "device": "Duo 접힘",
+      "screen": "T11",
+      "title": "알림함의 1.2.0 새 소식",
+      "language": "ko",
+      "width": 1398,
+      "height": 2034,
+      "sha256": "f49fcc21bc9245af1d21463ba86d1d8e3ba9b0907ebbc1ea9fdb17584fd8fe27",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_04-31-57-+0900.xcresult",
+        "checkpoint": "T11 current release in News",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "deviceID": "5EE4386F-4015-4DA5-998C-3E7E20E92879",
+        "activeDisplay": "LCD",
+        "displayBoundsBefore": [
+          [
+            0,
+            0
+          ],
+          [
+            1398,
+            2034
+          ]
+        ],
+        "displayBoundsAfter": [
+          [
+            0,
+            0
+          ],
+          [
+            1398,
+            2034
+          ]
+        ]
+      }
+    },
+    {
+      "file": "duo-close-S05.png",
+      "device": "Duo 접힘",
+      "screen": "S05",
+      "title": "1.2.0 목록과 대표 카드",
+      "language": "ko",
+      "width": 1398,
+      "height": 2034,
+      "sha256": "dd2945ac60983c3d0bd9d8ce6f7fe140f712c9317c619f64b2f949616e5effdd",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_04-31-57-+0900.xcresult",
+        "checkpoint": "S05 public release",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "deviceID": "5EE4386F-4015-4DA5-998C-3E7E20E92879",
+        "activeDisplay": "LCD",
+        "displayBoundsBefore": [
+          [
+            0,
+            0
+          ],
+          [
+            1398,
+            2034
+          ]
+        ],
+        "displayBoundsAfter": [
+          [
+            0,
+            0
+          ],
+          [
+            1398,
+            2034
+          ]
+        ]
+      }
+    },
+    {
+      "file": "duo-close-S06.png",
+      "device": "Duo 접힘",
+      "screen": "S06",
+      "title": "오늘 인사이트 상세",
+      "language": "ko",
+      "width": 1398,
+      "height": 2034,
+      "sha256": "38e4e9893837cab0b67d4e05f1273df3e19dbca19c53d4f81c11855f93591400",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_04-31-57-+0900.xcresult",
+        "checkpoint": "S06 public release feature",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "deviceID": "5EE4386F-4015-4DA5-998C-3E7E20E92879",
+        "activeDisplay": "LCD",
+        "displayBoundsBefore": [
+          [
+            0,
+            0
+          ],
+          [
+            1398,
+            2034
+          ]
+        ],
+        "displayBoundsAfter": [
+          [
+            0,
+            0
+          ],
+          [
+            1398,
+            2034
+          ]
+        ]
+      }
+    },
+    {
+      "file": "duo-open-T11.png",
+      "device": "Duo 펼침",
+      "screen": "T11",
+      "title": "알림함의 1.2.0 새 소식",
+      "language": "ko",
+      "width": 2853,
+      "height": 2007,
+      "sha256": "90cd7871c3af19f24fb06cc002d7edfbf81f85fcb2bf54df478fd706cd341f98",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_04-33-31-+0900.xcresult",
+        "checkpoint": "T11 current release in News",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "deviceID": "5EE4386F-4015-4DA5-998C-3E7E20E92879",
+        "activeDisplay": "LCD-1",
+        "displayBoundsBefore": [
+          [
+            0,
+            0
+          ],
+          [
+            2007,
+            2853
+          ]
+        ],
+        "displayBoundsAfter": [
+          [
+            0,
+            0
+          ],
+          [
+            2007,
+            2853
+          ]
+        ]
+      }
+    },
+    {
+      "file": "duo-open-S05.png",
+      "device": "Duo 펼침",
+      "screen": "S05",
+      "title": "1.2.0 목록과 대표 카드",
+      "language": "ko",
+      "width": 2853,
+      "height": 2007,
+      "sha256": "36b6019fcf98f78653512b5d578878e53fcf98c0ba3332d2f63049904a336961",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_04-33-31-+0900.xcresult",
+        "checkpoint": "S05 public release",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "deviceID": "5EE4386F-4015-4DA5-998C-3E7E20E92879",
+        "activeDisplay": "LCD-1",
+        "displayBoundsBefore": [
+          [
+            0,
+            0
+          ],
+          [
+            2007,
+            2853
+          ]
+        ],
+        "displayBoundsAfter": [
+          [
+            0,
+            0
+          ],
+          [
+            2007,
+            2853
+          ]
+        ]
+      }
+    },
+    {
+      "file": "duo-open-S06.png",
+      "device": "Duo 펼침",
+      "screen": "S06",
+      "title": "오늘 인사이트 상세",
+      "language": "ko",
+      "width": 2853,
+      "height": 2007,
+      "sha256": "6d9d628c9deefd1510731d382032bd332536966b2996de4591d96b6ddb60c8f2",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_04-33-31-+0900.xcresult",
+        "checkpoint": "S06 public release feature",
+        "test": "DashboardSmokeTests/testNavigateToWhatsNew()",
+        "deviceID": "5EE4386F-4015-4DA5-998C-3E7E20E92879",
+        "activeDisplay": "LCD-1",
+        "displayBoundsBefore": [
+          [
+            0,
+            0
+          ],
+          [
+            2007,
+            2853
+          ]
+        ],
+        "displayBoundsAfter": [
+          [
+            0,
+            0
+          ],
+          [
+            2007,
+            2853
+          ]
+        ]
+      }
+    }
+  ]
+}
