@@ -1,0 +1,169 @@
+{
+  "version": "1.2.0",
+  "sourceRevision": "857a6bbd21dd7aef49c689b9cd5147ff3b4511fc",
+  "baseRevision": "fb39647ea3571996352d28b851a81019653dc6c0",
+  "captures": [
+    {
+      "file": "iphone-T11.png",
+      "screen": "T11",
+      "state": "알림함의 1.2.0 새 소식",
+      "device": "iPhone 17",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "e4d4f355a1d888791e28d28a7f7b339e879b193afef55dad740f602b3840cb52",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.19_02-09-48-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+        "checkpoint": "T11 current release in News",
+        "attachment": "screen-0-1206x2622-T11 current release in News_0_EFBE8AF3-BE54-44C4-B1BC-63E3E616BD53.png",
+        "deviceId": "DA97E9E6-54AB-49C5-BD91-0E1DEB4AC3F3"
+      }
+    },
+    {
+      "file": "iphone-S05-count.png",
+      "screen": "S05",
+      "state": "현재 버전 17개 공지",
+      "device": "iPhone 17",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "68f353501388d603fc39a50a3e9b2937c757fa0c545700ed439c433f49dbf30a",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.19_02-09-48-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testLatestReleaseAnnouncements()",
+        "checkpoint": "S05 Latest release count",
+        "attachment": "screen-0-1206x2622-S05 Latest release count_0_6444ACEE-C1A9-4AC7-B993-A58FA2C4F9AB.png",
+        "deviceId": "DA97E9E6-54AB-49C5-BD91-0E1DEB4AC3F3"
+      }
+    },
+    {
+      "file": "iphone-S05-health.png",
+      "screen": "S05",
+      "state": "건강 추세 공지 카드",
+      "device": "iPhone 17",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "b48605956575fa98acf7837b49f62f5ff025771cd40fa6048a46d29d9f44f63d",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.19_02-09-48-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testLatestReleaseAnnouncements()",
+        "checkpoint": "S05 Latest healthTrendChanges",
+        "attachment": "screen-0-1206x2622-S05 Latest healthTrendChanges_0_8940B84D-7662-4950-B428-FE7416C8A964.png",
+        "deviceId": "DA97E9E6-54AB-49C5-BD91-0E1DEB4AC3F3"
+      }
+    },
+    {
+      "file": "iphone-S06-health.png",
+      "screen": "S06",
+      "state": "건강 지표 변화 상세",
+      "device": "iPhone 17",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "71ab602fc5eb12128c45eeaf134bc412ed6cf768e83742f537ee715d08e5e422",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.19_02-09-48-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testLatestReleaseAnnouncements()",
+        "checkpoint": "S06 Latest healthTrendChanges",
+        "attachment": "screen-0-1206x2622-S06 Latest healthTrendChanges_0_2B53A9DD-DD96-4C5D-870B-103036497B96.png",
+        "deviceId": "DA97E9E6-54AB-49C5-BD91-0E1DEB4AC3F3"
+      }
+    },
+    {
+      "file": "iphone-S05-watch.png",
+      "screen": "S05",
+      "state": "Watch 성취 공지 카드",
+      "device": "iPhone 17",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "f7e38153f3880d1c874b80cc957d5274453fef6719fee30be87a2a40a83fa488",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.19_02-09-48-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testLatestReleaseAnnouncements()",
+        "checkpoint": "S05 Latest watchCelebrationNotifications",
+        "attachment": "screen-0-1206x2622-S05 Latest watchCelebrationNotifications_0_0C3A3A7B-CFC1-47A0-82C9-084D20021F6F.png",
+        "deviceId": "DA97E9E6-54AB-49C5-BD91-0E1DEB4AC3F3"
+      }
+    },
+    {
+      "file": "iphone-S06-watch.png",
+      "screen": "S06",
+      "state": "Watch 성취 상세",
+      "device": "iPhone 17",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "4205fbc1a9af5a2a46bfc022b49e640fac5c2c68bbb428bad359d03d168fc2d6",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.19_02-09-48-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testLatestReleaseAnnouncements()",
+        "checkpoint": "S06 Latest watchCelebrationNotifications",
+        "attachment": "screen-0-1206x2622-S06 Latest watchCelebrationNotifications_0_1A69EF2E-520A-4A4A-B4A7-1E73F2C4FDBA.png",
+        "deviceId": "DA97E9E6-54AB-49C5-BD91-0E1DEB4AC3F3"
+      }
+    },
+    {
+      "file": "iphone-S05-share.png",
+      "screen": "S05",
+      "state": "통합 이미지 공유 공지 카드",
+      "device": "iPhone 17",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "63a9fb8bf004cc0d54a069e4a3564a7cbb5e73c280293157dce00ddf01205f2d",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.19_02-09-48-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testLatestReleaseAnnouncements()",
+        "checkpoint": "S05 Latest summaryCardSharing",
+        "attachment": "screen-0-1206x2622-S05 Latest summaryCardSharing_0_9215C381-E992-4901-9916-5D5CD8CBB6D0.png",
+        "deviceId": "DA97E9E6-54AB-49C5-BD91-0E1DEB4AC3F3"
+      }
+    },
+    {
+      "file": "iphone-S06-share.png",
+      "screen": "S06",
+      "state": "통합 이미지 공유 상세",
+      "device": "iPhone 17",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "e6b1120a77f23b9394a3e1244a7e7976aeedfff661b941c3da34a64fb99a9c12",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.19_02-09-48-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testLatestReleaseAnnouncements()",
+        "checkpoint": "S06 Latest summaryCardSharing",
+        "attachment": "screen-0-1206x2622-S06 Latest summaryCardSharing_0_56066082-13B2-43B4-A3BE-F8AA208217CB.png",
+        "deviceId": "DA97E9E6-54AB-49C5-BD91-0E1DEB4AC3F3"
+      }
+    },
+    {
+      "file": "iphone-S10.png",
+      "screen": "S10",
+      "state": "이전 버전 1.1.0 · 1.0.0",
+      "device": "iPhone 17",
+      "runtime": "iOS 27.3",
+      "language": "en",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "094306d5607220593559682c5cc0238349cf2dc99a68b109aaf14874e6b26489",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.19_02-09-48-+0900.xcresult",
+        "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+        "checkpoint": "S10 Release history",
+        "attachment": "screen-0-1206x2622-S10 Release history_0_F82ED6CB-195A-4DBE-BBC7-103485F87722.png",
+        "deviceId": "DA97E9E6-54AB-49C5-BD91-0E1DEB4AC3F3"
+      }
+    }
+  ]
+}

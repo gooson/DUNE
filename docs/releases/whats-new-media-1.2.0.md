@@ -97,3 +97,10 @@ PR #1187 당시 1.2.0의 현재 공지는 12개였으며, 이전 버전 화면�
 - 앱 아이콘은 지원하는 시스템에서 변경할 수 있고 시작 화면 색은 선택 테마를 따른다. 공유는 기록이 존재하는 지원 카드에서 열리며 선택한 공개 항목을 이미지 미리보기에서 확인한다.
 
 [최신 원격 변경 범위](https://github.com/gooson/DUNE/compare/4d4dd14a5...fb39647ea) · [건강 추세 실제 화면](../design/phone-design-map/actual/health-trend-alerts-2026-12-18/index.html) · [통합 공유 실제 화면](../design/phone-design-map/actual/unified-share-2026-12-18/index.html)
+
+### 최신 공지 검증
+
+- `WhatsNewManagerTests` 12개가 통과했다. 현재·이전 공지의 전체 54개 ID, 17개 현재 공지의 순서, 1.0.1 이력 통합, 번들 사진과 영상 로드 및 이전 버전 조회를 확인했다.
+- iPhone 17 iOS 27.3에서 `testLatestReleaseAnnouncements`와 `testReleaseHistorySeparatesVersions`가 통과했다. 17개 수, 건강 추세·Watch 성취·통합 공유의 실제 사진과 상세 버전, 이전 1.1.0·1.0.0 공지의 펼침 및 복귀를 확인했다.
+- 카탈로그 번역 및 수동 관리 포맷, 기존 세 버전 JSON의 바이트 일치, 13개 HEIC의 원본 해상도, 실제 디코딩 가독성, 레이아웃 시안의 85개 PNG 링크를 확인했다.
+- [최신 iPhone 실제 화면 9장](../design/phone-design-map/actual/whats-new-1.2.0-latest-2026-12-19/index.html) · [캡처 출처](../design/phone-design-map/actual/whats-new-1.2.0-latest-2026-12-19/capture-index.json). 이번에는 공지와 미디어만 변경해 기존 기기별 레이아웃을 재사용했다. iPad·Duo의 새 공지 화면은 이번 실행에서 재촬영하지 않았다.
