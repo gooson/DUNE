@@ -102,9 +102,10 @@ final class HealthTrendUITests: SeededUITestBaseCase {
         navigateToSettings()
         openSettingsCategory("settings-hub-alerts")
         openSettingsCategory("settings-link-healthAlerts")
+        let form = app.collectionViews.containing(.switch, identifier: "HRV Anomaly").firstMatch
+        XCTAssertTrue(form.waitForExistence(timeout: 5))
         let master = app.switches["settings-health-trend-enabled"].firstMatch
-        XCTAssertTrue(master.waitForExistence(timeout: 8))
-        XCTAssertTrue(app.revealFullyVisible("settings-health-trend-enabled", in: app.collectionViews.firstMatch))
+        XCTAssertTrue(app.revealFullyVisible("settings-health-trend-enabled", in: form))
         if master.value as? String == "1" { tapSettingsSwitch(master) }
         XCTAssertEqual(master.value as? String, "0")
         XCTAssertFalse(app.switches["settings-health-trend-hrv"].exists)
@@ -113,12 +114,11 @@ final class HealthTrendUITests: SeededUITestBaseCase {
         tapSettingsSwitch(master)
         let enabled = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", "1"), object: master)
         XCTAssertEqual(XCTWaiter.wait(for: [enabled], timeout: 5), .completed)
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("settings-health-trend-lock-values"))
+        XCTAssertTrue(app.revealFullyVisible("settings-health-trend-lock-values", in: form))
         XCTAssertEqual(app.switches["settings-health-trend-lock-values"].firstMatch.value as? String, "0")
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("settings-health-trend-hrv"))
+        XCTAssertTrue(app.revealFullyVisible("settings-health-trend-hrv", in: form))
         let hrv = app.switches["settings-health-trend-hrv"].firstMatch
         XCTAssertTrue(hrv.waitForExistence(timeout: 5))
-        XCTAssertTrue(app.revealFullyVisible("settings-health-trend-hrv", in: app.collectionViews.firstMatch))
         let initialHRV = hrv.value as? String
         tapSettingsSwitch(hrv)
         XCTAssertNotEqual(hrv.value as? String, initialHRV)
@@ -204,8 +204,9 @@ final class HealthTrendUITests: SeededUITestBaseCase {
         let viewport = app.windows.firstMatch.frame
         // The folded Duo's right system controls reserve a trailing 68pt rail.
         // Its AX switch still reports the full row rather than the inset control.
-        let foldedDuo = viewport.width == 466 && viewport.height == 678
-        let trailingInset: CGFloat = foldedDuo ? 118 : control.frame.width * 0.1
+        let isDuoViewport = (viewport.width == 466 && viewport.height == 678)
+            || (viewport.width > 900 && viewport.height < 700)
+        let trailingInset: CGFloat = isDuoViewport ? 118 : control.frame.width * 0.1
         let x = 1 - trailingInset / control.frame.width
         control.coordinate(withNormalizedOffset: CGVector(dx: x, dy: 0.5)).tap()
     }
