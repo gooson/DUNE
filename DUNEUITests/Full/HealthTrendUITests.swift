@@ -24,7 +24,7 @@ final class HealthTrendUITests: SeededUITestBaseCase {
         XCTAssertTrue(summary.staticTexts["Average difference · 13 ms"].exists)
         capture("health-trend-HRV-decrease")
 
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("trend-mode-compare", maxSwipes: 5))
+        XCTAssertTrue(app.revealFullyVisible("trend-mode-compare", in: app.scrollViews["metric-detail-screen-hrv"].firstMatch))
         app.buttons["trend-mode-compare"].firstMatch.tap()
         XCTAssertTrue(summary.waitForNonExistence(timeout: 5),
                       "Tapping period averages again must restore the original chart")
@@ -113,13 +113,12 @@ final class HealthTrendUITests: SeededUITestBaseCase {
         master.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
         let enabled = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", "1"), object: master)
         XCTAssertEqual(XCTWaiter.wait(for: [enabled], timeout: 5), .completed)
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("settings-health-trend-lock-values"))
+        XCTAssertEqual(app.switches["settings-health-trend-lock-values"].firstMatch.value as? String, "0")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("settings-health-trend-hrv"))
         let hrv = app.switches["settings-health-trend-hrv"].firstMatch
         XCTAssertTrue(hrv.waitForExistence(timeout: 5))
-        XCTAssertTrue(app.switches["settings-health-trend-lock-values"].exists)
         let initialHRV = hrv.value as? String
-        if !hrv.isHittable {
-            XCTAssertTrue(app.scrollToHittableElementIfNeeded("settings-health-trend-hrv", maxSwipes: 5))
-        }
         hrv.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
         XCTAssertNotEqual(hrv.value as? String, initialHRV)
         capture("health-trend-settings-metric-changed")
