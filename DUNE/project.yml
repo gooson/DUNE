@@ -450,6 +450,8 @@ targets:
     sources:
       - path: ../Shared/PersistentStoreRecoveryView.swift
       - path: ../Shared/DUNEPublicLinks.swift
+      - path: ../Shared/WidgetSurfaceAccessibility.swift
+        group: Shared
       - path: ../DUNEVision
       - path: App/AppLogger.swift
       - path: App/AppSection.swift
