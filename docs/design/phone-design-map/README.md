@@ -9,7 +9,7 @@ status: in-progress
 
 # DUNE 전체 디자인맵
 
-2026-12-18 [앱 이미지 압축 실제 화면](actual/asset-compression-2026-12-18/index.html)에 iPhone 18 Pro, iPad Pro 13형, Duo 접힘·펼침과 Watch 46mm·40mm의 실제 캡처 30장을 추가했다. T01 시작 화면, S08 아이콘, W01 운동 선택, S05·S06 새 소식과 Watch 시스템 아이콘을 검증했다. 용량 측정, 원본과 표시 크기 기준 화질 비교 및 선택 테스트 21/21·단위 테스트 10/10 결과를 함께 기록했다.
+2026-12-18 [앱 이미지 압축 실제 화면](actual/asset-compression-2026-12-18/index.html)에 iPhone 18 Pro, iPad Pro 13형, Duo 접힘·펼침과 Watch 46mm·40mm의 실제 캡처 30장을 추가했다. T01 시작 화면, S08 아이콘, W01 운동 선택, S05·S06 새 소식과 Watch 시스템 아이콘을 검증했다. 용량 측정, 원본과 표시 크기 기준 화질 비교 및 선택 테스트 21/21·단위 테스트 10/10 결과를 함께 기록했다. 이후 main의 버전 이력 변경과 통합한 [S05·S10·S06 실제 화면](actual/asset-compression-2026-12-18/integrated/index.html)에서 iPhone·iPad·Duo 두 상태의 새 썸네일과 상세를 재검증했다. 선택 UI 5/5와 단위 테스트 16/16이 통과했다.
 
 2026-12-16 [히어로 카드 이미지 공유 실제 화면](actual/hero-share-2026-12-15/index.html)을 추가했다. 오늘·활동·웰니스·라이프의 공유 진입과 S09 공통 미리보기를 합성 기록으로 캡처했다. 각 PNG의 기기, 테스트와 소스 커밋은 갤러리에서 확인한다.
 
