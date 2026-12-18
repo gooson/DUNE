@@ -6,6 +6,14 @@ import UserNotifications
 
 @Suite("Health trend notification integration")
 struct HealthTrendNotificationTests {
+    @Test("Granted, provisional and ephemeral notification permissions allow delivery")
+    func notificationAuthorization() {
+        #expect(NotificationServiceImpl.isDeliveryAuthorized(.authorized))
+        #expect(NotificationServiceImpl.isDeliveryAuthorized(.provisional))
+        #expect(NotificationServiceImpl.isDeliveryAuthorized(.ephemeral))
+        #expect(!NotificationServiceImpl.isDeliveryAuthorized(.denied))
+        #expect(!NotificationServiceImpl.isDeliveryAuthorized(.notDetermined))
+    }
     private var calendar: Calendar {
         var value = Calendar(identifier: .gregorian)
         value.timeZone = TimeZone(secondsFromGMT: 0)!

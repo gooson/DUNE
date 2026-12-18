@@ -31,7 +31,15 @@ final class NotificationServiceImpl: NotificationService, @unchecked Sendable {
     func isAuthorized() async -> Bool {
         if let authorizationCheck { return await authorizationCheck() }
         let settings = await center.notificationSettings()
-        return settings.authorizationStatus == .authorized
+        return Self.isDeliveryAuthorized(settings.authorizationStatus)
+    }
+
+    static func isDeliveryAuthorized(_ status: UNAuthorizationStatus) -> Bool {
+        switch status {
+        case .authorized, .provisional, .ephemeral: return true
+        case .notDetermined, .denied: return false
+        @unknown default: return false
+        }
     }
 
     func send(_ insight: HealthInsight) async {
