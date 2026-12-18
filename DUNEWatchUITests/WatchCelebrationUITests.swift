@@ -131,11 +131,13 @@ final class WatchCelebrationUITests: WatchUITestBaseCase {
         let systemContent = launcher.descendants(matching: .any)["watch.celebration.alert"].firstMatch
         let appContent = app.descendants(matching: .any)["watch.celebration.alert"].firstMatch
         let shown = appContent.waitForExistence(timeout: 24) || systemContent.waitForExistence(timeout: 3)
+        XCTAssertTrue(shown, "The actual system notification must render the custom long-look body")
+        // The accessibility element appears before the system's long-look transition completes.
+        Thread.sleep(forTimeInterval: 1.2)
         let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         attachment.name = "watch-celebration-system-alert-ko"
         attachment.lifetime = .keepAlways
         add(attachment)
-        XCTAssertTrue(shown, "The actual system notification must render the custom long-look body")
 
         let secondSystemMetric = launcher.descendants(matching: .any)["watch.celebration.metric.1"].firstMatch
         let secondAppMetric = app.descendants(matching: .any)["watch.celebration.metric.1"].firstMatch
@@ -146,7 +148,11 @@ final class WatchCelebrationUITests: WatchUITestBaseCase {
             else if content.isHittable { content.swipeUp() }
             else { launcher.swipeUp() }
         }
-        scrollNotification()
+        if notificationScroll.exists && notificationScroll.isHittable {
+            notificationScroll.swipeUp(velocity: .slow)
+        } else {
+            scrollNotification()
+        }
         let firstDetail = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         firstDetail.name = "watch-celebration-system-metrics-first-ko"
         firstDetail.lifetime = .keepAlways
