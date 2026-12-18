@@ -109,6 +109,39 @@ final class DashboardViewModel {
 
     // Cached filtered cards (VitalCardData for unified rendering)
     private(set) var pinnedCards: [VitalCardData] = []
+    private(set) var healthTrendComparisons: [HealthMetric.Category: HealthTrendComparison] = [:]
+    private var healthTrendQuery: any HealthTrendQuerying = HealthTrendQueryService()
+
+    func loadHealthTrendComparisons() async {
+        let arguments = ProcessInfo.processInfo.arguments
+        let fixture = arguments.contains("--ui-health-trend-fixture") || arguments.contains("--ui-health-trend-gap")
+        guard (healthKitManager.isAvailable || fixture),
+              !Self.shouldUseSeededUITestFixtures || fixture,
+              !arguments.contains("--uitesting") || fixture else {
+            healthTrendComparisons = [:]
+            return
+        }
+        let categories = Set(pinnedCategories)
+        let metrics = HealthTrendMetric.allCases.filter { categories.contains($0.category) }
+        let referenceDate = nowProvider()
+        let query = healthTrendQuery
+        let next = await withTaskGroup(of: (HealthMetric.Category, HealthTrendComparison?).self,
+                                       returning: [HealthMetric.Category: HealthTrendComparison].self) { group in
+            for metric in metrics {
+                group.addTask {
+                    do {
+                        let days = try await query.fetchDays(for: metric, referenceDate: referenceDate, calendar: .current)
+                        return (metric.category, EvaluateHealthTrendUseCase.evaluate(metric: metric, days: days, referenceDate: referenceDate))
+                    } catch { return (metric.category, nil) }
+                }
+            }
+            var result: [HealthMetric.Category: HealthTrendComparison] = [:]
+            for await (category, comparison) in group { if let comparison { result[category] = comparison } }
+            return result
+        }
+        guard !Task.isCancelled else { return }
+        healthTrendComparisons = next
+    }
     private(set) var conditionCards: [VitalCardData] = []
     private(set) var activityCards: [VitalCardData] = []
     private(set) var bodyCards: [VitalCardData] = []

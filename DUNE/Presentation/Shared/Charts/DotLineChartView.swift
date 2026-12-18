@@ -8,6 +8,7 @@ struct DotLineChartView: View {
     var timePeriod: TimePeriod?
     var tintColor: Color = DS.Color.hrv
     var trendLine: [ChartDataPoint]?
+    var trendAverages: [TrendAverageSegment] = []
     var scrollDomain: ClosedRange<Date>?
     var scrollPosition: Binding<Date>?
     var visibleDuration: TimeInterval?
@@ -26,6 +27,16 @@ struct DotLineChartView: View {
 
     var body: some View {
         Chart {
+                ForEach(trendAverages.filter(\.isRecent)) { segment in
+                    RectangleMark(
+                        xStart: .value("Recent start", segment.start),
+                        xEnd: .value("Recent end", segment.end),
+                        yStart: .value("Range minimum", cachedYDomain.lowerBound),
+                        yEnd: .value("Range maximum", cachedYDomain.upperBound)
+                    )
+                    .foregroundStyle(tintColor.opacity(0.10))
+                }
+
                 ForEach(data) { point in
                     LineMark(
                         x: .value("Date", point.date, unit: xUnit),
@@ -50,6 +61,15 @@ struct DotLineChartView: View {
                     RuleMark(y: .value("Baseline", baseline))
                         .foregroundStyle(.gray.opacity(0.5))
                         .lineStyle(StrokeStyle(lineWidth: 1, dash: [5, 3]))
+                }
+
+                ForEach(trendAverages) { segment in
+                    LineMark(x: .value("Average date", segment.start), y: .value("Average", segment.value), series: .value("Average series", segment.id))
+                        .foregroundStyle(segment.isRecent ? tintColor : theme.sandColor)
+                        .lineStyle(StrokeStyle(lineWidth: 3))
+                    LineMark(x: .value("Average date", segment.end), y: .value("Average", segment.value), series: .value("Average series", segment.id))
+                        .foregroundStyle(segment.isRecent ? tintColor : theme.sandColor)
+                        .lineStyle(StrokeStyle(lineWidth: 3))
                 }
 
                 // Trend line

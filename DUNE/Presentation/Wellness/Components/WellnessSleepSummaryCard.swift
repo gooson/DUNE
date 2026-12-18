@@ -3,6 +3,7 @@ import SwiftUI
 struct WellnessSleepSummaryCard: View {
     let sleepTrend: [SleepDailySample]
     let sleepMetric: HealthMetric?
+    var trendComparison: HealthTrendComparison? = nil
 
     @State private var selectedDay: Date?
     @Environment(\.appTheme) private var theme
@@ -101,6 +102,7 @@ struct WellnessSleepSummaryCard: View {
                         .accessibilityIdentifier("wellness-sleep-latest")
                     Text(latest.date.formatted(.dateTime.month(.abbreviated).day()))
                         .font(.caption).foregroundStyle(muted)
+                    HealthTrendSummaryBadge(comparison: trendComparison)
                     figuresLayout {
                         if let meanMinutes {
                             Text("7-day average · \(duration(meanMinutes))")

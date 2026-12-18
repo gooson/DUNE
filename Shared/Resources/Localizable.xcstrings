@@ -3396,6 +3396,23 @@
         }
       }
     },
+    "%lld recorded days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld日分の記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld일 기록"
+          }
+        }
+      }
+    },
     "%lld recorded steps" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5531,6 +5548,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "HRV 변동성, 수면 패턴, 운동 부하를 기반으로 30일간 신체에 축적된 생리적 스트레스를 추적하는 종합 지표입니다."
+          }
+        }
+      }
+    },
+    "A change is shown after 5 recorded days on the same side of the previous average and a metric-specific difference. Alerts are off until enabled. Existing alerts remain in the inbox." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以前の平均より高い日または低い日が5日続き、平均差が指標ごとの基準以上になると通知します。通知をオフにしても受信済みの通知は残ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 평균보다 높거나 낮은 날이 5일 이어지고 평균 차이가 기준 이상이면 알려요. 알림을 끄더라도 받은 알림은 알림함에 남아요."
           }
         }
       }
@@ -7769,6 +7803,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "설정에서 건강 데이터 접근을 허용하면 일일 지표를 볼 수 있어요."
+          }
+        }
+      }
+    },
+    "Allow notifications" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通知を許可"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림 허용"
+          }
+        }
+      }
+    },
+    "Allowed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "許可済み"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "허용됨"
           }
         }
       }
@@ -16966,6 +17034,23 @@
         }
       }
     },
+    "Collecting records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録を集めています"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록을 모으고 있어요"
+          }
+        }
+      }
+    },
     "Collecting sleep data..." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -17579,6 +17664,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기간을 비교하려면"
+          }
+        }
+      }
+    },
+    "Comparison criteria" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比較条件"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비교 기준"
           }
         }
       }
@@ -22415,6 +22517,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "카페인 5mg 줄이기"
+          }
+        }
+      }
+    },
+    "Decreased for 5 days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5日間低下"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5일째 감소"
           }
         }
       }
@@ -33493,6 +33612,23 @@
         }
       }
     },
+    "Higher for 5 days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5日間高めです"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5일째 높아요"
+          }
+        }
+      }
+    },
     "Higher numbers mean harder sets" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -36234,6 +36370,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "카페인 5mg 늘리기"
+          }
+        }
+      }
+    },
+    "Increased for 5 days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5日間上昇"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5일째 증가"
           }
         }
       }
@@ -41216,6 +41369,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "주 3회 하체 운동"
+          }
+        }
+      }
+    },
+    "Lower for 5 days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5日間低めです"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5일째 낮아요"
           }
         }
       }
@@ -48068,6 +48238,23 @@
         }
       }
     },
+    "Not allowed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "許可されていません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "허용 안 됨"
+          }
+        }
+      }
+    },
     "Not Available" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -48269,6 +48456,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "미기록"
+          }
+        }
+      }
+    },
+    "Not requested" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未リクエスト"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "요청 전"
           }
         }
       }
@@ -49568,6 +49772,23 @@
         }
       }
     },
+    "Open DUNE to review your recent 5 days." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DUNEで直近5日間の記録を確認しましょう。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DUNE에서 최근 5일의 기록을 확인해 보세요."
+          }
+        }
+      }
+    },
     "Open Feature" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -49684,6 +49905,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "생활 탭에서 습관을 확인하거나 관리하세요."
+          }
+        }
+      }
+    },
+    "Open notification settings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通知設定を開く"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림 설정 열기"
           }
         }
       }
@@ -52017,6 +52255,23 @@
         }
       }
     },
+    "Period averages" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "期間平均"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "구간 평균"
+          }
+        }
+      }
+    },
     "Period Comparison" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -54071,6 +54326,40 @@
         }
       }
     },
+    "Previous 26 days: at least 14 recorded days. Recent 5 days: all recorded and on the same side of the previous average. The difference must reach the metric threshold." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以前の26日間に14日以上、直近5日間はすべて記録が必要です。直近5日間の値がすべて以前の平均より高いか低く、平均差が基準以上になると変化を表示します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 26일 중 14일 이상, 최근 5일은 모두 기록이 있어야 해요. 최근 5일의 값이 모두 이전 평균보다 높거나 낮고 평균 차이가 기준 이상이면 추세 변화를 표시해요."
+          }
+        }
+      }
+    },
+    "Previous average" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以前の平均"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 평균"
+          }
+        }
+      }
+    },
     "Previous Badge" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -55873,6 +56162,40 @@
         }
       }
     },
+    "Recent average" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近の平均"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 평균"
+          }
+        }
+      }
+    },
+    "Recent average: %@ %@. Previous average: %@ %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近の平均は%1$@ %2$@、以前の平均は%3$@ %4$@です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 평균은 %1$@ %2$@, 이전 평균은 %3$@ %4$@예요."
+          }
+        }
+      }
+    },
     "Recent Condition Scores" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -56839,6 +57162,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ 기록"
+          }
+        }
+      }
+    },
+    "Recorded period comparison" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録期間の比較"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록 기간 비교"
           }
         }
       }
@@ -65270,6 +65610,23 @@
         }
       }
     },
+    "Show values on Lock Screen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ロック画面に数値を表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "잠금 화면에 수치 표시"
+          }
+        }
+      }
+    },
     "Show Workouts" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -65519,6 +65876,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "오버트레이닝 징후 감지"
+          }
+        }
+      }
+    },
+    "Similar to previous days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以前と同程度です"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전과 비슷해요"
           }
         }
       }
@@ -71423,6 +71797,23 @@
         }
       }
     },
+    "System notifications" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "システム通知"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시스템 알림"
+          }
+        }
+      }
+    },
     "System share sheet opened from a DUNE summary card" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -74165,6 +74556,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "흉추 과만곡"
+          }
+        }
+      }
+    },
+    "Threshold" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "変化の基準"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "변화 기준"
           }
         }
       }
@@ -76954,6 +77362,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "추세 보너스"
+          }
+        }
+      }
+    },
+    "Trend Change" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "傾向の変化"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추세 변화"
+          }
+        }
+      }
+    },
+    "Trend Change Alerts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "傾向の変化の通知"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추세 변화 알림"
           }
         }
       }
@@ -85765,6 +86207,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "스트레스가 잘 관리되고 있습니다. 건강한 습관을 유지하세요."
+          }
+        }
+      }
+    },
+    "Your trend has changed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "傾向が変わりました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추세가 달라졌어요"
           }
         }
       }

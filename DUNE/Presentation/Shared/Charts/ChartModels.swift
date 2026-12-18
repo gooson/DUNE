@@ -16,6 +16,15 @@ struct ChartDataPoint: Identifiable, Sendable, Equatable {
     }
 }
 
+/// Two dated mean segments displayed over the same chart viewport as the observations.
+struct TrendAverageSegment: Identifiable, Sendable {
+    let id: String
+    let start: Date
+    let end: Date
+    let value: Double
+    let isRecent: Bool
+}
+
 // MARK: - Range Data Point
 
 /// Min-max range data point for RHR capsule bar charts.

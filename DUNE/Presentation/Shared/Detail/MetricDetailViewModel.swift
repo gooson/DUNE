@@ -10,6 +10,7 @@ final class MetricDetailViewModel {
     var selectedPeriod: TimePeriod = .week {
         didSet {
             if oldValue != selectedPeriod {
+                if selectedPeriod != .month { showTrendComparison = false }
                 cancelHistoryPrefetch()
                 loadedHistoryRange = nil
                 clearVisibleSummarySource()
@@ -30,6 +31,9 @@ final class MetricDetailViewModel {
         }
     }
     var showTrendLine: Bool = false
+    var showTrendComparison: Bool = false
+    private(set) var trendComparison: HealthTrendComparison?
+    private var pinnedTrendReferenceDate: Date?
     var chartData: [ChartDataPoint] = [] {
         didSet {
             invalidateScrollCache()
@@ -120,7 +124,9 @@ final class MetricDetailViewModel {
         currentValue: Double,
         lastUpdated: Date?,
         workoutTypeName: String? = nil,
-        metricUnit: String? = nil
+        metricUnit: String? = nil,
+        trendReferenceDate: Date? = nil,
+        preferTrendComparison: Bool = false
     ) {
         invalidateReloadRequests()
         cancelHistoryPrefetch()
@@ -132,6 +138,8 @@ final class MetricDetailViewModel {
         earliestHistoryDate = nil
         limitedHistoryStartDate = nil
         self.category = category
+        pinnedTrendReferenceDate = trendReferenceDate
+        historyReferenceDate = trendReferenceDate ?? Date()
         self.currentValue = currentValue
         self.hasConfiguredValue = true
         self.lastUpdated = lastUpdated
@@ -143,6 +151,11 @@ final class MetricDetailViewModel {
             self.metricUnit = metricUnit ?? ""
         }
         resetScrollPosition()
+        if (trendReferenceDate != nil || preferTrendComparison), HealthTrendMetric(category: category) != nil {
+            selectedPeriod = .month
+            showTrendComparison = true
+            showTrendLine = false
+        }
     }
 
     func loadData(historyNavigation: Bool = false) async {
@@ -154,7 +167,7 @@ final class MetricDetailViewModel {
             loadedHistoryRange = nil
             // Keep the matching accepted chart/source until a loader stages replacement.
             // Configure and period changes already clear incompatible source snapshots.
-            historyReferenceDate = Date()
+            historyReferenceDate = pinnedTrendReferenceDate ?? Date()
         }
         let currentSummary = summaryStats
         let headlineValue = currentValue
@@ -289,6 +302,7 @@ final class MetricDetailViewModel {
 
     private func clearVisibleSummarySource() {
         visibleSummary = nil
+        trendComparison = nil
         visibleSummarySource = nil
         pendingVisibleSummarySource = nil
     }
@@ -316,6 +330,7 @@ final class MetricDetailViewModel {
     private func recomputeVisibleSummary() {
         guard let source = visibleSummarySource else {
             visibleSummary = nil
+            trendComparison = nil
             return
         }
         visibleSummary = MetricVisibleSummary.make(
@@ -325,6 +340,44 @@ final class MetricDetailViewModel {
             basis: source.basis, unit: source.unit,
             isAdditive: category == .steps || category == .exercise
         )
+        guard selectedPeriod == .month, let metric = HealthTrendMetric(category: category) else {
+            trendComparison = nil
+            return
+        }
+        let calendar = Calendar.current
+        let visibleEnd = scrollPosition.addingTimeInterval(selectedPeriod.visibleDomainSeconds)
+        let comparisonEnd = min(calendar.startOfDay(for: visibleEnd), calendar.startOfDay(for: source.referenceDate))
+        let sourceDays = source.points.map { HealthTrendDay(date: $0.date, value: $0.value) }
+        let days = metric == .weight
+            ? EvaluateHealthTrendUseCase.dailyWeightAverages(sourceDays, calendar: calendar)
+            : sourceDays
+        trendComparison = EvaluateHealthTrendUseCase.evaluate(
+            metric: metric, days: days, referenceDate: comparisonEnd, calendar: calendar
+        )
+    }
+
+    var trendAverageSegments: [TrendAverageSegment] {
+        guard showTrendComparison, let comparison = trendComparison, comparison.isReady else { return [] }
+        return [("baseline", comparison.baselineInterval, comparison.baselineAverage, false),
+                ("recent", comparison.recentInterval, comparison.recentAverage, true)].compactMap { segment in
+            let (id, interval, value, recent) = segment
+            guard let value else { return nil }
+            return TrendAverageSegment(id: id, start: interval.start,
+                                       end: interval.end.addingTimeInterval(-1), value: value, isRecent: recent)
+        }
+    }
+
+    /// Keep dates without an observation empty in the comparison chart. The legacy
+    /// chart may fill empty bar slots with zero for its original history display.
+    var trendBarChartData: [ChartDataPoint] {
+        guard showTrendComparison, selectedPeriod == .month,
+              let source = visibleSummarySource, let metric = HealthTrendMetric(category: category) else {
+            return chartData
+        }
+        let daily = EvaluateHealthTrendUseCase.validDailyValues(
+            metric: metric, days: source.points.map { .init(date: $0.date, value: $0.value) }, calendar: .current
+        )
+        return daily.map { ChartDataPoint(date: $0.key, value: $0.value) }.sorted { $0.date < $1.date }
     }
 
     private func recomputeExerciseTotals() {

@@ -10,6 +10,7 @@ struct BarChartView: View {
     var valueLabel: String = "Value"
     var unitSuffix: String = ""
     var trendLine: [ChartDataPoint]?
+    var trendAverages: [TrendAverageSegment] = []
     var scrollDomain: ClosedRange<Date>?
     @Binding var scrollPosition: Date
 
@@ -21,6 +22,16 @@ struct BarChartView: View {
     @State private var selectionGestureState = ChartSelectionGestureState()
     var body: some View {
         Chart {
+                ForEach(trendAverages.filter(\.isRecent)) { segment in
+                    RectangleMark(
+                        xStart: .value("Recent start", segment.start),
+                        xEnd: .value("Recent end", segment.end),
+                        yStart: .value("Range minimum", yDomain.lowerBound),
+                        yEnd: .value("Range maximum", yDomain.upperBound)
+                    )
+                    .foregroundStyle(tintColor.opacity(0.10))
+                }
+
                 ForEach(data) { point in
                     BarMark(
                         x: .value("Date", point.date, unit: xUnit),
@@ -29,6 +40,15 @@ struct BarChartView: View {
                     )
                     .foregroundStyle(barColor(for: point))
                     .clipShape(RoundedRectangle(cornerRadius: 3))
+                }
+
+                ForEach(trendAverages) { segment in
+                    LineMark(x: .value("Average date", segment.start), y: .value("Average", segment.value), series: .value("Average series", segment.id))
+                        .foregroundStyle(segment.isRecent ? tintColor : theme.sandColor)
+                        .lineStyle(StrokeStyle(lineWidth: 3))
+                    LineMark(x: .value("Average date", segment.end), y: .value("Average", segment.value), series: .value("Average series", segment.id))
+                        .foregroundStyle(segment.isRecent ? tintColor : theme.sandColor)
+                        .lineStyle(StrokeStyle(lineWidth: 3))
                 }
 
                 // Trend line

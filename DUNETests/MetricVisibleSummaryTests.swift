@@ -103,6 +103,31 @@ private struct VisibleSummaryHistory: MetricHistoryQuerying {
 @Suite("MetricDetail visible source publication")
 @MainActor
 struct MetricDetailVisibleSummaryTests {
+    @Test("Monthly comparison uses accepted daily history and keeps the trend mode exclusive")
+    func trendComparison() async throws {
+        let calendar = Calendar.current
+        let reference = calendar.startOfDay(for: Date())
+        let rows: [(date: Date, average: Double)] = (1...31).compactMap { offset in
+            calendar.date(byAdding: .day, value: -offset, to: reference).map {
+                ($0, offset <= 5 ? 60 : 50)
+            }
+        }
+        let vm = MetricDetailViewModel(hrvService: VisibleSummaryHRV(rows: rows),
+                                       historyService: VisibleSummaryHistory())
+        vm.configure(category: .hrv, currentValue: 60, lastUpdated: rows.first?.date,
+                     metricUnit: "ms", trendReferenceDate: reference)
+        await vm.loadData()
+        let comparison = try #require(vm.trendComparison)
+        #expect(comparison.baselineCount == 26)
+        #expect(comparison.recentCount == 5)
+        #expect(comparison.direction == .increase)
+        #expect(vm.trendAverageSegments.count == 2)
+        #expect(vm.showTrendComparison && !vm.showTrendLine)
+        vm.selectedPeriod = .week
+        #expect(!vm.showTrendComparison)
+        #expect(vm.trendAverageSegments.isEmpty)
+    }
+
     @Test("History viewport and same-count source replacement update summary while legacy current-period summary stays fixed")
     func publication() async throws {
         let today = Calendar.current.startOfDay(for: Date())

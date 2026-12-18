@@ -9,6 +9,7 @@ struct AreaLineChartView: View {
     var tintColor: Color = DS.Color.body
     var unitSuffix: String = "kg"
     var trendLine: [ChartDataPoint]?
+    var trendAverages: [TrendAverageSegment] = []
     var scrollDomain: ClosedRange<Date>?
     var fixedYDomain: ClosedRange<Double>?
     @Binding var scrollPosition: Date
@@ -33,6 +34,16 @@ struct AreaLineChartView: View {
         // Correction #105/#165 — capture gradient before ForEach to avoid per-row allocation
         let resolvedAreaGradient = areaGradient
         Chart {
+                ForEach(trendAverages.filter(\.isRecent)) { segment in
+                    RectangleMark(
+                        xStart: .value("Recent start", segment.start),
+                        xEnd: .value("Recent end", segment.end),
+                        yStart: .value("Range minimum", yDomain.lowerBound),
+                        yEnd: .value("Range maximum", yDomain.upperBound)
+                    )
+                    .foregroundStyle(tintColor.opacity(0.10))
+                }
+
                 ForEach(data) { point in
                     AreaMark(
                         x: .value("Date", point.date, unit: xUnit),
@@ -48,6 +59,15 @@ struct AreaLineChartView: View {
                     .foregroundStyle(tintColor)
                     .lineStyle(StrokeStyle(lineWidth: 2))
                     .interpolationMethod(.catmullRom)
+                }
+
+                ForEach(trendAverages) { segment in
+                    LineMark(x: .value("Average date", segment.start), y: .value("Average", segment.value), series: .value("Average series", segment.id))
+                        .foregroundStyle(segment.isRecent ? tintColor : theme.sandColor)
+                        .lineStyle(StrokeStyle(lineWidth: 3))
+                    LineMark(x: .value("Average date", segment.end), y: .value("Average", segment.value), series: .value("Average series", segment.id))
+                        .foregroundStyle(segment.isRecent ? tintColor : theme.sandColor)
+                        .lineStyle(StrokeStyle(lineWidth: 3))
                 }
 
                 // Trend line
