@@ -1194,6 +1194,7 @@
 		AD8C10AE6A519DC8930F028A /* 1.1.0.json in Resources */ = {isa = PBXBuildFile; fileRef = AD54429375D6E6C3615C0B9D /* 1.1.0.json */; };
 		ADB31E7E1D7A35100B2E2E19 /* CloudKitDateRoundtripTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31DD906EA557254014A18169 /* CloudKitDateRoundtripTests.swift */; };
 		ADBDDC14494BE557488C8FDB /* WeatherSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = B133F87C97D09195B9E69EC6 /* WeatherSnapshot.swift */; };
+		ADF68E4CEA80FFF396F58C2D /* WorkoutSummary+Dedup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BC5D96C57114EECD0D44BD7 /* WorkoutSummary+Dedup.swift */; };
 		AE006E4AE75E2509DCA7F9CF /* WatchSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0ADD369AF5E5E1AA4E1616DA /* WatchSessionManager.swift */; };
 		AE1F7BAB4B7D0233D6E6949C /* WorkoutMetricCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D5100821D5ACEBD183AE2C2 /* WorkoutMetricCard.swift */; };
 		AE2D50C563DF47B6F70A5A86 /* ConditionInsightGuidance.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA7D0DF0BD14F3D88055CF5A /* ConditionInsightGuidance.swift */; };
@@ -7279,6 +7280,7 @@
 				B9A92527CC52062C32C904F2 /* WorkoutStreakService.swift in Sources */,
 				C8604925E43B7CC05CE32669 /* WorkoutStrengthArchive.swift in Sources */,
 				271BDF2562D5891B8A1C8A89 /* WorkoutSuggestion.swift in Sources */,
+				ADF68E4CEA80FFF396F58C2D /* WorkoutSummary+Dedup.swift in Sources */,
 				A7AD972E20A8F93946B6442A /* WorkoutTemplateRecommendationService.swift in Sources */,
 				D9BAB65D12D313D9091AEE83 /* WorkoutWriteService.swift in Sources */,
 				B427BD0DE4116BE5EB1DD008 /* WorkoutZoneDistribution.swift in Sources */,
