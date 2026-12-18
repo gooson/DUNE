@@ -4,6 +4,7 @@ import SwiftUI
 struct TodayMetricCard: View {
     let data: VitalCardData
     var isWorkout = false
+    var trendComparison: HealthTrendComparison? = nil
 
     @Environment(\.appTheme) private var theme
     @Environment(\.colorScheme) private var colorScheme
@@ -33,6 +34,7 @@ struct TodayMetricCard: View {
                             .fixedSize(horizontal: false, vertical: true)
                             .frame(minHeight: 44, alignment: .leading)
                         metricValue
+                        HealthTrendSummaryBadge(comparison: trendComparison)
                         if let detail = data.baselineDetail {
                             BaselineTrendBadge(detail: detail, inversePolarity: data.inversePolarity)
                         } else if let change = data.change {

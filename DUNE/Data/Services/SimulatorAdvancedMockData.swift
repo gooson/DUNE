@@ -513,18 +513,35 @@ enum SimulatorAdvancedMockDataProvider {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: referenceDate)
         let readinessDateFixture = readinessDateFixtureAnchor() != nil
+        let trendFixture = ProcessInfo.processInfo.arguments.contains("--uitesting")
+            && ProcessInfo.processInfo.arguments.contains("--ui-health-trend-fixture")
+        let trendMissingDay = trendFixture && ProcessInfo.processInfo.arguments.contains("--ui-health-trend-gap")
+        let historyDays = trendFixture ? 33 : 30
+        let trendBaselineGaps: Set<Int> = trendFixture ? [8, 15, 22] : []
 
-        let hrvSamples: [HRVSample] = (0..<30).compactMap { offset in
+        let hrvSamples: [HRVSample] = (0..<historyDays).compactMap { offset in
             if readinessDateFixture && offset == 0 { return nil }
+            if trendMissingDay && offset == 3 { return nil }
+            if trendBaselineGaps.contains(offset) { return nil }
             guard let date = calendar.date(byAdding: .day, value: -offset, to: today) else { return nil }
+            if trendFixture {
+                let value: Double = (1...5).contains(offset) ? 39 : 52
+                return HRVSample(value: value, date: date)
+            }
             let drift = Double((offset % 5) - 2) * 1.4
             let value = 78 - Double(offset) * 0.55 + drift
             return HRVSample(value: max(42, value), date: date)
         }
 
-        let rhrCollection: [(date: Date, min: Double, max: Double, average: Double)] = (0..<30).compactMap { offset in
+        let rhrCollection: [(date: Date, min: Double, max: Double, average: Double)] = (0..<historyDays).compactMap { offset in
             if readinessDateFixture && offset < 2 { return nil }
+            if trendMissingDay && offset == 3 { return nil }
+            if trendBaselineGaps.contains(offset) { return nil }
             guard let date = calendar.date(byAdding: .day, value: -offset, to: today) else { return nil }
+            if trendFixture {
+                let average: Double = (1...5).contains(offset) ? 70 : 63
+                return (date: date, min: average - 2, max: average + 3, average: average)
+            }
             let average = 50 + Double(min(offset, 8)) * 0.6 + Double(offset % 3)
             return (date: date, min: average - 2, max: average + 3, average: average)
         }
@@ -544,11 +561,17 @@ enum SimulatorAdvancedMockDataProvider {
         } else {
             sleepOffsets = nil
         }
-        let sleepDailyDurations: [SharedHealthSnapshot.SleepDailyDuration] = ProcessInfo.processInfo.arguments.contains("--ui-test-no-sleep-trend") ? [] : (0..<30).compactMap { offset in
+        let sleepDailyDurations: [SharedHealthSnapshot.SleepDailyDuration] = ProcessInfo.processInfo.arguments.contains("--ui-test-no-sleep-trend") ? [] : (0..<historyDays).compactMap { offset in
             if ProcessInfo.processInfo.arguments.contains("--ui-today-date-history-fixture"), offset != 1 { return nil }
             if readinessDateFixture && offset < 3 { return nil }
             if let sleepOffsets, !sleepOffsets.contains(offset) { return nil }
+            if trendMissingDay && offset == 3 { return nil }
+            if trendBaselineGaps.contains(offset) { return nil }
             guard let date = calendar.date(byAdding: .day, value: -offset, to: today) else { return nil }
+            if trendFixture {
+                let total: Double = (1...5).contains(offset) ? 280 : 380
+                return .init(date: date, totalMinutes: total, stageBreakdown: [.core: total])
+            }
             let deep = max(74, 104 - Double(offset % 6) * 4)
             let rem = max(86, 112 - Double(offset % 5) * 3)
             let core = max(210, 258 - Double(offset % 7) * 5)

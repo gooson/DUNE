@@ -4,6 +4,8 @@ import SwiftUI
 /// Shows summary header, period picker, chart (scrollable), highlights, and "Show All Data" link.
 struct MetricDetailView: View {
     let metric: HealthMetric
+    var trendReferenceDate: Date? = nil
+    var openTrendComparison: Bool = false
 
     @State private var viewModel = MetricDetailViewModel()
     @State private var showShimmer = false
@@ -15,11 +17,35 @@ struct MetricDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: sizeClass == .regular ? DS.Spacing.xxl : DS.Spacing.xl) {
-                MetricQuantityHero(
-                    metric: resolvedMetric,
-                    unitOverride: resolvedMetric.unit
-                )
-                .staggeredAppear(index: 0)
+                if trendReferenceDate == nil {
+                    MetricQuantityHero(
+                        metric: resolvedMetric,
+                        unitOverride: resolvedMetric.unit
+                    )
+                    .staggeredAppear(index: 0)
+                } else {
+                    VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                        Text("Recorded period comparison")
+                            .font(DS.Typography.sectionTitle)
+                        if let trendReferenceDate,
+                           let lastComparedDay = Calendar.current.date(byAdding: .day, value: -1, to: trendReferenceDate) {
+                            Text(lastComparedDay.formatted(.dateTime.year().month(.abbreviated).day()))
+                                .font(.subheadline)
+                                .foregroundStyle(DS.Color.textSecondary)
+                        }
+                    }
+                    .accessibilityIdentifier("trend-historical-heading")
+                }
+
+                if HealthTrendMetric(category: metric.category) != nil {
+                    NavigationLink {
+                        SettingsDetailView(route: .healthAlerts, onOpen: { _ in })
+                    } label: {
+                        Label("Trend alert settings", systemImage: "bell.badge")
+                            .font(.caption)
+                    }
+                    .accessibilityIdentifier("trend-alert-settings-link")
+                }
 
                 StandardCard {
                     VStack(alignment: .leading, spacing: DS.Spacing.lg) {
@@ -56,6 +82,17 @@ struct MetricDetailView: View {
                         }
                         .id(viewModel.selectedPeriod)
                         .transition(.opacity)
+
+                        if viewModel.showTrendComparison, let comparison = viewModel.trendComparison {
+                            trendComparisonSummary(comparison)
+                        } else if viewModel.showTrendComparison {
+                            Text(viewModel.isLoading ? String(localized: "Loading comparison…") :
+                                 viewModel.errorMessage == nil ? String(localized: "No comparison records") :
+                                 String(localized: "Comparison unavailable"))
+                                .font(.caption)
+                                .foregroundStyle(DS.Color.textSecondary)
+                                .accessibilityIdentifier("trend-comparison-status")
+                        }
 
                         MetricHistorySummary(
                             category: metric.category,
@@ -104,7 +141,7 @@ struct MetricDetailView: View {
                 }
 
                 // Sleep sections grouped by category
-                if metric.category == .sleep {
+                if metric.category == .sleep, trendReferenceDate == nil {
                     // Group 1: Sleep Quality
                     SectionGroup(
                         title: "Sleep Quality",
@@ -226,6 +263,7 @@ struct MetricDetailView: View {
         .overlay {
             if viewModel.isLoading && viewModel.chartData.isEmpty {
                 ProgressView()
+                    .accessibilityIdentifier("metric-detail-loading")
             }
         }
         .task {
@@ -234,7 +272,9 @@ struct MetricDetailView: View {
                 currentValue: metric.value,
                 lastUpdated: metric.date,
                 workoutTypeName: metric.workoutTypeKey,
-                metricUnit: metric.unit
+                metricUnit: metric.unit,
+                trendReferenceDate: trendReferenceDate,
+                preferTrendComparison: openTrendComparison
             )
             await viewModel.loadData()
         }
@@ -272,15 +312,14 @@ struct MetricDetailView: View {
     // MARK: - Chart Header
 
     private var chartHeader: some View {
-        HStack {
+        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
             Text("History")
                 .font(DS.Typography.sectionTitle)
-
-            Spacer()
-
+            HStack(spacing: DS.Spacing.xs) {
             Button {
                 withAnimation(DS.Animation.snappy) {
                     viewModel.showTrendLine.toggle()
+                    if viewModel.showTrendLine { viewModel.showTrendComparison = false }
                 }
             } label: {
                 HStack(spacing: DS.Spacing.xs) {
@@ -303,6 +342,24 @@ struct MetricDetailView: View {
             }
             .buttonStyle(.plain)
             .sensoryFeedback(.selection, trigger: viewModel.showTrendLine)
+
+            if HealthTrendMetric(category: metric.category) != nil {
+                Button {
+                    withAnimation(DS.Animation.snappy) {
+                        viewModel.toggleTrendComparison()
+                    }
+                } label: {
+                    Text("Period averages")
+                        .font(.caption)
+                        .foregroundStyle(viewModel.showTrendComparison ? metric.category.themeColor : .secondary)
+                        .padding(.horizontal, DS.Spacing.sm)
+                        .frame(minHeight: 44)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("trend-mode-compare")
+                .sensoryFeedback(.selection, trigger: viewModel.showTrendComparison)
+            }
+            }
         }
     }
 
@@ -339,6 +396,82 @@ struct MetricDetailView: View {
         .buttonStyle(.plain)
     }
 
+    @ViewBuilder
+    private func trendComparisonSummary(_ comparison: HealthTrendComparison) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.md) {
+            HStack(alignment: .top, spacing: DS.Spacing.md) {
+                trendMeanColumn(title: String(localized: "Previous average"),
+                                count: comparison.baselineCount,
+                                interval: comparison.baselineInterval,
+                                average: comparison.isReady ? comparison.baselineAverage : nil, isRecent: false)
+                trendMeanColumn(title: String(localized: "Recent average"),
+                                count: comparison.recentCount,
+                                interval: comparison.recentInterval,
+                                average: comparison.isReady ? comparison.recentAverage : nil, isRecent: true)
+            }
+            Divider()
+            HStack(spacing: DS.Spacing.sm) {
+                Image(systemName: comparison.direction == .increase ? "arrow.up.right" : comparison.direction == .decrease ? "arrow.down.right" : "chart.bar.xaxis")
+                    .foregroundStyle(metric.category.themeColor)
+                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                    Text(trendComparisonTitle(comparison))
+                        .font(.subheadline.weight(.semibold))
+                    if let delta = comparison.delta {
+                        Text(String(localized: "Average difference") + " · " +
+                             trendValueString(abs(delta)))
+                            .font(.caption)
+                            .foregroundStyle(DS.Color.textSecondary)
+                    }
+                }
+            }
+            DisclosureGroup(String(localized: "Comparison criteria")) {
+                Text("Previous 26 days: at least 14 recorded days. Recent 5 days: all recorded and on the same side of the previous average. The difference must reach the metric threshold.")
+                    .font(.caption)
+                    .foregroundStyle(DS.Color.textSecondary)
+                Text(String(localized: "Threshold") + " · " +
+                     trendValueString(comparison.metric.threshold))
+                    .font(.caption)
+                    .foregroundStyle(DS.Color.textSecondary)
+            }
+            .font(.caption)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("trend-comparison-summary")
+    }
+
+    private func trendMeanColumn(title: String, count: Int, interval: DateInterval, average: Double?, isRecent: Bool) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+            HStack(spacing: DS.Spacing.xs) {
+                Capsule().fill(isRecent ? metric.category.themeColor : theme.sandColor)
+                    .frame(width: 18, height: 3)
+                Text(title).font(.caption).foregroundStyle(DS.Color.textSecondary)
+            }
+            Text(average.map(trendValueString) ?? "—")
+                .font(.headline.monospacedDigit())
+            Text("\(count) recorded days")
+                .font(.caption2).foregroundStyle(DS.Color.textSecondary)
+            Text(interval.start.formatted(.dateTime.month(.abbreviated).day()) + " – " +
+                 interval.end.addingTimeInterval(-1).formatted(.dateTime.month(.abbreviated).day()))
+                .font(.caption2).foregroundStyle(DS.Color.textSecondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func trendValueString(_ value: Double) -> String {
+        let unit = metric.category == .sleep ? "" : (viewModel.metricUnit.isEmpty ? metric.unit : viewModel.metricUnit)
+        let formatter = MetricDetailValueFormatter(category: metric.category, unitOverride: unit)
+        return formatter.string(from: value) + (unit.isEmpty ? "" : " " + unit)
+    }
+
+    private func trendComparisonTitle(_ comparison: HealthTrendComparison) -> String {
+        guard comparison.isReady else { return String(localized: "Collecting records") }
+        switch comparison.direction {
+        case .increase: return String(localized: "Above previous average for 5 days")
+        case .decrease: return String(localized: "Below previous average for 5 days")
+        case nil: return String(localized: "Similar to previous days")
+        }
+    }
+
     // MARK: - Chart
 
     @ViewBuilder
@@ -348,12 +481,13 @@ struct MetricDetailView: View {
         switch metric.category {
         case .hrv:
             DotLineChartView(
-                data: viewModel.chartData,
+                data: viewModel.trendChartData,
                 baseline: nil,
                 yAxisLabel: "ms",
                 timePeriod: viewModel.selectedPeriod,
                 tintColor: DS.Color.hrv,
                 trendLine: trend,
+                trendAverages: viewModel.trendAverageSegments,
                 scrollDomain: viewModel.scrollDomain,
                 scrollPosition: $viewModel.scrollPosition
             )
@@ -361,21 +495,23 @@ struct MetricDetailView: View {
         case .rhr:
             if !viewModel.rangeData.isEmpty {
                 RangeBarChartView(
-                    data: viewModel.rangeData,
+                    data: viewModel.trendRangeChartData,
                     period: viewModel.selectedPeriod,
                     tintColor: DS.Color.rhr,
                     trendLine: trend,
+                trendAverages: viewModel.trendAverageSegments,
                     scrollDomain: viewModel.scrollDomain,
                     scrollPosition: $viewModel.scrollPosition
                 )
             } else {
                 DotLineChartView(
-                    data: viewModel.chartData,
+                    data: viewModel.trendChartData,
                     baseline: nil,
                     yAxisLabel: "bpm",
                     timePeriod: viewModel.selectedPeriod,
                     tintColor: DS.Color.rhr,
                     trendLine: trend,
+                trendAverages: viewModel.trendAverageSegments,
                     scrollDomain: viewModel.scrollDomain,
                     scrollPosition: $viewModel.scrollPosition
                 )
@@ -383,23 +519,25 @@ struct MetricDetailView: View {
 
         case .sleep:
             BarChartView(
-                data: viewModel.chartData,
+                data: viewModel.trendBarChartData,
                 period: viewModel.selectedPeriod,
                 tintColor: DS.Color.sleep,
                 valueLabel: "Sleep",
                 unitSuffix: " min",
                 trendLine: trend,
+                trendAverages: viewModel.trendAverageSegments,
                 scrollDomain: viewModel.scrollDomain,
                 scrollPosition: $viewModel.scrollPosition
             )
 
         case .steps:
             BarChartView(
-                data: viewModel.chartData,
+                data: viewModel.trendBarChartData,
                 period: viewModel.selectedPeriod,
                 tintColor: DS.Color.steps,
                 valueLabel: "Steps",
                 trendLine: trend,
+                trendAverages: viewModel.trendAverageSegments,
                 scrollDomain: viewModel.scrollDomain,
                 scrollPosition: $viewModel.scrollPosition
             )
@@ -412,6 +550,7 @@ struct MetricDetailView: View {
                 valueLabel: "Exercise",
                 unitSuffix: viewModel.metricUnit == "km" ? " km" : " min",
                 trendLine: trend,
+                trendAverages: viewModel.trendAverageSegments,
                 scrollDomain: viewModel.scrollDomain,
                 scrollPosition: $viewModel.scrollPosition
             )
@@ -423,6 +562,7 @@ struct MetricDetailView: View {
                 tintColor: DS.Color.body,
                 unitSuffix: "kg",
                 trendLine: trend,
+                trendAverages: viewModel.trendAverageSegments,
                 scrollDomain: viewModel.scrollDomain,
                 fixedYDomain: viewModel.weightYDomain,
                 scrollPosition: $viewModel.scrollPosition
@@ -435,6 +575,7 @@ struct MetricDetailView: View {
                 tintColor: DS.Color.body,
                 unitSuffix: "",
                 trendLine: trend,
+                trendAverages: viewModel.trendAverageSegments,
                 scrollDomain: viewModel.scrollDomain,
                 scrollPosition: $viewModel.scrollPosition
             )
@@ -447,6 +588,7 @@ struct MetricDetailView: View {
                 timePeriod: viewModel.selectedPeriod,
                 tintColor: DS.Color.vitals,
                 trendLine: trend,
+                trendAverages: viewModel.trendAverageSegments,
                 scrollDomain: viewModel.scrollDomain,
                 scrollPosition: $viewModel.scrollPosition
             )
@@ -458,6 +600,7 @@ struct MetricDetailView: View {
                 tintColor: DS.Color.vitals,
                 unitSuffix: " breaths/min",
                 trendLine: trend,
+                trendAverages: viewModel.trendAverageSegments,
                 scrollDomain: viewModel.scrollDomain,
                 scrollPosition: $viewModel.scrollPosition
             )
@@ -470,6 +613,7 @@ struct MetricDetailView: View {
                 timePeriod: viewModel.selectedPeriod,
                 tintColor: DS.Color.fitness,
                 trendLine: trend,
+                trendAverages: viewModel.trendAverageSegments,
                 scrollDomain: viewModel.scrollDomain,
                 scrollPosition: $viewModel.scrollPosition
             )
@@ -482,6 +626,7 @@ struct MetricDetailView: View {
                 timePeriod: viewModel.selectedPeriod,
                 tintColor: DS.Color.fitness,
                 trendLine: trend,
+                trendAverages: viewModel.trendAverageSegments,
                 scrollDomain: viewModel.scrollDomain,
                 scrollPosition: $viewModel.scrollPosition
             )
@@ -493,6 +638,7 @@ struct MetricDetailView: View {
                     period: viewModel.selectedPeriod,
                     tintColor: DS.Color.heartRate,
                     trendLine: trend,
+                trendAverages: viewModel.trendAverageSegments,
                     scrollDomain: viewModel.scrollDomain,
                     scrollPosition: $viewModel.scrollPosition
                 )
@@ -504,6 +650,7 @@ struct MetricDetailView: View {
                     timePeriod: viewModel.selectedPeriod,
                     tintColor: DS.Color.heartRate,
                     trendLine: trend,
+                trendAverages: viewModel.trendAverageSegments,
                     scrollDomain: viewModel.scrollDomain,
                     scrollPosition: $viewModel.scrollPosition
                 )
@@ -516,6 +663,7 @@ struct MetricDetailView: View {
                 tintColor: DS.Color.body,
                 unitSuffix: "%",
                 trendLine: trend,
+                trendAverages: viewModel.trendAverageSegments,
                 scrollDomain: viewModel.scrollDomain,
                 scrollPosition: $viewModel.scrollPosition
             )
@@ -527,6 +675,7 @@ struct MetricDetailView: View {
                 tintColor: DS.Color.body,
                 unitSuffix: "kg",
                 trendLine: trend,
+                trendAverages: viewModel.trendAverageSegments,
                 scrollDomain: viewModel.scrollDomain,
                 scrollPosition: $viewModel.scrollPosition
             )
@@ -538,6 +687,7 @@ struct MetricDetailView: View {
                 tintColor: DS.Color.vitals,
                 unitSuffix: "°C",
                 trendLine: trend,
+                trendAverages: viewModel.trendAverageSegments,
                 scrollDomain: viewModel.scrollDomain,
                 scrollPosition: $viewModel.scrollPosition
             )
@@ -550,6 +700,7 @@ struct MetricDetailView: View {
                 timePeriod: viewModel.selectedPeriod,
                 tintColor: DS.Color.sleep,
                 trendLine: trend,
+                trendAverages: viewModel.trendAverageSegments,
                 scrollDomain: viewModel.scrollDomain,
                 scrollPosition: $viewModel.scrollPosition
             )

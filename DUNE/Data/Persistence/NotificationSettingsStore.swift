@@ -16,6 +16,8 @@ final class NotificationSettingsStore: @unchecked Sendable {
     /// Returns whether notifications are enabled for the given insight type.
     /// Defaults to true (all types enabled by default).
     func isEnabled(for type: HealthInsight.InsightType) -> Bool {
+        // Trend opt-in is managed separately and must not inherit the legacy default.
+        if type == .healthTrend { return false }
         let key = keyPrefix + type.rawValue
         // If key doesn't exist, object(forKey:) returns nil → default to true
         guard defaults.object(forKey: key) != nil else { return true }

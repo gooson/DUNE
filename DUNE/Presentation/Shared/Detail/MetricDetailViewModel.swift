@@ -10,16 +10,18 @@ final class MetricDetailViewModel {
     var selectedPeriod: TimePeriod = .week {
         didSet {
             if oldValue != selectedPeriod {
+                if selectedPeriod != .month { showTrendComparison = false }
                 cancelHistoryPrefetch()
                 loadedHistoryRange = nil
                 clearVisibleSummarySource()
                 resetScrollPosition()
-                triggerReload()
+                if !isConfiguring { triggerReload() }
             }
         }
     }
     var scrollPosition: Date = .now {
         didSet {
+            if isConfiguring { return }
             scheduleHistoryPrefetch()
             scrollDebounceTask?.cancel()
             scrollDebounceTask = Task { @MainActor in
@@ -30,6 +32,22 @@ final class MetricDetailViewModel {
         }
     }
     var showTrendLine: Bool = false
+    var showTrendComparison: Bool = false
+
+    func toggleTrendComparison() {
+        showTrendComparison.toggle()
+        guard showTrendComparison else { return }
+        showTrendLine = false
+        if selectedPeriod == .month {
+            resetScrollPosition()
+            invalidateScrollCache()
+        } else {
+            selectedPeriod = .month
+        }
+    }
+    private(set) var trendComparison: HealthTrendComparison?
+    private var pinnedTrendReferenceDate: Date?
+    private var isConfiguring = false
     var chartData: [ChartDataPoint] = [] {
         didSet {
             invalidateScrollCache()
@@ -46,7 +64,7 @@ final class MetricDetailViewModel {
         }
     }
     // Data is bounded at query time for every metric, including weight.
-    var visibleWeightChartData: [ChartDataPoint] { chartData }
+    var visibleWeightChartData: [ChartDataPoint] { trendChartData }
     private var expandingHistoryYDomain = false
     private var hasHistoryYDomain = false
     private(set) var weightYDomain: ClosedRange<Double> = 0...100
@@ -120,8 +138,12 @@ final class MetricDetailViewModel {
         currentValue: Double,
         lastUpdated: Date?,
         workoutTypeName: String? = nil,
-        metricUnit: String? = nil
+        metricUnit: String? = nil,
+        trendReferenceDate: Date? = nil,
+        preferTrendComparison: Bool = false
     ) {
+        isConfiguring = true
+        defer { isConfiguring = false }
         invalidateReloadRequests()
         cancelHistoryPrefetch()
         scrollDebounceTask?.cancel()
@@ -132,6 +154,8 @@ final class MetricDetailViewModel {
         earliestHistoryDate = nil
         limitedHistoryStartDate = nil
         self.category = category
+        pinnedTrendReferenceDate = trendReferenceDate
+        historyReferenceDate = trendReferenceDate ?? Date()
         self.currentValue = currentValue
         self.hasConfiguredValue = true
         self.lastUpdated = lastUpdated
@@ -141,6 +165,11 @@ final class MetricDetailViewModel {
             self.metricUnit = "kg"
         default:
             self.metricUnit = metricUnit ?? ""
+        }
+        if (trendReferenceDate != nil || preferTrendComparison), HealthTrendMetric(category: category) != nil {
+            selectedPeriod = .month
+            showTrendComparison = true
+            showTrendLine = false
         }
         resetScrollPosition()
     }
@@ -154,7 +183,7 @@ final class MetricDetailViewModel {
             loadedHistoryRange = nil
             // Keep the matching accepted chart/source until a loader stages replacement.
             // Configure and period changes already clear incompatible source snapshots.
-            historyReferenceDate = Date()
+            historyReferenceDate = pinnedTrendReferenceDate ?? Date()
         }
         let currentSummary = summaryStats
         let headlineValue = currentValue
@@ -212,6 +241,12 @@ final class MetricDetailViewModel {
             if !historyNavigation {
                 buildHighlights()
                 scheduleHistoryPrefetch()
+                // A detail opened from a historical trend has its own completed-day
+                // range. Today's sleep environment and recovery cards are irrelevant
+                // to that range. For regular sleep detail, publish the chart first.
+                if category == .sleep, pinnedTrendReferenceDate == nil, !hasLoadedSleepInsightCards {
+                    await loadSleepInsightCards(requestID: requestID)
+                }
             }
         } catch {
             guard isCurrentReloadRequest(requestID) else { return }
@@ -263,7 +298,12 @@ final class MetricDetailViewModel {
 
     /// Label showing the currently visible date range, like Health app.
     var visibleRangeLabel: String {
-        selectedPeriod.visibleRangeLabel(from: scrollPosition)
+        if showTrendComparison, let comparison = trendComparison {
+            let lastDay = comparison.recentInterval.end.addingTimeInterval(-1)
+            return comparison.baselineInterval.start.formatted(.dateTime.month(.abbreviated).day()) +
+                " – " + lastDay.formatted(.dateTime.month(.abbreviated).day())
+        }
+        return selectedPeriod.visibleRangeLabel(from: scrollPosition)
     }
 
     /// Public accessor for trend line (respects showTrendLine toggle).
@@ -289,6 +329,7 @@ final class MetricDetailViewModel {
 
     private func clearVisibleSummarySource() {
         visibleSummary = nil
+        trendComparison = nil
         visibleSummarySource = nil
         pendingVisibleSummarySource = nil
     }
@@ -316,6 +357,7 @@ final class MetricDetailViewModel {
     private func recomputeVisibleSummary() {
         guard let source = visibleSummarySource else {
             visibleSummary = nil
+            trendComparison = nil
             return
         }
         visibleSummary = MetricVisibleSummary.make(
@@ -325,6 +367,71 @@ final class MetricDetailViewModel {
             basis: source.basis, unit: source.unit,
             isAdditive: category == .steps || category == .exercise
         )
+        guard selectedPeriod == .month, let metric = HealthTrendMetric(category: category) else {
+            trendComparison = nil
+            return
+        }
+        let calendar = Calendar.current
+        let comparisonEnd = Self.healthTrendReferenceDate(
+            scrollPosition: scrollPosition, referenceDate: source.referenceDate, calendar: calendar
+        )
+        guard let comparisonStart = calendar.date(byAdding: .day, value: -31, to: comparisonEnd),
+              source.coverage.start <= comparisonStart,
+              source.coverage.end >= comparisonEnd else {
+            trendComparison = nil
+            return
+        }
+        let sourceDays = source.points.map { HealthTrendDay(date: $0.date, value: $0.value) }
+        let days = metric == .weight
+            ? EvaluateHealthTrendUseCase.dailyWeightAverages(sourceDays, calendar: calendar)
+            : sourceDays
+        trendComparison = EvaluateHealthTrendUseCase.evaluate(
+            metric: metric, days: days, referenceDate: comparisonEnd, calendar: calendar
+        )
+    }
+
+    var trendAverageSegments: [TrendAverageSegment] {
+        guard showTrendComparison, let comparison = trendComparison, comparison.isReady else { return [] }
+        return [("baseline", comparison.baselineInterval, comparison.baselineAverage, false),
+                ("recent", comparison.recentInterval, comparison.recentAverage, true)].compactMap { segment in
+            let (id, interval, value, recent) = segment
+            guard let value else { return nil }
+            return TrendAverageSegment(id: id, start: interval.start,
+                                       end: interval.end.addingTimeInterval(-1), value: value, isRecent: recent)
+        }
+    }
+
+    static func healthTrendReferenceDate(scrollPosition: Date, referenceDate: Date, calendar: Calendar) -> Date {
+        let start = calendar.startOfDay(for: scrollPosition)
+        let windowEnd = calendar.date(byAdding: .day, value: EvaluateHealthTrendUseCase.historyDays, to: start) ?? start
+        return min(windowEnd, calendar.startOfDay(for: referenceDate))
+    }
+
+    /// Prevent observations outside the completed-day comparison from affecting
+    /// the visible line interpolation or bar at the right edge.
+    var trendChartData: [ChartDataPoint] {
+        guard showTrendComparison, let end = trendComparison?.referenceDate else { return chartData }
+        return chartData.filter { $0.date < end }
+    }
+
+    var trendRangeChartData: [RangeDataPoint] {
+        guard showTrendComparison, let end = trendComparison?.referenceDate else { return rangeData }
+        return rangeData.filter { $0.date < end }
+    }
+
+    /// Keep dates without an observation empty in the comparison chart. The legacy
+    /// chart may fill empty bar slots with zero for its original history display.
+    var trendBarChartData: [ChartDataPoint] {
+        guard showTrendComparison, selectedPeriod == .month,
+              let source = visibleSummarySource, let metric = HealthTrendMetric(category: category) else {
+            return chartData
+        }
+        let daily = EvaluateHealthTrendUseCase.validDailyValues(
+            metric: metric, days: source.points.map { .init(date: $0.date, value: $0.value) }, calendar: .current
+        )
+        let completedEnd = trendComparison?.referenceDate ?? Calendar.current.startOfDay(for: source.referenceDate)
+        return daily.filter { $0.key < completedEnd }
+            .map { ChartDataPoint(date: $0.key, value: $0.value) }.sorted { $0.date < $1.date }
     }
 
     private func recomputeExerciseTotals() {
@@ -345,6 +452,12 @@ final class MetricDetailViewModel {
 
     /// Resets scroll position to show the current period (latest data at the right edge).
     private func resetScrollPosition() {
+        if selectedPeriod == .month, showTrendComparison,
+           let start = Calendar.current.date(byAdding: .day, value: -31,
+                                             to: Calendar.current.startOfDay(for: historyReferenceDate)) {
+            scrollPosition = start
+            return
+        }
         let range = selectedPeriod.dateRange(offset: 0, referenceDate: historyReferenceDate)
         scrollPosition = range.start
     }
@@ -382,9 +495,14 @@ final class MetricDetailViewModel {
     func stepVisiblePeriod(by direction: Int) {
         guard direction == -1 || direction == 1 else { return }
         guard direction == -1 ? canStepBackward : canStepForward else { return }
-        scrollPosition = scrollPosition.addingTimeInterval(
-            Double(direction) * selectedPeriod.visibleDomainSeconds
-        )
+        if selectedPeriod == .month && showTrendComparison,
+           let stepped = Calendar.current.date(byAdding: .day, value: direction * 31, to: scrollPosition) {
+            scrollPosition = stepped
+        } else {
+            scrollPosition = scrollPosition.addingTimeInterval(
+                Double(direction) * selectedPeriod.visibleDomainSeconds
+            )
+        }
     }
 
     private func historyWindow(around position: Date) -> (start: Date, end: Date) {
@@ -562,12 +680,6 @@ final class MetricDetailViewModel {
 
     private func loadSleepData(requestID: Int) async throws {
         let range = extendedRange
-
-        // Load summary cards once (independent of selected period).
-        if !hasLoadedSleepInsightCards {
-            await loadSleepInsightCards(requestID: requestID)
-        }
-        guard isCurrentReloadRequest(requestID) else { return }
 
         do {
             // Week+ mode: daily sleep with stage breakdown

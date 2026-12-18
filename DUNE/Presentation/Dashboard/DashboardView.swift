@@ -199,7 +199,8 @@ struct DashboardView: View {
             CumulativeStressDetailView(stressScore: stressScore, scoreRefreshService: scoreRefreshService)
         }
         .navigationDestination(for: HealthMetric.self) { metric in
-            MetricDetailView(metric: metric)
+            MetricDetailView(metric: metric,
+                             openTrendComparison: viewModel.healthTrendComparisons[metric.category]?.direction != nil)
         }
         .navigationDestination(for: AllDataDestination.self) { destination in
             AllDataView(category: destination.category)
@@ -764,6 +765,7 @@ struct DashboardView: View {
     private func loadDashboard() async {
         viewModel.recentHighRPEStreak = DashboardViewModel.computeHighRPEStreak(from: exerciseRecords)
         await viewModel.loadData(canLoadHealthKitData: canLoadHealthKitData)
+        await viewModel.loadHealthTrendComparisons(canLoadHealthKitData: canLoadHealthKitData)
         viewModel.updateYesterdayWorkoutSummary(from: Array(exerciseRecords))
         guard !viewModel.isLoading else { return }
         if !hasAppeared {
@@ -939,7 +941,8 @@ struct DashboardView: View {
         Button {
             openMetric(card.metric)
         } label: {
-            TodayMetricCard(data: card, isWorkout: isWorkout)
+            TodayMetricCard(data: card, isWorkout: isWorkout,
+                            trendComparison: viewModel.healthTrendComparisons[card.category])
         }
         .buttonStyle(.plain)
         .frame(maxWidth: .infinity)

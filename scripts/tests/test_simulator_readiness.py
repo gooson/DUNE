@@ -167,6 +167,51 @@ class SimulatorReadinessCLITests(unittest.TestCase):
                 self.assertIn("  | Tool error\n  | Details from the tool\n", stderr)
                 self.assertNotIn("partial data", stderr)
 
+    def test_explicit_destination_timeout_only_changes_xcode_probe(self):
+        argv = [str(SPEC.origin), "--udid", "owned-watch", "--platform", "watchOS",
+                "--project", "DUNE.xcodeproj", "--scheme", "DUNEWatchTests",
+                "--destination-timeout", "120"]
+        with patch.object(sys, "argv", argv), patch.object(
+            subprocess, "run", side_effect=self.successful_commands()
+        ) as run, redirect_stdout(StringIO()), self.assertRaises(SystemExit) as exit:
+            runpy.run_path(SPEC.origin, run_name="__main__")
+        self.assertEqual(exit.exception.code, 0)
+        self.assertEqual([call.kwargs["timeout"] for call in run.call_args_list], [30, 30, 120])
+
+    def test_remote_readback_retries_once_after_core_simulator_timeout(self):
+        argv = [str(SPEC.origin), "--udid", "owned-watch", "--platform", "watchOS",
+                "--project", "DUNE.xcodeproj", "--scheme", "DUNEWatchTests",
+                "--simctl-timeout", "120", "--destination-timeout", "120", "--retry-once"]
+        timeout = subprocess.TimeoutExpired(self.commands[0], 120)
+        responses = [timeout] + self.successful_commands()
+        stdout = StringIO()
+        with patch.object(sys, "argv", argv), patch.object(
+            subprocess, "run", side_effect=responses
+        ) as run, patch("time.sleep") as sleep, redirect_stdout(stdout), redirect_stderr(
+            StringIO()
+        ), self.assertRaises(SystemExit) as exit:
+            runpy.run_path(SPEC.origin, run_name="__main__")
+        self.assertEqual(exit.exception.code, 0)
+        self.assertIn("Simulator readiness:", stdout.getvalue())
+        self.assertEqual([call.args[0] for call in run.call_args_list], [self.commands[0]] + self.commands)
+        self.assertTrue(all(call.kwargs["timeout"] == 120 for call in run.call_args_list))
+        sleep.assert_called_once_with(5)
+
+    def test_remote_readback_fails_after_second_timeout(self):
+        argv = [str(SPEC.origin), "--udid", "owned-watch", "--platform", "watchOS",
+                "--project", "DUNE.xcodeproj", "--scheme", "DUNEWatchTests",
+                "--simctl-timeout", "120", "--retry-once"]
+        timeout = subprocess.TimeoutExpired(self.commands[0], 120)
+        with patch.object(sys, "argv", argv), patch.object(
+            subprocess, "run", side_effect=[timeout, timeout]
+        ) as run, patch("time.sleep") as sleep, redirect_stdout(StringIO()), redirect_stderr(
+            StringIO()
+        ), self.assertRaises(SystemExit) as exit:
+            runpy.run_path(SPEC.origin, run_name="__main__")
+        self.assertEqual(exit.exception.code, 2)
+        self.assertEqual(run.call_count, 2)
+        sleep.assert_called_once_with(5)
+
     def test_prefers_bounded_tail_of_long_stderr(self):
         failure = subprocess.CalledProcessError(
             1, self.commands[0], stderr="omitted start" + "x" * 3000 + "\nConnection refused")

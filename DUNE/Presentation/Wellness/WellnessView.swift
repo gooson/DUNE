@@ -126,7 +126,8 @@ struct WellnessView: View {
 
                         WellnessSleepSummaryCard(
                             sleepTrend: recentSleepForNightPlan,
-                            sleepMetric: sleepMetric
+                            sleepMetric: sleepMetric,
+                            trendComparison: viewModel.healthTrendComparisons[.sleep]
                         )
 
                         // Independent local records remain available without HealthKit metrics.
@@ -355,7 +356,8 @@ struct WellnessView: View {
         #endif
         // Correction #48: navigationDestination outside conditional blocks
         .navigationDestination(for: HealthMetric.self) { metric in
-            MetricDetailView(metric: metric)
+            MetricDetailView(metric: metric,
+                             openTrendComparison: viewModel.healthTrendComparisons[metric.category]?.direction != nil)
         }
         .navigationDestination(for: AllDataDestination.self) { destination in
             AllDataView(category: destination.category)
@@ -583,7 +585,8 @@ struct WellnessView: View {
                 HStack(alignment: .top, spacing: DS.Spacing.sm) {
                     ForEach(row.cards) { card in
                         NavigationLink(value: card.metric) {
-                            WellnessMetricCard(data: card)
+                            WellnessMetricCard(data: card,
+                                               trendComparison: viewModel.healthTrendComparisons[card.category])
                         }
                         .buttonStyle(CardNavigationButtonStyle())
                         .accessibilityIdentifier("wellness-card-\(card.category.rawValue)")

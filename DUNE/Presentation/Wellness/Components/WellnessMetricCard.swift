@@ -5,6 +5,7 @@ struct WellnessMetricCard: View {
     let data: VitalCardData
     var comparison: WellnessBodyComparison? = nil
     var isBodyMetric = false
+    var trendComparison: HealthTrendComparison? = nil
 
     @Environment(\.colorScheme) private var colorScheme
 
@@ -55,6 +56,7 @@ struct WellnessMetricCard: View {
                 } else {
                     healthContext
                 }
+                HealthTrendSummaryBadge(comparison: trendComparison)
 
                 if !trendValues.isEmpty {
                     WellnessMetricSparkline(values: trendValues, color: tint)

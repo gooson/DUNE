@@ -455,6 +455,8 @@ targets:
     sources:
       - path: ../Shared/PersistentStoreRecoveryView.swift
       - path: ../Shared/DUNEPublicLinks.swift
+      - path: ../Shared/WidgetSurfaceAccessibility.swift
+        group: Shared
       - path: ../DUNEVision
       - path: App/AppLogger.swift
       - path: App/AppSection.swift
@@ -485,6 +487,7 @@ targets:
       - path: Data/Persistence/Models/HourlyScoreSnapshot.swift
       - path: Data/Persistence/Migration/PersistentStoreRecovery.swift
       - path: Data/Persistence/NotificationSettingsStore.swift
+      - path: Data/Persistence/HealthTrendSettingsStore.swift
       - path: Data/Persistence/NotificationThrottleStore.swift
       - path: Data/Persistence/PersonalRecordStore.swift
       # Shared health-query services apply the same deleted-workout visibility policy.
@@ -515,6 +518,7 @@ targets:
       - path: Presentation/Shared/Extensions/Double+Formatting.swift
       - path: Presentation/Shared/Extensions/TimeInterval+Formatting.swift
       - path: Presentation/Shared/Extensions/ExerciseRecord+WeeklyVolume.swift
+      - path: Presentation/Shared/Extensions/WorkoutSummary+Dedup.swift
       - path: Presentation/Shared/Extensions/MuscleGroup+View.swift
       - path: Presentation/Shared/Extensions/FatigueLevel+DisplayName.swift
       - path: Presentation/Immersive/VisionImmersiveExperienceViewModel.swift

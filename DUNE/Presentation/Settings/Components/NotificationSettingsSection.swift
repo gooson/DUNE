@@ -41,6 +41,7 @@ struct NotificationSettingsSection: View {
                 postureReminderSection
             case .healthAlerts:
                 healthAlertsSection
+                HealthTrendSettingsSection()
             case .bedtime:
                 bedtimeReminderSection
             case .otherAlerts:
@@ -214,6 +215,7 @@ extension HealthInsight.InsightType {
         case .lifeChecklistReminder: "Life Checklist"
         case .postureReminder: "Posture Reminder"
         case .dailyDigest: "Daily Digest"
+        case .healthTrend: "Trend Change"
         }
     }
 
@@ -232,6 +234,7 @@ extension HealthInsight.InsightType {
         case .lifeChecklistReminder: "checklist"
         case .postureReminder: "figure.stand"
         case .dailyDigest: "doc.text"
+        case .healthTrend: "chart.line.uptrend.xyaxis"
         }
     }
 }

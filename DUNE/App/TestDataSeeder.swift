@@ -141,6 +141,8 @@ enum TestDataSeeder {
             SimulatorAdvancedMockDataModeStore.storageKey,
             SimulatorAdvancedMockDataModeStore.referenceDateStorageKey,
             "\(bundleID).notificationInbox.items",
+            "\(bundleID).healthTrend.enabled",
+            "\(bundleID).healthTrend.showValues",
             "\(bundleID).workoutRewards.state",
             "\(bundleID).today.pinnedMetricCategories",
             "\(bundleID).whatsNew.lastOpenedBuild"
@@ -148,6 +150,9 @@ enum TestDataSeeder {
 
         for key in keys {
             defaults.removeObject(forKey: key)
+        }
+        for metric in HealthTrendMetric.allCases {
+            defaults.removeObject(forKey: "\(bundleID).healthTrend.metric.\(metric.rawValue)")
         }
     }
 
@@ -1285,6 +1290,17 @@ enum TestDataSeeder {
                 date: calendar.date(byAdding: .minute, value: -45, to: now) ?? now
             )
         ]
+
+        if ProcessInfo.processInfo.arguments.contains("--ui-health-trend-alert-fixture") {
+            insights.insert(HealthInsight(
+                type: .healthTrend,
+                title: "Health Trend Route Fixture",
+                body: "Recent sleep average 4h 40m. Previous average 6h 20m.",
+                severity: .attention,
+                date: referenceDate,
+                route: .healthTrend(metric: .sleep, referenceDate: now)
+            ), at: 0)
+        }
 
         if scenario == .notificationRoutingSeeded {
             if ProcessInfo.processInfo.arguments.contains("--ui-design-map-nightly-hrv") {
