@@ -93,12 +93,19 @@ final class PersonalRecordStore: @unchecked Sendable {
     /// Returns the list of newly achieved PR types.
     @discardableResult
     func updateIfNewRecords(_ workout: WorkoutSummary) -> [PersonalRecordType] {
+        updateIfNewRecordsWithPrevious(workout).newTypes
+    }
+
+    /// Returns the exact previous winners observed by this mutation, even during concurrent sync.
+    func updateIfNewRecordsWithPrevious(
+        _ workout: WorkoutSummary
+    ) -> (newTypes: [PersonalRecordType], previous: [PersonalRecordType: PersonalRecord]) {
         Self.mutationLock.lock()
         defer { Self.mutationLock.unlock() }
         let existing = readRecords(for: workout.activityType)
         let newTypes = PersonalRecordService.detectNewRecords(workout: workout, existingRecords: existing)
         let previousWinners = existing.compactMap { $0.value.workoutID == workout.id ? $0.key : nil }
-        guard !newTypes.isEmpty || !previousWinners.isEmpty else { return [] }
+        guard !newTypes.isEmpty || !previousWinners.isEmpty else { return ([], existing) }
         let observed = PersonalRecordService.buildRecords(from: workout, types: Array(Set(newTypes + previousWinners)))
         var updated = existing
         for (type, record) in observed {
@@ -108,7 +115,7 @@ final class PersonalRecordStore: @unchecked Sendable {
             }
         }
         if updated != existing { saveRecords(updated, for: workout.activityType) }
-        return newTypes
+        return (newTypes, existing)
     }
 
     /// Returns all records across all activity types.
@@ -182,11 +189,13 @@ final class PersonalRecordStore: @unchecked Sendable {
     @discardableResult
     func evaluateReward(
         for workout: WorkoutSummary,
-        newPRTypes: [PersonalRecordType]
+        newPRTypes: [PersonalRecordType],
+        previousRecords: [PersonalRecordType: PersonalRecord] = [:]
     ) -> WorkoutRewardOutcome {
         Self.mutationLock.lock()
         defer { Self.mutationLock.unlock() }
         var state = loadRewardState()
+        let previousSummary = summary(from: state)
         func unchanged() -> WorkoutRewardOutcome {
             WorkoutRewardOutcome(events: [], representativeEvent: nil, unlockedBadges: [], summary: summary(from: state))
         }
@@ -360,12 +369,92 @@ final class PersonalRecordStore: @unchecked Sendable {
         trimProcessedWorkoutSignatures(&state)
         saveRewardState(state)
 
+        let representative = selectRepresentativeEvent(from: newEvents)
+        let currentSummary = summary(from: state)
         return WorkoutRewardOutcome(
             events: newEvents,
-            representativeEvent: selectRepresentativeEvent(from: newEvents),
+            representativeEvent: representative,
             unlockedBadges: unlockedBadges,
-            summary: summary(from: state)
+            summary: currentSummary,
+            celebration: representative.flatMap {
+                celebrationSnapshot(event: $0, workout: workout, prTypes: uniquePRTypes,
+                                    previousRecords: previousRecords, milestone: milestone,
+                                    badges: unlockedBadges, previousSummary: previousSummary,
+                                    currentSummary: currentSummary)
+            }
         )
+    }
+
+    /// Uses awarded values directly; event copy is never parsed to reconstruct facts.
+    private func celebrationSnapshot(
+        event: WorkoutRewardEvent, workout: WorkoutSummary, prTypes: [PersonalRecordType],
+        previousRecords: [PersonalRecordType: PersonalRecord], milestone: WorkoutMilestoneAchievement?,
+        badges: [WorkoutBadgeAward], previousSummary: WorkoutRewardSummary,
+        currentSummary: WorkoutRewardSummary
+    ) -> CelebrationSnapshot? {
+        func recordMetric(_ type: PersonalRecordType, value: Double, previous: Double? = nil) -> CelebrationSnapshot.Metric? {
+            let unit: CelebrationSnapshot.Unit
+            let divisor: Double
+            switch type {
+            case .fastestPace: unit = .secondsPerKilometer; divisor = 1
+            case .longestDistance: unit = .kilometers; divisor = 1_000
+            case .highestElevation: unit = .meters; divisor = 1
+            case .highestCalories: unit = .kilocalories; divisor = 1
+            case .longestDuration: unit = .minutes; divisor = 60
+            }
+            let reference = previous.flatMap { $0.isFinite && $0 > 0 ? $0 / divisor : nil }
+            let metric = CelebrationSnapshot.Metric(label: type.localizedSubtitle, value: value / divisor, unit: unit,
+                                                    reference: reference, referenceKind: reference == nil ? nil : .previous)
+            return metric.isValid ? metric : nil
+        }
+        func milestoneMetric(_ value: WorkoutMilestoneAchievement) -> CelebrationSnapshot.Metric {
+            let unit: CelebrationSnapshot.Unit
+            let label: String
+            let divisor: Double
+            switch value.metric {
+            case .distanceMeters: unit = .kilometers; label = String(localized: "Distance"); divisor = 1_000
+            case .stepCount: unit = .steps; label = String(localized: "Steps"); divisor = 1
+            case .durationSeconds: unit = .minutes; label = String(localized: "Duration"); divisor = 60
+            }
+            return .init(label: label, value: value.achievedValue / divisor, unit: unit,
+                         reference: value.threshold / divisor, referenceKind: .goal)
+        }
+        let kind: CelebrationSnapshot.Kind
+        let metrics: [CelebrationSnapshot.Metric]
+        switch event.kind {
+        case .personalRecord:
+            kind = .personalRecord
+            metrics = prTypes.compactMap { type in
+                guard let value = PersonalRecordService.recordValue(for: type, from: workout) else { return nil }
+                let previous = previousRecords[type].flatMap { $0.workoutID != workout.id ? $0.value : nil }
+                return recordMetric(type, value: value, previous: previous)
+            }
+        case .milestone:
+            kind = .milestone
+            metrics = milestone.map { [milestoneMetric($0)] } ?? []
+        case .badgeUnlocked:
+            kind = .badge
+            metrics = badges.compactMap { award in
+                switch award.kind {
+                case .personalRecord(let type, let value):
+                    return value.flatMap { recordMetric(type, value: $0) }
+                case .milestone(let milestone): return milestoneMetric(milestone)
+                }
+            }
+        case .levelUp:
+            kind = .level
+            guard let level = event.levelAfterEvent else { return nil }
+            metrics = [
+                .init(label: String(localized: "Level"), value: Double(level), unit: .level,
+                      reference: Double(previousSummary.level), referenceKind: .previous),
+                .init(label: String(localized: "Total Points"), value: Double(currentSummary.totalPoints), unit: .points)
+            ]
+        }
+        let subtitle = metrics.isEmpty ? event.detail : workout.activityType.typeName
+        let snapshot = CelebrationSnapshot(id: event.id, occurredAt: event.date, kind: kind,
+                                           title: event.title, subtitle: subtitle,
+                                           workoutID: workout.id, metrics: Array(metrics.prefix(6)))
+        return snapshot.encoded() != nil ? snapshot : nil
     }
 
     // MARK: - Private (Records)

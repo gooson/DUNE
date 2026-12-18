@@ -4,6 +4,18 @@ import Testing
 
 @Suite("EvaluateHealthInsightUseCase")
 struct EvaluateHealthInsightUseCaseTests {
+    @Test("Step achievement captures actual total and rejects invalid samples")
+    func stepSnapshot() {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let result = EvaluateHealthInsightUseCase.evaluateStepGoal(todaySteps: 12_345, now: now)
+        #expect(result?.celebration?.metrics.first?.value == 12_345)
+        #expect(result?.celebration?.metrics.first?.reference == 10_000)
+        #expect(result?.celebration?.occurredAt == now)
+        #expect(EvaluateHealthInsightUseCase.evaluateStepGoal(todaySteps: .infinity) == nil)
+        #expect(EvaluateHealthInsightUseCase.evaluateStepGoal(todaySteps: .nan) == nil)
+        #expect(EvaluateHealthInsightUseCase.evaluateStepGoal(todaySteps: 200_001) == nil)
+    }
+
     private let calendar: Calendar = {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(secondsFromGMT: 0) ?? .gmt

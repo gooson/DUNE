@@ -12,6 +12,8 @@ enum WatchRoute: Hashable {
     case workoutAdjustment(UUID)
     case postureSettings
     case intake
+    case celebration(CelebrationSnapshot)
+    case celebrationAlert(CelebrationSnapshot?)
 }
 
 // WorkoutSessionTemplate needs Hashable for navigation value
@@ -38,13 +40,17 @@ struct ContentView: View {
 
     @Environment(WatchConnectivityManager.self) private var connectivity
     @State private var workoutManager = WorkoutManager.shared
+    @State private var celebrationNavigation = WatchCelebrationNavigation.shared
+#if DEBUG && targetEnvironment(simulator)
+    @State private var celebrationNotificationScheduled = false
+#endif
 
     /// Captured once when session ends to avoid stale Date() on every body recompute.
     @State private var sessionEndDate: Date?
 
     /// Explicit path so we can pop pushed views when the root switches
     /// to SessionPagingView (correction #57).
-    @State private var navigationPath = NavigationPath()
+    @State private var navigationPath: [WatchRoute] = []
 
     private var navigationObserverState: NavigationObserverState {
         NavigationObserverState(
@@ -93,10 +99,27 @@ struct ContentView: View {
                     PostureMonitorSettingsView()
                 case .intake:
                     WatchIntakeView()
+                case .celebration(let snapshot):
+                    celebrationReveal(for: snapshot)
+                case .celebrationAlert(let snapshot):
+                    ScrollView {
+                        WatchCelebrationNotificationBody(snapshot: snapshot,
+                                                         fallbackTitle: String(localized: "Achievement"),
+                                                         fallbackBody: String(localized: "Your progress is ready."))
+                    }
+                    .accessibilityIdentifier("watch.celebration.alert-preview-scroll")
                 }
             }
         }
         .environment(workoutManager)
+#if DEBUG && targetEnvironment(simulator)
+        .overlay(alignment: .top) {
+            if celebrationNotificationScheduled && navigationPath.isEmpty {
+                Text(verbatim: "Scheduled").font(.caption2)
+                    .accessibilityIdentifier("watch.celebration.system.scheduled")
+            }
+        }
+#endif
         .onChange(of: navigationObserverState) { old, new in
             let startedWorkout = !old.isActive && new.isActive
             let endedWorkout = !old.isSessionEnded && new.isSessionEnded
@@ -107,21 +130,32 @@ struct ContentView: View {
 
             // Avoid repeated NavigationStack updates in the same frame.
             guard startedWorkout || endedWorkout else { return }
-            guard navigationPath.count > 0 else { return }
-            navigationPath = NavigationPath()
+            guard !navigationPath.isEmpty else { return }
+            navigationPath = []
         }
         .onChange(of: workoutManager.isSessionEnded) { _, ended in
             if !ended {
                 sessionEndDate = nil
                 routePendingAdjustmentIfPossible()
+                routePendingCelebrationIfPossible()
             }
+        }
+        .onChange(of: workoutManager.isActive) { _, active in
+            if !active { routePendingCelebrationIfPossible() }
         }
         .onChange(of: connectivity.workoutAdjustmentNavigationID) { _, _ in
             routePendingAdjustmentIfPossible()
         }
+        .onChange(of: celebrationNavigation.pending?.id) { _, _ in
+            routePendingCelebrationIfPossible()
+        }
+        .onChange(of: navigationPath) { _, _ in
+            routePendingCelebrationIfPossible()
+        }
         .task {
             await workoutManager.recoverSession()
             routePendingAdjustmentIfPossible()
+            routePendingCelebrationIfPossible()
 #if DEBUG && targetEnvironment(simulator)
             if ProcessInfo.processInfo.arguments.contains("--ui-watch-direct-running") ||
                ProcessInfo.processInfo.arguments.contains("--ui-watch-direct-outdoor-running"),
@@ -130,6 +164,21 @@ struct ContentView: View {
                 let outdoor = ProcessInfo.processInfo.arguments.contains("--ui-watch-direct-outdoor-running")
                 try? await workoutManager.startCardioSession(activityType: .running, isOutdoor: outdoor)
             }
+            if let fixture = WatchCelebrationFixture.from(arguments: ProcessInfo.processInfo.arguments, prefix: "--ui-watch-celebration=") {
+                celebrationNavigation.enqueue(fixture)
+                routePendingCelebrationIfPossible()
+            } else if let fixture = WatchCelebrationFixture.from(arguments: ProcessInfo.processInfo.arguments, prefix: "--ui-watch-celebration-from-intake=") {
+                navigationPath.append(.intake)
+                celebrationNavigation.enqueue(fixture)
+                routePendingCelebrationIfPossible()
+            } else if let fixture = WatchCelebrationFixture.from(arguments: ProcessInfo.processInfo.arguments, prefix: "--ui-watch-celebration-alert=") {
+                navigationPath.append(WatchRoute.celebrationAlert(fixture))
+            } else if ProcessInfo.processInfo.arguments.contains("--ui-watch-celebration-alert-fallback") {
+                navigationPath.append(WatchRoute.celebrationAlert(nil))
+            }
+            if ProcessInfo.processInfo.arguments.contains("--ui-watch-celebration-system-notification") {
+                celebrationNotificationScheduled = await WatchCelebrationFixture.scheduleSystemNotification()
+            }
 #endif
         }
     }
@@ -137,8 +186,37 @@ struct ContentView: View {
     private func routePendingAdjustmentIfPossible() {
         guard !workoutManager.isActive, !workoutManager.isSessionEnded,
               let id = connectivity.workoutAdjustmentNavigationID else { return }
-        navigationPath = NavigationPath()
+        navigationPath = []
         navigationPath.append(WatchRoute.workoutAdjustment(id))
         connectivity.consumeWorkoutAdjustmentNavigation()
+    }
+
+    private func routePendingCelebrationIfPossible() {
+        guard !workoutManager.isActive, !workoutManager.isSessionEnded,
+              connectivity.workoutAdjustmentNavigationID == nil else { return }
+        if let top = navigationPath.last {
+            switch top {
+            case .celebration, .celebrationAlert, .workoutAdjustment:
+                return
+            default:
+                break
+            }
+        }
+        guard let snapshot = celebrationNavigation.consume() else { return }
+        navigationPath.append(WatchRoute.celebration(snapshot))
+    }
+
+    @ViewBuilder
+    private func celebrationReveal(for snapshot: CelebrationSnapshot) -> some View {
+#if DEBUG && targetEnvironment(simulator)
+        if ProcessInfo.processInfo.arguments.contains("--ui-watch-celebration-accessibility") {
+            WatchCelebrationRevealView(snapshot: snapshot, forceReducedMotion: true)
+                .dynamicTypeSize(.accessibility3)
+        } else {
+            WatchCelebrationRevealView(snapshot: snapshot)
+        }
+#else
+        WatchCelebrationRevealView(snapshot: snapshot)
+#endif
     }
 }

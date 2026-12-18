@@ -160,7 +160,8 @@ final class NotificationInboxManager: @unchecked Sendable {
                 body: fallbackBody,
                 severity: .informational,
                 date: fallbackDate,
-                route: route
+                route: route,
+                celebration: CelebrationSnapshot.decode(userInfo: userInfo)
             )
             let item = recordSentInsight(insight)
             _ = open(itemID: item.id)
@@ -187,6 +188,9 @@ final class NotificationInboxManager: @unchecked Sendable {
             UserInfoKeys.itemID: item.id,
             UserInfoKeys.insightType: item.insightType.rawValue
         ]
+        if let data = item.celebration?.encoded() {
+            userInfo[CelebrationSnapshot.userInfoKey] = data.base64EncodedString()
+        }
         guard let route = item.route else { return userInfo }
 
         switch route.destination {

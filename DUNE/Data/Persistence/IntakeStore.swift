@@ -80,6 +80,12 @@ final class IntakePhoneStore {
     func goals(on day: Date) -> IntakeGoals { ledger.goals(on: day) }
     func candidatePairs(on day: Date) -> [IntakeCandidatePair] { ledger.candidatePairs(on: day) }
 
+    /// The committed phone ledger is the sole water source for goal notifications.
+    func confirmedWaterGoal(on day: Date) -> (value: Int, goal: Int)? {
+        guard !loadingFailed else { return nil }
+        return ledger.confirmedWaterGoal(on: day, now: Date())
+    }
+
     var favorites: [CoffeeServing] { ledger.coffeeFavorites?.map(\.serving) ?? [] }
 
     func saveFavorite(_ serving: CoffeeServing) throws {
@@ -162,10 +168,16 @@ final class IntakePhoneStore {
     private func commit(_ next: IntakeLedger) throws {
         guard !loadingFailed else { throw IntakeError.storageUnavailable }
         guard next != ledger else { return }
+        let now = Date()
+        let previousGoal = confirmedWaterGoal(on: now)
         var next = next
         next.revision = ledger.revision + 1
         try file.save(next)
         ledger = next
+        if let goal = confirmedWaterGoal(on: now), goal.value >= goal.goal,
+           previousGoal?.value != goal.value || previousGoal?.goal != goal.goal {
+            Task { await DailyGoalNotificationCoordinator.shared.evaluateAfterIntakeCommit(now: now) }
+        }
     }
 }
 #endif

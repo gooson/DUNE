@@ -156,6 +156,7 @@ struct WorkoutRewardOutcome: Sendable {
     let representativeEvent: WorkoutRewardEvent?
     let unlockedBadges: [WorkoutBadgeAward]
     let summary: WorkoutRewardSummary
+    var celebration: CelebrationSnapshot? = nil
 }
 
 // MARK: - Badge Evaluation Stats

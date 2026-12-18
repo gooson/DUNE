@@ -25,6 +25,8 @@ enum NotificationHubMetricResolver {
             .sleep
         case .stepGoal:
             .steps
+        case .waterGoal:
+            nil
         case .weightUpdate:
             .weight
         case .bodyFatUpdate:
@@ -73,6 +75,8 @@ enum NotificationHubMetricResolver {
 
     private static func metricValue(for item: NotificationInboxItem) -> Double? {
         switch item.insightType {
+        case .stepGoal:
+            item.celebration?.metrics.first(where: { $0.unit == .steps })?.value ?? firstNumber(in: item.body)
         case .sleepComplete, .sleepDebt:
             parseSleepMinutes(in: item.body)
         case .workoutPR:
@@ -747,6 +751,9 @@ struct NotificationHubView: View {
         if route == .lifeChecklist {
             return (String(localized: "Life Checklist"), "checklist")
         }
+        if route == .notificationHub {
+            return (String(localized: "Notification Detail"), "arrow.triangle.branch")
+        }
 
         guard let category = NotificationHubMetricResolver.category(for: item.insightType),
               !NotificationHubMetricResolver.isMergedBodyComposition(item) else {
@@ -776,6 +783,8 @@ struct NotificationHubView: View {
             DS.Color.sleep
         case .stepGoal:
             DS.Color.steps
+        case .waterGoal:
+            DS.Color.waterAction
         case .weightUpdate, .bodyFatUpdate, .bmiUpdate:
             DS.Color.body
         case .workoutPR:

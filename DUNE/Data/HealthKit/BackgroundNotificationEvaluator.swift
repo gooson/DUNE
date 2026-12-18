@@ -5,6 +5,11 @@ struct StepGoalResolver {
     let stepsService: StepsQuerying
 
     func evaluate(from samples: [HKSample], now: Date = Date()) async -> HealthInsight? {
+        guard let total = await resolveTotal(from: samples, now: now) else { return nil }
+        return EvaluateHealthInsightUseCase.evaluateStepGoal(todaySteps: total, now: now)
+    }
+
+    func resolveTotal(from samples: [HKSample], now: Date) async -> Double? {
         let hasNewSteps = samples
             .compactMap { $0 as? HKQuantitySample }
             .contains { $0.quantity.doubleValue(for: .count()) > 0 }
@@ -14,7 +19,7 @@ struct StepGoalResolver {
             guard let total = try await stepsService.fetchSteps(for: now), total > 0 else {
                 return nil
             }
-            return EvaluateHealthInsightUseCase.evaluateStepGoal(todaySteps: total)
+            return total
         } catch {
             AppLogger.notification.error("[BGEvaluator] Failed to resolve today's step total: \(error.localizedDescription)")
             return nil
@@ -77,6 +82,9 @@ final class BackgroundNotificationEvaluator: Sendable {
     private let sleepResolver: SleepNotificationResolver
     private let trendResolver: HealthTrendNotificationResolver
     private let nightlyHRVResolver: NightlyHRVNotificationResolver
+#if os(iOS)
+    private let dailyGoalCoordinator: DailyGoalNotificationCoordinator
+#endif
 
     init(
         store: HKHealthStore,
@@ -101,9 +109,14 @@ final class BackgroundNotificationEvaluator: Sendable {
         self.sleepResolver = SleepNotificationResolver(
             sleepService: sleepService ?? SleepQueryService(manager: healthKitManager)
         )
-        self.stepGoalResolver = StepGoalResolver(
-            stepsService: stepsService ?? StepsQueryService(manager: healthKitManager)
+        let resolvedStepsService = stepsService ?? StepsQueryService(manager: healthKitManager)
+        self.stepGoalResolver = StepGoalResolver(stepsService: resolvedStepsService)
+#if os(iOS)
+        self.dailyGoalCoordinator = DailyGoalNotificationCoordinator(
+            delivery: notificationService, stepsService: resolvedStepsService,
+            settings: settingsStore, throttle: throttleStore
         )
+#endif
         self.nightlyHRVResolver = NightlyHRVNotificationResolver(
             query: nightlyHRVQuery ?? NightlyHRVQueryService(manager: healthKitManager),
             settings: settingsStore,
@@ -137,16 +150,26 @@ final class BackgroundNotificationEvaluator: Sendable {
         }
         if sampleType == HKCategoryType(.sleepAnalysis) {
             async let hrv: Void = nightlyHRVResolver.evaluate(now: now)
-            await evaluateOtherNotification(sampleType: sampleType)
+            await evaluateOtherNotification(sampleType: sampleType, now: now)
             await hrv
             return
         }
-        await evaluateOtherNotification(sampleType: sampleType)
+        await evaluateOtherNotification(sampleType: sampleType, now: now)
     }
 
-    private func evaluateOtherNotification(sampleType: HKSampleType) async {
+    private func evaluateOtherNotification(sampleType: HKSampleType, now: Date) async {
         let insightType = mapToInsightType(sampleType)
         guard let insightType else { return }
+
+#if os(iOS)
+        if insightType == .stepGoal {
+            guard settingsStore.isEnabled(for: .stepGoal) || settingsStore.isEnabled(for: .waterGoal) else { return }
+            let samples = await fetchNewSamples(for: sampleType)
+            guard let total = await stepGoalResolver.resolveTotal(from: samples, now: now) else { return }
+            await dailyGoalCoordinator.evaluateWithWater(now: now, steps: total)
+            return
+        }
+#endif
 
         // Check user preference
         guard settingsStore.isEnabled(for: insightType) else { return }
@@ -268,7 +291,7 @@ final class BackgroundNotificationEvaluator: Sendable {
             return evaluateBMISamples(samples)
         case .workoutPR:
             return evaluateWorkoutSamples(samples)
-        case .hrvAnomaly, .lifeChecklistReminder, .postureReminder, .dailyDigest, .healthTrend:
+        case .hrvAnomaly, .lifeChecklistReminder, .postureReminder, .dailyDigest, .healthTrend, .waterGoal:
             return nil
         }
     }
@@ -316,10 +339,11 @@ final class BackgroundNotificationEvaluator: Sendable {
         guard let workout = samples.compactMap({ $0 as? HKWorkout }).last else { return nil }
 
         let summary = buildWorkoutSummary(from: workout)
-        let newPRTypes = PersonalRecordStore.shared.updateIfNewRecords(summary)
+        let update = PersonalRecordStore.shared.updateIfNewRecordsWithPrevious(summary)
         let rewardOutcome = PersonalRecordStore.shared.evaluateReward(
             for: summary,
-            newPRTypes: newPRTypes
+            newPRTypes: update.newTypes,
+            previousRecords: update.previous
         )
         guard let representativeEvent = rewardOutcome.representativeEvent else {
             return nil
@@ -328,7 +352,8 @@ final class BackgroundNotificationEvaluator: Sendable {
         return EvaluateHealthInsightUseCase.evaluateWorkoutReward(
             activityName: summary.activityType.typeName,
             representativeEvent: representativeEvent,
-            unlockedBadges: rewardOutcome.unlockedBadges
+            unlockedBadges: rewardOutcome.unlockedBadges,
+            celebration: rewardOutcome.celebration
         )
     }
 

@@ -53,6 +53,18 @@ struct NotificationSettingsStoreTests {
         #expect(store.isEnabled(for: .workoutPR) == true)
     }
 
+    @Test("Existing disabled goal alerts remain disabled on upgrade, then can be controlled independently")
+    func migrateGoalPreference() {
+        let defaults = UserDefaults(suiteName: "test.notifSettings.\(UUID().uuidString)")!
+        let legacyKey = (Bundle.main.bundleIdentifier ?? "com.dailve") + ".notificationSettings.stepGoal"
+        defaults.set(false, forKey: legacyKey)
+        let updated = NotificationSettingsStore(defaults: defaults)
+        #expect(!updated.isEnabled(for: .waterGoal))
+        updated.setEnabled(true, for: .waterGoal)
+        #expect(updated.isEnabled(for: .waterGoal))
+        #expect(!updated.isEnabled(for: .stepGoal))
+    }
+
     // MARK: - Master toggle
 
     @Test("setAllEnabled(false) disables all types")

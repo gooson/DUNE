@@ -7,7 +7,11 @@ final class WatchPlanNotificationDelegate: NSObject, UNUserNotificationCenterDel
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
                                 withCompletionHandler completionHandler: @escaping () -> Void) {
-        if response.actionIdentifier == UNNotificationDefaultActionIdentifier,
+        let action = response.actionIdentifier
+        if (action == UNNotificationDefaultActionIdentifier || action == CelebrationSnapshot.openActionIdentifier),
+           let snapshot = WatchCelebrationCategory.snapshot(from: response.notification.request.content) {
+            Task { @MainActor in WatchCelebrationNavigation.shared.enqueue(snapshot) }
+        } else if action == UNNotificationDefaultActionIdentifier,
            let raw = response.notification.request.content.userInfo["workoutPlanAdjustmentID"] as? String,
            let id = UUID(uuidString: raw) {
             Task { @MainActor in WatchConnectivityManager.shared.handleWorkoutAdjustmentNotification(id: id) }
@@ -17,7 +21,14 @@ final class WatchPlanNotificationDelegate: NSObject, UNUserNotificationCenterDel
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
                                 withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
-        // Other notifications keep their existing default foreground presentation.
-        completionHandler(notification.request.content.userInfo["workoutPlanAdjustmentID"] == nil ? [] : [.banner, .sound])
+        completionHandler(Self.foregroundOptions(for: notification.request.content))
+    }
+
+    static func foregroundOptions(for content: UNNotificationContent) -> UNNotificationPresentationOptions {
+        // The user controls whether to open the alert; routing itself waits until the workout is idle.
+        if content.userInfo["workoutPlanAdjustmentID"] != nil || WatchCelebrationCategory.snapshot(from: content) != nil {
+            return [.banner, .sound]
+        }
+        return []
     }
 }

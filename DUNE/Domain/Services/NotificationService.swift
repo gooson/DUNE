@@ -13,6 +13,9 @@ protocol NotificationService: Sendable {
     /// Sends a local notification for the given health insight.
     func send(_ insight: HealthInsight) async
 
+    /// Returns true only after a daily goal request has been accepted for delivery.
+    func sendDailyGoal(_ insight: HealthInsight) async -> Bool
+
     /// Sends a local notification, replacing any existing notification with the given identifier.
     func send(_ insight: HealthInsight, replacingIdentifier: String) async
 }

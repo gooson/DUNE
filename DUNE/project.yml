@@ -156,6 +156,8 @@ targets:
         group: Shared
       - path: ../Shared/WatchWorkoutSnapshot.swift
         group: Shared
+      - path: ../Shared/CelebrationSnapshot.swift
+        group: Shared
       - path: ../Shared/AVRunningVoiceSpeaker.swift
         group: Shared
       # Shared Widget Data
@@ -259,6 +261,8 @@ targets:
       - path: Data/Persistence/IntakeStore.swift
       - path: Domain/Models/WorkoutMirrorRetryPolicy.swift
       - path: ../Shared/WatchWorkoutSnapshot.swift
+        group: Shared
+      - path: ../Shared/CelebrationSnapshot.swift
         group: Shared
       - path: Domain/Models/WorkoutStrengthArchive.swift
       - path: Domain/Models/HealthMetric.swift
@@ -456,6 +460,8 @@ targets:
       - path: ../Shared/PersistentStoreRecoveryView.swift
       - path: ../Shared/DUNEPublicLinks.swift
       - path: ../Shared/WidgetSurfaceAccessibility.swift
+        group: Shared
+      - path: ../Shared/CelebrationSnapshot.swift
         group: Shared
       - path: ../DUNEVision
       - path: App/AppLogger.swift

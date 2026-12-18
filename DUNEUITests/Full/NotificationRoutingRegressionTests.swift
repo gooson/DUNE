@@ -267,3 +267,45 @@ final class NotificationMetricResponseRoutingUITests: SeededUITestBaseCase {
         XCTAssertTrue(hub.waitForExistence(timeout: 8), "Back should return to the notification hub")
     }
 }
+
+@MainActor
+final class GoalInboxRoutingUITests: SeededUITestBaseCase {
+    override var uiScenario: LaunchScenario? { .notificationRoutingSeeded }
+    override var additionalLaunchArguments: [String] {
+        ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR", "--ui-goal-inbox-fixture",
+         "--ui-disable-animations", "-morningBriefingDisabled", "YES"]
+    }
+
+    func testGroupedAndWaterGoalsOpenMessagesWhileSingleStepsOpenMetric() {
+        navigateToDashboard()
+        let bell = app.descendants(matching: .any)[AXID.dashboardToolbarNotifications].firstMatch
+        XCTAssertTrue(bell.waitForExistence(timeout: 10))
+        bell.tap()
+        let inbox = app.descendants(matching: .any)[AXID.notificationHubScreen].firstMatch
+        XCTAssertTrue(inbox.waitForExistence(timeout: 8))
+
+        for (title, kind) in [("걸음·수분 목표 달성", "grouped"), ("수분 목표 달성", "water")] {
+            let row = app.staticTexts[title].firstMatch
+            for _ in 0..<8 where !row.isHittable { inbox.swipeUp() }
+            XCTAssertTrue(row.isHittable, title)
+            addScreenshotAttachment(named: "watch-celebration-phone-inbox-\(kind)-row-ko")
+            row.tap()
+            XCTAssertTrue(app.descendants(matching: .any)["notification-message-detail-screen"].firstMatch
+                .waitForExistence(timeout: 8), title)
+            addScreenshotAttachment(named: "watch-celebration-phone-inbox-\(kind)-ko")
+            let railBack = app.buttons["BackButton"].firstMatch
+            let back = railBack.exists && railBack.isHittable ? railBack : app.navigationBars.buttons.firstMatch
+            XCTAssertTrue(back.waitForExistence(timeout: 5) && back.isHittable)
+            back.tap()
+            XCTAssertTrue(inbox.waitForExistence(timeout: 5))
+        }
+
+        let single = app.staticTexts["걸음 수 목표 달성"].firstMatch
+        for _ in 0..<8 where !single.isHittable { inbox.swipeUp() }
+        XCTAssertTrue(single.isHittable)
+        single.tap()
+        XCTAssertTrue(app.descendants(matching: .any)[AXID.metricDetailScreen("steps")].firstMatch
+            .waitForExistence(timeout: 8))
+        addScreenshotAttachment(named: "watch-celebration-phone-inbox-single-steps-ko")
+    }
+}
