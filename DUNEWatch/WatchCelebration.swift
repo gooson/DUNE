@@ -131,6 +131,8 @@ struct WatchCelebrationNotificationBody: View {
             }
         }
         .environment(\.appTheme, notificationTheme ?? appTheme)
+        .environment(\.colorScheme, .dark)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("watch.celebration.alert")
     }
 }
@@ -150,6 +152,7 @@ struct WatchCelebrationRevealView: View {
                             .font(.footnote.weight(.semibold))
                             .frame(maxWidth: .infinity)
                     }
+                    .buttonStyle(.borderedProminent)
                     .tint(DS.Color.warmGlow)
                     .accessibilityIdentifier("watch.celebration.replay")
                 }
@@ -159,6 +162,7 @@ struct WatchCelebrationRevealView: View {
             }
             .padding(.horizontal, 6)
         }
+        .environment(\.colorScheme, .dark)
         .accessibilityIdentifier("watch.celebration.reveal")
     }
 }
@@ -172,7 +176,7 @@ private struct WatchCelebrationContent: View {
     @State private var progress = 0.0
 
     private var gold: Color { theme.accentColor }
-    private var illustrationHeight: CGFloat { notification ? 66 : 106 }
+    private var illustrationHeight: CGFloat { notification ? 60 : 78 }
     private var phase: Double { reduceMotion ? 1 : progress }
 
     var body: some View {
@@ -183,33 +187,35 @@ private struct WatchCelebrationContent: View {
                     if let activity = activitySubtitle { Text(activity).font(.caption).foregroundStyle(.secondary) }
                     if let primary = snapshot.metrics.first {
                         Text(WatchCelebrationMetrics.formatted(primary.value, unit: primary.unit))
-                            .font(.title3.weight(.bold).monospacedDigit()).foregroundStyle(gold)
+                            .font(.title3.weight(.bold).monospacedDigit())
+                            .foregroundStyle(WatchCelebrationMetrics.color(for: primary.unit, theme: theme))
                             .accessibilityHidden(true)
                     }
                     artwork
                 }
                 .padding(8)
-                .background(.white.opacity(0.10), in: RoundedRectangle(cornerRadius: 16))
+                .background(Color.black.opacity(0.76), in: RoundedRectangle(cornerRadius: 16))
+                .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(.white.opacity(0.12), lineWidth: 0.5) }
                 WatchCelebrationMetrics(snapshot: snapshot)
             } else {
                 artwork
-                if let activity = activitySubtitle { Text(activity).font(.caption).foregroundStyle(gold) }
-                Text(snapshot.title)
-                    .font(.headline)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
                 if snapshot.kind == .goals {
+                    Text("Steps and Water").font(.caption).foregroundStyle(gold)
                     Text("\(snapshot.metrics.count) Goals Reached")
                         .font(.title3.weight(.bold)).foregroundStyle(gold)
-                        .accessibilityHidden(true)
-                } else if let primary = snapshot.metrics.first {
-                    Text(WatchCelebrationMetrics.formatted(primary.value, unit: primary.unit))
-                        .font(.title2.weight(.bold).monospacedDigit())
-                        .foregroundStyle(gold)
+                } else {
+                    if let activity = activitySubtitle { Text(activity).font(.caption2).foregroundStyle(gold) }
+                    Text(snapshot.title).font(.headline).multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityHidden(true)
-                } else if let subtitle = snapshot.subtitle {
-                    Text(subtitle).font(.caption).foregroundStyle(.secondary)
+                    if let primary = snapshot.metrics.first {
+                        Text(WatchCelebrationMetrics.formatted(primary.value, unit: primary.unit))
+                            .font(.title2.weight(.bold).monospacedDigit())
+                            .foregroundStyle(WatchCelebrationMetrics.color(for: primary.unit, theme: theme))
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityHidden(true)
+                    } else if let subtitle = snapshot.subtitle {
+                        Text(subtitle).font(.caption).foregroundStyle(.secondary)
+                    }
                 }
             }
         }
@@ -323,15 +329,12 @@ private struct WatchCelebrationMetrics: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(8)
-        .background(.white.opacity(0.10), in: RoundedRectangle(cornerRadius: 16))
+        .background(Color.black.opacity(0.76), in: RoundedRectangle(cornerRadius: 16))
+        .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(.white.opacity(0.12), lineWidth: 0.5) }
     }
 
     private func metricRow(_ metric: CelebrationSnapshot.Metric, index: Int) -> some View {
-        let color: Color = switch metric.unit {
-        case .steps: DS.Color.steps
-        case .milliliters: .cyan
-        default: theme.accentColor
-        }
+        let color = Self.color(for: metric.unit, theme: theme)
         return HStack(spacing: 5) {
             VStack(alignment: .leading, spacing: 3) {
                 Text(metric.label).font(.caption).foregroundStyle(.secondary)
@@ -358,6 +361,14 @@ private struct WatchCelebrationMetrics: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("watch.celebration.metric.\(index)")
+    }
+
+    static func color(for unit: CelebrationSnapshot.Unit, theme: AppTheme) -> Color {
+        switch unit {
+        case .steps: DS.Color.steps
+        case .milliliters: .cyan
+        default: theme.accentColor
+        }
     }
 
     static func formatted(_ value: Double, unit: CelebrationSnapshot.Unit) -> String {

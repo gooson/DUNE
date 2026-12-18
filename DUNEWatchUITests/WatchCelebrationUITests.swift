@@ -46,9 +46,14 @@ final class WatchCelebrationUITests: WatchUITestBaseCase {
         launchFixture("water", alert: true)
         let alert = app.descendants(matching: .any)["watch.celebration.alert"].firstMatch
         XCTAssertTrue(alert.waitForExistence(timeout: 10))
-        XCTAssertTrue(app.descendants(matching: .any)["watch.celebration.metric.0"].firstMatch.exists)
         XCTAssertFalse(app.descendants(matching: .any)["watch.celebration.alert.fallback"].firstMatch.exists)
         addScreenshotAttachment(named: "watch-celebration-alert-water-ko")
+        let scroll = app.scrollViews["watch.celebration.alert-preview-scroll"].firstMatch
+        let metric = app.descendants(matching: .any)["watch.celebration.metric.0"].firstMatch
+        for _ in 0..<4 where !metric.isHittable { scroll.swipeUp() }
+        XCTAssertTrue(metric.waitForExistence(timeout: 5) && metric.isHittable,
+                      "The actual goal value and comparison must be reachable in the scrollable long look")
+        addScreenshotAttachment(named: "watch-celebration-alert-water-metric-ko")
 
         var configuration = launchConfiguration
         configuration.additionalArguments = ["--ui-watch-celebration-alert-fallback",
@@ -60,7 +65,7 @@ final class WatchCelebrationUITests: WatchUITestBaseCase {
         addScreenshotAttachment(named: "watch-celebration-alert-fallback-ko")
     }
 
-    func testNotificationDoesNotReplaceAnActiveWorkout() {
+    func testWorkoutNotificationDoesNotReplaceAnActiveWorkout() {
         var configuration = launchConfiguration
         configuration.additionalArguments = ["--ui-watch-direct-running", "--ui-watch-celebration=goals",
                                              "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
@@ -92,6 +97,28 @@ final class WatchCelebrationUITests: WatchUITestBaseCase {
         attachment.lifetime = .keepAlways
         add(attachment)
         XCTAssertTrue(shown, "The actual system notification must render the custom long-look body")
+
+        let secondSystemMetric = launcher.descendants(matching: .any)["watch.celebration.metric.1"].firstMatch
+        let secondAppMetric = app.descendants(matching: .any)["watch.celebration.metric.1"].firstMatch
+        for _ in 0..<4 where !secondSystemMetric.isHittable && !secondAppMetric.isHittable {
+            launcher.swipeUp()
+        }
+        let detail = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        detail.name = "watch-celebration-system-metrics-ko"
+        detail.lifetime = .keepAlways
+        add(detail)
+        XCTAssertTrue(secondSystemMetric.isHittable || secondAppMetric.isHittable,
+                      "Both newly reached goals must be readable in the system notification")
+
+        let predicate = NSPredicate(format: "label IN %@", ["보기", "View", "表示"])
+        let systemAction = launcher.buttons.matching(predicate).firstMatch
+        let appAction = app.buttons.matching(predicate).firstMatch
+        for _ in 0..<4 where !systemAction.isHittable && !appAction.isHittable { launcher.swipeUp() }
+        XCTAssertTrue(systemAction.isHittable || appAction.isHittable, "The registered View action must be reachable")
+        if systemAction.isHittable { systemAction.tap() } else { appAction.tap() }
+        XCTAssertTrue(app.scrollViews["watch.celebration.reveal"].firstMatch.waitForExistence(timeout: 10),
+                      "Opening a system notification must reveal the originating achievement")
+        addScreenshotAttachment(named: "watch-celebration-system-to-reveal-ko")
     }
 
     private func launchFixture(_ kind: String, alert: Bool = false) {

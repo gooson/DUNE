@@ -107,6 +107,7 @@ struct ContentView: View {
                                                          fallbackTitle: String(localized: "Achievement"),
                                                          fallbackBody: String(localized: "Your progress is ready."))
                     }
+                    .accessibilityIdentifier("watch.celebration.alert-preview-scroll")
                 }
             }
         }
