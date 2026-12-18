@@ -113,6 +113,28 @@
       ]
     },
     {
+      "id": "dailyWorkoutLoad",
+      "titleKey": "See your workout load at a glance",
+      "summaryKey": "See your accumulated workout load beside the suggested range. Open the card to review each workout contribution and the evidence behind your range together.",
+      "symbolName": "chart.bar.xaxis",
+      "area": "activity",
+      "pathKey": "In Activity, tap Today's Workout Load to review workout contributions and the suggested range in one detail screen.",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/Release120/WorkoutLoadVisualSummary",
+          "captionKey": "Check your accumulated load against the suggested range.",
+          "altKey": "Activity with a sunset-themed workout load card and suggested range marker"
+        },
+        {
+          "assetName": "WhatsNew/Release120/WorkoutLoadUnifiedDetail",
+          "captionKey": "See how each workout contributed and what shaped the range.",
+          "altKey": "Combined workout load detail with two workout contributions and the suggested range"
+        }
+      ]
+    },
+    {
       "id": "wellnessRecordCoverage",
       "titleKey": "Find available wellness records",
       "summaryKey": "See which days have readings, then open a date to check the measurements and their sources.",
@@ -131,6 +153,28 @@
           "assetName": "WhatsNew/Release120/WellnessDatedSource",
           "captionKey": "See which sources supplied that day’s readings.",
           "altKey": "Source list for a measurement on the selected date"
+        }
+      ]
+    },
+    {
+      "id": "healthTrendChanges",
+      "titleKey": "Health trends over several days",
+      "summaryKey": "Compare the last five completed days with earlier records for sleep, HRV, resting heart rate, steps, and weight. Enable trend alerts to hear about sustained changes when enough records are available.",
+      "symbolName": "chart.line.uptrend.xyaxis",
+      "area": "wellness",
+      "pathKey": "In Today or Wellness, open a metric and select Period averages. In Settings, open Notifications & Briefing, then Health Alerts to enable Trend Change Alerts.",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/Release120/HealthTrendComparison",
+          "captionKey": "Compare the recent five days with your previous average.",
+          "altKey": "HRV chart showing previous and recent averages and a five-day decrease"
+        },
+        {
+          "assetName": "WhatsNew/Release120/HealthTrendSettings",
+          "captionKey": "Choose which trends to be notified about.",
+          "altKey": "Health Alerts settings with five metric switches and Lock Screen privacy controls"
         }
       ]
     },
@@ -179,6 +223,50 @@
       ]
     },
     {
+      "id": "watchCelebrationNotifications",
+      "titleKey": "Celebrate achievements on your wrist",
+      "summaryKey": "See your step and water goals and workout achievements in rich Apple Watch notifications, with recorded values and celebration effects.",
+      "symbolName": "trophy",
+      "area": "watch",
+      "pathKey": "Enable the relevant goal alerts in Health Alerts on iPhone. Open the notification on your paired Apple Watch, scroll through the recorded values, and tap View to replay the celebration.",
+      "platformKey": "Apple Watch",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/Release120/WatchGoalCelebration",
+          "captionKey": "Open the achievement notification on your Watch.",
+          "altKey": "Apple Watch notification celebrating the step and water goals"
+        },
+        {
+          "assetName": "WhatsNew/Release120/WatchGoalMetrics",
+          "captionKey": "Scroll to compare your recorded values with the goals.",
+          "altKey": "Watch notification showing recorded steps, water intake, and goal values"
+        },
+        {
+          "assetName": "WhatsNew/Release120/WatchGoalReveal",
+          "captionKey": "Tap View to open the achievement and replay its effect.",
+          "altKey": "Apple Watch goal celebration with a replay button"
+        }
+      ]
+    },
+    {
+      "id": "watchRunningAudio",
+      "titleKey": "Clearer running split announcements",
+      "summaryKey": "Hear the elapsed time once for each 1 km split. For 500 m or 2 km splits, hear the split time and pace. DUNE prefers a higher-quality voice when one is available in your language.",
+      "symbolName": "headphones",
+      "area": "watch",
+      "pathKey": "Start a run on Apple Watch. In workout controls, open Voice and choose the feedback distance and volume. Enable Voice Feedback; iPhone headphone playback depends on the paired device and media playback.",
+      "platformKey": "iPhone · Apple Watch",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/Release120/RunningVoiceDistance",
+          "captionKey": "Choose the split distance and announcement volume.",
+          "altKey": "Apple Watch Voice settings with feedback on, 1 km distance, and 100 percent volume"
+        }
+      ]
+    },
+    {
       "id": "tabLayout",
       "titleKey": "Arrange your tabs",
       "summaryKey": "Choose the order of Activity, Wellness, and Life, and hide tabs you use less. Today stays visible.",
@@ -223,24 +311,51 @@
       ]
     },
     {
-      "id": "summaryCardSharing",
-      "titleKey": "Share a themed snapshot",
-      "summaryKey": "Turn an available score, energy estimate, or habit summary into an image. Choose a theme, size, and whether to show the date.",
-      "symbolName": "square.and.arrow.up",
+      "id": "appIconStyles",
+      "titleKey": "Three new app icon styles",
+      "summaryKey": "Choose Interleave, Ocean Glass, or Negative Flow for your app icon. The launch artwork follows the selected DUNE theme, and you can customize Home Screen icon colors through your system settings.",
+      "symbolName": "app.dashed",
       "area": "settings",
-      "pathKey": "Tap Share on a card with a result in Today, Activity, Wellness, or Life. Adjust the preview and share the image.",
+      "pathKey": "In Settings, open App Icon, choose a style, and preview the launch screen. Customize icon colors from your Home Screen.",
       "platformKey": "iPhone · iPad",
       "isRecent": true,
       "media": [
         {
+          "assetName": "WhatsNew/Release120/AppIconThreeStyles",
+          "captionKey": "Choose one of the three icon styles.",
+          "altKey": "App Icon settings showing Interleave, Ocean Glass, and Negative Flow"
+        },
+        {
+          "assetName": "WhatsNew/Release120/AppIconThemeLaunch",
+          "captionKey": "Preview how the selected theme colors the launch screen.",
+          "altKey": "App Icon settings with Negative Flow selected and a Forest Green launch preview"
+        }
+      ]
+    },
+    {
+      "id": "summaryCardSharing",
+      "titleKey": "Share more of your day as an image",
+      "summaryKey": "Share insights, timelines, health and workout records, or habit summaries in a consistent design. Choose a 4:5 feed or 9:16 story, a theme, and whether to show dates or timeline event times.",
+      "symbolName": "square.and.arrow.up",
+      "area": "settings",
+      "pathKey": "Tap the share icon on an available card in Today, Activity, Wellness, or Life, or on a workout record. Choose the image options, then tap Share Image.",
+      "platformKey": "iPhone · iPad",
+      "isRecent": true,
+      "media": [
+        {
+          "assetName": "WhatsNew/Release120/ShareInsightEntry",
+          "captionKey": "Tap the share icon below the card.",
+          "altKey": "Today Insight card with a separate share button"
+        },
+        {
           "assetName": "WhatsNew/Release120/ShareSummaryPreview",
-          "captionKey": "Choose the appearance and size in the preview.",
-          "altKey": "Sharing preview for a condition score with image options"
+          "captionKey": "Choose the size, theme, appearance, and visible dates or times.",
+          "altKey": "Day Timeline image preview with feed and story sizes and date and time toggles"
         },
         {
           "assetName": "WhatsNew/Release120/ShareSummarySheet",
-          "captionKey": "Choose where to send or save the image.",
-          "altKey": "System share sheet opened from a DUNE summary card"
+          "captionKey": "Share the image or save it to your device.",
+          "altKey": "System share sheet opened from the updated DUNE image preview"
         }
       ]
     },
@@ -321,27 +436,6 @@
           "assetName": "WhatsNew/StressEvidence",
           "captionKey": "Open Record Evidence to check sources and missing details.",
           "altKey": "Saved score with HRV and workout reference records"
-        }
-      ]
-    },
-    {
-      "id": "dailyWorkoutLoad",
-      "titleKey": "See today's workout load",
-      "summaryKey": "Compare today's measured workout load with your suggested range. See how each workout contributes and which records lack intensity data.",
-      "symbolName": "chart.bar.xaxis",
-      "area": "activity",
-      "pathKey": "From Activity, open Today's Workout Load, then open the range or workout contributions.",
-      "platformKey": "iPhone · iPad",
-      "media": [
-        {
-          "assetName": "WhatsNew/WorkoutLoadRange",
-          "captionKey": "Open the range to see the basis for today's target.",
-          "altKey": "Workout load detail showing a suggested range and its evidence"
-        },
-        {
-          "assetName": "WhatsNew/WorkoutLoadContributions",
-          "captionKey": "Check the contribution and data status of each workout.",
-          "altKey": "Workout-by-workout contribution list with intensity data status"
         }
       ]
     },
@@ -553,22 +647,6 @@
           "assetName": "WhatsNew/WatchFaceDune",
           "captionKey": "Choose a supported slot, such as an Infograph corner.",
           "altKey": "DUNE logo complication in the corner of an Infograph watch face"
-        }
-      ]
-    },
-    {
-      "id": "watchRunningAudio",
-      "titleKey": "Running cues on iPhone headphones",
-      "summaryKey": "Distance announcements from an Apple Watch run can play through your iPhone headphones while the iPhone plays media and your Watch is connected.",
-      "symbolName": "headphones",
-      "area": "watch",
-      "pathKey": "Start a run on Apple Watch and turn on Voice Feedback in workout controls. Play media on the paired iPhone with headphones connected.",
-      "platformKey": "iPhone · Apple Watch",
-      "media": [
-        {
-          "assetName": "WhatsNew/WatchRunningCue",
-          "captionKey": "Start recording your run in DUNE on Apple Watch.",
-          "altKey": "Active running workout screen on Apple Watch"
         }
       ]
     },

@@ -83,12 +83,12 @@ struct WhatsNewManagerTests {
         let current = try #require(manager.currentRelease(for: "1.2.0"))
         let history = manager.previousAnnouncements(before: current)
 
-        #expect(manager.announcement(for: current).features.count == 12)
+        #expect(manager.announcement(for: current).features.count == 17)
         #expect(history.map(\.version) == ["1.1.0", "1.0.0"])
         #expect(history.map { $0.features.count } == [32, 21])
         #expect(history.allSatisfy { Set($0.features.map(\.id)).count == $0.features.count })
         let allIDs = Set(([manager.announcement(for: current)] + history).flatMap { $0.features.map(\.id) })
-        #expect(allIDs.count == 51)
+        #expect(allIDs.count == 54)
         #expect(allIDs == Set(current.features.map(\.id)))
 
         let patch = try #require(manager.currentRelease(for: "1.0.1"))
@@ -198,8 +198,9 @@ struct WhatsNewManagerTests {
         #expect(featured.map(\.id) == ["todayDailyBrief"])
         #expect(release.features.filter(\.isRecent).map(\.id) ==
                 ["todayDailyBrief", "dayTimeline", "todayHabitQuickRecord", "muscleMap", "trainingReadiness",
-                 "wellnessRecordCoverage", "bodyAgeBeta", "watchHomeQuickActions", "tabLayout", "artistThemes",
-                 "summaryCardSharing", "nightlyHRVAlerts"])
+                 "dailyWorkoutLoad", "wellnessRecordCoverage", "healthTrendChanges", "bodyAgeBeta",
+                 "watchHomeQuickActions", "watchCelebrationNotifications", "watchRunningAudio", "tabLayout",
+                 "artistThemes", "appIconStyles", "summaryCardSharing", "nightlyHRVAlerts"])
         #expect(Set(release.features.map(\.id)).count == release.features.count)
         let previous = try #require(WhatsNewManager.shared.currentRelease(for: "1.0.0"))
         let patch = try #require(WhatsNewManager.shared.currentRelease(for: "1.0.1"))
