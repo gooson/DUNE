@@ -53,16 +53,27 @@ struct SharePosterImage: View {
     }
 }
 
+struct ShareCardFooter<Content: View>: View {
+    var tint: Color = .primary
+    @ViewBuilder var content: () -> Content
+
+    var body: some View {
+        VStack(alignment: .trailing, spacing: DS.Spacing.xs) {
+            Rectangle().fill(tint.opacity(0.16)).frame(height: 1)
+            content()
+        }
+        .frame(maxWidth: .infinity, alignment: .trailing)
+    }
+}
+
 struct HeroShareFooter: View {
     let snapshot: HeroShareSnapshot
     var tint: Color = .primary
 
     var body: some View {
-        VStack(alignment: .trailing, spacing: DS.Spacing.xs) {
-            Rectangle().fill(tint.opacity(0.16)).frame(height: 1)
+        ShareCardFooter(tint: tint) {
             HeroShareButton(snapshot: snapshot, tint: tint)
         }
-        .frame(maxWidth: .infinity, alignment: .trailing)
     }
 }
 

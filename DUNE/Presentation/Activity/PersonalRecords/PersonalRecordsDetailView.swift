@@ -182,15 +182,6 @@ struct PersonalRecordsDetailView: View {
                                 .accessibilityIdentifier("activity-personal-records-best-new")
                         }
                         Spacer(minLength: 0)
-                        Button {
-                            let data = PRShareService.buildShareData(from: best)
-                            shareSelection = ShareSelection(data: data, accentColor: best.kind.tintColor)
-                        } label: {
-                            ShareCardIcon(tint: palette.gold)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(String(localized: "Share PR"))
-                        .accessibilityIdentifier("activity-personal-records-share-button")
                     }
                 }
             } else {
@@ -211,15 +202,6 @@ struct PersonalRecordsDetailView: View {
                             .padding(.vertical, DS.Spacing.xs)
                             .background(palette.gold.opacity(0.18), in: Capsule())
                     }
-                    Button {
-                        let data = PRShareService.buildShareData(from: best)
-                        shareSelection = ShareSelection(data: data, accentColor: best.kind.tintColor)
-                    } label: {
-                        ShareCardIcon(tint: palette.gold)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(String(localized: "Share PR"))
-                    .accessibilityIdentifier("activity-personal-records-share-button")
                 }
             }
 
@@ -262,6 +244,17 @@ struct PersonalRecordsDetailView: View {
                     .font(.caption)
                     .foregroundStyle(palette.muted)
                     .accessibilityIdentifier("activity-personal-records-best-date")
+            }
+            ShareCardFooter(tint: palette.ink) {
+                Button {
+                    let data = PRShareService.buildShareData(from: best)
+                    shareSelection = ShareSelection(data: data, accentColor: best.kind.tintColor)
+                } label: {
+                    ShareCardIcon(tint: palette.ink)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Share PR")
+                .accessibilityIdentifier("activity-personal-records-share-button")
             }
         }
         .foregroundStyle(palette.ink)
