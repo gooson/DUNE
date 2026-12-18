@@ -1,7 +1,7 @@
 ---
 topic: whats-new-release-history
 date: 2026-12-18
-status: approved
+status: implemented
 confidence: high
 related_solutions: [2026-12-12-whats-new-visual-announcements, 2026-12-13-release-1.1.0-cumulative-whats-new]
 ---
@@ -49,3 +49,9 @@ related_solutions: [2026-12-12-whats-new-visual-announcements, 2026-12-13-releas
 
 - 2026-03-21 버전별 JSON 카탈로그, 2026-12-12 시각 공지, 2026-12-13 누적 공지 및 실제 화면
 - 기존 시안의 1.0.1 개별 행은 사용자 후속 요청에 따라 1.1.0에 통합한다.
+
+## 검증 결과
+
+- 단위 테스트 19개, iPhone 4개, iPad 3개, Duo 접힘·펼침 각 2개 관련 테스트 통과. 썸네일 변경 후 iPhone·iPad 이력 및 최대 글씨 재검증도 통과했다.
+- Duo 접힘의 뒤로 버튼은 별도 Toolbar에서 제공되므로 테스트 조회 경로를 수정했다. 양쪽 LCD 상태 확인과 뒤로 복귀를 검증했다.
+- [기기별 실제 화면 34장](../design/phone-design-map/actual/whats-new-release-history-2026-12-18/index.html) · [해결책](../solutions/architecture/2026-12-18-whats-new-release-history.md)
