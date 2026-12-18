@@ -1,7 +1,7 @@
 ---
 topic: 오늘 운동량 카드 통합
 date: 2026-12-18
-status: approved
+status: implemented
 confidence: high
 related_solutions: [docs/solutions/architecture/2026-12-12-today-workout-load-coverage.md]
 related_brainstorms: []
