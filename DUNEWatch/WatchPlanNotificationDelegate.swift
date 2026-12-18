@@ -7,7 +7,11 @@ final class WatchPlanNotificationDelegate: NSObject, UNUserNotificationCenterDel
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
                                 withCompletionHandler completionHandler: @escaping () -> Void) {
-        if response.actionIdentifier == UNNotificationDefaultActionIdentifier,
+        let action = response.actionIdentifier
+        if (action == UNNotificationDefaultActionIdentifier || action == CelebrationSnapshot.openActionIdentifier),
+           let snapshot = WatchCelebrationCategory.snapshot(from: response.notification.request.content) {
+            Task { @MainActor in WatchCelebrationNavigation.shared.enqueue(snapshot) }
+        } else if action == UNNotificationDefaultActionIdentifier,
            let raw = response.notification.request.content.userInfo["workoutPlanAdjustmentID"] as? String,
            let id = UUID(uuidString: raw) {
             Task { @MainActor in WatchConnectivityManager.shared.handleWorkoutAdjustmentNotification(id: id) }

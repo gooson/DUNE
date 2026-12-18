@@ -55,6 +55,16 @@ struct DUNEWatchApp: App {
     init() {
         _storeOpening = State(initialValue: Self.openStore())
         UNUserNotificationCenter.current().delegate = WatchPlanNotificationDelegate.shared
+        Task {
+            let center = UNUserNotificationCenter.current()
+            let existing = await center.notificationCategories()
+            let viewAction = UNNotificationAction(identifier: CelebrationSnapshot.openActionIdentifier,
+                                                  title: String(localized: "View"), options: [.foreground])
+            let newCategories = WatchCelebrationCategory.all.map {
+                UNNotificationCategory(identifier: $0, actions: [viewAction], intentIdentifiers: [], options: [])
+            }
+            center.setNotificationCategories(existing.union(newCategories))
+        }
     }
 
     /// Theme synced from iPhone via WatchConnectivity.
@@ -64,6 +74,9 @@ struct DUNEWatchApp: App {
     }
 
     var body: some Scene {
+        WKNotificationScene(controller: WatchCelebrationNotificationController.self, category: "stepGoal")
+        WKNotificationScene(controller: WatchCelebrationNotificationController.self, category: "waterGoal")
+        WKNotificationScene(controller: WatchCelebrationNotificationController.self, category: "workoutPR")
         WindowGroup {
             storeOpening.content(retry: { storeOpening = Self.openStore() }) { modelContainer in
                 ContentView()
