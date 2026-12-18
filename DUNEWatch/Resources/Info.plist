@@ -2,6 +2,23 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CFBundleSpokenName</key>
+	<string>Dune</string>
+	<key>INAlternativeAppNames</key>
+	<array>
+		<dict>
+			<key>INAlternativeAppName</key>
+			<string>DUNEAppNameAlias1</string>
+		</dict>
+		<dict>
+			<key>INAlternativeAppName</key>
+			<string>DUNEAppNameAlias2</string>
+		</dict>
+		<dict>
+			<key>INAlternativeAppName</key>
+			<string>DUNEAppNameAlias3</string>
+		</dict>
+	</array>
 	<key>CFBundleIconName</key>
 	<string>AppIcon</string>
 	<key>NSMotionUsageDescription</key>
