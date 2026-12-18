@@ -133,6 +133,31 @@ struct IntakeLedgerTests {
         #expect(ledger.confirmedWaterGoal(on: now, now: now)?.value == 250)
     }
 
+    @Test func goalSnapshotWaitsWhenPendingCandidateOmitsOriginalCoffeeWater() throws {
+        var ledger = IntakeLedger()
+        try ledger.setGoals(.init(water: 500, caffeine: nil), at: now)
+        ledger.insert(.init(kind: .water, amount: 250, consumedAt: now, source: .phone))
+        let original = IntakeRecord(kind: .caffeine, amount: 85, consumedAt: now, source: .phone, coffee: cup.details)
+        ledger.insert(original)
+        let candidate = IntakeRecord(kind: .caffeine, amount: 85, consumedAt: now, source: .watch)
+        ledger.insert(candidate)
+        #expect(ledger.confirmedWaterGoal(on: now, now: now) == nil)
+
+        let pair = try #require(ledger.candidatePairs(on: now).first)
+        try ledger.resolve(pair, include: [original.id])
+        #expect(ledger.confirmedWaterGoal(on: now, now: now)?.value == 525)
+    }
+
+    @Test func goalSnapshotExcludesNextMidnight() throws {
+        let calendar = Calendar.current
+        let day = try #require(calendar.dateInterval(of: .day, for: now))
+        var ledger = IntakeLedger()
+        try ledger.setGoals(.init(water: 500, caffeine: nil), at: day.start)
+        ledger.insert(.init(kind: .water, amount: 250, consumedAt: day.start, source: .phone))
+        ledger.insert(.init(kind: .water, amount: 500, consumedAt: day.end, source: .phone))
+        #expect(ledger.confirmedWaterGoal(on: day.start, now: day.end, calendar: calendar)?.value == 250)
+    }
+
     @Test func retransmittingSameIDDoesNotCreateCandidate() throws {
         var ledger = IntakeLedger()
         let record = watchRecord()

@@ -198,16 +198,21 @@ struct IntakeLedger: Codable, Equatable, Sendable {
     func confirmedWaterGoal(on day: Date, now: Date, calendar: Calendar = .current) -> (value: Int, goal: Int)? {
         guard let goal = goals(on: day, calendar: calendar).water,
               IntakeRecord.amountRange.contains(goal) else { return nil }
-        let dailyRecords = records(on: day, calendar: calendar)
         func contributesWater(_ record: IntakeRecord) -> Bool {
             record.kind == .water || record.coffee?.includesWater == true
         }
-        guard !dailyRecords.contains(where: { $0.inclusion == .pending && contributesWater($0) }),
-              !candidatePairs(on: day, calendar: calendar).contains(where: { contributesWater($0.original) }) else { return nil }
-        let included = dailyRecords.filter { $0.inclusion == .included && contributesWater($0) }
-        guard !included.isEmpty else { return nil }
+        guard let dayInterval = calendar.dateInterval(of: .day, for: day) else { return nil }
         var total = 0
-        for record in included {
+        var hasIncludedWater = false
+        for record in records.values where record.consumedAt >= dayInterval.start && record.consumedAt < dayInterval.end {
+            if record.inclusion == .pending {
+                if contributesWater(record) { return nil }
+                if let originalID = record.reviewAgainst,
+                   let original = records[originalID], contributesWater(original) { return nil }
+                continue
+            }
+            guard record.inclusion == .included, contributesWater(record) else { continue }
+            hasIncludedWater = true
             guard (try? record.validate(now: now)) != nil,
                   let amount = record.kind == .water ? record.amount : record.coffee?.volumeML,
                   IntakeRecord.amountRange.contains(amount) else { return nil }
@@ -215,7 +220,7 @@ struct IntakeLedger: Codable, Equatable, Sendable {
             guard !result.overflow else { return nil }
             total = result.partialValue
         }
-        return (total, goal)
+        return hasIncludedWater ? (total, goal) : nil
     }
 
     mutating func insert(_ entry: IntakeRecord, calendar: Calendar = .current) {

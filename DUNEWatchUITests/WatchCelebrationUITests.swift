@@ -86,6 +86,21 @@ final class WatchCelebrationUITests: WatchUITestBaseCase {
         XCTAssertFalse(app.descendants(matching: .any)["watch.celebration.reveal"].firstMatch.exists)
     }
 
+    func testCelebrationOpenedFromIntakeReturnsToIntakeAfterDismiss() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments = ["--ui-watch-celebration-from-intake=goals",
+                                             "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
+        launchApp(with: configuration)
+        let reveal = app.scrollViews["watch.celebration.reveal"].firstMatch
+        XCTAssertTrue(reveal.waitForExistence(timeout: 10))
+        let dismiss = app.buttons["watch.celebration.dismiss"].firstMatch
+        for _ in 0..<5 where !dismiss.isHittable { reveal.swipeUp() }
+        XCTAssertTrue(dismiss.isHittable)
+        dismiss.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["watch-intake-summary"].firstMatch
+            .waitForExistence(timeout: 5), "Dismissing the celebration must return to the previous detail")
+    }
+
     /// Uses UNUserNotificationCenter and the actual Watch system notification UI.
     func testSystemCelebrationNotification() {
         var configuration = launchConfiguration

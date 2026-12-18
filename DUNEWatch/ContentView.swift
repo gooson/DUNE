@@ -50,7 +50,7 @@ struct ContentView: View {
 
     /// Explicit path so we can pop pushed views when the root switches
     /// to SessionPagingView (correction #57).
-    @State private var navigationPath = NavigationPath()
+    @State private var navigationPath: [WatchRoute] = []
 
     private var navigationObserverState: NavigationObserverState {
         NavigationObserverState(
@@ -130,8 +130,8 @@ struct ContentView: View {
 
             // Avoid repeated NavigationStack updates in the same frame.
             guard startedWorkout || endedWorkout else { return }
-            guard navigationPath.count > 0 else { return }
-            navigationPath = NavigationPath()
+            guard !navigationPath.isEmpty else { return }
+            navigationPath = []
         }
         .onChange(of: workoutManager.isSessionEnded) { _, ended in
             if !ended {
@@ -149,8 +149,8 @@ struct ContentView: View {
         .onChange(of: celebrationNavigation.pending?.id) { _, _ in
             routePendingCelebrationIfPossible()
         }
-        .onChange(of: navigationPath.count) { _, count in
-            if count == 0 { routePendingCelebrationIfPossible() }
+        .onChange(of: navigationPath) { _, _ in
+            routePendingCelebrationIfPossible()
         }
         .task {
             await workoutManager.recoverSession()
@@ -165,6 +165,10 @@ struct ContentView: View {
                 try? await workoutManager.startCardioSession(activityType: .running, isOutdoor: outdoor)
             }
             if let fixture = WatchCelebrationFixture.from(arguments: ProcessInfo.processInfo.arguments, prefix: "--ui-watch-celebration=") {
+                celebrationNavigation.enqueue(fixture)
+                routePendingCelebrationIfPossible()
+            } else if let fixture = WatchCelebrationFixture.from(arguments: ProcessInfo.processInfo.arguments, prefix: "--ui-watch-celebration-from-intake=") {
+                navigationPath.append(.intake)
                 celebrationNavigation.enqueue(fixture)
                 routePendingCelebrationIfPossible()
             } else if let fixture = WatchCelebrationFixture.from(arguments: ProcessInfo.processInfo.arguments, prefix: "--ui-watch-celebration-alert=") {
@@ -182,16 +186,23 @@ struct ContentView: View {
     private func routePendingAdjustmentIfPossible() {
         guard !workoutManager.isActive, !workoutManager.isSessionEnded,
               let id = connectivity.workoutAdjustmentNavigationID else { return }
-        navigationPath = NavigationPath()
+        navigationPath = []
         navigationPath.append(WatchRoute.workoutAdjustment(id))
         connectivity.consumeWorkoutAdjustmentNavigation()
     }
 
     private func routePendingCelebrationIfPossible() {
         guard !workoutManager.isActive, !workoutManager.isSessionEnded,
-              navigationPath.isEmpty,
-              connectivity.workoutAdjustmentNavigationID == nil,
-              let snapshot = celebrationNavigation.consume() else { return }
+              connectivity.workoutAdjustmentNavigationID == nil else { return }
+        if let top = navigationPath.last {
+            switch top {
+            case .celebration, .celebrationAlert, .workoutAdjustment:
+                return
+            default:
+                break
+            }
+        }
+        guard let snapshot = celebrationNavigation.consume() else { return }
         navigationPath.append(WatchRoute.celebration(snapshot))
     }
 
