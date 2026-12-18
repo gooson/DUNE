@@ -37,7 +37,7 @@ IOS_ONLY_TESTING=()
 WATCH_ONLY_TESTING=()
 ONLY_TESTING=()
 RESULT_BUNDLE_PATH=""
-WATCH_BUILD_BEFORE_BOOT=0
+BUILD_BEFORE_BOOT=0
 
 if [[ "${CI:-}" == "true" ]]; then
     STREAM_LOGS=1
@@ -82,7 +82,7 @@ while [[ $# -gt 0 ]]; do
             shift 2
             ;;
         --build-before-boot)
-            WATCH_BUILD_BEFORE_BOOT=1
+            BUILD_BEFORE_BOOT=1
             shift
             ;;
         --stream-log)
@@ -129,8 +129,8 @@ if [[ -n "$RESULT_BUNDLE_PATH" && "$MODE" == "all" ]]; then
     echo "--result-bundle-path requires --ios-only or --watch-only" >&2
     exit 2
 fi
-if [[ "$WATCH_BUILD_BEFORE_BOOT" -eq 1 && "$MODE" != "watch" ]]; then
-    echo "--build-before-boot requires --watch-only" >&2
+if [[ "$BUILD_BEFORE_BOOT" -eq 1 && "$MODE" == "all" ]]; then
+    echo "--build-before-boot requires --ios-only or --watch-only" >&2
     exit 2
 fi
 if [[ "$IOS_SCHEME" != "DUNETests" && "$MODE" != "ios" ]]; then
@@ -316,16 +316,17 @@ run_suite() {
     local scheme="$2"
     local destination="$3"
     local log_file="$4"
-    shift 4
+    local platform="$5"
+    shift 5
     local selectors=("$@")
     local test_cmd
     local test_action="test"
 
-    if [[ "$WATCH_BUILD_BEFORE_BOOT" -eq 1 ]]; then
-        # Compiling can take minutes. Keep the Watch shut down during that work,
-        # then establish a live destination immediately before test execution.
+    if [[ "$BUILD_BEFORE_BOOT" -eq 1 ]]; then
+        # Compile against the generic simulator, then boot and verify the owned
+        # destination immediately before execution.
         local build_cmd=(xcodebuild build-for-testing -project "$PROJECT_FILE"
-            -scheme "$scheme" -destination "generic/platform=watchOS Simulator"
+            -scheme "$scheme" -destination "generic/platform=$platform Simulator"
             -derivedDataPath "$DERIVED_DATA_DIR"
             ${XCODEBUILD_RESOURCE_ARGS[@]+"${XCODEBUILD_RESOURCE_ARGS[@]}"}
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO)
@@ -336,20 +337,25 @@ run_suite() {
         else
             local build_log="${log_file%.log}-build.log"
             mkdir -p "$(dirname "$build_log")"
-            echo "Compiling Watch unit tests before simulator boot; log: $build_log"
+            echo "Compiling $platform unit tests before simulator boot; log: $build_log"
             if "${build_cmd[@]}" >"$build_log" 2>&1; then
-                echo "Watch test build succeeded."
+                echo "$platform test build succeeded."
             else
                 local build_exit=$?
                 tail -n 80 "$build_log"
                 exit "$build_exit"
             fi
-            preboot_from_destination "$destination" "watchOS"
+            preboot_from_destination "$destination" "$platform"
             local ready_udid
             ready_udid=$(echo "$destination" | grep -oE 'id=[0-9A-Fa-f-]+' | cut -d= -f2)
+            local readiness_timeout=30
+            if [[ "${CI:-}" == "true" && "$platform" == "iOS" ]]; then
+                readiness_timeout=120
+            fi
             python3 "$ROOT_DIR/scripts/lib/verify-simulator-ready.py" \
-                --udid "$ready_udid" --platform watchOS \
-                --project "$PROJECT_FILE" --scheme "$scheme"
+                --udid "$ready_udid" --platform "$platform" \
+                --project "$PROJECT_FILE" --scheme "$scheme" \
+                --destination-timeout "$readiness_timeout"
         fi
         test_action="test-without-building"
     fi
@@ -361,7 +367,7 @@ run_suite() {
         -destination "$destination"
         -derivedDataPath "$DERIVED_DATA_DIR"
         ${XCODEBUILD_RESOURCE_ARGS[@]+"${XCODEBUILD_RESOURCE_ARGS[@]}"})
-    if [[ "$WATCH_BUILD_BEFORE_BOOT" -eq 1 && "${CI:-}" == "true" ]]; then
+    if [[ "$BUILD_BEFORE_BOOT" -eq 1 && "${CI:-}" == "true" ]]; then
         test_cmd+=(-parallel-testing-enabled NO)
     fi
     if [[ -n "$RESULT_BUNDLE_PATH" ]]; then
@@ -425,12 +431,14 @@ if [[ "$RUN_IOS" -eq 1 ]]; then
             IOS_DESTINATION="$(resolve_sim_destination "iOS" "iOS-${IOS_SIM_OS//./-}" "$IOS_SIM_NAME" "$IOS_SIM_OS" "27")"
         fi
         IOS_DESTINATION=$(apply_worktree_destination "$IOS_DESTINATION" "$IOS_SIM_NAME" "iOS")
-        preboot_from_destination "$IOS_DESTINATION" "iOS"
+        if [[ "$BUILD_BEFORE_BOOT" -eq 0 ]]; then
+            preboot_from_destination "$IOS_DESTINATION" "iOS"
+        fi
     fi
     if [[ ${#ONLY_TESTING[@]} -eq 0 ]]; then
         IOS_ONLY_TESTING=(DUNETests)
     fi
-    run_suite "iOS unit tests" "$IOS_SCHEME" "$IOS_DESTINATION" "$IOS_LOG_FILE" "${IOS_ONLY_TESTING[@]}"
+    run_suite "iOS unit tests" "$IOS_SCHEME" "$IOS_DESTINATION" "$IOS_LOG_FILE" iOS "${IOS_ONLY_TESTING[@]}"
 fi
 
 if [[ "$RUN_WATCH" -eq 1 ]]; then
@@ -445,12 +453,12 @@ if [[ "$RUN_WATCH" -eq 1 ]]; then
         WATCH_SOURCE_ID="${WATCH_DESTINATION##*id=}"
         WATCH_DESTINATION=$(apply_worktree_destination "$WATCH_DESTINATION" "$WATCH_SIM_NAME" "watchOS")
         WATCH_DESTINATION=$(python3 "$ROOT_DIR/scripts/lib/watch-simulator-preflight.py" "$WATCH_DESTINATION" --match-source "$WATCH_SOURCE_ID")
-        if [[ "$WATCH_BUILD_BEFORE_BOOT" -eq 0 ]]; then
+        if [[ "$BUILD_BEFORE_BOOT" -eq 0 ]]; then
             preboot_from_destination "$WATCH_DESTINATION" "watchOS"
         fi
     fi
     if [[ ${#ONLY_TESTING[@]} -eq 0 ]]; then
         WATCH_ONLY_TESTING=(DUNEWatchTests)
     fi
-    run_suite "Watch unit tests" "$WATCH_SCHEME" "$WATCH_DESTINATION" "$WATCH_LOG_FILE" "${WATCH_ONLY_TESTING[@]}"
+    run_suite "Watch unit tests" "$WATCH_SCHEME" "$WATCH_DESTINATION" "$WATCH_LOG_FILE" watchOS "${WATCH_ONLY_TESTING[@]}"
 fi

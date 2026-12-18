@@ -167,6 +167,17 @@ class SimulatorReadinessCLITests(unittest.TestCase):
                 self.assertIn("  | Tool error\n  | Details from the tool\n", stderr)
                 self.assertNotIn("partial data", stderr)
 
+    def test_explicit_destination_timeout_only_changes_xcode_probe(self):
+        argv = [str(SPEC.origin), "--udid", "owned-watch", "--platform", "watchOS",
+                "--project", "DUNE.xcodeproj", "--scheme", "DUNEWatchTests",
+                "--destination-timeout", "120"]
+        with patch.object(sys, "argv", argv), patch.object(
+            subprocess, "run", side_effect=self.successful_commands()
+        ) as run, redirect_stdout(StringIO()), self.assertRaises(SystemExit) as exit:
+            runpy.run_path(SPEC.origin, run_name="__main__")
+        self.assertEqual(exit.exception.code, 0)
+        self.assertEqual([call.kwargs["timeout"] for call in run.call_args_list], [30, 30, 120])
+
     def test_prefers_bounded_tail_of_long_stderr(self):
         failure = subprocess.CalledProcessError(
             1, self.commands[0], stderr="omitted start" + "x" * 3000 + "\nConnection refused")

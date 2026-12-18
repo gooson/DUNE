@@ -101,8 +101,8 @@ def validate(devices: object, runtimes: object, destinations: str, udid: str, pl
     raise ValueError(f"Selected Xcode does not expose a usable {platform} {version} destination for {udid}")
 
 
-def output(command: list[str]) -> str:
-    result = subprocess.run(command, capture_output=True, text=True, check=True, timeout=30)
+def output(command: list[str], timeout: int = 30) -> str:
+    result = subprocess.run(command, capture_output=True, text=True, check=True, timeout=timeout)
     return result.stdout
 
 
@@ -112,11 +112,14 @@ def main() -> int:
     parser.add_argument("--platform", required=True, choices=("iOS", "watchOS"))
     parser.add_argument("--project", required=True)
     parser.add_argument("--scheme", required=True)
+    parser.add_argument("--destination-timeout", type=int, default=30)
     args = parser.parse_args()
+    if args.destination_timeout < 1:
+        parser.error("--destination-timeout must be positive")
     devices = json.loads(output(["xcrun", "simctl", "list", "devices", "--json"]))
     runtimes = json.loads(output(["xcrun", "simctl", "list", "runtimes", "--json"]))
     destinations = output(["xcodebuild", "-showdestinations", "-project", args.project,
-                           "-scheme", args.scheme])
+                           "-scheme", args.scheme], timeout=args.destination_timeout)
     print("Simulator readiness: " + json.dumps(validate(devices, runtimes, destinations, args.udid, args.platform)))
     return 0
 
