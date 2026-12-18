@@ -1,7 +1,7 @@
 ---
 topic: run-ship-recovery
 date: 2026-12-18
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - docs/solutions/testing/2026-12-13-simulator-four-way.md
