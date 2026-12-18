@@ -156,9 +156,25 @@ def inherited_lock(name: str, path: Path) -> int:
 
 def main() -> None:
     if len(sys.argv) < 3:
-        raise ValueError("Usage: simulator-test-lock.py ROOT --verify | ROOT -- COMMAND [ARG ...]")
+        raise ValueError("Usage: simulator-test-lock.py ROOT --verify | ROOT [--cleanup] -- COMMAND [ARG ...]")
 
     root = Path(sys.argv[1]).resolve(strict=True)
+    if sys.argv[2] == "--cleanup":
+        if len(sys.argv) < 5 or sys.argv[3] != "--":
+            raise ValueError("--cleanup requires -- COMMAND [ARG ...]")
+        worktree_path, is_linked = worktree_lock_path(root)
+        if not is_linked:
+            raise ValueError("--cleanup requires a linked Git worktree")
+        # Teardown touches only resources owned by this checkout. The same
+        # exclusive worktree lock protects it from that checkout's test runner.
+        # Do not claim a repository lock or a simulator test slot.
+        fd = open_lock(worktree_path)
+        acquire_lock(fd, "worktree cleanup", "0", time.monotonic())
+        os.set_inheritable(fd, True)
+        for name in (LOCK_FD_ENV, WORKTREE_LOCK_FD_ENV, SLOT_LOCK_FD_ENV, SLOT_ENV):
+            os.environ.pop(name, None)
+        os.execvp(sys.argv[4], sys.argv[4:])
+
     scope = os.environ.get(SCOPE_ENV, "repository")
     if scope not in ("repository", "worktree"):
         raise ValueError(f"{SCOPE_ENV} must be repository or worktree")

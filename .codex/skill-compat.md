@@ -212,7 +212,12 @@ Codex가 iOS·iPadOS·Duo·watchOS의 보이는 화면 배치, 글자, 상태, �
 
 ### /cleanup
 
-- 머지된 PR, worktree 보호, 삭제 대상 승인에 관한 원본 기준을 적용한다. 후보별로 시뮬레이터 등록 파일과 복구 표식, 내부 빌드 경로, 외부 캐시 dry run 결과를 함께 제시한다. 브랜치만 삭제하는 후보는 자원 정리 대상에서 제외한다. 원본 Step 5a는 아래 절차로 실행한다.
+- **한 번에 조사한다.** `git fetch --prune origin`, `git worktree list --porcelain`, local/remote refs와 Codex 채팅 상태를 조회한다. 최신 `origin/main`의 조상인 브랜치만 확인 대상으로 좁힌다. GitHub의 같은 저장소·main 대상 PR이 실제 머지됐고 삭제할 ref가 머지된 PR head에 포함되며 merge commit이 최신 main에 포함됨을 확인한다. 원격 ref는 PR head와 정확히 일치해야 한다. PR 조회는 병렬 또는 일괄 처리하며 `gh`가 없으면 GitHub connector로 바로 확인한다.
+- **활성 세션을 보호한다.** 현재·primary checkout과 다른 활성/미종료 채팅 소유 worktree 및 연결 브랜치, 미커밋·미추적 파일, PR 증명 없는 ref, 머지 이후 진행된 ref를 보존한다. Codex 채팅 목록의 종료·archived 상태와 checkout 경로를 확인한다. 프로세스·Git 잠금·소유 자원도 확인하고 다른 세션이 살아 있어도 대상과 무관하면 진행한다. 같은 커밋이나 프로세스 부재만으로 삭제하지 않는다.
+- **승인 범위를 한 번에 확정한다.** 사용자의 현재 요청에서 명시적으로 승인한 삭제 범위를 재확인하지 않는다. 워크트리·로컬·원격 정리를 함께 승인했다면 한 번에 실행한다. 추가 승인이 필요한 경우에는 워크트리·로컬·원격 후보를 한 번에 제시하고 실제 삭제 범위를 확인한다. 원격 삭제가 요청·승인되지 않은 경우 해당 ref는 보존한다. 런타임 자동 권한 검토에는 실제 사용자 승인 범위와 후보의 근거를 전달한다.
+- **한 번에 실행한다.** worktree가 이미 삭제된 브랜치는 로컬 ref만 정리한다. Worktree 제거는 아래 종료 절차를 적용하되 `/cleanup`에서는 대상 worktree 전용 teardown 잠금만 사용한다. 다른 worktree의 공용 simulator/test 잠금 때문에 대기하거나 반복 조회하지 않는다. 대상 자체의 잠금·활성 사용·복구 오류가 있으면 그 대상만 보존하고 나머지는 계속 처리한다. 외부 캐시 조회는 필요한 대상에만 실행하고 내부 빌드 산출물은 worktree와 함께 제거한다.
+- 브랜치는 확인된 head로 비교 후 삭제한다. 로컬 브랜치는 연결 worktree가 제거된 뒤 삭제하며, 승인된 원격 브랜치는 활성/보호 대상을 제외하고 확인된 각 head를 `--force-with-lease=refs/heads/<branch>:<head>`에 고정한 삭제 refspec을 한 `git push --atomic origin` 명령에 묶는다. 새 커밋이나 다른 대상의 변경이 확인되면 그 ref는 보존하며 이미 성공한 정리는 반복하지 않는다. 로컬 main checkout을 수정할 필요 없이 정리한다. GitHub에서 원격 삭제를 확인하고 마지막 `git branch -a`와 worktree 목록을 한 번 재조회한다.
+- **실제 삭제 수를 먼저** 보고한다. worktree가 이미 없었던 경우에는 "워크트리 이미 삭제됨"으로 표시한다. 활성 작업, 잔여 ref/자원, 미확인 대상은 이름과 구체적 이유를 짧게 기록한다. 조사는 한 번, 정리 명령은 일괄, 최종 검증은 한 번으로 끝내며 무관한 테스트·빌드·디스크 용량 측정·정리 대기는 생략한다.
 
 #### 워크트리 종료 절차
 
@@ -220,11 +225,13 @@ Codex가 iOS·iPadOS·Duo·watchOS의 보이는 화면 배치, 글자, 상태, �
 
 1. **대상과 사용 상태 확인.** 대상의 정확한 절대 경로·HEAD·브랜치(또는 detached 상태)를 Git 등록 정보와 대조한다. 진행 중인 빌드·테스트, Git 잠금, 미커밋·신규 파일을 확인한다. `git ls-files --others --ignored --exclude-standard`로 제거될 ignored 파일도 확인한다. 내부 `.deriveddata/` 등 확인된 빌드 산출물과 등록 기록은 worktree와 함께 정리한다. 보존할 파일, 출처가 불분명한 파일이나 진행 중인 작업이 있으면 해당 worktree를 보류한다.
 2. **소유 자원 확인.** 시뮬레이터 등록부는 대상의 `.codex-checks/worktree-simulators.json`이다. 등록부가 없어도 정리기를 호출한다. 정리기는 worktree와 임시 디렉터리 양쪽의 `simulator-orphans` 표식을 검사하고 등록 당시의 경로·UDID·이름·clone 기준선을 검증한다. 외부 DerivedData는 `python3 scripts/cleanup-worktree-deriveddata.py --worktree "$target"`로 먼저 조회한다. 기본 부모는 `~/Library/Developer/Xcode/DerivedData`다. `git config --get-all dune.cleanupDerivedDataRoot`와 실제 빌드에서 사용한 외부 부모를 확인한다. 사용자 지정 부모는 `--derived-data-root`로 각각 전달하며 기본 위치를 대체하므로 기본 위치도 사용했다면 함께 넣는다. 디스크 전체나 공유 빌드 경로를 후보로 추가하지 않는다. 소유 판정은 캐시의 `info.plist`에 기록된 절대 `WorkspacePath`를 사용한다.
-3. **승인된 대상 하나를 정리.** 대상 밖의 main checkout으로 작업 디렉터리를 옮긴다. 1단계에서 확인한 커밋과 전체 브랜치 ref를 `expected_head`와 `expected_ref`에 둔다(detached는 빈 ref). 아래 명령의 `scripts`는 정리기가 있는 checkout의 scripts 절대 경로, `target`은 승인된 worktree 절대 경로다. `cache_args`는 위 dry run과 동일한 옵션 배열이다(기본 위치만 사용하면 `cache_args=()`). 표준 실행기의 잠금을 한 번 잡고 시뮬레이터 → 외부 캐시 → 잔여 확인 → worktree 제거 순서로 실행한다.
+3. **승인된 대상 하나를 정리.** 대상 밖의 main checkout으로 작업 디렉터리를 옮긴다. 1단계에서 확인한 커밋과 전체 브랜치 ref를 `expected_head`와 `expected_ref`에 둔다(detached는 빈 ref). 아래 명령의 `scripts`는 정리기가 있는 checkout의 scripts 절대 경로, `target`은 승인된 worktree 절대 경로다. `cache_args`는 위 dry run과 동일한 옵션 배열이다(기본 위치만 사용하면 `cache_args=()`). `/cleanup`은 `--cleanup`으로 대상 worktree의 exclusive lock만 nonblocking 획득한다. 이 모드는 등록된 소유 시뮬레이터와 캐시를 제거하는 데만 사용하며 테스트나 빌드·공유 기기 조작은 허용하지 않는다. 다른 종료 경로는 기존 표준 repository 잠금을 사용한다. 시뮬레이터 → 외부 캐시 → 잔여 확인 → worktree 제거 순서로 실행한다.
 
    ```bash
+   lock_args=(--cleanup) # /cleanup
+   # 다른 종료 경로: lock_args=(), DUNE_SIM_TEST_LOCK_SCOPE=repository
    DUNE_SIM_TEST_LOCK_SCOPE=repository DUNE_SIM_TEST_LOCK_WAIT_SECONDS=0 \
-     python3 "$scripts/lib/simulator-test-lock.py" "$target" -- bash -eu -o pipefail -c '
+     python3 "$scripts/lib/simulator-test-lock.py" "$target" "${lock_args[@]}" -- bash -eu -o pipefail -c '
        scripts=$1
        target=$2
        expected_head=$3
@@ -239,7 +246,6 @@ Codex가 iOS·iPadOS·Duo·watchOS의 보이는 화면 배치, 글자, 상태, �
        }
        verify_target
        cache=(python3 "$scripts/cleanup-worktree-deriveddata.py" --worktree "$target" "$@")
-       "${cache[@]}"
        python3 "$scripts/lib/worktree-simulator-registry.py" cleanup "$target"
        "${cache[@]}" --apply
        remaining=$("${cache[@]}")
