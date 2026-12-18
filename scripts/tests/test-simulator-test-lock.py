@@ -92,6 +92,35 @@ class SimulatorTestLockTests(unittest.TestCase):
         release.touch()
         self.assertEqual(first.wait(timeout=5), 0)
 
+    def test_cleanup_ignores_sibling_repository_lock_but_blocks_on_its_own_runner(self) -> None:
+        spec = importlib.util.spec_from_file_location("simulator_lock_fixture", LOCK)
+        lock = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(lock)
+        repository_fd = lock.open_lock(lock.lock_path(self.repo))
+        self.addCleanup(os.close, repository_fd)
+        fcntl.flock(repository_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        probe = """
+import os, subprocess, sys
+runner = [sys.executable, sys.argv[1], sys.argv[2], "--", sys.executable, "-c", "pass"]
+result = subprocess.run(runner, env={**os.environ, "DUNE_SIM_TEST_LOCK_WAIT_SECONDS": "0"},
+                        capture_output=True, text=True, timeout=3)
+assert result.returncode == 2 and "worktree simulator test lock remained busy" in result.stderr, result
+print("cleanup")
+"""
+        command = [sys.executable, str(LOCK), str(self.sibling), "--cleanup", "--",
+                   sys.executable, "-c", probe, str(LOCK), str(self.sibling)]
+        result = subprocess.run(command, capture_output=True, text=True, timeout=5)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.strip(), "cleanup")
+
+        worktree_fd = lock.open_lock(lock.worktree_lock_path(self.sibling)[0])
+        self.addCleanup(os.close, worktree_fd)
+        fcntl.flock(worktree_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        blocked = subprocess.run(command, capture_output=True, text=True, timeout=5)
+        self.assertEqual(blocked.returncode, 2, blocked.stderr)
+        self.assertIn("worktree cleanup simulator test lock remained busy", blocked.stderr)
+        self.assertEqual(blocked.stdout, "")
+
     def test_four_slots_and_waiting_fifth_resume_after_release(self) -> None:
         worktrees = [self.sibling]
         for index in range(1, 5):

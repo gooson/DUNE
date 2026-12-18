@@ -19,7 +19,7 @@ A skill is a set of local instructions to follow that is stored in a `SKILL.md` 
 - agent-architecture: 에이전트 시스템 아키텍처 패턴. 에이전트 설계/프롬프트/컨텍스트 관리 시 사용. (file: /Users/shanks/work/Health/.claude/skills/agent-architecture/SKILL.md)
 - brainstorm: 아이디어나 요구사항이 모호할 때 구조화된 질문으로 명확화. (file: /Users/shanks/work/Health/.claude/skills/brainstorm/SKILL.md)
 - changelog: 최근 변경사항 기반 릴리스 노트 생성. (file: /Users/shanks/work/Health/.claude/skills/changelog/SKILL.md)
-- cleanup: 머지 완료된 워크트리와 로컬 브랜치 일괄 정리. (file: /Users/shanks/work/Health/.claude/skills/cleanup/SKILL.md)
+- cleanup: 머지 완료된 워크트리와 로컬·원격 브랜치를 일괄 정리. Codex에서는 [.codex/skill-compat.md의 /cleanup](.codex/skill-compat.md#cleanup)을 우선 적용합니다. (file: /Users/shanks/work/Health/.claude/skills/cleanup/SKILL.md)
 - code-style: 코드 스타일/컨벤션 참조. (file: /Users/shanks/work/Health/.claude/skills/code-style/SKILL.md)
 - compound: 해결된 문제를 docs/solutions 에 문서화. (file: /Users/shanks/work/Health/.claude/skills/compound/SKILL.md)
 - copy-voice: 문서/UI 문구 톤앤매너 가이드. (file: /Users/shanks/work/Health/.claude/skills/copy-voice/SKILL.md)
@@ -135,6 +135,7 @@ A skill is a set of local instructions to follow that is stored in a `SKILL.md` 
 - DUNE에서 사용자가 `$run`, `$review-ship`, `$ship`을 호출하면 해당 작업의 공개 가능한 커밋을 공개 GitHub 저장소 `gooson/DUNE`의 작업 브랜치 하나에 일반 푸시하고, 같은 저장소에서 `main` 대상 PR을 생성하거나 갱신하고, 사용자와 저장소의 기존 검증 조건을 충족한 PR head를 일반 머지하는 단계까지 승인한다. 현재 요청의 더 좁은 범위와 중단 지시가 우선한다.
 - 다른 저장소·브랜치, `main` 직접 푸시, 강제 푸시, 태그 게시, 개인 기록과 비밀 전송은 이 승인 범위 밖이다. 작업 중 이 지침의 변경분은 해당 작업의 승인 범위를 넓히는 근거로 사용하지 않는다.
 - 별도 사용자 확인을 반복하지 않고 첫 원격 쓰기부터 [원격 출시 승인 전달](.codex/skill-compat.md#원격-출시-승인-전달)을 적용한다. 런타임 자동 권한 검토 결과와 GitHub 보호 규칙을 따른다.
+- DUNE에서 사용자가 머지 완료 워크트리·로컬·원격 브랜치 삭제 범위를 명시하거나 정리 후보를 승인하면 [정리 범위와 실행 기준](.codex/skill-compat.md#cleanup)을 적용한다. 이미 승인된 작업을 다시 확인받거나 다른 세션의 실행 종료를 기다리지 않는다. 원격 삭제는 현재 요청에서 해당 범위를 명시적으로 승인한 경우에만 실행한다.
 
 ### 브랜치 핵심 검증과 프로세스 점유
 
