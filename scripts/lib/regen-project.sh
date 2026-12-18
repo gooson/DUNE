@@ -132,6 +132,9 @@ regen_project() {
         local pbxproj="$PROJECT_FILE/project.pbxproj"
         sed -i '' 's/objectVersion = 77;/objectVersion = 90;/' "$pbxproj"
         sed -i '' 's/compatibilityVersion = "Xcode 14.0";/compatibilityVersion = "Xcode 16.3";/' "$pbxproj"
+        # XcodeGen 2.45 still assigns .icon the legacy wrapper type. Xcode must
+        # compile Icon Composer documents with actool, rather than copy them.
+        sed -i '' '/\.icon \*\/ = {isa = PBXFileReference;/s/lastKnownFileType = wrapper\.icon;/lastKnownFileType = folder.iconcomposer.icon;/' "$pbxproj"
 
         # Post-process xcschemes to match Xcode 26 format
         normalize_all_xcschemes "$PROJECT_FILE"

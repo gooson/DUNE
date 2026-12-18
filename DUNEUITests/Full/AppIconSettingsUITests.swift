@@ -21,7 +21,73 @@ final class AppIconSettingsUITests: SeededUITestBaseCase {
         VisualAudit.capture("S08 launch brand preview")
     }
 
-    func testSelectionPersistsAndThemeUpdatesIconAndSplash() throws {
+    func testThreeComposerIconsAppearOnHomeScreen() throws {
+        navigateToSettings()
+        openIconPicker()
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        var configuration = launchConfiguration
+        configuration.resetState = false
+        configuration.shouldSeedMockData = false
+
+        var previousStyle: String?
+        for style in ["interleave", "ocean", "flow"] {
+            if let previousStyle {
+                // iPad may return to Today when its settings sheet closes on backgrounding.
+                // Relaunch with the stored selection before opening the next icon.
+                launchApp(with: configuration)
+                navigateToSettings()
+                openIconPicker()
+                XCTAssertTrue(app.buttons["settings-app-icon-\(previousStyle)"].isSelected)
+            }
+            let identifier = "settings-app-icon-\(style)"
+            let choice = app.buttons[identifier]
+            if !choice.isHittable { reveal(identifier) }
+            XCTAssertTrue(choice.exists && choice.isHittable)
+            if !choice.isSelected {
+                choice.tap()
+                dismissIconConfirmation()
+            }
+            let applied = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "value == %@", "App icon updated"), object: choice
+            )
+            XCTAssertEqual(XCTWaiter.wait(for: [applied], timeout: 90), .completed)
+
+            XCUIDevice.shared.press(.home)
+            let icon = springboard.icons.matching(NSPredicate(
+                format: "label IN %@", ["DUNE", "DUNE 듄", "DUNE デューン"]
+            )).firstMatch
+            // SpringBoard can temporarily disable hit testing while replacing its icon.
+            // Wait for that transition before navigating away from the current page.
+            if !waitForVisibleIcon(icon, timeout: 6) {
+                XCUIDevice.shared.press(.home)
+                for _ in 0..<5 {
+                    if waitForVisibleIcon(icon, timeout: 2) { break }
+                    springboard.swipeLeft()
+                }
+            }
+            XCTAssertTrue(icon.waitForExistence(timeout: 5) && icon.isHittable, "DUNE must be visible on Home Screen")
+            let capture = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+            capture.name = "Home Screen Icon Composer \(style)"
+            capture.lifetime = .keepAlways
+            add(capture)
+            icon.tap()
+            XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
+            previousStyle = style
+        }
+        launchApp(with: configuration)
+        navigateToSettings()
+        openIconPicker()
+        XCTAssertTrue(app.buttons["settings-app-icon-flow"].isSelected)
+    }
+
+    private func waitForVisibleIcon(_ icon: XCUIElement, timeout: TimeInterval) -> Bool {
+        let visible = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "exists == YES AND hittable == YES"), object: icon
+        )
+        return XCTWaiter.wait(for: [visible], timeout: timeout) == .completed
+    }
+
+    func testSelectionPersistsWhileThemeUpdatesSplash() throws {
         navigateToSettings()
         openIconPicker()
         let defaultButton = app.buttons["settings-app-icon-interleave"]
@@ -51,6 +117,8 @@ final class AppIconSettingsUITests: SeededUITestBaseCase {
         selectSettingsTheme("forestGreen")
         navigateToSettings()
         openSettingsCategory(AXID.settingsRowAppIcon)
+        XCTAssertTrue(app.buttons["settings-app-icon-flow"].isSelected)
+        XCTAssertEqual(app.buttons["settings-app-icon-flow"].value as? String, "App icon updated")
         reveal("launch-brand-flow-forestGreen")
         XCTAssertTrue(app.images["launch-brand-flow-forestGreen"].waitForExistence(timeout: 8))
         reveal("settings-app-icon-palette")

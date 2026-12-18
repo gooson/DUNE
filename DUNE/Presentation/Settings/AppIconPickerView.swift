@@ -5,10 +5,6 @@ struct AppIconPickerView: View {
     @AppStorage(AppTheme.storageKey) private var selectedTheme: AppTheme = .desertWarm
     @State private var iconService = AppIconService.shared
 
-    private var configuration: AppIconConfiguration {
-        AppIconConfiguration(style: selectedStyle, theme: selectedTheme)
-    }
-
     var body: some View {
         Form {
             Section {
@@ -17,7 +13,7 @@ struct AppIconPickerView: View {
                         selectedStyle = style
                     } label: {
                         HStack(spacing: DS.Spacing.md) {
-                            Image(style.previewAssetName(for: selectedTheme))
+                            Image(style.previewAssetName)
                                 .resizable()
                                 .scaledToFit()
                                 .frame(width: 72, height: 72)
@@ -41,7 +37,7 @@ struct AppIconPickerView: View {
                     .accessibilityIdentifier("settings-app-icon-\(style.rawValue)")
                 }
             } footer: {
-                Text("Colors follow the selected theme.")
+                Text("Customize icon colors from your Home Screen.")
             }
 
             Section("Launch Screen") {
@@ -56,13 +52,13 @@ struct AppIconPickerView: View {
                     .foregroundStyle(.secondary)
                     .accessibilityIdentifier("settings-app-icon-palette")
             } footer: {
-                Text("The app icon and launch screen use the same design.")
+                Text("Colors follow the selected theme.")
             }
             if let error = iconService.lastError {
                 Section {
                     Text(error).foregroundStyle(.secondary)
                     Button("Try Again") {
-                        Task { await iconService.synchronize(configuration) }
+                        Task { await iconService.synchronize(selectedStyle) }
                     }
                     .accessibilityIdentifier("settings-app-icon-retry")
                 }
@@ -72,15 +68,15 @@ struct AppIconPickerView: View {
         .background { DetailWaveBackground() }
         .englishNavigationTitle("App Icon")
         .navigationBarTitleDisplayMode(.inline)
-        .task(id: configuration) {
-            await iconService.synchronize(configuration)
+        .task(id: selectedStyle) {
+            await iconService.synchronize(selectedStyle)
         }
     }
 
     private func status(for style: AppIconStyle) -> String {
         guard selectedStyle == style else { return "" }
         if let error = iconService.lastError { return error }
-        if iconService.appliedConfiguration == configuration {
+        if iconService.appliedStyle == style {
             return String(localized: "App icon updated")
         }
         return String(localized: "Updating app icon...")

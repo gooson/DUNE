@@ -115,8 +115,8 @@ private func writeJSON(_ object: [String: Any], to url: URL) throws {
     try data.write(to: url, options: .atomic)
 }
 
-private func writePNG(_ image: CIImage, source: CGImage, colorMatrix: (CIVector, CIVector, CIVector, CIVector),
-                      to url: URL, context: CIContext, colorSpace: CGColorSpace) throws {
+private func writePNG(source: CGImage, colorMatrix: (CIVector, CIVector, CIVector, CIVector),
+                      to url: URL, colorSpace: CGColorSpace) throws {
     let bounds = CGRect(x: 0, y: 0, width: 1024, height: 1024)
     let pixels = UnsafeMutablePointer<UInt8>.allocate(capacity: 1024 * 1024 * 4)
     pixels.initialize(repeating: 0, count: 1024 * 1024 * 4)
@@ -126,23 +126,20 @@ private func writePNG(_ image: CIImage, source: CGImage, colorMatrix: (CIVector,
                                  bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue | CGBitmapInfo.byteOrder32Big.rawValue) else {
         throw GeneratorError.renderFailed("RGB bitmap: \(url.lastPathComponent)")
     }
-    if let rendered = context.createCGImage(image, from: bounds, format: .RGBA8, colorSpace: colorSpace) {
-        bitmap.draw(rendered, in: bounds)
-    } else {
-        // Some headless Macs cannot create any CI CGImage. Apply the same matrix to sRGB bytes.
-        bitmap.interpolationQuality = .high
-        bitmap.draw(source, in: bounds)
-        let rows = [colorMatrix.0, colorMatrix.1, colorMatrix.2]
-        let bias = colorMatrix.3
-        for index in stride(from: 0, to: 1024 * 1024 * 4, by: 4) {
-            let input = (Double(pixels[index]) / 255, Double(pixels[index + 1]) / 255,
-                         Double(pixels[index + 2]) / 255)
-            for channel in 0..<3 {
-                let vector = rows[channel]
-                let value = vector.x * input.0 + vector.y * input.1 + vector.z * input.2
-                    + [bias.x, bias.y, bias.z][channel]
-                pixels[index + channel] = UInt8((min(1, max(0, value)) * 255).rounded())
-            }
+    // Use the established headless sRGB renderer on every host so approved artwork
+    // does not change depending on whether Core Image can use the GPU.
+    bitmap.interpolationQuality = .high
+    bitmap.draw(source, in: bounds)
+    let rows = [colorMatrix.0, colorMatrix.1, colorMatrix.2]
+    let bias = colorMatrix.3
+    for index in stride(from: 0, to: 1024 * 1024 * 4, by: 4) {
+        let input = (Double(pixels[index]) / 255, Double(pixels[index + 1]) / 255,
+                     Double(pixels[index + 2]) / 255)
+        for channel in 0..<3 {
+            let vector = rows[channel]
+            let value = vector.x * input.0 + vector.y * input.1 + vector.z * input.2
+                + [bias.x, bias.y, bias.z][channel]
+            pixels[index + channel] = UInt8((min(1, max(0, value)) * 255).rounded())
         }
     }
     guard let opaque = bitmap.makeImage(),
@@ -152,25 +149,6 @@ private func writePNG(_ image: CIImage, source: CGImage, colorMatrix: (CIVector,
     CGImageDestinationAddImage(destination, opaque, nil)
     guard CGImageDestinationFinalize(destination) else {
         throw GeneratorError.renderFailed("PNG finalize: \(url.lastPathComponent)")
-    }
-}
-
-private func writeIconPreview(from iconURL: URL, to previewURL: URL) throws {
-    // The largest preview is 72 pt, or 216 pixels at 3×.
-    let options: [CFString: Any] = [
-        kCGImageSourceCreateThumbnailFromImageAlways: true,
-        kCGImageSourceThumbnailMaxPixelSize: 256,
-    ]
-    guard let source = CGImageSourceCreateWithURL(iconURL as CFURL, nil),
-          let thumbnail = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else {
-        throw GeneratorError.unreadableImage(iconURL)
-    }
-    guard let destination = CGImageDestinationCreateWithURL(previewURL as CFURL, UTType.png.identifier as CFString, 1, nil) else {
-        throw GeneratorError.renderFailed("App icon preview destination: \(previewURL.path)")
-    }
-    CGImageDestinationAddImage(destination, thumbnail, nil)
-    guard CGImageDestinationFinalize(destination) else {
-        throw GeneratorError.renderFailed("App icon preview finalize: \(previewURL.path)")
     }
 }
 
@@ -225,6 +203,58 @@ private func writeTransparentBrand(from iconURL: URL, background: String, to url
     CGImageDestinationAddImage(destination, image, nil)
     guard CGImageDestinationFinalize(destination) else {
         throw GeneratorError.renderFailed("Launch brand finalize")
+    }
+}
+
+private func writeComposerIcon(from iconURL: URL, background: String, name: String,
+                               to package: URL, colorSpace: CGColorSpace) throws {
+    let assets = package.appendingPathComponent("Assets", isDirectory: true)
+    try FileManager.default.createDirectory(at: assets, withIntermediateDirectories: true)
+    try writeTransparentBrand(from: iconURL, background: background,
+                              to: assets.appendingPathComponent("Artwork.png"), colorSpace: colorSpace)
+
+    let components = try rgb(background).map { String(format: "%.5f", $0) }
+    try writeJSON([
+        "fill": ["solid": "srgb:\(components.joined(separator: ",")),1.00000"],
+        "groups": [[
+            "name": "DUNE artwork",
+            "layers": [[
+                "name": name,
+                "image-name": "Artwork.png",
+                "glass": false,
+                "glass-specializations": [["appearance": "mono", "value": true]],
+            ]],
+            "shadow": ["kind": "neutral", "opacity": 0],
+            "specular": false,
+            "translucency": ["enabled": false, "value": 0.5],
+        ]],
+        "supported-platforms": ["squares": ["iOS"]],
+    ], to: package.appendingPathComponent("icon.json"))
+}
+
+private func writeComposerPreview(from package: URL, to previewURL: URL) throws {
+    let selector = Process()
+    let selectedPath = Pipe()
+    selector.executableURL = URL(fileURLWithPath: "/usr/bin/xcode-select")
+    selector.arguments = ["-p"]
+    selector.standardOutput = selectedPath
+    try selector.run()
+    selector.waitUntilExit()
+    guard selector.terminationStatus == 0,
+          let developerPath = String(data: selectedPath.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) else {
+        throw GeneratorError.renderFailed("Could not locate the selected Xcode")
+    }
+    let contents = URL(fileURLWithPath: developerPath.trimmingCharacters(in: .whitespacesAndNewlines))
+        .deletingLastPathComponent()
+    let renderer = Process()
+    renderer.executableURL = contents.appendingPathComponent("Applications/Icon Composer.app/Contents/Executables/ictool")
+    // The largest Home Screen icon preview is 72 pt at 3×.
+    renderer.arguments = [package.path, "--export-image", "--output-file", previewURL.path,
+                          "--platform", "iOS", "--rendition", "Default", "--width", "216", "--height", "216", "--scale", "1"]
+    try renderer.run()
+    renderer.waitUntilExit()
+    guard renderer.terminationStatus == 0 else {
+        throw GeneratorError.renderFailed("Icon Composer preview: \(previewURL.path)")
     }
 }
 
@@ -314,69 +344,54 @@ private func generate() throws {
     let sourceDirectory = design.appendingPathComponent("v6")
     let paletteURL = design.appendingPathComponent("color-lab/palettes.json")
     let arguments = CommandLine.arguments
-    guard arguments.count == 1 || (arguments.count == 3 && arguments[1] == "--output-dir") else {
-        throw GeneratorError.renderFailed("Usage: swift scripts/generate-app-icon-assets.swift [--output-dir /private/tmp/path]")
+    let verifyWatch = arguments.count == 2 && arguments[1] == "--verify-watch-primary"
+    guard arguments.count == 1 || verifyWatch || (arguments.count == 3 && arguments[1] == "--output-dir") else {
+        throw GeneratorError.renderFailed("Usage: swift scripts/generate-app-icon-assets.swift [--output-dir /private/tmp/path | --verify-watch-primary]")
     }
     let assetDirectory = arguments.count == 3
         ? URL(fileURLWithPath: arguments[2])
         : root.appendingPathComponent("DUNE/Resources/Assets.xcassets")
+    let composerDirectory = arguments.count == 3
+        ? assetDirectory.appendingPathComponent("IconComposer")
+        : root.appendingPathComponent("DUNE/Resources/AppIcons")
     let data = try JSONDecoder().decode(PaletteData.self, from: Data(contentsOf: paletteURL))
     let palettes = Dictionary(uniqueKeysWithValues: data.palettes.map { ($0.id, $0) })
     let colorSpace = CGColorSpace(name: CGColorSpace.sRGB)!
-    let context = CIContext(options: [.workingColorSpace: colorSpace, .outputColorSpace: colorSpace])
     let files = FileManager.default
-    // These nine combinations needed the more conservative RGB step in the
-    // full-resolution quality comparison. Other existing variants use step 4.
-    let fineQuantizationIcons: Set<String> = [
-        "AppIcon-flow-solarPop", "AppIcon-interleave-arcticDawn", "AppIcon-interleave-forestGreen",
-        "AppIcon-interleave-patisserie", "AppIcon-interleave-waterLilies", "AppIcon-ocean-arcticDawn",
-        "AppIcon-ocean-desertWarm", "AppIcon-ocean-forestGreen", "AppIcon-ocean-solarPop",
-    ]
-    var optimizations: [(url: URL, maxSide: Int, rgbStep: Int?)] = []
+    let scratch = files.temporaryDirectory.appendingPathComponent("DUNE-icon-assets-\(UUID().uuidString)")
+    try files.createDirectory(at: scratch, withIntermediateDirectories: true)
+    defer { try? files.removeItem(at: scratch) }
+    let watchIcon = root.appendingPathComponent("DUNEWatch/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png")
+    if verifyWatch {
+        guard let palette = palettes["coral-sand"] else { throw GeneratorError.missingPalette("coral-sand") }
+        let expected = scratch.appendingPathComponent("Artwork.png")
+        try writeTransparentBrand(from: watchIcon, background: palette.background, to: expected, colorSpace: colorSpace)
+        let primaryLayer = composerDirectory.appendingPathComponent("AppIcon.icon/Assets/Artwork.png")
+        guard try Data(contentsOf: expected) == Data(contentsOf: primaryLayer) else {
+            throw GeneratorError.renderFailed("The Watch primary and iOS Icon Composer artwork do not match.")
+        }
+        print("Watch primary matches the iOS Icon Composer artwork.")
+        return
+    }
+    var launchBrandURLs: [URL] = []
 
     for style in styles {
         let sourceURL = sourceDirectory.appendingPathComponent(style.source)
-        guard let source = CIImage(contentsOf: sourceURL, options: [.colorSpace: colorSpace]) else {
-            throw GeneratorError.unreadableImage(sourceURL)
-        }
-        guard source.extent.width == 1254, source.extent.height == 1254 else {
-            throw GeneratorError.unexpectedImageSize(sourceURL)
-        }
         guard let imageSource = CGImageSourceCreateWithURL(sourceURL as CFURL, nil),
               let sourceBitmap = CGImageSourceCreateImageAtIndex(imageSource, 0, nil) else {
             throw GeneratorError.unreadableImage(sourceURL)
         }
-        let scaled = source.applyingFilter("CILanczosScaleTransform", parameters: [
-            "inputScale": 1024.0 / 1254.0, "inputAspectRatio": 1.0,
-        ])
+        guard sourceBitmap.width == 1254, sourceBitmap.height == 1254 else {
+            throw GeneratorError.unexpectedImageSize(sourceURL)
+        }
         for item in themes {
             guard let palette = palettes[item.palette] else { throw GeneratorError.missingPalette(item.palette) }
             let (red, green, blue, bias) = try matrix(for: palette, anchors: data.sourceAnchors)
-            let colored = scaled.applyingFilter("CIColorMatrix", parameters: [
-                "inputRVector": red, "inputGVector": green, "inputBVector": blue,
-                "inputAVector": CIVector(x: 0, y: 0, z: 0, w: 1), "inputBiasVector": bias,
-            ])
             let isPrimary = style.name == "interleave" && item.theme == "desertWarm"
             let iconName = isPrimary ? "AppIcon" : "AppIcon-\(style.name)-\(item.theme)"
-            let iconSet = assetDirectory.appendingPathComponent("\(iconName).appiconset")
-            try files.createDirectory(at: iconSet, withIntermediateDirectories: true)
-            let iconURL = iconSet.appendingPathComponent("AppIcon.png")
-            if files.fileExists(atPath: iconURL.path) { try files.removeItem(at: iconURL) }
-            try writePNG(colored, source: sourceBitmap, colorMatrix: (red, green, blue, bias),
-                         to: iconURL, context: context, colorSpace: colorSpace)
-            try writeJSON(["images": [["filename": "AppIcon.png", "idiom": "universal",
-                                         "platform": "ios", "size": "1024x1024"]],
-                           "info": ["author": "xcode", "version": 1]],
-                          to: iconSet.appendingPathComponent("Contents.json"))
-
-            let previewSet = assetDirectory.appendingPathComponent("AppIconPreview-\(style.name)-\(item.theme).imageset")
-            try files.createDirectory(at: previewSet, withIntermediateDirectories: true)
-            let previewURL = previewSet.appendingPathComponent("Preview.png")
-            if files.fileExists(atPath: previewURL.path) { try files.removeItem(at: previewURL) }
-            try writeIconPreview(from: iconURL, to: previewURL)
-            try writeJSON(["images": [["filename": "Preview.png", "idiom": "universal"]],
-                           "info": ["author": "xcode", "version": 1]],
-                          to: previewSet.appendingPathComponent("Contents.json"))
+            let iconURL = scratch.appendingPathComponent("\(iconName).png")
+            try writePNG(source: sourceBitmap, colorMatrix: (red, green, blue, bias),
+                         to: iconURL, colorSpace: colorSpace)
             let brandSet = assetDirectory.appendingPathComponent("LaunchBrand-\(style.name)-\(item.theme).imageset")
             try files.createDirectory(at: brandSet, withIntermediateDirectories: true)
             let brandURL = brandSet.appendingPathComponent("LaunchBrand.png")
@@ -386,23 +401,31 @@ private func generate() throws {
             try writeJSON(["images": [["filename": "LaunchBrand.png", "idiom": "universal"]],
                            "info": ["author": "xcode", "version": 1]],
                           to: brandSet.appendingPathComponent("Contents.json"))
-            optimizations.append((iconURL, 1024, fineQuantizationIcons.contains(iconName) ? 2 : 4))
-            optimizations.append((previewURL, 216, nil))
-            optimizations.append((brandURL, 840, nil))
-            print("\(iconName) → \(previewSet.lastPathComponent)")
+            launchBrandURLs.append(brandURL)
+
+            // The installed icon uses the approved fixed palette; only the launch brand varies by app theme.
+            guard item.theme == "desertWarm" else { continue }
+            try optimizePNG(at: iconURL, maxSide: 1024, rgbStep: style.name == "ocean" ? 2 : 4, colorSpace: colorSpace)
+            let package = composerDirectory.appendingPathComponent("\(iconName).icon")
+            try writeComposerIcon(from: iconURL, background: palette.background, name: style.name,
+                                  to: package, colorSpace: colorSpace)
+            let previewSet = assetDirectory.appendingPathComponent("AppIconPreview-\(style.name)-desertWarm.imageset")
+            try files.createDirectory(at: previewSet, withIntermediateDirectories: true)
+            let previewURL = previewSet.appendingPathComponent("Preview.png")
+            if files.fileExists(atPath: previewURL.path) { try files.removeItem(at: previewURL) }
+            try writeComposerPreview(from: package, to: previewURL)
+            try writeJSON(["images": [["filename": "Preview.png", "idiom": "universal"]],
+                           "info": ["author": "xcode", "version": 1]],
+                          to: previewSet.appendingPathComponent("Contents.json"))
+            if isPrimary && arguments.count == 1 {
+                try Data(contentsOf: iconURL).write(to: watchIcon, options: .atomic)
+            }
+            print("\(iconName) → \(package.lastPathComponent)")
         }
     }
     try writeLaunchAssets(in: assetDirectory, colorSpace: colorSpace)
-    for optimization in optimizations {
-        try optimizePNG(at: optimization.url, maxSide: optimization.maxSide,
-                        rgbStep: optimization.rgbStep, colorSpace: colorSpace)
-    }
-
-    // A custom output directory is an isolated preview of the iOS catalog.
-    if arguments.count == 1 {
-        let primaryIcon = assetDirectory.appendingPathComponent("AppIcon.appiconset/AppIcon.png")
-        let watchIcon = root.appendingPathComponent("DUNEWatch/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png")
-        try Data(contentsOf: primaryIcon).write(to: watchIcon, options: .atomic)
+    for brandURL in launchBrandURLs {
+        try optimizePNG(at: brandURL, maxSide: 840, colorSpace: colorSpace)
     }
 }
 

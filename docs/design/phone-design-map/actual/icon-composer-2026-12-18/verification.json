@@ -1,0 +1,33 @@
+{
+  "implementation_commit": "5bdbaffa5e23e44d1a4e288375c41b70f38cf054",
+  "baseline_commit": "71618c7ad20f9364e2c941eb561bf682657443e7",
+  "unit_tests": {
+    "passed": 4
+  },
+  "watch_asset_contract_tests": {
+    "passed": 2
+  },
+  "ui_tests": {
+    "iphone": {
+      "passed": 3,
+      "scope": "real Home Screen icon replacement, relaunch, saved style, T01 all styles, theme-dependent splash"
+    },
+    "ipad": {
+      "passed": 2,
+      "scope": "S08 previews and actual Home Screen icons, relaunch"
+    },
+    "duo_folded": {
+      "passed": 1,
+      "scope": "S01/S08 opening and previews, active LCD"
+    },
+    "duo_unfolded": {
+      "passed": 1,
+      "scope": "S01/S08 opening and previews, active LCD-1"
+    }
+  },
+  "notes": [
+    "Initial Home Screen navigation tests on iPhone/iPad failed during icon transition or settings presentation dismiss. The affected test passed after test-only navigation changes.",
+    "The 18 Icon Composer renderings are native ictool outputs. Physical devices and live system tint customization were not exercised.",
+    "T01 actual capture is iPhone; launch artwork and compiled Watch icon assets remained byte-identical. Duo unfolded S08 launch checkpoint retains the same viewport as choices."
+  ]
+}

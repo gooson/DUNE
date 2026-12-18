@@ -1,0 +1,37 @@
+{
+  "fill" : {
+    "solid" : "srgb:0.20392,0.16471,0.16863,1.00000"
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "glass" : false,
+          "glass-specializations" : [
+            {
+              "appearance" : "mono",
+              "value" : true
+            }
+          ],
+          "image-name" : "Artwork.png",
+          "name" : "flow"
+        }
+      ],
+      "name" : "DUNE artwork",
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0
+      },
+      "specular" : false,
+      "translucency" : {
+        "enabled" : false,
+        "value" : 0.5
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : [
+      "iOS"
+    ]
+  }
+}
