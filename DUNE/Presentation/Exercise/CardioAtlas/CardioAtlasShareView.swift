@@ -62,6 +62,26 @@ struct CardioAtlasShareView: View {
         ScrollView {
             VStack(spacing: DS.Spacing.xl) {
                 VStack(spacing: DS.Spacing.lg) {
+                    Group {
+                        if let shareImage, readyRenderKey == renderKey {
+                            SharePosterImage(image: shareImage, title: session.activityType.displayName)
+                        } else {
+                            CardioAtlasShareCard(
+                                session: session,
+                                location: publishedLocation,
+                                style: style,
+                                mapImage: readyRenderKey == renderKey ? mapImage : nil,
+                                snapshotUnavailable: snapshotUnavailable,
+                                locationStatus: locationStatus,
+                                journeySummary: includeJourney ? journeySummary : nil,
+                                passportSummary: includePassport ? passportSummary : nil,
+                                showsDate: showsDate
+                            )
+                            .frame(maxWidth: 410)
+                            .accessibilityElement(children: .contain)
+                        }
+                    }
+                    .accessibilityIdentifier("cardio-atlas-share-preview")
                     Picker("Format", selection: $format) {
                         Text("Feed 4:5").tag(HeroShareFormat.feed)
                         Text("Story 9:16").tag(HeroShareFormat.story)
@@ -83,26 +103,6 @@ struct CardioAtlasShareView: View {
                     Toggle("Show date", isOn: $showsDate)
                     stylePicker
 
-                    Group {
-                        if let shareImage, readyRenderKey == renderKey {
-                            SharePosterImage(image: shareImage, title: session.activityType.displayName)
-                        } else {
-                            CardioAtlasShareCard(
-                                session: session,
-                                location: publishedLocation,
-                                style: style,
-                                mapImage: readyRenderKey == renderKey ? mapImage : nil,
-                                snapshotUnavailable: snapshotUnavailable,
-                                locationStatus: locationStatus,
-                                journeySummary: includeJourney ? journeySummary : nil,
-                                passportSummary: includePassport ? passportSummary : nil,
-                                showsDate: showsDate
-                            )
-                            .frame(maxWidth: 410)
-                            .accessibilityElement(children: .contain)
-                        }
-                    }
-                    .accessibilityIdentifier("cardio-atlas-share-preview")
                 }
 
                 VStack(alignment: .leading, spacing: DS.Spacing.md) {
@@ -282,7 +282,7 @@ struct CardioAtlasShareView: View {
             .environment(\.appTheme, selectedTheme)
             .environment(\.colorScheme, appearance)
             .environment(\.locale, locale)
-            .environment(\.dynamicTypeSize, dynamicTypeSize))
+            .environment(\.dynamicTypeSize, .medium))
         renderer.proposedSize = ProposedViewSize(width: 400, height: nil)
         renderer.scale = max(2, displayScale)
         guard !Task.isCancelled, renderID == expectedID else { return }

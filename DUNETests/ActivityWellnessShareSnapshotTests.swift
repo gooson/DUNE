@@ -52,6 +52,18 @@ struct ActivityWellnessShareSnapshotTests {
         #expect(HeroShareSnapshot.workoutLoad(unobserved, day: day) == nil)
     }
 
+    @Test("Known partial load remains shareable when additional records cannot be read")
+    func partialWithUnconfirmedAccess() {
+        let source = DailyWorkoutLoadService.Snapshot(
+            total: .partial(12.5), visibility: .unconfirmed, contributions: [], baselineDays: 7,
+            baselineMedian: 20, recovery: nil, range: 10...30
+        )
+        let share = HeroShareSnapshot.workoutLoad(source, day: day)
+        #expect(share?.isPartial == true)
+        #expect(share?.footerNote == String(localized: "Apple Health workout access is unconfirmed"))
+        #expect(share?.displayValue == 12.5.formattedWithSeparator(fractionDigits: 1))
+    }
+
     @Test("Tonight sleep retains predicted score and confidence")
     func tonightSleep() {
         let prediction = SleepQualityPrediction(predictedScore: 78, confidence: .low)
@@ -84,8 +96,9 @@ struct ActivityWellnessShareSnapshotTests {
         #expect(share?.isPartial == true)
         #expect(share?.footerNote == String(localized: "Beta"))
         #expect(share?.evidence == .facts([
-            .init(title: String(localized: "Records Used for Estimate"),
-                  value: "\(14.formatted()) / \(14.formatted())")
+            .init(title: String(localized: "14 completed days"),
+                  value: "\(14.formatted()) / \(14.formatted())"),
+            .init(title: String(localized: "Contributing Factors"), value: result.factors.count.formatted()),
         ]))
         #expect(share?.status != String(localized: "Chronological Age"))
     }

@@ -606,19 +606,20 @@ private enum WorkoutLoadDisplay {
     }
 }
 
-// Share the observed total only. Missing intensity and unobserved access have no numeric value.
+// Share observed totals and explicitly identified partial contributions.
 extension HeroShareSnapshot {
     static func workoutLoad(_ snapshot: DailyWorkoutLoadService.Snapshot, day: Date) -> Self? {
-        guard snapshot.visibility == .observed,
-              let total = snapshot.total.value, total.isFinite,
+        guard let total = snapshot.total.value, total.isFinite,
               total >= 0, total.rounded() < Double(Int.max) else { return nil }
         let status: String
         switch snapshot.total {
         case .partial:
             status = String(localized: "Some workout load is missing")
         case .noWorkouts:
+            guard snapshot.visibility == .observed else { return nil }
             status = String(localized: "No workouts recorded today")
         case .complete:
+            guard snapshot.visibility == .observed else { return nil }
             if let range = snapshot.range {
                 if total < range.lowerBound { status = String(localized: "Below the suggested range") }
                 else if total > range.upperBound { status = String(localized: "Above the suggested range") }
@@ -630,17 +631,26 @@ extension HeroShareSnapshot {
             return nil
         }
         let evidence: Evidence
-        if let range = snapshot.range {
+        if let range = snapshot.range, range.lowerBound.isFinite, range.upperBound.isFinite,
+           range.lowerBound >= 0 {
             evidence = .range(lower: range.lowerBound, upper: range.upperBound,
                               maximum: max(total, range.upperBound, 1), value: total)
         } else {
             evidence = .none
+        }
+        let coverage: String?
+        switch snapshot.visibility {
+        case .observed: coverage = nil
+        case .failed: coverage = String(localized: "Couldn't load workout records")
+        case .unavailable: coverage = String(localized: "Apple Health workouts are unavailable")
+        case .unconfirmed: coverage = String(localized: "Apple Health workout access is unconfirmed")
         }
         return Self(metric: .workoutLoad, value: Int(total.rounded()), total: nil,
                     date: day, evidence: evidence,
                     displayValue: WorkoutLoadDisplay.points(total),
                     unit: String(localized: "Load points"),
                     status: status,
+                    footerNote: coverage,
                     isPartial: { if case .partial = snapshot.total { return true }; return false }())
     }
 }

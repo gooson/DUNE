@@ -116,7 +116,7 @@ struct ShareImageSheet: View {
                 .frame(maxWidth: .infinity)
             }
             .accessibilityIdentifier("share-image-sheet")
-            .navigationTitle("Image Preview")
+            .navigationTitle(Text(verbatim: title))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
