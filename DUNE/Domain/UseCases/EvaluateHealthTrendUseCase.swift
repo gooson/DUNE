@@ -36,6 +36,26 @@ enum EvaluateHealthTrendUseCase {
         )
     }
 
+    /// Weight charts display the arithmetic mean of valid raw measurements per
+    /// calendar day. Reuse that aggregation before comparison in every consumer.
+    static func dailyWeightAverages(
+        _ samples: [HealthTrendDay], calendar: Calendar = .current
+    ) -> [HealthTrendDay] {
+        var totals: [Date: (sum: Double, count: Int)] = [:]
+        for sample in samples {
+            guard sample.date.timeIntervalSinceReferenceDate.isFinite,
+                  HealthTrendMetric.weight.isValid(sample.value) else { continue }
+            let day = calendar.startOfDay(for: sample.date)
+            var aggregate = totals[day, default: (sum: 0, count: 0)]
+            aggregate.sum += sample.value
+            aggregate.count += 1
+            totals[day] = aggregate
+        }
+        return totals.map { day, aggregate in
+            HealthTrendDay(date: day, value: aggregate.sum / Double(aggregate.count))
+        }.sorted { $0.date < $1.date }
+    }
+
     /// The caller supplies daily aggregates. Conflicting duplicates are not raw samples
     /// to average: their date is unknown until a consistent refreshed aggregate arrives.
     static func validDailyValues(

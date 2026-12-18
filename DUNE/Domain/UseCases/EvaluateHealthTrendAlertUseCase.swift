@@ -37,22 +37,35 @@ enum EvaluateHealthTrendAlertUseCase {
         )
         if let episode = state.episode {
             // A later correction to the same completed day cannot re-arm an episode.
-            guard comparison.recentInterval.end > episode.beganOn else {
+            guard comparison.referenceDate > episode.beganOn,
+                  state.recoveredOn.map({ comparison.referenceDate > $0 }) ?? true else {
                 return Evaluation(state: next, shouldNotify: false)
             }
             let opposite: (Double) -> Bool = { value in
                 episode.direction == .increase ? value <= episode.baselineAverage : value >= episode.baselineAverage
             }
+            let isRecoveryPair: (Date) -> Bool = { day in
+                guard let previous = calendar.date(byAdding: .day, value: -1, to: day),
+                      previous > episode.beganOn,
+                      previous >= comparison.baselineInterval.start,
+                      let earlier = values[previous], let latest = values[day] else { return false }
+                return opposite(earlier) && opposite(latest)
+            }
+            // Completed days can still be corrected by delayed sync. Revalidate a
+            // stored pair while both dates remain in the query's calendar coverage.
+            // Once it ages out, absent observations are not evidence of a correction.
+            if let recoveredOn = next.recoveredOn,
+               let previous = calendar.date(byAdding: .day, value: -1, to: recoveredOn),
+               previous >= comparison.baselineInterval.start,
+               !isRecoveryPair(recoveredOn) {
+                next.recoveredOn = nil
+            }
             if next.recoveredOn == nil {
                 let completed = values.keys.filter {
-                    $0 > episode.beganOn && $0 < comparison.referenceDate
+                    $0 > episode.beganOn && $0 >= comparison.baselineInterval.start
+                        && $0 < comparison.referenceDate
                 }.sorted()
-                next.recoveredOn = completed.first { day in
-                    guard let previous = calendar.date(byAdding: .day, value: -1, to: day),
-                          previous > episode.beganOn,
-                          let earlier = values[previous], let latest = values[day] else { return false }
-                    return opposite(earlier) && opposite(latest)
-                }
+                next.recoveredOn = completed.first(where: isRecoveryPair)
             }
             let recent = values.filter {
                 $0.key >= comparison.recentInterval.start && $0.key < comparison.recentInterval.end

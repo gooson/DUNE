@@ -186,4 +186,73 @@ struct HealthTrendTests {
         #expect(result.state.episode?.direction == .decrease)
         #expect(!evaluate(reversal, state: result.state, offset: 5).shouldNotify)
     }
+
+    @Test("Corrected or missing recovery days cannot re-arm the original plateau", arguments: ["missing", "modified", "conflicting"])
+    func correctedRecovery(kind: String) {
+        let first = evaluate(samples()).state
+        let recovery = samples() + (0...1).map { HealthTrendDay(date: day($0), value: 60) }
+        let recovered = evaluate(recovery, state: first, offset: 2).state
+        var corrected = recovery.filter { $0.date != day(1) }
+        if kind != "missing" { corrected.append(HealthTrendDay(date: day(1), value: 80)) }
+        if kind == "conflicting" { corrected.append(HealthTrendDay(date: day(1), value: 60)) }
+        corrected += (2...6).map { HealthTrendDay(date: day($0), value: 80) }
+        #expect(compare(corrected, offset: 7).direction == .increase)
+        let result = evaluate(corrected, state: recovered, offset: 7)
+        #expect(!result.shouldNotify)
+        #expect(result.state.recoveredOn == nil)
+        #expect(result.state.episode == first.episode)
+    }
+
+    @Test("Invalidated recovery can move to a later valid pair")
+    func laterRecoveryPair() {
+        let first = evaluate(samples()).state
+        let recovery = samples() + (0...1).map { HealthTrendDay(date: day($0), value: 60) }
+        let recovered = evaluate(recovery, state: first, offset: 2).state
+        let corrected = recovery.filter { $0.date != day(1) }
+            + [HealthTrendDay(date: day(1), value: 80)]
+            + (2...3).map { HealthTrendDay(date: day($0), value: 60) }
+        let result = evaluate(corrected, state: recovered, offset: 4)
+        #expect(!result.shouldNotify)
+        #expect(result.state.recoveredOn == day(3))
+    }
+
+    @Test("Confirmed recovery is retained when its pair has aged out of query coverage")
+    func agedRecoveryPair() {
+        let first = evaluate(samples()).state
+        let recovery = samples() + (0...1).map { HealthTrendDay(date: day($0), value: 60) }
+        let recovered = evaluate(recovery, state: first, offset: 2).state
+        let result = evaluate([], state: recovered, offset: 32)
+        #expect(!result.shouldNotify)
+        #expect(result.state == recovered)
+    }
+
+    @Test("An older callback cannot invalidate a recovery it does not yet cover")
+    func olderRecoveryEvaluation() {
+        let first = evaluate(samples()).state
+        let recovery = samples() + (0...1).map { HealthTrendDay(date: day($0), value: 60) }
+        let recovered = evaluate(recovery, state: first, offset: 2).state
+        #expect(evaluate(samples(), state: recovered, offset: 1).state == recovered)
+        #expect(!evaluate(samples(), state: recovered, offset: 1).shouldNotify)
+        #expect(evaluate(samples(), state: first, offset: -1).state == first)
+    }
+
+
+    @Test("Raw weight measurements use the same valid daily average as detail charts")
+    func dailyWeightAverages() {
+        let raw = [
+            HealthTrendDay(date: day(-1).addingTimeInterval(3_600), value: 72),
+            HealthTrendDay(date: day(-2), value: 65),
+            HealthTrendDay(date: day(-1), value: 68),
+            HealthTrendDay(date: day(-1), value: 501),
+            HealthTrendDay(date: day(-1), value: 0),
+            HealthTrendDay(date: day(-1), value: -1),
+            HealthTrendDay(date: day(-1), value: .nan),
+            HealthTrendDay(date: day(-1), value: .infinity),
+            HealthTrendDay(date: day(-3), value: 501)
+        ]
+        let averaged = EvaluateHealthTrendUseCase.dailyWeightAverages(raw, calendar: calendar)
+        #expect(averaged == [HealthTrendDay(date: day(-2), value: 65), HealthTrendDay(date: day(-1), value: 70)])
+        #expect(EvaluateHealthTrendUseCase.dailyWeightAverages([], calendar: calendar).isEmpty)
+    }
+
 }
