@@ -353,14 +353,14 @@ run_suite() {
             preboot_from_destination "$destination" "$platform"
             local ready_udid
             ready_udid=$(echo "$destination" | grep -oE 'id=[0-9A-Fa-f-]+' | cut -d= -f2)
-            local readiness_timeout=30
+            local readiness_args=()
             if [[ "${CI:-}" == "true" && "$platform" == "iOS" ]]; then
-                readiness_timeout=120
+                readiness_args=(--simctl-timeout 120 --destination-timeout 120 --retry-once)
             fi
             python3 "$ROOT_DIR/scripts/lib/verify-simulator-ready.py" \
                 --udid "$ready_udid" --platform "$platform" \
                 --project "$PROJECT_FILE" --scheme "$scheme" \
-                --destination-timeout "$readiness_timeout"
+                ${readiness_args[@]+"${readiness_args[@]}"}
         fi
         test_action="test-without-building"
     fi

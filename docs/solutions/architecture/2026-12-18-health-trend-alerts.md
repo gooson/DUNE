@@ -50,3 +50,5 @@ status: implemented
 PR #1186의 첫 원격 iOS run에서 Xcode 27.0이 부팅된 iOS 27.0 전용 simulator UUID를 목적지로 제공하지 않아 exit 70으로 종료됐다. 실패 job만 재실행했으나 GitHub가 실행을 취소했고 결과 로그 업로드가 완료되지 않았다. 같은 runner 이미지에 iOS 27.2 및 Xcode 27.2가 설치된 사실을 진단 로그와 성공한 Watch job으로 확인했다.
 
 iOS matrix를 Xcode 27.2 및 iOS 27.2로 맞추고, 이미 Watch에서 사용하던 `--build-before-boot` 경로를 일반화했다. generic simulator 대상으로 전체 테스트 번들을 먼저 컴파일한다. 소유 simulator를 부팅한 직후 CoreSimulator의 런타임과 기기 상태, Xcode의 실제 사용 가능 목적지를 확인하고 `test-without-building`으로 실행한다. 원격 iOS에 jobs 4·index store OFF 및 단일 테스트 worker를 적용한다. 전체 DUNETests selector는 유지한다. 실행기·Watch preflight·readiness·리소스 관련 100개 Python 계약 검사를 확인했다. 기존 성공한 Watch 흐름과 로컬 기본 경로를 유지한다.
+
+후속 원격 실행에서는 arm64 generic 테스트 컴파일과 Xcode 27.2 / iOS 27.2의 전용 기기 부팅이 성공했다. 그러나 부팅 직후 CoreSimulator의 JSON 기기 목록 요청이 30초를 초과해 실제 시험 실행 전 readiness 검사에서 종료했다. iOS CI의 기기·런타임·Xcode 목적지 조회를 각각 120초로 늘리고 일시적 조회 실패 시 5초 뒤 같은 대상의 readback을 한 번만 다시 검증한다. 두 번째 실패는 명시적으로 실패 처리한다. 로컬에서는 실제 전용 iPhone의 same-UDID readiness 및 새 generic 실행 경로의 지정 유닛 테스트 72개가 통과했다. readiness 재시도와 runner의 선택 검증 관련 Python 68개도 통과했다.

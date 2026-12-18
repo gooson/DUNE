@@ -8,6 +8,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 
 
 MAX_STDERR_CHARS = 2000
@@ -112,16 +113,31 @@ def main() -> int:
     parser.add_argument("--platform", required=True, choices=("iOS", "watchOS"))
     parser.add_argument("--project", required=True)
     parser.add_argument("--scheme", required=True)
+    parser.add_argument("--simctl-timeout", type=int, default=30)
     parser.add_argument("--destination-timeout", type=int, default=30)
+    parser.add_argument("--retry-once", action="store_true")
     args = parser.parse_args()
-    if args.destination_timeout < 1:
-        parser.error("--destination-timeout must be positive")
-    devices = json.loads(output(["xcrun", "simctl", "list", "devices", "--json"]))
-    runtimes = json.loads(output(["xcrun", "simctl", "list", "runtimes", "--json"]))
-    destinations = output(["xcodebuild", "-showdestinations", "-project", args.project,
-                           "-scheme", args.scheme], timeout=args.destination_timeout)
-    print("Simulator readiness: " + json.dumps(validate(devices, runtimes, destinations, args.udid, args.platform)))
-    return 0
+    if args.simctl_timeout < 1 or args.destination_timeout < 1:
+        parser.error("readiness command timeouts must be positive")
+
+    attempts = 2 if args.retry_once else 1
+    for attempt in range(attempts):
+        try:
+            devices = json.loads(output(["xcrun", "simctl", "list", "devices", "--json"],
+                                        timeout=args.simctl_timeout))
+            runtimes = json.loads(output(["xcrun", "simctl", "list", "runtimes", "--json"],
+                                         timeout=args.simctl_timeout))
+            destinations = output(["xcodebuild", "-showdestinations", "-project", args.project,
+                                   "-scheme", args.scheme], timeout=args.destination_timeout)
+            readiness = validate(devices, runtimes, destinations, args.udid, args.platform)
+            print("Simulator readiness: " + json.dumps(readiness))
+            return 0
+        except (subprocess.SubprocessError, ValueError) as error:
+            if attempt + 1 == attempts:
+                raise
+            print(f"Simulator readiness attempt failed: {error}. Retrying readback once.",
+                  file=sys.stderr, flush=True)
+            time.sleep(5)
 
 
 if __name__ == "__main__":
