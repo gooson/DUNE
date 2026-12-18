@@ -81,7 +81,9 @@ High. 기존 데이터 쿼리와 차트·알림 패턴을 재사용했다. 실�
 - iPad 최초 실행은 UI runner 6/6 통과와 별개로 갤러리 문서 수정 때문에 pipeline wrapper의 fingerprint가 무효화됐다. 이후 변경 차트와 설정의 지정 4개 재실행은 wrapper도 통과했다.
 - [실제 캡처 37장](../design/phone-design-map/actual/health-trend-alerts-2026-12-18/index.html), [캡처 manifest](../design/phone-design-map/actual/health-trend-alerts-2026-12-18/manifest.json). Duo의 활성 디스플레이와 실제 PNG에 근거했다. 알림 응답은 합성 시스템 payload와 앱 알림함으로 검증했다. 실물 기기의 HealthKit·OS 전달은 이번 검증 범위에 포함되지 않는다.
 - DUNE iOS 시뮬레이터 빌드 및 내장 Watch 앱 컴파일, DUNEVision 장치 타깃 빌드 통과. Vision에 기존 공용 타입 및 운동 중복 확장 소스의 타깃 등록 누락을 보완했다. 실제 Watch·VR 화면은 변경 대상이 아니다.
-- 포맷·manual string extraction 및 테마맵 동기화 검사 통과. 전체 화면 인벤토리 감사의 15개 기존 미매핑 항목은 동일 원격 기준에서도 재현됐다. 이번에 추가한 SettingsDetailView(S10)는 등록해 신규 누락을 해소했다.
+- 포맷·manual string extraction 및 테마맵 동기화 검사 통과. 전체 화면 인벤토리 감사의 15개 기존 미매핑 항목은 동일 원격 기준에서도 재현됐다. 이번에 추가한 SettingsDetailView(S11)는 등록해 신규 누락을 해소했다.
 - 직접 5관점 및 전문 app-quality-gate·swift-ui-expert·apple-ux-expert 리뷰를 수행했다. P1 0, P2 15, P3 3 모두 해결. 대량 데이터 경로가 없어 perf-optimizer를, 에이전트 파일 변경이 없어 Agent-Native를 생략했다.
 
 [해결책 기록](../solutions/architecture/2026-12-18-health-trend-alerts.md)
+
+- 원격 iOS 검사 복구는 Xcode 27.2와 iOS 27.2의 런타임 결합, generic 컴파일 후 전용 simulator 부팅・목적지 readback・전체 테스트 실행 경로에 적용했다. 원격 main의 PR #1187을 통합해 새 소식 S10과 건강 알림 S11이 각각 고유하게 등록되도록 했다.

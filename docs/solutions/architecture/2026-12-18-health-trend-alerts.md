@@ -40,7 +40,13 @@ status: implemented
 - iOS 선택 단위 테스트 14개 스위트 193개가 통과했다. 비교/임계값, 5일 지속, 누락과 0걸음, DST, 재시작·동시 요청·늦은 기록, 회복 수정, 권한, 설정, 관련 알림, 알림함, 상세·Today·Wellness 모델을 포함한다. 소스 `f85db9b874cea6894a228058994775b80b84cf14`.
 - Duo의 접힘 LCD 및 펼침 LCD-1 활성 표시를 전후 조회했다. 각 자세에서 5개 흐름이 통과했다. 처음 DuoFunctional 계획은 비활성 디스플레이까지 캡처를 시도해 setup에서 실패했고 Full 계획의 앱 화면 첨부로 교체했다. 짧은 화면의 스위치 실제 위치, 펼침의 두 열 설정 폼을 확인해 테스트 스크롤을 보정했다.
 - iPad 첫 선택 UI 6개는 runner의 result JSON에서 통과했으나 문서 갤러리를 동시에 갱신해 pipeline wrapper의 범용 fingerprint만 무효화됐다. 앱·테스트 소스는 해당 실행 중 변경되지 않았다.
-- 전체 화면 인벤토리 감사 도구에는 원격 기준 커밋에서도 15개의 기존 미매핑 대상이 있었다. 새 건강 알림 경로의 S10 등록으로 추가 미매핑 항목을 해소했고, 대상 디자인맵과 실제 PNG 갤러리를 연결했다.
-- 실제 화면은 [T03·T06·T11·H01·S10 갤러리](../../design/phone-design-map/actual/health-trend-alerts-2026-12-18/index.html)의 합성 기록과 파일별 SHA·기기·테스트 출처를 참고한다. 알림 탭 경로는 모의 시스템 응답 payload 및 앱 알림함으로 검증했다.
+- 전체 화면 인벤토리 감사 도구에는 원격 기준 커밋에서도 15개의 기존 미매핑 대상이 있었다. 새 건강 알림 경로의 S11 등록으로 추가 미매핑 항목을 해소했고, 대상 디자인맵과 실제 PNG 갤러리를 연결했다.
+- 실제 화면은 [T03·T06·T11·H01·S11 갤러리](../../design/phone-design-map/actual/health-trend-alerts-2026-12-18/index.html)의 합성 기록과 파일별 SHA·기기·테스트 출처를 참고한다. 알림 탭 경로는 모의 시스템 응답 payload 및 앱 알림함으로 검증했다.
 - 최종 iPhone 6/6 및 iPad 4/4 재검증을 포함해 iPhone 8, iPad 6, Duo 접힘 5, 펼침 5의 24개 기기별 선택 흐름을 통과했다. 실제 캡처 37장을 보존했다.
 - DUNEVision의 기존 두 공용 소스 등록 누락을 보완한 뒤 장치 타깃 빌드가 성공했다. iOS 및 Watch 빌드 항목은 동일하다.
+
+### 원격 iOS 단위 검사 복구
+
+PR #1186의 첫 원격 iOS run에서 Xcode 27.0이 부팅된 iOS 27.0 전용 simulator UUID를 목적지로 제공하지 않아 exit 70으로 종료됐다. 실패 job만 재실행했으나 GitHub가 실행을 취소했고 결과 로그 업로드가 완료되지 않았다. 같은 runner 이미지에 iOS 27.2 및 Xcode 27.2가 설치된 사실을 진단 로그와 성공한 Watch job으로 확인했다.
+
+iOS matrix를 Xcode 27.2 및 iOS 27.2로 맞추고, 이미 Watch에서 사용하던 `--build-before-boot` 경로를 일반화했다. generic simulator 대상으로 전체 테스트 번들을 먼저 컴파일한다. 소유 simulator를 부팅한 직후 CoreSimulator의 런타임과 기기 상태, Xcode의 실제 사용 가능 목적지를 확인하고 `test-without-building`으로 실행한다. 원격 iOS에 jobs 4·index store OFF 및 단일 테스트 worker를 적용한다. 전체 DUNETests selector는 유지한다. 실행기·Watch preflight·readiness·리소스 관련 100개 Python 계약 검사를 확인했다. 기존 성공한 Watch 흐름과 로컬 기본 경로를 유지한다.
