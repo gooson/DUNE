@@ -15,28 +15,35 @@ struct WhatsNewView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
+        let manager = WhatsNewManager.shared
+        let announcement = manager.announcement(for: release)
+        let history = manager.previousAnnouncements(before: release)
+        let featured = announcement.features.first { $0.isFeatured && !$0.media.isEmpty }
+
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: DS.Spacing.xxl) {
-                sectionHeader
-                let featured = release.features.first { $0.isFeatured && !$0.media.isEmpty }
+            LazyVStack(alignment: .leading, spacing: DS.Spacing.xl) {
+                sectionHeader(history: history)
+
+                let countLayout = dynamicTypeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.xs))
+                    : AnyLayout(HStackLayout(alignment: .center))
+                countLayout {
+                    Text("Changes in this version")
+                        .font(DS.Typography.sectionTitle)
+                        .accessibilityAddTraits(.isHeader)
+                    if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: DS.Spacing.sm) }
+                    Text("\(announcement.features.count) features")
+                        .font(.subheadline)
+                        .foregroundStyle(DS.Color.textSecondary)
+                        .accessibilityIdentifier("whatsnew-current-count")
+                }
+
                 if let featured {
-                    featureLink(for: featured) {
-                        WhatsNewVisualCard(feature: featured, isFeatured: true)
-                    }
+                    WhatsNewFeatureLink(release: announcement, feature: featured, mode: mode, isFeatured: true)
                 }
 
-                let remaining = release.features.filter { $0.id != featured?.id }
-                let recent = remaining.filter(\.isRecent)
-                if !recent.isEmpty {
-                    visualSection(String(localized: "Recently updated"), features: recent)
-                }
-
-                let featuresByArea = Dictionary(grouping: remaining.filter { !$0.isRecent }, by: \.area)
-                ForEach(WhatsNewArea.allCases, id: \.self) { area in
-                    if let features = featuresByArea[area] {
-                        visualSection(area.badgeTitle, features: features)
-                    }
-                }
+                let remaining = announcement.features.filter { $0.id != featured?.id }
+                WhatsNewFeatureGrid(release: announcement, features: remaining, mode: mode)
             }
             .frame(maxWidth: 860)
             .padding(DS.Spacing.lg)
@@ -44,74 +51,52 @@ struct WhatsNewView: View {
         }
         .scrollIndicators(.hidden)
         .scrollBounceBehavior(.basedOnSize)
-        .background {
-            switch mode {
-            case .automatic:
-                SheetWaveBackground()
-            case .manual:
-                DetailWaveBackground()
-            }
-        }
+        .background { WhatsNewBackground(mode: mode) }
         .navigationTitle("What's New")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear(perform: onPresented)
         .toolbar {
             if mode == .automatic {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Done") {
-                        dismiss()
-                    }
-                    .accessibilityIdentifier("whatsnew-close-button")
+                    Button("Done") { dismiss() }
+                        .accessibilityIdentifier("whatsnew-close-button")
                 }
             }
         }
         .accessibilityIdentifier("whatsnew-screen")
     }
 
-    // MARK: - Release Section
-
-    private func visualSection(_ title: String, features: [WhatsNewFeatureItem]) -> some View {
-        let size: GridItem.Size = dynamicTypeSize.isAccessibilitySize ? .flexible() : .adaptive(minimum: 256)
-        return VStack(alignment: .leading, spacing: DS.Spacing.md) {
-            Text(title)
-                .font(DS.Typography.sectionTitle)
-                .accessibilityAddTraits(.isHeader)
-            LazyVGrid(columns: [GridItem(size, spacing: DS.Spacing.md)], alignment: .leading, spacing: DS.Spacing.md) {
-                ForEach(features) { feature in
-                    featureLink(for: feature) {
-                        WhatsNewVisualCard(feature: feature, isFeatured: false)
-                    }
-                }
-            }
-        }
-    }
-
-    private func featureLink<Label: View>(
-        for feature: WhatsNewFeatureItem,
-        @ViewBuilder label: () -> Label
-    ) -> some View {
-        NavigationLink {
-            WhatsNewFeatureDetailView(release: release, feature: feature, mode: mode)
-        } label: {
-            label().contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("whatsnew-row-\(feature.id)")
-    }
-
-    private var sectionHeader: some View {
-        let versionLayout = dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.xs))
+    private func sectionHeader(history: [WhatsNewReleaseData]) -> some View {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.sm))
             : AnyLayout(HStackLayout(alignment: .center, spacing: DS.Spacing.sm))
-        return VStack(alignment: .leading, spacing: DS.Spacing.md) {
-            versionLayout {
-                Text("Version")
-                    .font(.system(.largeTitle, design: .rounded, weight: .bold))
 
-                Text(verbatim: release.version)
-                    .font(.system(.largeTitle, design: .rounded, weight: .bold))
-                    .foregroundStyle(DS.Color.textSecondary)
-                    .monospacedDigit()
+        return VStack(alignment: .leading, spacing: DS.Spacing.md) {
+            layout {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: DS.Spacing.sm) { versionLabel }
+                    VStack(alignment: .leading, spacing: DS.Spacing.xs) { versionLabel }
+                }
+
+                if !history.isEmpty {
+                    if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: 0) }
+                    NavigationLink {
+                        WhatsNewHistoryView(releases: history, mode: mode)
+                    } label: {
+                        HStack(spacing: DS.Spacing.xs) {
+                            Text("Previous Versions")
+                                .font(.subheadline.weight(.semibold))
+                            Image(systemName: "chevron.right")
+                                .font(.caption.weight(.semibold))
+                                .accessibilityHidden(true)
+                        }
+                        .foregroundStyle(.tint)
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("whatsnew-history-link")
+                }
             }
 
             Text(release.intro)
@@ -120,7 +105,185 @@ struct WhatsNewView: View {
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.top, DS.Spacing.md)
-        .textCase(nil)
+    }
+
+    @ViewBuilder
+    private var versionLabel: some View {
+        Text("Version")
+            .font(.system(.largeTitle, design: .rounded, weight: .bold))
+        Text(verbatim: release.version)
+            .font(.system(.largeTitle, design: .rounded, weight: .bold))
+            .foregroundStyle(DS.Color.textSecondary)
+            .monospacedDigit()
+    }
+}
+
+private struct WhatsNewHistoryView: View {
+    let releases: [WhatsNewReleaseData]
+    let mode: WhatsNewPresentationMode
+
+    @State private var expandedVersions: Set<String> = []
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    var body: some View {
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: DS.Spacing.md) {
+                Text("Previous Versions")
+                    .font(.system(.largeTitle, design: .rounded, weight: .bold))
+                    .accessibilityAddTraits(.isHeader)
+                    .padding(.vertical, DS.Spacing.sm)
+
+                ForEach(releases) { release in
+                    releaseGroup(release)
+                }
+            }
+            .frame(maxWidth: 860)
+            .padding(DS.Spacing.lg)
+            .frame(maxWidth: .infinity)
+        }
+        .scrollIndicators(.hidden)
+        .scrollBounceBehavior(.basedOnSize)
+        .background { WhatsNewBackground(mode: mode) }
+        .navigationTitle("Previous Versions")
+        .navigationBarTitleDisplayMode(.inline)
+        .accessibilityIdentifier("whatsnew-history-screen")
+    }
+
+    private func releaseGroup(_ release: WhatsNewReleaseData) -> some View {
+        let isExpanded = expandedVersions.contains(release.version)
+        let preview = release.features.first { $0.isFeatured } ?? release.features.first
+        let aliases = WhatsNewManager.shared.aliases(for: release)
+        let rowLayout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.sm))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: DS.Spacing.md))
+
+        return VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+            Button {
+                withAnimation(DS.Animation.standard) {
+                    if isExpanded {
+                        expandedVersions.remove(release.version)
+                    } else {
+                        expandedVersions.insert(release.version)
+                    }
+                }
+            } label: {
+                rowLayout {
+                    if let preview {
+                        WhatsNewThumbnail(feature: preview, width: 68, height: 86)
+                    }
+                    VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                        Text(verbatim: release.version)
+                            .font(.system(.title2, design: .rounded, weight: .bold))
+                            .monospacedDigit()
+                        Text("\(release.features.count) release notes")
+                            .font(.subheadline)
+                            .foregroundStyle(DS.Color.textSecondary)
+                        if !aliases.isEmpty {
+                            Text("Same release notes for \(aliases.joined(separator: ", "))")
+                                .font(.caption)
+                                .foregroundStyle(DS.Color.textSecondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        Text(verbatim: release.features.prefix(3).map(\.title).joined(separator: " · "))
+                            .font(.caption)
+                            .foregroundStyle(DS.Color.textSecondary)
+                            .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    Image(systemName: isExpanded ? "chevron.down" : "chevron.right")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .accessibilityHidden(true)
+                }
+                .padding(DS.Spacing.md)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .combine)
+            .accessibilityValue(isExpanded ? Text("Expanded") : Text("Collapsed"))
+            .accessibilityIdentifier("whatsnew-history-release-\(release.version)")
+
+            if isExpanded {
+                WhatsNewFeatureGrid(release: release, features: release.features, mode: mode)
+                    .padding([.horizontal, .bottom], DS.Spacing.sm)
+            }
+        }
+        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.xl))
+    }
+}
+
+private struct WhatsNewFeatureGrid: View {
+    let release: WhatsNewReleaseData
+    let features: [WhatsNewFeatureItem]
+    let mode: WhatsNewPresentationMode
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    var body: some View {
+        let size: GridItem.Size = dynamicTypeSize.isAccessibilitySize ? .flexible() : .adaptive(minimum: 260)
+        LazyVGrid(columns: [GridItem(size, spacing: DS.Spacing.md)], alignment: .leading, spacing: DS.Spacing.md) {
+            ForEach(features) { feature in
+                WhatsNewFeatureLink(release: release, feature: feature, mode: mode, isFeatured: false)
+            }
+        }
+    }
+}
+
+private struct WhatsNewFeatureLink: View {
+    let release: WhatsNewReleaseData
+    let feature: WhatsNewFeatureItem
+    let mode: WhatsNewPresentationMode
+    let isFeatured: Bool
+
+    var body: some View {
+        NavigationLink {
+            WhatsNewFeatureDetailView(release: release, feature: feature, mode: mode)
+        } label: {
+            WhatsNewVisualCard(feature: feature, isFeatured: isFeatured)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("whatsnew-row-\(feature.id)")
+    }
+}
+
+private struct WhatsNewBackground: View {
+    let mode: WhatsNewPresentationMode
+
+    var body: some View {
+        switch mode {
+        case .automatic:
+            SheetWaveBackground()
+        case .manual:
+            DetailWaveBackground()
+        }
+    }
+}
+
+private struct WhatsNewThumbnail: View {
+    let feature: WhatsNewFeatureItem
+    let width: CGFloat
+    let height: CGFloat
+
+    private var tint: Color { WhatsNewStyle.tintColor(for: feature.area) }
+
+    var body: some View {
+        Group {
+            if let media = feature.media.first, let image = UIImage(named: media.assetName) {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: width, height: height, alignment: .top)
+            } else {
+                Image(systemName: feature.symbolName)
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(tint)
+                    .frame(width: width, height: height)
+            }
+        }
+        .background(tint.opacity(0.12))
+        .clipShape(.rect(cornerRadius: DS.Radius.md))
+        .accessibilityHidden(true)
     }
 }
 
@@ -143,6 +306,14 @@ private struct WhatsNewVisualCard: View {
     }
 
     var body: some View {
+        if !isFeatured {
+            compactCard
+        } else {
+            featuredCard
+        }
+    }
+
+    private var featuredCard: some View {
         let previews = Array(feature.media.prefix(1)) + Array(feature.media.dropFirst().suffix(1))
         let images = previews.compactMap { UIImage(named: $0.assetName) }
         let cover = cover
@@ -189,8 +360,45 @@ private struct WhatsNewVisualCard: View {
         .accessibilityElement(children: .combine)
     }
 
+    private var compactCard: some View {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.sm))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: DS.Spacing.md))
+        return layout {
+            WhatsNewThumbnail(feature: feature, width: 82, height: 92)
+            VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                Text(verbatim: feature.platform ?? feature.area.badgeTitle)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(DS.Color.textSecondary)
+                Text(feature.title)
+                    .font(.headline)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(feature.summary)
+                    .font(.caption)
+                    .foregroundStyle(DS.Color.textSecondary)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if !dynamicTypeSize.isAccessibilitySize {
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .accessibilityHidden(true)
+            }
+        }
+        .padding(DS.Spacing.sm)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.lg))
+        .overlay {
+            RoundedRectangle(cornerRadius: DS.Radius.lg)
+                .strokeBorder(tint.opacity(DS.Opacity.light))
+        }
+        .accessibilityElement(children: .combine)
+    }
+
     private func stage(_ images: [UIImage], hasCover: Bool, wide: Bool) -> some View {
-        let height: CGFloat = isFeatured ? (wide ? 280 : 216) : 164
+        let height: CGFloat = wide ? 280 : 180
         return GeometryReader { geometry in
             HStack(alignment: .top, spacing: DS.Spacing.md) {
                 ForEach(images.indices, id: \.self) { index in
@@ -337,14 +545,7 @@ private struct WhatsNewFeatureDetailView: View {
         }
         .scrollIndicators(.hidden)
         .scrollBounceBehavior(.basedOnSize)
-        .background {
-            switch mode {
-            case .automatic:
-                SheetWaveBackground()
-            case .manual:
-                DetailWaveBackground()
-            }
-        }
+        .background { WhatsNewBackground(mode: mode) }
         .navigationTitle(feature.title)
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("whatsnew-detail-\(feature.id)")
