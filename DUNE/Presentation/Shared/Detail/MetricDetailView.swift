@@ -141,7 +141,7 @@ struct MetricDetailView: View {
                 }
 
                 // Sleep sections grouped by category
-                if metric.category == .sleep {
+                if metric.category == .sleep, trendReferenceDate == nil {
                     // Group 1: Sleep Quality
                     SectionGroup(
                         title: "Sleep Quality",
@@ -263,6 +263,7 @@ struct MetricDetailView: View {
         .overlay {
             if viewModel.isLoading && viewModel.chartData.isEmpty {
                 ProgressView()
+                    .accessibilityIdentifier("metric-detail-loading")
             }
         }
         .task {

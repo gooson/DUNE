@@ -4,7 +4,7 @@
 @MainActor
 final class HealthTrendUITests: SeededUITestBaseCase {
     override var additionalLaunchArguments: [String] {
-        ["--ui-health-trend-fixture", "--ui-t06-metric", "hrv",
+        ["--ui-health-trend-fixture", "--ui-design-map-sleep-insights", "--ui-t06-metric", "hrv",
          "--ui-disable-animations", "-AppleLanguages", "(en)",
          "-AppleLocale", "en_US", "-morningBriefingDisabled", "YES"]
     }
@@ -24,6 +24,7 @@ final class HealthTrendUITests: SeededUITestBaseCase {
         XCTAssertTrue(summary.staticTexts["Average difference · 13 ms"].exists)
         capture("health-trend-HRV-decrease")
 
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("trend-mode-compare", maxSwipes: 5))
         app.buttons["trend-mode-compare"].firstMatch.tap()
         XCTAssertTrue(summary.waitForNonExistence(timeout: 5),
                       "Tapping period averages again must restore the original chart")
@@ -103,13 +104,15 @@ final class HealthTrendUITests: SeededUITestBaseCase {
         openSettingsCategory("settings-link-healthAlerts")
         let master = app.switches["settings-health-trend-enabled"].firstMatch
         XCTAssertTrue(master.waitForExistence(timeout: 8))
-        if master.value as? String == "1" { master.tap() }
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("settings-health-trend-enabled", maxSwipes: 5))
+        if master.value as? String == "1" { master.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap() }
         XCTAssertEqual(master.value as? String, "0")
         XCTAssertFalse(app.switches["settings-health-trend-hrv"].exists)
         capture("health-trend-settings-off")
 
-        master.tap()
-        XCTAssertEqual(master.value as? String, "1")
+        master.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        let enabled = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", "1"), object: master)
+        XCTAssertEqual(XCTWaiter.wait(for: [enabled], timeout: 5), .completed)
         let hrv = app.switches["settings-health-trend-hrv"].firstMatch
         XCTAssertTrue(hrv.waitForExistence(timeout: 5))
         XCTAssertTrue(app.switches["settings-health-trend-lock-values"].exists)
@@ -117,7 +120,7 @@ final class HealthTrendUITests: SeededUITestBaseCase {
         if !hrv.isHittable {
             XCTAssertTrue(app.scrollToHittableElementIfNeeded("settings-health-trend-hrv", maxSwipes: 5))
         }
-        hrv.tap()
+        hrv.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
         XCTAssertNotEqual(hrv.value as? String, initialHRV)
         capture("health-trend-settings-metric-changed")
     }
@@ -167,7 +170,7 @@ final class HealthTrendUITests: SeededUITestBaseCase {
     private func relaunch(metric: String, gap: Bool = false) {
         var configuration = launchConfiguration
         configuration.additionalArguments = [
-            "--ui-health-trend-fixture", "--ui-t06-metric", metric,
+            "--ui-health-trend-fixture", "--ui-design-map-sleep-insights", "--ui-t06-metric", metric,
             "--ui-disable-animations", "-AppleLanguages", "(en)",
             "-AppleLocale", "en_US", "-morningBriefingDisabled", "YES"
         ] + (gap ? ["--ui-health-trend-gap"] : [])
@@ -177,7 +180,7 @@ final class HealthTrendUITests: SeededUITestBaseCase {
     private func openComparison(category: String, alreadyOpen: Bool = false) -> XCUIElement {
         let screen = app.scrollViews["metric-detail-screen-\(category)"].firstMatch
         XCTAssertTrue(screen.waitForExistence(timeout: 15))
-        let loading = app.progressIndicators.firstMatch
+        let loading = app.progressIndicators["metric-detail-loading"].firstMatch
         _ = loading.waitForExistence(timeout: 1)
         XCTAssertTrue(loading.waitForNonExistence(timeout: 15))
         let summary = app.descendants(matching: .any)["trend-comparison-summary"].firstMatch
@@ -188,6 +191,7 @@ final class HealthTrendUITests: SeededUITestBaseCase {
             compare.tap()
         }
         XCTAssertTrue(summary.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.revealFullyVisible("trend-comparison-summary", in: screen))
         return summary
     }
 

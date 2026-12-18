@@ -241,6 +241,12 @@ final class MetricDetailViewModel {
             if !historyNavigation {
                 buildHighlights()
                 scheduleHistoryPrefetch()
+                // A detail opened from a historical trend has its own completed-day
+                // range. Today's sleep environment and recovery cards are irrelevant
+                // to that range. For regular sleep detail, publish the chart first.
+                if category == .sleep, pinnedTrendReferenceDate == nil, !hasLoadedSleepInsightCards {
+                    await loadSleepInsightCards(requestID: requestID)
+                }
             }
         } catch {
             guard isCurrentReloadRequest(requestID) else { return }
@@ -660,12 +666,6 @@ final class MetricDetailViewModel {
 
     private func loadSleepData(requestID: Int) async throws {
         let range = extendedRange
-
-        // Load summary cards once (independent of selected period).
-        if !hasLoadedSleepInsightCards {
-            await loadSleepInsightCards(requestID: requestID)
-        }
-        guard isCurrentReloadRequest(requestID) else { return }
 
         do {
             // Week+ mode: daily sleep with stage breakdown
