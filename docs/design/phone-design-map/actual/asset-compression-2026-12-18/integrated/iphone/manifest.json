@@ -1,0 +1,50 @@
+[
+  {
+    "path": "iphone/S05-current.png",
+    "title": "S05 현재 버전",
+    "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+    "device_name": "iPhone 18 Pro-wt-DUNE-71ca-55221136ea58",
+    "udid": "06E15A7D-7620-4B39-9AC1-AC80B4A35519",
+    "timestamp": 1797581872.557,
+    "attachment": "screen-0-1206x2622-S05 Current release_0_D86EA947-1CB4-46D7-89E4-B4A8E3A997D1.png",
+    "source": "xcresult XCTest attachment",
+    "dimensions": [
+      1206,
+      2622
+    ],
+    "sha256": "dd7fea6d2f53c348140ba814ca315d19d72d4c8392039012a36b25255dd28b0c",
+    "source_commit": "0117f7e64"
+  },
+  {
+    "path": "iphone/S10-expanded.png",
+    "title": "S10 1.1.0 펼침",
+    "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+    "device_name": "iPhone 18 Pro-wt-DUNE-71ca-55221136ea58",
+    "udid": "06E15A7D-7620-4B39-9AC1-AC80B4A35519",
+    "timestamp": 1797581884.053,
+    "attachment": "screen-0-1206x2622-S10 Expanded release 1.1_0_F958707A-451F-481F-8F5C-33F48B36C0EB.0",
+    "source": "xcresult XCTest attachment",
+    "dimensions": [
+      1206,
+      2622
+    ],
+    "sha256": "858f65c4833a87995dffdb0ac86b4983c3d6cdbd94928302e27077f6be25f9d4",
+    "source_commit": "0117f7e64"
+  },
+  {
+    "path": "iphone/S06-historical.png",
+    "title": "S06 과거 기능 상세",
+    "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+    "device_name": "iPhone 18 Pro-wt-DUNE-71ca-55221136ea58",
+    "udid": "06E15A7D-7620-4B39-9AC1-AC80B4A35519",
+    "timestamp": 1797581901.972,
+    "attachment": "screen-0-1206x2622-S06 Historical feature detail_0_55E82459-A106-4567-8C15-060434BAED02.png",
+    "source": "xcresult XCTest attachment",
+    "dimensions": [
+      1206,
+      2622
+    ],
+    "sha256": "dce9a1d9fc490fa0f12121c64c83140841f56a7b7d3cf7e6ac3acb092bc10ea7",
+    "source_commit": "0117f7e64"
+  }
+]

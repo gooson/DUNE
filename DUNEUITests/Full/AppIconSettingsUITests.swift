@@ -6,6 +6,21 @@ final class AppIconSettingsUITests: SeededUITestBaseCase {
         ["--ui-test-theme", "desertWarm", "-morningBriefingDisabled", "YES", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
     }
 
+    func testIconPreviewsAndLaunchBrandRender() throws {
+        navigateToSettings()
+        openIconPicker()
+        XCTAssertTrue(app.buttons["settings-app-icon-interleave"].exists)
+        XCTAssertTrue(app.buttons["settings-app-icon-ocean"].exists)
+        reveal("settings-app-icon-flow")
+        XCTAssertTrue(app.buttons["settings-app-icon-flow"].exists)
+        addScreenshotAttachment(named: "S08 app icon previews")
+        VisualAudit.capture("S08 app icon previews")
+        reveal("launch-brand-interleave-desertWarm")
+        XCTAssertTrue(app.images["launch-brand-interleave-desertWarm"].exists)
+        addScreenshotAttachment(named: "S08 launch brand preview")
+        VisualAudit.capture("S08 launch brand preview")
+    }
+
     func testSelectionPersistsAndThemeUpdatesIconAndSplash() throws {
         navigateToSettings()
         openIconPicker()
@@ -130,6 +145,7 @@ final class AppIconLaunchUITests: XCTestCase {
             attachment.name = "app-splash-\(style)-\(theme)"
             attachment.lifetime = .keepAlways
             add(attachment)
+            VisualAudit.capture("T01 splash \(style)-\(theme)")
         }
     }
 }

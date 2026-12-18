@@ -1,0 +1,164 @@
+[
+  {
+    "path": "duo-unfolded/T01-interleave.png",
+    "title": "T01 Interleave 시작 화면",
+    "test": "AppIconLaunchUITests/testSplashUsesAllThreeSelectedDesigns",
+    "device_name": "iPhone Duo-wt-DUNE-71ca-55221136ea58",
+    "udid": "097617DC-C533-41F4-9953-F6D82AF6DAB6",
+    "timestamp": 1797578459.1598759,
+    "dimensions": [
+      2853,
+      2007
+    ],
+    "sha256": "1aa9ef45da67f865bec8d7189b5a6710735dace13433cb69da3cbc2b6a1b6064",
+    "attachment": "DUNE_VISUAL_AUDIT_READY T01 splash interleave-desertWarm [DUNEUITests/AppIconSettingsUITests.swift:148] DEADLINE=1797578488.6301389",
+    "source_commit": "8dca54b1a",
+    "source": "native simctl screenshot at XCTest checkpoint",
+    "active_panel_before_after": "LCD-1",
+    "panel_bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        2007,
+        2853
+      ]
+    ]
+  },
+  {
+    "path": "duo-unfolded/S08-icons.png",
+    "title": "S08 세 가지 아이콘 미리보기",
+    "test": "AppIconSettingsUITests/testIconPreviewsAndLaunchBrandRender",
+    "device_name": "iPhone Duo-wt-DUNE-71ca-55221136ea58",
+    "udid": "097617DC-C533-41F4-9953-F6D82AF6DAB6",
+    "timestamp": 1797578502.3658233,
+    "dimensions": [
+      2853,
+      2007
+    ],
+    "sha256": "8e22b0504599e4c43e889d0721d86e94268b2407e582bfa188b99b4e343059d4",
+    "attachment": "DUNE_VISUAL_AUDIT_READY S08 app icon previews [DUNEUITests/AppIconSettingsUITests.swift:17] DEADLINE=1797578531.8037481",
+    "source_commit": "8dca54b1a",
+    "source": "native simctl screenshot at XCTest checkpoint",
+    "active_panel_before_after": "LCD-1",
+    "panel_bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        2007,
+        2853
+      ]
+    ]
+  },
+  {
+    "path": "duo-unfolded/W01-equipment.png",
+    "title": "W01 운동 선택과 기구 아이콘",
+    "test": "ActivityExerciseRegressionTests/testVisualAuditExercisePicker",
+    "device_name": "iPhone Duo-wt-DUNE-71ca-55221136ea58",
+    "udid": "097617DC-C533-41F4-9953-F6D82AF6DAB6",
+    "timestamp": 1797578443.4993763,
+    "dimensions": [
+      2853,
+      2007
+    ],
+    "sha256": "687afd6d805209eec194be7fadb4cb4ff79d142a3bab873ee63cb7b1fb1d774f",
+    "attachment": "DUNE_VISUAL_AUDIT_READY Exercise picker initial viewport [DUNEUITests/ActivityExerciseRegressionTests.swift:4727] DEADLINE=1797578472.9315119",
+    "source_commit": "8dca54b1a",
+    "source": "native simctl screenshot at XCTest checkpoint",
+    "active_panel_before_after": "LCD-1",
+    "panel_bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        2007,
+        2853
+      ]
+    ]
+  },
+  {
+    "path": "duo-unfolded/S05-news.png",
+    "title": "S05 새 소식 대표 카드",
+    "test": "WhatsNewVisualAuditTests/testBundledAnnouncementArtworkOpensEveryStep",
+    "device_name": "iPhone Duo-wt-DUNE-71ca-55221136ea58",
+    "udid": "097617DC-C533-41F4-9953-F6D82AF6DAB6",
+    "timestamp": 1797578560.0547473,
+    "dimensions": [
+      2853,
+      2007
+    ],
+    "sha256": "5b7d52bbb52ec218ff78403646c712254ab4581f74353caca7351201172843d1",
+    "attachment": "DUNE_VISUAL_AUDIT_READY S05 bundled announcement card [DUNEUITests/SettingsSmokeTests.swift:485] DEADLINE=1797578589.474427",
+    "source_commit": "8dca54b1a",
+    "source": "native simctl screenshot at XCTest checkpoint",
+    "active_panel_before_after": "LCD-1",
+    "panel_bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        2007,
+        2853
+      ]
+    ]
+  },
+  {
+    "path": "duo-unfolded/S06-gallery.png",
+    "title": "S06 새 소식 상세 이미지",
+    "test": "WhatsNewVisualAuditTests/testBundledAnnouncementArtworkOpensEveryStep",
+    "device_name": "iPhone Duo-wt-DUNE-71ca-55221136ea58",
+    "udid": "097617DC-C533-41F4-9953-F6D82AF6DAB6",
+    "timestamp": 1797578566.0387018,
+    "dimensions": [
+      2853,
+      2007
+    ],
+    "sha256": "cd3ad5aa86edbc191d93822ac3018b38900c54c93bd534ef47fb6859659c42ec",
+    "attachment": "DUNE_VISUAL_AUDIT_READY S06 bundled announcement hero [DUNEUITests/SettingsSmokeTests.swift:492] DEADLINE=1797578595.465228",
+    "source_commit": "8dca54b1a",
+    "source": "native simctl screenshot at XCTest checkpoint",
+    "active_panel_before_after": "LCD-1",
+    "panel_bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        2007,
+        2853
+      ]
+    ]
+  },
+  {
+    "path": "duo-unfolded/S06-full-step2.png",
+    "title": "S06 두 번째 이미지 전체 화면",
+    "test": "WhatsNewVisualAuditTests/testBundledAnnouncementArtworkOpensEveryStep",
+    "device_name": "iPhone Duo-wt-DUNE-71ca-55221136ea58",
+    "udid": "097617DC-C533-41F4-9953-F6D82AF6DAB6",
+    "timestamp": 1797578584.630911,
+    "dimensions": [
+      2853,
+      2007
+    ],
+    "sha256": "84ad67740621697efbd95b17a13fa543851115d187e38c336820e8a28cffee49",
+    "attachment": "DUNE_VISUAL_AUDIT_READY S06 full resolution step-2 [DUNEUITests/SettingsSmokeTests.swift:496] DEADLINE=1797578614.0574188",
+    "source_commit": "8dca54b1a",
+    "source": "native simctl screenshot at XCTest checkpoint",
+    "active_panel_before_after": "LCD-1",
+    "panel_bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        2007,
+        2853
+      ]
+    ]
+  }
+]

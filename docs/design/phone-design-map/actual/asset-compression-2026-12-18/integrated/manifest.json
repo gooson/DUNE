@@ -1,0 +1,260 @@
+[
+  {
+    "path": "iphone/S05-current.png",
+    "title": "S05 현재 버전",
+    "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+    "device_name": "iPhone 18 Pro-wt-DUNE-71ca-55221136ea58",
+    "udid": "06E15A7D-7620-4B39-9AC1-AC80B4A35519",
+    "timestamp": 1797581872.557,
+    "attachment": "screen-0-1206x2622-S05 Current release_0_D86EA947-1CB4-46D7-89E4-B4A8E3A997D1.png",
+    "source": "xcresult XCTest attachment",
+    "dimensions": [
+      1206,
+      2622
+    ],
+    "sha256": "dd7fea6d2f53c348140ba814ca315d19d72d4c8392039012a36b25255dd28b0c",
+    "source_commit": "0117f7e64"
+  },
+  {
+    "path": "iphone/S10-expanded.png",
+    "title": "S10 1.1.0 펼침",
+    "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+    "device_name": "iPhone 18 Pro-wt-DUNE-71ca-55221136ea58",
+    "udid": "06E15A7D-7620-4B39-9AC1-AC80B4A35519",
+    "timestamp": 1797581884.053,
+    "attachment": "screen-0-1206x2622-S10 Expanded release 1.1_0_F958707A-451F-481F-8F5C-33F48B36C0EB.0",
+    "source": "xcresult XCTest attachment",
+    "dimensions": [
+      1206,
+      2622
+    ],
+    "sha256": "858f65c4833a87995dffdb0ac86b4983c3d6cdbd94928302e27077f6be25f9d4",
+    "source_commit": "0117f7e64"
+  },
+  {
+    "path": "iphone/S06-historical.png",
+    "title": "S06 과거 기능 상세",
+    "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+    "device_name": "iPhone 18 Pro-wt-DUNE-71ca-55221136ea58",
+    "udid": "06E15A7D-7620-4B39-9AC1-AC80B4A35519",
+    "timestamp": 1797581901.972,
+    "attachment": "screen-0-1206x2622-S06 Historical feature detail_0_55E82459-A106-4567-8C15-060434BAED02.png",
+    "source": "xcresult XCTest attachment",
+    "dimensions": [
+      1206,
+      2622
+    ],
+    "sha256": "dce9a1d9fc490fa0f12121c64c83140841f56a7b7d3cf7e6ac3acb092bc10ea7",
+    "source_commit": "0117f7e64"
+  },
+  {
+    "path": "ipad/S05-current.png",
+    "title": "S05 현재 버전",
+    "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+    "device_name": "iPad Pro 13-inch (M5)-wt-DUNE-71ca-55221136ea58",
+    "udid": "8067303A-D9FF-4F8D-A399-CB28D5F6691F",
+    "timestamp": 1797582021.574,
+    "attachment": "screen-0-2064x2752-S05 Current release_0_5F00D0F6-C302-4C45-A617-B83D260BA6D3.png",
+    "source": "xcresult XCTest attachment",
+    "dimensions": [
+      2064,
+      2752
+    ],
+    "sha256": "53fa15935bb269664f07bc95333d5b3e341dd1cd79e752669ae5def619cf3803",
+    "source_commit": "0117f7e64"
+  },
+  {
+    "path": "ipad/S10-expanded.png",
+    "title": "S10 1.1.0 펼침",
+    "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+    "device_name": "iPad Pro 13-inch (M5)-wt-DUNE-71ca-55221136ea58",
+    "udid": "8067303A-D9FF-4F8D-A399-CB28D5F6691F",
+    "timestamp": 1797582033.906,
+    "attachment": "screen-0-2064x2752-S10 Expanded release 1.1_0_E968362E-372E-4CE9-9464-BC67461CC556.0",
+    "source": "xcresult XCTest attachment",
+    "dimensions": [
+      2064,
+      2752
+    ],
+    "sha256": "bdf09bd86300169200861b3f4db17dfde024c8d45cc634428aeeb8b913428b6f",
+    "source_commit": "0117f7e64"
+  },
+  {
+    "path": "ipad/S06-historical.png",
+    "title": "S06 과거 기능 상세",
+    "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+    "device_name": "iPad Pro 13-inch (M5)-wt-DUNE-71ca-55221136ea58",
+    "udid": "8067303A-D9FF-4F8D-A399-CB28D5F6691F",
+    "timestamp": 1797582040.03,
+    "attachment": "screen-0-2064x2752-S06 Historical feature detail_0_F6A29C7E-CAA3-4E34-823A-956C02C84884.png",
+    "source": "xcresult XCTest attachment",
+    "dimensions": [
+      2064,
+      2752
+    ],
+    "sha256": "18d62b998bff042f47dbad20c18bb9888fcba46592aae38bd5886625a8ce1095",
+    "source_commit": "0117f7e64"
+  },
+  {
+    "path": "duo-folded/S05-current.png",
+    "title": "S05 현재 버전",
+    "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions",
+    "device_name": "iPhone Duo-wt-DUNE-71ca-55221136ea58",
+    "udid": "4D31A422-8913-42F4-8220-35F8B5BCF04C",
+    "timestamp": 1797582215.1626415,
+    "attachment": "DUNE_VISUAL_AUDIT_READY S05 Current release [DUNEUITests/SettingsSmokeTests.swift:688] DEADLINE=1797582243.208434",
+    "source": "native simctl screenshot at XCTest checkpoint",
+    "active_panel_before_after": "LCD",
+    "panel_bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        1398,
+        2034
+      ]
+    ],
+    "dimensions": [
+      1398,
+      2034
+    ],
+    "sha256": "11c75d6cae3411721d583f6bc2c0a3643454a8fbffd69f15187cec1dc5643cb5",
+    "source_commit": "0117f7e64"
+  },
+  {
+    "path": "duo-folded/S10-expanded.png",
+    "title": "S10 1.1.0 펼침",
+    "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions",
+    "device_name": "iPhone Duo-wt-DUNE-71ca-55221136ea58",
+    "udid": "4D31A422-8913-42F4-8220-35F8B5BCF04C",
+    "timestamp": 1797582235.336898,
+    "attachment": "DUNE_VISUAL_AUDIT_READY S10 Expanded release 1.1.0 [DUNEUITests/SettingsSmokeTests.swift:709] DEADLINE=1797582263.397646",
+    "source": "native simctl screenshot at XCTest checkpoint",
+    "active_panel_before_after": "LCD",
+    "panel_bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        1398,
+        2034
+      ]
+    ],
+    "dimensions": [
+      1398,
+      2034
+    ],
+    "sha256": "a94d8fa09e6c1ae9414cd95fc6b6265dbf97ca58d746afc770c059004db991a1",
+    "source_commit": "0117f7e64"
+  },
+  {
+    "path": "duo-folded/S06-historical.png",
+    "title": "S06 과거 기능 상세",
+    "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions",
+    "device_name": "iPhone Duo-wt-DUNE-71ca-55221136ea58",
+    "udid": "4D31A422-8913-42F4-8220-35F8B5BCF04C",
+    "timestamp": 1797582257.6861496,
+    "attachment": "DUNE_VISUAL_AUDIT_READY S06 Historical feature detail [DUNEUITests/SettingsSmokeTests.swift:718] DEADLINE=1797582285.742799",
+    "source": "native simctl screenshot at XCTest checkpoint",
+    "active_panel_before_after": "LCD",
+    "panel_bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        1398,
+        2034
+      ]
+    ],
+    "dimensions": [
+      1398,
+      2034
+    ],
+    "sha256": "b5881eadec4bd500cf80e138dd8489cbf826282ff5ed68cae428c3f8a1fa91e9",
+    "source_commit": "0117f7e64"
+  },
+  {
+    "path": "duo-unfolded/S05-current.png",
+    "title": "S05 현재 버전",
+    "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions",
+    "device_name": "iPhone Duo-wt-DUNE-71ca-55221136ea58",
+    "udid": "4D31A422-8913-42F4-8220-35F8B5BCF04C",
+    "timestamp": 1797582373.312899,
+    "attachment": "DUNE_VISUAL_AUDIT_READY S05 Current release [DUNEUITests/SettingsSmokeTests.swift:688] DEADLINE=1797582402.740372",
+    "source": "native simctl screenshot at XCTest checkpoint",
+    "active_panel_before_after": "LCD-1",
+    "panel_bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        2007,
+        2853
+      ]
+    ],
+    "dimensions": [
+      2853,
+      2007
+    ],
+    "sha256": "6e460c63316f202b3edc7ef59d98a65a7bc672fa985fa4506471a015d4c402cc",
+    "source_commit": "0117f7e64"
+  },
+  {
+    "path": "duo-unfolded/S10-expanded.png",
+    "title": "S10 1.1.0 펼침",
+    "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions",
+    "device_name": "iPhone Duo-wt-DUNE-71ca-55221136ea58",
+    "udid": "4D31A422-8913-42F4-8220-35F8B5BCF04C",
+    "timestamp": 1797582394.5520961,
+    "attachment": "DUNE_VISUAL_AUDIT_READY S10 Expanded release 1.1.0 [DUNEUITests/SettingsSmokeTests.swift:709] DEADLINE=1797582423.9798899",
+    "source": "native simctl screenshot at XCTest checkpoint",
+    "active_panel_before_after": "LCD-1",
+    "panel_bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        2007,
+        2853
+      ]
+    ],
+    "dimensions": [
+      2853,
+      2007
+    ],
+    "sha256": "88ade24355f038b3246ab478f492b73c3eead2d8ef3d460875d5c92d00f03cc7",
+    "source_commit": "0117f7e64"
+  },
+  {
+    "path": "duo-unfolded/S06-historical.png",
+    "title": "S06 과거 기능 상세",
+    "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions",
+    "device_name": "iPhone Duo-wt-DUNE-71ca-55221136ea58",
+    "udid": "4D31A422-8913-42F4-8220-35F8B5BCF04C",
+    "timestamp": 1797582408.1846547,
+    "attachment": "DUNE_VISUAL_AUDIT_READY S06 Historical feature detail [DUNEUITests/SettingsSmokeTests.swift:718] DEADLINE=1797582437.627349",
+    "source": "native simctl screenshot at XCTest checkpoint",
+    "active_panel_before_after": "LCD-1",
+    "panel_bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        2007,
+        2853
+      ]
+    ],
+    "dimensions": [
+      2853,
+      2007
+    ],
+    "sha256": "1356edd273f976d3c60d86183e87ca55e9f219f1e6aed5051e50694ec555464b",
+    "source_commit": "0117f7e64"
+  }
+]

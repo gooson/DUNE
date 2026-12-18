@@ -17,6 +17,30 @@ final class WatchThemeMatrixUITests: WatchUITestBaseCase {
     func testRedBreathWorkoutTheme() { captureWorkoutTheme("redBreath", named: "Red Breath") }
 
     func testDesertHomeAndExerciseList() { captureHomeAndExerciseList("desertWarm", named: "Desert") }
+
+    func testPrimaryAppIconOnLauncher() {
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
+        XCUIDevice.shared.press(.home)
+        XCTAssertTrue(app.wait(for: .runningBackground, timeout: 5)
+                      || app.state == .runningBackgroundSuspended)
+
+        let launcher = XCUIApplication(bundleIdentifier: "com.apple.Carousel")
+        let icon = launcher.descendants(matching: .any).matching(
+            NSPredicate(format: "label ==[c] %@", "DUNE")
+        ).firstMatch
+        if !icon.waitForExistence(timeout: 3) {
+            XCUIDevice.shared.press(.home)
+        }
+        XCTAssertTrue(icon.waitForExistence(timeout: 5), launcher.debugDescription)
+        XCTAssertTrue(icon.isHittable, "DUNE icon must be visible on the Watch launcher")
+        let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        screenshot.name = "Watch system DUNE launcher icon"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+        icon.tap()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 5))
+    }
+
     func testOceanHomeAndExerciseList() { captureHomeAndExerciseList("oceanCool", named: "Ocean") }
     func testForestHomeAndExerciseList() { captureHomeAndExerciseList("forestGreen", named: "Forest") }
     func testSakuraHomeAndExerciseList() { captureHomeAndExerciseList("sakuraCalm", named: "Sakura") }

@@ -1,0 +1,59 @@
+{
+  "source_commit": "0117f7e64",
+  "base": "4d4dd14a5",
+  "unit": {
+    "passed": 16,
+    "failed": 0,
+    "suites": [
+      "AppIconStyleTests",
+      "WhatsNewManagerTests"
+    ]
+  },
+  "ui": [
+    {
+      "device": "iphone",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "device": "ipad",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "device": "duo-folded",
+      "passed": 1,
+      "failed": 0,
+      "active_panel": "LCD",
+      "bounds": [
+        [
+          0,
+          0
+        ],
+        [
+          1398,
+          2034
+        ]
+      ],
+      "native_screenshot_checkpoints": 23
+    },
+    {
+      "device": "duo-unfolded",
+      "passed": 1,
+      "failed": 0,
+      "active_panel": "LCD-1",
+      "bounds": [
+        [
+          0,
+          0
+        ],
+        [
+          2007,
+          2853
+        ]
+      ],
+      "native_screenshot_checkpoints": 23
+    }
+  ],
+  "note": "새 소식 버전 이력 통합 후의 실제 캡처. 이전 이미지 파일은 바이트 단위로 동일하며 기존 아이콘·시작 로고·기구 이미지 및 Watch 검증을 재사용했다. 모든 UI는 27.3 전용 시뮬레이터에서 합성 데이터로 실행했다."
+}

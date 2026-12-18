@@ -1,0 +1,616 @@
+[
+  {
+    "path": "iphone/T01-interleave.png",
+    "title": "T01 Interleave 시작 화면",
+    "test": "AppIconLaunchUITests/testSplashUsesAllThreeSelectedDesigns()",
+    "device_name": "iPhone 18 Pro-wt-DUNE-71ca-55221136ea58",
+    "udid": "06E15A7D-7620-4B39-9AC1-AC80B4A35519",
+    "timestamp": 1797577313.668,
+    "dimensions": [
+      1206,
+      2622
+    ],
+    "sha256": "5f2ce9e4b6a58dc3746baeb81bb1dbed979bd7e2915e732716019e1773364b6f",
+    "attachment": "screen-0-1206x2622-T01 splash interleave-desertWarm_0_BE943A3E-8988-4373-BC53-C304EE3C88E2.png",
+    "source_commit": "8dca54b1a",
+    "source": "xcresult XCTest attachment"
+  },
+  {
+    "path": "iphone/S08-icons.png",
+    "title": "S08 세 가지 아이콘 미리보기",
+    "test": "AppIconSettingsUITests/testIconPreviewsAndLaunchBrandRender()",
+    "device_name": "iPhone 18 Pro-wt-DUNE-71ca-55221136ea58",
+    "udid": "06E15A7D-7620-4B39-9AC1-AC80B4A35519",
+    "timestamp": 1797577344.908,
+    "dimensions": [
+      1206,
+      2622
+    ],
+    "sha256": "1714661252206e64694935bf19f8c8bb0c53415f399637ca7c651670a31a16d2",
+    "attachment": "screen-0-1206x2622-S08 app icon previews_0_00FE5686-F0A1-40FA-A603-5DD6DF68850A.png",
+    "source_commit": "8dca54b1a",
+    "source": "xcresult XCTest attachment"
+  },
+  {
+    "path": "iphone/W01-equipment.png",
+    "title": "W01 운동 선택과 기구 아이콘",
+    "test": "ActivityExerciseRegressionTests/testVisualAuditExercisePicker()",
+    "device_name": "iPhone 18 Pro-wt-DUNE-71ca-55221136ea58",
+    "udid": "06E15A7D-7620-4B39-9AC1-AC80B4A35519",
+    "timestamp": 1797577303.414,
+    "dimensions": [
+      1206,
+      2622
+    ],
+    "sha256": "c14fa64ce675a625fd5c10670dd5fe26a8d3fbf67aa400cb605749e1ee2a8c83",
+    "attachment": "W01 exercise picker equipment icons_0_F3DE6234-D22B-4201-960C-612C3BE4568B.png",
+    "source_commit": "8dca54b1a",
+    "source": "xcresult XCTest attachment"
+  },
+  {
+    "path": "iphone/S05-news.png",
+    "title": "S05 새 소식 대표 카드",
+    "test": "WhatsNewVisualAuditTests/testBundledAnnouncementArtworkOpensEveryStep()",
+    "device_name": "iPhone 18 Pro-wt-DUNE-71ca-55221136ea58",
+    "udid": "06E15A7D-7620-4B39-9AC1-AC80B4A35519",
+    "timestamp": 1797577497.808,
+    "dimensions": [
+      1206,
+      2622
+    ],
+    "sha256": "54f5acd120d713a52c639e408dc1b256b80d9fb9e4f476592e7fac27a8589a1a",
+    "attachment": "screen-0-1206x2622-S05 bundled announcement card_0_CFA95060-30CB-4F8E-B4D5-D0B943A3FA97.png",
+    "source_commit": "8dca54b1a",
+    "source": "xcresult XCTest attachment"
+  },
+  {
+    "path": "iphone/S06-gallery.png",
+    "title": "S06 새 소식 상세 이미지",
+    "test": "WhatsNewVisualAuditTests/testBundledAnnouncementArtworkOpensEveryStep()",
+    "device_name": "iPhone 18 Pro-wt-DUNE-71ca-55221136ea58",
+    "udid": "06E15A7D-7620-4B39-9AC1-AC80B4A35519",
+    "timestamp": 1797577501.596,
+    "dimensions": [
+      1206,
+      2622
+    ],
+    "sha256": "b219ae4cc5fe9788a6daf90d2e423bb6688dd8ef1ed52dc9c70a7572e04ac16b",
+    "attachment": "screen-0-1206x2622-S06 bundled announcement hero_0_58BA9C6A-DDA5-4E34-A3A3-2D734082FE32.png",
+    "source_commit": "8dca54b1a",
+    "source": "xcresult XCTest attachment"
+  },
+  {
+    "path": "iphone/S06-full-step2.png",
+    "title": "S06 두 번째 이미지 전체 화면",
+    "test": "WhatsNewVisualAuditTests/testBundledAnnouncementArtworkOpensEveryStep()",
+    "device_name": "iPhone 18 Pro-wt-DUNE-71ca-55221136ea58",
+    "udid": "06E15A7D-7620-4B39-9AC1-AC80B4A35519",
+    "timestamp": 1797577510.882,
+    "dimensions": [
+      1206,
+      2622
+    ],
+    "sha256": "53405edc60edf6c24bc408af0302c6f60daed5155221bfae3b687ff71004ff39",
+    "attachment": "screen-0-1206x2622-S06 full resolution step-2_0_D7950D39-CB1E-413C-BFEC-D35A9C87BA92.png",
+    "source_commit": "8dca54b1a",
+    "source": "xcresult XCTest attachment"
+  },
+  {
+    "path": "ipad/T01-interleave.png",
+    "title": "T01 Interleave 시작 화면",
+    "test": "AppIconLaunchUITests/testSplashUsesAllThreeSelectedDesigns()",
+    "device_name": "iPad Pro 13-inch (M5)-wt-DUNE-71ca-55221136ea58",
+    "udid": "8067303A-D9FF-4F8D-A399-CB28D5F6691F",
+    "timestamp": 1797577779.756,
+    "dimensions": [
+      2064,
+      2752
+    ],
+    "sha256": "47aec6b2388f4b649a142917f3ee20bc5b5af9e6c8c78eaf0f927269cb5eb7b6",
+    "attachment": "screen-0-2064x2752-T01 splash interleave-desertWarm_0_AF02EC85-DDE6-4569-81CD-52914D7678CA.png",
+    "source_commit": "8dca54b1a",
+    "source": "xcresult XCTest attachment"
+  },
+  {
+    "path": "ipad/S08-icons.png",
+    "title": "S08 세 가지 아이콘 미리보기",
+    "test": "AppIconSettingsUITests/testIconPreviewsAndLaunchBrandRender()",
+    "device_name": "iPad Pro 13-inch (M5)-wt-DUNE-71ca-55221136ea58",
+    "udid": "8067303A-D9FF-4F8D-A399-CB28D5F6691F",
+    "timestamp": 1797577812.556,
+    "dimensions": [
+      2064,
+      2752
+    ],
+    "sha256": "b2d9442d993993db6db29638728bd489b5416b9933de9cf7feeb3ec7a5354590",
+    "attachment": "screen-0-2064x2752-S08 app icon previews_0_CE10A9B1-6115-4CAE-AD15-D2E5DFB98691.png",
+    "source_commit": "8dca54b1a",
+    "source": "xcresult XCTest attachment"
+  },
+  {
+    "path": "ipad/W01-equipment.png",
+    "title": "W01 운동 선택과 기구 아이콘",
+    "test": "ActivityExerciseRegressionTests/testVisualAuditExercisePicker()",
+    "device_name": "iPad Pro 13-inch (M5)-wt-DUNE-71ca-55221136ea58",
+    "udid": "8067303A-D9FF-4F8D-A399-CB28D5F6691F",
+    "timestamp": 1797577769.185,
+    "dimensions": [
+      2064,
+      2752
+    ],
+    "sha256": "792412d87cc8ba865c2487d0623c83e47674247d14dd10b9c9539498632a173e",
+    "attachment": "W01 exercise picker equipment icons_0_87342581-6E46-4E0C-A71E-2CFAA43A5939.png",
+    "source_commit": "8dca54b1a",
+    "source": "xcresult XCTest attachment"
+  },
+  {
+    "path": "ipad/S05-news.png",
+    "title": "S05 새 소식 대표 카드",
+    "test": "WhatsNewVisualAuditTests/testBundledAnnouncementArtworkOpensEveryStep()",
+    "device_name": "iPad Pro 13-inch (M5)-wt-DUNE-71ca-55221136ea58",
+    "udid": "8067303A-D9FF-4F8D-A399-CB28D5F6691F",
+    "timestamp": 1797577848.003,
+    "dimensions": [
+      2064,
+      2752
+    ],
+    "sha256": "6b09589a48e956a9d872380f9a1e8d5c522f566f61db2f714cb83dcaf9627088",
+    "attachment": "screen-0-2064x2752-S05 bundled announcement card_0_014D506C-7E1D-4A86-BE12-C7572544C051.png",
+    "source_commit": "8dca54b1a",
+    "source": "xcresult XCTest attachment"
+  },
+  {
+    "path": "ipad/S06-gallery.png",
+    "title": "S06 새 소식 상세 이미지",
+    "test": "WhatsNewVisualAuditTests/testBundledAnnouncementArtworkOpensEveryStep()",
+    "device_name": "iPad Pro 13-inch (M5)-wt-DUNE-71ca-55221136ea58",
+    "udid": "8067303A-D9FF-4F8D-A399-CB28D5F6691F",
+    "timestamp": 1797577851.912,
+    "dimensions": [
+      2064,
+      2752
+    ],
+    "sha256": "a4bbac0ab4eb2a88674d7534e9a249868b669e286b33238ef047d7aae2feaf14",
+    "attachment": "screen-0-2064x2752-S06 bundled announcement hero_0_F32B1C02-D285-4885-827B-8EF4D6C7383D.png",
+    "source_commit": "8dca54b1a",
+    "source": "xcresult XCTest attachment"
+  },
+  {
+    "path": "ipad/S06-full-step2.png",
+    "title": "S06 두 번째 이미지 전체 화면",
+    "test": "WhatsNewVisualAuditTests/testBundledAnnouncementArtworkOpensEveryStep()",
+    "device_name": "iPad Pro 13-inch (M5)-wt-DUNE-71ca-55221136ea58",
+    "udid": "8067303A-D9FF-4F8D-A399-CB28D5F6691F",
+    "timestamp": 1797577861.557,
+    "dimensions": [
+      2064,
+      2752
+    ],
+    "sha256": "c1deb1f48735e20dd3b007d7cc3828af0791583fb196f03d2f667ca49af7d8b5",
+    "attachment": "screen-0-2064x2752-S06 full resolution step-2_0_F8518418-1D9A-42AA-9841-3B070E6FC2B2.png",
+    "source_commit": "8dca54b1a",
+    "source": "xcresult XCTest attachment"
+  },
+  {
+    "path": "duo-folded/T01-interleave.png",
+    "title": "T01 Interleave 시작 화면",
+    "test": "AppIconLaunchUITests/testSplashUsesAllThreeSelectedDesigns",
+    "device_name": "iPhone Duo-wt-DUNE-71ca-55221136ea58",
+    "udid": "097617DC-C533-41F4-9953-F6D82AF6DAB6",
+    "timestamp": 1797578274.4564939,
+    "dimensions": [
+      1398,
+      2034
+    ],
+    "sha256": "9151c7ee7536b5cb13de281cfcf6835980b6348039a4893e08cabc72f5bb0cf8",
+    "attachment": "DUNE_VISUAL_AUDIT_READY T01 splash interleave-desertWarm [DUNEUITests/AppIconSettingsUITests.swift:148] DEADLINE=1797578302.533001",
+    "source_commit": "8dca54b1a",
+    "source": "native simctl screenshot at XCTest checkpoint",
+    "active_panel_before_after": "LCD",
+    "panel_bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        1398,
+        2034
+      ]
+    ]
+  },
+  {
+    "path": "duo-folded/S08-icons.png",
+    "title": "S08 세 가지 아이콘 미리보기",
+    "test": "AppIconSettingsUITests/testIconPreviewsAndLaunchBrandRender",
+    "device_name": "iPhone Duo-wt-DUNE-71ca-55221136ea58",
+    "udid": "097617DC-C533-41F4-9953-F6D82AF6DAB6",
+    "timestamp": 1797578317.5602937,
+    "dimensions": [
+      1398,
+      2034
+    ],
+    "sha256": "ad591584ace353c1c7ff261acc7a0ab4d2288fd082473faa13a5ddeccdaea647",
+    "attachment": "DUNE_VISUAL_AUDIT_READY S08 app icon previews [DUNEUITests/AppIconSettingsUITests.swift:17] DEADLINE=1797578345.639101",
+    "source_commit": "8dca54b1a",
+    "source": "native simctl screenshot at XCTest checkpoint",
+    "active_panel_before_after": "LCD",
+    "panel_bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        1398,
+        2034
+      ]
+    ]
+  },
+  {
+    "path": "duo-folded/W01-equipment.png",
+    "title": "W01 운동 선택과 기구 아이콘",
+    "test": "ActivityExerciseRegressionTests/testVisualAuditExercisePicker",
+    "device_name": "iPhone Duo-wt-DUNE-71ca-55221136ea58",
+    "udid": "097617DC-C533-41F4-9953-F6D82AF6DAB6",
+    "timestamp": 1797578258.5549088,
+    "dimensions": [
+      1398,
+      2034
+    ],
+    "sha256": "047222f99d814e7dc48f92b0c5bdccca5f6b72ce6348799051eea81a66d8b085",
+    "attachment": "DUNE_VISUAL_AUDIT_READY Exercise picker initial viewport [DUNEUITests/ActivityExerciseRegressionTests.swift:4727] DEADLINE=1797578286.6155272",
+    "source_commit": "8dca54b1a",
+    "source": "native simctl screenshot at XCTest checkpoint",
+    "active_panel_before_after": "LCD",
+    "panel_bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        1398,
+        2034
+      ]
+    ]
+  },
+  {
+    "path": "duo-folded/S05-news.png",
+    "title": "S05 새 소식 대표 카드",
+    "test": "WhatsNewVisualAuditTests/testBundledAnnouncementArtworkOpensEveryStep",
+    "device_name": "iPhone Duo-wt-DUNE-71ca-55221136ea58",
+    "udid": "097617DC-C533-41F4-9953-F6D82AF6DAB6",
+    "timestamp": 1797578374.8179822,
+    "dimensions": [
+      1398,
+      2034
+    ],
+    "sha256": "97fb0253cb46bfd409849e04983019eb5b79954270e8c40893d7049fce3e3f0b",
+    "attachment": "DUNE_VISUAL_AUDIT_READY S05 bundled announcement card [DUNEUITests/SettingsSmokeTests.swift:485] DEADLINE=1797578402.843244",
+    "source_commit": "8dca54b1a",
+    "source": "native simctl screenshot at XCTest checkpoint",
+    "active_panel_before_after": "LCD",
+    "panel_bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        1398,
+        2034
+      ]
+    ]
+  },
+  {
+    "path": "duo-folded/S06-gallery.png",
+    "title": "S06 새 소식 상세 이미지",
+    "test": "WhatsNewVisualAuditTests/testBundledAnnouncementArtworkOpensEveryStep",
+    "device_name": "iPhone Duo-wt-DUNE-71ca-55221136ea58",
+    "udid": "097617DC-C533-41F4-9953-F6D82AF6DAB6",
+    "timestamp": 1797578380.7942758,
+    "dimensions": [
+      1398,
+      2034
+    ],
+    "sha256": "64a03d7be535aebf4d05213ea03ff5aa621c796a7246df8a6c1ba0a2761a8d71",
+    "attachment": "DUNE_VISUAL_AUDIT_READY S06 bundled announcement hero [DUNEUITests/SettingsSmokeTests.swift:492] DEADLINE=1797578408.835793",
+    "source_commit": "8dca54b1a",
+    "source": "native simctl screenshot at XCTest checkpoint",
+    "active_panel_before_after": "LCD",
+    "panel_bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        1398,
+        2034
+      ]
+    ]
+  },
+  {
+    "path": "duo-folded/S06-full-step2.png",
+    "title": "S06 두 번째 이미지 전체 화면",
+    "test": "WhatsNewVisualAuditTests/testBundledAnnouncementArtworkOpensEveryStep",
+    "device_name": "iPhone Duo-wt-DUNE-71ca-55221136ea58",
+    "udid": "097617DC-C533-41F4-9953-F6D82AF6DAB6",
+    "timestamp": 1797578398.8685217,
+    "dimensions": [
+      1398,
+      2034
+    ],
+    "sha256": "b717acb5093e421b6f892419e40d8cdf414ec6e3928c0a68888f3bc868cdfc46",
+    "attachment": "DUNE_VISUAL_AUDIT_READY S06 full resolution step-2 [DUNEUITests/SettingsSmokeTests.swift:496] DEADLINE=1797578426.9612432",
+    "source_commit": "8dca54b1a",
+    "source": "native simctl screenshot at XCTest checkpoint",
+    "active_panel_before_after": "LCD",
+    "panel_bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        1398,
+        2034
+      ]
+    ]
+  },
+  {
+    "path": "duo-unfolded/T01-interleave.png",
+    "title": "T01 Interleave 시작 화면",
+    "test": "AppIconLaunchUITests/testSplashUsesAllThreeSelectedDesigns",
+    "device_name": "iPhone Duo-wt-DUNE-71ca-55221136ea58",
+    "udid": "097617DC-C533-41F4-9953-F6D82AF6DAB6",
+    "timestamp": 1797578459.1598759,
+    "dimensions": [
+      2853,
+      2007
+    ],
+    "sha256": "1aa9ef45da67f865bec8d7189b5a6710735dace13433cb69da3cbc2b6a1b6064",
+    "attachment": "DUNE_VISUAL_AUDIT_READY T01 splash interleave-desertWarm [DUNEUITests/AppIconSettingsUITests.swift:148] DEADLINE=1797578488.6301389",
+    "source_commit": "8dca54b1a",
+    "source": "native simctl screenshot at XCTest checkpoint",
+    "active_panel_before_after": "LCD-1",
+    "panel_bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        2007,
+        2853
+      ]
+    ]
+  },
+  {
+    "path": "duo-unfolded/S08-icons.png",
+    "title": "S08 세 가지 아이콘 미리보기",
+    "test": "AppIconSettingsUITests/testIconPreviewsAndLaunchBrandRender",
+    "device_name": "iPhone Duo-wt-DUNE-71ca-55221136ea58",
+    "udid": "097617DC-C533-41F4-9953-F6D82AF6DAB6",
+    "timestamp": 1797578502.3658233,
+    "dimensions": [
+      2853,
+      2007
+    ],
+    "sha256": "8e22b0504599e4c43e889d0721d86e94268b2407e582bfa188b99b4e343059d4",
+    "attachment": "DUNE_VISUAL_AUDIT_READY S08 app icon previews [DUNEUITests/AppIconSettingsUITests.swift:17] DEADLINE=1797578531.8037481",
+    "source_commit": "8dca54b1a",
+    "source": "native simctl screenshot at XCTest checkpoint",
+    "active_panel_before_after": "LCD-1",
+    "panel_bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        2007,
+        2853
+      ]
+    ]
+  },
+  {
+    "path": "duo-unfolded/W01-equipment.png",
+    "title": "W01 운동 선택과 기구 아이콘",
+    "test": "ActivityExerciseRegressionTests/testVisualAuditExercisePicker",
+    "device_name": "iPhone Duo-wt-DUNE-71ca-55221136ea58",
+    "udid": "097617DC-C533-41F4-9953-F6D82AF6DAB6",
+    "timestamp": 1797578443.4993763,
+    "dimensions": [
+      2853,
+      2007
+    ],
+    "sha256": "687afd6d805209eec194be7fadb4cb4ff79d142a3bab873ee63cb7b1fb1d774f",
+    "attachment": "DUNE_VISUAL_AUDIT_READY Exercise picker initial viewport [DUNEUITests/ActivityExerciseRegressionTests.swift:4727] DEADLINE=1797578472.9315119",
+    "source_commit": "8dca54b1a",
+    "source": "native simctl screenshot at XCTest checkpoint",
+    "active_panel_before_after": "LCD-1",
+    "panel_bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        2007,
+        2853
+      ]
+    ]
+  },
+  {
+    "path": "duo-unfolded/S05-news.png",
+    "title": "S05 새 소식 대표 카드",
+    "test": "WhatsNewVisualAuditTests/testBundledAnnouncementArtworkOpensEveryStep",
+    "device_name": "iPhone Duo-wt-DUNE-71ca-55221136ea58",
+    "udid": "097617DC-C533-41F4-9953-F6D82AF6DAB6",
+    "timestamp": 1797578560.0547473,
+    "dimensions": [
+      2853,
+      2007
+    ],
+    "sha256": "5b7d52bbb52ec218ff78403646c712254ab4581f74353caca7351201172843d1",
+    "attachment": "DUNE_VISUAL_AUDIT_READY S05 bundled announcement card [DUNEUITests/SettingsSmokeTests.swift:485] DEADLINE=1797578589.474427",
+    "source_commit": "8dca54b1a",
+    "source": "native simctl screenshot at XCTest checkpoint",
+    "active_panel_before_after": "LCD-1",
+    "panel_bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        2007,
+        2853
+      ]
+    ]
+  },
+  {
+    "path": "duo-unfolded/S06-gallery.png",
+    "title": "S06 새 소식 상세 이미지",
+    "test": "WhatsNewVisualAuditTests/testBundledAnnouncementArtworkOpensEveryStep",
+    "device_name": "iPhone Duo-wt-DUNE-71ca-55221136ea58",
+    "udid": "097617DC-C533-41F4-9953-F6D82AF6DAB6",
+    "timestamp": 1797578566.0387018,
+    "dimensions": [
+      2853,
+      2007
+    ],
+    "sha256": "cd3ad5aa86edbc191d93822ac3018b38900c54c93bd534ef47fb6859659c42ec",
+    "attachment": "DUNE_VISUAL_AUDIT_READY S06 bundled announcement hero [DUNEUITests/SettingsSmokeTests.swift:492] DEADLINE=1797578595.465228",
+    "source_commit": "8dca54b1a",
+    "source": "native simctl screenshot at XCTest checkpoint",
+    "active_panel_before_after": "LCD-1",
+    "panel_bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        2007,
+        2853
+      ]
+    ]
+  },
+  {
+    "path": "duo-unfolded/S06-full-step2.png",
+    "title": "S06 두 번째 이미지 전체 화면",
+    "test": "WhatsNewVisualAuditTests/testBundledAnnouncementArtworkOpensEveryStep",
+    "device_name": "iPhone Duo-wt-DUNE-71ca-55221136ea58",
+    "udid": "097617DC-C533-41F4-9953-F6D82AF6DAB6",
+    "timestamp": 1797578584.630911,
+    "dimensions": [
+      2853,
+      2007
+    ],
+    "sha256": "84ad67740621697efbd95b17a13fa543851115d187e38c336820e8a28cffee49",
+    "attachment": "DUNE_VISUAL_AUDIT_READY S06 full resolution step-2 [DUNEUITests/SettingsSmokeTests.swift:496] DEADLINE=1797578614.0574188",
+    "source_commit": "8dca54b1a",
+    "source": "native simctl screenshot at XCTest checkpoint",
+    "active_panel_before_after": "LCD-1",
+    "panel_bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        2007,
+        2853
+      ]
+    ]
+  },
+  {
+    "path": "watch46/H01-home.png",
+    "title": "Watch 운동 홈",
+    "test": "WatchThemeMatrixUITests/testDesertHomeAndExerciseList()",
+    "device_name": "Apple Watch Series 12 (46mm)-wt-DUNE-71ca-55221136ea58",
+    "udid": "DDCB91B2-EF65-4561-8428-2F7BC1AEC743",
+    "timestamp": 1797578999.651,
+    "dimensions": [
+      416,
+      496
+    ],
+    "sha256": "bda55d932037e8095d8ff03ea5fd418052038c75b19420b6d42b6a4a02f3653b",
+    "attachment": "Desert Watch Home_0_7F60D826-AE25-455B-8F5F-2F131AA1F0E7.png",
+    "source_commit": "8dca54b1a",
+    "source": "xcresult XCTest attachment"
+  },
+  {
+    "path": "watch46/H03-exercises.png",
+    "title": "Watch 전체 운동",
+    "test": "WatchThemeMatrixUITests/testDesertHomeAndExerciseList()",
+    "device_name": "Apple Watch Series 12 (46mm)-wt-DUNE-71ca-55221136ea58",
+    "udid": "DDCB91B2-EF65-4561-8428-2F7BC1AEC743",
+    "timestamp": 1797579012.539,
+    "dimensions": [
+      416,
+      496
+    ],
+    "sha256": "1c6197f40259a73cfd9bb9b6c81d48d79ee8f8f4bb325a497fc87ce8603a2b43",
+    "attachment": "Desert Watch All Exercises_0_24B60B8F-8AA6-412B-A2D7-AE1D5E2ACBDD.png",
+    "source_commit": "8dca54b1a",
+    "source": "xcresult XCTest attachment"
+  },
+  {
+    "path": "watch46/system-launcher-icon.png",
+    "title": "Watch 시스템 앱 목록 · DUNE 아이콘",
+    "test": "WatchThemeMatrixUITests/testPrimaryAppIconOnLauncher()",
+    "device_name": "Apple Watch Series 12 (46mm)-wt-DUNE-71ca-55221136ea58",
+    "udid": "79B9B21A-6548-4DA5-8F6F-F7404CEE31BA",
+    "timestamp": 1797579380.487,
+    "dimensions": [
+      416,
+      496
+    ],
+    "sha256": "a002f081311d2b10c004be4741268232bdefb96b8a63290ab261a2a2cee14647",
+    "attachment": "Watch system DUNE launcher icon_0_5B146E25-E802-4325-A20C-A2FA3B46AFE5.png",
+    "source_commit": "8dca54b1a",
+    "test_commit": "ce9539a79",
+    "source": "xcresult XCUIScreen screenshot"
+  },
+  {
+    "path": "watch40/H01-home.png",
+    "title": "Watch 운동 홈",
+    "test": "WatchThemeMatrixUITests/testDesertHomeAndExerciseList()",
+    "device_name": "Apple Watch SE 3 (40mm)-wt-DUNE-71ca-55221136ea58",
+    "udid": "0D8C8ACF-A02E-4A7D-A42A-7DE98D19B5E9",
+    "timestamp": 1797579051.128,
+    "dimensions": [
+      324,
+      394
+    ],
+    "sha256": "da3db06dccc0076f287e53db2da3b23f6da37325e704c2a102b52cb8b67d2924",
+    "attachment": "Desert Watch Home_0_FE89C9C8-5888-41D5-9A10-7D05AD86B920.png",
+    "source_commit": "8dca54b1a",
+    "source": "xcresult XCTest attachment"
+  },
+  {
+    "path": "watch40/H03-exercises.png",
+    "title": "Watch 전체 운동",
+    "test": "WatchThemeMatrixUITests/testDesertHomeAndExerciseList()",
+    "device_name": "Apple Watch SE 3 (40mm)-wt-DUNE-71ca-55221136ea58",
+    "udid": "0D8C8ACF-A02E-4A7D-A42A-7DE98D19B5E9",
+    "timestamp": 1797579064.449,
+    "dimensions": [
+      324,
+      394
+    ],
+    "sha256": "b66c131f71d1b8730d88485db0d89b430eaa6069d7fe36d3c2dd47803a96121b",
+    "attachment": "Desert Watch All Exercises_0_FD3695F7-A524-4238-AF9C-25296D88C77B.png",
+    "source_commit": "8dca54b1a",
+    "source": "xcresult XCTest attachment"
+  },
+  {
+    "path": "watch40/system-launcher-icon.png",
+    "title": "Watch 시스템 앱 목록 · DUNE 아이콘",
+    "test": "WatchThemeMatrixUITests/testPrimaryAppIconOnLauncher()",
+    "device_name": "Apple Watch SE 3 (40mm)-wt-DUNE-71ca-55221136ea58",
+    "udid": "122E13F4-D2AE-4B44-BDE6-19BF6F4A0235",
+    "timestamp": 1797579440.356,
+    "dimensions": [
+      324,
+      394
+    ],
+    "sha256": "1e38aa227c8c410152cefe6c04cddaf059547ae24ff450abeec243d32180fbfa",
+    "attachment": "Watch system DUNE launcher icon_0_34D9722D-D6B3-43A4-A2EE-0F2247B809D7.png",
+    "source_commit": "8dca54b1a",
+    "test_commit": "ce9539a79",
+    "source": "xcresult XCUIScreen screenshot"
+  }
+]
