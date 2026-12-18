@@ -231,9 +231,9 @@ struct HeroSharePoster: View {
                 HStack {
                     Text(verbatim: "0")
                     Spacer()
-                    Text(verbatim: "\(lower.formatted())–\(upper.formatted())")
+                    Text(verbatim: "\(WorkoutLoadDisplay.points(lower))–\(WorkoutLoadDisplay.points(upper))")
                     Spacer()
-                    Text(maximum.formatted())
+                    Text(verbatim: WorkoutLoadDisplay.points(maximum))
                 }
                 .font(.system(size: 10, weight: .medium))
             }

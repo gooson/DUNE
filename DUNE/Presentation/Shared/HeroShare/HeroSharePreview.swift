@@ -104,6 +104,8 @@ struct HeroShareButton: View {
         .accessibilityIdentifier("hero-share-\(snapshot.metric.rawValue)")
         .sheet(item: $selection) { selection in
             HeroSharePreview(snapshot: selection.snapshot, theme: selection.theme, scheme: selection.scheme)
+                .foregroundStyle(Color.primary)
+                .tint(selection.theme.accentColor)
         }
     }
 }
@@ -260,7 +262,8 @@ struct HeroSharePreview: View {
                 minutes.map { Double($0).hoursMinutesFormatted } ?? String(localized: "No data")
             }
         case .range(let lower, let upper, _, _):
-            details.append(String(localized: "Suggested range") + " " + lower.formatted() + "–" + upper.formatted())
+            details.append(String(localized: "Suggested range") + " "
+                           + WorkoutLoadDisplay.points(lower) + "–" + WorkoutLoadDisplay.points(upper))
         case .trend, .habits, .meter, .none:
             break
         }

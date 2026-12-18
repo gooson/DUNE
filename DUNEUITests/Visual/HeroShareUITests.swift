@@ -152,7 +152,9 @@ final class HeroShareUITests: SeededUITestBaseCase {
 
         navigateToActivity()
         openPreview("workoutLoad", root: "activity-workout-load")
-        XCTAssertTrue((element("hero-share-image").value as? String ?? "").contains("Load points"))
+        let posterSummary = element("hero-share-image").value as? String ?? ""
+        XCTAssertTrue(posterSummary.contains("Load points"))
+        XCTAssertTrue(posterSummary.contains("Suggested range 40.6–42.8"), posterSummary)
         closePreview()
         let detail = app.buttons["activity-workout-load-card"].firstMatch
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("activity-workout-load-card", maxSwipes: 8))

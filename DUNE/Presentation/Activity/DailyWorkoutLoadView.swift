@@ -537,7 +537,7 @@ struct DailyWorkoutLoadContributionsView: View {
     }
 }
 
-private enum WorkoutLoadDisplay {
+enum WorkoutLoadDisplay {
     static func points(_ value: Double?) -> String {
         guard let value else { return "—" }
         if value > 0, value < 0.05 { return "<\(0.1.formattedWithSeparator(fractionDigits: 1))" }
