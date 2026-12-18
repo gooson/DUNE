@@ -21,6 +21,7 @@ on:
       - 'scripts/lib/simulator-worktree.sh'
       - 'scripts/lib/simulator-test-lock.py'
       - 'scripts/lib/command-deadline.py'
+      - 'scripts/lib/ci-unit-tests.py'
       - 'scripts/lib/test-log-summary.py'
       - 'scripts/lib/worktree-simulator-registry.py'
 
@@ -51,13 +52,18 @@ jobs:
             xcode_app: Xcode_27.2.app
             ios_os: '27.2'
             timeout_minutes: 60
+            diagnostic_reserve_seconds: 480
           - platform: watch
             # Pair the SDK with the Watch runtime that stays mounted on this image.
             xcode_app: Xcode_27.2.app
             watch_os: '27.2'
             timeout_minutes: 30
+            diagnostic_reserve_seconds: 360
 
     steps:
+      - name: Record unit job start
+        run: echo "DUNE_CI_JOB_STARTED_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
+
       - name: Checkout
         uses: actions/checkout@v4
 
@@ -93,9 +99,10 @@ jobs:
           DAILVE_XCODEBUILD_JOBS: ${{ matrix.platform == 'watch' && '2' || '4' }}
           DAILVE_COMPILER_INDEX_STORE_ENABLE: 'NO'
         run: |
-          mkdir -p .xcodebuild
-          args=(--${{ matrix.platform }}-only --stream-log --build-before-boot)
-          scripts/test-unit.sh "${args[@]}" 2>&1 | tee .xcodebuild/unit-test-runner.log
+          python3 -B scripts/lib/ci-unit-tests.py \
+            --platform "${{ matrix.platform }}" \
+            --job-minutes "${{ matrix.timeout_minutes }}" \
+            --reserve-seconds "${{ matrix.diagnostic_reserve_seconds }}"
 
       - name: Collect simulator state
         if: always() && steps.test-worktree.outcome == 'success'
@@ -105,12 +112,11 @@ jobs:
           mkdir -p .xcodebuild
           python3 scripts/lib/command-deadline.py --seconds 30 -- xcrun simctl list devices -j > .xcodebuild/unit-test-devices.json 2>&1 || true
           python3 scripts/lib/command-deadline.py --seconds 30 -- xcrun simctl list pairs -j > .xcodebuild/unit-test-pairs.json 2>&1 || true
-          if [[ '${{ matrix.platform }}' == 'watch' ]]; then
-            python3 scripts/lib/command-deadline.py --seconds 30 -- xcrun simctl list runtimes -j > .xcodebuild/unit-test-runtimes.json 2>&1 || true
-          fi
+          python3 scripts/lib/command-deadline.py --seconds 30 -- xcrun simctl list runtimes -j > .xcodebuild/unit-test-runtimes.json 2>&1 || true
 
       - name: Upload test results
         if: always() && steps.test-worktree.outcome == 'success'
+        timeout-minutes: 4
         uses: actions/upload-artifact@v4
         with:
           name: unit-test-log-${{ matrix.platform }}
