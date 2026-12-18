@@ -169,3 +169,47 @@ python3 scripts/codex-pipeline.py status existing-ui-check
 - 작업별 모델/추론, 입력·캐시·출력 토큰(도구가 제공할 때), 재시도/상향 횟수, 명령 실행/재사용 횟수, 테스트 결과와 발견된 오류를 기록한다. 제공되지 않는 지표는 unknown으로 남긴다.
 - 토큰 수, API 비용, Codex 계정 사용 한도는 별도 지표다. 문자/로그 줄 수 감소를 토큰 또는 계정 사용량 절감률로 환산하지 않는다. 계정 사용량은 다른 작업의 영향을 받는다.
 - 같은 범위와 품질의 완료 작업끼리 비교한다. 저비용 모델의 반복 실패나 누락이 늘면 그 작업 종류의 기본 모델을 상향한다. 검증 없이 고정 절감률을 주장하지 않는다.
+
+
+## Ship 실행 기록과 재개
+
+`codex-ship.py`는 원격 변경을 실행하지 않는다. 검증 계약과 원격 관측·후처리 결과의 최소 JSON을 Git 공용 디렉터리 `dune-ship/<branch hash>/`에 잠금 및 순번별 append 방식으로 남긴다. 작업트리를 제거한 뒤 같은 저장소의 다른 checkout에서도 조회할 수 있다. 원본 API 응답, 자격 증명, 로그 전체는 기록하지 않는다.
+
+계획의 검증 phase 이름과 정책을 지정한다. 필요한 local phase는 기존 `codex-pipeline.py phase ... passed`의 유효한 실제 검증 증빙이어야 한다. head가 바뀌면 새 계약을 기록한다. 아래 예시는 사용자 요구가 지정 local 검증으로 충분한 tooling 변경이다.
+
+```bash
+python3 -B scripts/codex-ship.py begin --branch codex/example \
+  --local-phase Work/tooling-contracts --optional-ci local
+python3 -B scripts/codex-ship.py report --branch codex/example
+```
+
+`report --history`는 전체 이력이 필요한 경우에만 사용한다. GitHub 조회를 완료한 뒤 아래 구조의 JSON을 ignored `.codex-checks/` 또는 임시 파일에 저장하거나 stdin에 넘긴다. 이 예시의 SHA/PR/검사 값은 placeholder이므로 실제 조회 값으로 교체한다. 원격 ref가 조회 성공 후 없으면 `remote_head`는 `null`, 해당 브랜치의 PR 부재가 확인되면 `pr`은 `null`이다. 조회 실패/불완전한 목록을 부재로 기록하지 않는다. 필수 검사 조회 실패는 `required_checks: null`, 완전한 check 조회가 아니면 `checks_complete: false`로 기록한다. GitHub에서 실제 필수 검사가 없음을 확인한 경우에만 빈 배열을 쓴다.
+
+```json
+{
+  "repository": "gooson/DUNE",
+  "branch": "codex/example",
+  "base_head": "<현재 원격 main의 40자리 SHA>",
+  "remote_head": "<40자리 head SHA>",
+  "pr": {"number": 123, "head_repository": "gooson/DUNE", "base_repository": "gooson/DUNE",
+         "head": "codex/example", "head_sha": "<40자리 head SHA>", "base": "main",
+         "base_sha": "<40자리 base SHA>", "state": "open", "draft": false,
+         "mergeable": true, "merge_sha": null},
+  "required_checks": ["required check name"],
+  "checks_complete": true,
+  "checks": [{"name": "required check name", "sha": "<40자리 head SHA>",
+              "result": "pass", "run_id": 12345, "job_id": 12346, "attempt": 1}]
+}
+```
+
+`result`는 `pass`, `pending`, `infrastructure`, `fail`, `unknown`, `skipped`, `accepted_skip`이다. `infrastructure`는 로그와 실행 상태로 확인된 runner 미배정/환경 종료·시간 제한이고, 실제 테스트 실패는 `fail`, 취소 원인 불명은 `unknown`이다. GitHub가 필수 상태 검사에 대해 명시적으로 허용한 skip/neutral만 `accepted_skip`이며, 사용자 지정 검사 성공에는 사용할 수 없다. 동일 이름의 다중 결과는 해당 SHA에서 확인한 결과를 모두 제공한다. 가능한 CI ID를 기록한다. 사용자 지정 검사명을 일치시킨다. `state: merged`에는 GitHub 실제 merge SHA가 있어야 한다.
+
+```bash
+python3 -B scripts/codex-ship.py observe --branch codex/example --input "$snapshot"
+python3 -B scripts/codex-ship.py finalize --branch codex/example --pr 123 \
+  --head "$head_sha" --step attachment --status done --reason 'PR attachment list confirmed'
+```
+
+`observe`의 `decision`이 다음 미완 단계다. `merge_candidate`에 도달했어도 현재 PR head/base·GitHub 필수 검사와 보호 규칙·최종 검토·첨부·승인 범위를 실제로 다시 대조한다. 원격 상태 변경 후 새 관측을 기록한다. PR 생성·첨부·머지와 원격 브랜치 삭제는 기존 승인된 도구로 실행한다. 머지 후 `main-sync`, `project-regen`, `owned-resources`, `worktree`, `local-branch`, `remote-branch`는 `finalize --step`에 `done`/`deferred`/해당 없음 `skipped`와 확인 근거를 기록한다. 주 체크아웃에 이전 변경이 있어 `main` 동기화가 지연되더라도 head/merge/ownership과 최신 origin/main을 확인한 `cleanup-check` 결과를 활용해 검증된 own 작업만 종료할 수 있다. `report` 단독 결과로 remote write나 삭제를 실행하지 않는다. 활성 프로세스/ignored 파일·소유 자원·잠금 점검은 기존 종료 절차를 적용한다.
+
+CI unit workflow는 job 시작 시각부터 setup 경과를 차감하고 진단·artifact 시간을 남긴 deadline으로 표준 실행기를 호출한다. `.xcodebuild/unit-test-progress.json`은 마지막 관측 test, 단계 경과, 종료 이유를 제공한다. 이는 진단 자료이며 전체 유닛 테스트 통과 근거는 기존 실행기의 실제 결과로 판정한다. 동일 head의 완료된 job과 로컬 evidence는 재사용한다. 동작 검증이 모두 완료된 선택 CI의 인프라 취소는 선택 CI 정책에 따라 결정하고, 실패·누락·시간 초과를 성공으로 기록하지 않는다.
