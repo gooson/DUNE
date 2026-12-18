@@ -1,5 +1,7 @@
 ---
 tags: [ios, ipados, iphone-duo, watchos, screen-capture, design-map]
+2026-12-19 [14종 이미지 공유 실제 화면 144장](actual/unified-share-2026-12-18/index.html)을 등록했다. Today·Activity·Wellness·Life와 운동 기록·개인 기록·유산소 아틀라스의 14종 진입점 및 미리보기 28개를 iPhone, iPad, Duo 접힘·펼침 각각 캡처했다. 합성 기록의 기기별 UI 12·9·7·7개 경로가 통과했다. Duo는 LCD 및 LCD-1 활성 패널을 전후 검증했다. 날짜·기록 시각 선택, 부분 기록·누락과 피드·스토리 옵션은 기기별 갤러리 및 파일별 출처에 기록했다.
+
 date: 2026-10-12
 category: plan
 status: in-progress

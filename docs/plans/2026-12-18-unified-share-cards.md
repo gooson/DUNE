@@ -1,7 +1,7 @@
 ---
 topic: unified-share-cards
 date: 2026-12-18
-status: approved
+status: implemented
 confidence: high
 related_solutions: [2026-12-15-hero-share-images, 2026-03-08-share-image-renderer-proposed-size, 2026-03-30-pr-share-card-sparkline-tap]
 related_brainstorms: [2026-12-15-social-share-cards]
@@ -58,3 +58,9 @@ related_brainstorms: [2026-12-15-social-share-cards]
 - HeroShareUITests의 기존 경로 및 새 공유 추가 경로, 날짜·시각·피드/스토리·상태를 seed 기반으로 확인한다. 전용 simulator 및 표준 runner를 사용하고 iPhone/iPad/Duo 접힘·펼침 영향 화면을 캡처한다. Watch/visionOS 공유 presentation은 변경 범위 밖이다.
 - `swift scripts/format-xcstrings.swift --check --check-manual`, `git diff --check` 및 디자인맵 링크·화면 ID·PNG provenance 검증.
 - 대상 TODO 154는 PR 공유 기존 구현 및 이번 통합 적용 검증 후 상태를 검토한다.
+
+## Implementation Result
+
+- 승인된 14종의 네이티브 공유 기능을 구현했다. [실제 화면 144장](../design/phone-design-map/actual/unified-share-2026-12-18/index.html)을 등록했다.
+- iPhone 12개, iPad 9개, Duo 접힘·펼침 각각 7개의 선택 UI 검증 경로가 통과했다. 초기 실패와 수정 결과는 캡처 manifest에서 구분한다.
+- [공유 이미지 구현 및 공지 후보](../solutions/architecture/2026-12-18-unified-share-cards.md)를 문서화했다.
