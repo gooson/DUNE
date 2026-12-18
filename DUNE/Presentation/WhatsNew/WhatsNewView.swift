@@ -269,12 +269,23 @@ private struct WhatsNewThumbnail: View {
 
     private var tint: Color { WhatsNewStyle.tintColor(for: feature.area) }
 
+    /// Prefer a portrait screen when the first asset is a wide, cropped illustration.
+    private var thumbnailImage: UIImage? {
+        guard let media = feature.media.first, let image = UIImage(named: media.assetName) else {
+            return nil
+        }
+        guard image.size.width > image.size.height else { return image }
+        return feature.media.dropFirst().lazy
+            .compactMap { UIImage(named: $0.assetName) }
+            .first { $0.size.height >= $0.size.width } ?? image
+    }
+
     var body: some View {
         Group {
-            if let media = feature.media.first, let image = UIImage(named: media.assetName) {
+            if let image = thumbnailImage {
                 Image(uiImage: image)
                     .resizable()
-                    .scaledToFill()
+                    .aspectRatio(contentMode: image.size.width > image.size.height ? .fit : .fill)
                     .frame(width: width, height: height, alignment: .top)
             } else {
                 Image(systemName: feature.symbolName)
