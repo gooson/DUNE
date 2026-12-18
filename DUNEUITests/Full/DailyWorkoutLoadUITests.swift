@@ -25,13 +25,18 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
             "ready"
         }
         let maximumText = name.contains("testMaximumAccessibility")
-        let defaults = ["-AppleLanguages", maximumText ? "(ko)" : "(en)",
-                        "-AppleLocale", maximumText ? "ko_KR" : "en_US",
+        let koreanDark = name.contains("KoreanDark")
+        let korean = maximumText || koreanDark
+        let defaults = ["-AppleLanguages", korean ? "(ko)" : "(en)",
+                        "-AppleLocale", korean ? "ko_KR" : "en_US",
                         "-morningBriefingDisabled", "YES", "--ui-disable-animations",
                         "--uitest-daily-workout-load", fixture]
         if maximumText {
             return defaults + ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL",
                                "--ui-test-theme", "crimsonWake", "--ui-test-style", "dark"]
+        }
+        if koreanDark {
+            return defaults + ["--ui-test-theme", "desertWarm", "--ui-test-style", "dark"]
         }
         return defaults
     }
@@ -151,6 +156,9 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
 
     func testMaximumAccessibilityKeepsEvidenceAndContributionsReachable() {
         showSummary()
+        let activityScroll = app.scrollViews["activity-root-scroll"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible(ID.value, in: activityScroll))
+        capture("A01 Workout load maximum text summary")
         assertDirectLinksReachable()
         let evidence = app.buttons[ID.evidenceLink].firstMatch
         let contributions = app.buttons[ID.contributionsLink].firstMatch
@@ -190,9 +198,28 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
         capture("A01 Workout load below suggested range")
     }
 
+    func testAboveSuggestedRangeKoreanDark() {
+        showSummary()
+        XCTAssertEqual(element(ID.value).label, "60")
+        XCTAssertEqual(element(ID.range).label, "40.6–42.8")
+        XCTAssertEqual(element(ID.status).label, "권장 상한보다 17.2점 높아요")
+        assertDirectLinksReachable()
+        let evidence = app.buttons[ID.evidenceLink].firstMatch
+        let contributions = app.buttons[ID.contributionsLink].firstMatch
+        XCTAssertEqual(evidence.label, "권장 범위 근거")
+        XCTAssertEqual(contributions.label, "운동별 기여")
+        XCTAssertLessThan(abs(contributions.frame.midY - evidence.frame.midY), 2)
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(ID.card, maxSwipes: 8))
+        XCTAssertTrue(element(ID.value).isHittable)
+        XCTAssertTrue(evidence.isHittable && contributions.isHittable)
+        capture("A01 Workout load Korean dark above range")
+    }
+
     func testShortHistoryExplainsMissingBaseline() {
         showSummary()
         XCTAssertEqual(element(ID.range).label, "Suggested range pending")
+        assertDirectLinksReachable()
+        capture("A01 Workout load waiting for range")
         open(ID.evidenceLink, expecting: ID.evidenceTitle)
         let baseline = element(ID.baseline)
         XCTAssertTrue(baseline.waitForExistence(timeout: 5),
@@ -204,6 +231,8 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
     func testMissingHeartRateDisclosesUnavailableContributions() {
         showSummary()
         XCTAssertEqual(element(ID.status).label, "Intensity data is missing")
+        assertDirectLinksReachable()
+        capture("A01 Workout load missing intensity")
         open(ID.contributionsLink, expecting: ID.contributionsTitle)
         XCTAssertTrue(element(ID.contribution("walk")).waitForExistence(timeout: 5),
                       "A workout without heart rate must remain visible in the breakdown")
