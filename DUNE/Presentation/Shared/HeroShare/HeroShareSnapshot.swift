@@ -3,26 +3,47 @@ import Foundation
 /// The data that can leave DUNE in a poster. A snapshot owns no source records.
 struct HeroShareSnapshot: Equatable, Sendable {
     enum Metric: String, Sendable {
-        case energy, condition, readiness, wellness, habits
+        case energy, condition, insight, timeline, recovery, readiness, workoutLoad, wellness, tonightSleep, bodyAge, habits
 
         var title: LocalizedStringResource {
             switch self {
             case .energy: "Energy Balance"
             case .condition: "Condition"
+            case .insight: "Today's Insight"
+            case .timeline: "Day Timeline"
+            case .recovery: "Recovery & Sleep"
             case .readiness: "Training Readiness"
+            case .workoutLoad: "Today's Workout Load"
             case .wellness: "Wellness"
+            case .tonightSleep: "Tonight's Sleep"
+            case .bodyAge: "Body Age"
             case .habits: "Today's Habits"
             }
         }
 
         var preset: WavePreset {
             switch self {
-            case .energy, .condition: .today
-            case .readiness: .train
-            case .wellness: .wellness
+            case .energy, .condition, .insight, .timeline, .recovery: .today
+            case .readiness, .workoutLoad: .train
+            case .wellness, .tonightSleep, .bodyAge: .wellness
             case .habits: .life
             }
         }
+    }
+
+    struct Fact: Equatable, Sendable {
+        let title: String
+        let value: String
+        var symbol: String? = nil
+    }
+
+    /// Only generic event categories and optionally recorded times enter a poster.
+    struct TimelineEvent: Equatable, Sendable {
+        let title: String
+        let symbol: String
+        let time: Date?
+        var isPlanned = false
+        var status: String? = nil
     }
 
     struct Point: Equatable, Sendable {
@@ -63,6 +84,9 @@ struct HeroShareSnapshot: Equatable, Sendable {
 
     enum Evidence: Equatable, Sendable {
         case trend([Point]), components([Component]), habits, none
+        case facts([Fact]), timeline([TimelineEvent]), bars([Int?])
+        case range(lower: Double, upper: Double, maximum: Double, value: Double)
+        case meter(value: Int)
     }
 
     let metric: Metric
@@ -72,6 +96,16 @@ struct HeroShareSnapshot: Equatable, Sendable {
     let evidence: Evidence
     var isExample = false
     var isCalibrating = false
+    var displayValue: String? = nil
+    var unit: String? = nil
+    var status: String? = nil
+    var footerNote: String? = nil
+    var isPartial = false
+
+    var hasEventTimes: Bool {
+        guard case .timeline(let events) = evidence else { return false }
+        return events.contains { $0.time != nil }
+    }
 
     static func energy(_ estimate: TodayEnergyEstimate, day: Date, isExample: Bool = false) -> Self? {
         guard let first = estimate.points.first, let last = estimate.latest else { return nil }

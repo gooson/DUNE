@@ -1,6 +1,58 @@
 import SwiftUI
 import UIKit
 
+/// Shared icon-only entry label. The capsule is smaller than its full touch target.
+struct ShareCardIcon: View {
+    var tint: Color = .primary
+    @Environment(\.appTheme) private var theme
+
+    var body: some View {
+        Image(systemName: "square.and.arrow.up")
+            .font(.body.weight(.medium))
+            .foregroundStyle(tint)
+            .frame(width: 48, height: 36)
+            .background(theme.accentColor.opacity(0.13), in: Capsule())
+            .overlay { Capsule().strokeBorder(theme.accentColor.opacity(0.26), lineWidth: 1) }
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+    }
+}
+
+struct SharePosterImage: View {
+    let image: UIImage
+    let title: String
+    @State private var enlarged = false
+
+    var body: some View {
+        Button { enlarged = true } label: {
+            Image(uiImage: image)
+                .resizable()
+                .scaledToFit()
+                .frame(maxHeight: 340)
+                .clipShape(RoundedRectangle(cornerRadius: DS.Radius.sm))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(verbatim: title))
+        .accessibilityHint("View image full size")
+        .fullScreenCover(isPresented: $enlarged) {
+            NavigationStack {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFit()
+                    .padding(DS.Spacing.lg)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .navigationTitle(Text(verbatim: title))
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("Close") { enlarged = false }
+                        }
+                    }
+            }
+        }
+    }
+}
+
 struct HeroShareButton: View {
     let snapshot: HeroShareSnapshot
     var tint: Color = .primary
@@ -20,11 +72,7 @@ struct HeroShareButton: View {
         Button {
             selection = Selection(snapshot: snapshot, theme: theme, scheme: scheme)
         } label: {
-            Image(systemName: "square.and.arrow.up")
-                .font(.body.weight(.medium))
-                .foregroundStyle(tint)
-                .frame(width: 44, height: 44)
-                .contentShape(Rectangle())
+            ShareCardIcon(tint: tint)
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Share Image")
@@ -55,6 +103,7 @@ struct HeroSharePreview: View {
         let theme: AppTheme
         let appearance: Appearance
         let showsDate: Bool
+        let showsEventTimes: Bool
         let locale: Locale
         let retry: Int
     }
@@ -72,6 +121,7 @@ struct HeroSharePreview: View {
     @State private var appearance: Appearance
     @State private var format: HeroShareFormat = .feed
     @State private var showsDate = false
+    @State private var showsEventTimes = false
     @State private var retry = 0
     @State private var result: Result?
     @State private var linkCopied = false
@@ -83,7 +133,7 @@ struct HeroSharePreview: View {
     }
 
     private var request: Request {
-        Request(format: format, theme: theme, appearance: appearance, showsDate: showsDate,
+        Request(format: format, theme: theme, appearance: appearance, showsDate: showsDate, showsEventTimes: showsEventTimes,
                 locale: locale, retry: retry)
     }
 
@@ -106,7 +156,7 @@ struct HeroSharePreview: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Done") { dismiss() }
+                        Button("Close") { dismiss() }
                         .accessibilityIdentifier("hero-share-close")
                 }
             }
@@ -121,7 +171,8 @@ struct HeroSharePreview: View {
                 }
                 let image = HeroShareRenderer.render(snapshot, format: request.format, theme: request.theme,
                                                      scheme: request.appearance.scheme, showsDate: request.showsDate,
-                                                     locale: request.locale)
+                                                     locale: request.locale, showsEventTimes: request.showsEventTimes)
+                guard !Task.isCancelled else { return }
                 result = Result(request: request, image: image)
             }
         }
@@ -131,12 +182,7 @@ struct HeroSharePreview: View {
     private func preview(for request: Request) -> some View {
         if let result, result.request == request {
             if let image = result.image {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(maxHeight: 340)
-                    .clipShape(RoundedRectangle(cornerRadius: DS.Radius.sm))
-                    .accessibilityLabel(Text(snapshot.metric.title))
+                SharePosterImage(image: image, title: String(localized: snapshot.metric.title))
                     .accessibilityValue(Text(verbatim: accessibilityDescription(for: request)))
                     .accessibilityIdentifier("hero-share-image")
             } else {
@@ -154,15 +200,22 @@ struct HeroSharePreview: View {
 
     private func accessibilityDescription(for request: Request) -> String {
         let quantity: String
-        if let total = snapshot.total {
+        if let display = snapshot.displayValue {
+            quantity = [display, snapshot.unit].compactMap { $0 }.joined(separator: " ")
+        } else if let total = snapshot.total {
             quantity = "\(snapshot.value.formatted()) / \(total.formatted())"
-        } else {
+        } else if snapshot.metric == .energy {
             quantity = (Double(snapshot.value) / 100).formatted(.percent.locale(request.locale))
+        } else {
+            quantity = [snapshot.value.formatted(), snapshot.unit].compactMap { $0 }.joined(separator: " ")
         }
         var details = [quantity, String(localized: request.format.label), request.theme.displayName,
                        String(localized: request.appearance.label)]
         if snapshot.isCalibrating { details.append(String(localized: "Calibrating")) }
         if snapshot.isExample { details.append(String(localized: "Example Estimate")) }
+        if let status = snapshot.status { details.append(status) }
+        if snapshot.isPartial { details.append(String(localized: "Partial records")) }
+        if request.showsEventTimes { details.append(String(localized: "Show event times")) }
         if request.showsDate {
             details.append(snapshot.date.formatted(.dateTime.year().month(.abbreviated).day().locale(request.locale)))
         }
@@ -197,6 +250,10 @@ struct HeroSharePreview: View {
 
             Toggle("Show date", isOn: $showsDate)
                 .accessibilityIdentifier("hero-share-date")
+            if snapshot.hasEventTimes {
+                Toggle("Show event times", isOn: $showsEventTimes)
+                    .accessibilityIdentifier("hero-share-times")
+            }
         }
     }
 
@@ -238,10 +295,10 @@ enum HeroShareRenderer {
     static let storeURL = "https://apps.apple.com/kr/app/dune/id6759668686"
 
     static func render(_ snapshot: HeroShareSnapshot, format: HeroShareFormat, theme: AppTheme,
-                       scheme: ColorScheme, showsDate: Bool, locale: Locale) -> UIImage? {
+                       scheme: ColorScheme, showsDate: Bool, locale: Locale, showsEventTimes: Bool = false) -> UIImage? {
         let size = format.size
         let content = HeroSharePoster(snapshot: snapshot, format: format, theme: theme, scheme: scheme,
-                                      showsDate: showsDate, qrCode: UIImage(named: "HeroShareStoreQR"))
+                                      showsDate: showsDate, qrCode: UIImage(named: "HeroShareStoreQR"), showsEventTimes: showsEventTimes)
             .frame(width: size.width, height: size.height)
             .environment(\.locale, locale)
             .environment(\.colorScheme, scheme)

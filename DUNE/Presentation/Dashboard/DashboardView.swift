@@ -516,6 +516,7 @@ struct DashboardView: View {
             sleepDeficit: viewModel.sleepDeficitAnalysis,
             sleepInsights: viewModel.sleepInsightCards,
             sleepMetric: viewModel.sortedMetrics.first(where: { $0.category == .sleep }),
+            day: todayBriefDate,
             onDismissInsight: { id in
                 withAnimation(DS.Animation.standard) {
                     viewModel.dismissInsightCard(id: id)

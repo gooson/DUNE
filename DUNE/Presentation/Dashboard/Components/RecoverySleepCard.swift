@@ -7,6 +7,7 @@ struct RecoverySleepCard: View {
     let sleepDeficit: SleepDeficitAnalysis?
     let sleepInsights: [InsightCardData]
     let sleepMetric: HealthMetric?
+    var day: Date? = nil
     let onDismissInsight: (String) -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -19,6 +20,13 @@ struct RecoverySleepCard: View {
                     sleepSummary
                     sleepHistory
                     insightRows
+                    if let share = HeroShareSnapshot.recovery(sleepMetric: sleepMetric, deficit: sleepDeficit,
+                                                               day: day ?? sleepMetric?.date ?? deficitDate) {
+                        HStack {
+                            Spacer(minLength: 0)
+                            HeroShareButton(snapshot: share)
+                        }
+                    }
                 }
             }
             .accessibilityElement(children: .contain)
@@ -38,6 +46,10 @@ struct RecoverySleepCard: View {
     private var hasValidDeficit: Bool {
         guard let deficit = sleepDeficit else { return false }
         return deficit.level != .insufficient && deficit.weeklyDeficit.isFinite && deficit.weeklyDeficit >= 0
+    }
+
+    private var deficitDate: Date {
+        sleepDeficit?.dailyDeficits.last?.date ?? .distantPast
     }
 
     // MARK: - Header

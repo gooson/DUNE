@@ -31,6 +31,10 @@ struct WellnessSleepPredictionCard: View {
                     }
                     .buttonStyle(CardNavigationButtonStyle())
                     .accessibilityIdentifier("wellness-sleep-prediction-detail-link")
+                    HStack {
+                        Spacer(minLength: 0)
+                        HeroShareButton(snapshot: .tonightSleep(prediction, day: .now), tint: ink)
+                    }
                     if !prediction.factors.isEmpty {
                         Button {
                             withAnimation(DS.Animation.standard) { showsFactors.toggle() }
@@ -205,5 +209,14 @@ struct WellnessSleepPredictionCard: View {
 #Preview {
     NavigationStack {
         WellnessSleepPredictionCard(prediction: nil).padding()
+    }
+}
+
+extension HeroShareSnapshot {
+    static func tonightSleep(_ prediction: SleepQualityPrediction, day: Date) -> Self {
+        Self(metric: .tonightSleep, value: prediction.predictedScore, total: 100,
+             date: day, evidence: .meter(value: prediction.predictedScore),
+             status: prediction.outlook.displayName,
+             footerNote: prediction.confidence.displayName)
     }
 }

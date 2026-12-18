@@ -13,19 +13,25 @@ struct DailyWorkoutLoadCard: View {
     private var palette: ScoreHeroPalette { .init(theme: theme, colorScheme: colorScheme) }
 
     var body: some View {
-        if snapshot != nil {
-            NavigationLink(value: ActivityDetailDestination.workoutLoadDetail) {
-                summaryCard
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(CardNavigationButtonStyle())
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("activity-workout-load-card")
-            .accessibilityHint("View Details")
-        } else {
-            summaryCard
+        VStack(alignment: .trailing, spacing: 0) {
+            if snapshot != nil {
+                NavigationLink(value: ActivityDetailDestination.workoutLoadDetail) {
+                    summaryCard.contentShape(Rectangle())
+                }
+                .buttonStyle(CardNavigationButtonStyle())
+                .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("activity-workout-load-card")
+                .accessibilityHint("View Details")
+            } else {
+                summaryCard.accessibilityIdentifier("activity-workout-load-card")
+            }
+            if let snapshot, let share = HeroShareSnapshot.workoutLoad(snapshot, day: .now) {
+                HeroShareButton(snapshot: share, tint: palette.ink)
+                    .padding(.trailing, DS.Spacing.lg)
+                    .padding(.bottom, DS.Spacing.sm)
+            }
         }
+        .background { cardSurface }
     }
 
     private var summaryCard: some View {
@@ -85,7 +91,6 @@ struct DailyWorkoutLoadCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(DS.Spacing.lg)
         .foregroundStyle(palette.ink)
-        .background { cardSurface }
     }
 
     private var score: some View {
@@ -598,5 +603,44 @@ private enum WorkoutLoadDisplay {
         case .missingIntensity: "Excluded · no heart rate or effort"
         case .missingDuration: "Excluded · no workout time"
         }
+    }
+}
+
+// Share the observed total only. Missing intensity and unobserved access have no numeric value.
+extension HeroShareSnapshot {
+    static func workoutLoad(_ snapshot: DailyWorkoutLoadService.Snapshot, day: Date) -> Self? {
+        guard snapshot.visibility == .observed,
+              let total = snapshot.total.value, total.isFinite,
+              total >= 0, total.rounded() < Double(Int.max) else { return nil }
+        let status: String
+        switch snapshot.total {
+        case .partial:
+            status = String(localized: "Some workout load is missing")
+        case .noWorkouts:
+            status = String(localized: "No workouts recorded today")
+        case .complete:
+            if let range = snapshot.range {
+                if total < range.lowerBound { status = String(localized: "Below the suggested range") }
+                else if total > range.upperBound { status = String(localized: "Above the suggested range") }
+                else { status = String(localized: "In the suggested range") }
+            } else {
+                status = String(localized: "Estimated workout load")
+            }
+        case .missingIntensity, .unobserved:
+            return nil
+        }
+        let evidence: Evidence
+        if let range = snapshot.range {
+            evidence = .range(lower: range.lowerBound, upper: range.upperBound,
+                              maximum: max(total, range.upperBound, 1), value: total)
+        } else {
+            evidence = .none
+        }
+        return Self(metric: .workoutLoad, value: Int(total.rounded()), total: nil,
+                    date: day, evidence: evidence,
+                    displayValue: WorkoutLoadDisplay.points(total),
+                    unit: String(localized: "Load points"),
+                    status: status,
+                    isPartial: { if case .partial = snapshot.total { return true }; return false }())
     }
 }

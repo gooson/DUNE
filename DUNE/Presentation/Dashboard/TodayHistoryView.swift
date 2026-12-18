@@ -24,7 +24,7 @@ struct TodayHistoryView: View {
                 StandardCard {
                     VStack(alignment: .leading, spacing: DS.Spacing.md) {
                         if let score = history.scores[day] {
-                            HStack(spacing: DS.Spacing.xs) {
+                            VStack(alignment: .leading, spacing: DS.Spacing.xs) {
                                 NavigationLink {
                                     ConditionScoreDetailView(score: score, scoreRefreshService: scoreRefreshService,
                                                              initialPeriod: .day, historicalDay: day)
@@ -44,7 +44,10 @@ struct TodayHistoryView: View {
                                 .buttonStyle(.plain)
                                 .accessibilityIdentifier("today-date-condition")
                                 let snapshot = HeroShareSnapshot.condition(score)
-                                HeroShareButton(snapshot: snapshot)
+                                HStack {
+                                    Spacer(minLength: 0)
+                                    HeroShareButton(snapshot: snapshot)
+                                }
                             }
                         } else {
                             LabeledContent("Condition") { missing(history.scoresUnavailable) }

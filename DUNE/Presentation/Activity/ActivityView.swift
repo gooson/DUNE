@@ -653,14 +653,6 @@ struct ActivityView: View {
             .buttonStyle(CardNavigationButtonStyle())
             .disabled(viewModel.trainingReadiness == nil)
 
-            if let readiness = viewModel.trainingReadiness {
-                HeroShareButton(snapshot: HeroShareSnapshot.readiness(
-                    readiness,
-                    sleepAvailable: viewModel.readinessSleepAvailable,
-                    recoveryAvailable: viewModel.readinessRecoveryAvailable
-                ), tint: readinessInk)
-            }
-
             if viewModel.trainingReadiness == nil, !viewModel.isLoading, let requestWorkoutHealthAccess {
                 AppleHealthConnectionButton(request: requestWorkoutHealthAccess)
                     .tint(readinessInk)
@@ -703,6 +695,16 @@ struct ActivityView: View {
                     )
                 }
 
+            }
+            if let readiness = viewModel.trainingReadiness {
+                HStack {
+                    Spacer(minLength: 0)
+                    HeroShareButton(snapshot: HeroShareSnapshot.readiness(
+                        readiness,
+                        sleepAvailable: viewModel.readinessSleepAvailable,
+                        recoveryAvailable: viewModel.readinessRecoveryAvailable
+                    ), tint: readinessInk)
+                }
             }
         }
         .padding(20)
