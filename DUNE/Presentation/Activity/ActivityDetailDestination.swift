@@ -7,8 +7,7 @@ enum ActivityDetailDestination: Hashable {
     case consistency
     case exerciseMix
     case trainingReadiness
-    case workoutLoadEvidence
-    case workoutLoadContributions
+    case workoutLoadDetail
     case weeklyStats
     case injuryRisk
     case weeklyReport
