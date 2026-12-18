@@ -211,6 +211,7 @@ struct WhatsNewManagerTests {
         #expect(patch.features.count == 28)
         for feature in previous.features + patch.features + lastRelease.features + release.features {
             #expect(!feature.media.isEmpty, "Missing visual evidence for \(feature.id)")
+            #expect(WhatsNewArtwork.thumbnail(for: feature) != nil, "Missing thumbnail for \(feature.id)")
             #expect(feature.platform?.isEmpty == false, "Missing supported devices for \(feature.id)")
             #expect(feature.path?.isEmpty == false)
             for media in feature.media {
@@ -224,6 +225,20 @@ struct WhatsNewManagerTests {
             }
         }
         #expect(release.features.first { $0.id == "redBreathTheme" }?.videoResource == "redBreath")
+    }
+
+    @MainActor
+    @Test("Historical thumbnail prefers a portrait HEIC over a wide first image")
+    func historicalThumbnailPreservesPortraitSelection() throws {
+        let release = try #require(WhatsNewManager.shared.currentRelease(for: "1.1.0"))
+        let feature = try #require(release.features.first { $0.id == "todayEnergy" })
+        let original = try #require(WhatsNewArtwork.image(named: "WhatsNew/EnergyEstimate"))
+        let expected = try #require(WhatsNewArtwork.image(named: "WhatsNew/EnergyTimeline"))
+        let thumbnail = try #require(WhatsNewArtwork.thumbnail(for: feature))
+
+        #expect(original.size.width > original.size.height)
+        #expect(expected.size.height > expected.size.width)
+        #expect(thumbnail.size == expected.size)
     }
 
 }

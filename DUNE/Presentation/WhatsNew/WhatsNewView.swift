@@ -6,6 +6,7 @@ enum WhatsNewArtwork {
     private static let cache: NSCache<NSString, UIImage> = {
         let cache = NSCache<NSString, UIImage>()
         cache.countLimit = 24
+        cache.totalCostLimit = 48 * 1024 * 1024
         return cache
     }()
 
@@ -19,8 +20,21 @@ enum WhatsNewArtwork {
         guard let image = UIImage(contentsOfFile: file.path) else {
             return UIImage(named: name)
         }
-        cache.setObject(image, forKey: name as NSString)
+        if let pixels = image.cgImage {
+            cache.setObject(image, forKey: name as NSString, cost: pixels.bytesPerRow * pixels.height)
+        }
         return image
+    }
+
+    /// Prefer a portrait screen when the first asset is a wide, cropped illustration.
+    static func thumbnail(for feature: WhatsNewFeatureItem) -> UIImage? {
+        guard let media = feature.media.first, let first = image(named: media.assetName) else {
+            return nil
+        }
+        guard first.size.width > first.size.height else { return first }
+        return feature.media.dropFirst().lazy
+            .compactMap { image(named: $0.assetName) }
+            .first { $0.size.height >= $0.size.width } ?? first
     }
 }
 
@@ -292,20 +306,9 @@ private struct WhatsNewThumbnail: View {
 
     private var tint: Color { WhatsNewStyle.tintColor(for: feature.area) }
 
-    /// Prefer a portrait screen when the first asset is a wide, cropped illustration.
-    private var thumbnailImage: UIImage? {
-        guard let media = feature.media.first, let image = UIImage(named: media.assetName) else {
-            return nil
-        }
-        guard image.size.width > image.size.height else { return image }
-        return feature.media.dropFirst().lazy
-            .compactMap { UIImage(named: $0.assetName) }
-            .first { $0.size.height >= $0.size.width } ?? image
-    }
-
     var body: some View {
         Group {
-            if let image = thumbnailImage {
+            if let image = WhatsNewArtwork.thumbnail(for: feature) {
                 Image(uiImage: image)
                     .resizable()
                     .aspectRatio(contentMode: image.size.width > image.size.height ? .fit : .fill)
