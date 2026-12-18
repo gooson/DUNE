@@ -1,0 +1,50 @@
+[
+  {
+    "path": "ipad/S05-current.png",
+    "title": "S05 현재 버전",
+    "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+    "device_name": "iPad Pro 13-inch (M5)-wt-DUNE-71ca-55221136ea58",
+    "udid": "8067303A-D9FF-4F8D-A399-CB28D5F6691F",
+    "timestamp": 1797582021.574,
+    "attachment": "screen-0-2064x2752-S05 Current release_0_5F00D0F6-C302-4C45-A617-B83D260BA6D3.png",
+    "source": "xcresult XCTest attachment",
+    "dimensions": [
+      2064,
+      2752
+    ],
+    "sha256": "53fa15935bb269664f07bc95333d5b3e341dd1cd79e752669ae5def619cf3803",
+    "source_commit": "0117f7e64"
+  },
+  {
+    "path": "ipad/S10-expanded.png",
+    "title": "S10 1.1.0 펼침",
+    "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+    "device_name": "iPad Pro 13-inch (M5)-wt-DUNE-71ca-55221136ea58",
+    "udid": "8067303A-D9FF-4F8D-A399-CB28D5F6691F",
+    "timestamp": 1797582033.906,
+    "attachment": "screen-0-2064x2752-S10 Expanded release 1.1_0_E968362E-372E-4CE9-9464-BC67461CC556.0",
+    "source": "xcresult XCTest attachment",
+    "dimensions": [
+      2064,
+      2752
+    ],
+    "sha256": "bdf09bd86300169200861b3f4db17dfde024c8d45cc634428aeeb8b913428b6f",
+    "source_commit": "0117f7e64"
+  },
+  {
+    "path": "ipad/S06-historical.png",
+    "title": "S06 과거 기능 상세",
+    "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+    "device_name": "iPad Pro 13-inch (M5)-wt-DUNE-71ca-55221136ea58",
+    "udid": "8067303A-D9FF-4F8D-A399-CB28D5F6691F",
+    "timestamp": 1797582040.03,
+    "attachment": "screen-0-2064x2752-S06 Historical feature detail_0_F6A29C7E-CAA3-4E34-823A-956C02C84884.png",
+    "source": "xcresult XCTest attachment",
+    "dimensions": [
+      2064,
+      2752
+    ],
+    "sha256": "18d62b998bff042f47dbad20c18bb9888fcba46592aae38bd5886625a8ce1095",
+    "source_commit": "0117f7e64"
+  }
+]

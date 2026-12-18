@@ -1,6 +1,43 @@
 import AVKit
 import SwiftUI
 
+@MainActor
+enum WhatsNewArtwork {
+    private static let cache: NSCache<NSString, UIImage> = {
+        let cache = NSCache<NSString, UIImage>()
+        cache.countLimit = 24
+        cache.totalCostLimit = 48 * 1024 * 1024
+        return cache
+    }()
+
+    static func image(named name: String) -> UIImage? {
+        guard name.hasPrefix("WhatsNew/") else { return UIImage(named: name) }
+        if let cached = cache.object(forKey: name as NSString) { return cached }
+
+        let resource = String(name.dropFirst("WhatsNew/".count))
+        let file = Bundle.main.bundleURL.appendingPathComponent("WhatsNewMedia", isDirectory: true)
+            .appendingPathComponent(resource).appendingPathExtension("heic")
+        guard let image = UIImage(contentsOfFile: file.path) else {
+            return UIImage(named: name)
+        }
+        if let pixels = image.cgImage {
+            cache.setObject(image, forKey: name as NSString, cost: pixels.bytesPerRow * pixels.height)
+        }
+        return image
+    }
+
+    /// Prefer a portrait screen when the first asset is a wide, cropped illustration.
+    static func thumbnail(for feature: WhatsNewFeatureItem) -> UIImage? {
+        guard let media = feature.media.first, let first = image(named: media.assetName) else {
+            return nil
+        }
+        guard first.size.width > first.size.height else { return first }
+        return feature.media.dropFirst().lazy
+            .compactMap { image(named: $0.assetName) }
+            .first { $0.size.height >= $0.size.width } ?? first
+    }
+}
+
 enum WhatsNewPresentationMode: Equatable {
     case automatic
     case manual
@@ -269,20 +306,9 @@ private struct WhatsNewThumbnail: View {
 
     private var tint: Color { WhatsNewStyle.tintColor(for: feature.area) }
 
-    /// Prefer a portrait screen when the first asset is a wide, cropped illustration.
-    private var thumbnailImage: UIImage? {
-        guard let media = feature.media.first, let image = UIImage(named: media.assetName) else {
-            return nil
-        }
-        guard image.size.width > image.size.height else { return image }
-        return feature.media.dropFirst().lazy
-            .compactMap { UIImage(named: $0.assetName) }
-            .first { $0.size.height >= $0.size.width } ?? image
-    }
-
     var body: some View {
         Group {
-            if let image = thumbnailImage {
+            if let image = WhatsNewArtwork.thumbnail(for: feature) {
                 Image(uiImage: image)
                     .resizable()
                     .aspectRatio(contentMode: image.size.width > image.size.height ? .fit : .fill)
@@ -328,7 +354,7 @@ private struct WhatsNewVisualCard: View {
 
     private var featuredCard: some View {
         let previews = Array(feature.media.prefix(1)) + Array(feature.media.dropFirst().suffix(1))
-        let images = previews.compactMap { UIImage(named: $0.assetName) }
+        let images = previews.compactMap { WhatsNewArtwork.image(named: $0.assetName) }
         let cover = cover
         let wide = horizontalSizeClass == .regular && !dynamicTypeSize.isAccessibilitySize
         return Group {
@@ -581,7 +607,7 @@ private struct WhatsNewFeatureDetailView: View {
     @ViewBuilder
     private var mediaGallery: some View {
         if feature.media.isEmpty {
-            if let name = feature.screenshotAsset, let image = UIImage(named: name) {
+            if let name = feature.screenshotAsset, let image = WhatsNewArtwork.image(named: name) {
                 screenshot(image, altText: feature.title, index: 0)
             } else {
                 symbolHero
@@ -590,7 +616,7 @@ private struct WhatsNewFeatureDetailView: View {
             ForEach(feature.media.indices, id: \.self) { index in
                 let media = feature.media[index]
                 VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                    if let image = UIImage(named: media.assetName) {
+                    if let image = WhatsNewArtwork.image(named: media.assetName) {
                         screenshot(image, altText: media.altText, index: index)
                     }
                     Text(media.caption)

@@ -1,0 +1,83 @@
+[
+  {
+    "path": "duo-unfolded/S05-current.png",
+    "title": "S05 현재 버전",
+    "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions",
+    "device_name": "iPhone Duo-wt-DUNE-71ca-55221136ea58",
+    "udid": "4D31A422-8913-42F4-8220-35F8B5BCF04C",
+    "timestamp": 1797582373.312899,
+    "attachment": "DUNE_VISUAL_AUDIT_READY S05 Current release [DUNEUITests/SettingsSmokeTests.swift:688] DEADLINE=1797582402.740372",
+    "source": "native simctl screenshot at XCTest checkpoint",
+    "active_panel_before_after": "LCD-1",
+    "panel_bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        2007,
+        2853
+      ]
+    ],
+    "dimensions": [
+      2853,
+      2007
+    ],
+    "sha256": "6e460c63316f202b3edc7ef59d98a65a7bc672fa985fa4506471a015d4c402cc",
+    "source_commit": "0117f7e64"
+  },
+  {
+    "path": "duo-unfolded/S10-expanded.png",
+    "title": "S10 1.1.0 펼침",
+    "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions",
+    "device_name": "iPhone Duo-wt-DUNE-71ca-55221136ea58",
+    "udid": "4D31A422-8913-42F4-8220-35F8B5BCF04C",
+    "timestamp": 1797582394.5520961,
+    "attachment": "DUNE_VISUAL_AUDIT_READY S10 Expanded release 1.1.0 [DUNEUITests/SettingsSmokeTests.swift:709] DEADLINE=1797582423.9798899",
+    "source": "native simctl screenshot at XCTest checkpoint",
+    "active_panel_before_after": "LCD-1",
+    "panel_bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        2007,
+        2853
+      ]
+    ],
+    "dimensions": [
+      2853,
+      2007
+    ],
+    "sha256": "88ade24355f038b3246ab478f492b73c3eead2d8ef3d460875d5c92d00f03cc7",
+    "source_commit": "0117f7e64"
+  },
+  {
+    "path": "duo-unfolded/S06-historical.png",
+    "title": "S06 과거 기능 상세",
+    "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions",
+    "device_name": "iPhone Duo-wt-DUNE-71ca-55221136ea58",
+    "udid": "4D31A422-8913-42F4-8220-35F8B5BCF04C",
+    "timestamp": 1797582408.1846547,
+    "attachment": "DUNE_VISUAL_AUDIT_READY S06 Historical feature detail [DUNEUITests/SettingsSmokeTests.swift:718] DEADLINE=1797582437.627349",
+    "source": "native simctl screenshot at XCTest checkpoint",
+    "active_panel_before_after": "LCD-1",
+    "panel_bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        2007,
+        2853
+      ]
+    ],
+    "dimensions": [
+      2853,
+      2007
+    ],
+    "sha256": "1356edd273f976d3c60d86183e87ca55e9f219f1e6aed5051e50694ec555464b",
+    "source_commit": "0117f7e64"
+  }
+]

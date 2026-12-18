@@ -264,6 +264,50 @@ private func writeLaunchAssets(in assetDirectory: URL, colorSpace: CGColorSpace)
                    "info": ["author": "xcode", "version": 1]], to: backgroundURL)
 }
 
+/// Keep the native icon at 1024px, with the measured one- or two-level RGB error.
+/// In-app images instead use their maximum display resolution.
+private func optimizePNG(at url: URL, maxSide: Int, rgbStep: Int? = nil, colorSpace: CGColorSpace) throws {
+    guard let source = CGImageSourceCreateWithURL(url as CFURL, nil),
+          let image = CGImageSourceCreateImageAtIndex(source, 0, nil) else {
+        throw GeneratorError.unreadableImage(url)
+    }
+    let scale = min(1, Double(maxSide) / Double(max(image.width, image.height)))
+    let width = Int((Double(image.width) * scale).rounded())
+    let height = Int((Double(image.height) * scale).rounded())
+    let pixels = UnsafeMutablePointer<UInt8>.allocate(capacity: width * height * 4)
+    pixels.initialize(repeating: 0, count: width * height * 4)
+    defer { pixels.deallocate() }
+    let hasAlpha = image.alphaInfo == .first || image.alphaInfo == .last
+        || image.alphaInfo == .premultipliedFirst || image.alphaInfo == .premultipliedLast
+    let alphaInfo: CGImageAlphaInfo = hasAlpha ? .premultipliedLast : .noneSkipLast
+    guard let bitmap = CGContext(data: pixels, width: width, height: height, bitsPerComponent: 8,
+                                 bytesPerRow: width * 4, space: colorSpace,
+                                 bitmapInfo: alphaInfo.rawValue | CGBitmapInfo.byteOrder32Big.rawValue) else {
+        throw GeneratorError.renderFailed("Optimize PNG: \(url.lastPathComponent)")
+    }
+    bitmap.interpolationQuality = .high
+    bitmap.setBlendMode(.copy)
+    bitmap.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+    if let step = rgbStep {
+        for index in stride(from: 0, to: width * height * 4, by: 4) {
+            for channel in 0..<3 {
+                let value = Int(pixels[index + channel])
+                pixels[index + channel] = UInt8(min(255, ((value + step / 2) / step) * step))
+            }
+        }
+    }
+    let data = NSMutableData()
+    guard let rendered = bitmap.makeImage(),
+          let destination = CGImageDestinationCreateWithData(data, UTType.png.identifier as CFString, 1, nil) else {
+        throw GeneratorError.renderFailed("Optimized PNG destination: \(url.lastPathComponent)")
+    }
+    CGImageDestinationAddImage(destination, rendered, nil)
+    guard CGImageDestinationFinalize(destination) else {
+        throw GeneratorError.renderFailed("Optimized PNG finalize: \(url.lastPathComponent)")
+    }
+    try (data as Data).write(to: url, options: .atomic)
+}
+
 private func generate() throws {
     let root = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
     let design = root.appendingPathComponent("docs/design/theme-map/themes/assets/dune-icon-development")
@@ -281,6 +325,14 @@ private func generate() throws {
     let colorSpace = CGColorSpace(name: CGColorSpace.sRGB)!
     let context = CIContext(options: [.workingColorSpace: colorSpace, .outputColorSpace: colorSpace])
     let files = FileManager.default
+    // These nine combinations needed the more conservative RGB step in the
+    // full-resolution quality comparison. Other existing variants use step 4.
+    let fineQuantizationIcons: Set<String> = [
+        "AppIcon-flow-solarPop", "AppIcon-interleave-arcticDawn", "AppIcon-interleave-forestGreen",
+        "AppIcon-interleave-patisserie", "AppIcon-interleave-waterLilies", "AppIcon-ocean-arcticDawn",
+        "AppIcon-ocean-desertWarm", "AppIcon-ocean-forestGreen", "AppIcon-ocean-solarPop",
+    ]
+    var optimizations: [(url: URL, maxSide: Int, rgbStep: Int?)] = []
 
     for style in styles {
         let sourceURL = sourceDirectory.appendingPathComponent(style.source)
@@ -334,10 +386,17 @@ private func generate() throws {
             try writeJSON(["images": [["filename": "LaunchBrand.png", "idiom": "universal"]],
                            "info": ["author": "xcode", "version": 1]],
                           to: brandSet.appendingPathComponent("Contents.json"))
+            optimizations.append((iconURL, 1024, fineQuantizationIcons.contains(iconName) ? 2 : 4))
+            optimizations.append((previewURL, 216, nil))
+            optimizations.append((brandURL, 840, nil))
             print("\(iconName) → \(previewSet.lastPathComponent)")
         }
     }
     try writeLaunchAssets(in: assetDirectory, colorSpace: colorSpace)
+    for optimization in optimizations {
+        try optimizePNG(at: optimization.url, maxSide: optimization.maxSide,
+                        rgbStep: optimization.rgbStep, colorSpace: colorSpace)
+    }
 
     // A custom output directory is an isolated preview of the iOS catalog.
     if arguments.count == 1 {

@@ -19,7 +19,7 @@ status: approved
 ## 카탈로그 등록
 
 - 대상 버전 JSON과 catalog.json의 버전 일치를 확인한다. 기존 ID는 유지한다.
-- 사진은 WhatsNew 에셋 네임스페이스에 두고 media 배열에 assetName, captionKey, altKey를 적는다. 첫 화면과 마지막 화면은 목록에도 쓰이므로 대표 동작과 결과를 담는다. 캡션과 대체 텍스트는 화면의 의미에 맞춰 각 언어로 작성한다.
+- 사진은 `DUNE/Resources/WhatsNewMedia/`에 원본 해상도를 유지하는 HEIC로 보관하고, media 배열에는 기존 `WhatsNew/` 이름, captionKey, altKey를 적는다. 예를 들어 `WhatsNew/Release120/TodayInsight`는 `WhatsNewMedia/Release120/TodayInsight.heic`에 대응한다. 첫 화면과 마지막 화면은 목록에도 쓰이므로 대표 동작과 결과를 담는다. 캡션과 대체 텍스트는 화면의 의미에 맞춰 각 언어로 작성한다. 작은 글자와 색상 대비가 원본과 동일하게 읽히는지 확인한다.
 - 릴리스의 대표 기능 한 개에만 isFeatured를 설정한다. 변경 기능에는 isRecent를 쓰고 화면별 지원 기기는 platformKey로 안내한다. 영상이 필요한 경우 앱 번들의 MP4 파일명을 videoResource에 기록하고 사진과 캡션도 함께 제공한다.
 - en·ko·ja 문자열을 등록하고 문자열 카탈로그 포맷 검사를 실행한다. 단위 검증에서 새 항목의 사진 및 리소스 해석을 확인한다. 공개 카탈로그의 모든 항목에 사진과 지원 기기, 시작 경로를 등록한다.
 
