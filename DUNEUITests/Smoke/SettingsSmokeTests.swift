@@ -673,6 +673,8 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         let release100 = app.buttons["whatsnew-history-release-1.0.0"].firstMatch
         XCTAssertTrue(release110.waitForExistence(timeout: 5))
         XCTAssertTrue(release100.waitForExistence(timeout: 5))
+        XCTAssertTrue(release110.label.contains("32"))
+        XCTAssertTrue(release100.label.contains("21"))
         XCTAssertFalse(app.buttons["whatsnew-history-release-1.0.1"].exists,
                        "The 1.0.1 patch is consolidated into 1.1.0")
         VisualAudit.capture("S10 Release history")
@@ -793,6 +795,22 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         let back = app.navigationBars["Today Insight"].buttons["BackButton"].firstMatch
         XCTAssertTrue(back.waitForExistence(timeout: 5) && back.isHittable,
                       "S06 MAX native Back stays reachable")
+        back.auditTap()
+        XCTAssertTrue(release.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("whatsnew-history-link", maxSwipes: 12, direction: .down))
+        let historyLink = app.buttons["whatsnew-history-link"].firstMatch
+        XCTAssertLessThanOrEqual(historyLink.frame.maxX, window.maxX)
+        historyLink.auditTap()
+        let history = app.scrollViews["whatsnew-history-screen"].firstMatch
+        XCTAssertTrue(history.waitForExistence(timeout: 5))
+        let previous = app.buttons["whatsnew-history-release-1.1.0"].firstMatch
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("whatsnew-history-release-1.1.0", maxSwipes: 8))
+        XCTAssertLessThanOrEqual(previous.frame.maxX, window.maxX)
+        VisualAudit.capture("S10 MAX history")
+        previous.auditTap()
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.whatsNewRow("todayEnergy"), maxSwipes: 8),
+                      "S10 MAX expanded feature stays reachable")
+        VisualAudit.capture("S10 MAX expanded history")
     }
 
     private func relaunchAtMaximumTextSize() {
