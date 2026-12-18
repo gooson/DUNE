@@ -11,10 +11,15 @@ final class AVRunningVoiceSpeaker: NSObject, @preconcurrency AVSpeechSynthesizer
     private var isSessionActive = false
     private var requiresHeadphones = false
     private var headphoneSpeechDeadline: Task<Void, Never>?
+    private var voicesByLanguage: [String: AVSpeechSynthesisVoice] = [:]
 
     override init() {
         super.init()
         synthesizer.delegate = self
+        NotificationCenter.default.addObserver(
+            self, selector: #selector(availableVoicesDidChange(_:)),
+            name: AVSpeechSynthesizer.availableVoicesDidChangeNotification, object: nil
+        )
         #if os(iOS)
         NotificationCenter.default.addObserver(
             self, selector: #selector(outputRouteDidChange(_:)),
@@ -29,11 +34,42 @@ final class AVRunningVoiceSpeaker: NSObject, @preconcurrency AVSpeechSynthesizer
         }
     }
 
+    static func preferredVoice(language: String) -> AVSpeechSynthesisVoice? {
+        let defaultVoice = AVSpeechSynthesisVoice(language: language)
+        // Siri voices aren't exposed to speech synthesis. Prefer the highest
+        // installed quality for this language, retaining the default on ties.
+        let bestVoice = AVSpeechSynthesisVoice.speechVoices()
+            .filter {
+                $0.language == language
+                    && !$0.voiceTraits.contains(.isNoveltyVoice)
+                    && !$0.voiceTraits.contains(.isPersonalVoice)
+            }
+            .max { $0.quality.rawValue < $1.quality.rawValue }
+        if let bestVoice, bestVoice.quality.rawValue > (defaultVoice?.quality.rawValue ?? 0) {
+            return bestVoice
+        }
+        return defaultVoice ?? AVSpeechSynthesisVoice(language: "en-US")
+    }
+
+    private func voice(for language: String) -> AVSpeechSynthesisVoice? {
+        if let cached = voicesByLanguage[language] { return cached }
+        let voice = Self.preferredVoice(language: language)
+        voicesByLanguage[language] = voice
+        return voice
+    }
+
+    @objc private nonisolated func availableVoicesDidChange(_ notification: Notification) {
+        Task { @MainActor [weak self] in
+            self?.voicesByLanguage.removeAll()
+        }
+    }
+
     func play(
         _ text: String, language: String, volume: Float, requiresHeadphones: Bool = false,
         onFinish: @escaping @MainActor () -> Void
     ) -> Bool {
         stop()
+        guard let voice = voice(for: language) else { return false }
         let session = AVAudioSession.sharedInstance()
         do {
             try session.setCategory(
@@ -57,8 +93,7 @@ final class AVRunningVoiceSpeaker: NSObject, @preconcurrency AVSpeechSynthesizer
         self.requiresHeadphones = requiresHeadphones
         let utterance = AVSpeechUtterance(string: text)
         currentUtterance = utterance
-        utterance.voice = AVSpeechSynthesisVoice(language: language)
-            ?? AVSpeechSynthesisVoice(language: "en-US")
+        utterance.voice = voice
         utterance.rate = AVSpeechUtteranceDefaultSpeechRate
         utterance.volume = volume
         synthesizer.speak(utterance)
