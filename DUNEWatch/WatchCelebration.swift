@@ -142,6 +142,7 @@ struct WatchCelebrationRevealView: View {
     var forceReducedMotion = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    @Environment(\.appTheme) private var theme
     @State private var replay = 0
     private var reduceMotion: Bool { systemReduceMotion || forceReducedMotion }
     var body: some View {
@@ -153,14 +154,17 @@ struct WatchCelebrationRevealView: View {
                     Button { replay += 1 } label: {
                         Label("Replay", systemImage: "arrow.clockwise")
                             .font(.footnote.weight(.semibold))
+                            .foregroundStyle(.black)
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderedProminent)
-                    .tint(DS.Color.warmGlow)
+                    .tint(WatchCelebrationPalette.accent(theme))
                     .accessibilityIdentifier("watch.celebration.replay")
                 }
                 WatchCelebrationMetrics(snapshot: snapshot)
                 Button("Close") { dismiss() }
+                    .tint(.white.opacity(0.7))
+                    .foregroundStyle(.white)
                     .accessibilityIdentifier("watch.celebration.dismiss")
             }
             .padding(.horizontal, 6)
@@ -179,7 +183,7 @@ private struct WatchCelebrationContent: View {
     @Environment(\.appTheme) private var theme
     @State private var progress = 0.0
 
-    private var gold: Color { theme.accentColor }
+    private var gold: Color { WatchCelebrationPalette.accent(theme) }
     private var reduceMotion: Bool { systemReduceMotion || forceReducedMotion }
     private var illustrationHeight: CGFloat { notification ? 60 : 78 }
     private var phase: Double { reduceMotion ? 1 : progress }
@@ -261,8 +265,8 @@ private struct WatchCelebrationContent: View {
                     .rotationEffect(.degrees(-90))
                 if snapshot.kind == .goals {
                     HStack(spacing: -6) {
-                        goalEmblem(symbol: "figure.walk", color: DS.Color.steps)
-                        goalEmblem(symbol: "drop.fill", color: .cyan)
+                        goalEmblem(symbol: "figure.walk", color: WatchCelebrationPalette.steps)
+                        goalEmblem(symbol: "drop.fill", color: WatchCelebrationPalette.water)
                     }
                 } else {
                     Circle().strokeBorder(gold.opacity(0.55), style: StrokeStyle(lineWidth: 2, dash: [1, 5]))
@@ -370,9 +374,9 @@ private struct WatchCelebrationMetrics: View {
 
     static func color(for unit: CelebrationSnapshot.Unit, theme: AppTheme) -> Color {
         switch unit {
-        case .steps: DS.Color.steps
-        case .milliliters: .cyan
-        default: theme.accentColor
+        case .steps: WatchCelebrationPalette.steps
+        case .milliliters: WatchCelebrationPalette.water
+        default: WatchCelebrationPalette.accent(theme)
         }
     }
 
@@ -397,6 +401,25 @@ private struct WatchCelebrationMetrics: View {
         case .level, .count: ""
         }
         return name.isEmpty ? number : "\(number) \(name)"
+    }
+}
+
+/// The celebration surface is always dark even when watchOS hosts the long look
+/// with a light asset appearance. Resolve a light foreground for every theme.
+private enum WatchCelebrationPalette {
+    static let steps = Color(red: 0.49, green: 0.83, blue: 0.77)
+    static let water = Color(red: 0.55, green: 0.81, blue: 1)
+
+    static func accent(_ theme: AppTheme) -> Color {
+        if theme == .desertWarm { return Color(red: 1, green: 0.85, blue: 0.60) }
+        var environment = EnvironmentValues()
+        environment.colorScheme = .dark
+        var color = theme.accentColor.resolve(in: environment)
+        // Lift the luminance in linear color space without changing the theme hue.
+        color.linearRed = color.linearRed * 0.7 + 0.3
+        color.linearGreen = color.linearGreen * 0.7 + 0.3
+        color.linearBlue = color.linearBlue * 0.7 + 0.3
+        return Color(color)
     }
 }
 

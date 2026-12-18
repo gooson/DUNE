@@ -124,8 +124,9 @@ final class WatchCelebrationUITests: WatchUITestBaseCase {
                       "Both newly reached goals must be readable in the system notification")
 
         let predicate = NSPredicate(format: "label IN %@", ["보기", "View", "表示"])
-        let systemAction = launcher.buttons.matching(predicate).firstMatch
-        let appAction = app.buttons.matching(predicate).firstMatch
+        // watchOS renders notification actions as collection cells in Carousel's AX tree.
+        let systemAction = launcher.cells.matching(predicate).firstMatch
+        let appAction = app.cells.matching(predicate).firstMatch
         for _ in 0..<4 where !systemAction.isHittable && !appAction.isHittable {
             if content.isHittable { content.swipeUp() } else { launcher.swipeUp() }
         }
