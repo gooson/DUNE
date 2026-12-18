@@ -1,0 +1,98 @@
+[
+  {
+    "path": "iphone/T01-interleave.png",
+    "title": "T01 Interleave 시작 화면",
+    "test": "AppIconLaunchUITests/testSplashUsesAllThreeSelectedDesigns()",
+    "device_name": "iPhone 18 Pro-wt-DUNE-71ca-55221136ea58",
+    "udid": "06E15A7D-7620-4B39-9AC1-AC80B4A35519",
+    "timestamp": 1797577313.668,
+    "dimensions": [
+      1206,
+      2622
+    ],
+    "sha256": "5f2ce9e4b6a58dc3746baeb81bb1dbed979bd7e2915e732716019e1773364b6f",
+    "attachment": "screen-0-1206x2622-T01 splash interleave-desertWarm_0_BE943A3E-8988-4373-BC53-C304EE3C88E2.png",
+    "source_commit": "8dca54b1a",
+    "source": "xcresult XCTest attachment"
+  },
+  {
+    "path": "iphone/S08-icons.png",
+    "title": "S08 세 가지 아이콘 미리보기",
+    "test": "AppIconSettingsUITests/testIconPreviewsAndLaunchBrandRender()",
+    "device_name": "iPhone 18 Pro-wt-DUNE-71ca-55221136ea58",
+    "udid": "06E15A7D-7620-4B39-9AC1-AC80B4A35519",
+    "timestamp": 1797577344.908,
+    "dimensions": [
+      1206,
+      2622
+    ],
+    "sha256": "1714661252206e64694935bf19f8c8bb0c53415f399637ca7c651670a31a16d2",
+    "attachment": "screen-0-1206x2622-S08 app icon previews_0_00FE5686-F0A1-40FA-A603-5DD6DF68850A.png",
+    "source_commit": "8dca54b1a",
+    "source": "xcresult XCTest attachment"
+  },
+  {
+    "path": "iphone/W01-equipment.png",
+    "title": "W01 운동 선택과 기구 아이콘",
+    "test": "ActivityExerciseRegressionTests/testVisualAuditExercisePicker()",
+    "device_name": "iPhone 18 Pro-wt-DUNE-71ca-55221136ea58",
+    "udid": "06E15A7D-7620-4B39-9AC1-AC80B4A35519",
+    "timestamp": 1797577303.414,
+    "dimensions": [
+      1206,
+      2622
+    ],
+    "sha256": "c14fa64ce675a625fd5c10670dd5fe26a8d3fbf67aa400cb605749e1ee2a8c83",
+    "attachment": "W01 exercise picker equipment icons_0_F3DE6234-D22B-4201-960C-612C3BE4568B.png",
+    "source_commit": "8dca54b1a",
+    "source": "xcresult XCTest attachment"
+  },
+  {
+    "path": "iphone/S05-news.png",
+    "title": "S05 새 소식 대표 카드",
+    "test": "WhatsNewVisualAuditTests/testBundledAnnouncementArtworkOpensEveryStep()",
+    "device_name": "iPhone 18 Pro-wt-DUNE-71ca-55221136ea58",
+    "udid": "06E15A7D-7620-4B39-9AC1-AC80B4A35519",
+    "timestamp": 1797577497.808,
+    "dimensions": [
+      1206,
+      2622
+    ],
+    "sha256": "54f5acd120d713a52c639e408dc1b256b80d9fb9e4f476592e7fac27a8589a1a",
+    "attachment": "screen-0-1206x2622-S05 bundled announcement card_0_CFA95060-30CB-4F8E-B4D5-D0B943A3FA97.png",
+    "source_commit": "8dca54b1a",
+    "source": "xcresult XCTest attachment"
+  },
+  {
+    "path": "iphone/S06-gallery.png",
+    "title": "S06 새 소식 상세 이미지",
+    "test": "WhatsNewVisualAuditTests/testBundledAnnouncementArtworkOpensEveryStep()",
+    "device_name": "iPhone 18 Pro-wt-DUNE-71ca-55221136ea58",
+    "udid": "06E15A7D-7620-4B39-9AC1-AC80B4A35519",
+    "timestamp": 1797577501.596,
+    "dimensions": [
+      1206,
+      2622
+    ],
+    "sha256": "b219ae4cc5fe9788a6daf90d2e423bb6688dd8ef1ed52dc9c70a7572e04ac16b",
+    "attachment": "screen-0-1206x2622-S06 bundled announcement hero_0_58BA9C6A-DDA5-4E34-A3A3-2D734082FE32.png",
+    "source_commit": "8dca54b1a",
+    "source": "xcresult XCTest attachment"
+  },
+  {
+    "path": "iphone/S06-full-step2.png",
+    "title": "S06 두 번째 이미지 전체 화면",
+    "test": "WhatsNewVisualAuditTests/testBundledAnnouncementArtworkOpensEveryStep()",
+    "device_name": "iPhone 18 Pro-wt-DUNE-71ca-55221136ea58",
+    "udid": "06E15A7D-7620-4B39-9AC1-AC80B4A35519",
+    "timestamp": 1797577510.882,
+    "dimensions": [
+      1206,
+      2622
+    ],
+    "sha256": "53405edc60edf6c24bc408af0302c6f60daed5155221bfae3b687ff71004ff39",
+    "attachment": "screen-0-1206x2622-S06 full resolution step-2_0_D7950D39-CB1E-413C-BFEC-D35A9C87BA92.png",
+    "source_commit": "8dca54b1a",
+    "source": "xcresult XCTest attachment"
+  }
+]

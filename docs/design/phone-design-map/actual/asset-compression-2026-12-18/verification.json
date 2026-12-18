@@ -1,0 +1,230 @@
+{
+  "baseline_commit": "bb6922667",
+  "resource_commit": "8dca54b1a",
+  "watch_launcher_test_commit": "ce9539a79",
+  "build_configuration": "unsigned Release iOS xcarchive",
+  "archive_measurements": [
+    {
+      "variant": "baseline",
+      "app_bundle_bytes": 136884067,
+      "full_archive_bytes": 297350247,
+      "app_asset_catalog_bytes": 72900968,
+      "watch_asset_catalog_bytes": 1174248,
+      "news_media_bytes": 0
+    },
+    {
+      "variant": "project-applied",
+      "app_bundle_bytes": 105965261,
+      "full_archive_bytes": 266435589,
+      "app_asset_catalog_bytes": 37092728,
+      "watch_asset_catalog_bytes": 859080,
+      "news_media_bytes": 5201087
+    }
+  ],
+  "simulator_os": "27.3",
+  "ui": [
+    {
+      "device": "iphone",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "device": "ipad",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "device": "duo-folded",
+      "passed": 4,
+      "failed": 0,
+      "active_panel": "LCD",
+      "panel_bounds": [
+        [
+          0,
+          0
+        ],
+        [
+          1398,
+          2034
+        ]
+      ],
+      "hinge_angle_readback": "not exposed by Xcode 27.3; active display and native PNG verified"
+    },
+    {
+      "device": "duo-unfolded",
+      "passed": 4,
+      "failed": 0,
+      "active_panel": "LCD-1",
+      "panel_bounds": [
+        [
+          0,
+          0
+        ],
+        [
+          2007,
+          2853
+        ]
+      ],
+      "hinge_angle_readback": "not exposed by Xcode 27.3; active display and native PNG verified"
+    },
+    {
+      "device": "watch46",
+      "passed": 2,
+      "failed": 0,
+      "launcher_icon": "visible and tapped; DUNE foreground verified"
+    },
+    {
+      "device": "watch40",
+      "passed": 2,
+      "failed": 0,
+      "launcher_icon": "visible and tapped; DUNE foreground verified"
+    }
+  ],
+  "unit": {
+    "passed": 10,
+    "failed": 0,
+    "suites": [
+      "AppIconStyleTests",
+      "WhatsNewManagerTests"
+    ]
+  },
+  "display_scale_metrics": [
+    {
+      "reference": "iPhone / Duo 3x",
+      "group": "AppIcon",
+      "images": 33,
+      "minimum_ssim": 0.9975822293919168,
+      "minimum_psnr_db": 46.64340005323484
+    },
+    {
+      "reference": "iPhone / Duo 3x",
+      "group": "AppIconPreview",
+      "images": 33,
+      "minimum_ssim": 1.0,
+      "minimum_psnr_db": 100.0
+    },
+    {
+      "reference": "iPhone / Duo 3x",
+      "group": "Equipment",
+      "images": 25,
+      "minimum_ssim": 1.0,
+      "minimum_psnr_db": 100.0
+    },
+    {
+      "reference": "iPhone / Duo 3x",
+      "group": "LaunchBrand",
+      "images": 33,
+      "minimum_ssim": 1.0,
+      "minimum_psnr_db": 100.0
+    },
+    {
+      "reference": "iPhone / Duo 3x",
+      "group": "WhatsNew",
+      "images": 112,
+      "minimum_ssim": 0.995799739123547,
+      "minimum_psnr_db": 42.54248760735649
+    },
+    {
+      "reference": "iPad 2x",
+      "group": "AppIcon",
+      "images": 33,
+      "minimum_ssim": 0.9976145157865313,
+      "minimum_psnr_db": 46.63616551381249
+    },
+    {
+      "reference": "iPad 2x",
+      "group": "AppIconPreview",
+      "images": 33,
+      "minimum_ssim": 0.9976023073142842,
+      "minimum_psnr_db": 49.0621423143472
+    },
+    {
+      "reference": "iPad 2x",
+      "group": "Equipment",
+      "images": 25,
+      "minimum_ssim": 0.9928284721559645,
+      "minimum_psnr_db": 41.752936564772185
+    },
+    {
+      "reference": "iPad 2x",
+      "group": "LaunchBrand",
+      "images": 33,
+      "minimum_ssim": 0.9991900668364383,
+      "minimum_psnr_db": 50.36443561784803
+    },
+    {
+      "reference": "iPad 2x",
+      "group": "WhatsNew",
+      "images": 112,
+      "minimum_ssim": 0.9965180918112531,
+      "minimum_psnr_db": 42.54248760735649
+    },
+    {
+      "reference": "Watch 128px reference",
+      "group": "WatchAppIcon",
+      "images": 1,
+      "minimum_ssim": 0.9987148939497503,
+      "minimum_psnr_db": 50.19226681634297
+    }
+  ],
+  "fullscreen_news_metrics": [
+    {
+      "device": "iPhone 18 Pro",
+      "height": 2124,
+      "image": "TodayInsight",
+      "metrics": {
+        "mae": 1.2585797896503446,
+        "maxAlpha": 0,
+        "maxRGB": 42,
+        "psnr": 43.56735740566442,
+        "ssim": 0.9961340576866146
+      },
+      "width": 977
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "height": 2124,
+      "image": "TodayInsightEvidence",
+      "metrics": {
+        "mae": 1.3382765952115223,
+        "maxAlpha": 0,
+        "maxRGB": 38,
+        "psnr": 43.0090077679727,
+        "ssim": 0.9949149868001455
+      },
+      "width": 977
+    },
+    {
+      "device": "iPad Pro 13-inch",
+      "height": 2508,
+      "image": "TodayInsight",
+      "metrics": {
+        "mae": 1.2563165864611636,
+        "maxAlpha": 0,
+        "maxRGB": 39,
+        "psnr": 43.569626641350496,
+        "ssim": 0.9958792917808865
+      },
+      "width": 1154
+    },
+    {
+      "device": "iPad Pro 13-inch",
+      "height": 2508,
+      "image": "TodayInsightEvidence",
+      "metrics": {
+        "mae": 1.3365822090281636,
+        "maxAlpha": 0,
+        "maxRGB": 40,
+        "psnr": 43.022694706960266,
+        "ssim": 0.9946058709976394
+      },
+      "width": 1154
+    }
+  ],
+  "notes": [
+    "The source-image comparisons use representative device display sizes and black/white backgrounds. They are not complete before/after UI screenshots.",
+    "The UI captures are fresh screenshots of the applied build with synthetic records. Physical hardware and the Designed for iPad app on macOS were not used. The native visionOS target bundles separate artwork.",
+    "iPhone alternate icon API and persistence passed; the system launcher screenshot is available for both Watch sizes. The iOS SpringBoard icon grid was not captured.",
+    "Lossy HEIC and the resized 2x renditions differ slightly at the pixel level."
+  ]
+}

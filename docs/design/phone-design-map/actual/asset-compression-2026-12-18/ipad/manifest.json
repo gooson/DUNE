@@ -1,0 +1,98 @@
+[
+  {
+    "path": "ipad/T01-interleave.png",
+    "title": "T01 Interleave 시작 화면",
+    "test": "AppIconLaunchUITests/testSplashUsesAllThreeSelectedDesigns()",
+    "device_name": "iPad Pro 13-inch (M5)-wt-DUNE-71ca-55221136ea58",
+    "udid": "8067303A-D9FF-4F8D-A399-CB28D5F6691F",
+    "timestamp": 1797577779.756,
+    "dimensions": [
+      2064,
+      2752
+    ],
+    "sha256": "47aec6b2388f4b649a142917f3ee20bc5b5af9e6c8c78eaf0f927269cb5eb7b6",
+    "attachment": "screen-0-2064x2752-T01 splash interleave-desertWarm_0_AF02EC85-DDE6-4569-81CD-52914D7678CA.png",
+    "source_commit": "8dca54b1a",
+    "source": "xcresult XCTest attachment"
+  },
+  {
+    "path": "ipad/S08-icons.png",
+    "title": "S08 세 가지 아이콘 미리보기",
+    "test": "AppIconSettingsUITests/testIconPreviewsAndLaunchBrandRender()",
+    "device_name": "iPad Pro 13-inch (M5)-wt-DUNE-71ca-55221136ea58",
+    "udid": "8067303A-D9FF-4F8D-A399-CB28D5F6691F",
+    "timestamp": 1797577812.556,
+    "dimensions": [
+      2064,
+      2752
+    ],
+    "sha256": "b2d9442d993993db6db29638728bd489b5416b9933de9cf7feeb3ec7a5354590",
+    "attachment": "screen-0-2064x2752-S08 app icon previews_0_CE10A9B1-6115-4CAE-AD15-D2E5DFB98691.png",
+    "source_commit": "8dca54b1a",
+    "source": "xcresult XCTest attachment"
+  },
+  {
+    "path": "ipad/W01-equipment.png",
+    "title": "W01 운동 선택과 기구 아이콘",
+    "test": "ActivityExerciseRegressionTests/testVisualAuditExercisePicker()",
+    "device_name": "iPad Pro 13-inch (M5)-wt-DUNE-71ca-55221136ea58",
+    "udid": "8067303A-D9FF-4F8D-A399-CB28D5F6691F",
+    "timestamp": 1797577769.185,
+    "dimensions": [
+      2064,
+      2752
+    ],
+    "sha256": "792412d87cc8ba865c2487d0623c83e47674247d14dd10b9c9539498632a173e",
+    "attachment": "W01 exercise picker equipment icons_0_87342581-6E46-4E0C-A71E-2CFAA43A5939.png",
+    "source_commit": "8dca54b1a",
+    "source": "xcresult XCTest attachment"
+  },
+  {
+    "path": "ipad/S05-news.png",
+    "title": "S05 새 소식 대표 카드",
+    "test": "WhatsNewVisualAuditTests/testBundledAnnouncementArtworkOpensEveryStep()",
+    "device_name": "iPad Pro 13-inch (M5)-wt-DUNE-71ca-55221136ea58",
+    "udid": "8067303A-D9FF-4F8D-A399-CB28D5F6691F",
+    "timestamp": 1797577848.003,
+    "dimensions": [
+      2064,
+      2752
+    ],
+    "sha256": "6b09589a48e956a9d872380f9a1e8d5c522f566f61db2f714cb83dcaf9627088",
+    "attachment": "screen-0-2064x2752-S05 bundled announcement card_0_014D506C-7E1D-4A86-BE12-C7572544C051.png",
+    "source_commit": "8dca54b1a",
+    "source": "xcresult XCTest attachment"
+  },
+  {
+    "path": "ipad/S06-gallery.png",
+    "title": "S06 새 소식 상세 이미지",
+    "test": "WhatsNewVisualAuditTests/testBundledAnnouncementArtworkOpensEveryStep()",
+    "device_name": "iPad Pro 13-inch (M5)-wt-DUNE-71ca-55221136ea58",
+    "udid": "8067303A-D9FF-4F8D-A399-CB28D5F6691F",
+    "timestamp": 1797577851.912,
+    "dimensions": [
+      2064,
+      2752
+    ],
+    "sha256": "a4bbac0ab4eb2a88674d7534e9a249868b669e286b33238ef047d7aae2feaf14",
+    "attachment": "screen-0-2064x2752-S06 bundled announcement hero_0_F32B1C02-D285-4885-827B-8EF4D6C7383D.png",
+    "source_commit": "8dca54b1a",
+    "source": "xcresult XCTest attachment"
+  },
+  {
+    "path": "ipad/S06-full-step2.png",
+    "title": "S06 두 번째 이미지 전체 화면",
+    "test": "WhatsNewVisualAuditTests/testBundledAnnouncementArtworkOpensEveryStep()",
+    "device_name": "iPad Pro 13-inch (M5)-wt-DUNE-71ca-55221136ea58",
+    "udid": "8067303A-D9FF-4F8D-A399-CB28D5F6691F",
+    "timestamp": 1797577861.557,
+    "dimensions": [
+      2064,
+      2752
+    ],
+    "sha256": "c1deb1f48735e20dd3b007d7cc3828af0791583fb196f03d2f667ca49af7d8b5",
+    "attachment": "screen-0-2064x2752-S06 full resolution step-2_0_F8518418-1D9A-42AA-9841-3B070E6FC2B2.png",
+    "source_commit": "8dca54b1a",
+    "source": "xcresult XCTest attachment"
+  }
+]
