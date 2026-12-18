@@ -35,6 +35,24 @@ enum PRShareService {
         )
     }
 
+    /// Social poster rerenders the immutable record with an explicit date choice.
+    static func renderPoster(data: PRShareData, accentColor: Color,
+                             format: HeroShareFormat, theme: AppTheme,
+                             scheme: ColorScheme, showsDate: Bool) -> UIImage? {
+        let card = PRShareCard(data: data, accentColor: accentColor, showsDate: showsDate,
+                               socialStyle: .init(theme: theme, scheme: scheme))
+            .frame(width: renderWidth)
+            .fixedSize(horizontal: false, vertical: true)
+        let measured = UIHostingController(rootView: card).sizeThatFits(
+            in: CGSize(width: renderWidth, height: CGFloat.greatestFiniteMagnitude))
+        guard measured.width > 0, measured.height > 0 else { return nil }
+        let renderer = ImageRenderer(content: card.frame(width: renderWidth, height: measured.height))
+        renderer.proposedSize = .init(width: renderWidth, height: measured.height)
+        renderer.scale = 3
+        guard let image = renderer.uiImage else { return nil }
+        return SpecializedSharePoster.render(card: image, format: format, theme: theme, scheme: scheme)
+    }
+
     /// Build PRShareData from an ActivityPersonalRecord.
     static func buildShareData(from record: ActivityPersonalRecord) -> PRShareData {
         PRShareData(

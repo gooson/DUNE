@@ -8,7 +8,8 @@ enum CardioEditionMap {
     static func snapshot(
         location: WorkoutLocationPayload,
         layout: CardioShareLayout,
-        theme: AppTheme
+        theme: AppTheme,
+        scheme: ColorScheme? = nil
     ) async throws -> UIImage? {
         guard let first = location.route.first else { return nil }
         // One sample per output pixel along the long axis. Preserve breaks across skipped points.
@@ -20,30 +21,35 @@ enum CardioEditionMap {
         let configuration = MKStandardMapConfiguration(elevationStyle: .flat, emphasisStyle: .muted)
         configuration.pointOfInterestFilter = .excludingAll
         options.preferredConfiguration = configuration
-        options.traitCollection = UITraitCollection(userInterfaceStyle: layout == .poster ? .dark : .light)
+        options.traitCollection = UITraitCollection(userInterfaceStyle: (scheme ?? (layout == .poster ? .dark : .light)) == .dark ? .dark : .light)
         options.region = CardioAtlasRouteGeometry.region(
             for: segments,
             fallback: CLLocationCoordinate2D(latitude: first.latitude, longitude: first.longitude)
         )
         let tile = try await MKMapSnapshotter(options: options).start()
         try Task.checkCancellation()
-        return render(tile, segments: segments, layout: layout, theme: theme)
+        return render(tile, segments: segments, layout: layout, theme: theme, scheme: scheme)
     }
 
     private static func render(
         _ tile: MKMapSnapshotter.Snapshot,
         segments: [[CLLocationCoordinate2D]],
         layout: CardioShareLayout,
-        theme: AppTheme
+        theme: AppTheme,
+        scheme: ColorScheme?
     ) -> UIImage {
         let size = tile.image.size
-        let isPoster = layout == .poster
+        let isPoster = scheme.map { $0 == .dark } ?? (layout == .poster)
         let isContour = theme == .contourAtlas
         let prefix = isContour ? "ShareContour" : "ShareDune"
         let mode = isPoster ? "Poster" : "Record"
-        let paper = UIColor(named: prefix + mode + "Background") ?? .systemBackground
-        let route = UIColor(named: prefix + mode + "Route") ?? .systemGreen
-        let casing = UIColor(named: prefix + mode + "RouteCasing") ?? .white
+        let edition = ArtistThemeEdition.forTheme(theme)
+        let palette = scheme.flatMap { scheme in
+            edition.map { (paper: UIColor($0.ground(for: scheme)), route: UIColor($0.accent(for: scheme)), casing: UIColor($0.ink(for: scheme))) }
+        }
+        let paper = palette?.paper ?? UIColor(named: prefix + mode + "Background") ?? .systemBackground
+        let route = palette?.route ?? UIColor(named: prefix + mode + "Route") ?? .systemGreen
+        let casing = palette?.casing ?? UIColor(named: prefix + mode + "RouteCasing") ?? .white
         let format = UIGraphicsImageRendererFormat()
         format.scale = 1
         format.opaque = true
@@ -53,7 +59,7 @@ enum CardioEditionMap {
             graphics.fill(CGRect(origin: .zero, size: size))
             let bounds = CGRect(origin: .zero, size: size)
             // Keep luminance detail from the road network but use the edition's pigments.
-            if let art = ArtistThemeEdition.forTheme(theme)?.artwork(for: .today,
+            if let art = edition?.artwork(for: scheme == nil ? .today : .train,
                             scheme: isPoster ? .dark : .light).poster {
                 let rect = aspectFillRect(image: art.size, canvas: size)
                 art.draw(in: rect, blendMode: .normal, alpha: isPoster ? 0.60 : 0.85)

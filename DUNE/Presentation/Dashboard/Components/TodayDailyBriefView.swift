@@ -87,6 +87,9 @@ struct TodayDailyBriefView: View {
                     }
 
                     TodayPlannedWorkoutLink(day: day, showsEmptyPlan: insight?.hasReading == true)
+                    if let insight, let share = HeroShareSnapshot.todayInsight(insight) {
+                        HeroShareFooter(snapshot: share, tint: style.ink)
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .foregroundStyle(style.ink)

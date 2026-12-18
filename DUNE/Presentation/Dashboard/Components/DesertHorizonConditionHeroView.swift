@@ -33,7 +33,6 @@ struct DesertHorizonConditionHeroView: View {
                 .buttonStyle(CardNavigationButtonStyle())
                 .accessibilityIdentifier("dashboard-hero-condition")
                 .accessibilityHint("View Details")
-                HeroShareButton(snapshot: HeroShareSnapshot.condition(score, recent: recentScores), tint: ink)
             }
             NavigationLink(value: score) {
                 VStack(alignment: .leading, spacing: 12) {
@@ -49,6 +48,7 @@ struct DesertHorizonConditionHeroView: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(CardNavigationButtonStyle())
+            HeroShareFooter(snapshot: HeroShareSnapshot.condition(score, recent: recentScores), tint: ink)
         }
         .padding(16)
         .background {

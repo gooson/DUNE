@@ -346,10 +346,26 @@ struct DashboardView: View {
         return !viewModel.sortedMetrics.isEmpty
     }
 
+    private var showsEnergyOnEmptyDashboardForUITest: Bool {
+        #if DEBUG
+        let arguments = ProcessInfo.processInfo.arguments
+        guard arguments.contains("--uitesting"), !arguments.contains("--ui-today-insight-empty-dashboard") else {
+            return false
+        }
+        return arguments.contains("--ui-today-energy-fixture")
+            || arguments.contains("--ui-today-energy-calculated")
+            || arguments.contains("--ui-today-energy-missing-sleep")
+            || arguments.contains("--ui-today-energy-local-incomplete")
+        #else
+        return false
+        #endif
+    }
+
     private func timelineEntry(on day: Date, includesBriefing: Bool = false, showsEmptyDashboardState: Bool = false) -> some View {
         TodayTimelineEntry(day: day, canReadHealth: canLoadHealthKitData, revision: timelineRevision, templates: templates,
                            sharedHealthService: sharedHealthDataService,
-                           includesInsight: includesBriefing, showsEnergy: !showsEmptyDashboardState) { workouts, activityPartial, activityLoading in
+                           includesInsight: includesBriefing,
+                           showsEnergy: !showsEmptyDashboardState || showsEnergyOnEmptyDashboardForUITest) { workouts, activityPartial, activityLoading in
             if includesBriefing {
                 todayDailyBrief(workouts: workouts, activityPartial: activityPartial, activityLoading: activityLoading)
             }
@@ -516,6 +532,7 @@ struct DashboardView: View {
             sleepDeficit: viewModel.sleepDeficitAnalysis,
             sleepInsights: viewModel.sleepInsightCards,
             sleepMetric: viewModel.sortedMetrics.first(where: { $0.category == .sleep }),
+            day: todayBriefDate,
             onDismissInsight: { id in
                 withAnimation(DS.Animation.standard) {
                     viewModel.dismissInsightCard(id: id)

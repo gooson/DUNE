@@ -1,51 +1,129 @@
 import SwiftUI
 
-/// Identifiable wrapper for UIImage to use with `.sheet(item:)`.
-struct ShareableImage: Identifiable {
-    let id = UUID()
-    let image: UIImage
+/// Frozen share input; every option change rerenders the source record.
+enum SpecializedShareSource {
+    case workout(WorkoutShareData, WeightUnit)
+    case personalRecord(PRShareData, Color)
+
+    @MainActor
+    func render(format: HeroShareFormat, theme: AppTheme, scheme: ColorScheme,
+                showsDate: Bool) -> UIImage? {
+        switch self {
+        case let .workout(data, unit):
+            WorkoutShareService.renderPoster(data: data, weightUnit: unit, format: format,
+                                             theme: theme, scheme: scheme, showsDate: showsDate)
+        case let .personalRecord(data, color):
+            PRShareService.renderPoster(data: data, accentColor: color, format: format,
+                                        theme: theme, scheme: scheme, showsDate: showsDate)
+        }
+    }
 }
 
-/// Reusable sheet for sharing a rendered workout image.
 struct ShareImageSheet: View {
-    let image: UIImage
+    let source: SpecializedShareSource
     let title: String
 
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.appTheme) private var appTheme
+    @Environment(\.colorScheme) private var colorScheme
+    @State private var format: HeroShareFormat = .feed
+    @State private var theme: AppTheme = .desertWarm
+    @State private var appearance: ColorScheme = .light
+    @State private var showsDate = false
+    private struct Result {
+        let request: String
+        let image: UIImage?
+    }
+    @State private var result: Result?
+    @State private var retry = 0
+
+    init(source: SpecializedShareSource, title: String) {
+        self.source = source
+        self.title = title
+    }
+
+    private var selectionKey: String {
+        "\(format.rawValue)|\(theme)|\(appearance)|\(showsDate)|\(retry)"
+    }
+
     var body: some View {
+        let request = selectionKey
         NavigationStack {
-            VStack(spacing: DS.Spacing.lg) {
-                Spacer()
-
-                Image(uiImage: image)
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .frame(maxHeight: 300)
-                    .clipShape(RoundedRectangle(cornerRadius: DS.Radius.md))
-                    .shadow(color: .black.opacity(0.2), radius: 8, y: 4)
-
-                Spacer()
-
-                ShareLink(
-                    item: Image(uiImage: image),
-                    preview: SharePreview(title, image: Image(uiImage: image))
-                ) {
-                    Label("Share", systemImage: "square.and.arrow.up")
-                        .font(.body.weight(.semibold))
-                        .fixedSize(horizontal: false, vertical: true)
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, DS.Spacing.md)
-                        .background(DS.Color.activity, in: RoundedRectangle(cornerRadius: DS.Radius.sm))
+            ScrollView {
+                VStack(spacing: DS.Spacing.lg) {
+                    if let result, result.request == request, let rendered = result.image {
+                        SharePosterImage(image: rendered, title: title)
+                            .frame(maxHeight: 380)
+                            .accessibilityIdentifier("share-image-preview")
+                    } else if let result, result.request == request {
+                        ContentUnavailableView("Image unavailable", systemImage: "photo")
+                        Button("Try again") { retry += 1 }
+                            .accessibilityIdentifier("share-image-retry")
+                    } else {
+                        ProgressView("Preparing image")
+                            .frame(height: 300)
+                    }
+                    Picker("Format", selection: $format) {
+                        Text("Feed 4:5").tag(HeroShareFormat.feed)
+                        Text("Story 9:16").tag(HeroShareFormat.story)
+                    }
+                    .pickerStyle(.segmented)
+                    .accessibilityIdentifier("share-image-format")
+                    LabeledContent("Theme") {
+                        Picker("Theme", selection: $theme) {
+                            ForEach(AppTheme.allCases, id: \.self) { choice in
+                                Text(choice.displayNameResource).tag(choice)
+                            }
+                        }
+                        .labelsHidden()
+                        .accessibilityIdentifier("share-image-theme")
+                    }
+                    Picker("Appearance", selection: $appearance) {
+                        Text("Light appearance").tag(ColorScheme.light)
+                        Text("Dark appearance").tag(ColorScheme.dark)
+                    }
+                    .pickerStyle(.segmented)
+                    .accessibilityIdentifier("share-image-appearance")
+                    Toggle("Show date", isOn: $showsDate)
+                        .accessibilityIdentifier("share-image-date")
+                    if let result, result.request == request, let rendered = result.image {
+                        ShareLink(item: EditionPNG(image: rendered),
+                                  preview: SharePreview(title, image: Image(uiImage: rendered))) {
+                            Label("Share Image", systemImage: "square.and.arrow.up")
+                                .frame(maxWidth: .infinity, minHeight: 44)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(theme.accentColor)
+                        .accessibilityIdentifier("share-image-send")
+                    }
                 }
-                .padding(.horizontal, DS.Spacing.lg)
-                .padding(.bottom, DS.Spacing.lg)
+                .frame(maxWidth: 460)
+                .padding(DS.Spacing.lg)
+                .frame(maxWidth: .infinity)
             }
-            .frame(maxWidth: 600)
-            .frame(maxWidth: .infinity)
             .accessibilityIdentifier("share-image-sheet")
-            .englishNavigationTitle("Share Workout")
+            .navigationTitle(Text(verbatim: title))
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Close") { dismiss() }
+                        .accessibilityIdentifier("share-image-close")
+                }
+            }
             .background { SheetWaveBackground() }
+            .task(id: request) {
+                result = nil
+                await Task.yield()
+                guard !Task.isCancelled, selectionKey == request else { return }
+                let image = source.render(format: format, theme: theme,
+                                          scheme: appearance, showsDate: showsDate)
+                guard !Task.isCancelled, selectionKey == request else { return }
+                result = Result(request: request, image: image)
+            }
+            .onAppear {
+                theme = appTheme
+                appearance = colorScheme
+            }
         }
     }
 }

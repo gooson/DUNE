@@ -33,9 +33,6 @@ struct LifeHabitHeroView: View {
                 Text("Today")
                     .font(.subheadline)
                     .foregroundStyle(muted)
-                if let snapshot = HeroShareSnapshot.habits(completed: completed, total: total, day: day) {
-                    HeroShareButton(snapshot: snapshot, tint: ink)
-                }
             }
 
             if total == 0 {
@@ -61,6 +58,9 @@ struct LifeHabitHeroView: View {
                     progressDetails
                     Spacer(minLength: 0)
                 }
+            }
+            if let snapshot = HeroShareSnapshot.habits(completed: completed, total: total, day: day) {
+                HeroShareFooter(snapshot: snapshot, tint: ink)
             }
         }
         .padding(.bottom, theme == .oceanCool && edition == nil ? 36 : 0)

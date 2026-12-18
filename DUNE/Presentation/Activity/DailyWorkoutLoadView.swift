@@ -13,19 +13,25 @@ struct DailyWorkoutLoadCard: View {
     private var palette: ScoreHeroPalette { .init(theme: theme, colorScheme: colorScheme) }
 
     var body: some View {
-        if snapshot != nil {
-            NavigationLink(value: ActivityDetailDestination.workoutLoadDetail) {
-                summaryCard
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(CardNavigationButtonStyle())
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("activity-workout-load-card")
-            .accessibilityHint("View Details")
-        } else {
-            summaryCard
+        VStack(alignment: .trailing, spacing: 0) {
+            if snapshot != nil {
+                NavigationLink(value: ActivityDetailDestination.workoutLoadDetail) {
+                    summaryCard.contentShape(Rectangle())
+                }
+                .buttonStyle(CardNavigationButtonStyle())
+                .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("activity-workout-load-card")
+                .accessibilityHint("View Details")
+            } else {
+                summaryCard.accessibilityIdentifier("activity-workout-load-card")
+            }
+            if let snapshot, let share = HeroShareSnapshot.workoutLoad(snapshot, day: .now) {
+                HeroShareFooter(snapshot: share, tint: palette.ink)
+                    .padding(.horizontal, DS.Spacing.lg)
+                    .padding(.bottom, DS.Spacing.sm)
+            }
         }
+        .background { cardSurface }
     }
 
     private var summaryCard: some View {
@@ -85,7 +91,6 @@ struct DailyWorkoutLoadCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(DS.Spacing.lg)
         .foregroundStyle(palette.ink)
-        .background { cardSurface }
     }
 
     private var score: some View {
@@ -532,22 +537,22 @@ struct DailyWorkoutLoadContributionsView: View {
     }
 }
 
-private enum WorkoutLoadDisplay {
+enum WorkoutLoadDisplay {
     static func points(_ value: Double?) -> String {
         guard let value else { return "—" }
         if value > 0, value < 0.05 { return "<\(0.1.formattedWithSeparator(fractionDigits: 1))" }
         return value.formattedWithSeparator(fractionDigits: value.rounded() == value ? 0 : 1)
     }
 
-    static func range(_ range: ClosedRange<Double>) -> String {
+    fileprivate static func range(_ range: ClosedRange<Double>) -> String {
         "\(points(range.lowerBound))–\(points(range.upperBound))"
     }
 
-    static func duration(_ seconds: TimeInterval) -> String {
+    fileprivate static func duration(_ seconds: TimeInterval) -> String {
         Duration.seconds(seconds).formatted(.units(allowed: [.hours, .minutes, .seconds], width: .abbreviated, maximumUnitCount: 2))
     }
 
-    static func status(_ snapshot: WorkoutLoad.Snapshot?) -> LocalizedStringKey {
+    fileprivate static func status(_ snapshot: WorkoutLoad.Snapshot?) -> LocalizedStringKey {
         guard let snapshot else { return "Loading workout records…" }
         switch snapshot.total {
         case .complete(let value):
@@ -567,7 +572,7 @@ private enum WorkoutLoadDisplay {
         }
     }
 
-    static func summaryStatus(_ snapshot: WorkoutLoad.Snapshot?) -> LocalizedStringKey {
+    fileprivate static func summaryStatus(_ snapshot: WorkoutLoad.Snapshot?) -> LocalizedStringKey {
         guard let snapshot, snapshot.visibility == .observed,
               case .complete(let value) = snapshot.total, let range = snapshot.range else {
             return status(snapshot)
@@ -581,7 +586,7 @@ private enum WorkoutLoadDisplay {
         return status(snapshot)
     }
 
-    static func coverage(_ visibility: WorkoutLoad.Visibility) -> LocalizedStringKey? {
+    fileprivate static func coverage(_ visibility: WorkoutLoad.Visibility) -> LocalizedStringKey? {
         switch visibility {
         case .observed: nil
         case .failed: "Couldn't load workout records"
@@ -590,7 +595,7 @@ private enum WorkoutLoadDisplay {
         }
     }
 
-    static func source(_ source: WorkoutLoad.Source) -> LocalizedStringKey {
+    fileprivate static func source(_ source: WorkoutLoad.Source) -> LocalizedStringKey {
         switch source {
         case .recordedZones: "Recorded heart rate zones"
         case .averageHeartRate: "Estimated from average heart rate"
@@ -598,5 +603,54 @@ private enum WorkoutLoadDisplay {
         case .missingIntensity: "Excluded · no heart rate or effort"
         case .missingDuration: "Excluded · no workout time"
         }
+    }
+}
+
+// Share observed totals and explicitly identified partial contributions.
+extension HeroShareSnapshot {
+    static func workoutLoad(_ snapshot: DailyWorkoutLoadService.Snapshot, day: Date) -> Self? {
+        guard let total = snapshot.total.value, total.isFinite,
+              total >= 0, total.rounded() < Double(Int.max) else { return nil }
+        let status: String
+        switch snapshot.total {
+        case .partial:
+            status = String(localized: "Some workout load is missing")
+        case .noWorkouts:
+            guard snapshot.visibility == .observed else { return nil }
+            status = String(localized: "No workouts recorded today")
+        case .complete:
+            guard snapshot.visibility == .observed else { return nil }
+            if let range = snapshot.range {
+                if total < range.lowerBound { status = String(localized: "Below the suggested range") }
+                else if total > range.upperBound { status = String(localized: "Above the suggested range") }
+                else { status = String(localized: "In the suggested range") }
+            } else {
+                status = String(localized: "Estimated workout load")
+            }
+        case .missingIntensity, .unobserved:
+            return nil
+        }
+        let evidence: Evidence
+        if let range = snapshot.range, range.lowerBound.isFinite, range.upperBound.isFinite,
+           range.lowerBound >= 0 {
+            evidence = .range(lower: range.lowerBound, upper: range.upperBound,
+                              maximum: max(total, range.upperBound, 1), value: total)
+        } else {
+            evidence = .none
+        }
+        let coverage: String?
+        switch snapshot.visibility {
+        case .observed: coverage = nil
+        case .failed: coverage = String(localized: "Couldn't load workout records")
+        case .unavailable: coverage = String(localized: "Apple Health workouts are unavailable")
+        case .unconfirmed: coverage = String(localized: "Apple Health workout access is unconfirmed")
+        }
+        return Self(metric: .workoutLoad, value: Int(total.rounded()), total: nil,
+                    date: day, evidence: evidence,
+                    displayValue: WorkoutLoadDisplay.points(total),
+                    unit: String(localized: "Load points"),
+                    status: status,
+                    footerNote: coverage,
+                    isPartial: { if case .partial = snapshot.total { return true }; return false }())
     }
 }

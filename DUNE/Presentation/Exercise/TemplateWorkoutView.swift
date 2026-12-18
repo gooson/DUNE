@@ -16,7 +16,7 @@ struct TemplateWorkoutView: View {
     @State private var elapsedSeconds: TimeInterval = 0
     @State private var sessionTimerTask: Task<Void, Never>?
     @State private var showingCompletionSheet = false
-    @State private var shareImage: UIImage?
+    @State private var shareData: WorkoutShareData?
     @State private var savedRecords: [ExerciseRecord] = []
     @State private var effortSuggestion: EffortSuggestion?
     @State private var saveCount = 0
@@ -123,7 +123,8 @@ struct TemplateWorkoutView: View {
         }
         .sheet(isPresented: $showingCompletionSheet, onDismiss: { dismiss() }) {
             WorkoutCompletionSheet(
-                shareImage: shareImage,
+                shareData: shareData,
+                weightUnit: weightUnit,
                 exerciseName: config.templateName,
                 setCount: viewModel.totalCompletedSets,
                 effortSuggestion: effortSuggestion,
@@ -553,7 +554,7 @@ struct TemplateWorkoutView: View {
                 completedSets: allSets
             )
             let data = WorkoutShareService.buildShareData(from: input)
-            shareImage = WorkoutShareService.renderShareImage(data: data, weightUnit: weightUnit)
+            shareData = data
         }
 
         // Auto-compute session effort from per-set RPE

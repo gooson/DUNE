@@ -1,0 +1,1951 @@
+{
+  "fixture": "synthetic",
+  "devices": [
+    {
+      "device": "iphone",
+      "name": "iPhone 18 Pro",
+      "captures": [
+        {
+          "screen": "W28",
+          "label": "유산소 아틀라스 · 미리보기",
+          "file": "iphone/cardio-atlas-preview.png",
+          "source_revision": "b24a1986f15f6004ff4c0f1d5168a805a1b27286",
+          "test": "HeroShareUITests/testCardioAtlasSharePreview()",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "4ee865a9fadb85db0e17eb8c6fce17401807d186bcd8fcc6891741ee63e92582",
+          "language": "en-US"
+        },
+        {
+          "screen": "W28",
+          "label": "유산소 아틀라스 · 진입",
+          "file": "iphone/cardio-atlas-root.png",
+          "source_revision": "b24a1986f15f6004ff4c0f1d5168a805a1b27286",
+          "test": "HeroShareUITests/testCardioAtlasSharePreview()",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "5d3a4c5b1a3e9f29baa836a78c3a3902745543155341179fb047bf3005b0ef94",
+          "language": "en-US"
+        },
+        {
+          "screen": "S09",
+          "label": "시스템 공유 창",
+          "file": "iphone/system-sheet.png",
+          "source_revision": "b24a1986f15f6004ff4c0f1d5168a805a1b27286",
+          "test": "HeroShareUITests/testEnergyShareOpensSystemSheetAndCancels()",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "3c187d28e7f1489737305a23795bff81072d83e16ebd46f87cb756da0ae4294a",
+          "language": "en-US"
+        },
+        {
+          "screen": "S09",
+          "label": "에너지 · 과거 날짜 표시",
+          "file": "iphone/energy-past-date.png",
+          "source_revision": "b24a1986f15f6004ff4c0f1d5168a805a1b27286",
+          "test": "HeroShareUITests/testPastEnergySharesSelectedDate()",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "ffb7d31ab9ea829f222b88c6ec236462de3854e9e58864fec46f7a160b1998c2",
+          "language": "en-US"
+        },
+        {
+          "screen": "T21",
+          "label": "지난 날짜 · 진입",
+          "file": "iphone/today-history-root.png",
+          "source_revision": "b24a1986f15f6004ff4c0f1d5168a805a1b27286",
+          "test": "HeroShareUITests/testPastEnergySharesSelectedDate()",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "d41b6a9f3866188ee6b8b5607220f7eb138b291cab2e9d2ee35ddad2d31e0477",
+          "language": "en-US"
+        },
+        {
+          "screen": "W26",
+          "label": "운동 기록 · 미리보기",
+          "file": "iphone/workout-history-preview.png",
+          "source_revision": "b24a1986f15f6004ff4c0f1d5168a805a1b27286",
+          "test": "HeroShareUITests/testPersonalRecordAndWorkoutImageSharePreviews()",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "41883f32f73d5901a66b5be4d5918e1b33ff5f380d23a5faa37cb17e4d23f495",
+          "language": "en-US"
+        },
+        {
+          "screen": "W26",
+          "label": "운동 기록 · 진입",
+          "file": "iphone/workout-history-root.png",
+          "source_revision": "b24a1986f15f6004ff4c0f1d5168a805a1b27286",
+          "test": "HeroShareUITests/testPersonalRecordAndWorkoutImageSharePreviews()",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "0c301a4d12ed9b8b6b50222acb1ddd4eddaca1677bc0f136a53f125b1a2114f8",
+          "language": "en-US"
+        },
+        {
+          "screen": "A10",
+          "label": "개인 기록 · 미리보기",
+          "file": "iphone/personal-record-preview.png",
+          "source_revision": "b24a1986f15f6004ff4c0f1d5168a805a1b27286",
+          "test": "HeroShareUITests/testPersonalRecordAndWorkoutImageSharePreviews()",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "c0f2e6de9195860fad40dca8ed459a73ae790cfdc402354048f2cf14e496bc0d",
+          "language": "en-US"
+        },
+        {
+          "screen": "A10",
+          "label": "개인 기록 · 진입",
+          "file": "iphone/personal-record-root.png",
+          "source_revision": "b24a1986f15f6004ff4c0f1d5168a805a1b27286",
+          "test": "HeroShareUITests/testPersonalRecordAndWorkoutImageSharePreviews()",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "b35afefec28adc6cfcbf063ef092dc97b6258de5acabc869057fc3dc4f161cff",
+          "language": "en-US"
+        },
+        {
+          "screen": "S09",
+          "label": "에너지 · 추정 실계산",
+          "file": "iphone/energy-calculated-preview.png",
+          "source_revision": "56b1da07ed76ebeea952dd1de11fc88168f43b9f",
+          "test": "HeroShareUITests/testCalculatedEnergyPosterMatchesToday()",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "d01343acd4de3438ced2de6180437b9a2fe6eed604ea54dafdd7538c53be45cd",
+          "language": "en-US"
+        },
+        {
+          "screen": "T03",
+          "label": "에너지 실계산 · 진입",
+          "file": "iphone/today-calculated-root.png",
+          "source_revision": "56b1da07ed76ebeea952dd1de11fc88168f43b9f",
+          "test": "HeroShareUITests/testCalculatedEnergyPosterMatchesToday()",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "9945a5ea6f0d643c1a56a797f26eeee83053ff6e618473d182611da1cf188736",
+          "language": "en-US"
+        },
+        {
+          "screen": "T03",
+          "label": "에너지 데이터 없음",
+          "file": "iphone/today-energy-unavailable.png",
+          "source_revision": "56b1da07ed76ebeea952dd1de11fc88168f43b9f",
+          "test": "HeroShareUITests/testMissingEnergyHasNoShareEntry()",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "b608d19d83b98f9674b6d00ec4592cc73160a5879d10494d7faafd5c4a9bf7ad",
+          "language": "en-US"
+        },
+        {
+          "screen": "S09",
+          "label": "오늘의 습관 · 미리보기",
+          "file": "iphone/habits-preview.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "language": "en-US",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "15a317b3b1bcca41fc93292d6eb5580b4d709e87d8071d7edf5d80b8690942da"
+        },
+        {
+          "screen": "L01",
+          "label": "오늘의 습관 · 진입",
+          "file": "iphone/life-root.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "language": "en-US",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "9cf7857c5502ab344b839a5284adabc4adb8d83cdacade04f2b5b38bf791d19d"
+        },
+        {
+          "screen": "S09",
+          "label": "웰니스 · 미리보기",
+          "file": "iphone/wellness-preview.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "language": "en-US",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "9d5f859967295c1781124351d4260510a914c501eba56989ca6a0f33803b80b5"
+        },
+        {
+          "screen": "H01",
+          "label": "웰니스 · 진입",
+          "file": "iphone/wellness-root.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "language": "en-US",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "24048b6bb9c8c23f309d7c0e3cf316e50968482169acf7ba2240dd650ef30ad4"
+        },
+        {
+          "screen": "S09",
+          "label": "레디니스 · 미리보기",
+          "file": "iphone/readiness-preview.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "language": "en-US",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "f027b2dbf292c48a9feb6275a8c1bdddf647ada31269cd6483375e56555222f6"
+        },
+        {
+          "screen": "A01",
+          "label": "레디니스 · 진입",
+          "file": "iphone/activity-root.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "language": "en-US",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "b7ee510c55802cec1fb44eae2d8e8d3e5d2825871880bf3843c5f4637315f20f"
+        },
+        {
+          "screen": "S09",
+          "label": "컨디션 · 미리보기",
+          "file": "iphone/condition-preview.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "language": "en-US",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "1c62549345f79586af06bf458e19a215d20173ff73339f2ad79ffe31a3a4f1de"
+        },
+        {
+          "screen": "T03",
+          "label": "컨디션 · 진입",
+          "file": "iphone/today-condition-root.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "language": "en-US",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "835a9285366bbb6383587b0545f094d16dc988b62c9c56c4bb508722fab5c3d6"
+        },
+        {
+          "screen": "S09",
+          "label": "에너지 · Ocean Cool 어두운 스토리, 날짜 표시",
+          "file": "iphone/energy-story-ocean-dark-date.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "language": "en-US",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "5862161116375cd7eae4f6cc60b1d80dd6af8d69a62166c857c21124c4cff54d"
+        },
+        {
+          "screen": "S09",
+          "label": "에너지 잔량 · 미리보기",
+          "file": "iphone/energy-preview.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "language": "en-US",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "5c0784c373992a21d84e2f7c97ca6b6d8160418e43088ea718e21ce77b492d16"
+        },
+        {
+          "screen": "T03",
+          "label": "에너지 잔량 · 진입",
+          "file": "iphone/today-energy-root.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "language": "en-US",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "6ed411912336fb7107294296fef41fd12cd7137d9cd0c793d8c8dad96e1ef136"
+        },
+        {
+          "screen": "S09",
+          "label": "회복과 수면 · 미리보기",
+          "file": "iphone/recovery-preview.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews()",
+          "language": "en-US",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "6b49a0a855de34c4108aef8001d1eec7182d5dae79b9b9a29bd9ec3fa1f8031b"
+        },
+        {
+          "screen": "T03",
+          "label": "회복과 수면 · 진입",
+          "file": "iphone/today-recovery-root.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews()",
+          "language": "en-US",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "caecaf8d9491400867d812a541870d4dd4643f8dc25a52485a30715297d0b772"
+        },
+        {
+          "screen": "S09",
+          "label": "하루 타임라인 · 시각 표시",
+          "file": "iphone/timeline-times-on.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews()",
+          "language": "en-US",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "756d4ebf5b1ee5c95d9a1f4a2f32e6155b264409eab325e28f68dbbbee15c8fa"
+        },
+        {
+          "screen": "S09",
+          "label": "하루 타임라인 · 시각 숨김",
+          "file": "iphone/timeline-times-off.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews()",
+          "language": "en-US",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "66076ded4a3cfa4335c7093816fb77db1c36cc4ba0840363bc0be06f9052aa1c"
+        },
+        {
+          "screen": "S09",
+          "label": "하루 타임라인 · 미리보기",
+          "file": "iphone/timeline-preview.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews()",
+          "language": "en-US",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "66076ded4a3cfa4335c7093816fb77db1c36cc4ba0840363bc0be06f9052aa1c"
+        },
+        {
+          "screen": "T03",
+          "label": "하루 타임라인 · 진입",
+          "file": "iphone/today-timeline-root.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews()",
+          "language": "en-US",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "76a49a37b285e241a46f08dcc4ff74405e1bb5f912b77a8d512a21c4f02fc1a6"
+        },
+        {
+          "screen": "S09",
+          "label": "오늘의 인사이트 · 미리보기",
+          "file": "iphone/insight-preview.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews()",
+          "language": "en-US",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "8601c7f80d80ad6c351edea4e35976facf07c159d3423a862368a2f042775078"
+        },
+        {
+          "screen": "T03",
+          "label": "오늘의 인사이트 · 진입",
+          "file": "iphone/today-insight-root.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews()",
+          "language": "en-US",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "655ad5adf6f7a80313bee1053eaff440c608364c4141321d52b2164d02d5fe9d"
+        },
+        {
+          "screen": "S09",
+          "label": "신체 나이 · 미리보기",
+          "file": "iphone/bodyAge-preview.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testTonightSleepAndBodyAgeSharePreviews()",
+          "language": "en-US",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "7830e16e9b1e78edaa749d55b4964a182375d6f4010c6b89540fe95778b5106c"
+        },
+        {
+          "screen": "H01",
+          "label": "신체 나이 · 진입",
+          "file": "iphone/wellness-body-age-root.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testTonightSleepAndBodyAgeSharePreviews()",
+          "language": "en-US",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "86f7a9e9be00daf088c6cbe43a2efbd2425b49777a373420d4aa18f3a8c2015c"
+        },
+        {
+          "screen": "S09",
+          "label": "오늘 밤 수면 · 미리보기",
+          "file": "iphone/tonightSleep-preview.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testTonightSleepAndBodyAgeSharePreviews()",
+          "language": "en-US",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "ad223a80473ec0eab23b06d72786c449de8456c9305e60b225c8db1563811bb4"
+        },
+        {
+          "screen": "H01",
+          "label": "오늘 밤 수면 · 진입",
+          "file": "iphone/wellness-tonight-sleep-root.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testTonightSleepAndBodyAgeSharePreviews()",
+          "language": "en-US",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "2129f25baf4c53bc8f30696c387ab43bd5df8147dbe36e9df67df56190f02d6c"
+        },
+        {
+          "screen": "S09",
+          "label": "오늘 운동량 · 미리보기",
+          "file": "iphone/workoutLoad-preview.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testWorkoutLoadSharePreviewAndIndependentDetail()",
+          "language": "en-US",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "cf17716dbbf56d7ec8eede6752026bd3aa1189c8f56107d157b4d81fdd7d40d1"
+        },
+        {
+          "screen": "A01",
+          "label": "오늘 운동량 · 진입",
+          "file": "iphone/activity-workout-load-root.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testWorkoutLoadSharePreviewAndIndependentDetail()",
+          "language": "en-US",
+          "size": [
+            1206,
+            2622
+          ],
+          "sha256": "78b28ea8386a0fcc28e5584b9c014a3c05f418656f7b4528d4abd64202206afe"
+        }
+      ]
+    },
+    {
+      "device": "ipad",
+      "name": "iPad Pro 13-inch (M5)",
+      "captures": [
+        {
+          "screen": "W28",
+          "label": "운동 이미지 · W28P-record-heart-private",
+          "file": "ipad/W28P-record-heart-private.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "CardioEditionUITests/testImportedWorkoutEditionGallery()",
+          "language": "ko-KR",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "8530e81413bbdc64b15bb6e434043d2ac8d90bb1a177b0890bc24177c2daef99"
+        },
+        {
+          "screen": "W28",
+          "label": "운동 이미지 · W28S-record-heart-private",
+          "file": "ipad/W28S-record-heart-private.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "CardioEditionUITests/testImportedWorkoutEditionGallery()",
+          "language": "ko-KR",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "22644c634dda84cf70dd6201d707172bd9eb4efebbb480adeeb4c9543d87e526"
+        },
+        {
+          "screen": "W28",
+          "label": "운동 이미지 · W28P-poster-location",
+          "file": "ipad/W28P-poster-location.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "CardioEditionUITests/testImportedWorkoutEditionGallery()",
+          "language": "ko-KR",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "ea6c246601aa42cede5859bdbe652a0f832fcedb1887bd727e63fad5798c961b"
+        },
+        {
+          "screen": "W28",
+          "label": "운동 이미지 · W28S-poster-location",
+          "file": "ipad/W28S-poster-location.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "CardioEditionUITests/testImportedWorkoutEditionGallery()",
+          "language": "ko-KR",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "23deaefe33607b9e38126c72cd7ff28416e69451372776c79ddea3e60b968ac5"
+        },
+        {
+          "screen": "W28",
+          "label": "운동 이미지 · W28P",
+          "file": "ipad/W28P.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "CardioEditionUITests/testImportedWorkoutEditionGallery()",
+          "language": "ko-KR",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "d564f06d74f6d4522e18c8e0d6f7f412a4ba3c4462e57dc715b713af4ebbfc42"
+        },
+        {
+          "screen": "W28",
+          "label": "운동 이미지 · W28S",
+          "file": "ipad/W28S.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "CardioEditionUITests/testImportedWorkoutEditionGallery()",
+          "language": "ko-KR",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "3b4663566998646217eda0ec9d5f3ffa7077750a60c9fe5bc385b9099d1d56ae"
+        },
+        {
+          "screen": "W28",
+          "label": "운동 이미지 · W28",
+          "file": "ipad/W28.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "CardioEditionUITests/testImportedWorkoutEditionGallery()",
+          "language": "ko-KR",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "e19ba4c8120b34b99f8d4781f2e2b4b747b906f879d7c3eaf1916a1c1358ffd4"
+        },
+        {
+          "screen": "W27",
+          "label": "운동 이미지 · W27P-record-heart-private",
+          "file": "ipad/W27P-record-heart-private.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "CardioEditionUITests/testRecordedWorkoutEditionGallery()",
+          "language": "ko-KR",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "aac198b810b1ad8d1525fa80c8404c55bce27349567ab67bf93eeb7e2fb34ec5"
+        },
+        {
+          "screen": "W27",
+          "label": "운동 이미지 · W27S-record-heart-private",
+          "file": "ipad/W27S-record-heart-private.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "CardioEditionUITests/testRecordedWorkoutEditionGallery()",
+          "language": "ko-KR",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "8a7d7afc58a84235e83000f8ca2a69a0e5cf9e4663ad9a82df0092ffab8033e2"
+        },
+        {
+          "screen": "W27",
+          "label": "운동 이미지 · W27P-record-location",
+          "file": "ipad/W27P-record-location.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "CardioEditionUITests/testRecordedWorkoutEditionGallery()",
+          "language": "ko-KR",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "37db02fc7b1fabd06b173f79ec62bec1f3fd1178944dca440e64a49c18482a32"
+        },
+        {
+          "screen": "W27",
+          "label": "운동 이미지 · W27S-record-location",
+          "file": "ipad/W27S-record-location.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "CardioEditionUITests/testRecordedWorkoutEditionGallery()",
+          "language": "ko-KR",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "90a3df66124264db244cedb729a07f6c1ccc291a055073d7187b5b2893bb880f"
+        },
+        {
+          "screen": "W27",
+          "label": "운동 이미지 · W27P",
+          "file": "ipad/W27P.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "CardioEditionUITests/testRecordedWorkoutEditionGallery()",
+          "language": "ko-KR",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "aac198b810b1ad8d1525fa80c8404c55bce27349567ab67bf93eeb7e2fb34ec5"
+        },
+        {
+          "screen": "W27",
+          "label": "운동 이미지 · W27S",
+          "file": "ipad/W27S.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "CardioEditionUITests/testRecordedWorkoutEditionGallery()",
+          "language": "ko-KR",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "8a7d7afc58a84235e83000f8ca2a69a0e5cf9e4663ad9a82df0092ffab8033e2"
+        },
+        {
+          "screen": "W27",
+          "label": "운동 이미지 · W27",
+          "file": "ipad/W27.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "CardioEditionUITests/testRecordedWorkoutEditionGallery()",
+          "language": "ko-KR",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "94cd0242e72e7873a1beae92b0883e54bca6f1a6b52721d7a8a3d288acb72cce"
+        },
+        {
+          "screen": "S09",
+          "label": "오늘의 습관 · 미리보기",
+          "file": "ipad/habits-preview.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "dc252dea6b1a6a064cebb0cf33836eaa7a4537e594cb8c99f780ec27b6d7ef94"
+        },
+        {
+          "screen": "L01",
+          "label": "오늘의 습관 · 진입",
+          "file": "ipad/life-root.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "c6634e94d892fd76b8cbddd2b84189255601581f93cbf6baeb3196e976da8b54"
+        },
+        {
+          "screen": "S09",
+          "label": "웰니스 · 미리보기",
+          "file": "ipad/wellness-preview.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "78bb232faffe8da3c43d8f26eb38dd8b0223f9aac9caa2459038e69415bc29ab"
+        },
+        {
+          "screen": "H01",
+          "label": "웰니스 · 진입",
+          "file": "ipad/wellness-root.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "c70cab0dfa942a9b42d8e605018ef88006c7e86c0050e836c9bd76e1bb9e2d0c"
+        },
+        {
+          "screen": "S09",
+          "label": "레디니스 · 미리보기",
+          "file": "ipad/readiness-preview.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "1f69523639861ac09b655c3002aaf11a5515650880e099100920cb14c41674fb"
+        },
+        {
+          "screen": "A01",
+          "label": "레디니스 · 진입",
+          "file": "ipad/activity-root.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "84171cffc6e5ca7d98f7b4a8a6fe7c8b8afff0d1338291004a98e8c689dc1ca5"
+        },
+        {
+          "screen": "W28",
+          "label": "유산소 아틀라스 · 미리보기",
+          "file": "ipad/cardio-atlas-preview.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testCardioAtlasSharePreview()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "be19874cd138c7eeefb5cc66424e433e636c590507f147aae6cb090fab09d569"
+        },
+        {
+          "screen": "W28",
+          "label": "유산소 아틀라스 · 진입",
+          "file": "ipad/cardio-atlas-root.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testCardioAtlasSharePreview()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "1ac98e5e70855bcc39b11cc636086ff2e9be9b2dd856a173e0e4a163e7a0e7d7"
+        },
+        {
+          "screen": "W26",
+          "label": "운동 기록 · 미리보기",
+          "file": "ipad/workout-history-preview.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testPersonalRecordAndWorkoutImageSharePreviews()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "043bf4b870be9928ae1cada15c4b00f748c3fa2251720c5cc751f4c8989ea20a"
+        },
+        {
+          "screen": "W26",
+          "label": "운동 기록 · 진입",
+          "file": "ipad/workout-history-root.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testPersonalRecordAndWorkoutImageSharePreviews()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "71268135a97891bb203de5152bf8cf73c4c1d9523f596d72c0a0ad2d3fd62259"
+        },
+        {
+          "screen": "A10",
+          "label": "개인 기록 · 미리보기",
+          "file": "ipad/personal-record-preview.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testPersonalRecordAndWorkoutImageSharePreviews()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "8c3e8530838f983bd335b9f94f374c5a77a52cf0c91a80336136238a6af74480"
+        },
+        {
+          "screen": "A10",
+          "label": "개인 기록 · 진입",
+          "file": "ipad/personal-record-root.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testPersonalRecordAndWorkoutImageSharePreviews()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "9106aa5053ac1183ce1fe26f04120cb13b7c058e4887d8a34338a54485e27137"
+        },
+        {
+          "screen": "S09",
+          "label": "컨디션 · 미리보기",
+          "file": "ipad/condition-preview.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "bcfbfd2ac80393834a10484fbd199054d6fc4cf72926b433ce8b6c1b4ffec3ac"
+        },
+        {
+          "screen": "T03",
+          "label": "컨디션 · 진입",
+          "file": "ipad/today-condition-root.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "d111fa98cf8f7f113daf29435efba68bc496d6cce3bd1d25e5d371cbea12163a"
+        },
+        {
+          "screen": "S09",
+          "label": "에너지 · Ocean Cool 어두운 스토리, 날짜 표시",
+          "file": "ipad/energy-story-ocean-dark-date.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "eab7a082830355429a54ab2809d6aa201b76fcf99656ed5235d9c4bfcd208975"
+        },
+        {
+          "screen": "S09",
+          "label": "에너지 잔량 · 미리보기",
+          "file": "ipad/energy-preview.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "d00423231e4f5246153c00b8542392fb7928497aef003dd0c86dea2d231991e7"
+        },
+        {
+          "screen": "T03",
+          "label": "에너지 잔량 · 진입",
+          "file": "ipad/today-energy-root.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "f029cef8572f962b4bb36876276b4d243fc4871eaea363e6744105dc18ae1d2d"
+        },
+        {
+          "screen": "S09",
+          "label": "회복과 수면 · 미리보기",
+          "file": "ipad/recovery-preview.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "b7e69af6792b7efbb39f991182e98676ebf7407cb75f11041d0b2c3b58110ab3"
+        },
+        {
+          "screen": "T03",
+          "label": "회복과 수면 · 진입",
+          "file": "ipad/today-recovery-root.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "6530d4f65f63b5e0e102723233ec1aea5b3c9ccc34503422710b308c9507a045"
+        },
+        {
+          "screen": "S09",
+          "label": "하루 타임라인 · 시각 표시",
+          "file": "ipad/timeline-times-on.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "0cf297483cc712255e270a966be5580738b4221c695cf9b0d9a37d3de3acc302"
+        },
+        {
+          "screen": "S09",
+          "label": "하루 타임라인 · 시각 숨김",
+          "file": "ipad/timeline-times-off.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "1a5a6aaf96d3f4f6035a0a4a6646ec813665350011bd6a41c5694308086d2b6b"
+        },
+        {
+          "screen": "S09",
+          "label": "하루 타임라인 · 미리보기",
+          "file": "ipad/timeline-preview.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "1a5a6aaf96d3f4f6035a0a4a6646ec813665350011bd6a41c5694308086d2b6b"
+        },
+        {
+          "screen": "T03",
+          "label": "하루 타임라인 · 진입",
+          "file": "ipad/today-timeline-root.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "835c80fef81377d5d94cb52683d931c9e35f9e82c92df905c8230baae4ede768"
+        },
+        {
+          "screen": "S09",
+          "label": "오늘의 인사이트 · 미리보기",
+          "file": "ipad/insight-preview.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "dd51e1b2113c2608a287502885b2bfc83403fac2e396d790700a5334ed97bd9c"
+        },
+        {
+          "screen": "T03",
+          "label": "오늘의 인사이트 · 진입",
+          "file": "ipad/today-insight-root.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "373fc5d4f0d87bf8d7120e8f3d295e42fd43a8927408cf1570b5cbecbe221e84"
+        },
+        {
+          "screen": "S09",
+          "label": "신체 나이 · 미리보기",
+          "file": "ipad/bodyAge-preview.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testTonightSleepAndBodyAgeSharePreviews()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "0a8dc1403d1fa903fdc4c9c78030174a21e3821e2941a115d20024d052e86389"
+        },
+        {
+          "screen": "H01",
+          "label": "신체 나이 · 진입",
+          "file": "ipad/wellness-body-age-root.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testTonightSleepAndBodyAgeSharePreviews()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "5e39d2c558ae0f2c1e2f931d7e959da42e283a63f8a2929da257934caa6e7f53"
+        },
+        {
+          "screen": "S09",
+          "label": "오늘 밤 수면 · 미리보기",
+          "file": "ipad/tonightSleep-preview.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testTonightSleepAndBodyAgeSharePreviews()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "679334714184989f8401b54cb3124d31f5e91f3b0e7582a809e35fb8432b090c"
+        },
+        {
+          "screen": "H01",
+          "label": "오늘 밤 수면 · 진입",
+          "file": "ipad/wellness-tonight-sleep-root.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testTonightSleepAndBodyAgeSharePreviews()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "f745c72f30618ac4bcf59babe64bed56548470588e9fba88ff08ffde78be4da6"
+        },
+        {
+          "screen": "S09",
+          "label": "오늘 운동량 · 미리보기",
+          "file": "ipad/workoutLoad-preview.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testWorkoutLoadSharePreviewAndIndependentDetail()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "e191b56e693467f800bf249a788db10917b0bda482c4b8e00ae0a20cb5b16989"
+        },
+        {
+          "screen": "A01",
+          "label": "오늘 운동량 · 진입",
+          "file": "ipad/activity-workout-load-root.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testWorkoutLoadSharePreviewAndIndependentDetail()",
+          "language": "en-US",
+          "size": [
+            2064,
+            2752
+          ],
+          "sha256": "490261f3d8cd054d468fdbffe152370032e3bad82643c46a60850272535566ba"
+        }
+      ]
+    },
+    {
+      "device": "duo-folded",
+      "name": "iPhone Duo 접힘",
+      "captures": [
+        {
+          "screen": "A01",
+          "label": "레디니스 · 진입",
+          "file": "duo-folded/activity-root.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews() / VisualAudit activity-root",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "2e2fd21db4dd7c42b06e7cfca9b625bafaf6d2dc4742de88083ae1356bb9298a"
+        },
+        {
+          "screen": "S09",
+          "label": "레디니스 · 미리보기",
+          "file": "duo-folded/readiness-preview.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews() / VisualAudit readiness-preview",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "553bf300db7af104e39695acccb30afad72b067b617f275dfaca9a3633123097"
+        },
+        {
+          "screen": "H01",
+          "label": "웰니스 · 진입",
+          "file": "duo-folded/wellness-root.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews() / VisualAudit wellness-root",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "a5ae803e12ce49fa36ca47f91ea25a1f12d77f3fc808b322b0375139f09a9dc3"
+        },
+        {
+          "screen": "S09",
+          "label": "웰니스 · 미리보기",
+          "file": "duo-folded/wellness-preview.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews() / VisualAudit wellness-preview",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "2fec75e9209ed5c5be6d4a05eb7223b89ab82027406af2e4f21ff4c082c7f79e"
+        },
+        {
+          "screen": "L01",
+          "label": "오늘의 습관 · 진입",
+          "file": "duo-folded/life-root.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews() / VisualAudit life-root",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "009ba41ef397dee90b5ce3b06dc3a33c670c6c71bd5d1c99b92c57bd78252a24"
+        },
+        {
+          "screen": "S09",
+          "label": "오늘의 습관 · 미리보기",
+          "file": "duo-folded/habits-preview.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews() / VisualAudit habits-preview",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "2efd8355e227dee8b11967eab24b88c5425e7ac4cd825dc73a881e8fb18b31b8"
+        },
+        {
+          "screen": "W28",
+          "label": "유산소 아틀라스 · 진입",
+          "file": "duo-folded/cardio-atlas-root.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testCardioAtlasSharePreview() / VisualAudit cardio-atlas-root",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "b2f86d17e4e97f1346732a4623a44678ca81fa7d032fcf2c72e602be61d7b5df"
+        },
+        {
+          "screen": "W28",
+          "label": "유산소 아틀라스 · 미리보기",
+          "file": "duo-folded/cardio-atlas-preview.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testCardioAtlasSharePreview() / VisualAudit cardio-atlas-preview",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "8ca0b1bf907ada9ade18e4a798aef3b02eb81f49224298a25aa76137a4dc4610"
+        },
+        {
+          "screen": "A10",
+          "label": "개인 기록 · 진입",
+          "file": "duo-folded/personal-record-root.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testPersonalRecordAndWorkoutImageSharePreviews() / VisualAudit personal-record-root",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "5d60a15bec04c7bc23d62a9ef6c8ea0c55dac03c71f63afa4d101af707d65785"
+        },
+        {
+          "screen": "A10",
+          "label": "개인 기록 · 미리보기",
+          "file": "duo-folded/personal-record-preview.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testPersonalRecordAndWorkoutImageSharePreviews() / VisualAudit personal-record-preview",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "047aa440cae7f56ca0b165412a45bc4cf342ddf4fa2c37f1a2c7f9990eeac2b5"
+        },
+        {
+          "screen": "W26",
+          "label": "운동 기록 · 진입",
+          "file": "duo-folded/workout-history-root.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testPersonalRecordAndWorkoutImageSharePreviews() / VisualAudit workout-history-root",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "fc68734fe5d85a7a5390f18a95a08d8e09bd20510c876c4765dcfd90191c07e0"
+        },
+        {
+          "screen": "W26",
+          "label": "운동 기록 · 미리보기",
+          "file": "duo-folded/workout-history-preview.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testPersonalRecordAndWorkoutImageSharePreviews() / VisualAudit workout-history-preview",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "92e8ea7b4ceee375e58e6e3ef5422acccd74ffc3e1295dbac09e118f97eebc36"
+        },
+        {
+          "screen": "T03",
+          "label": "에너지 잔량 · 진입",
+          "file": "duo-folded/today-energy-root.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews() / VisualAudit today-energy-root",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "d1e292fffce28b27550b0c884337a5121a0478eeac080b6e9ba08b6375677481"
+        },
+        {
+          "screen": "S09",
+          "label": "에너지 잔량 · 미리보기",
+          "file": "duo-folded/energy-preview.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews() / VisualAudit energy-preview",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "6f4a867ec2e9836b517ee598867970e8bb3c750f22482dbde6b766640e7c5675"
+        },
+        {
+          "screen": "S09",
+          "label": "에너지 · Ocean Cool 어두운 스토리, 날짜 표시",
+          "file": "duo-folded/energy-story-ocean-dark-date.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews() / VisualAudit energy-story-ocean-dark-date",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "c5282f730c9ebdec586dfd624044a2745f8a8c97e70d76b5f6925052ffe4030c"
+        },
+        {
+          "screen": "T03",
+          "label": "컨디션 · 진입",
+          "file": "duo-folded/today-condition-root.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews() / VisualAudit today-condition-root",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "a147b144eab8faa8a6a0f01502c6b1083366a211c014b017f279aad3d07ac4f8"
+        },
+        {
+          "screen": "S09",
+          "label": "컨디션 · 미리보기",
+          "file": "duo-folded/condition-preview.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews() / VisualAudit condition-preview",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "b4758c4446451789238074358979e4c7f949ad04919a3932302c9b09cf92eaa7"
+        },
+        {
+          "screen": "A01",
+          "label": "오늘 운동량 · 진입",
+          "file": "duo-folded/activity-workout-load-root.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testWorkoutLoadSharePreviewAndIndependentDetail() / VisualAudit activity-workout-load-root",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "5f0d67ebd9694d70c6a4d2b7e886cb7217e8887eb7061f2cfcfd8557d2d4bc38"
+        },
+        {
+          "screen": "S09",
+          "label": "오늘 운동량 · 미리보기",
+          "file": "duo-folded/workoutLoad-preview.png",
+          "source_revision": "14acd9f09b3b71ab42ecbbfc61340c17eec8ed19",
+          "test": "HeroShareUITests/testWorkoutLoadSharePreviewAndIndependentDetail() / VisualAudit workoutLoad-preview",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "4755ca0f361457281eb3115a855ddafb2c177a02965c7164e364c749c3abef9c"
+        },
+        {
+          "screen": "T03",
+          "label": "오늘의 인사이트 · 진입",
+          "file": "duo-folded/today-insight-root.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews() / VisualAudit today-insight-root",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "a703587596928a393e421b9d84ae532b73d0dd3a8d391865f5a9b7ed701b875b"
+        },
+        {
+          "screen": "S09",
+          "label": "오늘의 인사이트 · 미리보기",
+          "file": "duo-folded/insight-preview.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews() / VisualAudit insight-preview",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "64ce4ff31a4b3a91f3ae0d4f8189de96910a1c96a930a71eea7f19be0eb41512"
+        },
+        {
+          "screen": "T03",
+          "label": "하루 타임라인 · 진입",
+          "file": "duo-folded/today-timeline-root.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews() / VisualAudit today-timeline-root",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "fee850b62e8837ea74373f85da75b56cde8697a632e4dc0c21cbffaf46ea18ff"
+        },
+        {
+          "screen": "S09",
+          "label": "하루 타임라인 · 미리보기",
+          "file": "duo-folded/timeline-preview.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews() / VisualAudit timeline-preview",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "f5acc39ae5fa9a442eae09e33db7846f9fefaa58e16badc57c7cffb8509375e7"
+        },
+        {
+          "screen": "S09",
+          "label": "하루 타임라인 · 시각 숨김",
+          "file": "duo-folded/timeline-times-off.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews() / VisualAudit timeline-times-off",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "fc0f23dd951fe57e198d1fb633de7a6b3eaf8ac6e2f23dbf2e7d1cede96c2ecf"
+        },
+        {
+          "screen": "S09",
+          "label": "하루 타임라인 · 시각 표시",
+          "file": "duo-folded/timeline-times-on.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews() / VisualAudit timeline-times-on",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "9f251cd98ca12450864eb86c5a98515798bbeff4c2d5824d0da28845afc0dd06"
+        },
+        {
+          "screen": "T03",
+          "label": "회복과 수면 · 진입",
+          "file": "duo-folded/today-recovery-root.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews() / VisualAudit today-recovery-root",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "9868cd3e2c767d98c894d04453d41607fa763e59c1bc211cd7d088b879dec104"
+        },
+        {
+          "screen": "S09",
+          "label": "회복과 수면 · 미리보기",
+          "file": "duo-folded/recovery-preview.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews() / VisualAudit recovery-preview",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "022b07417148f4c998f7da073134cf43faf901d241d6ff8df45c6de135587fd9"
+        },
+        {
+          "screen": "H01",
+          "label": "오늘 밤 수면 · 진입",
+          "file": "duo-folded/wellness-tonight-sleep-root.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testTonightSleepAndBodyAgeSharePreviews() / VisualAudit wellness-tonight-sleep-root",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "9246dde94624cd8ffdea2e1470ffc235ed73e887930630acf7e21a7549625cd5"
+        },
+        {
+          "screen": "S09",
+          "label": "오늘 밤 수면 · 미리보기",
+          "file": "duo-folded/tonightSleep-preview.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testTonightSleepAndBodyAgeSharePreviews() / VisualAudit tonightSleep-preview",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "03949092d0f5eb98259e0f6ff87068108896999206c92070508049b362b0fd24"
+        },
+        {
+          "screen": "H01",
+          "label": "신체 나이 · 진입",
+          "file": "duo-folded/wellness-body-age-root.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testTonightSleepAndBodyAgeSharePreviews() / VisualAudit wellness-body-age-root",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "35fa86ba5d07a061090ad1067d16af420d0b0b0bf234a71f6cef1fa35e2cfb65"
+        },
+        {
+          "screen": "S09",
+          "label": "신체 나이 · 미리보기",
+          "file": "duo-folded/bodyAge-preview.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testTonightSleepAndBodyAgeSharePreviews() / VisualAudit bodyAge-preview",
+          "language": "en-US",
+          "size": [
+            1398,
+            2034
+          ],
+          "sha256": "1dc54626fb140eebaab3e9d3dfa14dc568875475214f8a3e79ab274b46335da1"
+        }
+      ]
+    },
+    {
+      "device": "duo-unfolded",
+      "name": "iPhone Duo 펼침",
+      "captures": [
+        {
+          "screen": "A01",
+          "label": "레디니스 · 진입",
+          "file": "duo-unfolded/activity-root.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews() / VisualAudit activity-root",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "e1efd297a8b98d1728455947c26bac2b766fd447a0610c8461951cba80fd083a"
+        },
+        {
+          "screen": "S09",
+          "label": "레디니스 · 미리보기",
+          "file": "duo-unfolded/readiness-preview.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews() / VisualAudit readiness-preview",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "030bc6a197c04501f1858a04da97f1debbcc0a1664ab9da6fe566372abb84d18"
+        },
+        {
+          "screen": "H01",
+          "label": "웰니스 · 진입",
+          "file": "duo-unfolded/wellness-root.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews() / VisualAudit wellness-root",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "bb258a5e0dc946f77850ddc975c4c96ad7c5e819c994ab19a3170f40a0ff6a01"
+        },
+        {
+          "screen": "S09",
+          "label": "웰니스 · 미리보기",
+          "file": "duo-unfolded/wellness-preview.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews() / VisualAudit wellness-preview",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "0128998f8094bbe1057716672bfef65ef907891eb7a4ed03a16478355f0c64be"
+        },
+        {
+          "screen": "L01",
+          "label": "오늘의 습관 · 진입",
+          "file": "duo-unfolded/life-root.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews() / VisualAudit life-root",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "a673e0f2f03031d913479fe4ceb32e74bad12ed0d936d92088c4d38ad766f1c1"
+        },
+        {
+          "screen": "S09",
+          "label": "오늘의 습관 · 미리보기",
+          "file": "duo-unfolded/habits-preview.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testActivityWellnessAndLifeSharePreviews() / VisualAudit habits-preview",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "3ebb6b0699c656fbb0ba30365ee6d00bf0c51297820c56cc68c46545671aea33"
+        },
+        {
+          "screen": "W28",
+          "label": "유산소 아틀라스 · 진입",
+          "file": "duo-unfolded/cardio-atlas-root.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testCardioAtlasSharePreview() / VisualAudit cardio-atlas-root",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "2507709f64c5defc39738852b4534703b3a342597705debe6ef127910a2f9791"
+        },
+        {
+          "screen": "W28",
+          "label": "유산소 아틀라스 · 미리보기",
+          "file": "duo-unfolded/cardio-atlas-preview.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testCardioAtlasSharePreview() / VisualAudit cardio-atlas-preview",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "16eeff593f24484902060530d89411a401cf85975fc4aedfa27a5fbe77628f0f"
+        },
+        {
+          "screen": "A10",
+          "label": "개인 기록 · 진입",
+          "file": "duo-unfolded/personal-record-root.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testPersonalRecordAndWorkoutImageSharePreviews() / VisualAudit personal-record-root",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "bf41b97abf627fca6911605c864b2424a96805a16437e4e3943026bf4d390b00"
+        },
+        {
+          "screen": "A10",
+          "label": "개인 기록 · 미리보기",
+          "file": "duo-unfolded/personal-record-preview.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testPersonalRecordAndWorkoutImageSharePreviews() / VisualAudit personal-record-preview",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "efb787fab5f9aa63c2f84e9032bf0f0528f098162e678d86c88805665f156276"
+        },
+        {
+          "screen": "W26",
+          "label": "운동 기록 · 진입",
+          "file": "duo-unfolded/workout-history-root.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testPersonalRecordAndWorkoutImageSharePreviews() / VisualAudit workout-history-root",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "7f361b875fc694070f2df7e0d5d1d433b33660556c38c136675405fcb5ba82b8"
+        },
+        {
+          "screen": "W26",
+          "label": "운동 기록 · 미리보기",
+          "file": "duo-unfolded/workout-history-preview.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testPersonalRecordAndWorkoutImageSharePreviews() / VisualAudit workout-history-preview",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "f845df4e9cccfe5bd973b43f3ef5910c239cb6424539a7573eee0e611a3c483d"
+        },
+        {
+          "screen": "T03",
+          "label": "에너지 잔량 · 진입",
+          "file": "duo-unfolded/today-energy-root.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews() / VisualAudit today-energy-root",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "8f28db1aea5c833db60c086d77b4383f0d34b2bb98b239ee3cf1360064c93fcc"
+        },
+        {
+          "screen": "S09",
+          "label": "에너지 잔량 · 미리보기",
+          "file": "duo-unfolded/energy-preview.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews() / VisualAudit energy-preview",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "c80e1420aa6949412339207f5fca010d658d80d447ca1e1b33389e580b590ace"
+        },
+        {
+          "screen": "S09",
+          "label": "에너지 · Ocean Cool 어두운 스토리, 날짜 표시",
+          "file": "duo-unfolded/energy-story-ocean-dark-date.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews() / VisualAudit energy-story-ocean-dark-date",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "c3d8d548341dfd4a3628e1803f429921eb751c2515efccd2727cbc819780bfc9"
+        },
+        {
+          "screen": "T03",
+          "label": "컨디션 · 진입",
+          "file": "duo-unfolded/today-condition-root.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews() / VisualAudit today-condition-root",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "000d0833954b8d9123513d7f50bd47b87f6f4221b6991a77dc8e64ed66015e43"
+        },
+        {
+          "screen": "S09",
+          "label": "컨디션 · 미리보기",
+          "file": "duo-unfolded/condition-preview.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testTodayEnergyAndConditionSharePreviews() / VisualAudit condition-preview",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "35809e456550a8ddc0433570acba883267c21f3910c4b98935b3ea3b22f34da1"
+        },
+        {
+          "screen": "T03",
+          "label": "오늘의 인사이트 · 진입",
+          "file": "duo-unfolded/today-insight-root.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews() / VisualAudit today-insight-root",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "47cc5780afe4372ad87b78300ef0323c0f1a3f5f68b1f25b27dec1de317fd992"
+        },
+        {
+          "screen": "S09",
+          "label": "오늘의 인사이트 · 미리보기",
+          "file": "duo-unfolded/insight-preview.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews() / VisualAudit insight-preview",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "f0a0e61a5f7e2c289d1f0cd839bd508ce926a57288bbc93dcd82147439d42aed"
+        },
+        {
+          "screen": "T03",
+          "label": "하루 타임라인 · 진입",
+          "file": "duo-unfolded/today-timeline-root.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews() / VisualAudit today-timeline-root",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "923d0d1028a8444d338b3df3d0775b8f06d626fbc969899393f35efa11d7c560"
+        },
+        {
+          "screen": "S09",
+          "label": "하루 타임라인 · 미리보기",
+          "file": "duo-unfolded/timeline-preview.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews() / VisualAudit timeline-preview",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "b0a59ecb88a6f7fcded64bcb0564da8dd1272698dea6238a5331ce518a10be5f"
+        },
+        {
+          "screen": "S09",
+          "label": "하루 타임라인 · 시각 숨김",
+          "file": "duo-unfolded/timeline-times-off.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews() / VisualAudit timeline-times-off",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "b0a59ecb88a6f7fcded64bcb0564da8dd1272698dea6238a5331ce518a10be5f"
+        },
+        {
+          "screen": "S09",
+          "label": "하루 타임라인 · 시각 표시",
+          "file": "duo-unfolded/timeline-times-on.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews() / VisualAudit timeline-times-on",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "59a472d664572c06acfb6725e30734fe876b68752a29456454842621d49f7705"
+        },
+        {
+          "screen": "T03",
+          "label": "회복과 수면 · 진입",
+          "file": "duo-unfolded/today-recovery-root.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews() / VisualAudit today-recovery-root",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "ed449daf4823317c0395a1d96f106eb73da5de5a5877844a4ec71bc2989f5ffb"
+        },
+        {
+          "screen": "S09",
+          "label": "회복과 수면 · 미리보기",
+          "file": "duo-unfolded/recovery-preview.png",
+          "source_revision": "fe8d3f39cdd90145b8b9bdc7ee63463fe8b53bb2",
+          "test": "HeroShareUITests/testTodayInsightTimelineAndRecoverySharePreviews() / VisualAudit recovery-preview",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "266cfeccd31a9ac3f9417ebe37fa2364d63a98d2aff8a158d53ccdff90ab05df"
+        },
+        {
+          "screen": "H01",
+          "label": "오늘 밤 수면 · 진입",
+          "file": "duo-unfolded/wellness-tonight-sleep-root.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testTonightSleepAndBodyAgeSharePreviews() / VisualAudit wellness-tonight-sleep-root",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "48382ebba24f16b3b5fa96c5548c1c4c176c30fa7dbb2dc40280c9a0b6a3163d"
+        },
+        {
+          "screen": "S09",
+          "label": "오늘 밤 수면 · 미리보기",
+          "file": "duo-unfolded/tonightSleep-preview.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testTonightSleepAndBodyAgeSharePreviews() / VisualAudit tonightSleep-preview",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "130393529f32ff3c5e1cdeb14466bc43b207c9718bc74a84fc86dab7c7317ddb"
+        },
+        {
+          "screen": "H01",
+          "label": "신체 나이 · 진입",
+          "file": "duo-unfolded/wellness-body-age-root.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testTonightSleepAndBodyAgeSharePreviews() / VisualAudit wellness-body-age-root",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "8a5cf49a3bcb9e9cf907de1818f5bc16eee5fcc553917a7d6883cb1b96efa728"
+        },
+        {
+          "screen": "S09",
+          "label": "신체 나이 · 미리보기",
+          "file": "duo-unfolded/bodyAge-preview.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testTonightSleepAndBodyAgeSharePreviews() / VisualAudit bodyAge-preview",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "9bbf20fa991cb77848085e03143e344bf5c64d3c485cec75f508ff7258124f0b"
+        },
+        {
+          "screen": "A01",
+          "label": "오늘 운동량 · 진입",
+          "file": "duo-unfolded/activity-workout-load-root.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testWorkoutLoadSharePreviewAndIndependentDetail() / VisualAudit activity-workout-load-root",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "fbdfbce499bce09fecffd24387d4db4a1ef3d510a77c15ba7e7fe0feedadc3ee"
+        },
+        {
+          "screen": "S09",
+          "label": "오늘 운동량 · 미리보기",
+          "file": "duo-unfolded/workoutLoad-preview.png",
+          "source_revision": "76dd348a20f1730cd333ee898415f7b9cdd9fa64",
+          "test": "HeroShareUITests/testWorkoutLoadSharePreviewAndIndependentDetail() / VisualAudit workoutLoad-preview",
+          "language": "en-US",
+          "size": [
+            2853,
+            2007
+          ],
+          "sha256": "5c263365269e334c49075371ad39f3006cfc2da8553af63892426f3bb3d29bb5"
+        }
+      ]
+    }
+  ],
+  "capture_session": "2026-12-19 KST",
+  "verification": {
+    "iphone": {
+      "unique_passed_methods": 12,
+      "initial_hero_share": {
+        "passed": 8,
+        "failed": 3
+      },
+      "corrected_hero_share": {
+        "passed": 3,
+        "failed": 0
+      },
+      "cardio_share_and_save": "passed",
+      "final_health_recapture_methods": 5
+    },
+    "ipad": {
+      "passed_methods": 9,
+      "failed_after_remediation": 0
+    },
+    "duo-folded": {
+      "initial_passed": 5,
+      "initial_failed": 2,
+      "corrected_passed": 2,
+      "active_display_before": "LCD",
+      "active_display_after": "LCD",
+      "native_png": [
+        1398,
+        2034
+      ]
+    },
+    "duo-unfolded": {
+      "initial_passed": 5,
+      "initial_failed": 2,
+      "corrected_passed": 2,
+      "active_display_before": "LCD-1",
+      "active_display_after": "LCD-1",
+      "native_png": [
+        2853,
+        2007
+      ],
+      "display_bounds": [
+        2007,
+        2853
+      ],
+      "app_viewport_points": [
+        951,
+        669
+      ]
+    }
+  }
+}

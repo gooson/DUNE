@@ -95,4 +95,48 @@ struct HeroShareTests {
         #expect(original != dated)
         #expect(original != ocean)
     }
+
+    @Test("Timeline event times are omitted until the user opts in")
+    func eventTimesChangeRenderedContent() throws {
+        let snapshot = HeroShareSnapshot(metric: .timeline, value: 2, total: nil, date: day,
+                                         evidence: .timeline([
+                                            .init(title: "Sleep", symbol: "bed.double.fill", time: day),
+                                            .init(title: "Workout", symbol: "figure.run", time: nil),
+                                         ]))
+        #expect(snapshot.hasEventTimes)
+        let locale = Locale(identifier: "en_US")
+        let hidden = try #require(HeroShareRenderer.render(snapshot, format: .feed, theme: .redBreath,
+                                                            scheme: .dark, showsDate: false, locale: locale)?.pngData())
+        let visible = try #require(HeroShareRenderer.render(snapshot, format: .feed, theme: .redBreath,
+                                                             scheme: .dark, showsDate: false, locale: locale,
+                                                             showsEventTimes: true)?.pngData())
+        #expect(hidden != visible)
+    }
+
+    @Test("Each new share evidence layout exports both fixed sizes")
+    func newEvidenceFormats() throws {
+        let snapshots = [
+            HeroShareSnapshot(metric: .insight, value: 50, total: nil, date: day,
+                              evidence: .facts([.init(title: "Workout", value: "50 min")]), unit: "min"),
+            HeroShareSnapshot(metric: .timeline, value: 1, total: nil, date: day,
+                              evidence: .timeline([.init(title: "Sleep", symbol: "moon", time: nil)])),
+            HeroShareSnapshot(metric: .recovery, value: 420, total: nil, date: day,
+                              evidence: .bars([420, nil, 360]), displayValue: "7h"),
+            HeroShareSnapshot(metric: .workoutLoad, value: 0, total: nil, date: day,
+                              evidence: .range(lower: 20, upper: 50, maximum: 80, value: 0), unit: "pts"),
+            HeroShareSnapshot(metric: .tonightSleep, value: 78, total: 100, date: day,
+                              evidence: .meter(value: 78)),
+            HeroShareSnapshot(metric: .bodyAge, value: 38, total: nil, date: day,
+                              evidence: .facts([.init(title: "Observation", value: "14 days")]), unit: "years"),
+        ]
+        for snapshot in snapshots {
+            for format in HeroShareFormat.allCases {
+                let image = try #require(HeroShareRenderer.render(snapshot, format: format, theme: .redBreath,
+                                                                  scheme: .dark, showsDate: false,
+                                                                  locale: Locale(identifier: "en_US")))
+                #expect(image.cgImage?.width == 1080)
+                #expect(image.cgImage?.height == (format == .feed ? 1350 : 1920))
+            }
+        }
+    }
 }

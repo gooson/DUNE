@@ -470,21 +470,28 @@ struct WellnessView: View {
     }
 
     private func bodyAgeLink(_ research: WellnessBodyAgeResearchAccess) -> some View {
-        NavigationLink {
-            WellnessRecordCoverageView(
-                loadCoverage: loadRecordCoverage, bodyAgeSession: bodyAgeSession, bodyAgeResearch: research
-            )
-        } label: {
-            HeroCard(tintColor: DS.Color.body) {
-                HStack(spacing: DS.Spacing.md) {
-                    WellnessBodyAgeSummary(result: bodyAgeSession.result, placement: .entry)
-                    recordCoverageChevron
+        HeroCard(tintColor: DS.Color.body) {
+            VStack(alignment: .trailing, spacing: DS.Spacing.sm) {
+                NavigationLink {
+                    WellnessRecordCoverageView(
+                        loadCoverage: loadRecordCoverage, bodyAgeSession: bodyAgeSession, bodyAgeResearch: research
+                    )
+                } label: {
+                    HStack(spacing: DS.Spacing.md) {
+                        WellnessBodyAgeSummary(result: bodyAgeSession.result, placement: .entry)
+                        recordCoverageChevron
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
                 }
-                .contentShape(Rectangle())
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("wellness-record-coverage-link")
+                if let result = bodyAgeSession.result,
+                   let snapshot = HeroShareSnapshot.bodyAge(result, day: .now) {
+                    HeroShareFooter(snapshot: snapshot, tint: .primary)
+                }
             }
         }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("wellness-record-coverage-link")
     }
 
     private var recordCoverageChevron: some View {

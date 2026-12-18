@@ -177,6 +177,14 @@ struct CardioAtlasSection: View {
                  : String(localized: "Progress from available history through this workout."))
                 .font(.caption)
                 .foregroundStyle(DS.Color.textSecondary)
+            ShareCardFooter {
+                Button { destination = .share } label: {
+                    ShareCardIcon()
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Share Image")
+                .accessibilityIdentifier("cardio-atlas-share")
+            }
         }
         .padding(DS.Spacing.lg)
         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.lg))
@@ -317,13 +325,6 @@ struct CardioAtlasSection: View {
                 }
                 .accessibilityIdentifier("cardio-atlas-place")
             }
-            Button {
-                destination = .share
-            } label: {
-                Label("Share", systemImage: "square.and.arrow.up")
-                    .frame(maxWidth: dynamicTypeSize.isAccessibilitySize ? .infinity : nil, alignment: .leading)
-            }
-            .accessibilityIdentifier("cardio-atlas-share")
         }
         .font(.subheadline)
         .buttonStyle(.bordered)

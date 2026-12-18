@@ -114,4 +114,24 @@ struct CardioEditionTests {
         }
         #expect(unique.count == 4)
     }
+
+    @Test func socialPosterFormatsAndHiddenDate() throws {
+        let input = CardioEditionPreview.Input(
+            session: session, metrics: CardioShareMetrics(pace: 300), layout: .record,
+            theme: .desertWarm, location: WorkoutLocationPayload()
+        )
+        let locale = Locale(identifier: "en_US")
+        let dayLabel = session.date.formatted(date: .abbreviated, time: .omitted)
+        #expect(!input.card(map: nil, showsDate: false).spokenSummary.contains(dayLabel))
+        #expect(input.card(map: nil, showsDate: true).spokenSummary.contains(dayLabel))
+        for format in HeroShareFormat.allCases {
+            let hidden = try #require(CardioEditionPreview.renderPoster(input, map: nil, locale: locale,
+                format: format, showsDate: false, theme: .redBreath, scheme: .dark))
+            let dated = try #require(CardioEditionPreview.renderPoster(input, map: nil, locale: locale,
+                format: format, showsDate: true, theme: .redBreath, scheme: .dark))
+            #expect(hidden.cgImage?.width == 1080)
+            #expect(hidden.cgImage?.height == (format == .feed ? 1350 : 1920))
+            #expect(hidden.pngData() != dated.pngData())
+        }
+    }
 }

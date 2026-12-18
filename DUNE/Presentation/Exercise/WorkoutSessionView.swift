@@ -22,7 +22,7 @@ struct WorkoutSessionView: View {
     @State private var viewModel: WorkoutSessionViewModel
     @State private var elapsedSeconds: TimeInterval = 0
     @State private var sessionTimerTask: Task<Void, Never>?
-    @State private var shareImage: UIImage?
+    @State private var shareData: WorkoutShareData?
     @State private var showingShareSheet = false
     @State private var savedRecord: ExerciseRecord?
     @State private var effortSuggestion: EffortSuggestion?
@@ -235,7 +235,8 @@ struct WorkoutSessionView: View {
         }
         .sheet(isPresented: $showingShareSheet, onDismiss: { dismiss() }) {
             WorkoutCompletionSheet(
-                shareImage: shareImage,
+                shareData: shareData,
+                weightUnit: weightUnit,
                 exerciseName: exercise.localizedName,
                 setCount: viewModel.completedSetCount,
                 effortSuggestion: effortSuggestion,
@@ -1213,7 +1214,7 @@ struct WorkoutSessionView: View {
         )
 
         let shareData = buildShareData(from: record)
-        shareImage = WorkoutShareService.renderShareImage(data: shareData, weightUnit: weightUnit)
+        self.shareData = shareData
 
         showingShareSheet = true
     }

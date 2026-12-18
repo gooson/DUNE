@@ -16,6 +16,13 @@ struct PRShareData: Sendable {
 struct PRShareCard: View {
     let data: PRShareData
     let accentColor: Color
+    var showsDate = true
+    var socialStyle: SocialShareCardStyle? = nil
+
+    private var primaryInk: Color { socialStyle?.ink ?? .white }
+    private var secondaryInk: Color { socialStyle?.ink.opacity(0.70) ?? .white.opacity(0.6) }
+    private var quietInk: Color { socialStyle?.ink.opacity(0.58) ?? .white.opacity(0.5) }
+    private var highlight: Color { socialStyle?.accent ?? accentColor }
 
     private var formattedDate: String {
         data.date.formatted(.dateTime.month(.abbreviated).day().year())
@@ -31,7 +38,7 @@ struct PRShareCard: View {
 
             // Divider
             Rectangle()
-                .fill(.white.opacity(0.15))
+                .fill(socialStyle?.ink.opacity(0.18) ?? .white.opacity(0.15))
                 .frame(height: 1)
 
             // PR Value
@@ -41,7 +48,7 @@ struct PRShareCard: View {
 
             // Divider
             Rectangle()
-                .fill(.white.opacity(0.15))
+                .fill(socialStyle?.ink.opacity(0.18) ?? .white.opacity(0.15))
                 .frame(height: 1)
 
             // Footer
@@ -50,11 +57,13 @@ struct PRShareCard: View {
                 .padding(.vertical, 16)
         }
         .frame(width: 360)
-        .background(ShareCardPalette.backgroundGradient)
+        .background {
+            if let socialStyle { socialStyle.background } else { ShareCardPalette.backgroundGradient }
+        }
         .clipShape(RoundedRectangle(cornerRadius: 20))
         .overlay(
             RoundedRectangle(cornerRadius: 20)
-                .stroke(.white.opacity(0.1), lineWidth: 1)
+                .stroke(socialStyle?.ink.opacity(0.16) ?? .white.opacity(0.1), lineWidth: 1)
         )
     }
 
@@ -69,11 +78,11 @@ struct PRShareCard: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Personal Record")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.white.opacity(0.6))
+                    .foregroundStyle(secondaryInk)
 
                 Text(data.exerciseName)
                     .font(.title3.weight(.bold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(primaryInk)
             }
 
             Spacer()
@@ -82,10 +91,10 @@ struct PRShareCard: View {
             VStack(spacing: 2) {
                 Image(systemName: data.kindIconName)
                     .font(.caption)
-                    .foregroundStyle(accentColor)
+                    .foregroundStyle(highlight)
                 Text(data.kindDisplayName)
                     .font(.system(size: 9, weight: .bold))
-                    .foregroundStyle(accentColor)
+                    .foregroundStyle(socialStyle?.ink ?? highlight)
             }
         }
     }
@@ -97,22 +106,22 @@ struct PRShareCard: View {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text(data.formattedValue)
                     .font(.system(size: 48, weight: .bold, design: .rounded))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(primaryInk)
 
                 if let unit = data.unitLabel {
                     Text(unit)
                         .font(.title3.weight(.medium))
-                        .foregroundStyle(.white.opacity(0.5))
+                        .foregroundStyle(quietInk)
                 }
             }
 
             if let delta = data.formattedDelta {
                 Text(delta)
                     .font(.body.weight(.semibold))
-                    .foregroundStyle(DS.Color.positive)
+                    .foregroundStyle(socialStyle?.ink ?? DS.Color.positive)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 4)
-                    .background(DS.Color.positive.opacity(0.2), in: Capsule())
+                    .background((socialStyle?.accent ?? DS.Color.positive).opacity(0.2), in: Capsule())
             }
         }
     }
@@ -121,19 +130,21 @@ struct PRShareCard: View {
 
     private var footer: some View {
         HStack {
-            Text(formattedDate)
-                .font(.caption)
-                .foregroundStyle(.white.opacity(0.5))
+            if showsDate {
+                Text(formattedDate)
+                    .font(.caption)
+                    .foregroundStyle(quietInk)
+            }
 
             Spacer()
 
             HStack(spacing: 4) {
                 Image(systemName: "heart.fill")
                     .font(.system(size: 8))
-                    .foregroundStyle(DS.Color.positive)
+                    .foregroundStyle(socialStyle?.accent ?? DS.Color.positive)
                 Text("DUNE")
                     .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(.white.opacity(0.3))
+                    .foregroundStyle(quietInk)
             }
         }
     }

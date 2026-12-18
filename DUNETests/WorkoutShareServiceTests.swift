@@ -1,10 +1,46 @@
 import Foundation
+import UIKit
+import SwiftUI
 import Testing
 @testable import DUNE
 
 @Suite("WorkoutShareService")
 @MainActor
 struct WorkoutShareServiceTests {
+
+    @Test("social workout posters have exact feed and story pixels")
+    func socialPosterDimensions() {
+        let data = WorkoutShareService.buildShareData(from: makeInput())
+        for (format, height) in [(HeroShareFormat.feed, 1350), (.story, 1920)] {
+            let image = WorkoutShareService.renderPoster(
+                data: data, weightUnit: .kg, format: format, theme: .desertWarm,
+                scheme: .light, showsDate: false)
+            #expect(image?.cgImage?.width == 1080)
+            #expect(image?.cgImage?.height == height)
+        }
+    }
+
+    @Test("date opt-in changes workout poster pixels")
+    func socialPosterDateChoice() {
+        let data = WorkoutShareService.buildShareData(from: makeInput())
+        let hidden = WorkoutShareService.renderPoster(data: data, weightUnit: .kg,
+            format: .feed, theme: .desertWarm, scheme: .light, showsDate: false)
+        let visible = WorkoutShareService.renderPoster(data: data, weightUnit: .kg,
+            format: .feed, theme: .desertWarm, scheme: .light, showsDate: true)
+        #expect(hidden?.pngData() != visible?.pngData())
+    }
+
+    @Test("poster theme changes the workout card itself")
+    func posterCardPaletteChanges() {
+        let data = WorkoutShareService.buildShareData(from: makeInput())
+        let light = ImageRenderer(content: WorkoutShareCard(data: data, weightUnit: .kg, showsDate: false,
+            socialStyle: .init(theme: .desertWarm, scheme: .light)))
+        let dark = ImageRenderer(content: WorkoutShareCard(data: data, weightUnit: .kg, showsDate: false,
+            socialStyle: .init(theme: .desertWarm, scheme: .dark)))
+        light.proposedSize = .init(width: 360, height: 400)
+        dark.proposedSize = .init(width: 360, height: 400)
+        #expect(light.uiImage?.pngData() != dark.uiImage?.pngData())
+    }
 
     // MARK: - buildShareData
 

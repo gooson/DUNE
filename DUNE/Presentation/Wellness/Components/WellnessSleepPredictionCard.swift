@@ -58,6 +58,7 @@ struct WellnessSleepPredictionCard: View {
                             }
                         }
                     }
+                    HeroShareFooter(snapshot: .tonightSleep(prediction, day: .now), tint: ink)
                 } else {
                     Text("Tonight's Sleep")
                         .accessibilityIdentifier("wellness-sleep-prediction-card")
@@ -205,5 +206,14 @@ struct WellnessSleepPredictionCard: View {
 #Preview {
     NavigationStack {
         WellnessSleepPredictionCard(prediction: nil).padding()
+    }
+}
+
+extension HeroShareSnapshot {
+    static func tonightSleep(_ prediction: SleepQualityPrediction, day: Date) -> Self {
+        Self(metric: .tonightSleep, value: prediction.predictedScore, total: 100,
+             date: day, evidence: .meter(value: prediction.predictedScore),
+             status: prediction.outlook.displayName,
+             footerNote: prediction.confidence.displayName)
     }
 }

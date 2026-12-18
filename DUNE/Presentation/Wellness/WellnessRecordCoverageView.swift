@@ -1161,3 +1161,22 @@ private extension WellnessRecordCoverage.Metric {
         }
     }
 }
+
+// Body age is a beta estimate. The exported summary never includes chronological age or birth date.
+extension HeroShareSnapshot {
+    static func bodyAge(_ result: WellnessBodyAgeExperiment, day: Date) -> Self? {
+        guard let estimate = result.estimate else { return nil }
+        let observedDays = result.days.filter {
+            $0.restingBPM != nil || $0.sleepMinutes != nil || $0.zoneMinutes != nil || $0.strengthMinutes != nil
+        }.count
+        return Self(metric: .bodyAge, value: estimate, total: nil, date: day,
+                    evidence: .facts([
+                        Fact(title: String(localized: "14 completed days"),
+                             value: "\(observedDays.formatted()) / \(WellnessBodyAgeExperiment.dayCount.formatted())"),
+                        Fact(title: String(localized: "Contributing Factors"), value: result.factors.count.formatted()),
+                    ]),
+                    unit: String(localized: "years"),
+                    status: result.isPartial ? String(localized: "Partial DUNE Estimate") : String(localized: "DUNE Estimate"),
+                    footerNote: String(localized: "Beta"), isPartial: result.isPartial)
+    }
+}

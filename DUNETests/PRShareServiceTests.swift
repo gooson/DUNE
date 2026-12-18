@@ -1,5 +1,6 @@
 import Testing
 import UIKit
+import SwiftUI
 @testable import DUNE
 
 @Suite("PRShareService")
@@ -19,6 +20,39 @@ struct PRShareServiceTests {
             formattedDelta: delta,
             date: Date()
         )
+    }
+
+    @Test("social PR posters have exact feed and story pixels")
+    func socialPosterDimensions() {
+        for (format, height) in [(HeroShareFormat.feed, 1350), (.story, 1920)] {
+            let image = PRShareService.renderPoster(
+                data: sampleData(), accentColor: .yellow, format: format,
+                theme: .desertWarm, scheme: .dark, showsDate: false)
+            #expect(image?.cgImage?.width == 1080)
+            #expect(image?.cgImage?.height == height)
+        }
+    }
+
+    @Test("date opt-in changes PR poster pixels")
+    func socialPosterDateChoice() {
+        let data = sampleData()
+        let hidden = PRShareService.renderPoster(data: data, accentColor: .yellow,
+            format: .feed, theme: .desertWarm, scheme: .light, showsDate: false)
+        let visible = PRShareService.renderPoster(data: data, accentColor: .yellow,
+            format: .feed, theme: .desertWarm, scheme: .light, showsDate: true)
+        #expect(hidden?.pngData() != visible?.pngData())
+    }
+
+    @Test("poster theme changes the PR card itself")
+    func posterCardPaletteChanges() {
+        let data = sampleData()
+        let desert = ImageRenderer(content: PRShareCard(data: data, accentColor: .yellow, showsDate: false,
+            socialStyle: .init(theme: .desertWarm, scheme: .light)))
+        let ocean = ImageRenderer(content: PRShareCard(data: data, accentColor: .yellow, showsDate: false,
+            socialStyle: .init(theme: .oceanCool, scheme: .light)))
+        desert.proposedSize = .init(width: 360, height: 350)
+        ocean.proposedSize = .init(width: 360, height: 350)
+        #expect(desert.uiImage?.pngData() != ocean.uiImage?.pngData())
     }
 
     @Test("renders non-nil image with valid dimensions")

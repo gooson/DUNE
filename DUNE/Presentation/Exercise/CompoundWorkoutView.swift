@@ -16,7 +16,7 @@ struct CompoundWorkoutView: View {
     @State private var elapsedSeconds: TimeInterval = 0
     @State private var sessionTimerTask: Task<Void, Never>?
     @State private var showingShareSheet = false
-    @State private var shareImage: UIImage?
+    @State private var shareData: WorkoutShareData?
     @State private var savedRecords: [ExerciseRecord] = []
     @State private var effortSuggestion: EffortSuggestion?
 
@@ -113,7 +113,8 @@ struct CompoundWorkoutView: View {
         }
         .sheet(isPresented: $showingShareSheet, onDismiss: { dismiss() }) {
             WorkoutCompletionSheet(
-                shareImage: shareImage,
+                shareData: shareData,
+                weightUnit: weightUnit,
                 exerciseName: config.mode.displayName,
                 setCount: viewModel.totalCompletedSets,
                 effortSuggestion: effortSuggestion,
@@ -513,7 +514,7 @@ struct CompoundWorkoutView: View {
                 }
             )
             let data = WorkoutShareService.buildShareData(from: input)
-            shareImage = WorkoutShareService.renderShareImage(data: data, weightUnit: weightUnit)
+            shareData = data
         }
 
         for record in records {

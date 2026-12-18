@@ -38,7 +38,8 @@ struct WorkoutCompletionSheet: View {
         let reflection: String
     }
 
-    let shareImage: UIImage?
+    let shareData: WorkoutShareData?
+    let weightUnit: WeightUnit
     let exerciseName: String
     let setCount: Int
     let effortSuggestion: EffortSuggestion?
@@ -47,7 +48,8 @@ struct WorkoutCompletionSheet: View {
     let onDismiss: (Int?) -> Void
 
     init(
-        shareImage: UIImage?,
+        shareData: WorkoutShareData? = nil,
+        weightUnit: WeightUnit = .kg,
         exerciseName: String,
         setCount: Int,
         effortSuggestion: EffortSuggestion?,
@@ -55,7 +57,8 @@ struct WorkoutCompletionSheet: View {
         records: [ExerciseRecord] = [],
         onDismiss: @escaping (Int?) -> Void
     ) {
-        self.shareImage = shareImage
+        self.shareData = shareData
+        self.weightUnit = weightUnit
         self.exerciseName = exerciseName
         self.setCount = setCount
         self.effortSuggestion = effortSuggestion
@@ -64,6 +67,8 @@ struct WorkoutCompletionSheet: View {
         self.onDismiss = onDismiss
     }
 
+    @State private var showImagePreview = false
+    @State private var previewImage: UIImage?
     @State private var showCelebration = false
     @State private var celebrationTrigger = 0
     @State private var effort: Int?
@@ -76,6 +81,7 @@ struct WorkoutCompletionSheet: View {
     @State private var savedResult: SavedResult?
     @Environment(\.modelContext) private var modelContext
     @Environment(\.appTheme) private var theme
+    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
@@ -127,7 +133,7 @@ struct WorkoutCompletionSheet: View {
 
 
                     // Share card preview
-                    if let image = shareImage {
+                    if let image = previewImage {
                         Image(uiImage: image)
                             .resizable()
                             .aspectRatio(contentMode: .fit)
@@ -138,21 +144,13 @@ struct WorkoutCompletionSheet: View {
 
                     // Action buttons
                     VStack(spacing: DS.Spacing.sm) {
-                        if let image = shareImage {
-                            ShareLink(
-                                item: Image(uiImage: image),
-                                preview: SharePreview(
-                                    "\(exerciseName) Workout",
-                                    image: Image(uiImage: image)
-                                )
-                            ) {
-                                Label("Share Workout", systemImage: "square.and.arrow.up")
-                                    .font(.body.weight(.semibold))
-                                    .foregroundStyle(.white)
-                                    .frame(maxWidth: .infinity)
-                                    .padding(.vertical, DS.Spacing.md)
-                                    .background(DS.Color.activity, in: RoundedRectangle(cornerRadius: DS.Radius.sm))
+                        if shareData != nil {
+                            Button { showImagePreview = true } label: {
+                                Label("Share Image", systemImage: "square.and.arrow.up")
+                                    .frame(maxWidth: .infinity, minHeight: 44)
                             }
+                            .buttonStyle(.borderedProminent)
+                            .tint(DS.Color.activity)
                             .accessibilityIdentifier("workout-completion-share")
                         }
 
@@ -192,7 +190,20 @@ struct WorkoutCompletionSheet: View {
                         ? "workout-completion-close-without-notes" : "workout-notes-result-toolbar-close")
                 }
             }
+            .sheet(isPresented: $showImagePreview) {
+                if let shareData {
+                    ShareImageSheet(source: .workout(shareData, weightUnit),
+                                    title: exerciseName)
+                }
+            }
             .task { loadNotes() }
+            .task(id: "\(theme.rawValue)|\(colorScheme)") {
+                if let shareData {
+                    previewImage = WorkoutShareService.renderPoster(
+                        data: shareData, weightUnit: weightUnit, format: .feed,
+                        theme: theme, scheme: colorScheme, showsDate: false)
+                }
+            }
             .alert("Could not save workout notes", isPresented: Binding(
                 get: { noteError != nil }, set: { if !$0 { noteError = nil } }
             )) { Button("OK") { noteError = nil } } message: { Text(noteError ?? "") }

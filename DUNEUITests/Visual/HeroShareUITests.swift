@@ -27,10 +27,10 @@ final class HeroShareUITests: SeededUITestBaseCase {
         addScreenshotAttachment(named: name)
     }
 
-    private func openPreview(_ metric: String, root: String) {
+    private func openPreview(_ metric: String, root: String, direction: ScrollDirection = .up) {
         let entry = app.buttons["hero-share-\(metric)"].firstMatch
         XCTAssertTrue(entry.waitForExistence(timeout: 15), "\(root) must offer a share action for \(metric)")
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded(entry.identifier, maxSwipes: 10),
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(entry.identifier, maxSwipes: 10, direction: direction),
                       "\(metric) share action must be reachable")
         capture("hero-share-\(root)-root")
         entry.auditTap()
@@ -48,6 +48,14 @@ final class HeroShareUITests: SeededUITestBaseCase {
         XCTAssertTrue(close.waitForExistence(timeout: 5))
         close.auditTap()
         XCTAssertTrue(element("hero-share-preview").waitForNonExistence(timeout: 5))
+    }
+
+    private func goBackFromDetail() {
+        let railBack = app.buttons["BackButton"].firstMatch
+        let navigationBack = app.navigationBars.buttons.firstMatch
+        let back = railBack.exists && railBack.isHittable ? railBack : navigationBack
+        XCTAssertTrue(back.waitForExistence(timeout: 5) && back.isHittable)
+        back.auditTap()
     }
 
     private func waitForImageValue(_ fragment: String) {
@@ -91,7 +99,7 @@ final class HeroShareUITests: SeededUITestBaseCase {
         waitForImageValue("Ocean Cool")
         capture("hero-share-energy-story-ocean-dark-date")
         closePreview()
-        openPreview("condition", root: "today-condition")
+        openPreview("condition", root: "today-condition", direction: .down)
         closePreview()
     }
 
@@ -107,6 +115,158 @@ final class HeroShareUITests: SeededUITestBaseCase {
         navigateToLife()
         openPreview("habits", root: "life")
         closePreview()
+    }
+
+    func testTodayInsightTimelineAndRecoverySharePreviews() {
+        var configuration = launchConfiguration
+        configuration.shouldSeedMockData = true
+        configuration.scenario = .defaultSeeded
+        configuration.additionalArguments.append("--ui-today-insight-fixture")
+        launchApp(with: configuration)
+
+        navigateToDashboard()
+        openPreview("insight", root: "today-insight")
+        closePreview()
+
+        openPreview("timeline", root: "today-timeline")
+        let times = app.switches["hero-share-times"].firstMatch
+        XCTAssertTrue(times.waitForExistence(timeout: 5), "Timed fixture must offer explicit time consent")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("hero-share-times", maxSwipes: 6))
+        let defaultValue = times.value as? String
+        XCTAssertEqual(defaultValue, "0", "Event times must start hidden")
+        XCTAssertFalse((element("hero-share-image").value as? String ?? "").contains("Show event times"))
+        capture("hero-share-timeline-times-off")
+        times.auditTap()
+        XCTAssertNotEqual(times.value as? String, defaultValue)
+        waitForImageValue("Show event times")
+        capture("hero-share-timeline-times-on")
+        closePreview()
+
+        let detail = app.buttons["today-timeline-open"].firstMatch
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("today-timeline-open", maxSwipes: 8))
+        detail.auditTap()
+        XCTAssertTrue(element("today-timeline-scroll").waitForExistence(timeout: 8),
+                      "The detail link must remain independent from sharing")
+        goBackFromDetail()
+
+        openPreview("recovery", root: "today-recovery")
+        closePreview()
+    }
+
+    func testWorkoutLoadSharePreviewAndIndependentDetail() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments += ["--uitest-daily-workout-load", "ready"]
+        launchApp(with: configuration)
+
+        navigateToActivity()
+        openPreview("workoutLoad", root: "activity-workout-load")
+        let posterSummary = element("hero-share-image").value as? String ?? ""
+        XCTAssertTrue(posterSummary.contains("Load points"))
+        XCTAssertTrue(posterSummary.contains("Suggested range 40.6–42.8"), posterSummary)
+        closePreview()
+        let detail = app.buttons["activity-workout-load-card"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible("activity-workout-load-card", in: app.scrollViews[AXID.activityRootScroll].firstMatch))
+        detail.auditTap()
+        XCTAssertTrue(element("activity-workout-load-detail-scroll").waitForExistence(timeout: 8))
+    }
+
+    func testTonightSleepAndBodyAgeSharePreviews() {
+        var configuration = launchConfiguration
+        configuration.shouldSeedMockData = true
+        configuration.scenario = .defaultSeeded
+        configuration.additionalArguments.append("--ui-design-map-sleep-prediction")
+        configuration.additionalEnvironment["DUNE_UI_SLEEP_PREDICTION_SCORE"] = "78"
+        configuration.additionalEnvironment["DUNE_UI_SLEEP_PREDICTION_CONFIDENCE"] = "low"
+        configuration.additionalEnvironment["DUNE_UI_BODY_AGE"] = "partial"
+        launchApp(with: configuration)
+
+        navigateToWellness()
+        openPreview("tonightSleep", root: "wellness-tonight-sleep")
+        waitForImageValue("78 / 100")
+        closePreview()
+        let sleepDetail = app.buttons["wellness-sleep-prediction-detail-link"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible("wellness-sleep-prediction-detail-link", in: app.scrollViews.firstMatch))
+        sleepDetail.auditTap()
+        XCTAssertTrue(element("wellness-sleep-prediction-detail-screen").waitForExistence(timeout: 8))
+        goBackFromDetail()
+
+        openPreview("bodyAge", root: "wellness-body-age")
+        waitForImageValue("Partial records")
+        XCTAssertFalse((element("hero-share-image").value as? String ?? "").contains("Chronological Age"))
+        closePreview()
+        let bodyDetail = app.buttons["wellness-record-coverage-link"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible("wellness-record-coverage-link", in: app.scrollViews.firstMatch))
+        bodyDetail.auditTap()
+        XCTAssertTrue(element("wellness-record-coverage-scroll").waitForExistence(timeout: 8))
+    }
+
+    func testPersonalRecordAndWorkoutImageSharePreviews() {
+        var configuration = launchConfiguration
+        configuration.scenario = .activityExerciseSeeded
+        launchApp(with: configuration)
+
+        navigateToActivity()
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("activity-section-pr", maxSwipes: 12))
+        app.buttons["activity-section-pr"].firstMatch.auditTap()
+        XCTAssertTrue(element("activity-personal-records-detail-screen").waitForExistence(timeout: 10))
+        let pr = app.buttons["activity-personal-records-share-button"].firstMatch
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("activity-personal-records-share-button", maxSwipes: 12))
+        capture("share-personal-record-root")
+        pr.auditTap()
+        XCTAssertTrue(element("share-image-sheet").waitForExistence(timeout: 10))
+        XCTAssertTrue(element("share-image-preview").waitForExistence(timeout: 10))
+        XCTAssertEqual(app.switches["share-image-date"].firstMatch.value as? String, "0")
+        capture("share-personal-record-preview")
+
+        // Relaunch to keep the second seeded route independent of the PR sheet state.
+        launchApp(with: configuration)
+        navigateToActivity()
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.activityRecentSeeAll, maxSwipes: 16))
+        app.buttons[AXID.activityRecentSeeAll].firstMatch.auditTap()
+        XCTAssertTrue(element(AXID.exerciseViewScreen).waitForExistence(timeout: 10))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("exercise-row-barbell-bench-press", maxSwipes: 10))
+        element("exercise-row-barbell-bench-press").auditTap()
+        let detail = app.scrollViews["exercise-session-detail-scroll"].firstMatch
+        XCTAssertTrue(detail.waitForExistence(timeout: 10))
+        let historyLink = app.buttons[AXID.exerciseSessionViewHistory].firstMatch
+        for _ in 0..<12 where !historyLink.isHittable { detail.swipeUp(velocity: .slow) }
+        XCTAssertTrue(historyLink.isHittable)
+        historyLink.auditTap()
+        let history = app.scrollViews[AXID.exerciseHistoryScreen].firstMatch
+        XCTAssertTrue(history.waitForExistence(timeout: 10))
+        let workoutShare = app.buttons.matching(
+            NSPredicate(format: "identifier BEGINSWITH %@", "exercise-history-share-")
+        ).firstMatch
+        for _ in 0..<12 where !workoutShare.isHittable { history.swipeUp(velocity: .slow) }
+        XCTAssertTrue(workoutShare.isHittable)
+        capture("share-workout-history-root")
+        workoutShare.auditTap()
+        XCTAssertTrue(element("share-image-sheet").waitForExistence(timeout: 10))
+        XCTAssertTrue(element("share-image-preview").waitForExistence(timeout: 10))
+        XCTAssertEqual(app.switches["share-image-date"].firstMatch.value as? String, "0")
+        capture("share-workout-history-preview")
+    }
+
+    func testCardioAtlasSharePreview() {
+        var configuration = launchConfiguration
+        configuration.scenario = .activityExerciseSeeded
+        configuration.additionalArguments.append("--ui-cardio-atlas-fixture")
+        launchApp(with: configuration)
+
+        navigateToActivity()
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(AXID.activityRecentSeeAll, maxSwipes: 16))
+        app.buttons[AXID.activityRecentSeeAll].firstMatch.auditTap()
+        XCTAssertTrue(element(AXID.exerciseViewScreen).waitForExistence(timeout: 10))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("exercise-row-running", maxSwipes: 10))
+        element("exercise-row-running").auditTap()
+        XCTAssertTrue(element("exercise-session-detail-scroll").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("cardio-atlas-share", maxSwipes: 12))
+        capture("share-cardio-atlas-root")
+        app.buttons["cardio-atlas-share"].firstMatch.auditTap()
+        XCTAssertTrue(element("cardio-atlas-share-screen").waitForExistence(timeout: 10))
+        XCTAssertTrue(element("cardio-atlas-share-preview").waitForExistence(timeout: 10))
+        XCTAssertTrue(element("cardio-atlas-share-action").waitForExistence(timeout: 15))
+        capture("share-cardio-atlas-preview")
     }
 
     func testPastEnergySharesSelectedDate() throws {

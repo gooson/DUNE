@@ -12,10 +12,17 @@ struct CardioEditionCard: View {
     let theme: AppTheme
     let location: WorkoutLocationPayload
     let mapImage: UIImage?
+    var showsDate = true
+    var shareAppearance: ColorScheme? = nil
 
     private var isContour: Bool { theme == .contourAtlas }
     private var isPoster: Bool { layout == .poster }
-    private var palette: Palette { Palette(contour: isContour, poster: isPoster) }
+    private var palette: Palette {
+        if let shareAppearance, let edition = ArtistThemeEdition.forTheme(theme) {
+            return Palette(edition: edition, scheme: shareAppearance)
+        }
+        return Palette(contour: isContour, poster: isPoster)
+    }
     private var hasMap: Bool { !location.route.isEmpty && mapImage != nil }
 
     var body: some View {
@@ -99,9 +106,12 @@ struct CardioEditionCard: View {
 
     var spokenSummary: String {
         var parts = [
-            session.activityType.displayName, session.date.formatted(date: .abbreviated, time: .omitted),
+            session.activityType.displayName,
             distanceValue + " km", String(localized: "Workout Time") + " " + durationValue
         ]
+        if showsDate {
+            parts.insert(session.date.formatted(date: .abbreviated, time: .omitted), at: 1)
+        }
         if let pace = metrics.pace {
             parts.append(String(localized: "Average Pace") + " " + Self.paceValue(pace) + " /km")
         }
@@ -124,9 +134,11 @@ struct CardioEditionCard: View {
             .font(.system(size: 14, weight: .bold))
             .foregroundStyle(palette.accent)
             Spacer()
-            Text(session.date, format: .dateTime.year().month().day())
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(palette.subtle)
+            if showsDate {
+                Text(session.date, format: .dateTime.year().month().day())
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(palette.subtle)
+            }
         }
         .padding(.bottom, 17)
         .background(alignment: .bottom) { palette.rule.frame(height: 1) }
@@ -190,7 +202,9 @@ struct CardioEditionCard: View {
 
     private var artwork: some View {
         Group {
-            if let image = ArtistThemeEdition.forTheme(theme)?.artwork(for: .today, scheme: isPoster ? .dark : .light).poster {
+            if let image = ArtistThemeEdition.forTheme(theme)?.artwork(
+                for: shareAppearance == nil ? .today : .train,
+                scheme: shareAppearance ?? (isPoster ? .dark : .light)).poster {
                 Image(uiImage: image)
                     .resizable().scaledToFill()
                     .frame(width: Self.size.width, height: 239)
@@ -250,5 +264,15 @@ private struct Palette {
         accent = Color(prefix + mode + "Accent")
         rule = Color(prefix + mode + "Rule")
         glow = Color(prefix + "Glow")
+    }
+
+    @MainActor
+    init(edition: ArtistThemeEdition, scheme: ColorScheme) {
+        background = edition.ground(for: scheme)
+        ink = edition.ink(for: scheme)
+        subtle = ink.opacity(0.72)
+        accent = edition.accent(for: scheme)
+        rule = edition.rim(for: scheme)
+        glow = edition.highlight
     }
 }

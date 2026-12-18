@@ -30,14 +30,14 @@ struct TodayEnergyCard<Destination: View>: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("today-energy-open")
-                    if let estimate,
-                       let snapshot = HeroShareSnapshot.energy(estimate, day: day, isExample: showsExample) {
-                        HeroShareButton(snapshot: snapshot)
-                    }
                 }
                 TodayEnergyReadout(point: estimate?.latest, showsExample: showsExample, availability: availability)
                 if let estimate, estimate.points.count > 1 {
                     TodayEnergyMiniTrend(estimate: estimate)
+                }
+                if let estimate,
+                   let snapshot = HeroShareSnapshot.energy(estimate, day: day, isExample: showsExample) {
+                    HeroShareFooter(snapshot: snapshot)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
