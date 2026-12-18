@@ -112,8 +112,9 @@ final class WatchCelebrationUITests: WatchUITestBaseCase {
 
         let secondSystemMetric = launcher.descendants(matching: .any)["watch.celebration.metric.1"].firstMatch
         let secondAppMetric = app.descendants(matching: .any)["watch.celebration.metric.1"].firstMatch
+        let content = systemContent.exists ? systemContent : appContent
         for _ in 0..<4 where !secondSystemMetric.isHittable && !secondAppMetric.isHittable {
-            launcher.swipeUp()
+            if content.isHittable { content.swipeUp() } else { launcher.swipeUp() }
         }
         let detail = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         detail.name = "watch-celebration-system-metrics-ko"
@@ -125,7 +126,9 @@ final class WatchCelebrationUITests: WatchUITestBaseCase {
         let predicate = NSPredicate(format: "label IN %@", ["보기", "View", "表示"])
         let systemAction = launcher.buttons.matching(predicate).firstMatch
         let appAction = app.buttons.matching(predicate).firstMatch
-        for _ in 0..<4 where !systemAction.isHittable && !appAction.isHittable { launcher.swipeUp() }
+        for _ in 0..<4 where !systemAction.isHittable && !appAction.isHittable {
+            if content.isHittable { content.swipeUp() } else { launcher.swipeUp() }
+        }
         XCTAssertTrue(systemAction.isHittable || appAction.isHittable, "The registered View action must be reachable")
         if systemAction.isHittable { systemAction.tap() } else { appAction.tap() }
         XCTAssertTrue(app.scrollViews["watch.celebration.reveal"].firstMatch.waitForExistence(timeout: 10),
