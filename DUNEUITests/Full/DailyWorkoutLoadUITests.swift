@@ -123,13 +123,19 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
         assertDirectLinksReachable()
         let evidence = app.buttons[ID.evidenceLink].firstMatch
         let contributions = app.buttons[ID.contributionsLink].firstMatch
-        if app.frame.width > 350 {
+        // A side rail can leave a narrow card in a wide window (Duo folded).
+        // Validate the actual adaptive layout and independent hit areas.
+        if abs(contributions.frame.midY - evidence.frame.midY) < 2 {
             XCTAssertLessThan(contributions.frame.minX, app.frame.maxX)
             XCTAssertGreaterThanOrEqual(contributions.frame.minX, evidence.frame.maxX - 1,
-                                        "Regular text must present independent links side by side")
-            XCTAssertLessThan(abs(contributions.frame.midY - evidence.frame.midY), 2,
-                              "Regular text links must share one row")
+                                        "Horizontal links must not overlap")
+        } else {
+            XCTAssertEqual(contributions.frame.minX, evidence.frame.minX, accuracy: 1)
+            XCTAssertGreaterThanOrEqual(contributions.frame.minY, evidence.frame.maxY - 1,
+                                        "Narrow content must stack the links without overlap")
         }
+        XCTAssertGreaterThanOrEqual(evidence.frame.height, 44)
+        XCTAssertGreaterThanOrEqual(contributions.frame.height, 44)
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(ID.card, maxSwipes: 8))
         XCTAssertTrue(element(ID.value).isHittable)
         XCTAssertTrue(element(ID.status).isHittable)
