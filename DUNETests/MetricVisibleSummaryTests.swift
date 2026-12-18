@@ -103,6 +103,15 @@ private struct VisibleSummaryHistory: MetricHistoryQuerying {
 @Suite("MetricDetail visible source publication")
 @MainActor
 struct MetricDetailVisibleSummaryTests {
+    @Test("Comparison viewport uses calendar days across the autumn time change")
+    func trendComparisonAcrossDaylightSaving() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: "America/Los_Angeles"))
+        let end = try #require(calendar.date(from: DateComponents(year: 2026, month: 11, day: 15)))
+        let start = try #require(calendar.date(byAdding: .day, value: -31, to: end))
+        #expect(MetricDetailViewModel.healthTrendReferenceDate(scrollPosition: start, referenceDate: end, calendar: calendar) == end)
+    }
+
     @Test("Monthly comparison uses accepted daily history and keeps the trend mode exclusive")
     func trendComparison() async throws {
         let calendar = Calendar.current

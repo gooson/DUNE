@@ -27,8 +27,9 @@ struct MetricDetailView: View {
                     VStack(alignment: .leading, spacing: DS.Spacing.xs) {
                         Text("Recorded period comparison")
                             .font(DS.Typography.sectionTitle)
-                        if let trendReferenceDate {
-                            Text(trendReferenceDate.formatted(.dateTime.year().month(.abbreviated).day()))
+                        if let trendReferenceDate,
+                           let lastComparedDay = Calendar.current.date(byAdding: .day, value: -1, to: trendReferenceDate) {
+                            Text(lastComparedDay.formatted(.dateTime.year().month(.abbreviated).day()))
                                 .font(.subheadline)
                                 .foregroundStyle(DS.Color.textSecondary)
                         }

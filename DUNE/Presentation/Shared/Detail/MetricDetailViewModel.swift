@@ -366,8 +366,9 @@ final class MetricDetailViewModel {
             return
         }
         let calendar = Calendar.current
-        let visibleEnd = scrollPosition.addingTimeInterval(selectedPeriod.visibleDomainSeconds)
-        let comparisonEnd = min(calendar.startOfDay(for: visibleEnd), calendar.startOfDay(for: source.referenceDate))
+        let comparisonEnd = Self.healthTrendReferenceDate(
+            scrollPosition: scrollPosition, referenceDate: source.referenceDate, calendar: calendar
+        )
         guard let comparisonStart = calendar.date(byAdding: .day, value: -31, to: comparisonEnd),
               source.coverage.start <= comparisonStart,
               source.coverage.end >= comparisonEnd else {
@@ -392,6 +393,12 @@ final class MetricDetailViewModel {
             return TrendAverageSegment(id: id, start: interval.start,
                                        end: interval.end.addingTimeInterval(-1), value: value, isRecent: recent)
         }
+    }
+
+    static func healthTrendReferenceDate(scrollPosition: Date, referenceDate: Date, calendar: Calendar) -> Date {
+        let start = calendar.startOfDay(for: scrollPosition)
+        let windowEnd = calendar.date(byAdding: .day, value: EvaluateHealthTrendUseCase.historyDays, to: start) ?? start
+        return min(windowEnd, calendar.startOfDay(for: referenceDate))
     }
 
     /// Keep dates without an observation empty in the comparison chart. The legacy

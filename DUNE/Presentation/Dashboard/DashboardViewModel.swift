@@ -111,8 +111,13 @@ final class DashboardViewModel {
     private(set) var pinnedCards: [VitalCardData] = []
     private(set) var healthTrendComparisons: [HealthMetric.Category: HealthTrendComparison] = [:]
     private var healthTrendQuery: any HealthTrendQuerying = HealthTrendQueryService()
+    private var canLoadHealthTrends = false
+    private var healthTrendRequestID = 0
 
-    func loadHealthTrendComparisons(canLoadHealthKitData: Bool = true) async {
+    func loadHealthTrendComparisons(canLoadHealthKitData: Bool) async {
+        canLoadHealthTrends = canLoadHealthKitData
+        healthTrendRequestID += 1
+        let requestID = healthTrendRequestID
         let arguments = ProcessInfo.processInfo.arguments
         let fixture = arguments.contains("--ui-health-trend-fixture") || arguments.contains("--ui-health-trend-gap")
         guard canLoadHealthKitData, (healthKitManager.isAvailable || fixture),
@@ -139,7 +144,7 @@ final class DashboardViewModel {
             for await (category, comparison) in group { if let comparison { result[category] = comparison } }
             return result
         }
-        guard !Task.isCancelled else { return }
+        guard !Task.isCancelled, healthTrendRequestID == requestID, canLoadHealthTrends else { return }
         healthTrendComparisons = next
     }
     private(set) var conditionCards: [VitalCardData] = []
@@ -273,7 +278,7 @@ final class DashboardViewModel {
         pinnedMetricsStore.save(categories)
         pinnedCategories = pinnedMetricsStore.load()
         invalidateFilteredMetrics()
-        Task { await loadHealthTrendComparisons() }
+        Task { await loadHealthTrendComparisons(canLoadHealthKitData: canLoadHealthTrends) }
     }
 
     private func updatePinnedMetrics() {
