@@ -5,11 +5,23 @@ import Testing
 private actor GoalDelivery: NotificationService {
     private var sent: [HealthInsight] = []
     let authorized: Bool
-    init(authorized: Bool = true) { self.authorized = authorized }
+    private var failuresRemaining: Int
+    init(authorized: Bool = true, failures: Int = 0) {
+        self.authorized = authorized
+        self.failuresRemaining = failures
+    }
     func requestAuthorization() async throws -> Bool { authorized }
     func isAuthorized() async -> Bool { authorized }
     func send(_ insight: HealthInsight) async { sent.append(insight) }
     func send(_ insight: HealthInsight, replacingIdentifier: String) async { sent.append(insight) }
+    func sendDailyGoal(_ insight: HealthInsight) async -> Bool {
+        if failuresRemaining > 0 {
+            failuresRemaining -= 1
+            return false
+        }
+        sent.append(insight)
+        return true
+    }
     func messages() -> [HealthInsight] { sent }
 }
 
@@ -45,6 +57,25 @@ struct DailyGoalNotificationCoordinatorTests {
         #expect(messages.first?.celebration?.metrics.count == 2)
     }
 
+    @Test("A failed delivery releases both goals for the next evaluation")
+    func failedDeliveryCanRecover() async {
+        let defaults = UserDefaults(suiteName: "goal.failure.\(UUID())")!
+        let delivery = GoalDelivery(failures: 1)
+        let throttle = NotificationThrottleStore(defaults: defaults)
+        let coordinator = DailyGoalNotificationCoordinator(delivery: delivery, stepsService: GoalSteps(value: nil),
+                                                          settings: NotificationSettingsStore(defaults: defaults), throttle: throttle)
+        let now = Date()
+        await coordinator.evaluate(now: now, steps: 12_345, water: (2100, 2000))
+        #expect(await delivery.messages().isEmpty)
+        #expect(throttle.canSend(for: .stepGoal, now: now))
+        #expect(throttle.canSend(for: .waterGoal, now: now))
+        await coordinator.evaluate(now: now, steps: 12_345, water: (2100, 2000))
+        await coordinator.evaluate(now: now, steps: 12_345, water: (2100, 2000))
+        #expect(await delivery.messages().count == 1)
+        #expect(!throttle.canSend(for: .stepGoal, now: now))
+        #expect(!throttle.canSend(for: .waterGoal, now: now))
+    }
+
     @Test("Late independent goal sends once without waiting")
     func lateWater() async {
         let (coordinator, delivery, _, _) = context()
@@ -72,6 +103,6 @@ struct DailyGoalNotificationCoordinatorTests {
         let (coordinator, delivery, throttle, _) = context(authorized: false)
         await coordinator.evaluate(steps: 12_000, water: nil)
         #expect(await delivery.messages().isEmpty)
-        #expect(throttle.claimDailyGoals([.stepGoal]) == [.stepGoal])
+        #expect(throttle.reserveDailyGoals([.stepGoal], now: Date())?.goals == [.stepGoal])
     }
 }

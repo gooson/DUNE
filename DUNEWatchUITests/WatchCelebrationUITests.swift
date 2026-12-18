@@ -42,6 +42,18 @@ final class WatchCelebrationUITests: WatchUITestBaseCase {
         XCTAssertTrue(reveal.waitForNonExistence(timeout: 5))
     }
 
+    func testPersonalRecordShowsPreviousAndImprovement() {
+        launchFixture("personalRecord")
+        let reveal = app.scrollViews["watch.celebration.reveal"].firstMatch
+        XCTAssertTrue(reveal.waitForExistence(timeout: 10))
+        let metric = app.descendants(matching: .any)["watch.celebration.metric.0"].firstMatch
+        for _ in 0..<5 where !metric.isHittable { reveal.swipeUp() }
+        XCTAssertTrue(metric.waitForExistence(timeout: 5) && metric.isHittable)
+        XCTAssertTrue(metric.label.contains("11.8"), metric.label)
+        XCTAssertTrue(metric.label.contains("+0.6"), metric.label)
+        addScreenshotAttachment(named: "watch-celebration-personalRecord-metric-ko")
+    }
+
     func testNotificationContentAndInvalidPayloadFallback() {
         launchFixture("water", alert: true)
         let alert = app.descendants(matching: .any)["watch.celebration.alert"].firstMatch

@@ -61,6 +61,15 @@ struct HealthTrendNotificationTests {
         #expect(restored.claimHealthTrend(comparison: comparison(), days: days(), now: now) == .none)
     }
 
+    @Test("An in-flight step goal coalesces a same-day trend push")
+    func reservedStepGoalCoalescesTrend() throws {
+        let defaults = UserDefaults(suiteName: "trend.reserved-goal.\(UUID())")!
+        let store = NotificationThrottleStore(defaults: defaults, calendar: calendar)
+        let reservation = try #require(store.reserveDailyGoals([.stepGoal], now: now))
+        #expect(store.claimHealthTrend(comparison: comparison(.steps), days: days(metric: .steps), now: now) == .inboxOnly)
+        store.finishDailyGoals(reservation, delivered: true)
+    }
+
     @Test("Legacy sleep message coalesces push but preserves new trend inbox once")
     func legacyCoalescing() async {
         let defaults = defaults()
@@ -250,6 +259,7 @@ private actor TrendDeliveryRecorder: NotificationService {
     func requestAuthorization() async throws -> Bool { false }
     func isAuthorized() async -> Bool { false }
     func send(_ insight: HealthInsight) async { count += 1 }
+    func sendDailyGoal(_ insight: HealthInsight) async -> Bool { false }
     func send(_ insight: HealthInsight, replacingIdentifier: String) async { count += 1 }
 }
 private actor TrendPushRecorder {

@@ -6,16 +6,18 @@ import Testing
 struct NotificationThrottleStoreTests {
 
     @Test("Grouped daily goals preserve the existing throttle and informational budget")
-    func groupedGoalBudget() {
+    func groupedGoalBudget() throws {
         let defaults = UserDefaults(suiteName: "test.daily-goals.\(UUID())")!
         let first = NotificationThrottleStore(defaults: defaults, dailyBudgetLimit: 1)
         let now = Date()
-        #expect(first.claimDailyGoals([.stepGoal, .waterGoal], now: now) == [.stepGoal, .waterGoal])
+        let reservation = try #require(first.reserveDailyGoals([.stepGoal, .waterGoal], now: now))
+        #expect(reservation.goals == [.stepGoal, .waterGoal])
+        first.finishDailyGoals(reservation, delivered: true)
         #expect(first.canSend(insight: makeInsight(type: .sleepComplete, title: "Sleep", body: "Recorded", severity: .informational), now: now))
         let reloaded = NotificationThrottleStore(defaults: defaults, dailyBudgetLimit: 1)
-        #expect(reloaded.claimDailyGoals([.stepGoal, .waterGoal], now: now).isEmpty)
+        #expect(reloaded.reserveDailyGoals([.stepGoal, .waterGoal], now: now) == nil)
         let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: now)!
-        #expect(reloaded.claimDailyGoals([.waterGoal], now: tomorrow) == [.waterGoal])
+        #expect(reloaded.reserveDailyGoals([.waterGoal], now: tomorrow)?.goals == [.waterGoal])
     }
 
     @Test("A prior legacy step alert cannot be included again in a new grouped goal")
@@ -23,7 +25,37 @@ struct NotificationThrottleStoreTests {
         let store = makeStore()
         let now = Date()
         store.recordSent(insight: makeInsight(type: .stepGoal, title: "Step", body: "Reached", severity: .celebration), now: now)
-        #expect(store.claimDailyGoals([.stepGoal, .waterGoal], now: now) == [.waterGoal])
+        #expect(store.reserveDailyGoals([.stepGoal, .waterGoal], now: now)?.goals == [.waterGoal])
+    }
+
+    @Test("Concurrent daily reservations have one owner and are persisted only on success")
+    func concurrentDailyReservations() async throws {
+        let defaults = UserDefaults(suiteName: "goal.reservation.\(UUID())")!
+        let store = NotificationThrottleStore(defaults: defaults)
+        let now = Date()
+        let reservations = await withTaskGroup(of: NotificationThrottleStore.DailyGoalReservation?.self) { group in
+            for _ in 0..<16 {
+                group.addTask { store.reserveDailyGoals([.stepGoal, .waterGoal], now: now) }
+            }
+            var results: [NotificationThrottleStore.DailyGoalReservation] = []
+            for await reservation in group {
+                if let reservation { results.append(reservation) }
+            }
+            return results
+        }
+        #expect(reservations.count == 1)
+        let reservation = try #require(reservations.first)
+        let restarted = NotificationThrottleStore(defaults: defaults)
+        #expect(restarted.canSend(for: .stepGoal, now: now))
+        #expect(restarted.canSend(for: .waterGoal, now: now))
+        store.finishDailyGoals(reservation, delivered: false)
+        let retry = try #require(store.reserveDailyGoals([.stepGoal, .waterGoal], now: now))
+        // A stale completion must not clear another owner's reservation.
+        store.finishDailyGoals(reservation, delivered: true)
+        #expect(store.reserveDailyGoals([.stepGoal, .waterGoal], now: now) == nil)
+        store.finishDailyGoals(retry, delivered: true)
+        #expect(!restarted.canSend(for: .stepGoal, now: now))
+        #expect(!restarted.canSend(for: .waterGoal, now: now))
     }
 
     // MARK: - Helpers

@@ -45,8 +45,8 @@ final class DailyGoalNotificationCoordinator: Sendable {
            settings.isEnabled(for: .waterGoal) {
             candidates.insert(.waterGoal)
         }
-        let claimed = throttle.claimDailyGoals(candidates, now: now)
-        guard !claimed.isEmpty else { return }
+        guard let reservation = throttle.reserveDailyGoals(candidates, now: now) else { return }
+        let claimed = reservation.goals
 
         let hasSteps = claimed.contains(.stepGoal)
         let hasWater = claimed.contains(.waterGoal)
@@ -74,7 +74,8 @@ final class DailyGoalNotificationCoordinator: Sendable {
         let insight = HealthInsight(type: hasSteps ? .stepGoal : .waterGoal, title: title,
                                     body: body, severity: .celebration, date: now,
                                     route: .notificationHub, celebration: snapshot)
-        await delivery.send(insight)
+        let delivered = await delivery.sendDailyGoal(insight)
+        throttle.finishDailyGoals(reservation, delivered: delivered)
     }
 }
 #endif

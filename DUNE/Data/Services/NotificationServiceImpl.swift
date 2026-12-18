@@ -43,20 +43,26 @@ final class NotificationServiceImpl: NotificationService, @unchecked Sendable {
     }
 
     func send(_ insight: HealthInsight) async {
-        await send(insight, identifier: nil)
+        _ = await send(insight, identifier: nil)
     }
 
     func send(_ insight: HealthInsight, replacingIdentifier: String) async {
-        await send(insight, identifier: replacingIdentifier)
+        _ = await send(insight, identifier: replacingIdentifier)
     }
 
-    private func send(_ insight: HealthInsight, identifier: String?) async {
+    func sendDailyGoal(_ insight: HealthInsight) async -> Bool {
+        guard insight.type == .stepGoal || insight.type == .waterGoal,
+              insight.celebration?.encoded() != nil else { return false }
+        return await send(insight, identifier: nil, removeFailedInboxItem: true)
+    }
+
+    private func send(_ insight: HealthInsight, identifier: String?, removeFailedInboxItem: Bool = false) async -> Bool {
         // Trend opt-in controls inbox creation independently of system permission.
         let isTrend = insight.type == .healthTrend
         let authorized = await isAuthorized()
-        guard isTrend || authorized else { return }
+        guard isTrend || authorized else { return false }
         let inboxItem = inboxManager.recordSentInsight(insight)
-        guard authorized else { return }
+        guard authorized else { return false }
 
         let content = UNMutableNotificationContent()
         content.title = insight.title
@@ -76,21 +82,28 @@ final class NotificationServiceImpl: NotificationService, @unchecked Sendable {
             trigger: nil  // Deliver immediately
         )
 
+        var accepted = false
         do {
             try await submitRequest(request)
+            accepted = true
             AppLogger.notification.info("[NotificationService] Sent: \(insight.type.rawValue, privacy: .public) — \(insight.title, privacy: .private)")
         } catch {
             AppLogger.notification.error("[NotificationService] Send failed: \(error.localizedDescription)")
-            guard insight.celebration != nil, await isAuthorized() else { return }
-            // Retry the same request ID and inbox item once; re-evaluating a claimed
-            // goal could otherwise create a second history entry or duplicate alert.
-            do {
-                try await submitRequest(request)
-                AppLogger.notification.info("[NotificationService] Celebration submission recovered")
-            } catch {
-                AppLogger.notification.error("[NotificationService] Celebration retry failed: \(error.localizedDescription, privacy: .private)")
+            if insight.celebration != nil, await isAuthorized() {
+                // Both attempts share the same request and inbox item.
+                do {
+                    try await submitRequest(request)
+                    accepted = true
+                    AppLogger.notification.info("[NotificationService] Celebration submission recovered")
+                } catch {
+                    AppLogger.notification.error("[NotificationService] Celebration retry failed: \(error.localizedDescription, privacy: .private)")
+                }
             }
         }
+        if !accepted, removeFailedInboxItem {
+            _ = inboxManager.delete(id: inboxItem.id)
+        }
+        return accepted
     }
 
     private func submitRequest(_ request: UNNotificationRequest) async throws {

@@ -353,6 +353,11 @@ private struct WatchCelebrationMetrics: View {
                 if let reference = metric.reference, let kind = metric.referenceKind {
                     Text(verbatim: "\(kind == .goal ? String(localized: "Goal") : String(localized: "Previous")) \(Self.formatted(reference, unit: metric.unit))")
                         .font(.caption2).foregroundStyle(.secondary)
+                    if snapshot.kind == .personalRecord, kind == .previous {
+                        let delta = metric.value - reference
+                        Text(verbatim: "\(delta < 0 ? "−" : "+")\(Self.formatted(abs(delta), unit: metric.unit))")
+                            .font(.caption2.weight(.semibold)).foregroundStyle(color)
+                    }
                 }
             }
             Spacer(minLength: 0)

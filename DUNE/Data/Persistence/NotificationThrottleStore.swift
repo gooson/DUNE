@@ -17,6 +17,40 @@ final class NotificationThrottleStore: @unchecked Sendable {
     let bodyCompositionDebounceSeconds: TimeInterval
     private let queue = DispatchQueue(label: "com.dune.notification-throttle-store")
 
+    struct DailyGoalReservation: Sendable {
+        let id: UUID
+        let goals: Set<HealthInsight.InsightType>
+        let date: Date
+    }
+
+    private var dailyGoalReservations: [UUID: DailyGoalReservation] = [:]
+
+    /// Reserve in memory; a crash before submission must not consume persisted slots.
+    func reserveDailyGoals(_ candidates: Set<HealthInsight.InsightType>, now: Date) -> DailyGoalReservation? {
+        queue.sync {
+            let goals = candidates.intersection([.stepGoal, .waterGoal]).filter {
+                canSendTypeLocked(for: $0, now: now)
+            }
+            guard !goals.isEmpty else { return nil }
+            let reservation = DailyGoalReservation(id: UUID(), goals: goals, date: now)
+            dailyGoalReservations[reservation.id] = reservation
+            return reservation
+        }
+    }
+
+    func finishDailyGoals(_ reservation: DailyGoalReservation, delivered: Bool) {
+        queue.sync {
+            guard let owned = dailyGoalReservations.removeValue(forKey: reservation.id), delivered else { return }
+            for type in owned.goals {
+                let previous = defaults.object(forKey: keyPrefix + type.rawValue) as? Date
+                // A delayed previous-day completion cannot replace a newer receipt.
+                if previous.map({ $0 < owned.date }) ?? true {
+                    recordSentTypeLocked(for: type, now: owned.date)
+                }
+            }
+        }
+    }
+
     private enum Keys {
         static let dailyCountDateSuffix = "dailyCountDate"
         static let dailyCountSuffix = "dailyCount"
@@ -24,19 +58,6 @@ final class NotificationThrottleStore: @unchecked Sendable {
         static let bodyCompositionLastSentSuffix = "bodyCompositionLastSent"
         static let bodyCompositionBufferSuffix = "bodyCompositionBuffer"
         static let nightlyHRV = "nightlyHRV"
-    }
-
-    /// Claims newly reached goals atomically using the existing per-type throttle keys.
-    /// Celebrations remain exempt from the informational notification budget.
-    func claimDailyGoals(_ candidates: Set<HealthInsight.InsightType>, now: Date = Date()) -> Set<HealthInsight.InsightType> {
-        queue.sync {
-            let allowed: Set<HealthInsight.InsightType> = [.stepGoal, .waterGoal]
-            let fresh = candidates.intersection(allowed).filter { type in
-                canSendTypeLocked(for: type, now: now)
-            }
-            for type in fresh { recordSentTypeLocked(for: type, now: now) }
-            return fresh
-        }
     }
 
     init(
@@ -166,7 +187,10 @@ final class NotificationThrottleStore: @unchecked Sendable {
                 + [defaults.object(forKey: keyPrefix + "trend.sent." + comparison.metric.rawValue) as? Date].compactMap { $0 }
             if comparison.metric == .hrv, let last = nightlyHRVStateLocked().lastSentAt { lastDates.append(last) }
             // The health policy is metric-specific and also coalesces legacy health alerts.
-            let coalesced = lastDates.contains { calendar.isDate($0, inSameDayAs: now) || now.timeIntervalSince($0) < dedupWindowSeconds }
+            let reserved = dailyGoalReservations.values.contains { reservation in
+                !reservation.goals.isDisjoint(with: related) && calendar.isDate(reservation.date, inSameDayAs: now)
+            }
+            let coalesced = reserved || lastDates.contains { calendar.isDate($0, inSameDayAs: now) || now.timeIntervalSince($0) < dedupWindowSeconds }
             defaults.set(now, forKey: keyPrefix + "trend.sent." + comparison.metric.rawValue)
             return coalesced ? .inboxOnly : .deliver
         }
@@ -185,6 +209,9 @@ final class NotificationThrottleStore: @unchecked Sendable {
     // MARK: - Type Throttle
 
     private func canSendTypeLocked(for type: HealthInsight.InsightType, now: Date) -> Bool {
+        if dailyGoalReservations.values.contains(where: {
+            $0.goals.contains(type) && calendar.isDate($0.date, inSameDayAs: now)
+        }) { return false }
         // A trend coalesces related legacy messages without modifying their own
         // cooldown (notably the separate seven-day nightly HRV interval).
         if isCoalescedByTrendLocked(type: type, now: now) { return false }

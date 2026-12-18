@@ -5,9 +5,14 @@ import UserNotifications
 
 private actor CelebrationSubmissionProbe {
     private(set) var identifiers: [String] = []
+    private var failuresRemaining: Int
+    init(failures: Int = 1) { failuresRemaining = failures }
     func submit(identifier: String) throws {
         identifiers.append(identifier)
-        if identifiers.count == 1 { throw CocoaError(.fileWriteUnknown) }
+        if failuresRemaining > 0 {
+            failuresRemaining -= 1
+            throw CocoaError(.fileWriteUnknown)
+        }
     }
 }
 
@@ -110,4 +115,25 @@ struct CelebrationSnapshotTests {
         #expect(Set(identifiers).count == 1)
         #expect(inbox.items().count == 1)
     }
+    @Test("Two failed daily submissions remove failed history and allow a clean retry")
+    func dailySubmissionFailure() async throws {
+        let defaults = try #require(UserDefaults(suiteName: "CelebrationFailureTests.\(UUID().uuidString)"))
+        let inbox = NotificationInboxManager(store: NotificationInboxStore(defaults: defaults), badgeUpdater: { _ in })
+        let probe = CelebrationSubmissionProbe(failures: 2)
+        let service = NotificationServiceImpl(inboxManager: inbox, authorizationCheck: { true },
+                                              submit: { try await probe.submit(identifier: $0.identifier) })
+        let insight = HealthInsight(type: .stepGoal, title: "Goal", body: "Steps", severity: .celebration,
+                                    celebration: snapshot())
+        #expect(await service.sendDailyGoal(insight) == false)
+        let failedIDs = await probe.identifiers
+        #expect(failedIDs.count == 2)
+        #expect(Set(failedIDs).count == 1)
+        #expect(inbox.items().isEmpty)
+        #expect(await service.sendDailyGoal(insight))
+        let submittedIDs = await probe.identifiers
+        #expect(submittedIDs.count == 3)
+        #expect(inbox.items().count == 1)
+        #expect(inbox.items().first?.id == submittedIDs.last)
+    }
+
 }
