@@ -303,6 +303,7 @@ class UnitRunnerTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertEqual(commands[0][0], "build-for-testing")
             self.assertIn("generic/platform=iOS Simulator", commands[0])
+            self.assertIn("ARCHS=" + os.uname().machine, commands[0])
             self.assertIn("-showdestinations", commands[1])
             self.assertEqual(commands[2][0], "test-without-building")
             self.assertEqual(option_values(commands[2], "-only-testing"), ["DUNETests"])

@@ -330,6 +330,11 @@ run_suite() {
             -derivedDataPath "$DERIVED_DATA_DIR"
             ${XCODEBUILD_RESOURCE_ARGS[@]+"${XCODEBUILD_RESOURCE_ARGS[@]}"}
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO)
+        if [[ "$platform" == "iOS" ]]; then
+            # A generic destination otherwise builds both simulator architectures.
+            # The owned simulator can execute the host architecture directly.
+            build_cmd+=("ARCHS=$(uname -m)")
+        fi
         if [[ "$DRY_RUN" -eq 1 ]]; then
             printf 'DRY_RUN_COMMAND='
             printf '%q ' "${build_cmd[@]}"
