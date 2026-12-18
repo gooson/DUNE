@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -37,10 +38,10 @@ class ShipTests(unittest.TestCase):
         return subprocess.run(["git", *args], cwd=root, check=True, capture_output=True,
                               text=True).stdout.strip()
 
-    def command(self, *args, root=None, data=None, ok=True):
+    def command(self, *args, root=None, data=None, ok=True, chat="test-chat"):
         result = subprocess.run([sys.executable, "-B", str(SHIP), *args, "--branch", BRANCH],
                                 cwd=root or self.linked, input=json.dumps(data) if data is not None else None,
-                                text=True, capture_output=True)
+                                text=True, capture_output=True, env=dict(os.environ, CODEX_THREAD_ID=chat))
         if ok:
             self.assertEqual(result.returncode, 0, result.stderr)
             return json.loads(result.stdout)
@@ -142,13 +143,47 @@ class ShipTests(unittest.TestCase):
         self.git(self.primary, "worktree", "remove", str(self.linked))
         self.mark("worktree", root=self.primary)
         self.assertFalse(self.command("cleanup-check", root=self.primary)["worktree_present"])
-        self.mark("remote-branch", root=self.primary)
+        self.assertIn("fresh remote", self.mark("remote-branch", root=self.primary, ok=False))
+        self.command("finalize", "--pr", "123", "--head", self.head, "--step", "remote-branch",
+                     "--status", "done", "--reason", "fresh readback", "--input", "-", root=self.primary,
+                     data=self.snapshot(state="merged", merge=merged, remote=False))
         report = self.command("report", root=self.primary)
         self.assertEqual(report["last_observation"]["decision"], "merged")
         self.assertEqual(report["finalization"]["main-sync"], "deferred")
         self.assertEqual(report["finalization"]["worktree"], "done")
         self.assertEqual((self.primary / "user-edits").read_text(), "preserve\n")
         self.assertIn("known PR", self.observe(self.snapshot(pr=False, remote=False), root=self.primary, ok=False))
+
+    def test_completed_shipment_can_reuse_branch_without_old_pr_identity(self):
+        self.begin()
+        self.attach()
+        self.git(self.primary, "merge", "--no-ff", BRANCH, "-m", "merge fixture")
+        merged = self.git(self.primary, "rev-parse", "HEAD")
+        self.observe(self.snapshot(state="merged", merge=merged, remote=False))
+        self.mark("main-sync", root=self.primary)
+        self.mark("project-regen", "skipped", root=self.primary)
+        self.mark("owned-resources", root=self.primary)
+        self.git(self.primary, "worktree", "remove", str(self.linked))
+        self.mark("worktree", root=self.primary)
+        self.git(self.primary, "branch", "-d", BRANCH)
+        self.mark("local-branch", root=self.primary)
+        self.command("finalize", "--pr", "123", "--head", self.head, "--step", "remote-branch",
+                     "--status", "done", "--reason", "fresh readback", "--input", "-", root=self.primary,
+                     data=self.snapshot(state="merged", merge=merged, remote=False))
+        self.assertEqual(self.command("report", root=self.primary)["outstanding"], [])
+        self.observe(self.snapshot(state="merged", merge=merged), root=self.primary)
+        self.assertIn("remote-branch", self.command("report", root=self.primary)["outstanding"])
+        self.command("finalize", "--pr", "123", "--head", self.head, "--step", "remote-branch",
+                     "--status", "done", "--reason", "fresh readback", "--input", "-", root=self.primary,
+                     data=self.snapshot(state="merged", merge=merged, remote=False))
+        self.git(self.primary, "worktree", "add", "-b", BRANCH, str(self.linked))
+        self.git(self.linked, "commit", "--allow-empty", "-m", "new shipment")
+        self.head = self.git(self.linked, "rev-parse", "HEAD")
+        contract = self.begin()
+        self.assertGreater(contract["shipment"], 1)
+        new_pr = self.snapshot(required=[])
+        new_pr["pr"]["number"] = 124
+        self.assertEqual(self.observe(new_pr)["decision"], "attach_pr")
 
     def test_new_head_preserves_prior_contract_and_invalidates_receipts(self):
         self.begin()
@@ -175,6 +210,16 @@ class ShipTests(unittest.TestCase):
         receipt.rename(ledger / "backup")
         receipt.symlink_to(ledger / "backup")
         self.assertIn("symlink", self.command("report", ok=False))
+
+    def test_changed_same_head_contract_and_other_chat_require_fresh_observation(self):
+        self.begin("--optional-ci", "local")
+        self.validate()
+        self.attach()
+        self.assertEqual(self.observe(self.snapshot(required=[]))["decision"], "merge_candidate")
+        self.assertEqual(self.observe(self.snapshot(required=[]), chat="new-chat")["decision"], "attach_pr")
+        self.begin("--optional-ci", "local", "--require-check", "Additional CI", "--reason", "User changed condition")
+        self.assertIsNone(self.command("report")["last_observation"])
+        self.assertEqual(self.observe(self.snapshot(required=[]))["decision"], "wait_checks")
 
     def test_busy_ledger_never_overwrites_history(self):
         import fcntl

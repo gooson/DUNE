@@ -183,7 +183,7 @@ python3 -B scripts/codex-ship.py begin --branch codex/example \
 python3 -B scripts/codex-ship.py report --branch codex/example
 ```
 
-`report --history`는 전체 이력이 필요한 경우에만 사용한다. GitHub 조회를 완료한 뒤 아래 구조의 JSON을 ignored `.codex-checks/` 또는 임시 파일에 저장하거나 stdin에 넘긴다. 이 예시의 SHA/PR/검사 값은 placeholder이므로 실제 조회 값으로 교체한다. 원격 ref가 조회 성공 후 없으면 `remote_head`는 `null`, 해당 브랜치의 PR 부재가 확인되면 `pr`은 `null`이다. 조회 실패/불완전한 목록을 부재로 기록하지 않는다. 필수 검사 조회 실패는 `required_checks: null`, 완전한 check 조회가 아니면 `checks_complete: false`로 기록한다. GitHub에서 실제 필수 검사가 없음을 확인한 경우에만 빈 배열을 쓴다.
+`report --history`는 전체 이력이 필요한 경우에만 사용한다. 계약이 변경된 경우 같은 head라도 새 관측이 필요하다. GitHub 조회를 완료한 뒤 아래 구조의 JSON을 ignored `.codex-checks/` 또는 임시 파일에 저장하거나 stdin에 넘긴다. 이 예시의 SHA/PR/검사 값은 placeholder이므로 실제 조회 값으로 교체한다. 원격 ref가 조회 성공 후 없으면 `remote_head`는 `null`, 해당 브랜치의 PR 부재가 확인되면 `pr`은 `null`이다. 조회 실패/불완전한 목록을 부재로 기록하지 않는다. 필수 검사 조회 실패는 `required_checks: null`, 완전한 check 조회가 아니면 `checks_complete: false`로 기록한다. GitHub에서 실제 필수 검사가 없음을 확인한 경우에만 빈 배열을 쓴다.
 
 ```json
 {
@@ -210,6 +210,6 @@ python3 -B scripts/codex-ship.py finalize --branch codex/example --pr 123 \
   --head "$head_sha" --step attachment --status done --reason 'PR attachment list confirmed'
 ```
 
-`observe`의 `decision`이 다음 미완 단계다. `merge_candidate`에 도달했어도 현재 PR head/base·GitHub 필수 검사와 보호 규칙·최종 검토·첨부·승인 범위를 실제로 다시 대조한다. 원격 상태 변경 후 새 관측을 기록한다. PR 생성·첨부·머지와 원격 브랜치 삭제는 기존 승인된 도구로 실행한다. 머지 후 `main-sync`, `project-regen`, `owned-resources`, `worktree`, `local-branch`, `remote-branch`는 `finalize --step`에 `done`/`deferred`/해당 없음 `skipped`와 확인 근거를 기록한다. 주 체크아웃에 이전 변경이 있어 `main` 동기화가 지연되더라도 head/merge/ownership과 최신 origin/main을 확인한 `cleanup-check` 결과를 활용해 검증된 own 작업만 종료할 수 있다. `report` 단독 결과로 remote write나 삭제를 실행하지 않는다. 활성 프로세스/ignored 파일·소유 자원·잠금 점검은 기존 종료 절차를 적용한다.
+첨부 완료 영수증은 실제 `CODEX_THREAD_ID`에 귀속된다. 다른 채팅에서 재개할 때는 현재 `list_attachments` 결과로 새 `attachment` 기록을 남긴다. `observe`의 `decision`이 다음 미완 단계다. `merge_candidate`에 도달했어도 현재 PR head/base·GitHub 필수 검사와 보호 규칙·최종 검토·첨부·승인 범위를 실제로 다시 대조한다. 원격 상태 변경 후 새 관측을 기록한다. PR 생성·첨부·머지와 원격 브랜치 삭제는 기존 승인된 도구로 실행한다. 머지 후 `main-sync`, `project-regen`, `owned-resources`, `worktree`, `local-branch`, `remote-branch`는 `finalize --step`에 `done`/`deferred`/해당 없음 `skipped`와 확인 근거를 기록한다. `remote-branch`를 `done`으로 기록할 때는 제거 후 새 원격 ref 확인 결과를 `--input <snapshot>`으로 같은 호출에 전달한다. 주 체크아웃에 이전 변경이 있어 `main` 동기화가 지연되더라도 head/merge/ownership과 최신 origin/main을 확인한 `cleanup-check` 결과를 활용해 검증된 own 작업만 종료할 수 있다. `report` 단독 결과로 remote write나 삭제를 실행하지 않는다. 활성 프로세스/ignored 파일·소유 자원·잠금 점검은 기존 종료 절차를 적용한다.
 
 CI unit workflow는 job 시작 시각부터 setup 경과를 차감하고 진단·artifact 시간을 남긴 deadline으로 표준 실행기를 호출한다. `.xcodebuild/unit-test-progress.json`은 마지막 관측 test, 단계 경과, 종료 이유를 제공한다. 이는 진단 자료이며 전체 유닛 테스트 통과 근거는 기존 실행기의 실제 결과로 판정한다. 동일 head의 완료된 job과 로컬 evidence는 재사용한다. 동작 검증이 모두 완료된 선택 CI의 인프라 취소는 선택 CI 정책에 따라 결정하고, 실패·누락·시간 초과를 성공으로 기록하지 않는다.

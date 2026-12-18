@@ -77,6 +77,16 @@ def ledger(root, branch):
             index = len(events) + 1
             if path.name != f"{index:08}.json" or event.get("sequence") != index or event.get("branch") != branch or event.get("repository") != REPO:
                 raise ValueError("ship ledger is inconsistent")
+            # Earlier provisional receipts used the immediately preceding contract.
+            # Preserve those immutable records and associate them on read.
+            if event.get("kind") == "contract":
+                event.setdefault("shipment", 1)
+            else:
+                contract = last_event(events, "contract")
+                if contract is None:
+                    raise ValueError("shipment event lacks a contract")
+                event.setdefault("shipment", contract["shipment"])
+                event.setdefault("contract_sequence", contract["sequence"])
             events.append(event)
         yield store, events
 
@@ -101,9 +111,11 @@ def append(store, events, branch, event):
     return event
 
 
-def last_event(events, kind, head=None):
-    return next((event for event in reversed(events)
-                 if event.get("kind") == kind and (head is None or event.get("head") == head)), None)
+def last_event(events, kind, head=None, *, contract_sequence=None, shipment=None):
+    return next((event for event in reversed(events) if event.get("kind") == kind
+                 and (head is None or event.get("head") == head)
+                 and (contract_sequence is None or event.get("contract_sequence") == contract_sequence)
+                 and (shipment is None or event.get("shipment") == shipment)), None)
 
 
 def contract_for(events):
@@ -118,17 +130,25 @@ def begin(root, store, events, branch, args):
     policy = {"local_phases": names(args.local_phase), "user_checks": names(args.require_check),
               "all_checks": args.require_all_checks, "optional_ci": args.optional_ci}
     previous = last_event(events, "contract")
-    if previous and policy != previous["policy"] and not args.reason:
-        raise ValueError("changed verification contract requires its reason")
-    if previous and previous["head"] == head and previous["policy"] == policy:
-        if previous["worktree"] != str(root):
-            raise ValueError("contract is owned by a different checkout")
-        return previous
-    if previous and last_event(events, "observation", previous["head"]) and last_event(
-            events, "observation", previous["head"])["decision"] == "merged":
-        raise ValueError("merged shipment must be finalized before starting another branch")
-    return append(store, events, branch, {"kind": "contract", "head": head, "policy": policy,
-                                         "worktree": str(root), "reason": args.reason})
+    shipment = len(events) + 1
+    if previous:
+        previous_observation = last_event(events, "observation", contract_sequence=previous["sequence"])
+        if previous_observation and previous_observation["decision"] == "merged" and previous["head"] != head:
+            finalized = finalization_status(events, previous, previous_observation)
+            if any(finalized.get(step) not in ("done", "skipped") for step in STEPS):
+                raise ValueError("merged shipment must be finalized before reusing its branch")
+        else:
+            shipment = previous["shipment"]
+            if previous_observation and previous_observation["decision"] == "merged" and previous["policy"] != policy:
+                raise ValueError("cannot change the verification contract after merge")
+            if policy != previous["policy"] and not args.reason:
+                raise ValueError("changed verification contract requires its reason")
+            if previous["head"] == head and previous["policy"] == policy:
+                if previous["worktree"] != str(root):
+                    raise ValueError("contract is owned by a different checkout")
+                return previous
+    return append(store, events, branch, {"kind": "contract", "head": head, "shipment": shipment,
+                                         "policy": policy, "worktree": str(root), "reason": args.reason})
 
 
 def normalized_snapshot(snapshot, branch, head):
@@ -195,9 +215,18 @@ def local_evidence(root, branch, contract):
     return {"current": bool(results) and all(status == "passed" for status in results.values()), "phases": results}
 
 
-def attached(events, pr):
+def chat_identity():
+    value = os.getenv("CODEX_THREAD_ID")
+    return require_name(value) if value else None
+
+
+def attached(events, contract, pr):
+    chat = chat_identity()
+    if chat is None:
+        return False
     latest = next((event for event in reversed(events) if event.get("kind") == "finalization"
-                   and event.get("step") == "attachment" and event.get("pr") == pr), None)
+                   and event.get("shipment") == contract["shipment"] and event.get("step") == "attachment"
+                   and event.get("pr") == pr and event.get("chat_id") == chat), None)
     return bool(latest and latest["status"] == "done")
 
 
@@ -250,10 +279,12 @@ def observe(root, store, events, branch, raw):
     head = contract["head"]
     snapshot = normalized_snapshot(raw, branch, head)
     previous_merge = next((event for event in reversed(events) if event.get("kind") == "observation"
+                           and event.get("shipment") == contract["shipment"]
                            and event.get("head") == head and event.get("decision") == "merged"), None)
     pr = snapshot["pr"]
     known_pr = next((event["snapshot"]["pr"] for event in reversed(events)
-                     if event.get("kind") == "observation" and event["snapshot"]["pr"]), None)
+                     if event.get("kind") == "observation" and event.get("shipment") == contract["shipment"]
+                     and event["snapshot"]["pr"]), None)
     if known_pr and (not pr or known_pr["number"] != pr["number"]):
         raise ValueError("observation does not match the known PR")
     if previous_merge and (not pr or pr["state"] != "merged" or pr["merge_sha"] != previous_merge["snapshot"]["pr"]["merge_sha"]):
@@ -265,14 +296,15 @@ def observe(root, store, events, branch, raw):
         except (ValueError, subprocess.SubprocessError):
             pass
     decision, reason = decide(snapshot, dict(contract["policy"], head=head), local["current"],
-                              bool(pr and attached(events, pr["number"])))
-    return append(store, events, branch, {"kind": "observation", "head": head, "snapshot": snapshot,
-                                         "local": local, "decision": decision, "reason": reason})
+                              bool(pr and attached(events, contract, pr["number"])))
+    return append(store, events, branch, {"kind": "observation", "head": head, "shipment": contract["shipment"],
+                                         "contract_sequence": contract["sequence"], "chat_id": chat_identity(),
+                                         "snapshot": snapshot, "local": local, "decision": decision, "reason": reason})
 
 
 def finalize(root, store, events, branch, args):
     contract = contract_for(events)
-    observed = last_event(events, "observation", contract["head"])
+    observed = last_event(events, "observation", contract_sequence=contract["sequence"])
     if not observed or not observed["snapshot"]["pr"]:
         raise ValueError("record a fresh PR observation first")
     pr = observed["snapshot"]["pr"]
@@ -282,6 +314,8 @@ def finalize(root, store, events, branch, args):
         raise ValueError("finalization requires confirmed remote merge")
     if args.pr != pr["number"] or args.head != contract["head"]:
         raise ValueError("finalization does not match verified PR and head")
+    if args.step == "attachment" and chat_identity() is None:
+        raise ValueError("attachment needs the current Codex chat identity")
     if args.status == "done":
         if args.step == "main-sync":
             git(root, "merge-base", "--is-ancestor", pr["merge_sha"], "refs/heads/main")
@@ -294,17 +328,21 @@ def finalize(root, store, events, branch, args):
         elif args.step == "local-branch":
             if git(root, "for-each-ref", "--format=%(refname)", f"refs/heads/{branch}"):
                 raise ValueError("local branch is still present")
-        elif args.step == "remote-branch" and observed["snapshot"]["remote_head"] is not None:
-            raise ValueError("remote branch is still present in last observation")
-    return append(store, events, branch, {"kind": "finalization", "head": contract["head"],
-                "pr": pr["number"], "merge_sha": pr.get("merge_sha"), "step": args.step,
+        elif args.step == "remote-branch":
+            if args.input is None:
+                raise ValueError("remote branch completion requires a fresh remote snapshot via --input")
+            current = observe(root, store, events, branch, read_snapshot(args.input))
+            if current["decision"] != "merged" or current["snapshot"]["remote_head"] is not None:
+                raise ValueError("remote branch is still present or merge is unconfirmed")
+    return append(store, events, branch, {"kind": "finalization", "head": contract["head"], "shipment": contract["shipment"],
+                "contract_sequence": contract["sequence"], "chat_id": chat_identity(), "pr": pr["number"], "merge_sha": pr.get("merge_sha"), "step": args.step,
                 "status": args.status, "reason": require_name(args.reason)})
 
 
 def cleanup_check(root, events, branch):
     """Read-only proof for the current shipment's owner-scoped cleanup."""
     contract = contract_for(events)
-    observed = last_event(events, "observation", contract["head"])
+    observed = last_event(events, "observation", contract_sequence=contract["sequence"])
     if not observed or observed["decision"] != "merged":
         raise ValueError("remote merge is not confirmed")
     pr = observed["snapshot"]["pr"]
@@ -340,22 +378,38 @@ def cleanup_check(root, events, branch):
             "notice": "owner authorization, process/ignored-file inventory, resource checks and locks remain required"}
 
 
-def report(events, include_history=False):
-    contract = contract_for(events)
-    observation = last_event(events, "observation", contract["head"])
+def finalization_status(events, contract, observation, chat=None):
     latest = {}
     if observation and observation["snapshot"]["pr"]:
         number = observation["snapshot"]["pr"]["number"]
         for event in events:
-            if event.get("kind") == "finalization" and event.get("pr") == number and (
-                    event["head"] == contract["head"] or event["step"] == "attachment"):
+            if (event.get("kind") != "finalization" or event.get("pr") != number
+                    or event.get("shipment") != contract["shipment"]):
+                continue
+            if event["step"] == "attachment":
+                if event.get("chat_id") is not None and (chat is None or event["chat_id"] == chat):
+                    latest[event["step"]] = event["status"]
+            elif event.get("contract_sequence") == contract["sequence"]:
                 latest[event["step"]] = event["status"]
+    if observation and observation["snapshot"]["remote_head"] is not None and latest.get("remote-branch") == "done":
+        latest["remote-branch"] = "deferred"
+    return latest
+
+
+def report(events, include_history=False):
+    contract = contract_for(events)
+    observation = last_event(events, "observation", contract_sequence=contract["sequence"])
+    latest = finalization_status(events, contract, observation, chat_identity() or "missing-chat")
     result = {"contract": contract, "last_observation": observation, "finalization": latest,
               "outstanding": [step for step in STEPS if latest.get(step) not in ("done", "skipped")],
               "history_count": len(events), "notice": "historical observations; refresh remote state before any write"}
     if include_history:
         result["history"] = events
     return result
+
+
+def read_snapshot(path):
+    return json.load(sys.stdin) if path == "-" else json.loads(Path(path).read_text())
 
 
 def main():
@@ -380,6 +434,7 @@ def main():
             item.add_argument("--step", choices=STEPS, required=True)
             item.add_argument("--status", choices=("done", "deferred", "skipped"), required=True)
             item.add_argument("--reason", required=True)
+            item.add_argument("--input", help="fresh remote snapshot for remote-branch completion")
     args = parser.parse_args()
     try:
         root = PIPELINE.CHECK.repo_root()
@@ -388,7 +443,7 @@ def main():
             if args.action == "begin":
                 result = begin(root, store, events, branch, args)
             elif args.action == "observe":
-                raw = json.load(sys.stdin) if args.input == "-" else json.loads(Path(args.input).read_text())
+                raw = read_snapshot(args.input)
                 result = observe(root, store, events, branch, raw)
             elif args.action == "finalize":
                 result = finalize(root, store, events, branch, args)

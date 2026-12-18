@@ -88,11 +88,11 @@ def run_unit_job(platform, job_started, job_minutes, reserve_seconds, log_dir, c
             with process.stdout:
                 for line in process.stdout:
                     log.write(line)
-                    log.flush()
                     print(line, end="", flush=True)
                     elapsed = time.monotonic() - started
                     phase_changed = track_line(progress, line, elapsed)
                     if phase_changed or elapsed - last_checkpoint >= 5:
+                        log.flush()
                         progress["elapsed_seconds"] = round(elapsed, 2)
                         write_progress(progress_path, progress)
                         last_checkpoint = elapsed
