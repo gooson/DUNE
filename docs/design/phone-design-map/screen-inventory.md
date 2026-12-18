@@ -183,3 +183,4 @@ SwiftUI View와 인라인 프레젠테이션 **138개**를 화면 단위로 대�
 | S07 | 운동 분석 별도 창 | iPad 운동 중 | window | 운동 분석 시트로 대체 | 별도 읽기 전용 창 | 운동 분석 시트로 대체 | `DUNE/App/DUNEApp.swift:1150` |
 | S08 | 앱 아이콘 선택 | 설정 → 외관 → 앱 아이콘 | push | 3개 형태·시작 화면 미리보기 | 한 열 Form | 선택·스크롤 유지 | `DUNE/Presentation/Settings/AppIconPickerView.swift:3` |
 | S09 | 히어로 카드 이미지 미리보기 | 오늘·활동·웰니스·라이프 카드 | sheet | 이미지·옵션·공유 | 가운데 시트 · 시스템 공유 팝오버 | 같은 시트 · 스크롤 지원 | `DUNE/Presentation/Shared/HeroShare/HeroSharePreview.swift:39` |
+| S10 | 이전 버전 새 소식 | 새 소식 → 이전 버전 | push | 버전 인라인 펼치기 | 버전 인라인 펼치기 | 접힘·펼침 상태에서 버전 및 상세 탐색 | `DUNE/Presentation/WhatsNew/WhatsNewView.swift` |

@@ -108,10 +108,16 @@ struct WhatsNewFeatureItem: Codable, Identifiable, Hashable, Sendable {
     }
 }
 
+enum WhatsNewAnnouncementScope: String, Codable, Sendable {
+    case all
+    case recent
+}
+
 /// Metadata-only entry in catalog.json (no features).
 struct WhatsNewReleaseIndex: Codable, Sendable {
     let version: String
     let introKey: String
+    let announcementScope: WhatsNewAnnouncementScope?
 }
 
 /// Full release with features, assembled from catalog index + per-version JSON.
@@ -153,6 +159,8 @@ struct WhatsNewReleaseData: Codable, Identifiable, Hashable, Sendable {
 /// Catalog index with release metadata and optional aliases for maintenance versions.
 struct WhatsNewCatalogIndex: Codable, Sendable {
     let versionAliases: [String: String]?
+    /// Older releases whose announcements are included in a later release's history entry.
+    let historyConsolidations: [String: String]?
     let releases: [WhatsNewReleaseIndex]
 }
 

@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DUNE 새 소식 이력 분리 시안</title>
+<style>body{font-family:-apple-system,system-ui,sans-serif;margin:0;padding:20px;background:light-dark(#faf8f3,#161311);color:light-dark(#231d18,#f7eee1);color-scheme:light dark}h1,p{max-width:790px;margin:12px auto}a{color:inherit}</style>
+<h1>새 소식 버전별 이력 분리</h1><p>승인 시안 · 1.0.1 공지는 1.1.0에 통합됩니다. <a href="index.html">레이아웃 맵</a></p>
+<div id="dune-release-history-preview" class="viz-dotted-background">
+  <div class="dune-preview-pair">
+    <section class="dune-preview-panel" aria-label="1.2.0 새 소식 시안">
+      <h2>현재 버전</h2>
+      <div class="dune-phone" data-start="current" aria-label="현재 버전 미리보기"></div>
+    </section>
+    <section class="dune-preview-panel" aria-label="이전 버전 새 소식 시안">
+      <h2>이전 버전</h2>
+      <div class="dune-phone" data-start="history" aria-label="이전 버전 미리보기"></div>
+    </section>
+  </div>
+  <script type="application/json" id="dune-release-history-data">{"releases":[{"version":"1.2.0","intro":"오늘의 흐름을 살펴보고, 고정한 습관을 바로 기록하고, 점수에 쓰인 기록을 확인해 보세요.","features":[{"id":"todayDailyBrief","title":"오늘 인사이트","summary":"지난밤 수면부터 오늘 기록한 활동까지, 시간대에 맞는 요약을 볼 수 있어요.","platform":"iPhone · iPad","path":"오늘 탭의 오늘 인사이트에서 ‘측정 근거’를 눌러 선택한 날짜의 기록을 확인해요.","area":"today","featured":true,"media":[{"image":"WhatsNew/Release120/TodayInsight","caption":"저녁까지 기록한 활동을 확인해요.","alt":"활동 합계와 시간대별 그래픽이 표시된 저녁 인사이트"},{"image":"WhatsNew/Release120/TodayInsightEvidence","caption":"‘측정 근거’를 눌러 요약에 쓰인 기록을 확인해요.","alt":"선택한 날짜의 활동 측정값이 표시된 근거 화면"}]},{"id":"dayTimeline","title":"하루 타임라인","summary":"24시간 시계로 기록의 시각을 살펴봐요. 시각이 없는 합계와 계획은 따로 표시해요.","platform":"iPhone · iPad","path":"오늘 탭에서 ‘하루 타임라인 보기’를 누르고 운동을 선택하면 상세 기록이 열려요.","area":"today","featured":false,"media":[{"image":"WhatsNew/Release120/DayClockPreview","caption":"오늘 탭에서 시계와 최근 기록을 확인해요.","alt":"24시간 시계와 최근 기록 두 건이 표시된 오늘 탭"},{"image":"WhatsNew/Release120/DayClockDetail","caption":"타임라인을 열어 하루 기록을 더 살펴봐요.","alt":"시계와 시간순 기록 목록이 표시된 하루 타임라인 상세"}]},{"id":"todayHabitQuickRecord","title":"오늘 탭에서 고정한 습관 기록","summary":"보고 있는 날짜의 습관을 체크하거나 횟수와 시간을 입력해요. 저장한 습관을 다시 열어 하루 합계를 수정할 수 있어요.","platform":"iPhone · iPad","path":"라이프의 ‘고정할 습관’에서 직접 기록하는 습관을 골라요. 오늘 탭에서 날짜를 선택하고 빠른 기록에서 해당 습관을 눌러요.","area":"life","featured":false,"media":[{"image":"WhatsNew/Release120/QuickRecordPinned","caption":"고정한 습관을 눌러 기록해요.","alt":"빠른 기록 행에 고정한 습관이 표시된 오늘 탭"},{"image":"WhatsNew/Release120/QuickRecordSaved","caption":"저장 후 날짜와 입력값을 확인해요.","alt":"지난 날짜에 저장한 습관 기록의 완료 안내"}]},{"id":"muscleMap","title":"근육 지도","summary":"근육을 골라 회복 추정치와 운동 볼륨을 확인해요. 원본 세트가 있으면 해당 기록을 열 수 있어요.","platform":"iPhone · iPad","path":"활동 탭에서 근육 지도를 열고 앞면이나 뒷면의 근육을 선택한 뒤 기록까지 내려가요.","area":"activity","featured":false,"media":[{"image":"WhatsNew/Release120/MuscleMapFrontBack","caption":"근육을 선택해 회복 추정치를 확인해요.","alt":"선택한 근육과 회복 추정치, 앞뒤 근육 지도"},{"image":"WhatsNew/Release120/MuscleMapSets","caption":"운동을 열어 기록된 세트를 확인해요.","alt":"선택한 근육을 사용한 운동의 원본 세트 기록"}]},{"id":"trainingReadiness","title":"훈련 준비도 점수의 근거","summary":"수면이나 HRV 같은 요인을 열면 점수에 반영된 값과 날짜를 확인할 수 있어요.","platform":"iPhone · iPad","path":"활동 탭에서 훈련 준비도를 열고 요인 하나를 눌러 근거를 확인해요.","area":"activity","featured":false,"media":[{"image":"WhatsNew/Release120/ReadinessFactors","caption":"훈련 준비도에서 요인을 선택해요.","alt":"요인 목록이 표시된 훈련 준비도 상세"},{"image":"WhatsNew/Release120/ReadinessSleepEvidence","caption":"점수에 반영된 수면 기록을 확인해요.","alt":"계산 날짜와 수면 측정값이 표시된 수면 근거"}]},{"id":"wellnessRecordCoverage","title":"웰니스에서 날짜별 기록 확인","summary":"측정값이 있는 날짜를 찾아 해당 날짜의 값과 측정 출처를 확인해요.","platform":"iPhone · iPad","path":"웰니스의 측정 기록에서 기록 범위를 열어요. 지표와 날짜를 선택해 출처를 확인할 수 있어요.","area":"wellness","featured":false,"media":[{"image":"WhatsNew/Release120/WellnessCoverage","caption":"확인할 날짜를 찾아요.","alt":"선택한 지표의 측정 날짜가 표시된 웰니스 기록 범위"},{"image":"WhatsNew/Release120/WellnessDatedSource","caption":"선택한 날의 측정 출처를 확인해요.","alt":"선택한 날짜의 측정값 출처 목록"}]},{"id":"bodyAgeBeta","title":"신체 나이(베타)","summary":"추정 신체 나이를 만 나이와 비교하고, 계산에 쓰인 최근 14일의 측정 기록을 확인해요.","platform":"iPhone · iPad · Mac(iPad 앱)","path":"웰니스에서 신체 나이(베타)를 연 뒤 계산 방법과 근거에서 사용한 지표를 확인해요.","area":"wellness","featured":false,"media":[{"image":"WhatsNew/Release120/BodyAgeComparison","caption":"추정치와 실제 나이를 비교해 보세요.","alt":"추정 신체 나이와 만 나이가 표시된 신체 나이 상세"},{"image":"WhatsNew/Release120/BodyAgeInputs","caption":"추정에 쓰인 측정 기록을 확인해요.","alt":"측정 기간과 사용 지표가 표시된 신체 나이 계산 근거"}]},{"id":"watchHomeQuickActions","title":"Watch 홈에서 운동 시작과 섭취 기록","summary":"운동 카드에서 바로 시작하고, 상단에서 물이나 커피를 기록해요.","platform":"Apple Watch","path":"Apple Watch의 DUNE에서 운동 카드의 시작을 눌러요. 음료를 기록하려면 홈 상단의 물방울 버튼을 눌러요.","area":"watch","featured":false,"media":[{"image":"WhatsNew/Release120/WatchHomeStart","caption":"원하는 운동에서 시작을 눌러요.","alt":"운동 카드와 시작 버튼, 물방울 버튼이 표시된 Apple Watch 홈"},{"image":"WhatsNew/Release120/WatchDrinkLog","caption":"물방울 버튼에서 섭취 기록을 열어요.","alt":"Apple Watch의 커피 기록 화면"}]},{"id":"tabLayout","title":"탭 순서와 표시 설정","summary":"활동·웰니스·라이프의 순서를 바꾸고 덜 쓰는 탭을 숨겨요. 오늘은 항상 표시돼요.","platform":"iPhone · iPad","path":"설정의 탭 구성에서 ‘탭 편집’을 눌러요. 탭의 순서와 표시 여부를 정한 뒤 저장해요.","area":"settings","featured":false,"media":[{"image":"WhatsNew/Release120/TabLayoutEditor","caption":"자주 쓰는 탭을 원하는 순서로 배치해요.","alt":"표시 여부와 순서를 바꿀 수 있는 탭 구성 화면"},{"image":"WhatsNew/Release120/TabLayoutSaved","caption":"저장한 뒤 오늘 탭에서 적용된 구성을 확인해요.","alt":"저장한 탭 구성이 적용된 오늘 탭"}]},{"id":"artistThemes","title":"탭별 테마 미리보기","summary":"테마를 적용하기 전에 각 탭의 밝은 모드와 어두운 모드를 비교해요.","platform":"iPhone · iPad","path":"설정의 테마에서 원하는 테마를 골라 미리보기에서 탭과 화면 모드를 바꿔 봐요.","area":"settings","featured":false,"media":[{"image":"WhatsNew/Release120/ThemePreviewLight","caption":"탭을 선택해 테마를 미리 봐요.","alt":"밝은 모드가 선택된 테마 미리보기"},{"image":"WhatsNew/Release120/ThemePreviewDark","caption":"어두운 모드로 바꿔 두 화면을 비교해요.","alt":"어두운 모드가 선택된 테마 미리보기"}]},{"id":"summaryCardSharing","title":"테마를 담은 요약 카드 공유","summary":"점수, 에너지 추정치, 습관 요약을 이미지로 만들어요. 테마와 크기, 날짜 표시 여부를 선택할 수 있어요.","platform":"iPhone · iPad","path":"오늘·활동·웰니스·라이프에서 값이 있는 요약 카드의 공유 버튼을 눌러요. 미리보기를 조정하고 이미지를 공유해요.","area":"settings","featured":false,"media":[{"image":"WhatsNew/Release120/ShareSummaryPreview","caption":"미리보기에서 화면 모드와 크기를 골라요.","alt":"이미지 옵션이 보이는 컨디션 점수 공유 미리보기"},{"image":"WhatsNew/Release120/ShareSummarySheet","caption":"이미지를 보낼 곳이나 저장할 곳을 골라요.","alt":"DUNE 요약 카드에서 연 시스템 공유 시트"}]},{"id":"nightlyHRVAlerts","title":"야간 HRV 변화 알림","summary":"야간 측정 기록이 충분하면 평소 범위보다 낮은 HRV가 이어질 때 알림을 받을 수 있어요.","platform":"iPhone · iPad","path":"설정의 건강 알림에서 ‘HRV 이상’을 켜요. 알림은 오늘 탭의 알림함에서 확인할 수 있어요.","area":"wellness","featured":false,"media":[{"image":"WhatsNew/Release120/NightlyHRVAlert","caption":"알림함에서 HRV 알림을 확인해요.","alt":"야간 HRV 하락이 이어졌음을 안내하는 알림함"}]}],"aliases":[]},{"version":"1.1.0","intro":"하루 에너지의 흐름을 살펴보고 운동과 수면 기록을 확인해요. Apple Watch에서도 마신 음료를 기록할 수 있어요.","features":[{"id":"todayEnergy","title":"하루 에너지 잔량","summary":"기록된 수면과 운동을 바탕으로 기상 후 에너지 추정치가 어떻게 달라지는지 볼 수 있어요. 기록이 부족하면 수집된 내역을 확인할 수 있어요.","platform":"iPhone · iPad","path":"오늘에서 잔량 흐름 보기를 열어요. 시간대를 선택하거나 입력 상태에서 추정에 쓰인 기록을 확인하세요.","area":"today","featured":true,"media":[{"image":"WhatsNew/EnergyEstimate","caption":"에너지 카드에서 타임라인을 열어요.","alt":"에너지 추정 퍼센트와 타임라인 버튼이 표시된 오늘 화면"}]},{"id":"todayDateHistory","title":"지난 날짜의 기록 다시 보기","summary":"날짜를 선택하면 그날의 컨디션과 남아 있는 기록을 볼 수 있어요. 스크롤 중에도 도구 막대에 날짜가 남아요.","platform":"iPhone · iPad","path":"오늘의 도구 막대에서 날짜를 누르고 달력에서 하루를 선택하세요.","area":"today","featured":false,"media":[{"image":"WhatsNew/TodayDatePicker","caption":"달력에서 지난 날짜를 선택해요.","alt":"날짜 도구 막대에서 연 오늘 달력"}]},{"id":"todayDailyBrief","title":"오늘의 브리핑과 근거","summary":"선택한 날의 기록을 요약해 보고, 판단에 쓰인 근거와 제안된 계획도 따로 열어 볼 수 있어요.","platform":"iPhone · iPad","path":"오늘에서 브리핑을 열고 근거 또는 계획을 선택하세요.","area":"today","featured":false,"media":[{"image":"WhatsNew/DailyBriefEvidence","caption":"근거를 열어 그날 참고한 측정값을 확인해요.","alt":"선택한 날짜의 측정값이 있는 브리핑 근거 화면"}]},{"id":"dayTimeline","title":"하루 타임라인","summary":"수면, 운동, 습관 기록과 계획을 같은 날짜에서 살펴봐요. 운동을 누르면 상세 기록이 열려요.","platform":"iPhone · iPad","path":"오늘 › 하루 기록 › 하루 타임라인 보기","area":"today","featured":false,"media":[{"image":"WhatsNew/DayTimeline","caption":"수면, 운동, 습관과 계획을 시간순으로 살펴봐요.","alt":"수면, 운동, 습관과 계획이 나열된 오늘 타임라인"}]},{"id":"stressContext","title":"시간대별 스트레스와 운동","summary":"점수가 저장된 시간대에 어떤 운동을 했는지, 어떤 기록이 남아 있는지 함께 볼 수 있어요.","platform":"iPhone · iPad","path":"오늘 탭에서 장기 스트레스를 열고 시간대를 선택하세요.","area":"today","featured":false,"media":[{"image":"WhatsNew/StressHour","caption":"점수 아래에서 운동 시간을 확인하세요.","alt":"오후 1시부터 2시 사이에 걸친 실외 걷기 기록"}]},{"id":"dailyWorkoutLoad","title":"오늘의 운동량 확인","summary":"오늘 기록한 운동량을 권장 범위와 비교해요. 운동별 기여량과 강도 정보가 없는 기록을 확인할 수 있어요.","platform":"iPhone · iPad","path":"운동에서 오늘 운동량을 열고 권장 범위나 운동별 기여를 확인하세요.","area":"activity","featured":false,"media":[{"image":"WhatsNew/WorkoutLoadRange","caption":"권장 범위를 열어 오늘 기준의 근거를 확인해요.","alt":"권장 범위와 근거가 표시된 운동량 상세"}]},{"id":"workoutMenuUpdates","title":"운동을 찾아 준비하기","summary":"가능한 시간에 맞춰 운동을 찾고 추천 세션을 열어 보세요. 저장한 기록으로 돌아갈 수 있고 Apple Watch에서 시작 전 운동을 미리 볼 수 있어요.","platform":"iPhone · iPad · Apple Watch","path":"운동에서 운동 메뉴를 열어요. Apple Watch에서는 운동을 선택해 미리보기를 열 수 있어요.","area":"activity","featured":false,"media":[{"image":"WhatsNew/WorkoutMenu","caption":"운동 메뉴에서 가능한 운동을 살펴봐요.","alt":"운동 종류와 준비 메뉴가 보이는 화면"}]},{"id":"workoutCalendar","title":"달력에서 계획과 운동 기록 확인","summary":"날짜별 운동 계획, 휴식일, 완료 기록을 한곳에서 확인해요. 운동 계획에 연결된 완료 기록도 열 수 있어요.","platform":"iPhone · iPad","path":"운동에서 훈련 캘린더를 열고 날짜나 연결된 운동을 선택하세요.","area":"activity","featured":false,"media":[{"image":"WhatsNew/WorkoutCalendar","caption":"날짜를 골라 그날의 계획과 기록을 확인해요.","alt":"선택한 날짜와 운동 정보가 보이는 운동 달력"}]},{"id":"workoutNotes","title":"운동 메모와 소감 남기기","summary":"다음에도 보고 싶은 메모는 운동 종목에 남겨요. 방금 끝낸 운동의 소감은 그날 기록에 따로 저장해요.","platform":"iPhone · iPad · Apple Watch","path":"운동을 준비할 때 운동 메모를 열어요. iPhone이나 Apple Watch에서 운동을 마친 뒤에는 소감을 남길 수 있어요.","area":"activity","featured":false,"media":[{"image":"WhatsNew/ExerciseNote","caption":"다음에 이 운동을 할 때 보고 싶은 내용을 저장해요.","alt":"저장한 운동 메모가 표시된 준비 화면"}]},{"id":"cardioSegments","title":"러닝 구간과 인터벌 확인","summary":"러닝 기록에서 구간과 인터벌을 확인해요. 기록된 구간에는 페이스와 심박수도 표시돼요.","platform":"iPhone · iPad","path":"운동에서 러닝 기록을 열고 기록이 있는 구간 또는 인터벌을 확인하세요.","area":"activity","featured":false,"media":[{"image":"WhatsNew/RunningSplits","caption":"러닝 구간별 페이스를 확인해요.","alt":"러닝 구간별 기록 표가 보이는 상세 화면"}]},{"id":"workoutShareCard","title":"골라서 공유하는 운동 기록","summary":"운동 이미지를 공유하기 전에 심박수와 위치를 포함할지 정할 수 있어요.","platform":"iPhone · iPad","path":"활동에서 달리기 기록을 열고 공유 버튼을 누르세요.","area":"activity","featured":false,"media":[{"image":"WhatsNew/RunShare","caption":"운동 지표 위의 공유 버튼을 누르세요.","alt":"오른쪽 위에 공유 버튼이 있는 달리기 상세 화면"}]},{"id":"workoutHealthAccess","title":"운동을 시작할 때 Apple 건강 연결","summary":"건강 접근이 필요한 운동을 시작할 때 Apple 건강 연결 여부를 선택해요. 연결을 건너뛰어도 지원하는 운동은 앱에 기록할 수 있어요.","platform":"iPhone · iPad · Apple Watch","path":"운동에서 해당 운동을 시작하고 Apple 건강 연결 안내가 표시되면 선택하세요.","area":"activity","featured":false,"media":[{"image":"WhatsNew/WorkoutHealthPrompt","caption":"운동 준비 화면에서 Apple 건강 접근을 선택해요.","alt":"Apple 건강 연결을 선택할 수 있는 근력 운동 준비 화면"}]},{"id":"equipmentFloors","title":"연결된 운동 기구의 층수 기록","summary":"호환 Bluetooth 기구에서 층수를 받을 수 있고, 저장한 운동에는 층수 기록의 출처가 표시돼요. 시스템이 확인한 GymKit 연결도 볼 수 있어요.","platform":"iPhone · iPad · Apple Watch","path":"운동 메뉴에서 기구 연결을 열어요. 운동을 마치면 저장된 기록에서 층수의 출처를 확인하세요.","area":"activity","featured":false,"media":[{"image":"WhatsNew/EquipmentConnection","caption":"주변에 표시된 호환 기구를 선택해요.","alt":"검색된 운동 기구가 표시된 연결 화면"}]},{"id":"stairFloorEstimate","title":"운동 강도를 반영한 계단 층수","summary":"계단 운동 중 강도 변경을 기록하면 층수 추정에 반영돼요. 계기판에서 확인한 층수를 직접 입력할 수 있고 Apple Watch는 마지막으로 사용한 강도를 기억해요.","platform":"iPhone · iPad · Apple Watch","path":"운동에서 계단 운동 기록을 열어 층수를 확인하거나 수정해요. Apple Watch에서는 운동을 마친 뒤 요약을 확인하세요.","area":"watch","featured":false,"media":[{"image":"WhatsNew/StairLevelEstimate","caption":"운동 상세에서 층수가 어떻게 기록됐는지 확인해요.","alt":"추정 층수가 보이는 완료 계단 운동 상세"}]},{"id":"treadmillIncline","title":"한눈에 보는 트레드밀 경사도","summary":"Apple Watch에서 지원하는 트레드밀 운동을 하면 거리 화면에서 경사도를 보고 바로 수정할 수 있어요.","platform":"Apple Watch","path":"Apple Watch에서 지원하는 트레드밀 운동을 시작하고 거리 화면에서 경사도를 누르세요.","area":"activity","featured":false,"media":[{"image":"WhatsNew/WatchInclineMetrics","caption":"운동 중 거리 화면에서 경사도를 확인해요.","alt":"경사도 값이 표시된 Apple Watch 트레드밀 거리 화면"}]},{"id":"watchRestAdjustment","title":"Watch 휴식 시간 조절","summary":"기본 연장 버튼을 길게 누르면 남은 시간을 10초씩 늘리거나 줄일 수 있어요.","platform":"Apple Watch","path":"Watch에서 근력 운동 세트를 마친 뒤 휴식 타이머의 +30초를 길게 눌러요.","area":"watch","featured":false,"media":[{"image":"WhatsNew/WatchRestDefault","caption":"+30초를 길게 눌러 조절 메뉴를 열어요.","alt":"+30초 버튼이 있는 Apple Watch 휴식 타이머"}]},{"id":"watchComplication","title":"시계 페이스에서 DUNE 열기","summary":"지원하는 시계 페이스에 DUNE 로고 컴플리케이션을 추가해 앱을 바로 열어요.","platform":"Apple Watch","path":"Apple Watch에서 지원하는 시계 페이스를 편집하고 컴플리케이션 자리에 DUNE을 선택하세요.","area":"watch","featured":false,"media":[{"image":"WhatsNew/WatchFaceDune","caption":"인포그래프의 모서리처럼 지원하는 자리를 선택해요.","alt":"인포그래프 시계 페이스 모서리에 표시된 DUNE 로고 컴플리케이션"}]},{"id":"watchRunningAudio","title":"iPhone 헤드폰으로 듣는 러닝 안내","summary":"iPhone에서 헤드폰으로 미디어를 듣고 Watch가 연결돼 있으면 Apple Watch 러닝의 거리 안내를 같은 헤드폰으로 들을 수 있어요.","platform":"iPhone · Apple Watch","path":"Apple Watch에서 러닝을 시작하고 운동 제어 화면의 음성 안내를 켜요. 페어링된 iPhone에 헤드폰을 연결하고 미디어를 재생하세요.","area":"watch","featured":false,"media":[{"image":"WhatsNew/WatchRunningCue","caption":"Apple Watch의 DUNE에서 러닝 기록을 시작해요.","alt":"러닝이 진행 중인 Apple Watch 운동 화면"}]},{"id":"vitalSources","title":"활력 지표의 출처와 내 평소 범위","summary":"심박 변이도, 안정 시 심박수, 수면 기록의 출처를 확인해요. 최근에 측정한 날이 충분하면 내 평소 범위도 볼 수 있어요.","platform":"iPhone · iPad","path":"웰니스에서 해당 지표를 열고 기록 출처나 내 평소 범위를 선택하세요.","area":"wellness","featured":false,"media":[{"image":"WhatsNew/VitalSources","caption":"지표의 출처를 열어 어디에서 받은 기록인지 확인해요.","alt":"심박 변이도의 출처와 최근 측정값"}]},{"id":"bodyAgeBeta","title":"신체 나이(베타)","summary":"지난 14일간의 안정 시 심박수, 수면, 운동이 신체 나이 추정치에 어떻게 반영됐는지 살펴보세요.","platform":"iPhone · iPad · Mac(iPad 앱)","path":"웰니스에서 신체 나이 카드를 열어요. 지원하는 Mac에서는 iPad 앱을 열어 Mac에서 조회 가능한 기록을 확인하세요.","area":"wellness","featured":false,"media":[{"image":"WhatsNew/BodyAgeEstimate","caption":"추정치와 실제 나이를 비교해 보세요.","alt":"추정 신체 나이 39세와 계산에 반영된 네 가지 항목"}]},{"id":"wellnessRecordCoverage","title":"웰니스 기록 범위 확인","summary":"확인 가능한 기록과 수면 측정 내역을 볼 수 있어요. 기록이 없는 경우와 조회할 수 없는 경우를 구분해 보여 줘요.","platform":"iPhone · iPad","path":"웰니스의 신체 나이를 열고 계산 근거에서 수면 기록을 확인하세요.","area":"wellness","featured":false,"media":[{"image":"WhatsNew/WellnessCoverage","caption":"수면 기록을 열어 근거가 된 측정 내역을 확인해요.","alt":"조회 가능한 측정 내역이 보이는 웰니스 수면 상세"}]},{"id":"nightlySleepPlan","title":"지난밤 수면과 오늘 밤 계획","summary":"수면 단계 기록이 있으면 구간별로 살펴보고, 일어날 시간에 맞춰 잠자리에 들 시간을 정해 보세요.","platform":"iPhone · iPad","path":"웰니스에서 지난밤 수면이나 오늘 밤 계획을 여세요.","area":"wellness","featured":false,"media":[{"image":"WhatsNew/SleepInterval","caption":"구간을 선택해 지속 시간과 기록 출처를 확인하세요.","alt":"12분 동안 깨어 있던 구간을 선택한 수면 타임라인"}]},{"id":"life-quick-water","title":"한눈에 보는 수분 섭취량","summary":"물을 기록하면 잔이 채워져요. 하루 목표를 설정하면 얼마나 마셨는지 비율로 볼 수 있어요.","platform":"iPhone · iPad · Apple Watch","path":"라이프에서 수분 섭취를 열거나 연결된 Apple Watch에서 섭취 기록을 여세요.","area":"life","featured":false,"media":[{"image":"WhatsNew/WaterGlass","caption":"250mL 또는 500mL를 눌러 마신 양을 더하세요.","alt":"목표 2,000mL 중 750mL를 마신 수분 섭취 카드"}]},{"id":"coffeeIntake","title":"커피를 한 잔 단위로 기록","summary":"자주 마시는 커피를 즐겨찾고 카페인과 음료량을 함께 기록해요. 수분 목표에 더할지도 선택할 수 있어요.","platform":"iPhone · iPad · Apple Watch","path":"라이프에서 빠른 기록을 열고 카페인 기록을 선택하세요. 페어링된 Apple Watch에서는 섭취 기록에서 커피를 선택하세요.","area":"life","featured":false,"media":[{"image":"WhatsNew/CoffeeEditor","caption":"카페인과 음료량을 입력하고 수분 합계에 넣을지 선택해요.","alt":"카페인, 음료량, 수분 합산을 입력하는 커피 기록 양식"}]},{"id":"caffeineHistory","title":"지난 시간의 카페인 기록","summary":"깜빡하고 기록하지 못했다면 마신 시각과 카페인 양을 mg 단위로 입력하세요.","platform":"iPhone · iPad","path":"라이프에서 직접 기록을 누르고 카페인을 선택하세요.","area":"life","featured":false,"media":[{"image":"WhatsNew/CaffeineTime","caption":"마신 날짜와 시각을 선택하세요.","alt":"날짜와 시각을 선택할 수 있는 카페인 입력 화면"}]},{"id":"habitPastRecords","title":"지난 습관 기록 채우기","summary":"지난날의 습관 기록을 추가하거나 고칠 수 있어요. Apple 건강에서 가져온 값과 DUNE에 입력한 양을 확인해요.","platform":"iPhone · iPad","path":"라이프에서 습관의 기록을 열고 수정할 날짜를 선택하세요.","area":"life","featured":false,"media":[{"image":"WhatsNew/PastHabitRecord","caption":"기록을 추가하기 전에 그날의 합계와 출처를 확인해요.","alt":"수집 출처가 표시된 지난 습관의 합계"}]},{"id":"habitComparison","title":"습관과 수면·컨디션 비교","summary":"습관을 실천한 날과 다른 기록일을 비교해요. 기록이 충분하면 두 그룹에 포함된 날짜와 근거 기록을 열 수 있어요.","platform":"iPhone · iPad","path":"라이프에서 습관의 주간 화면을 연 다음 비교를 선택하세요.","area":"life","featured":false,"media":[{"image":"WhatsNew/HabitComparison","caption":"수면이나 컨디션을 선택해 두 그룹의 날짜를 비교해요.","alt":"날짜 그룹 두 개와 측정 평균이 보이는 습관 비교"}]},{"id":"widgets","title":"새로워진 홈 화면 위젯","summary":"홈 화면에서 최근 점수 추이와 운동 계획을 확인해요. 지원하는 위젯을 누르면 점수 이력이나 운동 계획이 열려요.","platform":"iPhone · iPad","path":"홈 화면을 편집하고 DUNE 위젯을 추가한 뒤 오늘, 점수, 운동 계획 중 고르세요.","area":"today","featured":false,"media":[{"image":"WhatsNew/ScoreWidget","caption":"점수 위젯을 추가해 최근 변화를 확인해요.","alt":"최근 추이를 보여 주는 DUNE 중형 점수 위젯"}]},{"id":"notifications","title":"알림함에서 획득한 배지 열기","summary":"달성 알림을 열면 획득한 배지와 관련 개인 기록을 볼 수 있어요.","platform":"iPhone · iPad","path":"오늘에서 알림을 열고 달성 알림을 선택하세요.","area":"today","featured":false,"media":[{"image":"WhatsNew/NotificationBadgeReveal","caption":"달성 알림을 눌러 획득한 배지를 열어요.","alt":"달성 알림에서 펼쳐 본 획득 배지"}]},{"id":"redBreathTheme","title":"붉은 호흡","summary":"오늘·활동·웰니스·생활 탭마다 다른 주홍빛 장면이 펼쳐져요.","platform":"iPhone · iPad","path":"설정 › 외관 › 붉은 호흡","area":"settings","featured":false,"media":[{"image":"WhatsNew/RedBreathToday","caption":"오늘 탭에 결승선 리본이 보여요.","alt":"컨디션 카드 뒤에 붉은 리본이 있는 오늘 화면"}]},{"id":"maritimeThemes","title":"바다를 담은 두 가지 테마","summary":"붉은 항적과 정적을 가르는 손을 선택해 탭마다 다른 장면을 만날 수 있어요. Apple Watch와 위젯에도 테마가 적용돼요.","platform":"iPhone · iPad · Apple Watch","path":"설정에서 외관을 열고 붉은 항적이나 정적을 가르는 손을 선택하세요.","area":"settings","featured":false,"media":[{"image":"WhatsNew/CrimsonWake","caption":"오늘에서 붉은 항적의 화면을 확인해요.","alt":"붉은 바다 배경이 있는 붉은 항적의 오늘 화면"}]},{"id":"recentScreenUpdates","title":"기록 상세와 새 소식의 화면 개선","summary":"오늘, 운동, 수면, 습관 화면에서 기록과 누락 상태를 더 쉽게 확인해요. 새 소식에서는 실제 앱 사진을 크게 열어 볼 수 있어요.","platform":"iPhone · iPad","path":"각 탭에서 기록 상세를 확인하세요. 새 소식은 오늘의 알림에서 열 수 있어요.","area":"settings","featured":false,"media":[{"image":"WhatsNew/SleepRecordGap","caption":"수면 상세에서 기록이 없는 구간을 표시해요.","alt":"일부 구간에 기록이 없음을 표시한 수면 상세"}]}],"aliases":["1.1.1"]},{"version":"1.0.0","intro":"오늘의 컨디션을 살펴보고, 운동을 기록하고, 수면과 습관의 변화를 확인해 보세요.","features":[{"id":"redBreathTheme","title":"붉은 호흡","summary":"오늘·활동·웰니스·생활 탭마다 다른 주홍빛 장면이 펼쳐져요.","platform":"iPhone · iPad","path":"설정 › 외관 › 붉은 호흡","area":"settings","featured":true,"media":[{"image":"WhatsNew/RedBreathToday","caption":"오늘 탭에 결승선 리본이 보여요.","alt":"컨디션 카드 뒤에 붉은 리본이 있는 오늘 화면"}]},{"id":"stairFloorEstimate","title":"천국의 계단 층수 추정","summary":"Watch 걸음으로 층수를 추정해요. 운동 기구에 표시된 층수를 알면 기록에서 바꿀 수 있어요.","platform":"Apple Watch · iPhone","path":"Watch에서 천국의 계단 운동을 열거나 iPhone 활동 탭에서 해당 기록을 열어요.","area":"watch","featured":false,"media":[{"image":"WhatsNew/StairFloorWatch","caption":"Watch 운동 중 추정 층수를 확인해요.","alt":"추정 80층을 표시한 Apple Watch 운동 화면"}]},{"id":"watchRestAdjustment","title":"Watch 휴식 시간 조절","summary":"기본 연장 버튼을 길게 누르면 남은 시간을 10초씩 늘리거나 줄일 수 있어요.","platform":"Apple Watch","path":"Watch에서 근력 운동 세트를 마친 뒤 휴식 타이머의 +30초를 길게 눌러요.","area":"watch","featured":false,"media":[{"image":"WhatsNew/WatchRestDefault","caption":"+30초를 길게 눌러 조절 메뉴를 열어요.","alt":"+30초 버튼이 있는 Apple Watch 휴식 타이머"}]},{"id":"dayTimeline","title":"하루 타임라인","summary":"수면, 운동, 습관 기록과 계획을 같은 날짜에서 살펴봐요. 운동을 누르면 상세 기록이 열려요.","platform":"iPhone · iPad","path":"오늘 › 하루 기록 › 하루 타임라인 보기","area":"today","featured":false,"media":[{"image":"WhatsNew/DayTimeline","caption":"수면, 운동, 습관과 계획을 시간순으로 살펴봐요.","alt":"수면, 운동, 습관과 계획이 나열된 오늘 타임라인"}]},{"id":"conditionScore","title":"컨디션 점수","summary":"HRV와 안정시 심박수를 확인하여 매일 몸의 준비 상태를 알아보세요.","platform":"iPhone · iPad","path":"오늘 탭에서 컨디션 카드를 여세요.","area":"today","featured":false,"media":[{"image":"WhatsNew/ConditionScoreDetail","caption":"점수와 함께 심박변이도와 안정 시 심박수를 확인해요.","alt":"오늘 점수, 심박변이도, 안정 시 심박수가 보이는 컨디션 상세"}]},{"id":"siriHealthQueries","title":"Siri로 건강 기록 확인","summary":"지난밤 수면 시간이나 이번 주 운동 기록을 Siri에게 물어보세요.","platform":"iPhone","path":"iPhone에서 Siri에게 묻거나 단축어에서 DUNE 건강 기록 조회를 실행하세요.","area":"today","featured":false,"media":[{"image":"WhatsNew/SiriSleep","caption":"기간을 선택해 총 수면 시간을 확인하세요.","alt":"총 수면 시간과 단계별 시간이 담긴 수면 조회 결과"}]},{"id":"notifications","title":"알림","summary":"건강 알림과 새 소식을 탭별로 모아 볼 수 있어요.","platform":"iPhone · iPad","path":"오늘 탭에서 종 아이콘을 누르세요.","area":"today","featured":false,"media":[{"image":"WhatsNew/NotificationDetail","caption":"건강 알림을 눌러 자세한 내용을 확인하세요.","alt":"BMI와 체지방률이 표시된 체성분 알림"}]},{"id":"widgets","title":"위젯","summary":"DUNE 위젯을 홈 화면에 추가하고 앱을 열지 않아도 핵심 점수를 바로 확인해보세요.","platform":"iPhone · iPad","path":"홈 화면의 위젯 갤러리에서 DUNE 위젯을 추가하세요.","area":"today","featured":false,"media":[{"image":"WhatsNew/TodayWidget","caption":"홈 화면에서 오늘의 점수를 확인하세요.","alt":"웰니스, 컨디션, 운동 준비도 점수가 보이는 오늘 대형 위젯"}]},{"id":"exerciseLogging","title":"운동 기록","summary":"이전 운동 기록을 보면서 세트별 무게와 횟수를 남길 수 있어요.","platform":"iPhone · iPad","path":"활동 탭에서 추가 버튼을 눌러 운동을 고르세요.","area":"activity","featured":false,"media":[{"image":"WhatsNew/QuickExercise","caption":"이름으로 검색하거나 최근 운동을 선택하세요.","alt":"검색창과 최근 운동 목록이 있는 빠른 시작 화면"}]},{"id":"trainingReadiness","title":"훈련 준비도","summary":"최근 수면과 심박수 기록이 오늘 점수에 어떻게 반영됐는지 볼 수 있어요.","platform":"iPhone · iPad","path":"활동 탭에서 운동 준비도 카드를 여세요.","area":"activity","featured":false,"media":[{"image":"WhatsNew/ReadinessFactors","caption":"수면과 회복 상태가 점수에 얼마나 반영됐는지 비교하세요.","alt":"운동 준비도 72점과 다섯 가지 구성 요소"}]},{"id":"muscleMap","title":"근육 지도","summary":"인터랙티브 바디 맵에서 어떤 근육군이 회복되었는지, 과부하인지, 준비되었는지 확인하세요.","platform":"iPhone · iPad","path":"활동 탭에서 근육 지도를 여세요.","area":"activity","featured":false,"media":[{"image":"WhatsNew/RecoveryMap","caption":"색상 범례를 보고 부위별 회복 상태를 비교하세요.","alt":"회복 상태 범례가 있는 앞뒤 근육 지도"}]},{"id":"personalRecordsRevamp","title":"개인 기록","summary":"최고 기록과 이전 운동 기록을 비교할 수 있어요.","platform":"iPhone · iPad","path":"활동 탭에서 개인 기록을 여세요.","area":"activity","featured":false,"media":[{"image":"WhatsNew/RunningBest","caption":"기간을 선택해 페이스 변화를 살펴보세요.","alt":"최고 달리기 페이스와 6개월 추이 그래프"}]},{"id":"cardioRouteSharing","title":"야외 운동 경로","summary":"기록된 운동 경로를 지도에서 다시 볼 수 있어요. 공유할 때는 출발지와 도착지 주변을 숨길 수 있어요.","platform":"iPhone · iPad","path":"활동 탭에서 야외 운동 기록과 경로를 여세요.","area":"activity","featured":false,"media":[{"image":"WhatsNew/OutdoorRouteDetail","caption":"저장된 경로를 지도에서 다시 봐요.","alt":"저장된 경로 지도가 있는 야외 운동 상세"}]},{"id":"treadmillIncline","title":"러닝머신 경사도","summary":"실내 걷기와 달리기의 경사도를 기록하고 운동 이력에서 확인하세요.","platform":"Apple Watch · iPhone","path":"실내 걷기나 달리기를 시작하고 운동 화면에서 경사도를 입력하세요.","area":"activity","featured":false,"media":[{"image":"WhatsNew/InclineControl","caption":"러닝머신 경사가 바뀌면 경사도 값을 누르세요.","alt":"경사도 10%로 설정한 실내 달리기"}]},{"id":"advancedSleepAnalysis","title":"일주일의 수면 변화","summary":"최근 일주일의 수면 시간을 평소 범위와 비교할 수 있어요.","platform":"iPhone · iPad","path":"웰니스 탭에서 수면을 열어 기록을 확인하세요.","area":"wellness","featured":false,"media":[{"image":"WhatsNew/SleepWeek","caption":"날짜를 선택해 수면 시간을 확인하세요.","alt":"7일간의 수면 그래프와 개인 범위"}]},{"id":"sleepDebt","title":"수면 부채","summary":"주간 수면 부채를 확인하고 최근 수면을 기준치와 비교하세요.","platform":"iPhone · iPad","path":"웰니스 탭에서 수면을 열어 기록을 확인하세요.","area":"today","featured":false,"media":[{"image":"WhatsNew/DebtGauge","caption":"수면 부채 옆의 정보 버튼을 누르세요.","alt":"3시간 부족으로 표시된 수면 부채 게이지"}]},{"id":"postureAssessment","title":"자세 분석","summary":"사진에서 어깨와 골반의 정렬을 살펴보고 이전 결과와 비교할 수 있어요.","platform":"iPhone · iPad","path":"웰니스 탭에서 자세 평가를 선택하세요.","area":"wellness","featured":false,"media":[{"image":"WhatsNew/PostureResults","caption":"정면과 측면의 분석 결과를 살펴보세요.","alt":"예시 자세 점수와 부위별 정렬 수치"}]},{"id":"habits","title":"내 습관","summary":"매일 실천한 습관을 기록하고 지난주와 달성률을 비교할 수 있어요.","platform":"iPhone · iPad","path":"생활 탭에서 습관을 확인하거나 관리하세요.","area":"life","featured":false,"media":[{"image":"WhatsNew/HabitCreate","caption":"습관의 이름과 아이콘을 정하세요.","alt":"이름 입력란과 아이콘 선택이 있는 새 습관 화면"}]},{"id":"watchWorkoutLiveActivity","title":"잠금 화면에서 보는 Watch 운동","summary":"Apple Watch에서 운동을 시작하면 iPhone 잠금 화면에서 경과 시간이나 심박수를 확인할 수 있어요.","platform":"Apple Watch · iPhone","path":"Apple Watch의 DUNE에서 운동을 시작한 뒤 페어링된 iPhone의 잠금 화면을 확인하세요.","area":"watch","featured":false,"media":[{"image":"WhatsNew/LiveRun","caption":"iPhone 잠금을 풀지 않고 시간과 거리를 확인하세요.","alt":"시간, 심박수, 칼로리와 거리가 보이는 실외 달리기 실시간 현황"}]},{"id":"encryptedRecordBackup","title":"암호화 백업 파일","summary":"DUNE 기록을 백업하고 복구 키를 따로 보관하세요.","platform":"iPhone · iPad","path":"설정에서 데이터 및 개인정보를 연 뒤 암호화 백업 파일을 선택하세요.","area":"settings","featured":false,"media":[{"image":"WhatsNew/BackupOptions","caption":"백업을 저장할 위치를 선택하세요.","alt":"암호화 백업 내보내기와 복원 메뉴"}]},{"id":"artistThemes","title":"아티스트 테마","summary":"테마를 적용하기 전에 색상과 배경을 미리 볼 수 있어요.","platform":"iPhone · iPad","path":"설정의 외관에서 테마를 고르세요.","area":"settings","featured":false,"media":[{"image":"WhatsNew/OceanPreview","caption":"라이트 모드와 다크 모드로 미리 보세요.","alt":"다크 모드의 오션 쿨 미리보기"}]}],"aliases":[]}],"images":{"WhatsNew/Release120/TodayInsight":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/Release120/TodayInsight.imageset/capture.jpg","WhatsNew/Release120/TodayInsightEvidence":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/Release120/TodayInsightEvidence.imageset/capture.jpg","WhatsNew/Release120/DayClockPreview":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/Release120/DayClockPreview.imageset/capture.jpg","WhatsNew/Release120/DayClockDetail":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/Release120/DayClockDetail.imageset/capture.jpg","WhatsNew/Release120/QuickRecordPinned":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/Release120/QuickRecordPinned.imageset/capture.jpg","WhatsNew/Release120/QuickRecordSaved":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/Release120/QuickRecordSaved.imageset/capture.jpg","WhatsNew/Release120/MuscleMapFrontBack":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/Release120/MuscleMapFrontBack.imageset/capture.jpg","WhatsNew/Release120/MuscleMapSets":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/Release120/MuscleMapSets.imageset/capture.jpg","WhatsNew/Release120/ReadinessFactors":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/Release120/ReadinessFactors.imageset/capture.jpg","WhatsNew/Release120/ReadinessSleepEvidence":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/Release120/ReadinessSleepEvidence.imageset/capture.jpg","WhatsNew/Release120/WellnessCoverage":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/Release120/WellnessCoverage.imageset/capture.jpg","WhatsNew/Release120/WellnessDatedSource":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/Release120/WellnessDatedSource.imageset/capture.jpg","WhatsNew/Release120/BodyAgeComparison":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/Release120/BodyAgeComparison.imageset/capture.jpg","WhatsNew/Release120/BodyAgeInputs":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/Release120/BodyAgeInputs.imageset/capture.jpg","WhatsNew/Release120/WatchHomeStart":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/Release120/WatchHomeStart.imageset/capture.jpg","WhatsNew/Release120/WatchDrinkLog":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/Release120/WatchDrinkLog.imageset/capture.jpg","WhatsNew/Release120/TabLayoutEditor":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/Release120/TabLayoutEditor.imageset/capture.jpg","WhatsNew/Release120/TabLayoutSaved":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/Release120/TabLayoutSaved.imageset/capture.jpg","WhatsNew/Release120/ThemePreviewLight":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/Release120/ThemePreviewLight.imageset/capture.jpg","WhatsNew/Release120/ThemePreviewDark":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/Release120/ThemePreviewDark.imageset/capture.jpg","WhatsNew/Release120/ShareSummaryPreview":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/Release120/ShareSummaryPreview.imageset/capture.jpg","WhatsNew/Release120/ShareSummarySheet":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/Release120/ShareSummarySheet.imageset/capture.jpg","WhatsNew/Release120/NightlyHRVAlert":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/Release120/NightlyHRVAlert.imageset/capture.jpg","WhatsNew/EnergyEstimate":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/EnergyEstimate.imageset/EnergyEstimate.jpg","WhatsNew/TodayDatePicker":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/TodayDatePicker.imageset/TodayDatePicker.jpg","WhatsNew/DailyBriefEvidence":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/DailyBriefEvidence.imageset/DailyBriefEvidence.jpg","WhatsNew/DayTimeline":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/DayTimeline.imageset/DayTimeline.jpg","WhatsNew/StressHour":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/StressHour.imageset/StressHour.jpg","WhatsNew/WorkoutLoadRange":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/WorkoutLoadRange.imageset/WorkoutLoadRange.jpg","WhatsNew/WorkoutMenu":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/WorkoutMenu.imageset/WorkoutMenu.jpg","WhatsNew/WorkoutCalendar":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/WorkoutCalendar.imageset/WorkoutCalendar.jpg","WhatsNew/ExerciseNote":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/ExerciseNote.imageset/ExerciseNote.jpg","WhatsNew/RunningSplits":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/RunningSplits.imageset/RunningSplits.jpg","WhatsNew/RunShare":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/RunShare.imageset/RunShare.jpg","WhatsNew/WorkoutHealthPrompt":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/WorkoutHealthPrompt.imageset/WorkoutHealthPrompt.jpg","WhatsNew/EquipmentConnection":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/EquipmentConnection.imageset/EquipmentConnection.jpg","WhatsNew/StairLevelEstimate":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/StairLevelEstimate.imageset/StairLevelEstimate.jpg","WhatsNew/WatchInclineMetrics":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/WatchInclineMetrics.imageset/WatchInclineMetrics.jpg","WhatsNew/WatchRestDefault":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/WatchRestDefault.imageset/WatchRestDefault.jpg","WhatsNew/WatchFaceDune":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/WatchFaceDune.imageset/WatchFaceDune.jpg","WhatsNew/WatchRunningCue":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/WatchRunningCue.imageset/WatchRunningCue.jpg","WhatsNew/VitalSources":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/VitalSources.imageset/VitalSources.jpg","WhatsNew/BodyAgeEstimate":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/BodyAgeEstimate.imageset/BodyAgeEstimate.jpg","WhatsNew/WellnessCoverage":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/WellnessCoverage.imageset/WellnessCoverage.jpg","WhatsNew/SleepInterval":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/SleepInterval.imageset/SleepInterval.jpg","WhatsNew/WaterGlass":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/WaterGlass.imageset/WaterGlass.jpg","WhatsNew/CoffeeEditor":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/CoffeeEditor.imageset/CoffeeEditor.jpg","WhatsNew/CaffeineTime":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/CaffeineTime.imageset/CaffeineTime.jpg","WhatsNew/PastHabitRecord":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/PastHabitRecord.imageset/PastHabitRecord.jpg","WhatsNew/HabitComparison":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/HabitComparison.imageset/HabitComparison.jpg","WhatsNew/ScoreWidget":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/ScoreWidget.imageset/ScoreWidget.jpg","WhatsNew/NotificationBadgeReveal":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/NotificationBadgeReveal.imageset/NotificationBadgeReveal.jpg","WhatsNew/RedBreathToday":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/RedBreathToday.imageset/RedBreathToday.jpg","WhatsNew/CrimsonWake":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/CrimsonWake.imageset/CrimsonWake.jpg","WhatsNew/SleepRecordGap":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/SleepRecordGap.imageset/SleepRecordGap.jpg","WhatsNew/ClimberScan":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/ClimberScan.imageset/ClimberScan.jpg","WhatsNew/StairFloorWatch":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/StairFloorWatch.imageset/StairFloorWatch.jpg","WhatsNew/ConditionScoreDetail":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/ConditionScoreDetail.imageset/ConditionScoreDetail.jpg","WhatsNew/SiriSleep":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/SiriSleep.imageset/SiriSleep.jpg","WhatsNew/NotificationDetail":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/NotificationDetail.imageset/NotificationDetail.jpg","WhatsNew/TodayWidget":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/TodayWidget.imageset/TodayWidget.jpg","WhatsNew/QuickExercise":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/QuickExercise.imageset/QuickExercise.jpg","WhatsNew/ReadinessFactors":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/ReadinessFactors.imageset/ReadinessFactors.jpg","WhatsNew/RecoveryMap":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/RecoveryMap.imageset/RecoveryMap.jpg","WhatsNew/RunningBest":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/RunningBest.imageset/RunningBest.jpg","WhatsNew/OutdoorRouteDetail":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/OutdoorRouteDetail.imageset/OutdoorRouteDetail.jpg","WhatsNew/InclineControl":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/InclineControl.imageset/InclineControl.jpg","WhatsNew/SleepWeek":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/SleepWeek.imageset/SleepWeek.jpg","WhatsNew/DebtGauge":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/DebtGauge.imageset/DebtGauge.jpg","WhatsNew/PostureResults":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/PostureResults.imageset/PostureResults.jpg","WhatsNew/HabitCreate":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/HabitCreate.imageset/HabitCreate.jpg","WhatsNew/LiveRun":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/LiveRun.imageset/LiveRun.jpg","WhatsNew/BackupOptions":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/BackupOptions.imageset/BackupOptions.jpg","WhatsNew/OceanPreview":"../../../DUNE/Resources/Assets.xcassets/WhatsNew/OceanPreview.imageset/OceanPreview.jpg"},"artwork":"../../../DUNE/Resources/ArtistEditions/desertWarm.jpg"}</script>
+</div>
+<style>
+  #dune-release-history-preview {
+    color-scheme: light dark;
+    --dune-bg: light-dark(#f7f0e2, #201a15);
+    --dune-panel: light-dark(#f4efe6, #2e2821);
+    --dune-text: light-dark(#201b17, #f6eee3);
+    --dune-muted: light-dark(#675c50, #c4b8a8);
+    --dune-line: light-dark(#ded5c7, #4d4236);
+    --dune-accent: light-dark(#8c4d27, #e3b080);
+    --dune-mist: light-dark(#ebe3d4, #3a3027);
+    --dune-olive: light-dark(#d4d5be, #4c5140);
+    --dune-warm: light-dark(#e6d4bb, #574637);
+    padding: 16px 8px 20px;
+    border-radius: 18px;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  }
+  #dune-release-history-preview * { box-sizing: border-box; }
+  #dune-release-history-preview .dune-preview-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 20px;
+    max-width: 790px;
+    margin: auto;
+  }
+  #dune-release-history-preview .dune-preview-panel { min-width: 0; }
+  #dune-release-history-preview .dune-preview-panel > h2 {
+    font-size: 14px;
+    font-weight: 650;
+    text-align: center;
+    margin: 0 0 10px;
+  }
+  #dune-release-history-preview .dune-phone {
+    max-width: 374px;
+    margin: auto;
+    height: 712px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid light-dark(#cbbba6, #514638);
+    border-radius: 30px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    color: var(--dune-text);
+    background: var(--dune-bg);
+    box-shadow: 0 12px 30px light-dark(#40322118, #0005);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  #dune-release-history-preview .dune-phone::before {
+    position: absolute;
+    content: "";
+    inset: 0 0 auto;
+    height: 194px;
+    z-index: -1;
+    background-image: linear-gradient(0deg, var(--dune-bg) 0%, transparent 55%), var(--dune-art);
+    background-size: 100% 100%, auto 100%;
+    background-position: center top;
+    background-repeat: no-repeat;
+  }
+  @media (prefers-color-scheme: dark) {
+    #dune-release-history-preview .dune-phone::before { opacity: .32; }
+  }
+  #dune-release-history-preview button { font: inherit; color: inherit; }
+  #dune-release-history-preview .dune-phone [hidden] { display: none !important; }
+  #dune-release-history-preview .dune-status {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 31px; padding: 6px 21px 0;
+    font-size: 12px; font-weight: 700;
+    flex: none;
+  }
+  #dune-release-history-preview .dune-status-icons { display: flex; align-items: center; gap: 5px; }
+  #dune-release-history-preview .dune-signal { display: flex; align-items: end; gap: 1.5px; }
+  #dune-release-history-preview .dune-signal i { width: 2px; border-radius: .7px; background: currentColor; }
+  #dune-release-history-preview .dune-signal i:nth-child(1) {height: 3px}
+  #dune-release-history-preview .dune-signal i:nth-child(2) {height: 5px}
+  #dune-release-history-preview .dune-signal i:nth-child(3) {height: 7px}
+  #dune-release-history-preview .dune-signal i:nth-child(4) {height: 10px}
+  #dune-release-history-preview .dune-battery { width: 17px; height: 9px; border: 1px solid currentColor; border-radius: 3px; position: relative; }
+  #dune-release-history-preview .dune-battery::before { content: ""; position: absolute; inset: 1px; background: currentColor; border-radius: 1px; }
+  #dune-release-history-preview .dune-battery::after { content: ""; position: absolute; width: 2px; height: 4px; top: 1.5px; right: -3px; background: currentColor; border-radius: 1px; }
+  #dune-release-history-preview .dune-nav {
+    height: 48px; display: grid; grid-template-columns: 44px 1fr 44px; align-items: center;
+    padding: 0 10px; flex: none;
+  }
+  #dune-release-history-preview .dune-nav > strong { font-size: 15px; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #dune-release-history-preview .dune-back {
+    width: 38px; height: 38px; border-radius: 50%; padding: 0; display: grid; place-items: center;
+    border: 1px solid var(--dune-line); background: var(--dune-bg); font-size: 24px;
+  }
+  #dune-release-history-preview .dune-scroll {
+    flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain;
+    padding: 8px 15px 24px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--dune-line) transparent;
+  }
+  #dune-release-history-preview .dune-release-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    margin-top: 5px;
+  }
+  #dune-release-history-preview .dune-version {
+    margin: 0; font-size: clamp(22px, 4.1vw, 31px); line-height: 1.15; letter-spacing: -.07em; font-weight: 780;
+  }
+  #dune-release-history-preview .dune-version span { color: var(--dune-muted); font-weight: 750; letter-spacing: -.045em; }
+  #dune-release-history-preview .dune-history-link {
+    display: flex; align-items: center; gap: 7px; white-space: nowrap;
+    min-height: 44px; border: 0; background: transparent; padding: 5px 0 5px 5px;
+    color: var(--dune-accent); font-size: 12px; font-weight: 680;
+  }
+  #dune-release-history-preview .dune-intro {
+    margin: 8px 0 17px; line-height: 1.55; font-size: 12px; color: var(--dune-muted);
+    word-break: keep-all;
+  }
+  #dune-release-history-preview .dune-section-head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    margin-bottom: 10px;
+  }
+  #dune-release-history-preview .dune-section-head h3 { font-size: 17px; margin: 0; letter-spacing: -.04em; font-weight: 750; }
+  #dune-release-history-preview .dune-count { color: var(--dune-muted); font-size: 12px; white-space: nowrap; }
+  #dune-release-history-preview .dune-feature {
+    display: block; width: 100%; text-align: left; border-radius: 19px; padding: 0;
+    border: 1px solid var(--dune-line); background: var(--dune-panel); overflow: hidden;
+    margin-bottom: 10px;
+  }
+  #dune-release-history-preview .dune-hero { margin-bottom: 23px; }
+  #dune-release-history-preview .dune-feature-photo {
+    height: 142px; overflow: hidden; position: relative;
+    background: var(--dune-olive);
+    border-radius: 17px 17px 10px 10px;
+    margin: 2px 2px 0;
+  }
+  #dune-release-history-preview .dune-feature-photo img {
+    position: absolute; top: 10px; width: 48%; border-radius: 10px;
+    box-shadow: 0 3px 10px #251b1835; display: block;
+    transform: rotate(-7deg); left: 5%;
+  }
+  #dune-release-history-preview .dune-feature-photo img:nth-child(2) { left: auto; right: 5%; top: 18px; transform: rotate(7deg); }
+  #dune-release-history-preview .dune-feature-photo img:only-child { width: 65%; left: 18%; transform: rotate(-4deg); }
+  #dune-release-history-preview .dune-feature-copy { padding: 10px 12px 13px; min-width: 0; }
+  #dune-release-history-preview .dune-platform { font-size: 10px; color: var(--dune-muted); margin-bottom: 4px; font-weight: 600; }
+  #dune-release-history-preview .dune-feature-title { font-size: 17px; font-weight: 760; letter-spacing: -.045em; margin: 0 0 5px; word-break: keep-all; }
+  #dune-release-history-preview .dune-feature-summary { margin: 0; color: var(--dune-muted); font-size: 12px; line-height: 1.46; word-break: keep-all; }
+  #dune-release-history-preview .dune-cta { display: block; margin-top: 7px; font-size: 11px; font-weight: 700; color: var(--dune-accent); }
+  #dune-release-history-preview .dune-compact {
+    display: grid; grid-template-columns: 86px minmax(0,1fr) 14px; align-items: center; min-height: 92px;
+    padding: 6px; border-radius: 15px;
+  }
+  #dune-release-history-preview .dune-compact .dune-feature-photo { height: 88px; margin: 0; border-radius: 10px; background: var(--dune-warm); }
+  #dune-release-history-preview .dune-compact .dune-feature-photo img { width: 77%; top: 5px; left: 11%; transform: rotate(-4deg); }
+  #dune-release-history-preview .dune-compact .dune-feature-photo img:nth-child(2) { display: none; }
+  #dune-release-history-preview .dune-compact .dune-feature-copy { padding: 3px 9px; }
+  #dune-release-history-preview .dune-compact .dune-feature-title { font-size: 13px; line-height: 1.28; }
+  #dune-release-history-preview .dune-compact .dune-feature-summary { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow:hidden; font-size: 10.5px; }
+  #dune-release-history-preview .dune-compact .dune-platform { font-size: 9px; }
+  #dune-release-history-preview .dune-chevron { color: var(--dune-muted); font-size: 22px; font-weight: 400; line-height: 1; }
+  #dune-release-history-preview .dune-archive-head { margin: 10px 0 18px; }
+  #dune-release-history-preview .dune-archive-head h3 { font-size: 24px; margin: 0 0 6px; font-weight: 780; letter-spacing: -.06em; }
+  #dune-release-history-preview .dune-archive-head p { font-size: 12px; margin: 0; color: var(--dune-muted); }
+  #dune-release-history-preview .dune-archive-group { border-radius: 18px; margin-bottom: 12px; border: 1px solid var(--dune-line); background: var(--dune-panel); overflow:hidden; }
+  #dune-release-history-preview .dune-archive-toggle {
+    display: grid; grid-template-columns: 70px minmax(0,1fr) 18px; align-items: center; gap: 12px;
+    border: none; background: transparent; text-align: left; width: 100%; padding: 12px;
+    min-height: 112px;
+  }
+  #dune-release-history-preview .dune-release-thumb { background: var(--dune-warm); border-radius: 12px; width: 70px; height: 87px; overflow: hidden; display: flex; justify-content: center; align-items: start; }
+  #dune-release-history-preview .dune-release-thumb img { width: 78%; border-radius: 6px; margin-top: 5px; }
+  #dune-release-history-preview .dune-archive-version { font-size: 21px; letter-spacing: -.045em; line-height: 1.1; font-weight: 760; margin-bottom: 5px; }
+  #dune-release-history-preview .dune-archive-names { color: var(--dune-muted); font-size: 11px; margin-top: 5px; overflow: hidden; display:-webkit-box; -webkit-line-clamp: 2; -webkit-box-orient:vertical; word-break: keep-all; line-height:1.4; }
+  #dune-release-history-preview .dune-archive-content { padding: 0 9px 3px; }
+  #dune-release-history-preview .dune-archive-content .dune-feature { background: var(--dune-bg); }
+  #dune-release-history-preview .dune-archive-content .dune-compact { grid-template-columns: 73px minmax(0,1fr) 14px; }
+  #dune-release-history-preview .dune-archive-content .dune-feature-photo { height: 76px; }
+  #dune-release-history-preview .dune-detail-title { margin: 5px 0 8px; font-size: 28px; font-weight: 800; word-break: keep-all; letter-spacing: -.06em; line-height:1.2; }
+  #dune-release-history-preview .dune-detail-badges { display:flex; gap: 6px; flex-wrap:wrap; align-items:center; margin: 5px 0 10px; }
+  #dune-release-history-preview .dune-detail-badge { background: var(--dune-mist); border-radius: 16px; padding: 5px 10px; font-size: 11px; font-weight: 650; }
+  #dune-release-history-preview .dune-detail-summary { font-size: 14px; color: var(--dune-muted); line-height:1.5; word-break: keep-all; margin-bottom: 18px; }
+  #dune-release-history-preview .dune-detail-media { margin: 0 0 12px; border: 1px solid var(--dune-line); background: var(--dune-panel); border-radius:17px; padding: 12px; }
+  #dune-release-history-preview .dune-detail-media img { width: 62%; display: block; margin: auto; border-radius: 7px; box-shadow:0 5px 15px #25201b22; }
+  #dune-release-history-preview .dune-detail-media figcaption { margin-top: 10px; font-size: 12px; }
+  #dune-release-history-preview .dune-path { border-radius: 17px; background: var(--dune-panel); border: 1px solid var(--dune-line); padding: 13px; font-size: 13px; margin: 16px 0 0; line-height:1.55; }
+  #dune-release-history-preview .dune-path strong { display: block; margin-bottom: 5px; font-size: 13px; }
+  #dune-release-history-preview .dune-tabbar { margin: 0 14px 9px; padding: 6px; display: flex; justify-content: space-between; gap: 3px; border: 1px solid var(--dune-line); background: var(--dune-panel); border-radius: 27px; flex:none; }
+  #dune-release-history-preview .dune-tab { display: grid; flex:1; text-align:center; align-items:center; justify-content:center; gap: 1px; font-weight:650; font-size:9px; padding: 3px; }
+  #dune-release-history-preview .dune-tab > span:first-child { font-size: 16px; line-height:1.2; }
+  #dune-release-history-preview .dune-tab.selected { color:var(--dune-accent); border-radius:20px; background:var(--dune-mist); }
+  #dune-release-history-preview .dune-news-item { display:flex; align-items:center; width:100%; min-height:76px; justify-content:space-between; background:var(--dune-panel); border:1px solid var(--dune-line); border-radius:18px; padding:14px; text-align:left; }
+  #dune-release-history-preview .dune-news-item strong { display:block; font-size:16px; }
+  #dune-release-history-preview .dune-news-item small { color:var(--dune-muted); }
+  @media (max-width: 610px) {
+    #dune-release-history-preview .dune-preview-pair { grid-template-columns: minmax(0,1fr); gap: 22px; }
+    #dune-release-history-preview .dune-version { font-size: 29px; }
+  }
+  #dune-release-history-preview .dune-phone button:focus-visible { outline: 2px solid var(--dune-accent); outline-offset:-3px; }
+</style>
+<script>
+  (() => {
+    const root = document.getElementById("dune-release-history-preview");
+    const data = JSON.parse(document.getElementById("dune-release-history-data").textContent);
+    const current = data.releases[0];
+    const previous = data.releases.slice(1);
+    root.style.setProperty("--dune-art", "url(" + data.artwork + ")");
+    function element(tag, css, text) {
+      const node = document.createElement(tag);
+      if (css) node.className = css;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+    function action(css, label, onClick) {
+      const button = element("button", css);
+      button.type = "button";
+      button.classList.add("cursor-interaction");
+      button.setAttribute("aria-label", label);
+      button.addEventListener("click", onClick);
+      return button;
+    }
+    function image(media) {
+      const picture = element("img");
+      picture.alt = media.alt || "";
+      picture.src = data.images[media.image];
+      picture.loading = "lazy";
+      return picture;
+    }
+    function createPhone(phone) {
+      const isHistory = phone.dataset.start === "history";
+      const stack = [{ page: "news" }, { page: "current" }];
+      if (isHistory) stack.push({ page: "history", expanded: new Set() });
+      const status = element("div", "dune-status");
+      status.innerHTML = '<span>9:41</span><span class="dune-status-icons" aria-hidden="true"><span class="dune-signal"><i></i><i></i><i></i><i></i></span><span>◔</span><span class="dune-battery"></span></span>';
+      const nav = element("nav", "dune-nav");
+      const back = action("dune-back", "뒤로", () => {
+        if (stack.length < 2) return;
+        stack.pop();
+        render();
+      });
+      back.textContent = "‹";
+      const title = element("strong", "", "새로운 기능");
+      nav.append(back, title, element("span"));
+      const scroll = element("main", "dune-scroll");
+      scroll.setAttribute("aria-label", "새 소식 내용");
+      const bar = element("div", "dune-tabbar");
+      bar.setAttribute("aria-hidden", "true");
+      [["▤","Today"],["♨","Activity"],["♥","Wellness"],["☷","Life"]].forEach(([symbol, text], index) => {
+        const tab = element("div", "dune-tab" + (index === 0 ? " selected" : ""));
+        tab.append(element("span", "", symbol), element("span", "", text));
+        bar.append(tab);
+      });
+      phone.append(status, nav, scroll, bar);
+      function top() { return stack[stack.length - 1]; }
+      function push(next) {
+        top().scrollTop = scroll.scrollTop;
+        stack.push(next);
+        render();
+      }
+      function featureCard(feature, release, hero = false) {
+        const button = action("dune-feature " + (hero ? "dune-hero" : "dune-compact"), feature.title, () => {
+          push({ page: "detail", feature, release });
+        });
+        const photos = element("div", "dune-feature-photo");
+        for (const media of feature.media) photos.append(image(media));
+        const copy = element("div", "dune-feature-copy");
+        if (feature.platform) copy.append(element("div", "dune-platform", feature.platform));
+        copy.append(element("div", "dune-feature-title", feature.title), element("p", "dune-feature-summary", feature.summary));
+        if (hero) copy.append(element("span", "dune-cta", "↗ 기능 보기"));
+        button.append(photos, copy);
+        if (!hero) button.append(element("span", "dune-chevron", "›"));
+        return button;
+      }
+      function heading(text, count) {
+        const head = element("div","dune-section-head");
+        head.append(element("h3","", text));
+        if (count !== undefined) head.append(element("span","dune-count", count+"개"));
+        return head;
+      }
+      function currentPage() {
+        const header = element("div", "dune-release-head");
+        const version = element("h3", "dune-version", "버전 ");
+        version.append(element("span", "", current.version));
+        const history = action("dune-history-link","이전 버전의 새 소식 보기", () => {
+          push({ page:"history", expanded:new Set() });
+        });
+        history.append(element("span","","이전 버전"), element("span","dune-chevron","›"));
+        header.append(version,history);
+        scroll.append(header, element("p","dune-intro",current.intro), heading("이번 버전의 변경",current.features.length));
+        const featured = current.features.find(feature => feature.featured);
+        if (featured) scroll.append(featureCard(featured,current,true));
+        for (const feature of current.features) {
+          if (feature.id !== featured?.id) scroll.append(featureCard(feature,current));
+        }
+      }
+      function archivePage() {
+        const state = top();
+        const head = element("div", "dune-archive-head");
+        head.append(element("h3","","이전 버전"), element("p","","지난 업데이트의 새 소식을 모아봤어요."));
+        scroll.append(head);
+        for (const release of previous) {
+          const group = element("section","dune-archive-group");
+          const open = state.expanded.has(release.version);
+          const toggle = action("dune-archive-toggle", release.version + " 새 소식 " + (open ? "접기" : "펼치기"), () => {
+            if (state.expanded.has(release.version)) state.expanded.delete(release.version);
+            else state.expanded.add(release.version);
+            state.scrollTop = scroll.scrollTop;
+            render();
+          });
+          toggle.setAttribute("aria-expanded", String(open));
+          const item = release.features.find(feature => feature.featured) || release.features[0];
+          const thumb = element("div","dune-release-thumb");
+          if (item?.media[0]) thumb.append(image(item.media[0]));
+          const copy = element("div");
+          copy.append(element("div","dune-archive-version",release.version),element("div","dune-count",release.features.length+"개 공지"));
+          if (release.aliases.length) copy.append(element("div","dune-archive-names",release.aliases.join(", ")+"에도 동일한 공지 제공"));
+          copy.append(element("div","dune-archive-names",release.features.slice(0,3).map(f=>f.title).join(" · ")));
+          toggle.append(thumb,copy,element("span","dune-chevron",open?"⌄":"›"));
+          group.append(toggle);
+          if (open) {
+            const list = element("div", "dune-archive-content");
+            for (const feature of release.features) list.append(featureCard(feature,release));
+            group.append(list);
+          }
+          scroll.append(group);
+        }
+      }
+      function detailPage() {
+        const {feature,release} = top();
+        const badges = element("div","dune-detail-badges");
+        badges.append(element("span","dune-detail-badge","버전 "+release.version));
+        if (feature.platform) badges.append(element("span","dune-detail-badge",feature.platform));
+        scroll.append(badges,element("h3","dune-detail-title",feature.title),element("p","dune-detail-summary",feature.summary));
+        for (const media of feature.media) {
+          const figure = element("figure","dune-detail-media");
+          figure.append(image(media),element("figcaption","",media.caption));
+          scroll.append(figure);
+        }
+        if (feature.path) {
+          const path = element("div","dune-path");
+          path.append(element("strong","","사용 방법"),element("span","",feature.path));
+          scroll.append(path);
+        }
+      }
+      function newsPage() {
+        const header = element("div","dune-archive-head");
+        header.append(element("h3","","알림"));
+        const row = action("dune-news-item","1.2.0 새 소식 보기",()=>push({page:"current"}));
+        const copy = element("div");
+        copy.append(element("strong","","새로운 기능"),element("small","","버전 "+current.version));
+        row.append(copy,element("span","dune-chevron","›"));
+        scroll.append(header,row);
+      }
+      function render() {
+        const state = top();
+        scroll.replaceChildren();
+        const pageTitles = { news: "알림", current: "새로운 기능", history: "이전 버전", detail: state.feature?.title };
+        title.textContent = pageTitles[state.page];
+        back.disabled = stack.length === 1;
+        back.style.visibility = stack.length === 1 ? "hidden" : "visible";
+        if (state.page === "current") currentPage();
+        if (state.page === "history") archivePage();
+        if (state.page === "detail") detailPage();
+        if (state.page === "news") newsPage();
+        scroll.scrollTop = state.scrollTop || 0;
+      }
+      render();
+    }
+    for (const phone of root.querySelectorAll(".dune-phone")) createPhone(phone);
+  })();
+</script>
+
+</html>

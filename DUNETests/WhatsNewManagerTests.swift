@@ -77,6 +77,119 @@ struct WhatsNewManagerTests {
         #expect(restored == feature)
     }
 
+    @Test("Bundled announcement history preserves each release's announced features")
+    func bundledHistory() throws {
+        let manager = WhatsNewManager.shared
+        let current = try #require(manager.currentRelease(for: "1.2.0"))
+        let history = manager.previousAnnouncements(before: current)
+
+        #expect(manager.announcement(for: current).features.count == 12)
+        #expect(history.map(\.version) == ["1.1.0", "1.0.0"])
+        #expect(history.map { $0.features.count } == [32, 21])
+        #expect(history.allSatisfy { Set($0.features.map(\.id)).count == $0.features.count })
+        let allIDs = Set(([manager.announcement(for: current)] + history).flatMap { $0.features.map(\.id) })
+        #expect(allIDs.count == 51)
+        #expect(allIDs == Set(current.features.map(\.id)))
+
+        let patch = try #require(manager.currentRelease(for: "1.0.1"))
+        let merged = history[0]
+        for feature in patch.features.filter({ $0.isRecent || $0.isFeatured }) {
+            let newest = try #require(manager.currentRelease(for: "1.1.0")?.features.first { $0.id == feature.id })
+            let actual = try #require(merged.features.first { $0.id == feature.id })
+            #expect(actual.titleKey == newest.titleKey)
+            #expect(actual.media == newest.media)
+        }
+        #expect(manager.currentRelease(for: "1.0.1")?.version == "1.0.1")
+        #expect(manager.currentRelease(for: "1.1.1")?.version == "1.1.0")
+        #expect(manager.aliases(for: merged) == ["1.1.1"])
+        #expect(manager.previousAnnouncements(before: merged).map(\.version) == ["1.0.0"])
+        #expect(manager.previousAnnouncements(before: history[1]).isEmpty)
+    }
+
+    @Test("Featured items are included and releases without flags show all features")
+    func announcementScopeFallback() {
+        let featured = feature("featured", featured: true)
+        let recent = feature("recent", recent: true)
+        let other = feature("other")
+        let oldest = release("1.0.0", [other])
+        let middle = release("1.1.0", [featured, recent, other])
+        let newest = release("1.2.0", [other, featured, recent])
+        let manager = WhatsNewManager(releases: [newest, middle, oldest])
+
+        #expect(manager.announcement(for: newest).features.map(\.id) == ["featured", "recent"])
+        #expect(manager.announcement(for: middle).features.map(\.id) == ["featured", "recent"])
+        #expect(manager.announcement(for: oldest).features.map(\.id) == ["other"])
+        let noFlags = WhatsNewManager(releases: [release("1.1.0", [other]), oldest])
+        #expect(noFlags.announcement(for: noFlags.latestRelease!).features.map(\.id) == ["other"])
+        #expect(manager.previousAnnouncements(before: release("unknown", [])).isEmpty)
+    }
+
+    @Test("Explicit release scope is independent of catalog position and featured decoration")
+    func explicitAnnouncementScope() {
+        let latest = release("2.0.0", [feature("recent", recent: true), feature("featured", featured: true)])
+        let initial = release("1.0.0", [feature("first"), feature("highlight", recent: true)])
+        let manager = WhatsNewManager(
+            releases: [initial, latest],
+            announcementScopes: ["1.0.0": .all, "2.0.0": .recent]
+        )
+
+        #expect(manager.announcement(for: latest).features.map(\.id) == ["recent"])
+        #expect(manager.announcement(for: initial).features.map(\.id) == ["first", "highlight"])
+    }
+
+    @Test("Consolidation hides an older entry only when its newer target is visible")
+    func conditionalConsolidation() {
+        let source = release("1.0.1", [feature("shared", recent: true), feature("source", recent: true)])
+        let target = release("1.1.0", [feature("shared", featured: true), feature("target", recent: true)])
+        let newest = release("1.2.0", [feature("current", recent: true)])
+        let oldest = release("1.0.0", [feature("first")])
+        let manager = WhatsNewManager(
+            releases: [newest, target, source, oldest],
+            versionAliases: ["1.1.1": "1.1.0"],
+            historyConsolidations: ["1.0.1": "1.1.0"]
+        )
+
+        #expect(manager.announcement(for: target).features.map(\.id) == ["shared", "target", "source"])
+        #expect(manager.previousAnnouncements(before: newest).map(\.version) == ["1.1.0", "1.0.0"])
+        #expect(manager.previousAnnouncements(before: source).map(\.version) == ["1.0.0"])
+        #expect(manager.currentRelease(for: "1.0.1") == source)
+        #expect(manager.aliases(for: target) == ["1.1.1"])
+
+        let missingTarget = WhatsNewManager(releases: [newest, source, oldest], historyConsolidations: ["1.0.1": "1.1.0"])
+        #expect(missingTarget.previousAnnouncements(before: newest).map(\.version) == ["1.0.1", "1.0.0"])
+    }
+
+    @Test("Consolidated features use target metadata even when target did not flag the feature")
+    func consolidatedFeatureUsesNewestMetadata() {
+        let sourceFeature = WhatsNewFeatureItem(
+            id: "shared", titleKey: "Old title", summaryKey: "Old summary", symbolName: "star", area: .today,
+            media: [WhatsNewMedia(assetName: "old", captionKey: "old", altKey: "old")], isRecent: true
+        )
+        let targetFeature = WhatsNewFeatureItem(
+            id: "shared", titleKey: "New title", summaryKey: "New summary", symbolName: "star", area: .today,
+            media: [WhatsNewMedia(assetName: "new", captionKey: "new", altKey: "new")]
+        )
+        let target = release("1.1.0", [feature("target", recent: true), targetFeature])
+        let source = release("1.0.1", [sourceFeature])
+        let manager = WhatsNewManager(releases: [target, source], historyConsolidations: ["1.0.1": "1.1.0"])
+        #expect(manager.announcement(for: target).features.map(\.id) == ["target", "shared"])
+        #expect(manager.announcement(for: target).features.last?.titleKey == "New title")
+        #expect(manager.announcement(for: target).features.last?.media == targetFeature.media)
+
+        let invalidOrder = WhatsNewManager(releases: [source, target, release("1.0.0", [feature("first")])],
+                                          historyConsolidations: ["1.0.1": "1.1.0"])
+        #expect(invalidOrder.announcement(for: target).features.map(\.id) == ["target"])
+    }
+
+    private func feature(_ id: String, featured: Bool = false, recent: Bool = false) -> WhatsNewFeatureItem {
+        WhatsNewFeatureItem(id: id, titleKey: id, summaryKey: id, symbolName: "star", area: .today,
+                            isFeatured: featured, isRecent: recent)
+    }
+
+    private func release(_ version: String, _ features: [WhatsNewFeatureItem]) -> WhatsNewReleaseData {
+        WhatsNewReleaseData(version: version, introKey: version, features: features)
+    }
+
     @MainActor
     @Test("Current highlights ship with localized steps and real bundled resources")
     func bundledAnnouncementMedia() throws {
