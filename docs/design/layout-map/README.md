@@ -9,7 +9,7 @@ status: in-progress
 
 [건강 지표 추세 변화와 알림 시안](health-trend-alerts-proposal.html)은 지표 상세의 이전·최근 구간 평균, Today·Wellness의 변화 요약, 알림함과 추세 알림 설정 흐름을 보여 준다. DUNE·OCEAN의 라이트·다크에서 수면·HRV·안정시 심박수·걸음·체중의 변화와 기록 부족을 비교할 수 있다. 예시 기록과 알림 조건으로 구성한 Astra 디자인 시안이다. 실제 구현의 기기별 상태는 [건강 지표 추세 변화와 알림 실제 화면](../phone-design-map/actual/health-trend-alerts-2026-12-18/index.html)에서 확인한다. 2026-12-18 비표시 WebKit에서 1280pt·390pt 폭 각각 32개 상태의 배치와 지표·권한·날짜·알림 진입 동작을 검증했다.
 
-[히어로 카드 이미지 공유 시안](social-share-cards.html)은 에너지 잔량·컨디션·운동 준비도·웰니스·오늘의 습관을 12개 앱 테마와 피드·스토리 비율로 보여 준다. [선정 기준과 공유 흐름](../../brainstorms/2026-12-15-social-share-cards.md)은 지표와 기능을 보여 주는 그래픽, App Store QR·링크, 날짜 옵션과 데이터 상태를 정리한다. 시안의 값은 예시다.
+[공유 카드 통합 시안](social-share-cards.html)은 건강·생활 11종과 운동 이미지 3종의 공유 진입점, 미리보기, 시스템 공유 시트 예시를 연결한다. 헤더에는 상세 이동을 두고 하단에는 독립된 공유 버튼을 둔다. [11종 모아보기](social-share-cards.html?overview) · [하루 타임라인](social-share-cards.html?card=timeline) · [오늘 운동량](social-share-cards.html?card=load) · [신체 나이](social-share-cards.html?card=age) · [운동 공유 옵션](social-share-cards.html?card=workout). 12개 테마, 라이트·다크, 피드·스토리 비율, 날짜 표시, 기록 누락과 재시도를 비교한다. 모든 값과 경로는 합성 예시다. [기존 5종 선정 기준](../../brainstorms/2026-12-15-social-share-cards.md)과 [기존 앱 캡처](../phone-design-map/actual/hero-share-2026-12-15/index.html)는 이전 구현을 설명한다.
 
 A01·A22·A23 [오늘 운동량](today-workout-load.md)은 Activity 요약과 범위 근거, 운동별 기여의 상태와 화면 이동을 정한다.
 
