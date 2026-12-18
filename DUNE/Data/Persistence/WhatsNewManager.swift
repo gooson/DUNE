@@ -8,12 +8,14 @@ final class WhatsNewManager: Sendable {
 
     private let releases: [WhatsNewReleaseData]
     private let versionAliases: [String: String]
+    private let historyConsolidations: [String: String]
 
     init(bundle: Bundle = .main) {
         guard let catalogURL = bundle.url(forResource: "catalog", withExtension: "json") else {
             AppLogger.data.error("[WhatsNew] catalog.json not found in bundle")
             releases = []
             versionAliases = [:]
+            historyConsolidations = [:]
             return
         }
 
@@ -26,6 +28,7 @@ final class WhatsNewManager: Sendable {
             AppLogger.data.error("[WhatsNew] Failed to decode catalog.json: \(error)")
             releases = []
             versionAliases = [:]
+            historyConsolidations = [:]
             return
         }
 
@@ -55,12 +58,18 @@ final class WhatsNewManager: Sendable {
 
         releases = loaded
         versionAliases = catalogIndex.versionAliases ?? [:]
+        historyConsolidations = catalogIndex.historyConsolidations ?? [:]
     }
 
     /// Test-only initializer with pre-built releases.
-    init(releases: [WhatsNewReleaseData]) {
+    init(
+        releases: [WhatsNewReleaseData],
+        versionAliases: [String: String] = [:],
+        historyConsolidations: [String: String] = [:]
+    ) {
         self.releases = releases
-        versionAliases = [:]
+        self.versionAliases = versionAliases
+        self.historyConsolidations = historyConsolidations
     }
 
     func currentAppVersion(bundle: Bundle = .main) -> String {
@@ -86,5 +95,52 @@ final class WhatsNewManager: Sendable {
         releases.first { $0.version == version }
             ?? releases.first { expandedVersion($0.version) == expandedVersion(version) }
             ?? versionAliases[version].flatMap { alias in releases.first { $0.version == alias } }
+    }
+
+    /// Features announced for this version, without changing the full release used by existing callers.
+    func announcement(for release: WhatsNewReleaseData) -> WhatsNewReleaseData {
+        let scoped = scopedFeatures(in: release)
+        guard let targetIndex = releases.firstIndex(where: { $0.version == release.version }) else {
+            return WhatsNewReleaseData(version: release.version, introKey: release.introKey, features: scoped)
+        }
+        let sources = releases.dropFirst(targetIndex + 1).filter {
+            historyConsolidations[$0.version] == release.version
+        }
+        let latestByID = Dictionary(release.features.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        var features = scoped
+        var seen = Set(features.map(\.id))
+        for source in sources {
+            for feature in scopedFeatures(in: source) where seen.insert(feature.id).inserted {
+                features.append(latestByID[feature.id] ?? feature)
+            }
+        }
+        return WhatsNewReleaseData(version: release.version, introKey: release.introKey, features: features)
+    }
+
+    /// Earlier visible announcements in catalog order (newest first).
+    func previousAnnouncements(before release: WhatsNewReleaseData) -> [WhatsNewReleaseData] {
+        guard let currentIndex = releases.firstIndex(where: { $0.version == release.version }) else { return [] }
+        let visible = releases[currentIndex...]
+        let visibleVersions = Set(visible.map(\.version))
+        return releases.enumerated().dropFirst(currentIndex + 1).filter { pair in
+            let (sourceIndex, candidate) = pair
+            guard let target = historyConsolidations[candidate.version],
+                  visibleVersions.contains(target),
+                  let targetIndex = releases.firstIndex(where: { $0.version == target }) else {
+                return true
+            }
+            return targetIndex >= sourceIndex
+        }.map { announcement(for: $0.element) }
+    }
+
+    /// Maintenance versions that resolve to this release.
+    func aliases(for release: WhatsNewReleaseData) -> [String] {
+        versionAliases.keys.filter { versionAliases[$0] == release.version }.sorted()
+    }
+
+    private func scopedFeatures(in release: WhatsNewReleaseData) -> [WhatsNewFeatureItem] {
+        guard release.version != releases.last?.version else { return release.features }
+        let flagged = release.features.filter { $0.isRecent || $0.isFeatured }
+        return flagged.isEmpty ? release.features : flagged
     }
 }
