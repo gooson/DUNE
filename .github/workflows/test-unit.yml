@@ -47,7 +47,9 @@ jobs:
         include:
           # Cold iOS compilation can consume 21 minutes before the full suite starts.
           - platform: ios
-            xcode_app: Xcode_27.app
+            # The hosted image provides iOS 27.2 and Xcode 27.2 together.
+            xcode_app: Xcode_27.2.app
+            ios_os: '27.2'
             timeout_minutes: 60
           - platform: watch
             # Pair the SDK with the Watch runtime that stays mounted on this image.
@@ -86,15 +88,13 @@ jobs:
         shell: bash
         working-directory: ${{ runner.temp }}/dune-unit-tests
         env:
+          DUNE_SIM_OS: ${{ matrix.ios_os }}
           DUNE_WATCH_SIM_OS: ${{ matrix.watch_os }}
-          DAILVE_XCODEBUILD_JOBS: ${{ matrix.platform == 'watch' && '2' || '' }}
-          DAILVE_COMPILER_INDEX_STORE_ENABLE: ${{ matrix.platform == 'watch' && 'NO' || '' }}
+          DAILVE_XCODEBUILD_JOBS: ${{ matrix.platform == 'watch' && '2' || '4' }}
+          DAILVE_COMPILER_INDEX_STORE_ENABLE: 'NO'
         run: |
           mkdir -p .xcodebuild
-          args=(--${{ matrix.platform }}-only --stream-log)
-          if [[ '${{ matrix.platform }}' == 'watch' ]]; then
-            args+=(--build-before-boot)
-          fi
+          args=(--${{ matrix.platform }}-only --stream-log --build-before-boot)
           scripts/test-unit.sh "${args[@]}" 2>&1 | tee .xcodebuild/unit-test-runner.log
 
       - name: Collect simulator state

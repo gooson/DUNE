@@ -17,6 +17,8 @@ final class NotificationInboxManager: @unchecked Sendable {
         static let itemID = "notificationItemID"
         static let routeKind = "notificationRouteKind"
         static let workoutID = "notificationWorkoutID"
+        static let trendMetric = "notificationTrendMetric"
+        static let trendDate = "notificationTrendDate"
         static let insightType = "notificationInsightType"
     }
 
@@ -201,6 +203,10 @@ final class NotificationInboxManager: @unchecked Sendable {
             userInfo[UserInfoKeys.routeKind] = route.destination.rawValue
         case .postureAssessment:
             userInfo[UserInfoKeys.routeKind] = route.destination.rawValue
+        case .healthTrend:
+            userInfo[UserInfoKeys.routeKind] = route.destination.rawValue
+            userInfo[UserInfoKeys.trendMetric] = route.trendMetric?.rawValue
+            userInfo[UserInfoKeys.trendDate] = route.trendReferenceDate?.timeIntervalSince1970
         case .dailyDigest, .lifeChecklist:
             userInfo[UserInfoKeys.routeKind] = route.destination.rawValue
         }
@@ -276,6 +282,11 @@ final class NotificationInboxManager: @unchecked Sendable {
             return .postureAssessment
         case .dailyDigest:
             return .dailyDigest
+        case .healthTrend:
+            guard let raw = userInfo[UserInfoKeys.trendMetric] as? String,
+                  let metric = HealthTrendMetric(rawValue: raw),
+                  let timestamp = userInfo[UserInfoKeys.trendDate] as? Double, timestamp.isFinite else { return nil }
+            return .healthTrend(metric: metric, referenceDate: Date(timeIntervalSince1970: timestamp))
         case .lifeChecklist:
             return .lifeChecklist
         }

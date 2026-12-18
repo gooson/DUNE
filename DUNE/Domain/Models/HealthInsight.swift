@@ -17,6 +17,7 @@ struct HealthInsight: Sendable {
         case lifeChecklistReminder
         case postureReminder
         case dailyDigest
+        case healthTrend
     }
 
     /// Severity of the insight (determines notification priority).

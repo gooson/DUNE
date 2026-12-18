@@ -132,9 +132,49 @@ final class NotificationThrottleStore: @unchecked Sendable {
         return NightlyHRVState()
     }
 
+    /// Episode mutation and delivery claim share the existing throttle lock.
+    /// Suppressed episodes are saved too; a restart cannot resend the same change.
+    enum HealthTrendDelivery: Equatable { case none, inboxOnly, deliver }
+
+    func claimHealthTrend(comparison: HealthTrendComparison, days: [HealthTrendDay], now: Date) -> HealthTrendDelivery {
+        queue.sync {
+            let stateKey = keyPrefix + "trend.state." + comparison.metric.rawValue
+            let state = defaults.data(forKey: stateKey).flatMap {
+                try? JSONDecoder().decode(EvaluateHealthTrendAlertUseCase.State.self, from: $0)
+            } ?? .init()
+            let evaluation = EvaluateHealthTrendAlertUseCase.evaluate(comparison: comparison, days: days, state: state, calendar: calendar)
+            if evaluation.state != state {
+                guard let data = try? JSONEncoder().encode(evaluation.state) else { return .none }
+                defaults.set(data, forKey: stateKey)
+            }
+            guard evaluation.shouldNotify else { return .none }
+            let related = Self.relatedTypes(for: comparison.metric)
+            var lastDates = related.compactMap { defaults.object(forKey: keyPrefix + $0.rawValue) as? Date }
+                + [defaults.object(forKey: keyPrefix + "trend.sent." + comparison.metric.rawValue) as? Date].compactMap { $0 }
+            if comparison.metric == .hrv, let last = nightlyHRVStateLocked().lastSentAt { lastDates.append(last) }
+            // The health policy is metric-specific and also coalesces legacy health alerts.
+            let coalesced = lastDates.contains { calendar.isDate($0, inSameDayAs: now) || now.timeIntervalSince($0) < dedupWindowSeconds }
+            defaults.set(now, forKey: keyPrefix + "trend.sent." + comparison.metric.rawValue)
+            return coalesced ? .inboxOnly : .deliver
+        }
+    }
+
+    private static func relatedTypes(for metric: HealthTrendMetric) -> [HealthInsight.InsightType] {
+        switch metric {
+        case .sleep: [.sleepComplete, .sleepDebt]
+        case .hrv: [.hrvAnomaly]
+        case .restingHeartRate: [.rhrAnomaly]
+        case .steps: [.stepGoal]
+        case .weight: [.weightUpdate]
+        }
+    }
+
     // MARK: - Type Throttle
 
     private func canSendTypeLocked(for type: HealthInsight.InsightType, now: Date) -> Bool {
+        // A trend coalesces related legacy messages without modifying their own
+        // cooldown (notably the separate seven-day nightly HRV interval).
+        if isCoalescedByTrendLocked(type: type, now: now) { return false }
         // Workout PRs are never throttled at type level.
         if type == .workoutPR { return true }
 
@@ -151,6 +191,14 @@ final class NotificationThrottleStore: @unchecked Sendable {
 
         // Health data: throttle to once per calendar day.
         return !calendar.isDate(lastDate, inSameDayAs: now)
+    }
+
+    private func isCoalescedByTrendLocked(type: HealthInsight.InsightType, now: Date) -> Bool {
+        HealthTrendMetric.allCases.contains { metric in
+            guard Self.relatedTypes(for: metric).contains(type),
+                  let date = defaults.object(forKey: keyPrefix + "trend.sent." + metric.rawValue) as? Date else { return false }
+            return calendar.isDate(date, inSameDayAs: now) || now.timeIntervalSince(date) < dedupWindowSeconds
+        }
     }
 
     private func recordSentTypeLocked(for type: HealthInsight.InsightType, now: Date) {
@@ -224,8 +272,28 @@ final class NotificationThrottleStore: @unchecked Sendable {
     /// Atomically claims the send slot and returns the merged body string.
     /// Returns nil if another caller already sent within the debounce window,
     /// or if no pending entries exist, or if daily budget is exhausted.
+    struct MergedBodyComposition {
+        let body: String
+        let insightType: HealthInsight.InsightType
+    }
+
     func claimAndBuildMergedBody(now: Date = Date()) -> String? {
+        claimMergedBodyComposition(now: now)?.body
+    }
+
+    func claimMergedBodyComposition(now: Date = Date()) -> MergedBodyComposition? {
         queue.sync {
+            // A trend may claim the metric while a legacy body update is waiting
+            // in the debounce buffer. Drop only that metric, retaining siblings.
+            var buffer = loadBodyCompositionBufferLocked()
+            let suppressed = buffer.keys.filter { key in
+                guard let type = HealthInsight.InsightType(rawValue: key) else { return false }
+                return isCoalescedByTrendLocked(type: type, now: now)
+            }
+            if !suppressed.isEmpty {
+                for key in suppressed { buffer.removeValue(forKey: key) }
+                saveBodyCompositionBufferLocked(buffer)
+            }
             // Debounce: if already sent within debounce window, another task won the race
             let sentKey = keyPrefix + Keys.bodyCompositionLastSentSuffix
             if let lastSent = defaults.object(forKey: sentKey) as? Date,
@@ -234,12 +302,11 @@ final class NotificationThrottleStore: @unchecked Sendable {
             }
 
             // Collect pending within merge window
-            let buffer = loadBodyCompositionBufferLocked()
             let pending = buffer
                 .filter { now.timeIntervalSince($0.value.timestamp) < bodyCompositionMergeWindowSeconds }
                 .sorted { $0.key < $1.key }
-                .map(\.value.formattedValue)
-            guard !pending.isEmpty else { return nil }
+            guard let first = pending.first,
+                  let insightType = HealthInsight.InsightType(rawValue: first.key) else { return nil }
 
             // Check daily budget before sending
             let count = dailyCountLocked(now: now)
@@ -261,7 +328,7 @@ final class NotificationThrottleStore: @unchecked Sendable {
             // Clear buffer to prevent stale values from appearing in the next notification
             saveBodyCompositionBufferLocked([:])
 
-            return pending.joined(separator: "\n")
+            return MergedBodyComposition(body: pending.map(\.value.formattedValue).joined(separator: "\n"), insightType: insightType)
         }
     }
 
@@ -318,6 +385,8 @@ final class NotificationThrottleStore: @unchecked Sendable {
                 routeKey = "postureAssessment"
             case .dailyDigest:
                 routeKey = "dailyDigest"
+            case .healthTrend:
+                routeKey = "trend:\(route.trendMetric?.rawValue ?? "-"):\(route.trendReferenceDate?.timeIntervalSince1970 ?? 0)"
             case .lifeChecklist:
                 routeKey = "lifeChecklist"
             }

@@ -7,7 +7,7 @@ status: draft
 
 # 폰 계열 전체 화면 인벤토리
 
-SwiftUI View와 인라인 프레젠테이션 **138개**를 화면 단위로 대조한다. A04·W17·W18은 현재 iOS 앱의 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
+SwiftUI View와 인라인 프레젠테이션 **140개**를 화면 단위로 대조한다. A04·W17·W18은 현재 iOS 앱의 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
 
 ## 시작 · 오늘 · 알림 (29)
 
@@ -170,7 +170,7 @@ SwiftUI View와 인라인 프레젠테이션 **138개**를 화면 단위로 대�
 | L16 | 물 목표와 카페인 상한 | Life 빠른 기록 | sheet | 목표와 상한 폼 | 중앙 시트 | 외부·내부 시트 | `DUNE/Presentation/Life/LifeIntakeSection.swift` |
 | L17 | 겹치는 섭취 비교 | Life 빠른 기록·섭취 이력 | sheet | 섭취 시각·양·출처 | 중앙 시트 | 외부·내부 시트 | `DUNE/Presentation/Life/LifeIntakeSection.swift` |
 
-## 설정 · 기타 (8)
+## 설정 · 기타 (11)
 
 | ID | 화면 | 진입 | 표시 방식 | 일반 iPhone | iPad | Duo | 코드 |
 |---|---|---|---|---|---|---|---|
@@ -183,4 +183,5 @@ SwiftUI View와 인라인 프레젠테이션 **138개**를 화면 단위로 대�
 | S07 | 운동 분석 별도 창 | iPad 운동 중 | window | 운동 분석 시트로 대체 | 별도 읽기 전용 창 | 운동 분석 시트로 대체 | `DUNE/App/DUNEApp.swift:1150` |
 | S08 | 앱 아이콘 선택 | 설정 → 외관 → 앱 아이콘 | push | 3개 형태·시작 화면 미리보기 | 한 열 Form | 선택·스크롤 유지 | `DUNE/Presentation/Settings/AppIconPickerView.swift:3` |
 | S09 | 히어로 카드 이미지 미리보기 | 오늘·활동·웰니스·라이프 카드 | sheet | 이미지·옵션·공유 | 가운데 시트 · 시스템 공유 팝오버 | 같은 시트 · 스크롤 지원 | `DUNE/Presentation/Shared/HeroShare/HeroSharePreview.swift:39` |
-| S10 | 이전 버전 새 소식 | 새 소식 → 이전 버전 | push | 버전 인라인 펼치기 | 버전 인라인 펼치기 | 접힘·펼침 상태에서 버전 및 상세 탐색 | `DUNE/Presentation/WhatsNew/WhatsNewView.swift` |
+| S10 | 이전 버전 새 소식 | 새 소식 → 이전 버전 | push | 버전 인라인 펼치기 | 버전 인라인 펼치기 | 접힘·펼침 상태에서 버전 및 상세 탐색 | `DUNE/Presentation/WhatsNew/WhatsNewView.swift:121` |
+| S11 | 설정 카테고리 상세 | 설정 또는 건강 지표 상세 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Settings/SettingsDetailView.swift:5` |

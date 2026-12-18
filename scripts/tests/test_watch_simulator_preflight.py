@@ -172,7 +172,7 @@ print(os.environ['DEVICES_JSON' if sys.argv[3] == 'devices' else 'RUNTIMES_JSON'
         shell = '''set -euo pipefail
 RUN_WATCH=1; DRY_RUN=0; ROOT_DIR="$WATCH_TEST_ROOT"; ONLY_TESTING=(); WATCH_ONLY_TESTING=()
 WATCH_SIM_NAME=Watch; WATCH_SIM_OS=27.0; WATCH_SCHEME=Test; WATCH_LOG_FILE=log
-DAILVE_WATCH_DESTINATION="$1"; WATCH_DESTINATION="$1"; WATCH_BUILD_BEFORE_BOOT=0
+DAILVE_WATCH_DESTINATION="$1"; WATCH_DESTINATION="$1"; BUILD_BEFORE_BOOT=0
 apply_worktree_destination() { echo "clone:$1" >&2; echo "$WATCH_TEST_CLONE_DEST"; }
 preboot_from_destination() { echo "boot:$1" >&2; }
 run_suite() { echo "suite:$3" >&2; }
@@ -323,7 +323,7 @@ echo "$2"
 RUN_WATCH=1; DRY_RUN=0; ROOT_DIR=.; ONLY_TESTING=(); WATCH_ONLY_TESTING=()
 WATCH_SIM_NAME=Watch; WATCH_SIM_OS=27.0; WATCH_SCHEME=Test; WATCH_LOG_FILE=log
 DAILVE_WATCH_DESTINATION="$1"; WATCH_DESTINATION="$1"
-WATCH_BUILD_BEFORE_BOOT="$BUILD_FIRST"
+BUILD_BEFORE_BOOT="$BUILD_FIRST"
 apply_worktree_destination() { echo clone >> "$TRACE"; echo "$1"; }
 preboot_from_destination() { echo boot >> "$TRACE"; }
 run_suite() { echo suite >> "$TRACE"; }
@@ -349,7 +349,7 @@ echo "$EXPECTED_DEST"
         shell = '''set -euo pipefail
 RUN_WATCH=1; DRY_RUN=0; ROOT_DIR=.; ONLY_TESTING=(); WATCH_ONLY_TESTING=()
 WATCH_SIM_NAME='Apple Watch Series 12 (46mm)'; WATCH_SIM_OS=27.0; WATCH_SCHEME=Test; WATCH_LOG_FILE=log
-DAILVE_WATCH_DESTINATION=''; WATCH_DESTINATION=''; WATCH_BUILD_BEFORE_BOOT=0
+DAILVE_WATCH_DESTINATION=''; WATCH_DESTINATION=''; BUILD_BEFORE_BOOT=0
 apply_worktree_destination() { echo clone >> "$TRACE"; echo "$1"; }
 preboot_from_destination() { echo boot >> "$TRACE"; }
 run_suite() { echo suite >> "$TRACE"; }

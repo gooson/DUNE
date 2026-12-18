@@ -17,7 +17,7 @@ struct NotificationSettingsStoreTests {
     @Test("All types enabled by default")
     func allEnabledByDefault() {
         let store = makeStore()
-        for type in HealthInsight.InsightType.allCases {
+        for type in HealthInsight.InsightType.allCases where type != .healthTrend {
             #expect(store.isEnabled(for: type) == true)
         }
     }
@@ -59,7 +59,7 @@ struct NotificationSettingsStoreTests {
     func disableAll() {
         let store = makeStore()
         store.setAllEnabled(false)
-        for type in HealthInsight.InsightType.allCases {
+        for type in HealthInsight.InsightType.allCases where type != .healthTrend {
             #expect(store.isEnabled(for: type) == false)
         }
         #expect(store.hasAnyEnabled == false)
@@ -70,7 +70,7 @@ struct NotificationSettingsStoreTests {
         let store = makeStore()
         store.setAllEnabled(false)
         store.setAllEnabled(true)
-        for type in HealthInsight.InsightType.allCases {
+        for type in HealthInsight.InsightType.allCases where type != .healthTrend {
             #expect(store.isEnabled(for: type) == true)
         }
     }

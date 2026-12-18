@@ -12,6 +12,8 @@ final class WellnessViewModel {
     var physicalCards: [VitalCardData] = []
     var activeCards: [VitalCardData] = []
     private(set) var bodyComparisons: [HealthMetric.Category: WellnessBodyComparison] = [:]
+    private(set) var healthTrendComparisons: [HealthMetric.Category: HealthTrendComparison] = [:]
+    private var healthTrendQuery: any HealthTrendQuerying = HealthTrendQueryService()
 
     var isLoading = false
     var partialFailureMessage: String?
@@ -539,6 +541,35 @@ final class WellnessViewModel {
         }
 
         recomputeSleepPrediction()
+        await loadHealthTrendComparisons(requestID: requestID)
+    }
+
+    private func loadHealthTrendComparisons(requestID: Int) async {
+        let arguments = ProcessInfo.processInfo.arguments
+        let fixture = arguments.contains("--ui-health-trend-fixture") || arguments.contains("--ui-health-trend-gap")
+        guard healthKitManager.isAvailable || fixture,
+              !arguments.contains("--uitesting") || fixture else {
+            healthTrendComparisons = [:]
+            return
+        }
+        let referenceDate = Date()
+        let query = healthTrendQuery
+        let next = await withTaskGroup(of: (HealthMetric.Category, HealthTrendComparison?).self,
+                                       returning: [HealthMetric.Category: HealthTrendComparison].self) { group in
+            for metric in HealthTrendMetric.allCases {
+                group.addTask {
+                    do {
+                        let days = try await query.fetchDays(for: metric, referenceDate: referenceDate, calendar: .current)
+                        return (metric.category, EvaluateHealthTrendUseCase.evaluate(metric: metric, days: days, referenceDate: referenceDate))
+                    } catch { return (metric.category, nil) }
+                }
+            }
+            var result: [HealthMetric.Category: HealthTrendComparison] = [:]
+            for await (category, comparison) in group { if let comparison { result[category] = comparison } }
+            return result
+        }
+        guard isCurrentLoadRequest(requestID) else { return }
+        healthTrendComparisons = next
     }
 
     private func beginLoadRequest() -> Int {

@@ -199,8 +199,10 @@ class UnitRunnerTests(unittest.TestCase):
                               "with open(os.environ['FAKE_ARGV'], 'a') as output:\n"
                               "    output.write(json.dumps(sys.argv[1:]) + '\\n')\n"
                               "if '-showdestinations' in sys.argv:\n"
-                              '    print(\'Destinations compatible with the "DUNEWatchTests" scheme:\')\n'
-                              "    print('{ platform:watchOS Simulator, arch:arm64, id:BBBB-2222, OS:27.0, name:Fixture }')\n"
+                              "    scheme = sys.argv[sys.argv.index('-scheme') + 1]\n"
+                              "    platform, udid = ('watchOS', 'BBBB-2222') if scheme == 'DUNEWatchTests' else ('iOS', 'AAAA-1111')\n"
+                              "    print('Destinations compatible with the scheme:')\n"
+                              "    print('{ platform:' + platform + ' Simulator, arch:arm64, id:' + udid + ', OS:27.0, name:Fixture }')\n"
                               "    sys.exit(0)\n"
                               "if os.environ.get('FAKE_EVENTS'):\n"
                               "    with open(os.environ['FAKE_EVENTS'], 'a') as output:\n"
@@ -250,12 +252,13 @@ class UnitRunnerTests(unittest.TestCase):
                               "command = sys.argv[2]\n"
                               "if command == 'list':\n"
                               "    if '--json' in sys.argv:\n"
-                              "        runtime = 'com.apple.CoreSimulator.SimRuntime.watchOS-27-0'\n"
+                              "        runtimes = {'com.apple.CoreSimulator.SimRuntime.watchOS-27-0':'BBBB-2222',\n"
+                              "                    'com.apple.CoreSimulator.SimRuntime.iOS-27-0':'AAAA-1111'}\n"
                               "        if sys.argv[3] == 'runtimes':\n"
-                              "            print(json.dumps({'runtimes':[{'identifier':runtime, 'version':'27.0', 'isAvailable':True}]}))\n"
+                              "            print(json.dumps({'runtimes':[{'identifier':runtime, 'version':'27.0', 'isAvailable':True} for runtime in runtimes]}))\n"
                               "        else:\n"
                               "            state = 'Shutdown' if os.environ.get('FAKE_BAD_READY') else 'Booted'\n"
-                              "            print(json.dumps({'devices':{runtime:[{'udid':'BBBB-2222','state':state,'isAvailable':True}]}}))\n"
+                              "            print(json.dumps({'devices':{runtime:[{'udid':udid,'state':state,'isAvailable':True}] for runtime,udid in runtimes.items()}}))\n"
                               "        sys.exit(0)\n"
                               "    if (int(os.environ['FAKE_WATCH_LOOKUP_EXIT']) and\n"
                               "            events.exists() and 'DUNETests' in events.read_text()):\n"
@@ -289,6 +292,34 @@ class UnitRunnerTests(unittest.TestCase):
             self.assertEqual(commands[2][0], "test-without-building")
             self.assertEqual((path / "events.log").read_text().splitlines(),
                              ["build:DUNEWatchTests", "boot:BBBB-2222", "DUNEWatchTests"])
+
+    def test_ios_build_completes_before_boot_and_native_execution(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            result, commands = self.fake_run(
+                path, "--ios-only", "--build-before-boot", with_boot=True,
+                extra_env={"CI": "true"},
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertEqual(commands[0][0], "build-for-testing")
+            self.assertIn("generic/platform=iOS Simulator", commands[0])
+            self.assertIn("ARCHS=" + os.uname().machine, commands[0])
+            self.assertIn("-showdestinations", commands[1])
+            self.assertEqual(commands[2][0], "test-without-building")
+            self.assertEqual(option_values(commands[2], "-only-testing"), ["DUNETests"])
+            self.assertEqual(option_values(commands[2], "-parallel-testing-enabled"), ["NO"])
+            self.assertEqual((path / "events.log").read_text().splitlines(),
+                             ["build:DUNETests", "boot:AAAA-1111", "DUNETests"])
+
+    def test_ios_unavailable_destination_does_not_execute_tests(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            result, commands = self.fake_run(
+                Path(directory), "--ios-only", "--build-before-boot", with_boot=True,
+                extra_env={"FAKE_BAD_READY": "1"},
+            )
+            self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+            self.assertEqual(commands[0][0], "build-for-testing")
+            self.assertFalse(any(c[0] == "test-without-building" for c in commands))
 
     def test_watch_ci_checks_regenerated_schemes_before_build(self) -> None:
         for drift in ("none", "DUNEWatchTests.xcscheme"):
@@ -387,7 +418,7 @@ class UnitRunnerTests(unittest.TestCase):
                 self.assertIn("Executed 1 test", log.read_text())
 
     def test_platform_specific_options_require_a_single_matching_platform(self) -> None:
-        for args in [("--ios-only", "--build-before-boot"), ("--result-bundle-path", "x.xcresult"),
+        for args in [("--build-before-boot",), ("--result-bundle-path", "x.xcresult"),
                      ("--watch-only", "--ios-scheme", "DUNEAIEvaluations"),
                      ("--ios-only", "--ios-scheme", "OtherScheme")]:
             with self.subTest(args=args):

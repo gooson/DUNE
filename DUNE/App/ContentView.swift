@@ -3,6 +3,7 @@ import SwiftData
 import UIKit
 
 enum NotificationPresentationDestination: Hashable {
+    case healthTrend(metric: HealthTrendMetric, referenceDate: Date, requestID: Int)
     case personalRecords(requestID: Int)
     case sleepDetail(requestID: Int)
     case postureAssessment(requestID: Int)
@@ -49,6 +50,9 @@ enum NotificationPresentationPlanner {
             return .push(.postureAssessment(requestID: requestID))
         case .dailyDigest:
             return .openDailyDigestInToday(requestID: requestID)
+        case .healthTrend:
+            guard let metric = route.trendMetric, let date = route.trendReferenceDate else { return nil }
+            return .push(.healthTrend(metric: metric, referenceDate: date, requestID: requestID))
         case .lifeChecklist:
             return .openLifeChecklist
         }
@@ -729,6 +733,8 @@ struct ContentView: View {
     @ViewBuilder
     private func notificationDestinationView(for destination: NotificationPresentationDestination) -> some View {
         switch destination {
+        case .healthTrend(let metric, let date, _):
+            MetricDetailView(metric: metric.notificationMetric(referenceDate: date), trendReferenceDate: date)
         case .personalRecords:
             NotificationPersonalRecordsPushView(
                 sharedHealthDataService: sharedHealthDataService

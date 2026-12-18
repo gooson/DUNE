@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUNE · 건강 지표의 추세 변화와 알림</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--back:#161616;--text:#f6f4ed;--muted:#b9b5ae;--brand:#efbb88;--line:#ffffff22;--wash:#ffffff0b;--paper:#201e1d;--card:#2d2a28;--hill:#d9965f;--glow:#6e4938;--ink:#f7f1e9;--soft:#beb7ae;--hero:#3c322a;--gold:#ffda84;--ridge:#bb7b47;--sleep:#b8aeff;--hrv:#f2c466;--rhr:#ff9b90;--steps:#64dbc8;--weight:#f4cb76}
+:root[data-theme=ocean]{--brand:#7cdbdd;--paper:#091d29;--card:#102c3c;--hill:#54bdc1;--glow:#124b64;--hero:#143b50;--gold:#aff8fb;--ridge:#157c8c;--soft:#aec7ce;--ink:#f2fcff}
+:root[data-light=yes]{color-scheme:light;--back:#f5f2ed;--text:#292420;--muted:#65615d;--brand:#85431e;--line:#40261123;--wash:#5038180d;--paper:#faf2e4;--card:#fffbf3;--hill:#bc824d;--glow:#f4d9bf;--ink:#28231d;--soft:#696059;--sleep:#5f48b6;--hrv:#895804;--rhr:#ad3c35;--steps:#006d65;--weight:#875902}
+:root[data-light=yes][data-theme=ocean]{--brand:#00616d;--ink:#102931;--soft:#47636c;--paper:#eaf5f8;--card:#f7fdff;--hill:#1f919d;--glow:#c1e2ed}
+body{margin:0;font:15px/1.48 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;letter-spacing:-.018em;font-variant-numeric:tabular-nums;background:var(--back);color:var(--text);word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,figure{margin:0}h1{font-size:30px;line-height:1.25;letter-spacing:-.05em}h2{font-size:20px}h3{font-size:16px}
+button,select{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;background:none;border:0;min-height:44px;padding:0 8px;border-radius:12px}
+button:disabled{cursor:default;opacity:.4}button:not(:disabled):hover{background:color-mix(in srgb,currentColor 8%,transparent)}button:focus-visible,select:focus-visible,summary:focus-visible,svg[tabindex]:focus-visible{outline:3px solid var(--brand);outline-offset:1px}
+svg{vertical-align:middle;display:block}svg.icon{display:inline-block;flex-shrink:0;width:21px;height:21px;vertical-align:-.33em}
+.row,.spread,.pair{display:flex;align-items:center;gap:8px}.spread{justify-content:space-between}.pair{justify-content:center}
+.wrap{flex-wrap:wrap}.muted,aside p,details p{color:var(--muted)}.accent{color:var(--brand)}.category{color:var(--metric)}
+small,.small{font-size:13px;font-weight:500}.note{font-size:13px;line-height:1.58}
+.page{max-width:1160px;margin:auto;padding:0 28px 36px}
+.header{padding:13px 0;border-bottom:1px solid var(--line);margin-bottom:24px}
+.logo{font-size:19px;letter-spacing:.24em;font-weight:650}.logo svg{width:39px;height:30px;color:var(--brand)}
+.tag{font-size:12px;font-weight:550;letter-spacing:.04em;border:1px solid var(--line);padding:4px 10px;border-radius:32px;color:var(--muted)}
+.choices{display:flex;align-items:center;padding:2px;background:var(--wash);border-radius:14px}
+.choices button{flex:1;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:550;white-space:nowrap;gap:5px}
+.choices button[aria-pressed=true]{background:color-mix(in srgb,var(--brand) 16%,transparent);color:var(--brand);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brand) 25%,transparent)}
+.board{display:grid;grid-template-columns:232px repeat(2,minmax(0,1fr));gap:26px;align-items:start}
+aside{padding:14px 0 0}
+aside>p{margin:12px 0 26px;line-height:1.6;font-size:14px}
+aside h3{font-size:13px;color:var(--muted);margin:20px 0 8px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.metrics button,.scenes button{display:flex;align-items:center;gap:7px;font-size:14px;text-align:left;background:var(--wash);padding:0 10px}
+.metrics button:last-child{grid-column:1/-1}
+.metrics button svg,.scenes button svg{width:18px;height:18px;color:var(--t,var(--muted))}
+.metrics button[aria-pressed=true],.scenes button[aria-pressed=true]{color:var(--t,var(--brand));font-weight:650;background:color-mix(in srgb,currentColor 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 32%,transparent)}
+.scenes{display:grid;grid-template-columns:1fr 1fr;gap:5px}.scenes button:last-child{grid-column:1/-1}
+.scenes button[aria-pressed=true] svg{color:inherit}
+.route{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.route button{min-width:46%;flex:1;font-size:14px;white-space:nowrap;background:var(--wash)}
+.route button[aria-pressed=true]{background:var(--brand);color:var(--back);font-weight:600}
+.caption{margin-bottom:10px;font-size:14px;font-weight:600;min-height:28px}
+.number{font:600 12px ui-monospace,monospace;color:var(--brand);margin-right:8px}
+.phone{position:relative;isolation:isolate;width:100%;border-radius:38px;overflow:hidden;color:var(--ink);background:var(--paper);border:1px solid var(--line);box-shadow:0 20px 44px #0002,inset 0 0 0 1px #fff1;--muted:var(--soft);--wash:color-mix(in srgb,var(--ink) 6%,transparent);--line:color-mix(in srgb,var(--ink) 13%,transparent)}
+.device{display:flex;flex-direction:column;gap:12px;padding:10px 14px 18px;min-height:735px;position:relative;z-index:1;background:linear-gradient(var(--glow),transparent 175px)}
+.status{padding:2px 10px 0 15px;font-size:14px;font-weight:650;color:inherit;letter-spacing:0}
+.top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;font-weight:650;text-align:center;font-size:17px;gap:6px;margin:-4px 0}
+.top button,.round{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:color-mix(in srgb,var(--card) 72%,transparent)}
+.card{padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:15px 18px 14px;background:var(--hero);color:#fff7eb;border-radius:21px;border:1px solid #fff2}
+.hero strong{font-size:39px;line-height:1.3;letter-spacing:-.04em;font-weight:650;color:var(--gold);display:block;margin:1px 0}
+.hero strong span{font-size:.52em;margin-left:3px;margin-right:6px;letter-spacing:-.02em}.hero small{color:#e6dfd7}
+.ridges{position:absolute;inset:auto 0 0;width:100%;height:100%;z-index:-1;color:var(--ridge);pointer-events:none}
+.hero .icon{background:#ffffff13;padding:5px;width:32px;height:32px;border-radius:10px}
+.chartCard{padding:8px 13px 13px}
+.chartCard h2{font-size:18px}
+.mode{font-size:13px;font-weight:550;padding:0 4px}.mode[aria-pressed=true]{color:var(--metric);font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.period{background:none;padding:0;position:relative;isolation:isolate}
+.period:before{content:'';position:absolute;inset:5px 0;background:var(--wash);border-radius:19px;z-index:-2}
+.period button[aria-pressed=true]{background:none;box-shadow:none;position:relative;color:var(--ink)}
+.period button[aria-pressed=true]:before{content:'';position:absolute;inset:7px 2px;background:var(--card);border:1px solid var(--line);border-radius:16px;z-index:-1;box-shadow:0 1px 3px #0001}
+.dates{font-size:14px;margin:0 -8px}.dates button{width:44px}
+.plot{width:100%;touch-action:pan-y;user-select:none;cursor:crosshair;overflow:visible}
+.chartLegend{margin-top:9px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chartLegend>div+div{border-left:1px solid var(--line);padding-left:12px}
+.chartLegend b{font-size:19px;display:block;letter-spacing:-.03em}
+.swatch{display:inline-block;width:16px;border-top:3px solid currentColor;vertical-align:3px;border-radius:4px;margin-right:5px}
+.trendRow{display:flex;align-items:center;width:100%;text-align:left;gap:10px;padding:10px 2px 0;margin-top:11px;border-top:1px solid var(--line);border-radius:0}
+.trendRow>span:nth-child(2){flex:1}
+.trendRow strong{font-size:18px;display:block}
+.disk{display:grid;place-items:center;border-radius:13px;min-width:39px;height:39px;background:color-mix(in srgb,currentColor 12%,transparent);color:var(--metric)}
+.inline{padding:0;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%}
+.foot{margin-top:13px;color:var(--muted);font-size:13px;line-height:1.6}
+.list>button+button,.list>div+div{border-top:1px solid var(--line);border-radius:0}
+.switch{min-width:46px;height:28px;border-radius:18px;padding:3px;background:color-mix(in srgb,var(--ink) 28%,transparent);display:flex}
+.switch:before{content:'';border-radius:50%;width:22px;height:22px;background:white;box-shadow:0 1px 2px #0002}
+[aria-checked=true]>.switch{justify-content:flex-end;background:#288653}
+.lineItem{min-height:50px}.lineItem b{font-size:15px;font-weight:550}
+.label{margin:4px 4px -6px;color:var(--muted);font-size:14px}
+.lock{display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden;min-height:735px;color:#fff;padding:18px 12px 24px;background:#251d21}
+.land{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.locktime{text-align:center;line-height:1;font-size:90px;letter-spacing:-.06em;font-weight:550;color:#ffedd8}
+.lockdate{text-align:center;font-size:19px;margin:26px 0 0;font-weight:550;color:#ffedd8}
+.banner{width:100%;padding:15px 14px;margin:225px 0 0;display:flex;text-align:left;gap:11px;align-items:center;background:#fff6eece;color:#261e1a;border-radius:25px;backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);box-shadow:0 6px 30px #0002,inset 0 1px #fff6}
+.banner:not(:disabled):hover{background:#fff5eae8}
+.banner>span{flex:1}.banner small{color:#594c46}.banner .note{display:block;font-size:15px;line-height:1.44;margin-top:3px}
+.lock .empty{margin-top:230px;text-align:center;color:white}.lock .empty p{margin:5px 10px}
+.lock .bottom{margin-top:auto;padding:40px 12px 0}.lock .bottom button{padding:0 20px;border-radius:22px;background:#ffffff20;color:white}
+.lock .bottom:after{content:'';width:108px;height:5px;border-radius:4px;background:white;position:absolute;bottom:8px;left:50%;transform:translateX(-50%)}
+.summary{padding:15px;margin:26px 0;border-block:1px solid var(--line)}
+summary{cursor:pointer;min-height:44px;align-content:center;font-weight:600}.summary section{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:18px 0}.summary p{line-height:1.75;font-size:14px;margin-top:8px}
+.mobile{display:none}
+@media(min-width:981px) and (max-width:1100px){.page{padding:0 15px 20px}.board{grid-template-columns:204px repeat(2,minmax(0,1fr));gap:14px}.metrics button,.scenes button{font-size:13px;padding:0 6px}}
+@media(max-width:980px){
+.page{max-width:786px;padding:0 12px 25px}.header{margin-bottom:15px}.board{display:flex;flex-direction:column;gap:13px;align-items:stretch}
+aside{padding:0}aside>p,aside h3,.desktop{display:none}.mobile{display:flex}
+aside .pickers{display:flex;gap:10px;margin-top:12px}
+select{min-width:0;width:100%;background:var(--wash);border:1px solid var(--line);padding:0 9px;font-size:15px}
+option{color:var(--text);background:var(--back)}
+.pickers label{display:flex;align-items:center;gap:7px;min-width:0;flex:1;font-size:13px}
+h1{font-size:23px}.route{display:none}.mobile.nav{overflow-x:auto;gap:0;margin-top:8px;justify-content:space-between}
+.nav button{flex-shrink:0;white-space:nowrap;font-size:14px;padding:0 9px;border-radius:0;border-bottom:2px solid transparent}
+.nav button[aria-pressed=true]{color:var(--brand);border-color:var(--brand);font-weight:650}
+.preview{max-width:429px;width:100%;margin:auto}.preview:not(.shown){display:none}
+.summary section{grid-template-columns:1fr}.caption{margin:0 4px 8px}.device,.lock{min-height:670px}.logo svg{display:none}
+}
+@media(max-width:480px){.header{padding:5px 0}.header button{font-size:12px}.header .tag{display:none}.logo{font-size:16px}.choices button{padding:0 7px}.phone{border-radius:26px}.device{padding:10px 10px 14px;gap:10px}.hero strong{font-size:35px}.chartLegend b{font-size:17px}.chartCard{padding:8px 10px}.chartLegend small{font-size:12px}.nav button{padding:0 6px;font-size:13px}.note,.foot{font-size:13px}.trendRow strong{font-size:16px}.banner{padding:13px 10px}.summary{padding:8px}.tag{font-size:11px}}
+@media(max-width:365px){.chartLegend>div+div{padding-left:7px}.chartLegend b{font-size:16px}.locktime{font-size:75px}.nav button{font-size:12px;padding:0 5px}.hero{padding:12px}.status{padding:0 7px}.pickers label span{display:none}.mode{font-size:12px}.dates{font-size:13px}.lock{padding:14px 8px 23px}.trendRow .disk{display:none}}
+@media(prefers-reduced-motion:no-preference){button{transition:background-color .17s}.pulse{animation:pulse 1s ease-out}@keyframes pulse{0%{box-shadow:0 0 0 3px var(--metric)}100%{box-shadow:0 0 0 12px transparent}}}
+</style>
+</head>
+<body>
+<div id="app" class="page"></div>
+<div id="announce" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+<script>
+(() => {
+'use strict';
+
+const metrics={
+ sleep:{name:'수면 시간',short:'수면',unit:'시간',base:380,spread:22,delta:100,threshold:30,bar:true},
+ hrv:{name:'심박 변이도',short:'HRV',unit:'ms',base:52,spread:4,delta:13,threshold:5},
+ rhr:{name:'안정시 심박수',short:'안정시 심박수',unit:'회/분',base:63,spread:2,delta:7,threshold:3},
+ steps:{name:'걸음 수',short:'걸음 수',unit:'걸음',base:8200,spread:800,delta:2400,threshold:1000,bar:true},
+ weight:{name:'체중',short:'체중',unit:'kg',base:68.5,spread:.2,delta:.9,threshold:.5}
+};
+const scenarios={down:'감소',up:'증가',stable:'비슷함',gap:'일부 누락',short:'이전 기록 부족'};
+const screens={detail:'상세',lock:'잠금 화면',inbox:'알림함',settings:'설정',today:'Today',wellness:'Wellness'};
+const paths={
+ sleep:'M2 18v-11m20 11v-5Q22 9 18 9h-6v5H2m0 2h20M8 11a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ hrv:'M1 12h5l3-9 4 18 3-13 2 4h5',rhr:'M12 21S2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-10 13-10 13ZM4 12h5l2-3 2 6 2-3h5',
+ steps:'M15 5a1.8 1.8 0 1 1 0-3.6A1.8 1.8 0 0 1 15 5M6 12l2-4 5-1 2 5 4 1M13 7l-2 7 4 3 1 5M11 14l-2 4-4 3',
+ weight:'M6 3h12q3 0 3 3v12q0 3-3 3H6q-3 0-3-3V6q0-3 3-3M7 8q5-4 10 0l-2 4H9ZM12 12l1-3',
+ up:'M2 18l7-7 4 4 9-10m-7 0h7v7',down:'M2 6l7 7 4-4 9 10m-7 0h7v-7',stable:'M3 12h18m-5-5 5 5-5 5',
+ gap:'M2 8v8m5-11v11m10-5v5m5-10v10M12 17v.1',short:'M12 4a8 8 0 1 1-8 8M12 7v6l3 1M3 6h5M5.5 3.5v5',
+ left:'M15 4l-8 8 8 8',right:'M9 4l8 8-8 8',bell:'M4 17h16l-2-4V9a6 6 0 0 0-12 0v4ZM10 20q2 3 4 0M12 2v1',
+ settings:'M3 6h6m4 0h8M3 18h10m4 0h4M3 12h2m4 0h12M11 8a2 2 0 1 1 0-4 2 2 0 1 1 0 4M7 14a2 2 0 1 1 0-4 2 2 0 1 1 0 4M15 20a2 2 0 1 1 0-4 2 2 0 1 1 0 4',
+ sun:'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2',
+ moon:'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z',close:'M5 5l14 14M5 19 19 5'
+};
+const state={metric:'sleep',state:'down',screen:'detail',side:'lock',period:'month',past:false,mode:'compare',day:null,theme:'dune',light:false,permission:'allow',showValues:true,enabled:true,subscribed:Object.fromEntries(Object.keys(metrics).map(k=>[k,true])),read:false,filter:'all',origin:'wellness',opened:false};
+const s=state;
+const icon=k=>'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>';
+const act=(key,val)=>'data-action="'+key+'" data-value="'+val+'"';
+const btn=(key,val,content,attrs='')=>'<button '+act(key,val)+' '+attrs+'>'+content+'</button>';
+const pressed=value=>'aria-pressed="'+value+'"';
+const option=(key,val,content,extra='')=>btn(key,val,content,pressed(s[key]===val)+' '+extra);
+const onlyIcon=(key,val,ic,label,extra='')=>btn(key,val,icon(ic),'aria-label="'+label+'" '+extra);
+const dt=i=>new Date(Date.UTC(2026,10,18+i));
+const date=i=>(dt(i).getUTCMonth()+1)+'/'+dt(i).getUTCDate();
+const korean=i=>(dt(i).getUTCMonth()+1)+'월 '+dt(i).getUTCDate()+'일';
+const range=(a,b)=>date(a)+' – '+date(b);
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const valid=a=>a.filter(v=>v!==null);
+const round=(x,k=s.metric)=>Number(x.toFixed(k==='weight'?1:0));
+function fmt(v,k=s.metric,hero=false){
+ if(v===null)return '—';
+ const n=round(v,k),u=t=>hero?'<span>'+t+'</span>':(k==='sleep'?'':' ')+t;
+ if(k==='sleep')return (n>=60?Math.floor(n/60)+u('시간'):'')+(n%60||!n?(n>=60?' ':'')+(n%60)+u('분'):'');
+ return n.toLocaleString('ko-KR',{minimumFractionDigits:k==='weight'?1:0})+u(metrics[k].unit);
+}
+function data(k=s.metric,scene=s.state){
+ const m=metrics[k],change=scene==='up'?1:scene==='stable'?0:-1;
+ const pattern=[-1,1,3,-2,0,1,-3,2,4,-1,2,-4,1,0,-2,-1,2,-2,3,1,-3,0,-1];
+ const prior=pattern.map(v=>round(m.base+m.spread*v,k));
+ for(const i of [2,9,20])prior.splice(i,0,null);
+ if(scene==='short')prior.fill(null,0,17);
+ const recent=[1,-2,0,-1,2].map(v=>round(m.base+change*m.delta+v*round(m.spread*.65,k),k));
+ if(scene==='gap')recent[3]=null;
+ return prior.concat(recent);
+}
+function stats(a){
+ const b=valid(a.slice(0,-5)),r=valid(a.slice(-5)),before=mean(b),after=mean(r);
+ const ready=b.length>=14&&r.length===5;
+ const delta=ready?round(after-before):null;
+ const hit=ready&&Math.abs(after-before)+1e-6>=metrics[s.metric].threshold&&r.every(v=>(v-before)*delta>0);
+ const direction=!ready?(r.length<5?'gap':'short'):hit?(delta>0?'up':'down'):'stable';
+ return {before,after,ready,delta,hit,direction,b:b.length,r:r.length,avg:mean(valid(a))};
+}
+function periodData(){
+ const m=metrics[s.metric],samples=data();
+ const spans={day:1,week:7,month:31,half:6,year:12};
+ const count=spans[s.period],long=count===6||count===12;
+ const end=30-(s.past?(long?count*30:count):0),start=end-(long?count*30:count)+1;
+ const sample=i=>i>=0?samples[i]:s.state==='short'?null:round(m.base+[1,-1,0,2,-2,0,1,-1,0][Math.abs(i)%9]*m.spread);
+ const all=Array.from({length:end-start+1},(_,i)=>sample(i+start));
+ const a=long?Array.from({length:count},(_,i)=>mean(valid(all.slice(30*i,30*i+30)))):all;
+ const label=i=>long?range(start+i*30,start+i*30+29):korean(start+i);
+ return {a,all,long,start,end,label};
+}
+const enabled=()=>s.enabled&&s.subscribed[s.metric];
+const notify=()=>stats(data()).hit&&enabled();
+const delivered=()=>notify()&&s.permission==='allow';
+const reason=()=>!stats(data()).ready?'기록이 더 필요해요':!stats(data()).hit?'변화 기준에 닿지 않았어요':!enabled()?'추세 변화 알림이 꺼져 있어요':s.permission!=='allow'?'앱 알림함에서만 볼 수 있어요':'추세 변화 알림을 받았어요';
+const getModel=()=>({state:{...s},samples:data(),summary:stats(data()),visible:periodData(),delivered:delivered(),inbox:notify()});
+const title=t=>!t.ready?'기록을 모으고 있어요':t.hit?'5일째 '+scenarios[t.direction]:'이전과 비슷해요';
+const message=t=>!t.ready?(t.r<5?'최근 5일 중 '+t.r+'일만 기록됐어요.':'이전 기록이 '+(14-t.b)+'일 더 필요해요.'):!t.hit?'최근 5일 평균 '+fmt(t.after):'최근 5일 평균이 '+fmt(Math.abs(t.delta))+' '+(t.delta<0?'줄었어요.':'늘었어요.');
+function ridges(){
+ const ocean=s.theme==='ocean';
+ return '<svg aria-hidden="true" class="ridges" viewBox="0 0 360 144" preserveAspectRatio="none"><path fill="currentColor" opacity=".36" d="'+(ocean?'M0 96Q68 139 144 110T274 85Q324 90 360 63':'M0 105Q95 81 179 113Q230 100 283 64Q314 41 360 52')+'V144H0Z"/><path fill="currentColor" opacity=".58" d="'+(ocean?'M0 124Q70 97 141 119T280 110T360 83':'M0 133 Q91 108 182 119 Q283 139 360 68')+'V144H0Z"/><path fill="none" stroke="#fffcdf" opacity=".43" d="'+(ocean?'M140 120Q218 141 284 107T360 80':'M150 118Q277 139 360 68')+'"/><path d="M0 115Q66 131 149 124T277 132T360 115V144H0Z" fill="#000" opacity=".22"/></svg>';
+}
+function chart(p,compare){
+ const m=metrics[s.metric],a=p.a,n=a.length,t=stats(a),obs=valid(a);
+ if(!obs.length)return '<p style="padding:35px 0;text-align:center">이 기간에는 기록이 없어요.</p>';
+ const step={sleep:120,hrv:10,rhr:5,steps:3000,weight:1}[s.metric];
+ const low=m.bar?0:Math.floor((Math.min(...obs)-step*.4)/step)*step;
+ const high=Math.max(low+step*3,Math.ceil((Math.max(...obs)+step*.4)/step)*step);
+ const W=336,X=300,H=148,dx=X/n,x=i=>(i+.5)*dx,y=v=>H-(v-low)/(high-low)*(H-12);
+ const unit=m.unit,lab=v=>s.metric==='sleep'?v/60:v.toLocaleString('ko-KR');
+ let svg='';
+ const line=(a,b,c,d,color,width,attrs='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+color+'" stroke-width="'+width+'" '+attrs+'/>';
+ const text=(a,b,str,color='var(--muted)',anchor='middle')=>'<text x="'+a+'" y="'+b+'" fill="'+color+'" text-anchor="'+anchor+'" font-size="11.5">'+str+'</text>';
+ if(compare)svg+='<rect x="'+(X-5*dx)+'" y="6" width="'+(5*dx)+'" height="'+(H-6)+'" rx="5" fill="var(--metric)" opacity=".12"/>';
+ svg+=text(W,10,unit,'var(--muted)','end');
+ for(let v=low;v<high;v+=step)svg+=line(0,y(v),X,y(v),'var(--line)',.9)+text(W,y(v)+4,lab(v),'var(--muted)','end');
+ svg+=line(0,y(high),X,y(high),'var(--line)',.9);
+ const labels=n>14?[0,7,14,21,26]:n===12?[0,3,6,9,11]:a.map((_,i)=>i);
+ for(const i of labels){
+  const pos=Math.max(16,Math.min(X-12,x(i)));
+  svg+=text(pos,H+19,date(p.start+i*(p.long?30:1)));
+  if(i>0&&n>10)svg+=line(x(i),12,x(i),H,'var(--line)',.8,'stroke-dasharray="2 4"');
+ }
+ const marker=(v,i)=>{
+  const xi=x(i),yi=y(v),c='var(--metric)',opacity=compare?(i<n-5?.43:.86):.77;
+  if(v===null)return text(xi,H-2,'–');
+  if(m.bar){
+   const w=Math.min(26,dx*.66);
+   return '<rect x="'+(xi-w/2)+'" y="'+yi+'" width="'+w+'" height="'+(H-yi)+'" rx="'+Math.min(2,w/3)+'" fill="'+c+'" opacity="'+opacity+'"/>';
+  }
+  return (i>0&&a[i-1]!==null?line(x(i-1),y(a[i-1]),xi,yi,c,1.8,'opacity=".45"'):'')+'<circle cx="'+xi+'" cy="'+yi+'" r="'+(n>15?2.8:4.5)+'" fill="'+c+'" opacity="'+opacity+'"/>';
+ };
+ svg+=a.map(marker).join('');
+ if(compare&&t.ready){
+  function avg(a,b,v,c){
+   return line(a,y(v),b,y(v),'var(--card)',6,'stroke-linecap="round" opacity=".68"')+
+    line(a,y(v),b,y(v),c,3.3,'stroke-linecap="round"')+'<circle cx="'+b+'" cy="'+y(v)+'" r="3.7" fill="'+c+'" stroke="var(--card)" stroke-width="1.2"/>';
+  }
+  svg+=avg(2,X-5*dx-3,t.before,'var(--ink)')+avg(X-5*dx+2,X-2,t.after,'var(--metric)');
+ }else if(s.mode==='trend'&&obs.length>=3){
+  const indices=a.map((v,i)=>v===null?null:i).filter(i=>i!==null),mx=mean(indices),my=mean(obs);
+  const slope=indices.reduce((r,i)=>r+(i-mx)*(a[i]-my),0)/indices.reduce((r,i)=>r+(i-mx)**2,0);
+  const first=indices[0],last=indices.at(-1);
+  svg+=line(x(first),y(my+slope*(first-mx)),x(last),y(my+slope*(last-mx)),'var(--ink)',2,'stroke-dasharray="5 3"');
+ }
+ const idx=s.day??n-1;
+ return '<svg class="plot" role="slider" aria-label="'+m.name+' · '+unit+'" tabindex="0" aria-valuemin="0" aria-valuemax="'+(n-1)+'" aria-valuenow="'+idx+'" aria-valuetext="'+p.label(idx)+' '+(a[idx]===null?'기록 없음':fmt(a[idx]))+'" viewBox="0 0 '+W+' 174">'+svg+'<path id="cursor" fill="none" stroke="var(--ink)" stroke-width="1.25"/></svg>'+
+ '<div id="point" class="small spread" hidden style="display:none"></div>';
+}
+
+const appIcon=()=>'<svg viewBox="0 0 48 48" aria-hidden="true" width="43" height="43"><rect width="48" height="48" rx="12" fill="#31251e"/><circle cx="30" cy="15" r="6" fill="#ffd389"/><path d="M3 33Q10 21 24 24T45 17Q39 38 3 33" fill="#cf8e5b"/><path d="M5 34Q23 34 42 24Q29 43 5 34" fill="#ffe1aa"/></svg>';
+const status=()=>'<div class="status spread"><span>8:12</span><svg width="67" height="15" viewBox="0 0 67 15" fill="currentColor" aria-hidden="true"><path d="M0 13v-4h3v4zm5 0V7h3v6zm5 0V4h3v9zm5 0V1h3v12zm8-8Q31-2 39 5l-2 2Q31 2 25 7zm3 3Q31 4 36 8l-2 2Q31 8 28 10zm3 3q2-2 4 0l-2 3z"/><rect x="44" y="2" width="20" height="11" rx="3" stroke="currentColor" fill="none"/><rect x="46" y="4" width="15" height="7" rx="1.5"/><path d="M66 5v5q2-3 0-5Z"/></svg></div>';
+const top=(name,back,right)=>'<div class="top">'+onlyIcon('screen',back,'left',screens[back]+' 열기')+'<span>'+name+'</span>'+(right||'<span></span>')+'</div>';
+const device=html=>'<div class="device">'+status()+html+'</div>';
+const settingsButton=()=>onlyIcon('screen','settings','settings','추세 변화 알림 설정');
+function detail(){
+ const m=metrics[s.metric],a=data(),p=periodData(),t=stats(p.a),obs=valid(p.all),compare=s.period==='month'&&s.mode==='compare';
+ const hero='<div class="hero">'+ridges()+'<div class="row">'+icon(s.metric)+'<b>'+m.name+'</b></div><strong>'+fmt(a.at(-1),s.metric,true)+'</strong><small>12월 18일 · 최근 기록</small></div>';
+ const periods={day:'일',week:'주',month:'월',half:'6개월',year:'년'};
+ const toggles='<div class="spread"><h2>기록</h2><div class="row">'+option('mode','trend','추세선','class="mode"')+option('mode','compare','구간 평균','class="mode"')+'</div></div>'+
+ '<div class="choices period">'+Object.entries(periods).map(([k,v])=>option('period',k,v)).join('')+'</div>';
+ const nav='<div class="dates spread">'+onlyIcon('past','yes','left','이전 기간',s.past?'disabled':'')+
+ (p.start===p.end?korean(p.end):range(p.start,p.end))+onlyIcon('past','no','right','다음 기간',s.past?'':'disabled')+'</div>';
+ const legend=compare?'<div class="chartLegend"><div><small><i class="swatch"></i>이전 '+t.b+'일 평균</small><b>'+(t.ready?fmt(t.before):'—')+'</b><small class="muted">'+range(p.start,p.end-5)+'</small></div><div><small class="category"><i class="swatch"></i>최근 '+t.r+'일 평균</small><b class="category">'+(t.ready?fmt(t.after):'—')+'</b><small class="muted">'+range(p.end-4,p.end)+'</small></div></div>':'';
+ const change=compare?btn('expand','basis','<span class="disk">'+icon(t.direction)+'</span><span><strong>'+title(t)+'</strong><small class="muted">'+message(t)+'</small></span>'+icon('right'),'class="trendRow" aria-expanded="'+!!s.expand+'"'):'';
+ const evidence=s.expand&&compare?'<p class="note muted" style="margin-top:10px">이전 26일 중 '+t.b+'일, 최근 5일 중 '+t.r+'일을 기록했어요. 이전 기록이 14일 이상이고 최근 5일이 모두 이전 평균보다 높거나 낮을 때, 두 평균이 '+fmt(m.threshold)+' 이상 차이 나면 추세 변화로 표시해요.</p>':'';
+ const summary=obs.length?'<div class="small muted" style="margin-top:10px">'+(p.long?'30일씩 묶은 평균 · ':'')+obs.length+'일 기록 · 평균 '+fmt(mean(obs))+(p.all.includes(null)?' · 빈 날은 제외':'')+'</div>':'';
+ return device(top(m.short,s.origin,onlyIcon('screen','settings','bell','추세 변화 알림 설정'))+hero+
+ '<div class="card chartCard">'+toggles+nav+chart(p,compare)+legend+change+evidence+summary+'</div>'+
+ btn('screen','settings','<span>'+icon('bell')+'　추세 변화 알림</span><span class="muted">'+(!enabled()?'끔':s.permission==='allow'?'켬':'알림함만')+' '+icon('right')+'</span>','class="inline" style="padding:0 5px"'));
+}
+function landscape(){
+ const sea=s.theme==='ocean';
+ const palette=sea?['#0c1c35','#417893','#f4bc90','#5896a0','#266774','#144559','#092039']:['#241b27','#995849','#ffcb87','#cc7548','#97422d','#572a29','#201c26'];
+ return '<svg class="land" role="presentation" viewBox="0 0 390 800" preserveAspectRatio="xMidYMid slice"><defs>'+
+ '<linearGradient id="sky" x2="0" y2="1"><stop stop-color="'+palette[0]+'"/><stop offset=".28" stop-color="'+palette[1]+'"/><stop offset=".5" stop-color="'+palette[2]+'"/></linearGradient>'+
+ '<radialGradient id="sun"><stop stop-color="#fff6b4" stop-opacity=".9"/><stop offset="1" stop-color="#ffb765" stop-opacity="0"/></radialGradient>'+
+ '<filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".63" numOctaves="3"/></filter>'+
+ palette.slice(3).map((c,i)=>'<linearGradient id="hill'+i+'" x1=".2" y1="0" x2=".6" y2=".85"><stop stop-color="'+c+'"/><stop offset="1" stop-color="'+palette[Math.min(6,i+4)]+'"/></linearGradient>').join('')+
+ '</defs><rect width="390" height="800" fill="url(#sky)"/><circle cx="262" cy="332" r="181" fill="url(#sun)"/><circle cx="262" cy="332" r="46" fill="#fff9ca"/>'+
+ '<path d="M0 360Q42 355 105 365T201 368Q249 360 286 361T390 355V800H0Z" fill="url(#hill0)"/>'+
+ (sea?'<path d="M0 381Q98 400 226 382T390 378V800H0Z" fill="url(#hill1)"/><path d="M0 430Q50 383 163 416T390 393V800H0Z" fill="url(#hill2)"/><path d="M0 464Q129 431 217 456T390 448V800H0Z" fill="url(#hill3)"/><path fill="none" stroke="#bbebff" stroke-width="2" d="M0 460Q120 426 214 454T390 438M177 418Q283 447 390 391M205 381l70-3M236 370l62-2"/>':
+ '<path d="M0 364C128 309 176 437 390 359V800H0Z" fill="url(#hill1)"/><path d="M0 364Q49 341 126 366L234 426Q67 405 0 393" fill="#6e3031" opacity=".4"/><path d="M0 451C96 397 173 460 274 390Q338 346 390 346V800H0Z" fill="url(#hill2)"/><path d="M390 346Q335 350 282 386T150 427C323 416 328 361 390 346" fill="#ffd594" opacity=".74"/><path d="M0 385C154 419 238 543 390 422V800H0Z" fill="url(#hill3)"/><path d="M0 385Q80 402 178 453Q84 411 0 389" fill="#ffb970"/>')+
+ '<rect width="390" height="800" filter="url(#noise)" opacity=".095" style="mix-blend-mode:overlay"/></svg>';
+}
+function lock(){
+ const t=stats(data()),name=metrics[s.metric].name;
+ const content=s.showValues?[''+name+' · '+title(t),'최근 5일 평균 '+fmt(t.after)+'<br>이전 '+t.b+'일보다 '+fmt(Math.abs(t.delta))+' '+scenarios[t.direction]]:['추세가 달라졌어요','DUNE에서 최근 5일의 기록을 확인해 보세요.'];
+ const banner=btn('open','lock',appIcon()+'<span><span class="spread"><b>'+content[0]+'</b><small>지금</small></span><span class="note">'+content[1]+'</span></span>','class="banner"');
+ return '<div class="lock">'+landscape()+'<div class="pair">'+icon('moon')+'</div><div class="lockdate">12월 19일 토요일</div><div class="locktime">8:12</div>'+
+ (delivered()?banner:'<div class="empty"><h3>잠금 화면 알림 없음</h3><p>'+reason()+'</p></div>')+
+ '<div class="spread bottom">'+btn('screen','inbox','알림함')+btn('screen','settings','알림 설정')+'</div></div>';
+}
+function inbox(){
+ const unread=notify()&&!s.read,t=stats(data()),m=metrics[s.metric],isNews=s.filter==='news';
+ const head='<div class="card"><div class="row"><span class="disk" style="color:var(--brand)">'+icon('bell')+'</span><h3>'+(unread?'읽지 않은 알림 1개':'모두 읽었어요')+'</h3></div><div class="spread">'+btn('read','all','모두 읽음','class="accent" '+(unread?'':'disabled'))+settingsButton()+'</div></div>';
+ const row=btn('open','inbox','<span class="disk">'+icon(s.metric)+'</span><span style="flex:1"><span class="small muted spread">'+(unread?'● 새 알림':'읽음')+' · 오전 8:12</span><b>'+m.name+' · '+title(t)+'</b><span style="display:block;margin-top:5px">최근 평균 '+fmt(t.after)+'</span><span class="small muted">이전 평균 '+fmt(t.before)+' · 최근 12/14 – 12/18</span></span>'+icon('right'),'class="card row" style="text-align:left;width:100%"');
+ return device(top('알림함','today')+head+'<div class="choices">'+option('filter','all','전체')+option('filter','health','건강')+option('filter','news','새 소식')+'</div>'+
+ (notify()&&!isNews?row:'<div class="card"><h3>'+(isNews?'새 소식이 없어요':'새로운 건강 알림이 없어요')+'</h3><p class="muted">'+(isNews?'':reason())+'</p></div>'));
+}
+function toggle(key,value,label,on){
+ return btn(key,value,'<span>'+label+'</span><span class="switch"></span>','class="inline lineItem" role="switch" aria-checked="'+on+'"');
+}
+function settings(){
+ const options={allow:'허용',ask:'요청 전',deny:'거부'};
+ const explain=s.permission==='allow'?'잠금 화면과 앱 알림함에서 확인할 수 있어요.':'앱 알림함에서만 확인할 수 있어요.';
+ return device(top('추세 변화 알림','inbox')+
+ '<p class="label">시스템 알림 권한 · 시뮬레이션</p><div class="choices">'+Object.entries(options).map(([k,v])=>option('permission',k,v)).join('')+'</div>'+
+ '<div class="card list" style="padding-block:6px">'+toggle('toggle','enabled','추세 변화 알림',s.enabled)+
+ (s.enabled&&s.permission==='allow'?toggle('toggle','showValues','잠금 화면에 수치 표시',s.showValues):'')+
+ (s.enabled&&s.permission!=='allow'?btn('permission','allow',s.permission==='deny'?'설정에서 허용해 보기':'알림 허용해 보기','class="accent inline"'):'')+'</div>'+
+ '<p class="note muted">'+(s.enabled?explain:'알림을 꺼도 차트에서 변화는 볼 수 있어요.')+'</p>'+
+ (s.enabled?'<p class="label">지표별 알림 · 평균 차이</p><div class="card list" style="padding-block:6px">'+Object.entries(metrics).map(([k,m])=>toggle('subscribe',k,'<span class="row"><span style="color:var(--'+k+')">'+icon(k)+'</span><b>'+m.short+'</b><small class="muted">'+fmt(m.threshold,k)+'</small></span>',s.subscribed[k])).join('')+'</div><p class="note muted">이전 평균보다 높거나 낮은 날이 5일 이어지고 평균 차이가 기준 이상이면 한 번 알려요. 같은 변화가 이어질 때는 다시 보내지 않아요.</p>':'')+
+ btn('screen','lock','잠금 화면 미리보기 '+icon('right'),'class="accent"'));
+}
+
+function entry(){
+ const today=s.side==='today';
+ const m=metrics[s.metric],a=data(),t=stats(a);
+ const mini='<svg viewBox="0 0 305 101" style="width:100%" role="img" aria-label="최근 7일 '+m.name+'">'+a.slice(-7).map((v,i)=>{
+  const h=v===null?0:66*v/Math.max(...valid(a.slice(-7)));
+  return '<rect x="'+(i*44+9)+'" y="'+(76-h)+'" width="19" height="'+h+'" rx="4" fill="var(--metric)" opacity="'+(i===6?1:.55)+'"/><text x="'+(i*44+18)+'" y="95" font-size="12" fill="var(--muted)" text-anchor="middle">'+(12+i)+'</text>';
+ }).join('')+'</svg>';
+ const card=btn('open',s.side,'<span class="spread"><b class="row category">'+icon(s.metric)+m.name+'</b>'+icon('right')+'</span><b style="display:block;font-size:28px;margin:8px 0 0">'+fmt(a.at(-1))+'</b><span class="small muted">12월 18일 · 7일 평균 '+fmt(mean(valid(a.slice(-7))))+'</span>'+mini+
+ '<span class="trendRow"><span class="disk">'+icon(t.direction)+'</span><span><strong>'+title(t)+'</strong><small class="muted">'+message(t)+'</small></span>'+icon('right')+'</span>','class="card" style="text-align:left;width:100%"');
+ const group=today?'고정한 지표':s.metric==='sleep'?'최근 수면':s.metric==='weight'?'신체 구성':s.metric==='steps'?'오늘의 걸음 수':'건강 지표';
+ return device('<div class="spread"><h1>'+(today?'Today':'Wellness')+'</h1>'+onlyIcon('screen','inbox','bell','알림함 열기','class="round"')+'</div>'+
+ '<h2 style="margin:24px 4px 0">'+group+'</h2>'+card+
+ '<div class="choices" style="margin-top:auto">'+option('side','today','Today')+option('side','wellness','Wellness')+'</div>');
+}
+function controls(){
+ const options=(key,obj)=>'<select aria-label="'+(key==='metric'?'지표':'예시 상태')+'" data-select="'+key+'">'+Object.entries(obj).map(([k,v])=>'<option value="'+k+'" '+(s[key]===k?'selected':'')+'>'+(v.short||v)+'</option>').join('')+'</select>';
+ const nav=small=>'<div class="'+(small?'mobile nav':'route')+'">'+Object.entries(screens).filter(([k])=>small||k!=='detail').map(([k,v])=>btn('screen',k,v,pressed((small?s.screen:s.side)===k))).join('')+'</div>';
+ return '<aside><h1>추세 변화와 알림</h1><p>최근 5일과 이전 기록을 한눈에 비교해요. 같은 변화가 이어지면 한 번만 알려요.</p>'+
+ '<div class="mobile pickers"><label><span>지표</span>'+options('metric',metrics)+'</label><label><span>상태</span>'+options('state',scenarios)+'</label></div>'+
+ '<div class="desktop"><h3>건강 지표</h3><div class="metrics">'+['sleep','hrv','steps','weight','rhr'].map(k=>option('metric',k,icon(k)+metrics[k].short,'style="--t:var(--'+k+')"')).join('')+'</div>'+
+ '<h3>기록 예시</h3><div class="scenes">'+Object.entries(scenarios).map(([k,v])=>option('state',k,icon(k)+v)).join('')+'</div><h3>두 번째 화면</h3>'+nav(false)+'</div>'+nav(true)+'</aside>';
+}
+function header(){
+ return '<div class="header spread"><div class="row"><b class="logo row"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M1 21C14 5 21 21 39 5Q29 21 1 21ZM6 25Q26 23 39 10Q31 27 6 25" fill="currentColor"/></svg>DUNE</b><span class="tag">디자인 시안 · 예시 데이터</span></div><div class="row"><div class="choices">'+option('theme','dune','DUNE')+option('theme','ocean','OCEAN')+'</div>'+onlyIcon('light','toggle',s.light?'moon':'sun',s.light?'다크 모드':'라이트 모드')+'</div></div>';
+}
+function notes(){
+ return '<details class="summary" open><summary>화면 구성과 알림 기준 제안</summary><section>'+
+ '<div><h3>기존 상세에 구간 평균 추가</h3><p>Today의 고정한 지표와 Wellness의 최근 수면·건강 지표에 변화 요약을 더해요. 이 시안은 해당 부분을 발췌했어요. 걸음 수는 Today에서 연결하며 Wellness의 걸음 수 카드는 추가 제안이에요.</p><p>지표 상세의 최신 기록과 기간 선택은 유지해요. 기존 추세선은 선택 기간 전체의 기울기를, 구간 평균은 한 달 안의 두 평균을 보여 줘요. 둘을 동시에 그리지 않아요. 평균을 다시 누르면 꺼져요. 표본이 세 개 미만이면 추세선을 생략해요.</p></div>'+
+ '<div><h3>5일째 감소의 의미</h3><p>최근 5일의 값이 매일 이전 평균 아래에 있고, 평균 차이가 지표별 기준 이상인 경우예요. 어제보다 높아도 이전 평균보다 낮으면 포함해요. 증가는 반대로 비교해요.</p><p>11월 18일~12월 13일 중 최소 14일, 12월 14~18일은 5일 모두 기록이 있어야 해요. 빈 날은 0으로 채우지 않아요. 체중처럼 기록이 드문 지표는 자료가 모일 때까지 기다려요.</p></div>'+
+ '<div><h3>반복 알림 방지</h3><p>걸음 수는 마감한 하루만, 수면은 밤의 동기화가 끝난 뒤 비교해요. 뒤늦게 들어온 기록은 다시 계산해요. 같은 변화는 한 번만 알려요. 기록 누락만으로 새 변화로 세지 않아요. 기준 안으로 돌아온 뒤 다시 충족하거나 반대 변화가 확인되면 새 알림 후보가 돼요.</p><p>기존 건강 알림의 하루 발송 제한과 1시간 중복 제한도 유지해요. 하루짜리 수면·심박 알림과 겹치면 한 건으로 묶는 안이에요.</p></div>'+
+ '<div><h3>설정과 개인정보</h3><p>설정 › 알림과 브리핑 › 건강 알림 › 추세 변화 알림에서 지표를 고르는 안이에요. 처음에는 알림과 잠금 화면 수치를 모두 끄고, 여기서는 전달 모습을 확인하도록 켜 두었어요. 시스템 알림을 거부해도 선택한 변화는 알림함에 남아요.</p><p>이 화면은 독립적인 시뮬레이션이에요. 설정을 바꾸면 그 조건에서 생성될 예시 알림을 다시 보여 줘요. 이미 받은 알림은 설정을 바꿔도 삭제되지 않아요. 실제 알림을 보내거나 기기 설정을 바꾸지 않아요. 기간과 수치 기준은 검토용 예시이며 진단 기준이 아니에요.</p></div></section></details>';
+}
+const second={lock,inbox,settings,today:entry,wellness:entry};
+function render(){
+ document.documentElement.dataset.light=s.light?'yes':'no';
+ document.documentElement.dataset.theme=s.theme;
+ document.documentElement.style.setProperty('--metric','var(--'+s.metric+')');
+ const app=document.getElementById('app');
+ const notesOpen=app.querySelector('details')?.open??true;
+ const screenNames={lock:'잠금 화면 · 시뮬레이션',settings:'추세 변화 알림',inbox:'알림함 · 건강',today:'Today · 고정한 지표',wellness:'Wellness · 측정 요약'};
+ const captions={lock:delivered()?'알림을 누르면 당시의 지표와 두 구간이 열려요.':'알림 설정에서 권한과 지표를 바꿔 보세요.',settings:'숫자와 권한은 예시예요. 설정을 바꾼 뒤 잠금 화면을 확인하세요.',inbox:'건강 알림을 누르면 해당 월의 비교 화면이 열려요.',today:'Today에서 고정한 지표를 누르면 상세 차트가 열려요.',wellness:'Wellness 요약에서 최근 변화를 선택해 보세요.'};
+ const panel=(isDetail,title,tag,body,caption)=>'<article class="preview '+((s.screen==='detail')===isDetail?'shown':'')+'"><div class="caption spread"><span><span class="number">'+(isDetail?'01':'02')+'</span>'+title+'</span><span class="tag">'+tag+'</span></div><div class="phone '+(isDetail&&s.opened?'pulse':'')+'" id="'+(isDetail?'detail':'secondary')+'">'+body+'</div><p class="foot">'+caption+'</p></article>';
+ app.innerHTML=header()+'<main class="board">'+controls()+
+ panel(true,metrics[s.metric].name+' 상세',s.opened?'선택한 변화':'T06 · 시안',detail(),'차트를 누르거나 좌우로 움직여 날짜별 값을 확인하세요. 변화 요약을 누르면 비교 기준이 펼쳐져요.')+
+ panel(false,screenNames[s.side],{lock:'iOS 예시',today:'T03 · 발췌',wellness:'H01 · 발췌',inbox:'T11 · 시안',settings:'S01 · 제안'}[s.side],second[s.side](),captions[s.side])+
+ '</main>'+notes()+'<p class="small muted">DUNE　·　Astra　 /　2026. 12. 18.　 /　조작형 디자인 시안 · 모든 기록은 예시입니다.</p>';
+ app.querySelector('details').open=notesOpen;
+ if(s.day!==null)selectDate(s.day);
+}
+function selectDate(i){
+ const plot=document.querySelector('.plot'),point=document.getElementById('point'),p=periodData();
+ if(!plot)return;
+ const idx=Math.min(Math.max(i,0),p.a.length-1);s.day=idx;
+ const x=300*(idx+.5)/p.a.length,v=p.a[idx];
+ const value=v===null?'기록 없음':fmt(v);
+ document.getElementById('cursor').setAttribute('d','M'+x+' 8V148');
+ plot.setAttribute('aria-valuenow',idx);
+ plot.setAttribute('aria-valuetext',p.label(idx)+' '+value);
+ point.style.display='flex';point.hidden=false;
+ point.innerHTML='<b>'+p.label(idx)+'　'+value+'</b>'+onlyIcon('dismiss','point','close','날짜 선택 해제');
+}
+function resetPeriod(){Object.assign(s,{past:false,period:'month',mode:'compare',day:null,expand:false})}
+function change(key,v){
+ s.opened=false;
+ switch(key){
+  case 'metric':case 'state':s[key]=v;resetPeriod();s.read=false;break;
+  case 'screen':case 'side':s.screen=v;if(v!=='detail')s.side=v;break;
+  case 'mode':s.mode=s.mode===v?'none':v;if(s.mode==='compare')s.period='month';s.day=null;break;
+  case 'period':s.period=v;s.day=null;s.past=false;if(v!=='month'&&s.mode==='compare')s.mode='none';break;
+  case 'past':s.past=v==='yes';s.day=null;break;
+  case 'open':resetPeriod();s.screen='detail';s.origin=v==='lock'?'inbox':v;s.opened=true;if(v==='inbox'||v==='lock')s.read=true;break;
+  case 'read':s.read=true;break;
+  case 'toggle':s[v]=!s[v];break;
+  case 'subscribe':s.subscribed[v]=!s.subscribed[v];break;
+  case 'expand':s.expand=!s.expand;break;
+  case 'light':s.light=!s.light;break;
+  case 'dismiss':s.day=null;break;
+  case 'permission':case 'theme':case 'filter':s[key]=v;break;
+ }
+ render();
+ document.getElementById('announce').textContent=s.opened?metrics[s.metric].name+' 상세 · '+title(stats(data())):screens[s.screen]+' · '+reason();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-action]');
+ if(!b)return;
+ const key=b.dataset.action,v=b.dataset.value;
+ const group=b.closest('#detail')?'#detail':b.closest('#secondary')?'#secondary':'';
+ change(key,v);
+ if(e.detail===0)document.querySelector(key==='open'?'#detail .plot':group+' [data-action="'+key+'"][data-value="'+v+'"]')?.focus({preventScroll:true});
+});
+document.addEventListener('change',e=>{if(e.target.dataset.select)change(e.target.dataset.select,e.target.value)});
+function track(e){
+ const el=e.target.closest('.plot');
+ if(!el)return;
+ const rect=el.getBoundingClientRect();
+ selectDate(Math.floor((e.clientX-rect.left)/rect.width*336/300*periodData().a.length));
+}
+document.addEventListener('pointerdown',track);
+document.addEventListener('pointermove',e=>{if(e.buttons)track(e)});
+document.addEventListener('keydown',e=>{
+ if(!e.target.matches('.plot'))return;
+ const i=Number(e.target.getAttribute('aria-valuenow'));
+ const keys={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:100};
+ if(e.key in keys){e.preventDefault();selectDate(keys[e.key])}
+});
+window.trendPreview={get data(){return getModel()},change};
+render();
+})();
+</script>
+</body>
+</html>
