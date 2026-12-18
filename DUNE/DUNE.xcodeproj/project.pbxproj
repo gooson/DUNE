@@ -38,6 +38,7 @@
 		03D2B9FFD1D54713828D18E4 /* CalculateWellnessScoreUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 055E0AB8206FFD27F0567ECD /* CalculateWellnessScoreUseCase.swift */; };
 		042C2EFB2D0C0FB1FB90D7A6 /* NotificationServiceImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED5351C625B1F7DDACBBC902 /* NotificationServiceImpl.swift */; };
 		042C53A490067B3FAD6DE1D5 /* BackgroundNotificationEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8145B825EB89E83F3FF7278D /* BackgroundNotificationEvaluator.swift */; };
+		04374C341D684EC446DC6B94 /* HealthTrendSettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B5425D00BDBCFC740AAA905 /* HealthTrendSettingsStore.swift */; };
 		045075C2AB4C83BF33CB71FB /* CorrectiveRecommendation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A1B65075B95FE00626C0C62 /* CorrectiveRecommendation.swift */; };
 		0460F0B5780582371AB890D7 /* ExerciseHistoryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D244B6ED4C817758DB633699 /* ExerciseHistoryViewModel.swift */; };
 		0472205C949336F370480955 /* ChartSelectionInteraction.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC68E7244D11028B93540364 /* ChartSelectionInteraction.swift */; };
@@ -7110,6 +7111,7 @@
 				156364CB43A702365D1AEF2A /* HealthTrend.swift in Sources */,
 				0C4B2D0525B345BA931D43F2 /* HealthTrendNotificationResolver.swift in Sources */,
 				E524E242641DA454546CA3C1 /* HealthTrendQueryService.swift in Sources */,
+				04374C341D684EC446DC6B94 /* HealthTrendSettingsStore.swift in Sources */,
 				E2E1265919D23963F1B1505E /* HeartRateOrbSceneView.swift in Sources */,
 				628F84681FDFAF7814D94B56 /* HeartRateQueryService.swift in Sources */,
 				ECC759B12FB59BA94AEEB1F0 /* HeartRateZone.swift in Sources */,

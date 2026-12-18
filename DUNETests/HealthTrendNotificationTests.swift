@@ -166,6 +166,62 @@ struct HealthTrendNotificationTests {
         #expect(count == 1)
     }
 
+    @Test("A weight trend clears an already buffered weight update before debounce release")
+    func bufferedWeightCoalescing() {
+        let defaults = defaults()
+        let store = NotificationThrottleStore(defaults: defaults, calendar: calendar)
+        store.bufferBodyCompositionValue(type: .weightUpdate, formattedValue: "Weight: 61 kg", now: now)
+        #expect(store.claimHealthTrend(comparison: comparison(.weight), days: days(metric: .weight), now: now) == .deliver)
+        #expect(store.claimAndBuildMergedBody(now: now.addingTimeInterval(2)) == nil)
+        // The suppressed value is removed, not just temporarily hidden.
+        let key = (Bundle.main.bundleIdentifier ?? "com.dailve") + ".notificationThrottle.bodyCompositionBuffer"
+        let stored = defaults.data(forKey: key).flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }
+        #expect(stored?.isEmpty == true)
+    }
+
+    @Test("A buffered weight suppressed by a trend preserves body-fat and BMI updates")
+    func bufferedWeightPreservesSiblings() {
+        let store = NotificationThrottleStore(defaults: defaults(), calendar: calendar)
+        store.bufferBodyCompositionValue(type: .weightUpdate, formattedValue: "Weight: 61 kg", now: now)
+        store.bufferBodyCompositionValue(type: .bodyFatUpdate, formattedValue: "Body Fat: 20%", now: now)
+        store.bufferBodyCompositionValue(type: .bmiUpdate, formattedValue: "BMI: 22", now: now)
+        #expect(store.claimHealthTrend(comparison: comparison(.weight), days: days(metric: .weight), now: now) == .deliver)
+        let body = store.claimAndBuildMergedBody(now: now.addingTimeInterval(2))
+        #expect(body?.contains("Weight:") == false)
+        #expect(body?.contains("Body Fat: 20%") == true)
+        #expect(body?.contains("BMI: 22") == true)
+    }
+
+    @Test("A remaining body-fat update keeps its destination after buffered weight suppression")
+    func bufferedSiblingKeepsType() {
+        let store = NotificationThrottleStore(defaults: defaults(), calendar: calendar)
+        store.bufferBodyCompositionValue(type: .weightUpdate, formattedValue: "Weight: 61 kg", now: now)
+        store.bufferBodyCompositionValue(type: .bodyFatUpdate, formattedValue: "Body Fat: 20%", now: now)
+        #expect(store.claimHealthTrend(comparison: comparison(.weight), days: days(metric: .weight), now: now) == .deliver)
+        let merged = store.claimMergedBodyComposition(now: now.addingTimeInterval(2))
+        #expect(merged?.body == "Body Fat: 20%")
+        #expect(merged?.insightType == .bodyFatUpdate)
+    }
+
+    @Test("Insufficient data does not persist an unchanged empty episode")
+    func noEmptyEpisodeWrite() {
+        let defaults = defaults()
+        let store = NotificationThrottleStore(defaults: defaults, calendar: calendar)
+        let comparison = EvaluateHealthTrendUseCase.evaluate(metric: .hrv, days: [], referenceDate: now, calendar: calendar)
+        #expect(store.claimHealthTrend(comparison: comparison, days: [], now: now) == .none)
+        let key = (Bundle.main.bundleIdentifier ?? "com.dailve") + ".notificationThrottle.trend.state.hrv"
+        #expect(defaults.object(forKey: key) == nil)
+    }
+
+    @Test("Sleep notification uses durations and includes the signed average difference")
+    func sleepDurationCopy() throws {
+        let insight = try #require(HealthTrendNotificationResolver.insight(for: comparison(.sleep), now: now))
+        #expect(insight.title.contains(String(localized: "Above previous average for 5 days")))
+        #expect(insight.body.contains("+"))
+        #expect(!insight.body.contains("480.0"))
+        #expect(!insight.body.contains("420.0"))
+    }
+
     @Test("Route Codable and notification payload retain metric and evaluation date")
     func routeRoundTrip() throws {
         let route = NotificationRoute.healthTrend(metric: .weight, referenceDate: now)

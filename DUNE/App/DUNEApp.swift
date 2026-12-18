@@ -241,7 +241,8 @@ struct DUNEApp: App {
             let hkStore = HKHealthStore()
             let evaluator = BackgroundNotificationEvaluator(
                 store: hkStore,
-                notificationService: notificationService
+                notificationService: notificationService,
+                recordTrendInbox: { NotificationInboxManager.shared.recordSentInsight($0) }
             )
             observerManager = HealthKitObserverManager(
                 store: hkStore,

@@ -13,7 +13,7 @@ actor HealthTrendNotificationResolver {
 
     init(query: any HealthTrendQuerying = HealthTrendQueryService(), settings: HealthTrendSettingsStore = .shared,
          throttle: NotificationThrottleStore = .shared, delivery: any NotificationService,
-         recordInbox: @escaping @Sendable (HealthInsight) -> Void = { NotificationInboxManager.shared.recordSentInsight($0) }) {
+         recordInbox: @escaping @Sendable (HealthInsight) -> Void = { _ in }) {
         self.recordInbox = recordInbox
         self.query = query
         self.settings = settings
@@ -75,7 +75,7 @@ actor HealthTrendNotificationResolver {
         case .steps: String(localized: "Steps")
         case .weight: String(localized: "Weight")
         }
-        let direction = comparison.direction == .increase ? String(localized: "Higher for 5 days") : String(localized: "Lower for 5 days")
+        let direction = comparison.direction == .increase ? String(localized: "Above previous average for 5 days") : String(localized: "Below previous average for 5 days")
         let recent = recentAverage.formatted(.number.precision(.fractionLength(1)))
         let baseline = baselineAverage.formatted(.number.precision(.fractionLength(1)))
         let unit: String = switch comparison.metric {
@@ -85,8 +85,18 @@ actor HealthTrendNotificationResolver {
         case .steps: String(localized: "steps")
         case .weight: "kg"
         }
+        let body: String
+        if comparison.metric == .sleep {
+            let recentDuration = Duration.seconds(recentAverage * 60).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated))
+            let baselineDuration = Duration.seconds(baselineAverage * 60).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated))
+            let difference = recentAverage - baselineAverage
+            let delta = (difference < 0 ? "−" : "+") + Duration.seconds(abs(difference) * 60).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated))
+            body = String(localized: "Recent average: \(recentDuration). Previous average: \(baselineDuration). Change: \(delta).")
+        } else {
+            body = String(localized: "Recent average: \(recent) \(unit). Previous average: \(baseline) \(unit).")
+        }
         return HealthInsight(type: .healthTrend, title: "\(name) · \(direction)",
-                             body: String(localized: "Recent average: \(recent) \(unit). Previous average: \(baseline) \(unit)."),
+                             body: body,
                              severity: .attention, date: now,
                              route: .healthTrend(metric: comparison.metric, referenceDate: comparison.referenceDate))
     }

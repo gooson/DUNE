@@ -89,9 +89,10 @@ final class BackgroundNotificationEvaluator: Sendable {
         healthKitManager: HealthKitManager = .shared,
         nightlyHRVQuery: (any NightlyHRVQuerying)? = nil,
         trendQuery: (any HealthTrendQuerying)? = nil,
-        trendSettings: HealthTrendSettingsStore = .shared
+        trendSettings: HealthTrendSettingsStore = .shared,
+        recordTrendInbox: @escaping @Sendable (HealthInsight) -> Void = { _ in }
     ) {
-        self.trendResolver = HealthTrendNotificationResolver(query: trendQuery ?? HealthTrendQueryService(manager: healthKitManager), settings: trendSettings, throttle: throttleStore, delivery: notificationService)
+        self.trendResolver = HealthTrendNotificationResolver(query: trendQuery ?? HealthTrendQueryService(manager: healthKitManager), settings: trendSettings, throttle: throttleStore, delivery: notificationService, recordInbox: recordTrendInbox)
         self.store = store
         self.notificationService = notificationService
         self.settingsStore = settingsStore
@@ -197,12 +198,12 @@ final class BackgroundNotificationEvaluator: Sendable {
 
         // Atomically claim the send slot and build merged body.
         // Only one concurrent caller wins; others get nil.
-        guard let mergedBody = throttleStore.claimAndBuildMergedBody() else { return }
+        guard let merged = throttleStore.claimMergedBodyComposition() else { return }
 
         let mergedInsight = HealthInsight(
-            type: latestInsight.type,
+            type: merged.insightType,
             title: String(localized: "Body Composition Update"),
-            body: mergedBody,
+            body: merged.body,
             severity: latestInsight.severity,
             date: latestInsight.date,
             route: latestInsight.route
