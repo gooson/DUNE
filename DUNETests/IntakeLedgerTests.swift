@@ -107,6 +107,32 @@ struct IntakeLedgerTests {
         #expect(summary.waterProgress(goal: 500) == 1.5)
     }
 
+    @Test func goalSnapshotUsesCommittedWaterAndIncludedCoffee() throws {
+        var ledger = IntakeLedger()
+        #expect(ledger.confirmedWaterGoal(on: now, now: now) == nil)
+        try ledger.setGoals(.init(water: 500, caffeine: nil), at: now)
+        ledger.insert(.init(kind: .water, amount: 250, consumedAt: now, source: .phone))
+        ledger.insert(.init(kind: .caffeine, amount: 85, consumedAt: now, source: .phone, coffee: cup.details))
+        let confirmed = ledger.confirmedWaterGoal(on: now, now: now)
+        #expect(confirmed?.value == 525)
+        #expect(confirmed?.goal == 500)
+        let tomorrow = try #require(Calendar.current.date(byAdding: .day, value: 1, to: now))
+        #expect(ledger.confirmedWaterGoal(on: tomorrow, now: tomorrow) == nil)
+    }
+
+    @Test func goalSnapshotWaitsForRelevantDuplicateReview() throws {
+        var ledger = IntakeLedger()
+        try ledger.setGoals(.init(water: 250, caffeine: nil), at: now)
+        let original = IntakeRecord(kind: .water, amount: 250, consumedAt: now, source: .phone)
+        let candidate = IntakeRecord(kind: .water, amount: 250, consumedAt: now, source: .watch)
+        ledger.insert(original)
+        ledger.insert(candidate)
+        #expect(ledger.confirmedWaterGoal(on: now, now: now) == nil)
+        let pair = try #require(ledger.candidatePairs(on: now).first)
+        try ledger.resolve(pair, include: [original.id])
+        #expect(ledger.confirmedWaterGoal(on: now, now: now)?.value == 250)
+    }
+
     @Test func retransmittingSameIDDoesNotCreateCandidate() throws {
         var ledger = IntakeLedger()
         let record = watchRecord()

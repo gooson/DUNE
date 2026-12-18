@@ -82,29 +82,8 @@ final class IntakePhoneStore {
 
     /// The committed phone ledger is the sole water source for goal notifications.
     func confirmedWaterGoal(on day: Date) -> (value: Int, goal: Int)? {
-        guard !loadingFailed, let goal = ledger.goals(on: day).water,
-              IntakeRecord.amountRange.contains(goal) else { return nil }
-        let records = ledger.records(on: day)
-        guard !records.contains(where: {
-            $0.inclusion == .pending && ($0.kind == .water || $0.coffee?.includesWater == true)
-        }), !ledger.candidatePairs(on: day).contains(where: {
-            $0.original.kind == .water || $0.original.coffee?.includesWater == true
-        }) else { return nil }
-        var total = 0
-        var hasWater = false
-        for record in records where record.inclusion == .included {
-            guard (try? record.validate(now: .now)) != nil else { continue }
-            let amount: Int?
-            if record.kind == .water { amount = record.amount }
-            else if record.coffee?.includesWater == true { amount = record.coffee?.volumeML }
-            else { amount = nil }
-            guard let amount, IntakeRecord.amountRange.contains(amount) else { continue }
-            let result = total.addingReportingOverflow(amount)
-            guard !result.overflow else { return nil }
-            total = result.partialValue
-            hasWater = true
-        }
-        return hasWater ? (total, goal) : nil
+        guard !loadingFailed else { return nil }
+        return ledger.confirmedWaterGoal(on: day, now: Date())
     }
 
     var favorites: [CoffeeServing] { ledger.coffeeFavorites?.map(\.serving) ?? [] }

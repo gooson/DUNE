@@ -41,6 +41,9 @@ struct ContentView: View {
     @Environment(WatchConnectivityManager.self) private var connectivity
     @State private var workoutManager = WorkoutManager.shared
     @State private var celebrationNavigation = WatchCelebrationNavigation.shared
+#if DEBUG && targetEnvironment(simulator)
+    @State private var celebrationNotificationScheduled = false
+#endif
 
     /// Captured once when session ends to avoid stale Date() on every body recompute.
     @State private var sessionEndDate: Date?
@@ -108,6 +111,14 @@ struct ContentView: View {
             }
         }
         .environment(workoutManager)
+#if DEBUG && targetEnvironment(simulator)
+        .overlay(alignment: .top) {
+            if celebrationNotificationScheduled {
+                Text(verbatim: "Scheduled").font(.caption2)
+                    .accessibilityIdentifier("watch.celebration.system.scheduled")
+            }
+        }
+#endif
         .onChange(of: navigationObserverState) { old, new in
             let startedWorkout = !old.isActive && new.isActive
             let endedWorkout = !old.isSessionEnded && new.isSessionEnded
@@ -145,6 +156,13 @@ struct ContentView: View {
             routePendingAdjustmentIfPossible()
             routePendingCelebrationIfPossible()
 #if DEBUG && targetEnvironment(simulator)
+            if ProcessInfo.processInfo.arguments.contains("--ui-watch-direct-running") ||
+               ProcessInfo.processInfo.arguments.contains("--ui-watch-direct-outdoor-running"),
+               !workoutManager.isActive {
+                // The simulator fixture surfaces startup failure as a missing session in UI tests.
+                let outdoor = ProcessInfo.processInfo.arguments.contains("--ui-watch-direct-outdoor-running")
+                try? await workoutManager.startCardioSession(activityType: .running, isOutdoor: outdoor)
+            }
             if let fixture = WatchCelebrationFixture.from(arguments: ProcessInfo.processInfo.arguments, prefix: "--ui-watch-celebration=") {
                 celebrationNavigation.enqueue(fixture)
                 routePendingCelebrationIfPossible()
@@ -153,12 +171,8 @@ struct ContentView: View {
             } else if ProcessInfo.processInfo.arguments.contains("--ui-watch-celebration-alert-fallback") {
                 navigationPath.append(WatchRoute.celebrationAlert(nil))
             }
-            if ProcessInfo.processInfo.arguments.contains("--ui-watch-direct-running") ||
-               ProcessInfo.processInfo.arguments.contains("--ui-watch-direct-outdoor-running"),
-               !workoutManager.isActive {
-                // The simulator fixture surfaces startup failure as a missing session in UI tests.
-                let outdoor = ProcessInfo.processInfo.arguments.contains("--ui-watch-direct-outdoor-running")
-                try? await workoutManager.startCardioSession(activityType: .running, isOutdoor: outdoor)
+            if ProcessInfo.processInfo.arguments.contains("--ui-watch-celebration-system-notification") {
+                celebrationNotificationScheduled = await WatchCelebrationFixture.scheduleSystemNotification()
             }
 #endif
         }

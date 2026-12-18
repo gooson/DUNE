@@ -17,6 +17,8 @@ struct WatchCelebrationTests {
         #expect(WatchCelebrationCategory.snapshot(from: content) == snapshot())
         content.categoryIdentifier = "sleepAnomaly"
         #expect(WatchCelebrationCategory.snapshot(from: content) == nil)
+        content.categoryIdentifier = "workoutPR"
+        #expect(WatchCelebrationCategory.snapshot(from: content) == nil)
         content.categoryIdentifier = "stepGoal"
         content.userInfo = [:]
         #expect(WatchCelebrationCategory.snapshot(from: content) == nil)

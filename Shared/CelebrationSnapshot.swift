@@ -73,7 +73,7 @@ struct CelebrationSnapshot: Codable, Hashable, Sendable {
     }
 
     var isValid: Bool {
-        version == 1 && !id.isEmpty && id.count <= 256
+        let fieldsValid = version == 1 && !id.isEmpty && id.count <= 256
             && occurredAt.timeIntervalSince1970.isFinite
             && occurredAt.timeIntervalSince1970 >= 0 && occurredAt.timeIntervalSince1970 <= 32_503_680_000
             && !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && title.count <= 200
@@ -81,6 +81,22 @@ struct CelebrationSnapshot: Codable, Hashable, Sendable {
             && (workoutID.map { !$0.isEmpty && $0.count <= 256 } ?? true)
             && metrics.count <= 6 && (kind == .badge || !metrics.isEmpty)
             && metrics.allSatisfy(\.isValid)
+        guard fieldsValid else { return false }
+        switch kind {
+        case .steps, .water, .goals:
+            let expected: Set<Unit> = switch kind {
+            case .steps: [.steps]
+            case .water: [.milliliters]
+            default: [.steps, .milliliters]
+            }
+            return metrics.count == expected.count && Set(metrics.map(\.unit)) == expected
+                && metrics.allSatisfy { metric in
+                    guard metric.referenceKind == .goal, let goal = metric.reference else { return false }
+                    return metric.value >= goal
+                }
+        case .personalRecord, .milestone, .badge, .level:
+            return true
+        }
     }
 
     func encoded() -> Data? {

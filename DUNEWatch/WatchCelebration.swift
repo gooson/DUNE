@@ -20,8 +20,13 @@ enum WatchCelebrationCategory {
     static let all: Set<String> = ["stepGoal", "waterGoal", "workoutPR"]
     static func snapshot(from content: UNNotificationContent) -> CelebrationSnapshot? {
         guard all.contains(content.categoryIdentifier),
-              let value = CelebrationSnapshot.decode(userInfo: content.userInfo),
-              !value.id.isEmpty, !value.title.isEmpty else { return nil }
+              let value = CelebrationSnapshot.decode(userInfo: content.userInfo) else { return nil }
+        let matches: Bool = switch content.categoryIdentifier {
+        case "stepGoal": value.kind == .steps || value.kind == .goals
+        case "waterGoal": value.kind == .water
+        default: [.personalRecord, .milestone, .badge, .level].contains(value.kind)
+        }
+        guard matches else { return nil }
         return value
     }
 }
@@ -68,6 +73,25 @@ enum WatchCelebrationFixture {
                                    kind: kind, title: title, subtitle: workout ? String(localized: "Running") : nil,
                                    workoutID: workout ? "fixture-workout" : nil, metrics: metrics)
     }
+
+    /// Schedules a real simulator notification through the same category and userInfo contract.
+    @MainActor static func scheduleSystemNotification() async -> Bool {
+        guard let snapshot = from(arguments: ["fixture=goals"], prefix: "fixture="),
+              let data = snapshot.encoded() else { return false }
+        let center = UNUserNotificationCenter.current()
+        do {
+            guard try await center.requestAuthorization(options: [.alert, .sound]) else { return false }
+            let content = UNMutableNotificationContent()
+            content.title = snapshot.title
+            content.body = snapshot.metrics.map { WatchCelebrationMetrics.formatted($0.value, unit: $0.unit) }.joined(separator: " · ")
+            content.categoryIdentifier = "stepGoal"
+            content.userInfo = [CelebrationSnapshot.userInfoKey: data.base64EncodedString()]
+            let request = UNNotificationRequest(identifier: "watch-celebration-system-fixture", content: content,
+                trigger: UNTimeIntervalNotificationTrigger(timeInterval: 8, repeats: false))
+            try await center.add(request)
+            return true
+        } catch { return false }
+    }
 }
 #endif
 
@@ -76,7 +100,8 @@ final class WatchCelebrationNotificationController: WKUserNotificationHostingCon
     private var fallbackTitle = ""
     private var fallbackBody = ""
     override var body: WatchCelebrationNotificationBody {
-        WatchCelebrationNotificationBody(snapshot: snapshot, fallbackTitle: fallbackTitle, fallbackBody: fallbackBody)
+        WatchCelebrationNotificationBody(snapshot: snapshot, fallbackTitle: fallbackTitle, fallbackBody: fallbackBody,
+                                         notificationTheme: AppTheme.resolvedTheme(fromPersistedRawValue: WatchConnectivityManager.shared.syncedThemeRawValue))
     }
     override func didReceive(_ notification: UNNotification) {
         let content = notification.request.content
@@ -90,6 +115,8 @@ struct WatchCelebrationNotificationBody: View {
     let snapshot: CelebrationSnapshot?
     let fallbackTitle: String
     let fallbackBody: String
+    var notificationTheme: AppTheme? = nil
+    @Environment(\.appTheme) private var appTheme
     var body: some View {
         Group {
             if let snapshot {
@@ -103,6 +130,7 @@ struct WatchCelebrationNotificationBody: View {
                 .accessibilityIdentifier("watch.celebration.alert.fallback")
             }
         }
+        .environment(\.appTheme, notificationTheme ?? appTheme)
         .accessibilityIdentifier("watch.celebration.alert")
     }
 }
@@ -141,10 +169,11 @@ private struct WatchCelebrationContent: View {
     let replay: Int
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.appTheme) private var theme
-    @State private var progress = 1.0
+    @State private var progress = 0.0
 
     private var gold: Color { theme.accentColor }
-    private var illustrationHeight: CGFloat { notification ? 88 : 106 }
+    private var illustrationHeight: CGFloat { notification ? 66 : 106 }
+    private var phase: Double { reduceMotion ? 1 : progress }
 
     var body: some View {
         VStack(spacing: 6) {
@@ -152,6 +181,11 @@ private struct WatchCelebrationContent: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(snapshot.title).font(.headline).fixedSize(horizontal: false, vertical: true)
                     if let activity = activitySubtitle { Text(activity).font(.caption).foregroundStyle(.secondary) }
+                    if let primary = snapshot.metrics.first {
+                        Text(WatchCelebrationMetrics.formatted(primary.value, unit: primary.unit))
+                            .font(.title3.weight(.bold).monospacedDigit()).foregroundStyle(gold)
+                            .accessibilityHidden(true)
+                    }
                     artwork
                 }
                 .padding(8)
@@ -167,11 +201,13 @@ private struct WatchCelebrationContent: View {
                 if snapshot.kind == .goals {
                     Text("\(snapshot.metrics.count) Goals Reached")
                         .font(.title3.weight(.bold)).foregroundStyle(gold)
+                        .accessibilityHidden(true)
                 } else if let primary = snapshot.metrics.first {
                     Text(WatchCelebrationMetrics.formatted(primary.value, unit: primary.unit))
                         .font(.title2.weight(.bold).monospacedDigit())
                         .foregroundStyle(gold)
                         .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityHidden(true)
                 } else if let subtitle = snapshot.subtitle {
                     Text(subtitle).font(.caption).foregroundStyle(.secondary)
                 }
@@ -191,7 +227,7 @@ private struct WatchCelebrationContent: View {
         ZStack {
             RadialGradient(colors: [gold.opacity(0.48), gold.opacity(0.08), .clear],
                            center: .center, startRadius: 2, endRadius: 80)
-                .opacity(0.55 + 0.45 * progress)
+                .opacity(0.55 + 0.45 * phase)
             ZStack(alignment: .bottom) {
                 ForEach(0..<3) { layer in
                     WatchCelebrationRidge()
@@ -201,14 +237,14 @@ private struct WatchCelebrationContent: View {
                             WatchCelebrationRidge().stroke(gold.opacity(0.30), lineWidth: 0.5)
                         }
                         .frame(height: 18 + CGFloat(layer) * 7)
-                        .offset(y: CGFloat(layer) * 5 + 10 * (1 - progress))
+                        .offset(y: CGFloat(layer) * 5 + 10 * (1 - phase))
                 }
             }
             .frame(maxHeight: .infinity, alignment: .bottom)
             ZStack {
                 Circle().fill(Color.black.opacity(0.74))
                 Circle().stroke(gold.opacity(0.24), lineWidth: 7)
-                Circle().trim(from: 0, to: progress)
+                Circle().trim(from: 0, to: phase)
                     .stroke(AngularGradient(colors: [gold.opacity(0.6), gold, .white.opacity(0.85), gold], center: .center),
                             style: StrokeStyle(lineWidth: 6, lineCap: .round))
                     .rotationEffect(.degrees(-90))
@@ -225,8 +261,8 @@ private struct WatchCelebrationContent: View {
                 }
             }
             .frame(width: illustrationHeight - 14, height: illustrationHeight - 14)
-            .scaleEffect(0.82 + 0.18 * progress)
-            .rotation3DEffect(.degrees(snapshot.kind == .badge ? (1 - progress) * 65 : 0), axis: (0, 1, 0))
+            .scaleEffect(0.82 + 0.18 * phase)
+            .rotation3DEffect(.degrees(snapshot.kind == .badge ? (1 - phase) * 65 : 0), axis: (0, 1, 0))
         }
         .frame(height: illustrationHeight)
         .clipShape(RoundedRectangle(cornerRadius: 12))
@@ -237,7 +273,7 @@ private struct WatchCelebrationContent: View {
         ZStack {
             Circle().fill(Color.black)
             Circle().stroke(color.opacity(0.2), lineWidth: 3)
-            Circle().trim(from: 0, to: progress).stroke(color, style: StrokeStyle(lineWidth: 3, lineCap: .round))
+            Circle().trim(from: 0, to: phase).stroke(color, style: StrokeStyle(lineWidth: 3, lineCap: .round))
                 .rotationEffect(.degrees(-90))
             Image(systemName: symbol).font(.system(size: 15, weight: .semibold)).foregroundStyle(color)
         }

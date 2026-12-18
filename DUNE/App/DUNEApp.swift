@@ -339,7 +339,12 @@ struct DUNEApp: App {
         let categories = types.map {
             UNNotificationCategory(identifier: $0.rawValue, actions: [action], intentIdentifiers: [])
         }
-        UNUserNotificationCenter.current().setNotificationCategories(Set(categories))
+        Task {
+            let center = UNUserNotificationCenter.current()
+            let identifiers = Set(categories.map(\.identifier))
+            let existing = await center.notificationCategories().filter { !identifiers.contains($0.identifier) }
+            center.setNotificationCategories(Set(existing).union(categories))
+        }
     }
 
     private func retryStoreOpen() {

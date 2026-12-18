@@ -63,7 +63,8 @@ struct DUNEWatchApp: App {
             let newCategories = WatchCelebrationCategory.all.map {
                 UNNotificationCategory(identifier: $0, actions: [viewAction], intentIdentifiers: [], options: [])
             }
-            center.setNotificationCategories(existing.union(newCategories))
+            let unrelated = existing.filter { !WatchCelebrationCategory.all.contains($0.identifier) }
+            center.setNotificationCategories(Set(unrelated).union(newCategories))
         }
     }
 

@@ -47,6 +47,16 @@ struct CelebrationSnapshotTests {
         #expect(snapshot(kind: .badge, metrics: []).encoded() != nil)
     }
 
+    @Test("Goals cannot be represented as completed with a missing or unmet target")
+    func goalSemantics() {
+        let steps = CelebrationSnapshot.Metric(label: "Steps", value: 10_000, unit: .steps, reference: 10_000, referenceKind: .goal)
+        let water = CelebrationSnapshot.Metric(label: "Water", value: 2_100, unit: .milliliters, reference: 2_000, referenceKind: .goal)
+        #expect(snapshot(value: 9_999).encoded() == nil)
+        #expect(snapshot(kind: .goals, metrics: [steps]).encoded() == nil)
+        #expect(snapshot(kind: .goals, metrics: [steps, water]).encoded() != nil)
+        #expect(snapshot(kind: .steps, metrics: [water]).encoded() == nil)
+    }
+
     @Test("Inbox preserves legacy routes when optional snapshot is malformed")
     func inboxCompatibility() throws {
         let item = NotificationInboxItem(id: "item", insightType: .workoutPR, title: "PR", body: "Run",

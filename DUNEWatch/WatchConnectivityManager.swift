@@ -293,7 +293,9 @@ final class WatchConnectivityManager: NSObject {
     private(set) var workoutBodyWeightKg = CalorieEstimationService.defaultBodyWeightKg
 
     /// Theme raw value synced from iPhone. DUNEWatchApp resolves to AppTheme.
-    private(set) var syncedThemeRawValue: String = AppTheme.desertWarm.rawValue
+    private(set) var syncedThemeRawValue: String = AppTheme.resolvedTheme(
+        fromPersistedRawValue: UserDefaults.standard.string(forKey: AppTheme.storageKey)
+    )?.rawValue ?? AppTheme.desertWarm.rawValue
 
     /// Sync status for UI display
     private(set) var syncStatus: SyncStatus = .notConnected
@@ -1016,7 +1018,7 @@ extension WatchConnectivityManager {
 
         // Theme from iPhone settings change
         if let themeRaw = parsed.appTheme, !themeRaw.isEmpty {
-            syncedThemeRawValue = AppTheme.normalizedRawValue(fromPersistedRawValue: themeRaw) ?? themeRaw
+            updateSyncedTheme(themeRaw)
         }
 
         if let workoutUUIDString = parsed.deleteWorkoutUUID,
@@ -1163,8 +1165,14 @@ extension WatchConnectivityManager {
 
         // Theme from iPhone settings
         if let themeRaw = parsed.appTheme, !themeRaw.isEmpty {
-            syncedThemeRawValue = AppTheme.normalizedRawValue(fromPersistedRawValue: themeRaw) ?? themeRaw
+            updateSyncedTheme(themeRaw)
         }
+    }
+
+    private func updateSyncedTheme(_ rawValue: String) {
+        guard let theme = AppTheme.resolvedTheme(fromPersistedRawValue: rawValue) else { return }
+        syncedThemeRawValue = theme.rawValue
+        UserDefaults.standard.set(theme.rawValue, forKey: AppTheme.storageKey)
     }
 
     private func requestExerciseLibrarySyncIfNeeded(force: Bool) {
