@@ -9,6 +9,7 @@ final class WhatsNewManager: Sendable {
     private let releases: [WhatsNewReleaseData]
     private let versionAliases: [String: String]
     private let historyConsolidations: [String: String]
+    private let announcementScopes: [String: WhatsNewAnnouncementScope]
 
     init(bundle: Bundle = .main) {
         guard let catalogURL = bundle.url(forResource: "catalog", withExtension: "json") else {
@@ -16,6 +17,7 @@ final class WhatsNewManager: Sendable {
             releases = []
             versionAliases = [:]
             historyConsolidations = [:]
+            announcementScopes = [:]
             return
         }
 
@@ -29,6 +31,7 @@ final class WhatsNewManager: Sendable {
             releases = []
             versionAliases = [:]
             historyConsolidations = [:]
+            announcementScopes = [:]
             return
         }
 
@@ -59,17 +62,22 @@ final class WhatsNewManager: Sendable {
         releases = loaded
         versionAliases = catalogIndex.versionAliases ?? [:]
         historyConsolidations = catalogIndex.historyConsolidations ?? [:]
+        announcementScopes = Dictionary(catalogIndex.releases.compactMap { entry in
+            entry.announcementScope.map { (entry.version, $0) }
+        }, uniquingKeysWith: { first, _ in first })
     }
 
     /// Test-only initializer with pre-built releases.
     init(
         releases: [WhatsNewReleaseData],
         versionAliases: [String: String] = [:],
-        historyConsolidations: [String: String] = [:]
+        historyConsolidations: [String: String] = [:],
+        announcementScopes: [String: WhatsNewAnnouncementScope] = [:]
     ) {
         self.releases = releases
         self.versionAliases = versionAliases
         self.historyConsolidations = historyConsolidations
+        self.announcementScopes = announcementScopes
     }
 
     func currentAppVersion(bundle: Bundle = .main) -> String {
@@ -139,6 +147,12 @@ final class WhatsNewManager: Sendable {
     }
 
     private func scopedFeatures(in release: WhatsNewReleaseData) -> [WhatsNewFeatureItem] {
+        switch announcementScopes[release.version] {
+        case .all: return release.features
+        case .recent: return release.features.filter(\.isRecent)
+        case nil: break
+        }
+        // Compatibility with catalogs created before announcementScope.
         guard release.version != releases.last?.version else { return release.features }
         let flagged = release.features.filter { $0.isRecent || $0.isFeatured }
         return flagged.isEmpty ? release.features : flagged

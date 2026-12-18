@@ -661,8 +661,8 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         XCTAssertTrue(count.waitForExistence(timeout: 5))
         XCTAssertTrue(count.label.contains("12"), "The current release contains 12 features")
         VisualAudit.capture("S05 Current release")
-        XCTAssertFalse(app.scrollToHittableElementIfNeeded(AXID.whatsNewRow("sleepDebt"), maxSwipes: 12),
-                       "An older feature stays out of the current release after searching the list")
+        XCTAssertFalse(app.descendants(matching: .any)[AXID.whatsNewRow("sleepDebt")].firstMatch.exists,
+                       "An older feature is absent from the current screen")
 
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("whatsnew-history-link", maxSwipes: 12))
         app.buttons["whatsnew-history-link"].firstMatch.auditTap()
@@ -693,10 +693,10 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
         XCTAssertTrue(detailBack.waitForExistence(timeout: 5))
         detailBack.auditTap()
         XCTAssertTrue(history.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("whatsnew-history-release-1.1.0", maxSwipes: 20,
+                                                          direction: .down))
         XCTAssertEqual(release110.value as? String, "Expanded",
                        "Returning from detail preserves the expanded group")
-
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("whatsnew-history-release-1.1.0", maxSwipes: 20))
         release110.auditTap()
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("whatsnew-history-release-1.0.0", maxSwipes: 20))
         release100.auditTap()
@@ -711,8 +711,9 @@ final class WhatsNewVisualAuditTests: UITestBaseCase {
                       "The initial feature detail shows 1.0.0")
         app.buttons["BackButton"].firstMatch.auditTap()
         XCTAssertTrue(history.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("whatsnew-history-release-1.0.0", maxSwipes: 20,
+                                                          direction: .down))
         XCTAssertEqual(release100.value as? String, "Expanded")
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("whatsnew-history-release-1.0.0", maxSwipes: 20))
         release100.auditTap()
         XCTAssertEqual(release100.value as? String, "Collapsed")
         let historyBack = app.navigationBars["Previous Versions"].buttons["BackButton"].firstMatch

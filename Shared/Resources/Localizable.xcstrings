@@ -1805,6 +1805,29 @@
         }
       }
     },
+    "%@, %lld release notes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, %lld release notes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@、お知らせ%lld件"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, 공지 %lld개"
+          }
+        }
+      }
+    },
     "%@, back of body" : {
       "extractionState" : "manual",
       "localizations" : {

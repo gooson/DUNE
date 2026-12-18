@@ -124,6 +124,7 @@ private struct WhatsNewHistoryView: View {
 
     @State private var expandedVersions: Set<String> = []
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ScrollView {
@@ -159,7 +160,7 @@ private struct WhatsNewHistoryView: View {
 
         return VStack(alignment: .leading, spacing: DS.Spacing.sm) {
             Button {
-                withAnimation(DS.Animation.standard) {
+                withAnimation(reduceMotion ? nil : DS.Animation.standard) {
                     if isExpanded {
                         expandedVersions.remove(release.version)
                     } else {
@@ -200,6 +201,7 @@ private struct WhatsNewHistoryView: View {
             }
             .buttonStyle(.plain)
             .accessibilityElement(children: .combine)
+            .accessibilityLabel(Text("\(release.version), \(release.features.count) release notes"))
             .accessibilityValue(isExpanded ? Text("Expanded") : Text("Collapsed"))
             .accessibilityIdentifier("whatsnew-history-release-\(release.version)")
 
@@ -317,8 +319,8 @@ private struct WhatsNewVisualCard: View {
         let previews = Array(feature.media.prefix(1)) + Array(feature.media.dropFirst().suffix(1))
         let images = previews.compactMap { UIImage(named: $0.assetName) }
         let cover = cover
-        let wide = isFeatured && horizontalSizeClass == .regular && !dynamicTypeSize.isAccessibilitySize
-        Group {
+        let wide = horizontalSizeClass == .regular && !dynamicTypeSize.isAccessibilitySize
+        return Group {
             if wide {
                 HStack(spacing: 0) {
                     cardCopy(overCover: cover != nil)

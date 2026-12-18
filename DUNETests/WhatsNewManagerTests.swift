@@ -124,6 +124,19 @@ struct WhatsNewManagerTests {
         #expect(manager.previousAnnouncements(before: release("unknown", [])).isEmpty)
     }
 
+    @Test("Explicit release scope is independent of catalog position and featured decoration")
+    func explicitAnnouncementScope() {
+        let latest = release("2.0.0", [feature("recent", recent: true), feature("featured", featured: true)])
+        let initial = release("1.0.0", [feature("first"), feature("highlight", recent: true)])
+        let manager = WhatsNewManager(
+            releases: [initial, latest],
+            announcementScopes: ["1.0.0": .all, "2.0.0": .recent]
+        )
+
+        #expect(manager.announcement(for: latest).features.map(\.id) == ["recent"])
+        #expect(manager.announcement(for: initial).features.map(\.id) == ["first", "highlight"])
+    }
+
     @Test("Consolidation hides an older entry only when its newer target is visible")
     func conditionalConsolidation() {
         let source = release("1.0.1", [feature("shared", recent: true), feature("source", recent: true)])
