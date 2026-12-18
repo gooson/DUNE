@@ -196,6 +196,19 @@ struct NotificationHubMetricResolverTests {
         #expect(metric?.value == 37)
     }
 
+    @Test("Step goal metric uses structured actual before localized message numbers")
+    func structuredStepGoalValue() {
+        let snapshot = CelebrationSnapshot(
+            id: "steps-metric", occurredAt: .now, kind: .steps, title: "Step Goal Reached",
+            metrics: [.init(label: "Steps", value: 12_345, unit: .steps,
+                            reference: 10_000, referenceKind: .goal)]
+        )
+        var item = makeItem(insightType: .stepGoal, body: "10,000 of 12,345 steps")
+        item.celebration = snapshot
+        #expect(NotificationHubMetricResolver.metric(for: item)?.value == 12_345)
+        #expect(NotificationHubMetricResolver.metric(for: makeItem(insightType: .stepGoal, body: "9,800 steps"))?.value == 9_800)
+    }
+
     @Test("Nightly HRV alert opens the measured SDNN, not the number of nights")
     func parseNightlyHRVValue() {
         let insight = EvaluateHealthInsightUseCase.nightlyHRVAlert(value: 38, date: .now)

@@ -73,7 +73,8 @@ final class DailyGoalNotificationCoordinator: Sendable {
                                            subtitle: body, metrics: metrics)
         let insight = HealthInsight(type: hasSteps ? .stepGoal : .waterGoal, title: title,
                                     body: body, severity: .celebration, date: now,
-                                    route: .notificationHub, celebration: snapshot)
+                                    route: hasSteps && !hasWater ? nil : .notificationHub,
+                                    celebration: snapshot)
         let delivered = await delivery.sendDailyGoal(insight)
         throttle.finishDailyGoals(reservation, delivered: delivered)
     }

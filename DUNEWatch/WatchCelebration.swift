@@ -344,32 +344,36 @@ private struct WatchCelebrationMetrics: View {
 
     private func metricRow(_ metric: CelebrationSnapshot.Metric, index: Int) -> some View {
         let color = Self.color(for: metric.unit, theme: theme)
-        return HStack(spacing: 5) {
-            VStack(alignment: .leading, spacing: 3) {
-                Text(metric.label).font(.caption).foregroundStyle(.secondary)
-                Text(Self.formatted(metric.value, unit: metric.unit))
-                    .font(.title3.weight(.bold).monospacedDigit()).foregroundStyle(color)
-                    .fixedSize(horizontal: false, vertical: true)
-                if let reference = metric.reference, let kind = metric.referenceKind {
-                    Text(verbatim: "\(kind == .goal ? String(localized: "Goal") : String(localized: "Previous")) \(Self.formatted(reference, unit: metric.unit))")
-                        .font(.caption2).foregroundStyle(.secondary)
-                    if snapshot.kind == .personalRecord, kind == .previous {
-                        let delta = metric.value - reference
-                        Text(verbatim: "\(delta < 0 ? "−" : "+")\(Self.formatted(abs(delta), unit: metric.unit))")
-                            .font(.caption2.weight(.semibold)).foregroundStyle(color)
+        return VStack(alignment: .leading, spacing: 3) {
+            HStack(spacing: 5) {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(metric.label).font(.caption).foregroundStyle(.secondary)
+                    Text(Self.formatted(metric.value, unit: metric.unit))
+                        .font(.title3.weight(.bold).monospacedDigit()).foregroundStyle(color)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 0)
+                if !dynamicTypeSize.isAccessibilitySize {
+                    ZStack {
+                        Circle().stroke(color.opacity(0.20), lineWidth: 3)
+                        Circle().stroke(color, lineWidth: 3)
+                        Image(systemName: metric.unit == .steps ? "figure.walk" : metric.unit == .milliliters ? "drop.fill" : "checkmark")
+                            .font(.system(size: 13, weight: .semibold)).foregroundStyle(color)
                     }
+                    .frame(width: 32, height: 32)
+                    .accessibilityHidden(true)
                 }
             }
-            Spacer(minLength: 0)
-            if !dynamicTypeSize.isAccessibilitySize {
-                ZStack {
-                    Circle().stroke(color.opacity(0.20), lineWidth: 3)
-                    Circle().stroke(color, lineWidth: 3)
-                    Image(systemName: metric.unit == .steps ? "figure.walk" : metric.unit == .milliliters ? "drop.fill" : "checkmark")
-                        .font(.system(size: 13, weight: .semibold)).foregroundStyle(color)
+            if let reference = metric.reference, let kind = metric.referenceKind {
+                Text(verbatim: "\(kind == .goal ? String(localized: "Goal") : String(localized: "Previous")) \(Self.formatted(reference, unit: metric.unit))")
+                    .font(.caption2).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                if snapshot.kind == .personalRecord, kind == .previous {
+                    let delta = metric.value - reference
+                    Text(verbatim: "\(delta < 0 ? "−" : "+")\(Self.formatted(abs(delta), unit: metric.unit))")
+                        .font(.caption2.weight(.semibold)).foregroundStyle(color)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                .frame(width: 32, height: 32)
-                .accessibilityHidden(true)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

@@ -55,6 +55,7 @@ struct DailyGoalNotificationCoordinatorTests {
         #expect(messages.count == 1)
         #expect(messages.first?.celebration?.kind == .goals)
         #expect(messages.first?.celebration?.metrics.count == 2)
+        #expect(messages.first?.route == .notificationHub)
     }
 
     @Test("A failed delivery releases both goals for the next evaluation")
@@ -87,6 +88,8 @@ struct DailyGoalNotificationCoordinatorTests {
         #expect(messages.count == 2)
         #expect(messages[0].celebration?.kind == .steps)
         #expect(messages[1].celebration?.kind == .water)
+        #expect(messages[0].route == nil)
+        #expect(messages[1].route == .notificationHub)
     }
 
     @Test("Invalid and disabled candidates are excluded")

@@ -130,7 +130,7 @@ final class WatchCelebrationUITests: WatchUITestBaseCase {
 
         let systemContent = launcher.descendants(matching: .any)["watch.celebration.alert"].firstMatch
         let appContent = app.descendants(matching: .any)["watch.celebration.alert"].firstMatch
-        let shown = systemContent.waitForExistence(timeout: 24) || appContent.waitForExistence(timeout: 3)
+        let shown = appContent.waitForExistence(timeout: 24) || systemContent.waitForExistence(timeout: 3)
         let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         attachment.name = "watch-celebration-system-alert-ko"
         attachment.lifetime = .keepAlways
@@ -140,8 +140,19 @@ final class WatchCelebrationUITests: WatchUITestBaseCase {
         let secondSystemMetric = launcher.descendants(matching: .any)["watch.celebration.metric.1"].firstMatch
         let secondAppMetric = app.descendants(matching: .any)["watch.celebration.metric.1"].firstMatch
         let content = systemContent.exists ? systemContent : appContent
+        let notificationScroll = launcher.alerts.firstMatch.scrollViews.firstMatch
+        func scrollNotification() {
+            if notificationScroll.exists && notificationScroll.isHittable { notificationScroll.swipeUp() }
+            else if content.isHittable { content.swipeUp() }
+            else { launcher.swipeUp() }
+        }
+        scrollNotification()
+        let firstDetail = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        firstDetail.name = "watch-celebration-system-metrics-first-ko"
+        firstDetail.lifetime = .keepAlways
+        add(firstDetail)
         for _ in 0..<4 where !secondSystemMetric.isHittable && !secondAppMetric.isHittable {
-            if content.isHittable { content.swipeUp() } else { launcher.swipeUp() }
+            scrollNotification()
         }
         XCTAssertTrue(secondSystemMetric.isHittable || secondAppMetric.isHittable,
                       "Both newly reached goals must be readable in the system notification")
@@ -150,8 +161,8 @@ final class WatchCelebrationUITests: WatchUITestBaseCase {
         // watchOS renders notification actions as collection cells in Carousel's AX tree.
         let systemAction = launcher.cells.matching(predicate).firstMatch
         let appAction = app.cells.matching(predicate).firstMatch
-        for _ in 0..<4 where !systemAction.isHittable && !appAction.isHittable {
-            if content.isHittable { content.swipeUp() } else { launcher.swipeUp() }
+        for _ in 0..<6 where !systemAction.isHittable && !appAction.isHittable {
+            scrollNotification()
         }
         XCTAssertTrue(systemAction.isHittable || appAction.isHittable, "The registered View action must be reachable")
         let detail = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
