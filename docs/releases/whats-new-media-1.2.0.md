@@ -7,7 +7,7 @@ status: draft
 
 # DUNE 1.2.0 새 소식
 
-앱에서는 **오늘 → 알림 → 새 소식**에서 열어요. 오늘 인사이트를 대표로 표시하고, 최근 바뀐 기능 12개를 소개해요.
+앱에서는 **오늘 → 알림 → 새 소식**에서 열어요. 오늘 인사이트를 대표로 표시하고, 이번 버전에서 바뀐 기능 12개를 소개해요. 이전 버전을 열면 1.1.0(1.0.1 공지 포함)과 1.0.0의 지난 공지를 펼쳐 볼 수 있어요.
 
 ## App Store 새 소식
 
@@ -72,3 +72,9 @@ status: draft
 - iPhone 앱, iPhone 위젯, Watch 앱과 Watch 위젯 번들의 버전은 `1.2.0 (1)`이다. 카탈로그, 번들 사진·영상, 버전 연결과 읽음 상태의 단위 테스트 14개가 통과했다.
 - iPhone 17과 iPad Pro 13형(M5)에서 알림함의 단일 공지, 목록과 상세, 전체 화면 사진 열기·닫기, 최대 글씨의 버전·제목·요약을 확인했다. 선택 UI 테스트 4개가 통과했다. [1.2.0 실제 화면](../design/phone-design-map/actual/whats-new-1.2.0/index.html) · [캡처 출처](../design/phone-design-map/actual/whats-new-1.2.0/capture-index.json)
 - Duo 접힘과 펼침에서도 같은 알림함·목록·상세·사진 흐름이 통과했다. 실행 전후 외부 LCD와 내부 LCD-1의 활성 상태를 확인했다. 네 화면 형태에서 T11·S05·S06 캡처와 iPhone·iPad 최대 글씨 캡처를 합해 16장을 등록했다. [기기별 실제 화면](../design/phone-design-map/actual/whats-new-1.2.0/index.html)
+
+### 버전별 이력 화면
+
+1.2.0의 현재 공지는 12개이며, 이전 버전 화면에는 1.1.0의 32개와 1.0.0의 21개 공지를 표시한다. 1.0.1 공지는 1.1.0에 포함하고 1.1.1의 기존 버전 연결도 유지한다. 지난 공지 상세의 버전 표시는 선택한 이력과 일치한다.
+
+[iPhone·iPad·Duo 실제 화면 34장](../design/phone-design-map/actual/whats-new-release-history-2026-12-18/index.html) · [검증 출처](../design/phone-design-map/actual/whats-new-release-history-2026-12-18/capture-index.json)

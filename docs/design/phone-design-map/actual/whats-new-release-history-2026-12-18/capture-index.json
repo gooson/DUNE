@@ -1,0 +1,879 @@
+{
+  "version": "1.2.0",
+  "runtime": "iOS and iPadOS 27.3",
+  "sourceRevision": "a9fe86e254b4482e0c92986fddd721837c03cb67",
+  "captures": [
+    {
+      "file": "phone-T11.png",
+      "device": "iPhone 17",
+      "screen": "T11",
+      "title": "알림함의 1.2.0 새 소식",
+      "language": "en",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "6f77490e14f924c6d26298151c8238f4a38588bfc67d1f2f8ba7a4a9ad10ca21",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_15-56-57-+0900.xcresult",
+        "attachment": "screen-0-1206x2622-T11 current release in News_0_18443A7C-B96E-447E-8073-34E200EFE84D.png",
+        "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+        "deviceID": "D3B48413-CF3E-46CC-A1B1-D9E877964902",
+        "testedRevision": "e1a42c6507fc62e350c549dedb9c3e0b9e63e870"
+      }
+    },
+    {
+      "file": "phone-S05.png",
+      "device": "iPhone 17",
+      "screen": "S05",
+      "title": "1.2.0 변경 기능 12개와 이전 버전",
+      "language": "en",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "77fac61919e5013d06c3dc83f237831f865f519049d8e748f8f71ca6aedadfcc",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_15-56-57-+0900.xcresult",
+        "attachment": "screen-0-1206x2622-S05 Current release_0_88A9FCD8-472B-4B31-9AAD-27A84C8D0444.png",
+        "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+        "deviceID": "D3B48413-CF3E-46CC-A1B1-D9E877964902",
+        "testedRevision": "e1a42c6507fc62e350c549dedb9c3e0b9e63e870"
+      }
+    },
+    {
+      "file": "phone-S10.png",
+      "device": "iPhone 17",
+      "screen": "S10",
+      "title": "이전 버전 1.1.0·1.0.0",
+      "language": "en",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "f032b10a6e642c636a257684efabf3c8562a3a5ab1c44c90fbcefe58773d7669",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_15-56-57-+0900.xcresult",
+        "attachment": "screen-0-1206x2622-S10 Release history_0_0462DD3D-6DC9-4E53-9AF2-DE800EF22B88.png",
+        "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+        "deviceID": "D3B48413-CF3E-46CC-A1B1-D9E877964902",
+        "testedRevision": "e1a42c6507fc62e350c549dedb9c3e0b9e63e870"
+      }
+    },
+    {
+      "file": "phone-S10-110.png",
+      "device": "iPhone 17",
+      "screen": "S10",
+      "title": "1.0.1이 통합된 1.1.0 공지",
+      "language": "en",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "10be14a8fa63adf8b04c38ead0fcecd58f0c34f4e9b92455542977c650d57eb8",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_15-56-57-+0900.xcresult",
+        "attachment": "screen-0-1206x2622-S10 Expanded release 1.1_0_7822E224-D454-46C3-8ED8-B348AF98D475.0",
+        "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+        "deviceID": "D3B48413-CF3E-46CC-A1B1-D9E877964902",
+        "testedRevision": "e1a42c6507fc62e350c549dedb9c3e0b9e63e870"
+      }
+    },
+    {
+      "file": "phone-S06-110.png",
+      "device": "iPhone 17",
+      "screen": "S06",
+      "title": "1.1.0 과거 기능 상세",
+      "language": "en",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "d76821820f6ffaebc03eed25160ff818b6c1e5b879356f28f95eb97b64257440",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_15-56-57-+0900.xcresult",
+        "attachment": "screen-0-1206x2622-S06 Historical feature detail_0_BA65F9A0-8E03-4330-9D4E-3F47BE05C3A3.png",
+        "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+        "deviceID": "D3B48413-CF3E-46CC-A1B1-D9E877964902",
+        "testedRevision": "e1a42c6507fc62e350c549dedb9c3e0b9e63e870"
+      }
+    },
+    {
+      "file": "phone-S10-100.png",
+      "device": "iPhone 17",
+      "screen": "S10",
+      "title": "1.0.0 최초 공지",
+      "language": "en",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "8413c5a1d10037acce1c37de053746cae32a8da6e726925f9509eefe6c60a5a6",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_15-56-57-+0900.xcresult",
+        "attachment": "screen-0-1206x2622-S10 Expanded release 1.0_0_E4F98574-AEA2-4B18-ABC2-725477F4574B.0",
+        "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+        "deviceID": "D3B48413-CF3E-46CC-A1B1-D9E877964902",
+        "testedRevision": "e1a42c6507fc62e350c549dedb9c3e0b9e63e870"
+      }
+    },
+    {
+      "file": "phone-S05-max.png",
+      "device": "iPhone 17",
+      "screen": "S05",
+      "title": "최대 글씨의 현재 버전",
+      "language": "en",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "2a39c5f50cf0a6ce3443e804caf50ec739a95e4fd5d65c6f195b1cb7e8d633bc",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_15-56-57-+0900.xcresult",
+        "attachment": "screen-0-1206x2622-S05 MAX version header_0_5DFCF5DD-3284-4F05-B154-8CEE937C732A.png",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListAndDetailAtMaximumAccessibilitySize()",
+        "deviceID": "D3B48413-CF3E-46CC-A1B1-D9E877964902",
+        "testedRevision": "e1a42c6507fc62e350c549dedb9c3e0b9e63e870"
+      }
+    },
+    {
+      "file": "phone-S06-max.png",
+      "device": "iPhone 17",
+      "screen": "S06",
+      "title": "최대 글씨의 현재 기능 상세",
+      "language": "en",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "321cdf4155b40c56e9b82df2acbd3fe73bf3704342288f08141eea32b73a738f",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_15-56-57-+0900.xcresult",
+        "attachment": "screen-0-1206x2622-S06 MAX readable summary_0_4480C181-001F-4740-8532-6D1B44D3AF6F.png",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListAndDetailAtMaximumAccessibilitySize()",
+        "deviceID": "D3B48413-CF3E-46CC-A1B1-D9E877964902",
+        "testedRevision": "e1a42c6507fc62e350c549dedb9c3e0b9e63e870"
+      }
+    },
+    {
+      "file": "phone-S10-max.png",
+      "device": "iPhone 17",
+      "screen": "S10",
+      "title": "최대 글씨의 이전 버전",
+      "language": "en",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "6fd70232f7788013d10db45a973940ea2711d41473bbfb0cd440ecba7ab4e92c",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_15-56-57-+0900.xcresult",
+        "attachment": "screen-0-1206x2622-S10 MAX history_0_53C88E4E-7714-41DE-A92C-7EEDAB9E613A.png",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListAndDetailAtMaximumAccessibilitySize()",
+        "deviceID": "D3B48413-CF3E-46CC-A1B1-D9E877964902",
+        "testedRevision": "e1a42c6507fc62e350c549dedb9c3e0b9e63e870"
+      }
+    },
+    {
+      "file": "phone-S10-max-expanded.png",
+      "device": "iPhone 17",
+      "screen": "S10",
+      "title": "최대 글씨의 펼친 공지",
+      "language": "en",
+      "width": 1206,
+      "height": 2622,
+      "sha256": "78e96592cd27d65c4eadc580581a3ed28fcadd1feca04ed7ee8eaf44d527d300",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_15-56-57-+0900.xcresult",
+        "attachment": "screen-0-1206x2622-S10 MAX expanded history_0_030DAFF9-3012-4941-B6CD-912B74747D69.png",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListAndDetailAtMaximumAccessibilitySize()",
+        "deviceID": "D3B48413-CF3E-46CC-A1B1-D9E877964902",
+        "testedRevision": "e1a42c6507fc62e350c549dedb9c3e0b9e63e870"
+      }
+    },
+    {
+      "file": "ipad-T11.png",
+      "device": "iPad Pro 13형 (M5)",
+      "screen": "T11",
+      "title": "알림함의 1.2.0 새 소식",
+      "language": "en",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "2cce8c85ead3e5b96c806c747d3d332935b04d7651e2ebacfeea9d6acb3a1493",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_16-05-18-+0900.xcresult",
+        "attachment": "screen-0-2064x2752-T11 current release in News_0_3191CC51-FB68-4373-AF18-E58BE7D10EBF.png",
+        "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+        "deviceID": "BE6FA014-8547-4116-BCB9-604B97555932",
+        "testedRevision": "e1a42c6507fc62e350c549dedb9c3e0b9e63e870"
+      }
+    },
+    {
+      "file": "ipad-S05.png",
+      "device": "iPad Pro 13형 (M5)",
+      "screen": "S05",
+      "title": "1.2.0 변경 기능 12개와 이전 버전",
+      "language": "en",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "dd04c48f60d27d002813084a0761538f9a3f563ebfb1d064d8eab16782029655",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_16-05-18-+0900.xcresult",
+        "attachment": "screen-0-2064x2752-S05 Current release_0_44CB00D0-82F4-442E-88D9-2D6389D8B1D6.png",
+        "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+        "deviceID": "BE6FA014-8547-4116-BCB9-604B97555932",
+        "testedRevision": "e1a42c6507fc62e350c549dedb9c3e0b9e63e870"
+      }
+    },
+    {
+      "file": "ipad-S10.png",
+      "device": "iPad Pro 13형 (M5)",
+      "screen": "S10",
+      "title": "이전 버전 1.1.0·1.0.0",
+      "language": "en",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "f5aa1e30e8237bc34e19f39a8efb81ddb119bd050887fec019656f0688b98d43",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_16-05-18-+0900.xcresult",
+        "attachment": "screen-0-2064x2752-S10 Release history_0_CC819241-55D5-484E-A31A-B787E2B2D1A5.png",
+        "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+        "deviceID": "BE6FA014-8547-4116-BCB9-604B97555932",
+        "testedRevision": "e1a42c6507fc62e350c549dedb9c3e0b9e63e870"
+      }
+    },
+    {
+      "file": "ipad-S10-110.png",
+      "device": "iPad Pro 13형 (M5)",
+      "screen": "S10",
+      "title": "1.0.1이 통합된 1.1.0 공지",
+      "language": "en",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "3be1f474fd787461ef1d352a84fb117a05edd3e45e51fae6c5fb095486e701bd",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_16-05-18-+0900.xcresult",
+        "attachment": "screen-0-2064x2752-S10 Expanded release 1.1_0_9C51AD4B-83F0-4496-9035-7EDC1D7CA37D.0",
+        "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+        "deviceID": "BE6FA014-8547-4116-BCB9-604B97555932",
+        "testedRevision": "e1a42c6507fc62e350c549dedb9c3e0b9e63e870"
+      }
+    },
+    {
+      "file": "ipad-S06-110.png",
+      "device": "iPad Pro 13형 (M5)",
+      "screen": "S06",
+      "title": "1.1.0 과거 기능 상세",
+      "language": "en",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "ada7292d9674f3c6a72e79027543da8d98805d5bbe4390ed154741623e62e027",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_16-05-18-+0900.xcresult",
+        "attachment": "screen-0-2064x2752-S06 Historical feature detail_0_997FE3F7-B8A7-48CF-ADE4-2309AC2D09ED.png",
+        "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+        "deviceID": "BE6FA014-8547-4116-BCB9-604B97555932",
+        "testedRevision": "e1a42c6507fc62e350c549dedb9c3e0b9e63e870"
+      }
+    },
+    {
+      "file": "ipad-S10-100.png",
+      "device": "iPad Pro 13형 (M5)",
+      "screen": "S10",
+      "title": "1.0.0 최초 공지",
+      "language": "en",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "30546b31698308493f909e10bd8bd0ba4c4f8de1039b19d09e1b566cbb05a445",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_16-05-18-+0900.xcresult",
+        "attachment": "screen-0-2064x2752-S10 Expanded release 1.0_0_E90795A7-22E1-4DCD-AAC3-4CD7CE8261E6.0",
+        "test": "WhatsNewVisualAuditTests/testReleaseHistorySeparatesVersions()",
+        "deviceID": "BE6FA014-8547-4116-BCB9-604B97555932",
+        "testedRevision": "e1a42c6507fc62e350c549dedb9c3e0b9e63e870"
+      }
+    },
+    {
+      "file": "ipad-S05-max.png",
+      "device": "iPad Pro 13형 (M5)",
+      "screen": "S05",
+      "title": "최대 글씨의 현재 버전",
+      "language": "en",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "9b1571e2f35803e70a11b97fb4743271489d5ab992d8e63f0f8265923b7d8fa0",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_16-05-18-+0900.xcresult",
+        "attachment": "screen-0-2064x2752-S05 MAX version header_0_95EB3898-0963-4C62-8530-54FFF13D046A.png",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListAndDetailAtMaximumAccessibilitySize()",
+        "deviceID": "BE6FA014-8547-4116-BCB9-604B97555932",
+        "testedRevision": "e1a42c6507fc62e350c549dedb9c3e0b9e63e870"
+      }
+    },
+    {
+      "file": "ipad-S06-max.png",
+      "device": "iPad Pro 13형 (M5)",
+      "screen": "S06",
+      "title": "최대 글씨의 현재 기능 상세",
+      "language": "en",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "f6f0180cd0df8ea789e865870579e83344f1c4ec292bb240e23ece65714ae09a",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_16-05-18-+0900.xcresult",
+        "attachment": "screen-0-2064x2752-S06 MAX readable summary_0_076C125C-E1B1-4A29-8F85-645265073C74.png",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListAndDetailAtMaximumAccessibilitySize()",
+        "deviceID": "BE6FA014-8547-4116-BCB9-604B97555932",
+        "testedRevision": "e1a42c6507fc62e350c549dedb9c3e0b9e63e870"
+      }
+    },
+    {
+      "file": "ipad-S10-max.png",
+      "device": "iPad Pro 13형 (M5)",
+      "screen": "S10",
+      "title": "최대 글씨의 이전 버전",
+      "language": "en",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "3455fc4cb1d94fd198a18d48ba305981e6f416e6d4acba3f533d7eb387ec5447",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_16-05-18-+0900.xcresult",
+        "attachment": "screen-0-2064x2752-S10 MAX history_0_97F4C2AF-5D63-4DA8-8E94-17C329719158.png",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListAndDetailAtMaximumAccessibilitySize()",
+        "deviceID": "BE6FA014-8547-4116-BCB9-604B97555932",
+        "testedRevision": "e1a42c6507fc62e350c549dedb9c3e0b9e63e870"
+      }
+    },
+    {
+      "file": "ipad-S10-max-expanded.png",
+      "device": "iPad Pro 13형 (M5)",
+      "screen": "S10",
+      "title": "최대 글씨의 펼친 공지",
+      "language": "en",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "c7d8fa7f56fc91a1274ce245ebb6eba6dac0f45b6321942a3b3a1e5a5f71f498",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_16-05-18-+0900.xcresult",
+        "attachment": "screen-0-2064x2752-S10 MAX expanded history_0_9B12EC56-9C8C-40D4-A19A-7F18556D2732.png",
+        "test": "WhatsNewVisualAuditTests/testManualReleaseListAndDetailAtMaximumAccessibilitySize()",
+        "deviceID": "BE6FA014-8547-4116-BCB9-604B97555932",
+        "testedRevision": "e1a42c6507fc62e350c549dedb9c3e0b9e63e870"
+      }
+    },
+    {
+      "file": "duo-close-T11.png",
+      "device": "Duo 접힘",
+      "screen": "T11",
+      "title": "알림함의 1.2.0 새 소식",
+      "language": "en",
+      "width": 1398,
+      "height": 2034,
+      "sha256": "a971010c1e1e3cc9a9ffb3b00fd7a1402bb891fc99ee468a79fccddbcf2fbb6a",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_16-23-17-+0900.xcresult",
+        "checkpoint": "T11 current release in News",
+        "test": "testReleaseHistorySeparatesVersions",
+        "deviceID": "C8F09316-D8A2-43B0-94A7-3483704A0C10",
+        "testedRevision": "a9fe86e254b4482e0c92986fddd721837c03cb67",
+        "activeDisplay": "LCD",
+        "displayBoundsBefore": [
+          [
+            0,
+            0
+          ],
+          [
+            1398,
+            2034
+          ]
+        ],
+        "displayBoundsAfter": [
+          [
+            0,
+            0
+          ],
+          [
+            1398,
+            2034
+          ]
+        ]
+      }
+    },
+    {
+      "file": "duo-close-S05.png",
+      "device": "Duo 접힘",
+      "screen": "S05",
+      "title": "1.2.0 변경 기능 12개와 이전 버전",
+      "language": "en",
+      "width": 1398,
+      "height": 2034,
+      "sha256": "cb1ac26e7a1fd499679c5950419263442bd850b9b906fcd66c3d67fced0350aa",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_16-23-17-+0900.xcresult",
+        "checkpoint": "S05 Current release",
+        "test": "testReleaseHistorySeparatesVersions",
+        "deviceID": "C8F09316-D8A2-43B0-94A7-3483704A0C10",
+        "testedRevision": "a9fe86e254b4482e0c92986fddd721837c03cb67",
+        "activeDisplay": "LCD",
+        "displayBoundsBefore": [
+          [
+            0,
+            0
+          ],
+          [
+            1398,
+            2034
+          ]
+        ],
+        "displayBoundsAfter": [
+          [
+            0,
+            0
+          ],
+          [
+            1398,
+            2034
+          ]
+        ]
+      }
+    },
+    {
+      "file": "duo-close-S10.png",
+      "device": "Duo 접힘",
+      "screen": "S10",
+      "title": "이전 버전 1.1.0·1.0.0",
+      "language": "en",
+      "width": 1398,
+      "height": 2034,
+      "sha256": "f2c705b0f28a52cde26b73f48d9f35b7abc77d7dedf004006e50610173ef5182",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_16-23-17-+0900.xcresult",
+        "checkpoint": "S10 Release history",
+        "test": "testReleaseHistorySeparatesVersions",
+        "deviceID": "C8F09316-D8A2-43B0-94A7-3483704A0C10",
+        "testedRevision": "a9fe86e254b4482e0c92986fddd721837c03cb67",
+        "activeDisplay": "LCD",
+        "displayBoundsBefore": [
+          [
+            0,
+            0
+          ],
+          [
+            1398,
+            2034
+          ]
+        ],
+        "displayBoundsAfter": [
+          [
+            0,
+            0
+          ],
+          [
+            1398,
+            2034
+          ]
+        ]
+      }
+    },
+    {
+      "file": "duo-close-S10-110.png",
+      "device": "Duo 접힘",
+      "screen": "S10",
+      "title": "1.0.1이 통합된 1.1.0 공지",
+      "language": "en",
+      "width": 1398,
+      "height": 2034,
+      "sha256": "fd55d9db5f0e6d3e90b9507cdcc64baae11186f46319b9f85e48d174b0fb83ea",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_16-23-17-+0900.xcresult",
+        "checkpoint": "S10 Expanded release 1.1.0",
+        "test": "testReleaseHistorySeparatesVersions",
+        "deviceID": "C8F09316-D8A2-43B0-94A7-3483704A0C10",
+        "testedRevision": "a9fe86e254b4482e0c92986fddd721837c03cb67",
+        "activeDisplay": "LCD",
+        "displayBoundsBefore": [
+          [
+            0,
+            0
+          ],
+          [
+            1398,
+            2034
+          ]
+        ],
+        "displayBoundsAfter": [
+          [
+            0,
+            0
+          ],
+          [
+            1398,
+            2034
+          ]
+        ]
+      }
+    },
+    {
+      "file": "duo-close-S06-110.png",
+      "device": "Duo 접힘",
+      "screen": "S06",
+      "title": "1.1.0 과거 기능 상세",
+      "language": "en",
+      "width": 1398,
+      "height": 2034,
+      "sha256": "0e79986ef495cf232b617054c6c44928353367663b85fab8789ec4f2b1198465",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_16-23-17-+0900.xcresult",
+        "checkpoint": "S06 Historical feature detail",
+        "test": "testReleaseHistorySeparatesVersions",
+        "deviceID": "C8F09316-D8A2-43B0-94A7-3483704A0C10",
+        "testedRevision": "a9fe86e254b4482e0c92986fddd721837c03cb67",
+        "activeDisplay": "LCD",
+        "displayBoundsBefore": [
+          [
+            0,
+            0
+          ],
+          [
+            1398,
+            2034
+          ]
+        ],
+        "displayBoundsAfter": [
+          [
+            0,
+            0
+          ],
+          [
+            1398,
+            2034
+          ]
+        ]
+      }
+    },
+    {
+      "file": "duo-close-S10-100.png",
+      "device": "Duo 접힘",
+      "screen": "S10",
+      "title": "1.0.0 최초 공지",
+      "language": "en",
+      "width": 1398,
+      "height": 2034,
+      "sha256": "c1563bfa0c8612b45e9bec6fa60c2f96478e6e16f5841b615e297bba368a5123",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_16-23-17-+0900.xcresult",
+        "checkpoint": "S10 Expanded release 1.0.0",
+        "test": "testReleaseHistorySeparatesVersions",
+        "deviceID": "C8F09316-D8A2-43B0-94A7-3483704A0C10",
+        "testedRevision": "a9fe86e254b4482e0c92986fddd721837c03cb67",
+        "activeDisplay": "LCD",
+        "displayBoundsBefore": [
+          [
+            0,
+            0
+          ],
+          [
+            1398,
+            2034
+          ]
+        ],
+        "displayBoundsAfter": [
+          [
+            0,
+            0
+          ],
+          [
+            1398,
+            2034
+          ]
+        ]
+      }
+    },
+    {
+      "file": "duo-close-S06.png",
+      "device": "Duo 접힘",
+      "screen": "S06",
+      "title": "1.2.0 오늘 인사이트 상세",
+      "language": "ko",
+      "width": 1398,
+      "height": 2034,
+      "sha256": "c8898d68e655234de0275f4b48743b691ef471342684fe30dfca26a8a0553950",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_16-11-27-+0900.xcresult",
+        "checkpoint": "S06 public release feature",
+        "test": "testNavigateToWhatsNew",
+        "deviceID": "C8F09316-D8A2-43B0-94A7-3483704A0C10",
+        "testedRevision": "e1a42c6507fc62e350c549dedb9c3e0b9e63e870",
+        "activeDisplay": "LCD",
+        "displayBoundsBefore": [
+          [
+            0,
+            0
+          ],
+          [
+            1398,
+            2034
+          ]
+        ],
+        "displayBoundsAfter": [
+          [
+            0,
+            0
+          ],
+          [
+            1398,
+            2034
+          ]
+        ]
+      }
+    },
+    {
+      "file": "duo-open-T11.png",
+      "device": "Duo 펼침",
+      "screen": "T11",
+      "title": "알림함의 1.2.0 새 소식",
+      "language": "en",
+      "width": 2853,
+      "height": 2007,
+      "sha256": "b9a379495399b84eeaffd59bffac16c4780d7d53922d7d97cc06507c16bca808",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_16-25-59-+0900.xcresult",
+        "checkpoint": "T11 current release in News",
+        "test": "testReleaseHistorySeparatesVersions",
+        "deviceID": "C8F09316-D8A2-43B0-94A7-3483704A0C10",
+        "testedRevision": "a9fe86e254b4482e0c92986fddd721837c03cb67",
+        "activeDisplay": "LCD-1",
+        "displayBoundsBefore": [
+          [
+            0,
+            0
+          ],
+          [
+            2007,
+            2853
+          ]
+        ],
+        "displayBoundsAfter": [
+          [
+            0,
+            0
+          ],
+          [
+            2007,
+            2853
+          ]
+        ]
+      }
+    },
+    {
+      "file": "duo-open-S05.png",
+      "device": "Duo 펼침",
+      "screen": "S05",
+      "title": "1.2.0 변경 기능 12개와 이전 버전",
+      "language": "en",
+      "width": 2853,
+      "height": 2007,
+      "sha256": "ba98a4a5037322ea1efee55fc7e939d111352250ad9919334d0631815aa440a1",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_16-25-59-+0900.xcresult",
+        "checkpoint": "S05 Current release",
+        "test": "testReleaseHistorySeparatesVersions",
+        "deviceID": "C8F09316-D8A2-43B0-94A7-3483704A0C10",
+        "testedRevision": "a9fe86e254b4482e0c92986fddd721837c03cb67",
+        "activeDisplay": "LCD-1",
+        "displayBoundsBefore": [
+          [
+            0,
+            0
+          ],
+          [
+            2007,
+            2853
+          ]
+        ],
+        "displayBoundsAfter": [
+          [
+            0,
+            0
+          ],
+          [
+            2007,
+            2853
+          ]
+        ]
+      }
+    },
+    {
+      "file": "duo-open-S10.png",
+      "device": "Duo 펼침",
+      "screen": "S10",
+      "title": "이전 버전 1.1.0·1.0.0",
+      "language": "en",
+      "width": 2853,
+      "height": 2007,
+      "sha256": "0d4df064896b529e254518e7df2ac4457ef17bbc80f429fa06a9a660886da3db",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_16-25-59-+0900.xcresult",
+        "checkpoint": "S10 Release history",
+        "test": "testReleaseHistorySeparatesVersions",
+        "deviceID": "C8F09316-D8A2-43B0-94A7-3483704A0C10",
+        "testedRevision": "a9fe86e254b4482e0c92986fddd721837c03cb67",
+        "activeDisplay": "LCD-1",
+        "displayBoundsBefore": [
+          [
+            0,
+            0
+          ],
+          [
+            2007,
+            2853
+          ]
+        ],
+        "displayBoundsAfter": [
+          [
+            0,
+            0
+          ],
+          [
+            2007,
+            2853
+          ]
+        ]
+      }
+    },
+    {
+      "file": "duo-open-S10-110.png",
+      "device": "Duo 펼침",
+      "screen": "S10",
+      "title": "1.0.1이 통합된 1.1.0 공지",
+      "language": "en",
+      "width": 2853,
+      "height": 2007,
+      "sha256": "3214c2c5ea6014ba2ccb94e3cb0eb42cf109a85267ed1ec8e45a065e03131ef7",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_16-25-59-+0900.xcresult",
+        "checkpoint": "S10 Expanded release 1.1.0",
+        "test": "testReleaseHistorySeparatesVersions",
+        "deviceID": "C8F09316-D8A2-43B0-94A7-3483704A0C10",
+        "testedRevision": "a9fe86e254b4482e0c92986fddd721837c03cb67",
+        "activeDisplay": "LCD-1",
+        "displayBoundsBefore": [
+          [
+            0,
+            0
+          ],
+          [
+            2007,
+            2853
+          ]
+        ],
+        "displayBoundsAfter": [
+          [
+            0,
+            0
+          ],
+          [
+            2007,
+            2853
+          ]
+        ]
+      }
+    },
+    {
+      "file": "duo-open-S06-110.png",
+      "device": "Duo 펼침",
+      "screen": "S06",
+      "title": "1.1.0 과거 기능 상세",
+      "language": "en",
+      "width": 2853,
+      "height": 2007,
+      "sha256": "782436c898a3dcd336a38c2e159494cec6ad9e24fd4ee4dde1fc6dff4b7613af",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_16-25-59-+0900.xcresult",
+        "checkpoint": "S06 Historical feature detail",
+        "test": "testReleaseHistorySeparatesVersions",
+        "deviceID": "C8F09316-D8A2-43B0-94A7-3483704A0C10",
+        "testedRevision": "a9fe86e254b4482e0c92986fddd721837c03cb67",
+        "activeDisplay": "LCD-1",
+        "displayBoundsBefore": [
+          [
+            0,
+            0
+          ],
+          [
+            2007,
+            2853
+          ]
+        ],
+        "displayBoundsAfter": [
+          [
+            0,
+            0
+          ],
+          [
+            2007,
+            2853
+          ]
+        ]
+      }
+    },
+    {
+      "file": "duo-open-S10-100.png",
+      "device": "Duo 펼침",
+      "screen": "S10",
+      "title": "1.0.0 최초 공지",
+      "language": "en",
+      "width": 2853,
+      "height": 2007,
+      "sha256": "9651f33977ef467a1f599a0ba672a62027d574432b79c4a3803967b6d5939964",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_16-25-59-+0900.xcresult",
+        "checkpoint": "S10 Expanded release 1.0.0",
+        "test": "testReleaseHistorySeparatesVersions",
+        "deviceID": "C8F09316-D8A2-43B0-94A7-3483704A0C10",
+        "testedRevision": "a9fe86e254b4482e0c92986fddd721837c03cb67",
+        "activeDisplay": "LCD-1",
+        "displayBoundsBefore": [
+          [
+            0,
+            0
+          ],
+          [
+            2007,
+            2853
+          ]
+        ],
+        "displayBoundsAfter": [
+          [
+            0,
+            0
+          ],
+          [
+            2007,
+            2853
+          ]
+        ]
+      }
+    },
+    {
+      "file": "duo-open-S06.png",
+      "device": "Duo 펼침",
+      "screen": "S06",
+      "title": "1.2.0 오늘 인사이트 상세",
+      "language": "ko",
+      "width": 2853,
+      "height": 2007,
+      "sha256": "c52fd05c6e077b48d5f23aaa5b43d7b21eec8221c9355a1f74deeb40ba0bf313",
+      "source": {
+        "xcresult": "Test-DUNEUITests-2026.12.18_16-25-59-+0900.xcresult",
+        "checkpoint": "S06 public release feature",
+        "test": "testNavigateToWhatsNew",
+        "deviceID": "C8F09316-D8A2-43B0-94A7-3483704A0C10",
+        "testedRevision": "a9fe86e254b4482e0c92986fddd721837c03cb67",
+        "activeDisplay": "LCD-1",
+        "displayBoundsBefore": [
+          [
+            0,
+            0
+          ],
+          [
+            2007,
+            2853
+          ]
+        ],
+        "displayBoundsAfter": [
+          [
+            0,
+            0
+          ],
+          [
+            2007,
+            2853
+          ]
+        ]
+      }
+    }
+  ]
+}

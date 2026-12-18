@@ -1805,6 +1805,29 @@
         }
       }
     },
+    "%@, %lld release notes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, %lld release notes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@、お知らせ%lld件"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, 공지 %lld개"
+          }
+        }
+      }
+    },
     "%@, back of body" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2792,6 +2815,29 @@
         }
       }
     },
+    "%lld features" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld features"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld件"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld개"
+          }
+        }
+      }
+    },
     "%lld habits waiting — start your day!" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3426,6 +3472,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld건 기록"
+          }
+        }
+      }
+    },
+    "%lld release notes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld release notes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld件のお知らせ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld개 공지"
           }
         }
       }
@@ -14330,6 +14399,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "변경한 설정은 오늘부터 적용돼요."
+          }
+        }
+      }
+    },
+    "Changes in this version" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changes in this version"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今回のバージョンの変更"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이번 버전의 변경"
           }
         }
       }
@@ -54180,6 +54272,29 @@
         }
       }
     },
+    "Previous Versions" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previous Versions"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以前のバージョン"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 버전"
+          }
+        }
+      }
+    },
     "Previous Week" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -60905,6 +61020,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "동일한 날짜, 서로 다른 척도로 비교해요. 추세만으로 원인을 알 수는 없어요."
+          }
+        }
+      }
+    },
+    "Same release notes for %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Same release notes for %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@にも同じお知らせを掲載"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@에도 동일한 공지 제공"
           }
         }
       }
