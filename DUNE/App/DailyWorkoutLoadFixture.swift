@@ -25,11 +25,22 @@ extension TestDataSeeder {
         if scenario == "zero" || scenario == "failed" {
             workouts = []
         } else {
+            let walkZones: [TimeInterval] = switch scenario {
+            case "above": [0, 0, 0, 0, 1800]
+            case "below": [1800, 0, 0, 0, 0]
+            default: [0, 0, 1800, 0, 0]
+            }
+            let stairsZones: [TimeInterval]? = switch scenario {
+            case "ready", "short": [0, 0, 0, 1800, 0]
+            case "above": [0, 0, 0, 0, 1800]
+            case "below": [1800, 0, 0, 0, 0]
+            default: nil
+            }
             workouts = [
                 .init(id: "walk", name: String(localized: "Walking"), startedAt: today.addingTimeInterval(9 * 3600),
-                      duration: 30 * 60, zoneSeconds: scenario == "nohr" ? nil : [0, 0, 1800, 0, 0], originName: "Apple Watch"),
+                      duration: 30 * 60, zoneSeconds: scenario == "nohr" ? nil : walkZones, originName: "Apple Watch"),
                 .init(id: "stairs", name: String(localized: "Stair Climbing"), startedAt: today.addingTimeInterval(13 * 3600),
-                      duration: 30 * 60, zoneSeconds: scenario == "ready" || scenario == "short" ? [0, 0, 0, 1800, 0] : nil,
+                      duration: 30 * 60, zoneSeconds: stairsZones,
                       originName: "Apple Watch")
             ]
         }

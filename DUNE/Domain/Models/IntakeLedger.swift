@@ -194,6 +194,35 @@ struct IntakeLedger: Codable, Equatable, Sendable {
         }
     }
 
+    /// An unresolved water or coffee comparison can change the confirmed daily amount.
+    func confirmedWaterGoal(on day: Date, now: Date, calendar: Calendar = .current) -> (value: Int, goal: Int)? {
+        guard let goal = goals(on: day, calendar: calendar).water,
+              IntakeRecord.amountRange.contains(goal) else { return nil }
+        func contributesWater(_ record: IntakeRecord) -> Bool {
+            record.kind == .water || record.coffee?.includesWater == true
+        }
+        guard let dayInterval = calendar.dateInterval(of: .day, for: day) else { return nil }
+        var total = 0
+        var hasIncludedWater = false
+        for record in records.values where record.consumedAt >= dayInterval.start && record.consumedAt < dayInterval.end {
+            if record.inclusion == .pending {
+                if contributesWater(record) { return nil }
+                if let originalID = record.reviewAgainst,
+                   let original = records[originalID], contributesWater(original) { return nil }
+                continue
+            }
+            guard record.inclusion == .included, contributesWater(record) else { continue }
+            hasIncludedWater = true
+            guard (try? record.validate(now: now)) != nil,
+                  let amount = record.kind == .water ? record.amount : record.coffee?.volumeML,
+                  IntakeRecord.amountRange.contains(amount) else { return nil }
+            let result = total.addingReportingOverflow(amount)
+            guard !result.overflow else { return nil }
+            total = result.partialValue
+        }
+        return hasIncludedWater ? (total, goal) : nil
+    }
+
     mutating func insert(_ entry: IntakeRecord, calendar: Calendar = .current) {
         guard records[entry.id] == nil, !deleted.contains(entry.id) else { return }
         let match = records(on: entry.consumedAt, calendar: calendar)

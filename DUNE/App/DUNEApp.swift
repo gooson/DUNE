@@ -322,9 +322,29 @@ struct DUNEApp: App {
         self.notificationService = notifService
         self.notificationCenterDelegate = AppNotificationCenterDelegate()
         UNUserNotificationCenter.current().delegate = notificationCenterDelegate
+        Self.registerCelebrationNotificationCategories()
         let opening = Self.openRuntime(notificationService: notifService)
         _storeOpening = State(initialValue: opening)
         if let runtime = opening.value { Self.configureConsumers(runtime) }
+    }
+
+    /// The companion Watch shares these categories for its custom long looks.
+    private static func registerCelebrationNotificationCategories() {
+        let action = UNNotificationAction(
+            identifier: CelebrationSnapshot.openActionIdentifier,
+            title: String(localized: "View"),
+            options: .foreground
+        )
+        let types: [HealthInsight.InsightType] = [.stepGoal, .waterGoal, .workoutPR]
+        let categories = types.map {
+            UNNotificationCategory(identifier: $0.rawValue, actions: [action], intentIdentifiers: [])
+        }
+        Task {
+            let center = UNUserNotificationCenter.current()
+            let identifiers = Set(categories.map(\.identifier))
+            let existing = await center.notificationCategories().filter { !identifiers.contains($0.identifier) }
+            center.setNotificationCategories(Set(existing).union(categories))
+        }
     }
 
     private func retryStoreOpen() {

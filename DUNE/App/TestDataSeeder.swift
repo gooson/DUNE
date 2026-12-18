@@ -1303,6 +1303,34 @@ enum TestDataSeeder {
         }
 
         if scenario == .notificationRoutingSeeded {
+            if ProcessInfo.processInfo.arguments.contains("--ui-goal-inbox-fixture") {
+                let steps = CelebrationSnapshot.Metric(label: String(localized: "Steps"), value: 12_345,
+                    unit: .steps, reference: 10_000, referenceKind: .goal)
+                let water = CelebrationSnapshot.Metric(label: String(localized: "Hydration"), value: 2_150,
+                    unit: .milliliters, reference: 2_000, referenceKind: .goal)
+                let stepTitle = String(localized: "Step Goal Reached")
+                let waterTitle = String(localized: "Water Goal Reached")
+                let groupTitle = String(localized: "Daily Goals Reached")
+                let stepBody = String(localized: "\(12_345) of \(10_000) steps")
+                let waterBody = String(localized: "\(2_150) mL of \(2_000) mL")
+                let waterDate = calendar.date(byAdding: .day, value: -1, to: now) ?? now
+                let stepDate = calendar.date(byAdding: .day, value: -2, to: now) ?? now
+                insights.removeAll { $0.type == .stepGoal }
+                insights.insert(contentsOf: [
+                    HealthInsight(type: .stepGoal, title: groupTitle, body: "\(stepBody) · \(waterBody)",
+                        severity: .celebration, date: now, route: .notificationHub,
+                        celebration: CelebrationSnapshot(id: "ui-grouped-goals", occurredAt: now, kind: .goals,
+                            title: groupTitle, metrics: [steps, water])),
+                    HealthInsight(type: .waterGoal, title: waterTitle, body: waterBody,
+                        severity: .celebration, date: waterDate, route: .notificationHub,
+                        celebration: CelebrationSnapshot(id: "ui-water-goal", occurredAt: waterDate, kind: .water,
+                            title: waterTitle, metrics: [water])),
+                    HealthInsight(type: .stepGoal, title: stepTitle, body: stepBody,
+                        severity: .celebration, date: stepDate,
+                        celebration: CelebrationSnapshot(id: "ui-step-goal", occurredAt: stepDate, kind: .steps,
+                            title: stepTitle, metrics: [steps]))
+                ], at: 0)
+            }
             if ProcessInfo.processInfo.arguments.contains("--ui-design-map-nightly-hrv") {
                 insights.insert(EvaluateHealthInsightUseCase.nightlyHRVAlert(value: 38, date: now), at: 0)
             }

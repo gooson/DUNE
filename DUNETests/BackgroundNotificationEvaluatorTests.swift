@@ -77,6 +77,10 @@ private actor SleepNotificationDeliverySpy: NotificationService {
     func requestAuthorization() async throws -> Bool { true }
     func isAuthorized() async -> Bool { true }
     func send(_ insight: HealthInsight) async { insights.append(insight) }
+    func sendDailyGoal(_ insight: HealthInsight) async -> Bool {
+        insights.append(insight)
+        return true
+    }
     func send(_ insight: HealthInsight, replacingIdentifier: String) async { insights.append(insight) }
 }
 

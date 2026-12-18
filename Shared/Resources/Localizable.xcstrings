@@ -1397,6 +1397,40 @@
         }
       }
     },
+    "%@ points above the suggested upper limit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推奨上限を%@ポイント上回っています"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "권장 상한보다 %@점 높아요"
+          }
+        }
+      }
+    },
+    "%@ points below the suggested lower limit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推奨下限を%@ポイント下回っています"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "권장 하한보다 %@점 낮아요"
+          }
+        }
+      }
+    },
     "%@ progress" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3071,6 +3105,29 @@
         }
       }
     },
+    "%lld mL of %lld mL" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld mL of %lld mL"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目標%2$lld mL・%1$lld mL達成"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "목표 %2$lld mL · %1$lld mL 달성"
+          }
+        }
+      }
+    },
     "%lld muscle groups with high fatigue" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3249,6 +3306,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld / %lld개 습관 완료 — 계속 가세요!"
+          }
+        }
+      }
+    },
+    "%lld of %lld steps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld of %lld steps"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目標%2$lld歩・%1$lld歩達成"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "목표 %2$lld걸음 · %1$lld걸음 달성"
           }
         }
       }
@@ -21939,6 +22019,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "일별 운동 시간"
+          }
+        }
+      }
+    },
+    "Daily Goals Reached" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daily Goals Reached"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "歩数・水分目標達成"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "걸음·수분 목표 달성"
           }
         }
       }
@@ -76461,6 +76564,29 @@
         }
       }
     },
+    "Total Points" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total Points"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "累計ポイント"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "누적 포인트"
+          }
+        }
+      }
+    },
     "Total Reps" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -79599,6 +79725,29 @@
         }
       }
     },
+    "View" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보기"
+          }
+        }
+      }
+    },
     "View %@ details" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -81519,6 +81668,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "물 목표"
+          }
+        }
+      }
+    },
+    "Water Goal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Water Goal"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "水分目標"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수분 목표"
+          }
+        }
+      }
+    },
+    "Water Goal Reached" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Water Goal Reached"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "水分目標達成"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수분 목표 달성"
           }
         }
       }

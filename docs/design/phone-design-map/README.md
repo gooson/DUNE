@@ -9,6 +9,8 @@ status: in-progress
 
 # DUNE 전체 디자인맵
 
+2026-12-18 [Watch 성취 알림 실제 화면](actual/watch-celebration-2026-12-18/index.html)을 추가했다. Watch 40mm 19장·46mm 18장, iPhone·iPad·Duo 접힘·펼침 각 8장으로 총 69장이다. 동일한 46mm 수분 알림 캡처 한 장을 제외했다. WN02·WN03·WN04의 시스템 알림·대체 본문·앱 공개와 S11 건강 알림 설정, T11 알림함·T06 걸음 상세를 합성 기록으로 확인했다. Watch 각 8개와 iOS 기기 각 2개의 선택 UI가 통과했으며, Duo는 LCD 및 LCD-1 활성 상태와 방향의 전후 readback을 기록했다. 실제 물리 기기 미러링과 WN01의 짧게 보기 화면은 미검증이다. [승인된 Astra 시안](../layout-map/watch-celebration-notifications.html)과 실제 캡처의 출처는 각 갤러리에서 구분한다.
+
 2026-12-18 [건강 지표 추세 변화와 알림 실제 화면](actual/health-trend-alerts-2026-12-18/index.html)을 등록했다. 전용 iPhone 18 Pro 12장, iPad Pro 13형(M5) 9장, Duo 접힘 8장, 펼침 8장, 총 37장이다. T03·T06·T11·H01과 S11 설정 상세를 포함하며, 31일 완료 날짜 비교·기록 부족·전체 및 지표별 설정·알림 경로를 합성 기록으로 검증했다. 각 이미지의 소스, 테스트, 기기와 해시는 manifest에 있다. Duo는 공식 활성 LCD와 LCD-1을 전후 확인했으며 펼침 앱 캡처는 원본 회전 메타데이터를 보존했다.
 
 2026-12-18 [앱 이미지 압축 실제 화면](actual/asset-compression-2026-12-18/index.html)에 iPhone 18 Pro, iPad Pro 13형, Duo 접힘·펼침과 Watch 46mm·40mm의 실제 캡처 30장을 추가했다. T01 시작 화면, S08 아이콘, W01 운동 선택, S05·S06 새 소식과 Watch 시스템 아이콘을 검증했다. 용량 측정, 원본과 표시 크기 기준 화질 비교 및 선택 테스트 21/21·단위 테스트 10/10 결과를 함께 기록했다. 이후 main의 버전 이력 변경과 통합한 [S05·S10·S06 실제 화면](actual/asset-compression-2026-12-18/integrated/index.html)에서 iPhone·iPad·Duo 두 상태의 새 썸네일과 상세를 재검증했다. 선택 UI 5/5와 단위 테스트 16/16이 통과했다.
@@ -102,6 +104,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 [T26 새 배지 획득과 T16 개인 기록 실제 화면](actual/badge-reveal-2026-12-12/index.html)에서 캡처 기기·테스트·출처를 확인할 수 있다.
 
 ## 화면 수정 시 갱신
+
+2026-12-18 [오늘 운동량 카드 통합 실제 화면 26장](actual/workout-load-integrated-2026-12-18/index.html)을 등록했다. A01의 큰 점수와 권장 범위, 같은 카드의 두 링크를 iPhone·iPad·Duo 접힘·펼침에서 확인했다. iPhone은 한국어 다크, 최대 글씨, 범위 상·하한, 0건, 부분 합계, 산출 대기, 강도 누락 및 조회 실패를 합성 기록으로 확인했다. Duo는 활성 LCD/LCD-1의 직접 캡처를 사용했다. 최대 글씨는 상단 점수와 하단 링크를 각각 스크롤해 확인했다.
 
 2026-12-18 [Today에서 Life 빠른 기록 실제 화면](actual/today-life-quick-record-2026-12-18/index.html)에 T03 빠른 행동과 저장 확인, T21 과거 날짜 수정과 다시 열기, L01 고정 편집과 기존 Life 입력을 등록했다. iPhone, iPad와 Duo 접힘·펼침의 합성 기록 화면 14장을 보존했다. [촬영 정보](actual/today-life-quick-record-2026-12-18/manifest.json) · [Duo 활성 패널 확인](actual/today-life-quick-record-2026-12-18/duo-panels.json)
 

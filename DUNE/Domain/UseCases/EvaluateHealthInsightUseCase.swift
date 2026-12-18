@@ -103,16 +103,23 @@ enum EvaluateHealthInsightUseCase: Sendable {
 
     /// Creates an insight when the step count goal is reached.
     static func evaluateStepGoal(
-        todaySteps: Double
+        todaySteps: Double,
+        now: Date = Date()
     ) -> HealthInsight? {
-        guard todaySteps >= Thresholds.stepGoal else { return nil }
+        guard todaySteps.isFinite, todaySteps >= Thresholds.stepGoal, todaySteps <= 200_000 else { return nil }
 
         return HealthInsight(
             type: .stepGoal,
             title: String(localized: "Step Goal Reached!"),
             body: String(localized: "\(Int(todaySteps)) steps today"),
             severity: .celebration,
-            date: Date()
+            date: now,
+            celebration: CelebrationSnapshot(
+                id: "steps-\(Calendar.current.startOfDay(for: now).timeIntervalSince1970)",
+                occurredAt: now, kind: .steps, title: String(localized: "Step Goal Reached!"),
+                metrics: [.init(label: String(localized: "Steps"), value: todaySteps, unit: .steps,
+                                reference: Thresholds.stepGoal, referenceKind: .goal)]
+            )
         )
     }
 
@@ -205,7 +212,8 @@ enum EvaluateHealthInsightUseCase: Sendable {
     static func evaluateWorkoutReward(
         activityName: String,
         representativeEvent: WorkoutRewardEvent,
-        unlockedBadges: [WorkoutBadgeAward] = []
+        unlockedBadges: [WorkoutBadgeAward] = [],
+        celebration: CelebrationSnapshot? = nil
     ) -> HealthInsight? {
         guard !activityName.isEmpty else { return nil }
 
@@ -243,7 +251,8 @@ enum EvaluateHealthInsightUseCase: Sendable {
             body: body,
             severity: .celebration,
             date: representativeEvent.date,
-            route: route
+            route: route,
+            celebration: celebration
         )
     }
 

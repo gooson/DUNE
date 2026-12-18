@@ -60,7 +60,8 @@ final class NotificationInboxStore: @unchecked Sendable {
                 isRead: false,
                 openedAt: nil,
                 route: insight.route,
-                source: source
+                source: source,
+                celebration: insight.celebration
             )
             items.append(item)
             saveItemsLocked(items)
