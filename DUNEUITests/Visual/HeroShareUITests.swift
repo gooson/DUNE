@@ -27,10 +27,10 @@ final class HeroShareUITests: SeededUITestBaseCase {
         addScreenshotAttachment(named: name)
     }
 
-    private func openPreview(_ metric: String, root: String) {
+    private func openPreview(_ metric: String, root: String, direction: ScrollDirection = .up) {
         let entry = app.buttons["hero-share-\(metric)"].firstMatch
         XCTAssertTrue(entry.waitForExistence(timeout: 15), "\(root) must offer a share action for \(metric)")
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded(entry.identifier, maxSwipes: 10),
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(entry.identifier, maxSwipes: 10, direction: direction),
                       "\(metric) share action must be reachable")
         capture("hero-share-\(root)-root")
         entry.auditTap()
@@ -91,7 +91,7 @@ final class HeroShareUITests: SeededUITestBaseCase {
         waitForImageValue("Ocean Cool")
         capture("hero-share-energy-story-ocean-dark-date")
         closePreview()
-        openPreview("condition", root: "today-condition")
+        openPreview("condition", root: "today-condition", direction: .down)
         closePreview()
     }
 
