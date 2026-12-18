@@ -1,0 +1,117 @@
+Optional(Attributes: Application, 0x10b5d5900, pid: 17964, label: 'DUNE'
+Element subtree:
+ →Application, 0x10b5d5900, pid: 17964, label: 'DUNE'
+    Window (Main), 0x10b5d66c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10b5d7700, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10b5d4000, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10b5d6580, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10b5d5cc0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10b5d7480, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10b5d7980, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10b5d57c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10b5d5f40, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10b5d4c80, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10b5d4dc0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x10b5d5040, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10b5d6080, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x10b5d5180, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Today's Workout Load'
+                              Button, 0x10b5d5540, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: '뒤로'
+                              StaticText, 0x10b5d52c0, {{94.7, 71.3}, {212.3, 25.3}}, label: 'Today's Workout Load'
+                            Other, 0x10b5d5400, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10b5d4f00, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x10b5d4b40, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x10b5d48c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Image, 0x10b5d4a00, {{0.0, -60.0}, {402.0, 934.0}}
+                                    ScrollView, 0x10b5d7d40, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'activity-workout-load-detail-scroll'
+                                      Other, 0x10b5d6300, {{0.0, -1255.7}, {402.0, 2447.3}}
+                                        StaticText, 0x10b5d7ac0, {{16.0, -1239.7}, {271.7, 71.7}}, identifier: 'activity-workout-load-detail-title', label: '오늘 운동량'
+                                        StaticText, 0x10b5d5a40, {{32.0, -1136.0}, {240.3, 63.3}}, identifier: 'activity-workout-load-contributions-title', label: '운동별 기여'
+                                        StaticText, 0x10b5d6a80, {{32.0, -1068.7}, {224.3, 65.7}}, label: '부하 42점'
+                                        StaticText, 0x10b5d7200, {{32.0, -991.0}, {285.0, 116.7}}, label: '권장 범위 안에 있어요'
+                                        StaticText, 0x10b5d6d00, {{32.0, -862.3}, {338.0, 296.7}}, identifier: 'activity-workout-load-contribution-walk', label: '오전 9:00, 걷기, 부하 18점, 30분, 기록된 심박 구간, Apple Watch'
+                                          StaticText, 0x10a48ca00, {{32.0, -862.3}, {173.0, 51.3}}, label: '오전 9:00'
+                                          StaticText, 0x10a48dcc0, {{32.0, -807.0}, {92.0, 63.3}}, label: '걷기'
+                                          StaticText, 0x10a48ebc0, {{153.7, -807.0}, {216.3, 63.3}}, label: '부하 18점'
+                                          StaticText, 0x10a48e940, {{32.0, -739.7}, {91.7, 52.7}}, label: '30분'
+                                          StaticText, 0x10a48e440, {{32.0, -683.0}, {285.3, 52.7}}, label: '기록된 심박 구간'
+                                          StaticText, 0x10a48e1c0, {{32.0, -626.3}, {239.0, 52.7}}, label: 'Apple Watch'
+                                          ProgressIndicator, 0x10a48cb40, {{32.0, -569.7}, {338.0, 4.0}}, value: 43%
+                                            ProgressIndicator, 0x10a48e580, {{32.0, -579.7}, {338.0, 24.0}}, value: 43%
+                                        StaticText, 0x10a48f480, {{32.0, -540.7}, {338.0, 362.0}}, identifier: 'activity-workout-load-contribution-stairs', label: '오후 1:00, 천국의 계단, 부하 24점, 30분, 기록된 심박 구간, Apple Watch'
+                                          StaticText, 0x10a48d400, {{32.0, -540.7}, {165.7, 51.3}}, label: '오후 1:00'
+                                          StaticText, 0x10a48e300, {{32.0, -485.3}, {240.3, 63.3}}, label: '천국의 계단'
+                                          StaticText, 0x10a48f200, {{32.0, -420.0}, {216.3, 63.3}}, label: '부하 24점'
+                                          StaticText, 0x10a48d540, {{32.0, -352.7}, {91.7, 52.7}}, label: '30분'
+                                          StaticText, 0x10a48d040, {{32.0, -296.0}, {285.3, 52.7}}, label: '기록된 심박 구간'
+                                          StaticText, 0x10a48d7c0, {{32.0, -239.3}, {239.0, 52.7}}, label: 'Apple Watch'
+                                          ProgressIndicator, 0x10a48f840, {{32.0, -182.7}, {338.0, 4.0}}, value: 57%
+                                            ProgressIndicator, 0x10a48fc00, {{32.0, -192.7}, {338.0, 24.0}}, value: 57%
+                                        StaticText, 0x10a48de00, {{32.0, -166.7}, {332.7, 104.7}}, label: '운동 시간과 강도를 반영한 점수예요.'
+                                        StaticText, 0x10a48d680, {{32.0, -14.0}, {297.0, 63.3}}, identifier: 'activity-workout-load-evidence-title', label: '권장 범위 근거'
+                                        StaticText, 0x10a48ea80, {{32.0, 53.3}, {289.0, 69.3}}, label: '40.6–42.8'
+                                        StaticText, 0x10a48fd40, {{32.0, 126.7}, {161.7, 52.7}}, label: '부하 점수'
+                                        StaticText, 0x10a48ef80, {{32.0, 204.3}, {332.7, 280.0}}, identifier: 'activity-workout-load-baseline', label: '개인 운동 기준선, 47.2, 이전 28일 중 운동량을 확인한 날 12일'
+                                          StaticText, 0x10a48d900, {{32.0, 204.3}, {317.3, 58.7}}, label: '개인 운동 기준선'
+                                          StaticText, 0x10a48d2c0, {{32.0, 265.0}, {95.3, 58.7}}, label: '47.2'
+                                          StaticText, 0x10a48ee40, {{32.0, 327.7}, {332.7, 156.7}}, label: '이전 28일 중 운동량을 확인한 날 12일'
+                                        StaticText, 0x10a48e6c0, {{32.0, 509.3}, {222.3, 58.7}}, label: '훈련 준비도'
+                                        StaticText, 0x10a48f340, {{312.7, 509.3}, {57.3, 58.7}}, label: '72'
+                                        StaticText, 0x10a48f980, {{32.0, 593.0}, {317.3, 116.7}}, label: '준비도에 반영된 수면'
+                                        StaticText, 0x10a48f700, {{32.0, 711.7}, {217.7, 58.7}}, label: '7시간 12분'
+                                        StaticText, 0x10a48da40, {{32.0, 782.3}, {177.3, 52.7}}, label: '12월 18일'
+                                        StaticText, 0x10a48fac0, {{32.0, 847.0}, {332.7, 312.7}}, label: '이전 28일의 운동 강도 기록을 바탕으로 계산해요. 오늘 준비도에 따라 범위가 낮아질 수 있어요.'
+                                      Other, 0x10a48ed00, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x10a48f5c0, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x10a48db80, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x10a48f0c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x10a48c640, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x10a48e800, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x10768ee40, {{369.0, 116.0}, {30.0, 675.0}}, label: '수직 스크롤 막대, 4페이지', value: 77%
+                                        Other, 0x10768f0c0, {{396.0, 465.7}, {3.0, 221.0}}
+                                      Other, 0x10768d180, {{369.0, 116.0}, {30.0, 675.0}}, label: '수직 스크롤 막대, 4페이지', value: 77%
+                                        Other, 0x10768d2c0, {{396.0, 465.7}, {3.0, 221.0}}
+                            Toolbar, 0x10768f700, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: '도구 막대'
+                              Other, 0x10768fac0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10768f200, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10768ef80, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x10768f5c0, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x10768f980, {{0.0, 791.0}, {402.0, 83.0}}, label: '탭 막대'
+                        Other, 0x10768ebc0, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x10768fc00, {{21.0, 791.0}, {95.0, 54.0}}
+                          Other, 0x10768f840, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x10768f340, {{25.0, 795.0}, {95.0, 54.0}}, identifier: 'tab-today', label: 'Today'
+                              Image, 0x10fe50000, {{60.0, 798.3}, {25.3, 31.7}}, identifier: 'heart.text.clipboard.fill', label: '채워진 텍스트 클립보드에 있는 하트'
+                            Button, 0x10fe50140, {{110.7, 795.0}, {95.0, 54.0}}, identifier: 'tab-activity', label: 'Activity', Selected
+                              Image, 0x10fe50280, {{146.7, 799.7}, {23.3, 28.7}}, identifier: 'flame.fill', label: '불꽃'
+                            Button, 0x10fe503c0, {{196.3, 795.0}, {95.0, 54.0}}, identifier: 'tab-wellness', label: 'Wellness'
+                              Image, 0x10fe50500, {{229.7, 802.3}, {28.7, 25.3}}, identifier: 'leaf.fill', label: '나뭇잎'
+                            Button, 0x10fe50640, {{282.0, 795.0}, {95.0, 54.0}}, identifier: 'tab-life', label: 'Life'
+                              Image, 0x10fe50780, {{313.7, 801.3}, {32.0, 27.3}}, identifier: 'checklist', label: '체크 표시가 있는 체크리스트'
+                          Other, 0x10fe508c0, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x10fe50a00, {{110.7, 795.0}, {95.0, 54.0}}
+                            Other, 0x10fe50b40, {{110.7, 795.0}, {95.0, 54.0}}
+                              Other, 0x10fe50c80, {{110.7, 795.0}, {95.0, 54.0}}
+                              Other, 0x10fe50dc0, {{110.7, 795.0}, {95.0, 54.0}}
+                                Other, 0x10fe50f00, {{110.7, 795.0}, {95.0, 54.0}}
+                                  Other, 0x10fe51040, {{110.7, 795.0}, {95.0, 54.0}}
+                                    Other, 0x10fe51180, {{110.7, 795.0}, {95.0, 54.0}}
+                                  Other, 0x10fe512c0, {{110.7, 795.0}, {95.0, 54.0}}
+                                Other, 0x10fe51400, {{110.7, 795.0}, {95.0, 54.0}}
+                    Other, 0x10fe51540, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x10fe51680, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x10fe517c0, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x10fe51900, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x10fe51a40, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x10fe51b80, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x10fe51cc0, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x10fe51e00, {{0.0, 791.0}, {402.0, 83.0}}
+              Other, 0x10fe51f40, {{0.0, 62.0}, {402.0, 778.0}}
+              Other, 0x10fe52080, {{201.0, 451.0}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x10b5d5900, pid: 17964, label: 'DUNE'
+Query chain:
+ →Find: Target Application 'com.raftel.dailve'
+  Output: {
+    Application, 0x10fe521c0, pid: 17964, label: 'DUNE'
+  }
+)

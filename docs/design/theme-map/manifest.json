@@ -253,8 +253,8 @@
       "name": "오늘 운동량",
       "title": "Activity · A01 · A22 · A23",
       "file": "dune-today-workout-load.html",
-      "detail": "A01 누적값·권장 범위·두 상세 진입을 한 카드에 모은 A안. 범위 근거와 운동별 기여를 합성 기록 여섯 상태에서 탐색한다.",
-      "motif": "실선 누적 표식과 빗금 권장 띠",
+      "detail": "A01 큰 점수와 상태, 석양·능선, 권장 범위를 한 카드에 표시한다. 카드 전체를 눌러 통합 상세의 운동별 기여와 권장 범위 근거를 읽는다.",
+      "motif": "석양·능선, 실선 누적 표식과 빗금 권장 띠",
       "motion": "상태 전환과 Activity 안의 상세 탐색",
       "colors": [
         "#2C211E",
@@ -265,7 +265,7 @@
       "implementation": {
         "layout": "../layout-map/today-workout-load.md",
         "status": "implemented-targeted-verification",
-        "actual": "../phone-design-map/actual/workout-load-integrated-2026-12-18/index.html"
+        "actual": "../phone-design-map/actual/workout-load-visual-detail-2026-12-18/index.html"
       }
     },
     {

@@ -8,151 +8,191 @@ struct DailyWorkoutLoadCard: View {
     @Environment(\.appTheme) private var theme
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @ScaledMetric(relativeTo: .largeTitle) private var scoreSize: CGFloat = 44
 
     private var palette: ScoreHeroPalette { .init(theme: theme, colorScheme: colorScheme) }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: DS.Spacing.md) {
-            Label {
-                Text("Today's Workout Load")
-            } icon: {
-                Image(systemName: "waveform.path")
-                    .foregroundStyle(palette.heroAccent)
+        if snapshot != nil {
+            NavigationLink(value: ActivityDetailDestination.workoutLoadDetail) {
+                summaryCard
+                    .contentShape(Rectangle())
             }
-            .font(.headline)
-            .accessibilityAddTraits(.isHeader)
+            .buttonStyle(CardNavigationButtonStyle())
+            .accessibilityElement(children: .combine)
             .accessibilityIdentifier("activity-workout-load-card")
+            .accessibilityHint("View Details")
+        } else {
+            summaryCard
+                .accessibilityIdentifier("activity-workout-load-card")
+        }
+    }
 
-            if let range = snapshot?.range {
-                if dynamicTypeSize.isAccessibilitySize {
-                    stackedMetrics(range)
-                } else {
-                    ViewThatFits(in: .horizontal) {
-                        HStack(alignment: .bottom, spacing: DS.Spacing.md) {
-                            score
-                                .fixedSize(horizontal: true, vertical: false)
-                            Spacer(minLength: 0)
-                            rangeLabel(range, alignment: .trailing)
-                                .fixedSize(horizontal: true, vertical: false)
-                        }
-                        stackedMetrics(range)
-                    }
+    private var summaryCard: some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.md) {
+            HStack(spacing: DS.Spacing.sm) {
+                Label {
+                    Text("Today's Workout Load")
+                } icon: {
+                    Image(systemName: "waveform.path")
+                        .foregroundStyle(palette.heroAccent)
                 }
-            } else {
-                score
+                .font(.headline)
+                Spacer(minLength: DS.Spacing.sm)
                 if snapshot != nil {
-                    Text("Suggested range pending")
+                    Image(systemName: "chevron.right")
                         .font(.subheadline.weight(.semibold))
-                        .accessibilityIdentifier("activity-workout-load-range")
+                        .foregroundStyle(palette.muted)
+                        .accessibilityHidden(true)
                 }
             }
+
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.sm) {
+                    score
+                    scoreUnit
+                }
+                VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                    score
+                    scoreUnit
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
 
             Text(WorkoutLoadDisplay.summaryStatus(snapshot))
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(palette.heroHighlight)
+                .foregroundStyle(palette.heroAccent)
+                .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("activity-workout-load-status")
+
             if let range = snapshot?.range {
                 WorkoutLoadGauge(range: range, total: snapshot?.total.value, palette: palette)
+                    .padding(.top, DS.Spacing.sm)
+            } else if snapshot != nil {
+                Text("Suggested range pending")
+                    .font(.subheadline)
+                    .foregroundStyle(palette.muted)
+                    .accessibilityIdentifier("activity-workout-load-range")
             }
+
             if let snapshot, snapshot.total.value != nil,
                let coverage = WorkoutLoadDisplay.coverage(snapshot.visibility) {
                 Text(coverage)
                     .font(.footnote)
                     .foregroundStyle(palette.muted)
             }
-            if snapshot != nil {
-                separator
-                if dynamicTypeSize.isAccessibilitySize {
-                    stackedLinks
-                } else {
-                    ViewThatFits(in: .horizontal) {
-                        HStack(spacing: DS.Spacing.sm) {
-                            evidenceLink(compact: true)
-                            Rectangle()
-                                .fill(palette.border)
-                                .frame(width: 1, height: 24)
-                                .accessibilityHidden(true)
-                            contributionsLink(compact: true)
-                        }
-                        stackedLinks
-                    }
-                }
-            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(DS.Spacing.lg)
         .foregroundStyle(palette.ink)
-        .background {
-            RoundedRectangle(cornerRadius: DS.Radius.lg)
-                .fill(palette.surface)
-                .overlay {
-                    RoundedRectangle(cornerRadius: DS.Radius.lg)
-                        .strokeBorder(palette.border, lineWidth: 1)
-                }
-        }
+        .background { cardSurface }
     }
 
     private var score: some View {
-        VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
-            Text(verbatim: WorkoutLoadDisplay.points(snapshot?.total.value))
-                .font(DS.Typography.heroScore.monospacedDigit())
-                .foregroundStyle(palette.heroHighlight)
-                .accessibilityIdentifier("activity-workout-load-value")
-            if snapshot?.total.value != nil {
-                Text("Load points")
-                    .font(.caption)
-                    .foregroundStyle(palette.muted)
+        Text(verbatim: WorkoutLoadDisplay.points(snapshot?.total.value))
+            .font(.system(size: scoreSize, weight: .bold, design: .rounded).monospacedDigit())
+            .foregroundStyle(palette.heroHighlight)
+            .accessibilityIdentifier("activity-workout-load-value")
+    }
+
+    @ViewBuilder
+    private var scoreUnit: some View {
+        if snapshot?.total.value != nil {
+            Text("Load points")
+                .font(.subheadline)
+                .foregroundStyle(palette.muted)
+        }
+    }
+
+    @ViewBuilder
+    private var cardSurface: some View {
+        let shape = RoundedRectangle(cornerRadius: DS.Radius.lg)
+        if !palette.isDesert, let edition = ArtistThemeEdition.forTheme(theme) {
+            ArtistCardSurface(edition: edition, cornerRadius: DS.Radius.lg, isScoreSurface: true)
+        } else {
+            shape.fill(palette.surface)
+                .overlay {
+                    LinearGradient(
+                        colors: [.black.opacity(0.15), palette.heroAccent.opacity(0.13)],
+                        startPoint: .topLeading, endPoint: .bottomTrailing
+                    )
+                }
+                .overlay(alignment: .topTrailing) {
+                    if palette.isDesert && !dynamicTypeSize.isAccessibilitySize {
+                        GeometryReader { proxy in
+                            WorkoutLoadDesertArtwork(palette: palette)
+                                .frame(width: min(proxy.size.width * 0.60, 380),
+                                       height: min(proxy.size.height * 0.78, 185))
+                                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+                        }
+                    }
+                }
+                .clipShape(shape)
+                .overlay { shape.strokeBorder(palette.border, lineWidth: 1) }
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
+    }
+}
+
+/// Fixed desert silhouettes follow the approved sunset illustration without adding motion.
+private struct WorkoutLoadDesertArtwork: View {
+    let palette: ScoreHeroPalette
+
+    private static let ridges: [Path] = [
+        Path { path in
+            path.move(to: CGPoint(x: -8, y: 106))
+            path.addCurve(to: CGPoint(x: 135, y: 71), control1: CGPoint(x: 47, y: 103), control2: CGPoint(x: 91, y: 64))
+            path.addCurve(to: CGPoint(x: 250, y: 51), control1: CGPoint(x: 179, y: 78), control2: CGPoint(x: 204, y: 58))
+        },
+        Path { path in
+            path.move(to: CGPoint(x: -8, y: 98))
+            path.addCurve(to: CGPoint(x: 175, y: 80), control1: CGPoint(x: 83, y: 66), control2: CGPoint(x: 111, y: 102))
+            path.addCurve(to: CGPoint(x: 252, y: 78), control1: CGPoint(x: 239, y: 58), control2: CGPoint(x: 228, y: 68))
+        },
+        Path { path in
+            path.move(to: CGPoint(x: -8, y: 125))
+            path.addCurve(to: CGPoint(x: 170, y: 87), control1: CGPoint(x: 78, y: 128), control2: CGPoint(x: 121, y: 65))
+            path.addCurve(to: CGPoint(x: 254, y: 79), control1: CGPoint(x: 219, y: 109), control2: CGPoint(x: 221, y: 108))
+        },
+        Path { path in
+            path.move(to: CGPoint(x: -8, y: 118))
+            path.addCurve(to: CGPoint(x: 193, y: 103), control1: CGPoint(x: 47, y: 89), control2: CGPoint(x: 123, y: 137))
+            path.addCurve(to: CGPoint(x: 255, y: 99), control1: CGPoint(x: 263, y: 69), control2: CGPoint(x: 245, y: 96))
+        }
+    ]
+
+    var body: some View {
+        Canvas { context, size in
+            var drawing = context
+            drawing.scaleBy(x: size.width / 228, y: size.height / 145)
+            let sun = CGPoint(x: 150, y: 64)
+            drawing.fill(Path(ellipseIn: CGRect(x: 75, y: -11, width: 150, height: 150)),
+                         with: .radialGradient(Gradient(colors: [palette.heroAccent.opacity(0.66), .clear]),
+                                               center: sun, startRadius: 0, endRadius: 75))
+            drawing.fill(Path(ellipseIn: CGRect(x: 128, y: 42, width: 44, height: 44)),
+                         with: .color(palette.paleGold))
+            for (index, ridge) in Self.ridges.enumerated() {
+                var dune = ridge
+                dune.addLine(to: CGPoint(x: 255, y: 158))
+                dune.addLine(to: CGPoint(x: -8, y: 158))
+                dune.closeSubpath()
+                drawing.fill(dune, with: .color(palette.surface))
+                drawing.fill(dune, with: .color(palette.heroAccent.opacity(Double(4 - index) * 0.035)))
+                for line in 0..<9 {
+                    let offset = CGAffineTransform(translationX: -CGFloat(line) * 0.9, y: CGFloat(line) * 2.65)
+                    let opacity = line == 0 ? 0.84 : 0.38 - Double(line) * 0.029
+                    drawing.stroke(ridge.applying(offset), with: .color(palette.heroAccent.opacity(opacity)),
+                                   lineWidth: line == 0 ? 1.2 : 0.68)
+                }
             }
         }
-    }
-
-    private func rangeLabel(_ range: ClosedRange<Double>, alignment: HorizontalAlignment) -> some View {
-        VStack(alignment: alignment, spacing: DS.Spacing.xxs) {
-            Text("Suggested range")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(palette.muted)
-            Text(verbatim: WorkoutLoadDisplay.range(range))
-                .font(.title3.weight(.semibold).monospacedDigit())
-                .accessibilityIdentifier("activity-workout-load-range")
-        }
-    }
-
-    private func stackedMetrics(_ range: ClosedRange<Double>) -> some View {
-        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-            score
-            rangeLabel(range, alignment: .leading)
-        }
-    }
-
-    private var stackedLinks: some View {
-        VStack(spacing: 0) {
-            evidenceLink(compact: false)
-            separator
-            contributionsLink(compact: false)
-        }
-    }
-
-    private var separator: some View {
-        Rectangle()
-            .fill(palette.border)
-            .frame(height: 1)
-            .accessibilityHidden(true)
-    }
-
-    private func evidenceLink(compact: Bool) -> some View {
-        WorkoutLoadLink(
-            "Suggested Range", destination: .workoutLoadEvidence,
-            identifier: "activity-workout-load-evidence-link",
-            compact: compact, chevronColor: palette.muted
-        )
-    }
-
-    private func contributionsLink(compact: Bool) -> some View {
-        WorkoutLoadLink(
-            "Workout Contributions", destination: .workoutLoadContributions,
-            identifier: "activity-workout-load-contributions-link",
-            compact: compact, chevronColor: palette.muted
-        )
+        .mask(LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.46)],
+                             startPoint: .leading, endPoint: .trailing))
+        .mask(LinearGradient(stops: [.init(color: .black, location: 0.56), .init(color: .clear, location: 1)],
+                             startPoint: .top, endPoint: .bottom))
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }
 
@@ -209,71 +249,134 @@ private struct WorkoutLoadGauge: View {
                 }
             }
             .frame(height: 24)
-            HStack {
+            .accessibilityHidden(true)
+            WorkoutLoadGaugeLabels(fraction: (range.lowerBound + range.upperBound) / (2 * maximum)) {
                 Text(verbatim: 0.formattedWithSeparator)
-                Spacer()
+                    .font(.caption2.monospacedDigit())
+                    .foregroundStyle(palette.muted)
+                    .accessibilityHidden(true)
+                Text("Suggested \(WorkoutLoadDisplay.range(range))")
+                    .font(.caption.weight(.semibold).monospacedDigit())
+                    .accessibilityIdentifier("activity-workout-load-range")
                 Text(verbatim: maximum.formattedWithSeparator())
+                    .font(.caption2.monospacedDigit())
+                    .foregroundStyle(palette.muted)
+                    .accessibilityHidden(true)
             }
-            .font(.caption2.monospacedDigit())
-            .foregroundStyle(palette.muted)
         }
-        .accessibilityHidden(true)
+    }
+}
+
+/// Place the range under its band, clamped between endpoints. Narrow widths get a second row.
+private struct WorkoutLoadGaugeLabels: Layout {
+    let fraction: Double
+    private let spacing: CGFloat = DS.Spacing.sm
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let sizes = subviews.map { $0.sizeThatFits(.unspecified) }
+        let ideal = sizes.reduce(0) { $0 + $1.width } + spacing * 2
+        let width = proposal.width ?? ideal
+        if width >= ideal {
+            return CGSize(width: width, height: sizes.map(\.height).max() ?? 0)
+        }
+        let rangeHeight = subviews[1].sizeThatFits(.init(width: width, height: nil)).height
+        return CGSize(width: width, height: max(sizes[0].height, sizes[2].height) + spacing + rangeHeight)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let sizes = subviews.map { $0.sizeThatFits(.unspecified) }
+        let ideal = sizes.reduce(0) { $0 + $1.width } + spacing * 2
+        subviews[0].place(at: CGPoint(x: bounds.minX, y: bounds.minY), anchor: .topLeading, proposal: .unspecified)
+        subviews[2].place(at: CGPoint(x: bounds.maxX, y: bounds.minY), anchor: .topTrailing, proposal: .unspecified)
+        if bounds.width >= ideal {
+            let halfWidth = sizes[1].width / 2
+            let minCenter = bounds.minX + sizes[0].width + spacing + halfWidth
+            let maxCenter = bounds.maxX - sizes[2].width - spacing - halfWidth
+            let center = min(maxCenter, max(minCenter, bounds.minX + bounds.width * fraction))
+            subviews[1].place(at: CGPoint(x: center, y: bounds.minY), anchor: .top, proposal: .unspecified)
+        } else {
+            let y = bounds.minY + max(sizes[0].height, sizes[2].height) + spacing
+            subviews[1].place(at: CGPoint(x: bounds.minX, y: y), anchor: .topLeading,
+                              proposal: .init(width: bounds.width, height: nil))
+        }
+    }
+}
+
+struct DailyWorkoutLoadDetailView: View {
+    let snapshot: DailyWorkoutLoadService.Snapshot?
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: DS.Spacing.lg) {
+                Text("Today's Workout Load")
+                    .font(.largeTitle.bold())
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("activity-workout-load-detail-title")
+                if let snapshot {
+                    DailyWorkoutLoadContributionsView(snapshot: snapshot)
+                    DailyWorkoutLoadEvidenceView(snapshot: snapshot)
+                } else {
+                    Text("Loading workout records…")
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .padding()
+            .frame(maxWidth: 700, alignment: .leading)
+            .frame(maxWidth: .infinity, alignment: .center)
+        }
+        .accessibilityIdentifier("activity-workout-load-detail-scroll")
+        .background { DetailWaveBackground() }
+        .englishNavigationTitle("Today's Workout Load")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 
 struct DailyWorkoutLoadEvidenceView: View {
-    let snapshot: DailyWorkoutLoadService.Snapshot?
+    let snapshot: DailyWorkoutLoadService.Snapshot
 
     var body: some View {
-        WorkoutLoadDetail(
-            title: "Suggested Range", navigationTitle: "Suggested Range", identifier: "activity-workout-load-evidence-title"
-        ) {
-            if let snapshot {
-                StandardCard {
-                    VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                        if let range = snapshot.range {
-                            Text(verbatim: WorkoutLoadDisplay.range(range))
-                                .font(DS.Typography.cardScore.monospacedDigit())
-                            Text("Load points")
-                                .foregroundStyle(.secondary)
-                            if let coverage = WorkoutLoadDisplay.coverage(snapshot.visibility) {
-                                Text(coverage)
-                                    .font(.footnote)
-                                    .foregroundStyle(.secondary)
-                            }
-                        } else {
-                            Text(rangeStatus(snapshot))
-                                .font(.headline)
-                        }
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                StandardCard {
-                    VStack(alignment: .leading, spacing: DS.Spacing.md) {
-                        baseline(snapshot)
-                        Divider()
-                        if let recovery = snapshot.recovery {
-                            line("Training Readiness", value: recovery.score.formattedWithSeparator)
-                            Divider()
-                            line("Sleep used for readiness", value: WorkoutLoadDisplay.duration(recovery.sleepMinutes * 60))
-                            Text(recovery.sleepDate, format: .dateTime.month(.abbreviated).day())
+        StandardCard {
+            VStack(alignment: .leading, spacing: DS.Spacing.md) {
+                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                    Text("Suggested Range")
+                        .font(.headline)
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityIdentifier("activity-workout-load-evidence-title")
+                    if let range = snapshot.range {
+                        Text(verbatim: WorkoutLoadDisplay.range(range))
+                            .font(DS.Typography.cardScore.monospacedDigit())
+                        Text("Load points")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                        if let coverage = WorkoutLoadDisplay.coverage(snapshot.visibility) {
+                            Text(coverage)
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
-                        } else {
-                            Text("The range uses today's measured readiness and sleep.")
-                                .foregroundStyle(.secondary)
                         }
+                    } else {
+                        Text(rangeStatus(snapshot))
+                            .font(.subheadline.weight(.semibold))
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                Divider()
+                baseline(snapshot)
+                if let recovery = snapshot.recovery {
+                    Divider()
+                    line("Training Readiness", value: recovery.score.formattedWithSeparator)
+                    Divider()
+                    line("Sleep used for readiness", value: WorkoutLoadDisplay.duration(recovery.sleepMinutes * 60))
+                    Text(recovery.sleepDate, format: .dateTime.month(.abbreviated).day())
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                } else {
+                    Text("The range uses today's measured readiness and sleep.")
+                        .foregroundStyle(.secondary)
                 }
                 Text("The range uses the previous 28 days of workouts with intensity data. Today's readiness can lower the range.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
-                WorkoutLoadLink(
-                    "Workout Contributions", destination: .workoutLoadContributions,
-                    identifier: "activity-workout-load-evidence-contributions-link"
-                )
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 
@@ -326,33 +429,53 @@ struct DailyWorkoutLoadEvidenceView: View {
 }
 
 struct DailyWorkoutLoadContributionsView: View {
-    let snapshot: DailyWorkoutLoadService.Snapshot?
+    let snapshot: DailyWorkoutLoadService.Snapshot
 
     var body: some View {
-        WorkoutLoadDetail(
-            title: "Workout Contributions", navigationTitle: "Workout Contributions",
-            identifier: "activity-workout-load-contributions-title"
-        ) {
-            if let snapshot {
-                Text(WorkoutLoadDisplay.status(snapshot))
-                    .font(.subheadline)
+        StandardCard {
+            VStack(alignment: .leading, spacing: DS.Spacing.md) {
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .firstTextBaseline) {
+                        title.fixedSize(horizontal: true, vertical: false)
+                        Spacer(minLength: DS.Spacing.sm)
+                        total.fixedSize(horizontal: true, vertical: false)
+                    }
+                    VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                        title
+                        total
+                    }
+                }
+                Text(WorkoutLoadDisplay.summaryStatus(snapshot))
+                    .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.secondary)
                 if !snapshot.contributions.isEmpty {
-                    StandardCard {
-                        VStack(spacing: DS.Spacing.md) {
-                            ForEach(snapshot.contributions) { contribution in
-                                if contribution.id != snapshot.contributions.first?.id {
-                                    Divider()
-                                }
-                                row(contribution, total: snapshot.total.value)
-                            }
+                    ForEach(snapshot.contributions) { contribution in
+                        if contribution.id != snapshot.contributions.first?.id {
+                            Divider()
                         }
+                        row(contribution, total: snapshot.total.value)
                     }
                     Text("Load points combine workout time and intensity.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    private var title: some View {
+        Text("Workout Contributions")
+            .font(.headline)
+            .accessibilityAddTraits(.isHeader)
+            .accessibilityIdentifier("activity-workout-load-contributions-title")
+    }
+
+    @ViewBuilder
+    private var total: some View {
+        if let total = snapshot.total.value {
+            Text("\(WorkoutLoadDisplay.points(total)) load points")
+                .font(.title3.weight(.semibold).monospacedDigit())
         }
     }
 
@@ -406,77 +529,6 @@ struct DailyWorkoutLoadContributionsView: View {
             }
         }
         .monospacedDigit()
-    }
-}
-
-private struct WorkoutLoadDetail<Content: View>: View {
-    let title: LocalizedStringKey
-    let navigationTitle: String
-    let identifier: String
-    @ViewBuilder let content: () -> Content
-
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: DS.Spacing.lg) {
-                Text(title)
-                    .font(.largeTitle.bold())
-                    .accessibilityAddTraits(.isHeader)
-                    .accessibilityIdentifier(identifier)
-                content()
-            }
-            .padding()
-            .frame(maxWidth: 700, alignment: .leading)
-            .frame(maxWidth: .infinity, alignment: .center)
-        }
-        .background { DetailWaveBackground() }
-        .englishNavigationTitle(navigationTitle)
-        .navigationBarTitleDisplayMode(.inline)
-    }
-}
-
-private struct WorkoutLoadLink: View {
-    let title: LocalizedStringKey
-    let destination: ActivityDetailDestination
-    let identifier: String
-    let compact: Bool
-    let chevronColor: Color
-
-    init(
-        _ title: LocalizedStringKey,
-        destination: ActivityDetailDestination,
-        identifier: String,
-        compact: Bool = false,
-        chevronColor: Color = .secondary
-    ) {
-        self.title = title
-        self.destination = destination
-        self.identifier = identifier
-        self.compact = compact
-        self.chevronColor = chevronColor
-    }
-
-    var body: some View {
-        NavigationLink(value: destination) {
-            if compact {
-                HStack(spacing: DS.Spacing.xs) {
-                    Text(title)
-                        .font(.subheadline.weight(.semibold))
-                    Image(systemName: "chevron.right")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(chevronColor)
-                        .accessibilityHidden(true)
-                }
-                .fixedSize(horizontal: true, vertical: false)
-                .frame(maxWidth: .infinity, minHeight: 44)
-                .contentShape(Rectangle())
-            } else {
-                CardNavigationHeader(chevronColor: chevronColor) {
-                    Text(title).font(.subheadline.weight(.semibold))
-                }
-            }
-        }
-        .buttonStyle(CardNavigationButtonStyle())
-        .accessibilityIdentifier(identifier)
     }
 }
 

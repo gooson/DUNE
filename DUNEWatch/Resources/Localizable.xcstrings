@@ -97,7 +97,73 @@
       }
     },
     "%@ Goals Reached" : {
-
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Goals Reached"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目標%@件達成"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "목표 %@개 달성"
+          }
+        }
+      }
+    },
+    "%@ in %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ in %@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@の区間、%@でした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 구간, %@ 걸렸어요."
+          }
+        }
+      }
+    },
+    "%@ in %@. Pace %@ per kilometer." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ in %@. Pace %@ per kilometer."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@の区間、%@でした。ペースは1キロあたり%@です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 구간, %@ 걸렸어요. 1킬로미터당 %@ 페이스예요."
+          }
+        }
+      }
     },
     "%@ kg × %@" : {
       "extractionState" : "manual",
@@ -7669,29 +7735,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "속도를 높이세요. 목표 페이스보다 느립니다."
-          }
-        }
-      }
-    },
-    "Split %lld meters. Time %lld minutes %lld seconds. Pace %lld minutes %lld seconds per kilometer." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Split %lld meters. Time %lld minutes %lld seconds. Pace %lld minutes %lld seconds per kilometer."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lldメートルの区間。タイムは%lld分%lld秒。ペースは1キロあたり%lld分%lld秒です。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld미터 구간. 시간 %lld분 %lld초. 페이스는 킬로미터당 %lld분 %lld초입니다."
           }
         }
       }

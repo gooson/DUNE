@@ -1,3 +1,4 @@
+import AVFoundation
 import Foundation
 import Testing
 @testable import DUNEWatch
@@ -12,8 +13,8 @@ struct RunningVoiceFeedbackTests {
         #expect(feedback.message(for: .paused) == "Run paused.")
         #expect(feedback.message(for: .resumed) == "Run resumed.")
         #expect(feedback.message(for: .ended) == "Run finished.")
-        #expect(feedback.message(for: .split(distanceMeters: 3_000, durationSeconds: 300, paceSecondsPerKm: 305)) ==
-            "Split 3,000 meters. Time 5 minutes 0 seconds. Pace 5 minutes 5 seconds per kilometer.")
+        #expect(feedback.message(for: .split(distanceMeters: 3_000, durationSeconds: 915, paceSecondsPerKm: 305)) ==
+            "3 kilometers in 15 minutes, 15 seconds. Pace 5 minutes, 5 seconds per kilometer.")
     }
 
     @Test("Spoken text follows the voice language",
@@ -46,7 +47,7 @@ struct RunningVoiceFeedbackTests {
         #expect(speaker.messages.count == 1)
         speaker.finish()
         #expect(speaker.messages.count == 2)
-        #expect(speaker.messages[1].contains("Split 2,000 meters"))
+        #expect(speaker.messages[1].contains("2 kilometers"))
     }
 
     @Test("A session event interrupts a pending distance cue")
@@ -146,9 +147,69 @@ struct RunningVoiceFeedbackTests {
     func newCueText() {
         let (feedback, _) = makeFeedback()
         #expect(feedback.message(for: .split(distanceMeters: 500, durationSeconds: 150, paceSecondsPerKm: 300)) ==
-            "Split 500 meters. Time 2 minutes 30 seconds. Pace 5 minutes 0 seconds per kilometer.")
+            "500 meters in 2 minutes, 30 seconds. Pace 5 minutes per kilometer.")
         #expect(feedback.message(for: .tooFast) == "Slow down. You are faster than your target pace.")
         #expect(feedback.message(for: .tooSlow) == "Speed up. You are slower than your target pace.")
+    }
+
+    @Test("Kilometer cues speak the split once and omit zero seconds",
+          arguments: [
+              ("en-US", "1 kilometer in 5 minutes.", "1 kilometer in 5 minutes, 12 seconds."),
+              ("ko-KR", "1킬로미터 구간, 5분 걸렸어요.", "1킬로미터 구간, 5분 12초 걸렸어요."),
+              ("ja-JP", "1キロメートルの区間、5分でした。", "1キロメートルの区間、5分 12秒でした。")
+          ])
+    func localizedKilometer(language: String, wholeMinute: String, withSeconds: String) {
+        let (feedback, _) = makeFeedback(locale: Locale(identifier: language))
+        #expect(feedback.message(for: .split(distanceMeters: 1_000, durationSeconds: 300, paceSecondsPerKm: 300)) == wholeMinute)
+        #expect(feedback.message(for: .split(distanceMeters: 1_000, durationSeconds: 312, paceSecondsPerKm: 312)) == withSeconds)
+    }
+
+    @Test("Korean half- and two-kilometer cues retain the distinct pace")
+    func localizedOtherIntervals() {
+        let (feedback, _) = makeFeedback(locale: Locale(identifier: "ko-KR"))
+        #expect(feedback.message(for: .split(distanceMeters: 500, durationSeconds: 150, paceSecondsPerKm: 300)) ==
+            "500미터 구간, 2분 30초 걸렸어요. 1킬로미터당 5분 페이스예요.")
+        #expect(feedback.message(for: .split(distanceMeters: 2_000, durationSeconds: 600, paceSecondsPerKm: 300)) ==
+            "2킬로미터 구간, 10분 걸렸어요. 1킬로미터당 5분 페이스예요.")
+    }
+
+    @Test("Spoken duration handles rounding and hours naturally")
+    func localizedDurationBoundaries() {
+        let (feedback, _) = makeFeedback(locale: Locale(identifier: "ko-KR"))
+        #expect(feedback.message(for: .split(distanceMeters: 1_000, durationSeconds: 59.9, paceSecondsPerKm: 59.9)) ==
+            "1킬로미터 구간, 1분 걸렸어요.")
+        #expect(feedback.message(for: .split(distanceMeters: 2_000, durationSeconds: 3_600, paceSecondsPerKm: 1_800)) ==
+            "2킬로미터 구간, 1시간 걸렸어요. 1킬로미터당 30분 페이스예요.")
+    }
+
+    @Test("The best available voice matches the cue language", arguments: ["en-US", "ko-KR", "ja-JP"])
+    func preferredVoice(language: String) {
+        let defaultVoice = AVSpeechSynthesisVoice(language: language)
+        let availableVoices = AVSpeechSynthesisVoice.speechVoices().filter {
+            $0.language == language
+                && !$0.voiceTraits.contains(.isNoveltyVoice)
+                && !$0.voiceTraits.contains(.isPersonalVoice)
+        }
+        let highestQuality = availableVoices.map(\.quality.rawValue).max() ?? 0
+        let selected = AVRunningVoiceSpeaker.preferredVoice(language: language)
+
+        if defaultVoice == nil, availableVoices.isEmpty {
+            #expect(selected?.identifier == AVSpeechSynthesisVoice(language: "en-US")?.identifier)
+            return
+        }
+        #expect((selected?.quality.rawValue ?? 0) == max(highestQuality, defaultVoice?.quality.rawValue ?? 0))
+        if let selected {
+            #expect(selected.language == language)
+        }
+        if let defaultVoice, defaultVoice.quality.rawValue >= highestQuality {
+            #expect(selected?.identifier == defaultVoice.identifier)
+        }
+    }
+
+    @Test("Unavailable languages use the explicit English fallback when available")
+    func unavailableVoiceLanguage() {
+        let selected = AVRunningVoiceSpeaker.preferredVoice(language: "zz-ZZ")
+        #expect(selected?.identifier == AVSpeechSynthesisVoice(language: "en-US")?.identifier)
     }
 
     @Test("A kilometer uses the distance speaker while workout events stay local")
@@ -160,7 +221,7 @@ struct RunningVoiceFeedbackTests {
         #expect(speaker.distanceMessages.isEmpty)
         feedback.processProgress(distanceMeters: 1_010, activeElapsed: 303)
         #expect(speaker.distanceMessages == [
-            "Split 1,000 meters. Time 5 minutes 0 seconds. Pace 5 minutes 0 seconds per kilometer."
+            "1 kilometer in 5 minutes."
         ])
     }
 
@@ -169,7 +230,7 @@ struct RunningVoiceFeedbackTests {
     func phoneCueEligibility(age: TimeInterval, volume: Float, shouldPlay: Bool) throws {
         let sentAt = Date(timeIntervalSince1970: 1_000)
         let cue = WatchRunningVoiceCue(
-            id: UUID(), text: "Split 1,000 meters.", language: "en-US", volume: volume, sentAt: sentAt
+            id: UUID(), text: "1 kilometer in 5 minutes.", language: "en-US", volume: volume, sentAt: sentAt
         )
         let received = try JSONDecoder().decode(WatchRunningVoiceCue.self, from: JSONEncoder().encode(cue))
         #expect(received.id == cue.id)
@@ -208,7 +269,7 @@ struct RunningVoiceFeedbackTests {
         speaker.finish()
         feedback.processProgress(distanceMeters: 1_000, activeElapsed: 300)
         #expect(speaker.messages.last ==
-            "Split 1,000 meters. Time 5 minutes 0 seconds. Pace 5 minutes 0 seconds per kilometer.")
+            "1 kilometer in 5 minutes.")
     }
 
     private func makeFeedback(locale: Locale = Locale(identifier: "en")) -> (RunningVoiceFeedback, MockRunningVoiceSpeaker) {

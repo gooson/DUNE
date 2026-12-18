@@ -1,0 +1,519 @@
+{
+  "record_type": "Synthetic DUNE workouts, worktree-owned native simulator captures",
+  "runtime": "iOS/iPadOS 27.3",
+  "captures": [
+    {
+      "screen_id": "A01",
+      "state": "오늘 운동량 · 단일 상세 카드",
+      "profile": "iphone",
+      "device": "iPhone 18 Pro",
+      "device_id": "0440478E-CB72-475D-92EE-A0CFE777935F",
+      "test": "DailyWorkoutLoadUITests/testReadySummaryEvidenceAndContributions()",
+      "source": "Test-DUNEUITests-2026.12.18_22-31-04-+0900.xcresult",
+      "revision": "d23ae2f453e3744da80d6a7858470f4b9c649f12",
+      "captured_at": "2026-12-18T22:31:47.034000+09:00",
+      "artifact": "iphone/summary.png",
+      "pixel_size": [
+        1206,
+        2622
+      ],
+      "sha256": "b60bfc18a486f349f3ecc13726df299b6cf794eb9578ca43b36629ba6868b2a7",
+      "accessibility": "iphone/summary.txt",
+      "proof": "iphone/workout-load-visual-iphone-ready.log.result.json"
+    },
+    {
+      "screen_id": "A01",
+      "state": "권장 상한 초과",
+      "profile": "iphone",
+      "device": "iPhone 18 Pro",
+      "device_id": "0440478E-CB72-475D-92EE-A0CFE777935F",
+      "test": "DailyWorkoutLoadUITests/testAboveSuggestedRangeShowsUpperLimitDifference()",
+      "source": "Test-DUNEUITests-2026.12.18_22-10-05-+0900.xcresult",
+      "revision": "16c32800e8babad8270e0abe127c0b4e113a7a5f",
+      "captured_at": "2026-12-18T22:13:43.351000+09:00",
+      "artifact": "iphone/above.png",
+      "pixel_size": [
+        1206,
+        2622
+      ],
+      "sha256": "2def1e5e7067f416f3e15b92c0c0a459bf340b6dbc5d61134a40bce28ef857e0",
+      "accessibility": "iphone/above.txt",
+      "proof": "iphone/workout-load-visual-iphone.log.result.json"
+    },
+    {
+      "screen_id": "A01",
+      "state": "권장 하한 미달",
+      "profile": "iphone",
+      "device": "iPhone 18 Pro",
+      "device_id": "0440478E-CB72-475D-92EE-A0CFE777935F",
+      "test": "DailyWorkoutLoadUITests/testBelowSuggestedRangeShowsLowerLimitDifference()",
+      "source": "Test-DUNEUITests-2026.12.18_22-10-05-+0900.xcresult",
+      "revision": "16c32800e8babad8270e0abe127c0b4e113a7a5f",
+      "captured_at": "2026-12-18T22:14:01.659000+09:00",
+      "artifact": "iphone/below.png",
+      "pixel_size": [
+        1206,
+        2622
+      ],
+      "sha256": "8887d95846cfa305957b8bd1db61a315f6107846bd463f17c8be5873636b761b",
+      "accessibility": "iphone/below.txt",
+      "proof": "iphone/workout-load-visual-iphone.log.result.json"
+    },
+    {
+      "screen_id": "A01",
+      "state": "한국어 다크 · 상한 초과",
+      "profile": "iphone",
+      "device": "iPhone 18 Pro",
+      "device_id": "0440478E-CB72-475D-92EE-A0CFE777935F",
+      "test": "DailyWorkoutLoadUITests/testAboveSuggestedRangeKoreanDark()",
+      "source": "Test-DUNEUITests-2026.12.18_22-10-05-+0900.xcresult",
+      "revision": "16c32800e8babad8270e0abe127c0b4e113a7a5f",
+      "captured_at": "2026-12-18T22:13:20.481000+09:00",
+      "artifact": "iphone/korean-dark.png",
+      "pixel_size": [
+        1206,
+        2622
+      ],
+      "sha256": "64f5c601bb5b9523cb1935a10379c0014340ebd527df9f8487a9a27d71692486",
+      "accessibility": "iphone/korean-dark.txt",
+      "proof": "iphone/workout-load-visual-iphone.log.result.json"
+    },
+    {
+      "screen_id": "A01",
+      "state": "운동 기록 조회 실패",
+      "profile": "iphone",
+      "device": "iPhone 18 Pro",
+      "device_id": "0440478E-CB72-475D-92EE-A0CFE777935F",
+      "test": "DailyWorkoutLoadUITests/testFailedQueryDoesNotClaimObservedZero()",
+      "source": "Test-DUNEUITests-2026.12.18_22-10-05-+0900.xcresult",
+      "revision": "16c32800e8babad8270e0abe127c0b4e113a7a5f",
+      "captured_at": "2026-12-18T22:14:19.921000+09:00",
+      "artifact": "iphone/query-error.png",
+      "pixel_size": [
+        1206,
+        2622
+      ],
+      "sha256": "7dc29d599f6e300f8f19b1df972a44afba638ee8b2dd0f79147afa376968f561",
+      "accessibility": "iphone/query-error.txt",
+      "proof": "iphone/workout-load-visual-iphone.log.result.json"
+    },
+    {
+      "screen_id": "A01",
+      "state": "운동 0건 확인",
+      "profile": "iphone",
+      "device": "iPhone 18 Pro",
+      "device_id": "0440478E-CB72-475D-92EE-A0CFE777935F",
+      "test": "DailyWorkoutLoadUITests/testObservedEmptyShowsZero()",
+      "source": "Test-DUNEUITests-2026.12.18_22-10-05-+0900.xcresult",
+      "revision": "16c32800e8babad8270e0abe127c0b4e113a7a5f",
+      "captured_at": "2026-12-18T22:15:35.393000+09:00",
+      "artifact": "iphone/zero.png",
+      "pixel_size": [
+        1206,
+        2622
+      ],
+      "sha256": "380adac07c8c9207ad960acbdddb6c9ab40f76433fbcf8d9d993aeea55623c2d",
+      "accessibility": "iphone/zero.txt",
+      "proof": "iphone/workout-load-visual-iphone.log.result.json"
+    },
+    {
+      "screen_id": "A01",
+      "state": "부분 합계",
+      "profile": "iphone",
+      "device": "iPhone 18 Pro",
+      "device_id": "0440478E-CB72-475D-92EE-A0CFE777935F",
+      "test": "DailyWorkoutLoadUITests/testPartialCoverageKeepsKnownWorkout()",
+      "source": "Test-DUNEUITests-2026.12.18_22-10-05-+0900.xcresult",
+      "revision": "16c32800e8babad8270e0abe127c0b4e113a7a5f",
+      "captured_at": "2026-12-18T22:15:53.586000+09:00",
+      "artifact": "iphone/partial.png",
+      "pixel_size": [
+        1206,
+        2622
+      ],
+      "sha256": "a72f23f7aab65f943d6d59233cffe9260e946d93f6fd34ab0dfe55e1df8f9579",
+      "accessibility": "iphone/partial.txt",
+      "proof": "iphone/workout-load-visual-iphone.log.result.json"
+    },
+    {
+      "screen_id": "A01",
+      "state": "권장 범위 산출 대기",
+      "profile": "iphone",
+      "device": "iPhone 18 Pro",
+      "device_id": "0440478E-CB72-475D-92EE-A0CFE777935F",
+      "test": "DailyWorkoutLoadUITests/testShortHistoryExplainsMissingBaseline()",
+      "source": "Test-DUNEUITests-2026.12.18_22-10-05-+0900.xcresult",
+      "revision": "16c32800e8babad8270e0abe127c0b4e113a7a5f",
+      "captured_at": "2026-12-18T22:16:41.698000+09:00",
+      "artifact": "iphone/waiting.png",
+      "pixel_size": [
+        1206,
+        2622
+      ],
+      "sha256": "8e83296c67a1b0132567c034a7f8cf94703c99e08961d1cc51ade06b830a386e",
+      "accessibility": "iphone/waiting.txt",
+      "proof": "iphone/workout-load-visual-iphone.log.result.json"
+    },
+    {
+      "screen_id": "A01",
+      "state": "운동 강도 누락",
+      "profile": "iphone",
+      "device": "iPhone 18 Pro",
+      "device_id": "0440478E-CB72-475D-92EE-A0CFE777935F",
+      "test": "DailyWorkoutLoadUITests/testMissingHeartRateDisclosesUnavailableContributions()",
+      "source": "Test-DUNEUITests-2026.12.18_22-10-05-+0900.xcresult",
+      "revision": "16c32800e8babad8270e0abe127c0b4e113a7a5f",
+      "captured_at": "2026-12-18T22:15:16.923000+09:00",
+      "artifact": "iphone/missing-intensity.png",
+      "pixel_size": [
+        1206,
+        2622
+      ],
+      "sha256": "68c56c9c4dbbdc8d9d1df8ca39e810caaab6bad228d43a4a6b1a4a3a7074197d",
+      "accessibility": "iphone/missing-intensity.txt",
+      "proof": "iphone/workout-load-visual-iphone.log.result.json"
+    },
+    {
+      "screen_id": "A01",
+      "state": "한국어 최대 글씨 · 운동량",
+      "profile": "iphone",
+      "device": "iPhone 18 Pro",
+      "device_id": "0440478E-CB72-475D-92EE-A0CFE777935F",
+      "test": "DailyWorkoutLoadUITests/testMaximumAccessibilityKeepsBothSectionsReachable()",
+      "source": "Test-DUNEUITests-2026.12.18_22-18-44-+0900.xcresult",
+      "revision": "d86d898f7d947c17e7dc8dc3decc365581c6d368",
+      "captured_at": "2026-12-18T22:19:30.353000+09:00",
+      "artifact": "iphone/large-text-summary.png",
+      "pixel_size": [
+        1206,
+        2622
+      ],
+      "sha256": "84e622901fe79e018f2235041bdb619013c5cffd7b0d893bcc8387ba2a4d7da4",
+      "accessibility": "iphone/large-text-summary.txt",
+      "proof": "iphone/workout-load-visual-iphone-max.log.result.json"
+    },
+    {
+      "screen_id": "A22",
+      "state": "통합 상세 · 권장 범위 근거",
+      "profile": "iphone",
+      "device": "iPhone 18 Pro",
+      "device_id": "0440478E-CB72-475D-92EE-A0CFE777935F",
+      "test": "DailyWorkoutLoadUITests/testReadySummaryEvidenceAndContributions()",
+      "source": "Test-DUNEUITests-2026.12.18_22-31-04-+0900.xcresult",
+      "revision": "d23ae2f453e3744da80d6a7858470f4b9c649f12",
+      "captured_at": "2026-12-18T22:32:02.015000+09:00",
+      "artifact": "iphone/evidence.png",
+      "pixel_size": [
+        1206,
+        2622
+      ],
+      "sha256": "6d0b02b699d7c0ac52db110f64ea97e94b2394e223c94cb63af23903bcde76cc",
+      "accessibility": "iphone/evidence.txt",
+      "proof": "iphone/workout-load-visual-iphone-ready.log.result.json"
+    },
+    {
+      "screen_id": "A22",
+      "state": "권장 범위 근거 · 최대 글씨",
+      "profile": "iphone",
+      "device": "iPhone 18 Pro",
+      "device_id": "0440478E-CB72-475D-92EE-A0CFE777935F",
+      "test": "DailyWorkoutLoadUITests/testMaximumAccessibilityKeepsBothSectionsReachable()",
+      "source": "Test-DUNEUITests-2026.12.18_22-18-44-+0900.xcresult",
+      "revision": "d86d898f7d947c17e7dc8dc3decc365581c6d368",
+      "captured_at": "2026-12-18T22:19:47.477000+09:00",
+      "artifact": "iphone/evidence-large-text.png",
+      "pixel_size": [
+        1206,
+        2622
+      ],
+      "sha256": "3cdd6de432561cb03db3ff75c39818cceacaefa2f28c7c6d3bbeb30f364d7b86",
+      "accessibility": "iphone/evidence-large-text.txt",
+      "proof": "iphone/workout-load-visual-iphone-max.log.result.json"
+    },
+    {
+      "screen_id": "A22",
+      "state": "권장 범위 근거 · 한국어 다크",
+      "profile": "iphone",
+      "device": "iPhone 18 Pro",
+      "device_id": "0440478E-CB72-475D-92EE-A0CFE777935F",
+      "test": "DailyWorkoutLoadUITests/testAboveSuggestedRangeKoreanDark()",
+      "source": "Test-DUNEUITests-2026.12.18_22-10-05-+0900.xcresult",
+      "revision": "16c32800e8babad8270e0abe127c0b4e113a7a5f",
+      "captured_at": "2026-12-18T22:13:27.458000+09:00",
+      "artifact": "iphone/evidence-korean-dark.png",
+      "pixel_size": [
+        1206,
+        2622
+      ],
+      "sha256": "4e0e276e574e72fda314db801ac0165f44d76c3c61950d5f2c004823f567cf1e",
+      "accessibility": "iphone/evidence-korean-dark.txt",
+      "proof": "iphone/workout-load-visual-iphone.log.result.json"
+    },
+    {
+      "screen_id": "A22",
+      "state": "개인 기준선 대기",
+      "profile": "iphone",
+      "device": "iPhone 18 Pro",
+      "device_id": "0440478E-CB72-475D-92EE-A0CFE777935F",
+      "test": "DailyWorkoutLoadUITests/testShortHistoryExplainsMissingBaseline()",
+      "source": "Test-DUNEUITests-2026.12.18_22-10-05-+0900.xcresult",
+      "revision": "16c32800e8babad8270e0abe127c0b4e113a7a5f",
+      "captured_at": "2026-12-18T22:16:46.921000+09:00",
+      "artifact": "iphone/evidence-waiting.png",
+      "pixel_size": [
+        1206,
+        2622
+      ],
+      "sha256": "5bbdd8326eaaaa52015b8578a140d052cb47e90955b6ed05004b332764465c50",
+      "accessibility": "iphone/evidence-waiting.txt",
+      "proof": "iphone/workout-load-visual-iphone.log.result.json"
+    },
+    {
+      "screen_id": "A23",
+      "state": "통합 상세 · 운동별 기여",
+      "profile": "iphone",
+      "device": "iPhone 18 Pro",
+      "device_id": "0440478E-CB72-475D-92EE-A0CFE777935F",
+      "test": "DailyWorkoutLoadUITests/testReadySummaryEvidenceAndContributions()",
+      "source": "Test-DUNEUITests-2026.12.18_22-31-04-+0900.xcresult",
+      "revision": "d23ae2f453e3744da80d6a7858470f4b9c649f12",
+      "captured_at": "2026-12-18T22:31:56.056000+09:00",
+      "artifact": "iphone/contributions.png",
+      "pixel_size": [
+        1206,
+        2622
+      ],
+      "sha256": "65cbd4ec8ae46c153df6e6f60294a99b7c89367111fe25e00cc9e3a6c7d7ab4c",
+      "accessibility": "iphone/contributions.txt",
+      "proof": "iphone/workout-load-visual-iphone-ready.log.result.json"
+    },
+    {
+      "screen_id": "A23",
+      "state": "운동별 기여 · 최대 글씨",
+      "profile": "iphone",
+      "device": "iPhone 18 Pro",
+      "device_id": "0440478E-CB72-475D-92EE-A0CFE777935F",
+      "test": "DailyWorkoutLoadUITests/testMaximumAccessibilityKeepsBothSectionsReachable()",
+      "source": "Test-DUNEUITests-2026.12.18_22-18-44-+0900.xcresult",
+      "revision": "d86d898f7d947c17e7dc8dc3decc365581c6d368",
+      "captured_at": "2026-12-18T22:19:40.703000+09:00",
+      "artifact": "iphone/contributions-large-text.png",
+      "pixel_size": [
+        1206,
+        2622
+      ],
+      "sha256": "3209f8b5aa6aeeb2e62b2537eeac0c6ade8b68186899b9cf26979fdcf500db95",
+      "accessibility": "iphone/contributions-large-text.txt",
+      "proof": "iphone/workout-load-visual-iphone-max.log.result.json"
+    },
+    {
+      "screen_id": "A23",
+      "state": "운동별 기여 · 한국어 다크",
+      "profile": "iphone",
+      "device": "iPhone 18 Pro",
+      "device_id": "0440478E-CB72-475D-92EE-A0CFE777935F",
+      "test": "DailyWorkoutLoadUITests/testAboveSuggestedRangeKoreanDark()",
+      "source": "Test-DUNEUITests-2026.12.18_22-10-05-+0900.xcresult",
+      "revision": "16c32800e8babad8270e0abe127c0b4e113a7a5f",
+      "captured_at": "2026-12-18T22:13:25.627000+09:00",
+      "artifact": "iphone/contributions-korean-dark.png",
+      "pixel_size": [
+        1206,
+        2622
+      ],
+      "sha256": "4e0e276e574e72fda314db801ac0165f44d76c3c61950d5f2c004823f567cf1e",
+      "accessibility": "iphone/contributions-korean-dark.txt",
+      "proof": "iphone/workout-load-visual-iphone.log.result.json"
+    },
+    {
+      "screen_id": "A23",
+      "state": "운동별 기여 · 강도 누락",
+      "profile": "iphone",
+      "device": "iPhone 18 Pro",
+      "device_id": "0440478E-CB72-475D-92EE-A0CFE777935F",
+      "test": "DailyWorkoutLoadUITests/testMissingHeartRateDisclosesUnavailableContributions()",
+      "source": "Test-DUNEUITests-2026.12.18_22-10-05-+0900.xcresult",
+      "revision": "16c32800e8babad8270e0abe127c0b4e113a7a5f",
+      "captured_at": "2026-12-18T22:15:23.688000+09:00",
+      "artifact": "iphone/contributions-missing.png",
+      "pixel_size": [
+        1206,
+        2622
+      ],
+      "sha256": "f98da8f1792e40500e642da1cd5ba42909e6abc28ab7669ff4ac8cc0821fe418",
+      "accessibility": "iphone/contributions-missing.txt",
+      "proof": "iphone/workout-load-visual-iphone.log.result.json"
+    },
+    {
+      "screen_id": "A01",
+      "state": "오늘 운동량 · 단일 상세 카드",
+      "profile": "ipad",
+      "device": "iPad Pro 13형 (M5)",
+      "device_id": "849BFEBB-591A-4DF5-B10F-24AAE8C0C3AE",
+      "test": "DailyWorkoutLoadUITests/testReadySummaryEvidenceAndContributions()",
+      "source": "Test-DUNEUITests-2026.12.18_22-32-37-+0900.xcresult",
+      "revision": "d23ae2f453e3744da80d6a7858470f4b9c649f12",
+      "captured_at": "2026-12-18T22:33:16.261000+09:00",
+      "artifact": "ipad/summary.png",
+      "pixel_size": [
+        2064,
+        2752
+      ],
+      "sha256": "c719a6b7eab5777d9d1b9d29fdf4391dda371073004daf27a83abdd0c76e99ab",
+      "accessibility": "ipad/summary.txt",
+      "proof": "ipad/workout-load-visual-ipad-ready.log.result.json"
+    },
+    {
+      "screen_id": "A22",
+      "state": "통합 상세 · 권장 범위 근거",
+      "profile": "ipad",
+      "device": "iPad Pro 13형 (M5)",
+      "device_id": "849BFEBB-591A-4DF5-B10F-24AAE8C0C3AE",
+      "test": "DailyWorkoutLoadUITests/testReadySummaryEvidenceAndContributions()",
+      "source": "Test-DUNEUITests-2026.12.18_22-32-37-+0900.xcresult",
+      "revision": "d23ae2f453e3744da80d6a7858470f4b9c649f12",
+      "captured_at": "2026-12-18T22:33:29.834000+09:00",
+      "artifact": "ipad/evidence.png",
+      "pixel_size": [
+        2064,
+        2752
+      ],
+      "sha256": "a0b0f4cbb1bea72c5ae2e5e5e507b27dee08d12e3bd85fb3b6ea91a5529b9728",
+      "accessibility": "ipad/evidence.txt",
+      "proof": "ipad/workout-load-visual-ipad-ready.log.result.json"
+    },
+    {
+      "screen_id": "A23",
+      "state": "통합 상세 · 운동별 기여",
+      "profile": "ipad",
+      "device": "iPad Pro 13형 (M5)",
+      "device_id": "849BFEBB-591A-4DF5-B10F-24AAE8C0C3AE",
+      "test": "DailyWorkoutLoadUITests/testReadySummaryEvidenceAndContributions()",
+      "source": "Test-DUNEUITests-2026.12.18_22-32-37-+0900.xcresult",
+      "revision": "d23ae2f453e3744da80d6a7858470f4b9c649f12",
+      "captured_at": "2026-12-18T22:33:25.578000+09:00",
+      "artifact": "ipad/contributions.png",
+      "pixel_size": [
+        2064,
+        2752
+      ],
+      "sha256": "a0b0f4cbb1bea72c5ae2e5e5e507b27dee08d12e3bd85fb3b6ea91a5529b9728",
+      "accessibility": "ipad/contributions.txt",
+      "proof": "ipad/workout-load-visual-ipad-ready.log.result.json"
+    },
+    {
+      "screen_id": "A01",
+      "state": "오늘 운동량 · 단일 상세 카드",
+      "profile": "duo-folded",
+      "device": "iPhone Duo 접힘 · LCD",
+      "device_id": "0DAA412C-28D2-4EDC-A1DA-22A172EAAFED",
+      "test": "DailyWorkoutLoadUITests/testReadySummaryEvidenceAndContributions()",
+      "source": "Duo active display host PNG, 002-1398x2034",
+      "revision": "d23ae2f453e3744da80d6a7858470f4b9c649f12",
+      "captured_at": "2026-12-18T22:28:55.874605+09:00",
+      "artifact": "duo-folded/summary.png",
+      "pixel_size": [
+        1398,
+        2034
+      ],
+      "sha256": "d25057837fb6dba30080821403ca8c8bdeb73514812813dcf165bf9a72b8ee44",
+      "accessibility": "duo-folded/summary.txt",
+      "proof": "duo-folded/proof/captures.tsv"
+    },
+    {
+      "screen_id": "A22",
+      "state": "통합 상세 · 권장 범위 근거",
+      "profile": "duo-folded",
+      "device": "iPhone Duo 접힘 · LCD",
+      "device_id": "0DAA412C-28D2-4EDC-A1DA-22A172EAAFED",
+      "test": "DailyWorkoutLoadUITests/testReadySummaryEvidenceAndContributions()",
+      "source": "Duo active display host PNG, 004-1398x2034",
+      "revision": "d23ae2f453e3744da80d6a7858470f4b9c649f12",
+      "captured_at": "2026-12-18T22:29:18.634359+09:00",
+      "artifact": "duo-folded/evidence.png",
+      "pixel_size": [
+        1398,
+        2034
+      ],
+      "sha256": "887508188183acbb55a6c77e4729f2157a19a84f28b78aed329611acdc189f83",
+      "accessibility": "duo-folded/evidence.txt",
+      "proof": "duo-folded/proof/captures.tsv"
+    },
+    {
+      "screen_id": "A23",
+      "state": "통합 상세 · 운동별 기여",
+      "profile": "duo-folded",
+      "device": "iPhone Duo 접힘 · LCD",
+      "device_id": "0DAA412C-28D2-4EDC-A1DA-22A172EAAFED",
+      "test": "DailyWorkoutLoadUITests/testReadySummaryEvidenceAndContributions()",
+      "source": "Duo active display host PNG, 003-1398x2034",
+      "revision": "d23ae2f453e3744da80d6a7858470f4b9c649f12",
+      "captured_at": "2026-12-18T22:29:09.175056+09:00",
+      "artifact": "duo-folded/contributions.png",
+      "pixel_size": [
+        1398,
+        2034
+      ],
+      "sha256": "1c4d76973a3847b2be5c09a8b0cd976d8297c3a95fb97e54452b88e35730218a",
+      "accessibility": "duo-folded/contributions.txt",
+      "proof": "duo-folded/proof/captures.tsv"
+    },
+    {
+      "screen_id": "A01",
+      "state": "오늘 운동량 · 단일 상세 카드",
+      "profile": "duo-unfolded",
+      "device": "iPhone Duo 펼침 · LCD-1",
+      "device_id": "0DAA412C-28D2-4EDC-A1DA-22A172EAAFED",
+      "test": "DailyWorkoutLoadUITests/testReadySummaryEvidenceAndContributions()",
+      "source": "Duo active display host PNG, 002-2007x2853",
+      "revision": "d23ae2f453e3744da80d6a7858470f4b9c649f12",
+      "captured_at": "2026-12-18T22:29:59.302291+09:00",
+      "artifact": "duo-unfolded/summary.png",
+      "pixel_size": [
+        2853,
+        2007
+      ],
+      "sha256": "920376990ea03d9c684f32184026141ec01b2435548c160774725cddd9ac126d",
+      "accessibility": "duo-unfolded/summary.txt",
+      "proof": "duo-unfolded/proof/captures.tsv"
+    },
+    {
+      "screen_id": "A22",
+      "state": "통합 상세 · 권장 범위 근거",
+      "profile": "duo-unfolded",
+      "device": "iPhone Duo 펼침 · LCD-1",
+      "device_id": "0DAA412C-28D2-4EDC-A1DA-22A172EAAFED",
+      "test": "DailyWorkoutLoadUITests/testReadySummaryEvidenceAndContributions()",
+      "source": "Duo active display host PNG, 004-2007x2853",
+      "revision": "d23ae2f453e3744da80d6a7858470f4b9c649f12",
+      "captured_at": "2026-12-18T22:30:23.763613+09:00",
+      "artifact": "duo-unfolded/evidence.png",
+      "pixel_size": [
+        2853,
+        2007
+      ],
+      "sha256": "7ef99572bad9cb8bef6536c2304e4f64d60670c51510782f76de4964fd177fe7",
+      "accessibility": "duo-unfolded/evidence.txt",
+      "proof": "duo-unfolded/proof/captures.tsv"
+    },
+    {
+      "screen_id": "A23",
+      "state": "통합 상세 · 운동별 기여",
+      "profile": "duo-unfolded",
+      "device": "iPhone Duo 펼침 · LCD-1",
+      "device_id": "0DAA412C-28D2-4EDC-A1DA-22A172EAAFED",
+      "test": "DailyWorkoutLoadUITests/testReadySummaryEvidenceAndContributions()",
+      "source": "Duo active display host PNG, 003-2007x2853",
+      "revision": "d23ae2f453e3744da80d6a7858470f4b9c649f12",
+      "captured_at": "2026-12-18T22:30:13.563004+09:00",
+      "artifact": "duo-unfolded/contributions.png",
+      "pixel_size": [
+        2853,
+        2007
+      ],
+      "sha256": "f02aa384bb583d5bf5d7715c02de87b4105fb366d557c39d81cd31d8507c321e",
+      "accessibility": "duo-unfolded/contributions.txt",
+      "proof": "duo-unfolded/proof/captures.tsv"
+    }
+  ]
+}

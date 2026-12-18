@@ -1,28 +1,20 @@
 @preconcurrency import XCTest
 
-/// Opt-in synthetic fixtures exercise Activity's workout-load summary and its native detail routes.
+/// Opt-in synthetic fixtures exercise Activity's workout-load card and one native detail route.
 @MainActor
 final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
     override var initialTabSelectionArgument: String? { "train" }
 
     override var additionalLaunchArguments: [String] {
         let fixture = switch name {
-        case let test where test.contains("testShortHistory"):
-            "short"
-        case let test where test.contains("testMissingHeartRate"):
-            "nohr"
-        case let test where test.contains("testObservedEmpty"):
-            "zero"
-        case let test where test.contains("testPartialCoverage"):
-            "partial"
-        case let test where test.contains("testFailedQuery"):
-            "failed"
-        case let test where test.contains("testAboveSuggestedRange"):
-            "above"
-        case let test where test.contains("testBelowSuggestedRange"):
-            "below"
-        default:
-            "ready"
+        case let test where test.contains("testShortHistory"): "short"
+        case let test where test.contains("testMissingHeartRate"): "nohr"
+        case let test where test.contains("testObservedEmpty"): "zero"
+        case let test where test.contains("testPartialCoverage"): "partial"
+        case let test where test.contains("testFailedQuery"): "failed"
+        case let test where test.contains("testAboveSuggestedRange"): "above"
+        case let test where test.contains("testBelowSuggestedRange"): "below"
+        default: "ready"
         }
         let maximumText = name.contains("testMaximumAccessibility")
         let koreanDark = name.contains("KoreanDark")
@@ -43,12 +35,8 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
 
     private enum ID {
         static let card = "activity-workout-load-card"
-        static let value = "activity-workout-load-value"
-        static let status = "activity-workout-load-status"
-        static let range = "activity-workout-load-range"
-        static let evidenceLink = "activity-workout-load-evidence-link"
-        static let evidenceContributionsLink = "activity-workout-load-evidence-contributions-link"
-        static let contributionsLink = "activity-workout-load-contributions-link"
+        static let detailTitle = "activity-workout-load-detail-title"
+        static let detailScroll = "activity-workout-load-detail-scroll"
         static let evidenceTitle = "activity-workout-load-evidence-title"
         static let contributionsTitle = "activity-workout-load-contributions-title"
         static let baseline = "activity-workout-load-baseline"
@@ -59,49 +47,57 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
         app.descendants(matching: .any)[id].firstMatch
     }
 
-    private func showSummary() {
+    @discardableResult
+    private func showSummary() -> XCUIElement {
         navigateToActivity()
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(ID.card, maxSwipes: 10),
-                      "Workout load must be reachable below readiness")
-        XCTAssertTrue(element(ID.value).waitForExistence(timeout: 10))
-        XCTAssertTrue(element(ID.status).waitForExistence(timeout: 10))
-        XCTAssertFalse(element(ID.value).label.isEmpty)
-        XCTAssertFalse(element(ID.status).label.isEmpty)
-        let activityScroll = app.scrollViews["activity-root-scroll"].firstMatch
-        XCTAssertTrue(app.revealFullyVisible(ID.status, in: activityScroll),
-                      "Workout load status must clear the tab bar")
+                      "Workout load card must be reachable below readiness")
+        let card = app.buttons[ID.card].firstMatch
+        XCTAssertTrue(card.exists && card.isHittable, "The whole card must be one accessible button")
+        let scroll = app.scrollViews["activity-root-scroll"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible(ID.card, in: scroll),
+                      "The card including the gauge labels must clear the floating tab bar")
+        XCTAssertFalse(card.label.isEmpty, "The card must describe its summary to VoiceOver")
+        XCTAssertTrue(card.label.localizedCaseInsensitiveContains("workout load") || card.label.contains("오늘 운동량"),
+                      "The combined card label must include its title: \(card.label)")
+        return card
     }
 
-    private func open(_ linkID: String, expecting titleID: String) {
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded(linkID, maxSwipes: 8),
-                      "\(linkID) must be reachable")
-        let link = app.buttons[linkID].firstMatch
-        XCTAssertTrue(link.exists && link.isHittable, "\(linkID) must be an accessible button")
-        link.tap()
-        XCTAssertTrue(element(titleID).waitForExistence(timeout: 10),
-                      "Native detail must expose \(titleID)")
-    }
-
-    private func assertDirectLinksReachable() {
-        for id in [ID.evidenceLink, ID.contributionsLink] {
-            XCTAssertTrue(app.scrollToHittableElementIfNeeded(id, maxSwipes: 8),
-                          "\(id) must be reachable from the summary")
-            let link = app.buttons[id].firstMatch
-            XCTAssertTrue(link.exists && link.isHittable,
-                          "\(id) must expose a direct accessible button")
+    private func assertCardContains(_ fragments: String...) {
+        let label = showSummary().label
+        for fragment in fragments {
+            XCTAssertTrue(label.contains(fragment), "Card summary must include '\(fragment)': \(label)")
         }
     }
 
-    private func goBack(from titleID: String, to destinationID: String = ID.card) {
+    @discardableResult
+    private func openDetail() -> XCUIElement {
+        let existingCard = app.buttons[ID.card].firstMatch
+        let card = existingCard.exists && existingCard.isHittable ? existingCard : showSummary()
+        card.tap()
+        XCTAssertTrue(element(ID.detailTitle).waitForExistence(timeout: 10),
+                      "Card tap must open the single workout-load detail")
+        let scroll = app.scrollViews[ID.detailScroll].firstMatch
+        XCTAssertTrue(scroll.waitForExistence(timeout: 5),
+                      "Both explanation sections must live in one detail scroll")
+        return scroll
+    }
+
+    private func reveal(_ id: String, in scroll: XCUIElement, maxSwipes: Int = 10) {
+        XCTAssertTrue(element(id).waitForExistence(timeout: 5), "Missing detail element \(id)")
+        for _ in 0..<maxSwipes where !element(id).isHittable { scroll.swipeUp() }
+        for _ in 0..<maxSwipes where !element(id).isHittable { scroll.swipeDown() }
+        XCTAssertTrue(element(id).isHittable, "\(id) must be reachable in the detail scroll")
+    }
+
+    private func goBack() {
         let railBack = app.buttons["BackButton"].firstMatch
         let navigationBack = app.navigationBars.buttons.firstMatch
         let back = railBack.exists && railBack.isHittable ? railBack : navigationBack
-        XCTAssertTrue(back.waitForExistence(timeout: 5) && back.isHittable,
-                      "Native Back must remain available on \(titleID)")
+        XCTAssertTrue(back.waitForExistence(timeout: 5) && back.isHittable)
         back.tap()
-        XCTAssertTrue(element(titleID).waitForNonExistence(timeout: 5))
-        XCTAssertTrue(element(destinationID).waitForExistence(timeout: 8),
-                      "Back must return to the previous Activity screen")
+        XCTAssertTrue(element(ID.detailTitle).waitForNonExistence(timeout: 5))
+        XCTAssertTrue(element(ID.card).waitForExistence(timeout: 8))
     }
 
     private func capture(_ name: String) {
@@ -114,163 +110,105 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
     }
 
     func testReadySummaryEvidenceAndContributions() {
-        showSummary()
-        XCTAssertTrue(element(ID.range).waitForExistence(timeout: 5),
-                      "A calibrated fixture must expose its comparison range")
-        XCTAssertEqual(element(ID.value).label, "42")
-        XCTAssertEqual(element(ID.range).label, "40.6–42.8")
-        XCTAssertEqual(element(ID.status).label, "In the suggested range")
-        assertDirectLinksReachable()
-        let evidence = app.buttons[ID.evidenceLink].firstMatch
-        let contributions = app.buttons[ID.contributionsLink].firstMatch
-        // A side rail can leave a narrow card in a wide window (Duo folded).
-        // Validate the actual adaptive layout and independent hit areas.
-        if abs(contributions.frame.midY - evidence.frame.midY) < 2 {
-            XCTAssertLessThan(contributions.frame.minX, app.frame.maxX)
-            XCTAssertGreaterThanOrEqual(contributions.frame.minX, evidence.frame.maxX - 1,
-                                        "Horizontal links must not overlap")
-        } else {
-            XCTAssertEqual(contributions.frame.minX, evidence.frame.minX, accuracy: 1)
-            XCTAssertGreaterThanOrEqual(contributions.frame.minY, evidence.frame.maxY - 1,
-                                        "Narrow content must stack the links without overlap")
-        }
-        XCTAssertGreaterThanOrEqual(evidence.frame.height, 44)
-        XCTAssertGreaterThanOrEqual(contributions.frame.height, 44)
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded(ID.card, maxSwipes: 8))
-        XCTAssertTrue(element(ID.value).isHittable)
-        XCTAssertTrue(element(ID.status).isHittable)
-        XCTAssertTrue(evidence.isHittable && contributions.isHittable,
-                      "The complete summary and both direct links must fit in the A01 capture")
-        capture("A01 Today workout load complete summary and direct links")
-
-        open(ID.evidenceLink, expecting: ID.evidenceTitle)
-        XCTAssertTrue(element(ID.baseline).waitForExistence(timeout: 5),
-                      "Evidence must explain the historical baseline")
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded(ID.baseline, maxSwipes: 6))
-        capture("A22 Today workout load range evidence")
-
-        goBack(from: ID.evidenceTitle)
-        open(ID.contributionsLink, expecting: ID.contributionsTitle)
+        assertCardContains("42", "40.6–42.8", "In the suggested range")
+        capture("A01 Today workout load whole card")
+        let scroll = openDetail()
+        reveal(ID.contributionsTitle, in: scroll)
         XCTAssertTrue(element(ID.contribution("walk")).waitForExistence(timeout: 5))
         XCTAssertTrue(element(ID.contribution("stairs")).waitForExistence(timeout: 5))
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded(ID.contribution("stairs"), maxSwipes: 6))
+        reveal(ID.contribution("stairs"), in: scroll)
         XCTAssertTrue(element(ID.contribution("walk")).label.contains("18 load points"))
         XCTAssertTrue(element(ID.contribution("stairs")).label.contains("24 load points"))
-        capture("A23 Today workout load contributions")
-        goBack(from: ID.contributionsTitle)
+        capture("A23 Today workout load contributions checkpoint")
+        reveal(ID.evidenceTitle, in: scroll)
+        XCTAssertTrue(app.revealFullyVisible(ID.baseline, in: scroll),
+                      "The personal baseline must be fully visible in the detail scroll")
+        XCTAssertTrue(app.revealFullyVisible("Sleep used for readiness", in: scroll),
+                      "The last readiness input must be visible before the evidence capture")
+        capture("A22 Today workout load evidence checkpoint")
+        goBack()
     }
 
-    func testMaximumAccessibilityKeepsEvidenceAndContributionsReachable() {
-        showSummary()
-        let activityScroll = app.scrollViews["activity-root-scroll"].firstMatch
-        XCTAssertTrue(app.revealFullyVisible(ID.value, in: activityScroll))
-        capture("A01 Workout load maximum text summary")
-        assertDirectLinksReachable()
-        let evidence = app.buttons[ID.evidenceLink].firstMatch
-        let contributions = app.buttons[ID.contributionsLink].firstMatch
-        XCTAssertGreaterThanOrEqual(contributions.frame.minY, evidence.frame.maxY - 1,
-                                    "Maximum text must place the two direct links vertically")
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded(ID.contributionsLink, maxSwipes: 8))
-        XCTAssertTrue(evidence.isHittable && contributions.isHittable,
-                      "Both stacked links must appear in the maximum text capture")
-        capture("A01 Workout load maximum text stacked links")
-        open(ID.evidenceLink, expecting: ID.evidenceTitle)
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded(ID.baseline, maxSwipes: 10))
-        capture("A22 Workout load maximum accessibility")
-        goBack(from: ID.evidenceTitle)
-        open(ID.contributionsLink, expecting: ID.contributionsTitle)
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded(ID.contribution("stairs"), maxSwipes: 10))
-        capture("A23 Workout contributions maximum accessibility")
-        goBack(from: ID.contributionsTitle)
+    func testMaximumAccessibilityKeepsBothSectionsReachable() {
+        assertCardContains("42", "40.6–42.8")
+        capture("A01 Workout load Korean maximum text whole card")
+        let scroll = openDetail()
+        reveal(ID.contributionsTitle, in: scroll, maxSwipes: 18)
+        reveal(ID.contribution("stairs"), in: scroll, maxSwipes: 18)
+        capture("A23 Workout load Korean maximum text contributions")
+        reveal(ID.evidenceTitle, in: scroll, maxSwipes: 18)
+        reveal(ID.baseline, in: scroll, maxSwipes: 18)
+        capture("A22 Workout load Korean maximum text evidence")
+        goBack()
     }
 
     func testAboveSuggestedRangeShowsUpperLimitDifference() {
-        showSummary()
-        XCTAssertEqual(element(ID.value).label, "60")
-        XCTAssertEqual(element(ID.range).label, "40.6–42.8")
-        let status = element(ID.status).label
-        XCTAssertTrue(status.contains("17.2 points above the suggested upper limit"),
-                      "Two zone 5 workouts total 60, which exceeds the 42.8 upper limit by 17.2: \(status)")
+        assertCardContains("60", "40.6–42.8", "17.2 points above the suggested upper limit")
         capture("A01 Workout load above suggested range")
+        let scroll = openDetail()
+        reveal(ID.contributionsTitle, in: scroll)
+        reveal(ID.evidenceTitle, in: scroll)
     }
 
     func testBelowSuggestedRangeShowsLowerLimitDifference() {
-        showSummary()
-        XCTAssertEqual(element(ID.value).label, "12")
-        XCTAssertEqual(element(ID.range).label, "40.6–42.8")
-        let status = element(ID.status).label
-        XCTAssertTrue(status.contains("28.6 points below the suggested lower limit"),
-                      "Two zone 1 workouts total 12, which is below the 40.6 lower limit by 28.6: \(status)")
+        assertCardContains("12", "40.6–42.8", "28.6 points below the suggested lower limit")
         capture("A01 Workout load below suggested range")
+        let scroll = openDetail()
+        reveal(ID.contributionsTitle, in: scroll)
+        reveal(ID.evidenceTitle, in: scroll)
     }
 
     func testAboveSuggestedRangeKoreanDark() {
-        showSummary()
-        XCTAssertEqual(element(ID.value).label, "60")
-        XCTAssertEqual(element(ID.range).label, "40.6–42.8")
-        XCTAssertEqual(element(ID.status).label, "권장 상한보다 17.2점 높아요")
-        assertDirectLinksReachable()
-        let evidence = app.buttons[ID.evidenceLink].firstMatch
-        let contributions = app.buttons[ID.contributionsLink].firstMatch
-        XCTAssertEqual(evidence.label, "권장 범위 근거")
-        XCTAssertEqual(contributions.label, "운동별 기여")
-        XCTAssertLessThan(abs(contributions.frame.midY - evidence.frame.midY), 2)
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded(ID.card, maxSwipes: 8))
-        XCTAssertTrue(element(ID.value).isHittable)
-        XCTAssertTrue(evidence.isHittable && contributions.isHittable)
+        assertCardContains("60", "40.6–42.8", "권장 상한보다 17.2점 높아요")
         capture("A01 Workout load Korean dark above range")
+        let scroll = openDetail()
+        reveal(ID.contributionsTitle, in: scroll)
+        capture("A23 Workout load Korean dark contributions")
+        reveal(ID.evidenceTitle, in: scroll)
+        capture("A22 Workout load Korean dark evidence")
+        goBack()
     }
 
     func testShortHistoryExplainsMissingBaseline() {
-        showSummary()
-        XCTAssertEqual(element(ID.range).label, "Suggested range pending")
-        assertDirectLinksReachable()
+        assertCardContains("Suggested range pending")
         capture("A01 Workout load waiting for range")
-        open(ID.evidenceLink, expecting: ID.evidenceTitle)
-        let baseline = element(ID.baseline)
-        XCTAssertTrue(baseline.waitForExistence(timeout: 5),
-                      "Short history must explain progress toward the seven-day minimum")
-        XCTAssertTrue(baseline.label.contains("More workout days needed"))
+        let scroll = openDetail()
+        reveal(ID.baseline, in: scroll)
+        XCTAssertTrue(element(ID.baseline).label.contains("More workout days needed"))
         capture("A22 Workout load waiting for baseline")
     }
 
     func testMissingHeartRateDisclosesUnavailableContributions() {
-        showSummary()
-        XCTAssertEqual(element(ID.status).label, "Intensity data is missing")
-        assertDirectLinksReachable()
+        assertCardContains("Intensity data is missing")
         capture("A01 Workout load missing intensity")
-        open(ID.contributionsLink, expecting: ID.contributionsTitle)
-        XCTAssertTrue(element(ID.contribution("walk")).waitForExistence(timeout: 5),
-                      "A workout without heart rate must remain visible in the breakdown")
-        XCTAssertTrue(element(ID.contribution("stairs")).waitForExistence(timeout: 5))
+        let scroll = openDetail()
+        reveal(ID.contribution("walk"), in: scroll)
+        reveal(ID.contribution("stairs"), in: scroll)
         capture("A23 Workout load missing heart rate")
     }
 
     func testObservedEmptyShowsZero() {
-        showSummary()
-        XCTAssertEqual(element(ID.value).label, "0",
-                      "Observed empty workout visibility may display zero")
-        XCTAssertEqual(element(ID.status).label, "No workouts recorded today")
+        assertCardContains("0", "No workouts recorded today")
         capture("A01 Workout load observed zero")
+        let scroll = openDetail()
+        reveal(ID.contributionsTitle, in: scroll)
+        reveal(ID.evidenceTitle, in: scroll)
     }
 
     func testPartialCoverageKeepsKnownWorkout() {
-        showSummary()
-        XCTAssertEqual(element(ID.status).label, "Some workout load is missing")
+        assertCardContains("Some workout load is missing")
         capture("A01 Workout load partial")
-        open(ID.contributionsLink, expecting: ID.contributionsTitle)
-        XCTAssertTrue(element(ID.contribution("walk")).waitForExistence(timeout: 5),
-                      "The known workout must remain visible in a partial sum")
-        XCTAssertTrue(element(ID.contribution("stairs")).waitForExistence(timeout: 5),
-                      "The workout missing a contribution must be disclosed")
+        let scroll = openDetail()
+        reveal(ID.contribution("walk"), in: scroll)
+        reveal(ID.contribution("stairs"), in: scroll)
+        reveal(ID.evidenceTitle, in: scroll)
     }
 
     func testFailedQueryDoesNotClaimObservedZero() {
-        showSummary()
-        XCTAssertEqual(element(ID.status).label, "Couldn't load workout records")
-        XCTAssertEqual(element(ID.value).label, "—",
-                       "A failed HealthKit query cannot claim an observed zero")
+        assertCardContains("—", "Couldn't load workout records")
         capture("A01 Workout load query error")
-        open(ID.evidenceLink, expecting: ID.evidenceTitle)
+        let scroll = openDetail()
+        reveal(ID.evidenceTitle, in: scroll)
+        reveal(ID.contributionsTitle, in: scroll)
     }
 }
