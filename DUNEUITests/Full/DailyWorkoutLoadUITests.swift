@@ -54,10 +54,9 @@ final class DailyWorkoutLoadUITests: SeededUITestBaseCase {
                       "Workout load card must be reachable below readiness")
         let card = app.buttons[ID.card].firstMatch
         XCTAssertTrue(card.exists && card.isHittable, "The whole card must be one accessible button")
-        if !name.contains("testMaximumAccessibility") {
-            let scroll = app.scrollViews["activity-root-scroll"].firstMatch
-            XCTAssertTrue(app.revealFullyVisible(ID.card, in: scroll))
-        }
+        let scroll = app.scrollViews["activity-root-scroll"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible(ID.card, in: scroll),
+                      "The card including the gauge labels must clear the floating tab bar")
         XCTAssertFalse(card.label.isEmpty, "The card must describe its summary to VoiceOver")
         XCTAssertTrue(card.label.localizedCaseInsensitiveContains("workout load") || card.label.contains("오늘 운동량"),
                       "The combined card label must include its title: \(card.label)")
