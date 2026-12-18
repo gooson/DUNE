@@ -165,7 +165,7 @@ final class HeroShareUITests: SeededUITestBaseCase {
         XCTAssertTrue(posterSummary.contains("Suggested range 40.6–42.8"), posterSummary)
         closePreview()
         let detail = app.buttons["activity-workout-load-card"].firstMatch
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("activity-workout-load-card", maxSwipes: 8))
+        XCTAssertTrue(app.revealFullyVisible("activity-workout-load-card", in: app.scrollViews[AXID.activityRootScroll].firstMatch))
         detail.auditTap()
         XCTAssertTrue(element("activity-workout-load-detail-scroll").waitForExistence(timeout: 8))
     }
@@ -185,7 +185,7 @@ final class HeroShareUITests: SeededUITestBaseCase {
         waitForImageValue("78 / 100")
         closePreview()
         let sleepDetail = app.buttons["wellness-sleep-prediction-detail-link"].firstMatch
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-sleep-prediction-detail-link", maxSwipes: 8))
+        XCTAssertTrue(app.revealFullyVisible("wellness-sleep-prediction-detail-link", in: app.scrollViews.firstMatch))
         sleepDetail.auditTap()
         XCTAssertTrue(element("wellness-sleep-prediction-detail-screen").waitForExistence(timeout: 8))
         goBackFromDetail()
@@ -195,7 +195,7 @@ final class HeroShareUITests: SeededUITestBaseCase {
         XCTAssertFalse((element("hero-share-image").value as? String ?? "").contains("Chronological Age"))
         closePreview()
         let bodyDetail = app.buttons["wellness-record-coverage-link"].firstMatch
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-record-coverage-link", maxSwipes: 8))
+        XCTAssertTrue(app.revealFullyVisible("wellness-record-coverage-link", in: app.scrollViews.firstMatch))
         bodyDetail.auditTap()
         XCTAssertTrue(element("wellness-record-coverage-scroll").waitForExistence(timeout: 8))
     }
