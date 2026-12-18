@@ -25,6 +25,8 @@ enum NotificationHubMetricResolver {
             .sleep
         case .stepGoal:
             .steps
+        case .waterGoal:
+            nil
         case .weightUpdate:
             .weight
         case .bodyFatUpdate:
@@ -776,6 +778,8 @@ struct NotificationHubView: View {
             DS.Color.sleep
         case .stepGoal:
             DS.Color.steps
+        case .waterGoal:
+            DS.Color.waterAction
         case .weightUpdate, .bodyFatUpdate, .bmiUpdate:
             DS.Color.body
         case .workoutPR:

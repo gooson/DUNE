@@ -79,4 +79,39 @@ struct NotificationInboxItem: Identifiable, Codable, Sendable, Equatable {
     var openedAt: Date?
     let route: NotificationRoute?
     let source: Source
+    var celebration: CelebrationSnapshot? = nil
+
+    private enum CodingKeys: String, CodingKey {
+        case id, insightType, title, body, createdAt, isRead, openedAt, route, source, celebration
+    }
+
+    init(from decoder: any Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        id = try values.decode(String.self, forKey: .id)
+        insightType = try values.decode(HealthInsight.InsightType.self, forKey: .insightType)
+        title = try values.decode(String.self, forKey: .title)
+        body = try values.decode(String.self, forKey: .body)
+        createdAt = try values.decode(Date.self, forKey: .createdAt)
+        isRead = try values.decode(Bool.self, forKey: .isRead)
+        openedAt = try values.decodeIfPresent(Date.self, forKey: .openedAt)
+        route = try values.decodeIfPresent(NotificationRoute.self, forKey: .route)
+        source = try values.decode(Source.self, forKey: .source)
+        let candidate = try? values.decodeIfPresent(CelebrationSnapshot.self, forKey: .celebration)
+        celebration = candidate?.encoded() != nil ? candidate : nil
+    }
+
+    init(id: String, insightType: HealthInsight.InsightType, title: String, body: String, createdAt: Date,
+         isRead: Bool, openedAt: Date?, route: NotificationRoute?, source: Source,
+         celebration: CelebrationSnapshot? = nil) {
+        self.id = id
+        self.insightType = insightType
+        self.title = title
+        self.body = body
+        self.createdAt = createdAt
+        self.isRead = isRead
+        self.openedAt = openedAt
+        self.route = route
+        self.source = source
+        self.celebration = celebration?.encoded() != nil ? celebration : nil
+    }
 }

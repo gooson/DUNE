@@ -26,6 +26,19 @@ final class NotificationThrottleStore: @unchecked Sendable {
         static let nightlyHRV = "nightlyHRV"
     }
 
+    /// Claims newly reached goals atomically using the existing per-type throttle keys.
+    /// Celebrations remain exempt from the informational notification budget.
+    func claimDailyGoals(_ candidates: Set<HealthInsight.InsightType>, now: Date = Date()) -> Set<HealthInsight.InsightType> {
+        queue.sync {
+            let allowed: Set<HealthInsight.InsightType> = [.stepGoal, .waterGoal]
+            let fresh = candidates.intersection(allowed).filter { type in
+                canSendTypeLocked(for: type, now: now)
+            }
+            for type in fresh { recordSentTypeLocked(for: type, now: now) }
+            return fresh
+        }
+    }
+
     init(
         defaults: UserDefaults = .standard,
         calendar: Calendar = .current,

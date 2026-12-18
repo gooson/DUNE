@@ -11,6 +11,13 @@ final class NotificationSettingsStore: @unchecked Sendable {
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         self.keyPrefix = (Bundle.main.bundleIdentifier ?? "com.dailve") + ".notificationSettings."
+        let waterKey = keyPrefix + HealthInsight.InsightType.waterGoal.rawValue
+        let stepKey = keyPrefix + HealthInsight.InsightType.stepGoal.rawValue
+        // Respect the previous goal-alert preference on upgrade. After initialization,
+        // the two goal settings can be controlled independently.
+        if defaults.object(forKey: waterKey) == nil {
+            defaults.set(defaults.object(forKey: stepKey) == nil || defaults.bool(forKey: stepKey), forKey: waterKey)
+        }
     }
 
     /// Returns whether notifications are enabled for the given insight type.

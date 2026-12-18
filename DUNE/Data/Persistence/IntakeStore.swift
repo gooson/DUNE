@@ -80,6 +80,33 @@ final class IntakePhoneStore {
     func goals(on day: Date) -> IntakeGoals { ledger.goals(on: day) }
     func candidatePairs(on day: Date) -> [IntakeCandidatePair] { ledger.candidatePairs(on: day) }
 
+    /// The committed phone ledger is the sole water source for goal notifications.
+    func confirmedWaterGoal(on day: Date) -> (value: Int, goal: Int)? {
+        guard !loadingFailed, let goal = ledger.goals(on: day).water,
+              IntakeRecord.amountRange.contains(goal) else { return nil }
+        let records = ledger.records(on: day)
+        guard !records.contains(where: {
+            $0.inclusion == .pending && ($0.kind == .water || $0.coffee?.includesWater == true)
+        }), !ledger.candidatePairs(on: day).contains(where: {
+            $0.original.kind == .water || $0.original.coffee?.includesWater == true
+        }) else { return nil }
+        var total = 0
+        var hasWater = false
+        for record in records where record.inclusion == .included {
+            guard (try? record.validate(now: .now)) != nil else { continue }
+            let amount: Int?
+            if record.kind == .water { amount = record.amount }
+            else if record.coffee?.includesWater == true { amount = record.coffee?.volumeML }
+            else { amount = nil }
+            guard let amount, IntakeRecord.amountRange.contains(amount) else { continue }
+            let result = total.addingReportingOverflow(amount)
+            guard !result.overflow else { return nil }
+            total = result.partialValue
+            hasWater = true
+        }
+        return hasWater ? (total, goal) : nil
+    }
+
     var favorites: [CoffeeServing] { ledger.coffeeFavorites?.map(\.serving) ?? [] }
 
     func saveFavorite(_ serving: CoffeeServing) throws {
@@ -162,10 +189,16 @@ final class IntakePhoneStore {
     private func commit(_ next: IntakeLedger) throws {
         guard !loadingFailed else { throw IntakeError.storageUnavailable }
         guard next != ledger else { return }
+        let now = Date()
+        let previousGoal = confirmedWaterGoal(on: now)
         var next = next
         next.revision = ledger.revision + 1
         try file.save(next)
         ledger = next
+        if let goal = confirmedWaterGoal(on: now), goal.value >= goal.goal,
+           previousGoal?.value != goal.value || previousGoal?.goal != goal.goal {
+            Task { await DailyGoalNotificationCoordinator.shared.evaluateAfterIntakeCommit(now: now) }
+        }
     }
 }
 #endif

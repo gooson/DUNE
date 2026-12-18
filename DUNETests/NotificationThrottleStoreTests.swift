@@ -5,6 +5,27 @@ import Testing
 @Suite("NotificationThrottleStore")
 struct NotificationThrottleStoreTests {
 
+    @Test("Grouped daily goals preserve the existing throttle and informational budget")
+    func groupedGoalBudget() {
+        let defaults = UserDefaults(suiteName: "test.daily-goals.\(UUID())")!
+        let first = NotificationThrottleStore(defaults: defaults, dailyBudgetLimit: 1)
+        let now = Date()
+        #expect(first.claimDailyGoals([.stepGoal, .waterGoal], now: now) == [.stepGoal, .waterGoal])
+        #expect(first.canSend(insight: makeInsight(type: .sleepComplete, title: "Sleep", body: "Recorded", severity: .informational), now: now))
+        let reloaded = NotificationThrottleStore(defaults: defaults, dailyBudgetLimit: 1)
+        #expect(reloaded.claimDailyGoals([.stepGoal, .waterGoal], now: now).isEmpty)
+        let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: now)!
+        #expect(reloaded.claimDailyGoals([.waterGoal], now: tomorrow) == [.waterGoal])
+    }
+
+    @Test("A prior legacy step alert cannot be included again in a new grouped goal")
+    func priorStepAlert() {
+        let store = makeStore()
+        let now = Date()
+        store.recordSent(insight: makeInsight(type: .stepGoal, title: "Step", body: "Reached", severity: .celebration), now: now)
+        #expect(store.claimDailyGoals([.stepGoal, .waterGoal], now: now) == [.waterGoal])
+    }
+
     // MARK: - Helpers
 
     private func makeStore(

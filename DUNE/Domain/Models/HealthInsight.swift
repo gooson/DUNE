@@ -10,6 +10,7 @@ struct HealthInsight: Sendable {
         case sleepComplete
         case sleepDebt
         case stepGoal
+        case waterGoal
         case weightUpdate
         case bodyFatUpdate
         case bmiUpdate
@@ -33,6 +34,7 @@ struct HealthInsight: Sendable {
     let severity: Severity
     let date: Date
     let route: NotificationRoute?
+    let celebration: CelebrationSnapshot?
 
     init(
         type: InsightType,
@@ -40,7 +42,8 @@ struct HealthInsight: Sendable {
         body: String,
         severity: Severity,
         date: Date = Date(),
-        route: NotificationRoute? = nil
+        route: NotificationRoute? = nil,
+        celebration: CelebrationSnapshot? = nil
     ) {
         self.type = type
         self.title = title
@@ -48,5 +51,6 @@ struct HealthInsight: Sendable {
         self.severity = severity
         self.date = date
         self.route = route
+        self.celebration = celebration
     }
 }

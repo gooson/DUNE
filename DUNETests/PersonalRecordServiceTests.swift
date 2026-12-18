@@ -212,6 +212,10 @@ struct WorkoutRewardStoreTests {
 
         #expect(outcome.representativeEvent?.kind == .levelUp)
         #expect(outcome.summary.level >= 2)
+        #expect(outcome.celebration?.kind == .level)
+        #expect(outcome.celebration?.metrics.first?.value == Double(outcome.summary.level))
+        #expect(outcome.celebration?.metrics.first?.reference == 1)
+        #expect(outcome.celebration?.metrics.last?.value == Double(outcome.summary.totalPoints))
     }
 
 
@@ -253,6 +257,34 @@ struct WorkoutRewardStoreTests {
         #expect(store.evaluateReward(for: next, newPRTypes: [.longestDistance, .fastestPace]).unlockedBadges.isEmpty)
     }
 
+    @Test("PR snapshot retains actual earlier winner after records are updated")
+    func prSnapshotUsesPreviousWinner() {
+        let store = makeRewardStore()
+        let first = makeWorkout(id: "old", distance: 2_000, duration: 900)
+        _ = store.updateIfNewRecords(first)
+        _ = store.evaluateReward(for: first, newPRTypes: [.longestDistance])
+        let next = makeWorkout(id: "new", distance: 3_000, duration: 900)
+        let update = store.updateIfNewRecordsWithPrevious(next)
+        let outcome = store.evaluateReward(for: next, newPRTypes: update.newTypes, previousRecords: update.previous)
+        #expect(outcome.celebration?.kind == .personalRecord)
+        #expect(outcome.celebration?.metrics.first?.value == 3)
+        #expect(outcome.celebration?.metrics.first?.reference == 2)
+        #expect(outcome.celebration?.metrics.first?.unit == .kilometers)
+        #expect(outcome.celebration?.metrics.first?.referenceKind == .previous)
+    }
+
+    @Test("Award snapshot uses reached value and threshold, not display text")
+    func milestoneBadgeSnapshot() {
+        let store = makeRewardStore()
+        let workout = makeWorkout(id: "walk", activityType: .walking, distance: 5_000,
+                                  duration: 2_400, stepCount: 15_500)
+        let outcome = store.evaluateReward(for: workout, newPRTypes: [])
+        #expect(outcome.celebration?.kind == .badge)
+        #expect(outcome.celebration?.metrics.first?.value == 15_500)
+        #expect(outcome.celebration?.metrics.first?.reference == 15_000)
+        #expect(outcome.celebration?.metrics.first?.unit == .steps)
+    }
+
     @Test("Reward evaluation is idempotent for duplicate workout callbacks")
     func rewardEvaluationIdempotent() {
         let store = makeRewardStore()
@@ -263,6 +295,7 @@ struct WorkoutRewardStoreTests {
 
         #expect(!first.events.isEmpty)
         #expect(second.events.isEmpty)
+        #expect(second.celebration == nil)
         #expect(second.representativeEvent == nil)
     }
 }

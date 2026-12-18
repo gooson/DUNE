@@ -28,7 +28,7 @@ struct NotificationSettingsSection: View {
 
     /// Grouped insight types for display.
     private static let healthTypes: [HealthInsight.InsightType] = [
-        .hrvAnomaly, .rhrAnomaly, .sleepComplete, .sleepDebt, .stepGoal,
+        .hrvAnomaly, .rhrAnomaly, .sleepComplete, .sleepDebt, .stepGoal, .waterGoal,
         .weightUpdate, .bodyFatUpdate, .bmiUpdate
     ]
 
@@ -170,6 +170,8 @@ struct NotificationSettingsSection: View {
         )) {
             Label(type.settingsDisplayName, systemImage: type.settingsIcon)
         }
+        .accessibilityIdentifier(type == .stepGoal ? "settings-row-step-goal" :
+            type == .waterGoal ? "settings-row-water-goal" : "settings-row-\(type.rawValue)")
     }
 
     private func rescheduleBedtimeReminder() {
@@ -208,6 +210,7 @@ extension HealthInsight.InsightType {
         case .sleepComplete: "Sleep Recorded"
         case .sleepDebt: "Sleep Debt"
         case .stepGoal: "Step Goal"
+        case .waterGoal: "Water Goal"
         case .weightUpdate: "Weight Update"
         case .bodyFatUpdate: "Body Fat Update"
         case .bmiUpdate: "BMI Update"
@@ -227,6 +230,7 @@ extension HealthInsight.InsightType {
         case .sleepComplete: "moon.fill"
         case .sleepDebt: "moon.zzz.fill"
         case .stepGoal: "figure.walk"
+        case .waterGoal: "drop.fill"
         case .weightUpdate: "scalemass"
         case .bodyFatUpdate: "percent"
         case .bmiUpdate: "number"
