@@ -180,13 +180,13 @@ final class HealthTrendUITests: SeededUITestBaseCase {
         let loading = app.progressIndicators.firstMatch
         _ = loading.waitForExistence(timeout: 1)
         XCTAssertTrue(loading.waitForNonExistence(timeout: 15))
-        if !alreadyOpen {
+        let summary = app.descendants(matching: .any)["trend-comparison-summary"].firstMatch
+        if !alreadyOpen && !summary.waitForExistence(timeout: 1) {
             let compare = app.buttons["trend-mode-compare"].firstMatch
             XCTAssertTrue(compare.waitForExistence(timeout: 10))
             XCTAssertTrue(app.scrollToHittableElementIfNeeded("trend-mode-compare", maxSwipes: 5))
             compare.tap()
         }
-        let summary = app.descendants(matching: .any)["trend-comparison-summary"].firstMatch
         XCTAssertTrue(summary.waitForExistence(timeout: 10))
         return summary
     }

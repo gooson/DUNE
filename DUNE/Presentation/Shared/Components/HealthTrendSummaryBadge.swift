@@ -23,6 +23,7 @@ struct HealthTrendSummaryBadge: View {
             .font(.caption.weight(.medium))
             .foregroundStyle(comparison.metric.category.themeColor)
             .fixedSize(horizontal: false, vertical: true)
+            .accessibilityElement(children: .combine)
             .accessibilityIdentifier("health-trend-summary-\(comparison.metric.rawValue)")
         }
     }
