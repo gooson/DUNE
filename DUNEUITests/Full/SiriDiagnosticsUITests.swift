@@ -53,10 +53,20 @@ final class SiriDiagnosticsUITests: SeededUITestBaseCase {
         choosePicker("diagnostics-level", option: "Time Sensitive")
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("diagnostics-sound", maxSwipes: 8))
         let sound = element("diagnostics-sound")
-        let originalSound = sound.value as? String
-        XCTAssertNotNil(originalSound)
-        sound.auditTap()
-        XCTAssertNotEqual(sound.value as? String, originalSound)
+        guard let originalSound = sound.value as? String else {
+            return XCTFail("The sound switch must expose its current value")
+        }
+        // The AX Switch frame spans the Form row; tap the visible thumb at its trailing edge.
+        let viewport = app.windows.firstMatch.frame
+        let isDuo = (viewport.width == 466 && viewport.height == 678) ||
+            (viewport.width > 900 && viewport.height < 700)
+        let inset: CGFloat = isDuo ? 118 : sound.frame.width * 0.1
+        sound.coordinate(withNormalizedOffset: CGVector(dx: 1 - inset / sound.frame.width, dy: 0.5)).tap()
+        let changed = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value != %@", originalSound), object: sound
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [changed], timeout: 3), .completed,
+                       "The visible sound switch must change value")
         choosePicker("diagnostics-delay", option: "20 seconds")
         choosePicker("diagnostics-foreground", option: "Sound only")
 
