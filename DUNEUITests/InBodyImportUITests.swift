@@ -16,6 +16,23 @@ final class InBodyImportUITests: UITestBaseCase {
     /// XCUI may report a clipped row as hittable even when tapping its center hits the bar.
     private func revealFully(_ identifier: String, maxSwipes: Int = 16) -> XCUIElement {
         let target = element(identifier)
+        let screen = app.windows.firstMatch.frame
+        if screen.width > screen.height {
+            let scroll = app.scrollViews.firstMatch
+            for _ in 0..<maxSwipes {
+                let viewport = scroll.frame.intersection(screen).insetBy(dx: 10, dy: 24)
+                if target.exists, target.isHittable, viewport.contains(target.frame) { return target }
+                // Expanded Duo uses a side rail and a native content scroll view.
+                // Gesture directly within that scroll view to avoid the system rail.
+                if target.exists, target.frame.midY < viewport.midY {
+                    scroll.swipeDown(velocity: .slow)
+                } else {
+                    scroll.swipeUp(velocity: .slow)
+                }
+            }
+            XCTFail("Could not reveal \(identifier) in expanded viewport: \(scroll.frame); target: \(target.frame)")
+            return target
+        }
         for _ in 0..<maxSwipes {
             let window = app.frame
             let navigation = app.navigationBars.firstMatch
