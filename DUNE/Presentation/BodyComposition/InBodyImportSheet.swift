@@ -36,8 +36,11 @@ struct InBodyImportSheet: View {
 
     var body: some View {
         NavigationStack {
-            Form {
-                Color.clear.frame(width: 1, height: 1).accessibilityElement().accessibilityIdentifier(stage == .choose ? "inbody-import-screen" : "inbody-review-screen")
+            VStack(spacing: 0) {
+                Color.clear.frame(height: 1)
+                    .accessibilityElement()
+                    .accessibilityIdentifier(stage == .choose ? "inbody-import-screen" : "inbody-review-screen")
+                Form {
                 if let previewImage, stage == .choose || stage == .review {
                     Section("Report Preview") {
                         Button { showPreview = true } label: {
@@ -54,8 +57,9 @@ struct InBodyImportSheet: View {
                 case .history: historyContent
                 case .destination: destinationContent
                 }
+                }
+                .scrollContentBackground(.hidden)
             }
-            .scrollContentBackground(.hidden)
             .background { SheetWaveBackground() }
             .englishNavigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
@@ -278,12 +282,33 @@ struct InBodyImportSheet: View {
                 if index == 0 { Label("Current Measurement", systemImage: "checkmark.circle.fill") }
                 else if let date = report.date {
                     let duplicate = records.contains { Calendar.current.isDate($0.date, equalTo: date, toGranularity: .minute) }
-                    Toggle(isOn: Binding(get: { selectedHistory.contains(index) }, set: { if $0 { selectedHistory.insert(index) } else { selectedHistory.remove(index) } })) {
-                        VStack(alignment: .leading) {
-                            Text(date.formatted(date: .abbreviated, time: .shortened))
-                            if duplicate { Text("Already Saved").font(.caption) }
+                    Button {
+                        if selectedHistory.contains(index) { selectedHistory.remove(index) }
+                        else { selectedHistory.insert(index) }
+                    } label: {
+                        HStack(spacing: DS.Spacing.md) {
+                            Image(systemName: selectedHistory.contains(index) ? "checkmark.circle.fill" : "circle")
+                                .foregroundStyle(DS.Color.body)
+                            VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                                Text(date.formatted(date: .abbreviated, time: .shortened)).foregroundStyle(.primary)
+                                HStack(spacing: DS.Spacing.sm) {
+                                    ForEach([InBodyMetric.weight, .skeletalMuscleMass, .bodyFatPercentage], id: \.self) { metric in
+                                        if let value = report.values[metric] {
+                                            Text("\(value.formatted()) \(metric.unit)")
+                                                .font(.caption).foregroundStyle(.secondary)
+                                                .accessibilityLabel(Text(verbatim: "\(metric.label): \(value.formatted()) \(metric.unit)"))
+                                        }
+                                    }
+                                }
+                                if duplicate { Text("Already Saved").font(.caption).foregroundStyle(.secondary) }
+                            }
+                            Spacer()
                         }
-                    }.disabled(duplicate || date >= self.date)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(selectedHistory.contains(index) ? .isSelected : [])
+                    .disabled(duplicate || date >= self.date)
                     .accessibilityIdentifier("inbody-history-toggle-\(index)")
                 }
             }
@@ -293,6 +318,7 @@ struct InBodyImportSheet: View {
         Group {
             Section("DUNE") {
                 LabeledContent("Records to Save", value: (1 + selectedHistory.count).formatted())
+                    .accessibilityIdentifier("inbody-save-count")
                 Text("All reviewed values are saved in DUNE.")
             }
             Section("Health App") {

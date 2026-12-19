@@ -75,6 +75,7 @@ struct InBodyReportDetailView: View {
                 Button { showTrend = true } label: {
                     Label("View Trends", systemImage: "chart.xyaxis.line")
                 }
+                .accessibilityIdentifier("inbody-view-trends")
             }
         }
     }
