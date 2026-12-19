@@ -27,7 +27,8 @@ struct AppSchemaTests {
         #expect(currentModelNames.contains("WorkoutLocationRecord"))
         #expect(currentModelNames.contains("ExerciseNoteRecord"))
         #expect(currentModelNames.contains("PendingWorkoutReflection"))
-        #expect(currentModelNames.count == 16)
+        #expect(currentModelNames.contains("InBodyMeasurementRecord"))
+        #expect(currentModelNames.count == 17)
     }
 
     @Test("Schema builds an in-memory model container")

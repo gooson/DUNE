@@ -14,7 +14,7 @@ REPO = next(p for p in HERE.parents if (p / "DUNE").is_dir())
 DATA = runpy.run_path(str(HERE / "screen-catalog.py"))
 GROUPS = DATA["GROUPS"]
 INLINE = DATA["INLINE"]
-ACTIVITY_INLINE = DATA["ACTIVITY_INLINE"]
+NAMED_INLINE = DATA["NAMED_INLINE"]
 PREFIXES = ["T", "A", "W", "H", "P", "L", "S"]
 
 
@@ -33,7 +33,7 @@ def sources():
 
 def catalog(index):
     rows = []
-    inline_ids = {entry[0] for entry in ACTIVITY_INLINE}
+    inline_ids = {entry[0] for entry in NAMED_INLINE}
     for (group, definitions), prefix in zip(GROUPS.items(), PREFIXES):
         candidates = (f"{prefix}{number:02d}" for number in range(1, len(definitions) + len(inline_ids) + 1))
         available_ids = (identifier for identifier in candidates if identifier not in inline_ids)
@@ -45,22 +45,21 @@ def catalog(index):
             rows.append(dict(id=identifier, group=group, title=title,
                              parent=parent, kind=kind, anatomy=anatomy,
                              type=view_type, source=str(path), line=line))
-    # A21 is a real inline sheet property, not a fabricated standalone View.
-    # Insert after existing Activity rows without renumbering any prior screen.
-    for identifier, title, relative, property_name, parent, kind, anatomy in ACTIVITY_INLINE:
+    # Insert source-backed inline presentations without changing existing screen IDs.
+    for identifier, group, title, relative, owner, property_name, parent, kind, anatomy in NAMED_INLINE:
         path = REPO / "DUNE/Presentation" / relative
         if not path.is_file():
             raise ValueError(f"inline presentation source missing: {relative}")
         body = path.read_text(encoding="utf-8", errors="ignore")
         pattern = rf"(?m)^[ \t]*private[ \t]+var[ \t]+{re.escape(property_name)}[ \t]*:[ \t]*some[ \t]+View[ \t]*\{{"
         matches = list(re.finditer(pattern, body))
-        if len(matches) != 1 or "struct RewardProgressSection: View" not in body:
+        if len(matches) != 1 or f"struct {owner}: View" not in body:
             raise ValueError(f"inline presentation owner/property not unique: {relative}:{property_name}")
-        row = dict(id=identifier, group="활동 · 분석", title=title, parent=parent,
-                   kind=kind, anatomy=anatomy, type=f"RewardProgressSection.{property_name}",
+        row = dict(id=identifier, group=group, title=title, parent=parent,
+                   kind=kind, anatomy=anatomy, type=f"{owner}.{property_name}",
                    source=str(path.relative_to(REPO)), line=body.count("\n", 0, matches[0].start()) + 1)
-        activity_indices = [i for i, item in enumerate(rows) if item["group"] == row["group"]]
-        insertion = next((i for i in activity_indices if rows[i]["id"] > identifier), activity_indices[-1] + 1)
+        group_indices = [i for i, item in enumerate(rows) if item["group"] == group]
+        insertion = next((i for i in group_indices if rows[i]["id"] > identifier), group_indices[-1] + 1)
         rows.insert(insertion, row)
     for number, (group, title, filename, parent, kind, anatomy) in enumerate(INLINE, 1):
         matches = list((REPO / "DUNE/Presentation").rglob(filename))

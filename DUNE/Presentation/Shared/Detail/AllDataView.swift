@@ -5,11 +5,21 @@ struct AllDataView: View {
     let category: HealthMetric.Category
     var readinessRecordPeriod: String?
 
-    @State private var viewModel = AllDataViewModel()
+    @State private var viewModel: AllDataViewModel
     @Environment(\.appTheme) private var theme
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ScaledMetric(relativeTo: .title2) private var iconSize: CGFloat = 30
+
+    init(
+        category: HealthMetric.Category,
+        readinessRecordPeriod: String? = nil,
+        bodyHistory: InBodyUnifiedBodyHistory? = nil
+    ) {
+        self.category = category
+        self.readinessRecordPeriod = readinessRecordPeriod
+        _viewModel = State(initialValue: AllDataViewModel(bodyService: bodyHistory, historyService: bodyHistory))
+    }
 
     private var palette: ScoreHeroPalette { ScoreHeroPalette(theme: theme, colorScheme: colorScheme) }
 

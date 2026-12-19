@@ -516,7 +516,7 @@ enum AppOwnedBackup {
     }
 
     private static let tables: [Table] = [
-        exerciseRecordTable, workoutSetTable, bodyCompositionRecordTable,
+        exerciseRecordTable, workoutSetTable, bodyCompositionRecordTable, inBodyMeasurementRecordTable,
         customExerciseTable, workoutTemplateTable, injuryRecordTable,
         habitDefinitionTable, habitLogTable, userCategoryTable,
         exerciseDefaultRecordTable, hourlyScoreSnapshotTable, postureAssessmentRecordTable,
@@ -593,6 +593,19 @@ enum AppOwnedBackup {
           .init("memo", \.memo),
           .init("createdAt", \.createdAt),
       ])
+
+    private static let inBodyMeasurementRecordTable = Table("InBodyMeasurementRecord", create: { _ in
+        // Fields are overwritten before insertion during restore.
+        InBodyMeasurementRecord.emptyForRestore()
+    }, identity: { $0.id.uuidString }, fields: [
+        .init("id", \.id),
+        .init("bodyRecordID", \.bodyRecordID),
+        .init("date", \.date),
+        .init("sourceRawValue", \.sourceRawValue),
+        .init("syncStateRawValue", \.syncStateRawValue),
+        .init("payload", \.payload),
+        .init("ownsBodyRecord", \.ownsBodyRecord),
+    ])
 
     private static let customExerciseTable = Table("CustomExercise", create: { _ in CustomExercise(name: "", category: .strength, inputType: .setsRepsWeight, primaryMuscles: [], equipment: .bodyweight) },
       identity: { $0.id.uuidString }, fields: [
@@ -1098,6 +1111,22 @@ enum AppOwnedBackup {
     }
 
     private static func validateReferences(_ result: [String: [Row]]) throws {
+        let bodyIDs = Set(result["BodyCompositionRecord", default: []].map(\.identity))
+        for row in result["InBodyMeasurementRecord", default: []] {
+            let decoder = JSONDecoder()
+            guard let link = row.fields["bodyRecordID"], let payload = row.fields["payload"],
+                  let dateBytes = row.fields["date"], let sourceBytes = row.fields["sourceRawValue"],
+                  let stateBytes = row.fields["syncStateRawValue"]
+            else { throw Failure.invalidArchive }
+            let bodyID = try decoder.decode(UUID.self, from: link)
+            guard bodyIDs.contains(bodyID.uuidString) else { throw Failure.missingParent }
+            let measurement = try decoder.decode(InBodyMeasurement.self, from: decoder.decode(Data.self, from: payload))
+            let date = try decoder.decode(Date.self, from: dateBytes)
+            guard measurement.date == date, measurement.isValid(),
+                  InBodyImportSource(rawValue: try decoder.decode(String.self, from: sourceBytes)) != nil,
+                  InBodySyncState(rawValue: try decoder.decode(String.self, from: stateBytes)) != nil
+            else { throw Failure.invalidArchive }
+        }
         for row in result["ExerciseDefaultRecord", default: []] { _ = try defaultDefinitionID(in: row) }
         for row in result["ExerciseNoteRecord", default: []] {
             let identifier = try defaultDefinitionID(in: row)
@@ -1207,13 +1236,15 @@ enum AppOwnedBackup {
         guard archive.version == 1 else { throw Failure.unsupportedVersion }
         let expectedTables = Set(tables.map(\.name))
         let archivedTables = Set(archive.tables.keys)
-        // V20 archives predate both note entities. No other absent or unknown table is accepted.
-        guard archivedTables == expectedTables
-                || archivedTables == expectedTables.subtracting(["ExerciseNoteRecord", "PendingWorkoutReflection"])
+        // Older archives lack the additive InBody table; V20 archives also lack note entities.
+        let previousTables = expectedTables.subtracting(["InBodyMeasurementRecord"])
+        guard archivedTables == expectedTables || archivedTables == previousTables
+                || archivedTables == previousTables.subtracting(["ExerciseNoteRecord", "PendingWorkoutReflection"])
         else { throw Failure.invalidArchive }
         var incomingTables = archive.tables
         incomingTables["ExerciseNoteRecord"] = incomingTables["ExerciseNoteRecord"] ?? []
         incomingTables["PendingWorkoutReflection"] = incomingTables["PendingWorkoutReflection"] ?? []
+        incomingTables["InBodyMeasurementRecord"] = incomingTables["InBodyMeasurementRecord"] ?? []
         try validateReferences(incomingTables)
         try archive.preferences.validate()
 

@@ -1,0 +1,649 @@
+{
+  "source_revision": "35ee14d1786554af466f3d9573ea1880db95d5c1",
+  "fixture": "Synthetic InBody report, no user data; --uitest-inbody-import",
+  "locales": [
+    "en_US"
+  ],
+  "devices": {
+    "iphone": {
+      "label": "iPhone 17",
+      "verification": "passed",
+      "result_bundle": "Test-DUNEUITests-2026.12.19_22-09-21-+0900.xcresult",
+      "captures": {
+        "inbody-two-record-trend": {
+          "screen": "H22",
+          "title": "체중·골격근량·체지방률 추이",
+          "file": "iphone/inbody-two-record-trend.png",
+          "sha256": "134b1dfc8b85b6d224707ac7eb2b21f3c93c1b3f4acfc285df5e5e415b5fbb1e",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "attachment": "inbody-two-record-trend_0_2871FC13-F1F3-4345-ABDC-79DDE4D896CA.png",
+          "timestamp": 1797685825.813,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-09-21-+0900.xcresult",
+          "source_revision": "35ee14d1786554af466f3d9573ea1880db95d5c1",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-detail-fat": {
+          "screen": "H21",
+          "title": "부위별 체지방 판정",
+          "file": "iphone/inbody-detail-fat.png",
+          "sha256": "41dfe3ec0ff481540ff1150938b2ba1f8a99fc8a4d9f01fa0fac1110b2d70f06",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "attachment": "inbody-detail-fat_0_EAD00EE3-A352-4EE3-BE34-65556EAFC8C0.png",
+          "timestamp": 1797685823.777,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-09-21-+0900.xcresult",
+          "source_revision": "35ee14d1786554af466f3d9573ea1880db95d5c1",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-detail-muscle": {
+          "screen": "H21",
+          "title": "인바디 상세 및 부위별 근육 판정",
+          "file": "iphone/inbody-detail-muscle.png",
+          "sha256": "5a5fa1de5997fc4b0ca6bc72740aefea64249c6cb9416bb855fc025a38f846b8",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "attachment": "inbody-detail-muscle_0_6BD9E19C-8AEA-41EC-BF14-98AB6DAF039D.png",
+          "timestamp": 1797685819.631,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-09-21-+0900.xcresult",
+          "source_revision": "35ee14d1786554af466f3d9573ea1880db95d5c1",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-unified-body-history": {
+          "screen": "H06",
+          "title": "통합 신체 기록 두 건",
+          "file": "iphone/inbody-unified-body-history.png",
+          "sha256": "6e5f8be1ecee7b7c7417611f069041c2aa62e0bfdfcc8a7959b2c84e0a7735de",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "attachment": "inbody-unified-body-history_0_C708BC9F-50CD-482F-9288-55B053069720.png",
+          "timestamp": 1797685816.453,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-09-21-+0900.xcresult",
+          "source_revision": "35ee14d1786554af466f3d9573ea1880db95d5c1",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-saved-wellness": {
+          "screen": "H01",
+          "title": "신체 변화와 저장 확인",
+          "file": "iphone/inbody-saved-wellness.png",
+          "sha256": "cfae47c6af2916b259174d276d9d40d498355c04482f8a90e6049c19fb2a0b6e",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "attachment": "inbody-saved-wellness_0_D1F61DF5-DF6A-4B81-9BE2-B9C91F73A763.png",
+          "timestamp": 1797685813.432,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-09-21-+0900.xcresult",
+          "source_revision": "35ee14d1786554af466f3d9573ea1880db95d5c1",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-save-destination": {
+          "screen": "H20",
+          "title": "저장 위치와 기록 수",
+          "file": "iphone/inbody-save-destination.png",
+          "sha256": "5729ba69572dca68eb2ba02233037244e1ee0fb82cede757f7b04ec1f2984699",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "attachment": "inbody-save-destination_0_C59F8CC9-613C-4359-BCB8-2CABDAD9A2C5.png",
+          "timestamp": 1797685804.398,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-09-21-+0900.xcresult",
+          "source_revision": "35ee14d1786554af466f3d9573ea1880db95d5c1",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-past-selection": {
+          "screen": "H20",
+          "title": "과거 기록 선택",
+          "file": "iphone/inbody-past-selection.png",
+          "sha256": "2c78416d90006bf37ac4c73f58bc911bf297cc33a4f5e8285f4e19a4f527f3a2",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "attachment": "inbody-past-selection_0_7523D4AB-E53B-46B8-BE2F-B68A015A0B0C.png",
+          "timestamp": 1797685800.655,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-09-21-+0900.xcresult",
+          "source_revision": "35ee14d1786554af466f3d9573ea1880db95d5c1",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-review-measurements": {
+          "screen": "H20",
+          "title": "인식한 측정값 검토",
+          "file": "iphone/inbody-review-measurements.png",
+          "sha256": "5531c370d0ff6b490b651b726a5d30751fa8e46e53460217b02c1dd31d070994",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "attachment": "inbody-review-measurements_0_E6F9B0FA-8E4F-43D3-BDF5-7BB019F98C3C.png",
+          "timestamp": 1797685796.532,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-09-21-+0900.xcresult",
+          "source_revision": "35ee14d1786554af466f3d9573ea1880db95d5c1",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-import-choices": {
+          "screen": "H20",
+          "title": "가져오기 방식 선택",
+          "file": "iphone/inbody-import-choices.png",
+          "sha256": "f0168545b542e3f32c8983436e22ba40fdf106eb9fe0ca31301da91864e42afc",
+          "pixels": [
+            1206,
+            2622
+          ],
+          "attachment": "inbody-import-choices_0_33664C04-1EBE-4AA1-B203-AB42F314B2F4.png",
+          "timestamp": 1797685793.448,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-09-21-+0900.xcresult",
+          "source_revision": "35ee14d1786554af466f3d9573ea1880db95d5c1",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        }
+      }
+    },
+    "ipad": {
+      "label": "iPad Pro 13-inch (M5)",
+      "verification": "passed",
+      "result_bundle": "Test-DUNEUITests-2026.12.19_22-08-08-+0900.xcresult",
+      "captures": {
+        "inbody-two-record-trend": {
+          "screen": "H22",
+          "title": "체중·골격근량·체지방률 추이",
+          "file": "ipad/inbody-two-record-trend.png",
+          "sha256": "0da892c9d09d1f02180432e36e19309f1747242e8c41f2d1d4cdb5ee5a247262",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "attachment": "inbody-two-record-trend_0_BE05D42C-3BCC-4433-970F-18051455352B.png",
+          "timestamp": 1797685757.208,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-08-08-+0900.xcresult",
+          "source_revision": "35ee14d1786554af466f3d9573ea1880db95d5c1",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-detail-fat": {
+          "screen": "H21",
+          "title": "부위별 체지방 판정",
+          "file": "ipad/inbody-detail-fat.png",
+          "sha256": "23d19a24dbb410bb11b90b9cbaa6635218188a42a87619eb3b7885aeaa34f52f",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "attachment": "inbody-detail-fat_0_9407F605-5609-4921-B5AC-C195DC98F062.png",
+          "timestamp": 1797685755.059,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-08-08-+0900.xcresult",
+          "source_revision": "35ee14d1786554af466f3d9573ea1880db95d5c1",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-detail-muscle": {
+          "screen": "H21",
+          "title": "인바디 상세 및 부위별 근육 판정",
+          "file": "ipad/inbody-detail-muscle.png",
+          "sha256": "143e0ff3f90383923619e8ea2848af63a4b834a7ac45aa0750a74c88ad6c1220",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "attachment": "inbody-detail-muscle_0_40449B3F-EFD8-4F91-ABC0-AA1D37419C68.png",
+          "timestamp": 1797685750.748,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-08-08-+0900.xcresult",
+          "source_revision": "35ee14d1786554af466f3d9573ea1880db95d5c1",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-unified-body-history": {
+          "screen": "H06",
+          "title": "통합 신체 기록 두 건",
+          "file": "ipad/inbody-unified-body-history.png",
+          "sha256": "e3925a9f0c4f0a4d9fc3f634998f7dc8025e955fbee85d77da278410be5df9b3",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "attachment": "inbody-unified-body-history_0_F934E5F3-3102-4193-A057-38A90E560852.png",
+          "timestamp": 1797685747.5,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-08-08-+0900.xcresult",
+          "source_revision": "35ee14d1786554af466f3d9573ea1880db95d5c1",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-saved-wellness": {
+          "screen": "H01",
+          "title": "신체 변화와 저장 확인",
+          "file": "ipad/inbody-saved-wellness.png",
+          "sha256": "893a4756504a6bcade1ea8991b4ea77d9e378e2b4b091904033ed0e9362f2449",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "attachment": "inbody-saved-wellness_0_41FE66A8-4103-4A27-A736-C27B9846D570.png",
+          "timestamp": 1797685744.416,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-08-08-+0900.xcresult",
+          "source_revision": "35ee14d1786554af466f3d9573ea1880db95d5c1",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-save-destination": {
+          "screen": "H20",
+          "title": "저장 위치와 기록 수",
+          "file": "ipad/inbody-save-destination.png",
+          "sha256": "e50eba11c457dceefd47fc68da46c8f6f3ffd9d5032112101affc9db2b3549e9",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "attachment": "inbody-save-destination_0_5ABA3A89-17B6-4232-BC65-8CF7327620BF.png",
+          "timestamp": 1797685741.056,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-08-08-+0900.xcresult",
+          "source_revision": "35ee14d1786554af466f3d9573ea1880db95d5c1",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-past-selection": {
+          "screen": "H20",
+          "title": "과거 기록 선택",
+          "file": "ipad/inbody-past-selection.png",
+          "sha256": "fd89bbc9ca586df43b7213730558df150f668b3c334290e92e6c1905b94b6cf2",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "attachment": "inbody-past-selection_0_0FA341EF-E540-49B9-A87C-AF4F49D2C9B3.png",
+          "timestamp": 1797685737.216,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-08-08-+0900.xcresult",
+          "source_revision": "35ee14d1786554af466f3d9573ea1880db95d5c1",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-review-measurements": {
+          "screen": "H20",
+          "title": "인식한 측정값 검토",
+          "file": "ipad/inbody-review-measurements.png",
+          "sha256": "964af0723b568d79bf7060ff58092ebe546079c47058b89b2aaae94737864fe6",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "attachment": "inbody-review-measurements_0_53BB3256-3AE0-4C6B-AA3D-8CB9F8BD8B0E.png",
+          "timestamp": 1797685732.972,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-08-08-+0900.xcresult",
+          "source_revision": "35ee14d1786554af466f3d9573ea1880db95d5c1",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-import-choices": {
+          "screen": "H20",
+          "title": "가져오기 방식 선택",
+          "file": "ipad/inbody-import-choices.png",
+          "sha256": "c4abbc010f57ba0bc26c330eff3e15d77fe68699a364bf56bad26d9e3e630e65",
+          "pixels": [
+            2064,
+            2752
+          ],
+          "attachment": "inbody-import-choices_0_6A377D4C-F66B-45DF-A4BE-2FBF506D4D1E.png",
+          "timestamp": 1797685729.865,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-08-08-+0900.xcresult",
+          "source_revision": "35ee14d1786554af466f3d9573ea1880db95d5c1",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        }
+      }
+    },
+    "duo-close": {
+      "label": "iPhone Duo 접힘",
+      "verification": "passed",
+      "result_bundle": "Test-DUNEUITests-2026.12.19_22-02-52-+0900.xcresult",
+      "captures": {
+        "inbody-two-record-trend": {
+          "screen": "H22",
+          "title": "체중·골격근량·체지방률 추이",
+          "file": "duo-close/inbody-two-record-trend.png",
+          "sha256": "f15a068d40994b6e8545af817839434e5fb2c1b13bdde11c1c113d9e6b019998",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "attachment": "inbody-two-record-trend_0_61DF583B-E949-4A14-921B-84F8B718E376.png",
+          "timestamp": 1797685469.939,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-02-52-+0900.xcresult",
+          "source_revision": "2313fb7f29471c49b1b02dc3cc58d60f78a16c5d",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-detail-fat": {
+          "screen": "H21",
+          "title": "부위별 체지방 판정",
+          "file": "duo-close/inbody-detail-fat.png",
+          "sha256": "92c221fb97b612a314f08c7d85fede618fa39297a9cb342181b7e842920abcae",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "attachment": "inbody-detail-fat_0_0946BF76-65C2-4DF6-960C-A3023907FCF7.png",
+          "timestamp": 1797685467.835,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-02-52-+0900.xcresult",
+          "source_revision": "2313fb7f29471c49b1b02dc3cc58d60f78a16c5d",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-detail-muscle": {
+          "screen": "H21",
+          "title": "인바디 상세 및 부위별 근육 판정",
+          "file": "duo-close/inbody-detail-muscle.png",
+          "sha256": "00654f1d1bb6eb7972568e04dc11a1fc7e6a97b3676aa8368b20b3e529a66ac8",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "attachment": "inbody-detail-muscle_0_D791C978-74D9-4503-8A08-06B664B38B79.png",
+          "timestamp": 1797685463.646,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-02-52-+0900.xcresult",
+          "source_revision": "2313fb7f29471c49b1b02dc3cc58d60f78a16c5d",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-unified-body-history": {
+          "screen": "H06",
+          "title": "통합 신체 기록 두 건",
+          "file": "duo-close/inbody-unified-body-history.png",
+          "sha256": "5460b5886629b6a06bde2d1cae24410d4529daea712544c473c0ff941fe64c92",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "attachment": "inbody-unified-body-history_0_440BD385-659F-41F8-92F4-054AD90520F7.png",
+          "timestamp": 1797685460.468,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-02-52-+0900.xcresult",
+          "source_revision": "2313fb7f29471c49b1b02dc3cc58d60f78a16c5d",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-saved-wellness": {
+          "screen": "H01",
+          "title": "신체 변화와 저장 확인",
+          "file": "duo-close/inbody-saved-wellness.png",
+          "sha256": "84863ef57db54ea592b68db249577779edcea6f58fcb562a6ea81adc995b1586",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "attachment": "inbody-saved-wellness_0_0293DA04-A285-437C-A184-5D020CDC6297.png",
+          "timestamp": 1797685457.446,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-02-52-+0900.xcresult",
+          "source_revision": "2313fb7f29471c49b1b02dc3cc58d60f78a16c5d",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-save-destination": {
+          "screen": "H20",
+          "title": "저장 위치와 기록 수",
+          "file": "duo-close/inbody-save-destination.png",
+          "sha256": "b90f349cc08a8636541787322e3de1ce72e4404950b2d39b95fc63bedb2bdfac",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "attachment": "inbody-save-destination_0_635AD2D0-337F-4218-B77D-147C9F3EF77A.png",
+          "timestamp": 1797685445.786,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-02-52-+0900.xcresult",
+          "source_revision": "2313fb7f29471c49b1b02dc3cc58d60f78a16c5d",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-past-selection": {
+          "screen": "H20",
+          "title": "과거 기록 선택",
+          "file": "duo-close/inbody-past-selection.png",
+          "sha256": "e386bc974144a6ec0bfcc753d5fe3612ac8f851d019480a8fff34f16d4b10ca8",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "attachment": "inbody-past-selection_0_D3FFBAFA-C81D-418D-8B14-5A5D6DF6B465.png",
+          "timestamp": 1797685441.997,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-02-52-+0900.xcresult",
+          "source_revision": "2313fb7f29471c49b1b02dc3cc58d60f78a16c5d",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-review-measurements": {
+          "screen": "H20",
+          "title": "인식한 측정값 검토",
+          "file": "duo-close/inbody-review-measurements.png",
+          "sha256": "65b90dfb50cf182e13e1614bbc8b66d0367ab31e6b9281368c0788bd70aab565",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "attachment": "inbody-review-measurements_0_E9004D97-0736-4430-81EF-46F9D329BA89.png",
+          "timestamp": 1797685437.786,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-02-52-+0900.xcresult",
+          "source_revision": "2313fb7f29471c49b1b02dc3cc58d60f78a16c5d",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-import-choices": {
+          "screen": "H20",
+          "title": "가져오기 방식 선택",
+          "file": "duo-close/inbody-import-choices.png",
+          "sha256": "a7434c0978c0eb96de28dbdf463804f7b2394fea1c3294c4d1e30a52d18bd8b0",
+          "pixels": [
+            1398,
+            2034
+          ],
+          "attachment": "inbody-import-choices_0_1FC3BF4F-7A49-40AC-933D-9FF4F8A3C952.png",
+          "timestamp": 1797685434.782,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-02-52-+0900.xcresult",
+          "source_revision": "2313fb7f29471c49b1b02dc3cc58d60f78a16c5d",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        }
+      }
+    },
+    "duo-open": {
+      "label": "iPhone Duo 펼침 (가로)",
+      "verification": "passed",
+      "result_bundle": "Test-DUNEUITests-2026.12.19_22-06-52-+0900.xcresult",
+      "captures": {
+        "inbody-two-record-trend": {
+          "screen": "H22",
+          "title": "체중·골격근량·체지방률 추이",
+          "file": "duo-open/inbody-two-record-trend.png",
+          "sha256": "8a1322bbc29deaeb7d051d37a48298d29de1b9c337555a5f992a1d0d2e3c4fc5",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "attachment": "inbody-two-record-trend_0_42D8317B-A3D6-4118-B77B-E3947CBB9852.png",
+          "timestamp": 1797685666.804,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-06-52-+0900.xcresult",
+          "source_revision": "35ee14d1786554af466f3d9573ea1880db95d5c1",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-detail-fat": {
+          "screen": "H21",
+          "title": "부위별 체지방 판정",
+          "file": "duo-open/inbody-detail-fat.png",
+          "sha256": "2d1072ae25524893336ad8787b2ce001de32cdd37176b028f74e48903733c1f7",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "attachment": "inbody-detail-fat_0_64A9CCA8-E4F3-4B1B-9CE9-A0CDEF6E8C13.png",
+          "timestamp": 1797685664.592,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-06-52-+0900.xcresult",
+          "source_revision": "35ee14d1786554af466f3d9573ea1880db95d5c1",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-detail-muscle": {
+          "screen": "H21",
+          "title": "인바디 상세 및 부위별 근육 판정",
+          "file": "duo-open/inbody-detail-muscle.png",
+          "sha256": "357b89e4f6ada6670f47d3590773c41aa9cc846002f3761aa2cd03219945ded1",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "attachment": "inbody-detail-muscle_0_22BF5980-B621-4520-94A4-CC8D7191EB0C.png",
+          "timestamp": 1797685660.329,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-06-52-+0900.xcresult",
+          "source_revision": "35ee14d1786554af466f3d9573ea1880db95d5c1",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-unified-body-history": {
+          "screen": "H06",
+          "title": "통합 신체 기록 두 건",
+          "file": "duo-open/inbody-unified-body-history.png",
+          "sha256": "b4e4d995d38e5dd86d62369dcca39ce83d0465dacf173a51f2b57f4108686f76",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "attachment": "inbody-unified-body-history_0_74A5481B-0AE7-4277-8F78-D661CAFC18E6.png",
+          "timestamp": 1797685656.97,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-06-52-+0900.xcresult",
+          "source_revision": "35ee14d1786554af466f3d9573ea1880db95d5c1",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-saved-wellness": {
+          "screen": "H01",
+          "title": "신체 변화와 저장 확인",
+          "file": "duo-open/inbody-saved-wellness.png",
+          "sha256": "90ee20cc6edb26933b28ccfc71ff85a876719a04f17ec31a7f601a5d722e3641",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "attachment": "inbody-saved-wellness_0_47F14954-52C3-43D8-AC46-0E7E805B948E.png",
+          "timestamp": 1797685653.813,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-06-52-+0900.xcresult",
+          "source_revision": "35ee14d1786554af466f3d9573ea1880db95d5c1",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-save-destination": {
+          "screen": "H20",
+          "title": "저장 위치와 기록 수",
+          "file": "duo-open/inbody-save-destination.png",
+          "sha256": "b5c599d7cf73e863833e5226e7bea4972e4053e137b05681ed17b1875e1bcf13",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "attachment": "inbody-save-destination_0_B9016A94-B3ED-4BA2-9E11-24DC58B1A16E.png",
+          "timestamp": 1797685644.999,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-06-52-+0900.xcresult",
+          "source_revision": "35ee14d1786554af466f3d9573ea1880db95d5c1",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-past-selection": {
+          "screen": "H20",
+          "title": "과거 기록 선택",
+          "file": "duo-open/inbody-past-selection.png",
+          "sha256": "513798b6b1cfc2920611557fcd0dc8582a17ce81b4b4520472131491d91174a3",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "attachment": "inbody-past-selection_0_D2AD8CBC-2D98-4C29-9F3F-29A700206B1C.png",
+          "timestamp": 1797685641.18,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-06-52-+0900.xcresult",
+          "source_revision": "35ee14d1786554af466f3d9573ea1880db95d5c1",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-review-measurements": {
+          "screen": "H20",
+          "title": "인식한 측정값 검토",
+          "file": "duo-open/inbody-review-measurements.png",
+          "sha256": "8c0eadf11a6b5dabdc67017b4a5456b6511d125f2a5da0771f9715140cac6ebb",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "attachment": "inbody-review-measurements_0_56817C83-1C01-45BF-B080-FB1CEAC48EC5.png",
+          "timestamp": 1797685636.988,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-06-52-+0900.xcresult",
+          "source_revision": "35ee14d1786554af466f3d9573ea1880db95d5c1",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        },
+        "inbody-import-choices": {
+          "screen": "H20",
+          "title": "가져오기 방식 선택",
+          "file": "duo-open/inbody-import-choices.png",
+          "sha256": "b66e1468d887168df812890ad42835b88cedd24ed70e694c1ec3a0236ea4faef",
+          "pixels": [
+            2006,
+            2852
+          ],
+          "attachment": "inbody-import-choices_0_DD96E9DE-A416-4415-B6EB-293900EFCBF8.png",
+          "timestamp": 1797685633.88,
+          "result_bundle": "Test-DUNEUITests-2026.12.19_22-06-52-+0900.xcresult",
+          "source_revision": "35ee14d1786554af466f3d9573ea1880db95d5c1",
+          "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+          "capture_kind": "XCTest native PNG",
+          "locale": "en_US"
+        }
+      }
+    }
+  }
+}
