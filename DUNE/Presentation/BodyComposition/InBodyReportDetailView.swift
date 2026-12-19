@@ -5,6 +5,7 @@ import Charts
 struct InBodyReportDetailView: View {
     let record: InBodyMeasurementRecord
     @Environment(\.modelContext) private var context
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @Query(sort: \InBodyMeasurementRecord.date) private var history: [InBodyMeasurementRecord]
     @State private var regionKind: RegionKind = .muscle
     @State private var showTrend = false
@@ -103,6 +104,8 @@ struct InBodyReportDetailView: View {
                         anatomy(front: true, grades: grades)
                         anatomy(front: false, grades: grades)
                     }
+                    .frame(maxWidth: 520)
+                    .frame(maxWidth: .infinity)
                     ForEach(InBodyRegion.allCases, id: \.self) { region in
                         HStack { Text(region.label); Spacer(); Text(grades[region]?.label ?? String(localized: "Not Recorded"))
                             .foregroundStyle(gradeColor(grades[region])) }
@@ -126,9 +129,10 @@ struct InBodyReportDetailView: View {
                     }
                 }
                 .frame(width: 724, height: 1448)
-                .scaleEffect(scale, anchor: .topLeading)
+                .scaleEffect(scale)
+                .position(x: geometry.size.width / 2, y: geometry.size.height / 2)
             }
-            .frame(height: 230)
+            .frame(height: sizeClass == .regular ? 300 : 230)
             Text(front ? String(localized: "Front") : String(localized: "Back")).font(.caption).foregroundStyle(.secondary)
         }
     }
