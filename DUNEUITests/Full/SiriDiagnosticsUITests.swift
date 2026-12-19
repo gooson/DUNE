@@ -134,8 +134,14 @@ final class SiriDiagnosticsUITests: SeededUITestBaseCase {
         launchApp(with: configuration)
         navigateToSettings()
         let entry = element("settings-hub-diagnostics")
-        XCTAssertTrue(entry.waitForExistence(timeout: 8))
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("settings-hub-diagnostics", maxSwipes: 8))
+        let wide = app.windows.firstMatch.frame.width >= 700
+        if wide {
+            let home = app.descendants(matching: .any)["settings-hub-home"].firstMatch
+            XCTAssertTrue(app.revealFullyVisible("settings-hub-diagnostics", in: home))
+        } else {
+            XCTAssertTrue(entry.waitForExistence(timeout: 8))
+            XCTAssertTrue(app.scrollToHittableElementIfNeeded("settings-hub-diagnostics", maxSwipes: 8))
+        }
         addScreenshotAttachment(named: "S01 Korean diagnostics entry")
         VisualAudit.capture("S01 Korean diagnostics entry")
         entry.auditTap()
@@ -145,15 +151,24 @@ final class SiriDiagnosticsUITests: SeededUITestBaseCase {
         addScreenshotAttachment(named: "S01 Korean diagnostics top")
         VisualAudit.capture("S01 Korean diagnostics top")
 
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("diagnostics-schedule", maxSwipes: 8))
+        XCTAssertTrue(revealCaptureControl("diagnostics-schedule", wide: wide))
         addScreenshotAttachment(named: "S01 Korean diagnostics options")
         VisualAudit.capture("S01 Korean diagnostics options")
         element("diagnostics-schedule").auditTap()
         XCTAssertTrue(element("diagnostics-receipt").waitForExistence(timeout: 8))
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("diagnostics-result-speech", maxSwipes: 10))
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("diagnostics-result-chime", maxSwipes: 10))
+        XCTAssertTrue(revealCaptureControl("diagnostics-result-speech", wide: wide))
+        XCTAssertTrue(revealCaptureControl("diagnostics-result-chime", wide: wide))
         addScreenshotAttachment(named: "S01 Korean diagnostics receipt and observations")
         VisualAudit.capture("S01 Korean diagnostics receipt and observations")
+    }
+
+    private func revealCaptureControl(_ identifier: String, wide: Bool) -> Bool {
+        if wide {
+            // In a split Settings hub, scroll the diagnostics Form, not its sidebar.
+            let form = app.collectionViews.firstMatch
+            return app.revealFullyVisible(identifier, in: form)
+        }
+        return app.scrollToHittableElementIfNeeded(identifier, maxSwipes: 10)
     }
 
     private func choosePicker(_ identifier: String, option: String) {
