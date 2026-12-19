@@ -3,7 +3,7 @@ import SwiftUI
 enum SettingsHubRoute: Hashable, Identifiable {
     case home, search, gallery, preview(AppTheme), icons, tabs
     case workout, exerciseDefaults, preferredExercises, liveActivity
-    case alerts, healthAlerts, bedtime, otherAlerts, privacy, about, news, mockData
+    case alerts, healthAlerts, bedtime, otherAlerts, privacy, about, news, mockData, diagnostics
 
     var id: Self { self }
 
@@ -27,6 +27,7 @@ enum SettingsHubRoute: Hashable, Identifiable {
         case .about: "About"
         case .news: "Notifications"
         case .mockData: "Mock Data"
+        case .diagnostics: "Diagnostics"
         }
     }
 
@@ -71,6 +72,7 @@ struct SettingsView: View {
     @State private var columnHistory: [SettingsHubRoute] = []
     @State private var searchQuery = ""
     @State private var showingAppliedGallery = false
+    @State private var diagnosticsAvailable = false
 
     private var page: SettingsHubRoute { showingAppliedGallery ? .gallery : entry }
 
@@ -125,10 +127,11 @@ struct SettingsView: View {
                 didApplySearchResult: page == .search ? { showingAppliedGallery = true } : nil
             )
         }
+        .task { diagnosticsAvailable = await SiriDiagnosticGate.isAvailable() }
     }
 
     private func home(selection: SettingsHubRoute?, onOpen: @escaping (SettingsHubRoute) -> Void) -> some View {
-        SettingsHome(selected: selection, onOpen: onOpen)
+        SettingsHome(selected: selection, diagnosticsAvailable: diagnosticsAvailable, onOpen: onOpen)
     }
 
     private func column(_ route: SettingsHubRoute) -> some View {
@@ -194,6 +197,8 @@ struct SettingsView: View {
             SettingsHubSearchView(query: $searchQuery, onOpen: onOpen)
         case .icons:
             AppIconPickerView()
+        case .diagnostics:
+            SiriDiagnosticsView()
         default:
             SettingsDetailView(
                 route: route, sharedHealthDataService: sharedHealthDataService,
@@ -207,6 +212,7 @@ struct SettingsView: View {
 
 private struct SettingsHome: View {
     let selected: SettingsHubRoute?
+    let diagnosticsAvailable: Bool
     let onOpen: (SettingsHubRoute) -> Void
 
     @Environment(\.appTheme) private var theme
@@ -260,6 +266,17 @@ private struct SettingsHome: View {
                     menuRow(.privacy, id: "privacy", title: "Data & Privacy", subtitle: "iCloud sync and permissions", symbol: "hand.raised")
                     Divider()
                     menuRow(.about, id: "about", title: "App Information", subtitle: "What's new and version", symbol: "info.circle")
+                    if diagnosticsAvailable {
+                        Divider()
+                        HStack(spacing: DS.Spacing.sm) {
+                            menuRow(.diagnostics, id: "diagnostics", title: "Diagnostics", subtitle: "Voice and notification test", symbol: "waveform")
+                            Text("TestFlight")
+                                .font(.caption2.weight(.semibold))
+                                .foregroundStyle(theme.accentColor)
+                                .padding(.horizontal, DS.Spacing.xs)
+                                .accessibilityHidden(true)
+                        }
+                    }
                 }
                 .padding(.horizontal, DS.Spacing.md)
                 .background(theme.cardBackground, in: .rect(cornerRadius: DS.Radius.lg))

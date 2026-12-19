@@ -1,0 +1,145 @@
+@preconcurrency import XCTest
+
+@MainActor
+final class SiriDiagnosticsUITests: SeededUITestBaseCase {
+    override var additionalLaunchArguments: [String] {
+        ["--uitesting-siri-diagnostics", "--ui-disable-animations",
+         "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+    }
+
+    func testOrdinaryUITestLaunchHidesDiagnostics() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments.removeAll { $0 == "--uitesting-siri-diagnostics" }
+        launchApp(with: configuration)
+        navigateToSettings()
+        XCTAssertTrue(app.descendants(matching: .any)["settings-hub-home"].firstMatch.waitForExistence(timeout: 8))
+        XCTAssertFalse(app.descendants(matching: .any)["settings-hub-diagnostics"].firstMatch.exists,
+                       "An ordinary UI test launch must not expose the TestFlight diagnostic")
+    }
+
+    func testFixtureOpensDiagnosticsAndCapturesSettingsAndDetail() {
+        navigateToSettings()
+        let entry = element("settings-hub-diagnostics")
+        XCTAssertTrue(entry.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("settings-hub-diagnostics", maxSwipes: 8))
+        addScreenshotAttachment(named: "S01 diagnostics entry")
+        VisualAudit.capture("S01 diagnostics entry")
+        entry.auditTap()
+
+        for identifier in ["diagnostics-target", "diagnostics-level", "diagnostics-sound",
+                           "diagnostics-delay", "diagnostics-foreground", "diagnostics-status",
+                           "diagnostics-schedule"] {
+            XCTAssertTrue(element(identifier).waitForExistence(timeout: 8), "Missing \(identifier)")
+        }
+        addScreenshotAttachment(named: "S01 diagnostics configuration")
+        VisualAudit.capture("S01 diagnostics configuration")
+
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("diagnostics-receipt", maxSwipes: 10))
+        XCTAssertTrue(element("diagnostics-receipt").exists)
+        addScreenshotAttachment(named: "S01 diagnostics receipt and observations")
+        VisualAudit.capture("S01 diagnostics receipt and observations")
+    }
+
+    func testFixtureControlsAndResultFlow() {
+        navigateToSettings()
+        openSettingsCategory("settings-hub-diagnostics")
+
+        let target = element("diagnostics-target")
+        let level = element("diagnostics-level")
+        let sound = element("diagnostics-sound")
+        let delay = element("diagnostics-delay")
+        let foreground = element("diagnostics-foreground")
+        for control in [target, level, sound, delay, foreground] {
+            XCTAssertTrue(control.waitForExistence(timeout: 8))
+        }
+        XCTAssertTrue(element("diagnostics-status").exists)
+        let originalSound = sound.value as? String
+        XCTAssertNotNil(originalSound)
+        sound.auditTap()
+        XCTAssertNotEqual(sound.value as? String, originalSound)
+
+        choosePicker("diagnostics-level", option: "Time Sensitive")
+        choosePicker("diagnostics-delay", option: "20 seconds")
+        choosePicker("diagnostics-foreground", option: "Sound only")
+
+        // The simulator fixture must resolve scheduling locally without a system
+        // permission prompt or a real notification, so this remains deterministic.
+        let schedule = element("diagnostics-schedule")
+        XCTAssertTrue(schedule.isEnabled)
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("diagnostics-schedule", maxSwipes: 8))
+        schedule.auditTap()
+        XCTAssertTrue(element("diagnostics-cancel").waitForExistence(timeout: 8),
+                      "The fixture must acknowledge a scheduled request without posting an alert")
+        let receipt = element("diagnostics-receipt")
+        XCTAssertTrue(receipt.exists)
+        XCTAssertTrue(receipt.label.contains("Time Sensitive") || receipt.staticTexts["Time Sensitive"].exists)
+        XCTAssertTrue(receipt.label.contains("Sound off") || receipt.staticTexts["Sound off"].exists)
+        XCTAssertTrue(receipt.label.contains("Sound only") || receipt.staticTexts["Sound only"].exists)
+        for (identifier, answer) in [
+            ("diagnostics-result-speech", "Yes"),
+            ("diagnostics-result-visual", "No"),
+            ("diagnostics-result-list", "No"),
+            ("diagnostics-result-haptic", "No"),
+            ("diagnostics-result-chime", "No")
+        ] {
+            chooseSegment(identifier, option: answer)
+        }
+        for identifier in ["diagnostics-save", "diagnostics-copy", "diagnostics-clear"] {
+            XCTAssertTrue(app.scrollToHittableElementIfNeeded(identifier, maxSwipes: 10), "Missing \(identifier)")
+            XCTAssertTrue(element(identifier).exists)
+        }
+        addScreenshotAttachment(named: "S01 diagnostics fixture result")
+        VisualAudit.capture("S01 diagnostics fixture result")
+        let savedCount = savedTestCount()
+        let save = element("diagnostics-save")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("diagnostics-save", maxSwipes: 8))
+        save.auditTap()
+        XCTAssertTrue(app.staticTexts["Result saved on this device"].waitForExistence(timeout: 5))
+        XCTAssertEqual(savedTestCount(), min(savedCount + 1, 20))
+    }
+
+    func testFixtureWatchTargetCanBeSelectedAndPendingTestCancelled() {
+        navigateToSettings()
+        openSettingsCategory("settings-hub-diagnostics")
+        let watch = app.buttons["Apple Watch"].firstMatch
+        XCTAssertTrue(watch.waitForExistence(timeout: 5))
+        watch.auditTap()
+        choosePicker("diagnostics-delay", option: "20 seconds")
+        let schedule = element("diagnostics-schedule")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("diagnostics-schedule", maxSwipes: 8))
+        XCTAssertTrue(schedule.isEnabled, "The fixture must allow the Watch route without a paired device")
+        schedule.auditTap()
+        let cancel = element("diagnostics-cancel")
+        XCTAssertTrue(cancel.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("diagnostics-cancel", maxSwipes: 8))
+        cancel.auditTap()
+        XCTAssertTrue(cancel.waitForNonExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["Test notification cancelled"].waitForExistence(timeout: 5))
+    }
+
+    private func choosePicker(_ identifier: String, option: String) {
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(identifier, maxSwipes: 8))
+        element(identifier).auditTap()
+        let choice = app.buttons[option].firstMatch
+        XCTAssertTrue(choice.waitForExistence(timeout: 5), "Missing \(option) in \(identifier)")
+        choice.auditTap()
+    }
+
+    private func chooseSegment(_ identifier: String, option: String) {
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(identifier, maxSwipes: 8))
+        let segment = element(identifier).buttons[option].firstMatch
+        XCTAssertTrue(segment.waitForExistence(timeout: 5), "Missing \(option) in \(identifier)")
+        segment.auditTap()
+        XCTAssertTrue(segment.isSelected)
+    }
+
+    private func savedTestCount() -> Int {
+        let saved = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Saved tests:")).firstMatch
+        XCTAssertTrue(saved.waitForExistence(timeout: 5))
+        return Int(saved.label.dropFirst("Saved tests: ".count)) ?? -1
+    }
+
+    private func element(_ identifier: String) -> XCUIElement {
+        app.descendants(matching: .any)[identifier].firstMatch
+    }
+}

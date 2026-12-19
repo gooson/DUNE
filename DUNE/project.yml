@@ -173,6 +173,8 @@ targets:
         group: Shared
       - path: ../Shared/AVRunningVoiceSpeaker.swift
         group: Shared
+      - path: ../Shared/SiriNotificationDiagnostics.swift
+        group: Shared
       # Shared Widget Data
       - path: ../Shared/WorkoutLiveActivityPreferences.swift
         group: Shared
@@ -211,6 +213,7 @@ targets:
       path: Resources/DUNE.entitlements
       properties:
         aps-environment: development
+        com.apple.developer.usernotifications.time-sensitive: true
         com.apple.developer.healthkit: true
         com.apple.developer.healthkit.access: []
         com.apple.developer.healthkit.background-delivery: true
@@ -236,6 +239,8 @@ targets:
     platform: watchOS
     sources:
       - path: ../Shared/AVRunningVoiceSpeaker.swift
+        group: Shared
+      - path: ../Shared/SiriNotificationDiagnostics.swift
         group: Shared
       - path: ../Shared/PersistentStoreRecoveryView.swift
       - path: ../Shared/TreadmillInclineViews.swift
@@ -323,6 +328,7 @@ targets:
     entitlements:
       path: ../DUNEWatch/DUNEWatch.entitlements
       properties:
+        com.apple.developer.usernotifications.time-sensitive: true
         com.apple.developer.healthkit: true
         com.apple.developer.healthkit.access: []
         com.apple.developer.icloud-container-identifiers:
