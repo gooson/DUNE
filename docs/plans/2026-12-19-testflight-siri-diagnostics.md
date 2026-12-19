@@ -39,7 +39,7 @@ related_brainstorms: []
 - `Shared/SiriNotificationDiagnostics.swift` (공유 gate, 요청/응답, 설정 변환, 로컬 알림 API)
 - `DUNEWatch/WatchConnectivityManager.swift`, `DUNEWatch/WatchPlanNotificationDelegate.swift`, `DUNE/App/AppNotificationCenterDelegate.swift` (전용 request/reply 및 알림 delegate 격리)
 - `DUNE/Presentation/Settings/SettingsView.swift`, `DUNE/Presentation/Settings/SiriDiagnosticsView.swift` (설정 경로, 진단 화면/기록)
-- `DUNE/project.yml`, iPhone·Watch entitlements 및 두 문자열 카탈로그 (공유 코드, 긴급 알림 capability, 여섯 언어)
+- `DUNE/project.yml`, iPhone·Watch entitlements 및 두 문자열 카탈로그 (공유 코드, 긴급 알림 capability, 기존 앱의 영어·한국어·일본어)
 - `DUNETests/SiriNotificationDiagnosticsTests.swift`, `DUNEUITests/Full/SiriDiagnosticsUITests.swift` (gate/model/알림/전경·결과 및 경로 검증)
 - 승인 시안/레이아웃 맵/실제 캡처 및 검증 기록.
 

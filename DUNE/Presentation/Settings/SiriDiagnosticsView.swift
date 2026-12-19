@@ -4,12 +4,13 @@ import UIKit
 
 private struct SiriDiagnosticRecord: Codable, Identifiable {
     enum Observation: String, Codable, CaseIterable { case unverified, yes, no }
+    enum Status: String, Codable { case unknown, scheduled, failed, cancelled, cleared, elapsed }
     let id: UUID
     let target: SiriDiagnosticTarget
     let options: SiriDiagnosticOptions
     let requestedAt: Date
     var scheduledAt: Date?
-    var status: String
+    var status: Status
     var settings: SiriDiagnosticSettings?
     var error: SiriDiagnosticError?
     var speech: Observation = .unverified
@@ -31,7 +32,7 @@ private final class SiriDiagnosticsStore: ObservableObject {
     private static let storageKey = "siriDiagnosticRecordsV1"
     private static let currentKey = "siriDiagnosticCurrentV1"
     private var pendingID: UUID?
-    private var refreshID = UUID()
+    private var refreshingTargets: Set<SiriDiagnosticTarget> = []
     var hasOutstandingRequest: Bool { pendingID != nil }
     var watchUnavailable: Bool { target == .watch && !fixture && (!WCSession.isSupported() || !WCSession.default.isReachable) }
 
@@ -55,7 +56,7 @@ private final class SiriDiagnosticsStore: ObservableObject {
         }
         if let data = UserDefaults.standard.data(forKey: Self.currentKey) {
             current = try? JSONDecoder().decode(SiriDiagnosticRecord.self, from: data)
-            if current?.status == "scheduled" || current?.status == "unknown" { pendingID = current?.id }
+            if current?.status == .scheduled || current?.status == .unknown { pendingID = current?.id }
             releaseElapsedReservation()
         }
     }
@@ -71,11 +72,11 @@ private final class SiriDiagnosticsStore: ObservableObject {
             return
         }
         let selected = target
-        let id = UUID()
-        refreshID = id
+        guard refreshingTargets.insert(selected).inserted else { return }
+        defer { refreshingTargets.remove(selected) }
         settings = nil
         let reply = await request(.settings, target: selected)
-        if target == selected, refreshID == id { settings = reply?.settings }
+        if target == selected { settings = reply?.settings }
     }
 
     func schedule() async {
@@ -93,7 +94,7 @@ private final class SiriDiagnosticsStore: ObservableObject {
         pendingID = id
         current = SiriDiagnosticRecord(id: id, target: chosenTarget, options: chosenOptions,
                                        requestedAt: requestedAt, scheduledAt: nil,
-                                       status: "unknown", settings: settings, error: nil)
+                                       status: .unknown, settings: settings, error: nil)
         persistCurrent()
         let reply: SiriDiagnosticReply?
         if fixture {
@@ -101,23 +102,24 @@ private final class SiriDiagnosticsStore: ObservableObject {
         } else {
             reply = await request(.schedule(id: id, options: chosenOptions), target: chosenTarget)
         }
-        var record = SiriDiagnosticRecord(id: id, target: chosenTarget, options: chosenOptions,
-                                          requestedAt: requestedAt, scheduledAt: reply?.scheduledAt,
-                                          status: "unknown", settings: reply?.settings ?? settings, error: reply?.error)
+        guard var record = current, record.id == id else { return }
+        record.scheduledAt = reply?.scheduledAt
+        record.settings = reply?.settings ?? record.settings
+        record.error = reply?.error
         if fixture {
             record.scheduledAt = requestedAt.addingTimeInterval(TimeInterval(chosenOptions.delay.rawValue))
-            record.status = "scheduled"
+            record.status = .scheduled
         } else if reply?.scheduledAt != nil, reply?.error == nil {
-            record.status = "scheduled"
+            record.status = .scheduled
         } else if reply?.error != nil {
-            record.status = "failed"
+            record.status = .failed
         }
-        pendingID = record.status == "failed" ? nil : id
+        pendingID = record.status == .failed ? nil : id
         current = record
         persistCurrent()
         if target == chosenTarget { settings = reply?.settings ?? settings }
-        message = record.status == "scheduled" ? String(localized: "Test notification scheduled") :
-            record.status == "failed" ? String(localized: "Could not schedule the test notification") :
+        message = record.status == .scheduled ? String(localized: "Test notification scheduled") :
+            record.status == .failed ? String(localized: "Could not schedule the test notification") :
             String(localized: "Request status unknown. Check the target device before trying again")
         if let scheduledAt = record.scheduledAt {
             Task { @MainActor [weak self] in
@@ -156,7 +158,7 @@ private final class SiriDiagnosticsStore: ObservableObject {
         } else if let reply = await request(.cancel(id: id), target: target), reply.error == nil {
             pendingID = nil
         }
-        if pendingID == nil { current?.status = "cancelled" }
+        if pendingID == nil { current?.status = .cancelled }
         persistCurrent()
         message = pendingID == nil ? String(localized: "Test notification cancelled") :
             String(localized: "Cancellation status unknown")
@@ -171,7 +173,7 @@ private final class SiriDiagnosticsStore: ObservableObject {
         if let reply, reply.error == nil {
             if current?.target == selected {
                 pendingID = nil
-                if current?.status == "scheduled" || current?.status == "unknown" { current?.status = "cleared" }
+                if current?.status == .scheduled || current?.status == .unknown { current?.status = .cleared }
                 persistCurrent()
             }
             message = String(localized: "Test notifications cleared")
@@ -215,10 +217,10 @@ private final class SiriDiagnosticsStore: ObservableObject {
     }
 
     private func releaseElapsedReservation() {
-        guard let current, current.status == "scheduled", let date = current.scheduledAt,
+        guard let current, current.status == .scheduled, let date = current.scheduledAt,
               date <= Date() else { return }
         pendingID = nil
-        self.current?.status = "elapsed"
+        self.current?.status = .elapsed
         persistCurrent()
     }
 
@@ -512,14 +514,14 @@ struct SiriDiagnosticsView: View {
         }
     }
 
-    private func statusTitle(_ value: String) -> LocalizedStringKey {
+    private func statusTitle(_ value: SiriDiagnosticRecord.Status) -> LocalizedStringKey {
         switch value {
-        case "scheduled": "Notification scheduled"
-        case "failed": "Request failed"
-        case "cancelled": "Test cancelled"
-        case "cleared": "Test notifications cleared"
-        case "elapsed": "Scheduled time passed"
-        default: "Request status unknown"
+        case .scheduled: "Notification scheduled"
+        case .failed: "Request failed"
+        case .cancelled: "Test cancelled"
+        case .cleared: "Test notifications cleared"
+        case .elapsed: "Scheduled time passed"
+        case .unknown: "Request status unknown"
         }
     }
 }

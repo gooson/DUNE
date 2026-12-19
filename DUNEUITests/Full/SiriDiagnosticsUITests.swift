@@ -117,6 +117,35 @@ final class SiriDiagnosticsUITests: SeededUITestBaseCase {
         XCTAssertTrue(app.staticTexts["Test notification cancelled"].waitForExistence(timeout: 5))
     }
 
+    func testKoreanDiagnosticsCapture() {
+        var configuration = launchConfiguration
+        configuration.additionalArguments = ["--uitesting-siri-diagnostics", "--ui-disable-animations",
+                                             "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
+        launchApp(with: configuration)
+        navigateToSettings()
+        let entry = element("settings-hub-diagnostics")
+        XCTAssertTrue(entry.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("settings-hub-diagnostics", maxSwipes: 8))
+        addScreenshotAttachment(named: "S01 Korean diagnostics entry")
+        VisualAudit.capture("S01 Korean diagnostics entry")
+        entry.auditTap()
+
+        XCTAssertTrue(element("diagnostics-target").waitForExistence(timeout: 8))
+        XCTAssertTrue(element("diagnostics-status").exists)
+        addScreenshotAttachment(named: "S01 Korean diagnostics top")
+        VisualAudit.capture("S01 Korean diagnostics top")
+
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("diagnostics-schedule", maxSwipes: 8))
+        addScreenshotAttachment(named: "S01 Korean diagnostics options")
+        VisualAudit.capture("S01 Korean diagnostics options")
+        element("diagnostics-schedule").auditTap()
+        XCTAssertTrue(element("diagnostics-receipt").waitForExistence(timeout: 8))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("diagnostics-result-speech", maxSwipes: 10))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("diagnostics-result-chime", maxSwipes: 10))
+        addScreenshotAttachment(named: "S01 Korean diagnostics receipt and observations")
+        VisualAudit.capture("S01 Korean diagnostics receipt and observations")
+    }
+
     private func choosePicker(_ identifier: String, option: String) {
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(identifier, maxSwipes: 8))
         element(identifier).auditTap()
