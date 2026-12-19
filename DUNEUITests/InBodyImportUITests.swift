@@ -12,6 +12,28 @@ final class InBodyImportUITests: UITestBaseCase {
         app.descendants(matching: .any)[id].firstMatch
     }
 
+    /// Scroll until an element clears the translucent navigation and tab bars.
+    /// XCUI may report a clipped row as hittable even when tapping its center hits the bar.
+    private func revealFully(_ identifier: String, maxSwipes: Int = 16) -> XCUIElement {
+        let target = element(identifier)
+        for _ in 0..<maxSwipes {
+            let window = app.frame
+            let navigation = app.navigationBars.firstMatch
+            let tabBar = app.tabBars.firstMatch
+            let top = navigation.exists ? navigation.frame.maxY + 12 : window.minY + 110
+            let bottom = tabBar.exists ? tabBar.frame.minY - 12 : window.maxY - 85
+            if target.exists, target.isHittable, target.frame.minY >= top, target.frame.maxY <= bottom {
+                return target
+            }
+            let down = target.exists && target.frame.minY < top
+            let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: down ? 0.38 : 0.64))
+            let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: down ? 0.65 : 0.37))
+            from.press(forDuration: 0.12, thenDragTo: to)
+        }
+        XCTFail("Could not reveal \(identifier) clear of navigation and tab bars")
+        return target
+    }
+
     func testFixtureImportReviewSaveDetailAndHistory() {
         navigateToWellness()
         let addMenu = waitForElement("wellness-toolbar-add", timeout: 15)
@@ -39,19 +61,17 @@ final class InBodyImportUITests: UITestBaseCase {
         XCTAssertTrue(element("inbody-import-screen").waitForNonExistence(timeout: 10))
 
         // The saved result is reachable from the Wellness body card.
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-inbody-latest", maxSwipes: 16))
-        XCTAssertTrue(waitForElement("wellness-inbody-latest").exists)
+        let historyLink = revealFully("wellness-link-bodyhistory")
+        XCTAssertTrue(element("wellness-inbody-latest").exists)
         addScreenshotAttachment(named: "inbody-saved-wellness")
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("wellness-link-bodyhistory", maxSwipes: 6, direction: .down))
-        waitForElement("wellness-link-bodyhistory").tap()
+        historyLink.tap()
         XCTAssertTrue(waitForElement("body-history-detail-screen").exists)
         XCTAssertTrue(waitForElement("body-history-inbody-row").exists)
         XCTAssertEqual(app.descendants(matching: .any).matching(identifier: "body-history-inbody-row").count, 2)
         addScreenshotAttachment(named: "inbody-unified-body-history")
         waitForElement("body-history-inbody-row").tap()
         XCTAssertTrue(waitForElement("inbody-detail-screen").exists)
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("inbody-region-muscle", maxSwipes: 6))
-        XCTAssertTrue(waitForElement("inbody-region-muscle").exists)
+        XCTAssertTrue(revealFully("inbody-region-muscle", maxSwipes: 6).exists)
         addScreenshotAttachment(named: "inbody-detail-muscle")
 
         let regionPicker = app.segmentedControls["inbody-region-muscle"].firstMatch
@@ -60,8 +80,7 @@ final class InBodyImportUITests: UITestBaseCase {
         XCTAssertTrue(waitForElement("inbody-region-fat").exists)
         addScreenshotAttachment(named: "inbody-detail-fat")
 
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("inbody-view-trends", maxSwipes: 4, direction: .down))
-        waitForElement("inbody-view-trends").tap()
+        revealFully("inbody-view-trends", maxSwipes: 6).tap()
         XCTAssertTrue(waitForElement("inbody-trend-screen").exists)
         XCTAssertFalse(app.staticTexts["Two measurements are needed to show a trend."].exists)
         addScreenshotAttachment(named: "inbody-two-record-trend")
