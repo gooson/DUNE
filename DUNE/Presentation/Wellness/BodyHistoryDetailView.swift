@@ -9,13 +9,26 @@ struct BodyHistoryDetailView: View {
     let onRecordsChanged: @MainActor () -> Void
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \BodyCompositionRecord.date, order: .reverse) private var records: [BodyCompositionRecord]
+    @Query(sort: \InBodyMeasurementRecord.date, order: .reverse) private var inBodyReports: [InBodyMeasurementRecord]
 
     @State private var recordToDelete: BodyCompositionRecord?
     @State private var isShowingDeleteConfirmation = false
     @State private var isShowingEditSheet = false
+    @State private var reportToDelete: InBodyMeasurementRecord?
+    @State private var isShowingReportDeletion = false
+    @State private var reportDeletionFailed = false
+    @State private var reportHealthCleanupIncomplete = false
 
     private var allItems: [BodyCompositionListItem] {
-        viewModel.allItems(manualRecords: records)
+        let items = viewModel.allItems(manualRecords: records)
+        let recordIDs = Set(records.map(\.id))
+        let remaining = inBodyReports.compactMap { report -> BodyCompositionListItem? in
+            guard !recordIDs.contains(report.bodyRecordID), let measurement = report.measurement else { return nil }
+            return BodyCompositionListItem(id: report.bodyRecordID.uuidString, date: report.date,
+                                           weight: measurement.values[.weight], bodyFatPercentage: measurement.values[.bodyFatPercentage],
+                                           muscleMass: measurement.values[.leanBodyMass], memo: "", source: .manual)
+        }
+        return (items + remaining).sorted { $0.date > $1.date }
     }
 
     var body: some View {
@@ -36,7 +49,11 @@ struct BodyHistoryDetailView: View {
                     ScrollView {
                         LazyVStack(spacing: DS.Spacing.sm) {
                             ForEach(Array(allItems.enumerated()), id: \.element.id) { index, item in
-                                historyRow(item, rowIndex: index)
+                                if let report = inBodyReports.first(where: { $0.bodyRecordID.uuidString == item.id }) {
+                                    inBodyRow(report, item: item)
+                                } else {
+                                    historyRow(item, rowIndex: index)
+                                }
                             }
                         }
                         .padding()
@@ -50,6 +67,34 @@ struct BodyHistoryDetailView: View {
         }
         .englishNavigationTitle("Body Records")
         .navigationBarTitleDisplayMode(.inline)
+        .alert("Delete InBody Result?", isPresented: $isShowingReportDeletion, presenting: reportToDelete) { report in
+            Button("Delete", role: .destructive) {
+                Task {
+                    do {
+                        let healthKitRemoved = try await InBodyImportStore.delete(report, context: modelContext)
+                        reportHealthCleanupIncomplete = !healthKitRemoved
+                        await viewModel.loadHealthKitData()
+                        onRecordsChanged()
+                    } catch {
+                        reportDeletionFailed = true
+                    }
+                    reportToDelete = nil
+                }
+            }
+            Button("Cancel", role: .cancel) { reportToDelete = nil }
+        } message: { _ in
+            Text("The imported result and its linked measurements will be removed.")
+        }
+        .alert("Could Not Delete Result", isPresented: $reportDeletionFailed) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Please try again.")
+        }
+        .alert("Health App Cleanup Incomplete", isPresented: $reportHealthCleanupIncomplete) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("The DUNE record was removed. Some measurements may remain in the Health app.")
+        }
         .alert("Delete Record?", isPresented: $isShowingDeleteConfirmation, presenting: recordToDelete) { record in
             Button("Delete", role: .destructive) {
                 let writeInput = BodyCompositionWriteInput(record: record)
@@ -118,6 +163,50 @@ struct BodyHistoryDetailView: View {
         }
     }
 
+    private func inBodyRow(_ report: InBodyMeasurementRecord, item: BodyCompositionListItem) -> some View {
+        NavigationLink(value: InBodyReportDestination(id: report.id)) {
+            VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                HStack {
+                    Label("InBody Result", systemImage: "doc.text.viewfinder")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(DS.Color.body)
+                    Spacer()
+                    Text(report.date, format: .dateTime.month(.abbreviated).day().hour().minute())
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                }
+                ViewThatFits(in: .horizontal) {
+                    HStack { metricValues(for: item) }
+                    VStack(alignment: .leading) { metricValues(for: item) }
+                }
+                if let muscle = report.measurement?.values[.skeletalMuscleMass] {
+                    HStack(spacing: DS.Spacing.xs) {
+                        Text("Skeletal Muscle Mass")
+                        Text("\(muscle.formattedWithSeparator(fractionDigits: 1)) kg")
+                            .fontWeight(.semibold)
+                    }
+                    .font(.caption)
+                    .foregroundStyle(.primary)
+                }
+            }
+            .padding(DS.Spacing.md)
+            .background(.thinMaterial, in: RoundedRectangle(cornerRadius: DS.Radius.sm))
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("body-history-inbody-row")
+        .contextMenu {
+            Button(role: .destructive) {
+                reportToDelete = report
+                isShowingReportDeletion = true
+            } label: {
+                Label("Delete", systemImage: "trash")
+            }
+        }
+    }
+
     @ViewBuilder
     private func metricValues(for item: BodyCompositionListItem) -> some View {
         if let weight = item.weight {
@@ -131,7 +220,7 @@ struct BodyHistoryDetailView: View {
                 Text("\(muscle.formattedWithSeparator(fractionDigits: 1)) kg"),
                 category: .leanBodyMass,
                 accessibilityLabel: item.source == .manual
-                    ? Text("Muscle Mass (kg): \(muscle.formattedWithSeparator(fractionDigits: 1))")
+                    ? Text("Lean Body Mass (kg): \(muscle.formattedWithSeparator(fractionDigits: 1))")
                     : nil
             )
         }

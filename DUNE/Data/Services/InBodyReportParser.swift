@@ -1,0 +1,443 @@
+import CoreGraphics
+import Foundation
+
+/// One page at a time. Nothing in this parser depends on the app's display language.
+struct InBodyReportParser: Sendable {
+    struct Box: Sendable {
+        let text: String
+        let bounds: CGRect  // Normalized Vision coordinates with origin at the bottom left.
+        var confidence: Float = 1
+    }
+
+    private struct Row {
+        var text: String
+        var uncertain: Bool
+    }
+
+    func parse(boxes: [Box]) -> [InBodyMeasurement] {
+        let ordered = boxes.prefix(1200).filter {
+            $0.bounds.midY.isFinite && $0.bounds.midX.isFinite && $0.bounds.height > 0
+        }.sorted { $0.bounds.midY > $1.bounds.midY }
+        var rows: [[Box]] = []
+        for box in ordered {
+            if let anchor = rows.last?.first,
+               abs(anchor.bounds.midY - box.bounds.midY) <= min(anchor.bounds.height, box.bounds.height) * 0.55 {
+                rows[rows.count - 1].append(box)
+            } else {
+                rows.append([box])
+            }
+        }
+        let lines = rows.map { $0.sorted { $0.bounds.minX < $1.bounds.minX } }
+        // Detect the sidebar from repeated metric labels. Do not split a single-column
+        // report, or the identity/header row which spans both columns.
+        let markers = ordered.filter { box in
+            box.bounds.minX > 0.5 && Self.labels.fields(in: Self.normalize(box.text)).contains {
+                [.targetWeight, .weightControl, .fatControl, .muscleControl, .visceralFatLevel,
+                 .recommendedCalorieIntake, .basalMetabolicRate, .score].contains($0.0)
+            }
+        }
+        let separator = markers.map(\.bounds.minX).sorted().dropFirst(markers.count / 2).first
+        let columns: [[[Box]]]
+        if let separator, markers.filter({ abs($0.bounds.minX - separator) < 0.04 }).count >= 3 {
+            let start = markers.first?.bounds.midY ?? 0
+            func sidebar(_ box: Box) -> Bool {
+                box.bounds.midY <= start + box.bounds.height && box.bounds.minX >= separator - 0.03
+            }
+            columns = [lines.map { $0.filter { !sidebar($0) } }, lines.map { $0.filter(sidebar) }]
+        } else {
+            columns = [lines]
+        }
+        var pageRows: [Row] = []
+        for column in columns {
+            let groups = column.filter { !$0.isEmpty }
+            for (index, boxes) in groups.enumerated() {
+                let text = boxes.map(\.text).joined(separator: " ")
+                let normalized = Self.normalize(text)
+                let uncertain = boxes.contains { $0.confidence < 0.6 }
+                pageRows.append(Row(text: text, uncertain: uncertain))
+                // Some forms place height, age and sex in the row under the labels.
+                if let header = normalized.firstMatch(of: /([0-9]{2,3}(?:[.,][0-9]+)?)\s*cm\s+([0-9]{1,3})\s+(male|female|남성|여성|男|女)/) {
+                    pageRows.append(Row(text: "Height \(header.1) Age \(header.2)", uncertain: true))
+                    if !uncertain { pageRows.append(Row(text: "Sex \(header.3)", uncertain: false)) }
+                }
+                // The score and BMI graph value may sit on their own baseline. Only
+                // link a single candidate directly below its label and require review.
+                guard index > 0, let previous = groups[index - 1].first, let box = boxes.first,
+                      previous.bounds.midY - box.bounds.midY < max(previous.bounds.height, box.bounds.height) * 2.5
+                else { continue }
+                let prior = Self.labels.fields(in: Self.normalize(previous.text)).first?.0
+                if prior == .score, normalized.contains(#/[0-9]+\s*/\s*100/#) {
+                    pageRows.append(Row(text: "InBody Score " + text, uncertain: true))
+                }
+                if prior == .bodyMassIndex, let value = boxes.last,
+                   value.bounds.minX > previous.bounds.maxX,
+                   Self.normalize(value.text).wholeMatch(of: /[0-9]+[.,][0-9]+/) != nil {
+                    pageRows.append(Row(text: "BMI " + value.text, uncertain: true))
+                }
+            }
+            // A history title only applies to its own column.
+            pageRows.append(Row(text: "", uncertain: false))
+        }
+        var records = parse(pageRows)
+        if let current = records.first, !current.isHistorical {
+            parseGradeDiagrams(lines, into: &records[0])
+        }
+        return records
+    }
+
+    // On paired diagrams, the printed left/right labels determine orientation.
+    // Do not silently mirror either map, or shift cells over an unreadable grade.
+    private func parseGradeDiagrams(_ lines: [[Box]], into result: inout InBodyMeasurement) {
+        guard let header = lines.firstIndex(where: { line in
+            line.contains { box in
+                box.bounds.minX > 0.25 && Self.normalize(box.text).contains(/부위별\s*(체)?지방|segmental fat|部位別脂肪|节段脂肪/)
+            }
+        }) else { return }
+        let diagram = lines.dropFirst(header + 1).prefix(while: { line in
+            guard let top = lines[header].first, let row = line.first else { return false }
+            return top.bounds.midY - row.bounds.midY < 0.23
+        })
+        let gradeRows = diagram.map { line in
+            line.filter { Self.grade(Self.normalize($0.text)) != nil }
+        }.filter { !$0.isEmpty }
+        guard gradeRows.map(\.count) == [4, 2, 4] else { return }
+        let sides = diagram.flatMap { $0 }.compactMap { box -> Bool? in
+            let label = Self.normalize(box.text)
+            if label.contains(/왼|left|左/) { return true }
+            if label.contains(/오른|right|右/) { return false }
+            return nil
+        }
+        guard sides.count == 4, sides[0] != sides[1], sides[2] != sides[3] else { return }
+        for index in 0..<2 {
+            let offset = index * 2
+            let left = offset + (sides[offset] ? 0 : 1)
+            let right = offset + (sides[offset] ? 1 : 0)
+            let cells: [InBodyRegion: Box] = [
+                .leftArm: gradeRows[0][left], .rightArm: gradeRows[0][right],
+                .trunk: gradeRows[1][index],
+                .leftLeg: gradeRows[2][left], .rightLeg: gradeRows[2][right]
+            ]
+            for (region, cell) in cells where cell.confidence >= 0.6 {
+                let grade = Self.grade(Self.normalize(cell.text))
+                if index == 0 { result.muscleGrades[region] = grade }
+                else { result.fatGrades[region] = grade }
+            }
+        }
+    }
+
+    func parse(text: String) -> [InBodyMeasurement] {
+        parse(text.prefix(64_000).split(whereSeparator: \.isNewline).prefix(500).map {
+            Row(text: String($0), uncertain: false)
+        })
+    }
+
+    private func parse(_ rows: [Row]) -> [InBodyMeasurement] {
+        var result = InBodyMeasurement()
+        var history = History()
+        var inHistory = false
+        var segment: Segment?
+        for row in rows {
+            let text = Self.normalize(row.text)
+            guard !text.isEmpty else { inHistory = false; segment = nil; continue }
+            if !row.uncertain {
+                parseTables(text, into: &result)
+                parseSegments(text, section: &segment, into: &result)
+            }
+            if text.contains(/체성분\s*변화|체성분\s*변동|체성분\s*이력|body composition history|体成分の推移|体成分履歴|体成分变化|身體成分歷史|historial de composicion/) {
+                inHistory = true
+                continue
+            }
+            let fields = Self.labels.fields(in: text)
+            if inHistory {
+                if !row.uncertain { history.read(text, fields: fields) }
+                continue
+            }
+            if !row.uncertain {
+                if result.deviceModel == nil,
+                   let model = text.firstMatch(of: /inbody\s*([a-z]?[0-9]{1,3}[a-z]{0,2})\b/) {
+                    result.deviceModel = "InBody" + model.1.uppercased()
+                }
+                if text.contains(/성별|性別|性别|\b(sex|gender|sexo|sexe|geschlecht)\b/) {
+                    if text.contains(/여성|여자|女|\b(female|mujer|femme|weiblich|f)\b/) {
+                        result.sex = "female"
+                    } else if text.contains(/남성|남자|男|\b(male|hombre|homme|mannlich|m)\b/) {
+                        result.sex = "male"
+                    }
+                }
+                if result.date == nil, !text.contains(/birth|생년|生年月|出生/),
+                   let stamp = Self.timestamp(text) {
+                    result.date = stamp
+                }
+            }
+
+            for (metric, field) in fields {
+                if !row.uncertain, let grade = Self.grade(field) {
+                    if metric == .bodyMassIndex { result.bmiGrade = grade }
+                    if metric == .bodyFatPercentage { result.bodyFatGrade = grade }
+                }
+                guard let reading = Self.reading(field, metric: metric) else { continue }
+                if let existing = result[metric], existing != reading.value {
+                    result.uncertainMetrics.insert(metric)
+                    continue
+                }
+                result[metric] = reading.value
+                if let range = reading.range { result.ranges[metric] = range }
+                if row.uncertain { result.uncertainMetrics.insert(metric) }
+            }
+        }
+        var records = history.records(before: result.date)
+        if result.values.keys.contains(where: { $0 != .age }) { records.insert(result, at: 0) }
+        return records
+    }
+
+    private static func normalize(_ text: String) -> String {
+        String(text.prefix(1024))
+            .folding(options: [.widthInsensitive, .diacriticInsensitive], locale: Locale(identifier: "en_US_POSIX"))
+            .lowercased()
+            .replacing(/[−–—]/, with: "-")
+            .replacing(/\s+/, with: " ")
+    }
+
+    // Match whole Latin words, preferring the longest label (e.g. target weight before weight).
+    // A right-hand column label terminates a field even when Vision returns one long line.
+    private struct Labels<Key: Hashable & Sendable>: Sendable {
+        let regex: NSRegularExpression?
+        let keys: [String: Key]
+
+        init(_ aliases: [Key: String]) {
+            var alternatives: [String] = []
+            var lookup: [String: Key] = [:]
+            for (key, labels) in aliases {
+                for label in labels.split(separator: "|") {
+                    let words = InBodyReportParser.normalize(String(label)).split(separator: " ")
+                    alternatives.append(words.map { NSRegularExpression.escapedPattern(for: String($0)) }.joined(separator: #"\s*"#))
+                    lookup[words.joined()] = key
+                }
+            }
+            let patterns = alternatives.sorted { $0.count > $1.count }.joined(separator: "|")
+            regex = try? NSRegularExpression(pattern: "(?<![a-z])(?:" + patterns + ")(?![a-z])")
+            keys = lookup
+        }
+
+        func fields(in text: String) -> [(Key, String)] {
+            let string = text as NSString
+            let matches = regex?.matches(in: text, range: NSRange(location: 0, length: string.length)) ?? []
+            var result: [(Key, String)] = []
+            for (index, match) in matches.enumerated() {
+                let label = string.substring(with: match.range).replacing(" ", with: "")
+                guard let key = keys[label] else { continue }
+                let start = NSMaxRange(match.range)
+                let end = index + 1 < matches.count ? matches[index + 1].range.location : string.length
+                result.append((key, string.substring(with: NSRange(location: start, length: end - start))))
+            }
+            return result
+        }
+    }
+
+    private static let labels = Labels<InBodyMetric>([
+        .weight: "체중|몸무게|weight|体重|體重|peso|poids|gewicht|peso corporal",
+        .bodyFatPercentage: "체지방률|체지방율|percent body fat|body fat percentage|body fat %|pbf|体脂肪率|体脂率|體脂肪率|體脂率|porcentaje de grasa corporal|percentual de gordura corporal|taux de graisse corporelle|korperfettanteil",
+        .leanBodyMass: "제지방량|제지방|lean body mass|fat free mass|fat-free mass|ffm|lbm|除脂肪量|除脂肪体重|去脂体重|去脂體重|masa libre de grasa|masse maigre|fettfreie masse",
+        .skeletalMuscleMass: "골격근량|골격근|skeletal muscle mass|smm|骨格筋量|骨骼肌量|骨骼肌|masa muscular esqueletica|massa muscular esqueletica|masse musculaire squelettique|skelettmuskelmasse",
+        .bodyMassIndex: "체질량 지수|신체질량 지수|body mass index|bmi|体重指数|身体质量指数|體重指數|imc|korpermasseindex",
+        .height: "신장|키|height|身長|身高|altura|estatura|taille|große|korpergroße",
+        .bodyFatMass: "체지방량|body fat mass|bfm|体脂肪量|体脂肪重量|體脂肪量|脂肪量|masa grasa corporal|masse grasse|korperfettmasse",
+        .totalBodyWater: "체수분|총 체수분|total body water|tbw|体水分量|身体水分|身體水分|agua corporal total|eau corporelle totale",
+        .protein: "단백질|protein|proteins|タンパク質|たんぱく質|蛋白质|蛋白質|proteina|proteinas|proteines",
+        .minerals: "무기질|minerals|mineral|ミネラル|无机盐|無機鹽|礦物質|minerales|mineraux",
+        .score: "인바디 점수|inbody score|inbody点数|inbody分数|inbody評分|inbody得分|puntuacion inbody|score inbody",
+        .waistHipRatio: "복부 지방률|허리엉덩이비|waist hip ratio|waist-hip ratio|whr|ウエストヒップ比|腰臀比",
+        .visceralFatLevel: "내장지방 레벨|내장지방 수준|visceral fat level|内臓脂肪レベル|内脏脂肪等级|內臟脂肪等級",
+        .obesityDegree: "비만도|obesity degree|degree of obesity|肥満度|肥胖度",
+        .basalMetabolicRate: "기초 대사량|basal metabolic rate|bmr|基礎代謝量|基础代谢率|基礎代謝率|tasa metabolica basal",
+        .recommendedCalorieIntake: "권장 섭취 열량|권장 섭취 칼로리|recommended calorie intake|recommended energy intake|推奨エネルギー摂取量|建议热量摄入|建議熱量攝取",
+        .targetWeight: "적정 체중|목표 체중|target weight|ideal weight|適正体重|目标体重|目標體重|peso objetivo",
+        .weightControl: "체중 조절|weight control|体重調節|体重控制|體重控制|control de peso",
+        .fatControl: "지방 조절|체지방 조절|fat control|脂肪調節|脂肪控制|control de grasa",
+        .muscleControl: "근육 조절|muscle control|筋肉調節|肌肉控制|control muscular",
+        .age: "나이|연령|age|年齢|年龄|年齡|edad|idade|alter"
+    ])
+
+    // MARK: - Values and reference intervals
+
+    private static func number(_ text: Substring) -> Double? {
+        let trimmed = text.trimmingCharacters(in: .whitespaces)
+        guard !trimmed.isEmpty else { return nil }
+        return Double(trimmed.replacing(",", with: ".").replacing(" ", with: ""))
+    }
+
+    private static func reading(_ field: String, metric: InBodyMetric) -> (value: Double, range: InBodyReferenceRange?)? {
+        var text = field.replacing(#/kg\s*/\s*m\s*[2²]/#, with: "")
+        if metric == .score { text = text.replacing(#/\s*/\s*100(?![0-9])/#, with: "") }
+        if metric.unit == "kcal" {
+            text = text.replacing(/([0-9]),([0-9]{3})\b/) { $0.1 + $0.2 }
+        }
+        // Never import a pound/inch measurement, a percent as kg or an interval bound as the actual reading.
+        guard !text.contains(/lbs?|pounds?|feet|inches|′|″|kJ|kj|[0-9]['"]/),
+              !text.contains("kg") || metric.unit == "kg",
+              !text.contains("%") || metric.unit == "%",
+              !text.contains("cm") || metric == .height,
+              !text.contains("kcal") || metric.unit == "kcal"
+        else { return nil }
+
+        var range: InBodyReferenceRange?
+        if let bounds = text.firstMatch(of: /([0-9]+(?:[.,][0-9]+)?)\s*(?:-|~|〜|to)\s*([0-9]+(?:[.,][0-9]+)?)/) {
+            if let lower = number(bounds.1), let upper = number(bounds.2) {
+                let candidate = InBodyReferenceRange(lower: lower, upper: upper)
+                if candidate.isValid(for: metric) { range = candidate }
+            }
+            text.removeSubrange(bounds.range)
+        }
+        let matches = text.matches(of: /[+-]?\s*[0-9]+(?:[.,][0-9]+)?/)
+        guard matches.count == 1, let match = matches.first, let value = number(match.0), metric.accepts(value) else {
+            return nil
+        }
+        return (value, range)
+    }
+
+    // MARK: - Examination dates and printed history
+
+    private static func timestamp(_ text: String) -> Date? {
+        let days = text.matches(of: #/\b((?:19|20)?[0-9]{2})[./年-]\s*([0-9]{1,2})[./月-]\s*([0-9]{1,2})日?/#)
+        let times = text.matches(of: /([0-9]{1,2}):([0-9]{2})(?::[0-9]{2})?/)
+        guard days.count == 1, times.count == 1, let day = days.first, let time = times.first,
+              let year = Int(day.1), let month = Int(day.2), let date = Int(day.3),
+              var hour = Int(time.1), let minute = Int(time.2) else { return nil }
+        if text.contains(/\bpm\b|오후|午後/) && hour < 12 { hour += 12 }
+        if text.contains(/\bam\b|오전|午前/) && hour == 12 { hour = 0 }
+        let calendar = Calendar(identifier: .gregorian)
+        let components = DateComponents(year: year < 100 ? 2000 + year : year, month: month, day: date,
+                                        hour: hour, minute: minute)
+        guard components.isValidDate(in: calendar), let stamp = calendar.date(from: components), stamp <= Date() else {
+            return nil
+        }
+        return stamp
+    }
+
+    private struct History {
+        var rows: [InBodyMetric: [Double]] = [:]
+        var days: [String] = []
+        var times: [String] = []
+        var entries: [InBodyMeasurement] = []
+
+        mutating func read(_ text: String, fields: [(InBodyMetric, String)]) {
+            if let date = timestamp(text), fields.count >= 3 {
+                var entry = InBodyMeasurement(date: date, isHistorical: true)
+                for (metric, field) in fields where InBodyMeasurement.historyMetrics.contains(metric) {
+                    entry[metric] = reading(field, metric: metric)?.value
+                }
+                if entry.isValid() { entries.append(entry) }
+                return
+            }
+            let dates = text.matches(of: #/\b(?:19|20)?[0-9]{2}[./-][0-9]{1,2}[./-][0-9]{1,2}\b/#)
+            let clock = text.matches(of: /\b[0-9]{1,2}:[0-9]{2}\b/)
+            if !dates.isEmpty || !clock.isEmpty {
+                days.append(contentsOf: dates.map { String($0.0) })
+                times.append(contentsOf: clock.map { String($0.0) })
+                return
+            }
+            for (metric, field) in fields where InBodyMeasurement.historyMetrics.contains(metric) {
+                guard !field.contains(/lbs?|pounds?|~|-/), !field.contains("%") || metric == .bodyFatPercentage else { continue }
+                let numbers = field.matches(of: /[0-9]+(?:[.,][0-9]+)?/)
+                let values = numbers.compactMap { number($0.0) }
+                if !values.isEmpty, values.count == numbers.count, values.allSatisfy(metric.accepts) {
+                    rows[metric] = values
+                }
+            }
+        }
+
+        /// Do not shift columns over missing OCR cells. A partial row cannot safely identify a measurement.
+        func records(before current: Date?) -> [InBodyMeasurement] {
+            var records = entries
+            if !days.isEmpty, days.count == times.count, rows.count == 3, rows.values.allSatisfy({ $0.count == days.count }) {
+                for index in days.indices {
+                    guard let date = timestamp(days[index] + " " + times[index]) else { continue }
+                    let record = InBodyMeasurement(date: date, values: rows.mapValues { $0[index] }, isHistorical: true)
+                    if record.isValid() { records.append(record) }
+                }
+            }
+            var seen = Set<Date>()
+            return records.filter {
+                guard let date = $0.date, date < (current ?? .distantFuture) else { return false }
+                return seen.insert(date).inserted
+            }
+        }
+    }
+
+    // MARK: - Printed assessments and auxiliary tables
+
+    private enum Segment {
+        case muscle, fat
+    }
+
+    private static let regions = Labels<InBodyRegion>([
+        .rightArm: "오른팔|오른쪽 팔|right arm|右腕|右臂|右上肢",
+        .leftArm: "왼팔|왼쪽 팔|left arm|左腕|左臂|左上肢",
+        .trunk: "몸통|체간|trunk|体幹|躯干|軀幹",
+        .rightLeg: "오른다리|오른쪽 다리|right leg|右脚|右腿|右下肢",
+        .leftLeg: "왼다리|왼쪽 다리|left leg|左脚|左腿|左下肢"
+    ])
+
+    private static func grade(_ text: String) -> InBodyGrade? {
+        let below = text.contains(/표준\s*(이하|미만)|부족|\b(under|below|low)\b|低い|少ない|偏低|低于标准/)
+        let above = text.contains(/표준\s*(이상|초과)|과다|\b(over|above|high)\b|高い|多い|偏高|高于标准/)
+        if below && above { return nil }
+        if below { return .below }
+        if above { return .above }
+        if text.contains(/표준|정상|\b(standard|normal)\b|標準|标准|正常/) { return .standard }
+        return nil
+    }
+
+    private func parseSegments(_ text: String, section: inout Segment?, into result: inout InBodyMeasurement) {
+        let muscle = text.contains(/부위별\s*근육|segmental (lean|muscle)|部位別筋肉|节段肌肉/)
+        let fat = text.contains(/부위별\s*(체)?지방|segmental fat|部位別脂肪|节段脂肪/)
+        if muscle || fat { section = muscle && fat ? nil : (muscle ? .muscle : .fat) }
+        for (region, field) in Self.regions.fields(in: text) {
+            guard let grade = Self.grade(field) else { continue }
+            let explicitMuscle = field.contains(/근육|muscle|lean|筋肉|肌肉/)
+            let explicitFat = field.contains(/지방|fat|脂肪/)
+            guard !explicitMuscle || !explicitFat else { continue }
+            if explicitMuscle || (!explicitFat && section == .muscle) {
+                result.muscleGrades[region] = grade
+            } else if explicitFat || section == .fat {
+                result.fatGrades[region] = grade
+            }
+        }
+    }
+
+    private static let activities = Labels<String>([
+        "walking": "걷기|walking|ウォーキング|步行", "yoga": "요가|yoga|ヨガ|瑜伽",
+        "stretching": "스트레칭|stretching|ストレッチ|拉伸", "tableTennis": "탁구|table tennis|卓球|乒乓球",
+        "bowling": "볼링|bowling|ボウリング|保龄球", "golf": "골프|golf|ゴルフ|高尔夫",
+        "pilates": "필라테스|pilates|ピラティス|普拉提", "badminton": "배드민턴|badminton|バドミントン|羽毛球",
+        "cycling": "자전거|cycling|bicycling|サイクリング|骑车", "hiking": "등산|hiking|登山",
+        "tennis": "테니스|tennis|テニス|网球", "basketball": "농구|basketball|バスケットボール|篮球",
+        "soccer": "축구|soccer|サッカー|足球", "aerobics": "에어로빅|aerobics|エアロビクス|有氧运动",
+        "swimming": "수영|swimming|水泳|游泳", "jogging": "조깅|jogging|ジョギング|慢跑",
+        "stairs": "계단 오르기|climbing stairs|stair climbing|階段昇降|爬楼梯", "squash": "스쿼시|squash|スカッシュ|壁球",
+        "jumpRope": "줄넘기|jump rope|jumping rope|縄跳び|跳绳", "running": "달리기|running|ランニング|跑步",
+        "gateball": "게이트볼|gateball|gate ball|ゲートボール|门球",
+        "boxing": "복싱|권투|boxing|ボクシング|拳击",
+        "kendo": "검도|kendo|剣道|剑道",
+        "racquetball": "라켓볼|라케트볼|racquetball|racketball|ラケットボール|短柄墙球",
+        "taekwondo": "태권도|taekwondo|tae kwon do|テコンドー|跆拳道"
+    ])
+
+    private func parseTables(_ text: String, into result: inout InBodyMeasurement) {
+        if let frequency = text.firstMatch(of: /\b(20|100)\s*khz/), let hz = Int(frequency.1) {
+            let cells = text[frequency.range.upperBound...].matches(of: /[+-]?[0-9]+(?:[.,][0-9]+)?/)
+            // InBody270 prints the columns in RA, LA, TR, RL, LL order.
+            if cells.count == InBodyRegion.allCases.count {
+                for (region, cell) in zip(InBodyRegion.allCases, cells) {
+                    guard let value = Self.number(cell.0), (1...2000).contains(value) else { continue }
+                    result.impedance[InBodyMeasurement.impedanceKey(frequency: hz, region: region)] = value
+                }
+            }
+        }
+        for (key, field) in Self.activities.fields(in: text) {
+            guard let match = field.prefixMatch(of: /[ :()|]*([0-9]{1,4})\b/),
+                  let value = Self.number(match.1), (1...2000).contains(value) else { continue }
+            result.exerciseCalories[key] = value
+        }
+    }
+}

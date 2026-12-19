@@ -108,13 +108,13 @@ actor HealthKitManager: HealthKitManaging {
     }
 
     func requestBodyCompositionWriteAuthorization() async throws {
-        try await requestAuthorization(
-            toShare: [
-                HKQuantityType(.bodyMass),
-                HKQuantityType(.bodyFatPercentage),
-                HKQuantityType(.leanBodyMass),
-            ]
-        )
+        try await requestBodyCompositionWriteAuthorization(for: [
+            HKQuantityType(.bodyMass), HKQuantityType(.bodyFatPercentage), HKQuantityType(.leanBodyMass),
+        ])
+    }
+
+    func requestBodyCompositionWriteAuthorization(for types: Set<HKQuantityType>) async throws {
+        try await requestAuthorization(toShare: Set(types.map { $0 as HKSampleType }))
     }
 
     private func requestAuthorization(

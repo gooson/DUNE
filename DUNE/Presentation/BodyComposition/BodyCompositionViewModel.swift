@@ -173,7 +173,17 @@ final class BodyCompositionViewModel {
                 source: .manual
             )
         }
-        return (manualItems + healthKitItems).sorted { $0.date > $1.date }
+        let manualByMinute = Dictionary(grouping: manualItems) { floor($0.date.timeIntervalSince1970 / 60) }
+        let unmatchedHealthKit = healthKitItems.filter { item in
+            !(manualByMinute[floor(item.date.timeIntervalSince1970 / 60)] ?? []).contains { local in
+                let pairs = [(item.weight, local.weight), (item.bodyFatPercentage, local.bodyFatPercentage), (item.muscleMass, local.muscleMass)]
+                return pairs.allSatisfy { remote, recorded in
+                    guard let remote else { return true }
+                    return recorded.map { abs($0 - remote) < 0.001 } ?? false
+                }
+            }
+        }
+        return (manualItems + unmatchedHealthKit).sorted { $0.date > $1.date }
     }
 
     func latestValues(manualRecords: [BodyCompositionRecord]) -> BodyCompositionListItem? {
@@ -238,7 +248,7 @@ final class BodyCompositionViewModel {
         let muscleMass: Double? = newMuscleMass.isEmpty ? nil : Double(newMuscleMass)
         if !newMuscleMass.isEmpty {
             guard let mm = muscleMass, mm > 0, mm < maxMuscleMass else {
-                validationError = String(localized: "Muscle mass must be between 0 and \(Int(maxMuscleMass)) kg")
+                validationError = String(localized: "Lean body mass must be between 0 and \(Int(maxMuscleMass)) kg")
                 return nil
             }
         }

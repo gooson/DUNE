@@ -437,7 +437,17 @@ enum AppSchemaV21: VersionedSchema {
     }
 }
 
+// MARK: - Current Schema (V22)
+
+/// InBody reports are a separate additive entity; V21 model checksums remain unchanged.
+enum AppSchemaV22: VersionedSchema {
+    static let versionIdentifier = Schema.Version(22, 0, 0)
+    static var models: [any PersistentModel.Type] {
+        AppSchemaV21.models + [InBodyMeasurementRecord.self]
+    }
+}
+
 /// Provides the current schema for ModelContainer initialization.
 enum AppSchema {
-    static let currentSchema = Schema(AppSchemaV21.models)
+    static let currentSchema = Schema(AppSchemaV22.models)
 }

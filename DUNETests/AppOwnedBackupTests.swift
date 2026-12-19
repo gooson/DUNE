@@ -153,6 +153,13 @@ struct AppOwnedBackupTests {
         from.context.insert(template)
         from.context.insert(ExerciseDefaultRecord(exerciseDefinitionID: custom.id.uuidString, defaultWeight: 7.5))
         from.context.insert(BodyCompositionRecord(weight: 65.5, muscleMass: 29, memo: "manual"))
+        let inBodyDate = Date(timeIntervalSince1970: 1_700_000_000)
+        let inBodyBase = BodyCompositionRecord(date: inBodyDate, weight: 70, muscleMass: 55)
+        from.context.insert(inBodyBase)
+        from.context.insert(try InBodyMeasurementRecord(
+            bodyRecordID: inBodyBase.id,
+            measurement: InBodyMeasurement(date: inBodyDate, values: [.weight: 70, .leanBodyMass: 55]),
+            source: .pdf, ownsBodyRecord: true))
         from.context.insert(HourlyScoreSnapshot(date: .now, conditionScore: 74))
         from.context.insert(HealthSnapshotMirrorRecord(payloadJSON: "{\"privateMirror\":true}"))
         try from.context.save()

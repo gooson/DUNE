@@ -57,3 +57,21 @@ struct BodyCompositionWriteServiceTests {
         #expect(input.activeSampleKinds == [.weight, .leanBodyMass])
     }
 }
+
+extension BodyCompositionWriteServiceTests {
+    @Test("InBody BMI and height use HealthKit canonical units and stable identifiers")
+    func inBodyAdditionalSamples() {
+        let id = UUID(uuidString: "ABABABAB-1111-2222-3333-444444444444")!
+        let input = BodyCompositionWriteInput(date: Date(timeIntervalSince1970: 1000),
+                                              weight: nil, bodyFatPercentage: nil, leanBodyMass: nil,
+                                              bodyMassIndex: 22.4, height: 172.5)
+        let samples = input.makeSamples(recordID: id, syncVersion: 1)
+        #expect(samples.count == 2)
+        #expect(samples[0].sampleType == HKQuantityType(.bodyMassIndex))
+        #expect(samples[0].quantity.doubleValue(for: .count()) == 22.4)
+        #expect(samples[1].sampleType == HKQuantityType(.height))
+        #expect(samples[1].quantity.doubleValue(for: .meter()) == 1.725)
+        #expect(samples[1].metadata?[HKMetadataKeySyncIdentifier] as? String ==
+                BodyCompositionWriteInput.syncIdentifier(recordID: id, kind: .height))
+    }
+}

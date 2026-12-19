@@ -7,12 +7,24 @@ struct MetricDetailView: View {
     var trendReferenceDate: Date? = nil
     var openTrendComparison: Bool = false
 
-    @State private var viewModel = MetricDetailViewModel()
+    @State private var viewModel: MetricDetailViewModel
     @State private var showShimmer = false
     @State private var shimmerTask: Task<Void, Never>?
     @Environment(\.appTheme) private var theme
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    init(
+        metric: HealthMetric,
+        trendReferenceDate: Date? = nil,
+        openTrendComparison: Bool = false,
+        bodyHistory: InBodyUnifiedBodyHistory? = nil
+    ) {
+        self.metric = metric
+        self.trendReferenceDate = trendReferenceDate
+        self.openTrendComparison = openTrendComparison
+        _viewModel = State(initialValue: MetricDetailViewModel(bodyService: bodyHistory, historyService: bodyHistory))
+    }
 
     var body: some View {
         ScrollView {

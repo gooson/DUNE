@@ -63,12 +63,12 @@ struct BodyCompositionFormSheet: View {
                         measurementHeader("Body Fat (%)", category: .bodyFat)
                     }
                     Section {
-                        TextField("Muscle Mass (kg)", text: $viewModel.newMuscleMass)
+                        TextField("Lean Body Mass (kg)", text: $viewModel.newMuscleMass)
                             .keyboardType(.decimalPad)
                             .focused($focusedField, equals: .muscleMass)
                             .accessibilityIdentifier("body-form-muscle")
                     } header: {
-                        measurementHeader("Muscle Mass (kg)", category: .leanBodyMass)
+                        measurementHeader("Lean Body Mass (kg)", category: .leanBodyMass)
                     }
                     TextField("Memo", text: $viewModel.newMemo)
                         .focused($focusedField, equals: .memo)

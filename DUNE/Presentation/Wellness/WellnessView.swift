@@ -8,11 +8,15 @@ struct WellnessView: View {
     @State private var isShowingPostureCapture = false
     @State private var isShowingComparison = false
     @State private var isShowingRealtimePosture = false
+    @State private var isShowingInBodyImport = false
+    @State private var inBodyImportResult: InBodyImportResult?
     @State private var lastHandledWeightEntrySignal = 0
     @State private var vitalSourceRefreshGeneration = 0
     @State private var bodyAgeSession = WellnessBodyAgeSession()
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.modelContext) private var modelContext
+    @Query(sort: \BodyCompositionRecord.date, order: .reverse) private var bodyRecords: [BodyCompositionRecord]
+    @Query(sort: \InBodyMeasurementRecord.date, order: .reverse) private var inBodyReports: [InBodyMeasurementRecord]
     @Environment(\.appTheme) private var theme
     @Environment(\.artistTabPlaybackVisible) private var artistTabPlaybackVisible
     @Environment(\.colorScheme) private var colorScheme
@@ -66,6 +70,18 @@ struct WellnessView: View {
 
     private var sleepMetric: HealthMetric? {
         comparisonMetrics.first { $0.category == .sleep }
+    }
+
+    private var localBodyHistory: InBodyUnifiedBodyHistory {
+        InBodyLocalHistorySnapshot.make(records: bodyRecords, reports: inBodyReports)
+    }
+
+    private var unifiedBodyCards: (cards: [VitalCardData], comparisons: [HealthMetric.Category: WellnessBodyComparison]) {
+        InBodyLocalHistorySnapshot.cards(healthCards: viewModel.physicalCards, comparisons: viewModel.bodyComparisons, history: localBodyHistory)
+    }
+
+    private func bodyHistory(for category: HealthMetric.Category) -> InBodyUnifiedBodyHistory? {
+        [.weight, .bodyFat, .leanBodyMass, .bmi].contains(category) ? localBodyHistory : nil
     }
 
     private func openBodyRecord() {
@@ -142,16 +158,22 @@ struct WellnessView: View {
                                 healthIndicatorsSection
                             } trailing: {
                                 WellnessBodySummaryCard(
-                                    cards: viewModel.physicalCards,
-                                    comparisons: viewModel.bodyComparisons,
-                                    onAdd: openBodyRecord
+                                    cards: unifiedBodyCards.cards,
+                                    comparisons: unifiedBodyCards.comparisons,
+                                    onAdd: openBodyRecord,
+                                    onImport: { isShowingInBodyImport = true },
+                                    latestInBody: inBodyReports.first { $0.measurement?.isHistorical == false },
+                                    importResult: inBodyImportResult
                                 )
                             }
                         } else {
                             WellnessBodySummaryCard(
-                                cards: [],
-                                comparisons: [:],
-                                onAdd: openBodyRecord
+                                cards: unifiedBodyCards.cards,
+                                comparisons: unifiedBodyCards.comparisons,
+                                onAdd: openBodyRecord,
+                                onImport: { isShowingInBodyImport = true },
+                                latestInBody: inBodyReports.first { $0.measurement?.isHistorical == false },
+                                importResult: inBodyImportResult
                             )
                         }
 
@@ -207,7 +229,7 @@ struct WellnessView: View {
                 .environment(\.artistTabPlaybackVisible, artistTabPlaybackVisible
                     && !isShowingComparison && !bodyViewModel.isShowingAddSheet && !bodyViewModel.isShowingEditSheet
                     && !injuryViewModel.isShowingAddSheet && !injuryViewModel.isShowingEditSheet
-                    && !isShowingPostureCapture && !isShowingRealtimePosture)
+                    && !isShowingPostureCapture && !isShowingRealtimePosture && !isShowingInBodyImport)
                 .environment(\.tabHeroStartLineInset, heroFrame.map(TabHeroStartLine.inset(for:)))
         }
         .sheet(isPresented: $isShowingComparison) {
@@ -232,6 +254,12 @@ struct WellnessView: View {
                     }
                     .accessibilityIdentifier("wellness-menu-body-record")
                     Button {
+                        isShowingInBodyImport = true
+                    } label: {
+                        Label("Import InBody Results", systemImage: "doc.viewfinder")
+                    }
+                    .accessibilityIdentifier("wellness-menu-inbody-import")
+                    Button {
                         startAddingInjury()
                     } label: {
                         Label("Injury", systemImage: "bandage.fill")
@@ -254,6 +282,12 @@ struct WellnessView: View {
                 }
                 .accessibilityLabel("Add record")
                 .accessibilityIdentifier("wellness-toolbar-add")
+            }
+        }
+        .sheet(isPresented: $isShowingInBodyImport) {
+            InBodyImportSheet { result in
+                inBodyImportResult = result
+                viewModel.loadData()
             }
         }
         .sheet(isPresented: $bodyViewModel.isShowingAddSheet) {
@@ -357,16 +391,22 @@ struct WellnessView: View {
         // Correction #48: navigationDestination outside conditional blocks
         .navigationDestination(for: HealthMetric.self) { metric in
             MetricDetailView(metric: metric,
-                             openTrendComparison: viewModel.healthTrendComparisons[metric.category]?.direction != nil)
+                             openTrendComparison: viewModel.healthTrendComparisons[metric.category]?.direction != nil,
+                             bodyHistory: bodyHistory(for: metric.category))
         }
         .navigationDestination(for: AllDataDestination.self) { destination in
-            AllDataView(category: destination.category)
+            AllDataView(category: destination.category, bodyHistory: bodyHistory(for: destination.category))
         }
         .navigationDestination(for: BodyHistoryDestination.self) { _ in
             BodyHistoryDetailView(
                 viewModel: bodyViewModel,
                 onRecordsChanged: { viewModel.loadData() }
             )
+        }
+        .navigationDestination(for: InBodyReportDestination.self) { destination in
+            if let report = inBodyReports.first(where: { $0.id == destination.id }) {
+                InBodyReportDetailView(record: report)
+            }
         }
         .navigationDestination(for: InjuryHistoryDestination.self) { _ in
             InjuryHistoryView(viewModel: injuryViewModel)
@@ -617,6 +657,7 @@ struct WellnessView: View {
 
 struct WellnessScoreDestination: Hashable {}
 struct BodyHistoryDestination: Hashable {}
+struct InBodyReportDestination: Hashable { let id: UUID }
 struct InjuryHistoryDestination: Hashable {}
 struct PostureHistoryDestination: Hashable {}
 struct SleepPredictionDestination: Hashable {}

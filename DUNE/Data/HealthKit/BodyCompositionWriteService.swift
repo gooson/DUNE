@@ -5,6 +5,8 @@ enum BodyCompositionSampleKind: String, CaseIterable, Sendable {
     case weight
     case bodyFatPercentage = "body-fat-percentage"
     case leanBodyMass = "lean-body-mass"
+    case bodyMassIndex = "body-mass-index"
+    case height
 
     var quantityType: HKQuantityType {
         switch self {
@@ -14,6 +16,10 @@ enum BodyCompositionSampleKind: String, CaseIterable, Sendable {
             HKQuantityType(.bodyFatPercentage)
         case .leanBodyMass:
             HKQuantityType(.leanBodyMass)
+        case .bodyMassIndex:
+            HKQuantityType(.bodyMassIndex)
+        case .height:
+            HKQuantityType(.height)
         }
     }
 }
@@ -25,17 +31,23 @@ struct BodyCompositionWriteInput: Sendable {
     let weight: Double?
     let bodyFatPercentage: Double?
     let leanBodyMass: Double?
+    let bodyMassIndex: Double?
+    let height: Double?
 
     init(
         date: Date,
         weight: Double?,
         bodyFatPercentage: Double?,
-        leanBodyMass: Double?
+        leanBodyMass: Double?,
+        bodyMassIndex: Double? = nil,
+        height: Double? = nil
     ) {
         self.date = date
         self.weight = weight
         self.bodyFatPercentage = bodyFatPercentage
         self.leanBodyMass = leanBodyMass
+        self.bodyMassIndex = bodyMassIndex
+        self.height = height
     }
 
 #if os(iOS)
@@ -94,6 +106,12 @@ struct BodyCompositionWriteInput: Sendable {
         case .leanBodyMass:
             guard let leanBodyMass, leanBodyMass > 0, leanBodyMass.isFinite else { return nil }
             return HKQuantity(unit: .gramUnit(with: .kilo), doubleValue: leanBodyMass)
+        case .bodyMassIndex:
+            guard let bodyMassIndex, bodyMassIndex > 0, bodyMassIndex.isFinite else { return nil }
+            return HKQuantity(unit: .count(), doubleValue: bodyMassIndex)
+        case .height:
+            guard let height, height > 0, height.isFinite else { return nil }
+            return HKQuantity(unit: .meter(), doubleValue: height / 100)
         }
     }
 }
@@ -124,12 +142,59 @@ struct BodyCompositionWriteService: BodyCompositionWriting, Sendable {
         try await sync(recordID: recordID, previousInput: nil, currentInput: input)
     }
 
+    /// A result sheet may already have been synced by another device or app.
+    /// Match equal values inside the same measurement minute when they are readable.
+    /// The imported record owns only samples written with its own sync identifiers.
+    func saveImported(recordID: UUID, input: BodyCompositionWriteInput) async throws -> Bool {
+        let kinds = input.activeSampleKinds
+        guard !kinds.isEmpty else { throw BodyCompositionWriteError.emptyMeasurements }
+        if Self.shouldBypassHealthKitSyncForAutomatedUITests { return true }
+        try await manager.requestBodyCompositionWriteAuthorization(for: Set(kinds.map(\.quantityType)))
+        let store = await manager.healthStore
+        let proposed = input.makeSamples(recordID: recordID)
+        let allowed = proposed.filter { store.authorizationStatus(for: $0.quantityType) == .sharingAuthorized }
+        let minute = Date(timeIntervalSince1970: floor(input.date.timeIntervalSince1970 / 60) * 60)
+        let predicate = HKQuery.predicateForSamples(withStart: minute, end: minute.addingTimeInterval(60), options: .strictStartDate)
+        var newSamples: [HKQuantitySample] = []
+        for sample in allowed {
+            try Task.checkCancellation()
+            let query = HKSampleQueryDescriptor(
+                predicates: [.quantitySample(type: sample.quantityType, predicate: predicate)],
+                sortDescriptors: [], limit: 100
+            )
+            // HealthKit does not disclose read denial. A matching readable sample can be reused.
+            let existing = try await manager.execute(query)
+            if !existing.contains(where: { $0.quantity.compare(sample.quantity) == .orderedSame }) {
+                newSamples.append(sample)
+            }
+        }
+        if !newSamples.isEmpty { try await store.save(newSamples) }
+        return allowed.count == proposed.count
+    }
+
     func update(recordID: UUID, previousInput: BodyCompositionWriteInput, input: BodyCompositionWriteInput) async throws {
         try await sync(recordID: recordID, previousInput: previousInput, currentInput: input)
     }
 
     func delete(recordID: UUID, input: BodyCompositionWriteInput) async throws {
         try await sync(recordID: recordID, previousInput: input, currentInput: nil)
+    }
+
+    /// Imported records remain removable from DUNE even when HealthKit permission changes.
+    /// Only samples with this report's own identifier are eligible for cleanup.
+    func deleteImported(recordID: UUID, input: BodyCompositionWriteInput) async -> Bool {
+        let kinds = input.activeSampleKinds
+        if kinds.isEmpty || Self.shouldBypassHealthKitSyncForAutomatedUITests { return true }
+        do {
+            try await manager.requestBodyCompositionWriteAuthorization(for: Set(kinds.map(\.quantityType)))
+            let store = await manager.healthStore
+            let allowed = Set(kinds.filter { store.authorizationStatus(for: $0.quantityType) == .sharingAuthorized })
+            try await deleteSamples(recordID: recordID, kinds: allowed, store: store)
+            return allowed == kinds
+        } catch {
+            AppLogger.healthKit.error("Imported body measurement cleanup did not complete")
+            return false
+        }
     }
 
     private func sync(
@@ -150,10 +215,10 @@ struct BodyCompositionWriteService: BodyCompositionWriting, Sendable {
             return
         }
 
-        try await manager.requestBodyCompositionWriteAuthorization()
+        let requiredTypes = Set(previousKinds.union(currentKinds).map(\.quantityType))
+        try await manager.requestBodyCompositionWriteAuthorization(for: requiredTypes)
 
         let store = await manager.healthStore
-        let requiredTypes = previousKinds.union(currentKinds).map(\.quantityType)
         let isAuthorized = requiredTypes.allSatisfy { type in
             store.authorizationStatus(for: type) == .sharingAuthorized
         }
