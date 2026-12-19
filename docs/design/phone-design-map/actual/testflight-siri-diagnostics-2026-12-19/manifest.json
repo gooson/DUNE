@@ -9,18 +9,20 @@
     },
     {
       "device": "iPad Pro 13형 (M5)",
-      "status": "not-captured",
-      "reason": "기존 저장소 simulator lock으로 검증 보류"
+      "status": "captured",
+      "count": 4
     },
     {
       "device": "iPhone Duo 접힘",
-      "status": "not-captured",
-      "reason": "기존 저장소 simulator lock으로 검증 보류"
+      "status": "captured",
+      "count": 4,
+      "active_panel": "LCD"
     },
     {
       "device": "iPhone Duo 펼침",
-      "status": "not-captured",
-      "reason": "기존 저장소 simulator lock으로 검증 보류"
+      "status": "captured",
+      "count": 4,
+      "active_panel": "LCD-1"
     }
   ],
   "captures": [
@@ -107,6 +109,274 @@
       "attachment": "screen-0-1206x2622-S01 Korean diagnostics receipt and observations_0_006D0D0F-A573-4F57-B2FA-A633A216326F.png",
       "attachment_id": "2CD0300E-6458-441C-A19C-1140242F08DC.png",
       "sha256": "c6ce5ceca0c51bc92fb7f7caccc1f030f4cc3806053b6798a82b5a1fd6e6ead1"
+    },
+    {
+      "device": "iPad Pro 13형 (M5)",
+      "screen": "S01",
+      "state": "entry",
+      "title": "설정에서 진단 진입",
+      "file": "ipad-s01-entry.png",
+      "dimensions": [
+        2064,
+        2752
+      ],
+      "device_id": "3E51CF37-51D9-4A2A-8722-B6F7C69C4F1B",
+      "os": "iOS/iPadOS 27.3",
+      "locale": "ko_KR",
+      "source_app_commit": "30749cf27b97ed221d876fa1c70cd6f5246309ae",
+      "configuration": "Design Capture",
+      "test": "SiriDiagnosticsUITests/testKoreanDiagnosticsCapture()",
+      "xcresult": "Test-DUNEUITests-2026.12.19_21-43-36-+0900.xcresult",
+      "attachment": "screen-0-2064x2752-S01 Korean diagnostics entry_0_0D6C21C2-2AD7-4C12-8D75-AB49F32CAA23.png",
+      "attachment_id": "FEFF4DA6-D25D-4617-9BA1-6ED6FCF58B79.png",
+      "sha256": "c0222cea234e4b91154dad117e6b4569123d6dd39091693d7ce9696142d178c5"
+    },
+    {
+      "device": "iPad Pro 13형 (M5)",
+      "screen": "S12",
+      "state": "top",
+      "title": "대상과 알림 설정",
+      "file": "ipad-s12-top.png",
+      "dimensions": [
+        2064,
+        2752
+      ],
+      "device_id": "3E51CF37-51D9-4A2A-8722-B6F7C69C4F1B",
+      "os": "iOS/iPadOS 27.3",
+      "locale": "ko_KR",
+      "source_app_commit": "30749cf27b97ed221d876fa1c70cd6f5246309ae",
+      "configuration": "Design Capture",
+      "test": "SiriDiagnosticsUITests/testKoreanDiagnosticsCapture()",
+      "xcresult": "Test-DUNEUITests-2026.12.19_21-43-36-+0900.xcresult",
+      "attachment": "screen-0-2064x2752-S01 Korean diagnostics top_0_B1BD3F7F-6974-48E7-9131-B6F7427F4D06.png",
+      "attachment_id": "6E29D9F3-47FD-4A94-9D1E-5F312A0F729A.png",
+      "sha256": "430ad63ef1034a9623f62d1c0a1639673c04d025a35886deef939319f563a26d"
+    },
+    {
+      "device": "iPad Pro 13형 (M5)",
+      "screen": "S12",
+      "state": "options",
+      "title": "알림 발송 옵션",
+      "file": "ipad-s12-options.png",
+      "dimensions": [
+        2064,
+        2752
+      ],
+      "device_id": "3E51CF37-51D9-4A2A-8722-B6F7C69C4F1B",
+      "os": "iOS/iPadOS 27.3",
+      "locale": "ko_KR",
+      "source_app_commit": "30749cf27b97ed221d876fa1c70cd6f5246309ae",
+      "configuration": "Design Capture",
+      "test": "SiriDiagnosticsUITests/testKoreanDiagnosticsCapture()",
+      "xcresult": "Test-DUNEUITests-2026.12.19_21-43-36-+0900.xcresult",
+      "attachment": "screen-0-2064x2752-S01 Korean diagnostics options_0_1DA4DE31-815A-4BBF-AC90-CE6CA53026BC.png",
+      "attachment_id": "551E3068-3411-4770-B769-A70C9788F323.png",
+      "sha256": "fa6721dbc1eff61a0b4afa8cec83c3f3ef7643259a2175022a71f0b11c7d6ebb"
+    },
+    {
+      "device": "iPad Pro 13형 (M5)",
+      "screen": "S12",
+      "state": "receipt and observations",
+      "title": "예약 결과와 수동 관찰",
+      "file": "ipad-s12-receipt-and-observations.png",
+      "dimensions": [
+        2064,
+        2752
+      ],
+      "device_id": "3E51CF37-51D9-4A2A-8722-B6F7C69C4F1B",
+      "os": "iOS/iPadOS 27.3",
+      "locale": "ko_KR",
+      "source_app_commit": "30749cf27b97ed221d876fa1c70cd6f5246309ae",
+      "configuration": "Design Capture",
+      "test": "SiriDiagnosticsUITests/testKoreanDiagnosticsCapture()",
+      "xcresult": "Test-DUNEUITests-2026.12.19_21-43-36-+0900.xcresult",
+      "attachment": "screen-0-2064x2752-S01 Korean diagnostics receipt and observations_0_55F2CED4-B5B8-4C90-80C8-01D190464006.png",
+      "attachment_id": "2FBC2E9F-EAA1-4239-AAB4-9F9B9B8A70AD.png",
+      "sha256": "b2eba0289550745ef4948994721f63af5f575d864a7c6878f0f7878565802020"
+    },
+    {
+      "device": "iPhone Duo 접힘",
+      "screen": "S01",
+      "state": "entry",
+      "title": "설정에서 진단 진입",
+      "file": "duo-close-s01-entry.png",
+      "dimensions": [
+        1398,
+        2034
+      ],
+      "orientation": "portrait",
+      "device_id": "A9AB35E7-3E92-4C9B-B4D1-478353122FAF",
+      "os": "iOS 27.3",
+      "locale": "ko_KR",
+      "source_app_commit": "30749cf27b97ed221d876fa1c70cd6f5246309ae",
+      "configuration": "Duo Audit",
+      "test": "SiriDiagnosticsUITests/testKoreanDiagnosticsCapture()",
+      "xcresult": "Test-DUNEUITests-2026.12.19_21-49-27-+0900.xcresult",
+      "attachment": "DUNE_VISUAL_AUDIT_READY S01 Korean diagnostics entry [DUNEUITests/SiriDiagnosticsUITests.swift:146] DEADLINE=1797684626.281713",
+      "host_capture": "003-1398x2034.png",
+      "active_panel": "LCD",
+      "sha256": "d7a533dfb31373253b0d535ffee1c708d555ce02197fe6829d461e1f3b1d10bc"
+    },
+    {
+      "device": "iPhone Duo 접힘",
+      "screen": "S12",
+      "state": "top",
+      "title": "대상과 알림 설정",
+      "file": "duo-close-s12-top.png",
+      "dimensions": [
+        1398,
+        2034
+      ],
+      "orientation": "portrait",
+      "device_id": "A9AB35E7-3E92-4C9B-B4D1-478353122FAF",
+      "os": "iOS 27.3",
+      "locale": "ko_KR",
+      "source_app_commit": "30749cf27b97ed221d876fa1c70cd6f5246309ae",
+      "configuration": "Duo Audit",
+      "test": "SiriDiagnosticsUITests/testKoreanDiagnosticsCapture()",
+      "xcresult": "Test-DUNEUITests-2026.12.19_21-49-27-+0900.xcresult",
+      "attachment": "DUNE_VISUAL_AUDIT_READY S01 Korean diagnostics top [DUNEUITests/SiriDiagnosticsUITests.swift:152] DEADLINE=1797684635.309865",
+      "host_capture": "005-1398x2034.png",
+      "active_panel": "LCD",
+      "sha256": "2897864cc2ba1aacef7adad9d4955a4d2d56a80c2bf3dc0e8f7ebe392507d0cf"
+    },
+    {
+      "device": "iPhone Duo 접힘",
+      "screen": "S12",
+      "state": "options",
+      "title": "알림 발송 옵션",
+      "file": "duo-close-s12-options.png",
+      "dimensions": [
+        1398,
+        2034
+      ],
+      "orientation": "portrait",
+      "device_id": "A9AB35E7-3E92-4C9B-B4D1-478353122FAF",
+      "os": "iOS 27.3",
+      "locale": "ko_KR",
+      "source_app_commit": "30749cf27b97ed221d876fa1c70cd6f5246309ae",
+      "configuration": "Duo Audit",
+      "test": "SiriDiagnosticsUITests/testKoreanDiagnosticsCapture()",
+      "xcresult": "Test-DUNEUITests-2026.12.19_21-49-27-+0900.xcresult",
+      "attachment": "DUNE_VISUAL_AUDIT_READY S01 Korean diagnostics options [DUNEUITests/SiriDiagnosticsUITests.swift:156] DEADLINE=1797684645.11404",
+      "host_capture": "006-1398x2034.png",
+      "active_panel": "LCD",
+      "sha256": "eafad2a2be62367e0bfbbccf7cae8c00d1bae760866b04781a62e9fa69a9696b"
+    },
+    {
+      "device": "iPhone Duo 접힘",
+      "screen": "S12",
+      "state": "receipt and observations",
+      "title": "예약 결과와 수동 관찰",
+      "file": "duo-close-s12-receipt-and-observations.png",
+      "dimensions": [
+        1398,
+        2034
+      ],
+      "orientation": "portrait",
+      "device_id": "A9AB35E7-3E92-4C9B-B4D1-478353122FAF",
+      "os": "iOS 27.3",
+      "locale": "ko_KR",
+      "source_app_commit": "30749cf27b97ed221d876fa1c70cd6f5246309ae",
+      "configuration": "Duo Audit",
+      "test": "SiriDiagnosticsUITests/testKoreanDiagnosticsCapture()",
+      "xcresult": "Test-DUNEUITests-2026.12.19_21-49-27-+0900.xcresult",
+      "attachment": "DUNE_VISUAL_AUDIT_READY S01 Korean diagnostics receipt and observations [DUNEUITests/SiriDiagnosticsUITests.swift:163] DEADLINE=1797684662.272608",
+      "host_capture": "008-1398x2034.png",
+      "active_panel": "LCD",
+      "sha256": "4580fc5caa5dace50f10b97b47a38ba7edcf0f36bb0e49f97a1d87c9a59695c9"
+    },
+    {
+      "device": "iPhone Duo 펼침",
+      "screen": "S01",
+      "state": "entry",
+      "title": "설정에서 진단 진입",
+      "file": "duo-open-s01-entry.png",
+      "dimensions": [
+        2853,
+        2007
+      ],
+      "orientation": "landscape",
+      "device_id": "A9AB35E7-3E92-4C9B-B4D1-478353122FAF",
+      "os": "iOS 27.3",
+      "locale": "ko_KR",
+      "source_app_commit": "30749cf27b97ed221d876fa1c70cd6f5246309ae",
+      "configuration": "Duo Audit",
+      "test": "SiriDiagnosticsUITests/testKoreanDiagnosticsCapture()",
+      "xcresult": "Test-DUNEUITests-2026.12.19_21-50-43-+0900.xcresult",
+      "attachment": "DUNE_VISUAL_AUDIT_READY S01 Korean diagnostics entry [DUNEUITests/SiriDiagnosticsUITests.swift:146] DEADLINE=1797684699.9109101",
+      "host_capture": "003-2007x2853.png",
+      "active_panel": "LCD-1",
+      "sha256": "98626f5092589e9cdde3366e1be96b5a2d8d79fc1dc3059e76085525cfc6b256"
+    },
+    {
+      "device": "iPhone Duo 펼침",
+      "screen": "S12",
+      "state": "top",
+      "title": "대상과 알림 설정",
+      "file": "duo-open-s12-top.png",
+      "dimensions": [
+        2853,
+        2007
+      ],
+      "orientation": "landscape",
+      "device_id": "A9AB35E7-3E92-4C9B-B4D1-478353122FAF",
+      "os": "iOS 27.3",
+      "locale": "ko_KR",
+      "source_app_commit": "30749cf27b97ed221d876fa1c70cd6f5246309ae",
+      "configuration": "Duo Audit",
+      "test": "SiriDiagnosticsUITests/testKoreanDiagnosticsCapture()",
+      "xcresult": "Test-DUNEUITests-2026.12.19_21-50-43-+0900.xcresult",
+      "attachment": "DUNE_VISUAL_AUDIT_READY S01 Korean diagnostics top [DUNEUITests/SiriDiagnosticsUITests.swift:152] DEADLINE=1797684708.263122",
+      "host_capture": "005-2007x2853.png",
+      "active_panel": "LCD-1",
+      "sha256": "f93f089bc3839b24e6dc46fc246c159b5d8e79c9218d5e3675412e869eef8233"
+    },
+    {
+      "device": "iPhone Duo 펼침",
+      "screen": "S12",
+      "state": "options",
+      "title": "알림 발송 옵션",
+      "file": "duo-open-s12-options.png",
+      "dimensions": [
+        2853,
+        2007
+      ],
+      "orientation": "landscape",
+      "device_id": "A9AB35E7-3E92-4C9B-B4D1-478353122FAF",
+      "os": "iOS 27.3",
+      "locale": "ko_KR",
+      "source_app_commit": "30749cf27b97ed221d876fa1c70cd6f5246309ae",
+      "configuration": "Duo Audit",
+      "test": "SiriDiagnosticsUITests/testKoreanDiagnosticsCapture()",
+      "xcresult": "Test-DUNEUITests-2026.12.19_21-50-43-+0900.xcresult",
+      "attachment": "DUNE_VISUAL_AUDIT_READY S01 Korean diagnostics options [DUNEUITests/SiriDiagnosticsUITests.swift:156] DEADLINE=1797684717.025605",
+      "host_capture": "006-2007x2853.png",
+      "active_panel": "LCD-1",
+      "sha256": "e29d5557ddbda452b6fefd0e91e336c9dd0a2e495a7248cc499f76aa8a804211"
+    },
+    {
+      "device": "iPhone Duo 펼침",
+      "screen": "S12",
+      "state": "receipt and observations",
+      "title": "예약 결과와 수동 관찰",
+      "file": "duo-open-s12-receipt-and-observations.png",
+      "dimensions": [
+        2853,
+        2007
+      ],
+      "orientation": "landscape",
+      "device_id": "A9AB35E7-3E92-4C9B-B4D1-478353122FAF",
+      "os": "iOS 27.3",
+      "locale": "ko_KR",
+      "source_app_commit": "30749cf27b97ed221d876fa1c70cd6f5246309ae",
+      "configuration": "Duo Audit",
+      "test": "SiriDiagnosticsUITests/testKoreanDiagnosticsCapture()",
+      "xcresult": "Test-DUNEUITests-2026.12.19_21-50-43-+0900.xcresult",
+      "attachment": "DUNE_VISUAL_AUDIT_READY S01 Korean diagnostics receipt and observations [DUNEUITests/SiriDiagnosticsUITests.swift:163] DEADLINE=1797684733.665432",
+      "host_capture": "008-2007x2853.png",
+      "active_panel": "LCD-1",
+      "sha256": "0ecbaac5c5b4736faceff7147a161310ff9fc0321fa6c50eb780dcf61cdc02d5"
     }
   ]
 }

@@ -155,7 +155,8 @@ final class SiriDiagnosticsUITests: SeededUITestBaseCase {
         addScreenshotAttachment(named: "S01 Korean diagnostics options")
         VisualAudit.capture("S01 Korean diagnostics options")
         element("diagnostics-schedule").auditTap()
-        XCTAssertTrue(element("diagnostics-receipt").waitForExistence(timeout: 8))
+        // A short viewport may not materialize the receipt until its Form scrolls.
+        XCTAssertTrue(revealCaptureControl("diagnostics-receipt", wide: wide))
         XCTAssertTrue(revealCaptureControl("diagnostics-result-speech", wide: wide))
         XCTAssertTrue(revealCaptureControl("diagnostics-result-chime", wide: wide))
         addScreenshotAttachment(named: "S01 Korean diagnostics receipt and observations")

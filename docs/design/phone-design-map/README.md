@@ -110,7 +110,7 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
-2026-12-19 [TestFlight Siri 구간 안내 진단 실제 화면](actual/testflight-siri-diagnostics-2026-12-19/index.html)에 S01 진입과 S12 옵션·예약·관찰을 등록했다. [촬영 정보](actual/testflight-siri-diagnostics-2026-12-19/manifest.json)에 기기별 검증 범위와 합성 테스트 조건을 기록했다.
+2026-12-19 [TestFlight Siri 구간 안내 진단 실제 화면](actual/testflight-siri-diagnostics-2026-12-19/index.html)에 일반 iPhone·iPad·Duo 접힘·펼침의 S01 진입과 S12 옵션·예약·관찰을 확인한 원본 16장을 등록했다. [촬영 정보](actual/testflight-siri-diagnostics-2026-12-19/manifest.json)에 기기별 검증 범위와 합성 테스트 조건을 기록했다.
 
 2026-12-18 정정 선택한 [오늘 운동량 석양·능선 카드와 통합 상세 실제 화면 27장](actual/workout-load-visual-detail-2026-12-18/index.html)을 등록했다. A01 전체 카드에서 A23 운동별 기여 및 A22 권장 범위 근거를 하나의 상세 스크롤로 연결한다. 일반 iPhone은 한국어 다크, 최대 글씨와 기록 상태 8종을 확인했다. iPad와 Duo는 정상 합계 및 통합 상세 왕복을 확인했고 Duo는 활성 패널 원본을 보존했다.
 

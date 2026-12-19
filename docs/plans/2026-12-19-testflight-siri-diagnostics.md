@@ -81,6 +81,6 @@ Overall medium. 공개 API와 SDK 컴파일 확인까지 완료했고, TestFligh
 
 ## Implementation Result
 
-- 변경 기능의 단위 테스트 14건과 iPhone UI의 5가지 검사 성공.
+- 변경 기능의 단위 테스트 14건과 iPhone UI 5건, iPad 1건, Duo 접힘·펼침 각 1건 통과. 네 기기 상태의 실제 캡처 16장을 보존했다.
 - 기기별 한국어 캡처와 남은 시험 조건은 [실제 화면](../design/phone-design-map/actual/testflight-siri-diagnostics-2026-12-19/index.html)에 기록한다.
 - 일반 사용자 기능 공지 제외. 물리 TestFlight 설치, Watch의 실제 통신 및 AirPods의 Siri 낭독 관찰은 진단 메뉴로 진행한다.
