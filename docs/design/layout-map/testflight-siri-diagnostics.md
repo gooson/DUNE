@@ -1,7 +1,7 @@
 ---
 tags: [settings, testflight, watchos, notifications, siri, design]
 date: 2026-12-19
-status: proposed
+status: implemented
 ---
 
 # TestFlight · Siri 구간 낭독 진단
@@ -34,7 +34,7 @@ status: proposed
 
 ## 자료 구분
 
-현재 HTML은 로컬에서 상호작용하는 배치 시안이다. 시스템 설정과 예약·낭독의 실제 시뮬레이션은 이루어지지 않는다. 구현 후 S01과 진단 상세를 변경된 기기 범위에서 새로 캡처해 실제 화면 디자인맵에 등록한다.
+현재 HTML은 로컬에서 상호작용하는 배치 시안이다. 시스템 설정과 예약·낭독의 실제 시뮬레이션은 이루어지지 않는다. [실제 화면과 기기별 검증 상태](../phone-design-map/actual/testflight-siri-diagnostics-2026-12-19/index.html)에 S01 및 S12 캡처를 등록한다.
 
 - [Apple 알림 표시 설정](https://support.apple.com/guide/iphone/change-notification-settings-iph7c3d96bab/ios)
 - [Apple 알림 읽어주기](https://support.apple.com/ko-kr/102536)

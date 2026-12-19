@@ -1,0 +1,112 @@
+{
+  "source": "실제 DUNE simulator UI, DEBUG 명시 진단 테스트 fixture와 합성 권한 및 예약 응답",
+  "limits": "TestFlight StoreKit 확인, 물리 기기의 Siri 음성 및 시스템 알림 표시는 별도 검증",
+  "devices": [
+    {
+      "device": "iPhone 17",
+      "status": "captured",
+      "count": 4
+    },
+    {
+      "device": "iPad Pro 13형 (M5)",
+      "status": "not-captured",
+      "reason": "기존 저장소 simulator lock으로 검증 보류"
+    },
+    {
+      "device": "iPhone Duo 접힘",
+      "status": "not-captured",
+      "reason": "기존 저장소 simulator lock으로 검증 보류"
+    },
+    {
+      "device": "iPhone Duo 펼침",
+      "status": "not-captured",
+      "reason": "기존 저장소 simulator lock으로 검증 보류"
+    }
+  ],
+  "captures": [
+    {
+      "device": "iPhone 17",
+      "screen": "S01",
+      "state": "entry",
+      "title": "설정에서 진단 진입",
+      "file": "iphone-s01-entry.png",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "device_id": "6E550BB3-6B4F-4AB9-BC2C-836DEA46DBE3",
+      "os": "iOS/iPadOS 27.3",
+      "locale": "ko_KR",
+      "source_app_commit": "30749cf27b97ed221d876fa1c70cd6f5246309ae",
+      "configuration": "Design Capture",
+      "test": "SiriDiagnosticsUITests/testKoreanDiagnosticsCapture()",
+      "xcresult": "Test-DUNEUITests-2026.12.19_21-23-41-+0900.xcresult",
+      "attachment": "screen-0-1206x2622-S01 Korean diagnostics entry_0_ADA4D5A5-C636-45D6-A255-09B5CED96910.png",
+      "attachment_id": "D57E374B-B328-49CC-A171-D9D1D9B1C150.png",
+      "sha256": "3339437845a33048c246e82db77e86f6f9d1171c1cb96f1e3503c0d5435bb088"
+    },
+    {
+      "device": "iPhone 17",
+      "screen": "S12",
+      "state": "top",
+      "title": "대상과 알림 설정",
+      "file": "iphone-s12-top.png",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "device_id": "6E550BB3-6B4F-4AB9-BC2C-836DEA46DBE3",
+      "os": "iOS/iPadOS 27.3",
+      "locale": "ko_KR",
+      "source_app_commit": "30749cf27b97ed221d876fa1c70cd6f5246309ae",
+      "configuration": "Design Capture",
+      "test": "SiriDiagnosticsUITests/testKoreanDiagnosticsCapture()",
+      "xcresult": "Test-DUNEUITests-2026.12.19_21-23-41-+0900.xcresult",
+      "attachment": "screen-0-1206x2622-S01 Korean diagnostics top_0_6DF4B27C-FBB1-4BC7-90CA-A33414946FAE.png",
+      "attachment_id": "C2F59230-A7CB-41F0-9796-F299A8EE0D6B.png",
+      "sha256": "dffba5ec428697c6144606c2d20a80c125b8f98e1a6c4068ba616c9c98602dc1"
+    },
+    {
+      "device": "iPhone 17",
+      "screen": "S12",
+      "state": "options",
+      "title": "알림 발송 옵션",
+      "file": "iphone-s12-options.png",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "device_id": "6E550BB3-6B4F-4AB9-BC2C-836DEA46DBE3",
+      "os": "iOS/iPadOS 27.3",
+      "locale": "ko_KR",
+      "source_app_commit": "30749cf27b97ed221d876fa1c70cd6f5246309ae",
+      "configuration": "Design Capture",
+      "test": "SiriDiagnosticsUITests/testKoreanDiagnosticsCapture()",
+      "xcresult": "Test-DUNEUITests-2026.12.19_21-23-41-+0900.xcresult",
+      "attachment": "screen-0-1206x2622-S01 Korean diagnostics options_0_609E381D-3E5E-4F01-9700-277624D8B602.png",
+      "attachment_id": "5927D484-40C2-48E4-B1E4-D45FC89A173B.png",
+      "sha256": "4f4572ed8a19d76a0999abbb21e0111ec21a34c35c3d05f2f1734e9f2dd19a53"
+    },
+    {
+      "device": "iPhone 17",
+      "screen": "S12",
+      "state": "receipt and observations",
+      "title": "예약 결과와 수동 관찰",
+      "file": "iphone-s12-receipt-and-observations.png",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "device_id": "6E550BB3-6B4F-4AB9-BC2C-836DEA46DBE3",
+      "os": "iOS/iPadOS 27.3",
+      "locale": "ko_KR",
+      "source_app_commit": "30749cf27b97ed221d876fa1c70cd6f5246309ae",
+      "configuration": "Design Capture",
+      "test": "SiriDiagnosticsUITests/testKoreanDiagnosticsCapture()",
+      "xcresult": "Test-DUNEUITests-2026.12.19_21-23-41-+0900.xcresult",
+      "attachment": "screen-0-1206x2622-S01 Korean diagnostics receipt and observations_0_006D0D0F-A573-4F57-B2FA-A633A216326F.png",
+      "attachment_id": "2CD0300E-6458-441C-A19C-1140242F08DC.png",
+      "sha256": "c6ce5ceca0c51bc92fb7f7caccc1f030f4cc3806053b6798a82b5a1fd6e6ead1"
+    }
+  ]
+}
