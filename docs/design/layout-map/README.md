@@ -100,6 +100,8 @@ Life의 링 옆에는 현재 진행 상태를 설명하는 문장을 둔다. 히
 
 ## 화면별 맵 목록
 
+2026-12-19 [TestFlight Siri 구간 낭독 진단 시안](testflight-siri-diagnostics.html)과 [배치·검증 기준](testflight-siri-diagnostics.md)을 추가했다. S01의 테스트 빌드 진입 및 iPhone/Watch 알림 옵션·수동 관찰 상태의 조작형 시안이다. 실제 앱 캡처와 기기 낭독 검증은 구현 후 기록한다.
+
 2026-12-18 [오늘 인사이트와 하루 타임라인 실제 화면](../phone-design-map/actual/today-visual-insight-timeline-2026-12-18/index.html)을 연결했다. [비주얼 시안](today-insight-timeline-visual.html)과 캡처 출처를 구분한다.
 
 2026-12-16 [오늘 인사이트 조작형 시안](today-insight-prototype.html)과 [T03·T21·T22 배치·데이터 계약](today-insight-t03-t22.md)을 추가했다. 합성 기록으로 아침, 운동 기록 수신 전후, 저녁, 누락, 조회 실패, 과거 날짜와 측정 근거 복귀를 탐색한다.

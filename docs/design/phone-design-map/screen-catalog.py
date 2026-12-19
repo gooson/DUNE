@@ -151,6 +151,7 @@ GROUPS = {
         "HeroSharePreview|히어로 카드 이미지 미리보기|오늘·활동·웰니스·라이프 카드|sheet|이미지/비율/테마/밝기/날짜/공유",
         "WhatsNewHistoryView|이전 버전 새 소식|새 소식 → 이전 버전|push|버전 인라인 펼치기/변경 사항 상세",
         "SettingsDetailView|설정 카테고리 상세|설정 또는 건강 지표 상세|push|건강 알림/지표별 추세 알림/권한",
+        "SiriDiagnosticsView|TestFlight 진단|설정 → 진단 (TestFlight)|push|알림 대상·권한·예약·결과",
     ],
 }
 

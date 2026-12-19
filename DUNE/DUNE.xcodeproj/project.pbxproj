@@ -117,6 +117,7 @@
 		0D72D54F823A607F3B89055B /* TrendAnalysisService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B632858B30C43510F577224 /* TrendAnalysisService.swift */; };
 		0D888D2E71B0AB9485CCA38F /* MotionTrackingServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1EC5ED975E2E7F7962A9148 /* MotionTrackingServiceProtocol.swift */; };
 		0DB3789223B06D0082901C17 /* ConditionScoreDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC73397A6C965F90A40C6BB5 /* ConditionScoreDetailViewModel.swift */; };
+		0DB6D759CA56FCF51F53F46D /* SiriNotificationDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = C91AC5D417B17AA457C256F5 /* SiriNotificationDiagnostics.swift */; };
 		0DDC2B16D66CAD1995976B1B /* SleepQualityPrediction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EE4EBE15801E71A8581AD46 /* SleepQualityPrediction.swift */; };
 		0E4907C8744D6A9166FF0A0C /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 562C466A48F9E687781E2C57 /* AppTheme.swift */; };
 		0E827999A39F92E3A9014296 /* NapDetectionCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5FF5944B290D1438338F979 /* NapDetectionCard.swift */; };
@@ -150,6 +151,7 @@
 		1320375DC232163143E5C2B0 /* VitalSourceQueryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFBCF0C7D1109499B2A035C9 /* VitalSourceQueryService.swift */; };
 		133B9019669CBE36A2F93FEC /* WeightRecommendation+View.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEF4E13DA1E495FE6E4856D0 /* WeightRecommendation+View.swift */; };
 		134C1827FB88F96CBF64916C /* Duration+Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 792BF35FF542370E56D074BA /* Duration+Formatting.swift */; };
+		1351E15CE75A2BB6FEBB204D /* SiriNotificationDiagnosticsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B90A4976796A313E2852B0CA /* SiriNotificationDiagnosticsTests.swift */; };
 		13851761489D022BC3703606 /* StairMachineExitMonitorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB52278F653835CD541EF2DD /* StairMachineExitMonitorTests.swift */; };
 		138B0E90977631524BFBCED7 /* CoachingEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 971DC9F7C9192F07FD1A7D19 /* CoachingEngine.swift */; };
 		139FC4DFE1D70475D0212C43 /* EffortSliderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 399281894B67FFEDF248FC6A /* EffortSliderView.swift */; };
@@ -1137,6 +1139,7 @@
 		A32FBAFCD70E1FFE00AD8E9E /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3D2B94931917A328870CCC32 /* CoreLocation.framework */; };
 		A34AAABBD8E027E6F2C5DC36 /* WASOInfoSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 174B0BB41E8AA149149FDE39 /* WASOInfoSheet.swift */; };
 		A3501DB7D46D377F94126F9A /* InBodyReportParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CB9A09EFA16AE32AF17DD29 /* InBodyReportParserTests.swift */; };
+		A3550B7532CF7F7ED304E9A6 /* SiriDiagnosticsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 411768F14A83BFA2E0BB27EE /* SiriDiagnosticsUITests.swift */; };
 		A3D897D9EB18E54FC8FA0839 /* DashboardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58D5DEEE5C5CBABCAC7D9851 /* DashboardViewModel.swift */; };
 		A456F30DFCAB853310A19071 /* SubScoreTrendChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9C24CA27FDCBDE0B4B070A8 /* SubScoreTrendChartView.swift */; };
 		A45C8191021930DBB92A28A9 /* PersistentStoreRecoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB154A1DB6B6C1D9420E0B7E /* PersistentStoreRecoveryTests.swift */; };
@@ -1490,6 +1493,7 @@
 		D4514281191F418BE63D617F /* WorkoutRouteRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA5AFAE72C113AB54603839F /* WorkoutRouteRecorder.swift */; };
 		D478BBF02BC93B2C9FCC7EC0 /* NotificationThrottleStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55CF45307941E934039DD334 /* NotificationThrottleStore.swift */; };
 		D479C5AD96679D9999DB0062 /* CalculateSleepDeficitUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 746915A82277B53BEC222BA2 /* CalculateSleepDeficitUseCase.swift */; };
+		D4A4BA610D498F76AF9E4DC4 /* SiriDiagnosticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D746C9B743E2367B1207DC5A /* SiriDiagnosticsView.swift */; };
 		D4B88263CF6285CDEC22CF8B /* TodayInsightUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88CC00E402E1E3F66AF570D3 /* TodayInsightUITests.swift */; };
 		D4CB4365E090B58258E94421 /* DesertPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C6EF8BAD9877AE7E376FB2D /* DesertPalette.swift */; };
 		D4F1EC938E5EA81C2C10EF48 /* DashboardSkeletonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 432C23B035B5FCD208BDB301 /* DashboardSkeletonView.swift */; };
@@ -1644,6 +1648,7 @@
 		E94866D847F031C5442E8EB3 /* HabitComparisonUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D191943C09220C6940B97B /* HabitComparisonUITests.swift */; };
 		E96F2BF18FEB74A6A5E599E4 /* ExerciseFormState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 602FCC44820092ABFF7D097B /* ExerciseFormState.swift */; };
 		E9F05F3810B9B38275FA57CA /* NotificationInboxStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2912E51E77899BB08DA96C73 /* NotificationInboxStoreTests.swift */; };
+		EA2394D3F04986F4E520CA68 /* SiriNotificationDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = C91AC5D417B17AA457C256F5 /* SiriNotificationDiagnostics.swift */; };
 		EA3390CD7B1FAA4E5A2B219F /* WorkoutLocationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67240024743A9A4E532E960C /* WorkoutLocationTests.swift */; };
 		EAD08235FF95AF7AF4F321F0 /* ForestSilhouetteShape.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D8DBB9C95058AEFC28F4598 /* ForestSilhouetteShape.swift */; };
 		EAD42087DAF709E6B622045B /* PendingWorkoutReflection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E3BF576EC7F739D200B5D80 /* PendingWorkoutReflection.swift */; };
@@ -2278,6 +2283,7 @@
 		40F00F3C32A6A8627722069F /* CloudMirroredSharedHealthDataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudMirroredSharedHealthDataService.swift; sourceTree = "<group>"; };
 		40F1C7D985CBE9A1A2707165 /* NapAnalysis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NapAnalysis.swift; sourceTree = "<group>"; };
 		40FE064D7141F7D8DE93C3B5 /* AnalyzeWASOUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyzeWASOUseCase.swift; sourceTree = "<group>"; };
+		411768F14A83BFA2E0BB27EE /* SiriDiagnosticsUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiriDiagnosticsUITests.swift; sourceTree = "<group>"; };
 		415032E654D24958864A6204 /* HabitReminderSchedulerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitReminderSchedulerTests.swift; sourceTree = "<group>"; };
 		416EC91A97D7FF65DA53209C /* SakuraWaveBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SakuraWaveBackground.swift; sourceTree = "<group>"; };
 		41A460F6B61376D80F8B0DE6 /* TodayInsightCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayInsightCard.swift; sourceTree = "<group>"; };
@@ -2975,6 +2981,7 @@
 		B878D7A4B504BE977201713B /* ConsistencyDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsistencyDetailView.swift; sourceTree = "<group>"; };
 		B8D0F53B3FDCE4361A22D6F3 /* DUNEShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DUNEShortcuts.swift; sourceTree = "<group>"; };
 		B8DAFF1C2C1AC3E63633247E /* HealthDataQuestionAnswering.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthDataQuestionAnswering.swift; sourceTree = "<group>"; };
+		B90A4976796A313E2852B0CA /* SiriNotificationDiagnosticsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiriNotificationDiagnosticsTests.swift; sourceTree = "<group>"; };
 		B938492DC19651FD8A555526 /* WorkoutTemplatePlanLinkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutTemplatePlanLinkTests.swift; sourceTree = "<group>"; };
 		B94F9363A43EE6163A8D14B9 /* VitalsTimelineCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VitalsTimelineCard.swift; sourceTree = "<group>"; };
 		B9899B3485DE8A956DEAEAB9 /* EncryptedRecoveryArchive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EncryptedRecoveryArchive.swift; sourceTree = "<group>"; };
@@ -3063,6 +3070,7 @@
 		C8E5858D7F6763E3E221F0B3 /* ChartModelsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChartModelsTests.swift; sourceTree = "<group>"; };
 		C8F375B8428BC2045C737236 /* TabLayoutEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabLayoutEditor.swift; sourceTree = "<group>"; };
 		C9164E6270D7A578C154D31C /* CardioAtlasLocalVisibilityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardioAtlasLocalVisibilityTests.swift; sourceTree = "<group>"; };
+		C91AC5D417B17AA457C256F5 /* SiriNotificationDiagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SiriNotificationDiagnostics.swift; path = ../Shared/SiriNotificationDiagnostics.swift; sourceTree = "<group>"; };
 		C91B7F7B485757CCDC1CD2F8 /* OneRMEstimationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneRMEstimationService.swift; sourceTree = "<group>"; };
 		C91BCF3C85267EA9573813F1 /* HealthKitObserverManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitObserverManagerTests.swift; sourceTree = "<group>"; };
 		C96841558FBD75B40C651390 /* ActivityExercisePickerRegressionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityExercisePickerRegressionTests.swift; sourceTree = "<group>"; };
@@ -3143,6 +3151,7 @@
 		D66471A63D181BEE96EACD01 /* WorkoutIntensity+View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WorkoutIntensity+View.swift"; sourceTree = "<group>"; };
 		D6928C569558FBEFFD1EA543 /* TrainingVolumeAnalysisServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingVolumeAnalysisServiceTests.swift; sourceTree = "<group>"; };
 		D6CC713ADF38DC3A0DF70BAD /* WakeAfterSleepOnset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WakeAfterSleepOnset.swift; sourceTree = "<group>"; };
+		D746C9B743E2367B1207DC5A /* SiriDiagnosticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiriDiagnosticsView.swift; sourceTree = "<group>"; };
 		D75E044C40DE52747FC87F0C /* CardioDistanceMetricsPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardioDistanceMetricsPage.swift; sourceTree = "<group>"; };
 		D77AAC435D2F394D98719A30 /* MetricQuantityHero.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricQuantityHero.swift; sourceTree = "<group>"; };
 		D7A871141C8ED67B62FFE500 /* RecoveryModifierServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecoveryModifierServiceTests.swift; sourceTree = "<group>"; };
@@ -3510,6 +3519,7 @@
 				712BEBBB51DDC8E2F873736A /* SettingsDetailView.swift */,
 				96CEB87E20624310397DB21B /* SettingsHubSearch.swift */,
 				CCCE1A4E28D7EBDE8CCE21DC /* SettingsView.swift */,
+				D746C9B743E2367B1207DC5A /* SiriDiagnosticsView.swift */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
@@ -3754,6 +3764,7 @@
 				C2AB7E7B50D0A178C39FFAD8 /* NotificationBadgeRevealUITests.swift */,
 				567D7BE7A6F56175B8205A19 /* NotificationRoutingRegressionTests.swift */,
 				43D754F1D0DCA71AFD968D12 /* PRSparklineTapTests.swift */,
+				411768F14A83BFA2E0BB27EE /* SiriDiagnosticsUITests.swift */,
 				F15D47756EA157E164DF6594 /* TodaySettingsRegressionTests.swift */,
 				483727DA11C7C98F105FF73C /* TrainingReadinessDetailRedesignTests.swift */,
 				46D6834210CEDA85D3A1E5CA /* WatchWorkoutLiveActivityUITests.swift */,
@@ -4838,6 +4849,7 @@
 				B1FD85F0BD3212094F7F2ADD /* AVRunningVoiceSpeaker.swift */,
 				CEAC6D4A7A516F9F5B357091 /* CelebrationSnapshot.swift */,
 				FAC416DCBD78B50CBA1F7BC2 /* Localizable.xcstrings */,
+				C91AC5D417B17AA457C256F5 /* SiriNotificationDiagnostics.swift */,
 				33969115EAE46D431AB9EE32 /* WatchWorkoutAttributes.swift */,
 				DB57342408C59D0048208AE1 /* WatchWorkoutSnapshot.swift */,
 				775EFC33A081DF38D08DD79C /* WidgetLinkDestination.swift */,
@@ -5719,6 +5731,7 @@
 				1E351F3EEEA566A369A425F1 /* SharedHealthDataServiceTests.swift */,
 				60A8DC34BCE2A2AB53134075 /* SharedHealthSnapshotTests.swift */,
 				B82D96077AAFB79663E66E76 /* SimulatorAdvancedMockDataTests.swift */,
+				B90A4976796A313E2852B0CA /* SiriNotificationDiagnosticsTests.swift */,
 				AC40D34D792F7F04FF35704C /* SleepQueryServiceTests.swift */,
 				9667673C5AAF38F71887F0B4 /* SleepViewModelTests.swift */,
 				80B5A9B59379F065EF3695D5 /* SpatialTrainingAnalyzerTests.swift */,
@@ -6839,6 +6852,8 @@
 				D95CC532675EC2008547DE4D /* SharedHealthDataServiceImpl.swift in Sources */,
 				8F6E549AC386259FBEAECABB /* SharedHealthSnapshot.swift in Sources */,
 				38E19D6F86B8EAEC83727F79 /* SimulatorAdvancedMockData.swift in Sources */,
+				D4A4BA610D498F76AF9E4DC4 /* SiriDiagnosticsView.swift in Sources */,
+				EA2394D3F04986F4E520CA68 /* SiriNotificationDiagnostics.swift in Sources */,
 				1813820A090369AD6B86E6FC /* SleepDataPlaceholder.swift in Sources */,
 				57DDC97B28450FBD0BAF09DD /* SleepDebtInfoSheet.swift in Sources */,
 				C4688B1933EDDD3C733A332C /* SleepDebtRecoveryCard.swift in Sources */,
@@ -7491,6 +7506,7 @@
 				D6DB0BC4FB08DD70DE12C9A1 /* SessionPagingView.swift in Sources */,
 				65876567E6AD5991BB11E890 /* SessionSummaryView.swift in Sources */,
 				CCE5056E79F11D981F7D7F3F /* SetInputSheet.swift in Sources */,
+				0DB6D759CA56FCF51F53F46D /* SiriNotificationDiagnostics.swift in Sources */,
 				F87A185D4F25A8BEAA8BE50B /* StairMachineExitDetector.swift in Sources */,
 				1CED201EBEA6AB80D3F96DE4 /* StairMachineExitMonitor.swift in Sources */,
 				90F601E50C6DDD8E837C01C6 /* TemplateCardView.swift in Sources */,
@@ -7801,6 +7817,7 @@
 				867E38B3FD10A28FE7C729DC /* SharedHealthDataServiceTests.swift in Sources */,
 				0BA777438C201BAB4475EBA1 /* SharedHealthSnapshotTests.swift in Sources */,
 				FA74478A835B4F6E84FB99E4 /* SimulatorAdvancedMockDataTests.swift in Sources */,
+				1351E15CE75A2BB6FEBB204D /* SiriNotificationDiagnosticsTests.swift in Sources */,
 				B98DDAE9C02ADA136E9B2472 /* SleepQueryServiceTests.swift in Sources */,
 				C498B3EB647961A397603F1C /* SleepViewModelTests.swift in Sources */,
 				09C2441C3CF9EAC0D4F3ADCF /* SpatialTrainingAnalyzerTests.swift in Sources */,
@@ -8013,6 +8030,7 @@
 				67A7421E3685E92363159BFC /* PostureCaptureDiagnosticsSmokeTests.swift in Sources */,
 				466841DCDCD697B3E35EFBCF /* SakuraThemeSnapshotTests.swift in Sources */,
 				DB17F1397D943FE451B147B8 /* SettingsSmokeTests.swift in Sources */,
+				A3550B7532CF7F7ED304E9A6 /* SiriDiagnosticsUITests.swift in Sources */,
 				56A2B70777371CE031D1B4D7 /* SleepDetailSmokeTests.swift in Sources */,
 				4FD9EC318B4ECDB8E2F1F6CC /* TabThemePreferencesUITests.swift in Sources */,
 				F5795469C61DCD1C8ADE328D /* ThemeActivityContrastUITests.swift in Sources */,

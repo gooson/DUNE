@@ -7,6 +7,10 @@ final class WatchPlanNotificationDelegate: NSObject, UNUserNotificationCenterDel
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
                                 withCompletionHandler completionHandler: @escaping () -> Void) {
+        guard !SiriDiagnosticNotification.owns(response.notification.request.identifier) else {
+            completionHandler()
+            return
+        }
         let action = response.actionIdentifier
         if (action == UNNotificationDefaultActionIdentifier || action == CelebrationSnapshot.openActionIdentifier),
            let snapshot = WatchCelebrationCategory.snapshot(from: response.notification.request.content) {
@@ -21,6 +25,10 @@ final class WatchPlanNotificationDelegate: NSObject, UNUserNotificationCenterDel
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
                                 withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        if SiriDiagnosticNotification.owns(notification.request.identifier) {
+            completionHandler(SiriDiagnosticNotification.presentation(for: notification.request.content))
+            return
+        }
         completionHandler(Self.foregroundOptions(for: notification.request.content))
     }
 
