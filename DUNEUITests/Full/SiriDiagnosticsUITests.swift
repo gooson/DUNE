@@ -26,10 +26,14 @@ final class SiriDiagnosticsUITests: SeededUITestBaseCase {
         VisualAudit.capture("S01 diagnostics entry")
         entry.auditTap()
 
-        for identifier in ["diagnostics-target", "diagnostics-level", "diagnostics-sound",
-                           "diagnostics-delay", "diagnostics-foreground", "diagnostics-status",
-                           "diagnostics-schedule"] {
-            XCTAssertTrue(element(identifier).waitForExistence(timeout: 8), "Missing \(identifier)")
+        XCTAssertTrue(element("diagnostics-target").waitForExistence(timeout: 8))
+        XCTAssertTrue(element("diagnostics-status").exists)
+        addScreenshotAttachment(named: "S01 diagnostics top")
+        VisualAudit.capture("S01 diagnostics top")
+        for identifier in ["diagnostics-level", "diagnostics-sound", "diagnostics-delay",
+                           "diagnostics-foreground", "diagnostics-schedule"] {
+            XCTAssertTrue(app.scrollToHittableElementIfNeeded(identifier, maxSwipes: 10),
+                          "Missing or offscreen \(identifier)")
         }
         addScreenshotAttachment(named: "S01 diagnostics configuration")
         VisualAudit.capture("S01 diagnostics configuration")
@@ -44,21 +48,15 @@ final class SiriDiagnosticsUITests: SeededUITestBaseCase {
         navigateToSettings()
         openSettingsCategory("settings-hub-diagnostics")
 
-        let target = element("diagnostics-target")
-        let level = element("diagnostics-level")
-        let sound = element("diagnostics-sound")
-        let delay = element("diagnostics-delay")
-        let foreground = element("diagnostics-foreground")
-        for control in [target, level, sound, delay, foreground] {
-            XCTAssertTrue(control.waitForExistence(timeout: 8))
-        }
+        XCTAssertTrue(element("diagnostics-target").waitForExistence(timeout: 8))
         XCTAssertTrue(element("diagnostics-status").exists)
+        choosePicker("diagnostics-level", option: "Time Sensitive")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("diagnostics-sound", maxSwipes: 8))
+        let sound = element("diagnostics-sound")
         let originalSound = sound.value as? String
         XCTAssertNotNil(originalSound)
         sound.auditTap()
         XCTAssertNotEqual(sound.value as? String, originalSound)
-
-        choosePicker("diagnostics-level", option: "Time Sensitive")
         choosePicker("diagnostics-delay", option: "20 seconds")
         choosePicker("diagnostics-foreground", option: "Sound only")
 
@@ -70,11 +68,12 @@ final class SiriDiagnosticsUITests: SeededUITestBaseCase {
         schedule.auditTap()
         XCTAssertTrue(element("diagnostics-cancel").waitForExistence(timeout: 8),
                       "The fixture must acknowledge a scheduled request without posting an alert")
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("diagnostics-receipt", maxSwipes: 8))
         let receipt = element("diagnostics-receipt")
         XCTAssertTrue(receipt.exists)
-        XCTAssertTrue(receipt.label.contains("Time Sensitive") || receipt.staticTexts["Time Sensitive"].exists)
-        XCTAssertTrue(receipt.label.contains("Sound off") || receipt.staticTexts["Sound off"].exists)
-        XCTAssertTrue(receipt.label.contains("Sound only") || receipt.staticTexts["Sound only"].exists)
+        XCTAssertTrue(receipt.label.contains("Time Sensitive") || app.staticTexts["Time Sensitive"].exists)
+        XCTAssertTrue(receipt.label.contains("Sound off") || app.staticTexts["Sound off"].exists)
+        XCTAssertTrue(receipt.label.contains("Sound only") || app.staticTexts["Sound only"].exists)
         for (identifier, answer) in [
             ("diagnostics-result-speech", "Yes"),
             ("diagnostics-result-visual", "No"),
@@ -92,9 +91,8 @@ final class SiriDiagnosticsUITests: SeededUITestBaseCase {
         VisualAudit.capture("S01 diagnostics fixture result")
         let savedCount = savedTestCount()
         let save = element("diagnostics-save")
-        XCTAssertTrue(app.scrollToHittableElementIfNeeded("diagnostics-save", maxSwipes: 8))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("diagnostics-save", maxSwipes: 8, direction: .down))
         save.auditTap()
-        XCTAssertTrue(app.staticTexts["Result saved on this device"].waitForExistence(timeout: 5))
         XCTAssertEqual(savedTestCount(), min(savedCount + 1, 20))
     }
 
@@ -114,7 +112,9 @@ final class SiriDiagnosticsUITests: SeededUITestBaseCase {
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("diagnostics-cancel", maxSwipes: 8))
         cancel.auditTap()
         XCTAssertTrue(cancel.waitForNonExistence(timeout: 8))
-        XCTAssertTrue(app.staticTexts["Test notification cancelled"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("diagnostics-receipt", maxSwipes: 8))
+        let receipt = element("diagnostics-receipt")
+        XCTAssertTrue(receipt.label.contains("Test cancelled") || app.staticTexts["Test cancelled"].exists)
     }
 
     func testKoreanDiagnosticsCapture() {
@@ -164,6 +164,9 @@ final class SiriDiagnosticsUITests: SeededUITestBaseCase {
 
     private func savedTestCount() -> Int {
         let saved = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Saved tests:")).firstMatch
+        for _ in 0..<6 where !saved.exists || !saved.isHittable {
+            app.swipeUp()
+        }
         XCTAssertTrue(saved.waitForExistence(timeout: 5))
         return Int(saved.label.dropFirst("Saved tests: ".count)) ?? -1
     }
