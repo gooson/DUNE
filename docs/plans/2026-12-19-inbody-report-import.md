@@ -1,7 +1,7 @@
 ---
 topic: InBody report import and unified body records
 date: 2026-12-19
-status: approved
+status: implemented
 confidence: medium
 related_solutions:
   - docs/solutions/architecture/2026-03-08-wellness-body-record-healthkit-sync-lifecycle.md
@@ -78,3 +78,10 @@ related_brainstorms: []
 ## Confidence
 
 Medium. InBody270 구조는 확인했으나 언어별 다양한 실제 레이아웃과 기기의 카메라·HealthKit 동작은 테스트 fixture와 실기기 검증 범위가 다르다. 기본 인식 결과의 사용자 검토를 유지한다.
+
+## 구현 검증
+
+- iOS 빌드 성공. 관련 단위 테스트 48개, 7개 suite 통과.
+- 일반 iPhone, iPad, Duo 접힘·펼침에서 합성 결과지의 가져오기, 두 건 저장, 이력 조회, 부위별 근육·체지방과 추이 확인. Duo는 실행 전후 각각 LCD와 LCD-1 활성 상태를 기록했다.
+- [실제 화면 36장](../design/phone-design-map/actual/inbody-report-import-2026-12-19/index.html)과 [리뷰 기록](../reviews/2026-12-19-inbody-report-import.md), [해결책](../solutions/architecture/2026-12-19-inbody-report-import-unified-history.md)을 보존했다.
+- 실제 카메라와 HealthKit 권한 쓰기는 별도 실기기 검증이 필요하다. 원본 이미지 OCR의 읽히지 않는 항목은 검토 화면에서 입력할 수 있다.

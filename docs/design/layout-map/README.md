@@ -7,7 +7,7 @@ status: in-progress
 
 # DUNE 레이아웃 맵
 
-[인바디 결과지 입력과 저장 기록 시안](inbody-report-import-proposal.html)은 H01 신체 변화, H05 기록 입력과 H06 기록 이력에서 사진·PDF 가져오기, 인식 결과 검토, 과거 측정 선택, 저장과 HealthKit 동기화 상태, 저장된 인바디 상세 및 추세 열기를 연결한다. H20 입력·검토, H21 측정 결과, H22 추이는 제안 화면 ID다. H21 부위별 분석은 [기존 A03 근육맵](activity-muscle-map-detail-a03.html)의 앞뒤 SVG 경로를 사용하며 인바디 결과지의 양팔·몸통·양다리 판정을 각 부위에 표시한다. 예시 수치는 합성 데이터이며 Astra의 구현 전 디자인 제안이다. 2026-12-19 비표시 WebKit의 1280px·390px 폭에서 21개 상태 및 두 테마의 밝고 어두운 화면, 입력·검토·저장 흐름과 근육·체지방 전환을 확인했다.
+[인바디 결과지 입력과 저장 기록 시안](inbody-report-import-proposal.html)은 H01 신체 변화, H05 기록 입력과 H06 기록 이력에서 사진·PDF 가져오기, 인식 결과 검토, 과거 측정 선택, 저장과 HealthKit 동기화 상태, 저장된 인바디 상세 및 추세 열기를 연결한다. H20 입력·검토, H21 측정 결과, H22 추이는 구현한 화면 ID다. H21 부위별 분석은 [기존 A03 근육맵](activity-muscle-map-detail-a03.html)의 앞뒤 SVG 경로를 사용하며 인바디 결과지의 양팔·몸통·양다리 판정을 각 부위에 표시한다. 예시 수치는 합성 데이터이며 Astra의 구현 전 디자인 제안이다. 2026-12-19 비표시 WebKit의 1280px·390px 폭에서 21개 상태 및 두 테마의 밝고 어두운 화면, 입력·검토·저장 흐름과 근육·체지방 전환을 확인했다. 구현한 화면의 기기별 검증은 [실제 화면 디자인맵](../phone-design-map/actual/inbody-report-import-2026-12-19/index.html)에 기록한다.
 
 [건강 지표 추세 변화와 알림 시안](health-trend-alerts-proposal.html)은 지표 상세의 이전·최근 구간 평균, Today·Wellness의 변화 요약, 알림함과 추세 알림 설정 흐름을 보여 준다. DUNE·OCEAN의 라이트·다크에서 수면·HRV·안정시 심박수·걸음·체중의 변화와 기록 부족을 비교할 수 있다. 예시 기록과 알림 조건으로 구성한 Astra 디자인 시안이다. 실제 구현의 기기별 상태는 [건강 지표 추세 변화와 알림 실제 화면](../phone-design-map/actual/health-trend-alerts-2026-12-18/index.html)에서 확인한다. 2026-12-18 비표시 WebKit에서 1280pt·390pt 폭 각각 32개 상태의 배치와 지표·권한·날짜·알림 진입 동작을 검증했다.
 

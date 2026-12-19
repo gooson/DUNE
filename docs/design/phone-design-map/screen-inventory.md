@@ -7,7 +7,7 @@ status: draft
 
 # 폰 계열 전체 화면 인벤토리
 
-SwiftUI View와 인라인 프레젠테이션 **141개**를 화면 단위로 대조한다. A04·W17·W18은 현재 iOS 앱의 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
+SwiftUI View와 인라인 프레젠테이션 **144개**를 화면 단위로 대조한다. A04·W17·W18은 현재 iOS 앱의 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
 
 ## 시작 · 오늘 · 알림 (29)
 
@@ -111,7 +111,7 @@ SwiftUI View와 인라인 프레젠테이션 **141개**를 화면 단위로 대�
 | W32 | 운동 분석 시트 | 운동 중 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Exercise/WorkoutSessionView.swift` |
 | W33 | 운동 이름 편집 | 운동 기록 상세 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Exercise/HealthKitWorkoutDetailView.swift` |
 
-## 웰니스 · 수면 · 신체 (19)
+## 웰니스 · 수면 · 신체 (22)
 
 | ID | 화면 | 진입 | 표시 방식 | 일반 iPhone | iPad | Duo | 코드 |
 |---|---|---|---|---|---|---|---|
@@ -134,6 +134,9 @@ SwiftUI View와 인라인 프레젠테이션 **141개**를 화면 단위로 대�
 | H17 | 지난밤 수면 | H01 최근 수면 | push | 단계·시각·구간 선택 | 읽기 폭 중앙 정렬 | 외부·내부 같은 순서 | `DUNE/Presentation/Sleep/NightSleepDetailView.swift:44` |
 | H18 | 오늘 밤 계획 | H01 최근 수면·H17 | push | 수면 목표·취침·알림 | 읽기 폭 중앙 정렬 | 외부·내부 같은 순서 | `DUNE/Presentation/Sleep/NightlyBedtimePlanView.swift:10` |
 | H19 | 취침 계획 편집 | H18 계획 변경 | sheet | 기상 목표·알림 간격·저장 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Sleep/NightlyBedtimePlanView.swift:370` |
+| H20 | 인바디 결과 가져오기 | H01 신체 변화 · 추가 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/BodyComposition/InBodyImportSheet.swift:9` |
+| H21 | 인바디 측정 결과 | H01 최근 인바디 · H06 신체 기록 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/BodyComposition/InBodyReportDetailView.swift:5` |
+| H22 | 인바디 추이 | H21 추이 보기 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/BodyComposition/InBodyReportDetailView.swift:263` |
 
 ## 자세 · 촬영 (8)
 

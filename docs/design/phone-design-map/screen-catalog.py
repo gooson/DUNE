@@ -113,6 +113,8 @@ GROUPS = {
         "NightSleepDetailView|지난밤 수면|H01 최근 수면|push|수면 시간/단계 타임라인/선택 구간",
         "NightlyBedtimePlanView|오늘 밤 계획|H01 최근 수면·H17|push|수면 목표/일정/준비 알림",
         "NightlyBedtimeEditor|취침 계획 편집|H18 계획 변경|sheet|기상 목표/미리 알림 간격/저장",
+        "InBodyImportSheet|인바디 결과 가져오기|H01 신체 변화 · 추가|sheet|사진/PDF/측정값 검토/과거 기록 선택/저장",
+        "InBodyReportDetailView|인바디 측정 결과|H01 최근 인바디 · H06 신체 기록|push|측정값/점수/부위별 근육·체지방/출처",
     ],
     "자세 · 촬영": [
         "PostureCaptureView|자세 촬영|웰니스·자세 이력|cover|촬영 안내/전면·측면/결과",
@@ -156,10 +158,12 @@ GROUPS = {
 }
 
 
-# Explicit Activity inline property: preserve A01–A20 numbering and source identity.
-ACTIVITY_INLINE = [
-    ("A21", "보상 진행 설명", "Activity/PersonalRecords/Components/RewardProgressSection.swift",
-     "rewardInfoSheet", "개인 기록 · 보상 진행", "sheet", "레벨/배지/개인 기록/목표"),
+# Explicit inline properties preserve existing numbering and source identity.
+NAMED_INLINE = [
+    ("A21", "활동 · 분석", "보상 진행 설명", "Activity/PersonalRecords/Components/RewardProgressSection.swift",
+     "RewardProgressSection", "rewardInfoSheet", "개인 기록 · 보상 진행", "sheet", "레벨/배지/개인 기록/목표"),
+    ("H22", "웰니스 · 수면 · 신체", "인바디 추이", "BodyComposition/InBodyReportDetailView.swift",
+     "InBodyReportDetailView", "trendView", "H21 추이 보기", "push", "체중/골격근량/체지방률 추이"),
 ]
 
 # Inline presentation bodies with no standalone View type still occupy a screen.
