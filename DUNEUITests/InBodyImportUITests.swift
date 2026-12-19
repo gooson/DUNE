@@ -72,6 +72,8 @@ final class InBodyImportUITests: UITestBaseCase {
         waitForElement("body-history-inbody-row").tap()
         XCTAssertTrue(waitForElement("inbody-detail-screen").exists)
         XCTAssertTrue(revealFully("inbody-region-muscle", maxSwipes: 6).exists)
+        XCTAssertTrue(app.staticTexts["Below"].exists)
+        XCTAssertTrue(app.staticTexts["Above"].exists)
         addScreenshotAttachment(named: "inbody-detail-muscle")
 
         let regionPicker = app.segmentedControls["inbody-region-muscle"].firstMatch
@@ -83,6 +85,7 @@ final class InBodyImportUITests: UITestBaseCase {
         revealFully("inbody-view-trends", maxSwipes: 6).tap()
         XCTAssertTrue(waitForElement("inbody-trend-screen").exists)
         XCTAssertFalse(app.staticTexts["Two measurements are needed to show a trend."].exists)
+        XCTAssertTrue(app.staticTexts["70.2 kg"].exists)
         addScreenshotAttachment(named: "inbody-two-record-trend")
     }
 }

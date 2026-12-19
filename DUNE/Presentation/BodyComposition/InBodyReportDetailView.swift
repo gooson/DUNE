@@ -163,7 +163,7 @@ struct InBodyReportDetailView: View {
     }
     private func gradeColor(_ grade: InBodyGrade?) -> Color {
         switch grade {
-        case .below: DS.Color.body
+        case .below: DS.Color.desertDusk
         case .standard: DS.Color.activity
         case .above: regionKind == .muscle ? DS.Color.body : DS.Color.rhr
         case nil: DS.Color.textSecondary.opacity(0.3)
@@ -268,10 +268,16 @@ struct InBodyReportDetailView: View {
                                 return TrendPoint(id: item.id, date: item.date, value: value)
                             }
                             if points.count > 1 {
+                                if let latest = points.last {
+                                    Text("\(latest.value.formatted(.number.precision(.fractionLength(0...1)))) \(metric.unit)")
+                                        .font(.title2.weight(.semibold)).monospacedDigit()
+                                }
                                 Chart(points) { point in
                                     LineMark(x: .value("Date", point.date), y: .value("Value", point.value))
                                     PointMark(x: .value("Date", point.date), y: .value("Value", point.value))
-                                }.frame(height: 180)
+                                }
+                                .chartYScale(domain: .automatic(includesZero: false))
+                                .frame(height: 180)
                             } else {
                                 Text("Two measurements are needed to show a trend.").foregroundStyle(.secondary)
                             }
@@ -280,6 +286,7 @@ struct InBodyReportDetailView: View {
                 }
             }.padding(DS.Spacing.lg)
         }
+        .background { DetailWaveBackground() }
         .englishNavigationTitle("Body Trends")
         .overlay(alignment: .topLeading) { Color.clear.frame(width: 1, height: 1).accessibilityElement().accessibilityIdentifier("inbody-trend-screen") }
     }

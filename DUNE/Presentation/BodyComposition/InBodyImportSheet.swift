@@ -59,6 +59,7 @@ struct InBodyImportSheet: View {
                 }
                 }
                 .scrollContentBackground(.hidden)
+                .disabled(busy)
             }
             .background { SheetWaveBackground() }
             .englishNavigationTitle(title)
@@ -68,6 +69,7 @@ struct InBodyImportSheet: View {
                     Button(stage == .choose ? "Cancel" : "Back") {
                         if stage == .choose { dismiss() } else { stage = previousStage; message = nil }
                     }
+                    .disabled(busy)
                 }
                 if stage == .review, previewImage != nil {
                     ToolbarItem(placement: .topBarTrailing) {
@@ -76,6 +78,7 @@ struct InBodyImportSheet: View {
                 }
             }
             .safeAreaInset(edge: .bottom) { actionBar }
+            .interactiveDismissDisabled(busy)
             .fileImporter(isPresented: $showFiles, allowedContentTypes: [.pdf]) { result in
                 switch result {
                 case .success(let url):
@@ -112,13 +115,17 @@ struct InBodyImportSheet: View {
                 }
             }
             .onChange(of: photo) { _, item in
-                guard let item else { return }
+                guard let item, !busy else { return }
+                busy = true
                 Task {
                     do {
                         guard let data = try await item.loadTransferable(type: Data.self) else { throw InBodyInputError.empty }
                         previewImage = UIImage(data: data)
                         readImages([data], source: .photo)
-                    } catch { message = String(localized: "Could not read the photo. Choose another photo or enter values directly.") }
+                    } catch {
+                        message = String(localized: "Could not read the photo. Choose another photo or enter values directly.")
+                        busy = false
+                    }
                 }
             }
         }
@@ -375,6 +382,10 @@ struct InBodyImportSheet: View {
     }
     private func accept(_ found: [InBodyMeasurement], source: InBodyImportSource) {
         guard let first = found.first else { message = String(localized: "No measurements were found. Enter values directly or try another report."); return }
+        guard found.filter({ !$0.isHistorical }).count <= 1 else {
+            message = String(localized: "Import one report at a time.")
+            return
+        }
         self.source = source
         reports = [first] + found.dropFirst().filter { $0.isHistorical && $0.isValid() }
         selectedHistory = []; draft = first
@@ -422,8 +433,8 @@ struct InBodyImportSheet: View {
         var sample = InBodyMeasurement(date: nil)
         sample.date = Calendar.current.date(byAdding: .day, value: -1, to: Date())
         sample.values = [.weight: 70.2, .skeletalMuscleMass: 32.1, .bodyFatPercentage: 17.8, .leanBodyMass: 57.7, .bodyMassIndex: 23.2, .bodyFatMass: 12.5, .score: 82]
-        sample.muscleGrades = [.rightArm: .standard, .leftArm: .standard, .trunk: .standard, .rightLeg: .standard, .leftLeg: .standard]
-        sample.fatGrades = [.rightArm: .standard, .leftArm: .standard, .trunk: .above, .rightLeg: .standard, .leftLeg: .standard]
+        sample.muscleGrades = [.rightArm: .below, .leftArm: .above, .trunk: .standard, .rightLeg: .standard, .leftLeg: .standard]
+        sample.fatGrades = [.rightArm: .below, .leftArm: .standard, .trunk: .above, .rightLeg: .standard, .leftLeg: .standard]
         var older = InBodyMeasurement(date: Calendar.current.date(byAdding: .day, value: -45, to: Date()))
         older.values = [.weight: 71.4, .skeletalMuscleMass: 31.5, .bodyFatPercentage: 19.1]
         older.isHistorical = true
