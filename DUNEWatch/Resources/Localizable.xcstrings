@@ -901,6 +901,23 @@
         }
       }
     },
+    "3 km reached. Last kilometer: 5 minutes 12 seconds." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3km通過。直前の1kmは5分12秒。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3km 통과. 직전 1km 5분 12초."
+          }
+        }
+      }
+    },
     "3–4 left" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7120,6 +7137,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "달리기"
+          }
+        }
+      }
+    },
+    "Running Split Test" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "区間案内テスト"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "구간 안내 테스트"
           }
         }
       }

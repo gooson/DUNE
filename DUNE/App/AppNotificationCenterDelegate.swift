@@ -36,6 +36,10 @@ final class AppNotificationCenterDelegate: NSObject, UNUserNotificationCenterDel
         willPresent notification: UNNotification,
         withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
     ) {
+        if SiriDiagnosticNotification.owns(notification.request.identifier) {
+            completionHandler(SiriDiagnosticNotification.presentation(for: notification.request.content))
+            return
+        }
         completionHandler(Self.foregroundPresentationOptions)
     }
 
@@ -44,6 +48,10 @@ final class AppNotificationCenterDelegate: NSObject, UNUserNotificationCenterDel
         didReceive response: UNNotificationResponse,
         withCompletionHandler completionHandler: @escaping () -> Void
     ) {
+        guard !SiriDiagnosticNotification.owns(response.notification.request.identifier) else {
+            completionHandler()
+            return
+        }
         let content = response.notification.request.content
         let payload = NotificationResponsePayload(
             userInfo: content.userInfo,

@@ -814,8 +814,30 @@ extension WatchConnectivityManager: WCSessionDelegate {
     nonisolated func session(
         _ session: WCSession,
         didReceiveMessage message: [String: Any],
-        replyHandler: @escaping ([String: Any]) -> Void
+        replyHandler: @escaping @Sendable ([String: Any]) -> Void
     ) {
+        if let payload = message[SiriDiagnosticNotificationService.messageKey] {
+            guard let data = payload as? Data, data.count <= 4096 else {
+                replyHandler([SiriDiagnosticNotificationService.replyKey: Data(#"{"error":"invalidRequest"}"#.utf8)])
+                return
+            }
+            Task { @MainActor in
+                let reply: SiriDiagnosticReply
+                do {
+                    let command = try JSONDecoder().decode(SiriDiagnosticCommand.self, from: data)
+                    reply = await SiriDiagnosticNotificationService.shared.handle(command)
+                } catch {
+                    reply = SiriDiagnosticReply(error: .invalidRequest)
+                }
+                do {
+                    let result = try JSONEncoder().encode(reply)
+                    replyHandler([SiriDiagnosticNotificationService.replyKey: result])
+                } catch {
+                    replyHandler([SiriDiagnosticNotificationService.replyKey: Data(#"{"error":"invalidRequest"}"#.utf8)])
+                }
+            }
+            return
+        }
         let parsed = ParsedWatchMessage(from: message)
         replyHandler(["status": "received"])
         Task { @MainActor in
