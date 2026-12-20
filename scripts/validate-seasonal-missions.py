@@ -61,7 +61,7 @@ def validate(entries, assets=ASSETS):
                 if goal['metric'] == 'workoutDays': assert minimum is not None, 'missing day threshold'
             r = e['recurrence']
             assert r['kind'] in ('fixed','weekday','lunar','announced'), 'invalid recurrence'
-            assert 1 <= r['durationDays'] <= 366 and -31 <= r['startOffsetDays'] <= 31, 'invalid window'
+            assert 1 <= r['durationDays'] <= 38 and -31 <= r['startOffsetDays'] <= 31, 'invalid window'
             assert r['sourceNote'], 'missing rule/source note'
             for year, date in r['confirmedDates'].items():
                 assert dt.date.fromisoformat(date).year == int(year) >= 2027, 'invalid confirmed date'

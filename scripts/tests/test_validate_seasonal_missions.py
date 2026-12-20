@@ -31,6 +31,11 @@ class SeasonalMissionValidationTests(unittest.TestCase):
         entry['title']['ja'] = ''
         self.assertTrue(validator.validate([entry]))
 
+    def test_mission_window_fits_bounded_evidence_and_receipt_grace(self):
+        entry = copy.deepcopy(self.entries[0])
+        entry['recurrence']['durationDays'] = 39
+        self.assertTrue(validator.validate([entry]))
+
     def test_announced_dates_are_not_extrapolated(self):
         entry = next(e for e in self.entries if e['id']=='sleep-day')
         self.assertEqual(str(validator.fixed_date(entry['recurrence'],2027)), '2027-03-19')

@@ -177,6 +177,14 @@ struct SeasonalMissionCatalogTests {
         #expect(!occurrence.isEligibleForAward(at: deadline, calendar: calendar))
     }
 
+    @Test("Mission windows fit the evidence lookback including late receipts")
+    func boundedRecurrence() {
+        let valid = SeasonalMissionRecurrence(kind: .fixed, month: 1, day: 1, durationDays: 38)
+        let tooLong = SeasonalMissionRecurrence(kind: .fixed, month: 1, day: 1, durationDays: 39)
+        #expect(valid.interval(year: 2027, calendar: calendar) != nil)
+        #expect(tooLong.interval(year: 2027, calendar: calendar) == nil)
+    }
+
     @Test("Artwork recipes are stable and successive editions differ in each treatment")
     func artworkIdentity() {
         let initial = SeasonalMissionArtwork(eventID: "kr-sports", year: 2027)

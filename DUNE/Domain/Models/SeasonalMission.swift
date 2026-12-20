@@ -35,6 +35,11 @@ struct SeasonalMissionGoal: Codable, Hashable, Sendable {
 
 /// Month/day are Gregorian unless kind is lunar. Weekdays follow Foundation (Sunday = 1).
 struct SeasonalMissionRecurrence: Codable, Hashable, Sendable {
+    // Keep the complete participation window plus late evidence within the bounded query.
+    static let maximumDurationDays = 38
+    static let lateReceiptDays = 7
+    static let evidenceLookbackDays = maximumDurationDays + lateReceiptDays
+
     enum Kind: String, Codable, Sendable { case fixed, weekday, lunar, announced }
     let kind: Kind
     var month: Int?
@@ -49,7 +54,7 @@ struct SeasonalMissionRecurrence: Codable, Hashable, Sendable {
     var sourceNote: String = ""
 
     func interval(year: Int, calendar supplied: Calendar) -> DateInterval? {
-        guard (2027...9998).contains(year), (1...366).contains(durationDays),
+        guard (2027...9998).contains(year), (1...Self.maximumDurationDays).contains(durationDays),
               (-31...31).contains(startOffsetDays) else { return nil }
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = supplied.timeZone
@@ -130,7 +135,7 @@ struct SeasonalMissionOccurrence: Codable, Hashable, Identifiable, Sendable {
         gregorian.timeZone = calendar.timeZone
         guard let launch = gregorian.date(from: DateComponents(year: 2027, month: 1, day: 1)),
               year >= 2027, end > start, date >= max(start, launch),
-              let deadline = calendar.date(byAdding: .day, value: 7, to: end) else { return false }
+              let deadline = calendar.date(byAdding: .day, value: SeasonalMissionRecurrence.lateReceiptDays, to: end) else { return false }
         return date < deadline
     }
 }

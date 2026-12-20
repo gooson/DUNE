@@ -789,7 +789,7 @@ struct ContentView: View {
         #endif
         let now = Date()
         let calendar = Calendar.current
-        guard let start = calendar.date(byAdding: .day, value: -45, to: calendar.startOfDay(for: now)) else { return }
+        guard let start = calendar.date(byAdding: .day, value: -SeasonalMissionRecurrence.evidenceLookbackDays, to: calendar.startOfDay(for: now)) else { return }
         let descriptor = FetchDescriptor<ExerciseRecord>(
             predicate: #Predicate { $0.date >= start && $0.date <= now },
             sortBy: [SortDescriptor(\.date)]

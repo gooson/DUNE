@@ -162,6 +162,39 @@ struct SeasonalMissionModelTests {
         #expect(distanceModel.awards["fixture:2027"]?.value == 1_200)
     }
 
+    @Test("Unlinked adjacent local and Watch workouts remain distinct")
+    func adjacentWorkouts() async throws {
+        let name = "SeasonalMissionModelTests.\(UUID())"
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        let local = record(at: date(hour: 8), duration: 60)
+        let remote = WorkoutSummary(id: "adjacent-watch", type: "Running", activityType: .running,
+            duration: 60, calories: nil, distance: 100, date: date(hour: 8).addingTimeInterval(60), isFromThisApp: true)
+        let model = SeasonalMissionModel(catalog: catalog(), store: .init(defaults: defaults),
+            evidenceService: SeasonalEvidenceStub(.init(workouts: [remote])),
+            tombstones: .init(defaults: defaults), calendar: calendar, now: date())
+        await model.refresh(localRecords: [local], canLoadHealthKitData: true, now: date())
+        #expect(model.progressByID["fixture:2027"]?.value == 2)
+    }
+
+    @Test("Watch prioritizes an actionable current event over an older late-sync window")
+    func currentWatchMission() throws {
+        let name = "SeasonalMissionModelTests.\(UUID())"
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        let text = SeasonalMissionText(en: "Fixture", ko: "검증", ja: "検証")
+        let current = SeasonalMissionDefinition(id: "current", regionCode: nil, title: text, badgeTitle: text,
+            sourceURL: "https://example.com", goals: [.init(metric: .workoutMinutes, target: 20)],
+            assetName: "fixture", missionText: text, recurrence: .init(kind: .fixed, month: 1, day: 2))
+        let events = SeasonalMissionCatalog(definitions: catalog().definitions + [current])
+        let now = date(day: 2)
+        let model = SeasonalMissionModel(catalog: events, store: .init(defaults: defaults),
+            evidenceService: SeasonalEvidenceStub(), tombstones: .init(defaults: defaults), calendar: calendar, now: now)
+        let snapshot = WatchSeasonalMissionSnapshot.make(from: model)
+        #expect(snapshot.event?.id == "current:2027")
+        #expect(snapshot.canStartWorkout(at: now))
+    }
+
     @Test("Watch snapshots render the issued annual artwork within the transport limit")
     func annualWatchArtwork() throws {
         let name = "SeasonalMissionModelTests.\(UUID())"

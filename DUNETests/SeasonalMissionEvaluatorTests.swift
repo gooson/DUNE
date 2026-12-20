@@ -161,11 +161,15 @@ struct SeasonalMissionEvaluatorTests {
     }
 
     @Test("Short back-to-back sessions are not collapsed by proximity dedup")
-    func shortSequentialDistance() {
+    func shortSequentialWorkouts() {
         let event = occurrence([.init(metric: .workoutMeters, target: 200)])
         let samples = [workout("a", duration: 60, distance: 100),
                        workout("b", offset: 60, duration: 60, distance: 100)]
         #expect(SeasonalMissionEvaluator.evaluate(event, evidence: .init(workouts: samples), calendar: calendar)?.value == 200)
+        let minutes = occurrence([.init(metric: .workoutMinutes, target: 2)])
+        #expect(SeasonalMissionEvaluator.evaluate(minutes, evidence: .init(workouts: samples), calendar: calendar)?.value == 2)
+        let days = occurrence([.init(metric: .workoutDays, target: 1, minimumMinutesPerDay: 2)])
+        #expect(SeasonalMissionEvaluator.evaluate(days, evidence: .init(workouts: samples), calendar: calendar)?.value == 1)
     }
 
     @Test("Invalid distances never perturb duplicate ordering or valid totals")

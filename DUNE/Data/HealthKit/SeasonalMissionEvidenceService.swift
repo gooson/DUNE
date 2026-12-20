@@ -36,7 +36,7 @@ struct SeasonalMissionEvidenceService: SeasonalMissionEvidenceFetching, Sendable
     }
 
     func fetch(start: Date, end: Date, request: SeasonalMissionEvidenceRequest) async -> SeasonalMissionSourceEvidence {
-        guard start < end, end.timeIntervalSince(start) <= 46 * 86_400 else {
+        guard start < end, end.timeIntervalSince(start) <= Double(SeasonalMissionRecurrence.evidenceLookbackDays + 1) * 86_400 else {
             return SeasonalMissionSourceEvidence()
         }
         async let workoutResult = loadWorkouts(start: start, end: end, enabled: request.workouts)

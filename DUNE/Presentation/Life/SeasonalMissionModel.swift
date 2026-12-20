@@ -139,13 +139,13 @@ final class SeasonalMissionModel {
         lastCanLoadHealthKit = canLoad
         reloadState()
         let year = calendar.component(.year, from: now)
-        let candidates = [year - 1, year].flatMap { occurrences(year: $0) }.filter {
+        let candidates = [year - 1, year, year + 1].flatMap { occurrences(year: $0) }.filter {
             awards[$0.id] == nil && $0.isEligibleForAward(at: now, calendar: calendar)
         }
         updateFeatured()
         guard !candidates.isEmpty,
               let first = candidates.map(\.start).min(),
-              let floor = calendar.date(byAdding: .day, value: -45, to: now),
+              let floor = calendar.date(byAdding: .day, value: -SeasonalMissionRecurrence.evidenceLookbackDays, to: now),
               let launch = calendar.date(from: DateComponents(year: 2027, month: 1, day: 1)) else {
             progressByID = [:]
             return
@@ -211,14 +211,16 @@ final class SeasonalMissionModel {
         }
         var linked: [String: WorkoutSummary] = [:]
         for workout in visible where linked[workout.id] == nil { linked[workout.id] = workout }
-        let remote = visible.filteringAppDuplicates(against: validRecords, tombstonedIDs: deleted)
+        let remote = visible.filter { workout in
+            !validRecords.contains { self.matches(workout, record: $0) }
+        }
         var values = remote.map {
             SeasonalMissionWorkout(id: $0.id, start: $0.date, duration: $0.duration,
                                    distanceMeters: $0.distance, activityType: $0.activityType)
         }
         for record in validRecords {
             let matching = record.healthKitWorkoutID.flatMap { linked[$0] }
-                ?? visible.first { [$0].filteringAppDuplicates(against: [record]).isEmpty }
+                ?? visible.first { matches($0, record: record) }
             let type = matching?.activityType ?? WorkoutActivityType(rawValue: record.exerciseType)
                 ?? record.exerciseDefinitionID.flatMap { WorkoutActivityType(rawValue: $0) ?? WorkoutActivityType.infer(from: $0) }
                 ?? WorkoutActivityType.infer(from: record.exerciseType)
@@ -235,6 +237,14 @@ final class SeasonalMissionModel {
             mindfulIntervals: raw.mindfulIntervals?.filter { $0.end <= end },
             sleepDates: raw.sleepDates?.filter { $0 < end }
         )
+    }
+
+    private func matches(_ workout: WorkoutSummary, record: ExerciseRecord) -> Bool {
+        if let linked = record.healthKitWorkoutID, !linked.isEmpty { return linked == workout.id }
+        // Independent sequential workouts can be close in time without being mirrored.
+        guard record.date < workout.date.addingTimeInterval(workout.duration),
+              workout.date < record.date.addingTimeInterval(record.duration) else { return false }
+        return [workout].filteringAppDuplicates(against: [record]).isEmpty
     }
 
     private func reloadState() {

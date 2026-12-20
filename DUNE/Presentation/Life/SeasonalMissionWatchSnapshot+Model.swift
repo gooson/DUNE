@@ -15,14 +15,19 @@ extension WatchSeasonalMissionSnapshot {
             guard let award = model.awards[$0.id] else { return false }
             return now.timeIntervalSince(award.earnedAt) >= 0 && now.timeIntervalSince(award.earnedAt) < 86_400
         }.max { (model.awards[$0.id]?.earnedAt ?? .distantPast) < (model.awards[$1.id]?.earnedAt ?? .distantPast) }
-        let active = occurrences.first {
-            let status = model.status(for: $0)
-            return status == .active || status == .checking
+        let workoutMetrics: Set<SeasonalMissionMetric> = [.workoutMinutes, .workoutMeters, .workoutDays]
+        let current = occurrences.filter {
+            $0.start <= now && now < $0.end && model.awards[$0.id] == nil
+        }.sorted { $0.end == $1.end ? $0.id < $1.id : $0.end < $1.end }
+        let actionable = current.first { occurrence in
+            let goal = model.progressByID[occurrence.id]?.goal ?? occurrence.definition.goals.first
+            return goal.map { workoutMetrics.contains($0.metric) } == true
         }
+        let grace = occurrences.first { model.status(for: $0) == .checking }
         let upcoming = occurrences.filter {
             $0.start >= now && $0.start.timeIntervalSince(now) <= 7 * 86_400
         }.min { $0.start < $1.start }
-        guard let occurrence = recentlyEarned ?? active ?? upcoming else {
+        guard let occurrence = actionable ?? recentlyEarned ?? current.first ?? grace ?? upcoming else {
             return Self(generatedAt: now, event: nil)
         }
         let status = model.status(for: occurrence)
@@ -37,7 +42,6 @@ extension WatchSeasonalMissionSnapshot {
         let progress = model.progressByID[occurrence.id]
         let award = model.awards[occurrence.id]
         let goal = progress?.goal ?? occurrence.definition.goals.first
-        let workoutMetrics: Set<SeasonalMissionMetric> = [.workoutMinutes, .workoutMeters, .workoutDays]
         let canStart = (displayStatus == .active || displayStatus == .checking)
             && now >= occurrence.start && now < occurrence.end
             && goal.map { workoutMetrics.contains($0.metric) } == true

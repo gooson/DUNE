@@ -78,6 +78,8 @@ struct SeasonalMissionEvaluator {
             guard ids.insert(workout.id).inserted else { continue }
             let duplicate = result.contains {
                 $0.activityType == workout.activityType
+                    && $0.start < workout.start.addingTimeInterval(workout.duration)
+                    && workout.start < $0.start.addingTimeInterval($0.duration)
                     && abs($0.start.timeIntervalSince(workout.start)) < 120
                     && abs($0.duration - workout.duration) < 120
             }
