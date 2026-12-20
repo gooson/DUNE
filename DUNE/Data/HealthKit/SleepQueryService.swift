@@ -4,7 +4,16 @@ protocol SleepQuerying: Sendable {
     func fetchSleepStages(for date: Date) async throws -> [SleepStage]
     func fetchLatestSleepStages(withinDays days: Int) async throws -> (stages: [SleepStage], date: Date)?
     func fetchDailySleepDurations(start: Date, end: Date) async throws -> [(date: Date, totalMinutes: Double, stageBreakdown: [SleepStage.Stage: Double])]
+    func fetchDailySleepDurations(start: Date, end: Date, calendar: Calendar) async throws -> [(date: Date, totalMinutes: Double, stageBreakdown: [SleepStage.Stage: Double])]
     func fetchLastNightSleepSummary(for date: Date) async throws -> SleepSummary?
+}
+
+extension SleepQuerying {
+    /// Existing providers remain compatible; native queries override this to honor local days.
+    func fetchDailySleepDurations(start: Date, end: Date, calendar: Calendar) async throws
+        -> [(date: Date, totalMinutes: Double, stageBreakdown: [SleepStage.Stage: Double])] {
+        try await fetchDailySleepDurations(start: start, end: end)
+    }
 }
 
 struct SleepQueryService: SleepQuerying, Sendable {
@@ -329,6 +338,14 @@ struct SleepQueryService: SleepQuerying, Sendable {
         start: Date,
         end: Date
     ) async throws -> [(date: Date, totalMinutes: Double, stageBreakdown: [SleepStage.Stage: Double])] {
+        try await fetchDailySleepDurations(start: start, end: end, calendar: .current)
+    }
+
+    func fetchDailySleepDurations(
+        start: Date,
+        end: Date,
+        calendar: Calendar
+    ) async throws -> [(date: Date, totalMinutes: Double, stageBreakdown: [SleepStage.Stage: Double])] {
         if let dates = MetricHistoryQueryService.longHistoryFixtureDates(start: start, end: end, interval: DateComponents(day: 1)) {
             return dates.map { (date: $0, totalMinutes: 420, stageBreakdown: [.core: 300, .deep: 60, .rem: 60]) }
         }
@@ -338,7 +355,6 @@ struct SleepQueryService: SleepQuerying, Sendable {
             }
         }
         guard manager.isAvailable, start < end else { return [] }
-        let calendar = Calendar.current
         let days = Self.sleepHistoryDays(start: start, end: end, calendar: calendar)
         guard let first = days.first, let last = days.last,
               let firstWindow = Self.sleepQueryWindow(for: first, calendar: calendar),

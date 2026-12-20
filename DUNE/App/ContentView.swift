@@ -184,6 +184,7 @@ struct ContentView: View {
     @State private var lifeScrollToTopSignal = 0
     @State private var refreshSignal = 0
     @State private var seasonalMissionModel = SeasonalMissionModel.shared
+    @State private var seasonalRefreshSignal = 0
     @State private var foregroundTask: Task<Void, Never>?
     @State private var notificationOpenWorkoutID: String?
     @State private var isShowingLaunchPostureCapture = PostureCaptureService.shouldAutoOpenCaptureOnLaunch
@@ -626,11 +627,28 @@ struct ContentView: View {
             ready: launchExperienceReady,
             healthReady: canLoadHealthKitData,
             active: scenePhase == .active,
-            signal: refreshSignal
+            signal: refreshSignal,
+            localSignal: seasonalRefreshSignal
         )) {
             guard launchExperienceReady, scenePhase == .active else { return }
             await refreshSeasonalMissions()
         }
+        .onReceive(NotificationCenter.default.mainThreadPublisher(for: ModelContext.didSave)) { notification in
+            if HabitReminderSyncView.containsWorkoutChanges(notification) { seasonalRefreshSignal += 1 }
+        }
+        .onReceive(NotificationCenter.default.mainThreadPublisher(for: .NSPersistentStoreRemoteChange)) { _ in
+            seasonalRefreshSignal += 1
+        }
+        .onReceive(NotificationCenter.default.mainThreadPublisher(for: .NSCalendarDayChanged)) { _ in
+            seasonalRefreshSignal += 1
+        }
+        .onReceive(NotificationCenter.default.mainThreadPublisher(for: .NSSystemTimeZoneDidChange)) { _ in
+            seasonalRefreshSignal += 1
+        }
+        .onChange(of: seasonalMissionModel.isRefreshing) { _, refreshing in
+            if !refreshing { publishSeasonalMissionSnapshot() }
+        }
+        .onChange(of: seasonalMissionModel.interestRegions) { publishSeasonalMissionSnapshot() }
         // Foreground refresh: scenePhase .background → .active (Correction #16/#60)
         .onChange(of: scenePhase) { oldPhase, newPhase in
             if newPhase == .active {
@@ -782,11 +800,15 @@ struct ContentView: View {
             // treated as an award or a fabricated record.
             await seasonalMissionModel.refresh(localRecords: [], canLoadHealthKitData: canLoadHealthKitData, now: now)
         }
-        if !Task.isCancelled {
-            WatchSessionManager.shared.publishSeasonalMissionSnapshot(
-                WatchSeasonalMissionSnapshot.make(from: seasonalMissionModel)
-            )
-        }
+    }
+
+    private func publishSeasonalMissionSnapshot() {
+        #if DEBUG && targetEnvironment(simulator)
+        if ProcessInfo.processInfo.arguments.contains("--ui-seasonal-missions") { return }
+        #endif
+        WatchSessionManager.shared.publishSeasonalMissionSnapshot(
+            WatchSeasonalMissionSnapshot.make(from: seasonalMissionModel)
+        )
     }
 
     private struct SeasonalMissionRefreshKey: Hashable {
@@ -794,6 +816,7 @@ struct ContentView: View {
         let healthReady: Bool
         let active: Bool
         let signal: Int
+        let localSignal: Int
     }
 
     @ViewBuilder

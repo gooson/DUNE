@@ -115,7 +115,7 @@ struct SeasonalMissionDefinition: Codable, Hashable, Identifiable, Sendable {
     }
 }
 
-struct SeasonalMissionOccurrence: Hashable, Identifiable, Sendable {
+struct SeasonalMissionOccurrence: Codable, Hashable, Identifiable, Sendable {
     let id: String
     let definition: SeasonalMissionDefinition
     let year: Int
@@ -228,4 +228,6 @@ struct SeasonalMissionAward: Codable, Hashable, Sendable {
     let target: Double
     let metric: SeasonalMissionMetric
     let artworkVersion: Int
+    /// Keep the issued definition and dates even if the annual catalog changes.
+    var occurrenceSnapshot: SeasonalMissionOccurrence? = nil
 }

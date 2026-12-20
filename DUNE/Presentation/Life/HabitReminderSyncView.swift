@@ -133,7 +133,7 @@ struct HabitReminderSyncView: View {
             }
     }
 
-    private static func containsWorkoutChanges(_ notification: Notification) -> Bool {
+    static func containsWorkoutChanges(_ notification: Notification) -> Bool {
         let entity = Schema.entityName(for: ExerciseRecord.self)
         let keys: [ModelContext.NotificationKey] = [.insertedIdentifiers, .updatedIdentifiers, .deletedIdentifiers]
         return keys.contains { key in

@@ -1,13 +1,13 @@
 name: Seasonal Mission Calendar
 
 on:
-  # Published movable dates can appear during the year. Audit the next edition monthly.
+  # Announcements may arrive after New Year; audit both current and next editions monthly.
   schedule:
     - cron: "17 3 1 * *"
   workflow_dispatch:
     inputs:
       year:
-        description: Edition year (leave empty for next year)
+        description: Edition year (leave empty for current and next year)
         required: false
         type: string
 
@@ -26,9 +26,18 @@ jobs:
         env:
           REQUESTED_YEAR: ${{ inputs.year }}
         run: |
-          year="${REQUESTED_YEAR:-$(($(date -u +%Y) + 1))}"
-          python3 scripts/validate-seasonal-missions.py --year "$year"
-          python3 scripts/generate-seasonal-edition.py --year "$year" --fetch-published-dates --output-dir seasonal-edition
+          current="$(date -u +%Y)"
+          if [ -n "$REQUESTED_YEAR" ]; then
+            years=("$REQUESTED_YEAR")
+          elif [ "$current" -lt 2027 ]; then
+            years=(2027)
+          else
+            years=("$current" "$((current + 1))")
+          fi
+          for year in "${years[@]}"; do
+            python3 scripts/validate-seasonal-missions.py --year "$year"
+            python3 scripts/generate-seasonal-edition.py --year "$year" --fetch-published-dates --output-dir "seasonal-edition/$year"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: seasonal-mission-edition

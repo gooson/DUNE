@@ -47,3 +47,21 @@ Annual maintenance:
 3. Merge new localized keys into the shared String Catalog and run its formatter.
 4. Run the validator's Python tests and the two SeasonalMission Swift test suites.
 5. Compare new edition artwork and all changed event windows before release.
+
+The monthly `Seasonal Mission Calendar` GitHub Actions workflow checks the current
+and next editions and uploads the dated inventory, artwork recipes, organizer source
+evidence and a candidate catalog. For a manual check:
+
+```sh
+python3 scripts/generate-seasonal-edition.py --year 2028 --fetch-published-dates --output-dir /tmp/dune-seasonal-2028
+```
+
+In the live 2028 candidate check on December 20, 2026, KASI returned January 27
+(Seollal) and October 3 (Chuseok) as provisional anchors. World Sleep Day had no
+2028 organizer announcement. Review publication status before transferring these
+candidate dates into the bundled production catalog. The scheduled workflow has
+read-only repository access and never publishes provisional dates automatically.
+The 69 recurring events and their distinct edition artwork generate automatically
+on-device, including offline operation; date confirmation is required for the three
+externally announced or Korean lunar events. Issued artwork assets and recipe
+versions remain bundled, and awarded receipts retain their issued definitions.

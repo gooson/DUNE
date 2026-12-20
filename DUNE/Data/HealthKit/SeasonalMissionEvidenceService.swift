@@ -13,6 +13,7 @@ struct SeasonalMissionEvidenceRequest: Sendable {
     var workouts = false
     var mindfulness = false
     var sleep = false
+    var calendar: Calendar = .current
 }
 
 protocol SeasonalMissionEvidenceFetching: Sendable {
@@ -36,7 +37,7 @@ struct SeasonalMissionEvidenceService: SeasonalMissionEvidenceFetching, Sendable
         }
         async let workoutResult = loadWorkouts(start: start, end: end, enabled: request.workouts)
         async let mindfulResult = loadMindfulness(start: start, end: end, enabled: request.mindfulness)
-        async let sleepResult = loadSleep(start: start, end: end, enabled: request.sleep)
+        async let sleepResult = loadSleep(start: start, end: end, enabled: request.sleep, calendar: request.calendar)
         return await SeasonalMissionSourceEvidence(
             workouts: workoutResult, mindfulIntervals: mindfulResult, sleepDates: sleepResult
         )
@@ -75,14 +76,14 @@ struct SeasonalMissionEvidenceService: SeasonalMissionEvidenceFetching, Sendable
         }
     }
 
-    private func loadSleep(start: Date, end: Date, enabled: Bool) async -> [Date]? {
+    private func loadSleep(start: Date, end: Date, enabled: Bool, calendar: Calendar) async -> [Date]? {
         guard enabled, manager.isAvailable else { return nil }
         do {
             // Completed sleep days only. The existing service reads through each day's late-wake
             // window; excluding today prevents a future sample in that window from earning a badge.
-            let lastCompleteDay = Calendar.current.startOfDay(for: end)
+            let lastCompleteDay = calendar.startOfDay(for: end)
             guard start < lastCompleteDay else { return nil }
-            let rows = try await sleep.fetchDailySleepDurations(start: start, end: lastCompleteDay)
+            let rows = try await sleep.fetchDailySleepDurations(start: start, end: lastCompleteDay, calendar: calendar)
             guard !rows.isEmpty else { return nil }
             return rows.filter { $0.date >= start && $0.date < lastCompleteDay
                 && $0.totalMinutes.isFinite && $0.totalMinutes > 0 && $0.totalMinutes <= 1_440 }

@@ -15,13 +15,11 @@ struct SeasonalMissionHubView: View {
     @State private var regions: [SeasonalMissionRegionRow] = []
     @State private var earnedCount = 0
     @State private var totalCount = 0
-    private let years: [Int]
+    private var years: [Int] { model.availableYears }
 
     init(model: SeasonalMissionModel) {
         self.model = model
-        let years = model.catalog.availableYears(referenceDate: model.referenceDate)
-        self.years = years
-        _selectedYear = State(initialValue: max(2027, Calendar.current.component(.year, from: model.referenceDate)))
+        _selectedYear = State(initialValue: model.currentEditionYear)
     }
 
     var body: some View {
@@ -57,6 +55,12 @@ struct SeasonalMissionHubView: View {
         .onChange(of: model.awards.count) { rebuild() }
         .onChange(of: model.isRefreshing) { rebuild() }
         .onChange(of: model.referenceDate) { rebuild() }
+        .onChange(of: model.currentEditionYear) { oldYear, newYear in
+            if selectedYear == oldYear { selectedYear = newYear }
+        }
+        .onChange(of: model.availableYears) {
+            if !model.availableYears.contains(selectedYear) { selectedYear = model.currentEditionYear }
+        }
         .onChange(of: model.interestRegions) { rebuild() }
     }
 
@@ -137,12 +141,12 @@ struct SeasonalMissionHubView: View {
             .tint(theme.accentColor)
             .accessibilityIdentifier("seasonal-continent-picker")
             if regions.isEmpty {
-                ContentUnavailableView.search(text: query)
+                emptyRegions
             } else {
                 LazyVStack(spacing: 0) {
                     ForEach(regions) { region in
                         NavigationLink {
-                            SeasonalMissionCountryView(model: model, regionCode: region.id, selectedYear: $selectedYear, years: years)
+                            SeasonalMissionCountryView(model: model, regionCode: region.id, selectedYear: $selectedYear)
                         } label: {
                             HStack(spacing: DS.Spacing.md) {
                                 if let occurrence = region.representative {
@@ -173,7 +177,30 @@ struct SeasonalMissionHubView: View {
         }
     }
 
+    private var emptyRegions: some View {
+        ContentUnavailableView {
+            if !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                Label("No countries match your search", systemImage: "magnifyingglass")
+            } else if interestsOnly && model.interestRegions.isEmpty {
+                Label("No interested countries yet", systemImage: "star")
+            } else {
+                Label("No countries match these filters", systemImage: "globe")
+            }
+        } description: {
+            Text("Explore all countries and add your favorites.")
+        } actions: {
+            Button("Show All Countries") {
+                query = ""
+                continent = .all
+                interestsOnly = false
+            }
+            .accessibilityIdentifier("seasonal-region-reset")
+        }
+        .accessibilityIdentifier("seasonal-region-empty")
+    }
+
     private func rebuild() {
+        let search = query.trimmingCharacters(in: .whitespacesAndNewlines)
         let all = model.occurrences(year: selectedYear)
         let world = all.filter { $0.definition.regionCode == nil }
         worldRepresentative = world.first
@@ -184,12 +211,12 @@ struct SeasonalMissionHubView: View {
         let grouped = Dictionary(grouping: all.compactMap { occurrence -> SeasonalMissionOccurrence? in
             occurrence.definition.regionCode == nil ? nil : occurrence
         }, by: { $0.definition.regionCode ?? "" })
-        let codes = Set(model.catalog.definitions.compactMap(\.regionCode))
+        let codes = Set(model.catalog.definitions.compactMap(\.regionCode)).union(grouped.keys)
         regions = codes.compactMap { code in
             let name = SeasonalMissionRegionRow.name(for: code)
             guard !interestsOnly || model.interestRegions.contains(code),
                   continent == .all || SeasonalMissionContinent.region(code) == continent,
-                  query.isEmpty || name.localizedStandardContains(query) || code.localizedStandardContains(query) else { return nil }
+                  search.isEmpty || name.localizedStandardContains(search) || code.localizedStandardContains(search) else { return nil }
             let occurrences = grouped[code] ?? []
             return SeasonalMissionRegionRow(id: code, name: name, representative: occurrences.first,
                                             earned: occurrences.filter { model.awards[$0.id] != nil }.count, total: occurrences.count)
@@ -204,7 +231,7 @@ private struct SeasonalMissionCountryView: View {
     let model: SeasonalMissionModel
     let regionCode: String
     @Binding var selectedYear: Int
-    let years: [Int]
+    private var years: [Int] { model.availableYears }
     @Environment(\.appTheme) private var theme
     @State private var filter = SeasonalMissionFilter.all
     @State private var tiles: [SeasonalMissionTile] = []
@@ -262,6 +289,12 @@ private struct SeasonalMissionCountryView: View {
         .onChange(of: model.awards.count) { rebuild() }
         .onChange(of: model.isRefreshing) { rebuild() }
         .onChange(of: model.referenceDate) { rebuild() }
+        .onChange(of: model.currentEditionYear) { oldYear, newYear in
+            if selectedYear == oldYear { selectedYear = newYear }
+        }
+        .onChange(of: model.availableYears) {
+            if !model.availableYears.contains(selectedYear) { selectedYear = model.currentEditionYear }
+        }
     }
 
     private func rebuild() {

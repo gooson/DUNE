@@ -20,6 +20,8 @@ final class SeasonalMissionUITests: SeededUITestBaseCase {
     }
 
     private func openHub(from entry: String) {
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(entry, maxSwipes: 25), entry)
+        addScreenshotAttachment(named: "seasonal-entry-\(entry)")
         tapVisible(entry, maxSwipes: 25)
         XCTAssertTrue(item("seasonal-mission-hub").waitForExistence(timeout: 10))
         XCTAssertTrue(item("seasonal-year-picker").exists)

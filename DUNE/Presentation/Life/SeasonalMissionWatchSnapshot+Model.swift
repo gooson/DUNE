@@ -1,11 +1,12 @@
 import Foundation
 import UIKit
+import SwiftUI
 
 extension WatchSeasonalMissionSnapshot {
     @MainActor
     static func make(from model: SeasonalMissionModel) -> Self {
         let now = model.referenceDate
-        let year = Calendar(identifier: .gregorian).component(.year, from: now)
+        let year = model.currentEditionYear
         let occurrences = [year - 1, year, year + 1].flatMap { model.occurrences(year: $0) }
             .filter { occurrence in
                 occurrence.definition.regionCode.map { model.interestRegions.contains($0) } ?? true
@@ -53,21 +54,33 @@ extension WatchSeasonalMissionSnapshot {
             unit: award?.metric.unitLabel ?? goal?.metric.unitLabel,
             suggestedActivityRawValue: activity,
             canStartWorkout: canStart,
-            artworkData: occurrence.year == 2027 ? thumbnail(named: occurrence.definition.assetName) : nil
+            artworkData: thumbnail(for: occurrence, artworkVersion: award?.artworkVersion)
         )
         return Self(generatedAt: now, event: event)
     }
 
+    /// Keep only the latest rendered edition; snapshot refreshes normally reuse it.
+    @MainActor private static var cachedThumbnail: (key: String, data: Data)?
+
     @MainActor
-    private static func thumbnail(named assetName: String) -> Data? {
-        guard let image = UIImage(named: assetName) else { return nil }
-        let size = CGSize(width: 128, height: 128)
-        let format = UIGraphicsImageRendererFormat()
-        format.scale = 1
-        format.opaque = false
-        let data = UIGraphicsImageRenderer(size: size, format: format).image { _ in
-            image.draw(in: CGRect(origin: .zero, size: size))
-        }.pngData()
-        return data.flatMap { $0.count <= 48_000 ? $0 : nil }
+    private static func thumbnail(for occurrence: SeasonalMissionOccurrence, artworkVersion: Int?) -> Data? {
+        let version = artworkVersion ?? occurrence.artwork.version
+        let key = "\(occurrence.definition.assetName):\(occurrence.id):\(version)"
+        if let cachedThumbnail, cachedThumbnail.key == key { return cachedThumbnail.data }
+        // Use the exact phone artwork, including the persisted annual recipe.
+        // Smaller fallbacks keep the Watch context below its 48 KB image limit.
+        for side in [128.0, 96.0, 64.0] {
+            let artwork = SeasonalMissionArtworkView(occurrence: occurrence, artworkVersion: version)
+                .frame(width: side, height: side)
+                .environment(\.colorScheme, .dark)
+            let renderer = ImageRenderer(content: artwork)
+            renderer.scale = 1
+            renderer.isOpaque = false
+            if let data = renderer.uiImage?.pngData(), data.count <= 48_000 {
+                cachedThumbnail = (key, data)
+                return data
+            }
+        }
+        return nil
     }
 }

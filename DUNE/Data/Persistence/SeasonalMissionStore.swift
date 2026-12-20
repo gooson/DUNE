@@ -67,6 +67,12 @@ final class SeasonalMissionStore: @unchecked Sendable {
                   award.value.isFinite, award.target.isFinite,
                   award.target > 0, award.value >= award.target,
                   award.artworkVersion > 0 else { throw StorageError.invalidState }
+            if let snapshot = award.occurrenceSnapshot {
+                guard snapshot.id == key, snapshot.definition.id == award.eventID,
+                      snapshot.year == award.year, snapshot.start < snapshot.end,
+                      snapshot.definition.goals.contains(where: { $0.metric == award.metric && $0.target == award.target })
+                else { throw StorageError.invalidState }
+            }
         }
     }
 

@@ -5,8 +5,9 @@ import Testing
 private actor SeasonalEvidenceStub: SeasonalMissionEvidenceFetching {
     private(set) var calls = 0
     private(set) var latestEnd: Date?
-    let result: SeasonalMissionSourceEvidence
+    private var result: SeasonalMissionSourceEvidence
     init(_ result: SeasonalMissionSourceEvidence = SeasonalMissionSourceEvidence()) { self.result = result }
+    func setResult(_ result: SeasonalMissionSourceEvidence) { self.result = result }
     func fetch(start: Date, end: Date, request: SeasonalMissionEvidenceRequest) async -> SeasonalMissionSourceEvidence {
         calls += 1
         latestEnd = end
@@ -84,6 +85,11 @@ struct SeasonalMissionModelTests {
         await model.refresh(localRecords: [], canLoadHealthKitData: false, now: date(day: 2))
         #expect(model.awards["fixture:2027"] == first)
         #expect(try SeasonalMissionStore(defaults: defaults).load().awards["fixture:2027"] == first)
+        let updated = SeasonalMissionModel(catalog: .init(definitions: []), store: store, evidenceService: stub,
+                                           tombstones: .init(defaults: defaults), calendar: calendar, now: date(2028))
+        let historical = try #require(updated.occurrences(year: 2027).first)
+        #expect(historical == first.occurrenceSnapshot)
+        #expect(updated.status(for: historical) == .earned)
     }
 
     @Test("Future sessions and deleted records cannot award a mission")
@@ -115,8 +121,8 @@ struct SeasonalMissionModelTests {
         }
     }
 
-    @Test("Foreground reads coalesce while local record edits still evaluate immediately")
-    func throttle() async throws {
+    @Test("Rapid HealthKit refresh notices newly synchronized evidence")
+    func healthRefresh() async throws {
         let name = "SeasonalMissionModelTests.\(UUID())"
         let defaults = try #require(UserDefaults(suiteName: name))
         defer { defaults.removePersistentDomain(forName: name) }
@@ -124,10 +130,14 @@ struct SeasonalMissionModelTests {
         let model = SeasonalMissionModel(catalog: catalog(), store: .init(defaults: defaults), evidenceService: stub,
                                          tombstones: .init(defaults: defaults), calendar: calendar, now: date())
         await model.refresh(localRecords: [], canLoadHealthKitData: true, now: date())
-        await model.refresh(localRecords: [record(at: date(hour: 8))], canLoadHealthKitData: true, now: date().addingTimeInterval(1))
-        #expect(await stub.calls == 1)
+        let synced = WorkoutSummary(id: "synced", type: "Running", activityType: .running,
+            duration: 1_800, calories: nil, distance: 2_000, date: date(hour: 8), isFromThisApp: false)
+        await stub.setResult(.init(workouts: [synced]))
+        let later = date().addingTimeInterval(1)
+        await model.refresh(localRecords: [], canLoadHealthKitData: true, now: later)
+        #expect(await stub.calls == 2)
         #expect(model.awards.count == 1)
-        #expect(await stub.latestEnd == date())
+        #expect(await stub.latestEnd == later)
     }
 
     @Test("Linked HealthKit mirrors count once and enrich the local distance")

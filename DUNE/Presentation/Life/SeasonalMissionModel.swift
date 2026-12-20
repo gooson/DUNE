@@ -33,9 +33,7 @@ final class SeasonalMissionModel {
     @ObservationIgnored private var lastRecords: [ExerciseRecord] = []
     @ObservationIgnored private var lastCanLoadHealthKit = false
     @ObservationIgnored private var pendingRefresh: (records: [ExerciseRecord], canLoad: Bool, now: Date)?
-    @ObservationIgnored private var lastQuerySignature: Int?
-    @ObservationIgnored private var lastQueryDate: Date?
-    @ObservationIgnored private var cachedEvidence = SeasonalMissionSourceEvidence()
+    @ObservationIgnored private var refreshTask: Task<Void, Never>?
 
     init(
         catalog: SeasonalMissionCatalog = .shared,
@@ -58,11 +56,25 @@ final class SeasonalMissionModel {
         updateFeatured()
     }
 
+    var currentEditionYear: Int { max(2027, calendar.component(.year, from: referenceDate)) }
+    var availableYears: [Int] {
+        let latest = max(currentEditionYear + 1, awards.values.map(\.year).max() ?? 2027)
+        return Array(2027...min(9998, latest))
+    }
+
     func occurrences(year: Int) -> [SeasonalMissionOccurrence] {
-        if let cached = occurrenceCache[year] { return cached }
-        let result = catalog.occurrences(year: year, calendar: calendar)
-        occurrenceCache[year] = result
-        return result
+        let catalogOccurrences: [SeasonalMissionOccurrence]
+        if let cached = occurrenceCache[year] {
+            catalogOccurrences = cached
+        } else {
+            catalogOccurrences = catalog.occurrences(year: year, calendar: calendar)
+            occurrenceCache[year] = catalogOccurrences
+        }
+        var issued = Dictionary(uniqueKeysWithValues: catalogOccurrences.map { ($0.id, $0) })
+        for award in awards.values where award.year == year {
+            if let snapshot = award.occurrenceSnapshot { issued[snapshot.id] = snapshot }
+        }
+        return issued.values.sorted { $0.start == $1.start ? $0.id < $1.id : $0.start < $1.start }
     }
 
     func status(for occurrence: SeasonalMissionOccurrence) -> SeasonalMissionStatus {
@@ -74,7 +86,8 @@ final class SeasonalMissionModel {
     }
 
     func toggleRegion(_ code: String) {
-        guard catalog.definitions.contains(where: { $0.regionCode == code }) else { return }
+        guard catalog.definitions.contains(where: { $0.regionCode == code })
+              || awards.values.contains(where: { $0.occurrenceSnapshot?.definition.regionCode == code }) else { return }
         var updated = interestRegions
         if updated.contains(code) { updated.remove(code) } else { updated.insert(code) }
         do {
@@ -87,8 +100,6 @@ final class SeasonalMissionModel {
     }
 
     func refreshLastEvidence() async {
-        // Explicit user refresh bypasses the foreground query throttle.
-        lastQueryDate = nil
         var now = Date()
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("--ui-seasonal-missions") { now = referenceDate }
@@ -98,22 +109,30 @@ final class SeasonalMissionModel {
 
     func refresh(localRecords: [ExerciseRecord], canLoadHealthKitData: Bool, now: Date = Date()) async {
         pendingRefresh = (localRecords, canLoadHealthKitData, now)
-        guard !isRefreshing else { return }
-        isRefreshing = true
-        defer { isRefreshing = false }
-        // A record-change arriving during a query is coalesced, not silently dropped.
-        while let request = pendingRefresh {
-            pendingRefresh = nil
-            guard !Task.isCancelled else { return }
-            await performRefresh(records: request.records, canLoad: request.canLoad, now: request.now)
+        if let refreshTask {
+            await refreshTask.value
+            return
         }
+        isRefreshing = true
+        // Keep the coalesced work alive if a SwiftUI keyed task is replaced during a query.
+        let task = Task { @MainActor in
+            defer {
+                isRefreshing = false
+                refreshTask = nil
+            }
+            while let request = pendingRefresh {
+                pendingRefresh = nil
+                await performRefresh(records: request.records, canLoad: request.canLoad, now: request.now)
+            }
+        }
+        refreshTask = task
+        await task.value
     }
 
     private func performRefresh(records: [ExerciseRecord], canLoad: Bool, now: Date) async {
         if tracksSystemTimeZone, calendar.timeZone != TimeZone.current {
             calendar.timeZone = .current
             occurrenceCache.removeAll()
-            lastQueryDate = nil
         }
         referenceDate = now
         lastRecords = records
@@ -137,28 +156,12 @@ final class SeasonalMissionModel {
         let metrics = Set(candidates.flatMap { $0.definition.goals.map(\.metric) })
         let request = SeasonalMissionEvidenceRequest(
             workouts: !metrics.isDisjoint(with: [.workoutMinutes, .workoutMeters, .workoutDays]),
-            mindfulness: metrics.contains(.mindfulMinutes), sleep: metrics.contains(.sleepDays)
+            mindfulness: metrics.contains(.mindfulMinutes), sleep: metrics.contains(.sleepDays),
+            calendar: calendar
         )
-        var hasher = Hasher()
-        hasher.combine(canLoad)
-        hasher.combine(calendar.timeZone.identifier)
-        for id in candidates.map(\.id).sorted() { hasher.combine(id) }
-        let signature = hasher.finalize()
-        let elapsed = lastQueryDate.map { now.timeIntervalSince($0) } ?? .infinity
-        let raw: SeasonalMissionSourceEvidence
-        if canLoad, elapsed >= 0, elapsed < 30, lastQuerySignature == signature {
-            raw = cachedEvidence
-        } else if canLoad {
-            raw = await evidenceService.fetch(start: start, end: end, request: request)
-            guard !Task.isCancelled else { return }
-            cachedEvidence = raw
-            lastQueryDate = now
-            lastQuerySignature = signature
-        } else {
-            raw = SeasonalMissionSourceEvidence()
-            cachedEvidence = raw
-            lastQueryDate = nil
-        }
+        // A new HealthKit or foreground signal may contain newly synchronized evidence.
+        let raw = canLoad ? await evidenceService.fetch(start: start, end: end, request: request)
+                          : SeasonalMissionSourceEvidence()
         let evidence = makeEvidence(raw, records: records, start: start, end: end)
         var progress: [String: SeasonalMissionProgress] = [:]
         for occurrence in candidates {
@@ -168,7 +171,8 @@ final class SeasonalMissionModel {
                 let award = SeasonalMissionAward(
                     occurrenceID: occurrence.id, eventID: occurrence.definition.id, year: occurrence.year,
                     earnedAt: now, value: value.value, target: value.goal.target,
-                    metric: value.goal.metric, artworkVersion: occurrence.artwork.version
+                    metric: value.goal.metric, artworkVersion: occurrence.artwork.version,
+                    occurrenceSnapshot: occurrence
                 )
                 do { try store.record(award) }
                 catch { AppLogger.healthKit.error("Seasonal award retained after storage failure: \(error.localizedDescription)") }

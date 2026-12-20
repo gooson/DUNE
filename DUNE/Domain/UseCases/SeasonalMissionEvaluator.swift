@@ -19,23 +19,18 @@ struct SeasonalMissionEvaluator {
             switch goal.metric {
             case .workoutMinutes, .workoutMeters, .workoutDays:
                 guard let workouts = evidence.workouts else { return nil }
-                let filtered = deduplicated(workouts.filter {
+                let eligible = workouts.filter {
                     $0.start >= effectiveStart && $0.start < occurrence.end
                         && (goal.activityTypes.isEmpty || goal.activityTypes.contains($0.activityType))
-                })
+                }
+                let filtered = deduplicated(eligible)
                 switch goal.metric {
                 case .workoutMinutes:
                     value = mergedDuration(filtered.map {
                         DateInterval(start: $0.start, end: min(occurrence.end, $0.start.addingTimeInterval($0.duration)))
                     }) / 60
                 case .workoutMeters:
-                    value = filtered.reduce(0) { sum, workout in
-                        guard let distance = workout.distanceMeters, distance.isFinite,
-                              distance >= 0, distance <= 1_000_000 else { return sum }
-                        // Distance cannot be accurately apportioned across the closing boundary.
-                        guard workout.start.addingTimeInterval(workout.duration) <= occurrence.end else { return sum }
-                        return sum + distance
-                    }
+                    value = conservativeDistance(eligible, endingBefore: occurrence.end)
                 case .workoutDays:
                     let grouped = Dictionary(grouping: filtered) { calendar.startOfDay(for: $0.start) }
                     value = Double(grouped.filter { day, samples in
@@ -72,9 +67,9 @@ struct SeasonalMissionEvaluator {
                 && $0.duration.isFinite && $0.duration > 0 && $0.duration <= 86_400
         }.sorted {
             if $0.duration != $1.duration { return $0.duration > $1.duration }
-            if ($0.distanceMeters ?? 0) != ($1.distanceMeters ?? 0) {
-                return ($0.distanceMeters ?? 0) > ($1.distanceMeters ?? 0)
-            }
+            let firstDistance = validDistance($0.distanceMeters) ?? 0
+            let secondDistance = validDistance($1.distanceMeters) ?? 0
+            if firstDistance != secondDistance { return firstDistance > secondDistance }
             return $0.id < $1.id
         }
         var result: [SeasonalMissionWorkout] = []
@@ -89,6 +84,48 @@ struct SeasonalMissionEvaluator {
             if !duplicate { result.append(workout) }
         }
         return result
+    }
+
+    private static func validDistance(_ value: Double?) -> Double? {
+        guard let value, value.isFinite, value >= 0, value <= 1_000_000 else { return nil }
+        return value
+    }
+
+    /// Distance cannot be apportioned across simultaneous recordings. Credit only the largest
+    /// distance in each connected overlap group; sessions touching at an endpoint stay separate.
+    private static func conservativeDistance(_ workouts: [SeasonalMissionWorkout], endingBefore end: Date) -> Double {
+        let valid = workouts.filter {
+            !$0.id.isEmpty && $0.start.timeIntervalSinceReferenceDate.isFinite
+                && $0.duration.isFinite && $0.duration > 0 && $0.duration <= 86_400
+                && validDistance($0.distanceMeters) != nil
+                && $0.start.addingTimeInterval($0.duration) <= end
+        }.sorted {
+            if $0.distanceMeters != $1.distanceMeters { return ($0.distanceMeters ?? 0) > ($1.distanceMeters ?? 0) }
+            if $0.duration != $1.duration { return $0.duration > $1.duration }
+            if $0.start != $1.start { return $0.start < $1.start }
+            return $0.id < $1.id
+        }
+        var ids = Set<String>()
+        let unique = valid.filter { ids.insert($0.id).inserted }.sorted {
+            if $0.start != $1.start { return $0.start < $1.start }
+            return $0.id < $1.id
+        }
+        guard let first = unique.first else { return 0 }
+        var groupEnd = first.start.addingTimeInterval(first.duration)
+        var groupDistance = first.distanceMeters ?? 0
+        var result = 0.0
+        for workout in unique.dropFirst() {
+            let workoutEnd = workout.start.addingTimeInterval(workout.duration)
+            if workout.start < groupEnd {
+                groupEnd = max(groupEnd, workoutEnd)
+                groupDistance = max(groupDistance, workout.distanceMeters ?? 0)
+            } else {
+                result += groupDistance
+                groupEnd = workoutEnd
+                groupDistance = workout.distanceMeters ?? 0
+            }
+        }
+        return result + groupDistance
     }
 
     private static func mergedDuration(_ intervals: [DateInterval]) -> TimeInterval {

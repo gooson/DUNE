@@ -136,4 +136,49 @@ struct SeasonalMissionEvaluatorTests {
             earnedAt: start, value: 22, target: 20, metric: .workoutMinutes, artworkVersion: 1)
         #expect(try JSONDecoder().decode(SeasonalMissionAward.self, from: JSONEncoder().encode(award)) == award)
     }
+
+    @Test("Overlapping distance recordings credit only their largest distance")
+    func overlappingDistance() {
+        let event = occurrence([.init(metric: .workoutMeters, target: 2000)])
+        let samples = [workout("phone", duration: 1800, distance: 1000),
+                       workout("watch", offset: 300, duration: 1200, distance: 1200, activity: .running)]
+        for input in [samples, Array(samples.reversed())] {
+            let result = SeasonalMissionEvaluator.evaluate(event, evidence: .init(workouts: input), calendar: calendar)
+            #expect(result?.value == 1200)
+            #expect(result?.isComplete == false)
+        }
+    }
+
+    @Test("Connected overlaps use one maximum while sequential sessions add")
+    func chainedAndSequentialDistance() {
+        let event = occurrence([.init(metric: .workoutMeters, target: 2500)])
+        let samples = [workout("a", duration: 600, distance: 400),
+                       workout("b", offset: 500, duration: 600, distance: 800),
+                       workout("c", offset: 1000, duration: 600, distance: 600),
+                       workout("d", offset: 1600, duration: 600, distance: 900),
+                       workout("e", offset: 3000, duration: 600, distance: 800)]
+        #expect(SeasonalMissionEvaluator.evaluate(event, evidence: .init(workouts: samples), calendar: calendar)?.value == 2500)
+    }
+
+    @Test("Short back-to-back sessions are not collapsed by proximity dedup")
+    func shortSequentialDistance() {
+        let event = occurrence([.init(metric: .workoutMeters, target: 200)])
+        let samples = [workout("a", duration: 60, distance: 100),
+                       workout("b", offset: 60, duration: 60, distance: 100)]
+        #expect(SeasonalMissionEvaluator.evaluate(event, evidence: .init(workouts: samples), calendar: calendar)?.value == 200)
+    }
+
+    @Test("Invalid distances never perturb duplicate ordering or valid totals")
+    func invalidDistanceOrdering() {
+        let event = occurrence([.init(metric: .workoutMeters, target: 815)])
+        for invalid in [Double.nan, .infinity, -.infinity, -1, 1_000_001] {
+            let samples = [workout("same", distance: invalid), workout("same", distance: 815)]
+            for input in [samples, Array(samples.reversed())] {
+                #expect(SeasonalMissionEvaluator.evaluate(event, evidence: .init(workouts: input), calendar: calendar)?.value == 815)
+                let minutes = occurrence([.init(metric: .workoutMinutes, target: 20)])
+                #expect(SeasonalMissionEvaluator.evaluate(minutes, evidence: .init(workouts: input), calendar: calendar)?.value == 20)
+            }
+        }
+    }
+
 }

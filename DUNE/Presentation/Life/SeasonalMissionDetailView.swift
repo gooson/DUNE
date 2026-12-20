@@ -58,7 +58,7 @@ struct SeasonalMissionDetailView: View {
                     .buttonStyle(.borderedProminent)
                     .tint(theme.accentColor)
                     .accessibilityIdentifier("seasonal-reveal-badge")
-                    Button("View Collection") { dismiss() }
+                    Button("Back to Collection") { dismiss() }
                         .frame(minHeight: 44)
                         .accessibilityIdentifier("seasonal-return-to-collection")
                 }
