@@ -39,6 +39,7 @@ final class HealthKitObserverManager {
         (HKQuantityType(.heartRateVariabilitySDNN), .immediate),
         (HKQuantityType(.restingHeartRate), .immediate),
         (HKCategoryType(.sleepAnalysis), .immediate),
+        (HKCategoryType(.mindfulSession), .immediate),
         // Watch heart-rate updates may arrive after a bedtime reminder was scheduled.
         (HKQuantityType(.heartRate), .immediate),
         // Infrequent body composition measurements should not wait for an hourly batch.

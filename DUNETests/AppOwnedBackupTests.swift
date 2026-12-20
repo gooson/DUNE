@@ -1019,4 +1019,34 @@ extension AppOwnedBackupTests {
         #expect(rows[0].conditionScore == 88 && rows[0].hrvValue == 37)
         #expect(try cold.fetchCount(FetchDescriptor<ExerciseRecord>()) == 0)
     }
+
+    @Test func seasonalMissionReceiptsAndInterestsRoundTrip() throws {
+        let source = try Device(), target = try Device()
+        defer { source.clean(); target.clean() }
+        let store = SeasonalMissionStore(defaults: source.defaults)
+        let award = SeasonalMissionAward(occurrenceID: "fixture:2027", eventID: "fixture", year: 2027,
+            earnedAt: Date(timeIntervalSince1970: 1_800_000_000), value: 30, target: 20,
+            metric: .workoutMinutes, artworkVersion: 1)
+        try store.record(award)
+        try store.setInterestRegions(["KR", "US"])
+        let data = try AppOwnedBackup.encode(from: source.context, defaults: source.defaults)
+        _ = try AppOwnedBackup.restore(data, into: target.context, defaults: target.defaults)
+        _ = try AppOwnedBackup.restore(data, into: target.context, defaults: target.defaults)
+        let state = try SeasonalMissionStore(defaults: target.defaults).load()
+        #expect(state.awards[award.occurrenceID] == award)
+        #expect(state.interestRegions == ["KR", "US"])
+    }
+
+    @Test func legacyArchiveWithoutSeasonalFieldStillRestores() throws {
+        let source = try Device(), target = try Device()
+        defer { source.clean(); target.clean() }
+        let data = try AppOwnedBackup.encode(from: source.context, defaults: source.defaults)
+        var value = try object(data)
+        var preferences = try #require(value["preferences"] as? [String: Any])
+        preferences.removeValue(forKey: "seasonalMissions")
+        value["preferences"] = preferences
+        _ = try AppOwnedBackup.restore(binary(value), into: target.context, defaults: target.defaults)
+        #expect(try SeasonalMissionStore(defaults: target.defaults).load().awards.isEmpty)
+    }
+
 }

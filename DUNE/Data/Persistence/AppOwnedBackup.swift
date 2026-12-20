@@ -854,6 +854,7 @@ enum AppOwnedBackup {
         var rewards: Data?
         var records: [String: Data]
         var titles: [String: String]?
+        var seasonalMissions: Data?
         var settings: Settings?
 
         private static let titleKey = "workout.type.corrections.v1"
@@ -870,6 +871,7 @@ enum AppOwnedBackup {
             let selected = try Settings(defaults)
             settings = selected == Settings() ? nil : selected
             rewards = try bytes(Self.rewardKey)
+            seasonalMissions = try bytes(SeasonalMissionStore.storageKey)
             records = [:]
             for activity in WorkoutActivityType.allCases {
                 records[activity.rawValue] = try bytes(Self.recordKey(activity.rawValue))
@@ -1013,6 +1015,10 @@ enum AppOwnedBackup {
 
         func validate() throws {
             try settings?.validate()
+            if let seasonalMissions {
+                _ = try SeasonalMissionStore.decode(seasonalMissions)
+                try rejectDuplicateJSONMembers(in: seasonalMissions)
+            }
             if let rewards {
                 try JSONDecoder().decode(RewardValue.self, from: rewards).validate()
                 try rejectDuplicateJSONMembers(in: rewards)
@@ -1066,6 +1072,7 @@ enum AppOwnedBackup {
         }
 
         func contains(_ existing: Self) throws -> Bool {
+            _ = try SeasonalMissionStore.merge(archived: seasonalMissions, local: existing.seasonalMissions, allowLocalOnly: false)
             let selected = settings ?? Settings()
             _ = try resolvedRecords(existing.records, allowLocalOnly: false)
             _ = try resolvedRewards(existing.rewards, allowLocalOnly: false)
@@ -1075,6 +1082,7 @@ enum AppOwnedBackup {
 
         func merged(with local: Self) throws -> Self {
             var result = self
+            result.seasonalMissions = try SeasonalMissionStore.merge(archived: seasonalMissions, local: local.seasonalMissions, allowLocalOnly: true)
             let selected = try (settings ?? Settings()).merging(local.settings ?? Settings())
             result.settings = selected == Settings() ? nil : selected
             result.rewards = try resolvedRewards(local.rewards, allowLocalOnly: true)
@@ -1090,6 +1098,7 @@ enum AppOwnedBackup {
 
         func install(into defaults: UserDefaults) {
             settings?.install(into: defaults)
+            if let seasonalMissions { defaults.set(seasonalMissions, forKey: SeasonalMissionStore.storageKey) }
             if let rewards { defaults.set(rewards, forKey: Self.rewardKey) }
             if let titles { defaults.set(titles, forKey: Self.titleKey) }
             for (activity, data) in records { defaults.set(data, forKey: Self.recordKey(activity)) }
@@ -1164,7 +1173,9 @@ enum AppOwnedBackup {
         guard !context.hasChanges else { throw Failure.unsavedChanges }
         var rows = try snapshot(context)
         rows["HourlyScoreSnapshot"] = try HourlyStamp.archiveRows(rows["HourlyScoreSnapshot", default: []], writing: true)
-        let preferences = try PersonalRecordStore.withMutationLock { try Preferences(defaults) }
+        let preferences = try PersonalRecordStore.withMutationLock {
+            try SeasonalMissionStore.withMutationLock { try Preferences(defaults) }
+        }
         let archive = Archive(version: 1, tables: rows, preferences: preferences)
         let encoder = PropertyListEncoder()
         encoder.outputFormat = .binary
@@ -1309,18 +1320,20 @@ enum AppOwnedBackup {
         // Native HealthKit callbacks can update PR/reward defaults while rows are being staged.
         // Re-read under their lock just before commit. A new conflict aborts all provisional rows.
         try PersonalRecordStore.withMutationLock {
-            let currentPreferences = try Preferences(defaults)
-            let preferences: Preferences
-            switch mode {
-            case .emptyOrMatching:
-                guard try archive.preferences.contains(currentPreferences) else { throw Failure.destinationConflict }
-                preferences = archive.preferences
-            case .mergeAfterOwnershipVerification:
-                preferences = try archive.preferences.merged(with: currentPreferences)
+            try SeasonalMissionStore.withMutationLock {
+                let currentPreferences = try Preferences(defaults)
+                let preferences: Preferences
+                switch mode {
+                case .emptyOrMatching:
+                    guard try archive.preferences.contains(currentPreferences) else { throw Failure.destinationConflict }
+                    preferences = archive.preferences
+                case .mergeAfterOwnershipVerification:
+                    preferences = try archive.preferences.merged(with: currentPreferences)
+                }
+                if context.hasChanges { try context.save() }
+                // Retry repairs an interruption between database commit and defaults installation.
+                preferences.install(into: defaults)
             }
-            if context.hasChanges { try context.save() }
-            // Retry repairs an interruption between database commit and defaults installation.
-            preferences.install(into: defaults)
         }
         return RestoreResult(
             archiveRowCount: archive.tables.values.reduce(0) { $0 + $1.count },
