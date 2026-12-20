@@ -21,6 +21,12 @@ final class SeasonalMissionUITests: SeededUITestBaseCase {
 
     private func openHub(from entry: String) {
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(entry, maxSwipes: 25), entry)
+        let scroll = switch entry {
+        case "today-seasonal-missions": app.scrollViews["dashboard-root-scroll"].firstMatch
+        case "activity-seasonal-missions": app.scrollViews["activity-root-scroll"].firstMatch
+        default: app.scrollViews.firstMatch
+        }
+        XCTAssertTrue(app.revealFullyVisible(entry, in: scroll), "Expose entire entry card before tapping")
         addScreenshotAttachment(named: "seasonal-entry-\(entry)")
         tapVisible(entry, maxSwipes: 25)
         XCTAssertTrue(item("seasonal-mission-hub").waitForExistence(timeout: 10))

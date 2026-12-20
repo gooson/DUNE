@@ -36,6 +36,7 @@ struct SeasonalMissionEntryCard: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .contentShape(Rectangle())
         .accessibilityIdentifier("seasonal-mission-entry")
         .onChange(of: model.referenceDate, initial: true) { rebuild() }
         .onChange(of: model.awards.count) { rebuild() }
