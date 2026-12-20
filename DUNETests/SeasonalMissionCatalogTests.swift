@@ -190,5 +190,10 @@ struct SeasonalMissionCatalogTests {
         #expect(initial.surfaceVariant != next.surfaceVariant)
         #expect(initial.compositionVariant != next.compositionVariant)
         #expect(initial.seed != SeasonalMissionArtwork(eventID: "jp-sports", year: 2027).seed)
+        let annualArt = SeasonalMissionCatalog.shared.definitions.map { SeasonalMissionArtwork(eventID: $0.id, year: 2028) }
+        #expect(Set(annualArt.map(\.frameVariant)).count == 6)
+        #expect(Set(annualArt.map(\.paletteVariant)).count == 7)
+        #expect(Set(annualArt.map(\.surfaceVariant)).count == 4)
+        #expect(Set(annualArt.map(\.compositionVariant)).count == 5)
     }
 }

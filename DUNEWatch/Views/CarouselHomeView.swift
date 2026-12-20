@@ -215,19 +215,16 @@ struct CarouselHomeView: View {
         GeometryReader { geometry in
             ScrollView(.vertical) {
                 LazyVStack(spacing: 0) {
-                    ForEach(cards) { card in
-                        cardContent(for: card)
-                            // A minimum allows long names and larger text to grow beyond one page.
+                    if let first = cards.first {
+                        carouselPage(for: first, height: geometry.size.height)
+                    }
+                    if let snapshot = seasonalMissionSnapshot, let event = snapshot.event {
+                        seasonalMissionCard(snapshot: snapshot, event: event)
                             .frame(minHeight: geometry.size.height)
-                            .scrollTransition { content, phase in
-                                content
-                                    .scaleEffect(phase.isIdentity ? 1.0 : 0.95)
-                                    .opacity(phase.isIdentity ? 1.0 : 0.7)
-                            }
-                        if card.id == cards.first?.id, let snapshot = seasonalMissionSnapshot, let event = snapshot.event {
-                            seasonalMissionCard(snapshot: snapshot, event: event)
-                                .frame(minHeight: geometry.size.height)
-                        }
+                            .id("seasonal-" + event.id)
+                    }
+                    ForEach(cards.dropFirst()) { card in
+                        carouselPage(for: card, height: geometry.size.height)
                     }
                 }
                 .scrollTargetLayout()
@@ -238,6 +235,18 @@ struct CarouselHomeView: View {
                 isCarouselScrolling = newPhase.isScrolling
             }
         }
+    }
+
+    private func carouselPage(for card: CarouselCard, height: CGFloat) -> some View {
+        cardContent(for: card)
+            // A minimum allows long names and larger text to grow beyond one page.
+            .frame(minHeight: height)
+            .scrollTransition { content, phase in
+                content
+                    .scaleEffect(phase.isIdentity ? 1.0 : 0.95)
+                    .opacity(phase.isIdentity ? 1.0 : 0.7)
+            }
+            .id(card.id)
     }
 
     private var seasonalMissionSnapshot: WatchSeasonalMissionSnapshot? {

@@ -99,14 +99,21 @@ def fetch(url):
         return data.decode(response.headers.get_content_charset() or "utf-8", errors="replace")
 
 
-def recipe(event_id, year):
+def stable_hash(value):
     seed = 14_695_981_039_346_656_037
-    for item in f"dune-seasonal-v1:{event_id}:{year}".encode():
+    for item in value.encode():
         seed = ((seed ^ item) * 1_099_511_628_211) & ((1 << 64) - 1)
+    return seed
+
+
+def recipe(event_id, year):
+    seed = stable_hash(f"dune-seasonal-v1:{event_id}:{year}")
+    identity = stable_hash(f"dune-seasonal-event-v1:{event_id}")
     edition = year - 2027
-    return {"version": 1, "seed": str(seed), "frameVariant": edition % 6,
-            "paletteVariant": edition % 7, "surfaceVariant": edition % 4,
-            "compositionVariant": edition % 5}
+    return {"version": 1, "seed": str(seed), "frameVariant": (identity % 6 + edition) % 6,
+            "paletteVariant": ((identity >> 8) % 7 + edition) % 7,
+            "surfaceVariant": ((identity >> 16) % 4 + edition) % 4,
+            "compositionVariant": ((identity >> 24) % 5 + edition) % 5}
 
 
 def inventory(catalog, year):

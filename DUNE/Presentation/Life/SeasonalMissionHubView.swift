@@ -26,7 +26,7 @@ struct SeasonalMissionHubView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.xl) {
                 HStack {
-                    Text("Badge Collection").font(.largeTitle.bold())
+                    Text("Badge Collection").font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
                     Spacer(minLength: DS.Spacing.sm)
                     yearPicker
                 }
@@ -43,7 +43,7 @@ struct SeasonalMissionHubView: View {
         }
         .refreshable { await model.refreshLastEvidence() }
         .background { DetailWaveBackground() }
-        .navigationTitle("Badge Collection")
+        .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("seasonal-mission-hub")
         .onChange(of: selectedYear, initial: true) { rebuild() }
@@ -243,7 +243,10 @@ private struct SeasonalMissionCountryView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.xl) {
                 HStack {
-                    Text(SeasonalMissionRegionRow.name(for: regionCode)).font(.largeTitle.bold())
+                    Text(SeasonalMissionRegionRow.name(for: regionCode))
+                        .font(.largeTitle.bold())
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
                     Spacer()
                     Picker("Edition", selection: $selectedYear) {
                         ForEach(years, id: \.self) { Text($0.formatted(.number.grouping(.never))).tag($0) }
@@ -281,7 +284,7 @@ private struct SeasonalMissionCountryView: View {
         }
         .refreshable { await model.refreshLastEvidence() }
         .background { DetailWaveBackground() }
-        .navigationTitle(SeasonalMissionRegionRow.name(for: regionCode))
+        .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("seasonal-country-collection")
         .onChange(of: selectedYear, initial: true) { rebuild() }

@@ -35,7 +35,7 @@ January 1–31 and Songkran April 13–15. Other entries are one local calendar 
 2027 assets are 512px RGBA derivatives of the approved original design sources in
 `docs/design/layout-map/assets/seasonal-missions/`. Each asset is named exactly
 `SeasonalMission-<id>` without a folder namespace prefix. Later editions preserve the
-country/event motif but use versioned deterministic composition parameters in
+country/event motif and event-specific frame, palette, surface and composition offsets that advance each edition in
 `SeasonalMissionArtwork`. Never change an existing recipe version: add a new version
 and keep prior award versions renderable. Seeds do not use randomized Swift hashing.
 

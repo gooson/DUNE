@@ -106,6 +106,7 @@ struct SeasonalMissionWatchCard: View {
         }
         .padding(DS.Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("watch-seasonal-mission")
     }
 

@@ -5,12 +5,13 @@ final class WatchSeasonalMissionUITests: WatchUITestBaseCase {
     override var additionalLaunchArguments: [String] { ["--ui-watch-seasonal-mission"] }
 
     func testSeasonalMissionCardShowsProgressAndWorkoutAction() {
-        let card = app.descendants(matching: .any)["watch-seasonal-mission"].firstMatch
-        for _ in 0..<6 where !card.isHittable { app.swipeUp() }
-        XCTAssertTrue(card.waitForExistence(timeout: 5))
-        XCTAssertTrue(card.isHittable)
-        XCTAssertTrue(app.staticTexts["watch-seasonal-title"].firstMatch.waitForExistence(timeout: 5))
-        XCTAssertTrue(app.progressIndicators["watch-seasonal-progress"].firstMatch.exists)
+        let title = app.staticTexts["watch-seasonal-title"].firstMatch
+        let home = app.scrollViews["watch-home-root"].firstMatch
+        XCTAssertTrue(home.waitForExistence(timeout: 5))
+        for _ in 0..<3 where !title.isHittable { home.swipeUp(velocity: .slow) }
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        XCTAssertTrue(title.isHittable)
+        XCTAssertTrue(app.descendants(matching: .any)["watch-seasonal-progress"].firstMatch.exists)
         let start = app.buttons["watch-seasonal-start"].firstMatch
         let choose = app.buttons["watch-seasonal-choose"].firstMatch
         XCTAssertTrue(start.exists || choose.exists)

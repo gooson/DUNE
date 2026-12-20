@@ -162,4 +162,21 @@ struct SeasonalMissionModelTests {
         #expect(distanceModel.awards["fixture:2027"]?.value == 1_200)
     }
 
+    @Test("Watch snapshots render the issued annual artwork within the transport limit")
+    func annualWatchArtwork() throws {
+        let name = "SeasonalMissionModelTests.\(UUID())"
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        let store = SeasonalMissionStore(defaults: defaults)
+        let firstModel = SeasonalMissionModel(store: store, evidenceService: SeasonalEvidenceStub(),
+            tombstones: .init(defaults: defaults), calendar: calendar, now: date(2027))
+        let nextModel = SeasonalMissionModel(store: store, evidenceService: SeasonalEvidenceStub(),
+            tombstones: .init(defaults: defaults), calendar: calendar, now: date(2028))
+        let first = try #require(WatchSeasonalMissionSnapshot.make(from: firstModel).event?.artworkData)
+        let next = try #require(WatchSeasonalMissionSnapshot.make(from: nextModel).event?.artworkData)
+        #expect(first.count <= 48_000)
+        #expect(next.count <= 48_000)
+        #expect(first != next)
+    }
+
 }

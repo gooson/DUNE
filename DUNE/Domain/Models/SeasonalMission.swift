@@ -151,17 +151,22 @@ struct SeasonalMissionArtwork: Codable, Hashable, Sendable {
         // Unknown recipes explicitly fall back to the preserved v1 renderer.
         // New recipe versions must retain a distinct branch for all historical versions.
         version = Self.supportedVersions.contains(requestedVersion) ? requestedVersion : 1
+        seed = Self.stableHash("dune-seasonal-v1:\(eventID):\(year)")
+        // The event determines its own visual family, then each year advances every treatment.
+        let identity = Self.stableHash("dune-seasonal-event-v1:\(eventID)")
+        let edition = year >= 2027 ? year - 2027 : 0
+        frameVariant = (Int(identity % 6) + edition) % 6
+        paletteVariant = (Int((identity >> 8) % 7) + edition) % 7
+        surfaceVariant = (Int((identity >> 16) % 4) + edition) % 4
+        compositionVariant = (Int((identity >> 24) % 5) + edition) % 5
+    }
+
+    private static func stableHash(_ input: String) -> UInt64 {
         var value: UInt64 = 14_695_981_039_346_656_037
-        for byte in "dune-seasonal-v1:\(eventID):\(year)".utf8 {
+        for byte in input.utf8 {
             value = (value ^ UInt64(byte)) &* 1_099_511_628_211
         }
-        seed = value
-        // Explicit year progression guarantees adjacent editions differ in every treatment.
-        let edition = year >= 2027 ? year - 2027 : 0
-        frameVariant = edition % 6
-        paletteVariant = edition % 7
-        surfaceVariant = edition % 4
-        compositionVariant = edition % 5
+        return value
     }
 }
 

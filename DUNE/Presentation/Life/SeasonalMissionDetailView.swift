@@ -125,7 +125,7 @@ struct SeasonalMissionDetailView: View {
                 if let progress {
                     SeasonalMissionProgressValue(value: progress.value, target: progress.goal.target, metric: progress.goal.metric)
                     ProgressView(value: progress.ratio).tint(theme.accentColor)
-                } else {
+                } else if status != .ended {
                     Text("Records are not available yet.")
                         .font(.subheadline).foregroundStyle(.secondary)
                 }

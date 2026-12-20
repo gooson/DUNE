@@ -28,6 +28,10 @@ class AnnualSeasonalEditionTests(unittest.TestCase):
         self.assertEqual(a, MODULE["recipe"]("running-day", 2027))
         for field in ("seed", "frameVariant", "paletteVariant", "surfaceVariant", "compositionVariant"):
             self.assertNotEqual(a[field], b[field])
+        events = ["running-day", "kr-newyear", "jp-sports", "bicycle-day", "earth-day"]
+        recipes = [MODULE["recipe"](event, 2028) for event in events]
+        for field in ("frameVariant", "paletteVariant", "compositionVariant"):
+            self.assertGreater(len({recipe[field] for recipe in recipes}), 1)
 
 if __name__ == "__main__":
     unittest.main()
