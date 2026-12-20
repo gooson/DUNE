@@ -92,6 +92,7 @@ related_solutions:
 | H03 | 선호·인기 카드 | `CarouselHomeView` |
 | H04 | 전체 운동 카드 | `CarouselHomeView` |
 | H05 | 홈 빈 상태 | `CarouselHomeView` |
+| H06 | 기념일 미션 카드·진행·운동 시작 | `SeasonalMissionWatchCard` (`CarouselHomeView`) |
 | D01 | 운동 목록 | `QuickStartAllExercisesView` |
 | D02 | 검색 | `QuickStartAllExercisesView` |
 | D03 | 분류 필터 | `QuickStartAllExercisesView` |

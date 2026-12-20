@@ -94,3 +94,16 @@ Targeted Swift Testing selectors for SeasonalMission model/evaluator/store/provi
 ## Confidence
 
 Medium: approved prototype and prior HealthKit/persistence implementations reduce UI and data uncertainty; multi-platform UI, backup and health permission verification require execution.
+
+
+## Implementation and current verification
+
+- Production seed: 72 event definitions, 13 world and 59 country/region events spanning 42 region codes. The 2027 collection uses the approved 512px transparent assets. Annual event-specific offsets vary all frame, material, palette and composition treatments from year to year while preserving the original motif and awarded snapshots.
+- The monthly `Seasonal Mission Calendar` action checks current and next editions. Live 2028 candidate discovery found 71 dated entries including two provisional KASI dates; 69 recurring dates generate automatically in the bundled app. Korean New Year, Chuseok and World Sleep Day remain gated on confirmed catalog dates. The workflow creates artifacts for review and does not automatically publish provisional dates.
+- Catalog validator and Python maintenance tests: 72 assets/definitions verified, 9 tests passed. Native unit tests: 72 tests in 8 selected suites passed, including versioned artwork and real 2027/2028 Watch thumbnail rendering inside the 48 KB transport limit. The subsequent app change is only the entry card hit shape, exercised in actual iPhone and iPad tests.
+- Actual iOS UI: iPhone 4 unique cases plus 2 final hit-area rechecks, iPad 4, Duo folded 4 (2 successful initial cases and 2 corrected BackButton cases), Duo open 4. Both Duo active displays were read before/after. [68 actual captures and provenance](../design/phone-design-map/actual/seasonal-missions-2026-12-20/index.html).
+- Watch H06: first test bound the card identifier to a decorative image. After making the card independent, the second run showed its heading in recording but a full swipe overshot multiple pages. A bounded drag and reverse scan were committed. `codex-pipeline` refused further execution with `retry limit reached for this check ID`. This Watch UI gate remains unverified and merge is deferred pending authorization for an additional direct test. Physical WatchConnectivity and HealthKit are also unverified.
+
+### Release announcement candidate
+
+새 소식 공지 대상이다. 사용자는 Today, Activity, Life의 기간 한정 미션에서 세계/국가와 연도를 선택하고, 기간 중 인정되는 운동·마음챙김·수면 기록으로 해당 에디션의 배지를 자동으로 획득한다. [진입 및 획득 결과의 실제 화면](../design/phone-design-map/actual/seasonal-missions-2026-12-20/index.html)은 합성 기록을 사용했다. 대상 릴리스 버전과 남은 Watch UI 검증이 확정된 뒤 공개 공지 카탈로그에 등록한다.

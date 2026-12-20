@@ -51,7 +51,9 @@ def catalog(index):
         if not path.is_file():
             raise ValueError(f"inline presentation source missing: {relative}")
         body = path.read_text(encoding="utf-8", errors="ignore")
-        pattern = rf"(?m)^[ \t]*private[ \t]+var[ \t]+{re.escape(property_name)}[ \t]*:[ \t]*some[ \t]+View[ \t]*\{{"
+        name = re.escape(property_name)
+        pattern = (rf"(?m)^[ \t]*private[ \t]+(?:var[ \t]+{name}[ \t]*:[ \t]*"
+                   rf"|func[ \t]+{name}\([^\n]*\)[ \t]*->[ \t]*)some[ \t]+View[ \t]*\{{")
         matches = list(re.finditer(pattern, body))
         if len(matches) != 1 or f"struct {owner}: View" not in body:
             raise ValueError(f"inline presentation owner/property not unique: {relative}:{property_name}")
@@ -87,7 +89,7 @@ def audit_presentations(known):
                     found.update(re.findall(r"\b([A-Z][A-Za-z0-9_]*(?:View|Sheet))\s*\(", block))
     # Type-erasing wrappers do not introduce a screen of their own.
     # The health-query wrapper resolves to the existing app/HealthKit record detail screens.
-    system = {"AnyView", "ContentUnavailableView", "ProgressView", "ScrollView", "HealthQueryRecordDetailView"}
+    system = {"AnyView", "ContentUnavailableView", "ProgressView", "ScrollView", "HealthQueryRecordDetailView", "SeasonalMissionArtworkView"}
     missing = found - known - system
     if missing:
         raise ValueError("unmapped presentation targets: " + ", ".join(sorted(missing)))

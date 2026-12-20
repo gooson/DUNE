@@ -140,6 +140,10 @@ GROUPS = {
         "HabitComparisonResultView|습관 비교 결과|습관 비교 설정|push|두 그룹/관찰된 평균 차이/표본 부족",
         "HabitComparisonEvidenceView|비교한 날짜|습관 비교 결과|push|기상·측정일/실천일/측정값",
         "HabitComparisonPairView|비교에 사용한 기록|비교한 날짜|push|전날 습관/다음 날 측정/시각",
+        "SeasonalMissionHubView|세계 공통 배지 컬렉션|오늘·활동·라이프 미션|push|연도/세계·국가/획득 필터/배지",
+        "SeasonalMissionCountryView|국가별 배지 컬렉션|국가 검색 결과|push|관심 국가/연도/획득 필터",
+        "SeasonalMissionDetailView|기념일 미션 상세|배지 컬렉션|push|배지/기간/조건/진행 또는 획득 기록",
+        "SeasonalMissionAwardView|기념일 배지 공개|획득한 미션 상세|sheet|배지/에디션/날짜/기록/완료",
     ],
     "설정 · 기타": [
         "SettingsView|설정|오늘 도구막대|push|운동 기본값/테마/권한",
@@ -160,6 +164,16 @@ GROUPS = {
 
 # Explicit inline properties preserve existing numbering and source identity.
 NAMED_INLINE = [
+    ("L14", "라이프 · 습관", "섭취 추가·수정", "Life/LifeIntakeSection.swift",
+     "LifeIntakeSection", "formPage", "Life 빠른 기록·이력", "sheet", "양/시각/저장"),
+    ("L15", "라이프 · 습관", "섭취 이력", "Life/LifeIntakeSection.swift",
+     "LifeIntakeSection", "historyPage", "Life 빠른 기록", "sheet", "날짜별 목록/수정"),
+    ("L16", "라이프 · 습관", "물 목표와 카페인 상한", "Life/LifeIntakeSection.swift",
+     "LifeIntakeSection", "goalsPage", "Life 빠른 기록", "sheet", "목표/상한/저장"),
+    ("L17", "라이프 · 습관", "겹치는 섭취 비교", "Life/LifeIntakeSection.swift",
+     "LifeIntakeSection", "comparisonPage", "Life 빠른 기록·섭취 이력", "sheet", "섭취량/시각/출처"),
+    ("L19", "라이프 · 습관", "국가별 컬렉션 탐색", "Life/SeasonalMissionHubView.swift",
+     "SeasonalMissionHubView", "countryCollection", "세계 컬렉션 · 국가 탭", "state", "검색/대륙/관심 국가/진입"),
     ("A21", "활동 · 분석", "보상 진행 설명", "Activity/PersonalRecords/Components/RewardProgressSection.swift",
      "RewardProgressSection", "rewardInfoSheet", "개인 기록 · 보상 진행", "sheet", "레벨/배지/개인 기록/목표"),
     ("H22", "웰니스 · 수면 · 신체", "인바디 추이", "BodyComposition/InBodyReportDetailView.swift",
