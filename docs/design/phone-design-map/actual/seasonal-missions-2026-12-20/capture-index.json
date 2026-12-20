@@ -883,6 +883,32 @@
       "height": 2622,
       "sha256": "ade07d0af05fe5dafc5b79ef17d75fdc791d982489dc6955e0210b8cd6f214bc",
       "file": "images/iphone-seasonal-entry-life-seasonal-missions.png"
+    },
+    {
+      "device": "watch",
+      "screen_id": "H08",
+      "label": "Watch 운동 진입",
+      "test": "WatchSeasonalMissionUITests/testActiveSeasonalMissionIsFirstAndStartsWorkout()",
+      "xcresult": "Test-DUNEWatchUITests-2026.12.20_13-08-50-+0900.xcresult",
+      "source_revision": "d32cc054f",
+      "disposition": "Active mission first page and exercise route passed",
+      "width": 416,
+      "height": 496,
+      "sha256": "13f6db137708626714e6d877eaa9a9dee4e9342570f43cac59ccbfae58311d19",
+      "file": "images/watch-watch-seasonal-mission-workout-route.png"
+    },
+    {
+      "device": "watch",
+      "screen_id": "H08",
+      "label": "Watch 기념일 미션",
+      "test": "WatchSeasonalMissionUITests/testActiveSeasonalMissionIsFirstAndStartsWorkout()",
+      "xcresult": "Test-DUNEWatchUITests-2026.12.20_13-08-50-+0900.xcresult",
+      "source_revision": "d32cc054f",
+      "disposition": "Active mission first page and exercise route passed",
+      "width": 416,
+      "height": 496,
+      "sha256": "7d78e045a101aeef5649d74fad1583175b6ad8f3ce4661df789db0a415124c2d",
+      "file": "images/watch-watch-seasonal-mission-card.png"
     }
   ],
   "runs": [
@@ -1203,31 +1229,78 @@
         "topInsights": [],
         "totalTestCount": 2
       }
+    },
+    {
+      "device": "watch",
+      "xcresult": "Test-DUNEWatchUITests-2026.12.20_13-08-50-+0900.xcresult",
+      "revision": "d32cc054f",
+      "disposition": "Active mission first page and exercise route passed",
+      "summary": {
+        "devicesAndConfigurations": [
+          {
+            "device": {
+              "architecture": "arm64",
+              "deviceId": "4506459E-01CD-4A49-BB3F-89F22E75AF2F",
+              "deviceName": "Apple Watch Series 12 (46mm)-wt-DUNE-ios-604e5baa-3560-44e3-9d92-130770a7abfb-f3c805c7714c",
+              "modelName": "Apple Watch Series 12",
+              "osBuildNumber": "24S308",
+              "osVersion": "27.3",
+              "platform": "watchOS Simulator"
+            },
+            "expectedFailures": 0,
+            "failedTests": 0,
+            "passedTests": 1,
+            "skippedTests": 0,
+            "testPlanConfiguration": {
+              "configurationId": "1",
+              "configurationName": "Full Configuration"
+            }
+          }
+        ],
+        "environmentDescription": "DUNEWatchUITests-Full · Built with macOS 27.3",
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "finishTime": 1797739754.363,
+        "passedTests": 1,
+        "result": "Passed",
+        "runtimeWarnings": [],
+        "skippedTests": 0,
+        "startTime": 1797739730.513,
+        "statistics": [],
+        "testFailures": [],
+        "title": "Test - DUNEWatchUITests",
+        "topInsights": [],
+        "totalTestCount": 1
+      }
     }
   ],
   "verification": {
     "scenario": "DEBUG --ui-seasonal-missions, synthetic 1.2 km running on 2027-06-02; en_US app locale",
     "unit": {
-      "passed": 72,
-      "xcresult": "seasonal-unit-final.xcresult",
-      "source_revision": "148877696"
+      "passed": 76,
+      "xcresult": "seasonal-unit-resolve.xcresult",
+      "source_revision": "e648abf61"
     },
     "ui_unique_cases": {
       "iphone": 4,
       "ipad": 4,
       "duo-folded": 4,
-      "duo-open": 4
+      "duo-open": 4,
+      "watch": 1
     },
     "watch": {
-      "screen_id": "H06",
-      "status": "unverified",
-      "reason": "Two Watch UI runs overshot the active seasonal card during full swipes. Independent scroll target fixed; recording confirmed visible heading and gesture overshoot. Corrected bounded drag was committed, but pipeline rejected additional execution for same check ID. User confirmation pending."
+      "screen_id": "H08",
+      "status": "passed",
+      "source_revision": "d32cc054f",
+      "xcresult": "Test-DUNEWatchUITests-2026.12.20_13-08-50-+0900.xcresult",
+      "selector": "WatchSeasonalMissionUITests/testActiveSeasonalMissionIsFirstAndStartsWorkout",
+      "reason": "Active actionable mission is the first page; title, progress and visible workout action verified. Watch exercise library fixture used the Choose Workout fallback; paired-device HealthKit and artwork transfer remain unverified. Earlier swipe tests failed and the user authorized continued verification."
     },
     "duo_display_readback": {
       "folded": "LCD active before and after; LCD-1 inactive",
       "unfolded": "LCD-1 active before and after; LCD inactive",
       "numeric_angle": "Unavailable: devicectl device motion hinge-angle no longer accepts -d on installed runtime; reviewed hinge setter plus display readback used."
     },
-    "release": "Blocked at UI gate while Watch UI verification remains unresolved."
+    "release": "Local verification complete; remote PR and check status are observed separately."
   }
 }

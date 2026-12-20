@@ -65,3 +65,5 @@ The 69 recurring events and their distinct edition artwork generate automaticall
 on-device, including offline operation; date confirmation is required for the three
 externally announced or Korean lunar events. Issued artwork assets and recipe
 versions remain bundled, and awarded receipts retain their issued definitions.
+
+The current evidence contract supports mission windows of up to 38 calendar days plus seven late-receipt days. The 45-day local and HealthKit lookback covers the entire allowed window. Fixed and offset dates can cross a year boundary. Keep distinct sequential workouts even when their starts are less than two minutes apart. The Watch prioritizes a fresh, currently actionable workout mission over grace-period records and displays it as the first home card.
