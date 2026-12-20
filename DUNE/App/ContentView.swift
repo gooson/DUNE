@@ -11,6 +11,8 @@ enum NotificationPresentationDestination: Hashable {
     case notificationHub(itemID: String?, requestID: Int)
 }
 
+struct SeasonalMissionRoute: Hashable {}
+
 struct WidgetScoreRoute: Hashable {
     let week: Bool
 }
@@ -181,6 +183,7 @@ struct ContentView: View {
     @State private var wellnessScrollToTopSignal = 0
     @State private var lifeScrollToTopSignal = 0
     @State private var refreshSignal = 0
+    @State private var seasonalMissionModel = SeasonalMissionModel.shared
     @State private var foregroundTask: Task<Void, Never>?
     @State private var notificationOpenWorkoutID: String?
     @State private var isShowingLaunchPostureCapture = PostureCaptureService.shouldAutoOpenCaptureOnLaunch
@@ -461,6 +464,9 @@ struct ContentView: View {
                 .navigationDestination(for: NotificationPresentationDestination.self) { destination in
                     notificationDestinationView(for: destination)
                 }
+                .navigationDestination(for: SeasonalMissionRoute.self) { _ in
+                    SeasonalMissionHubView(model: seasonalMissionModel)
+                }
             }
         }
         .environment(\.wavePreset, .today)
@@ -487,6 +493,9 @@ struct ContentView: View {
             .modifier(SettingsTabDestination(section: .train, selection: $settingsSection) { settingsView })
             .navigationDestination(for: NotificationPresentationDestination.self) { destination in
                 notificationDestinationView(for: destination)
+            }
+            .navigationDestination(for: SeasonalMissionRoute.self) { _ in
+                SeasonalMissionHubView(model: seasonalMissionModel)
             }
         }
         .environment(\.wavePreset, .train)
@@ -533,6 +542,9 @@ struct ContentView: View {
             .modifier(SettingsTabDestination(section: .life, selection: $settingsSection) { settingsView })
             .navigationDestination(for: NotificationPresentationDestination.self) { destination in
                 notificationDestinationView(for: destination)
+            }
+            .navigationDestination(for: SeasonalMissionRoute.self) { _ in
+                SeasonalMissionHubView(model: seasonalMissionModel)
             }
             .navigationDestination(for: LifeRoute.self) { route in
                 switch route {
@@ -610,6 +622,15 @@ struct ContentView: View {
             }
         }
         .background { HabitReminderSyncView(canLoadHealthKitData: canLoadHealthKitData) }
+        .task(id: SeasonalMissionRefreshKey(
+            ready: launchExperienceReady,
+            healthReady: canLoadHealthKitData,
+            active: scenePhase == .active,
+            signal: refreshSignal
+        )) {
+            guard launchExperienceReady, scenePhase == .active else { return }
+            await refreshSeasonalMissions()
+        }
         // Foreground refresh: scenePhase .background → .active (Correction #16/#60)
         .onChange(of: scenePhase) { oldPhase, newPhase in
             if newPhase == .active {
@@ -728,6 +749,51 @@ struct ContentView: View {
                 selectedSection = newValue
             }
         )
+    }
+
+    /// Bound local history to the longest event window plus its late-sync allowance.
+    @MainActor
+    private func refreshSeasonalMissions() async {
+        #if DEBUG && targetEnvironment(simulator)
+        if ProcessInfo.processInfo.arguments.contains("--ui-seasonal-missions") {
+            let calendar = Calendar.current
+            if let date = calendar.date(from: DateComponents(year: 2027, month: 6, day: 2, hour: 12)),
+               let start = calendar.date(byAdding: .hour, value: -1, to: date) {
+                let record = ExerciseRecord(date: start, exerciseType: WorkoutActivityType.running.rawValue,
+                                            duration: 1_200, distance: 1.2)
+                await seasonalMissionModel.refresh(localRecords: [record], canLoadHealthKitData: false, now: date)
+                return
+            }
+        }
+        #endif
+        let now = Date()
+        let calendar = Calendar.current
+        guard let start = calendar.date(byAdding: .day, value: -45, to: calendar.startOfDay(for: now)) else { return }
+        let descriptor = FetchDescriptor<ExerciseRecord>(
+            predicate: #Predicate { $0.date >= start && $0.date <= now },
+            sortBy: [SortDescriptor(\.date)]
+        )
+        do {
+            let records = try modelContext.fetch(descriptor)
+            await seasonalMissionModel.refresh(localRecords: records, canLoadHealthKitData: canLoadHealthKitData, now: now)
+        } catch {
+            AppLogger.data.error("Could not load Seasonal Mission workouts")
+            // HealthKit can still supply eligible records. A local fetch failure is never
+            // treated as an award or a fabricated record.
+            await seasonalMissionModel.refresh(localRecords: [], canLoadHealthKitData: canLoadHealthKitData, now: now)
+        }
+        if !Task.isCancelled {
+            WatchSessionManager.shared.publishSeasonalMissionSnapshot(
+                WatchSeasonalMissionSnapshot.make(from: seasonalMissionModel)
+            )
+        }
+    }
+
+    private struct SeasonalMissionRefreshKey: Hashable {
+        let ready: Bool
+        let healthReady: Bool
+        let active: Bool
+        let signal: Int
     }
 
     @ViewBuilder

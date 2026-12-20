@@ -171,6 +171,8 @@ targets:
         group: Shared
       - path: ../Shared/CelebrationSnapshot.swift
         group: Shared
+      - path: ../Shared/SeasonalMissionWatchSnapshot.swift
+        group: Shared
       - path: ../Shared/AVRunningVoiceSpeaker.swift
         group: Shared
       - path: ../Shared/SiriNotificationDiagnostics.swift
@@ -282,6 +284,8 @@ targets:
       - path: ../Shared/WatchWorkoutSnapshot.swift
         group: Shared
       - path: ../Shared/CelebrationSnapshot.swift
+        group: Shared
+      - path: ../Shared/SeasonalMissionWatchSnapshot.swift
         group: Shared
       - path: Domain/Models/WorkoutStrengthArchive.swift
       - path: Domain/Models/HealthMetric.swift

@@ -224,6 +224,10 @@ struct CarouselHomeView: View {
                                     .scaleEffect(phase.isIdentity ? 1.0 : 0.95)
                                     .opacity(phase.isIdentity ? 1.0 : 0.7)
                             }
+                        if card.id == cards.first?.id, let snapshot = seasonalMissionSnapshot, let event = snapshot.event {
+                            seasonalMissionCard(snapshot: snapshot, event: event)
+                                .frame(minHeight: geometry.size.height)
+                        }
                     }
                 }
                 .scrollTargetLayout()
@@ -234,6 +238,38 @@ struct CarouselHomeView: View {
                 isCarouselScrolling = newPhase.isScrolling
             }
         }
+    }
+
+    private var seasonalMissionSnapshot: WatchSeasonalMissionSnapshot? {
+        #if DEBUG && targetEnvironment(simulator)
+        if ProcessInfo.processInfo.arguments.contains("--ui-watch-seasonal-mission") {
+            let now = Date()
+            return WatchSeasonalMissionSnapshot(generatedAt: now, event: .init(
+                id: "running-day:2027", title: "Global Running Day", requirement: "Run 1 km",
+                start: now.addingTimeInterval(-3_600), end: now.addingTimeInterval(3_600),
+                status: .active, currentValue: 600, targetValue: 1_000, unit: "m",
+                suggestedActivityRawValue: WorkoutActivityType.running.rawValue, canStartWorkout: true,
+                artworkData: nil
+            ))
+        }
+        #endif
+        return connectivity.seasonalMissionSnapshot
+    }
+
+    private func seasonalMissionCard(snapshot: WatchSeasonalMissionSnapshot,
+                                     event: WatchSeasonalMissionSnapshot.Event) -> some View {
+        let exercise = event.suggestedActivityRawValue.flatMap { raw in
+            connectivity.exerciseLibrary.first { info in
+                WorkoutActivityType.resolveCardioActivity(from: info.id, name: info.name,
+                                                          inputTypeRaw: info.inputType)?.rawValue == raw
+            }
+        }
+        let template = exercise.map(snapshotFromExercise)
+        let cardio = template.flatMap { WatchCardioStartConfiguration(entries: $0.entries, exercise: exercise) }
+        let start: (() -> Void)? = if let template, let cardio {
+            { startWorkout(template, cardID: "seasonal-" + event.id, cardio: cardio) }
+        } else { nil }
+        return SeasonalMissionWatchCard(snapshot: snapshot, event: event, start: start)
     }
 
     // MARK: - Card Content

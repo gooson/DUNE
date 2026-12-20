@@ -53,6 +53,7 @@ final class WatchSessionManager: NSObject {
     private var exerciseLibrarySyncGeneration = 0
     /// Pending bulk sync date when Watch was unreachable at request time.
     private var pendingBulkSyncSince: Date?
+    @ObservationIgnored private var cachedSeasonalMissionSnapshot: WatchSeasonalMissionSnapshot?
 
     private override init() {
         super.init()
@@ -496,6 +497,27 @@ final class WatchSessionManager: NSObject {
         return AppTheme.desertWarm.rawValue
     }
 
+    func publishSeasonalMissionSnapshot(_ snapshot: WatchSeasonalMissionSnapshot) {
+        guard snapshot.shouldReplace(cachedSeasonalMissionSnapshot) else { return }
+        cachedSeasonalMissionSnapshot = snapshot
+        flushSeasonalMissionSnapshot()
+    }
+
+    private func flushSeasonalMissionSnapshot() {
+        guard WCSession.isSupported(), let snapshot = cachedSeasonalMissionSnapshot else { return }
+        let session = WCSession.default
+        guard session.activationState == .activated, session.isWatchAppInstalled else { return }
+        do {
+            var context = session.applicationContext
+            let data = try JSONEncoder().encode(snapshot)
+            guard context[WatchSeasonalMissionSnapshot.contextKey] as? Data != data else { return }
+            context[WatchSeasonalMissionSnapshot.contextKey] = data
+            try session.updateApplicationContext(context)
+        } catch {
+            AppLogger.data.error("Could not publish Seasonal Mission snapshot")
+        }
+    }
+
     func publishIntakeSnapshot() {
         guard WCSession.isSupported(), let snapshot = IntakePhoneStore.shared.snapshot() else { return }
         let session = WCSession.default
@@ -596,6 +618,7 @@ extension WatchSessionManager: WCSessionDelegate {
             if activationState == .activated, session.isWatchAppInstalled {
                 loadCachedWatchContext()
                 publishIntakeSnapshot()
+                flushSeasonalMissionSnapshot()
                 do { transferWeeklyWorkoutPlan(try WeeklyWorkoutPlanStore.shared.encodedPlan()) }
                 catch { AppLogger.data.error("Could not encode workout plan: \(error.localizedDescription)") }
                 if let registeredModelContainer {
