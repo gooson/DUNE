@@ -19,6 +19,15 @@ final class SeasonalMissionUITests: SeededUITestBaseCase {
         target.tap()
     }
 
+    private func tapBack() {
+        let native = app.navigationBars.buttons.firstMatch
+        // Folded Duo exposes the same system Back button in its side toolbar.
+        let back = native.exists && native.isHittable ? native : app.buttons["BackButton"].firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 5))
+        XCTAssertTrue(back.isHittable)
+        back.tap()
+    }
+
     private func openHub(from entry: String) {
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(entry, maxSwipes: 25), entry)
         let scroll = switch entry {
@@ -84,11 +93,9 @@ final class SeasonalMissionUITests: SeededUITestBaseCase {
         XCTAssertTrue(item("seasonal-detail-status").exists)
         XCTAssertTrue(item("seasonal-mission-period").exists)
         addScreenshotAttachment(named: "seasonal-country-kr-badge-detail")
-        let back = app.navigationBars.buttons.firstMatch
-        XCTAssertTrue(back.waitForExistence(timeout: 5))
-        back.tap()
+        tapBack()
         XCTAssertTrue(item("seasonal-country-collection").waitForExistence(timeout: 5))
-        back.tap()
+        tapBack()
         XCTAssertTrue(item("seasonal-region-KR").waitForExistence(timeout: 5))
         tapVisible("seasonal-interest-filter")
         XCTAssertTrue(item("seasonal-region-KR").waitForExistence(timeout: 5))
@@ -108,7 +115,7 @@ final class SeasonalMissionUITests: SeededUITestBaseCase {
         XCTAssertTrue(item("seasonal-mission-detail").waitForExistence(timeout: 8))
         XCTAssertTrue(item("seasonal-detail-status").label.contains("Upcoming"))
         addScreenshotAttachment(named: "seasonal-running-day-2028-detail")
-        app.navigationBars.buttons.firstMatch.tap()
+        tapBack()
         XCTAssertTrue(item("seasonal-mission-hub").waitForExistence(timeout: 8))
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("seasonal-filter-earned", direction: .down))
         tapVisible("seasonal-filter-earned")
