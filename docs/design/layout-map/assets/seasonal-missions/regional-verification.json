@@ -1,0 +1,31 @@
+[
+  {
+    "check": "regional-test.js",
+    "width": 390,
+    "exitCode": 0,
+    "result": "Optional({\n    award = 1;\n    count = 59;\n    countries = 42;\n    details = 59;\n    errors =     (\n    );\n    noDuplicated2026Art = 1;\n    overflow = 0;\n    ready = 1;\n    world2026 = 1;\n    yearPreserved = 1;\n})\n"
+  },
+  {
+    "check": "regional-ui-inspect.js",
+    "width": 390,
+    "exitCode": 0,
+    "result": "Optional({\n    added = 1;\n    errors =     (\n    );\n    filters = 1;\n    horizontalOverflow = 0;\n    innerOverflows =     (\n    );\n    loaded = 59;\n    missing =     (\n    );\n    ready = 1;\n    removed = 1;\n    search = 1;\n})\n"
+  },
+  {
+    "check": "regional-test.js",
+    "width": 1440,
+    "exitCode": 0,
+    "result": "Optional({\n    award = 1;\n    count = 59;\n    countries = 42;\n    details = 59;\n    errors =     (\n    );\n    noDuplicated2026Art = 1;\n    overflow = 0;\n    ready = 1;\n    world2026 = 1;\n    yearPreserved = 1;\n})\n"
+  },
+  {
+    "check": "regional-ui-inspect.js",
+    "width": 834,
+    "exitCode": 0,
+    "result": "Optional({\n    added = 1;\n    errors =     (\n    );\n    filters = 1;\n    horizontalOverflow = 0;\n    innerOverflows =     (\n    );\n    loaded = 59;\n    missing =     (\n    );\n    ready = 1;\n    removed = 1;\n    search = 1;\n})\n"
+  },
+  {
+    "check": "mission-flow-capture",
+    "exitCode": 0,
+    "result": "Optional({\n    errors =     (\n    );\n})\nSnapshot: /Users/gooson/.codex-workspaces/worktrees/ios-604e5baa-3560-44e3-9d92-130770a7abfb/DUNE/docs/design/layout-map/assets/seasonal-missions/regional-mission-flow.png\n"
+  }
+]
