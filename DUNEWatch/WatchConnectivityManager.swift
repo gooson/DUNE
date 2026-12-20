@@ -126,6 +126,8 @@ final class WatchConnectivityManager: NSObject {
         )
     }
 
+    private(set) var seasonalMissionSnapshot: WatchSeasonalMissionSnapshot?
+
     private var lastReachability = false
     private var expectedExerciseLibraryDigest: String?
     private var appliedExerciseLibraryDigest: String?
@@ -491,6 +493,7 @@ final class WatchConnectivityManager: NSObject {
         let parsed = ParsedWatchContext(from: context)
         handleParsedContext(parsed)
         if let data = context[IntakeConnectivityKey.snapshot] as? Data { receiveIntakeSnapshot(data) }
+        if let data = context[WatchSeasonalMissionSnapshot.contextKey] as? Data { receiveSeasonalMissionSnapshot(data) }
     }
 
     func flushIntakeCommands(includeFailed: Bool = false) {
@@ -514,6 +517,13 @@ final class WatchConnectivityManager: NSObject {
             return
         }
         WCSession.default.sendMessage([IntakeConnectivityKey.refresh: true], replyHandler: nil, errorHandler: nil)
+    }
+
+    private func receiveSeasonalMissionSnapshot(_ data: Data) {
+        guard data.count <= 65_536,
+              let snapshot = try? JSONDecoder().decode(WatchSeasonalMissionSnapshot.self, from: data),
+              snapshot.shouldReplace(seasonalMissionSnapshot) else { return }
+        seasonalMissionSnapshot = snapshot
     }
 
     private func receiveIntakeSnapshot(_ data: Data) {
@@ -869,9 +879,11 @@ extension WatchConnectivityManager: WCSessionDelegate {
     nonisolated func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String: Any]) {
         let parsed = ParsedWatchContext(from: applicationContext)
         let intake = applicationContext[IntakeConnectivityKey.snapshot] as? Data
+        let seasonalMission = applicationContext[WatchSeasonalMissionSnapshot.contextKey] as? Data
         Task { @MainActor in
             handleParsedContext(parsed)
             if let intake { receiveIntakeSnapshot(intake) }
+            if let seasonalMission { receiveSeasonalMissionSnapshot(seasonalMission) }
         }
     }
 }

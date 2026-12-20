@@ -115,7 +115,7 @@ struct CarouselHomeView: View {
 
     var body: some View {
         Group {
-            if cards.isEmpty {
+            if cards.isEmpty && seasonalMissionSnapshot?.event == nil {
                 emptyState
                     .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeRoot)
             } else {
@@ -213,17 +213,21 @@ struct CarouselHomeView: View {
 
     private var carousel: some View {
         GeometryReader { geometry in
+            let snapshot = seasonalMissionSnapshot
+            let prioritizeMission = snapshot?.canStartWorkout() == true
             ScrollView(.vertical) {
                 LazyVStack(spacing: 0) {
-                    ForEach(cards) { card in
-                        cardContent(for: card)
-                            // A minimum allows long names and larger text to grow beyond one page.
-                            .frame(minHeight: geometry.size.height)
-                            .scrollTransition { content, phase in
-                                content
-                                    .scaleEffect(phase.isIdentity ? 1.0 : 0.95)
-                                    .opacity(phase.isIdentity ? 1.0 : 0.7)
-                            }
+                    if prioritizeMission, let snapshot, let event = snapshot.event {
+                        seasonalMissionPage(snapshot: snapshot, event: event, height: geometry.size.height)
+                    }
+                    if let first = cards.first {
+                        carouselPage(for: first, height: geometry.size.height)
+                    }
+                    if !prioritizeMission, let snapshot, let event = snapshot.event {
+                        seasonalMissionPage(snapshot: snapshot, event: event, height: geometry.size.height)
+                    }
+                    ForEach(cards.dropFirst()) { card in
+                        carouselPage(for: card, height: geometry.size.height)
                     }
                 }
                 .scrollTargetLayout()
@@ -234,6 +238,58 @@ struct CarouselHomeView: View {
                 isCarouselScrolling = newPhase.isScrolling
             }
         }
+    }
+
+    private func seasonalMissionPage(snapshot: WatchSeasonalMissionSnapshot,
+                                     event: WatchSeasonalMissionSnapshot.Event,
+                                     height: CGFloat) -> some View {
+        seasonalMissionCard(snapshot: snapshot, event: event)
+            .frame(minHeight: height)
+            .id("seasonal-" + event.id)
+    }
+
+    private func carouselPage(for card: CarouselCard, height: CGFloat) -> some View {
+        cardContent(for: card)
+            // A minimum allows long names and larger text to grow beyond one page.
+            .frame(minHeight: height)
+            .scrollTransition { content, phase in
+                content
+                    .scaleEffect(phase.isIdentity ? 1.0 : 0.95)
+                    .opacity(phase.isIdentity ? 1.0 : 0.7)
+            }
+            .id(card.id)
+    }
+
+    private var seasonalMissionSnapshot: WatchSeasonalMissionSnapshot? {
+        #if DEBUG && targetEnvironment(simulator)
+        if ProcessInfo.processInfo.arguments.contains("--ui-watch-seasonal-mission") {
+            let now = Date()
+            return WatchSeasonalMissionSnapshot(generatedAt: now, event: .init(
+                id: "running-day:2027", title: "Global Running Day", requirement: "Run 1 km",
+                start: now.addingTimeInterval(-3_600), end: now.addingTimeInterval(3_600),
+                status: .active, currentValue: 600, targetValue: 1_000, unit: "m",
+                suggestedActivityRawValue: WorkoutActivityType.running.rawValue, canStartWorkout: true,
+                artworkData: nil
+            ))
+        }
+        #endif
+        return connectivity.seasonalMissionSnapshot
+    }
+
+    private func seasonalMissionCard(snapshot: WatchSeasonalMissionSnapshot,
+                                     event: WatchSeasonalMissionSnapshot.Event) -> some View {
+        let exercise = event.suggestedActivityRawValue.flatMap { raw in
+            connectivity.exerciseLibrary.first { info in
+                WorkoutActivityType.resolveCardioActivity(from: info.id, name: info.name,
+                                                          inputTypeRaw: info.inputType)?.rawValue == raw
+            }
+        }
+        let template = exercise.map(snapshotFromExercise)
+        let cardio = template.flatMap { WatchCardioStartConfiguration(entries: $0.entries, exercise: exercise) }
+        let start: (() -> Void)? = if let template, let cardio {
+            { startWorkout(template, cardID: "seasonal-" + event.id, cardio: cardio) }
+        } else { nil }
+        return SeasonalMissionWatchCard(snapshot: snapshot, event: event, start: start)
     }
 
     // MARK: - Card Content

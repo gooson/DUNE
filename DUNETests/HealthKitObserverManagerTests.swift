@@ -15,13 +15,13 @@ struct HealthKitObserverManagerTests {
         store.state.withLock { $0.deliverySucceeds = false }
         let manager = HealthKitObserverManager(store: store, coordinator: ObserverRefreshStub())
         manager.startObserving()
-        #expect(store.state.withLock { $0.deliveryAttempts } == 9)
+        #expect(store.state.withLock { $0.deliveryAttempts } == 10)
 
         store.state.withLock { $0.deliverySucceeds = true }
         manager.startObserving()
-        #expect(store.state.withLock { $0.deliveryAttempts } == 18)
-        #expect(store.state.withLock { $0.successfulDeliveries } == 9)
-        #expect(store.state.withLock { $0.executed.count } == 9)
+        #expect(store.state.withLock { $0.deliveryAttempts } == 20)
+        #expect(store.state.withLock { $0.successfulDeliveries } == 10)
+        #expect(store.state.withLock { $0.executed.count } == 10)
         manager.stopObserving()
     }
 
@@ -33,20 +33,20 @@ struct HealthKitObserverManagerTests {
 
         manager.startObserving()
         let initialQueries = store.state.withLock { $0.executed }
-        #expect(initialQueries.count == 9)
+        #expect(initialQueries.count == 10)
         manager.startObserving()
-        #expect(store.state.withLock { $0.executed.count } == 9)
-        #expect(store.state.withLock { $0.frequencies.count } == 9)
+        #expect(store.state.withLock { $0.executed.count } == 10)
+        #expect(store.state.withLock { $0.frequencies.count } == 10)
 
         manager.stopObserving()
         #expect(store.state.withLock { $0.stopped.map(ObjectIdentifier.init) } == initialQueries.map(ObjectIdentifier.init))
         manager.stopObserving()
-        #expect(store.state.withLock { $0.stopped.count } == 9)
+        #expect(store.state.withLock { $0.stopped.count } == 10)
 
         manager.startObserving()
-        #expect(store.state.withLock { $0.executed.count } == 18)
+        #expect(store.state.withLock { $0.executed.count } == 20)
         manager.stopObserving()
-        #expect(store.state.withLock { $0.stopped.count } == 18)
+        #expect(store.state.withLock { $0.stopped.count } == 20)
     }
 
     @Test("Body composition and workouts request immediate delivery while steps remain hourly")
@@ -60,6 +60,7 @@ struct HealthKitObserverManagerTests {
             #expect(frequencies[HKQuantityType(identifier).identifier] == .immediate)
         }
         #expect(frequencies[HKQuantityType(.heartRate).identifier] == .immediate)
+        #expect(frequencies[HKCategoryType(.mindfulSession).identifier] == .immediate)
         #expect(frequencies[HKQuantityType(.stepCount).identifier] == .hourly)
         #expect(frequencies[HKSampleType.workoutType().identifier] == .immediate)
         manager.stopObserving()

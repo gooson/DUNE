@@ -7,7 +7,7 @@ status: draft
 
 # 폰 계열 전체 화면 인벤토리
 
-SwiftUI View와 인라인 프레젠테이션 **144개**를 화면 단위로 대조한다. A04·W17·W18은 현재 iOS 앱의 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
+SwiftUI View와 인라인 프레젠테이션 **149개**를 화면 단위로 대조한다. A04·W17·W18은 현재 iOS 앱의 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
 
 ## 시작 · 오늘 · 알림 (29)
 
@@ -151,7 +151,7 @@ SwiftUI View와 인라인 프레젠테이션 **144개**를 화면 단위로 대�
 | P07 | 자세 대칭 상세 | 자세 기록 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Posture/PostureSymmetryView.swift:4` |
 | P08 | 자세 전후 비교 | 자세 이력 | push | 상세 push · 한 열 | 적응형 두 pane | 접힘 후 pane 재배치 | `DUNE/Presentation/Posture/PostureComparisonView.swift:3` |
 
-## 라이프 · 습관 (17)
+## 라이프 · 습관 (22)
 
 | ID | 화면 | 진입 | 표시 방식 | 일반 iPhone | iPad | Duo | 코드 |
 |---|---|---|---|---|---|---|---|
@@ -172,6 +172,11 @@ SwiftUI View와 인라인 프레젠테이션 **144개**를 화면 단위로 대�
 | L15 | 섭취 이력 | Life 빠른 기록 | sheet | 날짜별 목록 | 중앙 시트 | 외부·내부 시트 | `DUNE/Presentation/Life/LifeIntakeSection.swift` |
 | L16 | 물 목표와 카페인 상한 | Life 빠른 기록 | sheet | 목표와 상한 폼 | 중앙 시트 | 외부·내부 시트 | `DUNE/Presentation/Life/LifeIntakeSection.swift` |
 | L17 | 겹치는 섭취 비교 | Life 빠른 기록·섭취 이력 | sheet | 섭취 시각·양·출처 | 중앙 시트 | 외부·내부 시트 | `DUNE/Presentation/Life/LifeIntakeSection.swift` |
+| L18 | 세계 공통 배지 컬렉션 | 오늘·활동·라이프 미션 | push | 연도·세계/국가·획득 필터·적응형 격자 | 넓은 배지 격자 | 외부·내부 선택 유지 | `DUNE/Presentation/Life/SeasonalMissionHubView.swift:3` |
+| L19 | 국가별 컬렉션 탐색 | L18 국가 탭 | state | 국가 검색·대륙·관심 국가 | 넓은 검색 결과 | 외부·내부 검색·선택 유지 | `DUNE/Presentation/Life/SeasonalMissionHubView.swift` |
+| L20 | 국가별 배지 컬렉션 | L19 국가 | push | 관심 국가·에디션·배지 격자 | 넓은 배지 격자 | 외부·내부 선택 유지 | `DUNE/Presentation/Life/SeasonalMissionHubView.swift` |
+| L21 | 기념일 미션 상세 | L18/L20 배지 | push | 배지·미션 기간·진행·획득 기록 | 중앙 상세 콘텐츠 | 외부·내부 스크롤 유지 | `DUNE/Presentation/Life/SeasonalMissionDetailView.swift:3` |
+| L22 | 기념일 배지 공개 | L21 획득 배지 | sheet | 배지·에디션·획득 기록 | 중앙 시트 | 외부·내부 시트 | `DUNE/Presentation/Life/SeasonalMissionDetailView.swift` |
 
 ## 설정 · 기타 (12)
 

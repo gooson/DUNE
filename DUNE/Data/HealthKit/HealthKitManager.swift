@@ -49,6 +49,7 @@ actor HealthKitManager: HealthKitManaging {
         HKQuantityType(.stepCount),
         HKQuantityType(.flightsClimbed),
         HKCategoryType(.sleepAnalysis),
+        HKCategoryType(.mindfulSession),
         HKQuantityType(.activeEnergyBurned),
         HKQuantityType(.distanceWalkingRunning),
         HKQuantityType(.distanceCycling),

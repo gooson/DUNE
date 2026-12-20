@@ -144,6 +144,7 @@ enum TestDataSeeder {
             "\(bundleID).healthTrend.enabled",
             "\(bundleID).healthTrend.showValues",
             "\(bundleID).workoutRewards.state",
+            SeasonalMissionStore.storageKey,
             "\(bundleID).today.pinnedMetricCategories",
             "\(bundleID).whatsNew.lastOpenedBuild"
         ]

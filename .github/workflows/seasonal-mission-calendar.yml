@@ -1,0 +1,44 @@
+name: Seasonal Mission Calendar
+
+on:
+  # Announcements may arrive after New Year; audit both current and next editions monthly.
+  schedule:
+    - cron: "17 3 1 * *"
+  workflow_dispatch:
+    inputs:
+      year:
+        description: Edition year (leave empty for current and next year)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  annual-edition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate catalog and edition rules
+        run: python3 -B -m unittest scripts.tests.test_validate_seasonal_missions scripts.tests.test_generate_seasonal_edition
+      - name: Generate next edition and published-date candidates
+        env:
+          REQUESTED_YEAR: ${{ inputs.year }}
+        run: |
+          current="$(date -u +%Y)"
+          if [ -n "$REQUESTED_YEAR" ]; then
+            years=("$REQUESTED_YEAR")
+          elif [ "$current" -lt 2027 ]; then
+            years=(2027)
+          else
+            years=("$current" "$((current + 1))")
+          fi
+          for year in "${years[@]}"; do
+            python3 scripts/validate-seasonal-missions.py --year "$year"
+            python3 scripts/generate-seasonal-edition.py --year "$year" --fetch-published-dates --output-dir "seasonal-edition/$year"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seasonal-mission-edition
+          path: seasonal-edition/

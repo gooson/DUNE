@@ -45,6 +45,23 @@
         }
       }
     },
+    "%@ / %@ %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ / %@ %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ / %@ %@"
+          }
+        }
+      }
+    },
     "%@ %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1823,6 +1840,23 @@
         }
       }
     },
+    "Badge Earned" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バッジ獲得"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "배지 획득"
+          }
+        }
+      }
+    },
     "Badminton" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2115,6 +2149,23 @@
         }
       }
     },
+    "Checking Records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録を確認中"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록 확인 중"
+          }
+        }
+      }
+    },
     "Choose a time in the last 30 days" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2128,6 +2179,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "최근 30일 안의 시각을 선택해 주세요"
+          }
+        }
+      }
+    },
+    "Choose Workout" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトを選択"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 선택"
           }
         }
       }
@@ -3379,6 +3447,23 @@
         }
       }
     },
+    "Ended" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "終了"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "종료"
+          }
+        }
+      }
+    },
     "Ending in %llds unless you continue." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3557,6 +3642,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "추정 층수"
+          }
+        }
+      }
+    },
+    "Event Missions" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記念日ミッション"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기념일 미션"
           }
         }
       }
@@ -4317,6 +4419,23 @@
         }
       }
     },
+    "In Progress" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "進行中"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "진행 중"
+          }
+        }
+      }
+    },
     "Incline" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4788,6 +4907,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "마지막 카페인: %@"
+          }
+        }
+      }
+    },
+    "Last synced %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最終同期 %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "마지막 동기화 %@"
           }
         }
       }
@@ -5907,6 +6043,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "DUNE 열기"
+          }
+        }
+      }
+    },
+    "Open DUNE on iPhone to update." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneでDUNEを開いて更新してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone에서 DUNE을 열어 업데이트하세요."
           }
         }
       }
@@ -8745,6 +8898,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iPhone에도 반영됨"
+          }
+        }
+      }
+    },
+    "Upcoming" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開催予定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "예정"
+          }
+        }
+      }
+    },
+    "Update Needed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更新が必要"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "업데이트 필요"
           }
         }
       }

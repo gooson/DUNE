@@ -1,0 +1,3035 @@
+[
+  {
+    "id": "new-year",
+    "regionCode": null,
+    "title": {
+      "en": "New Year",
+      "ko": "새해",
+      "ja": "新年"
+    },
+    "badgeTitle": {
+      "en": "First Light",
+      "ko": "첫 빛",
+      "ja": "最初の光"
+    },
+    "sourceURL": "https://www.apple.com/newsroom/2026/01/stay-active-in-the-new-year-with-apple-watch/",
+    "goals": [
+      {
+        "metric": "workoutDays",
+        "target": 7,
+        "activityTypes": [],
+        "minimumMinutesPerDay": 15
+      }
+    ],
+    "assetName": "SeasonalMission-new-year",
+    "missionText": {
+      "en": "Exercise for 15 minutes on 7 different days in January",
+      "ko": "1월 중 서로 다른 7일에 15분 운동",
+      "ja": "1月に別々の7日間、15分ずつ運動"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 1,
+      "day": 1,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 31,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "sleep-day",
+    "regionCode": null,
+    "title": {
+      "en": "World Sleep Day",
+      "ko": "세계 수면의 날",
+      "ja": "世界睡眠デー"
+    },
+    "badgeTitle": {
+      "en": "Moonlit Record",
+      "ko": "달의 기록",
+      "ja": "月の記録"
+    },
+    "sourceURL": "https://worldsleepday.org/",
+    "goals": [
+      {
+        "metric": "sleepDays",
+        "target": 2,
+        "activityTypes": [],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-sleep-day",
+    "missionText": {
+      "en": "Record sleep on 2 of the 3 event days",
+      "ko": "이벤트 3일 중 2일 수면 기록 남기기",
+      "ja": "イベントの3日間で2日分の睡眠を記録"
+    },
+    "recurrence": {
+      "kind": "announced",
+      "month": 3,
+      "day": 19,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": -1,
+      "durationDays": 3,
+      "confirmedDates": {
+        "2027": "2027-03-19"
+      },
+      "sourceNote": "2027 organizer confirmation: https://worldsleepday.org/press ; future years require a published date override before listing."
+    }
+  },
+  {
+    "id": "sport-peace",
+    "regionCode": null,
+    "title": {
+      "en": "International Day of Sport for Development and Peace",
+      "ko": "발전과 평화를 위한 스포츠의 날",
+      "ja": "開発と平和のためのスポーツの国際デー"
+    },
+    "badgeTitle": {
+      "en": "Shared Orbits",
+      "ko": "함께의 궤도",
+      "ja": "つながる軌道"
+    },
+    "sourceURL": "https://www.un.org/observances/sport-day",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-sport-peace",
+    "missionText": {
+      "en": "Do any workout for 20 minutes",
+      "ko": "선택 종목 운동 20분",
+      "ja": "好きな運動を20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 4,
+      "day": 6,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "earth-day",
+    "regionCode": null,
+    "title": {
+      "en": "Earth Day",
+      "ko": "지구의 날",
+      "ja": "アースデイ"
+    },
+    "badgeTitle": {
+      "en": "Blue Planet",
+      "ko": "푸른 행성",
+      "ja": "青い惑星"
+    },
+    "sourceURL": "https://www.un.org/en/observances/international-mother-earth-day",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 30,
+        "activityTypes": [
+          "walking",
+          "running",
+          "cycling",
+          "wheelchairWalkPace",
+          "wheelchairRunPace"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-earth-day",
+    "missionText": {
+      "en": "Walk, run, cycle, or do a wheelchair workout for 30 minutes",
+      "ko": "걷기·달리기·자전거·휠체어 운동 합계 30분",
+      "ja": "ウォーキング・ランニング・サイクリング・車椅子ワークアウトで合計30分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 4,
+      "day": 22,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "dance-day",
+    "regionCode": null,
+    "title": {
+      "en": "International Dance Day",
+      "ko": "세계 춤의 날",
+      "ja": "世界ダンスデー"
+    },
+    "badgeTitle": {
+      "en": "Ribbon in Motion",
+      "ko": "움직임의 리본",
+      "ja": "動きのリボン"
+    },
+    "sourceURL": "https://www.international-dance-day.org/",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "socialDance",
+          "cardioDance"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-dance-day",
+    "missionText": {
+      "en": "Dance for 20 minutes",
+      "ko": "댄스 운동 20분",
+      "ja": "ダンスを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 4,
+      "day": 29,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "running-day",
+    "regionCode": null,
+    "title": {
+      "en": "Global Running Day",
+      "ko": "세계 러닝의 날",
+      "ja": "グローバルランニングデー"
+    },
+    "badgeTitle": {
+      "en": "Starlit Track",
+      "ko": "별빛 트랙",
+      "ja": "星明かりのトラック"
+    },
+    "sourceURL": "https://www.globalrunningday.org/",
+    "goals": [
+      {
+        "metric": "workoutMeters",
+        "target": 1000,
+        "activityTypes": [
+          "running"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-running-day",
+    "missionText": {
+      "en": "Run 1 km; optional stretch goal: 5 km",
+      "ko": "러닝 1km, 선택 심화 목표 5km",
+      "ja": "ランニングを1km。追加目標は5km"
+    },
+    "recurrence": {
+      "kind": "weekday",
+      "month": 6,
+      "day": null,
+      "weekday": 4,
+      "ordinal": 1,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "bicycle-day",
+    "regionCode": null,
+    "title": {
+      "en": "World Bicycle Day",
+      "ko": "세계 자전거의 날",
+      "ja": "世界自転車デー"
+    },
+    "badgeTitle": {
+      "en": "Freedom on Two Wheels",
+      "ko": "두 바퀴의 자유",
+      "ja": "二輪の自由"
+    },
+    "sourceURL": "https://www.un.org/en/observances/world-bicycle-day",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "cycling"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-bicycle-day",
+    "missionText": {
+      "en": "Cycle for 20 minutes",
+      "ko": "자전거 운동 20분",
+      "ja": "サイクリングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 6,
+      "day": 3,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "yoga-day",
+    "regionCode": null,
+    "title": {
+      "en": "International Day of Yoga",
+      "ko": "세계 요가의 날",
+      "ja": "国際ヨガデー"
+    },
+    "badgeTitle": {
+      "en": "Flower of Balance",
+      "ko": "균형의 꽃",
+      "ja": "均衡の花"
+    },
+    "sourceURL": "https://www.un.org/en/observances/yoga-day",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 10,
+        "activityTypes": [
+          "yoga"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-yoga-day",
+    "missionText": {
+      "en": "Do yoga for 10 minutes",
+      "ko": "요가 운동 10분",
+      "ja": "ヨガを10分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 6,
+      "day": 21,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "parks-day",
+    "regionCode": null,
+    "title": {
+      "en": "National Parks",
+      "ko": "국립공원 기념 이벤트",
+      "ja": "国立公園記念イベント"
+    },
+    "badgeTitle": {
+      "en": "Canyon Trail",
+      "ko": "협곡의 길",
+      "ja": "峡谷の道"
+    },
+    "sourceURL": "https://www.macrumors.com/2026/08/18/national-parks-activity-challenge-2026/",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking",
+          "hiking",
+          "running",
+          "wheelchairWalkPace",
+          "wheelchairRunPace"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-parks-day",
+    "missionText": {
+      "en": "Walk, hike, run, or do a wheelchair workout for 20 minutes",
+      "ko": "걷기·하이킹·달리기·휠체어 운동 20분",
+      "ja": "ウォーキング・ハイキング・ランニング・車椅子ワークアウトで合計20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 8,
+      "day": 25,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": -4,
+      "durationDays": 5,
+      "confirmedDates": {},
+      "sourceNote": "DUNE annual August 21–25 window; independent of the Apple challenge date."
+    }
+  },
+  {
+    "id": "heart-day",
+    "regionCode": null,
+    "title": {
+      "en": "World Heart Day",
+      "ko": "세계 심장의 날",
+      "ja": "世界心臓デー"
+    },
+    "badgeTitle": {
+      "en": "Living Pulse",
+      "ko": "살아 있는 박동",
+      "ja": "生きる鼓動"
+    },
+    "sourceURL": "https://worldheart.org/world-heart-day/",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking",
+          "running",
+          "cycling",
+          "swimming",
+          "rowing",
+          "elliptical",
+          "stairClimbing",
+          "wheelchairWalkPace",
+          "wheelchairRunPace"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-heart-day",
+    "missionText": {
+      "en": "Do a cardio workout for 20 minutes",
+      "ko": "선택한 걷기·자전거 등 선택 유산소 운동 20분",
+      "ja": "有酸素運動を20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 9,
+      "day": 29,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "walking-day",
+    "regionCode": null,
+    "title": {
+      "en": "TAFISA World Walking Day",
+      "ko": "세계 걷기의 날",
+      "ja": "世界ウォーキングデー"
+    },
+    "badgeTitle": {
+      "en": "One Step, New Scenery",
+      "ko": "한 걸음의 풍경",
+      "ja": "一歩の風景"
+    },
+    "sourceURL": "https://www.worldwalkingday.org/about",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking",
+          "wheelchairWalkPace",
+          "wheelchairRunPace"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-walking-day",
+    "missionText": {
+      "en": "Walk or do a wheelchair workout for 20 minutes",
+      "ko": "걷기 또는 휠체어 운동 20분",
+      "ja": "ウォーキングまたは車椅子ワークアウトを20分"
+    },
+    "recurrence": {
+      "kind": "weekday",
+      "month": 10,
+      "day": null,
+      "weekday": 1,
+      "ordinal": 1,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "mental-health-day",
+    "regionCode": null,
+    "title": {
+      "en": "World Mental Health Day",
+      "ko": "세계 정신건강의 날",
+      "ja": "世界メンタルヘルスデー"
+    },
+    "badgeTitle": {
+      "en": "Still Lake",
+      "ko": "고요한 호수",
+      "ja": "静かな湖"
+    },
+    "sourceURL": "https://www.who.int/campaigns/world-mental-health-day",
+    "goals": [
+      {
+        "metric": "mindfulMinutes",
+        "target": 5,
+        "activityTypes": [],
+        "minimumMinutesPerDay": null
+      },
+      {
+        "metric": "workoutMinutes",
+        "target": 15,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-mental-health-day",
+    "missionText": {
+      "en": "Practice mindfulness for 5 minutes or walk for 15 minutes",
+      "ko": "명상·호흡 5분 또는 산책 15분",
+      "ja": "マインドフルネスを5分、またはウォーキングを15分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 10,
+      "day": 10,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "meditation-day",
+    "regionCode": null,
+    "title": {
+      "en": "World Meditation Day",
+      "ko": "세계 명상의 날",
+      "ja": "世界瞑想デー"
+    },
+    "badgeTitle": {
+      "en": "Moon over Sand",
+      "ko": "모래 위의 달",
+      "ja": "砂上の月"
+    },
+    "sourceURL": "https://www.un.org/en/observances/meditation-day",
+    "goals": [
+      {
+        "metric": "mindfulMinutes",
+        "target": 5,
+        "activityTypes": [],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-meditation-day",
+    "missionText": {
+      "en": "Practice mindfulness for 5 minutes",
+      "ko": "명상·호흡 5분",
+      "ja": "マインドフルネスを5分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 12,
+      "day": 21,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "ae-national",
+    "regionCode": "AE",
+    "title": {
+      "en": "Union Day",
+      "ko": "연방 수립 기념일",
+      "ja": "連邦結成記念日"
+    },
+    "badgeTitle": {
+      "en": "Desert Voyage",
+      "ko": "사막의 항해",
+      "ja": "砂漠の航海"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-ae-national",
+    "missionText": {
+      "en": "Walk for 20 minutes",
+      "ko": "걷기 20분",
+      "ja": "ウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 12,
+      "day": 2,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "ar-national",
+    "regionCode": "AR",
+    "title": {
+      "en": "May Revolution Day",
+      "ko": "5월 혁명 기념일",
+      "ja": "五月革命記念日"
+    },
+    "badgeTitle": {
+      "en": "Morning on the Pampas",
+      "ko": "팜파스의 아침",
+      "ja": "パンパの朝"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-ar-national",
+    "missionText": {
+      "en": "Walk for 20 minutes",
+      "ko": "걷기 20분",
+      "ja": "ウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 5,
+      "day": 25,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "at-national",
+    "regionCode": "AT",
+    "title": {
+      "en": "National Day",
+      "ko": "국경일",
+      "ja": "建国記念日"
+    },
+    "badgeTitle": {
+      "en": "Alpine Melody",
+      "ko": "알프스의 선율",
+      "ja": "アルプスの旋律"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-at-national",
+    "missionText": {
+      "en": "Walk for 20 minutes",
+      "ko": "걷기 20분",
+      "ja": "ウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 10,
+      "day": 26,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "au-national",
+    "regionCode": "AU",
+    "title": {
+      "en": "Australia Day",
+      "ko": "오스트레일리아 데이",
+      "ja": "オーストラリア・デー"
+    },
+    "badgeTitle": {
+      "en": "Golden Wattle",
+      "ko": "황금 와틀",
+      "ja": "黄金のワトル"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-au-national",
+    "missionText": {
+      "en": "Optional 20-minute walk",
+      "ko": "선택 걷기 20분",
+      "ja": "任意の20分ウォーキング"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 1,
+      "day": 26,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "br-national",
+    "regionCode": "BR",
+    "title": {
+      "en": "Independence Day",
+      "ko": "독립기념일",
+      "ja": "独立記念日"
+    },
+    "badgeTitle": {
+      "en": "Tropical Breath",
+      "ko": "열대의 숨",
+      "ja": "熱帯の息吹"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-br-national",
+    "missionText": {
+      "en": "Walk for 20 minutes",
+      "ko": "걷기 20분",
+      "ja": "ウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 9,
+      "day": 7,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "ca-national",
+    "regionCode": "CA",
+    "title": {
+      "en": "Canada Day",
+      "ko": "캐나다 데이",
+      "ja": "カナダ・デー"
+    },
+    "badgeTitle": {
+      "en": "Maple on the Lake",
+      "ko": "호수의 단풍",
+      "ja": "湖のカエデ"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-ca-national",
+    "missionText": {
+      "en": "Walk for 20 minutes",
+      "ko": "걷기 20분",
+      "ja": "ウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 7,
+      "day": 1,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "ch-national",
+    "regionCode": "CH",
+    "title": {
+      "en": "Foundation Day",
+      "ko": "건국기념일",
+      "ja": "建国記念日"
+    },
+    "badgeTitle": {
+      "en": "Mountain Starflower",
+      "ko": "산의 별꽃",
+      "ja": "山の星花"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking",
+          "hiking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-ch-national",
+    "missionText": {
+      "en": "Hike or walk for 20 minutes",
+      "ko": "하이킹 또는 걷기 20분",
+      "ja": "ハイキングまたはウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 8,
+      "day": 1,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "cl-national",
+    "regionCode": "CL",
+    "title": {
+      "en": "Independence Celebrations",
+      "ko": "독립기념 행사",
+      "ja": "独立記念祭"
+    },
+    "badgeTitle": {
+      "en": "Star of the Andes",
+      "ko": "안데스의 별",
+      "ja": "アンデスの星"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking",
+          "hiking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-cl-national",
+    "missionText": {
+      "en": "Hike or walk for 20 minutes",
+      "ko": "하이킹 또는 걷기 20분",
+      "ja": "ハイキングまたはウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 9,
+      "day": 18,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "cn-fitness",
+    "regionCode": "CN",
+    "title": {
+      "en": "National Fitness Day",
+      "ko": "국민체육의 날",
+      "ja": "全民健身日"
+    },
+    "badgeTitle": {
+      "en": "Jade in Motion",
+      "ko": "비취의 기운",
+      "ja": "翡翠の気"
+    },
+    "sourceURL": "https://9to5mac.com/2026/08/04/apple-watch-national-fitness-day-challenge-returns-this-weekend/",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-cn-fitness",
+    "missionText": {
+      "en": "Do any workout for 20 minutes",
+      "ko": "선택 운동 20분",
+      "ja": "好きな運動を20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 8,
+      "day": 8,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "cn-national",
+    "regionCode": "CN",
+    "title": {
+      "en": "China National Day",
+      "ko": "국경절",
+      "ja": "国慶節"
+    },
+    "badgeTitle": {
+      "en": "Light over Mountains",
+      "ko": "산하의 빛",
+      "ja": "山河の光"
+    },
+    "sourceURL": "https://english.www.gov.cn/archive/china_abc/2014/08/27/content_281474983873427.htm",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-cn-national",
+    "missionText": {
+      "en": "Take a 20-minute walk",
+      "ko": "산책 20분",
+      "ja": "20分の散歩"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 10,
+      "day": 1,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "co-national",
+    "regionCode": "CO",
+    "title": {
+      "en": "Independence Day",
+      "ko": "독립기념일",
+      "ja": "独立記念日"
+    },
+    "badgeTitle": {
+      "en": "Golden Orchid",
+      "ko": "황금 난초",
+      "ja": "黄金の蘭"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-co-national",
+    "missionText": {
+      "en": "Do any workout for 20 minutes",
+      "ko": "선택 운동 20분",
+      "ja": "好きな運動を20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 7,
+      "day": 20,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "de-national",
+    "regionCode": "DE",
+    "title": {
+      "en": "German Unity Day",
+      "ko": "독일 통일의 날",
+      "ja": "ドイツ統一の日"
+    },
+    "badgeTitle": {
+      "en": "Connected Woods",
+      "ko": "이어지는 숲",
+      "ja": "つながる森"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-de-national",
+    "missionText": {
+      "en": "Walk for 20 minutes",
+      "ko": "걷기 20분",
+      "ja": "ウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 10,
+      "day": 3,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "eg-national",
+    "regionCode": "EG",
+    "title": {
+      "en": "Revolution Day",
+      "ko": "혁명기념일",
+      "ja": "革命記念日"
+    },
+    "badgeTitle": {
+      "en": "Nile at Night",
+      "ko": "나일의 밤",
+      "ja": "ナイルの夜"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-eg-national",
+    "missionText": {
+      "en": "Walk for 20 minutes",
+      "ko": "걷기 20분",
+      "ja": "ウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 7,
+      "day": 23,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "es-national",
+    "regionCode": "ES",
+    "title": {
+      "en": "Spain National Day",
+      "ko": "스페인 국경일",
+      "ja": "スペインの建国記念日"
+    },
+    "badgeTitle": {
+      "en": "Iberian Sunlight",
+      "ko": "이베리아의 햇살",
+      "ja": "イベリアの日差し"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-es-national",
+    "missionText": {
+      "en": "Do any workout for 20 minutes",
+      "ko": "선택 운동 20분",
+      "ja": "好きな運動を20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 10,
+      "day": 12,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "fi-national",
+    "regionCode": "FI",
+    "title": {
+      "en": "Independence Day",
+      "ko": "독립기념일",
+      "ja": "独立記念日"
+    },
+    "badgeTitle": {
+      "en": "Aurora Lake",
+      "ko": "오로라의 호수",
+      "ja": "オーロラの湖"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-fi-national",
+    "missionText": {
+      "en": "Do any workout for 20 minutes",
+      "ko": "선택 운동 20분",
+      "ja": "好きな運動を20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 12,
+      "day": 6,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "fr-national",
+    "regionCode": "FR",
+    "title": {
+      "en": "National Day",
+      "ko": "국경일",
+      "ja": "建国記念日"
+    },
+    "badgeTitle": {
+      "en": "Light of Paris",
+      "ko": "파리의 빛",
+      "ja": "パリの光"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-fr-national",
+    "missionText": {
+      "en": "Do any workout for 20 minutes",
+      "ko": "선택 운동 20분",
+      "ja": "好きな運動を20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 7,
+      "day": 14,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "uk-scotland",
+    "regionCode": "GB-SCT",
+    "title": {
+      "en": "St Andrew's Day",
+      "ko": "성 앤드루의 날",
+      "ja": "聖アンドリューの日"
+    },
+    "badgeTitle": {
+      "en": "Highland Thistle",
+      "ko": "고지대의 엉겅퀴",
+      "ja": "高地のアザミ"
+    },
+    "sourceURL": "https://www.gov.uk/bank-holidays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-uk-scotland",
+    "missionText": {
+      "en": "Walk for 20 minutes",
+      "ko": "걷기 20분",
+      "ja": "ウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 11,
+      "day": 30,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "gr-national",
+    "regionCode": "GR",
+    "title": {
+      "en": "Independence Day",
+      "ko": "독립기념일",
+      "ja": "独立記念日"
+    },
+    "badgeTitle": {
+      "en": "Aegean Olive",
+      "ko": "에게해의 올리브",
+      "ja": "エーゲ海のオリーブ"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-gr-national",
+    "missionText": {
+      "en": "Walk for 20 minutes",
+      "ko": "걷기 20분",
+      "ja": "ウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 3,
+      "day": 25,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "id-national",
+    "regionCode": "ID",
+    "title": {
+      "en": "Independence Day",
+      "ko": "독립기념일",
+      "ja": "独立記念日"
+    },
+    "badgeTitle": {
+      "en": "Volcanic Dawn",
+      "ko": "화산의 새벽",
+      "ja": "火山の夜明け"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-id-national",
+    "missionText": {
+      "en": "Walk for 20 minutes",
+      "ko": "걷기 20분",
+      "ja": "ウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 8,
+      "day": 17,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "ie-national",
+    "regionCode": "IE",
+    "title": {
+      "en": "St Patrick's Day",
+      "ko": "성 패트릭의 날",
+      "ja": "聖パトリックの日"
+    },
+    "badgeTitle": {
+      "en": "Emerald Hills",
+      "ko": "에메랄드 언덕",
+      "ja": "エメラルドの丘"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-ie-national",
+    "missionText": {
+      "en": "Walk for 20 minutes",
+      "ko": "걷기 20분",
+      "ja": "ウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 3,
+      "day": 17,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "in-republic",
+    "regionCode": "IN",
+    "title": {
+      "en": "Republic Day",
+      "ko": "공화국의 날",
+      "ja": "共和国記念日"
+    },
+    "badgeTitle": {
+      "en": "Blue Wheel",
+      "ko": "푸른 바퀴",
+      "ja": "青い輪"
+    },
+    "sourceURL": "https://www.india.gov.in/explore-india/facts-of-india/republic-day",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-in-republic",
+    "missionText": {
+      "en": "Do any workout for 20 minutes",
+      "ko": "선택 운동 20분",
+      "ja": "好きな運動を20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 1,
+      "day": 26,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "in-independence",
+    "regionCode": "IN",
+    "title": {
+      "en": "Independence Day",
+      "ko": "독립기념일",
+      "ja": "独立記念日"
+    },
+    "badgeTitle": {
+      "en": "Kite of Freedom",
+      "ko": "자유의 연",
+      "ja": "自由の凧"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-in-independence",
+    "missionText": {
+      "en": "Walk for 20 minutes",
+      "ko": "걷기 20분",
+      "ja": "ウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 8,
+      "day": 15,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "it-national",
+    "regionCode": "IT",
+    "title": {
+      "en": "Republic Day",
+      "ko": "공화국의 날",
+      "ja": "共和国記念日"
+    },
+    "badgeTitle": {
+      "en": "Mediterranean Pillars",
+      "ko": "지중해의 기둥",
+      "ja": "地中海の柱"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-it-national",
+    "missionText": {
+      "en": "Walk for 20 minutes",
+      "ko": "걷기 20분",
+      "ja": "ウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 6,
+      "day": 2,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "jp-foundation",
+    "regionCode": "JP",
+    "title": {
+      "en": "National Foundation Day",
+      "ko": "건국기념의 날",
+      "ja": "建国記念の日"
+    },
+    "badgeTitle": {
+      "en": "Gate of Dawn",
+      "ko": "새벽의 문",
+      "ja": "夜明けの門"
+    },
+    "sourceURL": "https://www.gotokyo.org/en/story/guide/public-holidays/index.html",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-jp-foundation",
+    "missionText": {
+      "en": "Walk for 20 minutes",
+      "ko": "걷기 20분",
+      "ja": "ウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 2,
+      "day": 11,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "jp-greenery",
+    "regionCode": "JP",
+    "title": {
+      "en": "Greenery Day",
+      "ko": "녹색의 날",
+      "ja": "みどりの日"
+    },
+    "badgeTitle": {
+      "en": "Green Fan",
+      "ko": "초록의 부채",
+      "ja": "緑の扇"
+    },
+    "sourceURL": "https://www.gotokyo.org/en/story/guide/public-holidays/index.html",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-jp-greenery",
+    "missionText": {
+      "en": "Walk in a park for 20 minutes",
+      "ko": "공원 산책 20분",
+      "ja": "公園を20分ウォーキング"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 5,
+      "day": 4,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "jp-marine",
+    "regionCode": "JP",
+    "title": {
+      "en": "Marine Day",
+      "ko": "바다의 날",
+      "ja": "海の日"
+    },
+    "badgeTitle": {
+      "en": "Blue Waves",
+      "ko": "푸른 물결",
+      "ja": "青い波"
+    },
+    "sourceURL": "https://www.gotokyo.org/en/story/guide/public-holidays/index.html",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 15,
+        "activityTypes": [
+          "swimming"
+        ],
+        "minimumMinutesPerDay": null
+      },
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-jp-marine",
+    "missionText": {
+      "en": "Swim for 15 minutes or walk for 20 minutes",
+      "ko": "수영 15분 또는 걷기 20분",
+      "ja": "水泳を15分、またはウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "weekday",
+      "month": 7,
+      "day": null,
+      "weekday": 2,
+      "ordinal": 3,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Japanese Cabinet Office recurring weekday rule: https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html"
+    }
+  },
+  {
+    "id": "jp-mountain",
+    "regionCode": "JP",
+    "title": {
+      "en": "Mountain Day",
+      "ko": "산의 날",
+      "ja": "山の日"
+    },
+    "badgeTitle": {
+      "en": "Mountain Stillness",
+      "ko": "산의 정적",
+      "ja": "山の静けさ"
+    },
+    "sourceURL": "https://www.gotokyo.org/en/story/guide/public-holidays/index.html",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking",
+          "hiking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-jp-mountain",
+    "missionText": {
+      "en": "Hike or walk for 20 minutes",
+      "ko": "하이킹 또는 걷기 20분",
+      "ja": "ハイキングまたはウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 8,
+      "day": 11,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "jp-sports",
+    "regionCode": "JP",
+    "title": {
+      "en": "Sports Day",
+      "ko": "스포츠의 날",
+      "ja": "スポーツの日"
+    },
+    "badgeTitle": {
+      "en": "Run toward the Sun",
+      "ko": "태양을 향한 질주",
+      "ja": "太陽への疾走"
+    },
+    "sourceURL": "https://www.gotokyo.org/en/story/guide/public-holidays/index.html",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-jp-sports",
+    "missionText": {
+      "en": "Do any workout for 20 minutes",
+      "ko": "선택 운동 20분",
+      "ja": "好きな運動を20分"
+    },
+    "recurrence": {
+      "kind": "weekday",
+      "month": 10,
+      "day": null,
+      "weekday": 2,
+      "ordinal": 2,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Japanese Cabinet Office recurring weekday rule: https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html"
+    }
+  },
+  {
+    "id": "ke-national",
+    "regionCode": "KE",
+    "title": {
+      "en": "Jamhuri Day",
+      "ko": "공화국 독립 기념일",
+      "ja": "ジャムフリ・デー"
+    },
+    "badgeTitle": {
+      "en": "Savanna Dawn",
+      "ko": "사바나의 새벽",
+      "ja": "サバンナの夜明け"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMeters",
+        "target": 1000,
+        "activityTypes": [
+          "walking",
+          "running"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-ke-national",
+    "missionText": {
+      "en": "Walk or run 1 km",
+      "ko": "걷기 또는 러닝 1km",
+      "ja": "ウォーキングまたはランニングを1km"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 12,
+      "day": 12,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "kr-newyear",
+    "regionCode": "KR",
+    "title": {
+      "en": "Seollal",
+      "ko": "설날",
+      "ja": "ソルラル"
+    },
+    "badgeTitle": {
+      "en": "First Moon Wishes",
+      "ko": "첫달의 소원",
+      "ja": "初月の願い"
+    },
+    "sourceURL": "https://astro.kasi.re.kr/kor/life/post/calendarData?year=2027",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-kr-newyear",
+    "missionText": {
+      "en": "Walk for 20 minutes during the holiday",
+      "ko": "연휴 중 20분 걷기",
+      "ja": "連休中に20分ウォーキング"
+    },
+    "recurrence": {
+      "kind": "lunar",
+      "month": 1,
+      "day": 1,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": -1,
+      "durationDays": 3,
+      "confirmedDates": {
+        "2027": "2027-02-07"
+      },
+      "sourceNote": "Korean lunar annual verification: https://astro.kasi.re.kr/kor/life/post/calendarData?year=2027 . Seollal anchor 2027-02-07; approved CSV 2027-02-06 is the holiday window start. Chuseok anchor 2027-09-15. Korean lunar dates require KASI-confirmed annual overrides; unconfirmed years remain unpublished because Foundation Chinese lunar dates can differ even at Seoul timezone. Substitute holidays do not extend this DUNE three-day event."
+    }
+  },
+  {
+    "id": "kr-march",
+    "regionCode": "KR",
+    "title": {
+      "en": "March First Movement Day",
+      "ko": "삼일절",
+      "ja": "三・一節"
+    },
+    "badgeTitle": {
+      "en": "Self-Determination",
+      "ko": "자주독립",
+      "ja": "自主独立"
+    },
+    "sourceURL": "https://www.mois.go.kr/chd/sub/a05/celebrationDay/screen.do",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-kr-march",
+    "missionText": {
+      "en": "Take a 20-minute walk",
+      "ko": "산책 20분",
+      "ja": "20分の散歩"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 3,
+      "day": 1,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "kr-children",
+    "regionCode": "KR",
+    "title": {
+      "en": "Children's Day",
+      "ko": "어린이날",
+      "ja": "こどもの日"
+    },
+    "badgeTitle": {
+      "en": "Playground in the Wind",
+      "ko": "바람의 놀이터",
+      "ja": "風の遊び場"
+    },
+    "sourceURL": "https://www.mois.go.kr/chd/sub/a05/celebrationDay/screen.do",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 15,
+        "activityTypes": [],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-kr-children",
+    "missionText": {
+      "en": "Do any workout for 15 minutes",
+      "ko": "선택 운동 15분",
+      "ja": "好きな運動を15分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 5,
+      "day": 5,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "kr-liberation",
+    "regionCode": "KR",
+    "title": {
+      "en": "Liberation Day",
+      "ko": "광복절",
+      "ja": "光復節"
+    },
+    "badgeTitle": {
+      "en": "Blooming Again",
+      "ko": "다시 피는 꽃",
+      "ja": "再び咲く花"
+    },
+    "sourceURL": "https://www.mois.go.kr/chd/sub/a05/celebrationDay/screen.do",
+    "goals": [
+      {
+        "metric": "workoutMeters",
+        "target": 815,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-kr-liberation",
+    "missionText": {
+      "en": "Walk 815 m",
+      "ko": "걷기 815m",
+      "ja": "ウォーキングを815m"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 8,
+      "day": 15,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "kr-harvest",
+    "regionCode": "KR",
+    "title": {
+      "en": "Chuseok",
+      "ko": "추석",
+      "ja": "秋夕"
+    },
+    "badgeTitle": {
+      "en": "Moonlit Harvest",
+      "ko": "달빛의 결실",
+      "ja": "月光の実り"
+    },
+    "sourceURL": "https://www.kasi.re.kr/file/1795418647258_1.pdf#page=25",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-kr-harvest",
+    "missionText": {
+      "en": "Walk for 20 minutes during the holiday",
+      "ko": "연휴 중 20분 걷기",
+      "ja": "連休中に20分ウォーキング"
+    },
+    "recurrence": {
+      "kind": "lunar",
+      "month": 8,
+      "day": 15,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": -1,
+      "durationDays": 3,
+      "confirmedDates": {
+        "2027": "2027-09-15"
+      },
+      "sourceNote": "Korean lunar annual verification: https://astro.kasi.re.kr/kor/life/post/calendarData?year=2027 . Seollal anchor 2027-02-07; approved CSV 2027-02-06 is the holiday window start. Chuseok anchor 2027-09-15. Korean lunar dates require KASI-confirmed annual overrides; unconfirmed years remain unpublished because Foundation Chinese lunar dates can differ even at Seoul timezone. Substitute holidays do not extend this DUNE three-day event."
+    }
+  },
+  {
+    "id": "kr-foundation",
+    "regionCode": "KR",
+    "title": {
+      "en": "National Foundation Day of Korea",
+      "ko": "개천절",
+      "ja": "開天節"
+    },
+    "badgeTitle": {
+      "en": "When Heaven Opened",
+      "ko": "하늘이 열린 날",
+      "ja": "空が開いた日"
+    },
+    "sourceURL": "https://www.mois.go.kr/chd/sub/a05/celebrationDay/screen.do",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-kr-foundation",
+    "missionText": {
+      "en": "Take a 20-minute walk",
+      "ko": "산책 20분",
+      "ja": "20分の散歩"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 10,
+      "day": 3,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "kr-hangeul",
+    "regionCode": "KR",
+    "title": {
+      "en": "Hangeul Day",
+      "ko": "한글날",
+      "ja": "ハングルの日"
+    },
+    "badgeTitle": {
+      "en": "Birth of Sound",
+      "ko": "소리의 탄생",
+      "ja": "音の誕生"
+    },
+    "sourceURL": "https://www.mois.go.kr/chd/sub/a05/celebrationDay/screen.do",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 15,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-kr-hangeul",
+    "missionText": {
+      "en": "Walk for 15 minutes",
+      "ko": "걷기 15분",
+      "ja": "ウォーキングを15分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 10,
+      "day": 9,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "kr-sports",
+    "regionCode": "KR",
+    "title": {
+      "en": "Sports Day",
+      "ko": "스포츠의 날",
+      "ja": "スポーツの日"
+    },
+    "badgeTitle": {
+      "en": "Spirit of the Sand Ring",
+      "ko": "모래판의 기백",
+      "ja": "砂場の気迫"
+    },
+    "sourceURL": "https://theme.archives.go.kr/next/anniversary/anniversary.do?anniversaryId=9855000000",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-kr-sports",
+    "missionText": {
+      "en": "Do any workout for 20 minutes",
+      "ko": "선택 운동 20분",
+      "ja": "好きな運動を20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 10,
+      "day": 15,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "mx-national",
+    "regionCode": "MX",
+    "title": {
+      "en": "Independence Day",
+      "ko": "독립기념일",
+      "ja": "独立記念日"
+    },
+    "badgeTitle": {
+      "en": "Agave Sun",
+      "ko": "아가베의 태양",
+      "ja": "アガベの太陽"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-mx-national",
+    "missionText": {
+      "en": "Do any workout for 20 minutes",
+      "ko": "선택 운동 20분",
+      "ja": "好きな運動を20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 9,
+      "day": 16,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "my-national",
+    "regionCode": "MY",
+    "title": {
+      "en": "Independence Day",
+      "ko": "독립기념일",
+      "ja": "独立記念日"
+    },
+    "badgeTitle": {
+      "en": "Crimson Hibiscus",
+      "ko": "붉은 히비스커스",
+      "ja": "紅のハイビスカス"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-my-national",
+    "missionText": {
+      "en": "Do any workout for 20 minutes",
+      "ko": "선택 운동 20분",
+      "ja": "好きな運動を20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 8,
+      "day": 31,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "nl-national",
+    "regionCode": "NL",
+    "title": {
+      "en": "King's Day",
+      "ko": "국왕의 날",
+      "ja": "国王の日"
+    },
+    "badgeTitle": {
+      "en": "Orange Canal",
+      "ko": "오렌지 운하",
+      "ja": "オレンジの運河"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "cycling"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-nl-national",
+    "missionText": {
+      "en": "Cycle for 20 minutes",
+      "ko": "자전거 20분",
+      "ja": "サイクリングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 4,
+      "day": 27,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "no-national",
+    "regionCode": "NO",
+    "title": {
+      "en": "Constitution Day",
+      "ko": "헌법의 날",
+      "ja": "憲法記念日"
+    },
+    "badgeTitle": {
+      "en": "Deep Fjord",
+      "ko": "깊은 피오르",
+      "ja": "深いフィヨルド"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking",
+          "hiking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-no-national",
+    "missionText": {
+      "en": "Hike or walk for 20 minutes",
+      "ko": "하이킹 또는 걷기 20분",
+      "ja": "ハイキングまたはウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 5,
+      "day": 17,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "nz-national",
+    "regionCode": "NZ",
+    "title": {
+      "en": "Waitangi Day",
+      "ko": "와이탕이 데이",
+      "ja": "ワイタンギ・デー"
+    },
+    "badgeTitle": {
+      "en": "Silver Fern",
+      "ko": "은빛 고사리",
+      "ja": "銀色のシダ"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-nz-national",
+    "missionText": {
+      "en": "Take a 20-minute walk",
+      "ko": "산책 20분",
+      "ja": "20分の散歩"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 2,
+      "day": 6,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "pe-national",
+    "regionCode": "PE",
+    "title": {
+      "en": "Independence Day",
+      "ko": "독립기념일",
+      "ja": "独立記念日"
+    },
+    "badgeTitle": {
+      "en": "Terraces of the Andes",
+      "ko": "안데스의 계단",
+      "ja": "アンデスの段々畑"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-pe-national",
+    "missionText": {
+      "en": "Walk for 20 minutes",
+      "ko": "걷기 20분",
+      "ja": "ウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 7,
+      "day": 28,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "ph-national",
+    "regionCode": "PH",
+    "title": {
+      "en": "Independence Day",
+      "ko": "독립기념일",
+      "ja": "独立記念日"
+    },
+    "badgeTitle": {
+      "en": "Sunlight on Islands",
+      "ko": "섬들의 햇살",
+      "ja": "島々の日差し"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-ph-national",
+    "missionText": {
+      "en": "Walk for 20 minutes",
+      "ko": "걷기 20분",
+      "ja": "ウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 6,
+      "day": 12,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "pl-national",
+    "regionCode": "PL",
+    "title": {
+      "en": "Constitution Anniversary",
+      "ko": "헌법기념일",
+      "ja": "憲法制定記念日"
+    },
+    "badgeTitle": {
+      "en": "Ribbon of Dawn",
+      "ko": "새벽의 리본",
+      "ja": "夜明けのリボン"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-pl-national",
+    "missionText": {
+      "en": "Walk for 20 minutes",
+      "ko": "걷기 20분",
+      "ja": "ウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 5,
+      "day": 3,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "pt-national",
+    "regionCode": "PT",
+    "title": {
+      "en": "Portugal Day",
+      "ko": "포르투갈의 날",
+      "ja": "ポルトガルの日"
+    },
+    "badgeTitle": {
+      "en": "Atlantic Tile",
+      "ko": "대서양의 타일",
+      "ja": "大西洋のタイル"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-pt-national",
+    "missionText": {
+      "en": "Walk for 20 minutes",
+      "ko": "걷기 20분",
+      "ja": "ウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 6,
+      "day": 10,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "sa-national",
+    "regionCode": "SA",
+    "title": {
+      "en": "National Day",
+      "ko": "국경일",
+      "ja": "建国記念日"
+    },
+    "badgeTitle": {
+      "en": "Oasis at Night",
+      "ko": "오아시스의 밤",
+      "ja": "オアシスの夜"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-sa-national",
+    "missionText": {
+      "en": "Walk for 20 minutes",
+      "ko": "걷기 20분",
+      "ja": "ウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 9,
+      "day": 23,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "se-national",
+    "regionCode": "SE",
+    "title": {
+      "en": "National Day",
+      "ko": "국경일",
+      "ja": "建国記念日"
+    },
+    "badgeTitle": {
+      "en": "Waters of the Northern Woods",
+      "ko": "북쪽 숲의 물빛",
+      "ja": "北の森の水色"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-se-national",
+    "missionText": {
+      "en": "Walk for 20 minutes",
+      "ko": "걷기 20분",
+      "ja": "ウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 6,
+      "day": 6,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "sg-national",
+    "regionCode": "SG",
+    "title": {
+      "en": "National Day",
+      "ko": "국경일",
+      "ja": "建国記念日"
+    },
+    "badgeTitle": {
+      "en": "Flower of the City",
+      "ko": "도시의 꽃",
+      "ja": "街の花"
+    },
+    "sourceURL": "https://www.pmo.gov.sg/newsroom/national-day-message-2026/",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-sg-national",
+    "missionText": {
+      "en": "Walk for 20 minutes",
+      "ko": "걷기 20분",
+      "ja": "ウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 8,
+      "day": 9,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "th-songkran",
+    "regionCode": "TH",
+    "title": {
+      "en": "Songkran",
+      "ko": "송끄란",
+      "ja": "ソンクラーン"
+    },
+    "badgeTitle": {
+      "en": "Blessing of Water",
+      "ko": "물의 축복",
+      "ja": "水の祝福"
+    },
+    "sourceURL": "https://www.tourismthailand.org/Experiences/Details/festivals/29",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-th-songkran",
+    "missionText": {
+      "en": "Do any workout for 20 minutes during the festival",
+      "ko": "명절 중 선택 운동 20분",
+      "ja": "祭りの期間中に好きな運動を20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 4,
+      "day": 13,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 3,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "th-national",
+    "regionCode": "TH",
+    "title": {
+      "en": "National Commemoration Day",
+      "ko": "국가기념일",
+      "ja": "国家記念日"
+    },
+    "badgeTitle": {
+      "en": "Golden Flower Rain",
+      "ko": "황금의 꽃비",
+      "ja": "黄金の花雨"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-th-national",
+    "missionText": {
+      "en": "Walk for 20 minutes",
+      "ko": "걷기 20분",
+      "ja": "ウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 12,
+      "day": 5,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "tr-national",
+    "regionCode": "TR",
+    "title": {
+      "en": "Republic Day",
+      "ko": "공화국의 날",
+      "ja": "共和国記念日"
+    },
+    "badgeTitle": {
+      "en": "Tulip Promise",
+      "ko": "튤립의 약속",
+      "ja": "チューリップの約束"
+    },
+    "sourceURL": "https://www.mfa.gov.tr/national-days.en.mfa",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-tr-national",
+    "missionText": {
+      "en": "Walk for 20 minutes",
+      "ko": "걷기 20분",
+      "ja": "ウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 10,
+      "day": 29,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "tw-national",
+    "regionCode": "TW",
+    "title": {
+      "en": "Double Ten Day",
+      "ko": "쌍십절",
+      "ja": "双十節"
+    },
+    "badgeTitle": {
+      "en": "Mountain and Plum",
+      "ko": "산과 매화",
+      "ja": "山と梅"
+    },
+    "sourceURL": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0020095",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-tw-national",
+    "missionText": {
+      "en": "Walk for 20 minutes",
+      "ko": "걷기 20분",
+      "ja": "ウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 10,
+      "day": 10,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "us-memorial",
+    "regionCode": "US",
+    "title": {
+      "en": "Memorial Day",
+      "ko": "메모리얼 데이",
+      "ja": "メモリアル・デー"
+    },
+    "badgeTitle": {
+      "en": "Light of Remembrance",
+      "ko": "기억의 빛",
+      "ja": "記憶の光"
+    },
+    "sourceURL": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 15,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-us-memorial",
+    "missionText": {
+      "en": "Take a quiet 15-minute walk",
+      "ko": "조용한 산책 15분",
+      "ja": "静かに15分散歩"
+    },
+    "recurrence": {
+      "kind": "weekday",
+      "month": 5,
+      "day": null,
+      "weekday": 2,
+      "ordinal": -1,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "us-independence",
+    "regionCode": "US",
+    "title": {
+      "en": "Independence Day",
+      "ko": "독립기념일",
+      "ja": "独立記念日"
+    },
+    "badgeTitle": {
+      "en": "Starlit Night",
+      "ko": "별빛의 밤",
+      "ja": "星明かりの夜"
+    },
+    "sourceURL": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-us-independence",
+    "missionText": {
+      "en": "Do any workout for 20 minutes",
+      "ko": "선택 운동 20분",
+      "ja": "好きな運動を20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 7,
+      "day": 4,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "us-veterans",
+    "regionCode": "US",
+    "title": {
+      "en": "Veterans Day",
+      "ko": "재향군인의 날",
+      "ja": "退役軍人の日"
+    },
+    "badgeTitle": {
+      "en": "Quiet Respect",
+      "ko": "고요한 경의",
+      "ja": "静かな敬意"
+    },
+    "sourceURL": "https://www.macrumors.com/2026/11/03/apple-watch-veterans-day-challenge-2026/",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 11,
+        "activityTypes": [],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-us-veterans",
+    "missionText": {
+      "en": "Do any workout for 11 minutes",
+      "ko": "선택 운동 11분",
+      "ja": "好きな運動を11分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 11,
+      "day": 11,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "us-thanksgiving",
+    "regionCode": "US",
+    "title": {
+      "en": "Thanksgiving",
+      "ko": "추수감사절",
+      "ja": "感謝祭"
+    },
+    "badgeTitle": {
+      "en": "Autumn Abundance",
+      "ko": "가을의 풍요",
+      "ja": "秋の豊穣"
+    },
+    "sourceURL": "https://www.macrumors.com/2016/11/21/apple-watch-thanksgiving-day-achievement/",
+    "goals": [
+      {
+        "metric": "workoutMeters",
+        "target": 3000,
+        "activityTypes": [
+          "walking",
+          "running"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-us-thanksgiving",
+    "missionText": {
+      "en": "Walk or run 3 km",
+      "ko": "걷기 또는 러닝 3km",
+      "ja": "ウォーキングまたはランニングを3km"
+    },
+    "recurrence": {
+      "kind": "weekday",
+      "month": 11,
+      "day": null,
+      "weekday": 5,
+      "ordinal": 4,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "vn-national",
+    "regionCode": "VN",
+    "title": {
+      "en": "Independence Day",
+      "ko": "독립기념일",
+      "ja": "独立記念日"
+    },
+    "badgeTitle": {
+      "en": "Lotus Morning",
+      "ko": "연꽃의 아침",
+      "ja": "蓮の朝"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-vn-national",
+    "missionText": {
+      "en": "Walk for 20 minutes",
+      "ko": "걷기 20분",
+      "ja": "ウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 9,
+      "day": 2,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  },
+  {
+    "id": "za-national",
+    "regionCode": "ZA",
+    "title": {
+      "en": "Freedom Day",
+      "ko": "자유의 날",
+      "ja": "自由の日"
+    },
+    "badgeTitle": {
+      "en": "Flower of Freedom",
+      "ko": "자유의 꽃",
+      "ja": "自由の花"
+    },
+    "sourceURL": "https://protocol.dfat.gov.au/Public/NationalDays",
+    "goals": [
+      {
+        "metric": "workoutMinutes",
+        "target": 20,
+        "activityTypes": [
+          "walking"
+        ],
+        "minimumMinutesPerDay": null
+      }
+    ],
+    "assetName": "SeasonalMission-za-national",
+    "missionText": {
+      "en": "Walk for 20 minutes",
+      "ko": "걷기 20분",
+      "ja": "ウォーキングを20分"
+    },
+    "recurrence": {
+      "kind": "fixed",
+      "month": 4,
+      "day": 27,
+      "weekday": null,
+      "ordinal": null,
+      "startOffsetDays": 0,
+      "durationDays": 1,
+      "confirmedDates": {},
+      "sourceNote": "Actual commemorative date, not a substitute public holiday."
+    }
+  }
+]
