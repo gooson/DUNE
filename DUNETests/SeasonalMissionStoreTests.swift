@@ -73,7 +73,8 @@ struct SeasonalMissionStoreTests {
     func archiveMerge() throws {
         let archived = try JSONEncoder().encode(SeasonalMissionStore.State(awards: ["fixture:2027": award()], interestRegions: ["KR"]))
         let local = try JSONEncoder().encode(SeasonalMissionStore.State(awards: ["fixture:2028": award(year: 2028)], interestRegions: ["US"]))
-        let merged = try #require(SeasonalMissionStore.merge(archived: archived, local: local, allowLocalOnly: true))
+        let mergedBytes = try SeasonalMissionStore.merge(archived: archived, local: local, allowLocalOnly: true)
+        let merged = try #require(mergedBytes)
         let state = try SeasonalMissionStore.decode(merged)
         #expect(state.awards.count == 2)
         #expect(state.interestRegions == ["KR", "US"])

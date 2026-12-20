@@ -2,6 +2,10 @@ import Foundation
 import HealthKit
 import OSLog
 
+extension Notification.Name {
+    static let seasonalMissionEvidenceDidChange = Notification.Name("dune.seasonalMissionEvidenceDidChange")
+}
+
 /// nil is unavailable/ambiguous; an explicit empty array is a successfully observed empty source.
 struct SeasonalMissionSourceEvidence: Sendable {
     var workouts: [WorkoutSummary]?

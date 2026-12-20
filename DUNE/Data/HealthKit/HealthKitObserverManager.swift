@@ -145,6 +145,12 @@ final class HealthKitObserverManager {
         }
 
         return processUpdate(completion: completion) {
+#if os(iOS)
+            if sampleType == HKCategoryType(.mindfulSession) || sampleType == HKCategoryType(.sleepAnalysis) {
+                // Seasonal evidence should still refresh if the dashboard coordinator is throttled.
+                NotificationCenter.default.post(name: .seasonalMissionEvidenceDidChange, object: nil)
+            }
+#endif
             async let refreshTask: Void = {
                 if sampleType == HKSampleType.workoutType() {
                     // A recovered workout may arrive just after the backup file refreshed history.

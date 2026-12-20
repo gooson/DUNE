@@ -639,6 +639,9 @@ struct ContentView: View {
         .onReceive(NotificationCenter.default.mainThreadPublisher(for: .NSPersistentStoreRemoteChange)) { _ in
             seasonalRefreshSignal += 1
         }
+        .onReceive(NotificationCenter.default.mainThreadPublisher(for: .seasonalMissionEvidenceDidChange)) { _ in
+            seasonalRefreshSignal += 1
+        }
         .onReceive(NotificationCenter.default.mainThreadPublisher(for: .NSCalendarDayChanged)) { _ in
             seasonalRefreshSignal += 1
         }
