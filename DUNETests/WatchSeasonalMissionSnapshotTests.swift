@@ -34,6 +34,16 @@ struct WatchSeasonalMissionSnapshotTests {
         #expect(!current.isFresh(at: now.addingTimeInterval(-1)))
     }
 
+    @Test("Only a fresh mission within its event window starts a workout")
+    func workoutEligibility() {
+        let current = snapshot(value: 600, target: 1_000)
+        #expect(current.canStartWorkout(at: now))
+        #expect(!current.canStartWorkout(at: now.addingTimeInterval(-3_601)))
+        #expect(!current.canStartWorkout(at: now.addingTimeInterval(3_600)))
+        let stale = snapshot(value: 600, target: 1_000, generatedAt: now.addingTimeInterval(-86_401))
+        #expect(!stale.canStartWorkout(at: now))
+    }
+
     @Test("Snapshot round trips without losing state")
     func roundTrip() throws {
         let value = snapshot(value: 600, target: 1_000)

@@ -115,7 +115,7 @@ struct CarouselHomeView: View {
 
     var body: some View {
         Group {
-            if cards.isEmpty {
+            if cards.isEmpty && seasonalMissionSnapshot?.event == nil {
                 emptyState
                     .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeRoot)
             } else {
@@ -213,15 +213,18 @@ struct CarouselHomeView: View {
 
     private var carousel: some View {
         GeometryReader { geometry in
+            let snapshot = seasonalMissionSnapshot
+            let prioritizeMission = snapshot?.canStartWorkout() == true
             ScrollView(.vertical) {
                 LazyVStack(spacing: 0) {
+                    if prioritizeMission, let snapshot, let event = snapshot.event {
+                        seasonalMissionPage(snapshot: snapshot, event: event, height: geometry.size.height)
+                    }
                     if let first = cards.first {
                         carouselPage(for: first, height: geometry.size.height)
                     }
-                    if let snapshot = seasonalMissionSnapshot, let event = snapshot.event {
-                        seasonalMissionCard(snapshot: snapshot, event: event)
-                            .frame(minHeight: geometry.size.height)
-                            .id("seasonal-" + event.id)
+                    if !prioritizeMission, let snapshot, let event = snapshot.event {
+                        seasonalMissionPage(snapshot: snapshot, event: event, height: geometry.size.height)
                     }
                     ForEach(cards.dropFirst()) { card in
                         carouselPage(for: card, height: geometry.size.height)
@@ -235,6 +238,14 @@ struct CarouselHomeView: View {
                 isCarouselScrolling = newPhase.isScrolling
             }
         }
+    }
+
+    private func seasonalMissionPage(snapshot: WatchSeasonalMissionSnapshot,
+                                     event: WatchSeasonalMissionSnapshot.Event,
+                                     height: CGFloat) -> some View {
+        seasonalMissionCard(snapshot: snapshot, event: event)
+            .frame(minHeight: height)
+            .id("seasonal-" + event.id)
     }
 
     private func carouselPage(for card: CarouselCard, height: CGFloat) -> some View {

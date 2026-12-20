@@ -29,8 +29,7 @@ struct SeasonalMissionWatchCard: View {
     }
 
     private func canStart(at date: Date) -> Bool {
-        snapshot.isFresh(at: date) && event.canStartWorkout && date >= event.start && date < event.end
-            && (currentStatus(at: date) == .active || currentStatus(at: date) == .checking)
+        snapshot.canStartWorkout(at: date)
     }
 
     var body: some View {
@@ -43,7 +42,7 @@ struct SeasonalMissionWatchCard: View {
         VStack(alignment: .leading, spacing: DS.Spacing.xs) {
             HStack(spacing: DS.Spacing.sm) {
                 medal
-                    .frame(width: 44, height: 44)
+                    .frame(width: 36, height: 36)
                 VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
                     Text("Event Missions")
                         .font(.caption2)
@@ -104,7 +103,8 @@ struct SeasonalMissionWatchCard: View {
                 }
             }
         }
-        .padding(DS.Spacing.md)
+        .padding(.horizontal, DS.Spacing.md)
+        .padding(.vertical, DS.Spacing.xs)
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("watch-seasonal-mission")

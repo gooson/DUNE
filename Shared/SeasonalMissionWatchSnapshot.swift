@@ -38,6 +38,13 @@ struct WatchSeasonalMissionSnapshot: Codable, Hashable, Sendable {
         generatedAt <= date && date.timeIntervalSince(generatedAt) <= 24 * 60 * 60
     }
 
+    /// An actionable, current workout mission gets priority on the Watch home.
+    func canStartWorkout(at date: Date = Date()) -> Bool {
+        guard let event, isFresh(at: date), event.canStartWorkout,
+              date >= event.start, date < event.end else { return false }
+        return event.status != .earned && event.status != .ended
+    }
+
     func shouldReplace(_ previous: WatchSeasonalMissionSnapshot?) -> Bool {
         guard generatedAt.timeIntervalSinceReferenceDate.isFinite,
               event?.hasValidDates != false,
