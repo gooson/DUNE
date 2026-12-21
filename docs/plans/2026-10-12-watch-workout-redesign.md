@@ -153,6 +153,7 @@ related_solutions:
 | C19 | 계단 기구 이탈 후 종료 여부 확인 (실제 GPS 이동·보행, 자동 종료 없음) | `SessionPagingView` |
 | C20 | 러닝 거리·시간·심박 존 미수신 | `CardioDistanceMetricsPage` |
 | C21 | 러닝 거리·시간·HealthKit 가변 존 수 | `CardioDistanceMetricsPage` |
+| C22 | 러닝 한국어 음성 선택·미리 듣기·AI 생성 음성 고지 | `RunningFeedbackSettingsView` |
 | F01 | 근력 요약 | `SessionSummaryView` |
 | F02 | 유산소 요약 | `SessionSummaryView` |
 | F03 | 운동별 세트 내역 | `SessionSummaryView` |

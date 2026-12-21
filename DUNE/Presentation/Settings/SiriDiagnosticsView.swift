@@ -1,3 +1,4 @@
+import AVFoundation
 import SwiftUI
 import UIKit
 @preconcurrency import WatchConnectivity
@@ -315,6 +316,7 @@ struct SiriDiagnosticsView: View {
                     Text("Running Split Test").font(.headline)
                     Text("3 km reached. Last kilometer: 5 minutes 12 seconds.")
                 }
+                RecordedRunningVoiceDiagnosticsSection()
                 Section("Send options") {
                     Picker("Notification level", selection: $store.options.level) {
                         Text("Standard").tag(SiriDiagnosticLevel.active)
@@ -514,6 +516,292 @@ struct SiriDiagnosticsView: View {
         case .cleared: "Test notifications cleared"
         case .elapsed: "Scheduled time passed"
         case .unknown: "Request status unknown"
+        }
+    }
+}
+
+/// Exercises the same bundled recordings and speaker used by workout cues.
+private struct RecordedRunningVoiceDiagnosticsSection: View {
+    @State private var voice = RunningVoiceStyle.defaultStyle
+
+    var body: some View {
+        RunningVoiceSelectionSection(voice: $voice, diagnostics: true)
+    }
+}
+
+/// Shared Korean recording selection and independent preview playback.
+struct RunningVoiceSelectionSection: View {
+    private enum PlaybackState {
+        case ready, playing, completed, failed
+
+        var title: LocalizedStringKey {
+            switch self {
+            case .ready: "Ready"
+            case .playing: "Playback in progress"
+            case .completed: "Completed"
+            case .failed: "Playback failed"
+            }
+        }
+    }
+
+    @Environment(\.appTheme) private var theme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @State private var speaker = AVRunningVoiceSpeaker()
+    @Binding var voice: RunningVoiceStyle
+    var diagnostics = false
+    @State private var playbackState: PlaybackState = .ready
+    @State private var previewedStyle: RunningVoiceStyle?
+    @State private var previewGeneration = UUID()
+    @State private var outputRoute = ""
+
+    private var identifier: String {
+        diagnostics ? "diagnostics-recorded-voice" : "settings-running-voice"
+    }
+
+    var body: some View {
+        Group {
+            if diagnostics {
+                diagnosticsSection
+            } else {
+                detailPage
+            }
+        }
+        .onDisappear { stopPreview() }
+    }
+
+    private var detailPage: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: DS.Spacing.xl) {
+                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                    Text("Running split")
+                        .font(.subheadline.weight(.semibold))
+                    Text("1 km, 5 minutes 12 seconds.")
+                        .font(.title2.bold())
+                        .accessibilityAddTraits(.isHeader)
+                }
+                .padding(.horizontal, DS.Spacing.md)
+
+                VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                    VStack(spacing: 0) {
+                        ForEach(RunningVoiceStyle.selectionOrder, id: \.self) { style in
+                            if style != RunningVoiceStyle.selectionOrder.first {
+                                Divider()
+                                    .padding(.horizontal, DS.Spacing.lg)
+                            }
+                            voiceRow(style)
+                        }
+                    }
+                    .background(theme.cardBackground, in: .rect(cornerRadius: DS.Radius.xxl))
+                    .clipShape(.rect(cornerRadius: DS.Radius.xxl))
+
+                    disclosure
+                        .padding(.horizontal, DS.Spacing.md)
+
+                    if playbackState == .failed {
+                        Text(playbackState.title)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .padding(.horizontal, DS.Spacing.md)
+                    }
+                }
+            }
+            .frame(maxWidth: DS.Layout.rootContentMaxWidth)
+            .padding(.horizontal, DS.Spacing.xl)
+            .padding(.vertical, DS.Spacing.xxxl)
+            .frame(maxWidth: .infinity, alignment: .top)
+        }
+        .background { DetailWaveBackground() }
+    }
+
+    private var diagnosticsSection: some View {
+        Section("Running Voice") {
+            ForEach(RunningVoiceStyle.selectionOrder, id: \.self) { style in
+                voiceRow(style)
+                    .listRowInsets(EdgeInsets())
+            }
+
+            Text(playbackState.title)
+                .accessibilityIdentifier("\(identifier)-result")
+                .accessibilityValue(Text(verbatim: previewedStyle?.displayName ?? voice.displayName))
+
+            if !outputRoute.isEmpty {
+                LabeledContent("Audio output", value: outputRoute)
+                    .accessibilityIdentifier("\(identifier)-output")
+                    .accessibilityValue(Text(verbatim: outputRoute))
+            }
+            disclosure
+        }
+    }
+
+    private var disclosure: some View {
+        Text("Korean AI-generated voice")
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+            .accessibilityIdentifier("\(identifier)-disclosure")
+    }
+
+    private func voiceRow(_ style: RunningVoiceStyle) -> some View {
+        let isSelected = voice == style
+        let isPlaying = playbackState == .playing && previewedStyle == style
+        let color = isSelected ? theme.accentColor : Color.secondary
+
+        return HStack(spacing: DS.Spacing.md) {
+            Button {
+                voice = style
+            } label: {
+                HStack(spacing: DS.Spacing.md) {
+                    Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                        .font(.title2)
+                        .foregroundStyle(color)
+                        .accessibilityHidden(true)
+
+                    VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                        Text(verbatim: style.displayName)
+                            .font(.body.weight(.semibold))
+                            .foregroundStyle(isSelected ? theme.accentColor : .primary)
+                        Text(verbatim: style.genderName)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                        if dynamicTypeSize.isAccessibilitySize {
+                            waveform(for: style, color: color)
+                        }
+                    }
+                    if !dynamicTypeSize.isAccessibilitySize {
+                        Spacer(minLength: DS.Spacing.sm)
+                        waveform(for: style, color: color)
+                    }
+                }
+                .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text(verbatim: style.displayName))
+            .accessibilityValue(Text(verbatim: style.genderName))
+            .accessibilityAddTraits(isSelected ? .isSelected : [])
+            .accessibilityIdentifier(diagnostics ? "\(identifier)-\(style.rawValue)" : "\(identifier)-style-\(style.rawValue)")
+
+            Button {
+                preview(style)
+            } label: {
+                Image(systemName: isPlaying ? "stop.fill" : "play.fill")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(theme.accentColor)
+                    .frame(width: 44, height: 44)
+                    .background(theme.accentColor.opacity(DS.Opacity.border), in: Circle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(
+                Text(isPlaying ? LocalizedStringKey("Stop Preview") : LocalizedStringKey("Preview Voice"))
+                + Text(verbatim: " \(style.displayName)")
+            )
+            .accessibilityValue(Text(previewedStyle == style ? playbackState.title : PlaybackState.ready.title))
+            .accessibilityIdentifier("\(identifier)-preview-\(style.rawValue)")
+        }
+        .padding(.horizontal, DS.Spacing.lg)
+        .padding(.vertical, DS.Spacing.sm)
+        .background(isSelected ? theme.accentColor.opacity(DS.Opacity.medium) : Color.clear)
+    }
+
+    private func waveform(for style: RunningVoiceStyle, color: Color) -> some View {
+        RunningVoiceWaveform(style: style, color: color)
+            .frame(maxWidth: 400)
+            .frame(height: 32)
+            .accessibilityHidden(true)
+    }
+
+    private func preview(_ style: RunningVoiceStyle) {
+        if playbackState == .playing && previewedStyle == style {
+            stopPreview()
+            return
+        }
+        // The speaker stops its previous clip when starting another preview.
+        let generation = UUID()
+        previewGeneration = generation
+        previewedStyle = style
+        playbackState = .playing
+        outputRoute = ""
+        let recording = RunningVoiceRecording(
+            style: style,
+            prompt: .split(distanceMeters: 1_000, durationSeconds: 312, paceSecondsPerKm: 312)
+        )
+        let started = speaker.play(
+            "일 킬로미터, 오 분 십이 초.",
+            language: "ko-KR",
+            volume: 1,
+            recording: recording
+        ) {
+            guard previewGeneration == generation, previewedStyle == style else { return }
+            playbackState = speaker.didCompleteRecordedPlayback ? .completed : .failed
+        }
+        if started {
+            outputRoute = AVAudioSession.sharedInstance().currentRoute.outputs
+                .map(\.portType.rawValue).joined(separator: ", ")
+        } else {
+            playbackState = .failed
+        }
+    }
+
+    private func stopPreview() {
+        previewGeneration = UUID()
+        speaker.stop()
+        previewedStyle = nil
+        playbackState = .ready
+        outputRoute = ""
+    }
+}
+
+/// Amplitude envelopes sampled from the bundled Korean split previews in the approved design.
+private struct RunningVoiceWaveform: View {
+    let style: RunningVoiceStyle
+    let color: Color
+
+    var body: some View {
+        Canvas { context, size in
+            let samples = amplitudes
+            // Merge adjacent samples in narrow layouts so bars remain distinct.
+            let barCount = min(samples.count, max(1, Int(size.width / 3)))
+            let step = size.width / CGFloat(barCount)
+            let barWidth = step * 0.58
+            var path = Path()
+            for index in 0..<barCount {
+                let start = index * samples.count / barCount
+                let end = (index + 1) * samples.count / barCount
+                let amplitude = samples[start..<end].max() ?? 0
+                let height = CGFloat(amplitude) / 31 * size.height
+                let rect = CGRect(
+                    x: CGFloat(index) * step + (step - barWidth) / 2,
+                    y: (size.height - height) / 2,
+                    width: barWidth,
+                    height: height
+                )
+                path.addRoundedRect(in: rect, cornerSize: CGSize(width: barWidth / 2, height: barWidth / 2))
+            }
+            context.fill(path, with: .color(color))
+        }
+    }
+
+    private var amplitudes: [Int] {
+        switch style {
+        case .f5:
+            [4, 14, 27, 26, 25, 20, 8, 6, 16, 10, 14, 26, 28, 27, 28, 26, 30, 29, 29, 25, 8, 5,
+             5, 13, 10, 23, 25, 23, 10, 5, 4, 4, 4, 22, 29, 29, 29, 29, 27, 16, 6, 9, 22, 23,
+             24, 24, 25, 24, 21, 16, 7, 5, 4, 5, 12, 16, 19, 20, 18, 31, 20, 11, 30, 29, 19,
+             8, 6, 4, 16, 20, 14, 22, 28, 25, 22, 18, 10, 5, 5, 5, 5, 5, 4, 4]
+        case .f1:
+            [4, 7, 23, 26, 25, 22, 14, 6, 13, 11, 19, 20, 20, 25, 21, 21, 22, 23, 16, 5, 5,
+             5, 13, 15, 19, 20, 19, 16, 13, 8, 4, 4, 5, 5, 19, 29, 31, 31, 28, 18, 13, 9,
+             18, 24, 24, 22, 22, 19, 18, 15, 12, 6, 4, 4, 5, 7, 10, 13, 13, 12, 25, 27, 18,
+             9, 21, 23, 23, 21, 9, 5, 5, 5, 13, 16, 13, 19, 25, 24, 24, 16, 14, 10, 4, 4]
+        case .m1:
+            [5, 5, 21, 26, 25, 26, 19, 10, 6, 13, 14, 17, 22, 23, 27, 28, 21, 20, 23, 20, 9,
+             7, 6, 9, 9, 16, 18, 15, 10, 8, 5, 5, 5, 5, 19, 25, 28, 31, 31, 24, 15, 11, 11,
+             19, 23, 20, 14, 12, 10, 8, 7, 6, 4, 4, 5, 6, 10, 13, 16, 16, 19, 26, 21, 14, 21,
+             24, 22, 14, 7, 6, 5, 12, 16, 13, 10, 21, 23, 19, 15, 12, 9, 5, 4, 4]
+        case .m5:
+            [3, 5, 23, 29, 27, 26, 23, 16, 6, 18, 15, 14, 21, 25, 26, 28, 27, 28, 30, 30, 28,
+             17, 7, 5, 17, 15, 14, 24, 23, 19, 15, 9, 5, 4, 4, 4, 17, 27, 27, 25, 26, 20, 15,
+             8, 12, 22, 25, 24, 24, 23, 21, 19, 16, 9, 6, 4, 4, 5, 4, 3, 4, 8, 16, 18, 19,
+             18, 16, 31, 24, 13, 25, 29, 24, 10, 6, 10, 18, 18, 23, 28, 16, 5, 4, 4]
         }
     }
 }

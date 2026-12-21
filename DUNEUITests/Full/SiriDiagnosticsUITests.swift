@@ -1,6 +1,133 @@
 @preconcurrency import XCTest
 
 @MainActor
+final class RunningVoiceSettingsPhysicalUITests: UITestBaseCase {
+    override var shouldResetState: Bool { false }
+    override var additionalLaunchArguments: [String] {
+        ["--ui-disable-animations", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+    }
+
+    func testPhysicalWorkoutSettingsVoiceSelectionAndPlayback() throws {
+        let originalOrientation = XCUIDevice.shared.orientation
+        XCUIDevice.shared.orientation = .landscapeLeft
+        defer { XCUIDevice.shared.orientation = originalOrientation }
+        let voices = ["F5": "Arin", "F1": "Seoha", "M1": "Ian", "M5": "Taeo"]
+        let orderedVoices = ["F5", "F1", "M1", "M5"]
+        navigateToRunningVoiceSettings()
+        let original = try XCTUnwrap(orderedVoices.first {
+            app.buttons["settings-running-voice-style-\($0)"].firstMatch.isSelected
+        })
+        defer {
+            let restoreID = "settings-running-voice-style-\(original)"
+            if revealVoiceControl(restoreID) {
+                let restore = app.buttons[restoreID].firstMatch
+                if restore.exists && !restore.isSelected { restore.tap() }
+            }
+        }
+
+        var selected = original
+        for voice in orderedVoices {
+            let optionID = "settings-running-voice-style-\(voice)"
+            let previewID = "settings-running-voice-preview-\(voice)"
+            let option = app.buttons[optionID].firstMatch
+            let preview = app.buttons[previewID].firstMatch
+            XCTAssertTrue(revealVoiceControl(previewID))
+            XCTAssertEqual(option.label, try XCTUnwrap(voices[voice]))
+            preview.auditTap()
+            XCTAssertTrue(app.buttons["settings-running-voice-style-\(selected)"].firstMatch.isSelected,
+                          "Preview must preserve the selected voice")
+
+            XCTAssertTrue(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "value == %@", "Completed"), object: preview
+            )], timeout: 20) == .completed, "Recorded playback must finish for \(voice)")
+            XCTAssertTrue(revealVoiceControl(optionID))
+            if !option.isSelected { option.auditTap() }
+            XCTAssertTrue(option.isSelected)
+            selected = voice
+            let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+            screenshot.name = "Physical iPad settings voice \(voices[voice] ?? voice)"
+            screenshot.lifetime = .keepAlways
+            add(screenshot)
+        }
+
+        launchApp(with: launchConfiguration)
+        navigateToRunningVoiceSettings(expectedName: "Taeo")
+        XCTAssertTrue(revealVoiceControl("settings-running-voice-style-M5"))
+        XCTAssertTrue(app.buttons["settings-running-voice-style-M5"].firstMatch.isSelected,
+                      "Taeo should persist after relaunch")
+    }
+
+    private func navigateToRunningVoiceSettings(expectedName: String? = nil) {
+        navigateToSettings()
+        openSettingsCategory("settings-hub-workout")
+        let row = "settings-row-running-voice"
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(row, maxSwipes: 10))
+        let entry = app.buttons[row].firstMatch
+        if let expectedName {
+            XCTAssertEqual(entry.value as? String, expectedName)
+        }
+        entry.auditTap()
+        XCTAssertTrue(app.buttons["settings-running-voice-style-F5"].firstMatch.waitForExistence(timeout: 5))
+    }
+
+    private func revealVoiceControl(_ identifier: String) -> Bool {
+        app.scrollToHittableElementIfNeeded(identifier, maxSwipes: 4)
+            || app.scrollToHittableElementIfNeeded(identifier, maxSwipes: 4, direction: .down)
+    }
+}
+
+@MainActor
+final class RecordedRunningVoicePhysicalUITests: UITestBaseCase {
+    override var shouldResetState: Bool { false }
+    override var additionalLaunchArguments: [String] {
+        ["--ui-disable-animations", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+    }
+
+    func testPhysicalBundledVoicePlayback() throws {
+        navigateToSettings()
+        openSettingsCategory("settings-hub-diagnostics")
+        let voices = [("F5", "Arin"), ("F1", "Seoha"), ("M1", "Ian"), ("M5", "Taeo")]
+
+        for (voice, name) in voices {
+            let optionID = "diagnostics-recorded-voice-\(voice)"
+            let previewID = "diagnostics-recorded-voice-preview-\(voice)"
+            XCTAssertTrue(revealVoiceControl(optionID))
+            let option = app.buttons[optionID].firstMatch
+            XCTAssertTrue(option.waitForExistence(timeout: 5), "Missing voice \(name)")
+            XCTAssertEqual(option.label, name)
+            if !option.isSelected { option.auditTap() }
+            XCTAssertTrue(option.isSelected, "Voice selection must match \(name)")
+            let preview = app.buttons[previewID].firstMatch
+            XCTAssertTrue(revealVoiceControl(previewID))
+            XCTAssertTrue(preview.isEnabled)
+            preview.auditTap()
+
+            let completed = XCTNSPredicateExpectation(
+                predicate: NSPredicate { _, _ in preview.exists && preview.value as? String == "Completed" },
+                object: nil
+            )
+            XCTAssertEqual(XCTWaiter.wait(for: [completed], timeout: 20), .completed,
+                           "\(name) must complete actual recorded playback")
+            XCTAssertTrue(revealVoiceControl("diagnostics-recorded-voice-result"))
+            let result = app.descendants(matching: .any)["diagnostics-recorded-voice-result"].firstMatch
+            XCTAssertEqual(result.label, "Completed")
+            XCTAssertEqual(result.value as? String, name)
+            XCTAssertTrue(revealVoiceControl("diagnostics-recorded-voice-output"))
+            let route = app.descendants(matching: .any)["diagnostics-recorded-voice-output"].firstMatch
+            let routeValue = try XCTUnwrap(route.value as? String)
+            XCTAssertFalse(routeValue.isEmpty)
+            addScreenshotAttachment(named: "Physical iPad recorded voice \(name) completed")
+            print("Physical iPad \(name): recorded playback completed; route=\(routeValue)")
+        }
+    }
+
+    private func revealVoiceControl(_ identifier: String) -> Bool {
+        app.scrollToHittableElementIfNeeded(identifier, maxSwipes: 10)
+            || app.scrollToHittableElementIfNeeded(identifier, maxSwipes: 10, direction: .down)
+    }
+}
+
+@MainActor
 final class SiriDiagnosticsUITests: SeededUITestBaseCase {
     override var additionalLaunchArguments: [String] {
         ["--uitesting-siri-diagnostics", "--ui-disable-animations",
