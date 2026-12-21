@@ -27,10 +27,10 @@
     {
       "id": "workoutMedalSharing",
       "titleKey": "Share your medals",
-      "summaryKey": "Collect illustrated medals for achievements such as running distance, strength and stair climbing. Make a feed or story image and choose whether to include your recorded values and date.",
+      "summaryKey": "Collect illustrated medals for running distance, strength and stair climbing. For an earned badge in Universe, choose whether to share its values and date in a feed or story image.",
       "symbolName": "medal",
       "area": "activity",
-      "pathKey": "In Badge Collection, open an earned medal. Choose whether to include values when sharing, then tap Share Badge and customize the image.",
+      "pathKey": "In Badge Collection, choose Universe and open an earned badge. Choose whether to include values, tap Share Badge, then customize the image.",
       "platformKey": "iPhone · iPad",
       "isRecent": true,
       "media": [
@@ -58,8 +58,8 @@
       "media": [
         {
           "assetName": "WhatsNew/Release130/SeasonalCollection",
-          "captionKey": "Browse the annual collection and switch between world and country missions.",
-          "altKey": "2027 world collection with earned, ended and upcoming mission filters"
+          "captionKey": "Select Seasonal at the top of Badge Collection to browse missions.",
+          "altKey": "Current Badge Collection with the Seasonal scope available at the top"
         },
         {
           "assetName": "WhatsNew/Release130/SeasonalMission",
@@ -139,8 +139,8 @@
         },
         {
           "assetName": "WhatsNew/Release130/FormReplay",
-          "captionKey": "This sample analysis shows how to replay a repetition and inspect movement phases.",
-          "altKey": "Sample video replay with pose overlay, playback controls and repetition phases"
+          "captionKey": "Even when the video is not retained, open a saved repetition to review its movement phases and measurements.",
+          "altKey": "Saved repetition analysis with no retained video, showing movement phases, range of motion and timing"
         }
       ]
     },

@@ -522,11 +522,24 @@
       }
     },
     "%@ / %@ stages" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$@ / %2$@ stages"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ / %2$@段階"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ / %2$@ 단계"
           }
         }
       }
@@ -826,11 +839,24 @@
       }
     },
     "%@ earned · %@ stages · %@ series" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$@ earned · %2$@ stages · %3$@ series"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "獲得%1$@個・%2$@段階・%3$@シリーズ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "획득 %1$@개 · %2$@단계 · %3$@개 시리즈"
           }
         }
       }
@@ -1848,7 +1874,27 @@
       "extractionState" : "manual"
     },
     "%@ stages" : {
-
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ stages"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@段階"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@단계"
+          }
+        }
+      }
     },
     "%@ steps" : {
       "extractionState" : "manual",
@@ -6244,29 +6290,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "365일"
-          }
-        }
-      }
-    },
-    "2027 world collection with earned, ended and upcoming mission filters" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "2027 world collection with earned, ended and upcoming mission filters"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "2027年の世界コレクションと獲得・終了・予定ミッションのフィルター"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "2027년 세계 컬렉션과 획득·종료·예정 미션 필터"
           }
         }
       }
@@ -15777,29 +15800,6 @@
         }
       }
     },
-    "Browse the annual collection and switch between world and country missions." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Browse the annual collection and switch between world and country missions."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "年別コレクションを確認し、世界・国別のミッションを切り替えます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "연도별 컬렉션을 보고 세계·국가별 미션을 선택해요."
-          }
-        }
-      }
-    },
     "Browse workouts by available time, open a suggested session, and return to your saved record. On Apple Watch, preview a workout before you start." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -20446,25 +20446,25 @@
         }
       }
     },
-    "Collect illustrated medals for achievements such as running distance, strength and stair climbing. Make a feed or story image and choose whether to include your recorded values and date." : {
+    "Collect illustrated medals for running distance, strength and stair climbing. For an earned badge in Universe, choose whether to share its values and date in a feed or story image." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Collect illustrated medals for achievements such as running distance, strength and stair climbing. Make a feed or story image and choose whether to include your recorded values and date."
+            "value" : "Collect illustrated medals for running distance, strength and stair climbing. For an earned badge in Universe, choose whether to share its values and date in a feed or story image."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ランニングの距離、筋力トレーニング、階段昇降などの達成をメダルとして集めましょう。記録値や日付の表示を選び、フィードやストーリー用の画像にできます。"
+            "value" : "ランニングの距離、筋力トレーニング、階段昇降などの達成をメダルとして集めましょう。図鑑で獲得したバッジは、フィードやストーリー用画像に記録値や日付を表示するか選べます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "러닝 거리, 근력 운동, 계단 등반으로 달성한 목표를 메달로 모아 보세요. 기록 수치와 날짜의 표시 여부를 선택해 피드나 스토리 이미지로 공유할 수 있어요."
+            "value" : "러닝 거리, 근력 운동, 계단 등반 성취를 메달로 모아요. 도감에서 획득한 배지는 피드나 스토리 이미지에 기록 수치와 날짜를 표시할지 선택할 수 있어요."
           }
         }
       }
@@ -25804,6 +25804,29 @@
     },
     "Current adjustment %@" : {
       "extractionState" : "manual"
+    },
+    "Current Badge Collection with the Seasonal scope available at the top" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current Badge Collection with the Seasonal scope available at the top"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上部の「記念日」を選べる現在のバッジコレクション"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "상단에서 기념일을 선택할 수 있는 현재 배지 컬렉션"
+          }
+        }
+      }
     },
     "Current Best" : {
       "extractionState" : "manual",
@@ -32283,6 +32306,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "수면 패턴의 규칙성을 평가합니다. 불규칙한 수면 시간은 생체리듬을 교란하고 생리적 스트레스를 증가시킵니다."
+          }
+        }
+      }
+    },
+    "Even when the video is not retained, open a saved repetition to review its movement phases and measurements." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Even when the video is not retained, open a saved repetition to review its movement phases and measurements."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "動画を保存していない場合も、保存した反復の動作フェーズと測定値を確認できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "영상을 보관하지 않은 경우에도 저장한 반복을 열어 동작 구간과 측정값을 확인해요."
           }
         }
       }
@@ -42874,25 +42920,25 @@
         }
       }
     },
-    "In Badge Collection, open an earned medal. Choose whether to include values when sharing, then tap Share Badge and customize the image." : {
+    "In Badge Collection, choose Universe and open an earned badge. Choose whether to include values, tap Share Badge, then customize the image." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In Badge Collection, open an earned medal. Choose whether to include values when sharing, then tap Share Badge and customize the image."
+            "value" : "In Badge Collection, choose Universe and open an earned badge. Choose whether to include values, tap Share Badge, then customize the image."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "バッジコレクションで獲得したメダルを開きます。共有時の記録値の表示を選び、バッジを共有して画像をカスタマイズします。"
+            "value" : "バッジコレクションで「図鑑」を選び、獲得したバッジを開きます。記録値の表示を選び、バッジを共有して画像をカスタマイズします。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "배지 컬렉션에서 획득한 메달을 열어요. 수치 포함 여부를 선택하고 배지 공유를 눌러 이미지를 꾸며 보세요."
+            "value" : "배지 컬렉션에서 도감을 선택하고 획득한 배지를 열어요. 수치 포함 여부를 선택하고 배지 공유를 눌러 이미지를 꾸며 보세요."
           }
         }
       }
@@ -74257,29 +74303,6 @@
         }
       }
     },
-    "Sample video replay with pose overlay, playback controls and repetition phases" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sample video replay with pose overlay, playback controls and repetition phases"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "サンプル動画の姿勢オーバーレイ、再生操作、反復の動作フェーズ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "예시 영상 위의 자세 표시와 재생 제어, 반복 동작 구간"
-          }
-        }
-      }
-    },
     "Sat" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -75051,6 +75074,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 iPhone에 임시 저장됨"
+          }
+        }
+      }
+    },
+    "Saved repetition analysis with no retained video, showing movement phases, range of motion and timing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved repetition analysis with no retained video, showing movement phases, range of motion and timing"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "動画を保存していない反復解析の動作フェーズ、可動域、時間"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "영상이 보관되지 않은 반복 분석에 표시된 동작 구간·가동 범위·시간"
           }
         }
       }
@@ -77465,6 +77511,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동 선택"
+          }
+        }
+      }
+    },
+    "Select Seasonal at the top of Badge Collection to browse missions." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select Seasonal at the top of Badge Collection to browse missions."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バッジコレクションの上部にある「記念日」を選びます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "배지 컬렉션 위쪽의 기념일을 선택해 미션을 살펴봐요."
           }
         }
       }
@@ -89855,29 +89924,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "요청 내용을 수정해 주세요."
-          }
-        }
-      }
-    },
-    "This sample analysis shows how to replay a repetition and inspect movement phases." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This sample analysis shows how to replay a repetition and inspect movement phases."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "サンプル解析で反復の再生と動作フェーズの確認方法を見てみましょう。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "예시 분석에서 반복 재생과 동작 구간을 확인하는 방법을 살펴봐요."
           }
         }
       }
