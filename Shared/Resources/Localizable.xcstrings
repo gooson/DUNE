@@ -521,6 +521,29 @@
         }
       }
     },
+    "%@ / %@ stages" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ / %2$@ stages"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ / %@段階"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ / %@ 단계"
+          }
+        }
+      }
+    },
     "%@ / 100" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -811,6 +834,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ 상세"
+          }
+        }
+      }
+    },
+    "%@ earned · %@ stages · %@ series" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ earned · %2$@ stages · %3$@ series"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "獲得%@個・%@段階・%@シリーズ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "획득 %@개 · %@단계 · %@개 시리즈"
           }
         }
       }
@@ -1826,6 +1872,29 @@
     },
     "%@ sets have no primary muscle data and are excluded from these percentages." : {
       "extractionState" : "manual"
+    },
+    "%@ stages" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ stages"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@段階"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@단계"
+          }
+        }
+      }
     },
     "%@ steps" : {
       "extractionState" : "manual",
