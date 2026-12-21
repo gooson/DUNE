@@ -164,6 +164,38 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         tap("share-image-date", maxSwipes: 6)
         XCTAssertNotEqual(date.value as? String, previousDateValue)
         assertSharePreview(named: "badge-current-running-share-story-date")
+
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("share-image-appearance", maxSwipes: 6))
+        let dark = app.buttons["Dark appearance"].firstMatch
+        XCTAssertTrue(dark.waitForExistence(timeout: 5))
+        dark.tap()
+        assertSharePreview(named: "badge-current-running-share-story-dark")
+        tap("share-image-theme", maxSwipes: 6)
+        let ocean = app.buttons["Ocean Cool"].firstMatch
+        XCTAssertTrue(ocean.waitForExistence(timeout: 5))
+        ocean.tap()
+        assertSharePreview(named: "badge-current-running-share-story-ocean")
+
+        tap("share-image-send", maxSwipes: 6)
+        let shareSheet = item("ActivityListView")
+        XCTAssertTrue(shareSheet.waitForExistence(timeout: 20))
+        addScreenshotAttachment(named: "badge-current-running-system-share")
+        let dismiss = app.buttons["header.closeButton"].firstMatch
+        if dismiss.exists && dismiss.isHittable {
+            dismiss.tap()
+        } else {
+            let window = app.windows.firstMatch.frame
+            let popover = shareSheet.frame
+            let candidates = [CGPoint(x: window.midX, y: popover.minY - 24),
+                              CGPoint(x: popover.minX - 24, y: popover.midY),
+                              CGPoint(x: popover.maxX + 24, y: popover.midY)]
+            guard let point = candidates.first(where: {
+                window.insetBy(dx: 12, dy: 12).contains($0) && !popover.contains($0)
+            }) else { XCTFail("No safe cancellation point outside the share popover"); return }
+            app.coordinate(withNormalizedOffset: .zero)
+                .withOffset(CGVector(dx: point.x - window.minX, dy: point.y - window.minY)).tap()
+        }
+        XCTAssertTrue(shareSheet.waitForNonExistence(timeout: 8))
         closeSharePreview()
     }
 

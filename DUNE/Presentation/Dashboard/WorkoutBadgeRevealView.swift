@@ -211,6 +211,7 @@ private extension WorkoutBadgeAward {
 private enum BadgeRevealPalette {
     static let ground = Color("BadgeRevealGround")
     static let gold = Color("BadgeRevealGold")
+    static let enamel = Color("BadgeRevealEnamel")
     static let bronze = Color("BadgeRevealBronze")
     static let goldRamp = LinearGradient(stops: [
         .init(color: bronze, location: 0),
@@ -331,24 +332,26 @@ struct WorkoutMedalArtwork: Equatable {
     let image: String
     let plaque: String
 
+    static let fallback = Self(image: "WorkoutBadges/WorkoutBadgeGoalAllRounder", plaque: "DUNE")
+
     static func goal(_ id: String) -> Self? {
         switch id {
-        case "badge-first-pr": .init(image: "WorkoutBadgeGoalFirstPR", plaque: "I")
-        case "badge-10-prs": .init(image: "WorkoutBadgeGoalPRCollector", plaque: "X")
-        case "badge-50-prs": .init(image: "WorkoutBadgeGoalPRMaster", plaque: "L")
-        case "badge-all-kinds": .init(image: "WorkoutBadgeGoalAllRounder", plaque: "ALL")
-        case "badge-1k-volume": .init(image: "WorkoutBadgeGoalVolume1K", plaque: "1K")
-        case "badge-10k-volume": .init(image: "WorkoutBadgeGoalVolume10K", plaque: "10K")
-        case "badge-100k-volume": .init(image: "WorkoutBadgeGoalVolume100K", plaque: "100K")
-        case "badge-7-streak": .init(image: "WorkoutBadgeGoalStreak7", plaque: "7 D")
-        case "badge-30-streak": .init(image: "WorkoutBadgeGoalStreak30", plaque: "30 D")
-        case "badge-100-streak": .init(image: "WorkoutBadgeGoalStreak100", plaque: "100 D")
-        case "badge-first-workout": .init(image: "WorkoutBadgeGoalFirstWorkout", plaque: "I")
-        case "badge-100-workouts": .init(image: "WorkoutBadgeGoalWorkouts100", plaque: "C")
-        case "badge-365-days": .init(image: "WorkoutBadgeGoalDays365", plaque: "365 D")
-        case "badge-10pct-improve": .init(image: "WorkoutBadgeGoalProgress", plaque: "+10%")
-        case "badge-double-lift": .init(image: "WorkoutBadgeGoalDoubleUp", plaque: "×2")
-        case "badge-sub5-pace": .init(image: "WorkoutBadgeGoalSpeedDemon", plaque: "5 MIN")
+        case "badge-first-pr": .init(image: "WorkoutBadges/WorkoutBadgeGoalFirstPR", plaque: "I")
+        case "badge-10-prs": .init(image: "WorkoutBadges/WorkoutBadgeGoalPRCollector", plaque: "X")
+        case "badge-50-prs": .init(image: "WorkoutBadges/WorkoutBadgeGoalPRMaster", plaque: "L")
+        case "badge-all-kinds": .init(image: "WorkoutBadges/WorkoutBadgeGoalAllRounder", plaque: "ALL")
+        case "badge-1k-volume": .init(image: "WorkoutBadges/WorkoutBadgeGoalVolume1K", plaque: "1K")
+        case "badge-10k-volume": .init(image: "WorkoutBadges/WorkoutBadgeGoalVolume10K", plaque: "10K")
+        case "badge-100k-volume": .init(image: "WorkoutBadges/WorkoutBadgeGoalVolume100K", plaque: "100K")
+        case "badge-7-streak": .init(image: "WorkoutBadges/WorkoutBadgeGoalStreak7", plaque: "7 D")
+        case "badge-30-streak": .init(image: "WorkoutBadges/WorkoutBadgeGoalStreak30", plaque: "30 D")
+        case "badge-100-streak": .init(image: "WorkoutBadges/WorkoutBadgeGoalStreak100", plaque: "100 D")
+        case "badge-first-workout": .init(image: "WorkoutBadges/WorkoutBadgeGoalFirstWorkout", plaque: "I")
+        case "badge-100-workouts": .init(image: "WorkoutBadges/WorkoutBadgeGoalWorkouts100", plaque: "C")
+        case "badge-365-days": .init(image: "WorkoutBadges/WorkoutBadgeGoalDays365", plaque: "365 D")
+        case "badge-10pct-improve": .init(image: "WorkoutBadges/WorkoutBadgeGoalProgress", plaque: "+10%")
+        case "badge-double-lift": .init(image: "WorkoutBadges/WorkoutBadgeGoalDoubleUp", plaque: "×2")
+        case "badge-sub5-pace": .init(image: "WorkoutBadges/WorkoutBadgeGoalSpeedDemon", plaque: "5 MIN")
         default: nil
         }
     }
@@ -373,7 +376,7 @@ struct WorkoutMedalArtwork: Equatable {
         case .yoga, .pilates, .flexibility, .taiChi, .mindAndBody, .barre, .cooldown,
              .preparationAndRecovery, .transition: "Yoga"
         }
-        return "WorkoutBadgeSport" + family
+        return "WorkoutBadges/WorkoutBadgeSport" + family
     }
 
     static func award(_ award: WorkoutBadgeAward) -> Self {
@@ -400,7 +403,7 @@ struct WorkoutMedalArtwork: Equatable {
                 return .init(image: sport(activity), plaque: recordPlaque(type))
             }
         }
-        return .init(image: "WorkoutBadgeGoalAllRounder", plaque: "DUNE")
+        return .fallback
     }
 
     private static func recordPlaque(_ type: PersonalRecordType) -> String {
@@ -435,7 +438,7 @@ struct WorkoutBadgeMedalArtwork: View {
                 .resizable()
                 .scaledToFit()
             plaque
-                .padding(.bottom, diameter * 0.035)
+                .padding(.bottom, diameter * 0.025)
         }
         .frame(width: diameter, height: diameter)
         .saturation(isUnlocked ? 1 : 0.08)
@@ -446,19 +449,19 @@ struct WorkoutBadgeMedalArtwork: View {
 
     private var plaque: some View {
         Text(verbatim: artwork.plaque)
-            .font(.system(size: diameter * 0.087, weight: .heavy, design: .serif))
+            .font(.system(size: diameter * 0.075, weight: .heavy, design: .serif))
             .tracking(diameter * 0.008)
             .lineLimit(1)
             .minimumScaleFactor(0.7)
-            .foregroundStyle(Color(red: 1, green: 0.91, blue: 0.70))
-            .padding(.horizontal, diameter * 0.077)
-            .frame(minWidth: diameter * 0.32, maxWidth: diameter * 0.73)
-            .frame(height: diameter * 0.17)
+            .foregroundStyle(BadgeRevealPalette.gold)
+            .padding(.horizontal, diameter * 0.055)
+            .fixedSize(horizontal: true, vertical: false)
+            .frame(minWidth: diameter * 0.28)
+            .frame(height: diameter * 0.135)
             .background {
                 MedalPlaqueShape().fill(BadgeRevealPalette.goldRamp)
                 MedalPlaqueShape()
-                    .fill(LinearGradient(colors: [Color(red: 0.24, green: 0.16, blue: 0.12),
-                                                  Color(red: 0.08, green: 0.07, blue: 0.10)],
+                    .fill(LinearGradient(colors: [BadgeRevealPalette.enamel, BadgeRevealPalette.ground],
                                          startPoint: .top, endPoint: .bottom))
                     .padding(diameter * 0.012)
             }

@@ -182,12 +182,12 @@ struct RewardProgressSection: View {
 
     private func badgeCard(_ badge: WorkoutBadgeDefinition) -> some View {
         VStack(spacing: DS.Spacing.xs) {
-            if let artwork = WorkoutMedalArtwork.goal(badge.id) {
-                WorkoutBadgeMedalArtwork(artwork: artwork, isUnlocked: badge.isUnlocked, diameter: badgeWidth * 0.84)
-            }
+            WorkoutBadgeMedalArtwork(artwork: WorkoutMedalArtwork.goal(badge.id) ?? .fallback,
+                                     isUnlocked: badge.isUnlocked, diameter: badgeWidth * 0.84)
 
             Text(badge.name)
                 .accessibilityIdentifier("activity-personal-records-badge-name-\(badge.id)")
+                .accessibilityValue((badge.isUnlocked ? String(localized: "Earned") : String(localized: "Locked")) + ". " + badge.description)
                 .font(.caption.weight(.medium))
                 .foregroundStyle(DS.Color.textSecondary)
                 .multilineTextAlignment(.center)

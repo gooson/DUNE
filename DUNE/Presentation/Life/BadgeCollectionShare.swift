@@ -89,7 +89,10 @@ struct BadgeCollectionShare: Identifiable {
         self.metrics = sorted.map(\.1)
     }
 
-    var displayedDate: Date? { items.count == 1 ? items.first?.earnedAt : capturedAt }
+    var displayedDate: Date? {
+        guard items.count == 1 else { return capturedAt }
+        return items.first?.earnedAt ?? metrics.first.flatMap { $0?.currentDate }
+    }
     static func displayLimit(for format: HeroShareFormat) -> Int { format == .story ? 9 : 6 }
 
     @MainActor
@@ -146,11 +149,12 @@ private struct BadgeCollectionSharePoster: View {
     }
 
     private func singleBadge(_ item: BadgeShareItem, metric: BadgeShareMetric?) -> some View {
-        VStack(spacing: isStory ? 18 : 6) {
+        let artworkSize: CGFloat = isStory ? 264 : (metric == nil ? 215 : 160)
+        return VStack(spacing: isStory ? 18 : (metric == nil ? 12 : 6)) {
             Text(verbatim: item.subtitle).font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(style.accent).multilineTextAlignment(.center).lineLimit(2)
             artwork(item)
-                .frame(width: isStory ? 264 : 160, height: isStory ? 264 : 160)
+                .frame(width: artworkSize, height: artworkSize)
             Text(verbatim: item.title).font(.system(size: 30, weight: .bold))
                 .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.7)
             if let label = metric?.recentStairLabel {

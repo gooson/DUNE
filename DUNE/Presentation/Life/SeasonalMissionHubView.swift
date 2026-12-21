@@ -473,6 +473,10 @@ private struct WorkoutBadgeCollectionView: View {
     @State private var filter: WorkoutCollectionFilter = .all
     @Environment(\.appTheme) private var theme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
+    private static let goalOrder = Dictionary(uniqueKeysWithValues: WorkoutBadgeDefinition
+        .allDefinitions(unlockedKeys: []).enumerated().map { ($0.element.id, $0.offset) })
 
     private var visible: [WorkoutCollectionBadge] {
         badges.filter {
@@ -522,7 +526,11 @@ private struct WorkoutBadgeCollectionView: View {
                 }
             }
             let activity = visible.filter { !$0.isCumulativeGoal }
-            let cumulative = visible.filter(\.isCumulativeGoal)
+            let cumulative = visible.filter(\.isCumulativeGoal).sorted {
+                let first = Self.goalOrder[$0.id] ?? Int.max
+                let second = Self.goalOrder[$1.id] ?? Int.max
+                return first == second ? $0.id < $1.id : first < second
+            }
             if !activity.isEmpty {
                 Text("Activity Medals").font(.title3.bold())
                 grid(activity)
@@ -536,7 +544,8 @@ private struct WorkoutBadgeCollectionView: View {
     }
 
     private func grid(_ entries: [WorkoutCollectionBadge]) -> some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: dynamicTypeSize.isAccessibilitySize ? 180 : 100), spacing: DS.Spacing.md)], spacing: DS.Spacing.xl) {
+        let minimum: CGFloat = dynamicTypeSize.isAccessibilitySize ? 180 : (horizontalSizeClass == .regular ? 140 : 100)
+        return LazyVGrid(columns: [GridItem(.adaptive(minimum: minimum), spacing: DS.Spacing.md)], spacing: DS.Spacing.xl) {
             ForEach(entries) { badge in
                 NavigationLink { WorkoutCollectionBadgeDetailView(badge: badge) } label: {
                     WorkoutCollectionBadgeTile(badge: badge)
@@ -584,6 +593,10 @@ private struct WorkoutCollectionBadgeTile: View {
                     .multilineTextAlignment(.center)
             }
             if !badge.isUnlocked {
+                if badge.isCumulativeGoal, badge.currentValueText == nil, let definition = badge.definition {
+                    Text(definition.description).font(.caption2).foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
                 Text("Locked").font(.caption).foregroundStyle(.secondary)
             } else if let date = !WorkoutBadgeDateRestore.shared.isRestoring
                 ? (badge.currentRecord?.date ?? (badge.recentStairValueText != nil ? badge.latestStairWorkout?.date : nil)
@@ -699,6 +712,8 @@ private struct WorkoutCollectionBadgeDetailView: View {
                         ProgressView(value: min(1, max(0, fraction)))
                             .tint(theme.accentColor)
                             .frame(maxWidth: 220)
+                            .accessibilityLabel("Goal Progress")
+                            .accessibilityValue(Text(verbatim: text))
                     }
                 }
             }
@@ -728,18 +743,19 @@ private struct WorkoutCollectionBadgeDetailView: View {
                 if let stairs = current.stairs {
                     Divider()
                     stairDetails(stairs)
-                } else if let latest = badge.latestStairWorkout {
+                }
+                if let context = current.workoutContext {
+                    workoutDetails(context, stairMetrics: current.stairs)
+                }
+                if current.stairs == nil, let latest = badge.latestStairWorkout {
                     Divider()
                     recentStairWorkout(latest)
-                } else if let context = current.workoutContext {
-                    Divider()
-                    workoutDetails(context)
                 }
             } else if badge.isUnlocked && !badge.isCumulativeGoal && badge.collectionActivityName != nil {
                 Text("Workout record unavailable").font(.footnote).foregroundStyle(.secondary)
                 if let latest = badge.latestStairWorkout { recentStairWorkout(latest) }
             }
-            if let firstValue = badge.firstAwardValueText {
+            if let firstValue = badge.firstAwardValueText, firstValue != badge.currentValueText {
                 Divider()
                 detailRow(badge.isReconstructed ? "Earliest Recorded Value" : "Value at First Unlock", value: firstValue)
                     .accessibilityIdentifier("badge-first-award-value")
@@ -748,8 +764,8 @@ private struct WorkoutCollectionBadgeDetailView: View {
     }
 
     @ViewBuilder
-    private func workoutDetails(_ context: WorkoutBadgeWorkoutContext) -> some View {
-        if let duration = context.duration,
+    private func workoutDetails(_ context: WorkoutBadgeWorkoutContext, stairMetrics: WorkoutBadgeStairMetrics?) -> some View {
+        if let duration = context.duration, stairMetrics?.duration == nil,
            badge.primaryRecordType != .longestDuration && badge.milestoneMetric != .durationSeconds {
             detailRow("Duration", value: badgeDurationText(duration))
         }
@@ -757,19 +773,26 @@ private struct WorkoutCollectionBadgeDetailView: View {
            badge.primaryRecordType != .longestDistance && badge.milestoneMetric != .distanceMeters {
             detailRow("Distance", value: (distance / 1_000).formatted(.number.precision(.fractionLength(0...2))) + " km")
         }
-        if let pace = context.averagePace, badge.primaryRecordType != .fastestPace {
+        if badge.award?.activityType == .cycling || badge.award?.activityType == .handCycling {
+            if let distance = context.distance, let duration = context.duration {
+                let speed = distance / duration * 3.6
+                if speed.isFinite {
+                    detailRow("Average Speed", value: speed.formatted(.number.precision(.fractionLength(1))) + " km/h")
+                }
+            }
+        } else if let pace = context.averagePace, badge.primaryRecordType != .fastestPace {
             detailRow("Average Pace", value: badgeDurationText(pace) + " /km")
         }
         if let rate = context.averageHeartRate {
             detailRow("Average Heart Rate", value: rate.formatted(.number.precision(.fractionLength(0))) + " bpm")
         }
-        if let calories = context.calories, badge.primaryRecordType != .highestCalories {
+        if let calories = context.calories, stairMetrics?.calories == nil, badge.primaryRecordType != .highestCalories {
             detailRow("Calories", value: calories.formatted(.number.precision(.fractionLength(0))) + " kcal")
         }
         if let elevation = context.elevationAscended, badge.primaryRecordType != .highestElevation {
             detailRow("Elevation Gain", value: elevation.formatted(.number.precision(.fractionLength(0))) + " m")
         }
-        if let steps = context.stepCount, badge.milestoneMetric != .stepCount {
+        if let steps = context.stepCount, stairMetrics?.steps == nil, badge.milestoneMetric != .stepCount {
             detailRow("Steps", value: steps.formatted(.number.precision(.fractionLength(0))))
         }
     }

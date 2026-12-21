@@ -27,12 +27,12 @@ struct BadgeCollectionShareTests {
         for family in families { #expect(UIImage(named: family) != nil) }
         let running = WorkoutMedalArtwork.award(.init(activityType: .running,
             kind: .personalRecord(.longestDistance, value: 15_000)))
-        #expect(running.image == "WorkoutBadgeSportRunning")
+        #expect(running.image == "WorkoutBadges/WorkoutBadgeSportRunning")
         #expect(running.plaque == "DIST")
         let locked = WorkoutCollectionBadge(id: "milestone-stairClimbing-durationSeconds-tier-1",
             award: nil, definition: nil, earnedAt: nil, isUnlocked: false, workoutID: nil)
         let artwork = WorkoutMedalArtwork.collection(locked)
-        #expect(artwork.image == "WorkoutBadgeSportStairs")
+        #expect(artwork.image == "WorkoutBadges/WorkoutBadgeSportStairs")
         #expect(artwork.plaque == "30 MIN")
     }
 
@@ -109,6 +109,17 @@ struct BadgeCollectionShareTests {
             earnedAt: nil, isUnlocked: true, workoutID: nil)
         let collection = BadgeCollectionShare(title: "Badges", items: [.workout(undated)])
         #expect(collection.displayedDate == nil)
+    }
+
+    @Test("current record date remains shareable if the first date is unavailable")
+    func currentDateWithoutFirst() {
+        let currentDate = Date(timeIntervalSince1970: 1_710_000_000)
+        let award = WorkoutBadgeAward(activityType: .running, kind: .personalRecord(.longestDistance, value: nil))
+        var legacy = WorkoutCollectionBadge(id: "pr-running-longestDistance", award: award, definition: nil,
+            earnedAt: nil, isUnlocked: true, workoutID: nil)
+        legacy.currentRecord = .init(value: 15_000, date: currentDate, workoutID: "private-current-id")
+        let collection = BadgeCollectionShare(title: "Badges", items: [.workout(legacy)])
+        #expect(collection.displayedDate == currentDate)
     }
 
     @Test("poster limits are six and nine, with the rest counted")

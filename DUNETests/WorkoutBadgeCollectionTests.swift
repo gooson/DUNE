@@ -213,6 +213,19 @@ struct WorkoutBadgeCollectionTests {
         #expect(current.workoutContext == .init(distance: 15_000))
     }
 
+    @Test func missingPrimaryReadingDoesNotReplaceCachedWinnerContext() throws {
+        let key = "pr-running-longestDistance"
+        let cached = PersonalRecord(type: .longestDistance, value: 15_000, date: date,
+                                    workoutID: "partial", heartRateAvg: 150)
+        let partial = WorkoutSummary(id: "partial", type: "Running", activityType: .running,
+            duration: 1_500, calories: 200, distance: nil, date: date, heartRateAvg: 140)
+        let result = WorkoutBadgeHistoryRecovery.analyze(unlocked: [key], sessions: [.init(workout: partial)],
+            history: [], records: [.running: [.longestDistance: cached]], now: date, calendar: .current)
+        let current = try #require(result.currentRecords[key])
+        #expect(current.value == 15_000)
+        #expect(current.workoutContext == .init(distance: 15_000, averageHeartRate: 150))
+    }
+
     @Test func workoutContextRejectsInvalidReadingsWithoutDerivingPace() {
         let invalid = WorkoutBadgeWorkoutContext(duration: .infinity, distance: -.infinity, calories: -1,
             averagePace: .nan, averageHeartRate: 0, elevationAscended: -1, stepCount: .nan)

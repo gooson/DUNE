@@ -371,7 +371,10 @@ enum WorkoutBadgeHistoryRecovery {
             bestImprovementPercent: improvement, bestPacePerKm: bestPace)
         // Enrich only the selected winner, even when it was not a new PR during replay (a tie).
         // Matching activity and date prevents unrelated or stale cache entries borrowing measurements.
-        let sessionsByID = Dictionary(grouping: validSessions, by: { $0.workout.id })
+        let winningWorkoutIDs = Set(currentRecords.values.map(\.workoutID))
+        let sessionsByID = winningWorkoutIDs.isEmpty ? [:]
+            : Dictionary(grouping: validSessions.filter { winningWorkoutIDs.contains($0.workout.id) },
+                         by: { $0.workout.id })
         for (key, current) in currentRecords {
             guard let entry = sessionsByID[current.workoutID]?.first(where: {
                 $0.workout.date == current.date
@@ -401,7 +404,7 @@ enum WorkoutBadgeHistoryRecovery {
                 continue
             }
             // A changed sample must not combine its context with a retained, different winning value.
-            guard measuredValue == nil || measuredValue == current.value else { continue }
+            guard measuredValue == current.value else { continue }
             var enriched = current
             enriched.workoutContext = WorkoutBadgeWorkoutContext(workout: workout)
                 .supplementing(current.workoutContext)
