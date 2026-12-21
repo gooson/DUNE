@@ -29,6 +29,11 @@ enum CompetitionError: Error {
     case unavailable
 }
 
+enum WeeklyActivityChallenge {
+    static let leaderboardID = "dune.activity.weekly.challenge.score.v1"
+    static let definitionID = "dune.activity.weekly.challenge.v1"
+}
+
 /// Each instance represents one immutable occurrence, never a moving leaderboard ID.
 @MainActor
 protocol CompetitionBoard {
@@ -48,6 +53,7 @@ protocol CompetitionClient: AnyObject {
     func board(
         event: CompetitionEvent, previous: Bool, validate: () throws -> Void
     ) async throws -> any CompetitionBoard
+    func challengeBoard(validate: () throws -> Void) async throws -> any CompetitionBoard
     func show(event: CompetitionEvent, challenge: Bool) throws
 }
 
@@ -64,6 +70,18 @@ struct CompetitionParticipation: Codable {
     var account: String
     var events: Set<CompetitionEvent>
     var receipts: [String: Receipt] = [:]
+    var challengeEnabled: Bool = false
+}
+
+extension CompetitionParticipation {
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        account = try values.decode(String.self, forKey: .account)
+        events = try values.decode(Set<CompetitionEvent>.self, forKey: .events)
+        receipts = try values.decode([String: Receipt].self, forKey: .receipts)
+        // Participation saved before the separate Best Score board is not duel consent.
+        challengeEnabled = try values.decodeIfPresent(Bool.self, forKey: .challengeEnabled) ?? false
+    }
 }
 
 @MainActor

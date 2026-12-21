@@ -211,58 +211,79 @@ struct CarouselHomeView: View {
 
     // MARK: - Carousel
 
+    private enum HomePage: Identifiable {
+        case workout(CarouselCard)
+        case seasonal(WatchSeasonalMissionSnapshot, WatchSeasonalMissionSnapshot.Event)
+        case competition(WatchCompetitionSnapshot)
+
+        var id: String {
+            switch self {
+            case .workout(let card): card.id
+            case .seasonal(_, let event): "seasonal-" + event.id
+            case .competition: "competition-summary"
+            }
+        }
+    }
+
+    private func homePages(competition: WatchCompetitionSnapshot?) -> [HomePage] {
+        var pages: [HomePage] = []
+        let mission = seasonalMissionSnapshot
+        let prioritizeMission = mission?.canStartWorkout() == true
+        if prioritizeMission, let mission, let event = mission.event {
+            pages.append(.seasonal(mission, event))
+        }
+        if let first = cards.first {
+            pages.append(.workout(first))
+        }
+        if !prioritizeMission, let mission, let event = mission.event {
+            pages.append(.seasonal(mission, event))
+        }
+        if let competition, competition.record != nil {
+            pages.append(.competition(competition))
+        }
+        pages.append(contentsOf: cards.dropFirst().map(HomePage.workout))
+        return pages
+    }
+
     private var carousel: some View {
         GeometryReader { geometry in
-            let snapshot = seasonalMissionSnapshot
-            let prioritizeMission = snapshot?.canStartWorkout() == true
+            let competition = competitionSnapshot
             ScrollView(.vertical) {
                 LazyVStack(spacing: 0) {
-                    if prioritizeMission, let snapshot, let event = snapshot.event {
-                        seasonalMissionPage(snapshot: snapshot, event: event, height: geometry.size.height)
-                    }
-                    if let first = cards.first {
-                        carouselPage(for: first, height: geometry.size.height)
-                    }
-                    if !prioritizeMission, let snapshot, let event = snapshot.event {
-                        seasonalMissionPage(snapshot: snapshot, event: event, height: geometry.size.height)
-                    }
-                    if let competition = competitionSnapshot, competition.record != nil {
-                        WatchCompetitionCard(snapshot: competition)
-                            .frame(minHeight: geometry.size.height)
-                            .id("competition-summary")
-                    }
-                    ForEach(cards.dropFirst()) { card in
-                        carouselPage(for: card, height: geometry.size.height)
+                    ForEach(homePages(competition: competition)) { page in
+                        pageContent(page, height: geometry.size.height)
+                            .id(page.id)
                     }
                 }
                 .scrollTargetLayout()
             }
-            // Align cards while permitting oversized content to remain scrollable.
-            .scrollTargetBehavior(.viewAligned)
+            // A league page between workout cards must be reachable with one swipe.
+            // Retain the existing behavior when the phone has not supplied a league record.
+            .scrollTargetBehavior(.viewAligned(limitBehavior: competition?.record == nil ? .automatic : .alwaysByOne))
             .onScrollPhaseChange { _, newPhase in
                 isCarouselScrolling = newPhase.isScrolling
             }
         }
     }
 
-    private func seasonalMissionPage(snapshot: WatchSeasonalMissionSnapshot,
-                                     event: WatchSeasonalMissionSnapshot.Event,
-                                     height: CGFloat) -> some View {
-        seasonalMissionCard(snapshot: snapshot, event: event)
-            .frame(minHeight: height)
-            .id("seasonal-" + event.id)
-    }
-
-    private func carouselPage(for card: CarouselCard, height: CGFloat) -> some View {
-        cardContent(for: card)
-            // A minimum allows long names and larger text to grow beyond one page.
-            .frame(minHeight: height)
-            .scrollTransition { content, phase in
-                content
-                    .scaleEffect(phase.isIdentity ? 1.0 : 0.95)
-                    .opacity(phase.isIdentity ? 1.0 : 0.7)
-            }
-            .id(card.id)
+    @ViewBuilder private func pageContent(_ page: HomePage, height: CGFloat) -> some View {
+        switch page {
+        case .workout(let card):
+            cardContent(for: card)
+                // A minimum allows long names and larger text to grow beyond one page.
+                .frame(minHeight: height)
+                .scrollTransition { content, phase in
+                    content
+                        .scaleEffect(phase.isIdentity ? 1.0 : 0.95)
+                        .opacity(phase.isIdentity ? 1.0 : 0.7)
+                }
+        case .seasonal(let snapshot, let event):
+            seasonalMissionCard(snapshot: snapshot, event: event)
+                .frame(minHeight: height)
+        case .competition(let snapshot):
+            WatchCompetitionCard(snapshot: snapshot)
+                .frame(minHeight: height)
+        }
     }
 
     private var seasonalMissionSnapshot: WatchSeasonalMissionSnapshot? {
@@ -284,13 +305,19 @@ struct CarouselHomeView: View {
     private var competitionSnapshot: WatchCompetitionSnapshot? {
         #if DEBUG && targetEnvironment(simulator)
         if ProcessInfo.processInfo.arguments.contains("--ui-watch-competition") {
-            let now = Date()
-            return .init(generatedAt: now, record: .init(score: 420, rank: 128, updatedAt: now,
-                                                       weekEnd: now.addingTimeInterval(86_400)))
+            return Self.competitionFixture
         }
         #endif
         return connectivity.competitionSnapshot
     }
+
+    #if DEBUG && targetEnvironment(simulator)
+    private static let competitionFixture: WatchCompetitionSnapshot = {
+        let now = Date()
+        return .init(generatedAt: now, record: .init(score: 420, rank: 128, updatedAt: now.addingTimeInterval(-60),
+                                                   weekEnd: now.addingTimeInterval(86_400)))
+    }()
+    #endif
 
     private func seasonalMissionCard(snapshot: WatchSeasonalMissionSnapshot,
                                      event: WatchSeasonalMissionSnapshot.Event) -> some View {

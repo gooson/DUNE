@@ -21,6 +21,7 @@ final class CompetitionUITests: SeededUITestBaseCase {
         if name.contains("testUnavailable") { arguments.append("--competition-unavailable") }
         if name.contains("testPublicationDisabled") { arguments.append("--competition-publication-disabled") }
         if name.contains("testCancelConnection") { arguments.append("--competition-connecting") }
+        if name.contains("testFriendChallengeSharing") { arguments.append("--competition-no-challenge") }
         return arguments
     }
 
@@ -56,7 +57,7 @@ final class CompetitionUITests: SeededUITestBaseCase {
         let fullID = "competition-" + id
         let target = app.buttons[fullID].firstMatch
         XCTAssertTrue(target.waitForExistence(timeout: 5), "Missing button: " + fullID)
-        let isNavigationRow = ["world", "friends", "previous", "score", "enable", "my-rank"].contains(id)
+        let isNavigationRow = ["world", "friends", "previous", "score", "enable", "enable-challenge", "my-rank"].contains(id)
             || id.hasPrefix("rank-")
         if isNavigationRow || !target.isHittable {
             let scroll = app.scrollViews.containing(.button, identifier: fullID).firstMatch
@@ -70,7 +71,7 @@ final class CompetitionUITests: SeededUITestBaseCase {
             waitForElement("competition-scope-world")
         case "friends":
             waitForElement("competition-scope-friends")
-        case "settings", "enable":
+        case "settings", "enable", "enable-challenge":
             waitForElement("competition-disconnect")
         case "score":
             waitForElement("competition-score-summary")
@@ -113,11 +114,13 @@ final class CompetitionUITests: SeededUITestBaseCase {
         }
         XCTAssertFalse(visible("opt-weekly").isSelected)
         XCTAssertFalse(visible("opt-five-k").isSelected)
+        XCTAssertFalse(element("opt-challenge").exists)
         XCTAssertFalse(waitForElement("competition-save").isEnabled)
         XCTAssertFalse(element("agree").exists)
         capture("A27-consent")
         tap("opt-weekly")
         XCTAssertTrue(element("opt-weekly").isSelected)
+        XCTAssertFalse(visible("opt-challenge").isSelected)
         XCTAssertFalse(element("save").isEnabled)
         visible("disclosure")
         tap("agree")
@@ -129,11 +132,14 @@ final class CompetitionUITests: SeededUITestBaseCase {
         capture("A27-agreed")
         tap("save")
         visible("event-weekly")
+        visible("enable-challenge")
+        XCTAssertFalse(element("challenge").exists)
         tap("settings")
         XCTAssertTrue(visible("opt-weekly").isSelected)
         XCTAssertTrue(visible("opt-five-k").isSelected)
         capture("A27-settings")
         tap("opt-weekly")
+        XCTAssertFalse(element("opt-challenge").exists)
         tap("opt-five-k")
         XCTAssertFalse(element("agree").exists)
         tap("save")
@@ -182,7 +188,7 @@ final class CompetitionUITests: SeededUITestBaseCase {
         openLeague()
         visible("publication-disabled")
         visible("score")
-        XCTAssertFalse(element("challenge").exists || element("save").exists)
+        XCTAssertFalse(element("challenge").exists || element("enable-challenge").exists || element("save").exists)
         capture("A24-publication-disabled")
         tap("world")
         visible("scope-world")
@@ -272,6 +278,54 @@ final class CompetitionUITests: SeededUITestBaseCase {
         waitForElement("competition-rank-4")
     }
 
+    func testFriendChallengeSharing() throws {
+        try XCTSkipIf(isPad, "Challenge sharing is configured on iPhone.")
+        openLeague()
+        XCTAssertFalse(element("challenge").exists)
+        visible("enable-challenge")
+        capture("A24-challenge-opt-in")
+        tap("enable-challenge")
+        XCTAssertTrue(visible("opt-weekly").isSelected)
+        let option = visible("opt-challenge")
+        XCTAssertFalse(option.isSelected)
+        XCTAssertTrue(option.label.contains("최고 점수"))
+        XCTAssertFalse(element("save").isEnabled)
+        capture("A27-challenge-off")
+        tap("opt-challenge")
+        XCTAssertTrue(option.isSelected)
+        XCTAssertFalse(element("save").isEnabled)
+        tap("agree")
+        XCTAssertTrue(element("save").isEnabled)
+        tap("save")
+        XCTAssertTrue(visible("challenge").wait(for: \.isEnabled, toEqual: true, timeout: 5))
+        XCTAssertFalse(element("enable-challenge").exists)
+        tap("settings")
+        XCTAssertTrue(visible("opt-challenge").isSelected)
+        capture("A27-challenge-on")
+        tap("opt-challenge")
+        XCTAssertTrue(element("opt-weekly").isSelected)
+        XCTAssertFalse(element("agree").exists)
+        tap("save")
+        visible("enable-challenge")
+        XCTAssertFalse(element("challenge").exists)
+        tap("enable-challenge")
+        XCTAssertFalse(visible("opt-challenge").isSelected)
+        XCTAssertTrue(element("opt-weekly").isSelected)
+        tap("opt-challenge")
+        tap("opt-weekly")
+        XCTAssertFalse(element("opt-challenge").exists)
+        tap("opt-weekly")
+        XCTAssertFalse(visible("opt-challenge").isSelected)
+        XCTAssertFalse(element("save").isEnabled)
+        tap("opt-challenge")
+        tap("agree")
+        tap("save")
+        let restored = visible("challenge")
+        XCTAssertTrue(restored.wait(for: \.isEnabled, toEqual: true, timeout: 5))
+        XCTAssertTrue(restored.label.contains("Game Center에서 친구를 초대"))
+        XCTAssertFalse(element("enable-challenge").exists || element("error").exists)
+    }
+
     func testSystemActionsAndBadges() {
         openLeague()
         if !isPad {
@@ -297,6 +351,9 @@ final class CompetitionUITests: SeededUITestBaseCase {
         if !isPad {
             visible("empty")
             capture("A24-empty")
+            let challenge = waitForElement("competition-challenge")
+            XCTAssertFalse(challenge.isEnabled)
+            XCTAssertTrue(challenge.label.contains("아직 점수가 없어요"))
         }
         tap("world")
         visible("ranking-empty")
@@ -308,6 +365,11 @@ final class CompetitionUITests: SeededUITestBaseCase {
         openLeague()
         visible("offline")
         capture("A24-offline")
+        if !isPad {
+            let challenge = waitForElement("competition-challenge")
+            XCTAssertFalse(challenge.isEnabled)
+            XCTAssertTrue(challenge.label.contains("점수가 동기화되면"))
+        }
         tap("refresh")
         visible("offline")
         tap("world")

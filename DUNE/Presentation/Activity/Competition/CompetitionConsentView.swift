@@ -29,13 +29,16 @@ struct CompetitionConsentView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.appTheme) private var theme
     @State private var selection: Set<CompetitionEvent>
+    @State private var shareChallenge: Bool
     @State private var acknowledgedPreview: CompetitionScores?
     @State private var saving = false
 
     private var acknowledged: Bool { acknowledgedPreview != nil }
-    private var adding: Bool { !selection.isSubset(of: model.enabledEvents) }
+    private var adding: Bool {
+        !selection.isSubset(of: model.enabledEvents) || (shareChallenge && !model.challengeEnabled)
+    }
     private var canSave: Bool {
-        guard !saving, selection != model.enabledEvents else { return false }
+        guard !saving, selection != model.enabledEvents || shareChallenge != model.challengeEnabled else { return false }
         guard adding else { return true }
         guard model.publicationAvailable, !model.isRefreshing,
               let preview = acknowledgedPreview, let scores = model.localScores,
@@ -47,6 +50,7 @@ struct CompetitionConsentView: View {
         self.model = model
         self.joining = joining
         _selection = State(initialValue: joining ? [] : model.enabledEvents)
+        _shareChallenge = State(initialValue: !joining && model.enabledEvents.contains(.weeklyActivity) && model.challengeEnabled)
     }
 
     var body: some View {
@@ -70,6 +74,10 @@ struct CompetitionConsentView: View {
                         eventButton(.weeklyActivity, identifier: "competition-opt-weekly")
                         Divider().padding(.horizontal, DS.Spacing.lg)
                         eventButton(.fiveK, identifier: "competition-opt-five-k")
+                        if selection.contains(.weeklyActivity) {
+                            Divider().padding(.horizontal, DS.Spacing.lg)
+                            challengeOption
+                        }
                     }
                 }
                 if let scores = model.localScores {
@@ -114,6 +122,7 @@ struct CompetitionConsentView: View {
         .onChange(of: model.nickname) { _, _ in
             acknowledgedPreview = nil
             selection = []
+            shareChallenge = false
         }
         .onChange(of: model.localScores) { old, new in
             if old?.week != new?.week || selection.contains(where: { old?.score(for: $0) != new?.score(for: $0) }) {
@@ -136,12 +145,13 @@ struct CompetitionConsentView: View {
         guard canSave else { return }
         saving = true
         let submitted = selection
+        let challenge = shareChallenge && submitted.contains(.weeklyActivity)
         let preview = acknowledgedPreview
         Task {
-            await model.updateConsent(events: submitted, preview: preview)
+            await model.updateConsent(events: submitted, preview: preview, challengeEnabled: challenge)
             if model.status == .previewChanged { acknowledgedPreview = nil }
             saving = false
-            if !joining, model.enabledEvents == submitted { dismiss() }
+            if !joining, model.enabledEvents == submitted, model.challengeEnabled == challenge { dismiss() }
         }
     }
 
@@ -149,6 +159,7 @@ struct CompetitionConsentView: View {
         let selected = selection.contains(event)
         return Button {
             if selected { selection.remove(event) } else { selection.insert(event) }
+            if !selection.contains(.weeklyActivity) { shareChallenge = false }
             acknowledgedPreview = nil
         } label: {
             HStack(spacing: DS.Spacing.md) {
@@ -173,6 +184,32 @@ struct CompetitionConsentView: View {
         .disabled(saving)
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityIdentifier(identifier)
+    }
+
+    private var challengeOption: some View {
+        Button {
+            shareChallenge.toggle()
+            acknowledgedPreview = nil
+        } label: {
+            HStack(alignment: .top, spacing: DS.Spacing.md) {
+                Image(systemName: "bolt.fill")
+                    .frame(width: 24).foregroundStyle(theme.accentColor)
+                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                    Text("Share Weekly Activity Scores for 1-on-1 Challenges").font(.headline)
+                    Text("Your best challenge score stays for the week, even after a downward correction. Turning this off does not erase submitted scores.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                checkmark(shareChallenge)
+            }
+            .padding(DS.Spacing.md)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(saving)
+        .accessibilityAddTraits(shareChallenge ? .isSelected : [])
+        .accessibilityIdentifier("competition-opt-challenge")
     }
 
     private var disclosure: some View {

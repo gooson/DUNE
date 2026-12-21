@@ -285,6 +285,8 @@ function initial(page){
   if(page==='result'){s.duel='finished'}
   if(page==='invite'){s.duel='idle'}
   if(['off','paused','consent','restricted'].includes(page)){s.agreed=false;s.enabled=[false,false];s.draft=[false,false];s.duel='idle'}
+  s.challengeEnabled=s.draftChallenge=s.agreed&&page!=='settings';
+  if(!s.challengeEnabled)s.duel='idle';
   if(['empty','delay','pending','refreshed'].includes(page)){s.status=page;s.page='hub';s.duel='idle'}
   return s;
 }
@@ -322,7 +324,8 @@ function hub(s){
   const main=group([eventTabs(s),inactive?card(row('settings','lock','이 종목에 참여하지 않았어요','공개할 종목 선택')):status(s)+hero(s),
     inactive?'':card(row('world','world','전 세계 순위','',`<b class="tint">${missing(s)?'—':rankNo({...s,friends:false})+'위'}</b>`)+row('friends','people','친구 순위','',`<b class="tint">${missing(s)?'—':rankNo({...s,friends:true})+'위'}</b>`))]);
   const duel=s.duel==='finished'?'지난 대결 결과':s.duel==='sent'?'수락 대기':s.duel==='active'?'진행 중':'새 대결';
-  const side=group([inactive||s.mode?'':card(row(s.duel==='idle'?'invite':s.duel==='finished'?'result':'match',s.duel==='idle'?icon('people'):avatar(s.player),'친구 대결',s.duel==='idle'?'Game Center에서 친구 초대':names[s.player]+' · '+duel,icon('bolt'))),
+  const side=group([inactive||s.mode?'':!s.challengeEnabled?card(row('settings','bolt','친구 대결','1대1 대결에 쓸 점수 공개를 설정해요.')):
+    card(row(s.duel==='idle'?'invite':s.duel==='finished'?'result':'match',s.duel==='idle'?icon('people'):avatar(s.player),'친구 대결',s.duel==='idle'?'Game Center에서 친구 초대':names[s.player]+' · '+duel,icon('bolt'))),
     card((inactive?'':row('previous','clock','지난주 결과','12월 14일 – 21일'))+row('badges',crest('flag',43),'배지 컬렉션','최근 획득 · 달리기 5K')+row('platform','cup','Game Center')),
     note('이번 주 · '+period+' (한국 시간)')]);
   return `<div class="split">${main+side}</div>`;
@@ -371,13 +374,16 @@ function challenge(s){
 }
 function consent(s){
   const first=s.page==='consent',selected=s.draft.some(Boolean);
+  const adding=s.draft.some((v,i)=>v&&!s.enabled[i])||(s.draftChallenge&&!s.challengeEnabled);
+  const changed=s.draft.some((v,i)=>v!==s.enabled[i])||s.draftChallenge!==s.challengeEnabled;
+  const challenge=s.draft[0]?btn('duelConsent',icon('bolt')+textPair('1대1 대결에 주간 활동 점수 공유','운동 기록을 수정해 점수가 낮아져도 이번 주 대결에는 최고 점수가 남아요. 공유를 꺼도 이미 보낸 점수는 삭제되지 않아요.')+tick(s.draftChallenge),'row',`role="checkbox" aria-checked="${s.draftChallenge}"`):'';
   return group([
     first?`<div class="flex hero">${crest('cup',70)}${textPair('Game Center','모래별 · 로그인됨')}</div>`:note('Game Center · 모래별'),
     '<h3>공개할 종목과 이번 주 기록</h3>',
-    card(['주간 활동','5K 타임'].map((t,i)=>btn('opt'+i,icon(i?'flag':'fire')+textPair(t,i?'실외 5km 경과 시간 · 24:18':'운동 시간으로 계산한 점수 · 420점')+tick(s.draft[i]),'row',`role="checkbox" aria-checked="${s.draft[i]}"`)).join('')),
+    card(['주간 활동','5K 타임'].map((t,i)=>btn('opt'+i,icon(i?'flag':'fire')+textPair(t,i?'실외 5km 경과 시간 · 24:18':'운동 시간으로 계산한 점수 · 420점')+tick(s.draft[i]),'row',`role="checkbox" aria-checked="${s.draft[i]}"`)).join('')+challenge),
     card(`<h3>누가 볼 수 있나요?</h3><p>${privacy}</p><p class="subtle">이번 주에 이미 마친 운동도 집계해요. 매주 월요일 오전 9시(한국 시간)에 새로 시작해요.</p><p class="subtle">선택한 종목의 점수나 시간만 Game Center에 보내요. 원본 운동 기록, 심박수, 심박 변이도, 수면은 보내지 않아요.</p>${note('공개를 꺼도 이미 제출한 기록은 남을 수 있어요.')}`,'pad stack'),
-    selected?checkbox('agree','선택한 종목의 기록을 매주 Game Center에 공개하는 데 동의해요.',s.checked):note('참여하려면 공개할 종목을 선택해 주세요.'),
-    btn('save',first?'동의하고 참여':selected?'공개 설정 저장':'모든 종목 공개 중지','primary',selected?s.checked?'':'disabled':first?'disabled':''),
+    adding?checkbox('agree','선택한 종목의 기록을 매주 Game Center에 공개하는 데 동의해요.',s.checked):first?note('참여하려면 공개할 종목을 선택해 주세요.'):'',
+    btn('save',first?'동의하고 참여':selected?'공개 설정 저장':'모든 종목 공개 중지','primary',!changed||(adding&&!s.checked)?'disabled':''),
     btn(first?'decline':'back',first?'나중에':'취소')
   ]);
 }
@@ -445,6 +451,7 @@ function act(a,i){
   if(a==='swap'){side=1-i;document.body.dataset.side=side;return}
   const s=states[i],screen=document.querySelector('[data-device-index="'+i+'"] .scroll');
   const pos=screen.scrollTop;
+  if(!s.challengeEnabled&&['invite','offer','match','send'].includes(a))a='settings';
   const go=page=>{if(page!==s.page){s.stack.push(s.page);s.page=page}};
   const home=()=>{s.stack=[];s.page=s.agreed?'hub':'off'};
   let preserve=false;
@@ -457,11 +464,14 @@ function act(a,i){
     else if(['hub','off','paused'].includes(s.page))s.page='entry';
     else home()
   }
-  else if(a==='settings'||a==='connect'){s.draft=[...s.enabled];s.checked=false;go(a==='connect'?'consent':'settings')}
-  else if(a.startsWith('opt')){const n=Number(a.slice(-1));s.draft[n]=!s.draft[n];s.checked=false;preserve=true}
+  else if(a==='settings'||a==='connect'){s.draft=[...s.enabled];s.draftChallenge=s.challengeEnabled;s.checked=false;go(a==='connect'?'consent':'settings')}
+  else if(a.startsWith('opt')){const n=Number(a.slice(-1));s.draft[n]=!s.draft[n];if(!s.draft[0])s.draftChallenge=false;s.checked=false;preserve=true}
+  else if(a==='duelConsent'&&s.draft[0]){s.draftChallenge=!s.draftChallenge;s.checked=false;preserve=true}
   else if(a==='agree'){s.checked=!s.checked;preserve=true}
   else if(a==='save'){
     const wasJoined=s.agreed;s.enabled=[...s.draft];s.agreed=s.enabled.some(Boolean);s.mode=s.enabled[0]?0:1;
+    s.challengeEnabled=s.enabled[0]&&s.draftChallenge;
+    if(!s.challengeEnabled)s.duel='idle';
     if(s.agreed){if(!wasJoined){s.status='ok';s.duel='idle'}home()}else{s.page='paused';s.stack=[]}
   }
   else if(a==='weekly'||a==='running'){const mode=+(a==='running');if(mode!==s.mode){s.mode=mode}if(device==='watch'&&s.page==='score')s.page='hub'}

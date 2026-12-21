@@ -34,6 +34,8 @@ final class CompetitionModel {
     private(set) var connection = CompetitionConnection.disconnected
     private(set) var nickname: String?
     private(set) var enabledEvents: Set<CompetitionEvent> = []
+    private(set) var challengeEnabled = false
+    private var syncedChallengeWeek: CompetitionWeek?
     private(set) var localScores: CompetitionScores?
     private(set) var isRefreshing = false
     private(set) var status = CompetitionStatus.idle
@@ -93,6 +95,7 @@ final class CompetitionModel {
             account = player.account
             nickname = player.nickname
             enabledEvents = publicationAvailable && !interactive ? store.state?.events ?? [] : []
+            challengeEnabled = enabledEvents.contains(.weeklyActivity) && store.state?.challengeEnabled == true
             connection = .connected
             await refresh(allEvents: interactive)
         } catch {
@@ -109,6 +112,7 @@ final class CompetitionModel {
         nickname = nil
         localScores = nil
         enabledEvents = []
+        challengeEnabled = false
         hasSavedConsent = false
         rankings.removeAll()
         onSummaryChange?(nil, nil)
@@ -122,6 +126,7 @@ final class CompetitionModel {
 
     private func invalidate() {
         generation = UUID()
+        syncedChallengeWeek = nil
         requestIDs.removeAll()
         needsAllEvents = false
         needsRefresh = false
@@ -131,18 +136,29 @@ final class CompetitionModel {
     }
 
     /// Revocations take effect immediately, even when a new event needs a fresh preview.
-    func updateConsent(events: Set<CompetitionEvent>, preview: CompetitionScores? = nil) async {
+    func updateConsent(
+        events: Set<CompetitionEvent>, preview: CompetitionScores? = nil, challengeEnabled requested: Bool? = nil
+    ) async {
         checkIdentity()
         guard canSubmit, connection == .connected, let account else {
             if events.isEmpty, hasSavedConsent { disconnect() }
             return
         }
+        let confirmedWeek = canOpenChallenge ? syncedChallengeWeek : nil
         invalidate()
         let token = generation
         let retained = enabledEvents.intersection(events)
+        let wantsChallenge = events.contains(.weeklyActivity) && (requested ?? challengeEnabled)
+        let keepChallenge = wantsChallenge && challengeEnabled
         do {
-            if retained != enabledEvents { try saveConsent(retained, account: account) }
-            guard !events.isSubset(of: retained) else { return }
+            if retained != enabledEvents || keepChallenge != challengeEnabled {
+                try saveConsent(retained, account: account, challenge: keepChallenge)
+            }
+            guard !events.isSubset(of: retained) || wantsChallenge != keepChallenge else {
+                // Removing only 5K does not invalidate a completed weekly confirmation.
+                if keepChallenge { syncedChallengeWeek = confirmedWeek }
+                return
+            }
             guard publicationAvailable else {
                 status = .unavailable
                 return
@@ -165,7 +181,7 @@ final class CompetitionModel {
                 status = .previewChanged
                 return
             }
-            try saveConsent(events, account: account)
+            try saveConsent(events, account: account, challenge: wantsChallenge)
             await refresh(allEvents: true, verified: latest)
         } catch {
             guard generation == token else { return }
@@ -175,15 +191,22 @@ final class CompetitionModel {
         }
     }
 
-    private func saveConsent(_ events: Set<CompetitionEvent>, account: String) throws {
+    private func saveConsent(_ events: Set<CompetitionEvent>, account: String, challenge: Bool) throws {
         rankings = rankings.filter { events.contains($0.key.event) }
         if !events.contains(.weeklyActivity) { onSummaryChange?(nil, nil) }
         var state = store.state ?? CompetitionParticipation(account: account, events: [])
         state.events = events
-        state.receipts = state.receipts.filter { key, _ in events.contains { $0.leaderboardID == key } }
+        state.challengeEnabled = challenge && events.contains(.weeklyActivity)
+        // Keep proof of this phone’s previous best only while weekly sharing remains enabled.
+        // A receipt never grants permission to read, publish or open a challenge.
+        state.receipts = state.receipts.filter { key, _ in
+            (events.contains(.weeklyActivity) && key == WeeklyActivityChallenge.leaderboardID)
+                || events.contains { $0.leaderboardID == key }
+        }
         do {
             try store.save(events.isEmpty ? nil : state)
             enabledEvents = events
+            challengeEnabled = state.challengeEnabled
             hasSavedConsent = !events.isEmpty
         } catch {
             disconnect()
@@ -244,6 +267,7 @@ final class CompetitionModel {
     }
 
     private func performRefresh(token: UUID, allEvents: Bool, verified: CompetitionScores?) async {
+        syncedChallengeWeek = nil
         let date = now()
         let week = CompetitionWeek.containing(date)
         let expired = localScores.map { $0.week != week } ?? false
@@ -315,6 +339,34 @@ final class CompetitionModel {
                 }
             }
         }
+        // The hidden Best Score board has independent authorization and no public standings.
+        // Its errors must not discard the ordinary Most Recent Score results above.
+        guard (try? validate(token, week)) != nil else { return }
+        if publicationAvailable, challengeEnabled, enabledEvents.contains(.weeklyActivity),
+           let points = localScores?.activityPoints, (1...700).contains(points) {
+            do {
+                let board = try await client.challengeBoard { try validate(token, week) }
+                try validate(token, week)
+                guard board.week == week else { throw CompetitionError.unavailable }
+                let result = try await submitIfNeeded(
+                    points, event: .weeklyActivity, board: board, token: token, challenge: true
+                )
+                try validate(token, week)
+                if result == .conflict {
+                    failure = .publishingConflict
+                } else {
+                    if result == .submitted {
+                        let remote = try await board.publishedScore()
+                        try validate(token, week)
+                        guard remote == points else { throw CompetitionError.unavailable }
+                    }
+                    if hasChallengeReceipt(for: week, points: points) { syncedChallengeWeek = week }
+                }
+            } catch {
+                guard (try? validate(token, week)) != nil else { return }
+                failure = failure ?? (client.isOffline(error) ? .offline : .unavailable)
+            }
+        }
         guard (try? validate(token, week)) != nil else { return }
         let preview = events.isEmpty ? CompetitionEvent.allCases : events
         let noEvidence = canSubmit && !preview.contains { localScores?.score(for: $0) != nil }
@@ -326,22 +378,25 @@ final class CompetitionModel {
     /// Most Recent Score has no compare-and-swap. Two devices racing the first submission
     /// still require a separate release check. Never adopt an existing remote value as our own.
     private func submitIfNeeded(
-        _ score: Int, event: CompetitionEvent, board: any CompetitionBoard, token: UUID
+        _ score: Int, event: CompetitionEvent, board: any CompetitionBoard, token: UUID, challenge: Bool = false
     ) async throws -> SubmissionResult {
         try validate(token, board.week)
         guard publicationAvailable, var state = store.state, state.account == account, state.events.contains(event),
               enabledEvents.contains(event), canSubmit, score > 0,
+              !challenge || (event == .weeklyActivity && challengeEnabled && state.challengeEnabled),
               score <= (event == .weeklyActivity ? 700 : 7 * 86_400) else { return .unchanged }
+        let leaderboardID = challenge ? WeeklyActivityChallenge.leaderboardID : event.leaderboardID
         let receipt = CompetitionParticipation.Receipt(start: board.week.start, score: score)
-        let prior = state.receipts[event.leaderboardID]
+        let prior = state.receipts[leaderboardID]
         let expected = prior?.start == board.week.start ? prior?.score : nil
         let published = try await board.publishedScore()
         try validate(token, board.week)
         guard published == expected else { return .conflict }
+        if challenge, let published, published >= score { return .unchanged }
         guard prior != receipt else { return .unchanged }
         try await board.submit(score)
         try validate(token, board.week)
-        state.receipts[event.leaderboardID] = receipt
+        state.receipts[leaderboardID] = receipt
         do {
             try store.save(state)
             return .submitted
@@ -405,10 +460,28 @@ final class CompetitionModel {
         return result
     }
 
+    private func hasChallengeReceipt(for week: CompetitionWeek, points: Int) -> Bool {
+        guard let state = store.state, state.account == account, state.challengeEnabled,
+              state.events.contains(.weeklyActivity),
+              let receipt = state.receipts[WeeklyActivityChallenge.leaderboardID] else { return false }
+        return receipt.start == week.start && (1...700).contains(points) && receipt.score >= points && receipt.score <= 700
+    }
+
+    var canOpenChallenge: Bool {
+        let week = CompetitionWeek.containing(now())
+        guard publicationAvailable, connection == .connected, let account, client.player?.account == account,
+              challengeEnabled, enabledEvents.contains(.weeklyActivity), !isRefreshing,
+              syncedChallengeWeek == week, localScores?.week == week,
+              let points = localScores?.activityPoints else { return false }
+        return hasChallengeReceipt(for: week, points: points)
+    }
+
     func showGameCenter(event: CompetitionEvent, challenge: Bool) {
         checkIdentity()
         guard connection == .connected, !publicationAvailable || enabledEvents.contains(event) else { return }
-        guard !challenge || (publicationAvailable && enabledEvents.contains(.weeklyActivity)) else { return }
+        if challenge {
+            guard event == .weeklyActivity, canOpenChallenge else { return }
+        }
         do { try client.show(event: event, challenge: challenge) } catch { status = .unavailable }
     }
 

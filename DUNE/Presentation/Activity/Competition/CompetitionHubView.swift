@@ -233,20 +233,41 @@ struct CompetitionHubView: View {
         .accessibilityIdentifier(id)
     }
 
+    private func challengeSubtitle(ready: Bool) -> String {
+        if ready { return String(localized: "Invite a friend in Game Center.") }
+        if !model.isRefreshing, let scores = model.localScores, (scores.activityPoints ?? 0) <= 0 {
+            return String(localized: "No score yet")
+        }
+        return String(localized: "You can invite a friend once your score syncs.")
+    }
+
     private var actions: some View {
         VStack(alignment: .leading, spacing: DS.Spacing.lg) {
             if event == .weeklyActivity, model.canSubmit, model.publicationAvailable {
                 StandardCard(padding: 0) {
-                    Button {
-                        model.showGameCenter(event: event, challenge: true)
-                    } label: {
-                        CompetitionRow(
-                            title: String(localized: "Friend Challenge"), icon: "bolt.fill",
-                            subtitle: String(localized: "Invite a friend or check results in Game Center.")
-                        )
+                    if model.challengeEnabled {
+                        let ready = model.canOpenChallenge
+                        Button {
+                            model.showGameCenter(event: .weeklyActivity, challenge: true)
+                        } label: {
+                            CompetitionRow(
+                                title: String(localized: "Friend Challenge"), icon: "bolt.fill",
+                                subtitle: challengeSubtitle(ready: ready)
+                            )
+                        }
+                        .buttonStyle(CardNavigationButtonStyle())
+                        .disabled(!ready)
+                        .accessibilityIdentifier("competition-challenge")
+                    } else {
+                        NavigationLink(value: ActivityDetailDestination.competitionSettings) {
+                            CompetitionRow(
+                                title: String(localized: "Friend Challenge"), icon: "bolt.fill",
+                                subtitle: String(localized: "Choose whether to share scores for 1-on-1 challenges.")
+                            )
+                        }
+                        .buttonStyle(CardNavigationButtonStyle())
+                        .accessibilityIdentifier("competition-enable-challenge")
                     }
-                    .buttonStyle(CardNavigationButtonStyle())
-                    .accessibilityIdentifier("competition-challenge")
                 }
             }
             StandardCard(padding: 0) {

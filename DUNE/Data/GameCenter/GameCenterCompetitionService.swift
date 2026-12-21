@@ -102,10 +102,11 @@ final class GameCenterCompetitionService: CompetitionClient {
         let access = GKAccessPoint.shared
         guard player != nil, !access.isPresentingGameCenter else { throw CompetitionError.unavailable }
         if challenge {
-            guard event == .weeklyActivity, !GKLocalPlayer.local.isMultiplayerGamingRestricted else {
+            guard Self.publishingEnabled, event == .weeklyActivity,
+                  !GKLocalPlayer.local.isMultiplayerGamingRestricted else {
                 throw CompetitionError.unavailable
             }
-            access.triggerForChallenges(handler: nil)
+            access.trigger(challengeDefinitionID: WeeklyActivityChallenge.definitionID, handler: nil)
         } else {
             access.trigger(leaderboardID: event.leaderboardID, playerScope: .global, timeScope: .allTime, handler: nil)
         }
@@ -114,10 +115,21 @@ final class GameCenterCompetitionService: CompetitionClient {
     func board(
         event: CompetitionEvent, previous: Bool, validate: () throws -> Void
     ) async throws -> any CompetitionBoard {
+        try await loadBoard(id: event.leaderboardID, previous: previous, validate: validate)
+    }
+
+    func challengeBoard(validate: () throws -> Void) async throws -> any CompetitionBoard {
+        guard Self.publishingEnabled else { throw CompetitionError.unavailable }
+        return try await loadBoard(id: WeeklyActivityChallenge.leaderboardID, previous: false, validate: validate)
+    }
+
+    private func loadBoard(
+        id: String, previous: Bool, validate: () throws -> Void
+    ) async throws -> any CompetitionBoard {
         try validate()
-        let boards = try await GKLeaderboard.loadLeaderboards(IDs: [event.leaderboardID])
+        let boards = try await GKLeaderboard.loadLeaderboards(IDs: [id])
         try validate()
-        guard let current = boards.first(where: { $0.baseLeaderboardID == event.leaderboardID }),
+        guard let current = boards.first(where: { $0.baseLeaderboardID == id }),
               Self.week(of: current) == CompetitionWeek.containing(Date()) else {
             throw CompetitionError.unavailable
         }
@@ -130,7 +142,7 @@ final class GameCenterCompetitionService: CompetitionClient {
         } else {
             board = current
         }
-        guard board.baseLeaderboardID == event.leaderboardID, let week = Self.week(of: board),
+        guard board.baseLeaderboardID == id, let week = Self.week(of: board),
               !previous || week.end <= Date() else { throw CompetitionError.unavailable }
         return GameCenterBoard(board: board, week: week, account: GKLocalPlayer.local.gamePlayerID)
     }

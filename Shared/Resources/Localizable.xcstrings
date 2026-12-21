@@ -18277,6 +18277,23 @@
         }
       }
     },
+    "Choose whether to share scores for 1-on-1 challenges." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1対1の対戦に使うスコアの公開設定を開きます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1대1 대결에 쓸 점수 공개를 설정해요."
+          }
+        }
+      }
+    },
     "Choose whether to sync favorites and routine plans with iCloud." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -41798,19 +41815,19 @@
         }
       }
     },
-    "Invite a friend or check results in Game Center." : {
+    "Invite a friend in Game Center." : {
       "extractionState" : "manual",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Game Centerでフレンドを招待し、結果を確認できます。"
+            "value" : "Game Centerでフレンドを招待します。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Game Center에서 친구를 초대하거나 결과를 확인해요."
+            "value" : "Game Center에서 친구를 초대해요."
           }
         }
       }
@@ -73454,6 +73471,23 @@
         }
       }
     },
+    "Share Weekly Activity Scores for 1-on-1 Challenges" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1対1の対戦で週間アクティビティのスコアを共有"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1대1 대결에 주간 활동 점수 공유"
+          }
+        }
+      }
+    },
     "Share workout" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -95966,6 +96000,23 @@
         }
       }
     },
+    "You can invite a friend once your score syncs." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スコアが同期されるとフレンドを招待できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "점수가 동기화되면 친구를 초대할 수 있어요."
+          }
+        }
+      }
+    },
     "You can keep your Quick Start favorites on this device." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -96502,6 +96553,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "계획한 취침 시각이 다가오고 있어요."
+          }
+        }
+      }
+    },
+    "Your best challenge score stays for the week, even after a downward correction. Turning this off does not erase submitted scores." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "運動記録の修正でスコアが下がっても、今週の対戦には最高スコアが残ります。共有をオフにしても送信済みのスコアは削除されません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 기록을 수정해 점수가 낮아져도 이번 주 대결에는 최고 점수가 남아요. 공유를 꺼도 이미 보낸 점수는 삭제되지 않아요."
           }
         }
       }

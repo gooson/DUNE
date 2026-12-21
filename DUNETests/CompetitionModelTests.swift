@@ -316,6 +316,191 @@ struct CompetitionModelTests {
         #expect(model.status == .loaded)
     }
 
+    @Test("Legacy weekly participation does not authorize the separate duel leaderboard")
+    func legacyChallengeConsent() async throws {
+        let client = Client()
+        let data = Data(#"{"account":"first","events":["weeklyActivity"],"receipts":{}}"#.utf8)
+        let legacy = try JSONDecoder().decode(CompetitionParticipation.self, from: data)
+        #expect(!legacy.challengeEnabled)
+        try client.store.save(legacy)
+        let model = client.model()
+        await model.refreshIfParticipating()
+        #expect(model.enabledEvents == [.weeklyActivity])
+        #expect(!model.challengeEnabled)
+        #expect(client.sent == [80])
+        #expect(client.challengeLoads == 0)
+        model.showGameCenter(event: .weeklyActivity, challenge: true)
+        #expect(client.openedChallenges == 0)
+    }
+
+    @Test("Challenge consent separately confirms the weekly preview and is revoked with weekly sharing")
+    func challengePreviewAndWithdrawal() async {
+        let client = Client()
+        let model = client.model()
+        await model.connect()
+        await model.updateConsent(events: [.weeklyActivity], preview: model.localScores)
+        let preview = model.localScores
+        client.points = 95
+        await model.updateConsent(events: [.weeklyActivity], preview: preview, challengeEnabled: true)
+        #expect(model.status == .previewChanged)
+        #expect(!model.challengeEnabled)
+        #expect(client.challengeLoads == 0)
+        await model.updateConsent(events: [.weeklyActivity], preview: model.localScores, challengeEnabled: true)
+        #expect(model.challengeEnabled)
+        #expect(client.challengeSent == [95])
+        await model.updateConsent(events: [.weeklyActivity, .fiveK], preview: model.localScores)
+        #expect(model.challengeEnabled)
+        await model.updateConsent(events: [.fiveK])
+        #expect(!model.challengeEnabled)
+        #expect(client.store.state?.challengeEnabled == false)
+        #expect(client.store.state?.receipts[WeeklyActivityChallenge.leaderboardID] == nil)
+        model.showGameCenter(event: .weeklyActivity, challenge: true)
+        #expect(client.openedChallenges == 0)
+    }
+
+    @Test("Ordinary weekly corrections never lower a confirmed challenge best")
+    func challengeBestScore() async {
+        let client = Client()
+        client.points = 500
+        let model = client.model()
+        await model.connect()
+        await model.updateConsent(events: [.weeklyActivity], preview: model.localScores, challengeEnabled: true)
+        #expect(client.store.state?.challengeEnabled == true)
+        #expect(client.store.state?.receipts.count == 2)
+        client.points = 450
+        await model.refreshIfParticipating()
+        #expect(client.sent == [500, 450])
+        #expect(client.challengeSent == [500])
+        #expect(client.store.state?.receipts[WeeklyActivityChallenge.leaderboardID]?.score == 500)
+        #expect(model.ranking(event: .weeklyActivity, scope: .world, previous: false)?.localEntry?.score == 450)
+        model.showGameCenter(event: .weeklyActivity, challenge: true)
+        #expect(client.openedChallenges == 1)
+        client.points = 520
+        await model.refresh()
+        #expect(client.challengeSent == [500, 520])
+        await model.updateConsent(events: [.weeklyActivity], challengeEnabled: false)
+        client.points = 550
+        await model.refreshIfParticipating()
+        #expect(client.sent.last == 550)
+        #expect(client.challengeSent == [500, 520])
+        #expect(client.store.state?.receipts[WeeklyActivityChallenge.leaderboardID]?.score == 520)
+        #expect(!model.challengeEnabled)
+        #expect(!model.canOpenChallenge)
+    }
+
+    @Test("Resuming a challenge in the same week verifies the retained best without publishing a lower score")
+    func challengeReenable() async {
+        let client = Client()
+        client.points = 500
+        let model = client.model()
+        await model.connect()
+        await model.updateConsent(events: [.weeklyActivity], preview: model.localScores, challengeEnabled: true)
+        #expect(model.canOpenChallenge)
+        await model.updateConsent(events: [.weeklyActivity], challengeEnabled: false)
+        client.points = 450
+        await model.refreshIfParticipating()
+        #expect(client.challengeLoads == 1)
+        #expect(client.store.state?.challengeEnabled == false)
+        #expect(!model.canOpenChallenge)
+        model.showGameCenter(event: .weeklyActivity, challenge: true)
+        #expect(client.openedChallenges == 0)
+
+        await model.updateConsent(events: [.weeklyActivity], preview: model.localScores, challengeEnabled: true)
+        #expect(client.challengeLoads == 2)
+        #expect(client.challengeSent == [500])
+        #expect(model.canOpenChallenge)
+        #expect(model.status == .loaded)
+        model.disconnect()
+        #expect(client.store.state == nil)
+        #expect(!model.canOpenChallenge)
+    }
+
+    @Test("A delayed challenge readback blocks invitations until Game Center confirms the receipt")
+    func challengeReadbackRecovery() async {
+        let client = Client()
+        client.delayChallengeReadback = true
+        let model = client.model()
+        await model.connect()
+        await model.updateConsent(events: [.weeklyActivity], preview: model.localScores, challengeEnabled: true)
+        #expect(client.challengeSent == [80])
+        #expect(!model.canOpenChallenge)
+        model.showGameCenter(event: .weeklyActivity, challenge: true)
+        #expect(client.openedChallenges == 0)
+        #expect(model.status == .unavailable)
+
+        client.delayChallengeReadback = false
+        client.beforeChallenge = {
+            #expect(!model.canOpenChallenge)
+        }
+        await model.refresh()
+        #expect(client.challengeSent == [80])
+        #expect(model.canOpenChallenge)
+        model.showGameCenter(event: .weeklyActivity, challenge: true)
+        #expect(client.openedChallenges == 1)
+        client.date = client.date.addingTimeInterval(604_800)
+        #expect(!model.canOpenChallenge)
+    }
+
+    @Test("Challenge errors and foreign values preserve ordinary standings and block invites")
+    func challengeUnavailable() async {
+        let client = Client()
+        client.failChallenge = true
+        let model = client.model()
+        await model.connect()
+        await model.updateConsent(events: [.weeklyActivity], preview: model.localScores, challengeEnabled: true)
+        #expect(model.status == .unavailable)
+        #expect(model.ranking(event: .weeklyActivity, scope: .world, previous: false)?.localEntry?.score == 80)
+        model.showGameCenter(event: .weeklyActivity, challenge: true)
+        client.failChallenge = false
+        client.challengePublished = 80
+        client.points = 110
+        await model.refresh()
+        #expect(model.status == .publishingConflict)
+        #expect(client.challengeSent.isEmpty)
+        #expect(client.sent == [80, 110])
+        model.showGameCenter(event: .weeklyActivity, challenge: true)
+        #expect(client.openedChallenges == 0)
+    }
+
+    @Test("The release gate and absent scores prevent challenge publication and invitations")
+    func challengeRequiresScoreAndGate() async {
+        let client = Client()
+        let gated = client.model(publishing: false)
+        await gated.connect()
+        await gated.updateConsent(events: [.weeklyActivity], preview: gated.localScores, challengeEnabled: true)
+        #expect(!gated.challengeEnabled)
+        #expect(!gated.canOpenChallenge)
+        gated.showGameCenter(event: .weeklyActivity, challenge: true)
+        let model = client.model()
+        client.points = nil
+        await model.connect()
+        await model.updateConsent(events: [.weeklyActivity], preview: model.localScores, challengeEnabled: true)
+        #expect(!model.canOpenChallenge)
+        model.showGameCenter(event: .weeklyActivity, challenge: true)
+        #expect(model.status == .noEvidence)
+        #expect(client.openedChallenges == 0)
+        #expect(client.challengeLoads == 0)
+        #expect(client.challengeSent.isEmpty)
+    }
+
+    @Test("Identity changes and withdrawals supersede a pending challenge board lookup", arguments: [true, false])
+    func challengeInvalidated(changeAccount: Bool) async {
+        let client = Client()
+        let model = client.model()
+        await model.connect()
+        client.beforeChallenge = {
+            if changeAccount {
+                client.account = "other"
+            } else {
+                await model.updateConsent(events: [.weeklyActivity], challengeEnabled: false)
+            }
+        }
+        await model.updateConsent(events: [.weeklyActivity], preview: model.localScores, challengeEnabled: true)
+        #expect(!model.challengeEnabled)
+        #expect(client.challengeSent.isEmpty)
+        #expect(model.connection == (changeAccount ? .disconnected : .connected))
+    }
+
     @Test("An old consent file restored after revocation cannot grant access")
     func staleConsentFile() throws {
         let id = UUID().uuidString
@@ -356,6 +541,13 @@ struct CompetitionModelTests {
         var beforeSubmission: (() async -> Void)?
         var afterSubmission: (() async -> Void)?
         var failSubmission = false
+        var challengeLoads = 0
+        var challengePublished: Int?
+        var delayChallengeReadback = false
+        var challengeSent: [Int] = []
+        var openedChallenges = 0
+        var failChallenge = false
+        var beforeChallenge: (() async -> Void)?
         var sent: [Int] = []
         var events: [CompetitionEvent] = []
         var interactive: [Bool] = []
@@ -385,7 +577,19 @@ struct CompetitionModelTests {
             if failAuthentication { throw CompetitionError.unavailable }
         }
         func disconnect() {}
-        func show(event: CompetitionEvent, challenge: Bool) throws {}
+        func show(event: CompetitionEvent, challenge: Bool) throws {
+            if challenge { openedChallenges += 1 }
+        }
+
+        func challengeBoard(validate: () throws -> Void) async throws -> any CompetitionBoard {
+            challengeLoads += 1
+            if failChallenge { throw CompetitionError.unavailable }
+            let action = beforeChallenge
+            beforeChallenge = nil
+            await action?()
+            try validate()
+            return Board(client: self, week: .containing(date), event: .weeklyActivity, challenge: true)
+        }
 
         func board(
             event: CompetitionEvent, previous: Bool, validate: () throws -> Void
@@ -403,10 +607,19 @@ struct CompetitionModelTests {
         let client: Client
         let week: CompetitionWeek
         let event: CompetitionEvent
+        var challenge = false
 
-        func publishedScore() async throws -> Int? { client.published[event] }
+        func publishedScore() async throws -> Int? {
+            if challenge { return client.delayChallengeReadback ? nil : client.challengePublished }
+            return client.published[event]
+        }
 
         func submit(_ score: Int) async throws {
+            if challenge {
+                client.challengeSent.append(score)
+                client.challengePublished = score
+                return
+            }
             if client.failSubmission { throw URLError(.notConnectedToInternet) }
             let before = client.beforeSubmission
             client.beforeSubmission = nil

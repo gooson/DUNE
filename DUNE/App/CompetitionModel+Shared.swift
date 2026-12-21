@@ -26,7 +26,10 @@ extension CompetitionModel {
         let connected = arguments.contains("--competition-connected")
         let available = !arguments.contains("--competition-publication-disabled")
         if connected, phone, available, let account = client.player?.account {
-            try? store.save(CompetitionParticipation(account: account, events: Set(CompetitionEvent.allCases)))
+            try? store.save(CompetitionParticipation(
+                account: account, events: Set(CompetitionEvent.allCases),
+                challengeEnabled: !arguments.contains("--competition-no-challenge")
+            ))
         }
         let model = CompetitionModel(
             client: client, evidence: client, store: store, canSubmit: phone, publicationAvailable: available
@@ -90,6 +93,16 @@ private final class CompetitionFixture: CompetitionClient, CompetitionEvidenceFe
     }
 
     private var published: [CompetitionEvent: Int] = [:]
+    private var bestChallengeScore: Int?
+
+    func challengeBoard(validate: () throws -> Void) async throws -> any CompetitionBoard {
+        try validate()
+        if arguments.contains("--competition-offline") { throw URLError(.notConnectedToInternet) }
+        return FixtureBoard(
+            week: .containing(Date()), client: self, event: .weeklyActivity,
+            previous: false, empty: false, challenge: true
+        )
+    }
 
     private struct FixtureBoard: CompetitionBoard {
         let week: CompetitionWeek
@@ -97,9 +110,18 @@ private final class CompetitionFixture: CompetitionClient, CompetitionEvidenceFe
         let event: CompetitionEvent
         let previous: Bool
         let empty: Bool
+        var challenge = false
 
-        func publishedScore() async throws -> Int? { client.published[event] }
-        func submit(_ score: Int) async throws { client.published[event] = score }
+        func publishedScore() async throws -> Int? {
+            challenge ? client.bestChallengeScore : client.published[event]
+        }
+        func submit(_ score: Int) async throws {
+            if challenge {
+                client.bestChallengeScore = max(client.bestChallengeScore ?? 0, score)
+            } else {
+                client.published[event] = score
+            }
+        }
 
         func ranking(scope: CompetitionScope, validate: () throws -> Void) async throws -> CompetitionRanking {
             try validate()
