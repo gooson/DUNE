@@ -167,6 +167,39 @@ final class BadgeUniverseUITests: ActivityExerciseSeededUITestBaseCase {
         tap("share-image-theme")
         XCTAssertTrue(app.staticTexts.firstMatch.waitForExistence(timeout: 5))
         addScreenshotAttachment(named: "badge-universe-share-theme-options")
+        let ocean = app.buttons["Ocean Cool"].firstMatch
+        XCTAssertTrue(ocean.waitForExistence(timeout: 5))
+        ocean.tap()
+        tapSegment(in: "share-image-appearance", index: 1)
+        XCTAssertTrue(item("share-image-preview").waitForExistence(timeout: 15))
+        let qr = app.switches["share-image-qr"].firstMatch
+        let scroll = app.scrollViews["share-image-sheet"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible("share-image-qr", in: scroll))
+        XCTAssertEqual(qr.value as? String, "1")
+        qr.tap()
+        XCTAssertEqual(qr.value as? String, "0")
+        XCTAssertTrue(item("share-image-preview").waitForExistence(timeout: 15))
+        addScreenshotAttachment(named: "badge-universe-share-ocean-dark-qr-off")
+        tap("share-image-send", maxSwipes: 6)
+        let systemShare = item("ActivityListView")
+        XCTAssertTrue(systemShare.waitForExistence(timeout: 20))
+        addScreenshotAttachment(named: "badge-universe-system-share")
+        let close = app.buttons["header.closeButton"].firstMatch
+        if close.exists && close.isHittable {
+            close.tap()
+        } else {
+            let window = app.windows.firstMatch.frame
+            let popover = systemShare.frame
+            let candidates = [CGPoint(x: window.midX, y: popover.minY - 24),
+                              CGPoint(x: popover.minX - 24, y: popover.midY),
+                              CGPoint(x: popover.maxX + 24, y: popover.midY)]
+            guard let point = candidates.first(where: { window.insetBy(dx: 12, dy: 12).contains($0) && !popover.contains($0) }) else {
+                XCTFail("Missing share popover dismissal point")
+                return
+            }
+            app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: point.x - window.minX, dy: point.y - window.minY)).tap()
+        }
+        XCTAssertTrue(systemShare.waitForNonExistence(timeout: 8))
     }
 
     func testAnnualEditionAndReadBackAfterRevisit() {

@@ -36,9 +36,9 @@ The workout and seasonal collections had different rule identities, evidence cov
 
 ## Verification
 
-The initial scoped unit test runs passed (61 reported tests and 42 reported tests, with overlapping selectors). The iPad Pro 13-inch (M5), iOS 27.3, native design-capture plan passed all eight original BadgeUniverseUITests using synthetic records. [Captured production screens and individual test IDs](../../design/phone-design-map/actual/badge-universe-2026-12-22/index.html) preserve the source screenshot hashes.
+The initial scoped unit test runs passed (61 and 42 reported tests with overlapping selectors). After review fixes the selected 48 tests across five suites and generic iOS build passed. The latest-main iPad Pro 13-inch (M5), iOS 27.3, native design-capture plan passed all nine BadgeUniverseUITests using synthetic records, including legacy share, manual refresh and pending evidence. The expanded share selector also passed after choosing a different theme, appearance and QR options, and opening and dismissing the native iOS share sheet. [17 captured production screens and individual test IDs](../../design/phone-design-map/actual/badge-universe-2026-12-22/index.html) preserve the source screenshot hashes.
 
-A distinct read-only candidate was installed on a connected iPad Pro 13-inch (M4). It opened the production collection and search UI; the contextual Apple Health read request did not complete within 180 seconds. Existing personal records and the production app were preserved. Private device data and captures are excluded from the repository, and actual HealthKit historical awards remain unverified on the physical device.
+A distinct read-only candidate was installed on a connected iPad Pro 13-inch (M4). The initial contextual Apple Health request did not complete. Following explicit permission, the candidate reconnected to HealthKit and the actual historical workout and health evidence test passed. The separate candidate ledger file was read back successfully, with real workout, sleep, vital and other health series and recorded achievement fields present. Existing personal records and the production app were preserved. Private device measurements, dates, identifiers and captures are excluded from the repository.
 
 ## Lessons learned
 
