@@ -1,7 +1,7 @@
 ---
 topic: 운동 리그 참여와 주간 알림
 date: 2026-12-21
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - docs/solutions/architecture/2026-12-21-game-center-competition-publication.md

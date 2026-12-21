@@ -126,6 +126,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-12-22 [운동 리그 참여와 주간 알림 실제 화면](actual/competition-engagement-2026-12-22/index.html)에 Today 참여 및 순위 카드, S01 Game Center 설정·알림 상태, A25 공유 설정, W10 운동 완료 요약의 원본 24장을 등록했다. iPhone 9개, iPad 2개, Duo 접힘·펼침 각 5개 사용자 경로를 통과했다. [캡처 출처 및 기기별 확인 상태](actual/competition-engagement-2026-12-22/manifest.json)에 합성 기록의 테스트와 원본을 기록한다.
+
 2026-12-21 [운동 리그 실제 화면](actual/game-center-competition-2026-12-21/index.html)에 A01, A25–A30의 실제 진입·점수 근거·동의 및 공개 설정·순위와 회차 상태를 등록했다. iPhone 12개 개별 경로 및 최신 7개 재검증, iPad 2개, Duo 접힘·펼침 각각 2개를 확인했다. 친구 대결 동의 전후와 재참여를 iPhone 및 Duo에서 검증했다. Watch H01·H02는 크라운·일반 및 빠른 스와이프로 전체 카드와 운동 시작 복귀를 확인했다. 스와이프 복귀 후 직접 시작으로 운동 세션이 열렸다. 이전 실패 증거도 보존했다. 실제 Game Center 계정 및 타사 HealthKit 실기기 검증은 남아 있다. [캡처 출처](actual/game-center-competition-2026-12-21/manifest.json) · [Duo 활성 패널](actual/game-center-competition-2026-12-21/duo-panels.json)
 
 2026-12-21 [Astra 운동 메달 실제 iPad 화면 19장](actual/astra-workout-medals-2026-12-21/index.html)을 추가했다. 누적 16종·종목별 메달, L24–L26의 최고 기록·첫 획득 기록·계단·잠긴 목표·Feed/Story·시스템 공유, A10 보상 갤러리와 T26 획득 연출을 전용 iPad Pro 13형(M5) iOS 27.3에서 확인했다. 최종 XCTest 9개 통과, 선행 9개 통과. 실제 PNG 및 검증 출처는 [캡처 인덱스](actual/astra-workout-medals-2026-12-21/capture-index.json)에 기록했다. iPhone·Duo·실물 계정 데이터는 이번 촬영 범위에 포함하지 않았다. 이후 공유 포스터 및 QR 옵션을 최신 main과 통합한 [추가 실제 iPad 화면 14장](actual/astra-workout-medals-2026-12-21/integrated-sharing/index.html)과 최종 선택 UI 5건 통과를 등록했다.
