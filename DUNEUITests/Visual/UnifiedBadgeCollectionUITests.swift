@@ -148,7 +148,9 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         let date = app.switches["share-image-date"].firstMatch
         XCTAssertTrue(date.waitForExistence(timeout: 5))
         let previousDateValue = date.value as? String
-        tap("share-image-date", maxSwipes: 6)
+        let scroll = app.scrollViews["share-image-sheet"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible("share-image-date", in: scroll))
+        date.tap()
         XCTAssertNotEqual(date.value as? String, previousDateValue)
         assertSharePreview(named: "badge-collection-share-story-date-preview")
 
@@ -168,7 +170,9 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         let qr = app.switches["share-image-qr"].firstMatch
         XCTAssertTrue(qr.waitForExistence(timeout: 5))
         XCTAssertEqual(qr.value as? String, "0")
-        tap("share-image-qr", maxSwipes: 6)
+        let scroll = app.scrollViews["share-image-sheet"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible("share-image-qr", in: scroll))
+        qr.tap()
         XCTAssertEqual(qr.value as? String, "1")
         assertSharePreview(named: "badge-collection-qr-on")
         closeSharePreview()
