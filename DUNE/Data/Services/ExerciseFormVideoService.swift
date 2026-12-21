@@ -1,6 +1,8 @@
 #if !os(visionOS)
 @preconcurrency import AVFoundation
 import CoreTransferable
+import CoreGraphics
+import CoreML
 import Foundation
 import UniformTypeIdentifiers
 @preconcurrency import Vision
@@ -43,6 +45,13 @@ struct FormVideoImport: Transferable, Sendable {
 
 /// Serial, bounded offline pose extraction. The caller owns and cleans up the source URL.
 struct ExerciseFormVideoService: Sendable {
+    typealias PoseDetector = @Sendable (CGImage) throws -> [String: CGPoint]
+    private let poseDetector: PoseDetector
+
+    init(poseDetector: PoseDetector? = nil) {
+        self.poseDetector = poseDetector ?? { image in try Self.detectPose(image) }
+    }
+
     func sample(
         url: URL,
         calibration: FormBarbellCalibration? = nil,
@@ -60,6 +69,7 @@ struct ExerciseFormVideoService: Sendable {
         let duration = try await asset.load(.duration).seconds
         try Task.checkCancellation()
         guard duration.isFinite, duration > 0, duration <= 300 else { throw ExerciseFormVideoError.invalidVideo }
+        let detectPose = poseDetector
         let worker = Task.detached(priority: .userInitiated) {
             let generator = AVAssetImageGenerator(asset: asset)
             generator.appliesPreferredTrackTransform = true
@@ -84,17 +94,7 @@ struct ExerciseFormVideoService: Sendable {
                 }
                 lastTimestamp = actual.seconds
                 let imageSize = CGSize(width: image.width, height: image.height)
-                let handler = VNImageRequestHandler(cgImage: image, orientation: .up, options: [:])
-                let request = VNDetectHumanBodyPoseRequest()
-                try handler.perform([request])
-                var points: [String: CGPoint] = [:]
-                if let observation = request.results?.first {
-                    for (joint, name) in Self.joints {
-                        if let point = try? observation.recognizedPoint(joint), point.confidence >= 0.3 {
-                            points[name] = point.location
-                        }
-                    }
-                }
+                let points = try detectPose(image)
                 var barbellCenter: CGPoint?
                 if let calibration, !trackingLost {
                     if tracker == nil {
@@ -126,6 +126,30 @@ struct ExerciseFormVideoService: Sendable {
         } onCancel: {
             worker.cancel()
         }
+    }
+
+    private static func detectPose(_ image: CGImage) throws -> [String: CGPoint] {
+        let handler = VNImageRequestHandler(cgImage: image, orientation: .up, options: [:])
+        let request = VNDetectHumanBodyPoseRequest()
+        #if targetEnvironment(simulator)
+        // The simulator may expose only CPU compute. Select it only when Vision reports support.
+        if let stages = try? request.supportedComputeStageDevices {
+            for (stage, devices) in stages {
+                if let cpu = devices.first(where: { if case .cpu = $0 { return true }; return false }) {
+                    request.setComputeDevice(cpu, for: stage)
+                }
+            }
+        }
+        #endif
+        try handler.perform([request])
+        guard let observation = request.results?.first else { return [:] }
+        var points: [String: CGPoint] = [:]
+        for (joint, name) in Self.joints {
+            if let point = try? observation.recognizedPoint(joint), point.confidence >= 0.3 {
+                points[name] = point.location
+            }
+        }
+        return points
     }
 
     private static let joints: [(VNHumanBodyPoseObservation.JointName, String)] = [

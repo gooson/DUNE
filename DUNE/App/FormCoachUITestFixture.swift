@@ -1,13 +1,30 @@
 #if DEBUG && !os(visionOS)
 import Foundation
+import SwiftData
 
 /// Only touches two reserved report packages in the simulator's app container.
 @MainActor
 enum FormCoachUITestFixture {
     static let priorID = UUID(uuidString: "F0C00000-0000-4000-8000-000000000001")!
     static let currentID = UUID(uuidString: "F0C00000-0000-4000-8000-000000000002")!
+    static let linkedWorkoutID = UUID(uuidString: "F0C00000-0000-4000-8000-000000000003")!
 
-    static func seedIfRequested() {
+    /// With the explicit test-only flag, exercise the actual decoder, report UI and
+    /// persistence independently of unsupported simulator Vision compute resources.
+    static func videoService() -> ExerciseFormVideoService {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard arguments.contains("--uitesting"), arguments.contains("--ui-form-coach-fixture") else {
+            return ExerciseFormVideoService()
+        }
+        if arguments.contains("--ui-form-coach-fail-analysis") {
+            return ExerciseFormVideoService(poseDetector: { _ in throw FixturePoseError.unavailable })
+        }
+        return ExerciseFormVideoService(poseDetector: { _ in [:] })
+    }
+
+    private enum FixturePoseError: Error { case unavailable }
+
+    static func seedIfRequested(context: ModelContext) {
         let arguments = ProcessInfo.processInfo.arguments
         guard arguments.contains("--uitesting"), arguments.contains("--ui-form-coach-fixture") else { return }
         let store = ExerciseFormReportStore.shared
@@ -17,8 +34,9 @@ enum FormCoachUITestFixture {
             // joint observations are synthetic input and do not describe this asset.
             let video = Bundle.main.url(forResource: "patisserie", withExtension: "mp4", subdirectory: "ArtistEditions")
             guard let video else { assertionFailure("Missing Form Coach UI video fixture"); return }
+            let linked = try context.fetch(FetchDescriptor<ExerciseRecord>()).first { $0.id == linkedWorkoutID }
             try store.save(report: makeReport(id: priorID, score: 72, offset: -3600), videoURL: nil, recordID: nil, setID: nil)
-            try store.save(report: makeReport(id: currentID, score: 84, offset: 0), videoURL: video, recordID: nil, setID: nil)
+            try store.save(report: makeReport(id: currentID, score: 84, offset: 0), videoURL: video, recordID: linked?.id, setID: linked?.completedSets.first?.id)
         } catch {
             assertionFailure("Failed to seed form coach fixture: \(error)")
         }

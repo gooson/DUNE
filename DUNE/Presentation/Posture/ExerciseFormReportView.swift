@@ -489,7 +489,9 @@ struct FormReportLibraryView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
             .task { await reload() }
-            .sheet(item: $selection, onDismiss: { Task { await reload() } }) { saved in ExerciseFormReportView(saved: saved) }
+            .sheet(item: $selection, onDismiss: { Task { await reload() } }) { saved in
+                ExerciseFormReportView(saved: saved).presentationSizing(.page)
+            }
         }
     }
 

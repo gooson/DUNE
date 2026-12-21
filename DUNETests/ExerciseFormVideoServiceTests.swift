@@ -34,13 +34,14 @@ struct ExerciseFormVideoServiceTests {
     }
 
     @Test func samplesBundledVideoWithRealTimelineAndNoUncalibratedBarPath() async throws {
-        let sample = try await ExerciseFormVideoService().sample(url: sampleURL())
+        let sample = try await ExerciseFormVideoService(poseDetector: { _ in [:] }).sample(url: sampleURL())
         #expect(sample.duration > 0)
         #expect(!sample.frames.isEmpty)
         #expect(sample.frames.allSatisfy { $0.time.isFinite && $0.time >= 0 && $0.time <= sample.duration + 0.1 })
         #expect(zip(sample.frames, sample.frames.dropFirst()).allSatisfy { $0.0.time < $0.1.time })
         #expect(sample.frames.allSatisfy { $0.imageSize.width > 0 && $0.imageSize.height > 0 })
         #expect(sample.frames.allSatisfy { $0.barbellCenter == nil })
+        #expect(sample.frames.allSatisfy { $0.keypoints.isEmpty })
     }
 
     @Test func cancellationStopsOfflineSampling() async throws {

@@ -4,9 +4,11 @@
 final class ExerciseFormCoachUITests: SeededUITestBaseCase {
     private let currentReportID = "F0C00000-0000-4000-8000-000000000002"
     private let priorReportID = "F0C00000-0000-4000-8000-000000000001"
+    private let linkedWorkoutID = "F0C00000-0000-4000-8000-000000000003"
     override var initialTabSelectionArgument: String? { "wellness" }
     override var additionalLaunchArguments: [String] {
-        ["--ui-form-coach-fixture", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        ["--ui-form-coach-fixture", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"] +
+            (name.contains("AnalysisError") ? ["--ui-form-coach-fail-analysis"] : [])
     }
 
     private func openCoach() {
@@ -44,7 +46,14 @@ final class ExerciseFormCoachUITests: SeededUITestBaseCase {
         XCTAssertTrue(fallback.waitForExistence(timeout: 10))
         app.buttons["realtime-camera-retry"].tap()
         XCTAssertTrue(fallback.waitForExistence(timeout: 5))
+        capture("Form Coach camera fallback and recording controls")
         let picker = app.buttons["realtime-exercise-picker-button"]
+        picker.tap()
+        let press = app.buttons["posture-exercise-push-press"]
+        if !press.isHittable { app.swipeUp() }
+        XCTAssertTrue(press.waitForExistence(timeout: 5))
+        press.tap()
+        XCTAssertEqual(picker.value as? String, "push-press")
         picker.tap()
         let squat = app.buttons["posture-exercise-barbell-squat"]
         XCTAssertTrue(squat.waitForExistence(timeout: 5))
@@ -95,7 +104,7 @@ final class ExerciseFormCoachUITests: SeededUITestBaseCase {
         let rate = app.buttons["form-replay-rate"].firstMatch
         XCTAssertEqual(rate.label, "Playback speed")
         rate.tap()
-        XCTAssertTrue(rate.isEnabled)
+        XCTAssertEqual(rate.value as? String, "0.5×")
         let slider = app.sliders["form-replay-scrubber"].firstMatch
         XCTAssertTrue(slider.exists)
         slider.adjust(toNormalizedSliderPosition: 0.5)
@@ -137,6 +146,18 @@ final class ExerciseFormCoachUITests: SeededUITestBaseCase {
         XCTAssertTrue(app.staticTexts["Speed is unavailable without a tracked and calibrated barbell."].exists)
         XCTAssertTrue(app.buttons["form-report-calibrate"].exists)
         capture("Form Coach barbell path without calibration")
+        app.buttons["form-report-calibrate"].tap()
+        let region = app.descendants(matching: .any)["form-calibration-region"].firstMatch
+        XCTAssertTrue(region.waitForExistence(timeout: 10))
+        let apply = app.buttons["form-calibration-apply"].firstMatch
+        XCTAssertFalse(apply.isEnabled)
+        let from = region.coordinate(withNormalizedOffset: CGVector(dx: 0.42, dy: 0.42))
+        let to = region.coordinate(withNormalizedOffset: CGVector(dx: 0.58, dy: 0.58))
+        from.press(forDuration: 0.1, thenDragTo: to)
+        XCTAssertTrue(apply.isEnabled)
+        capture("Form Coach barbell calibration selection")
+        app.buttons["Cancel"].firstMatch.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["form-report-path"].firstMatch.exists)
     }
 
     func testDeleteSavedReportPersistsInLibrary() {
@@ -149,8 +170,7 @@ final class ExerciseFormCoachUITests: SeededUITestBaseCase {
         capture("Form Coach library after report deletion")
     }
 
-    func testVideoImportAndSaveStandaloneAnalysis() throws {
-        openCoach()
+    private func selectNativeVideo() throws {
         let album = app.buttons["form-coach-album"].firstMatch
         XCTAssertTrue(album.isEnabled)
         album.tap()
@@ -160,9 +180,18 @@ final class ExerciseFormCoachUITests: SeededUITestBaseCase {
         guard app.frame.width < 600 else { throw XCTSkip("Native photo picker grid requires phone width") }
         let tile = app.frame.width / 3
         app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: tile / 2, dy: photos.frame.maxY + tile / 2)).tap()
+    }
+
+    func testVideoImportAndSaveStandaloneAnalysis() throws {
+        openCoach()
+        try selectNativeVideo()
         let summary = app.descendants(matching: .any)["form-report-summary"].firstMatch
         XCTAssertTrue(summary.waitForExistence(timeout: 120), "A preloaded simulator video must open through the native picker")
         capture("Form Coach imported video analysis")
+        app.buttons["form-report-change-exercise"].tap()
+        let squat = app.buttons["form-report-exercise-barbell-squat"].firstMatch
+        XCTAssertTrue(squat.waitForExistence(timeout: 5))
+        squat.tap()
         app.buttons["form-report-save"].tap()
         let keep = app.switches["form-link-keep-video"].firstMatch
         XCTAssertTrue(keep.waitForExistence(timeout: 5))
@@ -179,5 +208,44 @@ final class ExerciseFormCoachUITests: SeededUITestBaseCase {
         rows.firstMatch.tap()
         XCTAssertTrue(summary.waitForExistence(timeout: 10))
         XCTAssertTrue(app.descendants(matching: .any)["form-report-saved"].firstMatch.exists)
+    }
+
+    func testAnalysisErrorRetryCancellation() throws {
+        openCoach()
+        try selectNativeVideo()
+        let retry = app.buttons["form-coach-retry"].firstMatch
+        XCTAssertTrue(retry.waitForExistence(timeout: 30))
+        capture("Form Coach analysis processing failure")
+        retry.tap()
+        XCTAssertTrue(retry.waitForExistence(timeout: 30))
+        app.buttons["form-coach-cancel-analysis"].tap()
+        XCTAssertTrue(app.buttons["form-coach-album"].waitForExistence(timeout: 8))
+        XCTAssertFalse(retry.exists)
+    }
+
+    func testLinkedWorkoutOpensSavedAnalysis() {
+        navigateToActivity()
+        let row = app.buttons["activity-recent-workout-\(linkedWorkoutID)"].firstMatch
+        for _ in 0..<8 where !row.isHittable { app.swipeUp() }
+        XCTAssertTrue(row.waitForExistence(timeout: 8))
+        row.tap()
+        let detail = app.scrollViews["exercise-session-detail-scroll"].firstMatch
+        XCTAssertTrue(detail.waitForExistence(timeout: 8))
+        let reportID = "exercise-form-report-\(currentReportID)"
+        XCTAssertTrue(app.revealFullyVisible(reportID, in: detail, maxMoves: 8))
+        capture("Form Coach linked workout record")
+        app.buttons[reportID].firstMatch.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["form-report-summary"].firstMatch.waitForExistence(timeout: 8))
+        XCTAssertEqual(app.staticTexts["form-report-score"].label, "84")
+    }
+
+    func testPhoneWatchConnectionSheet() {
+        openCoach()
+        app.buttons["form-coach-watch"].tap()
+        let continueButton = app.buttons["form-coach-watch-continue"].firstMatch
+        XCTAssertTrue(continueButton.waitForExistence(timeout: 5))
+        capture("Form Coach iPhone Watch connection")
+        continueButton.tap()
+        XCTAssertTrue(app.buttons["form-coach-library"].waitForExistence(timeout: 5))
     }
 }

@@ -52,13 +52,15 @@ final class RealtimePostureViewModel {
     private let captureService = PostureCaptureService()
     private let tracker: RealtimePoseTracker
     private let voiceCoach = FormVoiceCoach()
+    private let videoService: ExerciseFormVideoService
 
     var captureSession: AVCaptureSession { captureService.captureSession }
     var captureServiceDevice: AVCaptureDevice? { captureService.currentDevice }
 
     // MARK: - Init
 
-    init() {
+    init(videoService: ExerciseFormVideoService = ExerciseFormVideoService()) {
+        self.videoService = videoService
         self.tracker = RealtimePoseTracker(captureService: captureService)
         captureService.enablesSetRecording = true
         captureService.onSetRecordingAutoFinished = { [weak self] in
@@ -188,7 +190,7 @@ final class RealtimePostureViewModel {
             await captureService.stopSessionForAnalysis()
             do {
                 try Task.checkCancellation()
-                let sample = try await ExerciseFormVideoService().sample(url: url) { [weak self] progress in
+                let sample = try await videoService.sample(url: url) { [weak self] progress in
                     Task { @MainActor in
                         guard let self, self.operationID == id else { return }
                         self.analysisProgress = progress

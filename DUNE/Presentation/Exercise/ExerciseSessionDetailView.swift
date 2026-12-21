@@ -50,6 +50,7 @@ struct ExerciseSessionDetailView: View {
             }
         }) { saved in
             ExerciseFormReportView(saved: saved)
+                .presentationSizing(.page)
         }
         // Keep presentation ownership stable when an inspector changes width.
         .sheet(isPresented: $isCompactHistoryPresented) {

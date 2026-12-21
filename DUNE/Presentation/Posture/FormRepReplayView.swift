@@ -58,11 +58,11 @@ struct FormRepReplayView: View {
             .frame(maxWidth: 940)
             .frame(maxWidth: .infinity)
         }
+        .accessibilityIdentifier("form-replay-screen")
         }
         .background { DetailWaveBackground() }
         .navigationTitle("Repetition Replay")
         .navigationBarTitleDisplayMode(.inline)
-        .accessibilityIdentifier("form-replay-screen")
         .task {
             guard let videoURL else { return }
             player.replaceCurrentItem(with: AVPlayerItem(url: videoURL))
@@ -124,6 +124,7 @@ struct FormRepReplayView: View {
                     Text(rate == 1 ? "1×" : "0.5×").font(.headline).frame(minWidth: 44, minHeight: 44)
                 }
                 .accessibilityLabel("Playback speed")
+                .accessibilityValue(rate == 1 ? "1×" : "0.5×")
                 .accessibilityIdentifier("form-replay-rate")
                 Button { seek(time - 0.1) } label: { Image(systemName: "backward.frame.fill").frame(minWidth: 44, minHeight: 44) }
                     .accessibilityLabel("Previous frame")

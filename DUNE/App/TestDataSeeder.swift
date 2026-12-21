@@ -57,7 +57,7 @@ enum TestDataSeeder {
     @MainActor
     static func seed(into context: ModelContext, scenario: UITestSeedScenario = .defaultSeeded) {
         resetUserDefaults()
-        FormCoachUITestFixture.seedIfRequested()
+        defer { FormCoachUITestFixture.seedIfRequested(context: context) }
         if ProcessInfo.processInfo.arguments.contains("--ui-cardio-detail-reset") {
             for sport in [CardioDetailSport.running, .cycling, .stairs] {
                 UserDefaults.standard.removeObject(forKey: sport.preferenceKey)
@@ -1174,6 +1174,9 @@ enum TestDataSeeder {
                 case 2: record.id = UUID(uuidString: "8D5F2E28-8F3F-4DF2-9D68-6AB2A11BC002")!
                 default: break
                 }
+            }
+            if ProcessInfo.processInfo.arguments.contains("--ui-form-coach-fixture"), exercise.defID == "barbell-squat" {
+                record.id = FormCoachUITestFixture.linkedWorkoutID
             }
             context.insert(record)
 

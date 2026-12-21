@@ -5,7 +5,7 @@ import SwiftUI
 
 /// Realtime posture analysis view with continuous skeleton + angle overlay.
 struct RealtimePostureView: View {
-    @State private var viewModel = RealtimePostureViewModel()
+    @State private var viewModel: RealtimePostureViewModel
     @Environment(\.dismiss) private var dismiss
     @Environment(\.appTheme) private var theme
     @Environment(\.colorScheme) private var colorScheme
@@ -19,6 +19,14 @@ struct RealtimePostureView: View {
     @State private var closeAfterDiscard = false
 
     private var palette: ScoreHeroPalette { ScoreHeroPalette(theme: theme, colorScheme: colorScheme) }
+
+    init() {
+        #if DEBUG
+        _viewModel = State(initialValue: RealtimePostureViewModel(videoService: FormCoachUITestFixture.videoService()))
+        #else
+        _viewModel = State(initialValue: RealtimePostureViewModel())
+        #endif
+    }
 
     var body: some View {
         NavigationStack {
@@ -173,6 +181,7 @@ struct RealtimePostureView: View {
             }
             .sheet(item: $viewModel.report, onDismiss: viewModel.closeReport) { report in
                 ExerciseFormReportView(report: report, videoURL: viewModel.videoURL)
+                    .presentationSizing(.page)
             }
             .sheet(isPresented: $showLibrary, onDismiss: viewModel.start) {
                 FormReportLibraryView()
