@@ -384,13 +384,13 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
 
     func testCaptureHomeCardsDesignMap() throws {
         launchApp(with: LaunchConfiguration(scenario: .responsiveLayout,
-                                           additionalArguments: ["--ui-watch-design-routine"]))
+                                           additionalArguments: ["--ui-watch-design-routine", "--ui-watch-symbol-catalog"]))
         let routine = "watch-home-card-routine-00000000-0000-4000-8000-000000000001"
         captureDesignState("H01", visible: routine)
 
         launchApp(with: LaunchConfiguration(scenario: .defaultSeeded,
-                                           additionalArguments: ["--ui-watch-recent-card"]))
-        captureDesignState("H02", visible: "watch-home-card-recent-ui-test-squat")
+                                           additionalArguments: ["--ui-watch-recent-card", "--ui-watch-symbol-catalog"]))
+        captureDesignState("H02", visible: "watch-home-card-recent-barbell-squat")
 
         launchApp(with: LaunchConfiguration(scenario: .responsiveLayout))
         app.swipeUp()
