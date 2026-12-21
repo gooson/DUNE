@@ -25,12 +25,13 @@ status: draft
 - DUNE의 App ID(`com.raftel.dailve`) Game Center capability와 배포 서명 프로파일을 확인한다.
 - 별도 테스트 계정 두 개에서 참가 동의, 현재 회차 제출·조회, 세계/친구 필터, 초대 후 초기 점수, 종료 시각 및 지난 회차 조회를 확인한다. 실계정 테스트에는 합성 운동 기록을 사용한다.
 - 공개 중단 및 계정 변경 뒤 전송되지 않는 것을 확인하고, 과거 게시 점수의 삭제 요청 지원 경로와 실제 결과를 기록한다. 동일 주차의 새 유효 점수 정정도 확인한다.
+- 같은 Game Center 계정의 iPhone 두 대에서 먼저 연결한 기기의 이번 회차 게시 기록을 다른 기기가 자동으로 덮어쓰거나 승계하지 않는지 확인한다. 동시 최초 제출은 GameKit이 원자적인 비교 후 쓰기를 제공하지 않는 제한이 있으므로 해당 확인을 별도 출시 조건으로 기록한다. 공유 중단은 설정한 iPhone에 적용된다.
 - 사용자에게 표시하는 앱의 경쟁 데이터 전송과 전 세계 공개에 대해 Apple HealthKit 개인정보 보호 및 Game Center 이용 조건을 검토한다. 아래 개인정보 처리방침 변경안을 실제 공개 페이지와 App Store 개인정보 응답에 반영하고 출시한다.
 
 ## 개인정보 처리방침 변경안
 
 운동 리그 참여는 선택 사항입니다. Game Center에 연결하고 공개할 종목을 선택한 경우 해당 종목의 계산한 점수 또는 달리기 경과 시간을 Game Center에 제출합니다. Game Center의 닉네임과 점수는 전체 Game Center 사용자에게 표시될 수 있습니다. 친구 순위 보기는 조회 범위만 바꿉니다.
 
-DUNE은 운동 기록의 출처와 시간, 거리를 기기에서 확인하여 경쟁 점수를 계산합니다. 경쟁 서비스에는 운동 세부 기록, 위치, 심박수, 심박 변이도, 수면 정보가 제공되지 않습니다. 운동 리그의 공개 설정을 끄거나 연결을 해제하면 이후 점수 제출을 중지합니다. 이미 Game Center에 제출한 점수는 회차나 Apple의 데이터 처리 방식에 따라 계속 표시될 수 있습니다. 공개 결과의 삭제와 관련된 문의 경로는 실서비스 검증 뒤 안내에 추가합니다.
+DUNE은 운동 기록의 출처와 시간, 거리를 기기에서 확인하여 경쟁 점수를 계산합니다. 경쟁 서비스에는 운동 세부 기록, 위치, 심박수, 심박 변이도, 수면 정보가 제공되지 않습니다. 참여한 iPhone에서 운동 리그의 공개 설정을 끄거나 연결을 해제하면 해당 iPhone의 이후 점수 제출을 중지합니다. 이미 Game Center에 제출한 점수는 회차나 Apple의 데이터 처리 방식에 따라 계속 표시될 수 있습니다. 공개 결과의 삭제와 관련된 문의 경로는 실서비스 검증 뒤 안내에 추가합니다.
 
 참고 [Apple Game Center 순위표 설정](https://developer.apple.com/help/app-store-connect/reference/game-center/leaderboards), [Game Center 공개 범위](https://support.apple.com/en-us/105022), [HealthKit 개인정보 보호](https://developer.apple.com/documentation/healthkit/protecting-user-privacy?changes=_3_6).

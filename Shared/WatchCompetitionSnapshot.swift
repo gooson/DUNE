@@ -31,6 +31,11 @@ struct WatchCompetitionSnapshot: Codable, Hashable, Sendable {
         return date.timeIntervalSince(record.updatedAt) <= 86_400
     }
 
+    func canRestore(after withdrawal: Date?) -> Bool {
+        guard record != nil, let withdrawal else { return true }
+        return generatedAt > withdrawal
+    }
+
     /// A nil record is an explicit removal, including when participation is withdrawn.
     func shouldReplace(_ previous: Self?) -> Bool {
         guard generatedAt.timeIntervalSinceReferenceDate.isFinite,

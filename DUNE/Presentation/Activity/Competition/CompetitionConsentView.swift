@@ -160,7 +160,7 @@ struct CompetitionConsentView: View {
                 Text("This includes eligible workouts already completed this week. Only scores or times for the events you select are sent to Game Center.")
                 Text("The week starts Monday at 00:00 UTC. Each scoring day starts at 00:00 UTC.")
                 Text("Your workout details, location, heart rate, HRV and sleep stay private.")
-                Text("Turning off sharing stops new submissions. Previously published scores may remain visible.")
+                Text("Turning off sharing on this iPhone stops new submissions from this iPhone. Previously published scores may remain visible.")
                     .foregroundStyle(.secondary)
             }
             .font(.subheadline)

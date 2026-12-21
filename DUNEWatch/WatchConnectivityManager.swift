@@ -128,6 +128,7 @@ final class WatchConnectivityManager: NSObject {
 
     private(set) var seasonalMissionSnapshot: WatchSeasonalMissionSnapshot?
     private(set) var competitionSnapshot: WatchCompetitionSnapshot?
+    private static let competitionWithdrawalKey = "watch.competition.lastWithdrawal.v1"
 
     private var lastReachability = false
     private var expectedExerciseLibraryDigest: String?
@@ -529,9 +530,14 @@ final class WatchConnectivityManager: NSObject {
     }
 
     private func receiveCompetitionSnapshot(_ data: Data) {
+        let lastWithdrawal = UserDefaults.standard.object(forKey: Self.competitionWithdrawalKey) as? Date
         guard data.count <= 1024,
               let snapshot = try? JSONDecoder().decode(WatchCompetitionSnapshot.self, from: data),
+              snapshot.canRestore(after: lastWithdrawal),
               snapshot.shouldReplace(competitionSnapshot) else { return }
+        if snapshot.record == nil, lastWithdrawal.map({ snapshot.generatedAt > $0 }) ?? true {
+            UserDefaults.standard.set(snapshot.generatedAt, forKey: Self.competitionWithdrawalKey)
+        }
         competitionSnapshot = snapshot
     }
 

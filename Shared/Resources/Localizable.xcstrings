@@ -6344,23 +6344,6 @@
         }
       }
     },
-    "A score from another device is already published for this round." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "別のデバイスからこの回のスコアがすでに公開されています。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "다른 기기에서 이번 회차의 점수를 이미 공개했어요."
-          }
-        }
-      }
-    },
     "A short guided cadence can smooth out a fair or slightly elevated recovery day." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9000,6 +8983,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "달성 알림에서 펼쳐 본 획득 배지"
+          }
+        }
+      }
+    },
+    "An existing published score could not be matched to this iPhone. Updates are paused for this round." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "公開済みのスコアをこのiPhoneの記録として確認できませんでした。この回の更新を保留します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이미 공개된 점수를 이 iPhone의 기록으로 확인할 수 없어요. 이번 회차의 갱신을 보류해요."
           }
         }
       }
@@ -87531,19 +87531,19 @@
         }
       }
     },
-    "Turning off sharing stops new submissions. Previously published scores may remain visible." : {
+    "Turning off sharing on this iPhone stops new submissions from this iPhone. Previously published scores may remain visible." : {
       "extractionState" : "manual",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "公開をオフにすると新しいスコアの送信を停止します。公開済みのスコアは残る場合があります。"
+            "value" : "このiPhoneで公開をオフにすると、このデバイスからの新しいスコアの送信を停止します。公開済みのスコアは残る場合があります。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "공개를 끄면 새 점수를 보내지 않아요. 이미 제출한 기록은 남을 수 있어요."
+            "value" : "이 iPhone에서 공개를 끄면 이 기기의 새 점수 제출을 중지해요. 이미 제출한 기록은 남을 수 있어요."
           }
         }
       }

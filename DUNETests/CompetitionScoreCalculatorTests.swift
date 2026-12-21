@@ -84,19 +84,35 @@ struct CompetitionScoreCalculatorTests {
         return result
     }
 
-    @Test("A verified 5K wins over duplicate summaries in either completion order")
-    func duplicateRuns() {
-        let measured = run()
-        var imported = workout(0, 1_500, active: 600)
-        imported.externalID = measured.id
-        imported.outdoorRun = [Sample(interval: imported.interval, meters: 5_000)]
+    @Test("A 10-minute summary and 25-minute run share activity identity independently of 5K evidence")
+    func duplicateRuns() throws {
+        let summaryID = try #require(UUID(uuidString: "00000000-0000-0000-0000-000000000001"))
+        let runID = try #require(UUID(uuidString: "00000000-0000-0000-0000-000000000002"))
+        let sharedID = try #require(UUID(uuidString: "00000000-0000-0000-0000-000000000003"))
+        let bounds = interval(0, 1_500)
+        let imported = Workout(
+            id: summaryID, externalID: sharedID, interval: bounds, activeSeconds: 600,
+            outdoorRun: [Sample(interval: bounds, meters: 5_000)]
+        )
+        var measured = Workout(
+            id: runID, externalID: sharedID, interval: bounds, activeSeconds: 1_500,
+            outdoorRun: run().outdoorRun
+        )
         let result = scores([imported, measured])
         #expect(result == scores([measured, imported]))
         #expect(result.fiveKSeconds == 1_500)
-        #expect(result.days.first?.activeMinutes == 25)
-        var other = workout(0, 1_500, active: 1_200)
-        other.externalID = measured.id
-        #expect(scores([other, imported]) == scores([imported, other]))
+        #expect(result.days.first?.activeMinutes == 10)
+        #expect(result.activityPoints == 33)
+        measured.outdoorRun = []
+        let weekly = CompetitionScoreCalculator.scores(
+            week: week, now: week.end, workouts: [measured, imported], events: [.weeklyActivity]
+        )
+        #expect(weekly.activityPoints == result.activityPoints)
+        #expect(weekly.days == result.days)
+        #expect(weekly.fiveKSeconds == nil)
+        measured.distanceUnavailable = true
+        #expect(scores([imported, measured]) == weekly)
+        #expect(scores([measured, imported]) == weekly)
     }
 
     @Test("Return only requested event scores")

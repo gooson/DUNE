@@ -44,11 +44,8 @@ struct CompetitionRankingView: View {
                 } else if model.status == .offline || model.status == .unavailable {
                     CompetitionStatusView(model: model)
                 }
-                if let ranking {
+                if let ranking, !ranking.entries.isEmpty || ranking.localEntry != nil || canShowEmpty {
                     results(ranking)
-                } else if !loading && !failed && model.status != .offline && model.status != .unavailable {
-                    Text("No rankings available for this round.")
-                        .accessibilityIdentifier("competition-ranking-empty")
                 }
                 if !previous {
                     Button {
@@ -89,6 +86,10 @@ struct CompetitionRankingView: View {
             await CompetitionDisplay.onWeekChange { await reload() }
         }
         .refreshable { await reload() }
+    }
+
+    private var canShowEmpty: Bool {
+        !loading && !failed && !model.isRefreshing && model.status != .offline && model.status != .unavailable
     }
 
     private func reload() async {

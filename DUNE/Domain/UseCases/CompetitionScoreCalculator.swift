@@ -17,13 +17,22 @@ enum CompetitionScoreCalculator {
         let windows: [Window]
         let seconds: TimeInterval?
 
-        // Query task completion order must not choose an imported summary over a verified run.
+        // Activity identity and ordering do not depend on requesting or receiving distance samples.
         func precedes(_ other: Candidate) -> Bool {
-            if (seconds != nil) != (other.seconds != nil) { return seconds != nil }
             if workout.interval != other.workout.interval { return workout.interval < other.workout.interval }
             if workout.id != other.workout.id { return workout.id.uuidString < other.workout.id.uuidString }
-            if let seconds, let otherSeconds = other.seconds, seconds != otherSeconds { return seconds < otherSeconds }
-            return workout.activeSeconds < other.workout.activeSeconds
+            if workout.activeSeconds != other.workout.activeSeconds {
+                return workout.activeSeconds < other.workout.activeSeconds
+            }
+            return workout.pauses.lexicographicallyPrecedes(other.workout.pauses)
+        }
+
+        func claim(in ids: inout Set<UUID>) -> Bool {
+            guard !ids.contains(workout.id),
+                  workout.externalID.map({ !ids.contains($0) }) ?? true else { return false }
+            ids.insert(workout.id)
+            if let externalID = workout.externalID { ids.insert(externalID) }
+            return true
         }
     }
 
@@ -54,17 +63,18 @@ enum CompetitionScoreCalculator {
             candidates.append(Candidate(workout: workout, windows: windows, seconds: seconds))
         }
 
-        var ids = Set<UUID>()
+        var activityIDs = Set<UUID>()
+        var runIDs = Set<UUID>()
         var windows: [Window] = []
         var bestRun: TimeInterval?
         for candidate in candidates.sorted(by: { $0.precedes($1) }) {
-            let workout = candidate.workout
-            guard !ids.contains(workout.id),
-                  workout.externalID.map({ !ids.contains($0) }) ?? true else { continue }
-            ids.insert(workout.id)
-            if let externalID = workout.externalID { ids.insert(externalID) }
-            if events.contains(.weeklyActivity) { windows += candidate.windows }
-            if let seconds = candidate.seconds { bestRun = min(bestRun ?? seconds, seconds) }
+            if events.contains(.weeklyActivity), candidate.claim(in: &activityIDs) {
+                windows += candidate.windows
+            }
+            // A summary without a verified distance cannot consume a duplicate's 5K slot.
+            if let seconds = candidate.seconds, candidate.claim(in: &runIDs) {
+                bestRun = min(bestRun ?? seconds, seconds)
+            }
         }
         windows.sort { $0.interval.end < $1.interval.end }
         let days = (0..<7).map { offset in

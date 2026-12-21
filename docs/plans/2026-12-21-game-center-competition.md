@@ -95,7 +95,7 @@ Most Recent Score는 HealthKit에서 기록이 삭제 또는 수정되어 양의
 2. 서버에서 조회한 활성 `GKLeaderboard` 시작·종료 범위를 사용한다. 공통 기간과 현재 시각의 완료 운동만 확인한다.
 3. `WorkoutQueryService`의 조회 로직을 활용하되 원본 `HKWorkout`의 출처·기기·`HKMetadataKeyWasUserEntered` 및 운동 시간 검증에 필요한 내부 정보를 경쟁 전용 증거에 포함한다. 현행 요약의 `isFromThisApp`만으로 기록의 신뢰도를 판단할 수 없다. 여러 앱에서 기록한 경우 원본 식별자와 종목·시간 중첩으로 중복 기여를 제한한다. 기기 수동 입력, 미래 기록, 무효 거리·시간, 기록 근거가 부족한 항목은 순위에서 제외한다.
 4. `SeasonalMissionEvaluator`의 시간 병합, 근접 중복 제거 및 미확인 데이터 처리 규칙을 참고해 범위 집계 함수를 공통으로 검증한다. 개인 미션과 경쟁 종목의 인정 조건은 각 모델에서 명시한다. 일반 운동 기록·기존 배지의 판정도 현재의 규칙을 따른다.
-5. HealthKit 배경 갱신·운동 완료·삭제 및 앱 포그라운드 복귀로 경쟁 점수를 재계산한다. 첫 버전은 등록된 iPhone에서 순위 제출을 직렬화하고 iPad·Watch는 조회/미러링을 적용하는 안이다. 여러 iPhone 간 등록 기기 변경과 오래된 제출을 막는 전환 조건을 확인한다.
+5. HealthKit 배경 갱신·운동 완료·삭제 및 앱 포그라운드 복귀로 경쟁 점수를 재계산한다. 첫 버전은 공개 동의가 저장된 iPhone에서 순위 제출을 직렬화하고 iPad·Watch는 조회/미러링을 적용한다. 같은 계정의 기존 원격 점수와 이 iPhone의 성공 영수증이 불일치하면 이번 회차 자동 덮어쓰기를 보류한다. Game Center가 원자적인 비교 후 쓰기를 제공하지 않아 두 iPhone의 동시 최초 제출은 출시 전 검증 항목이다. 공개 중단은 해당 동의를 저장한 iPhone에 적용한다.
 6. 활성 occurrence 객체와 제출 시점의 인증·동의·기간을 다시 확인한 후 `GKLeaderboard`의 반복 순위표 제출 API로 전송한다. `(gamePlayerID, leaderboardID, occurrenceStart, score)` 기준으로 성공 receipt를 저장해 중복 요청을 제한한다. Game Center ID는 내부 비교 용도로만 사용하며 로그·외부 서비스로 전송하지 않는다. 이전 주차에 갱신을 완료하지 못한 점수를 다음 주차로 넘겨 제출하지 않는다.
 7. `GKLeaderboard.loadEntries`로 친구·세계 범위, 내 항목과 총 참가자 수를 조회한다. 성공 시점·점수·순위를 구분하여 표시한다. Watch는 기존 `WatchSessionManager`/`WatchConnectivityManager`로 최소 요약(내 순위·점수·갱신 시각)만 미러링한다. 동의 철회 또는 계정 바뀜을 수신하면 캐시를 제거한다.
 

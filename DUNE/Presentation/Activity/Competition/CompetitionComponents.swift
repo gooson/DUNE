@@ -167,7 +167,7 @@ struct CompetitionStatusView: View {
             ProgressView("Updating scores…")
                 .accessibilityIdentifier("competition-refreshing")
         case .publishingConflict:
-            notice("A score from another device is already published for this round.", icon: "iphone", id: "conflict")
+            notice("An existing published score could not be matched to this iPhone. Updates are paused for this round.", icon: "iphone", id: "conflict")
         case .previewChanged:
             notice("Your scores changed. Review them and confirm again.", icon: "arrow.clockwise", id: "preview-changed")
         case .noEvidence:
