@@ -5,7 +5,7 @@ import UIKit
 @MainActor
 enum SpecializedSharePoster {
     static func render(card: UIImage, format: HeroShareFormat, theme: AppTheme,
-                       scheme: ColorScheme) -> UIImage? {
+                       scheme: ColorScheme, showsQR: Bool = false) -> UIImage? {
         let size = CGSize(width: 1080, height: format == .feed ? 1350 : 1920)
         guard card.size.width > 0, card.size.height > 0 else { return nil }
         let formatSettings = UIGraphicsImageRendererFormat()
@@ -22,9 +22,9 @@ enum SpecializedSharePoster {
             (edition.map { UIColor($0.accent(for: scheme)) }
                 ?? UIColor(theme.accentColor)).setFill()
             canvas.fill(CGRect(x: 0, y: 0, width: size.width, height: 12))
-            let horizontalInset: CGFloat = 84
-            let verticalInset: CGFloat = format == .feed ? 145 : 265
-            let qrCode = UIImage(named: "HeroShareStoreQR")
+            let horizontalInset: CGFloat = 48
+            let verticalInset: CGFloat = format == .feed ? 72 : 180
+            let qrCode = showsQR ? UIImage(named: "HeroShareStoreQR") : nil
             let footerHeight: CGFloat = qrCode == nil ? 0 : 116
             let available = CGSize(width: size.width - horizontalInset * 2,
                                    height: size.height - verticalInset * 2 - footerHeight)

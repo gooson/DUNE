@@ -22,6 +22,16 @@ struct PRShareServiceTests {
         )
     }
 
+    @Test("app QR is opt-in")
+    func qrChoice() {
+        let data = sampleData()
+        let hidden = PRShareService.renderPoster(data: data, accentColor: .yellow,
+            format: .feed, theme: .desertWarm, scheme: .light, showsDate: false)
+        let shown = PRShareService.renderPoster(data: data, accentColor: .yellow,
+            format: .feed, theme: .desertWarm, scheme: .light, showsDate: false, showsQR: true)
+        #expect(hidden?.pngData() != shown?.pngData())
+    }
+
     @Test("social PR posters have exact feed and story pixels")
     func socialPosterDimensions() {
         for (format, height) in [(HeroShareFormat.feed, 1350), (.story, 1920)] {

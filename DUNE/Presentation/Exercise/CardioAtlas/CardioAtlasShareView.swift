@@ -17,6 +17,7 @@ struct CardioAtlasShareView: View {
     @State private var selectedTheme: AppTheme = .desertWarm
     @State private var appearance: ColorScheme = .light
     @State private var showsDate = false
+    @State private var showsQR = false
     @State private var style: CardioAtlasShareStyle = .atlas
     @State private var showPlace = false
     @State private var trimEnds = true
@@ -50,7 +51,7 @@ struct CardioAtlasShareView: View {
 
     private var renderKey: String {
         [format.rawValue, String(describing: selectedTheme), String(describing: appearance),
-         String(showsDate), style.rawValue, String(showPlace), String(trimEnds), String(includeJourney), String(includePassport),
+         String(showsDate), String(showsQR), style.rawValue, String(showPlace), String(trimEnds), String(includeJourney), String(includePassport),
          String(location.hashValue), session.id, session.activityType.rawValue,
          String(session.date.timeIntervalSinceReferenceDate), String(session.duration),
          session.distanceMeters.map { String($0) } ?? "", String(describing: session.isIndoor),
@@ -101,6 +102,8 @@ struct CardioAtlasShareView: View {
                     }
                     .pickerStyle(.segmented)
                     Toggle("Show date", isOn: $showsDate)
+                    Toggle("Show app QR code", isOn: $showsQR)
+                        .accessibilityIdentifier("cardio-atlas-share-qr")
                     stylePicker
 
                 }
@@ -288,7 +291,7 @@ struct CardioAtlasShareView: View {
         guard !Task.isCancelled, renderID == expectedID else { return }
         if let image = renderer.uiImage,
            let poster = SpecializedSharePoster.render(card: image, format: format,
-                                                        theme: selectedTheme, scheme: appearance) {
+                                                        theme: selectedTheme, scheme: appearance, showsQR: showsQR) {
             shareImage = poster
             readyRenderKey = expectedKey
         } else {
@@ -359,6 +362,9 @@ struct CardioAtlasShareCard: View {
     var showsDate = true
 
     @Environment(\.appTheme) private var theme
+    @Environment(\.colorScheme) private var scheme
+
+    private var posterStyle: SocialShareCardStyle { .init(theme: theme, scheme: scheme) }
 
     private var distance: String? {
         guard let meters = session.distanceMeters, meters.isFinite, meters > 0 else { return nil }
@@ -366,7 +372,7 @@ struct CardioAtlasShareCard: View {
     }
 
     private var duration: String {
-        let seconds = session.duration.isFinite ? max(0, Int(session.duration.rounded())) : 0
+        let seconds = session.duration.isFinite ? Int(min(31_622_400, max(0, session.duration)).rounded()) : 0
         let hours = seconds / 3_600
         let minutes = (seconds % 3_600) / 60
         let remainder = seconds % 60
@@ -376,12 +382,18 @@ struct CardioAtlasShareCard: View {
         return String(format: "%02d:%02d", minutes, remainder)
     }
 
+    private var averagePace: String? {
+        guard let meters = session.distanceMeters, meters.isFinite, meters > 0,
+              session.duration.isFinite, session.duration > 0 else { return nil }
+        let seconds = session.duration / (meters / 1000)
+        guard seconds.isFinite, (1...86_400).contains(seconds) else { return nil }
+        return CardioEditionCard.paceValue(seconds) + " /km"
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: DS.Spacing.lg) {
             HStack {
-                Text("DUNE")
-                    .font(.caption.weight(.bold))
-                    .tracking(3)
+                posterStyle.brand
                 Spacer()
                 if showsDate {
                     Text(session.date, format: .dateTime.year().month(.abbreviated).day())
@@ -390,8 +402,8 @@ struct CardioAtlasShareCard: View {
                 }
             }
 
-            Text(session.activityType.displayName)
-                .font(.system(.largeTitle, design: .serif, weight: .medium))
+            Label(session.activityType.displayName, systemImage: session.activityType.iconName)
+                .font(.system(.title, design: .rounded, weight: .semibold))
                 .minimumScaleFactor(0.7)
                 .lineLimit(2)
 
@@ -418,7 +430,7 @@ struct CardioAtlasShareCard: View {
                     .foregroundStyle(DS.Color.textSecondary)
                     .frame(maxWidth: .infinity, minHeight: 100)
                     .background(DS.Color.surfacePrimary, in: RoundedRectangle(cornerRadius: DS.Radius.sm))
-            } else if let message = locationStatus.message {
+            } else if locationStatus != .excluded, let message = locationStatus.message {
                 Text(message)
                     .font(.caption)
                     .foregroundStyle(DS.Color.textSecondary)
@@ -440,7 +452,7 @@ struct CardioAtlasShareCard: View {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: DS.Spacing.xs) {
                     Text(distance ?? duration)
-                        .font(.system(.largeTitle, design: .rounded, weight: .semibold))
+                        .font(.system(size: 51, weight: .bold, design: .rounded))
                         .minimumScaleFactor(0.7)
                         .lineLimit(1)
                     Text(distance == nil ? "Duration" : "Distance")
@@ -453,6 +465,15 @@ struct CardioAtlasShareCard: View {
                         Text(duration).font(.title3.weight(.medium))
                         Text("Duration").font(.caption).foregroundStyle(DS.Color.textSecondary)
                     }
+                }
+            }
+
+            if let averagePace {
+                Divider()
+                HStack {
+                    Label("Average Pace", systemImage: "speedometer").font(.caption)
+                    Spacer()
+                    Text(verbatim: averagePace).font(.headline.monospacedDigit())
                 }
             }
 
@@ -472,7 +493,13 @@ struct CardioAtlasShareCard: View {
         }
         .padding(DS.Spacing.xl)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(DS.Color.cardBackground)
+        .foregroundStyle(posterStyle.ink)
+        .background(alignment: .top) {
+            ZStack(alignment: .top) {
+                posterStyle.background
+                posterStyle.artwork(.train, height: 180)
+            }
+        }
         .overlay(RoundedRectangle(cornerRadius: DS.Radius.lg).stroke(theme.accentColor.opacity(DS.Opacity.border)))
         .clipShape(RoundedRectangle(cornerRadius: DS.Radius.lg))
     }

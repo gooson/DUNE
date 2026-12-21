@@ -27,6 +27,7 @@ struct WorkoutShareCard: View {
     let weightUnit: WeightUnit
     var showsDate = true
     var socialStyle: SocialShareCardStyle? = nil
+    var minimumHeight: CGFloat = 0
 
     private var primaryInk: Color { socialStyle?.ink ?? .white }
     private var secondaryInk: Color { socialStyle?.ink.opacity(0.70) ?? .white.opacity(0.7) }
@@ -52,13 +53,17 @@ struct WorkoutShareCard: View {
             header
                 .padding(.horizontal, 20)
                 .padding(.top, 24)
-                .padding(.bottom, 16)
+                .padding(.bottom, socialStyle == nil ? 16 : 34)
+                .background { socialHeroArt }
 
             // Divider
             Rectangle()
                 .fill(socialStyle?.ink.opacity(0.18) ?? .white.opacity(0.15))
                 .frame(height: 1)
 
+            if socialStyle != nil {
+                footerStats.padding(.horizontal, 20).padding(.vertical, 16)
+            }
             // Sets summary
             setsSection
                 .padding(.horizontal, 20)
@@ -70,15 +75,18 @@ struct WorkoutShareCard: View {
                 .frame(height: 1)
 
             // Footer stats
-            footerStats
-                .padding(.horizontal, 20)
-                .padding(.vertical, 16)
+            if socialStyle == nil {
+                footerStats.padding(.horizontal, 20).padding(.vertical, 16)
+            } else {
+                Spacer(minLength: 0)
+            }
 
             // Branding
             branding
                 .padding(.bottom, 16)
         }
         .frame(width: 360)
+        .frame(minHeight: minimumHeight)
         .background {
             if let socialStyle { socialStyle.background } else { ShareCardPalette.backgroundGradient }
         }
@@ -89,9 +97,28 @@ struct WorkoutShareCard: View {
         )
     }
 
+    @ViewBuilder
+    private var socialHeroArt: some View {
+        if let socialStyle,
+           let poster = ArtistThemeEdition.forTheme(socialStyle.theme)?.artwork(for: .train, scheme: socialStyle.scheme).poster {
+            Image(uiImage: poster)
+                .resizable()
+                .scaledToFill()
+                .frame(width: 360, height: 130)
+                .clipped()
+                .overlay {
+                    LinearGradient(colors: [socialStyle.backgroundColor.opacity(0.90),
+                                            socialStyle.backgroundColor.opacity(0.45)],
+                                   startPoint: .leading, endPoint: .trailing)
+                }
+        }
+    }
+
     // MARK: - Header
 
     private var header: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            if let socialStyle { socialStyle.brand }
         HStack(spacing: 12) {
             Image(systemName: data.exerciseIcon)
                 .font(.title2)
@@ -123,6 +150,7 @@ struct WorkoutShareCard: View {
                         .foregroundStyle(.orange.opacity(0.7))
                 }
             }
+        }
         }
     }
 
@@ -301,6 +329,28 @@ struct SocialShareCardStyle {
     private var surface: Color {
         edition?.surface(for: scheme) ?? (scheme == .dark ? Color(red: 0.11, green: 0.12, blue: 0.14)
                                                        : Color(red: 0.96, green: 0.95, blue: 0.92))
+    }
+    var backgroundColor: Color { surface }
+    var brand: some View {
+        HStack(spacing: 8) {
+            Image("HeroShareAppIcon").resizable().frame(width: 22, height: 22)
+                .clipShape(RoundedRectangle(cornerRadius: 5))
+            Text(verbatim: "DUNE").font(.system(size: 14, weight: .bold)).tracking(2)
+        }
+        .foregroundStyle(ink)
+    }
+
+    @ViewBuilder
+    func artwork(_ preset: WavePreset, height: CGFloat) -> some View {
+        if let poster = edition?.artwork(for: preset, scheme: scheme).poster {
+            Image(uiImage: poster).resizable().scaledToFill()
+                .frame(width: 360, height: height).clipped()
+                .overlay {
+                    LinearGradient(colors: [surface.opacity(0.88), surface.opacity(0.18)],
+                                   startPoint: .leading, endPoint: .trailing)
+                }
+                .mask { LinearGradient(colors: [.black, .black, .clear], startPoint: .top, endPoint: .bottom) }
+        }
     }
     var background: some View {
         ZStack(alignment: .topTrailing) {

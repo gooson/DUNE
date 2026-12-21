@@ -62,10 +62,10 @@ struct BadgeCollectionShare: Identifiable {
     static func displayLimit(for format: HeroShareFormat) -> Int { format == .story ? 9 : 6 }
 
     @MainActor
-    func render(format: HeroShareFormat, theme: AppTheme, scheme: ColorScheme, showsDate: Bool) -> UIImage? {
+    func render(format: HeroShareFormat, theme: AppTheme, scheme: ColorScheme, showsDate: Bool, showsQR: Bool = false) -> UIImage? {
         guard !items.isEmpty else { return nil }
         let poster = BadgeCollectionSharePoster(collection: self, format: format,
-                                                theme: theme, scheme: scheme, showsDate: showsDate)
+                                                theme: theme, scheme: scheme, showsDate: showsDate, showsQR: showsQR)
         let renderer = ImageRenderer(content: poster)
         renderer.proposedSize = ProposedViewSize(format.size)
         renderer.scale = 3
@@ -79,6 +79,7 @@ private struct BadgeCollectionSharePoster: View {
     let theme: AppTheme
     let scheme: ColorScheme
     let showsDate: Bool
+    let showsQR: Bool
 
     private var style: SocialShareCardStyle { .init(theme: theme, scheme: scheme) }
     private var isStory: Bool { format == .story }
@@ -99,6 +100,16 @@ private struct BadgeCollectionSharePoster: View {
                 badgeGrid
             }
             Spacer(minLength: 0)
+            if showsQR, let qr = UIImage(named: "HeroShareStoreQR") {
+                HStack(spacing: 10) {
+                    Text("DUNE on the App Store")
+                        .font(.system(size: 11, weight: .semibold))
+                    Spacer()
+                    Image(uiImage: qr).resizable().interpolation(.none)
+                        .frame(width: 50, height: 50)
+                }
+                .foregroundStyle(style.ink)
+            }
             if showsDate, let date = collection.displayedDate {
                 Text(date, format: .dateTime.year().month(.abbreviated).day())
                     .font(.system(size: 12, weight: .medium)).foregroundStyle(style.ink.opacity(0.64))
@@ -107,7 +118,12 @@ private struct BadgeCollectionSharePoster: View {
         .padding(24)
         .frame(width: format.size.width, height: format.size.height)
         .foregroundStyle(style.ink)
-        .background { style.background }
+        .background(alignment: .top) {
+            ZStack(alignment: .top) {
+                style.background
+                style.artwork(.life, height: isStory ? 275 : 210)
+            }
+        }
         .environment(\.colorScheme, scheme)
         .environment(\.appTheme, theme)
     }
