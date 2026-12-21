@@ -71,8 +71,21 @@ struct BadgeUniverseDefinition: Codable, Sendable, Hashable, Identifiable {
         }
     }
     var sourceForDisplay: String {
-        let modelName = source.components(separatedBy: " · ").first ?? source
-        return localized(ko: source, en: modelName, ja: modelName)
+        if source.hasPrefix("ExerciseRecord ") { return String(localized: "Completed Sets") }
+        if source.hasPrefix("WorkoutSummary.flights") { return String(localized: "Stairs") }
+        if source.hasPrefix("WorkoutSummary") || source.hasPrefix("ExerciseRecord") { return String(localized: "Workout Records") }
+        if source.hasPrefix("CardioWorkoutDetail") { return String(localized: "Workout Detail") }
+        if source.hasPrefix("Sleep") || source.hasPrefix("CalculateSleepDeficit") { return String(localized: "Sleep Records") }
+        if source.hasPrefix("TrainingReadiness") || source.hasPrefix("ConditionScore") || source.hasPrefix("WellnessScore") || source.hasPrefix("CumulativeStress") || source.hasPrefix("CalculateTodayEnergy") {
+            return String(localized: "DUNE Score History")
+        }
+        if source.hasPrefix("BodyCompositionRecord") { return String(localized: "Body Records") }
+        if source.hasPrefix("IntakeLedger") { return String(localized: "Intake") }
+        if source.hasPrefix("HabitDefinition") { return String(localized: "Habits") }
+        if source.hasPrefix("HealthKit mindfulness") { return String(localized: "Mindfulness") }
+        if source.hasPrefix("PostureMetricResult") { return String(localized: "Posture") }
+        if source.hasPrefix("HealthKit") || source.hasPrefix("WellnessRecordCoverage") { return String(localized: "Apple Health") }
+        return String(localized: "Based on recorded activity")
     }
     var evidenceForDisplay: String {
         if isLegacyDefinition { return String(localized: "Existing achievement") }

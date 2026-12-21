@@ -18,11 +18,17 @@ enum BadgeUniverseHealthAggregation {
             if $0.updatedAt != $1.updatedAt { return $0.updatedAt > $1.updatedAt }
             return $0.sourceID < $1.sourceID
         }
-        var seen = Set<Date>()
-        var daily = ordered.filter { seen.insert(calendar.startOfDay(for: $0.date)).inserted }
+        var indexByDay: [Date: Int] = [:]
+        var daily: [ScoreObservation] = []
+        for observation in ordered {
+            let day = calendar.startOfDay(for: observation.date)
+            guard indexByDay[day] == nil else { continue }
+            indexByDay[day] = daily.count
+            daily.append(observation)
+        }
         for fallback in sleepFallback where fallback.date < today && fallback.updatedAt <= now {
             let day = calendar.startOfDay(for: fallback.date)
-            if let index = daily.firstIndex(where: { calendar.isDate($0.date, inSameDayAs: day) }) {
+            if let index = indexByDay[day] {
                 let existing = daily[index]
                 if existing.scores["sleep"] == nil, let score = fallback.scores["sleep"] {
                     var values = existing.scores
@@ -30,7 +36,10 @@ enum BadgeUniverseHealthAggregation {
                     daily[index] = .init(date: max(existing.date, fallback.date), updatedAt: existing.updatedAt,
                                         scores: values, sourceID: existing.sourceID + ":" + fallback.sourceID)
                 }
-            } else if seen.insert(day).inserted { daily.append(fallback) }
+            } else {
+                indexByDay[day] = daily.count
+                daily.append(fallback)
+            }
         }
         daily.sort { $0.date < $1.date }
         var result: [BadgeUniverseEvidence] = []
@@ -127,7 +136,8 @@ enum BadgeUniverseHealthAggregation {
                                     scores: ["sleep": Double(output.score)], sourceID: source))
             }
             guard let start = calendar.date(byAdding: .day, value: -27, to: day) else { continue }
-            let window = nights.filter { $0.day >= start }.map(\.stages)
+            nights.removeAll { $0.day < start }
+            let window = nights.map(\.stages)
             if let regularity = CalculateSleepRegularityUseCase().execute(input: .init(sleepStagesByDay: window, calendar: calendar)),
                regularity.confidence == .high {
                 evidence.append(.init(series: "sleep.regularity", date: night.end,

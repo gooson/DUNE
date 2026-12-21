@@ -53,9 +53,12 @@ enum BadgeUniverseHealthEvidence {
                 BadgeUniverseEvidence(series: "", date: day.source.measuredAt, value: 1,
                                       sourceID: "sleep:\(day.source.day.timeIntervalSince1970)")
             }
-            let sleepResult = Aggregation.sleep(sleepDays.map {
-                .init(day: $0.source.day, stages: $0.stages, isComplete: $0.isComplete)
-            }, now: now, calendar: calendar)
+            let sleepObservations = sleepDays.map {
+                Aggregation.SleepObservation(day: $0.source.day, stages: $0.stages, isComplete: $0.isComplete)
+            }
+            let sleepResult = await Task.detached(priority: .utility) {
+                Aggregation.sleep(sleepObservations, now: now, calendar: calendar)
+            }.value
             result += sleepResult.evidence
             sleepFallback = sleepResult.scores
             for (series, points) in measurements {
@@ -77,7 +80,10 @@ enum BadgeUniverseHealthEvidence {
         for (series, points) in bodyPoints {
             result += Aggregation.countDays(points, series: series, calendar: calendar, weekly: true)
         }
-        result += Aggregation.scores(observations, sleepFallback: sleepFallback, now: now, calendar: calendar)
+        let capturedSleepFallback = sleepFallback
+        result += await Task.detached(priority: .utility) {
+            Aggregation.scores(observations, sleepFallback: capturedSleepFallback, now: now, calendar: calendar)
+        }.value
         return result.sorted { $0.date == $1.date ? $0.series < $1.series : $0.date < $1.date }
     }
 

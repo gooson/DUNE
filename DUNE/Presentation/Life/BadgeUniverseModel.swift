@@ -57,6 +57,11 @@ final class BadgeUniverseModel {
         legacyBadges[definition.legacyKey]?.earnedAt
     }
 
+    func legacyBadge(for definition: BadgeUniverseDefinition) -> WorkoutCollectionBadge? {
+        guard let badge = legacyBadges[definition.legacyKey], badge.isUnlocked else { return nil }
+        return badge
+    }
+
     func isAwaitingEvidence(_ definition: BadgeUniverseDefinition, year: Int? = nil) -> Bool {
         !isEarned(definition, year: year) && best(for: definition, year: year) == nil
             && (definition.requiresAdditionalEvidence || Self.requiresUnrecordedSource(definition.series))
@@ -64,6 +69,7 @@ final class BadgeUniverseModel {
 
     private static func requiresUnrecordedSource(_ series: String) -> Bool {
         series.contains(".rounds") || series == "all.recovery" ||
+            series == "all.zone2" || series == "all.zone2-total" ||
             series == "life.habit-total" || series == "life.habit-days" || series.hasPrefix("life.habit.") ||
             series == "life.habit-variety" || series == "sleep.stages-data" || series == "sleep.efficiency" ||
             series == "sleep.efficiency-days" || series == "sleep.regularity" || series == "sleep.regularity-days"
@@ -107,11 +113,18 @@ final class BadgeUniverseModel {
             }
             legacyBadges = Dictionary(PersonalRecordStore.shared.collectionBadges().map { ($0.id, $0) },
                                       uniquingKeysWith: { first, _ in first })
+            let tombstones = DeletedWorkoutTombstoneStore.shared.tombstonedIDs
             // Both adapters read only. Main actor access to SwiftData models stays inside their loaders.
             let workout = await BadgeUniverseWorkoutEvidence.load(context: context, canLoadHealthKitData: canLoad,
                                                                     now: now, calendar: calendar)
             let health = await BadgeUniverseHealthEvidence.load(context: context, canLoadHealthKitData: canLoad,
                                                                   now: now, calendar: calendar)
+            // Cumulative observations already include prior sessions. Replay if a deletion
+            // arrived during collection so later observations cannot retain a deleted contribution.
+            guard tombstones == DeletedWorkoutTombstoneStore.shared.tombstonedIDs else {
+                pending = true
+                return
+            }
             let evidence = workout + health + legacyEvidence()
             let result = try await store.update(definitions: definitions, evidence: evidence, now: now, calendar: calendar)
             awards = result.awards

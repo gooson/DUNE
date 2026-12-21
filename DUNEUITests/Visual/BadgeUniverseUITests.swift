@@ -5,8 +5,10 @@
 final class BadgeUniverseUITests: ActivityExerciseSeededUITestBaseCase {
     override var initialTabSelectionArgument: String? { "life" }
     override var additionalLaunchArguments: [String] {
-        ["--ui-test-badge-universe", "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
-         "-morningBriefingDisabled", "YES"]
+        var arguments = ["--ui-test-badge-universe", "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+                         "-morningBriefingDisabled", "YES"]
+        if name.contains("testLegacy") { arguments.append("--ui-unified-badges") }
+        return arguments
     }
 
     private func item(_ id: String) -> XCUIElement {
@@ -15,7 +17,8 @@ final class BadgeUniverseUITests: ActivityExerciseSeededUITestBaseCase {
 
     private func tap(_ id: String, maxSwipes: Int = 22) {
         XCTAssertTrue(app.scrollToHittableElementIfNeeded(id, maxSwipes: maxSwipes), id)
-        let target = item(id)
+        let button = app.buttons[id].firstMatch
+        let target = button.exists ? button : item(id)
         XCTAssertTrue(target.isHittable, id)
         target.tap()
     }
@@ -52,16 +55,22 @@ final class BadgeUniverseUITests: ActivityExerciseSeededUITestBaseCase {
         XCTAssertTrue(item("badge-universe-detail-\(id)").waitForExistence(timeout: 8), id)
     }
 
+    private func recordText(_ id: String) -> String {
+        let element = item(id)
+        return [element.label, element.value as? String ?? ""].joined(separator: " ")
+    }
+
     private func assertRecord(first: String, best: String) {
         XCTAssertTrue(item("badge-universe-first-date").waitForExistence(timeout: 8))
         XCTAssertTrue(item("badge-universe-first-value").exists)
-        XCTAssertTrue(item("badge-universe-first-value").label.contains(first),
+        XCTAssertTrue(recordText("badge-universe-first-value").contains(first),
                       "First earned value: \(first)")
         XCTAssertTrue(item("badge-universe-best-value").exists)
-        XCTAssertTrue(item("badge-universe-best-value").label.contains(best),
+        XCTAssertTrue(recordText("badge-universe-best-value").contains(best),
                       "Current best: \(best)")
         XCTAssertTrue(item("badge-universe-best-date").exists)
-        XCTAssertNotEqual(item("badge-universe-first-date").label, item("badge-universe-best-date").label)
+        XCTAssertNotEqual(recordText("badge-universe-first-date").replacingOccurrences(of: "First Earned", with: "").trimmingCharacters(in: .whitespacesAndNewlines),
+                          recordText("badge-universe-best-date").replacingOccurrences(of: "Record Date", with: "").trimmingCharacters(in: .whitespacesAndNewlines))
     }
 
     func testLifeRunningFirstAndCurrentRecordAndLockedTier() {
@@ -91,7 +100,7 @@ final class BadgeUniverseUITests: ActivityExerciseSeededUITestBaseCase {
         search("exercise.barbell-bench-press.load-reps.5")
         openTier("exercise.barbell-bench-press.load-reps.5.80")
         XCTAssertTrue(item("badge-universe-first-date").waitForExistence(timeout: 8))
-        XCTAssertTrue(item("badge-universe-first-value").label.contains("80"))
+        XCTAssertTrue(recordText("badge-universe-first-value").contains("80"))
         addScreenshotAttachment(named: "badge-universe-bench-same-set")
     }
 
@@ -179,6 +188,26 @@ final class BadgeUniverseUITests: ActivityExerciseSeededUITestBaseCase {
         search("sport.running.distance")
         openTier("sport.running.distance.15")
         assertRecord(first: "15.24", best: "17.32")
+    }
+
+    func testLegacyShareAndEvidencePendingAfterRefresh() {
+        navigateToLife()
+        openCollection(from: "life-seasonal-missions")
+        app.scrollViews.firstMatch.swipeDown(velocity: .slow)
+        search("all.zone2")
+        openTier("all.zone2.10")
+        XCTAssertTrue(item("badge-universe-detail-status").label.contains("Awaiting Evidence"))
+        XCTAssertFalse(item("badge-universe-share").exists)
+        back()
+        back()
+        back()
+        openCollection(from: "life-seasonal-missions")
+        search("legacy.badge-first-pr")
+        openTier("legacy.badge-first-pr.1")
+        XCTAssertTrue(app.switches["badge-universe-share-values"].exists)
+        tap("badge-universe-share")
+        XCTAssertTrue(item("share-image-preview").waitForExistence(timeout: 15))
+        addScreenshotAttachment(named: "badge-universe-legacy-share")
     }
 
     func testWellnessProductionEntrance() {

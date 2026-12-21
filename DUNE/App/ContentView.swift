@@ -715,6 +715,9 @@ struct ContentView: View {
         .onReceive(NotificationCenter.default.mainThreadPublisher(for: .badgeUniverseEvidenceDidChange)) { _ in
             badgeUniverseRefreshSignal += 1
         }
+        .onReceive(NotificationCenter.default.mainThreadPublisher(for: .workoutBadgeCollectionDidChange)) { _ in
+            badgeUniverseRefreshSignal += 1
+        }
         .onReceive(NotificationCenter.default.mainThreadPublisher(for: .NSPersistentStoreRemoteChange)) { _ in
             seasonalRefreshSignal += 1
         }
@@ -895,7 +898,8 @@ struct ContentView: View {
 
     private static func containsBadgeEvidenceChanges(_ notification: Notification) -> Bool {
         let names = Set([Schema.entityName(for: HourlyScoreSnapshot.self), Schema.entityName(for: BodyCompositionRecord.self),
-                         Schema.entityName(for: InBodyMeasurementRecord.self), Schema.entityName(for: HabitLog.self)])
+                         Schema.entityName(for: InBodyMeasurementRecord.self), Schema.entityName(for: HabitLog.self),
+                         Schema.entityName(for: PostureAssessmentRecord.self)])
         return [ModelContext.NotificationKey.insertedIdentifiers, .updatedIdentifiers, .deletedIdentifiers].contains { key in
             let identifiers = notification.userInfo?[key.rawValue] as? Set<PersistentIdentifier>
             return identifiers?.contains { names.contains($0.entityName) } == true

@@ -21,6 +21,9 @@ actor BadgeUniverseStore {
     func load() throws -> BadgeUniverseEvaluator.Result {
         guard let url else { return memory }
         do {
+            if FileManager.default.fileExists(atPath: url.deletingLastPathComponent().path) {
+                try excludeDirectoryFromBackup(url.deletingLastPathComponent())
+            }
             return try JSONDecoder().decode(BadgeUniverseEvaluator.Result.self, from: Data(contentsOf: url))
         } catch CocoaError.fileReadNoSuchFile {
             return .init()
@@ -35,10 +38,18 @@ actor BadgeUniverseStore {
         guard result != previous else { return previous }
         if let url {
             try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try excludeDirectoryFromBackup(url.deletingLastPathComponent())
             try JSONEncoder().encode(result).write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
         } else {
             memory = result
         }
         return result
+    }
+
+    private func excludeDirectoryFromBackup(_ url: URL) throws {
+        var directory = url
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        try directory.setResourceValues(values)
     }
 }

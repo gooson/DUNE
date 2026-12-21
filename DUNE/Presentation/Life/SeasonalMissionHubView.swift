@@ -65,6 +65,9 @@ struct SeasonalMissionHubView: View {
             await model.refreshLastEvidence()
             await restoreBadgeDates()
             workoutBadges = PersonalRecordStore.shared.collectionBadges()
+            if collectionScope == .all || collectionScope == .universe {
+                await BadgeUniverseModel.shared.refresh(context: modelContext, canLoadHealthKitData: canLoadHealthKitData)
+            }
         }
         .background { DetailWaveBackground() }
         .navigationTitle("")
@@ -154,7 +157,11 @@ struct SeasonalMissionHubView: View {
     private var hasShareableBadges: Bool {
         switch collectionScope {
         case .all: return !BadgeUniverseModel.shared.awards.isEmpty || workoutBadges.contains(where: \.isUnlocked) || !model.awards.isEmpty
-        case .universe: return !BadgeUniverseModel.shared.awards.isEmpty
+        case .universe:
+            let universe = BadgeUniverseModel.shared
+            return !universe.awards.isEmpty || universe.definitions.contains {
+                universe.legacyBadge(for: $0)?.isUnlocked == true
+            }
         case .workout: return workoutBadges.contains(where: \.isUnlocked)
         case .seasonal: return shareCollection != nil
         }
@@ -187,7 +194,16 @@ struct SeasonalMissionHubView: View {
                 if case .workout(let badge) = item { return !represented.contains(badge.id) }
                 return true
             } + seasonal
-            items = collectionScope == .universe ? modern : original + modern
+            if collectionScope == .universe {
+                let legacy = universe.definitions.compactMap { definition -> BadgeShareItem? in
+                    guard !represented.contains(definition.legacyKey),
+                          let badge = universe.legacyBadge(for: definition), badge.isUnlocked else { return nil }
+                    return .workout(badge.withoutSharedValues)
+                }
+                items = legacy + modern
+            } else {
+                items = original + modern
+            }
             title = String(localized: "Badge Collection")
         case .workout:
             items = workout
@@ -244,7 +260,8 @@ struct SeasonalMissionHubView: View {
             return UnifiedEarnedBadge(id: "seasonal-\(award.occurrenceID)", date: award.earnedAt, kind: .seasonal(occurrence, award))
         }
         let universe = BadgeUniverseModel.shared
-        let represented = Set(universe.definitions.filter { !($0.legacyKey.isEmpty) && universe.isEarned($0) }.map(\.legacyKey))
+        let modernIDs = Set(universe.awards.values.map(\.badgeID))
+        let represented = Set(universe.definitions.filter { !($0.legacyKey.isEmpty) && modernIDs.contains($0.id) }.map(\.legacyKey))
         let workout = workoutBadges.filter { $0.isUnlocked && !represented.contains($0.id) }.map { badge in
             UnifiedEarnedBadge(id: "workout-\(badge.id)", date: badge.earnedAt, kind: .workout(badge))
         }
@@ -876,6 +893,11 @@ private struct WorkoutCollectionBadgeDetailView: View {
 }
 
 extension WorkoutCollectionBadge {
+    var withoutSharedValues: Self {
+        Self(id: id, award: nil, definition: definition, earnedAt: earnedAt,
+             isUnlocked: isUnlocked, workoutID: nil, isReconstructed: isReconstructed)
+    }
+
     var isCumulativeGoal: Bool { definition != nil && !id.hasPrefix("milestone-") }
 
     var primaryRecordType: PersonalRecordType? {
