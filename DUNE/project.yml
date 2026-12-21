@@ -173,6 +173,8 @@ targets:
         group: Shared
       - path: ../Shared/SeasonalMissionWatchSnapshot.swift
         group: Shared
+      - path: ../Shared/WatchCompetitionSnapshot.swift
+        group: Shared
       - path: ../Shared/AVRunningVoiceSpeaker.swift
         group: Shared
       - path: ../Shared/SiriNotificationDiagnostics.swift
@@ -204,7 +206,7 @@ targets:
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: true
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
-        INFOPLIST_KEY_NSHealthShareUsageDescription: "DUNE needs access to your health data to calculate condition scores and track your fitness progress."
+        INFOPLIST_KEY_NSHealthShareUsageDescription: "DUNE needs access to your health data to calculate condition scores, track your fitness progress, and calculate optional competition scores."
         INFOPLIST_KEY_NSHealthUpdateUsageDescription: "DUNE may write workout and body composition data to Health."
         INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: "DUNE uses Bluetooth to read workout metrics from equipment you connect."
         INFOPLIST_KEY_NSLocalNetworkUsageDescription: "DUNE connects to your nearby devices to transfer workouts and recorded locations."
@@ -219,6 +221,7 @@ targets:
         com.apple.developer.healthkit: true
         com.apple.developer.healthkit.access: []
         com.apple.developer.healthkit.background-delivery: true
+        com.apple.developer.game-center: true
         com.apple.developer.icloud-container-identifiers:
           - iCloud.com.raftel.dailve
         com.apple.developer.icloud-services:
@@ -228,6 +231,7 @@ targets:
           - group.com.raftel.dailve
     dependencies:
       - sdk: HealthKit.framework
+      - sdk: GameKit.framework
       - sdk: GroupActivities.framework
       - sdk: CoreLocation.framework
       - sdk: CoreMotion.framework
@@ -286,6 +290,8 @@ targets:
       - path: ../Shared/CelebrationSnapshot.swift
         group: Shared
       - path: ../Shared/SeasonalMissionWatchSnapshot.swift
+        group: Shared
+      - path: ../Shared/WatchCompetitionSnapshot.swift
         group: Shared
       - path: Domain/Models/WorkoutStrengthArchive.swift
       - path: Domain/Models/HealthMetric.swift

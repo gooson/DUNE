@@ -364,6 +364,23 @@
     "%@min" : {
       "extractionState" : "manual"
     },
+    "%lld / 700" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld / 700"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld / 700"
+          }
+        }
+      }
+    },
     "%lld cups" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9466,6 +9483,23 @@
         }
       }
     },
+    "Weekly Activity" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "週間アクティビティ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "주간 활동"
+          }
+        }
+      }
+    },
     "Weekly Plan" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9670,6 +9704,23 @@
         }
       }
     },
+    "Workout League" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトリーグ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 리그"
+          }
+        }
+      }
+    },
     "Workout Menu" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9802,6 +9853,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동은 저장했어요. 계획에 반영하려면 다시 시도하세요."
+          }
+        }
+      }
+    },
+    "World Rank" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "世界順位"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전 세계 순위"
           }
         }
       }

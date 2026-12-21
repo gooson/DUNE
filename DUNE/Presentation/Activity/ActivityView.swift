@@ -60,6 +60,8 @@ struct NotificationActivityDestination: Identifiable, Hashable {
             "muscle-map-\(requestID)"
         case .personalRecords:
             "personal-records-\(requestID)-\(destination.hashValue)"
+        case .competition:
+            "competition-\(requestID)"
         case .consistency:
             "consistency-\(requestID)"
         case .exerciseMix:
@@ -791,6 +793,7 @@ struct ActivityView: View {
         recentWorkoutsSection
         flowPair { personalRecordsSection } trailing: { achievementSection }
         SeasonalMissionEntryCard(model: .shared, entryIdentifier: "activity-seasonal-missions")
+        competitionSection
         flowPair { weeklyStatsSection() } trailing: { reportSection }
         flowPair { consistencySection } trailing: { trainingVolumeSection() }
         exerciseMixSection
@@ -904,6 +907,18 @@ struct ActivityView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .buttonStyle(CardNavigationButtonStyle())
             .accessibilityIdentifier("activity-section-achievement-content")
+        }
+    }
+
+    private var competitionSection: some View {
+        StandardCard(padding: 0) {
+            NavigationLink(value: ActivityDetailDestination.competition) {
+                CompetitionEntryCard()
+                    .padding(DS.Spacing.lg)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(CardNavigationButtonStyle())
+            .accessibilityIdentifier("activity-competition-entry")
         }
     }
 
@@ -1244,6 +1259,8 @@ struct ActivityView: View {
                 preselectedKind: preselectedKind,
                 recentWorkouts: viewModel.recentWorkouts
             )
+        case .competition:
+            CompetitionHubView()
         case .consistency:
             ConsistencyDetailView()
         case .exerciseMix:

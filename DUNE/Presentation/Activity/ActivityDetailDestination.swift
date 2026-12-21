@@ -4,6 +4,7 @@ import Foundation
 enum ActivityDetailDestination: Hashable {
     case muscleMap
     case personalRecords(preselectedKind: ActivityPersonalRecord.Kind? = nil)
+    case competition
     case consistency
     case exerciseMix
     case trainingReadiness

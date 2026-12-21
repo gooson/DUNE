@@ -115,7 +115,7 @@ struct CarouselHomeView: View {
 
     var body: some View {
         Group {
-            if cards.isEmpty && seasonalMissionSnapshot?.event == nil {
+            if cards.isEmpty && seasonalMissionSnapshot?.event == nil && competitionSnapshot?.record == nil {
                 emptyState
                     .accessibilityIdentifier(WatchWorkoutSurfaceAccessibility.homeRoot)
             } else {
@@ -226,6 +226,11 @@ struct CarouselHomeView: View {
                     if !prioritizeMission, let snapshot, let event = snapshot.event {
                         seasonalMissionPage(snapshot: snapshot, event: event, height: geometry.size.height)
                     }
+                    if let competition = competitionSnapshot, competition.record != nil {
+                        WatchCompetitionCard(snapshot: competition)
+                            .frame(minHeight: geometry.size.height)
+                            .id("competition-summary")
+                    }
                     ForEach(cards.dropFirst()) { card in
                         carouselPage(for: card, height: geometry.size.height)
                     }
@@ -274,6 +279,17 @@ struct CarouselHomeView: View {
         }
         #endif
         return connectivity.seasonalMissionSnapshot
+    }
+
+    private var competitionSnapshot: WatchCompetitionSnapshot? {
+        #if DEBUG && targetEnvironment(simulator)
+        if ProcessInfo.processInfo.arguments.contains("--ui-watch-competition") {
+            let now = Date()
+            return .init(generatedAt: now, record: .init(score: 420, rank: 128, updatedAt: now,
+                                                       weekEnd: now.addingTimeInterval(86_400)))
+        }
+        #endif
+        return connectivity.competitionSnapshot
     }
 
     private func seasonalMissionCard(snapshot: WatchSeasonalMissionSnapshot,
