@@ -994,6 +994,16 @@
         }
       }
     },
+    "%@ kHz · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ kHz · %2$@"
+          }
+        }
+      }
+    },
     "%@ kilocalories" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1304,6 +1314,16 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ of %2$@ days"
+          }
+        }
+      }
+    },
+    "%@ of %@ earned" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ of %2$@ earned"
           }
         }
       }
@@ -68837,6 +68857,9 @@
           }
         }
       }
+    },
+    "Saved tests: %@" : {
+
     },
     "Saved tests: %lld" : {
       "extractionState" : "manual",
