@@ -156,7 +156,7 @@ final class ExerciseFormCoachUITests: SeededUITestBaseCase {
         XCTAssertFalse(app.staticTexts["No previous set"].exists)
         capture("Form Coach previous set comparison")
         let navBack = app.navigationBars["Previous Set"].buttons["BackButton"].firstMatch
-        let toolbarBack = app.toolbars.buttons["BackButton"].matching(NSPredicate(format: "label == %@", "Back")).firstMatch
+        let toolbarBack = app.toolbars.buttons.matching(NSPredicate(format: "identifier == %@ AND label == %@", "BackButton", "Back")).firstMatch
         let back = navBack.exists ? navBack : toolbarBack
         XCTAssertTrue(back.waitForExistence(timeout: 5) && back.isHittable)
         back.tap()
