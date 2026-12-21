@@ -634,7 +634,9 @@ final class InBodyVisualHistoryUITests: UITestBaseCase {
         XCTAssertTrue(element("inbody-detail-screen").waitForExistence(timeout: 15))
         capture("inbody-visual-result-hero")
         tap("inbody-reference-range")
-        XCTAssertTrue(element("inbody-reference-weight").exists)
+        let reference = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "59–80")).firstMatch
+        XCTAssertTrue(reference.waitForExistence(timeout: 5))
+        capture("inbody-visual-reference-range")
         let muscle = element("inbody-region-muscle")
         if !muscle.isHittable { _ = app.scrollToHittableElementIfNeeded("inbody-region-muscle", maxSwipes: 14) }
         XCTAssertTrue(muscle.exists)

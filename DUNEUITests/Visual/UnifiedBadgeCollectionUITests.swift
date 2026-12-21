@@ -3,8 +3,12 @@
 @MainActor
 final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase {
     override var additionalLaunchArguments: [String] {
-        ["--ui-unified-badges", "--ui-seasonal-missions", "-AppleLanguages", "(en)",
-         "-AppleLocale", "en_US", "-morningBriefingDisabled", "YES"]
+        var arguments = ["--ui-unified-badges", "--ui-seasonal-missions", "-AppleLanguages", "(en)",
+                         "-AppleLocale", "en_US", "-morningBriefingDisabled", "YES"]
+        if name.contains("testCurrentWorkoutBadgeRecordsFromHistory") {
+            arguments.append("--ui-current-badge-records")
+        }
+        return arguments
     }
 
     private func item(_ id: String) -> XCUIElement {
@@ -80,6 +84,51 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         XCTAssertTrue(item("badge-collection-workout-filter-locked").isSelected)
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("badge-collection-workout-item-badge-50-prs", maxSwipes: 16))
         addScreenshotAttachment(named: "badge-collection-workout-locked")
+    }
+
+    func testCurrentWorkoutBadgeRecordsFromHistory() {
+        navigateToLife()
+        openCollection(from: "life-seasonal-missions")
+        tap("badge-collection-scope-workout")
+        tap("badge-collection-workout-filter-earned")
+
+        let runningID = "badge-collection-workout-item-pr-running-longestDistance"
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(runningID, maxSwipes: 16))
+        let runningTile = item(runningID)
+        XCTAssertTrue(runningTile.isHittable)
+        addScreenshotAttachment(named: "badge-current-records-collection")
+        runningTile.tap()
+        let current = item("badge-current-record-value")
+        XCTAssertTrue(current.waitForExistence(timeout: 20))
+        XCTAssertEqual(current.label, "15.0 km")
+        XCTAssertTrue(app.staticTexts["Record Date"].exists)
+        XCTAssertTrue(app.staticTexts["Value at First Unlock"].exists)
+        XCTAssertTrue(app.staticTexts["4.46 km"].exists)
+        addScreenshotAttachment(named: "badge-current-running-distance")
+        tapBack()
+
+        tap("badge-collection-workout-item-pr-stairClimbing-longestDuration")
+        XCTAssertTrue(current.waitForExistence(timeout: 20))
+        XCTAssertEqual(current.label, "42:18")
+        XCTAssertTrue(app.staticTexts["Floors Climbed"].exists)
+        XCTAssertTrue(app.staticTexts["128"].exists)
+        XCTAssertTrue(app.staticTexts["Avg Level"].exists)
+        XCTAssertTrue(app.staticTexts["7.2"].exists)
+        XCTAssertTrue(app.staticTexts["Max Level"].exists)
+        addScreenshotAttachment(named: "badge-current-stair-record")
+        tapBack()
+
+        tap("badge-collection-workout-item-pr-stairClimbing-longestDistance")
+        XCTAssertTrue(app.staticTexts["Recent Stair Workout"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.staticTexts["128"].exists)
+        XCTAssertTrue(app.staticTexts["42:18"].exists)
+        XCTAssertFalse(current.exists)
+        addScreenshotAttachment(named: "badge-current-stair-context-fallback")
+        tapBack()
+
+        tap("badge-collection-workout-item-badge-first-pr")
+        XCTAssertTrue(app.staticTexts["Goal Progress"].waitForExistence(timeout: 15))
+        addScreenshotAttachment(named: "badge-current-cumulative-progress")
     }
 
     func testTodayAndActivityCollectionRoutes() {

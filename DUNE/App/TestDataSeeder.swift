@@ -113,6 +113,7 @@ enum TestDataSeeder {
     @MainActor
     static func seed(into context: ModelContext, scenario: UITestSeedScenario = .defaultSeeded) {
         resetUserDefaults()
+        defer { FormCoachUITestFixture.seedIfRequested(context: context) }
         if ProcessInfo.processInfo.arguments.contains("--ui-cardio-detail-reset") {
             for sport in [CardioDetailSport.running, .cycling, .stairs] {
                 UserDefaults.standard.removeObject(forKey: sport.preferenceKey)
@@ -943,7 +944,47 @@ enum TestDataSeeder {
                 seedUndatedLegacyBadgeReceipts()
             }
         }
+        if ProcessInfo.processInfo.arguments.contains("--ui-current-badge-records") {
+            seedCurrentBadgeRecordFixture(into: context)
+        }
         try? context.save()
+    }
+
+    /// Explicit UI-only regression fixture: a newer distance PR and a legacy stair badge without an award value.
+    private static func seedCurrentBadgeRecordFixture(into context: ModelContext) {
+        let now = Date()
+        let firstDate = now.addingTimeInterval(-86_400 * 20)
+        let oldRun = WorkoutSummary(id: "ui-first-run-4460", type: "Running", activityType: .running,
+            duration: 1_500, calories: 260, distance: 4_460, date: firstDate)
+        let oldStairs = WorkoutSummary(id: "ui-first-stairs", type: "Stair Climbing", activityType: .stairClimbing,
+            duration: 1_800, calories: 200, distance: nil, date: firstDate)
+        let store = PersonalRecordStore.shared
+        _ = store.evaluateReward(for: oldRun, newPRTypes: [.longestDistance])
+        _ = store.evaluateReward(for: oldStairs, newPRTypes: [.longestDuration, .longestDistance])
+        let running = ExerciseRecord(date: now.addingTimeInterval(-7_200), exerciseType: WorkoutActivityType.running.rawValue,
+            duration: 4_500, calories: 850, distance: 15_000)
+        context.insert(running)
+        let stairs = ExerciseRecord(date: now.addingTimeInterval(-3_600), exerciseType: WorkoutActivityType.stairClimbing.rawValue,
+            duration: 2_538, calories: 386, stepCount: 2_048, floorsAscended: 128,
+            cardioMachineLevelAverage: 7.2, cardioMachineLevelMax: 10)
+        context.insert(stairs)
+        let key = "\(Bundle.main.bundleIdentifier ?? "com.dailve").workoutRewards.state"
+        let defaults = UserDefaults.standard
+        guard let data = defaults.data(forKey: key),
+              var state = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
+              var receipts = state["badgeReceipts"] as? [String: Any],
+              var legacy = receipts["pr-stairClimbing-longestDuration"] as? [String: Any] else {
+            assertionFailure("Missing stair badge fixture receipt")
+            return
+        }
+        legacy.removeValue(forKey: "award")
+        receipts["pr-stairClimbing-longestDuration"] = legacy
+        state["badgeReceipts"] = receipts
+        do {
+            defaults.set(try JSONSerialization.data(withJSONObject: state), forKey: key)
+        } catch {
+            assertionFailure("Failed to seed stair badge fixture: \(error)")
+        }
     }
 
     private static func seedUndatedLegacyBadgeReceipts() {
@@ -1229,6 +1270,9 @@ enum TestDataSeeder {
                 case 2: record.id = UUID(uuidString: "8D5F2E28-8F3F-4DF2-9D68-6AB2A11BC002")!
                 default: break
                 }
+            }
+            if ProcessInfo.processInfo.arguments.contains("--ui-form-coach-fixture"), exercise.defID == "barbell-squat" {
+                record.id = FormCoachUITestFixture.linkedWorkoutID
             }
             context.insert(record)
 
