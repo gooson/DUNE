@@ -5,11 +5,6 @@ struct WorkoutSymbol: Equatable, Sendable {
     enum Source: Equatable, Sendable {
         case system(String)
         case asset(String)
-
-        var assetName: String? {
-            guard case .asset(let name) = self else { return nil }
-            return "WorkoutSymbols/\(name)"
-        }
     }
 
     let primary: Source

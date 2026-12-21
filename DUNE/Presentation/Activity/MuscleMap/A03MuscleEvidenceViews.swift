@@ -264,7 +264,7 @@ struct A03RecordedVolumeCard: View {
 
     private func volumeStatus(_ title: LocalizedStringKey, note: LocalizedStringKey?, id: String) -> some View {
         HStack(alignment: .top, spacing: DS.Spacing.sm) {
-            recordIcon("list.bullet.clipboard", tint: .secondary)
+            recordIcon(.system("list.bullet.clipboard"), tint: .secondary)
             VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
                 Text(title)
                     .font(.headline)
