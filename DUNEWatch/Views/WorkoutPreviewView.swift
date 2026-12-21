@@ -130,8 +130,7 @@ struct WorkoutPreviewView: View {
     private func cardioHeader(activityType: WorkoutActivityType) -> some View {
         let compact = activityType == .stairClimbing
         return HStack(spacing: DS.Spacing.md) {
-            Image(systemName: activityType.iconName)
-                .font(.system(size: compact ? 20 : 28))
+            WorkoutSymbolView(symbol: activityType.workoutSymbol, size: compact ? 20 : 28)
                 .foregroundStyle(theme.sandColor)
                 .frame(width: compact ? 26 : 36, height: compact ? 26 : 40)
                 .background(.quaternary, in: RoundedRectangle(cornerRadius: DS.Radius.sm))

@@ -269,12 +269,8 @@ enum InBodyImportStore {
             do {
                 let service = BodyCompositionWriteService()
                 let input = writeInput(measurement)
-                if let previous = job.previous {
-                    try await service.update(recordID: job.record.id, previousInput: previous, input: input)
-                    job.record.syncState = .synced
-                } else {
-                    job.record.syncState = try await service.saveImported(recordID: job.record.id, input: input) ? .synced : .failed
-                }
+                job.record.syncState = try await service.saveImported(recordID: job.record.id, input: input,
+                    previousInput: job.previous) ? .synced : .failed
             } catch { job.record.syncState = .failed }
             if job.record.syncState == .failed { syncFailed += 1 }
             try context.save()

@@ -40,35 +40,25 @@ struct ExerciseTileView: View {
     }
 }
 
-/// Uses the activity symbol for cardio and the existing asset mapping for equipment.
+/// Resolves a stable exercise ID first, then uses the cardio activity or equipment fallback.
 /// Resolution happens at initialization, outside scrolling view rendering.
 struct WorkoutExerciseIcon: View {
-    private let activitySymbol: String?
-    private let equipment: String?
+    private let symbol: WorkoutSymbol
     private let size: CGFloat
     @Environment(\.appTheme) private var theme
 
     init(exerciseID: String, name: String, inputType: String?, equipment: String?, size: CGFloat) {
-        self.activitySymbol = WorkoutActivityType.resolveCardioActivity(
+        let activity = WorkoutActivityType.resolveCardioActivity(
             from: exerciseID,
             name: name,
             inputTypeRaw: inputType
-        )?.iconName
-        self.equipment = equipment
+        )
+        self.symbol = WorkoutSymbolCatalog.exercise(id: exerciseID, equipment: equipment, activity: activity)
         self.size = size
     }
 
     var body: some View {
-        Group {
-            if let activitySymbol {
-                Image(systemName: activitySymbol)
-                    .font(.system(size: size * 0.8, weight: .medium))
-                    .foregroundStyle(theme.sandColor)
-            } else {
-                EquipmentIconView(equipment: equipment, size: size)
-            }
-        }
-        .frame(width: size, height: size)
-        .accessibilityHidden(true)
+        WorkoutSymbolView(symbol: symbol, size: size)
+            .foregroundStyle(theme.sandColor)
     }
 }

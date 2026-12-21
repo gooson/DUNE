@@ -926,6 +926,29 @@
         }
       }
     },
+    "%@ InBody reports" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ InBody reports"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "InBody %@件"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인바디 %@건"
+          }
+        }
+      }
+    },
     "%@ is due in %lld days" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1163,6 +1186,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@미터"
+          }
+        }
+      }
+    },
+    "%@ measurements" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ measurements"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定値%@件"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정값 %@개"
           }
         }
       }
@@ -3105,6 +3151,29 @@
         }
       }
     },
+    "%lld InBody reports" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld InBody reports"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "InBody %lld件"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인바디 %lld건"
+          }
+        }
+      }
+    },
     "%lld kcal" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3141,6 +3210,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lldkg"
+          }
+        }
+      }
+    },
+    "%lld measurements" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld measurements"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定値%lld件"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정값 %lld개"
           }
         }
       }
@@ -5968,6 +6060,29 @@
         }
       }
     },
+    "365 Days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "365 Days"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "365日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "365일"
+          }
+        }
+      }
+    },
     "A 30-day composite indicator that tracks how much physiological stress your body has accumulated from HRV variability, sleep patterns, and training load." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7847,6 +7962,29 @@
         }
       }
     },
+    "Additional Measurements" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Additional Measurements"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "追加測定値"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추가 측정값"
+          }
+        }
+      }
+    },
     "Additional Metrics" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8527,6 +8665,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "전력"
+          }
+        }
+      }
+    },
+    "All Periods" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All Periods"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全期間"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전체 기간"
           }
         }
       }
@@ -10817,6 +10978,29 @@
         }
       }
     },
+    "Assessment Standard" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "標準"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "표준"
+          }
+        }
+      }
+    },
     "At least 90 minutes of recorded sleep are needed." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -12866,6 +13050,29 @@
         }
       }
     },
+    "Basic Metrics" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basic Metrics"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "基本指標"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기본 지표"
+          }
+        }
+      }
+    },
     "Basketball" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13956,6 +14163,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "추정 신체 나이 39세와 계산에 반영된 네 가지 항목"
+          }
+        }
+      }
+    },
+    "Body Balance" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Body Balance"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "体のバランス"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "신체 균형"
           }
         }
       }
@@ -24197,6 +24427,29 @@
         }
       }
     },
+    "CSV balance codes have no verified interpretation." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV balance codes have no verified interpretation."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSVには判定文言がなく、コードのみ記録されています。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV에 판정 문구 없이 코드만 기록됐어요."
+          }
+        }
+      }
+    },
     "CSV Measurements" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -24642,6 +24895,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "현재 총합"
+          }
+        }
+      }
+    },
+    "Current Weight" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current Weight"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在の体重"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "현재 체중"
           }
         }
       }
@@ -29590,6 +29866,29 @@
         }
       }
     },
+    "Energy Metabolism" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energy Metabolism"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "エネルギー代謝"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "에너지 대사"
+          }
+        }
+      }
+    },
     "Energy through the day" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -33357,6 +33656,29 @@
         }
       }
     },
+    "First Measurement" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First Measurement"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "初回測定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "첫 측정"
+          }
+        }
+      }
+    },
     "First Metric" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -37098,6 +37420,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "건강 앱 기록 일부 미삭제"
+          }
+        }
+      }
+    },
+    "Health App Linked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Health App Linked"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ヘルスケア連携"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "건강 앱 연동"
           }
         }
       }
@@ -41273,6 +41618,29 @@
         }
       }
     },
+    "InBody" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "InBody"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "InBody"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인바디"
+          }
+        }
+      }
+    },
     "InBody Age" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -41292,6 +41660,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "인바디 나이"
+          }
+        }
+      }
+    },
+    "InBody Metrics" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "InBody Metrics"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "InBody指標"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인바디 지표"
           }
         }
       }
@@ -44608,6 +44999,29 @@
         }
       }
     },
+    "Latest 10 Measurements" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Latest 10 Measurements"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直近最大10回"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 최대 10회"
+          }
+        }
+      }
+    },
     "Latest body measurements" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -44718,6 +45132,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "최근 인바디 결과"
+          }
+        }
+      }
+    },
+    "Latest Measurement" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Latest Measurement"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近の測定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 측정"
           }
         }
       }
@@ -48391,6 +48828,12 @@
     "Measurement Details" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Measurement Details"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -48441,6 +48884,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "측정 근거"
+          }
+        }
+      }
+    },
+    "Measurement History" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Measurement History"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定履歴"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정 내역"
           }
         }
       }
@@ -48788,6 +49254,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "지표 비교"
+          }
+        }
+      }
+    },
+    "Metric Trends" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metric Trends"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "指標別の推移"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지표별 변화"
           }
         }
       }
@@ -53773,6 +54262,52 @@
         }
       }
     },
+    "No measurements for this source" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No measurements for this source"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この出所の測定値はありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 출처에 측정값이 없어요"
+          }
+        }
+      }
+    },
+    "No measurements in the selected period" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No measurements in the selected period"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択期間に測定記録がありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택한 기간에 측정 기록이 없어요"
+          }
+        }
+      }
+    },
     "No measurements were found. Enter values directly or try another report." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -54247,6 +54782,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 기간에 확인할 수 있는 기록이 없어요."
+          }
+        }
+      }
+    },
+    "No records in this period" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No records in this period"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この期間に該当する記録はありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 기간에 해당하는 기록이 없어요"
           }
         }
       }
@@ -56330,6 +56888,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "비만도"
+          }
+        }
+      }
+    },
+    "Obesity Evaluation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obesity Evaluation"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "肥満評価"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비만 평가"
           }
         }
       }
@@ -58679,6 +59260,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "오렌지 운하"
+          }
+        }
+      }
+    },
+    "Original CSV" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Original CSV"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV原本"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV 원본"
           }
         }
       }
@@ -64395,6 +64999,29 @@
         }
       }
     },
+    "Rear View" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "背面"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "뒤"
+          }
+        }
+      }
+    },
     "Receive AI-recommended corrective exercises based on your posture analysis, with history tracking and trend insights." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -65030,6 +65657,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "체크형 습관을 기록하면 다음 날 수면이나 컨디션과 비교할 수 있어요."
+          }
+        }
+      }
+    },
+    "Record Actions" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Record Actions"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録の操作"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록 작업"
           }
         }
       }
@@ -67068,6 +67718,29 @@
         }
       }
     },
+    "Regional body fat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Body Fat"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "体脂肪"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "체지방"
+          }
+        }
+      }
+    },
     "Regional Extracellular Water Ratio" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -67676,6 +68349,52 @@
         }
       }
     },
+    "Report Assessment" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report Assessment"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結果票の判定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "결과지 판정"
+          }
+        }
+      }
+    },
+    "Report Basis" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report Basis"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結果票の基準"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "결과지 기준"
+          }
+        }
+      }
+    },
     "Report Details" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -67781,6 +68500,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "검사 당시 정보"
+          }
+        }
+      }
+    },
+    "Report Reference Range" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report Reference Range"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結果票の参考範囲"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "결과지 참고 범위"
+          }
+        }
+      }
+    },
+    "Reported codes are shown as recorded." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reported codes are shown as recorded."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録されたコードの原値を表示します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록된 코드 원본 값을 표시해요."
           }
         }
       }
@@ -75672,6 +76437,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "전체 데이터 보기"
+          }
+        }
+      }
+    },
+    "Show All Exercises" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show All Exercises"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "運動をすべて表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전체 운동 보기"
+          }
+        }
+      }
+    },
+    "Show All Records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show All Records"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべての記録を表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전체 기록 보기"
           }
         }
       }
@@ -85259,6 +86070,29 @@
         }
       }
     },
+    "This Health App record is read-only." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This Health App record is read-only."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ヘルスケアから取得した読み取り専用の記録です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "건강 앱에서 가져온 읽기 전용 기록이에요."
+          }
+        }
+      }
+    },
     "This information is unavailable." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -91781,6 +92615,29 @@
         }
       }
     },
+    "View Report" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View Report"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結果を見る"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "결과지 보기"
+          }
+        }
+      }
+    },
     "View sample detail" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -93633,6 +94490,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "목표 2,000mL 중 750mL를 마신 수분 섭취 카드"
+          }
+        }
+      }
+    },
+    "Water Distribution" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Water Distribution"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "水分分布"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수분 분포"
           }
         }
       }

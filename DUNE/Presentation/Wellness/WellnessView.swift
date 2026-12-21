@@ -77,7 +77,8 @@ struct WellnessView: View {
     }
 
     private var unifiedBodyCards: (cards: [VitalCardData], comparisons: [HealthMetric.Category: WellnessBodyComparison]) {
-        InBodyLocalHistorySnapshot.cards(healthCards: viewModel.physicalCards, comparisons: viewModel.bodyComparisons, history: localBodyHistory)
+        InBodyLocalHistorySnapshot.cards(healthCards: viewModel.physicalCards, comparisons: viewModel.bodyComparisons,
+                                         history: localBodyHistory, remoteSamples: bodyViewModel.healthKitSamples)
     }
 
     private func bodyHistory(for category: HealthMetric.Category) -> InBodyUnifiedBodyHistory? {
@@ -214,6 +215,10 @@ struct WellnessView: View {
         .task(id: refreshSignal) {
             guard scenePhase == .active, let bodyAgeResearch, bodyAgeSession.result != nil else { return }
             await bodyAgeSession.refresh(bodyAgeResearch.load)
+        }
+        .task(id: refreshSignal) {
+            guard scenePhase == .active else { return }
+            await bodyViewModel.loadHealthKitData()
         }
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase == .background { bodyAgeSession.suspend() }

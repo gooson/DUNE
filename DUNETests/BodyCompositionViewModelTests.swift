@@ -7,15 +7,21 @@ private actor BodyCompositionHistoryServiceMock: BodyCompositionQuerying {
     var weights: [BodyCompositionSample]
     var bodyFats: [BodyCompositionSample]
     var leanMasses: [BodyCompositionSample]
+    var bmis: [BodyCompositionSample]
+    private var weightReadFails = false
+
+    func failWeightRead() { weightReadFails = true }
 
     init(
         weights: [BodyCompositionSample] = [],
         bodyFats: [BodyCompositionSample] = [],
-        leanMasses: [BodyCompositionSample] = []
+        leanMasses: [BodyCompositionSample] = [],
+        bmis: [BodyCompositionSample] = []
     ) {
         self.weights = weights
         self.bodyFats = bodyFats
         self.leanMasses = leanMasses
+        self.bmis = bmis
     }
 
     func fetchWeight(days: Int) async throws -> [BodyCompositionSample] { weights }
@@ -23,12 +29,13 @@ private actor BodyCompositionHistoryServiceMock: BodyCompositionQuerying {
     func fetchLeanBodyMass(days: Int) async throws -> [BodyCompositionSample] { leanMasses }
     func fetchWeight(start: Date, end: Date) async throws -> [BodyCompositionSample] {
         requestedWeightStart = start
+        if weightReadFails { throw CocoaError(.fileReadUnknown) }
         return weights.filter { $0.date >= start && $0.date <= end }
     }
     func fetchLatestWeight(withinDays days: Int) async throws -> (value: Double, date: Date)? { nil }
     func fetchBMI(for date: Date) async throws -> Double? { nil }
     func fetchLatestBMI(withinDays days: Int) async throws -> (value: Double, date: Date)? { nil }
-    func fetchBMI(start: Date, end: Date) async throws -> [BodyCompositionSample] { [] }
+    func fetchBMI(start: Date, end: Date) async throws -> [BodyCompositionSample] { bmis }
     func fetchBodyFat(start: Date, end: Date) async throws -> [BodyCompositionSample] { bodyFats }
     func fetchLeanBodyMass(start: Date, end: Date) async throws -> [BodyCompositionSample] { leanMasses }
     func fetchLatestBodyFat(withinDays days: Int) async throws -> (value: Double, date: Date)? { nil }
@@ -38,7 +45,7 @@ private actor BodyCompositionHistoryServiceMock: BodyCompositionQuerying {
 @Suite("BodyCompositionViewModel")
 @MainActor
 struct BodyCompositionViewModelTests {
-    @Test("Full history includes 2011 and uses the latest measurement per day")
+    @Test("Full history includes 2011 and retains multiple measurements in the same day")
     func fullHistoryAndLatestMeasurement() async {
         let old = Date(timeIntervalSince1970: 1_293_840_000)
         let today = Calendar.current.startOfDay(for: Date())
@@ -50,10 +57,36 @@ struct BodyCompositionViewModelTests {
         let vm = BodyCompositionViewModel(bodyCompositionService: service)
         await vm.loadHealthKitData()
         #expect(await service.requestedWeightStart == .distantPast)
-        #expect(vm.healthKitItems.count == 2)
+        #expect(vm.healthKitItems.count == 3)
         #expect(vm.healthKitItems.first?.weight == 70)
         #expect(vm.healthKitItems.last?.date == old)
         #expect(!vm.isLoadingHealthKit)
+    }
+
+    @Test("An unsuccessful HealthKit read removes stale measurements and reports the failure")
+    func unavailableHealthKitHistory() async {
+        let date = Date(timeIntervalSince1970: 1_700_000_000)
+        let service = BodyCompositionHistoryServiceMock(weights: [.init(value: 70, date: date)],
+            bmis: [.init(value: 23, date: date)])
+        let vm = BodyCompositionViewModel(bodyCompositionService: service)
+        await vm.loadHealthKitData()
+        #expect(!vm.healthKitReadFailed)
+        #expect(vm.historyEvents(manualRecords: [], reports: []).count == 2)
+        await service.failWeightRead()
+        await vm.loadHealthKitData()
+        #expect(vm.healthKitReadFailed)
+        let events = vm.historyEvents(manualRecords: [], reports: [])
+        #expect(events.count == 1)
+        #expect(events.first?.values[.measurement(.bodyMassIndex)] == 23)
+    }
+
+    @Test("Editing an existing record invalidates the unified event snapshot")
+    func editedRecordInvalidatesHistory() {
+        let vm = BodyCompositionViewModel(bodyCompositionService: BodyCompositionHistoryServiceMock())
+        let body = BodyCompositionRecord(weight: 70)
+        #expect(vm.historyEvents(manualRecords: [body], reports: []).first?.values[.measurement(.weight)] == 70)
+        body.weight = 71
+        #expect(vm.historyEvents(manualRecords: [body], reports: []).first?.values[.measurement(.weight)] == 71)
     }
 
     @Test("createValidatedRecord returns record with valid inputs")
@@ -261,8 +294,8 @@ struct BodyCompositionViewModelTests {
         #expect(latest?.weight == 70.0)
     }
 
-    @Test("loadHealthKitData excludes DUNE-managed sync samples from history items")
-    func loadHealthKitDataExcludesManagedSyncSamples() async {
+    @Test("A DUNE-managed sample without a local counterpart is still visible")
+    func loadHealthKitDataKeepsOrphanedSyncSamples() async {
         let date = Date(timeIntervalSince1970: 12_345)
         let managedSyncIdentifier = BodyCompositionWriteInput.syncIdentifier(
             recordID: UUID(uuidString: "11111111-2222-3333-4444-555555555555")!,
@@ -281,8 +314,47 @@ struct BodyCompositionViewModelTests {
 
         await vm.loadHealthKitData()
 
-        #expect(vm.healthKitItems.count == 1)
-        #expect(vm.healthKitItems[0].weight == nil)
-        #expect(vm.healthKitItems[0].bodyFatPercentage == 18.5)
+        #expect(vm.healthKitItems.count == 2)
+        let events = vm.historyEvents(manualRecords: [], reports: [])
+        #expect(events.count == 2)
+        #expect(events.contains { $0.values[.measurement(.weight)] == 72 })
+        #expect(events.contains { $0.values[.measurement(.bodyFatPercentage)] == 18.5 })
+    }
+
+    @Test("119 imported reports retain all metric history and distinguish genuine same-day measurements")
+    func fullReportEventsAndSourceDeduplication() async throws {
+        let date = Date(timeIntervalSince1970: 1_700_000_000)
+        let manual = BodyCompositionRecord(date: date.addingTimeInterval(-3600), weight: 72.9)
+        let bodies = (0..<119).map { index in
+            BodyCompositionRecord(date: date.addingTimeInterval(-86_400 * Double(index)), weight: 72.3, bodyFatPercentage: 20.2, muscleMass: 57.7)
+        }
+        let reports = try bodies.map { body in
+            try InBodyMeasurementRecord(bodyRecordID: body.id, measurement: InBodyMeasurement(date: body.date,
+                values: [.weight: 72.3, .bodyFatPercentage: 20.2, .skeletalMuscleMass: 32.1, .leanBodyMass: 57.7, .bodyMassIndex: 23.8],
+                csvValues: [.wholeBodyPhaseAngle: 5.3], regionalMuscleMass: [.leftArm: 3.2]), source: .csv)
+        }
+        let mirror = BodyCompositionWriteInput.syncIdentifier(recordID: reports[0].id, kind: .weight)
+        let vm = BodyCompositionViewModel(bodyCompositionService: BodyCompositionHistoryServiceMock(
+            weights: [.init(value: 72.3, date: date, sourceName: "Scale", sourceBundleIdentifier: "scale"),
+                .init(value: 72.3, date: date.addingTimeInterval(-120), syncIdentifier: mirror, sourceName: "DUNE"),
+                .init(value: 72.1, date: date.addingTimeInterval(3600), sourceName: "Other Scale", sourceBundleIdentifier: "other.scale")],
+            bmis: [.init(value: 23.8, date: date, sourceName: "Scale", sourceBundleIdentifier: "scale"),
+                   .init(value: 23.3, date: date.addingTimeInterval(3600), sourceName: "Other Scale", sourceBundleIdentifier: "other.scale")]))
+        await vm.loadHealthKitData()
+        let events = vm.historyEvents(manualRecords: bodies + [manual], reports: reports)
+        #expect(events.count == 122)
+        #expect(events.filter { if case .inBody = $0.source { true } else { false } }.count == 119)
+        #expect(BodyCompositionViewModel.metricPoints(events: events, metric: .measurement(.bodyMassIndex)).count == 120)
+        #expect(BodyCompositionViewModel.metricPoints(events: events, metric: .measurement(.weight)).count == 121)
+        #expect(BodyCompositionViewModel.metricPoints(events: events, metric: .measurement(.skeletalMuscleMass)).count == 119)
+        #expect(BodyCompositionViewModel.metricPoints(events: events, metric: .regionalMuscle(.leftArm)).count == 119)
+        #expect(BodyCompositionViewModel.metricPoints(events: events, metric: .extra(.wholeBodyPhaseAngle)).count == 119)
+        let newest = try #require(events.first { $0.reportID == reports[0].id })
+        #expect(Set(newest.matchedHealthKitSources) == Set(["Scale", "DUNE"]))
+        let matchedBMI = try #require(BodyCompositionViewModel.metricPoints(events: events, metric: .measurement(.bodyMassIndex)).first { $0.reportID == reports[0].id })
+        #expect(matchedBMI.matchedHealthKitSources == ["Scale"])
+        let separate = try #require(events.first { $0.values[.measurement(.bodyMassIndex)] == 23.3 })
+        #expect(separate.source == .healthKit(name: "Other Scale", bundleIdentifier: "other.scale"))
+        #expect(separate.date == date.addingTimeInterval(3600))
     }
 }

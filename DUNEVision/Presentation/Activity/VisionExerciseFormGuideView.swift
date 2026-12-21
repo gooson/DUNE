@@ -120,8 +120,7 @@ struct VisionExerciseFormGuideView: View {
 
                 Spacer(minLength: 12)
 
-                Image(systemName: guide.exercise.equipment.iconName)
-                    .font(.title3)
+                WorkoutSymbolView(symbol: guide.exercise.workoutSymbol, size: 26)
                     .foregroundStyle(isSelected ? VisionThemePalette.accentColor(for: selectedTheme) : Color.secondary)
             }
 
@@ -181,9 +180,9 @@ struct VisionExerciseFormGuideView: View {
             }
 
             HStack(spacing: 12) {
-                detailPill(title: "Difficulty", value: guide.difficultyLabel, icon: "chart.bar.doc.horizontal")
-                detailPill(title: "Equipment", value: guide.exercise.equipment.displayName, icon: guide.exercise.equipment.iconName)
-                detailPill(title: "Input", value: guide.inputTypeLabel, icon: "slider.horizontal.3")
+                detailPill(title: "Difficulty", value: guide.difficultyLabel, icon: .system("chart.bar.doc.horizontal"))
+                detailPill(title: "Equipment", value: guide.exercise.equipment.displayName, icon: WorkoutSymbolCatalog.equipment(guide.exercise.equipment.rawValue, exerciseID: guide.exercise.id))
+                detailPill(title: "Input", value: guide.inputTypeLabel, icon: .system("slider.horizontal.3"))
             }
 
             Text(guide.exercise.equipment.equipmentDescription)
@@ -192,9 +191,9 @@ struct VisionExerciseFormGuideView: View {
         }
     }
 
-    private func detailPill(title: LocalizedStringKey, value: String, icon: String) -> some View {
+    private func detailPill(title: LocalizedStringKey, value: String, icon: WorkoutSymbol) -> some View {
         HStack(alignment: .center, spacing: 10) {
-            Image(systemName: icon)
+            WorkoutSymbolView(symbol: icon, size: 20)
                 .foregroundStyle(.tint)
             VStack(alignment: .leading, spacing: 3) {
                 Text(title)

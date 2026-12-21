@@ -60,7 +60,7 @@ struct TemplateCardView: View {
     private var exerciseIconStrip: some View {
         HStack(spacing: DS.Spacing.xs) {
             ForEach(Array(entries.prefix(maxIconPreview).enumerated()), id: \.element.id) { _, entry in
-                EquipmentIconView(equipment: entry.equipment, size: 18)
+                EquipmentIconView(equipment: entry.equipment, size: 18, exerciseID: entry.exerciseDefinitionID)
                     .frame(width: 18, height: 18)
             }
 

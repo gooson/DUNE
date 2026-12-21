@@ -50,7 +50,9 @@ struct CardioAtlasJourneyView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.xxl) {
-                Label(activityType.displayName, systemImage: activityType.iconName)
+                Label { Text(activityType.displayName) } icon: {
+                    WorkoutSymbolView(symbol: activityType.workoutSymbol, size: 28)
+                }
                     .font(.title2.weight(.semibold))
                 Text(CardioAtlasFormatting.journey(journey))
                     .font(.largeTitle.weight(.bold).monospacedDigit())
@@ -109,7 +111,9 @@ struct CardioAtlasPassportView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.xl) {
-                Label(activityType.displayName, systemImage: activityType.iconName)
+                Label { Text(activityType.displayName) } icon: {
+                    WorkoutSymbolView(symbol: activityType.workoutSymbol, size: 28)
+                }
                     .font(.title2.weight(.semibold))
                 Text(CardioAtlasFormatting.passport(count: progress.achievements.count))
                     .font(.largeTitle.weight(.bold))

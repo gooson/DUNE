@@ -59,6 +59,28 @@ struct BodyCompositionWriteServiceTests {
 }
 
 extension BodyCompositionWriteServiceTests {
+    @Test("Imported HealthKit values reuse same-minute matches and update only owned stale samples")
+    func importedDecisionPreservesOtherSources() throws {
+        let id = UUID()
+        let date = Date(timeIntervalSince1970: 1_700_000_030)
+        func weight(_ value: Double, _ date: Date, _ recordID: UUID = UUID()) throws -> HKQuantitySample {
+            try #require(BodyCompositionWriteInput(date: date, weight: value, bodyFatPercentage: nil,
+                leanBodyMass: nil).makeSamples(recordID: recordID).first)
+        }
+        let proposed = try weight(74.2, date, id)
+        let external = try weight(74.2, date.addingTimeInterval(5))
+        let otherTime = try weight(74.2, date.addingTimeInterval(120))
+        let different = try weight(74.3, date)
+        let staleOwned = try weight(73.9, date.addingTimeInterval(-86_400), id)
+        let exactOwned = try weight(74.2, date, id)
+        #expect(BodyCompositionWriteService.importedDecision(proposed: proposed, existing: []) == .save)
+        #expect(BodyCompositionWriteService.importedDecision(proposed: proposed, existing: [external]) == .reuse)
+        #expect(BodyCompositionWriteService.importedDecision(proposed: proposed, existing: [otherTime, different]) == .save)
+        #expect(BodyCompositionWriteService.importedDecision(proposed: proposed, existing: [staleOwned]) == .save)
+        #expect(BodyCompositionWriteService.importedDecision(proposed: proposed, existing: [staleOwned, external]) == .removeStaleOwned)
+        #expect(BodyCompositionWriteService.importedDecision(proposed: proposed, existing: [exactOwned, external]) == .reuse)
+    }
+
     @Test("InBody BMI and height use HealthKit canonical units and stable identifiers")
     func inBodyAdditionalSamples() {
         let id = UUID(uuidString: "ABABABAB-1111-2222-3333-444444444444")!

@@ -570,48 +570,52 @@ struct ExercisePickerView: View {
     }
 
     private func exerciseRowContent(_ exercise: ExerciseDefinition) -> some View {
-        VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
-            let nameLayout = dynamicTypeSize.isAccessibilitySize
-                ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.xxs))
-                : AnyLayout(HStackLayout(spacing: DS.Spacing.xs))
-            nameLayout {
-                Text(exercise.localizedName)
-                    .font(.body)
-                    .foregroundStyle(.primary)
-                    .fixedSize(horizontal: false, vertical: true)
-                if exercise.id.hasPrefix("custom-") {
-                    Text("Custom")
-                        .font(.system(size: 9, weight: .medium))
-                        .padding(.horizontal, DS.Spacing.xs)
-                        .padding(.vertical, 1)
-                        .background(DS.Color.activity.opacity(0.15), in: Capsule())
-                        .foregroundStyle(DS.Color.activity)
+        HStack(alignment: .center, spacing: DS.Spacing.sm) {
+            WorkoutSymbolView(symbol: exercise.workoutSymbol, size: 26)
+                .foregroundStyle(exercise.resolvedActivityType.color)
+            VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                let nameLayout = dynamicTypeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.xxs))
+                    : AnyLayout(HStackLayout(spacing: DS.Spacing.xs))
+                nameLayout {
+                    Text(exercise.localizedName)
+                        .font(.body)
+                        .foregroundStyle(.primary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if exercise.id.hasPrefix("custom-") {
+                        Text("Custom")
+                            .font(.system(size: 9, weight: .medium))
+                            .padding(.horizontal, DS.Spacing.xs)
+                            .padding(.vertical, 1)
+                            .background(DS.Color.activity.opacity(0.15), in: Capsule())
+                            .foregroundStyle(DS.Color.activity)
+                    }
                 }
-            }
-            if exercise.localizedName != exercise.name {
-                Text(exercise.name)
+                if exercise.localizedName != exercise.name {
+                    Text(exercise.name)
+                        .font(.caption)
+                        .foregroundStyle(Color.primary.opacity(0.72))
+                }
+                let detailsLayout = dynamicTypeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.xxs))
+                    : AnyLayout(HStackLayout(spacing: DS.Spacing.xs))
+                detailsLayout {
+                    Text(exercise.primaryMuscles.map(\.displayName).joined(separator: ", "))
+                        .font(.caption)
+                        .foregroundStyle(Color.primary.opacity(0.72))
+                        .fixedSize(horizontal: false, vertical: true)
+                    if !dynamicTypeSize.isAccessibilitySize {
+                        Text("\u{00B7}")
+                            .foregroundStyle(.tertiary)
+                    }
+                    Label {
+                        Text(exercise.equipment.displayName)
+                    } icon: {
+                        exercise.equipment.svgIcon(size: 12, exerciseID: exercise.id)
+                    }
                     .font(.caption)
                     .foregroundStyle(Color.primary.opacity(0.72))
-            }
-            let detailsLayout = dynamicTypeSize.isAccessibilitySize
-                ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.xxs))
-                : AnyLayout(HStackLayout(spacing: DS.Spacing.xs))
-            detailsLayout {
-                Text(exercise.primaryMuscles.map(\.displayName).joined(separator: ", "))
-                    .font(.caption)
-                    .foregroundStyle(Color.primary.opacity(0.72))
-                    .fixedSize(horizontal: false, vertical: true)
-                if !dynamicTypeSize.isAccessibilitySize {
-                    Text("\u{00B7}")
-                        .foregroundStyle(.tertiary)
                 }
-                Label {
-                    Text(exercise.equipment.displayName)
-                } icon: {
-                    exercise.equipment.svgIcon(size: 12)
-                }
-                .font(.caption)
-                .foregroundStyle(Color.primary.opacity(0.72))
             }
         }
     }

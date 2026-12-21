@@ -81,7 +81,7 @@ struct WatchExerciseReorderView: View {
 
         return VStack(spacing: DS.Spacing.sm) {
             HStack(spacing: DS.Spacing.md) {
-                EquipmentIconView(equipment: entry.equipment, size: 20)
+                EquipmentIconView(equipment: entry.equipment, size: 20, exerciseID: entry.exerciseDefinitionID)
                     .frame(width: 24, height: 24)
                     .accessibilityHidden(true)
 
