@@ -1242,13 +1242,14 @@ extension PostureCaptureService: AVCaptureFileOutputRecordingDelegate {
                     from connections: [AVCaptureConnection],
                     error: (any Error)?) {
         sessionQueue.async { [self] in
+            let hadStartWaiter = recordingStart != nil
             let hadFinishWaiter = recordingFinish != nil
             let successfulFile = ((error as NSError?)?.userInfo[AVErrorRecordingSuccessfullyFinishedKey] as? Bool) == true
             let failure = discardRecording ? CancellationError() : (successfulFile ? nil : error)
             if let failure {
                 recordingStart?.resume(throwing: failure)
                 recordingFinish?.resume(throwing: failure)
-                if !hadFinishWaiter && !discardRecording {
+                if !hadStartWaiter && !hadFinishWaiter && !discardRecording {
                     completedRecordingError = failure
                     onSetRecordingAutoFinished?()
                 }

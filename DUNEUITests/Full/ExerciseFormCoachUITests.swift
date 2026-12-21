@@ -114,11 +114,12 @@ final class ExerciseFormCoachUITests: SeededUITestBaseCase {
         app.buttons["form-replay-rep-2"].tap()
         XCTAssertEqual(app.staticTexts["form-replay-selected-rep"].label, "Rep 2")
         let start = app.buttons["form-replay-start"].firstMatch
-        if !start.isHittable { app.swipeUp() }
+        let replay = app.scrollViews["form-replay-screen"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible("form-replay-start", in: replay, maxMoves: 5))
         XCTAssertTrue(start.waitForExistence(timeout: 5))
         start.tap()
         XCTAssertEqual(app.staticTexts["form-replay-position"].label, "2.00 s")
-        if !play.isHittable { app.swipeDown() }
+        XCTAssertTrue(app.revealFullyVisible("form-replay-play", in: replay, maxMoves: 5))
         capture("Form Coach replay controls and second rep")
         play.tap()
         XCTAssertEqual(play.label, "Pause")
@@ -136,12 +137,22 @@ final class ExerciseFormCoachUITests: SeededUITestBaseCase {
 
     func testPreviousSetAndMissingCalibration() {
         openCurrentReport()
-        app.buttons["form-report-compare"].tap()
+        let summary = app.scrollViews["form-report-summary"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible("form-report-compare", in: summary, maxMoves: 6))
+        let compare = app.buttons["form-report-compare"].firstMatch
+        let footer = app.buttons["form-report-done"].firstMatch
+        for _ in 0..<3 where footer.exists && compare.frame.maxY >= footer.frame.minY { summary.swipeUp() }
+        XCTAssertTrue(compare.isHittable)
+        compare.tap()
         XCTAssertTrue(app.descendants(matching: .any)["form-report-comparison"].firstMatch.waitForExistence(timeout: 5))
         XCTAssertFalse(app.staticTexts["No previous set"].exists)
         capture("Form Coach previous set comparison")
         app.navigationBars.buttons.firstMatch.tap()
-        app.buttons["form-report-barbell"].tap()
+        XCTAssertTrue(app.revealFullyVisible("form-report-barbell", in: summary, maxMoves: 6))
+        let barbell = app.buttons["form-report-barbell"].firstMatch
+        for _ in 0..<3 where footer.exists && barbell.frame.maxY >= footer.frame.minY { summary.swipeUp() }
+        XCTAssertTrue(barbell.isHittable)
+        barbell.tap()
         XCTAssertTrue(app.descendants(matching: .any)["form-report-path"].firstMatch.waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Speed is unavailable without a tracked and calibrated barbell."].exists)
         XCTAssertTrue(app.buttons["form-report-calibrate"].exists)
@@ -174,12 +185,12 @@ final class ExerciseFormCoachUITests: SeededUITestBaseCase {
         let album = app.buttons["form-coach-album"].firstMatch
         XCTAssertTrue(album.isEnabled)
         album.tap()
-        let photos = app.descendants(matching: .any).matching(NSPredicate(format: "label IN %@", ["Photos", "Photo Library", "사진", "사진 보관함"])).firstMatch
+        let photos = app.descendants(matching: .any).matching(NSPredicate(format: "label IN %@", ["Videos", "비디오", "동영상"])).firstMatch
         XCTAssertTrue(photos.waitForExistence(timeout: 10))
         capture("Form Coach native video picker")
-        guard app.frame.width < 600 else { throw XCTSkip("Native photo picker grid requires phone width") }
-        let tile = app.frame.width / 3
-        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: tile / 2, dy: photos.frame.maxY + tile / 2)).tap()
+        let video = app.images.matching(NSPredicate(format: "identifier == %@ AND label BEGINSWITH %@", "PXGGridLayout-Info", "Video")).firstMatch
+        XCTAssertTrue(video.waitForExistence(timeout: 10), "The seeded video thumbnail must be visible")
+        video.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
     }
 
     func testVideoImportAndSaveStandaloneAnalysis() throws {
@@ -229,7 +240,8 @@ final class ExerciseFormCoachUITests: SeededUITestBaseCase {
     func testLinkedWorkoutOpensSavedAnalysis() {
         navigateToActivity()
         let row = app.buttons["activity-recent-workout-\(linkedWorkoutID)"].firstMatch
-        for _ in 0..<8 where !row.isHittable { app.swipeUp() }
+        let activity = app.scrollViews["activity-root-scroll"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible("activity-recent-workout-\(linkedWorkoutID)", in: activity, maxMoves: 6))
         XCTAssertTrue(row.waitForExistence(timeout: 8))
         row.tap()
         let detail = app.scrollViews["exercise-session-detail-scroll"].firstMatch

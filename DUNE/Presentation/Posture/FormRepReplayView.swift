@@ -220,6 +220,7 @@ struct FormRepReplayView: View {
         Button { seek(time) } label: {
             HStack { Image(systemName: "play"); Text(title); Spacer(); Text(formNumber(time, digits: 2) + " s").monospacedDigit() }
                 .frame(minHeight: 44)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .disabled(videoURL == nil)

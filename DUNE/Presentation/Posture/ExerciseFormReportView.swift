@@ -7,6 +7,7 @@ import SwiftUI
 struct ExerciseFormReportView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.appTheme) private var theme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var report: FormVideoReport
     @State private var saved: SavedExerciseFormReport?
     @State private var previous: SavedExerciseFormReport?
@@ -17,6 +18,7 @@ struct ExerciseFormReportView: View {
     @State private var calibrationProgress: Double?
     @State private var calibrationTask: Task<Void, Never>?
     @State private var calibrationJobID = UUID()
+    @State private var isCommittingCalibration = false
     @State private var message: String?
 
     init(report: FormVideoReport, videoURL: URL?) {
@@ -171,9 +173,12 @@ struct ExerciseFormReportView: View {
     private var summary: some View {
         HeroCard(tintColor: theme.accentColor) {
             VStack(alignment: .leading, spacing: DS.Spacing.lg) {
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: DS.Spacing.lg) { scoreRing; scoreText; Spacer(minLength: 0) }
-                    VStack(alignment: .leading, spacing: DS.Spacing.md) { scoreRing; scoreText }
+                let layout = dynamicTypeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.md))
+                    : AnyLayout(HStackLayout(alignment: .center, spacing: DS.Spacing.lg))
+                layout {
+                    scoreRing
+                    scoreText.frame(maxWidth: .infinity, alignment: .leading)
                 }
                 Divider()
                 ViewThatFits(in: .horizontal) {
@@ -315,6 +320,7 @@ struct ExerciseFormReportView: View {
             }
             .contentShape(Rectangle())
         }
+        .contentShape(Rectangle())
     }
 
     private var barbellDetail: some View {
@@ -344,6 +350,7 @@ struct ExerciseFormReportView: View {
                     ProgressView(value: calibrationProgress)
                     Button("Cancel") { calibrationJobID = UUID(); calibrationTask?.cancel(); self.calibrationProgress = nil }
                         .buttonStyle(.bordered)
+                        .disabled(isCommittingCalibration)
                         .accessibilityIdentifier("form-report-cancel-calibration")
                 }
             }
@@ -430,11 +437,16 @@ struct ExerciseFormReportView: View {
                 let updated = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
                 try Task.checkCancellation()
                 guard calibrationJobID == jobID else { return }
-                if saved != nil { saved = try await ExerciseFormReportStore.shared.replaceAnalysisAsync(updated) }
+                if saved != nil {
+                    isCommittingCalibration = true
+                    let stored = try await ExerciseFormReportStore.shared.replaceAnalysisAsync(updated)
+                    guard calibrationJobID == jobID, !Task.isCancelled else { return }
+                    saved = stored
+                }
                 report = updated
             } catch is CancellationError { }
             catch { if calibrationJobID == jobID { message = String(localized: "Could not track the barbell. Try a clearer starting frame.") } }
-            if calibrationJobID == jobID { calibrationProgress = nil }
+            if calibrationJobID == jobID { calibrationProgress = nil; isCommittingCalibration = false }
         }
     }
 
