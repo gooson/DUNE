@@ -890,7 +890,9 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
 
         let disclosure = app.staticTexts["watch-running-feedback-ai-disclosure"].firstMatch
         scrollToRunningFeedbackControl(disclosure)
-        XCTAssertTrue(disclosure.exists)
+        XCTAssertTrue(disclosure.isHittable && app.frame.contains(disclosure.frame),
+                      "AI-generated voice disclosure should be readable in the viewport")
+        addScreenshotAttachment(named: "watch-design-map-C22-disclosure")
 
         for style in ["F5", "M1", "M5", "F1"] {
             selectRunningFeedbackOption(style, in: "watch-running-feedback-voice-style")
