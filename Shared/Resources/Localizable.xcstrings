@@ -627,12 +627,6 @@
     "%@ badges earned" : {
       "extractionState" : "manual",
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ badges earned"
-          }
-        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4434,12 +4428,6 @@
     "+%@ more earned badges" : {
       "extractionState" : "manual",
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "+%@ more earned badges"
-          }
-        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -52657,6 +52645,40 @@
         }
       }
     },
+    "No matching historical workout was found for these badges." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これらのバッジの条件を満たす過去のワークアウト記録が見つかりませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "조건을 충족한 과거 운동 기록을 찾지 못했어요."
+          }
+        }
+      }
+    },
+    "No matching historical workout was found for this badge." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このバッジの条件を満たす過去のワークアウト記録が見つかりませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "조건을 충족한 과거 운동 기록을 찾지 못했어요."
+          }
+        }
+      }
+    },
     "No matching places found" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -67106,6 +67128,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 기기에 복원한 기록"
+          }
+        }
+      }
+    },
+    "Restoring badge dates from workout history" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウト履歴からバッジの獲得日を復元中"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 기록에서 배지 획득일 복원 중"
           }
         }
       }
@@ -94388,6 +94427,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동 생성은 지원되는 Apple Intelligence 기기에서 사용할 수 있습니다."
+          }
+        }
+      }
+    },
+    "Workout History Date" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウト記録に基づく獲得日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 기록 기준 획득일"
           }
         }
       }

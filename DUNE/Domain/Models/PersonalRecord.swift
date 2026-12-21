@@ -104,6 +104,7 @@ enum WorkoutRewardEventKind: String, Codable, Sendable, Hashable {
 
 /// Single achievement record stored for reward history and notification selection.
 struct WorkoutRewardEvent: Identifiable, Codable, Sendable, Hashable {
+    static let personalRecordPointsPerType = 60
     let id: String
     let workoutID: String
     let activityTypeRawValue: String
@@ -113,6 +114,17 @@ struct WorkoutRewardEvent: Identifiable, Codable, Sendable, Hashable {
     let detail: String
     let pointsAwarded: Int
     let levelAfterEvent: Int?
+
+    /// A historical PR event encodes the exact workout and types credited by that event.
+    var creditedRecordTypes: Set<PersonalRecordType> {
+        let prefix = "pr-" + workoutID + "-"
+        guard kind == .personalRecord, id.hasPrefix(prefix) else { return [] }
+        let names = id.dropFirst(prefix.count).split(separator: "-", omittingEmptySubsequences: false)
+        let types = Set(names.compactMap { PersonalRecordType(rawValue: String($0)) })
+        guard !types.isEmpty, types.count == names.count,
+              pointsAwarded == Self.personalRecordPointsPerType * types.count else { return [] }
+        return types
+    }
 }
 
 /// Aggregated reward status used by Activity PR and history screens.
@@ -155,13 +167,32 @@ struct WorkoutBadgeReceipt: Codable, Sendable, Hashable {
     let award: WorkoutBadgeAward?
     let earnedAt: Date
     let workoutID: String?
+    /// True for a qualifying date replayed from historical records rather than an original award event.
+    let reconstructed: Bool?
 
-    /// Missing metadata can be filled only when both receipts identify the same first unlock.
+    init(award: WorkoutBadgeAward?, earnedAt: Date, workoutID: String?, reconstructed: Bool? = nil) {
+        self.award = award
+        self.earnedAt = earnedAt
+        self.workoutID = workoutID
+        self.reconstructed = reconstructed
+    }
+
+    /// Original award evidence takes precedence; additional history can refine reconstructed dates.
     func supplementing(_ other: Self) -> Self? {
+        if reconstructed == true, other.reconstructed != true { return other }
+        if reconstructed != true, other.reconstructed == true { return self }
+        if reconstructed == true, other.reconstructed == true {
+            if earnedAt != other.earnedAt { return earnedAt < other.earnedAt ? self : other }
+            if workoutID != nil, other.workoutID != nil, workoutID != other.workoutID {
+                return (workoutID ?? "") < (other.workoutID ?? "") ? self : other
+            }
+            if award != nil, other.award != nil, award != other.award { return self }
+        }
         guard earnedAt == other.earnedAt,
               workoutID == nil || other.workoutID == nil || workoutID == other.workoutID,
               award == nil || other.award == nil || award == other.award else { return nil }
-        return Self(award: award ?? other.award, earnedAt: earnedAt, workoutID: workoutID ?? other.workoutID)
+        return Self(award: award ?? other.award, earnedAt: earnedAt,
+                    workoutID: workoutID ?? other.workoutID, reconstructed: reconstructed)
     }
 
     func isValid(for key: String) -> Bool {
@@ -188,6 +219,7 @@ struct WorkoutCollectionBadge: Identifiable, Sendable, Hashable {
     let earnedAt: Date?
     let isUnlocked: Bool
     let workoutID: String?
+    var isReconstructed = false
 }
 
 /// Result of evaluating a workout against reward rules.

@@ -1,5 +1,6 @@
 import SwiftUI
 import Combine
+import SwiftData
 
 enum BadgeCollectionScope: String, Hashable {
     case all, workout, seasonal
@@ -7,12 +8,15 @@ enum BadgeCollectionScope: String, Hashable {
 
 struct SeasonalMissionHubView: View {
     let model: SeasonalMissionModel
+    let canLoadHealthKitData: Bool
 
     @Environment(\.appTheme) private var theme
+    @Environment(\.modelContext) private var modelContext
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var selectedYear: Int
     @State private var collectionScope: BadgeCollectionScope
     @State private var workoutBadges: [WorkoutCollectionBadge] = []
+    @State private var isRestoringBadgeDates = false
     @State private var sharingCollection: BadgeCollectionShare?
     @State private var scope = SeasonalMissionScope.world
     @State private var filter = SeasonalMissionFilter.all
@@ -26,8 +30,9 @@ struct SeasonalMissionHubView: View {
     @State private var totalCount = 0
     private var years: [Int] { model.availableYears }
 
-    init(model: SeasonalMissionModel, initialScope: BadgeCollectionScope = .all) {
+    init(model: SeasonalMissionModel, initialScope: BadgeCollectionScope = .all, canLoadHealthKitData: Bool = true) {
         self.model = model
+        self.canLoadHealthKitData = canLoadHealthKitData
         _selectedYear = State(initialValue: model.currentEditionYear)
         _collectionScope = State(initialValue: initialScope)
     }
@@ -58,6 +63,7 @@ struct SeasonalMissionHubView: View {
         collectionWithShare
         .refreshable {
             await model.refreshLastEvidence()
+            await restoreBadgeDates()
             workoutBadges = PersonalRecordStore.shared.collectionBadges()
         }
         .background { DetailWaveBackground() }
@@ -65,9 +71,19 @@ struct SeasonalMissionHubView: View {
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("seasonal-mission-hub")
         .onAppear { workoutBadges = PersonalRecordStore.shared.collectionBadges() }
+        .task { await restoreBadgeDates() }
         .onReceive(NotificationCenter.default.publisher(for: .workoutBadgeCollectionDidChange).receive(on: DispatchQueue.main)) { _ in
             workoutBadges = PersonalRecordStore.shared.collectionBadges()
         }
+    }
+
+    @MainActor
+    private func restoreBadgeDates() async {
+        guard !isRestoringBadgeDates, PersonalRecordStore.shared.needsBadgeDateRecovery() else { return }
+        isRestoringBadgeDates = true
+        defer { isRestoringBadgeDates = false }
+        await WorkoutBadgeDateRestore.shared.restore(context: modelContext, canLoadHealthKitData: canLoadHealthKitData)
+        workoutBadges = PersonalRecordStore.shared.collectionBadges()
     }
 
     private var collectionWithShare: some View {
@@ -217,9 +233,14 @@ struct SeasonalMissionHubView: View {
             if !dated.isEmpty { UnifiedEarnedBadgeGrid(items: dated, model: model) }
             if !undated.isEmpty {
                 VStack(alignment: .leading, spacing: DS.Spacing.md) {
-                    Text("Date Unknown").font(.headline)
-                    Text("The original award date was not saved for these badges.")
-                        .font(.footnote).foregroundStyle(.secondary)
+                    if isRestoringBadgeDates {
+                        ProgressView("Restoring badge dates from workout history")
+                            .font(.footnote)
+                    } else {
+                        Text("Date Unknown").font(.headline)
+                        Text("No matching historical workout was found for these badges.")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
                     UnifiedEarnedBadgeGrid(items: undated, model: model)
                 }
                 .accessibilityIdentifier("badge-collection-undated")
@@ -580,9 +601,16 @@ private struct WorkoutCollectionBadgeTile: View {
 }
 
 private struct WorkoutCollectionBadgeDetailView: View {
-    let badge: WorkoutCollectionBadge
+    let originalBadge: WorkoutCollectionBadge
+    @State private var updatedBadge: WorkoutCollectionBadge?
     @State private var showingShare = false
     @Environment(\.appTheme) private var theme
+    private var badge: WorkoutCollectionBadge { updatedBadge ?? originalBadge }
+
+    init(badge: WorkoutCollectionBadge) {
+        originalBadge = badge
+    }
+
     var body: some View {
         ScrollView {
             VStack(spacing: DS.Spacing.xl) {
@@ -596,13 +624,16 @@ private struct WorkoutCollectionBadgeDetailView: View {
                         if badge.isUnlocked {
                             if let earnedAt = badge.earnedAt {
                                 HStack {
-                                    Text("Earned On")
+                                    Text(badge.isReconstructed ? String(localized: "Workout History Date") : String(localized: "Earned On"))
                                     Spacer()
                                     Text(earnedAt, format: .dateTime.year().month().day())
                                 }
+                            } else if WorkoutBadgeDateRestore.shared.isRestoring {
+                                ProgressView("Restoring badge dates from workout history")
+                                    .font(.footnote)
                             } else {
                                 detailRow("Earned On", value: String(localized: "Date Unknown"))
-                                Text("The original award date was not saved for this badge.")
+                                Text("No matching historical workout was found for this badge.")
                                     .font(.footnote).foregroundStyle(.secondary)
                             }
                         }
@@ -642,6 +673,14 @@ private struct WorkoutCollectionBadgeDetailView: View {
         }
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("badge-collection-workout-detail")
+        .onAppear(perform: reloadBadge)
+        .onReceive(NotificationCenter.default.publisher(for: .workoutBadgeCollectionDidChange).receive(on: DispatchQueue.main)) { _ in
+            reloadBadge()
+        }
+    }
+
+    private func reloadBadge() {
+        updatedBadge = PersonalRecordStore.shared.collectionBadges().first { $0.id == originalBadge.id }
     }
 
     private func detailRow(_ title: LocalizedStringKey, value: String) -> some View {
