@@ -569,3 +569,5 @@ Duo에서는 전용 기기의 활성 디스플레이와 자세를 확인한 뒤 
 
 
 2026-12-20 [기념일 미션과 연도별 배지 실제 화면](actual/seasonal-missions-2026-12-20/index.html)을 등록했다. L18–L22 및 T03·A01·L01의 진입 카드를 일반 iPhone, iPad, Duo 접힘·펼침에서 각 4개 고유 UI 동작으로 검증했다. 변경된 카드 탭 영역은 iPhone 2개 핵심 동작으로 재확인했다. 합성 2027년 러닝 기록을 사용한 실제 화면 70장을 기기·테스트·source revision·SHA256과 함께 보존했다. Duo는 외부 LCD와 내부 LCD-1을 실행 전후 각각 확인했다. 설치된 devicectl은 숫자 힌지 각도 조회 명령을 제공하지 않아 실제 활성 디스플레이와 캡처 크기로 자세를 확인했다. Watch H08은 실행 가능한 현재 미션을 첫 카드에 배치한 뒤 실제 카드와 운동 선택 진입 1개 UI 동작을 통과했고 PNG 2장을 보존했다. 기존 스크롤 테스트 실패는 출처 기록에 남겼다. H06·H07은 기존 섭취 화면 ID다. [출처 기록](actual/seasonal-missions-2026-12-20/capture-index.json).
+
+2026-12-21 [운동·기념일 통합 배지 컬렉션과 이미지 공유 실제 화면](actual/unified-badge-collection-2026-12-21/index.html)을 추가했다. T03·A01·L01·A10 진입과 L18–L26의 변경 화면·배지 공유를 합성 기록으로 검증했다. 95장의 실제 XCTest 첨부와 기기·소스·검증 정보는 해당 캡처 인덱스에서 확인한다. [Astra 승인 시안](../layout-map/unified-badge-collection.md)과 실제 화면을 구분한다.

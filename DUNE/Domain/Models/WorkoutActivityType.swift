@@ -569,6 +569,16 @@ extension WorkoutActivityType {
         .durationSeconds: [1_800, 2_700, 3_600, 5_400],
     ]
 
+    /// Decodes only canonical persisted conditions; it does not infer an achieved value.
+    static func milestoneThreshold(forKey key: String) -> (metric: WorkoutMilestoneMetric, tier: Int, threshold: Double)? {
+        for (metric, thresholds) in milestoneThresholdsByMetric {
+            for (index, threshold) in thresholds.enumerated() where key == "\(metric.rawValue)-tier-\(index + 1)" {
+                return (metric, index + 1, threshold)
+            }
+        }
+        return nil
+    }
+
     private var primaryMilestoneMetric: WorkoutMilestoneMetric {
         if self == .walking {
             return .stepCount

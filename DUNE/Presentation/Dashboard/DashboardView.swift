@@ -656,11 +656,7 @@ struct DashboardView: View {
         todayQuickActions
         .staggeredAppear(index: 9)
 
-        NavigationLink(value: SeasonalMissionRoute()) {
-            SeasonalMissionEntryCard(model: .shared)
-        }
-        .buttonStyle(CardNavigationButtonStyle())
-        .accessibilityIdentifier("today-seasonal-missions")
+        SeasonalMissionEntryCard(model: .shared, entryIdentifier: "today-seasonal-missions")
 
         // Pinned Metrics
         if !viewModel.pinnedCards.isEmpty {

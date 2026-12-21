@@ -570,6 +570,9 @@ def render_portal() -> None:
     seasonal_mission_gallery = "seasonal-missions-2026-12-20/index.html"
     seasonal_mission_link = (f'<p><a href="{seasonal_mission_gallery}">기념일 미션과 연도별 배지 · 세계/국가 컬렉션 실제 화면</a></p>'
                              if (HERE / "actual" / seasonal_mission_gallery).is_file() else '')
+    unified_badge_gallery = "unified-badge-collection-2026-12-21/index.html"
+    unified_badge_link = (f'<p><a href="{unified_badge_gallery}">운동·기념일 통합 배지 컬렉션 · 개별 및 컬렉션 공유 실제 화면</a></p>'
+                         if (HERE / "actual" / unified_badge_gallery).is_file() else '')
     watch_face_gallery = "watch-face-complication/index.html"
     watch_face_link = (f'<p><a href="{watch_face_gallery}">DUNE 워치 페이스 바로가기 실제 화면</a></p>'
                        if (HERE / "actual" / watch_face_gallery).is_file() else '')
@@ -603,7 +606,7 @@ def render_portal() -> None:
             '<p><a href="../../full-redesign-map/review/duo-four-tab-hero-rings-2026-10-22/index.html" style="color:#e8bf94">전용 Duo 접힘·펼침 4탭 링 최신 실제 화면 16장 →</a></p>'
             '<p><a href="../../full-redesign-map/review/life-hero-narrative-2026-10-22/index.html" style="color:#e8bf94">Life 히어로 정보 중복 해소 후 5개 기기 조건·큰 글씨 실제 화면 15장 →</a></p>'
             + wellness_coverage_link + body_age_sources_link + body_age_beta_link + readiness_link + muscle_volume_link + stair_floor_link + stair_levels_link
-            + watch_face_link + watch_incline_link + treadmill_link + artist_link + seasonal_mission_link + pending_html
+            + watch_face_link + watch_incline_link + treadmill_link + artist_link + seasonal_mission_link + unified_badge_link + pending_html
             + '<div class="grid">' + ''.join(entries) + '</div></main></html>')
     (HERE / "actual" / "index.html").write_text(html)
     render_watch_gallery()

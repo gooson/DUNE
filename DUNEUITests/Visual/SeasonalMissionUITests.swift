@@ -38,6 +38,8 @@ final class SeasonalMissionUITests: SeededUITestBaseCase {
         XCTAssertTrue(app.revealFullyVisible(entry, in: scroll), "Expose entire entry card before tapping")
         addScreenshotAttachment(named: "seasonal-entry-\(entry)")
         tapVisible(entry, maxSwipes: 25)
+        XCTAssertTrue(item("badge-collection-scope-seasonal").waitForExistence(timeout: 10))
+        tapVisible("badge-collection-scope-seasonal")
         XCTAssertTrue(item("seasonal-mission-hub").waitForExistence(timeout: 10))
         XCTAssertTrue(item("seasonal-year-picker").exists)
     }

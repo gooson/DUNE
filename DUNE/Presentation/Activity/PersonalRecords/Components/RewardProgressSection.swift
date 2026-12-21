@@ -166,6 +166,7 @@ struct RewardProgressSection: View {
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(DS.Color.textSecondary)
                 Spacer(minLength: 0)
+                WorkoutBadgeCollectionLink()
             }
 
             ScrollView(.horizontal, showsIndicators: false) {
@@ -299,6 +300,27 @@ struct RewardProgressSection: View {
         .background(DS.Color.cardBackground, in: RoundedRectangle(cornerRadius: DS.Radius.lg))
     }
 
+}
+
+struct WorkoutBadgeCollectionLink: View {
+    @Environment(\.appTheme) private var theme
+
+    var body: some View {
+        NavigationLink(value: SeasonalMissionRoute.collection(.workout)) {
+            HStack(spacing: DS.Spacing.xs) {
+                Text("View All Badges")
+                    .fixedSize(horizontal: false, vertical: true)
+                Image(systemName: "chevron.right").font(.caption)
+                    .accessibilityHidden(true)
+            }
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(theme.accentColor)
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("badge-collection-personal-records-entry")
+    }
 }
 
 // MARK: - Badge Category Tint

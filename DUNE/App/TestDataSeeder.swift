@@ -155,6 +155,9 @@ enum TestDataSeeder {
         for metric in HealthTrendMetric.allCases {
             defaults.removeObject(forKey: "\(bundleID).healthTrend.metric.\(metric.rawValue)")
         }
+        for activity in WorkoutActivityType.allCases {
+            defaults.removeObject(forKey: "\(bundleID).personalRecords.\(activity.rawValue)")
+        }
     }
 
     static func shouldForceCloudSyncConsent(arguments: [String] = ProcessInfo.processInfo.arguments) -> Bool {
@@ -868,12 +871,42 @@ enum TestDataSeeder {
             for: .activityExerciseSeeded,
             workoutID: activityExerciseMockWorkoutID
         ) {
-            if ProcessInfo.processInfo.arguments.contains("--ui-visual-personal-records-recent-fixture") {
+            if ProcessInfo.processInfo.arguments.contains("--ui-visual-personal-records-recent-fixture") ||
+                ProcessInfo.processInfo.arguments.contains("--ui-unified-badges") {
                 PersonalRecordStore.shared.updateIfNewRecords(workout)
             }
             _ = PersonalRecordStore.shared.evaluateReward(for: workout, newPRTypes: [.fastestPace])
+            if ProcessInfo.processInfo.arguments.contains("--ui-unified-badges") {
+                // Start with genuine cumulative unlocks, then encode the legacy
+                // pre-receipt shape so the collection can show an unknown date.
+                _ = PersonalRecordStore.shared.evaluateBadges(stats: BadgeEvaluationStats(
+                    totalPRCount: 1, distinctPRKindCount: 1, totalVolumeKg: 0,
+                    bestStreakDays: 0, totalWorkoutCount: 1, daysSinceFirstWorkout: 0,
+                    bestImprovementPercent: 0, bestPacePerKm: 0
+                ))
+                seedUndatedLegacyBadgeReceipts()
+            }
         }
         try? context.save()
+    }
+
+    private static func seedUndatedLegacyBadgeReceipts() {
+        let key = "\(Bundle.main.bundleIdentifier ?? "com.dailve").workoutRewards.state"
+        let defaults = UserDefaults.standard
+        guard let data = defaults.data(forKey: key),
+              var state = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
+              var receipts = state["badgeReceipts"] as? [String: Any] else {
+            assertionFailure("Missing cumulative badge reward state for UI fixture")
+            return
+        }
+        receipts.removeValue(forKey: "badge-first-pr")
+        receipts.removeValue(forKey: "badge-first-workout")
+        state["badgeReceipts"] = receipts
+        do {
+            defaults.set(try JSONSerialization.data(withJSONObject: state), forKey: key)
+        } catch {
+            assertionFailure("Failed to seed legacy badge reward state: \(error)")
+        }
     }
 
     /// Explicit UI-only arrival simulation; real Watch transport is verified separately.

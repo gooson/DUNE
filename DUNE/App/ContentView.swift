@@ -11,7 +11,10 @@ enum NotificationPresentationDestination: Hashable {
     case notificationHub(itemID: String?, requestID: Int)
 }
 
-struct SeasonalMissionRoute: Hashable {}
+enum SeasonalMissionRoute: Hashable {
+    case collection(BadgeCollectionScope)
+    case mission(SeasonalMissionOccurrence)
+}
 
 struct WidgetScoreRoute: Hashable {
     let week: Bool
@@ -465,8 +468,8 @@ struct ContentView: View {
                 .navigationDestination(for: NotificationPresentationDestination.self) { destination in
                     notificationDestinationView(for: destination)
                 }
-                .navigationDestination(for: SeasonalMissionRoute.self) { _ in
-                    SeasonalMissionHubView(model: seasonalMissionModel)
+                .navigationDestination(for: SeasonalMissionRoute.self) { route in
+                    seasonalMissionDestination(route)
                 }
             }
         }
@@ -495,8 +498,8 @@ struct ContentView: View {
             .navigationDestination(for: NotificationPresentationDestination.self) { destination in
                 notificationDestinationView(for: destination)
             }
-            .navigationDestination(for: SeasonalMissionRoute.self) { _ in
-                SeasonalMissionHubView(model: seasonalMissionModel)
+            .navigationDestination(for: SeasonalMissionRoute.self) { route in
+                seasonalMissionDestination(route)
             }
         }
         .environment(\.wavePreset, .train)
@@ -523,6 +526,9 @@ struct ContentView: View {
             .navigationDestination(for: NotificationPresentationDestination.self) { destination in
                 notificationDestinationView(for: destination)
             }
+            .navigationDestination(for: SeasonalMissionRoute.self) { route in
+                seasonalMissionDestination(route)
+            }
         }
         .environment(\.wavePreset, .wellness)
         .environment(\.waveColor, selectedTheme.tabWellnessColor)
@@ -544,8 +550,8 @@ struct ContentView: View {
             .navigationDestination(for: NotificationPresentationDestination.self) { destination in
                 notificationDestinationView(for: destination)
             }
-            .navigationDestination(for: SeasonalMissionRoute.self) { _ in
-                SeasonalMissionHubView(model: seasonalMissionModel)
+            .navigationDestination(for: SeasonalMissionRoute.self) { route in
+                seasonalMissionDestination(route)
             }
             .navigationDestination(for: LifeRoute.self) { route in
                 switch route {
@@ -820,6 +826,16 @@ struct ContentView: View {
         let active: Bool
         let signal: Int
         let localSignal: Int
+    }
+
+    @ViewBuilder
+    private func seasonalMissionDestination(_ route: SeasonalMissionRoute) -> some View {
+        switch route {
+        case .collection(let scope):
+            SeasonalMissionHubView(model: seasonalMissionModel, initialScope: scope)
+        case .mission(let occurrence):
+            SeasonalMissionDetailView(model: seasonalMissionModel, occurrence: occurrence, returnsToCollection: false)
+        }
     }
 
     @ViewBuilder
