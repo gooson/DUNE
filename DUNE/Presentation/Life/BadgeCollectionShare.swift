@@ -14,7 +14,7 @@ enum BadgeShareItem {
 
     var subtitle: String {
         switch self {
-        case .workout(let badge): badge.collectionSource
+        case .workout(let badge): return badge.collectionSource
         case .seasonal(let occurrence, _):
             let edition = String(localized: "\(occurrence.year.formatted(.number.grouping(.never))) Edition")
             if let region = occurrence.definition.regionCode {
