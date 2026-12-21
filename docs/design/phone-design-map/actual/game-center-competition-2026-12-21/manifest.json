@@ -2,11 +2,11 @@
   "capture_kind": "native XCTest simulator screenshot",
   "data": "synthetic DEBUG fixture; no real Game Center account or HealthKit transmission",
   "device_status": {
-    "iphone": "12개 개별 경로 통과. 친구 대결 추가 후 영향 경로 7/7 통과. iOS 27.3. 대결 동의 전·후, 해제 및 재참여 검증.",
+    "iphone": "12개 개별 경로 통과. 대결 추가 후 영향 경로 7/7 통과. 최신 main 8a20e77c 통합 후 주간 활동 리그 진입·순위·상세 재검증 통과. iOS 27.3.",
     "ipad": "2개 경로 통과. iPad Pro 13-inch (M5), iPadOS 27.3. 읽기 전용 참여·세계/친구 순위·상세.",
     "duo-closed": "2개 개별 경로 통과. 친구 대결 동의·철회·재참여 1/1 통과. iOS 27.3, 외부 LCD 활성 전후 확인.",
     "duo-open": "2개 개별 경로 통과. 친구 대결 동의·철회·재참여 1/1 통과. iOS 27.3, 내부 LCD-1 활성 전후 확인.",
-    "watch": "운동 시작 복귀·시즌 미션 시작 2개 및 디지털 크라운 리그 도달 1개 통과. 크라운으로 420/700·128위 및 첫 운동 시작 복귀 검증. 터치 스와이프가 카드를 건너뛰었던 실패 증거는 아래에 보존."
+    "watch": "4개 경로 통과. 운동 시작 및 시즌 미션 회귀 2개, 디지털 크라운 1개, 일반·빠른 터치 스와이프 왕복과 직접 운동 시작 1개. 420/700·128위 전체 카드와 첫 운동 복귀를 실제 캡처로 확인했다. 이전 실패 증거는 이력으로 보존."
   },
   "screens": [
     {
@@ -14,14 +14,14 @@
       "title": "활동 탭 운동 리그 진입",
       "device": "iphone",
       "device_name": "iPhone 18 Pro Max-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
-      "source_commit": "7812ab174",
+      "source_commit": "8aaf78d41",
       "test": "CompetitionUITests/testWeeklyStandings()",
       "capture_label": "A01-competition",
-      "source_file": "2D2691A2-C242-4C3E-ADA5-12A63EA634C3.png",
+      "source_file": "B73AB107-6321-48DE-9107-1FE4C73A2B42.png",
       "file": "iphone/A01-competition.png",
       "width": 1320,
       "height": 2868,
-      "sha256": "5a1436fe9f216ecdeb3b5e34dabd1487627fc8ba27f88a6e0b8ffcd656857194"
+      "sha256": "ed4d8097fb2ce796d4193ad29862822a59825cf890b140d9d8143e470b77bad2"
     },
     {
       "screen_id": "A25",
@@ -109,17 +109,17 @@
     },
     {
       "screen_id": "A25",
-      "title": "주간 활동 · 리그 허브",
+      "title": "주간 활동 허브 · 대결 동의 개선 전",
       "device": "iphone",
       "device_name": "iPhone 18 Pro Max-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
-      "source_commit": "75311edc9",
-      "test": "CompetitionUITests/testFriendChallengeSharing()",
+      "source_commit": "8aaf78d41",
+      "test": "CompetitionUITests/testWeeklyStandings()",
       "capture_label": "A24-hub",
-      "source_file": "8339131B-D766-4918-94F8-7E6750CFD374.png",
+      "source_file": "5E439F58-BA6B-41CC-9180-59E5109238FA.png",
       "file": "iphone/A24-hub.png",
       "width": 1320,
       "height": 2868,
-      "sha256": "f84fd05e69bb10f23e46c9922e39e33893754409248ddc09333154c438a1003b"
+      "sha256": "a987b9612e38088f8fab9c25043aca2586925a2051f017d19510bda8dd1cdb99"
     },
     {
       "screen_id": "A25",
@@ -196,28 +196,28 @@
       "title": "친구 순위",
       "device": "iphone",
       "device_name": "iPhone 18 Pro Max-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
-      "source_commit": "7812ab174",
+      "source_commit": "8aaf78d41",
       "test": "CompetitionUITests/testWeeklyStandings()",
       "capture_label": "A25-friends",
-      "source_file": "1D9C2DBB-7CFF-453E-A1D9-C653FB6E5156.png",
+      "source_file": "25B814D3-D65C-4FB9-9EDC-FC4C99729A21.png",
       "file": "iphone/A25-friends.png",
       "width": 1320,
       "height": 2868,
-      "sha256": "497e74b44d17eaa4c7971c2b314f53fe608b8131dcca44ff7f5645de49e8b1ab"
+      "sha256": "df23cea825d25da9fe55553cc4ceb2f593bd586bfb172e2b2e66c5a18e60886a"
     },
     {
       "screen_id": "A26",
       "title": "전 세계 순위",
       "device": "iphone",
       "device_name": "iPhone 18 Pro Max-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
-      "source_commit": "7812ab174",
+      "source_commit": "8aaf78d41",
       "test": "CompetitionUITests/testWeeklyStandings()",
       "capture_label": "A25-world",
-      "source_file": "EC9FEB90-BBCB-4C78-A71B-DA4AE7CF5EBC.png",
+      "source_file": "781F19F8-0D92-4BBB-8DE4-26C17123E50E.png",
       "file": "iphone/A25-world.png",
       "width": 1320,
       "height": 2868,
-      "sha256": "80a3fa18a82301f0a82c97a97d6e6f769a0801a12ce86c7d87935cf1798b56ba"
+      "sha256": "bc3186d7950b3e2848fd37bf3819ad411a079fe87aa95b478c39c47dda6e8b91"
     },
     {
       "screen_id": "A26",
@@ -238,14 +238,14 @@
       "title": "순위 상세",
       "device": "iphone",
       "device_name": "iPhone 18 Pro Max-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
-      "source_commit": "7812ab174",
+      "source_commit": "8aaf78d41",
       "test": "CompetitionUITests/testWeeklyStandings()",
       "capture_label": "A25-leader",
-      "source_file": "78C39CB6-2843-4939-B32E-10F5631ED0D7.png",
+      "source_file": "0041BCFE-0E5B-42DF-8985-2B8F418AC247.png",
       "file": "iphone/A25-leader.png",
       "width": 1320,
       "height": 2868,
-      "sha256": "8f7127c95a3f3a019aecfedb2b0b1564d358ed608d315df906c1ce2108057c25"
+      "sha256": "95e567552a2edfcf7f7d58a5b09d425cbf49a217774afd2d56ce4b1bce3e5a12"
     },
     {
       "screen_id": "A28",
@@ -266,14 +266,14 @@
       "title": "주간 점수 근거",
       "device": "iphone",
       "device_name": "iPhone 18 Pro Max-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
-      "source_commit": "7812ab174",
+      "source_commit": "8aaf78d41",
       "test": "CompetitionUITests/testWeeklyStandings()",
       "capture_label": "A26-score",
-      "source_file": "4DE0D44C-A4F2-4583-9DF0-AC0C6B4B0E08.png",
+      "source_file": "E9F3A295-D0C7-4EF2-84A4-B92820B73172.png",
       "file": "iphone/A26-score.png",
       "width": 1320,
       "height": 2868,
-      "sha256": "7f9014e4bb977960c78a62f6c5c77ee6d12043b178ab5d6fc55fc167fde0f1bf"
+      "sha256": "56692c090879e1e15308bf1976172972c632320f0edc6207929427503120c3ce"
     },
     {
       "screen_id": "A29",
@@ -699,17 +699,45 @@
     },
     {
       "screen_id": "Watch H01",
-      "title": "운동 홈 주간 순위 요약",
+      "title": "운동 홈 주간 순위 · 크라운",
       "device": "watch",
       "device_name": "Apple Watch Series 12 (46mm)-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
-      "source_commit": "ca00b7d3c",
+      "source_commit": "afb6ff562",
       "test": "WatchCompetitionUITests/testWeeklyRankCardReachableWithDigitalCrown()",
       "capture_label": "watch-competition-weekly-rank",
-      "source_file": "CB870ADF-BF06-4F91-84E1-0A2370229BA9.png",
+      "source_file": "3C62408B-0DE8-4B1B-A69E-5E191658B8CC.png",
       "file": "watch/watch-competition-weekly-rank.png",
       "width": 416,
       "height": 496,
-      "sha256": "32feebf8ba9554fb5a80380821e71271c7d629cca5cf0ad9b67b8425c77e70a8"
+      "sha256": "7a2e0367b6a2591cf5149a13aa7da1f29c83eeaf2aaae6e24c47d39060c0af6f"
+    },
+    {
+      "screen_id": "Watch H01",
+      "title": "운동 홈 주간 순위 · 스와이프",
+      "device": "watch",
+      "device_name": "Apple Watch Series 12 (46mm)-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
+      "source_commit": "afb6ff562",
+      "test": "WatchCompetitionUITests/testWeeklyRankCardReachableWithSwipe()",
+      "capture_label": "watch-competition-weekly-rank-swipe",
+      "source_file": "C313B69D-E082-46D8-BBBE-49F5C1917362.png",
+      "file": "watch/watch-competition-weekly-rank-swipe.png",
+      "width": 416,
+      "height": 496,
+      "sha256": "a28f53af2f215071dcfd5a9949e425b96dcbf386f1453acc31e78399086d49fa"
+    },
+    {
+      "screen_id": "Watch H02",
+      "title": "스와이프 복귀 · 직접 운동 시작",
+      "device": "watch",
+      "device_name": "Apple Watch Series 12 (46mm)-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
+      "source_commit": "afb6ff562",
+      "test": "WatchCompetitionUITests/testWeeklyRankCardReachableWithSwipe()",
+      "capture_label": "watch-competition-weekly-rank-swipe-return",
+      "source_file": "1E5B6527-011E-40E4-9701-2ABAE1D0FDC7.png",
+      "file": "watch/watch-competition-weekly-rank-swipe-return.png",
+      "width": 416,
+      "height": 496,
+      "sha256": "d07f3555a80790567779fb15306f1386629bae91b87df1a17c584fb4da403fd1"
     }
   ],
   "failed_evidence": [

@@ -118,7 +118,7 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
-2026-12-21 [운동 리그 실제 화면](actual/game-center-competition-2026-12-21/index.html)에 A01, A25–A30의 실제 진입·점수 근거·동의 및 공개 설정·순위와 회차 상태를 등록했다. iPhone 12개 개별 경로 및 최신 7개 재검증, iPad 2개, Duo 접힘·펼침 각각 2개를 확인했다. 친구 대결 동의 전후와 재참여를 iPhone 및 Duo에서 검증했다. Watch H01은 크라운으로 전체 카드와 운동 시작 복귀를 확인했으며 터치 스와이프 실패 시점도 기록했다. 실제 Game Center 계정 및 타사 HealthKit 실기기 검증은 남아 있다. [캡처 출처](actual/game-center-competition-2026-12-21/manifest.json) · [Duo 활성 패널](actual/game-center-competition-2026-12-21/duo-panels.json)
+2026-12-21 [운동 리그 실제 화면](actual/game-center-competition-2026-12-21/index.html)에 A01, A25–A30의 실제 진입·점수 근거·동의 및 공개 설정·순위와 회차 상태를 등록했다. iPhone 12개 개별 경로 및 최신 7개 재검증, iPad 2개, Duo 접힘·펼침 각각 2개를 확인했다. 친구 대결 동의 전후와 재참여를 iPhone 및 Duo에서 검증했다. Watch H01·H02는 크라운·일반 및 빠른 스와이프로 전체 카드와 운동 시작 복귀를 확인했다. 스와이프 복귀 후 직접 시작으로 운동 세션이 열렸다. 이전 실패 증거도 보존했다. 실제 Game Center 계정 및 타사 HealthKit 실기기 검증은 남아 있다. [캡처 출처](actual/game-center-competition-2026-12-21/manifest.json) · [Duo 활성 패널](actual/game-center-competition-2026-12-21/duo-panels.json)
 
 2026-12-21 [운동 배지 최신 기록 iPad 실제 화면 5장](actual/workout-badge-current-records-2026-12-21/index.html)을 등록했다. iPad Pro 13형(M5) iOS 27.3의 합성 운동 기록에서 L24의 15km 최신 값·최근 계단 128층과 기록일, L25의 최초 4.46km, 계단 시간·층수·레벨, 누적 목표 진행도를 확인했다. [검증 출처](actual/workout-badge-current-records-2026-12-21/capture-index.json).
 
