@@ -22,6 +22,7 @@ struct ExerciseView: View {
     @State private var compoundSetupDraft = CompoundWorkoutSetupDraft()
     @State private var compoundConfig: CompoundWorkoutConfig?
     @State private var templateConfig: TemplateWorkoutConfig?
+    @State private var workoutReview = WorkoutReviewFlow()
     @State private var templatePlanLink = WorkoutTemplatePlanLink()
     @State private var templateLaunchError: String?
     @State private var completionCoordinator = WorkoutPlanCompletionCoordinator.shared
@@ -49,7 +50,7 @@ struct ExerciseView: View {
                     onStartPlannedRoutine: startPlannedRoutine,
                     onStartPlannedTemplate: startPlannedTemplate
                 )
-                .fullScreenCover(item: $templateConfig, onDismiss: clearTemplatePlanLink) { config in
+                .fullScreenCover(item: $templateConfig, onDismiss: templateDidDismiss) { config in
                     plannedTemplateContainer(config)
                 }
             }
@@ -57,6 +58,7 @@ struct ExerciseView: View {
                 UserCategoryManagementView()
             }
             .toolbar { toolbarContent }
+            .workoutReviewHost(workoutReview)
             .sheet(isPresented: $showingExercisePicker) { exercisePickerSheet }
             .alert("Plan Update Pending", isPresented: Binding(
                 get: { completionCoordinator.errorMessage != nil },
@@ -73,6 +75,7 @@ struct ExerciseView: View {
             } message: { Text(templateLaunchError ?? "") }
             .sheet(item: $exerciseStartConfig, onDismiss: {
                 pendingDraft = WorkoutSessionDraft.load()
+                workoutReview.didDismiss()
             }) { config in
                 exerciseStartSheet(config: config)
                     .presentationDetents([.large])
@@ -90,8 +93,11 @@ struct ExerciseView: View {
             }
             .navigationDestination(item: $compoundConfig) { config in
                 WorkoutHealthAccessGate(workoutName: String(localized: "Compound Workout")) {
-                    CompoundWorkoutView(config: config)
+                    CompoundWorkoutView(config: config, onWorkoutSaved: workoutReview.recordCompletion)
                 }
+            }
+            .onChange(of: compoundConfig?.id) { oldValue, newValue in
+                if oldValue != nil, newValue == nil { workoutReview.didDismiss() }
             }
             .task {
                 completionCoordinator.retry()
@@ -215,7 +221,7 @@ struct ExerciseView: View {
                         onStartPlannedRoutine: startPlannedRoutine,
                         onStartPlannedTemplate: startPlannedTemplate
                     )
-                    .fullScreenCover(item: $templateConfig, onDismiss: clearTemplatePlanLink) { config in
+                    .fullScreenCover(item: $templateConfig, onDismiss: templateDidDismiss) { config in
                         plannedTemplateContainer(config)
                     }
                 } label: {
@@ -271,6 +277,7 @@ struct ExerciseView: View {
             templateEntry: config.templateEntry,
             stairProgram: config.routine?.stairProgram,
             onRecordSaved: { id in
+                workoutReview.recordCompletion()
                 guard let entryID = config.planEntryID else { return }
                 completionCoordinator.submit(entryID: entryID, recordIDs: [id])
             }
@@ -470,6 +477,7 @@ struct ExerciseView: View {
 
     private func plannedTemplateContainer(_ config: TemplateWorkoutConfig) -> some View {
         TemplateWorkoutContainerView(config: config) { recordID, isLast in
+            if isLast { workoutReview.recordCompletion() }
             if let completion = templatePlanLink.saved(configID: config.id, recordID: recordID, isLast: isLast) {
                 completionCoordinator.submit(entryID: completion.entryID, recordIDs: completion.recordIDs)
             }
@@ -478,6 +486,11 @@ struct ExerciseView: View {
 
     private func clearTemplatePlanLink() {
         templatePlanLink.forgetAll()
+    }
+
+    private func templateDidDismiss() {
+        clearTemplatePlanLink()
+        workoutReview.didDismiss()
     }
 
     private func exerciseRowIdentifier(for item: ExerciseListItem) -> String {

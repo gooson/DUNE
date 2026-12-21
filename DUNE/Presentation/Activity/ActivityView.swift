@@ -107,6 +107,7 @@ struct ActivityView: View {
     @State private var exerciseStartConfiguration: ExerciseStartConfiguration?
     @State private var pendingQuickStartAction: PendingQuickStartAction?
     @State private var templateConfig: TemplateWorkoutConfig?
+    @State private var workoutReview = WorkoutReviewFlow()
     @State private var templatePlanLink = WorkoutTemplatePlanLink()
     @State private var templateLaunchError: String?
     @State private var selectedMuscle: MuscleGroup?
@@ -393,12 +394,14 @@ struct ActivityView: View {
         .sheet(isPresented: $showingExerciseMixInfo) {
             ExerciseMixInfoSheet()
         }
-        .sheet(item: $exerciseStartConfiguration) { configuration in
+        .workoutReviewHost(workoutReview)
+        .sheet(item: $exerciseStartConfiguration, onDismiss: workoutReview.didDismiss) { configuration in
             ExerciseStartView(
                 exercise: configuration.exercise,
                 templateEntry: configuration.templateEntry,
                 stairProgram: configuration.routine?.stairProgram,
                 onRecordSaved: { recordID in
+                    workoutReview.recordCompletion()
                     guard let entryID = configuration.planEntryID else { return }
                     completionCoordinator.submit(entryID: entryID, recordIDs: [recordID])
                 }
@@ -407,8 +410,12 @@ struct ActivityView: View {
                 .presentationDetents([.large])
                 .presentationDragIndicator(.hidden)
         }
-        .fullScreenCover(item: $templateConfig, onDismiss: clearTemplatePlanLink) { config in
+        .fullScreenCover(item: $templateConfig, onDismiss: {
+            clearTemplatePlanLink()
+            workoutReview.didDismiss()
+        }) { config in
             TemplateWorkoutContainerView(config: config) { recordID, isLast in
+                if isLast { workoutReview.recordCompletion() }
                 if let completion = templatePlanLink.saved(configID: config.id, recordID: recordID, isLast: isLast) {
                     completionCoordinator.submit(entryID: completion.entryID, recordIDs: completion.recordIDs)
                 }
