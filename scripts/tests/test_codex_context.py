@@ -243,6 +243,121 @@ class ContextTests(unittest.TestCase):
         self.assertNotIn("PRIVATE INSTRUCTION BODY", result.stdout)
         self.assertEqual(json.loads(result.stdout)["files"], 1)
 
+    def test_handoff_binds_snapshot_identity_without_patch_bodies(self):
+        (self.root / "original.txt").write_text("PRIVATE PATCH BODY\n")
+        (self.root / "private.txt").write_text("PRIVATE UNTRACKED BODY\n")
+        directory, manifest = self.snapshot()
+
+        result = self.run_helper(
+            "handoff", str(directory), "--phase", "Work/tooling", "--next-task", "Review diff",
+            "--evidence", "tooling-contracts", "--evidence", "Review/quality:v1",
+        )
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        handoff = json.loads(result.stdout)
+        self.assertEqual(handoff["snapshot"], str(directory.resolve()))
+        self.assertEqual(handoff["snapshot_status"], "current")
+        self.assertEqual(handoff["head"], self.git("rev-parse", "HEAD").stdout.strip())
+        for field in ("base", "merge_base", "fingerprint"):
+            self.assertEqual(handoff[field], manifest[field])
+        self.assertEqual(handoff["tracked_paths"], 1)
+        self.assertEqual(handoff["untracked_paths"], 1)
+        self.assertEqual(handoff["phase"], "Work/tooling")
+        self.assertEqual(handoff["next_task"], "Review diff")
+        self.assertEqual(handoff["evidence_ids"], ["tooling-contracts", "Review/quality:v1"])
+        self.assertFalse(handoff["review_passed"])
+        self.assertIn("unverified references", handoff["note"])
+        self.assertIn("codex-pipeline.py check", handoff["note"])
+        self.assertNotIn("PRIVATE", result.stdout)
+        self.assertNotIn("private.txt", result.stdout)
+
+    def test_handoff_rejects_stale_snapshot_or_missing_patch(self):
+        (self.root / "original.txt").write_text("first change\n")
+        directory, _ = self.snapshot()
+        args = ("handoff", str(directory), "--phase", "Work", "--next-task", "Review")
+        (self.root / "original.txt").write_text("changed after snapshot\n")
+        result = self.run_helper(*args)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("snapshot is stale", result.stderr)
+
+        (self.root / "original.txt").write_text("first change\n")
+        (directory / "staged.patch").unlink()
+        result = self.run_helper(*args)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout, "")
+
+    def test_handoff_rejects_missing_or_blank_snapshot_inputs(self):
+        directory, _ = self.snapshot()
+        for target, phase, task in ((directory / "missing", "Work", "Review"),
+                                    (directory, "", "Review"), (directory, "Work", " ")):
+            with self.subTest(target=target, phase=phase, task=task):
+                result = self.run_helper("handoff", str(target), "--phase", phase,
+                                         "--next-task", task)
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual(result.stdout, "")
+
+    def test_log_excerpt_preserves_line_numbers_and_source_byte_budget(self):
+        log = self.root / "test.log"
+        original = b"before\n" + b"one\n" + b"two\n" + b"after\n"
+        log.write_bytes(original)
+        args = ("log-excerpt", str(log), "--start-line", "2", "--end-line", "3")
+
+        full = self.run_helper(*args, "--max-bytes", "8")
+        clipped = self.run_helper(*args, "--max-bytes", "6")
+        self.assertEqual(full.returncode, 0, full.stderr)
+        self.assertEqual(clipped.returncode, 0, clipped.stderr)
+        value = json.loads(full.stdout)
+        self.assertEqual(value["log"], str(log.resolve()))
+        self.assertEqual((value["start_line"], value["end_line"], value["last_included_line"]), (2, 3, 3))
+        self.assertEqual(value["source_bytes"], 8)
+        self.assertFalse(value["truncated"])
+        self.assertEqual(value["excerpt"], "one\ntwo\n")
+        value = json.loads(clipped.stdout)
+        self.assertEqual(value["source_bytes"], 6)
+        self.assertEqual(value["last_included_line"], 3)
+        self.assertTrue(value["truncated"])
+        self.assertEqual(value["excerpt"], "one\ntw")
+        self.assertNotIn("before", full.stdout)
+        self.assertNotIn("after", full.stdout)
+        self.assertEqual(log.read_bytes(), original)
+
+    def test_log_excerpt_caps_long_lines_and_handles_unterminated_final_line(self):
+        log = self.root / "test.log"
+        log.write_bytes(b"x" * 100000 + b"\n" + "마지막".encode("utf-8"))
+        result = self.run_helper("log-excerpt", str(log), "--start-line", "1",
+                                 "--end-line", "2", "--max-bytes", "50")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        value = json.loads(result.stdout)
+        self.assertTrue(value["truncated"])
+        self.assertEqual(value["last_included_line"], 1)
+        self.assertEqual(value["excerpt"], "x" * 50)
+        self.assertEqual(value["source_bytes"], 50)
+
+        result = self.run_helper("log-excerpt", str(log), "--start-line", "2",
+                                 "--end-line", "2", "--max-bytes", "9")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        value = json.loads(result.stdout)
+        self.assertFalse(value["truncated"])
+        self.assertEqual(value["excerpt"], "마지막")
+        self.assertEqual(value["source_bytes"], 9)
+
+    def test_log_excerpt_rejects_invalid_range_or_byte_limit(self):
+        log = self.root / "test.log"
+        log.write_text("line one\nline two\n")
+        for start, end, limit in ((0, 1, 8), (2, 1, 8), (1, 3, 1), (3, 3, 8),
+                                  (1, 1, 0), (1, 1, context_helper.MAX_LOG_EXCERPT_BYTES + 1)):
+            with self.subTest(start=start, end=end, limit=limit):
+                result = self.run_helper("log-excerpt", str(log), "--start-line", str(start),
+                                         "--end-line", str(end), "--max-bytes", str(limit))
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual(result.stdout, "")
+        log.unlink()
+        result = self.run_helper("log-excerpt", str(log), "--start-line", "1",
+                                 "--end-line", "1", "--max-bytes", "8")
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout, "")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -21,10 +21,22 @@ python3 scripts/audit-agent-sessions.py --start 2026-10-04T08:55:00+00:00 --end 
 - 자동 검토는 부모 턴과 실제 승인 요청 근거를 사용한다. 같은 부모 턴의 동일 요청은 재사용 가능성을 조사할 후보이며 권한 생략이나 중복 비용으로 단정하지 않는다. 사용자 요청, 실제 승인 범위, 최신 원격 상태와 실행 결과가 확인된 읽기·일괄 실행만 최적화한다. 승인 요청 본문·명령·인증 정보는 집계 결과에 보존하지 않는다.
 - 모델 비교 전 일반 Sol High/Medium 작업과 품질·필수 검증 기준을 사전 기록한다. 상향 및 재작업을 최초 배정군에 포함하고, 20쌍·중앙 절감률 15%·95% 구간 하한 양수·품질 악화 없음 기준은 기존 [실험 계획](../docs/plans/2026-12-12-session-efficiency-pilot.md)을 적용한다.
 
+### 주간 비교와 자동 검토
+
+```sh
+python3 scripts/compare-session-windows.py --before .codex-checks/session-audit/prior.json \
+  --after .codex-checks/session-audit/current.json --project DUNE --provider codex
+```
+
+기간은 동일한 길이로 겹치지 않게 설정한다. 결과에는 완료 턴당 사용량, 역할·실제 모델, 검토 요청과 대기, 집계 누락을 함께 기록한다. 완료 턴·머지 PR은 작업량의 관측 지표이며 동일 기능·품질의 작업량을 보장하지 않는다. 실제 승인 요청 근거가 없는 경우 요청 유형이나 반복 후보는 미확인으로 남긴다.
+
 ## 실행과 출력
 
 - 지침 크기 진단: `python3 scripts/codex-context.py inventory`. 본문 없이 파일 수·총 bytes·상위 10개만 출력한다. 필수 문서를 생략하는 도구가 아니며, bytes를 토큰 절감률로 환산하지 않는다.
 - 리뷰 입력 수집: `python3 scripts/codex-context.py snapshot --base main`. 실제 PR base를 사용한다. 시스템 임시 디렉터리의 manifest와 branch/staged/unstaged patch를 공유하고 본문 전체를 채팅에 재출력하지 않는다. `check <디렉터리>`가 실패하면 기존 snapshot으로 리뷰 완료를 선언하지 않는다. untracked 내용은 manifest의 경로에서 별도로 읽는다. 더 이상 사용하지 않는 snapshot 디렉터리는 작업 종료 시 정리할 수 있다.
+
+- 단계 인계: `python3 scripts/codex-context.py handoff <snapshot-directory> --phase <phase> --next-task <task> --evidence <검증 ID>`. 저장된 snapshot의 현재 상태를 다시 확인해 경로·fingerprint·증거 참조만 전달한다. 참조한 검증 ID의 성공과 범위는 기존 `codex-pipeline.py check`/phase 검증에서 별도로 확인한다.
+- 오류 조사: 표준 실행기의 오류 요약을 먼저 읽고 필요하면 `python3 scripts/codex-context.py log-excerpt <log> --start-line <first> --end-line <last> --max-bytes 8192`로 실제 주요 구간만 조회한다. 결과의 잘린 범위와 원본 경로는 보존하며 추가 근거가 필요한 부분을 선택한다.
 
 - 명령 실행/대기는 셸 도구에 맡긴다. 실행만을 위한 모델이나 별도 agent를 생성하지 않는다. 언어 판단이 필요한 여러 화면 조작·캡처 수집은 `skill-compat.md`의 실행 검증 수집 위임 조건을 따른다.
 - 표준 실행기: `scripts/test-unit.sh`, `scripts/test-ui.sh`, `scripts/test-watch-ui.sh`. 기본 파일 로그와 요약을 사용하고, 로그 전체를 `cat`하지 않는다. CI streaming 기본 동작은 유지한다.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inventory instruction sizes or save one review snapshot without printing bodies."""
+"""Inventory instructions, validate review context, or read a bounded log excerpt."""
 
 import argparse
 import importlib.util
@@ -18,6 +18,7 @@ checks = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(checks)
 
 DIFF_OPTIONS = ("--no-ext-diff", "--no-textconv", "--no-renames")
+MAX_LOG_EXCERPT_BYTES = 16 * 1024
 
 
 def emit(value):
@@ -112,10 +113,60 @@ def validate(root, directory):
         if checks.file_hash(directory / name) != manifest["patches"][name]:
             raise ValueError("snapshot patch is missing or modified")
     # Patch verification can overlap edits or a fetch moving the review base.
+    head = checks.git(root, "rev-parse", "HEAD").decode().strip()
     if (checks.fingerprint(root) != manifest["fingerprint"]
+            or checks.git(root, "rev-parse", "HEAD").decode().strip() != head
             or merge_base(root, manifest["base"]) != ancestor):
         raise ValueError("snapshot is stale; collect current changes")
-    emit({"snapshot": str(directory), "status": "current", "review_passed": False})
+    return manifest, head
+
+
+def handoff(root, directory, phase, next_task, evidence):
+    if not all(value.strip() for value in (phase, next_task, *evidence)):
+        raise ValueError("phase, next task and supplied evidence IDs must be nonempty")
+    directory = directory.resolve()
+    manifest, head = validate(root, directory)
+    emit({"snapshot": str(directory), "snapshot_status": "current",
+          "worktree": manifest["root"], "head": head, "base": manifest["base"],
+          "merge_base": manifest["merge_base"], "fingerprint": manifest["fingerprint"],
+          "tracked_paths": len(manifest["paths"]),
+          "untracked_paths": len(manifest["untracked_read_separately"]),
+          "phase": phase, "next_task": next_task, "evidence_ids": evidence,
+          "review_passed": False,
+          "note": "Evidence IDs are unverified references. Run codex-pipeline.py check with the original "
+                  "inputs before reuse. Snapshot validation does not prove review or test success."})
+
+
+def log_excerpt(path, start_line, end_line, max_bytes):
+    if start_line < 1 or end_line < start_line:
+        raise ValueError("line range must be positive, inclusive and ordered")
+    if not 1 <= max_bytes <= MAX_LOG_EXCERPT_BYTES:
+        raise ValueError(f"max-bytes must be between 1 and {MAX_LOG_EXCERPT_BYTES}")
+    if not path.is_file():
+        raise ValueError(f"log must be a regular file: {path}")
+
+    excerpt = bytearray()
+    last_included_line = None
+    truncated = False
+    with path.open("rb") as source:
+        for line_number, line in enumerate(source, 1):
+            if line_number < start_line:
+                continue
+            remaining = max_bytes - len(excerpt)
+            if remaining:
+                excerpt.extend(line[:remaining])
+                last_included_line = line_number
+            if len(line) > remaining:
+                truncated = True
+            if line_number == end_line:
+                break
+        else:
+            raise ValueError("requested line range extends beyond end of log")
+
+    emit({"log": str(path.resolve()), "start_line": start_line, "end_line": end_line,
+          "last_included_line": last_included_line, "source_bytes": len(excerpt),
+          "max_bytes": max_bytes, "truncated": truncated,
+          "excerpt": excerpt.decode("utf-8", errors="replace")})
 
 
 def main():
@@ -126,15 +177,33 @@ def main():
     create.add_argument("--base", required=True)
     check = commands.add_parser("check")
     check.add_argument("directory", type=Path)
+    transfer = commands.add_parser("handoff", help="summarize a current snapshot and evidence IDs")
+    transfer.add_argument("directory", type=Path)
+    transfer.add_argument("--phase", required=True)
+    transfer.add_argument("--next-task", required=True)
+    transfer.add_argument("--evidence", action="append", default=[], metavar="ID",
+                          help="exact pipeline check ID; repeat to reference multiple checks")
+    excerpt = commands.add_parser("log-excerpt", help="read selected lines with a source-byte limit")
+    excerpt.add_argument("path", type=Path)
+    excerpt.add_argument("--start-line", type=int, required=True)
+    excerpt.add_argument("--end-line", type=int, required=True)
+    excerpt.add_argument("--max-bytes", type=int, required=True,
+                         help=f"maximum source bytes, up to {MAX_LOG_EXCERPT_BYTES}")
     args = parser.parse_args()
     try:
+        if args.action == "log-excerpt":
+            log_excerpt(args.path, args.start_line, args.end_line, args.max_bytes)
+            return 0
         root = checks.repo_root()
         if args.action == "inventory":
             inventory(root)
         elif args.action == "snapshot":
             snapshot(root, args.base)
-        else:
+        elif args.action == "check":
             validate(root, args.directory)
+            emit({"snapshot": str(args.directory), "status": "current", "review_passed": False})
+        else:
+            handoff(root, args.directory, args.phase, args.next_task, args.evidence)
         return 0
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
         print(f"context failed: {error}", file=sys.stderr)
