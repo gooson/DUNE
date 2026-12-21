@@ -201,68 +201,24 @@ struct CompetitionModelTests {
         #expect(client.sent.isEmpty)
     }
 
-    @Test("Pre-release publication requires an enabled and verified app sandbox")
-    func testPublicationPolicy() {
-        for configured in [false, true] {
-            for sandbox in [false, true] {
-                for bundleMatches in [false, true] {
-                    #expect(GameCenterCompetitionService.allowsTestPublishing(
-                        configured: configured, verifiedSandbox: sandbox, bundleMatches: bundleMatches
-                    ) == (configured && sandbox && bundleMatches))
-                }
-            }
-        }
-    }
-
-    @Test("Early test boards retain the calendar week and expire at the regular Monday boundary")
-    func testSeasonBoundary() {
-        let start = CompetitionTestSeason.serverStart
-        let week = CompetitionTestSeason.week
-        let duration = week.end.timeIntervalSince(start)
-        #expect(start.timeIntervalSince(week.start) == 14 * 3600)
-        #expect(duration == 154 * 3600)
-        #expect(CompetitionTestSeason.usesTestBoards(at: start, verifiedTestInstall: true))
-        #expect(!CompetitionTestSeason.usesTestBoards(at: start, verifiedTestInstall: false))
-        #expect(!CompetitionTestSeason.usesTestBoards(at: week.end, verifiedTestInstall: true))
-        #expect(CompetitionTestSeason.weekForOccurrence(
-            start: start, duration: duration, nextStart: start.addingTimeInterval(7 * 86_400), challenge: false
-        ) == week)
-        #expect(CompetitionTestSeason.weekForOccurrence(
-            start: start, duration: duration, nextStart: week.end, challenge: true
-        ) == week)
-        #expect(CompetitionTestSeason.weekForOccurrence(
-            start: week.start, duration: duration, nextStart: week.end, challenge: true
-        ) == nil)
-        #expect(CompetitionTestSeason.weekForOccurrence(
-            start: start, duration: 7 * 86_400, nextStart: week.end, challenge: true
-        ) == nil)
-        #expect(CompetitionTestSeason.weekForOccurrence(
-            start: start, duration: duration, nextStart: start.addingTimeInterval(7 * 86_400), challenge: true
-        ) == nil)
-    }
-
-    @Test("Verified test publication still requires consent, and an unverified install never resumes it")
-    func testPublicationConsent() async {
-        let client = Client()
-        let beta = client.model(publishing: false, authorizePublication: { true })
-        #expect(!beta.publicationAvailable)
-        await beta.connect()
-        #expect(beta.publicationAvailable)
-        #expect(client.sent.isEmpty)
-        await beta.updateConsent(events: [.weeklyActivity], preview: beta.localScores)
-        #expect(client.sent == [80])
-
-        let unverified = client.model(publishing: false, authorizePublication: { false })
-        await unverified.refreshIfParticipating()
-        #expect(unverified.connection == .disconnected)
-        #expect(!unverified.publicationAvailable)
-        #expect(client.sent == [80])
-        #expect(client.store.state?.events == [.weeklyActivity])
-
-        let restored = client.model(publishing: false, authorizePublication: { true })
-        await restored.refreshIfParticipating()
-        #expect(restored.connection == .connected)
-        #expect(client.sent == [80])
+    @Test("The preseason and the first regular week share the same KST boundary")
+    func preseasonBoundary() throws {
+        let week = CompetitionPreseason.week
+        let start = try Date("2026-12-22T03:01:00+09:00", strategy: .iso8601)
+        let end = try Date("2026-12-28T00:00:00+09:00", strategy: .iso8601)
+        #expect(week.start == start)
+        #expect(week.end == end)
+        let duration = week.end.timeIntervalSince(week.start)
+        #expect(CompetitionWeek.containing(week.start) == week)
+        #expect(CompetitionWeek.containing(week.end.addingTimeInterval(-0.01)) == week)
+        let regular = CompetitionWeek.containing(week.end)
+        #expect(regular.start == week.end)
+        let following = try Date("2027-01-04T00:00:00+09:00", strategy: .iso8601)
+        #expect(regular.end == following)
+        #expect(CompetitionPreseason.weekForOccurrence(start: week.start, duration: duration, nextStart: week.end) == week)
+        #expect(CompetitionPreseason.weekForOccurrence(start: week.end, duration: duration, nextStart: nil) == nil)
+        #expect(CompetitionPreseason.weekForOccurrence(start: week.start, duration: 604_800, nextStart: week.end) == nil)
+        #expect(CompetitionPreseason.leaderboardID(for: .weeklyActivity) == "dune.test.activity.weekly.v1")
     }
 
     @Test("An automatic sign-in failure revokes persisted consent before reconnecting")
@@ -704,11 +660,10 @@ struct CompetitionModelTests {
         let store = CompetitionParticipationStore()
 
         func model(phone: Bool = true, publishing: Bool = true,
-                   authorizePublication: (@MainActor () async -> Bool)? = nil,
                    reminderScheduler: (any CompetitionReminderScheduling)? = nil) -> CompetitionModel {
             CompetitionModel(
                 client: self, evidence: self, store: store, canSubmit: phone,
-                publicationAvailable: publishing, authorizePublication: authorizePublication,
+                publicationAvailable: publishing,
                 reminderScheduler: reminderScheduler, now: { self.date }
             )
         }

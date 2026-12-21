@@ -10,20 +10,12 @@ extension CompetitionModel {
         }
         #endif
         let client = GameCenterCompetitionService()
-        let testing = GameCenterCompetitionService.testPublishingConfigured
-        let storeDirectory = testing ? "CompetitionTest" : "Competition"
-        let authorization: (@MainActor () async -> Bool)?
-        if testing {
-            authorization = { await client.preparePublishing() }
-        } else {
-            authorization = nil
-        }
         return CompetitionModel(
             client: client,
             evidence: CompetitionEvidenceService(),
-            store: CompetitionParticipationStore(directory: .applicationSupportDirectory.appending(path: storeDirectory)),
+            store: CompetitionParticipationStore(directory: .applicationSupportDirectory.appending(path: "Competition")),
             canSubmit: phone, publicationAvailable: GameCenterCompetitionService.productionPublishingEnabled,
-            authorizePublication: authorization, reminderScheduler: CompetitionReminderScheduler.shared
+            reminderScheduler: CompetitionReminderScheduler.shared
         )
     }()
 }
@@ -94,9 +86,9 @@ private final class CompetitionFixture: CompetitionClient, CompetitionEvidenceFe
 
     nonisolated func fetchScores(week: CompetitionWeek, now: Date) async throws -> CompetitionScores {
         let empty = arguments.contains("--competition-empty")
-        let days = [100, 80, 100, 60, 100, 0, 0].enumerated().map { index, value in
+        let days = zip(week.scoringDays, [100, 80, 100, 60, 100, 0, 0]).map { day, value in
             CompetitionDay(
-                date: week.start.addingTimeInterval(Double(index) * 86_400),
+                date: day.start,
                 points: empty || value == 0 ? nil : value,
                 activeMinutes: empty || value == 0 ? nil : value * 30 / 100
             )

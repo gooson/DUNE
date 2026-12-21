@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// A dismissible discovery card. Its dismissal is scoped to the same UTC week as the leaderboard.
+/// A dismissible discovery card. Its dismissal is scoped to the same competition round as the leaderboard.
 struct TodayCompetitionCard: View {
     private let model = CompetitionModel.shared
     @AppStorage("competitionInvitationDismissedWeek") private var dismissedWeek = -1.0

@@ -271,7 +271,7 @@ const banner=txt=>`<div class="banner">${txt}</div>`;
 const segments=(a,v,c='seg')=>`<div class="${c}">${Object.entries(a).map(([k,t])=>btn(k,t,v===k?'selected':'',`aria-pressed="${v===k}"`)).join('')}</div>`;
 const tick=on=>`<span class="tick ${on?'on':''}">${on?icon('check'):''}</span>`;
 const checkbox=(a,label,on)=>btn(a,tick(on)+label,'check',`role="checkbox" aria-checked="${on}"`);
-const period='12월 21일 오전 9시부터 28일 오전 9시 전까지';
+const period='12월 22일 오전 3시 1분부터 28일 자정 전까지 (프리시즌)';
 const privacy='친구 순위를 선택해도 닉네임과 기록은 전 세계 Game Center 사용자에게 공개될 수 있어요.';
 let device=['phone','pad','watch'].includes(q.get('device'))?q.get('device'):'phone';
 let side=0;
@@ -366,9 +366,9 @@ function challenge(s){
   const other=done?(s.mode?'24:10':'620점'):waiting?'—':(s.mode?['','22:04','24:36','25:18','26:50','24:45']:['','460점','430점','410점','400점','360점'])[s.player];
   const p=(i,v)=>`<div>${avatar(i)}<b>${i?names[i]:'나'}</b><strong>${v}</strong></div>`;
   return group([note('Game Center · 대결 시뮬레이션'),
-    invite?group([card(`<h3>${eventName(s)}</h3><p class="subtle">이번 주 순위표가 닫히는 12월 28일 오전 9시에 대결도 끝나요. 남은 기간 동안 한 명과 겨뤄요.</p>`,'pad stack'),
+    invite?group([card(`<h3>${eventName(s)}</h3><p class="subtle">이번 주 순위표가 닫히는 12월 28일 자정에 대결도 끝나요. 남은 기간 동안 한 명과 겨뤄요.</p>`,'pad stack'),
       '<h3>Game Center 친구</h3>',card([1,2,3,4,5].map(i=>btn('pick'+i,avatar(i)+textPair(names[i])+tick(s.player===i),'row',`aria-pressed="${s.player===i}"`)).join('')),note(privacy),btn('send',names[s.player]+' 님 초대','primary')],'stack'):
-    group([`<div class="hero centered"><h3>${eventName(s)} · ${done?'종료':waiting?'수락 대기':'진행 중'}</h3><div class="duel">${p(0,self)}<b class="tint">VS</b>${p(s.player,other)}</div>${done?'<b class="green">이번 대결에서 이겼어요</b>':note('12월 28일 오전 9시 종료')}</div>`,
+    group([`<div class="hero centered"><h3>${eventName(s)} · ${done?'종료':waiting?'수락 대기':'진행 중'}</h3><div class="duel">${p(0,self)}<b class="tint">VS</b>${p(s.player,other)}</div>${done?'<b class="green">이번 대결에서 이겼어요</b>':note('12월 28일 자정 종료')}</div>`,
       done?card(row('badges',crest('flag',60),'내 배지 컬렉션','달리기 · 5K')):note(waiting?'친구가 초대를 수락하면 대결 기록이 표시돼요.':'Game Center에 반영된 두 사람의 기록이에요.'),
       done?btn('invite','다른 친구 초대','secondary'):btn(waiting?'accept':'finish',waiting?'친구 수락 예시 보기':'종료 결과 예시 보기','secondary')],'stack')]);
 }
@@ -381,7 +381,7 @@ function consent(s){
     first?`<div class="flex hero">${crest('cup',70)}${textPair('Game Center','모래별 · 로그인됨')}</div>`:note('Game Center · 모래별'),
     '<h3>공개할 종목과 이번 주 기록</h3>',
     card(['주간 활동','5K 타임'].map((t,i)=>btn('opt'+i,icon(i?'flag':'fire')+textPair(t,i?'실외 5km 경과 시간 · 24:18':'운동 시간으로 계산한 점수 · 420점')+tick(s.draft[i]),'row',`role="checkbox" aria-checked="${s.draft[i]}"`)).join('')+challenge),
-    card(`<h3>누가 볼 수 있나요?</h3><p>${privacy}</p><p class="subtle">이번 주에 이미 마친 운동도 집계해요. 매주 월요일 오전 9시(한국 시간)에 새로 시작해요.</p><p class="subtle">선택한 종목의 점수나 시간만 Game Center에 보내요. 원본 운동 기록, 심박수, 심박 변이도, 수면은 보내지 않아요.</p>${note('공개를 꺼도 이미 제출한 기록은 남을 수 있어요.')}`,'pad stack'),
+    card(`<h3>누가 볼 수 있나요?</h3><p>${privacy}</p><p class="subtle">이번 주에 이미 마친 운동도 집계해요. 매주 월요일 자정(한국 시간)에 새로 시작해요.</p><p class="subtle">선택한 종목의 점수나 시간만 Game Center에 보내요. 원본 운동 기록, 심박수, 심박 변이도, 수면은 보내지 않아요.</p>${note('공개를 꺼도 이미 제출한 기록은 남을 수 있어요.')}`,'pad stack'),
     adding?checkbox('agree','선택한 종목의 기록을 매주 Game Center에 공개하는 데 동의해요.',s.checked):first?note('참여하려면 공개할 종목을 선택해 주세요.'):'',
     btn('save',first?'동의하고 참여':selected?'공개 설정 저장':'모든 종목 공개 중지','primary',!changed||(adding&&!s.checked)?'disabled':''),
     btn(first?'decline':'back',first?'나중에':'취소')
@@ -396,7 +396,7 @@ function badges(s){
   return group([`<div class="spread"><h3>최근 획득</h3><small>전체 11개</small></div>`,`<div class="triad">${badgeNames.map((n,i)=>btn('badge'+i,crest(badgeIcons[i],104)+`<b>${n}</b><small>${!i?'달리기':'운동'}</small>`,'')).join('')}</div>`,note('DUNE에서 획득한 배지예요. 리그에 따로 공개되지 않아요.')]);
 }
 function previous(s){
-  return group([note('12월 14일 오전 9시 – 21일 오전 9시 (한국 시간)'),
+  return group([note('12월 14일 자정 – 21일 자정 (한국 시간)'),
   `<div class="hero spread"><div><b>${eventName(s)} · 종료</b><div class="big">${s.mode?'25:30':'560점'}</div><small>${s.mode?'전 세계 89위 · 친구 4위':'전 세계 141위 · 친구 4위'}</small></div>${crest('flag',96)}</div>`,
   btn('open','이번 주 리그 보기','secondary')]);
 }
@@ -415,7 +415,7 @@ function watch(s){
   const title=handoff?'운동 리그':titles[page];
   const body=handoff?['<b>iPhone에서 계속</b>',note('DUNE의 활동 탭에서 리그 설정과 친구 초대를 열 수 있어요.'),btn('phone','iPhone 시안 보기','secondary')]:
     page==='entry'?[card(row('open','cup','운동 리그',value)),note('활동 요약')]:
-    page==='match'||page==='result'?[`<div class="duel"><div>${avatar(0)}나<strong>${page==='result'?'640점':value}</strong></div>VS<div>${avatar(1)}하루<strong>${page==='result'?'620점':'460점'}</strong></div></div>`,note(page==='result'?'대결 종료':'12.28 오전 9시 종료'),btn('phone','iPhone 시안 보기','secondary')]:
+    page==='match'||page==='result'?[`<div class="duel"><div>${avatar(0)}나<strong>${page==='result'?'640점':value}</strong></div>VS<div>${avatar(1)}하루<strong>${page==='result'?'620점':'460점'}</strong></div></div>`,note(page==='result'?'대결 종료':'12.28 자정 종료'),btn('phone','iPhone 시안 보기','secondary')]:
     page==='badges'||page==='badge'?[`<div class="centered">${crest('flag',65)}<b>달리기 · 5K</b></div>`,btn('phone','iPhone 시안 보기','secondary')]:
     page==='rank'?[segments({world:'전 세계',friends:'친구'},s.friends?'friends':'world'),card(`<div class="pad stack"><b>${eventName(s)}</b><strong class="big">${missing(s)?'—':rankNo(s)+'위'}</strong>${value}</div>`),note(s.friends?privacy:lastUpdate(s))]:
     [`<div class="hero"><b class="tint">${eventName(s)}</b><div class="big">${value}</div>${missing(s)?note(noData(s)):s.mode?note('5km 경과 시간'):chart(s)}</div>`,status(s),card(row('friends','people','친구 순위')+(s.mode?'':row(s.duel==='idle'?'invite':'match','bolt','친구 대결'))),btn(s.mode?'weekly':'running',s.mode?'주간 활동':'5K 타임','secondary')];

@@ -20,14 +20,31 @@ struct CompetitionScoreCalculatorTests {
         CompetitionScoreCalculator.scores(week: week, now: week.end, workouts: workouts)
     }
 
-    @Test("Week rolls over at Monday 00:00 UTC even across DST and calendar years")
+    @Test("Week rolls over at Monday 00:00 KST even across DST and calendar years")
     func utcBoundary() throws {
-        let monday = try Date("2026-03-09T09:00:00+09:00", strategy: .iso8601)
+        let monday = try Date("2026-03-09T00:00:00+09:00", strategy: .iso8601)
         let previous = CompetitionWeek.containing(monday.addingTimeInterval(-0.01))
         #expect(previous.end == monday)
         #expect(previous.end.timeIntervalSince(previous.start) == 604_800)
         #expect(CompetitionWeek.containing(monday).start == monday)
         #expect(CompetitionWeek.containing(week.start.addingTimeInterval(-1)).end == week.start)
+    }
+
+    @Test("The shortened preseason scores only its own dates and splits at KST midnight")
+    func preseasonScoringDays() throws {
+        let opening = CompetitionPreseason.week
+        let nextMidnight = try Date("2026-12-23T00:00:00+09:00", strategy: .iso8601)
+        #expect(opening.scoringDays.count == 6)
+        #expect(opening.scoringDays.first?.start == opening.start)
+        #expect(opening.scoringDays.first?.end == nextMidnight)
+        #expect(opening.scoringDays.last?.end == opening.end)
+        let evidence = CompetitionScoreCalculator.Workout(
+            id: UUID(), interval: DateInterval(start: opening.start.addingTimeInterval(-60), duration: 120),
+            activeSeconds: 120
+        )
+        let result = CompetitionScoreCalculator.scores(week: opening, now: opening.end, workouts: [evidence])
+        #expect(result.days.first?.activeMinutes == 1)
+        #expect(result.days.count == 6)
     }
 
     @Test("Each day rounds down and caps independently")
@@ -52,7 +69,7 @@ struct CompetitionScoreCalculatorTests {
         #expect(scores([workout(0, 600, active: 420), workout(120, 600, active: 360)]).days.first?.activeMinutes == 7)
     }
 
-    @Test("Only provable activity survives a UTC day or week boundary")
+    @Test("Only provable activity survives a scoring day or week boundary")
     func crossingBoundaries() {
         var crossing = workout(86_400 - 600, 1_200, active: 900)
         #expect(scores([crossing]).days.prefix(2).map(\.activeMinutes) == [5, 5])

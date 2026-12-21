@@ -1,8 +1,8 @@
 import SwiftUI
 
 enum CompetitionDisplay {
-    // The labels identify fixed UTC scoring buckets. The bounds of a round use local time.
-    static let day = Date.FormatStyle(timeZone: .gmt)
+    // The labels identify fixed KST scoring buckets. The bounds of a round use local time.
+    static let day = Date.FormatStyle(timeZone: CompetitionWeek.timeZone)
 
     @MainActor
     static func onWeekChange(_ action: @MainActor () async -> Void) async {
@@ -66,8 +66,11 @@ struct CompetitionPeriod: View {
 
     var body: some View {
         Label {
-            Text(verbatim: CompetitionDisplay.date(week.start) + " – " + CompetitionDisplay.date(week.end))
-                .fixedSize(horizontal: false, vertical: true)
+            VStack(alignment: .leading, spacing: 2) {
+                if week == CompetitionPreseason.week { Text("Preseason") }
+                Text(verbatim: CompetitionDisplay.date(week.start) + " – " + CompetitionDisplay.date(week.end))
+            }
+            .fixedSize(horizontal: false, vertical: true)
         } icon: {
             Image(systemName: "calendar")
         }

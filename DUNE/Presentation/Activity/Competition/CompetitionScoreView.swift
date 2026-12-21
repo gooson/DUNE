@@ -131,7 +131,7 @@ struct CompetitionScoreView: View {
                     VStack(alignment: .leading, spacing: DS.Spacing.sm) {
                         Text("How Scores Work").font(.headline)
                         Text(event.leagueRules)
-                        Text("The week starts Monday at 00:00 UTC. Each scoring day starts at 00:00 UTC.")
+                        Text("Regular rounds start every Monday at midnight (KST). Daily points reset at midnight (KST).")
                         Text("Workouts from other apps in Apple Health can count. Manual, duplicate and unverified records are excluded.")
                             .foregroundStyle(.secondary)
                     }
