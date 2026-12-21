@@ -1,0 +1,135 @@
+{
+  "device": "iPad Pro 13-inch (M5)",
+  "os": "iOS 27.3",
+  "screenPixels": [
+    2064,
+    2752
+  ],
+  "result": "9 passed, 0 failed; expanded share selector 1 passed, 0 failed",
+  "syntheticData": true,
+  "sources": [
+    "Test-DUNEUITests-2026.12.22_01-04-27-+0900.xcresult",
+    "Test-DUNEUITests-2026.12.22_01-18-17-+0900.xcresult"
+  ],
+  "captures": [
+    {
+      "path": "images/badge-universe-activity-entry.png",
+      "title": "Activity collection entry",
+      "test": "BadgeUniverseUITests/testTodayAndActivityProductionEntrances()",
+      "source": "Test-DUNEUITests-2026.12.22_01-04-27-+0900.xcresult",
+      "sha256": "0ef840e726d8ddb46e26234cb244e0bcbbb5b173b14e02191a21056f4d34568c"
+    },
+    {
+      "path": "images/badge-universe-wellness-entry.png",
+      "title": "Wellness collection entry",
+      "test": "BadgeUniverseUITests/testWellnessProductionEntrance()",
+      "source": "Test-DUNEUITests-2026.12.22_01-04-27-+0900.xcresult",
+      "sha256": "72287e2431c85ea587c22bd0ee59de3a3e64bf7cc9847a9b7e8c6da1c595f115"
+    },
+    {
+      "path": "images/badge-universe-running-15-detail.png",
+      "title": "Running 15 km: first achievement and current best",
+      "test": "BadgeUniverseUITests/testLifeRunningFirstAndCurrentRecordAndLockedTier()",
+      "source": "Test-DUNEUITests-2026.12.22_01-04-27-+0900.xcresult",
+      "sha256": "f98d7a17b5b2e0a5b6915d5fe1679a581ae17aed5c057ed1337b66f6d908b4eb"
+    },
+    {
+      "path": "images/badge-universe-running-20-locked.png",
+      "title": "Running 20 km locked tier",
+      "test": "BadgeUniverseUITests/testLifeRunningFirstAndCurrentRecordAndLockedTier()",
+      "source": "Test-DUNEUITests-2026.12.22_01-04-27-+0900.xcresult",
+      "sha256": "d4ea6a31fc5124df2c89b247ee5fb0609deb96d08f38d29b3ca9eb3f89c945fd"
+    },
+    {
+      "path": "images/badge-universe-stair-100-detail.png",
+      "title": "Stair climbing 100 floors",
+      "test": "BadgeUniverseUITests/testStairAndBenchEvidence()",
+      "source": "Test-DUNEUITests-2026.12.22_01-04-27-+0900.xcresult",
+      "sha256": "ec7c45b7bc5738bc634e0adc5232acc92b21ee9369e57f8348080c006aa00c56"
+    },
+    {
+      "path": "images/badge-universe-bench-same-set.png",
+      "title": "Bench press same-set record",
+      "test": "BadgeUniverseUITests/testStairAndBenchEvidence()",
+      "source": "Test-DUNEUITests-2026.12.22_01-04-27-+0900.xcresult",
+      "sha256": "1f1245021abf2ab67b256065270c8361b4c1b9197cd92e5be5e1dfcd07b55995"
+    },
+    {
+      "path": "images/badge-universe-sleep-detail.png",
+      "title": "Sleep score history",
+      "test": "BadgeUniverseUITests/testSleepAndDailyScoresWithPrivateShare()",
+      "source": "Test-DUNEUITests-2026.12.22_01-04-27-+0900.xcresult",
+      "sha256": "470928e69dc25822750595247f80586f79a2ea2772ba55793077628049a56aa1"
+    },
+    {
+      "path": "images/badge-universe-condition-detail.png",
+      "title": "Condition record",
+      "test": "BadgeUniverseUITests/testConditionReadinessAndWellnessRecords()",
+      "source": "Test-DUNEUITests-2026.12.22_01-04-27-+0900.xcresult",
+      "sha256": "28cac31064c3d8f53159ba3220775dce10cddef81459d8d7494ea891f2bffea7"
+    },
+    {
+      "path": "images/badge-universe-readiness-detail.png",
+      "title": "Readiness record",
+      "test": "BadgeUniverseUITests/testConditionReadinessAndWellnessRecords()",
+      "source": "Test-DUNEUITests-2026.12.22_01-04-27-+0900.xcresult",
+      "sha256": "cedad065194834ae36b9334db4af99a8c52a99a4c028d5a55b5ca368b4ae1634"
+    },
+    {
+      "path": "images/badge-universe-wellness-detail.png",
+      "title": "Wellness record",
+      "test": "BadgeUniverseUITests/testConditionReadinessAndWellnessRecords()",
+      "source": "Test-DUNEUITests-2026.12.22_01-04-27-+0900.xcresult",
+      "sha256": "d08d8e41e2b0c82d91f7bfc68071659044c43b0707a292ef0a34e0df31728d41"
+    },
+    {
+      "path": "images/badge-universe-annual-2025.png",
+      "title": "2025 annual edition",
+      "test": "BadgeUniverseUITests/testAnnualEditionAndReadBackAfterRevisit()",
+      "source": "Test-DUNEUITests-2026.12.22_01-04-27-+0900.xcresult",
+      "sha256": "8da8123effe2c0bcfc33cae0455d2e39c5a09c59e35fd9e2dbdd86e0738c53b6"
+    },
+    {
+      "path": "images/badge-universe-legacy-share.png",
+      "title": "Legacy achievement sharing",
+      "test": "BadgeUniverseUITests/testLegacyShareAndEvidencePendingAfterRefresh()",
+      "source": "Test-DUNEUITests-2026.12.22_01-04-27-+0900.xcresult",
+      "sha256": "e875a8175e3653a26c9d2d5154a7d0941199d32ad52f1e43314b3a61dde45c78"
+    },
+    {
+      "path": "images/badge-universe-share-feed.png",
+      "title": "Feed 4:5",
+      "test": "BadgeUniverseUITests/testShareFeedStoryThemeDateAndValues()",
+      "source": "Test-DUNEUITests-2026.12.22_01-18-17-+0900.xcresult",
+      "sha256": "cf85202eb0cf3785666147cd2b152ad4ba9c8f4f1243691a32bce0f236c25d58"
+    },
+    {
+      "path": "images/badge-universe-share-story.png",
+      "title": "Story 9:16",
+      "test": "BadgeUniverseUITests/testShareFeedStoryThemeDateAndValues()",
+      "source": "Test-DUNEUITests-2026.12.22_01-18-17-+0900.xcresult",
+      "sha256": "fa13b7c2588307622af5a7154a027ff583b886788c9147f90ef8a64a37a3c222"
+    },
+    {
+      "path": "images/badge-universe-share-theme-options.png",
+      "title": "Share theme options",
+      "test": "BadgeUniverseUITests/testShareFeedStoryThemeDateAndValues()",
+      "source": "Test-DUNEUITests-2026.12.22_01-18-17-+0900.xcresult",
+      "sha256": "d62fe192e3f85bff91207b6374a0dbb42f52e992cf3d738e62029789a2d9ff77"
+    },
+    {
+      "path": "images/badge-universe-share-ocean-dark-qr-off.png",
+      "title": "Ocean Cool, dark appearance, QR off",
+      "test": "BadgeUniverseUITests/testShareFeedStoryThemeDateAndValues()",
+      "source": "Test-DUNEUITests-2026.12.22_01-18-17-+0900.xcresult",
+      "sha256": "d4123233ec628a94cbc6eee2832842634b41af78ccaa0385a69738fdc6a29c9b"
+    },
+    {
+      "path": "images/badge-universe-system-share.png",
+      "title": "Native iPad share sheet opened and dismissed",
+      "test": "BadgeUniverseUITests/testShareFeedStoryThemeDateAndValues()",
+      "source": "Test-DUNEUITests-2026.12.22_01-18-17-+0900.xcresult",
+      "sha256": "ba365fe5725119e180649d9f3b2762536d6483febe7eb063e5f5fa32b476f29f"
+    }
+  ]
+}

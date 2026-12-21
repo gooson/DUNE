@@ -128,7 +128,7 @@ struct SeasonalMissionOccurrence: Codable, Hashable, Identifiable, Sendable {
     /// Exclusive local-calendar day boundary.
     let end: Date
 
-    var artwork: SeasonalMissionArtwork { SeasonalMissionArtwork(eventID: definition.id, year: year) }
+    var artwork: SeasonalMissionArtwork { SeasonalMissionArtwork(eventID: definition.id, year: year, version: SeasonalMissionArtwork.astraAsset(eventID: definition.id, year: year) == nil ? 1 : 2) }
 
     func isEligibleForAward(at date: Date, calendar: Calendar = .current) -> Bool {
         var gregorian = Calendar(identifier: .gregorian)
@@ -150,7 +150,18 @@ struct SeasonalMissionArtwork: Codable, Hashable, Sendable {
     let surfaceVariant: Int
     let compositionVariant: Int
 
-    static let supportedVersions: Set<Int> = [1]
+    static let supportedVersions: Set<Int> = [1, 2]
+
+    static func astraAsset(eventID: String, year: Int) -> String? {
+        guard year == 2027 else { return nil }
+        switch eventID {
+        case "earth-day": return "BadgeUniverse-world-event"
+        case "kr-liberation": return "BadgeUniverse-korea-event"
+        case "ca-national": return "BadgeUniverse-canada-event"
+        case "kr-harvest": return "BadgeUniverse-chuseok-event"
+        default: return nil
+        }
+    }
 
     init(eventID: String, year: Int, version requestedVersion: Int = 1) {
         // Unknown recipes explicitly fall back to the preserved v1 renderer.

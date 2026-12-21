@@ -200,6 +200,7 @@ struct ContentView: View {
     @State private var refreshSignal = 0
     @State private var seasonalMissionModel = SeasonalMissionModel.shared
     @State private var seasonalRefreshSignal = 0
+    @State private var badgeUniverseRefreshSignal = 0
     @State private var foregroundTask: Task<Void, Never>?
     @State private var notificationOpenWorkoutID: String?
     @State private var isShowingLaunchPostureCapture = PostureCaptureService.shouldAutoOpenCaptureOnLaunch
@@ -708,8 +709,26 @@ struct ContentView: View {
             guard launchExperienceReady, scenePhase == .active else { return }
             await refreshSeasonalMissions()
         }
+        .task(id: SeasonalMissionRefreshKey(ready: launchExperienceReady, healthReady: canLoadHealthKitData,
+            active: scenePhase == .active, signal: refreshSignal, localSignal: seasonalRefreshSignal + badgeUniverseRefreshSignal)) {
+            guard launchExperienceReady, scenePhase == .active else { return }
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("--uitesting") &&
+                !ProcessInfo.processInfo.arguments.contains("--ui-test-badge-universe") { return }
+            #endif
+            // Coalesce bursts of score persistence, HealthKit and local saves before a full history replay.
+            do { try await Task.sleep(for: .seconds(2)) } catch { return }
+            await BadgeUniverseModel.shared.refresh(context: modelContext, canLoadHealthKitData: canLoadHealthKitData)
+        }
         .onReceive(NotificationCenter.default.mainThreadPublisher(for: ModelContext.didSave)) { notification in
             if HabitReminderSyncView.containsWorkoutChanges(notification) { seasonalRefreshSignal += 1 }
+            if Self.containsBadgeEvidenceChanges(notification) { badgeUniverseRefreshSignal += 1 }
+        }
+        .onReceive(NotificationCenter.default.mainThreadPublisher(for: .badgeUniverseEvidenceDidChange)) { _ in
+            badgeUniverseRefreshSignal += 1
+        }
+        .onReceive(NotificationCenter.default.mainThreadPublisher(for: .workoutBadgeCollectionDidChange)) { _ in
+            badgeUniverseRefreshSignal += 1
         }
         .onReceive(NotificationCenter.default.mainThreadPublisher(for: .NSPersistentStoreRemoteChange)) { _ in
             seasonalRefreshSignal += 1
@@ -887,6 +906,16 @@ struct ContentView: View {
         WatchSessionManager.shared.publishSeasonalMissionSnapshot(
             WatchSeasonalMissionSnapshot.make(from: seasonalMissionModel)
         )
+    }
+
+    private static func containsBadgeEvidenceChanges(_ notification: Notification) -> Bool {
+        let names = Set([Schema.entityName(for: HourlyScoreSnapshot.self), Schema.entityName(for: BodyCompositionRecord.self),
+                         Schema.entityName(for: InBodyMeasurementRecord.self), Schema.entityName(for: HabitLog.self),
+                         Schema.entityName(for: PostureAssessmentRecord.self)])
+        return [ModelContext.NotificationKey.insertedIdentifiers, .updatedIdentifiers, .deletedIdentifiers].contains { key in
+            let identifiers = notification.userInfo?[key.rawValue] as? Set<PersistentIdentifier>
+            return identifiers?.contains { names.contains($0.entityName) } == true
+        }
     }
 
     private struct SeasonalMissionRefreshKey: Hashable {

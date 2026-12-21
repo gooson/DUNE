@@ -11,6 +11,7 @@ struct SeasonalMissionArtworkView: View {
     var surfaceVariant: Int = 0
     var compositionVariant: Int = 0
     var isMuted = false
+    var astraAssetName: String?
 
     init(occurrence: SeasonalMissionOccurrence, isMuted: Bool = false, artworkVersion: Int? = nil) {
         let recipe = SeasonalMissionArtwork(eventID: occurrence.definition.id, year: occurrence.year,
@@ -23,6 +24,7 @@ struct SeasonalMissionArtworkView: View {
         self.surfaceVariant = recipe.surfaceVariant
         self.compositionVariant = recipe.compositionVariant
         self.isMuted = isMuted
+        if recipe.version == 2 { astraAssetName = SeasonalMissionArtwork.astraAsset(eventID: occurrence.definition.id, year: occurrence.year) }
     }
 
     init(
@@ -43,7 +45,9 @@ struct SeasonalMissionArtworkView: View {
 
     var body: some View {
         Group {
-            if year == 2027 {
+            if let astraAssetName {
+                Image(astraAssetName).resizable().scaledToFit()
+            } else if year == 2027 {
                 Image(assetName)
                     .resizable()
                     .scaledToFit()

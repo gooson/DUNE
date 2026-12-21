@@ -6,8 +6,15 @@ struct SeasonalMissionEntryCard: View {
     let entryIdentifier: String
     @Environment(\.appTheme) private var theme
     @State private var workoutBadges: [WorkoutCollectionBadge] = []
+    private let universe = BadgeUniverseModel.shared
 
-    private var workoutCount: Int { workoutBadges.count }
+    private var latestUniverse: BadgeUniverseAward? { universe.awards.values.max { $0.earnedAt < $1.earnedAt } }
+
+    private var workoutCount: Int {
+        let byID = Dictionary(universe.definitions.map { ($0.id, $0.legacyKey) }, uniquingKeysWith: { first, _ in first })
+        let represented = Set(universe.awards.values.compactMap { byID[$0.badgeID] }.filter { !$0.isEmpty })
+        return workoutBadges.filter { !represented.contains($0.id) }.count
+    }
     private var latestWorkout: WorkoutCollectionBadge? { workoutBadges.first }
     private var seasonalArtwork: SeasonalMissionOccurrence? {
         if let award = model.latestEarned {
@@ -25,8 +32,8 @@ struct SeasonalMissionEntryCard: View {
                         VStack(alignment: .leading, spacing: DS.Spacing.xs) {
                             Text("Badge Collection").font(.headline)
                             Text(String.localizedStringWithFormat(
-                                String(localized: "Workout %lld · Seasonal %lld"),
-                                Int64(workoutCount), Int64(model.awards.count)
+                                String(localized: "Badges %lld · Events %lld"),
+                                Int64(universe.awards.count + workoutCount), Int64(model.awards.count)
                             ))
                             .font(.subheadline).foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
@@ -73,11 +80,14 @@ struct SeasonalMissionEntryCard: View {
                 .frame(width: 61, height: 61)
                 .offset(x: latestWorkout == nil ? 12 : 29)
             }
-            if let latestWorkout {
+            if let latestUniverse, let definition = universe.definitions.first(where: { $0.id == latestUniverse.badgeID }) {
+                BadgeUniverseArtwork(model: universe, definition: definition, year: latestUniverse.year, unlocked: true)
+                    .frame(width: 72, height: 72)
+            } else if let latestWorkout {
                 WorkoutCollectionBadgeArtwork(badge: latestWorkout)
                     .frame(width: 72, height: 72)
             }
-            if latestWorkout == nil && seasonalArtwork == nil {
+            if latestUniverse == nil && latestWorkout == nil && seasonalArtwork == nil {
                 Image(systemName: "seal.fill")
                     .font(.largeTitle).foregroundStyle(theme.accentColor)
                     .frame(width: 72, height: 72)

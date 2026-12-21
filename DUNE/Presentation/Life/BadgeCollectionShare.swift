@@ -4,11 +4,13 @@ import SwiftUI
 enum BadgeShareItem {
     case workout(WorkoutCollectionBadge)
     case seasonal(SeasonalMissionOccurrence, SeasonalMissionAward)
+    case universe(BadgeUniverseDefinition, BadgeUniverseAward, BadgeUniverseEvidence?, Bool)
 
     var title: String {
         switch self {
         case .workout(let badge): badge.collectionTitle
         case .seasonal(let occurrence, _): occurrence.definition.badgeTitle.localized
+        case .universe(let definition, _, _, _): definition.titleForDisplay
         }
     }
 
@@ -21,6 +23,7 @@ enum BadgeShareItem {
                 return edition + " · " + SeasonalMissionRegionRow.name(for: region)
             }
             return edition + " · " + String(localized: "World")
+        case .universe(let definition, _, _, _): return definition.collectionForDisplay
         }
     }
 
@@ -28,6 +31,7 @@ enum BadgeShareItem {
         switch self {
         case .workout(let badge): badge.earnedAt
         case .seasonal(_, let award): award.earnedAt
+        case .universe(_, let award, _, _): award.earnedAt
         }
     }
 
@@ -55,6 +59,15 @@ struct BadgeShareMetric {
         firstEarnedDate = badge.earnedAt
         isReconstructed = badge.isReconstructed
     }
+
+    init(definition: BadgeUniverseDefinition, award: BadgeUniverseAward, best: BadgeUniverseEvidence?, includesValues: Bool) {
+        currentValue = includesValues ? best.map { definition.valueForDisplay($0.value) } : nil
+        firstValue = includesValues ? definition.valueForDisplay(award.value) : nil
+        currentDate = best?.date
+        recentStairLabel = nil
+        firstEarnedDate = award.earnedAt
+        isReconstructed = false
+    }
 }
 
 struct BadgeCollectionShare: Identifiable {
@@ -78,6 +91,12 @@ struct BadgeCollectionShare: Identifiable {
                     isReconstructed: badge.isReconstructed)
                 return (.workout(artworkBadge), metric)
             case .seasonal: return (item, nil)
+            case .universe(let definition, let award, let best, let includesValues):
+                guard award.badgeID == definition.id, definition.qualifies(award.value) else { return nil }
+                let metric = BadgeShareMetric(definition: definition, award: award, best: best, includesValues: includesValues)
+                let displayAward = BadgeUniverseAward(id: award.id, badgeID: award.badgeID, year: award.year, earnedAt: award.earnedAt,
+                    value: award.value, sourceID: "", ruleVersion: award.ruleVersion, artworkVersion: award.artworkVersion)
+                return (.universe(definition, displayAward, nil, false), metric)
             }
         }
         let sorted = earned.enumerated().sorted { lhs, rhs in
@@ -275,6 +294,8 @@ private struct BadgeCollectionSharePoster: View {
         case .workout(let badge): WorkoutCollectionBadgeArtwork(badge: badge)
         case .seasonal(let occurrence, let award):
             SeasonalMissionArtworkView(occurrence: occurrence, artworkVersion: award.artworkVersion)
+        case .universe(let definition, let award, _, _):
+            BadgeUniverseArtwork(model: .shared, definition: definition, year: award.year, unlocked: true)
         }
     }
 }

@@ -113,6 +113,49 @@ struct CardioWorkoutDetail: Sendable {
         return segments
     }
 
+    /// Badge evidence uses actual multi-sample distance timing, never a whole-session total.
+    /// A recording gap or pause breaks the continuous attempt. Partial splits are excluded.
+    func badgeSegments(targetMeters: Double) -> [Segment] {
+        guard targetMeters.isFinite, targetMeters > 0, let bounds = workoutInterval,
+              bounds.duration.isFinite, bounds.duration > 0 else { return [] }
+        let samples = Self.nonoverlapping(distanceSamples.filter {
+            $0.interval.start >= bounds.start && $0.interval.end <= bounds.end
+        })
+        guard samples.count > 1 else { return [] }
+        let pauses = Self.mergedPauses(pauses)
+        var runs: [[DistanceSample]] = []
+        var current: [DistanceSample] = []
+        for sample in samples {
+            // A sample spanning a pause cannot prove where its distance was accumulated.
+            if pauses.contains(where: { ($0.intersection(with: sample.interval)?.duration ?? 0) > 0 }) {
+                if !current.isEmpty { runs.append(current); current = [] }
+                continue
+            }
+            if let previous = current.last, sample.interval.start > previous.interval.end {
+                runs.append(current)
+                current = []
+            }
+            current.append(sample)
+        }
+        if !current.isEmpty { runs.append(current) }
+        return runs.flatMap { run in
+            Self.splits(run, threshold: targetMeters, pauses: [], breakAtGaps: true)
+                .filter { abs($0.meters - targetMeters) < 0.001 }
+                .compactMap { Self.segment(.split, $0.interval, meters: $0.meters, heartRate: [], pauses: []) }
+        }
+    }
+
+    /// Explicit lap/segment events only; generated distance splits are not recorded intervals.
+    func badgeIntervals() -> [Segment] {
+        guard let bounds = workoutInterval, bounds.duration > 0 else { return [] }
+        let pauses = Self.mergedPauses(pauses)
+        return Set(laps + intervals).sorted(by: { ($0.start, $0.end) < ($1.start, $1.end) }).compactMap { interval in
+            guard interval.start >= bounds.start, interval.end <= bounds.end,
+                  interval.duration.isFinite, interval.duration > 0 else { return nil }
+            return Self.segment(.interval, interval, meters: 0, heartRate: [], pauses: pauses)
+        }
+    }
+
     private static func nonoverlapping(_ samples: [DistanceSample]) -> [DistanceSample] {
         var result: [DistanceSample] = []
         for sample in samples.sorted(by: {

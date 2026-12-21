@@ -10,6 +10,34 @@ struct BadgeCollectionShareTests {
                                earnedAt: Date(timeIntervalSince1970: 1_700_000_000), isUnlocked: true, workoutID: "private-health-id")
     }
 
+    @Test("Universe badge privacy, exact image dimensions, and actual artwork")
+    func universeBadgePrivacyAndRender() throws {
+        let definition = try #require(BadgeUniverseCatalog.shared.definitions.first { $0.id == "sleep.score.80" })
+        let date = Date(timeIntervalSince1970: 1_750_000_000)
+        let award = BadgeUniverseAward(id: definition.id, badgeID: definition.id, year: nil, earnedAt: date,
+                                       value: 82, sourceID: "private-health-sample")
+        let best = BadgeUniverseEvidence(series: definition.series, date: date.addingTimeInterval(86_400), value: 84, sourceID: "private-best")
+        let privateShare = BadgeCollectionShare(title: "Sleep", items: [.universe(definition, award, best, false)])
+        let publicShare = BadgeCollectionShare(title: "Sleep", items: [.universe(definition, award, best, true)])
+        #expect(privateShare.metrics.first??.firstValue == nil)
+        #expect(privateShare.metrics.first??.currentValue == nil)
+        #expect(publicShare.metrics.first??.firstValue?.contains("82") == true)
+        #expect(publicShare.metrics.first??.currentValue?.contains("84") == true)
+        if case .universe(_, let sanitized, let retainedBest, _) = privateShare.items.first {
+            #expect(sanitized.sourceID.isEmpty)
+            #expect(retainedBest == nil)
+        } else { Issue.record("Expected one earned badge") }
+        let art = try #require(definition.artworkName)
+        #expect(UIImage(named: art) != nil)
+        for (format, height) in [(HeroShareFormat.feed, 1350), (.story, 1920)] {
+            let hidden = privateShare.render(format: format, theme: .desertWarm, scheme: .light, showsDate: false)
+            let visible = publicShare.render(format: format, theme: .desertWarm, scheme: .light, showsDate: true)
+            #expect(hidden?.cgImage?.width == 1080)
+            #expect(hidden?.cgImage?.height == height)
+            #expect(visible?.pngData() != hidden?.pngData())
+        }
+    }
+
     @Test("all sixteen goal definitions resolve to separate bundled artworks")
     func goalArtwork() {
         let definitions = WorkoutBadgeDefinition.allDefinitions(unlockedKeys: [])
