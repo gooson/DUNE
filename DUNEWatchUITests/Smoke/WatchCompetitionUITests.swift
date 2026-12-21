@@ -16,7 +16,7 @@ final class WatchCompetitionUITests: WatchUITestBaseCase {
         // A touch swipe on this carousel can travel several pages.
         for _ in 0..<8 where !score.isHittable || !rank.isHittable {
             let above = score.exists && score.frame.midY < home.frame.minY
-            XCUIDevice.shared.rotateDigitalCrown(delta: above ? 0.25 : -0.25)
+            XCUIDevice.shared.rotateDigitalCrown(delta: above ? -0.35 : 0.35)
         }
         XCTAssertTrue(card.waitForExistence(timeout: 5))
         XCTAssertTrue(score.wait(for: \.isHittable, toEqual: true, timeout: 5))
@@ -27,7 +27,7 @@ final class WatchCompetitionUITests: WatchUITestBaseCase {
         XCTAssertTrue(rank.label.contains("128"))
         addScreenshotAttachment(named: "watch-competition-weekly-rank")
         for _ in 0..<8 where !start.isHittable {
-            XCUIDevice.shared.rotateDigitalCrown(delta: 0.25)
+            XCUIDevice.shared.rotateDigitalCrown(delta: -0.35)
         }
         XCTAssertTrue(start.wait(for: \.isHittable, toEqual: true, timeout: 5), "Returning from the league should restore the direct workout Start control")
     }
