@@ -24,7 +24,7 @@ struct TodayHeroShareSnapshotTests {
                                                                           totalDuration: nil, partial: false)))) == nil)
     }
 
-    @Test("Workout distance is shared without its private title")
+    @Test("Workout distance keeps private metadata separate from default evidence")
     func workoutDistancePrivacy() {
         let workout = TodayInsight.Workout(id: "private-id", title: "Private Run Name", start: day,
                                            end: day.addingTimeInterval(1_200), duration: nil, distance: 3_000,
@@ -34,6 +34,10 @@ struct TodayHeroShareSnapshotTests {
         #expect(result?.status == String(localized: "Distance"))
         #expect(result?.displayValue?.contains("Private") == false)
         #expect(result?.evidence == .facts([]))
+        #expect(result?.privateName == "Private Run Name")
+        #expect(result?.source == "Private Source")
+        #expect(result?.hasPrivateNames == true)
+        #expect(result?.hasSources == true)
     }
 
     @Test("Valid zero steps remain shareable; invalid counts are hidden")
@@ -43,6 +47,46 @@ struct TodayHeroShareSnapshotTests {
         #expect(HeroShareSnapshot.todayInsight(insight(.activity(zero)))?.value == 0)
         #expect(HeroShareSnapshot.todayInsight(insight(.activity(invalid))) == nil)
         #expect(HeroShareSnapshot.todayInsight(insight(.activity(zero), loading: true)) == nil)
+    }
+
+    @Test("Activity duration keeps observed steps and workout count")
+    func activityBreakdown() {
+        let workout = TodayInsight.Workout(id: "private-id", title: "Private Run", start: day,
+                                           end: day.addingTimeInterval(600), duration: 600, distance: nil,
+                                           source: "Private Source")
+        let activity = TodayInsight.Activity(workouts: [workout], steps: 0, totalDuration: 600, partial: false)
+        let result = HeroShareSnapshot.todayInsight(insight(.activity(activity)))
+        #expect(result?.insightFacts == [
+            .init(title: String(localized: "Workouts"), value: "1"),
+            .init(title: String(localized: "Steps"), value: "0"),
+        ])
+        #expect(result?.insightFacts.description.contains("Private") == false)
+        #expect(result?.insightWorkouts.count == 1)
+        #expect(result?.insightWorkouts.first?.privateName == "Private Run")
+        #expect(result?.insightWorkouts.first?.durationSeconds == 600)
+        #expect(result?.insightWorkouts.first?.source == "Private Source")
+        #expect(result?.insightWorkouts.first?.time == day)
+        #expect(result?.hasPrivateNames == true)
+        #expect(result?.hasSources == true)
+        #expect(result?.hasEventTimes == true)
+        #expect(result?.referenceTime == day)
+    }
+
+    @Test("Activity workout rows preserve order and omit invalid durations and estimated ends")
+    func activityWorkoutRows() {
+        let first = TodayInsight.Workout(id: "a", title: "First", start: day,
+                                         end: day.addingTimeInterval(300), duration: 300, distance: nil,
+                                         source: "Watch")
+        let second = TodayInsight.Workout(id: "b", title: "Second", start: day.addingTimeInterval(400),
+                                          end: day.addingTimeInterval(800), duration: .nan, distance: nil,
+                                          source: nil, estimatesEnd: true)
+        let activity = TodayInsight.Activity(workouts: [first, second], steps: nil,
+                                             totalDuration: 300, partial: true)
+        let result = HeroShareSnapshot.todayInsight(insight(.activity(activity)))
+        #expect(result?.insightWorkouts.map(\.privateName) == ["First", "Second"])
+        #expect(result?.insightWorkouts.map(\.durationSeconds) == [300, nil])
+        #expect(result?.insightWorkouts.map(\.end) == [first.end, nil])
+        #expect(result?.insightFacts.first?.value == "2")
     }
 
     @Test("Timeline counts only recorded events and freezes selected day")
@@ -75,5 +119,6 @@ struct TodayHeroShareSnapshotTests {
         #expect(result?.status == String(localized: "Sleep Debt"))
         #expect(result?.date == day)
         #expect(result?.evidence == .bars([420, nil]))
+        #expect(result?.recoveryDebtMinutes == 0)
     }
 }

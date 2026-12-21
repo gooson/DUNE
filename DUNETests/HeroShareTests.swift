@@ -68,7 +68,7 @@ struct HeroShareTests {
         #expect(snapshot.date == day)
     }
 
-    @Test("Feed and story keep exact dimensions and the App Store QR on the rendered poster", arguments: HeroShareFormat.allCases)
+    @Test("Feed and story keep exact dimensions and QR requires opt in", arguments: HeroShareFormat.allCases)
     func renderDimensionsAndQR(_ format: HeroShareFormat) throws {
         let snapshot = try #require(HeroShareSnapshot.habits(completed: 4, total: 5, day: day))
         let image = try #require(HeroShareRenderer.render(snapshot, format: format, theme: .redBreath,
@@ -79,7 +79,12 @@ struct HeroShareTests {
         let detector = try #require(CIDetector(ofType: CIDetectorTypeQRCode, context: nil,
                                                options: [CIDetectorAccuracy: CIDetectorAccuracyHigh]))
         let qr = detector.features(in: CIImage(cgImage: cgImage)).compactMap { $0 as? CIQRCodeFeature }
-        #expect(qr.map(\.messageString) == [HeroShareRenderer.storeURL])
+        #expect(qr.isEmpty)
+        let optedIn = try #require(HeroShareRenderer.render(snapshot, format: format, theme: .redBreath,
+                                                            scheme: .dark, showsDate: false, locale: Locale(identifier: "ko_KR"),
+                                                            showsQR: true)?.cgImage)
+        let visibleQR = detector.features(in: CIImage(cgImage: optedIn)).compactMap { $0 as? CIQRCodeFeature }
+        #expect(visibleQR.map(\.messageString) == [HeroShareRenderer.storeURL])
     }
 
     @Test("Date and selected theme change the rendered poster")
@@ -111,6 +116,43 @@ struct HeroShareTests {
                                                              scheme: .dark, showsDate: false, locale: locale,
                                                              showsEventTimes: true)?.pngData())
         #expect(hidden != visible)
+    }
+
+    @Test("Timeline disclosure choices change export independently")
+    func timelinePrivacyChoices() throws {
+        let snapshot = HeroShareSnapshot(metric: .timeline, value: 1, total: nil, date: day,
+                                         evidence: .timeline([
+                                            .init(title: "Workout", symbol: "figure.run", time: day,
+                                                  privateName: "Evening run", source: "Apple Health", durationSeconds: 1800),
+                                         ]))
+        let locale = Locale(identifier: "en_US")
+        func png(names: Bool = false, sources: Bool = false, times: Bool = false) throws -> Data {
+            try #require(HeroShareRenderer.render(snapshot, format: .feed, theme: .redBreath,
+                                                  scheme: .dark, showsDate: false, locale: locale,
+                                                  showsEventTimes: times, showsNames: names,
+                                                  showsSources: sources)?.pngData())
+        }
+        let hidden = try png()
+        #expect(try hidden != png(names: true))
+        #expect(try hidden != png(sources: true))
+        #expect(try hidden != png(times: true))
+    }
+
+    @Test("Insight workout names and sources stay opt in")
+    func insightPrivacyChoices() throws {
+        var snapshot = HeroShareSnapshot(metric: .insight, value: 30, total: nil, date: day,
+                                         evidence: .facts([]), unit: "min")
+        snapshot.insightWorkouts = [.init(title: "Workout", symbol: "figure.run", time: day,
+                                         privateName: "Evening run", source: "Apple Health", durationSeconds: 1800)]
+        let locale = Locale(identifier: "en_US")
+        func png(names: Bool = false, sources: Bool = false) throws -> Data {
+            try #require(HeroShareRenderer.render(snapshot, format: .feed, theme: .redBreath,
+                                                  scheme: .dark, showsDate: false, locale: locale,
+                                                  showsNames: names, showsSources: sources)?.pngData())
+        }
+        let hidden = try png()
+        #expect(try hidden != png(names: true))
+        #expect(try hidden != png(sources: true))
     }
 
     @Test("Each new share evidence layout exports both fixed sizes")
