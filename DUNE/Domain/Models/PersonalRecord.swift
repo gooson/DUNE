@@ -104,6 +104,7 @@ enum WorkoutRewardEventKind: String, Codable, Sendable, Hashable {
 
 /// Single achievement record stored for reward history and notification selection.
 struct WorkoutRewardEvent: Identifiable, Codable, Sendable, Hashable {
+    static let personalRecordPointsPerType = 60
     let id: String
     let workoutID: String
     let activityTypeRawValue: String
@@ -113,6 +114,17 @@ struct WorkoutRewardEvent: Identifiable, Codable, Sendable, Hashable {
     let detail: String
     let pointsAwarded: Int
     let levelAfterEvent: Int?
+
+    /// A historical PR event encodes the exact workout and types credited by that event.
+    var creditedRecordTypes: Set<PersonalRecordType> {
+        let prefix = "pr-" + workoutID + "-"
+        guard kind == .personalRecord, id.hasPrefix(prefix) else { return [] }
+        let names = id.dropFirst(prefix.count).split(separator: "-", omittingEmptySubsequences: false)
+        let types = Set(names.compactMap { PersonalRecordType(rawValue: String($0)) })
+        guard !types.isEmpty, types.count == names.count,
+              pointsAwarded == Self.personalRecordPointsPerType * types.count else { return [] }
+        return types
+    }
 }
 
 /// Aggregated reward status used by Activity PR and history screens.
@@ -155,13 +167,32 @@ struct WorkoutBadgeReceipt: Codable, Sendable, Hashable {
     let award: WorkoutBadgeAward?
     let earnedAt: Date
     let workoutID: String?
+    /// True for a qualifying date replayed from historical records rather than an original award event.
+    let reconstructed: Bool?
 
-    /// Missing metadata can be filled only when both receipts identify the same first unlock.
+    init(award: WorkoutBadgeAward?, earnedAt: Date, workoutID: String?, reconstructed: Bool? = nil) {
+        self.award = award
+        self.earnedAt = earnedAt
+        self.workoutID = workoutID
+        self.reconstructed = reconstructed
+    }
+
+    /// Original award evidence takes precedence; additional history can refine reconstructed dates.
     func supplementing(_ other: Self) -> Self? {
+        if reconstructed == true, other.reconstructed != true { return other }
+        if reconstructed != true, other.reconstructed == true { return self }
+        if reconstructed == true, other.reconstructed == true {
+            if earnedAt != other.earnedAt { return earnedAt < other.earnedAt ? self : other }
+            if workoutID != nil, other.workoutID != nil, workoutID != other.workoutID {
+                return (workoutID ?? "") < (other.workoutID ?? "") ? self : other
+            }
+            if award != nil, other.award != nil, award != other.award { return self }
+        }
         guard earnedAt == other.earnedAt,
               workoutID == nil || other.workoutID == nil || workoutID == other.workoutID,
               award == nil || other.award == nil || award == other.award else { return nil }
-        return Self(award: award ?? other.award, earnedAt: earnedAt, workoutID: workoutID ?? other.workoutID)
+        return Self(award: award ?? other.award, earnedAt: earnedAt,
+                    workoutID: workoutID ?? other.workoutID, reconstructed: reconstructed)
     }
 
     func isValid(for key: String) -> Bool {
@@ -181,6 +212,39 @@ struct WorkoutBadgeReceipt: Codable, Sendable, Hashable {
 }
 
 /// Collection identity is the persisted unlock key, including unrecognized legacy keys.
+struct WorkoutBadgeStairMetrics: Sendable, Hashable {
+    var duration: Double?
+    var calories: Double?
+    var steps: Double?
+    var floors: StairMachineFloorCount?
+    var averageLevel: Double?
+    var maximumLevel: Int?
+}
+
+struct WorkoutBadgeStairWorkout: Sendable, Hashable {
+    let date: Date
+    let workoutID: String
+    let metrics: WorkoutBadgeStairMetrics
+}
+
+/// Current best available evidence, kept separate from the immutable first-unlock receipt.
+struct WorkoutBadgeCurrentRecord: Sendable, Hashable {
+    let value: Double
+    let date: Date
+    let workoutID: String
+    var stairs: WorkoutBadgeStairMetrics? = nil
+
+    func preferred(to other: Self?, lowerIsBetter: Bool = false) -> Self {
+        guard let other else { return self }
+        if value != other.value {
+            return (lowerIsBetter ? value < other.value : value > other.value) ? self : other
+        }
+        if workoutID == other.workoutID, stairs == nil { return other }
+        if workoutID == other.workoutID, other.stairs == nil { return self }
+        return date < other.date ? self : other
+    }
+}
+
 struct WorkoutCollectionBadge: Identifiable, Sendable, Hashable {
     let id: String
     let award: WorkoutBadgeAward?
@@ -188,6 +252,10 @@ struct WorkoutCollectionBadge: Identifiable, Sendable, Hashable {
     let earnedAt: Date?
     let isUnlocked: Bool
     let workoutID: String?
+    var isReconstructed = false
+    var currentRecord: WorkoutBadgeCurrentRecord? = nil
+    var goalProgress: WorkoutBadgeGoalProgress? = nil
+    var latestStairWorkout: WorkoutBadgeStairWorkout? = nil
 }
 
 /// Result of evaluating a workout against reward rules.
@@ -202,7 +270,7 @@ struct WorkoutRewardOutcome: Sendable {
 // MARK: - Badge Evaluation Stats
 
 /// Aggregated statistics used to evaluate badge unlock conditions.
-struct BadgeEvaluationStats: Sendable {
+struct BadgeEvaluationStats: Sendable, Equatable {
     let totalPRCount: Int
     let distinctPRKindCount: Int
     let totalVolumeKg: Double
@@ -218,6 +286,34 @@ struct BadgeEvaluationStats: Sendable {
         bestStreakDays: 0, totalWorkoutCount: 0, daysSinceFirstWorkout: 0,
         bestImprovementPercent: 0, bestPacePerKm: 0
     )
+
+    /// Two sources may cover overlapping workout dates. Take the best observed cumulative measure,
+    /// never add totals from the two sources.
+    func mergingKnownEvidence(_ other: Self) -> Self {
+        let paces = [bestPacePerKm, other.bestPacePerKm].filter { $0.isFinite && $0 > 0 }
+        return Self(totalPRCount: max(totalPRCount, other.totalPRCount),
+            distinctPRKindCount: max(distinctPRKindCount, other.distinctPRKindCount),
+            totalVolumeKg: max(totalVolumeKg, other.totalVolumeKg),
+            bestStreakDays: max(bestStreakDays, other.bestStreakDays),
+            totalWorkoutCount: max(totalWorkoutCount, other.totalWorkoutCount),
+            daysSinceFirstWorkout: max(daysSinceFirstWorkout, other.daysSinceFirstWorkout),
+            bestImprovementPercent: max(bestImprovementPercent, other.bestImprovementPercent),
+            bestPacePerKm: paces.min() ?? 0)
+    }
+}
+
+struct WorkoutBadgeGoalProgress: Sendable, Hashable {
+    enum Unit: Sendable, Hashable {
+        case records, categories, kilograms, days, workoutDays, percent, pace
+    }
+
+    let value: Double
+    let target: Double
+    let unit: Unit
+
+    var isQualifying: Bool {
+        unit == .pace ? value > 0 && value <= target : value >= target
+    }
 }
 
 // MARK: - Level Tier System
@@ -322,31 +418,40 @@ struct WorkoutBadgeDefinition: Identifiable, Sendable, Hashable {
 
     /// Evaluates which badge IDs should be unlocked based on cumulative stats.
     /// Returns only newly unlockable IDs (not already in `currentUnlocked`).
+    private static func goalProgress(_ stats: BadgeEvaluationStats) -> [(id: String, progress: WorkoutBadgeGoalProgress)] {
+        let prs = Double(stats.totalPRCount)
+        let streak = Double(stats.bestStreakDays)
+        let workouts = Double(stats.totalWorkoutCount)
+        return [
+            ("badge-first-pr", .init(value: prs, target: 1, unit: .records)),
+            ("badge-10-prs", .init(value: prs, target: 10, unit: .records)),
+            ("badge-50-prs", .init(value: prs, target: 50, unit: .records)),
+            ("badge-all-kinds", .init(value: Double(stats.distinctPRKindCount), target: 5, unit: .categories)),
+            ("badge-1k-volume", .init(value: stats.totalVolumeKg, target: 1_000, unit: .kilograms)),
+            ("badge-10k-volume", .init(value: stats.totalVolumeKg, target: 10_000, unit: .kilograms)),
+            ("badge-100k-volume", .init(value: stats.totalVolumeKg, target: 100_000, unit: .kilograms)),
+            ("badge-7-streak", .init(value: streak, target: 7, unit: .days)),
+            ("badge-30-streak", .init(value: streak, target: 30, unit: .days)),
+            ("badge-100-streak", .init(value: streak, target: 100, unit: .days)),
+            ("badge-first-workout", .init(value: workouts, target: 1, unit: .workoutDays)),
+            ("badge-100-workouts", .init(value: workouts, target: 100, unit: .workoutDays)),
+            ("badge-365-days", .init(value: Double(stats.daysSinceFirstWorkout), target: 365, unit: .days)),
+            ("badge-10pct-improve", .init(value: stats.bestImprovementPercent, target: 10, unit: .percent)),
+            ("badge-double-lift", .init(value: stats.bestImprovementPercent, target: 100, unit: .percent)),
+            ("badge-sub5-pace", .init(value: stats.bestPacePerKm, target: 300, unit: .pace)),
+        ]
+    }
+
+    static func progressByID(stats: BadgeEvaluationStats) -> [String: WorkoutBadgeGoalProgress] {
+        Dictionary(uniqueKeysWithValues: goalProgress(stats).map { ($0.id, $0.progress) })
+    }
+
     static func evaluateUnlocks(
         stats: BadgeEvaluationStats,
         currentUnlocked: Set<String>
     ) -> [String] {
-        let rules: [(id: String, check: (BadgeEvaluationStats) -> Bool)] = [
-            ("badge-first-pr", { $0.totalPRCount >= 1 }),
-            ("badge-10-prs", { $0.totalPRCount >= 10 }),
-            ("badge-50-prs", { $0.totalPRCount >= 50 }),
-            ("badge-all-kinds", { $0.distinctPRKindCount >= 5 }),
-            ("badge-1k-volume", { $0.totalVolumeKg >= 1_000 }),
-            ("badge-10k-volume", { $0.totalVolumeKg >= 10_000 }),
-            ("badge-100k-volume", { $0.totalVolumeKg >= 100_000 }),
-            ("badge-7-streak", { $0.bestStreakDays >= 7 }),
-            ("badge-30-streak", { $0.bestStreakDays >= 30 }),
-            ("badge-100-streak", { $0.bestStreakDays >= 100 }),
-            ("badge-first-workout", { $0.totalWorkoutCount >= 1 }),
-            ("badge-100-workouts", { $0.totalWorkoutCount >= 100 }),
-            ("badge-365-days", { $0.daysSinceFirstWorkout >= 365 }),
-            ("badge-10pct-improve", { $0.bestImprovementPercent >= 10 }),
-            ("badge-double-lift", { $0.bestImprovementPercent >= 100 }),
-            ("badge-sub5-pace", { $0.bestPacePerKm > 0 && $0.bestPacePerKm <= 300 }),
-        ]
-
-        return rules.compactMap { rule in
-            guard !currentUnlocked.contains(rule.id), rule.check(stats) else { return nil }
+        goalProgress(stats).compactMap { rule in
+            guard !currentUnlocked.contains(rule.id), rule.progress.isQualifying else { return nil }
             return rule.id
         }
     }

@@ -170,4 +170,51 @@ struct InBodyImportStoreTests {
         #expect(detail.measurement?.bmiGrade == .standard && detail.measurement?.bodyFatGrade == .below)
     }
 
+    @Test("CSV overwrites existing dates, retains missing grades and linked identity, and inserts new dates")
+    func csvOverwriteAndInsert() async throws {
+        let container = try ModelContainer(for: AppSchema.currentSchema,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
+        let context = container.mainContext
+        let date = Date(timeIntervalSince1970: 1_700_000_000)
+        var old = InBodyMeasurement(date: date, values: [.weight: 75, .bodyFatPercentage: 20, .leanBodyMass: 60, .height: 175])
+        old.muscleGrades = [.rightArm: .standard]
+        let body = BodyCompositionRecord(date: date, weight: 75, bodyFatPercentage: 20, muscleMass: 60, memo: "Preserve")
+        let record = try InBodyMeasurementRecord(bodyRecordID: body.id, measurement: old, source: .photo, ownsBodyRecord: true)
+        context.insert(body); context.insert(record); try context.save()
+        let recordID = record.id, bodyID = body.id
+        var corrected = InBodyMeasurement(date: date.addingTimeInterval(-120), values: [.weight: 72, .bodyFatPercentage: 19, .leanBodyMass: 58.3])
+        corrected.regionalMuscleMass = [.rightArm: 3.2]
+        let new = InBodyMeasurement(date: date.addingTimeInterval(-86400), values: [.weight: 74, .skeletalMuscleMass: 32])
+        let result = try await InBodyImportStore.save(measurements: [corrected, new], source: .csv, syncToHealthKit: false, context: context)
+        #expect(result.savedCount == 1 && result.overwrittenCount == 1 && result.updatedCount == 0)
+        #expect(record.id == recordID && record.bodyRecordID == bodyID && record.source == .csv)
+        #expect(record.date == corrected.date && body.date == corrected.date)
+        #expect(body.weight == 72 && body.bodyFatPercentage == 19 && body.muscleMass == 58.3 && body.memo == "Preserve")
+        #expect(record.measurement?[.height] == 175 && record.measurement?.muscleGrades[.rightArm] == .standard)
+        #expect(record.measurement?.regionalMuscleMass?[.rightArm] == 3.2)
+        #expect(try context.fetchCount(FetchDescriptor<InBodyMeasurementRecord>()) == 2)
+        #expect(try context.fetchCount(FetchDescriptor<BodyCompositionRecord>()) == 2)
+        let repeated = try await InBodyImportStore.save(measurements: [corrected, new], source: .csv, syncToHealthKit: false, context: context)
+        #expect(repeated.savedCount == 0 && repeated.overwrittenCount == 0 && repeated.skippedCount == 2)
+    }
+
+    @Test("CSV keeps separate same-day measurements and updates a synced record locally")
+    func csvSeparateTimes() async throws {
+        let container = try ModelContainer(for: AppSchema.currentSchema,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
+        let context = container.mainContext
+        let calendar = Calendar.current
+        let day = calendar.startOfDay(for: Date(timeIntervalSince1970: 1_700_000_000))
+        let date = day.addingTimeInterval(3600)
+        let body = BodyCompositionRecord(date: date, weight: 75)
+        let record = try InBodyMeasurementRecord(bodyRecordID: body.id,
+            measurement: InBodyMeasurement(date: date, values: [.weight: 75]), source: .photo, syncState: .synced)
+        context.insert(body); context.insert(record); try context.save()
+        let first = InBodyMeasurement(date: date, values: [.weight: 73])
+        let second = InBodyMeasurement(date: date.addingTimeInterval(7200), values: [.weight: 72])
+        let result = try await InBodyImportStore.save(measurements: [first, second], source: .csv, syncToHealthKit: false, context: context)
+        #expect(result.savedCount == 1 && result.overwrittenCount == 1)
+        #expect(record.syncState == .pending && body.weight == 73)
+        #expect(try context.fetchCount(FetchDescriptor<InBodyMeasurementRecord>()) == 2)
+    }
 }

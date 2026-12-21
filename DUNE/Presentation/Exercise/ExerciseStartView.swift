@@ -69,7 +69,8 @@ struct ExerciseStartView: View {
                         exercise: exercise,
                         defaultSetCount: templateEntry?.defaultSets,
                         templateEntry: templateEntry,
-                        onRecordSaved: onRecordSaved
+                        onRecordSaved: onRecordSaved,
+                        onWorkoutFinished: { dismiss() }
                     )
                 }
             }

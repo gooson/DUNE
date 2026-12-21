@@ -30,6 +30,11 @@ enum BadgeShareItem {
         case .seasonal(_, let award): award.earnedAt
         }
     }
+
+    var isReconstructedDate: Bool {
+        if case .workout(let badge) = self { return badge.isReconstructed }
+        return false
+    }
 }
 
 struct BadgeCollectionShare: Identifiable {
@@ -47,7 +52,8 @@ struct BadgeCollectionShare: Identifiable {
             case .workout(let badge):
                 guard badge.isUnlocked else { return nil }
                 return .workout(WorkoutCollectionBadge(id: badge.id, award: badge.award,
-                    definition: badge.definition, earnedAt: badge.earnedAt, isUnlocked: true, workoutID: nil))
+                    definition: badge.definition, earnedAt: badge.earnedAt, isUnlocked: true, workoutID: nil,
+                    isReconstructed: badge.isReconstructed))
             case .seasonal: return item
             }
         }
@@ -111,8 +117,13 @@ private struct BadgeCollectionSharePoster: View {
                 .foregroundStyle(style.ink)
             }
             if showsDate, let date = collection.displayedDate {
-                Text(date, format: .dateTime.year().month(.abbreviated).day())
-                    .font(.system(size: 12, weight: .medium)).foregroundStyle(style.ink.opacity(0.64))
+                VStack(spacing: 2) {
+                    if collection.items.count == 1, collection.items.first?.isReconstructedDate == true {
+                        Text("Workout History Date")
+                    }
+                    Text(date, format: .dateTime.year().month(.abbreviated).day())
+                }
+                .font(.system(size: 12, weight: .medium)).foregroundStyle(style.ink.opacity(0.64))
             }
         }
         .padding(24)

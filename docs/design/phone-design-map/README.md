@@ -7,11 +7,17 @@ category: plan
 status: in-progress
 ---
 
+2026-12-21 [운동 후 Apple 평점 요청 창 실제 화면](actual/workout-rating-2026-12-21/index.html)을 등록했다. 전용 iPhone 17, iPad Pro 13형, Duo 접힘·펼침에서 한국어 StoreKit 창 표시·닫기 및 동일 버전 재요청 제한을 실제 UI 테스트로 확인했다. 통과한 실행의 네 기기 캡처와 출처를 보존했다.
+
+2026-12-21 [인바디 CSV 다중 날짜·한국어 입력 버튼 실제 화면](actual/inbody-csv-import-2026-12-21/index.html)은 iPhone 18 Pro Max iOS 27.3 한국어 Red Breath 다크 테마에서 촬영한 실제 PNG 11장이다. CSV를 Files에서 두 번 선택하고 기존 측정값 갱신 후 통합 이력과 상세를 열었으며, 수동 기록 입력의 상단 취소·하단 저장을 검증했다. 지정 UI 2/2 통과. 키보드 진입 시 프레임 경고 한 건을 기록했다. iPad와 Duo는 미촬영이다.
+
 2026-12-21 [신체 변화 균형 그리드와 인바디 판정 보완 실제 화면](actual/inbody-balanced-grid-2026-12-21/index.html)을 등록했다. iPhone 18 Pro Max iOS 27.3 합성 데이터에서 입력 버튼 양쪽의 실제 이동, 같은 결과 재가져오기 및 통합 상세의 보완된 판정을 확인했다. 최종 소스의 신체 그리드와 저장 상태 9장, 선행 성공 실행의 이력과 저장 안내 2장은 개별 리비전 및 XCTest 출처를 함께 기록했다. iPad·Duo, 다크·한국어는 이번 실행에서 다시 촬영하지 않았다.
 
 2026-10-28 후속 최종 카드 비교 수정 후 [새 Today iPhone4장과 검증 출처](../full-redesign-map/review/wellness-followup-ship-2026-10-28/index.html)를 통합 포털에 추가했다. 과거 기록만 바뀌는 Observation 단위 회귀와 관련 UI2개 고유 selector가 각각 통과했다. Wellness body는 최초 테스트 스크롤 방향 실패를 보존하고 해당1개만 보정 후 재실행했다. 기존 iPad/큰 글씨 PNG를 최종 equality delta의 새 실행으로 표시하지 않으며 Duo/full UI는 미검증이다.
 
 # DUNE 전체 디자인맵
+
+2026-12-21 [운동 폼 코치 실제 화면](actual/exercise-form-coach-2026-12-21/index.html)에 P02·P03·P09–P13·W27과 Watch 폼 코치 요청의 실제 캡처 38장 및 기기별 검증 범위를 등록한다. iPhone 10개·iPad 3개·Duo 접힘/펼침 각 3개·Watch 1개 테스트가 통과했고 Duo는 활성 LCD·LCD-1을 전후 대조했다. 합성 관절 데이터와 테스트 영상으로 얻은 캡처이며, 화면별 소스와 테스트의 통과 여부를 [검증 출처](actual/exercise-form-coach-2026-12-21/evidence.json)에 기록한다.
 
 2026-12-18 [Icon Composer 앱 아이콘 실제 화면 13장](actual/icon-composer-2026-12-18/index.html)을 등록했다. S01·S08은 iPhone·iPad·Duo 접힘·펼침, T01은 iPhone에서 새로 캡처했다. iPhone과 iPad 홈 화면에서 세 아이콘의 교체 및 재진입을 확인했다. 단위 4개·Watch 자산 계약 2개·선택 UI 7개 통과. 실물 기기와 홈 화면 틴트 조작은 미검증이다.
 
@@ -111,6 +117,10 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 [T26 새 배지 획득과 T16 개인 기록 실제 화면](actual/badge-reveal-2026-12-12/index.html)에서 캡처 기기·테스트·출처를 확인할 수 있다.
 
 ## 화면 수정 시 갱신
+
+2026-12-21 [운동 배지 최신 기록 iPad 실제 화면 5장](actual/workout-badge-current-records-2026-12-21/index.html)을 등록했다. iPad Pro 13형(M5) iOS 27.3의 합성 운동 기록에서 L24의 15km 최신 값·최근 계단 128층과 기록일, L25의 최초 4.46km, 계단 시간·층수·레벨, 누적 목표 진행도를 확인했다. [검증 출처](actual/workout-badge-current-records-2026-12-21/capture-index.json).
+
+2026-12-21 [운동 배지 획득일 자동 복원 실제 화면 4장](actual/workout-badge-date-restore-2026-12-21/index.html)을 등록했다. iPhone 17 iOS 27.3 합성 기록에서 L23·L24 컬렉션과 L25의 미기록 날짜 복원, 기존 5K 획득일 유지 경로 1건을 확인했다. iPad·Duo와 복원 날짜 공유 포스터는 이번에 다시 촬영하지 않았다. [캡처 출처](actual/workout-badge-date-restore-2026-12-21/capture-index.json).
 
 2026-12-21 [인바디 입력 버튼과 검토·저장 화면](actual/inbody-input-actions-2026-12-21/index.html)에 H20의 입력 방식, 네이티브 선택기, 빈 값 검증, 50pt 하단 버튼을 다시 캡처했다. 사용된 기기 및 실기기 확인 범위는 [검증 출처](actual/inbody-input-actions-2026-12-21/evidence.json)에 기록한다.
 

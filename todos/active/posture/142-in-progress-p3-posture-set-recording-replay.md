@@ -1,9 +1,9 @@
 ---
 source: brainstorm/realtime-video-posture-analysis
 priority: p3
-status: pending
+status: in-progress
 created: 2026-03-16
-updated: 2026-03-16
+updated: 2026-12-21
 ---
 
 # Phase 4C: 세트 녹화 & 리플레이
@@ -43,3 +43,11 @@ updated: 2026-03-16
 - [ ] 리플레이 시 스켈레톤 오버레이 정확 매핑
 - [ ] 렙별 점수가 실시간 판정과 일치
 - [ ] 저장 용량: 1분 세트 < 50MB
+
+## 2026-12-21 진행
+
+세트 녹화·앨범 영상 분석, 반복별 측정 및 리플레이, 운동 기록 연결, 이전 세트 비교를 구현했다. 실제 영상 타임스탬프와 순차 Vision 분석 결과를 저장한다.
+
+[구현 계획](../../../docs/plans/2026-12-21-exercise-form-coach.md) · [실제 화면과 검증 범위](../../../docs/design/phone-design-map/actual/exercise-form-coach-2026-12-21/index.html)
+
+프레임 단위 동기화 오차, 물리 카메라의 스켈레톤 매핑과 실시간 판정 일치, 1분 실제 녹화 용량 측정은 남아 있으므로 검증 기준을 완료 처리하지 않는다.

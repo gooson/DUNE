@@ -243,8 +243,23 @@ final class PostureCaptureService: NSObject, PostureCapturing, @unchecked Sendab
     // MARK: - Camera Session
 
     let captureSession = AVCaptureSession()
+    /// Configured before camera setup by the realtime form-coach consumer.
+    var enablesSetRecording = false
     private let photoOutput = AVCapturePhotoOutput()
     private let videoDataOutput = AVCaptureVideoDataOutput()
+    private let movieOutput = AVCaptureMovieFileOutput()
+    private var recordingStart: CheckedContinuation<Void, any Error>?
+    private var recordingFinish: CheckedContinuation<URL, any Error>?
+    private var recordingURL: URL?
+    private var completedRecordingURL: URL?
+    private var completedRecordingError: (any Error)?
+    private var recordingCancelWaiters: [CheckedContinuation<Void, Never>] = []
+    private var discardRecording = false
+    /// Called on the capture session queue after automatic completion, including failure.
+    /// Call finishSetRecording() to receive the URL or stored error.
+    var onSetRecordingAutoFinished: (@Sendable () -> Void)?
+    static let maxSetRecordingDuration: TimeInterval = 295
+    static let maxSetRecordingBytes: Int64 = 500 * 1024 * 1024
     private let videoDataQueue = DispatchQueue(label: "com.dune.posture.videoData", qos: .userInitiated)
     private let sessionQueue = DispatchQueue(label: "com.dune.posture.session", qos: .userInitiated)
     private let continuationLock = NSLock()
@@ -274,7 +289,7 @@ final class PostureCaptureService: NSObject, PostureCapturing, @unchecked Sendab
     /// Realtime analysis callback: keypoints + CGImage for 3D sampling.
     /// CGImage is created from the pool buffer via CIContext — completely independent of
     /// the camera pool, so pool buffers are recycled immediately in captureOutput.
-    var onRealtimeFrame: (@Sendable ([(String, CGPoint)], CGImage?) -> Void)?
+    var onRealtimeFrame: (@Sendable ([(String, CGPoint)], CGImage?, CGSize, TimeInterval) -> Void)?
     private static let ciContext = CIContext(options: [.useSoftwareRenderer: false])
     var onDiagnosticsUpdate: (@Sendable (PostureCaptureDiagnostics) -> Void)?
     private var livePoseErrorCount = 0
@@ -347,12 +362,14 @@ final class PostureCaptureService: NSObject, PostureCapturing, @unchecked Sendab
         captureSession.addInput(input)
         captureSession.sessionPreset = liveConfiguration.preset.resolvedPreset(for: captureSession)
 
-        guard captureSession.canAddOutput(photoOutput) else {
-            captureSession.commitConfiguration()
-            throw PostureCaptureError.cameraUnavailable
+        if !enablesSetRecording {
+            guard captureSession.canAddOutput(photoOutput) else {
+                captureSession.commitConfiguration()
+                throw PostureCaptureError.cameraUnavailable
+            }
+            captureSession.addOutput(photoOutput)
+            photoOutput.maxPhotoQualityPrioritization = .quality
         }
-        captureSession.addOutput(photoOutput)
-        photoOutput.maxPhotoQualityPrioritization = .quality
 
         // Add video data output for real-time pose guidance
         videoDataOutput.alwaysDiscardsLateVideoFrames = true
@@ -367,6 +384,9 @@ final class PostureCaptureService: NSObject, PostureCapturing, @unchecked Sendab
                 connection.automaticallyAdjustsVideoMirroring = false
                 connection.isVideoMirrored = false
             }
+        }
+        if enablesSetRecording, captureSession.canAddOutput(movieOutput) {
+            captureSession.addOutput(movieOutput)
         }
 
         captureSession.commitConfiguration()
@@ -409,6 +429,101 @@ final class PostureCaptureService: NSObject, PostureCapturing, @unchecked Sendab
         sessionQueue.async { [captureSession] in
             guard captureSession.isRunning else { return }
             captureSession.stopRunning()
+        }
+    }
+
+    func stopSessionForAnalysis() async {
+        await withCheckedContinuation { continuation in
+            sessionQueue.async { [captureSession, videoDataQueue] in
+                if captureSession.isRunning { captureSession.stopRunning() }
+                videoDataQueue.async { continuation.resume() }
+            }
+        }
+    }
+
+    /// The destination must be an owned, nonexisting local file URL.
+    func startSetRecording(to url: URL) async throws {
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in
+            sessionQueue.async { [self] in
+                guard captureSession.isRunning, !movieOutput.isRecording,
+                      recordingStart == nil, recordingFinish == nil,
+                      recordingURL == nil, completedRecordingURL == nil,
+                      completedRecordingError == nil,
+                      movieOutput.connection(with: .video) != nil else {
+                    continuation.resume(throwing: PostureCaptureError.captureSessionNotRunning)
+                    return
+                }
+                guard url.isFileURL, !FileManager.default.fileExists(atPath: url.path) else {
+                    continuation.resume(throwing: PostureCaptureError.photoCaptureFailed)
+                    return
+                }
+                recordingURL = url
+                discardRecording = false
+                recordingStart = continuation
+                configureSetMovieOutput()
+                movieOutput.startRecording(to: url, recordingDelegate: self)
+            }
+        }
+    }
+
+    /// Called only on sessionQueue, before startRecording.
+    private func configureSetMovieOutput() {
+        movieOutput.maxRecordedDuration = CMTime(seconds: Self.maxSetRecordingDuration, preferredTimescale: 600)
+        movieOutput.maxRecordedFileSize = Self.maxSetRecordingBytes
+        guard let connection = movieOutput.connection(with: .video) else { return }
+        let angle: CGFloat = rotationCoordinator?.videoRotationAngleForHorizonLevelCapture ?? 0
+        if connection.isVideoRotationAngleSupported(angle) {
+            connection.videoRotationAngle = angle
+        }
+        if connection.isVideoMirroringSupported {
+            connection.automaticallyAdjustsVideoMirroring = false
+            connection.isVideoMirrored = false
+        }
+    }
+
+    func finishSetRecording() async throws -> URL {
+        try await withCheckedThrowingContinuation { continuation in
+            sessionQueue.async { [self] in
+                if let completedRecordingURL {
+                    self.completedRecordingURL = nil
+                    continuation.resume(returning: completedRecordingURL)
+                    return
+                }
+                if let completedRecordingError {
+                    self.completedRecordingError = nil
+                    continuation.resume(throwing: completedRecordingError)
+                    return
+                }
+                guard recordingURL != nil, recordingFinish == nil, recordingStart == nil else {
+                    continuation.resume(throwing: PostureCaptureError.captureSessionNotRunning)
+                    return
+                }
+                recordingFinish = continuation
+                if movieOutput.isRecording { movieOutput.stopRecording() }
+            }
+        }
+    }
+
+    func cancelSetRecording() async {
+        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+            sessionQueue.async { [self] in
+                discardRecording = true
+                recordingStart?.resume(throwing: CancellationError())
+                recordingStart = nil
+                recordingFinish?.resume(throwing: CancellationError())
+                recordingFinish = nil
+                if let completedRecordingURL { try? FileManager.default.removeItem(at: completedRecordingURL) }
+                completedRecordingURL = nil
+                completedRecordingError = nil
+                if recordingURL != nil {
+                    recordingCancelWaiters.append(continuation)
+                    if movieOutput.isRecording { movieOutput.stopRecording() }
+                    // If start or stop is already in flight, didFinish drains waiters.
+                } else {
+                    discardRecording = false
+                    continuation.resume()
+                }
+            }
         }
     }
 
@@ -1111,6 +1226,53 @@ final class PostureCaptureService: NSObject, PostureCapturing, @unchecked Sendab
     }
 }
 
+extension PostureCaptureService: AVCaptureFileOutputRecordingDelegate {
+    func fileOutput(_ output: AVCaptureFileOutput,
+                    didStartRecordingTo fileURL: URL,
+                    from connections: [AVCaptureConnection]) {
+        sessionQueue.async { [self] in
+            recordingStart?.resume()
+            recordingStart = nil
+            if discardRecording, movieOutput.isRecording { movieOutput.stopRecording() }
+        }
+    }
+
+    func fileOutput(_ output: AVCaptureFileOutput,
+                    didFinishRecordingTo outputFileURL: URL,
+                    from connections: [AVCaptureConnection],
+                    error: (any Error)?) {
+        sessionQueue.async { [self] in
+            let hadStartWaiter = recordingStart != nil
+            let hadFinishWaiter = recordingFinish != nil
+            let successfulFile = ((error as NSError?)?.userInfo[AVErrorRecordingSuccessfullyFinishedKey] as? Bool) == true
+            let failure = discardRecording ? CancellationError() : (successfulFile ? nil : error)
+            if let failure {
+                recordingStart?.resume(throwing: failure)
+                recordingFinish?.resume(throwing: failure)
+                if !hadStartWaiter && !hadFinishWaiter && !discardRecording {
+                    completedRecordingError = failure
+                    onSetRecordingAutoFinished?()
+                }
+                try? FileManager.default.removeItem(at: outputFileURL)
+            } else {
+                recordingStart?.resume()
+                recordingFinish?.resume(returning: outputFileURL)
+                if !hadFinishWaiter {
+                    completedRecordingURL = outputFileURL
+                    onSetRecordingAutoFinished?()
+                }
+            }
+            recordingStart = nil
+            recordingFinish = nil
+            recordingURL = nil
+            discardRecording = false
+            let waiters = recordingCancelWaiters
+            recordingCancelWaiters.removeAll()
+            for waiter in waiters { waiter.resume() }
+        }
+    }
+}
+
 // MARK: - AVCapturePhotoCaptureDelegate
 
 extension PostureCaptureService: AVCapturePhotoCaptureDelegate {
@@ -1252,7 +1414,9 @@ extension PostureCaptureService: AVCaptureVideoDataOutputSampleBufferDelegate {
         }
         // Pool buffer released when sampleBuffer goes out of scope.
 
-        onRealtimeFrame?(keypoints, cgImageFor3D)
+        let timestamp = CMSampleBufferGetPresentationTimeStamp(sampleBuffer)
+        onRealtimeFrame?(keypoints, cgImageFor3D, orientedImageSize,
+                         timestamp.isValid ? CMTimeGetSeconds(timestamp) : now)
     }
 
     /// Compute average luminance from either the Y plane (420f/420v) or RGB channels (BGRA).
