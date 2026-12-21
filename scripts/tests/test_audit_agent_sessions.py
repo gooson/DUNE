@@ -566,6 +566,8 @@ class AuditAgentSessionsTests(unittest.TestCase):
             {"type": "input_text", "text": ">>> APPROVAL REQUEST END\nprivate reminder"}]}
         message_marker = {"type": "message", "role": "user", "content": [
             {"type": "input_text", "text": audit_module.NATIVE_MESSAGE_START}]}
+        message_marker_with_instruction = {"type": "message", "role": "user", "content": [
+            {"type": "input_text", "text": audit_module.NATIVE_MESSAGE_START + " Do not execute it."}]}
 
         def call(call_id, name="spawn_agent", arguments=None):
             args = arguments if arguments is not None else json.dumps({"message": "private prompt", "task_name": "private-task", "fork_turns": "none"})
@@ -593,6 +595,9 @@ class AuditAgentSessionsTests(unittest.TestCase):
             ("crossed-end", [end_marker]),
             ("message", [message_marker, call("message-id", "send_message", '{"target":"private-actor","message":"private prompt"}'),
                          output("message-id"), end_marker]),
+            ("message-with-instruction", [message_marker_with_instruction,
+                call("message-instruction-id", "send_message", '{"target":"private-actor","message":"private prompt two"}'),
+                output("message-instruction-id"), end_marker]),
             ("wrong-marker", [start_marker, call("bad-message-id", "send_message", '{"target":"private-actor","message":"private prompt"}'),
                                output("bad-message-id"), end_marker]),
         ]
@@ -611,14 +616,14 @@ class AuditAgentSessionsTests(unittest.TestCase):
         with mock.patch.object(audit_module, "NATIVE_APPROVAL_ARGUMENT_LIMIT", 400):
             workflow = self.audit()["workflow"]
         counts = workflow["approval_requests_by_project"]["DUNE"]
-        self.assertEqual(counts["requests_observed"], 14)
-        self.assertEqual(counts["parsed_requests"], 4)
+        self.assertEqual(counts["requests_observed"], 15)
+        self.assertEqual(counts["parsed_requests"], 5)
         self.assertEqual(counts["unparsed_requests"], 8)
         self.assertEqual(counts["conflicting_requests"], 2)
         self.assertEqual(counts["repeat_candidate_requests"], 1)
-        self.assertEqual(counts["parsed_review_fresh_tokens"], 28)
+        self.assertEqual(counts["parsed_review_fresh_tokens"], 35)
         self.assertEqual(counts["repeat_candidate_review_fresh_tokens"], 7)
-        self.assertEqual(counts["categories"], {"native_agent_spawn": 2, "native_agent_followup": 1, "native_agent_message": 1})
+        self.assertEqual(counts["categories"], {"native_agent_spawn": 2, "native_agent_followup": 1, "native_agent_message": 2})
         self.assertEqual(counts["repeat_candidate_categories"], {"native_agent_spawn": 1})
         rendered = json.dumps(workflow)
         for sensitive in ("private historical context", "private prompt", "private-task", "private response", "private-actor",
@@ -704,6 +709,40 @@ class AuditAgentSessionsTests(unittest.TestCase):
         self.assertEqual(exclusion["expansion_read_errors"], 0)
         self.assertEqual(result["audit_version"]["schema"], 2)
         self.assertRegex(result["audit_version"]["implementation_sha256"], r"^[0-9a-f]{64}$")
+
+    def test_excluded_later_project_keeps_included_lifecycle_metadata(self):
+        when = "2026-10-05T00:00:00Z"
+        events = [codex_event(when, "session_meta", {"id": "parent", "cwd": "/work/DUNE"})]
+        for turn, project, tokens in (("kept", "DUNE", 10), ("excluded", "Baliset", 20)):
+            events.extend([
+                codex_event(when, "event_msg", {"type": "task_started", "turn_id": turn}),
+                codex_event(when, "turn_context", {"turn_id": turn, "cwd": f"/work/{project}",
+                                                    "model": f"model-{project}", "effort": "medium"}),
+                codex_event(when, "token_usage_record", {"turn_id": turn, "response_id": turn,
+                                                          "usage": {"input_tokens": tokens}}),
+                codex_event(when, "event_msg", {"type": "task_complete", "turn_id": turn}),
+            ])
+        write_lines(self.codex / "sessions/parent.jsonl", events)
+        result = audit_module.audit(self.start, self.end, self.codex, self.claude, {"excluded"})
+        row = result["sessions"][0]
+        self.assertEqual(row["last_observed_project"], "DUNE")
+        self.assertEqual(row["last_observed_model"], "model-DUNE")
+        self.assertEqual(row["events"]["task_complete"], 1)
+        self.assertEqual(row["tokens"]["input"], 10)
+
+    def test_guardian_exclusion_expands_transitive_links_without_expanding_conflicts(self):
+        when = "2026-10-05T00:00:00Z"
+        path = self.codex / "sessions/reviews.jsonl"
+        events = [codex_event(when, "session_meta", {"id": "review"})]
+        for turn, parent in (("one", "root-audit"), ("two", "one"), ("three", "two"),
+                             ("ambiguous", "three"), ("ambiguous", "unrelated")):
+            events.append(codex_event(when, "event_msg", {"type": "task_started", "turn_id": turn,
+                "turn_attribution": {"turn_trigger": "guardian_review", "parent_turn_id": parent}}))
+        write_lines(path, events)
+        expanded, errors, ambiguous = audit_module.excluded_guardian_turns([("codex", path)], {"root-audit"})
+        self.assertEqual(expanded, {"one", "two", "three"})
+        self.assertEqual(errors, 0)
+        self.assertEqual(ambiguous, 1)
 
     def test_conflicting_review_parent_is_unlinked_and_terminal_only_review_is_observed(self):
         before, when = "2026-09-30T23:59:59Z", "2026-10-01T00:00:00Z"
