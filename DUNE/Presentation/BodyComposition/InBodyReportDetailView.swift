@@ -643,7 +643,7 @@ struct InBodyReportDetailView: View {
             }
             .frame(height: sizeClass == .regular ? 280 : 228)
             .accessibilityHidden(true)
-            Text(front ? String(localized: "Front View") : String(localized: "Rear View"))
+            Text(front ? String(localized: "Front") : String(localized: "Back View"))
                 .font(.caption).foregroundStyle(.secondary)
         }
     }

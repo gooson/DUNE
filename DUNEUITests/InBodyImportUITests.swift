@@ -640,6 +640,11 @@ final class InBodyVisualHistoryUITests: UITestBaseCase {
         let muscle = element("inbody-region-muscle")
         if !muscle.isHittable { _ = app.scrollToHittableElementIfNeeded("inbody-region-muscle", maxSwipes: 14) }
         XCTAssertTrue(muscle.exists)
+        let leftArm = element("inbody-region-leftArm")
+        if !leftArm.isHittable { _ = app.scrollToHittableElementIfNeeded("inbody-region-leftArm", maxSwipes: 6) }
+        XCTAssertTrue(leftArm.isHittable)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label IN %@", ["정면", "Front"])).firstMatch.exists)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label IN %@", ["뒷면", "Back View"])).firstMatch.exists)
         capture("inbody-visual-muscle")
         tap("inbody-region-leftArm")
         XCTAssertTrue(element("inbody-region-leftArm").isSelected)
@@ -663,7 +668,9 @@ final class InBodyVisualHistoryUITests: UITestBaseCase {
         XCTAssertTrue(element("inbody-water-card").exists)
         capture("inbody-visual-water")
         XCTAssertTrue(app.scrollToElementIfNeeded("inbody-source-card", maxSwipes: 12))
-        XCTAssertTrue(app.staticTexts["InBody270"].exists)
+        let device = app.staticTexts["InBody270"]
+        if !device.isHittable { _ = app.scrollToHittableElementIfNeeded("InBody270", maxSwipes: 5) }
+        XCTAssertTrue(device.isHittable)
         capture("inbody-visual-source")
     }
 
