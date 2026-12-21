@@ -109,7 +109,8 @@ struct TemplateWorkoutContainerView: View {
             templateEntry: config.templateEntries[currentIndex],
             templateInfo: currentTemplateInfo,
             onExerciseCompleted: onExerciseCompleted,
-            onRecordSaved: { id in onRecordSaved?(id, isLastExercise) }
+            onRecordSaved: { id in onRecordSaved?(id, isLastExercise) },
+            onWorkoutFinished: { dismiss() }
         )
         .id(exerciseViewID)
     }

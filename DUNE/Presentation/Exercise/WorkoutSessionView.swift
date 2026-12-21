@@ -56,6 +56,7 @@ struct WorkoutSessionView: View {
     /// Called after saving the current exercise in template mode. nil for last exercise or standalone.
     let onExerciseCompleted: (() -> Void)?
     let onRecordSaved: ((UUID) -> Void)?
+    let onWorkoutFinished: (() -> Void)?
 
     /// True when this exercise is an intermediate step in a template workout.
     private var isTemplateIntermediate: Bool { onExerciseCompleted != nil }
@@ -70,13 +71,15 @@ struct WorkoutSessionView: View {
         templateEntry: TemplateEntry? = nil,
         templateInfo: TemplateExerciseInfo? = nil,
         onExerciseCompleted: (() -> Void)? = nil,
-        onRecordSaved: ((UUID) -> Void)? = nil
+        onRecordSaved: ((UUID) -> Void)? = nil,
+        onWorkoutFinished: (() -> Void)? = nil
     ) {
         self.exercise = exercise
         self.templateEntry = templateEntry
         self.templateInfo = templateInfo
         self.onExerciseCompleted = onExerciseCompleted
         self.onRecordSaved = onRecordSaved
+        self.onWorkoutFinished = onWorkoutFinished
 
         // Draft restoration only in standalone mode
         if onExerciseCompleted == nil && templateInfo == nil {
@@ -233,7 +236,10 @@ struct WorkoutSessionView: View {
         } message: {
             Text(viewModel.validationError ?? "")
         }
-        .sheet(isPresented: $showingShareSheet, onDismiss: { dismiss() }) {
+        .sheet(isPresented: $showingShareSheet, onDismiss: {
+            if let onWorkoutFinished { onWorkoutFinished() }
+            else { dismiss() }
+        }) {
             WorkoutCompletionSheet(
                 shareData: shareData,
                 weightUnit: weightUnit,
@@ -246,7 +252,7 @@ struct WorkoutSessionView: View {
                         savedRecord?.applyUserEffort(effort)
                         savedRecord?.refreshAutoIntensity(exerciseType: exercise.inputType, history: exerciseRecords)
                     }
-                    dismiss()
+                    showingShareSheet = false
                 }
             )
             .presentationDetents([.large])
