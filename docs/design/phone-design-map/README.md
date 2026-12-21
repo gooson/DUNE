@@ -15,7 +15,7 @@ status: in-progress
 
 # DUNE 전체 디자인맵
 
-2026-12-21 [운동 폼 코치 실제 화면](actual/exercise-form-coach-2026-12-21/index.html)에 P02·P03·P09–P13·W27의 실제 캡처 및 기기별 검증 범위를 등록한다. 합성 관절 데이터와 테스트 영상으로 얻은 캡처이며, 화면별 소스와 테스트의 통과 여부를 [검증 출처](actual/exercise-form-coach-2026-12-21/evidence.json)에 기록한다.
+2026-12-21 [운동 폼 코치 실제 화면](actual/exercise-form-coach-2026-12-21/index.html)에 P02·P03·P09–P13·W27과 Watch 폼 코치 요청의 실제 캡처 38장 및 기기별 검증 범위를 등록한다. iPhone 10개·iPad 3개·Duo 접힘/펼침 각 3개·Watch 1개 테스트가 통과했고 Duo는 활성 LCD·LCD-1을 전후 대조했다. 합성 관절 데이터와 테스트 영상으로 얻은 캡처이며, 화면별 소스와 테스트의 통과 여부를 [검증 출처](actual/exercise-form-coach-2026-12-21/evidence.json)에 기록한다.
 
 2026-12-18 [Icon Composer 앱 아이콘 실제 화면 13장](actual/icon-composer-2026-12-18/index.html)을 등록했다. S01·S08은 iPhone·iPad·Duo 접힘·펼침, T01은 iPhone에서 새로 캡처했다. iPhone과 iPad 홈 화면에서 세 아이콘의 교체 및 재진입을 확인했다. 단위 4개·Watch 자산 계약 2개·선택 UI 7개 통과. 실물 기기와 홈 화면 틴트 조작은 미검증이다.
 
