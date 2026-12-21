@@ -8,6 +8,7 @@ struct WellnessView: View {
     @State private var isShowingPostureCapture = false
     @State private var isShowingComparison = false
     @State private var isShowingRealtimePosture = false
+    private var watchSession: WatchSessionManager { .shared }
     @State private var isShowingInBodyImport = false
     @State private var inBodyImportResult: InBodyImportResult?
     @State private var lastHandledWeightEntrySignal = 0
@@ -236,6 +237,18 @@ struct WellnessView: View {
         }
         .sheet(isPresented: $isShowingComparison) {
             MetricComparisonView(metrics: comparisonMetrics)
+        }
+        .alert("Form coach requested", isPresented: Binding(
+            get: { watchSession.pendingFormCoachRequestAt != nil },
+            set: { if !$0 { _ = watchSession.consumeFormCoachRequest() } }
+        )) {
+            Button("Open Form Coach") {
+                _ = watchSession.consumeFormCoachRequest()
+                isShowingRealtimePosture = true
+            }
+            Button("Later", role: .cancel) { _ = watchSession.consumeFormCoachRequest() }
+        } message: {
+            Text("Your Watch requested Form Coach. Start it on this iPhone when you're ready.")
         }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {

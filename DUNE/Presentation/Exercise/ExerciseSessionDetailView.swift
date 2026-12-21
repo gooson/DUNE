@@ -25,6 +25,8 @@ struct ExerciseSessionDetailView: View {
     @State private var isLoadingHR = false
     @State private var hrError: String?
     @State private var cardioRoute: [WorkoutRoutePoint] = []
+    @State private var savedFormReports: [SavedExerciseFormReport] = []
+    @State private var selectedFormReport: SavedExerciseFormReport?
 
     private let heartRateService = HeartRateQueryService(manager: .shared)
 
@@ -38,6 +40,16 @@ struct ExerciseSessionDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .task {
             await loadHeartRate()
+        }
+        .task(id: record.id) {
+            savedFormReports = await ExerciseFormReportStore.shared.listAsync().filter { $0.recordID == record.id }
+        }
+        .sheet(item: $selectedFormReport, onDismiss: {
+            Task {
+                savedFormReports = await ExerciseFormReportStore.shared.listAsync().filter { $0.recordID == record.id }
+            }
+        }) { saved in
+            ExerciseFormReportView(saved: saved)
         }
         // Keep presentation ownership stable when an inspector changes width.
         .sheet(isPresented: $isCompactHistoryPresented) {
@@ -109,6 +121,27 @@ struct ExerciseSessionDetailView: View {
                 }
                 healthKitBadge
                 WorkoutCompletedSetsSection(sets: record.completedSets)
+                if !savedFormReports.isEmpty {
+                    VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                        Text("Form analysis").font(.headline)
+                        ForEach(savedFormReports) { saved in
+                            Button {
+                                selectedFormReport = saved
+                            } label: {
+                                HStack {
+                                    Text(saved.report.createdAt, style: .date)
+                                    Spacer()
+                                    if let setID = saved.setID,
+                                       let workoutSet = record.completedSets.first(where: { $0.id == setID }) {
+                                        Text("Set \(workoutSet.setNumber)")
+                                    }
+                                    Image(systemName: "chevron.right")
+                                }
+                            }
+                            .accessibilityIdentifier("exercise-form-report-\(saved.id.uuidString)")
+                        }
+                    }
+                }
                 if cardioSport == nil { heartRateSection }
                 calorieSection
                 viewHistoryLink

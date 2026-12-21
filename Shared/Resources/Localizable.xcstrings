@@ -328,6 +328,23 @@
         }
       }
     },
+    "%@ · %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
     "%@ · %@ days" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6031,6 +6048,23 @@
         }
       }
     },
+    "A fixed camera and a plate of known diameter allow an estimate of movement in the image plane." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カメラを固定し、プレートの実際の直径を入力すると動画平面の動きを推定できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카메라를 고정하고 원판의 실제 지름을 입력하면 영상 평면의 움직임을 추정할 수 있어요."
+          }
+        }
+      }
+    },
     "A good day for exercise" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7039,6 +7073,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "석양 그래픽과 권장 범위 표시가 있는 활동 탭 운동량 카드"
+          }
+        }
+      }
+    },
+    "Actual plate diameter" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プレートの実際の直径"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원판 실제 지름"
           }
         }
       }
@@ -8241,6 +8292,23 @@
         }
       }
     },
+    "Album" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アルバム"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앨범"
+          }
+        }
+      }
+    },
     "Alerts" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8959,6 +9027,40 @@
         }
       }
     },
+    "Analysis only" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分析のみ保存"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "분석만 저장"
+          }
+        }
+      }
+    },
+    "Analysis saved on this device" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このデバイスに分析を保存しました。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 기기에 분석을 저장했어요."
+          }
+        }
+      }
+    },
     "Analyzes sleep debt, recovery forecast, and awakening patterns" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9023,6 +9125,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "자세 분석 중..."
+          }
+        }
+      }
+    },
+    "Analyzing your set" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セットを分析しています"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "세트를 분석하고 있어요"
+          }
+        }
+      }
+    },
+    "Angles and movement are estimated from the video. Occluded joints may be unavailable." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "関節角度と動きは動画からの推定値です。隠れた関節は測定できない場合があります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "관절 각도와 움직임은 영상 기반 추정값이에요. 가려진 관절은 측정이 어려울 수 있어요."
           }
         }
       }
@@ -9644,6 +9780,23 @@
         }
       }
     },
+    "Apple Watch connected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watch に接続済み"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watch 연결됨"
+          }
+        }
+      }
+    },
     "Apple Watch detects awakenings during sleep using motion and heart rate sensors. Only awakenings lasting 5 minutes or longer are counted — brief stirrings are filtered out as normal sleep behavior." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9961,6 +10114,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "추정 80층을 표시한 Apple Watch 운동 화면"
+          }
+        }
+      }
+    },
+    "Apply" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "適用"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "적용"
           }
         }
       }
@@ -11119,6 +11289,23 @@
         }
       }
     },
+    "Average ascent speed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平均上昇速度"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "평균 상승 속도"
+          }
+        }
+      }
+    },
     "Average Bedtime" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -11172,6 +11359,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "평균 차이"
+          }
+        }
+      }
+    },
+    "Average Form Score" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平均フォームスコア"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "평균 자세 점수"
           }
         }
       }
@@ -12259,6 +12463,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "수직 가이드 레일의 바벨. 안전한 고중량 운동"
+          }
+        }
+      }
+    },
+    "Barbell path" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バーベルの軌道"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "바벨 경로"
+          }
+        }
+      }
+    },
+    "Barbell Path" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バーベルの軌道"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "바벨 경로"
+          }
+        }
+      }
+    },
+    "Barbell path and speed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バーベルの軌道と速度"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "바벨 경로와 속도"
           }
         }
       }
@@ -14377,6 +14632,23 @@
         }
       }
     },
+    "Bottom Position" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最下点"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최저 지점"
+          }
+        }
+      }
+    },
     "Bowling" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14990,6 +15262,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "계산 방법"
+          }
+        }
+      }
+    },
+    "Calibrate Barbell" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バーベルを校正"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "바벨 보정"
           }
         }
       }
@@ -15875,6 +16164,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "시스템 설정에서 표시 옵션을 바꾸고 돌아오면 갱신돼요."
+          }
+        }
+      }
+    },
+    "Change exercise" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "種目を変更"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 변경"
           }
         }
       }
@@ -17546,6 +17852,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1년 이내의 올바른 기간과 더 짧은 검색어를 선택해 주세요."
+          }
+        }
+      }
+    },
+    "Choose an available workout set." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "利用可能なワークアウトセットを選択してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연결할 수 있는 운동 세트를 선택해 주세요."
           }
         }
       }
@@ -21297,6 +21620,23 @@
         }
       }
     },
+    "Connect to Workout" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトに関連付ける"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 기록에 연결"
+          }
+        }
+      }
+    },
     "Connect with Friends" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -21628,6 +21968,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "계속"
+          }
+        }
+      }
+    },
+    "Continue on iPhone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneで続ける"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone에서 계속"
           }
         }
       }
@@ -21979,6 +22336,23 @@
         }
       }
     },
+    "Could not analyze the video" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "動画を分析できませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "영상을 분석하지 못했어요."
+          }
+        }
+      }
+    },
     "Could not check all records" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -22150,6 +22524,23 @@
         }
       }
     },
+    "Could not delete the analysis" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分析を削除できませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "분석을 삭제하지 못했어요."
+          }
+        }
+      }
+    },
     "Could not detect body pose clearly. Please try again in better lighting" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -22220,6 +22611,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 알림을 열 위치를 찾을 수 없습니다. 알림 설정을 확인하세요."
+          }
+        }
+      }
+    },
+    "Could not finish the recording" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "録画を完了できませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "녹화를 완료하지 못했어요."
           }
         }
       }
@@ -22446,6 +22854,23 @@
         }
       }
     },
+    "Could not open the video" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "動画を開けませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "영상을 열지 못했어요."
+          }
+        }
+      }
+    },
     "Could not read the PDF. Try another file or enter values directly." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -22511,6 +22936,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "결과지를 읽을 수 없어요. 다른 이미지를 선택하거나 직접 입력해 주세요."
+          }
+        }
+      }
+    },
+    "Could not record the set" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セットを録画できませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "세트를 녹화하지 못했어요."
           }
         }
       }
@@ -22602,6 +23044,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "설정을 저장할 수 없어요."
+          }
+        }
+      }
+    },
+    "Could not save the analysis" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分析を保存できませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "분석을 저장하지 못했어요."
           }
         }
       }
@@ -22819,6 +23278,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "테스트 알림을 예약할 수 없어요."
+          }
+        }
+      }
+    },
+    "Could not track the barbell. Try a clearer starting frame." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バーベルを追跡できませんでした。バーベルがよく見える動画で再試行してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "바벨을 추적하지 못했어요. 바벨이 잘 보이는 영상으로 다시 시도해 주세요."
           }
         }
       }
@@ -25505,6 +25981,23 @@
         }
       }
     },
+    "Delete analysis" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分析を削除"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "분석 삭제"
+          }
+        }
+      }
+    },
     "Delete Assessment" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -25575,6 +26068,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기록을 삭제할까요?"
+          }
+        }
+      }
+    },
+    "Delete this analysis?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この分析を削除しますか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 분석을 삭제할까요?"
           }
         }
       }
@@ -26021,6 +26531,23 @@
         }
       }
     },
+    "Discard" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "破棄"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "삭제"
+          }
+        }
+      }
+    },
     "Discard changes" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -26051,6 +26578,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "변경 사항을 버릴까요?"
+          }
+        }
+      }
+    },
+    "Discard this recording?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この録画を破棄しますか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 녹화를 삭제할까요?"
           }
         }
       }
@@ -26466,6 +27010,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "초안 미리보기"
+          }
+        }
+      }
+    },
+    "Drag around the visible weight plate in the first frame." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最初のフレームで見えているウェイトプレートの周囲をドラッグしてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "첫 장면에서 웨이트 원판이 보이는 영역을 드래그해 주세요."
           }
         }
       }
@@ -28493,6 +29054,23 @@
         }
       }
     },
+    "End of Rep" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "反復終了"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "반복 종료"
+          }
+        }
+      }
+    },
     "End of selected day" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -29105,6 +29683,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "동기화된 기록에 나이가 없으면 만 나이를 입력하세요. 입력한 나이는 이번 세션에서만 사용합니다."
+          }
+        }
+      }
+    },
+    "Entire workout" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウト全体"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 기록 전체"
           }
         }
       }
@@ -32992,6 +33587,40 @@
       "extractionState" : "manual",
       "shouldTranslate" : false
     },
+    "Form analysis" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォーム分析"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자세 분석"
+          }
+        }
+      }
+    },
+    "Form Analysis" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォーム分析"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자세 분석"
+          }
+        }
+      }
+    },
     "Form Check" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -33011,6 +33640,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "폼 체크"
+          }
+        }
+      }
+    },
+    "Form Checkpoints" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォームの確認項目"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자세 점검 항목"
+          }
+        }
+      }
+    },
+    "Form coach requested" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォームコーチのリクエスト"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "폼 코치 요청"
           }
         }
       }
@@ -33133,6 +33796,23 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "frame %1$@x%2$@ %3$@"
+          }
+        }
+      }
+    },
+    "Frames with detected joints: %lld / %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "関節を検出したフレーム %1$lld / %2$lld"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "관절 감지 프레임 %1$lld / %2$lld"
           }
         }
       }
@@ -37838,6 +38518,23 @@
         }
       }
     },
+    "Holding time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保持時間"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "멈춤 시간"
+          }
+        }
+      }
+    },
     "Home" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -42092,6 +42789,23 @@
         }
       }
     },
+    "Keep video on this device" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "動画をこのデバイスに保存"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 기기에 영상 보관"
+          }
+        }
+      }
+    },
     "Keep your back straight" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -43318,6 +44032,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "랫 풀다운 머신"
+          }
+        }
+      }
+    },
+    "Later" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あとで"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "나중에"
           }
         }
       }
@@ -46144,6 +46875,23 @@
         }
       }
     },
+    "Lowering time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下降時間"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내리기 시간"
+          }
+        }
+      }
+    },
     "Lowest" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -47012,6 +47760,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "사용한 기록의 날짜"
+          }
+        }
+      }
+    },
+    "Measurement Details" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定の詳細"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정 근거"
           }
         }
       }
@@ -48695,6 +49460,23 @@
         }
       }
     },
+    "More visible joints are needed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "関節がより明瞭に見える必要があります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "관절이 더 잘 보여야 해요."
+          }
+        }
+      }
+    },
     "More workout days needed" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -49117,6 +49899,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "위로 이동"
+          }
+        }
+      }
+    },
+    "Movement Phases" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "動作フェーズ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "동작 구간"
           }
         }
       }
@@ -49726,6 +50525,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "거의 한계"
+          }
+        }
+      }
+    },
+    "Near target range" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目標範囲に近い"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "목표 범위에 가까움"
           }
         }
       }
@@ -50380,6 +51196,23 @@
         }
       }
     },
+    "Next frame" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次のフレーム"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다음 프레임"
+          }
+        }
+      }
+    },
     "Next month" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -50496,6 +51329,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "다음 예정일"
+          }
+        }
+      }
+    },
+    "Next set" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次のセットで"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다음 세트에서"
           }
         }
       }
@@ -51133,6 +51983,23 @@
         }
       }
     },
+    "No complete repetitions detected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完了した反復を検出できませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완료된 반복이 감지되지 않았어요."
+          }
+        }
+      }
+    },
     "No completed weighted sets were found for this exercise." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -51725,6 +52592,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "층수 기록 없음"
+          }
+        }
+      }
+    },
+    "No form analyses saved" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存済みのフォーム分析がありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장한 자세 분석이 없어요."
           }
         }
       }
@@ -52340,6 +53224,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "예측 요소가 없습니다"
+          }
+        }
+      }
+    },
+    "No previous set" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以前のセットがありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 세트가 없어요."
           }
         }
       }
@@ -55733,6 +56634,23 @@
         }
       }
     },
+    "Open DUNE on Apple Watch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple WatchでDUNEを開く"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watch에서 DUNE 열기"
+          }
+        }
+      }
+    },
     "Open DUNE on Apple Watch → tap ⚙️ at top right → enable Posture Monitoring." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -55803,6 +56721,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기능 열기"
+          }
+        }
+      }
+    },
+    "Open Form Coach" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォームコーチを開く"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "폼 코치 열기"
           }
         }
       }
@@ -56621,6 +57556,23 @@
         }
       }
     },
+    "Open the workout menu on Apple Watch and request Form Coach." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watchでワークアウトメニューを開き、フォームコーチをリクエストしてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watch에서 운동 메뉴를 열고 폼 코치를 요청해 주세요."
+          }
+        }
+      }
+    },
     "Open the workout menu to browse your options." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -56852,6 +57804,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기록을 여는 중..."
+          }
+        }
+      }
+    },
+    "Opening video" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "動画を開いています"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "영상을 여는 중이에요"
           }
         }
       }
@@ -58274,6 +59243,23 @@
         }
       }
     },
+    "Peak speed decrease" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最高速度の低下率"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최고 속도 감소율"
+          }
+        }
+      }
+    },
     "Peak VO₂ max (for reference only)" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -59362,6 +60348,23 @@
         }
       }
     },
+    "Playback speed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再生速度"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "재생 속도"
+          }
+        }
+      }
+    },
     "Playground in the Wind" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -59662,6 +60665,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "긍정적"
+          }
+        }
+      }
+    },
+    "Possible exercise variation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "検出した種目のバリエーション"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "감지된 운동 변형"
           }
         }
       }
@@ -60664,6 +61684,23 @@
         }
       }
     },
+    "Previous frame" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前のフレーム"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 프레임"
+          }
+        }
+      }
+    },
     "Previous measurement" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -60746,6 +61783,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이전 기간"
+          }
+        }
+      }
+    },
+    "Previous set" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以前のセット"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 세트"
+          }
+        }
+      }
+    },
+    "Previous Set" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前回のセットとの比較"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 세트 비교"
           }
         }
       }
@@ -61497,6 +62568,23 @@
         }
       }
     },
+    "Push Press" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プッシュプレス"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "푸시 프레스"
+          }
+        }
+      }
+    },
     "Push weight with legs while seated. Lower body focus" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -61736,6 +62824,23 @@
         }
       }
     },
+    "Raising time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上昇時間"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "올리기 시간"
+          }
+        }
+      }
+    },
     "Range forming" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -61749,6 +62854,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "개인 범위를 계산 중이에요"
+          }
+        }
+      }
+    },
+    "Range of motion" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可動域"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가동 범위"
           }
         }
       }
@@ -63318,6 +64440,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기록을 찾을 수 없음"
+          }
+        }
+      }
+    },
+    "Record Set" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セットを録画"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "세트 녹화"
           }
         }
       }
@@ -65496,6 +66635,23 @@
         }
       }
     },
+    "Rep %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld回目"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld회차"
+          }
+        }
+      }
+    },
     "Rep Max" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -65538,6 +66694,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld회 반복, 평균 %lld분"
+          }
+        }
+      }
+    },
+    "Repetition Replay" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "反復の再生"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "반복 재생"
           }
         }
       }
@@ -65670,6 +66843,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "검사 당시 정보"
+          }
+        }
+      }
+    },
+    "Reports" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "レポート"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "리포트"
           }
         }
       }
@@ -67152,6 +68342,23 @@
         }
       }
     },
+    "Review this movement" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "動作を確認"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "동작 확인 필요"
+          }
+        }
+      }
+    },
     "Review unread insights and jump back into important updates any time." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -67188,6 +68395,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "근력은 중량 추세를, 유산소는 페이스/거리 추세를 확인하세요"
+          }
+        }
+      }
+    },
+    "Review your repetitions" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "反復ごとの動きを確認しましょう。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "반복별 동작을 확인해요."
           }
         }
       }
@@ -68502,6 +69726,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "다음에 이 운동을 할 때 보고 싶은 내용을 저장해요."
+          }
+        }
+      }
+    },
+    "Save an analysis of this exercise to compare future sets." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この種目の分析を保存すると、今後のセットと比較できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 운동의 분석을 저장하면 다음 세트와 비교할 수 있어요."
+          }
+        }
+      }
+    },
+    "Save Analysis" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分析を保存"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "분석 저장"
           }
         }
       }
@@ -71347,6 +72605,23 @@
         }
       }
     },
+    "Select the weight plate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プレートの範囲を選択"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원판 영역 선택"
+          }
+        }
+      }
+    },
     "Select Time" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -71835,6 +73110,23 @@
         }
       }
     },
+    "Set" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セット"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "세트"
+          }
+        }
+      }
+    },
     "SET" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -71962,6 +73254,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "오늘은 높은 목표를 세워보세요. PR에 도전하거나 새로운 운동을 시도하기 완벽한 시기입니다."
+          }
+        }
+      }
+    },
+    "Set Analysis" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セット分析"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "세트 분석"
           }
         }
       }
@@ -73882,6 +75191,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "골격근량"
+          }
+        }
+      }
+    },
+    "Skeleton overlay" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "骨格オーバーレイ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "관절선 표시"
           }
         }
       }
@@ -76825,6 +78151,40 @@
         }
       }
     },
+    "Speed is an estimate in the video plane." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "速度は動画の平面上の推定値です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "속도는 영상 평면에서 추정한 값이에요."
+          }
+        }
+      }
+    },
+    "Speed is unavailable without a tracked and calibrated barbell." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バーベルの追跡と校正が必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "바벨을 추적하고 보정해야 속도를 확인할 수 있어요."
+          }
+        }
+      }
+    },
     "Spirit of the Sand Ring" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -78690,6 +80050,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "듣기 중지"
+          }
+        }
+      }
+    },
+    "Stop Recording" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "録画を終了"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "녹화 종료"
           }
         }
       }
@@ -82082,6 +83459,23 @@
         }
       }
     },
+    "The video may lack a full movement or visible joints." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "動作全体と関節がよく見える動画で分析してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "동작 전체가 담기거나 관절이 잘 보이는 영상으로 분석해 주세요."
+          }
+        }
+      }
+    },
     "The WASO Score (0–100) reflects how uninterrupted your sleep was. Less time awake means a higher score. This score contributes %@ to your overall Sleep Score." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -84938,6 +86332,23 @@
         }
       }
     },
+    "Top Position" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最上点"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최고 지점"
+          }
+        }
+      }
+    },
     "Top shape — HRV above baseline" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -85682,6 +87093,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동을 기록하고 Apple Watch를 착용하여 트레이닝 준비도 점수를 확인하세요."
+          }
+        }
+      }
+    },
+    "Tracked barbell path" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "追跡されたバーベルの軌道"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추적된 바벨 경로"
           }
         }
       }
@@ -87160,6 +88588,23 @@
         }
       }
     },
+    "Unknown exercise" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "種目未確認"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 미확인"
+          }
+        }
+      }
+    },
     "Unlock badges by hitting milestones: PR counts, volume targets, workout streaks, and more." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -88055,6 +89500,23 @@
         }
       }
     },
+    "Use this exercise" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この種目を選択"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 운동 선택"
+          }
+        }
+      }
+    },
     "Use without iCloud" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -88488,6 +89950,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "진동 · %@"
+          }
+        }
+      }
+    },
+    "Video position" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "動画の位置"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "영상 위치"
+          }
+        }
+      }
+    },
+    "Video was not retained" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "動画は保存されていません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "영상을 보관하지 않았어요."
+          }
+        }
+      }
+    },
+    "Video-based estimates" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "動画に基づく推定値"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "영상 기반 추정값"
           }
         }
       }
@@ -89229,6 +90742,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "내장지방 레벨"
+          }
+        }
+      }
+    },
+    "Visible observations: %lld%%" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定可能な観測値 %lld%%"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "측정 가능한 관측값 %lld%%"
           }
         }
       }
@@ -92841,6 +94371,23 @@
         }
       }
     },
+    "Within target range" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目標範囲内"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "목표 범위 이내"
+          }
+        }
+      }
+    },
     "Work interval" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -94980,6 +96527,23 @@
         }
       }
     },
+    "You can keep the analysis without storing the video." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "動画を保存せずに分析結果のみを保存できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "영상을 보관하지 않고 분석 결과만 저장할 수 있어요."
+          }
+        }
+      }
+    },
     "You can keep your Quick Start favorites on this device." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -96091,6 +97655,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "평소 취침 알림과 Apple Watch 알림은 설정에서 관리할 수 있어요."
+          }
+        }
+      }
+    },
+    "Your Watch requested Form Coach. Start it on this iPhone when you're ready." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watchがフォームコーチをリクエストしました。準備ができたらこのiPhoneで開始してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watch에서 폼 코치를 요청했어요. 준비되면 iPhone에서 시작해 주세요."
           }
         }
       }

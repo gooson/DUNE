@@ -157,6 +157,22 @@ struct WatchWorkoutMenuView: View {
             }
 
             Section("Workout") {
+                Button {
+                    connectivity.requestFormCoachOnPhone()
+                } label: {
+                    Label("Request Form Coach", systemImage: "figure.strengthtraining.traditional")
+                }
+                .disabled(!connectivity.isReachable || connectivity.formCoachRequestStatus == .sending)
+                .accessibilityIdentifier("watch-request-form-coach")
+                if !connectivity.isReachable {
+                    Text("iPhone is not connected").font(.caption).foregroundStyle(.secondary)
+                } else {
+                    switch connectivity.formCoachRequestStatus {
+                    case .received: Text("Request sent").font(.caption).foregroundStyle(.secondary)
+                    case .failed: Text("Request failed").font(.caption).foregroundStyle(.secondary)
+                    case .idle, .sending: EmptyView()
+                    }
+                }
                 NavigationLink {
                     gymKitGuide
                 } label: {

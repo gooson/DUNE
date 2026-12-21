@@ -57,6 +57,7 @@ enum TestDataSeeder {
     @MainActor
     static func seed(into context: ModelContext, scenario: UITestSeedScenario = .defaultSeeded) {
         resetUserDefaults()
+        FormCoachUITestFixture.seedIfRequested()
         if ProcessInfo.processInfo.arguments.contains("--ui-cardio-detail-reset") {
             for sport in [CardioDetailSport.running, .cycling, .stairs] {
                 UserDefaults.standard.removeObject(forKey: sport.preferenceKey)

@@ -35,6 +35,7 @@ struct ExerciseFormVideoAnalyzer {
             var turn: Int?
             var lastValid: Int?
             for index in frames.indices {
+                if Task.isCancelled { break }
                 guard let angle = angles[index] else { continue }
                 if let lastValid, frames[index].time - frames[lastValid].time > 0.6 {
                     start = nil

@@ -4641,6 +4641,23 @@
         }
       }
     },
+    "iPhone is not connected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneに接続されていません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone이 연결되지 않았어요."
+          }
+        }
+      }
+    },
     "iPhone not connected" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6962,6 +6979,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "회"
+          }
+        }
+      }
+    },
+    "Request failed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リクエストできませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "요청하지 못했어요."
+          }
+        }
+      }
+    },
+    "Request Form Coach" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォームコーチをリクエスト"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "폼 코치 요청"
+          }
+        }
+      }
+    },
+    "Request sent" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リクエストを送信しました。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "요청을 보냈어요."
           }
         }
       }

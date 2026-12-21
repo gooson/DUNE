@@ -96,6 +96,32 @@ final class WatchConnectivityManager: NSObject {
         WCSession.isSupported() ? WCSession.default.isReachable : false
     }
 
+    private(set) var formCoachRequestStatus: FormCoachRequestStatus = .idle
+
+    enum FormCoachRequestStatus {
+        case idle, sending, received, failed
+    }
+
+    func requestFormCoachOnPhone() {
+        guard WCSession.isSupported(), WCSession.default.activationState == .activated, isReachable else {
+            formCoachRequestStatus = .failed
+            return
+        }
+        formCoachRequestStatus = .sending
+        WCSession.default.sendMessage(
+            ["requestFormCoach": true],
+            replyHandler: { @Sendable reply in
+                let received = reply["formCoachRequestReceived"] as? Bool == true
+                Task { @MainActor in
+                    self.formCoachRequestStatus = received ? .received : .failed
+                }
+            },
+            errorHandler: { @Sendable _ in
+                Task { @MainActor in self.formCoachRequestStatus = .failed }
+            }
+        )
+    }
+
     func requestRunningVoice(
         _ cue: WatchRunningVoiceCue, completion: @escaping @MainActor @Sendable (Bool) -> Void
     ) -> Bool {

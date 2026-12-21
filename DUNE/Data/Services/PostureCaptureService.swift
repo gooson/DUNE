@@ -243,13 +243,23 @@ final class PostureCaptureService: NSObject, PostureCapturing, @unchecked Sendab
     // MARK: - Camera Session
 
     let captureSession = AVCaptureSession()
+    /// Configured before camera setup by the realtime form-coach consumer.
+    var enablesSetRecording = false
     private let photoOutput = AVCapturePhotoOutput()
     private let videoDataOutput = AVCaptureVideoDataOutput()
     private let movieOutput = AVCaptureMovieFileOutput()
     private var recordingStart: CheckedContinuation<Void, any Error>?
     private var recordingFinish: CheckedContinuation<URL, any Error>?
     private var recordingURL: URL?
+    private var completedRecordingURL: URL?
+    private var completedRecordingError: (any Error)?
+    private var recordingCancelWaiters: [CheckedContinuation<Void, Never>] = []
     private var discardRecording = false
+    /// Called on the capture session queue after automatic completion, including failure.
+    /// Call finishSetRecording() to receive the URL or stored error.
+    var onSetRecordingAutoFinished: (@Sendable () -> Void)?
+    static let maxSetRecordingDuration: TimeInterval = 295
+    static let maxSetRecordingBytes: Int64 = 500 * 1024 * 1024
     private let videoDataQueue = DispatchQueue(label: "com.dune.posture.videoData", qos: .userInitiated)
     private let sessionQueue = DispatchQueue(label: "com.dune.posture.session", qos: .userInitiated)
     private let continuationLock = NSLock()
@@ -352,14 +362,13 @@ final class PostureCaptureService: NSObject, PostureCapturing, @unchecked Sendab
         captureSession.addInput(input)
         captureSession.sessionPreset = liveConfiguration.preset.resolvedPreset(for: captureSession)
 
-        guard captureSession.canAddOutput(photoOutput) else {
-            captureSession.commitConfiguration()
-            throw PostureCaptureError.cameraUnavailable
-        }
-        captureSession.addOutput(photoOutput)
-        photoOutput.maxPhotoQualityPrioritization = .quality
-        if captureSession.canAddOutput(movieOutput) {
-            captureSession.addOutput(movieOutput)
+        if !enablesSetRecording {
+            guard captureSession.canAddOutput(photoOutput) else {
+                captureSession.commitConfiguration()
+                throw PostureCaptureError.cameraUnavailable
+            }
+            captureSession.addOutput(photoOutput)
+            photoOutput.maxPhotoQualityPrioritization = .quality
         }
 
         // Add video data output for real-time pose guidance
@@ -375,6 +384,9 @@ final class PostureCaptureService: NSObject, PostureCapturing, @unchecked Sendab
                 connection.automaticallyAdjustsVideoMirroring = false
                 connection.isVideoMirrored = false
             }
+        }
+        if enablesSetRecording, captureSession.canAddOutput(movieOutput) {
+            captureSession.addOutput(movieOutput)
         }
 
         captureSession.commitConfiguration()
@@ -435,6 +447,8 @@ final class PostureCaptureService: NSObject, PostureCapturing, @unchecked Sendab
             sessionQueue.async { [self] in
                 guard captureSession.isRunning, !movieOutput.isRecording,
                       recordingStart == nil, recordingFinish == nil,
+                      recordingURL == nil, completedRecordingURL == nil,
+                      completedRecordingError == nil,
                       movieOutput.connection(with: .video) != nil else {
                     continuation.resume(throwing: PostureCaptureError.captureSessionNotRunning)
                     return
@@ -446,6 +460,16 @@ final class PostureCaptureService: NSObject, PostureCapturing, @unchecked Sendab
                 recordingURL = url
                 discardRecording = false
                 recordingStart = continuation
+                movieOutput.maxRecordedDuration = CMTime(seconds: Self.maxSetRecordingDuration, preferredTimescale: 600)
+                movieOutput.maxRecordedFileSize = Self.maxSetRecordingBytes
+                if let connection = movieOutput.connection(with: .video) {
+                    let angle = rotationCoordinator?.videoRotationAngleForHorizonLevelCapture ?? 0
+                    if connection.isVideoRotationAngleSupported(angle) { connection.videoRotationAngle = angle }
+                    if connection.isVideoMirroringSupported {
+                        connection.automaticallyAdjustsVideoMirroring = false
+                        connection.isVideoMirrored = false
+                    }
+                }
                 movieOutput.startRecording(to: url, recordingDelegate: self)
             }
         }
@@ -454,12 +478,22 @@ final class PostureCaptureService: NSObject, PostureCapturing, @unchecked Sendab
     func finishSetRecording() async throws -> URL {
         try await withCheckedThrowingContinuation { continuation in
             sessionQueue.async { [self] in
-                guard movieOutput.isRecording, recordingFinish == nil, recordingStart == nil else {
+                if let completedRecordingURL {
+                    self.completedRecordingURL = nil
+                    continuation.resume(returning: completedRecordingURL)
+                    return
+                }
+                if let completedRecordingError {
+                    self.completedRecordingError = nil
+                    continuation.resume(throwing: completedRecordingError)
+                    return
+                }
+                guard recordingURL != nil, recordingFinish == nil, recordingStart == nil else {
                     continuation.resume(throwing: PostureCaptureError.captureSessionNotRunning)
                     return
                 }
                 recordingFinish = continuation
-                movieOutput.stopRecording()
+                if movieOutput.isRecording { movieOutput.stopRecording() }
             }
         }
     }
@@ -472,12 +506,17 @@ final class PostureCaptureService: NSObject, PostureCapturing, @unchecked Sendab
                 recordingStart = nil
                 recordingFinish?.resume(throwing: CancellationError())
                 recordingFinish = nil
-                if movieOutput.isRecording { movieOutput.stopRecording() }
-                else if let url = recordingURL {
-                    try? FileManager.default.removeItem(at: url)
-                    recordingURL = nil
+                if let completedRecordingURL { try? FileManager.default.removeItem(at: completedRecordingURL) }
+                completedRecordingURL = nil
+                completedRecordingError = nil
+                if recordingURL != nil {
+                    recordingCancelWaiters.append(continuation)
+                    if movieOutput.isRecording { movieOutput.stopRecording() }
+                    // If start or stop is already in flight, didFinish drains waiters.
+                } else {
+                    discardRecording = false
+                    continuation.resume()
                 }
-                continuation.resume()
             }
         }
     }
@@ -1197,19 +1236,32 @@ extension PostureCaptureService: AVCaptureFileOutputRecordingDelegate {
                     from connections: [AVCaptureConnection],
                     error: (any Error)?) {
         sessionQueue.async { [self] in
-            let failure = error ?? (discardRecording ? PostureCaptureError.photoCaptureFailed : nil)
+            let hadFinishWaiter = recordingFinish != nil
+            let successfulFile = ((error as NSError?)?.userInfo[AVErrorRecordingSuccessfullyFinishedKey] as? Bool) == true
+            let failure = discardRecording ? CancellationError() : (successfulFile ? nil : error)
             if let failure {
                 recordingStart?.resume(throwing: failure)
                 recordingFinish?.resume(throwing: failure)
+                if !hadFinishWaiter && !discardRecording {
+                    completedRecordingError = failure
+                    onSetRecordingAutoFinished?()
+                }
                 try? FileManager.default.removeItem(at: outputFileURL)
             } else {
                 recordingStart?.resume()
                 recordingFinish?.resume(returning: outputFileURL)
+                if !hadFinishWaiter {
+                    completedRecordingURL = outputFileURL
+                    onSetRecordingAutoFinished?()
+                }
             }
             recordingStart = nil
             recordingFinish = nil
             recordingURL = nil
             discardRecording = false
+            let waiters = recordingCancelWaiters
+            recordingCancelWaiters.removeAll()
+            for waiter in waiters { waiter.resume() }
         }
     }
 }
