@@ -297,6 +297,31 @@ class ContextTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 1)
                 self.assertEqual(result.stdout, "")
 
+    def test_handoff_bounds_metadata_without_truncating_exact_references(self):
+        directory, _ = self.snapshot()
+        base_args = ("handoff", str(directory))
+        phase = "p" * context_helper.MAX_HANDOFF_PHASE_BYTES
+        task = "t" * context_helper.MAX_HANDOFF_NEXT_TASK_BYTES
+        evidence = "e" * context_helper.MAX_HANDOFF_EVIDENCE_ID_BYTES
+        ids = [evidence] * context_helper.MAX_HANDOFF_EVIDENCE_IDS
+        evidence_args = [argument for ident in ids for argument in ("--evidence", ident)]
+        result = self.run_helper(*base_args, "--phase", phase, "--next-task", task, *evidence_args)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["evidence_ids"], ids)
+
+        for oversized_phase, oversized_task, oversized_evidence in (
+            (phase + "p", task, []), (phase, task + "t", []),
+            ("한" * (context_helper.MAX_HANDOFF_PHASE_BYTES // 3 + 1), task, []),
+            (phase, task, ["--evidence", evidence + "e"]),
+            (phase, task, evidence_args + ["--evidence", "extra-id"]),
+        ):
+            with self.subTest(phase=oversized_phase[:20], task_bytes=len(oversized_task),
+                              evidence_count=len(oversized_evidence) // 2):
+                result = self.run_helper(*base_args, "--phase", oversized_phase,
+                                         "--next-task", oversized_task, *oversized_evidence)
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual(result.stdout, "")
+
     def test_log_excerpt_preserves_line_numbers_and_source_byte_budget(self):
         log = self.root / "test.log"
         original = b"before\n" + b"one\n" + b"two\n" + b"after\n"
@@ -324,23 +349,65 @@ class ContextTests(unittest.TestCase):
 
     def test_log_excerpt_caps_long_lines_and_handles_unterminated_final_line(self):
         log = self.root / "test.log"
-        log.write_bytes(b"x" * 100000 + b"\n" + "마지막".encode("utf-8"))
-        result = self.run_helper("log-excerpt", str(log), "--start-line", "1",
-                                 "--end-line", "2", "--max-bytes", "50")
+        log.write_bytes(b"x" * (2 * 1024 * 1024) + b"\n" +
+                        b"y" * (2 * 1024 * 1024) + b"\n" + "마지막".encode("utf-8"))
+        result = self.run_helper("log-excerpt", str(log), "--start-line", "2",
+                                 "--end-line", "3", "--max-bytes", "50")
         self.assertEqual(result.returncode, 0, result.stderr)
         value = json.loads(result.stdout)
         self.assertTrue(value["truncated"])
-        self.assertEqual(value["last_included_line"], 1)
-        self.assertEqual(value["excerpt"], "x" * 50)
+        self.assertEqual(value["last_included_line"], 2)
+        self.assertEqual(value["excerpt"], "y" * 50)
         self.assertEqual(value["source_bytes"], 50)
 
-        result = self.run_helper("log-excerpt", str(log), "--start-line", "2",
-                                 "--end-line", "2", "--max-bytes", "9")
+        result = self.run_helper("log-excerpt", str(log), "--start-line", "3",
+                                 "--end-line", "3", "--max-bytes", "9")
         self.assertEqual(result.returncode, 0, result.stderr)
         value = json.loads(result.stdout)
         self.assertFalse(value["truncated"])
         self.assertEqual(value["excerpt"], "마지막")
         self.assertEqual(value["source_bytes"], 9)
+
+    def test_log_excerpt_newline_and_eof_at_read_chunk_boundary(self):
+        log = self.root / "test.log"
+        size = context_helper.MAX_LOG_EXCERPT_BYTES
+        log.write_bytes(b"x" * (size - 1) + b"\n" + b"y" * size + b"\n" + b"z" * size)
+        for line, expected, truncated in ((1, "x" * (size - 1) + "\n", False),
+                                          (2, "y" * size, True), (3, "z" * size, False)):
+            with self.subTest(line=line):
+                result = self.run_helper("log-excerpt", str(log), "--start-line", str(line),
+                                         "--end-line", str(line), "--max-bytes", str(size))
+                self.assertEqual(result.returncode, 0, result.stderr)
+                value = json.loads(result.stdout)
+                self.assertEqual(value["excerpt"], expected)
+                self.assertEqual(value["last_included_line"], line)
+                self.assertEqual(value["source_bytes"], size)
+                self.assertEqual(value["truncated"], truncated)
+
+        result = self.run_helper("log-excerpt", str(log), "--start-line", "3",
+                                 "--end-line", "4", "--max-bytes", "10")
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout, "")
+        log.write_bytes(b"")
+        result = self.run_helper("log-excerpt", str(log), "--start-line", "1",
+                                 "--end-line", "1", "--max-bytes", "10")
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout, "")
+
+    def test_log_excerpt_uses_bounded_reads_even_while_skipping_a_line(self):
+        log = self.root / "test.log"
+        size = context_helper.MAX_LOG_EXCERPT_BYTES
+        log.write_bytes(b"x" * (size * 3) + b"\n" + b"y" * (size * 3) + b"\n")
+        with log.open("rb") as source, mock.patch.object(Path, "open") as open_log:
+            reader = open_log.return_value.__enter__.return_value
+            reader.readline.side_effect = source.readline
+            with mock.patch.object(context_helper, "emit") as emit:
+                context_helper.log_excerpt(log, 2, 2, 10)
+
+            self.assertGreater(reader.readline.call_count, 2)
+            for call in reader.readline.call_args_list:
+                self.assertEqual(call.args, (size,))
+            self.assertEqual(emit.call_args.args[0]["excerpt"], "y" * 10)
 
     def test_log_excerpt_rejects_invalid_range_or_byte_limit(self):
         log = self.root / "test.log"

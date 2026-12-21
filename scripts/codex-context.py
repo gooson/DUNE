@@ -19,6 +19,10 @@ spec.loader.exec_module(checks)
 
 DIFF_OPTIONS = ("--no-ext-diff", "--no-textconv", "--no-renames")
 MAX_LOG_EXCERPT_BYTES = 16 * 1024
+MAX_HANDOFF_PHASE_BYTES = 128
+MAX_HANDOFF_NEXT_TASK_BYTES = 1024
+MAX_HANDOFF_EVIDENCE_IDS = 16
+MAX_HANDOFF_EVIDENCE_ID_BYTES = 128
 
 
 def emit(value):
@@ -124,6 +128,14 @@ def validate(root, directory):
 def handoff(root, directory, phase, next_task, evidence):
     if not all(value.strip() for value in (phase, next_task, *evidence)):
         raise ValueError("phase, next task and supplied evidence IDs must be nonempty")
+    if len(phase.encode("utf-8")) > MAX_HANDOFF_PHASE_BYTES:
+        raise ValueError(f"phase must be at most {MAX_HANDOFF_PHASE_BYTES} UTF-8 bytes")
+    if len(next_task.encode("utf-8")) > MAX_HANDOFF_NEXT_TASK_BYTES:
+        raise ValueError(f"next task must be at most {MAX_HANDOFF_NEXT_TASK_BYTES} UTF-8 bytes")
+    if (len(evidence) > MAX_HANDOFF_EVIDENCE_IDS or
+            any(len(value.encode("utf-8")) > MAX_HANDOFF_EVIDENCE_ID_BYTES for value in evidence)):
+        raise ValueError(f"provide at most {MAX_HANDOFF_EVIDENCE_IDS} evidence IDs, each at most "
+                         f"{MAX_HANDOFF_EVIDENCE_ID_BYTES} UTF-8 bytes")
     directory = directory.resolve()
     manifest, head = validate(root, directory)
     emit({"snapshot": str(directory), "snapshot_status": "current",
@@ -148,20 +160,25 @@ def log_excerpt(path, start_line, end_line, max_bytes):
     excerpt = bytearray()
     last_included_line = None
     truncated = False
+    line_number = 1
+    last_read_line = 0
     with path.open("rb") as source:
-        for line_number, line in enumerate(source, 1):
-            if line_number < start_line:
-                continue
-            remaining = max_bytes - len(excerpt)
-            if remaining:
-                excerpt.extend(line[:remaining])
-                last_included_line = line_number
-            if len(line) > remaining:
-                truncated = True
-            if line_number == end_line:
-                break
-        else:
-            raise ValueError("requested line range extends beyond end of log")
+        # A single log line can be large even when its selected excerpt is tiny.
+        while chunk := source.readline(MAX_LOG_EXCERPT_BYTES):
+            last_read_line = line_number
+            if line_number >= start_line:
+                remaining = max_bytes - len(excerpt)
+                if remaining:
+                    excerpt.extend(chunk[:remaining])
+                    last_included_line = line_number
+                if len(chunk) > remaining:
+                    truncated = True
+            if chunk.endswith(b"\n"):
+                if line_number == end_line:
+                    break
+                line_number += 1
+    if last_read_line < end_line:
+        raise ValueError("requested line range extends beyond end of log")
 
     emit({"log": str(path.resolve()), "start_line": start_line, "end_line": end_line,
           "last_included_line": last_included_line, "source_bytes": len(excerpt),
@@ -179,10 +196,12 @@ def main():
     check.add_argument("directory", type=Path)
     transfer = commands.add_parser("handoff", help="summarize a current snapshot and evidence IDs")
     transfer.add_argument("directory", type=Path)
-    transfer.add_argument("--phase", required=True)
-    transfer.add_argument("--next-task", required=True)
+    transfer.add_argument("--phase", required=True, help=f"short phase, up to {MAX_HANDOFF_PHASE_BYTES} UTF-8 bytes")
+    transfer.add_argument("--next-task", required=True,
+                          help=f"short next task, up to {MAX_HANDOFF_NEXT_TASK_BYTES} UTF-8 bytes")
     transfer.add_argument("--evidence", action="append", default=[], metavar="ID",
-                          help="exact pipeline check ID; repeat to reference multiple checks")
+                          help=f"exact pipeline check ID; up to {MAX_HANDOFF_EVIDENCE_IDS} IDs of "
+                               f"{MAX_HANDOFF_EVIDENCE_ID_BYTES} UTF-8 bytes each")
     excerpt = commands.add_parser("log-excerpt", help="read selected lines with a source-byte limit")
     excerpt.add_argument("path", type=Path)
     excerpt.add_argument("--start-line", type=int, required=True)
