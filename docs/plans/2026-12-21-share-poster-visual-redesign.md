@@ -3,7 +3,7 @@ topic: Share poster visual redesign
 tags: [share, swiftui, poster, privacy, testing]
 category: plan
 date: 2026-12-21
-status: approved
+status: implemented
 confidence: high
 related_solutions: [2026-12-18-unified-share-cards, 2026-12-15-hero-share-images, 2026-12-12-workout-share-editions]
 related_brainstorms: [2026-12-15-social-share-cards]
@@ -47,3 +47,8 @@ related_brainstorms: [2026-12-15-social-share-cards]
 - 유효한 0, 누락·부분 기록, 계산 중, 기록 사이의 공백과 과거 선택일을 사실대로 표현한다. 알 수 없는 기록 시각은 추정하지 않고 길이가 긴 목록은 전체 건수와 표시 범위를 알린다. 위치와 이름, 날짜와 시각은 독립 공개 제어를 유지한다.
 - 관련 단위 테스트 8개 suite에서 고정 자료, 1080×1350/1920 PNG, QR 공개와 경로 비공개를 확인한다. UI는 15종의 실제 공유 버튼과 관련 옵션만 표준 실행기로 실행한다. 새로운 기능 이외의 전체 회귀는 범위에 포함하지 않는다. 빌드와 단위·UI 검증은 작업당 한 실행, 전용 시뮬레이터와 2개 build job 기준을 적용한다.
 - 긴 번역, 안전 영역, 옵션 변경 후 이전 PNG 내보내기, 렌더 메모리, 건강 자료 누락 및 검증 환경 실패가 위험 요소다. 고정 출력 크기, 결과 요청 일치, 유효값 제한, 명시적 재시도와 실제 기기별 캡처로 확인한다. 요청된 UI 검증이 미실행 또는 실패한 상태에서는 머지하지 않는다.
+
+## Verification
+
+[실제 앱 공유 갤러리 31장](../design/phone-design-map/actual/share-redesign-2026-12-21/index.html)과 [해결 기록](../solutions/architecture/2026-12-21-share-poster-visual-redesign.md)을 등록했다. iPhone 15종, iPad와 Duo 대표 공유 경로 및 보완된 공개 옵션을 확인했다. 최초 iPhone UI 26개, 보완 7개, 최신 main 병합 후 영향 경로 8개가 통과했다. 시뮬레이터의 합성 기록을 배포 검증에 사용했다.
+최신 소스에서 관련 단위 테스트 8개 스위트 75개와 iPad QR 1개가 추가로 통과했다.
