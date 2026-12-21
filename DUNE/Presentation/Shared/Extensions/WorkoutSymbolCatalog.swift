@@ -17,8 +17,10 @@ enum WorkoutSymbolCatalog {
         if let id, let symbol = activitySymbols[id] {
             return symbol
         }
+        let equipmentSymbol = equipment.flatMap { equipmentSymbols[$0] }
+        let isGenericEquipment = equipment == "bodyweight" || equipment == "machine" || equipment == "other"
         if let activity,
-           equipment == nil || equipment == "bodyweight" || equipment == "machine" || equipment == "other",
+           equipmentSymbol == nil || isGenericEquipment,
            activity != .traditionalStrengthTraining,
            activity != .functionalStrengthTraining,
            activity != .other {

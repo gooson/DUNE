@@ -31,6 +31,7 @@ struct WorkoutSymbolCatalogTests {
     func fallbackForUnknownExercises() {
         #expect(WorkoutSymbolCatalog.exercise(id: "custom-123", equipment: "dumbbell") == .system("dumbbell"))
         #expect(WorkoutSymbolCatalog.exercise(id: "custom-row", equipment: "dumbbell", activity: .rowing) == .system("dumbbell"))
+        #expect(WorkoutSymbolCatalog.exercise(id: "legacy-cardio", equipment: "treadmill", activity: .running) == .system("figure.run"))
         #expect(WorkoutSymbolCatalog.exercise(id: nil, equipment: "machine", activity: .cycling) == .system("figure.outdoor.cycle"))
         #expect(WorkoutSymbolCatalog.exercise(id: nil, equipment: nil, activity: .swimBikeRun) == .custom("sport-triathlon"))
         #expect(WorkoutSymbolCatalog.exercise(id: "underwaterDiving", equipment: nil) == .custom("sport-diving"))
