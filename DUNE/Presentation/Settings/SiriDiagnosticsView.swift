@@ -36,20 +36,12 @@ private final class SiriDiagnosticsStore: ObservableObject {
     var hasOutstandingRequest: Bool { pendingID != nil }
     var watchUnavailable: Bool { target == .watch && !fixture && (!WCSession.isSupported() || !WCSession.default.isReachable) }
 
-    var fixture: Bool {
-        #if DEBUG && targetEnvironment(simulator)
-        return ProcessInfo.processInfo.arguments.contains("--uitesting-siri-diagnostics")
-        #else
-        return false
-        #endif
-    }
+    var fixture: Bool { SiriDiagnosticGate.usesSimulatorFixture }
 
     init() {
-        #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("--uitesting-siri-diagnostics") {
+        if SiriDiagnosticGate.usesSimulatorFixture {
             UserDefaults.standard.removeObject(forKey: Self.currentKey)
         }
-        #endif
         if let data = UserDefaults.standard.data(forKey: Self.storageKey),
            let saved = try? JSONDecoder().decode([SiriDiagnosticRecord].self, from: data) {
             history = Array(saved.prefix(20))
@@ -429,7 +421,7 @@ struct SiriDiagnosticsView: View {
                     }
                 }
             } else {
-                Section { Text("Diagnostics is available in verified TestFlight builds.") }
+                Section { Text("Diagnostics is available in Debug and verified TestFlight builds.") }
             }
         }
         .scrollContentBackground(.hidden)

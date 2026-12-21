@@ -10,24 +10,30 @@ struct SiriNotificationDiagnosticsTests {
         for sandbox in [true, false] {
             for matches in [true, false] {
                 #expect(SiriDiagnosticGate.allows(
-                    verifiedSandbox: sandbox, bundleMatches: matches, debugBuild: false,
-                    simulator: true, arguments: ["--uitesting-siri-diagnostics"]
+                    verifiedSandbox: sandbox, bundleMatches: matches, debugBuild: false
                 ) == (sandbox && matches))
             }
         }
     }
 
-    @Test("Debug only allows an explicitly requested simulator fixture")
+    @Test("Development builds allow diagnostics independently of the StoreKit transaction")
     func debugGate() {
-        #expect(!SiriDiagnosticGate.allows(verifiedSandbox: true, bundleMatches: true,
-                                         debugBuild: true, simulator: true, arguments: []))
-        #expect(!SiriDiagnosticGate.allows(verifiedSandbox: true, bundleMatches: true,
-                                         debugBuild: true, simulator: false,
-                                         arguments: ["--uitesting-siri-diagnostics"]))
-        #expect(SiriDiagnosticGate.allows(verifiedSandbox: false, bundleMatches: false,
-                                        debugBuild: true, simulator: true,
-                                        arguments: ["--uitesting-siri-diagnostics"]))
+        for sandbox in [true, false] {
+            for matches in [true, false] {
+                #expect(SiriDiagnosticGate.allows(
+                    verifiedSandbox: sandbox, bundleMatches: matches, debugBuild: true
+                ))
+            }
+        }
     }
+
+    #if DEBUG
+    @Test("An ordinary debug process can use diagnostics without enabling the fixture")
+    func debugAvailability() async {
+        #expect(await SiriDiagnosticGate.isAvailable())
+        #expect(!SiriDiagnosticGate.usesSimulatorFixture)
+    }
+    #endif
 
     @Test("Cleanup owns only valid diagnostic UUID identifiers")
     func identifiers() {

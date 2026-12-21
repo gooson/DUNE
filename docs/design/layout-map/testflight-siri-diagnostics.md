@@ -10,7 +10,7 @@ status: implemented
 
 ## 배치와 실행
 
-- S01의 앱 정보 아래에 `진단` 행을 둔다. TestFlight 설치 환경 확인을 통과하면 노출한다. 진단 화면에서도 같은 조건을 확인한다. 앱스토어 설치 환경과 확인할 수 없는 상태에서는 노출·실행 경로를 닫는다. Xcode 개발 빌드에서의 별도 검사 경로는 시뮬레이터 UI 검증에만 쓰인다.
+- S01의 앱 정보 아래에 `진단` 행을 둔다. Xcode Debug 빌드와 검증된 TestFlight 설치 환경에서 노출한다. 진단 화면과 알림 서비스도 같은 조건을 확인한다. Debug 빌드에는 DEBUG 표시를, TestFlight 설치본에는 TestFlight 표시를 사용한다. Release에서 설치 환경을 확인할 수 없거나 production이면 진입을 닫는다. 명시적인 개발 시뮬레이터 UI 테스트 인자만 합성 fixture를 사용한다.
 - StoreKit의 검증된 `AppTransaction.environment`가 Sandbox인 경우를 TestFlight 설치 판정의 근거로 조사한다. 개발 환경과 TestFlight의 샌드박스가 겹칠 수 있으므로 실제 TestFlight 설치본과 App Store 설치본에서 환경을 검증한다. `DEBUG` 플래그만으로 배포 설치 여부를 판단하지 않는다.
 - `Diagnostics`는 기존 상세 Form의 테마·여백·내비게이션을 따른다. iPad와 넓은 Duo 화면에서는 설정 허브의 상세 열에서 동일한 조작 순서를 유지한다. 사용자 환경의 큰 글씨에서 값과 버튼을 세로로 재배치한다.
 - iPhone/Apple Watch 중 하나를 선택해 해당 기기의 로컬 알림을 딱 한 번 예약한다. Watch 요청은 연결·수신 응답이 확인된 경우에만 예약 성공으로 표시한다. Watch의 알림 허용과 Siri 낭독 상태는 Watch에서 조회한 값이다. 연결이 끊겼거나 설정을 지원하지 않으면 실제 상태를 조회할 수 없다고 표시한다.
@@ -30,11 +30,11 @@ status: implemented
 | 전경 표시 정상/소리만/없음 | Watch 또는 iPhone 전경에서 사용자에게 실제 나타난 상태 |
 | Siri 읽어주기 끔, 알림 권한 거부, Watch 연결 끊김 | 상태 표시 및 예약 거절·대조 결과 |
 | 연속 예약·취소·정리 및 기존 앱 알림 | 지연된 낭독과 중복 여부, 테스트 외 알림의 보존 |
-| App Store 설치본과 TestFlight 설치본 | 진단 노출 및 실행 경로 |
+| Xcode Debug 빌드, App Store 설치본, TestFlight 설치본 | 진단 노출 및 실행 경로 |
 
 ## 자료 구분
 
-현재 HTML은 로컬에서 상호작용하는 배치 시안이다. 시스템 설정과 예약·낭독의 실제 시뮬레이션은 이루어지지 않는다. [실제 화면과 기기별 검증 상태](../phone-design-map/actual/testflight-siri-diagnostics-2026-12-19/index.html)에 S01 및 S12의 iPhone·iPad·Duo 접힘·펼침 실제 캡처 16장을 등록했다.
+현재 HTML은 로컬에서 상호작용하는 배치 시안이다. 시스템 설정과 예약·낭독의 실제 시뮬레이션은 이루어지지 않는다. [실제 화면과 기기별 검증 상태](../phone-design-map/actual/testflight-siri-diagnostics-2026-12-19/index.html)에 S01 및 S12의 iPhone·iPad·Duo 접힘·펼침 실제 캡처 16장과 일반 Debug iPhone의 진단 진입·알림 설정 캡처 2장을 등록했다.
 
 - [Apple 알림 표시 설정](https://support.apple.com/guide/iphone/change-notification-settings-iph7c3d96bab/ios)
 - [Apple 알림 읽어주기](https://support.apple.com/ko-kr/102536)
