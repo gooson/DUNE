@@ -88,3 +88,5 @@ Overall medium. 공개 API와 SDK 컴파일 확인까지 완료했고, TestFligh
 ## 개발 빌드 후속 변경
 
 사용자 요청에 따라 일반 Xcode Debug 빌드에서도 진단 진입 및 실제 알림 서비스를 허용한다. Release의 검증된 TestFlight 조건과 명시적인 Debug simulator fixture 인자는 독립적으로 유지한다. 일반 개발 실행에는 DEBUG 표시를 사용한다.
+
+후속 검증은 전체 기기 대상 Debug 빌드, Debug/Release 공유 코드의 iOS·watchOS SDK 컴파일, 단위 테스트 15건 및 iPhone 일반 Debug·TestFlight fixture UI 2건을 통과했다. 일반 Debug 실제 화면 2장을 디자인맵에 추가했다.

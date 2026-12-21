@@ -378,5 +378,50 @@
       "active_panel": "LCD-1",
       "sha256": "0ecbaac5c5b4736faceff7147a161310ff9fc0321fa6c50eb780dcf61cdc02d5"
     }
-  ]
+  ],
+  "development_captures": {
+    "source": "일반 Debug 실행, 합성 진단 fixture 미사용. 전용 iPhone 시뮬레이터의 실제 알림 설정을 조회함.",
+    "captures": [
+      {
+        "device": "iPhone 17",
+        "screen": "S01",
+        "title": "일반 Debug 설정에서 진단 진입",
+        "file": "iphone-development-s01-entry.png",
+        "dimensions": [
+          1206,
+          2622
+        ],
+        "device_id": "A9AC699F-D657-40B8-9021-7F229A9A1AAD",
+        "os": "iOS 27.3",
+        "locale": "en_US",
+        "source_app_commit": "77e11488d72c2629811517be96fad404f9437e67",
+        "configuration": "Design Capture",
+        "test": "SiriDiagnosticsUITests/testOrdinaryDebugLaunchShowsDiagnostics()",
+        "xcresult": "Test-DUNEUITests-2026.12.21_13-57-57-+0900.xcresult",
+        "attachment": "S01 development diagnostics entry_0_C4D50787-C12E-4796-A538-12032385C5E6.png",
+        "attachment_id": "DB4DA2DB-B526-4957-8B9B-9C0D5D65CFAB.png",
+        "sha256": "06bd2cb715435b24d84a507d7bc429d727e40c4a322f342ef042d30aeff81e1b"
+      },
+      {
+        "device": "iPhone 17",
+        "screen": "S12",
+        "title": "실제 플랫폼 알림 권한 조회",
+        "file": "iphone-development-s12-top.png",
+        "dimensions": [
+          1206,
+          2622
+        ],
+        "device_id": "A9AC699F-D657-40B8-9021-7F229A9A1AAD",
+        "os": "iOS 27.3",
+        "locale": "en_US",
+        "source_app_commit": "77e11488d72c2629811517be96fad404f9437e67",
+        "configuration": "Design Capture",
+        "test": "SiriDiagnosticsUITests/testOrdinaryDebugLaunchShowsDiagnostics()",
+        "xcresult": "Test-DUNEUITests-2026.12.21_13-57-57-+0900.xcresult",
+        "attachment": "screen-0-1206x2622-before teardown -[SiriDiagnosticsUITests testOrdinaryDebugLaunchShowsDiagnostics]_0_6B11B400-1872-472C-8424-AB211EC58DBC.png",
+        "attachment_id": "DFC7DB70-A8DE-4199-8F40-2321F7E26F4C.png",
+        "sha256": "0f62bb62d3e64823d5d75c8f961061e996ef422bda07d555c5087424e8729d46"
+      }
+    ]
+  }
 }

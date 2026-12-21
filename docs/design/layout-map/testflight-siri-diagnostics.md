@@ -34,7 +34,7 @@ status: implemented
 
 ## 자료 구분
 
-현재 HTML은 로컬에서 상호작용하는 배치 시안이다. 시스템 설정과 예약·낭독의 실제 시뮬레이션은 이루어지지 않는다. [실제 화면과 기기별 검증 상태](../phone-design-map/actual/testflight-siri-diagnostics-2026-12-19/index.html)에 S01 및 S12의 iPhone·iPad·Duo 접힘·펼침 실제 캡처 16장을 등록했다.
+현재 HTML은 로컬에서 상호작용하는 배치 시안이다. 시스템 설정과 예약·낭독의 실제 시뮬레이션은 이루어지지 않는다. [실제 화면과 기기별 검증 상태](../phone-design-map/actual/testflight-siri-diagnostics-2026-12-19/index.html)에 S01 및 S12의 iPhone·iPad·Duo 접힘·펼침 실제 캡처 16장과 일반 Debug iPhone의 진단 진입·알림 설정 캡처 2장을 등록했다.
 
 - [Apple 알림 표시 설정](https://support.apple.com/guide/iphone/change-notification-settings-iph7c3d96bab/ios)
 - [Apple 알림 읽어주기](https://support.apple.com/ko-kr/102536)
