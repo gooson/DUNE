@@ -1072,6 +1072,28 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         addScreenshotAttachment(named: "watch-design-map-X06")
     }
 
+    func testCaptureCanonicalSquatSymbolDesignMap() throws {
+        launchApp(with: LaunchConfiguration(
+            scenario: .defaultSeeded,
+            additionalArguments: ["--ui-watch-symbol-catalog", "--ui-watch-recent-card"]
+        ))
+        captureDesignState("H02", visible: "watch-home-card-recent-barbell-squat")
+
+        openAllExercises()
+        let squatID = "watch-quickstart-exercise-barbell-squat"
+        guard let squat = findQuickStartExercise(identifier: squatID) else {
+            XCTFail("Canonical squat must be reachable")
+            return
+        }
+        captureDesignState("D01", visible: squatID)
+        squat.tap()
+        captureDesignState("P01", visible: WatchAXID.workoutPreviewScreen)
+        XCTAssertTrue(tapElement(WatchAXID.workoutPreviewStartButton))
+        captureDesignState("S04", visible: WatchAXID.setInputScreen)
+        dismissSetInputSheetIfNeeded()
+        captureDesignState("S01", visible: WatchAXID.sessionMetricsScreen)
+    }
+
     func testCaptureStrengthDesignMap() throws {
         relaunchApp(withAdditionalArguments: ["--ui-watch-home-empty"])
         openAllExercises()

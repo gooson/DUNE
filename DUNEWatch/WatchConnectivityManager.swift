@@ -366,10 +366,14 @@ final class WatchConnectivityManager: NSObject {
             workoutTemplates = []
             activeWorkout = nil
         case .defaultSeeded, .responsiveLayout:
+            // Opt-in canonical ID for exercising the production workout symbol mapping.
+            let canonicalSymbols = arguments.contains("--ui-watch-symbol-catalog")
+            let squatID = canonicalSymbols ? "barbell-squat" : "ui-test-squat"
+            let squatName = canonicalSymbols ? "Barbell Squat" : "UI Test Squat"
             var exercises = [
                 WatchExerciseInfo(
-                    id: "ui-test-squat",
-                    name: "UI Test Squat",
+                    id: squatID,
+                    name: squatName,
                     inputType: "setsRepsWeight",
                     defaultSets: 3,
                     defaultReps: 8,
@@ -455,7 +459,7 @@ final class WatchConnectivityManager: NSObject {
                     id: UUID(uuidString: "00000000-0000-4000-8000-000000000001")!,
                     name: "Strength Duo",
                     entries: [
-                        TemplateEntry(exerciseDefinitionID: "ui-test-squat", exerciseName: "UI Test Squat",
+                        TemplateEntry(exerciseDefinitionID: squatID, exerciseName: squatName,
                                       defaultSets: 3, defaultReps: 8, defaultWeightKg: 40,
                                       inputTypeRaw: "setsRepsWeight"),
                         TemplateEntry(exerciseDefinitionID: "crunch", exerciseName: "Crunch",
