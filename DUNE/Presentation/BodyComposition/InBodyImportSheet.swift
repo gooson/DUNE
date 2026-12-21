@@ -13,6 +13,7 @@ struct InBodyImportSheet: View {
     @Environment(\.appTheme) private var theme
     @Environment(\.colorScheme) private var colorScheme
     @Query private var records: [InBodyMeasurementRecord]
+    @Query private var bodyRecords: [BodyCompositionRecord]
     @State private var photo: PhotosPickerItem?
     @State private var source: InBodyImportSource = .manual
     @State private var reports: [InBodyMeasurement] = []
@@ -214,8 +215,15 @@ struct InBodyImportSheet: View {
                     Text("Confirm the measurement date from your report.").foregroundStyle(DS.Color.caution)
                     Button("Confirm Date") { dateConfirmed = true }
                 }
-                if records.contains(where: { Calendar.current.isDate($0.date, equalTo: date, toGranularity: .minute) }) {
-                    Text("A record already exists at this time. Check the measurement date.").foregroundStyle(DS.Color.caution)
+                switch reviewStatus {
+                case .supplement:
+                    Text("Missing grades will be added to your existing record. Saved values and grades stay unchanged.")
+                        .accessibilityIdentifier("inbody-import-supplement")
+                case .alreadySaved:
+                    Text("These records are already saved.").foregroundStyle(.secondary)
+                case .conflict:
+                    Text("A record already exists at this time. Check the measurement date and values.").foregroundStyle(DS.Color.caution)
+                case .newRecord: EmptyView()
                 }
             }
             if !draft.uncertainMetrics.isEmpty {
@@ -366,23 +374,41 @@ struct InBodyImportSheet: View {
             }
         }
     }
+    private var reviewStatus: InBodyImportStore.ReviewStatus {
+        var reviewed = draft
+        reviewed.date = date
+        reviewed.values = fieldText.compactMapValues(parseNumber)
+        return InBodyImportStore.reviewStatus(for: reviewed, records: records, bodies: bodyRecords)
+    }
+
+    private var hasNewRecords: Bool { reviewStatus == .newRecord || !selectedHistory.isEmpty }
+
     private var destinationContent: some View {
         Group {
             Section("DUNE") {
-                LabeledContent("Records to Save", value: (1 + selectedHistory.count).formatted())
-                    .accessibilityIdentifier("inbody-save-count")
-                Text("All reviewed values are saved in DUNE.")
-            }
-            Section("Health App") {
-                Toggle("Save supported values to Health App", isOn: $syncToHealth)
-                Text("Only values with write permission are saved to Health App.")
-                ForEach(core.filter { metric in
-                    metric != .skeletalMuscleMass && (draft.values[metric] != nil || selectedHistory.contains { reports[$0].values[metric] != nil })
-                }, id: \.self) { metric in
-                    Text(metric.label)
+                if hasNewRecords {
+                    LabeledContent("Records to Save", value: ((reviewStatus == .newRecord ? 1 : 0) + selectedHistory.count).formatted())
+                        .accessibilityIdentifier("inbody-save-count")
+                }
+                if reviewStatus == .supplement {
+                    Text("Missing grades will be added to your existing record. Saved values and grades stay unchanged.")
+                    Text("Adding grades does not change Health App data or sync status.")
+                } else {
+                    Text("All reviewed values are saved in DUNE.")
                 }
             }
-            Section("DUNE Only") { Text(InBodyMetric.skeletalMuscleMass.label) }
+            if hasNewRecords {
+                Section("Health App") {
+                    Toggle("Save supported values to Health App", isOn: $syncToHealth)
+                    Text("Only values with write permission are saved to Health App.")
+                    ForEach(core.filter { metric in
+                        metric != .skeletalMuscleMass && ((reviewStatus == .newRecord && draft.values[metric] != nil) || selectedHistory.contains { reports[$0].values[metric] != nil })
+                    }, id: \.self) { metric in
+                        Text(metric.label)
+                    }
+                }
+                Section("DUNE Only") { Text(InBodyMetric.skeletalMuscleMass.label) }
+            }
         }
     }
     private var actionBar: some View {
@@ -399,7 +425,8 @@ struct InBodyImportSheet: View {
                 }
             } label: {
                 Group {
-                    if stage == .destination { Text("Save Record") }
+                    if stage == .destination && !hasNewRecords { Text("Add Missing Grades") }
+                    else if stage == .destination { Text("Save Record") }
                     else { Text("Continue") }
                 }
                 .font(.headline)
@@ -463,11 +490,15 @@ struct InBodyImportSheet: View {
         guard draft.values.keys.contains(where: { $0 != .age }) else {
             message = String(localized: "Enter at least one measurement."); return false
         }
-        guard !records.contains(where: { Calendar.current.isDate($0.date, equalTo: date, toGranularity: .minute) }) else {
-            message = String(localized: "A record already exists at this time. Check the measurement date."); return false
-        }
         guard draft.isValid() else {
             message = String(localized: "Check the measurement date and any unclear values."); return false
+        }
+        switch InBodyImportStore.reviewStatus(for: draft, records: records, bodies: bodyRecords) {
+        case .newRecord, .supplement: break
+        case .alreadySaved:
+            message = String(localized: "These records are already saved."); return false
+        case .conflict:
+            message = String(localized: "A record already exists at this time. Check the measurement date and values."); return false
         }
         message = nil; return true
     }
@@ -485,7 +516,7 @@ struct InBodyImportSheet: View {
         Task {
             do {
                 let result = try await InBodyImportStore.save(measurements: chosen, source: source, syncToHealthKit: syncToHealth, context: context)
-                if result.savedCount > 0 { onSaved(result); dismiss() }
+                if result.savedCount + result.updatedCount > 0 { onSaved(result); dismiss() }
                 else { message = String(localized: "These records are already saved.") }
             } catch { message = String(localized: "Could not save the record. Check the values and try again.") }
             busy = false
@@ -497,6 +528,19 @@ struct InBodyImportSheet: View {
         sample.values = [.weight: 70.2, .skeletalMuscleMass: 32.1, .bodyFatPercentage: 17.8, .leanBodyMass: 57.7, .bodyMassIndex: 23.2, .bodyFatMass: 12.5, .score: 82]
         sample.muscleGrades = [.rightArm: .below, .leftArm: .above, .trunk: .standard, .rightLeg: .standard, .leftLeg: .standard]
         sample.fatGrades = [.rightArm: .below, .leftArm: .standard, .trunk: .above, .rightLeg: .standard, .leftLeg: .standard]
+        if ProcessInfo.processInfo.arguments.contains("--uitest-inbody-reimport") {
+            sample.date = Date(timeIntervalSince1970: 1_700_000_000)
+            sample.bmiGrade = .standard
+            sample.bodyFatGrade = .standard
+            if records.isEmpty {
+                sample.bmiGrade = nil
+                sample.bodyFatGrade = nil
+                sample.muscleGrades = [:]
+                sample.fatGrades = [:]
+            }
+            accept([sample], source: .photo)
+            return
+        }
         var older = InBodyMeasurement(date: Calendar.current.date(byAdding: .day, value: -45, to: Date()))
         older.values = [.weight: 71.4, .skeletalMuscleMass: 31.5, .bodyFatPercentage: 19.1]
         older.isHistorical = true

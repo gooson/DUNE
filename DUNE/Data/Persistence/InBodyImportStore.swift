@@ -3,13 +3,59 @@ import SwiftData
 
 struct InBodyImportResult: Sendable {
     let savedCount: Int
+    let updatedCount: Int
     let skippedCount: Int
     let syncFailedCount: Int
     let latestRecordID: UUID?
+
+    init(savedCount: Int, updatedCount: Int = 0, skippedCount: Int, syncFailedCount: Int, latestRecordID: UUID?) {
+        self.savedCount = savedCount
+        self.updatedCount = updatedCount
+        self.skippedCount = skippedCount
+        self.syncFailedCount = syncFailedCount
+        self.latestRecordID = latestRecordID
+    }
 }
 
 @MainActor
 enum InBodyImportStore {
+    enum ReviewStatus { case newRecord, supplement, alreadySaved, conflict }
+
+    /// Review and persistence share this gate; a date alone never identifies a report.
+    static func reviewStatus(for measurement: InBodyMeasurement, records: [InBodyMeasurementRecord], bodies: [BodyCompositionRecord]) -> ReviewStatus {
+        guard let date = measurement.date else { return .conflict }
+        let matching = records.filter { minute($0.date) == minute(date) }
+        guard !matching.isEmpty else { return .newRecord }
+        guard matching.count == 1, let detail = matching.first,
+              bodies.filter({ $0.id == detail.bodyRecordID }).count == 1,
+              let existing = detail.measurement, canMatch(existing, measurement) else { return .conflict }
+        return supplemented(existing, with: measurement) == existing ? .alreadySaved : .supplement
+    }
+
+    private static func canMatch(_ existing: InBodyMeasurement, _ incoming: InBodyMeasurement) -> Bool {
+        guard existing.isValid(), incoming.isValid(), !existing.isHistorical, !incoming.isHistorical,
+              let existingDate = existing.date, let incomingDate = incoming.date,
+              minute(existingDate) == minute(incomingDate) else { return false }
+        let identifying: [InBodyMetric] = [.weight, .bodyFatPercentage, .leanBodyMass, .skeletalMuscleMass]
+        guard identifying.filter({ existing.values[$0] != nil && incoming.values[$0] != nil }).count >= 2,
+              existing.values.allSatisfy({ compatible($0.value, incoming.values[$0.key]) }),
+              existing.sex == nil || incoming.sex == nil || existing.sex == incoming.sex,
+              existing.deviceModel == nil || incoming.deviceModel == nil || existing.deviceModel == incoming.deviceModel
+        else { return false }
+        return true
+    }
+
+    private static func supplemented(_ existing: InBodyMeasurement, with incoming: InBodyMeasurement) -> InBodyMeasurement {
+        var result = existing
+        result.bmiGrade = existing.bmiGrade ?? incoming.bmiGrade
+        result.bodyFatGrade = existing.bodyFatGrade ?? incoming.bodyFatGrade
+        for region in InBodyRegion.allCases {
+            result.muscleGrades[region] = existing.muscleGrades[region] ?? incoming.muscleGrades[region]
+            result.fatGrades[region] = existing.fatGrades[region] ?? incoming.fatGrades[region]
+        }
+        return result
+    }
+
     static func save(measurements: [InBodyMeasurement], source: InBodyImportSource,
                      syncToHealthKit: Bool, context: ModelContext) async throws -> InBodyImportResult {
         guard !measurements.isEmpty, measurements.allSatisfy({ $0.isValid() }) else {
@@ -18,13 +64,26 @@ enum InBodyImportStore {
         var skippedCount = 0
         var syncFailedCount = 0
         var inserted: [InBodyMeasurementRecord] = []
-        var dates = Set(try context.fetch(FetchDescriptor<InBodyMeasurementRecord>()).map { minute($0.date) })
+        var updated: [InBodyMeasurementRecord] = []
+        var records = try context.fetch(FetchDescriptor<InBodyMeasurementRecord>())
         var bodies = try context.fetch(FetchDescriptor<BodyCompositionRecord>())
         try context.transaction {
             for measurement in measurements {
                 guard let date = measurement.date else { throw InBodyImportError.invalidMeasurement }
                 let key = minute(date)
-                guard !dates.contains(key) else { skippedCount += 1; continue }
+                let matchingDetails = records.filter { minute($0.date) == key }
+                if !matchingDetails.isEmpty {
+                    guard reviewStatus(for: measurement, records: records, bodies: bodies) == .supplement,
+                          let detail = matchingDetails.first, let existing = detail.measurement else {
+                        skippedCount += 1
+                        continue
+                    }
+                    // Only the payload grades change. Identity, measurements, ownership and
+                    // HealthKit state remain untouched, including a pending/failed sync.
+                    detail.payload = try JSONEncoder().encode(supplemented(existing, with: measurement))
+                    if !updated.contains(where: { $0.id == detail.id }) { updated.append(detail) }
+                    continue
+                }
                 let weight = measurement.values[.weight]
                 let fat = measurement.values[.bodyFatPercentage]
                 let lean = measurement.values[.leanBodyMass]
@@ -53,7 +112,7 @@ enum InBodyImportStore {
                     source: source, syncState: willSync ? .pending : .notRequested, ownsBodyRecord: ownsBody)
                 context.insert(detail)
                 inserted.append(detail)
-                dates.insert(key)
+                records.append(detail)
             }
         }
         // The entire reviewed batch is committed before any HealthKit permission request.
@@ -69,8 +128,8 @@ enum InBodyImportStore {
             }
             try context.save()
         }
-        return InBodyImportResult(savedCount: inserted.count, skippedCount: skippedCount,
-            syncFailedCount: syncFailedCount, latestRecordID: inserted.max(by: { $0.date < $1.date })?.id)
+        return InBodyImportResult(savedCount: inserted.count, updatedCount: updated.count, skippedCount: skippedCount,
+            syncFailedCount: syncFailedCount, latestRecordID: (inserted + updated).max(by: { $0.date < $1.date })?.id)
     }
 
     static func retry(_ record: InBodyMeasurementRecord, context: ModelContext) async throws {
