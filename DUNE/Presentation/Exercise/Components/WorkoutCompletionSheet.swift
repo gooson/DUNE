@@ -79,6 +79,7 @@ struct WorkoutCompletionSheet: View {
     @State private var notesLoaded = false
     @State private var noteError: String?
     @State private var savedResult: SavedResult?
+    private let competition = CompetitionModel.shared
     @Environment(\.modelContext) private var modelContext
     @Environment(\.appTheme) private var theme
     @Environment(\.colorScheme) private var colorScheme
@@ -121,6 +122,15 @@ struct WorkoutCompletionSheet: View {
                         prSection
                     }
 
+
+                    if competition.hasSavedConsent {
+                        StandardCard {
+                            CompetitionEngagementSummary(model: competition, week: .containing(.now))
+                        }
+                        .padding(.horizontal, DS.Spacing.lg)
+                        .accessibilityElement(children: .contain)
+                        .accessibilityIdentifier("workout-completion-competition")
+                    }
 
                     // Effort slider (replaces IntensityBadge + RPEInput)
                     EffortSliderView(
@@ -176,6 +186,9 @@ struct WorkoutCompletionSheet: View {
             }
             .accessibilityIdentifier("workout-completion-scroll")
             .navigationBarTitleDisplayMode(.inline)
+            .task {
+                if competition.hasSavedConsent { await competition.refreshIfParticipating() }
+            }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button {

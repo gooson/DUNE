@@ -598,7 +598,7 @@ struct NotificationHubView: View {
         }
         let resolvedRoute = inboxManager.resolvedRoute(for: item)
         let route = resolvedRoute?.destination
-        if route == .workoutDetail || route == .lifeChecklist {
+        if route == .workoutDetail || route == .lifeChecklist || route == .competition {
             if inboxManager.open(itemID: item.id) == nil {
                 destination = .unavailable(itemID: item.id)
             }
@@ -631,7 +631,7 @@ struct NotificationHubView: View {
             destination = .dailyDigest(itemID: opened.id)
         case .notificationHub:
             destination = messageDestination(for: opened)
-        case .workoutDetail, .lifeChecklist:
+        case .workoutDetail, .lifeChecklist, .competition:
             break
         case nil:
             if let metric = NotificationHubMetricResolver.metric(for: opened) {

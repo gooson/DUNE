@@ -30,6 +30,14 @@ struct SettingsHubSearchTests {
         }
     }
 
+    @Test("Game Center and league reminders resolve to Game Center settings")
+    func gameCenterSearch() {
+        for query in ["Game Center", "게임센터", "Weekly League Reminders"] {
+            let results = SettingsHubSearchIndex.results(for: query, includeSimulator: false)
+            #expect(results.contains { $0.route == .gameCenter })
+        }
+    }
+
     @Test("Every theme name leads to its own preview")
     func themeDestinations() {
         let entries = SettingsHubSearchIndex.entries(includeSimulator: false)
