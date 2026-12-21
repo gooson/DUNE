@@ -804,6 +804,7 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         captureDesignState("C17", visible: "watch-running-feedback-settings")
 
         let distancePicker = app.descendants(matching: .any)["watch-running-feedback-distance"].firstMatch
+        scrollToRunningFeedbackControl(distancePicker)
         XCTAssertTrue(distancePicker.waitForExistence(timeout: 5))
         let initialDistance = runningFeedbackPickerText(distancePicker)
         let chosenDistance = initialDistance.contains("2 km") ? "500 m" : "2 km"
@@ -872,16 +873,23 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         app.swipeRight()
         openRunningFeedbackSettings()
 
+        let feedback = app.switches["watch-running-feedback-enabled-toggle"].firstMatch
+        scrollToRunningFeedbackControl(feedback)
+        if feedback.value as? String != "0" {
+            feedback.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.5)).tap()
+        }
+        XCTAssertEqual(
+            XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "value == %@", "0"), object: feedback
+            )], timeout: 5), .completed,
+            "Preview should remain available when voice feedback is off"
+        )
+
         let initialPicker = app.descendants(matching: .any)["watch-running-feedback-voice-style"].firstMatch
         scrollToRunningFeedbackControl(initialPicker)
         assertRunningFeedbackPicker(initialPicker, contains: "F5")
         XCTAssertTrue(initialPicker.isHittable)
         addScreenshotAttachment(named: "watch-design-map-C22-picker")
-
-        let feedback = app.switches["watch-running-feedback-enabled-toggle"].firstMatch
-        scrollToRunningFeedbackControl(feedback)
-        if feedback.value as? String != "0" { feedback.tap() }
-        XCTAssertEqual(feedback.value as? String, "0")
 
         let initialPreview = app.buttons["watch-running-feedback-voice-preview"].firstMatch
         scrollToRunningFeedbackControl(initialPreview)
@@ -893,6 +901,8 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         XCTAssertTrue(disclosure.isHittable && app.frame.contains(disclosure.frame),
                       "AI-generated voice disclosure should be readable in the viewport")
         addScreenshotAttachment(named: "watch-design-map-C22-disclosure")
+        XCTAssertTrue(tapElement("watch-running-feedback-settings-done"))
+        openRunningFeedbackSettings()
 
         for style in ["F5", "M1", "M5", "F1"] {
             selectRunningFeedbackOption(style, in: "watch-running-feedback-voice-style")
@@ -907,10 +917,9 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
 
             XCTAssertTrue(tapElement("watch-running-feedback-settings-done"))
             openRunningFeedbackSettings()
-            assertRunningFeedbackPicker(
-                app.descendants(matching: .any)["watch-running-feedback-voice-style"].firstMatch,
-                contains: style
-            )
+            let reopened = app.descendants(matching: .any)["watch-running-feedback-voice-style"].firstMatch
+            scrollToRunningFeedbackControl(reopened)
+            assertRunningFeedbackPicker(reopened, contains: style)
         }
 
         XCTAssertTrue(tapElement("watch-running-feedback-settings-done"))
@@ -919,10 +928,9 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         XCTAssertTrue(elementExists("watch-running-distance-metrics", timeout: 10))
         app.swipeRight()
         openRunningFeedbackSettings()
-        assertRunningFeedbackPicker(
-            app.descendants(matching: .any)["watch-running-feedback-voice-style"].firstMatch,
-            contains: "F1"
-        )
+        let relaunched = app.descendants(matching: .any)["watch-running-feedback-voice-style"].firstMatch
+        scrollToRunningFeedbackControl(relaunched)
+        assertRunningFeedbackPicker(relaunched, contains: "F1")
     }
 
     private func openRunningFeedbackSettings() {
@@ -960,16 +968,30 @@ final class WatchWorkoutFlowSmokeTests: WatchUITestBaseCase {
         scrollToRunningFeedbackControl(picker)
         XCTAssertTrue(picker.isHittable, "Picker \(identifier) should be reachable")
         picker.tap()
-        let choice = app.buttons[option].firstMatch.waitForExistence(timeout: 3)
-            ? app.buttons[option].firstMatch
-            : app.staticTexts[option].firstMatch
-        XCTAssertTrue(choice.waitForExistence(timeout: 5), "Missing picker choice: \(option)")
-        choice.tap()
+        let button = app.buttons[option].firstMatch
+        let label = app.staticTexts[option].firstMatch
+        for attempt in 0..<5 {
+            if button.exists && button.isHittable {
+                button.tap()
+                return
+            }
+            if label.exists && label.isHittable {
+                label.tap()
+                return
+            }
+            if attempt == 0 {
+                app.swipeDown()
+            } else {
+                app.swipeUp()
+            }
+        }
+        XCTFail("Missing reachable picker choice: \(option)")
     }
 
     private func assertRunningFeedbackSettings(distance: String, volume: String,
                                                targetPace: String, tolerance: String) {
         let distancePicker = app.descendants(matching: .any)["watch-running-feedback-distance"].firstMatch
+        scrollToRunningFeedbackControl(distancePicker)
         XCTAssertTrue(distancePicker.waitForExistence(timeout: 5))
         assertRunningFeedbackPicker(distancePicker, contains: distance)
         let volumeSlider = app.sliders["watch-running-feedback-volume"].firstMatch
