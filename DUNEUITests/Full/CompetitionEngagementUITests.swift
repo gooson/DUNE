@@ -45,6 +45,13 @@ final class CompetitionEngagementUITests: SeededUITestBaseCase {
         XCTAssertTrue(target("settings-game-center-connection").waitForExistence(timeout: 8))
     }
 
+    private func assertToggleValue(_ element: XCUIElement, _ value: String) {
+        let expectation = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value == %@", value), object: element
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [expectation], timeout: 8), .completed)
+    }
+
     private func assertConnection(_ expected: String) {
         let status = target("settings-game-center-connection")
         let predicate = NSPredicate { _, _ in
@@ -106,7 +113,7 @@ final class CompetitionEngagementUITests: SeededUITestBaseCase {
         assertConnection("Connected")
         XCTAssertEqual(toggle.value as? String, "0")
         toggle.tap()
-        XCTAssertTrue(toggle.wait(for: \.value, toEqual: "1", timeout: 8))
+        assertToggleValue(toggle, "1")
         capture("competition-engagement-settings-reminders-on")
 
         var relaunch = launchConfiguration
@@ -118,7 +125,7 @@ final class CompetitionEngagementUITests: SeededUITestBaseCase {
         XCTAssertTrue(persisted.waitForExistence(timeout: 8))
         XCTAssertEqual(persisted.value as? String, "1")
         persisted.tap()
-        XCTAssertTrue(persisted.wait(for: \.value, toEqual: "0", timeout: 8))
+        assertToggleValue(persisted, "0")
         capture("competition-engagement-settings-reminders-off")
     }
 
@@ -152,7 +159,7 @@ final class CompetitionEngagementUITests: SeededUITestBaseCase {
         }
         XCTAssertEqual(leagueToggle.value as? String, "0")
         leagueToggle.tap()
-        XCTAssertTrue(leagueToggle.wait(for: \.value, toEqual: "1", timeout: 8))
+        assertToggleValue(leagueToggle, "1")
         capture("competition-engagement-league-settings-reminders-on")
         var relaunch = launchConfiguration
         relaunch.resetState = false
