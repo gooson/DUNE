@@ -43,6 +43,7 @@ struct NightSleepNavigationRow: View {
 
 struct NightSleepDetailView: View {
     let recentSleep: [SleepDailySample]
+    var onDataViewed: () -> Void = {}
 
     private enum LoadState {
         case loading
@@ -75,6 +76,7 @@ struct NightSleepDetailView: View {
                     ProgressView().frame(maxWidth: .infinity, minHeight: 160)
                 case .timeline(let timeline):
                     timelineCard(timeline)
+                        .onAppear(perform: onDataViewed)
                 case .totalOnly(let duration):
                     StandardCard {
                         VStack(alignment: .leading, spacing: DS.Spacing.sm) {
@@ -86,6 +88,7 @@ struct NightSleepDetailView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     .accessibilityIdentifier("night-sleep-total-only")
+                    .onAppear(perform: onDataViewed)
                 case .empty:
                     StandardCard {
                         VStack(alignment: .leading, spacing: DS.Spacing.sm) {

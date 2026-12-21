@@ -25,6 +25,8 @@ struct WellnessView: View {
 
     private let scrollToTopSignal: Int
     private let openWeightEntrySignal: Int
+    private let onLastNightViewed: () -> Void
+    private let onLastNightClosed: () -> Void
     private let loadRecordCoverage: @Sendable () async throws -> WellnessRecordCoverage
     private let bodyAgeResearch: WellnessBodyAgeResearchAccess?
 
@@ -43,6 +45,8 @@ struct WellnessView: View {
         scrollToTopSignal: Int = 0,
         refreshSignal: Int = 0,
         openWeightEntrySignal: Int = 0,
+        onLastNightViewed: @escaping () -> Void = {},
+        onLastNightClosed: @escaping () -> Void = {},
         loadRecordCoverage: @escaping @Sendable () async throws -> WellnessRecordCoverage,
         bodyAgeResearch: WellnessBodyAgeResearchAccess? = nil
     ) {
@@ -50,6 +54,8 @@ struct WellnessView: View {
         self.scrollToTopSignal = scrollToTopSignal
         self.refreshSignal = refreshSignal
         self.openWeightEntrySignal = openWeightEntrySignal
+        self.onLastNightViewed = onLastNightViewed
+        self.onLastNightClosed = onLastNightClosed
         self.scoreRefreshService = scoreRefreshService
         self.loadRecordCoverage = loadRecordCoverage
         self.bodyAgeResearch = bodyAgeResearch
@@ -461,7 +467,9 @@ struct WellnessView: View {
         }
         .navigationDestination(for: NightSleepDestination.self) { destination in
             switch destination {
-            case .detail: NightSleepDetailView(recentSleep: recentSleepForNightPlan)
+            case .detail:
+                NightSleepDetailView(recentSleep: recentSleepForNightPlan, onDataViewed: onLastNightViewed)
+                    .onDisappear(perform: onLastNightClosed)
             case .plan: NightlyBedtimePlanView(recentSleep: recentSleepForNightPlan)
             }
         }

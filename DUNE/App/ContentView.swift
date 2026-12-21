@@ -193,10 +193,12 @@ struct ContentView: View {
     @State private var isShowingLaunchPostureCapture = PostureCaptureService.shouldAutoOpenCaptureOnLaunch
     @State private var isShowingWatchFormCoach = false
     @State private var todayNavPath = NavigationPath()
+    @State private var todayReview = WorkoutReviewFlow(source: .today)
     @State private var isShowingDashboardHealthDataQA = false
     @State private var healthQueryNavigation = HealthQueryNavigation.shared
     @State private var trainNavPath = NavigationPath()
     @State private var wellnessNavPath = NavigationPath()
+    @State private var wellnessReview = WorkoutReviewFlow(source: .wellness)
     @State private var lifeNavPath = NavigationPath()
     @State private var lifeHistorySelection: HabitHistorySelection?
     @State private var notificationPresentationRequestID = 0
@@ -302,6 +304,12 @@ struct ContentView: View {
     private func artistTabPlaybackVisible(_ section: AppSection, path: NavigationPath) -> Bool {
         selectedSection == section && path.isEmpty
             && healthQueryNavigation.route == nil && !isShowingLaunchPostureCapture
+    }
+
+    private func isReviewSectionActive(_ section: AppSection) -> Bool {
+        scenePhase == .active && selectedSection == section && settingsSection != section
+            && healthQueryNavigation.route == nil && !isShowingLaunchPostureCapture && !isShowingWatchFormCoach
+            && (section != .today || !isShowingDashboardHealthDataQA)
     }
 
     private var tabLayout: TabLayout {
@@ -461,6 +469,17 @@ struct ContentView: View {
                     onOpenHealthDataQA: {
                         isShowingDashboardHealthDataQA = true
                     },
+                    onConditionViewed: {
+                        guard isReviewSectionActive(.today), todayNavPath.count == 1 else { return }
+                        todayReview.recordCompletion()
+                    },
+                    onConditionClosed: {
+                        guard isReviewSectionActive(.today), todayNavPath.isEmpty else {
+                            todayReview.discardCompletion()
+                            return
+                        }
+                        todayReview.didDismiss()
+                    },
                     launchExperienceReady: launchExperienceReady,
                     canLoadHealthKitData: canLoadHealthKitData,
                     hasFailedHealthKitAuthorization: hasFailedHealthKitAuthorization
@@ -474,6 +493,7 @@ struct ContentView: View {
                 }
             }
         }
+        .modifier(DetailReviewHost(flow: todayReview, path: todayNavPath, active: isReviewSectionActive(.today)))
         .environment(\.wavePreset, .today)
         .environment(\.waveColor, selectedTheme.tabTodayColor)
         .environment(\.artistTabPlaybackVisible, artistTabPlaybackVisible(.today, path: todayNavPath)
@@ -516,6 +536,17 @@ struct ContentView: View {
                 scrollToTopSignal: wellnessScrollToTopSignal,
                 refreshSignal: refreshSignal,
                 openWeightEntrySignal: weightEntrySignal,
+                onLastNightViewed: {
+                    guard isReviewSectionActive(.wellness), wellnessNavPath.count == 1 else { return }
+                    wellnessReview.recordCompletion()
+                },
+                onLastNightClosed: {
+                    guard isReviewSectionActive(.wellness), wellnessNavPath.isEmpty else {
+                        wellnessReview.discardCompletion()
+                        return
+                    }
+                    wellnessReview.didDismiss()
+                },
                 loadRecordCoverage: { [sharedHealthDataService] in
                     try await WellnessRecordCoverageLoader.fetch(service: sharedHealthDataService)
                 },
@@ -531,6 +562,7 @@ struct ContentView: View {
                 seasonalMissionDestination(route)
             }
         }
+        .modifier(DetailReviewHost(flow: wellnessReview, path: wellnessNavPath, active: isReviewSectionActive(.wellness)))
         .environment(\.wavePreset, .wellness)
         .environment(\.waveColor, selectedTheme.tabWellnessColor)
         .environment(\.artistTabPlaybackVisible, artistTabPlaybackVisible(.wellness, path: wellnessNavPath))
@@ -545,7 +577,8 @@ struct ContentView: View {
                 checklistSignal: lifeChecklistSignal,
                 canLoadHealthKitData: canLoadHealthKitData,
                 isShowingPinEditor: $isShowingLifePinEditor,
-                isRequestingNewHabit: $isRequestingNewLifeHabit
+                isRequestingNewHabit: $isRequestingNewLifeHabit,
+                isReviewRootVisible: isReviewSectionActive(.life) && lifeNavPath.isEmpty && lifeHistorySelection == nil
             )
             .modifier(SettingsTabDestination(section: .life, selection: $settingsSection) { settingsView })
             .navigationDestination(for: NotificationPresentationDestination.self) { destination in
@@ -1133,6 +1166,26 @@ private actor UITestHealthDataQAService: HealthDataQuestionAnswering {
     func resetConversation() async {}
 }
 #endif
+
+/// Keep the window binding alive across pushes. The path can become empty before
+/// the pop finishes, so only the departing detail can start the idle timer.
+private struct DetailReviewHost: ViewModifier {
+    let flow: WorkoutReviewFlow
+    let path: NavigationPath
+    let active: Bool
+
+    func body(content: Content) -> some View {
+        content
+            .workoutReviewHost(flow)
+            .onChange(of: path.isEmpty) { _, isEmpty in
+                if !isEmpty { flow.cancelPendingRequest() }
+            }
+            .onChange(of: active) { _, isActive in
+                if !isActive { flow.discardCompletion() }
+            }
+            .onDisappear { flow.discardCompletion() }
+    }
+}
 
 private struct TabLayoutChange {
     let previous: TabLayout
