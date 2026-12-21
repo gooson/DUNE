@@ -162,8 +162,13 @@ struct RealtimePostureView: View {
             }
             .onChange(of: scenePhase) { _, phase in
                 if phase == .background {
-                    importTask?.cancel()
-                    viewModel.cancelWork(restartCamera: false)
+                    if viewModel.isRecording || viewModel.isPreparingRecording || viewModel.isAnalyzing || isImporting {
+                        importTask?.cancel()
+                        viewModel.cancelWork(restartCamera: false)
+                    } else {
+                        // A completed, unsaved report remains available when the user returns.
+                        viewModel.stop()
+                    }
                 } else if phase == .active, !showWatch, !showLibrary, viewModel.report == nil {
                     viewModel.start()
                 }

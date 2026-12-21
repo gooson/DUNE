@@ -188,6 +188,9 @@ final class ExerciseFormCoachUITests: SeededUITestBaseCase {
         let summary = app.descendants(matching: .any)["form-report-summary"].firstMatch
         XCTAssertTrue(summary.waitForExistence(timeout: 120), "A preloaded simulator video must open through the native picker")
         capture("Form Coach imported video analysis")
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        XCTAssertTrue(summary.waitForExistence(timeout: 10), "An unsaved report should remain available after returning to the app")
         app.buttons["form-report-change-exercise"].tap()
         let squat = app.buttons["form-report-exercise-barbell-squat"].firstMatch
         XCTAssertTrue(squat.waitForExistence(timeout: 5))
