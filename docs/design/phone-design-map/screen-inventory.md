@@ -72,7 +72,7 @@ SwiftUI View와 인라인 프레젠테이션 **159개**를 화면 단위로 대�
 | A24 | 운동 원본 세트 | A03 근육 지도 · 운동별 기록 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/MuscleMap/A03MuscleEvidenceViews.swift:422` |
 | A25 | 운동 경쟁 | 활동 경쟁 카드 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/Competition/CompetitionHubView.swift:47` |
 | A26 | 운동 경쟁 순위와 지난 결과 | 운동 경쟁 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/Competition/CompetitionRankingView.swift:3` |
-| A27 | 운동 경쟁 순위 상세 | 운동 경쟁 순위 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/Competition/CompetitionRankingView.swift:214` |
+| A27 | 운동 경쟁 순위 상세 | 운동 경쟁 순위 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/Competition/CompetitionRankingView.swift:217` |
 | A28 | 운동 경쟁 점수 근거 | 운동 경쟁 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/Competition/CompetitionScoreView.swift:108` |
 | A29 | 운동 경쟁 설정 | 운동 경쟁 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/Competition/CompetitionConsentView.swift:3` |
 | A30 | 운동 경쟁 참여 동의 | 운동 경쟁 설정 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/Competition/CompetitionConsentView.swift:26` |

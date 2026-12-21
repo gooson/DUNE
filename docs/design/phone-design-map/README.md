@@ -112,6 +112,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-12-21 [운동 리그 실제 화면](actual/game-center-competition-2026-12-21/index.html)에 A01, A25–A30의 실제 진입·점수 근거·동의 및 공개 설정·순위와 회차 상태를 등록했다. iPhone 11개 경로와 최종 수정 2개 재검증, iPad 2개, Duo 접힘·펼침 각각 1개를 확인했다. Watch H01은 UI 단언 실패를 기록했다. Game Center 및 타사 HealthKit 실계정 검증은 유보했다. [캡처 출처](actual/game-center-competition-2026-12-21/manifest.json) · [Duo 활성 패널](actual/game-center-competition-2026-12-21/duo-panels.json)
+
 2026-12-21 [인바디 입력 버튼과 검토·저장 화면](actual/inbody-input-actions-2026-12-21/index.html)에 H20의 입력 방식, 네이티브 선택기, 빈 값 검증, 50pt 하단 버튼을 다시 캡처했다. 사용된 기기 및 실기기 확인 범위는 [검증 출처](actual/inbody-input-actions-2026-12-21/evidence.json)에 기록한다.
 
 2026-12-19 [인바디 결과 가져오기와 통합 신체 기록](actual/inbody-report-import-2026-12-19/index.html)에 H01·H06·H20·H21·H22 입력, 과거 측정 선택, 저장, 통합 기록, 근육·체지방 판정 및 추이의 합성 결과지 실제 화면을 등록한다. 기기별 통과 여부, 원본 PNG와 앱 소스 커밋은 [캡처 출처](actual/inbody-report-import-2026-12-19/evidence.json)에 기록했다.

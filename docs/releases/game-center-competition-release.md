@@ -35,3 +35,17 @@ status: draft
 DUNE은 운동 기록의 출처와 시간, 거리를 기기에서 확인하여 경쟁 점수를 계산합니다. 경쟁 서비스에는 운동 세부 기록, 위치, 심박수, 심박 변이도, 수면 정보가 제공되지 않습니다. 참여한 iPhone에서 운동 리그의 공개 설정을 끄거나 연결을 해제하면 해당 iPhone의 이후 점수 제출을 중지합니다. 이미 Game Center에 제출한 점수는 회차나 Apple의 데이터 처리 방식에 따라 계속 표시될 수 있습니다. 공개 결과의 삭제와 관련된 문의 경로는 실서비스 검증 뒤 안내에 추가합니다.
 
 참고 [Apple Game Center 순위표 설정](https://developer.apple.com/help/app-store-connect/reference/game-center/leaderboards), [Game Center 공개 범위](https://support.apple.com/en-us/105022), [HealthKit 개인정보 보호](https://developer.apple.com/documentation/healthkit/protecting-user-privacy?changes=_3_6).
+
+## 개발 검증 상태 (2026-12-21)
+
+| 검증 | 결과 |
+| --- | --- |
+| iOS 단위 테스트 | 43개 통과 후 계정 격리·제출 경합 수정으로 CompetitionModel 20개 재검증 통과. 기존 시험과 겹치는 18개를 제외하면 총 45개 사례다. |
+| watchOS 단위 테스트 | Watch 요약·철회 관련 2개 통과. |
+| iPhone 18 Pro Max | 리그 UI 11개 경로 통과. 최종 순위 상세·공개 차단 2개 재검증 통과. |
+| iPad Pro 13-inch (M5) | 읽기 전용 참여와 정규 순위 상세 2개 통과. |
+| iPhone Duo | 접힘·펼침 각각 1개 통과. 각도 조회가 현재 Xcode에서 지원되지 않아 공식 활성 LCD 상태를 전후 확인했다. |
+| Apple Watch Series 12 (46mm) | 운동 리그 카드 제목과 접근성 요소 확인. 두 차례 UI 검증에서 점수·순위를 함께 노출하는 단언 실패. 전체 카드 캡처 및 UI 통과 증거가 필요하다. |
+| 실제 Game Center / 타사 HealthKit | 계정 로그인·실서버 점수 제출과 두 계정/두 기기 경쟁, 타사 앱의 실기기 운동 출처 확인은 미검증. |
+
+테스트는 전용 시뮬레이터의 합성 기록에서 실행했다. [실제 디자인맵](../design/phone-design-map/actual/game-center-competition-2026-12-21/index.html)에 iPhone·iPad·Duo 캡처 40장과 Watch 실패 시점 PNG를 보존했다. 실제 점수 게시 기능은 Info.plist 기본값 `false`로 차단한다. Watch UI와 서비스 출시 검증이 완료될 때까지 PR을 초안 상태로 유지한다. iPad 다중 창의 실제 Game Center 인증 화면이 요청한 창에 나타나는지도 실서비스 확인 항목에 포함한다.
