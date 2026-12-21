@@ -1,7 +1,7 @@
 ---
 topic: app-store-rating-expansion
 date: 2026-12-21
-status: approved
+status: implemented
 confidence: high
 related_solutions:
   - docs/solutions/testing/2026-12-21-workout-storekit-review-request.md

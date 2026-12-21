@@ -1,0 +1,540 @@
+{
+  "verifiedAt": "2026-12-21",
+  "scope": "Development StoreKit actual UI; system ko / app en; synthetic data; no rating submitted. The Settings action is verified at its actual OpenURLAction boundary by a DEBUG-only fixture. No App Store navigation or request submission.",
+  "recovery": [
+    "Duo folded initial inactive-display capture error; capture helper switched to XCUIScreen.main.",
+    "Subsequent folded Wellness test exceeded 300s due to repeated animation-idle waits; existing DEBUG app animation option enabled and single selector passed."
+  ],
+  "usageDays": "DEBUG seed threshold minus one distinct local usage day per test; qualifying action on test day through normal app entry point.",
+  "unit": {
+    "sourceRevision": "b37659ed315fd44a3a00ff5a4d20bf5029d76f32",
+    "xcresult": "Test-DUNETests-2026.12.21_22-42-35-+0900.xcresult",
+    "passed": 14,
+    "scope": "WorkoutReviewRequesterTests and SettingsHubSearchTests; final --no-regen check succeeded. Earlier 14/14 runtime pass had invalidated receipt due to project regeneration."
+  },
+  "profiles": [
+    {
+      "profile": "phone",
+      "device": "iPhone 17",
+      "runtime": "27.3",
+      "runs": [
+        {
+          "xcresult": "Test-DUNEUITests-2026.12.21_22-15-53-+0900.xcresult",
+          "sourceRevision": "ca15562393624dcc0b8de473e0504c9b0527f9bb",
+          "passedSelectors": [
+            "testNativeWorkoutReviewUsingIncrementControls",
+            "testExistingVersionSuppressesOtherRatingSource",
+            "testNativeRatingAfterLifeQuickJournal",
+            "testNativeRatingAfterTodayCondition",
+            "testNativeRatingAfterWellnessLastNight",
+            "testSettingsRateDUNE"
+          ],
+          "runStatus": "passed"
+        }
+      ],
+      "passed": 6,
+      "failed": 0,
+      "testDurationsSeconds": {
+        "testNativeWorkoutReviewUsingIncrementControls": 87.495,
+        "testExistingVersionSuppressesOtherRatingSource": 22.971,
+        "testNativeRatingAfterLifeQuickJournal": 38.022,
+        "testNativeRatingAfterTodayCondition": 23.071,
+        "testNativeRatingAfterWellnessLastNight": 31.368,
+        "testSettingsRateDUNE": 14.822
+      },
+      "screens": [
+        {
+          "route": "today",
+          "capture": "phone-today.png",
+          "sha256": "824154c4ed49e361c309414aa7a9f4dcfc7e438fd8bacca968057553aabf2421",
+          "rawPngDimensions": [
+            1206,
+            2622
+          ],
+          "sourceRevision": "ca15562393624dcc0b8de473e0504c9b0527f9bb",
+          "xcresult": "Test-DUNEUITests-2026.12.21_22-15-53-+0900.xcresult",
+          "selector": "DUNEUITests/AppStoreRatingUITests/testNativeRatingAfterTodayCondition",
+          "attachmentName": "StoreKit-review-Today-condition-screen-0-1206x2622_0_51D8FD2B-811B-4731-A4BC-8EE791DE1A9B.png",
+          "observed": {
+            "nativeDialog": true,
+            "stars": 5,
+            "dismissed": true,
+            "url": null
+          }
+        },
+        {
+          "route": "life",
+          "capture": "phone-life.png",
+          "sha256": "1a5df0b7207771b571f11c987325d028e951a3869ffcf29ffb300eb6f2c79757",
+          "rawPngDimensions": [
+            1206,
+            2622
+          ],
+          "sourceRevision": "ca15562393624dcc0b8de473e0504c9b0527f9bb",
+          "xcresult": "Test-DUNEUITests-2026.12.21_22-15-53-+0900.xcresult",
+          "selector": "DUNEUITests/AppStoreRatingUITests/testNativeRatingAfterLifeQuickJournal",
+          "attachmentName": "StoreKit-review-Life-quick-journal-screen-0-1206x2622_0_95A264EB-F871-4BB4-A43E-9728EC0C8929.png",
+          "observed": {
+            "nativeDialog": true,
+            "stars": 5,
+            "dismissed": true,
+            "url": null
+          }
+        },
+        {
+          "route": "wellness",
+          "capture": "phone-wellness.png",
+          "sha256": "df31e5733610d6c8519e98113f42043fad59bd0b5070086bc93bfef3a9424c57",
+          "rawPngDimensions": [
+            1206,
+            2622
+          ],
+          "sourceRevision": "ca15562393624dcc0b8de473e0504c9b0527f9bb",
+          "xcresult": "Test-DUNEUITests-2026.12.21_22-15-53-+0900.xcresult",
+          "selector": "DUNEUITests/AppStoreRatingUITests/testNativeRatingAfterWellnessLastNight",
+          "attachmentName": "StoreKit-review-Wellness-last-night-screen-0-1206x2622_0_CB3B76FB-34CD-4925-A45C-A0AF172674C8.png",
+          "observed": {
+            "nativeDialog": true,
+            "stars": 5,
+            "dismissed": true,
+            "url": null
+          }
+        },
+        {
+          "route": "settings",
+          "capture": "phone-settings.png",
+          "sha256": "6458c9677b8ef97adfefbef1c011a75713febd5c0d4e56add98017fffaf69710",
+          "rawPngDimensions": [
+            1206,
+            2622
+          ],
+          "sourceRevision": "ca15562393624dcc0b8de473e0504c9b0527f9bb",
+          "xcresult": "Test-DUNEUITests-2026.12.21_22-15-53-+0900.xcresult",
+          "selector": "DUNEUITests/AppStoreRatingUITests/testSettingsRateDUNE",
+          "attachmentName": "Settings-About-Rate-DUNE-screen-0-1206x2622_0_9D1FA3F8-A68E-43D8-961D-5B87B0F358A3.png",
+          "observed": {
+            "nativeDialog": false,
+            "stars": null,
+            "dismissed": false,
+            "url": "https://apps.apple.com/app/id6759668686?action=write-review"
+          }
+        }
+      ]
+    },
+    {
+      "profile": "ipad",
+      "device": "iPad Pro 13-inch (M5)",
+      "runtime": "27.3",
+      "runs": [
+        {
+          "xcresult": "Test-DUNEUITests-2026.12.21_22-22-55-+0900.xcresult",
+          "sourceRevision": "ca15562393624dcc0b8de473e0504c9b0527f9bb",
+          "passedSelectors": [
+            "testNativeRatingAfterLifeQuickJournal",
+            "testNativeRatingAfterTodayCondition",
+            "testNativeRatingAfterWellnessLastNight",
+            "testSettingsRateDUNE"
+          ],
+          "runStatus": "passed"
+        }
+      ],
+      "passed": 4,
+      "failed": 0,
+      "testDurationsSeconds": {
+        "testNativeRatingAfterLifeQuickJournal": 41.21,
+        "testNativeRatingAfterTodayCondition": 23.434,
+        "testNativeRatingAfterWellnessLastNight": 28.213,
+        "testSettingsRateDUNE": 15.8
+      },
+      "screens": [
+        {
+          "route": "today",
+          "capture": "ipad-today.png",
+          "sha256": "51177c33af1079bfe6d2e01d709407d3c4b929287751bfcc0dd9f92f10798362",
+          "rawPngDimensions": [
+            2064,
+            2752
+          ],
+          "sourceRevision": "ca15562393624dcc0b8de473e0504c9b0527f9bb",
+          "xcresult": "Test-DUNEUITests-2026.12.21_22-22-55-+0900.xcresult",
+          "selector": "DUNEUITests/AppStoreRatingUITests/testNativeRatingAfterTodayCondition",
+          "attachmentName": "StoreKit-review-Today-condition-screen-0-2064x2752_0_0386D3DB-B3C1-49AE-9CAD-B0B071FE3612.png",
+          "observed": {
+            "nativeDialog": true,
+            "stars": 5,
+            "dismissed": true,
+            "url": null
+          }
+        },
+        {
+          "route": "life",
+          "capture": "ipad-life.png",
+          "sha256": "0cc4bcb1540be66f5ae921ec90a606127636fb73d444015815a8a3466e4cddd2",
+          "rawPngDimensions": [
+            2064,
+            2752
+          ],
+          "sourceRevision": "ca15562393624dcc0b8de473e0504c9b0527f9bb",
+          "xcresult": "Test-DUNEUITests-2026.12.21_22-22-55-+0900.xcresult",
+          "selector": "DUNEUITests/AppStoreRatingUITests/testNativeRatingAfterLifeQuickJournal",
+          "attachmentName": "StoreKit-review-Life-quick-journal-screen-0-2064x2752_0_775199A8-8D24-4DA8-BDA7-17DE64348624.png",
+          "observed": {
+            "nativeDialog": true,
+            "stars": 5,
+            "dismissed": true,
+            "url": null
+          }
+        },
+        {
+          "route": "wellness",
+          "capture": "ipad-wellness.png",
+          "sha256": "3e02c0cb441b7d5955af6967a8df4496d3489466071a56de4a8dfc28711624d2",
+          "rawPngDimensions": [
+            2064,
+            2752
+          ],
+          "sourceRevision": "ca15562393624dcc0b8de473e0504c9b0527f9bb",
+          "xcresult": "Test-DUNEUITests-2026.12.21_22-22-55-+0900.xcresult",
+          "selector": "DUNEUITests/AppStoreRatingUITests/testNativeRatingAfterWellnessLastNight",
+          "attachmentName": "StoreKit-review-Wellness-last-night-screen-0-2064x2752_0_B4BAFE04-8D20-4C8C-A785-A414C5A86C60.png",
+          "observed": {
+            "nativeDialog": true,
+            "stars": 5,
+            "dismissed": true,
+            "url": null
+          }
+        },
+        {
+          "route": "settings",
+          "capture": "ipad-settings.png",
+          "sha256": "b4b80b5cc2b70523075443f39057726387b90df78aac4e55b87276acaa1605b6",
+          "rawPngDimensions": [
+            2064,
+            2752
+          ],
+          "sourceRevision": "ca15562393624dcc0b8de473e0504c9b0527f9bb",
+          "xcresult": "Test-DUNEUITests-2026.12.21_22-22-55-+0900.xcresult",
+          "selector": "DUNEUITests/AppStoreRatingUITests/testSettingsRateDUNE",
+          "attachmentName": "Settings-About-Rate-DUNE-screen-0-2064x2752_0_82AA3F4B-591A-47C5-8975-4CD69510EFDB.png",
+          "observed": {
+            "nativeDialog": false,
+            "stars": null,
+            "dismissed": false,
+            "url": "https://apps.apple.com/app/id6759668686?action=write-review"
+          }
+        }
+      ]
+    },
+    {
+      "profile": "duo-folded",
+      "device": "iPhone Duo 접힘",
+      "runtime": "27.3",
+      "runs": [
+        {
+          "xcresult": "Test-DUNEUITests-2026.12.21_22-30-51-+0900.xcresult",
+          "sourceRevision": "167fa88b5e670af80ecafa48a7f3c18669df65fa",
+          "passedSelectors": [
+            "testNativeRatingAfterLifeQuickJournal",
+            "testNativeRatingAfterTodayCondition",
+            "testSettingsRateDUNE"
+          ],
+          "runStatus": "partial-pass-with-Wellness-timeout"
+        },
+        {
+          "xcresult": "Test-DUNEUITests-2026.12.21_22-38-32-+0900.xcresult",
+          "sourceRevision": "b37659ed315fd44a3a00ff5a4d20bf5029d76f32",
+          "passedSelectors": [
+            "testNativeRatingAfterWellnessLastNight"
+          ],
+          "runStatus": "passed"
+        }
+      ],
+      "passed": 4,
+      "failed": 0,
+      "testDurationsSeconds": {
+        "testNativeRatingAfterLifeQuickJournal": 47.202,
+        "testNativeRatingAfterTodayCondition": 23.645,
+        "testSettingsRateDUNE": 16.23,
+        "testNativeRatingAfterWellnessLastNight": 35.882
+      },
+      "screens": [
+        {
+          "route": "today",
+          "capture": "duo-folded-today.png",
+          "sha256": "05385e33c7929d1eb093111222012a94dd3eca754bd0501fb9d287be2091f8ef",
+          "rawPngDimensions": [
+            1398,
+            2034
+          ],
+          "sourceRevision": "167fa88b5e670af80ecafa48a7f3c18669df65fa",
+          "xcresult": "Test-DUNEUITests-2026.12.21_22-30-51-+0900.xcresult",
+          "selector": "DUNEUITests/AppStoreRatingUITests/testNativeRatingAfterTodayCondition",
+          "attachmentName": "StoreKit-review-Today-condition-screen-main-1398x2034_0_CBB6F0F1-2323-452B-8D87-5AFDB4C5A890.png",
+          "observed": {
+            "nativeDialog": true,
+            "stars": 5,
+            "dismissed": true,
+            "url": null
+          }
+        },
+        {
+          "route": "life",
+          "capture": "duo-folded-life.png",
+          "sha256": "766fac4cc36b7f3e07a7557029d059708c15cd670ba6208ef6bfad4c1aa8e919",
+          "rawPngDimensions": [
+            1398,
+            2034
+          ],
+          "sourceRevision": "167fa88b5e670af80ecafa48a7f3c18669df65fa",
+          "xcresult": "Test-DUNEUITests-2026.12.21_22-30-51-+0900.xcresult",
+          "selector": "DUNEUITests/AppStoreRatingUITests/testNativeRatingAfterLifeQuickJournal",
+          "attachmentName": "StoreKit-review-Life-quick-journal-screen-main-1398x2034_0_BDDC43C0-4F44-48B2-A41C-B91F3FB00E8F.png",
+          "observed": {
+            "nativeDialog": true,
+            "stars": 5,
+            "dismissed": true,
+            "url": null
+          }
+        },
+        {
+          "route": "wellness",
+          "capture": "duo-folded-wellness.png",
+          "sha256": "281f5ecd91ae53a6bcd4102b9d303866535cd4ca192e4f50c0958eb613d97c5d",
+          "rawPngDimensions": [
+            1398,
+            2034
+          ],
+          "sourceRevision": "b37659ed315fd44a3a00ff5a4d20bf5029d76f32",
+          "xcresult": "Test-DUNEUITests-2026.12.21_22-38-32-+0900.xcresult",
+          "selector": "DUNEUITests/AppStoreRatingUITests/testNativeRatingAfterWellnessLastNight",
+          "attachmentName": "StoreKit-review-Wellness-last-night-screen-main-1398x2034_0_5DD27CF7-B116-4F89-9314-E5BC8AC0B311.png",
+          "observed": {
+            "nativeDialog": true,
+            "stars": 5,
+            "dismissed": true,
+            "url": null
+          }
+        },
+        {
+          "route": "settings",
+          "capture": "duo-folded-settings.png",
+          "sha256": "ed760cf1065e9d9493e8085d1621c5f68a0df166544e20aff73b3972795e8273",
+          "rawPngDimensions": [
+            1398,
+            2034
+          ],
+          "sourceRevision": "167fa88b5e670af80ecafa48a7f3c18669df65fa",
+          "xcresult": "Test-DUNEUITests-2026.12.21_22-30-51-+0900.xcresult",
+          "selector": "DUNEUITests/AppStoreRatingUITests/testSettingsRateDUNE",
+          "attachmentName": "Settings-About-Rate-DUNE-screen-main-1398x2034_0_EB072BD0-8ADB-402C-9AC4-314AF53FEA7A.png",
+          "observed": {
+            "nativeDialog": false,
+            "stars": null,
+            "dismissed": false,
+            "url": "https://apps.apple.com/app/id6759668686?action=write-review"
+          }
+        }
+      ],
+      "displayReadback": {
+        "before": {
+          "displays": [
+            {
+              "displayId": 1,
+              "name": "LCD",
+              "active": true
+            },
+            {
+              "displayId": 3,
+              "name": "LCD-1",
+              "active": false
+            }
+          ],
+          "orientation": "portrait"
+        },
+        "after": {
+          "displays": [
+            {
+              "displayId": 1,
+              "name": "LCD",
+              "active": true
+            },
+            {
+              "displayId": 3,
+              "name": "LCD-1",
+              "active": false
+            }
+          ],
+          "orientation": "portrait"
+        }
+      },
+      "earlierRunDisplayReadback": {
+        "before": {
+          "displays": [
+            {
+              "displayId": 1,
+              "name": "LCD",
+              "active": true
+            },
+            {
+              "displayId": 3,
+              "name": "LCD-1",
+              "active": false
+            }
+          ],
+          "orientation": "portrait"
+        },
+        "after": {
+          "displays": [
+            {
+              "displayId": 1,
+              "name": "LCD",
+              "active": true
+            },
+            {
+              "displayId": 3,
+              "name": "LCD-1",
+              "active": false
+            }
+          ],
+          "orientation": "portrait"
+        }
+      }
+    },
+    {
+      "profile": "duo-unfolded",
+      "device": "iPhone Duo 펼침",
+      "runtime": "27.3",
+      "runs": [
+        {
+          "xcresult": "Test-DUNEUITests-2026.12.21_22-39-43-+0900.xcresult",
+          "sourceRevision": "b37659ed315fd44a3a00ff5a4d20bf5029d76f32",
+          "passedSelectors": [
+            "testNativeRatingAfterLifeQuickJournal",
+            "testNativeRatingAfterTodayCondition",
+            "testNativeRatingAfterWellnessLastNight",
+            "testSettingsRateDUNE"
+          ],
+          "runStatus": "passed"
+        }
+      ],
+      "passed": 4,
+      "failed": 0,
+      "testDurationsSeconds": {
+        "testNativeRatingAfterLifeQuickJournal": 45.387,
+        "testNativeRatingAfterTodayCondition": 24.619,
+        "testNativeRatingAfterWellnessLastNight": 32.715,
+        "testSettingsRateDUNE": 17.719
+      },
+      "screens": [
+        {
+          "route": "today",
+          "capture": "duo-unfolded-today.png",
+          "sha256": "86f34d92ac52681f1114663312cef908c228b63eb67a7c7df82b952b286261a2",
+          "rawPngDimensions": [
+            2006,
+            2852
+          ],
+          "sourceRevision": "b37659ed315fd44a3a00ff5a4d20bf5029d76f32",
+          "xcresult": "Test-DUNEUITests-2026.12.21_22-39-43-+0900.xcresult",
+          "selector": "DUNEUITests/AppStoreRatingUITests/testNativeRatingAfterTodayCondition",
+          "attachmentName": "StoreKit-review-Today-condition-screen-main-2006x2852_0_DA5A85A0-8249-406C-8BD5-8C134F036921.png",
+          "observed": {
+            "nativeDialog": true,
+            "stars": 5,
+            "dismissed": true,
+            "url": null
+          }
+        },
+        {
+          "route": "life",
+          "capture": "duo-unfolded-life.png",
+          "sha256": "b8496f7820a57a5ce72c33a5485a0773e2efe689329dc5aed70f6e72d6486b24",
+          "rawPngDimensions": [
+            2006,
+            2852
+          ],
+          "sourceRevision": "b37659ed315fd44a3a00ff5a4d20bf5029d76f32",
+          "xcresult": "Test-DUNEUITests-2026.12.21_22-39-43-+0900.xcresult",
+          "selector": "DUNEUITests/AppStoreRatingUITests/testNativeRatingAfterLifeQuickJournal",
+          "attachmentName": "StoreKit-review-Life-quick-journal-screen-main-2006x2852_0_9C14339E-2F5D-4337-8FC6-5B8B31894860.png",
+          "observed": {
+            "nativeDialog": true,
+            "stars": 5,
+            "dismissed": true,
+            "url": null
+          }
+        },
+        {
+          "route": "wellness",
+          "capture": "duo-unfolded-wellness.png",
+          "sha256": "50bd416b7f82f92cfcecc24847523f7305d4c95a8e04a739660bebaaf5609afa",
+          "rawPngDimensions": [
+            2006,
+            2852
+          ],
+          "sourceRevision": "b37659ed315fd44a3a00ff5a4d20bf5029d76f32",
+          "xcresult": "Test-DUNEUITests-2026.12.21_22-39-43-+0900.xcresult",
+          "selector": "DUNEUITests/AppStoreRatingUITests/testNativeRatingAfterWellnessLastNight",
+          "attachmentName": "StoreKit-review-Wellness-last-night-screen-main-2006x2852_0_2EE44560-D2F0-49AB-9A2B-EA7B61AAF47B.png",
+          "observed": {
+            "nativeDialog": true,
+            "stars": 5,
+            "dismissed": true,
+            "url": null
+          }
+        },
+        {
+          "route": "settings",
+          "capture": "duo-unfolded-settings.png",
+          "sha256": "340f6e69ad31977691e4bafc5b96ce1334c07fafe92f997a83b671d10ba357c9",
+          "rawPngDimensions": [
+            2006,
+            2852
+          ],
+          "sourceRevision": "b37659ed315fd44a3a00ff5a4d20bf5029d76f32",
+          "xcresult": "Test-DUNEUITests-2026.12.21_22-39-43-+0900.xcresult",
+          "selector": "DUNEUITests/AppStoreRatingUITests/testSettingsRateDUNE",
+          "attachmentName": "Settings-About-Rate-DUNE-screen-main-2006x2852_0_3440D265-9BA3-4086-86A0-5AA825472876.png",
+          "observed": {
+            "nativeDialog": false,
+            "stars": null,
+            "dismissed": false,
+            "url": "https://apps.apple.com/app/id6759668686?action=write-review"
+          }
+        }
+      ],
+      "displayReadback": {
+        "before": {
+          "displays": [
+            {
+              "displayId": 1,
+              "name": "LCD",
+              "active": false
+            },
+            {
+              "displayId": 3,
+              "name": "LCD-1",
+              "active": true
+            }
+          ],
+          "orientation": "landscapeRight"
+        },
+        "after": {
+          "displays": [
+            {
+              "displayId": 1,
+              "name": "LCD",
+              "active": false
+            },
+            {
+              "displayId": 3,
+              "name": "LCD-1",
+              "active": true
+            }
+          ],
+          "orientation": "landscapeRight"
+        }
+      }
+    }
+  ]
+}

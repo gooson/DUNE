@@ -9,7 +9,7 @@ status: in-progress
 
 2026-12-21 사용자 승인 [H06 신체 기록](body-records-redesign-proposal.html)과 [H21 인바디 결과](inbody-detail-redesign-proposal.html)는 측정 이벤트·출처와 지표별 추이, 결과지 전체의 시각화 계약을 보존한다. 예시는 합성 데이터로 실제 앱 캡처와 구분한다.
 
-2026-12-21 [App Store 평점 요청 확장 시안](app-store-rating-expansion-proposal.html)은 T04 컨디션 확인(서로 다른 5일), L01 습관 기록(서로 다른 3일), H17 지난밤 수면 확인(서로 다른 3일)과 S11 설정의 직접 평가 메뉴를 제안한다. 자동 요청은 기존 운동 경로와 공통 버전별 한도를 사용하며, 안정된 화면에서 2초 후 Apple 평점 요청을 시도한다. 기존 앱 캡처를 바탕으로 만든 승인 전 인터랙티브 시안이다.
+2026-12-21 [App Store 평점 요청 확장 시안](app-store-rating-expansion-proposal.html)은 T04 컨디션 확인(서로 다른 5일), L01 습관 기록(서로 다른 3일), H17 지난밤 수면 확인(서로 다른 3일)과 S11 설정의 직접 평가 메뉴를 제안한다. 자동 요청은 기존 운동 경로와 공통 버전별 한도를 사용하며, 안정된 화면에서 2초 후 Apple 평점 요청을 시도한다. 기존 앱 캡처를 바탕으로 만든 승인 후 구현된 인터랙티브 시안이다. [실제 화면과 기기별 결과](../phone-design-map/actual/rating-expansion-2026-12-21/index.html)를 확인한다.
 
 2026-12-21 [운동 후 App Store 평점 요청 시안](app-store-rating-proposal.html)은 W10의 강도 입력·메모·공유를 마치고 기존 화면으로 돌아온 뒤의 제안이다. [운동 완료](app-store-rating-proposal.html?state=done) · [2초 대기](app-store-rating-proposal.html?state=wait) · [iPad 다크](app-store-rating-proposal.html?device=ipad&surface=dark) · [다른 작업 시작](app-store-rating-proposal.html?state=cancel) · [시스템 미표시](app-store-rating-proposal.html?state=silent)를 비교한다. 기존 앱 캡처에 시스템 창 예시를 합성한 승인 전 시안이다.
 
