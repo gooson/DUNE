@@ -232,7 +232,7 @@
     },
     {
       "screen_id": "P09",
-      "title": "앨범 영상 분석 완료",
+      "title": "앨범 영상 분석 · 관절 검출 없음",
       "file": "iphone-imported-report.png",
       "sha256": "fb77e672923ba8b695c1f7c4bc179a22e7192a2f17098098a3182243cfe16768",
       "pixels": [
@@ -277,5 +277,35 @@
         "testVideoImportAndSaveStandaloneAnalysis": "영상 가져오기 확인 · 이후 저장 스위치 테스트 실패"
       }
     }
-  ]
+  ],
+  "verification_status": {
+    "iphone_passed_unique": 8,
+    "iphone_required_unique": 10,
+    "pending_selectors": [
+      "testPreviousSetAndMissingCalibration",
+      "testVideoImportAndSaveStandaloneAnalysis"
+    ],
+    "pending_devices": [
+      "iPad",
+      "Duo folded",
+      "Duo unfolded",
+      "Watch"
+    ],
+    "blocked_attempts": [
+      {
+        "source_revision": "ed5d20a74ced35af11d9b629cacf54073f40356b",
+        "status": "not started",
+        "exit_code": 2,
+        "reason": "repository simulator test lock remained busy for 60s",
+        "scope": "repository"
+      },
+      {
+        "source_revision": "dce39eaddfa8d21c200defbb8d5785eecf922f9c",
+        "status": "not started",
+        "exit_code": 2,
+        "reason": "repository simulator test lock remained busy for 60s",
+        "scope": "user-approved worktree slot"
+      }
+    ]
+  }
 }
