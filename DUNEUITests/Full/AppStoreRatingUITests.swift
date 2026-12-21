@@ -207,16 +207,16 @@ final class AppStoreRatingUITests: SeededUITestBaseCase {
     }
 
     private func captureScreens(named name: String, hierarchy: XCUIApplication) {
-        for (index, screen) in XCUIScreen.screens.enumerated() {
-            let shot = screen.screenshot()
-            let image = shot.image
-            let width = image.cgImage?.width ?? Int(image.size.width * image.scale)
-            let height = image.cgImage?.height ?? Int(image.size.height * image.scale)
-            let screenshot = XCTAttachment(screenshot: shot)
-            screenshot.name = "\(name)-screen-\(index)-\(width)x\(height)"
-            screenshot.lifetime = .keepAlways
-            add(screenshot)
-        }
+        // Duo has an inactive display whose screenshot API can fail. The main
+        // display captures the entire active viewport, including system dialogs.
+        let shot = XCUIScreen.main.screenshot()
+        let image = shot.image
+        let width = image.cgImage?.width ?? Int(image.size.width * image.scale)
+        let height = image.cgImage?.height ?? Int(image.size.height * image.scale)
+        let screenshot = XCTAttachment(screenshot: shot)
+        screenshot.name = "\(name)-screen-main-\(width)x\(height)"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
         let accessibility = XCTAttachment(string: hierarchy.debugDescription)
         accessibility.name = "\(name)-AX"
         accessibility.lifetime = .keepAlways
