@@ -213,11 +213,11 @@ struct RealtimePostureView: View {
                 Button {
                     closeAfterDiscard = false
                     confirmDiscard = true
-                } label: { cameraAction("Cancel", systemImage: "xmark") }
+                } label: { Self.cameraAction("Cancel", systemImage: "xmark") }
                     .accessibilityIdentifier("form-coach-cancel-recording")
             } else {
                 PhotosPicker(selection: $selectedVideo, matching: .videos) {
-                    cameraAction("Album", systemImage: "photo.on.rectangle")
+                    Self.cameraAction("Album", systemImage: "photo.on.rectangle")
                 }
                 .accessibilityIdentifier("form-coach-album")
             }
@@ -239,7 +239,7 @@ struct RealtimePostureView: View {
             Button {
                 viewModel.stop()
                 showLibrary = true
-            } label: { cameraAction("Reports", systemImage: "list.bullet.rectangle") }
+            } label: { Self.cameraAction("Reports", systemImage: "list.bullet.rectangle") }
             .accessibilityIdentifier("form-coach-library")
             .disabled(viewModel.isRecording || viewModel.isPreparingRecording)
         }
@@ -252,7 +252,7 @@ struct RealtimePostureView: View {
         .disabled(viewModel.isAnalyzing || isImporting)
     }
 
-    private func cameraAction(_ title: LocalizedStringKey, systemImage: String) -> some View {
+    private nonisolated static func cameraAction(_ title: LocalizedStringKey, systemImage: String) -> some View {
         VStack(spacing: DS.Spacing.xs) {
             Image(systemName: systemImage).font(.title3)
             Text(title)
