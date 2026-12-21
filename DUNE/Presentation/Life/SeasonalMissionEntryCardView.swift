@@ -99,12 +99,10 @@ struct SeasonalMissionEntryCard: View {
                 }
                 .fixedSize(horizontal: true, vertical: false)
                 VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                    HStack(spacing: DS.Spacing.sm) {
-                        statusBadge(status)
-                        Text(occurrence.definition.title.localized)
-                            .font(.subheadline.weight(.semibold))
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
+                    statusBadge(status)
+                    Text(occurrence.definition.title.localized)
+                        .font(.subheadline.weight(.semibold))
+                        .fixedSize(horizontal: false, vertical: true)
                     if let progress { progressLabel(progress) }
                 }
             }

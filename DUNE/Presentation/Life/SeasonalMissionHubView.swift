@@ -9,6 +9,7 @@ struct SeasonalMissionHubView: View {
     let model: SeasonalMissionModel
 
     @Environment(\.appTheme) private var theme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var selectedYear: Int
     @State private var collectionScope: BadgeCollectionScope
     @State private var workoutBadges: [WorkoutCollectionBadge] = []
@@ -31,12 +32,57 @@ struct SeasonalMissionHubView: View {
     }
 
     var body: some View {
+        collectionWithFilterObservers
+        .onChange(of: model.awards.count) { rebuild() }
+        .onChange(of: model.isRefreshing) { rebuild() }
+        .onChange(of: model.referenceDate) { rebuild() }
+        .onChange(of: model.currentEditionYear) { oldYear, newYear in
+            if selectedYear == oldYear { selectedYear = newYear }
+        }
+        .onChange(of: model.availableYears) { ensureSelectedYearAvailable() }
+        .onChange(of: model.interestRegions) { rebuild() }
+    }
+
+    private var collectionWithFilterObservers: some View {
+        collectionWithLifecycle
+        .onChange(of: selectedYear, initial: true) { rebuild() }
+        .onChange(of: scope) { filter = .all; rebuild() }
+        .onChange(of: filter) { rebuild() }
+        .onChange(of: query) { rebuild() }
+        .onChange(of: continent) { rebuild() }
+        .onChange(of: interestsOnly) { rebuild() }
+    }
+
+    private var collectionWithLifecycle: some View {
+        collectionScroll
+        .refreshable {
+            await model.refreshLastEvidence()
+            workoutBadges = PersonalRecordStore.shared.collectionBadges()
+        }
+        .background { DetailWaveBackground() }
+        .navigationTitle("")
+        .navigationBarTitleDisplayMode(.inline)
+        .accessibilityIdentifier("seasonal-mission-hub")
+        .onAppear { workoutBadges = PersonalRecordStore.shared.collectionBadges() }
+        .onReceive(NotificationCenter.default.publisher(for: .workoutBadgeCollectionDidChange).receive(on: DispatchQueue.main)) { _ in
+            workoutBadges = PersonalRecordStore.shared.collectionBadges()
+        }
+    }
+
+    private var collectionScroll: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.xl) {
-                HStack {
-                    Text("Badge Collection").font(.largeTitle.bold()).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
-                    Spacer(minLength: DS.Spacing.sm)
-                    if collectionScope == .seasonal { yearPicker }
+                if dynamicTypeSize.isAccessibilitySize {
+                    VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                        collectionTitle
+                        if collectionScope == .seasonal { yearPicker }
+                    }
+                } else {
+                    HStack {
+                        collectionTitle
+                        Spacer(minLength: DS.Spacing.sm)
+                        if collectionScope == .seasonal { yearPicker }
+                    }
                 }
                 collectionScopePicker
                 switch collectionScope {
@@ -57,38 +103,22 @@ struct SeasonalMissionHubView: View {
             .frame(maxWidth: 920)
             .frame(maxWidth: .infinity)
         }
-        .refreshable {
-            await model.refreshLastEvidence()
-            workoutBadges = PersonalRecordStore.shared.collectionBadges()
-        }
-        .background { DetailWaveBackground() }
-        .navigationTitle("")
-        .navigationBarTitleDisplayMode(.inline)
-        .accessibilityIdentifier("seasonal-mission-hub")
-        .onAppear { workoutBadges = PersonalRecordStore.shared.collectionBadges() }
-        .onReceive(NotificationCenter.default.publisher(for: .workoutBadgeCollectionDidChange).receive(on: DispatchQueue.main)) { _ in
-            workoutBadges = PersonalRecordStore.shared.collectionBadges()
-        }
-        .onChange(of: selectedYear, initial: true) { rebuild() }
-        .onChange(of: scope) { filter = .all; rebuild() }
-        .onChange(of: filter) { rebuild() }
-        .onChange(of: query) { rebuild() }
-        .onChange(of: continent) { rebuild() }
-        .onChange(of: interestsOnly) { rebuild() }
-        .onChange(of: model.awards.count) { rebuild() }
-        .onChange(of: model.isRefreshing) { rebuild() }
-        .onChange(of: model.referenceDate) { rebuild() }
-        .onChange(of: model.currentEditionYear) { oldYear, newYear in
-            if selectedYear == oldYear { selectedYear = newYear }
-        }
-        .onChange(of: model.availableYears) {
-            if !model.availableYears.contains(selectedYear) { selectedYear = model.currentEditionYear }
-        }
-        .onChange(of: model.interestRegions) { rebuild() }
+    }
+
+    private func ensureSelectedYearAvailable() {
+        if !model.availableYears.contains(selectedYear) { selectedYear = model.currentEditionYear }
+    }
+
+    private var collectionTitle: some View {
+        Text("Badge Collection").font(.largeTitle.bold())
+            .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
     }
 
     private var collectionScopePicker: some View {
-        HStack(spacing: DS.Spacing.lg) {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: DS.Spacing.xs))
+            : AnyLayout(HStackLayout(spacing: DS.Spacing.lg))
+        return layout {
             collectionScopeButton("All", scope: .all)
             collectionScopeButton("Workout", scope: .workout)
             collectionScopeButton("Seasonal", scope: .seasonal)
@@ -129,14 +159,14 @@ struct SeasonalMissionHubView: View {
             if dated.isEmpty && undated.isEmpty {
                 ContentUnavailableView("No badges earned yet", systemImage: "medal")
             }
-            if !dated.isEmpty {
+            if !dated.isEmpty || !undated.isEmpty {
                 HStack {
                     Text("Recently Earned").font(.headline)
                     Spacer()
                     Text("\(dated.count + undated.count) badges").font(.caption).foregroundStyle(.secondary)
                 }
-                UnifiedEarnedBadgeGrid(items: dated, model: model)
             }
+            if !dated.isEmpty { UnifiedEarnedBadgeGrid(items: dated, model: model) }
             if !undated.isEmpty {
                 VStack(alignment: .leading, spacing: DS.Spacing.md) {
                     Text("Date Unknown").font(.headline)
@@ -183,7 +213,10 @@ struct SeasonalMissionHubView: View {
     private var worldCollection: some View {
         VStack(alignment: .leading, spacing: DS.Spacing.lg) {
             HeroCard(tintColor: theme.accentColor) {
-                HStack(spacing: DS.Spacing.lg) {
+                let layout = dynamicTypeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.md))
+                    : AnyLayout(HStackLayout(spacing: DS.Spacing.lg))
+                layout {
                     if let worldRepresentative {
                         SeasonalMissionArtworkView(occurrence: worldRepresentative, artworkVersion: model.awards[worldRepresentative.id]?.artworkVersion)
                             .frame(width: 96, height: 96)
@@ -385,7 +418,10 @@ private struct WorkoutBadgeCollectionView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: DS.Spacing.xl) {
             HeroCard(tintColor: theme.accentColor) {
-                HStack(spacing: DS.Spacing.md) {
+                let layout = dynamicTypeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.md))
+                    : AnyLayout(HStackLayout(spacing: DS.Spacing.md))
+                layout {
                     VStack(alignment: .leading, spacing: DS.Spacing.xs) {
                         Text("Activity Medals").font(.subheadline).foregroundStyle(.secondary)
                         Text(badges.filter { $0.isUnlocked && !$0.isCumulativeGoal }.count.formatted())
@@ -623,6 +659,7 @@ private struct SeasonalMissionCountryView: View {
     @Binding var selectedYear: Int
     private var years: [Int] { model.availableYears }
     @Environment(\.appTheme) private var theme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var filter = SeasonalMissionFilter.all
     @State private var tiles: [SeasonalMissionTile] = []
     @State private var representative: SeasonalMissionOccurrence?
@@ -632,12 +669,15 @@ private struct SeasonalMissionCountryView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.xl) {
-                HStack {
+                let headerLayout = dynamicTypeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.sm))
+                    : AnyLayout(HStackLayout(spacing: DS.Spacing.sm))
+                headerLayout {
                     Text(SeasonalMissionRegionRow.name(for: regionCode))
                         .font(.largeTitle.bold())
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityAddTraits(.isHeader)
-                    Spacer()
+                    if !dynamicTypeSize.isAccessibilitySize { Spacer() }
                     Picker("Edition", selection: $selectedYear) {
                         ForEach(years, id: \.self) { Text($0.formatted(.number.grouping(.never))).tag($0) }
                     }
@@ -653,7 +693,10 @@ private struct SeasonalMissionCountryView: View {
                 .tint(theme.accentColor)
                 .accessibilityIdentifier("seasonal-country-interest")
                 HeroCard(tintColor: theme.accentColor) {
-                    HStack(spacing: DS.Spacing.lg) {
+                    let layout = dynamicTypeSize.isAccessibilitySize
+                        ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.md))
+                        : AnyLayout(HStackLayout(spacing: DS.Spacing.lg))
+                    layout {
                         if let representative {
                             SeasonalMissionArtworkView(occurrence: representative, artworkVersion: model.awards[representative.id]?.artworkVersion).frame(width: 110, height: 110)
                         }

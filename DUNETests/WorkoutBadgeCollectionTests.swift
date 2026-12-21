@@ -152,6 +152,17 @@ struct WorkoutBadgeCollectionTests {
         }
     }
 
+    @Test func milestoneReceiptKeyRejectsMismatchedMetricAndTier() {
+        let valid = WorkoutMilestoneAchievement(metric: .distanceMeters, tier: 1, threshold: 5_000, achievedValue: 6_000)
+        let wrongMetric = WorkoutMilestoneAchievement(metric: .stepCount, tier: 1, threshold: 5_000, achievedValue: 6_000)
+        let wrongTier = WorkoutMilestoneAchievement(metric: .distanceMeters, tier: 2, threshold: 5_000, achievedValue: 6_000)
+        let key = "milestone-running-distanceMeters-tier-1"
+        for (milestone, expected) in [(valid, true), (wrongMetric, false), (wrongTier, false)] {
+            let receipt = WorkoutBadgeReceipt(award: .init(activityType: .running, kind: .milestone(milestone)), earnedAt: date, workoutID: "workout")
+            #expect(receipt.isValid(for: key) == expected)
+        }
+    }
+
     @Test func receiptValidationAndCompatibleEnrichment() {
         let award = WorkoutBadgeAward(activityType: .running, kind: .personalRecord(.longestDistance, value: 6_000))
         let full = WorkoutBadgeReceipt(award: award, earnedAt: date, workoutID: "one")

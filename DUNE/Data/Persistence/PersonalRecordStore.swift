@@ -170,6 +170,7 @@ final class PersonalRecordStore: @unchecked Sendable {
             if didChange { NotificationCenter.default.post(name: .workoutBadgeCollectionDidChange, object: nil) }
         }
         var state = loadRewardState()
+        Self.promoteLegacyReceipts(in: &state)
         let currentUnlocked = Set(state.unlockedBadges)
         let newlyUnlocked = WorkoutBadgeDefinition.evaluateUnlocks(
             stats: stats,
@@ -192,7 +193,8 @@ final class PersonalRecordStore: @unchecked Sendable {
     /// Includes the catalog and every persisted unlocked identity without manufacturing crossed tiers.
     func collectionBadges() -> [WorkoutCollectionBadge] {
         Self.withMutationLock {
-            let state = loadRewardState()
+            var state = loadRewardState()
+            Self.promoteLegacyReceipts(in: &state)
             let unlocked = Set(state.unlockedBadges)
             let receipts = state.badgeReceipts ?? [:]
             let definitions = WorkoutBadgeDefinition.allDefinitions(unlockedKeys: unlocked,
@@ -248,6 +250,7 @@ final class PersonalRecordStore: @unchecked Sendable {
             if didChange { NotificationCenter.default.post(name: .workoutBadgeCollectionDidChange, object: nil) }
         }
         var state = loadRewardState()
+        Self.promoteLegacyReceipts(in: &state)
         let previousSummary = summary(from: state)
         func unchanged() -> WorkoutRewardOutcome {
             WorkoutRewardOutcome(events: [], representativeEvent: nil, unlockedBadges: [], summary: summary(from: state))
@@ -535,9 +538,13 @@ final class PersonalRecordStore: @unchecked Sendable {
 
     private func loadRewardState() -> RewardState {
         guard let data = defaults.data(forKey: rewardStateKey),
-              var decoded = try? JSONDecoder().decode(RewardState.self, from: data) else {
+              let decoded = try? JSONDecoder().decode(RewardState.self, from: data) else {
             return RewardState()
         }
+        return decoded
+    }
+
+    private static func promoteLegacyReceipts(in decoded: inout RewardState) {
         // Promote exact legacy evidence before any subsequent history trimming.
         for key in decoded.unlockedBadges where decoded.badgeReceipts?[key] == nil {
             if let receipt = Self.legacyReceipt(for: key, history: decoded.history) {
@@ -545,7 +552,6 @@ final class PersonalRecordStore: @unchecked Sendable {
                 decoded.badgeReceipts?[key] = receipt
             }
         }
-        return decoded
     }
 
     static func legacyReceipt(for key: String, history: [WorkoutRewardEvent]) -> WorkoutBadgeReceipt? {
