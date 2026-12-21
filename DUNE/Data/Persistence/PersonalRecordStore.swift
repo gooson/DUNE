@@ -12,6 +12,13 @@ final class PersonalRecordStore: @unchecked Sendable {
     private let defaults: UserDefaults
     private let recordKeyPrefix: String
     private let rewardStateKey: String
+    // Derived display only; refreshing a collection never consumes a new PR reward.
+    private var collectionRecords: [String: WorkoutBadgeCurrentRecord] = [:]
+    private var collectionStats: BadgeEvaluationStats?
+    private var historyBadgeStats: BadgeEvaluationStats?
+    private var liveBadgeStats: BadgeEvaluationStats?
+    private var collectionExcludedWorkoutIDs: Set<String> = []
+    private var collectionStairWorkouts: [WorkoutActivityType: WorkoutBadgeStairWorkout] = [:]
 
     private static let maxRewardHistoryEntries = 500
     private static let maxProcessedWorkoutEntries = 2_000
@@ -95,7 +102,13 @@ final class PersonalRecordStore: @unchecked Sendable {
         _ workout: WorkoutSummary
     ) -> (newTypes: [PersonalRecordType], previous: [PersonalRecordType: PersonalRecord]) {
         Self.mutationLock.lock()
-        defer { Self.mutationLock.unlock() }
+        var notifyCollection = false
+        defer {
+            Self.mutationLock.unlock()
+            if notifyCollection {
+                NotificationCenter.default.post(name: .workoutBadgeCollectionDidChange, object: nil)
+            }
+        }
         let existing = readRecords(for: workout.activityType)
         let newTypes = PersonalRecordService.detectNewRecords(workout: workout, existingRecords: existing)
         let previousWinners = existing.compactMap { $0.value.workoutID == workout.id ? $0.key : nil }
@@ -109,6 +122,12 @@ final class PersonalRecordStore: @unchecked Sendable {
             }
         }
         if updated != existing { saveRecords(updated, for: workout.activityType) }
+        if !newTypes.isEmpty {
+            let unlocked = Set(loadRewardState().unlockedBadges)
+            notifyCollection = newTypes.contains {
+                unlocked.contains("pr-\(workout.activityType.rawValue)-\($0.rawValue)")
+            }
+        }
         return (newTypes, existing)
     }
 
@@ -159,6 +178,10 @@ final class PersonalRecordStore: @unchecked Sendable {
             if didChange { NotificationCenter.default.post(name: .workoutBadgeCollectionDidChange, object: nil) }
         }
         var state = loadRewardState()
+        liveBadgeStats = stats
+        let updatedStats = historyBadgeStats?.mergingKnownEvidence(stats) ?? stats
+        didChange = collectionStats != updatedStats
+        collectionStats = updatedStats
         Self.promoteLegacyReceipts(in: &state)
         let currentUnlocked = Set(state.unlockedBadges)
         let newlyUnlocked = WorkoutBadgeDefinition.evaluateUnlocks(
@@ -189,15 +212,26 @@ final class PersonalRecordStore: @unchecked Sendable {
             let definitions = WorkoutBadgeDefinition.allDefinitions(unlockedKeys: unlocked,
                 eventDates: receipts.filter { $0.value.isValid(for: $0.key) }.mapValues(\.earnedAt))
             let catalog = Dictionary(uniqueKeysWithValues: definitions.map { ($0.id, $0) })
+            let currentGoals = collectionStats.map(WorkoutBadgeDefinition.progressByID(stats:)) ?? [:]
+            var cachedRecords: [WorkoutActivityType: [PersonalRecordType: PersonalRecord]] = [:]
             return unlocked.union(catalog.keys).sorted().map { key in
                 let receipt = receipts[key].flatMap { $0.isValid(for: key) ? $0 : nil }
                 var award = receipt?.award
                 var definition = catalog[key]
+                var currentRecord = collectionRecords[key]
+                var latestStairWorkout: WorkoutBadgeStairWorkout?
                 for activity in WorkoutActivityType.allCases {
                     let prPrefix = "pr-\(activity.rawValue)-"
                     let milestonePrefix = "milestone-\(activity.rawValue)-"
                     if key.hasPrefix(prPrefix), let type = PersonalRecordType(rawValue: String(key.dropFirst(prPrefix.count))) {
                         if award == nil { award = .init(activityType: activity, kind: .personalRecord(type, value: nil)) }
+                        latestStairWorkout = collectionStairWorkouts[activity]
+                        if cachedRecords[activity] == nil { cachedRecords[activity] = readRecords(for: activity) }
+                        if let record = cachedRecords[activity]?[type], record.value.isFinite, record.value > 0,
+                           record.date.timeIntervalSinceReferenceDate.isFinite, !collectionExcludedWorkoutIDs.contains(record.workoutID) {
+                            let cached = WorkoutBadgeCurrentRecord(value: record.value, date: record.date, workoutID: record.workoutID)
+                            currentRecord = cached.preferred(to: currentRecord, lowerIsBetter: type == .fastestPace)
+                        }
                     } else if key.hasPrefix(milestonePrefix),
                               let condition = WorkoutActivityType.milestoneThreshold(forKey: String(key.dropFirst(milestonePrefix.count))) {
                         // This value formats the condition only, never the original achieved amount.
@@ -206,11 +240,13 @@ final class PersonalRecordStore: @unchecked Sendable {
                         definition = WorkoutBadgeDefinition(id: key, category: .milestone, name: activity.typeName,
                             description: threshold.thresholdLabel, iconName: "medal.fill", isUnlocked: true,
                             unlockedDate: receipt?.earnedAt)
+                        latestStairWorkout = collectionStairWorkouts[activity]
                     }
                 }
                 return WorkoutCollectionBadge(id: key, award: award, definition: definition,
                     earnedAt: receipt?.earnedAt, isUnlocked: unlocked.contains(key),
-                    workoutID: receipt?.workoutID, isReconstructed: receipt?.reconstructed == true)
+                    workoutID: receipt?.workoutID, isReconstructed: receipt?.reconstructed == true,
+                    currentRecord: currentRecord, goalProgress: currentGoals[key], latestStairWorkout: latestStairWorkout)
             }
         }
     }
@@ -222,15 +258,18 @@ final class PersonalRecordStore: @unchecked Sendable {
         }
     }
 
-    /// Replay historical conditions outside the mutation lock, then merge metadata into the current state.
-    /// The award ledger, unlocked keys, PR winners and points are untouched.
+    /// Replay historical conditions outside the mutation lock and publish current record evidence.
+    /// The award ledger, unlocked keys, PR winners and points are unchanged.
     @discardableResult
     func restoreBadgeDates(
-        sessions: [WorkoutBadgeHistoryRecovery.Session], now: Date = .now, calendar: Calendar = .current
+        sessions: [WorkoutBadgeHistoryRecovery.Session], now: Date = .now, calendar: Calendar = .current,
+        excluding tombstones: Set<String> = []
     ) -> Int {
         let snapshot = Self.withMutationLock {
             let state = loadRewardState()
-            let records = Dictionary(uniqueKeysWithValues: WorkoutActivityType.allCases.map { ($0, readRecords(for: $0)) })
+            let records = Dictionary(uniqueKeysWithValues: WorkoutActivityType.allCases.map {
+                ($0, readRecords(for: $0).filter { !tombstones.contains($0.value.workoutID) })
+            })
             let processed = state.processedWorkoutSignatures.compactMapValues { raw -> Set<String>? in
                 guard let signature = RewardSignature(raw) else { return nil }
                 var keys = Set(signature.credited.map { "pr-\(signature.activity)-\($0.rawValue)" })
@@ -241,16 +280,16 @@ final class PersonalRecordStore: @unchecked Sendable {
             }
             return (Set(state.unlockedBadges), state.history, records, processed)
         }
-        let recovered = WorkoutBadgeHistoryRecovery.recover(
+        let analysis = WorkoutBadgeHistoryRecovery.analyze(
             unlocked: snapshot.0, sessions: sessions, history: snapshot.1,
             records: snapshot.2, processedBadgeKeys: snapshot.3, now: now, calendar: calendar)
-        let count = Self.withMutationLock {
+        let (count, displayChanged) = Self.withMutationLock {
             var state = loadRewardState()
             let original = state.badgeReceipts ?? [:]
             Self.promoteLegacyReceipts(in: &state)
             var receipts = state.badgeReceipts ?? [:]
             for key in Set(state.unlockedBadges) {
-                guard let candidate = recovered[key] else { continue }
+                guard let candidate = analysis.receipts[key] else { continue }
                 receipts[key] = receipts[key]?.supplementing(candidate) ?? candidate
             }
             let changed = receipts.filter { original[$0.key] != $0.value }.count
@@ -258,9 +297,21 @@ final class PersonalRecordStore: @unchecked Sendable {
                 state.badgeReceipts = receipts
                 saveRewardState(state)
             }
-            return changed
+            let records = analysis.currentRecords.filter { state.unlockedBadges.contains($0.key) }
+            if collectionExcludedWorkoutIDs != tombstones { liveBadgeStats = nil }
+            historyBadgeStats = analysis.stats
+            let updatedStats = liveBadgeStats.map(analysis.stats.mergingKnownEvidence) ?? analysis.stats
+            let displayChanged = collectionRecords != records || collectionStats != updatedStats
+                || collectionStairWorkouts != analysis.latestStairWorkouts
+            collectionRecords = records
+            collectionStats = updatedStats
+            collectionExcludedWorkoutIDs = tombstones
+            collectionStairWorkouts = analysis.latestStairWorkouts
+            return (changed, displayChanged)
         }
-        if count > 0 { NotificationCenter.default.post(name: .workoutBadgeCollectionDidChange, object: nil) }
+        if count > 0 || displayChanged {
+            NotificationCenter.default.post(name: .workoutBadgeCollectionDidChange, object: nil)
+        }
         return count
     }
 

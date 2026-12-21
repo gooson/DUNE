@@ -17,7 +17,6 @@ final class WorkoutBadgeDateRestore {
             return
         }
         let store = PersonalRecordStore.shared
-        guard store.needsBadgeDateRecovery() else { return }
         isRestoring = true
         let now = Date()
         let records: [ExerciseRecord]
@@ -45,7 +44,7 @@ final class WorkoutBadgeDateRestore {
                 workouts = []
             }
             let sessions = WorkoutBadgeHistoryRecovery.sessions(workouts: workouts, local: local, excluding: tombstones)
-            store.restoreBadgeDates(sessions: sessions, now: now, calendar: calendar)
+            store.restoreBadgeDates(sessions: sessions, now: now, calendar: calendar, excluding: tombstones)
         }
         let completion = Task { @MainActor in
             _ = await recovery.value
