@@ -102,5 +102,107 @@
         }
       ]
     }
+  },
+  "challenge_consent_panels": {
+    "closed": {
+      "before": [
+        {
+          "name": "LCD",
+          "displayId": 1,
+          "active": true,
+          "backlightState": "activeOn",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "currentOrientation": "rot0"
+        },
+        {
+          "name": "LCD-1",
+          "displayId": 3,
+          "active": false,
+          "backlightState": "activeOn",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "currentOrientation": "rot90"
+        }
+      ],
+      "after": [
+        {
+          "name": "LCD",
+          "displayId": 1,
+          "active": true,
+          "backlightState": "activeOn",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "currentOrientation": "rot0"
+        },
+        {
+          "name": "LCD-1",
+          "displayId": 3,
+          "active": false,
+          "backlightState": "off",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "currentOrientation": "rot90"
+        }
+      ]
+    },
+    "open": {
+      "before": [
+        {
+          "name": "LCD",
+          "displayId": 1,
+          "active": false,
+          "backlightState": "off",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "currentOrientation": "rot0"
+        },
+        {
+          "name": "LCD-1",
+          "displayId": 3,
+          "active": true,
+          "backlightState": "activeOn",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "currentOrientation": "rot90"
+        }
+      ],
+      "after": [
+        {
+          "name": "LCD",
+          "displayId": 1,
+          "active": false,
+          "backlightState": "off",
+          "nativeSize": [
+            1398,
+            2034
+          ],
+          "currentOrientation": "rot0"
+        },
+        {
+          "name": "LCD-1",
+          "displayId": 3,
+          "active": true,
+          "backlightState": "activeOn",
+          "nativeSize": [
+            2007,
+            2853
+          ],
+          "currentOrientation": "rot90"
+        }
+      ]
+    }
   }
 }

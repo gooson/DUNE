@@ -2,11 +2,11 @@
   "capture_kind": "native XCTest simulator screenshot",
   "data": "synthetic DEBUG fixture; no real Game Center account or HealthKit transmission",
   "device_status": {
-    "iphone": "11개 개별 경로 통과. 최종 순위 상세 및 공개 차단 2개 재검증 통과. iOS 27.3.",
+    "iphone": "12개 개별 경로 통과. 친구 대결 추가 후 영향 경로 7/7 통과. iOS 27.3. 대결 동의 전·후, 해제 및 재참여 검증.",
     "ipad": "2개 경로 통과. iPad Pro 13-inch (M5), iPadOS 27.3. 읽기 전용 참여·세계/친구 순위·상세.",
-    "duo-closed": "1개 경로 통과. iOS 27.3, 외부 LCD 활성 전후 확인, 1398×2034 원본.",
-    "duo-open": "1개 경로 통과. iOS 27.3, 내부 LCD-1 활성 전후 확인, 2006×2852 XCTest 원본.",
-    "watch": "UI 0/1 통과. 두 차례 스크롤에서 카드 제목과 접근성 요소 확인, 점수·순위의 화면 노출 단언 실패. 아래 실패 캡처는 완료 화면 증거로 사용하지 않는다."
+    "duo-closed": "2개 개별 경로 통과. 친구 대결 동의·철회·재참여 1/1 통과. iOS 27.3, 외부 LCD 활성 전후 확인.",
+    "duo-open": "2개 개별 경로 통과. 친구 대결 동의·철회·재참여 1/1 통과. iOS 27.3, 내부 LCD-1 활성 전후 확인.",
+    "watch": "운동 시작 복귀·시즌 미션 시작 2개 및 디지털 크라운 리그 도달 1개 통과. 크라운으로 420/700·128위 및 첫 운동 시작 복귀 검증. 터치 스와이프가 카드를 건너뛰었던 실패 증거는 아래에 보존."
   },
   "screens": [
     {
@@ -25,17 +25,31 @@
     },
     {
       "screen_id": "A25",
-      "title": "친구 대결 미설정",
+      "title": "친구 대결 참여 전",
       "device": "iphone",
       "device_name": "iPhone 18 Pro Max-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
-      "source_commit": "d2e31cc02",
+      "source_commit": "75311edc9",
+      "test": "CompetitionUITests/testFriendChallengeSharing()",
+      "capture_label": "A24-challenge-opt-in",
+      "source_file": "47D491C1-9B5C-4F16-8163-BB4CE0A56589.png",
+      "file": "iphone/A24-challenge-opt-in.png",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "db98f223d8d5f05a7459e553e2c49bc6ca0c4a95ac07f3d120043a3760baf96a"
+    },
+    {
+      "screen_id": "A25",
+      "title": "친구 대결 초대 오류",
+      "device": "iphone",
+      "device_name": "iPhone 18 Pro Max-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
+      "source_commit": "75311edc9",
       "test": "CompetitionUITests/testSystemActionsAndBadges()",
       "capture_label": "A24-challenge-unavailable",
-      "source_file": "38A7A344-6BCA-44E6-9940-4BCEDF2EC170.png",
+      "source_file": "CC050179-D295-4AE0-8DEB-7FBBCEE35A78.png",
       "file": "iphone/A24-challenge-unavailable.png",
       "width": 1320,
       "height": 2868,
-      "sha256": "a2801c0d08a29b1dd250b93f94aa4f9341b5fb846bed6c84ff08a36d9807e64c"
+      "sha256": "61b4e35b7f1b034632438e8e17ddafcef1bd1101375101f87dc24548fabb3f97"
     },
     {
       "screen_id": "A25",
@@ -56,28 +70,28 @@
       "title": "연결 전",
       "device": "iphone",
       "device_name": "iPhone 18 Pro Max-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
-      "source_commit": "f3c599f95",
+      "source_commit": "75311edc9",
       "test": "CompetitionUITests/testJoinAndStopSharing()",
       "capture_label": "A24-disconnected",
-      "source_file": "85A42068-5855-4C25-B1D4-5B00B1B447E8.png",
+      "source_file": "665382DE-F348-4464-9574-4691D7DA70B6.png",
       "file": "iphone/A24-disconnected.png",
       "width": 1320,
       "height": 2868,
-      "sha256": "6b8a6ad84b083fcc28ca83dbcc473dfc97b52a2b49e290458d49148ede43cd61"
+      "sha256": "7e2363acfb1c4608136a6e751df0b979026191d43c99f5354d40f8fdfefad742"
     },
     {
       "screen_id": "A25",
       "title": "기록 없음",
       "device": "iphone",
       "device_name": "iPhone 18 Pro Max-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
-      "source_commit": "f3c599f95",
+      "source_commit": "75311edc9",
       "test": "CompetitionUITests/testEmpty()",
       "capture_label": "A24-empty",
-      "source_file": "DB3A3C74-C078-4738-B637-6C88F61CA01B.png",
+      "source_file": "CF618FA8-C506-40EA-9316-2E00A247268A.png",
       "file": "iphone/A24-empty.png",
       "width": 1320,
       "height": 2868,
-      "sha256": "d5bc4d1724386dd8f013afc231eae2e58f430c0266fd92393c22d55b66e3fbb9"
+      "sha256": "b3e9613ed71d360f9613af81d3057291c081d5ca3dd647f396d09cb7a35a996b"
     },
     {
       "screen_id": "A25",
@@ -98,42 +112,42 @@
       "title": "주간 활동 · 리그 허브",
       "device": "iphone",
       "device_name": "iPhone 18 Pro Max-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
-      "source_commit": "7812ab174",
-      "test": "CompetitionUITests/testWeeklyStandings()",
+      "source_commit": "75311edc9",
+      "test": "CompetitionUITests/testFriendChallengeSharing()",
       "capture_label": "A24-hub",
-      "source_file": "43DFBC22-5573-4F5E-ABF6-2EFCA6A77752.png",
+      "source_file": "8339131B-D766-4918-94F8-7E6750CFD374.png",
       "file": "iphone/A24-hub.png",
       "width": 1320,
       "height": 2868,
-      "sha256": "61e1ae512fe37b2d1bfe7df36c656781d4a2f5623e23f3c772919e771c909025"
+      "sha256": "f84fd05e69bb10f23e46c9922e39e33893754409248ddc09333154c438a1003b"
     },
     {
       "screen_id": "A25",
       "title": "네트워크 오류",
       "device": "iphone",
       "device_name": "iPhone 18 Pro Max-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
-      "source_commit": "f3c599f95",
+      "source_commit": "75311edc9",
       "test": "CompetitionUITests/testOffline()",
       "capture_label": "A24-offline",
-      "source_file": "E65B2340-E531-4E2B-B554-C99CE40E4D7E.png",
+      "source_file": "7104A75D-B1AA-43AB-BA1B-CBC1E7BD4327.png",
       "file": "iphone/A24-offline.png",
       "width": 1320,
       "height": 2868,
-      "sha256": "c87cfcfde3ecf7a4f80db934f5c67b0971fef98228cdbfa3f4597d8adc6c6f34"
+      "sha256": "dffcbfecb9cca576fdd27aab4fc3214171608615fd8b28b3b37f41fbde227a68"
     },
     {
       "screen_id": "A25",
       "title": "실제 공개 준비 중",
       "device": "iphone",
       "device_name": "iPhone 18 Pro Max-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
-      "source_commit": "7812ab174",
+      "source_commit": "75311edc9",
       "test": "CompetitionUITests/testPublicationDisabled()",
       "capture_label": "A24-publication-disabled",
-      "source_file": "F7F1A521-2AF8-45D0-867D-1821D65A22C5.png",
+      "source_file": "E7DE9FEE-1B08-4C3F-BFB7-8DEB1F0A4DC4.png",
       "file": "iphone/A24-publication-disabled.png",
       "width": 1320,
       "height": 2868,
-      "sha256": "61a1897c2ed8be1a81b9b95f9e6b02ae3e290fd4b471edb26e531c9edae42509"
+      "sha256": "eb7bb9d39a084d871972b42cf2d5ed496ea990c6b1267f4cb7531882e6822ae2"
     },
     {
       "screen_id": "A25",
@@ -154,14 +168,14 @@
       "title": "순위 없음",
       "device": "iphone",
       "device_name": "iPhone 18 Pro Max-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
-      "source_commit": "f3c599f95",
+      "source_commit": "75311edc9",
       "test": "CompetitionUITests/testEmpty()",
       "capture_label": "A25-empty",
-      "source_file": "3A940E39-92E1-44FC-97BA-0E9D3F4C466F.png",
+      "source_file": "3DE2B4BF-97AB-4667-9D69-D92A606D6043.png",
       "file": "iphone/A25-empty.png",
       "width": 1320,
       "height": 2868,
-      "sha256": "ffcab93ba3c6a55464dcfdaf2d49cad9f5a3e1707e55683f06c473beaf4518c3"
+      "sha256": "3fe19014036a9bfcb835f587f03bc0c1d026ae3e7c12ff421f958fbf36262bdc"
     },
     {
       "screen_id": "A26",
@@ -263,45 +277,73 @@
     },
     {
       "screen_id": "A29",
+      "title": "친구 대결 동의 전",
+      "device": "iphone",
+      "device_name": "iPhone 18 Pro Max-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
+      "source_commit": "75311edc9",
+      "test": "CompetitionUITests/testFriendChallengeSharing()",
+      "capture_label": "A27-challenge-off",
+      "source_file": "1C85E7E5-806F-4DFF-8ED6-DCCE8B2BCDF6.png",
+      "file": "iphone/A27-challenge-off.png",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "09f869354b995f1d1be56bb396bff829e3238578c889e4fa717fb75fc5795cb2"
+    },
+    {
+      "screen_id": "A29",
+      "title": "친구 대결 동의 완료",
+      "device": "iphone",
+      "device_name": "iPhone 18 Pro Max-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
+      "source_commit": "75311edc9",
+      "test": "CompetitionUITests/testFriendChallengeSharing()",
+      "capture_label": "A27-challenge-on",
+      "source_file": "9E511E68-A7A9-42D2-818B-3379BBDEF702.png",
+      "file": "iphone/A27-challenge-on.png",
+      "width": 1320,
+      "height": 2868,
+      "sha256": "9a97a2658dc472df2bd9c4a32dac24dbac31ad34c5aea6219e74bfd84d00c4ae"
+    },
+    {
+      "screen_id": "A29",
       "title": "공개 설정",
       "device": "iphone",
       "device_name": "iPhone 18 Pro Max-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
-      "source_commit": "f3c599f95",
+      "source_commit": "75311edc9",
       "test": "CompetitionUITests/testJoinAndStopSharing()",
       "capture_label": "A27-settings",
-      "source_file": "FF7B546A-3DAA-45E1-A08E-B078F0BD5DD0.png",
+      "source_file": "47C2BA72-4268-4288-9F24-1A8F5DCB105B.png",
       "file": "iphone/A27-settings.png",
       "width": 1320,
       "height": 2868,
-      "sha256": "f51483597e21a48c2646868689a1601bf83b313b636ca16ce67c02b0e5e52b97"
+      "sha256": "921c788146f0763944a20120f5c16dfa9c031e4d98763b4f339aa9d672c8f8df"
     },
     {
       "screen_id": "A30",
       "title": "공개 종목 선택 후",
       "device": "iphone",
       "device_name": "iPhone 18 Pro Max-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
-      "source_commit": "f3c599f95",
+      "source_commit": "75311edc9",
       "test": "CompetitionUITests/testJoinAndStopSharing()",
       "capture_label": "A27-agreed",
-      "source_file": "4AAA8346-1378-43F6-AE99-F14B6C143E1F.png",
+      "source_file": "8D2B3F16-34D7-4700-9FCE-586D2928A5E6.png",
       "file": "iphone/A27-agreed.png",
       "width": 1320,
       "height": 2868,
-      "sha256": "6a0023a352959bff6a97d4f873c5ec99193954179e27082d3a184479f1de40fe"
+      "sha256": "d6ba509b31d9a3d71aa35c1c336e849abc7662d2c29f068367426157e03f3610"
     },
     {
       "screen_id": "A30",
       "title": "종목 선택과 공개 동의",
       "device": "iphone",
       "device_name": "iPhone 18 Pro Max-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
-      "source_commit": "f3c599f95",
+      "source_commit": "75311edc9",
       "test": "CompetitionUITests/testJoinAndStopSharing()",
       "capture_label": "A27-consent",
-      "source_file": "65B3C4D3-DD8C-4B27-B5F8-13CB42ED2791.png",
+      "source_file": "A7D3583F-FCF6-42D0-A329-519DAA6A0C0F.png",
       "file": "iphone/A27-consent.png",
       "width": 1320,
       "height": 2868,
-      "sha256": "78125e1a0f22d6e698ecac7c04dd339c8b64fe653910aed97dbecf83dc0f2776"
+      "sha256": "5a18ceb0c6e7142a4c315b4506f1f76d5da4957b6ee7adca043494488c565dc2"
     },
     {
       "screen_id": "A01",
@@ -417,7 +459,21 @@
     },
     {
       "screen_id": "A25",
-      "title": "주간 활동 · 리그 허브",
+      "title": "친구 대결 참여 전",
+      "device": "duo-closed",
+      "device_name": "iPhone Duo-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
+      "source_commit": "ca00b7d3c",
+      "test": "CompetitionUITests/testFriendChallengeSharing()",
+      "capture_label": "A24-challenge-opt-in",
+      "source_file": "9BA02D0D-D719-47B9-B27A-8A82F546894D.png",
+      "file": "duo-closed/A24-challenge-opt-in.png",
+      "width": 1398,
+      "height": 2034,
+      "sha256": "05d1fe8ec5ea4fb9e3f213e1202656aeb5926d488b1be2b6aa2248c6a9390f2e"
+    },
+    {
+      "screen_id": "A25",
+      "title": "주간 활동 허브 · 대결 동의 개선 전",
       "device": "duo-closed",
       "device_name": "iPhone Duo-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
       "source_commit": "7812ab174",
@@ -427,7 +483,8 @@
       "file": "duo-closed/A24-hub.png",
       "width": 1398,
       "height": 2034,
-      "sha256": "c045b1370315bbd9b7dd6ce434ca6e026bbd2ead43941a00a9876ac023e634bf"
+      "sha256": "c045b1370315bbd9b7dd6ce434ca6e026bbd2ead43941a00a9876ac023e634bf",
+      "status_note": "이전 구현 캡처. 최신 대결 동의 전후 화면은 A24-challenge-opt-in 및 A27-challenge-off/on 참고."
     },
     {
       "screen_id": "A26",
@@ -486,6 +543,34 @@
       "sha256": "42fba2289b03627549aeafb587b94a2bbf57da0f1f7b80efd3552bacdd2bd3bc"
     },
     {
+      "screen_id": "A29",
+      "title": "친구 대결 동의 전",
+      "device": "duo-closed",
+      "device_name": "iPhone Duo-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
+      "source_commit": "ca00b7d3c",
+      "test": "CompetitionUITests/testFriendChallengeSharing()",
+      "capture_label": "A27-challenge-off",
+      "source_file": "D4C592B5-C110-45E8-8028-E6D5403BCF69.png",
+      "file": "duo-closed/A27-challenge-off.png",
+      "width": 1398,
+      "height": 2034,
+      "sha256": "334506c22f51508c62028d94d180f29f0fc0d3fbd7b56d8b1fe15def97ba974b"
+    },
+    {
+      "screen_id": "A29",
+      "title": "친구 대결 동의 완료",
+      "device": "duo-closed",
+      "device_name": "iPhone Duo-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
+      "source_commit": "ca00b7d3c",
+      "test": "CompetitionUITests/testFriendChallengeSharing()",
+      "capture_label": "A27-challenge-on",
+      "source_file": "34452BD6-FADF-4AE8-8E19-70106BCF1405.png",
+      "file": "duo-closed/A27-challenge-on.png",
+      "width": 1398,
+      "height": 2034,
+      "sha256": "e08ad711668d9428e72cde184c91cd0df9fffe34150ac532bb5513f2032e85cd"
+    },
+    {
       "screen_id": "A01",
       "title": "활동 탭 운동 리그 진입",
       "device": "duo-open",
@@ -501,7 +586,21 @@
     },
     {
       "screen_id": "A25",
-      "title": "주간 활동 · 리그 허브",
+      "title": "친구 대결 참여 전",
+      "device": "duo-open",
+      "device_name": "iPhone Duo-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
+      "source_commit": "ca00b7d3c",
+      "test": "CompetitionUITests/testFriendChallengeSharing()",
+      "capture_label": "A24-challenge-opt-in",
+      "source_file": "44AEDEDD-5473-493F-A925-C898D6779827.png",
+      "file": "duo-open/A24-challenge-opt-in.png",
+      "width": 2006,
+      "height": 2852,
+      "sha256": "105221fb848eb3ddd31f687c8aac905f9ad017f3f8a3b57cdc67b2d39a6211ca"
+    },
+    {
+      "screen_id": "A25",
+      "title": "주간 활동 허브 · 대결 동의 개선 전",
       "device": "duo-open",
       "device_name": "iPhone Duo-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
       "source_commit": "7812ab174",
@@ -511,7 +610,8 @@
       "file": "duo-open/A24-hub.png",
       "width": 2006,
       "height": 2852,
-      "sha256": "cf867296c1e99fb1a7ddb0de5ac7ff255bcd462844c0a728d6f7be9391fec7ba"
+      "sha256": "cf867296c1e99fb1a7ddb0de5ac7ff255bcd462844c0a728d6f7be9391fec7ba",
+      "status_note": "이전 구현 캡처. 최신 대결 동의 전후 화면은 A24-challenge-opt-in 및 A27-challenge-off/on 참고."
     },
     {
       "screen_id": "A26",
@@ -568,6 +668,48 @@
       "width": 2006,
       "height": 2852,
       "sha256": "b888ccff3d4ff9d37f9b737d5ea4ae0e55bb7bd35131a9b5be38945dba518406"
+    },
+    {
+      "screen_id": "A29",
+      "title": "친구 대결 동의 전",
+      "device": "duo-open",
+      "device_name": "iPhone Duo-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
+      "source_commit": "ca00b7d3c",
+      "test": "CompetitionUITests/testFriendChallengeSharing()",
+      "capture_label": "A27-challenge-off",
+      "source_file": "47B1DB75-AC44-4B80-A19E-5E8A74C82A2D.png",
+      "file": "duo-open/A27-challenge-off.png",
+      "width": 2006,
+      "height": 2852,
+      "sha256": "e4d82d4476274102f0f5067a3ba84f921c1376c711bec33681e1f42de75cd50c"
+    },
+    {
+      "screen_id": "A29",
+      "title": "친구 대결 동의 완료",
+      "device": "duo-open",
+      "device_name": "iPhone Duo-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
+      "source_commit": "ca00b7d3c",
+      "test": "CompetitionUITests/testFriendChallengeSharing()",
+      "capture_label": "A27-challenge-on",
+      "source_file": "73C673D4-1D93-48C7-B366-A9CE3F7D9501.png",
+      "file": "duo-open/A27-challenge-on.png",
+      "width": 2006,
+      "height": 2852,
+      "sha256": "971b568500c66a20e5475ac71c9f0d53e22a2120ac0bd578c64144fa52a0e00e"
+    },
+    {
+      "screen_id": "Watch H01",
+      "title": "운동 홈 주간 순위 요약",
+      "device": "watch",
+      "device_name": "Apple Watch Series 12 (46mm)-wt-DUNE-ios-a14ace7b-7b77-4fbf-af2f-83eb87c125fe-4fbf684af74d",
+      "source_commit": "ca00b7d3c",
+      "test": "WatchCompetitionUITests/testWeeklyRankCardReachableWithDigitalCrown()",
+      "capture_label": "watch-competition-weekly-rank",
+      "source_file": "CB870ADF-BF06-4F91-84E1-0A2370229BA9.png",
+      "file": "watch/watch-competition-weekly-rank.png",
+      "width": 416,
+      "height": 496,
+      "sha256": "32feebf8ba9554fb5a80380821e71271c7d629cca5cf0ad9b67b8425c77e70a8"
     }
   ],
   "failed_evidence": [
@@ -583,6 +725,32 @@
       "height": 496,
       "sha256": "b53fe00431dbb08faa600775c4fd4e8b54b1a388352bc8b580362f969ef2c816",
       "reason": "Card exists, score.isHittable assertion fails in two-gesture retry. Title visible at bottom; score and rank not shown together."
+    },
+    {
+      "device": "watch",
+      "screen_id": "H01",
+      "status": "failed",
+      "test": "WatchCompetitionUITests/testWeeklyRankCardReachableWithDigitalCrown",
+      "source_commit": "75311edc9",
+      "source_file": "615EF292-F3A5-451E-950A-19E2360EA18E.png",
+      "file": "watch/H01-competition-crown-direction-failed.png",
+      "reason": "크라운 음수 회전으로 첫 운동 화면에 머물고 리그 점수가 화면 아래에 위치했다. AX에 420/700·128위 존재. 회전 방향 수정 후 통과.",
+      "width": 416,
+      "height": 496,
+      "sha256": "42774425a53b59d279c508c0566a3cec9c10c1b7203ad0a4b2668158c7c9b1ac"
+    },
+    {
+      "device": "watch",
+      "screen_id": "H01",
+      "status": "failed",
+      "test": "WatchCompetitionUITests/testWeeklyRankCardInWorkoutHome",
+      "source_commit": "75311edc9 (동일 Watch 앱 코드, 이전 스와이프 테스트)",
+      "source_file": "3655A694-2396-405C-AF4C-F017DA989A74.png",
+      "file": "watch/H01-competition-swipe-failed.png",
+      "reason": "터치 스와이프가 리그를 지나 Crunch 카드에 정착했다. 점수·순위 AX 좌표가 화면 위쪽에 위치. 크라운 경로에서는 전체 카드 노출을 확인했다.",
+      "width": 416,
+      "height": 496,
+      "sha256": "5240cd5809a03f97b2dfbd002a4a14e9cd224ed8823e2ef4dd6b46329d3230c3"
     }
   ]
 }
