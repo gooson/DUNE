@@ -5362,7 +5362,7 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         }
     }
 
-    func testNativeWorkoutReviewDismissalAndSameVersionLimit() throws {
+    func testNativeWorkoutReviewUsingIncrementControlsAndSameVersionLimit() throws {
         // A fixture supplies the already verified first two completed sessions. The third
         // and fourth workouts still use the production save and dismissal paths.
         try verifyManualWorkoutCompletion(showsShareSheet: false, reviewAttempt: 3, seedReviewEligibility: true)
@@ -5455,17 +5455,27 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         let incrementedReps = try XCTUnwrap(repsField.value as? String, "Repetitions should expose an input value")
         XCTAssertFalse(incrementedReps.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, "Incrementing repetitions should populate the field")
         XCTAssertGreaterThan(Int(incrementedReps) ?? 0, 0, "Incremented repetitions should be valid before completing the set")
-        repsField.auditTap()
-        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 3), "Repetition entry should open the keyboard")
-        XCTAssertTrue(
-            completeSetButton.isHittable,
-            "Complete Set should remain accessible while entering repetitions\n\(app.debugDescription)"
-        )
-        XCTAssertTrue(app.windows.firstMatch.frame.contains(completeSetButton.frame),
-                      "The whole completion control must remain on screen while editing")
-        XCTAssertLessThanOrEqual(completeSetButton.frame.maxY, app.keyboards.firstMatch.frame.minY,
-                                 "The completion control must stay above the keyboard")
-        VisualAudit.capture("Workout complete set fully above active keyboard")
+        if reviewAttempt == nil {
+            repsField.auditTap()
+            XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 3), "Repetition entry should open the keyboard")
+            XCTAssertTrue(
+                completeSetButton.isHittable,
+                "Complete Set should remain accessible while entering repetitions\n\(app.debugDescription)"
+            )
+            XCTAssertTrue(app.windows.firstMatch.frame.contains(completeSetButton.frame),
+                          "The whole completion control must remain on screen while editing")
+            XCTAssertLessThanOrEqual(completeSetButton.frame.maxY, app.keyboards.firstMatch.frame.minY,
+                                     "The completion control must stay above the keyboard")
+            VisualAudit.capture("Workout complete set fully above active keyboard")
+        } else {
+            // The weight/reps increments already enter a valid set. Rating tests use this
+            // normal path so the iPad's floating number pad cannot intercept Complete Set.
+            if !completeSetButton.isHittable {
+                XCTAssertTrue(scrollToWorkoutControl(AXID.workoutSessionCompleteSet, maxSwipes: 10))
+            }
+            XCTAssertTrue(completeSetButton.isHittable && completeSetButton.isEnabled,
+                          "Complete Set should be available after entering valid increments")
+        }
         completeSetButton.auditTap()
 
         for _ in 0..<6 where !(doneButton.exists && doneButton.isHittable) {
