@@ -7,7 +7,7 @@ status: draft
 
 # 폰 계열 전체 화면 인벤토리
 
-SwiftUI View와 인라인 프레젠테이션 **160개**를 화면 단위로 대조한다. A04·W17·W18은 현재 iOS 앱의 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
+SwiftUI View와 인라인 프레젠테이션 **166개**를 화면 단위로 대조한다. A04·W17·W18은 현재 iOS 앱의 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
 
 ## 시작 · 오늘 · 알림 (29)
 
@@ -43,7 +43,7 @@ SwiftUI View와 인라인 프레젠테이션 **160개**를 화면 단위로 대�
 | T28 | 에너지 잔량 | 오늘 에너지 카드 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/TodayEnergyView.swift:107` |
 | T29 | 에너지 입력 상태 | 에너지 잔량 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Dashboard/TodayEnergyView.swift:403` |
 
-## 활동 · 분석 (23)
+## 활동 · 분석 (29)
 
 | ID | 화면 | 진입 | 표시 방식 | 일반 iPhone | iPad | Duo | 코드 |
 |---|---|---|---|---|---|---|---|
@@ -70,6 +70,12 @@ SwiftUI View와 인라인 프레젠테이션 **160개**를 화면 단위로 대�
 | A22 | 권장 운동량 범위 | 활동 오늘 운동량 통합 상세 | state | 동일 상세의 하단 섹션 · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/DailyWorkoutLoadView.swift:334` |
 | A23 | 운동별 기여 | 활동 오늘 운동량 통합 상세 | state | 동일 상세의 상단 섹션 · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/DailyWorkoutLoadView.swift:431` |
 | A24 | 운동 원본 세트 | A03 근육 지도 · 운동별 기록 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/MuscleMap/A03MuscleEvidenceViews.swift:422` |
+| A25 | 운동 경쟁 | 활동 경쟁 카드 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/Competition/CompetitionHubView.swift:47` |
+| A26 | 운동 경쟁 순위와 지난 결과 | 운동 경쟁 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/Competition/CompetitionRankingView.swift:3` |
+| A27 | 운동 경쟁 순위 상세 | 운동 경쟁 순위 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/Competition/CompetitionRankingView.swift:217` |
+| A28 | 운동 경쟁 점수 근거 | 운동 경쟁 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/Competition/CompetitionScoreView.swift:108` |
+| A29 | 운동 경쟁 설정 | 운동 경쟁 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/Competition/CompetitionConsentView.swift:3` |
+| A30 | 운동 경쟁 참여 동의 | 운동 경쟁 설정 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Activity/Competition/CompetitionConsentView.swift:26` |
 
 ## 운동 · 계획 · 기록 (33)
 

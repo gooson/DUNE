@@ -1,0 +1,388 @@
+@preconcurrency import XCTest
+import UIKit
+
+/// Production Activity navigation with isolated score, ranking and authentication responses.
+@MainActor
+final class CompetitionUITests: SeededUITestBaseCase {
+    override var initialTabSelectionArgument: String? { "train" }
+
+    override var additionalLaunchArguments: [String] {
+        let dark = name.contains("FiveKFriendsDark")
+        var arguments = [
+            "--competition-fixture", "--ui-disable-animations", "-morningBriefingDisabled", "YES",
+            "--ui-test-theme", "desertWarm", "--ui-test-style", dark ? "dark" : "light",
+            "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"
+        ]
+        if !name.contains("testJoin") && !name.contains("testUnavailable") && !name.contains("testCancelConnection") {
+            arguments.append("--competition-connected")
+        }
+        if name.contains("testEmpty") { arguments.append("--competition-empty") }
+        if name.contains("testOffline") { arguments.append("--competition-offline") }
+        if name.contains("testUnavailable") { arguments.append("--competition-unavailable") }
+        if name.contains("testPublicationDisabled") { arguments.append("--competition-publication-disabled") }
+        if name.contains("testCancelConnection") { arguments.append("--competition-connecting") }
+        if name.contains("testFriendChallengeSharing") { arguments.append("--competition-no-challenge") }
+        return arguments
+    }
+
+    private var isPad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
+
+    private func element(_ id: String) -> XCUIElement {
+        app.descendants(matching: .any)["competition-" + id].firstMatch
+    }
+
+    private func openLeague(connected: Bool = true, captureEntry: Bool = false) {
+        navigateToActivity()
+        let id = "activity-competition-entry"
+        let scroll = app.scrollViews["activity-root-scroll"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible(id, in: scroll, maxMoves: 18), "League card not reachable in Activity")
+        if captureEntry { capture("A01-competition") }
+        app.buttons[id].firstMatch.tap()
+        waitForElement(connected ? "competition-event-weekly" : "competition-connect")
+    }
+
+    @discardableResult
+    private func visible(_ id: String) -> XCUIElement {
+        let fullID = "competition-" + id
+        let target = waitForElement(fullID)
+        if !target.isHittable {
+            let scroll = app.scrollViews.containing(.any, identifier: fullID).firstMatch
+            XCTAssertTrue(app.revealFullyVisible(fullID, in: scroll), "Unreachable control: \(fullID)")
+        }
+        XCTAssertTrue(target.isHittable, fullID)
+        return target
+    }
+
+    private func tap(_ id: String) {
+        let fullID = "competition-" + id
+        let target = app.buttons[fullID].firstMatch
+        XCTAssertTrue(target.waitForExistence(timeout: 5), "Missing button: " + fullID)
+        let isNavigationRow = ["world", "friends", "previous", "score", "enable", "enable-challenge", "my-rank"].contains(id)
+            || id.hasPrefix("rank-")
+        if isNavigationRow || !target.isHittable {
+            let scroll = app.scrollViews.containing(.button, identifier: fullID).firstMatch
+            XCTAssertTrue(app.revealFullyVisible(fullID, in: scroll), "Unreachable button: " + fullID)
+        }
+        XCTAssertTrue(target.isHittable, id)
+        XCTAssertTrue(target.isEnabled, id)
+        target.tap()
+        switch id {
+        case "world", "previous":
+            waitForElement("competition-scope-world")
+        case "friends":
+            waitForElement("competition-scope-friends")
+        case "settings", "enable", "enable-challenge":
+            waitForElement("competition-disconnect")
+        case "score":
+            waitForElement("competition-score-summary")
+        default:
+            break
+        }
+    }
+
+    private func back(to id: String) {
+        let rail = app.buttons["BackButton"].firstMatch
+        let back = rail.exists && rail.isHittable ? rail : app.navigationBars.buttons.firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 5) && back.isHittable)
+        back.tap()
+        waitForElement("competition-" + id)
+    }
+
+    private func capture(_ name: String) {
+        VisualAudit.capture(name)
+        addScreenshotAttachment(named: name)
+        let hierarchy = XCTAttachment(string: app.debugDescription)
+        hierarchy.name = name + "-AX"
+        hierarchy.lifetime = .keepAlways
+        add(hierarchy)
+    }
+
+    func testJoinAndStopSharing() {
+        openLeague(connected: false)
+        capture("A24-disconnected")
+        tap("connect")
+        if isPad {
+            visible("read-only")
+            XCTAssertFalse(element("score").exists || element("challenge").exists)
+            tap("settings")
+            visible("disconnect")
+            XCTAssertFalse(element("opt-weekly").exists || element("save").exists)
+            capture("A27-settings")
+            tap("disconnect")
+            visible("connect")
+            return
+        }
+        XCTAssertFalse(visible("opt-weekly").isSelected)
+        XCTAssertFalse(visible("opt-five-k").isSelected)
+        XCTAssertFalse(element("opt-challenge").exists)
+        XCTAssertFalse(waitForElement("competition-save").isEnabled)
+        XCTAssertFalse(element("agree").exists)
+        capture("A27-consent")
+        tap("opt-weekly")
+        XCTAssertTrue(element("opt-weekly").isSelected)
+        XCTAssertFalse(visible("opt-challenge").isSelected)
+        XCTAssertFalse(element("save").isEnabled)
+        visible("disclosure")
+        tap("agree")
+        XCTAssertTrue(element("save").isEnabled)
+        tap("opt-five-k")
+        XCTAssertFalse(element("agree").isSelected)
+        XCTAssertFalse(element("save").isEnabled)
+        tap("agree")
+        capture("A27-agreed")
+        tap("save")
+        visible("event-weekly")
+        visible("enable-challenge")
+        XCTAssertFalse(element("challenge").exists)
+        tap("settings")
+        XCTAssertTrue(visible("opt-weekly").isSelected)
+        XCTAssertTrue(visible("opt-five-k").isSelected)
+        capture("A27-settings")
+        tap("opt-weekly")
+        XCTAssertFalse(element("opt-challenge").exists)
+        tap("opt-five-k")
+        XCTAssertFalse(element("agree").exists)
+        tap("save")
+        XCTAssertFalse(visible("opt-weekly").isSelected)
+        XCTAssertFalse(visible("opt-five-k").isSelected)
+        XCTAssertFalse(element("world").exists)
+        tap("later")
+        waitForElement("activity-competition-entry")
+        openLeague(connected: false)
+        tap("connect")
+        XCTAssertFalse(visible("opt-weekly").isSelected)
+        XCTAssertFalse(visible("opt-five-k").isSelected)
+    }
+
+    func testJoinSingleEvent() throws {
+        try XCTSkipIf(isPad, "Scores are published on iPhone.")
+        openLeague(connected: false)
+        tap("connect")
+        tap("opt-weekly")
+        tap("agree")
+        tap("save")
+        visible("event-weekly")
+        tap("event-five-k")
+        XCTAssertFalse(element("world").exists)
+        tap("enable")
+        XCTAssertTrue(visible("opt-weekly").isSelected)
+        XCTAssertFalse(visible("opt-five-k").isSelected)
+        tap("opt-five-k")
+        XCTAssertFalse(element("save").isEnabled)
+        tap("agree")
+        tap("save")
+        visible("world")
+        tap("settings")
+        XCTAssertTrue(visible("opt-five-k").isSelected)
+        tap("opt-weekly")
+        XCTAssertFalse(element("agree").exists)
+        tap("save")
+        visible("world")
+        tap("settings")
+        XCTAssertFalse(visible("opt-weekly").isSelected)
+        XCTAssertTrue(visible("opt-five-k").isSelected)
+    }
+
+    func testPublicationDisabled() throws {
+        try XCTSkipIf(isPad, "iPad uses the read-only league.")
+        openLeague()
+        visible("publication-disabled")
+        visible("score")
+        XCTAssertFalse(element("challenge").exists || element("enable-challenge").exists || element("save").exists)
+        capture("A24-publication-disabled")
+        tap("world")
+        visible("scope-world")
+        tap("rank-1")
+        visible("rank-detail")
+        back(to: "scope-world")
+        back(to: "settings")
+        tap("settings")
+        visible("publication-disabled")
+        XCTAssertFalse(element("opt-weekly").exists || element("save").exists)
+        tap("disconnect")
+        visible("connect")
+    }
+
+    func testCancelConnection() {
+        openLeague(connected: false)
+        tap("connect")
+        visible("cancel")
+        capture("A24-connecting")
+        tap("cancel")
+        visible("connect")
+        XCTAssertFalse(element("opt-weekly").exists || element("world").exists)
+    }
+
+    func testWeeklyStandings() {
+        openLeague(captureEntry: true)
+        XCTAssertTrue(visible("event-weekly").isSelected)
+        capture("A24-hub")
+        if !isPad {
+            tap("score")
+            waitForElement("competition-score-summary")
+            capture("A26-score")
+            XCTAssertTrue(visible("score-rules").label.contains("700"))
+            back(to: "world")
+        }
+        tap("world")
+        XCTAssertTrue(visible("scope-world").isSelected)
+        XCTAssertTrue(visible("my-rank").label.contains("440"))
+        capture("A25-world")
+        tap("scope-friends")
+        XCTAssertTrue(element("scope-friends").isSelected)
+        waitForElement("competition-rank-4")
+        capture("A25-friends")
+        tap("scope-world")
+        waitForElement("competition-rank-7")
+        tap("rank-1")
+        XCTAssertTrue(visible("rank-detail").label.contains("580"))
+        capture("A25-leader")
+        back(to: "my-rank")
+        tap("my-rank")
+        XCTAssertTrue(visible("rank-detail").label.contains("440"))
+    }
+
+    func testFiveKFriendsDark() {
+        openLeague()
+        tap("event-five-k")
+        XCTAssertTrue(element("event-five-k").isSelected)
+        XCTAssertFalse(element("challenge").exists)
+        capture("A24-five-k-dark")
+        if !isPad {
+            tap("score")
+            waitForElement("competition-score-summary")
+            visible("score-rules")
+            capture("A26-five-k-dark")
+            back(to: "friends")
+        }
+        tap("friends")
+        XCTAssertTrue(visible("scope-friends").isSelected)
+        XCTAssertTrue(visible("my-rank").label.contains("23:40"))
+        capture("A25-five-k-dark")
+        visible("ranking-updated")
+        tap("leaderboard-open")
+        visible("error")
+        back(to: "event-weekly")
+        tap("event-weekly")
+        XCTAssertTrue(element("event-weekly").isSelected)
+    }
+
+    func testPreviousResults() {
+        openLeague()
+        tap("previous")
+        XCTAssertTrue(visible("my-rank").label.contains("410"))
+        XCTAssertFalse(element("leaderboard-open").exists)
+        capture("A28-previous")
+        tap("scope-friends")
+        XCTAssertTrue(element("scope-friends").isSelected)
+        waitForElement("competition-rank-4")
+    }
+
+    func testFriendChallengeSharing() throws {
+        try XCTSkipIf(isPad, "Challenge sharing is configured on iPhone.")
+        openLeague()
+        XCTAssertFalse(element("challenge").exists)
+        visible("enable-challenge")
+        capture("A24-challenge-opt-in")
+        tap("enable-challenge")
+        XCTAssertTrue(visible("opt-weekly").isSelected)
+        let option = visible("opt-challenge")
+        XCTAssertFalse(option.isSelected)
+        XCTAssertTrue(option.label.contains("최고 점수"))
+        XCTAssertFalse(element("save").isEnabled)
+        capture("A27-challenge-off")
+        tap("opt-challenge")
+        XCTAssertTrue(option.isSelected)
+        XCTAssertFalse(element("save").isEnabled)
+        tap("agree")
+        XCTAssertTrue(element("save").isEnabled)
+        tap("save")
+        XCTAssertTrue(visible("challenge").wait(for: \.isEnabled, toEqual: true, timeout: 5))
+        XCTAssertFalse(element("enable-challenge").exists)
+        tap("settings")
+        XCTAssertTrue(visible("opt-challenge").isSelected)
+        capture("A27-challenge-on")
+        tap("opt-challenge")
+        XCTAssertTrue(element("opt-weekly").isSelected)
+        XCTAssertFalse(element("agree").exists)
+        tap("save")
+        visible("enable-challenge")
+        XCTAssertFalse(element("challenge").exists)
+        tap("enable-challenge")
+        XCTAssertFalse(visible("opt-challenge").isSelected)
+        XCTAssertTrue(element("opt-weekly").isSelected)
+        tap("opt-challenge")
+        tap("opt-weekly")
+        XCTAssertFalse(element("opt-challenge").exists)
+        tap("opt-weekly")
+        XCTAssertFalse(visible("opt-challenge").isSelected)
+        XCTAssertFalse(element("save").isEnabled)
+        tap("opt-challenge")
+        tap("agree")
+        tap("save")
+        let restored = visible("challenge")
+        XCTAssertTrue(restored.wait(for: \.isEnabled, toEqual: true, timeout: 5))
+        XCTAssertTrue(restored.label.contains("Game Center에서 친구를 초대"))
+        XCTAssertFalse(element("enable-challenge").exists || element("error").exists)
+    }
+
+    func testSystemActionsAndBadges() {
+        openLeague()
+        if !isPad {
+            tap("challenge")
+            visible("error")
+            capture("A24-challenge-unavailable")
+        }
+        tap("refresh")
+        XCTAssertTrue(element("error").waitForNonExistence(timeout: 5))
+        tap("game-center")
+        visible("error")
+        tap("badges")
+        waitForElement("seasonal-mission-hub")
+        back(to: "settings")
+        tap("settings")
+        tap("disconnect")
+        visible("connect")
+        XCTAssertFalse(element("world").exists)
+    }
+
+    func testEmpty() {
+        openLeague()
+        if !isPad {
+            visible("empty")
+            capture("A24-empty")
+            let challenge = waitForElement("competition-challenge")
+            XCTAssertFalse(challenge.isEnabled)
+            XCTAssertTrue(challenge.label.contains("아직 점수가 없어요"))
+        }
+        tap("world")
+        visible("ranking-empty")
+        XCTAssertFalse(element("my-rank").exists)
+        capture("A25-empty")
+    }
+
+    func testOffline() {
+        openLeague()
+        visible("offline")
+        capture("A24-offline")
+        if !isPad {
+            let challenge = waitForElement("competition-challenge")
+            XCTAssertFalse(challenge.isEnabled)
+            XCTAssertTrue(challenge.label.contains("점수가 동기화되면"))
+        }
+        tap("refresh")
+        visible("offline")
+        tap("world")
+        visible("offline")
+        XCTAssertFalse(element("ranking-empty").exists)
+        XCTAssertFalse(element("my-rank").exists)
+    }
+
+    func testUnavailable() {
+        openLeague(connected: false)
+        tap("connect")
+        visible("unavailable")
+        XCTAssertFalse(element("opt-weekly").exists || element("world").exists)
+        capture("A24-unavailable")
+    }
+}
