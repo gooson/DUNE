@@ -60,8 +60,8 @@ struct NotificationActivityDestination: Identifiable, Hashable {
             "muscle-map-\(requestID)"
         case .personalRecords:
             "personal-records-\(requestID)-\(destination.hashValue)"
-        case .competition:
-            "competition-\(requestID)"
+        case .competition, .competitionScore, .competitionRanking, .competitionSettings, .competitionRankDetail:
+            "competition-\(requestID)-\(destination.hashValue)"
         case .consistency:
             "consistency-\(requestID)"
         case .exerciseMix:
@@ -1261,6 +1261,20 @@ struct ActivityView: View {
             )
         case .competition:
             CompetitionHubView()
+        case .competitionScore(let event):
+            competitionDestination(event: event) {
+                CompetitionScoreView(model: .shared, event: event)
+            }
+        case .competitionRanking(let event, let scope, let previous):
+            competitionDestination(event: event) {
+                CompetitionRankingView(model: .shared, event: event, scope: scope, previous: previous)
+            }
+        case .competitionSettings:
+            CompetitionSettingsView()
+        case .competitionRankDetail(let entry, let event, let scope, let week):
+            competitionDestination(event: event) {
+                CompetitionRankDetail(entry: entry, event: event, scope: scope, week: week)
+            }
         case .consistency:
             ConsistencyDetailView()
         case .exerciseMix:
@@ -1279,6 +1293,20 @@ struct ActivityView: View {
             InjuryRiskDetailView(assessment: viewModel.injuryRiskAssessment)
         case .weeklyReport:
             WorkoutReportDetailView(report: viewModel.weeklyReport)
+        }
+    }
+
+    @ViewBuilder
+    private func competitionDestination<Content: View>(
+        event: CompetitionEvent,
+        @ViewBuilder content: () -> Content
+    ) -> some View {
+        let model = CompetitionModel.shared
+        if model.connection == .connected,
+           !model.canSubmit || !model.publicationAvailable || model.enabledEvents.contains(event) {
+            content()
+        } else {
+            ContentUnavailableView("Game Center Disconnected", systemImage: "person.crop.circle.badge.xmark")
         }
     }
 

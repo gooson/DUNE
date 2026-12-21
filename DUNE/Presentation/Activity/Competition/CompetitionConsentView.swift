@@ -1,5 +1,28 @@
 import SwiftUI
 
+struct CompetitionSettingsView: View {
+    private let model: CompetitionModel
+
+    init(model: CompetitionModel = .shared) {
+        self.model = model
+    }
+
+    var body: some View {
+        ScrollView {
+            if model.connection == .connected {
+                CompetitionConsentView(model: model, joining: false)
+                    .padding(DS.Spacing.lg)
+                    .frame(maxWidth: DS.Layout.rootContentMaxWidth)
+                    .frame(maxWidth: .infinity)
+            } else {
+                ContentUnavailableView("Game Center Disconnected", systemImage: "person.crop.circle.badge.xmark")
+            }
+        }
+        .background { DetailWaveBackground() }
+        .navigationTitle("Sharing Settings")
+    }
+}
+
 struct CompetitionConsentView: View {
     let model: CompetitionModel
     let joining: Bool

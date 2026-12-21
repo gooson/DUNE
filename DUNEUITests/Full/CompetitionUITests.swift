@@ -53,9 +53,30 @@ final class CompetitionUITests: SeededUITestBaseCase {
     }
 
     private func tap(_ id: String) {
-        let target = visible(id)
+        let fullID = "competition-" + id
+        let target = app.buttons[fullID].firstMatch
+        XCTAssertTrue(target.waitForExistence(timeout: 5), "Missing button: " + fullID)
+        let isNavigationRow = ["world", "friends", "previous", "score", "enable", "my-rank"].contains(id)
+            || id.hasPrefix("rank-")
+        if isNavigationRow || !target.isHittable {
+            let scroll = app.scrollViews.containing(.button, identifier: fullID).firstMatch
+            XCTAssertTrue(app.revealFullyVisible(fullID, in: scroll), "Unreachable button: " + fullID)
+        }
+        XCTAssertTrue(target.isHittable, id)
         XCTAssertTrue(target.isEnabled, id)
         target.tap()
+        switch id {
+        case "world", "previous":
+            waitForElement("competition-scope-world")
+        case "friends":
+            waitForElement("competition-scope-friends")
+        case "settings", "enable":
+            waitForElement("competition-disconnect")
+        case "score":
+            waitForElement("competition-score-summary")
+        default:
+            break
+        }
     }
 
     private func back(to id: String) {

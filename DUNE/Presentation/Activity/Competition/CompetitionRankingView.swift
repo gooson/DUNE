@@ -6,12 +6,6 @@ struct CompetitionRankingView: View {
     let previous: Bool
     @State private var scope: CompetitionScope
     @State private var loading = false
-    private struct Selection: Hashable {
-        let entry: CompetitionRank
-        let week: CompetitionWeek
-        let scope: CompetitionScope
-    }
-    @State private var selected: Selection?
     @State private var failed = false
     @Environment(\.appTheme) private var theme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -69,14 +63,6 @@ struct CompetitionRankingView: View {
         }
         .background { DetailWaveBackground() }
         .navigationTitle(previous ? String(localized: "Previous Results") : String(localized: "Rankings"))
-        .navigationDestination(item: $selected) { selection in
-            if model.connection == .connected,
-               !model.canSubmit || !model.publicationAvailable || model.enabledEvents.contains(event) {
-                CompetitionRankDetail(entry: selection.entry, event: event, scope: selection.scope, week: selection.week)
-            } else {
-                ContentUnavailableView("Game Center Disconnected", systemImage: "person.crop.circle.badge.xmark")
-            }
-        }
         .task(id: scope) {
             loading = false
             failed = false
@@ -102,25 +88,20 @@ struct CompetitionRankingView: View {
         loading = false
     }
 
-    private func select(_ entry: CompetitionRank) {
-        guard let ranking else { return }
-        selected = Selection(entry: entry, week: ranking.week, scope: scope)
-    }
-
     @ViewBuilder private func results(_ result: CompetitionRanking) -> some View {
         CompetitionPeriod(week: result.week)
         if let mine = result.localEntry {
             StandardCard(padding: 0) {
-                rankButton(mine, identifier: "competition-my-rank")
+                rankLink(mine, week: result.week, identifier: "competition-my-rank")
             }
         }
         let leaders = Array(result.entries.prefix(3))
         if leaders.count == 3, !dynamicTypeSize.isAccessibilitySize {
             StandardCard {
                 HStack(alignment: .bottom, spacing: DS.Spacing.xs) {
-                    podium(leaders[1], height: 50)
-                    podium(leaders[0], height: 68)
-                    podium(leaders[2], height: 40)
+                    podium(leaders[1], week: result.week, height: 50)
+                    podium(leaders[0], week: result.week, height: 68)
+                    podium(leaders[2], week: result.week, height: 40)
                 }
             }
         }
@@ -139,7 +120,7 @@ struct CompetitionRankingView: View {
                         if entry.id != rows.first?.id {
                             Divider().padding(.horizontal, DS.Spacing.lg)
                         }
-                        rankButton(entry, identifier: "competition-rank-\(entry.rank)")
+                        rankLink(entry, week: result.week, identifier: "competition-rank-\(entry.rank)")
                     }
                 }
             }
@@ -152,11 +133,11 @@ struct CompetitionRankingView: View {
             .accessibilityIdentifier("competition-ranking-updated")
     }
 
-    private func podium(_ entry: CompetitionRank, height: CGFloat) -> some View {
+    private func podium(_ entry: CompetitionRank, week: CompetitionWeek, height: CGFloat) -> some View {
         let color = entry.rank == 1 ? theme.accentColor : DS.Color.activity
-        return Button {
-            select(entry)
-        } label: {
+        return NavigationLink(value: ActivityDetailDestination.competitionRankDetail(
+            entry: entry, event: event, scope: scope, week: week
+        )) {
             VStack(spacing: DS.Spacing.sm) {
                 if entry.rank == 1 {
                     Image(systemName: "crown.fill").foregroundStyle(color).accessibilityHidden(true)
@@ -183,8 +164,10 @@ struct CompetitionRankingView: View {
         .accessibilityIdentifier("competition-rank-\(entry.rank)")
     }
 
-    private func rankButton(_ entry: CompetitionRank, identifier: String) -> some View {
-        Button { select(entry) } label: {
+    private func rankLink(_ entry: CompetitionRank, week: CompetitionWeek, identifier: String) -> some View {
+        NavigationLink(value: ActivityDetailDestination.competitionRankDetail(
+            entry: entry, event: event, scope: scope, week: week
+        )) {
             HStack(spacing: DS.Spacing.sm) {
                 CompetitionAvatar(entry: entry, size: 34)
                 VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
@@ -228,7 +211,7 @@ private struct CompetitionAvatar: View {
     }
 }
 
-private struct CompetitionRankDetail: View {
+struct CompetitionRankDetail: View {
     let entry: CompetitionRank
     let event: CompetitionEvent
     let scope: CompetitionScope
