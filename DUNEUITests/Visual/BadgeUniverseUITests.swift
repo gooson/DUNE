@@ -3,8 +3,14 @@
 /// Production routes with an isolated, completed-record badge fixture.
 @MainActor
 final class BadgeUniverseUITests: ActivityExerciseSeededUITestBaseCase {
-    override var initialTabSelectionArgument: String? { "life" }
+    override var initialTabSelectionArgument: String? {
+        name.contains("testBadgeSearchAndFilterRedesign") ? "train" : "life"
+    }
     override var additionalLaunchArguments: [String] {
+        if name.contains("testBadgeSearchAndFilterRedesign") {
+            return ["--ui-test-badge-universe", "-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR",
+                    "-morningBriefingDisabled", "YES", "--ui-test-theme", "redBreath", "--ui-test-style", "dark"]
+        }
         var arguments = ["--ui-test-badge-universe", "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
                          "-morningBriefingDisabled", "YES"]
         if name.contains("testLegacy") { arguments.append("--ui-unified-badges") }
@@ -205,11 +211,10 @@ final class BadgeUniverseUITests: ActivityExerciseSeededUITestBaseCase {
     func testAnnualEditionAndReadBackAfterRevisit() {
         navigateToLife()
         openCollection(from: "life-seasonal-missions")
-        let year = item("badge-universe-year")
-        XCTAssertTrue(year.waitForExistence(timeout: 8))
-        year.tap()
-        XCTAssertTrue(app.buttons["2025"].waitForExistence(timeout: 5))
-        app.buttons["2025"].tap()
+        tap("badge-universe-filter", maxSwipes: 5)
+        tap("badge-universe-filter-year-2025", maxSwipes: 5)
+        tap("badge-universe-filter-apply", maxSwipes: 5)
+        XCTAssertTrue(item("badge-universe-active-year").waitForExistence(timeout: 5))
         search("annual.workouts")
         openTier("annual.workouts.25")
         XCTAssertTrue(item("badge-universe-first-date").waitForExistence(timeout: 8))
@@ -221,6 +226,76 @@ final class BadgeUniverseUITests: ActivityExerciseSeededUITestBaseCase {
         search("sport.running.distance")
         openTier("sport.running.distance.15")
         assertRecord(first: "15.24", best: "17.32")
+    }
+
+    func testBadgeSearchAndFilterRedesign() {
+        navigateToActivity()
+        tap("activity-seasonal-missions", maxSwipes: 25)
+        XCTAssertTrue(item("seasonal-mission-hub").waitForExistence(timeout: 10))
+        tap("badge-collection-scope-all")
+        XCTAssertTrue(item("badge-universe-collection").waitForExistence(timeout: 10))
+
+        let field = app.textFields["badge-universe-search"].firstMatch
+        let running = item("badge-universe-series-sport.running.distance")
+        let areaChip = app.buttons["badge-universe-active-area"].firstMatch
+        let statusChip = app.buttons["badge-universe-active-status"].firstMatch
+        let yearChip = app.buttons["badge-universe-active-year"].firstMatch
+        let apply = app.buttons["badge-universe-filter-apply"].firstMatch
+        let query = "sport.running.distance"
+
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded("badge-universe-search", maxSwipes: 5))
+        XCTAssertTrue(field.exists)
+        XCTAssertTrue(app.buttons["badge-universe-filter"].exists)
+        addScreenshotAttachment(named: "badge-universe-redesign-initial")
+
+        field.tap()
+        field.typeText(query)
+        XCTAssertEqual(field.value as? String, query)
+        field.typeText("\n")
+        XCTAssertTrue(running.waitForExistence(timeout: 5))
+
+        tap("badge-universe-filter", maxSwipes: 5)
+        XCTAssertTrue(apply.waitForExistence(timeout: 5))
+        tap("badge-universe-filter-area-운동 · 거리·구간", maxSwipes: 5)
+        tap("badge-universe-filter-status-earned", maxSwipes: 5)
+        addScreenshotAttachment(named: "badge-universe-redesign-filter-sheet")
+        tap("badge-universe-filter-apply", maxSwipes: 5)
+        XCTAssertTrue(apply.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(areaChip.waitForExistence(timeout: 5))
+        XCTAssertTrue(statusChip.exists)
+        XCTAssertTrue(running.waitForExistence(timeout: 5))
+        XCTAssertEqual(field.value as? String, query)
+        addScreenshotAttachment(named: "badge-universe-redesign-applied")
+
+        // Closing the sheet discards draft changes, including a different edition.
+        tap("badge-universe-filter", maxSwipes: 5)
+        tap("badge-universe-filter-year-2025", maxSwipes: 5)
+        tap("badge-universe-filter-close", maxSwipes: 5)
+        XCTAssertTrue(apply.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(areaChip.exists)
+        XCTAssertTrue(statusChip.exists)
+        XCTAssertFalse(yearChip.exists)
+        XCTAssertTrue(running.waitForExistence(timeout: 5))
+
+        tap("badge-universe-active-area", maxSwipes: 5)
+        XCTAssertTrue(areaChip.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(statusChip.exists)
+        tap("badge-universe-active-reset", maxSwipes: 5)
+        XCTAssertTrue(statusChip.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(running.waitForExistence(timeout: 5))
+        XCTAssertEqual(field.value as? String, query)
+
+        tap("badge-universe-filter", maxSwipes: 5)
+        tap("badge-universe-filter-status-earned", maxSwipes: 5)
+        tap("badge-universe-filter-reset", maxSwipes: 5)
+        tap("badge-universe-filter-apply", maxSwipes: 5)
+        XCTAssertTrue(apply.waitForNonExistence(timeout: 5))
+        XCTAssertFalse(statusChip.exists)
+
+        let clear = app.buttons["badge-universe-search-clear"].firstMatch
+        tap("badge-universe-search-clear", maxSwipes: 5)
+        XCTAssertTrue(clear.waitForNonExistence(timeout: 5))
+        XCTAssertNotEqual(field.value as? String, query)
     }
 
     func testLegacyShareAndEvidencePendingAfterRefresh() {

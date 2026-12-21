@@ -3140,6 +3140,29 @@
         }
       }
     },
+    "%lld earned" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld earned"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "合計%lld個獲得"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "총 %lld개 획득"
+          }
+        }
+      }
+    },
     "%lld earned · %lld stages · %lld series" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4088,6 +4111,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld개 선택"
+          }
+        }
+      }
+    },
+    "%lld series" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld series"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "シリーズ%lld件"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시리즈 %lld개"
           }
         }
       }
@@ -7109,6 +7155,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "달성 기록"
+          }
+        }
+      }
+    },
+    "Achievement Status" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Achievement Status"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "獲得状況"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "획득 상태"
           }
         }
       }
@@ -12905,6 +12974,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 기기의 백업"
+          }
+        }
+      }
+    },
+    "Badge Areas" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Badge Areas"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分野別バッジ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "영역별 배지"
           }
         }
       }
@@ -20083,6 +20175,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "저장한 운동 설정을 지울까요?"
+          }
+        }
+      }
+    },
+    "Clear Search" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear Search"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "検索語を消去"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "검색어 지우기"
           }
         }
       }
@@ -32556,6 +32671,29 @@
         }
       }
     },
+    "Evidence Pending" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Evidence Pending"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録待ち"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록 대기"
+          }
+        }
+      }
+    },
     "Exact Evaluation Time" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -34832,6 +34970,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "지난 습관 기록 채우기"
+          }
+        }
+      }
+    },
+    "Filter" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filter"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "絞り込み"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "필터"
           }
         }
       }
@@ -70847,6 +71008,29 @@
         }
       }
     },
+    "Remove filter" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove filter"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "絞り込みを解除"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "필터 해제"
+          }
+        }
+      }
+    },
     "Remove from Plan" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -76305,6 +76489,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Search results"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "検索結果"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "검색 결과"
+          }
+        }
+      }
+    },
+    "Search Results" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search Results"
           }
         },
         "ja" : {
@@ -95882,6 +96089,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ 상세 보기"
+          }
+        }
+      }
+    },
+    "View %lld series" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View %lld series"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld件のシリーズを表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시리즈 %lld개 보기"
           }
         }
       }
