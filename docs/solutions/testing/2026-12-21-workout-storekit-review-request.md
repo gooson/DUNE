@@ -42,3 +42,16 @@ Three targeted Swift Testing policy tests passed. In the second real iPhone 17 d
 ## Lessons Learned
 
 The workout completion and review timing contracts belong to different presentation owners. Persist the successful workout before counting it, then schedule only after the outer owner dismisses. Native rating UI is not guaranteed to be exposed as an XCUI alert and has a separate localization source. The existing SwiftUI and UI test rules cover these findings; no new global rule is necessary.
+
+## Follow-up device verification
+
+The Korean dismissal label was supported and the iPhone dismissal and same-version suppression case passed. That run saved the third and fourth workouts through the app, with two preceding completed sessions seeded. On iPad the floating numeric keyboard obstructed the set-completion control, so the rating-specific test uses the normal increment controls. Independent display/dismissal and existing-version suppression tests avoid the combined XCTest time allowance on large screens. Each case still saves a real workout through the production entry point. The prior version claim is seeded through DEBUG-only test setup for the suppression case.
+
+| Simulator | Native UI | Passed |
+| --- | --- | --- |
+| iPhone 17 | Third workout, dismissal, relaunch and fourth workout | 1/1 |
+| iPad Pro 13-inch (M5) | Native display/dismissal and separate existing-version suppression | 2/2 |
+| iPhone Duo folded | Native display/dismissal and separate existing-version suppression | 2/2 |
+| iPhone Duo unfolded | Native display/dismissal and separate existing-version suppression | 2/2 |
+
+Official device display readback confirms the exterior LCD in portrait for the folded run and the interior LCD in landscape for the unfolded run, before and after each test. The actual captures, XCTest identifiers, device states, source revisions and hashes are stored in the [design map evidence](../../design/phone-design-map/actual/workout-rating-2026-12-21/evidence.json). No rating was submitted.

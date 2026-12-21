@@ -15,5 +15,185 @@
     "stars": 5,
     "dismissLabel": "지금 안 함"
   },
-  "otherDevices": "iPad and Duo folded/unfolded not captured"
+  "verifiedDevices": [
+    {
+      "device": "iPhone 17",
+      "runtime": "iOS 27.3",
+      "sourceRevision": "ef1fd30ec8a6afaab8d2fb8004739c08fd5be8f1",
+      "capture": "iphone-native-review-ko-passed.png",
+      "sha256": "33c882cb41c5336c02890b56c77da909f8a5fd0aede1dcfc41354d4ae2d51ab0",
+      "dimensions": [
+        1206,
+        2622
+      ],
+      "selectors": [
+        "DUNEUITests/ActivityExerciseRegressionTests/testNativeWorkoutReviewDismissalAndSameVersionLimit"
+      ],
+      "xcresult": "Test-DUNEUITests-2026.12.21_20-34-13-+0900.xcresult",
+      "passed": 1,
+      "failed": 0,
+      "flow": "Two completed sessions seeded; third saved in UI, native prompt dismissed, then fourth workout saved in UI after relaunch.",
+      "locale": "system ko / app en",
+      "syntheticData": true,
+      "developerMode": true,
+      "ratingSubmitted": false,
+      "observed": {
+        "stars": 5,
+        "dismissLabel": "지금 안 함",
+        "dismissed": true,
+        "sameVersionSuppressed": true
+      }
+    },
+    {
+      "device": "iPad Pro 13-inch (M5)",
+      "runtime": "iPadOS 27.3",
+      "sourceRevision": "8943b5a1cccbee758a6657f77d22c9bbf99081be",
+      "capture": "ipad-native-review-ko.png",
+      "sha256": "361cbe22184d2fa0f061a0286864ea605db5263bc2afec9a0f921ea719294711",
+      "dimensions": [
+        2064,
+        2752
+      ],
+      "selectors": [
+        "DUNEUITests/ActivityExerciseRegressionTests/testNativeWorkoutReviewExistingVersionDoesNotAppear",
+        "DUNEUITests/ActivityExerciseRegressionTests/testNativeWorkoutReviewUsingIncrementControls"
+      ],
+      "xcresult": "Test-DUNEUITests-2026.12.21_20-54-17-+0900.xcresult",
+      "passed": 2,
+      "failed": 0,
+      "flow": "Two independent cases: third workout saved after two seeded completed sessions; separate existing-version fixture verified suppression after a real save.",
+      "locale": "system ko / app en",
+      "syntheticData": true,
+      "developerMode": true,
+      "ratingSubmitted": false,
+      "observed": {
+        "stars": 5,
+        "dismissLabel": "지금 안 함",
+        "dismissed": true,
+        "sameVersionSuppressed": true
+      }
+    },
+    {
+      "device": "iPhone Duo folded",
+      "runtime": "iOS 27.3",
+      "sourceRevision": "8943b5a1cccbee758a6657f77d22c9bbf99081be",
+      "capture": "duo-folded-native-review-ko.png",
+      "sha256": "0be1777f9a891740fdac40759238c63f33582035c7024d8d910e78e411393624",
+      "dimensions": [
+        1398,
+        2034
+      ],
+      "selectors": [
+        "DUNEUITests/ActivityExerciseRegressionTests/testNativeWorkoutReviewExistingVersionDoesNotAppear",
+        "DUNEUITests/ActivityExerciseRegressionTests/testNativeWorkoutReviewUsingIncrementControls"
+      ],
+      "xcresult": "Test-DUNEUITests-2026.12.21_21-01-19-+0900.xcresult",
+      "passed": 2,
+      "failed": 0,
+      "flow": "Two independent cases: third workout saved after two seeded completed sessions; separate existing-version fixture verified suppression after a real save.",
+      "locale": "system ko / app en",
+      "syntheticData": true,
+      "developerMode": true,
+      "ratingSubmitted": false,
+      "observed": {
+        "stars": 5,
+        "dismissLabel": "지금 안 함",
+        "dismissed": true,
+        "sameVersionSuppressed": true
+      },
+      "displayReadback": {
+        "before": {
+          "displays": [
+            {
+              "displayId": 1,
+              "name": "LCD",
+              "active": true
+            },
+            {
+              "displayId": 3,
+              "name": "LCD-1",
+              "active": false
+            }
+          ],
+          "orientation": "portrait"
+        },
+        "after": {
+          "displays": [
+            {
+              "displayId": 1,
+              "name": "LCD",
+              "active": true
+            },
+            {
+              "displayId": 3,
+              "name": "LCD-1",
+              "active": false
+            }
+          ],
+          "orientation": "portrait"
+        }
+      }
+    },
+    {
+      "device": "iPhone Duo unfolded",
+      "runtime": "iOS 27.3",
+      "sourceRevision": "8943b5a1cccbee758a6657f77d22c9bbf99081be",
+      "capture": "duo-unfolded-native-review-ko.png",
+      "sha256": "0540e603ba97ab055b4fedbaae54ce08d1efef238176b508dc6a12f3e400c92d",
+      "dimensions": [
+        2006,
+        2852
+      ],
+      "selectors": [
+        "DUNEUITests/ActivityExerciseRegressionTests/testNativeWorkoutReviewExistingVersionDoesNotAppear",
+        "DUNEUITests/ActivityExerciseRegressionTests/testNativeWorkoutReviewUsingIncrementControls"
+      ],
+      "xcresult": "Test-DUNEUITests-2026.12.21_21-06-33-+0900.xcresult",
+      "passed": 2,
+      "failed": 0,
+      "flow": "Two independent cases: third workout saved after two seeded completed sessions; separate existing-version fixture verified suppression after a real save.",
+      "locale": "system ko / app en",
+      "syntheticData": true,
+      "developerMode": true,
+      "ratingSubmitted": false,
+      "observed": {
+        "stars": 5,
+        "dismissLabel": "지금 안 함",
+        "dismissed": true,
+        "sameVersionSuppressed": true
+      },
+      "displayReadback": {
+        "before": {
+          "displays": [
+            {
+              "displayId": 1,
+              "name": "LCD",
+              "active": false
+            },
+            {
+              "displayId": 3,
+              "name": "LCD-1",
+              "active": true
+            }
+          ],
+          "orientation": "landscapeRight"
+        },
+        "after": {
+          "displays": [
+            {
+              "displayId": 1,
+              "name": "LCD",
+              "active": false
+            },
+            {
+              "displayId": 3,
+              "name": "LCD-1",
+              "active": true
+            }
+          ],
+          "orientation": "landscapeRight"
+        }
+      }
+    }
+  ]
 }
