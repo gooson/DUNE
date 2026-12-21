@@ -157,6 +157,20 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         closeSharePreview()
     }
 
+    func testCollectionShareQRCodeChoice() {
+        navigateToLife()
+        openCollection(from: "life-seasonal-missions")
+        tap("badge-collection-share")
+        assertSharePreview(named: "badge-collection-qr-off")
+        let qr = app.switches["share-image-qr"].firstMatch
+        XCTAssertTrue(qr.waitForExistence(timeout: 5))
+        XCTAssertEqual(qr.value as? String, "0")
+        tap("share-image-qr", maxSwipes: 6)
+        XCTAssertEqual(qr.value as? String, "1")
+        assertSharePreview(named: "badge-collection-qr-on")
+        closeSharePreview()
+    }
+
     func testEarnedWorkoutBadgeDetailSharePreview() {
         navigateToLife()
         openCollection(from: "life-seasonal-missions")
