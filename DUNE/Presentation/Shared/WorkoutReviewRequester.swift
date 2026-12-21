@@ -104,9 +104,15 @@ final class WorkoutReviewRequester {
         let isUITesting = arguments.contains("--uitesting") || arguments.contains("--healthkit-permission-uitest")
         let reset = isUITesting && arguments.contains("--ui-test-workout-review-reset")
         let seed = isUITesting && arguments.contains("--ui-test-workout-review-two-sessions")
-        self.enabled = enabled ?? (!isUITesting || reset || seed || arguments.contains("--ui-test-workout-review"))
-        if enabled == nil, reset || seed {
-            policy.resetForUITest(completedSessions: seed ? 2 : 0)
+        let requested = isUITesting && arguments.contains("--ui-test-workout-review-version-requested")
+        self.enabled = enabled ?? (!isUITesting || reset || seed || requested || arguments.contains("--ui-test-workout-review"))
+        if enabled == nil {
+            if requested {
+                policy.resetForUITest(completedSessions: 3)
+                _ = policy.claimRequest()
+            } else if reset || seed {
+                policy.resetForUITest(completedSessions: seed ? 2 : 0)
+            }
         }
         #else
         self.enabled = enabled ?? true

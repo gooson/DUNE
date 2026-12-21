@@ -5362,17 +5362,27 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         }
     }
 
-    func testNativeWorkoutReviewUsingIncrementControlsAndSameVersionLimit() throws {
-        // A fixture supplies the already verified first two completed sessions. The third
-        // and fourth workouts still use the production save and dismissal paths.
-        try verifyManualWorkoutCompletion(showsShareSheet: false, reviewAttempt: 3, seedReviewEligibility: true)
-        try verifyManualWorkoutCompletion(showsShareSheet: false, reviewAttempt: 4)
+    func testNativeWorkoutReviewUsingIncrementControls() throws {
+        // The fixture supplies two completed sessions. The third workout still uses
+        // the production save and dismissal paths.
+        try verifyManualWorkoutCompletion(showsShareSheet: false, reviewAttempt: 3, reviewFixture: .twoSessions)
+    }
+
+    func testNativeWorkoutReviewExistingVersionDoesNotAppear() throws {
+        // Run independently so device-specific animation delays in the first test
+        // cannot consume this test's execution allowance.
+        try verifyManualWorkoutCompletion(showsShareSheet: false, reviewAttempt: 4, reviewFixture: .requestedVersion)
+    }
+
+    private enum WorkoutReviewFixture {
+        case twoSessions
+        case requestedVersion
     }
 
     private func verifyManualWorkoutCompletion(
         showsShareSheet: Bool,
         reviewAttempt: Int? = nil,
-        seedReviewEligibility: Bool = false
+        reviewFixture: WorkoutReviewFixture? = nil
     ) throws {
         var configuration = launchConfiguration
         configuration.additionalArguments.append(contentsOf: [
@@ -5380,10 +5390,13 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         ])
         if let reviewAttempt {
             // --ui-reset clears UserDefaults, including the review attempt count.
-            configuration.resetState = reviewAttempt == 1 || seedReviewEligibility
-            if seedReviewEligibility {
+            configuration.resetState = reviewAttempt == 1 || reviewFixture != nil
+            switch reviewFixture {
+            case .twoSessions:
                 configuration.additionalArguments.append("--ui-test-workout-review-two-sessions")
-            } else {
+            case .requestedVersion:
+                configuration.additionalArguments.append("--ui-test-workout-review-version-requested")
+            case nil:
                 configuration.additionalArguments.append(
                     reviewAttempt == 1 ? "--ui-test-workout-review-reset" : "--ui-test-workout-review"
                 )
