@@ -9,6 +9,41 @@ import UIKit
 struct InBodyReportParserTests {
     private let parser = InBodyReportParser()
 
+    @Test("InBody CSV reads several dates, optional values and regional detail")
+    func csvMultipleDates() throws {
+        let csv = """
+        날짜,측정장비,체중(kg),골격근량(kg),체지방량(kg),BMI(kg/m²),체지방률(%),오른팔 근육량(kg),몸통 체지방(kg),오른팔 세포외수분비,인바디나이,상체좌우
+        20240102103000,270,70,31,14,23,20,2.7,6.2,0.38,42,0
+        20240102183000,H20N,71,31.2,14.2,23.1,20,-,-,-,-,-
+        20231230100000,970,72,32,15,24,21,2.8,6.5,0.39,43,1
+        """
+        let records = try InBodyCSVParser().parse(Data(("\u{FEFF}" + csv).replacingOccurrences(of: "\n", with: "\r\n").utf8), timeZone: TimeZone(secondsFromGMT: 0)!)
+        #expect(records.count == 3)
+        #expect(records.first?[.weight] == 71)
+        #expect(records.first?[.leanBodyMass] == 56.8)
+        #expect(records.first?.regionalMuscleMass == nil)
+        #expect(records[1].regionalMuscleMass?[.rightArm] == 2.7)
+        #expect(records[1].regionalFatMass?[.trunk] == 6.2)
+        #expect(records[1].regionalWaterRatio?[.rightArm] == 0.38)
+        #expect(records[1].csvValues?[.bodyAge] == 42)
+        #expect(records[1].csvValues?[.upperLeftRightBalance] == 0)
+        #expect(records[1].muscleGrades.isEmpty)
+        #expect(records.allSatisfy { !$0.isHistorical && $0.isValid() })
+    }
+
+    @Test("CSV accepts reordered headers and quoted fields, deduplicates minutes and rejects invalid data")
+    func csvHeaderAndInvalidRows() throws {
+        let csv = "Weight (kg),\"Date\",Device\n70,20240102103000,270\n71,20240102103001,270"
+        let records = try InBodyCSVParser().parse(Data(csv.utf8))
+        #expect(records.count == 1 && records.first?[.weight] == 71)
+        #expect(throws: InBodyCSVParser.ParseError.self) {
+            try InBodyCSVParser().parse(Data("Date,Weight\n20240230103000,70".utf8))
+        }
+        #expect(throws: InBodyCSVParser.ParseError.self) {
+            try InBodyCSVParser().parse(Data("Date,Weight\n20240102103000,999".utf8))
+        }
+    }
+
     @Test("Reads equivalent labels, irrespective of the phone language", arguments: [
         "체중 70.2kg 골격근량 32.1kg 체지방률 17.8%",
         "Weight (kg) 70.2 Skeletal Muscle Mass (kg) 32.1 Percent Body Fat (%) 17.8",

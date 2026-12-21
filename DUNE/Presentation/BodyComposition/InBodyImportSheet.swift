@@ -17,6 +17,7 @@ struct InBodyImportSheet: View {
     @State private var source: InBodyImportSource = .manual
     @State private var reports: [InBodyMeasurement] = []
     @State private var selectedHistory = Set<Int>()
+    @State private var selectedCSV = Set<Int>()
     @State private var draft = InBodyMeasurement(date: nil)
     @State private var fieldText: [InBodyMetric: String] = [:]
     @State private var date = Date()
@@ -24,6 +25,7 @@ struct InBodyImportSheet: View {
     @State private var stage: Stage = .choose
     @State private var showPhotos = false
     @State private var showFiles = false
+    @State private var fileKind: InBodyImportSource = .pdf
     @State private var showScanner = false
     @State private var showPreview = false
     @State private var syncToHealth = false
@@ -31,7 +33,7 @@ struct InBodyImportSheet: View {
     @State private var message: String?
     @State private var previewImage: UIImage?
 
-    private enum Stage { case choose, review, history, destination }
+    private enum Stage { case choose, review, history, csvReview, destination }
     private let core: [InBodyMetric] = [.weight, .bodyFatPercentage, .leanBodyMass, .bodyMassIndex, .height, .skeletalMuscleMass]
     private let composition: [InBodyMetric] = [.bodyFatMass, .totalBodyWater, .protein, .minerals, .score]
     private let metabolism: [InBodyMetric] = [.waistHipRatio, .visceralFatLevel, .obesityDegree, .basalMetabolicRate, .recommendedCalorieIntake]
@@ -42,7 +44,7 @@ struct InBodyImportSheet: View {
             VStack(spacing: 0) {
                 Color.clear.frame(height: 1)
                     .accessibilityElement()
-                    .accessibilityIdentifier(stage == .choose ? "inbody-import-screen" : "inbody-review-screen")
+                    .accessibilityIdentifier(stage == .choose ? "inbody-import-screen" : stage == .csvReview ? "inbody-csv-review-screen" : "inbody-review-screen")
                 Form {
                     if let previewImage, stage == .choose || stage == .review {
                         Section("Report Preview") {
@@ -58,6 +60,7 @@ struct InBodyImportSheet: View {
                     case .choose: choiceContent
                     case .review: reviewContent
                     case .history: historyContent
+                    case .csvReview: csvReviewContent
                     case .destination: destinationContent
                     }
                 }
@@ -71,8 +74,11 @@ struct InBodyImportSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button(stage == .choose ? "Cancel" : "Back") {
+                    Button {
                         if stage == .choose { dismiss() } else { stage = previousStage; message = nil }
+                    } label: {
+                        if stage == .choose { Text("Cancel") }
+                        else { Label("Go Back", systemImage: "chevron.left").labelStyle(.iconOnly) }
                     }
                     .disabled(busy)
                     .accessibilityIdentifier("inbody-import-back")
@@ -85,7 +91,7 @@ struct InBodyImportSheet: View {
             }
             .interactiveDismissDisabled(busy)
             .photosPicker(isPresented: $showPhotos, selection: $photo, matching: .images)
-            .fileImporter(isPresented: $showFiles, allowedContentTypes: [.pdf]) { result in
+            .fileImporter(isPresented: $showFiles, allowedContentTypes: fileKind == .csv ? [.commaSeparatedText] : [.pdf]) { result in
                 switch result {
                 case .success(let url):
                     let access = url.startAccessingSecurityScopedResource()
@@ -95,11 +101,14 @@ struct InBodyImportSheet: View {
                         guard size <= InBodyReportRecognizer.maxBytes else { throw InBodyReportRecognizer.RecognitionError.exceedsLimit }
                         let data = try Data(contentsOf: url, options: .mappedIfSafe)
                         guard data.count <= InBodyReportRecognizer.maxBytes else { throw InBodyReportRecognizer.RecognitionError.exceedsLimit }
-                        previewImage = PDFDocument(data: data)?.page(at: 0)?.thumbnail(of: CGSize(width: 1000, height: 1400), for: .mediaBox)
-                        readPDF(data)
+                        if fileKind == .csv { readCSV(data) }
+                        else {
+                            previewImage = PDFDocument(data: data)?.page(at: 0)?.thumbnail(of: CGSize(width: 1000, height: 1400), for: .mediaBox)
+                            readPDF(data)
+                        }
                     }
-                    catch { message = String(localized: "Could not open the PDF. Choose another file.") }
-                case .failure: message = String(localized: "Could not open the PDF. Choose another file.")
+                    catch { message = fileError }
+                case .failure: message = fileError
                 }
             }
             .sheet(isPresented: $showScanner) {
@@ -151,10 +160,17 @@ struct InBodyImportSheet: View {
         case .choose: "Add Body Record"
         case .review: "Review Measurements"
         case .history: "Past Records"
+        case .csvReview: "Review CSV Records"
         case .destination: "Save To"
         }
     }
-    private var previousStage: Stage { stage == .destination ? (reports.count < 2 ? .review : .history) : stage == .history ? .review : .choose }
+    private var previousStage: Stage {
+        if stage == .destination { return source == .csv ? .csvReview : reports.count < 2 ? .review : .history }
+        return stage == .history ? .review : .choose
+    }
+    private var fileError: String {
+        fileKind == .csv ? String(localized: "Could not open the CSV. Choose another file.") : String(localized: "Could not open the PDF. Choose another file.")
+    }
 
     private var choiceContent: some View {
         Section {
@@ -174,9 +190,16 @@ struct InBodyImportSheet: View {
             }.accessibilityIdentifier("inbody-import-photo")
             sourceButton("Import PDF", icon: "doc") {
                 message = nil
+                fileKind = .pdf
                 showFiles = true
             }
                 .accessibilityIdentifier("inbody-import-pdf")
+            sourceButton("Import CSV", icon: "tablecells") {
+                message = nil
+                fileKind = .csv
+                showFiles = true
+            }
+                .accessibilityIdentifier("inbody-import-csv")
             sourceButton("Enter Manually", icon: "square.and.pencil", action: startManual)
                 .accessibilityIdentifier("inbody-import-manual")
             if ProcessInfo.processInfo.arguments.contains("--uitest-inbody-import") {
@@ -184,7 +207,7 @@ struct InBodyImportSheet: View {
                     .accessibilityIdentifier("inbody-import-fixture")
             }
         } footer: {
-            Text("Report images stay on this device. Photos, PDFs, and member details are not saved.")
+            Text("Reports stay on this device. Original files and member details are not saved.")
         }
     }
 
@@ -382,8 +405,88 @@ struct InBodyImportSheet: View {
 
     private var hasNewRecords: Bool { reviewStatus == .newRecord || !selectedHistory.isEmpty }
 
+    private var csvSelection: [InBodyMeasurement] {
+        selectedCSV.sorted().compactMap { reports.indices.contains($0) ? reports[$0] : nil }
+    }
+
+    private var csvTargets: [Int: InBodyImportStore.CSVTarget] {
+        Dictionary(uniqueKeysWithValues: zip(selectedCSV.sorted(), InBodyImportStore.csvTargets(for: csvSelection, records: records)))
+    }
+
+    private var csvReviewContent: some View {
+        let targets = csvTargets
+        return Group {
+            Section {
+                LabeledContent("CSV Measurements", value: reports.count.formatted())
+                    .accessibilityIdentifier("inbody-csv-total")
+                LabeledContent("Selected Records", value: selectedCSV.count.formatted())
+                    .accessibilityIdentifier("inbody-csv-selected")
+                Button(selectedCSV.count == reports.count ? "Deselect All" : "Select All") {
+                    selectedCSV = selectedCSV.count == reports.count ? [] : Set(reports.indices)
+                }
+            } footer: {
+                Text("CSV values replace matching records. Fields missing from the file are kept.")
+            }
+            Section("Measurement Date") {
+                ForEach(reports.indices, id: \.self) { index in
+                    let report = reports[index]
+                    Button {
+                        if selectedCSV.contains(index) { selectedCSV.remove(index) }
+                        else { selectedCSV.insert(index) }
+                    } label: {
+                        HStack(spacing: DS.Spacing.md) {
+                            Image(systemName: selectedCSV.contains(index) ? "checkmark.circle.fill" : "circle")
+                                .foregroundStyle(DS.Color.body)
+                            VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                                if let date = report.date { Text(date.formatted(date: .abbreviated, time: .shortened)).foregroundStyle(.primary) }
+                                HStack(spacing: DS.Spacing.sm) {
+                                    ForEach([InBodyMetric.weight, .skeletalMuscleMass, .bodyFatPercentage], id: \.self) { metric in
+                                        if let value = report[metric] { Text("\(value.formatted()) \(metric.unit)").font(.caption).foregroundStyle(.secondary) }
+                                    }
+                                }
+                                if let target = targets[index] {
+                                    switch target {
+                                    case .replace: Text("Overwrite Existing Record").font(.caption).foregroundStyle(DS.Color.caution)
+                                    case .conflict: Text("Conflicting Record").font(.caption).foregroundStyle(DS.Color.caution)
+                                    case .newRecord: EmptyView()
+                                    }
+                                }
+                            }
+                            Spacer()
+                        }
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(selectedCSV.contains(index) ? .isSelected : [])
+                    .accessibilityIdentifier("inbody-csv-row-\(index)")
+                }
+            }
+        }
+    }
+
+    private var csvDestinationContent: some View {
+        let targets = csvTargets.values
+        let newCount = targets.filter { if case .newRecord = $0 { true } else { false } }.count
+        let replaceCount = targets.filter { if case .replace = $0 { true } else { false } }.count
+        let conflictCount = targets.count - newCount - replaceCount
+        return Group {
+            Section("DUNE") {
+                LabeledContent("Records to Save", value: newCount.formatted()).accessibilityIdentifier("inbody-save-count")
+                LabeledContent("Records to Overwrite", value: replaceCount.formatted()).accessibilityIdentifier("inbody-csv-overwrite-count")
+                if conflictCount > 0 { LabeledContent("Conflicting Records", value: conflictCount.formatted()) }
+                Text("CSV values replace matching records. Fields missing from the file are kept.")
+            }
+            Section("Health App") {
+                Toggle("Save supported values to Health App", isOn: $syncToHealth)
+                Text("Only values with write permission are saved to Health App.")
+            }
+        }
+    }
+
     private var destinationContent: some View {
         Group {
+            if source == .csv { csvDestinationContent }
+            else {
             Section("DUNE") {
                 if hasNewRecords {
                     LabeledContent("Records to Save", value: ((reviewStatus == .newRecord ? 1 : 0) + selectedHistory.count).formatted())
@@ -408,6 +511,7 @@ struct InBodyImportSheet: View {
                 }
                 Section("DUNE Only") { Text(InBodyMetric.skeletalMuscleMass.label) }
             }
+            }
         }
     }
     private var actionBar: some View {
@@ -420,11 +524,15 @@ struct InBodyImportSheet: View {
                     guard validateDraft() else { return }
                     stage = reports.dropFirst().contains(where: { $0.isHistorical && $0.isValid() }) ? .history : .destination
                 case .history: stage = .destination
+                case .csvReview:
+                    guard !csvSelection.isEmpty else { return }
+                    stage = .destination
                 case .destination: save()
                 }
             } label: {
                 Group {
-                    if stage == .destination && reviewStatus == .supplement {
+                    if stage == .destination && source == .csv { Text("Save Records") }
+                    else if stage == .destination && reviewStatus == .supplement {
                         if hasNewRecords { Text("Save Records and Add Grades") }
                         else { Text("Add Missing Grades") }
                     }
@@ -437,7 +545,7 @@ struct InBodyImportSheet: View {
                 .padding(.vertical, DS.Spacing.sm)
             }
             .buttonStyle(.borderedProminent)
-            .disabled(busy)
+            .disabled(busy || (stage == .csvReview && selectedCSV.isEmpty))
             .accessibilityIdentifier(stage == .destination ? "inbody-review-save" : "inbody-review-continue")
         }
         .padding(DS.Spacing.lg)
@@ -465,6 +573,21 @@ struct InBodyImportSheet: View {
         Task {
             do { let found = try await InBodyReportRecognizer().recognizePDF(data: data); accept(found, source: .pdf) }
             catch { message = String(localized: "Could not read the PDF. Try another file or enter values directly.") }
+            busy = false
+        }
+    }
+    private func readCSV(_ data: Data) {
+        busy = true; message = nil; previewImage = nil
+        Task {
+            do {
+                let found = try await Task.detached(priority: .userInitiated) { try InBodyCSVParser().parse(data) }.value
+                source = .csv
+                reports = found
+                selectedCSV = Set(found.indices)
+                stage = .csvReview
+            } catch {
+                message = String(localized: "Could not read the InBody CSV. Check the file format and measurements.")
+            }
             busy = false
         }
     }
@@ -511,15 +634,20 @@ struct InBodyImportSheet: View {
         return Double(text.replacingOccurrences(of: ",", with: ""))
     }
     private func save() {
-        guard validateDraft() else { stage = .review; return }
+        let chosen: [InBodyMeasurement]
+        if source == .csv {
+            chosen = csvSelection
+            guard !chosen.isEmpty else { stage = .csvReview; return }
+        } else {
+            guard validateDraft() else { stage = .review; return }
+            chosen = [draft] + selectedHistory.sorted().compactMap { reports.indices.contains($0) ? reports[$0] : nil }
+        }
         busy = true
-        var chosen = [draft]
-        chosen += selectedHistory.sorted().compactMap { reports.indices.contains($0) ? reports[$0] : nil }
         Task {
             do {
                 let result = try await InBodyImportStore.save(measurements: chosen, source: source, syncToHealthKit: syncToHealth, context: context)
-                if result.savedCount + result.updatedCount > 0 { onSaved(result); dismiss() }
-                else { message = String(localized: "These records are already saved.") }
+                if result.savedCount + result.updatedCount + result.overwrittenCount > 0 { onSaved(result); dismiss() }
+                else { message = source == .csv ? String(localized: "No CSV records were saved. Check the selected dates.") : String(localized: "These records are already saved.") }
             } catch { message = String(localized: "Could not save the record. Check the values and try again.") }
             busy = false
         }

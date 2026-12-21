@@ -43,6 +43,10 @@ struct WellnessBodySummaryCard: View {
                                 Text("Missing grades added (\(receipt.updatedCount))")
                                     .fontWeight(.semibold)
                             }
+                            if receipt.overwrittenCount > 0 {
+                                Text("InBody records updated (\(receipt.overwrittenCount))")
+                                    .fontWeight(.semibold)
+                            }
                             if receipt.skippedCount > 0 {
                                 HStack(spacing: DS.Spacing.xxs) {
                                     Text("Already Saved")

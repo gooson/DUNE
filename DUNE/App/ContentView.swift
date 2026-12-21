@@ -856,7 +856,8 @@ struct ContentView: View {
     private func seasonalMissionDestination(_ route: SeasonalMissionRoute) -> some View {
         switch route {
         case .collection(let scope):
-            SeasonalMissionHubView(model: seasonalMissionModel, initialScope: scope)
+            SeasonalMissionHubView(model: seasonalMissionModel, initialScope: scope,
+                                  canLoadHealthKitData: canLoadHealthKitData)
         case .mission(let occurrence):
             SeasonalMissionDetailView(model: seasonalMissionModel, occurrence: occurrence, returnsToCollection: false)
         }

@@ -121,6 +121,146 @@ struct WorkoutBadgeCollectionTests {
         }
     }
 
+    @Test func recoveryUsesOldestQualifyingWorkoutAndKeepsConfirmedDates() throws {
+        try withStore { store, defaults in
+            let latest = workout("latest", distance: 12_000)
+            _ = store.updateIfNewRecords(latest)
+            _ = store.evaluateReward(for: latest, newPRTypes: [.longestDistance, .highestCalories])
+            let confirmed = try #require(store.collectionBadges().first { $0.id == "pr-running-highestCalories" })
+            try revise(defaults) { state in
+                var receipts = state["badgeReceipts"] as? [String: Any] ?? [:]
+                receipts.removeValue(forKey: "pr-running-longestDistance")
+                state["badgeReceipts"] = receipts
+                state["history"] = []
+            }
+            let firstDate = date.addingTimeInterval(-86_400 * 100)
+            let earlier = WorkoutSummary(id: "earliest", type: "Running", activityType: .running,
+                duration: 900, calories: 100, distance: 2_000, date: firstDate)
+            let before = store.rewardSummary()
+            let keys = store.unlockedBadgeKeySet()
+            let sessions = WorkoutBadgeHistoryRecovery.sessions(workouts: [latest, earlier], local: [], excluding: [])
+            #expect(store.restoreBadgeDates(sessions: sessions, now: date) == 1)
+            let restored = try #require(PersonalRecordStore(defaults: defaults).collectionBadges()
+                .first { $0.id == "pr-running-longestDistance" })
+            #expect(restored.earnedAt == firstDate)
+            #expect(restored.workoutID == "earliest")
+            #expect(restored.isReconstructed)
+            #expect(store.collectionBadges().first { $0.id == confirmed.id } == confirmed)
+            #expect(store.rewardSummary() == before)
+            #expect(store.unlockedBadgeKeySet() == keys)
+            #expect(store.rewardHistory().isEmpty)
+            #expect(store.restoreBadgeDates(sessions: sessions, now: date) == 0)
+        }
+    }
+
+    @Test func recoveryRefinesRecordFallbackWhenEarlierHistorySyncs() throws {
+        try withStore { store, defaults in
+            let latest = workout("latest")
+            _ = store.updateIfNewRecords(latest)
+            _ = store.evaluateReward(for: latest, newPRTypes: [.longestDistance])
+            try revise(defaults) { state in
+                state["badgeReceipts"] = [:]
+                state["history"] = []
+            }
+            _ = store.restoreBadgeDates(sessions: [], now: date)
+            let key = "pr-running-longestDistance"
+            #expect(store.collectionBadges().first { $0.id == key }?.earnedAt == date)
+            let oldDate = date.addingTimeInterval(-86_400)
+            let old = WorkoutSummary(id: "old", type: "Running", activityType: .running,
+                duration: 500, calories: nil, distance: 2_000, date: oldDate)
+            _ = store.restoreBadgeDates(sessions: [.init(workout: old)], now: date)
+            #expect(store.collectionBadges().first { $0.id == key }?.earnedAt == oldDate)
+            // Losing access temporarily must not discard a date already recovered.
+            _ = store.restoreBadgeDates(sessions: [], now: date)
+            #expect(store.collectionBadges().first { $0.id == key }?.earnedAt == oldDate)
+        }
+    }
+
+    @Test func replayRecoversEveryCumulativeBadgeAndExistingMilestone() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(secondsFromGMT: 0))
+        let firstDate = date.addingTimeInterval(-400 * 86_400)
+        var sessions: [WorkoutBadgeHistoryRecovery.Session] = []
+        for index in 0..<101 {
+            let day = firstDate.addingTimeInterval(Double(index) * 86_400)
+            let running = WorkoutSummary(id: "run-\(index)", type: "Running", activityType: .running,
+                duration: 1_000 + Double(index), calories: 200 + Double(index),
+                distance: 5_000 + Double(index) * 100, date: day,
+                averagePace: 290, elevationAscended: 50)
+            sessions.append(.init(workout: running))
+            let strength = WorkoutSummary(id: "lift-\(index)", type: "Squat", activityType: .traditionalStrengthTraining,
+                duration: 2_000, calories: nil, distance: nil, date: day.addingTimeInterval(3_600))
+            let weight = index == 0 ? 50.0 : 100.0
+            sessions.append(.init(workout: strength, liftName: "squat",
+                sets: [.init(weight: weight, reps: 5)], volume: 1_000 * (index == 0 ? 1 : 2)))
+        }
+        let catalog = Set(WorkoutBadgeDefinition.allDefinitions(unlockedKeys: []).map(\.id))
+        let milestone = "milestone-running-distanceMeters-tier-2"
+        let keySet = catalog.union([milestone, "pr-running-longestDistance", "unrecognized-key"])
+        let recovered = WorkoutBadgeHistoryRecovery.recover(unlocked: keySet,
+            sessions: sessions.reversed(), history: [], records: [:], now: date, calendar: calendar)
+        #expect(Set(recovered.keys) == keySet.subtracting(["unrecognized-key"]))
+        #expect(recovered["badge-first-workout"]?.earnedAt == firstDate)
+        #expect(recovered["badge-7-streak"]?.earnedAt == firstDate.addingTimeInterval(6 * 86_400 + 3_600))
+        #expect(recovered["badge-100-workouts"]?.earnedAt == firstDate.addingTimeInterval(99 * 86_400))
+        #expect(recovered["badge-double-lift"]?.earnedAt == firstDate.addingTimeInterval(86_400 + 3_600))
+        #expect(recovered["badge-365-days"]?.earnedAt == calendar.date(byAdding: .day, value: 365, to: firstDate))
+        #expect(recovered[milestone]?.earnedAt == firstDate.addingTimeInterval(50 * 86_400))
+        #expect(recovered["pr-running-longestDistance"]?.earnedAt == firstDate)
+        #expect(recovered.values.allSatisfy { $0.reconstructed == true })
+    }
+
+    @Test func linkedWorkoutsAreDeduplicatedAndDeletedRecordsExcluded() throws {
+        let linkedID = UUID()
+        let summary = workout("linked")
+        let local = WorkoutBadgeHistoryRecovery.Session(workout: summary, localRecordID: linkedID,
+            liftName: "lift", sets: [.init(weight: 50, reps: 10)], volume: 500)
+        let sessions = WorkoutBadgeHistoryRecovery.sessions(workouts: [summary, summary], local: [local], excluding: [])
+        #expect(sessions.count == 1)
+        #expect(sessions.first?.volume == 500)
+        let recovered = WorkoutBadgeHistoryRecovery.recover(unlocked: ["badge-1k-volume"],
+            sessions: sessions, history: [], records: [:], now: date, calendar: .current)
+        #expect(recovered.isEmpty)
+        #expect(WorkoutBadgeHistoryRecovery.sessions(workouts: [], local: [local],
+            excluding: ["record-\(linkedID.uuidString)"]).isEmpty)
+    }
+
+    @Test func originalReceiptOverridesReconstructedDateEvenWhenDifferent() {
+        let inferred = WorkoutBadgeReceipt(award: nil, earnedAt: date, workoutID: "old", reconstructed: true)
+        let original = WorkoutBadgeReceipt(award: nil, earnedAt: date.addingTimeInterval(100), workoutID: "exact")
+        #expect(inferred.supplementing(original) == original)
+        #expect(original.supplementing(inferred) == original)
+    }
+
+    @Test func retainedSignatureRecoversDateWhenWorkoutMetricsAreUnavailable() throws {
+        try withStore { store, defaults in
+            _ = store.evaluateReward(for: workout("original"), newPRTypes: [.longestDistance])
+            try revise(defaults) { state in
+                state["badgeReceipts"] = [:]
+                state["history"] = []
+            }
+            let missingMetrics = WorkoutSummary(id: "original", type: "Running", activityType: .running,
+                duration: 0, calories: nil, distance: nil, date: date)
+            #expect(store.restoreBadgeDates(sessions: [.init(workout: missingMetrics)], now: date) == 2)
+            let restored = store.collectionBadges().filter(\.isUnlocked)
+            #expect(restored.count == 2)
+            #expect(restored.allSatisfy { $0.earnedAt == date && $0.isReconstructed })
+        }
+    }
+
+    @Test func shortWorkoutsCountTowardWorkoutGoalsButNotStreaks() throws {
+        let sessions: [WorkoutBadgeHistoryRecovery.Session] = (0..<7).map { index in
+            let summary = WorkoutSummary(id: "short-\(index)", type: "Walking", activityType: .walking,
+                duration: 60, calories: nil, distance: 100,
+                date: date.addingTimeInterval(Double(index - 7) * 86_400))
+            return .init(workout: summary)
+        }
+        let result = WorkoutBadgeHistoryRecovery.recover(unlocked: ["badge-first-workout", "badge-7-streak"],
+            sessions: sessions, history: [], records: [:], now: date, calendar: .current)
+        #expect(result["badge-first-workout"] != nil)
+        #expect(result["badge-7-streak"] == nil)
+    }
+
     @Test func actualHistoryCapRetainsOriginalAward() throws {
         try withStore { store, defaults in
             _ = store.evaluateReward(for: workout("first"), newPRTypes: [.longestDistance])
