@@ -7,6 +7,8 @@ category: plan
 status: in-progress
 ---
 
+2026-12-21 [인바디 CSV 다중 날짜·한국어 입력 버튼 실제 화면](actual/inbody-csv-import-2026-12-21/index.html)은 iPhone 18 Pro Max iOS 27.3 한국어 Red Breath 다크 테마에서 촬영한 실제 PNG 11장이다. CSV를 Files에서 두 번 선택하고 기존 측정값 갱신 후 통합 이력과 상세를 열었으며, 수동 기록 입력의 상단 취소·하단 저장을 검증했다. 지정 UI 2/2 통과. 키보드 진입 시 프레임 경고 한 건을 기록했다. iPad와 Duo는 미촬영이다.
+
 2026-12-21 [신체 변화 균형 그리드와 인바디 판정 보완 실제 화면](actual/inbody-balanced-grid-2026-12-21/index.html)을 등록했다. iPhone 18 Pro Max iOS 27.3 합성 데이터에서 입력 버튼 양쪽의 실제 이동, 같은 결과 재가져오기 및 통합 상세의 보완된 판정을 확인했다. 최종 소스의 신체 그리드와 저장 상태 9장, 선행 성공 실행의 이력과 저장 안내 2장은 개별 리비전 및 XCTest 출처를 함께 기록했다. iPad·Duo, 다크·한국어는 이번 실행에서 다시 촬영하지 않았다.
 
 2026-10-28 후속 최종 카드 비교 수정 후 [새 Today iPhone4장과 검증 출처](../full-redesign-map/review/wellness-followup-ship-2026-10-28/index.html)를 통합 포털에 추가했다. 과거 기록만 바뀌는 Observation 단위 회귀와 관련 UI2개 고유 selector가 각각 통과했다. Wellness body는 최초 테스트 스크롤 방향 실패를 보존하고 해당1개만 보정 후 재실행했다. 기존 iPad/큰 글씨 PNG를 최종 equality delta의 새 실행으로 표시하지 않으며 Duo/full UI는 미검증이다.
