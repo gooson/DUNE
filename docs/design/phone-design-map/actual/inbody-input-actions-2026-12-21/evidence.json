@@ -1,0 +1,189 @@
+{
+  "app_source_revision": "a71b2e3a6fd0d0fdd3a65aebda592ceba2213bdc",
+  "simulator": {
+    "label": "iPhone 18 Pro Max",
+    "os": "iOS 27.3",
+    "locale": "en_US",
+    "verification": "Four source/review/save tests passed in focused runs; photo and PDF fixtures both recognized 70.2 kg. The initial photo run failed at a remote picker test selector and was rerun successfully.",
+    "captures": {
+      "inbody-save-destination": {
+        "screen": "H20",
+        "file": "inbody-save-destination.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "22915622afd62aab7d8cca17e72e42720be3f638f786556eccc2325ea3570f6b",
+        "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+        "attachment": "inbody-save-destination_0_6485978A-43CD-4FF2-B83F-F2344F2F2DAD.png",
+        "result_bundle": "inbody-actions-ui-final.xcresult",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "inbody-past-selection": {
+        "screen": "H20",
+        "file": "inbody-past-selection.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "849e9e19cadf3cf1beaf2ecbee098d10f841a3a89d6d8b4bdf314066125a07dd",
+        "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+        "attachment": "inbody-past-selection_0_AB23947D-9322-4207-861F-6F5665195ED3.png",
+        "result_bundle": "inbody-actions-ui-final.xcresult",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "inbody-review-measurements": {
+        "screen": "H20",
+        "file": "inbody-review-measurements.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "b80dc4dfcb1b84218f0fdd7a9ccbff5afdbb2d7dcd169c4e7d8bd91f604c0173",
+        "test": "InBodyImportUITests/testFixtureImportReviewSaveDetailAndHistory()",
+        "attachment": "inbody-review-measurements_0_A7433CD2-431A-4D77-BDBA-7DFBA3243D63.png",
+        "result_bundle": "inbody-actions-ui-final.xcresult",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "inbody-manual-save-destination": {
+        "screen": "H20",
+        "file": "inbody-manual-save-destination.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "8c80dfaff30e112db843fc145c44f51c72642b2e5ab909916c6bcba6d9ad0742",
+        "test": "InBodyImportUITests/testSourceChooserManualEntryAndVisibleValidation()",
+        "attachment": "inbody-manual-save-destination_0_2B7A3800-B6FF-479C-BEA3-ACEE9B739126.png",
+        "result_bundle": "inbody-actions-ui-final.xcresult",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "inbody-validation-visible-near-continue": {
+        "screen": "H20",
+        "file": "inbody-validation-visible-near-continue.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "5c1387c6b2c953163e4dbe9d91d9c37eceef24eefa283454c7b85b3251f28f27",
+        "test": "InBodyImportUITests/testSourceChooserManualEntryAndVisibleValidation()",
+        "attachment": "inbody-validation-visible-near-continue_0_A9091DD8-C340-46FB-8506-DFC726AC3C16.png",
+        "result_bundle": "inbody-actions-ui-final.xcresult",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "inbody-camera-unavailable-feedback": {
+        "screen": "H20",
+        "file": "inbody-camera-unavailable-feedback.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "4fbaa4ab83db03db5703c9c53b0d4328eb423a50147a416d6ab0df2da90160b9",
+        "test": "InBodyImportUITests/testSourceChooserManualEntryAndVisibleValidation()",
+        "attachment": "inbody-camera-unavailable-feedback_0_39A8C773-10A8-40D0-9F18-96397A11F50C.png",
+        "result_bundle": "inbody-actions-ui-final.xcresult",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "inbody-source-choices-active": {
+        "screen": "H20",
+        "file": "inbody-source-choices-active.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "4df831e5f1f3033be1badfad5f9532ba51bf0962cdb817bf74ef093fc8d88436",
+        "test": "InBodyImportUITests/testSourceChooserManualEntryAndVisibleValidation()",
+        "attachment": "inbody-source-choices-active_0_DEBA6339-CA1B-4D95-82EC-D652CC217C73.png",
+        "result_bundle": "inbody-actions-ui-final.xcresult",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "inbody-native-pdf-recognized": {
+        "screen": "H20",
+        "file": "inbody-native-pdf-recognized.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "3375d1bd8f9c3d89dc9f75fbf514d19ead6b668fa865dbd41a645e4be7c7f2d6",
+        "test": "InBodyImportUITests/testSourceChooserOpensNativePDFPicker()",
+        "attachment": "inbody-native-pdf-recognized_0_054D36B9-1D7A-4779-9568-B8BADBDF8078.png",
+        "result_bundle": "inbody-actions-ui-final.xcresult",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "inbody-native-pdf-picker": {
+        "screen": "H20",
+        "file": "inbody-native-pdf-picker.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "d43fb8c2ae0f1a3c91395865d610e9d267f3eef220bb638eb4f33e679eb53887",
+        "test": "InBodyImportUITests/testSourceChooserOpensNativePDFPicker()",
+        "attachment": "inbody-native-pdf-picker_0_1A8A5707-A517-477B-91C2-8A59975A53EE.png",
+        "result_bundle": "inbody-actions-ui-final.xcresult",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "inbody-native-photo-picker": {
+        "screen": "H20",
+        "file": "inbody-native-photo-picker.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "e8f3b08c6dc50c68536e21d1eed13b4acb98fccb21ea622386ed052ed2d4a84a",
+        "test": "InBodyImportUITests/testSourceChooserOpensNativePhotoPicker()",
+        "attachment": "inbody-native-photo-picker_0_B284ACC6-F4F8-4B4C-9C1D-2756E04982C2.png",
+        "result_bundle": "inbody-photo-final.xcresult",
+        "capture_kind": "Native XCTest PNG"
+      },
+      "inbody-native-photo-selection-result": {
+        "screen": "H20",
+        "file": "inbody-native-photo-selection-result.png",
+        "pixels": [
+          1320,
+          2868
+        ],
+        "sha256": "3542c1b9a378a1cca8fa33c9aa3a53ac0d2d0333430d51664d3dd65a3b0a6b74",
+        "test": "InBodyImportUITests/testSourceChooserOpensNativePhotoPicker()",
+        "attachment": "inbody-native-photo-selection-result_0_575FB475-4EBB-41F2-A64A-432293DAB88B.png",
+        "result_bundle": "inbody-photo-final.xcresult",
+        "capture_kind": "Native XCTest PNG"
+      }
+    }
+  },
+  "unit_tests": {
+    "suite": "InBodyReportParserTests",
+    "passed": 13,
+    "result_bundle": "inbody-actions-unit.xcresult"
+  },
+  "physical_iphone": {
+    "verification": "Manual validation, native photo and PDF presentation/cancellation, and camera presentation observed. Final repeated test interrupted at user request.",
+    "peak_physical_footprint_mib": 165.5,
+    "samples": 34,
+    "additional_trace_peak_mib": 162.9,
+    "additional_samples": 23
+  },
+  "physical_ipad": {
+    "label": "iPad Pro (M4)",
+    "os": "iPadOS 27.2.1",
+    "verification": "All four source controls verified across focused cases: three manual review/empty-validation/back cycles; native Photos presentation and correct native Cancel; native PDF and document camera independently presented, dismissed, and followed by successful manual re-entry. The earlier combined cases failed at host test selectors for system picker cancellation, so the remaining two cases were isolated and passed. No test record was saved on the real device.",
+    "passed_focused_cases": [
+      "InBodyDeviceReadOnlyUITests/testCameraReturnsToSource()",
+      "InBodyDeviceReadOnlyUITests/testPDFPickerReturnsToSource()"
+    ],
+    "result_bundles": [
+      "inbody-ipad-physical.xcresult",
+      "inbody-ipad-recheck.xcresult",
+      "inbody-ipad-remaining.xcresult"
+    ],
+    "peak_physical_footprint_mib": 129.2,
+    "samples": 39,
+    "additional_trace_peak_mib": 126.4,
+    "additional_samples": 22,
+    "capture_policy": "Physical device recordings contain personal surroundings and data. Only non-sensitive input modal crops are retained locally; no physical recording is committed."
+  },
+  "uncaptured": [
+    "H20 iPad source/review captures: physical tests preserve user data and are not published as screenshots.",
+    "H20 Duo folded/open: outside the updated device verification request; previous capture is historical."
+  ]
+}

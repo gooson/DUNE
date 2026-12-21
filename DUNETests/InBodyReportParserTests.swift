@@ -225,6 +225,22 @@ struct InBodyReportParserTests {
     }
 
     #if os(iOS)
+    @MainActor
+    @Test("Bounds report preview decoding to the requested pixel size")
+    func previewThumbnail() throws {
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let renderer = UIGraphicsImageRenderer(size: CGSize(width: 2400, height: 1600), format: format)
+        let data = renderer.pngData { context in
+            UIColor.white.setFill()
+            context.fill(CGRect(x: 0, y: 0, width: 2400, height: 1600))
+        }
+        let image = try #require(InBodyReportRecognizer.thumbnail(from: data, maxEdge: 1400))
+        #expect(image.width == 1400)
+        #expect(abs(image.height - 933) <= 1)
+        #expect(InBodyReportRecognizer.thumbnail(from: Data(), maxEdge: 1400) == nil)
+    }
+
     @Test("Rejects invalid files and excessive page counts before decoding them")
     func invalidFiles() async {
         let recognizer = InBodyReportRecognizer()
