@@ -4,6 +4,12 @@ import SwiftUI
 enum SpecializedShareSource {
     case workout(WorkoutShareData, WeightUnit)
     case personalRecord(PRShareData, Color)
+    case badges(BadgeCollectionShare)
+
+    var supportsDate: Bool {
+        if case .badges(let collection) = self { return collection.displayedDate != nil }
+        return true
+    }
 
     @MainActor
     func render(format: HeroShareFormat, theme: AppTheme, scheme: ColorScheme,
@@ -12,6 +18,8 @@ enum SpecializedShareSource {
         case let .workout(data, unit):
             WorkoutShareService.renderPoster(data: data, weightUnit: unit, format: format,
                                              theme: theme, scheme: scheme, showsDate: showsDate)
+        case let .badges(collection):
+            collection.render(format: format, theme: theme, scheme: scheme, showsDate: showsDate)
         case let .personalRecord(data, color):
             PRShareService.renderPoster(data: data, accentColor: color, format: format,
                                         theme: theme, scheme: scheme, showsDate: showsDate)
@@ -84,8 +92,10 @@ struct ShareImageSheet: View {
                     }
                     .pickerStyle(.segmented)
                     .accessibilityIdentifier("share-image-appearance")
-                    Toggle("Show date", isOn: $showsDate)
-                        .accessibilityIdentifier("share-image-date")
+                    if source.supportsDate {
+                        Toggle("Show date", isOn: $showsDate)
+                            .accessibilityIdentifier("share-image-date")
+                    }
                     if let result, result.request == request, let rendered = result.image {
                         ShareLink(item: EditionPNG(image: rendered),
                                   preview: SharePreview(title, image: Image(uiImage: rendered))) {

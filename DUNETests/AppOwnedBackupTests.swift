@@ -33,6 +33,114 @@ struct AppOwnedBackupTests {
         try PropertyListSerialization.data(fromPropertyList: value, format: .binary, options: 0)
     }
 
+    @Test func workoutCollectionReceiptsSurviveOldArchiveRestoreAndRejectConflicts() throws {
+        let from = try Device(), to = try Device()
+        defer { from.clean(); to.clean() }
+        let key = (Bundle.main.bundleIdentifier ?? "com.dailve") + ".workoutRewards.state"
+        let workout = WorkoutSummary(id: "original", type: WorkoutActivityType.running.typeName,
+            activityType: .running, duration: 1_000, calories: 300, distance: 6_100,
+            date: Date(timeIntervalSince1970: 1_700_000_000))
+        let source = PersonalRecordStore(defaults: from.defaults)
+        _ = source.evaluateReward(for: workout, newPRTypes: [.longestDistance])
+        let complete = try #require(from.defaults.data(forKey: key))
+        let original = source.collectionBadges()
+        let archive = try AppOwnedBackup.encode(from: from.context, defaults: from.defaults)
+        try AppOwnedBackup.restore(archive, into: to.context, defaults: to.defaults)
+        #expect(PersonalRecordStore(defaults: to.defaults).collectionBadges() == original)
+
+        var state = try #require(JSONSerialization.jsonObject(with: complete) as? [String: Any])
+        state.removeValue(forKey: "badgeReceipts")
+        from.defaults.set(try JSONSerialization.data(withJSONObject: state), forKey: key)
+        let legacyArchive = try AppOwnedBackup.encode(from: from.context, defaults: from.defaults)
+        try AppOwnedBackup.restore(legacyArchive, into: to.context, defaults: to.defaults)
+        #expect(PersonalRecordStore(defaults: to.defaults).collectionBadges() == original)
+
+        var conflicting = try #require(JSONSerialization.jsonObject(with: complete) as? [String: Any])
+        var receipts = try #require(conflicting["badgeReceipts"] as? [String: [String: Any]])
+        receipts["pr-running-longestDistance"]?["earnedAt"] = workout.date.addingTimeInterval(1).timeIntervalSinceReferenceDate
+        conflicting["badgeReceipts"] = receipts
+        // Capped history can no longer disprove this internally; the destination receipt still can.
+        conflicting["history"] = []
+        from.defaults.set(try JSONSerialization.data(withJSONObject: conflicting), forKey: key)
+        let conflictArchive = try AppOwnedBackup.encode(from: from.context, defaults: from.defaults)
+        let unchanged = to.defaults.data(forKey: key)
+        #expect(throws: AppOwnedBackup.Failure.destinationConflict) {
+            try AppOwnedBackup.restore(conflictArchive, into: to.context, defaults: to.defaults,
+                                      mode: .mergeAfterOwnershipVerification)
+        }
+        #expect(to.defaults.data(forKey: key) == unchanged)
+    }
+
+    @Test func legacyLocalUnlockEvidenceRejectsConflictingModernReceiptAndAllowsExactEnrichment() throws {
+        let from = try Device(), to = try Device()
+        defer { from.clean(); to.clean() }
+        let key = (Bundle.main.bundleIdentifier ?? "com.dailve") + ".workoutRewards.state"
+        let workout = WorkoutSummary(id: "legacy-first", type: WorkoutActivityType.running.typeName,
+            activityType: .running, duration: 1_000, calories: 300, distance: 6_100,
+            date: Date(timeIntervalSince1970: 1_700_000_000))
+        let source = PersonalRecordStore(defaults: from.defaults)
+        _ = source.evaluateReward(for: workout, newPRTypes: [.longestDistance])
+        let complete = try #require(from.defaults.data(forKey: key))
+        var legacy = try #require(JSONSerialization.jsonObject(with: complete) as? [String: Any])
+        legacy.removeValue(forKey: "badgeReceipts")
+        let legacyBytes = try JSONSerialization.data(withJSONObject: legacy)
+        to.defaults.set(legacyBytes, forKey: key)
+        let archive = try AppOwnedBackup.encode(from: from.context, defaults: from.defaults)
+
+        // A modern receipt cannot replace the exact date retained in an older destination ledger.
+        var invalidState = try #require(JSONSerialization.jsonObject(with: complete) as? [String: Any])
+        var receipts = try #require(invalidState["badgeReceipts"] as? [String: [String: Any]])
+        receipts["pr-running-longestDistance"]?["earnedAt"] = workout.date.addingTimeInterval(1).timeIntervalSinceReferenceDate
+        invalidState["badgeReceipts"] = receipts
+        let invalidBytes = try JSONSerialization.data(withJSONObject: invalidState)
+        var forgedArchive = try object(archive)
+        var preferences = try #require(forgedArchive["preferences"] as? [String: Any])
+        preferences["rewards"] = invalidBytes
+        forgedArchive["preferences"] = preferences
+        let conflictingArchive = try binary(forgedArchive)
+        #expect(throws: AppOwnedBackup.Failure.invalidArchive) {
+            try AppOwnedBackup.restore(conflictingArchive, into: to.context, defaults: to.defaults)
+        }
+        #expect(to.defaults.data(forKey: key) == legacyBytes)
+        from.defaults.set(invalidBytes, forKey: key)
+        #expect(throws: AppOwnedBackup.Failure.invalidArchive) {
+            try AppOwnedBackup.encode(from: from.context, defaults: from.defaults)
+        }
+
+        // Matching evidence permits enriching the legacy destination with the original measured award.
+        try AppOwnedBackup.restore(archive, into: to.context, defaults: to.defaults)
+        from.defaults.set(complete, forKey: key)
+        #expect(PersonalRecordStore(defaults: to.defaults).collectionBadges() == source.collectionBadges())
+        #expect(to.defaults.data(forKey: key) == complete)
+    }
+
+    @Test func workoutCollectionArchiveRejectsOrphanAndMismatchedReceipts() throws {
+        let device = try Device()
+        defer { device.clean() }
+        let key = (Bundle.main.bundleIdentifier ?? "com.dailve") + ".workoutRewards.state"
+        let store = PersonalRecordStore(defaults: device.defaults)
+        let workout = WorkoutSummary(id: "original", type: WorkoutActivityType.running.typeName,
+            activityType: .running, duration: 1_000, calories: 300, distance: 6_100,
+            date: Date(timeIntervalSince1970: 1_700_000_000))
+        _ = store.evaluateReward(for: workout, newPRTypes: [.longestDistance])
+        let bytes = try #require(device.defaults.data(forKey: key))
+        let original = try #require(JSONSerialization.jsonObject(with: bytes) as? [String: Any])
+        var orphan = original
+        orphan["unlockedBadges"] = []
+        device.defaults.set(try JSONSerialization.data(withJSONObject: orphan), forKey: key)
+        #expect(throws: AppOwnedBackup.Failure.invalidArchive) {
+            try AppOwnedBackup.encode(from: device.context, defaults: device.defaults)
+        }
+        var mismatched = original
+        var receipts = try #require(original["badgeReceipts"] as? [String: [String: Any]])
+        receipts["milestone-running-distanceMeters-tier-1"] = receipts["pr-running-longestDistance"]
+        mismatched["badgeReceipts"] = receipts
+        device.defaults.set(try JSONSerialization.data(withJSONObject: mismatched), forKey: key)
+        #expect(throws: AppOwnedBackup.Failure.invalidArchive) {
+            try AppOwnedBackup.encode(from: device.context, defaults: device.defaults)
+        }
+    }
+
     @Test func maritimeDriveChoicesRoundTripWithoutChangingLegacyCodes() throws {
         let from = try Device(), to = try Device()
         defer { from.clean(); to.clean() }
@@ -896,6 +1004,8 @@ extension AppOwnedBackupTests {
         var tables = try #require(archive["tables"] as? [String: [[String: Any]]])
         tables.removeValue(forKey: "ExerciseNoteRecord")
         tables.removeValue(forKey: "PendingWorkoutReflection")
+        // This pre-V21 fixture also predates the later additive InBody table.
+        tables.removeValue(forKey: "InBodyMeasurementRecord")
         archive["tables"] = tables
         let legacy = try binary(archive)
         for expectedInsertions in [1, 0] {

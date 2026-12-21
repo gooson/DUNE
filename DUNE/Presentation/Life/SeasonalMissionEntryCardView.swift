@@ -1,51 +1,137 @@
 import SwiftUI
 
-/// Card content only. Each tab owns its NavigationLink and NavigationStack.
+/// A shared card with two independently tappable routes in each tab's own navigation stack.
 struct SeasonalMissionEntryCard: View {
     let model: SeasonalMissionModel
+    let entryIdentifier: String
     @Environment(\.appTheme) private var theme
-    @State private var featured: SeasonalMissionOccurrence?
-    @State private var featuredStatus: SeasonalMissionDisplayStatus = .upcoming
+    @State private var workoutBadges: [WorkoutCollectionBadge] = []
 
-    var body: some View {
-        StandardCard {
-            HStack(spacing: DS.Spacing.md) {
-                if let featured {
-                    SeasonalMissionArtworkView(occurrence: featured)
-                        .frame(width: 76, height: 76)
-                } else {
-                    Image(systemName: "seal.fill")
-                        .font(.largeTitle).foregroundStyle(theme.accentColor)
-                        .frame(width: 60, height: 60)
-                        .accessibilityHidden(true)
-                }
-                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                    Text("Limited-Time Missions").font(.headline)
-                    if let featured {
-                        Text(featured.definition.title.localized)
-                            .font(.subheadline).fixedSize(horizontal: false, vertical: true)
-                        Text(featuredStatus.title)
-                            .font(.caption).foregroundStyle(theme.accentColor)
-                    } else {
-                        Text("Explore your annual badge collection.")
-                            .font(.subheadline).foregroundStyle(.secondary)
-                    }
-                }
-                Spacer(minLength: DS.Spacing.xs)
-                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
+    private var workoutCount: Int { workoutBadges.count }
+    private var latestWorkout: WorkoutCollectionBadge? { workoutBadges.first }
+    private var seasonalArtwork: SeasonalMissionOccurrence? {
+        if let award = model.latestEarned {
+            return award.occurrenceSnapshot ?? model.occurrences(year: award.year).first { $0.id == award.occurrenceID }
         }
-        .contentShape(Rectangle())
-        .accessibilityIdentifier("seasonal-mission-entry")
-        .onChange(of: model.referenceDate, initial: true) { rebuild() }
-        .onChange(of: model.awards.count) { rebuild() }
-        .onChange(of: model.isRefreshing) { rebuild() }
-        .onChange(of: model.interestRegions) { rebuild() }
+        return model.featuredOccurrence
     }
 
-    private func rebuild() {
-        featured = model.featuredOccurrence
-        if let featured { featuredStatus = .init(model: model, occurrence: featured) }
+    var body: some View {
+        StandardCard(padding: 0) {
+            VStack(spacing: 0) {
+                NavigationLink(value: SeasonalMissionRoute.collection(.all)) {
+                    HStack(spacing: DS.Spacing.md) {
+                        collectionArtwork
+                        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                            Text("Badge Collection").font(.headline)
+                            Text(String.localizedStringWithFormat(
+                                String(localized: "Workout %lld · Seasonal %lld"),
+                                Int64(workoutCount), Int64(model.awards.count)
+                            ))
+                            .font(.subheadline).foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                        }
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+                            .accessibilityHidden(true)
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .padding(DS.Spacing.lg)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(CardNavigationButtonStyle())
+                .accessibilityIdentifier(entryIdentifier)
+
+                if let occurrence = model.featuredOccurrence {
+                    Divider().padding(.horizontal, DS.Spacing.lg)
+                    NavigationLink(value: SeasonalMissionRoute.mission(occurrence)) {
+                        missionRow(occurrence)
+                            .padding(.horizontal, DS.Spacing.lg)
+                            .padding(.vertical, DS.Spacing.sm)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(CardNavigationButtonStyle())
+                    .accessibilityIdentifier("seasonal-mission-active-entry")
+                }
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("seasonal-mission-entry")
+        .onAppear(perform: refreshWorkoutBadges)
+        .onReceive(NotificationCenter.default.publisher(for: .workoutBadgeCollectionDidChange).receive(on: DispatchQueue.main)) { _ in
+            refreshWorkoutBadges()
+        }
+    }
+
+    private var collectionArtwork: some View {
+        ZStack(alignment: .leading) {
+            if let seasonalArtwork {
+                SeasonalMissionArtworkView(
+                    occurrence: seasonalArtwork,
+                    artworkVersion: model.awards[seasonalArtwork.id]?.artworkVersion
+                )
+                .frame(width: 61, height: 61)
+                .offset(x: latestWorkout == nil ? 12 : 29)
+            }
+            if let latestWorkout {
+                WorkoutCollectionBadgeArtwork(badge: latestWorkout)
+                    .frame(width: 72, height: 72)
+            }
+            if latestWorkout == nil && seasonalArtwork == nil {
+                Image(systemName: "seal.fill")
+                    .font(.largeTitle).foregroundStyle(theme.accentColor)
+                    .frame(width: 72, height: 72)
+            }
+        }
+        .frame(width: 92, height: 76, alignment: .leading)
+        .accessibilityHidden(true)
+    }
+
+    private func missionRow(_ occurrence: SeasonalMissionOccurrence) -> some View {
+        let status = SeasonalMissionDisplayStatus(model: model, occurrence: occurrence)
+        let progress = status == .active ? model.progressByID[occurrence.id] : nil
+        return HStack(spacing: DS.Spacing.sm) {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: DS.Spacing.sm) {
+                    statusBadge(status)
+                    Text(occurrence.definition.title.localized).font(.subheadline.weight(.semibold))
+                    if let progress { progressLabel(progress) }
+                }
+                .fixedSize(horizontal: true, vertical: false)
+                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                    statusBadge(status)
+                    Text(occurrence.definition.title.localized)
+                        .font(.subheadline.weight(.semibold))
+                        .fixedSize(horizontal: false, vertical: true)
+                    if let progress { progressLabel(progress) }
+                }
+            }
+            Spacer(minLength: 0)
+            Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+                .accessibilityHidden(true)
+        }
+        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+    }
+
+    private func statusBadge(_ status: SeasonalMissionDisplayStatus) -> some View {
+        Text(status.title)
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(theme.accentColor)
+            .padding(.horizontal, DS.Spacing.sm)
+            .padding(.vertical, DS.Spacing.xs)
+            .background(theme.accentColor.opacity(0.12), in: Capsule())
+    }
+
+    private func progressLabel(_ progress: SeasonalMissionProgress) -> some View {
+        Text(verbatim: "\(progress.value.formatted(.number.precision(.fractionLength(0...1)))) / \(progress.goal.target.formatted(.number.precision(.fractionLength(0...1)))) \(progress.goal.metric.unitLabel)")
+            .font(.caption.monospacedDigit()).foregroundStyle(theme.accentColor)
+    }
+
+    private func refreshWorkoutBadges() {
+        workoutBadges = PersonalRecordStore.shared.collectionBadges().filter(\.isUnlocked).sorted { lhs, rhs in
+            let left = lhs.earnedAt ?? .distantPast
+            let right = rhs.earnedAt ?? .distantPast
+            return left == right ? lhs.id < rhs.id : left > right
+        }
     }
 }

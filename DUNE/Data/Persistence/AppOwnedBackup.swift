@@ -901,13 +901,29 @@ enum AppOwnedBackup {
         }
 
         // The persisted layout comes from PersonalRecordStore.RewardState.
-        private struct RewardValue: Decodable {
+        private struct RewardValue: Codable {
             let milestoneTierByActivity: [String: Int]
             let unlockedBadges: [String]
             let totalPoints: Int
             let level: Int
             let history: [WorkoutRewardEvent]
             let processedWorkoutSignatures: [String: String]
+            var badgeReceipts: [String: WorkoutBadgeReceipt]?
+
+            /// Exact retained events are first-unlock evidence even in archives predating receipts.
+            func resolvedBadgeReceipts() throws -> [String: WorkoutBadgeReceipt] {
+                var result = badgeReceipts ?? [:]
+                for key in unlockedBadges {
+                    guard let legacy = PersonalRecordStore.legacyReceipt(for: key, history: history) else { continue }
+                    if let explicit = result[key] {
+                        guard let compatible = explicit.supplementing(legacy) else { throw Failure.invalidArchive }
+                        result[key] = compatible
+                    } else {
+                        result[key] = legacy
+                    }
+                }
+                return result
+            }
 
             func recordedPoints() throws -> Int {
                 var points = 0
@@ -924,8 +940,10 @@ enum AppOwnedBackup {
                       milestoneTierByActivity.values.allSatisfy({ $0 >= 0 }),
                       Set(unlockedBadges).count == unlockedBadges.count,
                       Set(history.map(\.id)).count == history.count,
-                      history.allSatisfy({ !$0.id.isEmpty && !$0.workoutID.isEmpty })
+                      history.allSatisfy({ !$0.id.isEmpty && !$0.workoutID.isEmpty }),
+                      (badgeReceipts ?? [:]).allSatisfy({ unlockedBadges.contains($0.key) && $0.value.isValid(for: $0.key) })
                 else { throw Failure.invalidArchive }
+                _ = try resolvedBadgeReceipts()
             }
 
             private func coversSignatures(_ other: Self) -> Bool {
@@ -1038,8 +1056,21 @@ enum AppOwnedBackup {
             }
             let fileState = try JSONDecoder().decode(RewardValue.self, from: rewards)
             let localState = try JSONDecoder().decode(RewardValue.self, from: local)
-            if try fileState.covers(localState) { return rewards }
-            if allowLocalOnly, try localState.covers(fileState) { return local }
+            let combined = try fileState.resolvedBadgeReceipts().merging(localState.resolvedBadgeReceipts()) { file, local in
+                guard let combined = file.supplementing(local) else { throw Failure.destinationConflict }
+                return combined
+            }
+            func retainingReceipts(_ state: RewardValue, bytes: Data) throws -> Data {
+                guard combined.keys.allSatisfy({ state.unlockedBadges.contains($0) }) else {
+                    throw Failure.destinationConflict
+                }
+                if combined == (state.badgeReceipts ?? [:]) { return bytes }
+                var enriched = state
+                enriched.badgeReceipts = combined
+                return try JSONEncoder().encode(enriched)
+            }
+            if try fileState.covers(localState) { return try retainingReceipts(fileState, bytes: rewards) }
+            if allowLocalOnly, try localState.covers(fileState) { return try retainingReceipts(localState, bytes: local) }
             throw Failure.destinationConflict
         }
 
@@ -1326,7 +1357,7 @@ enum AppOwnedBackup {
                 switch mode {
                 case .emptyOrMatching:
                     guard try archive.preferences.contains(currentPreferences) else { throw Failure.destinationConflict }
-                    preferences = archive.preferences
+                    preferences = try archive.preferences.merged(with: currentPreferences)
                 case .mergeAfterOwnershipVerification:
                     preferences = try archive.preferences.merged(with: currentPreferences)
                 }
@@ -1335,6 +1366,7 @@ enum AppOwnedBackup {
                 preferences.install(into: defaults)
             }
         }
+        NotificationCenter.default.post(name: .workoutBadgeCollectionDidChange, object: nil)
         return RestoreResult(
             archiveRowCount: archive.tables.values.reduce(0) { $0 + $1.count },
             workoutCount: archive.tables["ExerciseRecord", default: []].count,

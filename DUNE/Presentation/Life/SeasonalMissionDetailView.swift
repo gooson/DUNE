@@ -6,11 +6,14 @@ struct SeasonalMissionDetailView: View {
     @Environment(\.appTheme) private var theme
     @Environment(\.dismiss) private var dismiss
     @State private var showingAward = false
+    @State private var sharingBadge: BadgeCollectionShare?
     private let displayEnd: Date
+    private let returnsToCollection: Bool
 
-    init(model: SeasonalMissionModel, occurrence: SeasonalMissionOccurrence) {
+    init(model: SeasonalMissionModel, occurrence: SeasonalMissionOccurrence, returnsToCollection: Bool = true) {
         self.model = model
         self.occurrence = occurrence
+        self.returnsToCollection = returnsToCollection
         displayEnd = occurrence.end.addingTimeInterval(-1)
     }
 
@@ -58,7 +61,7 @@ struct SeasonalMissionDetailView: View {
                     .buttonStyle(.borderedProminent)
                     .tint(theme.accentColor)
                     .accessibilityIdentifier("seasonal-reveal-badge")
-                    Button("Back to Collection") { dismiss() }
+                    Button(returnsToCollection ? String(localized: "Back to Collection") : String(localized: "Done")) { dismiss() }
                         .frame(minHeight: 44)
                         .accessibilityIdentifier("seasonal-return-to-collection")
                 }
@@ -75,8 +78,23 @@ struct SeasonalMissionDetailView: View {
         .navigationTitle("Limited-Time Mission")
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("seasonal-mission-detail")
+        .toolbar {
+            if let award {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        sharingBadge = BadgeCollectionShare(title: occurrence.definition.badgeTitle.localized,
+                                                            items: [.seasonal(occurrence, award)])
+                    } label: { Image(systemName: "square.and.arrow.up") }
+                    .accessibilityLabel("Share Badge")
+                    .accessibilityIdentifier("badge-detail-share")
+                }
+            }
+        }
         .onChange(of: award?.earnedAt) { oldValue, newValue in
             if oldValue == nil, newValue != nil { showingAward = true }
+        }
+        .sheet(item: $sharingBadge) { snapshot in
+            ShareImageSheet(source: .badges(snapshot), title: snapshot.title)
         }
         .sheet(isPresented: $showingAward) {
             if let award {

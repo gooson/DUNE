@@ -1,10 +1,19 @@
 import SwiftUI
+import Combine
+
+enum BadgeCollectionScope: String, Hashable {
+    case all, workout, seasonal
+}
 
 struct SeasonalMissionHubView: View {
     let model: SeasonalMissionModel
 
     @Environment(\.appTheme) private var theme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var selectedYear: Int
+    @State private var collectionScope: BadgeCollectionScope
+    @State private var workoutBadges: [WorkoutCollectionBadge] = []
+    @State private var sharingCollection: BadgeCollectionShare?
     @State private var scope = SeasonalMissionScope.world
     @State private var filter = SeasonalMissionFilter.all
     @State private var continent = SeasonalMissionContinent.all
@@ -17,51 +26,205 @@ struct SeasonalMissionHubView: View {
     @State private var totalCount = 0
     private var years: [Int] { model.availableYears }
 
-    init(model: SeasonalMissionModel) {
+    init(model: SeasonalMissionModel, initialScope: BadgeCollectionScope = .all) {
         self.model = model
         _selectedYear = State(initialValue: model.currentEditionYear)
+        _collectionScope = State(initialValue: initialScope)
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: DS.Spacing.xl) {
-                HStack {
-                    Text("Badge Collection").font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
-                    Spacer(minLength: DS.Spacing.sm)
-                    yearPicker
-                }
-                scopePicker
-                if scope == .world {
-                    worldCollection
-                } else {
-                    countryCollection
-                }
-            }
-            .padding(DS.Spacing.lg)
-            .frame(maxWidth: 920)
-            .frame(maxWidth: .infinity)
-        }
-        .refreshable { await model.refreshLastEvidence() }
-        .background { DetailWaveBackground() }
-        .navigationTitle("")
-        .navigationBarTitleDisplayMode(.inline)
-        .accessibilityIdentifier("seasonal-mission-hub")
-        .onChange(of: selectedYear, initial: true) { rebuild() }
-        .onChange(of: scope) { filter = .all; rebuild() }
-        .onChange(of: filter) { rebuild() }
-        .onChange(of: query) { rebuild() }
-        .onChange(of: continent) { rebuild() }
-        .onChange(of: interestsOnly) { rebuild() }
+        collectionWithFilterObservers
         .onChange(of: model.awards.count) { rebuild() }
         .onChange(of: model.isRefreshing) { rebuild() }
         .onChange(of: model.referenceDate) { rebuild() }
         .onChange(of: model.currentEditionYear) { oldYear, newYear in
             if selectedYear == oldYear { selectedYear = newYear }
         }
-        .onChange(of: model.availableYears) {
-            if !model.availableYears.contains(selectedYear) { selectedYear = model.currentEditionYear }
-        }
+        .onChange(of: model.availableYears) { ensureSelectedYearAvailable() }
         .onChange(of: model.interestRegions) { rebuild() }
+    }
+
+    private var collectionWithFilterObservers: some View {
+        collectionWithLifecycle
+        .onChange(of: selectedYear, initial: true) { rebuild() }
+        .onChange(of: scope) { filter = .all; rebuild() }
+        .onChange(of: filter) { rebuild() }
+        .onChange(of: query) { rebuild() }
+        .onChange(of: continent) { rebuild() }
+        .onChange(of: interestsOnly) { rebuild() }
+    }
+
+    private var collectionWithLifecycle: some View {
+        collectionWithShare
+        .refreshable {
+            await model.refreshLastEvidence()
+            workoutBadges = PersonalRecordStore.shared.collectionBadges()
+        }
+        .background { DetailWaveBackground() }
+        .navigationTitle("")
+        .navigationBarTitleDisplayMode(.inline)
+        .accessibilityIdentifier("seasonal-mission-hub")
+        .onAppear { workoutBadges = PersonalRecordStore.shared.collectionBadges() }
+        .onReceive(NotificationCenter.default.publisher(for: .workoutBadgeCollectionDidChange).receive(on: DispatchQueue.main)) { _ in
+            workoutBadges = PersonalRecordStore.shared.collectionBadges()
+        }
+    }
+
+    private var collectionWithShare: some View {
+        collectionScroll
+            .toolbar {
+                if let collection = shareCollection {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button { sharingCollection = collection } label: {
+                            Image(systemName: "square.and.arrow.up")
+                        }
+                        .accessibilityLabel("Share Collection")
+                        .accessibilityIdentifier("badge-collection-share")
+                    }
+                }
+            }
+            .sheet(item: $sharingCollection) { collection in
+                ShareImageSheet(source: .badges(collection), title: collection.title)
+            }
+    }
+
+    private var collectionScroll: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: DS.Spacing.xl) {
+                if dynamicTypeSize.isAccessibilitySize {
+                    VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                        collectionTitle
+                        if collectionScope == .seasonal { yearPicker }
+                    }
+                } else {
+                    HStack {
+                        collectionTitle
+                        Spacer(minLength: DS.Spacing.sm)
+                        if collectionScope == .seasonal { yearPicker }
+                    }
+                }
+                collectionScopePicker
+                switch collectionScope {
+                case .all:
+                    allCollection
+                case .workout:
+                    WorkoutBadgeCollectionView(badges: workoutBadges)
+                case .seasonal:
+                    scopePicker
+                    if scope == .world {
+                        worldCollection
+                    } else {
+                        countryCollection
+                    }
+                }
+            }
+            .padding(DS.Spacing.lg)
+            .frame(maxWidth: 920)
+            .frame(maxWidth: .infinity)
+        }
+    }
+
+    private var shareCollection: BadgeCollectionShare? {
+        let workout = workoutBadges.filter(\.isUnlocked).map(BadgeShareItem.workout)
+        let seasonal = model.awards.values.compactMap { award -> BadgeShareItem? in
+            guard let occurrence = award.occurrenceSnapshot
+                ?? model.occurrences(year: award.year).first(where: { $0.id == award.occurrenceID }) else { return nil }
+            if collectionScope == .seasonal {
+                guard award.year == selectedYear else { return nil }
+                if scope == .world && occurrence.definition.regionCode != nil { return nil }
+                if scope == .countries && occurrence.definition.regionCode == nil { return nil }
+            }
+            return .seasonal(occurrence, award)
+        }
+        let items: [BadgeShareItem]
+        let title: String
+        switch collectionScope {
+        case .all:
+            items = workout + seasonal
+            title = String(localized: "Badge Collection")
+        case .workout:
+            items = workout
+            title = String(localized: "Workout Badges")
+        case .seasonal:
+            items = seasonal
+            let name = scope == .world ? String(localized: "World Collection") : String(localized: "Country Collection")
+            title = name + " · " + selectedYear.formatted(.number.grouping(.never))
+        }
+        return items.isEmpty ? nil : BadgeCollectionShare(title: title, items: items)
+    }
+
+    private func ensureSelectedYearAvailable() {
+        if !model.availableYears.contains(selectedYear) { selectedYear = model.currentEditionYear }
+    }
+
+    private var collectionTitle: some View {
+        Text("Badge Collection").font(.largeTitle.bold())
+            .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+    }
+
+    private var collectionScopePicker: some View {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: DS.Spacing.xs))
+            : AnyLayout(HStackLayout(spacing: DS.Spacing.lg))
+        return layout {
+            collectionScopeButton("All", scope: .all)
+            collectionScopeButton("Workout", scope: .workout)
+            collectionScopeButton("Seasonal", scope: .seasonal)
+        }
+    }
+
+    private func collectionScopeButton(_ title: LocalizedStringKey, scope item: BadgeCollectionScope) -> some View {
+        Button {
+            collectionScope = item
+        } label: {
+            Text(title)
+                .font(.subheadline.weight(.semibold))
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .foregroundStyle(collectionScope == item ? theme.accentColor : .secondary)
+                .overlay(alignment: .bottom) {
+                    if collectionScope == item { Rectangle().fill(theme.accentColor).frame(height: 2) }
+                }
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(collectionScope == item ? .isSelected : [])
+        .accessibilityIdentifier("badge-collection-scope-\(item.rawValue)")
+    }
+
+    private var allCollection: some View {
+        let seasonal = model.awards.values.compactMap { award -> UnifiedEarnedBadge? in
+            guard let occurrence = award.occurrenceSnapshot ?? model.occurrences(year: award.year).first(where: { $0.id == award.occurrenceID }) else { return nil }
+            return UnifiedEarnedBadge(id: "seasonal-\(award.occurrenceID)", date: award.earnedAt, kind: .seasonal(occurrence, award))
+        }
+        let workout = workoutBadges.filter(\.isUnlocked).map { badge in
+            UnifiedEarnedBadge(id: "workout-\(badge.id)", date: badge.earnedAt, kind: .workout(badge))
+        }
+        let dated = (seasonal + workout).filter { $0.date != nil }.sorted {
+            if $0.date == $1.date { return $0.id < $1.id }
+            return ($0.date ?? .distantPast) > ($1.date ?? .distantPast)
+        }
+        let undated = workout.filter { $0.date == nil }.sorted { $0.id < $1.id }
+        return VStack(alignment: .leading, spacing: DS.Spacing.xl) {
+            if dated.isEmpty && undated.isEmpty {
+                ContentUnavailableView("No badges earned yet", systemImage: "medal")
+            }
+            if !dated.isEmpty || !undated.isEmpty {
+                HStack {
+                    Text("Recently Earned").font(.headline)
+                    Spacer()
+                    Text("\(dated.count + undated.count) badges").font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            if !dated.isEmpty { UnifiedEarnedBadgeGrid(items: dated, model: model) }
+            if !undated.isEmpty {
+                VStack(alignment: .leading, spacing: DS.Spacing.md) {
+                    Text("Date Unknown").font(.headline)
+                    Text("The original award date was not saved for these badges.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                    UnifiedEarnedBadgeGrid(items: undated, model: model)
+                }
+                .accessibilityIdentifier("badge-collection-undated")
+            }
+        }
     }
 
     private var yearPicker: some View {
@@ -98,7 +261,10 @@ struct SeasonalMissionHubView: View {
     private var worldCollection: some View {
         VStack(alignment: .leading, spacing: DS.Spacing.lg) {
             HeroCard(tintColor: theme.accentColor) {
-                HStack(spacing: DS.Spacing.lg) {
+                let layout = dynamicTypeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.md))
+                    : AnyLayout(HStackLayout(spacing: DS.Spacing.lg))
+                layout {
                     if let worldRepresentative {
                         SeasonalMissionArtworkView(occurrence: worldRepresentative, artworkVersion: model.awards[worldRepresentative.id]?.artworkVersion)
                             .frame(width: 96, height: 96)
@@ -227,27 +393,354 @@ struct SeasonalMissionHubView: View {
     }
 }
 
+private struct UnifiedEarnedBadge: Identifiable {
+    enum Kind {
+        case workout(WorkoutCollectionBadge)
+        case seasonal(SeasonalMissionOccurrence, SeasonalMissionAward)
+    }
+    let id: String
+    let date: Date?
+    let kind: Kind
+}
+
+private struct UnifiedEarnedBadgeGrid: View {
+    let items: [UnifiedEarnedBadge]
+    let model: SeasonalMissionModel
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    var body: some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: dynamicTypeSize.isAccessibilitySize ? 180 : 100), spacing: DS.Spacing.md)], spacing: DS.Spacing.xl) {
+            ForEach(items) { item in
+                switch item.kind {
+                case .workout(let badge):
+                    NavigationLink { WorkoutCollectionBadgeDetailView(badge: badge) } label: {
+                        WorkoutCollectionBadgeTile(badge: badge)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("badge-collection-workout-item-\(badge.id)")
+                case .seasonal(let occurrence, let award):
+                    NavigationLink { SeasonalMissionDetailView(model: model, occurrence: occurrence) } label: {
+                        VStack(spacing: DS.Spacing.sm) {
+                            SeasonalMissionArtworkView(occurrence: occurrence, artworkVersion: award.artworkVersion)
+                                .frame(maxWidth: 155)
+                            Text(occurrence.definition.badgeTitle.localized).font(.subheadline.weight(.semibold))
+                            Text(award.earnedAt, format: .dateTime.year().month(.abbreviated).day())
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                        .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+}
+
+private enum WorkoutCollectionFilter: String, CaseIterable {
+    case all, earned, locked
+    var title: String {
+        switch self {
+        case .all: String(localized: "All")
+        case .earned: String(localized: "Earned")
+        case .locked: String(localized: "Locked")
+        }
+    }
+}
+
+private struct WorkoutBadgeCollectionView: View {
+    let badges: [WorkoutCollectionBadge]
+    @State private var filter: WorkoutCollectionFilter = .all
+    @Environment(\.appTheme) private var theme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var visible: [WorkoutCollectionBadge] {
+        badges.filter {
+            switch filter {
+            case .all: true
+            case .earned: $0.isUnlocked
+            case .locked: !$0.isUnlocked
+            }
+        }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.xl) {
+            HeroCard(tintColor: theme.accentColor) {
+                let layout = dynamicTypeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.md))
+                    : AnyLayout(HStackLayout(spacing: DS.Spacing.md))
+                layout {
+                    VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                        Text("Activity Medals").font(.subheadline).foregroundStyle(.secondary)
+                        Text(badges.filter { $0.isUnlocked && !$0.isCumulativeGoal }.count.formatted())
+                            .font(.title2.bold()).foregroundStyle(theme.accentColor)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    Divider()
+                    VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                        Text("Cumulative Goals").font(.subheadline).foregroundStyle(.secondary)
+                        Text(verbatim: "\(badges.filter { $0.isUnlocked && $0.isCumulativeGoal }.count) / \(badges.filter(\.isCumulativeGoal).count)")
+                            .font(.title2.bold()).foregroundStyle(theme.accentColor)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: DS.Spacing.sm) {
+                    ForEach(WorkoutCollectionFilter.allCases, id: \.self) { item in
+                        Button { filter = item } label: {
+                            Text(item.title).font(.subheadline).padding(.horizontal, DS.Spacing.md)
+                                .frame(minHeight: 44)
+                                .foregroundStyle(filter == item ? theme.accentColor : .secondary)
+                                .background(filter == item ? theme.accentColor.opacity(0.12) : .clear, in: Capsule())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(filter == item ? .isSelected : [])
+                        .accessibilityIdentifier("badge-collection-workout-filter-\(item.rawValue)")
+                    }
+                }
+            }
+            let activity = visible.filter { !$0.isCumulativeGoal }
+            let cumulative = visible.filter(\.isCumulativeGoal)
+            if !activity.isEmpty {
+                Text("Activity Medals").font(.title3.bold())
+                grid(activity)
+            }
+            if !cumulative.isEmpty {
+                Text("Cumulative Goals").font(.title3.bold())
+                grid(cumulative)
+            }
+            if visible.isEmpty { ContentUnavailableView("No badges in this collection yet", systemImage: "medal") }
+        }
+    }
+
+    private func grid(_ entries: [WorkoutCollectionBadge]) -> some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: dynamicTypeSize.isAccessibilitySize ? 180 : 100), spacing: DS.Spacing.md)], spacing: DS.Spacing.xl) {
+            ForEach(entries) { badge in
+                NavigationLink { WorkoutCollectionBadgeDetailView(badge: badge) } label: {
+                    WorkoutCollectionBadgeTile(badge: badge)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("badge-collection-workout-item-\(badge.id)")
+            }
+        }
+    }
+}
+
+struct WorkoutCollectionBadgeArtwork: View {
+    let badge: WorkoutCollectionBadge
+
+    var body: some View {
+        GeometryReader { geometry in
+            let diameter = min(geometry.size.width, geometry.size.height)
+            if let definition = badge.definition, badge.isCumulativeGoal {
+                ZStack {
+                    Circle().fill(badge.isUnlocked ? definition.category.tintColor.opacity(0.15) : DS.Color.textSecondary.opacity(0.1))
+                    Image(systemName: badge.isUnlocked ? definition.iconName : "lock.fill")
+                        .font(.system(size: diameter * 0.46, weight: .semibold))
+                        .foregroundStyle(badge.isUnlocked ? definition.category.tintColor : DS.Color.textSecondary)
+                }
+                .frame(width: diameter, height: diameter)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                WorkoutBadgeMedalArtwork(symbol: badge.artworkSymbol, isPersonalRecord: badge.id.hasPrefix("pr-"), diameter: diameter)
+                    .shadow(color: .black.opacity(0.25), radius: diameter * 0.03, y: diameter * 0.025)
+                    .opacity(badge.isUnlocked ? 1 : 0.42)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+        }
+        .aspectRatio(1, contentMode: .fit)
+        .accessibilityHidden(true)
+    }
+}
+
+private struct WorkoutCollectionBadgeTile: View {
+    let badge: WorkoutCollectionBadge
+    var body: some View {
+        VStack(spacing: DS.Spacing.sm) {
+            WorkoutCollectionBadgeArtwork(badge: badge).frame(maxWidth: 145)
+            Text(badge.collectionTitle).font(.subheadline.weight(.semibold))
+                .foregroundStyle(.primary).multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            if let activityName = badge.collectionActivityName {
+                Text(activityName).font(.caption).foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+            if !badge.isUnlocked {
+                Text("Locked").font(.caption).foregroundStyle(.secondary)
+            } else if let earnedAt = badge.earnedAt {
+                Text(earnedAt, format: .dateTime.year().month(.abbreviated).day())
+                    .font(.caption).foregroundStyle(.secondary)
+            } else {
+                Text("Date Unknown").font(.caption).foregroundStyle(.secondary)
+            }
+        }
+        .frame(maxWidth: .infinity).contentShape(Rectangle())
+    }
+}
+
+private struct WorkoutCollectionBadgeDetailView: View {
+    let badge: WorkoutCollectionBadge
+    @State private var showingShare = false
+    @Environment(\.appTheme) private var theme
+    var body: some View {
+        ScrollView {
+            VStack(spacing: DS.Spacing.xl) {
+                WorkoutCollectionBadgeArtwork(badge: badge).frame(maxWidth: 260)
+                Text(badge.collectionTitle).font(.title.bold()).multilineTextAlignment(.center)
+                Text(badge.isUnlocked ? String(localized: "Earned") : String(localized: "Locked"))
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(theme.accentColor)
+                HeroCard(tintColor: theme.accentColor) {
+                    VStack(alignment: .leading, spacing: DS.Spacing.md) {
+                        detailRow("Source", value: badge.collectionSource)
+                        if badge.isUnlocked {
+                            if let earnedAt = badge.earnedAt {
+                                HStack {
+                                    Text("Earned On")
+                                    Spacer()
+                                    Text(earnedAt, format: .dateTime.year().month().day())
+                                }
+                            } else {
+                                detailRow("Earned On", value: String(localized: "Date Unknown"))
+                                Text("The original award date was not saved for this badge.")
+                                    .font(.footnote).foregroundStyle(.secondary)
+                            }
+                        }
+                        if let definition = badge.definition { detailRow("Goal", value: definition.description) }
+                        if let award = badge.award {
+                            switch award.kind {
+                            case .personalRecord(let type, let value):
+                                detailRow("Record Type", value: type.localizedSubtitle)
+                                if let value, value.isFinite, value > 0,
+                                   let kind = ActivityPersonalRecord.Kind(personalRecordType: type) {
+                                    detailRow("Award Value", value: kind.formattedValue(value) + (kind.unitLabel.map { " " + $0 } ?? ""))
+                                }
+                            case .milestone(let milestone):
+                                if badge.definition == nil { detailRow("Goal", value: milestone.thresholdLabel) }
+                                detailRow("Award Value", value: milestone.collectionValue)
+                            }
+                        }
+                    }
+                }
+            }
+            .padding(DS.Spacing.lg).frame(maxWidth: 680).frame(maxWidth: .infinity)
+        }
+        .background { DetailWaveBackground() }
+        .navigationTitle("Workout Badge")
+        .toolbar {
+            if badge.isUnlocked {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { showingShare = true } label: { Image(systemName: "square.and.arrow.up") }
+                        .accessibilityLabel("Share Badge")
+                        .accessibilityIdentifier("badge-detail-share")
+                }
+            }
+        }
+        .sheet(isPresented: $showingShare) {
+            ShareImageSheet(source: .badges(BadgeCollectionShare(title: badge.collectionTitle, items: [.workout(badge)])),
+                            title: badge.collectionTitle)
+        }
+        .navigationBarTitleDisplayMode(.inline)
+        .accessibilityIdentifier("badge-collection-workout-detail")
+    }
+
+    private func detailRow(_ title: LocalizedStringKey, value: String) -> some View {
+        HStack(alignment: .top, spacing: DS.Spacing.md) {
+            Text(title).foregroundStyle(.secondary)
+            Spacer()
+            Text(value).multilineTextAlignment(.trailing)
+        }
+        .font(.subheadline)
+    }
+}
+
+extension WorkoutCollectionBadge {
+    var isCumulativeGoal: Bool { definition != nil && !id.hasPrefix("milestone-") }
+
+    var collectionActivityName: String? {
+        if let award { return award.activityType.displayName }
+        guard id.hasPrefix("milestone-") else { return nil }
+        return WorkoutActivityType.allCases.first { id.hasPrefix("milestone-\($0.rawValue)-") }?.displayName
+    }
+
+    var collectionTitle: String {
+        if let award {
+            switch award.kind {
+            case .personalRecord(let type, _): return type.localizedSubtitle
+            case .milestone(let milestone): return milestone.thresholdLabel
+            }
+        }
+        if let definition { return id.hasPrefix("milestone-") ? definition.description : definition.name }
+        return String(localized: "Workout Badge")
+    }
+    var collectionSource: String {
+        if let award {
+            switch award.kind {
+            case .personalRecord: return award.activityType.displayName + " · " + String(localized: "Personal Record")
+            case .milestone: return award.activityType.displayName + " · " + String(localized: "Milestone")
+            }
+        }
+        if id.hasPrefix("milestone-") {
+            if let activity = WorkoutActivityType.allCases.first(where: { id.hasPrefix("milestone-\($0.rawValue)-") }) {
+                return activity.displayName + " · " + String(localized: "Milestone")
+            }
+            return String(localized: "Milestone")
+        }
+        if definition != nil { return String(localized: "Cumulative Goal") }
+        return String(localized: "Workout Badge")
+    }
+    var artworkSymbol: String {
+        if let definition, !id.hasPrefix("milestone-") { return definition.iconName }
+        if let award {
+            switch award.kind {
+            case .personalRecord(.fastestPace, _): return award.activityType.iconName
+            case .personalRecord(let type, _): return type.iconName
+            case .milestone: return "flag.checkered.circle.fill"
+            }
+        }
+        return id.hasPrefix("milestone-") ? "flag.checkered.circle.fill" : definition?.iconName ?? "medal.fill"
+    }
+}
+
+private extension WorkoutMilestoneAchievement {
+    var collectionValue: String {
+        switch metric {
+        case .distanceMeters:
+            return "\((achievedValue / 1000).formatted(.number.precision(.fractionLength(0...2)))) \(String(localized: "km"))"
+        case .stepCount:
+            return "\(achievedValue.formatted(.number.precision(.fractionLength(0)))) \(String(localized: "steps"))"
+        case .durationSeconds:
+            return "\((achievedValue / 60).formatted(.number.precision(.fractionLength(0...1)))) \(String(localized: "min"))"
+        }
+    }
+}
+
 private struct SeasonalMissionCountryView: View {
     let model: SeasonalMissionModel
     let regionCode: String
     @Binding var selectedYear: Int
     private var years: [Int] { model.availableYears }
     @Environment(\.appTheme) private var theme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var filter = SeasonalMissionFilter.all
     @State private var tiles: [SeasonalMissionTile] = []
     @State private var representative: SeasonalMissionOccurrence?
     @State private var total = 0
     @State private var earned = 0
+    @State private var sharingCountry: BadgeCollectionShare?
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.xl) {
-                HStack {
+                let headerLayout = dynamicTypeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.sm))
+                    : AnyLayout(HStackLayout(spacing: DS.Spacing.sm))
+                headerLayout {
                     Text(SeasonalMissionRegionRow.name(for: regionCode))
                         .font(.largeTitle.bold())
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityAddTraits(.isHeader)
-                    Spacer()
+                    if !dynamicTypeSize.isAccessibilitySize { Spacer() }
                     Picker("Edition", selection: $selectedYear) {
                         ForEach(years, id: \.self) { Text($0.formatted(.number.grouping(.never))).tag($0) }
                     }
@@ -263,7 +756,10 @@ private struct SeasonalMissionCountryView: View {
                 .tint(theme.accentColor)
                 .accessibilityIdentifier("seasonal-country-interest")
                 HeroCard(tintColor: theme.accentColor) {
-                    HStack(spacing: DS.Spacing.lg) {
+                    let layout = dynamicTypeSize.isAccessibilitySize
+                        ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Spacing.md))
+                        : AnyLayout(HStackLayout(spacing: DS.Spacing.lg))
+                    layout {
                         if let representative {
                             SeasonalMissionArtworkView(occurrence: representative, artworkVersion: model.awards[representative.id]?.artworkVersion).frame(width: 110, height: 110)
                         }
@@ -287,6 +783,18 @@ private struct SeasonalMissionCountryView: View {
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("seasonal-country-collection")
+        .toolbar {
+            if let collection = countryShareCollection {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { sharingCountry = collection } label: { Image(systemName: "square.and.arrow.up") }
+                        .accessibilityLabel("Share Collection")
+                        .accessibilityIdentifier("badge-country-share")
+                }
+            }
+        }
+        .sheet(item: $sharingCountry) { collection in
+            ShareImageSheet(source: .badges(collection), title: collection.title)
+        }
         .onChange(of: selectedYear, initial: true) { rebuild() }
         .onChange(of: filter) { rebuild() }
         .onChange(of: model.awards.count) { rebuild() }
@@ -298,6 +806,17 @@ private struct SeasonalMissionCountryView: View {
         .onChange(of: model.availableYears) {
             if !model.availableYears.contains(selectedYear) { selectedYear = model.currentEditionYear }
         }
+    }
+
+    private var countryShareCollection: BadgeCollectionShare? {
+        let items = model.occurrences(year: selectedYear)
+            .filter { $0.definition.regionCode == regionCode }
+            .compactMap { occurrence -> BadgeShareItem? in
+                guard let award = model.awards[occurrence.id] else { return nil }
+                return .seasonal(occurrence, award)
+            }
+        let title = SeasonalMissionRegionRow.name(for: regionCode) + " · " + selectedYear.formatted(.number.grouping(.never))
+        return items.isEmpty ? nil : BadgeCollectionShare(title: title, items: items)
     }
 
     private func rebuild() {
