@@ -24,12 +24,12 @@ struct ExerciseFormAnalyzerTests {
         ]
     }
 
-    /// Generate keypoints simulating a deep squat (knee ~80°).
+    /// Generate keypoints simulating a parallel squat (knee 90°).
     private func squatBottomKeypoints() -> [(String, CGPoint)] {
         [
-            ("leftHip", CGPoint(x: 0.5, y: 0.55)),       // Hip drops down
+            ("leftHip", CGPoint(x: 0.5, y: 0.65)),       // Hip at knee height
             ("leftKnee", CGPoint(x: 0.55, y: 0.65)),     // Knee forward
-            ("leftAnkle", CGPoint(x: 0.5, y: 0.8)),
+            ("leftAnkle", CGPoint(x: 0.55, y: 0.8)),
             ("leftShoulder", CGPoint(x: 0.48, y: 0.35)),
             ("leftElbow", CGPoint(x: 0.48, y: 0.45)),
             ("leftWrist", CGPoint(x: 0.48, y: 0.5)),
@@ -121,8 +121,6 @@ struct ExerciseFormAnalyzerTests {
             lastState = analyzer.processFrame(keypoints: kp)
         }
 
-        // Should have transitioned from setup through descent
-        _ = lastState?.currentPhase
         // At bottom
         for _ in 0..<5 {
             lastState = analyzer.processFrame(keypoints: bottom)
@@ -140,11 +138,8 @@ struct ExerciseFormAnalyzerTests {
             lastState = analyzer.processFrame(keypoints: standing)
         }
 
-        // Should have completed at least some phase progression
-        // Exact phase depends on threshold values, but rep count should increase after full cycle
         #expect(lastState != nil)
-        // The cycle standing → descent → bottom → ascent → lockout should produce at least 1 rep
-        #expect(lastState!.repCount >= 0) // May be 0 if thresholds need tuning, but shouldn't crash
+        #expect(lastState!.repCount == 1)
     }
 
     @Test("Rep count increases after complete cycle")
@@ -181,8 +176,7 @@ struct ExerciseFormAnalyzerTests {
         }
 
         let finalState = analyzer.processFrame(keypoints: standing)
-        // Should count some reps (exact count depends on angle thresholds)
-        #expect(finalState.repCount >= 0)
+        #expect(finalState.repCount == 2)
     }
 
     @Test("Reset clears all state")
@@ -267,4 +261,35 @@ struct ExerciseFormAnalyzerTests {
             #expect(hasPrimary, "Rule \(rule.exerciseID) must have a primary angle checkpoint")
         }
     }
+    @Test("Timestamp-based counting is stable across capture rates", arguments: [15, 30, 60])
+    func timeBasedCycles(fps: Int) {
+        let analyzer = ExerciseFormAnalyzer(rule: .barbellSquat)
+        var state = analyzer.processFrame(keypoints: standingKeypoints(), timestamp: 0)
+        for index in 1...(4 * fps) {
+            let time = Double(index) / Double(fps)
+            let phaseTime = time.truncatingRemainder(dividingBy: 2)
+            let amount = phaseTime <= 1 ? phaseTime : 2 - phaseTime
+            let points = interpolate(from: standingKeypoints(), to: squatBottomKeypoints(), t: amount)
+            state = analyzer.processFrame(keypoints: points, timestamp: time)
+        }
+        #expect(state.repCount == 2)
+        let repeated = analyzer.processFrame(keypoints: standingKeypoints(), timestamp: 4)
+        #expect(repeated.repCount == 2)
+    }
+
+    @Test("Live right-side squat counts a complete repetition")
+    func rightSideCycle() {
+        let analyzer = ExerciseFormAnalyzer(rule: .barbellSquat)
+        var state: ExerciseFormState?
+        for index in 0...60 {
+            let t = Double(index) / 30
+            let amount = t <= 1 ? t : 2 - t
+            let points = interpolate(from: standingKeypoints(), to: squatBottomKeypoints(), t: amount)
+                .filter { $0.0.hasPrefix("left") }
+                .map { ("right" + $0.0.dropFirst(4), $0.1) }
+            state = analyzer.processFrame(keypoints: points, timestamp: t)
+        }
+        #expect(state?.repCount == 1)
+    }
+
 }

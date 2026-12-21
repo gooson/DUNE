@@ -85,6 +85,26 @@ final class WatchWorkoutMenuUITests: WatchUITestBaseCase {
         addScreenshotAttachment(named: "watch-gymkit-system-workout-finish")
     }
 
+    func testFormCoachRequestShowsActualConnectionState() throws {
+        openWorkoutMenu()
+        let request = try scrollToButton("watch-request-form-coach")
+        XCTAssertTrue(request.exists)
+        let disconnected = app.staticTexts["watch-form-coach-disconnected"].firstMatch
+        if disconnected.exists {
+            XCTAssertFalse(request.isEnabled)
+            addScreenshotAttachment(named: "watch-form-coach-disconnected")
+        } else {
+            XCTAssertTrue(request.isEnabled)
+            addScreenshotAttachment(named: "watch-form-coach-connected")
+            request.tap()
+            let received = app.staticTexts["watch-form-coach-received"].firstMatch
+            let failed = app.staticTexts["watch-form-coach-failed"].firstMatch
+            let outcome = received.waitForExistence(timeout: 8) || failed.waitForExistence(timeout: 2)
+            XCTAssertTrue(outcome)
+            addScreenshotAttachment(named: "watch-form-coach-request-outcome")
+        }
+    }
+
     private func scrollToButton(_ identifier: String) throws -> XCUIElement {
         let button = app.buttons[identifier].firstMatch
         // SwiftUI exposes watchOS List as a collection or table. Preparation

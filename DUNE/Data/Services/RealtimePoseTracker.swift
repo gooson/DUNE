@@ -64,8 +64,8 @@ final class RealtimePoseTracker: @unchecked Sendable {
     // MARK: - Lifecycle
 
     func start() {
-        captureService.onRealtimeFrame = { [weak self] keypoints, cgImage in
-            self?.handleFrame(keypoints: keypoints, cgImage: cgImage)
+        captureService.onRealtimeFrame = { [weak self] keypoints, cgImage, imageSize, timestamp in
+            self?.handleFrame(keypoints: keypoints, cgImage: cgImage, imageSize: imageSize, timestamp: timestamp)
         }
 
         serialQueue.async { [weak self] in
@@ -95,7 +95,7 @@ final class RealtimePoseTracker: @unchecked Sendable {
     /// Process a frame with pre-extracted keypoints and an optional CGImage for 3D sampling.
     /// CGImage is pool-independent — no CMSampleBuffer or CVPixelBuffer ever escapes
     /// the camera callback, so pool buffers are recycled immediately.
-    private func handleFrame(keypoints: [(String, CGPoint)], cgImage: CGImage?) {
+    private func handleFrame(keypoints: [(String, CGPoint)], cgImage: CGImage?, imageSize: CGSize, timestamp: TimeInterval) {
         serialQueue.async { [weak self] in
             guard let self, self.state.isActive, !self.isStopped else { return }
 
@@ -127,7 +127,7 @@ final class RealtimePoseTracker: @unchecked Sendable {
 
                 // Exercise form analysis (if active)
                 if let analyzer = self.formAnalyzer {
-                    self.state.formState = analyzer.processFrame(keypoints: keypoints)
+                    self.state.formState = analyzer.processFrame(keypoints: keypoints, imageSize: imageSize, timestamp: timestamp)
                 }
             }
 

@@ -658,7 +658,7 @@ extension WorkoutActivityType {
 }
 
 /// Completed floors in a stair machine session, with the origin of the displayed value.
-enum StairMachineFloorCount: Equatable, Sendable {
+enum StairMachineFloorCount: Hashable, Sendable {
     case measured(Double)
     case estimated(Int)
     case levelEstimated(Int)

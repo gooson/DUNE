@@ -3,7 +3,7 @@ import Foundation
 // MARK: - Exercise Phase
 
 /// Phases of a repetition cycle for strength exercises.
-enum ExercisePhase: String, Sendable, CaseIterable {
+enum ExercisePhase: String, Codable, Sendable, CaseIterable {
     case setup      // Standing/starting position
     case descent    // Eccentric phase (lowering)
     case bottom     // Bottom/deepest position
@@ -121,7 +121,7 @@ extension ExerciseFormRule {
                 passRange: 30...70,      // Proper hip hinge angle
                 cautionRange: 20...80,
                 activePhases: [.descent, .bottom, .ascent],
-                isPrimaryAngle: false,
+                isPrimaryAngle: true,
                 coachingCue: "Hinge at your hips",
                 positiveCue: "Good hip hinge"
             ),
@@ -131,15 +131,15 @@ extension ExerciseFormRule {
                 passRange: 130...170,    // Slight knee bend
                 cautionRange: 110...175,
                 activePhases: [.descent, .bottom],
-                isPrimaryAngle: true,
+                isPrimaryAngle: false,
                 coachingCue: "Bend your knees slightly",
                 positiveCue: "Good knee position"
             ),
         ],
         recommendedCameraPosition: .side,
-        descentThreshold: 165,  // Knee angle drops below 165° → descent
-        bottomThreshold: 140,   // Knee angle drops below 140° → bottom
-        lockoutThreshold: 170   // Knee angle rises above 170° → lockout
+        descentThreshold: 160,  // Hip hinge begins
+        bottomThreshold: 100,   // Hip flexion reaches the floor position
+        lockoutThreshold: 165   // Hips extend at lockout
     )
 
     /// Overhead Press — front view recommended.
@@ -279,11 +279,27 @@ extension ExerciseFormRule {
         lockoutThreshold: 160   // Knee angle rises above 160° → lockout
     )
 
+    /// Push press shares the arm checkpoints; knee timing distinguishes the suggestion.
+    static let pushPress = ExerciseFormRule(
+        exerciseID: "push-press",
+        displayName: "Push Press",
+        checkpoints: overheadPress.checkpoints,
+        recommendedCameraPosition: .side,
+        descentThreshold: 160,
+        bottomThreshold: 100,
+        lockoutThreshold: 165
+    )
+
+    var startsAtBottom: Bool {
+        ["overhead-press", "push-press", "conventional-deadlift"].contains(exerciseID)
+    }
+
     /// All built-in form check exercises.
     static let allBuiltIn: [ExerciseFormRule] = [
         .barbellSquat,
         .conventionalDeadlift,
         .overheadPress,
+        .pushPress,
         .pullUp,
         .bodyweightSquat,
         .lunge,
