@@ -2,37 +2,71 @@ import StoreKit
 import SwiftUI
 import UIKit
 
+enum AppReviewSource: String, CaseIterable {
+    case workout, today, life, wellness
+
+    var threshold: Int {
+        self == .today ? 5 : 3
+    }
+
+    var daysKey: String {
+        "com.raftel.dailve.review.\(rawValue).days"
+    }
+}
+
 /// Local policy for asking StoreKit to display its own review interface.
 @MainActor
 final class WorkoutReviewPolicy {
-    private static let threshold = 3
     private static let countKey = "com.raftel.dailve.review.completedSessions"
     private static let versionKey = "com.raftel.dailve.review.requestedVersion"
 
     private let defaults: UserDefaults
     private let version: String
+    private let calendar: Calendar
 
-    init(defaults: UserDefaults, version: String) {
+    init(defaults: UserDefaults, version: String, calendar: Calendar? = nil) {
         self.defaults = defaults
         self.version = version
+        var localCalendar = Calendar(identifier: .gregorian)
+        localCalendar.timeZone = .autoupdatingCurrent
+        self.calendar = calendar ?? localCalendar
     }
 
-    var isEligible: Bool {
-        !version.isEmpty && defaults.integer(forKey: Self.countKey) >= Self.threshold
-            && defaults.string(forKey: Self.versionKey) != version
+    var isEligible: Bool { isEligible(for: .workout) }
+
+    func isEligible(for source: AppReviewSource) -> Bool {
+        guard !version.isEmpty, defaults.string(forKey: Self.versionKey) != version else { return false }
+        if source == .workout {
+            return defaults.integer(forKey: Self.countKey) >= source.threshold
+        }
+        return Set(defaults.stringArray(forKey: source.daysKey) ?? []).count >= source.threshold
     }
 
     func recordCompletedSession() -> Bool {
         let count = defaults.integer(forKey: Self.countKey)
-        if count < Self.threshold {
+        if count < AppReviewSource.workout.threshold {
             defaults.set(max(0, count) + 1, forKey: Self.countKey)
         }
         return isEligible
     }
 
+    /// Count a qualifying user interaction once on each local calendar day.
+    func recordEngagement(for source: AppReviewSource, on date: Date = .now) -> Bool {
+        guard source != .workout else { return recordCompletedSession() }
+        let components = calendar.dateComponents([.year, .month, .day], from: date)
+        guard let year = components.year, let month = components.month, let day = components.day else {
+            return false
+        }
+        let key = "\(year)-\(month)-\(day)"
+        var dates = Set(defaults.stringArray(forKey: source.daysKey) ?? [])
+        guard dates.insert(key).inserted else { return false }
+        defaults.set(dates.sorted(), forKey: source.daysKey)
+        return isEligible(for: source)
+    }
+
     /// StoreKit does not tell us whether its prompt appeared or how the user responded.
-    func claimRequest() -> Bool {
-        guard isEligible else { return false }
+    func claimRequest(for source: AppReviewSource = .workout) -> Bool {
+        guard isEligible(for: source) else { return false }
         defaults.set(version, forKey: Self.versionKey)
         return true
     }
@@ -40,27 +74,41 @@ final class WorkoutReviewPolicy {
     #if DEBUG
     func resetForUITest(completedSessions: Int = 0) {
         defaults.set(completedSessions, forKey: Self.countKey)
+        for source in AppReviewSource.allCases where source != .workout {
+            defaults.removeObject(forKey: source.daysKey)
+        }
         defaults.removeObject(forKey: Self.versionKey)
+    }
+
+    func seedForUITest(_ source: AppReviewSource) {
+        for offset in 1..<source.threshold {
+            if let date = calendar.date(byAdding: .day, value: -offset, to: .now) {
+                _ = recordEngagement(for: source, on: date)
+            }
+        }
     }
     #endif
 }
 
-/// Owned by the outer workout presenter, so a multi-exercise session is counted once.
+/// Owned by the outer presenter, so a completed visit or workout is counted once.
 @MainActor
 final class WorkoutReviewFlow {
     private let requester: WorkoutReviewRequester
+    private let source: AppReviewSource
+    private let requestOwner = UUID()
     private weak var window: UIWindow?
     private var completed = false
     private var eligible = false
 
-    init(requester: WorkoutReviewRequester = .shared) {
+    init(requester: WorkoutReviewRequester = .shared, source: AppReviewSource = .workout) {
         self.requester = requester
+        self.source = source
     }
 
     func recordCompletion() {
         guard !completed else { return }
         completed = true
-        eligible = requester.recordCompletion()
+        eligible = requester.recordCompletion(for: source)
     }
 
     func didDismiss() {
@@ -68,8 +116,14 @@ final class WorkoutReviewFlow {
         completed = false
         eligible = false
         if shouldSchedule {
-            requester.scheduleAfterDismissal(in: window)
+            requester.scheduleAfterDismissal(in: window, source: source, owner: requestOwner)
         }
+    }
+
+    func discardCompletion() {
+        completed = false
+        eligible = false
+        cancelPendingRequest()
     }
 
     func attach(to window: UIWindow) {
@@ -77,7 +131,7 @@ final class WorkoutReviewFlow {
     }
 
     func cancelPendingRequest() {
-        if let window { requester.cancel(in: window) }
+        if let window { requester.cancel(in: window, owner: requestOwner) }
     }
 }
 
@@ -89,6 +143,7 @@ final class WorkoutReviewRequester {
     private let enabled: Bool
     private var requestTask: Task<Void, Never>?
     private weak var observedWindow: UIWindow?
+    private var observedOwner: UUID?
     private var interactionObserver: WorkoutReviewInteractionObserver?
 
     init(
@@ -104,34 +159,41 @@ final class WorkoutReviewRequester {
         let isUITesting = arguments.contains("--uitesting") || arguments.contains("--healthkit-permission-uitest")
         let reset = isUITesting && arguments.contains("--ui-test-workout-review-reset")
         let seed = isUITesting && arguments.contains("--ui-test-workout-review-two-sessions")
-        let requested = isUITesting && arguments.contains("--ui-test-workout-review-version-requested")
-        self.enabled = enabled ?? (!isUITesting || reset || seed || requested || arguments.contains("--ui-test-workout-review"))
-        if enabled == nil {
-            if requested {
-                policy.resetForUITest(completedSessions: 3)
-                _ = policy.claimRequest()
-            } else if reset || seed {
-                policy.resetForUITest(completedSessions: seed ? 2 : 0)
-            }
+        let requested = isUITesting && (
+            arguments.contains("--ui-test-workout-review-version-requested")
+                || arguments.contains("--ui-test-rating-version-requested")
+        )
+        let dailySources = AppReviewSource.allCases.filter {
+            $0 != .workout && isUITesting && arguments.contains("--ui-test-rating-\($0.rawValue)-ready")
+        }
+        self.enabled = enabled ?? (
+            !isUITesting || reset || seed || requested || !dailySources.isEmpty
+                || arguments.contains("--ui-test-workout-review")
+        )
+        if enabled == nil && (requested || reset || seed || !dailySources.isEmpty) {
+            policy.resetForUITest(completedSessions: requested ? 3 : seed ? 2 : 0)
+            dailySources.forEach { policy.seedForUITest($0) }
+            if requested { _ = policy.claimRequest() }
         }
         #else
         self.enabled = enabled ?? true
         #endif
     }
 
-    func recordCompletion() -> Bool {
-        enabled && policy.recordCompletedSession()
+    func recordCompletion(for source: AppReviewSource = .workout) -> Bool {
+        enabled && policy.recordEngagement(for: source)
     }
 
-    func scheduleAfterDismissal(in window: UIWindow?) {
+    func scheduleAfterDismissal(in window: UIWindow?, source: AppReviewSource, owner: UUID) {
         // A completion in another window must not replace an already eligible request.
-        guard requestTask == nil, enabled, policy.isEligible, let window, window.isKeyWindow,
+        guard requestTask == nil, enabled, policy.isEligible(for: source), let window, window.isKeyWindow,
               let scene = window.windowScene, scene.activationState == .foregroundActive,
               let controller = Self.visibleController(in: window.rootViewController) else { return }
 
         let observer = WorkoutReviewInteractionObserver { [weak self] in self?.cancel() }
         window.addGestureRecognizer(observer)
         observedWindow = window
+        observedOwner = owner
         interactionObserver = observer
 
         requestTask = Task { @MainActor [weak self, weak window, weak scene, weak controller] in
@@ -146,7 +208,7 @@ final class WorkoutReviewRequester {
                   scene.activationState == .foregroundActive, window.isKeyWindow,
                   Self.visibleController(in: window.rootViewController) === controller,
                   controller.transitionCoordinator == nil,
-                  self.policy.claimRequest() else { return }
+                  self.policy.claimRequest(for: source) else { return }
             AppStore.requestReview(in: scene)
         }
     }
@@ -159,10 +221,11 @@ final class WorkoutReviewRequester {
         }
         interactionObserver = nil
         observedWindow = nil
+        observedOwner = nil
     }
 
-    func cancel(in window: UIWindow) {
-        if observedWindow === window { cancel() }
+    func cancel(in window: UIWindow, owner: UUID) {
+        if observedWindow === window, observedOwner == owner { cancel() }
     }
 
     private static func visibleController(in root: UIViewController?) -> UIViewController? {

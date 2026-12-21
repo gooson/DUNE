@@ -75,6 +75,7 @@ enum SettingsHubSearchIndex {
             item("healthkit-permissions", LocalizedStringResource("HealthKit Permissions"), privacy, .privacy, aliases: ["Apple Health"]),
             item("location-access", LocalizedStringResource("Location Access"), privacy, .privacy),
             item("whats-new", LocalizedStringResource("What's New"), about, .news, aliases: ["News"]),
+            item("rate-dune", LocalizedStringResource("Rate DUNE"), about, .about, aliases: ["App Store", "Review"]),
             item("version", LocalizedStringResource("Version"), about, .about),
             item("build", LocalizedStringResource("Build"), about, .about),
             item("weather-data", LocalizedStringResource("Weather Data"), about, .about)

@@ -113,6 +113,7 @@ enum LifeHeroTrend {
 
 struct LifeView: View {
     @State private var viewModel = LifeViewModel()
+    @State private var lifeReview = WorkoutReviewFlow(source: .life)
     @State private var localRefreshSignal = 0
     @Binding private var historySelection: HabitHistorySelection?
     @Binding private var isShowingPinEditor: Bool
@@ -121,13 +122,19 @@ struct LifeView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.artistTabPlaybackVisible) private var artistTabPlaybackVisible
+    @Environment(\.scenePhase) private var scenePhase
 
     private let scrollToTopSignal: Int
     private let refreshSignal: Int
     private let checklistSignal: Int
     private let canLoadHealthKitData: Bool
+    private let isReviewRootVisible: Bool
 
     private var isRegular: Bool { sizeClass == .regular }
+    private var canRequestReview: Bool {
+        isReviewRootVisible && scenePhase == .active && !isShowingPinEditor
+            && !isShowingTemplateSheet && !viewModel.isShowingAddSheet && !viewModel.isShowingEditSheet
+    }
 
     private enum ScrollAnchor: Hashable {
         case top
@@ -140,7 +147,8 @@ struct LifeView: View {
         checklistSignal: Int = 0,
         canLoadHealthKitData: Bool = true,
         isShowingPinEditor: Binding<Bool> = .constant(false),
-        isRequestingNewHabit: Binding<Bool> = .constant(false)
+        isRequestingNewHabit: Binding<Bool> = .constant(false),
+        isReviewRootVisible: Bool = true
     ) {
         self._historySelection = historySelection
         self._isShowingPinEditor = isShowingPinEditor
@@ -149,6 +157,7 @@ struct LifeView: View {
         self.refreshSignal = refreshSignal
         self.checklistSignal = checklistSignal
         self.canLoadHealthKitData = canLoadHealthKitData
+        self.isReviewRootVisible = isReviewRootVisible
     }
 
     var body: some View {
@@ -165,7 +174,9 @@ struct LifeView: View {
                         canLoadHealthKitData: canLoadHealthKitData,
                         refreshSignal: refreshSignal + localRefreshSignal,
                         historySelection: $historySelection,
-                        isShowingPinEditor: $isShowingPinEditor
+                        isShowingPinEditor: $isShowingPinEditor,
+                        onJournalSaved: lifeReview.recordCompletion,
+                        onJournalDismissed: journalDidDismiss
                     )
                 }
                 .padding(isRegular ? DS.Spacing.xxl : DS.Spacing.lg)
@@ -271,7 +282,20 @@ struct LifeView: View {
                 )
             }
         }
+        .workoutReviewHost(lifeReview)
+        .onChange(of: canRequestReview) { _, visible in
+            if !visible { lifeReview.discardCompletion() }
+        }
+        .onDisappear { lifeReview.discardCompletion() }
         .englishNavigationTitle("Life")
+    }
+
+    private func journalDidDismiss() {
+        if canRequestReview {
+            lifeReview.didDismiss()
+        } else {
+            lifeReview.discardCompletion()
+        }
     }
 }
 
@@ -323,6 +347,8 @@ private struct HabitListQueryView: View {
     private var todayExerciseExists: Bool { viewModel.hasWorkout(on: Date()) }
     @Binding var historySelection: HabitHistorySelection?
     @Binding var isShowingPinEditor: Bool
+    let onJournalSaved: () -> Void
+    let onJournalDismissed: () -> Void
     @State private var actionSelection: HabitActionSelection?
     @State private var selectedCategoryFilter: HabitPurpose?
     @State private var showsCompleted = false
@@ -422,7 +448,10 @@ private struct HabitListQueryView: View {
             ArchivedHabitCountView()
 
         }
-        .sheet(item: $journalSelection, onDismiss: { viewModel.validationError = nil }) { selection in
+        .sheet(item: $journalSelection, onDismiss: {
+            viewModel.validationError = nil
+            onJournalDismissed()
+        }) { selection in
             LifeQuickRecordSheet(habit: selection.habit, additionalLogs: habitLogs, initialDate: selection.date) { date, value, notDone in
                 let saved = replaceValue(for: selection.habit, value: value, date: date,
                                          isPastEntry: !Calendar.current.isDateInToday(date),
@@ -432,6 +461,9 @@ private struct HabitListQueryView: View {
                         habit: selection.habit, originDay: selection.originDay,
                         day: date, value: value, explicitNotDone: notDone
                     )
+                    if value > 0 || notDone {
+                        onJournalSaved()
+                    }
                 }
                 return saved
             }

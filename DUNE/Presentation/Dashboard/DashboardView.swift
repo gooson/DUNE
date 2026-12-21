@@ -53,6 +53,8 @@ struct DashboardView: View {
     private let onOpenLifeQuickRecord: (Bool) -> Void
     private let onInspectMetric: (HealthMetric) -> Void
     private let onOpenHealthDataQA: () -> Void
+    private let onConditionViewed: () -> Void
+    private let onConditionClosed: () -> Void
     private let launchExperienceReady: Bool
     @Environment(\.requestWorkoutHealthAccess) private var requestWorkoutHealthAccess
     private let canLoadHealthKitData: Bool
@@ -84,6 +86,8 @@ struct DashboardView: View {
         onOpenLifeQuickRecord: @escaping (Bool) -> Void = { _ in },
         onInspectMetric: @escaping (HealthMetric) -> Void = { _ in },
         onOpenHealthDataQA: @escaping () -> Void = {},
+        onConditionViewed: @escaping () -> Void = {},
+        onConditionClosed: @escaping () -> Void = {},
         launchExperienceReady: Bool = true,
         canLoadHealthKitData: Bool = true,
         hasFailedHealthKitAuthorization: Bool = false
@@ -105,6 +109,8 @@ struct DashboardView: View {
         self.onOpenLifeQuickRecord = onOpenLifeQuickRecord
         self.onInspectMetric = onInspectMetric
         self.onOpenHealthDataQA = onOpenHealthDataQA
+        self.onConditionViewed = onConditionViewed
+        self.onConditionClosed = onConditionClosed
         self.launchExperienceReady = launchExperienceReady
         self.canLoadHealthKitData = canLoadHealthKitData
         self.hasFailedHealthKitAuthorization = hasFailedHealthKitAuthorization
@@ -175,6 +181,10 @@ struct DashboardView: View {
         }
         .navigationDestination(for: ConditionScore.self) { score in
             ConditionScoreDetailView(score: score, scoreRefreshService: scoreRefreshService)
+                .onAppear {
+                    if selectedDay == nil { onConditionViewed() }
+                }
+                .onDisappear(perform: onConditionClosed)
         }
         .navigationDestination(for: WidgetScoreRoute.self) { route in
             if let score = viewModel.conditionScore {
