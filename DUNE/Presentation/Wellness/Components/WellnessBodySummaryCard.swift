@@ -8,6 +8,7 @@ struct WellnessBodySummaryCard: View {
     var onImport: (() -> Void)? = nil
     var latestInBody: InBodyMeasurementRecord? = nil
     var importResult: InBodyImportResult? = nil
+    var onDismissImportResult: (() -> Void)? = nil
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -30,21 +31,45 @@ struct WellnessBodySummaryCard: View {
                 .accessibilityIdentifier("wellness-link-bodyhistory")
 
                 if let receipt = importResult {
-                    VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                        Label("InBody Results Saved", systemImage: "checkmark.circle.fill")
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(DS.Color.positive)
-                        LabeledContent("Saved", value: receipt.savedCount.formatted())
-                        if receipt.skippedCount > 0 {
-                            LabeledContent("Already Saved", value: receipt.skippedCount.formatted())
+                    HStack(spacing: DS.Spacing.sm) {
+                        Image(systemName: "checkmark.circle.fill")
+                            .accessibilityHidden(true)
+                        VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+                            if receipt.savedCount > 0 {
+                                Text("Saved InBody records (\(receipt.savedCount))")
+                                    .fontWeight(.semibold)
+                            }
+                            if receipt.updatedCount > 0 {
+                                Text("Updated InBody records (\(receipt.updatedCount))")
+                                    .fontWeight(.semibold)
+                            }
+                            if receipt.skippedCount > 0 {
+                                HStack(spacing: DS.Spacing.xxs) {
+                                    Text("Already Saved")
+                                    Text(receipt.skippedCount.formatted())
+                                }
+                            }
+                            if receipt.syncFailedCount > 0 {
+                                Text("Health App Sync Needs Retry")
+                                    .foregroundStyle(DS.Color.caution)
+                            }
                         }
-                        if receipt.syncFailedCount > 0 {
-                            LabeledContent("Health App Sync Needs Retry", value: receipt.syncFailedCount.formatted())
-                                .foregroundStyle(DS.Color.caution)
+                        .accessibilityElement(children: .combine)
+                        .accessibilityIdentifier("wellness-inbody-receipt")
+                        Spacer(minLength: 0)
+                        if let onDismissImportResult {
+                            Button(action: onDismissImportResult) {
+                                Image(systemName: "xmark")
+                                    .frame(width: 44, height: 44)
+                            }
+                            .accessibilityLabel("Dismiss")
+                            .accessibilityIdentifier("wellness-inbody-receipt-dismiss")
                         }
                     }
                     .font(.caption)
-                    .accessibilityIdentifier("wellness-inbody-receipt")
+                    .foregroundStyle(DS.Color.positive)
+                    .padding(.leading, DS.Spacing.md)
+                    .background(DS.Color.positive.opacity(0.10), in: RoundedRectangle(cornerRadius: DS.Radius.sm))
                 }
 
                 if bodyCards.isEmpty {
@@ -59,27 +84,35 @@ struct WellnessBodySummaryCard: View {
                         }
                     }
                 } else {
-                    Grid(horizontalSpacing: DS.Spacing.md, verticalSpacing: DS.Spacing.md) {
-                        GridRow {
+                    Grid(horizontalSpacing: DS.Spacing.sm, verticalSpacing: DS.Spacing.sm) {
+                        GridRow(alignment: .top) {
                             metricCell(.weight)
                             metricCell(.bodyFat)
                         }
-                        GridRow {
+                        GridRow(alignment: .top) {
                             metricCell(.leanBodyMass)
                             metricCell(.bmi)
                         }
                     }
                 }
 
+                Divider()
+
                 if let latestInBody {
                     NavigationLink(value: InBodyReportDestination(id: latestInBody.id)) {
                         CardNavigationHeader {
-                            VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                                Label("Latest InBody Result", systemImage: "doc.text.viewfinder")
-                                    .font(.subheadline.weight(.semibold))
-                                Text(latestInBody.date, format: .dateTime.year().month().day())
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
+                            HStack(spacing: DS.Spacing.md) {
+                                Image(systemName: "doc.text.viewfinder")
+                                    .foregroundStyle(DS.Color.body)
+                                    .frame(width: 36, height: 36)
+                                    .background(DS.Color.body.opacity(0.12), in: RoundedRectangle(cornerRadius: DS.Radius.sm))
+                                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                                    Text("Latest InBody Result")
+                                        .font(.subheadline.weight(.semibold))
+                                    Text(latestInBody.date, format: .dateTime.year().month().day().hour().minute())
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
                             }
                         }
                     }
@@ -87,24 +120,46 @@ struct WellnessBodySummaryCard: View {
                     .accessibilityIdentifier("wellness-inbody-latest")
                 }
 
-                Button(action: onAdd) {
-                    Label("Add Body Record", systemImage: "plus")
-                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                }
-                .buttonStyle(CardNavigationButtonStyle())
-                .foregroundStyle(DS.Color.body)
-                .accessibilityIdentifier("wellness-add-body-record")
-
-                if let onImport {
-                    Button(action: onImport) {
-                        Label("Import InBody Results", systemImage: "doc.viewfinder")
-                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                if dynamicTypeSize.isAccessibilitySize {
+                    actionButtons(horizontal: false)
+                } else {
+                    ViewThatFits(in: .horizontal) {
+                        actionButtons(horizontal: true)
+                        actionButtons(horizontal: false)
                     }
-                    .buttonStyle(CardNavigationButtonStyle())
-                    .foregroundStyle(DS.Color.body)
-                    .accessibilityIdentifier("wellness-import-inbody")
                 }
             }
+        }
+    }
+
+    private func actionButtons(horizontal: Bool) -> some View {
+        Group {
+            if horizontal {
+                HStack(spacing: DS.Spacing.sm) { actionContents }
+            } else {
+                VStack(spacing: DS.Spacing.sm) { actionContents }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var actionContents: some View {
+        Button(action: onAdd) {
+            Label("Add Body Record", systemImage: "plus")
+                .frame(maxWidth: .infinity, minHeight: 44)
+        }
+        .buttonStyle(.bordered)
+        .tint(DS.Color.body)
+        .accessibilityIdentifier("wellness-add-body-record")
+
+        if let onImport {
+            Button(action: onImport) {
+                Label("Import InBody Results", systemImage: "doc.viewfinder")
+                    .frame(maxWidth: .infinity, minHeight: 44)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(.accentColor)
+            .accessibilityIdentifier("wellness-import-inbody")
         }
     }
 

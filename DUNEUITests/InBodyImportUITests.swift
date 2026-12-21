@@ -6,8 +6,11 @@ final class InBodyImportUITests: UITestBaseCase {
     override var initialTabSelectionArgument: String? { "wellness" }
     override var additionalLaunchArguments: [String] {
         var arguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
-        if name.contains("testFixtureImportReviewSaveDetailAndHistory") {
+        if name.contains("testFixtureImportReviewSaveDetailAndHistory") || name.contains("testSameReportReimportFillsMissingAssessment") {
             arguments.append("--uitest-inbody-import")
+        }
+        if name.contains("testSameReportReimportFillsMissingAssessment") {
+            arguments.append("--uitest-inbody-reimport")
         }
         return arguments
     }
@@ -158,6 +161,93 @@ final class InBodyImportUITests: UITestBaseCase {
         }
         XCTFail("Could not reveal \(identifier) clear of navigation and tab bars")
         return target
+    }
+
+    func testBalancedBodyGridOpensMetricAndKeepsInputActionsReachable() {
+        var configuration = launchConfiguration
+        configuration.shouldSeedMockData = true
+        configuration.scenario = .defaultSeeded
+        launchApp(with: configuration)
+        navigateToWellness()
+
+        let categories = ["weight", "bodyFat", "leanBodyMass", "bmi"]
+        let cards = categories.map { revealFully("wellness-card-\($0)") }
+        for card in cards {
+            XCTAssertTrue(card.exists && card.isHittable)
+            XCTAssertGreaterThan(card.frame.width, 0)
+            XCTAssertGreaterThan(card.frame.height, 0)
+        }
+        XCTAssertEqual(cards[0].frame.minY, cards[1].frame.minY, accuracy: 2)
+        XCTAssertEqual(cards[2].frame.minY, cards[3].frame.minY, accuracy: 2)
+        XCTAssertEqual(cards[0].frame.width, cards[1].frame.width, accuracy: 2)
+        XCTAssertEqual(cards[2].frame.width, cards[3].frame.width, accuracy: 2)
+        XCTAssertGreaterThan(cards[2].frame.minY, cards[0].frame.minY)
+        addScreenshotAttachment(named: "inbody-balanced-body-grid")
+
+        XCTAssertTrue(revealFully("wellness-add-body-record").isHittable)
+        XCTAssertTrue(revealFully("wellness-import-inbody").isHittable)
+        addScreenshotAttachment(named: "inbody-balanced-input-actions")
+
+        revealFully("wellness-card-weight").tap()
+        XCTAssertTrue(waitForElement(AXID.metricDetailScreen("weight"), timeout: 10).exists)
+        addScreenshotAttachment(named: "inbody-balanced-weight-navigation")
+    }
+
+    func testBodyCardHeaderOpensHistory() {
+        navigateToWellness()
+        revealFully("wellness-link-bodyhistory").tap()
+        XCTAssertTrue(waitForElement("body-history-detail-screen", timeout: 10).exists)
+        addScreenshotAttachment(named: "inbody-balanced-history-navigation")
+    }
+
+    func testSameReportReimportFillsMissingAssessment() {
+        openSourceChoices()
+        waitForElement("inbody-import-fixture").tap()
+        XCTAssertTrue(waitForElement("inbody-review-screen").exists)
+        XCTAssertFalse(element("inbody-import-supplement").exists)
+        waitForElement("inbody-review-continue").tap()
+        XCTAssertTrue(waitForElement("inbody-review-save").exists)
+        waitForElement("inbody-review-save").tap()
+        XCTAssertTrue(element("inbody-import-screen").waitForNonExistence(timeout: 10))
+        XCTAssertTrue(revealFully("wellness-inbody-latest").exists)
+        XCTAssertTrue(waitForElement("wellness-inbody-receipt").label.contains("Saved InBody records (1)"))
+        addScreenshotAttachment(named: "inbody-initial-report-without-assessment")
+
+        revealFully("wellness-import-inbody").tap()
+        XCTAssertTrue(waitForElement("inbody-import-screen").exists)
+        waitForElement("inbody-import-fixture").tap()
+        XCTAssertTrue(waitForElement("inbody-review-screen").exists)
+        XCTAssertTrue(waitForElement("inbody-import-supplement").exists,
+                      "The same report must explain that only missing assessments will be filled")
+        addScreenshotAttachment(named: "inbody-reimport-supplement-disclosure")
+        waitForElement("inbody-review-continue").tap()
+        XCTAssertTrue(waitForElement("inbody-review-save").exists)
+        waitForElement("inbody-review-save").tap()
+        XCTAssertTrue(element("inbody-import-screen").waitForNonExistence(timeout: 10),
+                      "A successful supplement must dismiss the import sheet")
+        XCTAssertTrue(revealFully("wellness-inbody-latest").exists)
+        let receipt = waitForElement("wellness-inbody-receipt")
+        XCTAssertTrue(receipt.label.contains("Updated InBody records (1)"),
+                      "The receipt must report a repaired record")
+        XCTAssertFalse(receipt.label.contains("Saved InBody records"),
+                       "The repair must not claim a new record")
+
+        revealFully("wellness-link-bodyhistory").tap()
+        XCTAssertTrue(waitForElement("body-history-detail-screen").exists)
+        XCTAssertEqual(app.descendants(matching: .any).matching(identifier: "body-history-inbody-row").count, 1,
+                       "Supplementing assessments must not create a second body record")
+        waitForElement("body-history-inbody-row").tap()
+        XCTAssertTrue(waitForElement("inbody-detail-screen").exists)
+        XCTAssertTrue(app.staticTexts["70.2 kg"].exists, "Existing measurement must remain unchanged")
+        XCTAssertTrue(revealFully("inbody-region-muscle", maxSwipes: 6).exists)
+        XCTAssertTrue(app.staticTexts["Below"].exists)
+        XCTAssertTrue(app.staticTexts["Above"].exists)
+        addScreenshotAttachment(named: "inbody-reimport-saved-muscle-assessment")
+        app.segmentedControls["inbody-region-muscle"].firstMatch.buttons["Body Fat"].tap()
+        XCTAssertTrue(waitForElement("inbody-region-fat").exists)
+        XCTAssertTrue(app.staticTexts["Below"].exists)
+        XCTAssertTrue(app.staticTexts["Above"].exists)
+        addScreenshotAttachment(named: "inbody-reimport-saved-fat-assessment")
     }
 
     func testFixtureImportReviewSaveDetailAndHistory() {

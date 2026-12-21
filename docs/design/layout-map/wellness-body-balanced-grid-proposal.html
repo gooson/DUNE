@@ -1,0 +1,178 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<div id="dune-body-redesign" data-theme="dark">
+  <style>
+  #dune-body-redesign{--board:#171615;--boardText:#f0eae4;--boardSecondary:#aea49a;--boardBorder:#3d3732;--app:#1c1a19;--surface:#2a2725;--surface2:#34302c;--surface3:#292623;--metricBg:#373126;--stroke:#49413a;--fg:#fffaf4;--sub:#c9beb2;--muted:#9f9589;--gold:#e1b16b;--goldSoft:#56442d;--coral:#f88f7c;--coralInk:#231911;--green:#74c8a0;--greenSoft:#213d34;--line:#a98a57;color:var(--boardText);background:var(--board);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.4;box-sizing:border-box;border-radius:20px;padding:clamp(12px,2.4vw,26px);max-width:1500px;margin:auto;font-size:14px}
+  #dune-body-redesign[data-theme="light"]{--board:#f5f0e8;--boardText:#2a2420;--boardSecondary:#6f655b;--boardBorder:#ded3c5;--app:#ede5da;--surface:#fffaf2;--surface2:#f4ecdf;--surface3:#f6efe6;--metricBg:#f5e8d3;--stroke:#e3d6c6;--fg:#302927;--sub:#655b52;--muted:#766b60;--gold:#95601e;--goldSoft:#e7d6bb;--coral:#a64030;--coralInk:#fff9f3;--green:#247958;--greenSoft:#e3f2e8;--line:#bb8b4e}
+  #dune-body-redesign *,#dune-body-redesign *:before,#dune-body-redesign *:after{box-sizing:border-box}
+  #dune-body-redesign [hidden]{display:none!important}
+  #dune-body-redesign button{font:inherit;color:inherit;cursor:inherit;border:0;background:transparent;text-align:left;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  #dune-body-redesign button:focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:8px}
+  #dune-body-redesign button:active{transform:scale(.985)}
+  #dune-body-redesign .head{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:19px}
+  #dune-body-redesign .eyebrow{font-size:11px;color:var(--boardSecondary);font-weight:650;letter-spacing:.1em;margin-bottom:6px}
+  #dune-body-redesign h1{font-size:clamp(24px,4vw,34px);letter-spacing:-.06em;line-height:1.15;margin:0;font-weight:730}
+  #dune-body-redesign .intro{font-size:12px;color:var(--boardSecondary);margin:7px 0 0;letter-spacing:-.015em}
+  #dune-body-redesign .controls{display:flex;align-items:flex-end;gap:9px;flex-wrap:wrap}
+  #dune-body-redesign .control-group{display:grid;gap:4px}
+  #dune-body-redesign .control-label{color:var(--boardSecondary);font-weight:600;font-size:11px}
+  #dune-body-redesign .seg{display:flex;padding:3px;border:1px solid var(--boardBorder);border-radius:12px;gap:2px;background:var(--surface3)}
+  #dune-body-redesign .seg button{font-size:12px;padding:8px 9px;min-height:36px;white-space:nowrap;border-radius:8px;color:var(--boardSecondary);font-weight:620}
+  #dune-body-redesign .seg button[aria-pressed=true]{background:var(--surface2);color:var(--fg);box-shadow:0 1px 4px #00000018}
+  #dune-body-redesign .mobile-switch{display:none;margin-bottom:13px}
+  #dune-body-redesign .mobile-switch .seg{width:100%}
+  #dune-body-redesign .mobile-switch button{flex:1;text-align:center}
+  #dune-body-redesign .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+  #dune-body-redesign .choice{min-width:0}
+  #dune-body-redesign .choice-title{display:flex;align-items:center;gap:6px;min-height:27px;font-size:16px;font-weight:700;letter-spacing:-.045em;margin-bottom:7px}
+  #dune-body-redesign .recommend{display:inline-block;background:var(--goldSoft);color:var(--gold);font-size:10px;line-height:1.2;padding:4px 7px;border-radius:30px;font-weight:720;letter-spacing:0}
+  #dune-body-redesign .choice-sub{font-size:11px;color:var(--boardSecondary);line-height:1.4;margin:0 0 12px}
+  #dune-body-redesign .phone{background:var(--app);border:1px solid var(--boardBorder);border-radius:28px;padding:12px 10px 11px;container-type:inline-size;color:var(--fg);min-width:0}
+  #dune-body-redesign .phone-top{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 13px;gap:7px}
+  #dune-body-redesign .phone-top strong{font-size:19px;letter-spacing:-.04em;font-weight:720}
+  #dune-body-redesign .app-controls{display:flex;gap:10px;color:var(--coral);align-items:center}
+  #dune-body-redesign .app-controls .ic{width:17px;height:17px}
+  #dune-body-redesign .ic{display:inline-block;width:19px;height:19px;flex:none;vertical-align:middle;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  #dune-body-redesign .body-card{width:100%;background:var(--surface);border:1px solid var(--stroke);border-radius:20px;padding:15px;min-width:0;letter-spacing:-.021em}
+  #dune-body-redesign .section-title{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px;padding:0 0 4px;font-size:20px;font-weight:720;letter-spacing:-.055em}
+  #dune-body-redesign .section-title span{display:flex;align-items:center;gap:7px;min-width:0}
+  #dune-body-redesign .section-title .ic{width:21px;height:21px}
+  #dune-body-redesign .chev{width:15px!important;height:15px!important;color:var(--muted);flex:none}
+  #dune-body-redesign .receipt{display:flex;align-items:center;gap:7px;background:var(--greenSoft);color:var(--green);padding:9px 10px;border-radius:10px;font-size:12px;line-height:1.25;font-weight:670;margin:8px 0 15px}
+  #dune-body-redesign .receipt .ic{width:16px;height:16px}
+  #dune-body-redesign .receipt button{margin-left:auto;display:flex;align-items:center;justify-content:center;width:26px;height:26px;flex:none;color:var(--green)}
+  #dune-body-redesign .receipt button .ic{width:13px;height:13px}
+  #dune-body-redesign .metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:1px 0 14px;align-items:stretch}
+  #dune-body-redesign .metric{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-width:0;padding:12px!important;border-radius:14px;min-height:130px;background:var(--surface2)!important;gap:0;border:1px solid transparent!important;text-align:left}
+  #dune-body-redesign .metric:hover,#dune-body-redesign .list-row:hover,#dune-body-redesign .recent:hover{border-color:var(--gold)!important}
+  #dune-body-redesign .metric.primary{background:var(--metricBg)!important}
+  #dune-body-redesign .metric-head{display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%;min-height:24px;color:var(--gold);font-size:13px;font-weight:680;white-space:nowrap;letter-spacing:-.045em}
+  #dune-body-redesign .metric-head>span{display:flex;align-items:center;gap:4px;min-width:0}
+  #dune-body-redesign .metric-head .ic{width:15px;height:15px}
+  #dune-body-redesign .value{display:flex;flex-wrap:nowrap;align-items:baseline;gap:3px;max-width:100%;font-weight:750;font-size:clamp(25px,9.3cqi,38px);line-height:1.1;letter-spacing:-.065em;margin:10px 0 6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  #dune-body-redesign .unit{font-size:11px;font-weight:480;color:var(--sub);letter-spacing:-.025em;white-space:nowrap}
+  #dune-body-redesign .delta{font-size:11px;color:var(--sub);font-weight:630;line-height:1.3;white-space:nowrap;display:flex;gap:3px;align-items:center}
+  #dune-body-redesign .delta .ic{width:13px;height:13px}
+  #dune-body-redesign .nodata{color:var(--muted);font-weight:490}
+  #dune-body-redesign .previous{font-size:10px;color:var(--sub);margin-top:3px;line-height:1.3}
+  #dune-body-redesign .stamp{font-size:10px;color:var(--muted);line-height:1.3;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  #dune-body-redesign .metric .stamp{margin-top:auto;padding-top:10px}
+  #dune-body-redesign .mini-chart{width:100%;height:29px;position:relative;margin-top:7px;display:block;overflow:visible;flex:none}
+  #dune-body-redesign .mini-chart svg{display:block;width:100%;height:100%;overflow:visible}
+  #dune-body-redesign .chart-space{height:0;width:100%;flex:none}
+  #dune-body-redesign .report-line{margin:13px 0 0;padding-top:12px;border-top:1px solid var(--stroke)}
+  #dune-body-redesign .recent{display:flex;width:100%;align-items:center;padding:10px!important;gap:9px;border:1px solid var(--stroke)!important;border-radius:12px;background:var(--surface3)!important;min-height:56px}
+  #dune-body-redesign .doc-icon{width:33px;height:33px;border-radius:10px;display:grid;place-items:center;background:var(--goldSoft);color:var(--gold);flex:none}
+  #dune-body-redesign .doc-icon .ic{width:20px;height:20px}
+  #dune-body-redesign .report-copy{min-width:0;flex:1;display:grid;gap:2px}
+  #dune-body-redesign .report-copy strong{font-size:13px;font-weight:700;letter-spacing:-.035em}
+  #dune-body-redesign .report-copy small{font-size:11px;color:var(--muted)}
+  #dune-body-redesign .actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
+  #dune-body-redesign .action{min-height:45px;display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid var(--stroke)!important;border-radius:12px;background:var(--surface2)!important;color:var(--gold);font-size:12px;line-height:1.2;font-weight:680;letter-spacing:-.05em;padding:8px 5px!important;text-align:center}
+  #dune-body-redesign .action .ic{width:15px;height:15px}
+  #dune-body-redesign .action.major{background:var(--coral)!important;color:var(--coralInk);border-color:var(--coral)!important}
+  #dune-body-redesign .tabbar{margin:11px 4px 0;padding:8px 3px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;border-top:1px solid var(--stroke);color:var(--muted);font-size:10px;font-weight:500;text-align:center;align-items:end}
+  #dune-body-redesign .tabbar span{display:grid;justify-items:center;gap:3px;min-width:0}
+  #dune-body-redesign .tabbar .ic{width:18px;height:18px}
+  #dune-body-redesign .tabbar .selected{color:var(--coral);font-weight:720}
+  #dune-body-redesign .hero-metric{width:100%;border-radius:15px;padding:14px!important;background:var(--metricBg)!important;margin:0 0 9px;border:1px solid transparent!important;display:flex;flex-direction:column}
+  #dune-body-redesign .hero-metric:hover{border-color:var(--gold)!important}
+  #dune-body-redesign .hero-header{width:100%;display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-weight:700;font-size:14px}
+  #dune-body-redesign .hero-main{display:flex;justify-content:space-between;align-items:end;gap:8px;margin-top:2px;width:100%}
+  #dune-body-redesign .hero-main .value{font-size:clamp(37px,13cqi,48px);margin:7px 0 3px}
+  #dune-body-redesign .hero-main .unit{font-size:14px}
+  #dune-body-redesign .hero-context{text-align:right;align-self:flex-end;display:grid;gap:3px;white-space:nowrap}
+  #dune-body-redesign .hero-context .delta{justify-content:flex-end}
+  #dune-body-redesign .hero-chart{height:59px;width:100%;display:block;margin:7px 0 0}
+  #dune-body-redesign .hero-chart svg{width:100%;height:100%;display:block;overflow:visible}
+  #dune-body-redesign .chart-axis{display:flex;justify-content:space-between;width:100%;font-variant-numeric:tabular-nums;line-height:1.3;color:var(--muted);font-size:10px;margin-top:4px}
+  #dune-body-redesign .hero-nochart{color:var(--muted);font-size:11px;padding:10px 0;width:100%}
+  #dune-body-redesign .metric-list{display:grid;grid-template-columns:1fr;background:var(--surface2);border-radius:14px;padding:0 10px!important;margin-bottom:13px}
+  #dune-body-redesign .list-row{display:grid;width:100%;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:9px;align-items:center;min-height:65px;padding:10px 2px!important;border-bottom:1px solid var(--stroke)!important;gap:4px 6px;border-radius:0;position:relative;text-align:left;min-width:0}
+  #dune-body-redesign .list-row:last-child{border-bottom:0!important}
+  #dune-body-redesign .list-label{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:670;color:var(--gold);min-width:0;white-space:nowrap}
+  #dune-body-redesign .list-label .ic{width:16px;height:16px}
+  #dune-body-redesign .list-value{font-size:22px;line-height:1.05;letter-spacing:-.05em;font-weight:760;white-space:nowrap;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:3px;justify-content:flex-end}
+  #dune-body-redesign .list-meta{display:flex;gap:4px;align-items:center;min-width:0;font-size:10px;color:var(--muted);word-break:keep-all}
+  #dune-body-redesign .list-delta{font-size:10px;white-space:nowrap;color:var(--sub);justify-self:end;font-variant-numeric:tabular-nums;font-weight:570}
+  #dune-body-redesign .history-list{background:transparent;margin:1px 0;padding:0}
+  #dune-body-redesign .history-list .list-row{min-height:89px;grid-template-columns:minmax(0,1fr) 1fr;padding:10px 0!important}
+  #dune-body-redesign .history-list .list-value{font-size:30px}
+  #dune-body-redesign .history-list .list-label{font-size:15px;font-weight:690}
+  #dune-body-redesign .history-list .list-meta{font-size:11px}
+  #dune-body-redesign .history-list .list-delta{font-size:11px;font-weight:640}
+  #dune-body-redesign .history-list .list-row:first-child{padding-top:7px!important}
+  #dune-body-redesign .history-list .list-row:last-child{border-bottom:1px solid var(--stroke)!important}
+  #dune-body-redesign .footnote{margin:16px 0 0;color:var(--boardSecondary);font-size:11px;text-align:center}
+  #dune-body-redesign .detail-dialog{color:var(--fg);background:var(--surface);border:1px solid var(--stroke);border-radius:22px;padding:20px;width:min(360px,calc(100% - 30px));max-width:100%;box-shadow:0 25px 60px #0005;letter-spacing:-.025em}
+  #dune-body-redesign .detail-dialog::backdrop{background:#070605a8;backdrop-filter:blur(3px)}
+  #dune-body-redesign .detail-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:17px}
+  #dune-body-redesign .detail-top h2{font-size:19px;letter-spacing:-.05em;margin:0}
+  #dune-body-redesign .close-btn{color:var(--sub);background:var(--surface2);border-radius:20px;width:36px;height:36px;display:grid;place-items:center}
+  #dune-body-redesign .detail-dialog .value{font-size:40px}
+  #dune-body-redesign .detail-rows{list-style:none;margin:13px 0 0;padding:0;display:grid;gap:0}
+  #dune-body-redesign .detail-rows li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:45px;padding:7px 0;font-size:13px;border-bottom:1px solid var(--stroke)}
+  #dune-body-redesign .detail-rows li span{color:var(--sub)}
+  #dune-body-redesign .sheet-action{width:100%;display:flex;align-items:center;gap:9px;border-radius:11px;background:var(--surface2);min-height:47px;padding:11px!important;font-weight:620;font-size:14px;color:var(--fg);margin-top:7px}
+  #dune-body-redesign .sheet-action .ic{color:var(--gold)}
+  #dune-body-redesign .detail-copy{color:var(--sub);font-size:13px;margin:7px 0;line-height:1.5}
+  #dune-body-redesign .detail-dialog input{width:100%;display:block;color:var(--fg);background:var(--surface2);border:1px solid var(--stroke);border-radius:10px;padding:10px;font:inherit;font-size:16px;min-height:44px;margin:7px 0 14px}
+  #dune-body-redesign .empty-card{min-height:292px;display:flex;align-items:flex-start;justify-content:center;flex-direction:column;padding:15px 10px;color:var(--sub);gap:12px}
+  #dune-body-redesign .empty-card strong{font-size:19px;color:var(--fg);letter-spacing:-.045em}
+  #dune-body-redesign .empty-card p{font-size:13px;line-height:1.55;margin:0}
+  #dune-body-redesign .empty-card .ic{width:32px;height:32px;color:var(--gold)}
+  @media(max-width:1000px){#dune-body-redesign .grid{grid-template-columns:minmax(0,440px);justify-content:center}#dune-body-redesign .mobile-switch{display:block}#dune-body-redesign .choice:not(.current){display:none}#dune-body-redesign .head{align-items:start}#dune-body-redesign .controls{justify-content:flex-start}}
+  @media(max-width:360px){#dune-body-redesign{padding:9px}#dune-body-redesign .phone{padding:10px 6px}#dune-body-redesign .body-card{padding:12px}#dune-body-redesign .metric{padding:9px!important;min-height:142px}#dune-body-redesign .seg button{padding:7px 6px;font-size:11px}#dune-body-redesign .metric-head{font-size:12px}#dune-body-redesign .action{font-size:11px}}
+  @media(min-width:520px) and (max-width:1000px){#dune-body-redesign .phone{padding:16px}#dune-body-redesign .body-card{padding:18px}}
+  @media(prefers-reduced-motion:reduce){#dune-body-redesign button:active{transform:none}}
+  </style>
+  <header class="head">
+    <div><div class="eyebrow">ASTRA · DUNE WELLNESS</div><h1>신체 변화</h1><p class="intro">세 가지 배치 시안 · 예시 측정값</p></div>
+    <div class="controls">
+      <div class="control-group"><div class="control-label">화면</div><div class="seg" role="group" aria-label="화면 테마"><button data-theme-value="dark" aria-pressed="true">다크</button><button data-theme-value="light" aria-pressed="false">라이트</button></div></div>
+      <div class="control-group"><div class="control-label">기록 상태</div><div class="seg" role="group" aria-label="기록 상태"><button data-state="partial" aria-pressed="true">일부 비교</button><button data-state="full" aria-pressed="false">비교 있음</button><button data-state="empty" aria-pressed="false">기록 없음</button></div></div>
+    </div>
+  </header>
+  <div class="mobile-switch"><div class="seg" role="group" aria-label="디자인 선택"><button data-choice="grid" aria-pressed="true">균형 그리드</button><button data-choice="focus" aria-pressed="false">추세 중심</button><button data-choice="list" aria-pressed="false">기록 목록</button></div></div>
+  <div class="grid" aria-live="polite">
+    <section class="choice current" data-variant="grid" aria-label="균형 그리드 디자인"><div class="choice-title">균형 그리드 <span class="recommend">추천</span></div><p class="choice-sub">두 열의 값과 날짜를 같은 높이에 정렬</p><div class="phone" data-stage="grid"></div></section>
+    <section class="choice" data-variant="focus" aria-label="추세 중심 디자인"><div class="choice-title">추세 중심</div><p class="choice-sub">체중 흐름과 나머지 지표를 한눈에</p><div class="phone" data-stage="focus"></div></section>
+    <section class="choice" data-variant="list" aria-label="기록 목록 디자인"><div class="choice-title">기록 목록</div><p class="choice-sub">날짜·현재값·이전값을 같은 위치에서 확인</p><div class="phone" data-stage="list"></div></section>
+  </div>
+  <p class="footnote">각 지표 · 인바디 결과 · 기록 추가를 눌러 볼 수 있습니다. 데이터는 합성 예시입니다.</p>
+  <dialog class="detail-dialog" id="dune-body-redesign-dialog" aria-labelledby="dune-body-redesign-detail-title"><div class="detail-top"><h2 id="dune-body-redesign-detail-title"></h2><button class="close-btn" data-close="true" aria-label="닫기">×</button></div><div class="detail-content" id="dune-body-redesign-detail-content"></div></dialog>
+  <script>
+  (()=>{
+   const root=document.getElementById('dune-body-redesign');
+   if(!root)return;
+   const icons={person:'<circle cx="12" cy="4" r="2.3"/><path d="M8 11v5m8-5v5M7 10c0-2 2-3 5-3s5 1 5 3v3M10 14v6m4-6v6"/>',weight:'<path d="M6 6h12l3 13H3L6 6zM9.3 7l.3-4h4.8l.3 4"/><path d="M9 13a3 3 0 0 1 6 0"/>',fat:'<circle cx="6" cy="6" r="2.8"/><circle cx="18" cy="18" r="2.8"/><path d="M5 19 19 5"/>',lean:'<path d="M4 7v10m3-13v16M17 4v16m3-13v10M7 12h10"/>',bmi:'<path d="M12 3v18M6 6h4m-2 4H6m0 4h4M6 18h2M14 6h4m-2 4h2m-4 4h4m-2 4h2"/>',chev:'<path d="m9 5 7 7-7 7"/>',down:'<path d="m5 7 12 12M17 9v10H7"/>',up:'<path d="m5 17 12-12M7 5h10v10"/>',plus:'<path d="M12 5v14M5 12h14"/>',doc:'<path d="M8 5h6l4 4v10H8V5zm6 0v4h4"/><path d="M11 12h4m-4 3h4M3 8V4h4m10 16h4v-4"/>',scan:'<path d="M4 8V4h4m8 0h4v4m0 8v4h-4m-8 0H4v-4M8 12h8m-6-3h4m-4 6h4"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m7.5 12 3 3 6-6"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',chart:'<path d="M3 3v18h18M7 15l4-6 4 3 6-7"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="m9 3-1 3-3 1-2 3 2 2-1 3 2 3h3l2 3 3-1 2-3h3l2-3-1-3-3-2-1-3-3-1z"/>',today:'<path d="M7 3h10v18H7zM10 7h4M10 11h4M10 15h4"/>',activity:'<path d="M13 3c2 5-3 6 1 10 0-2 3-3 3-5 6 8 1 13-5 13-7 0-10-8-4-13 0 3 1 4 2 4 0-5 2-5 3-9z"/>',wellness:'<path d="M4 4c-3 12 7 18 16 10 3-5-3-9-8-6-1 1-6 1-8-4z"/>',life:'<path d="M7 6h14M7 12h14M7 18h14"/><circle cx="3" cy="6" r="1.2"/><circle cx="3" cy="12" r="1.2"/><circle cx="3" cy="18" r="1.2"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',photo:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m4 17 5-5 4 4 3-4 5 5"/>'};
+   const icon=(n,cl='')=>'<svg class="ic '+cl+'" aria-hidden="true" viewBox="0 0 24 24">'+(icons[n]||icons.doc)+'</svg>';
+   const base={weight:{label:'체중',value:73.2,unit:'kg',dec:1,prev:74.6,dated:'12.18 18:20',prior:'12.11',history:[{day:'12.02',v:75.2},{day:'12.05',v:74.8},{day:'12.09',v:74.9},{day:'12.11',v:74.6},{day:'12.14',v:74.1},{day:'12.18',v:73.2}]},fat:{label:'체지방률',value:23.8,unit:'%',dec:1,prev:24.5,dated:'12.18 16:40',prior:'12.11',history:[{day:'12.05',v:25.1},{day:'12.11',v:24.5},{day:'12.18',v:23.8}]},lean:{label:'제지방량',value:55.7,unit:'kg',dec:1,prev:55.3,dated:'12.18 16:40',prior:'12.11',history:[{day:'12.11',v:55.3},{day:'12.18',v:55.7}]},bmi:{label:'BMI',value:24.6,unit:'kg/m²',dec:1,prev:25.1,dated:'12.18 16:40',prior:'12.11',history:[{day:'12.11',v:25.1},{day:'12.18',v:24.6}]}};
+   let state='partial',selected='grid',receipt=true,changed=null;
+   const keys=Object.keys(base), dialog=root.querySelector('#dune-body-redesign-dialog'), detailTitle=root.querySelector('#dune-body-redesign-detail-title'), detailContent=root.querySelector('#dune-body-redesign-detail-content');
+   const get=key=>{const v={...base[key],history:[...base[key].history]};if(state==='partial'&&key!=='weight'){v.prev=null;v.history=[]}if(changed!==null&&key==='weight'){v.prev=v.value;v.prior='12.18';v.value=changed;v.dated='오늘';v.history=[...v.history,{day:'오늘',v:changed}]}return v};
+   const val=(d,n)=>n.toFixed(d.dec);
+   const delta=(d,key,svg=true)=>{if(d.prev===null)return '<span class="delta nodata">비교 기록 없음</span>';const diff=Number((d.value-d.prev).toFixed(d.dec));return '<span class="delta">'+(svg&&diff!==0?icon(diff<0?'down':'up'):'')+(diff>0?'+':'')+diff.toFixed(d.dec).replace('-','−')+' '+(key==='fat'?'%p':key==='bmi'?'':d.unit)+'</span>'};
+   const deltaText=(d,key)=>d.prev===null?'비교 기록 없음':(d.value-d.prev>0?'+':'')+(d.value-d.prev).toFixed(d.dec).replace('-','−')+' '+(key==='fat'?'%p':key==='bmi'?'':d.unit);
+   const previous=d=>d.prev===null?'':('이전 '+val(d,d.prev)+' '+d.unit+' · '+d.prior);
+   const chart=(d,large=false)=>{if(d.history.length<3)return '';const lo=Math.min(...d.history.map(a=>a.v)),hi=Math.max(...d.history.map(a=>a.v)),span=hi-lo||1,w=300,h=large?58:29,pad=large?5:3;const ts=d.history.map((x,i)=>[pad+(w-2*pad)*(i/(d.history.length-1)),pad+(h-2*pad)*(1-(x.v-lo)/span)]);const points=ts.map(a=>a.join(',')).join(' '),end=ts.at(-1);return '<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" role="img" aria-label="'+d.history.map(a=>a.day+' '+a.v+' '+d.unit).join(', ')+'"><path d="M'+ts.map(a=>a.join(' ')).join(' L')+' L'+(w-pad)+' '+h+' L'+pad+' '+h+'z" fill="var(--gold)" opacity=".10"/><polyline vector-effect="non-scaling-stroke" points="'+points+'" stroke="var(--gold)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/><circle cx="'+end[0]+'" cy="'+end[1]+'" r="'+(large?3.2:2.8)+'" fill="var(--gold)"/></svg>'};
+   const header=()=>'<div class="phone-top"><strong>Wellness</strong><div class="app-controls">'+icon('settings')+icon('chart')+icon('plus')+'</div></div>';
+   const tabs=()=>'<div class="tabbar" aria-hidden="true">'+[['today','Today'],['activity','Activity'],['wellness','Wellness'],['life','Life']].map(([i,l])=>'<span class="'+(i==='wellness'?'selected':'')+'">'+icon(i)+l+'</span>').join('')+'</div>';
+   const title=()=>'<button class="section-title" data-open="history"><span>'+icon('person')+'신체 변화</span>'+icon('chev','chev')+'</button>';
+   const saved=()=>receipt&&state!=='empty'?'<div class="receipt" role="status">'+icon('check')+'인바디 기록 1건 저장 완료<button data-dismiss="true" aria-label="저장 완료 안내 닫기">'+icon('close')+'</button></div>':'';
+   const footer=()=>'<div class="report-line">'+(state==='empty'?'':'<button class="recent" data-open="report"><span class="doc-icon">'+icon('doc')+'</span><span class="report-copy"><strong>최근 인바디 결과</strong><small>12월 18일 · 16:40</small></span>'+icon('chev','chev')+'</button>')+'<div class="actions"><button class="action" data-open="add">'+icon('plus')+'신체 기록 추가</button><button class="action major" data-open="import">'+icon('scan')+'인바디 가져오기</button></div></div>';
+   const metric=key=>{let d=get(key),showTrend=d.history.length>=3&&['weight','fat'].includes(key);return '<button class="metric '+(key==='weight'?'primary':'')+'" data-metric="'+key+'"><div class="metric-head"><span>'+icon(key)+d.label+'</span>'+icon('chev','chev')+'</div><div class="value">'+val(d,d.value)+'<span class="unit">'+d.unit+'</span></div>'+delta(d,key)+'<span class="previous">'+(previous(d)||'&nbsp;')+'</span>'+(showTrend?'<span class="mini-chart">'+chart(d)+'</span>':'<span class="chart-space" aria-hidden="true"></span>')+'<span class="stamp">'+d.dated+'</span></button>'};
+   const gridLayout=()=>'<div class="metric-grid">'+keys.map(metric).join('')+'</div>';
+   const row=(key,expanded=false)=>{const d=get(key);return '<button class="list-row" data-metric="'+key+'"><span class="list-label">'+icon(key)+d.label+'</span><span class="list-value">'+val(d,d.value)+'<span class="unit">'+d.unit+'</span></span><span class="list-meta">'+d.dated+(expanded&&d.prev!==null?' · 이전 '+val(d,d.prev)+(key==='fat'?'%':key==='bmi'?'':' '+d.unit)+' '+d.prior:'')+'</span><span class="list-delta">'+deltaText(d,key)+'</span></button>'};
+   const focusLayout=()=>{const d=get('weight'),has=d.history.length>=3;return '<button class="hero-metric" data-metric="weight"><div class="hero-header"><span>'+icon('weight')+' 체중</span>'+icon('chev','chev')+'</div><div class="hero-main"><span class="value">'+val(d,d.value)+'<span class="unit">kg</span></span><span class="hero-context">'+delta(d,'weight',false)+'<span class="stamp">'+(previous(d)||d.dated)+'</span></span></div>'+(has?'<span class="hero-chart">'+chart(d,true)+'</span><span class="chart-axis"><span>'+d.history[0].day+'</span><span>최근 측정 · '+d.dated+'</span></span>':'<span class="hero-nochart">비교 기록 없음 · '+d.dated+'</span>')+'</button><div class="metric-list">'+keys.slice(1).map(k=>row(k)).join('')+'</div>'};
+   const listLayout=()=>'<div class="history-list">'+keys.map(k=>row(k,true)).join('')+'</div>';
+   function render(){root.querySelectorAll('[data-stage]').forEach(stage=>{const variant=stage.dataset.stage,content=state==='empty'?'<div class="empty-card">'+icon('person')+'<strong>신체 기록이 아직 없어요</strong><p>신체 기록을 추가하거나 인바디 결과지를 가져오면 변화 추이를 볼 수 있어요.</p></div>':variant==='grid'?gridLayout():variant==='focus'?focusLayout():listLayout();stage.innerHTML=header()+'<div class="body-card">'+title()+saved()+content+footer()+'</div>'+tabs()});}
+   function show(title,html){detailTitle.textContent=title;detailContent.innerHTML=html; if(typeof dialog.showModal==='function'){if(!dialog.open)dialog.showModal()}else dialog.setAttribute('open','');}
+   function close(){if(typeof dialog.close==='function'){if(dialog.open)dialog.close()}else dialog.removeAttribute('open');}
+   function openMetric(key){const d=get(key);show(d.label,'<div class="value">'+val(d,d.value)+'<span class="unit">'+d.unit+'</span></div>'+delta(d,key)+'<p class="detail-copy">최근 측정 · '+d.dated+'</p>'+(d.history.length>=3?'<div class="hero-chart">'+chart(d,true)+'</div><div class="chart-axis"><span>'+d.history[0].day+'</span><span>'+d.history.at(-1).day+'</span></div>':'')+'<ul class="detail-rows">'+(d.history.length?d.history.slice().reverse().map(p=>'<li><span>'+p.day+'</span><b>'+p.v.toFixed(d.dec)+' '+d.unit+'</b></li>').join(''):'<li><span>'+d.dated+'</span><b>'+val(d,d.value)+' '+d.unit+'</b></li>')+'</ul>');}
+   const openAction=kind=>{if(kind==='history'){show('신체 기록',state==='empty'?'<p class="detail-copy">기록을 추가하면 이곳에서 볼 수 있어요.</p>':'<ul class="detail-rows"><li><span>12월 18일 · 인바디</span><b>73.2 kg</b></li><li><span>12월 11일 · 직접 입력</span><b>74.6 kg</b></li><li><span>12월 2일 · 직접 입력</span><b>75.2 kg</b></li></ul>');}else if(kind==='report'){show('인바디 결과','<p class="detail-copy">12월 18일 · 16:40 측정</p><ul class="detail-rows">'+keys.map(k=>'<li><span>'+base[k].label+'</span><b>'+val(base[k],base[k].value)+' '+base[k].unit+'</b></li>').join('')+'</ul>');}else if(kind==='add'){show('신체 기록 추가','<label for="preview-body-weight">체중 (kg)</label><input id="preview-body-weight" type="number" min="1" max="500" step="0.1" value="'+(state==='empty'?'':get('weight').value)+'" placeholder="체중 입력"><button class="action major" style="width:100%;margin-top:8px" data-save="true">기록 저장</button>');}else{show('인바디 가져오기','<button class="sheet-action" data-preview-import="true">'+icon('scan')+'결과지 촬영</button><button class="sheet-action" data-preview-import="true">'+icon('photo')+'사진 선택</button><button class="sheet-action" data-preview-import="true">'+icon('doc')+'PDF 가져오기</button><button class="sheet-action" data-open="add">'+icon('plus')+'직접 입력</button>');}};
+   root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!root.contains(b))return;const ds=b.dataset;if(ds.themeValue){root.dataset.theme=ds.themeValue;root.querySelectorAll('[data-theme-value]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));}else if(ds.state){state=ds.state;receipt=state!=='empty';changed=null;root.querySelectorAll('[data-state]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));render();}else if(ds.choice){selected=ds.choice;root.querySelectorAll('[data-choice]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));root.querySelectorAll('.choice').forEach(el=>el.classList.toggle('current',el.dataset.variant===selected));}else if(ds.dismiss){receipt=false;render();}else if(ds.metric){openMetric(ds.metric);}else if(ds.open){openAction(ds.open);}else if(ds.close){close();}else if(ds.save){const input=detailContent.querySelector('input');const n=Number(input.value);if(!input.checkValidity()||!Number.isFinite(n)||n<=0){input.reportValidity();return;}changed=n;state=state==='empty'?'partial':state;receipt=false;root.querySelectorAll('[data-state]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.state===state)));render();close();}else if(ds.previewImport){state='partial';changed=null;receipt=true;root.querySelectorAll('[data-state]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.state===state)));render();close();}});
+   render();
+  })();
+  </script>
+</div>

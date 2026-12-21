@@ -7,6 +7,8 @@ status: in-progress
 
 # DUNE 레이아웃 맵
 
+2026-12-21 [H01 신체 변화 균형 그리드 시안](wellness-body-balanced-grid-proposal.html)은 사용자 승인 1안을 적용 기준으로 한다. 측정값과 날짜를 각 행에 정렬하고 최근 인바디 결과를 독립 탐색 행에 배치한다. 신체 기록 추가·인바디 가져오기 버튼은 같은 행에 놓이며 큰 글씨에서 세로로 전환한다.
+
 2026-12-21 H20 입력 선택은 각 행이 바로 실행되고 하단 버튼은 측정값 검토부터 표시된다. Form과 작업 버튼을 형제 뷰로 배치하고 기존 대표 버튼과 같은 50pt 높이, Headline 굵기를 사용한다. [수정 후 실제 화면](../phone-design-map/actual/inbody-input-actions-2026-12-21/index.html).
 
 [인바디 결과지 입력과 저장 기록 시안](inbody-report-import-proposal.html)은 H01 신체 변화, H05 기록 입력과 H06 기록 이력에서 사진·PDF 가져오기, 인식 결과 검토, 과거 측정 선택, 저장과 HealthKit 동기화 상태, 저장된 인바디 상세 및 추세 열기를 연결한다. H20 입력·검토, H21 측정 결과, H22 추이는 구현한 화면 ID다. H21 부위별 분석은 [기존 A03 근육맵](activity-muscle-map-detail-a03.html)의 앞뒤 SVG 경로를 사용하며 인바디 결과지의 양팔·몸통·양다리 판정을 각 부위에 표시한다. 예시 수치는 합성 데이터이며 Astra의 구현 전 디자인 제안이다. 2026-12-19 비표시 WebKit의 1280px·390px 폭에서 21개 상태 및 두 테마의 밝고 어두운 화면, 입력·검토·저장 흐름과 근육·체지방 전환을 확인했다. 구현한 화면의 기기별 검증은 [실제 화면 디자인맵](../phone-design-map/actual/inbody-report-import-2026-12-19/index.html)에 기록한다.

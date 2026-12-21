@@ -995,6 +995,7 @@
       }
     },
     "%@ kHz · %@" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1319,6 +1320,7 @@
       }
     },
     "%@ of %@ earned" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -6171,6 +6173,29 @@
         }
       }
     },
+    "A record already exists at this time. Check the measurement date and values." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A record already exists at this time. Check the measurement date and values."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同じ時刻の記録があります。測定日時と数値を確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "같은 시각의 기록이 있어요. 측정 날짜와 수치를 확인해 주세요."
+          }
+        }
+      }
+    },
     "A record already exists at this time. Check the measurement date." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7343,6 +7368,29 @@
         }
       }
     },
+    "Add Missing Grades" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Missing Grades"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未記録の判定を追加"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "미기록 판정 추가"
+          }
+        }
+      }
+    },
     "Add or correct a past habit entry. See which totals came from Apple Health and which amounts you recorded in DUNE." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7636,6 +7684,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "추가 중량"
+          }
+        }
+      }
+    },
+    "Adding grades does not change Health App data or sync status." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adding grades does not change Health App data or sync status."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "判定を追加しても、ヘルスケアのデータと同期状態は変わりません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "판정을 추가해도 건강 앱 데이터와 동기화 상태는 바뀌지 않아요."
           }
         }
       }
@@ -47595,6 +47666,29 @@
         }
       }
     },
+    "Missing grades will be added to your existing record. Saved values and grades stay unchanged." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missing grades will be added to your existing record. Saved values and grades stay unchanged."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "既存の記録に未記録の判定だけを追加します。保存済みの数値と判定は変わりません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기존 기록의 미기록 판정만 추가해요. 저장된 수치와 판정은 그대로 유지돼요."
+          }
+        }
+      }
+    },
     "Missing Workout Route" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -68686,6 +68780,29 @@
         }
       }
     },
+    "Saved InBody records (%lld)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved InBody records (%lld)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "InBody記録を%lld件保存しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인바디 기록 %lld건 저장 완료"
+          }
+        }
+      }
+    },
     "Saved on this iPhone" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -68882,7 +68999,7 @@
       }
     },
     "Saved tests: %@" : {
-
+      "extractionState" : "manual"
     },
     "Saved tests: %lld" : {
       "extractionState" : "manual",
@@ -86958,6 +87075,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ 업데이트됨"
+          }
+        }
+      }
+    },
+    "Updated InBody records (%lld)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updated InBody records (%lld)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "InBody記録%lld件の判定を補完しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인바디 기록 %lld건 판정 보완 완료"
           }
         }
       }

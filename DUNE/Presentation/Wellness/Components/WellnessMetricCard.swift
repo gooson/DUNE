@@ -8,6 +8,7 @@ struct WellnessMetricCard: View {
     var trendComparison: HealthTrendComparison? = nil
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var tint: Color { data.category.themeColor }
 
@@ -28,6 +29,9 @@ struct WellnessMetricCard: View {
     }
 
     var body: some View {
+        if isBodyMetric {
+            bodyTile
+        } else {
         StandardCard(padding: DS.Spacing.sm) {
             VStack(alignment: .leading, spacing: DS.Spacing.sm) {
                 CardNavigationHeader(minimumHeight: 44) {
@@ -51,11 +55,7 @@ struct WellnessMetricCard: View {
                 }
                 .accessibilityElement(children: .combine)
 
-                if isBodyMetric {
-                    bodyComparison
-                } else {
-                    healthContext
-                }
+                healthContext
                 HealthTrendSummaryBadge(comparison: trendComparison)
 
                 if !trendValues.isEmpty {
@@ -88,6 +88,61 @@ struct WellnessMetricCard: View {
                     .fill(tint.opacity(colorScheme == .dark ? 0.10 : 0.06))
             }
         }
+        }
+    }
+
+    private var bodyTile: some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+            HStack(spacing: DS.Spacing.xs) {
+                Label(data.title, systemImage: data.metric.resolvedIconName)
+                    .lineLimit(2)
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right")
+                    .font(.caption2)
+                    .accessibilityHidden(true)
+            }
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(tint)
+
+            HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.xxs) {
+                Text(data.value)
+                    .font(.system(.title, design: .rounded, weight: .bold))
+                    .minimumScaleFactor(0.75)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+                if !data.unit.isEmpty {
+                    Text(data.unit)
+                        .font(.caption2)
+                        .foregroundStyle(DS.Color.textSecondary)
+                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+                }
+            }
+            .accessibilityElement(children: .combine)
+
+            bodyComparison
+                .frame(minHeight: 34, alignment: .topLeading)
+
+            Group {
+                if !trendValues.isEmpty {
+                    WellnessMetricSparkline(values: trendValues, color: tint)
+                        .accessibilityLabel(Text("Recent records · own scale"))
+                        .accessibilityValue(trendAccessibilityValue)
+                } else {
+                    Color.clear.accessibilityHidden(true)
+                }
+            }
+            .frame(height: 28)
+
+            Text(data.lastUpdated.formatted(.dateTime.month(.abbreviated).day().hour().minute()))
+                .font(.caption2)
+                .foregroundStyle(DS.Color.textSecondary)
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+        }
+        .frame(maxWidth: .infinity, minHeight: 158,
+               maxHeight: dynamicTypeSize.isAccessibilitySize ? nil : .infinity,
+               alignment: .topLeading)
+        .padding(DS.Spacing.md)
+        .background(tint.opacity(colorScheme == .dark ? 0.14 : 0.08), in: RoundedRectangle(cornerRadius: DS.Radius.md))
+        .contentShape(RoundedRectangle(cornerRadius: DS.Radius.md))
     }
 
     @ViewBuilder
@@ -115,21 +170,18 @@ struct WellnessMetricCard: View {
                     .accessibilityHidden(true)
                 Text(comparison.change.formattedWithSeparator(fractionDigits: 1, alwaysShowSign: true))
                     .fontWeight(.semibold)
-                Text(data.category == .bodyFat ? "%p" : data.unit)
+                if data.category != .bmi {
+                    Text(data.category == .bodyFat ? "%p" : data.unit)
+                }
             }
             .font(.caption)
             .foregroundStyle(DS.Color.textSecondary)
             .fixedSize(horizontal: false, vertical: true)
 
-            VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
+            HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.xs) {
                 Text("Previous measurement")
-                HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.xs) {
-                    Text(comparison.previousValue.formattedWithSeparator(fractionDigits: 1))
-                    if !data.unit.isEmpty {
-                        Text(data.unit)
-                    }
-                    Text(comparison.previousDate.formatted(.dateTime.month(.abbreviated).day()))
-                }
+                Text(comparison.previousValue.formattedWithSeparator(fractionDigits: 1))
+                Text(comparison.previousDate.formatted(.dateTime.month(.abbreviated).day()))
             }
             .font(.caption2)
             .foregroundStyle(DS.Color.textSecondary)
