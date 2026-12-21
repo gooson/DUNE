@@ -225,6 +225,12 @@ struct CarouselHomeView: View {
         }
     }
 
+    private enum HomeScrollSpace: Hashable { case content }
+
+    @State private var competitionPageFrame: CGRect?
+    @State private var competitionPageVisible = false
+    @State private var startedOnCompetitionPage = false
+
     private func homePages(competition: WatchCompetitionSnapshot?) -> [HomePage] {
         var pages: [HomePage] = []
         let mission = seasonalMissionSnapshot
@@ -245,6 +251,41 @@ struct CarouselHomeView: View {
         return pages
     }
 
+    private struct HomeScrollTargetBehavior: ScrollTargetBehavior {
+        let hasCompetition: Bool
+        let competitionFrame: CGRect?
+        let startedOnCompetitionPage: Bool
+
+        private var alignment: ViewAlignedScrollTargetBehavior {
+            .init(limitBehavior: hasCompetition ? .alwaysByOne : .automatic)
+        }
+
+        func properties(context: PropertiesContext) -> Properties {
+            alignment.properties(context: context)
+        }
+
+        func updateTarget(_ target: inout ScrollTarget, context: TargetContext) {
+            alignment.updateTarget(&target, context: context)
+            guard hasCompetition, !startedOnCompetitionPage,
+                  context.axes.contains(.vertical), let competitionFrame,
+                  competitionFrame.height > 0, competitionFrame.minY.isFinite else { return }
+
+            // Watch's scroll container includes the navigation bar, so its height is
+            // not the height of a card. Catch gestures approaching or crossing the
+            // actual league page and let the other workout pages align normally.
+            let start = context.originalTarget.rect.minY
+            let destination = target.rect.minY
+            let pageStart = competitionFrame.minY
+            let threshold = min(competitionFrame.height, context.containerSize.height) / 2
+            let approachingFromAbove = start < pageStart - threshold && destination > start && destination >= pageStart - threshold
+            let approachingFromBelow = start > pageStart + threshold && destination < start && destination <= pageStart + threshold
+            if approachingFromAbove || approachingFromBelow {
+                target.rect = competitionFrame
+                target.anchor = .top
+            }
+        }
+    }
+
     private var carousel: some View {
         GeometryReader { geometry in
             let competition = competitionSnapshot
@@ -255,12 +296,20 @@ struct CarouselHomeView: View {
                             .id(page.id)
                     }
                 }
+                .coordinateSpace(name: HomeScrollSpace.content)
                 .scrollTargetLayout()
             }
-            // A league page between workout cards must be reachable with one swipe.
-            // Retain the existing behavior when the phone has not supplied a league record.
-            .scrollTargetBehavior(.viewAligned(limitBehavior: competition?.record == nil ? .automatic : .alwaysByOne))
-            .onScrollPhaseChange { _, newPhase in
+            .scrollTargetBehavior(HomeScrollTargetBehavior(
+                hasCompetition: competition?.record != nil,
+                competitionFrame: competitionPageFrame,
+                startedOnCompetitionPage: startedOnCompetitionPage
+            ))
+            .onScrollPhaseChange { oldPhase, newPhase in
+                if oldPhase == .idle {
+                    // Use the displayed page at the beginning of the gesture.
+                    // The predicted target coordinates include watchOS scroll insets.
+                    startedOnCompetitionPage = competitionPageVisible
+                }
                 isCarouselScrolling = newPhase.isScrolling
             }
         }
@@ -283,6 +332,14 @@ struct CarouselHomeView: View {
         case .competition(let snapshot):
             WatchCompetitionCard(snapshot: snapshot)
                 .frame(minHeight: height)
+                .onGeometryChange(for: CGRect.self) { geometry in
+                    geometry.frame(in: .named(HomeScrollSpace.content))
+                } action: { frame in
+                    competitionPageFrame = frame
+                }
+                .onScrollVisibilityChange(threshold: 0.5) { visible in
+                    competitionPageVisible = visible
+                }
         }
     }
 
