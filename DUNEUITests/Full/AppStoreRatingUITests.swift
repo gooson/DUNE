@@ -50,7 +50,8 @@ final class AppStoreRatingUITests: SeededUITestBaseCase {
 
     func testNativeRatingAfterWellnessLastNight() throws {
         try launchRatingScenario(tab: "wellness", arguments: [
-            "--ui-test-rating-wellness-ready", "--uitest-night-sleep-scenario", "full"
+            "--ui-test-rating-wellness-ready", "--uitest-night-sleep-scenario", "full",
+            "--ui-disable-animations"
         ])
         openLastNightAndReturn()
         assertNativeReviewAndDismiss(from: "Wellness-last-night")
