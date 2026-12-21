@@ -7,6 +7,8 @@ category: plan
 status: in-progress
 ---
 
+2026-12-21 [인바디 상세와 출처별 통합 기록 실제 화면](actual/inbody-visual-history-2026-12-21/index.html)에 H06·H21–H24의 iPad 실기기와 전용 iPhone 시뮬레이터 PNG 33장을 추가했다. 합성 결과 119건으로 인바디·건강 앱·직접 입력 출처 필터와 BMI 통합 120건, 인체도와 세부 조작, 개별 측정 상세를 검증했다. 인바디 전용 추이 H22는 시뮬레이터에서 확인했다. [테스트와 캡처 출처](actual/inbody-visual-history-2026-12-21/evidence.json)에 기기·소스 커밋·결과 번들과 단위 테스트 38건 결과를 남겼다.
+
 2026-12-21 [운동 후 Apple 평점 요청 창 실제 화면](actual/workout-rating-2026-12-21/index.html)을 등록했다. 전용 iPhone 17, iPad Pro 13형, Duo 접힘·펼침에서 한국어 StoreKit 창 표시·닫기 및 동일 버전 재요청 제한을 실제 UI 테스트로 확인했다. 통과한 실행의 네 기기 캡처와 출처를 보존했다.
 
 2026-12-21 [인바디 CSV 다중 날짜·한국어 입력 버튼 실제 화면](actual/inbody-csv-import-2026-12-21/index.html)은 iPhone 18 Pro Max iOS 27.3 한국어 Red Breath 다크 테마에서 촬영한 실제 PNG 11장이다. CSV를 Files에서 두 번 선택하고 기존 측정값 갱신 후 통합 이력과 상세를 열었으며, 수동 기록 입력의 상단 취소·하단 저장을 검증했다. 지정 UI 2/2 통과. 키보드 진입 시 프레임 경고 한 건을 기록했다. iPad와 Duo는 미촬영이다.

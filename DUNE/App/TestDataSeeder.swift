@@ -25,6 +25,62 @@ enum UITestSeedScenario: String {
 /// Seeds mock SwiftData records for UI testing when launched with "--seed-mock".
 enum TestDataSeeder {
     private static let forceCloudSyncConsentArgument = "--ui-force-cloud-sync-consent"
+
+    /// Called only for the dedicated, in-memory InBody history UI test store.
+    /// Unlike the general fixture seeder, this does not change user defaults.
+    @MainActor
+    static func seedInBodyHistory(into context: ModelContext) throws {
+        let calendar = Calendar.current
+        guard let latestDate = calendar.date(from: DateComponents(year: 2024, month: 12, day: 3, hour: 10)),
+              let manualDate = calendar.date(byAdding: .hour, value: -1, to: latestDate) else {
+            throw InBodyImportError.invalidMeasurement
+        }
+        let newestID = UUID(uuidString: "11111111-2222-3333-4444-555555555555")!
+        try context.transaction {
+            for index in 0..<119 {
+                guard let date = calendar.date(byAdding: .day, value: -index, to: latestDate) else { continue }
+                let weight = index == 0 ? 72.3 : 72.3 + Double(index % 13) * 0.1
+                let fat = index == 0 ? 20.2 : 20.2 + Double(index % 7) * 0.1
+                let lean = index == 0 ? 57.7 : weight - (weight * fat / 100)
+                var measurement = InBodyMeasurement(date: date, values: [
+                    .weight: weight, .bodyFatPercentage: fat, .leanBodyMass: lean,
+                    .bodyMassIndex: index == 0 ? 23.8 : 23.1 + Double(index % 9) * 0.1,
+                    .skeletalMuscleMass: 32.1 + Double(index % 5) * 0.1,
+                    .bodyFatMass: 14.6 + Double(index % 6) * 0.1, .score: Double(82 - index % 7)
+                ])
+                if index == 0 {
+                    measurement.values.merge([.totalBodyWater: 42.1, .protein: 11.6, .minerals: 4,
+                                              .basalMetabolicRate: 1623, .recommendedCalorieIntake: 2435,
+                                              .height: 175, .targetWeight: 70, .weightControl: -2.3,
+                                              .fatControl: -3, .muscleControl: 0.7]) { _, new in new }
+                    measurement.ranges[.weight] = InBodyReferenceRange(lower: 59, upper: 80)
+                    measurement.ranges[.skeletalMuscleMass] = InBodyReferenceRange(lower: 29, upper: 36)
+                    measurement.bmiGrade = .standard
+                    measurement.bodyFatGrade = .above
+                    measurement.muscleGrades = [.rightArm: .above, .leftArm: .standard, .trunk: .standard, .rightLeg: .standard, .leftLeg: .below]
+                    measurement.fatGrades = [.rightArm: .standard, .leftArm: .above, .trunk: .above, .rightLeg: .standard, .leftLeg: .below]
+                    measurement.regionalMuscleMass = [.rightArm: 3.4, .leftArm: 3.2, .trunk: 26, .rightLeg: 9.2, .leftLeg: 9.1]
+                    measurement.regionalFatMass = [.rightArm: 0.9, .leftArm: 1.0, .trunk: 6.3, .rightLeg: 2.1, .leftLeg: 2.2]
+                    measurement.regionalWaterRatio = [.rightArm: 0.38, .leftArm: 0.375, .trunk: 0.376]
+                    measurement.csvValues = [.intracellularWater: 26.1, .extracellularWater: 16, .extracellularWaterRatio: 0.38,
+                                             .upperLowerBalance: 0, .upperLeftRightBalance: 1, .lowerLeftRightBalance: 0]
+                    for region in InBodyRegion.allCases {
+                        let value = region == .trunk ? 26.0 : 280.0
+                        measurement.impedance[InBodyMeasurement.impedanceKey(frequency: 20, region: region)] = value
+                        measurement.impedance[InBodyMeasurement.impedanceKey(frequency: 100, region: region)] = value * 0.88
+                    }
+                    measurement.exerciseCalories = ["walking": 147, "running": 374, "cycling": 221, "boxing": 342, "yoga": 147, "swimming": 258]
+                    measurement.deviceModel = "InBody270"
+                }
+                let body = BodyCompositionRecord(date: date, weight: weight, bodyFatPercentage: fat, muscleMass: lean)
+                context.insert(body)
+                let report = try InBodyMeasurementRecord(id: index == 0 ? newestID : UUID(), bodyRecordID: body.id,
+                    measurement: measurement, source: .csv, syncState: index == 0 ? .synced : .notRequested, ownsBodyRecord: true)
+                context.insert(report)
+            }
+            context.insert(BodyCompositionRecord(date: manualDate, weight: 71.9, memo: "Synthetic manual measurement"))
+        }
+    }
     static let activityExerciseMockWorkoutID = "ui-test-activity-workout-running"
     static let activityExerciseMissingWorkoutID = "ui-test-activity-workout-missing"
     static let activityExerciseCategoryID = "11111111-1111-4111-8111-111111111111"
