@@ -115,14 +115,8 @@ struct ShareImageSheet: View {
                 .frame(maxWidth: .infinity)
             }
             .accessibilityIdentifier("share-image-sheet")
-            .navigationTitle(Text(verbatim: title))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Close") { dismiss() }
-                        .accessibilityIdentifier("share-image-close")
-                }
-            }
+            .toolbar(.hidden, for: .navigationBar)
+            .safeAreaInset(edge: .top, spacing: 0) { sheetHeader }
             .background { SheetWaveBackground() }
             .task(id: request) {
                 result = nil
@@ -138,5 +132,26 @@ struct ShareImageSheet: View {
                 appearance = colorScheme
             }
         }
+    }
+
+    /// Remains reachable while the image options scroll, including the compact Duo sheet.
+    private var sheetHeader: some View {
+        HStack(spacing: DS.Spacing.md) {
+            Button("Close") { dismiss() }
+                .buttonStyle(.bordered)
+                .frame(minHeight: 44)
+                .accessibilityIdentifier("share-image-close")
+            Text(verbatim: title)
+                .font(.headline)
+                .lineLimit(2)
+                .frame(maxWidth: .infinity)
+                .accessibilityAddTraits(.isHeader)
+            // Balance the close action while keeping the title centered.
+            Text("Close").font(.body).padding(.horizontal, DS.Spacing.md)
+                .hidden().accessibilityHidden(true)
+        }
+        .padding(.horizontal, DS.Spacing.lg)
+        .padding(.vertical, DS.Spacing.xs)
+        .background(.regularMaterial)
     }
 }

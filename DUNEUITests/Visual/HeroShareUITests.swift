@@ -284,6 +284,7 @@ final class HeroShareUITests: SeededUITestBaseCase {
         XCTAssertTrue(element("share-image-preview").waitForExistence(timeout: 10))
         XCTAssertEqual(app.switches["share-image-date"].firstMatch.value as? String, "0")
         capture("share-personal-record-preview")
+        closeSpecializedPreview()
 
     }
 
@@ -316,6 +317,14 @@ final class HeroShareUITests: SeededUITestBaseCase {
         XCTAssertTrue(element("share-image-preview").waitForExistence(timeout: 10))
         XCTAssertEqual(app.switches["share-image-date"].firstMatch.value as? String, "0")
         capture("share-workout-history-preview")
+        closeSpecializedPreview()
+    }
+
+    private func closeSpecializedPreview() {
+        let close = app.buttons["share-image-close"].firstMatch
+        XCTAssertTrue(close.waitForExistence(timeout: 5) && close.isHittable)
+        close.auditTap()
+        XCTAssertTrue(element("share-image-sheet").waitForNonExistence(timeout: 5))
     }
 
     func testCardioAtlasSharePreview() {

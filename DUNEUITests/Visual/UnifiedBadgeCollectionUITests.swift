@@ -51,7 +51,10 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
     }
 
     private func closeSharePreview() {
-        tap("share-image-close", maxSwipes: 6)
+        let close = app.buttons["share-image-close"].firstMatch
+        XCTAssertTrue(close.waitForExistence(timeout: 5) && close.isHittable,
+                      "Share close action remains visible while scrolling options")
+        close.tap()
         XCTAssertTrue(item("share-image-sheet").waitForNonExistence(timeout: 5))
     }
 
