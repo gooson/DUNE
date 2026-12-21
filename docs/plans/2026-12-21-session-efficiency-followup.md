@@ -1,7 +1,7 @@
 ---
 topic: session-efficiency-followup
 date: 2026-12-21
-status: approved
+status: implemented
 confidence: medium
 related_solutions:
   - docs/solutions/architecture/2026-09-26-codex-token-efficiency.md
@@ -60,3 +60,7 @@ related_solutions:
 | 모델 선택과 실제 실행 불일치 | 실제 모델·추론 usage를 사용, unsupported 시 명시적 fallback |
 | 새 검증 또는 phase 전환에서 stale receipt 사용 | 기존 snapshot/receipt 검증을 실행한 후 인계 및 재사용 |
 | 측정 효과를 과금·장기 인과 효과로 과장 | 신규 토큰, 출력 bytes, 실행 시간과 품질을 각각 측정 |
+
+## Result
+
+- 실제 비교 실험·선별 검증과 주간 계측은 [해결책 기록](../solutions/architecture/2026-12-22-measured-session-efficiency.md)을 참고한다. 승인, 모델, 증거 인계, 대기 및 출력의 운영 계약을 반영했다. 장기 모델 효과는 사전 배정한 작업 쌍과 주간 평가에서 계속 측정한다.

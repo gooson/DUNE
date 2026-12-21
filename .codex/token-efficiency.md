@@ -28,6 +28,8 @@ python3 scripts/compare-session-windows.py --before .codex-checks/session-audit/
   --after .codex-checks/session-audit/current.json --project DUNE --provider codex
 ```
 
+매주 실행한 감사의 활성 턴 ID를 현재 채팅의 실제 task_started와 예약 요청으로 확인하고 primary의 ignored `.codex-checks/session-audit/excluded-audit-turns.json`에 기록한다. 이전 감사 턴과 현재 감사 턴을 포함하는 동일한 ID 목록을 감사 CLI에 `--exclude-codex-turn <ID>`로 각각 반복 전달한다. 같은 턴에 업무가 섞여 있거나 정확한 ID를 확인할 수 없으면 임의로 제외하지 않고 미확인으로 보고한다. 감사는 전용 턴에서 셸로 처리하고 하위 작업을 만들지 않는다. 비교 결과의 `audit_version_status`, `exclusion_mode_status`, `exclusion_selection_status`와 각 창의 `exclusion_coverage`를 확인한다. 감사 구현 SHA, 정확한 제외 선택 및 기록 범위가 맞지 않으면 집계 차이를 절감 효과로 확정하지 않는다.
+
 기간은 동일한 길이로 겹치지 않게 설정한다. 결과에는 완료 턴당 사용량, 역할·실제 모델, 검토 요청과 대기, 집계 누락을 함께 기록한다. 완료 턴·머지 PR은 작업량의 관측 지표이며 동일 기능·품질의 작업량을 보장하지 않는다. 실제 승인 요청 근거가 없는 경우 요청 유형이나 반복 후보는 미확인으로 남긴다.
 
 ## 실행과 출력
