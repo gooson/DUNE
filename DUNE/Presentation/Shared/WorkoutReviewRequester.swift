@@ -38,8 +38,8 @@ final class WorkoutReviewPolicy {
     }
 
     #if DEBUG
-    func resetForUITest() {
-        defaults.removeObject(forKey: Self.countKey)
+    func resetForUITest(completedSessions: Int = 0) {
+        defaults.set(completedSessions, forKey: Self.countKey)
         defaults.removeObject(forKey: Self.versionKey)
     }
     #endif
@@ -103,8 +103,11 @@ final class WorkoutReviewRequester {
         let arguments = ProcessInfo.processInfo.arguments
         let isUITesting = arguments.contains("--uitesting") || arguments.contains("--healthkit-permission-uitest")
         let reset = isUITesting && arguments.contains("--ui-test-workout-review-reset")
-        self.enabled = enabled ?? (!isUITesting || reset || arguments.contains("--ui-test-workout-review"))
-        if enabled == nil, reset { policy.resetForUITest() }
+        let seed = isUITesting && arguments.contains("--ui-test-workout-review-two-sessions")
+        self.enabled = enabled ?? (!isUITesting || reset || seed || arguments.contains("--ui-test-workout-review"))
+        if enabled == nil, reset || seed {
+            policy.resetForUITest(completedSessions: seed ? 2 : 0)
+        }
         #else
         self.enabled = enabled ?? true
         #endif

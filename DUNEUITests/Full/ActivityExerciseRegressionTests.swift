@@ -5362,17 +5362,32 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
         }
     }
 
-    private func verifyManualWorkoutCompletion(showsShareSheet: Bool, reviewAttempt: Int? = nil) throws {
+    func testNativeWorkoutReviewDismissalAndSameVersionLimit() throws {
+        // A fixture supplies the already verified first two completed sessions. The third
+        // and fourth workouts still use the production save and dismissal paths.
+        try verifyManualWorkoutCompletion(showsShareSheet: false, reviewAttempt: 3, seedReviewEligibility: true)
+        try verifyManualWorkoutCompletion(showsShareSheet: false, reviewAttempt: 4)
+    }
+
+    private func verifyManualWorkoutCompletion(
+        showsShareSheet: Bool,
+        reviewAttempt: Int? = nil,
+        seedReviewEligibility: Bool = false
+    ) throws {
         var configuration = launchConfiguration
         configuration.additionalArguments.append(contentsOf: [
             "-AppleLanguages", "(en)", "-AppleLocale", "en_US"
         ])
         if let reviewAttempt {
             // --ui-reset clears UserDefaults, including the review attempt count.
-            configuration.resetState = reviewAttempt == 1
-            configuration.additionalArguments.append(
-                reviewAttempt == 1 ? "--ui-test-workout-review-reset" : "--ui-test-workout-review"
-            )
+            configuration.resetState = reviewAttempt == 1 || seedReviewEligibility
+            if seedReviewEligibility {
+                configuration.additionalArguments.append("--ui-test-workout-review-two-sessions")
+            } else {
+                configuration.additionalArguments.append(
+                    reviewAttempt == 1 ? "--ui-test-workout-review-reset" : "--ui-test-workout-review"
+                )
+            }
         }
         launchApp(with: configuration)
         openExerciseSingleExercisePicker()
@@ -5535,17 +5550,15 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
                 XCTAssertEqual(XCTWaiter.wait(for: [promptAppears], timeout: 12), .completed,
                               "The native StoreKit review prompt should appear after workout three.\n\(app.debugDescription)")
                 let dismiss = nativeWorkoutReviewDismissButton()
-                let prompt = app.alerts.buttons["Not Now"].firstMatch.exists
-                    ? app.alerts.firstMatch
-                    : XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
+                let promptHost = nativeWorkoutReviewHost()
                 let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
                 screenshot.name = "Native StoreKit review after third completed workout"
                 screenshot.lifetime = .keepAlways
                 add(screenshot)
-                XCTAssertTrue(prompt.exists && prompt.debugDescription.localizedCaseInsensitiveContains("Dune"),
-                              "The native alert should name DUNE.\n\(prompt.debugDescription)")
-                XCTAssertTrue(prompt.debugDescription.localizedCaseInsensitiveContains("star"),
-                              "The native review alert should expose its star rating controls.\n\(prompt.debugDescription)")
+                XCTAssertTrue(promptHost.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", "Dune")).firstMatch.exists,
+                              "The native review prompt should name DUNE.\n\(promptHost.debugDescription)")
+                XCTAssertEqual(promptHost.buttons.matching(identifier: "star").count, 5,
+                               "The native StoreKit prompt should expose five star controls")
                 dismiss.tap()
                 let dismissed = XCTNSPredicateExpectation(
                     predicate: NSPredicate(format: "exists == false"), object: dismiss
@@ -5558,9 +5571,14 @@ final class ActivityExerciseRegressionTests: ActivityExerciseSeededUITestBaseCas
     }
 
     private func nativeWorkoutReviewDismissButton() -> XCUIElement {
-        let inApp = app.alerts.buttons["Not Now"].firstMatch
-        if inApp.exists { return inApp }
-        return XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons["Not Now"].firstMatch
+        nativeWorkoutReviewHost().buttons.matching(NSPredicate(format: "label IN %@", ["Not Now", "지금 안 함", "今はしない"])).firstMatch
+    }
+
+    private func nativeWorkoutReviewHost() -> XCUIApplication {
+        // The operating system's language may differ from the app's language, and
+        // the actual StoreKit view can be exposed as buttons rather than XCUI alerts.
+        if app.buttons.matching(identifier: "star").firstMatch.exists { return app }
+        return XCUIApplication(bundleIdentifier: "com.apple.springboard")
     }
 
     func testWeeklyPlanExerciseNoteSavesAndReopensWithPreviousSets() throws {
