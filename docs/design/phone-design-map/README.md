@@ -114,6 +114,8 @@ Watch의 [68개 상태별 맵](actual/watch/index.html)에는 기본 글자 크�
 
 ## 화면 수정 시 갱신
 
+2026-12-21 [운동 배지 최신 기록 iPad 실제 화면 5장](actual/workout-badge-current-records-2026-12-21/index.html)을 등록했다. iPad Pro 13형(M5) iOS 27.3의 합성 운동 기록에서 L24의 15km 최신 값·최근 계단 128층과 기록일, L25의 최초 4.46km, 계단 시간·층수·레벨, 누적 목표 진행도를 확인했다. [검증 출처](actual/workout-badge-current-records-2026-12-21/capture-index.json).
+
 2026-12-21 [운동 배지 획득일 자동 복원 실제 화면 4장](actual/workout-badge-date-restore-2026-12-21/index.html)을 등록했다. iPhone 17 iOS 27.3 합성 기록에서 L23·L24 컬렉션과 L25의 미기록 날짜 복원, 기존 5K 획득일 유지 경로 1건을 확인했다. iPad·Duo와 복원 날짜 공유 포스터는 이번에 다시 촬영하지 않았다. [캡처 출처](actual/workout-badge-date-restore-2026-12-21/capture-index.json).
 
 2026-12-21 [인바디 입력 버튼과 검토·저장 화면](actual/inbody-input-actions-2026-12-21/index.html)에 H20의 입력 방식, 네이티브 선택기, 빈 값 검증, 50pt 하단 버튼을 다시 캡처했다. 사용된 기기 및 실기기 확인 범위는 [검증 출처](actual/inbody-input-actions-2026-12-21/evidence.json)에 기록한다.

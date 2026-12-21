@@ -1,0 +1,69 @@
+{
+  "source_revision": "6250e0becf5841a394e397e3c44a176cca76c340",
+  "device": "iPad Pro 13-inch (M5)",
+  "platform": "iOS Simulator 27.3 (24C64)",
+  "test": "UnifiedBadgeCollectionUITests/testCurrentWorkoutBadgeRecordsFromHistory()",
+  "xcresult": "Test-DUNEUITests-2026.12.21_20-42-22-+0900.xcresult",
+  "passed": 1,
+  "failed": 0,
+  "earlier_verification": {
+    "source_revision": "0cce93c4c88bc6a17399292ca3653312144503e9",
+    "passed": 2,
+    "failed": 0
+  },
+  "fixture": "Synthetic historical 4.46 km and current 15.0 km, synthetic stair machine session, English/light theme.",
+  "not_captured": [
+    "physical device",
+    "iPhone",
+    "Duo",
+    "share poster",
+    "Astra medal artwork (prototype only)"
+  ],
+  "captures": [
+    {
+      "screen_id": "L24",
+      "label": "운동 컬렉션 · 최신 기록과 날짜 및 최근 계단 층수",
+      "file": "images/badge-current-records-collection.png",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "c4e9a3eac11c0dad77431bbaf2cef03c0beda255deaf8a6554e35c3620e384cd",
+      "attachment": "badge-current-records-collection_0_91428E34-F250-448E-ABFB-E8524F208379.png"
+    },
+    {
+      "screen_id": "L25",
+      "label": "달리기 · 현재 15.0km와 최초 4.46km",
+      "file": "images/badge-current-running-distance.png",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "6a671bba9a6e30f5d4084406e01d514f173bdf81d98e284426b07c59952e55fd",
+      "attachment": "badge-current-running-distance_0_6F84CC5E-D428-4784-9764-44C81363222D.png"
+    },
+    {
+      "screen_id": "L25",
+      "label": "천국의 계단 · 현재 최장 시간, 층수·레벨",
+      "file": "images/badge-current-stair-record.png",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "6ccac3dee1e7456efcf1a831eb9a35d7116572b7cdb44740e86b1fbc8b010ae3",
+      "attachment": "badge-current-stair-record_0_CB88B7DF-412A-488B-B60E-AA2C9DCE6B88.png"
+    },
+    {
+      "screen_id": "L25",
+      "label": "거리 미기록 계단 배지 · 최근 실제 운동 수치",
+      "file": "images/badge-current-stair-context-fallback.png",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "d0ee7fa8665056220b91a332b3e84ee52eb7880af3cba0cf3dc8a0eb8b944927",
+      "attachment": "badge-current-stair-context-fallback_0_8F1A29EB-652D-4880-A535-69D8B937D81E.png"
+    },
+    {
+      "screen_id": "L25",
+      "label": "누적 목표 · 실제 현재 값 및 목표",
+      "file": "images/badge-current-cumulative-progress.png",
+      "width": 2064,
+      "height": 2752,
+      "sha256": "e43b06e5824fafb77a010cbb701ffebfcd4f1b19dd61779ed9867b45e67e6c99",
+      "attachment": "badge-current-cumulative-progress_0_90921563-19FE-4EE9-A98D-98582886A11C.png"
+    }
+  ]
+}
