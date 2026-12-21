@@ -1,0 +1,45 @@
+import Foundation
+import Testing
+import UserNotifications
+@testable import DUNE
+
+@Suite("CompetitionReminderScheduler")
+@MainActor
+struct CompetitionReminderSchedulerTests {
+    @Test("Weekly requests repeat at UTC Monday midnight and Sunday noon and route to the league")
+    func utcRequests() throws {
+        let requests = CompetitionReminderScheduler.makeRequests()
+        #expect(requests.map(\.identifier) == [
+            CompetitionReminderScheduler.mondayID, CompetitionReminderScheduler.sundayID
+        ])
+        let expected: [(Int, Int)] = [(2, 0), (1, 12)]
+        for (request, (weekday, hour)) in zip(requests, expected) {
+            let trigger = try #require(request.trigger as? UNCalendarNotificationTrigger)
+            let components = trigger.dateComponents
+            #expect(trigger.repeats)
+            #expect(components.calendar?.identifier == .gregorian)
+            #expect(components.calendar?.timeZone.secondsFromGMT() == 0)
+            #expect(components.timeZone?.secondsFromGMT() == 0)
+            #expect(components.weekday == weekday)
+            #expect(components.hour == hour)
+            #expect(components.minute == 0)
+            #expect(NotificationResponsePayload(userInfo: request.content.userInfo).routeKind
+                == NotificationRoute.competition.destination.rawValue)
+            #expect(!request.content.title.isEmpty)
+            #expect(!request.content.body.isEmpty)
+        }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(secondsFromGMT: 0))
+        let start = try #require(ISO8601DateFormatter().date(from: "2026-12-21T00:00:00Z"))
+        let monday = try #require(calendar.nextDate(
+            after: start, matching: (requests[0].trigger as! UNCalendarNotificationTrigger).dateComponents,
+            matchingPolicy: .nextTime
+        ))
+        let sunday = try #require(calendar.nextDate(
+            after: start, matching: (requests[1].trigger as! UNCalendarNotificationTrigger).dateComponents,
+            matchingPolicy: .nextTime
+        ))
+        #expect(ISO8601DateFormatter().string(from: monday) == "2026-12-28T00:00:00Z")
+        #expect(ISO8601DateFormatter().string(from: sunday) == "2026-12-27T12:00:00Z")
+    }
+}

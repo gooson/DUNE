@@ -3,7 +3,7 @@ import SwiftUI
 enum SettingsHubRoute: Hashable, Identifiable {
     case home, search, gallery, preview(AppTheme), icons, tabs
     case workout, exerciseDefaults, preferredExercises, liveActivity
-    case alerts, healthAlerts, bedtime, otherAlerts, privacy, about, news, mockData, diagnostics
+    case alerts, healthAlerts, bedtime, otherAlerts, gameCenter, privacy, about, news, mockData, diagnostics
 
     var id: Self { self }
 
@@ -23,6 +23,7 @@ enum SettingsHubRoute: Hashable, Identifiable {
         case .healthAlerts: "Health Alerts"
         case .bedtime: "Bedtime"
         case .otherAlerts: "Other Alerts"
+        case .gameCenter: "Game Center"
         case .privacy: "Data & Privacy"
         case .about: "About"
         case .news: "Notifications"
@@ -220,6 +221,14 @@ private struct SettingsHome: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.tabSettingsActions) private var tabSettingsActions
 
+    private var gameCenterSubtitle: LocalizedStringKey {
+        switch CompetitionModel.shared.connection {
+        case .connected: "Connected"
+        case .connecting: "Connecting"
+        case .disconnected, .unavailable: "Disconnected"
+        }
+    }
+
     private var diagnosticsBadge: Text {
         #if DEBUG
         if !SiriDiagnosticGate.usesSimulatorFixture { return Text("DEBUG") }
@@ -269,6 +278,8 @@ private struct SettingsHome: View {
                     menuRow(.workout, id: "workout", title: "Workout Settings", subtitle: "Rest time and exercise defaults", symbol: "dumbbell")
                     Divider()
                     menuRow(.alerts, id: "alerts", title: "Notifications & Briefing", subtitle: "Health alerts and bedtime reminders", symbol: "bell")
+                    Divider()
+                    menuRow(.gameCenter, id: "game-center", title: "Game Center", subtitle: gameCenterSubtitle, symbol: "trophy")
                     Divider()
                     menuRow(.privacy, id: "privacy", title: "Data & Privacy", subtitle: "iCloud sync and permissions", symbol: "hand.raised")
                     Divider()

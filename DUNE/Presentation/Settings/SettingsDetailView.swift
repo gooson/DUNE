@@ -88,6 +88,8 @@ struct SettingsDetailView: View {
                 hasFailedHealthKitAuthorization: hasFailedHealthKitAuthorization,
                 initialFilter: .news
             )
+        case .gameCenter:
+            gameCenterSettings
         default:
             settingsForm
         }
@@ -130,6 +132,32 @@ struct SettingsDetailView: View {
         .listSectionSpacing(DS.Spacing.xl)
         .background { DetailWaveBackground() }
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private var gameCenterSettings: some View {
+        Form {
+            Section("Game Center") {
+                LabeledContent("Connection") {
+                    switch CompetitionModel.shared.connection {
+                    case .connected: Text("Connected")
+                    case .connecting: Text("Connecting")
+                    case .disconnected, .unavailable: Text("Disconnected")
+                    }
+                }
+                .accessibilityIdentifier("settings-game-center-connection")
+                Button {
+                    NotificationInboxManager.shared.requestNavigation(itemID: UUID().uuidString, route: .competition)
+                } label: {
+                    Label("Open Workout League", systemImage: "trophy")
+                }
+                .accessibilityIdentifier("settings-game-center-open-league")
+            }
+            Section("Weekly Reminders") {
+                CompetitionWeeklyReminderControl(model: .shared)
+            }
+        }
+        .scrollContentBackground(.hidden)
+        .background { DetailWaveBackground() }
     }
 
     private func settingsSectionHeader(_ title: LocalizedStringKey) -> some View {

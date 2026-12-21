@@ -5,6 +5,20 @@ import Testing
 @Suite("NotificationInboxManager")
 struct NotificationInboxManagerTests {
 
+    @Test("competition reminder opens Activity without classifying it as a health insight")
+    func competitionReminderRouteOnly() {
+        let store = makeStore()
+        let manager = NotificationInboxManager(store: store, badgeUpdater: { _ in })
+        manager.handleNotificationResponse(
+            userInfo: ["notificationRouteKind": NotificationRoute.competition.destination.rawValue],
+            fallbackTitle: "Weekly league",
+            fallbackBody: "Open the league"
+        )
+
+        #expect(manager.consumePendingNavigationRequest()?.route == .competition)
+        #expect(store.items().isEmpty)
+    }
+
     @Test("markAllRead synchronizes badge count to zero")
     func markAllReadSynchronizesBadgeCount() async {
         let store = makeStore()

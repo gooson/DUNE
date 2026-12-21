@@ -1,4 +1,42 @@
 import SwiftUI
+import UIKit
+
+struct CompetitionWeeklyReminderControl: View {
+    let model: CompetitionModel
+    @Environment(\.openURL) private var openURL
+
+    private var enrolled: Bool {
+        model.connection == .connected && model.hasSavedConsent && !model.enabledEvents.isEmpty
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+            Toggle("Weekly League Reminders", isOn: Binding(
+                get: { model.remindersEnabled },
+                set: { enabled in Task { await model.setRemindersEnabled(enabled) } }
+            ))
+            .disabled(!enrolled)
+            .accessibilityIdentifier("competition-weekly-reminders-toggle")
+
+            if !enrolled {
+                Text("Join a league to turn on weekly reminders.")
+                    .font(.footnote).foregroundStyle(.secondary)
+            } else if model.reminderPermissionDenied {
+                Text("Notifications are off for DUNE. Enable them in iPhone Settings to receive league reminders.")
+                    .font(.footnote).foregroundStyle(.secondary)
+                Button("Open iPhone Settings") {
+                    guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
+                    openURL(url)
+                }
+                .accessibilityIdentifier("competition-weekly-reminders-open-settings")
+            } else {
+                Text("Get a reminder when a new league week begins and before it ends.")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+    }
+}
 
 struct CompetitionSettingsView: View {
     private let model: CompetitionModel
@@ -68,6 +106,11 @@ struct CompetitionConsentView: View {
                 }
             }
             if model.canSubmit, model.publicationAvailable {
+                if !joining {
+                    StandardCard {
+                        CompetitionWeeklyReminderControl(model: model)
+                    }
+                }
                 Text("Events and This Week’s Scores").font(DS.Typography.sectionTitle)
                 StandardCard(padding: 0) {
                     VStack(spacing: 0) {

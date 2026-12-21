@@ -207,6 +207,7 @@ enum TestDataSeeder {
             "\(bundleID).healthTrend.showValues",
             "\(bundleID).workoutRewards.state",
             SeasonalMissionStore.storageKey,
+            "competitionInvitationDismissedWeek",
             "\(bundleID).today.pinnedMetricCategories",
             "\(bundleID).whatsNew.lastOpenedBuild"
         ]
