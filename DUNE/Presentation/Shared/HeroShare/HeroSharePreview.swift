@@ -260,7 +260,8 @@ struct HeroSharePreview: View {
             details += facts.prefix(4).map { "\($0.title), \($0.value)" }
             if snapshot.metric == .insight {
                 details += snapshot.insightFacts.prefix(3).map { "\($0.title), \($0.value)" }
-                details += snapshot.insightWorkouts.prefix(4).map { event in
+                let rowLimit = request.format == .story ? 6 : (request.showsSources ? 4 : 5)
+                details += snapshot.insightWorkouts.prefix(rowLimit).map { event in
                     var parts = [request.showsNames ? (event.privateName ?? event.title) : event.title]
                     if let seconds = event.durationSeconds { parts.append((seconds / 60).hoursMinutesFormatted) }
                     if request.showsSources, let source = event.source { parts.append(source) }
@@ -276,6 +277,7 @@ struct HeroSharePreview: View {
             for event in events.prefix(6) {
                 var eventDetails = [request.showsNames ? (event.privateName ?? event.title) : event.title]
                 if let status = event.status { eventDetails.append(status) }
+                if let seconds = event.durationSeconds { eventDetails.append((seconds / 60).hoursMinutesFormatted) }
                 if request.showsSources, let source = event.source { eventDetails.append(source) }
                 if request.showsEventTimes, let time = event.time {
                     eventDetails.append(time.formatted(.dateTime.hour().minute().locale(request.locale)))

@@ -279,7 +279,8 @@ struct CardioAtlasShareView: View {
             locationStatus: locationStatus,
             journeySummary: includeJourney ? journeySummary : nil,
             passportSummary: includePassport ? passportSummary : nil,
-            showsDate: showsDate
+            showsDate: showsDate,
+            posterMinimumHeight: format == .feed ? 450 : 600
         )
         let renderer = ImageRenderer(content: card.frame(width: 400)
             .environment(\.appTheme, selectedTheme)
@@ -291,7 +292,7 @@ struct CardioAtlasShareView: View {
         guard !Task.isCancelled, renderID == expectedID else { return }
         if let image = renderer.uiImage,
            let poster = SpecializedSharePoster.render(card: image, format: format,
-                                                        theme: selectedTheme, scheme: appearance, showsQR: showsQR) {
+                                                        theme: selectedTheme, scheme: appearance, showsQR: showsQR, fullBleed: true) {
             shareImage = poster
             readyRenderKey = expectedKey
         } else {
@@ -360,6 +361,7 @@ struct CardioAtlasShareCard: View {
     let journeySummary: String?
     let passportSummary: String?
     var showsDate = true
+    var posterMinimumHeight: CGFloat? = nil
 
     @Environment(\.appTheme) private var theme
     @Environment(\.colorScheme) private var scheme
@@ -494,6 +496,7 @@ struct CardioAtlasShareCard: View {
         }
         .padding(DS.Spacing.xl)
         .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(minHeight: posterMinimumHeight ?? 0, alignment: .topLeading)
         .foregroundStyle(posterStyle.ink)
         .background(alignment: .top) {
             ZStack(alignment: .top) {
@@ -501,8 +504,9 @@ struct CardioAtlasShareCard: View {
                 posterStyle.artwork(.train, height: 180)
             }
         }
-        .overlay(RoundedRectangle(cornerRadius: DS.Radius.lg).stroke(theme.accentColor.opacity(DS.Opacity.border)))
-        .clipShape(RoundedRectangle(cornerRadius: DS.Radius.lg))
+        .overlay(RoundedRectangle(cornerRadius: posterMinimumHeight == nil ? DS.Radius.lg : 0)
+            .stroke(posterMinimumHeight == nil ? theme.accentColor.opacity(DS.Opacity.border) : .clear))
+        .clipShape(RoundedRectangle(cornerRadius: posterMinimumHeight == nil ? DS.Radius.lg : 0))
     }
 
     @ViewBuilder

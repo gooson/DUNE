@@ -56,6 +56,7 @@ struct TodayHeroShareSnapshotTests {
         let activity = TodayInsight.Activity(workouts: [workout], steps: 400, totalDuration: nil, partial: true)
         let result = HeroShareSnapshot.todayInsight(insight(.activity(activity)))
         #expect(result?.insightWorkouts.count == 1)
+        #expect(result?.insightWorkoutCount == 1)
         #expect(result?.insightLandscapeAsset == TodayInsightLandscape.morning.rawValue)
         #expect(result?.evidence == .facts([.init(title: String(localized: "Workouts"), value: "1")]))
     }

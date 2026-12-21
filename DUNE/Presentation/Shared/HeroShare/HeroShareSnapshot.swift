@@ -114,6 +114,7 @@ struct HeroShareSnapshot: Equatable, Sendable {
     var insightFacts: [Fact] = []
     /// Actual workouts in the activity insight, in source display order. No record objects leave this boundary.
     var insightWorkouts: [TimelineEvent] = []
+    var insightWorkoutCount: Int? = nil
     var insightLandscapeAsset: String? = nil
     var privateName: String? = nil
     var source: String? = nil

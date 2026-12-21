@@ -90,10 +90,10 @@ struct WorkoutShareCard: View {
         .background {
             if let socialStyle { socialStyle.background } else { ShareCardPalette.backgroundGradient }
         }
-        .clipShape(RoundedRectangle(cornerRadius: 20))
+        .clipShape(RoundedRectangle(cornerRadius: socialStyle == nil ? 20 : 0))
         .overlay(
             RoundedRectangle(cornerRadius: 20)
-                .stroke(socialStyle?.ink.opacity(0.16) ?? .white.opacity(0.1), lineWidth: 1)
+                .stroke(socialStyle == nil ? .white.opacity(0.1) : .clear, lineWidth: 1)
         )
     }
 

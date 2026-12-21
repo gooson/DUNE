@@ -100,6 +100,7 @@ extension HeroShareSnapshot {
                             displayValue: value, status: String(localized: "Duration"), isPartial: activity.partial)
                 result.insightFacts = facts
                 result.insightWorkouts = Self.activityWorkoutEvents(activity.workouts)
+                result.insightWorkoutCount = activity.workouts.count
                 result.referenceTime = snapshot.cutoff.timeIntervalSinceReferenceDate.isFinite ? snapshot.cutoff : nil
                 return result
             }
@@ -114,6 +115,7 @@ extension HeroShareSnapshot {
                 result.insightFacts = [Fact(title: String(localized: "Workouts"), value: activity.workouts.count.formatted())]
             }
             result.insightWorkouts = Self.activityWorkoutEvents(activity.workouts)
+            result.insightWorkoutCount = activity.workouts.count
             result.referenceTime = snapshot.cutoff.timeIntervalSinceReferenceDate.isFinite ? snapshot.cutoff : nil
             return result
         }

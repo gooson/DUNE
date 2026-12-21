@@ -333,7 +333,7 @@ struct HeroSharePoster: View {
                     HStack(spacing: 8) {
                         Text(component.title).frame(width: 82, alignment: .leading).lineLimit(1).minimumScaleFactor(0.7)
                         if let score {
-                            if snapshot.metric == .wellness { meter(progress: Double(score) / 100) }
+                            if (0...100).contains(score) { meter(progress: Double(score) / 100) }
                             else { Spacer(minLength: 0) }
                             Text(score.formatted()).frame(width: 25, alignment: .trailing)
                         }
@@ -458,9 +458,12 @@ struct HeroSharePoster: View {
 
     private func insightEvidence(fallback: [HeroShareSnapshot.Fact]) -> some View {
         let workouts = snapshot.insightWorkouts
+        let rowLimit = isStory ? 6 : (showsSources ? 4 : 5)
+        let visible = Array(workouts.prefix(rowLimit))
+        let workoutCount = snapshot.insightWorkoutCount ?? workouts.count
         let durations = workouts.compactMap { $0.durationSeconds }.filter { $0.isFinite && $0 > 0 }
         let durationTotal = durations.reduce(0, +)
-        return VStack(alignment: .leading, spacing: 8) {
+        return VStack(alignment: .leading, spacing: 5) {
             HStack(spacing: 10) {
                 ForEach(Array((snapshot.insightFacts.isEmpty ? fallback : snapshot.insightFacts).prefix(3).enumerated()), id: \.offset) { _, fact in
                     VStack(alignment: .leading, spacing: 2) {
@@ -470,6 +473,14 @@ struct HeroSharePoster: View {
                 }
             }
             if durationTotal > 0 {
+                HStack {
+                    Text("Workout Time").font(.system(size: 11, weight: .semibold))
+                    Spacer()
+                    if visible.count < workoutCount {
+                        Text(verbatim: "\(visible.count.formatted()) / \(workoutCount.formatted())")
+                            .font(.system(size: 10, weight: .medium))
+                    }
+                }
                 GeometryReader { geometry in
                     HStack(spacing: 2) {
                         ForEach(Array(durations.enumerated()), id: \.offset) { index, duration in
@@ -481,7 +492,7 @@ struct HeroSharePoster: View {
                     }
                 }.frame(height: 10)
             }
-            ForEach(Array(workouts.prefix(isStory ? 4 : 3).enumerated()), id: \.offset) { _, workout in
+            ForEach(Array(visible.enumerated()), id: \.offset) { _, workout in
                 HStack(spacing: 7) {
                     Image(systemName: workout.symbol).foregroundStyle(chartInk).frame(width: 17)
                     VStack(alignment: .leading, spacing: 0) {

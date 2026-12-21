@@ -32,6 +32,20 @@ struct PRShareServiceTests {
         #expect(hidden?.pngData() != shown?.pngData())
     }
 
+    @Test("Previous and current progress use the recorded values")
+    func comparisonFromRecord() throws {
+        let record = ActivityPersonalRecord(id: "record", kind: .strengthWeight, title: "Deadlift",
+                                            value: 120, date: Date(), isRecent: true, source: .manual,
+                                            previousValue: 115)
+        let data = PRShareService.buildShareData(from: record)
+        #expect(data.previous == record.kind.formattedValue(115))
+        #expect(data.previousFraction == 115.0 / 120.0)
+        #expect(data.currentFraction == 1)
+        let image = try #require(PRShareService.renderPoster(data: data, accentColor: .orange,
+            format: .feed, theme: .desertWarm, scheme: .dark, showsDate: false))
+        #expect(image.cgImage?.width == 1080)
+    }
+
     @Test("social PR posters have exact feed and story pixels")
     func socialPosterDimensions() {
         for (format, height) in [(HeroShareFormat.feed, 1350), (.story, 1920)] {

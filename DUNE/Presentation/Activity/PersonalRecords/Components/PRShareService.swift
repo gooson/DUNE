@@ -41,7 +41,7 @@ enum PRShareService {
                              scheme: ColorScheme, showsDate: Bool, showsQR: Bool = false) -> UIImage? {
         let card = PRShareCard(data: data, accentColor: accentColor, showsDate: showsDate,
                                socialStyle: .init(theme: theme, scheme: scheme),
-                               minimumHeight: format == .feed ? 384 : 540)
+                               minimumHeight: format == .feed ? 410 : 550)
             .frame(width: renderWidth)
             .fixedSize(horizontal: false, vertical: true)
         let measured = UIHostingController(rootView: card).sizeThatFits(
@@ -51,7 +51,7 @@ enum PRShareService {
         renderer.proposedSize = .init(width: renderWidth, height: measured.height)
         renderer.scale = 3
         guard let image = renderer.uiImage else { return nil }
-        return SpecializedSharePoster.render(card: image, format: format, theme: theme, scheme: scheme, showsQR: showsQR)
+        return SpecializedSharePoster.render(card: image, format: format, theme: theme, scheme: scheme, showsQR: showsQR, fullBleed: true)
     }
 
     /// Build PRShareData from an ActivityPersonalRecord.
