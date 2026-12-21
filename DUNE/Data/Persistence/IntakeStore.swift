@@ -46,6 +46,7 @@ final class IntakePhoneStore {
     private var undo: (token: UUID, revision: Int, before: IntakeLedger)?
     var undoToken: UUID? { undo?.revision == ledger.revision ? undo?.token : nil }
     var isReadUnavailable: Bool { loadingFailed }
+    var badgeEvidenceLedger: IntakeLedger? { loadingFailed ? nil : ledger }
 
     private init() {
         do { ledger = try file.load(defaultValue: ledger) }
@@ -174,6 +175,7 @@ final class IntakePhoneStore {
         next.revision = ledger.revision + 1
         try file.save(next)
         ledger = next
+        NotificationCenter.default.post(name: .badgeUniverseEvidenceDidChange, object: nil)
         if let goal = confirmedWaterGoal(on: now), goal.value >= goal.goal,
            previousGoal?.value != goal.value || previousGoal?.goal != goal.goal {
             Task { await DailyGoalNotificationCoordinator.shared.evaluateAfterIntakeCommit(now: now) }
