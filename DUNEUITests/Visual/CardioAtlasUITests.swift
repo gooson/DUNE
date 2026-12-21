@@ -94,14 +94,9 @@ final class CardioAtlasUITests: ActivityExerciseSeededUITestBaseCase {
         XCTAssertTrue(element("cardio-atlas-share-preview").waitForExistence(timeout: 10))
         let location = element("cardio-atlas-share-location")
         XCTAssertTrue(location.exists)
-        XCTAssertEqual(location.value as? String, "0", "Location sharing should start off")
-        XCTAssertTrue(element("cardio-atlas-share-action").waitForExistence(timeout: 10))
-        assertAtlasShareFitsWidth()
-        atlasScreenshot(named: "Cardio Atlas share private Atlas")
-
-        visibleAtlasShareControl("cardio-atlas-share-location").tap()
-        XCTAssertEqual(location.value as? String, "1")
+        XCTAssertEqual(location.value as? String, "1", "Location sharing should start on")
         XCTAssertTrue(element("cardio-atlas-share-trim").exists)
+        XCTAssertEqual(element("cardio-atlas-share-trim").value as? String, "1")
         XCTAssertTrue(element("cardio-atlas-share-action").waitForExistence(timeout: 10))
         _ = visibleAtlasShareControl("style-cardio-atlas-atlas", direction: .down)
         assertAtlasShareFitsWidth()
@@ -399,7 +394,7 @@ final class CardioAtlasShareCompactDarkUITests: ActivityExerciseSeededUITestBase
         XCTAssertLessThanOrEqual(previewGap, 20)
         XCTAssertLessThan(preview.frame.minY, app.frame.maxY)
         XCTAssertTrue(atlas.isSelected)
-        XCTAssertEqual(element("cardio-atlas-share-location").value as? String, "0")
+        XCTAssertEqual(element("cardio-atlas-share-location").value as? String, "1")
         XCTAssertTrue(element("cardio-atlas-share-action").waitForExistence(timeout: 15))
         atlasScreenshot(named: "Cardio Atlas compact Korean dark Atlas")
 
@@ -445,7 +440,7 @@ final class CardioAtlasShareCompactAXDarkUITests: ActivityExerciseSeededUITestBa
         let action = element("cardio-atlas-share-action")
         XCTAssertTrue(action.waitForExistence(timeout: 15))
         XCTAssertTrue(visibleAtlasShareControl("cardio-atlas-share-action").isEnabled)
-        XCTAssertEqual(element("cardio-atlas-share-location").value as? String, "0")
+        XCTAssertEqual(element("cardio-atlas-share-location").value as? String, "1")
         atlasScreenshot(named: "Cardio Atlas compact Korean AX dark Signature")
     }
 }
@@ -556,7 +551,7 @@ private extension UITestBaseCase {
     func verifyAtlasShareModalGestures(appearance: String, file: StaticString = #filePath, line: UInt = #line) {
         openRecord("running")
         openAtlasShareModal(file: file, line: line)
-        XCTAssertEqual(element("cardio-atlas-share-location").value as? String, "0", file: file, line: line)
+        XCTAssertEqual(element("cardio-atlas-share-location").value as? String, "1", file: file, line: line)
         XCTAssertTrue(element("cardio-atlas-share-action").waitForExistence(timeout: 15), file: file, line: line)
         atlasScreenshot(named: "Cardio Atlas \(appearance) share modal initial")
 

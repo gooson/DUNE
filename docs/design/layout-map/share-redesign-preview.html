@@ -184,7 +184,7 @@ const images={};
 const demoDate = '10월 18일';
 const presets = {
   view:'pair', card:'insight', format:'feed', theme:'redBreath', mode:'dark', focus:'activity',
-  details:false, times:false, date:false, qr:false, missing:false, heart:false, route:false, pace:true,
+  details:true, times:true, date:true, qr:true, missing:false, heart:true, route:true, pace:true,
   weather:true, single:false, style:'record',mix:true
 };
 const state={...presets};
@@ -599,7 +599,7 @@ function poster(id,changes={},zoom=false){
 }
 function featured(id){
   const format=id==='timeline'?'story':'feed';
-  return {format,focus:'activity',view:'edit',details:true,times:true,date:false,missing:false,qr:false};
+  return {format,focus:'activity',view:'edit',details:true,times:true,date:true,missing:false,qr:true};
 }
 function panel(id){
   const s=featured(id);
@@ -668,7 +668,7 @@ function render(){
   $('#links').innerHTML=bundled?'개인용 · 오프라인':'<a href="../phone-design-map/actual/unified-share-2026-12-18/index.html">기존 앱 캡처 보기 ↗</a>';
 }
 function resetPrivacy(){
-  return {date:false,times:false,details:false,qr:false,heart:false,route:false,weather:true,pace:true};
+  return {date:true,times:true,details:true,qr:true,heart:true,route:true,weather:true,pace:true};
 }
 document.addEventListener('change',e=>{
   const {flag,select}=e.target.dataset;

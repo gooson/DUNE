@@ -37,8 +37,8 @@ struct ShareImageSheet: View {
     @State private var format: HeroShareFormat = .feed
     @State private var theme: AppTheme = .desertWarm
     @State private var appearance: ColorScheme = .light
-    @State private var showsDate = false
-    @State private var showsQR = false
+    @State private var showsDate = true
+    @State private var showsQR = true
     private struct Result {
         let request: String
         let image: UIImage?

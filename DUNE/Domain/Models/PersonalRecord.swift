@@ -227,21 +227,84 @@ struct WorkoutBadgeStairWorkout: Sendable, Hashable {
     let metrics: WorkoutBadgeStairMetrics
 }
 
+/// Available measurements for one winning workout; absent measurements are never inferred.
+struct WorkoutBadgeWorkoutContext: Sendable, Hashable {
+    let duration: Double?
+    let distance: Double?
+    let calories: Double?
+    let averagePace: Double?
+    let averageHeartRate: Double?
+    let elevationAscended: Double?
+    let stepCount: Double?
+
+    init(duration: Double? = nil, distance: Double? = nil, calories: Double? = nil,
+         averagePace: Double? = nil, averageHeartRate: Double? = nil,
+         elevationAscended: Double? = nil, stepCount: Double? = nil) {
+        func positive(_ value: Double?) -> Double? {
+            value.flatMap { $0.isFinite && $0 > 0 ? $0 : nil }
+        }
+        self.duration = positive(duration)
+        self.distance = positive(distance)
+        self.calories = positive(calories)
+        self.averagePace = positive(averagePace)
+        self.averageHeartRate = positive(averageHeartRate)
+        self.elevationAscended = elevationAscended.flatMap { $0.isFinite && $0 >= 0 ? $0 : nil }
+        self.stepCount = positive(stepCount)
+    }
+
+    init(workout: WorkoutSummary) {
+        self.init(duration: workout.duration, distance: workout.distance, calories: workout.calories,
+                  averagePace: workout.averagePace, averageHeartRate: workout.heartRateAvg,
+                  elevationAscended: workout.elevationAscended, stepCount: workout.stepCount)
+    }
+
+    init(record: PersonalRecord) {
+        self.init(duration: record.type == .longestDuration ? record.value : nil,
+                  distance: record.type == .longestDistance ? record.value : nil,
+                  calories: record.type == .highestCalories ? record.value : nil,
+                  averagePace: record.type == .fastestPace ? record.value : nil,
+                  averageHeartRate: record.heartRateAvg,
+                  elevationAscended: record.type == .highestElevation ? record.value : nil,
+                  stepCount: record.stepCount)
+    }
+
+    /// Callers must establish identical workout identity before supplementing missing readings.
+    func supplementing(_ other: Self?) -> Self {
+        Self(duration: duration ?? other?.duration, distance: distance ?? other?.distance,
+             calories: calories ?? other?.calories, averagePace: averagePace ?? other?.averagePace,
+             averageHeartRate: averageHeartRate ?? other?.averageHeartRate,
+             elevationAscended: elevationAscended ?? other?.elevationAscended,
+             stepCount: stepCount ?? other?.stepCount)
+    }
+}
+
 /// Current best available evidence, kept separate from the immutable first-unlock receipt.
 struct WorkoutBadgeCurrentRecord: Sendable, Hashable {
     let value: Double
     let date: Date
     let workoutID: String
     var stairs: WorkoutBadgeStairMetrics? = nil
+    var workoutContext: WorkoutBadgeWorkoutContext? = nil
 
     func preferred(to other: Self?, lowerIsBetter: Bool = false) -> Self {
         guard let other else { return self }
         if value != other.value {
             return (lowerIsBetter ? value < other.value : value > other.value) ? self : other
         }
-        if workoutID == other.workoutID, stairs == nil { return other }
-        if workoutID == other.workoutID, other.stairs == nil { return self }
-        return date < other.date ? self : other
+        var selected: Self
+        if workoutID == other.workoutID, stairs == nil {
+            selected = other
+        } else if workoutID == other.workoutID, other.stairs == nil {
+            selected = self
+        } else {
+            selected = date < other.date ? self : other
+        }
+        if workoutID == other.workoutID, date == other.date {
+            let supplement = selected == self ? other : self
+            selected.workoutContext = selected.workoutContext?.supplementing(supplement.workoutContext)
+                ?? supplement.workoutContext
+        }
+        return selected
     }
 }
 

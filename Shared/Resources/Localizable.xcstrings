@@ -11834,6 +11834,29 @@
         }
       }
     },
+    "Average Speed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Average Speed"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平均速度"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "평균 속도"
+          }
+        }
+      }
+    },
     "Avg" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -19567,7 +19590,27 @@
       }
     },
     "cm" : {
-      "extractionState" : "manual"
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cm"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cm"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cm"
+          }
+        }
+      }
     },
     "CO" : {
       "extractionState" : "manual",
@@ -24686,7 +24729,27 @@
       }
     },
     "CSV" : {
-      "extractionState" : "manual"
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV"
+          }
+        }
+      }
     },
     "CSV balance codes have no verified interpretation." : {
       "extractionState" : "manual",
@@ -34002,6 +34065,29 @@
         }
       }
     },
+    "First Earned" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First Earned"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "初回獲得"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "처음 획득"
+          }
+        }
+      }
+    },
     "First Light" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -34879,8 +34965,20 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Frames with detected joints: %1$@ / %2$@"
+            "state" : "translated",
+            "value" : "Frames with detected joints: %@ / %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "関節を検出したフレーム %1$@ / %2$@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "관절 감지 프레임 %1$@ / %2$@"
           }
         }
       }
@@ -68944,7 +69042,27 @@
       }
     },
     "Rep %@" : {
-      "extractionState" : "manual"
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rep %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@回目"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@회차"
+          }
+        }
+      }
     },
     "Rep %lld" : {
       "extractionState" : "manual",
@@ -73624,8 +73742,20 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Scored repetitions: %1$@ / %2$@"
+            "state" : "translated",
+            "value" : "Scored repetitions: %@ / %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "採点した反復 %1$@ / %2$@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "점수가 산출된 반복 %1$@ / %2$@"
           }
         }
       }
@@ -93884,22 +94014,19 @@
         }
       }
     },
-    "Visible observations: %@%%" : {
-      "extractionState" : "manual"
-    },
-    "Visible observations: %lld%%" : {
+    "Visible observations: %@" : {
       "extractionState" : "manual",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "測定可能な観測値 %lld%%"
+            "value" : "測定可能な観測値 %@"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "측정 가능한 관측값 %lld%%"
+            "value" : "측정 가능한 관측값 %@"
           }
         }
       }

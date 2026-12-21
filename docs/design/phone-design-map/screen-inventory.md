@@ -191,8 +191,8 @@ SwiftUI View와 인라인 프레젠테이션 **166개**를 화면 단위로 대�
 | L21 | 기념일 미션 상세 | L18/L20 배지 | push | 배지·미션 기간·진행·획득 기록 | 중앙 상세 콘텐츠 | 외부·내부 스크롤 유지 | `DUNE/Presentation/Life/SeasonalMissionDetailView.swift:3` |
 | L22 | 기념일 배지 공개 | L21 획득 배지 | sheet | 배지·에디션·획득 기록 | 중앙 시트 | 외부·내부 시트 | `DUNE/Presentation/Life/SeasonalMissionDetailView.swift` |
 | L23 | 통합 배지 컬렉션 | T03·A01·L01 배지 카드 | push | 전체 획득순·운동 기록의 획득일 자동 복원·종류별 탭 | 넓은 격자 | 외부·내부 선택 유지 | `DUNE/Presentation/Life/SeasonalMissionHubView.swift` |
-| L24 | 운동 배지 컬렉션 | L23 운동 탭·A10 개인 기록 | state | 메달의 최신 기록·기록일·누적 목표 진행도·획득/잠김 필터 | 넓은 격자 | 외부·내부 스크롤 유지 | `DUNE/Presentation/Life/SeasonalMissionHubView.swift` |
-| L25 | 운동 배지 상세 | L23/L24 운동 배지 | push | 현재 최고 기록·최초 획득 기록·계단 시간과 층수·조건·공유 | 중앙 상세 | 외부·내부 스크롤 유지 | `DUNE/Presentation/Life/SeasonalMissionHubView.swift` |
+| L24 | 운동 배지 컬렉션 | L23 운동 탭·A10 개인 기록 | state | 종목 메달·누적 목표 원화, 최신 기록·기록일·진행도·획득/잠김 필터 | 넓은 격자·목표 순서 | 외부·내부 스크롤 유지 | `DUNE/Presentation/Life/SeasonalMissionHubView.swift` |
+| L25 | 운동 배지 상세 | L23/L24 운동 배지 | push | 원화·현재 최고 기록·최초 획득 기록·운동 상세·계단 시간과 층수·조건·공유 | 메달·기록 2열 | 외부·내부 스크롤 유지 | `DUNE/Presentation/Life/SeasonalMissionHubView.swift` |
 | L26 | 배지 이미지 공유 | L18/L20/L21/L23/L24/L25 공유 | sheet | 포스터·피드/스토리·테마·날짜·공유 | 중앙 시트 | 외부·내부 시트 | `DUNE/Presentation/Exercise/Components/ShareImageSheet.swift` |
 
 ## 설정 · 기타 (12)
