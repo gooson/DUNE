@@ -147,7 +147,9 @@ final class ExerciseFormCoachUITests: SeededUITestBaseCase {
         XCTAssertTrue(app.descendants(matching: .any)["form-report-comparison"].firstMatch.waitForExistence(timeout: 5))
         XCTAssertFalse(app.staticTexts["No previous set"].exists)
         capture("Form Coach previous set comparison")
-        app.navigationBars.buttons.firstMatch.tap()
+        let back = app.navigationBars["Previous Set"].buttons["BackButton"].firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 5))
+        back.tap()
         XCTAssertTrue(app.revealFullyVisible("form-report-barbell", in: summary, maxMoves: 6))
         let barbell = app.buttons["form-report-barbell"].firstMatch
         for _ in 0..<3 where footer.exists && barbell.frame.maxY >= footer.frame.minY { summary.swipeUp() }
@@ -209,8 +211,10 @@ final class ExerciseFormCoachUITests: SeededUITestBaseCase {
         app.buttons["form-report-save"].tap()
         let keep = app.switches["form-link-keep-video"].firstMatch
         XCTAssertTrue(keep.waitForExistence(timeout: 5))
-        keep.tap()
-        XCTAssertEqual(keep.value as? String, "0")
+        XCTAssertEqual(keep.value as? String, "1")
+        keep.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        let switchedOff = NSPredicate(format: "value == %@", "0")
+        XCTAssertTrue(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: switchedOff, object: keep)], timeout: 5) == .completed)
         capture("Form Coach save analysis without video")
         app.buttons["form-link-save"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["form-report-saved"].firstMatch.waitForExistence(timeout: 15))
@@ -222,6 +226,8 @@ final class ExerciseFormCoachUITests: SeededUITestBaseCase {
         rows.firstMatch.tap()
         XCTAssertTrue(summary.waitForExistence(timeout: 10))
         XCTAssertTrue(app.descendants(matching: .any)["form-report-saved"].firstMatch.exists)
+        app.buttons["form-report-rep-1"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["form-replay-no-video"].firstMatch.waitForExistence(timeout: 5))
     }
 
     func testAnalysisErrorRetryCancellation() throws {
