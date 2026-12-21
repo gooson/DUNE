@@ -118,6 +118,29 @@ struct TodayHeroShareSnapshotTests {
         }
     }
 
+    @Test("Timeline preserves workout names but excludes personal habit titles")
+    func timelineNamePrivacy() {
+        let calendar = Calendar.current
+        let start = calendar.startOfDay(for: day)
+        let time = start.addingTimeInterval(3_600)
+        let habit = HabitDefinition(name: "Private habit", iconCategory: .health, habitType: .count,
+                                    goalValue: 2, goalUnit: "mL", frequency: .daily)
+        let log = HabitLog(date: start, value: 1, completedAt: time)
+        log.habitDefinition = habit
+        let workout = ExerciseRecord(date: time, exerciseType: "walking", duration: 600)
+        let timeline = TodayTimeline(interval: DateInterval(start: start, duration: 86_400), calendar: calendar,
+                                     now: time, sleep: [], records: [workout], workouts: [],
+                                     plan: WeeklyWorkoutPlan(), templates: [], habitLogs: [log], tombstones: [])
+        let share = HeroShareSnapshot.todayTimeline(timeline, day: start, isPartial: false, now: time, calendar: calendar)
+        if case .timeline(let events) = share?.evidence {
+            #expect(events.count == 2)
+            #expect(events.first { $0.symbol == "figure.run" }?.privateName != nil)
+            #expect(events.first { $0.symbol != "figure.run" }?.privateName == nil)
+        } else {
+            Issue.record("Expected timeline events")
+        }
+    }
+
     @Test("Recovery keeps valid zero debt and blanks missing history days")
     func recoveryBoundaries() {
         let history = [SleepDeficitAnalysis.DailyDeficit(date: day, actualMinutes: 420, deficitMinutes: 0),

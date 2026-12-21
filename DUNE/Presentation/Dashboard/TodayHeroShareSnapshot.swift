@@ -176,12 +176,10 @@ extension HeroShareSnapshot {
                 event.end = item.workout?.endedAt
                 event.source = item.workout.map { $0.workoutSourceName ?? String(localized: "Apple Health") } ?? "DUNE"
             case .habit(let habit):
-                let name = habit.name.trimmingCharacters(in: .whitespacesAndNewlines)
-                event.privateName = name.isEmpty ? nil : name
                 event.source = habit.isAutomatic ? nil : "DUNE"
-            case .plan(let plan):
-                let name = plan.template?.name.trimmingCharacters(in: .whitespacesAndNewlines)
-                event.privateName = name?.isEmpty == false ? name : nil
+            case .plan:
+                // Personal habit and plan titles stay private even when workout names are enabled.
+                break
             }
             return event
         }
