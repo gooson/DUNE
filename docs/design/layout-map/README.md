@@ -9,6 +9,8 @@ status: in-progress
 
 2026-12-21 사용자 승인 [H06 신체 기록](body-records-redesign-proposal.html)과 [H21 인바디 결과](inbody-detail-redesign-proposal.html)는 측정 이벤트·출처와 지표별 추이, 결과지 전체의 시각화 계약을 보존한다. 예시는 합성 데이터로 실제 앱 캡처와 구분한다.
 
+2026-12-21 [App Store 평점 요청 확장 시안](app-store-rating-expansion-proposal.html)은 T04 컨디션 확인(서로 다른 5일), L01 습관 기록(서로 다른 3일), H17 지난밤 수면 확인(서로 다른 3일)과 S11 설정의 직접 평가 메뉴를 제안한다. 자동 요청은 기존 운동 경로와 공통 버전별 한도를 사용하며, 안정된 화면에서 2초 후 Apple 평점 요청을 시도한다. 기존 앱 캡처를 바탕으로 만든 승인 전 인터랙티브 시안이다.
+
 2026-12-21 [운동 후 App Store 평점 요청 시안](app-store-rating-proposal.html)은 W10의 강도 입력·메모·공유를 마치고 기존 화면으로 돌아온 뒤의 제안이다. [운동 완료](app-store-rating-proposal.html?state=done) · [2초 대기](app-store-rating-proposal.html?state=wait) · [iPad 다크](app-store-rating-proposal.html?device=ipad&surface=dark) · [다른 작업 시작](app-store-rating-proposal.html?state=cancel) · [시스템 미표시](app-store-rating-proposal.html?state=silent)를 비교한다. 기존 앱 캡처에 시스템 창 예시를 합성한 승인 전 시안이다.
 
 2026-12-21 [운동 폼 코치 고도화 시안](exercise-form-coach-proposal.html)은 P02 실시간 자세 분석, P03 운동 선택, W27 근력 운동 상세를 촬영과 영상 입력, 반복별 점수·각도·템포, 재생 및 세트 비교 흐름으로 확장하는 Astra의 구현 전 디자인 제안이다. 예시 운동과 모의 측정값으로 구성했다. 비표시 WebKit에서 390px·1280px 폭, DUNE·OCEAN 라이트·다크, 화면 26개로 208개 배치를 검증했고 반복 선택·재생·스크럽, 가림·미보정·오류·재시도와 저장 후 열기 흐름을 확인했다. 사용자 승인 후 구현했다. [실제 화면과 기기별 검증 상태](../phone-design-map/actual/exercise-form-coach-2026-12-21/index.html)를 확인한다.
