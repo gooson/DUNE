@@ -7,7 +7,7 @@ status: draft
 
 # 폰 계열 전체 화면 인벤토리
 
-SwiftUI View와 인라인 프레젠테이션 **153개**를 화면 단위로 대조한다. A04·W17·W18은 현재 iOS 앱의 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
+SwiftUI View와 인라인 프레젠테이션 **158개**를 화면 단위로 대조한다. A04·W17·W18은 현재 iOS 앱의 캡처 대상 수에서 제외한다. 차트·카드·버튼 같은 내부 컴포넌트는 별도 화면이 아니다.
 
 ## 시작 · 오늘 · 알림 (29)
 
@@ -138,7 +138,7 @@ SwiftUI View와 인라인 프레젠테이션 **153개**를 화면 단위로 대�
 | H21 | 인바디 측정 결과 | H01 최근 인바디 · H06 신체 기록 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/BodyComposition/InBodyReportDetailView.swift:5` |
 | H22 | 인바디 추이 | H21 추이 보기 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/BodyComposition/InBodyReportDetailView.swift:263` |
 
-## 자세 · 촬영 (8)
+## 자세 · 촬영 (13)
 
 | ID | 화면 | 진입 | 표시 방식 | 일반 iPhone | iPad | Duo | 코드 |
 |---|---|---|---|---|---|---|---|
@@ -150,6 +150,11 @@ SwiftUI View와 인라인 프레젠테이션 **153개**를 화면 단위로 대�
 | P06 | 자세 기록 상세 | 자세 이력 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Posture/PostureDetailView.swift:4` |
 | P07 | 자세 대칭 상세 | 자세 기록 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Posture/PostureSymmetryView.swift:4` |
 | P08 | 자세 전후 비교 | 자세 이력 | push | 상세 push · 한 열 | 적응형 두 pane | 접힘 후 pane 재배치 | `DUNE/Presentation/Posture/PostureComparisonView.swift:3` |
+| P09 | 운동 세트 분석 | 실시간 자세·운동 기록 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Posture/ExerciseFormReportView.swift:7` |
+| P10 | 반복 리플레이 | 운동 세트 분석 | push | 상세 push · 한 열 | 상세 콘텐츠 | 선택·스크롤 유지 | `DUNE/Presentation/Posture/FormRepReplayView.swift:6` |
+| P11 | 운동 폼 분석 이력 | 실시간 자세 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Posture/ExerciseFormReportView.swift:460` |
+| P12 | 운동 폼 분석 저장 | 운동 세트 분석 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Posture/ExerciseFormReportView.swift:513` |
+| P13 | 바벨 측정 보정 | 운동 세트 분석·바벨 경로 | sheet | 화면 내 시트 | 시트 · 보조 패널 | 닫힘/내부 시트 | `DUNE/Presentation/Posture/FormRepReplayView.swift:376` |
 
 ## 라이프 · 습관 (26)
 

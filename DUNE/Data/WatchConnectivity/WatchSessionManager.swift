@@ -24,6 +24,14 @@ final class WatchSessionManager: NSObject {
     private(set) var latestEndedWorkout: WatchWorkoutSnapshot?
     private(set) var fitnessMachineReconnectRequest: WatchFitnessMachineReconnectRequest?
     private(set) var activeWatchWorkoutTemplateName: String?
+    /// A Watch request is surfaced in the phone UI; it never starts camera capture by itself.
+    private(set) var pendingFormCoachRequestAt: Date?
+
+    func consumeFormCoachRequest() -> Bool {
+        guard pendingFormCoachRequestAt != nil else { return false }
+        pendingFormCoachRequestAt = nil
+        return true
+    }
 
     /// Latest workout data received from Watch
     private(set) var receivedWorkoutUpdate: WatchWorkoutUpdate?
@@ -678,6 +686,13 @@ extension WatchSessionManager: WCSessionDelegate {
         didReceiveMessage message: [String: Any],
         replyHandler: @escaping @Sendable ([String: Any]) -> Void
     ) {
+        if message["requestFormCoach"] as? Bool == true {
+            Task { @MainActor in
+                pendingFormCoachRequestAt = Date()
+                replyHandler(["formCoachRequestReceived": true])
+            }
+            return
+        }
         if let data = message[WatchRunningVoiceCue.messageKey] as? Data {
             let cue = data.count <= 2_048 ? try? JSONDecoder().decode(WatchRunningVoiceCue.self, from: data) : nil
             Task { @MainActor in

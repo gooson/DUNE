@@ -125,6 +125,11 @@ GROUPS = {
         "PostureDetailView|자세 기록 상세|자세 이력|push|점수/사진/부위",
         "PostureSymmetryView|자세 대칭 상세|자세 기록|push|대칭 수치/좌우/설명",
         "PostureComparisonView|자세 전후 비교|자세 이력|push|전후 사진/점수/변화",
+        "ExerciseFormReportView|운동 세트 분석|실시간 자세·운동 기록|sheet|평균 점수/반복별 점수/템포/이전 세트/바벨 경로",
+        "FormRepReplayView|반복 리플레이|운동 세트 분석|push|영상/스켈레톤/구간 이동/반복별 측정",
+        "FormReportLibraryView|운동 폼 분석 이력|실시간 자세|sheet|분석 목록/영상 보존 여부/상세",
+        "FormReportLinkSheet|운동 폼 분석 저장|운동 세트 분석|sheet|운동 및 세트 연결/영상 보존 선택",
+        "FormBarbellCalibrationSheet|바벨 측정 보정|운동 세트 분석·바벨 경로|sheet|영상 영역/기준 길이/보정",
     ],
     "라이프 · 습관": [
         "LifeView|라이프|탭|root|오늘의 습관/완료 차트/히트맵",
