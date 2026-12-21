@@ -208,7 +208,7 @@ private extension WorkoutBadgeAward {
     }
 }
 
-private enum BadgeRevealPalette {
+enum BadgeRevealPalette {
     static let ground = Color("BadgeRevealGround")
     static let gold = Color("BadgeRevealGold")
     static let enamel = Color("BadgeRevealEnamel")
