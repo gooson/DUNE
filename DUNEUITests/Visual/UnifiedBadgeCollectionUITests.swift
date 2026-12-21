@@ -92,10 +92,16 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         tap("badge-collection-scope-workout")
         tap("badge-collection-workout-filter-earned")
 
-        tap("badge-collection-workout-item-pr-running-longestDistance")
+        let runningID = "badge-collection-workout-item-pr-running-longestDistance"
+        XCTAssertTrue(app.scrollToHittableElementIfNeeded(runningID, maxSwipes: 16))
+        let runningTile = item(runningID)
+        XCTAssertTrue(runningTile.isHittable)
+        addScreenshotAttachment(named: "badge-current-records-collection")
+        runningTile.tap()
         let current = item("badge-current-record-value")
         XCTAssertTrue(current.waitForExistence(timeout: 20))
         XCTAssertEqual(current.label, "15.0 km")
+        XCTAssertTrue(app.staticTexts["Record Date"].exists)
         XCTAssertTrue(app.staticTexts["Value at First Unlock"].exists)
         XCTAssertTrue(app.staticTexts["4.46 km"].exists)
         addScreenshotAttachment(named: "badge-current-running-distance")
@@ -110,6 +116,14 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         XCTAssertTrue(app.staticTexts["7.2"].exists)
         XCTAssertTrue(app.staticTexts["Max Level"].exists)
         addScreenshotAttachment(named: "badge-current-stair-record")
+        tapBack()
+
+        tap("badge-collection-workout-item-pr-stairClimbing-longestDistance")
+        XCTAssertTrue(app.staticTexts["Recent Stair Workout"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.staticTexts["128"].exists)
+        XCTAssertTrue(app.staticTexts["42:18"].exists)
+        XCTAssertFalse(current.exists)
+        addScreenshotAttachment(named: "badge-current-stair-context-fallback")
         tapBack()
 
         tap("badge-collection-workout-item-badge-first-pr")

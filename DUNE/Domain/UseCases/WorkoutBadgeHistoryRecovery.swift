@@ -33,6 +33,7 @@ enum WorkoutBadgeHistoryRecovery {
         let receipts: [String: WorkoutBadgeReceipt]
         let currentRecords: [String: WorkoutBadgeCurrentRecord]
         let stats: BadgeEvaluationStats
+        let latestStairWorkouts: [WorkoutActivityType: WorkoutBadgeStairWorkout]
     }
 
     static func sessions(workouts: [WorkoutSummary], local: [Session], excluding tombstones: Set<String>) -> [Session] {
@@ -100,6 +101,7 @@ enum WorkoutBadgeHistoryRecovery {
     ) -> Analysis {
         var candidates: [String: WorkoutBadgeReceipt] = [:]
         var currentRecords: [String: WorkoutBadgeCurrentRecord] = [:]
+        var latestStairWorkouts: [WorkoutActivityType: WorkoutBadgeStairWorkout] = [:]
         func considerBest(_ key: String, value: Double, date: Date, workoutID: String,
                           lowerIsBetter: Bool = false, stairs: WorkoutBadgeStairMetrics? = nil) {
             guard unlocked.contains(key), date <= now, date.timeIntervalSinceReferenceDate.isFinite,
@@ -192,10 +194,10 @@ enum WorkoutBadgeHistoryRecovery {
         let validSessions = sessions.filter { entry in
             let workout = entry.workout
             let measurements = [workout.duration, workout.distance, workout.calories, workout.averagePace,
-                                workout.stepCount, workout.elevationAscended, entry.volume]
+                                workout.stepCount, workout.elevationAscended, entry.volume, workout.flightsClimbed]
             return workout.date <= now && workout.date.timeIntervalSinceReferenceDate.isFinite
                 && (measurements.contains { $0.map { $0.isFinite && $0 > 0 } == true }
-                    || !entry.sets.isEmpty || processedBadgeKeys[workout.id] != nil)
+                    || !entry.sets.isEmpty || entry.stairMetrics?.floors != nil || processedBadgeKeys[workout.id] != nil)
         }.sorted {
             $0.workout.date == $1.workout.date ? $0.workout.id < $1.workout.id : $0.workout.date < $1.workout.date
         }
@@ -210,6 +212,10 @@ enum WorkoutBadgeHistoryRecovery {
             let workout = entry.workout
             let activity = workout.activityType
             let stairs = entry.resolvedStairMetrics
+            if let stairs, stairs.duration != nil || stairs.calories != nil || stairs.steps != nil
+                || stairs.floors != nil || stairs.averageLevel != nil || stairs.maximumLevel != nil {
+                latestStairWorkouts[activity] = .init(date: workout.date, workoutID: workout.id, metrics: stairs)
+            }
             if workout.duration >= minimumStreakDuration && workout.duration.isFinite { streakDates.append(workout.date) }
             // Old signatures preserve the condition even if a HealthKit query now omits its original measurement.
             for key in processedBadgeKeys[workout.id, default: []]
@@ -359,6 +365,7 @@ enum WorkoutBadgeHistoryRecovery {
             distinctPRKindCount: firstKindDates.count, totalVolumeKg: volume,
             bestStreakDays: bestStreak, totalWorkoutCount: days, daysSinceFirstWorkout: elapsedDays,
             bestImprovementPercent: improvement, bestPacePerKm: bestPace)
-        return Analysis(receipts: candidates, currentRecords: currentRecords, stats: stats)
+        return Analysis(receipts: candidates, currentRecords: currentRecords, stats: stats,
+                        latestStairWorkouts: latestStairWorkouts)
     }
 }

@@ -17,7 +17,9 @@ extension ExerciseRecord {
         let meters = (setDistance > 0 ? setDistance : legacyDistance).flatMap {
             $0 > 0 && $0.isFinite && $0 < 500_000 ? $0 : nil
         }
-        guard hasMeaningfulContent || meters != nil, seconds.isFinite else { return nil }
+        let hasStairData = (activity == .stairClimbing || activity == .stairStepper)
+            && (floorsAscended != nil || stairFloorEstimate != nil || stairFloorCorrection != nil)
+        guard hasMeaningfulContent || meters != nil || hasStairData, seconds.isFinite else { return nil }
         let pace = averagePaceSecondsPerKm ?? meters.flatMap { seconds > 0 ? seconds / ($0 / 1_000) : nil }
         let summary = WorkoutSummary(id: healthKitWorkoutID ?? "record-\(id.uuidString)",
             type: exerciseType, activityType: activity, duration: seconds,

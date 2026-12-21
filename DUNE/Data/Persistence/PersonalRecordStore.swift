@@ -15,7 +15,10 @@ final class PersonalRecordStore: @unchecked Sendable {
     // Derived display only; refreshing a collection never consumes a new PR reward.
     private var collectionRecords: [String: WorkoutBadgeCurrentRecord] = [:]
     private var collectionStats: BadgeEvaluationStats?
+    private var historyBadgeStats: BadgeEvaluationStats?
+    private var liveBadgeStats: BadgeEvaluationStats?
     private var collectionExcludedWorkoutIDs: Set<String> = []
+    private var collectionStairWorkouts: [WorkoutActivityType: WorkoutBadgeStairWorkout] = [:]
 
     private static let maxRewardHistoryEntries = 500
     private static let maxProcessedWorkoutEntries = 2_000
@@ -175,7 +178,10 @@ final class PersonalRecordStore: @unchecked Sendable {
             if didChange { NotificationCenter.default.post(name: .workoutBadgeCollectionDidChange, object: nil) }
         }
         var state = loadRewardState()
-        if collectionStats == nil { collectionStats = stats }
+        liveBadgeStats = stats
+        let updatedStats = historyBadgeStats?.mergingKnownEvidence(stats) ?? stats
+        didChange = collectionStats != updatedStats
+        collectionStats = updatedStats
         Self.promoteLegacyReceipts(in: &state)
         let currentUnlocked = Set(state.unlockedBadges)
         let newlyUnlocked = WorkoutBadgeDefinition.evaluateUnlocks(
@@ -213,11 +219,13 @@ final class PersonalRecordStore: @unchecked Sendable {
                 var award = receipt?.award
                 var definition = catalog[key]
                 var currentRecord = collectionRecords[key]
+                var latestStairWorkout: WorkoutBadgeStairWorkout?
                 for activity in WorkoutActivityType.allCases {
                     let prPrefix = "pr-\(activity.rawValue)-"
                     let milestonePrefix = "milestone-\(activity.rawValue)-"
                     if key.hasPrefix(prPrefix), let type = PersonalRecordType(rawValue: String(key.dropFirst(prPrefix.count))) {
                         if award == nil { award = .init(activityType: activity, kind: .personalRecord(type, value: nil)) }
+                        latestStairWorkout = collectionStairWorkouts[activity]
                         if cachedRecords[activity] == nil { cachedRecords[activity] = readRecords(for: activity) }
                         if let record = cachedRecords[activity]?[type], record.value.isFinite, record.value > 0,
                            record.date.timeIntervalSinceReferenceDate.isFinite, !collectionExcludedWorkoutIDs.contains(record.workoutID) {
@@ -232,12 +240,13 @@ final class PersonalRecordStore: @unchecked Sendable {
                         definition = WorkoutBadgeDefinition(id: key, category: .milestone, name: activity.typeName,
                             description: threshold.thresholdLabel, iconName: "medal.fill", isUnlocked: true,
                             unlockedDate: receipt?.earnedAt)
+                        latestStairWorkout = collectionStairWorkouts[activity]
                     }
                 }
                 return WorkoutCollectionBadge(id: key, award: award, definition: definition,
                     earnedAt: receipt?.earnedAt, isUnlocked: unlocked.contains(key),
                     workoutID: receipt?.workoutID, isReconstructed: receipt?.reconstructed == true,
-                    currentRecord: currentRecord, goalProgress: currentGoals[key])
+                    currentRecord: currentRecord, goalProgress: currentGoals[key], latestStairWorkout: latestStairWorkout)
             }
         }
     }
@@ -289,10 +298,15 @@ final class PersonalRecordStore: @unchecked Sendable {
                 saveRewardState(state)
             }
             let records = analysis.currentRecords.filter { state.unlockedBadges.contains($0.key) }
-            let displayChanged = collectionRecords != records || collectionStats != analysis.stats
+            if collectionExcludedWorkoutIDs != tombstones { liveBadgeStats = nil }
+            historyBadgeStats = analysis.stats
+            let updatedStats = liveBadgeStats.map(analysis.stats.mergingKnownEvidence) ?? analysis.stats
+            let displayChanged = collectionRecords != records || collectionStats != updatedStats
+                || collectionStairWorkouts != analysis.latestStairWorkouts
             collectionRecords = records
-            collectionStats = analysis.stats
+            collectionStats = updatedStats
             collectionExcludedWorkoutIDs = tombstones
+            collectionStairWorkouts = analysis.latestStairWorkouts
             return (changed, displayChanged)
         }
         if count > 0 || displayChanged {

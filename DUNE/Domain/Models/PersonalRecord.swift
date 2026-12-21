@@ -221,6 +221,12 @@ struct WorkoutBadgeStairMetrics: Sendable, Hashable {
     var maximumLevel: Int?
 }
 
+struct WorkoutBadgeStairWorkout: Sendable, Hashable {
+    let date: Date
+    let workoutID: String
+    let metrics: WorkoutBadgeStairMetrics
+}
+
 /// Current best available evidence, kept separate from the immutable first-unlock receipt.
 struct WorkoutBadgeCurrentRecord: Sendable, Hashable {
     let value: Double
@@ -249,6 +255,7 @@ struct WorkoutCollectionBadge: Identifiable, Sendable, Hashable {
     var isReconstructed = false
     var currentRecord: WorkoutBadgeCurrentRecord? = nil
     var goalProgress: WorkoutBadgeGoalProgress? = nil
+    var latestStairWorkout: WorkoutBadgeStairWorkout? = nil
 }
 
 /// Result of evaluating a workout against reward rules.
@@ -279,6 +286,20 @@ struct BadgeEvaluationStats: Sendable, Equatable {
         bestStreakDays: 0, totalWorkoutCount: 0, daysSinceFirstWorkout: 0,
         bestImprovementPercent: 0, bestPacePerKm: 0
     )
+
+    /// Two sources may cover overlapping workout dates. Take the best observed cumulative measure,
+    /// never add totals from the two sources.
+    func mergingKnownEvidence(_ other: Self) -> Self {
+        let paces = [bestPacePerKm, other.bestPacePerKm].filter { $0.isFinite && $0 > 0 }
+        return Self(totalPRCount: max(totalPRCount, other.totalPRCount),
+            distinctPRKindCount: max(distinctPRKindCount, other.distinctPRKindCount),
+            totalVolumeKg: max(totalVolumeKg, other.totalVolumeKg),
+            bestStreakDays: max(bestStreakDays, other.bestStreakDays),
+            totalWorkoutCount: max(totalWorkoutCount, other.totalWorkoutCount),
+            daysSinceFirstWorkout: max(daysSinceFirstWorkout, other.daysSinceFirstWorkout),
+            bestImprovementPercent: max(bestImprovementPercent, other.bestImprovementPercent),
+            bestPacePerKm: paces.min() ?? 0)
+    }
 }
 
 struct WorkoutBadgeGoalProgress: Sendable, Hashable {

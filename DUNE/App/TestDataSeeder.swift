@@ -903,7 +903,7 @@ enum TestDataSeeder {
             duration: 1_800, calories: 200, distance: nil, date: firstDate)
         let store = PersonalRecordStore.shared
         _ = store.evaluateReward(for: oldRun, newPRTypes: [.longestDistance])
-        _ = store.evaluateReward(for: oldStairs, newPRTypes: [.longestDuration])
+        _ = store.evaluateReward(for: oldStairs, newPRTypes: [.longestDuration, .longestDistance])
         let running = ExerciseRecord(date: now.addingTimeInterval(-7_200), exerciseType: WorkoutActivityType.running.rawValue,
             duration: 4_500, calories: 850, distance: 15_000)
         context.insert(running)

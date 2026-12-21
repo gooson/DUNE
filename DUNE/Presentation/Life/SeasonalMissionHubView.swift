@@ -593,8 +593,9 @@ private struct WorkoutCollectionBadgeTile: View {
             }
             if !badge.isUnlocked {
                 Text("Locked").font(.caption).foregroundStyle(.secondary)
-            } else if let earnedAt = badge.earnedAt {
-                Text(earnedAt, format: .dateTime.year().month(.abbreviated).day())
+            } else if let date = !WorkoutBadgeDateRestore.shared.isRestoring
+                ? (badge.currentRecord?.date ?? badge.earnedAt) : badge.earnedAt {
+                Text(date, format: .dateTime.year().month(.abbreviated).day())
                     .font(.caption).foregroundStyle(.secondary)
             } else {
                 Text("Date Unknown").font(.caption).foregroundStyle(.secondary)
@@ -697,22 +698,33 @@ private struct WorkoutCollectionBadgeDetailView: View {
                 }
                 .font(.subheadline)
                 detailRow("Record Date", value: current.date.formatted(.dateTime.year().month().day()))
-                if let stairs = current.stairs { stairDetails(stairs) }
+                if let stairs = current.stairs {
+                    stairDetails(stairs)
+                } else if let latest = badge.latestStairWorkout {
+                    recentStairWorkout(latest)
+                }
             } else if let goal = badge.goalProgress, let text = goal.recordedValueText {
                 detailRow(badge.isUnlocked && !goal.isQualifying ? "Recorded Value" : "Goal Progress", value: text)
                     .accessibilityIdentifier("badge-goal-progress-value")
             } else if badge.isUnlocked && !badge.isCumulativeGoal && badge.collectionActivityName != nil {
                 Text("Workout record unavailable").font(.footnote).foregroundStyle(.secondary)
+                if let latest = badge.latestStairWorkout { recentStairWorkout(latest) }
             }
             if let firstValue = badge.firstAwardValueText, firstValue != badge.currentValueText {
-                detailRow("Value at First Unlock", value: firstValue)
+                detailRow(badge.isReconstructed ? "Earliest Recorded Value" : "Value at First Unlock", value: firstValue)
                     .accessibilityIdentifier("badge-first-award-value")
             }
         }
     }
 
     @ViewBuilder
-    private func stairDetails(_ metrics: WorkoutBadgeStairMetrics) -> some View {
+    private func recentStairWorkout(_ workout: WorkoutBadgeStairWorkout) -> some View {
+        detailRow("Recent Stair Workout", value: workout.date.formatted(.dateTime.year().month().day()))
+        stairDetails(workout.metrics, omitPrimary: false)
+    }
+
+    @ViewBuilder
+    private func stairDetails(_ metrics: WorkoutBadgeStairMetrics, omitPrimary: Bool = true) -> some View {
         if let floors = metrics.floors {
             switch floors {
             case .console(let value):
@@ -730,13 +742,14 @@ private struct WorkoutCollectionBadgeDetailView: View {
             detailRow("Avg Level", value: level.formatted(.number.precision(.fractionLength(0...1))))
         }
         if let level = metrics.maximumLevel, level > 0 { detailRow("Max Level", value: level.formatted()) }
-        if let seconds = metrics.duration, badge.primaryRecordType != .longestDuration, badge.milestoneMetric != .durationSeconds {
+        if let seconds = metrics.duration,
+           !omitPrimary || (badge.primaryRecordType != .longestDuration && badge.milestoneMetric != .durationSeconds) {
             detailRow("Duration", value: badgeDurationText(seconds))
         }
-        if let calories = metrics.calories, badge.primaryRecordType != .highestCalories {
+        if let calories = metrics.calories, !omitPrimary || badge.primaryRecordType != .highestCalories {
             detailRow("Calories", value: calories.formatted(.number.precision(.fractionLength(0))) + " kcal")
         }
-        if let steps = metrics.steps, badge.milestoneMetric != .stepCount {
+        if let steps = metrics.steps, !omitPrimary || badge.milestoneMetric != .stepCount {
             detailRow("Steps", value: steps.formatted(.number.precision(.fractionLength(0))))
         }
     }
