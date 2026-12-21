@@ -75,7 +75,7 @@ final class HeroShareUITests: SeededUITestBaseCase {
         var configuration = launchConfiguration
         configuration.shouldSeedMockData = true
         configuration.scenario = .defaultSeeded
-        configuration.additionalArguments.append("--ui-today-insight-fixture")
+        configuration.additionalArguments += ["--ui-today-insight-fixture", "--ui-dashboard-hour", "20", "--ui-dashboard-minute", "37"]
         launchApp(with: configuration)
     }
 
@@ -149,7 +149,25 @@ final class HeroShareUITests: SeededUITestBaseCase {
     func testActivityReadinessPoster() { navigateToActivity(); assertPoster("readiness", root: "activity") }
     func testWellnessPoster() { navigateToWellness(); assertPoster("wellness", root: "wellness") }
     func testLifeHabitsPoster() { navigateToLife(); assertPoster("habits", root: "life") }
-    func testTodayInsightPoster() { launchTimelineFixture(); navigateToDashboard(); assertPoster("insight", root: "today-insight") }
+    func testTodayInsightPoster() {
+        launchTimelineFixture()
+        navigateToDashboard()
+        openPreview("insight", root: "today-insight")
+        waitForImageValue("8,426")
+        for (id, marker) in [("hero-share-names", "Show activity names"),
+                             ("hero-share-times", "Show event times"),
+                             ("hero-share-sources", "Show sources")] {
+            let option = app.switches[id].firstMatch
+            XCTAssertTrue(option.waitForExistence(timeout: 5), id)
+            XCTAssertEqual(option.value as? String, "0")
+            XCTAssertTrue(app.scrollToHittableElementIfNeeded(id, maxSwipes: 6))
+            option.auditTap()
+            XCTAssertEqual(option.value as? String, "1")
+            waitForImageValue(marker)
+        }
+        capture("hero-share-insight-details-on")
+        closePreview()
+    }
     func testTodayRecoveryPoster() { launchTimelineFixture(); navigateToDashboard(); assertPoster("recovery", root: "today-recovery") }
     func testTonightSleepPoster() { launchSleepAndBodyFixture(); navigateToWellness(); assertPoster("tonightSleep", root: "wellness-tonight-sleep") }
     func testBodyAgePoster() { launchSleepAndBodyFixture(); navigateToWellness(); assertPoster("bodyAge", root: "wellness-body-age") }
