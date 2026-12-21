@@ -7,6 +7,8 @@ category: plan
 status: in-progress
 ---
 
+2026-12-21 [운동 후 Apple 평점 요청 창 실제 화면](actual/workout-rating-2026-12-21/index.html)을 등록했다. 전용 iPhone 17의 세 번째 저장 운동 뒤 한국어 StoreKit 창과 다섯 별점이 실제로 표시됐다. 캡처 실행은 영어 `Not Now` 탐지 실패로 종료됐다. iPad 및 Duo의 실제 평점 요청 창은 아직 촬영하지 않았다.
+
 2026-12-21 [신체 변화 균형 그리드와 인바디 판정 보완 실제 화면](actual/inbody-balanced-grid-2026-12-21/index.html)을 등록했다. iPhone 18 Pro Max iOS 27.3 합성 데이터에서 입력 버튼 양쪽의 실제 이동, 같은 결과 재가져오기 및 통합 상세의 보완된 판정을 확인했다. 최종 소스의 신체 그리드와 저장 상태 9장, 선행 성공 실행의 이력과 저장 안내 2장은 개별 리비전 및 XCTest 출처를 함께 기록했다. iPad·Duo, 다크·한국어는 이번 실행에서 다시 촬영하지 않았다.
 
 2026-10-28 후속 최종 카드 비교 수정 후 [새 Today iPhone4장과 검증 출처](../full-redesign-map/review/wellness-followup-ship-2026-10-28/index.html)를 통합 포털에 추가했다. 과거 기록만 바뀌는 Observation 단위 회귀와 관련 UI2개 고유 selector가 각각 통과했다. Wellness body는 최초 테스트 스크롤 방향 실패를 보존하고 해당1개만 보정 후 재실행했다. 기존 iPad/큰 글씨 PNG를 최종 equality delta의 새 실행으로 표시하지 않으며 Duo/full UI는 미검증이다.

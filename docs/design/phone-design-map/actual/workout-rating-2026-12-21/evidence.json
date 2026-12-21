@@ -1,0 +1,19 @@
+{
+  "device": "iPhone 17 (owned simulator)",
+  "runtime": "iOS 27",
+  "sourceRevision": "43b77fcd8a80494f8d49176644784dd1765fdb64",
+  "screen": "W10 이후 Exercise 목록",
+  "locale": "system ko / app en",
+  "capture": "iphone-native-review-ko.png",
+  "sha256": "d769a00826dab4c815a82a013a78fc0ce10eb1915bbf134b7728dbadf61cda47",
+  "selector": "DUNEUITests/ActivityExerciseRegressionTests/testNativeWorkoutReviewAppearsOnlyAfterThirdCompletedWorkout",
+  "xcresult": "Test-DUNEUITests-2026.12.21_19-58-44-+0900.xcresult",
+  "captureStatus": "native dialog observed; test failed because the English Not Now selector did not match the Korean system control",
+  "observed": {
+    "sessions": 3,
+    "requestedVersion": "1.2.0",
+    "stars": 5,
+    "dismissLabel": "지금 안 함"
+  },
+  "otherDevices": "iPad and Duo folded/unfolded not captured"
+}

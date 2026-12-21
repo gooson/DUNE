@@ -12,4 +12,4 @@
 
 [App Store Connect의 iOS 초안](https://appstoreconnect.apple.com/apps/6759668686/distribution/ios/version/inflight)을 `PREPARE_FOR_SUBMISSION`으로 생성했다. `en-US`의 다섯 필드를 API로 저장하고 재조회하여 정확히 일치하는 것을 확인했다. 다른 다섯 로케일의 메타데이터와 배포 중인 1.2.0의 앱 정보·버전 메타데이터도 대조했다. 모두 기존 값과 일치했다.
 
-평점 요청은 별도의 시안 승인 후 구현 대상으로 검토 중이다. 1.3.0의 바이너리 연결 및 심사 제출은 이후 진행한다.
+운동 이후 Apple 시스템 평점 요청을 별도 기능으로 구현했다. 시스템 평가 요청은 별도 새로운 기능 마케팅 공지 대상에서 제외한다. 실제 iPhone 표시를 [디자인맵](../../design/phone-design-map/actual/workout-rating-2026-12-21/index.html)에 등록했다. 1.3.0의 바이너리 연결 및 심사 제출은 이후 진행한다.

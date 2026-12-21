@@ -1,7 +1,7 @@
 ---
 topic: workout-app-store-review
 date: 2026-12-21
-status: approved
+status: implemented
 confidence: medium
 related_solutions:
   - docs/solutions/general/2026-11-07-workout-completion-w10.md
