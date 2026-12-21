@@ -6,6 +6,24 @@ import Testing
 struct ActivityWellnessShareSnapshotTests {
     private let day = Date(timeIntervalSince1970: 1_766_016_000)
 
+    @Test("Wellness keeps only measured component scores")
+    func wellnessComponentScores() {
+        let share = HeroShareSnapshot.wellness(.init(score: 40, conditionScore: 0, postureScore: 90))
+        #expect(share.componentScores == [
+            .init(component: .condition, score: 0),
+            .init(component: .posture, score: 90),
+        ])
+    }
+
+    @Test("Calibrating readiness omits component scores")
+    func calibratingReadiness() {
+        let components = TrainingReadiness.Components(hrvScore: 25, rhrScore: 18,
+                                                      sleepScore: 20, fatigueScore: 11, trendBonus: 0)
+        let score = TrainingReadiness(score: 74, components: components, isCalibrating: true)
+        let share = HeroShareSnapshot.readiness(score, sleepAvailable: true, recoveryAvailable: true)
+        #expect(share.componentScores.isEmpty)
+    }
+
     @Test("Observed zero workout load is shareable")
     func observedZeroLoad() {
         let source = DailyWorkoutLoadService.Snapshot(
@@ -93,6 +111,7 @@ struct ActivityWellnessShareSnapshotTests {
         #expect(result.estimate != nil)
         #expect(share?.metric == .bodyAge)
         #expect(share?.value == result.estimate)
+        #expect(share?.bodyAgeCoverageCount == 14)
         #expect(share?.isPartial == true)
         #expect(share?.footerNote == String(localized: "Beta"))
         #expect(share?.evidence == .facts([

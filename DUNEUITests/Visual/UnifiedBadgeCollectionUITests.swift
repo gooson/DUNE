@@ -55,7 +55,10 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
     }
 
     private func closeSharePreview() {
-        tap("share-image-close", maxSwipes: 6)
+        let close = app.buttons["share-image-close"].firstMatch
+        XCTAssertTrue(close.waitForExistence(timeout: 5) && close.isHittable,
+                      "Share close action remains visible while scrolling options")
+        close.tap()
         XCTAssertTrue(item("share-image-sheet").waitForNonExistence(timeout: 5))
     }
 
@@ -195,7 +198,9 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         let date = app.switches["share-image-date"].firstMatch
         XCTAssertTrue(date.waitForExistence(timeout: 5))
         let previousDateValue = date.value as? String
-        tap("share-image-date", maxSwipes: 6)
+        let scroll = app.scrollViews["share-image-sheet"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible("share-image-date", in: scroll))
+        date.tap()
         XCTAssertNotEqual(date.value as? String, previousDateValue)
         assertSharePreview(named: "badge-collection-share-story-date-preview")
 
@@ -204,6 +209,22 @@ final class UnifiedBadgeCollectionUITests: ActivityExerciseSeededUITestBaseCase 
         XCTAssertTrue(app.scrollToHittableElementIfNeeded("share-image-format", maxSwipes: 6, direction: .down))
         feed.tap()
         assertSharePreview(named: "badge-collection-share-feed-date-preview")
+        closeSharePreview()
+    }
+
+    func testCollectionShareQRCodeChoice() {
+        navigateToLife()
+        openCollection(from: "life-seasonal-missions")
+        tap("badge-collection-share")
+        assertSharePreview(named: "badge-collection-qr-off")
+        let qr = app.switches["share-image-qr"].firstMatch
+        XCTAssertTrue(qr.waitForExistence(timeout: 5))
+        XCTAssertEqual(qr.value as? String, "0")
+        let scroll = app.scrollViews["share-image-sheet"].firstMatch
+        XCTAssertTrue(app.revealFullyVisible("share-image-qr", in: scroll))
+        qr.tap()
+        XCTAssertEqual(qr.value as? String, "1")
+        assertSharePreview(named: "badge-collection-qr-on")
         closeSharePreview()
     }
 

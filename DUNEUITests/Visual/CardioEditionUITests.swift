@@ -112,10 +112,18 @@ final class CardioEditionUITests: ActivityExerciseSeededUITestBaseCase {
         tapWhenVisible("edition-preview")
         let image = item("edition-image")
         XCTAssertTrue(image.waitForExistence(timeout: 15))
+        let qr = app.switches["edition-qr"].firstMatch
+        XCTAssertTrue(qr.waitForExistence(timeout: 5))
+        XCTAssertEqual(qr.value as? String, "0")
         assertFitsViewport("edition-image")
         XCTAssertTrue(item("edition-save").exists)
         XCTAssertTrue(item("edition-share").exists)
         captureEdition("\(route)P")
+
+        tapWhenVisible("edition-qr")
+        XCTAssertEqual(qr.value as? String, "1")
+        XCTAssertTrue(image.waitForExistence(timeout: 15))
+        captureEdition("\(route)P-qr")
 
         goBackToSettings()
         XCTAssertEqual(location.value as? String, "0")

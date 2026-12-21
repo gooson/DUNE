@@ -28,7 +28,7 @@ struct SharePosterImage: View {
             Image(uiImage: image)
                 .resizable()
                 .scaledToFit()
-                .frame(maxHeight: 340)
+                .frame(maxHeight: 430)
                 .clipShape(RoundedRectangle(cornerRadius: DS.Radius.sm))
         }
         .buttonStyle(.plain)
@@ -130,6 +130,9 @@ struct HeroSharePreview: View {
         let appearance: Appearance
         let showsDate: Bool
         let showsEventTimes: Bool
+        let showsNames: Bool
+        let showsSources: Bool
+        let showsQR: Bool
         let locale: Locale
         let retry: Int
     }
@@ -150,6 +153,9 @@ struct HeroSharePreview: View {
     @State private var format: HeroShareFormat = .feed
     @State private var showsDate = false
     @State private var showsEventTimes = false
+    @State private var showsNames = false
+    @State private var showsSources = false
+    @State private var showsQR = false
     @State private var retry = 0
     @State private var result: Result?
     @State private var linkCopied = false
@@ -162,6 +168,7 @@ struct HeroSharePreview: View {
 
     private var request: Request {
         Request(format: format, theme: theme, appearance: appearance, showsDate: showsDate, showsEventTimes: showsEventTimes,
+                showsNames: showsNames, showsSources: showsSources, showsQR: showsQR,
                 locale: locale, retry: retry)
     }
 
@@ -199,7 +206,9 @@ struct HeroSharePreview: View {
                 }
                 let image = HeroShareRenderer.render(snapshot, format: request.format, theme: request.theme,
                                                      scheme: request.appearance.scheme, showsDate: request.showsDate,
-                                                     locale: request.locale, showsEventTimes: request.showsEventTimes)
+                                                     locale: request.locale, showsEventTimes: request.showsEventTimes,
+                                                     showsNames: request.showsNames, showsSources: request.showsSources,
+                                                     showsQR: request.showsQR)
                 guard !Task.isCancelled else { return }
                 result = Result(request: request, image: image)
             }
@@ -244,15 +253,32 @@ struct HeroSharePreview: View {
         if let status = snapshot.status { details.append(status) }
         if snapshot.isPartial { details.append(String(localized: "Partial records")) }
         if let note = snapshot.footerNote { details.append(note) }
+        if request.showsNames, let name = snapshot.privateName { details.append(name) }
+        if request.showsSources, let source = snapshot.source { details.append(source) }
         switch snapshot.evidence {
         case .facts(let facts):
             details += facts.prefix(4).map { "\($0.title), \($0.value)" }
+            if snapshot.metric == .insight {
+                details += snapshot.insightFacts.prefix(3).map { "\($0.title), \($0.value)" }
+                let rowLimit = request.format == .story ? 6 : (request.showsSources ? 4 : 5)
+                details += snapshot.insightWorkouts.prefix(rowLimit).map { event in
+                    var parts = [request.showsNames ? (event.privateName ?? event.title) : event.title]
+                    if let seconds = event.durationSeconds { parts.append((seconds / 60).hoursMinutesFormatted) }
+                    if request.showsSources, let source = event.source { parts.append(source) }
+                    if request.showsEventTimes, let start = event.time {
+                        parts.append(start.formatted(.dateTime.hour().minute().locale(request.locale)))
+                    }
+                    return parts.joined(separator: ", ")
+                }
+            }
         case .components(let components):
             details += components.map { String(localized: $0.title) }
         case .timeline(let events):
             for event in events.prefix(6) {
-                var eventDetails = [event.title]
+                var eventDetails = [request.showsNames ? (event.privateName ?? event.title) : event.title]
                 if let status = event.status { eventDetails.append(status) }
+                if let seconds = event.durationSeconds { eventDetails.append((seconds / 60).hoursMinutesFormatted) }
+                if request.showsSources, let source = event.source { eventDetails.append(source) }
                 if request.showsEventTimes, let time = event.time {
                     eventDetails.append(time.formatted(.dateTime.hour().minute().locale(request.locale)))
                 }
@@ -270,6 +296,12 @@ struct HeroSharePreview: View {
             break
         }
         if request.showsEventTimes { details.append(String(localized: "Show event times")) }
+        if request.showsEventTimes, let referenceTime = snapshot.referenceTime {
+            details.append(referenceTime.formatted(.dateTime.hour().minute().locale(request.locale)))
+        }
+        if request.showsNames { details.append(String(localized: "Show activity names")) }
+        if request.showsSources { details.append(String(localized: "Show sources")) }
+        if request.showsQR { details.append(String(localized: "Show app QR code")) }
         if request.showsDate {
             details.append(snapshot.date.formatted(.dateTime.year().month(.abbreviated).day().locale(request.locale)))
         }
@@ -308,6 +340,16 @@ struct HeroSharePreview: View {
                 Toggle("Show event times", isOn: $showsEventTimes)
                     .accessibilityIdentifier("hero-share-times")
             }
+            if snapshot.hasPrivateNames {
+                Toggle("Show activity names", isOn: $showsNames)
+                    .accessibilityIdentifier("hero-share-names")
+            }
+            if snapshot.hasSources {
+                Toggle("Show sources", isOn: $showsSources)
+                    .accessibilityIdentifier("hero-share-sources")
+            }
+            Toggle("Show app QR code", isOn: $showsQR)
+                .accessibilityIdentifier("hero-share-qr")
         }
     }
 
@@ -351,10 +393,12 @@ enum HeroShareRenderer {
     static let storeURL = "https://apps.apple.com/kr/app/dune/id6759668686"
 
     static func render(_ snapshot: HeroShareSnapshot, format: HeroShareFormat, theme: AppTheme,
-                       scheme: ColorScheme, showsDate: Bool, locale: Locale, showsEventTimes: Bool = false) -> UIImage? {
+                       scheme: ColorScheme, showsDate: Bool, locale: Locale, showsEventTimes: Bool = false,
+                       showsNames: Bool = false, showsSources: Bool = false, showsQR: Bool = false) -> UIImage? {
         let size = format.size
         let content = HeroSharePoster(snapshot: snapshot, format: format, theme: theme, scheme: scheme,
-                                      showsDate: showsDate, qrCode: UIImage(named: "HeroShareStoreQR"), showsEventTimes: showsEventTimes)
+                                      showsDate: showsDate, qrCode: showsQR ? UIImage(named: "HeroShareStoreQR") : nil,
+                                      showsEventTimes: showsEventTimes, showsNames: showsNames, showsSources: showsSources)
             .frame(width: size.width, height: size.height)
             .environment(\.locale, locale)
             .environment(\.colorScheme, scheme)

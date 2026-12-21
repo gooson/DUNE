@@ -10,6 +10,14 @@ struct BadgeCollectionShareTests {
                                earnedAt: Date(timeIntervalSince1970: 1_700_000_000), isUnlocked: true, workoutID: "private-health-id")
     }
 
+    @Test("app QR is opt-in")
+    func qrChoice() {
+        let collection = BadgeCollectionShare(title: "Badges", items: [.workout(badge)])
+        let hidden = collection.render(format: .feed, theme: .desertWarm, scheme: .light, showsDate: false)
+        let shown = collection.render(format: .feed, theme: .desertWarm, scheme: .light, showsDate: false, showsQR: true)
+        #expect(hidden?.pngData() != shown?.pngData())
+    }
+
     @Test("feed and story exports have exact pixels")
     func dimensions() {
         let collection = BadgeCollectionShare(title: "Badges", items: [.workout(badge)])

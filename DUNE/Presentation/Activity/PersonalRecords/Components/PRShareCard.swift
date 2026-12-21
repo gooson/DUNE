@@ -9,6 +9,9 @@ struct PRShareData: Sendable {
     let unitLabel: String?
     let formattedDelta: String?
     let date: Date
+    var previous: String? = nil
+    var previousFraction: Double? = nil
+    var currentFraction: Double? = nil
 }
 
 /// Shareable personal record card rendered as a SwiftUI View.
@@ -18,6 +21,7 @@ struct PRShareCard: View {
     let accentColor: Color
     var showsDate = true
     var socialStyle: SocialShareCardStyle? = nil
+    var minimumHeight: CGFloat = 0
 
     private var primaryInk: Color { socialStyle?.ink ?? .white }
     private var secondaryInk: Color { socialStyle?.ink.opacity(0.70) ?? .white.opacity(0.6) }
@@ -34,7 +38,8 @@ struct PRShareCard: View {
             header
                 .padding(.horizontal, 24)
                 .padding(.top, 28)
-                .padding(.bottom, 20)
+                .padding(.bottom, socialStyle == nil ? 20 : 42)
+                .background { socialHeroArt }
 
             // Divider
             Rectangle()
@@ -45,6 +50,17 @@ struct PRShareCard: View {
             valueSection
                 .padding(.horizontal, 24)
                 .padding(.vertical, 24)
+
+            if socialStyle != nil, let previous = data.previous,
+               let previousFraction = data.previousFraction, let currentFraction = data.currentFraction {
+                VStack(spacing: 18) {
+                    comparisonRow("Previous", value: previous, fraction: previousFraction, color: secondaryInk)
+                    comparisonRow("Current", value: data.formattedValue, fraction: currentFraction, color: highlight)
+                }
+                .padding(.horizontal, 24)
+                .padding(.bottom, 24)
+            }
+            if socialStyle != nil { Spacer(minLength: 0) }
 
             // Divider
             Rectangle()
@@ -57,19 +73,39 @@ struct PRShareCard: View {
                 .padding(.vertical, 16)
         }
         .frame(width: 360)
+        .frame(minHeight: minimumHeight)
         .background {
             if let socialStyle { socialStyle.background } else { ShareCardPalette.backgroundGradient }
         }
-        .clipShape(RoundedRectangle(cornerRadius: 20))
+        .clipShape(RoundedRectangle(cornerRadius: socialStyle == nil ? 20 : 0))
         .overlay(
             RoundedRectangle(cornerRadius: 20)
-                .stroke(socialStyle?.ink.opacity(0.16) ?? .white.opacity(0.1), lineWidth: 1)
+                .stroke(socialStyle == nil ? .white.opacity(0.1) : .clear, lineWidth: 1)
         )
+    }
+
+    @ViewBuilder
+    private var socialHeroArt: some View {
+        if let socialStyle,
+           let poster = ArtistThemeEdition.forTheme(socialStyle.theme)?.artwork(for: .train, scheme: socialStyle.scheme).poster {
+            Image(uiImage: poster)
+                .resizable()
+                .scaledToFill()
+                .frame(width: 360, height: 145)
+                .clipped()
+                .overlay {
+                    LinearGradient(colors: [socialStyle.backgroundColor.opacity(0.92),
+                                            socialStyle.backgroundColor.opacity(0.50)],
+                                   startPoint: .leading, endPoint: .trailing)
+                }
+        }
     }
 
     // MARK: - Header
 
     private var header: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            if let socialStyle { socialStyle.brand }
         HStack(spacing: 12) {
             Image(systemName: "trophy.fill")
                 .font(.title2)
@@ -97,6 +133,7 @@ struct PRShareCard: View {
                     .foregroundStyle(socialStyle?.ink ?? highlight)
             }
         }
+        }
     }
 
     // MARK: - Value
@@ -123,6 +160,27 @@ struct PRShareCard: View {
                     .padding(.vertical, 4)
                     .background((socialStyle?.accent ?? DS.Color.positive).opacity(0.2), in: Capsule())
             }
+        }
+    }
+
+    private func comparisonRow(_ title: LocalizedStringKey, value: String,
+                               fraction: Double, color: Color) -> some View {
+        VStack(alignment: .leading, spacing: 7) {
+            HStack {
+                Text(title).foregroundStyle(secondaryInk)
+                Spacer()
+                Text(verbatim: [value, data.unitLabel].compactMap { $0 }.joined(separator: " "))
+                    .foregroundStyle(primaryInk)
+            }
+            .font(.system(size: 13, weight: .semibold))
+            GeometryReader { geometry in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(secondaryInk.opacity(0.2))
+                    Capsule().fill(color)
+                        .frame(width: geometry.size.width * min(max(fraction, 0), 1))
+                }
+            }
+            .frame(height: 10)
         }
     }
 
