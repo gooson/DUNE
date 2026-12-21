@@ -7,10 +7,12 @@ struct SeasonalMissionDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var showingAward = false
     private let displayEnd: Date
+    private let returnsToCollection: Bool
 
-    init(model: SeasonalMissionModel, occurrence: SeasonalMissionOccurrence) {
+    init(model: SeasonalMissionModel, occurrence: SeasonalMissionOccurrence, returnsToCollection: Bool = true) {
         self.model = model
         self.occurrence = occurrence
+        self.returnsToCollection = returnsToCollection
         displayEnd = occurrence.end.addingTimeInterval(-1)
     }
 
@@ -58,7 +60,7 @@ struct SeasonalMissionDetailView: View {
                     .buttonStyle(.borderedProminent)
                     .tint(theme.accentColor)
                     .accessibilityIdentifier("seasonal-reveal-badge")
-                    Button("Back to Collection") { dismiss() }
+                    Button(returnsToCollection ? String(localized: "Back to Collection") : String(localized: "Done")) { dismiss() }
                         .frame(minHeight: 44)
                         .accessibilityIdentifier("seasonal-return-to-collection")
                 }

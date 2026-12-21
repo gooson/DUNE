@@ -6861,6 +6861,23 @@
         }
       }
     },
+    "Activity Medals" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "種目別メダル"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "종목별 메달"
+          }
+        }
+      }
+    },
     "Activity records could not be loaded." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -11550,6 +11567,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "획득 기록"
+          }
+        }
+      }
+    },
+    "Award Value" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "獲得時の記録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "획득 당시 기록"
           }
         }
       }
@@ -23322,6 +23356,40 @@
         }
       }
     },
+    "Cumulative Goal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "累積目標"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "누적 목표"
+          }
+        }
+      }
+    },
+    "Cumulative Goals" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "累積目標"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "누적 목표"
+          }
+        }
+      }
+    },
     "Cumulative Stress" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -24571,6 +24639,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "습관 시작 이후 날짜를 선택해 주세요"
+          }
+        }
+      }
+    },
+    "Date Unknown" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "獲得日不明"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "획득일 미확인"
           }
         }
       }
@@ -27294,6 +27379,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 운동에서 달성"
+          }
+        }
+      }
+    },
+    "Earned On" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "獲得日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "획득일"
           }
         }
       }
@@ -45204,6 +45306,23 @@
         }
       }
     },
+    "Locked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ロック中"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "잠김"
+          }
+        }
+      }
+    },
     "Lockout" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -47257,6 +47376,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "약한 피로, 중강도 훈련 권장"
+          }
+        }
+      }
+    },
+    "Milestone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "マイルストーン"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "마일스톤"
           }
         }
       }
@@ -50605,6 +50741,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "부위를 확인할 수 있는 근력 세트가 아직 없습니다."
+          }
+        }
+      }
+    },
+    "No badges earned yet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まだ獲得したバッジはありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아직 획득한 배지가 없어요"
           }
         }
       }
@@ -62564,6 +62717,23 @@
         }
       }
     },
+    "Recently Earned" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近の獲得"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 획득"
+          }
+        }
+      }
+    },
     "Recently updated" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -63028,6 +63198,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기록 시각 미상"
+          }
+        }
+      }
+    },
+    "Record Type" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録の種類"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록 종류"
           }
         }
       }
@@ -69699,6 +69886,23 @@
         }
       }
     },
+    "Seasonal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記念日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기념일"
+          }
+        }
+      }
+    },
     "Seated Cable Row" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -75968,6 +76172,23 @@
         }
       }
     },
+    "Source" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "獲得元"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "출처"
+          }
+        }
+      }
+    },
     "Source App" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -80990,6 +81211,40 @@
     },
     "The notification target has been deleted or is not synced." : {
       "extractionState" : "manual"
+    },
+    "The original award date was not saved for these badges." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "獲得日が記録されていないワークアウトバッジです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "획득 날짜가 남아 있지 않은 운동 배지예요."
+          }
+        }
+      }
+    },
+    "The original award date was not saved for this badge." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このバッジの獲得日は記録されていません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기존 배지에 획득 날짜가 남아 있지 않아요."
+          }
+        }
+      }
     },
     "The original photo or PDF and member details are not stored." : {
       "extractionState" : "manual",
@@ -88063,6 +88318,23 @@
         }
       }
     },
+    "View All Badges" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バッジをすべて表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "배지 컬렉션 전체 보기"
+          }
+        }
+      }
+    },
     "View All Sessions" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -92377,6 +92649,23 @@
         }
       }
     },
+    "Workout %lld · Seasonal %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウト %lld個 · 記念日 %lld個"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 %lld개 · 기념일 %lld개"
+          }
+        }
+      }
+    },
     "Workout 5x" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -92458,6 +92747,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "운동과 수면 비교"
+          }
+        }
+      }
+    },
+    "Workout Badge" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトバッジ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운동 배지"
           }
         }
       }

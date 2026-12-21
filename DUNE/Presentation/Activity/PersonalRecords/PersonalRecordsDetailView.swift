@@ -97,6 +97,8 @@ struct PersonalRecordsDetailView: View {
                             nextTier: viewModel.nextLevelTier,
                             levelProgress: viewModel.levelProgress
                         )
+                    } else {
+                        WorkoutBadgeCollectionLink()
                     }
 
                     // All-time records grid
@@ -675,6 +677,7 @@ struct PersonalRecordsDetailView: View {
                 .font(.subheadline)
                 .foregroundStyle(.tertiary)
                 .multilineTextAlignment(.center)
+            WorkoutBadgeCollectionLink()
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, DS.Spacing.xl)

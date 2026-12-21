@@ -405,11 +405,7 @@ private struct HabitListQueryView: View {
 
             habitsSection()
             autoAchievementsSection()
-            NavigationLink(value: SeasonalMissionRoute()) {
-                SeasonalMissionEntryCard(model: .shared)
-            }
-            .buttonStyle(CardNavigationButtonStyle())
-            .accessibilityIdentifier("life-seasonal-missions")
+            SeasonalMissionEntryCard(model: .shared, entryIdentifier: "life-seasonal-missions")
             if habits.contains(where: { !$0.isAutoLinked }) {
                 analyticsSection
             }

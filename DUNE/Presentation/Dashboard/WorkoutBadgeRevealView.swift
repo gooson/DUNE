@@ -287,83 +287,11 @@ private struct BadgeRevealMedal: View {
 
     private var medal: some View {
         ZStack {
-            Circle().fill(BadgeRevealPalette.bronze).offset(y: diameter * 0.012)
-            Circle().fill(BadgeRevealPalette.goldRamp)
-            Circle()
-                .strokeBorder(BadgeRevealPalette.gold.opacity(0.9), lineWidth: 1)
-            Circle()
-                .fill(BadgeRevealPalette.bronze.opacity(0.30))
-                .frame(width: diameter * 0.94)
-            engravings
-            Circle()
-                .fill(.radialGradient(
-                    colors: [BadgeRevealPalette.enamel, BadgeRevealPalette.ground],
-                    center: .topLeading, startRadius: 0, endRadius: diameter * 0.86
-                ))
-                .overlay {
-                    Circle().strokeBorder(BadgeRevealPalette.gold.opacity(0.73), lineWidth: 1.5)
-                }
-                .frame(width: diameter * 0.83)
-            dial
-            Image(systemName: award.symbol)
-                .font(.system(size: diameter * 0.39, weight: .semibold))
-                .foregroundStyle(BadgeRevealPalette.goldRamp)
-                .shadow(color: .black.opacity(0.52), radius: 4, y: 5)
-                .offset(y: -diameter * 0.04)
-            if award.isPersonalRecord {
-                Text("Personal Best")
-                    .textCase(.uppercase)
-                    .font(.system(size: diameter * 0.032, weight: .bold))
-                    .tracking(diameter * 0.008)
-                    .foregroundStyle(BadgeRevealPalette.gold)
-                    .offset(y: diameter * 0.27)
-            }
+            WorkoutBadgeMedalArtwork(symbol: award.symbol, isPersonalRecord: award.isPersonalRecord, diameter: diameter)
             if !reduceMotion { sheen }
         }
         .frame(width: diameter, height: diameter)
         .shadow(color: .black.opacity(0.45), radius: 14, y: 12)
-    }
-
-    private var engravings: some View {
-        Canvas { context, size in
-            var marks = Path()
-            let center = size.width / 2
-            for index in 0..<104 {
-                let angle = Double(index) * .pi / 52
-                let inner = center * 0.885
-                let outer = center * 0.942
-                marks.move(to: CGPoint(x: center + cos(angle) * inner, y: center + sin(angle) * inner))
-                marks.addLine(to: CGPoint(x: center + cos(angle) * outer, y: center + sin(angle) * outer))
-            }
-            context.stroke(marks, with: .color(BadgeRevealPalette.bronze.opacity(0.57)), lineWidth: 0.8)
-        }
-        .frame(width: diameter, height: diameter)
-    }
-
-    private var dial: some View {
-        Canvas { context, size in
-            let center = size.width / 2
-            var marks = Path()
-            for index in 0..<40 {
-                let angle = Double(index) * .pi / 20
-                let outer = center * 0.92
-                let inner = center * (index.isMultiple(of: 5) ? 0.83 : 0.88)
-                marks.move(to: CGPoint(x: center + cos(angle) * inner, y: center + sin(angle) * inner))
-                marks.addLine(to: CGPoint(x: center + cos(angle) * outer, y: center + sin(angle) * outer))
-            }
-            context.stroke(marks, with: .color(BadgeRevealPalette.gold.opacity(0.48)), lineWidth: 1.25)
-
-            var contours = Path()
-            for index in 0..<13 {
-                let y = size.height * CGFloat(index) / 12
-                contours.move(to: CGPoint(x: 0, y: y))
-                contours.addQuadCurve(to: CGPoint(x: size.width, y: y),
-                                      control: CGPoint(x: center, y: y + size.height * 0.12))
-            }
-            context.stroke(contours, with: .color(.white.opacity(0.075)), lineWidth: 1)
-        }
-        .frame(width: diameter * 0.80, height: diameter * 0.80)
-        .clipShape(Circle())
     }
 
     private var sheen: some View {
@@ -410,6 +338,93 @@ private struct BadgeRevealMedal: View {
             return
         }
     }
+}
+
+/// The original medal face shared by the reveal and the collectible badge gallery.
+struct WorkoutBadgeMedalArtwork: View {
+    let symbol: String
+    let isPersonalRecord: Bool
+    let diameter: CGFloat
+
+    var body: some View {
+        ZStack {
+            Circle().fill(BadgeRevealPalette.bronze).offset(y: diameter * 0.012)
+            Circle().fill(BadgeRevealPalette.goldRamp)
+            Circle()
+                .strokeBorder(BadgeRevealPalette.gold.opacity(0.9), lineWidth: 1)
+            Circle()
+                .fill(BadgeRevealPalette.bronze.opacity(0.30))
+                .frame(width: diameter * 0.94)
+            engravings
+            Circle()
+                .fill(.radialGradient(
+                    colors: [BadgeRevealPalette.enamel, BadgeRevealPalette.ground],
+                    center: .topLeading, startRadius: 0, endRadius: diameter * 0.86
+                ))
+                .overlay {
+                    Circle().strokeBorder(BadgeRevealPalette.gold.opacity(0.73), lineWidth: 1.5)
+                }
+                .frame(width: diameter * 0.83)
+            dial
+            Image(systemName: symbol)
+                .font(.system(size: diameter * 0.39, weight: .semibold))
+                .foregroundStyle(BadgeRevealPalette.goldRamp)
+                .shadow(color: .black.opacity(0.52), radius: 4, y: 5)
+                .offset(y: -diameter * 0.04)
+            if isPersonalRecord {
+                Text("Personal Best")
+                    .textCase(.uppercase)
+                    .font(.system(size: diameter * 0.032, weight: .bold))
+                    .tracking(diameter * 0.008)
+                    .foregroundStyle(BadgeRevealPalette.gold)
+                    .offset(y: diameter * 0.27)
+            }
+        }
+        .frame(width: diameter, height: diameter)
+    }
+
+    private var engravings: some View {
+        Canvas { context, size in
+            var marks = Path()
+            let center = size.width / 2
+            for index in 0..<104 {
+                let angle = Double(index) * .pi / 52
+                let inner = center * 0.885
+                let outer = center * 0.942
+                marks.move(to: CGPoint(x: center + cos(angle) * inner, y: center + sin(angle) * inner))
+                marks.addLine(to: CGPoint(x: center + cos(angle) * outer, y: center + sin(angle) * outer))
+            }
+            context.stroke(marks, with: .color(BadgeRevealPalette.bronze.opacity(0.57)), lineWidth: 0.8)
+        }
+        .frame(width: diameter, height: diameter)
+    }
+
+    private var dial: some View {
+        Canvas { context, size in
+            let center = size.width / 2
+            var marks = Path()
+            for index in 0..<40 {
+                let angle = Double(index) * .pi / 20
+                let outer = center * 0.92
+                let inner = center * (index.isMultiple(of: 5) ? 0.83 : 0.88)
+                marks.move(to: CGPoint(x: center + cos(angle) * inner, y: center + sin(angle) * inner))
+                marks.addLine(to: CGPoint(x: center + cos(angle) * outer, y: center + sin(angle) * outer))
+            }
+            context.stroke(marks, with: .color(BadgeRevealPalette.gold.opacity(0.48)), lineWidth: 1.25)
+
+            var contours = Path()
+            for index in 0..<13 {
+                let y = size.height * CGFloat(index) / 12
+                contours.move(to: CGPoint(x: 0, y: y))
+                contours.addQuadCurve(to: CGPoint(x: size.width, y: y),
+                                      control: CGPoint(x: center, y: y + size.height * 0.12))
+            }
+            context.stroke(contours, with: .color(.white.opacity(0.075)), lineWidth: 1)
+        }
+        .frame(width: diameter * 0.80, height: diameter * 0.80)
+        .clipShape(Circle())
+    }
+
 }
 
 #Preview {

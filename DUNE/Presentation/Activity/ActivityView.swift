@@ -790,11 +790,7 @@ struct ActivityView: View {
         }
         recentWorkoutsSection
         flowPair { personalRecordsSection } trailing: { achievementSection }
-        NavigationLink(value: SeasonalMissionRoute()) {
-            SeasonalMissionEntryCard(model: .shared)
-        }
-        .buttonStyle(CardNavigationButtonStyle())
-        .accessibilityIdentifier("activity-seasonal-missions")
+        SeasonalMissionEntryCard(model: .shared, entryIdentifier: "activity-seasonal-missions")
         flowPair { weeklyStatsSection() } trailing: { reportSection }
         flowPair { consistencySection } trailing: { trainingVolumeSection() }
         exerciseMixSection
