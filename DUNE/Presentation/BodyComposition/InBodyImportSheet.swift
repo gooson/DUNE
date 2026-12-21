@@ -424,7 +424,10 @@ struct InBodyImportSheet: View {
                 }
             } label: {
                 Group {
-                    if stage == .destination && !hasNewRecords { Text("Add Missing Grades") }
+                    if stage == .destination && reviewStatus == .supplement {
+                        if hasNewRecords { Text("Save Records and Add Grades") }
+                        else { Text("Add Missing Grades") }
+                    }
                     else if stage == .destination { Text("Save Record") }
                     else { Text("Continue") }
                 }

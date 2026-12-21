@@ -227,7 +227,7 @@ final class InBodyImportUITests: UITestBaseCase {
                       "A successful supplement must dismiss the import sheet")
         XCTAssertTrue(revealFully("wellness-inbody-latest").exists)
         let receipt = waitForElement("wellness-inbody-receipt")
-        XCTAssertTrue(receipt.label.contains("Updated InBody records (1)"),
+        XCTAssertTrue(receipt.label.contains("Missing grades added (1)"),
                       "The receipt must report a repaired record")
         XCTAssertFalse(receipt.label.contains("Saved InBody records"),
                        "The repair must not claim a new record")

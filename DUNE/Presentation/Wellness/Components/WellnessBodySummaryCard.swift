@@ -40,7 +40,7 @@ struct WellnessBodySummaryCard: View {
                                     .fontWeight(.semibold)
                             }
                             if receipt.updatedCount > 0 {
-                                Text("Updated InBody records (\(receipt.updatedCount))")
+                                Text("Missing grades added (\(receipt.updatedCount))")
                                     .fontWeight(.semibold)
                             }
                             if receipt.skippedCount > 0 {

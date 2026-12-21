@@ -181,6 +181,7 @@ struct WellnessMetricCard: View {
             HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.xs) {
                 Text("Previous measurement")
                 Text(comparison.previousValue.formattedWithSeparator(fractionDigits: 1))
+                if !data.unit.isEmpty { Text(data.unit) }
                 Text(comparison.previousDate.formatted(.dateTime.month(.abbreviated).day()))
             }
             .font(.caption2)

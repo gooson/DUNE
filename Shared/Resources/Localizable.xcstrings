@@ -47666,6 +47666,29 @@
         }
       }
     },
+    "Missing grades added (%lld)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missing grades added (%lld)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "InBody記録%lld件の判定を補完しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인바디 기록 %lld건 판정 보완 완료"
+          }
+        }
+      }
+    },
     "Missing grades will be added to your existing record. Saved values and grades stay unchanged." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -68501,6 +68524,29 @@
         }
       }
     },
+    "Save Records and Add Grades" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save Records and Add Grades"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録を保存して判定を追加"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록 저장 및 판정 추가"
+          }
+        }
+      }
+    },
     "Save Reflection" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -87075,29 +87121,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ 업데이트됨"
-          }
-        }
-      }
-    },
-    "Updated InBody records (%lld)" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Updated InBody records (%lld)"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "InBody記録%lld件の判定を補完しました"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "인바디 기록 %lld건 판정 보완 완료"
           }
         }
       }
